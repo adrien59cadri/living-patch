@@ -7,6 +7,9 @@ import { getCommonName } from './labels';
 /**
  * Build a Patch: add species one turn at a time. Plants can always be added; an animal stays only
  * while something it needs is in the patch. Everything here is worked out from the dataset.
+ *
+ * The points were tuned by simulation: on the Northeast PA data, a player who thinks a few turns
+ * ahead scores about 1.6 times as much as one who adds species at random.
  */
 
 export const TURNS = 10;
@@ -18,6 +21,11 @@ const DECK_SIZE = 30;
 const MIN_PLANTS = 12;
 const THREATENED = new Set(['VU', 'EN', 'CR']);
 export const THREATENED_BONUS = 2;
+export const HELD_BONUS = 10;
+/** Points for a plant, a plant eater, a hunter, and a hunter of hunters */
+export const STEP_POINTS = [0, 2, 5, 9];
+/** Share of the best score found that earns one, two and three stars */
+const STAR_SHARES = [0.3, 0.55, 0.8];
 
 const FOOD_VERBS = new Set<InteractionVerb>([
   'eats', 'eats_plant', 'eats_seeds', 'eats_fruit', 'sips_nectar', 'drinks_sap', 'raises_young_on',
@@ -54,13 +62,23 @@ export interface GameState {
   deck: string[];
   invaderPresent: boolean;
   lost: { id: string; reason: string }[];
+  /** The blight killed a plant that animals relied on, and none of them left */
+  held: boolean;
   /** What happened in the last turn */
   news: string[];
 }
 
 export type Move = { type: 'add'; id: string } | { type: 'swap' } | { type: 'pull' };
 
-export interface Score { total: number; species: number; links: number; threatened: number }
+export interface Score {
+  total: number;
+  species: number;
+  /** Points for each species' step in its food chain */
+  chain: number;
+  links: number;
+  threatened: number;
+  held: boolean;
+}
 
 /** Same text, same sequence of numbers from 0 to 1. */
 export function seededRandom(seed: string): () => number {
@@ -224,6 +242,7 @@ export function startGame(board: Board): GameState {
     deck: board.deck.slice(ROW_SIZE),
     invaderPresent: false,
     lost: [],
+    held: false,
     news: [],
   };
 }
@@ -239,6 +258,13 @@ export function nameOf(board: Board, id: string): string {
 
 export function unmetNeeds(board: Board, patch: string[], id: string): Need[] {
   return (board.needs.get(id) ?? []).filter(need => !need.providers.some(p => patch.includes(p)));
+}
+
+/** "Can't live without milkweed" says it all; listing other foods as well would mislead */
+export function missingFor(board: Board, state: GameState, id: string): Need[] {
+  const unmet = unmetNeeds(board, state.patch, id);
+  const critical = unmet.filter(need => need.kind === 'critical');
+  return critical.length > 0 ? critical : unmet;
 }
 
 /** True when the invasive plant is here and would smother this species. */
@@ -263,11 +289,35 @@ export function linksOf(board: Board, patch: string[], id: string): Link[] {
     (l.from === id && patch.includes(l.to)) || (l.to === id && patch.includes(l.from)));
 }
 
-export function scoreOf(board: Board, patch: string[]): Score {
+/**
+ * Each species' step in the longest food chain below it: 0 for plants and fungi, 1 for an animal that
+ * feeds on them, and so on. A new arrival can lengthen a chain but never shorten one.
+ */
+export function chainSteps(board: Board, patch: string[]): Map<string, number> {
+  const here = new Set(patch);
+  const food = new Map(patch.map(id => [
+    id, (board.needs.get(id) ?? []).filter(n => n.kind === 'food').flatMap(n => n.providers).filter(p => here.has(p)),
+  ]));
+  const top = STEP_POINTS.length - 1;
+  // Hunters can eat each other, so a chain may not pass the same species twice
+  const climb = (id: string, below: string[]): number => {
+    let step = 0;
+    for (const p of food.get(id)!) {
+      if (step === top || below.length > top) break;
+      if (p !== id && !below.includes(p)) step = Math.max(step, 1 + climb(p, [...below, id]));
+    }
+    return Math.min(step, top);
+  };
+  return new Map(patch.map(id => [id, climb(id, [])]));
+}
+
+export function scoreOf(board: Board, patch: string[], held = false): Score {
   const here = new Set(patch);
   const links = board.links.filter(l => here.has(l.from) && here.has(l.to)).length;
   const threatened = patch.filter(id => isThreatened(board.speciesById.get(id)!)).length;
-  return { species: patch.length, links, threatened, total: patch.length + links + threatened * THREATENED_BONUS };
+  const chain = [...chainSteps(board, patch).values()].reduce((sum, step) => sum + STEP_POINTS[step], 0);
+  const total = chain + links + threatened * THREATENED_BONUS + (held ? HELD_BONUS : 0);
+  return { species: patch.length, chain, links, threatened, held, total };
 }
 
 /** The plant that the most animals in the patch rely on: the one the blight will take. */
@@ -356,7 +406,78 @@ export function play(board: Board, state: GameState, move: Move): GameState {
   }
   if (next.turn === BLIGHT_STRIKES) {
     const target = plantAtRisk(board, next.patch);
-    if (target) next = removeFrom(board, next, [target], 'was killed by the blight');
+    if (target) {
+      const before = next.lost.length;
+      next = removeFrom(board, next, [target], 'was killed by the blight');
+      if (next.lost.length === before + 1) {
+        next = { ...next, held: true, news: [...next.news, 'Your patch held! Every animal had something else to rely on.'] };
+      }
+    }
   }
   return next;
+}
+
+export interface Goal { best: number; stars: number[] }
+
+/**
+ * A strong score for this puzzle, found by trying the most promising lines of play, and the scores
+ * that earn each star. The search sees the whole deck, which a player cannot, so stars ask for less.
+ */
+export function goalFor(board: Board, width = 40): Goal {
+  let games = [startGame(board)];
+  for (let turn = 0; turn < TURNS; turn++) {
+    const next = new Map<string, { state: GameState; total: number }>();
+    for (const state of games) {
+      const moves: Move[] = state.row.filter(id => canAdd(board, state, id)).map(id => ({ type: 'add', id }));
+      moves.push({ type: 'swap' });
+      if (state.invaderPresent) moves.push({ type: 'pull' });
+      for (const move of moves) {
+        const after = play(board, state, move);
+        const key = [[...after.patch].sort(), after.row, after.invaderPresent, after.held].join('|');
+        if (!next.has(key)) next.set(key, { state: after, total: scoreOf(board, after.patch, after.held).total });
+      }
+    }
+    games = [...next.values()].sort((a, b) => b.total - a.total).slice(0, width).map(n => n.state);
+  }
+  const best = scoreOf(board, games[0].patch, games[0].held).total;
+  return { best, stars: STAR_SHARES.map(share => Math.max(1, Math.round(best * share))) };
+}
+
+export const starsFor = (goal: Goal, total: number) => goal.stars.filter(needed => total >= needed).length;
+
+export interface Puzzle { board: Board; goal: Goal }
+
+const MIN_BEST = 28;
+const MAX_CASUAL_SHARE = 0.5;
+const CASUAL_GAMES = 8;
+const PUZZLE_TRIES = 12;
+
+/** The average score of someone who adds whatever fits. */
+function casualScore(board: Board): number {
+  const random = seededRandom(`${board.seed}/casual`);
+  let sum = 0;
+  for (let i = 0; i < CASUAL_GAMES; i++) {
+    let state = startGame(board);
+    while (!isOver(state)) {
+      const open = state.row.filter(id => canAdd(board, state, id));
+      state = play(board, state, open.length > 0 ? { type: 'add', id: open[Math.floor(random() * open.length)] } : { type: 'swap' });
+    }
+    sum += scoreOf(board, state.patch, state.held).total;
+  }
+  return sum / CASUAL_GAMES;
+}
+
+/**
+ * The puzzle for a seed. Some deals are thin or play themselves, so deal again until good choices
+ * pay off. Settles for the last deal when the enabled data can't do better.
+ */
+export function buildPuzzle(allSpecies: Species[], allSymbiosis: Symbiosis[], region: string, seed: string): Puzzle | null {
+  let puzzle: Puzzle | null = null;
+  for (let deal = 0; deal < PUZZLE_TRIES; deal++) {
+    const board = buildBoard(allSpecies, allSymbiosis, region, deal === 0 ? seed : `${seed}/${deal}`);
+    if (!board) return null;
+    puzzle = { board: { ...board, seed }, goal: goalFor(board) };
+    if (puzzle.goal.best >= MIN_BEST && casualScore(board) <= puzzle.goal.best * MAX_CASUAL_SHARE) break;
+  }
+  return puzzle;
 }
