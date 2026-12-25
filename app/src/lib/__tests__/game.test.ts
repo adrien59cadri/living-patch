@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  BLIGHT_STRIKES, INVADER_ARRIVES, TURNS, buildBoard, canAdd, dailySeed, isOver, isPlant, play, scoreOf, startGame, unlockedBy, unmetNeeds,
+  BLIGHT_STRIKES, INVADER_ARRIVES, TURNS, buildBoard, canAdd, dailySeed, isOver, isPlant, play, replay, scoreOf, startGame, unlockedBy, unmetNeeds,
 } from '../game';
 import type { Board, GameState, Move } from '../game';
 import { buildIndexes } from '../../data';
@@ -61,6 +61,12 @@ describe('rules', () => {
     expect(invaded).toMatchObject({ invaderPresent: true, patch: ['aster'] });
     expect(play(board, invaded, { type: 'pull' })).toMatchObject({ invaderPresent: false, patch: ['aster'] });
     expect(play(board, invaded, { type: 'swap' }).patch).toEqual([]);
+  });
+
+  it('replays saved moves, and refuses ones that no longer fit', () => {
+    const state = replay(small, [{ type: 'add', id: 'oak' }, { type: 'add', id: 'vole' }]);
+    expect(state).toMatchObject({ turn: 2, patch: ['aster', 'oak', 'vole'] });
+    expect(replay(small, [{ type: 'add', id: 'vole' }])).toBeNull();
   });
 
   it('stops after the last turn', () => {

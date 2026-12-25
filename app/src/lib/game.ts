@@ -304,6 +304,20 @@ function removeFrom(board: Board, state: GameState, ids: string[], reason: strin
   return { ...state, patch, lost, news: [...state.news, ...news] };
 }
 
+/**
+ * Play a saved list of moves again. Null when one no longer works, which happens when the
+ * species data changed since the game was saved.
+ */
+export function replay(board: Board, moves: Move[]): GameState | null {
+  let state = startGame(board);
+  for (const move of moves) {
+    const next = play(board, state, move);
+    if (next === state) return null;
+    state = next;
+  }
+  return state;
+}
+
 export function play(board: Board, state: GameState, move: Move): GameState {
   if (isOver(state)) return state;
   let next: GameState = { ...state, news: [] };

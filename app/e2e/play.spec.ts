@@ -19,6 +19,25 @@ test('a whole game can be played, and the best score is kept', async ({ page }) 
   await expect(result.getByRole('status')).toBeVisible();
 
   await page.reload();
+  await expect(page.getByRole('region', { name: 'Result' })).toContainText(`best for this patch: ${best}`);
+  await page.getByRole('button', { name: 'Try this patch again' }).click();
   await expect(page.getByText('Turn 1 of 10')).toBeVisible();
   await expect(page.getByText(`best ${best}`)).toBeVisible();
+});
+
+test('a refresh keeps the game in progress, in practice too', async ({ page }) => {
+  await page.goto('/#/play');
+  const swap = page.getByRole('button', { name: /Swap all/ });
+  await swap.click();
+  await swap.click();
+  await page.reload();
+  await expect(page.getByText('Turn 3 of 10')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Practice on a random patch' }).click();
+  await swap.click();
+  await page.reload();
+  await expect(page.getByText('This is a practice patch.')).toBeVisible();
+  await expect(page.getByText('Turn 2 of 10')).toBeVisible();
+  await page.getByRole('button', { name: "Back to today's patch" }).click();
+  await expect(page.getByText('Turn 3 of 10')).toBeVisible();
 });

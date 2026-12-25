@@ -4,38 +4,26 @@ import { useDataset } from '../hooks/useDataset';
 import {
   BLIGHT_STRIKES, INVADER_ARRIVES, THREATENED_BONUS, TURNS,
   buildBoard, canAdd, dailySeed, isBlocked, isFungus, isOver, isPlant, isThreatened, linksOf, nameOf,
-  plantAtRisk, play, scoreOf, startGame, unlockedBy, unmetNeeds,
+  plantAtRisk, play, replay, scoreOf, startGame, unlockedBy, unmetNeeds,
 } from '../lib/game';
 import type { Board, GameState, Move } from '../lib/game';
+import { readBest, readMoves, readSeed, saveBest, saveMoves, saveSeed } from '../lib/gameStorage';
 import { getFormIcon } from '../lib/designTokens';
 import { regionsOf } from '../lib/occurrences';
 
-const BEST_KEY = 'living-patch-game-v1';
-
-function readBest(): Record<string, number> {
-  try {
-    const saved: unknown = JSON.parse(localStorage.getItem(BEST_KEY) ?? '{}');
-    return saved && typeof saved === 'object' ? (saved as Record<string, number>) : {};
-  } catch {
-    return {};
-  }
-}
-
-function saveBest(seed: string, score: number): number {
-  const best = readBest();
-  best[seed] = Math.max(best[seed] ?? 0, score);
-  try {
-    localStorage.setItem(BEST_KEY, JSON.stringify(best));
-  } catch {
-    // Private browsing: the game still works, the score is just not kept
-  }
-  return best[seed];
-}
-
 const points = (n: number) => `${n} point${n === 1 ? '' : 's'}`;
 
-function iconOf(board: Board, id: string) {
-  return getFormIcon(board.speciesById.get(id)!.form);
+/** The species photo, or an icon when there is none or it can't load (offline, for example). */
+function Photo({ board, id, className }: { board: Board; id: string; className: string }) {
+  const { image, form } = board.speciesById.get(id)!;
+  const [failed, setFailed] = useState(false);
+  return (
+    <span aria-hidden="true" className={`shrink-0 inline-flex items-center justify-center overflow-hidden rounded-md bg-stone-100 ${className}`}>
+      {image?.url && !failed
+        ? <img src={image.url} alt="" loading="lazy" onError={() => setFailed(true)} className="h-full w-full object-cover" />
+        : getFormIcon(form)}
+    </span>
+  );
 }
 
 function Coming({ board, state }: { board: Board; state: GameState }) {
@@ -77,7 +65,7 @@ function RowCard({ board, state, id, onAdd }: { board: Board; state: GameState; 
   return (
     <li className={`rounded-lg border p-3 ${playable ? 'border-stone-300 bg-white' : 'border-stone-200 bg-stone-100'}`}>
       <div className="flex items-start gap-3">
-        <span className="text-2xl" aria-hidden="true">{iconOf(board, id)}</span>
+        <Photo board={board} id={id} className="h-14 w-14 text-2xl" />
         <div className="flex-1 min-w-0">
           <p className="font-medium text-stone-800">
             {name}
@@ -148,14 +136,17 @@ function Patch({ board, state }: { board: Board; state: GameState }) {
                 onClick={() => setSelected(id === shown ? null : id)}
                 aria-pressed={id === shown}
                 className={[
-                  'rounded-lg border bg-white px-2.5 py-1.5 text-sm text-stone-800 text-left',
+                  'inline-flex items-center gap-2 rounded-lg border bg-white py-1 pl-1 pr-2.5 text-sm text-stone-800 text-left',
                   id === shown ? 'border-emerald-700 ring-2 ring-emerald-700'
                     : linked.has(id) ? 'border-emerald-600 ring-1 ring-emerald-600' : 'border-stone-300',
                 ].join(' ')}
               >
-                <span aria-hidden="true">{iconOf(board, id)}</span> {nameOf(board, id)}
-                <span className="text-stone-500"> · {linksOf(board, state.patch, id).length}<span className="sr-only"> links</span></span>
-                {id === risk && <span title="The blight would take this one"> 🍂<span className="sr-only">at risk from the blight</span></span>}
+                <Photo board={board} id={id} className="h-8 w-8" />
+                <span>
+                  {nameOf(board, id)}
+                  <span className="text-stone-500"> · {linksOf(board, state.patch, id).length}<span className="sr-only"> links</span></span>
+                  {id === risk && <span title="The blight would take this one"> 🍂<span className="sr-only">at risk from the blight</span></span>}
+                </span>
               </button>
             ))}
           </div>
@@ -211,16 +202,29 @@ function Result({ board, state, best, onAgain }: { board: Board; state: GameStat
   );
 }
 
-function Game({ board }: { board: Board }) {
-  const [state, setState] = useState(() => startGame(board));
-  const [best, setBest] = useState(() => readBest()[board.seed] ?? 0);
+function Game({ board, day }: { board: Board; day: string }) {
+  const [game, setGame] = useState(() => {
+    const moves = readMoves(day, board.seed);
+    const state = replay(board, moves);
+    return state ? { state, moves } : { state: startGame(board), moves: [] };
+  });
+  const { state } = game;
+  const [best, setBest] = useState(() => readBest(board.seed));
   const over = isOver(state);
   const score = scoreOf(board, state.patch);
 
   const move = (m: Move) => {
     const next = play(board, state, m);
-    setState(next);
+    if (next === state) return;
+    const moves = [...game.moves, m];
+    setGame({ state: next, moves });
+    saveMoves(day, board.seed, moves);
     if (isOver(next)) setBest(saveBest(board.seed, scoreOf(board, next.patch).total));
+  };
+
+  const restart = () => {
+    setGame({ state: startGame(board), moves: [] });
+    saveMoves(day, board.seed, []);
   };
 
   return (
@@ -232,7 +236,7 @@ function Game({ board }: { board: Board }) {
         </p>
       </div>
 
-      {over && <Result board={board} state={state} best={best} onAgain={() => setState(startGame(board))} />}
+      {over && <Result board={board} state={state} best={best} onAgain={restart} />}
       {!over && <Coming board={board} state={state} />}
 
       {state.news.length > 0 && (
@@ -291,7 +295,11 @@ function Game({ board }: { board: Board }) {
 export default function PlayPage() {
   const { species, symbiosis } = useDataset();
   const [today] = useState(() => dailySeed(new Date()));
-  const [seed, setSeed] = useState(today);
+  const [seed, setSeed] = useState(() => readSeed(today));
+  const changeSeed = (next: string) => {
+    setSeed(next);
+    saveSeed(today, next);
+  };
   const regions = useMemo(() => [...new Set(species.flatMap(regionsOf))].sort(), [species]);
   const board = useMemo(() => {
     // The same region for everyone, whatever other packs they have switched on
@@ -314,7 +322,7 @@ export default function PlayPage() {
           Each species is worth 1 point, each link between two of them 1 more, and a threatened species {THREATENED_BONUS} extra.
         </p>
       </div>
-      {board ? <Game key={board.seed} board={board} /> : (
+      {board ? <Game key={board.seed} board={board} day={today} /> : (
         <p className="py-8 text-center text-sm text-stone-500">
           The game needs more species. Turn on the Northeast PA pack in Settings.
         </p>
@@ -322,7 +330,7 @@ export default function PlayPage() {
       <p className="text-xs text-stone-500">
         {seed === today ? "Today's patch is the same for everyone. " : 'This is a practice patch. '}
         <button
-          onClick={() => setSeed(seed === today ? `practice-${Math.random().toString(36).slice(2, 7)}` : today)}
+          onClick={() => changeSeed(seed === today ? `practice-${Math.random().toString(36).slice(2, 7)}` : today)}
           className="text-emerald-700 underline"
         >
           {seed === today ? 'Practice on a random patch' : "Back to today's patch"}
