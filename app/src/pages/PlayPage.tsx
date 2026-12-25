@@ -321,6 +321,33 @@ export default function PlayPage() {
         <p className="text-sm text-stone-600 mt-1">
           Each species is worth 1 point, each link between two of them 1 more, and a threatened species {THREATENED_BONUS} extra.
         </p>
+        <details className="mt-2 text-sm text-stone-600">
+          <summary className="cursor-pointer font-medium text-emerald-700">How to play</summary>
+          <div className="mt-2 space-y-2 rounded-lg border border-stone-200 bg-white p-3">
+            <p>Build a web of species that depend on each other, and score as many points as you can.</p>
+            <p className="font-medium text-stone-800">Each turn, do one thing</p>
+            <ul className="list-disc pl-5">
+              <li><strong>Add</strong> one of the species offered. An animal can only go in if what it needs is already there.</li>
+              <li><strong>Swap all</strong> of them for new ones.</li>
+              <li><strong>Pull out</strong> the invasive plant, once it has arrived.</li>
+            </ul>
+            <p className="font-medium text-stone-800">Two things to plan for</p>
+            <ul className="list-disc pl-5">
+              <li>
+                <strong>Invasive plant:</strong> arrives after turn {INVADER_ARRIVES}. It smothers certain plants, named at
+                the top of the game, until you pull it out.
+              </li>
+              <li>
+                <strong>Blight:</strong> strikes after turn {BLIGHT_STRIKES} and kills the plant that most of your animals
+                rely on.
+              </li>
+            </ul>
+            <p>
+              An animal that loses what it needs leaves, which can make others leave too, so give them more than one source.
+              Select a species in your patch to see its links.
+            </p>
+          </div>
+        </details>
       </div>
       {board ? <Game key={board.seed} board={board} day={today} /> : (
         <p className="py-8 text-center text-sm text-stone-500">

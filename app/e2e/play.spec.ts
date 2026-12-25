@@ -41,3 +41,11 @@ test('a refresh keeps the game in progress, in practice too', async ({ page }) =
   await page.getByRole('button', { name: "Back to today's patch" }).click();
   await expect(page.getByText('Turn 3 of 10')).toBeVisible();
 });
+
+test('the rules can be opened on the Play page', async ({ page }) => {
+  await page.goto('/#/play');
+  const rules = page.getByText('Two things to plan for');
+  await expect(rules).toBeHidden();
+  await page.getByText('How to play').click();
+  await expect(rules).toBeVisible();
+});
