@@ -142,6 +142,7 @@ describe('boards built from the real data', () => {
       const { board, goal } = buildPuzzle(species, symbiosis, 'northeast_pa', seed)!;
       expect(board.seed).toBe(seed);
       expect(goal.stars).toEqual([...goal.stars].sort((a, b) => a - b));
+      expect(goal.best).toBeGreaterThanOrEqual(28);
       expect(starsFor(goal, goal.best)).toBe(3);
       expect(starsFor(goal, 0)).toBe(0);
     }

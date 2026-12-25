@@ -9,7 +9,7 @@ import { getCommonName } from './labels';
  * while something it needs is in the patch. Everything here is worked out from the dataset.
  *
  * The points were tuned by simulation: on the Northeast PA data, a player who thinks a few turns
- * ahead scores about 1.6 times as much as one who adds species at random.
+ * ahead scores about half as much again as one who adds species at random.
  */
 
 export const TURNS = 10;
@@ -450,7 +450,7 @@ export interface Puzzle { board: Board; goal: Goal }
 const MIN_BEST = 28;
 const MAX_CASUAL_SHARE = 0.5;
 const CASUAL_GAMES = 8;
-const PUZZLE_TRIES = 12;
+const PUZZLE_TRIES = 24;
 
 /** The average score of someone who adds whatever fits. */
 function casualScore(board: Board): number {
@@ -469,15 +469,16 @@ function casualScore(board: Board): number {
 
 /**
  * The puzzle for a seed. Some deals are thin or play themselves, so deal again until good choices
- * pay off. Settles for the last deal when the enabled data can't do better.
+ * pay off. Settles for the deal with the highest best score when the enabled data can't do better.
  */
 export function buildPuzzle(allSpecies: Species[], allSymbiosis: Symbiosis[], region: string, seed: string): Puzzle | null {
-  let puzzle: Puzzle | null = null;
+  let fallback: Puzzle | null = null;
   for (let deal = 0; deal < PUZZLE_TRIES; deal++) {
     const board = buildBoard(allSpecies, allSymbiosis, region, deal === 0 ? seed : `${seed}/${deal}`);
     if (!board) return null;
-    puzzle = { board: { ...board, seed }, goal: goalFor(board) };
-    if (puzzle.goal.best >= MIN_BEST && casualScore(board) <= puzzle.goal.best * MAX_CASUAL_SHARE) break;
+    const puzzle = { board: { ...board, seed }, goal: goalFor(board) };
+    if (puzzle.goal.best >= MIN_BEST && casualScore(board) <= puzzle.goal.best * MAX_CASUAL_SHARE) return puzzle;
+    if (!fallback || puzzle.goal.best > fallback.goal.best) fallback = puzzle;
   }
-  return puzzle;
+  return fallback;
 }
