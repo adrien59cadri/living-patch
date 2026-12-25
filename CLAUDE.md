@@ -53,7 +53,6 @@ Each species includes full ecological context in `functional_description` (e.g.,
 #### Data Model
 - **`app/src/types/index.ts`** — `EcologicalStatus` type alias + `status?: EcologicalStatus` field on `Species`
 - **`pack-tools/lib/schema.ts`** — Zod schema with `status: z.enum(['nb', 'nnna', 'i']).optional()`
-- **`pack-tools/types.ts`** — same `status?: 'nb' | 'nnna' | 'i'` field on Species interface
 
 #### Data
 - **`pack-tools/packs/0-base.json`** — 8 species updated to `"status": "i"` (total 120 species, 45+ taxonomic groups)
@@ -120,7 +119,6 @@ The **Endangered Species Roadmap** adds IUCN Red List status to every species. S
 
 #### Data Model
 - **`app/src/types/index.ts`** — `ConservationStatus` type + `conservation_status?` field on `Species`
-- **`pack-tools/types.ts`** — same for pack-tools
 
 #### Scraper & CLI
 - **`pack-tools/lib/wikipedia-scraper.ts`** — `extractConservationStatus(html)` + `scrapeConservationStatus(latin, common)`
@@ -210,7 +208,8 @@ living-patch/
 │
 ├── build-dataset.js               # Merge packs into public/packs/
 ├── package.json
-├── roadmap.md                     # Project roadmap: completed & planned features
+├── docs/roadmap.md                # Planned features
+├── docs/archive/                  # Finished plans and old notes. Do not follow these
 └── CLAUDE.md                      # This file
 
 ```
