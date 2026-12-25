@@ -61,7 +61,7 @@ export default function App() {
                         to="/"
                         className="text-base font-semibold text-emerald-700 hover:text-emerald-900 no-underline"
                       >
-                        🌿<span className="sr-only sm:not-sr-only"> LivingPatch</span>
+                        🌿{' '}<span className="sr-only sm:not-sr-only">LivingPatch</span>
                       </Link>
                       <RegionNames />
                     </div>
