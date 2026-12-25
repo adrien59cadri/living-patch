@@ -138,8 +138,18 @@ export function checkDataset(taxa: Taxon[], packs: Pack[]): { errors: string[]; 
       if (!known.has(id)) errors.push(`${at}: ${where} refers to ${id}, which is not in this pack`);
     };
 
+    const requireStage = (id: string, stage: string | undefined) => {
+      if (stage === undefined) return;
+      const stages = data.occurrences.find(o => o.taxon_id === id)?.life_stages ?? [];
+      if (!stages.some(s => typeof s !== 'string' && s.name === stage)) {
+        errors.push(`${at}: ${id} has no life stage called "${stage}"`);
+      }
+    };
+
     const seenInteractions = new Set<string>();
-    for (const { verb, source, targets } of data.interactions) {
+    for (const { verb, source, targets, source_stage, target_stage } of data.interactions) {
+      requireStage(source, source_stage);
+      requireStage(targets[0], target_stage);
       requireKnown(source, `"${verb}"`);
       for (const target of targets) {
         requireKnown(target, `${source} "${verb}"`);

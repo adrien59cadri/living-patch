@@ -12,9 +12,9 @@ test.describe('Species detail page — Monarch Butterfly', () => {
 
   test('latin name hidden by default, revealed on toggle', async ({ page }) => {
     await page.goto(MONARCH_URL);
-    await expect(page.getByText('Danaus plexippus')).not.toBeVisible();
+    await expect(page.getByText('Danaus plexippus', { exact: true })).not.toBeVisible();
     await page.getByText('+ Scientific name').click();
-    await expect(page.getByText(/Danaus plexippus/)).toBeVisible();
+    await expect(page.getByText('Danaus plexippus', { exact: true })).toBeVisible();
   });
 
   test('tags row shows form and active_months chip', async ({ page }) => {
@@ -43,9 +43,17 @@ test.describe('Species detail page — Monarch Butterfly', () => {
     const groupButton = page.getByRole('button', { name: /insect_monarch-butterfly group/ }).first();
     await expect(groupButton).toContainText('Milkweeds · 3 in dataset');
     await expect(groupButton).toContainText('Critical');
-    await expect(page.getByRole('link', { name: /Monarch butterfly ↗/ }).first()).toHaveAttribute(
-      'href', 'https://en.wikipedia.org/wiki/Monarch_butterfly',
+    await expect(page.getByRole('link', { name: /Danaus plexippus, Animal Diversity Web/ }).first()).toHaveAttribute(
+      'href', /^https:\/\/animaldiversity\.org\//,
     );
+  });
+
+  test('going from one species to the next replaces the relationships', async ({ page }) => {
+    await page.goto(MONARCH_URL);
+    await page.getByRole('link', { name: /^Goldenrod/ }).first().click();
+    await expect(page.getByRole('heading', { name: 'Goldenrod', level: 1 })).toBeVisible();
+    await expect(page.getByText('Relationships', { exact: true })).toHaveCount(1);
+    await expect(page.getByText('What if it disappeared?')).toHaveCount(1);
   });
 
   test('habitat neighbors section shows plants category', async ({ page }) => {

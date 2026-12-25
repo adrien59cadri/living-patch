@@ -57,6 +57,21 @@ describe('checkDataset', () => {
   });
 });
 
+describe('life stages in interactions', () => {
+  const a = taxon('bird_a', 'Aus bus');
+  const b = taxon('bird_b', 'Bus cus');
+  const withStage = (source_stage: string) => {
+    const p = pack('p', 'here', ['bird_a', 'bird_b'], [{ ...eats('bird_a', 'bird_b'), source_stage }]);
+    p.data.occurrences[0].life_stages = [{ icon: 'x', name: 'Larva', description: 'd', months: [] }];
+    return checkDataset([a, b], [p]).errors;
+  };
+
+  it('accepts a stage listed on the species and rejects any other', () => {
+    expect(withStage('Larva')).toEqual([]);
+    expect(withStage('Pupa')[0]).toContain('no life stage called "Pupa"');
+  });
+});
+
 describe('bundlePack', () => {
   it('includes only the taxa the pack uses', () => {
     const taxa = [taxon('bird_a', 'Aus bus'), taxon('bird_b', 'Bus cus')];

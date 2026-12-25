@@ -4666,6 +4666,67 @@
       "form": "fungus",
       "ecological_role": "decomposer",
       "taxonomic_group": "group_fungi"
+    },
+    {
+      "id": "insect_broad-headed-sharpshooter",
+      "common_name": "Broad-headed Sharpshooter",
+      "latin_name": "Oncometopia orbona",
+      "form": "bug",
+      "diet": [
+        "sap_feeder"
+      ],
+      "ecological_role": "herbivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Oncometopia_orbona_P1160195a.jpg/960px-Oncometopia_orbona_P1160195a.jpg",
+        "author": "xpda",
+        "source_url": "https://en.wikipedia.org/wiki/Oncometopia_orbona"
+      }
+    },
+    {
+      "id": "insect_oleander-aphid",
+      "common_name": "Oleander Aphid",
+      "latin_name": "Aphis nerii",
+      "form": "insect_group",
+      "diet": [
+        "sap_feeder"
+      ],
+      "ecological_role": "herbivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Oleander_aphids_on_milkweed_%2830467%29.jpg/500px-Oleander_aphids_on_milkweed_%2830467%29.jpg",
+        "author": "Rhododendrites",
+        "source_url": "https://en.wikipedia.org/wiki/Aphis_nerii"
+      }
+    },
+    {
+      "id": "insect_aphid-parasitic-wasp",
+      "common_name": "Aphid Parasitic Wasp",
+      "latin_name": "Lysiphlebus testaceipes",
+      "form": "insect",
+      "diet": [
+        "parasitoid"
+      ],
+      "ecological_role": "parasite",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Lysephlebus_testaceipes_habitus.jpg/960px-Lysephlebus_testaceipes_habitus.jpg",
+        "author": "United States. Bureau of Entomology",
+        "source_url": "https://en.wikipedia.org/wiki/Lysiphlebus_testaceipes"
+      }
+    },
+    {
+      "id": "insect_green-lacewing",
+      "common_name": "Red-lipped Green Lacewing",
+      "latin_name": "Chrysoperla rufilabris",
+      "form": "insect",
+      "diet": [
+        "predator",
+        "nectarivore"
+      ],
+      "ecological_role": "predator",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Lacewing_lays_an_egg_on_the_sheet_%2843462609315%29.jpg/960px-Lacewing_lays_an_egg_on_the_sheet_%2843462609315%29.jpg",
+        "author": "Andy Reago & Chrissy McClarren",
+        "source_url": "https://en.wikipedia.org/wiki/Chrysoperla_rufilabris"
+      }
     }
   ]
 }

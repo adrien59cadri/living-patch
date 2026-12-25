@@ -161,6 +161,9 @@ export const InteractionSchema = z
     targets: z.array(TaxonId).min(1, 'must have at least one target'),
     /** Only with several targets. 'any' = one is enough. 'all' = every one is needed. */
     fulfillment: z.enum(['any', 'all']).optional(),
+    /** Only when the claim is about one life stage: the name of a stage listed on that species. */
+    source_stage: z.string().min(1).optional(),
+    target_stage: z.string().min(1).optional(),
     strength: StrengthSchema,
     notes: z.string().min(1),
     confidence: ConfidenceSchema.optional(),
@@ -170,6 +173,9 @@ export const InteractionSchema = z
   .superRefine((value, ctx) => {
     if (value.fulfillment !== undefined && value.targets.length === 1) {
       ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'fulfillment needs more than one target' });
+    }
+    if (value.target_stage !== undefined && value.targets.length > 1) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'target_stage needs a single target' });
     }
     if (value.targets.includes(value.source)) {
       ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'a species cannot interact with itself' });

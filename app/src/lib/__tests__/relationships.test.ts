@@ -214,3 +214,18 @@ describe('resolveRelationGroups', () => {
     expect(resolved.some(r => !('isRelationGroup' in r) && r.species.id === 'plant_goldenrod')).toBe(true);
   });
 });
+
+describe('life stages', () => {
+  test('are shown from the point of view of the page', () => {
+    const lacewing = makeSpecies('insect_lacewing', 'insect');
+    const aphid = makeSpecies('insect_aphid', 'insect');
+    const speciesById = new Map([[lacewing.id, lacewing], [aphid.id, aphid]]);
+    const sym = { ...makeSymbiosis('predation', lacewing.id, [aphid.id]), source_stage: 'Larva' };
+    const bySpecies = new Map([[lacewing.id, [sym]], [aphid.id, [sym]]]);
+
+    const [fromLacewing] = getRelatedEntries(lacewing.id, bySpecies, new Map(), speciesById);
+    expect(fromLacewing).toMatchObject({ ownStage: 'Larva', partnerStage: undefined });
+    const [fromAphid] = getRelatedEntries(aphid.id, bySpecies, new Map(), speciesById);
+    expect(fromAphid).toMatchObject({ ownStage: undefined, partnerStage: 'Larva' });
+  });
+});

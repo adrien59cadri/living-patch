@@ -4832,6 +4832,165 @@
           "flowering",
           "seeding"
         ]
+      },
+      {
+        "taxon_id": "insect_broad-headed-sharpshooter",
+        "region": "northeast_pa",
+        "habitat": [
+          "field_edge",
+          "forest_edge",
+          "garden",
+          "riparian"
+        ],
+        "behavior": [
+          "xylem_feeder"
+        ],
+        "season": [
+          "summer",
+          "fall"
+        ],
+        "active_months": [
+          "Jun-Oct"
+        ],
+        "functional_description": "Large, brightly marked leafhopper (blue-green head, orange-red wing margins) in the 'sharpshooter' group (tribe Proconiini) — named for the fine jet of excess fluid nymphs and adults expel after filtering huge volumes of dilute xylem sap through the gut. Polyphagous xylem feeder on trees, shrubs, and herbaceous plants along NE PA field edges and woodland margins. Feeding and salivary secretions can transmit Xylella fastidiosa, the bacterium behind bacterial leaf scorch in oaks, sycamores, and other landscape trees. Preyed on by orb-weaver spiders, robber flies, and insectivorous songbirds."
+      },
+      {
+        "taxon_id": "insect_oleander-aphid",
+        "region": "northeast_pa",
+        "habitat": [
+          "wetland",
+          "riparian",
+          "wet_meadow",
+          "garden"
+        ],
+        "behavior": [
+          "colonial",
+          "host_specific",
+          "aposematic"
+        ],
+        "season": [
+          "summer",
+          "fall"
+        ],
+        "active_months": [
+          "Jun-Sep"
+        ],
+        "functional_description": "Bright yellow-orange aphid forming dense clonal colonies on stems, buds, and flower heads of milkweeds — Swamp Milkweed is a favored host alongside Common Milkweed. Reproduces by parthenogenesis (live-bearing females, no males needed); a single founder can seed a colony of hundreds within weeks. Sequesters cardenolide toxins from host sap, becoming distasteful to generalist predators. Introduced to North America with ornamental oleander plantings and now naturalized on native Asclepias continent-wide; heavy infestations can stunt stems and reduce seed pod production. Honeydew excretion attracts tending ants.",
+        "status": "nnna"
+      },
+      {
+        "taxon_id": "insect_aphid-parasitic-wasp",
+        "region": "northeast_pa",
+        "habitat": [
+          "field",
+          "field_edge",
+          "garden",
+          "wet_meadow"
+        ],
+        "behavior": [
+          "host_specific"
+        ],
+        "season": [
+          "spring",
+          "summer",
+          "fall"
+        ],
+        "active_months": [
+          "Apr-Oct"
+        ],
+        "functional_description": "Minute braconid wasp (subfamily Aphidiinae, ~2-3mm) with an exceptionally broad host range — over 100 aphid species, including Oleander Aphid colonies on milkweed. Female injects a single egg into a living aphid; the larva develops for 6-8 days as a koinobiont endoparasitoid (the aphid keeps feeding and moving while parasitized), then kills the host and hollows it into a swollen, papery 'mummy' to pupate inside. One of the most widely used biological control agents against aphid outbreaks worldwide.",
+        "life_stages": [
+          {
+            "icon": "🥚",
+            "name": "Egg",
+            "description": "Laid singly inside a living aphid via the female's ovipositor",
+            "months": [
+              "Apr-Oct"
+            ]
+          },
+          {
+            "icon": "🐛",
+            "name": "Larva",
+            "description": "Develops inside the still-feeding aphid host as a koinobiont endoparasitoid",
+            "months": [
+              "Apr-Oct"
+            ]
+          },
+          {
+            "icon": "🫘",
+            "name": "Pupa",
+            "description": "Aphid host killed and hollowed into a papery 'mummy'; wasp pupates inside",
+            "months": [
+              "Apr-Oct"
+            ]
+          },
+          {
+            "icon": "🐝",
+            "name": "Adult",
+            "description": "Free-flying female searches out and oviposits into new aphid hosts — the parasitizing act itself",
+            "months": [
+              "Apr-Oct"
+            ]
+          }
+        ]
+      },
+      {
+        "taxon_id": "insect_green-lacewing",
+        "region": "northeast_pa",
+        "habitat": [
+          "field",
+          "field_edge",
+          "garden",
+          "wet_meadow",
+          "forest_edge"
+        ],
+        "behavior": [
+          "larvae_aphid_predator",
+          "nocturnal"
+        ],
+        "season": [
+          "spring",
+          "summer",
+          "fall"
+        ],
+        "active_months": [
+          "Apr-Oct"
+        ],
+        "functional_description": "Delicate pale-green lacewing native to eastern North America; adults have lacy transparent wings and golden eyes. Larvae ('aphid lions') are the true predators — alligator-shaped, with sickle-shaped hollow jaws that inject digestive enzymes and drain prey, including Oleander Aphid colonies on milkweed, plus mites, thrips, whiteflies, and small caterpillars. A single larva can destroy an entire aphid colony before pupating. Adults feed mainly on nectar, pollen, and honeydew rather than prey. Widely reared and released commercially as a biological control agent.",
+        "life_stages": [
+          {
+            "icon": "🥚",
+            "name": "Egg",
+            "description": "Laid singly on a long silk stalk that deters ants and cannibalism",
+            "months": [
+              "Apr-Oct"
+            ]
+          },
+          {
+            "icon": "🐛",
+            "name": "Larva (Aphid Lion)",
+            "description": "Predatory — alligator-shaped, sickle-jawed hunter of aphids and other soft-bodied prey",
+            "months": [
+              "Apr-Oct"
+            ]
+          },
+          {
+            "icon": "🛡",
+            "name": "Pupa",
+            "description": "Silk cocoon, often spun on the underside of a leaf near the former aphid colony",
+            "months": [
+              "Jun-Oct"
+            ]
+          },
+          {
+            "icon": "🦋",
+            "name": "Adult",
+            "description": "Feeds mainly on nectar, pollen, and honeydew rather than prey",
+            "months": [
+              "May-Oct"
+            ]
+          }
+        ]
       }
     ],
     "taxonomic_groups": [
@@ -4980,15 +5139,6 @@
         ]
       },
       {
-        "verb": "raises_young_on",
-        "source": "insect_red-milkweed-beetle",
-        "targets": [
-          "plant_butterfly-weed"
-        ],
-        "strength": "incidental",
-        "notes": "T. melanurus (tuberosa specialist) and occasionally T. tetrophthalmus use Butterfly Weed."
-      },
-      {
         "verb": "eats_seeds",
         "source": "insect_large-milkweed-bug",
         "targets": [
@@ -5072,7 +5222,15 @@
           "plant_swamp-milkweed"
         ],
         "strength": "critical",
-        "notes": "B. impatiens and B. griseocollis are primary pollinators of Swamp Milkweed."
+        "notes": "B. impatiens and B. griseocollis are primary pollinators of Swamp Milkweed.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Swamp Milkweed (Asclepias incarnata), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/wetland/plants/sw_milkweed.htm",
+            "quote": "The flowers are very popular with many kinds of insects, including bumblebees…"
+          }
+        ]
       },
       {
         "verb": "pollinates",
@@ -5090,7 +5248,15 @@
           "plant_eastern-columbine"
         ],
         "strength": "important",
-        "notes": "Long-tongued bumble bee workers reach nectar in columbine spurs. Short-tongued bees rob through spur holes."
+        "notes": "Long-tongued bumble bee workers reach nectar in columbine spurs. Short-tongued bees rob through spur holes.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Wild Columbine (Aquilegia canadensis), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/woodland/plants/wild_columbine.htm",
+            "quote": "Bumblebees and the Ruby-Throated Hummingbird visit the flowers for nectar; bumblebees may also collect pollen for their larvae."
+          }
+        ]
       },
       {
         "verb": "pollinates",
@@ -5099,7 +5265,15 @@
           "plant_black-willow"
         ],
         "strength": "critical",
-        "notes": "Black Willow catkins (March–April) are critical first-of-spring pollen and nectar for emerging bumble bee queens before other plants open."
+        "notes": "Black Willow catkins (March–April) are critical first-of-spring pollen and nectar for emerging bumble bee queens before other plants open.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Black Willow (Salix nigra), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/bl_willow.htm",
+            "quote": "These floral visitors include honeybees, bumblebees…"
+          }
+        ]
       },
       {
         "verb": "pollinates",
@@ -5245,7 +5419,15 @@
           "bird_pileated-woodpecker"
         ],
         "strength": "important",
-        "notes": "Great Horned Owl uses abandoned Pileated Woodpecker cavities for nesting."
+        "notes": "Great Horned Owl uses abandoned Pileated Woodpecker cavities for nesting.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Pileated woodpecker",
+            "url": "https://en.wikipedia.org/wiki/Pileated_woodpecker",
+            "quote": "Owls and tree-nesting ducks may largely rely on holes made by pileateds to lay their nests."
+          }
+        ]
       },
       {
         "verb": "uses_home_made_by",
@@ -5273,7 +5455,20 @@
           "bird_red-tailed-hawk"
         ],
         "strength": "incidental",
-        "notes": "Great Horned Owl is the primary natural predator of Red-tailed Hawk — takes eggs, nestlings, and occasionally adults."
+        "notes": "Great Horned Owl is the primary natural predator of Red-tailed Hawk — takes eggs, nestlings, and occasionally adults.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Owls (Pennsylvania Game Commission)",
+            "url": "https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/owls",
+            "quote": "Great horned owls prey on opossums, rabbits … other owls and hawks…"
+          },
+          {
+            "title": "Red-tailed hawk",
+            "url": "https://en.wikipedia.org/wiki/Red-tailed_hawk",
+            "quote": "the owl is an occasional predator of red-tailed hawks themselves, of any age…"
+          }
+        ]
       },
       {
         "verb": "eats",
@@ -5299,7 +5494,15 @@
           "mammal_eastern-gray-squirrel"
         ],
         "strength": "incidental",
-        "notes": "Eastern Gray Squirrel is a significant prey item for Great Horned Owl, especially in winter."
+        "notes": "Eastern Gray Squirrel is a significant prey item for Great Horned Owl, especially in winter.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Owls (Pennsylvania Game Commission)",
+            "url": "https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/owls",
+            "quote": "Great horned owls prey on opossums, rabbits … squirrels…"
+          }
+        ]
       },
       {
         "verb": "eats",
@@ -5429,7 +5632,15 @@
           "plant_black-cherry"
         ],
         "strength": "incidental",
-        "notes": "Eastern Bluebird eats Black Cherry fruit in late summer and fall."
+        "notes": "Eastern Bluebird eats Black Cherry fruit in late summer and fall.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Wild Black Cherry (Prunus serotina), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/wb_cherry.htm",
+            "quote": "the fruits of Wild Black Cherry are very popular with many species of birds, including … Eastern Bluebird…"
+          }
+        ]
       },
       {
         "verb": "eats_fruit",
@@ -5489,7 +5700,15 @@
           "insect_monarch-butterfly"
         ],
         "strength": "incidental",
-        "notes": "Common Yellowthroat catches butterflies and other flying insects including occasional Monarch adults."
+        "notes": "Common Yellowthroat catches butterflies and other flying insects including occasional Monarch adults.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Geothlypis trichas, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Geothlypis_trichas/",
+            "quote": "adult and larval insects such as grasshoppers, dragonflies, beetles, butterflies…"
+          }
+        ]
       },
       {
         "verb": "raises_young_on",
@@ -5498,7 +5717,15 @@
           "group_milkweeds"
         ],
         "strength": "critical",
-        "notes": "All native PA Asclepias species — Poke Milkweed (forest shade), Whorled Milkweed (dry open), Four-leaved (woodland) — support Monarch larvae."
+        "notes": "All native PA Asclepias species — Poke Milkweed (forest shade), Whorled Milkweed (dry open), Four-leaved (woodland) — support Monarch larvae.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Danaus plexippus, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Danaus_plexippus/",
+            "quote": "the females lay their eggs on milkweed host plants…"
+          }
+        ]
       },
       {
         "verb": "uses_home_made_by",
@@ -5558,7 +5785,20 @@
           "plant_white-oak"
         ],
         "strength": "critical",
-        "notes": "Blue Jay is the primary long-distance disperser of White Oak acorns in NE PA. Carries up to 5 acorns in expandable throat pouch; transports them up to 1 mile from source trees. Forgotten caches germinate into new trees, regenerating oak stands across fragmented landscape (Pesendorfer et al. 2016)."
+        "notes": "Blue Jay is the primary long-distance disperser of White Oak acorns in NE PA. Carries up to 5 acorns in expandable throat pouch; transports them up to 1 mile from source trees. Forgotten caches germinate into new trees, regenerating oak stands across fragmented landscape (Pesendorfer et al. 2016).",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Jays Plant Acorns (University of California Oaks)",
+            "url": "https://ucanr.edu/site/uc-oaks/article/jays-plant-acorns",
+            "quote": "documented the oak planting abilities of eastern Blue Jays (Cyanocitta cristata)."
+          },
+          {
+            "title": "Blue jay",
+            "url": "https://en.wikipedia.org/wiki/Blue_jay",
+            "quote": "seeds and nuts, such as acorns, which it may hide to eat later…"
+          }
+        ]
       },
       {
         "verb": "spreads_seeds_of",
@@ -5567,7 +5807,20 @@
           "plant_northern-red-oak"
         ],
         "strength": "critical",
-        "notes": "Blue Jay caches Red Oak acorns over longer distances than squirrels. High-tannin acorns are stored deeper and longer — increasing germination probability. Blue Jays select canopy gaps and forest edges as cache sites, preferentially restoring fragmented stands."
+        "notes": "Blue Jay caches Red Oak acorns over longer distances than squirrels. High-tannin acorns are stored deeper and longer — increasing germination probability. Blue Jays select canopy gaps and forest edges as cache sites, preferentially restoring fragmented stands.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Jays Plant Acorns (University of California Oaks)",
+            "url": "https://ucanr.edu/site/uc-oaks/article/jays-plant-acorns",
+            "quote": "documented the oak planting abilities of eastern Blue Jays (Cyanocitta cristata)."
+          },
+          {
+            "title": "Blue jay",
+            "url": "https://en.wikipedia.org/wiki/Blue_jay",
+            "quote": "seeds and nuts, such as acorns, which it may hide to eat later…"
+          }
+        ]
       },
       {
         "verb": "spreads_seeds_of",
@@ -5627,7 +5880,15 @@
           "amphibian_american-bullfrog"
         ],
         "strength": "incidental",
-        "notes": "Mink is a significant predator of American Bullfrog along beaver ponds and stream edges; hunts at night along shorelines."
+        "notes": "Mink is a significant predator of American Bullfrog along beaver ponds and stream edges; hunts at night along shorelines.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Neovison vison, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Neovison_vison/",
+            "quote": "During the summer it consists of crayfish and small frogs…"
+          }
+        ]
       },
       {
         "verb": "eats",
@@ -5830,7 +6091,15 @@
           "insect_eastern-tent-caterpillar"
         ],
         "strength": "incidental",
-        "notes": "Great Crested Flycatcher takes large caterpillars including Eastern Tent Caterpillar during spring outbreaks — sallies from perch to grab crawling caterpillars from branches."
+        "notes": "Great Crested Flycatcher takes large caterpillars including Eastern Tent Caterpillar during spring outbreaks — sallies from perch to grab crawling caterpillars from branches.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Malacosoma americanum, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Malacosoma_americanum/",
+            "quote": "Birds are their most common predators and often destroy the tent…"
+          }
+        ]
       },
       {
         "verb": "eats",
@@ -5867,15 +6136,6 @@
         ]
       },
       {
-        "verb": "raises_young_on",
-        "source": "insect_bark-beetle",
-        "targets": [
-          "plant_black-cherry"
-        ],
-        "strength": "important",
-        "notes": "Engraver Bark Beetles (Ips spp.) colonize stressed, dying, or recently-dead Black Cherry trees. Larvae engrave characteristic gallery patterns under bark, girdling cambium and accelerating tree death. Mass outbreaks follow drought or ice damage."
-      },
-      {
         "verb": "eats",
         "source": "bird_pileated-woodpecker",
         "targets": [
@@ -5899,7 +6159,15 @@
           "insect_bark-beetle"
         ],
         "strength": "important",
-        "notes": "Downy Woodpecker forages on smaller bark beetle galleries near the bark surface — especially on smaller-diameter branches where Pileated cannot reach. Downy and Pileated partition the bark beetle resource by tree diameter and depth."
+        "notes": "Downy Woodpecker forages on smaller bark beetle galleries near the bark surface — especially on smaller-diameter branches where Pileated cannot reach. Downy and Pileated partition the bark beetle resource by tree diameter and depth.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Picoides pubescens, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Picoides_pubescens/",
+            "quote": "Beetles, weevils, ants, bugs, plant lice and caterpillars are among the insects eaten."
+          }
+        ]
       },
       {
         "verb": "eats",
@@ -5919,7 +6187,15 @@
           "insect_orb-weaver-spider"
         ],
         "strength": "incidental",
-        "notes": "Common Yellowthroat actively gleans spiders from vegetation and low shrubs — spiders are a consistent dietary item. Orb-weaver spiders in meadow edge habitat are frequently taken during the Yellowthroat's low foraging passes."
+        "notes": "Common Yellowthroat actively gleans spiders from vegetation and low shrubs — spiders are a consistent dietary item. Orb-weaver spiders in meadow edge habitat are frequently taken during the Yellowthroat's low foraging passes.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Geothlypis trichas, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Geothlypis_trichas/",
+            "quote": "adult and larval insects such as grasshoppers, dragonflies, beetles, butterflies, and spiders."
+          }
+        ]
       },
       {
         "verb": "raises_young_on",
@@ -5954,7 +6230,15 @@
           "insect_native-bumble-bees"
         ],
         "strength": "incidental",
-        "notes": "Eastern Kingbird's original name was 'Bee Martin' — it regularly captures large bees and wasps in aerial sallies. Bumble bees are taken along meadow edges and near beaver ponds. Kingbirds remove stingers by rubbing prey against a perch before swallowing."
+        "notes": "Eastern Kingbird's original name was 'Bee Martin' — it regularly captures large bees and wasps in aerial sallies. Bumble bees are taken along meadow edges and near beaver ponds. Kingbirds remove stingers by rubbing prey against a perch before swallowing.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Tyrannus tyrannus, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Tyrannus_tyrannus/",
+            "quote": "including bees and wasps (Hymenoptera)…"
+          }
+        ]
       },
       {
         "verb": "eats",
@@ -5990,7 +6274,15 @@
           "amphibian_spotted-salamander"
         ],
         "strength": "incidental",
-        "notes": "American Bullfrog is an opportunistic predator in shared wetland habitat — takes Spotted Salamander adults migrating to breeding pools, and consumes egg masses and larvae when they overlap with bullfrog foraging range."
+        "notes": "American Bullfrog is an opportunistic predator in shared wetland habitat — takes Spotted Salamander adults migrating to breeding pools, and consumes egg masses and larvae when they overlap with bullfrog foraging range.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Lithobates catesbeianus, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Lithobates_catesbeianus/",
+            "quote": "They usually eat snakes, worms, insects, crustaceans, frogs, tadpoles, and aquatic eggs of fish, frogs, insects, or salamanders."
+          }
+        ]
       },
       {
         "verb": "eats",
@@ -5999,7 +6291,15 @@
           "insect_eastern-tent-caterpillar"
         ],
         "strength": "incidental",
-        "notes": "Blue Jay preys on Eastern Tent Caterpillar larvae during mass outbreak years. Silk tent colonies on Black Cherry attract conspicuous predation — Blue Jays tear open tents and take caterpillars directly."
+        "notes": "Blue Jay preys on Eastern Tent Caterpillar larvae during mass outbreak years. Silk tent colonies on Black Cherry attract conspicuous predation — Blue Jays tear open tents and take caterpillars directly.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Malacosoma americanum, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Malacosoma_americanum/",
+            "quote": "Birds are their most common predators and often destroy the tent…"
+          }
+        ]
       },
       {
         "verb": "shelters_in",
@@ -6020,15 +6320,21 @@
         "notes": "Elk use hemlock stands as thermal cover during winter. Dense hemlock groves buffer wind and retain heat, reducing caloric costs for elk wintering in NE PA's northern ranges."
       },
       {
-        "verb": "eats_seeds",
+        "verb": "eats_plant",
         "source": "mammal_elk",
         "targets": [
-          "plant_white-oak",
           "plant_northern-red-oak"
         ],
-        "fulfillment": "any",
         "strength": "important",
-        "notes": "Elk consume acorns heavily during fall hyperphagia, competing with White-tailed Deer, Black Bear, turkeys, and squirrels for the same mast resource. Bull elk also strip bark from oak saplings during velvet rub in late summer, killing young trees."
+        "notes": "Elk browse the leaves and twigs of oaks.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Northern Red Oak (Quercus rubra), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/red_oak.html",
+            "quote": "The foliage and twigs of oaks are browsed by the White-tailed Deer and Elk…"
+          }
+        ]
       },
       {
         "verb": "competes_with",
@@ -6037,7 +6343,15 @@
           "mammal_white-tailed-deer"
         ],
         "strength": "incidental",
-        "notes": "Elk and White-tailed Deer compete for browse, grasses, and mast where ranges overlap at the edge of the PA elk range. Elk are dominant due to size; deer shift diet and space use in areas of high elk density."
+        "notes": "Elk and White-tailed Deer compete for browse, grasses, and mast where ranges overlap at the edge of the PA elk range. Elk are dominant due to size; deer shift diet and space use in areas of high elk density.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Cervus elaphus, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Cervus_elaphus/",
+            "quote": "Elk have a close association with white-tailed deer, sharing similar environments and similar habitats."
+          }
+        ]
       },
       {
         "verb": "eats",
@@ -6116,7 +6430,15 @@
           "plant_black-cherry"
         ],
         "strength": "important",
-        "notes": "Black Bear is a primary consumer and disperser of Black Cherry fruit in late summer. Bears climb trees, break branches, and consume fruit in quantity — dispersing seeds widely through scat."
+        "notes": "Black Bear is a primary consumer and disperser of Black Cherry fruit in late summer. Bears climb trees, break branches, and consume fruit in quantity — dispersing seeds widely through scat.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Wild Black Cherry (Prunus serotina), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/wb_cherry.htm",
+            "quote": "Mammals that feed on the fruits of this tree include the Gray Fox, American Red Fox, and American Black Bear…"
+          }
+        ]
       },
       {
         "verb": "eats_seeds",
@@ -6170,7 +6492,15 @@
         ],
         "fulfillment": "any",
         "strength": "important",
-        "notes": "Raccoon preys on frogs year-round wherever accessible, especially in shallow beaver ponds and stream edges. Washes prey in water before eating — characteristic foraging behavior at wetland margins."
+        "notes": "Raccoon preys on frogs year-round wherever accessible, especially in shallow beaver ponds and stream edges. Washes prey in water before eating — characteristic foraging behavior at wetland margins.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Procyon lotor, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Procyon_lotor/",
+            "quote": "Crayfish, insects, rodents, frogs, fish, and bird eggs are all possible components of a raccoon's diet."
+          }
+        ]
       },
       {
         "verb": "eats",
@@ -6196,7 +6526,15 @@
           "bird_pileated-woodpecker"
         ],
         "strength": "important",
-        "notes": "Raccoon dens in tree cavities excavated by Pileated Woodpecker. Large pileated cavities in older trees are preferred den sites, especially for nursing females in spring."
+        "notes": "Raccoon dens in tree cavities excavated by Pileated Woodpecker. Large pileated cavities in older trees are preferred den sites, especially for nursing females in spring.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Pileated woodpecker",
+            "url": "https://en.wikipedia.org/wiki/Pileated_woodpecker",
+            "quote": "Even mammals such as raccoons may use them."
+          }
+        ]
       },
       {
         "verb": "uses_home_made_by",
@@ -6205,7 +6543,20 @@
           "mammal_groundhog"
         ],
         "strength": "incidental",
-        "notes": "Raccoon uses abandoned Groundhog burrows as temporary dens, particularly in winter when seeking shelter below the frost line."
+        "notes": "Raccoon uses abandoned Groundhog burrows as temporary dens, particularly in winter when seeking shelter below the frost line.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Marmota monax, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Marmota_monax/",
+            "quote": "skunks, raccoons, opossums, foxes…"
+          },
+          {
+            "title": "Procyon lotor, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Procyon_lotor/",
+            "quote": "but may also use woodchuck burrows…"
+          }
+        ]
       },
       {
         "verb": "eats",
@@ -6265,7 +6616,15 @@
           "mammal_red-fox"
         ],
         "strength": "important",
-        "notes": "Eastern Coyote is the dominant competitor of Red Fox in NE PA. Coyotes actively displace foxes from core forest and meadow territories through direct aggression and territorial exclusion — a process called intraguild predation. Fox populations have retreated to suburban and human-edge habitats where coyote pressure is reduced."
+        "notes": "Eastern Coyote is the dominant competitor of Red Fox in NE PA. Coyotes actively displace foxes from core forest and meadow territories through direct aggression and territorial exclusion — a process called intraguild predation. Fox populations have retreated to suburban and human-edge habitats where coyote pressure is reduced.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Red fox",
+            "url": "https://en.wikipedia.org/wiki/Red_fox",
+            "quote": "The majority of aggressive encounters are initiated by coyotes…"
+          }
+        ]
       },
       {
         "verb": "eats",
@@ -6274,7 +6633,15 @@
           "mammal_eastern-gray-squirrel"
         ],
         "strength": "incidental",
-        "notes": "Eastern Coyote takes Eastern Gray Squirrels opportunistically, especially juveniles on the ground in late summer when dispersing from nests."
+        "notes": "Eastern Coyote takes Eastern Gray Squirrels opportunistically, especially juveniles on the ground in late summer when dispersing from nests.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Sciurus carolinensis, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Sciurus_carolinensis/",
+            "quote": "Eastern grey squirrels are preyed on by many predators, including American mink, other weasels, red foxes, bobcats, grey wolves, coyotes…"
+          }
+        ]
       },
       {
         "verb": "eats",
@@ -6283,7 +6650,15 @@
           "mammal_groundhog"
         ],
         "strength": "important",
-        "notes": "Groundhog is one of the largest prey items regularly taken by Red-tailed Hawk. Adult groundhogs (5–10 lbs) represent high-value prey; hawks hunt them from elevated perches overlooking meadows and field edges, diving onto young or distracted individuals."
+        "notes": "Groundhog is one of the largest prey items regularly taken by Red-tailed Hawk. Adult groundhogs (5–10 lbs) represent high-value prey; hawks hunt them from elevated perches overlooking meadows and field edges, diving onto young or distracted individuals.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Marmota monax, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Marmota_monax/",
+            "quote": "Known predators include gray wolves (Canis lupus) … hawks (Accipitridae)…"
+          }
+        ]
       },
       {
         "verb": "eats",
@@ -6326,7 +6701,15 @@
           "mammal_virginia-opossum"
         ],
         "strength": "incidental",
-        "notes": "Eastern Coyote occasionally preys on Virginia Opossum, particularly in winter when opossums are sluggish and vulnerable. Opossum's thanatosis response is ineffective against coyote."
+        "notes": "Eastern Coyote occasionally preys on Virginia Opossum, particularly in winter when opossums are sluggish and vulnerable. Opossum's thanatosis response is ineffective against coyote.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Didelphis virginiana, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Didelphis_virginiana/",
+            "quote": "Virginia opossums may be predated upon by a variety of species including owls, domestic dogs, coyotes…"
+          }
+        ]
       },
       {
         "verb": "eats",
@@ -6361,7 +6744,15 @@
           "mammal_groundhog"
         ],
         "strength": "incidental",
-        "notes": "Virginia Opossum regularly uses abandoned Groundhog burrows for temporary shelter and overwintering. Groundhog burrow systems provide critical below-frost-line refugia for opossums during winter cold snaps."
+        "notes": "Virginia Opossum regularly uses abandoned Groundhog burrows for temporary shelter and overwintering. Groundhog burrow systems provide critical below-frost-line refugia for opossums during winter cold snaps.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Marmota monax, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Marmota_monax/",
+            "quote": "skunks, raccoons, opossums, foxes…"
+          }
+        ]
       },
       {
         "verb": "uses_home_made_by",
@@ -6370,7 +6761,15 @@
           "mammal_groundhog"
         ],
         "strength": "incidental",
-        "notes": "Red Fox frequently enlarges and uses abandoned Groundhog burrows as natal dens for raising kits in spring."
+        "notes": "Red Fox frequently enlarges and uses abandoned Groundhog burrows as natal dens for raising kits in spring.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Marmota monax, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Marmota_monax/",
+            "quote": "skunks, raccoons, opossums, foxes…"
+          }
+        ]
       },
       {
         "verb": "shelters_in",
@@ -6406,7 +6805,15 @@
           "insect_eastern-tent-caterpillar"
         ],
         "strength": "important",
-        "notes": "Baltimore Oriole is one of the few songbirds that consistently eats hairy caterpillars — including Eastern Tent Caterpillar — that most birds avoid due to defensive hairs and chemical secretions. Orioles beat caterpillars against branches to remove the hairs before swallowing. During spring tent caterpillar outbreaks, orioles can significantly reduce colony size."
+        "notes": "Baltimore Oriole is one of the few songbirds that consistently eats hairy caterpillars — including Eastern Tent Caterpillar — that most birds avoid due to defensive hairs and chemical secretions. Orioles beat caterpillars against branches to remove the hairs before swallowing. During spring tent caterpillar outbreaks, orioles can significantly reduce colony size.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Icterus galbula, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Icterus_galbula/",
+            "quote": "They are an important predator of the nuisance forest tent caterpillar…"
+          }
+        ]
       },
       {
         "verb": "eats",
@@ -6415,7 +6822,20 @@
           "insect_eastern-tent-caterpillar"
         ],
         "strength": "incidental",
-        "notes": "Orchard Oriole also takes tent caterpillars opportunistically during spring outbreaks, using the same dehusking technique as Baltimore Oriole. Less frequent than Baltimore Oriole due to later arrival timing."
+        "notes": "Orchard Oriole also takes tent caterpillars opportunistically during spring outbreaks, using the same dehusking technique as Baltimore Oriole. Less frequent than Baltimore Oriole due to later arrival timing.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Malacosoma americanum, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Malacosoma_americanum/",
+            "quote": "Birds are their most common predators and often destroy the tent…"
+          },
+          {
+            "title": "Icterus spurius, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Icterus_spurius/",
+            "quote": "They are also predators of many other important agricultural pest species, including caterpillars…"
+          }
+        ]
       },
       {
         "verb": "pollinates",
@@ -6567,7 +6987,15 @@
           "plant_new-england-aster"
         ],
         "strength": "critical",
-        "notes": "New England Aster is one of the most critical late-season resources for native bumble bees. Queens foraging in September–October are building fat reserves and carbohydrate stores before founding next year's colony. Aster fields can support dozens of bumble bee species simultaneously. The bee-aster relationship is so synchronized that bumble bee colony survival rates in fall correlate with local aster patch availability."
+        "notes": "New England Aster is one of the most critical late-season resources for native bumble bees. Queens foraging in September–October are building fat reserves and carbohydrate stores before founding next year's colony. Aster fields can support dozens of bumble bee species simultaneously. The bee-aster relationship is so synchronized that bumble bee colony survival rates in fall correlate with local aster patch availability.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "New England Aster (Symphyotrichum novae-angliae), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/prairie/plantx/ne_asterx.htm",
+            "quote": "Among the long-tongued bees, are such visitors as bumblebees…"
+          }
+        ]
       },
       {
         "verb": "sips_nectar",
@@ -6636,7 +7064,15 @@
           "plant_pin-cherry"
         ],
         "strength": "critical",
-        "notes": "Pin Cherry is among the primary PA hosts for Eastern Tent Caterpillar in early successional habitat. The characteristic silk tents appear in Pin Cherry branch forks in April–May and can defoliate entire trees during peak outbreak years. Because Pin Cherry dominates disturbed patches, tent caterpillar outbreaks are especially conspicuous in recently cleared areas."
+        "notes": "Pin Cherry is among the primary PA hosts for Eastern Tent Caterpillar in early successional habitat. The characteristic silk tents appear in Pin Cherry branch forks in April–May and can defoliate entire trees during peak outbreak years. Because Pin Cherry dominates disturbed patches, tent caterpillar outbreaks are especially conspicuous in recently cleared areas.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Malacosoma americanum, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Malacosoma_americanum/",
+            "quote": "cherry trees such as black cherry (Prunus serotina), pin cherry (Prunus pensylvanica), and choke cherry (Prunus virginiana)."
+          }
+        ]
       },
       {
         "verb": "eats_fruit",
@@ -6663,7 +7099,15 @@
           "plant_chokecherry"
         ],
         "strength": "important",
-        "notes": "Chokecherry is a major PA host for Eastern Tent Caterpillar alongside Black Cherry and Pin Cherry. Tent caterpillar outbreaks in chokecherry thickets are common in NE PA riparian shrublands, where chokecherry often grows in dense stands that support large caterpillar populations."
+        "notes": "Chokecherry is a major PA host for Eastern Tent Caterpillar alongside Black Cherry and Pin Cherry. Tent caterpillar outbreaks in chokecherry thickets are common in NE PA riparian shrublands, where chokecherry often grows in dense stands that support large caterpillar populations.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Malacosoma americanum, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Malacosoma_americanum/",
+            "quote": "cherry trees such as black cherry (Prunus serotina), pin cherry (Prunus pensylvanica), and choke cherry (Prunus virginiana)."
+          }
+        ]
       },
       {
         "verb": "eats_fruit",
@@ -6672,7 +7116,15 @@
           "plant_chokecherry"
         ],
         "strength": "important",
-        "notes": "Chokecherry is a top-tier Cedar Waxwing food source — the dense, abundant fruit clusters are efficiently harvested by flocks. Waxwings disperse chokecherry seeds widely. Astringency from cyanogenic compounds that deter mammals actually attracts birds, which tolerate the compounds better."
+        "notes": "Chokecherry is a top-tier Cedar Waxwing food source — the dense, abundant fruit clusters are efficiently harvested by flocks. Waxwings disperse chokecherry seeds widely. Astringency from cyanogenic compounds that deter mammals actually attracts birds, which tolerate the compounds better.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Chokecherry (Prunus virginiana), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/chokecherry.html",
+            "quote": "the fruits of Chokecherry are very popular with various kinds of birds, including the Cedar Waxwing…"
+          }
+        ]
       },
       {
         "verb": "eats_fruit",
@@ -6681,7 +7133,15 @@
           "plant_chokecherry"
         ],
         "strength": "important",
-        "notes": "Black Bear is a major consumer of Chokecherry fruit in August–September. Bears break branches and strip clusters, tolerating the astringent compounds. Chokecherry provides high-carbohydrate fuel during fall hyperphagia when bears are building fat for winter denning."
+        "notes": "Black Bear is a major consumer of Chokecherry fruit in August–September. Bears break branches and strip clusters, tolerating the astringent compounds. Chokecherry provides high-carbohydrate fuel during fall hyperphagia when bears are building fat for winter denning.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Chokecherry (Prunus virginiana), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/chokecherry.html",
+            "quote": "These species include black bears…"
+          }
+        ]
       },
       {
         "verb": "pollinates",
@@ -6743,7 +7203,15 @@
           "insect_eastern-pondhawk"
         ],
         "strength": "incidental",
-        "notes": "Great Blue Herons occasionally capture large dragonflies including Eastern Pondhawk at the water surface or in emergent vegetation. Dragonflies are minor prey items compared to fish and frogs but are taken opportunistically during perching near pond edges."
+        "notes": "Great Blue Herons occasionally capture large dragonflies including Eastern Pondhawk at the water surface or in emergent vegetation. Dragonflies are minor prey items compared to fish and frogs but are taken opportunistically during perching near pond edges.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Ardea herodias, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Ardea_herodias/",
+            "quote": "but also includes frogs, salamanders, lizards, snakes, young birds, small mammals, shrimp, crabs, crayfish, dragonflies…"
+          }
+        ]
       },
       {
         "verb": "shelters_in",
@@ -6917,7 +7385,20 @@
         ],
         "fulfillment": "any",
         "strength": "important",
-        "notes": "White-footed Mouse is a major acorn consumer and scatter-hoarder. In mast years, mice cache thousands of acorns per individual, storing them in shallow soil caches for winter. Uncached or forgotten caches germinate — White-footed Mouse is an important secondary oak disperser after Blue Jay. High mouse densities during mast years are followed by Lyme disease nymph pulses the following spring as larval ticks fed on that fall's abundant mice."
+        "notes": "White-footed Mouse is a major acorn consumer and scatter-hoarder. In mast years, mice cache thousands of acorns per individual, storing them in shallow soil caches for winter. Uncached or forgotten caches germinate — White-footed Mouse is an important secondary oak disperser after Blue Jay. High mouse densities during mast years are followed by Lyme disease nymph pulses the following spring as larval ticks fed on that fall's abundant mice.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "White Oak (Quercus alba), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/white_oak.html",
+            "quote": "Mammals that feed on acorns include the Gray Fox, White-tailed Deer, Prairie Vole, Meadow Vole, White-footed Mouse…"
+          },
+          {
+            "title": "Northern Red Oak (Quercus rubra), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/red_oak.html",
+            "quote": "Many mammals also feed on acorns; this includes the Gray Fox, White-tailed Deer, Prairie Vole, Meadow Vole, White-footed Mouse…"
+          }
+        ]
       },
       {
         "verb": "eats",
@@ -6996,7 +7477,15 @@
           "fish_brook-trout"
         ],
         "strength": "important",
-        "notes": "American Mink is the primary mammalian predator of Brook Trout in NE PA cold-water streams. Mink dive and pursue fish in shallow riffles and pools — slender body and partially webbed feet make them effective aquatic hunters. Mink presence near cold headwater streams is an indirect indicator of healthy trout populations and stream quality."
+        "notes": "American Mink is the primary mammalian predator of Brook Trout in NE PA cold-water streams. Mink dive and pursue fish in shallow riffles and pools — slender body and partially webbed feet make them effective aquatic hunters. Mink presence near cold headwater streams is an indirect indicator of healthy trout populations and stream quality.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Neovison vison, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Neovison_vison/",
+            "quote": "Fish, ducks and other water fowl provide additional food choices."
+          }
+        ]
       },
       {
         "verb": "eats",
@@ -7022,7 +7511,15 @@
           "mammal_cottontail-rabbit"
         ],
         "strength": "important",
-        "notes": "Eastern Cottontail is a primary winter prey item for Red-tailed Hawk, especially when vole populations are low. Hawks hunt cottontails from elevated perches along field edges and brush piles, diving onto rabbits caught feeding in the open."
+        "notes": "Eastern Cottontail is a primary winter prey item for Red-tailed Hawk, especially when vole populations are low. Hawks hunt cottontails from elevated perches along field edges and brush piles, diving onto rabbits caught feeding in the open.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Buteo jamaicensis, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Buteo_jamaicensis/",
+            "quote": "eastern cottontail rabbits…"
+          }
+        ]
       },
       {
         "verb": "eats",
@@ -7031,7 +7528,15 @@
           "mammal_cottontail-rabbit"
         ],
         "strength": "critical",
-        "notes": "Eastern Cottontail is among the most important prey species for Great Horned Owl in NE PA. Owls hunt cottontails along forest edges, meadows, and brush piles throughout the night. Cottontail availability is a key driver of Great Horned Owl breeding success — nest initiation timing tracks cottontail winter density."
+        "notes": "Eastern Cottontail is among the most important prey species for Great Horned Owl in NE PA. Owls hunt cottontails along forest edges, meadows, and brush piles throughout the night. Cottontail availability is a key driver of Great Horned Owl breeding success — nest initiation timing tracks cottontail winter density.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Owls (Pennsylvania Game Commission)",
+            "url": "https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/owls",
+            "quote": "Great horned owls prey on opossums, rabbits…"
+          }
+        ]
       },
       {
         "verb": "eats",
@@ -7057,7 +7562,15 @@
           "mammal_cottontail-rabbit"
         ],
         "strength": "important",
-        "notes": "Eastern Cottontail is the primary lagomorph prey of Red Fox in NE PA. Foxes stalk rabbits through field edges and brush patches, relying on speed and agility in the final chase. Cottontail availability directly influences Red Fox kit survival and litter size."
+        "notes": "Eastern Cottontail is the primary lagomorph prey of Red Fox in NE PA. Foxes stalk rabbits through field edges and brush patches, relying on speed and agility in the final chase. Cottontail availability directly influences Red Fox kit survival and litter size.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Vulpes vulpes, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Vulpes_vulpes/",
+            "quote": "They mostly eat rodents, eastern cottontail rabbits…"
+          }
+        ]
       },
       {
         "verb": "eats",
@@ -7066,7 +7579,15 @@
           "amphibian_wood-frog"
         ],
         "strength": "important",
-        "notes": "Raccoon is a significant predator of Wood Frog during the brief late-winter breeding window. Raccoons learn to visit vernal pools when wood frogs call in late February–March, consuming egg masses, tadpoles, and adults. The explosive breeding aggregations make this a high-value, time-limited foraging opportunity."
+        "notes": "Raccoon is a significant predator of Wood Frog during the brief late-winter breeding window. Raccoons learn to visit vernal pools when wood frogs call in late February–March, consuming egg masses, tadpoles, and adults. The explosive breeding aggregations make this a high-value, time-limited foraging opportunity.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Lithobates sylvaticus, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Lithobates_sylvaticus/",
+            "quote": "Known Predators Garter snakes (genus Thamnophis) Ribbon snakes (Thamnophis sauritus) Northern water snakes (Nerodia sipedon) Herons (Ardeidae family) Raccoons (Procyon lotor)…"
+          }
+        ]
       },
       {
         "verb": "associates_with",
@@ -7152,7 +7673,15 @@
           "bird_northern-flicker"
         ],
         "strength": "important",
-        "notes": "Eastern Bluebird uses Northern Flicker cavities as nest sites in natural settings — Flicker excavations in dead trees at field edges provide alternatives to nest boxes where natural snags are retained in open woodland."
+        "notes": "Eastern Bluebird uses Northern Flicker cavities as nest sites in natural settings — Flicker excavations in dead trees at field edges provide alternatives to nest boxes where natural snags are retained in open woodland.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Sialia sialis, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Sialia_sialis/",
+            "quote": "Nests are constructed in trees within abandoned woodpecker holes or other cavities…"
+          }
+        ]
       },
       {
         "verb": "eats",
@@ -7323,7 +7852,15 @@
           "plant_goldenrod"
         ],
         "strength": "critical",
-        "notes": "Yellow Bumble Bee historically relied on Goldenrod as one of its most important late-summer pollen sources for colony development and gyne fattening. Its disappearance from PA by 2018 has reduced the diversity of bumble bees visiting goldenrod fields."
+        "notes": "Yellow Bumble Bee historically relied on Goldenrod as one of its most important late-summer pollen sources for colony development and gyne fattening. Its disappearance from PA by 2018 has reduced the diversity of bumble bees visiting goldenrod fields.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Bombus fervidus",
+            "url": "https://en.wikipedia.org/wiki/Bombus_fervidus",
+            "quote": "Species of plants visited include aster, black-eyed Susan, common milkweed, Queen Anne's lace, dandelions, bull thistle, goldenrod…"
+          }
+        ]
       },
       {
         "verb": "pollinates",
@@ -8198,6 +8735,3405 @@
             "title": "Trametes versicolor",
             "url": "https://en.wikipedia.org/wiki/Trametes_versicolor",
             "quote": "T. versicolor commonly grows in tiled layers in groups or rows on logs and stumps of deciduous trees."
+          }
+        ]
+      },
+      {
+        "verb": "drinks_sap",
+        "source": "insect_oleander-aphid",
+        "targets": [
+          "plant_swamp-milkweed",
+          "plant_common-milkweed"
+        ],
+        "fulfillment": "any",
+        "strength": "important",
+        "notes": "Oleander Aphid colonies feed on stem, bud, and flower-head sap of milkweeds; Swamp Milkweed is a favored host in wet meadows. Sequesters cardenolides from sap. Heavy colonies can stunt growth and reduce seed pod set."
+      },
+      {
+        "verb": "eats",
+        "source": "insect_green-lacewing",
+        "targets": [
+          "insect_oleander-aphid"
+        ],
+        "source_stage": "Larva (Aphid Lion)",
+        "strength": "important",
+        "notes": "Green Lacewing larvae ('aphid lions') — not the nectar-feeding adults — are voracious predators of Oleander Aphid colonies on milkweed, each destroying an entire colony before pupating. A key natural check on aphid outbreaks."
+      },
+      {
+        "verb": "parasitizes",
+        "source": "insect_aphid-parasitic-wasp",
+        "targets": [
+          "insect_oleander-aphid"
+        ],
+        "source_stage": "Adult",
+        "strength": "important",
+        "notes": "Female wasps oviposit single eggs into living Oleander Aphids; the larva develops inside as an endoparasitoid, eventually killing and mummifying the host. Major natural regulator of aphid colonies on milkweed.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Lysiphlebus testaceipes",
+            "url": "https://en.wikipedia.org/wiki/Lysiphlebus_testaceipes",
+            "quote": "L. testaceipes can utilize numerous species of aphids as hosts…"
+          }
+        ]
+      },
+      {
+        "verb": "competes_with",
+        "source": "insect_aphid-parasitic-wasp",
+        "targets": [
+          "insect_green-lacewing"
+        ],
+        "source_stage": "Larva",
+        "target_stage": "Larva (Aphid Lion)",
+        "strength": "incidental",
+        "notes": "Wasp and lacewing larvae both exploit the same Oleander Aphid colonies as a shared food source; heavy parasitism can reduce prey available to lacewing larvae, though the two act as complementary rather than directly competing biological control agents."
+      },
+      {
+        "verb": "eats",
+        "source": "insect_orb-weaver-spider",
+        "targets": [
+          "insect_broad-headed-sharpshooter"
+        ],
+        "strength": "incidental",
+        "notes": "Orb-weaver webs in field-edge and woodland-margin vegetation opportunistically intercept sharpshooters and other leafhoppers moving between host plants."
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "mammal_meadow-vole",
+        "targets": [
+          "plant_white-oak"
+        ],
+        "strength": "incidental",
+        "notes": "Meadow Voles feed on the acorns, a rich autumn food.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "White Oak (Quercus alba), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/white_oak.html",
+            "quote": "Mammals that feed on acorns include the Gray Fox, White-tailed Deer, Prairie Vole, Meadow Vole…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "mammal_virginia-opossum",
+        "targets": [
+          "plant_white-oak"
+        ],
+        "strength": "incidental",
+        "notes": "Virginia Opossums feed on the acorns, a rich autumn food.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "White Oak (Quercus alba), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/white_oak.html",
+            "quote": "Mammals that feed on acorns include the Gray Fox, White-tailed Deer, Prairie Vole, Meadow Vole, White-footed Mouse, Virginia Opossum…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "mammal_raccoon",
+        "targets": [
+          "plant_white-oak"
+        ],
+        "strength": "incidental",
+        "notes": "Raccoons feed on the acorns, a rich autumn food.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "White Oak (Quercus alba), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/white_oak.html",
+            "quote": "Mammals that feed on acorns include the Gray Fox, White-tailed Deer, Prairie Vole, Meadow Vole, White-footed Mouse, Virginia Opossum, Raccoon…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "mammal_white-tailed-deer",
+        "targets": [
+          "plant_northern-red-oak"
+        ],
+        "strength": "important",
+        "notes": "White-tailed Deers feed on the acorns, a rich autumn food.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Northern Red Oak (Quercus rubra), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/red_oak.html",
+            "quote": "Many mammals also feed on acorns; this includes the Gray Fox, White-tailed Deer…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "mammal_meadow-vole",
+        "targets": [
+          "plant_northern-red-oak"
+        ],
+        "strength": "incidental",
+        "notes": "Meadow Voles feed on the acorns, a rich autumn food.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Northern Red Oak (Quercus rubra), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/red_oak.html",
+            "quote": "Many mammals also feed on acorns; this includes the Gray Fox, White-tailed Deer, Prairie Vole, Meadow Vole…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "mammal_virginia-opossum",
+        "targets": [
+          "plant_northern-red-oak"
+        ],
+        "strength": "incidental",
+        "notes": "Virginia Opossums feed on the acorns, a rich autumn food.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Northern Red Oak (Quercus rubra), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/red_oak.html",
+            "quote": "Many mammals also feed on acorns; this includes the Gray Fox, White-tailed Deer, Prairie Vole, Meadow Vole, White-footed Mouse, Virginia Opossum…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "mammal_raccoon",
+        "targets": [
+          "plant_northern-red-oak"
+        ],
+        "strength": "incidental",
+        "notes": "Raccoons feed on the acorns, a rich autumn food.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Northern Red Oak (Quercus rubra), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/red_oak.html",
+            "quote": "Many mammals also feed on acorns; this includes the Gray Fox, White-tailed Deer, Prairie Vole, Meadow Vole, White-footed Mouse, Virginia Opossum, Raccoon…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_cottontail-rabbit",
+        "targets": [
+          "plant_white-oak"
+        ],
+        "strength": "incidental",
+        "notes": "Gnaws the bark and twigs of saplings.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "White Oak (Quercus alba), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/white_oak.html",
+            "quote": "the Cottontail Rabbit gnaws on the bark and twigs of saplings…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_cottontail-rabbit",
+        "targets": [
+          "plant_northern-red-oak"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the bark of saplings.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Northern Red Oak (Quercus rubra), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/red_oak.html",
+            "quote": "the bark of saplings are eaten by the Cottontail Rabbit…"
+          }
+        ]
+      },
+      {
+        "verb": "nests_in",
+        "source": "bird_baltimore-oriole",
+        "targets": [
+          "plant_white-oak"
+        ],
+        "strength": "incidental",
+        "notes": "One of the trees that orioles choose for their hanging nests.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "White Oak (Quercus alba), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/white_oak.html",
+            "quote": "Some species of birds use these trees as nesting sites, including … Baltimore Oriole…"
+          }
+        ]
+      },
+      {
+        "verb": "shelters_in",
+        "source": "mammal_big-brown-bat",
+        "targets": [
+          "plant_white-oak"
+        ],
+        "strength": "incidental",
+        "notes": "Roosts by day in oaks, and females raise young there in colonies.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "White Oak (Quercus alba), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/white_oak.html",
+            "quote": "Many kinds of bats use White Oak and other oak trees as roost sites or sites for maternal colonies, including the Big Brown Bat…"
+          }
+        ]
+      },
+      {
+        "verb": "shelters_in",
+        "source": "mammal_little-brown-bat",
+        "targets": [
+          "plant_white-oak"
+        ],
+        "strength": "important",
+        "notes": "Roosts by day in oaks, and females raise young there in colonies.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "White Oak (Quercus alba), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/white_oak.html",
+            "quote": "Many kinds of bats use White Oak and other oak trees as roost sites or sites for maternal colonies, including the Big Brown Bat, Eastern Red Bat, Little Brown Bat…"
+          }
+        ]
+      },
+      {
+        "verb": "shelters_in",
+        "source": "mammal_northern-long-eared-bat",
+        "targets": [
+          "plant_white-oak"
+        ],
+        "strength": "important",
+        "notes": "Roosts by day in oaks, and females raise young there in colonies.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "White Oak (Quercus alba), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/white_oak.html",
+            "quote": "Many kinds of bats use White Oak and other oak trees as roost sites or sites for maternal colonies, including the Big Brown Bat, Eastern Red Bat, Little Brown Bat, Northern Long-eared Bat…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_wood-duck",
+        "targets": [
+          "plant_white-oak"
+        ],
+        "strength": "important",
+        "notes": "Acorns are a main part of the diet.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Aix sponsa, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Aix_sponsa/",
+            "quote": "The majority of their food includes acorns…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "mammal_allegheny-woodrat",
+        "targets": [
+          "plant_white-oak"
+        ],
+        "strength": "important",
+        "notes": "Stores acorns for winter.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Neotoma magister, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Neotoma_magister/",
+            "quote": "Acorns are also very important to Allegheny woodrats…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "mammal_allegheny-woodrat",
+        "targets": [
+          "plant_northern-red-oak"
+        ],
+        "strength": "important",
+        "notes": "Stores acorns for winter.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Neotoma magister, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Neotoma_magister/",
+            "quote": "Acorns are also very important to Allegheny woodrats…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_blue-jay",
+        "targets": [
+          "plant_northern-red-oak"
+        ],
+        "strength": "important",
+        "notes": "Eats the acorns, and buries many more than it finds again.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Northern Red Oak (Quercus rubra), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/red_oak.html",
+            "quote": "The acorns of these trees are a source of food to several kinds of birds, including ducks, crows, bluejays…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_white-tailed-deer",
+        "targets": [
+          "plant_black-willow"
+        ],
+        "strength": "incidental",
+        "notes": "White-tailed Deers feed on willow twigs, bark, leaves or catkins.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Black Willow (Salix nigra), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/bl_willow.htm",
+            "quote": "Mammals that use Black Willow and other willow species as a source of food include the American Beaver (wood, bark), American Moose and White-tailed Deer (twigs, foliage)…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_meadow-vole",
+        "targets": [
+          "plant_black-willow"
+        ],
+        "strength": "incidental",
+        "notes": "Meadow Voles feed on willow twigs, bark, leaves or catkins.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Black Willow (Salix nigra), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/bl_willow.htm",
+            "quote": "Mammals that use Black Willow and other willow species as a source of food include the American Beaver (wood, bark), American Moose and White-tailed Deer (twigs, foliage), Prairie Vole and Meadow Vole (catkins, foliage)…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_cottontail-rabbit",
+        "targets": [
+          "plant_black-willow"
+        ],
+        "strength": "incidental",
+        "notes": "Eastern Cottontails feed on willow twigs, bark, leaves or catkins.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Black Willow (Salix nigra), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/bl_willow.htm",
+            "quote": "Mammals that use Black Willow and other willow species as a source of food include … Cottontail Rabbit (bark)…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_black-bear",
+        "targets": [
+          "plant_black-willow"
+        ],
+        "strength": "incidental",
+        "notes": "American Black Bears feed on willow twigs, bark, leaves or catkins.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Black Willow (Salix nigra), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/bl_willow.htm",
+            "quote": "Mammals that use Black Willow and other willow species as a source of food include … American Black Bear (buds, catkins, l…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_blue-jay",
+        "targets": [
+          "plant_black-cherry"
+        ],
+        "strength": "incidental",
+        "notes": "Blue Jays eat the cherries in late summer.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Wild Black Cherry (Prunus serotina), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/wb_cherry.htm",
+            "quote": "the fruits of Wild Black Cherry are very popular with many species of birds, including the Rose-breasted Grosbeak, Blue Jay…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_northern-flicker",
+        "targets": [
+          "plant_black-cherry"
+        ],
+        "strength": "incidental",
+        "notes": "Northern Flickers eat the cherries in late summer.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Wild Black Cherry (Prunus serotina), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/wb_cherry.htm",
+            "quote": "the fruits of Wild Black Cherry are very popular with many species of birds, including … Northern Flicker…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_pileated-woodpecker",
+        "targets": [
+          "plant_black-cherry"
+        ],
+        "strength": "incidental",
+        "notes": "Pileated Woodpeckers eat the cherries in late summer.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Wild Black Cherry (Prunus serotina), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/wb_cherry.htm",
+            "quote": "the fruits of Wild Black Cherry are very popular with many species of birds, including … Pileated Woodpecker…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_downy-woodpecker",
+        "targets": [
+          "plant_black-cherry"
+        ],
+        "strength": "incidental",
+        "notes": "Downy Woodpeckers eat the cherries in late summer.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Wild Black Cherry (Prunus serotina), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/wb_cherry.htm",
+            "quote": "the fruits of Wild Black Cherry are very popular with many species of birds, including … Downy Woodpecker…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_eastern-kingbird",
+        "targets": [
+          "plant_black-cherry"
+        ],
+        "strength": "incidental",
+        "notes": "Eastern Kingbirds eat the cherries in late summer.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Wild Black Cherry (Prunus serotina), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/wb_cherry.htm",
+            "quote": "the fruits of Wild Black Cherry are very popular with many species of birds, including … Eastern Kingbird…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "mammal_red-fox",
+        "targets": [
+          "plant_black-cherry"
+        ],
+        "strength": "incidental",
+        "notes": "Red Foxes eat the fallen cherries.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Wild Black Cherry (Prunus serotina), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/wb_cherry.htm",
+            "quote": "Mammals that feed on the fruits of this tree include the Gray Fox, American Red Fox…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "mammal_white-footed-mouse",
+        "targets": [
+          "plant_black-cherry"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the cherries and stores the pits for winter.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Wild Black Cherry (Prunus serotina), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/wb_cherry.htm",
+            "quote": "White-footed Mouse, eat the fruits and gather their pits for long-term storage…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_white-tailed-deer",
+        "targets": [
+          "plant_black-cherry"
+        ],
+        "strength": "incidental",
+        "notes": "Sometimes browses the leaves and twigs.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Wild Black Cherry (Prunus serotina), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/wb_cherry.htm",
+            "quote": "White-tailed Deer sometimes browse on the leaves and twigs…"
+          }
+        ]
+      },
+      {
+        "verb": "shelters_in",
+        "source": "mammal_northern-long-eared-bat",
+        "targets": [
+          "plant_black-cherry"
+        ],
+        "strength": "incidental",
+        "notes": "Uses the tree as a summer roost.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Wild Black Cherry (Prunus serotina), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/wb_cherry.htm",
+            "quote": "Wild Black Cherry functions as a roost tree for some species of bats, including the Hoary Bat (Lasiurus cinereus) and Northern Long-eared Bat…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_northern-cardinal",
+        "targets": [
+          "plant_chokecherry"
+        ],
+        "strength": "incidental",
+        "notes": "Northern Cardinals eat the fruit in summer.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Chokecherry (Prunus virginiana), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/chokecherry.html",
+            "quote": "the fruits of Chokecherry are very popular with various kinds of birds, including the Cedar Waxwing, Northern Cardinal…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_blue-jay",
+        "targets": [
+          "plant_chokecherry"
+        ],
+        "strength": "incidental",
+        "notes": "Blue Jays eat the fruit in summer.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Chokecherry (Prunus virginiana), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/chokecherry.html",
+            "quote": "the fruits of Chokecherry are very popular with various kinds of birds, including the Cedar Waxwing, Northern Cardinal, Scarlet Tanager, Blue Jay…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_baltimore-oriole",
+        "targets": [
+          "plant_chokecherry"
+        ],
+        "strength": "incidental",
+        "notes": "Baltimore Orioles eat the fruit in summer.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Chokecherry (Prunus virginiana), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/chokecherry.html",
+            "quote": "the fruits of Chokecherry are very popular with various kinds of birds, including the Cedar Waxwing, Northern Cardinal, Scarlet Tanager, Blue Jay, Song Sparrow, White-crowned Sparrow, American Goldfinch, Baltimore Oriole…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_eastern-bluebird",
+        "targets": [
+          "plant_chokecherry"
+        ],
+        "strength": "incidental",
+        "notes": "Eastern Bluebirds eat the fruit in summer.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Chokecherry (Prunus virginiana), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/chokecherry.html",
+            "quote": "the fruits of Chokecherry are very popular with various kinds of birds, including … Eastern Bluebird…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_eastern-kingbird",
+        "targets": [
+          "plant_chokecherry"
+        ],
+        "strength": "incidental",
+        "notes": "Eastern Kingbirds eat the fruit in summer.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Chokecherry (Prunus virginiana), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/chokecherry.html",
+            "quote": "the fruits of Chokecherry are very popular with various kinds of birds, including … Eastern Kingbird…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_orchard-oriole",
+        "targets": [
+          "plant_chokecherry"
+        ],
+        "strength": "incidental",
+        "notes": "Turns to ripe fruit such as chokecherries around the autumn migration.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Icterus spurius, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Icterus_spurius/",
+            "quote": "their diet incorporates more ripe fruits and berries such as mulberries and chokecherries…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "mammal_white-footed-mouse",
+        "targets": [
+          "plant_chokecherry"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the fruit and carries off the pits to eat later.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Chokecherry (Prunus virginiana), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/chokecherry.html",
+            "quote": "These species include black bears, foxes, tree squirrels, rabbits, and white-footed mice…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_wood-duck",
+        "targets": [
+          "plant_american-beech"
+        ],
+        "strength": "important",
+        "notes": "Wood Ducks eat beechnuts, an important food in the years when beeches fruit heavily.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "American Beech (Fagus grandifolia), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/am_beech.htm",
+            "quote": "They are an important source of food to some bird species, including the Wood Duck…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_blue-jay",
+        "targets": [
+          "plant_american-beech"
+        ],
+        "strength": "important",
+        "notes": "Blue Jays eat beechnuts, an important food in the years when beeches fruit heavily.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "American Beech (Fagus grandifolia), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/am_beech.htm",
+            "quote": "They are an important source of food to some bird species, including the Wood Duck, Passenger Pigeon (now extinct), Blue Jay…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_pileated-woodpecker",
+        "targets": [
+          "plant_american-beech"
+        ],
+        "strength": "important",
+        "notes": "Pileated Woodpeckers eat beechnuts, an important food in the years when beeches fruit heavily.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "American Beech (Fagus grandifolia), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/am_beech.htm",
+            "quote": "They are an important source of food to some bird species, including the Wood Duck, Passenger Pigeon (now extinct), Blue Jay, Rusty Blackbird, Common Grackle, Tufted Titmouse, Ruffed Grouse, Wild Turkey, Pileated Woodpecker…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_white-breasted-nuthatch",
+        "targets": [
+          "plant_american-beech"
+        ],
+        "strength": "important",
+        "notes": "White-breasted Nuthatchs eat beechnuts, an important food in the years when beeches fruit heavily.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "American Beech (Fagus grandifolia), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/am_beech.htm",
+            "quote": "They are an important source of food to some bird species, including … White-breasted Nuthatch…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "mammal_white-footed-mouse",
+        "targets": [
+          "plant_american-beech"
+        ],
+        "strength": "incidental",
+        "notes": "White-footed Mice eat the beechnuts in autumn.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "American Beech (Fagus grandifolia), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/am_beech.htm",
+            "quote": "Among mammals, beechnuts are eaten by the Gray Fox, White-footed Mouse…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "mammal_raccoon",
+        "targets": [
+          "plant_american-beech"
+        ],
+        "strength": "incidental",
+        "notes": "Raccoons eat the beechnuts in autumn.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "American Beech (Fagus grandifolia), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/am_beech.htm",
+            "quote": "Among mammals, beechnuts are eaten by the Gray Fox, White-footed Mouse, Deer Mouse, American Porcupine, Raccoon…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "mammal_eastern-gray-squirrel",
+        "targets": [
+          "plant_american-beech"
+        ],
+        "strength": "important",
+        "notes": "Eastern Gray Squirrels eat the beechnuts in autumn.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "American Beech (Fagus grandifolia), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/am_beech.htm",
+            "quote": "Among mammals, beechnuts are eaten by the Gray Fox, White-footed Mouse, Deer Mouse, American Porcupine, Raccoon, American Black Bear, Southern Flying Squirrel, Eastern Gray Squirrel…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_elk",
+        "targets": [
+          "plant_american-beech"
+        ],
+        "strength": "incidental",
+        "notes": "Browses the leaves and twigs.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "American Beech (Fagus grandifolia), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/am_beech.htm",
+            "quote": "The leaves and twigs of this tree are browsed by the American Moose and Elk…"
+          }
+        ]
+      },
+      {
+        "verb": "shelters_in",
+        "source": "mammal_big-brown-bat",
+        "targets": [
+          "plant_american-beech"
+        ],
+        "strength": "incidental",
+        "notes": "Sometimes roosts in the tree.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "American Beech (Fagus grandifolia), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/am_beech.htm",
+            "quote": "This tree is sometimes used as a roost site for Rafinesque's Big-eared Bat and the Big Brown Bat…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_black-capped-chickadee",
+        "targets": [
+          "plant_eastern-hemlock"
+        ],
+        "strength": "important",
+        "notes": "Black-capped Chickadees eat the seeds from the small cones.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Eastern Hemlock (Tsuga canadensis), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/east_hemlock.htm",
+            "quote": "Its seeds are eaten by such birds as the Dark-eyed Junco, Red Crossbill, White-winged Crossbill, Pine Siskin, American Goldfinch, Black-capped Chickadee…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_northern-flicker",
+        "targets": [
+          "plant_eastern-hemlock"
+        ],
+        "strength": "incidental",
+        "notes": "Northern Flickers eat the seeds from the small cones.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Eastern Hemlock (Tsuga canadensis), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/east_hemlock.htm",
+            "quote": "Its seeds are eaten by such birds as the Dark-eyed Junco, Red Crossbill, White-winged Crossbill, Pine Siskin, American Goldfinch, Black-capped Chickadee, and Northern Flicker…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_white-tailed-deer",
+        "targets": [
+          "plant_eastern-hemlock"
+        ],
+        "strength": "important",
+        "notes": "Browses the leaves and twigs. Heavy browsing can stop young hemlocks from growing up.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Eastern Hemlock (Tsuga canadensis), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/east_hemlock.htm",
+            "quote": "White-tailed Deer browse on the leaves and twigs of Eastern Hemlock…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "mammal_white-footed-mouse",
+        "targets": [
+          "plant_eastern-hemlock"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the seeds.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Eastern Hemlock (Tsuga canadensis), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/east_hemlock.htm",
+            "quote": "the White-footed Mouse and Deer Mouse eat its seeds…"
+          }
+        ]
+      },
+      {
+        "verb": "shelters_in",
+        "source": "bird_blue-jay",
+        "targets": [
+          "plant_eastern-hemlock"
+        ],
+        "strength": "incidental",
+        "notes": "Uses the dense evergreen branches for cover and nesting.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Eastern Hemlock (Tsuga canadensis), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/east_hemlock.htm",
+            "quote": "it provides good cover and nesting habitat for many kinds of birds, including the Red-shouldered Hawk, Red Crossbill and White-winged Crossbill, Blue Jay…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_elk",
+        "targets": [
+          "plant_eastern-hemlock"
+        ],
+        "strength": "incidental",
+        "notes": "Browses hemlock along with many other trees and shrubs.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Cervus elaphus, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Cervus_elaphus/",
+            "quote": "eastern hemlock, sumac, jack pine…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_wood-duck",
+        "targets": [
+          "plant_eastern-white-pine"
+        ],
+        "strength": "incidental",
+        "notes": "Wood Ducks eat the seeds.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Eastern White Pine (Pinus strobus), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/white_pine.htm",
+            "quote": "Bird species that eat the seeds of White Pine include the Wood Duck…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_northern-cardinal",
+        "targets": [
+          "plant_eastern-white-pine"
+        ],
+        "strength": "incidental",
+        "notes": "Northern Cardinals eat the seeds.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Eastern White Pine (Pinus strobus), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/white_pine.htm",
+            "quote": "Bird species that eat the seeds of White Pine include the Wood Duck, Northern Cardinal…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_black-capped-chickadee",
+        "targets": [
+          "plant_eastern-white-pine"
+        ],
+        "strength": "incidental",
+        "notes": "Black-capped Chickadees eat the seeds.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Eastern White Pine (Pinus strobus), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/white_pine.htm",
+            "quote": "Bird species that eat the seeds of White Pine include the Wood Duck, Northern Cardinal, Chipping Sparrow, Evening Grosbeak, Pine Siskin, Common Grackle, Bobwhite Quail, Wild Turkey, Ring-necked Pheasant, Black-capped Chickadee…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_pileated-woodpecker",
+        "targets": [
+          "plant_eastern-white-pine"
+        ],
+        "strength": "incidental",
+        "notes": "Pileated Woodpeckers eat the seeds.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Eastern White Pine (Pinus strobus), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/white_pine.htm",
+            "quote": "Bird species that eat the seeds of White Pine include … Pileated Woodpecker…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_white-breasted-nuthatch",
+        "targets": [
+          "plant_eastern-white-pine"
+        ],
+        "strength": "incidental",
+        "notes": "White-breasted Nuthatchs eat the seeds.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Eastern White Pine (Pinus strobus), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/white_pine.htm",
+            "quote": "Bird species that eat the seeds of White Pine include … White-breasted Nuthatch…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_white-tailed-deer",
+        "targets": [
+          "plant_eastern-white-pine"
+        ],
+        "strength": "incidental",
+        "notes": "Browses the twigs and needles, mostly in winter.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Eastern White Pine (Pinus strobus), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/white_pine.htm",
+            "quote": "This includes the White-tailed Deer (twigs, foliage)…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_cottontail-rabbit",
+        "targets": [
+          "plant_eastern-white-pine"
+        ],
+        "strength": "incidental",
+        "notes": "Eats small saplings.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Eastern White Pine (Pinus strobus), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/white_pine.htm",
+            "quote": "Cottontail Rabbit (small saplings)…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "mammal_white-footed-mouse",
+        "targets": [
+          "plant_eastern-white-pine"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the seeds.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Eastern White Pine (Pinus strobus), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/white_pine.htm",
+            "quote": "White-footed Mouse (seeds)…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "mammal_eastern-gray-squirrel",
+        "targets": [
+          "plant_eastern-white-pine"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the seeds from the cones.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Eastern White Pine (Pinus strobus), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/white_pine.htm",
+            "quote": "Eastern Gray Squirrel (seeds)…"
+          }
+        ]
+      },
+      {
+        "verb": "raises_young_on",
+        "source": "insect_bark-beetle",
+        "targets": [
+          "plant_eastern-white-pine"
+        ],
+        "strength": "important",
+        "notes": "Bark beetles breed under the bark of weakened or fallen pines.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Eastern White Pine (Pinus strobus), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/white_pine.htm",
+            "quote": "Insects that feed destructively on White Pine and other pine trees (Pinus spp.) include wood-boring larvae of long-horned beetles, larvae of bark beetles…"
+          },
+          {
+            "title": "Ips pini",
+            "url": "https://en.wikipedia.org/wiki/Ips_pini",
+            "quote": "with a particular association to conifer trees of smaller diameters…"
+          }
+        ]
+      },
+      {
+        "verb": "shelters_in",
+        "source": "mammal_little-brown-bat",
+        "targets": [
+          "plant_eastern-white-pine"
+        ],
+        "strength": "incidental",
+        "notes": "Roosts by day in cavities and under loose bark.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Eastern White Pine (Pinus strobus), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/white_pine.htm",
+            "quote": "exfoliated bark, or cavities of this tree as roost sites during the day include the Silver-haired Bat and Little Brown Bat…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_black-capped-chickadee",
+        "targets": [
+          "plant_norway-spruce"
+        ],
+        "strength": "incidental",
+        "notes": "Eats spruce seeds.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Norway Spruce (Picea abies), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/nor_spruce.html",
+            "quote": "The seeds of spruce trees are eaten by such birds as the Red Crossbill, White-winged Crossbill, Red-breasted Nuthatch, Evening Grosbeak, Pine Siskin, Black-capped Chickadee…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "mammal_eastern-gray-squirrel",
+        "targets": [
+          "plant_norway-spruce"
+        ],
+        "strength": "incidental",
+        "notes": "Eats spruce seeds.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Norway Spruce (Picea abies), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/nor_spruce.html",
+            "quote": "Some tree squirrels, such as the Eastern Gray Squirrel and especially the American Red Squirrel, also eat the seeds…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_white-tailed-deer",
+        "targets": [
+          "plant_norway-spruce"
+        ],
+        "strength": "incidental",
+        "notes": "Browses spruce a little when better food is scarce.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Norway Spruce (Picea abies), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/nor_spruce.html",
+            "quote": "The foliage and twigs are browsed by the American Moose and White-tailed Deer to some extent…"
+          }
+        ]
+      },
+      {
+        "verb": "shelters_in",
+        "source": "mammal_northern-long-eared-bat",
+        "targets": [
+          "plant_bitternut-hickory"
+        ],
+        "strength": "incidental",
+        "notes": "Sometimes roosts in mature hickories in summer.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Bitternut Hickory (Carya cordiformis), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/btnt_hickory.html",
+            "quote": "Mature hickory trees are used occasionally as summer roost sites for various bats, including the Eastern Red Bat, Northern Long-eared Bat…"
+          }
+        ]
+      },
+      {
+        "verb": "shelters_in",
+        "source": "mammal_indiana-bat",
+        "targets": [
+          "plant_bitternut-hickory"
+        ],
+        "strength": "incidental",
+        "notes": "Sometimes roosts in mature hickories in summer.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Bitternut Hickory (Carya cordiformis), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/btnt_hickory.html",
+            "quote": "Mature hickory trees are used occasionally as summer roost sites for various bats, including the Eastern Red Bat, Northern Long-eared Bat, and Indiana Bat…"
+          }
+        ]
+      },
+      {
+        "verb": "shelters_in",
+        "source": "mammal_northern-long-eared-bat",
+        "targets": [
+          "plant_shagbark-hickory"
+        ],
+        "strength": "important",
+        "notes": "Roosts in summer under the peeling bark.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Shagbark Hickory (Carya ovata), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/shbk_hickory.html",
+            "quote": "The cavities and peeling bark of this hickory provide summer roost sites for various bats; this includes Rafinesque's Big-eared Bat (Corynorhinus rafinesquii), Northern Long-eared Bat…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "mammal_white-footed-mouse",
+        "targets": [
+          "plant_shagbark-hickory"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the sweet nuts in autumn.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Shagbark Hickory (Carya ovata), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/shbk_hickory.html",
+            "quote": "these nuts are also consumed by the Black Bear, Raccoon, White-Footed Mouse…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_blue-jay",
+        "targets": [
+          "plant_shagbark-hickory"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the nuts.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Shagbark Hickory (Carya ovata), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/shbk_hickory.html",
+            "quote": "Among birds, such species as the Ring-necked Pheasant, Wild Turkey, Crow, Blue Jay, and Red-bellied Woodpecker eat the nuts…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_white-tailed-deer",
+        "targets": [
+          "plant_shagbark-hickory"
+        ],
+        "strength": "incidental",
+        "notes": "Browses the leaves and twigs now and then.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Shagbark Hickory (Carya ovata), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/shbk_hickory.html",
+            "quote": "White-tailed Deer and Elk browse on the foliage and twigs of hickories sparingly…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_elk",
+        "targets": [
+          "plant_shagbark-hickory"
+        ],
+        "strength": "incidental",
+        "notes": "Browses the leaves and twigs now and then.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Shagbark Hickory (Carya ovata), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/shbk_hickory.html",
+            "quote": "White-tailed Deer and Elk browse on the foliage and twigs of hickories sparingly…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_white-tailed-deer",
+        "targets": [
+          "plant_american-basswood"
+        ],
+        "strength": "incidental",
+        "notes": "Browses the leaves and twigs.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "American Basswood (Tilia americana), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/am_basswood.html",
+            "quote": "Elk and White-tailed Deer feed on the leaves and twigs…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_elk",
+        "targets": [
+          "plant_american-basswood"
+        ],
+        "strength": "incidental",
+        "notes": "Browses the leaves and twigs.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "American Basswood (Tilia americana), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/am_basswood.html",
+            "quote": "Elk and White-tailed Deer feed on the leaves and twigs…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_cottontail-rabbit",
+        "targets": [
+          "plant_american-basswood"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the bark of saplings in winter.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "American Basswood (Tilia americana), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/am_basswood.html",
+            "quote": "the Cottontail Rabbit feeds on the bark of saplings during the winter…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "mammal_white-footed-mouse",
+        "targets": [
+          "plant_american-basswood"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the buds and seeds.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "American Basswood (Tilia americana), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/am_basswood.html",
+            "quote": "the White-footed Mouse and Deer Mouse feed on the buds and seeds of this tree…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "mammal_raccoon",
+        "targets": [
+          "plant_pawpaw"
+        ],
+        "strength": "important",
+        "notes": "The large, sweet fruit is a favorite.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Pawpaw (Asimina triloba), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/pawpaw.htm",
+            "quote": "The large edible fruit is a popular food source of Raccoons and Opossums…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "mammal_virginia-opossum",
+        "targets": [
+          "plant_pawpaw"
+        ],
+        "strength": "important",
+        "notes": "The large, sweet fruit is a favorite.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Pawpaw (Asimina triloba), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/pawpaw.htm",
+            "quote": "The large edible fruit is a popular food source of Raccoons and Opossums…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "mammal_red-fox",
+        "targets": [
+          "plant_pawpaw"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the fallen fruit.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Pawpaw (Asimina triloba), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/pawpaw.htm",
+            "quote": "it is also eaten by the Red Fox…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "mammal_striped-skunk",
+        "targets": [
+          "plant_pawpaw"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the fallen fruit.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Pawpaw (Asimina triloba), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/pawpaw.htm",
+            "quote": "it is also eaten by the Red Fox, Gray Fox, Striped Skunk…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "mammal_eastern-gray-squirrel",
+        "targets": [
+          "plant_pawpaw"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the fruit.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Pawpaw (Asimina triloba), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/pawpaw.htm",
+            "quote": "it is also eaten by the Red Fox, Gray Fox, Striped Skunk, Gray Squirrel…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_northern-flicker",
+        "targets": [
+          "plant_american-holly"
+        ],
+        "strength": "incidental",
+        "notes": "Northern Flickers eat the red berries, which last into winter.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "American Holly (Ilex opaca), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/am_holly.html",
+            "quote": "Birds that eat the fruits include the Wild Turkey, Bobwhite Quail, Northern Flicker…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_northern-cardinal",
+        "targets": [
+          "plant_american-holly"
+        ],
+        "strength": "incidental",
+        "notes": "Northern Cardinals eat the red berries, which last into winter.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "American Holly (Ilex opaca), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/am_holly.html",
+            "quote": "Birds that eat the fruits include the Wild Turkey, Bobwhite Quail, Northern Flicker, Northern Mockingbird, Northern Cardinal…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_cedar-waxwing",
+        "targets": [
+          "plant_black-gum"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the dark blue fruit in autumn.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Black Tupelo (Nyssa sylvatica), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/bl_tupelo.html",
+            "quote": "a large variety of birds have been observed to feed on the fruits of this tree, including the Ruffed Grouse, Cedar Waxwing…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "mammal_black-bear",
+        "targets": [
+          "plant_black-gum"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the fruit in autumn.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Black Tupelo (Nyssa sylvatica), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/bl_tupelo.html",
+            "quote": "Some mammals that feed on the fruits include the American Black Bear…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "mammal_eastern-gray-squirrel",
+        "targets": [
+          "plant_black-gum"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the fruit in autumn.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Black Tupelo (Nyssa sylvatica), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/bl_tupelo.html",
+            "quote": "Some mammals that feed on the fruits include the American Black Bear, Eastern Gray Squirrel…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_white-tailed-deer",
+        "targets": [
+          "plant_black-gum"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the twigs in winter.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Black Tupelo (Nyssa sylvatica), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/bl_tupelo.html",
+            "quote": "White-tailed Deer feed on the twigs during winter…"
+          }
+        ]
+      },
+      {
+        "verb": "pollinates",
+        "source": "insect_native-bumble-bees",
+        "targets": [
+          "plant_flowering-dogwood"
+        ],
+        "strength": "incidental",
+        "notes": "Visits the small flowers at the center of the white bracts.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Flowering Dogwood (Cornus florida), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/flw_dogwood.htm",
+            "quote": "attract bumblebees, cuckoo bees (Nomada), mason bees…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_elk",
+        "targets": [
+          "plant_flowering-dogwood"
+        ],
+        "strength": "incidental",
+        "notes": "Browses the leaves and twigs.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Flowering Dogwood (Cornus florida), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/flw_dogwood.htm",
+            "quote": "Mammals that feed on Flowering Dogwood include Elk and White-tailed Deer (leaves, twigs)…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_white-tailed-deer",
+        "targets": [
+          "plant_flowering-dogwood"
+        ],
+        "strength": "incidental",
+        "notes": "Browses the leaves and twigs.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Flowering Dogwood (Cornus florida), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/flw_dogwood.htm",
+            "quote": "Mammals that feed on Flowering Dogwood include Elk and White-tailed Deer (leaves, twigs)…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_cottontail-rabbit",
+        "targets": [
+          "plant_flowering-dogwood"
+        ],
+        "strength": "incidental",
+        "notes": "Eats bark, twigs and saplings.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Flowering Dogwood (Cornus florida), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/flw_dogwood.htm",
+            "quote": "the Eastern Cottontail Rabbit (bark, twigs, saplings)…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "mammal_eastern-gray-squirrel",
+        "targets": [
+          "plant_flowering-dogwood"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the red fruit and its seeds.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Flowering Dogwood (Cornus florida), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/flw_dogwood.htm",
+            "quote": "Eastern Gray Squirrel and Fox Squirrel (fruits, seeds)…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_eastern-bluebird",
+        "targets": [
+          "plant_flowering-dogwood"
+        ],
+        "strength": "important",
+        "notes": "Dogwood fruit carries bluebirds through autumn and winter when insects are scarce.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Sialia sialis, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Sialia_sialis/",
+            "quote": "eastern bluebirds eat fruits and plants, including blackberries, honeysuckle, dogwood…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_northern-flicker",
+        "targets": [
+          "plant_flowering-dogwood"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the berries, especially in winter.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Northern flicker",
+            "url": "https://en.wikipedia.org/wiki/Northern_flicker",
+            "quote": "Northern flickers also eat berries and seeds, especially in winter, including those of poison ivy, poison oak, dogwood…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_northern-flicker",
+        "targets": [
+          "plant_hackberry"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the berries, especially in winter.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Northern flicker",
+            "url": "https://en.wikipedia.org/wiki/Northern_flicker",
+            "quote": "Northern flickers also eat berries and seeds, especially in winter, including those of poison ivy, poison oak, dogwood, sumac, wild cherry, and grape, bayberries, hackberries…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_pileated-woodpecker",
+        "targets": [
+          "plant_sassafras"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the fruit in early autumn.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Sassafras (Sassafras albidum), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/sassafras.htm",
+            "quote": "The fruits of this tree are eaten by many species of birds, including the Eastern Towhee, Northern Mockingbird, Yellow-throated Warbler, Pileated Woodpecker…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_white-tailed-deer",
+        "targets": [
+          "plant_sassafras"
+        ],
+        "strength": "incidental",
+        "notes": "Browses the leaves and twigs.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Sassafras (Sassafras albidum), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/sassafras.htm",
+            "quote": "White-tailed Deer browse on the leaves and twigs of Sassafras…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_cottontail-rabbit",
+        "targets": [
+          "plant_sassafras"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the bark, buds and twigs of young trees in winter.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Sassafras (Sassafras albidum), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/sassafras.htm",
+            "quote": "the Cottontail Rabbit feeds on the bark, buds, and twigs of the saplings of this tree during the winter…"
+          }
+        ]
+      },
+      {
+        "verb": "shelters_in",
+        "source": "mammal_northern-long-eared-bat",
+        "targets": [
+          "plant_sassafras"
+        ],
+        "strength": "important",
+        "notes": "Roosts in the tree in summer, including mothers with young.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Sassafras (Sassafras albidum), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/sassafras.htm",
+            "quote": "Sassafras also functions as a roost tree for the Northern Long-eared Bat…"
+          }
+        ]
+      },
+      {
+        "verb": "pollinates",
+        "source": "insect_native-bumble-bees",
+        "targets": [
+          "plant_eastern-redbud"
+        ],
+        "strength": "important",
+        "notes": "Among the main pollinators of the early pink flowers.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Redbud (Cercis canadensis), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/redbud.htm",
+            "quote": "The flowers of Redbud are pollinated primarily by bees, including honeybees (Apis mellifera), bumblebees (Bombus spp.)…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "mammal_flying-squirrel",
+        "targets": [
+          "plant_hackberry"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the fruit and its large seeds.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Common Hackberry (Celtis occidentalis), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/hackberry.html",
+            "quote": "Tree squirrels, such as the Fox Squirrel and Northern Flying Squirrel, also consume the fruits…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "mammal_eastern-gray-squirrel",
+        "targets": [
+          "plant_hackberry"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the fruit and seeds.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Sciurus carolinensis, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Sciurus_carolinensis/",
+            "quote": "Maple, mulberry, hackberry, elm…"
+          }
+        ]
+      },
+      {
+        "verb": "pollinates",
+        "source": "insect_native-bumble-bees",
+        "targets": [
+          "plant_tulip-poplar"
+        ],
+        "strength": "incidental",
+        "notes": "Drawn by the nectar and pollen of the large flowers.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Tulip Tree (Liriodendron tulipifera), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/tulip_tree.htm",
+            "quote": "The nectar and pollen of the flowers attract miscellaneous flies, beetles, honeybees, bumblebees…"
+          }
+        ]
+      },
+      {
+        "verb": "sips_nectar",
+        "source": "bird_ruby-throated-hummingbird",
+        "targets": [
+          "plant_tulip-poplar"
+        ],
+        "strength": "important",
+        "notes": "The nectar-filled flowers open soon after hummingbirds return.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Tulip Tree (Liriodendron tulipifera), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/tulip_tree.htm",
+            "quote": "The Ruby-Throated Hummingbird also visits the flowers for nectar."
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "mammal_eastern-gray-squirrel",
+        "targets": [
+          "plant_tulip-poplar"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the winged seeds.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Tulip Tree (Liriodendron tulipifera), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/tulip_tree.htm",
+            "quote": "The Fox Squirrel, Gray Squirrel, Red Squirrel, White-Footed Mouse, and Woodland Deer Mouse also eat the seeds."
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "mammal_white-footed-mouse",
+        "targets": [
+          "plant_tulip-poplar"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the winged seeds.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Tulip Tree (Liriodendron tulipifera), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/tulip_tree.htm",
+            "quote": "The Fox Squirrel, Gray Squirrel, Red Squirrel, White-Footed Mouse, and Woodland Deer Mouse also eat the seeds."
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_white-tailed-deer",
+        "targets": [
+          "plant_tulip-poplar"
+        ],
+        "strength": "incidental",
+        "notes": "Browses the twigs and leaves.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Tulip Tree (Liriodendron tulipifera), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/tulip_tree.htm",
+            "quote": "White-Tailed Deer browse on the twigs and foliage…"
+          }
+        ]
+      },
+      {
+        "verb": "nests_in",
+        "source": "bird_pileated-woodpecker",
+        "targets": [
+          "plant_tulip-poplar"
+        ],
+        "strength": "incidental",
+        "notes": "Sometimes digs its nest hole in this tall tree.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Tulip Tree (Liriodendron tulipifera), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/tulip_tree.htm",
+            "quote": "The Pileated Woodpecker sometimes uses this tall tree as a nest site."
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_white-tailed-deer",
+        "targets": [
+          "plant_box-elder"
+        ],
+        "strength": "incidental",
+        "notes": "Browses the twigs.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Box Elder (Acer negundo), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/box_elder.htm",
+            "quote": "the twigs and branchlets are browsed by the White-tailed Deer…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_cedar-waxwing",
+        "targets": [
+          "plant_serviceberry"
+        ],
+        "strength": "important",
+        "notes": "Cedar Waxwings eat the fruit, one of the first to ripen in early summer.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Downy Serviceberry (Amelanchier arborea), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/dwn_service.html",
+            "quote": "the fruits of Downy Serviceberry are an attractive source of food to the Ruffed Grouse, Hairy Woodpecker, Hermit Thrush, Cedar Waxwing…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_baltimore-oriole",
+        "targets": [
+          "plant_serviceberry"
+        ],
+        "strength": "incidental",
+        "notes": "Baltimore Orioles eat the fruit, one of the first to ripen in early summer.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Downy Serviceberry (Amelanchier arborea), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/dwn_service.html",
+            "quote": "the fruits of Downy Serviceberry are an attractive source of food to the Ruffed Grouse, Hairy Woodpecker, Hermit Thrush, Cedar Waxwing, Baltimore Oriole…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "mammal_eastern-gray-squirrel",
+        "targets": [
+          "plant_serviceberry"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the early summer fruit.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Downy Serviceberry (Amelanchier arborea), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/dwn_service.html",
+            "quote": "This includes the White-footed Mouse, Deer Mouse, Gray Squirrel…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "mammal_black-bear",
+        "targets": [
+          "plant_serviceberry"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the early summer fruit.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Downy Serviceberry (Amelanchier arborea), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/dwn_service.html",
+            "quote": "This includes the White-footed Mouse, Deer Mouse, Gray Squirrel, Fox Squirrel, American Red Squirrel, Eastern Chipmunk, and American Black Bear…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "mammal_white-footed-mouse",
+        "targets": [
+          "plant_serviceberry"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the early summer fruit.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Downy Serviceberry (Amelanchier arborea), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/dwn_service.html",
+            "quote": "This includes the White-footed Mouse…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_white-tailed-deer",
+        "targets": [
+          "plant_serviceberry"
+        ],
+        "strength": "incidental",
+        "notes": "Browses the twigs and leaves.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Downy Serviceberry (Amelanchier arborea), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/dwn_service.html",
+            "quote": "White-tailed Deer and American Moose browse on their twigs and leaves…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "mammal_white-footed-mouse",
+        "targets": [
+          "plant_hophornbeam"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the nutlets.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Hop Hornbeam (Ostrya virginiana), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/hop_hornbeam.htm",
+            "quote": "Mammals that are known to eat the nutlets include the White-footed Mouse…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_eastern-kingbird",
+        "targets": [
+          "plant_spicebush"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the red berries before flying south.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Spicebush (Lindera benzoin), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/spicebush.htm",
+            "quote": "This includes such birds as the White-throated Sparrow, Veery, Grey-cheeked Thrush, Wood Thrush, Eastern Kingbird…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_elk",
+        "targets": [
+          "plant_spicebush"
+        ],
+        "strength": "incidental",
+        "notes": "Has been seen browsing the leaves and twigs.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Spicebush (Lindera benzoin), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/spicebush.htm",
+            "quote": "Elk have been observed to browse on the leaves and twigs…"
+          }
+        ]
+      },
+      {
+        "verb": "sips_nectar",
+        "source": "bird_ruby-throated-hummingbird",
+        "targets": [
+          "plant_butterfly-weed"
+        ],
+        "strength": "incidental",
+        "notes": "Visits the orange flowers for nectar.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Butterfly Milkweed (Asclepias tuberosa), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/prairie/plantx/btf_milkweedx.htm",
+            "quote": "The Ruby-throated Hummingbird is also attracted to the flowers."
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_white-tailed-deer",
+        "targets": [
+          "plant_goldenrod"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the leaves when better food is scarce.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Canada Goldenrod (Solidago canadensis), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/prairie/plantx/cn_goldenrodx.htm",
+            "quote": "the White-Tailed Deer and Eastern Cottontail Rabbit occasionally eat the foliage…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_cottontail-rabbit",
+        "targets": [
+          "plant_goldenrod"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the leaves when better food is scarce.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Canada Goldenrod (Solidago canadensis), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/prairie/plantx/cn_goldenrodx.htm",
+            "quote": "the White-Tailed Deer and Eastern Cottontail Rabbit occasionally eat the foliage…"
+          }
+        ]
+      },
+      {
+        "verb": "pollinates",
+        "source": "insect_native-bumble-bees",
+        "targets": [
+          "plant_white-turtlehead"
+        ],
+        "strength": "important",
+        "notes": "Strong enough to push into the closed, two-lipped flowers.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "White Turtlehead (Chelone glabra linifolia), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/wetland/plants/wh_turtlehead.htm",
+            "quote": "The flowers are pollinated by nectar-seeking bumblebees…"
+          }
+        ]
+      },
+      {
+        "verb": "sips_nectar",
+        "source": "bird_ruby-throated-hummingbird",
+        "targets": [
+          "plant_white-turtlehead"
+        ],
+        "strength": "incidental",
+        "notes": "Sometimes visits the flowers.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "White Turtlehead (Chelone glabra linifolia), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/wetland/plants/wh_turtlehead.htm",
+            "quote": "sometimes they also attract the Ruby-Throated Hummingbird…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "mammal_white-footed-mouse",
+        "targets": [
+          "plant_common-violet"
+        ],
+        "strength": "incidental",
+        "notes": "Sometimes eats the seeds.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "White Wood Violet (Viola sororia albiflora), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/savanna/plants/wh_wdviolet.htm",
+            "quote": "small mammals occasionally eat the seeds, including the Wild Turkey, Bobwhite, Mourning Dove, and White-Footed Mouse…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_white-tailed-deer",
+        "targets": [
+          "plant_common-violet"
+        ],
+        "strength": "incidental",
+        "notes": "Sometimes eats the leaves.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "White Wood Violet (Viola sororia albiflora), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/savanna/plants/wh_wdviolet.htm",
+            "quote": "mammalian herbivores occasionally eat the foliage, including the White-Tailed Deer, Cottontail Rabbit…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_cottontail-rabbit",
+        "targets": [
+          "plant_common-violet"
+        ],
+        "strength": "incidental",
+        "notes": "Sometimes eats the leaves.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "White Wood Violet (Viola sororia albiflora), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/savanna/plants/wh_wdviolet.htm",
+            "quote": "mammalian herbivores occasionally eat the foliage, including the White-Tailed Deer, Cottontail Rabbit…"
+          }
+        ]
+      },
+      {
+        "verb": "shelters_in",
+        "source": "bird_common-yellowthroat",
+        "targets": [
+          "plant_common-cattail"
+        ],
+        "strength": "incidental",
+        "notes": "Lives in cattails and other thick growth beside water.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Geothlypis trichas, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Geothlypis_trichas/",
+            "quote": "They are also found in cattails, bulrushes, sedges, and willows…"
+          }
+        ]
+      },
+      {
+        "verb": "shelters_in",
+        "source": "bird_american-bittern",
+        "targets": [
+          "plant_common-cattail"
+        ],
+        "strength": "important",
+        "notes": "Bitterns hide and nest among dense cattails.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Common Cattail (Typha latifolia), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/wetland/plants/cattail.htm",
+            "quote": "These wetland birds include the Marsh Wren, Yellow-Headed Blackbird, Red-Winged Blackbird, Common Moorhen, American Coot, various rails, and bitterns."
+          }
+        ]
+      },
+      {
+        "verb": "sips_nectar",
+        "source": "bird_ruby-throated-hummingbird",
+        "targets": [
+          "plant_japanese-honeysuckle"
+        ],
+        "strength": "incidental",
+        "notes": "Drinks the nectar, although the vine smothers native plants that would feed more species.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Japanese Honeysuckle (Lonicera japonica), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/weeds/plants/jp_honeysuckle.htm",
+            "quote": "The nectar of the flowers attracts Ruby-Throated Hummingbirds…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_cottontail-rabbit",
+        "targets": [
+          "plant_japanese-honeysuckle"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the leaves, which stay green late in the year.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Japanese Honeysuckle (Lonicera japonica), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/weeds/plants/jp_honeysuckle.htm",
+            "quote": "is eaten by many mammalian herbivores, including the Cottontail Rabbit and White-Tailed Deer."
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_white-tailed-deer",
+        "targets": [
+          "plant_japanese-honeysuckle"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the leaves, which stay green late in the year.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Japanese Honeysuckle (Lonicera japonica), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/weeds/plants/jp_honeysuckle.htm",
+            "quote": "is eaten by many mammalian herbivores, including the Cottontail Rabbit and White-Tailed Deer."
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_eastern-bluebird",
+        "targets": [
+          "plant_japanese-honeysuckle"
+        ],
+        "strength": "incidental",
+        "notes": "Sometimes eats the berries, and can carry the seeds to new places.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Japanese Honeysuckle (Lonicera japonica), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/weeds/plants/jp_honeysuckle.htm",
+            "quote": "songbirds occasionally eat the berries, including the Wild Turkey, Bobwhite, Eastern Bluebird…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_eastern-bluebird",
+        "targets": [
+          "plant_oriental-bittersweet"
+        ],
+        "strength": "incidental",
+        "notes": "Eastern Bluebirds eat the bright fruit in winter, which helps this invasive vine spread.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Oriental Bitterweet (Celastrus orbiculatus), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/or_bittersweet.html",
+            "quote": "The fruits are consumed by various birds; these species include the Ruffed Grouse, Ring-Necked Pheasant, Bobwhite, Wild Turkey, Eastern Bluebird…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_cedar-waxwing",
+        "targets": [
+          "plant_oriental-bittersweet"
+        ],
+        "strength": "incidental",
+        "notes": "Cedar Waxwings eat the bright fruit in winter, which helps this invasive vine spread.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Oriental Bitterweet (Celastrus orbiculatus), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/or_bittersweet.html",
+            "quote": "The fruits are consumed by various birds; these species include the Ruffed Grouse, Ring-Necked Pheasant, Bobwhite, Wild Turkey, Eastern Bluebird, Robin, Cedar Waxwing…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_northern-cardinal",
+        "targets": [
+          "plant_oriental-bittersweet"
+        ],
+        "strength": "incidental",
+        "notes": "Northern Cardinals eat the bright fruit in winter, which helps this invasive vine spread.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Oriental Bitterweet (Celastrus orbiculatus), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/or_bittersweet.html",
+            "quote": "The fruits are consumed by various birds; these species include the Ruffed Grouse, Ring-Necked Pheasant, Bobwhite, Wild Turkey, Eastern Bluebird, Robin, Cedar Waxwing, Cardinal…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_northern-flicker",
+        "targets": [
+          "plant_oriental-bittersweet"
+        ],
+        "strength": "incidental",
+        "notes": "Northern Flickers eat the bright fruit in winter, which helps this invasive vine spread.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Oriental Bitterweet (Celastrus orbiculatus), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/or_bittersweet.html",
+            "quote": "The fruits are consumed by various birds; these species include the Ruffed Grouse, Ring-Necked Pheasant, Bobwhite, Wild Turkey, Eastern Bluebird, Robin, Cedar Waxwing, Cardinal, Northern Mockingbird, Starling, and Northern Flicker…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "insect_grasshopper",
+        "targets": [
+          "plant_canada-thistle"
+        ],
+        "strength": "incidental",
+        "notes": "Grasshoppers are among the insects that feed on this thistle.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Canada Thistle (Cirsium arvense), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/weeds/plants/canada_thistle.htm",
+            "quote": "Others insects that feed on the foliage, roots, seeds, and other parts of Canada Thistle include leaf beetles, larvae of weevils, stink bugs, aphids, treehoppers, larvae of fruit flies, and grasshoppers…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_indigo-bunting",
+        "targets": [
+          "plant_canada-thistle"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the seeds.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Canada Thistle (Cirsium arvense), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/weeds/plants/canada_thistle.htm",
+            "quote": "The seeds of Canada Thistle and other thistles are a source of food to some songbirds, including the Eastern Goldfinch, Pine Siskin, Slate-Colored Junco, Indigo Bunting…"
+          }
+        ]
+      },
+      {
+        "verb": "pollinates",
+        "source": "insect_native-bumble-bees",
+        "targets": [
+          "plant_multiflora-rose"
+        ],
+        "strength": "incidental",
+        "notes": "Collects the abundant pollen.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Multiflora Rose (Rosa multiflora), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/weeds/plants/multiflora_rose.htm",
+            "quote": "attracts various long-tongued bees, including honey bees and bumblebees."
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_white-tailed-deer",
+        "targets": [
+          "plant_multiflora-rose"
+        ],
+        "strength": "incidental",
+        "notes": "Browses wild roses in spite of the thorns.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Multiflora Rose (Rosa multiflora), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/weeds/plants/multiflora_rose.htm",
+            "quote": "The twigs and/or foliage of wild roses are browsed by the Domesticated Goat, White-tailed Deer…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_elk",
+        "targets": [
+          "plant_multiflora-rose"
+        ],
+        "strength": "incidental",
+        "notes": "Browses wild roses in spite of the thorns.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Multiflora Rose (Rosa multiflora), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/weeds/plants/multiflora_rose.htm",
+            "quote": "The twigs and/or foliage of wild roses are browsed by the Domesticated Goat, White-tailed Deer, Elk…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_cottontail-rabbit",
+        "targets": [
+          "plant_multiflora-rose"
+        ],
+        "strength": "incidental",
+        "notes": "Browses wild roses in spite of the thorns.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Multiflora Rose (Rosa multiflora), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/weeds/plants/multiflora_rose.htm",
+            "quote": "The twigs and/or foliage of wild roses are browsed by the Domesticated Goat, White-tailed Deer, Elk, and Cottontail Rabbit…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "mammal_white-footed-mouse",
+        "targets": [
+          "plant_multiflora-rose"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the hips and seeds.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Multiflora Rose (Rosa multiflora), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/weeds/plants/multiflora_rose.htm",
+            "quote": "The White-footed Mouse and Deer Mouse also eat the rose hips and/or seeds…"
+          }
+        ]
+      },
+      {
+        "verb": "pollinates",
+        "source": "insect_native-bumble-bees",
+        "targets": [
+          "plant_common-periwinkle"
+        ],
+        "strength": "incidental",
+        "notes": "Bumble bees visit the flowers for nectar.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Lesser Periwinkle (Vinca minor), Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/weeds/plants/periwinkle.htm",
+            "quote": "the nectar of the flowers attract bumblebees…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "amphibian_spotted-salamander",
+        "targets": [
+          "amphibian_eastern-red-backed-salamander"
+        ],
+        "strength": "incidental",
+        "notes": "Takes smaller salamanders now and then.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Ambystoma maculatum, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Ambystoma_maculatum/",
+            "quote": "They sometimes also eat smaller salamanders, such as the red-backed salamander, Plethodon cinereus."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_tree-swallow",
+        "targets": [
+          "insect_grasshopper"
+        ],
+        "strength": "incidental",
+        "notes": "Snaps up grasshoppers among other flying insects.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Tachycineta bicolor, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Tachycineta_bicolor/",
+            "quote": "grasshoppers are also common prey…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_barn-swallow",
+        "targets": [
+          "insect_grasshopper"
+        ],
+        "strength": "incidental",
+        "notes": "Catches grasshoppers in flight over open ground.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Hirundo rustica, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Hirundo_rustica/",
+            "quote": "Flies, grasshoppers, crickets, dragonflies…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_eastern-kingbird",
+        "targets": [
+          "insect_grasshopper"
+        ],
+        "strength": "incidental",
+        "notes": "Dives from a perch to catch large insects.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Tyrannus tyrannus, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Tyrannus_tyrannus/",
+            "quote": "including bees and wasps (Hymenoptera), beetles (Coleoptera), grasshoppers (Orthoptera)…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_great-crested-flycatcher",
+        "targets": [
+          "insect_grasshopper"
+        ],
+        "strength": "incidental",
+        "notes": "One of the larger insects it takes.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Myiarchus crinitus, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Myiarchus_crinitus/",
+            "quote": "Common prey items include butterflies and moths, beetles, grasshoppers and crickets…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_common-yellowthroat",
+        "targets": [
+          "insect_grasshopper"
+        ],
+        "strength": "incidental",
+        "notes": "Picks insects from low plants.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Geothlypis trichas, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Geothlypis_trichas/",
+            "quote": "adult and larval insects such as grasshoppers…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_indigo-bunting",
+        "targets": [
+          "insect_grasshopper"
+        ],
+        "strength": "incidental",
+        "notes": "A main food in the breeding season.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Passerina cyanea, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Passerina_cyanea/",
+            "quote": "Major food items taken include caterpillars, grasshoppers…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_great-blue-heron",
+        "targets": [
+          "insect_grasshopper"
+        ],
+        "strength": "incidental",
+        "notes": "Takes large insects as well as fish.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Ardea herodias, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Ardea_herodias/",
+            "quote": "but also includes frogs, salamanders, lizards, snakes, young birds, small mammals, shrimp, crabs, crayfish, dragonflies, grasshoppers and many aquatic invertebrates…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_striped-skunk",
+        "targets": [
+          "insect_grasshopper"
+        ],
+        "strength": "important",
+        "notes": "Insects are the main food, and grasshoppers are among the most common.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Striped skunk",
+            "url": "https://en.wikipedia.org/wiki/Striped_skunk",
+            "quote": "The most frequently consumed insects include grasshoppers…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_striped-skunk",
+        "targets": [
+          "insect_native-bumble-bees"
+        ],
+        "strength": "incidental",
+        "notes": "Digs up nests in the ground to eat bees and grubs.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Striped skunk",
+            "url": "https://en.wikipedia.org/wiki/Striped_skunk",
+            "quote": "The most frequently consumed insects include grasshoppers, beetles, crickets, caterpillars, other insect larvae and bees."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_barn-swallow",
+        "targets": [
+          "insect_eastern-pondhawk"
+        ],
+        "strength": "incidental",
+        "notes": "Catches dragonflies in flight.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Hirundo rustica, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Hirundo_rustica/",
+            "quote": "Flies, grasshoppers, crickets, dragonflies…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_common-yellowthroat",
+        "targets": [
+          "insect_eastern-pondhawk"
+        ],
+        "strength": "incidental",
+        "notes": "Takes dragonflies among waterside plants.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Geothlypis trichas, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Geothlypis_trichas/",
+            "quote": "adult and larval insects such as grasshoppers, dragonflies…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "insect_common-whitetail",
+        "targets": [
+          "amphibian_green-frog"
+        ],
+        "source_stage": "Nymph",
+        "target_stage": "Tadpole",
+        "strength": "incidental",
+        "notes": "The underwater nymphs take tadpoles as well as mosquito and mayfly larvae.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Common whitetail",
+            "url": "https://en.wikipedia.org/wiki/Common_whitetail",
+            "quote": "They feed on aquatic invertebrates such as mayfly larvae and small crayfish, and also on small aquatic vertebrates such as tadpoles and minnows."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_american-bittern",
+        "targets": [
+          "amphibian_green-frog"
+        ],
+        "strength": "important",
+        "notes": "Stands motionless in the reeds and strikes at frogs, fish and insects.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Botaurus lentiginosus, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Botaurus_lentiginosus/",
+            "quote": "The basic diet of the American Bittern includes insects, amphibians…"
+          }
+        ]
+      },
+      {
+        "verb": "uses_habitat_made_by",
+        "source": "bird_american-bittern",
+        "targets": [
+          "mammal_beaver"
+        ],
+        "strength": "important",
+        "notes": "Prefers the marshy ponds that beavers create.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Botaurus lentiginosus, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Botaurus_lentiginosus/",
+            "quote": "The bird prefers beaver-created wetlands to those of glacial origin."
+          }
+        ]
+      },
+      {
+        "verb": "uses_habitat_made_by",
+        "source": "bird_tree-swallow",
+        "targets": [
+          "mammal_beaver"
+        ],
+        "strength": "incidental",
+        "notes": "Feeds over beaver ponds, where drowned trees also offer nest holes.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Tachycineta bicolor, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Tachycineta_bicolor/",
+            "quote": "Tree swallows live in open areas near water, such as fields, marshes, meadows, shorelines, beaver ponds…"
+          }
+        ]
+      },
+      {
+        "verb": "uses_habitat_made_by",
+        "source": "bird_wood-duck",
+        "targets": [
+          "mammal_beaver"
+        ],
+        "strength": "incidental",
+        "notes": "Lives on beaver ponds among other wooded waters.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Aix sponsa, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Aix_sponsa/",
+            "quote": "Wood ducks occupy a wide variety of habitats including woodland areas along lakes, rivers, creeks, beaver and farm ponds…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "fish_brook-trout",
+        "targets": [
+          "insect_common-whitetail"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the underwater young of many insects.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Brook trout",
+            "url": "https://en.wikipedia.org/wiki/Brook_trout",
+            "quote": "will typically consist of terrestrial and aquatic insects…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "fish_brook-trout",
+        "targets": [
+          "insect_grasshopper"
+        ],
+        "strength": "incidental",
+        "notes": "Rises for land insects that fall into the stream.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Brook trout",
+            "url": "https://en.wikipedia.org/wiki/Brook_trout",
+            "quote": "will typically consist of terrestrial and aquatic insects…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_west-virginia-water-shrew",
+        "targets": [
+          "fish_brook-trout"
+        ],
+        "strength": "incidental",
+        "notes": "Hunts small fish and water insects in cold streams.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "American water shrew",
+            "url": "https://en.wikipedia.org/wiki/American_water_shrew",
+            "quote": "their diet consists almost entirely of small aquatic invertebrates and fishes…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "reptile_painted-turtle",
+        "targets": [
+          "insect_common-whitetail"
+        ],
+        "strength": "incidental",
+        "notes": "Eats water insects along with plants, small fish and carrion.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Chrysemys picta, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Chrysemys_picta/",
+            "quote": "Painted turtles feed mainly on plants, small animals, such as fish, crustaceans, aquatic insects…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_river-otter",
+        "targets": [
+          "reptile_painted-turtle"
+        ],
+        "strength": "incidental",
+        "notes": "Takes turtles and their eggs.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Chrysemys picta, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Chrysemys_picta/",
+            "quote": "Known Predators raccoons (Procyon lotor) northern river otters…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_mink",
+        "targets": [
+          "reptile_painted-turtle"
+        ],
+        "strength": "incidental",
+        "notes": "Takes turtles and their eggs.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Chrysemys picta, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Chrysemys_picta/",
+            "quote": "Known Predators raccoons (Procyon lotor) northern river otters (Lontra canadensis) American minks…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_red-fox",
+        "targets": [
+          "reptile_painted-turtle"
+        ],
+        "strength": "incidental",
+        "notes": "Takes turtles and their eggs.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Chrysemys picta, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Chrysemys_picta/",
+            "quote": "Known Predators raccoons (Procyon lotor) northern river otters (Lontra canadensis) American minks (Mustela vison) red foxes…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_coopers-hawk",
+        "targets": [
+          "bird_barn-swallow"
+        ],
+        "strength": "incidental",
+        "notes": "Hunts swallows in flight.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Hirundo rustica, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Hirundo_rustica/",
+            "quote": "American kestrels and other hawks, such as sharp-shinned hawks and Cooper's hawks…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_american-kestrel",
+        "targets": [
+          "bird_barn-swallow"
+        ],
+        "strength": "incidental",
+        "notes": "Takes swallows and their young.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Hirundo rustica, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Hirundo_rustica/",
+            "quote": "American kestrels and other hawks…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_raccoon",
+        "targets": [
+          "bird_barn-swallow"
+        ],
+        "strength": "incidental",
+        "notes": "Raids nests it can climb to.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Hirundo rustica, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Hirundo_rustica/",
+            "quote": "American kestrels and other hawks, such as sharp-shinned hawks and Cooper's hawks, eastern screech owls, gulls, common grackles, boat-tailed grackles, rats, squirrels, weasels, raccoons…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "amphibian_american-bullfrog",
+        "targets": [
+          "bird_barn-swallow"
+        ],
+        "strength": "incidental",
+        "notes": "Can seize swallows that skim low over a pond.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Hirundo rustica, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Hirundo_rustica/",
+            "quote": "American kestrels and other hawks, such as sharp-shinned hawks and Cooper's hawks, eastern screech owls, gulls, common grackles, boat-tailed grackles, rats, squirrels, weasels, raccoons, bobcats, domestic cats, snakes, bullfrogs…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_raccoon",
+        "targets": [
+          "bird_tree-swallow"
+        ],
+        "strength": "incidental",
+        "notes": "Raids nest holes.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Tachycineta bicolor, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Tachycineta_bicolor/",
+            "quote": "Tree swallow eggs and nestlings are vulnerable to predation by rat snakes, raccoons…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_american-kestrel",
+        "targets": [
+          "bird_tree-swallow"
+        ],
+        "strength": "incidental",
+        "notes": "Takes adults in flight and young from nests.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Tachycineta bicolor, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Tachycineta_bicolor/",
+            "quote": "Adults are taken in flight by black-billed magpies and raptors, including sharp-shinned hawks, American kestrels…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_great-horned-owl",
+        "targets": [
+          "bird_tree-swallow"
+        ],
+        "strength": "incidental",
+        "notes": "One of several birds of prey that take swallows.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Tachycineta bicolor, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Tachycineta_bicolor/",
+            "quote": "Adults are taken in flight by black-billed magpies and raptors, including sharp-shinned hawks, American kestrels, merlins, peregrine falcons and great horned owls…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_black-bear",
+        "targets": [
+          "mammal_groundhog"
+        ],
+        "strength": "incidental",
+        "notes": "Takes groundhogs when it gets the chance.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Marmota monax, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Marmota_monax/",
+            "quote": "Known predators include gray wolves (Canis lupus), coyotes (Canis latrans), domestic dogs (Canis familiaris), red foxes (Vulpes vulpes), gray foxes (Urocyon cinereoargenteus), black bears…"
+          }
+        ]
+      },
+      {
+        "verb": "uses_home_made_by",
+        "source": "mammal_striped-skunk",
+        "targets": [
+          "mammal_groundhog"
+        ],
+        "strength": "important",
+        "notes": "Dens in old groundhog burrows.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Marmota monax, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Marmota_monax/",
+            "quote": "skunks, raccoons, opossums, foxes…"
+          }
+        ]
+      },
+      {
+        "verb": "uses_home_made_by",
+        "source": "mammal_meadow-vole",
+        "targets": [
+          "mammal_groundhog"
+        ],
+        "strength": "incidental",
+        "notes": "Shelters in groundhog burrows.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Marmota monax, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Marmota_monax/",
+            "quote": "skunks, raccoons, opossums, foxes, weasels, ground squirrels, river otters, chipmunks, meadow voles…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_mink",
+        "targets": [
+          "mammal_eastern-gray-squirrel"
+        ],
+        "strength": "incidental",
+        "notes": "Takes squirrels now and then.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Sciurus carolinensis, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Sciurus_carolinensis/",
+            "quote": "Eastern grey squirrels are preyed on by many predators, including American mink…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_raccoon",
+        "targets": [
+          "bird_northern-harrier"
+        ],
+        "strength": "incidental",
+        "notes": "Raids the nests, which are on the ground.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Circus cyaneus, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Circus_cyaneus/",
+            "quote": "Northern harriers have many predators, including raccoons…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_striped-skunk",
+        "targets": [
+          "bird_northern-harrier"
+        ],
+        "strength": "incidental",
+        "notes": "Raids the nests, which are on the ground.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Circus cyaneus, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Circus_cyaneus/",
+            "quote": "Northern harriers have many predators, including raccoons, skunks…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_eastern-coyote",
+        "targets": [
+          "bird_northern-harrier"
+        ],
+        "strength": "incidental",
+        "notes": "Takes birds and young at ground nests.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Circus cyaneus, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Circus_cyaneus/",
+            "quote": "Northern harriers have many predators, including raccoons, skunks, American crows, common ravens, coyotes…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_red-fox",
+        "targets": [
+          "bird_northern-harrier"
+        ],
+        "strength": "incidental",
+        "notes": "Takes birds and young at ground nests.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Circus cyaneus, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Circus_cyaneus/",
+            "quote": "Northern harriers have many predators, including raccoons, skunks, American crows, common ravens, coyotes, feral dogs, red foxes…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_great-horned-owl",
+        "targets": [
+          "bird_northern-harrier"
+        ],
+        "strength": "incidental",
+        "notes": "One of the larger birds of prey that take harriers.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Circus cyaneus, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Circus_cyaneus/",
+            "quote": "Northern harriers have many predators, including raccoons, skunks, American crows, common ravens, coyotes, feral dogs, red foxes, and great horned owls…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_striped-skunk",
+        "targets": [
+          "amphibian_northern-red-salamander"
+        ],
+        "strength": "incidental",
+        "notes": "A probable predator. The salamander's red color warns that it tastes bad.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Pseudotriton ruber, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Pseudotriton_ruber/",
+            "quote": "Probable predators may include raccoons (Procyon lotor), some woodland birds, the striped skunk…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_eastern-coyote",
+        "targets": [
+          "mammal_white-footed-mouse"
+        ],
+        "strength": "incidental",
+        "notes": "Pounces on mice in long grass.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Canis latrans, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Canis_latrans/",
+            "quote": "They eat primarily small mammals, such as eastern cottontail rabbits, thirteen-lined ground squirrels, and white-footed mice…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_northern-long-eared-bat",
+        "targets": [
+          "insect_bark-beetle"
+        ],
+        "strength": "incidental",
+        "notes": "Beetles are among the small night insects it catches.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Myotis septentrionalis, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Myotis_septentrionalis/",
+            "quote": "Foods eaten include: caddisflies, moths, beetles…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_eastern-small-footed-bat",
+        "targets": [
+          "insect_bark-beetle"
+        ],
+        "strength": "incidental",
+        "notes": "Feeds mostly on small flying insects, beetles among them.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Eastern small-footed myotis",
+            "url": "https://en.wikipedia.org/wiki/Eastern_small-footed_myotis",
+            "quote": "are believed to feed primarily on flying insects such as beetles, moths, and flies…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_great-horned-owl",
+        "targets": [
+          "mammal_virginia-opossum"
+        ],
+        "strength": "important",
+        "notes": "Large enough to carry off an opossum.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Owls (Pennsylvania Game Commission)",
+            "url": "https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/owls",
+            "quote": "Great horned owls prey on opossums, rabbits…"
+          }
+        ]
+      },
+      {
+        "verb": "pollinates",
+        "source": "insect_yellow-bumble-bee",
+        "targets": [
+          "plant_common-milkweed"
+        ],
+        "strength": "incidental",
+        "notes": "Collects nectar and pollen from the flowers.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Bombus fervidus",
+            "url": "https://en.wikipedia.org/wiki/Bombus_fervidus",
+            "quote": "Species of plants visited include aster, black-eyed Susan, common milkweed…"
+          }
+        ]
+      },
+      {
+        "verb": "pollinates",
+        "source": "insect_yellow-bumble-bee",
+        "targets": [
+          "plant_american-holly"
+        ],
+        "strength": "incidental",
+        "notes": "Collects nectar and pollen from the small spring flowers.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Bombus fervidus",
+            "url": "https://en.wikipedia.org/wiki/Bombus_fervidus",
+            "quote": "Species of plants visited include aster … American holly…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "amphibian_spotted-salamander",
+        "targets": [
+          "amphibian_wood-frog"
+        ],
+        "source_stage": "Larva",
+        "strength": "important",
+        "notes": "In spring pools the salamander larvae hunt wood frog tadpoles.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Lithobates sylvaticus, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Lithobates_sylvaticus/",
+            "quote": "Tadpoles are preyed upon by diving beetles, water bugs, and Ambystoma salamander larvae."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_mink",
+        "targets": [
+          "amphibian_wood-frog"
+        ],
+        "strength": "incidental",
+        "notes": "One of the wood frog's many hunters.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Lithobates sylvaticus, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Lithobates_sylvaticus/",
+            "quote": "Known Predators Garter snakes (genus Thamnophis) Ribbon snakes (Thamnophis sauritus) Northern water snakes (Nerodia sipedon) Herons (Ardeidae family) Raccoons (Procyon lotor) Skunks (Mephitidae family) American mink…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_great-blue-heron",
+        "targets": [
+          "amphibian_wood-frog"
+        ],
+        "strength": "incidental",
+        "notes": "One of the wood frog's many hunters.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Lithobates sylvaticus, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Lithobates_sylvaticus/",
+            "quote": "Known Predators Garter snakes (genus Thamnophis) Ribbon snakes (Thamnophis sauritus) Northern water snakes (Nerodia sipedon) Herons…"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_striped-skunk",
+        "targets": [
+          "amphibian_wood-frog"
+        ],
+        "strength": "incidental",
+        "notes": "One of the wood frog's many hunters.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Lithobates sylvaticus, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Lithobates_sylvaticus/",
+            "quote": "Known Predators Garter snakes (genus Thamnophis) Ribbon snakes (Thamnophis sauritus) Northern water snakes (Nerodia sipedon) Herons (Ardeidae family) Raccoons (Procyon lotor) Skunks…"
           }
         ]
       }

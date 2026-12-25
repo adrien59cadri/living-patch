@@ -18,6 +18,9 @@ export interface RelatedEntry {
   role: SymbiosisRole;
   /** Plain-language link, read from the page's species: "eats", "is pollinated by" */
   phrase?: string;
+  /** Set when only one life stage of the partner, or of the page's own species, is involved */
+  partnerStage?: string;
+  ownStage?: string;
   strength: SymbiosisStrength;
   fulfillment?: 'any' | 'all';
   notes: string;
@@ -46,6 +49,8 @@ export function getSymbiotes(
         species: partner,
         symbiosis: sym,
         phrase: isActor ? verb.label : verb.inverse,
+        partnerStage: isActor ? sym.target_stage : sym.source_stage,
+        ownStage: isActor ? sym.source_stage : sym.target_stage,
         role: sym.type,
         strength: sym.strength,
         fulfillment: sym.fulfillment,

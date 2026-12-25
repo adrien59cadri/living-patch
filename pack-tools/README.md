@@ -80,6 +80,7 @@ To rename an ID, put the old one in the taxon's `aliases`. Links and life lists 
 - Read it as a sentence: *source* verb *target*. The species that acts or benefits is always the source.
 - The academic category (mutualism, predation, …) comes from the verb. Don't write it.
 - `fulfillment: "any"` means one of several targets is enough. `"all"` means every one is needed.
+- `source_stage` / `target_stage`: only when the claim is about one life stage. Use the name of a stage listed under that species' `life_stages`, such as `"Larva"`.
 - `strength`: `critical` (can't live here without it), `important`, or `incidental`.
 - `confidence` and `evidence` go together. Use `documented` when the source names both species, and `inferred`
   when it only supports the claim more broadly ("owls", "Asteraceae").

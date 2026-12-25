@@ -224,7 +224,7 @@ The pack JSON has two top-level relationship arrays with different schemas:
 
 | Array | Schema | Shape | Use for |
 |---|---|---|---|
-| `data.interactions` | `InteractionSchema` | `verb` + `source` + `targets[]` + `fulfillment?` | Directional ecological interactions |
+| `data.interactions` | `InteractionSchema` | `verb` + `source` + `targets[]` + `fulfillment?` + `source_stage?` / `target_stage?` | Directional ecological interactions |
 | `data.relations` | `RelationSchema` | `members[]` | Undirected groupings (taxonomic, ecological guild) |
 
 ### source / target convention
