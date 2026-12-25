@@ -38,44 +38,6 @@ export interface Symbiosis extends Interaction {
   regions?: string[];
 }
 
-export interface DiagramNode {
-  id: string;
-  name: string;
-  depth: number;
-  relationshipType?: string;
-  val?: number;
-  x?: number;
-  y?: number;
-}
-
-export interface DiagramLink {
-  source: string;
-  target: string;
-  relationshipType: string;
-  directional?: boolean;
-}
-
-export interface ForceGraphData {
-  nodes: DiagramNode[];
-  links: DiagramLink[];
-}
-
-export interface BubbleTreeNode {
-  id: string;
-  name: string;
-  type: 'focal' | 'category' | 'species';
-  relationshipType?: string;
-  children?: BubbleTreeNode[];
-}
-
-export interface HierarchyInput {
-  id: string;
-  name: string;
-  type: 'focal' | 'category' | 'species';
-  relationshipType?: string;
-  children?: HierarchyInput[];
-}
-
 // ── Life List ────────────────────────────────────────────────────────────────
 
 export type FamiliarityTier = 'noticed' | 'familiar' | 'know-it-well' | 'steward';

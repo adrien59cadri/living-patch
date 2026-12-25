@@ -15,7 +15,7 @@ import { useDataset } from './hooks/useDataset';
 import { areaLabel } from './lib/labels';
 import { regionsOf } from './lib/occurrences';
 
-// Lazy load RelationshipDiagramPage to avoid loading ForceGraph2D and THREE.js until needed
+// Loaded on demand: most visits never open the full diagram
 const RelationshipDiagramPage = lazy(async () => {
   const module = await import('./pages/RelationshipDiagramPage');
   return { default: module.RelationshipDiagramPage };

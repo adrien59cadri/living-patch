@@ -4,6 +4,9 @@
  * The whole app and every pack are stored on the first visit. Photos come from Wikimedia, so
  * each one is stored the first time it is seen. A new version takes over once every tab of the
  * old one is closed, so a page never mixes files from two builds.
+ *
+ * If a release without this file is ever published (a rollback), the worker notices that it is
+ * gone and removes itself, so visitors are not stuck on the withdrawn version.
  */
 const VERSION = '__VERSION__';
 const FILES = __FILES__;
@@ -60,6 +63,17 @@ async function appFile(request, cacheKey) {
   return (await cache.match(cacheKey)) ?? fetch(request);
 }
 
+async function removeIfWithdrawn() {
+  try {
+    const response = await fetch(self.location.href, { cache: 'no-store' });
+    if (response.status !== 404 && response.status !== 410) return;
+    await self.registration.unregister();
+    await caches.delete(APP_CACHE);
+  } catch {
+    // Offline: keep serving the stored copy.
+  }
+}
+
 self.addEventListener('fetch', event => {
   const { request } = event;
   if (request.method !== 'GET') return;
@@ -69,6 +83,7 @@ self.addEventListener('fetch', event => {
     event.respondWith(photo(url.href));
   } else if (request.mode === 'navigate' && url.href.split(/[?#]/)[0] === scope) {
     event.respondWith(appFile(request, new URL('index.html', scope).href));
+    event.waitUntil(removeIfWithdrawn());
   } else if (appUrls.has(url.href)) {
     event.respondWith(appFile(request, url.href));
   }
