@@ -8,7 +8,7 @@ test('the app, its packs and its lazy pages work offline after one visit', async
   await page.evaluate(async () => { await navigator.serviceWorker.ready; });
 
   // Photos live on another host; leave them out so only the app itself is tested.
-  await context.route('https://upload.wikimedia.org/**', route => route.fulfill({ status: 200, body: '' }));
+  await context.route(/https:\/\/(upload|thumb)\.wikimedia\.org\//, route => route.fulfill({ status: 200, body: '' }));
   await context.setOffline(true);
 
   await page.reload();

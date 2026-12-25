@@ -1,4 +1,5 @@
 import { HashRouter, Routes, Route } from 'react-router-dom';
+import { UpdateBanner } from './components/UpdateBanner';
 import { Link } from 'react-router-dom';
 import { Suspense, lazy, useEffect } from 'react';
 import HomePage from './pages/HomePage';
@@ -99,6 +100,7 @@ export default function App() {
                     </div>
                   </div>
                 </header>
+                <UpdateBanner />
                 <main className="max-w-3xl mx-auto px-4 py-6">
                   <Routes>
                     <Route path="/" element={<HomePage />} />

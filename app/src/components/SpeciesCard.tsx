@@ -3,6 +3,7 @@ import type { Species, LifeStage, Symbiosis } from '../types';
 import type { RelatedEntry } from '../lib/relationships';
 import { getHabitatNeighborsByCategory } from '../lib/relationships';
 import { getCommonName, getAltNames } from '../lib/labels';
+import { getFormIcon } from '../lib/designTokens';
 import { LifeStageRow } from './LifeStageRow';
 import { KeyRelationshipsSection } from './KeyRelationshipsSection';
 import { ImpactSection } from './ImpactSection';
@@ -34,6 +35,9 @@ interface Props {
 export function SpeciesCard({ species, symbiotes, habitatNeighbors, related, speciesById, taxonomicGroupIds, symbiosis }: Props) {
   const [showScientificName, setShowScientificName] = useState(false);
   const [sightingModalOpen, setSightingModalOpen] = useState(false);
+  // Remember which photo failed, so another species' photo is still tried
+  const [failedPhoto, setFailedPhoto] = useState<string>();
+  const photo = species.image?.url;
   const stages = ((species.life_stages ?? []) as LifeStage[]).filter(
     s => typeof s === 'object' && s !== null
   );
@@ -44,15 +48,16 @@ export function SpeciesCard({ species, symbiotes, habitatNeighbors, related, spe
     <div className="space-y-6">
       {/* 1. Hero photo area */}
       <div className="w-full h-48 bg-stone-100 rounded-xl flex items-center justify-center text-stone-300 overflow-hidden">
-        {species.image?.url ? (
+        {photo && photo !== failedPhoto ? (
           <img
-            src={species.image.url}
+            src={photo}
             alt={getCommonName(species.common_name)}
             loading="lazy"
+            onError={() => setFailedPhoto(photo)}
             className="max-w-full max-h-full object-contain"
           />
         ) : (
-          <span className="text-5xl">📷</span>
+          <span className="text-5xl" aria-hidden="true">{photo ? getFormIcon(species.form) : '📷'}</span>
         )}
       </div>
 
