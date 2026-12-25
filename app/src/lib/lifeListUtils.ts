@@ -1,4 +1,4 @@
-import type { FamiliarityBadge, FamiliarityTier, Sighting } from '../types';
+import type { FamiliarityBadge, FamiliarityTier, LifeListEntry, Sighting } from '../types';
 
 export const TIER_ORDER: FamiliarityTier[] = ['noticed', 'familiar', 'know-it-well', 'steward'];
 
@@ -104,4 +104,40 @@ export function deriveTier(badges: FamiliarityBadge[]): FamiliarityTier {
   if (badges.length === 3) return 'know-it-well';
   if (badges.length === 2) return 'familiar';
   return 'noticed';
+}
+
+/**
+ * Rewrite retired species IDs. When both the old and the new ID have records they are combined,
+ * keeping every sighting. Returns null when there is nothing to change.
+ */
+export function resolveLifeListAliases(
+  entries: LifeListEntry[],
+  sightings: Sighting[],
+  currentIdByAlias: Map<string, string>,
+): { entries: LifeListEntry[]; sightings: Sighting[] } | null {
+  const isRetired = (item: { speciesId: string }) => currentIdByAlias.has(item.speciesId);
+  if (!entries.some(isRetired) && !sightings.some(isRetired)) return null;
+
+  const resolve = (id: string) => currentIdByAlias.get(id) ?? id;
+  const merged = new Map<string, LifeListEntry>();
+  for (const entry of entries) {
+    const speciesId = resolve(entry.speciesId);
+    const other = merged.get(speciesId);
+    if (!other) {
+      merged.set(speciesId, { ...entry, speciesId });
+      continue;
+    }
+    const dates = [entry.firstSightedDate, other.firstSightedDate].filter(d => d !== undefined).sort();
+    merged.set(speciesId, {
+      speciesId,
+      tier: TIER_ORDER.indexOf(entry.tier) > TIER_ORDER.indexOf(other.tier) ? entry.tier : other.tier,
+      ...(dates.length > 0 ? { firstSightedDate: dates[0] } : {}),
+      sightingCount: entry.sightingCount + other.sightingCount,
+      lastUpdated: Math.max(entry.lastUpdated, other.lastUpdated),
+    });
+  }
+  return {
+    entries: [...merged.values()],
+    sightings: sightings.map(s => (isRetired(s) ? { ...s, speciesId: resolve(s.speciesId) } : s)),
+  };
 }

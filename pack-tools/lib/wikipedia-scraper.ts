@@ -124,7 +124,8 @@ export function extractImageLink(html: string): string | null {
  */
 export async function fetchFilePageAndExtractData(fileLink: string): Promise<ScrapedImage | null> {
   try {
-    const fileUrl = `https://en.wikipedia.org${fileLink}`;
+    // Wikipedia links file pages as relative, protocol-relative or absolute addresses
+    const fileUrl = new URL(fileLink, 'https://en.wikipedia.org').toString();
     
     const response = await fetch(fileUrl, {
       headers: {

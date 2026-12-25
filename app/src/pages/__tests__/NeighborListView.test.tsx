@@ -68,7 +68,7 @@ describe('NeighborListView', () => {
 
   test('renders symbiosis type badge for entries with roles', () => {
     renderNeighborList('insect_monarch-butterfly', 'plants');
-    // Monarch→milkweed is parasitism
-    expect(screen.getAllByText('Parasitism').length).toBeGreaterThan(0);
+    // Monarch→milkweed is herbivory
+    expect(screen.getAllByText('Herbivory').length).toBeGreaterThan(0);
   });
 });

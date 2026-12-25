@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import type { Species } from '../types';
 import type { RelatedEntry } from '../lib/relationships';
+import { EvidenceNote } from './EvidenceNote';
 import { KeystoneBadge } from './KeystoneBadge';
 import { ConservationBadge } from './ConservationBadge';
 import { formLabel, getCommonName } from '../lib/labels';
@@ -40,6 +41,7 @@ export function SpeciesTile({ species, related, isGroup }: Props) {
             <img
               src={species.image.url}
               alt={getCommonName(species.common_name)}
+              loading="lazy"
               className="w-full h-full object-cover"
             />
           ) : (
@@ -48,6 +50,12 @@ export function SpeciesTile({ species, related, isGroup }: Props) {
         </div>
       )}
       <div className="flex-1 min-w-0">
+        {related?.phrase && (
+          <p className="text-xs text-stone-500">
+            {related.ownStage && `As ${related.ownStage.toLowerCase()}: `}
+            {related.phrase}
+          </p>
+        )}
         <div className="flex items-center gap-2 flex-wrap">
           <span
             className={[
@@ -65,6 +73,11 @@ export function SpeciesTile({ species, related, isGroup }: Props) {
           {species.is_keystone && <KeystoneBadge type={species.keystone_type} />}
           {!actualIsGroup && ['EX', 'EW', 'CR', 'EN', 'VU', 'DD'].includes(species.conservation_status ?? '') && (
             <ConservationBadge status={species.conservation_status} />
+          )}
+          {related?.partnerStage && (
+            <span className="text-xs bg-stone-100 text-stone-500 px-2 py-0.5 rounded-full">
+              {related.partnerStage}
+            </span>
           )}
           {related?.strength === 'critical' && (
             <span className="text-xs bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded font-medium">
@@ -96,11 +109,19 @@ export function SpeciesTile({ species, related, isGroup }: Props) {
     </div>
   );
 
-  if (actualIsGroup) return <div>{inner}</div>;
-
-  return (
+  const tile = actualIsGroup ? (
+    <div>{inner}</div>
+  ) : (
     <Link to={`/species/${species.id}`} className="block no-underline">
       {inner}
     </Link>
+  );
+  if (!related?.symbiosis) return tile;
+
+  return (
+    <div>
+      {tile}
+      <EvidenceNote symbiosis={related.symbiosis} />
+    </div>
   );
 }

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { getCommonName } from '../lib/labels';
 import type { RelationGroupEntry } from '../lib/relationships';
+import { EvidenceNote } from './EvidenceNote';
 import { SpeciesTile } from './SpeciesTile';
 
 interface Props {
@@ -15,9 +16,7 @@ export function RelationGroupTile({ groupEntry }: Props) {
   const fulfillmentLabel = fulfillment === 'any' ? 'any of:' : fulfillment === 'all' ? 'all of:' : null;
 
   // When merged from a group proxy, show the group label; otherwise list member names
-  const groupLabel = groupSpecies
-    ? (groupSpecies as { label?: string }).label ?? getCommonName(groupSpecies.common_name)
-    : null;
+  const groupLabel = groupSpecies ? getCommonName(groupSpecies.common_name) : null;
 
   const displayNames = groupLabel ?? (
     entries
@@ -31,8 +30,8 @@ export function RelationGroupTile({ groupEntry }: Props) {
   return (
     <div
       className={[
-        'rounded-lg border transition-all',
-        strength === 'critical' ? 'border-l-2 border-l-amber-400' : 'border-stone-200',
+        'rounded-lg border border-stone-200 transition-all',
+        strength === 'critical' ? 'border-l-2 border-l-amber-400' : '',
       ].join(' ')}
     >
       <button
@@ -70,6 +69,7 @@ export function RelationGroupTile({ groupEntry }: Props) {
           ))}
         </div>
       )}
+      {!expanded && <div className="px-1 pb-2"><EvidenceNote symbiosis={symbiosis} /></div>}
     </div>
   );
 }

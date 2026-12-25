@@ -1,4 +1,4 @@
-import type { Symbiosis } from '../../types';
+import type { InteractionCategory, Symbiosis } from '../../types';
 
 export interface SymbiosisDefinition {
   label: string;
@@ -6,24 +6,30 @@ export interface SymbiosisDefinition {
   explanation: string;
 }
 
-export const SYMBIOSIS_DEFINITIONS: Record<string, SymbiosisDefinition> = {
+export const SYMBIOSIS_DEFINITIONS: Record<InteractionCategory, SymbiosisDefinition> = {
   mutualism: {
     label: 'Mutualism — both benefit',
     description: 'Both species benefit from the relationship.',
     explanation:
       'In mutualism, both partners gain advantages. Bees pollinate flowers while gathering nectar. Hummingbirds feed on flower nectar while pollinating wildflowers. These relationships strengthen when both partners thrive.',
   },
+  herbivory: {
+    label: 'Herbivory — one feeds on a plant',
+    description: 'An animal feeds on part of a plant: leaves, sap, seeds, fruit or nectar.',
+    explanation:
+      'The animal gains food; the plant usually survives. Monarch caterpillars eat milkweed leaves, deer browse twigs, and birds take seeds and fruit. Many insects can only raise young on one family of plants, so losing the plant means losing the insect.',
+  },
   parasitism: {
-    label: 'Parasitism — one feeds on another',
+    label: 'Parasitism — one lives at another\'s expense',
     description: 'One species benefits, the other is harmed.',
     explanation:
-      'The parasite benefits at the host\'s expense. Monarch caterpillars feed on milkweed leaves, which harms the plant but feeds the caterpillar. The plant may survive with reduced growth, but the relationship is one-sided.',
+      'The parasite lives on or in its host and takes what it needs without giving anything back. Bear corn has no chlorophyll of its own and draws all its food from oak roots.',
   },
   predation: {
     label: 'Predation — one hunts another',
     description: 'A predator hunts and eats prey.',
     explanation:
-      'The predator benefits by obtaining food; the prey is harmed or killed. Hawks hunt voles; voles eat seeds. Predation controls prey populations, preventing overgrazing or overconsumption of resources.',
+      'The predator benefits by obtaining food; the prey is harmed or killed. Hawks hunt voles, and foxes hunt rabbits. Predation controls prey populations, preventing overgrazing or overconsumption of resources.',
   },
   competition: {
     label: 'Competition — rivals for the same resource',
@@ -46,14 +52,14 @@ export const SYMBIOSIS_DEFINITIONS: Record<string, SymbiosisDefinition> = {
 };
 
 export function getSymbiosisByType(
-  type: 'mutualism' | 'parasitism' | 'predation' | 'competition' | 'commensalism' | 'amensalism',
+  type: InteractionCategory,
   symbiosis: Symbiosis[],
 ): Symbiosis[] {
   return symbiosis.filter((s) => s.type === type);
 }
 
 export function getSymbiosisExample(
-  type: 'mutualism' | 'parasitism' | 'predation' | 'competition' | 'commensalism' | 'amensalism',
+  type: InteractionCategory,
   symbiosis: Symbiosis[],
 ): Symbiosis | undefined {
   const matches = getSymbiosisByType(type, symbiosis);

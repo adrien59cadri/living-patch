@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { SpeciesCard } from '../SpeciesCard';
+import { UserPreferencesProvider } from '../../stores/userPreferences';
 import type { Species } from '../../types';
 import {
   mockMonarch,
@@ -22,9 +23,11 @@ function renderCard(
   related: RelatedEntry[] = [mockObligateEntry, mockBirdEntry]
 ) {
   return render(
-    <MemoryRouter>
-      <SpeciesCard species={species} symbiotes={symbiotes} habitatNeighbors={habitatNeighbors} related={related} />
-    </MemoryRouter>
+    <UserPreferencesProvider>
+      <MemoryRouter>
+        <SpeciesCard species={species} symbiotes={symbiotes} habitatNeighbors={habitatNeighbors} related={related} />
+      </MemoryRouter>
+    </UserPreferencesProvider>
   );
 }
 
@@ -78,7 +81,7 @@ describe('SpeciesCard', () => {
   test('renders RELATIONSHIPS section when critical entry exists', async () => {
     renderCard(mockMonarch, [mockObligateEntry]);
     expect(screen.getByText('Relationships')).toBeInTheDocument();
-    expect(screen.getByText('Common Milkweed')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Common Milkweed' })).toBeInTheDocument();
     // Critical badge is now visible in collapsed view
     const criticalBadges = screen.getAllByText('Critical');
     expect(criticalBadges.length).toBeGreaterThan(0);

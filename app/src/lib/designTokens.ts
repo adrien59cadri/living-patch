@@ -25,6 +25,7 @@ export const FORM_COLORS: Record<string, string> = {
 
 export const RELATIONSHIP_COLORS: Record<string, string> = {
   mutualism: '#C8E6A0',      // pastel chartreuse (cooperation/plants)
+  herbivory: '#F2D479',    // pastel gold
   predation: '#FF9999',      // pastel red
   parasitism: '#FFB366',     // pastel orange
   competition: '#D3D3D3',    // pastel gray
@@ -35,6 +36,7 @@ export const RELATIONSHIP_COLORS: Record<string, string> = {
 // Saturated relationship colors for critical strength (full intensity)
 export const RELATIONSHIP_COLORS_CRITICAL: Record<string, string> = {
   mutualism: '#3a9e1a',      // deep green
+  herbivory: '#8a6d00',    // deep gold
   predation: '#cc1111',      // deep red
   parasitism: '#cc6600',     // deep orange
   competition: '#555555',    // dark gray
@@ -45,6 +47,7 @@ export const RELATIONSHIP_COLORS_CRITICAL: Record<string, string> = {
 // Medium-saturation relationship colors for important strength
 export const RELATIONSHIP_COLORS_IMPORTANT: Record<string, string> = {
   mutualism: '#6dc040',      // medium green
+  herbivory: '#c29b0c',    // medium gold
   predation: '#e03333',      // medium red
   parasitism: '#e08800',     // medium amber
   competition: '#999999',    // medium gray
@@ -89,10 +92,7 @@ export const SYMBIOSIS_ICONS: Record<string, string> = {
   mutualism: '🤝',
   parasitism: '🪱',
   predation: '🦅',
-  'predation-grazing': '🌾',
-  'predation-seed_eating': '🌱',
-  'predation-fruit_eating': '🍒',
-  'predation-nectar_feeding': '🌼',
+  herbivory: '🌿',
   competition: '⚡',
   commensalism: '↗️',
   amensalism: '🚫',
@@ -221,20 +221,23 @@ export function getEcologicalStatusLabel(status: string): string {
 // ============================================================================
 
 export const BIRD_FORMS = new Set([
-  'woodpecker',
-  'raptor',
-  'owl',
-  'songbird',
-  'warbler',
-  'hummingbird',
-  'wading_bird',
+  'bird', 'woodpecker', 'raptor', 'owl', 'songbird', 'warbler', 'hummingbird', 'wading_bird', 'duck',
+  'shorebird', 'quail', 'sparrow', 'nightjar', 'galliforme', 'plover', 'eagle', 'kite', 'accipiter',
+  'vulture', 'falcon', 'towhee', 'wren', 'dove', 'kingfisher', 'corvid', 'vireo', 'nuthatch',
 ]);
 
-export const PLANT_FORMS = new Set(['tree', 'wildflower', 'shrub', 'plant']);
+export const PLANT_FORMS = new Set(['tree', 'wildflower', 'shrub', 'plant', 'vine', 'grass']);
 
-export const INSECT_FORMS = new Set(['butterfly', 'beetle', 'bug', 'bee', 'insect', 'dragonfly']);
+export const INSECT_FORMS = new Set([
+  'butterfly', 'beetle', 'bug', 'bee', 'insect', 'dragonfly', 'moth', 'grasshopper', 'insect_group', 'ant',
+]);
 
-export const WILDLIFE_FORMS = new Set(['frog', 'amphibian', 'mammal', 'reptile', 'bat']);
+export const WILDLIFE_FORMS = new Set([
+  'frog', 'amphibian', 'mammal', 'reptile', 'bat', 'salamander', 'turtle', 'spider', 'fish', 'invertebrate',
+  'rodent', 'rabbit', 'mouse', 'shrew', 'armadillo', 'mole', 'canid', 'mustelid', 'felid', 'lizard', 'skink',
+  'anole', 'glass_lizard', 'snake', 'tortoise', 'toad', 'treefrog', 'newt', 'scorpion', 'arachnid',
+  'arthropod', 'worm', 'mollusk', 'crustacean',
+]);
 
 export const FUNGI_FORMS = new Set(['fungus']);
 
@@ -347,6 +350,7 @@ export const DIET_LABELS: Record<string, string> = {
 
 export const SYMBIOSIS_LABELS: Record<string, string> = {
   mutualism: 'Mutualism',
+  herbivory: 'Herbivory',
   parasitism: 'Parasitism',
   predation: 'Predation',
   competition: 'Competition',

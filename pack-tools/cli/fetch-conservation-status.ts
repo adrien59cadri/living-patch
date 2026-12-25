@@ -3,33 +3,27 @@
 /**
  * Fetch IUCN conservation status for species in a pack
  *
- * Usage: npm run fetch-conservation-status <pack-file> [options]
- * Example: npm run fetch-conservation-status packs/0-base.json
- * Example: npm run fetch-conservation-status packs/0-base.json --only-missing
+ * Usage: npm run fetch-conservation-status [options]
+ * Example: npm run fetch-conservation-status
+ * Example: npm run fetch-conservation-status -- --only-missing
  *
  * Scrapes Wikipedia infoboxes for each species, extracts the IUCN Red List
  * status code (LC, NT, VU, EN, CR, EW, EX, DD), and writes it directly to
  * species.conservation_status. Full labels are never stored — only the code.
  */
 
-import fs from 'fs';
 import path from 'path';
 import chalk from 'chalk';
 import { scrapeConservationStatus } from '../lib/wikipedia-scraper.js';
 import { RateLimiter } from '../lib/rate-limiter.js';
-import type { CommonName, DataPack } from '../types.js';
-
-function resolveCommonName(name: CommonName | undefined, fallback: string): string {
-  if (!name) return fallback;
-  return typeof name === 'string' ? name : name.en;
-}
+import { TAXA_PATH, loadTaxa, resolveCommonName, saveTaxa } from '../lib/taxa-file.js';
 
 const args = process.argv.slice(2);
 
 function printUsage() {
-  console.error(`${chalk.gray('Usage:')} npm run fetch-conservation-status <pack-file> [options]`);
-  console.error(`${chalk.gray('Example:')} npm run fetch-conservation-status packs/0-base.json`);
-  console.error(`${chalk.gray('Example:')} npm run fetch-conservation-status packs/0-base.json --only-missing`);
+  console.error(`${chalk.gray('Usage:')} npm run fetch-conservation-status [options]`);
+  console.error(`${chalk.gray('Example:')} npm run fetch-conservation-status`);
+  console.error(`${chalk.gray('Example:')} npm run fetch-conservation-status -- --only-missing`);
   console.error();
   console.error(`${chalk.gray('Options:')}`);
   console.error(`  --only-missing      Skip species that already have a status (update mode)`);
@@ -39,20 +33,11 @@ function printUsage() {
 }
 
 function parseArgs(cliArgs: string[]): {
-  packFile: string;
   delay: number;
   maxSpecies?: number;
   onlyMissing: boolean;
   overwrite: boolean;
 } | null {
-  const packFile = cliArgs.find(arg => !arg.startsWith('--'));
-
-  if (!packFile) {
-    console.error(chalk.red('❌ Error: No pack file specified'));
-    printUsage();
-    return null;
-  }
-
   let delay = 1000;
   let maxSpecies: number | undefined;
   let onlyMissing = false;
@@ -72,32 +57,7 @@ function parseArgs(cliArgs: string[]): {
     }
   }
 
-  return { packFile, delay, maxSpecies, onlyMissing, overwrite };
-}
-
-function loadPack(filePath: string): DataPack | null {
-  try {
-    const absolutePath = path.resolve(filePath);
-
-    if (!fs.existsSync(absolutePath)) {
-      console.error(chalk.red(`❌ Error: Pack file not found: ${filePath}`));
-      return null;
-    }
-
-    const rawData = fs.readFileSync(absolutePath, 'utf-8');
-    const data = JSON.parse(rawData);
-
-    if (!data.metadata || !data.data) {
-      console.error(chalk.red('❌ Error: Pack file missing metadata or data'));
-      return null;
-    }
-
-    return data as DataPack;
-  } catch (error) {
-    console.error(chalk.red('❌ Error reading pack file:'));
-    console.error(chalk.gray(error instanceof Error ? error.message : String(error)));
-    return null;
-  }
+  return { delay, maxSpecies, onlyMissing, overwrite };
 }
 
 async function main() {
@@ -107,23 +67,16 @@ async function main() {
     process.exit(1);
   }
 
-  const { packFile, delay: requestDelay, maxSpecies, onlyMissing, overwrite } = parsed;
-  const pack = loadPack(packFile);
-
-  if (!pack) {
-    process.exit(1);
-  }
-
-  const absolutePackPath = path.resolve(packFile);
+  const { delay: requestDelay, maxSpecies, onlyMissing, overwrite } = parsed;
+  const taxaFile = loadTaxa();
 
   console.log(chalk.blue('🔍 Fetching IUCN conservation status from Wikipedia...'));
-  console.log(`${chalk.gray('Pack:')} ${pack.metadata.id} (v${pack.metadata.version})`);
   console.log(`${chalk.gray('Request delay:')} ${requestDelay}ms`);
   if (onlyMissing) console.log(`${chalk.gray('Mode:')} Only missing status (--only-missing)`);
   if (overwrite) console.log(`${chalk.gray('Mode:')} Overwrite existing status (--overwrite)`);
   console.log();
 
-  const allSpecies = pack.data.species || [];
+  const allSpecies = taxaFile.taxa;
   const speciesCount = Math.min(allSpecies.length, maxSpecies || allSpecies.length);
   const speciesToProcess = allSpecies.slice(0, speciesCount);
 
@@ -141,15 +94,9 @@ async function main() {
     const species = speciesToProcess[i];
     const progress = `[${i + 1}/${speciesToProcess.length}]`;
 
-    // Skip taxonomic groups
-    if (species.taxonomic_group && !species.latin_name) {
-      skipped.push(species.id);
-      continue;
-    }
-
     // Skip if already has status and not overwriting
     if (!overwrite && species.conservation_status && onlyMissing) {
-      console.log(`${chalk.gray(progress)} ${chalk.gray('✓')} Already has status (${species.conservation_status}): ${resolveCommonName(species.common_name, species.id)}`);
+      console.log(`${chalk.gray(progress)} ${chalk.gray('✓')} Already has status (${species.conservation_status}): ${resolveCommonName(species.common_name)}`);
       alreadyHad++;
       continue;
     }
@@ -165,10 +112,10 @@ async function main() {
     }
 
     try {
-      process.stdout.write(`${chalk.cyan(progress)} ${resolveCommonName(species.common_name, species.id)}... `);
+      process.stdout.write(`${chalk.cyan(progress)} ${resolveCommonName(species.common_name)}... `);
 
       const status = await rateLimiter.execute(() =>
-        scrapeConservationStatus(species.latin_name, resolveCommonName(species.common_name, species.id))
+        scrapeConservationStatus(species.latin_name, resolveCommonName(species.common_name))
       );
 
       if (status) {
@@ -196,10 +143,10 @@ async function main() {
   console.log(`${chalk.gray('⊘ Skipped:')} ${skipped.length}/${speciesToProcess.length}`);
 
   try {
-    fs.writeFileSync(absolutePackPath, JSON.stringify(pack, null, 2), 'utf-8');
+    saveTaxa(taxaFile);
     console.log();
     console.log(chalk.green('✓ Pack updated with conservation status:'));
-    console.log(`  ${path.relative(process.cwd(), absolutePackPath)}`);
+    console.log(`  ${path.relative(process.cwd(), TAXA_PATH)}`);
     process.exit(0);
   } catch (error) {
     console.error(chalk.red('❌ Error writing pack file:'));

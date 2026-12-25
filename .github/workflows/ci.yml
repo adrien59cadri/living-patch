@@ -8,7 +8,7 @@ on:
 
 jobs:
   pack-tools-tests:
-    name: Pack-tools unit tests
+    name: Pack data & tools
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -23,6 +23,12 @@ jobs:
 
       - name: Install dependencies
         run: npm install --no-fund --no-audit
+
+      - name: Validate pack data
+        run: npm run validate
+
+      - name: Type-check
+        run: npm run typecheck
 
       - name: Unit tests
         run: npm run test:run
@@ -49,14 +55,14 @@ jobs:
         run: npm ci
 
       - name: Install root dependencies
-        run: npm install --no-fund --no-audit
+        run: npm install --no-fund --no-audit --ignore-scripts
         working-directory: .
 
       - name: Lint
         run: npm run lint
 
       - name: Type-check
-        run: npx tsc --noEmit
+        run: npx tsc -b
 
       - name: Unit tests
         run: npm run test
@@ -77,7 +83,8 @@ jobs:
   e2e:
     name: E2E tests
     needs: [ci, pack-tools-tests]
-    runs-on: ubuntu-latest
+    # Playwright 1.60 does not support Ubuntu 26.04, which ubuntu-latest now is
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: app
@@ -99,7 +106,7 @@ jobs:
         run: npm ci
 
       - name: Install root dependencies
-        run: npm install --no-fund --no-audit
+        run: npm install --no-fund --no-audit --ignore-scripts
         working-directory: .
 
       - name: Cache Playwright browsers

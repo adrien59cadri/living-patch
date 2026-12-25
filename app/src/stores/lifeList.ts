@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { FamiliarityTier, Sighting, LifeListEntry } from '../types';
-import { computeFamiliarityBadges, deriveTier } from '../lib/lifeListUtils';
+import { computeFamiliarityBadges, deriveTier, resolveLifeListAliases } from '../lib/lifeListUtils';
 
 interface LifeListState {
   entries: LifeListEntry[];
@@ -10,6 +10,8 @@ interface LifeListState {
   // Actions
   addSighting: (sighting: Omit<Sighting, 'id' | 'createdAt'>) => void;
   restoreFromBackup: (entries: LifeListEntry[], sightings: Sighting[]) => void;
+  /** Move records from retired species IDs to the current ones. Safe to call repeatedly. */
+  resolveAliases: (currentIdByAlias: Map<string, string>) => void;
 
   // Selectors
   getTier: (speciesId: string) => FamiliarityTier | null;
@@ -63,6 +65,12 @@ export const useLifeListStore = create<LifeListState>()(
 
       restoreFromBackup(entries, sightings) {
         set({ entries, sightings });
+      },
+
+      resolveAliases(currentIdByAlias) {
+        const { entries, sightings } = get();
+        const resolved = resolveLifeListAliases(entries, sightings, currentIdByAlias);
+        if (resolved) set(resolved);
       },
 
       getTier(speciesId) {

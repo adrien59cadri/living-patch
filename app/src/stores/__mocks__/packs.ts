@@ -1,8 +1,9 @@
 import basePack from '../../../../pack-tools/packs/0-base.json';
+import taxaFile from '../../../../pack-tools/taxa.json';
 import type { LoadedPack } from '../../data';
 
 const state = {
-  loadedPacks: [basePack as unknown as LoadedPack],
+  loadedPacks: [{ ...basePack, taxa: taxaFile.taxa } as unknown as LoadedPack],
   isInitialized: true,
   initializePacks: () => Promise.resolve(),
 };

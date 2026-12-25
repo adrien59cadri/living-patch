@@ -16,6 +16,7 @@ export function useDataset() {
       symbiosisBySpeciesId: indexes.symbiosisBySpeciesId,
       relationsBySpeciesId: indexes.relationsBySpeciesId,
       symbiosis: indexes.symbiosis,
+      currentIdByAlias: indexes.currentIdByAlias,
     };
   }, [loadedPacks]);
 }

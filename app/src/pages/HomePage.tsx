@@ -42,6 +42,7 @@ export default function HomePage() {
     // Build URL params from new filters
     const params = new URLSearchParams();
     newFilters.forms.forEach(f => params.append('form', f));
+    newFilters.seasons.forEach(s => params.append('season', s));
     newFilters.habitats.forEach(h => params.append('habitat', h));
     newFilters.keystone_types.forEach(kt => params.append('keystone_type', kt));
     newFilters.areas.forEach(a => params.append('area', a));

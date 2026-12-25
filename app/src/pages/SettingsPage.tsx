@@ -378,8 +378,8 @@ export default function SettingsPage() {
                   {entry.groupCount > 0 && (
                     <div><span className="font-medium text-emerald-700">{entry.groupCount}</span> taxonomic group{entry.groupCount !== 1 ? 's' : ''}</div>
                   )}
-                  {entry.symbiosisCount > 0 && (
-                    <div><span className="font-medium text-emerald-700">{entry.symbiosisCount}</span> symbiosis relation{entry.symbiosisCount !== 1 ? 's' : ''}</div>
+                  {entry.interactionCount > 0 && (
+                    <div><span className="font-medium text-emerald-700">{entry.interactionCount}</span> interaction{entry.interactionCount !== 1 ? 's' : ''}</div>
                   )}
                   {entry.relationsCount > 0 && (
                     <div><span className="font-medium text-emerald-700">{entry.relationsCount}</span> relation{entry.relationsCount !== 1 ? 's' : ''}</div>

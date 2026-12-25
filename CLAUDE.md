@@ -10,7 +10,24 @@
 - **Frontend:** React 18 + Vite, TailwindCSS, Router, Zustand
 - **Backend:** Static data packs (JSON, bundled)
 - **Data tools:** TypeScript CLI for scraping Wikipedia (images, conservation status)
-- **Architecture:** Modular pack system; packs can be merged, validated, and versioned independently
+- **Architecture:** One species list plus one pack per region, validated together at build time
+
+---
+
+## Data model (v2) — read this first
+
+This replaces what older sections below say about `species`, `symbiosis`, `type` and `pack-tools/types.ts`.
+Full guide: `pack-tools/README.md`.
+
+- **`pack-tools/lib/schema.ts` is the only definition of the data.** Types are inferred from it; the app imports them. Never redeclare them.
+- **Taxon** (`pack-tools/taxa.json`): facts true everywhere. Renamed IDs go in `aliases`, so links and life lists keep working.
+- **Occurrence** (`data.occurrences` in a pack): how a taxon lives in one region (status, habitat, season, keystone role, description).
+- **Interaction** (`data.interactions`): `source` *verb* `targets`. Verbs live in `pack-tools/lib/interactions.ts`; the category (mutualism, herbivory, …) is derived, never stored.
+- **Evidence**: `confidence` (`documented` | `inferred`) and `evidence` go together. Leave both out if there is no source. Never invent a citation or a quote.
+- `buildIndexes` (`app/src/data/index.ts`) joins packs: a species in two regions is one `Species` with several `occurrences`. Use `occurrencesOf` / `viewInRegion` (`app/src/lib/occurrences.ts`) for anything regional.
+- `app/src/lib/filterSections.ts` drives both the chip bar and the filter panel. Add filters there once.
+- `impact.ts` and `planting.ts` depend on verb direction, `strength` and `fulfillment`.
+- `npm run pack:validate` must pass; the build stops otherwise. Run `npm run check` before pushing.
 
 ---
 
@@ -36,7 +53,6 @@ Each species includes full ecological context in `functional_description` (e.g.,
 #### Data Model
 - **`app/src/types/index.ts`** — `EcologicalStatus` type alias + `status?: EcologicalStatus` field on `Species`
 - **`pack-tools/lib/schema.ts`** — Zod schema with `status: z.enum(['nb', 'nnna', 'i']).optional()`
-- **`pack-tools/types.ts`** — same `status?: 'nb' | 'nnna' | 'i'` field on Species interface
 
 #### Data
 - **`pack-tools/packs/0-base.json`** — 8 species updated to `"status": "i"` (total 120 species, 45+ taxonomic groups)
@@ -103,7 +119,6 @@ The **Endangered Species Roadmap** adds IUCN Red List status to every species. S
 
 #### Data Model
 - **`app/src/types/index.ts`** — `ConservationStatus` type + `conservation_status?` field on `Species`
-- **`pack-tools/types.ts`** — same for pack-tools
 
 #### Scraper & CLI
 - **`pack-tools/lib/wikipedia-scraper.ts`** — `extractConservationStatus(html)` + `scrapeConservationStatus(latin, common)`
@@ -134,12 +149,12 @@ The **Endangered Species Roadmap** adds IUCN Red List status to every species. S
 ### Data Pipeline
 ```bash
 # Fetch images from Wikipedia (existing)
-npm run fetch-images packs/0-base.json --only-missing
+npm run fetch-images -- --only-missing
 
 # NEW: Fetch conservation status from Wikipedia infoboxes
-npm run fetch-conservation-status packs/0-base.json --only-missing
+npm run fetch-conservation-status -- --only-missing
 
-# Pack JSON now contains both image.url and conservation_status
+# taxa.json now contains both image.url and conservation_status
 # UI displays them automatically
 ```
 
@@ -186,14 +201,15 @@ living-patch/
 │   │   └── ...                    # Other CLIs (validate, merge, etc.)
 │   ├── lib/
 │   │   ├── wikipedia-scraper.ts   # Cheerio-based HTML parsing
-│   │   └── ...                    # Validation, schemas, etc.
-│   ├── packs/                     # Source data packs
-│   │   └── 0-base.json
-│   └── types.ts                   # Pack type definitions
+│   │   ├── schema.ts              # The data format; all types come from here
+│   │   └── interactions.ts        # Relationship verbs
+│   ├── taxa.json                  # Every species, once
+│   └── packs/                     # One file per region
 │
 ├── build-dataset.js               # Merge packs into public/packs/
 ├── package.json
-├── roadmap.md                     # Project roadmap: completed & planned features
+├── docs/roadmap.md                # Planned features
+├── docs/archive/                  # Finished plans and old notes. Do not follow these
 └── CLAUDE.md                      # This file
 
 ```
@@ -208,14 +224,15 @@ The pack JSON has two top-level relationship arrays with different schemas:
 
 | Array | Schema | Shape | Use for |
 |---|---|---|---|
-| `data.symbiosis` | `SymbiosisSchema` | `source` + `targets[]` + `fulfillment?` | Directional ecological interactions |
+| `data.interactions` | `InteractionSchema` | `verb` + `source` + `targets[]` + `fulfillment?` + `source_stage?` / `target_stage?` | Directional ecological interactions |
 | `data.relations` | `RelationSchema` | `members[]` | Undirected groupings (taxonomic, ecological guild) |
 
 ### source / target convention
 
 **`source` = the species that benefits or acts. `targets` = the species being depended on or acted upon.**
 
-This applies across all symbiosis types:
+This applies across all categories:
+- **herbivory**: source = the animal, target = the plant
 - **commensalism**: source = beneficiary (uses habitat/structure), target = provider (unaffected)
 - **predation**: source = predator, target = prey
 - **parasitism**: source = parasite/dependent, target = host/victim
@@ -231,7 +248,7 @@ When a species can satisfy its dependency from **any one** of multiple providers
 
 ```json
 {
-  "type": "commensalism",
+  "verb": "uses_home_made_by",
   "source": "bird_american-kestrel",
   "targets": ["bird_pileated-woodpecker", "bird_northern-flicker"],
   "fulfillment": "any",
@@ -264,14 +281,14 @@ npm run lint             # ESLint check (app/)
 npm run test             # Run vitest (app/)
 ```
 
-### Working with data packs
+### Working with data
 ```bash
-npm run fetch-images <pack-file> --only-missing      # Skip species with images
-npm run fetch-images <pack-file> --fix-authors       # Re-fetch only placeholder/bad authors
-npm run fetch-conservation-status <pack-file> --only-missing
-npm run pack:validate    # Validate pack structure
-npm run pack:merge       # Merge multiple packs
-npm run bundle:packs     # Rebuild dataset from packs
+npm run pack:validate                      # Check all data
+npm run fetch-images -- --only-missing     # Fill in photos in taxa.json
+npm run fetch-images -- --fix-authors      # Re-fetch only placeholder/bad authors
+npm run fetch-conservation-status -- --only-missing
+npm run bundle:packs                       # Rebuild app/public/packs/
+npm run test:data                          # Tests for the data tools
 ```
 
 ### Image author conventions
@@ -281,7 +298,7 @@ npm run bundle:packs     # Rebuild dataset from packs
 - Use `--fix-authors` flag to re-scrape only the 3 remaining `"Wikimedia Commons"` fallbacks if better data becomes available
 
 ### Typical changes
-1. **Add a new species field** → update `app/src/types/index.ts` + `pack-tools/types.ts`
+1. **Add a new species field** → update `pack-tools/lib/schema.ts` (taxon or occurrence); the types follow
 2. **Add labels** → `app/src/lib/labels.ts` + `app/src/lib/designTokens.ts`
 3. **Add filter** → `app/src/lib/filters.ts` + UI components
 4. **Add Learn page section** → new component file + render in `LearnPage.tsx`
@@ -291,11 +308,9 @@ npm run bundle:packs     # Rebuild dataset from packs
 ## Common Tasks
 
 ### Adding a new filter type
-1. Add field to `FilterState` in `app/src/lib/filters.ts`
-2. Update `filterSpecies()` predicate
-3. Update `getFilterOptions()` to extract values from species
-4. Add UI in `FilterPanel.tsx` and `QuickFilterBar.tsx`
-5. Sync to URL params in `HomePage.tsx`
+1. Add the field to `FilterState` and `EMPTY_FILTERS`, and handle it in `filterSpecies()` and `getFilterOptions()` (`app/src/lib/filters.ts`)
+2. Add a section in `app/src/lib/filterSections.ts`; both filter UIs pick it up
+3. Sync to URL params in `HomePage.tsx`
 
 ### Updating Learn page sections
 Follow the pattern of `KeystoneTypesSection.tsx`:

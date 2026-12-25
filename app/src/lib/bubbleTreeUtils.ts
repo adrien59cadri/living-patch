@@ -1,4 +1,5 @@
 import type { Species, Symbiosis, SymbiosisStrength } from '../types';
+import { INTERACTION_VERBS } from '../../../pack-tools/lib/interactions';
 import { getCommonName } from './labels';
 import {
   getFormColor as designGetFormColor,
@@ -15,7 +16,7 @@ export const getFormColor = designGetFormColor;
 export const getRelationshipColor = designGetRelationshipColor;
 
 // ============================================================================
-// Nodes-Edges Model for D3 Refactor
+// Nodes-Edges Model
 // ============================================================================
 
 export interface SpeciesNode {
@@ -31,6 +32,8 @@ export interface SpeciesEdge {
   type: string;
   strength: SymbiosisStrength;
   direction?: 'inward' | 'outward'; // for directional relationships
+  /** The relationship as a sentence, e.g. "Monarch Butterfly raises its young on Common Milkweed" */
+  description: string;
 }
 
 export interface SpeciesNodesEdges {
@@ -89,20 +92,8 @@ export function getNodeOpacityByDepth(depth: number): number {
 }
 
 /**
- * Darken a hex color by reducing RGB components.
- * Used for text stroke outline effects.
- */
-export function darkenHexColor(hex: string, amount: number = 60): string {
-  const num = parseInt(hex.replace('#', ''), 16);
-  const r = Math.max(0, (num >> 16) - amount);
-  const g = Math.max(0, ((num >> 8) & 255) - amount);
-  const b = Math.max(0, (num & 255) - amount);
-  return '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('');
-}
-
-/**
  * Determine link direction based on relationship type and the symbiosis source.
- * - Predation/Parasitism: directional (arrow)
+ * - Predation/Parasitism/Herbivory/Amensalism: directional (arrow)
  *   - if sym source is the edge source → outward (source → target)
  *   - if sym source is the edge target → inward (target → source)
  * - Others: no arrow
@@ -113,8 +104,7 @@ function getLinkDirection(
   type: string,
   symSourceId: string
 ): 'inward' | 'outward' | undefined {
-  const typeBase = type.split('-')[0];
-  if (typeBase !== 'predation' && typeBase !== 'parasitism') {
+  if (type !== 'predation' && type !== 'parasitism' && type !== 'herbivory' && type !== 'amensalism') {
     return undefined; // no direction for mutualism, competition, commensalism
   }
   // Direction is always sym.source → sym.targets
@@ -193,6 +183,13 @@ export function transformToNodesEdges(
             type: symbiosis.type,
             strength: symbiosis.strength,
             direction: linkDirection,
+            description: [
+              getCommonName(speciesById.get(symbiosis.source)?.common_name ?? symbiosis.source),
+              INTERACTION_VERBS[symbiosis.verb].label,
+              symbiosis.source === currentId
+                ? getCommonName(otherSpecies.common_name)
+                : getCommonName(speciesById.get(currentId)?.common_name ?? currentId),
+            ].join(' '),
           });
 
           // Add neighbor to queue if not visited

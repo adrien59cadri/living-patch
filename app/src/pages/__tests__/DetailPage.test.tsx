@@ -41,7 +41,7 @@ describe('DetailPage', () => {
 
   test('renders keystone badge for monarch', () => {
     renderDetailPage('insect_monarch-butterfly');
-    expect(screen.getByText(/🤝 Mutualist/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: '🤝 Mutualist' })).toBeInTheDocument();
   });
 
   test('renders life stages for monarch', () => {
@@ -55,7 +55,7 @@ describe('DetailPage', () => {
     expect(screen.getByText('Relationships')).toBeInTheDocument();
     // Expand one of the relationship sections to see the critical badge
     const expandButtons = screen.getAllByRole('button').filter(btn => 
-      btn.textContent?.includes('Parasitism')
+      btn.textContent?.includes('Herbivory')
     );
     if (expandButtons.length > 0) {
       await userEvent.click(expandButtons[0]);

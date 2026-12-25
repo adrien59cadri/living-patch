@@ -21,15 +21,12 @@ Allow users to customize which organism types to track and display:
 - **Data Preservation**: Keep sightings for disabled types; reappear when re-enabled
 - **UX Guidance**: Show count of hidden sightings and helpful messages when type disabled
 
-**Status**: Full implementation plan in `docs/plan-organism-type-preferences.md`; ready for development (5.5d estimated effort)
+**Status**: Full implementation plan in `plan-organism-type-preferences.md`; ready for development (5.5d estimated effort)
 
 **Use Cases**: Bird watchers (birds only), botanists (plants + fungi + insects), zoologists (all animals), pollinators (plants + insects + birds)
 
----
-
-## Implementation Notes
-
-- **Dataset Structure**: Datasets remain one per pack but are pre-validated and minified during distribution
-- **Data Processing**: Deduplication and conflict resolution moved to app layer for flexibility
-- **Performance**: Consider caching and indexing strategies for multi-dataset queries
-- **User Experience**: Provide clear controls for toggling features and managing data sources
+### 3. Data still to fill in
+- **Relationships without a source**: `npm run pack:validate` prints how many are left
+- **Native bullies** (`status: 'nb'`) and **harmless non-natives** (`status: 'nnna'`)
+- **More keystone plants**: see `keystone-plants-ecoregion5.md` for the genera still missing
+- **Fungi**: see `plan-fungi-support.md`

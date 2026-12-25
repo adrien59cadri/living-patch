@@ -1,10 +1,12 @@
 import type { Species, Symbiosis, Relation, SymbiosisStrength } from '../types';
+import { INTERACTION_VERBS } from '../../../pack-tools/lib/interactions';
 import { formLabel, formIcon } from './labels';
 import {
   BIRD_FORMS,
   PLANT_FORMS,
   INSECT_FORMS,
   WILDLIFE_FORMS,
+  FUNGI_FORMS,
 } from './designTokens';
 
 export type SymbiosisRole = string;
@@ -14,11 +16,50 @@ export interface RelatedEntry {
   symbiosis?: Symbiosis;
   relation?: Relation;
   role: SymbiosisRole;
+  /** Plain-language link, read from the page's species: "eats", "is pollinated by" */
+  phrase?: string;
+  /** Set when only one life stage of the partner, or of the page's own species, is involved */
+  partnerStage?: string;
+  ownStage?: string;
   strength: SymbiosisStrength;
   fulfillment?: 'any' | 'all';
   notes: string;
   isImpacted: boolean;
   isGroup?: boolean;
+}
+
+/** Relationships where the target pays the price. */
+const HARMFUL = new Set<string>(['predation', 'parasitism', 'herbivory', 'amensalism']);
+
+/** Everything a species does to others, and everything done to it. */
+export function getSymbiotes(
+  speciesId: string,
+  symbiosisBySpeciesId: Map<string, Symbiosis[]>,
+  speciesById: Map<string, Species>,
+  taxonomicGroupIds: Set<string> = new Set(),
+): RelatedEntry[] {
+  return (symbiosisBySpeciesId.get(speciesId) ?? []).flatMap(sym => {
+    const isActor = sym.source === speciesId;
+    const partnerIds = isActor ? sym.targets : [sym.source];
+    return partnerIds.flatMap(partnerId => {
+      const partner = speciesById.get(partnerId);
+      if (!partner) return [];
+      const verb = INTERACTION_VERBS[sym.verb];
+      return [{
+        species: partner,
+        symbiosis: sym,
+        phrase: isActor ? verb.label : verb.inverse,
+        partnerStage: isActor ? sym.target_stage : sym.source_stage,
+        ownStage: isActor ? sym.source_stage : sym.target_stage,
+        role: sym.type,
+        strength: sym.strength,
+        fulfillment: sym.fulfillment,
+        notes: sym.notes,
+        isImpacted: !isActor && HARMFUL.has(sym.type),
+        isGroup: taxonomicGroupIds.has(partnerId),
+      }];
+    });
+  });
 }
 
 export function getRelatedEntries(
@@ -29,46 +70,7 @@ export function getRelatedEntries(
   taxonomicGroupIds?: Set<string>
 ): RelatedEntry[] {
   const groupIds = taxonomicGroupIds || new Set<string>();
-  const entries: RelatedEntry[] = [];
-
-  const isDirectional = (type: string) =>
-    type === 'predation' || type === 'parasitism' || type.startsWith('predation-');
-
-  for (const sym of symbiosisBySpeciesId.get(speciesId) ?? []) {
-    if (sym.source === speciesId) {
-      // We are the actor — one entry per target
-      for (const targetId of sym.targets) {
-        const partner = speciesById.get(targetId);
-        if (!partner) continue;
-        entries.push({
-          species: partner,
-          symbiosis: sym,
-          role: sym.type,
-          strength: sym.strength,
-          fulfillment: sym.fulfillment,
-          notes: sym.notes,
-          isImpacted: false,
-          isGroup: groupIds.has(targetId),
-        });
-      }
-    } else {
-      // We are a target — one entry for the source
-      const partner = speciesById.get(sym.source);
-      if (!partner) continue;
-      // We are the prey/host when the relationship is directional
-      const isImpacted = isDirectional(sym.type);
-      entries.push({
-        species: partner,
-        symbiosis: sym,
-        role: sym.type,
-        strength: sym.strength,
-        fulfillment: sym.fulfillment,
-        notes: sym.notes,
-        isImpacted,
-        isGroup: groupIds.has(sym.source),
-      });
-    }
-  }
+  const entries = getSymbiotes(speciesId, symbiosisBySpeciesId, speciesById, groupIds);
 
   for (const rel of relationsBySpeciesId.get(speciesId) ?? []) {
     for (const memberId of rel.members) {
@@ -101,8 +103,9 @@ export type GroupedRelations = Record<SymbiosisRole, RelatedEntry[]>;
 const ROLES: SymbiosisRole[] = [
   'mutualism',
   'commensalism',
-  'parasitism',
+  'herbivory',
   'predation',
+  'parasitism',
   'competition',
   'amensalism',
   'related',
@@ -133,7 +136,7 @@ export function groupByRole(entries: RelatedEntry[]): GroupedRelations {
 
 // ─── Neighbor categories ────────────────────────────────────────────────────
 
-export type NeighborCategorySlug = 'birds' | 'plants' | 'insects' | 'wildlife' | 'related';
+export type NeighborCategorySlug = 'birds' | 'plants' | 'insects' | 'wildlife' | 'fungi' | 'related';
 
 export interface NeighborCategory {
   slug: NeighborCategorySlug;
@@ -147,17 +150,22 @@ const CATEGORY_META: Record<NeighborCategorySlug, { label: string; icon: string 
   plants:  { label: 'Plants',          icon: '🌿' },
   insects: { label: 'Insects',         icon: '🦋' },
   wildlife:{ label: 'Wildlife',        icon: '🐸' },
+  fungi:   { label: 'Fungi',           icon: '🍄' },
   related: { label: 'Related Species', icon: '🔗' },
 };
 
-function getCategorySlug(entry: RelatedEntry): NeighborCategorySlug | null {
-  if (entry.role === 'related') return 'related';
-  const form = entry.species.form;
-  if (BIRD_FORMS.has(form))    return 'birds';
-  if (PLANT_FORMS.has(form))   return 'plants';
-  if (INSECT_FORMS.has(form))  return 'insects';
+function getSpeciesCategorySlug(species: Species): NeighborCategorySlug | null {
+  const form = species.form;
+  if (BIRD_FORMS.has(form)) return 'birds';
+  if (PLANT_FORMS.has(form)) return 'plants';
+  if (INSECT_FORMS.has(form)) return 'insects';
   if (WILDLIFE_FORMS.has(form)) return 'wildlife';
+  if (FUNGI_FORMS.has(form)) return 'fungi';
   return null;
+}
+
+function getCategorySlug(entry: RelatedEntry): NeighborCategorySlug | null {
+  return entry.role === 'related' ? 'related' : getSpeciesCategorySlug(entry.species);
 }
 
 export function getCategoryGroups(entries: RelatedEntry[]): NeighborCategory[] {
@@ -183,7 +191,7 @@ export function getKeyRelationship(entries: RelatedEntry[]): RelatedEntry | null
 
 // ─── Key relationship grouping ──────────────────────────────────────────────
 
-const KEY_ROLES: SymbiosisRole[] = ['mutualism', 'parasitism', 'predation'];
+const KEY_ROLES: SymbiosisRole[] = ['mutualism', 'herbivory', 'parasitism', 'predation'];
 
 export function getKeyRoleEntries(entries: RelatedEntry[]): RelatedEntry[] {
   return entries.filter(e => KEY_ROLES.includes(e.role));
@@ -252,51 +260,7 @@ export function groupTaxonomyRelations(entries: RelatedEntry[]): TaxonomyGroup[]
   return groups;
 }
 
-// ─── Symbiotes and habitat neighbors ────────────────────────────────────────
-
-export function getSymbiotes(
-  speciesId: string,
-  symbiosisBySpeciesId: Map<string, Symbiosis[]>,
-  speciesById: Map<string, Species>
-): RelatedEntry[] {
-  const entries: RelatedEntry[] = [];
-
-  const isDirectional = (type: string) =>
-    type === 'predation' || type === 'parasitism' || type.startsWith('predation-');
-
-  for (const sym of symbiosisBySpeciesId.get(speciesId) ?? []) {
-    if (sym.source === speciesId) {
-      for (const targetId of sym.targets) {
-        const partner = speciesById.get(targetId);
-        if (!partner) continue;
-        entries.push({
-          species: partner,
-          symbiosis: sym,
-          role: sym.type,
-          strength: sym.strength,
-          fulfillment: sym.fulfillment,
-          notes: sym.notes,
-          isImpacted: false,
-        });
-      }
-    } else {
-      const partner = speciesById.get(sym.source);
-      if (!partner) continue;
-      const isImpacted = isDirectional(sym.type);
-      entries.push({
-        species: partner,
-        symbiosis: sym,
-        role: sym.type,
-        strength: sym.strength,
-        fulfillment: sym.fulfillment,
-        notes: sym.notes,
-        isImpacted,
-      });
-    }
-  }
-
-  return entries;
-}
+// ─── Habitat neighbors ──────────────────────────────────────────────────────
 
 export function getHabitatNeighbors(
   speciesId: string,
@@ -344,16 +308,6 @@ export function getHabitatNeighbors(
   return neighbors;
 }
 
-// Helper to get category slug for a Species (not RelatedEntry)
-function getSpeciesCategorySlug(species: Species): NeighborCategorySlug | null {
-  const form = species.form;
-  if (BIRD_FORMS.has(form))    return 'birds';
-  if (PLANT_FORMS.has(form))   return 'plants';
-  if (INSECT_FORMS.has(form))  return 'insects';
-  if (WILDLIFE_FORMS.has(form)) return 'wildlife';
-  return null;
-}
-
 export interface HabitatNeighborCategory {
   slug: NeighborCategorySlug;
   label: string;
@@ -373,8 +327,7 @@ export function getHabitatNeighborsByCategory(neighbors: Species[]): HabitatNeig
   }
 
   const categories: HabitatNeighborCategory[] = [];
-  // Order by birds, plants, insects, wildlife
-  const order: NeighborCategorySlug[] = ['birds', 'plants', 'insects', 'wildlife'];
+  const order: NeighborCategorySlug[] = ['birds', 'plants', 'insects', 'wildlife', 'fungi'];
   
   for (const slug of order) {
     const catSpecies = map.get(slug);
@@ -411,7 +364,7 @@ export type RenderableEntry = RelatedEntry | RelationGroupEntry;
  * are collapsed into one RelationGroupEntry tile; ungrouped entries pass through as-is.
  *
  * When speciesById and taxonomicGroupIds are supplied, group-proxy entries (isGroup === true)
- * are merged with same-role direct-species entries into a single expandable tile.
+ * are merged with entries for that group's own members into a single expandable tile.
  */
 export function resolveRelationGroups(
   entries: RelatedEntry[],
@@ -429,17 +382,21 @@ export function resolveRelationGroups(
 
     for (const proxy of groupProxies) {
       const directMatches = workingEntries.filter(
-        e => !e.isGroup && !e.isImpacted && e.role === proxy.role && e !== proxy,
+        e =>
+          !e.isGroup && !e.isImpacted && e.role === proxy.role && e.phrase === proxy.phrase &&
+          e.species.taxonomic_group === proxy.species.id,
       );
 
       if (directMatches.length > 0) {
         absorb.add(proxy);
         directMatches.forEach(e => absorb.add(e));
 
+        // The group and its members state the same relationship, so show whichever has a source.
         const proxySymbiosis = proxy.symbiosis!;
+        const sourced = [proxy, ...directMatches].find(e => e.symbiosis?.evidence)?.symbiosis;
         merged.push({
           isRelationGroup: true,
-          symbiosis: proxySymbiosis,
+          symbiosis: sourced ?? proxySymbiosis,
           entries: directMatches,
           strength: proxy.strength,
           role: proxy.role,

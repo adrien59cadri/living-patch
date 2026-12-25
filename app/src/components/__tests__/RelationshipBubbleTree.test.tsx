@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import RelationshipBubbleTree from '../RelationshipBubbleTree';
 import { makeSpecies, makeSymbiosis, buildSymbiosisMap } from '../../test/fixtures';
 
@@ -143,5 +143,32 @@ describe('RelationshipBubbleTree', () => {
     // Both should render without error
     expect(container1.querySelector('svg')).toBeTruthy();
     expect(container3.querySelector('svg')).toBeTruthy();
+  });
+
+  it('points the arrow at the prey when the prey is in the middle', () => {
+    const { container } = render(
+      <RelationshipBubbleTree
+        focalId="mammal_prey"
+        speciesById={speciesById}
+        symbiosisBySpeciesId={symbiosisBySpeciesId}
+      />
+    );
+    const line = container.querySelector('line.diagram-link')!;
+    expect(line.getAttribute('marker-start')).toBeTruthy();
+    expect(line.getAttribute('marker-end')).toBeNull();
+  });
+
+  it('can be used from the keyboard', () => {
+    const onNodeClick = vi.fn();
+    render(
+      <RelationshipBubbleTree
+        focalId="mammal_prey"
+        speciesById={speciesById}
+        symbiosisBySpeciesId={symbiosisBySpeciesId}
+        onNodeClick={onNodeClick}
+      />
+    );
+    fireEvent.keyDown(screen.getByRole('button', { name: 'Focal Bird' }), { key: 'Enter' });
+    expect(onNodeClick).toHaveBeenCalledWith('bird_focal');
   });
 });

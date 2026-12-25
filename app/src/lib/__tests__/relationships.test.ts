@@ -3,6 +3,8 @@ import {
   getKeyRelationship,
   getCategoryGroups,
   getRelatedEntries,
+  getSymbiotes,
+  resolveRelationGroups,
 } from '../relationships';
 import type { RelatedEntry } from '../relationships';
 import type { Relation } from '../../types';
@@ -189,5 +191,41 @@ describe('getRelatedEntries', () => {
       speciesById
     );
     expect(result).toHaveLength(0);
+  });
+});
+
+describe('resolveRelationGroups', () => {
+  test('a group tile holds only its own members', () => {
+    const group = makeSpecies('group_milkweeds', 'wildflower');
+    const member = makeSpecies('plant_milkweed', 'wildflower', { taxonomic_group: 'group_milkweeds' });
+    const other = makeSpecies('plant_goldenrod', 'wildflower');
+    const byId = new Map([group, member, other].map(s => [s.id, s]));
+    const evidence = [{ title: 'T', url: 'https://example.org' }];
+    const toGroup = makeSymbiosis('herbivory', 'insect_x', ['group_milkweeds']);
+    const toMember = makeSymbiosis('herbivory', 'insect_x', ['plant_milkweed'], { evidence, confidence: 'documented' });
+    const toOther = makeSymbiosis('herbivory', 'insect_x', ['plant_goldenrod']);
+    const groupIds = new Set(['group_milkweeds']);
+    const entries = getSymbiotes('insect_x', new Map([['insect_x', [toGroup, toMember, toOther]]]), byId, groupIds);
+
+    const resolved = resolveRelationGroups(entries, byId, groupIds);
+    const tile = resolved.find(r => 'isRelationGroup' in r);
+    expect(tile && 'isRelationGroup' in tile && tile.entries.map(e => e.species.id)).toEqual(['plant_milkweed']);
+    expect(tile?.symbiosis).toBe(toMember); // the one with a source
+    expect(resolved.some(r => !('isRelationGroup' in r) && r.species.id === 'plant_goldenrod')).toBe(true);
+  });
+});
+
+describe('life stages', () => {
+  test('are shown from the point of view of the page', () => {
+    const lacewing = makeSpecies('insect_lacewing', 'insect');
+    const aphid = makeSpecies('insect_aphid', 'insect');
+    const speciesById = new Map([[lacewing.id, lacewing], [aphid.id, aphid]]);
+    const sym = { ...makeSymbiosis('predation', lacewing.id, [aphid.id]), source_stage: 'Larva' };
+    const bySpecies = new Map([[lacewing.id, [sym]], [aphid.id, [sym]]]);
+
+    const [fromLacewing] = getRelatedEntries(lacewing.id, bySpecies, new Map(), speciesById);
+    expect(fromLacewing).toMatchObject({ ownStage: 'Larva', partnerStage: undefined });
+    const [fromAphid] = getRelatedEntries(aphid.id, bySpecies, new Map(), speciesById);
+    expect(fromAphid).toMatchObject({ ownStage: undefined, partnerStage: 'Larva' });
   });
 });

@@ -139,6 +139,7 @@ export function areaLabel(region: string): string {
   const map: Record<string, string> = {
     northeast_pa: 'Northeast PA',
     france: 'France',
+    florida: 'Florida',
   };
   return map[region] ?? region;
 }

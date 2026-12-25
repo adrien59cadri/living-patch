@@ -51,7 +51,9 @@ test.describe('Species detail page — Pileated Woodpecker', () => {
 
   test('shows Wood Duck as a cavity dependent', async ({ page }) => {
     await page.goto(PILEATED_URL);
-    await expect(page.getByText(/Wood Duck/)).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Wood Duck', exact: true })).toBeVisible();
+    // The section starts open, showing the relationship in words
+    await expect(page.getByText('makes cavities or burrows for').first()).toBeVisible();
   });
 
   test('conservation status badge shows Least Concern', async ({ page }) => {

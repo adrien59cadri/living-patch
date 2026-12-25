@@ -85,7 +85,8 @@ describe('DiagramCard - Direct Relationships Display', () => {
 
   const mockSymbiosis: Symbiosis[] = [
     {
-      type: 'parasitism',
+      type: 'herbivory',
+      verb: 'raises_young_on',
       source: 'insect_monarch-butterfly',
       targets: ['plant_common-milkweed', 'plant_butterfly-weed', 'plant_swamp-milkweed'],
       fulfillment: 'any',
@@ -93,7 +94,8 @@ describe('DiagramCard - Direct Relationships Display', () => {
       notes: 'Larval host plants',
     },
     {
-      type: 'predation',
+      type: 'herbivory',
+      verb: 'sips_nectar',
       source: 'insect_monarch-butterfly',
       targets: ['plant_goldenrod'],
       strength: 'incidental',
@@ -120,6 +122,7 @@ describe('DiagramCard - Direct Relationships Display', () => {
       speciesById,
       symbiosisBySpeciesId,
       relationsBySpeciesId: new Map(),
+      currentIdByAlias: new Map(),
     });
   });
 
@@ -259,6 +262,7 @@ describe('DiagramCard - Direct Relationships Display', () => {
       // Connect spider to milkweed (depth 1), making spider depth 2
       {
         type: 'predation',
+        verb: 'eats',
         source: 'insect_spider-orb-weaver',
         targets: ['plant_milkweed-common'],
         strength: 'incidental',
@@ -284,6 +288,7 @@ describe('DiagramCard - Direct Relationships Display', () => {
       speciesById: extendedSpeciesById,
       symbiosisBySpeciesId: extendedSymbiosisBySpeciesId,
       relationsBySpeciesId: new Map(),
+      currentIdByAlias: new Map(),
     });
 
     const { container } = render(

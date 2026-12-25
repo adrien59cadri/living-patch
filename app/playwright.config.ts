@@ -12,6 +12,8 @@ export default defineConfig({
   use: {
     baseURL: 'http://localhost:4173',
     trace: 'on-first-retry',
+    // Only offline.spec.ts turns this on, so other tests always see the network
+    serviceWorkers: 'block',
   },
   projects: [
     {

@@ -134,6 +134,18 @@ describe('Wikipedia Scraper', () => {
       });
     });
 
+    it.each([
+      ['/wiki/File:Test.jpg', 'https://en.wikipedia.org/wiki/File:Test.jpg'],
+      ['//commons.wikimedia.org/wiki/File:Test.jpg', 'https://commons.wikimedia.org/wiki/File:Test.jpg'],
+      ['https://commons.wikimedia.org/wiki/File:Test.jpg', 'https://commons.wikimedia.org/wiki/File:Test.jpg'],
+    ])('should fetch the right page for %s', async (link, expected) => {
+      fetchMock.mockResolvedValue({ ok: true, text: async () => mockFilePageWithAuthor });
+
+      await fetchFilePageAndExtractData(link);
+
+      expect(fetchMock.mock.calls[0][0]).toBe(expected);
+    });
+
     it('should extract author from Author row fallback', async () => {
       fetchMock.mockResolvedValue({
         ok: true,

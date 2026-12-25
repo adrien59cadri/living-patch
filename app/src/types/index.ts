@@ -1,115 +1,41 @@
-export interface LifeStage {
-  icon: string;
-  name: string;
-  description: string;
-  months: string[];
-}
-
 /**
- * A species common name. Either a plain English string, or an object
- * with a required `en` key and optional additional language keys (e.g. `fr`).
+ * The data model is defined once, in pack-tools/lib/schema.ts. These are the app's views of it.
  */
-export type CommonName = string | { en: string; [lang: string]: string | undefined };
+import type {
+  CommonName,
+  ConservationStatus,
+  EcologicalStatus,
+  Interaction,
+  LifeStage,
+  Occurrence,
+  Relation,
+  Strength,
+  Taxon,
+} from '../../../pack-tools/lib/schema';
+import type { InteractionCategory } from '../../../pack-tools/lib/interactions';
 
-export type ConservationStatus = 'EX' | 'EW' | 'CR' | 'EN' | 'VU' | 'NT' | 'LC' | 'DD';
-
-/** Ecological standing relative to the pack's region.
- * 'n' = native (default — pack data omits this field rather than storing 'n', but code uses it explicitly)
- * 'nb' = native bully (native but aggressive spreader)
- * 'nnna' = non-native non-aggressive (introduced but stable)
- * 'i' = invasive (non-native AND spreading aggressively or causing damage) */
-export type EcologicalStatus = 'n' | 'nb' | 'nnna' | 'i';
+export type { CommonName, ConservationStatus, EcologicalStatus, LifeStage, Occurrence, Relation, Taxon };
+export type { Confidence, Evidence } from '../../../pack-tools/lib/schema';
+export type { InteractionCategory, InteractionVerb } from '../../../pack-tools/lib/interactions';
 
 export type EcologicalStatusMode = 'all' | 'native_only' | 'non_native_invasive';
 
-export interface Species {
-  id: string;
-  common_name: CommonName;
+/**
+ * A taxon joined with how it lives here. The top-level regional fields come from the first
+ * enabled pack that has the species; `occurrences` holds every region.
+ */
+export interface Species extends Omit<Taxon, 'latin_name'>, Omit<Occurrence, 'taxon_id'> {
+  /** Missing only for species groups */
   latin_name?: string;
-  form: string;
-  habitat?: string[];
-  diet?: string[];
-  behavior?: string[];
-  season?: string[];
-  functional_description: string;
-  life_stages?: LifeStage[] | string[];
-  region: string;
-  ecological_role?: string;
-  is_keystone?: true;
-  keystone_type?: string;
-  keystone_description?: string;
-  active_months?: string[];
-  status?: EcologicalStatus;
-  /** Wikipedia image if available */
-  image?: {
-    url: string;
-    author: string;
-    source_url?: string;
-  };
-  /** IUCN Red List conservation status code */
-  conservation_status?: ConservationStatus;
+  occurrences?: Occurrence[];
 }
 
-export type SymbiosisStrength = 'critical' | 'important' | 'incidental';
+export type SymbiosisStrength = Strength;
 
-export interface Symbiosis {
-  type: string;
-  source: string;
-  targets: string[];
-  fulfillment?: 'any' | 'all';
-  strength: SymbiosisStrength;
-  notes: string;
-}
-
-export interface Relation {
-  type: string;
-  members: string[];
-  notes: string;
-}
-
-export interface Dataset {
-  species: Species[];
-  taxonomic_groups: Species[];
-  symbiosis: Symbiosis[];
-  relations: Relation[];
-}
-
-export interface DiagramNode {
-  id: string;
-  name: string;
-  depth: number;
-  relationshipType?: string;
-  val?: number;
-  x?: number;
-  y?: number;
-}
-
-export interface DiagramLink {
-  source: string;
-  target: string;
-  relationshipType: string;
-  directional?: boolean;
-}
-
-export interface ForceGraphData {
-  nodes: DiagramNode[];
-  links: DiagramLink[];
-}
-
-export interface BubbleTreeNode {
-  id: string;
-  name: string;
-  type: 'focal' | 'category' | 'species';
-  relationshipType?: string;
-  children?: BubbleTreeNode[];
-}
-
-export interface HierarchyInput {
-  id: string;
-  name: string;
-  type: 'focal' | 'category' | 'species';
-  relationshipType?: string;
-  children?: HierarchyInput[];
+/** An interaction with its academic category, and the regions it was recorded in. */
+export interface Symbiosis extends Interaction {
+  type: InteractionCategory;
+  regions?: string[];
 }
 
 // ── Life List ────────────────────────────────────────────────────────────────
