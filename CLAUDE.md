@@ -27,6 +27,7 @@ Full guide: `pack-tools/README.md`.
 - `buildIndexes` (`app/src/data/index.ts`) joins packs: a species in two regions is one `Species` with several `occurrences`. Use `occurrencesOf` / `viewInRegion` (`app/src/lib/occurrences.ts`) for anything regional.
 - `app/src/lib/filterSections.ts` drives both the chip bar and the filter panel. Add filters there once.
 - `impact.ts` and `planting.ts` depend on verb direction, `strength` and `fulfillment`.
+- `app/src/lib/game.ts` (rules, no React) and `PlayPage.tsx` are the Build a Patch game. Its puzzles are generated from the interactions, so data changes change the daily patch.
 - `npm run pack:validate` must pass; the build stops otherwise. Run `npm run check` before pushing.
 
 ---
