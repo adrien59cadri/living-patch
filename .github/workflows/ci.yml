@@ -83,7 +83,8 @@ jobs:
   e2e:
     name: E2E tests
     needs: [ci, pack-tools-tests]
-    runs-on: ubuntu-latest
+    # Playwright 1.60 does not support Ubuntu 26.04, which ubuntu-latest now is
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: app
