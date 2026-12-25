@@ -6372,6 +6372,165 @@
         "author": "Jerald E. Dewey, USDA Forest Service, United States",
         "source_url": "https://en.wikipedia.org/wiki/Choristoneura_fumiferana"
       }
+    },
+    {
+      "id": "insect_fall-field-cricket",
+      "common_name": "Fall Field Cricket",
+      "latin_name": "Gryllus pennsylvanicus",
+      "form": "insect",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Gryllus_pennsylvanicus_male_01.jpg/500px-Gryllus_pennsylvanicus_male_01.jpg",
+        "author": "Kevinjudge",
+        "source_url": "https://en.wikipedia.org/wiki/Gryllus_pennsylvanicus"
+      }
+    },
+    {
+      "id": "insect_black-carpenter-ant",
+      "common_name": "Black Carpenter Ant",
+      "latin_name": "Camponotus pennsylvanicus",
+      "form": "ant",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Camponotus_pennsylvanicus_casent0103692_profile_1.jpg/960px-Camponotus_pennsylvanicus_casent0103692_profile_1.jpg",
+        "author": "April Nobile",
+        "source_url": "https://en.wikipedia.org/wiki/Camponotus_pennsylvanicus"
+      }
+    },
+    {
+      "id": "insect_fall-cankerworm",
+      "common_name": "Fall Cankerworm Moth",
+      "latin_name": "Alsophila pometaria",
+      "form": "moth",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Alsophila_pometaria_1510033.jpg/500px-Alsophila_pometaria_1510033.jpg",
+        "author": "USDA Forest Service - Region 8 Archive, USDA Forest Service, Bugwood.org",
+        "source_url": "https://en.wikipedia.org/wiki/Alsophila_pometaria"
+      }
+    },
+    {
+      "id": "insect_leaf-shredding-caddisfly",
+      "common_name": "Leaf-shredding Caddisfly",
+      "latin_name": "Pycnopsyche spp.",
+      "form": "insect",
+      "diet": [
+        "detritivore"
+      ],
+      "ecological_role": "decomposer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Pycnopsyche.jpg/330px-Pycnopsyche.jpg",
+        "author": "Bob Henricks",
+        "source_url": "https://en.wikipedia.org/wiki/Pycnopsyche"
+      }
+    },
+    {
+      "id": "insect_eastern-treehole-mosquito",
+      "common_name": "Eastern Tree-hole Mosquito",
+      "latin_name": "Aedes triseriatus",
+      "form": "insect",
+      "diet": [
+        "detritivore",
+        "parasitic"
+      ],
+      "ecological_role": "parasite",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/PHIL-2166-Ochlerotatus-triseriatus.png/500px-PHIL-2166-Ochlerotatus-triseriatus.png",
+        "author": "CDC/ James Gathany",
+        "source_url": "https://en.wikipedia.org/wiki/Aedes_triseriatus"
+      }
+    },
+    {
+      "id": "invertebrate_appalachian-brook-crayfish",
+      "common_name": "Appalachian Brook Crayfish",
+      "latin_name": "Cambarus bartonii",
+      "form": "crustacean",
+      "diet": [
+        "omnivore",
+        "detritivore"
+      ],
+      "ecological_role": "omnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Cambarus_bartonii_-_Turner_Brockman_-_716646911.jpeg/960px-Cambarus_bartonii_-_Turner_Brockman_-_716646911.jpeg",
+        "author": "Turner Brockman",
+        "source_url": "https://en.wikipedia.org/wiki/Cambarus_bartonii"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "fish_eastern-blacknose-dace",
+      "common_name": "Eastern Blacknose Dace",
+      "latin_name": "Rhinichthys atratulus",
+      "form": "fish",
+      "diet": [
+        "invertivore"
+      ],
+      "ecological_role": "carnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Blacknose_dace_-_Rhinichthys_atratulus.jpg/500px-Blacknose_dace_-_Rhinichthys_atratulus.jpg",
+        "author": "Brian Gratwicke",
+        "source_url": "https://en.wikipedia.org/wiki/Rhinichthys_atratulus"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_little-bluestem",
+      "common_name": "Little Bluestem",
+      "latin_name": "Schizachyrium scoparium",
+      "form": "grass",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Andropogon_scoparius.jpg",
+        "author": "U.S. Environmental Protection Agency",
+        "source_url": "https://en.wikipedia.org/wiki/Schizachyrium_scoparium"
+      }
+    },
+    {
+      "id": "plant_woodland-sunflower",
+      "common_name": "Woodland Sunflower",
+      "latin_name": "Helianthus divaricatus",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Helianthus_divaricatus_7718.jpg/960px-Helianthus_divaricatus_7718.jpg",
+        "author": "Jomegat",
+        "source_url": "https://en.wikipedia.org/wiki/Helianthus_divaricatus"
+      }
+    },
+    {
+      "id": "plant_common-duckweed",
+      "common_name": "Common Duckweed",
+      "latin_name": "Lemna minor",
+      "form": "plant",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Eendekroos_dicht_bijeen.JPG/500px-Eendekroos_dicht_bijeen.JPG",
+        "author": "Barbarossa",
+        "source_url": "https://en.wikipedia.org/wiki/Lemna_minor"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_golden-alexanders",
+      "common_name": "Golden Alexanders",
+      "latin_name": "Zizia aurea",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Golden_Alexanders_Zizia_aurea_Flowers_3008px.JPG/500px-Golden_Alexanders_Zizia_aurea_Flowers_3008px.JPG",
+        "author": "Derek Ramsey (Ram-Man)",
+        "source_url": "https://en.wikipedia.org/wiki/Zizia_aurea"
+      },
+      "taxonomic_group": "group_carrot-family-plants"
     }
   ]
 }

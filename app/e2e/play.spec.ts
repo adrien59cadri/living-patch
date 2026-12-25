@@ -14,7 +14,7 @@ test('a whole game can be played, and the best score is kept', async ({ page }) 
 
   const result = page.getByRole('region', { name: 'Result' });
   const best = (await result.getByText(/Your best for this patch/).textContent())!.match(/patch: (\d+)/)![1];
-  expect(Number(best)).toBeGreaterThan(3);
+  await expect(result.getByRole('img', { name: /of 3 stars/ })).toBeVisible();
   await result.getByRole('button', { name: 'Copy result' }).click();
   await expect(result.getByRole('status')).toBeVisible();
 
@@ -48,4 +48,24 @@ test('the rules can be opened on the Play page', async ({ page }) => {
   await expect(rules).toBeHidden();
   await page.getByText('How to play').click();
   await expect(rules).toBeVisible();
+});
+
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test('the score and the choices stay on screen, and a choice shows its links', async ({ page }) => {
+    await page.goto('/#/play');
+    const add = page.getByRole('button', { name: /^Add .* points?$/ }).first();
+    const name = (await add.getAttribute('aria-label'))!.match(/^Add (.*) for/)![1];
+    await expect(page.getByText('Turn 1 of 10')).toBeInViewport();
+    await expect(add).toBeInViewport();
+    await add.click();
+    await expect(page.getByText('Turn 2 of 10')).toBeInViewport();
+
+    const added = page.getByRole('region', { name: 'Your patch' }).getByRole('button', { name });
+    await expect(added).toBeVisible();
+    await added.click();
+    await expect(added).toHaveAttribute('aria-pressed', 'true');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
 });

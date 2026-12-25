@@ -6498,6 +6498,191 @@
           "year_round"
         ],
         "functional_description": "Tough evergreen, really a juniper, and among the first trees to move into old fields. Its blue \"berries\" are small cones that birds love."
+      },
+      {
+        "taxon_id": "insect_fall-field-cricket",
+        "region": "northeast_pa",
+        "habitat": [
+          "field",
+          "meadow",
+          "grassland"
+        ],
+        "behavior": [
+          "nocturnal",
+          "ground_forager",
+          "calling"
+        ],
+        "season": [
+          "summer",
+          "fall"
+        ],
+        "functional_description": "The large black cricket heard chirping from late summer until frost. It eats seeds and small insects on the ground, and is food for many birds and toads."
+      },
+      {
+        "taxon_id": "insect_black-carpenter-ant",
+        "region": "northeast_pa",
+        "habitat": [
+          "forest",
+          "woodland",
+          "deciduous_forest"
+        ],
+        "behavior": [
+          "nocturnal",
+          "colonial"
+        ],
+        "season": [
+          "spring",
+          "summer",
+          "fall"
+        ],
+        "functional_description": "One of the largest ants in the region. It tunnels in dead wood to nest but does not eat it, and hunts other insects. It is a main food of pileated woodpeckers."
+      },
+      {
+        "taxon_id": "insect_fall-cankerworm",
+        "region": "northeast_pa",
+        "habitat": [
+          "forest",
+          "deciduous_forest"
+        ],
+        "behavior": [
+          "nocturnal"
+        ],
+        "season": [
+          "spring",
+          "fall"
+        ],
+        "functional_description": "A native moth whose green inchworms hatch as leaves open in spring, just when songbirds are feeding. The gray adults fly in late fall, and the females have no wings."
+      },
+      {
+        "taxon_id": "insect_leaf-shredding-caddisfly",
+        "region": "northeast_pa",
+        "habitat": [
+          "stream",
+          "streamside"
+        ],
+        "behavior": [
+          "aquatic"
+        ],
+        "season": [
+          "spring",
+          "summer",
+          "fall"
+        ],
+        "functional_description": "Young caddisflies live in streams, inside cases they build themselves, and feed on fallen leaves. They turn leaves from the forest into food for fish and salamanders."
+      },
+      {
+        "taxon_id": "insect_eastern-treehole-mosquito",
+        "region": "northeast_pa",
+        "habitat": [
+          "forest",
+          "woodland"
+        ],
+        "behavior": [
+          "crepuscular"
+        ],
+        "season": [
+          "spring",
+          "summer",
+          "fall"
+        ],
+        "functional_description": "A native mosquito that grows up in water held by holes in trees, where it lives off decaying flowers and leaves. Females bite mostly chipmunks and squirrels."
+      },
+      {
+        "taxon_id": "invertebrate_appalachian-brook-crayfish",
+        "region": "northeast_pa",
+        "habitat": [
+          "stream",
+          "cold_water_creek"
+        ],
+        "behavior": [
+          "nocturnal",
+          "burrower",
+          "aquatic"
+        ],
+        "season": [
+          "year_round"
+        ],
+        "functional_description": "A native crayfish of small, cool streams. It hunts and scavenges along the bottom, and is food for raccoons, otters and kingfishers."
+      },
+      {
+        "taxon_id": "fish_eastern-blacknose-dace",
+        "region": "northeast_pa",
+        "habitat": [
+          "stream",
+          "cold_water_creek"
+        ],
+        "behavior": [
+          "aquatic"
+        ],
+        "season": [
+          "year_round"
+        ],
+        "functional_description": "A small striped fish of rocky streams. It eats insects and other tiny animals, and is eaten by trout and herons."
+      },
+      {
+        "taxon_id": "plant_little-bluestem",
+        "region": "northeast_pa",
+        "habitat": [
+          "meadow",
+          "dry_meadow",
+          "field"
+        ],
+        "season": [
+          "summer",
+          "fall"
+        ],
+        "functional_description": "A native bunch grass of dry, open ground that turns copper in fall. Grasshoppers and the caterpillars of several skippers feed on it, and small birds eat its seeds in winter."
+      },
+      {
+        "taxon_id": "plant_woodland-sunflower",
+        "region": "northeast_pa",
+        "habitat": [
+          "open_woodland",
+          "woodland_edge"
+        ],
+        "behavior": [
+          "nectar_source",
+          "seed_producer"
+        ],
+        "season": [
+          "summer",
+          "fall"
+        ],
+        "functional_description": "A native sunflower of dry, open woods. Bees and butterflies visit the flowers, and finches, doves and small mammals eat the seeds."
+      },
+      {
+        "taxon_id": "plant_common-duckweed",
+        "region": "northeast_pa",
+        "habitat": [
+          "pond",
+          "marsh"
+        ],
+        "behavior": [
+          "aquatic"
+        ],
+        "season": [
+          "spring",
+          "summer",
+          "fall"
+        ],
+        "functional_description": "A tiny plant that floats on still water, often covering a pond in green. Ducks and turtles eat it."
+      },
+      {
+        "taxon_id": "plant_golden-alexanders",
+        "region": "northeast_pa",
+        "habitat": [
+          "meadow",
+          "wet_meadow",
+          "woodland_edge"
+        ],
+        "behavior": [
+          "nectar_source",
+          "spring_bloomer"
+        ],
+        "season": [
+          "spring"
+        ],
+        "functional_description": "A native member of the carrot family with flat yellow flowers in spring. Black swallowtail caterpillars grow up on it."
       }
     ],
     "taxonomic_groups": [
@@ -17772,6 +17957,1087 @@
             "title": "Hemlock woolly adelgid",
             "url": "https://en.wikipedia.org/wiki/Hemlock_woolly_adelgid",
             "quote": "Succession in these areas is affected by the presence of Rhododendron maximum, which often coexists with hemlock…"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "insect_fall-cankerworm",
+        "targets": [
+          "plant_red-maple",
+          "plant_sugar-maple",
+          "plant_northern-red-oak",
+          "plant_white-oak",
+          "plant_american-basswood",
+          "plant_american-beech",
+          "plant_black-cherry",
+          "plant_white-ash"
+        ],
+        "fulfillment": "any",
+        "strength": "important",
+        "notes": "Its caterpillars eat the new spring leaves.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Penn State Extension: Fall Cankerworm",
+            "url": "https://extension.psu.edu/fall-cankerworm",
+            "quote": "Common trees that this species prefers to feed on are ash, basswood, beech, black cherry, red maple, sugar maple, red oak, and white oak."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "insect_black-carpenter-ant",
+        "targets": [
+          "insect_fall-cankerworm",
+          "insect_eastern-tent-caterpillar"
+        ],
+        "fulfillment": "any",
+        "strength": "incidental",
+        "notes": "Hunts insects on leaves and bark, caterpillars among them.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Camponotus pennsylvanicus (black carpenter ant)",
+            "url": "https://animaldiversity.org/accounts/Camponotus_pennsylvanicus/",
+            "quote": "It preys on many insect species, including aphids and occasionally lepidopteran larvae."
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "insect_fall-field-cricket",
+        "targets": [
+          "plant_little-bluestem",
+          "plant_woodland-sunflower"
+        ],
+        "fulfillment": "any",
+        "strength": "important",
+        "notes": "Gathers fallen seeds from the ground.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Gryllus pennsylvanicus",
+            "url": "https://en.wikipedia.org/wiki/Gryllus_pennsylvanicus",
+            "quote": "G. pennsylvanicus is an omnivorous organism and has been shown to be a significant predator of both seeds and invertebrates."
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "insect_eastern-treehole-mosquito",
+        "targets": [
+          "plant_american-beech"
+        ],
+        "strength": "important",
+        "notes": "Its larvae live in water-filled tree holes and feed on what grows on rotting beech flowers.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Stable Isotope Analysis Reveals Detrital Resource Base Sources of the Tree Hole Mosquito, Aedes triseriatus",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2995505/",
+            "quote": "Tree floral parts, mainly beech tree flowers, appeared to drive tree hole mosquito production in this study."
+          }
+        ]
+      },
+      {
+        "verb": "parasitizes",
+        "source": "insect_eastern-treehole-mosquito",
+        "targets": [
+          "mammal_eastern-chipmunk",
+          "mammal_eastern-gray-squirrel"
+        ],
+        "fulfillment": "any",
+        "strength": "important",
+        "notes": "Females need blood to make eggs, and bite these two most.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Aedes triseriatus",
+            "url": "https://en.wikipedia.org/wiki/Aedes_triseriatus",
+            "quote": "Main hosts for this mosquito are the eastern chipmunk (Tamias striatus), the gray squirrel (Sciurus carolinensis), and the fox squirrel (Sciurus niger)."
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "insect_leaf-shredding-caddisfly",
+        "targets": [
+          "plant_sweet-birch",
+          "plant_white-oak"
+        ],
+        "fulfillment": "any",
+        "strength": "important",
+        "notes": "Shreds their fallen leaves in streams, once they have softened.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "The diet and growth of a leaf-shredding caddisfly, Pycnopsyche, in streams of contrasting disturbance histories",
+            "url": "https://vtechworks.lib.vt.edu/items/bbb9fd2d-9ad7-4ebb-aba5-a65b21a6a1ee",
+            "quote": "When fed 2-mo \"conditioned\" black birch and white oak leaves, lab experiment larvae grew significantly faster on birch leaves."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "invertebrate_appalachian-brook-crayfish",
+        "targets": [
+          "insect_leaf-shredding-caddisfly"
+        ],
+        "strength": "important",
+        "notes": "Catches insect larvae on the stream bed.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Cambarus bartonii",
+            "url": "https://animaldiversity.org/accounts/Cambarus_bartonii/",
+            "quote": "Its main sources of food include snails, alga, insect larva, various types of worms, and tadpoles."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "invertebrate_appalachian-brook-crayfish",
+        "targets": [
+          "amphibian_wood-frog",
+          "amphibian_american-toad"
+        ],
+        "fulfillment": "any",
+        "strength": "incidental",
+        "notes": "Takes tadpoles where they share the water.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Cambarus bartonii",
+            "url": "https://animaldiversity.org/accounts/Cambarus_bartonii/",
+            "quote": "Its main sources of food include snails, alga, insect larva, various types of worms, and tadpoles."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "fish_eastern-blacknose-dace",
+        "targets": [
+          "insect_leaf-shredding-caddisfly"
+        ],
+        "strength": "important",
+        "notes": "Picks young caddisflies off the stream bed.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Limited Diets of Eastern Blacknose Dace Within the Highly Urbanized Bronx River, New York",
+            "url": "https://eaglehill.us/URNAonline2/access-pages/011-Lundquist-note-accesspage.shtml",
+            "quote": "The diets of R. atratulus were dominated by midge larvae (Chironomidae), with some individuals also containing various combinations of caddisflies (Hydropsychidae), amphipods (Gammaridae), and cladocerans (Diplostraca)."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "fish_eastern-blacknose-dace",
+        "targets": [
+          "invertebrate_appalachian-brook-crayfish"
+        ],
+        "strength": "incidental",
+        "notes": "Eats very young crayfish.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Eastern blacknose dace",
+            "url": "https://en.wikipedia.org/wiki/Eastern_blacknose_dace",
+            "quote": "The eastern blacknose dace eats many small insects and other invertebrates including Acentria ephemerella, Telmatogetoninae, other Chironomidae, worms, algae, and small crustaceans such as young crayfish."
+          }
+        ]
+      },
+      {
+        "verb": "raises_young_on",
+        "source": "insect_black-swallowtail",
+        "targets": [
+          "plant_golden-alexanders"
+        ],
+        "strength": "important",
+        "notes": "A native host plant for its caterpillars.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Zizia aurea",
+            "url": "https://en.wikipedia.org/wiki/Zizia_aurea",
+            "quote": "It is a host plant for the caterpillars of the black swallowtail (Papilio polyxenes asterius) and Ozark swallowtail (Papilio joanae) butterflies."
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "insect_grasshopper",
+        "targets": [
+          "plant_little-bluestem"
+        ],
+        "strength": "important",
+        "notes": "Eats the leaves of this and many other grasses and wildflowers.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Little Bluestem (Schizachyrium scoparium), Illinois Wildflowers",
+            "url": "https://illinoiswildflowers.info/grasses/plants/little_bluestem.htm",
+            "quote": "Many grasshoppers also feed on the foliage"
+          },
+          {
+            "title": "Insects feeding on Schizachyrium scoparium, Illinois Wildflowers",
+            "url": "https://illinoiswildflowers.info/plant_insects/plants/schizachyrium_scoparium.html"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_american-goldfinch",
+        "targets": [
+          "plant_woodland-sunflower"
+        ],
+        "strength": "important",
+        "notes": "Picks the ripe seeds from the flower heads.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Woodland Sunflower (Helianthus divaricatus), Illinois Wildflowers",
+            "url": "https://illinoiswildflowers.info/savanna/plants/wd_sunflower.html",
+            "quote": "The seeds of these wildflowers are eaten by the Hungarian Partridge, Bobwhite, Mourning Dove, Eastern Goldfinch, Tufted Titmouse, Harris Sparrow, and many other birds."
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_mourning-dove",
+        "targets": [
+          "plant_woodland-sunflower"
+        ],
+        "strength": "important",
+        "notes": "Eats the seeds that fall to the ground.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Woodland Sunflower (Helianthus divaricatus), Illinois Wildflowers",
+            "url": "https://illinoiswildflowers.info/savanna/plants/wd_sunflower.html",
+            "quote": "The seeds of these wildflowers are eaten by the Hungarian Partridge, Bobwhite, Mourning Dove, Eastern Goldfinch, Tufted Titmouse, Harris Sparrow, and many other birds."
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "mammal_meadow-vole",
+        "targets": [
+          "plant_woodland-sunflower"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the seeds now and then.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Woodland Sunflower (Helianthus divaricatus), Illinois Wildflowers",
+            "url": "https://illinoiswildflowers.info/savanna/plants/wd_sunflower.html",
+            "quote": "Small mammals that occasionally eat the seeds include the Gray Squirrel and other tree squirrels, Thirteen-Lined Ground Squirrel, Meadow Vole, White-Footed Mouse, and Plains Pocket Gopher."
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "mammal_white-footed-mouse",
+        "targets": [
+          "plant_woodland-sunflower"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the seeds now and then.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Woodland Sunflower (Helianthus divaricatus), Illinois Wildflowers",
+            "url": "https://illinoiswildflowers.info/savanna/plants/wd_sunflower.html",
+            "quote": "Small mammals that occasionally eat the seeds include the Gray Squirrel and other tree squirrels, Thirteen-Lined Ground Squirrel, Meadow Vole, White-Footed Mouse, and Plains Pocket Gopher."
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "mammal_eastern-gray-squirrel",
+        "targets": [
+          "plant_woodland-sunflower"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the seeds now and then.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Woodland Sunflower (Helianthus divaricatus), Illinois Wildflowers",
+            "url": "https://illinoiswildflowers.info/savanna/plants/wd_sunflower.html",
+            "quote": "Small mammals that occasionally eat the seeds include the Gray Squirrel and other tree squirrels, Thirteen-Lined Ground Squirrel, Meadow Vole, White-Footed Mouse, and Plains Pocket Gopher."
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "reptile_painted-turtle",
+        "targets": [
+          "plant_common-duckweed"
+        ],
+        "strength": "important",
+        "notes": "Grazes on it at the surface.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Common Duckweed (Lemna minor), Illinois Wildflowers",
+            "url": "https://illinoiswildflowers.info/wetland/plants/cm_duckweed.htm",
+            "quote": "The following turtles are known to feed on duckweed to varying degrees: Chelydra serpentina (Snapping Turtle), Chrysemys picta (Painted Turtle), Emydoidea blandingii (Blanding's Turtle)"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "reptile_common-snapping-turtle",
+        "targets": [
+          "plant_common-duckweed"
+        ],
+        "strength": "incidental",
+        "notes": "Eats it along with other water plants.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Common Duckweed (Lemna minor), Illinois Wildflowers",
+            "url": "https://illinoiswildflowers.info/wetland/plants/cm_duckweed.htm",
+            "quote": "The following turtles are known to feed on duckweed to varying degrees: Chelydra serpentina (Snapping Turtle), Chrysemys picta (Painted Turtle), Emydoidea blandingii (Blanding's Turtle)"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "bird_wood-duck",
+        "targets": [
+          "plant_common-duckweed"
+        ],
+        "strength": "important",
+        "notes": "Skims it from the surface of ponds.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Common Duckweed (Lemna minor), Illinois Wildflowers",
+            "url": "https://illinoiswildflowers.info/wetland/plants/cm_duckweed.htm",
+            "quote": "Examples of wetland birds that feed on these plants include the Wood Duck, Green-winged Teal, Mallard, Ring-necked Duck, Trumpeter Swan, American Coot, and Sora Rail"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "reptile_spotted-turtle",
+        "targets": [
+          "plant_common-duckweed"
+        ],
+        "strength": "incidental",
+        "notes": "Eats soft water plants.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Clemmys guttata (spotted turtle)",
+            "url": "https://animaldiversity.org/accounts/Clemmys_guttata/",
+            "quote": "Vegetable foods include algae, leaves of soft aquatic plants, and water lily seeds."
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_muskrat",
+        "targets": [
+          "plant_common-cattail"
+        ],
+        "strength": "important",
+        "notes": "Its main food in many marshes.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Muskrat",
+            "url": "https://en.wikipedia.org/wiki/Muskrat",
+            "quote": "Muskrats feed mostly on cattail and other aquatic vegetation but also eat small animals."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_muskrat",
+        "targets": [
+          "invertebrate_appalachian-brook-crayfish"
+        ],
+        "strength": "incidental",
+        "notes": "Eats a few small animals besides plants.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Muskrat",
+            "url": "https://en.wikipedia.org/wiki/Muskrat",
+            "quote": "Plant materials compose about 95% of their diets, but they also eat small animals, such as freshwater mussels, frogs, crayfish, fish, and small turtles."
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_groundhog",
+        "targets": [
+          "plant_little-bluestem"
+        ],
+        "strength": "incidental",
+        "notes": "Grazes on wild grasses.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Groundhog",
+            "url": "https://en.wikipedia.org/wiki/Groundhog",
+            "quote": "Mostly herbivorous, groundhogs eat primarily wild grasses and other vegetation, including berries, bark, leaves, and agricultural crops, when available."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_pileated-woodpecker",
+        "targets": [
+          "insect_black-carpenter-ant"
+        ],
+        "strength": "important",
+        "notes": "Its main food. It digs the ants out of dead wood.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Dryocopus pileatus (pileated woodpecker)",
+            "url": "https://animaldiversity.org/accounts/Dryocopus_pileatus/",
+            "quote": "This woodpecker feeds on insects, primarily carpenter ants and woodboring beetle larvae; also wild fruits and nuts."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_northern-flicker",
+        "targets": [
+          "insect_black-carpenter-ant"
+        ],
+        "strength": "important",
+        "notes": "Ants of many kinds are a favorite food.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Colaptes auratus (northern flicker)",
+            "url": "https://animaldiversity.org/accounts/Colaptes_auratus/",
+            "quote": "Since they have a particular taste for ants, these woodpeckers also eliminate plant-injuring aphids which provide \"honeydew\" for ants (Palmer and Fowler 1975)."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "amphibian_spring-peeper",
+        "targets": [
+          "insect_black-carpenter-ant"
+        ],
+        "strength": "important",
+        "notes": "Ants are a regular part of its diet.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Pseudacris crucifer (spring peeper)",
+            "url": "https://animaldiversity.org/accounts/Pseudacris_crucifer/",
+            "quote": "Pseudacris crucifer is insectivorous, eating mainly small insects including ants, beetles, flies, and spiders."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "amphibian_eastern-red-backed-salamander",
+        "targets": [
+          "insect_black-carpenter-ant"
+        ],
+        "strength": "important",
+        "notes": "Ants are a regular part of its diet.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Plethodon cinereus (red-backed salamander)",
+            "url": "https://animaldiversity.org/accounts/Plethodon_cinereus/",
+            "quote": "These include mites, spiders, insects, centipedes, millipedes, beetles, snails, ants, earthworms, flies, and larvae."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "amphibian_gray-treefrog",
+        "targets": [
+          "insect_black-carpenter-ant"
+        ],
+        "strength": "important",
+        "notes": "Ants are a regular part of its diet.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Gray treefrog",
+            "url": "https://en.wikipedia.org/wiki/Gray_treefrog",
+            "quote": "Some populations have a diet high in ants and beetles."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "amphibian_american-toad",
+        "targets": [
+          "insect_black-carpenter-ant"
+        ],
+        "strength": "important",
+        "notes": "Ants are a regular part of its diet.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "American toad",
+            "url": "https://en.wikipedia.org/wiki/American_toad",
+            "quote": "Their diet includes crickets, mealworms, earthworms, ants, spiders, slugs, centipedes, moths, and other small invertebrates."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_tree-swallow",
+        "targets": [
+          "insect_black-carpenter-ant"
+        ],
+        "strength": "incidental",
+        "notes": "Catches winged ants in the air.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Tachycineta bicolor (tree swallow)",
+            "url": "https://animaldiversity.org/accounts/Tachycineta_bicolor/",
+            "quote": "Swallows feed from dawn until dusk, mainly on flies, beetles and ants, though stoneflies, mayflies, caddisflies, spiders and grasshoppers are also common prey."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_scarlet-tanager",
+        "targets": [
+          "insect_black-carpenter-ant"
+        ],
+        "strength": "incidental",
+        "notes": "Takes ants among many other insects.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Piranga olivacea (scarlet tanager)",
+            "url": "https://animaldiversity.org/accounts/Piranga_olivacea/",
+            "quote": "Preferred foods include aphids, nut weevils, wood borers, leaf beatles, cicadas, scale insects, dragonflies, ants, termites, caterpillars of gypsy moths, parasitic wasps, bees, mulberries, June-berries, huckleberries and other wild fruits."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "amphibian_american-toad",
+        "targets": [
+          "insect_fall-field-cricket"
+        ],
+        "strength": "important",
+        "notes": "Crickets are on its menu.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "American toad",
+            "url": "https://en.wikipedia.org/wiki/American_toad",
+            "quote": "Their diet includes crickets, mealworms, earthworms, ants, spiders, slugs, centipedes, moths, and other small invertebrates."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_american-kestrel",
+        "targets": [
+          "insect_fall-field-cricket"
+        ],
+        "strength": "important",
+        "notes": "Hunts large insects in fields all summer.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Falco sparverius (American kestrel)",
+            "url": "https://animaldiversity.org/accounts/Falco_sparverius/",
+            "quote": "Their summer diet consists primarily of insects such as grasshoppers, crickets, butterflies, moths, and beetles."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_eastern-bluebird",
+        "targets": [
+          "insect_fall-field-cricket"
+        ],
+        "strength": "important",
+        "notes": "Drops from a perch to catch them in the grass.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Sialia sialis (eastern bluebird)",
+            "url": "https://animaldiversity.org/accounts/Sialia_sialis/",
+            "quote": "In summer months, eastern bluebirds consume mostly beetles (order Coleoptera), crickets, caterpillars, grasshoppers, and other insects."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_northern-flicker",
+        "targets": [
+          "insect_fall-field-cricket"
+        ],
+        "strength": "incidental",
+        "notes": "Eaten along with ants and beetles.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Colaptes auratus (northern flicker)",
+            "url": "https://animaldiversity.org/accounts/Colaptes_auratus/",
+            "quote": "Other insects they consume include grasshoppers, crickets, termites, wasps, aphids, beetles and their larvae, caterpillars, and spiders."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_eastern-towhee",
+        "targets": [
+          "insect_fall-field-cricket"
+        ],
+        "strength": "important",
+        "notes": "Scratches them out of the leaves.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Eastern towhee",
+            "url": "https://en.wikipedia.org/wiki/Eastern_towhee",
+            "quote": "Insects such as beetles (Coleoptera), grasshoppers and crickets (Orthoptera), ants, wasps, and bees (Hymenoptera), and moths and caterpillars (Lepidoptera) are common prey items."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_carolina-wren",
+        "targets": [
+          "insect_fall-field-cricket"
+        ],
+        "strength": "important",
+        "notes": "Hunts them under brush and logs.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Thryothorus ludovicianus (Carolina wren)",
+            "url": "https://animaldiversity.org/accounts/Thryothorus_ludovicianus/",
+            "quote": "13% grasshoppers, crickets, and cockroaches"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_barn-swallow",
+        "targets": [
+          "insect_fall-field-cricket"
+        ],
+        "strength": "incidental",
+        "notes": "Caught in flight along with many other insects.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Hirundo rustica (barn swallow)",
+            "url": "https://animaldiversity.org/accounts/Hirundo_rustica/",
+            "quote": "Flies, grasshoppers, crickets, dragonflies, beetles, moths and other flying insects make up 99 % of their diet."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_blackburnian-warbler",
+        "targets": [
+          "insect_fall-cankerworm"
+        ],
+        "strength": "important",
+        "notes": "Feeds on caterpillars, which are plentiful as leaves open.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Blackburnian warbler",
+            "url": "https://en.wikipedia.org/wiki/Blackburnian_warbler",
+            "quote": "Their breeding season diet is dominated by the larvae of Lepidoptera, i.e. moths and butterflies."
+          },
+          {
+            "title": "Alsophila pometaria",
+            "url": "https://en.wikipedia.org/wiki/Alsophila_pometaria",
+            "quote": "Many birds eat the caterpillars."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_carolina-wren",
+        "targets": [
+          "insect_fall-cankerworm"
+        ],
+        "strength": "important",
+        "notes": "Feeds on caterpillars, which are plentiful as leaves open.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Thryothorus ludovicianus (Carolina wren)",
+            "url": "https://animaldiversity.org/accounts/Thryothorus_ludovicianus/",
+            "quote": "22% caterpillars and moths"
+          },
+          {
+            "title": "Alsophila pometaria",
+            "url": "https://en.wikipedia.org/wiki/Alsophila_pometaria",
+            "quote": "Many birds eat the caterpillars."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_baltimore-oriole",
+        "targets": [
+          "insect_fall-cankerworm"
+        ],
+        "strength": "important",
+        "notes": "Feeds on caterpillars, which are plentiful as leaves open.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Icterus galbula (Baltimore oriole)",
+            "url": "https://animaldiversity.org/accounts/Icterus_galbula/",
+            "quote": "Baltimore orioles eat primarily caterpillars, including many pest species."
+          },
+          {
+            "title": "Alsophila pometaria",
+            "url": "https://en.wikipedia.org/wiki/Alsophila_pometaria",
+            "quote": "Many birds eat the caterpillars."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_indigo-bunting",
+        "targets": [
+          "insect_fall-cankerworm"
+        ],
+        "strength": "incidental",
+        "notes": "Feeds on caterpillars, which are plentiful as leaves open.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Passerina cyanea (indigo bunting)",
+            "url": "https://animaldiversity.org/accounts/Passerina_cyanea/",
+            "quote": "Major food items taken include caterpillars, grasshoppers, bugs, beetles, seeds and berries."
+          },
+          {
+            "title": "Alsophila pometaria",
+            "url": "https://en.wikipedia.org/wiki/Alsophila_pometaria",
+            "quote": "Many birds eat the caterpillars."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "amphibian_marbled-salamander",
+        "targets": [
+          "insect_fall-cankerworm"
+        ],
+        "strength": "incidental",
+        "notes": "Its larvae eat caterpillars that drop into the pond.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Ambystoma opacum (marbled salamander)",
+            "url": "https://animaldiversity.org/accounts/Ambystoma_opacum/",
+            "quote": "In woodland ponds larger larvae sometimes feed heavily on caterpillars that fall into the water."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "amphibian_two-lined-salamander",
+        "targets": [
+          "insect_leaf-shredding-caddisfly"
+        ],
+        "strength": "important",
+        "notes": "Its larvae hunt young insects in the stream.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Eurycea bislineata (northern two-lined salamander)",
+            "url": "https://animaldiversity.org/accounts/Eurycea_bislineata/",
+            "quote": "Larvae eat crustaceans and copepods in addition to aquatic larvae of midges, mosquitos, caddisflys, stoneflys,and beetles (Harding 1997)."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_tree-swallow",
+        "targets": [
+          "insect_leaf-shredding-caddisfly"
+        ],
+        "strength": "incidental",
+        "notes": "Catches the winged adults over water.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Tachycineta bicolor (tree swallow)",
+            "url": "https://animaldiversity.org/accounts/Tachycineta_bicolor/",
+            "quote": "Swallows feed from dawn until dusk, mainly on flies, beetles and ants, though stoneflies, mayflies, caddisflies, spiders and grasshoppers are also common prey."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_eastern-small-footed-bat",
+        "targets": [
+          "insect_eastern-treehole-mosquito"
+        ],
+        "strength": "incidental",
+        "notes": "Catches mosquitoes in the air.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Myotis leibii (eastern small-footed bat)",
+            "url": "https://animaldiversity.org/accounts/Myotis_leibii/",
+            "quote": "Eastern small footed bats prey on beetles and mosquitoes which are pests to humans and agriculture."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "amphibian_eastern-newt",
+        "targets": [
+          "insect_eastern-treehole-mosquito"
+        ],
+        "strength": "incidental",
+        "notes": "Eats mosquito larvae in water.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Eastern newt",
+            "url": "https://en.wikipedia.org/wiki/Eastern_newt",
+            "quote": "They also eat a lot of snails, beetles, ants, and mosquito larvae, with an annual ingestion of about 35,000 kcal."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_killdeer",
+        "targets": [
+          "insect_eastern-treehole-mosquito"
+        ],
+        "strength": "incidental",
+        "notes": "Eats mosquitoes and many other insects.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Charadrius vociferus (killdeer)",
+            "url": "https://animaldiversity.org/accounts/Charadrius_vociferus/",
+            "quote": "Since insects comprise a large majority of the their diet, killdeer eat pests such as mosquitoes, ticks, and locusts."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_belted-kingfisher",
+        "targets": [
+          "fish_eastern-blacknose-dace"
+        ],
+        "strength": "important",
+        "notes": "Dives for small fish. Dace are the right size.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Megaceryle alcyon (belted kingfisher)",
+            "url": "https://animaldiversity.org/accounts/Megaceryle_alcyon/",
+            "quote": "Their preferred prey is fish, and then crayfish."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_belted-kingfisher",
+        "targets": [
+          "invertebrate_appalachian-brook-crayfish"
+        ],
+        "strength": "important",
+        "notes": "Its second choice, and its main food when water is muddy.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Megaceryle alcyon (belted kingfisher)",
+            "url": "https://animaldiversity.org/accounts/Megaceryle_alcyon/",
+            "quote": "Their preferred prey is fish, and then crayfish."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_river-otter",
+        "targets": [
+          "invertebrate_appalachian-brook-crayfish"
+        ],
+        "strength": "important",
+        "notes": "Second only to fish where crayfish are common.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "North American river otter",
+            "url": "https://en.wikipedia.org/wiki/North_American_river_otter",
+            "quote": "Crustaceans (crayfish), where regionally available, are the second-most important prey for otters."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_raccoon",
+        "targets": [
+          "invertebrate_appalachian-brook-crayfish"
+        ],
+        "strength": "important",
+        "notes": "Feels for them under stones in streams.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Procyon lotor (raccoon)",
+            "url": "https://animaldiversity.org/accounts/Procyon_lotor/",
+            "quote": "Crayfish, insects, rodents, frogs, fish, and bird eggs are all possible components of a raccoon's diet."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_american-bittern",
+        "targets": [
+          "invertebrate_appalachian-brook-crayfish"
+        ],
+        "strength": "important",
+        "notes": "Stalks them in shallow water.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Botaurus lentiginosus (American bittern)",
+            "url": "https://animaldiversity.org/accounts/Botaurus_lentiginosus/",
+            "quote": "The basic diet of the American Bittern includes insects, amphibians, crayfish, and small fish and mammals."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "insect_common-whitetail",
+        "targets": [
+          "invertebrate_appalachian-brook-crayfish"
+        ],
+        "strength": "incidental",
+        "notes": "Its young live underwater and catch small crayfish.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Common whitetail",
+            "url": "https://en.wikipedia.org/wiki/Common_whitetail",
+            "quote": "They feed on aquatic invertebrates such as mayfly larvae and small crayfish, and also on small aquatic vertebrates such as tadpoles and minnows."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "fish_brook-trout",
+        "targets": [
+          "fish_eastern-blacknose-dace"
+        ],
+        "strength": "important",
+        "notes": "Larger trout eat small fish.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Eastern blacknose dace",
+            "url": "https://en.wikipedia.org/wiki/Eastern_blacknose_dace",
+            "quote": "Many larger fish feed on the eastern blacknose dace including smallmouth bass, brook trout, brown trout, and rainbow trout."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_great-blue-heron",
+        "targets": [
+          "fish_eastern-blacknose-dace"
+        ],
+        "strength": "important",
+        "notes": "Spears small fish in shallow streams.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Eastern blacknose dace",
+            "url": "https://en.wikipedia.org/wiki/Eastern_blacknose_dace",
+            "quote": "They are also preyed upon by the common merganser and the great blue heron."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_osprey",
+        "targets": [
+          "fish_brook-trout"
+        ],
+        "strength": "incidental",
+        "notes": "Eats almost only fish, whichever kinds are near the surface.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Pandion haliaetus (osprey)",
+            "url": "https://animaldiversity.org/accounts/Pandion_haliaetus/",
+            "quote": "Their diet consists almost exclusively of fish (≥99% of prey items)."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_northern-short-tailed-shrew",
+        "targets": [
+          "amphibian_eastern-red-backed-salamander"
+        ],
+        "strength": "incidental",
+        "notes": "Its venomous bite lets it take animals of its own size.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Blarina brevicauda (northern short-tailed shrew)",
+            "url": "https://animaldiversity.org/accounts/Blarina_brevicauda/",
+            "quote": "This enables it to prey upon animals much larger than itself, including salamanders, frogs, snakes, mice, birds, and other shrews."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "reptile_copperhead",
+        "targets": [
+          "mammal_white-footed-mouse",
+          "mammal_meadow-vole"
+        ],
+        "fulfillment": "any",
+        "strength": "important",
+        "notes": "Adults wait in ambush for small rodents.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Agkistrodon contortrix (copperhead)",
+            "url": "https://animaldiversity.org/accounts/Agkistrodon_contortrix/",
+            "quote": "Copperheads are carnivorous, with adults feeding primarily on rodents while juveniles feed on a range of prey items including salamanders, frogs, lizards, small snakes, and insects."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "amphibian_wood-frog",
+        "targets": [
+          "insect_fall-cankerworm"
+        ],
+        "strength": "important",
+        "notes": "Snaps up caterpillars on the forest floor.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Lithobates sylvaticus (wood frog)",
+            "url": "https://animaldiversity.org/accounts/Lithobates_sylvaticus/",
+            "quote": "Adult wood frogs eat a variety of terrestrial insects and other small invertebrates, especially spiders (Order Araneae), beetles (Order Coleoptera), moth larvae (Order lepidoptera), slugs (Order Stylommatophora) and snails (Order Stylommatophora)."
           }
         ]
       }

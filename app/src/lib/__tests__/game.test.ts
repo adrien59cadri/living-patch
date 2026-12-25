@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  BLIGHT_STRIKES, INVADER_ARRIVES, TURNS, buildBoard, canAdd, dailySeed, isOver, isPlant, play, replay, scoreOf, startGame, unlockedBy, unmetNeeds,
+  BLIGHT_STRIKES, HELD_BONUS, INVADER_ARRIVES, TURNS, buildBoard, buildPuzzle, canAdd, chainSteps, dailySeed, isOver, isPlant, play, replay, scoreOf, starsFor, startGame, unlockedBy, unmetNeeds,
 } from '../game';
 import type { Board, GameState, Move } from '../game';
 import { buildIndexes } from '../../data';
@@ -45,14 +45,31 @@ describe('rules', () => {
     expect(unlockedBy(small, startGame(small), 'oak')).toEqual(['vole']);
   });
 
-  it('scores species, links and threatened species', () => {
-    expect(scoreOf(small, ['oak', 'vole', 'owl'])).toEqual({ species: 3, links: 2, threatened: 1, total: 7 });
+  it('scores food chains, links and threatened species', () => {
+    // Vole 2 + owl 5, two links, one threatened species for 2
+    expect(scoreOf(small, ['oak', 'vole', 'owl'])).toEqual({ species: 3, chain: 7, links: 2, threatened: 1, held: false, total: 11 });
+    expect(scoreOf(small, ['oak', 'aster']).total).toBe(0);
+  });
+
+  it('counts steps up the food chain, even when two animals eat each other', () => {
+    expect([...chainSteps(small, ['oak', 'vole', 'owl']).values()]).toEqual([0, 1, 2]);
+    const circle = { ...small, needs: new Map([...small.needs, ['vole', [{ kind: 'food' as const, phrase: '', providers: ['oak', 'owl'] }]]]) };
+    expect(chainSteps(circle, ['oak', 'vole', 'owl']).get('owl')).toBe(2);
+  });
+
+  it('gives a bonus when the blight strikes and no animal leaves', () => {
+    const board = { ...small, needs: new Map([...small.needs, ['vole', [{ kind: 'food' as const, phrase: '', providers: ['oak', 'aster'] }]]]) };
+    const next = play(board, at(BLIGHT_STRIKES - 1, { patch: ['aster', 'oak', 'vole'] }), { type: 'swap' });
+    expect(next).toMatchObject({ held: true });
+    expect(next.patch).toContain('vole');
+    expect(scoreOf(board, next.patch, true).total).toBe(scoreOf(board, next.patch).total + HELD_BONUS);
   });
 
   it('takes the most used plant in the blight, then whatever depended on it', () => {
     const next = play(small, at(BLIGHT_STRIKES - 1, { patch: ['aster', 'oak', 'vole', 'owl'] }), { type: 'swap' });
     expect(next.patch).toEqual(['aster']);
     expect(next.lost.map(l => l.id)).toEqual(['oak', 'vole', 'owl']);
+    expect(next.held).toBe(false);
   });
 
   it('brings an invader that can be pulled out before it does harm', () => {
@@ -118,6 +135,18 @@ describe('boards built from the real data', () => {
           .toBe(state.row.length + state.deck.length + state.patch.length);
       }
     }
+  });
+
+  it('come with a goal that can be reached but not by adding just anything', () => {
+    for (const seed of SEEDS.slice(0, 15)) {
+      const { board, goal } = buildPuzzle(species, symbiosis, 'northeast_pa', seed)!;
+      expect(board.seed).toBe(seed);
+      expect(goal.stars).toEqual([...goal.stars].sort((a, b) => a - b));
+      expect(goal.best).toBeGreaterThanOrEqual(28);
+      expect(starsFor(goal, goal.best)).toBe(3);
+      expect(starsFor(goal, 0)).toBe(0);
+    }
+    expect(buildPuzzle(species, symbiosis, 'northeast_pa', 'a')).toEqual(buildPuzzle(species, symbiosis, 'northeast_pa', 'a'));
   });
 
   it('give nothing rather than a broken puzzle when there is too little data', () => {
