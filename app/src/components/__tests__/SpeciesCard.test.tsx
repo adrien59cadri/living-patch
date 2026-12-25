@@ -1,5 +1,6 @@
 import { describe, test, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { getFormIcon } from '../../lib/designTokens';
+import { render, screen, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { SpeciesCard } from '../SpeciesCard';
@@ -143,6 +144,13 @@ describe('SpeciesCard', () => {
         'https://upload.wikimedia.org/wikipedia/commons/thumb/test.jpg/960px-test.jpg'
       );
       expect(img).toHaveAttribute('loading', 'lazy');
+    });
+
+    test('shows the icon for its kind when the photo fails to load', () => {
+      renderCard({ ...mockMonarch, image: { url: 'https://upload.wikimedia.org/x.jpg', author: 'A' } });
+      fireEvent.error(screen.getByRole('img', { name: /Monarch Butterfly/ }));
+      expect(screen.queryByRole('img', { name: /Monarch Butterfly/ })).not.toBeInTheDocument();
+      expect(screen.getByText(getFormIcon(mockMonarch.form), { selector: 'span.text-5xl' })).toBeInTheDocument();
     });
 
     test('image has correct alt text', () => {

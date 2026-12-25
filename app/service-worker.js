@@ -2,8 +2,9 @@
  * Offline support. Built by the plugin in vite.config.ts, which fills in the two placeholders.
  *
  * The whole app and every pack are stored on the first visit. Photos come from Wikimedia, so
- * each one is stored the first time it is seen. A new version takes over once every tab of the
- * old one is closed, so a page never mixes files from two builds.
+ * each one is stored the first time it is seen. A new version waits until the visitor asks for it
+ * (see UpdateBanner) or closes every tab of the old one, and every open page then reloads, so a
+ * page never mixes files from two builds.
  *
  * If a release without this file is ever published (a rollback), the worker notices that it is
  * gone and removes itself, so visitors are not stuck on the withdrawn version.
@@ -14,7 +15,7 @@ const FILES = __FILES__;
 const APP_CACHE = `living-patch-app-${VERSION}`;
 const PHOTO_CACHE = 'living-patch-photos-v1';
 const MAX_PHOTOS = 400;
-const PHOTO_HOST = 'upload.wikimedia.org';
+const PHOTO_HOSTS = ['upload.wikimedia.org', 'thumb.wikimedia.org'];
 
 const scope = self.registration.scope;
 const appUrls = new Set(FILES.map(file => new URL(file, scope).href));
@@ -37,6 +38,10 @@ self.addEventListener('activate', event => {
       await self.clients.claim();
     })(),
   );
+});
+
+self.addEventListener('message', event => {
+  if (event.data === 'skip-waiting') self.skipWaiting();
 });
 
 async function photo(url) {
@@ -79,7 +84,7 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
 
-  if (url.hostname === PHOTO_HOST) {
+  if (PHOTO_HOSTS.includes(url.hostname)) {
     event.respondWith(photo(url.href));
   } else if (request.mode === 'navigate' && url.href.split(/[?#]/)[0] === scope) {
     event.respondWith(appFile(request, new URL('index.html', scope).href));
