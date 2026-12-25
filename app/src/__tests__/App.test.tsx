@@ -11,7 +11,7 @@ describe('App component mounting', () => {
     expect(header).toBeInTheDocument();
     
     // The header contains a Link to "/" with text "🌿 LivingPatch"
-    const title = screen.getByText(/🌿 LivingPatch/);
+    const title = screen.getByRole('link', { name: '🌿 LivingPatch' });
     expect(title).toBeInTheDocument();
     expect(title.getAttribute('href')).toBe('#/');
   });

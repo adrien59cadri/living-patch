@@ -21,6 +21,8 @@ const RelationshipDiagramPage = lazy(async () => {
   return { default: module.RelationshipDiagramPage };
 });
 
+const PlayPage = lazy(() => import('./pages/PlayPage'));
+
 function RegionNames() {
   const { species } = useDataset();
   const regions = [...new Set(species.flatMap(regionsOf))];
@@ -59,11 +61,17 @@ export default function App() {
                         to="/"
                         className="text-base font-semibold text-emerald-700 hover:text-emerald-900 no-underline"
                       >
-                        🌿 LivingPatch
+                        🌿{' '}<span className="sr-only sm:not-sr-only">LivingPatch</span>
                       </Link>
                       <RegionNames />
                     </div>
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-4 whitespace-nowrap">
+                      <Link
+                        to="/play"
+                        className="text-sm text-stone-600 hover:text-emerald-700 no-underline"
+                      >
+                        Play
+                      </Link>
                       <Link
                         to="/plant"
                         className="text-sm text-stone-600 hover:text-emerald-700 no-underline"
@@ -96,6 +104,7 @@ export default function App() {
                     <Route path="/" element={<HomePage />} />
                     <Route path="/life-list" element={<LifeListPage />} />
                     <Route path="/plant" element={<PlantPage />} />
+                    <Route path="/play" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><PlayPage /></Suspense>} />
                     <Route path="/learn" element={<LearnPage />} />
                     <Route path="/settings" element={<SettingsPage />} />
                     <Route path="/species/:id" element={<DetailPage />} />

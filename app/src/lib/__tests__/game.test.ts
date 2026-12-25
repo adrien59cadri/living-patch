@@ -1,0 +1,126 @@
+import { describe, expect, it } from 'vitest';
+import {
+  BLIGHT_STRIKES, INVADER_ARRIVES, TURNS, buildBoard, canAdd, dailySeed, isOver, isPlant, play, replay, scoreOf, startGame, unlockedBy, unmetNeeds,
+} from '../game';
+import type { Board, GameState, Move } from '../game';
+import { buildIndexes } from '../../data';
+import type { LoadedPack } from '../../data';
+import { makeSpecies, makeSymbiosis } from '../../test/fixtures';
+import taxaFile from '../../../../pack-tools/taxa.json';
+import baseFile from '../../../../pack-tools/packs/0-base.json';
+
+const { species, symbiosis } = buildIndexes([{ ...baseFile, taxa: taxaFile.taxa } as unknown as LoadedPack]);
+const boardFor = (seed: string) => buildBoard(species, symbiosis, 'northeast_pa', seed)!;
+const SEEDS = Array.from({ length: 40 }, (_, i) => `2026-01-${i}`);
+
+const small: Board = {
+  seed: 'x',
+  speciesById: new Map(
+    [makeSpecies('oak', 'tree'), makeSpecies('aster', 'wildflower'), makeSpecies('vole', 'mammal'),
+      makeSpecies('owl', 'raptor', { conservation_status: 'EN' }), makeSpecies('vine', 'vine', { status: 'i' })]
+      .map(s => [s.id, s]),
+  ),
+  needs: new Map([
+    ['vole', [{ kind: 'food', phrase: 'finds food in', providers: ['oak'] }]],
+    ['owl', [{ kind: 'food', phrase: 'finds food in', providers: ['vole'] }]],
+  ]),
+  links: [{ from: 'vole', to: 'oak', phrase: 'eats seeds of' }, { from: 'owl', to: 'vole', phrase: 'eats' }],
+  start: ['aster'],
+  deck: ['owl', 'vole', 'oak'],
+  invader: null,
+};
+const at = (turn: number, over: Partial<GameState> = {}): GameState => ({ ...startGame(small), turn, ...over });
+
+describe('rules', () => {
+  it('lets an animal in only when its food is there', () => {
+    let state = startGame(small);
+    expect(canAdd(small, state, 'vole')).toBe(false);
+    expect(play(small, state, { type: 'add', id: 'vole' })).toBe(state);
+    for (const id of ['oak', 'vole', 'owl']) state = play(small, state, { type: 'add', id });
+    expect(state.patch).toEqual(['aster', 'oak', 'vole', 'owl']);
+    expect(state.turn).toBe(3);
+  });
+
+  it('says which waiting animals a card would let in', () => {
+    expect(unlockedBy(small, startGame(small), 'oak')).toEqual(['vole']);
+  });
+
+  it('scores species, links and threatened species', () => {
+    expect(scoreOf(small, ['oak', 'vole', 'owl'])).toEqual({ species: 3, links: 2, threatened: 1, total: 7 });
+  });
+
+  it('takes the most used plant in the blight, then whatever depended on it', () => {
+    const next = play(small, at(BLIGHT_STRIKES - 1, { patch: ['aster', 'oak', 'vole', 'owl'] }), { type: 'swap' });
+    expect(next.patch).toEqual(['aster']);
+    expect(next.lost.map(l => l.id)).toEqual(['oak', 'vole', 'owl']);
+  });
+
+  it('brings an invader that can be pulled out before it does harm', () => {
+    const board = { ...small, invader: { species: small.speciesById.get('vine')!, targets: ['aster'] } };
+    const invaded = play(board, at(INVADER_ARRIVES - 1), { type: 'swap' });
+    expect(invaded).toMatchObject({ invaderPresent: true, patch: ['aster'] });
+    expect(play(board, invaded, { type: 'pull' })).toMatchObject({ invaderPresent: false, patch: ['aster'] });
+    expect(play(board, invaded, { type: 'swap' }).patch).toEqual([]);
+  });
+
+  it('replays saved moves, and refuses ones that no longer fit', () => {
+    const state = replay(small, [{ type: 'add', id: 'oak' }, { type: 'add', id: 'vole' }]);
+    expect(state).toMatchObject({ turn: 2, patch: ['aster', 'oak', 'vole'] });
+    expect(replay(small, [{ type: 'add', id: 'vole' }])).toBeNull();
+  });
+
+  it('stops after the last turn', () => {
+    const done = at(TURNS);
+    expect(play(small, done, { type: 'swap' })).toBe(done);
+  });
+});
+
+describe('boards built from the real data', () => {
+  it('are the same for the same day and differ between days', () => {
+    expect(boardFor('2026-05-01').deck).toEqual(boardFor('2026-05-01').deck);
+    expect(boardFor('2026-05-01').deck).not.toEqual(boardFor('2026-05-02').deck);
+    expect(dailySeed(new Date(2026, 0, 5))).toBe('2026-01-05');
+  });
+
+  it('do not change when another region is switched on', () => {
+    const elsewhere = makeSpecies('bird_magpie', 'songbird', { region: 'france' });
+    const all = buildBoard(
+      [elsewhere, ...species], [...symbiosis, makeSymbiosis('predation', elsewhere.id, ['amphibian_green-frog'])], 'northeast_pa', 'a',
+    )!;
+    expect(all.deck).toEqual(boardFor('a').deck);
+  });
+
+  it('let every species in the deck be placed, given enough turns', () => {
+    for (const seed of SEEDS) {
+      const board = boardFor(seed);
+      const all = [...board.start, ...board.deck];
+      expect(new Set(all).size).toBe(all.length);
+      const patch = all.filter(id => isPlant(board.speciesById.get(id)!));
+      for (let grew = true; grew;) {
+        const next = all.find(id => !patch.includes(id) && unmetNeeds(board, patch, id).length === 0);
+        grew = !!next;
+        if (next) patch.push(next);
+      }
+      expect(patch).toHaveLength(all.length);
+    }
+  });
+
+  it('always leave animals with what they need, whatever is played', () => {
+    for (const seed of SEEDS) {
+      const board = boardFor(seed);
+      let state = startGame(board);
+      while (!isOver(state)) {
+        const id = state.row.find(c => canAdd(board, state, c));
+        const move: Move = id && state.turn % 4 !== 3 ? { type: 'add', id } : { type: 'swap' };
+        state = play(board, state, move);
+        expect(state.patch.filter(p => unmetNeeds(board, state.patch, p).length > 0)).toEqual([]);
+        expect(new Set([...state.row, ...state.deck, ...state.patch]).size)
+          .toBe(state.row.length + state.deck.length + state.patch.length);
+      }
+    }
+  });
+
+  it('give nothing rather than a broken puzzle when there is too little data', () => {
+    expect(buildBoard(species, symbiosis, 'nowhere', 'a')).toBeNull();
+  });
+});
