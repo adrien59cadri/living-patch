@@ -69,6 +69,42 @@ export const HABITAT_DEFINITIONS: Record<string, HabitatDefinition> = {
     label: 'Riparian',
     description: 'Corridor along rivers and streams. Disproportionately high biodiversity; used by migrating birds and wide-ranging mammals.',
   },
+  river: {
+    label: 'River',
+    description: 'Flowing water from mountain rivers to wide tidal reaches. Route for eels, shad and salmon between the sea and fresh water.',
+  },
+  swamp: {
+    label: 'Swamp',
+    description: 'Wetland with trees or shrubs, such as red maple or Atlantic white cedar standing in wet ground.',
+  },
+  coastal: {
+    label: 'Coast & Ocean',
+    description: 'Beaches, dunes, salt marshes, rocky shores and the sea itself. Shaped by salt, tides and storms.',
+  },
+  beach: {
+    label: 'Beach',
+    description: 'Open sand between the tide line and the dunes. Shorebirds and sea turtles nest here, and horseshoe crabs come to spawn.',
+  },
+  dune: {
+    label: 'Dune',
+    description: 'Sand hills held in place by beachgrass and shrubs. Shelter the land behind them from storms.',
+  },
+  salt_marsh: {
+    label: 'Salt marsh',
+    description: 'Grassy wetland flooded by the tide. Nursery for fish and crabs, and home to birds found nowhere else.',
+  },
+  estuary: {
+    label: 'Estuary',
+    description: 'Where rivers meet the sea and fresh water mixes with salt, as in Chesapeake Bay. Oysters, eelgrass and young fish thrive here.',
+  },
+  rocky_shore: {
+    label: 'Rocky shore',
+    description: 'Rock and tide pools washed by waves, typical of Maine. Mussels, crabs and seaweeds cling on between the tides.',
+  },
+  ocean: {
+    label: 'Ocean',
+    description: 'Open salt water beyond the shore. Feeding ground of whales, seals, seabirds and schools of fish.',
+  },
   open: {
     label: 'Open Land',
     description:
@@ -151,6 +187,19 @@ export const HABITAT_HIERARCHY: HabitatHierarchyNode[] = [
       { key: 'streamside' },
       { key: 'stream_edge' },
       { key: 'riparian' },
+      { key: 'river' },
+      { key: 'swamp' },
+    ],
+  },
+  {
+    key: 'coastal',
+    children: [
+      { key: 'beach' },
+      { key: 'dune' },
+      { key: 'salt_marsh' },
+      { key: 'estuary' },
+      { key: 'rocky_shore' },
+      { key: 'ocean' },
     ],
   },
   {

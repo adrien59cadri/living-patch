@@ -22,6 +22,7 @@ Full guide: `pack-tools/README.md`.
 - **`pack-tools/lib/schema.ts` is the only definition of the data.** Types are inferred from it; the app imports them. Never redeclare them.
 - **Taxon** (`pack-tools/taxa.json`): facts true everywhere. Renamed IDs go in `aliases`, so links and life lists keep working.
 - **Occurrence** (`data.occurrences` in a pack): how a taxon lives in one region (status, habitat, season, keystone role, description).
+- Regions: `northeast_pa` (always on), `maryland_to_maine` and `france` (turned on in Settings), `florida` (draft). See the table in `pack-tools/README.md`.
 - **Interaction** (`data.interactions`): `source` *verb* `targets`. Verbs live in `pack-tools/lib/interactions.ts`; the category (mutualism, herbivory, …) is derived, never stored.
 - **Evidence**: `confidence` (`documented` | `inferred`) and `evidence` go together. Leave both out if there is no source. Never invent a citation or a quote.
 - `buildIndexes` (`app/src/data/index.ts`) joins packs: a species in two regions is one `Species` with several `occurrences`. Use `occurrencesOf` / `viewInRegion` (`app/src/lib/occurrences.ts`) for anything regional.

@@ -12,6 +12,13 @@ The data behind the app, and the tools that check it.
 | `lib/interactions.ts` | The interaction verbs and what each one means |
 | `lib/dataset.ts` | Loads everything and runs the checks a schema can't express |
 
+| Pack | Region | Notes |
+|---|---|---|
+| `0-base.json` | `northeast_pa` | Always on. Fills the Plant page |
+| `1-france.toon` | `france` | Turned on in Settings |
+| `2-florida.toon` | `florida` | Draft, not published |
+| `3-maryland-to-maine.json` | `maryland_to_maine` | Coastal states from Maryland to Maine. Turned on in Settings |
+
 A species found in two regions is one entry in `taxa.json` and one occurrence in each pack. Anything that
 differs by place (status, habitat, season, keystone role, description) belongs to the occurrence.
 

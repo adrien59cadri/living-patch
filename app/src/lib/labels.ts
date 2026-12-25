@@ -140,6 +140,7 @@ export function areaLabel(region: string): string {
     northeast_pa: 'Northeast PA',
     france: 'France',
     florida: 'Florida',
+    maryland_to_maine: 'Maryland to Maine',
   };
   return map[region] ?? region;
 }
