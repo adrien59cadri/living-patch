@@ -19,13 +19,23 @@ export function makeSpecies(id: string, form: string, overrides: Partial<Species
   };
 }
 
+const VERB_FOR: Record<Symbiosis['type'], Symbiosis['verb']> = {
+  mutualism: 'pollinates',
+  commensalism: 'shelters_in',
+  herbivory: 'raises_young_on',
+  predation: 'eats',
+  parasitism: 'parasitizes',
+  competition: 'competes_with',
+  amensalism: 'suppresses',
+};
+
 export function makeSymbiosis(
   type: Symbiosis['type'],
   source: string,
   targets: string[],
   overrides: Partial<Symbiosis> = {}
 ): Symbiosis {
-  return { type, source, targets, strength: 'incidental', notes: '', ...overrides };
+  return { type, verb: VERB_FOR[type], source, targets, strength: 'incidental', notes: '', ...overrides };
 }
 
 export function buildSymbiosisMap(symbioses: Symbiosis[]): Map<string, Symbiosis[]> {
@@ -123,7 +133,8 @@ export const mockNoLifeStages: Species = {
 // ── Symbiosis fixtures ───────────────────────────────────────────────────────
 
 export const mockObligateSymbiosis: Symbiosis = {
-  type: 'parasitism',
+  type: 'herbivory',
+  verb: 'raises_young_on',
   source: 'insect_monarch-butterfly',
   targets: ['plant_common-milkweed'],
   strength: 'critical',
@@ -132,6 +143,7 @@ export const mockObligateSymbiosis: Symbiosis = {
 
 export const mockMutualismSymbiosis: Symbiosis = {
   type: 'mutualism',
+  verb: 'pollinates',
   source: 'insect_monarch-butterfly',
   targets: ['bird_american-robin'],
   strength: 'incidental',
@@ -143,7 +155,7 @@ export const mockMutualismSymbiosis: Symbiosis = {
 export const mockObligateEntry: RelatedEntry = {
   species: mockPlantSpecies,
   symbiosis: mockObligateSymbiosis,
-  role: 'parasitism',
+  role: 'herbivory',
   strength: 'critical',
   notes: mockObligateSymbiosis.notes,
   isImpacted: true,
@@ -161,7 +173,7 @@ export const mockBirdEntry: RelatedEntry = {
 export const mockGroupEntry: RelatedEntry = {
   species: mockGroupSpecies,
   symbiosis: mockObligateSymbiosis,
-  role: 'parasitism',
+  role: 'herbivory',
   strength: 'critical',
   notes: 'Group placeholder entry.',
   isImpacted: true,

@@ -7,8 +7,13 @@ import NeighborListView from './pages/NeighborListView';
 import LearnPage from './pages/LearnPage';
 import SettingsPage from './pages/SettingsPage';
 import LifeListPage from './pages/LifeListPage';
+import PlantPage from './pages/PlantPage';
 import { UserPreferencesProvider } from './stores/userPreferences';
 import { usePacksStore } from './stores/packs';
+import { useCurrentLifeListIds } from './hooks/useCurrentLifeListIds';
+import { useDataset } from './hooks/useDataset';
+import { areaLabel } from './lib/labels';
+import { regionsOf } from './lib/occurrences';
 
 // Lazy load RelationshipDiagramPage to avoid loading ForceGraph2D and THREE.js until needed
 const RelationshipDiagramPage = lazy(async () => {
@@ -16,8 +21,15 @@ const RelationshipDiagramPage = lazy(async () => {
   return { default: module.RelationshipDiagramPage };
 });
 
+function RegionNames() {
+  const { species } = useDataset();
+  const regions = [...new Set(species.flatMap(regionsOf))];
+  return <span className="text-stone-500 text-xs hidden sm:inline">{regions.map(areaLabel).join(' + ')}</span>;
+}
+
 export default function App() {
   const isInitialized = usePacksStore(s => s.isInitialized);
+  useCurrentLifeListIds();
 
   useEffect(() => {
     usePacksStore.getState().initializePacks();
@@ -49,9 +61,15 @@ export default function App() {
                       >
                         🌿 LivingPatch
                       </Link>
-                      <span className="text-stone-400 text-xs">NE Pennsylvania</span>
+                      <RegionNames />
                     </div>
                     <div className="flex items-center gap-4">
+                      <Link
+                        to="/plant"
+                        className="text-sm text-stone-600 hover:text-emerald-700 no-underline"
+                      >
+                        Plant
+                      </Link>
                       <Link
                         to="/life-list"
                         className="text-sm text-stone-600 hover:text-emerald-700 no-underline"
@@ -77,6 +95,7 @@ export default function App() {
                   <Routes>
                     <Route path="/" element={<HomePage />} />
                     <Route path="/life-list" element={<LifeListPage />} />
+                    <Route path="/plant" element={<PlantPage />} />
                     <Route path="/learn" element={<LearnPage />} />
                     <Route path="/settings" element={<SettingsPage />} />
                     <Route path="/species/:id" element={<DetailPage />} />

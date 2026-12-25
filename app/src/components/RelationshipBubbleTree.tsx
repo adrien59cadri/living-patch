@@ -174,6 +174,20 @@ export const RelationshipBubbleTree: React.FC<RelationshipBubbleTreeProps> = ({
         .attr('d', 'M0,0 L0,4 L6,2 z')
         .attr('fill', '#FFB366');
 
+      // Herbivory arrow (pastel gold)
+      defs
+        .append('marker')
+        .attr('id', 'arrowHerbivory')
+        .attr('markerWidth', 8)
+        .attr('markerHeight', 8)
+        .attr('refX', 6)
+        .attr('refY', 2)
+        .attr('orient', 'auto')
+        .attr('markerUnits', 'strokeWidth')
+        .append('path')
+        .attr('d', 'M0,0 L0,4 L6,2 z')
+        .attr('fill', '#F2D479');
+
       // Create main group
       const mainGroup = svg.append('g');
 
@@ -307,6 +321,7 @@ export const RelationshipBubbleTree: React.FC<RelationshipBubbleTreeProps> = ({
         .attr('stroke-linecap', 'round')
         .attr('marker-end', (d: any) => {
           if (d.type === 'predation') return 'url(#arrowPredation)';
+          if (d.type === 'herbivory') return 'url(#arrowHerbivory)';
           if (d.type === 'parasitism') return 'url(#arrowParasitism)';
           return 'none';
         })
@@ -428,7 +443,7 @@ export const RelationshipBubbleTree: React.FC<RelationshipBubbleTreeProps> = ({
       );
 
       const relationshipColors = Object.fromEntries(
-        ['mutualism', 'predation', 'parasitism', 'competition', 'commensalism']
+        ['mutualism', 'herbivory', 'predation', 'parasitism', 'competition', 'commensalism']
           .map(rel => [rel, getRelationshipColor(rel)])
       );
 

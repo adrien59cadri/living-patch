@@ -14,17 +14,27 @@
     "preview": "cd app && npm run preview",
     "lint": "cd app && npm run lint",
     "test": "cd app && npm run test",
+    "test:e2e": "cd app && npm run test:e2e",
     "test:watch": "cd app && npm run test:watch",
     "test:e2e": "cd app && npm run test:e2e",
     "e2e": "cd app && npm run test:e2e",
     "ci:local": "act push --container-architecture linux/amd64 -P ubuntu-latest=ghcr.io/catthehacker/ubuntu:act-22.04 --workflows .github/workflows/ci.yml --job ci",
     "e2e:local": "npm run build && npm run e2e",
-    "pack:validate": "cd pack-tools && npm run validate",
-    "pack:merge": "cd pack-tools && npm run merge",
+    "pack:validate": "tsx pack-tools/cli/validate.ts",
     "bundle:packs": "node build-dataset.js",
     "bundle:app": "npm run bundle:packs && cd app && npx vite build",
     "bundle:single-file": "npm run bundle:packs && cd app && VITE_SINGLE_FILE=true npx vite build --outDir dist-single-file && rm -f dist-single-file/favicon.svg",
     "pack:toon-convert": "cd pack-tools && npm run pack:toon-convert",
-    "pack:toon-verify": "cd pack-tools && npm run pack:toon-verify"
+    "postinstall": "npm --prefix app install --no-fund --no-audit && npm --prefix pack-tools install --no-fund --no-audit",
+    "test:data": "cd pack-tools && npm run test:run",
+    "check": "npm run pack:validate && npm run lint && npm run test && npm run test:data && npm run build",
+    "fetch-images": "npm --prefix pack-tools run fetch-images --",
+    "fix-broken-images": "npm --prefix pack-tools run fix-broken-images --",
+    "fetch-names": "npm --prefix pack-tools run fetch-names --",
+    "fetch-conservation-status": "npm --prefix pack-tools run fetch-conservation-status --"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.16",
+    "zod": "^3.25.76"
   }
 }

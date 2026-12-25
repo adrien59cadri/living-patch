@@ -3,33 +3,26 @@
 /**
  * Validate and fix broken/missing images in a pack
  *
- * Usage: npm run fix-broken-images <pack-file> [options]
- * Example: npm run fix-broken-images packs/0-base.json
- * Example: npm run fix-broken-images packs/0-base.json --check (verify without fixing)
+ * Usage: npm run fix-broken-images [options]
+ * Example: npm run fix-broken-images
+ * Example: npm run fix-broken-images -- --check (verify without fixing)
  *
  * Validates all species images, identifies broken/missing ones, and fetches
  * fresh images from Wikipedia to replace them.
  */
 
-import fs from 'fs';
 import path from 'path';
 import chalk from 'chalk';
-import { validatePackSafe } from '../lib/schema.js';
 import { scrapeSpeciesImage } from '../lib/wikipedia-scraper.js';
 import { RateLimiter } from '../lib/rate-limiter.js';
-import type { CommonName, DataPack } from '../types.js';
-
-function resolveCommonName(name: CommonName | undefined, fallback: string): string {
-  if (!name) return fallback;
-  return typeof name === 'string' ? name : name.en;
-}
+import { TAXA_PATH, loadTaxa, resolveCommonName, saveTaxa } from '../lib/taxa-file.js';
 
 const args = process.argv.slice(2);
 
 function printUsage() {
-  console.error(`${chalk.gray('Usage:')} npm run fix-broken-images <pack-file> [options]`);
-  console.error(`${chalk.gray('Example:')} npm run fix-broken-images packs/0-base.json`);
-  console.error(`${chalk.gray('Example:')} npm run fix-broken-images packs/0-base.json --check`);
+  console.error(`${chalk.gray('Usage:')} npm run fix-broken-images [options]`);
+  console.error(`${chalk.gray('Example:')} npm run fix-broken-images`);
+  console.error(`${chalk.gray('Example:')} npm run fix-broken-images -- --check`);
   console.error();
   console.error(`${chalk.gray('Options:')}`);
   console.error(`  --check             Verify broken images without fixing (read-only)`);
@@ -37,18 +30,9 @@ function printUsage() {
 }
 
 function parseArgs(cliArgs: string[]): {
-  packFile: string;
   delay: number;
   checkMode: boolean;
 } | null {
-  const packFile = cliArgs.find(arg => !arg.startsWith('--'));
-
-  if (!packFile) {
-    console.error(chalk.red('❌ Error: No pack file specified'));
-    printUsage();
-    return null;
-  }
-
   let delay = 1000;
   let checkMode = false;
 
@@ -61,32 +45,7 @@ function parseArgs(cliArgs: string[]): {
     }
   }
 
-  return { packFile, delay, checkMode };
-}
-
-function loadPack(filePath: string): DataPack | null {
-  try {
-    const absolutePath = path.resolve(filePath);
-
-    if (!fs.existsSync(absolutePath)) {
-      console.error(chalk.red(`❌ Error: Pack file not found: ${filePath}`));
-      return null;
-    }
-
-    const rawData = fs.readFileSync(absolutePath, 'utf-8');
-    const data = JSON.parse(rawData);
-
-    if (!data.metadata || !data.data) {
-      console.error(chalk.red('❌ Error: Pack file missing metadata or data'));
-      return null;
-    }
-
-    return data as DataPack;
-  } catch (error) {
-    console.error(chalk.red('❌ Error reading pack file:'));
-    console.error(chalk.gray(error instanceof Error ? error.message : String(error)));
-    return null;
-  }
+  return { delay, checkMode };
 }
 
 async function checkUrl(url: string): Promise<boolean> {
@@ -114,23 +73,16 @@ async function main() {
     process.exit(1);
   }
 
-  const { packFile, delay: requestDelay, checkMode } = parsed;
-  const pack = loadPack(packFile);
-
-  if (!pack) {
-    process.exit(1);
-  }
-
-  const absolutePackPath = path.resolve(packFile);
+  const { delay: requestDelay, checkMode } = parsed;
+  const taxaFile = loadTaxa();
 
   console.log(chalk.blue('🔍 Validating and fixing broken images...'));
-  console.log(`${chalk.gray('Pack:')} ${pack.metadata.id} (v${pack.metadata.version})`);
   if (checkMode) {
     console.log(`${chalk.gray('Mode:')} Check mode (read-only, no fixes)`);
   }
   console.log();
 
-  const allSpecies = pack.data.species || [];
+  const allSpecies = taxaFile.taxa;
   console.log(`${chalk.gray('Scanning:')} ${allSpecies.length} species`);
   console.log();
 
@@ -144,12 +96,12 @@ async function main() {
     const progress = `[${i + 1}/${allSpecies.length}]`;
 
     if (!species.image || !species.image.url) {
-      console.log(`${chalk.yellow(progress)} ${chalk.gray('⊘')} Missing: ${resolveCommonName(species.common_name, species.id)}`);
+      console.log(`${chalk.yellow(progress)} ${chalk.gray('⊘')} Missing: ${resolveCommonName(species.common_name)}`);
       missingSpecies.push(species);
       continue;
     }
 
-    process.stdout.write(`${chalk.cyan(progress)} Checking: ${resolveCommonName(species.common_name, species.id)}... `);
+    process.stdout.write(`${chalk.cyan(progress)} Checking: ${resolveCommonName(species.common_name)}... `);
     const isValid = await checkUrl(species.image.url);
 
     if (isValid) {
@@ -202,10 +154,10 @@ async function main() {
     }
 
     try {
-      process.stdout.write(`${chalk.cyan(progress)} Fetching for ${resolveCommonName(species.common_name, species.id)}... `);
+      process.stdout.write(`${chalk.cyan(progress)} Fetching for ${resolveCommonName(species.common_name)}... `);
 
       const imageData = await rateLimiter.execute(() =>
-        scrapeSpeciesImage(species.latin_name, resolveCommonName(species.common_name, species.id))
+        scrapeSpeciesImage(species.latin_name, resolveCommonName(species.common_name))
       );
 
       if (imageData) {
@@ -233,17 +185,6 @@ async function main() {
   console.log(`${chalk.green('✓ Fixed:')} ${fixedCount}/${toFix.length}`);
   console.log(`${chalk.red('✗ Unable to fix:')} ${failedCount}/${toFix.length}`);
 
-  // Validate modified pack
-  const validationResult = validatePackSafe(pack);
-
-  if (!validationResult.success) {
-    console.error(chalk.red('❌ Error: Pack validation failed'));
-    validationResult.error.issues.forEach(issue => {
-      console.error(`  ${chalk.gray('•')} ${issue.path.join('.')}: ${issue.message}`);
-    });
-    process.exit(1);
-  }
-
   if (checkMode) {
     console.log();
     console.log(chalk.yellow('ℹ Check complete (no modifications made)'));
@@ -252,10 +193,10 @@ async function main() {
 
   // Write modified pack back
   try {
-    fs.writeFileSync(absolutePackPath, JSON.stringify(pack, null, 2), 'utf-8');
+    saveTaxa(taxaFile);
     console.log();
     console.log(chalk.green('✓ Pack updated with fresh images:'));
-    console.log(`  ${path.relative(process.cwd(), absolutePackPath)}`);
+    console.log(`  ${path.relative(process.cwd(), TAXA_PATH)}`);
     console.log(`  ${chalk.green(fixedCount)} broken/missing images replaced`);
     if (failedCount > 0) {
       console.log(`  ${chalk.yellow(failedCount)} species still need manual images`);

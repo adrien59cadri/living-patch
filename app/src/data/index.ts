@@ -1,14 +1,6 @@
-import type { Species, Symbiosis, Relation } from '../types';
-
-interface PackMetadata {
-  id: string;
-  status?: string;
-  version: string;
-  author: string;
-  createdDate: string;
-  schemaVersion: string;
-  description?: string;
-}
+import type { BundledPack, PackMetadata, TaxonomicGroup } from '../../../pack-tools/lib/schema';
+import { categoryOf } from '../../../pack-tools/lib/interactions';
+import type { Occurrence, Relation, Species, Symbiosis, Taxon } from '../types';
 
 /** Entry in manifest.json — metadata + counts, no species data. */
 export interface PackManifestEntry extends PackMetadata {
@@ -19,19 +11,11 @@ export interface PackManifestEntry extends PackMetadata {
   bundledBytes?: number;
   speciesCount: number;
   groupCount: number;
-  symbiosisCount: number;
+  interactionCount: number;
   relationsCount: number;
 }
 
-export interface LoadedPack {
-  metadata: PackMetadata;
-  data: {
-    species?: Species[];
-    taxonomic_groups?: Species[];
-    symbiosis?: Symbiosis[];
-    relations?: Relation[];
-  };
-}
+export type LoadedPack = BundledPack;
 
 export interface DatasetIndexes {
   species: Species[];
@@ -41,67 +25,101 @@ export interface DatasetIndexes {
   speciesById: Map<string, Species>;
   symbiosisBySpeciesId: Map<string, Symbiosis[]>;
   relationsBySpeciesId: Map<string, Relation[]>;
+  /** Retired ID → current ID */
+  currentIdByAlias: Map<string, string>;
+}
+
+/** One species from a taxon and every place it occurs. The first occurrence is the default view. */
+export function joinSpecies(taxon: Taxon, occurrences: Occurrence[]): Species {
+  const local: Partial<Occurrence> = { ...occurrences[0] };
+  delete local.taxon_id;
+  return { ...taxon, ...(local as Omit<Occurrence, 'taxon_id'>), occurrences };
+}
+
+/** Groups ("Oaks") are shown alongside species, so give them the same shape. */
+function groupAsSpecies(group: TaxonomicGroup, members: Species[], region: string): Species {
+  const forms = members.map(m => m.form);
+  const commonest = [...new Set(forms)].sort(
+    (a, b) => forms.filter(f => f === b).length - forms.filter(f => f === a).length,
+  )[0];
+  return {
+    id: group.id,
+    common_name: group.label,
+    form: commonest ?? 'group',
+    functional_description: group.common_traits,
+    region,
+  };
+}
+
+function pushTo<T>(map: Map<string, T[]>, key: string, value: T) {
+  const list = map.get(key);
+  if (list) list.push(value);
+  else map.set(key, [value]);
 }
 
 /**
- * Build dataset indexes from a filtered list of packs.
- * Called at startup (all packs) and reactively when the user toggles a pack.
+ * Join the enabled packs into one dataset. A species found in several packs becomes a single
+ * entry with several occurrences, and an interaction recorded in several regions appears once.
  */
 export function buildIndexes(packs: LoadedPack[]): DatasetIndexes {
-  const species: Species[] = [];
-  const taxonomicGroups: Species[] = [];
-  const symbiosis: Symbiosis[] = [];
-  const relations: Relation[] = [];
-
+  const taxa = new Map<string, Taxon>();
+  const occurrences = new Map<string, Occurrence[]>();
   for (const pack of packs) {
-    if (pack.data.species) species.push(...pack.data.species);
-    if (pack.data.taxonomic_groups) taxonomicGroups.push(...pack.data.taxonomic_groups);
-    if (pack.data.symbiosis) symbiosis.push(...pack.data.symbiosis);
-    if (pack.data.relations) relations.push(...pack.data.relations);
+    for (const taxon of pack.taxa) taxa.set(taxon.id, taxon);
+    for (const occurrence of pack.data.occurrences) pushTo(occurrences, occurrence.taxon_id, occurrence);
   }
 
-  const taxonomicGroupIds = new Set<string>(taxonomicGroups.map(g => g.id));
+  const species: Species[] = [];
+  const currentIdByAlias = new Map<string, string>();
+  for (const [id, places] of occurrences) {
+    const taxon = taxa.get(id);
+    if (!taxon) continue; // The build guarantees this; a stale cached pack might not.
+    species.push(joinSpecies(taxon, places));
+    for (const alias of taxon.aliases ?? []) currentIdByAlias.set(alias, id);
+  }
 
-  const speciesById = new Map<string, Species>(
-    [...species, ...taxonomicGroups].map(s => [s.id, s])
+  const taxonomicGroups = packs.flatMap(pack =>
+    pack.data.taxonomic_groups.map(group =>
+      groupAsSpecies(
+        group,
+        species.filter(s => s.taxonomic_group === group.id),
+        pack.data.occurrences[0]?.region ?? '',
+      ),
+    ),
   );
+
+  const interactions = new Map<string, Symbiosis>();
+  for (const pack of packs) {
+    const regions = [...new Set(pack.data.occurrences.map(o => o.region))];
+    for (const interaction of pack.data.interactions) {
+      const key = [interaction.verb, interaction.source, ...[...interaction.targets].sort()].join('|');
+      const existing = interactions.get(key);
+      if (existing) {
+        existing.regions = [...new Set([...(existing.regions ?? []), ...regions])];
+      } else {
+        interactions.set(key, { ...interaction, type: categoryOf(interaction.verb), regions });
+      }
+    }
+  }
+  const symbiosis = [...interactions.values()];
 
   const symbiosisBySpeciesId = new Map<string, Symbiosis[]>();
   for (const sym of symbiosis) {
-    for (const id of [sym.source, ...sym.targets]) {
-      const existing = symbiosisBySpeciesId.get(id) ?? [];
-      existing.push(sym);
-      symbiosisBySpeciesId.set(id, existing);
-    }
+    for (const id of [sym.source, ...sym.targets]) pushTo(symbiosisBySpeciesId, id, sym);
   }
-
   const relationsBySpeciesId = new Map<string, Relation[]>();
-  for (const rel of relations) {
-    for (const memberId of rel.members) {
-      const existing = relationsBySpeciesId.get(memberId) ?? [];
-      existing.push(rel);
-      relationsBySpeciesId.set(memberId, existing);
-    }
+  for (const relation of packs.flatMap(p => p.data.relations)) {
+    for (const id of relation.members) pushTo(relationsBySpeciesId, id, relation);
   }
 
-  if (import.meta.env.DEV) {
-    for (const sym of symbiosis) {
-      if (!sym.strength) {
-        console.warn(`[symbiosis] missing strength on entry: source=${sym.source}`);
-      }
-      if (!speciesById.has(sym.source)) {
-        console.warn(`[symbiosis] unknown source id "${sym.source}"`);
-      }
-      for (const targetId of sym.targets) {
-        if (!speciesById.has(targetId)) {
-          console.warn(`[symbiosis] unknown target id "${targetId}"`);
-        }
-      }
-      if (sym.fulfillment !== undefined && sym.targets.length === 1) {
-        console.warn(`[symbiosis] fulfillment set on single-target entry (source: ${sym.source}) — ignored`);
-      }
-    }
-  }
-
-  return { species, taxonomicGroups, symbiosis, taxonomicGroupIds, speciesById, symbiosisBySpeciesId, relationsBySpeciesId };
+  return {
+    species,
+    taxonomicGroups,
+    symbiosis,
+    taxonomicGroupIds: new Set(taxonomicGroups.map(g => g.id)),
+    speciesById: new Map([...species, ...taxonomicGroups].map(s => [s.id, s])),
+    symbiosisBySpeciesId,
+    relationsBySpeciesId,
+    currentIdByAlias,
+  };
 }

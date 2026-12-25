@@ -13,7 +13,7 @@ interface Props {
   taxonomicGroupIds?: Set<string>;
 }
 
-const PRIMARY_ROLES: SymbiosisRole[] = ['mutualism', 'commensalism', 'parasitism', 'predation'];
+const PRIMARY_ROLES: SymbiosisRole[] = ['mutualism', 'commensalism', 'herbivory', 'predation', 'parasitism'];
 const SECONDARY_ROLES: SymbiosisRole[] = ['competition', 'amensalism'];
 
 export function KeyRelationshipsSection({ related, speciesById, taxonomicGroupIds }: Props) {

@@ -102,7 +102,7 @@ export function darkenHexColor(hex: string, amount: number = 60): string {
 
 /**
  * Determine link direction based on relationship type and the symbiosis source.
- * - Predation/Parasitism: directional (arrow)
+ * - Predation/Parasitism/Herbivory: directional (arrow)
  *   - if sym source is the edge source → outward (source → target)
  *   - if sym source is the edge target → inward (target → source)
  * - Others: no arrow
@@ -113,8 +113,7 @@ function getLinkDirection(
   type: string,
   symSourceId: string
 ): 'inward' | 'outward' | undefined {
-  const typeBase = type.split('-')[0];
-  if (typeBase !== 'predation' && typeBase !== 'parasitism') {
+  if (type !== 'predation' && type !== 'parasitism' && type !== 'herbivory') {
     return undefined; // no direction for mutualism, competition, commensalism
   }
   // Direction is always sym.source → sym.targets

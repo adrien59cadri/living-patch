@@ -51,7 +51,9 @@ test.beforeEach(async ({ page }, testInfo) => {
   });
 });
 
-test.afterEach(async (_, testInfo) => {
+// Playwright requires a destructured first argument even when no fixture is used
+// eslint-disable-next-line no-empty-pattern
+test.afterEach(async ({}, testInfo) => {
   const skipErrorCheck = skipErrorCheckMap.get(testInfo) || false;
   const capturedErrors = testErrorsMap.get(testInfo) || [];
 

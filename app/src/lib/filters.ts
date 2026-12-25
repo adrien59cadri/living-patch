@@ -1,5 +1,6 @@
 import type { Species, EcologicalStatusMode } from '../types';
 import { getCommonName } from './labels';
+import { occurrencesOf, regionsOf } from './occurrences';
 import {
   getTopLevelForms,
   getAllDescendantForms,
@@ -19,50 +20,56 @@ export interface FilterState {
   ecological_statuses: string[];
 }
 
+export const EMPTY_FILTERS: FilterState = {
+  search: '',
+  forms: [],
+  seasons: [],
+  habitats: [],
+  keystone_types: [],
+  areas: [],
+  conservation_statuses: [],
+  ecological_statuses: [],
+};
+
 export function filterSpecies(species: Species[], filters: FilterState): Species[] {
   const { search, forms, seasons, habitats, keystone_types, areas, conservation_statuses, ecological_statuses } = filters;
   const q = search.toLowerCase().trim().replace(/-/g, ' ');
 
-  return species.filter(s => {
-    if (q) {
-      const haystack = [
-        getCommonName(s.common_name),
-        s.latin_name ?? '',
-        s.functional_description ?? '',
-        s.form ?? '',
-        ...(s.habitat ?? []),
-        ...(s.diet ?? []),
-        ...(s.behavior ?? []),
-        ...(s.season ?? []),
-      ]
-        .join(' ')
-        .toLowerCase()
-        .replace(/-/g, ' ');
-      if (!haystack.includes(q)) return false;
-    }
+  const formKeys = new Set(expandKeys(forms, getTopLevelForms(), getAllDescendantForms));
+  const habitatKeys = new Set(expandKeys(habitats, getTopLevelHabitats(), getAllDescendantHabitats));
 
-    if (forms.length > 0) {
-      const expandedForms = expandKeys(forms, getTopLevelForms(), k => getAllDescendantForms(k));
-      if (!expandedForms.includes(s.form)) return false;
-    }
-    if (seasons.length > 0 && !seasons.some(f => s.season?.includes(f))) return false;
-    if (habitats.length > 0) {
-      const expandedHabitats = expandKeys(habitats, getTopLevelHabitats(), k => getAllDescendantHabitats(k));
-      if (!expandedHabitats.some(h => s.habitat?.includes(h))) return false;
-    }
-    if (keystone_types.length > 0) {
-      if (!s.is_keystone || !s.keystone_type || !keystone_types.includes(s.keystone_type)) return false;
-    }
-    if (areas.length > 0 && !areas.includes(s.region)) return false;
+  return species.filter(s => {
+    if (formKeys.size > 0 && !formKeys.has(s.form)) return false;
     if (conservation_statuses.length > 0) {
       if (!s.conservation_status || !conservation_statuses.includes(s.conservation_status)) return false;
     }
-    if (ecological_statuses.length > 0) {
-      const speciesStatus = s.status ?? 'n';
-      if (!ecological_statuses.includes(speciesStatus)) return false;
-    }
 
-    return true;
+    // Regional filters must all hold in the same region: "invasive" + "France" means
+    // invasive in France, not invasive somewhere and also present in France.
+    return occurrencesOf(s).some(o => {
+      if (areas.length > 0 && !areas.includes(o.region)) return false;
+      if (seasons.length > 0 && !seasons.some(f => o.season?.includes(f))) return false;
+      if (habitatKeys.size > 0 && !o.habitat?.some(h => habitatKeys.has(h))) return false;
+      if (keystone_types.length > 0) {
+        if (!o.is_keystone || !o.keystone_type || !keystone_types.includes(o.keystone_type)) return false;
+      }
+      if (ecological_statuses.length > 0 && !ecological_statuses.includes(o.status ?? 'n')) return false;
+      if (!q) return true;
+      return [
+        getCommonName(s.common_name),
+        s.latin_name ?? '',
+        o.functional_description,
+        s.form,
+        ...(o.habitat ?? []),
+        ...(s.diet ?? []),
+        ...(o.behavior ?? []),
+        ...(o.season ?? []),
+      ]
+        .join(' ')
+        .toLowerCase()
+        .replace(/-/g, ' ')
+        .includes(q);
+    });
   });
 }
 
@@ -82,24 +89,22 @@ function expandKeys(
   return keys.flatMap(k => (tl.has(k) ? [k, ...getDescendants(k)] : [k]));
 }
 
+const uniqueSorted = (values: (string | undefined)[]) =>
+  [...new Set(values.filter((v): v is string => Boolean(v)))].sort();
+
 export function getFilterOptions(species: Species[]) {
-  const forms = [...new Set(species.map(s => s.form))].sort();
-  const seasons = [...new Set(species.flatMap(s => s.season ?? []))].sort();
-  const habitats = [...new Set(species.flatMap(s => s.habitat ?? []))].sort();
-  const keystone_types = [
-    ...new Set(
-      species
-        .filter(s => s.is_keystone && s.keystone_type)
-        .map(s => s.keystone_type as string),
-    ),
-  ].sort();
-  const areas = [...new Set(species.map(s => s.region).filter(Boolean))].sort();
-  const presentStatuses = new Set<string>(
-    species.flatMap(s => s.conservation_status ? [s.conservation_status] : []),
-  );
-  const conservation_statuses = CONSERVATION_ORDERED.filter(code => presentStatuses.has(code));
-  const ecological_statuses = ['n', ...(['i', 'nb', 'nnna'] as const).filter(code =>
-    species.some(s => s.status === code),
-  )];
-  return { forms, seasons, habitats, keystone_types, areas, conservation_statuses, ecological_statuses };
+  const places = species.flatMap(occurrencesOf);
+  const statuses = new Set(places.map(o => o.status));
+  const iucn = new Set<string | undefined>(species.map(s => s.conservation_status));
+  return {
+    forms: uniqueSorted(species.map(s => s.form)),
+    seasons: uniqueSorted(places.flatMap(o => o.season ?? [])),
+    habitats: uniqueSorted(places.flatMap(o => o.habitat ?? [])),
+    keystone_types: uniqueSorted(places.map(o => (o.is_keystone ? o.keystone_type : undefined))),
+    areas: uniqueSorted(species.flatMap(regionsOf)),
+    conservation_statuses: CONSERVATION_ORDERED.filter(code => iucn.has(code)) as string[],
+    ecological_statuses: ['n', ...(['i', 'nb', 'nnna'] as const).filter(code => statuses.has(code))],
+  };
 }
+
+export type FilterOptions = ReturnType<typeof getFilterOptions>;

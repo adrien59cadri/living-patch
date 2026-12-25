@@ -17,7 +17,7 @@ export function LifeStageRow({ stages }: Props) {
             {stage.name}
           </span>
           <span className="text-xs text-stone-400 text-center leading-tight">
-            {stage.months.join(', ')}
+            {(stage.months ?? []).join(', ')}
           </span>
         </div>
       ))}

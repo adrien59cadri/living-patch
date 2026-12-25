@@ -1,0 +1,75 @@
+/**
+ * Offline support. Built by the plugin in vite.config.ts, which fills in the two placeholders.
+ *
+ * The whole app and every pack are stored on the first visit. Photos come from Wikimedia, so
+ * each one is stored the first time it is seen. A new version takes over once every tab of the
+ * old one is closed, so a page never mixes files from two builds.
+ */
+const VERSION = '__VERSION__';
+const FILES = __FILES__;
+
+const APP_CACHE = `living-patch-app-${VERSION}`;
+const PHOTO_CACHE = 'living-patch-photos-v1';
+const MAX_PHOTOS = 400;
+const PHOTO_HOST = 'upload.wikimedia.org';
+
+const scope = self.registration.scope;
+const appUrls = new Set(FILES.map(file => new URL(file, scope).href));
+
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(APP_CACHE).then(cache =>
+      cache.addAll([...appUrls].map(url => new Request(url, { cache: 'reload' }))),
+    ),
+  );
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    (async () => {
+      const names = await caches.keys();
+      await Promise.all(
+        names.filter(n => n.startsWith('living-patch-app-') && n !== APP_CACHE).map(n => caches.delete(n)),
+      );
+      await self.clients.claim();
+    })(),
+  );
+});
+
+async function photo(url) {
+  const cache = await caches.open(PHOTO_CACHE);
+  const stored = await cache.match(url);
+  if (stored) return stored;
+
+  // CORS mode keeps the response readable, so failures are not stored and size is counted fairly.
+  const response = await fetch(url, { mode: 'cors', credentials: 'omit' });
+  if (response.ok) {
+    try {
+      await cache.put(url, response.clone());
+      const keys = await cache.keys();
+      await Promise.all(keys.slice(0, Math.max(0, keys.length - MAX_PHOTOS)).map(k => cache.delete(k)));
+    } catch {
+      // Storage is full: still show the photo.
+    }
+  }
+  return response;
+}
+
+async function appFile(request, cacheKey) {
+  const cache = await caches.open(APP_CACHE);
+  return (await cache.match(cacheKey)) ?? fetch(request);
+}
+
+self.addEventListener('fetch', event => {
+  const { request } = event;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+
+  if (url.hostname === PHOTO_HOST) {
+    event.respondWith(photo(url.href));
+  } else if (request.mode === 'navigate' && url.href.split(/[?#]/)[0] === scope) {
+    event.respondWith(appFile(request, new URL('index.html', scope).href));
+  } else if (appUrls.has(url.href)) {
+    event.respondWith(appFile(request, url.href));
+  }
+});

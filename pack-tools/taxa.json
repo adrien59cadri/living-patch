@@ -1,0 +1,4671 @@
+{
+  "schemaVersion": "2.0.0",
+  "taxa": [
+    {
+      "id": "bird_pileated-woodpecker",
+      "common_name": "Pileated Woodpecker",
+      "latin_name": "Dryocopus pileatus",
+      "form": "woodpecker",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_woodpeckers",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/PileatedWoodpeckerFeedingonTree%2C_crop.jpg/960px-PileatedWoodpeckerFeedingonTree%2C_crop.jpg",
+        "author": "Joshlaymon",
+        "source_url": "https://en.wikipedia.org/wiki/Dryocopus_pileatus"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_red-tailed-hawk",
+      "common_name": "Red-tailed Hawk",
+      "latin_name": "Buteo jamaicensis",
+      "form": "raptor",
+      "diet": [
+        "predator"
+      ],
+      "ecological_role": "carnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Red-tailed_Hawk_%2845812546121%29.jpg/960px-Red-tailed_Hawk_%2845812546121%29.jpg",
+        "author": "Becky Matsubara from El Sobrante, California",
+        "source_url": "https://en.wikipedia.org/wiki/Buteo_jamaicensis"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_great-horned-owl",
+      "common_name": "Great Horned Owl",
+      "latin_name": "Bubo virginianus",
+      "form": "owl",
+      "diet": [
+        "predator"
+      ],
+      "ecological_role": "carnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Bubo_virginianus_06.jpg/500px-Bubo_virginianus_06.jpg",
+        "author": "Greg Hume",
+        "source_url": "https://en.wikipedia.org/wiki/Bubo_virginianus"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_cedar-waxwing",
+      "common_name": "Cedar Waxwing",
+      "latin_name": "Bombycilla cedrorum",
+      "form": "songbird",
+      "diet": [
+        "frugivore",
+        "insectivore"
+      ],
+      "ecological_role": "omnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Cedar_Waxwing_-_Bombycilla_cedrorum%2C_George_Washington%27s_Birthplace_National_Monument%2C_Colonial_Beach%2C_Virginia_%2839997434862%29.jpg/500px-Cedar_Waxwing_-_Bombycilla_cedrorum%2C_George_Washington%27s_Birthplace_National_Monument%2C_Colonial_Beach%2C_Virginia_%2839997434862%29.jpg",
+        "author": "Judy Gallagher",
+        "source_url": "https://en.wikipedia.org/wiki/Bombycilla_cedrorum"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_common-yellowthroat",
+      "common_name": "Common Yellowthroat",
+      "latin_name": "Geothlypis trichas",
+      "form": "warbler",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Common_yellowthroat_in_PP_%2814155%29.jpg/960px-Common_yellowthroat_in_PP_%2814155%29.jpg",
+        "author": "Rhododendrites",
+        "source_url": "https://en.wikipedia.org/wiki/Geothlypis_trichas"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_american-kestrel",
+      "common_name": "American Kestrel",
+      "latin_name": "Falco sparverius",
+      "form": "raptor",
+      "diet": [
+        "predator"
+      ],
+      "ecological_role": "carnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Kestrel_by_Gravesend_Bay_%2882125%29.jpg/960px-Kestrel_by_Gravesend_Bay_%2882125%29.jpg",
+        "author": "Rhododendrites",
+        "source_url": "https://en.wikipedia.org/wiki/Falco_sparverius"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_eastern-bluebird",
+      "common_name": "Eastern Bluebird",
+      "latin_name": "Sialia sialis",
+      "form": "songbird",
+      "diet": [
+        "insectivore",
+        "frugivore"
+      ],
+      "ecological_role": "omnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Sialia_sialis_-Michigan%2C_USA_-pair-8c.jpg/960px-Sialia_sialis_-Michigan%2C_USA_-pair-8c.jpg",
+        "author": "Sandysphotos2009",
+        "source_url": "https://en.wikipedia.org/wiki/Sialia_sialis"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_downy-woodpecker",
+      "common_name": "Downy Woodpecker",
+      "latin_name": "Dryobates pubescens",
+      "form": "woodpecker",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_woodpeckers",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Dryobates_pubescens_UL_03.jpg/960px-Dryobates_pubescens_UL_03.jpg",
+        "author": "Cephas",
+        "source_url": "https://en.wikipedia.org/wiki/Dryobates_pubescens"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_ruby-throated-hummingbird",
+      "common_name": "Ruby-throated Hummingbird",
+      "latin_name": "Archilochus colubris",
+      "form": "hummingbird",
+      "diet": [
+        "nectarivore",
+        "insectivore"
+      ],
+      "ecological_role": "omnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Archilochus_colubris_-flying_-male-8.jpg/960px-Archilochus_colubris_-flying_-male-8.jpg",
+        "author": "jeffreyw",
+        "source_url": "https://en.wikipedia.org/wiki/Archilochus_colubris"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_great-blue-heron",
+      "common_name": "Great Blue Heron",
+      "latin_name": "Ardea herodias",
+      "form": "wading_bird",
+      "diet": [
+        "predator"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_herons-and-egrets",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/GreatBlueHeronInARiver.jpg/960px-GreatBlueHeronInARiver.jpg",
+        "author": "DallasPenner",
+        "source_url": "https://en.wikipedia.org/wiki/Ardea_herodias"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "mammal_beaver",
+      "common_name": "Beaver",
+      "latin_name": "Castor canadensis",
+      "form": "mammal",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/American_Beaver.jpg",
+        "author": "Steve from Washington, DC, USA",
+        "source_url": "https://en.wikipedia.org/wiki/Castor_canadensis"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "mammal_eastern-gray-squirrel",
+      "common_name": "Eastern Gray Squirrel",
+      "latin_name": "Sciurus carolinensis",
+      "form": "mammal",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/EasternGraySquirrel_GAm.jpg/960px-EasternGraySquirrel_GAm.jpg",
+        "author": "JeffreyGammon",
+        "source_url": "https://en.wikipedia.org/wiki/Sciurus_carolinensis"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "mammal_white-tailed-deer",
+      "common_name": "White-tailed Deer",
+      "latin_name": "Odocoileus virginianus",
+      "form": "mammal",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/White-tailed_deer.jpg/960px-White-tailed_deer.jpg",
+        "author": "USDA photo by Scott Bauer",
+        "source_url": "https://en.wikipedia.org/wiki/Odocoileus_virginianus"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_white-oak",
+      "common_name": "White Oak",
+      "latin_name": "Quercus alba",
+      "form": "tree",
+      "ecological_role": "producer",
+      "taxonomic_group": "group_oaks",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Keeler_Oak_Tree_-_distance_photo%2C_May_2013.jpg/960px-Keeler_Oak_Tree_-_distance_photo%2C_May_2013.jpg",
+        "author": "Marty Aligata at English Wikipedia",
+        "source_url": "https://en.wikipedia.org/wiki/Quercus_alba"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_northern-red-oak",
+      "common_name": "Northern Red Oak",
+      "latin_name": "Quercus rubra",
+      "form": "tree",
+      "ecological_role": "producer",
+      "taxonomic_group": "group_oaks",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Quercus_rubra_%40_Tortworth_Court.jpg/960px-Quercus_rubra_%40_Tortworth_Court.jpg",
+        "author": "Velela",
+        "source_url": "https://en.wikipedia.org/wiki/Quercus_rubra"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_black-willow",
+      "common_name": "Black Willow",
+      "latin_name": "Salix nigra",
+      "form": "tree",
+      "ecological_role": "producer",
+      "taxonomic_group": "group_willows",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Salix_nigra_Morton_180-88-3.jpg/500px-Salix_nigra_Morton_180-88-3.jpg",
+        "author": "Bruce Marlin",
+        "source_url": "https://en.wikipedia.org/wiki/Salix_nigra"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_common-milkweed",
+      "common_name": "Common Milkweed",
+      "latin_name": "Asclepias syriaca",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "taxonomic_group": "group_milkweeds",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Asclepias_syriacus.tif/lossy-page1-500px-Asclepias_syriacus.tif.jpg",
+        "author": "Amos Oliver Doyle",
+        "source_url": "https://en.wikipedia.org/wiki/Asclepias_syriaca"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_butterfly-weed",
+      "common_name": "Butterfly Weed",
+      "latin_name": "Asclepias tuberosa",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "taxonomic_group": "group_milkweeds",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Asclepias_tuberosa_interior.jpg/960px-Asclepias_tuberosa_interior.jpg",
+        "author": "Eric Hunt",
+        "source_url": "https://en.wikipedia.org/wiki/Asclepias_tuberosa"
+      }
+    },
+    {
+      "id": "plant_swamp-milkweed",
+      "common_name": "Swamp Milkweed",
+      "latin_name": "Asclepias incarnata",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "taxonomic_group": "group_milkweeds",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Swamp_milkweed_monarch.jpg",
+        "author": "The original uploader was Teune at English Wikipedia.",
+        "source_url": "https://en.wikipedia.org/wiki/Asclepias_incarnata"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_goldenrod",
+      "common_name": "Goldenrod",
+      "latin_name": "Solidago spp.",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Solidago_virgaurea_var._leiocarpa_02-2.jpg/960px-Solidago_virgaurea_var._leiocarpa_02-2.jpg",
+        "author": "Σ64 (talk)",
+        "source_url": "https://en.wikipedia.org/wiki/Solidago"
+      }
+    },
+    {
+      "id": "plant_eastern-columbine",
+      "common_name": "Eastern Columbine",
+      "latin_name": "Aquilegia canadensis",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Wild_Columbine.jpg/960px-Wild_Columbine.jpg",
+        "author": "Ragesoss",
+        "source_url": "https://en.wikipedia.org/wiki/Aquilegia_canadensis"
+      }
+    },
+    {
+      "id": "plant_spicebush",
+      "common_name": "Spicebush",
+      "latin_name": "Lindera benzoin",
+      "form": "shrub",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Spicebush_%284506720062%29.jpg/500px-Spicebush_%284506720062%29.jpg",
+        "author": "Jason Hollinger",
+        "source_url": "https://en.wikipedia.org/wiki/Lindera_benzoin"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_black-cherry",
+      "common_name": "Black Cherry",
+      "latin_name": "Prunus serotina",
+      "form": "tree",
+      "ecological_role": "producer",
+      "taxonomic_group": "group_prunus",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Amerikaanse_vogelkers_Prunus_serotina_closeup.jpg/500px-Amerikaanse_vogelkers_Prunus_serotina_closeup.jpg",
+        "author": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Prunus_serotina"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "insect_monarch-butterfly",
+      "common_name": "Monarch Butterfly",
+      "latin_name": "Danaus plexippus",
+      "form": "butterfly",
+      "diet": [
+        "nectarivore"
+      ],
+      "ecological_role": "herbivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Monarch_Butterfly_Danaus_plexippus_Male_2664px.jpg/960px-Monarch_Butterfly_Danaus_plexippus_Male_2664px.jpg",
+        "author": "Photo by and (c)2007 Derek Ramsey (Ram-Man)",
+        "source_url": "https://en.wikipedia.org/wiki/Danaus_plexippus"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "insect_black-swallowtail",
+      "common_name": "Black Swallowtail",
+      "latin_name": "Papilio polyxenes",
+      "form": "butterfly",
+      "diet": [
+        "nectarivore"
+      ],
+      "ecological_role": "herbivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Black_Swallowtail%2C_male%2C_Ottawa.jpg/960px-Black_Swallowtail%2C_male%2C_Ottawa.jpg",
+        "author": "D. Gordon E. Robertson",
+        "source_url": "https://en.wikipedia.org/wiki/Papilio_polyxenes"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "insect_eastern-tiger-swallowtail",
+      "common_name": "Eastern Tiger Swallowtail",
+      "latin_name": "Papilio glaucus",
+      "form": "butterfly",
+      "diet": [
+        "nectarivore"
+      ],
+      "ecological_role": "herbivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Pristine_Eastern_Tiger_Swallowtail.jpg/960px-Pristine_Eastern_Tiger_Swallowtail.jpg",
+        "author": "HaarFager at English Wikipedia",
+        "source_url": "https://en.wikipedia.org/wiki/Papilio_glaucus"
+      }
+    },
+    {
+      "id": "insect_spicebush-swallowtail",
+      "common_name": "Spicebush Swallowtail",
+      "latin_name": "Papilio troilus",
+      "form": "butterfly",
+      "diet": [
+        "nectarivore"
+      ],
+      "ecological_role": "herbivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Spicebush02.jpg/960px-Spicebush02.jpg",
+        "author": "Greg Hume",
+        "source_url": "https://en.wikipedia.org/wiki/Papilio_troilus"
+      }
+    },
+    {
+      "id": "insect_red-milkweed-beetle",
+      "common_name": "Red Milkweed Beetle",
+      "latin_name": "Tetraopes tetrophthalmus",
+      "form": "beetle",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Red_Milkweed_Beetle_%28Tetraopes_tetrophthalmus%29_Consuming_Common_Milkweed_Flower.jpg/960px-Red_Milkweed_Beetle_%28Tetraopes_tetrophthalmus%29_Consuming_Common_Milkweed_Flower.jpg",
+        "author": "Rbreidbrown",
+        "source_url": "https://en.wikipedia.org/wiki/Tetraopes_tetrophthalmus"
+      }
+    },
+    {
+      "id": "insect_large-milkweed-bug",
+      "common_name": "Large Milkweed Bug",
+      "latin_name": "Oncopeltus fasciatus",
+      "form": "bug",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Large_milkweed_bug_%2823188%29.jpg/960px-Large_milkweed_bug_%2823188%29.jpg",
+        "author": "Rhododendrites",
+        "source_url": "https://en.wikipedia.org/wiki/Oncopeltus_fasciatus"
+      }
+    },
+    {
+      "id": "insect_native-bumble-bees",
+      "common_name": "Native Bumble Bees",
+      "latin_name": "Bombus spp.",
+      "form": "bee",
+      "diet": [
+        "nectarivore",
+        "pollen_eater"
+      ],
+      "ecological_role": "pollinator",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Bombus_lapidarius_-_Melilotus_officinalis_-_Tallinn.jpg/500px-Bombus_lapidarius_-_Melilotus_officinalis_-_Tallinn.jpg",
+        "author": "Ivar Leidus",
+        "source_url": "https://en.wikipedia.org/wiki/Bombus"
+      }
+    },
+    {
+      "id": "amphibian_american-bullfrog",
+      "common_name": "American Bullfrog",
+      "latin_name": "Lithobates catesbeianus",
+      "form": "frog",
+      "diet": [
+        "predator"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_frogs",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/North-American-bullfrog1.jpg/960px-North-American-bullfrog1.jpg",
+        "author": "Carl D. Howe",
+        "source_url": "https://en.wikipedia.org/wiki/Lithobates_catesbeianus"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_wood-duck",
+      "common_name": "Wood Duck",
+      "latin_name": "Aix sponsa",
+      "form": "duck",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Wood_Duck_Wissahickon_Creek.png/960px-Wood_Duck_Wissahickon_Creek.png",
+        "author": "Chuck Homler d/b/a FocusOnwWildlife",
+        "source_url": "https://en.wikipedia.org/wiki/Aix_sponsa"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "mammal_flying-squirrel",
+      "common_name": "Northern Flying Squirrel",
+      "latin_name": "Glaucomys sabrinus",
+      "form": "mammal",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "omnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Northern_Flying_Squirrel%2C_D%27Alembert%2C_6400_Route_d%27Aiguebelle%2C_Rouyn-Noranda%2C_QC%2C_Canada_imported_from_iNaturalist_photo_41110662.jpg/960px-Northern_Flying_Squirrel%2C_D%27Alembert%2C_6400_Route_d%27Aiguebelle%2C_Rouyn-Noranda%2C_QC%2C_Canada_imported_from_iNaturalist_photo_41110662.jpg",
+        "author": "(c) Louis Imbeau, some rights reserved (CC BY)",
+        "source_url": "https://en.wikipedia.org/wiki/Glaucomys_sabrinus"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "insect_eastern-tent-caterpillar",
+      "common_name": "Eastern Tent Caterpillar",
+      "latin_name": "Malacosoma americanum",
+      "form": "moth",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Malacosoma_americanum_caterpillar.jpg/500px-Malacosoma_americanum_caterpillar.jpg",
+        "author": "СССР",
+        "source_url": "https://en.wikipedia.org/wiki/Malacosoma_americanum"
+      }
+    },
+    {
+      "id": "bird_northern-cardinal",
+      "common_name": "Northern Cardinal",
+      "latin_name": "Cardinalis cardinalis",
+      "form": "songbird",
+      "diet": [
+        "granivore",
+        "insectivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_songbirds",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Male_northern_cardinal_in_Central_Park_%2852612%29.jpg/500px-Male_northern_cardinal_in_Central_Park_%2852612%29.jpg",
+        "author": "Rhododendrites",
+        "source_url": "https://en.wikipedia.org/wiki/Cardinalis_cardinalis"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_blue-jay",
+      "common_name": "Blue Jay",
+      "latin_name": "Cyanocitta cristata",
+      "form": "songbird",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_songbirds",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Blue_jay_in_PP_%2830960%29.jpg/500px-Blue_jay_in_PP_%2830960%29.jpg",
+        "author": "Rhododendrites",
+        "source_url": "https://en.wikipedia.org/wiki/Cyanocitta_cristata"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_white-breasted-nuthatch",
+      "common_name": "White-breasted Nuthatch",
+      "latin_name": "Sitta carolinensis",
+      "form": "songbird",
+      "diet": [
+        "insectivore",
+        "granivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_songbirds",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/White-breasted_nuthatch_%2826471%29.jpg/960px-White-breasted_nuthatch_%2826471%29.jpg",
+        "author": "Rhododendrites",
+        "source_url": "https://en.wikipedia.org/wiki/Sitta_carolinensis"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_great-crested-flycatcher",
+      "common_name": "Great Crested Flycatcher",
+      "latin_name": "Myiarchus crinitus",
+      "form": "songbird",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_songbirds",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/GreatCrestedFlycatcher.jpg/960px-GreatCrestedFlycatcher.jpg",
+        "author": "Polinova",
+        "source_url": "https://en.wikipedia.org/wiki/Myiarchus_crinitus"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "insect_grasshopper",
+      "common_name": "Red-legged Grasshopper",
+      "latin_name": "Melanoplus femurrubrum",
+      "form": "grasshopper",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Red-legged_grasshopper_%2872625%29.jpg/960px-Red-legged_grasshopper_%2872625%29.jpg",
+        "author": "Rhododendrites",
+        "source_url": "https://en.wikipedia.org/wiki/Melanoplus_femurrubrum"
+      }
+    },
+    {
+      "id": "insect_bark-beetle",
+      "common_name": "Engraver Bark Beetle",
+      "latin_name": "Ips pini",
+      "form": "beetle",
+      "diet": [
+        "wood_eater"
+      ],
+      "ecological_role": "decomposer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Ips_pini_adult_in_gallery.jpg/960px-Ips_pini_adult_in_gallery.jpg",
+        "author": "Ron Long, Simon Fraser University, Bugwood.org",
+        "source_url": "https://en.wikipedia.org/wiki/Ips_pini"
+      }
+    },
+    {
+      "id": "insect_orb-weaver-spider",
+      "common_name": "Cross Spider",
+      "latin_name": "Araneus diadematus",
+      "form": "spider",
+      "diet": [
+        "predator"
+      ],
+      "ecological_role": "predator",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Araneus_diadematus_MHNT_Femelle_Fronton.jpg/960px-Araneus_diadematus_MHNT_Femelle_Fronton.jpg",
+        "author": "Own work",
+        "source_url": "https://en.wikipedia.org/wiki/Araneus_diadematus"
+      }
+    },
+    {
+      "id": "amphibian_green-frog",
+      "common_name": "Green Frog",
+      "latin_name": "Lithobates clamitans",
+      "form": "frog",
+      "diet": [
+        "predator"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_frogs",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Male_Green_Frog_-_Hunterdon_County%2C_NJ.jpg/960px-Male_Green_Frog_-_Hunterdon_County%2C_NJ.jpg",
+        "author": "Contrabaroness",
+        "source_url": "https://en.wikipedia.org/wiki/Lithobates_clamitans"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "reptile_painted-turtle",
+      "common_name": "Painted Turtle",
+      "latin_name": "Chrysemys picta",
+      "form": "turtle",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Painted_turtle_%28Chrysemys_picta%29_Madden_Haag.jpg/960px-Painted_turtle_%28Chrysemys_picta%29_Madden_Haag.jpg",
+        "author": "MH Herpetology",
+        "source_url": "https://en.wikipedia.org/wiki/Chrysemys_picta"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "insect_eastern-pondhawk",
+      "common_name": "Eastern Pondhawk",
+      "latin_name": "Erythemis simplicicollis",
+      "form": "dragonfly",
+      "diet": [
+        "predator"
+      ],
+      "ecological_role": "predator",
+      "taxonomic_group": "group_dragonflies",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Eastern_Pondhawk%2C_male%2C_Florida.jpg/960px-Eastern_Pondhawk%2C_male%2C_Florida.jpg",
+        "author": "D. Gordon E. Robertson",
+        "source_url": "https://en.wikipedia.org/wiki/Erythemis_simplicicollis"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "insect_common-whitetail",
+      "common_name": "Common Whitetail",
+      "latin_name": "Plathemis lydia",
+      "form": "dragonfly",
+      "diet": [
+        "predator"
+      ],
+      "ecological_role": "predator",
+      "taxonomic_group": "group_dragonflies",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Common_whitetail.jpg",
+        "author": "Bruce Marlin",
+        "source_url": "https://en.wikipedia.org/wiki/Plathemis_lydia"
+      }
+    },
+    {
+      "id": "plant_common-cattail",
+      "common_name": "Common Cattail",
+      "latin_name": "Typha latifolia",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Bulrush_%28Typha_latifolia%29_%288139113636%29.jpg/500px-Bulrush_%28Typha_latifolia%29_%288139113636%29.jpg",
+        "author": "Peter O'Connor aka anemoneprojectors from Stevenage, United Kingdom",
+        "source_url": "https://en.wikipedia.org/wiki/Typha_latifolia"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "amphibian_spotted-salamander",
+      "common_name": "Spotted Salamander",
+      "latin_name": "Ambystoma maculatum",
+      "form": "salamander",
+      "diet": [
+        "predator"
+      ],
+      "ecological_role": "carnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Spotted_Salamander%2C_Cantley%2C_Quebec.jpg/960px-Spotted_Salamander%2C_Cantley%2C_Quebec.jpg",
+        "author": "D. Gordon E. Robertson",
+        "source_url": "https://en.wikipedia.org/wiki/Ambystoma_maculatum"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "amphibian_eastern-red-backed-salamander",
+      "common_name": "Eastern Red-backed Salamander",
+      "latin_name": "Plethodon cinereus",
+      "form": "salamander",
+      "diet": [
+        "predator"
+      ],
+      "ecological_role": "carnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Adult_Female_Plethodon_cinereus.jpg/960px-Adult_Female_Plethodon_cinereus.jpg",
+        "author": "Alex Karasoulos",
+        "source_url": "https://en.wikipedia.org/wiki/Plethodon_cinereus"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "amphibian_northern-red-salamander",
+      "aliases": [
+        "amphibian_red-salamander"
+      ],
+      "common_name": "Northern Red Salamander",
+      "latin_name": "Pseudotriton ruber",
+      "form": "salamander",
+      "diet": [
+        "predator"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_salamanders",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Northern_red_salamander_%28Pseudotriton_ruber%29.JPG/960px-Northern_red_salamander_%28Pseudotriton_ruber%29.JPG",
+        "author": "Leif Van Laar",
+        "source_url": "https://en.wikipedia.org/wiki/Pseudotriton_ruber"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "mammal_mink",
+      "aliases": [
+        "mammal_american-mink"
+      ],
+      "common_name": "American Mink",
+      "latin_name": "Neogale vison",
+      "form": "mammal",
+      "diet": [
+        "predator"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_predatory_mammals",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/MinkforWiki.jpg/960px-MinkforWiki.jpg",
+        "author": "Needsmoreritalin",
+        "source_url": "https://en.wikipedia.org/wiki/Neovison_vison"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_american-beech",
+      "common_name": "American Beech",
+      "latin_name": "Fagus grandifolia",
+      "form": "tree",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Beech_with_Branches.jpg/500px-Beech_with_Branches.jpg",
+        "author": "Marqqq",
+        "source_url": "https://en.wikipedia.org/wiki/Fagus_grandifolia"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "insect_beech-aphid",
+      "common_name": "Beech blight aphid",
+      "latin_name": "Phyllaphis fagi",
+      "form": "insect_group",
+      "diet": [
+        "sap_feeder"
+      ],
+      "ecological_role": "herbivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Aphididae_-_Phyllaphis_fagi_%28Winged_Aphid%29.JPG/960px-Aphididae_-_Phyllaphis_fagi_%28Winged_Aphid%29.JPG",
+        "author": "Hectonichus",
+        "source_url": "https://en.wikipedia.org/wiki/Phyllaphis_fagi"
+      }
+    },
+    {
+      "id": "insect_harvester-butterfly",
+      "common_name": "Harvester Butterfly",
+      "latin_name": "Feniseca tarquinius",
+      "form": "butterfly",
+      "diet": [
+        "ant_prey",
+        "plant_nectar"
+      ],
+      "ecological_role": "predator",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Harvester%2C_Mer_Bleue.jpg/960px-Harvester%2C_Mer_Bleue.jpg",
+        "author": "D. Gordon E. Robertson",
+        "source_url": "https://en.wikipedia.org/wiki/Feniseca_tarquinius"
+      }
+    },
+    {
+      "id": "plant_southern-catalpa",
+      "common_name": "Southern Catalpa",
+      "latin_name": "Catalpa bignonioides",
+      "form": "tree",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Catalpa_bignonioides_inflorescence.jpg/960px-Catalpa_bignonioides_inflorescence.jpg",
+        "author": "Le.Loup.Gris",
+        "source_url": "https://en.wikipedia.org/wiki/Catalpa_bignonioides"
+      },
+      "conservation_status": "DD"
+    },
+    {
+      "id": "insect_catalpa-sphinx-moth",
+      "common_name": "Catalpa Sphinx Moth",
+      "latin_name": "Ceratomia catalpae",
+      "form": "insect",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Ceratomia_catalpaePCCA20040801-3816A.jpg",
+        "author": "Patrick Coin (Patrick Coin)",
+        "source_url": "https://en.wikipedia.org/wiki/Ceratomia_catalpae"
+      }
+    },
+    {
+      "id": "insect_waved-sphinx-moth",
+      "common_name": "Waved Sphinx Moth",
+      "latin_name": "Ceratomia undulosa",
+      "form": "insect",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Ceratomia_undulosa_SERC_06-16-15_%2827715030655%29.jpg/960px-Ceratomia_undulosa_SERC_06-16-15_%2827715030655%29.jpg",
+        "author": "Smithsonian Environmental Research Center",
+        "source_url": "https://en.wikipedia.org/wiki/Ceratomia_undulosa"
+      }
+    },
+    {
+      "id": "bird_eastern-kingbird",
+      "common_name": "Eastern Kingbird",
+      "latin_name": "Tyrannus tyrannus",
+      "form": "songbird",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Eastern_kingbird_on_the_hunt_%2856948%29.jpg/960px-Eastern_kingbird_on_the_hunt_%2856948%29.jpg",
+        "author": "Rhododendrites",
+        "source_url": "https://en.wikipedia.org/wiki/Tyrannus_tyrannus"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_tree-swallow",
+      "common_name": "Tree Swallow",
+      "latin_name": "Tachycineta bicolor",
+      "form": "songbird",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Tree_swallow_in_JBWR_%2825579%29.jpg/960px-Tree_swallow_in_JBWR_%2825579%29.jpg",
+        "author": "Rhododendrites",
+        "source_url": "https://en.wikipedia.org/wiki/Tachycineta_bicolor"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_barn-swallow",
+      "common_name": "Barn Swallow",
+      "latin_name": "Hirundo rustica",
+      "form": "songbird",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Rauchschwalbe_Hirundo_rustica.jpg/960px-Rauchschwalbe_Hirundo_rustica.jpg",
+        "author": "Andreas Trepte",
+        "source_url": "https://en.wikipedia.org/wiki/Hirundo_rustica"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_baltimore-oriole",
+      "common_name": "Baltimore Oriole",
+      "latin_name": "Icterus galbula",
+      "form": "songbird",
+      "diet": [
+        "insectivore",
+        "nectarivore",
+        "frugivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_songbirds",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Baltimore_Oriole-_dorsum.jpg/960px-Baltimore_Oriole-_dorsum.jpg",
+        "author": "TonyCastro",
+        "source_url": "https://en.wikipedia.org/wiki/Icterus_galbula"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_orchard-oriole",
+      "common_name": "Orchard Oriole",
+      "latin_name": "Icterus spurius",
+      "form": "songbird",
+      "diet": [
+        "insectivore",
+        "nectarivore",
+        "frugivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_songbirds",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Orchard_Oriole_by_Dan_Pancamo_1.jpg/500px-Orchard_Oriole_by_Dan_Pancamo_1.jpg",
+        "author": "Dan Pancamo",
+        "source_url": "https://en.wikipedia.org/wiki/Icterus_spurius"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_eastern-hemlock",
+      "common_name": "Eastern Hemlock",
+      "latin_name": "Tsuga canadensis",
+      "form": "tree",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Tsuga_canadensis_morton.jpg/330px-Tsuga_canadensis_morton.jpg",
+        "author": "Bruce Marlin",
+        "source_url": "https://en.wikipedia.org/wiki/Tsuga_canadensis"
+      },
+      "conservation_status": "NT"
+    },
+    {
+      "id": "mammal_elk",
+      "common_name": "Elk",
+      "latin_name": "Cervus canadensis",
+      "form": "mammal",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "taxonomic_group": "group_cervids",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Jasper.Wapiti-Hirsch.P1033401.jpg/960px-Jasper.Wapiti-Hirsch.P1033401.jpg",
+        "author": "Membeth",
+        "source_url": "https://en.wikipedia.org/wiki/Cervus_canadensis"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "mammal_black-bear",
+      "common_name": "American Black Bear",
+      "latin_name": "Ursus americanus",
+      "form": "mammal",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/01_Schwarzb%C3%A4r.jpg",
+        "author": "Diginatur",
+        "source_url": "https://en.wikipedia.org/wiki/Ursus_americanus"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "mammal_raccoon",
+      "common_name": "Raccoon",
+      "latin_name": "Procyon lotor",
+      "form": "mammal",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Raccoon_in_Central_Park_%2835264%29.jpg/960px-Raccoon_in_Central_Park_%2835264%29.jpg",
+        "author": "Rhododendrites",
+        "source_url": "https://en.wikipedia.org/wiki/Procyon_lotor"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "mammal_eastern-coyote",
+      "aliases": [
+        "mammal_coyote"
+      ],
+      "common_name": "Coyote",
+      "latin_name": "Canis latrans",
+      "form": "mammal",
+      "diet": [
+        "predator"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_canids",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/2009-Coyote-Yosemite.jpg",
+        "author": "Yathin S Krishnappa",
+        "source_url": "https://en.wikipedia.org/wiki/Canis_latrans"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "mammal_groundhog",
+      "common_name": "Groundhog (Woodchuck)",
+      "latin_name": "Marmota monax",
+      "form": "mammal",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Marmota_monax_UL_04.jpg/960px-Marmota_monax_UL_04.jpg",
+        "author": "Cephas",
+        "source_url": "https://en.wikipedia.org/wiki/Marmota_monax"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "mammal_virginia-opossum",
+      "common_name": "Virginia Opossum",
+      "latin_name": "Didelphis virginiana",
+      "form": "mammal",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Opossum_2.jpg/960px-Opossum_2.jpg",
+        "author": "Cody Pope",
+        "source_url": "https://en.wikipedia.org/wiki/Didelphis_virginiana"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_bear-corn",
+      "common_name": "Bear Corn (Squawroot)",
+      "latin_name": "Conopholis americana",
+      "form": "wildflower",
+      "ecological_role": "parasite",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Conopholis_americana_-_Bear_Corn.jpg/500px-Conopholis_americana_-_Bear_Corn.jpg",
+        "author": "Fritzflohrreynolds",
+        "source_url": "https://en.wikipedia.org/wiki/Conopholis_americana"
+      }
+    },
+    {
+      "id": "mammal_red-fox",
+      "common_name": "Red Fox",
+      "latin_name": "Vulpes vulpes",
+      "form": "mammal",
+      "diet": [
+        "predator"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_canids",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_%28cropped%29.jpg/960px-Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_%28cropped%29.jpg",
+        "author": "ClaudiaTen",
+        "source_url": "https://en.wikipedia.org/wiki/Vulpes_vulpes"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "mammal_little-brown-bat",
+      "common_name": "Little Brown Bat",
+      "latin_name": "Myotis lucifugus",
+      "form": "bat",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_bats",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Little_Brown_Myotis_%28cropped%29.JPG/960px-Little_Brown_Myotis_%28cropped%29.JPG",
+        "author": "SMBishop",
+        "source_url": "https://en.wikipedia.org/wiki/Myotis_lucifugus"
+      },
+      "conservation_status": "EN"
+    },
+    {
+      "id": "mammal_big-brown-bat",
+      "common_name": "Big Brown Bat",
+      "latin_name": "Eptesicus fuscus",
+      "form": "bat",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_bats",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Big_brown_bat_crawl.png/960px-Big_brown_bat_crawl.png",
+        "author": "John MacGregor (Land Between the Lakes KY/TN)",
+        "source_url": "https://en.wikipedia.org/wiki/Eptesicus_fuscus"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_new-england-aster",
+      "common_name": "New England Aster",
+      "latin_name": "Symphyotrichum novae-angliae",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Symphyotrichum_novae-angliae3.jpg/960px-Symphyotrichum_novae-angliae3.jpg",
+        "author": "The Cosmonaut",
+        "source_url": "https://en.wikipedia.org/wiki/Symphyotrichum_novae-angliae"
+      }
+    },
+    {
+      "id": "plant_foxglove-beardtongue",
+      "common_name": "Foxglove Beardtongue",
+      "latin_name": "Penstemon digitalis",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Penstemon_digitalis.jpg/500px-Penstemon_digitalis.jpg",
+        "author": "Eric Hunt",
+        "source_url": "https://en.wikipedia.org/wiki/Penstemon_digitalis"
+      }
+    },
+    {
+      "id": "plant_pin-cherry",
+      "common_name": "Pin Cherry",
+      "latin_name": "Prunus pensylvanica",
+      "form": "tree",
+      "ecological_role": "producer",
+      "taxonomic_group": "group_prunus",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Prunus_pensylvanica_Cleaned.jpg/500px-Prunus_pensylvanica_Cleaned.jpg",
+        "author": "Prunus_pennsylvanica_139-8486.jpg: M.S. del, J.N.Fitch, lith.",
+        "source_url": "https://en.wikipedia.org/wiki/Prunus_pensylvanica"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_chokecherry",
+      "common_name": "Chokecherry",
+      "latin_name": "Prunus virginiana",
+      "form": "shrub",
+      "ecological_role": "producer",
+      "taxonomic_group": "group_prunus",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Prunus_virginiana_flowers.jpg/960px-Prunus_virginiana_flowers.jpg",
+        "author": "Nadiatalent",
+        "source_url": "https://en.wikipedia.org/wiki/Prunus_virginiana"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_american-basswood",
+      "common_name": "American Basswood",
+      "latin_name": "Tilia americana",
+      "form": "tree",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Tilia_americana_%28American_Linden%29_%2828268263222%29.jpg/500px-Tilia_americana_%28American_Linden%29_%2828268263222%29.jpg",
+        "author": "Plant Image Library",
+        "source_url": "https://en.wikipedia.org/wiki/Tilia_americana"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "mammal_meadow-vole",
+      "common_name": "Meadow Vole",
+      "latin_name": "Microtus pennsylvanicus",
+      "form": "mammal",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "consumer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Eastern_meadow_vole_%28Microtus_pennsylvanicus%29_emerging_from_a_runway_in_the_snow_in_Kennebunk%2C_Maine%2C_USA.jpg/960px-Eastern_meadow_vole_%28Microtus_pennsylvanicus%29_emerging_from_a_runway_in_the_snow_in_Kennebunk%2C_Maine%2C_USA.jpg",
+        "author": "Chuck Homler d/b/a Focus On Wildlife",
+        "source_url": "https://en.wikipedia.org/wiki/Microtus_pennsylvanicus"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "mammal_white-footed-mouse",
+      "common_name": "White-footed Mouse",
+      "latin_name": "Peromyscus leucopus",
+      "form": "mammal",
+      "diet": [
+        "insectivore",
+        "frugivore"
+      ],
+      "ecological_role": "consumer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/White-footed_Mouse%2C_Cantley%2C_Quebec.jpg/960px-White-footed_Mouse%2C_Cantley%2C_Quebec.jpg",
+        "author": "D. Gordon E. Robertson",
+        "source_url": "https://en.wikipedia.org/wiki/Peromyscus_leucopus"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "mammal_river-otter",
+      "common_name": "North American River Otter",
+      "latin_name": "Lontra canadensis",
+      "form": "mammal",
+      "diet": [
+        "predator"
+      ],
+      "ecological_role": "carnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Northern_River_Otter_on_Seedskadee_NWR_%2822802102984%29.jpg/960px-Northern_River_Otter_on_Seedskadee_NWR_%2822802102984%29.jpg",
+        "author": "USFWS Mountain-Prairie",
+        "source_url": "https://en.wikipedia.org/wiki/Lontra_canadensis"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_indigo-bunting",
+      "common_name": "Indigo Bunting",
+      "latin_name": "Passerina cyanea",
+      "form": "songbird",
+      "diet": [
+        "insectivore",
+        "frugivore"
+      ],
+      "ecological_role": "consumer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Indigo_Bunting_by_Dan_Pancamo_4.jpg/960px-Indigo_Bunting_by_Dan_Pancamo_4.jpg",
+        "author": "Dan Pancamo",
+        "source_url": "https://en.wikipedia.org/wiki/Passerina_cyanea"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_wild-indigo",
+      "common_name": "Yellow Wild Indigo",
+      "latin_name": "Baptisia tinctoria",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Baptisia_tinctoria.jpg/960px-Baptisia_tinctoria.jpg",
+        "author": "Mason Brock (Masebrock)",
+        "source_url": "https://en.wikipedia.org/wiki/Baptisia_tinctoria"
+      }
+    },
+    {
+      "id": "plant_pawpaw",
+      "common_name": "Pawpaw",
+      "latin_name": "Asimina triloba",
+      "form": "tree",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Asimina_triloba3.jpg/960px-Asimina_triloba3.jpg",
+        "author": "Scott Bauer, USDA",
+        "source_url": "https://en.wikipedia.org/wiki/Asimina_triloba"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_black-capped-chickadee",
+      "common_name": "Black-capped Chickadee",
+      "latin_name": "Lophophanes atricapillus",
+      "form": "songbird",
+      "diet": [
+        "insectivore",
+        "granivore"
+      ],
+      "ecological_role": "consumer",
+      "taxonomic_group": "group_songbirds",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Poecile-atricapilla-001.jpg/960px-Poecile-atricapilla-001.jpg",
+        "author": "Mdf",
+        "source_url": "https://en.wikipedia.org/wiki/Black-capped_Chickadee"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "insect_zebra-swallowtail",
+      "common_name": "Zebra Swallowtail",
+      "latin_name": "Eurytides marcellus",
+      "form": "butterfly",
+      "diet": [
+        "nectarivore"
+      ],
+      "ecological_role": "herbivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Zebra_Swallowtail%2C_Megan_McCarty69.jpg/960px-Zebra_Swallowtail%2C_Megan_McCarty69.jpg",
+        "author": "Megan McCarty",
+        "source_url": "https://en.wikipedia.org/wiki/Eurytides_marcellus"
+      }
+    },
+    {
+      "id": "fish_brook-trout",
+      "common_name": "Brook Trout",
+      "latin_name": "Salvelinus fontinalis",
+      "form": "fish",
+      "diet": [
+        "insectivore",
+        "predator"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_coldwater-fish",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Brook_trout_in_water.jpg",
+        "author": "Jay Fleming (US Nat'l Park Svc)",
+        "source_url": "https://en.wikipedia.org/wiki/Salvelinus_fontinalis"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_american-holly",
+      "common_name": "American Holly",
+      "latin_name": "Ilex opaca",
+      "form": "tree",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Ilex_opaca_USDA.jpg/960px-Ilex_opaca_USDA.jpg",
+        "author": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Ilex_opaca"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_bitternut-hickory",
+      "common_name": "Bitternut Hickory",
+      "latin_name": "Carya cordiformis",
+      "form": "tree",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Carya_cordiformis.jpg/960px-Carya_cordiformis.jpg",
+        "author": "MPF",
+        "source_url": "https://en.wikipedia.org/wiki/Carya_cordiformis"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_shagbark-hickory",
+      "common_name": "Shagbark Hickory",
+      "latin_name": "Carya ovata",
+      "form": "tree",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/2021-03-03_10_34_58_Shagbark_Hickory_trunk_within_the_woodlands_along_the_West_Branch_Shabakunk_Creek_in_Ewing_Township%2C_Mercer_County%2C_New_Jersey.jpg/500px-2021-03-03_10_34_58_Shagbark_Hickory_trunk_within_the_woodlands_along_the_West_Branch_Shabakunk_Creek_in_Ewing_Township%2C_Mercer_County%2C_New_Jersey.jpg",
+        "author": "Famartin",
+        "source_url": "https://en.wikipedia.org/wiki/Carya_ovata"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_black-gum",
+      "common_name": "Black Gum",
+      "latin_name": "Nyssa sylvatica",
+      "form": "tree",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Nyssa_sylvatica_v_sylvatica.jpg/960px-Nyssa_sylvatica_v_sylvatica.jpg",
+        "author": "Eric Hunt",
+        "source_url": "https://en.wikipedia.org/wiki/Nyssa_sylvatica"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_eastern-white-pine",
+      "common_name": "Eastern White Pine",
+      "latin_name": "Pinus strobus",
+      "form": "tree",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Pinus_strobus_trees.jpg",
+        "author": "US FWS",
+        "source_url": "https://en.wikipedia.org/wiki/Pinus_strobus"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_norway-spruce",
+      "common_name": "Norway Spruce",
+      "latin_name": "Picea abies",
+      "form": "tree",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Kuusk_Keila-Paldiski_rdt_%C3%A4%C3%A4res.jpg/500px-Kuusk_Keila-Paldiski_rdt_%C3%A4%C3%A4res.jpg",
+        "author": "Ivar Leidus",
+        "source_url": "https://en.wikipedia.org/wiki/Picea_abies"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_flowering-dogwood",
+      "common_name": "Flowering Dogwood",
+      "latin_name": "Cornus florida",
+      "form": "tree",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Cornus_florida_Arkansas.jpg/960px-Cornus_florida_Arkansas.jpg",
+        "author": "Eric Hunt",
+        "source_url": "https://en.wikipedia.org/wiki/Cornus_florida"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_sassafras",
+      "common_name": "Sassafras",
+      "latin_name": "Sassafras albidum",
+      "form": "tree",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Sassafras_Leaves_June_Nbg_%28261691941%29.jpeg/960px-Sassafras_Leaves_June_Nbg_%28261691941%29.jpeg",
+        "author": "Imported from 500px (archived version) by the Archive Team. (detail page)",
+        "source_url": "https://en.wikipedia.org/wiki/Sassafras_albidum"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_eastern-redbud",
+      "common_name": "Eastern Redbud",
+      "latin_name": "Cercis canadensis",
+      "form": "tree",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/RedbudOhio02.jpg/960px-RedbudOhio02.jpg",
+        "author": "Greg Hume",
+        "source_url": "https://en.wikipedia.org/wiki/Cercis_canadensis"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_hackberry",
+      "common_name": "Hackberry",
+      "latin_name": "Celtis occidentalis",
+      "form": "tree",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Celtis_occidentalis_20090606.jpg/500px-Celtis_occidentalis_20090606.jpg",
+        "author": "Chhe (talk)",
+        "source_url": "https://en.wikipedia.org/wiki/Celtis_occidentalis"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_tulip-poplar",
+      "common_name": "Tulip Poplar",
+      "latin_name": "Liriodendron tulipifera",
+      "form": "tree",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Liriodendron_tulipifera_%28arbre%29_-_Laeken.JPG/500px-Liriodendron_tulipifera_%28arbre%29_-_Laeken.JPG",
+        "author": "Jean-Pol GRANDMONT",
+        "source_url": "https://en.wikipedia.org/wiki/Liriodendron_tulipifera"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_box-elder",
+      "common_name": "Box Elder",
+      "latin_name": "Acer negundo",
+      "form": "tree",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Acer_negundo_44809168.jpg/960px-Acer_negundo_44809168.jpg",
+        "author": "CK Kelly",
+        "source_url": "https://en.wikipedia.org/wiki/Acer_negundo"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_serviceberry",
+      "common_name": "Common Serviceberry",
+      "latin_name": "Amelanchier arborea",
+      "form": "tree",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Amelanchier_arborea_leaves.JPG/960px-Amelanchier_arborea_leaves.JPG",
+        "author": "Dcrjsr",
+        "source_url": "https://en.wikipedia.org/wiki/Amelanchier_arborea"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_sweet-birch",
+      "common_name": "Sweet Birch",
+      "latin_name": "Betula lenta",
+      "form": "tree",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Betula_lenta_1.jpg/500px-Betula_lenta_1.jpg",
+        "author": "Lynk media",
+        "source_url": "https://en.wikipedia.org/wiki/Betula_lenta"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_hophornbeam",
+      "common_name": "American Hophornbeam",
+      "latin_name": "Ostrya virginiana",
+      "form": "tree",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Ostrya_virginiana_2.jpg/500px-Ostrya_virginiana_2.jpg",
+        "author": "Eric Hunt",
+        "source_url": "https://en.wikipedia.org/wiki/Ostrya_virginiana"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_japanese-honeysuckle",
+      "common_name": "Japanese Honeysuckle",
+      "latin_name": "Lonicera japonica",
+      "form": "vine",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Honeysuckle-2.jpg/500px-Honeysuckle-2.jpg",
+        "author": "Aftabbanoori",
+        "source_url": "https://en.wikipedia.org/wiki/Lonicera_japonica"
+      }
+    },
+    {
+      "id": "plant_porcelainberry",
+      "common_name": "Porcelainberry",
+      "latin_name": "Ampelopsis glandulosa var. brevipedunculata",
+      "form": "vine",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Ampelopsis-brevipedunculata.JPG/960px-Ampelopsis-brevipedunculata.JPG",
+        "author": "Olivier Vanpé",
+        "source_url": "https://en.wikipedia.org/wiki/Porcelainberry"
+      }
+    },
+    {
+      "id": "plant_oriental-bittersweet",
+      "common_name": "Oriental Bittersweet",
+      "latin_name": "Celastrus orbiculatus",
+      "form": "vine",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Celastrus_orbiculatus.jpg",
+        "author": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Celastrus_orbiculatus"
+      }
+    },
+    {
+      "id": "plant_canada-thistle",
+      "common_name": "Canada Thistle",
+      "latin_name": "Cirsium arvense",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Cirsium_arvense_with_Bees_Richard_Bartz.jpg/500px-Cirsium_arvense_with_Bees_Richard_Bartz.jpg",
+        "author": "Richard Bartz, Munich aka Makro Freak",
+        "source_url": "https://en.wikipedia.org/wiki/Cirsium_arvense"
+      }
+    },
+    {
+      "id": "plant_multiflora-rose",
+      "common_name": "Multiflora Rose",
+      "latin_name": "Rosa multiflora",
+      "form": "shrub",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/2020-05-20_08_05_42_Multiflora_Rose_flowers_along_a_walking_path_within_Horsepen_Run_Stream_Valley_Park_in_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg/960px-2020-05-20_08_05_42_Multiflora_Rose_flowers_along_a_walking_path_within_Horsepen_Run_Stream_Valley_Park_in_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg",
+        "author": "Famartin",
+        "source_url": "https://en.wikipedia.org/wiki/Rosa_multiflora"
+      }
+    },
+    {
+      "id": "plant_common-periwinkle",
+      "common_name": "Common Periwinkle",
+      "latin_name": "Vinca minor",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Vinca_minor_Nashville.jpg/960px-Vinca_minor_Nashville.jpg",
+        "author": "Ryan Kaldari",
+        "source_url": "https://en.wikipedia.org/wiki/Vinca_minor"
+      }
+    },
+    {
+      "id": "plant_japanese-wineberry",
+      "common_name": "Japanese Wineberry",
+      "latin_name": "Rubus phoenicolasius",
+      "form": "shrub",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Japanse_wijnbes_rijpe_vruchten.jpg/500px-Japanse_wijnbes_rijpe_vruchten.jpg",
+        "author": "Rasbak",
+        "source_url": "https://en.wikipedia.org/wiki/Rubus_phoenicolasius"
+      }
+    },
+    {
+      "id": "plant_garlic-mustard",
+      "common_name": "Garlic Mustard",
+      "latin_name": "Alliaria petiolata",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Alliaria_petiolata_marais-belloy-sur-somme_80_26042007_3.jpg/500px-Alliaria_petiolata_marais-belloy-sur-somme_80_26042007_3.jpg",
+        "author": "O. Pichard",
+        "source_url": "https://en.wikipedia.org/wiki/Alliaria_petiolata"
+      }
+    },
+    {
+      "id": "bird_american-bittern",
+      "common_name": "American Bittern",
+      "latin_name": "Botaurus lentiginosus",
+      "form": "wading_bird",
+      "diet": [
+        "predator",
+        "piscivore"
+      ],
+      "ecological_role": "carnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Botaurus_lentiginosus_28079.JPG/500px-Botaurus_lentiginosus_28079.JPG",
+        "author": "Walter Siegmund",
+        "source_url": "https://en.wikipedia.org/wiki/Botaurus_lentiginosus"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_loggerhead-shrike",
+      "common_name": "Loggerhead Shrike",
+      "latin_name": "Lanius ludovicianus",
+      "form": "songbird",
+      "diet": [
+        "predator"
+      ],
+      "ecological_role": "carnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Shrike_Loggerhead_JG.jpg/960px-Shrike_Loggerhead_JG.jpg",
+        "author": "JeffreyGammon",
+        "source_url": "https://en.wikipedia.org/wiki/Lanius_ludovicianus"
+      },
+      "conservation_status": "NT"
+    },
+    {
+      "id": "bird_piping-plover",
+      "common_name": "Piping Plover",
+      "latin_name": "Charadrius melodus",
+      "form": "shorebird",
+      "diet": [
+        "insectivore",
+        "invertivore"
+      ],
+      "ecological_role": "omnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Charadrius-melodus-004_edit.jpg/960px-Charadrius-melodus-004_edit.jpg",
+        "author": "Mdf",
+        "source_url": "https://en.wikipedia.org/wiki/Charadrius_melodus"
+      },
+      "conservation_status": "NT"
+    },
+    {
+      "id": "bird_short-eared-owl",
+      "common_name": "Short-eared Owl",
+      "latin_name": "Asio flammeus",
+      "form": "owl",
+      "diet": [
+        "predator",
+        "mammal_eater"
+      ],
+      "ecological_role": "carnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Short_Eared_Owl_on_the_Ground.jpg/960px-Short_Eared_Owl_on_the_Ground.jpg",
+        "author": "Sumeet Moghe",
+        "source_url": "https://en.wikipedia.org/wiki/Asio_flammeus"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_long-eared-owl",
+      "common_name": "Long-eared Owl",
+      "latin_name": "Asio otus",
+      "form": "owl",
+      "diet": [
+        "predator"
+      ],
+      "ecological_role": "carnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Long-eared_Owl_-_Kisjuszallas_-_Hungary_S4E0920_%2815671750198%29.jpg/500px-Long-eared_Owl_-_Kisjuszallas_-_Hungary_S4E0920_%2815671750198%29.jpg",
+        "author": "Francesco Veronesi from Italy",
+        "source_url": "https://en.wikipedia.org/wiki/Asio_otus"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_northern-harrier",
+      "common_name": "Northern Harrier",
+      "latin_name": "Circus cyaneus",
+      "form": "raptor",
+      "diet": [
+        "predator"
+      ],
+      "ecological_role": "carnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Circus_cyaneus_265961899.jpg/960px-Circus_cyaneus_265961899.jpg",
+        "author": "Александр Чегодаев",
+        "source_url": "https://en.wikipedia.org/wiki/Circus_cyaneus"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "mammal_indiana-bat",
+      "common_name": "Indiana Bat",
+      "latin_name": "Myotis sodalis",
+      "form": "bat",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Indiana_Bat_FWS.jpg",
+        "author": "U.S. Fish & Wildlife Service",
+        "source_url": "https://en.wikipedia.org/wiki/Myotis_sodalis"
+      },
+      "conservation_status": "EN"
+    },
+    {
+      "id": "mammal_northern-long-eared-bat",
+      "common_name": "Northern Long-eared Bat",
+      "latin_name": "Myotis septentrionalis",
+      "form": "bat",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Myotis_septentrionalis_1870.jpg/500px-Myotis_septentrionalis_1870.jpg",
+        "author": "Jomegat",
+        "source_url": "https://en.wikipedia.org/wiki/Myotis_septentrionalis"
+      },
+      "conservation_status": "NT"
+    },
+    {
+      "id": "mammal_allegheny-woodrat",
+      "common_name": "Allegheny Woodrat",
+      "latin_name": "Neotoma magister",
+      "form": "mammal",
+      "diet": [
+        "herbivore",
+        "granivore"
+      ],
+      "ecological_role": "omnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Neotoma_magister.jpg/960px-Neotoma_magister.jpg",
+        "author": "Alan Cressler",
+        "source_url": "https://en.wikipedia.org/wiki/Neotoma_magister"
+      },
+      "conservation_status": "NT"
+    },
+    {
+      "id": "mammal_eastern-small-footed-bat",
+      "common_name": "Eastern Small-footed Bat",
+      "latin_name": "Myotis leibii",
+      "form": "bat",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Eastern_small-footed_bat.jpg/960px-Eastern_small-footed_bat.jpg",
+        "author": "Paul Moosman",
+        "source_url": "https://en.wikipedia.org/wiki/Myotis_leibii"
+      },
+      "conservation_status": "EN"
+    },
+    {
+      "id": "mammal_west-virginia-water-shrew",
+      "common_name": "Water Shrew",
+      "latin_name": "Sorex palustris",
+      "form": "mammal",
+      "diet": [
+        "carnivore",
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Water_shrew_on_Pebble_Creek_%2827952099349%29_%28cropped%29.jpg/960px-Water_shrew_on_Pebble_Creek_%2827952099349%29_%28cropped%29.jpg",
+        "author": "Yellowstone National Park",
+        "source_url": "https://en.wikipedia.org/wiki/Sorex_palustris"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_barred-owl",
+      "common_name": "Barred Owl",
+      "latin_name": "Strix varia",
+      "form": "owl",
+      "diet": [
+        "predator"
+      ],
+      "ecological_role": "carnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Strix-varia-005.jpg/960px-Strix-varia-005.jpg",
+        "author": "Mdf",
+        "source_url": "https://en.wikipedia.org/wiki/Strix_varia"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_coopers-hawk",
+      "common_name": "Cooper's Hawk",
+      "latin_name": "Accipiter cooperii",
+      "form": "raptor",
+      "diet": [
+        "predator"
+      ],
+      "ecological_role": "carnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Accipiter_cooperii_m_Sam_Smith_Toronto3.jpg/960px-Accipiter_cooperii_m_Sam_Smith_Toronto3.jpg",
+        "author": "Mykola Swarnyk",
+        "source_url": "https://en.wikipedia.org/wiki/Accipiter_cooperii"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_northern-flicker",
+      "common_name": "Northern Flicker",
+      "latin_name": "Colaptes auratus",
+      "form": "woodpecker",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_woodpeckers",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Northern_yellow-shafted_flicker_male_%2833737%29_%28cropped%29.jpg/960px-Northern_yellow-shafted_flicker_male_%2833737%29_%28cropped%29.jpg",
+        "author": "Rhododendrites",
+        "source_url": "https://en.wikipedia.org/wiki/Colaptes_auratus"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "mammal_striped-skunk",
+      "common_name": "Striped Skunk",
+      "latin_name": "Mephitis mephitis",
+      "form": "mammal",
+      "diet": [
+        "insectivore",
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Skunk_about_to_spray.jpg/500px-Skunk_about_to_spray.jpg",
+        "author": "Wallace Keck",
+        "source_url": "https://en.wikipedia.org/wiki/Mephitis_mephitis"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "mammal_cottontail-rabbit",
+      "aliases": [
+        "mammal_eastern-cottontail"
+      ],
+      "common_name": "Eastern Cottontail",
+      "latin_name": "Sylvilagus floridanus",
+      "form": "mammal",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "taxonomic_group": "group_small_mammals",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Eastern_cottontail_%28Sylvilagus_floridanus%29_foraging_on_ground_vegetation.jpg/960px-Eastern_cottontail_%28Sylvilagus_floridanus%29_foraging_on_ground_vegetation.jpg",
+        "author": "StBlueD",
+        "source_url": "https://en.wikipedia.org/wiki/Sylvilagus_floridanus"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "amphibian_wood-frog",
+      "common_name": "Wood Frog",
+      "latin_name": "Rana sylvatica",
+      "form": "frog",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_frogs",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Lithobates_sylvaticus_%28Woodfrog%29.jpg/960px-Lithobates_sylvaticus_%28Woodfrog%29.jpg",
+        "author": "Brian Gratwicke",
+        "source_url": "https://en.wikipedia.org/wiki/Rana_sylvatica"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "insect_zabulon-skipper",
+      "common_name": "Zabulon Skipper",
+      "latin_name": "Poanes zabulon",
+      "form": "butterfly",
+      "diet": [
+        "nectarivore"
+      ],
+      "ecological_role": "herbivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Female_Zabulon_Skipper.jpg/960px-Female_Zabulon_Skipper.jpg",
+        "author": "Kenneth Dwain Harrelson, aka HaarFager at en.wikipedia",
+        "source_url": "https://en.wikipedia.org/wiki/Poanes_zabulon"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "insect_eastern-carpenter-bee",
+      "common_name": "Eastern Carpenter Bee",
+      "latin_name": "Xylocopa virginica",
+      "form": "bee",
+      "diet": [
+        "nectarivore",
+        "pollen_eater"
+      ],
+      "ecological_role": "omnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Carpenter_bee.jpg/960px-Carpenter_bee.jpg",
+        "author": "Daniel Schwen",
+        "source_url": "https://en.wikipedia.org/wiki/Xylocopa_virginica"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "insect_rusty-patched-bumble-bee",
+      "common_name": "Rusty Patched Bumble Bee",
+      "latin_name": "Bombus affinis",
+      "form": "bee",
+      "diet": [
+        "nectarivore",
+        "pollen_eater"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_bumble-bees",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Bombus_affinis%2C_F%2C_side%2C_sky_meadows%2C_virginia_2014-09-22-18.05.02_ZS_PMax_%2815169110488%29.jpg/960px-Bombus_affinis%2C_F%2C_side%2C_sky_meadows%2C_virginia_2014-09-22-18.05.02_ZS_PMax_%2815169110488%29.jpg",
+        "author": "USGS Bee Inventory and Monitoring Lab from Beltsville, Maryland, USA",
+        "source_url": "https://en.wikipedia.org/wiki/Bombus_affinis"
+      },
+      "conservation_status": "EN"
+    },
+    {
+      "id": "insect_american-bumble-bee",
+      "common_name": "American Bumble Bee",
+      "latin_name": "Bombus pensylvanicus",
+      "form": "bee",
+      "diet": [
+        "nectarivore",
+        "pollen_eater"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_bumble-bees",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Bombus_pensylvanicus_queen_Virginia.jpg/960px-Bombus_pensylvanicus_queen_Virginia.jpg",
+        "author": "Louise Woodrich",
+        "source_url": "https://en.wikipedia.org/wiki/Bombus_pensylvanicus"
+      },
+      "conservation_status": "VU"
+    },
+    {
+      "id": "insect_yellow-bumble-bee",
+      "common_name": "Yellow Bumble Bee",
+      "latin_name": "Bombus fervidus",
+      "form": "bee",
+      "diet": [
+        "nectarivore",
+        "pollen_eater"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_bumble-bees",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Golden_Northern_Bumble_Bee_%28Bombus_fervidus%29_%2814855286195%29.jpg/960px-Golden_Northern_Bumble_Bee_%28Bombus_fervidus%29_%2814855286195%29.jpg",
+        "author": "Andrew C",
+        "source_url": "https://en.wikipedia.org/wiki/Bombus_fervidus"
+      },
+      "conservation_status": "VU"
+    },
+    {
+      "id": "insect_yellow-banded-bumble-bee",
+      "common_name": "Yellow-banded Bumble Bee",
+      "latin_name": "Bombus terricola",
+      "form": "bee",
+      "diet": [
+        "nectarivore",
+        "pollen_eater"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_bumble-bees",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Bombus_terricola_86642514.jpg/960px-Bombus_terricola_86642514.jpg",
+        "author": "Rob Foster",
+        "source_url": "https://en.wikipedia.org/wiki/Bombus_terricola"
+      },
+      "conservation_status": "VU"
+    },
+    {
+      "id": "insect_squash-bee",
+      "common_name": "Squash Bee",
+      "latin_name": "Peponapis pruinosa",
+      "form": "bee",
+      "diet": [
+        "pollen_eater"
+      ],
+      "ecological_role": "omnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Peponapis_pruinosa_-_Pruinose_Squash_Bee_01.jpg/960px-Peponapis_pruinosa_-_Pruinose_Squash_Bee_01.jpg",
+        "author": "USGS Bee Inventory and Monitoring Lab",
+        "source_url": "https://en.wikipedia.org/wiki/Peponapis_pruinosa"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "insect_cuckoo-bee",
+      "common_name": "Cuckoo Bee",
+      "latin_name": "Epeoloides pilosulus",
+      "form": "bee",
+      "diet": [
+        "cleptoparasitic"
+      ],
+      "ecological_role": "cleptoparasite",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Epeoloides_pilosula_f.jpg/960px-Epeoloides_pilosula_f.jpg",
+        "author": "The Packer Lab",
+        "source_url": "https://en.wikipedia.org/wiki/Epeoloides_pilosulus"
+      },
+      "conservation_status": "CR"
+    },
+    {
+      "id": "plant_white-turtlehead",
+      "common_name": "White Turtlehead",
+      "latin_name": "Chelone glabra",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Chelone_glabra_Red_River_Gorge.JPG/960px-Chelone_glabra_Red_River_Gorge.JPG",
+        "author": "Mason Brock (Masebrock)",
+        "source_url": "https://en.wikipedia.org/wiki/Chelone_glabra"
+      }
+    },
+    {
+      "id": "plant_common-violet",
+      "common_name": "Common Blue Violet",
+      "latin_name": "Viola sororia",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Viola_sororia_in_Wisconsin.jpg/960px-Viola_sororia_in_Wisconsin.jpg",
+        "author": "James Steakley",
+        "source_url": "https://en.wikipedia.org/wiki/Viola_sororia"
+      }
+    },
+    {
+      "id": "insect_baltimore-checkerspot",
+      "common_name": "Baltimore Checkerspot",
+      "latin_name": "Euphydryas phaeton",
+      "form": "butterfly",
+      "diet": [
+        "nectarivore"
+      ],
+      "ecological_role": "herbivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/BaltimoreDS.jpg/960px-BaltimoreDS.jpg",
+        "author": "Alison Hunter",
+        "source_url": "https://en.wikipedia.org/wiki/Euphydryas_phaeton"
+      }
+    },
+    {
+      "id": "insect_silver-bordered-fritillary",
+      "common_name": "Silver-bordered Fritillary",
+      "latin_name": "Boloria selene",
+      "form": "butterfly",
+      "diet": [
+        "nectarivore"
+      ],
+      "ecological_role": "herbivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Small_pearl-bordered_fritillary_%28Boloria_selene%29.jpg/960px-Small_pearl-bordered_fritillary_%28Boloria_selene%29.jpg",
+        "author": "Own work, from Sharp Photography, sharpphotography",
+        "source_url": "https://en.wikipedia.org/wiki/Boloria_selene"
+      }
+    },
+    {
+      "id": "insect_red-admiral",
+      "aliases": [
+        "butterfly_red-admiral"
+      ],
+      "common_name": {
+        "en": "Red Admiral",
+        "fr": "Vulcain"
+      },
+      "latin_name": "Vanessa atalanta",
+      "form": "butterfly",
+      "diet": [
+        "nectarivore",
+        "frugivore"
+      ],
+      "ecological_role": "herbivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/VanessaAtalanta_Closeup.jpg/960px-VanessaAtalanta_Closeup.jpg",
+        "author": "Christian Fischer",
+        "source_url": "https://en.wikipedia.org/wiki/Vanessa_atalanta"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "fungus_arbuscular-mycorrhizal",
+      "common_name": "Arbuscular Mycorrhizal Fungi",
+      "latin_name": "Glomeromycota (phylum)",
+      "form": "fungus",
+      "ecological_role": "decomposer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Arbuscular_mycorrhiza_diagram.svg/960px-Arbuscular_mycorrhiza_diagram.svg.png",
+        "author": "LadyofHats",
+        "source_url": "https://en.wikipedia.org/wiki/Arbuscular_mycorrhiza"
+      }
+    },
+    {
+      "id": "fungus_ectomycorrhizal",
+      "common_name": "Ectomycorrhizal Fungi",
+      "latin_name": "Basidiomycota / Ascomycota (multiple orders)",
+      "form": "fungus",
+      "ecological_role": "decomposer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Ectomycorrhizae_labeled.jpg/960px-Ectomycorrhizae_labeled.jpg",
+        "author": "Mycoepiphyte",
+        "source_url": "https://en.wikipedia.org/wiki/Ectomycorrhiza"
+      }
+    },
+    {
+      "id": "fungus_turkey-tail",
+      "common_name": "Turkey Tail",
+      "latin_name": "Trametes versicolor",
+      "form": "fungus",
+      "ecological_role": "decomposer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Trametes_versicolor_G4_%281%29.JPG/960px-Trametes_versicolor_G4_%281%29.JPG",
+        "author": "Jerzy Opioła",
+        "source_url": "https://en.wikipedia.org/wiki/Trametes_versicolor"
+      }
+    },
+    {
+      "id": "plant_stinging-nettle",
+      "common_name": "Stinging Nettle",
+      "latin_name": "Urtica dioica",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Brennnessel_fg01.jpg/960px-Brennnessel_fg01.jpg",
+        "author": "Franz Xaver",
+        "source_url": "https://en.wikipedia.org/wiki/Urtica_dioica"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_european-robin",
+      "common_name": {
+        "en": "European Robin",
+        "fr": "Rougegorge familier"
+      },
+      "latin_name": "Erithacus rubecula",
+      "form": "songbird",
+      "diet": [
+        "insectivore",
+        "omnivore"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Erithacus_rubecula_with_cocked_head.jpg/960px-Erithacus_rubecula_with_cocked_head.jpg",
+        "author": "Francis C. Franklin"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_great-tit",
+      "common_name": {
+        "en": "Great Tit",
+        "fr": "Mésange charbonnière"
+      },
+      "latin_name": "Parus major",
+      "form": "songbird",
+      "diet": [
+        "insectivore",
+        "granivore"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Great_tit_%28Parus_major%29%2C_Parc_du_Rouge-Cloitre%2C_For%C3%AAt_de_Soignes%2C_Brussels_%2826194636951%29.jpg/960px-Great_tit_%28Parus_major%29%2C_Parc_du_Rouge-Cloitre%2C_For%C3%AAt_de_Soignes%2C_Brussels_%2826194636951%29.jpg",
+        "author": "Frank Vassen from Brussels, Belgium"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_european-green-woodpecker",
+      "common_name": {
+        "en": "European Green Woodpecker",
+        "fr": "Pic vert"
+      },
+      "latin_name": "Picus viridis",
+      "form": "woodpecker",
+      "diet": [
+        "insectivore"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/European_green_woodpecker_%28Picus_viridis%29_female_Barnes.jpg/500px-European_green_woodpecker_%28Picus_viridis%29_female_Barnes.jpg",
+        "author": "Wikimedia Commons"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_eurasian-jay",
+      "common_name": {
+        "en": "Eurasian Jay",
+        "fr": "Geai des chênes"
+      },
+      "latin_name": "Garrulus glandarius",
+      "form": "songbird",
+      "diet": [
+        "omnivore"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Garrulus_glandarius_1_Luc_Viatour.jpg/960px-Garrulus_glandarius_1_Luc_Viatour.jpg",
+        "author": "Luc Viatour"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_common-cuckoo",
+      "common_name": {
+        "en": "Common Cuckoo",
+        "fr": "Coucou gris"
+      },
+      "latin_name": "Cuculus canorus",
+      "form": "songbird",
+      "diet": [
+        "insectivore"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Cuckoo_%2851169010335%29.jpg/960px-Cuckoo_%2851169010335%29.jpg",
+        "author": "Andy  Morffew from Itchen Abbas, Hampshire, UK"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_common-kestrel",
+      "common_name": {
+        "en": "Common Kestrel",
+        "fr": "Faucon crécerelle"
+      },
+      "latin_name": "Falco tinnunculus",
+      "form": "raptor",
+      "diet": [
+        "predator"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Common_kestrel_falco_tinnunculus.jpg/500px-Common_kestrel_falco_tinnunculus.jpg",
+        "author": "Andreas Trepte"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "mammal_wild-boar",
+      "common_name": {
+        "en": "Wild Boar",
+        "fr": "Sanglier"
+      },
+      "latin_name": "Sus scrofa",
+      "form": "mammal",
+      "diet": [
+        "omnivore"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Wildschwein%2C_N%C3%A4he_Pulverstampftor_%28cropped%29.jpg/960px-Wildschwein%2C_N%C3%A4he_Pulverstampftor_%28cropped%29.jpg",
+        "author": "Valentin Panzirsch"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "mammal_roe-deer",
+      "common_name": {
+        "en": "Roe Deer",
+        "fr": "Chevreuil"
+      },
+      "latin_name": "Capreolus capreolus",
+      "form": "mammal",
+      "diet": [
+        "herbivore"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Roe_deer_%28Capreolus_capreolus%29_young_male_Cumnor.jpg/960px-Roe_deer_%28Capreolus_capreolus%29_young_male_Cumnor.jpg",
+        "author": "Wikimedia Commons"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "mammal_european-hedgehog",
+      "common_name": {
+        "en": "European Hedgehog",
+        "fr": "Hérisson d'Europe"
+      },
+      "latin_name": "Erinaceus europaeus",
+      "form": "mammal",
+      "diet": [
+        "insectivore",
+        "omnivore"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Erinaceus_europaeus_LC0119.jpg/960px-Erinaceus_europaeus_LC0119.jpg",
+        "author": "Jörg Hempel"
+      },
+      "conservation_status": "NT"
+    },
+    {
+      "id": "mammal_european-badger",
+      "common_name": {
+        "en": "European Badger",
+        "fr": "Blaireau européen"
+      },
+      "latin_name": "Meles meles",
+      "form": "mammal",
+      "diet": [
+        "omnivore"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/M%C3%A4yr%C3%A4_%C3%84ht%C3%A4ri_4.jpg/960px-M%C3%A4yr%C3%A4_%C3%84ht%C3%A4ri_4.jpg",
+        "author": "kallerna"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "mammal_eurasian-red-squirrel",
+      "common_name": {
+        "en": "Eurasian Red Squirrel",
+        "fr": "Écureuil roux"
+      },
+      "latin_name": "Sciurus vulgaris",
+      "form": "mammal",
+      "diet": [
+        "granivore",
+        "omnivore"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Squirrel_posing.jpg/960px-Squirrel_posing.jpg",
+        "author": "Peter Trimming"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "tree_pedunculate-oak",
+      "common_name": {
+        "en": "Pedunculate Oak",
+        "fr": "Chêne pédonculé"
+      },
+      "latin_name": "Quercus robur",
+      "form": "tree",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Quercus_robur.jpg/500px-Quercus_robur.jpg",
+        "author": "Wikimedia Commons"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "tree_european-beech",
+      "common_name": {
+        "en": "European Beech",
+        "fr": "Hêtre commun"
+      },
+      "latin_name": "Fagus sylvatica",
+      "form": "tree",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Fagus-sylvatica-cansiglio-forest-italy.jpg/500px-Fagus-sylvatica-cansiglio-forest-italy.jpg",
+        "author": "GooseCanada"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "tree_sweet-chestnut",
+      "common_name": {
+        "en": "Sweet Chestnut",
+        "fr": "Châtaignier"
+      },
+      "latin_name": "Castanea sativa",
+      "form": "tree",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Chestnuts.jpg/960px-Chestnuts.jpg",
+        "author": "Fir0002"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_elderberry",
+      "common_name": {
+        "en": "Elderberry",
+        "fr": "Sureau noir"
+      },
+      "latin_name": "Sambucus nigra",
+      "form": "shrub",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Sambucus_nigra_004.jpg/960px-Sambucus_nigra_004.jpg",
+        "author": "Willow"
+      }
+    },
+    {
+      "id": "plant_common-ivy",
+      "common_name": {
+        "en": "Common Ivy",
+        "fr": "Lierre grimpant"
+      },
+      "latin_name": "Hedera helix",
+      "form": "plant",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Hedera_helix_Dover.jpg/960px-Hedera_helix_Dover.jpg",
+        "author": "kallerna"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "butterfly_european-peacock",
+      "common_name": {
+        "en": "European Peacock",
+        "fr": "Paon du jour"
+      },
+      "latin_name": "Aglais io",
+      "form": "butterfly",
+      "diet": [
+        "nectar"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Peacock_butterfly_%28Aglais_io%29_2.jpg/960px-Peacock_butterfly_%28Aglais_io%29_2.jpg",
+        "author": "Wikimedia Commons"
+      }
+    },
+    {
+      "id": "butterfly_brimstone",
+      "common_name": {
+        "en": "Brimstone",
+        "fr": "Citron"
+      },
+      "latin_name": "Gonepteryx rhamni",
+      "form": "butterfly",
+      "diet": [
+        "nectar"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Common_brimstone_butterfly_%28Gonepteryx_rhamni%29_male_in_flight.jpg/960px-Common_brimstone_butterfly_%28Gonepteryx_rhamni%29_male_in_flight.jpg",
+        "author": "Wikimedia Commons"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "butterfly_old-world-swallowtail",
+      "common_name": {
+        "en": "Old World Swallowtail",
+        "fr": "Machaon"
+      },
+      "latin_name": "Papilio machaon",
+      "form": "butterfly",
+      "diet": [
+        "nectar"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/PapilioMachaon2016_001.JPG/960px-PapilioMachaon2016_001.JPG",
+        "author": "Entomolo"
+      }
+    },
+    {
+      "id": "invertebrate_common-earthworm",
+      "common_name": {
+        "en": "Common Earthworm",
+        "fr": "Ver de terre commun"
+      },
+      "latin_name": "Lumbricus terrestris",
+      "form": "invertebrate",
+      "diet": [
+        "decomposer"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Regenwurm1.jpg",
+        "author": "Michael Linnenbach"
+      }
+    },
+    {
+      "id": "plant_wild-carrot",
+      "common_name": {
+        "en": "Wild Carrot",
+        "fr": "Carotte sauvage"
+      },
+      "latin_name": "Daucus carota",
+      "form": "plant",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Daucus_carota_May_2008-1_edit.jpg/960px-Daucus_carota_May_2008-1_edit.jpg",
+        "author": "Alvesgaspar"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "mammal_hispid-cotton-rat",
+      "common_name": "Hispid Cotton Rat",
+      "latin_name": "Sigmodon hispidus",
+      "form": "rodent",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "taxonomic_group": "group_small_mammals"
+    },
+    {
+      "id": "mammal_marsh-rabbit",
+      "common_name": "Marsh Rabbit",
+      "latin_name": "Sylvilagus palustris",
+      "form": "rabbit",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "taxonomic_group": "group_small_mammals"
+    },
+    {
+      "id": "mammal_cotton-mouse",
+      "common_name": "Cotton Mouse",
+      "latin_name": "Peromyscus gossypinus",
+      "form": "mouse",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_small_mammals"
+    },
+    {
+      "id": "mammal_eastern-woodrat",
+      "common_name": "Eastern Woodrat",
+      "latin_name": "Neotoma floridana",
+      "form": "rodent",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "taxonomic_group": "group_small_mammals"
+    },
+    {
+      "id": "mammal_southeastern-pocket-gopher",
+      "common_name": "Southeastern Pocket Gopher",
+      "latin_name": "Geomys pinetis",
+      "form": "rodent",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "taxonomic_group": "group_small_mammals"
+    },
+    {
+      "id": "mammal_florida-mouse",
+      "common_name": "Florida Mouse",
+      "latin_name": "Podomys floridanus",
+      "form": "mouse",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_small_mammals"
+    },
+    {
+      "id": "mammal_least-shrew",
+      "common_name": "Least Shrew",
+      "latin_name": "Cryptotis parva",
+      "form": "shrew",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_small_mammals"
+    },
+    {
+      "id": "mammal_southern-short-tailed-shrew",
+      "common_name": "Southern Short-tailed Shrew",
+      "latin_name": "Blarina carolinensis",
+      "form": "shrew",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_small_mammals"
+    },
+    {
+      "id": "mammal_nine-banded-armadillo",
+      "common_name": "Nine-banded Armadillo",
+      "latin_name": "Dasypus novemcinctus",
+      "form": "armadillo",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_small_mammals"
+    },
+    {
+      "id": "mammal_golden-mouse",
+      "common_name": "Golden Mouse",
+      "latin_name": "Ochrotomys nuttalli",
+      "form": "mouse",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_small_mammals"
+    },
+    {
+      "id": "mammal_round-tailed-muskrat",
+      "common_name": "Round-tailed Muskrat",
+      "latin_name": "Neofiber alleni",
+      "form": "rodent",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "taxonomic_group": "group_small_mammals"
+    },
+    {
+      "id": "mammal_woodland-vole",
+      "common_name": "Woodland Vole",
+      "latin_name": "Microtus pinetorum",
+      "form": "rodent",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "taxonomic_group": "group_small_mammals"
+    },
+    {
+      "id": "mammal_oldfield-mouse",
+      "common_name": "Oldfield Mouse",
+      "latin_name": "Peromyscus polionotus",
+      "form": "mouse",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_small_mammals"
+    },
+    {
+      "id": "mammal_eastern-mole",
+      "common_name": "Eastern Mole",
+      "latin_name": "Scalopus aquaticus",
+      "form": "mole",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_small_mammals"
+    },
+    {
+      "id": "mammal_rice-rat",
+      "common_name": "Rice Rat",
+      "latin_name": "Oryzomys palustris",
+      "form": "rodent",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_small_mammals"
+    },
+    {
+      "id": "mammal_gray-fox",
+      "common_name": "Gray Fox",
+      "latin_name": "Urocyon cinereoargenteus",
+      "form": "canid",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_predatory_mammals"
+    },
+    {
+      "id": "mammal_long-tailed-weasel",
+      "common_name": "Long-tailed Weasel",
+      "latin_name": "Neogale frenata",
+      "form": "mustelid",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_predatory_mammals"
+    },
+    {
+      "id": "mammal_bobcat",
+      "common_name": "Bobcat",
+      "latin_name": "Lynx rufus",
+      "form": "felid",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_predatory_mammals"
+    },
+    {
+      "id": "mammal_eastern-spotted-skunk",
+      "common_name": "Eastern Spotted Skunk",
+      "latin_name": "Spilogale putorius",
+      "form": "mustelid",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_predatory_mammals"
+    },
+    {
+      "id": "mammal_fisher",
+      "common_name": "Fisher",
+      "latin_name": "Pekania pennanti",
+      "form": "mustelid",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_predatory_mammals"
+    },
+    {
+      "id": "mammal_domestic-cat-feral",
+      "common_name": "Domestic Cat (feral)",
+      "latin_name": "Felis catus",
+      "form": "felid",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_predatory_mammals"
+    },
+    {
+      "id": "mammal_domestic-dog-feral",
+      "common_name": "Domestic Dog (feral)",
+      "latin_name": "Canis familiaris",
+      "form": "canid",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_predatory_mammals"
+    },
+    {
+      "id": "mammal_florida-panther",
+      "common_name": "Florida Panther",
+      "latin_name": "Puma concolor cougar",
+      "form": "felid",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_predatory_mammals"
+    },
+    {
+      "id": "bird_northern-bobwhite-quail",
+      "common_name": "Northern Bobwhite Quail",
+      "latin_name": "Colinus virginianus",
+      "form": "quail",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_ground_nesting_birds"
+    },
+    {
+      "id": "bird_eastern-meadowlark",
+      "common_name": "Eastern Meadowlark",
+      "latin_name": "Sturnella magna",
+      "form": "songbird",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_ground_nesting_birds"
+    },
+    {
+      "id": "bird_brown-thrasher",
+      "common_name": "Brown Thrasher",
+      "latin_name": "Toxostoma rufum",
+      "form": "songbird",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_ground_nesting_birds"
+    },
+    {
+      "id": "bird_bachmans-sparrow",
+      "common_name": "Bachman's Sparrow",
+      "latin_name": "Aimophila aestivalis",
+      "form": "sparrow",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_ground_nesting_birds"
+    },
+    {
+      "id": "bird_common-nighthawk",
+      "common_name": "Common Nighthawk",
+      "latin_name": "Chordeiles minor",
+      "form": "nightjar",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_ground_nesting_birds"
+    },
+    {
+      "id": "bird_wild-turkey",
+      "common_name": "Wild Turkey",
+      "latin_name": "Meleagris gallopavo",
+      "form": "galliforme",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_ground_nesting_birds"
+    },
+    {
+      "id": "bird_killdeer",
+      "common_name": "Killdeer",
+      "latin_name": "Charadrius vociferus",
+      "form": "plover",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_ground_nesting_birds"
+    },
+    {
+      "id": "bird_field-sparrow",
+      "common_name": "Field Sparrow",
+      "latin_name": "Spizella pusilla",
+      "form": "sparrow",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_ground_nesting_birds"
+    },
+    {
+      "id": "bird_grasshopper-sparrow",
+      "common_name": "Grasshopper Sparrow",
+      "latin_name": "Ammodramus savannarum",
+      "form": "sparrow",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_ground_nesting_birds"
+    },
+    {
+      "id": "bird_savannah-sparrow",
+      "common_name": "Savannah Sparrow",
+      "latin_name": "Passerculus sandwichensis",
+      "form": "sparrow",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_ground_nesting_birds"
+    },
+    {
+      "id": "bird_pine-warbler",
+      "common_name": "Pine Warbler",
+      "latin_name": "Setophaga pinus",
+      "form": "warbler",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_ground_nesting_birds"
+    },
+    {
+      "id": "bird_red-shouldered-hawk",
+      "common_name": "Red-shouldered Hawk",
+      "latin_name": "Buteo lineatus",
+      "form": "raptor",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_raptors"
+    },
+    {
+      "id": "bird_eastern-screech-owl",
+      "common_name": "Eastern Screech-Owl",
+      "latin_name": "Megascops asio",
+      "form": "owl",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_raptors"
+    },
+    {
+      "id": "bird_bald-eagle",
+      "common_name": "Bald Eagle",
+      "latin_name": "Haliaeetus leucocephalus",
+      "form": "eagle",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_raptors"
+    },
+    {
+      "id": "bird_broad-winged-hawk",
+      "common_name": "Broad-winged Hawk",
+      "latin_name": "Buteo platypterus",
+      "form": "raptor",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_raptors"
+    },
+    {
+      "id": "bird_swallow-tailed-kite",
+      "common_name": "Swallow-tailed Kite",
+      "latin_name": "Elanoides forficatus",
+      "form": "kite",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_raptors"
+    },
+    {
+      "id": "bird_sharp-shinned-hawk",
+      "common_name": "Sharp-shinned Hawk",
+      "latin_name": "Accipiter striatus",
+      "form": "accipiter",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_raptors"
+    },
+    {
+      "id": "bird_osprey",
+      "common_name": "Osprey",
+      "latin_name": "Pandion haliaetus",
+      "form": "raptor",
+      "diet": [
+        "fish_eater"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_raptors"
+    },
+    {
+      "id": "bird_turkey-vulture",
+      "common_name": "Turkey Vulture",
+      "latin_name": "Cathartes aura",
+      "form": "vulture",
+      "diet": [
+        "carrion"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_raptors"
+    },
+    {
+      "id": "bird_black-vulture",
+      "common_name": "Black Vulture",
+      "latin_name": "Coragyps atratus",
+      "form": "vulture",
+      "diet": [
+        "carrion"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_raptors"
+    },
+    {
+      "id": "bird_peregrine-falcon",
+      "common_name": "Peregrine Falcon",
+      "latin_name": "Falco peregrinus",
+      "form": "falcon",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_raptors"
+    },
+    {
+      "id": "bird_eastern-towhee",
+      "common_name": "Eastern Towhee",
+      "latin_name": "Pipilo erythrophthalmus",
+      "form": "towhee",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_other_birds"
+    },
+    {
+      "id": "bird_carolina-wren",
+      "common_name": "Carolina Wren",
+      "latin_name": "Thryothorus ludovicianus",
+      "form": "wren",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_other_birds"
+    },
+    {
+      "id": "bird_red-headed-woodpecker",
+      "common_name": "Red-headed Woodpecker",
+      "latin_name": "Melanerpes erythrocephalus",
+      "form": "woodpecker",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_other_birds"
+    },
+    {
+      "id": "bird_northern-mockingbird",
+      "common_name": "Northern Mockingbird",
+      "latin_name": "Mimus polyglottos",
+      "form": "songbird",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_other_birds"
+    },
+    {
+      "id": "bird_mourning-dove",
+      "common_name": "Mourning Dove",
+      "latin_name": "Zenaida macroura",
+      "form": "dove",
+      "diet": [
+        "granivore"
+      ],
+      "ecological_role": "herbivore",
+      "taxonomic_group": "group_other_birds"
+    },
+    {
+      "id": "bird_belted-kingfisher",
+      "common_name": "Belted Kingfisher",
+      "latin_name": "Megaceryle alcyon",
+      "form": "kingfisher",
+      "diet": [
+        "fish_eater"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_other_birds"
+    },
+    {
+      "id": "bird_american-crow",
+      "common_name": "American Crow",
+      "latin_name": "Corvus brachyrhynchos",
+      "form": "corvid",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_other_birds"
+    },
+    {
+      "id": "bird_fish-crow",
+      "common_name": "Fish Crow",
+      "latin_name": "Corvus ossifragus",
+      "form": "corvid",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_other_birds"
+    },
+    {
+      "id": "bird_white-eyed-vireo",
+      "common_name": "White-eyed Vireo",
+      "latin_name": "Vireo griseus",
+      "form": "vireo",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_other_birds"
+    },
+    {
+      "id": "bird_brown-headed-nuthatch",
+      "common_name": "Brown-headed Nuthatch",
+      "latin_name": "Sitta pusilla",
+      "form": "nuthatch",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_other_birds"
+    },
+    {
+      "id": "bird_hairy-woodpecker",
+      "common_name": "Hairy Woodpecker",
+      "latin_name": "Dryobates villosus",
+      "form": "woodpecker",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_other_birds"
+    },
+    {
+      "id": "reptile_eastern-fence-lizard",
+      "common_name": "Eastern Fence Lizard",
+      "latin_name": "Sceloporus undulatus",
+      "form": "lizard",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_lizards"
+    },
+    {
+      "id": "reptile_six-lined-racerunner",
+      "common_name": "Six-lined Racerunner",
+      "latin_name": "Aspidoscelis sexlineata",
+      "form": "lizard",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_lizards"
+    },
+    {
+      "id": "reptile_southeastern-five-lined-skink",
+      "common_name": "Southeastern Five-lined Skink",
+      "latin_name": "Plestiodon inexpectatus",
+      "form": "skink",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_lizards"
+    },
+    {
+      "id": "reptile_florida-scrub-lizard",
+      "common_name": "Florida Scrub Lizard",
+      "latin_name": "Sceloporus woodi",
+      "form": "lizard",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_lizards"
+    },
+    {
+      "id": "reptile_green-anole",
+      "common_name": "Green Anole",
+      "latin_name": "Anolis carolinensis",
+      "form": "anole",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_lizards"
+    },
+    {
+      "id": "reptile_brown-anole",
+      "common_name": "Brown Anole",
+      "latin_name": "Anolis sagrei",
+      "form": "anole",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_lizards"
+    },
+    {
+      "id": "reptile_broad-headed-skink",
+      "common_name": "Broad-headed Skink",
+      "latin_name": "Plestiodon laticeps",
+      "form": "skink",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_lizards"
+    },
+    {
+      "id": "reptile_ground-skink",
+      "aliases": [
+        "reptile_little-brown-skink"
+      ],
+      "common_name": "Ground Skink",
+      "latin_name": "Scincella lateralis",
+      "form": "skink",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_lizards"
+    },
+    {
+      "id": "reptile_mole-skink",
+      "common_name": "Mole Skink",
+      "latin_name": "Plestiodon egregius",
+      "form": "skink",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_lizards"
+    },
+    {
+      "id": "reptile_eastern-glass-lizard",
+      "common_name": "Eastern Glass Lizard",
+      "latin_name": "Ophisaurus ventralis",
+      "form": "glass_lizard",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_lizards"
+    },
+    {
+      "id": "reptile_slender-glass-lizard",
+      "common_name": "Slender Glass Lizard",
+      "latin_name": "Ophisaurus attenuatus",
+      "form": "glass_lizard",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_lizards"
+    },
+    {
+      "id": "reptile_eastern-collared-lizard",
+      "common_name": "Eastern Collared Lizard",
+      "latin_name": "Crotaphytus collaris",
+      "form": "lizard",
+      "diet": [
+        "insectivore",
+        "reptile_predator"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_lizards"
+    },
+    {
+      "id": "reptile_eastern-earless-lizard",
+      "common_name": "Eastern Earless Lizard",
+      "latin_name": "Holbrookia maculata",
+      "form": "lizard",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_lizards"
+    },
+    {
+      "id": "reptile_spiny-lizard",
+      "common_name": "Spiny Lizard",
+      "latin_name": "Sceloporus spinosus",
+      "form": "lizard",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_lizards"
+    },
+    {
+      "id": "reptile_florida-sand-skink",
+      "common_name": "Florida Sand Skink",
+      "latin_name": "Neoseps reynoldsi",
+      "form": "skink",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_lizards"
+    },
+    {
+      "id": "reptile_eastern-indigo-snake",
+      "common_name": "Eastern Indigo Snake",
+      "latin_name": "Drymarchon couperi",
+      "form": "snake",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_snakes"
+    },
+    {
+      "id": "reptile_eastern-diamondback-rattlesnake",
+      "common_name": "Eastern Diamondback Rattlesnake",
+      "latin_name": "Crotalus adamanteus",
+      "form": "snake",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_snakes"
+    },
+    {
+      "id": "reptile_florida-pine-snake",
+      "common_name": "Florida Pine Snake",
+      "latin_name": "Pituophis melanoleucus mugitus",
+      "form": "snake",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_snakes"
+    },
+    {
+      "id": "reptile_eastern-coachwhip",
+      "common_name": "Eastern Coachwhip",
+      "latin_name": "Masticophis flagellum",
+      "form": "snake",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_snakes"
+    },
+    {
+      "id": "reptile_garter-snake",
+      "common_name": "Garter Snake",
+      "latin_name": "Thamnophis sirtalis",
+      "form": "snake",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_snakes"
+    },
+    {
+      "id": "reptile_corn-snake",
+      "common_name": "Corn Snake",
+      "latin_name": "Pantherophis guttatus",
+      "form": "snake",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_snakes"
+    },
+    {
+      "id": "reptile_black-racer",
+      "common_name": "Black Racer",
+      "latin_name": "Coluber constrictor",
+      "form": "snake",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_snakes"
+    },
+    {
+      "id": "reptile_eastern-kingsnake",
+      "common_name": "Eastern Kingsnake",
+      "latin_name": "Lampropeltis getula",
+      "form": "snake",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_snakes"
+    },
+    {
+      "id": "reptile_rough-green-snake",
+      "common_name": "Rough Green Snake",
+      "latin_name": "Opheodrys aestivus",
+      "form": "snake",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_snakes"
+    },
+    {
+      "id": "reptile_scarlet-kingsnake",
+      "common_name": "Scarlet Kingsnake",
+      "latin_name": "Lampropeltis elapsoides",
+      "form": "snake",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_snakes"
+    },
+    {
+      "id": "reptile_cottonmouth",
+      "common_name": "Cottonmouth",
+      "latin_name": "Agkistrodon piscivorus",
+      "form": "snake",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_snakes"
+    },
+    {
+      "id": "reptile_copperhead",
+      "common_name": "Copperhead",
+      "latin_name": "Agkistrodon contortrix",
+      "form": "snake",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_snakes"
+    },
+    {
+      "id": "reptile_timber-rattlesnake",
+      "common_name": "Timber Rattlesnake",
+      "latin_name": "Crotalus horridus",
+      "form": "snake",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_snakes"
+    },
+    {
+      "id": "reptile_coral-snake",
+      "common_name": "Eastern Coral Snake",
+      "latin_name": "Micrurus fulvius",
+      "form": "snake",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_snakes"
+    },
+    {
+      "id": "reptile_ringneck-snake",
+      "common_name": "Ringneck Snake",
+      "latin_name": "Diadophis punctatus",
+      "form": "snake",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_snakes"
+    },
+    {
+      "id": "reptile_rat-snake",
+      "common_name": "Rat Snake",
+      "latin_name": "Pantherophis alleghaniensis",
+      "form": "snake",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_snakes"
+    },
+    {
+      "id": "reptile_florida-box-turtle",
+      "common_name": "Florida Box Turtle",
+      "latin_name": "Terrapene carolina bauri",
+      "form": "turtle",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_other_reptiles"
+    },
+    {
+      "id": "reptile_gopher-tortoise",
+      "common_name": "Gopher Tortoise",
+      "latin_name": "Gopherus polyphemus",
+      "form": "tortoise",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "taxonomic_group": "group_other_reptiles"
+    },
+    {
+      "id": "reptile_eastern-mud-turtle",
+      "common_name": "Eastern Mud Turtle",
+      "latin_name": "Kinosternon subrubrum",
+      "form": "turtle",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_other_reptiles"
+    },
+    {
+      "id": "reptile_striped-mud-turtle",
+      "common_name": "Striped Mud Turtle",
+      "latin_name": "Kinosternon baurii",
+      "form": "turtle",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_other_reptiles"
+    },
+    {
+      "id": "reptile_florida-softshell-turtle",
+      "common_name": "Florida Softshell Turtle",
+      "latin_name": "Apalone ferox",
+      "form": "turtle",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_other_reptiles"
+    },
+    {
+      "id": "reptile_diamondback-terrapin",
+      "common_name": "Diamondback Terrapin",
+      "latin_name": "Malaclemys terrapin",
+      "form": "turtle",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_other_reptiles"
+    },
+    {
+      "id": "reptile_spotted-turtle",
+      "common_name": "Spotted Turtle",
+      "latin_name": "Clemmys guttata",
+      "form": "turtle",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_other_reptiles"
+    },
+    {
+      "id": "reptile_common-snapping-turtle",
+      "common_name": "Common Snapping Turtle",
+      "latin_name": "Chelydra serpentina",
+      "form": "turtle",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_other_reptiles"
+    },
+    {
+      "id": "reptile_alligator-snapping-turtle",
+      "common_name": "Alligator Snapping Turtle",
+      "latin_name": "Macrochelys temminckii",
+      "form": "turtle",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_other_reptiles"
+    },
+    {
+      "id": "reptile_florida-red-bellied-cooter",
+      "common_name": "Florida Red-bellied Cooter",
+      "latin_name": "Pseudemys nelsoni",
+      "form": "turtle",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "taxonomic_group": "group_other_reptiles"
+    },
+    {
+      "id": "reptile_peninsula-cooter",
+      "common_name": "Peninsula Cooter",
+      "latin_name": "Pseudemys peninsularis",
+      "form": "turtle",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "taxonomic_group": "group_other_reptiles"
+    },
+    {
+      "id": "reptile_florida-chicken-turtle",
+      "common_name": "Florida Chicken Turtle",
+      "latin_name": "Deirochelys reticularia chrysea",
+      "form": "turtle",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_other_reptiles"
+    },
+    {
+      "id": "reptile_loggerhead-musk-turtle",
+      "common_name": "Loggerhead Musk Turtle",
+      "latin_name": "Sternotherus minor",
+      "form": "turtle",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_other_reptiles"
+    },
+    {
+      "id": "reptile_common-musk-turtle",
+      "common_name": "Common Musk Turtle",
+      "latin_name": "Sternotherus odoratus",
+      "form": "turtle",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_other_reptiles"
+    },
+    {
+      "id": "reptile_eastern-spiny-softshell",
+      "common_name": "Eastern Spiny Softshell",
+      "latin_name": "Apalone spinifera",
+      "form": "turtle",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_other_reptiles"
+    },
+    {
+      "id": "reptile_suwannee-cooter",
+      "common_name": "Suwannee Cooter",
+      "latin_name": "Pseudemys suwanniensis",
+      "form": "turtle",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "taxonomic_group": "group_other_reptiles"
+    },
+    {
+      "id": "amphibian_gopher-frog",
+      "common_name": "Gopher Frog",
+      "latin_name": "Rana capito",
+      "form": "frog",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_frogs_toads"
+    },
+    {
+      "id": "amphibian_southern-toad",
+      "common_name": "Southern Toad",
+      "latin_name": "Rhinella marina",
+      "form": "toad",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_frogs_toads"
+    },
+    {
+      "id": "amphibian_eastern-narrow-mouthed-toad",
+      "common_name": "Eastern Narrow-mouthed Toad",
+      "latin_name": "Gastrophryne carolinensis",
+      "form": "toad",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_frogs_toads"
+    },
+    {
+      "id": "amphibian_oak-toad",
+      "common_name": "Oak Toad",
+      "latin_name": "Bufo quercicus",
+      "form": "toad",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_frogs_toads"
+    },
+    {
+      "id": "amphibian_green-tree-frog",
+      "common_name": "Green Tree Frog",
+      "latin_name": "Hyla cinerea",
+      "form": "treefrog",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_frogs_toads"
+    },
+    {
+      "id": "amphibian_squirrel-tree-frog",
+      "common_name": "Squirrel Tree Frog",
+      "latin_name": "Hyla squirella",
+      "form": "treefrog",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_frogs_toads"
+    },
+    {
+      "id": "amphibian_barking-tree-frog",
+      "common_name": "Barking Tree Frog",
+      "latin_name": "Hyla gratiosa",
+      "form": "treefrog",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_frogs_toads"
+    },
+    {
+      "id": "amphibian_pine-woods-tree-frog",
+      "common_name": "Pine Woods Tree Frog",
+      "latin_name": "Hyla femoralis",
+      "form": "treefrog",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_frogs_toads"
+    },
+    {
+      "id": "amphibian_little-grass-frog",
+      "common_name": "Little Grass Frog",
+      "latin_name": "Pseudacris ocularis",
+      "form": "treefrog",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_frogs_toads"
+    },
+    {
+      "id": "amphibian_florida-cricket-frog",
+      "common_name": "Florida Cricket Frog",
+      "latin_name": "Acris gryllus dorsalis",
+      "form": "frog",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_frogs_toads"
+    },
+    {
+      "id": "amphibian_southern-cricket-frog",
+      "common_name": "Southern Cricket Frog",
+      "latin_name": "Acris gryllus",
+      "form": "frog",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_frogs_toads"
+    },
+    {
+      "id": "amphibian_pig-frog",
+      "common_name": "Pig Frog",
+      "latin_name": "Pseudophryne hammondi",
+      "form": "frog",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_frogs_toads"
+    },
+    {
+      "id": "amphibian_leopard-frog",
+      "common_name": "Leopard Frog",
+      "latin_name": "Lithobates sphenocephalus",
+      "form": "frog",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_frogs_toads"
+    },
+    {
+      "id": "amphibian_carpenter-frog",
+      "common_name": "Carpenter Frog",
+      "latin_name": "Lithobates virgatipes",
+      "form": "frog",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_frogs_toads"
+    },
+    {
+      "id": "amphibian_eastern-tiger-salamander",
+      "common_name": "Eastern Tiger Salamander",
+      "latin_name": "Ambystoma tigrinum",
+      "form": "salamander",
+      "diet": [
+        "insectivore",
+        "vertebrate_predator"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_salamanders"
+    },
+    {
+      "id": "amphibian_marbled-salamander",
+      "common_name": "Marbled Salamander",
+      "latin_name": "Ambystoma opacum",
+      "form": "salamander",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_salamanders"
+    },
+    {
+      "id": "amphibian_mole-salamander",
+      "common_name": "Mole Salamander",
+      "latin_name": "Ambystoma talpoideum",
+      "form": "salamander",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_salamanders"
+    },
+    {
+      "id": "amphibian_slimy-salamander",
+      "common_name": "Slimy Salamander",
+      "latin_name": "Plethodon glutinosus",
+      "form": "salamander",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_salamanders"
+    },
+    {
+      "id": "amphibian_mud-salamander",
+      "common_name": "Mud Salamander",
+      "latin_name": "Pseudotriton montanus",
+      "form": "salamander",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_salamanders"
+    },
+    {
+      "id": "amphibian_two-lined-salamander",
+      "common_name": "Two-lined Salamander",
+      "latin_name": "Eurycea bislineata",
+      "form": "salamander",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_salamanders"
+    },
+    {
+      "id": "amphibian_three-lined-salamander",
+      "common_name": "Three-lined Salamander",
+      "latin_name": "Eurycea trilineata",
+      "form": "salamander",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_salamanders"
+    },
+    {
+      "id": "amphibian_four-toed-salamander",
+      "common_name": "Four-toed Salamander",
+      "latin_name": "Hemidactylium scutatum",
+      "form": "salamander",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_salamanders"
+    },
+    {
+      "id": "amphibian_dwarf-salamander",
+      "common_name": "Dwarf Salamander",
+      "latin_name": "Eurycea quadridigitata",
+      "form": "salamander",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_salamanders"
+    },
+    {
+      "id": "amphibian_southern-dusky-salamander",
+      "common_name": "Southern Dusky Salamander",
+      "latin_name": "Desmognathus auriculatus",
+      "form": "salamander",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_salamanders"
+    },
+    {
+      "id": "amphibian_eastern-newt",
+      "common_name": "Eastern Newt",
+      "latin_name": "Notophthalmus viridescens",
+      "form": "newt",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_salamanders"
+    },
+    {
+      "id": "amphibian_striped-newt",
+      "common_name": "Striped Newt",
+      "latin_name": "Notophthalmus perstriatus",
+      "form": "newt",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_salamanders"
+    },
+    {
+      "id": "amphibian_flatwoods-salamander",
+      "common_name": "Flatwoods Salamander",
+      "latin_name": "Ambystoma cingulatum",
+      "form": "salamander",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_salamanders"
+    },
+    {
+      "id": "amphibian_hellbender",
+      "common_name": "Hellbender",
+      "latin_name": "Cryptobranchus alleganiensis",
+      "form": "salamander",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_salamanders"
+    },
+    {
+      "id": "invertebrate_gopher-tortoise-skipper",
+      "common_name": "Gopher Tortoise Skipper",
+      "latin_name": "Onesiphorus mitchellii",
+      "form": "butterfly",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "taxonomic_group": "group_insects"
+    },
+    {
+      "id": "invertebrate_florida-harvester-ant",
+      "common_name": "Florida Harvester Ant",
+      "latin_name": "Pogonomyrmex badius",
+      "form": "ant",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_insects"
+    },
+    {
+      "id": "invertebrate_southern-house-spider",
+      "common_name": "Southern House Spider",
+      "latin_name": "Kukulcania hibernalis",
+      "form": "spider",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_spiders_arachnids"
+    },
+    {
+      "id": "invertebrate_hentz-striped-scorpion",
+      "common_name": "Hentz Striped Scorpion",
+      "latin_name": "Centruroides hentzi",
+      "form": "scorpion",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_spiders_arachnids"
+    },
+    {
+      "id": "invertebrate_trapdoor-spider",
+      "common_name": "Trapdoor Spider",
+      "latin_name": "Ummidia species",
+      "form": "spider",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_spiders_arachnids"
+    },
+    {
+      "id": "invertebrate_wolf-spider",
+      "common_name": "Wolf Spider",
+      "latin_name": "Lycosa species",
+      "form": "spider",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_spiders_arachnids"
+    },
+    {
+      "id": "invertebrate_black-widow-spider",
+      "common_name": "Black Widow Spider",
+      "latin_name": "Latrodectus mactans",
+      "form": "spider",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_spiders_arachnids"
+    },
+    {
+      "id": "invertebrate_brown-recluse-spider",
+      "common_name": "Brown Recluse Spider",
+      "latin_name": "Loxosceles reclusa",
+      "form": "spider",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_spiders_arachnids"
+    },
+    {
+      "id": "invertebrate_jumping-spider",
+      "common_name": "Jumping Spider",
+      "latin_name": "Phidippus species",
+      "form": "spider",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_spiders_arachnids"
+    },
+    {
+      "id": "invertebrate_orb-weaver-spider",
+      "common_name": "Orb-weaver Spider",
+      "latin_name": "Araneidae family",
+      "form": "spider",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_spiders_arachnids"
+    },
+    {
+      "id": "invertebrate_funnel-web-spider",
+      "common_name": "Funnel Web Spider",
+      "latin_name": "Agelenopsis species",
+      "form": "spider",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_spiders_arachnids"
+    },
+    {
+      "id": "plant_longleaf-pine",
+      "common_name": "Longleaf Pine",
+      "latin_name": "Pinus palustris",
+      "form": "tree",
+      "ecological_role": "primary_producer",
+      "taxonomic_group": "group_pine_trees"
+    },
+    {
+      "id": "plant_turkey-oak",
+      "common_name": "Turkey Oak",
+      "latin_name": "Quercus laevis",
+      "form": "tree",
+      "ecological_role": "primary_producer",
+      "taxonomic_group": "group_oaks"
+    },
+    {
+      "id": "plant_sand-live-oak",
+      "common_name": "Sand Live Oak",
+      "latin_name": "Quercus geminata",
+      "form": "tree",
+      "ecological_role": "primary_producer",
+      "taxonomic_group": "group_oaks"
+    },
+    {
+      "id": "plant_bluejack-oak",
+      "common_name": "Bluejack Oak",
+      "latin_name": "Quercus incana",
+      "form": "tree",
+      "ecological_role": "primary_producer",
+      "taxonomic_group": "group_oaks"
+    },
+    {
+      "id": "plant_sand-pine",
+      "common_name": "Sand Pine",
+      "latin_name": "Pinus clausa",
+      "form": "tree",
+      "ecological_role": "primary_producer",
+      "taxonomic_group": "group_pine_trees"
+    },
+    {
+      "id": "plant_slash-pine",
+      "common_name": "Slash Pine",
+      "latin_name": "Pinus elliottii",
+      "form": "tree",
+      "ecological_role": "primary_producer",
+      "taxonomic_group": "group_pine_trees"
+    },
+    {
+      "id": "plant_loblolly-pine",
+      "common_name": "Loblolly Pine",
+      "latin_name": "Pinus taeda",
+      "form": "tree",
+      "ecological_role": "primary_producer",
+      "taxonomic_group": "group_pine_trees"
+    },
+    {
+      "id": "plant_southern-magnolia",
+      "common_name": "Southern Magnolia",
+      "latin_name": "Magnolia grandiflora",
+      "form": "tree",
+      "ecological_role": "primary_producer",
+      "taxonomic_group": "group_hardwoods"
+    },
+    {
+      "id": "plant_sweetgum",
+      "common_name": "Sweetgum",
+      "latin_name": "Liquidambar styraciflua",
+      "form": "tree",
+      "ecological_role": "primary_producer",
+      "taxonomic_group": "group_hardwoods"
+    },
+    {
+      "id": "plant_red-maple",
+      "common_name": "Red Maple",
+      "latin_name": "Acer rubrum",
+      "form": "tree",
+      "ecological_role": "primary_producer",
+      "taxonomic_group": "group_hardwoods"
+    },
+    {
+      "id": "plant_eastern-red-cedar",
+      "common_name": "Eastern Red Cedar",
+      "latin_name": "Juniperus virginiana",
+      "form": "tree",
+      "ecological_role": "primary_producer",
+      "taxonomic_group": "group_conifers"
+    },
+    {
+      "id": "plant_bald-cypress",
+      "common_name": "Bald Cypress",
+      "latin_name": "Taxodium distichum",
+      "form": "tree",
+      "ecological_role": "primary_producer",
+      "taxonomic_group": "group_conifers"
+    },
+    {
+      "id": "plant_southern-red-oak",
+      "common_name": "Southern Red Oak",
+      "latin_name": "Quercus falcata",
+      "form": "tree",
+      "ecological_role": "primary_producer",
+      "taxonomic_group": "group_oaks"
+    },
+    {
+      "id": "plant_blackjack-oak",
+      "common_name": "Blackjack Oak",
+      "latin_name": "Quercus marilandica",
+      "form": "tree",
+      "ecological_role": "primary_producer",
+      "taxonomic_group": "group_oaks"
+    },
+    {
+      "id": "plant_laurel-oak",
+      "common_name": "Laurel Oak",
+      "latin_name": "Quercus laurifolia",
+      "form": "tree",
+      "ecological_role": "primary_producer",
+      "taxonomic_group": "group_oaks"
+    },
+    {
+      "id": "plant_water-oak",
+      "common_name": "Water Oak",
+      "latin_name": "Quercus nigra",
+      "form": "tree",
+      "ecological_role": "primary_producer",
+      "taxonomic_group": "group_oaks"
+    },
+    {
+      "id": "plant_wiregrass",
+      "common_name": "Wiregrass",
+      "latin_name": "Aristida beyrichiana",
+      "form": "grass",
+      "ecological_role": "primary_producer",
+      "taxonomic_group": "group_grasses"
+    },
+    {
+      "id": "plant_saw-palmetto",
+      "common_name": "Saw Palmetto",
+      "latin_name": "Serenoa repens",
+      "form": "shrub",
+      "ecological_role": "primary_producer",
+      "taxonomic_group": "group_shrubs"
+    },
+    {
+      "id": "invertebrate_ant-lion",
+      "common_name": "Ant Lion",
+      "latin_name": "Myrmeleon species",
+      "form": "insect",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_insects"
+    },
+    {
+      "id": "invertebrate_mole-cricket",
+      "common_name": "Mole Cricket",
+      "latin_name": "Gryllotalpa species",
+      "form": "insect",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_insects"
+    },
+    {
+      "id": "invertebrate_velvet-ant",
+      "common_name": "Velvet Ant",
+      "latin_name": "Mutillidae family",
+      "form": "insect",
+      "diet": [
+        "parasitic"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_insects"
+    },
+    {
+      "id": "invertebrate_grasshopper",
+      "common_name": "Grasshopper",
+      "latin_name": "Acrididae family",
+      "form": "insect",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "taxonomic_group": "group_insects"
+    },
+    {
+      "id": "invertebrate_cricket",
+      "common_name": "Cricket",
+      "latin_name": "Gryllidae family",
+      "form": "insect",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_insects"
+    },
+    {
+      "id": "invertebrate_katydid",
+      "common_name": "Katydid",
+      "latin_name": "Tettigoniidae family",
+      "form": "insect",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "taxonomic_group": "group_insects"
+    },
+    {
+      "id": "invertebrate_cicada",
+      "common_name": "Cicada",
+      "latin_name": "Cicadidae family",
+      "form": "insect",
+      "diet": [
+        "phloem_feeder"
+      ],
+      "ecological_role": "herbivore",
+      "taxonomic_group": "group_insects"
+    },
+    {
+      "id": "invertebrate_dragonfly",
+      "common_name": "Dragonfly",
+      "latin_name": "Odonata order",
+      "form": "insect",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_insects"
+    },
+    {
+      "id": "invertebrate_butterfly",
+      "common_name": "Butterfly (various species)",
+      "latin_name": "Lepidoptera order",
+      "form": "insect",
+      "diet": [
+        "herbivore",
+        "nectarivore"
+      ],
+      "ecological_role": "herbivore",
+      "taxonomic_group": "group_insects"
+    },
+    {
+      "id": "invertebrate_moth",
+      "common_name": "Moth (various species)",
+      "latin_name": "Lepidoptera order",
+      "form": "insect",
+      "diet": [
+        "herbivore",
+        "nectarivore"
+      ],
+      "ecological_role": "herbivore",
+      "taxonomic_group": "group_insects"
+    },
+    {
+      "id": "invertebrate_bee",
+      "common_name": "Bee (various species)",
+      "latin_name": "Apidae family",
+      "form": "insect",
+      "diet": [
+        "nectarivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_insects"
+    },
+    {
+      "id": "invertebrate_wasp",
+      "common_name": "Wasp (various species)",
+      "latin_name": "Vespidae family",
+      "form": "insect",
+      "diet": [
+        "predator",
+        "parasitic"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_insects"
+    },
+    {
+      "id": "invertebrate_termite",
+      "common_name": "Termite",
+      "latin_name": "Isoptera order",
+      "form": "insect",
+      "diet": [
+        "wood_eater"
+      ],
+      "ecological_role": "herbivore",
+      "taxonomic_group": "group_insects"
+    },
+    {
+      "id": "invertebrate_dung-beetle",
+      "common_name": "Dung Beetle",
+      "latin_name": "Scarabaeidae family",
+      "form": "insect",
+      "diet": [
+        "dung_feeder"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_insects"
+    },
+    {
+      "id": "invertebrate_ground-beetle",
+      "common_name": "Ground Beetle",
+      "latin_name": "Carabidae family",
+      "form": "insect",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_insects"
+    },
+    {
+      "id": "invertebrate_lynx-spider",
+      "common_name": "Lynx Spider",
+      "latin_name": "Oxyopidae family",
+      "form": "spider",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_spiders_arachnids"
+    },
+    {
+      "id": "invertebrate_crab-spider",
+      "common_name": "Crab Spider",
+      "latin_name": "Thomisidae family",
+      "form": "spider",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_spiders_arachnids"
+    },
+    {
+      "id": "invertebrate_fishing-spider",
+      "common_name": "Fishing Spider",
+      "latin_name": "Dolomedes species",
+      "form": "spider",
+      "diet": [
+        "insectivore",
+        "small_fish"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_spiders_arachnids"
+    },
+    {
+      "id": "invertebrate_huntsman-spider",
+      "common_name": "Huntsman Spider",
+      "latin_name": "Sparassidae family",
+      "form": "spider",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_spiders_arachnids"
+    },
+    {
+      "id": "invertebrate_daddy-longlegs",
+      "common_name": "Daddy Longlegs",
+      "latin_name": "Opiliones order",
+      "form": "arachnid",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_spiders_arachnids"
+    },
+    {
+      "id": "invertebrate_pseudoscorpion",
+      "common_name": "Pseudoscorpion",
+      "latin_name": "Pseudoscorpiones order",
+      "form": "arachnid",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_spiders_arachnids"
+    },
+    {
+      "id": "invertebrate_centipede",
+      "common_name": "Centipede",
+      "latin_name": "Chilopoda class",
+      "form": "arthropod",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_other_invertebrates"
+    },
+    {
+      "id": "invertebrate_millipede",
+      "common_name": "Millipede",
+      "latin_name": "Diplopoda class",
+      "form": "arthropod",
+      "diet": [
+        "detritivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_other_invertebrates"
+    },
+    {
+      "id": "invertebrate_earthworm",
+      "common_name": "Earthworm",
+      "latin_name": "Lumbricidae family",
+      "form": "worm",
+      "diet": [
+        "detritivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_other_invertebrates"
+    },
+    {
+      "id": "invertebrate_snail",
+      "common_name": "Snail",
+      "latin_name": "Gastropoda class",
+      "form": "mollusk",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "taxonomic_group": "group_other_invertebrates"
+    },
+    {
+      "id": "invertebrate_slug",
+      "common_name": "Slug",
+      "latin_name": "Gastropoda class",
+      "form": "mollusk",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "taxonomic_group": "group_other_invertebrates"
+    },
+    {
+      "id": "invertebrate_sowbug",
+      "common_name": "Sowbug",
+      "latin_name": "Oniscus asellus",
+      "form": "crustacean",
+      "diet": [
+        "detritivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_other_invertebrates"
+    },
+    {
+      "id": "invertebrate_pillbug",
+      "common_name": "Pillbug",
+      "latin_name": "Armadillidium vulgare",
+      "form": "crustacean",
+      "diet": [
+        "detritivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_other_invertebrates"
+    },
+    {
+      "id": "invertebrate_earwig",
+      "common_name": "Earwig",
+      "latin_name": "Forficulidae family",
+      "form": "insect",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_insects"
+    },
+    {
+      "id": "invertebrate_springtail",
+      "common_name": "Springtail",
+      "latin_name": "Collembola class",
+      "form": "arthropod",
+      "diet": [
+        "detritivore"
+      ],
+      "ecological_role": "omnivore",
+      "taxonomic_group": "group_other_invertebrates"
+    },
+    {
+      "id": "plant_blueberry",
+      "common_name": "Blueberry",
+      "latin_name": "Vaccinium species",
+      "form": "shrub",
+      "ecological_role": "primary_producer",
+      "taxonomic_group": "group_shrubs"
+    },
+    {
+      "id": "plant_beautyberry",
+      "common_name": "Beautyberry",
+      "latin_name": "Callicarpa americana",
+      "form": "shrub",
+      "ecological_role": "primary_producer",
+      "taxonomic_group": "group_shrubs"
+    },
+    {
+      "id": "plant_gallberry",
+      "common_name": "Gallberry",
+      "latin_name": "Ilex glabra",
+      "form": "shrub",
+      "ecological_role": "primary_producer",
+      "taxonomic_group": "group_shrubs"
+    },
+    {
+      "id": "plant_wax-myrtle",
+      "common_name": "Wax Myrtle",
+      "latin_name": "Myrica cerifera",
+      "form": "shrub",
+      "ecological_role": "primary_producer",
+      "taxonomic_group": "group_shrubs"
+    },
+    {
+      "id": "plant_florida-rosemary",
+      "common_name": "Florida Rosemary",
+      "latin_name": "Ceratiola ericoides",
+      "form": "shrub",
+      "ecological_role": "primary_producer",
+      "taxonomic_group": "group_shrubs"
+    },
+    {
+      "id": "fungus_truffle",
+      "common_name": "Truffle",
+      "latin_name": "Tuber species",
+      "form": "fungus",
+      "ecological_role": "decomposer",
+      "taxonomic_group": "group_fungi"
+    },
+    {
+      "id": "fungus_bolete",
+      "common_name": "Bolete",
+      "latin_name": "Boletaceae family",
+      "form": "fungus",
+      "ecological_role": "decomposer",
+      "taxonomic_group": "group_fungi"
+    },
+    {
+      "id": "fungus_chanterelle",
+      "common_name": "Chanterelle",
+      "latin_name": "Cantharellus species",
+      "form": "fungus",
+      "ecological_role": "decomposer",
+      "taxonomic_group": "group_fungi"
+    },
+    {
+      "id": "fungus_amanita",
+      "common_name": "Amanita",
+      "latin_name": "Amanita species",
+      "form": "fungus",
+      "ecological_role": "decomposer",
+      "taxonomic_group": "group_fungi"
+    },
+    {
+      "id": "fungus_russula",
+      "common_name": "Russula",
+      "latin_name": "Russula species",
+      "form": "fungus",
+      "ecological_role": "decomposer",
+      "taxonomic_group": "group_fungi"
+    },
+    {
+      "id": "fungus_milkcap",
+      "common_name": "Milkcap",
+      "latin_name": "Lactarius species",
+      "form": "fungus",
+      "ecological_role": "decomposer",
+      "taxonomic_group": "group_fungi"
+    },
+    {
+      "id": "fungus_puffball",
+      "common_name": "Puffball",
+      "latin_name": "Lycoperdon species",
+      "form": "fungus",
+      "ecological_role": "decomposer",
+      "taxonomic_group": "group_fungi"
+    },
+    {
+      "id": "fungus_morel",
+      "common_name": "Morel",
+      "latin_name": "Morchella species",
+      "form": "fungus",
+      "ecological_role": "decomposer",
+      "taxonomic_group": "group_fungi"
+    },
+    {
+      "id": "fungus_polypore",
+      "common_name": "Polypore",
+      "latin_name": "Polyporaceae family",
+      "form": "fungus",
+      "ecological_role": "decomposer",
+      "taxonomic_group": "group_fungi"
+    }
+  ]
+}

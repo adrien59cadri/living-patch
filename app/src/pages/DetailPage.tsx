@@ -1,13 +1,20 @@
-import { useParams, Link } from 'react-router-dom';
+import { useState } from 'react';
+import { useParams, Link, Navigate } from 'react-router-dom';
 import { useDataset } from '../hooks/useDataset';
 import { getRelatedEntries, getSymbiotes, getHabitatNeighbors } from '../lib/relationships';
+import { regionsOf, viewInRegion } from '../lib/occurrences';
+import { areaLabel } from '../lib/labels';
 import { SpeciesCard } from '../components/SpeciesCard';
 
 export default function DetailPage() {
   const { id } = useParams<{ id: string }>();
-  const { species, speciesById, symbiosisBySpeciesId, relationsBySpeciesId, taxonomicGroupIds } = useDataset();
+  const { species, speciesById, symbiosisBySpeciesId, relationsBySpeciesId, taxonomicGroupIds, symbiosis, currentIdByAlias } = useDataset();
+  const [region, setRegion] = useState<string | null>(null);
 
   const currentSpecies = id ? speciesById.get(id) : undefined;
+  const currentId = id ? currentIdByAlias.get(id) : undefined;
+
+  if (!currentSpecies && currentId) return <Navigate to={`/species/${currentId}`} replace />;
 
   if (!currentSpecies) {
     return (
@@ -23,7 +30,8 @@ export default function DetailPage() {
   const symbiotes = getSymbiotes(
     currentSpecies.id,
     symbiosisBySpeciesId,
-    speciesById
+    speciesById,
+    taxonomicGroupIds
   );
 
   const habitatNeighbors = getHabitatNeighbors(
@@ -41,6 +49,9 @@ export default function DetailPage() {
     taxonomicGroupIds
   );
 
+  const regions = regionsOf(currentSpecies);
+  const shownRegion = region && regions.includes(region) ? region : regions[0];
+
   return (
     <div className="space-y-4">
       <Link
@@ -49,8 +60,25 @@ export default function DetailPage() {
       >
         ← All species
       </Link>
+      {regions.length > 1 && (
+        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Region">
+          {regions.map(r => (
+            <button
+              key={r}
+              onClick={() => setRegion(r)}
+              aria-pressed={r === shownRegion}
+              className={`text-xs px-2 py-0.5 rounded-full transition-colors ${
+                r === shownRegion ? 'bg-sky-600 text-white' : 'bg-sky-100 text-sky-800 hover:bg-sky-200'
+              }`}
+            >
+              {areaLabel(r)}
+            </button>
+          ))}
+        </div>
+      )}
       <SpeciesCard
-        species={currentSpecies}
+        species={viewInRegion(currentSpecies, shownRegion)}
+        symbiosis={symbiosis}
         symbiotes={symbiotes}
         habitatNeighbors={habitatNeighbors}
         related={related}

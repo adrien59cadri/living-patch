@@ -1,10 +1,11 @@
 import { useState, Suspense, lazy } from 'react';
-import type { Species, LifeStage } from '../types';
+import type { Species, LifeStage, Symbiosis } from '../types';
 import type { RelatedEntry } from '../lib/relationships';
 import { getHabitatNeighborsByCategory } from '../lib/relationships';
 import { getCommonName, getAltNames } from '../lib/labels';
 import { LifeStageRow } from './LifeStageRow';
 import { KeyRelationshipsSection } from './KeyRelationshipsSection';
+import { ImpactSection } from './ImpactSection';
 import { TaxonomyRelatedGrid } from './TaxonomyRelatedGrid';
 import { HabitatNeighborsSection } from './HabitatNeighborsSection';
 import { LogSightingButton } from './LogSightingButton';
@@ -26,9 +27,11 @@ interface Props {
   related: RelatedEntry[];
   speciesById?: Map<string, Species>;
   taxonomicGroupIds?: Set<string>;
+  /** All interactions, for the "what if it disappeared" section */
+  symbiosis?: Symbiosis[];
 }
 
-export function SpeciesCard({ species, symbiotes, habitatNeighbors, related, speciesById, taxonomicGroupIds }: Props) {
+export function SpeciesCard({ species, symbiotes, habitatNeighbors, related, speciesById, taxonomicGroupIds, symbiosis }: Props) {
   const [showScientificName, setShowScientificName] = useState(false);
   const [sightingModalOpen, setSightingModalOpen] = useState(false);
   const stages = ((species.life_stages ?? []) as LifeStage[]).filter(
@@ -112,6 +115,11 @@ export function SpeciesCard({ species, symbiotes, habitatNeighbors, related, spe
 
       {/* 6. Symbiotes */}
       <KeyRelationshipsSection related={symbiotes} speciesById={speciesById} taxonomicGroupIds={taxonomicGroupIds} />
+
+      {/* 6.2. What if it disappeared? */}
+      {symbiosis && speciesById && (
+        <ImpactSection key={species.id} species={species} symbiosis={symbiosis} speciesById={speciesById} />
+      )}
 
       {/* 6.5. Relationship Diagram */}
       <Suspense fallback={<div className="text-center text-stone-500 py-4">Loading diagram...</div>}>

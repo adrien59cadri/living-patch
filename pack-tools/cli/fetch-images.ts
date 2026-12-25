@@ -3,27 +3,20 @@
 /**
  * Fetch Wikipedia images for species in a pack
  *
- * Usage: npm run fetch-images <pack-file> [options]
- * Example: npm run fetch-images packs/0-base.json
- * Example: npm run fetch-images packs/0-base.json --only-missing
- * Example: npm run fetch-images packs/0-base.json --check (verify without modifying)
+ * Usage: npm run fetch-images [options]
+ * Example: npm run fetch-images
+ * Example: npm run fetch-images -- --only-missing
+ * Example: npm run fetch-images -- --check (verify without modifying)
  *
  * Scrapes Wikipedia for species images, extracts Wikimedia Commons URLs
  * and author information, and writes directly to species.image properties
  */
 
-import fs from 'fs';
 import path from 'path';
 import chalk from 'chalk';
-import { validatePackSafe } from '../lib/schema.js';
 import { scrapeSpeciesImage } from '../lib/wikipedia-scraper.js';
 import { RateLimiter } from '../lib/rate-limiter.js';
-import type { CommonName, DataPack, Pack } from '../types.js';
-
-function resolveCommonName(name: CommonName | undefined, fallback: string): string {
-  if (!name) return fallback;
-  return typeof name === 'string' ? name : name.en;
-}
+import { TAXA_PATH, loadTaxa, resolveCommonName, saveTaxa } from '../lib/taxa-file.js';
 
 const args = process.argv.slice(2);
 
@@ -41,11 +34,11 @@ const hasBadAuthor = (author: string | undefined): boolean => {
  * Print usage information
  */
 function printUsage() {
-  console.error(`${chalk.gray('Usage:')} npm run fetch-images <pack-file> [options]`);
-  console.error(`${chalk.gray('Example:')} npm run fetch-images packs/0-base.json`);
-  console.error(`${chalk.gray('Example:')} npm run fetch-images packs/0-base.json --only-missing`);
-  console.error(`${chalk.gray('Example:')} npm run fetch-images packs/0-base.json --fix-authors`);
-  console.error(`${chalk.gray('Example:')} npm run fetch-images packs/0-base.json --check`);
+  console.error(`${chalk.gray('Usage:')} npm run fetch-images [options]`);
+  console.error(`${chalk.gray('Example:')} npm run fetch-images`);
+  console.error(`${chalk.gray('Example:')} npm run fetch-images -- --only-missing`);
+  console.error(`${chalk.gray('Example:')} npm run fetch-images -- --fix-authors`);
+  console.error(`${chalk.gray('Example:')} npm run fetch-images -- --check`);
   console.error();
   console.error(`${chalk.gray('Options:')}`);
   console.error(`  --check             Verify images for correctness without modifying pack`);
@@ -59,21 +52,12 @@ function printUsage() {
  * Parse command line arguments
  */
 function parseArgs(cliArgs: string[]): {
-  packFile: string;
   delay: number;
   maxSpecies?: number;
   onlyMissing: boolean;
   fixAuthors: boolean;
   checkMode: boolean;
 } | null {
-  const packFile = cliArgs.find(arg => !arg.startsWith('--'));
-
-  if (!packFile) {
-    console.error(chalk.red('❌ Error: No pack file specified'));
-    printUsage();
-    return null;
-  }
-
   let delay = 1000;
   let maxSpecies: number | undefined;
   let onlyMissing = false;
@@ -96,36 +80,7 @@ function parseArgs(cliArgs: string[]): {
     }
   }
 
-  return { packFile, delay, maxSpecies, onlyMissing, fixAuthors, checkMode };
-}
-
-/**
- * Load and validate a pack file
- */
-function loadPack(filePath: string): DataPack | null {
-  try {
-    const absolutePath = path.resolve(filePath);
-    
-    if (!fs.existsSync(absolutePath)) {
-      console.error(chalk.red(`❌ Error: Pack file not found: ${filePath}`));
-      return null;
-    }
-
-    const rawData = fs.readFileSync(absolutePath, 'utf-8');
-    const data = JSON.parse(rawData);
-    
-    // Load as-is without strict validation to handle packs with optional fields
-    if (!data.metadata || !data.data) {
-      console.error(chalk.red('❌ Error: Pack file missing metadata or data'));
-      return null;
-    }
-
-    return data as DataPack;
-  } catch (error) {
-    console.error(chalk.red('❌ Error reading pack file:'));
-    console.error(chalk.gray(error instanceof Error ? error.message : String(error)));
-    return null;
-  }
+  return { delay, maxSpecies, onlyMissing, fixAuthors, checkMode };
 }
 
 /**
@@ -138,17 +93,10 @@ async function main() {
     process.exit(1);
   }
 
-  const { packFile, delay: requestDelay, maxSpecies, onlyMissing, fixAuthors, checkMode } = parsed;
-  const pack = loadPack(packFile);
-
-  if (!pack) {
-    process.exit(1);
-  }
-
-  const absolutePackPath = path.resolve(packFile);
+  const { delay: requestDelay, maxSpecies, onlyMissing, fixAuthors, checkMode } = parsed;
+  const taxaFile = loadTaxa();
 
   console.log(chalk.blue('🔍 Checking Wikipedia images...'));
-  console.log(`${chalk.gray('Pack:')} ${pack.metadata.id} (v${pack.metadata.version})`);
   console.log(`${chalk.gray('Request delay:')} ${requestDelay}ms`);
   if (checkMode) {
     console.log(`${chalk.gray('Mode:')} Check mode (read-only, no modifications)`);
@@ -162,7 +110,7 @@ async function main() {
   console.log();
 
   // Collect all species
-  const allSpecies = pack.data.species || [];
+  const allSpecies = taxaFile.taxa;
   const speciesCount = Math.min(allSpecies.length, maxSpecies || allSpecies.length);
   const speciesToProcess = allSpecies.slice(0, speciesCount);
 
@@ -183,16 +131,9 @@ async function main() {
     const species = speciesToProcess[i];
     const progress = `[${i + 1}/${speciesToProcess.length}]`;
 
-    // Skip taxonomic groups (only fetch images for individual species)
-    if (species.taxonomic_group && !species.latin_name) {
-      console.log(`${chalk.yellow(progress)} ${chalk.gray('⊘')} Skipped: ${resolveCommonName(species.common_name, species.id)} (taxonomic group)`);
-      skippedSpecies.push(species.id);
-      continue;
-    }
-
     // Skip if --only-missing is set and species already has an image
     if (onlyMissing && species.image?.url) {
-      console.log(`${chalk.gray(progress)} ${chalk.gray('✓')} Already has image: ${resolveCommonName(species.common_name, species.id)}`);
+      console.log(`${chalk.gray(progress)} ${chalk.gray('✓')} Already has image: ${resolveCommonName(species.common_name)}`);
       alreadyHadImages++;
       continue;
     }
@@ -205,7 +146,7 @@ async function main() {
 
     // In check mode, skip species without images (they're already present)
     if (checkMode && species.image?.url) {
-      console.log(`${chalk.gray(progress)} ${chalk.gray('✓')} Has image: ${resolveCommonName(species.common_name, species.id)}`);
+      console.log(`${chalk.gray(progress)} ${chalk.gray('✓')} Has image: ${resolveCommonName(species.common_name)}`);
       alreadyHadImages++;
       continue;
     }
@@ -219,10 +160,10 @@ async function main() {
 
     try {
       const action = checkMode ? 'Checking' : 'Searching';
-      process.stdout.write(`${chalk.cyan(progress)} ${action} for ${resolveCommonName(species.common_name, species.id)}... `);
+      process.stdout.write(`${chalk.cyan(progress)} ${action} for ${resolveCommonName(species.common_name)}... `);
 
       const imageData = await rateLimiter.execute(() =>
-        scrapeSpeciesImage(species.latin_name, resolveCommonName(species.common_name, species.id))
+        scrapeSpeciesImage(species.latin_name, resolveCommonName(species.common_name))
       );
 
       if (imageData) {
@@ -256,17 +197,6 @@ async function main() {
   console.log(`${chalk.yellow('✗ Failed:')} ${failedSpecies.length}/${speciesToProcess.length - alreadyHadImages}`);
   console.log(`${chalk.gray('⊘ Skipped:')} ${skippedSpecies.length}/${speciesToProcess.length}`);
 
-  // Validate modified pack
-  const validationResult = validatePackSafe(pack);
-
-  if (!validationResult.success) {
-    console.error(chalk.red('❌ Error: Pack validation failed'));
-    validationResult.error.issues.forEach(issue => {
-      console.error(`  ${chalk.gray('•')} ${issue.path.join('.')}: ${issue.message}`);
-    });
-    process.exit(1);
-  }
-
   // In check mode, don't write back to file
   if (checkMode) {
     console.log();
@@ -283,10 +213,10 @@ async function main() {
 
   // Write modified pack back to original file
   try {
-    fs.writeFileSync(absolutePackPath, JSON.stringify(pack, null, 2), 'utf-8');
+    saveTaxa(taxaFile);
     console.log();
     console.log(chalk.green('✓ Pack updated with images:'));
-    console.log(`  ${path.relative(process.cwd(), absolutePackPath)}`);
+    console.log(`  ${path.relative(process.cwd(), TAXA_PATH)}`);
     console.log(`  ${chalk.cyan(successfulImages)} new images added to species.image property`);
     if (onlyMissing && alreadyHadImages > 0) {
       console.log(`  ${chalk.blue(alreadyHadImages)} species already had images (skipped)`);

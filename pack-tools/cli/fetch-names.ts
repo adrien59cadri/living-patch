@@ -3,30 +3,24 @@
 /**
  * Fetch Wikipedia vernacular names for species in a pack
  *
- * Usage: npm run fetch-names <pack-file> --lang <code> [options]
- * Example: npm run fetch-names packs/1-france.json --lang fr
- * Example: npm run fetch-names packs/0-base.json --lang fr --only-missing
+ * Usage: npm run fetch-names --lang <code> [options]
+ * Example: npm run fetch-names -- --lang fr
+ * Example: npm run fetch-names -- --lang fr --only-missing
  *
  * Queries the Wikipedia langlinks API and writes the result into
  * common_name as an additional language key (e.g. common_name.fr).
  */
 
-import fs from 'fs';
 import path from 'path';
 import chalk from 'chalk';
-import { validatePackSafe } from '../lib/schema.js';
 import { fetchLangName } from '../lib/wikipedia-names.js';
 import { RateLimiter } from '../lib/rate-limiter.js';
-import type { CommonName, DataPack } from '../types.js';
+import type { CommonName } from '../lib/schema.js';
+import { TAXA_PATH, loadTaxa, resolveCommonName, saveTaxa } from '../lib/taxa-file.js';
 
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
-
-function resolveCommonName(name: CommonName | undefined, fallback: string): string {
-  if (!name) return fallback;
-  return typeof name === 'string' ? name : name.en;
-}
 
 function getLangKey(name: CommonName | undefined, lang: string): string | undefined {
   if (!name || typeof name === 'string') return undefined;
@@ -40,9 +34,9 @@ function getLangKey(name: CommonName | undefined, lang: string): string | undefi
 const args = process.argv.slice(2);
 
 function printUsage() {
-  console.error(`${chalk.gray('Usage:')} npm run fetch-names <pack-file> --lang <code> [options]`);
-  console.error(`${chalk.gray('Example:')} npm run fetch-names packs/1-france.json --lang fr`);
-  console.error(`${chalk.gray('Example:')} npm run fetch-names packs/0-base.json --lang fr --only-missing`);
+  console.error(`${chalk.gray('Usage:')} npm run fetch-names --lang <code> [options]`);
+  console.error(`${chalk.gray('Example:')} npm run fetch-names -- --lang fr`);
+  console.error(`${chalk.gray('Example:')} npm run fetch-names -- --lang fr --only-missing`);
   console.error();
   console.error(`${chalk.gray('Options:')}`);
   console.error(`  --lang <code>       BCP-47 language code to fetch (required, e.g. fr, de, es)`);
@@ -52,20 +46,11 @@ function printUsage() {
 }
 
 function parseArgs(cliArgs: string[]): {
-  packFile: string;
   lang: string;
   delay: number;
   maxSpecies?: number;
   onlyMissing: boolean;
 } | null {
-  const packFile = cliArgs.find(arg => !arg.startsWith('--'));
-
-  if (!packFile) {
-    console.error(chalk.red('❌ Error: No pack file specified'));
-    printUsage();
-    return null;
-  }
-
   let lang: string | undefined;
   let delay = 500;
   let maxSpecies: number | undefined;
@@ -92,37 +77,12 @@ function parseArgs(cliArgs: string[]): {
     return null;
   }
 
-  return { packFile, lang, delay, maxSpecies, onlyMissing };
+  return { lang, delay, maxSpecies, onlyMissing };
 }
 
 // ---------------------------------------------------------------------------
 // Pack loader
 // ---------------------------------------------------------------------------
-
-function loadPack(filePath: string): DataPack | null {
-  try {
-    const absolutePath = path.resolve(filePath);
-
-    if (!fs.existsSync(absolutePath)) {
-      console.error(chalk.red(`❌ Error: Pack file not found: ${filePath}`));
-      return null;
-    }
-
-    const rawData = fs.readFileSync(absolutePath, 'utf-8');
-    const data = JSON.parse(rawData);
-
-    if (!data.metadata || !data.data) {
-      console.error(chalk.red('❌ Error: Pack file missing metadata or data'));
-      return null;
-    }
-
-    return data as DataPack;
-  } catch (error) {
-    console.error(chalk.red('❌ Error reading pack file:'));
-    console.error(chalk.gray(error instanceof Error ? error.message : String(error)));
-    return null;
-  }
-}
 
 // ---------------------------------------------------------------------------
 // Main
@@ -135,24 +95,17 @@ async function main() {
     process.exit(1);
   }
 
-  const { packFile, lang, delay: requestDelay, maxSpecies, onlyMissing } = parsed;
-  const pack = loadPack(packFile);
-
-  if (!pack) {
-    process.exit(1);
-  }
-
-  const absolutePackPath = path.resolve(packFile);
+  const { lang, delay: requestDelay, maxSpecies, onlyMissing } = parsed;
+  const taxaFile = loadTaxa();
 
   console.log(chalk.blue(`🔍 Fetching ${lang.toUpperCase()} names from Wikipedia...`));
-  console.log(`${chalk.gray('Pack:')} ${pack.metadata.id} (v${pack.metadata.version})`);
   console.log(`${chalk.gray('Language:')} ${lang}  |  ${chalk.gray('Request delay:')} ${requestDelay}ms`);
   if (onlyMissing) {
     console.log(`${chalk.gray('Mode:')} Only missing names (--only-missing)`);
   }
   console.log();
 
-  const allSpecies = pack.data.species || [];
+  const allSpecies = taxaFile.taxa;
   const speciesToProcess = allSpecies.slice(0, maxSpecies ?? allSpecies.length);
 
   console.log(`${chalk.gray('Processing:')} ${speciesToProcess.length} species`);
@@ -168,14 +121,7 @@ async function main() {
   for (let i = 0; i < speciesToProcess.length; i++) {
     const species = speciesToProcess[i];
     const progress = `[${i + 1}/${speciesToProcess.length}]`;
-    const displayName = resolveCommonName(species.common_name, species.id);
-
-    // Skip taxonomic groups
-    if (species.taxonomic_group && !species.latin_name) {
-      console.log(`${chalk.yellow(progress)} ${chalk.gray('⊘')} Skipped: ${displayName} (taxonomic group)`);
-      skipped++;
-      continue;
-    }
+    const displayName = resolveCommonName(species.common_name);
 
     // Skip if no names at all
     if (!species.latin_name && !species.common_name) {
@@ -240,23 +186,12 @@ async function main() {
     process.exit(0);
   }
 
-  // Validate modified pack
-  const validationResult = validatePackSafe(pack);
-
-  if (!validationResult.success) {
-    console.error(chalk.red('\n❌ Pack validation failed after name fetch'));
-    validationResult.error.issues.forEach(issue => {
-      console.error(`  ${chalk.gray('•')} ${issue.path.join('.')}: ${issue.message}`);
-    });
-    process.exit(1);
-  }
-
   // Write back
   try {
-    fs.writeFileSync(absolutePackPath, JSON.stringify(pack, null, 2) + '\n', 'utf-8');
+    saveTaxa(taxaFile);
     console.log();
     console.log(chalk.green('✓ Pack updated:'));
-    console.log(`  ${path.relative(process.cwd(), absolutePackPath)}`);
+    console.log(`  ${path.relative(process.cwd(), TAXA_PATH)}`);
     console.log(`  ${chalk.cyan(fetched)} ${lang} names written to common_name.${lang}`);
     process.exit(0);
   } catch (error) {

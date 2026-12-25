@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "predev": "node ../build-dataset.js",
     "dev": "vite",
     "prebuild": "node ../build-dataset.js",
     "build": "tsc -b && vite build",

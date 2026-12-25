@@ -1,0 +1,19 @@
+import { test, expect } from './fixtures';
+
+test.use({ serviceWorkers: 'allow' });
+
+test('the app, its packs and its lazy pages work offline after one visit', async ({ page, context }) => {
+  await page.goto('/');
+  await expect(page.getByText('Pileated Woodpecker', { exact: true })).toBeVisible();
+  await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+
+  // Photos live on another host; leave them out so only the app itself is tested.
+  await context.route('https://upload.wikimedia.org/**', route => route.fulfill({ status: 200, body: '' }));
+  await context.setOffline(true);
+
+  await page.reload();
+  await expect(page.getByText('Pileated Woodpecker', { exact: true })).toBeVisible();
+  await page.goto('/#/species/insect_monarch-butterfly');
+  await expect(page.getByRole('heading', { name: 'Monarch Butterfly' })).toBeVisible();
+  await expect(page.locator('svg circle.diagram-node').first()).toBeVisible();
+});

@@ -1,4 +1,4 @@
-import type { Species, Symbiosis } from '../types';
+import type { InteractionCategory, Species, Symbiosis } from '../types';
 import { SYMBIOSIS_DEFINITIONS, getSymbiosisByType, getSymbiosisExample } from '../lib/taxonomies';
 import { getSymbiosisIcon } from '../lib/designTokens';
 import { getCommonName } from '../lib/labels';
@@ -18,10 +18,7 @@ export default function SymbiosisSection({
   symbiosis,
 }: SymbiosisSectionProps) {
   const symbiosisTypes = Object.entries(SYMBIOSIS_DEFINITIONS) as Array<
-    [
-      'mutualism' | 'parasitism' | 'predation' | 'competition' | 'commensalism' | 'amensalism',
-      (typeof SYMBIOSIS_DEFINITIONS)[keyof typeof SYMBIOSIS_DEFINITIONS],
-    ]
+    [InteractionCategory, (typeof SYMBIOSIS_DEFINITIONS)[keyof typeof SYMBIOSIS_DEFINITIONS]]
   >;
 
   return (

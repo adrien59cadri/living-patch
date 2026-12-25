@@ -55,7 +55,7 @@ describe('DetailPage', () => {
     expect(screen.getByText('Relationships')).toBeInTheDocument();
     // Expand one of the relationship sections to see the critical badge
     const expandButtons = screen.getAllByRole('button').filter(btn => 
-      btn.textContent?.includes('Parasitism')
+      btn.textContent?.includes('Herbivory')
     );
     if (expandButtons.length > 0) {
       await userEvent.click(expandButtons[0]);

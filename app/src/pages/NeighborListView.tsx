@@ -69,10 +69,12 @@ export default function NeighborListView() {
 function symBadgeClass(role: string): string {
   const classes: Record<string, string> = {
     mutualism:    'bg-emerald-100 text-emerald-700',
+    herbivory:    'bg-yellow-100 text-yellow-800',
     parasitism:   'bg-amber-100 text-amber-700',
     predation:    'bg-red-100 text-red-700',
     competition:  'bg-blue-100 text-blue-700',
     commensalism: 'bg-stone-100 text-stone-600',
+    amensalism:   'bg-purple-100 text-purple-700',
   };
   return classes[role] ?? 'bg-stone-100 text-stone-600';
 }
@@ -96,6 +98,7 @@ function SpeciesTile({ entry }: { entry: RelatedEntry }) {
         >
           {getCommonName(entry.species.common_name)}
         </div>
+        {entry.phrase && <div className="text-xs text-stone-600 mt-0.5">{entry.phrase}</div>}
         <div className="text-xs text-stone-500 mt-0.5 leading-snug line-clamp-2">
           {entry.notes}
         </div>
