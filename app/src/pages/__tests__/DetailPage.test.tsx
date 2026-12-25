@@ -41,7 +41,7 @@ describe('DetailPage', () => {
 
   test('renders keystone badge for monarch', () => {
     renderDetailPage('insect_monarch-butterfly');
-    expect(screen.getByText(/🤝 Mutualist/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: '🤝 Mutualist' })).toBeInTheDocument();
   });
 
   test('renders life stages for monarch', () => {

@@ -359,7 +359,7 @@ export type RenderableEntry = RelatedEntry | RelationGroupEntry;
  * are collapsed into one RelationGroupEntry tile; ungrouped entries pass through as-is.
  *
  * When speciesById and taxonomicGroupIds are supplied, group-proxy entries (isGroup === true)
- * are merged with same-role direct-species entries into a single expandable tile.
+ * are merged with entries for that group's own members into a single expandable tile.
  */
 export function resolveRelationGroups(
   entries: RelatedEntry[],
@@ -377,17 +377,21 @@ export function resolveRelationGroups(
 
     for (const proxy of groupProxies) {
       const directMatches = workingEntries.filter(
-        e => !e.isGroup && !e.isImpacted && e.role === proxy.role && e !== proxy,
+        e =>
+          !e.isGroup && !e.isImpacted && e.role === proxy.role && e.phrase === proxy.phrase &&
+          e.species.taxonomic_group === proxy.species.id,
       );
 
       if (directMatches.length > 0) {
         absorb.add(proxy);
         directMatches.forEach(e => absorb.add(e));
 
+        // The group and its members state the same relationship, so show whichever has a source.
         const proxySymbiosis = proxy.symbiosis!;
+        const sourced = [proxy, ...directMatches].find(e => e.symbiosis?.evidence)?.symbiosis;
         merged.push({
           isRelationGroup: true,
-          symbiosis: proxySymbiosis,
+          symbiosis: sourced ?? proxySymbiosis,
           entries: directMatches,
           strength: proxy.strength,
           role: proxy.role,

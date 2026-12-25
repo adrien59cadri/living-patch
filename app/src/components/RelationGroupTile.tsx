@@ -30,8 +30,8 @@ export function RelationGroupTile({ groupEntry }: Props) {
   return (
     <div
       className={[
-        'rounded-lg border transition-all',
-        strength === 'critical' ? 'border-l-2 border-l-amber-400' : 'border-stone-200',
+        'rounded-lg border border-stone-200 transition-all',
+        strength === 'critical' ? 'border-l-2 border-l-amber-400' : '',
       ].join(' ')}
     >
       <button

@@ -114,7 +114,7 @@ export function SpeciesCard({ species, symbiotes, habitatNeighbors, related, spe
       )}
 
       {/* 6. Symbiotes */}
-      <KeyRelationshipsSection related={symbiotes} speciesById={speciesById} taxonomicGroupIds={taxonomicGroupIds} />
+      <KeyRelationshipsSection key={species.id} related={symbiotes} speciesById={speciesById} taxonomicGroupIds={taxonomicGroupIds} />
 
       {/* 6.2. What if it disappeared? */}
       {symbiosis && speciesById && (

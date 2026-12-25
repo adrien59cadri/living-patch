@@ -13,6 +13,7 @@ export function EvidenceNote({ symbiosis }: { symbiosis: Symbiosis }) {
           <a href={url} target="_blank" rel="noopener noreferrer" title={quote} className="underline hover:text-stone-700">
             {title} ↗
           </a>
+          {' '}({new URL(url).hostname.replace(/^(www|en)\./, '')})
         </p>
       ))}
     </div>

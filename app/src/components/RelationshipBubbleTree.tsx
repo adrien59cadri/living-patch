@@ -462,6 +462,7 @@ export const RelationshipBubbleTree: React.FC<RelationshipBubbleTreeProps> = ({
         startX: number
       ): number => {
         let x = startX;
+        let y = config.y;
 
         // Label
         legendGroup
@@ -473,23 +474,30 @@ export const RelationshipBubbleTree: React.FC<RelationshipBubbleTreeProps> = ({
           .text(config.label);
 
         x += config.label.length * 6 + 5;
+        const itemsX = x;
 
         // Items
         Object.entries(config.items).forEach(([name, color]) => {
+          // Continue on the next line rather than run off a narrow screen
+          const itemWidth = 23 + name.length * 5.5;
+          if (x > itemsX && x + itemWidth > dimensions.width) {
+            x = itemsX;
+            y += 15;
+          }
           if (config.isCircle) {
             // Render circle for forms
             legendGroup
               .append('circle')
               .attr('class', 'legend-item')
               .attr('cx', x + 5)
-              .attr('cy', config.y - 4)
+              .attr('cy', y - 4)
               .attr('r', 4)
               .attr('fill', color);
 
             legendGroup
               .append('text')
               .attr('x', x + 12)
-              .attr('y', config.y)
+              .attr('y', y)
               .attr('font-size', '10px')
               .text(name);
 
@@ -499,16 +507,16 @@ export const RelationshipBubbleTree: React.FC<RelationshipBubbleTreeProps> = ({
             legendGroup
               .append('line')
               .attr('x1', x)
-              .attr('y1', config.y - 3)
+              .attr('y1', y - 3)
               .attr('x2', x + 10)
-              .attr('y2', config.y - 3)
+              .attr('y2', y - 3)
               .attr('stroke', color)
               .attr('stroke-width', 2);
 
             legendGroup
               .append('text')
               .attr('x', x + 15)
-              .attr('y', config.y)
+              .attr('y', y)
               .attr('font-size', '10px')
               .text(name);
 
@@ -516,27 +524,28 @@ export const RelationshipBubbleTree: React.FC<RelationshipBubbleTreeProps> = ({
           }
         });
 
-        return x;
+        return y;
       };
 
       // Render form legend (line 1)
-      renderLegendSection(
+      const formsEndY = renderLegendSection(
         { label: 'form: ', items: formColors, y: legendY, isCircle: true },
         legendX
       );
 
       // Render relationship legend (line 2)
-      renderLegendSection(
-        { label: 'relation: ', items: relationshipColors, y: legendY + 15, isCircle: false },
+      const relationsEndY = renderLegendSection(
+        { label: 'relation: ', items: relationshipColors, y: formsEndY + 15, isCircle: false },
         legendX
       );
 
       // Render strength legend (line 3)
+      const strengthY = relationsEndY + 15;
       let strengthX = legendX;
       legendGroup
         .append('text')
         .attr('x', strengthX)
-        .attr('y', legendY + 30)
+        .attr('y', strengthY)
         .attr('font-size', '11px')
         .attr('font-weight', 'bold')
         .text('strength: ');
@@ -547,9 +556,9 @@ export const RelationshipBubbleTree: React.FC<RelationshipBubbleTreeProps> = ({
       legendGroup
         .append('line')
         .attr('x1', strengthX)
-        .attr('y1', legendY + 30 - 3)
+        .attr('y1', strengthY - 3)
         .attr('x2', strengthX + 10)
-        .attr('y2', legendY + 30 - 3)
+        .attr('y2', strengthY - 3)
         .attr('stroke', '#999999')
         .attr('stroke-width', 3)
         .attr('opacity', 0.9);
@@ -557,7 +566,7 @@ export const RelationshipBubbleTree: React.FC<RelationshipBubbleTreeProps> = ({
       legendGroup
         .append('text')
         .attr('x', strengthX + 15)
-        .attr('y', legendY + 30)
+        .attr('y', strengthY)
         .attr('font-size', '10px')
         .text('critical');
 
@@ -567,9 +576,9 @@ export const RelationshipBubbleTree: React.FC<RelationshipBubbleTreeProps> = ({
       legendGroup
         .append('line')
         .attr('x1', strengthX)
-        .attr('y1', legendY + 30 - 3)
+        .attr('y1', strengthY - 3)
         .attr('x2', strengthX + 10)
-        .attr('y2', legendY + 30 - 3)
+        .attr('y2', strengthY - 3)
         .attr('stroke', '#999999')
         .attr('stroke-width', 2)
         .attr('opacity', 0.7);
@@ -577,7 +586,7 @@ export const RelationshipBubbleTree: React.FC<RelationshipBubbleTreeProps> = ({
       legendGroup
         .append('text')
         .attr('x', strengthX + 15)
-        .attr('y', legendY + 30)
+        .attr('y', strengthY)
         .attr('font-size', '10px')
         .text('important');
 
@@ -587,9 +596,9 @@ export const RelationshipBubbleTree: React.FC<RelationshipBubbleTreeProps> = ({
       legendGroup
         .append('line')
         .attr('x1', strengthX)
-        .attr('y1', legendY + 30 - 3)
+        .attr('y1', strengthY - 3)
         .attr('x2', strengthX + 10)
-        .attr('y2', legendY + 30 - 3)
+        .attr('y2', strengthY - 3)
         .attr('stroke', '#999999')
         .attr('stroke-width', 1.5)
         .attr('opacity', 0.4);
@@ -597,7 +606,7 @@ export const RelationshipBubbleTree: React.FC<RelationshipBubbleTreeProps> = ({
       legendGroup
         .append('text')
         .attr('x', strengthX + 15)
-        .attr('y', legendY + 30)
+        .attr('y', strengthY)
         .attr('font-size', '10px')
         .text('incidental');
 

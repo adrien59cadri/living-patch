@@ -7,7 +7,7 @@ test.describe('Species detail page — Monarch Butterfly', () => {
   test('renders name block and keystone badge', async ({ page }) => {
     await page.goto(MONARCH_URL);
     await expect(page.getByRole('heading', { name: 'Monarch Butterfly' })).toBeVisible();
-    await expect(page.getByText('🤝 Mutualist')).toBeVisible();
+    await expect(page.getByRole('link', { name: '🤝 Mutualist', exact: true })).toBeVisible();
   });
 
   test('latin name hidden by default, revealed on toggle', async ({ page }) => {
@@ -38,14 +38,14 @@ test.describe('Species detail page — Monarch Butterfly', () => {
 
   test('key relationships section shows obligate milkweed', async ({ page }) => {
     await page.goto(MONARCH_URL);
-    // The milkweeds are grouped together in the parasitism section
     await expect(page.getByText(/Common Milkweed/)).toBeVisible();
-    // Expand Herbivory section to reveal individual species
-    const expandButton = page.getByRole('button', { name: /Herbivory/ }).first();
-    await expandButton.click();
-    // After expanding, the group should show with Critical strength badge
+    // The herbivory section starts open, with the three milkweeds in one group
     const groupButton = page.getByRole('button', { name: /insect_monarch-butterfly group/ }).first();
-    await expect(groupButton).toBeVisible();
+    await expect(groupButton).toContainText('Milkweeds · 3 in dataset');
+    await expect(groupButton).toContainText('Critical');
+    await expect(page.getByRole('link', { name: /Monarch butterfly ↗/ }).first()).toHaveAttribute(
+      'href', 'https://en.wikipedia.org/wiki/Monarch_butterfly',
+    );
   });
 
   test('habitat neighbors section shows plants category', async ({ page }) => {

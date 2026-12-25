@@ -18,7 +18,9 @@ const SECONDARY_ROLES: SymbiosisRole[] = ['competition', 'amensalism'];
 
 export function KeyRelationshipsSection({ related, speciesById, taxonomicGroupIds }: Props) {
   const groups = groupByRole(related);
-  const [expandedRole, setExpandedRole] = useState<SymbiosisRole | null>(PRIMARY_ROLES[0] ?? null);
+  const [expandedRole, setExpandedRole] = useState<SymbiosisRole | null>(
+    () => PRIMARY_ROLES.find(role => groups[role].length > 0) ?? null,
+  );
   const [showSecondary, setShowSecondary] = useState(false);
 
   const primaryRelations = PRIMARY_ROLES.map(role => ({
@@ -41,6 +43,7 @@ export function KeyRelationshipsSection({ related, speciesById, taxonomicGroupId
     const firstTwo = resolved.slice(0, 2);
     const remainingCount = Math.max(0, resolved.length - 2);
     const criticalCount = entries.filter(e => e.strength === 'critical').length;
+    const speciesCount = new Set(entries.map(e => e.species.id)).size;
     const impactedCount = entries.filter(e => e.isImpacted).length;
 
     return (
@@ -52,7 +55,7 @@ export function KeyRelationshipsSection({ related, speciesById, taxonomicGroupId
           >
             <div className="flex items-center gap-2 flex-wrap">
               <div className="text-xs font-semibold text-stone-500">
-                {symbiosisLabel(role)}: {entries.length} {entries.length === 1 ? 'species' : 'species'}
+                {symbiosisLabel(role)}: {speciesCount} species
               </div>
               {criticalCount > 0 && (
                 <span className="text-xs bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded font-medium">
