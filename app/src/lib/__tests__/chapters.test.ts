@@ -3,14 +3,15 @@ import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { goalsNow } from '../chapters';
 import { longGameIn, wildGameIn } from '../decks';
-import { CREW_COST, NEW_WISH_COST, canDo, hasGround, isAtHome, isOver, isWet, play, priceOf, replay, startGame, unmetNeeds } from '../game';
+import { CREW_COST, NEW_WISH_COST, NURSERY_GROWS, canDo, countOf, eatenNext, hasGround, isAtHome, isOver, isWet, play, priceOf, replay, startGame, unmetNeeds } from '../game';
 import type { Board, GameState, Move } from '../game';
 
 const { species, symbiosis, decks } = buildIndexes([basePack]);
 const boards = decks.flatMap(d => ['a', 'b', 'c', 'd'].map(seed => longGameIn(d, species, symbiosis, seed)!));
+const wild = decks.flatMap(d => ['a', 'b'].map(seed => wildGameIn(d, species, symbiosis, seed)!));
 const end: Move = { type: 'end' };
 
-/** Everything dealt by this chapter, all of it living here, and a calm turn or more behind it */
+/** Everything dealt by this chapter, all of it living here, with calm turns, a setback withstood and helpers behind it */
 function everythingIn(board: Board, state: GameState): GameState {
   const patch = [...new Set([...board.start, ...state.patch])];
   const pile = [...state.row, ...state.deck];
@@ -21,16 +22,16 @@ function everythingIn(board: Board, state: GameState): GameState {
   }
   return {
     ...state, patch, row: [], deck: pile.filter(id => !patch.includes(id)), herd: 0, cover: {}, regrowing: {}, turn: state.turn + 10, effort: 100,
-    count: Object.fromEntries(patch.map(id => [id, 6])), long: { ...state.long!, strikes: 999 },
+    count: Object.fromEntries(patch.map(id => [id, 6])), isHunted: true, long: { ...state.long!, strikes: 999, hasCrew: true, weathered: state.long!.weathered + 1 },
   };
 }
 
 describe('chapters with goals', () => {
-  it.each(boards.map(b => [`${b.setting.id} ${b.seed}`, b] as const))('can all be met, and lead on to an open end: %s', (_, board) => {
+  it.each([...boards, ...wild].map(b => [`${b.setting.id} ${b.seed}${b.animalsCome ? ', animals come' : ''}`, b] as const))('can all be met, and lead on to an open end: %s', (_, board) => {
     // No invader for now, as this is about what was dealt
     const calm: Board = { ...board, invaders: [] };
     let state = startGame(calm);
-    for (const chapter of [1, 2]) {
+    for (const chapter of [1, 2, 3, 4]) {
       expect(state.long!.chapter).toBe(chapter);
       expect(goalsNow(calm, state)).toHaveLength(3);
       expect(goalsNow(calm, state).every(g => g.met)).toBe(false);
@@ -49,9 +50,9 @@ describe('chapters with goals', () => {
 
   it('hold species back until their chapter, and never ask an animal to live on what is not dealt yet', () => {
     for (const board of boards) {
-      const [, second, open] = board.chapters!;
+      const [, second, third] = board.chapters!;
       const early = [...board.start, ...board.deck];
-      const later = [...second.brings, ...open.brings];
+      const later = [...second.brings, ...third.brings];
       expect(later.length).toBeGreaterThan(5);
       expect(later.filter(id => early.includes(id))).toEqual([]);
       const reach = [...early];
@@ -77,8 +78,40 @@ describe('chapters with goals', () => {
     expect(water(dammed)).toBe(true);
   });
 
-  it('are not in games begun before them, nor where animals come by themselves', () => {
-    for (const board of [longGameIn(decks[0], species, symbiosis, 'a', 6)!, wildGameIn(decks[0], species, symbiosis, 'a')!]) {
+  it('count the turns without help from the last thing the player did', () => {
+    const board = boards[0];
+    const start = startGame(board);
+    const last: GameState = { ...start, effort: 50, long: { ...start.long!, chapter: 4, wentOn: true, began: 0, speciesBefore: 4 } };
+    const turns = (state: GameState) => goalsNow(board, state)[1].progress;
+    const waited = play(board, play(board, last, end), end);
+    expect(turns(waited)).toBe('2 of 10');
+    const helped = play(board, waited, { type: 'volunteer' });
+    expect(turns(play(board, helped, end))).toBe('0 of 10');
+    expect(turns(play(board, play(board, helped, end), end))).toBe('1 of 10');
+  });
+
+  it('offer a deer fence and a nursery from the third', () => {
+    const board = boards[0];
+    const start = { ...startGame(board), effort: 100, herd: 8 };
+    const at = (chapter: number): GameState => ({ ...start, long: { ...start.long!, chapter, wentOn: true } });
+    for (const type of ['deer_fence', 'nursery'] as const) expect([priceOf(board, at(2), { type }) === null, canDo(board, at(3), { type })]).toEqual([true, true]);
+    expect(eatenNext(board, at(3)).length).toBeGreaterThan(0);
+    expect(eatenNext(board, play(board, at(3), { type: 'deer_fence' }))).toEqual([]);
+    const few = { ...at(3), herd: 0, count: { ...start.count, [board.start[0]]: 1 } };
+    const grown = (state: GameState) => countOf(board, play(board, state, end), board.start[0]);
+    expect(grown(play(board, few, { type: 'nursery' }))).toBe(grown(few) + NURSERY_GROWS);
+  });
+
+  it('end after the second in games begun with rules 7', () => {
+    for (const d of decks) {
+      const board = longGameIn(d, species, symbiosis, 'a', 7)!;
+      expect(board.chapters!.map(c => c.goals.length)).toEqual([3, 3, 0]);
+      expect(priceOf(board, { ...startGame(board), long: { ...startGame(board).long!, chapter: 3 } }, { type: 'nursery' })).toBeNull();
+    }
+  });
+
+  it('are not in games begun before them', () => {
+    for (const board of [longGameIn(decks[0], species, symbiosis, 'a', 6)!, wildGameIn(decks[0], species, symbiosis, 'a', 7)!]) {
       const state = startGame(board);
       expect(board.chapters).toBeUndefined();
       expect(state.long!.chapter).toBeUndefined();
