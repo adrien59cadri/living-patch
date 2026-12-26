@@ -133,6 +133,12 @@ Players should always know why they did well or badly, but only after the fact. 
 - **At any time**: the game log, with the score by source and every turn so far. It can be copied.
 - **At the end**: the same table next to the best game found, what that game reached, and one tip about what cost the most. Not how it was done, so there is a reason to try again.
 
+## Learning from it
+The game should teach without getting in the way. A small ⓘ on each part of the land opens a note in three parts: what happens in real life, what the game makes up, and the sources. The same notes are listed at the end of How to play. They are in `app/src/lib/lessons.ts`.
+
+- **Quiet**: never opened for the player, no points for reading.
+- **Honest**: every fact has a source that was checked, and every note says what is simplified. No source, no fact.
+
 ## Art style: flat paper cut-outs
 Chosen because it is easy to keep consistent, needs no artist, and loads fast on a phone.
 

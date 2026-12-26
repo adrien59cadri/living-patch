@@ -1,0 +1,104 @@
+/**
+ * What is real behind each part of the game, for those who want to know. Every fact has a source that was
+ * checked, and every lesson says what the game makes up. Shown only when asked for.
+ */
+export type LessonId = 'deer' | 'invasive' | 'flood' | 'drought' | 'blight' | 'volunteers' | 'keystone' | 'foodweb';
+
+export interface Lesson {
+  icon: string;
+  title: string;
+  real: string[];
+  /** What the game simplifies */
+  game: string;
+  sources: { title: string; url: string }[];
+}
+
+export const LESSONS: Record<LessonId, Lesson> = {
+  deer: {
+    icon: '🦌',
+    title: 'Why deer matter',
+    real: [
+      'Deer eat some plants far more than others. Where there are many deer, young oaks and wildflowers struggle to grow back.',
+      'In the Pennypack valley, the Pennypack Trust fences deer out of gaps in the woods and old fields. Pennsylvania also allows extra hunting where forests can\'t grow back.',
+      'Coyotes do eat fawns, but in the East they do not lower deer numbers by themselves.',
+    ],
+    game: 'How many deer there are, how fast they increase and what they cost you are game rules, not measurements.',
+    sources: [
+      { title: 'Pennypack Trust story map', url: 'https://storymaps.arcgis.com/stories/93717060116148d58b0f277366603ce2' },
+      { title: 'Pennsylvania DCNR: deer management', url: 'https://www.pa.gov/agencies/dcnr/conservation/wildlife-biodiversity/biodiversity-managament/deer-management.html' },
+      { title: 'Rutgers: plants rated by deer resistance', url: 'https://extension.rutgers.edu/deer-resistant-plants' },
+      { title: 'Penn State: coyotes and deer', url: 'https://www.psu.edu/news/research/story/research-indicates-coyote-predation-deer-east-manageable' },
+    ],
+  },
+  invasive: {
+    icon: '🌿',
+    title: 'Why invasive plants are pulled out',
+    real: [
+      'An invasive plant comes from elsewhere, spreads fast and crowds out the plants that local animals live on.',
+      'Pulling once is rarely the end of it. In a wood at Penn State, invasive shrubs were removed again and again for seven years. Native plants then came back in greater numbers than in parts that were hardly invaded.',
+    ],
+    game: 'Here an invasive plant that is pulled out stays away.',
+    sources: [
+      { title: 'Penn State: native plants rebound', url: 'https://www.psu.edu/news/research/story/native-forest-plants-rebound-when-invasive-shrubs-are-removed' },
+    ],
+  },
+  flood: {
+    icon: '🌊',
+    title: 'Floods on the Pennypack',
+    real: [
+      'Flooding and eroding banks are known problems along Pennypack Creek.',
+      'Plants that belong by the water cope with floods better than others.',
+    ],
+    game: 'A real flood spares some dry-land plants and harms some creekside ones. Here it goes by where each plant grows.',
+    sources: [{ title: 'Pennypack Creek study, Temple University', url: 'https://tyler.temple.edu/sites/tyler/files/p/PPCreek_ExecSum.pdf' }],
+  },
+  drought: {
+    icon: '☀️',
+    title: 'Drought near Philadelphia',
+    real: ['It happens here: southeastern Pennsylvania was under a drought watch in autumn 2024.', 'Plants that only grow on wet ground have the most to lose.'],
+    game: 'A real drought harms more than wetland plants, and not all of them. Here it goes by where each plant grows.',
+    sources: [{ title: 'National Weather Service: drought statement, November 2024', url: 'https://www.weather.gov/media/phi/DGT/DGT_PHI_11012024.pdf' }],
+  },
+  blight: {
+    icon: '🍂',
+    title: 'When a disease takes a key tree',
+    real: [
+      'It has happened here. A fungus from abroad, chestnut blight, was killing the chestnut trees of Philadelphia by 1911.',
+      'American chestnut wood is thought to have made up nearly half the value of Pennsylvania\'s forests. The tree had no natural resistance.',
+      'Animals with more than one source of food are better placed when one of them goes.',
+    ],
+    game: 'A real disease attacks certain species. Here it takes whichever plant your animals rely on most.',
+    sources: [{ title: 'Penn State Extension: American chestnut', url: 'https://extension.psu.edu/from-the-woods-american-chestnut' }],
+  },
+  volunteers: {
+    icon: '🙋',
+    title: 'Volunteers in the valley',
+    real: ['People really do this: volunteers clear invasive plants and look after trees along the Pennypack.'],
+    game: 'Effort stands for time, money and hands. The numbers are game rules.',
+    sources: [{ title: '6abc: volunteers on the Pennypack', url: 'https://6abc.com/post/earth-day-trees-nature-forest/10495848/' }],
+  },
+  keystone: {
+    icon: '🌳',
+    title: 'Keystones and pillars',
+    real: [
+      'A keystone species changes a lot for many others, for better or worse.',
+      'Plants are a good example. About 14% of native plant groups, such as oaks and cherries, feed over 90% of moth and butterfly species.',
+      'Having many links is not quite the same. Some well connected species matter less than their links suggest.',
+    ],
+    game: 'Links are easy to count, so they make a pillar. Species marked as keystones in this app need fewer.',
+    sources: [
+      { title: 'Narango and others, 2020: few keystone plants', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7666120/' },
+      { title: 'Study of keystones in 20 food webs', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5008267/' },
+    ],
+  },
+  foodweb: {
+    icon: '🕸️',
+    title: 'Food chains and links',
+    real: [
+      'Plants make the food. Animals eat plants, other animals eat them, and each step depends on the one below.',
+      'Lose a plant that only a few animals can replace, and the loss travels up the chain.',
+    ],
+    game: 'The links come from this app\'s data, where most have a source on the species page. In the game an animal leaves at once when its food is gone. Real animals may move, switch food or decline slowly.',
+    sources: [],
+  },
+};

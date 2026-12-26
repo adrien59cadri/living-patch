@@ -23,6 +23,9 @@ import { ScoreBar } from '../components/game/ScoreBar';
 import type { Gain } from '../components/game/ScoreBar';
 import { MovePoints, ScoreTable, TurnList } from '../components/game/Points';
 import { movesOf } from '../lib/points';
+import { LearnMore } from '../components/game/LearnMore';
+import { LESSONS } from '../lib/lessons';
+import type { LessonId } from '../lib/lessons';
 import { WishLine } from '../components/game/WishLine';
 import { WebView } from '../components/game/WebView';
 
@@ -296,6 +299,10 @@ export default function PlayPage() {
               An animal that loses what it needs leaves, which can make others leave too, so give them more than one source.
               Select a species in your patch to see its links.
             </p>
+            <p className="font-medium text-stone-800">What is real, and what is made up</p>
+            <ul>
+              {(Object.keys(LESSONS) as LessonId[]).map(id => <li key={id}><LearnMore lesson={id} labelled /></li>)}
+            </ul>
           </div>
         </details>
       </div>
