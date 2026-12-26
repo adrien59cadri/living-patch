@@ -24,6 +24,9 @@ export interface Setback {
   protect?: { label: string; done: string };
 }
 
+/** What a drought does while a dam holds water back */
+export const WATERED_DROUGHT = { does: 'finds water behind the dam, and does no harm', hits: () => false, protect: undefined };
+
 const creek = settingById('creek');
 
 export const SETBACKS: Record<SetbackId, Setback> = {

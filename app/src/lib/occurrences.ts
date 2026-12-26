@@ -17,7 +17,7 @@ export function viewInRegion(species: Species, region: string | null): Species {
   const cleared: Partial<Species> = {
     status: undefined, habitat: undefined, behavior: undefined, season: undefined, active_months: undefined,
     life_stages: undefined, is_keystone: undefined, keystone_type: undefined, keystone_description: undefined,
-    familiarity: undefined, deer_damage: undefined,
+    familiarity: undefined, deer_damage: undefined, wetland_rating: undefined,
   };
   const local: Partial<Occurrence> = { ...match };
   delete local.taxon_id;

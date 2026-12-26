@@ -47,13 +47,15 @@ describe('the chapters of a long game', () => {
   });
 
   it('a pond can be dug once, in the second chapter, and brings pond life that then feels at home', () => {
-    const on: GameState = { ...play(woods, stood, { type: 'goOn' }), effort: POND_COST };
+    const next = play(woods, stood, { type: 'goOn' });
+    // Without a beaver's dam, which would make pond plants at home already
+    const on: GameState = { ...next, effort: POND_COST, long: { ...next.long!, damUntil: undefined } };
     expect(priceOf(woods, stood, { type: 'pond' })).toBeNull();
     expect(canDo(woods, { ...on, effort: POND_COST - 1 }, { type: 'pond' })).toBe(false);
     const dug = play(woods, on, { type: 'pond' });
     expect(dug.effort).toBe(0);
     expect(priceOf(woods, dug, { type: 'pond' })).toBeNull();
-    expect(new Set([...dug.row, ...dug.deck])).toEqual(new Set(woods.pondLife));
+    expect(new Set([...dug.row, ...dug.deck])).toEqual(new Set([...woods.pondLife!, ...(on.long!.wetDealt ? woods.wetLife! : [])]));
     expect(woods.pondLife!.length).toBeGreaterThan(8);
     const lily = woods.pondLife!.find(id => !woods.needs.has(id) && costOf(woods, on, id).away > 0)!;
     expect(costOf(woods, on, lily).away).toBe(AWAY_COST.plant);

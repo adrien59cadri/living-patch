@@ -2,7 +2,7 @@
  * What is real behind each part of the game, for those who want to know. Every fact has a source that was
  * checked, and every lesson says what the game makes up. Shown only when asked for.
  */
-export type LessonId = 'deer' | 'invasive' | 'pest' | 'runaway' | 'flood' | 'drought' | 'blight' | 'volunteers' | 'pond' | 'boxes' | 'keystone' | 'foodweb';
+export type LessonId = 'deer' | 'invasive' | 'pest' | 'runaway' | 'flood' | 'drought' | 'blight' | 'volunteers' | 'pond' | 'dam' | 'boxes' | 'keystone' | 'foodweb';
 
 export interface Lesson {
   icon: string;
@@ -136,6 +136,22 @@ export const LESSONS: Record<LessonId, Lesson> = {
       { title: 'Study of nest boxes in southern pine forests, 2010', url: 'https://doi.org/10.1676/07-130.1' },
       { title: 'Connecticut DEEP: nest boxes', url: 'https://portal.ct.gov/deep/wildlife/fact-sheets/nest-boxes-and-structures-for-wildlife' },
       { title: 'Pennsylvania DCNR: cavity-nesting trails', url: 'https://www.pa.gov/agencies/dcnr/education/land-conservation-and-stewardship/cavity-nesting-trails-program.html' },
+    ],
+  },
+  dam: {
+    icon: '🦫',
+    title: 'Beavers and dams',
+    real: [
+      'Beavers change land more than any animal except people. Their dams hold back mud and make wetland.',
+      'Maryland is putting small dams like a beaver\'s in streams near Baltimore, so that beavers settle there and take them over.',
+      'Not everything gains. Around beaver ponds in West Virginia, wetland plants took the place of others.',
+      'In South Carolina, the number of kinds of amphibians was no higher at beaver ponds than along open streams. Old ponds did have more kinds of reptiles.',
+    ],
+    game: 'The ground here gets wet at once. How many beavers it takes, how long a dam holds and what it costs are game rules. Real beaver dams can also flood land that people use.',
+    sources: [
+      { title: 'Maryland DNR: Leave it to beavers', url: 'https://news.maryland.gov/dnr/2021/01/01/leave-it-to-beavers-keystone-species-provides-nature-based-restoration' },
+      { title: 'Study of plants at beaver ponds, West Virginia, 2005', url: 'https://doi.org/10.33915/etd.2299' },
+      { title: 'Amphibians and reptiles at beaver ponds, South Carolina, 1999', url: 'https://doi.org/10.1080/02705060.1999.9663666' },
     ],
   },
   pond: {

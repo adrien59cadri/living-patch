@@ -337,7 +337,8 @@
         "author": "Steve from Washington, DC, USA",
         "source_url": "https://en.wikipedia.org/wiki/Castor_canadensis"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "builds_dams": true
     },
     {
       "id": "mammal_eastern-gray-squirrel",
