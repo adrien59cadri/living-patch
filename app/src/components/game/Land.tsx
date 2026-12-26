@@ -1,4 +1,4 @@
-import { appetiteOf, canDo, dependOn, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, smotheredNext } from '../../lib/game';
+import { BITE, appetiteOf, canDo, dependOn, diesNext, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, smotheredNext } from '../../lib/game';
 import { ACTION_STYLE } from './actionStyle';
 import { LearnMore } from './LearnMore';
 import type { LessonId } from '../../lib/lessons';
@@ -27,14 +27,15 @@ interface Tile {
 function tilesFor(board: Board, state: GameState): Tile[] {
   const inTurns = (after: number) => (after - state.turn === 1 ? 'after this turn' : `in ${after - state.turn} turns`);
   const eaten = eatenNext(board, state);
+  const dies = diesNext(board, state);
   const tiles: Tile[] = [{
     key: 'deer',
     lesson: 'deer',
     icon: '🦌',
     title: `${state.herd} deer`,
-    text: eaten.length > 0 ? `Will eat ${names(board, eaten)}`
+    text: eaten.length > 0 ? `Will eat ${BITE} each of ${names(board, eaten)}`
       : appetiteOf(state.herd) > 0 ? 'Nothing here they can reach' : 'Too few to do harm yet',
-    takes: eaten,
+    takes: eaten.filter(id => dies.includes(id)),
     urgent: eaten.length > 0,
     action: { label: 'Reduce herd', move: { type: 'cull' } },
   }];
@@ -49,7 +50,7 @@ function tilesFor(board: Board, state: GameState): Tile[] {
       icon: '🌿',
       title: nameOf(board, species.id),
       text: smothered.length > 0 ? `Will smother ${names(board, smothered)}` : 'Spreading, and costs you points',
-      takes: smothered,
+      takes: smothered.filter(id => dies.includes(id)),
       urgent: true,
       action: { label: 'Pull out', move: { type: 'pull', id: species.id } },
     });

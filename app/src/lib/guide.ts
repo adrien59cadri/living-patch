@@ -1,6 +1,6 @@
 import type { Species, Symbiosis } from '../types';
 import { INTERACTION_VERBS } from '../../../pack-tools/lib/interactions';
-import { HERD_EATS, HERD_GROWS_EVERY, eatenNext } from './game';
+import { HERD_BREEDS_AT, HERD_EATS, NEW_PLANTS, eatenNext } from './game';
 import type { Board, GameState, Link, Need } from './game';
 import { SETBACKS } from './setbacks';
 import { settingById } from './settings';
@@ -29,7 +29,9 @@ export function guideBoard(species: Species[], symbiosis: Symbiosis[]): Board | 
     seed: 'guide', setting: settingById('creek'), speciesById, needs, links, start: GUIDE_START, deck: GUIDE_CHAIN,
     invaders: [], setback: SETBACKS.blight, setbackStrikes: Infinity, wish: null,
     // One more deer comes after the second turn, and then there are enough to do harm
-    herd: HERD_EATS[0] - Math.floor(2 / HERD_GROWS_EVERY), browsed: new Map([[GUIDE_START[0], true]]),
+    herd: HERD_EATS[0] - Math.floor((2 * (HERD_EATS[0] - 1)) / HERD_BREEDS_AT), browsed: new Map([[GUIDE_START[0], true]]),
+    // Only a few willows fit on this bank, so the deer can finish them in one go
+    room: { [GUIDE_START[0]]: NEW_PLANTS },
   };
 }
 

@@ -32,10 +32,10 @@ A game is 16 turns and about 40 decisions.
 
    **Undo** takes back the last move, once, so slips are safe but the cards to come stay a secret.
 4. **End the turn**, and the land has its own:
-   - Invasive plants each smother one plant for every step they have spread, then spread one more, up to 3
+   - Invasive plants each take 5 from one plant for every step they have spread, then spread one more, up to 3
    - A plant that was pulled out is back after 4 turns, unless a plant was added since. With 3 deer or more it takes two
-   - Deer eat: nothing below 3, one plant from 3, two from 5. They take those they like best first, then the most recently planted
-   - The herd grows by one every second turn, up to 6
+   - Deer eat 5 of a plant: nothing below 3 deer, one plant from 3, two from 5. They take those they like best first, then the most recently planted
+   - Every species breeds, and so do the deer, up to 6. See Breeding
    - You gain 4 effort, plus 1 for each volunteer group. Effort you don't spend is kept
 5. **Survive** what is announced: an invasive plant after turn 2 to 4, another after turn 7 to 9, and a setback after turn 11 to 13.
 6. **Finish** with stars, a best score, and a result to share. A new patch comes each day, the same for everyone.
@@ -45,6 +45,23 @@ A game is 16 turns and about 40 decisions.
 - Keep the herd small for good, or fence the few plants that matter
 - Pull out an invasive plant at once, or finish a food chain first and pay more later
 - Which plants to risk near deer, when their favourites also feed the most animals
+
+## Breeding: more of them means more young
+Every species in the patch has a number, shown on its photo. At the end of each turn all of them breed at once, each worked out from how things stood before, as in the Game of Life.
+
+**Births = number × (room − number) ÷ room**, rounded, and at least 1 while there is room. So few have few young, more have more, and it levels off as the room fills. With more than there is room for, half of those too many die.
+
+| What | Number |
+|---|---|
+| A new plant, a new animal, a starting plant | 4, 2, 8 |
+| Room for a plant | 12 |
+| Room for an animal | 1 for every 2 of all it can eat here, at least 1 and up to 12 |
+| Thriving, for an animal | 5 or more |
+
+- **Deer** add their number to a count each turn, and there is one more for every 4. So 2 deer take two turns, and 4 take one. With none left, one wanders in after four turns.
+- **Planting early pays**: a stand that has had time to grow survives a bite, and a new one doesn't.
+- **Numbers shrink up the food chain** by themselves, since each step needs twice as much below it.
+- **Simplified**: births and room are game rules, not measurements, and the same for an oak and a vole. Animals don't use up what they eat.
 
 ## Effort: what it costs to bring a species in
 Start with 5, gain 4 each turn. These are the prices of species.
@@ -97,12 +114,13 @@ Six steps by the creek: add cattail, add the muskrat that eats it, end the turn 
 | Each link between two species | 1 |
 | Pillar of the patch: a species with 5 links here, or 3 for a keystone species | 3 |
 | Threatened species | 2 |
+| Thriving animal, with 5 or more | 1 |
 | No animal leaves when the setback strikes, without paying to stop it | 10 |
 | The wish came true | 10 |
 | Each step an invasive plant has spread, until it is out | −2 |
 
 - **Plants score nothing alone.** They are the investment.
-- **Pillars reward depth.** A few species that many others depend on are worth more than many loose ones, and losing one hurts. White oak, red oak, black cherry and meadow vole are the most common, without having been picked by hand. They make up about 14% of the best scores.
+- **Pillars reward depth.** A few species that many others depend on are worth more than many loose ones, and losing one hurts. White oak, red oak, black cherry and meadow vole are the most common, without having been picked by hand. They make up about 15% of the best scores.
 - **Keystone and well connected are two things.** A keystone species changes a lot for others; that is a judgement recorded in the data, with a reason. Links are only counted. The two overlap, but [links alone are a weak guide to which species matter most](https://pmc.ncbi.nlm.nih.gov/articles/PMC5008267/). So links earn the reward, and keystones earn it sooner. For plants the overlap is strong: [about 14% of plant genera support over 90% of moths and butterflies](https://pmc.ncbi.nlm.nih.gov/articles/PMC7666120/).
 - **Moments**: points float up as they are earned, longer chains and a patch that holds get their own message, and stars fill in along the way.
 - **Stars**: at 35%, 60% and 85% of the best score a search can find for that puzzle, so every day is fair.
@@ -124,7 +142,7 @@ One goal besides points, worth 10, judged when the game ends. It is there so tha
 - **No streaks or missed-day penalties.** In a [survey of 178 players](https://doi.org/10.1145/3549489), daily rewards were motivating for some, and a chore or a fear of missing out for others. So a wish is part of a game you wanted to play, never a reason you have to.
 
 ## Explaining the points
-Players should always know why they did well or badly, but only after the fact. Every place uses the same sources: food chains, links, pillars, threatened species, the setback, the wish and invasive plants.
+Players should always know why they did well or badly, but only after the fact. Every place uses the same sources: food chains, links, pillars, threatened and thriving species, the setback, the wish and invasive plants.
 
 - **Before a move**: the cost, the links and the dangers. Not the points, or playing becomes picking the highest number.
 - **After every move**: a box under the score lists each gain and loss with its reason, such as "Food chain: Cattail → Muskrat → Mink" or "White Oak was eaten by deer". The lines always add up to the change in score, which `points.test.ts` checks.
@@ -169,9 +187,9 @@ Not done yet: land shapes behind the web, shapes in place of the emoji for land 
 | Pillars | 8% to 25% of the best score, more than half of them keystone species, and over 20 different ones |
 | Choice | At least three moves to choose from on over 75% of turns, besides new cards and ending the turn |
 | Looking after the land | Only adding species scores under half of what looking after the land does. Small herd and fences stay within 25% of each other |
-| Ways of playing | No single style is best alone on half the days, and suiting the day beats any one style by over 5% (measured: 7%) |
+| Ways of playing | No single style is best alone on half the days, and suiting the day beats any one style by over 5% (measured: 6%) |
 
-Also check by simulation that planning a few turns ahead beats random play. With these numbers, over 60 days: only adding species 15 points, also pulling out invasive plants 28, and also managing the deer and inviting volunteers 69 (small herd) or 67 (fences). The computer's best is about 99.
+Also check by simulation that planning a few turns ahead beats random play. With these numbers, over 60 days: only adding species 23 points, also pulling out invasive plants 37, and also managing the deer and inviting volunteers 81 (small herd) or 76 (fences).
 
 ## What we tried
 - **Resting a third of the species each day**: more variety, but it hid the species that matter most here. Dropped.
@@ -184,6 +202,7 @@ Also check by simulation that planning a few turns ahead beats random play. With
 - **Showing points on cards, or a preview of what a move would do**: dropped, because it takes away the puzzle.
 - **"Finish with 1 deer or fewer" as a wish**: it could be bought on the last turn. "Never more than 3" lasts all game.
 - **Invasive plants that stayed out for good once pulled**: easy, and not true to life. Replanting now matters, and more so where deer eat. That fits [a study in Maryland and Virginia](https://doi.org/10.1093/aobpla/plx046) and [seven years of repeated removal at Penn State](https://www.psu.edu/news/research/story/native-forest-plants-rebound-when-invasive-shrubs-are-removed). The numbers are ours.
+- **Deer and invasive plants taking 4 of a plant**: stands recovered so fast that only adding species scored almost half of what looking after the land does. At 5 it is under a third. At 6 it was much the same as at 5.
 - **Earthworms**: mostly introduced here, and the game leaves introduced species out.
 
 ## Places
@@ -198,7 +217,7 @@ A game is always played in one place, with only the species and links recorded t
 `app/src/data/places/pennypack.json` lists the species and explains the rule: research-grade iNaturalist records in the watershed, with a slightly wider area for sensitive species whose location is blurred. Small night-time insects are under-recorded, so missing from the list does not mean missing from the valley.
 
 ## Known limits and ideas
-- Being eaten by another animal in the patch never removes a species. Only the deer herd does.
+- Being eaten by another animal in the patch never lowers a number. Hunters that thin their prey would be the next step for breeding.
 - Bluegill is in the data but never a card: it was stocked here and is not native to streams that flow to the Atlantic ([USGS](https://nas.er.usgs.gov/queries/FactSheet.aspx?SpeciesID=385)). The native redbreast sunfish plays that part.
 - Some well recorded species are still missing, such as sensitive fern and Huron skipper.
 - Shaping the land by actions, and more regions: see `game-plan.md`.

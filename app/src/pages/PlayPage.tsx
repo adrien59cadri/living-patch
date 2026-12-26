@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDataset } from '../hooks/useDataset';
 import {
-  AWAY_COST, COST_PER_STEP, COVER_POINTS, CULL_COST, CULL_SIZE, EFFORT_PER_TURN, FENCE_COST, HELD_BONUS, HERD_EATS, HERD_GROWS_EVERY, PROTECT_COST,
+  AWAY_COST, BITE, COST_PER_STEP, FOOD_EACH, NEW_ANIMALS, NEW_PLANTS, ROOM, THRIVING_AT, THRIVING_BONUS, COVER_POINTS, CULL_COST, CULL_SIZE, EFFORT_PER_TURN, FENCE_COST, HELD_BONUS, HERD_EATS, PROTECT_COST,
   KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, REGROWS_AFTER, STARTING_EFFORT, STEP_POINTS, SWAP_COST, THREATENED_BONUS, TURNS, VOLUNTEER_COST, WISH_BONUS,
   canDo, chainSteps, dailySeed, isOver, nameOf, play, priceOf, replay, startGame, totalOf,
 } from '../lib/game';
@@ -263,10 +263,16 @@ export default function PlayPage() {
               <li>An animal costs 1 less for each extra food your patch has for it, so plant what it eats first.</li>
               <li><strong>New cards</strong> cost {SWAP_COST}. <strong>Read more</strong> is free, and <strong>Undo</strong> takes back your last move.</li>
             </ul>
+            <p className="font-medium text-stone-800">Numbers grow</p>
+            <ul className="list-disc pl-5">
+              <li>A new plant starts as {NEW_PLANTS}, an animal as {NEW_ANIMALS}. At the end of each turn they breed: the more there are, the more young.</li>
+              <li>A plant has room for {ROOM}. An animal has food for one of its own per {FOOD_EACH} of what it eats, so feed it well.</li>
+              <li>A big stand survives deer and invasive plants for a while. A small one is gone at once.</li>
+            </ul>
             <p className="font-medium text-stone-800">Look after the land</p>
             <ul className="list-disc pl-5">
               <li>
-                <strong>Deer</strong> increase by one every {HERD_GROWS_EVERY} turns. From {HERD_EATS[0]} deer they eat a plant each turn, from {HERD_EATS[1]} two,
+                <strong>Deer</strong> breed faster the more there are. From {HERD_EATS[0]} deer they eat {BITE} of a plant each turn, from {HERD_EATS[1]} from two plants,
                 starting with those they like best. Reduce the herd by {CULL_SIZE} for {CULL_COST}, or tap a plant to fence it for {FENCE_COST}.
               </li>
               <li>
@@ -291,6 +297,7 @@ export default function PlayPage() {
               <li>Each link between two species: 1.</li>
               <li>A pillar of your patch: {PILLAR_BONUS}. That is a species with {PILLAR_LINKS} links here, or {KEYSTONE_LINKS} for a keystone species such as white oak.</li>
               <li>A threatened species: {THREATENED_BONUS} extra.</li>
+              <li>A thriving animal, with {THRIVING_AT} or more: {THRIVING_BONUS} extra.</li>
               <li>If the setback strikes and no animal has to leave: {HELD_BONUS}. Not if you paid to stop it.</li>
               <li>The wish of the day, if it is true at the end: {WISH_BONUS}. It is always possible.</li>
               <li>Each step an invasive plant has spread: {COVER_POINTS} less, until it is out.</li>

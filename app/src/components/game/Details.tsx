@@ -1,6 +1,18 @@
-import { blockerOf, dependOn, isKeystone, linksOf, linksToBePillar, missingFor, nameOf, unlockedBy, wouldBeHit } from '../../lib/game';
+import { THRIVING_AT, birthsOf, blockerOf, countOf, dependOn, roomFor, isKeystone, linksOf, linksToBePillar, missingFor, nameOf, unlockedBy, wouldBeHit } from '../../lib/game';
 import { LearnMore } from './LearnMore';
 import type { Board, GameState } from '../../lib/game';
+
+/** How many there are, and where that is heading */
+function Numbers({ board, state, id }: { board: Board; state: GameState; id: string }) {
+  const births = birthsOf(board, state, id);
+  return (
+    <p>
+      {countOf(board, state, id)} here, with {board.needs.has(id) ? 'food' : 'room'} for {roomFor(board, state, id)}.{' '}
+      {births > 0 ? `${births} more next turn.` : births < 0 ? `${-births} fewer next turn: too little food.` : 'No more until there is more room.'}
+      {board.needs.has(id) && ` Thriving from ${THRIVING_AT}.`}
+    </p>
+  );
+}
 
 /** Everything about the selected species, whether it is in the patch or on offer. */
 export function Details({ board, state, id }: { board: Board; state: GameState; id: string }) {
@@ -12,6 +24,7 @@ export function Details({ board, state, id }: { board: Board; state: GameState; 
   const missing = offered ? missingFor(board, state, id) : [];
   return (
     <div className="space-y-1">
+      {!offered && <Numbers board={board} state={state} id={id} />}
       {offered && blocker && <p>Pull out {nameOf(board, blocker.species.id)} first.</p>}
       {missing.map(need => (
         <p key={need.phrase}>

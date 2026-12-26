@@ -55,6 +55,7 @@ export function ScoreTable({ board, state, goal }: { board: Board; state: GameSt
     links: 'Links',
     pillars: 'Pillars of the patch',
     threatened: 'Threatened species',
+    thriving: 'Thriving animals',
     cover: 'Invasive plants',
     wish: isOver(state) ? 'Wish' : 'Wish, at the end',
     held: `${board.setback.name}: ${score.held ? 'your patch held' : state.isProtected ? 'stopped, so no bonus' : state.turn < board.setbackStrikes ? 'still to come' : 'no bonus'}`,

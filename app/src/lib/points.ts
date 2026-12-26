@@ -1,6 +1,6 @@
 import {
-  COVER_POINTS, HELD_BONUS, KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, STEP_POINTS, THREATENED_BONUS, WISH_BONUS,
-  appetiteOf, foodChains, incomeOf, isOver, isThreatened, linksOf, nameOf, pillarsOf, play, scoreOf, startGame, unlockedBy, wishOf,
+  COVER_POINTS, HELD_BONUS, KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, STEP_POINTS, THREATENED_BONUS, THRIVING_AT, THRIVING_BONUS, WISH_BONUS,
+  appetiteOf, foodChains, incomeOf, isOver, isThreatened, isThriving, linksOf, nameOf, pillarsOf, play, scoreOf, startGame, unlockedBy, wishOf,
 } from './game';
 import type { Board, GameState, Goal, Link, Loss, Move, Score } from './game';
 
@@ -13,7 +13,7 @@ export interface PointLine {
   points: number | null;
 }
 
-type Patch = Pick<GameState, 'patch' | 'held' | 'wished' | 'cover'> & Partial<Pick<GameState, 'regrowing'>>;
+type Patch = Pick<GameState, 'patch' | 'held' | 'wished' | 'cover'> & Partial<Pick<GameState, 'regrowing' | 'count'>>;
 
 /** "Cattail, Muskrat and 2 more" */
 function listed(names: string[], most = 3): string {
@@ -71,6 +71,11 @@ export function pointLines(board: Board, before: Patch, after: Patch, why = new 
   const [stood, stand] = [pillarsOf(board, before.patch), pillarsOf(board, after.patch)];
   for (const id of stand) if (!stood.has(id)) lines.push({ points: PILLAR_BONUS, text: `${name(id)} is now a pillar of your patch, with ${linksOf(board, after.patch, id).length} links` });
   for (const id of stood) if (!stand.has(id)) lines.push({ points: -PILLAR_BONUS, text: `${name(id)} was a pillar of your patch` });
+
+  const thrives = (patch: Patch) => new Set(patch.patch.filter(id => isThriving(board, { count: patch.count ?? {} }, id)));
+  const [throve, thrive] = [thrives(before), thrives(after)];
+  for (const id of thrive) if (!throve.has(id)) lines.push({ points: THRIVING_BONUS, text: `${name(id)} is thriving, with ${THRIVING_AT} or more` });
+  for (const id of throve) if (!thrive.has(id)) lines.push({ points: -THRIVING_BONUS, text: `${name(id)} is no longer thriving` });
 
   for (const { species } of board.invaders) {
     const spread = (after.cover[species.id] ?? 0) - (before.cover[species.id] ?? 0);
@@ -184,12 +189,13 @@ export function logOf(board: Board, records: MoveRecord[]): string {
 }
 
 /** The parts of a score. The same everywhere, so they can be learned. */
-export function partsOf(score: Score): { id: 'chain' | 'links' | 'pillars' | 'threatened' | 'held' | 'wish' | 'cover'; points: number }[] {
+export function partsOf(score: Score): { id: 'chain' | 'links' | 'pillars' | 'threatened' | 'thriving' | 'held' | 'wish' | 'cover'; points: number }[] {
   return [
     { id: 'chain', points: score.chain },
     { id: 'links', points: score.links },
     { id: 'pillars', points: score.pillars * PILLAR_BONUS },
     { id: 'threatened', points: score.threatened * THREATENED_BONUS },
+    { id: 'thriving', points: score.thriving * THRIVING_BONUS },
     { id: 'held', points: score.held ? HELD_BONUS : 0 },
     { id: 'wish', points: score.wished ? WISH_BONUS : 0 },
     { id: 'cover', points: score.cover === 0 ? 0 : -score.cover * COVER_POINTS },
@@ -230,6 +236,8 @@ export function tipFor(board: Board, state: GameState, goal: Goal): string {
       return `Plan for the wish from the start: ${wishOf(board, state)?.text}. It was worth ${WISH_BONUS}, and this patch could grant it.`;
     case 'threatened':
       return `Watch for threatened species. They cost 1 more effort, and earn ${THREATENED_BONUS} extra.`;
+    case 'thriving':
+      return `Plant food early and in variety. An animal with ${THRIVING_AT} or more is thriving, and earns ${THRIVING_BONUS} extra.`;
     case 'cover':
       return `Pull out invasive plants before the end. Each step they spread costs ${COVER_POINTS} points.`;
   }

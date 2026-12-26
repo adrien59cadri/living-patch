@@ -13,7 +13,7 @@ import deerFile from '../data/deer.json';
 
 /**
  * Build a Patch: each turn, spend effort on species and on looking after the land, then end the turn and
- * the deer and the invasive plants have theirs. An animal stays only while something it needs is in the patch. Everything here is worked out from the dataset. The rules and the
+ * the deer and the invasive plants have theirs, and every species breeds. An animal stays only while something it needs is in the patch. Everything here is worked out from the dataset. The rules and the
  * reasons for them are in docs/game-design.md: keep it in step with this file.
  *
  * The numbers were tuned by simulation: someone who only adds species does much worse than someone
@@ -28,10 +28,25 @@ export const SETBACK_STRIKES = [11, 13] as const;
 
 /** Deer at the start, how often there is one more, and the most the land can hold */
 export const STARTING_HERD = 2;
-export const HERD_GROWS_EVERY = 2;
 export const MOST_DEER = 6;
-/** A herd this big eats one plant a turn, then two */
+/** A herd this big eats from one plant a turn, then two */
 export const HERD_EATS = [3, 5] as const;
+/** Deer breed in proportion to their number: there is one more each time the births add up to this */
+export const HERD_BREEDS_AT = 4;
+
+/** How many there are when a plant or an animal is added, and in the starting stands */
+export const NEW_PLANTS = 4;
+export const NEW_ANIMALS = 2;
+export const STARTING_STAND = 8;
+/** The most of one species the patch has room for */
+export const ROOM = 12;
+/** An animal needs this many of its food to support each one of its own */
+export const FOOD_EACH = 2;
+/** How many the deer, or an invasive plant, take from a plant in one turn */
+export const BITE = 5;
+/** An animal with this many is thriving */
+export const THRIVING_AT = 5;
+export const THRIVING_BONUS = 1;
 /** An invasive plant spreads one step a turn, up to this many. It smothers one plant a turn for each step */
 export const MOST_COVER = 3;
 /** Points lost for each step an invasive plant has spread */
@@ -117,6 +132,8 @@ export interface Board {
   browsed: Map<string, boolean>;
   /** Left out of the guided game */
   wish: Wish | null;
+  /** Room for fewer than usual of a species. Only the guided game uses it */
+  room?: Record<string, number>;
 }
 
 export interface Invader { species: Species; targets: string[]; arrives: number }
@@ -129,8 +146,12 @@ export interface GameState {
   patch: string[];
   row: string[];
   deck: string[];
+  /** How many of each species in the patch. See countOf */
+  count: Record<string, number>;
   /** How many deer there are */
   herd: number;
+  /** Births that don't add up to a whole deer yet */
+  herdBirths: number;
   /** The most there have been */
   mostDeer: number;
   /** How often the player reduced the herd */
@@ -174,6 +195,8 @@ export interface Score {
   /** Species that many others here are linked to */
   pillars: number;
   threatened: number;
+  /** Animals with enough of their own to be thriving */
+  thriving: number;
   held: boolean;
   wished: boolean;
   /** Steps that invasive plants have spread, each losing points */
@@ -412,7 +435,9 @@ export function startGame(board: Board): GameState {
     patch: [...board.start],
     row: [],
     deck: board.deck,
+    count: Object.fromEntries(board.start.map(id => [id, Math.min(STARTING_STAND, board.room?.[id] ?? ROOM)])),
     herd: board.herd,
+    herdBirths: 0,
     mostDeer: board.herd,
     culls: 0,
     cover: {},
@@ -436,6 +461,38 @@ export const isOver = (state: GameState) => state.turn >= TURNS;
 
 export function nameOf(board: Board, id: string): string {
   return getCommonName(board.speciesById.get(id)?.common_name ?? id);
+}
+
+/** How many of a species the patch holds. A species with no count yet has just arrived */
+export function countOf(board: Board, state: Pick<GameState, 'count'>, id: string): number {
+  return state.count[id] ?? (board.needs.has(id) ? NEW_ANIMALS : NEW_PLANTS);
+}
+
+/** How many the patch can feed or hold: space for a plant, and food for an animal */
+export function roomFor(board: Board, state: Pick<GameState, 'patch' | 'count'>, id: string): number {
+  const most = board.room?.[id] ?? ROOM;
+  const needs = board.needs.get(id);
+  if (!needs) return most;
+  const foods = new Set(needs.filter(n => n.kind === 'food').flatMap(n => n.providers).filter(p => p !== id && state.patch.includes(p)));
+  const food = [...foods].reduce((sum, p) => sum + countOf(board, state, p), 0);
+  return Math.max(1, Math.min(most, Math.floor(food / FOOD_EACH)));
+}
+
+/**
+ * Births this turn, or deaths when negative. Births rise with the number there already, and fall as the
+ * room fills up. With more than there is room for, half of those too many are lost.
+ */
+export function birthsOf(board: Board, state: Pick<GameState, 'patch' | 'count'>, id: string): number {
+  const have = countOf(board, state, id);
+  const room = roomFor(board, state, id);
+  if (have === room) return 0;
+  if (have > room) return -Math.ceil((have - room) / 2);
+  return Math.min(room - have, Math.max(1, Math.round((have * (room - have)) / room)));
+}
+
+/** Every species breeds at once, each from how things stood before */
+function breed(board: Board, state: GameState): GameState {
+  return { ...state, count: Object.fromEntries(state.patch.map(id => [id, countOf(board, state, id) + birthsOf(board, state, id)])) };
 }
 
 export function unmetNeeds(board: Board, patch: string[], id: string): Need[] {
@@ -541,8 +598,11 @@ export const linksToBePillar = (board: Board, id: string) => (isKeystone(board, 
 export const pillarsOf = (board: Board, patch: string[]): Set<string> =>
   new Set(patch.filter(id => linksOf(board, patch, id).length >= linksToBePillar(board, id)));
 
+export const isThriving = (board: Board, state: Pick<GameState, 'count'>, id: string) =>
+  board.needs.has(id) && countOf(board, state, id) >= THRIVING_AT;
+
 /** The score of a patch by itself, or of a whole game with what else counts. */
-export function scoreOf(board: Board, patch: string[], { held = false, wished = false, cover = {} }: Partial<Pick<GameState, 'held' | 'wished' | 'cover'>> = {}): Score {
+export function scoreOf(board: Board, patch: string[], { held = false, wished = false, cover = {}, count = {} }: Partial<Pick<GameState, 'held' | 'wished' | 'cover' | 'count'>> = {}): Score {
   const here = new Set(patch);
   let links = 0;
   const linksEach = new Map<string, number>();
@@ -556,9 +616,10 @@ export function scoreOf(board: Board, patch: string[], { held = false, wished = 
   for (const [id, count] of linksEach) if (count >= linksToBePillar(board, id)) pillars += 1;
   const threatened = patch.filter(id => isThreatened(board.speciesById.get(id)!)).length;
   const chain = [...chainSteps(board, patch).values()].reduce((sum, step) => sum + STEP_POINTS[step], 0);
+  const thriving = patch.filter(id => isThriving(board, { count }, id)).length;
   const spread = Object.values(cover).reduce((sum, c) => sum + c, 0);
-  const total = chain + links + pillars * PILLAR_BONUS + threatened * THREATENED_BONUS + (held ? HELD_BONUS : 0) + (wished ? WISH_BONUS : 0) - spread * COVER_POINTS;
-  return { species: patch.length, chain, links, pillars, threatened, held, wished, cover: spread, total };
+  const total = chain + links + pillars * PILLAR_BONUS + threatened * THREATENED_BONUS + thriving * THRIVING_BONUS + (held ? HELD_BONUS : 0) + (wished ? WISH_BONUS : 0) - spread * COVER_POINTS;
+  return { species: patch.length, chain, links, pillars, threatened, thriving, held, wished, cover: spread, total };
 }
 
 /** The wish of this patch in words, and how it is going. */
@@ -648,6 +709,13 @@ export function smotheredNext(board: Board, state: GameState): { id: string; by:
     state.patch.filter(id => by.targets.includes(id)).slice(0, state.cover[by.species.id] ?? 0).map(id => ({ id, by })));
 }
 
+/** The plants of which none are left after this turn's deer and invasive plants */
+export function diesNext(board: Board, state: GameState): string[] {
+  const taken = new Map<string, number>();
+  for (const id of [...smotheredNext(board, state).map(s => s.id), ...eatenNext(board, state)]) taken.set(id, (taken.get(id) ?? 0) + BITE);
+  return [...taken].filter(([id, n]) => n >= countOf(board, state, id)).map(([id]) => id);
+}
+
 /** Who here would have to leave, sooner or later, without these species. */
 export function dependOn(board: Board, patch: string[], ids: string[]): string[] {
   let left = patch.filter(p => !ids.includes(p));
@@ -663,7 +731,7 @@ export const nativesNeeded = (herd: number) => (appetiteOf(herd) > 0 ? 2 : 1);
 
 /** Everything that goes when this turn ends, if nothing more is done about it. */
 export function lostNext(board: Board, state: GameState): string[] {
-  const now = new Set([...eatenNext(board, state), ...smotheredNext(board, state).map(s => s.id)]);
+  const now = new Set(diesNext(board, state));
   const struck = state.turn + 1 === board.setbackStrikes && isExposed(board, state)
     ? plantsAtRisk(board, state.patch.filter(id => !now.has(id))) : [];
   const gone = [...now, ...struck];
@@ -692,7 +760,8 @@ function removeFrom(board: Board, state: GameState, hit: { id: string; reason: s
       drop(id, need.kind === 'food' ? `left: ${names} ${gone.length > 1 ? 'were' : 'was'} its last food here` : `left: it ${need.phrase} ${names}`, after);
     }
   }
-  return { ...state, patch, lost, fenced: state.fenced.filter(id => patch.includes(id)) };
+  const count = Object.fromEntries(Object.entries(state.count).filter(([id]) => patch.includes(id)));
+  return { ...state, patch, lost, count, fenced: state.fenced.filter(id => patch.includes(id)) };
 }
 
 /**
@@ -730,6 +799,7 @@ export function play(board: Board, state: GameState, move: Move): GameState {
   switch (move.type) {
     case 'add': {
       next.patch = [...state.patch, move.id];
+      next.count = { ...state.count, [move.id]: Math.min(board.needs.has(move.id) ? NEW_ANIMALS : NEW_PLANTS, board.room?.[move.id] ?? ROOM) };
       if (isPlant(board.speciesById.get(move.id)!)) {
         next.regrowing = Object.fromEntries(Object.entries(state.regrowing).map(([id, r]) => [id, { ...r, planted: r.planted + 1 }]));
       }
@@ -765,11 +835,25 @@ export function play(board: Board, state: GameState, move: Move): GameState {
 function endTurn(board: Board, state: GameState): GameState {
   let next: GameState = { ...state, news: [], turn: state.turn + 1, effort: state.effort + incomeOf(state) };
   const smothered = smotheredNext(board, state);
-  const eaten = eatenNext(board, state).filter(id => !smothered.some(s => s.id === id));
-  next = removeFrom(board, next, [
-    ...smothered.map(({ id, by }) => ({ id, reason: `was smothered by ${nameOf(board, by.species.id)}` })),
-    ...eaten.map(id => ({ id, reason: 'was eaten by deer' })),
-  ]);
+  const eaten = eatenNext(board, state);
+  const dies = diesNext(board, state);
+  const bites = [
+    ...smothered.map(({ id, by }) => ({ id, verb: `${nameOf(board, by.species.id)} smothered`, gone: `was smothered by ${nameOf(board, by.species.id)}` })),
+    ...eaten.map(id => ({ id, verb: 'Deer ate', gone: 'was eaten by deer' })),
+  ];
+  const count = { ...state.count };
+  for (const { id, verb } of bites) {
+    const left = countOf(board, { count }, id) - BITE;
+    count[id] = Math.max(0, left);
+    if (!dies.includes(id)) next.news = [...next.news, `${verb} ${BITE} of your ${nameOf(board, id)}, and ${left} are left.`];
+  }
+  next.count = count;
+  next = removeFrom(board, next, dies.map(id => ({ id, reason: bites.find(b => b.id === id)!.gone })));
+
+  const before = next;
+  next = breed(board, next);
+  const born = next.patch.reduce((sum, id) => sum + Math.max(0, countOf(board, next, id) - countOf(board, before, id)), 0);
+  if (born > 0) next.news = [...next.news, `${born} young plants and animals joined your patch.`];
 
   next.cover = Object.fromEntries(Object.entries(state.cover).map(([id, c]) => [id, Math.min(MOST_COVER, c + 1)]));
   for (const { species, arrives } of board.invaders) {
@@ -788,7 +872,13 @@ function endTurn(board: Board, state: GameState): GameState {
       next.regrowing[id] = growth;
     }
   }
-  if (next.turn % HERD_GROWS_EVERY === 0 && next.herd < MOST_DEER) next.herd += 1;
+  // Deer breed in proportion to their number. With none left, some still wander in
+  if (next.herd < MOST_DEER) {
+    const births = state.herdBirths + Math.max(1, state.herd);
+    next.herd += Math.floor(births / HERD_BREEDS_AT);
+    next.herd = Math.min(MOST_DEER, next.herd);
+    next.herdBirths = births % HERD_BREEDS_AT;
+  }
 
   if (next.turn === board.setbackStrikes && next.isProtected) {
     next.news = [...next.news, `${board.setback.name} came, and did no harm.`];
@@ -818,7 +908,7 @@ export function dangersOf(board: Board, state: GameState): Map<string, { icon: s
   if (isOver(state)) return new Map();
   return new Map<string, { icon: string; text: string }>([
     ...(isExposed(board, state) ? plantsAtRisk(board, state.patch) : []).map(id => [id, { icon: board.setback.icon, text: `at risk from: ${board.setback.name}` }] as const),
-    ...eatenNext(board, state).map(id => [id, { icon: '🦌', text: 'deer will eat it this turn' }] as const),
+    ...eatenNext(board, state).map(id => [id, { icon: '🦌', text: diesNext(board, state).includes(id) ? 'deer will eat the last of it this turn' : 'deer will thin it this turn' }] as const),
     ...smotheredNext(board, state).map(({ id }) => [id, { icon: '🥀', text: 'being smothered' }] as const),
   ]);
 }
@@ -848,7 +938,7 @@ const MOST_ACTIONS = 5;
 export function bestGame(board: Board, from: GameState, width: number): GameState {
   type Entry = { state: GameState; worth: number };
   const best = (entries: Iterable<Entry>, count: number) => [...entries].sort((a, b) => b.worth - a.worth).slice(0, count);
-  const keyOf = (s: GameState) => [[...s.patch].sort(), s.row, s.effort, s.herd, Object.entries(s.cover), JSON.stringify(s.regrowing), s.fenced, s.volunteers, s.isProtected, s.held, wishOf(board, s)?.met].join('|');
+  const keyOf = (s: GameState) => [[...s.patch].sort(), s.row, s.effort, s.herd, Object.entries(s.cover), JSON.stringify(s.count), s.herdBirths, JSON.stringify(s.regrowing), s.fenced, s.volunteers, s.isProtected, s.held, wishOf(board, s)?.met].join('|');
   let games = [from];
   while (!isOver(games[0])) {
     const ended = new Map<string, Entry>();

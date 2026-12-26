@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
-  AWAY_COST, COST_PER_STEP, COVER_POINTS, CULL_COST, CULL_SIZE, EFFORT_PER_TURN, FENCE_COST, HELD_BONUS, HERD_GROWS_EVERY, INVADERS_ARRIVE, MOST_COVER, PROTECT_COST,
+  AWAY_COST, BITE, COST_PER_STEP, FOOD_EACH, MOST_DEER, NEW_ANIMALS, NEW_PLANTS, ROOM, THRIVING_AT, THRIVING_BONUS, COVER_POINTS, CULL_COST, CULL_SIZE, EFFORT_PER_TURN, FENCE_COST, HELD_BONUS, HERD_BREEDS_AT, INVADERS_ARRIVE, MOST_COVER, PROTECT_COST,
   KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, REGROWS_AFTER, SETBACK_STRIKES, STARTING_EFFORT, SWAP_COST, TURNS, VOLUNTEER_COST,
-  buildBoard, buildPuzzle, canAdd, canDo, chainSteps, costOf, dailySeed, dependOn, eatenNext, isOver, isPlant, lostNext, nameOf, pillarsOf, play, plantsAtRisk, priceOf, replay, scoreOf, starsFor, startGame,
+  birthsOf, buildBoard, buildPuzzle, canAdd, countOf, diesNext, roomFor, canDo, chainSteps, costOf, dailySeed, dependOn, eatenNext, isOver, isPlant, lostNext, nameOf, pillarsOf, play, plantsAtRisk, priceOf, replay, scoreOf, starsFor, startGame,
   WISH_BONUS, totalOf, unlockedBy, unmetNeeds, wishOf, wouldBeHit,
 } from '../game';
 import type { Board, GameState, Move } from '../game';
@@ -65,7 +65,7 @@ describe('rules', () => {
 
   it('scores food chains, links and threatened species', () => {
     // Vole 2 + owl 5, two links, one threatened species for 2
-    expect(scoreOf(small, ['oak', 'vole', 'owl'])).toEqual({ species: 3, chain: 7, links: 2, pillars: 0, threatened: 1, held: false, wished: false, cover: 0, total: 11 });
+    expect(scoreOf(small, ['oak', 'vole', 'owl'])).toEqual({ species: 3, chain: 7, links: 2, pillars: 0, threatened: 1, thriving: 0, held: false, wished: false, cover: 0, total: 11 });
     expect(scoreOf(small, ['oak', 'aster']).total).toBe(0);
   });
 
@@ -80,7 +80,7 @@ describe('rules', () => {
     const next = play(board, at(small.setbackStrikes - 1, { patch: ['aster', 'oak', 'vole'] }), end);
     expect(next).toMatchObject({ held: true });
     expect(next.patch).toContain('vole');
-    expect(totalOf(board, next)).toBe(scoreOf(board, next.patch).total + HELD_BONUS);
+    expect(totalOf(board, next)).toBe(scoreOf(board, next.patch, { count: next.count }).total + HELD_BONUS);
   });
 
   it('takes the most used plant in the blight, then whatever depended on it', () => {
@@ -100,7 +100,7 @@ describe('rules', () => {
     expect(play(board, invaded, pull)).toMatchObject({ cover: {}, turn: 4 });
 
     // One plant for each step it has spread
-    const later = play(board, invaded, end);
+    const later = play(board, { ...invaded, count: {} }, end);
     expect(later).toMatchObject({ cover: { vine: 2 }, patch: ['oak'] });
     expect(priceOf(board, later, pull)!).toBeGreaterThan(priceOf(board, invaded, pull)!);
     let state = later;
@@ -109,7 +109,7 @@ describe('rules', () => {
   });
 
   it('lets a big herd eat what it likes best, unless it is fenced or the herd is reduced', () => {
-    const state = at(0, { patch: ['oak', 'aster'], herd: 3, effort: 9 });
+    const state = at(0, { patch: ['oak', 'aster'], count: {}, herd: 3, effort: 9 });
     expect(eatenNext(small, state)).toEqual(['oak']);
     expect(play(small, state, end).patch).toEqual(['aster']);
     expect(eatenNext(small, { ...state, herd: 5 })).toEqual(['oak', 'aster']);
@@ -122,7 +122,7 @@ describe('rules', () => {
     const fewer = play(small, state, { type: 'cull' });
     expect(fewer).toMatchObject({ herd: 3 - CULL_SIZE, effort: 9 - CULL_COST });
     expect(play(small, fewer, end).patch).toEqual(['oak', 'aster']);
-    expect(play(small, at(HERD_GROWS_EVERY - 1, { herd: 1 }), end).herd).toBe(2);
+    expect(play(small, at(0, { herd: 1, herdBirths: HERD_BREEDS_AT - 1 }), end).herd).toBe(2);
   });
 
   it('pays volunteers back over time, each group costing more than the last', () => {
@@ -177,6 +177,54 @@ describe('rules', () => {
   it('stops after the last turn', () => {
     const done = at(TURNS);
     for (const type of ['swap', 'end'] as const) expect(play(small, done, { type })).toBe(done);
+  });
+});
+
+describe('breeding', () => {
+  const births = (n: number) => birthsOf(small, { patch: ['oak'], count: { oak: n } }, 'oak');
+
+  it('brings more young the more there are, until the room runs out', () => {
+    expect(births(4)).toBeGreaterThan(births(2));
+    expect(births(2)).toBeGreaterThan(births(1));
+    expect(births(ROOM - 1)).toBeLessThan(births(ROOM / 2));
+    expect(births(ROOM)).toBe(0);
+    for (let n = 1; n < ROOM; n++) expect(births(n)).toBeGreaterThan(0);
+  });
+
+  it('is held back by food, and too many animals die down to what it feeds', () => {
+    const count = { oak: 4 * FOOD_EACH, vole: 2 };
+    expect(roomFor(small, { patch: ['oak', 'vole'], count }, 'vole')).toBe(4);
+    let state = at(0, { patch: ['oak', 'vole'], count: { oak: 1, vole: 10 } });
+    expect(birthsOf(small, state, 'vole')).toBeLessThan(0);
+    for (let i = 0; i < 7; i++) state = play(small, state, end);
+    expect(countOf(small, state, 'oak')).toBe(ROOM);
+    expect(countOf(small, state, 'vole')).toBe(ROOM / FOOD_EACH);
+  });
+
+  it('starts new arrivals small, and earns a point for each animal that thrives', () => {
+    const planted = play(small, startGame(small), { type: 'add', id: 'oak' });
+    expect(countOf(small, planted, 'oak')).toBe(NEW_PLANTS);
+    expect(countOf(small, play(small, planted, { type: 'add', id: 'vole' }), 'vole')).toBe(NEW_ANIMALS);
+    const score = (vole: number) => scoreOf(small, ['oak', 'vole'], { count: { oak: ROOM, vole } }).total;
+    expect(score(THRIVING_AT) - score(THRIVING_AT - 1)).toBe(THRIVING_BONUS);
+  });
+
+  it('lets a big stand survive the deer where a young one is gone', () => {
+    const stand = (oak: number) => at(0, { patch: ['oak'], herd: 3, count: { oak } });
+    expect(diesNext(small, stand(BITE))).toEqual(['oak']);
+    expect(diesNext(small, stand(BITE + 1))).toEqual([]);
+    expect(play(small, stand(BITE + 1), end).patch).toEqual(['oak']);
+  });
+
+  it('makes a big herd grow faster than a small one, up to a limit', () => {
+    const turnsToGrow = (herd: number) => {
+      let state = at(0, { herd });
+      while (state.herd === herd) state = play(small, state, end);
+      return state.turn;
+    };
+    expect(turnsToGrow(4)).toBeLessThan(turnsToGrow(2));
+    expect(turnsToGrow(2)).toBeLessThan(turnsToGrow(1));
+    expect(play(small, at(0, { herd: MOST_DEER }), end).herd).toBe(MOST_DEER);
   });
 });
 
