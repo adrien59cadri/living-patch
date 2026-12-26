@@ -1,16 +1,19 @@
-import { SWAP_COST, THREATENED_BONUS, blockerOf, canAdd, canDo, canLive, costOf, incomeOf, isKeystone, isThreatened, linksOf, lostNext, missingFor, nameOf, unlockedBy, wouldBeHit } from '../../lib/game';
+import { SWAP_COST, THREATENED_BONUS, blockerOf, canAdd, canDo, canLive, costOf, incomeOf, isKeystone, isThreatened, linksOf, lostNext, missingFor, nameOf, pestEatenBy, unlockedBy, wouldBeHit } from '../../lib/game';
 import type { Board, GameState } from '../../lib/game';
 import { ACTION_STYLE } from './actionStyle';
 import { Photo } from './Photo';
 
 function shortReason(board: Board, state: GameState, id: string): string {
   const blocker = blockerOf(board, state, id);
+  if (blocker?.pest) return `${nameOf(board, blocker.species.id)} would kill it`;
   if (blocker) return `Pull out ${nameOf(board, blocker.species.id)} first`;
   const [need] = missingFor(board, state, id);
   if (need) {
     const [first, ...more] = need.providers;
     return `Needs ${nameOf(board, first)}${more.length > 0 ? ` or ${more.length} other${more.length === 1 ? '' : 's'}` : ''}`;
   }
+  const pest = pestEatenBy(board, state, id);
+  if (pest) return `Eats ${nameOf(board, pest.species.id)}`;
   const lets = unlockedBy(board, state, id);
   if (lets.length > 0) return `Lets in ${nameOf(board, lets[0])}${lets.length > 1 ? ` and ${lets.length - 1} more` : ''}`;
   const links = linksOf(board, state.patch, id).length;

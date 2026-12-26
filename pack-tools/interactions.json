@@ -9471,6 +9471,27 @@
       ]
     },
     {
+      "verb": "suppresses",
+      "source": "insect_emerald-ash-borer",
+      "targets": [
+        "plant_white-ash"
+      ],
+      "regions": [
+        "northeast_pa",
+        "maryland_to_maine"
+      ],
+      "strength": "critical",
+      "notes": "Its larvae cut off the tree's water and sugar. Infested ashes usually die within a few years.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Fraxinus americana",
+          "url": "https://en.wikipedia.org/wiki/Fraxinus_americana",
+          "quote": "its larvae kill ash trees…"
+        }
+      ]
+    },
+    {
       "verb": "eats_seeds",
       "source": "bird_ruffed-grouse",
       "targets": [
@@ -10222,6 +10243,28 @@
           "title": "Lymantria dispar, Animal Diversity Web",
           "url": "https://animaldiversity.org/accounts/Lymantria_dispar/",
           "quote": "The preferred host for the moths is oak trees…"
+        }
+      ]
+    },
+    {
+      "verb": "suppresses",
+      "source": "insect_spongy-moth",
+      "targets": [
+        "plant_white-oak",
+        "plant_northern-red-oak"
+      ],
+      "regions": [
+        "northeast_pa",
+        "maryland_to_maine"
+      ],
+      "strength": "important",
+      "notes": "Losing their leaves two or three years running can kill oaks, above all in a drought.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Penn State Extension: spongy moth and oak forests",
+          "url": "https://extension.psu.edu/spongy-moth-impacts-to-oak-forests-in-pennsylvania",
+          "quote": "two to three consecutive years of heavy defoliation can lead to oak mortality, especially when combined with additional stressors such as drought."
         }
       ]
     },
@@ -11061,6 +11104,27 @@
           "title": "Hemlock woolly adelgid",
           "url": "https://en.wikipedia.org/wiki/Hemlock_woolly_adelgid",
           "quote": "It feeds by sucking sap from hemlock and spruce trees (Tsuga spp.; Picea spp.)."
+        }
+      ]
+    },
+    {
+      "verb": "suppresses",
+      "source": "insect_hemlock-woolly-adelgid",
+      "targets": [
+        "plant_eastern-hemlock"
+      ],
+      "regions": [
+        "northeast_pa",
+        "maryland_to_maine"
+      ],
+      "strength": "critical",
+      "notes": "Needles drop, branches die back, and the tree can follow.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Pennsylvania DCNR: hemlock woolly adelgid",
+          "url": "https://www.pa.gov/agencies/dcnr/conservation/forests-and-tree/insects-and-diseases/hemlock-woolly-adelgid.html",
+          "quote": "Feeding from adelgids interferes with the tree’s use of nutrients, and in the case of hemlock, causes: Needle drop Branch dieback Tree mortality"
         }
       ]
     },

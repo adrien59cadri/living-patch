@@ -11,7 +11,7 @@ Players rebuild a patch of the Pennypack Creek valley, near Philadelphia. They s
 - **The start matters.** The same animal should be easy in one patch and hard in another.
 - **Mostly familiar, with a few discoveries.** A game full of unknown names is hard to follow; one without any teaches nothing new.
 - **Learn before you commit.** Every card can be read in full for free.
-- **Looking after the land is half the game.** Restoration is mostly managing deer and invasive plants, so adding species alone should do badly.
+- **Looking after the land is half the game.** Restoration is mostly managing deer and invaders, so adding species alone should do badly.
 - **Dangers are announced, answers are not.** Players see what is about to be harmed. They see who would leave, and points only after they act. What was possible is shown at the end, so a patch is worth playing again.
 
 ## The loop
@@ -35,10 +35,11 @@ A game is 16 turns and about 40 decisions.
 4. **End the turn**, and the land has its own:
    - Invasive plants each take 5 from one plant for every step they have spread, then spread one more, up to 3
    - A plant that was pulled out is back after 4 turns, unless a plant was added since. With 3 deer or more it takes two
+   - A pest takes 3 from each of its trees for every step it has spread, then spreads or shrinks. See Pests
    - Deer eat 5 of a plant: nothing below 3 deer, one plant from 3, two from 5. They take those they like best first, then the most recently planted
    - Every species breeds, and so do the deer, up to 6. See Breeding
    - You gain 4 effort, plus 1 for each volunteer group. Effort you don't spend is kept
-5. **Survive** what is announced: an invasive plant after turn 2 to 4, another after turn 7 to 9, and a setback after turn 11 to 13.
+5. **Survive** what is announced: an invader after turn 2 to 4, another after turn 7 to 9, and a setback after turn 11 to 13.
 6. **Finish** with stars, a best score, and a result to share. A new patch comes each day, the same for everyone.
 
 **The choices this should create**
@@ -78,8 +79,25 @@ Start with 5, gain 4 each turn. These are the prices of species.
 
 So the way to make an animal cheap is to plant what it eats, in the land it belongs to. The details sheet spells out each price.
 
+## Pests: a problem you can't pull out
+On about a third of the days, one of the two invaders is an insect that kills trees. It asks for something else than an invasive plant does: not effort, but the right animals, or not relying on one tree.
+
+| Pest | Kills | Eaten here by |
+|---|---|---|
+| Emerald ash borer | white ash | red-bellied woodpecker |
+| Spongy moth | white oak, northern red oak | many birds, such as blue jay and chickadee |
+| Hemlock woolly adelgid | eastern hemlock | nothing in our data |
+
+- **It spreads one step each turn, up to 3, less one for every kind of animal here that eats it.** So one holds it, and two drive it out.
+- **It needs its tree.** Without one it never settles, and once its trees are dead it dies back a step a turn. While it is here, its trees can't be planted.
+- **An answer is dealt in time**: up to three animals that eat it are in the deck, one of them among the first 12 cards. Against the adelgid the only answer is to give animals something else to live on.
+- **When**: every second day at most, and only one with a tree of that day's land. Where there is just one such pest, as by the creek, every fourth.
+- **What each costs**, measured by taking it out of the same game: spongy moth 13 points, ash borer 5, adelgid 2, and an invasive plant 5.
+
+**Where the facts come from**: a pest is an invasive animal with a `suppresses` link to a plant, each with a source. Spongy moth on oaks from [Penn State Extension](https://extension.psu.edu/spongy-moth-impacts-to-oak-forests-in-pennsylvania), and the adelgid from [Pennsylvania DCNR](https://www.pa.gov/agencies/dcnr/conservation/forests-and-tree/insects-and-diseases/hemlock-woolly-adelgid.html). **Spotted lanternfly is left out**: it has been seen to kill [only grapevines, tree of heaven and black walnut saplings](https://extension.psu.edu/spotted-lanternfly-frequently-asked-questions), not the maples and cherries it feeds on here. **Simplified**: birds keep spongy moth low, but [do not stop an outbreak](https://webarchive.library.unt.edu/web/20130216084233/http:/na.fs.fed.us/wv/eis/info_bulletins/info_bull3.pdf), and woodpeckers alone [may not control ash borers](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3857315/).
+
 ## Setbacks
-Each patch has one, late in the game, on top of the deer and the invasive plants. It is announced from the first turn, and plants at risk are marked.
+Each patch has one, late in the game, on top of the deer and the invaders. It is announced from the first turn, and plants at risk are marked.
 
 | Setback | Where | What it takes | How to answer |
 |---|---|---|---|
@@ -101,8 +119,8 @@ Six steps by the creek: add cattail, add the muskrat that eats it, end the turn 
 
 ## What changes from day to day
 - **Land**: woods, meadow or creek, in turn. Based on `habitat` in the data. `pack-tools/lib/vocabulary.ts` says which habitats count as which land.
-- **Starting plants**: four, from that kind of land where possible. One is always at risk from an invasive plant.
-- **Invasive plants**: two, both different from the day before.
+- **Starting plants**: four, from that kind of land where possible. One is always at risk from an invader, and it is the pest's tree on days with a pest.
+- **Invaders**: two invasive plants, or one and a pest, both different from the day before.
 - **Setback**: a different kind from the day before, and at least one plant at risk from the start, except from blight.
 - **Timing**: every event moves by a turn or two.
 - **Wish**: see below. Never the same kind as the day before.
@@ -120,7 +138,7 @@ Six steps by the creek: add cattail, add the muskrat that eats it, end the turn 
 | Thriving animal, with 7 or more | 2 |
 | No animal leaves when the setback strikes, without paying to stop it | 10 |
 | The wish came true | 10 |
-| Each step an invasive plant has spread, until it is out | −2 |
+| Each step an invasive plant or a pest has spread, until it is gone | −2 |
 
 - **Plants score nothing alone.** They are the investment.
 - **Pillars reward depth.** A few species that many others depend on are worth more than many loose ones, and losing one hurts. White oak, red oak, black cherry and meadow vole are the most common, without having been picked by hand. They make up about 13% of the best scores.
@@ -145,7 +163,7 @@ One goal besides points, worth 10, judged when the game ends. It is there so tha
 - **No streaks or missed-day penalties.** In a [survey of 178 players](https://doi.org/10.1145/3549489), daily rewards were motivating for some, and a chore or a fear of missing out for others. So a wish is part of a game you wanted to play, never a reason you have to.
 
 ## Explaining the points
-Players should always know why they did well or badly, but only after the fact. Every place uses the same sources: food chains, links, pillars, threatened and thriving species, the setback, the wish and invasive plants.
+Players should always know why they did well or badly, but only after the fact. Every place uses the same sources: food chains, links, pillars, threatened and thriving species, the setback, the wish and invaders.
 
 - **Before a move**: the cost, the links and the dangers. Not the points, or playing becomes picking the highest number.
 - **After every move**: a box under the score lists each gain and loss with its reason, such as "Food chain: Cattail → Muskrat → Mink" or "White Oak was eaten by deer". The lines always add up to the change in score, which `points.test.ts` checks.
@@ -185,7 +203,8 @@ Not done yet: land shapes behind the web, shapes in place of the emoji for land 
 
 | Scenario | Must hold |
 |---|---|
-| Day to day | Under 30% of cards shared with the day before, never the same land, invasive plant or setback twice running |
+| Day to day | Under 30% of cards shared with the day before, never the same land, invader or setback twice running |
+| Pests | On 20% to 50% of days, all three of them, always with their tree there at the start and something that eats it among the first 12 cards, where nature has one |
 | Different starts | Over 70% of animals take at least twice the effort on some days than on others |
 | Within a patch | More than two openings can earn two stars, and lead to different patches |
 | Known species | Over 55% of cards familiar, at most one discovery at the start, and none that an animal can't do without |
@@ -197,6 +216,8 @@ Not done yet: land shapes behind the web, shapes in place of the emoji for land 
 Also check by simulation that planning a few turns ahead beats random play. With these numbers, over 60 days: only adding species 24 points, also pulling out invasive plants 33, and also managing the deer and inviting volunteers 77 (small herd) or 71 (fences).
 
 ## What we tried
+- **Pests that vanish with their tree**: they cost next to nothing. Dying back a step a turn also keeps the tree from being replanted at once.
+- **Pests every other day**: by the creek that meant the adelgid on half the days, which nothing eats. Dull.
 - **Resting a third of the species each day**: more variety, but it hid the species that matter most here. Dropped.
 - **Animals costing 1 more per step**: price almost never changed a decision.
 - **Animals costing 3 more per step with 2 effort a turn**: often only one card was affordable, so everyone played alike.

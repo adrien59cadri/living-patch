@@ -1,4 +1,4 @@
-import { BITE, appetiteOf, canDo, dependOn, diesNext, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, smotheredNext } from '../../lib/game';
+import { BITE, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, eatersOf } from '../../lib/game';
 import { ACTION_STYLE } from './actionStyle';
 import { LearnMore } from './LearnMore';
 import type { LessonId } from '../../lib/lessons';
@@ -16,6 +16,8 @@ interface Tile {
   icon: string;
   title: string;
   text: string;
+  /** What else to know about it */
+  note?: string;
   /** The plants it would take, whose loss may reach further */
   takes?: string[];
   /** Doing harm at the end of this turn */
@@ -41,8 +43,28 @@ function tilesFor(board: Board, state: GameState): Tile[] {
   }];
 
   const here = board.invaders.filter(i => state.cover[i.species.id] > 0);
-  for (const { species } of here) {
-    const smothered = smotheredNext(board, state).filter(s => s.by.species.id === species.id).map(s => s.id);
+  for (const invader of here) {
+    const { species, pest } = invader;
+    const attacked = attackedNext(board, state).filter(a => a.by.species.id === species.id);
+    const smothered = attacked.map(a => a.id);
+    if (pest) {
+      const eaters = eatersOf(state.patch, invader);
+      const kills = attacked.length > 0 ? `Will kill ${attacked[0].takes} ${attacked.length > 1 ? 'each ' : ''}of ${names(board, smothered)}` : 'Has no tree left to live on';
+      tiles.push({
+        key: species.id,
+        lesson: 'pest',
+        species,
+        icon: '🐛',
+        title: nameOf(board, species.id),
+        text: kills,
+        note: eaters.length >= DRIVES_PEST_OUT ? `${names(board, eaters)} are driving it out`
+          : eaters.length > 0 ? `${names(board, eaters)} keeps it from spreading`
+          : pest.eatenBy.length > 0 ? 'Spreads until something here eats it' : 'No card here eats it',
+        takes: smothered.filter(id => dies.includes(id)),
+        urgent: true,
+      });
+      continue;
+    }
     tiles.push({
       key: species.id,
       lesson: 'invasive',
@@ -68,7 +90,14 @@ function tilesFor(board: Board, state: GameState): Tile[] {
   }
   const coming = board.invaders.find(i => i.arrives > state.turn);
   if (coming && here.length === 0) {
-    tiles.push({ key: coming.species.id, lesson: 'invasive', species: coming.species, icon: '🌿', title: nameOf(board, coming.species.id), text: `Invades ${inTurns(coming.arrives)}. Smothers ${names(board, coming.targets)}` });
+    tiles.push({
+      key: coming.species.id,
+      lesson: coming.pest ? 'pest' : 'invasive',
+      species: coming.species,
+      icon: coming.pest ? '🐛' : '🌿',
+      title: nameOf(board, coming.species.id),
+      text: `Invades ${inTurns(coming.arrives)}. ${coming.pest ? 'Kills' : 'Smothers'} ${names(board, coming.targets)}`,
+    });
   }
 
   const { setback } = board;
@@ -103,7 +132,7 @@ export function Land({ board, state, onMove, only }: { board: Board; state: Game
   return (
     // A new turn starts the row over, so what is urgent is never swiped out of sight
     <section key={state.turn} aria-label="Look after the land" className={single ? 'grid' : '-mx-4 flex snap-x gap-1.5 overflow-x-auto px-4 pb-1'}>
-      {tiles.map(({ key, lesson, species, icon, title, text, takes = [], urgent, action }) => {
+      {tiles.map(({ key, lesson, species, icon, title, text, note, takes = [], urgent, action }) => {
         const leaving = dependOn(board, state.patch, takes).length;
         const impact = leaving > 0 ? `${leaving} animal${leaving === 1 ? '' : 's'} would leave with ${takes.length === 1 ? 'it' : 'them'}` : null;
         const look = `${single ? '' : 'w-[10.25rem] shrink-0 snap-start scroll-ml-4 sm:w-auto sm:flex-1'} flex flex-col rounded-lg border px-2 py-1.5 text-left text-xs leading-4 ${urgent ? 'border-red-300 bg-red-50 text-red-900' : 'border-stone-200 bg-white text-stone-700'}`;
@@ -114,6 +143,7 @@ export function Land({ board, state, onMove, only }: { board: Board; state: Game
               <LearnMore lesson={lesson} species={species} />
             </span>
             <span className="line-clamp-2">{text}</span>
+            {note && <span className="font-semibold">{note}</span>}
             {impact && <span className="font-semibold text-red-800">{impact}</span>}
           </>
         );

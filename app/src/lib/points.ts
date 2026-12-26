@@ -77,9 +77,14 @@ export function pointLines(board: Board, before: Patch, after: Patch, why = new 
   for (const id of thrive) if (!throve.has(id)) lines.push({ points: THRIVING_BONUS, text: `${name(id)} is thriving, with ${THRIVING_AT} or more` });
   for (const id of throve) if (!thrive.has(id)) lines.push({ points: -THRIVING_BONUS, text: `${name(id)} is no longer thriving` });
 
-  for (const { species } of board.invaders) {
-    const spread = (after.cover[species.id] ?? 0) - (before.cover[species.id] ?? 0);
-    if (spread !== 0) lines.push({ points: -spread * COVER_POINTS, text: `${name(species.id)} ${after.cover[species.id] ? (spread === after.cover[species.id] ? (before.regrowing?.[species.id] ? 'grew back, because too little was planted in its place' : 'has invaded') : 'spread') : 'is out'}` });
+  for (const { species, pest } of board.invaders) {
+    const [was, is] = [before.cover[species.id] ?? 0, after.cover[species.id] ?? 0];
+    if (is === was) continue;
+    const what = is === 0 ? (pest ? 'is gone' : 'is out')
+      : is < was ? 'is dying back'
+      : was > 0 ? 'spread'
+      : before.regrowing?.[species.id] ? 'grew back, because too little was planted in its place' : 'has invaded';
+    lines.push({ points: (was - is) * COVER_POINTS, text: `${name(species.id)} ${what}` });
   }
 
   if (after.held && !before.held) lines.push({ points: HELD_BONUS, text: `${board.setback.name} came, and no animal had to leave` });
@@ -125,7 +130,7 @@ export function explainMove(board: Board, before: GameState, after: GameState, m
   return [
     ...pointLines(board, before, after, new Map(lost.map(l => [l.id, l.reason]))),
     ...(note ? [{ text: note, points: null }] : []),
-    // An invasive plant arriving or growing back costs points, so it has its own line already
+    // An invader arriving or growing back costs points, so it has its own line already
     ...after.news.filter(line => !line.includes('has invaded') && !line.includes('grew back')).map(line => ({ text: line.replace(/\.$/, ''), points: null })),
   ];
 }
@@ -224,6 +229,13 @@ export function tipFor(board: Board, state: GameState, goal: Goal): string {
   const lost = state.lost.length;
   if (eaten >= 3 && eaten >= smothered) return `Deer ate ${eaten} plants, and you lost ${lost} species in all. Reduce the herd before it grows to 3, or fence the plants your animals need most.`;
   if (smothered >= 3) return `Invasive plants smothered ${smothered} plants. Pull them out as soon as they arrive: they cost less while they are small.`;
+  const pest = board.invaders.find(i => i.pest && state.lost.some(l => l.reason === `was killed by ${nameOf(board, i.species.id)}`));
+  if (pest) {
+    const name = nameOf(board, pest.species.id);
+    return pest.pest!.eatenBy.length > 0
+      ? `${name} killed your trees. Bring in ${listed(pest.pest!.eatenBy.map(id => nameOf(board, id)))} before it spreads: they eat it.`
+      : `${name} killed your trees, and nothing here eats it. Give the animals that rely on them something else before it comes.`;
+  }
   if (state.volunteers === 0 && goal.end.volunteers > 0) return 'Invite volunteers early. They pay for themselves within five turns.';
   const best = partsOf(scoreOf(board, goal.end.patch, goal.end));
   const [gap] = partsOf(scoreOf(board, state.patch, state)).map(({ id, points }, i) => ({ id, missing: best[i].points - points })).sort((a, b) => b.missing - a.missing);
@@ -245,6 +257,6 @@ export function tipFor(board: Board, state: GameState, goal: Goal): string {
     case 'thriving':
       return `Give animals more than one food, and plant it early. An animal with ${THRIVING_AT} or more is thriving, and earns ${THRIVING_BONUS} extra.`;
     case 'cover':
-      return `Pull out invasive plants before the end. Each step they spread costs ${COVER_POINTS} points.`;
+      return `Pull out invasive plants, and bring in animals that eat a pest. Each step they spread costs ${COVER_POINTS} points.`;
   }
 }

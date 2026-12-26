@@ -29,6 +29,7 @@ describe('where points come from', () => {
   it('adds up to exactly what the score changed by, on every move', () => {
     let losses = 0;
     let held = 0;
+    let killed = 0;
     for (let i = 0; i < puzzles.length; i++) {
       const { board, steps, state } = randomGame(i);
       for (const { before, after, move } of steps) {
@@ -36,6 +37,7 @@ describe('where points come from', () => {
         const change = totalOf(board, after) - totalOf(board, before);
         expect(lines.reduce((sum, l) => sum + (l.points ?? 0), 0)).toBe(change);
         expect(lines.length, 'every move says something').toBeGreaterThan(0);
+        killed += after.lost.slice(before.lost.length).filter(l => l.reason.startsWith('was killed by')).length;
         if (change < 0) losses += 1;
         if (after.held && !before.held) held += 1;
       }
@@ -45,6 +47,7 @@ describe('where points come from', () => {
     }
     expect(losses).toBeGreaterThan(5);
     expect(held).toBeGreaterThan(0);
+    expect(killed, 'pests were part of it').toBeGreaterThan(0);
   });
 
   it('names the food chain, from the plant up', () => {

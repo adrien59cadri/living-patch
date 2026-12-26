@@ -1,8 +1,8 @@
 import type { Move } from './game';
 
-// v11: decks of mostly familiar species, so older scores can't be compared
-const BEST_KEY = 'living-patch-game-v11';
-const PROGRESS_KEY = 'living-patch-game-progress-v11';
+// v12: pests, so older scores can't be compared
+const BEST_KEY = 'living-patch-game-v12';
+const PROGRESS_KEY = 'living-patch-game-progress-v12';
 
 /** Games started today, so a refresh picks up where it left off. */
 interface Progress {

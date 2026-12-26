@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDataset } from '../hooks/useDataset';
 import {
-  AWAY_COST, BITE, COST_PER_STEP, FOOD_EACH, NEW_ANIMALS, NEW_PLANTS, ROOM, ROOM_AWAY, THRIVING_AT, THRIVING_BONUS, COVER_POINTS, CULL_COST, CULL_SIZE, EFFORT_PER_TURN, FENCE_COST, HELD_BONUS, HERD_EATS, PROTECT_COST,
+  AWAY_COST, BITE, COST_PER_STEP, FOOD_EACH, NEW_ANIMALS, NEW_PLANTS, ROOM, ROOM_AWAY, THRIVING_AT, THRIVING_BONUS, COVER_POINTS, CULL_COST, CULL_SIZE, DRIVES_PEST_OUT, EFFORT_PER_TURN, FENCE_COST, HELD_BONUS, HERD_EATS, PROTECT_COST,
   KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, REGROWS_AFTER, STARTING_EFFORT, STEP_POINTS, SWAP_COST, THREATENED_BONUS, TURNS, VOLUNTEER_COST, WISH_BONUS,
   canDo, chainSteps, dailySeed, isOver, nameOf, play, priceOf, replay, startGame, totalOf,
 } from '../lib/game';
@@ -246,7 +246,7 @@ export default function PlayPage() {
             </p>
             <p>
               You have {TURNS} turns. In each one, spend your effort on as much as you like, then <strong>end the turn</strong>: the deer
-              eat, invasive plants spread, and you gain new effort. What you don't spend is kept.
+              eat, invaders spread, and you gain new effort. What you don't spend is kept.
             </p>
             <p className="font-medium text-stone-800">Bring species in</p>
             <ul className="list-disc pl-5">
@@ -275,9 +275,13 @@ export default function PlayPage() {
                 starting with those they like best. Reduce the herd by {CULL_SIZE} for {CULL_COST}, or tap a plant to fence it for {FENCE_COST}.
               </li>
               <li>
-                <strong>Invasive plants</strong> come twice. They smother certain plants and spread each turn, and the longer you wait the more
+                <strong>Invaders</strong> come twice. <strong>Invasive plants</strong> smother certain plants and spread each turn, and the longer you wait the more
                 it takes to pull them out. A pulled plant is back after {REGROWS_AFTER} turns, unless you add a plant to take its place. With {HERD_EATS[0]} deer or more it
                 takes two.
+              </li>
+              <li>
+                <strong>Pests</strong> are insects that kill certain trees, and come instead of a plant on some days. They can't be pulled out. Each turn they
+                spread, unless an animal here eats them: one holds them, {DRIVES_PEST_OUT} drive them out. Without their tree they never settle.
               </li>
               <li>
                 <strong>A setback</strong> comes once, late in the game. You can stop a flood or a drought for {PROTECT_COST}.
@@ -299,7 +303,7 @@ export default function PlayPage() {
               <li>A thriving animal, with {THRIVING_AT} or more: {THRIVING_BONUS} extra. Its number turns gold. That takes more than one food.</li>
               <li>If the setback strikes and no animal has to leave: {HELD_BONUS}. Not if you paid to stop it.</li>
               <li>The wish of the day, if it is true at the end: {WISH_BONUS}. It is always possible.</li>
-              <li>Each step an invasive plant has spread: {COVER_POINTS} less, until it is out.</li>
+              <li>Each step an invasive plant or a pest has spread: {COVER_POINTS} less, until it is gone.</li>
               <li>When a species goes, its points and its links go too.</li>
             </ul>
             <p>

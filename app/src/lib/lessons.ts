@@ -2,7 +2,7 @@
  * What is real behind each part of the game, for those who want to know. Every fact has a source that was
  * checked, and every lesson says what the game makes up. Shown only when asked for.
  */
-export type LessonId = 'deer' | 'invasive' | 'flood' | 'drought' | 'blight' | 'volunteers' | 'keystone' | 'foodweb';
+export type LessonId = 'deer' | 'invasive' | 'pest' | 'flood' | 'drought' | 'blight' | 'volunteers' | 'keystone' | 'foodweb';
 
 export interface Lesson {
   icon: string;
@@ -42,6 +42,23 @@ export const LESSONS: Record<LessonId, Lesson> = {
     sources: [
       { title: 'Penn State: native plants rebound', url: 'https://www.psu.edu/news/research/story/native-forest-plants-rebound-when-invasive-shrubs-are-removed' },
       { title: 'Bourg and others, 2017: deer and invasive plants', url: 'https://doi.org/10.1093/aobpla/plx046' },
+    ],
+  },
+  pest: {
+    icon: '🐛',
+    title: 'Insects that kill trees',
+    real: [
+      'Some insects brought from abroad kill trees here. Emerald ash borer kills ashes, woolly adelgid kills hemlocks, and spongy moth caterpillars can kill oaks after two or three bad years.',
+      'Woodpeckers dig out many ash borer larvae, but are not thought to stop it by themselves.',
+      'Birds and small mammals help keep spongy moth numbers low. Once an outbreak begins, they no longer make much difference.',
+      'Pennsylvania releases beetles from abroad that eat only woolly adelgids.',
+    ],
+    game: 'One kind of animal that eats a pest keeps it from spreading, and two drive it out. Real outbreaks are harder to stop, and real trees take years to die.',
+    sources: [
+      { title: 'Penn State Extension: spongy moth and oaks', url: 'https://extension.psu.edu/spongy-moth-impacts-to-oak-forests-in-pennsylvania' },
+      { title: 'Pennsylvania DCNR: hemlock woolly adelgid', url: 'https://www.pa.gov/agencies/dcnr/conservation/forests-and-tree/insects-and-diseases/hemlock-woolly-adelgid.html' },
+      { title: 'Jennings and others, 2013: woodpeckers and ash borers', url: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3857315/' },
+      { title: 'US Forest Service, 1995: what eats spongy moths', url: 'https://webarchive.library.unt.edu/web/20130216084233/http:/na.fs.fed.us/wv/eis/info_bulletins/info_bull3.pdf' },
     ],
   },
   flood: {

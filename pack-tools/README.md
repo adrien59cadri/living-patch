@@ -142,7 +142,8 @@ A deck is a place to play. Add it to `decks` in the pack that has its guide, fol
 - `grazer`: the animal that multiplies and eats the plants, such as the white-tailed deer.
 
 What else can go wrong is worked out from the guide: an invasive plant is a danger when `suppresses` links say which
-plants it harms. Costs, timing and points are the same for every deck, in the app. A deck needs roughly 90 species with
+plants it harms. An invasive insect with `suppresses` links to trees is a pest, and the animals with `eats` links to it are
+the answer. Only add `suppresses` where a source says the plant is killed or crowded out, not just fed on. Costs, timing and points are the same for every deck, in the app. A deck needs roughly 90 species with
 two links each to make good games. Run the checks in `app/src/lib/__tests__/gameVariety.test.ts` on it before publishing.
 
 ## Adding a pack

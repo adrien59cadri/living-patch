@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   AWAY_COST, BITE, COST_PER_STEP, FOOD_EACH, MOST_DEER, NEW_ANIMALS, NEW_PLANTS, ROOM, THRIVING_AT, THRIVING_BONUS, COVER_POINTS, CULL_COST, CULL_SIZE, EFFORT_PER_TURN, FENCE_COST, HELD_BONUS, HERD_BREEDS_AT, INVADERS_ARRIVE, MOST_COVER, PROTECT_COST,
-  KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, REGROWS_AFTER, SETBACK_STRIKES, STARTING_EFFORT, SWAP_COST, TURNS, VOLUNTEER_COST,
-  birthsOf, buildBoard, buildPuzzle, canAdd, countOf, diesNext, roomFor, canDo, chainSteps, costOf, dailySeed, dependOn, eatenNext, isOver, isPlant, lostNext, nameOf, pillarsOf, play, plantsAtRisk, priceOf, replay, scoreOf, starsFor, startGame,
+  DRIVES_PEST_OUT, KEYSTONE_LINKS, PEST_BITE, PILLAR_BONUS, PILLAR_LINKS, REGROWS_AFTER, SETBACK_STRIKES, STARTING_EFFORT, SWAP_COST, TURNS, VOLUNTEER_COST,
+  birthsOf, buildBoard, buildPuzzle, canAdd, countOf, diesNext, roomFor, canDo, chainSteps, costOf, dailySeed, dependOn, eatenNext, isOver, isPlant, lostNext, nameOf, pestEatenBy, pestOf, pillarsOf, play, plantsAtRisk, priceOf, replay, scoreOf, starsFor, startGame,
   WISH_BONUS, totalOf, unlockedBy, unmetNeeds, wishOf, wouldBeHit,
 } from '../game';
 import type { Species } from '../../types';
@@ -234,7 +234,7 @@ describe('boards built from the real data', () => {
     expect(dailySeed(new Date(2026, 0, 5))).toBe('2026-01-05');
   });
 
-  it('bring two different invasive plants and a setback, with time in between, and put something at risk', () => {
+  it('bring two different invaders and a setback, with time in between, and put something at risk', () => {
     expect(INVADERS_ARRIVE[1][0] - INVADERS_ARRIVE[0][1]).toBeGreaterThanOrEqual(2);
     expect(SETBACK_STRIKES[0] - INVADERS_ARRIVE[1][1]).toBeGreaterThanOrEqual(2);
     for (const board of SEEDS.map(boardFor)) {
@@ -391,6 +391,52 @@ describe('pillars of the patch', () => {
       expect([...pillarsOf(board, enough)]).toEqual(['oak']);
       expect(scoreOf(board, enough).total - scoreOf(board, enough).chain - needed).toBe(PILLAR_BONUS);
     }
+  });
+});
+
+describe('a pest', () => {
+  const beetle = makeSpecies('beetle', 'beetle', { status: 'i' });
+  const board: Board = { ...small, invaders: [{ species: beetle, targets: ['oak'], arrives: 4, pest: { eatenBy: ['vole', 'owl'] } }] };
+  const infested = (patch: string[], cover = 1) => at(4, { patch, cover: { beetle: cover }, count: { oak: 12, aster: 12, vole: 4, owl: 2 }, effort: 9 });
+
+  it('comes only where its tree is', () => {
+    expect(play(board, at(3, { patch: ['oak', 'aster'] }), end).cover).toEqual({ beetle: 1 });
+    const spared = play(board, at(3, { patch: ['aster'] }), end);
+    expect(spared.cover).toEqual({});
+    expect(spared.news.join()).toContain('found no tree');
+  });
+
+  it('spreads and kills its tree, leaves others alone, and can not be pulled out', () => {
+    const state = infested(['oak', 'aster']);
+    expect(priceOf(board, state, { type: 'pull', id: 'beetle' })).toBeNull();
+    const next = play(board, state, end);
+    expect(next.cover).toEqual({ beetle: 2 });
+    expect(next.news.join()).toContain(`killed ${PEST_BITE} of your oak`);
+    let later = next;
+    for (let i = 0; i < 3; i++) later = play(board, later, end);
+    expect(later.patch).toEqual(['aster']);
+    expect(later.lost[0].reason).toBe('was killed by beetle');
+    // Without the tree it dies back, and then the tree can return
+    expect(canAdd(board, { ...later, row: ['oak'], cover: { beetle: 1 }, effort: 9 }, 'oak')).toBe(false);
+    for (let i = 0; i < MOST_COVER; i++) later = play(board, later, end);
+    expect(later.cover).toEqual({});
+  });
+
+  it('is held by one animal that eats it, and driven out by more', () => {
+    let held = infested(['oak', 'vole']);
+    for (let i = 0; i < 3; i++) held = play(board, held, end);
+    expect(held).toMatchObject({ cover: { beetle: 1 }, patch: ['oak', 'vole'] });
+    expect(DRIVES_PEST_OUT).toBe(2);
+    const out = play(board, infested(['oak', 'vole', 'owl']), end);
+    expect(out.cover).toEqual({});
+    expect(out.patch).toContain('oak');
+  });
+
+  it('is named on its tree and on what eats it, while it matters', () => {
+    expect(pestOf(board, at(1), 'oak')?.species.id).toBe('beetle');
+    expect(pestEatenBy(board, at(1), 'vole')?.species.id).toBe('beetle');
+    expect(pestEatenBy(board, at(6), 'vole')).toBeUndefined();
+    expect(pestEatenBy(board, at(1), 'aster')).toBeUndefined();
   });
 });
 

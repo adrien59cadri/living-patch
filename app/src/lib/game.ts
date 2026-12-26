@@ -12,7 +12,7 @@ import type { GroupId, Wish, WishKind } from './wishes';
 
 /**
  * Build a Patch: each turn, spend effort on species and on looking after the land, then end the turn and
- * the deer and the invasive plants have theirs, and every species breeds. An animal stays only while something it needs is in the patch. Everything here is worked out from the dataset. The rules and the
+ * the deer and the invaders have theirs, and every species breeds. An animal stays only while something it needs is in the patch. Everything here is worked out from the dataset. The rules and the
  * reasons for them are in docs/game-design.md: keep it in step with this file.
  *
  * The numbers were tuned by simulation: someone who only adds species does much worse than someone
@@ -21,7 +21,7 @@ import type { GroupId, Wish, WishKind } from './wishes';
 
 export const TURNS = 16;
 export const ROW_SIZE = 5;
-/** The first and last turn after which each invasive plant can come, and the setback */
+/** The first and last turn after which each invader can come, and the setback */
 export const INVADERS_ARRIVE = [[2, 4], [7, 9]] as const;
 export const SETBACK_STRIKES = [11, 13] as const;
 
@@ -49,7 +49,11 @@ export const THRIVING_AT = 7;
 export const THRIVING_BONUS = 2;
 /** An invasive plant spreads one step a turn, up to this many. It smothers one plant a turn for each step */
 export const MOST_COVER = 3;
-/** Points lost for each step an invasive plant has spread */
+/** How many a pest takes from each plant it lives on, for every step it has spread */
+export const PEST_BITE = 3;
+/** Animals here that eat a pest: one keeps it from spreading, and this many drive it out */
+export const DRIVES_PEST_OUT = 2;
+/** Points lost for each step an invader has spread */
 export const COVER_POINTS = 2;
 
 /** What looking after the land costs, in effort */
@@ -96,6 +100,8 @@ const STAR_SHARES = [0.35, 0.6, 0.85];
 
 /** The most little-known species in a deck, and among the first cards */
 export const MOST_DISCOVERIES = 5;
+/** An animal that eats the pest of the day is among this many first cards */
+const EATER_WITHIN = 12;
 /** How much more often familiar food is dealt than food most people could only recognise */
 const UNFAMILIAR_ODDS = 3;
 
@@ -125,7 +131,7 @@ export interface Board {
   links: Link[];
   start: string[];
   deck: string[];
-  /** Invasive plants, in the order they come, and the turn after which each does */
+  /** Invasive plants and pests, in the order they come, and the turn after which each does */
   invaders: Invader[];
   setback: Setback;
   /** The setback comes after this many turns */
@@ -140,7 +146,14 @@ export interface Board {
   room?: Record<string, number>;
 }
 
-export interface Invader { species: Species; targets: string[]; arrives: number }
+export interface Invader {
+  species: Species;
+  /** The plants it kills */
+  targets: string[];
+  arrives: number;
+  /** Set for an insect that kills trees. It can't be pulled out: only what eats it keeps it down */
+  pest?: { eatenBy: string[] };
+}
 
 export interface GameState {
   /** Turns already played */
@@ -160,7 +173,7 @@ export interface GameState {
   mostDeer: number;
   /** How often the player reduced the herd */
   culls: number;
-  /** How far each invasive plant has spread, by its ID. Those that are not here are left out */
+  /** How far each invader has spread, by its ID. Those that are not here are left out */
   cover: Record<string, number>;
   /** Invasive plants that were pulled out and may come back: when, and how many plants went in since */
   regrowing: Record<string, { back: number; planted: number }>;
@@ -203,7 +216,7 @@ export interface Score {
   thriving: number;
   held: boolean;
   wished: boolean;
-  /** Steps that invasive plants have spread, each losing points */
+  /** Steps that invaders have spread, each losing points */
   cover: number;
 }
 
@@ -312,7 +325,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   }));
 
   // A different invader each day, so the same one never comes two days running
-  const invadersByDay = local
+  const invaders = local
     .filter(s => s.status === 'i')
     .map(s => ({
       species: s,
@@ -320,11 +333,11 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
         .filter(t => byId.has(t) && PLANT_FORMS.has(byId.get(t)!.form) && !byId.get(t)!.status),
     }))
     .filter(i => i.targets.length > 0);
+  const invadersByDay = invaders.filter(i => PLANT_FORMS.has(i.species.form));
   const firstInvader = dayNumber(seed) ?? Math.floor(random() * invadersByDay.length);
   // Half the list apart, so today's second is not tomorrow's first
-  const coming = [...new Set([0, Math.floor(invadersByDay.length / 2)])]
+  const coming: Omit<Invader, 'arrives'>[] = [...new Set([0, Math.floor(invadersByDay.length / 2)])]
     .flatMap(apart => invadersByDay[(firstInvader + apart) % invadersByDay.length] ?? []);
-  const smothered = new Set(coming.flatMap(i => i.targets));
   const day = dayNumber(seed);
   const { land, setbacks: possible } = lands[(day ?? Math.floor(random() * lands.length)) % lands.length];
   const setting = settingById(land);
@@ -333,6 +346,20 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   const arrivals = INVADERS_ARRIVE.map(between);
   const setbackStrikes = between(SETBACK_STRIKES);
   const atHome = (id: string) => belongsIn(byId.get(id)!.habitat, setting);
+
+  // On some days a pest of the trees of this land takes the place of one invasive plant. Never two days
+  // running, and not each time where there is only one, or it would soon be dull
+  const pests = invaders.filter(i => !PLANT_FORMS.has(i.species.form) && i.targets.some(atHome));
+  const turns = Math.max(2, pests.length);
+  const pest = (day ?? Math.floor(random() * 2)) % 2 === 1
+    ? pests[(day === null ? Math.floor(random() * turns) : Math.floor(day / (2 * lands.length))) % turns] : undefined;
+  if (pest && coming.length > 1) {
+    const { species, targets } = pest;
+    const eatenBy = [...new Set(symbiosis.filter(x => FOOD_VERBS.has(x.verb) && x.targets.includes(species.id)).map(x => x.source))];
+    coming[1] = { species, targets, pest: { eatenBy } };
+    if (random() < 0.5) coming.reverse();
+  }
+  const attacked = new Set(coming.flatMap(i => i.targets));
 
   // The deer are already here, as the herd
   const available = local.filter(s => !s.status && s.id !== grazer);
@@ -379,7 +406,11 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   };
 
   const knownFirst = (ids: string[]) => shuffle(ids).sort((a, b) => Number(isDiscovery(a)) - Number(isDiscovery(b)));
-  for (const { targets } of coming) knownFirst(targets).slice(0, 3).forEach(choose);
+  for (const { targets, pest } of coming) {
+    knownFirst(targets).slice(0, 3).forEach(choose);
+    // There is always an answer to a pest, where nature has one
+    knownFirst((pest?.eatenBy ?? []).filter(id => depth.has(id))).slice(0, DRIVES_PEST_OUT + 1).forEach(choose);
+  }
   const isHit = (id: string) => !!setback.hits?.(byId.get(id)!);
   knownFirst([...plants].filter(isHit)).slice(0, 3).forEach(choose);
   knownFirst([...plants].filter(id => damagedByDeer(id))).slice(0, 4).forEach(choose);
@@ -410,13 +441,14 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   while (spare.length > 0 && (chosen.size < DECK_SIZE || plantCount() < MIN_PLANTS)) chosen.add(spare.shift()!);
   if (plantCount() < STARTING_PLANTS || chosen.size < DECK_SIZE / 2) return null;
 
-  // One starting plant is always at risk from an invasive plant, so its arrival matters.
+  // One starting plant is always at risk from an invader, so its arrival matters. A pest needs a tree to come to
+  const hosts = new Set(coming.filter(i => i.pest).flatMap(i => i.targets));
   const byUse = [...chosen].filter(id => plants.has(id)).sort((a, b) => Number(isDiscovery(a)) - Number(isDiscovery(b)) || feeds(b) - feeds(a));
-  const threatenedPlant = byUse.filter(id => smothered.has(id)).slice(0, 1);
+  const threatenedPlant = byUse.filter(id => (hosts.size > 0 ? hosts : attacked).has(id)).slice(0, 1);
   // And one from the setback
-  const exposedPlant = threatenedPlant.some(isHit) ? [] : byUse.filter(id => isHit(id) && !smothered.has(id)).slice(0, 1);
+  const exposedPlant = threatenedPlant.some(isHit) ? [] : byUse.filter(id => isHit(id) && !attacked.has(id)).slice(0, 1);
   // The rest are plants of this kind of land where possible
-  const others = shuffle(byUse.filter(id => !smothered.has(id) && !exposedPlant.includes(id)).sort((a, b) => Number(atHome(b)) - Number(atHome(a))).slice(0, 7));
+  const others = shuffle(byUse.filter(id => !attacked.has(id) && !exposedPlant.includes(id)).sort((a, b) => Number(atHome(b)) - Number(atHome(a))).slice(0, 7));
   const start = [...threatenedPlant, ...exposedPlant, ...others].slice(0, STARTING_PLANTS);
   // Plants and plant eaters tend to turn up first, hunters later. Little-known species wait until the game is under way.
   const deck = [...chosen]
@@ -424,6 +456,11 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     .map(id => ({ id, at: (isDiscovery(id) ? 0.25 + random() * 0.75 : random()) + depth.get(id)! * 0.08 }))
     .sort((a, b) => a.at - b.at)
     .map(({ id }) => id);
+  // Something that eats a pest is among the first cards, or it would come too late to matter
+  for (const { pest } of coming) {
+    const first = deck.findIndex(id => pest?.eatenBy.includes(id));
+    if (first >= EATER_WITHIN) deck.splice(Math.floor(random() * EATER_WITHIN), 0, ...deck.splice(first, 1));
+  }
 
   const eatenByDeer = new Set(symbiosis.filter(x => x.source === grazer && FOOD_VERBS.has(x.verb)).flatMap(x => x.targets));
   const links = new Map<string, Link>();
@@ -447,7 +484,12 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     links: [...links.values()],
     start,
     deck,
-    invaders: coming.map((i, n) => ({ ...i, targets: i.targets.filter(t => chosen.has(t)), arrives: arrivals[n] })),
+    invaders: coming.map((i, n) => ({
+      ...i,
+      targets: i.targets.filter(t => chosen.has(t)),
+      arrives: arrivals[n],
+      ...(i.pest && { pest: { eatenBy: i.pest.eatenBy.filter(id => chosen.has(id)) } }),
+    })),
     setback,
     setbackStrikes,
     herd: STARTING_HERD,
@@ -542,7 +584,7 @@ export function missingFor(board: Board, state: GameState, id: string): Need[] {
   return critical.length > 0 ? critical : unmet;
 }
 
-/** The invasive plant that is here and would smother this species. */
+/** The invader that is here and would kill this species. */
 export function blockerOf(board: Board, state: GameState, id: string): Invader | undefined {
   return board.invaders.find(i => state.cover[i.species.id] > 0 && i.targets.includes(id));
 }
@@ -712,7 +754,7 @@ export const incomeOf = (state: GameState) => EFFORT_PER_TURN + state.volunteers
 export function priceOf(board: Board, state: GameState, move: Move): number | null {
   switch (move.type) {
     case 'add': return state.row.includes(move.id) && canLive(board, state, move.id) ? costOf(board, state.patch, move.id).total : null;
-    case 'pull': return state.cover[move.id] > 0 ? pullCost(state.cover[move.id]) : null;
+    case 'pull': return state.cover[move.id] > 0 && !board.invaders.find(i => i.species.id === move.id)?.pest ? pullCost(state.cover[move.id]) : null;
     case 'fence': return state.patch.includes(move.id) && board.browsed.has(move.id) && !state.fenced.includes(move.id) ? FENCE_COST : null;
     case 'cull': return state.herd > 0 ? CULL_COST : null;
     case 'volunteer': return state.volunteers < MOST_VOLUNTEERS ? VOLUNTEER_COST + state.volunteers * VOLUNTEER_COST_RISES : null;
@@ -739,16 +781,33 @@ export function eatenNext(board: Board, state: GameState): string[] {
     .slice(0, appetiteOf(state.herd));
 }
 
-/** The plants invasive plants smother at the end of this turn: one for each step they have spread. */
-export function smotheredNext(board: Board, state: GameState): { id: string; by: Invader }[] {
-  return board.invaders.flatMap(by =>
-    state.patch.filter(id => by.targets.includes(id)).slice(0, state.cover[by.species.id] ?? 0).map(id => ({ id, by })));
+/**
+ * What invaders take at the end of this turn. An invasive plant smothers one plant for each step it has
+ * spread. A pest is on all the trees it can live on, and takes more of each the further it has spread.
+ */
+export function attackedNext(board: Board, state: GameState): { id: string; by: Invader; takes: number }[] {
+  return board.invaders.flatMap(by => {
+    const cover = state.cover[by.species.id] ?? 0;
+    const here = cover > 0 ? state.patch.filter(id => by.targets.includes(id)) : [];
+    return by.pest ? here.map(id => ({ id, by, takes: PEST_BITE * cover })) : here.slice(0, cover).map(id => ({ id, by, takes: BITE }));
+  });
 }
 
-/** The plants of which none are left after this turn's deer and invasive plants */
+/** The animals in the patch that eat a pest. */
+export const eatersOf = (patch: string[], { pest }: Invader): string[] => patch.filter(id => pest?.eatenBy.includes(id));
+
+/** Pests that are here or on their way. */
+const activePests = (board: Board, state: GameState) =>
+  board.invaders.filter(i => i.pest && !isOver(state) && (state.cover[i.species.id] > 0 || i.arrives > state.turn));
+/** The pest that kills this plant, and the one this animal eats, if it is here or on its way */
+export const pestOf = (board: Board, state: GameState, id: string) => activePests(board, state).find(i => i.targets.includes(id));
+export const pestEatenBy = (board: Board, state: GameState, id: string) => activePests(board, state).find(i => i.pest!.eatenBy.includes(id));
+
+/** The plants of which none are left after this turn's deer and invaders */
 export function diesNext(board: Board, state: GameState): string[] {
   const taken = new Map<string, number>();
-  for (const id of [...smotheredNext(board, state).map(s => s.id), ...eatenNext(board, state)]) taken.set(id, (taken.get(id) ?? 0) + BITE);
+  for (const { id, takes } of attackedNext(board, state)) taken.set(id, (taken.get(id) ?? 0) + takes);
+  for (const id of eatenNext(board, state)) taken.set(id, (taken.get(id) ?? 0) + BITE);
   return [...taken].filter(([id, n]) => n >= countOf(board, state, id)).map(([id]) => id);
 }
 
@@ -868,21 +927,24 @@ export function play(board: Board, state: GameState, move: Move): GameState {
   return next;
 }
 
-/** What the land does once the player is done: deer eat, invasive plants spread, and what is coming comes. */
+/** What the land does once the player is done: deer eat, invaders spread, and what is coming comes. */
 function endTurn(board: Board, state: GameState): GameState {
   let next: GameState = { ...state, news: [], turn: state.turn + 1, effort: state.effort + incomeOf(state) };
-  const smothered = smotheredNext(board, state);
+  const attacked = attackedNext(board, state);
   const eaten = eatenNext(board, state);
   const dies = diesNext(board, state);
   const bites = [
-    ...smothered.map(({ id, by }) => ({ id, verb: `${nameOf(board, by.species.id)} smothered`, gone: `was smothered by ${nameOf(board, by.species.id)}` })),
-    ...eaten.map(id => ({ id, verb: 'Deer ate', gone: 'was eaten by deer' })),
+    ...attacked.map(({ id, by, takes }) => {
+      const verb = by.pest ? 'killed' : 'smothered';
+      return { id, takes, verb: `${nameOf(board, by.species.id)} ${verb}`, gone: `was ${verb} by ${nameOf(board, by.species.id)}` };
+    }),
+    ...eaten.map(id => ({ id, takes: BITE, verb: 'Deer ate', gone: 'was eaten by deer' })),
   ];
   const count = { ...state.count };
-  for (const { id, verb } of bites) {
-    const left = countOf(board, { count }, id) - BITE;
+  for (const { id, verb, takes } of bites) {
+    const left = countOf(board, { count }, id) - takes;
     count[id] = Math.max(0, left);
-    if (!dies.includes(id)) next.news = [...next.news, `${verb} ${BITE} of your ${nameOf(board, id)}, ${left} left.`];
+    if (!dies.includes(id)) next.news = [...next.news, `${verb} ${takes} of your ${nameOf(board, id)}, ${left} left.`];
   }
   next.count = count;
   next = removeFrom(board, next, dies.map(id => ({ id, reason: bites.find(b => b.id === id)!.gone })));
@@ -890,8 +952,26 @@ function endTurn(board: Board, state: GameState): GameState {
   next = breed(board, next);
 
   next.cover = Object.fromEntries(Object.entries(state.cover).map(([id, c]) => [id, Math.min(MOST_COVER, c + 1)]));
-  for (const { species, arrives } of board.invaders) {
+  for (const invader of board.invaders.filter(i => i.pest && state.cover[i.species.id] > 0)) {
+    const { species, targets } = invader;
+    const eaters = eatersOf(state.patch, invader);
+    const isStarving = !next.patch.some(id => targets.includes(id));
+    const spread = Math.min(MOST_COVER, state.cover[species.id] + (isStarving ? -1 : 1) - eaters.length);
+    if (spread > 0) {
+      next.cover[species.id] = spread;
+      continue;
+    }
+    delete next.cover[species.id];
+    next.news = [...next.news, isStarving
+      ? `${nameOf(board, species.id)} died out, with no tree left to live on.`
+      : `${eaters.map(id => nameOf(board, id)).join(' and ')} ate the last of ${nameOf(board, species.id)}.`];
+  }
+  for (const { species, arrives, pest, targets } of board.invaders) {
     if (next.turn !== arrives) continue;
+    if (pest && !next.patch.some(id => targets.includes(id))) {
+      next.news = [...next.news, `${nameOf(board, species.id)} came by, and found no tree to live on.`];
+      continue;
+    }
     next.cover[species.id] = 1;
     next.news = [...next.news, `${nameOf(board, species.id)} has invaded your patch.`];
   }
@@ -943,7 +1023,7 @@ export function dangersOf(board: Board, state: GameState): Map<string, { icon: s
   return new Map<string, { icon: string; text: string }>([
     ...(isExposed(board, state) ? plantsAtRisk(board, state.patch) : []).map(id => [id, { icon: board.setback.icon, text: `at risk from: ${board.setback.name}` }] as const),
     ...eatenNext(board, state).map(id => [id, { icon: '🦌', text: diesNext(board, state).includes(id) ? 'deer will eat the last of it this turn' : 'deer will thin it this turn' }] as const),
-    ...smotheredNext(board, state).map(({ id }) => [id, { icon: '🥀', text: 'being smothered' }] as const),
+    ...attackedNext(board, state).map(({ id, by }) => [id, by.pest ? { icon: '🐛', text: `${nameOf(board, by.species.id)} is killing it` } : { icon: '🥀', text: 'being smothered' }] as const),
   ]);
 }
 

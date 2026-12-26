@@ -141,7 +141,16 @@ describe('from day to day', () => {
     expect(puzzles.filter(({ goal }) => !goal.end.wished).map(({ board }) => board.seed)).toEqual([]);
   });
 
-  it('brings different invasive plants from one day to the next', () => {
+  it('brings different invaders from one day to the next, and pests on some days', () => {
+    const pestDays = puzzles.filter(({ board }) => board.invaders.some(i => i.pest));
+    const pests = pestDays.map(({ board }) => board.invaders.find(i => i.pest)!);
+    console.info(`days with a pest: ${pestDays.length} of ${DAYS}, different pests: ${new Set(pests.map(p => p.species.id)).size}`);
+    expect(pestDays.length / DAYS).toBeGreaterThan(0.2);
+    expect(pestDays.length / DAYS).toBeLessThan(0.5);
+    expect(new Set(pests.map(p => p.species.id)).size).toBeGreaterThanOrEqual(3);
+    // There is a tree for it to come to, and where nature has an answer it is dealt in time
+    expect(pestDays.filter(({ board }, i) => !pests[i].targets.some(t => board.start.includes(t)))).toEqual([]);
+    expect(pestDays.filter(({ board }, i) => pests[i].pest!.eatenBy.length > 0 && !board.deck.slice(0, 12).some(id => pests[i].pest!.eatenBy.includes(id)))).toEqual([]);
     const invaders = puzzles.map(({ board }) => board.invaders.map(i => i.species.id));
     expect(invaders.filter((ids, i) => i > 0 && ids.some(id => invaders[i - 1].includes(id)))).toEqual([]);
     expect(new Set(invaders.flat()).size).toBeGreaterThanOrEqual(6);

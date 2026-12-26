@@ -1,4 +1,4 @@
-import { THRIVING_AT, birthsOf, blockerOf, countOf, dependOn, roomFor, isKeystone, linksOf, linksToBePillar, missingFor, nameOf, unlockedBy, wouldBeHit } from '../../lib/game';
+import { DRIVES_PEST_OUT, THRIVING_AT, birthsOf, blockerOf, countOf, dependOn, roomFor, isKeystone, linksOf, linksToBePillar, missingFor, nameOf, pestEatenBy, pestOf, unlockedBy, wouldBeHit } from '../../lib/game';
 import { LearnMore } from './LearnMore';
 import type { Board, GameState } from '../../lib/game';
 
@@ -20,12 +20,13 @@ export function Details({ board, state, id }: { board: Board; state: GameState; 
   const offered = !state.patch.includes(id);
   const lets = offered ? unlockedBy(board, state, id) : [];
   const blocker = blockerOf(board, state, id);
+  const [threat, eats] = [pestOf(board, state, id), pestEatenBy(board, state, id)];
   const dependants = offered ? [] : dependOn(board, state.patch, [id]);
   const missing = offered ? missingFor(board, state, id) : [];
   return (
     <div className="space-y-1">
       {!offered && <Numbers board={board} state={state} id={id} />}
-      {offered && blocker && <p>Pull out {nameOf(board, blocker.species.id)} first.</p>}
+      {offered && blocker && <p>{blocker.pest ? `${nameOf(board, blocker.species.id)} is here, and would kill it.` : `Pull out ${nameOf(board, blocker.species.id)} first.`}</p>}
       {missing.map(need => (
         <p key={need.phrase}>
           {need.kind === 'food' ? 'Needs food: ' : "Can't live without "}
@@ -39,6 +40,8 @@ export function Details({ board, state, id }: { board: Board; state: GameState; 
       {!offered && links.length >= linksToBePillar(board, id) && <p>A pillar of your patch, with {links.length} links. <LearnMore lesson="keystone" labelled /></p>}
       {isKeystone(board, id) && (offered || links.length < linksToBePillar(board, id)) && <p>Keystone species: {linksToBePillar(board, id)} links make it a pillar of your patch. <LearnMore lesson="keystone" labelled /></p>}
       {wouldBeHit(board, state, id) && <p>{board.setback.icon} {board.setback.risk}.</p>}
+      {threat && !blocker && <p>🐛 {nameOf(board, threat.species.id)} is on its way, and kills this tree.</p>}
+      {eats && <p>🐛 Eats {nameOf(board, eats.species.id)}. One animal that does keeps it from spreading, and {DRIVES_PEST_OUT} drive it out.</p>}
       {board.browsed.has(id) && !state.fenced.includes(id) && <p>🦌 Deer {board.browsed.get(id) ? 'like this plant best' : 'eat this plant'}.</p>}
       {state.fenced.includes(id) && <p>🛡️ Fenced, so deer can't reach it.</p>}
       {lets.length > 0 && <p>Lets in {lets.map(other => nameOf(board, other)).join(', ')}.</p>}
