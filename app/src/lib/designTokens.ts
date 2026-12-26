@@ -292,7 +292,7 @@ export const SYMBIOSIS_LABELS: Record<string, string> = {
   predation: 'Predation',
   competition: 'Competition',
   commensalism: 'Commensalism',
-  amensalism: 'Amensalism',
+  amensalism: 'Suppression',
   related: 'Related Species',
 };
 

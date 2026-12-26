@@ -269,6 +269,13 @@ describe('Wikipedia Scraper', () => {
       expect(result?.author).toBe('Wikimedia Commons');
     });
 
+    it.each(['/wiki/File:Test.jpg', '//en.wikipedia.org/wiki/File:Test.jpg', 'https://en.wikipedia.org/wiki/File:Test.jpg'])(
+      'finds the file page from %s', async link => {
+        fetchMock.mockResolvedValue({ ok: true, text: async () => mockFilePageWithAuthor });
+        await fetchFilePageAndExtractData(link);
+        expect(fetchMock).toHaveBeenCalledWith('https://en.wikipedia.org/wiki/File:Test.jpg', expect.anything());
+      });
+
     it('should convert relative URLs to absolute Wikimedia URLs', async () => {
       const htmlWithRelativeUrl = `
         <!DOCTYPE html>

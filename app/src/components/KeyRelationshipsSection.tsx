@@ -13,14 +13,14 @@ interface Props {
   taxonomicGroupIds?: Set<string>;
 }
 
-const PRIMARY_ROLES: SymbiosisRole[] = ['mutualism', 'commensalism', 'herbivory', 'predation', 'parasitism'];
-const SECONDARY_ROLES: SymbiosisRole[] = ['competition', 'amensalism'];
+const PRIMARY_ROLES: SymbiosisRole[] = ['mutualism', 'commensalism', 'herbivory', 'predation', 'parasitism', 'amensalism'];
+const SECONDARY_ROLES: SymbiosisRole[] = ['competition'];
 
 export function KeyRelationshipsSection({ related, speciesById, taxonomicGroupIds }: Props) {
   const groups = groupByRole(related);
-  const [expandedRole, setExpandedRole] = useState<SymbiosisRole | null>(
-    () => PRIMARY_ROLES.find(role => groups[role].length > 0) ?? null,
-  );
+  // Several can be open at once, to compare them
+  const [open, setOpen] = useState<SymbiosisRole[]>(() => PRIMARY_ROLES.filter(role => groups[role].length > 0).slice(0, 1));
+  const toggle = (role: SymbiosisRole) => setOpen(open.includes(role) ? open.filter(r => r !== role) : [...open, role]);
   const [showSecondary, setShowSecondary] = useState(false);
 
   const primaryRelations = PRIMARY_ROLES.map(role => ({
@@ -38,7 +38,7 @@ export function KeyRelationshipsSection({ related, speciesById, taxonomicGroupId
   }
 
   const renderRoleRow = (role: SymbiosisRole, entries: RelatedEntry[]) => {
-    const isExpanded = expandedRole === role;
+    const isExpanded = open.includes(role);
     const resolved = resolveRelationGroups(entries, speciesById, taxonomicGroupIds);
     const firstTwo = resolved.slice(0, 2);
     const remainingCount = Math.max(0, resolved.length - 2);
@@ -50,7 +50,8 @@ export function KeyRelationshipsSection({ related, speciesById, taxonomicGroupId
       <div key={role}>
         <div className="flex items-center justify-between">
           <button
-            onClick={() => setExpandedRole(isExpanded ? null : role)}
+            onClick={() => toggle(role)}
+            aria-expanded={isExpanded}
             className="text-left flex-1"
           >
             <div className="flex items-center gap-2 flex-wrap">
@@ -98,7 +99,8 @@ export function KeyRelationshipsSection({ related, speciesById, taxonomicGroupId
             </div>
           </button>
           <button
-            onClick={() => setExpandedRole(isExpanded ? null : role)}
+            onClick={() => toggle(role)}
+            aria-label={`${isExpanded ? 'Close' : 'Open'} ${symbiosisLabel(role)}`}
             className="ml-2 text-xs text-stone-500 hover:text-stone-700 font-medium whitespace-nowrap"
           >
             {isExpanded ? '−' : '+'}
