@@ -92,8 +92,9 @@ export const MIN_CHOICES = 3;
 /** Rules of a new long game. Since 2, a card moves on after a turn in which none was added.
  *  Since 3, a long game has chapters: an ending, and a pond to dig after it.
  *  Since 4, holes to nest in are few, and the player can put up boxes.
- *  Since 5, beavers and the player can dam the creek */
-export const LONG_RULES = 5;
+ *  Since 5, beavers and the player can dam the creek.
+ *  Since 6, links without a source are gone. Older games keep the links they began with (`old_links` in a deck) */
+export const LONG_RULES = 6;
 /** This many beavers build a dam by themselves. While any live here, they keep it up */
 export const BEAVERS_DAM = 4;
 /** The player's own dam: what it costs to build and to mend, how long it holds, and from when it can be mended */
@@ -533,7 +534,8 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   const kindOf = (id: string) => id.split('_')[0];
   const discoveries = () => [...chosen].filter(id => isDiscovery(id)).length;
   /** Most of a deck should be species people know, with a few to discover */
-  const knownAs = (id: string) => (isFamiliar(id) ? 3 : !isDiscovery(id) ? 0 : discoveries() < mostDiscoveries ? 0 : -20);
+  const forFamiliar = isLong && version < 6 ? 3 : 4;
+  const knownAs = (id: string) => (isFamiliar(id) ? forFamiliar : !isDiscovery(id) ? 0 : discoveries() < mostDiscoveries ? 0 : -20);
   const suits = (id: string) => Math.min(3, linksToChosen(id)) + (atHome(id) ? 3 : 0) + knownAs(id)
     - [...chosen].filter(other => kindOf(other) === kindOf(id)).length / 2;
   let animals = shuffle([...depth.keys()].filter(id => needs.has(id)));

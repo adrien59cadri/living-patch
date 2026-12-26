@@ -7,7 +7,8 @@
       "latin_name": "Dryocopus pileatus",
       "form": "woodpecker",
       "diet": [
-        "insectivore"
+        "insectivore",
+        "frugivore"
       ],
       "ecological_role": "carnivore",
       "taxonomic_group": "group_woodpeckers",
@@ -225,7 +226,8 @@
       "latin_name": "Dryobates pubescens",
       "form": "woodpecker",
       "diet": [
-        "insectivore"
+        "insectivore",
+        "frugivore"
       ],
       "ecological_role": "carnivore",
       "taxonomic_group": "group_woodpeckers",
@@ -1469,7 +1471,8 @@
       "latin_name": "Myiarchus crinitus",
       "form": "songbird",
       "diet": [
-        "insectivore"
+        "insectivore",
+        "frugivore"
       ],
       "ecological_role": "carnivore",
       "taxonomic_group": "group_songbirds",
@@ -2748,7 +2751,8 @@
       "latin_name": "Tyrannus tyrannus",
       "form": "songbird",
       "diet": [
-        "insectivore"
+        "insectivore",
+        "frugivore"
       ],
       "ecological_role": "carnivore",
       "functional_description": "Medium-sized flycatcher (8-9 inches) with distinctive black and white plumage and concealed red crown patch (rarely visible). Aggressive and highly territorial — known for chasing larger birds including hawks and crows from their territory. Expert aerial insectivore constantly sallying out to catch insects in flight. Nests in open branches where nests are highly visible. Harsh, buzzing calls are characteristic of open field habitat.",
@@ -2857,7 +2861,8 @@
       "latin_name": "Tachycineta bicolor",
       "form": "songbird",
       "diet": [
-        "insectivore"
+        "insectivore",
+        "frugivore"
       ],
       "ecological_role": "carnivore",
       "functional_description": "Small iridescent blue-green swallow with white underparts. Highly aerial insectivore — constantly in flight hawking small insects and flies. Uses cavities in dead trees and nest boxes. Highly colonial; often nests in small clusters. Important indicator of water quality and healthy insect populations in open habitats.",
@@ -3472,7 +3477,7 @@
       "latin_name": "Vulpes vulpes",
       "form": "mammal",
       "diet": [
-        "carnivore"
+        "omnivore"
       ],
       "ecological_role": "carnivore",
       "taxonomic_group": "group_canids",
@@ -5937,7 +5942,8 @@
       "latin_name": "Colaptes auratus",
       "form": "woodpecker",
       "diet": [
-        "insectivore"
+        "insectivore",
+        "frugivore"
       ],
       "ecological_role": "carnivore",
       "taxonomic_group": "group_woodpeckers",
@@ -6057,7 +6063,7 @@
     {
       "id": "insect_zabulon-skipper",
       "common_name": "Zabulon Skipper",
-      "latin_name": "Poanes zabulon",
+      "latin_name": "Lon zabulon",
       "form": "butterfly",
       "diet": [
         "nectarivore"
@@ -7649,7 +7655,7 @@
       "latin_name": "Urocyon cinereoargenteus",
       "form": "canid",
       "diet": [
-        "carnivore"
+        "omnivore"
       ],
       "ecological_role": "carnivore",
       "taxonomic_group": "group_predatory_mammals",
@@ -7963,7 +7969,7 @@
     {
       "id": "bird_bachmans-sparrow",
       "common_name": "Bachman's Sparrow",
-      "latin_name": "Aimophila aestivalis",
+      "latin_name": "Peucaea aestivalis",
       "form": "songbird",
       "diet": [
         "omnivore"
@@ -8514,7 +8520,8 @@
       "latin_name": "Thryothorus ludovicianus",
       "form": "songbird",
       "diet": [
-        "insectivore"
+        "insectivore",
+        "frugivore"
       ],
       "ecological_role": "carnivore",
       "taxonomic_group": "group_other_birds",
@@ -8775,7 +8782,8 @@
       "latin_name": "Dryobates villosus",
       "form": "woodpecker",
       "diet": [
-        "insectivore"
+        "insectivore",
+        "frugivore"
       ],
       "ecological_role": "carnivore",
       "taxonomic_group": "group_other_birds",
@@ -9172,7 +9180,7 @@
     {
       "id": "reptile_florida-sand-skink",
       "common_name": "Florida Sand Skink",
-      "latin_name": "Neoseps reynoldsi",
+      "latin_name": "Plestiodon reynoldsi",
       "form": "lizard",
       "diet": [
         "insectivore"
@@ -10148,7 +10156,7 @@
     {
       "id": "amphibian_oak-toad",
       "common_name": "Oak Toad",
-      "latin_name": "Bufo quercicus",
+      "latin_name": "Anaxyrus quercicus",
       "form": "toad",
       "diet": [
         "insectivore"
@@ -10800,23 +10808,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Cryptobranchus_alleganiensis"
       },
       "conservation_status": "VU"
-    },
-    {
-      "id": "invertebrate_gopher-tortoise-skipper",
-      "common_name": "Gopher Tortoise Skipper",
-      "latin_name": "Onesiphorus mitchellii",
-      "form": "butterfly",
-      "diet": [
-        "herbivore"
-      ],
-      "ecological_role": "herbivore",
-      "taxonomic_group": "group_insects",
-      "habitat": [
-        "pine_savanna"
-      ],
-      "season": [
-        "year_round"
-      ]
     },
     {
       "id": "invertebrate_florida-harvester-ant",
@@ -15923,7 +15914,8 @@
       "latin_name": "Sayornis phoebe",
       "form": "songbird",
       "diet": [
-        "insectivore"
+        "insectivore",
+        "frugivore"
       ],
       "ecological_role": "carnivore",
       "habitat": [
@@ -16585,7 +16577,8 @@
       "latin_name": "Corthylio calendula",
       "form": "songbird",
       "diet": [
-        "insectivore"
+        "insectivore",
+        "frugivore"
       ],
       "ecological_role": "carnivore",
       "habitat": [
@@ -16683,7 +16676,8 @@
       "latin_name": "Setophaga ruticilla",
       "form": "songbird",
       "diet": [
-        "insectivore"
+        "insectivore",
+        "frugivore"
       ],
       "ecological_role": "carnivore",
       "habitat": [
@@ -17168,7 +17162,7 @@
       "latin_name": "Lepomis gibbosus",
       "form": "fish",
       "diet": [
-        "carnivore"
+        "omnivore"
       ],
       "ecological_role": "carnivore",
       "functional_description": "A bright native sunfish with a red spot behind the gill. The male clears a nest in the gravel and guards it.",

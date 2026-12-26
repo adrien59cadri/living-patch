@@ -80,7 +80,7 @@ test.describe('Species detail page — Pileated Woodpecker', () => {
 
   test('habitat neighbors section shows birds category', async ({ page }) => {
     await page.goto(PILEATED_URL);
-    await expect(page.getByText('Birds')).toBeVisible();
+    await expect(page.getByText('Birds', { exact: true })).toBeVisible();
   });
 });
 

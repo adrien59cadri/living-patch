@@ -250,6 +250,25 @@ export const GuideSchema = z
   })
   .strict();
 
+/**
+ * Links as they were, for long games already begun. A saved game is a list of moves, played again when it is
+ * opened, so it needs the links it was dealt from. These may be wrong: that is why they were changed. Only
+ * games with older rules see them, never the guide.
+ */
+const OldLinksSchema = z
+  .object({
+    /** The last LONG_RULES they are for */
+    until_rules: z.number().int().positive(),
+    /** Links since dropped or changed */
+    links: z.array(z.object({
+      verb: z.enum(INTERACTION_VERB_KEYS), source: TaxonId, targets: z.array(TaxonId).min(1),
+      fulfillment: z.enum(['any', 'all']).optional(), strength: StrengthSchema,
+    }).strict()),
+    /** Links added or changed since: "source verb target,target" */
+    not_yet: z.array(z.string()),
+  })
+  .strict();
+
 /** A place to play: which species of a guide take part, and what can go wrong. The rules themselves are in the app. */
 export const DeckSchema = z
   .object({
@@ -268,6 +287,7 @@ export const DeckSchema = z
     /** The animal that multiplies and eats the plants. It is not a card. */
     grazer: TaxonId,
     species: z.array(TaxonId).min(1),
+    old_links: OldLinksSchema.optional(),
   })
   .strict();
 

@@ -14,8 +14,8 @@ Checked December 2026 against research-grade [iNaturalist](https://www.inaturali
 | Fish of Pennsylvania, 25 most recorded | 7 | 13 |
 | Plants, birds, mammals, insects | | About the same |
 | Spiders, snails and mussels, fungi | Nearly none | Still nearly none |
-| Links without a source, Eastern Pennsylvania | not counted | 70 of 1,197 |
-| Animals without food marked for Maryland to Maine | 102 of 238 | **114 of 250**. Still the largest gap |
+| Links without a source, Eastern Pennsylvania | not counted | None of 1,172. The build now stops on one |
+| Animals without food marked for Maryland to Maine | 102 of 238 | 16 of 180 (an earlier count of 114 here was wrong) |
 
 **By scenario**, counting Eastern Pennsylvania, then with Maryland to Maine added:
 
@@ -126,19 +126,23 @@ Audit of 26 December 2026, over all 559 species and 1,288 pieces of evidence.
 | Check | Result |
 |---|---|
 | Is each scientific name real, and the right kind of life? (GBIF) | Four wrong or out of date, fixed: northern harrier, Cooper's hawk, and two Florida amphibians. The southern toad was fixed just before. **One species, the "gopher tortoise skipper" (Florida draft), is in neither GBIF nor Wikimedia Commons** |
-| Is each quote on the page it cites? | 1,243 of the 1,247 we could check. The other 4 lose a number when read by a program, and were not checked by hand. 15 pages were too busy to open, and 26 pieces of evidence have no quote |
+| Is each quote on the page it cites? | All 1,315 are, checked by program on 26 December 2026. Four had lost a number and were trimmed. 26 more pieces of evidence have no quote |
 | Does a source marked "documented" name both species? | 822 of 843 pairs plainly. The other 21 use a group ("rabbits", "acorns") or a shortened list of predators; the predator lists we looked up do name the animal |
 | Are the birds, mammals, reptiles, amphibians, fish and plants of the two Northeast guides recorded there? (iNaturalist) | All but two rare mammals, Indiana bat and water shrew. Both are rare or hard to see, so that proves nothing |
 | Is each conservation status the IUCN's? (Wikipedia) | 132 missing ones added. Five we already had came from other rating systems or could not be confirmed, and were removed; Indiana bat and rusty patched bumble bee were out of date. The script now accepts only IUCN ratings |
 | Links that contradict diet or kind of life | None. 3 plant eaters that sometimes take animals, each with a source |
 
-**What the audit does not show**: that a quote supports exactly what we claim, or that the 423 links marked "inferred" hold for the species itself.
+**What the audit does not show**: that a quote supports exactly what we claim, or that the links marked "inferred" hold for the species itself.
 
-### What to do, in order
-1. **Source or drop the links without evidence**: 71. Some make strong claims, such as "primary pollinator"
-2. **Food for Maryland to Maine**: 114 of 250 animals have none marked there, though most have a link marked for Pennsylvania
-3. **Norway spruce is marked invasive** without a source. Check the state's list
-4. **Turkey vulture has no food**, because no link word covers eating what is already dead
-5. **No native bullies** (`status: 'nb'`) are marked in any region, though the app has a filter and a Learn section for them
-6. **Florida stays a draft**: 207 species and not one link. The skipper should go unless a source turns up
-7. **Groups we barely have**: spiders, snails, mussels and fungi
+### Done since
+- **Every link now has a source.** Of the 71 without one, 42 were kept: 16 because a page names both species, 26 marked "inferred" because the page speaks of a wider group. 29 were dropped. Some were plainly doubtful: spicebush is pollinated by small bees and flies, not mainly bumble bees, and eastern kingbirds do not hunt moths of the night
+- **Four bumble bee and carpenter bee links added**, from the visitor records of Illinois Wildflowers
+- **Maryland to Maine**: 35 animals had no food marked (the first count, 114, was wrong). Now 16 have none. Most eat things we don't list: plankton, mud, marine worms, or dead animals
+- **Norway spruce** is now "non-native", not "invasive". A copy of the state's invasive plant list does not have it, and no source we found says it spreads harmfully here
+- **The gopher tortoise skipper** is gone from the Florida draft
+
+### What to do next
+1. **Turkey vulture has no food**, because no link word covers eating what is already dead
+2. **No native bullies** (`status: 'nb'`) are marked in any region, though the app has a filter and a Learn section for them
+3. **Florida stays a draft**: 206 species and not one link
+4. **Groups we barely have**: spiders, snails, mussels and fungi

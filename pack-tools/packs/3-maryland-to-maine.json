@@ -918,7 +918,7 @@
         },
         {
           "id": "plant_norway-spruce",
-          "status": "i",
+          "status": "nnna",
           "functional_description": "European spruce widely planted for shelter and timber, with drooping branches and long cones. Seldom spreads far from where it was planted."
         },
         {
@@ -1150,6 +1150,40 @@
         },
         {
           "id": "insect_green-lacewing"
+        },
+        {
+          "id": "insect_black-carpenter-ant",
+          "functional_description": "One of the largest ants in the region. It tunnels in dead wood to nest but does not eat it, and hunts other insects. It is a main food of pileated woodpeckers."
+        },
+        {
+          "id": "insect_fall-field-cricket",
+          "functional_description": "The large black cricket heard chirping from late summer until frost. It eats seeds and small insects on the ground, and is food for many birds and toads."
+        },
+        {
+          "id": "insect_fall-cankerworm",
+          "functional_description": "A native moth whose green inchworms hatch as leaves open in spring, just when songbirds are feeding. The gray adults fly in late fall, and the females have no wings."
+        },
+        {
+          "id": "insect_leaf-shredding-caddisfly",
+          "functional_description": "Young caddisflies live in streams, inside cases they build themselves, and feed on fallen leaves. They turn leaves from the forest into food for fish and salamanders."
+        },
+        {
+          "id": "insect_eastern-treehole-mosquito",
+          "functional_description": "A native mosquito that grows up in water held by holes in trees, where it lives off decaying flowers and leaves. Females bite mostly chipmunks and squirrels."
+        },
+        {
+          "id": "insect_beech-aphid",
+          "functional_description": "Small soft-bodied insects that form colonies on beech leaves and twigs, feeding on plant sap. Produce honeydew (sugary excretion) that attracts ants and other insects. Woolly-aphid forms have waxy white coating. High populations can reduce tree vigor but rarely cause severe damage. Aphids are primary food source for Harvester butterfly larvae through their relationship with attending ants."
+        },
+        {
+          "id": "plant_common-duckweed",
+          "functional_description": "A tiny plant that floats on still water, often covering a pond in green. Ducks and turtles eat it.",
+          "wetland_rating": "OBL"
+        },
+        {
+          "id": "plant_little-bluestem",
+          "functional_description": "A native bunch grass of dry, open ground that turns copper in fall. Grasshoppers and the caterpillars of several skippers feed on it, and small birds eat its seeds in winter.",
+          "wetland_rating": "FACU"
         }
       ],
       "taxonomic_groups": [],

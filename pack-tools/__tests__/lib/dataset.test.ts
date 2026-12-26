@@ -21,6 +21,7 @@ const pack = (id: string, region: Region, species: (string | GuideSpecies)[], de
 });
 const eats = (source: string, target: string, regions: Region[] = ['france']): Interaction => ({
   verb: 'eats', source, targets: [target], regions, strength: 'important', notes: 'n',
+  confidence: 'documented', evidence: [{ title: 't', url: 'https://example.org' }],
 });
 const errorsOf = (taxa: Taxon[], packs: Pack[], links: Interaction[] = []) => checkDataset(taxa, packs, links).errors;
 const a = taxon('bird_a', 'Aus bus');
@@ -48,6 +49,18 @@ describe('the catalogue', () => {
     expect(errorsOf([a, b], packs, [eats('bird_a', 'bird_b')])).toEqual([]);
     expect(errorsOf([a, b], packs, [eats('bird_a', 'bird_b', ['florida'])])[0]).toContain('bird_b is not in the florida guide');
     expect(errorsOf([a, b], packs, [eats('bird_a', 'bird_b'), eats('bird_a', 'bird_b')])[0]).toContain('duplicate interaction in france');
+  });
+
+  it('needs a source for every link', () => {
+    const packs = [pack('p', 'france', ['bird_a', 'bird_b'])];
+    expect(errorsOf([a, b], packs, [{ ...eats('bird_a', 'bird_b'), confidence: undefined, evidence: undefined }])[0]).toContain('has no source');
+  });
+
+  it('points out what does not go together', () => {
+    const packs = [pack('p', 'france', ['bird_a', 'bird_b'])];
+    expect(errorsOf([{ ...a, ecological_role: 'producer' }, b], packs, [eats('bird_a', 'bird_b')])[0]).toContain('a plant does not eat');
+    const warnings = checkDataset([{ ...a, image: undefined, diet: ['insectivore'] }, b], packs, [{ ...eats('bird_a', 'bird_b'), verb: 'eats_fruit' }]).warnings;
+    expect(warnings.some(w => w.includes('is only insectivore'))).toBe(true);
   });
 
   it('accepts a life stage listed on the species and rejects any other', () => {

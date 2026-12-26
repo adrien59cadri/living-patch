@@ -1,4 +1,5 @@
 import type { Deck, Species, Symbiosis } from '../types';
+import { INTERACTION_VERBS } from '../../../pack-tools/lib/interactions';
 import { LONG_RULES, buildBoard, buildPuzzle } from './game';
 import type { Board, Puzzle } from './game';
 import { regionsOf, viewInRegion } from './occurrences';
@@ -16,6 +17,17 @@ export const speciesIn = (deck: Deck, species: Species[]): Species[] => {
   return species.filter(s => recorded.has(s.id) && regionsOf(s).includes(deck.region)).map(s => viewInRegion(s, deck.region));
 };
 
+/** The links a game with these rules was dealt from. Older ones keep theirs, or saved games would no longer play. */
+function linksAt(deck: Deck, symbiosis: Symbiosis[], rules: number): Symbiosis[] {
+  const old = deck.old_links;
+  if (!old || rules > old.until_rules) return symbiosis;
+  const notYet = new Set(old.not_yet);
+  return [
+    ...symbiosis.filter(s => !notYet.has(`${s.source} ${s.verb} ${s.targets.join(',')}`)),
+    ...old.links.map(link => ({ ...link, notes: '', type: INTERACTION_VERBS[link.verb].category })),
+  ];
+}
+
 /** Links recorded in the deck's region, in an order that does not depend on which packs are loaded. */
 function linksIn(deck: Deck, symbiosis: Symbiosis[]): Symbiosis[] {
   const key = (s: Symbiosis) => [s.source, s.verb, ...[...s.targets].sort()].join('|');
@@ -27,16 +39,16 @@ function linksIn(deck: Deck, symbiosis: Symbiosis[]): Symbiosis[] {
 }
 
 /** A game without an end, played with more of the deck. */
-export function longGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string, rules = LONG_RULES): Board | null {
-  const board = buildBoard(speciesIn(deck, species), linksIn(deck, symbiosis), deck, seed, true, rules);
+export function longGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string, rules = LONG_RULES, linksOf = rules): Board | null {
+  const board = buildBoard(speciesIn(deck, species), linksIn(deck, linksAt(deck, symbiosis, linksOf)), deck, seed, true, rules);
   return board && { ...board, rules };
 }
 
 /** A long game in which the player only plants, and animals come by themselves. Being tried out */
 export function wildGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string, rules = LONG_RULES): Board | null {
   // No chapters here yet: simulated players never got as far as an ending
-  const board = longGameIn(deck, species, symbiosis, seed, Math.min(rules, 2));
-  return board && { ...board, animalsCome: true };
+  const board = longGameIn(deck, species, symbiosis, seed, Math.min(rules, 2), rules);
+  return board && { ...board, rules, animalsCome: true };
 }
 
 export function puzzleIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string): Puzzle | null {

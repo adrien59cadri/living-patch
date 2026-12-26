@@ -1,0 +1,50 @@
+import { describe, expect, it } from 'vitest';
+import { hasQuote, isSpeciesName, iucnIn, judgeName, wordsOf } from '../../lib/online-check.js';
+
+describe('finding a quote', () => {
+  const page = wordsOf('<p>Black Bears forage on the <i>flowering spikes</i><sup class="reference">[3]</sup> — after hibernation.</p><script>var no = "secret words"</script>');
+
+  it('looks past markup, footnotes and punctuation', () => {
+    expect(hasQuote(page, 'forage on the flowering spikes - after hibernation')).toBe(true);
+  });
+
+  it('takes an ellipsis for words left out', () => {
+    expect(hasQuote(page, 'Black Bears… after hibernation')).toBe(true);
+  });
+
+  it('misses a quote that was changed, is only in code, or is empty', () => {
+    expect(hasQuote(page, 'Black Bears eat the flowering spikes')).toBe(false);
+    expect(hasQuote(page, 'secret words')).toBe(false);
+    expect(hasQuote(page, '…')).toBe(false);
+  });
+});
+
+describe('judging a name', () => {
+  const frog = { id: 'amphibian_pig-frog', latin_name: 'Lithobates grylio' };
+
+  it('accepts one that is known and of the right kind', () => {
+    expect(judgeName(frog, { matchType: 'EXACT', status: 'ACCEPTED', class: 'Amphibia' })).toBeNull();
+  });
+
+  it('rejects one of another kind of life', () => {
+    expect(judgeName(frog, { matchType: 'EXACT', status: 'ACCEPTED', class: 'Aves' })?.level).toBe('error');
+  });
+
+  it('points out names that are unknown or have changed', () => {
+    expect(judgeName(frog, { matchType: 'HIGHERRANK' })?.level).toBe('warning');
+    expect(judgeName(frog, { matchType: 'EXACT', status: 'SYNONYM', class: 'Amphibia', species: 'Rana grylio' })?.text).toContain('Rana grylio');
+  });
+
+  it('leaves wider groups alone', () => {
+    expect(isSpeciesName('Solidago spp.')).toBe(false);
+    expect(isSpeciesName('Astur cooperii')).toBe(true);
+  });
+});
+
+describe('reading a conservation status', () => {
+  it('takes only the IUCN rating', () => {
+    expect(iucnIn('{{Speciesbox\n| status = VU\n| status_system = IUCN3.1\n}}')).toBe('VU');
+    expect(iucnIn('| status = G3\n| status_system = TNC\n')).toBeNull();
+    expect(iucnIn('no box')).toBeNull();
+  });
+});

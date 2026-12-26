@@ -683,7 +683,7 @@
         },
         {
           "id": "plant_norway-spruce",
-          "status": "i",
+          "status": "nnna",
           "functional_description": "Large evergreen conifer native to Eurasia, commonly planted as ornamental and Christmas tree in NE PA. Pyramidal shape with drooping branches. Produces large cylindrical hanging cones. Non-native but widely cultivated. Less winter-hardy than native White Pine in exposed areas. Provides some wildlife value through seed production."
         },
         {
@@ -2278,7 +2278,189 @@
         "reptile_painted-turtle",
         "reptile_rat-snake",
         "reptile_ringneck-snake"
-      ]
+      ],
+      "old_links": {
+        "until_rules": 5,
+        "links": [
+          {
+            "verb": "pollinates",
+            "source": "insect_native-bumble-bees",
+            "targets": [
+              "plant_spicebush"
+            ],
+            "strength": "critical"
+          },
+          {
+            "verb": "eats_fruit",
+            "source": "bird_cedar-waxwing",
+            "targets": [
+              "plant_spicebush"
+            ],
+            "strength": "incidental"
+          },
+          {
+            "verb": "associates_with",
+            "source": "bird_tree-swallow",
+            "targets": [
+              "bird_barn-swallow"
+            ],
+            "strength": "important"
+          },
+          {
+            "verb": "eats",
+            "source": "bird_red-tailed-hawk",
+            "targets": [
+              "bird_northern-cardinal"
+            ],
+            "strength": "incidental"
+          },
+          {
+            "verb": "eats",
+            "source": "bird_eastern-kingbird",
+            "targets": [
+              "insect_waved-sphinx-moth"
+            ],
+            "strength": "incidental"
+          },
+          {
+            "verb": "competes_with",
+            "source": "mammal_raccoon",
+            "targets": [
+              "mammal_virginia-opossum"
+            ],
+            "strength": "incidental"
+          },
+          {
+            "verb": "forages_on",
+            "source": "bird_pileated-woodpecker",
+            "targets": [
+              "plant_eastern-hemlock"
+            ],
+            "strength": "incidental"
+          },
+          {
+            "verb": "nests_in",
+            "source": "bird_red-tailed-hawk",
+            "targets": [
+              "plant_eastern-hemlock"
+            ],
+            "strength": "incidental"
+          },
+          {
+            "verb": "pollinates",
+            "source": "bird_baltimore-oriole",
+            "targets": [
+              "plant_eastern-columbine"
+            ],
+            "strength": "important"
+          },
+          {
+            "verb": "pollinates",
+            "source": "bird_orchard-oriole",
+            "targets": [
+              "plant_eastern-columbine"
+            ],
+            "strength": "important"
+          },
+          {
+            "verb": "eats_fruit",
+            "source": "mammal_virginia-opossum",
+            "targets": [
+              "plant_black-cherry"
+            ],
+            "strength": "important"
+          },
+          {
+            "verb": "forages_on",
+            "source": "bird_pileated-woodpecker",
+            "targets": [
+              "plant_american-basswood"
+            ],
+            "strength": "important"
+          },
+          {
+            "verb": "shelters_in",
+            "source": "insect_eastern-pondhawk",
+            "targets": [
+              "plant_common-cattail"
+            ],
+            "strength": "important"
+          },
+          {
+            "verb": "shelters_in",
+            "source": "insect_common-whitetail",
+            "targets": [
+              "plant_common-cattail"
+            ],
+            "strength": "important"
+          },
+          {
+            "verb": "eats_seeds",
+            "source": "bird_indigo-bunting",
+            "targets": [
+              "plant_goldenrod"
+            ],
+            "strength": "important"
+          },
+          {
+            "verb": "eats_seeds",
+            "source": "bird_indigo-bunting",
+            "targets": [
+              "plant_new-england-aster"
+            ],
+            "strength": "incidental"
+          },
+          {
+            "verb": "pollinates",
+            "source": "insect_zabulon-skipper",
+            "targets": [
+              "plant_goldenrod"
+            ],
+            "strength": "incidental"
+          },
+          {
+            "verb": "pollinates",
+            "source": "insect_eastern-carpenter-bee",
+            "targets": [
+              "plant_american-basswood"
+            ],
+            "strength": "important"
+          },
+          {
+            "verb": "pollinates",
+            "source": "insect_eastern-carpenter-bee",
+            "targets": [
+              "plant_black-willow"
+            ],
+            "strength": "important"
+          },
+          {
+            "verb": "pollinates",
+            "source": "insect_american-bumble-bee",
+            "targets": [
+              "plant_goldenrod"
+            ],
+            "strength": "critical"
+          },
+          {
+            "verb": "pollinates",
+            "source": "insect_yellow-bumble-bee",
+            "targets": [
+              "plant_foxglove-beardtongue"
+            ],
+            "strength": "important"
+          }
+        ],
+        "not_yet": [
+          "bird_pileated-woodpecker nests_in plant_eastern-hemlock",
+          "insect_eastern-pondhawk shelters_in plant_common-cattail",
+          "insect_common-whitetail shelters_in plant_common-cattail",
+          "insect_american-bumble-bee pollinates plant_goldenrod",
+          "insect_eastern-carpenter-bee pollinates plant_goldenrod",
+          "insect_eastern-carpenter-bee pollinates plant_new-england-aster",
+          "insect_yellow-bumble-bee pollinates plant_new-england-aster"
+        ]
+      }
     },
     {
       "id": "tinicum",
@@ -2419,7 +2601,48 @@
         "reptile_dekays-brownsnake",
         "reptile_garter-snake",
         "reptile_painted-turtle"
-      ]
+      ],
+      "old_links": {
+        "until_rules": 5,
+        "links": [
+          {
+            "verb": "associates_with",
+            "source": "bird_tree-swallow",
+            "targets": [
+              "bird_barn-swallow"
+            ],
+            "strength": "important"
+          },
+          {
+            "verb": "competes_with",
+            "source": "mammal_raccoon",
+            "targets": [
+              "mammal_virginia-opossum"
+            ],
+            "strength": "incidental"
+          },
+          {
+            "verb": "shelters_in",
+            "source": "insect_eastern-pondhawk",
+            "targets": [
+              "plant_common-cattail"
+            ],
+            "strength": "important"
+          },
+          {
+            "verb": "shelters_in",
+            "source": "insect_common-whitetail",
+            "targets": [
+              "plant_common-cattail"
+            ],
+            "strength": "important"
+          }
+        ],
+        "not_yet": [
+          "insect_eastern-pondhawk shelters_in plant_common-cattail",
+          "insect_common-whitetail shelters_in plant_common-cattail"
+        ]
+      }
     }
   ]
 }

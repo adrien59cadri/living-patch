@@ -50,7 +50,30 @@ npm run test:data                        # tests for the tools
 npm run fetch-images -- --only-missing   # fill in photos from Wikipedia
 npm run fetch-conservation-status -- --only-missing
 npm run fetch-names                      # fill in names
+npm run check:online                     # does the data still agree with its sources?
 ```
+
+### Checking the data
+
+`pack:validate` needs no network and runs on every pull request. As well as the format, it stops a link without a
+source and a plant that eats, and warns when a link and a `diet` disagree.
+
+`check:online` compares the data with the outside world, and changes nothing. Name one or more parts to run only those:
+
+| Part | Asks | Wrong when | To look at when |
+|---|---|---|---|
+| `quotes` | the cited pages and PDFs | a quote is not there word for word, or the page is gone | the site shuts out scripts |
+| `names` | GBIF | a bird turns out to be a frog | the name is unknown, misspelt or has changed |
+| `ranges` | iNaturalist | | no confirmed record in the region |
+| `status` | Wikipedia | the IUCN rating differs | no IUCN rating there |
+
+After adding links, `npm run check:online -- quotes --changed main` checks only the new ones. Pages are kept for 30
+days in `pack-tools/.cache`; `--fresh` reads them again. PDFs need `pdftotext` (the poppler-utils package). GitHub runs
+all of it once a month, and from the Actions tab (Check data online). A name on which we knowingly differ from GBIF
+goes in `NAMES_LOOKED_AT` (`lib/online-check.ts`), with the reason.
+
+**What no script can tell:** whether the quote really supports the claim, and whether the verb and strength fit.
+Read those yourself.
 
 The commands that read Wikipedia wait when it answers "too many requests" (429). It asks scripts to say who runs
 them, so put a web page or an address first: `WIKIMEDIA_CONTACT=https://… npm run fetch-images -- --only-missing`.
@@ -127,7 +150,7 @@ Add it to `interactions.json`, or add your region to `regions` if the link is al
 - `strength`: `critical` (can't live here without it), `important`, or `incidental`.
 - `confidence` and `evidence` go together. Use `documented` when the source names both species, and `inferred`
   when it only supports the claim more broadly ("owls", "Asteraceae").
-- **No source? Leave both out.** The app says "No source recorded yet". Never invent one.
+- **No source? Leave the link out.** The build stops on a link without one. Never invent one.
 
 | Category | Verbs |
 |---|---|
