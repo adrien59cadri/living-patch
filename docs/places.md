@@ -17,6 +17,20 @@ In this order. Each brings one new idea the others do not have.
 
 A fifth could be **a mountain brook** in the Poconos: brook trout, hemlock shade, and dams to take out. We have the fish and the trees, but not yet a study with results.
 
+## Scenarios on land we know: marsh, beaver pond, meadow
+Asked for in December 2026. None is built. Each must ask the player for something new.
+
+| Scenario | How it starts | What goes wrong | What is new to do | Ready? |
+|---|---|---|---|---|
+| **Beaver wetland** (fresh water, not tidal) | A beaver dam holds the water, and the patch is wet | **The dam gives way in part**, and the ground dries from the edge. Pond life runs out of room first, then marsh life | Keep the beavers fed and the dam mended, or let it drain and change over to meadow | Best next step. Species are there, and the dam rules exist (`game-design.md`). Needs water in steps (pond, marsh, damp, dry) instead of wet or dry |
+| **Meadow** | A mown lawn, or the floor of a drained beaver pond | Shrubs and trees close in, and mowing at the wrong time harms nests | Choose when and how much to mow or cut | Species are there. Mowing needs a source for the East |
+| **Brackish marsh** | Cordgrass and reed where river and sea mix | Salt comes up the river in a drought, the sea rises, and common reed takes over | Hold the balance between fresh and salt, and clear the reed over several years | Later. Too few species and links yet, see [coverage](knowledge/coverage.md). It belongs to Maryland to Maine, not the Pennypack |
+
+- **The first two are one story**: a beaver pond that drains becomes a meadow. One game could go both ways, which is more than either alone.
+- **Draining in part** fits better than all or nothing. The player sees it coming, and can still choose what to save.
+- **Common reed**: in eight Chesapeake subestuaries, years of treatment cut it back and native plants recovered, but the treated places still differed from natural ones after five years ([2023 study](https://doi.org/10.1002/ecs2.4392), A, abstract). A good base for the brackish rules.
+- **Still to find**: a study of what grows where a beaver pond drains in the East, mowing dates for eastern meadows, and salt in the Delaware's marshes.
+
 ## Oysters, mussels and clams
 | Place | What happened | Grade, read | What it teaches |
 |---|---|---|---|

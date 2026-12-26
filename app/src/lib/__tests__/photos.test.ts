@@ -8,6 +8,7 @@ describe('smallPhoto', () => {
     const small = `${commons}/thumb/6/6b/American_Beaver.jpg/250px-American_Beaver.jpg`;
     expect(smallPhoto(`${commons}/6/6b/American_Beaver.jpg`)).toBe(small);
     expect(smallPhoto(`${commons}/thumb/6/6b/American_Beaver.jpg/960px-American_Beaver.jpg`)).toBe(small);
+    expect(smallPhoto('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/American_Beaver.jpg/960px-American_Beaver.jpg')).toBe(small);
   });
 
   it('leaves other addresses alone', () => {
