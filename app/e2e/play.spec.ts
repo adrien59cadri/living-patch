@@ -69,3 +69,22 @@ test.describe('on a phone', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 });
+
+test('a species can be read about before adding it, without using a turn', async ({ page }) => {
+  await page.goto('/#/play');
+  const card = page.getByRole('region', { name: 'Choose one' }).getByRole('listitem').filter({ has: page.getByRole('button', { name: /^Add / }) }).first();
+  const name = (await card.getByRole('button', { name: /^Add / }).getAttribute('aria-label'))!.match(/^Add (.*) for/)![1];
+
+  await card.getByText('Read about it').click();
+  const sheet = page.getByRole('dialog', { name: `About ${name}` });
+  await expect(sheet.getByRole('heading', { name })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(sheet).toBeHidden();
+  await expect(page.getByText('Turn 1 of 10')).toBeVisible();
+
+  await card.getByText('Read about it').click();
+  await sheet.getByRole('button', { name: /^Add to patch/ }).click();
+  await expect(sheet).toBeHidden();
+  await expect(page.getByText('Turn 2 of 10')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Your patch' }).getByRole('button', { name })).toBeVisible();
+});

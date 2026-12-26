@@ -8,6 +8,7 @@ import {
 import type { Board, GameState, Move, Puzzle } from '../lib/game';
 import { readBest, readMoves, readSeed, saveBest, saveMoves, saveSeed } from '../lib/gameStorage';
 import { regionsOf } from '../lib/occurrences';
+import { AboutSheet } from '../components/game/AboutSheet';
 import { Hand } from '../components/game/Hand';
 import { Result } from '../components/game/Result';
 import { ScoreBar } from '../components/game/ScoreBar';
@@ -54,7 +55,6 @@ function Details({ board, state, id }: { board: Board; state: GameState; id: str
   const missing = offered ? missingFor(board, state, id) : [];
   return (
     <div className="space-y-1">
-      <p className="font-medium text-stone-900">{nameOf(board, id)}</p>
       {offered && isBlocked(board, state, id) && <p>Pull out {nameOf(board, board.invader!.species.id)} first.</p>}
       {missing.map(need => (
         <p key={need.phrase}>
@@ -80,13 +80,14 @@ function Game({ puzzle, day }: { puzzle: Puzzle; day: string }) {
   // Only what was just played animates, not a game restored after a refresh
   const [last, setLast] = useState<{ fresh: string | null; gain: Gain } | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
+  const [reading, setReading] = useState<string | null>(null);
   const [best, setBest] = useState(() => readBest(board.seed));
   const { state } = game;
   const top = useRef<HTMLDivElement>(null);
   const over = isOver(state);
   const { total } = scoreOf(board, state.patch, state.held);
   const risk = state.turn < BLIGHT_STRIKES ? plantAtRisk(board, state.patch) : null;
-  const shown = selected && (state.patch.includes(selected) || (!over && state.row.includes(selected))) ? selected : null;
+  const shown = selected && state.patch.includes(selected) ? selected : null;
 
   // Once play starts, give the space above the score to the web
   const started = last !== null;
@@ -125,7 +126,15 @@ function Game({ puzzle, day }: { puzzle: Puzzle; day: string }) {
       <WebView board={board} state={state} risk={risk} fresh={last?.fresh ?? null} selected={shown} onSelect={setSelected} />
 
       <div aria-live="polite" className="rounded-lg bg-stone-100 p-3 text-sm text-stone-800">
-        {shown ? <Details board={board} state={state} id={shown} />
+        {shown ? (
+          <>
+            <p className="mb-1 flex items-baseline justify-between gap-3">
+              <span className="font-medium text-stone-900">{nameOf(board, shown)}</span>
+              <button onClick={() => setReading(shown)} aria-haspopup="dialog" className="shrink-0 text-emerald-700 underline">Read about it</button>
+            </p>
+            <Details board={board} state={state} id={shown} />
+          </>
+        )
           : state.news.length > 0 ? <ul>{state.news.map((line, i) => <li key={i}>{line}</li>)}</ul>
             : 'Tap a species to see its links.'}
       </div>
@@ -136,13 +145,26 @@ function Game({ puzzle, day }: { puzzle: Puzzle; day: string }) {
           <Hand
             board={board}
             state={state}
-            selected={shown}
-            onSelect={setSelected}
+            onRead={setReading}
             onAdd={id => move({ type: 'add', id })}
             onSwap={() => move({ type: 'swap' })}
             onPull={() => move({ type: 'pull' })}
           />
         )}
+
+      {reading && (
+        <AboutSheet
+          key={reading}
+          board={board}
+          state={state}
+          id={reading}
+          over={over}
+          onClose={() => setReading(null)}
+          onAdd={id => { setReading(null); move({ type: 'add', id }); }}
+        >
+          <Details board={board} state={state} id={reading} />
+        </AboutSheet>
+      )}
 
       {state.lost.length > 0 && (
         <section>
@@ -188,6 +210,7 @@ export default function PlayPage() {
             <p className="font-medium text-stone-800">Each turn, do one thing</p>
             <ul className="list-disc pl-5">
               <li><strong>Add</strong> one of the species offered. An animal can only go in if what it needs is already there.</li>
+              <li>Not sure? <strong>Read about it</strong> on any card first. Reading doesn't use a turn.</li>
               <li><strong>Swap all</strong> of them for new ones. This uses a turn.</li>
               <li><strong>Pull out</strong> the invasive plant, once it has arrived. This uses a turn too.</li>
             </ul>

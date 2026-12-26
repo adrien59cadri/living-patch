@@ -20,15 +20,15 @@ function shortReason(board: Board, state: GameState, id: string): string {
 interface Props {
   board: Board;
   state: GameState;
-  selected: string | null;
-  onSelect: (id: string | null) => void;
+  /** Opens the details, without using a turn */
+  onRead: (id: string) => void;
   onAdd: (id: string) => void;
   onSwap: () => void;
   onPull: () => void;
 }
 
 /** The species on offer. Stays at the bottom of the screen, and scrolls sideways. */
-export function Hand({ board, state, selected, onSelect, onAdd, onSwap, onPull }: Props) {
+export function Hand({ board, state, onRead, onAdd, onSwap, onPull }: Props) {
   return (
     <section
       aria-label="Choose one"
@@ -53,11 +53,9 @@ export function Hand({ board, state, selected, onSelect, onAdd, onSwap, onPull }
           return (
             <li
               key={id}
-              className={`flex w-[8.75rem] shrink-0 snap-start scroll-ml-4 flex-col rounded-lg border p-2 ${
-                id === selected ? 'border-emerald-700 ring-1 ring-emerald-700' : 'border-stone-300'
-              } ${playable ? 'bg-white' : 'bg-stone-100'}`}
+              className={`flex w-[8.75rem] shrink-0 snap-start scroll-ml-4 flex-col rounded-lg border border-stone-300 p-2 ${playable ? 'bg-white' : 'bg-stone-100'}`}
             >
-              <button onClick={() => onSelect(id === selected ? null : id)} aria-pressed={id === selected} className="flex flex-1 flex-col text-left">
+              <button onClick={() => onRead(id)} aria-haspopup="dialog" className="flex flex-1 flex-col text-left">
                 <span className="flex items-center gap-2">
                   <Photo board={board} id={id} className={`h-10 w-10 rounded-md text-xl ${playable ? '' : 'grayscale'}`} />
                   <span className="line-clamp-3 text-xs font-medium leading-4 text-stone-900">{name}</span>
@@ -66,6 +64,7 @@ export function Hand({ board, state, selected, onSelect, onAdd, onSwap, onPull }
                   {isThreatened(board.speciesById.get(id)!) && <span className="font-medium text-amber-800">Threatened +{THREATENED_BONUS}. </span>}
                   {shortReason(board, state, id)}
                 </span>
+                <span className="mt-auto pt-1 text-xs font-medium text-emerald-700 underline">Read about it</span>
               </button>
               <button
                 onClick={() => onAdd(id)}
