@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { STEP_POINTS, chainSteps, countOf, dangersOf, isThreatened, isThriving, linksOf, nameOf, pillarsOf } from '../../lib/game';
 import type { Board, GameState } from '../../lib/game';
 import { ROW_HEIGHT, layoutWeb } from '../../lib/webLayout';
@@ -6,6 +7,12 @@ import type { Marks } from '../../lib/points';
 
 const STEP_NAMES = ['Plants and fungi', 'Eat plants', 'Hunters', 'Top hunters'];
 const BAND_COLORS = ['bg-emerald-100', 'bg-lime-50', 'bg-sky-50', 'bg-indigo-50'];
+
+/** From this many species on, a web with every line in it can't be read any more */
+const CROWDED = 24;
+/** Few enough that a bad turn can end them */
+const FEW = 3;
+type Filter = 'all' | 'danger' | 'few' | 'pillars';
 
 interface Props {
   board: Board;
@@ -22,17 +29,32 @@ interface Props {
 
 /** The patch as a food web: photos joined by a line for each link. */
 export function WebView({ board, state, fresh, selected, onSelect, lit = [], points }: Props) {
+  const [chosen, setFilter] = useState<Filter>('all');
   const { patch } = state;
   const steps = chainSteps(board, patch);
-  const { spots, bands, height } = layoutWeb(patch, steps, STEP_POINTS.length - 1);
-  const links = board.links.filter(l => spots.has(l.from) && spots.has(l.to));
   const near = selected ? new Set([selected, ...linksOf(board, patch, selected).flatMap(l => [l.from, l.to])]) : null;
   const dangers = dangersOf(board, state);
   const pillars = pillarsOf(board, patch);
+  const isCrowded = patch.length >= CROWDED;
+  const groups: Record<Filter, string[]> = {
+    all: patch,
+    danger: patch.filter(id => dangers.has(id)),
+    few: patch.filter(id => countOf(board, state, id) <= FEW),
+    pillars: patch.filter(id => pillars.has(id)),
+  };
+  // Back to all of them once a group is empty, or the patch is small again
+  const filter = isCrowded && groups[chosen].length > 0 ? chosen : 'all';
+  // What was just added or tapped always shows, with what a tapped one is linked to
+  const inView = new Set(filter === 'all' ? patch : [...groups[filter], ...(fresh ? [fresh] : []), ...(near ?? [])]);
+  const shown = patch.filter(id => inView.has(id));
+  const { spots, bands, height } = layoutWeb(shown, steps, STEP_POINTS.length - 1);
   // Links have no direction here: a pair is the same either way round
   const pair = (a: string, b: string) => (a < b ? `${a}|${b}` : `${b}|${a}`);
   const scoredLinks = new Set(selected ? [] : lit.flatMap(m => m.links.map(([a, b]) => pair(a, b))));
   const scored = new Set(selected ? [] : lit.flatMap(m => m.species));
+
+  const links = board.links.filter(l => spots.has(l.from) && spots.has(l.to))
+    .filter(l => !isCrowded || filter !== 'all' || [selected, fresh].some(id => id !== null && (l.from === id || l.to === id)) || scoredLinks.has(pair(l.from, l.to)));
 
   if (patch.length === 0) {
     return (
@@ -43,6 +65,25 @@ export function WebView({ board, state, fresh, selected, onSelect, lit = [], poi
   }
 
   return (
+    <>
+    {isCrowded && (
+      <div className="mb-2 space-y-1">
+        <div role="group" aria-label="Show in the patch" className="flex flex-wrap gap-1.5 text-sm">
+          {([['all', 'All'], ['danger', 'In danger'], ['few', 'Few left'], ['pillars', 'Pillars']] as const).map(([id, name]) => (
+            <button
+              key={id}
+              onClick={() => setFilter(id)}
+              aria-pressed={filter === id}
+              disabled={groups[id].length === 0}
+              className={`rounded-full border px-3 py-1.5 ${filter === id ? 'border-emerald-800 bg-emerald-800 text-white' : 'border-stone-300 bg-white text-stone-800 hover:bg-stone-50 disabled:bg-stone-100 disabled:text-stone-600'}`}
+            >
+              {name} {groups[id].length}
+            </button>
+          ))}
+        </div>
+        {filter === 'all' && <p className="text-xs text-stone-600">With this many species, lines only show for the one you tap.</p>}
+      </div>
+    )}
     <section aria-label="Your patch" className="relative overflow-hidden rounded-xl border border-emerald-200" style={{ height }}>
       {bands.map(band => (
         <div key={band.step} className={`absolute inset-x-0 ${BAND_COLORS[band.step]}`} style={{ top: band.top, height: band.height }}>
@@ -69,7 +110,7 @@ export function WebView({ board, state, fresh, selected, onSelect, lit = [], poi
           );
         })}
       </svg>
-      {patch.map(id => {
+      {shown.map(id => {
         const spot = spots.get(id)!;
         const count = linksOf(board, patch, id).length;
         const danger = dangers.get(id);
@@ -120,5 +161,6 @@ export function WebView({ board, state, fresh, selected, onSelect, lit = [], poi
         );
       })}
     </section>
+    </>
   );
 }

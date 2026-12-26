@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { linkWords, isUnhunted, setbackOf, SWAP_COST, THREATENED_BONUS, blockerOf, canAdd, canDo, canLive, costOf, incomeOf, isKeystone, isThreatened, linksOf, lostNext, missingFor, nameOf, pestEatenBy, unlockedBy, wouldBeHit } from '../../lib/game';
+import { linkWords, isUnhunted, setbackOf, SWAP_COST, THREATENED_BONUS, blockerOf, canAdd, canDo, canLive, costOf, incomeOf, isKeystone, isThreatened, linksOf, lostNext, missingFor, movesOnNext, nameOf, pestEatenBy, unlockedBy, wouldBeHit } from '../../lib/game';
 import type { Board, GameState } from '../../lib/game';
 import { ACTION_STYLE } from './actionStyle';
 import { Photo } from './Photo';
@@ -65,6 +65,7 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd }: Props) {
   const losing = lostNext(board, state).length;
   const { setback } = setbackOf(board, state);
   const wish = state.long?.wish ?? board.wish;
+  const leaving = onEnd ? movesOnNext(board, state) : null;
   return (
     <section
       aria-label="Choose one"
@@ -78,12 +79,13 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd }: Props) {
         <div className="flex items-center gap-2">
           {onSwap && <button
             onClick={onSwap}
+            aria-label={`Swap all cards for ${SWAP_COST} effort`}
             disabled={!canDo(board, state, { type: 'swap' })}
-            className={`${ACTION_STYLE} px-3 py-1.5 text-sm`}
+            className={`${ACTION_STYLE} whitespace-nowrap px-3 py-1.5 text-sm`}
           >
-            New cards · {SWAP_COST}
+            Swap all · {SWAP_COST}
           </button>}
-          {onEnd && <button onClick={onEnd} className="rounded-lg bg-stone-800 px-3 py-1.5 text-sm font-medium text-white hover:bg-stone-900">End turn</button>}
+          {onEnd && <button onClick={onEnd} className="whitespace-nowrap rounded-lg bg-stone-800 px-3 py-1.5 text-sm font-medium text-white hover:bg-stone-900">End turn</button>}
         </div>
       </div>
       {onEnd && losing > 0 && (
@@ -91,6 +93,7 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd }: Props) {
           <span aria-hidden="true">⚠️</span> If you end the turn now, {losing === 1 ? '1 species goes' : `${losing} species go`}
         </p>
       )}
+      {state.row.length === 0 && <p className="py-2 text-sm text-stone-600">Every species is in your patch. One that is lost is offered here again after the turn.</p>}
       <ul className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1">
         {state.row.map(id => {
           const playable = canAdd(board, state, id);
@@ -116,6 +119,7 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd }: Props) {
                   {shortReason(board, state, id)}
                 </span>
               </button>
+              {id === leaving && <p className="mt-1 text-xs leading-4 text-stone-600"><span aria-hidden="true">↻ </span>Makes way for a new card if you add nothing this turn</p>}
               <CardLinks board={board} state={state} id={id} />
               <button onClick={() => onRead(id)} aria-haspopup="dialog" aria-label={`Read more about ${name}`} className="mt-auto pt-1 text-left text-xs font-medium text-emerald-700 underline">Read more</button>
               <button

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useDataset } from '../hooks/useDataset';
-import {
+import { LONG_RULES,
   FENCE_COST, canDo, chainSteps, dailySeed, isOver, nameOf, priceOf, totalOf,
 } from '../lib/game';
 import type { Board, GameState, Goal, Move } from '../lib/game';
@@ -12,6 +12,7 @@ import type { Deck } from '../types';
 import { guideBoard } from '../lib/guide';
 import { ACTION_STYLE } from '../components/game/actionStyle';
 import { AboutSheet } from '../components/game/AboutSheet';
+import { debugLogOf } from '../lib/debugLog';
 import { CopyLog } from '../components/game/CopyLog';
 import { Details } from '../components/game/Details';
 import { Guide } from '../components/game/Guide';
@@ -65,7 +66,7 @@ const shelfOfDay = (board: Board, day: string): Shelf => ({
 });
 const longShelf = (board: Board, place: string): Shelf => ({
   read: () => readLong(place)?.moves ?? [],
-  save: moves => saveLong(place, { seed: board.seed, moves }),
+  save: moves => saveLong(place, { seed: board.seed, moves, rules: board.rules }),
   best: () => readLongBest(place),
   saveBest: state => saveLongBest(place, state.long!.wishes),
 });
@@ -88,7 +89,7 @@ function effectOf(board: Board, before: GameState, move: Move, after: GameState,
 }
 
 /** Without a goal it is a long game, which has no stars and no end. */
-function Game({ board, goal, shelf }: { board: Board; goal: Goal | null; shelf: Shelf }) {
+function Game({ board, goal, shelf, place, mode }: { board: Board; goal: Goal | null; shelf: Shelf; place: string; mode: Mode }) {
   const [line, setLine] = useState<Timeline>(() => timelineOf(board, shelf.read()) ?? timelineOf(board, [])!);
   // While watching, the game is played back and can't be changed. `from` is where to return to
   const [watching, setWatching] = useState<{ from: number; playing: boolean } | null>(null);
@@ -102,6 +103,7 @@ function Game({ board, goal, shelf }: { board: Board; goal: Goal | null; shelf: 
   const state = stateAt(line);
   const moves = useMemo(() => movesTo(line), [line]);
   const records = useMemo(() => movesOf(board, moves, board.isLong ? LONG_LOG : Infinity, line.states), [board, moves, line.states]);
+  const details = () => debugLogOf(board, state, { place, mode, seed: board.seed, rules: board.rules, moves });
   const latest = moves.length > 0 && !undone ? records[records.length - 1] : null;
   // The score line the player tapped, to see it alone in the patch. A new move starts over
   const [picked, setPicked] = useState<number | null>(null);
@@ -234,7 +236,7 @@ function Game({ board, goal, shelf }: { board: Board; goal: Goal | null; shelf: 
           <summary className="cursor-pointer font-medium text-emerald-700">Game log: {board.isLong ? 'the latest turns' : 'every turn'}, and where your {total} point{total === 1 ? '' : 's'} come from</summary>
           <div className="mt-2 space-y-4 rounded-lg border border-stone-200 bg-white p-3">
             <ScoreTable board={board} state={state} />
-            <CopyLog board={board} moves={records} />
+            <CopyLog board={board} moves={records} details={details} />
             <TurnList moves={records} />
           </div>
         </details>
@@ -254,7 +256,7 @@ function Game({ board, goal, shelf }: { board: Board; goal: Goal | null; shelf: 
           />
         )
         : over && goal
-        ? <Result board={board} state={state} goal={goal} moves={records} best={best} justFinished={last !== null} onAgain={restart} />
+        ? <Result board={board} state={state} goal={goal} moves={records} details={details} best={best} justFinished={last !== null} onAgain={restart} />
         : (
           <Hand
             board={board}
@@ -321,11 +323,13 @@ export default function PlayPage() {
   const longBoard = useMemo(() => {
     if (!place || !isLong) return null;
     const build = mode === 'wild' ? wildGameIn : longGameIn;
-    return build(place, species, symbiosis, longSeed ?? readLong(shelfId)?.seed ?? newSeed());
+    const saved = readLong(shelfId);
+    if (!saved || (longSeed && longSeed !== saved.seed)) return build(place, species, symbiosis, longSeed ?? newSeed());
+    return build(place, species, symbiosis, saved.seed, saved.rules ?? 1);
   }, [place, shelfId, species, symbiosis, mode, isLong, longSeed]);
   const startLong = () => {
     const seed = newSeed();
-    saveLong(shelfId, { seed, moves: [] });
+    saveLong(shelfId, { seed, moves: [], rules: LONG_RULES });
     setLongSeed(seed);
   };
   const guide = useMemo(() => guideBoard(species, symbiosis), [species, symbiosis]);
@@ -365,8 +369,8 @@ export default function PlayPage() {
       )}
       {!(guided && guide) && longBoard && <NewGame onStart={startLong} />}
       {guided && guide ? <Guide board={guide} onDone={endGuide} />
-        : longBoard ? <Game key={`${mode}/${longBoard.seed}`} board={longBoard} goal={null} shelf={longShelf(longBoard, shelfId)} />
-        : puzzle ? <Game key={puzzle.board.seed} board={puzzle.board} goal={puzzle.goal} shelf={shelfOfDay(puzzle.board, today)} /> : (
+        : longBoard ? <Game key={`${mode}/${longBoard.seed}`} board={longBoard} goal={null} shelf={longShelf(longBoard, shelfId)} place={place.id} mode={mode} />
+        : puzzle ? <Game key={puzzle.board.seed} board={puzzle.board} goal={puzzle.goal} shelf={shelfOfDay(puzzle.board, today)} place={place.id} mode={mode} /> : (
         <p className="py-8 text-center text-sm text-stone-500">
           The game needs more species. Turn on the 0-base pack in Settings.
         </p>

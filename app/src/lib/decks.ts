@@ -1,5 +1,5 @@
 import type { Deck, Species, Symbiosis } from '../types';
-import { buildBoard, buildPuzzle } from './game';
+import { LONG_RULES, buildBoard, buildPuzzle } from './game';
 import type { Board, Puzzle } from './game';
 import { regionsOf, viewInRegion } from './occurrences';
 
@@ -27,12 +27,14 @@ function linksIn(deck: Deck, symbiosis: Symbiosis[]): Symbiosis[] {
 }
 
 /** A game without an end, played with more of the deck. */
-export const longGameIn = (deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string): Board | null =>
-  buildBoard(speciesIn(deck, species), linksIn(deck, symbiosis), deck, seed, true);
+export function longGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string, rules = LONG_RULES): Board | null {
+  const board = buildBoard(speciesIn(deck, species), linksIn(deck, symbiosis), deck, seed, true);
+  return board && { ...board, rules };
+}
 
 /** A long game in which the player only plants, and animals come by themselves. Being tried out */
-export function wildGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string): Board | null {
-  const board = longGameIn(deck, species, symbiosis, seed);
+export function wildGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string, rules = LONG_RULES): Board | null {
+  const board = longGameIn(deck, species, symbiosis, seed, rules);
   return board && { ...board, animalsCome: true };
 }
 

@@ -51,6 +51,19 @@ export function wishText(wish: Wish, nameOf: (id: string) => string, isLong = fa
   }
 }
 
+/** What counts for a wish, for someone who has not met it before */
+export function wishHelp(wish: Wish, thrivingAt: number): string {
+  switch (wish.kind) {
+    case 'bring': return 'It is among the species still to come. Keep what it needs in your patch.';
+    case 'group': return `Counts the kinds of ${GROUP_NAMES[wish.group]} in your patch, not how many there are of each.`;
+    case 'hunters': return 'A hunter is an animal that eats other animals. Counts the kinds, not how many there are of each.';
+    case 'few_deer': return 'Reduce the herd before it grows past this.';
+    case 'no_cull': return 'Protect plants with fences or a brush wall instead. Counts the kinds of animals.';
+    case 'thriving': return `An animal thrives when there are ${thrivingAt} or more of it. Give it more to eat, and it breeds.`;
+    case 'calm': return 'Starts again each time a species is lost. The warning above your cards says when some are about to go.';
+  }
+}
+
 /** Whether the wish would come true if the game ended like this, and how far along it is. */
 export function wishProgress(wish: Wish, now: Outcome): { met: boolean; text: string } {
   const count = (have: number, need: number) => ({ met: have >= need, text: `${have} of ${need}` });

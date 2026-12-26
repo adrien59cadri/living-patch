@@ -91,8 +91,8 @@ test('several things can be done in a turn, and each says what it did', async ({
   await add.click();
   await expect(move.getByText(`Turn 1: Added ${name}`)).toBeVisible();
   if (Number(cost) < 5) {
-    await page.getByRole('button', { name: /^New cards/ }).click();
-    await expect(move.getByText('Turn 1: Took new cards')).toBeVisible();
+    await page.getByRole('button', { name: /^Swap all cards/ }).click();
+    await expect(move.getByText('Turn 1: Swapped all cards')).toBeVisible();
   }
   await expect(page.getByText('Turn 1 of 16')).toBeVisible();
   await page.getByRole('button', { name: 'End turn' }).click();
@@ -100,6 +100,8 @@ test('several things can be done in a turn, and each says what it did', async ({
   await expect(page.getByText('Turn 2 of 16')).toBeVisible();
 
   await page.getByText(/^Game log: every turn/).click();
+  await page.getByRole('button', { name: 'Copy full details' }).click();
+  await expect(page.getByText(/Copied\. Paste it anywhere|Replay code: /)).toBeVisible();
   await page.getByRole('button', { name: 'Copy log' }).click();
   await expect(page.getByText(/Copied\. Paste it anywhere|Build a Patch \d{4}/)).toBeVisible();
   await expect(page.getByRole('rowheader', { name: 'Food chains' })).toBeVisible();
@@ -341,4 +343,20 @@ test('animals come by themselves, once that way to play is turned on', async ({ 
   await page.reload();
   await expect(page.getByText('Turn 2', { exact: false }).first()).toBeVisible();
   await expect(nearby).toBeVisible();
+});
+
+test('a wish explains itself when tapped', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
+  await page.goto('#/play');
+  await page.getByRole('button', { name: 'Long game' }).click();
+  await page.getByRole('button', { name: /Wish: / }).click();
+  await expect(page.getByText(/Wishes are extra goals/)).toBeVisible();
+});
+
+test('the marsh can be chosen as a place', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
+  await page.goto('#/play');
+  await page.getByRole('combobox').first().selectOption('tinicum');
+  await expect(page.getByText(/in Philadelphia · \d+ species/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'End turn' })).toBeVisible();
 });
