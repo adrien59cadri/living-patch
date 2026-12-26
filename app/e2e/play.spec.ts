@@ -241,6 +241,12 @@ test('the long game has no last turn, and is kept apart from the daily patch', a
   await expect(page.getByText('Turn 19', { exact: false }).first()).toBeVisible();
   await page.reload();
   await expect(page.getByText('Turn 19', { exact: false }).first()).toBeVisible();
+  await page.getByRole('button', { name: 'New game' }).click();
+  await page.getByRole('button', { name: 'Keep playing' }).click();
+  await expect(page.getByText('Turn 19', { exact: false }).first()).toBeVisible();
+  await page.getByRole('button', { name: 'New game' }).click();
+  await page.getByRole('button', { name: 'Start over' }).click();
+  await expect(page.getByText('Turn 19', { exact: false })).toHaveCount(0);
   await page.getByRole('button', { name: "Today's patch" }).click();
   await expect(page.getByText('Turn 1 of 16')).toBeVisible();
 });

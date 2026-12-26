@@ -16,6 +16,7 @@ import { CopyLog } from '../components/game/CopyLog';
 import { Details } from '../components/game/Details';
 import { Guide } from '../components/game/Guide';
 import { Hand } from '../components/game/Hand';
+import { NewGame } from '../components/game/NewGame';
 import { Nearby } from '../components/game/Nearby';
 import { Land } from '../components/game/Land';
 import { Result } from '../components/game/Result';
@@ -321,18 +322,13 @@ export default function PlayPage() {
           ))}
         </div>
       )}
+      {!(guided && guide) && longBoard && <NewGame onStart={startLong} />}
       {guided && guide ? <Guide board={guide} onDone={endGuide} />
         : longBoard ? <Game key={`${mode}/${longBoard.seed}`} board={longBoard} goal={null} shelf={longShelf(longBoard, shelfId)} />
         : puzzle ? <Game key={puzzle.board.seed} board={puzzle.board} goal={puzzle.goal} shelf={shelfOfDay(puzzle.board, today)} /> : (
         <p className="py-8 text-center text-sm text-stone-500">
           The game needs more species. Turn on the 0-base pack in Settings.
         </p>
-      )}
-      {!(guided && guide) && isLong && (
-        <details className="text-xs text-stone-600">
-          <summary className="cursor-pointer">This game is kept until you start another</summary>
-          <button onClick={startLong} className={`${ACTION_STYLE} mt-2 px-3 py-1.5`}>Give up this patch and start a new one</button>
-        </details>
       )}
       {!(guided && guide) && !isLong && <p className="text-xs text-stone-500">
           {seed === today ? "Today's patch is the same for everyone. " : 'This is a practice patch. '}
