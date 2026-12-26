@@ -6,7 +6,7 @@ import {
   canDo, chainSteps, dailySeed, isOver, nameOf, play, priceOf, replay, startGame, totalOf,
 } from '../lib/game';
 import type { Move, Puzzle } from '../lib/game';
-import { isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed } from '../lib/gameStorage';
+import { isNewPlayer, readBest, readMoves, readPlace, readSeed, readSteps, saveBest, saveGame, saveGuideDone, savePlace, saveSeed } from '../lib/gameStorage';
 import { placesFor, puzzleIn } from '../lib/places';
 import type { Place } from '../lib/places';
 import { guideBoard } from '../lib/guide';
@@ -26,6 +26,10 @@ import { movesOf } from '../lib/points';
 import { LearnMore } from '../components/game/LearnMore';
 import { LESSONS } from '../lib/lessons';
 import type { LessonId } from '../lib/lessons';
+import { ShareGame, PasteGame } from '../components/game/ShareGame';
+import { Replay } from '../components/game/Replay';
+import { movesFromSteps } from '../lib/shareCode';
+import type { Action, SharedGame, Step } from '../lib/shareCode';
 import { WishLine } from '../components/game/WishLine';
 import { WebView } from '../components/game/WebView';
 
@@ -56,6 +60,20 @@ function Game({ puzzle, day }: { puzzle: Puzzle; day: string }) {
     const state = replay(board, moves);
     return state ? { state, moves } : { state: startGame(board), moves: [] };
   });
+  // Everything done, for sharing the game. One saved before this was kept has its moves only
+  const [steps, setSteps] = useState<Step[]>(() => {
+    const saved = readSteps(day, board.seed);
+    return movesFromSteps(saved).length === game.moves.length ? saved : game.moves.map(action => ({ action, wait: 0 }));
+  });
+  const lastActed = useRef(0);
+  useEffect(() => { lastActed.current = Date.now(); }, []);
+  const keep = (moves: Move[], action: Action) => {
+    const now = Date.now();
+    const all = [...steps, { action, wait: Math.min(9999999, Math.max(0, Math.round((now - lastActed.current) / 1000))) }];
+    lastActed.current = now;
+    setSteps(all);
+    saveGame(day, board.seed, moves, all);
+  };
   // Only what was just played animates, not a game restored after a refresh
   const [last, setLast] = useState<{ fresh: string | null; gain: Gain } | null>(null);
   const [undone, setUndone] = useState(false);
@@ -96,7 +114,7 @@ function Game({ puzzle, day }: { puzzle: Puzzle; day: string }) {
     setLast({ fresh, gain: { points: after - total, label: after > total ? label : null, key: moves.length } });
     setSelected(null);
     setUndone(false);
-    saveMoves(day, board.seed, moves);
+    keep(moves, m);
     if (isOver(next)) setBest(saveBest(board.seed, after));
   };
 
@@ -109,14 +127,16 @@ function Game({ puzzle, day }: { puzzle: Puzzle; day: string }) {
     setLast({ fresh: null, gain: { points: 0, label: null, key: -1 } });
     setSelected(null);
     setUndone(true);
-    saveMoves(day, board.seed, moves);
+    keep(moves, { type: 'undo' });
   };
 
   const restart = () => {
     setGame({ state: startGame(board), moves: [] });
     setLast(null);
     setSelected(null);
-    saveMoves(day, board.seed, []);
+    setSteps([]);
+    lastActed.current = Date.now();
+    saveGame(day, board.seed, [], []);
   };
 
   return (
@@ -159,12 +179,18 @@ function Game({ puzzle, day }: { puzzle: Puzzle; day: string }) {
             <ScoreTable board={board} state={state} />
             <CopyLog board={board} moves={records} />
             <TurnList moves={records} />
+            <ShareGame seed={board.seed} steps={steps} />
           </div>
         </details>
       )}
 
       {over
-        ? <Result board={board} state={state} goal={goal} moves={records} best={best} justFinished={last !== null} onAgain={restart} />
+        ? (
+          <>
+            <Result board={board} state={state} goal={goal} moves={records} best={best} justFinished={last !== null} onAgain={restart} />
+            <ShareGame seed={board.seed} steps={steps} />
+          </>
+        )
         : (
           <Hand
             board={board}
@@ -206,6 +232,7 @@ export default function PlayPage() {
   const { species, symbiosis } = useDataset();
   const [today] = useState(() => dailySeed(new Date()));
   const [seed, setSeed] = useState(() => readSeed(today));
+  const [replayed, setReplayed] = useState<SharedGame | null>(null);
   const changeSeed = (next: string) => {
     setSeed(next);
     saveSeed(today, next);
@@ -213,6 +240,13 @@ export default function PlayPage() {
   const places = useMemo(() => placesFor(species), [species]);
   const [placeId, setPlaceId] = useState(readPlace);
   const place = places.find(p => p.id === placeId) ?? places[0];
+  // A pasted game, shown step by step in place of your own
+  const watched = useMemo(() => {
+    if (!replayed) return null;
+    const [day, at] = replayed.seed.split('@');
+    const where = places.find((p, i) => (at ? p.id === at : i === 0));
+    return where ? puzzleIn(where, species, symbiosis, day) : null;
+  }, [replayed, places, species, symbiosis]);
   const puzzle = useMemo(() => (place ? puzzleIn(place, species, symbiosis, seed) : null), [place, species, symbiosis, seed]);
   const guide = useMemo(() => guideBoard(species, symbiosis), [species, symbiosis]);
   const [guided, setGuided] = useState(isNewPlayer);
@@ -307,12 +341,12 @@ export default function PlayPage() {
           </div>
         </details>
       </div>
-      {guided && guide ? <Guide board={guide} onDone={endGuide} /> : puzzle ? <Game key={puzzle.board.seed} puzzle={puzzle} day={today} /> : (
+      {replayed ? <Replay key={JSON.stringify(replayed)} game={replayed} puzzle={watched} onClose={() => setReplayed(null)} /> : guided && guide ? <Guide board={guide} onDone={endGuide} /> : puzzle ? <Game key={puzzle.board.seed} puzzle={puzzle} day={today} /> : (
         <p className="py-8 text-center text-sm text-stone-500">
           The game needs more species. Turn on the Northeast PA pack in Settings.
         </p>
       )}
-      {!(guided && guide) && <p className="text-xs text-stone-500">
+      {!replayed && !(guided && guide) && <p className="text-xs text-stone-500">
           {seed === today ? "Today's patch is the same for everyone. " : 'This is a practice patch. '}
           <button
             onClick={() => changeSeed(seed === today ? `practice-${Math.random().toString(36).slice(2, 7)}` : today)}
@@ -321,6 +355,7 @@ export default function PlayPage() {
             {seed === today ? 'Practice on a random patch' : "Back to today's patch"}
           </button>
         </p>}
+      {!replayed && !(guided && guide) && <PasteGame onOpen={game => { setReplayed(game); window.scrollTo(0, 0); }} />}
       <p className="text-xs text-stone-500">
         The links come from this app's data. The rest is simplified: here, only the deer herd ever eats a species away.
       </p>

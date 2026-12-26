@@ -1,8 +1,10 @@
 import type { Move } from './game';
+import type { Step } from './shareCode';
 
 // v8: invasive plants can grow back, so older scores can't be compared
-const BEST_KEY = 'living-patch-game-v8';
-const PROGRESS_KEY = 'living-patch-game-progress-v8';
+export const RULES_VERSION = 8;
+const BEST_KEY = `living-patch-game-v${RULES_VERSION}`;
+const PROGRESS_KEY = `living-patch-game-progress-v${RULES_VERSION}`;
 
 /** Games started today, so a refresh picks up where it left off. */
 interface Progress {
@@ -10,6 +12,8 @@ interface Progress {
   /** The patch on screen */
   seed: string;
   moves: Record<string, Move[]>;
+  /** Everything done in each game, undos and pauses included, for sharing it. Games from before this have none */
+  steps?: Record<string, Step[]>;
 }
 
 function read(key: string): Record<string, unknown> {
@@ -72,7 +76,12 @@ export function saveSeed(day: string, seed: string) {
   write(PROGRESS_KEY, { ...readProgress(day), seed });
 }
 
-export function saveMoves(day: string, seed: string, moves: Move[]) {
+export function readSteps(day: string, seed: string): Step[] {
+  const steps = readProgress(day).steps?.[seed];
+  return Array.isArray(steps) ? steps : [];
+}
+
+export function saveGame(day: string, seed: string, moves: Move[], steps: Step[]) {
   const progress = readProgress(day);
-  write(PROGRESS_KEY, { ...progress, moves: { ...progress.moves, [seed]: moves } });
+  write(PROGRESS_KEY, { ...progress, moves: { ...progress.moves, [seed]: moves }, steps: { ...progress.steps, [seed]: steps } });
 }

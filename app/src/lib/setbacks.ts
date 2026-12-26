@@ -14,6 +14,8 @@ export interface Setback {
   icon: string;
   /** What it does, after its name: "Flood: washes away ..." */
   does: string;
+  /** Why it takes a plant. Left out for the blight, which depends on the patch */
+  why?: string;
   /** Said of a plant it would take */
   risk: string;
   /** Said of a plant it took */
@@ -35,6 +37,7 @@ export const SETBACKS: Record<SetbackId, Setback> = {
   flood: {
     id: 'flood', name: 'Flood', icon: '🌊',
     does: "washes away plants that don't grow by water",
+    why: "it doesn't grow by water, so it is washed away.",
     risk: 'A flood would take it', took: 'was washed away by the flood',
     hits: s => !belongsIn(s.habitat, creek),
     protect: { label: 'Hold the bank with logs', done: 'Logs hold the bank, so the flood will do no harm.' },
@@ -42,6 +45,7 @@ export const SETBACKS: Record<SetbackId, Setback> = {
   drought: {
     id: 'drought', name: 'Drought', icon: '☀️',
     does: 'kills plants that only grow on wet ground',
+    why: 'it only grows on wet ground, so it dries out.',
     risk: 'A drought would kill it', took: 'dried out in the drought',
     hits: s => onlyIn(s.habitat, creek),
     protect: { label: 'Store water', done: 'You have stored water, so the drought will do no harm.' },

@@ -1,6 +1,7 @@
-import { SWAP_COST, THREATENED_BONUS, blockerOf, canAdd, canDo, canLive, costOf, incomeOf, isKeystone, isThreatened, linksOf, lostNext, missingFor, nameOf, unlockedBy, wouldBeHit } from '../../lib/game';
+import { SWAP_COST, THREATENED_BONUS, blockerOf, canAdd, canDo, canLive, costOf, incomeOf, isKeystone, isThreatened, linksOf, missingFor, nameOf, unlockedBy, wouldBeHit } from '../../lib/game';
 import type { Board, GameState } from '../../lib/game';
 import { ACTION_STYLE } from './actionStyle';
+import { Forecast } from './Risks';
 import { Photo } from './Photo';
 
 function shortReason(board: Board, state: GameState, id: string): string {
@@ -30,7 +31,6 @@ interface Props {
 
 /** The species on offer. Stays at the bottom of the screen, and scrolls sideways. */
 export function Hand({ board, state, onRead, onAdd, onSwap, onEnd }: Props) {
-  const losing = lostNext(board, state).length;
   return (
     <section
       aria-label="Choose one"
@@ -52,11 +52,7 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd }: Props) {
           {onEnd && <button onClick={onEnd} className="rounded-lg bg-stone-800 px-3 py-1.5 text-sm font-medium text-white hover:bg-stone-900">End turn</button>}
         </div>
       </div>
-      {onEnd && losing > 0 && (
-        <p className="text-xs font-semibold text-red-800">
-          <span aria-hidden="true">⚠️</span> If you end the turn now, {losing === 1 ? '1 species goes' : `${losing} species go`}
-        </p>
-      )}
+      {onEnd && <Forecast key={state.turn} board={board} state={state} />}
       <ul className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1">
         {state.row.map(id => {
           const playable = canAdd(board, state, id);

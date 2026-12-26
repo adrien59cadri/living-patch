@@ -661,14 +661,28 @@ export function dependOn(board: Board, patch: string[], ids: string[]): string[]
 /** How many plants keep an invasive one out. Where deer are eating, some of the young ones don't make it. */
 export const nativesNeeded = (herd: number) => (appetiteOf(herd) > 0 ? 2 : 1);
 
-/** Everything that goes when this turn ends, if nothing more is done about it. */
-export function lostNext(board: Board, state: GameState): string[] {
-  const now = new Set([...eatenNext(board, state), ...smotheredNext(board, state).map(s => s.id)]);
-  const struck = state.turn + 1 === board.setbackStrikes && isExposed(board, state)
-    ? plantsAtRisk(board, state.patch.filter(id => !now.has(id))) : [];
-  const gone = [...now, ...struck];
-  return [...gone, ...dependOn(board, state.patch, gone)];
+/** The plants taken at the end of this turn by invasive plants and deer. */
+function takenNext(board: Board, state: GameState): { id: string; reason: string }[] {
+  const smothered = smotheredNext(board, state);
+  return [
+    ...smothered.map(({ id, by }) => ({ id, reason: `was smothered by ${nameOf(board, by.species.id)}` })),
+    ...eatenNext(board, state).filter(id => !smothered.some(s => s.id === id)).map(id => ({ id, reason: 'was eaten by deer' })),
+  ];
 }
+
+/** Everything that would go if these species did, them included. */
+export const lossesIf = (board: Board, state: GameState, ids: string[]): Loss[] =>
+  removeFrom(board, { ...state, lost: [] }, ids.map(id => ({ id, reason: '' }))).lost;
+
+/** Everything that goes when this turn ends, and why, if nothing more is done about it. */
+export function lossesNext(board: Board, state: GameState): Loss[] {
+  let next = removeFrom(board, { ...state, lost: [] }, takenNext(board, state));
+  if (state.turn + 1 === board.setbackStrikes && isExposed(board, state)) {
+    next = removeFrom(board, next, plantsAtRisk(board, next.patch).map(id => ({ id, reason: board.setback.took })));
+  }
+  return next.lost;
+}
+export const lostNext = (board: Board, state: GameState): string[] => lossesNext(board, state).map(l => l.id);
 
 /** Remove species, then every animal left without something it needs, and so on. */
 function removeFrom(board: Board, state: GameState, hit: { id: string; reason: string }[]): GameState {
@@ -764,12 +778,7 @@ export function play(board: Board, state: GameState, move: Move): GameState {
 /** What the land does once the player is done: deer eat, invasive plants spread, and what is coming comes. */
 function endTurn(board: Board, state: GameState): GameState {
   let next: GameState = { ...state, news: [], turn: state.turn + 1, effort: state.effort + incomeOf(state) };
-  const smothered = smotheredNext(board, state);
-  const eaten = eatenNext(board, state).filter(id => !smothered.some(s => s.id === id));
-  next = removeFrom(board, next, [
-    ...smothered.map(({ id, by }) => ({ id, reason: `was smothered by ${nameOf(board, by.species.id)}` })),
-    ...eaten.map(id => ({ id, reason: 'was eaten by deer' })),
-  ]);
+  next = removeFrom(board, next, takenNext(board, state));
 
   next.cover = Object.fromEntries(Object.entries(state.cover).map(([id, c]) => [id, Math.min(MOST_COVER, c + 1)]));
   for (const { species, arrives } of board.invaders) {
@@ -813,11 +822,12 @@ export interface Goal {
   stars: number[];
 }
 
-/** The plants in danger, and from what. See lostNext for what happens to the animals. */
+/** The species in danger, and from what. Why, and what helps, is in risks.ts. */
 export function dangersOf(board: Board, state: GameState): Map<string, { icon: string; text: string }> {
   if (isOver(state)) return new Map();
   return new Map<string, { icon: string; text: string }>([
     ...(isExposed(board, state) ? plantsAtRisk(board, state.patch) : []).map(id => [id, { icon: board.setback.icon, text: `at risk from: ${board.setback.name}` }] as const),
+    ...lossesNext(board, state).filter(l => l.after).map(l => [l.id, { icon: '⚠️', text: 'will leave when this turn ends' }] as const),
     ...eatenNext(board, state).map(id => [id, { icon: '🦌', text: 'deer will eat it this turn' }] as const),
     ...smotheredNext(board, state).map(({ id }) => [id, { icon: '🥀', text: 'being smothered' }] as const),
   ]);

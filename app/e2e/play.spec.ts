@@ -226,3 +226,57 @@ test('a species can be read about before adding it, for free', async ({ page }) 
   await expect(page.getByRole('region', { name: 'Your patch' }).getByRole('button', { name })).toBeVisible();
 });
 });
+
+test('a game can be shared as a code and watched step by step, undos included', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
+  await page.goto('/#/play');
+  const add = page.getByRole('button', { name: /^Add .* effort$/ });
+  await add.first().click();
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await add.first().click();
+  // What was done outlives a refresh
+  await page.reload();
+  const endTurn = page.getByRole('button', { name: 'End turn' });
+  for (let turn = 2; turn <= 16; turn++) {
+    await endTurn.click();
+    await expect(page.getByText(`Turn ${turn} of 16`)).toBeVisible();
+  }
+  await endTurn.click();
+  const share = page.getByRole('region', { name: 'Share this game' });
+  await share.getByRole('button', { name: 'Confusing' }).click();
+  await share.getByRole('button', { name: 'Copy the game code' }).click();
+  await expect(share.getByRole('status')).toContainText('Copied');
+  const code = await page.evaluate(() => navigator.clipboard.readText());
+
+  await page.getByText('Watch a shared game').click();
+  await page.getByLabel('Paste its code').fill(code);
+  await page.getByRole('button', { name: 'Watch it' }).click();
+  const shared = page.getByRole('region', { name: 'Shared game' });
+  await expect(shared.getByText('step 0 of 19')).toBeVisible();
+  await expect(shared.getByText('Confusing')).toBeVisible();
+  await shared.getByRole('button', { name: 'Next' }).click();
+  await shared.getByRole('button', { name: 'Next' }).click();
+  await expect(shared.getByText('Took the last move back.')).toBeVisible();
+  await shared.getByLabel('Step').fill('19');
+  await expect(shared.getByText('Finished', { exact: false })).toBeVisible();
+  await shared.getByRole('button', { name: 'Back to my game' }).click();
+  await expect(share).toBeVisible();
+});
+
+test('the warning before a turn ends says what goes and why', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
+  await page.goto('/#/play');
+  const warning = page.getByText(/^If you end the turn now/);
+  for (let turn = 2; turn <= 14 && await warning.count() === 0; turn++) {
+    const add = page.getByRole('button', { name: /^Add .* effort$/ });
+    if (await add.count() > 0) await add.first().click();
+    if (await warning.count() > 0) break;
+    await page.getByRole('button', { name: 'End turn' }).click();
+    await expect(page.getByText(`Turn ${turn} of 16`)).toBeVisible();
+  }
+  await warning.click();
+  await expect(page.getByText(/^(Deer will eat|.* will grow over|.* will take) .*\.$/).first()).toBeVisible();
+  await page.getByRole('region', { name: 'Your patch' }).getByRole('button', { name: /deer will eat it this turn|being smothered|at risk from/ }).first().click();
+  await expect(page.getByRole('region', { name: 'Why it could go' }).getByText('What helps:').first()).toBeVisible();
+});
