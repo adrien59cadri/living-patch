@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   AWAY_COST, COST_PER_STEP, COVER_POINTS, CULL_COST, CULL_SIZE, EFFORT_PER_TURN, FENCE_COST, HELD_BONUS, HERD_GROWS_EVERY, INVADERS_ARRIVE, MOST_COVER, PROTECT_COST,
-  KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, SETBACK_STRIKES, STARTING_EFFORT, SWAP_COST, TURNS, VOLUNTEER_COST,
+  KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, REGROWS_AFTER, SETBACK_STRIKES, STARTING_EFFORT, SWAP_COST, TURNS, VOLUNTEER_COST,
   buildBoard, buildPuzzle, canAdd, canDo, chainSteps, costOf, dailySeed, dependOn, eatenNext, isOver, isPlant, lostNext, nameOf, pillarsOf, play, plantsAtRisk, priceOf, replay, scoreOf, starsFor, startGame,
   WISH_BONUS, totalOf, unlockedBy, unmetNeeds, wishOf, wouldBeHit,
 } from '../game';
@@ -344,6 +344,25 @@ describe('pillars of the patch', () => {
       expect([...pillarsOf(board, enough)]).toEqual(['oak']);
       expect(scoreOf(board, enough).total - scoreOf(board, enough).chain - needed).toBe(PILLAR_BONUS);
     }
+  });
+});
+
+describe('an invasive plant that was pulled out', () => {
+  const vine = small.speciesById.get('vine')!;
+  const board: Board = { ...small, invaders: [{ species: vine, targets: [], arrives: 1 }] };
+  const pulled = (herd: number) => play(board, at(2, { patch: [], herd, cover: { vine: 1 }, effort: 9, row: ['oak', 'aster'], deck: [] }), { type: 'pull', id: 'vine' });
+  const endTurns = (from: GameState, count: number) => Array.from({ length: count }).reduce<GameState>(s => play(board, s, end), from);
+
+  it('grows back when nothing is planted', () => {
+    expect(endTurns(pulled(0), REGROWS_AFTER - 1).cover).toEqual({});
+    expect(endTurns(pulled(0), REGROWS_AFTER).cover).toEqual({ vine: 1 });
+  });
+
+  it('stays out for good once natives take its place, which takes two where deer eat', () => {
+    const one = (herd: number) => play(board, pulled(herd), { type: 'add', id: 'oak' });
+    expect(endTurns(one(0), REGROWS_AFTER + 2).cover).toEqual({});
+    expect(endTurns(one(4), REGROWS_AFTER).cover).toEqual({ vine: 1 });
+    expect(endTurns(play(board, one(4), { type: 'add', id: 'aster' }), REGROWS_AFTER).cover).toEqual({});
   });
 });
 

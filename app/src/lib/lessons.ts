@@ -35,11 +35,13 @@ export const LESSONS: Record<LessonId, Lesson> = {
     title: 'Why invasive plants are pulled out',
     real: [
       'An invasive plant comes from elsewhere, spreads fast and crowds out the plants that local animals live on.',
+      'Deer make it harder. In a five-year study in Maryland and Virginia, young oaks increased only where invasive plants were removed and deer were kept out.',
       'Pulling once is rarely the end of it. In a wood at Penn State, invasive shrubs were removed again and again for seven years. Native plants then came back in greater numbers than in parts that were hardly invaded.',
     ],
-    game: 'Here an invasive plant that is pulled out stays away.',
+    game: 'One or two new plants are enough to keep an invasive plant out, and it returns after a set number of turns. Real restoration takes years of repeated work.',
     sources: [
       { title: 'Penn State: native plants rebound', url: 'https://www.psu.edu/news/research/story/native-forest-plants-rebound-when-invasive-shrubs-are-removed' },
+      { title: 'Bourg and others, 2017: deer and invasive plants', url: 'https://doi.org/10.1093/aobpla/plx046' },
     ],
   },
   flood: {

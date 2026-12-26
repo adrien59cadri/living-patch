@@ -1,4 +1,4 @@
-import { appetiteOf, canDo, dependOn, eatenNext, incomeOf, isExposed, nameOf, plantsAtRisk, priceOf, smotheredNext } from '../../lib/game';
+import { appetiteOf, canDo, dependOn, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, smotheredNext } from '../../lib/game';
 import { ACTION_STYLE } from './actionStyle';
 import { LearnMore } from './LearnMore';
 import type { LessonId } from '../../lib/lessons';
@@ -52,6 +52,17 @@ function tilesFor(board: Board, state: GameState): Tile[] {
       takes: smothered,
       urgent: true,
       action: { label: 'Pull out', move: { type: 'pull', id: species.id } },
+    });
+  }
+  for (const [id, { back, planted }] of Object.entries(state.regrowing)) {
+    const more = nativesNeeded(state.herd) - planted;
+    tiles.push({
+      key: id,
+      lesson: 'invasive',
+      species: board.speciesById.get(id) ?? board.invaders.find(i => i.species.id === id)?.species,
+      icon: '🌱',
+      title: `${nameOf(board, id)}: out`,
+      text: more > 0 ? `Back ${inTurns(back)}. Add ${more} plant${more === 1 ? '' : 's'} to stop it` : 'Natives are taking its place',
     });
   }
   const coming = board.invaders.find(i => i.arrives > state.turn);

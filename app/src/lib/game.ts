@@ -66,6 +66,8 @@ const THREATENED = new Set(['VU', 'EN', 'CR']);
 export const THREATENED_BONUS = 2;
 export const HELD_BONUS = 10;
 export const WISH_BONUS = 10;
+/** An invasive plant that was pulled out is back after this many turns, unless enough natives were planted since */
+export const REGROWS_AFTER = 4;
 /** A species with this many links in the patch is one of its pillars. A keystone species needs fewer */
 export const PILLAR_LINKS = 5;
 export const KEYSTONE_LINKS = 3;
@@ -135,6 +137,8 @@ export interface GameState {
   culls: number;
   /** How far each invasive plant has spread, by its ID. Those that are not here are left out */
   cover: Record<string, number>;
+  /** Invasive plants that were pulled out and may come back: when, and how many plants went in since */
+  regrowing: Record<string, { back: number; planted: number }>;
   /** Plants the deer can't reach */
   fenced: string[];
   /** Each adds 1 effort a turn */
@@ -412,6 +416,7 @@ export function startGame(board: Board): GameState {
     mostDeer: board.herd,
     culls: 0,
     cover: {},
+    regrowing: {},
     fenced: [],
     volunteers: 0,
     lost: [],
@@ -653,6 +658,9 @@ export function dependOn(board: Board, patch: string[], ids: string[]): string[]
   }
 }
 
+/** How many plants keep an invasive one out. Where deer are eating, some of the young ones don't make it. */
+export const nativesNeeded = (herd: number) => (appetiteOf(herd) > 0 ? 2 : 1);
+
 /** Everything that goes when this turn ends, if nothing more is done about it. */
 export function lostNext(board: Board, state: GameState): string[] {
   const now = new Set([...eatenNext(board, state), ...smotheredNext(board, state).map(s => s.id)]);
@@ -722,6 +730,9 @@ export function play(board: Board, state: GameState, move: Move): GameState {
   switch (move.type) {
     case 'add': {
       next.patch = [...state.patch, move.id];
+      if (isPlant(board.speciesById.get(move.id)!)) {
+        next.regrowing = Object.fromEntries(Object.entries(state.regrowing).map(([id, r]) => [id, { ...r, planted: r.planted + 1 }]));
+      }
       // The new card takes the place of the old one, so the rest of the row stays put.
       const kept = state.row.filter(id => id !== move.id);
       const [card] = drawCards(board, next, kept, state.deck, 1);
@@ -737,6 +748,7 @@ export function play(board: Board, state: GameState, move: Move): GameState {
     }
     case 'pull':
       next.cover = Object.fromEntries(Object.entries(state.cover).filter(([id]) => id !== move.id));
+      next.regrowing = { ...state.regrowing, [move.id]: { back: state.turn + REGROWS_AFTER, planted: 0 } };
       break;
     case 'fence': next.fenced = [...state.fenced, move.id]; break;
     case 'cull':
@@ -764,6 +776,17 @@ function endTurn(board: Board, state: GameState): GameState {
     if (next.turn !== arrives) continue;
     next.cover[species.id] = 1;
     next.news = [...next.news, `${nameOf(board, species.id)} has invaded your patch.`];
+  }
+  next.regrowing = {};
+  for (const [id, growth] of Object.entries(state.regrowing)) {
+    if (growth.planted >= nativesNeeded(state.herd)) {
+      next.news = [...next.news, `Native plants took the place of ${nameOf(board, id)}, so it won't be back.`];
+    } else if (next.turn >= growth.back) {
+      next.cover[id] = 1;
+      next.news = [...next.news, `${nameOf(board, id)} grew back, because too little was planted in its place.`];
+    } else {
+      next.regrowing[id] = growth;
+    }
   }
   if (next.turn % HERD_GROWS_EVERY === 0 && next.herd < MOST_DEER) next.herd += 1;
 
@@ -825,7 +848,7 @@ const MOST_ACTIONS = 5;
 export function bestGame(board: Board, from: GameState, width: number): GameState {
   type Entry = { state: GameState; worth: number };
   const best = (entries: Iterable<Entry>, count: number) => [...entries].sort((a, b) => b.worth - a.worth).slice(0, count);
-  const keyOf = (s: GameState) => [[...s.patch].sort(), s.row, s.effort, s.herd, Object.entries(s.cover), s.fenced, s.volunteers, s.isProtected, s.held, wishOf(board, s)?.met].join('|');
+  const keyOf = (s: GameState) => [[...s.patch].sort(), s.row, s.effort, s.herd, Object.entries(s.cover), JSON.stringify(s.regrowing), s.fenced, s.volunteers, s.isProtected, s.held, wishOf(board, s)?.met].join('|');
   let games = [from];
   while (!isOver(games[0])) {
     const ended = new Map<string, Entry>();
