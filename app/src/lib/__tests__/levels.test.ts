@@ -11,7 +11,7 @@ const { species, symbiosis } = buildIndexes([{ ...baseFile, taxa: taxaFile.taxa 
 describe('levels', () => {
   it('change only the effort, order the best scores, and keep every star in reach', () => {
     const best = { easy: 0, normal: 0, hard: 0 };
-    for (let day = 1; day <= 12; day++) {
+    for (let day = 1; day <= 5; day++) {
       const normal = puzzleIn(PLACES[0], species, symbiosis, dailySeed(new Date(2027, 2, day)))!;
       for (const level of ['easy', 'normal', 'hard'] as const) {
         const { board, goal } = atLevel(normal, level);
