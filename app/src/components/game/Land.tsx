@@ -43,6 +43,8 @@ function tilesFor(board: Board, state: GameState): Tile[] {
       !state.long?.hasDeerFence && isWalled(state) ? `Brush wall for ${state.wallUntil - state.turn} more turn${state.wallUntil - state.turn === 1 ? '' : 's'}` : null,
       state.long?.hasDeerFence ? 'Fenced off for good' : null,
       state.isHunted ? 'Yearly hunt arranged' : null,
+      // Say what is coming, or its absence looks like a fault
+      board.chapters && !state.isHunted && priceOf(board, state, { type: 'hunt' }) === null ? 'You can arrange a yearly hunt from chapter 2' : null,
     ].filter(Boolean).join('. ') || undefined,
     text: isWalled(state) || state.long?.hasDeerFence ? 'They can\'t get through' : eaten.length > 0 ? `Will eat ${BITE} ${eaten.length > 1 ? 'each ' : ''}of ${names(board, eaten)}`
       : appetiteOf(state.herd) > 0 ? 'Nothing here they can reach' : 'Too few to do harm yet',
