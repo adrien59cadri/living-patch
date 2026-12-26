@@ -40,10 +40,11 @@ function tilesFor(board: Board, state: GameState): Tile[] {
     icon: '🦌',
     title: `${state.herd} deer`,
     note: [
-      isWalled(state) ? `Brush wall for ${state.wallUntil - state.turn} more turn${state.wallUntil - state.turn === 1 ? '' : 's'}` : null,
+      !state.long?.hasDeerFence && isWalled(state) ? `Brush wall for ${state.wallUntil - state.turn} more turn${state.wallUntil - state.turn === 1 ? '' : 's'}` : null,
+      state.long?.hasDeerFence ? 'Fenced off for good' : null,
       state.isHunted ? 'Yearly hunt arranged' : null,
     ].filter(Boolean).join('. ') || undefined,
-    text: isWalled(state) ? 'They can\'t get through' : eaten.length > 0 ? `Will eat ${BITE} ${eaten.length > 1 ? 'each ' : ''}of ${names(board, eaten)}`
+    text: isWalled(state) || state.long?.hasDeerFence ? 'They can\'t get through' : eaten.length > 0 ? `Will eat ${BITE} ${eaten.length > 1 ? 'each ' : ''}of ${names(board, eaten)}`
       : appetiteOf(state.herd) > 0 ? 'Nothing here they can reach' : 'Too few to do harm yet',
     takes: eaten.filter(id => dies.includes(id)),
     urgent: eaten.length > 0,
@@ -51,6 +52,7 @@ function tilesFor(board: Board, state: GameState): Tile[] {
       { label: 'Reduce herd', move: { type: 'cull' } as Move },
       { label: 'Brush wall', move: { type: 'wall' } as Move },
       { label: 'Yearly hunt', move: { type: 'hunt' } as Move },
+      { label: 'Deer fence', move: { type: 'deer_fence' } as Move },
     ].filter(a => priceOf(board, state, a.move) !== null),
   }];
 
@@ -217,10 +219,14 @@ function tilesFor(board: Board, state: GameState): Tile[] {
     icon: '🙋',
     title: state.volunteers === 0 ? 'No volunteers yet' : `${state.volunteers} volunteer group${state.volunteers === 1 ? '' : 's'}`,
     text: `You gain ${incomeOf(board, state)} effort a turn`,
-    note: state.long?.hasCrew ? 'Trained: they pull one invasive plant a turn' : priceOf(board, state, { type: 'crew' }) !== null ? 'Trained, they pull invasive plants themselves' : undefined,
+    note: [
+      state.long?.hasCrew ? 'Trained: they pull one invasive plant a turn' : priceOf(board, state, { type: 'crew' }) !== null ? 'Trained, they pull invasive plants themselves' : null,
+      state.long?.hasNursery ? 'Their nursery raises what there is least of' : priceOf(board, state, { type: 'nursery' }) !== null ? 'A nursery would raise what there is least of' : null,
+    ].filter(Boolean).join('. ') || undefined,
     actions: [
       { label: 'Invite', move: { type: 'volunteer' } as Move },
       { label: 'Train them', move: { type: 'crew' } as Move },
+      { label: 'Plant nursery', move: { type: 'nursery' } as Move },
     ].filter(a => priceOf(board, state, a.move) !== null),
   });
   return tiles;

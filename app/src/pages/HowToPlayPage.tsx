@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
+import { HANDS_OFF, STILL_HERE } from '../lib/chapters';
 import { Link } from 'react-router-dom';
 import {
   AWAY_COST, BITE, COMES_AT, COMES_AT_AWAY, COME_AT_ONCE, COST_PER_STEP, COVER_POINTS, CULL_COST, CULL_SIZE, DECK_SIZE, DRIVES_PEST_OUT, EATERS_PER_MEAL, EFFORT_PER_TURN, FENCE_COST, FOOD_EACH,
-  HELD_BONUS, HERD_EATS, HUNT_COST, HUNT_KEEPS, KEYSTONE_LINKS, LIVING_BANK, LONG_DECK_SIZE, LONG_INVADER_EVERY, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, BOX_COST, BEAVERS_DAM, RAISE_COST, DRAIN_COST, DAM_COST, DAM_HOLDS, MEND_COST, ROOM_TOO_WET, HOLES_HOLD, CHAPTER_POND_COST, CREW_COST, NEW_WISH_COST, STANDS_AFTER, STANDS_WITH, MIN_CHOICES, MOST_COVER, NEARBY, NEW_ANIMALS, NEW_PLANTS,
+  HELD_BONUS, HERD_EATS, HUNT_COST, HUNT_KEEPS, KEYSTONE_LINKS, LIVING_BANK, LONG_DECK_SIZE, LONG_INVADER_EVERY, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, BOX_COST, BEAVERS_DAM, RAISE_COST, DRAIN_COST, DAM_COST, DAM_HOLDS, MEND_COST, ROOM_TOO_WET, HOLES_HOLD, CHAPTER_POND_COST, CREW_COST, DEER_FENCE_COST, NURSERY_COST, NURSERY_GROWS, NEW_WISH_COST, STANDS_AFTER, STANDS_WITH, MIN_CHOICES, MOST_COVER, NEARBY, NEW_ANIMALS, NEW_PLANTS,
   PILLAR_BONUS, PILLAR_LINKS, PROTECT_COST, REGROWS_AFTER, ROOM, ROOM_AWAY, ROW_SIZE, RUNAWAY_AT, RUNAWAY_BITE, STARTING_EFFORT, STEP_POINTS, SWAP_COST, THREATENED_BONUS, THRIVING_AT,
   THRIVING_BONUS, TURNS, VOLUNTEER_COST, WALL_COST, WALL_TURNS, WILD_EFFORT_PER_TURN, WISH_BONUS,
 } from '../lib/game';
@@ -89,14 +90,17 @@ export default function HowToPlayPage() {
           <List>
             <li><strong>Chapter 1, Take root:</strong> plants, and the first animals. Give animals a second food or home, so that losing one species does not cost you another.</li>
             <li><strong>Chapter 2, Bring back the water:</strong> dig a pond for {CHAPTER_POND_COST} effort or dam the creek, and make a home for water life. The marsh and the Beaver pond are wet already, so there it is about the hunters.</li>
-            <li><strong>After that</strong> the land is yours to shape. More chapters are planned.</li>
+            <li><strong>Chapter 3, Make it whole:</strong> hunters from the top of the food chain, many pillars, and a setback that costs no animal though you paid nothing to stop it.</li>
+            <li><strong>Chapter 4, Let it go:</strong> set up what works without you, then only end turns, {HANDS_OFF} in a row. At least {Math.round(STILL_HERE * 100)}% as many species have to be here as when the chapter began.</li>
+            <li><strong>After that</strong> the land is yours to shape.</li>
           </List>
           <p>
             From chapter 2 on you can arrange a yearly hunt, and train your volunteers for {CREW_COST} effort: they then pull out one invasive plant a turn, once it has been here for a turn.
+            From chapter 3 on a deer fence ({DEER_FENCE_COST}) keeps deer out for good, and a plant nursery ({NURSERY_COST}) adds {NURSERY_GROWS} a turn to the plant you have the fewest of.
             If a wish does not suit you, ask for another for {NEW_WISH_COST} effort.
           </p>
           <p className="text-stone-600">
-            Games begun before there were goals go on as they were: chapter 1 ends with {Math.round(STANDS_WITH * 100)}% of the species of the land and {STANDS_AFTER} turns without a loss.
+            Older games go on with the rules they began with. Before there were goals, chapter 1 ended with {Math.round(STANDS_WITH * 100)}% of the species of the land and {STANDS_AFTER} turns without a loss.
           </p>
           <p>
             <strong>Dams</strong> make the ground wet. Life of wet ground then feels at home and a drought does no harm, but plants of dry ground have room for only {ROOM_TOO_WET}. {BEAVERS_DAM} beavers
@@ -113,7 +117,7 @@ export default function HowToPlayPage() {
             A long game in which you only plant and care for the land. {NEARBY} animals wait nearby, each saying what it still lacks. Up to {COME_AT_ONCE} come at the end of a
             turn, once what they need is here and there are {COMES_AT} or more of all they can eat, or {COMES_AT_AWAY} for an animal of other land. You
             gain {WILD_EFFORT_PER_TURN} effort a turn, as animals cost nothing. After a turn in which nobody came, one that can't come makes way for one that can. You can also
-            look for other animals yourself, for {SWAP_COST} effort.
+            look for other animals yourself, for {SWAP_COST} effort. It has the same four chapters as the long game, but you can arrange a yearly hunt from the start.
             {!preferences.betaWild && <> Turn it on in <Link to="/settings" className="text-emerald-700 underline">Settings</Link>.</>}
           </p>
         </Mode>
@@ -178,7 +182,7 @@ export default function HowToPlayPage() {
           <li>
             🦌 <strong>Deer</strong> breed faster the more there are. From {HERD_EATS[0]} they eat {BITE} of a plant each turn, from {HERD_EATS[1]} from two plants, starting with those
             they like best. Reduce the herd by {CULL_SIZE} for {CULL_COST}, or tap a plant to fence it for {FENCE_COST}. A brush wall ({WALL_COST}) keeps them off everything
-            for {WALL_TURNS} turns. A yearly hunt ({HUNT_COST}) takes deer every turn until {HUNT_KEEPS} are left. In a long game it waits for chapter 2.
+            for {WALL_TURNS} turns. A yearly hunt ({HUNT_COST}) takes deer every turn until {HUNT_KEEPS} are left. In a long game it waits for chapter 2, unless animals come by themselves.
           </li>
           <li>
             🌿 <strong>Invasive plants</strong> smother certain plants and spread each turn, up to {MOST_COVER} steps. The longer you wait, the more it takes to pull them out. A pulled plant is back

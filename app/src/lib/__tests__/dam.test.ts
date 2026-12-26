@@ -87,9 +87,9 @@ describe('a dam', () => {
     expect(priceOf(drought, wet, { type: 'protect' })).toBeNull();
   });
 
-  it('is not for the marsh, daily puzzles, "Let them come", or games begun before', () => {
+  it('is not for the marsh, daily puzzles, or games begun before, also where animals come', () => {
     const others = [
-      longGameIn(decks.find(d => d.id === 'tinicum')!, species, symbiosis, 'a')!, wildGameIn(deck, species, symbiosis, 'a')!,
+      longGameIn(decks.find(d => d.id === 'tinicum')!, species, symbiosis, 'a')!, wildGameIn(deck, species, symbiosis, 'a', 7)!,
       longGameIn(deck, species, symbiosis, 'a', 4)!, puzzleIn(deck, species, symbiosis, '2026-12-26')!.board,
     ];
     for (const other of others) expect(other.wetLife).toBeUndefined();

@@ -85,7 +85,7 @@ describe('the chapters of a long game begun before they had goals', () => {
 
   it('games begun before there were chapters, and those where animals come, have none', () => {
     const old = longGameIn(deck, species, symbiosis, 'a', 2)!;
-    for (const board of [old, wildGameIn(deck, species, symbiosis, 'a')!]) {
+    for (const board of [old, wildGameIn(deck, species, symbiosis, 'a', 7)!]) {
       expect(board.standsAt).toBeUndefined();
       expect(board.pondLife).toBeUndefined();
     }
@@ -118,5 +118,15 @@ describe('the blight', () => {
     const state: GameState = { ...start, patch: [...plants, animal], count: Object.fromEntries([...plants, animal].map(id => [id, 10])) };
     render(<Land board={board} state={state} onMove={() => {}} only={['setback']} />);
     expect(screen.getByText(isReady ? /no animal would leave/ : /Plant something else for/)).toBeInTheDocument();
+  });
+});
+
+describe('the end of the last chapter', () => {
+  it('shows all that lives here', () => {
+    const board = longGameIn(deck, species, symbiosis, 'a')!;
+    const start = startGame(board);
+    render(<ChapterEnd board={board} state={{ ...start, turn: 60, long: { ...start.long!, chapter: 4, isDone: true, stood: 20, wentOn: true } }} justFinished={false} onGoOn={() => {}} />);
+    expect(screen.getByRole('heading', { name: 'All that lives here now' }).parentElement!.querySelectorAll('li')).toHaveLength(board.start.length);
+    expect(screen.getByText(/That was the last chapter/)).toBeInTheDocument();
   });
 });

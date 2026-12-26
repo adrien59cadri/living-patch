@@ -1,6 +1,6 @@
 import type { Species } from '../types';
 import {
-  BEAVERS_DAM, LIVING_BANK, bankOf, damBuilders, isWet, likesWetGround,
+  BEAVERS_DAM, KEYSTONE_LINKS, LIVING_BANK, PILLAR_LINKS, THRIVING_AT, bankOf, damBuilders, isThreatened, isThriving, isWet, likesWetGround, pillarsOf, setbackOf,
 } from './game';
 import type { Board, GameState, Need } from './game';
 import { belongsIn, onlyIn, settingById } from './settings';
@@ -23,7 +23,19 @@ export type ChapterGoal =
   | { kind: 'top_hunters'; count: number }
   /** Turns without an invader */
   | { kind: 'clear'; turns: number }
-  | { kind: 'settle_water' };
+  | { kind: 'settle_water' }
+  /** Species that many others are linked to */
+  | { kind: 'pillars'; count: number }
+  /** A setback in this chapter that costs no animal, though nothing was done to stop it */
+  | { kind: 'storm' }
+  | { kind: 'rare'; count: number }
+  | { kind: 'thriving'; count: number }
+  /** What keeps deer and invaders down once the player stops */
+  | { kind: 'looked_after' }
+  /** Turns in which the player only ended the turn */
+  | { kind: 'hands_off'; turns: number }
+  /** This share of the species there were when the chapter began, or as many others */
+  | { kind: 'still_here' };
 
 export interface Chapter {
   name: string;
@@ -38,7 +50,7 @@ export interface Chapter {
   opens: string[];
 }
 
-/** The most a goal asks for. It asks for less where fewer are dealt, so that no chapter can get stuck */
+/** A careful player meets the later ones, a careless one does not: see docs/game-design.md. The most a goal asks for. It asks for less where fewer are dealt, so that no chapter can get stuck */
 const FIRST_ANIMALS = 15;
 const FIRST_BACKUP = 10;
 /** Of all that is dealt, a goal asks for this share at most */
@@ -48,6 +60,11 @@ const WATER_SPECIES = 12;
 const TOP_HUNTERS = 4;
 const SECOND_CALM = 5;
 const CLEAR_TURNS = 3;
+const PILLARS = 25;
+const RARE = 3;
+const THRIVING = 8;
+export const HANDS_OFF = 10;
+export const STILL_HERE = 0.9;
 
 const creek = settingById('creek');
 /** Where water life is found: the creek, and all still water and wet ground */
@@ -77,6 +94,11 @@ interface Dealt {
   /** Trees and shrubs that hold a bank and were not dealt */
   spareBank: string[];
   isWetLand: boolean;
+  /** Games begun with rules 7 end with chapter 2 */
+  hasAllFour: boolean;
+  isRare: (id: string) => boolean;
+  /** How many pillars a patch of all these would have */
+  pillarsAmong: (ids: string[]) => number;
 }
 
 /** Splits what was dealt over the chapters. An animal never comes before the only things it can live on. */
@@ -127,7 +149,7 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
     brings: [], opens: [],
   };
   const waterLife = [...inWater.filter(isWater), ...pondLife, ...wetLife];
-  const hunterGoal: ChapterGoal = { kind: 'top_hunters', count: upTo(TOP_HUNTERS, atTheTop.length) };
+  const hunterGoal: ChapterGoal & { count: number } = { kind: 'top_hunters', count: upTo(TOP_HUNTERS, atTheTop.length) };
   const second: Chapter = isWetLand
     ? {
       name: 'Bring back the hunters', icon: '🦉',
@@ -141,8 +163,24 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
       goals: [{ kind: 'water' }, { kind: 'water_life', count: upTo(WATER_SPECIES, waterLife.length) }, { kind: 'bank' }],
       brings: [...inWater, ...dealt.spareBank], opens: ['a pond', 'a dam', 'a yearly hunt', 'trained volunteers'],
     };
-  const open: Chapter = { name: 'Your own way', icon: '🌳', job: '', goals: [], brings: isWetLand ? [] : atTheTop, opens: [] };
-  return { chapters: [takeRoot, second, open], deck: first, waterLife, topHunters: atTheTop };
+  const open: Chapter = { name: 'Your own way', icon: '🌳', job: '', goals: [], brings: isWetLand || dealt.hasAllFour ? [] : atTheTop, opens: [] };
+  const rare = upTo(RARE, all.filter(dealt.isRare).length);
+  const whole: Chapter = {
+    name: 'Make it whole', icon: '🦅',
+    job: isWetLand ? 'Tie the patch together, so that a bad turn costs no animal.' : 'Bring back the hunters at the top, and tie the patch together, so that a bad turn costs no animal.',
+    goals: [
+      !isWetLand && hunterGoal.count > 0 ? hunterGoal : rare > 1 ? { kind: 'rare', count: rare } : { kind: 'thriving', count: upTo(THRIVING, animals.length) },
+      { kind: 'pillars', count: upTo(PILLARS, dealt.pillarsAmong(all)) }, { kind: 'storm' },
+    ],
+    brings: isWetLand ? [] : atTheTop, opens: ['a deer fence', 'a plant nursery'],
+  };
+  const letGo: Chapter = {
+    name: 'Let it go', icon: '🍃',
+    job: `Set up what works without you. Then only end turns, ${HANDS_OFF} in a row, and see if it stands.`,
+    goals: [{ kind: 'looked_after' }, { kind: 'hands_off', turns: HANDS_OFF }, { kind: 'still_here' }],
+    brings: [], opens: [],
+  };
+  return { chapters: [takeRoot, second, ...(dealt.hasAllFour ? [whole, letGo] : []), open], deck: first, waterLife, topHunters: atTheTop };
 }
 
 /** True when at least two of these species can meet each need */
@@ -172,6 +210,24 @@ export function goalsNow(board: Board, state: GameState): Progress[] {
       case 'bank': return count(`${LIVING_BANK} trees or shrubs that hold the bank`, bankOf(board, state.patch).length, LIVING_BANK, 'Their roots hold the soil when it floods. Their cards say so.');
       case 'top_hunters': return count(`${goal.count} hunters that nothing here hunts`, here(board.topHunters!), goal.count, 'Such as hawks, owls and coyotes. Each needs prey to live on.');
       case 'clear': return count(`${goal.turns} turns without an invader`, state.turn - Math.max(long.lastInvader ?? 0, long.began ?? 0), goal.turns, 'Pull invaders out as soon as they come, and plant natives in their place.');
+      case 'pillars': return count(`${goal.count} pillars`, pillarsOf(board, state.patch).size, goal.count, `Species with ${PILLAR_LINKS} links or more in your patch, or ${KEYSTONE_LINKS} for a keystone. They have a green 🔗.`);
+      case 'storm': {
+        const { setback, strikes } = setbackOf(board, state);
+        const met = long.weathered > (long.weatheredBefore ?? 0);
+        const turns = strikes - state.turn;
+        return { met, text: 'A setback that costs no animal', progress: met ? 'Done' : `${setback.name} in ${turns} turn${turns === 1 ? '' : 's'}`, help: 'Pay nothing to stop it, or it does not count. Animals stay if they have something else to live on.' };
+      }
+      case 'rare': return count(`${goal.count} threatened species`, state.patch.filter(id => isThreatened(board.speciesById.get(id)!)).length, goal.count, 'Their cards say so. They have a ⭐.');
+      case 'thriving': return count(`${goal.count} kinds of animals thriving`, state.patch.filter(id => isThriving(board, state, id)).length, goal.count, `An animal thrives from ${THRIVING_AT} of its kind on. More food means more of them.`);
+      case 'looked_after': {
+        const isKept = state.isHunted || !!long.hasDeerFence;
+        return { met: isKept && !!long.hasCrew, text: 'Deer and weeds are looked after', progress: `${Number(isKept) + Number(!!long.hasCrew)} of 2`, help: 'A yearly hunt or a deer fence for the deer, and trained volunteers for the weeds. Both go on without you.' };
+      }
+      case 'hands_off': return count(`${goal.turns} turns without your help`, state.turn - Math.max(long.lastHelp ?? 0, long.began ?? 0), goal.turns, 'Only end the turn. Anything else you do starts the count again.');
+      case 'still_here': {
+        const need = Math.ceil((long.speciesBefore ?? 0) * STILL_HERE);
+        return count(`At least ${need} species`, state.patch.length, need, `That is ${Math.round(STILL_HERE * 100)}% of the ${long.speciesBefore ?? 0} you had when this chapter began. A few may come and go.`);
+      }
       case 'settle_water': {
         const beavers = damBuilders(board, state);
         const met = state.water === MEADOW || beavers >= BEAVERS_DAM;

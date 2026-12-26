@@ -13,7 +13,7 @@ const encode = ({ moves, ...rest }: GameCode) => JSON.stringify({ ...rest, moves
 
 /** One letter for each move. A species follows as its place among those it could be, so two letters are enough */
 const LETTERS: Record<Move['type'], string> = {
-  add: 'a', pull: 'p', fence: 'f', box: 'b', swap: 's', cull: 'c', wall: 'w', hunt: 'h', volunteer: 'v', protect: 'r', dam: 'd', drain: 'n', pond: 'o', crew: 't', wish: 'i', goOn: 'g', end: 'e',
+  add: 'a', pull: 'p', fence: 'f', box: 'b', swap: 's', cull: 'c', wall: 'w', hunt: 'h', volunteer: 'v', protect: 'r', dam: 'd', drain: 'n', pond: 'o', crew: 't', deer_fence: 'x', nursery: 'y', wish: 'i', goOn: 'g', end: 'e',
 };
 const SHORT_MARK = 'Short code: ';
 /** The species a move can be about, always in the same order at that point of the game */

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { Photo } from './Photo';
 import { goalsNow } from '../../lib/chapters';
 import { POND_COST, STANDS_AFTER, STANDS_WITH, standsAtNow, chainSteps, linksOf, nameOf, scoreOf } from '../../lib/game';
 import type { Board, GameState } from '../../lib/game';
@@ -38,6 +39,9 @@ export function ChapterEnd({ board, state, justFinished, onGoOn }: Props) {
   const number = long!.chapter ?? 1;
   const chapter = board.chapters?.[number - 1];
   const next = board.chapters?.[number];
+  // The last chapter with goals ends with a portrait of all that lives here
+  const isLast = !!board.chapters && next?.goals.length === 0 && number > 2;
+  const portrait = isLast ? [...patch].sort((a, b) => Number(board.needs.has(b)) - Number(board.needs.has(a))) : [];
   return (
     <section aria-label="End of the chapter" className="space-y-3 rounded-xl border border-emerald-700 bg-white p-4 text-sm text-stone-800">
       <div className="text-center">
@@ -47,7 +51,7 @@ export function ChapterEnd({ board, state, justFinished, onGoOn }: Props) {
       </div>
       {chapter ? (
         <div className="mx-auto max-w-sm">
-          <p><strong>Why now?</strong> You met every goal of this chapter. Your game is not over.</p>
+          <p><strong>Why now?</strong> {isLast ? 'You stopped helping, and it went on without you. That is what restoring land is for.' : 'You met every goal of this chapter. Your game is not over.'}</p>
           <ul className="mt-1">
             {goalsNow(board, state).map(goal => <li key={goal.text}><span aria-hidden="true" className="text-emerald-700">☑</span> {goal.text}</li>)}
           </ul>
@@ -56,6 +60,19 @@ export function ChapterEnd({ board, state, justFinished, onGoOn }: Props) {
         <strong>Why now?</strong> That was the goal of chapter 1: {standsAtNow(board, state)} species, which is {Math.round(STANDS_WITH * 100)}% of those that can live on this land, and {STANDS_AFTER} turns
         in a row without losing one. Your game is not over, and nothing went wrong.
       </p>}
+      {isLast && (
+        <div>
+          <h3 className="mb-2 text-center font-semibold text-stone-900">All that lives here now</h3>
+          <ul className="flex flex-wrap justify-center gap-1">
+            {portrait.map(id => (
+              <li key={id} title={nameOf(board, id)}>
+                <Photo board={board} id={id} className="h-9 w-9 rounded-full text-lg" />
+                <span className="sr-only">{nameOf(board, id)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <dl className="mx-auto max-w-sm">
         {facts.map(([what, value]) => (
           <div key={what} className="flex justify-between border-t border-stone-200 py-1 first:border-t-0">
@@ -67,7 +84,7 @@ export function ChapterEnd({ board, state, justFinished, onGoOn }: Props) {
       <div className="mx-auto max-w-sm space-y-2 rounded-lg bg-emerald-50 p-3">
         <p>
           <strong>You can stop here, proud of it.</strong> Or go on with the same patch.{' '}
-          {next ? (next.goals.length > 0 ? `Chapter ${number + 1} is called ${next.name}. ${next.job}` : 'There are no more chapters yet. The land is yours to shape, and wishes, invaders and setbacks keep coming.') : newLife > 0 ? `In chapter 2 you can dig a pond for ${POND_COST} effort, which brings ${newLife} species that had no place here before.` : 'Wishes, invaders and setbacks keep coming.'}
+          {next ? (next.goals.length > 0 ? `Chapter ${number + 1} is called ${next.name}. ${next.job}` : `${isLast ? 'That was the last chapter' : 'This game has no more chapters'}. The land is yours to shape, and wishes, invaders and setbacks keep coming.`) : newLife > 0 ? `In chapter 2 you can dig a pond for ${POND_COST} effort, which brings ${newLife} species that had no place here before.` : 'Wishes, invaders and setbacks keep coming.'}
         </p>
         {next && (next.brings.length > 0 || next.opens.length > 0) && (
           <p><strong>It opens up</strong> {listed([...(next.brings.length > 0 ? [`${next.brings.length} new species, such as ${nameOf(board, next.brings.find(id => board.needs.has(id)) ?? next.brings[0])}`] : []), ...next.opens], Infinity)}.</p>

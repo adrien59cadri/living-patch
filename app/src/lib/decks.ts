@@ -46,8 +46,8 @@ export function longGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[
 
 /** A long game in which the player only plants, and animals come by themselves. Being tried out */
 export function wildGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string, rules = LONG_RULES): Board | null {
-  // No chapters here yet: simulated players never got as far as an ending
-  const board = longGameIn(deck, species, symbiosis, seed, Math.min(rules, 2), rules);
+  // Games begun before rules 8 have no chapters here
+  const board = longGameIn(deck, species, symbiosis, seed, rules < 8 ? Math.min(rules, 2) : rules, rules);
   return board && { ...board, rules, animalsCome: true };
 }
 
