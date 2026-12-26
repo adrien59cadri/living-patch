@@ -39,7 +39,7 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd }: Props) {
       <div className="mb-2 flex items-center justify-between gap-3">
         <h2 className="text-sm font-semibold text-stone-800">
           Effort <span className="text-lg leading-none text-emerald-800">{state.effort}</span>{' '}
-          <span className="whitespace-nowrap font-normal text-stone-600">+{incomeOf(state)} a turn</span>
+          <span className="whitespace-nowrap font-normal text-stone-600">+{incomeOf(board, state)} a turn</span>
         </h2>
         <div className="flex items-center gap-2">
           {onSwap && <button

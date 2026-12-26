@@ -280,3 +280,18 @@ test('the warning before a turn ends says what goes and why', async ({ page }) =
   await page.getByRole('region', { name: 'Your patch' }).getByRole('button', { name: /deer will eat it this turn|being smothered|at risk from/ }).first().click();
   await expect(page.getByRole('region', { name: 'Why it could go' }).getByText('What helps:').first()).toBeVisible();
 });
+
+test('easy and hard change the effort, and each keeps its own game', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
+  await page.goto('/#/play');
+  await page.getByRole('button', { name: 'End turn' }).click();
+  await page.getByRole('button', { name: /^Hard/ }).click();
+  await expect(page.getByText('Turn 1 of 16')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Effort 4 +3 a turn' })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('button', { name: /^Hard/ })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: /^Easy/ }).click();
+  await expect(page.getByRole('heading', { name: 'Effort 8 +6 a turn' })).toBeVisible();
+  await page.getByRole('button', { name: /^Normal/ }).click();
+  await expect(page.getByText('Turn 2 of 16')).toBeVisible();
+});

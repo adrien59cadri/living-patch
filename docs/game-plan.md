@@ -84,6 +84,26 @@ Restoration is mostly dealing with setbacks. These come from Mossy Earth's proje
 
 These examples come from Portugal, Ecuador, Iceland and elsewhere. Before building one, find a source showing that it happens in the Pennypack valley, and which local species resist it.
 
+## Proposals to decide
+Each one waits for an answer: now, later or no. "Knowledge" means a source or a simulation backs it, "gut feeling" means nobody has tested it.
+
+| # | Proposal | Based on | Answer |
+|---|---|---|---|
+| 1 | **Streamside planting**: enough creek plants on the bank hold it, so a flood does no harm | Knowledge that buffers are planted here and that [young ones are sensitive to floods](https://extension.psu.edu/springtime-in-riparian-buffers-flooded-with-challenges-and-opportunities). The number needed is a guess | |
+| 2 | **Weather**: a forecast for the next few turns. A dry spell makes planting dearer, rain makes it cheaper | Gut feeling. Drought and floods do happen here | |
+| 3 | **Soil**: pulling out invasives or a flood leaves bare soil. Planting there costs more until logs or mulch are laid | Seen in a Mossy Earth project in Portugal. Not checked here | |
+| 4 | **Small dams**: slow the creek, which softens both flood and drought and lets in wetland species | Tried in [North Carolina](https://ncseagrant.ncsu.edu/coastwatch/leave-it-to-beaver-dams). No Pennsylvania source found yet, so research first | |
+| 5 | **Young plants**: weak for two turns unless given a tree tube | Knowledge: drought and deer [slowed young trees](https://czo-archive.criticalzone.org/images/national/associated-files/Christina/Field%20Areas/StroudPreserveBufferBrochure_Oct2007.pdf) at the Stroud Preserve | |
+| 6 | **Goodwill**: neighbours join when the patch does well, in place of buying volunteers | Gut feeling. Works in any country | |
+| 7 | **Running a nonprofit**: money, grants, donors | Gut feeling, and advised against: more rules that teach less about nature | |
+| 8 | **Animals arrive by themselves** when the patch suits them | Gut feeling, the biggest change to how the game feels | |
+| 9 | **Losses shown one by one** on the web | Gut feeling | |
+| 10 | **Field journal** of species brought in, without streaks | Knowledge: streaks can feel like a chore | |
+| 11 | **A map** with land to shape | Gut feeling. Decided for later | Later |
+| 12 | **Seasons** | On hold: needs much more data | Later |
+| 13 | **Store links shared by two regions once** | Knowledge: 585 of 693 Maryland to Maine links are copies | |
+| 14 | **France and Florida in the same file format** as the other regions | Knowledge | |
+
 ## Order and checkpoints
 1. Ship effort, settings and Pennypack
 2. The guided first game, undo, setbacks, and looking after the land

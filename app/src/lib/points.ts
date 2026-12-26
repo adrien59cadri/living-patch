@@ -100,10 +100,10 @@ function noteOn(board: Board, before: GameState, after: GameState, move: Move): 
     case 'pull': return null;
     case 'fence': return `Deer can't reach ${nameOf(board, move.id)} any more`;
     case 'cull': return `${after.herd} deer left, ${appetite === 0 ? 'too few to do harm' : `eating ${appetite} plant${appetite === 1 ? '' : 's'} a turn`}`;
-    case 'volunteer': return `You now gain ${incomeOf(after)} effort a turn`;
+    case 'volunteer': return `You now gain ${incomeOf(board, after)} effort a turn`;
     case 'protect': return board.setback.protect!.done.replace(/\.$/, '');
     case 'swap': return 'New cards to choose from';
-    case 'end': return isOver(after) ? 'The game is over' : `You gained ${incomeOf(before)} effort`;
+    case 'end': return isOver(after) ? 'The game is over' : `You gained ${incomeOf(board, before)} effort`;
   }
 }
 

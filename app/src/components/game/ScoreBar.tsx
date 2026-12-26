@@ -1,5 +1,6 @@
 import { TURNS, isOver, starsFor } from '../../lib/game';
 import type { Board, GameState, Goal } from '../../lib/game';
+import { LEVELS } from '../../lib/levels';
 
 export interface Gain { points: number; label: string | null; key: number }
 
@@ -30,7 +31,7 @@ export function ScoreBar({ board, state, goal, total, best, gain }: Props) {
     <div className="sticky top-[49px] z-[9] -mx-4 border-b border-stone-200 bg-stone-50 px-4 py-2">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <p className="text-sm font-medium text-stone-800">{isOver(state) ? 'Finished' : `Turn ${state.turn + 1} of ${TURNS}`}<span className="font-normal text-stone-600"> · {board.setting.icon} {board.setting.name}</span></p>
+          <p className="text-sm font-medium text-stone-800">{isOver(state) ? 'Finished' : `Turn ${state.turn + 1} of ${TURNS}`}<span className="font-normal text-stone-600"> · {board.setting.icon} {board.setting.name}{board.level && ` · ${LEVELS[board.level].name}`}</span></p>
           <div aria-hidden="true" className="mt-1 flex items-center gap-1">
             {Array.from({ length: TURNS }, (_, i) => {
               const event = i + 1 === board.setbackStrikes ? board.setback.icon : board.invaders.some(v => v.arrives === i + 1) ? '🌿' : null;

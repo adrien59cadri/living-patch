@@ -60,6 +60,19 @@ Start with 5, gain 4 each turn. These are the prices of species.
 
 So the way to make an animal cheap is to plant what it eats, in the land it belongs to. The details sheet spells out each price.
 
+## Easy, Normal and Hard
+The same patch and cards each day, with a multiplier on effort. Changing level starts or goes back to that level's own game, so nothing is lost.
+
+| Level | Multiplier | At the start | Each turn | Best game found, on average |
+|---|---|---|---|---|
+| Easy | 1.5 | 8 | 6 | About 152 points |
+| Normal | 1 | 5 | 4 | About 101 |
+| Hard | 0.75 | 4 | 3 | About 78 |
+
+- **Prices, deer and what volunteers bring stay the same**, so Hard is about choosing what to let go.
+- **Stars**: Easy keeps Normal's, so they are easier to reach. Hard has its own, set by what that much effort can do.
+- **The wish** was possible on 11 of 16 days tried on Hard, and the rules say it isn't always. Puzzles are chosen on Normal.
+
 ## Setbacks
 Each patch has one, late in the game, on top of the deer and the invasive plants. It is announced from the first turn, and plants at risk are marked.
 

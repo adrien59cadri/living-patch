@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDataset } from '../hooks/useDataset';
 import {
-  AWAY_COST, COST_PER_STEP, COVER_POINTS, CULL_COST, CULL_SIZE, EFFORT_PER_TURN, FENCE_COST, HELD_BONUS, HERD_EATS, HERD_GROWS_EVERY, PROTECT_COST,
-  KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, REGROWS_AFTER, STARTING_EFFORT, STEP_POINTS, SWAP_COST, THREATENED_BONUS, TURNS, VOLUNTEER_COST, WISH_BONUS,
-  canDo, chainSteps, dailySeed, isOver, nameOf, play, priceOf, replay, startGame, totalOf,
+  AWAY_COST, COST_PER_STEP, COVER_POINTS, CULL_COST, CULL_SIZE, FENCE_COST, HELD_BONUS, HERD_EATS, HERD_GROWS_EVERY, PROTECT_COST,
+  KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, REGROWS_AFTER, STEP_POINTS, SWAP_COST, THREATENED_BONUS, TURNS, VOLUNTEER_COST, WISH_BONUS,
+  atLevel, canDo, chainSteps, dailySeed, effortPerTurn, isOver, nameOf, play, priceOf, replay, startGame, startingEffort, totalOf,
 } from '../lib/game';
 import type { Move, Puzzle } from '../lib/game';
-import { isNewPlayer, readBest, readMoves, readPlace, readSeed, readSteps, saveBest, saveGame, saveGuideDone, savePlace, saveSeed } from '../lib/gameStorage';
-import { placesFor, puzzleIn } from '../lib/places';
+import { isNewPlayer, readBest, readLevel, readMoves, readPlace, readSeed, readSteps, saveBest, saveGame, saveGuideDone, saveLevel, savePlace, saveSeed } from '../lib/gameStorage';
+import { LEVELS } from '../lib/levels';
+import type { LevelId } from '../lib/levels';
+import { placesFor, puzzleFrom, puzzleIn } from '../lib/places';
 import type { Place } from '../lib/places';
 import { guideBoard } from '../lib/guide';
 import { SETBACKS } from '../lib/setbacks';
@@ -50,6 +52,24 @@ function PlacePicker({ places, place, onChange }: { places: Place[]; place: Plac
       ) : <strong className="font-medium text-stone-800">{place.name}</strong>}
       <span>{place.near} · {place.species.length} species</span>
     </p>
+  );
+}
+
+/** How much effort there is to spend. Each level keeps its own game, so changing it loses nothing. */
+function LevelPicker({ level, onChange }: { level: LevelId; onChange: (id: LevelId) => void }) {
+  return (
+    <div role="group" aria-label="How hard" className="mt-2 flex gap-2">
+      {(Object.keys(LEVELS) as LevelId[]).map(id => (
+        <button
+          key={id}
+          aria-pressed={id === level}
+          onClick={() => onChange(id)}
+          className={`flex-1 py-1.5 text-sm leading-5 ${id === level ? 'rounded-lg border border-emerald-700 bg-emerald-700 font-medium text-white' : ACTION_STYLE}`}
+        >
+          {LEVELS[id].name} <span className="block text-xs font-normal">+{effortPerTurn(id)} effort a turn</span>
+        </button>
+      ))}
+    </div>
   );
 }
 
@@ -241,13 +261,14 @@ export default function PlayPage() {
   const [placeId, setPlaceId] = useState(readPlace);
   const place = places.find(p => p.id === placeId) ?? places[0];
   // A pasted game, shown step by step in place of your own
-  const watched = useMemo(() => {
-    if (!replayed) return null;
-    const [day, at] = replayed.seed.split('@');
-    const where = places.find((p, i) => (at ? p.id === at : i === 0));
-    return where ? puzzleIn(where, species, symbiosis, day) : null;
-  }, [replayed, places, species, symbiosis]);
-  const puzzle = useMemo(() => (place ? puzzleIn(place, species, symbiosis, seed) : null), [place, species, symbiosis, seed]);
+  const watched = useMemo(() => replayed && puzzleFrom(replayed.seed, places, species, symbiosis), [replayed, places, species, symbiosis]);
+  const [level, setLevel] = useState(readLevel);
+  const dealt = useMemo(() => (place ? puzzleIn(place, species, symbiosis, seed) : null), [place, species, symbiosis, seed]);
+  const puzzle = useMemo(() => dealt && atLevel(dealt, level), [dealt, level]);
+  const changeLevel = (id: LevelId) => {
+    setLevel(id);
+    saveLevel(id);
+  };
   const guide = useMemo(() => guideBoard(species, symbiosis), [species, symbiosis]);
   const [guided, setGuided] = useState(isNewPlayer);
   const rules = useRef<HTMLDetailsElement>(null);
@@ -269,6 +290,7 @@ export default function PlayPage() {
           Add species that depend on each other. The longer the food chain, the more points.
         </p>
         {place && <PlacePicker places={places} place={place} onChange={changePlace} />}
+        {!replayed && !(guided && guide) && <LevelPicker level={level} onChange={changeLevel} />}
         <details ref={rules} className="mt-2 text-sm text-stone-600">
           <summary className="cursor-pointer font-medium text-emerald-700">How to play</summary>
           <div className="mt-2 space-y-2 rounded-lg border border-stone-200 bg-white p-3">
@@ -314,7 +336,8 @@ export default function PlayPage() {
                   {Object.values(SETBACKS).map(({ id, icon, name, does }) => <li key={id}>{icon} <strong>{name}</strong>: {does}.</li>)}
                 </ul>
               </li>
-              <li><strong>Volunteers</strong> bring 1 more effort every turn. The first group costs {VOLUNTEER_COST}. You start with {STARTING_EFFORT} effort and gain {EFFORT_PER_TURN} a turn.</li>
+              <li><strong>Volunteers</strong> bring 1 more effort every turn. The first group costs {VOLUNTEER_COST}. You start with {startingEffort(level)} effort and gain {effortPerTurn(level)} a turn.</li>
+              <li><strong>Easy</strong> and <strong>Hard</strong> have the same cards, with {LEVELS.easy.effort} or {LEVELS.hard.effort} times the effort.</li>
             </ul>
             <p className="font-medium text-stone-800">Points</p>
             <ul className="list-disc pl-5">
@@ -326,7 +349,7 @@ export default function PlayPage() {
               <li>A pillar of your patch: {PILLAR_BONUS}. That is a species with {PILLAR_LINKS} links here, or {KEYSTONE_LINKS} for a keystone species such as white oak.</li>
               <li>A threatened species: {THREATENED_BONUS} extra.</li>
               <li>If the setback strikes and no animal has to leave: {HELD_BONUS}. Not if you paid to stop it.</li>
-              <li>The wish of the day, if it is true at the end: {WISH_BONUS}. It is always possible.</li>
+              <li>The wish of the day, if it is true at the end: {WISH_BONUS}. {level === 'hard' ? 'On Hard it is not always possible.' : 'It is always possible.'}</li>
               <li>Each step an invasive plant has spread: {COVER_POINTS} less, until it is out.</li>
               <li>When a species goes, its points and its links go too.</li>
             </ul>

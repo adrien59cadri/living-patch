@@ -1,3 +1,5 @@
+import { LEVELS } from './levels';
+import type { LevelId } from './levels';
 import { INTERACTION_VERBS } from '../../../pack-tools/lib/interactions';
 import type { InteractionVerb } from '../../../pack-tools/lib/interactions';
 import type { Species, Symbiosis } from '../types';
@@ -98,6 +100,8 @@ export interface Link { from: string; to: string; phrase: string }
 /** Everything about one puzzle that does not change during play. */
 export interface Board {
   seed: string;
+  /** Normal when left out */
+  level?: LevelId;
   /** The kind of land the patch is on */
   setting: Setting;
   speciesById: Map<string, Species>;
@@ -408,7 +412,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], reg
 export function startGame(board: Board): GameState {
   const empty: GameState = {
     turn: 0,
-    effort: STARTING_EFFORT,
+    effort: startingEffort(board.level),
     patch: [...board.start],
     row: [],
     deck: board.deck,
@@ -609,7 +613,9 @@ export function wouldBeHit(board: Board, state: GameState, id: string): boolean 
   return isExposed(board, state) && isPlant(species) && !!board.setback.hits?.(species);
 }
 
-export const incomeOf = (state: GameState) => EFFORT_PER_TURN + state.volunteers;
+export const startingEffort = (level: LevelId = 'normal') => Math.round(STARTING_EFFORT * LEVELS[level].effort);
+export const effortPerTurn = (level: LevelId = 'normal') => Math.round(EFFORT_PER_TURN * LEVELS[level].effort);
+export const incomeOf = (board: Board, state: GameState) => effortPerTurn(board.level) + state.volunteers;
 
 /** What a move costs now, or null when there is nothing for it to do. */
 export function priceOf(board: Board, state: GameState, move: Move): number | null {
@@ -777,7 +783,7 @@ export function play(board: Board, state: GameState, move: Move): GameState {
 
 /** What the land does once the player is done: deer eat, invasive plants spread, and what is coming comes. */
 function endTurn(board: Board, state: GameState): GameState {
-  let next: GameState = { ...state, news: [], turn: state.turn + 1, effort: state.effort + incomeOf(state) };
+  let next: GameState = { ...state, news: [], turn: state.turn + 1, effort: state.effort + incomeOf(board, state) };
   next = removeFrom(board, next, takenNext(board, state));
 
   next.cover = Object.fromEntries(Object.entries(state.cover).map(([id, c]) => [id, Math.min(MOST_COVER, c + 1)]));
@@ -898,6 +904,18 @@ export function goalFor(board: Board, width = 8): Goal {
 export const starsFor = (goal: Goal, total: number) => goal.stars.filter(needed => total >= needed).length;
 
 export interface Puzzle { board: Board; goal: Goal }
+
+/**
+ * The same puzzle with more or less effort. With more, the stars stay where they are, so they are easier
+ * to reach. With less they come down to what that much effort can do, or some days they'd be out of reach.
+ */
+export function atLevel(puzzle: Puzzle, level: LevelId): Puzzle {
+  if (level === 'normal') return puzzle;
+  const board = { ...puzzle.board, level, seed: `${puzzle.board.seed}~${level}` };
+  // With little effort good games are few, and a narrow search misses them
+  const goal = goalFor(board, level === 'hard' ? 24 : undefined);
+  return { board, goal: { ...goal, stars: goal.stars.map((needed, i) => Math.min(needed, puzzle.goal.stars[i])) } };
+}
 
 const MIN_BEST = 60;
 const MAX_CASUAL_SHARE = 0.35;

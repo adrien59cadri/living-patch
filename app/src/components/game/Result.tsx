@@ -1,3 +1,4 @@
+import { LEVELS } from '../../lib/levels';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { nameOf, scoreOf, starsFor } from '../../lib/game';
@@ -33,7 +34,7 @@ export function Result({ board, state, goal, moves, best, justFinished, onAgain 
     heading.current?.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
   }, [justFinished]);
 
-  const text = `Build a Patch ${board.seed}: ${score.total} points ${'⭐'.repeat(stars)}\n🌿 ${score.species} species  🔗 ${score.links} links${score.held ? `  ${board.setback.icon} my patch held` : ''}${state.wished ? '  ✨ wish came true' : ''}`;
+  const text = `Build a Patch ${board.seed.split('~')[0]}${board.level ? ` (${LEVELS[board.level].name})` : ''}: ${score.total} points ${'⭐'.repeat(stars)}\n🌿 ${score.species} species  🔗 ${score.links} links${score.held ? `  ${board.setback.icon} my patch held` : ''}${state.wished ? '  ✨ wish came true' : ''}`;
   const share = async () => {
     try {
       await navigator.clipboard.writeText(text);
