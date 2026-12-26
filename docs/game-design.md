@@ -1,6 +1,6 @@
 # Build a Patch: how the game works and why
 
-The rules are in `app/src/lib/game.ts`, the kinds of land in `app/src/lib/settings.ts`, the setbacks in `app/src/lib/setbacks.ts`. Change this file whenever a rule changes.
+The rules are in `app/src/lib/game.ts`, the kinds of land in `app/src/lib/settings.ts`, the setbacks in `app/src/lib/setbacks.ts`, and the words that explain points in `app/src/lib/points.ts`. Change this file whenever a rule changes.
 
 ## The idea
 Players rebuild a patch of the Pennypack Creek valley, near Philadelphia. They should come away knowing that animals depend on particular plants and on each other, and that a varied web survives trouble.
@@ -14,7 +14,7 @@ Players rebuild a patch of the Pennypack Creek valley, near Philadelphia. They s
 ## The loop
 1. **Look** at the land, the starting plants, the invasive plant on its way, and five cards.
 2. **Read** about any species for free.
-3. **Act**, once per turn, for 10 turns:
+3. **Act**, once per turn, for 14 turns:
    - **Add** a species, if the patch has what it needs and you have the effort.
    - **Wait** to save effort and keep the same cards.
    - **Swap all** the cards.
@@ -23,7 +23,7 @@ Players rebuild a patch of the Pennypack Creek valley, near Philadelphia. They s
 
    **Undo** takes back the last turn, once, so trying things is safe but the cards to come stay a secret.
 4. **See the web grow**: the species pops in and its links draw themselves.
-5. **Survive** two known events: an invasive plant after turn 3, 4 or 5, and a setback after turn 7, 8 or 9.
+5. **Survive** two known events: an invasive plant after turn 4, 5 or 6, and a setback after turn 10, 11 or 12.
 6. **Finish** with stars, a best score, and a result to share. A new patch comes each day, the same for everyone.
 
 ## Effort: what it costs to bring a species in
@@ -51,7 +51,7 @@ Each patch has one, announced from the first turn. Plants at risk are marked in 
 | Drought | creek | Plants that only grow on wet ground | Plants that also grow elsewhere, or stored water |
 
 - **Protecting costs 3 effort and a turn, and gives up the 10-point bonus.** It is the safe choice; a patch that holds by itself is the better one.
-- **Measured over 72 days**: the best play protects in about half the floods and hardly ever otherwise. So protection is a safety net, not a must.
+- **Measured over 72 days**: the best play protects in three quarters of floods, a little under half of deer and droughts, and never needs to in a blight. So it is a real choice.
 - Animals are never hit directly. They leave when what they need is gone.
 
 **Where the facts come from**
@@ -83,6 +83,15 @@ Three turns by the creek: cattail, then the muskrat that eats it, then the mink 
 - **Stars**: at 30%, 55% and 80% of the best score a search can find for that puzzle, so every day is fair.
 - **Weak puzzles are dealt again**: when the best score is too low, or adding anything at random does nearly as well.
 
+## Explaining the points
+Players should always know why they did well or badly. Every place uses the same four sources: food chains, links, threatened species, and the setback.
+
+- **Before a turn**: the card shows the points, and its details list where they would come from.
+- **After every turn**: a box under the score lists each gain and loss with its reason, such as "Food chain: Cattail → Muskrat → Mink" or "Silver Maple dried out in the drought". The lines always add up to the change in score, which `points.test.ts` checks.
+- **A turn without points says why**, and what it was good for: a plant names the animals it lets in, waiting names the effort saved.
+- **At any time**: the score by source, and every turn so far.
+- **At the end**: the same table next to the best game found, and one tip about the largest gap.
+
 ## Art style: flat paper cut-outs
 Chosen because it is easy to keep consistent, needs no artist, and loads fast on a phone.
 
@@ -111,12 +120,13 @@ Not done yet: land shapes behind the web, shapes in place of the emoji for land 
 | Choice | A real choice on over 75% of turns |
 | Ways of playing | No single style is best alone on half the days, and suiting the day beats any one style by over 5% (measured: 8 to 11%) |
 
-Also check by simulation that planning a few turns ahead beats random play. With these numbers: about 21 points against 14.
+Also check by simulation that planning a few turns ahead beats random play. With these numbers: about 35 points against 20.
 
 ## What we tried
 - **Resting a third of the species each day**: more variety, but it hid the species that matter most here. Dropped.
 - **Animals costing 1 more per step**: price almost never changed a decision.
 - **Animals costing 3 more per step with 2 effort a turn**: often only one card was affordable, so everyone played alike.
+- **Game length**: 10 turns felt short to players. Over 24 days, trying each move against guesses at the hidden cards scored 27 against 12 for random play at 10 turns, 31 against 15 at 12, and 35 against 20 at 14. At 15 turns a simple player gained almost nothing over a careless one, so 14 is the limit for these rules.
 - **Earthworms**: mostly introduced here, and the game leaves introduced species out.
 
 ## Places

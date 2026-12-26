@@ -12,7 +12,7 @@ A proposal, not a commitment. `game-design.md` describes the game as it is now.
 **You don't collect animals. You make a place they choose.** The best moment should be an animal turning up because of something you did three turns ago.
 
 Every stage has to pass the same tests:
-- Playable with one thumb, upright, in 3 to 5 minutes
+- Playable with one thumb, upright, in about 5 minutes
 - A new player makes a sensible first move within 30 seconds, without reading rules
 - Planning beats random play, and `gameVariety.test.ts` still holds
 - Links, needs and prices come from real data
@@ -22,8 +22,9 @@ Every stage has to pass the same tests:
 2. **Undo** the last turn, so trying things is safe. *Built*
 3. **Show what if**: touch a card and see its links and points on the web before adding it
 4. **Setbacks that vary**: flood, drought and hungry deer, on changing turns and always announced. *Built: one per puzzle, besides the invasive plant*
-5. **A wish of the day**: "Bring back the wood duck". A clear goal beats a number
-6. **Field journal**: every species you have brought in, with a streak for daily play
+5. **Longer games, and points that explain themselves**: 14 turns, with each gain and loss listed after every turn. *Built*
+6. **A wish of the day**: "Bring back the wood duck". A clear goal beats a number
+7. **Field journal**: every species you have brought in, with a streak for daily play
 
 Why first: all fit the current screen, and events are the biggest gap in variety.
 

@@ -17,15 +17,15 @@ import type { Setback } from './setbacks';
  * half as much again as one who adds species at random.
  */
 
-export const TURNS = 10;
+export const TURNS = 14;
 export const ROW_SIZE = 5;
 /** The first and last turn after which each can come. Always at least two turns apart, so there is time to prepare */
-export const INVADER_ARRIVES = [3, 5] as const;
-export const SETBACK_STRIKES = [7, 9] as const;
+export const INVADER_ARRIVES = [4, 6] as const;
+export const SETBACK_STRIKES = [10, 12] as const;
 /** Effort to stop a flood, a drought or the deer. It uses a turn as well */
 export const PROTECT_COST = 3;
 const STARTING_PLANTS = 3;
-const DECK_SIZE = 30;
+const DECK_SIZE = 32;
 const MIN_PLANTS = 12;
 /** Playable cards the row should offer whenever the deck still has them */
 const MIN_CHOICES = 2;
@@ -93,7 +93,7 @@ export interface GameState {
   isProtected: boolean;
   /** The setback struck, nothing was done to stop it, and no animal left */
   held: boolean;
-  /** What happened in the last turn */
+  /** The events of the last turn. What it did to the score is worked out in points.ts */
   news: string[];
 }
 
@@ -382,25 +382,32 @@ export function linksOf(board: Board, patch: string[], id: string): Link[] {
 }
 
 /**
- * Each species' step in the longest food chain below it: 0 for plants and fungi, 1 for an animal that
- * feeds on them, and so on. A new arrival can lengthen a chain but never shorten one.
+ * The longest food chain below each species, from what is at the bottom up to the species itself.
+ * A new arrival can lengthen a chain but never shorten one.
  */
-export function chainSteps(board: Board, patch: string[]): Map<string, number> {
+export function foodChains(board: Board, patch: string[]): Map<string, string[]> {
   const here = new Set(patch);
   const food = new Map(patch.map(id => [
     id, (board.needs.get(id) ?? []).filter(n => n.kind === 'food').flatMap(n => n.providers).filter(p => here.has(p)),
   ]));
   const top = STEP_POINTS.length - 1;
   // Hunters can eat each other, so a chain may not pass the same species twice
-  const climb = (id: string, below: string[]): number => {
-    let step = 0;
+  const climb = (id: string, above: string[]): string[] => {
+    let longest: string[] = [];
     for (const p of food.get(id)!) {
-      if (step === top || below.length > top) break;
-      if (p !== id && !below.includes(p)) step = Math.max(step, 1 + climb(p, [...below, id]));
+      if (longest.length >= top || above.length > top) break;
+      if (p === id || above.includes(p)) continue;
+      const chain = climb(p, [...above, id]);
+      if (chain.length > longest.length) longest = chain;
     }
-    return Math.min(step, top);
+    return [...longest.slice(-top), id];
   };
   return new Map(patch.map(id => [id, climb(id, [])]));
+}
+
+/** Each species' step in its food chain: 0 for plants and fungi, 1 for an animal that feeds on them, and so on. */
+export function chainSteps(board: Board, patch: string[]): Map<string, number> {
+  return new Map([...foodChains(board, patch)].map(([id, chain]) => [id, chain.length - 1]));
 }
 
 export function scoreOf(board: Board, patch: string[], held = false): Score {
@@ -463,8 +470,7 @@ function removeFrom(board: Board, state: GameState, ids: string[], reason: strin
       drop(id, need.kind === 'food' ? 'left: nothing here for it to eat' : `left: it ${need.phrase} something that is gone`);
     }
   }
-  const news = lost.slice(state.lost.length).map(l => `${nameOf(board, l.id)} ${l.reason}.`);
-  return { ...state, patch, lost, news: [...state.news, ...news] };
+  return { ...state, patch, lost };
 }
 
 /**
@@ -508,11 +514,6 @@ export function play(board: Board, state: GameState, move: Move): GameState {
     const [card] = drawCards(board, next, kept, state.deck, 1);
     next.row = state.row.flatMap(id => (id !== move.id ? [id] : card ? [card] : []));
     next.deck = state.deck.filter(id => id !== card);
-    const gained = linksOf(board, state.patch, move.id);
-    next.news = [
-      `${nameOf(board, move.id)} joined the patch.`,
-      ...gained.map(l => `${nameOf(board, l.from)} ${l.phrase} ${nameOf(board, l.to)}.`),
-    ];
   } else if (move.type === 'swap') {
     const pile = [...state.deck, ...state.row];
     const drawn = drawCards(board, next, [], pile, ROW_SIZE);
@@ -521,7 +522,7 @@ export function play(board: Board, state: GameState, move: Move): GameState {
   } else if (move.type === 'pull') {
     if (!state.invaderPresent) return state;
     next.invaderPresent = false;
-    next.news = [`You pulled out the ${nameOf(board, board.invader!.species.id)}.`];
+    next.news = ['Your plants can breathe again.'];
   } else if (move.type === 'protect') {
     if (!canProtect(board, state)) return state;
     next.isProtected = true;
@@ -548,13 +549,20 @@ export function play(board: Board, state: GameState, move: Move): GameState {
     const before = animals(next.patch);
     next = removeFrom(board, next, plantsAtRisk(board, next.patch), board.setback.took);
     if (before > 0 && animals(next.patch) === before) {
-      next = { ...next, held: true, news: [...next.news, `${board.setback.name} came, and every animal still has what it needs. Your patch held!`] };
+      next = { ...next, held: true };
+    } else if (before > 0) {
+      next = { ...next, news: [...next.news, `${board.setback.name} came and an animal had to leave, so there is no ${HELD_BONUS}-point bonus.`] };
     }
   }
   return next;
 }
 
-export interface Goal { best: number; stars: number[] }
+export interface Goal {
+  best: number;
+  /** Where the points of that best game came from */
+  bestScore: Score;
+  stars: number[];
+}
 
 /**
  * A strong score for this puzzle, found by trying the most promising lines of play, and the scores
@@ -577,15 +585,16 @@ export function goalFor(board: Board, width = 40): Goal {
     }
     games = [...next.values()].sort((a, b) => b.total - a.total).slice(0, width).map(n => n.state);
   }
-  const best = scoreOf(board, games[0].patch, games[0].held).total;
-  return { best, stars: STAR_SHARES.map(share => Math.max(1, Math.round(best * share))) };
+  const bestScore = scoreOf(board, games[0].patch, games[0].held);
+  const best = bestScore.total;
+  return { best, bestScore, stars: STAR_SHARES.map(share => Math.max(1, Math.round(best * share))) };
 }
 
 export const starsFor = (goal: Goal, total: number) => goal.stars.filter(needed => total >= needed).length;
 
 export interface Puzzle { board: Board; goal: Goal }
 
-const MIN_BEST = 28;
+const MIN_BEST = 36;
 const MAX_CASUAL_SHARE = 0.5;
 const CASUAL_GAMES = 8;
 const PUZZLE_TRIES = 24;

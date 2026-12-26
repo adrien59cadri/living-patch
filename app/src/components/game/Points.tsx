@@ -1,0 +1,83 @@
+import type { Board, GameState, Goal } from '../../lib/game';
+import { scoreOf } from '../../lib/game';
+import { partsOf } from '../../lib/points';
+import type { PointLine, TurnRecord } from '../../lib/points';
+
+const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0');
+const toneOf = (n: number) => (n > 0 ? 'text-emerald-800' : n < 0 ? 'text-red-800' : 'text-stone-600');
+
+/** One line for each thing that changed the score, with its points in front. */
+export function PointList({ lines }: { lines: PointLine[] }) {
+  const scored = lines.some(l => l.points !== null);
+  return (
+    <ul className="space-y-0.5">
+      {lines.map(({ text, points }, i) => (
+        <li key={i} className="flex gap-2">
+          {scored && <span className={`w-7 shrink-0 text-right font-bold tabular-nums ${toneOf(points ?? 0)}`}>{points !== null && signed(points)}</span>}
+          <span>{text}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** One turn: what was done, what it earned or cost, and why. */
+export function TurnPoints({ record }: { record: TurnRecord }) {
+  return (
+    <>
+      <p className="mb-1 flex items-baseline justify-between gap-3">
+        <span className="font-medium text-stone-900">{record.turn > 0 && `Turn ${record.turn}: `}{record.title}</span>
+        <span className={`shrink-0 font-bold ${toneOf(record.points)}`}>
+          {record.points === 0 ? 'No points' : `${signed(record.points)} point${Math.abs(record.points) === 1 ? '' : 's'}`}
+        </span>
+      </p>
+      <PointList lines={record.lines} />
+    </>
+  );
+}
+
+/** The score by where it came from, next to the best game's when that may be shown. */
+export function ScoreTable({ board, state, goal }: { board: Board; state: GameState; goal?: Goal }) {
+  const score = scoreOf(board, state.patch, state.held);
+  const best = goal && partsOf(goal.bestScore);
+  const labels = {
+    chain: 'Food chains',
+    links: 'Links',
+    threatened: 'Threatened species',
+    held: `${board.setback.name}: ${score.held ? 'your patch held' : state.isProtected ? 'stopped, so no bonus' : state.turn < board.setbackStrikes ? 'still to come' : 'no bonus'}`,
+  };
+  return (
+    <table className="w-full text-sm text-stone-700">
+      <thead>
+        <tr className="text-xs text-stone-600">
+          <th scope="col" className="text-left font-normal">Points from</th>
+          <th scope="col" className="w-14 text-right font-normal">You</th>
+          {best && <th scope="col" className="w-20 text-right font-normal">Best game</th>}
+        </tr>
+      </thead>
+      <tbody>
+        {partsOf(score).map(({ id, points }, i) => (
+          <tr key={id} className="border-t border-stone-200">
+            <th scope="row" className="py-1 text-left font-normal">{labels[id]}</th>
+            <td className="text-right font-medium text-stone-900">{points}</td>
+            {best && <td className="text-right">{best[i].points}</td>}
+          </tr>
+        ))}
+        <tr className="border-t border-stone-300 font-bold text-stone-900">
+          <th scope="row" className="py-1 text-left">Total</th>
+          <td className="text-right">{score.total}</td>
+          {goal && <td className="text-right">{goal.best}</td>}
+        </tr>
+      </tbody>
+    </table>
+  );
+}
+
+/** Every turn so far, the latest first. */
+export function TurnList({ turns }: { turns: TurnRecord[] }) {
+  return (
+    <ol className="space-y-3">
+      {[...turns].reverse().map(record => <li key={record.turn}><TurnPoints record={record} /></li>)}
+    </ol>
+  );
+}

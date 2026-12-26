@@ -51,7 +51,7 @@ Shares are of the best score a search could find. "Another order" plays the card
 - **Rooting time adds little by itself** (78% to 77%). It earns its place only with water storage, which gives a way around it
 - **Population helps careless players most** (51% to 58%), because it rewards you for doing nothing. It needs a cost or a limit, such as room in the patch
 - **Water and the seed bank reward planning**: the gap between planning and careless play grows from 5 points to 9
-- **A one-turn winter works.** Timing matters slightly less than with three turns, and the game stays at ten turns
+- **A one-turn winter works.** Timing matters slightly less than with three turns, and the game stays at ten turns (it has 14 since)
 - **Starting in fall also works**, and punishes careless play more. Keep it for a harder mode
 
 ### On the map

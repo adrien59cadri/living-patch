@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDataset } from '../hooks/useDataset';
 import { AWAY_COST, COST_PER_STEP, EFFORT_PER_TURN, STARTING_EFFORT,
-  HELD_BONUS, PROTECT_COST, STEP_POINTS, THREATENED_BONUS, TURNS,
+  HELD_BONUS, INVADER_ARRIVES, PROTECT_COST, SETBACK_STRIKES, STEP_POINTS, THREATENED_BONUS, TURNS,
   chainSteps, dailySeed, isOver, nameOf,
   canProtect, isExposed, plantsAtRisk, play, replay, scoreOf, startGame,
 } from '../lib/game';
@@ -18,6 +18,8 @@ import { Hand } from '../components/game/Hand';
 import { Result } from '../components/game/Result';
 import { ScoreBar } from '../components/game/ScoreBar';
 import type { Gain } from '../components/game/ScoreBar';
+import { ScoreTable, TurnList, TurnPoints } from '../components/game/Points';
+import { turnsOf } from '../lib/points';
 import { WebView } from '../components/game/WebView';
 
 const names = (board: Board, ids: string[]) => ids.map(id => nameOf(board, id)).join(', ');
@@ -96,6 +98,8 @@ function Game({ puzzle, day }: { puzzle: Puzzle; day: string }) {
   const [reading, setReading] = useState<string | null>(null);
   const [best, setBest] = useState(() => readBest(board.seed));
   const { state } = game;
+  const turns = useMemo(() => turnsOf(board, game.moves), [board, game.moves]);
+  const latest = game.moves.length > 0 && !undone ? turns[turns.length - 1] : null;
   const top = useRef<HTMLDivElement>(null);
   const over = isOver(state);
   const { total } = scoreOf(board, state.patch, state.held);
@@ -148,29 +152,37 @@ function Game({ puzzle, day }: { puzzle: Puzzle; day: string }) {
   return (
     <div ref={top} className={`scroll-mt-[49px] space-y-3 ${started ? 'min-h-[calc(100dvh-49px)]' : ''}`}>
       <ScoreBar board={board} state={state} goal={goal} total={total} best={best} gain={last?.gain ?? null} />
+      {(latest || undone) && (
+        <section aria-label="Last turn" aria-live="polite" className="rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm text-stone-800">
+          {latest ? <TurnPoints record={latest} /> : <p>Turn taken back.</p>}
+          {last && !undone && !over && <button onClick={undo} className="mt-1 py-1 text-emerald-700 underline">Undo turn</button>}
+        </section>
+      )}
       {!over && <Threat board={board} state={state} risk={risk} onProtect={() => move({ type: 'protect' })} />}
       <WebView board={board} state={state} risk={risk} fresh={last?.fresh ?? null} selected={shown} onSelect={setSelected} />
 
-      <div aria-live="polite" className="rounded-lg bg-stone-100 p-3 text-sm text-stone-800">
-        {shown ? (
-          <>
-            <p className="mb-1 flex items-baseline justify-between gap-3">
-              <span className="font-medium text-stone-900">{nameOf(board, shown)}</span>
-              <button onClick={() => setReading(shown)} aria-haspopup="dialog" className="shrink-0 text-emerald-700 underline">Read more</button>
-            </p>
-            <Details board={board} state={state} id={shown} />
-          </>
-        )
-          : (
-            <div className="flex items-start justify-between gap-3">
-              {state.news.length > 0 ? <ul>{state.news.map((line, i) => <li key={i}>{line}</li>)}</ul> : <p>{undone ? 'Turn taken back. ' : ''}Tap a species to see its links.</p>}
-              {last && !undone && !over && <button onClick={undo} className="shrink-0 text-emerald-700 underline">Undo turn</button>}
-            </div>
-          )}
-      </div>
+      {shown ? (
+        <div aria-live="polite" className="rounded-lg bg-stone-100 p-3 text-sm text-stone-800">
+          <p className="mb-1 flex items-baseline justify-between gap-3">
+            <span className="font-medium text-stone-900">{nameOf(board, shown)}</span>
+            <button onClick={() => setReading(shown)} aria-haspopup="dialog" className="shrink-0 text-emerald-700 underline">Read more</button>
+          </p>
+          <Details board={board} state={state} id={shown} />
+        </div>
+      ) : <p className="text-sm text-stone-600">Tap a species to see its links.</p>}
+
+      {!over && turns.length > 0 && (
+        <details className="text-sm text-stone-700">
+          <summary className="cursor-pointer font-medium text-emerald-700">Where your {total} point{total === 1 ? '' : 's'} come from</summary>
+          <div className="mt-2 space-y-4 rounded-lg border border-stone-200 bg-white p-3">
+            <ScoreTable board={board} state={state} />
+            <TurnList turns={turns} />
+          </div>
+        </details>
+      )}
 
       {over
-        ? <Result board={board} state={state} goal={goal} best={best} justFinished={last !== null} onAgain={restart} />
+        ? <Result board={board} state={state} goal={goal} turns={turns} best={best} justFinished={last !== null} onAgain={restart} />
         : (
           <Hand
             board={board}
@@ -284,15 +296,17 @@ export default function PlayPage() {
               </li>
               <li>Each link between two species: 1. A threatened species: {THREATENED_BONUS} extra.</li>
               <li>If the setback strikes and no animal has to leave: {HELD_BONUS}. Not if you paid to stop it.</li>
+              <li>When a species goes, its points and its links go too.</li>
+              <li>After every turn, the box under your score lists each point you gained or lost, and why.</li>
             </ul>
             <p className="font-medium text-stone-800">Two things to plan for</p>
             <ul className="list-disc pl-5">
               <li>
-                <strong>Invasive plant:</strong> arrives after turn 3, 4 or 5. It smothers certain plants, named
+                <strong>Invasive plant:</strong> arrives after turn {INVADER_ARRIVES[0]}, {INVADER_ARRIVES[0] + 1} or {INVADER_ARRIVES[1]}. It smothers certain plants, named
                 above your patch, until you pull it out.
               </li>
               <li>
-                <strong>A setback:</strong> one of these, after turn 7, 8 or 9. You can pay {PROTECT_COST} effort and a turn to
+                <strong>A setback:</strong> one of these, after turn {SETBACK_STRIKES[0]}, {SETBACK_STRIKES[0] + 1} or {SETBACK_STRIKES[1]}. You can pay {PROTECT_COST} effort and a turn to
                 stop all but the blight.
                 <ul className="mt-1 list-none space-y-1">
                   {Object.values(SETBACKS).map(({ id, icon, name, does }) => <li key={id}>{icon} <strong>{name}</strong>: {does}.</li>)}
