@@ -56,7 +56,7 @@ There is no outside list by habitat, so this counts what we hold. A species coun
 
 | Habitat | Pennypack cards (animals / plants) | Eastern PA (animals / plants) |
 |---|---|---|
-| Woodland and forest | about 60 / 33 each | about 74 / 37 each |
+| Woodland and forest | 53 to 62 / 32 to 35 | 73 to 74 / 37 |
 | Forest edge | 63 / 32 | 73 / 37 |
 | Streamside | 35 / 44 | 46 / 49 |
 | Field and meadow | 31 to 48 / 11 to 13 | 38 to 57 / 12 to 14 |
