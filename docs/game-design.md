@@ -66,6 +66,11 @@ Chosen because it is easy to keep consistent, needs no artist, and loads fast on
 - **Colour**: a few tones each for woods (deep green), meadow (straw yellow) and creek (blue-green), on the app's stone background. Red only for harm, amber only for reward.
 - **Movement**: short and only to show what changed. None when the device asks for reduced motion.
 
+**Where pictures come from.** There is no artist and no image storage, so nothing is uploaded or bought:
+1. **Existing photos first**: species photos load straight from Wikimedia, with credit. It also has photos of Pennypack Creek for the start screen. Check the licence of each.
+2. **Silhouettes** from [PhyloPic](https://www.phylopic.org) where a photo is missing: free, small, and mostly public domain. Prefer those that need no credit.
+3. **Simple shapes in code** for everything else, such as land, effort and setbacks.
+
 Not done yet: land shapes behind the web, silhouettes in place of emoji.
 
 ## Keeping it varied
