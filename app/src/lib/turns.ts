@@ -1,0 +1,77 @@
+import {
+  BITE, RUNAWAY_AT, RUNAWAY_BITE, attackedNext, countOf, eatenNext, isUnhunted, linkWords, linksOf, nameOf, play, startGame, strippedNext, unlockedBy,
+} from './game';
+import type { Board, GameState, Move } from './game';
+
+/** How the patch stood at the end of each turn, and stands now. For the beta views */
+export interface Snapshot { turn: number; count: Record<string, number> }
+
+/** One thing that happened to a species, and why */
+export interface Beat {
+  turn: number;
+  id: string;
+  title: string;
+  why: string;
+  /** True when it follows from the beat above it */
+  follows?: boolean;
+  tone: 'good' | 'bad' | 'plain';
+}
+
+export interface History { snapshots: Snapshot[]; beats: Beat[] }
+
+const snapshotOf = (board: Board, state: GameState): Snapshot =>
+  ({ turn: state.turn, count: Object.fromEntries(state.patch.map(id => [id, countOf(board, state, id)])) });
+
+const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
+function arrival(board: Board, before: GameState, id: string): Pick<Beat, 'title' | 'why'> {
+  const lets = unlockedBy(board, before, id).map(other => nameOf(board, other));
+  const [link, ...more] = linksOf(board, before.patch, id);
+  const joined = link ? `${linkWords(board, link, id)}${more.length > 0 ? `, and ${more.length} more link${more.length === 1 ? '' : 's'}` : ''}` : null;
+  return {
+    title: `${nameOf(board, id)} ${board.needs.has(id) ? 'moves in' : 'is planted'}`,
+    why: joined ?? (lets.length > 0 ? `Now ${lets.slice(0, 2).join(' and ')} could live here` : 'Nothing here uses it yet'),
+  };
+}
+
+/** Replays a game and keeps what each turn looked like, and what happened between species. */
+export function historyOf(board: Board, moves: Move[]): History {
+  let state = startGame(board);
+  const snapshots: Snapshot[] = [];
+  const beats: Beat[] = [];
+  for (const move of moves) {
+    const before = state;
+    state = play(board, before, move);
+    const { turn } = before;
+    if (move.type === 'add' && state.patch.includes(move.id)) beats.push({ turn, id: move.id, tone: 'good', ...arrival(board, before, move.id) });
+    if (move.type !== 'end') continue;
+
+    snapshots.push(snapshotOf(board, before));
+    // Several things can take from one plant in a turn, so each says how much it took
+    const bites = [
+      ...eatenNext(board, before).map(id => ({ id, why: `Deer ate ${BITE}` })),
+      ...strippedNext(board, before).map(({ id, by }) => ({ id, why: `${nameOf(board, by)} stripped ${RUNAWAY_BITE}, as nothing here hunts it` })),
+      ...attackedNext(board, before).map(({ id, by, takes }) => ({ id, why: `${nameOf(board, by.species.id)} ${by.pest ? 'killed' : 'smothered'} ${takes}` })),
+    ];
+    for (const { id, why } of bites) {
+      if (!state.patch.includes(id)) continue;
+      const [was, is] = [countOf(board, before, id), countOf(board, state, id)];
+      if (is < was) beats.push({ turn, id, title: `${nameOf(board, id)} ${was} → ${is}`, why, tone: 'bad' });
+    }
+    for (const { id, reason } of state.lost.slice(before.lost.length)) {
+      const left = reason.startsWith('left: ');
+      beats.push({
+        turn, id, tone: 'bad', follows: left,
+        title: `${nameOf(board, id)} ${left ? 'leaves' : 'is lost'}`,
+        why: left ? sentence(reason.slice('left: '.length)) : `It ${reason}`,
+      });
+    }
+    for (const id of state.patch) {
+      if (!isUnhunted(board, state.patch, id) || countOf(board, state, id) < RUNAWAY_AT) continue;
+      if (before.patch.includes(id) && isUnhunted(board, before.patch, id) && countOf(board, before, id) >= RUNAWAY_AT) continue;
+      beats.push({ turn, id, tone: 'bad', title: `${nameOf(board, id)} runs wild`, why: `${countOf(board, state, id)} of them, and nothing here hunts them` });
+    }
+  }
+  snapshots.push(snapshotOf(board, state));
+  return { snapshots, beats };
+}

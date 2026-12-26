@@ -142,7 +142,13 @@ export interface Need {
   providers: string[];
 }
 
-export interface Link { from: string; to: string; phrase: string }
+export interface Link {
+  from: string;
+  to: string;
+  phrase: string;
+  /** The same link told from the other end: "is eaten by" */
+  inverse?: string;
+}
 
 /** Everything about one puzzle that does not change during play. */
 export interface Board {
@@ -517,7 +523,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     for (const target of targets) {
       const key = [source, target].sort().join('|');
       if (chosen.has(target) && !links.has(key)) {
-        links.set(key, { from: source, to: target, phrase: INTERACTION_VERBS[verb].label });
+        links.set(key, { from: source, to: target, phrase: INTERACTION_VERBS[verb].label, inverse: INTERACTION_VERBS[verb].inverse });
       }
     }
   }
@@ -804,6 +810,14 @@ export function unlockedBy(board: Board, state: GameState, id: string): string[]
 export function linksOf(board: Board, patch: string[], id: string): Link[] {
   return board.links.filter(l =>
     (l.from === id && patch.includes(l.to)) || (l.to === id && patch.includes(l.from)));
+}
+
+/** A link in few words, told of the species at one end: "Eats fruit of Elderberry", "Eaten by Red Fox" */
+export function linkWords(board: Board, link: Link, id: string): string {
+  if (link.from !== id && !link.inverse) return `${nameOf(board, link.from)} ${link.phrase} it`;
+  const [words, other] = link.from === id ? [link.phrase, link.to] : [link.inverse!, link.from];
+  const short = words.replace(/^is (an? )?/, '');
+  return `${short.charAt(0).toUpperCase()}${short.slice(1)} ${nameOf(board, other)}`;
 }
 
 /**

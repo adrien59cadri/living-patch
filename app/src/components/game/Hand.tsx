@@ -1,9 +1,11 @@
-import { isUnhunted, setbackOf, SWAP_COST, THREATENED_BONUS, blockerOf, canAdd, canDo, canLive, costOf, incomeOf, isKeystone, isThreatened, linksOf, lostNext, missingFor, nameOf, pestEatenBy, unlockedBy, wouldBeHit } from '../../lib/game';
+import { useState } from 'react';
+import { linkWords, isUnhunted, setbackOf, SWAP_COST, THREATENED_BONUS, blockerOf, canAdd, canDo, canLive, costOf, incomeOf, isKeystone, isThreatened, linksOf, lostNext, missingFor, nameOf, pestEatenBy, unlockedBy, wouldBeHit } from '../../lib/game';
 import type { Board, GameState } from '../../lib/game';
 import { ACTION_STYLE } from './actionStyle';
 import { Photo } from './Photo';
 
-function shortReason(board: Board, state: GameState, id: string): string {
+/** The one thing to know before adding it. Its links are listed apart */
+function shortReason(board: Board, state: GameState, id: string): string | null {
   const blocker = blockerOf(board, state, id);
   if (blocker?.pest) return `${nameOf(board, blocker.species.id)} would kill it`;
   if (blocker) return `Pull out ${nameOf(board, blocker.species.id)} first`;
@@ -19,8 +21,32 @@ function shortReason(board: Board, state: GameState, id: string): string {
   if (isUnhunted(board, [...state.patch, id], id)) return 'Nothing here hunts it yet';
   const lets = unlockedBy(board, state, id);
   if (lets.length > 0) return `Lets in ${nameOf(board, lets[0])}${lets.length > 1 ? ` and ${lets.length - 1} more` : ''}`;
-  const links = linksOf(board, state.patch, id).length;
-  return links > 0 ? `${links} link${links === 1 ? '' : 's'} with your patch` : 'No links yet';
+  return linksOf(board, state.patch, id).length > 0 ? null : 'No links yet';
+}
+
+/** What links a card to the patch, in words. The first one, and the rest on request */
+function CardLinks({ board, state, id }: { board: Board; state: GameState; id: string }) {
+  const [open, setOpen] = useState(false);
+  const links = linksOf(board, state.patch, id).sort((a, b) => Number(b.from === id) - Number(a.from === id));
+  if (links.length === 0) return null;
+  const rest = links.length - 1;
+  return (
+    <div className="mt-1 text-xs leading-4 text-stone-800">
+      <ul className={open ? 'max-h-28 space-y-0.5 overflow-y-auto' : ''}>
+        {(open ? links : links.slice(0, 1)).map(l => <li key={l.from + l.to}><span aria-hidden="true">🔗</span> {linkWords(board, l, id)}</li>)}
+      </ul>
+      {rest > 0 && (
+        <button
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          aria-label={open ? `Show fewer links of ${nameOf(board, id)}` : `Show ${rest} more link${rest === 1 ? '' : 's'} of ${nameOf(board, id)}`}
+          className="w-full py-1 text-left font-medium text-emerald-700 underline"
+        >
+          {open ? 'Show less' : `Show ${rest} more`}
+        </button>
+      )}
+    </div>
+  );
 }
 
 interface Props {
@@ -76,12 +102,12 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd }: Props) {
               key={id}
               className={`flex w-[8.75rem] shrink-0 snap-start scroll-ml-4 flex-col rounded-lg border border-stone-300 p-2 ${playable ? 'bg-white' : 'bg-stone-100'}`}
             >
-              <button onClick={() => onRead(id)} aria-haspopup="dialog" className="flex flex-1 flex-col text-left">
+              <button onClick={() => onRead(id)} aria-haspopup="dialog" className="flex flex-col text-left">
                 <span className="flex items-center gap-2">
                   <Photo board={board} id={id} className={`h-10 w-10 rounded-md text-xl ${playable ? '' : 'grayscale'}`} />
                   <span className="line-clamp-3 text-xs font-medium leading-4 text-stone-900">{name}</span>
                 </span>
-                <span className="mt-1 line-clamp-3 min-h-8 text-xs leading-4 text-stone-600">
+                <span className="mt-1 line-clamp-3 text-xs leading-4 text-stone-600">
                   {wish?.kind === 'bring' && wish.id === id && <span className="font-medium text-amber-800">✨ Your wish. </span>}
                   {isKeystone(board, id) && <span className="font-medium text-emerald-800">Keystone. </span>}
                   {isThreatened(board.speciesById.get(id)!) && <span className="font-medium text-amber-800">Threatened +{THREATENED_BONUS}. </span>}
@@ -89,8 +115,9 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd }: Props) {
                   {board.browsed.get(id) && <span className="font-medium text-amber-800">🦌 Deer like it. </span>}
                   {shortReason(board, state, id)}
                 </span>
-                <span className="mt-auto pt-1 text-xs font-medium text-emerald-700 underline">Read more</span>
               </button>
+              <CardLinks board={board} state={state} id={id} />
+              <button onClick={() => onRead(id)} aria-haspopup="dialog" aria-label={`Read more about ${name}`} className="mt-auto pt-1 text-left text-xs font-medium text-emerald-700 underline">Read more</button>
               <button
                 onClick={() => onAdd(id)}
                 disabled={!playable}

@@ -234,6 +234,10 @@ Not done yet: land shapes behind the web, shapes in place of the emoji for land 
 ## Seeing where points came from
 After a move, the species and links that earned points are lit violet in the patch, with the points on the species. Tapping a score line shows that line alone. Threatened species carry a star at all times.
 
+Cards say what links them to the patch in words, the first link in view and the rest behind a button.
+
+**Being tried out**: Settings has a beta switch that adds three tabs beside the web. *Land* draws as many shapes as there are, *Graphs* a line per species, and *Story* tells what happened and why. One of them, or a mix, may replace or join the web; the others go.
+
 ## Keeping it varied
 `app/src/lib/__tests__/gameVariety.test.ts` plays 120 days of real puzzles. Run it with `cd app && npx vitest run gameVariety`; it prints the numbers.
 

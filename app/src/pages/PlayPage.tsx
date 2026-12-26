@@ -28,6 +28,9 @@ import { LearnMore } from '../components/game/LearnMore';
 import { LESSONS } from '../lib/lessons';
 import type { LessonId } from '../lib/lessons';
 import { WishLine } from '../components/game/WishLine';
+import { BetaView, ViewTabs } from '../components/game/BetaViews';
+import type { PatchView } from '../components/game/BetaViews';
+import { useUserPreferences } from '../hooks/useUserPreferences';
 import { WebView } from '../components/game/WebView';
 
 /** Where the game is set. A choice once the loaded data covers more than one place. */
@@ -93,10 +96,15 @@ function Game({ board, goal, shelf }: { board: Board; goal: Goal | null; shelf: 
   for (const { marks, points } of shownLines) {
     if (marks?.on && points) earned.set(marks.on, (earned.get(marks.on) ?? 0) + points);
   }
+  const { preferences } = useUserPreferences();
+  const [chosenView, setView] = useState<PatchView>('web');
+  const view = preferences.betaViews ? chosenView : 'web';
   const web = useRef<HTMLDivElement>(null);
   const pick = (line: number | null) => {
     setPicked(line);
     setSelected(null);
+    // Only the web lights up lines
+    if (line !== null) setView('web');
     if (line !== null) web.current?.scrollIntoView({ block: 'nearest' });
   };
   const top = useRef<HTMLDivElement>(null);
@@ -169,7 +177,10 @@ function Game({ board, goal, shelf }: { board: Board; goal: Goal | null; shelf: 
       <WishLine board={board} state={state} onRead={setReading} />
       {!over && <Land board={board} state={state} onMove={move} />}
       <div ref={web}>
-        <WebView board={board} state={state} fresh={last?.fresh ?? null} selected={shown} onSelect={setSelected} lit={litMarks} points={earned} />
+        {preferences.betaViews && <ViewTabs view={view} onChange={setView} />}
+        {view === 'web'
+          ? <WebView board={board} state={state} fresh={last?.fresh ?? null} selected={shown} onSelect={setSelected} lit={litMarks} points={earned} />
+          : <BetaView view={view} board={board} state={state} moves={game.moves} selected={shown} onSelect={setSelected} />}
       </div>
 
       {shown ? (

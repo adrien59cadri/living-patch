@@ -4,11 +4,14 @@ import type { EcologicalStatusMode } from '../types';
 export interface UserPreferences {
   showThumbnailsInList: boolean;
   ecologicalStatusMode: EcologicalStatusMode;
+  /** Try other ways to see the patch in the game */
+  betaViews: boolean;
 }
 
 export const defaultPreferences: UserPreferences = {
   showThumbnailsInList: false,
   ecologicalStatusMode: 'all',
+  betaViews: false,
 };
 
 export const STORAGE_KEY = 'living-patch-preferences';

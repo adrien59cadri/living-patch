@@ -209,6 +209,29 @@ export default function SettingsPage() {
         </div>
       </section>
 
+      {/* Trying things out */}
+      <section className="bg-white rounded-lg border border-stone-200 p-6">
+        <h2 className="text-xl font-semibold text-emerald-900 mb-4">Game (beta)</h2>
+        <div className="flex items-center justify-between gap-4">
+          <div className="flex-1">
+            <p id="beta-views" className="font-medium text-stone-800">New ways to see your patch</p>
+            <p className="text-sm text-stone-600 mt-1">
+              Adds tabs to Build a Patch: a landscape, a graph for each species, and the story of what happened. Your games and scores stay the same.
+            </p>
+          </div>
+          <button
+            onClick={() => setPreferences({ ...preferences, betaViews: !preferences.betaViews })}
+            aria-pressed={preferences.betaViews}
+            aria-describedby="beta-views"
+            className={`px-4 py-2 rounded-lg font-medium text-sm transition-colors ${
+              preferences.betaViews ? 'bg-emerald-700 text-white hover:bg-emerald-800' : 'bg-stone-200 text-stone-700 hover:bg-stone-300'
+            }`}
+          >
+            {preferences.betaViews ? 'On' : 'Off'}
+          </button>
+        </div>
+      </section>
+
       {/* Life List Backup & Restore */}
       <section className="bg-white rounded-lg border border-stone-200 p-6">
         <h2 className="text-xl font-semibold text-emerald-900 mb-1">Life List Backup</h2>
