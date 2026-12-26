@@ -1,4 +1,4 @@
-import { canLive, costOf, countOf, incomeOf, nameOf, setbackOf, wishOf } from './game';
+import { canLive, costOf, countOf, incomeOf, nameOf, setbackOf, totalOf, wishOf } from './game';
 import type { Board, GameState, Move } from './game';
 import type { Mode } from './gameStorage';
 import { logOf, movesOf } from './points';
@@ -18,6 +18,10 @@ export function codeIn(log: string): GameCode | null {
   const { moves, ...rest } = JSON.parse(line.slice(MARK.length)) as Omit<GameCode, 'moves'> & { moves: string[] };
   return { ...rest, moves: moves.map(m => { const [type, id] = m.split(' '); return (id ? { type, id } : { type }) as Move; }) };
 }
+
+/** The whole game in little text, for a report. The first line is to check that playing it again ends the same way */
+export const shortLogOf = (board: Board, state: GameState, code: GameCode): string =>
+  `Build a Patch ${board.seed}, ${board.setting.id}: turn ${state.turn + 1}, ${state.patch.length} species, ${totalOf(board, state)} points\n${MARK}${encode(code)}`;
 
 /** Every turn, how things stand, what is on offer, and the code to play it again. For finding out what went wrong. */
 export function debugLogOf(board: Board, state: GameState, code: GameCode): string {

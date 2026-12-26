@@ -104,6 +104,8 @@ test('several things can be done in a turn, and each says what it did', async ({
   await page.getByText(/^Game log: every turn/).click();
   await page.getByRole('button', { name: 'Copy full details' }).click();
   await expect(page.getByText(/Copied\. Paste it anywhere|Replay code: /)).toBeVisible();
+  await page.getByRole('button', { name: 'Copy short code' }).click();
+  await expect(page.getByText(/Copied\. Paste it anywhere|Replay code: /)).toBeVisible();
   await page.getByRole('button', { name: 'Copy log' }).click();
   await expect(page.getByText(/Copied\. Paste it anywhere|Build a Patch \d{4}/)).toBeVisible();
   await expect(page.getByRole('rowheader', { name: 'Food chains' })).toBeVisible();
