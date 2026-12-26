@@ -1,0 +1,183 @@
+{
+  "metadata": {
+    "id": "france-base",
+    "author": "Living Patch",
+    "version": "2.0.0",
+    "schemaVersion": "3.0.0",
+    "description": "French temperate species — birds, mammals, plants, trees, butterflies",
+    "createdDate": "2026-06-01T00:00:00Z",
+    "status": "published"
+  },
+  "guides": [
+    {
+      "region": "france",
+      "species": [
+        {
+          "id": "bird_european-robin",
+          "functional_description": "Small passerine instantly recognisable by its orange breast, common in gardens and forests across France. Feeds mainly on earthworms, insects, and berries. Often follows gardeners and wild boar that turn over the soil."
+        },
+        {
+          "id": "bird_great-tit",
+          "functional_description": "Common passerine of forests and gardens. Nests in tree cavities, particularly in old beeches. Regulates insect populations in summer and switches to seeds in winter."
+        },
+        {
+          "id": "bird_european-green-woodpecker",
+          "functional_description": "The most recognisable European woodpecker, known for its laughing call. Feeds mainly on ants, probing lawns and ant mounds. Excavates tree cavities that are later used by many other species.",
+          "is_keystone": true,
+          "keystone_type": "ecosystem_engineer",
+          "keystone_description": "Forest ecosystem engineer. Abandoned cavities shelter great tits, owls, bats, and kingfishers."
+        },
+        {
+          "id": "bird_eurasian-jay",
+          "functional_description": "Corvid renowned for its acorn-caching behaviour: a single bird buries several thousand acorns each autumn and forgets a portion, effectively planting oak trees. A key vector of forest regeneration.",
+          "is_keystone": true,
+          "keystone_type": "seed_disperser",
+          "keystone_description": "Key seed disperser of oak forests. Transports acorns hundreds of metres, enabling colonisation of new areas and forest recovery after disturbance."
+        },
+        {
+          "id": "bird_common-cuckoo",
+          "functional_description": "Famous brood parasite that lays its eggs in the nests of other birds. One of the few species that consumes hairy caterpillars such as the pine processionary moth, playing a role in regulating some forest pests."
+        },
+        {
+          "id": "bird_common-kestrel",
+          "functional_description": "Small falcon famous for its characteristic hovering flight. Feeds mainly on voles and small mammals, providing natural rodent control over farmland.",
+          "is_keystone": true,
+          "keystone_type": "predator",
+          "keystone_description": "Apex predator of open habitats. Controls vole and rodent populations, protecting crops and maintaining grassland balance."
+        },
+        {
+          "id": "mammal_wild-boar",
+          "functional_description": "Powerful rooter that turns over the soil in search of acorns, beech mast, and underground fungi. Soil disturbance promotes plant diversity and creates opportunities for many species.",
+          "is_keystone": true,
+          "keystone_type": "ecosystem_engineer",
+          "keystone_description": "Forest soil engineer. Rooting creates germination microsites, disperses fungal spores, and maintains a mosaic of ground vegetation."
+        },
+        {
+          "id": "mammal_roe-deer",
+          "functional_description": "Smallest native deer in France. Browses shoots, buds, and herbs, shaping the understorey vegetation. An important prey species for lynx and wolf where those predators are present."
+        },
+        {
+          "id": "mammal_european-hedgehog",
+          "functional_description": "Nocturnal insectivore of gardens, hedgerows, and woodland edges. Feeds on slugs, beetles, earthworms, and caterpillars — a valuable garden ally. Hibernates from October to March."
+        },
+        {
+          "id": "mammal_european-badger",
+          "functional_description": "Powerful mustelid that digs extensive setts, aerating the soil. Its diet is roughly 80% earthworms. Abandoned setts are used by foxes, rabbits, and other species.",
+          "is_keystone": true,
+          "keystone_type": "ecosystem_engineer",
+          "keystone_description": "Architect of the forest subsoil. The sett networks it creates aerate the soil, improve water infiltration, and provide shelter for many species."
+        },
+        {
+          "id": "mammal_eurasian-red-squirrel",
+          "functional_description": "Native squirrel of European forests. Caches seeds and nuts, a portion of which germinate and contribute to the dispersal of hazelnuts, acorns, and pine seeds. Depends on mature forest canopy."
+        },
+        {
+          "id": "tree_pedunculate-oak",
+          "functional_description": "Dominant tree of lowland French forests. Supports hundreds of insect species, nesting birds, and mammals. Acorns are a critical food resource for wild boar, deer, jays, and squirrels.",
+          "is_keystone": true,
+          "keystone_type": "foundation_species",
+          "keystone_description": "Foundation species of lowland forests. Structures the entire forest community by providing food, cavities, and habitat for hundreds of species."
+        },
+        {
+          "id": "tree_european-beech",
+          "functional_description": "Climax dominant tree of many French hillside forests. Old beeches provide cavities for tits, owls, and bats. Beech mast feeds deer, wild boar, and small mammals in autumn.",
+          "is_keystone": true,
+          "keystone_type": "foundation_species",
+          "keystone_description": "Foundation species of the beech forest. Old beech cavities are a rare and essential resource for cavity-nesting species such as tits, treecreepers, and bats."
+        },
+        {
+          "id": "tree_sweet-chestnut",
+          "functional_description": "Long cultivated and now naturalised across many French forests. Chestnuts provide an abundant autumn food resource for wild boar, deer, jays, and dormice."
+        },
+        {
+          "id": "plant_elderberry",
+          "functional_description": "Fast-growing shrub of forest edges and disturbed ground. Flowers attract pollinators; black berries feed blackbirds, thrushes, and small mammals in late summer."
+        },
+        {
+          "id": "plant_common-ivy",
+          "functional_description": "Evergreen climber that flowers in autumn when few other plants are in bloom, offering late-season nectar to bees, hoverflies, and wasps. Winter berries feed pigeons and thrushes."
+        },
+        {
+          "id": "butterfly_european-peacock",
+          "functional_description": "Butterfly with distinctive eye-spot wings. Caterpillars feed exclusively on stinging nettles. Adults are important pollinators of wild and cultivated flowering plants."
+        },
+        {
+          "id": "insect_red-admiral",
+          "habitat": [
+            "garden",
+            "meadow",
+            "forest_edge"
+          ],
+          "behavior": [
+            "migratory"
+          ],
+          "functional_description": "Migratory butterfly that breeds on stinging nettles. Adults visit flowers and fermenting fruit. A regular garden visitor and generalist pollinator."
+        },
+        {
+          "id": "butterfly_brimstone",
+          "functional_description": "Long-lived butterfly that overwinters as an adult. One of the first to appear in spring. Caterpillars feed on buckthorn and alder buckthorn; adults pollinate from the first spring flowers."
+        },
+        {
+          "id": "butterfly_old-world-swallowtail",
+          "functional_description": "France's largest butterfly, with yellow wings marked with black. Caterpillars feed on plants in the carrot family (Apiaceae), especially wild carrot. An important pollinator of flower-rich meadows."
+        },
+        {
+          "id": "invertebrate_common-earthworm",
+          "functional_description": "Fundamental soil engineer that aerates, drains, and fertilises the ground by transforming organic matter. Primary food source for the European Robin, badger, hedgehog, woodcock, and many birds.",
+          "is_keystone": true,
+          "keystone_type": "ecosystem_engineer",
+          "keystone_description": "Essential soil engineer. Burrows improve soil structure, water infiltration, and nutrient availability for plants."
+        },
+        {
+          "id": "plant_wild-carrot",
+          "functional_description": "Common wildflower of meadows and roadsides. Larval host plant of the Old World Swallowtail. The white umbel flowers attract a wide diversity of pollinators and hoverflies."
+        },
+        {
+          "id": "plant_stinging-nettle",
+          "habitat": [
+            "meadow",
+            "forest_edge",
+            "garden"
+          ],
+          "season": [
+            "spring",
+            "summer"
+          ],
+          "functional_description": "Tall perennial with stinging hairs, common on nitrogen-rich ground near hedges, farms and woodland edges. The larval host plant of the European Peacock and Red Admiral."
+        }
+      ],
+      "taxonomic_groups": [],
+      "relations": [
+        {
+          "type": "related",
+          "members": [
+            "tree_pedunculate-oak",
+            "tree_european-beech",
+            "tree_sweet-chestnut"
+          ],
+          "notes": "The three principal forest trees of the French temperate zone, together forming the structure of deciduous woodland."
+        },
+        {
+          "type": "related",
+          "members": [
+            "butterfly_european-peacock",
+            "insect_red-admiral",
+            "butterfly_brimstone",
+            "butterfly_old-world-swallowtail"
+          ],
+          "notes": "Four butterfly species representative of temperate French meadows and woodland edges."
+        },
+        {
+          "type": "related",
+          "members": [
+            "plant_stinging-nettle",
+            "butterfly_european-peacock",
+            "insect_red-admiral"
+          ],
+          "notes": "Nettle-butterfly complex: stinging nettle is the essential larval host plant for both nymphalid species."
+        }
+      ]
+    }
+  ],
+  "decks": []
+}

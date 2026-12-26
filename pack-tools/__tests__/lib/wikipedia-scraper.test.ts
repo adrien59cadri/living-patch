@@ -3,7 +3,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { extractImageLink, fetchFilePageAndExtractData, scrapeSpeciesImage } from '../../lib/wikipedia-scraper.js';
+import { extractImageLink, fetchFilePageAndExtractData, fetchWikipediaPage, pageNames, scrapeSpeciesImage, userAgent } from '../../lib/wikipedia-scraper.js';
 
 // The scraper uses globalThis.fetch (Node 20+ built-in). Stub it per-test to
 // avoid ESM mock-hoisting issues with node-fetch.
@@ -549,5 +549,44 @@ describe('Wikipedia Scraper', () => {
       expect(result?.url).toContain('Real_photo.jpg');
       expect(result?.author).toBe('Wildlife Photographer');
     });
+  });
+});
+
+describe('asking Wikipedia', () => {
+  beforeEach(() => fetchMock.mockReset());
+
+  it('waits and asks again when it wants fewer requests', async () => {
+    vi.useFakeTimers();
+    fetchMock
+      .mockResolvedValueOnce({ ok: false, status: 429, headers: new Headers({ 'retry-after': '3' }) })
+      .mockResolvedValueOnce({ ok: true, status: 200, text: async () => 'page' });
+    const page = fetchWikipediaPage('Quercus alba');
+    await vi.advanceTimersByTimeAsync(2900);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(200);
+    expect(await page).toBe('page');
+    vi.useRealTimers();
+  });
+
+  it('looks on the page of the group when there is none for the name', () => {
+    expect(pageNames('Dolomedes species', 'Fishing Spider')).toEqual(['Dolomedes species', 'Dolomedes', 'Fishing Spider', 'Fishing spider']);
+    expect(pageNames('Vespidae family', 'Wasp')).toContain('Vespidae');
+    expect(pageNames('Acris gryllus dorsalis', 'Florida Cricket Frog')).toContain('Acris gryllus');
+    expect(pageNames('Quercus alba', 'White Oak')).toEqual(['Quercus alba', 'White Oak', 'White oak']);
+    expect(pageNames('Lepidoptera order', 'Moth (various species)')[0]).toBe('Moth');
+    expect(pageNames(null, 'White Oak')).toEqual(['White Oak', 'White oak']);
+  });
+
+  it('leaves out the tracking codes of a picture', async () => {
+    fetchMock.mockResolvedValueOnce({
+      ok: true, status: 200,
+      text: async () => '<div id="file"><img src="//upload.wikimedia.org/wikipedia/commons/a/ab/Oak.jpg?utm_source=en.wikipedia.org"></div>',
+    });
+    expect((await fetchFilePageAndExtractData('/wiki/File:Oak.jpg'))?.url).toBe('https://upload.wikimedia.org/wikipedia/commons/a/ab/Oak.jpg');
+  });
+
+  it('tells Wikimedia who to contact, when we say so', () => {
+    expect(userAgent('https://example.org/bot')).toBe('LivingPatchBot/1.0 (https://example.org/bot)');
+    expect(userAgent('')).not.toContain('()');
   });
 });

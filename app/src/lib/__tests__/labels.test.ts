@@ -7,7 +7,7 @@ import {
   seasonLabel,
   symbiosisLabel,
   formIcon,
-  activeMonthsLabel,
+  monthsLabel,
 } from '../labels';
 
 describe('formLabel', () => {
@@ -31,7 +31,7 @@ describe('habitatLabel', () => {
 describe('dietLabel', () => {
   test('returns label for known diet', () => {
     expect(dietLabel('insectivore')).toBe('Insectivore');
-    expect(dietLabel('nectarivore')).toBe('Nectarivore');
+    expect(dietLabel('nectarivore')).toBe('Nectar feeder');
   });
 });
 
@@ -44,7 +44,7 @@ describe('behaviorLabel', () => {
 describe('seasonLabel', () => {
   test('returns label for known season', () => {
     expect(seasonLabel('year_round')).toBe('Year-round');
-    expect(seasonLabel('fall_migrant')).toBe('Fall migrant');
+    expect(seasonLabel('fall')).toBe('Fall');
   });
 });
 
@@ -75,17 +75,17 @@ describe('formIcon', () => {
   });
 });
 
-describe('activeMonthsLabel', () => {
+describe('monthsLabel', () => {
   test('returns "Year-round" for Jan-Dec', () => {
-    expect(activeMonthsLabel(['Jan-Dec'])).toBe('Year-round');
+    expect(monthsLabel([{ from: 1, to: 12 }])).toBe('Year-round');
   });
 
-  test('returns the range string as-is', () => {
-    expect(activeMonthsLabel(['May-Oct'])).toBe('May-Oct');
-    expect(activeMonthsLabel(['Apr-May'])).toBe('Apr-May');
+  test('names the months, over New Year too', () => {
+    expect(monthsLabel([{ from: 11, to: 2 }])).toBe('Nov-Feb');
+    expect(monthsLabel([{ from: 6, to: 6 }, { from: 8, to: 10 }])).toBe('Jun, Aug-Oct');
   });
 
-  test.each([[[] as string[]], [undefined]])('returns null for %s', (input) => {
-    expect(activeMonthsLabel(input)).toBeNull();
+  test.each([[[]], [undefined]])('returns null for %s', (input) => {
+    expect(monthsLabel(input)).toBeNull();
   });
 });

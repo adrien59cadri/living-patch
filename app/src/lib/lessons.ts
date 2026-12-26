@@ -2,7 +2,7 @@
  * What is real behind each part of the game, for those who want to know. Every fact has a source that was
  * checked, and every lesson says what the game makes up. Shown only when asked for.
  */
-export type LessonId = 'deer' | 'invasive' | 'flood' | 'drought' | 'blight' | 'volunteers' | 'keystone' | 'foodweb';
+export type LessonId = 'deer' | 'invasive' | 'pest' | 'runaway' | 'flood' | 'drought' | 'blight' | 'volunteers' | 'keystone' | 'foodweb';
 
 export interface Lesson {
   icon: string;
@@ -21,6 +21,8 @@ export const LESSONS: Record<LessonId, Lesson> = {
       'Deer eat some plants far more than others. Where there are many deer, young oaks and wildflowers struggle to grow back.',
       'In the Pennypack valley, the Pennypack Trust fences deer out of gaps in the woods and old fields. Pennsylvania also allows extra hunting where forests can\'t grow back.',
       'Coyotes do eat fawns, but in the East they do not lower deer numbers by themselves.',
+      'Foresters pile logging brush into tall walls that keep deer out while young trees grow, an idea developed at Cornell.',
+      'Some parks arrange a hunt every year. Philadelphia has run one that included Pennypack Park.',
     ],
     game: 'How many deer there are, how fast they increase and what they cost you are game rules, not measurements.',
     sources: [
@@ -28,6 +30,8 @@ export const LESSONS: Record<LessonId, Lesson> = {
       { title: 'Pennsylvania DCNR: deer management', url: 'https://www.pa.gov/agencies/dcnr/conservation/wildlife-biodiversity/biodiversity-managament/deer-management.html' },
       { title: 'Rutgers: plants rated by deer resistance', url: 'https://extension.rutgers.edu/deer-resistant-plants' },
       { title: 'Penn State: coyotes and deer', url: 'https://www.psu.edu/news/research/story/research-indicates-coyote-predation-deer-east-manageable' },
+      { title: 'Cornell: slash walls', url: 'https://cals.cornell.edu/news/2025/10/slash-walls-prevent-deer-impacts-forest-regeneration' },
+      { title: 'Northeast Times, 2015: deer management in city parks', url: 'https://northeasttimes.com/2015/04/24/deer-management-program-helps-control-overpopulation' },
     ],
   },
   invasive: {
@@ -44,15 +48,54 @@ export const LESSONS: Record<LessonId, Lesson> = {
       { title: 'Bourg and others, 2017: deer and invasive plants', url: 'https://doi.org/10.1093/aobpla/plx046' },
     ],
   },
+  pest: {
+    icon: '🐛',
+    title: 'Insects that kill trees',
+    real: [
+      'Some insects brought from abroad kill trees here. Emerald ash borer kills ashes, woolly adelgid kills hemlocks, and spongy moth caterpillars can kill oaks after two or three bad years.',
+      'Woodpeckers dig out many ash borer larvae, but are not thought to stop it by themselves.',
+      'Birds and small mammals help keep spongy moth numbers low. Once an outbreak begins, they no longer make much difference.',
+      'Pennsylvania releases beetles from abroad that eat only woolly adelgids.',
+    ],
+    game: 'One kind of animal that eats a pest keeps it from spreading, and two drive it out. Real outbreaks are harder to stop, and real trees take years to die.',
+    sources: [
+      { title: 'Penn State Extension: spongy moth and oaks', url: 'https://extension.psu.edu/spongy-moth-impacts-to-oak-forests-in-pennsylvania' },
+      { title: 'Pennsylvania DCNR: hemlock woolly adelgid', url: 'https://www.pa.gov/agencies/dcnr/conservation/forests-and-tree/insects-and-diseases/hemlock-woolly-adelgid.html' },
+      { title: 'Jennings and others, 2013: woodpeckers and ash borers', url: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3857315/' },
+      { title: 'US Forest Service, 1995: what eats spongy moths', url: 'https://webarchive.library.unt.edu/web/20130216084233/http:/na.fs.fed.us/wv/eis/info_bulletins/info_bull3.pdf' },
+    ],
+  },
+  runaway: {
+    icon: '🍽️',
+    title: 'Too many plant eaters',
+    real: [
+      'Small plant eaters can multiply fast. Meadow voles reach a peak every 2 to 5 years, and eat bark and crops when there are many.',
+      'Hawks, owls, snakes, weasels and foxes all hunt voles. They can help keep numbers low, but often can\'t stop a boom, because voles breed faster than they do.',
+      'Birds that eat caterpillars can help trees. In one study white oaks grew more where birds could reach them. In another, birds made no clear difference to young oaks.',
+    ],
+    game: 'One hunter is enough to settle a plant eater, and without one it always runs wild. Real numbers also follow food, weather and disease. Only eating leaves, bark, sap or prey uses anything up here, not taking nectar, seeds or fruit.',
+    sources: [
+      { title: 'Penn State Extension: voles', url: 'https://extension.psu.edu/voles' },
+      { title: 'Marquis and Whelan, 1994: birds and white oak', url: 'https://doi.org/10.2307/1941605' },
+      { title: 'USGS, 2002: weak effects of birds on young oaks', url: 'https://pubs.usgs.gov/publication/70024205' },
+    ],
+  },
   flood: {
     icon: '🌊',
     title: 'Floods on the Pennypack',
     real: [
       'Flooding and eroding banks are known problems along Pennypack Creek.',
       'Plants that belong by the water cope with floods better than others.',
+      'Cuttings of black willow and dogwood root into the bank and help stop it washing away. On a bank that is eroding badly, plants may not be enough on their own.',
+      'Trees and shrubs along streams also slow water running off the land.',
     ],
-    game: 'A real flood spares some dry-land plants and harms some creekside ones. Here it goes by where each plant grows.',
-    sources: [{ title: 'Pennypack Creek study, Temple University', url: 'https://tyler.temple.edu/sites/tyler/files/p/PPCreek_ExecSum.pdf' }],
+    game: 'A real flood spares some dry-land plants and harms some creekside ones. Here it goes by where each plant grows. Three kinds of bank-holding trees or shrubs stop any flood at once; real roots take years, and the list of which plants count is the game\'s own.',
+    sources: [
+      { title: 'Pennypack Creek study, Temple University', url: 'https://tyler.temple.edu/sites/tyler/files/p/PPCreek_ExecSum.pdf' },
+      { title: 'Penn State Extension: live staking', url: 'https://extension.psu.edu/live-staking-a-how-to-guide' },
+      { title: 'Penn State Extension: streambank stabilization', url: 'https://extension.psu.edu/streambank-stabilization' },
+      { title: 'Pennsylvania DCNR: streamside buffers', url: 'https://www.dcnr.pa.gov/GoodNatured/Pages/Article.aspx?post=79' },
+    ],
   },
   drought: {
     icon: '☀️',

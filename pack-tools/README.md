@@ -2,25 +2,43 @@
 
 The data behind the app, and the tools that check it.
 
-## Files
+## How it fits together
+
+- **The catalogue** is written once: every species (`taxa.json`) and every link between them (`interactions.json`).
+- **A guide** is a list of the species of one region. It says only what differs there: status, keystone role, a different description.
+- **A deck** is the species and dangers of one game, chosen from one guide.
+- **A pack** is what people download: any number of guides and decks. Packs never change each other's data.
 
 | Path | What it holds |
 |---|---|
-| `taxa.json` | Every species, once: names, Latin name, form, diet, photo, IUCN status |
-| `packs/*.json`, `packs/*.toon` | One region each: which species occur there, and how they interact |
-| `lib/schema.ts` | The only definition of the data format. Types for the app and tools are inferred from it |
+| `taxa.json` | What each species is, and how it usually lives: names, form, diet, photo, habitat, season, behavior, life stages |
+| `interactions.json` | Every link, and the `regions` it is recorded in |
+| `packs/*.json` | Guides and decks |
+| `lib/vocabulary.ts` | Every word the data may use (regions, habitats, forms, diets, seasons, behaviors), with its label |
 | `lib/interactions.ts` | The interaction verbs and what each one means |
+| `lib/schema.ts` | The only definition of the data format. Types for the app and tools are inferred from it |
 | `lib/dataset.ts` | Loads everything and runs the checks a schema can't express |
+| `lib/bundle.ts` | Joins a pack with the catalogue into the file the app downloads |
 
-| Pack | Region | Notes |
-|---|---|---|
-| `0-base.json` | `northeast_pa` | Always on. Fills the Plant page |
-| `1-france.toon` | `france` | Turned on in Settings |
-| `2-florida.toon` | `florida` | Draft, not published |
-| `3-maryland-to-maine.json` | `maryland_to_maine` | Coastal states from Maryland to Maine. Turned on in Settings |
+| Pack | Guide | Deck | Notes |
+|---|---|---|---|
+| `0-base.json` | `northeast_pa`, shown as "Eastern Pennsylvania" | `pennypack` | Always on. Fills the Plant page |
+| `1-france.json` | `france` | | Turned on in Settings |
+| `2-florida.json` | `florida` | | Draft, not published |
+| `3-maryland-to-maine.json` | `maryland_to_maine` | | Turned on in Settings |
 
-A species found in two regions is one entry in `taxa.json` and one occurrence in each pack. Anything that
-differs by place (status, habitat, season, keystone role, description) belongs to the occurrence.
+Each region has one guide, so everyone who has it sees the same. Regions are plain names: the app does not know
+that two of them overlap, and does not need to.
+
+## Words
+
+Use a word that is already in `lib/vocabulary.ts` if it fits. Add one only when three species need it, or when it
+changes a filter or the game. The validator refuses any other word, and says which one replaces an old one.
+
+- **A habitat is land you could point to on a map.** A log, a flower or leaf litter is not one. `edge` marks those that only exist where two kinds of land meet, such as a forest edge.
+- `lands` on a habitat says which kinds of land in the game it counts as.
+- **Say a thing once.** What it eats is `diet`, when it is here is `season`, invasive is `status`, whom it needs is an interaction. None of these is a `behavior`.
+- To rename a word, move the old one to `formerly`. Links that use it keep working.
 
 ## Commands
 
@@ -34,43 +52,57 @@ npm run fetch-conservation-status -- --only-missing
 npm run fetch-names                      # fill in names
 ```
 
+The commands that read Wikipedia wait when it answers "too many requests" (429). It asks scripts to say who runs
+them, so put a web page or an address first: `WIKIMEDIA_CONTACT=https://… npm run fetch-images -- --only-missing`.
+Shared cloud servers are refused more often than a home connection.
+
 `npm run build` runs the same validation and stops if anything is wrong. The app never sees bad data.
 
 ## Adding a species
 
-1. Look for it in `taxa.json`. If it is missing, add it:
+1. Look for it in `taxa.json`. If it is missing, add it, with how it usually lives:
 
    ```json
    {
      "id": "bird_hermit-thrush",
      "common_name": "Hermit Thrush",
      "latin_name": "Catharus guttatus",
-     "form": "songbird"
+     "form": "songbird",
+     "functional_description": "Ground-foraging thrush of cool woods.",
+     "habitat": ["forest"],
+     "active_months": [{ "from": 4, "to": 10 }]
    }
    ```
 
-2. Add an occurrence to the region's pack:
+   Months are numbers. `{ "from": 11, "to": 2 }` runs over New Year.
+
+2. Add its ID to `species` in the region's guide. Often that is all: `{ "id": "bird_hermit-thrush" }`. Add a field only where it differs there:
 
    ```json
-   {
-     "taxon_id": "bird_hermit-thrush",
-     "region": "northeast_pa",
-     "habitat": ["forest"],
-     "functional_description": "Ground-foraging thrush of cool woods."
-   }
+   { "id": "bird_hermit-thrush", "season": ["winter"], "familiarity": "discovery" }
    ```
 
    `status` is `i` (invasive), `nb` (native bully) or `nnna` (non-native, not aggressive). Leave it out for natives.
 
+Three optional fields are used by the Build a Patch game:
+
+- `short_name` (taxon): an everyday name, such as "Inchworm" for the fall cankerworm.
+- `outbreaks` (taxon): the source that says this animal sometimes multiplies until it strips plants. In the game it runs wild when nothing hunts it.
+- `familiarity` (guide): `familiar` if most people there know it, `discovery` if few do. Leave it out for the rest. This is a judgement, so correct it freely.
+- `deer_damage` (guide): the source that says deer damage this plant badly. Pennsylvania's come from Rutgers bulletin E271: the species, or its whole genus ("sp."), is rated C or D there. Black cherry is left out although "Prunus sp." is rated D, because in Pennsylvania forests it is what grows back under heavy browsing.
+
 To rename an ID, put the old one in the taxon's `aliases`. Links and life lists that use it keep working.
 
 ## Adding an interaction
+
+Add it to `interactions.json`, or add your region to `regions` if the link is already there.
 
 ```json
 {
   "verb": "eats_fruit",
   "source": "bird_cedar-waxwing",
   "targets": ["plant_hackberry"],
+  "regions": ["northeast_pa", "maryland_to_maine"],
   "strength": "incidental",
   "notes": "Waxwings eat the small dark berries.",
   "confidence": "documented",
@@ -85,6 +117,7 @@ To rename an ID, put the old one in the taxon's `aliases`. Links and life lists 
 ```
 
 - Read it as a sentence: *source* verb *target*. The species that acts or benefits is always the source.
+- `regions`: where it holds. Both species must be in the guide of each. Keep `notes` true for all of them.
 - The academic category (mutualism, predation, …) comes from the verb. Don't write it.
 - `fulfillment: "any"` means one of several targets is enough. `"all"` means every one is needed.
 - `source_stage` / `target_stage`: only when the claim is about one life stage. Use the name of a stage listed under that species' `life_stages`, such as `"Larva"`.
@@ -105,10 +138,22 @@ To rename an ID, put the old one in the taxon's `aliases`. Links and life lists 
 
 "What if it disappeared?" and "What should I plant?" are worked out from these entries, so direction and strength matter.
 
+## Adding a deck
+
+A deck is a place to play. Add it to `decks` in the pack that has its guide, following `pennypack` in `0-base.json`:
+
+- `species`: those recorded at that place, with how the list was made (`about`), its `source`, and when it was `checked`.
+- `lands`: the kinds of land, which take turns by day, and the `setbacks` that take turns on each.
+- `grazer`: the animal that multiplies and eats the plants, such as the white-tailed deer.
+
+What else can go wrong is worked out from the guide: an invasive plant is a danger when `suppresses` links say which
+plants it harms. An invasive insect with `suppresses` links to trees is a pest, and the animals with `eats` links to it are
+the answer. Only add `suppresses` where a source says the plant is killed or crowded out, not just fed on. Costs, timing and points are the same for every deck, in the app. A deck needs roughly 90 species with
+two links each to make good games. Run the checks in `app/src/lib/__tests__/gameVariety.test.ts` on it before publishing.
+
 ## Adding a pack
 
-Add a file to `packs/` with `metadata` and `data` (`occurrences`, `taxonomic_groups`, `interactions`, `relations`),
-following `0-base.json`. Use `"status": "draft"` until it is ready: drafts are validated, but left out of the app
-unless it is built with `VITE_INCLUDE_DRAFT_PACKS=true`.
+Add a file to `packs/` with `metadata`, `guides` and `decks`, following `0-base.json`. Use `"status": "draft"` until it is
+ready: drafts are validated, but left out of the app unless it is built with `INCLUDE_DRAFTS=true`.
 
-`relations` is for undirected groupings (`members`), such as an ecological guild.
+In a guide, `relations` is for undirected groupings (`members`), such as an ecological guild.

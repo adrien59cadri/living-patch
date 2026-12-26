@@ -1,14 +1,15 @@
 import { describe, expect, test } from 'vitest';
 import { buildIndexes } from '../../data';
 import type { LoadedPack } from '../../data';
-import { EMPTY_FILTERS, filterSpecies, getFilterOptions } from '../filters';
+import { EMPTY_FILTERS, filterSpecies, getFilterOptions, upToDate } from '../filters';
 import { viewInRegion } from '../occurrences';
 import { resolveLifeListAliases } from '../lifeListUtils';
+import type { Interaction } from '../../../../pack-tools/lib/schema';
 import type { LifeListEntry, Sighting } from '../../types';
 
-function pack(id: string, region: string, status: 'i' | undefined, habitat: string): LoadedPack {
+function pack(id: string, region: Interaction['regions'][number], status: 'i' | undefined, habitat: 'forest' | 'meadow'): LoadedPack {
   return {
-    metadata: { id, createdDate: '2026-01-01T00:00:00Z', author: 'T', version: '1.0.0', schemaVersion: '2.0.0', description: 'd', status: 'published' },
+    metadata: { id, createdDate: '2026-01-01T00:00:00Z', author: 'T', version: '1.0.0', schemaVersion: '3.0.0', description: 'd', status: 'published' },
     taxa: [
       { id: 'plant_vine', aliases: ['vine_old'], common_name: 'Vine', latin_name: 'Vinea alba', form: 'vine' },
       { id: 'insect_moth', common_name: 'Moth', latin_name: 'Mothus unus', form: 'moth' },
@@ -19,8 +20,8 @@ function pack(id: string, region: string, status: 'i' | undefined, habitat: stri
         { taxon_id: 'insect_moth', region, functional_description: 'A moth' },
       ],
       taxonomic_groups: [],
-      interactions: [{ verb: 'raises_young_on', source: 'insect_moth', targets: ['plant_vine'], strength: 'critical', notes: 'n' }],
-      relations: [],
+      interactions: [{ verb: 'raises_young_on', source: 'insect_moth', targets: ['plant_vine'], regions: [region], strength: 'critical', notes: 'n' }],
+      relations: [], decks: [],
     },
   };
 }
@@ -48,6 +49,11 @@ describe('one species in two regions', () => {
     expect(find({ ecological_statuses: ['i'], areas: ['france'] })).toEqual([]);
     expect(find({ habitats: ['meadow'], areas: ['northeast_pa'] })).toEqual([]);
     expect(getFilterOptions(data.species).areas).toEqual(['france', 'northeast_pa']);
+  });
+
+  test('links with an old word still work', () => {
+    expect(upToDate('habitat', ['woodland_edge', 'forest_edge', 'scrub', 'meadow'])).toEqual(['forest_edge', 'scrub', 'meadow']);
+    expect(upToDate('form', ['falcon', 'bird'])).toEqual(['raptor', 'bird']);
   });
 
   test('knows the current ID for a retired one', () => {

@@ -1,13 +1,14 @@
 import type { Species, EcologicalStatusMode } from '../types';
+import { FORMS, HABITATS, SEASONS, replacements } from '../../../pack-tools/lib/vocabulary';
 import { getCommonName } from './labels';
 import { occurrencesOf, regionsOf } from './occurrences';
 import {
   getTopLevelForms,
-  getAllDescendantForms,
+  getChildForms,
   getTopLevelHabitats,
-  getAllDescendantHabitats,
+  getChildHabitats,
   getTopLevelKeystoneTypes,
-  getAllDescendantKeystoneTypes,
+  getChildKeystoneTypes,
   CONSERVATION_ORDERED,
 } from './taxonomies';
 
@@ -33,14 +34,22 @@ export const EMPTY_FILTERS: FilterState = {
   ecological_statuses: [],
 };
 
+const current = { form: replacements(FORMS), season: replacements(SEASONS), habitat: replacements(HABITATS) };
+/** Groups keep their own name, even where it was once a word too ("scrub") */
+const groups = new Set([...getTopLevelForms(), ...getTopLevelHabitats()]);
+
+/** Filter values from a link, with words that have since been replaced brought up to date. */
+export const upToDate = (kind: keyof typeof current, values: string[]): string[] =>
+  [...new Set(values.map(v => (groups.has(v) ? v : current[kind].get(v) ?? v)))];
+
 export function filterSpecies(species: Species[], filters: FilterState): Species[] {
   const { search, forms, seasons, habitats, keystone_types, areas, conservation_statuses, ecological_statuses } = filters;
   const q = search.toLowerCase().trim().replace(/-/g, ' ');
 
-  const formKeys = new Set(expandKeys(forms, getTopLevelForms(), getAllDescendantForms));
-  const habitatKeys = new Set(expandKeys(habitats, getTopLevelHabitats(), getAllDescendantHabitats));
+  const formKeys = new Set(expandKeys(forms, getTopLevelForms(), getChildForms));
+  const habitatKeys = new Set(expandKeys(habitats, getTopLevelHabitats(), getChildHabitats));
 
-  const keystoneKeys = new Set(expandKeys(keystone_types, getTopLevelKeystoneTypes(), getAllDescendantKeystoneTypes));
+  const keystoneKeys = new Set(expandKeys(keystone_types, getTopLevelKeystoneTypes(), getChildKeystoneTypes));
 
   return species.filter(s => {
     if (formKeys.size > 0 && !formKeys.has(s.form)) return false;
@@ -52,7 +61,7 @@ export function filterSpecies(species: Species[], filters: FilterState): Species
     // invasive in France, not invasive somewhere and also present in France.
     return occurrencesOf(s).some(o => {
       if (areas.length > 0 && !areas.includes(o.region)) return false;
-      if (seasons.length > 0 && !seasons.some(f => o.season?.includes(f))) return false;
+      if (seasons.length > 0 && !o.season?.some(v => seasons.includes(v))) return false;
       if (habitatKeys.size > 0 && !o.habitat?.some(h => habitatKeys.has(h))) return false;
       if (keystoneKeys.size > 0 && !(o.is_keystone && o.keystone_type && keystoneKeys.has(o.keystone_type))) return false;
       if (ecological_statuses.length > 0 && !ecological_statuses.includes(o.status ?? 'n')) return false;
@@ -95,14 +104,14 @@ const uniqueSorted = (values: (string | undefined)[]) =>
   [...new Set(values.filter((v): v is string => Boolean(v)))].sort();
 
 export function getFilterOptions(species: Species[]) {
-  const places = species.flatMap(occurrencesOf);
-  const statuses = new Set(places.map(o => o.status));
+  const occurrences = species.flatMap(occurrencesOf);
+  const statuses = new Set(occurrences.map(o => o.status));
   const iucn = new Set<string | undefined>(species.map(s => s.conservation_status));
   return {
     forms: uniqueSorted(species.map(s => s.form)),
-    seasons: uniqueSorted(places.flatMap(o => o.season ?? [])),
-    habitats: uniqueSorted(places.flatMap(o => o.habitat ?? [])),
-    keystone_types: uniqueSorted(places.map(o => (o.is_keystone ? o.keystone_type : undefined))),
+    seasons: uniqueSorted(occurrences.flatMap(o => o.season ?? [])),
+    habitats: uniqueSorted(occurrences.flatMap(o => o.habitat ?? [])),
+    keystone_types: uniqueSorted(occurrences.map(o => (o.is_keystone ? o.keystone_type : undefined))),
     areas: uniqueSorted(species.flatMap(regionsOf)),
     conservation_statuses: CONSERVATION_ORDERED.filter(code => iucn.has(code)) as string[],
     ecological_statuses: ['n', ...(['i', 'nb', 'nnna'] as const).filter(code => statuses.has(code))],

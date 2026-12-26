@@ -1,32 +1,33 @@
 import { describe, expect, it } from 'vitest';
 import {
-  AWAY_COST, COST_PER_STEP, COVER_POINTS, CULL_COST, CULL_SIZE, EFFORT_PER_TURN, FENCE_COST, HELD_BONUS, HERD_GROWS_EVERY, INVADERS_ARRIVE, MOST_COVER, PROTECT_COST,
-  KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, REGROWS_AFTER, SETBACK_STRIKES, STARTING_EFFORT, SWAP_COST, TURNS, VOLUNTEER_COST,
-  buildBoard, buildPuzzle, canAdd, canDo, chainSteps, costOf, dailySeed, dependOn, eatenNext, isOver, isPlant, lostNext, nameOf, pillarsOf, play, plantsAtRisk, priceOf, replay, scoreOf, starsFor, startGame,
+  AWAY_COST, BITE, COST_PER_STEP, FOOD_EACH, MOST_DEER, NEW_ANIMALS, NEW_PLANTS, ROOM, THRIVING_AT, THRIVING_BONUS, COVER_POINTS, CULL_COST, CULL_SIZE, EFFORT_PER_TURN, FENCE_COST, HELD_BONUS, HERD_BREEDS_AT, INVADERS_ARRIVE, MOST_COVER, PROTECT_COST,
+  DRIVES_PEST_OUT, KEYSTONE_LINKS, PEST_BITE, PILLAR_BONUS, PILLAR_LINKS, REGROWS_AFTER, RUNAWAY_AT, SPARED, SETBACK_STRIKES, STARTING_EFFORT, SWAP_COST, TURNS, VOLUNTEER_COST,
+  birthsOf, buildBoard, buildPuzzle, canAdd, countOf, diesNext, roomFor, canDo, chainSteps, costOf, dailySeed, dependOn, eatenNext, isOver, isPlant, isThriving, isUnhunted, strippedNext, lostNext, nameOf, pestEatenBy, pestOf, pillarsOf, play, plantsAtRisk, priceOf, replay, scoreOf, starsFor, startGame,
+  HUNT_COST, HUNT_KEEPS, LIVING_BANK, WALL_COST, WALL_TURNS,
   WISH_BONUS, totalOf, unlockedBy, unmetNeeds, wishOf, wouldBeHit,
 } from '../game';
+import type { Species } from '../../types';
 import type { Board, GameState, Move } from '../game';
 import type { Wish } from '../wishes';
 import { SETTINGS } from '../settings';
+import { longGameIn } from '../decks';
 import { SETBACKS } from '../setbacks';
 import { GUIDE_CHAIN, GUIDE_START, GUIDE_STEPS, guideBoard, guideStep } from '../guide';
 import { shapeFor, shapes } from '../silhouettes';
 import { FORM_ICONS } from '../designTokens';
 import { buildIndexes } from '../../data';
-import type { LoadedPack } from '../../data';
 import { makeSpecies, makeSymbiosis } from '../../test/fixtures';
-import taxaFile from '../../../../pack-tools/taxa.json';
-import baseFile from '../../../../pack-tools/packs/0-base.json';
+import { basePack } from '../../test/realData';
 
-const { species, symbiosis } = buildIndexes([{ ...baseFile, taxa: taxaFile.taxa } as unknown as LoadedPack]);
-const boardFor = (seed: string) => buildBoard(species, symbiosis, 'northeast_pa', seed)!;
+const { species, symbiosis, decks: [deck] } = buildIndexes([basePack]);
+const boardFor = (seed: string) => buildBoard(species, symbiosis, deck, seed)!;
 const SEEDS = Array.from({ length: 40 }, (_, i) => `2026-01-${i}`);
 
 const small: Board = {
   seed: 'x',
   setting: SETTINGS[1],
   speciesById: new Map(
-    [makeSpecies('oak', 'tree'), makeSpecies('aster', 'wildflower'), makeSpecies('vole', 'mammal'),
+    [makeSpecies('oak', 'tree'), makeSpecies('aster', 'wildflower'), makeSpecies('vole', 'mammal', { outbreaks: { title: 'x', url: 'https://example.org' } }),
       makeSpecies('owl', 'raptor', { conservation_status: 'EN' }), makeSpecies('vine', 'vine', { status: 'i' })]
       .map(s => [s.id, s]),
   ),
@@ -38,6 +39,8 @@ const small: Board = {
   start: ['aster'],
   deck: ['owl', 'vole', 'oak'],
   invaders: [],
+  eats: new Map(),
+  hunters: new Map(),
   herd: 0,
   browsed: new Map([['oak', true], ['aster', false]]),
   setback: SETBACKS.blight,
@@ -65,7 +68,7 @@ describe('rules', () => {
 
   it('scores food chains, links and threatened species', () => {
     // Vole 2 + owl 5, two links, one threatened species for 2
-    expect(scoreOf(small, ['oak', 'vole', 'owl'])).toEqual({ species: 3, chain: 7, links: 2, pillars: 0, threatened: 1, held: false, wished: false, cover: 0, total: 11 });
+    expect(scoreOf(small, ['oak', 'vole', 'owl'])).toEqual({ species: 3, chain: 7, links: 2, pillars: 0, threatened: 1, thriving: 0, held: false, wished: false, cover: 0, total: 11 });
     expect(scoreOf(small, ['oak', 'aster']).total).toBe(0);
   });
 
@@ -80,7 +83,7 @@ describe('rules', () => {
     const next = play(board, at(small.setbackStrikes - 1, { patch: ['aster', 'oak', 'vole'] }), end);
     expect(next).toMatchObject({ held: true });
     expect(next.patch).toContain('vole');
-    expect(totalOf(board, next)).toBe(scoreOf(board, next.patch).total + HELD_BONUS);
+    expect(totalOf(board, next)).toBe(scoreOf(board, next.patch, { count: next.count }).total + HELD_BONUS);
   });
 
   it('takes the most used plant in the blight, then whatever depended on it', () => {
@@ -100,7 +103,7 @@ describe('rules', () => {
     expect(play(board, invaded, pull)).toMatchObject({ cover: {}, turn: 4 });
 
     // One plant for each step it has spread
-    const later = play(board, invaded, end);
+    const later = play(board, { ...invaded, count: {} }, end);
     expect(later).toMatchObject({ cover: { vine: 2 }, patch: ['oak'] });
     expect(priceOf(board, later, pull)!).toBeGreaterThan(priceOf(board, invaded, pull)!);
     let state = later;
@@ -109,7 +112,7 @@ describe('rules', () => {
   });
 
   it('lets a big herd eat what it likes best, unless it is fenced or the herd is reduced', () => {
-    const state = at(0, { patch: ['oak', 'aster'], herd: 3, effort: 9 });
+    const state = at(0, { patch: ['oak', 'aster'], count: {}, herd: 3, effort: 9 });
     expect(eatenNext(small, state)).toEqual(['oak']);
     expect(play(small, state, end).patch).toEqual(['aster']);
     expect(eatenNext(small, { ...state, herd: 5 })).toEqual(['oak', 'aster']);
@@ -122,7 +125,7 @@ describe('rules', () => {
     const fewer = play(small, state, { type: 'cull' });
     expect(fewer).toMatchObject({ herd: 3 - CULL_SIZE, effort: 9 - CULL_COST });
     expect(play(small, fewer, end).patch).toEqual(['oak', 'aster']);
-    expect(play(small, at(HERD_GROWS_EVERY - 1, { herd: 1 }), end).herd).toBe(2);
+    expect(play(small, at(0, { herd: 1, herdBirths: HERD_BREEDS_AT - 1 }), end).herd).toBe(2);
   });
 
   it('pays volunteers back over time, each group costing more than the last', () => {
@@ -154,7 +157,7 @@ describe('rules', () => {
   });
 
   it('can stop a setback for effort, without the bonus', () => {
-    const wet = new Map([...small.speciesById].map(([id, s]) => [id, { ...s, habitat: ['forest'] }]));
+    const wet = new Map([...small.speciesById].map(([id, s]) => [id, { ...s, habitat: ['forest' as const] }]));
     const board = { ...small, speciesById: wet, setback: SETBACKS.flood, browsed: new Map() };
     const before = at(3, { patch: ['oak', 'vole'], effort: PROTECT_COST });
     expect(wouldBeHit(board, before, 'oak')).toBe(true);
@@ -180,6 +183,54 @@ describe('rules', () => {
   });
 });
 
+describe('breeding', () => {
+  const births = (n: number) => birthsOf(small, { patch: ['oak'], count: { oak: n } }, 'oak');
+
+  it('brings more young the more there are, until the room runs out', () => {
+    expect(births(4)).toBeGreaterThan(births(2));
+    expect(births(2)).toBeGreaterThan(births(1));
+    expect(births(ROOM - 1)).toBeLessThan(births(ROOM / 2));
+    expect(births(ROOM)).toBe(0);
+    for (let n = 1; n < ROOM; n++) expect(births(n)).toBeGreaterThan(0);
+  });
+
+  it('is held back by food, and too many animals die down to what it feeds', () => {
+    const count = { oak: 4 * FOOD_EACH, vole: 2 };
+    expect(roomFor(small, { patch: ['oak', 'vole'], count }, 'vole')).toBe(4);
+    let state = at(0, { patch: ['oak', 'vole'], count: { oak: 1, vole: 10 } });
+    expect(birthsOf(small, state, 'vole')).toBeLessThan(0);
+    for (let i = 0; i < 7; i++) state = play(small, state, end);
+    expect(countOf(small, state, 'oak')).toBe(ROOM);
+    expect(countOf(small, state, 'vole')).toBe(ROOM / FOOD_EACH);
+  });
+
+  it('starts new arrivals small, and earns a point for each animal that thrives', () => {
+    const planted = play(small, startGame(small), { type: 'add', id: 'oak' });
+    expect(countOf(small, planted, 'oak')).toBe(NEW_PLANTS);
+    expect(countOf(small, play(small, planted, { type: 'add', id: 'vole' }), 'vole')).toBe(NEW_ANIMALS);
+    const score = (vole: number) => scoreOf(small, ['oak', 'vole'], { count: { oak: ROOM, vole } }).total;
+    expect(score(THRIVING_AT) - score(THRIVING_AT - 1)).toBe(THRIVING_BONUS);
+  });
+
+  it('lets a big stand survive the deer where a young one is gone', () => {
+    const stand = (oak: number) => at(0, { patch: ['oak'], herd: 3, count: { oak } });
+    expect(diesNext(small, stand(BITE))).toEqual(['oak']);
+    expect(diesNext(small, stand(BITE + 1))).toEqual([]);
+    expect(play(small, stand(BITE + 1), end).patch).toEqual(['oak']);
+  });
+
+  it('makes a big herd grow faster than a small one, up to a limit', () => {
+    const turnsToGrow = (herd: number) => {
+      let state = at(0, { herd });
+      while (state.herd === herd) state = play(small, state, end);
+      return state.turn;
+    };
+    expect(turnsToGrow(4)).toBeLessThan(turnsToGrow(2));
+    expect(turnsToGrow(2)).toBeLessThan(turnsToGrow(1));
+    expect(play(small, at(0, { herd: MOST_DEER }), end).herd).toBe(MOST_DEER);
+  });
+});
+
 describe('boards built from the real data', () => {
   it('are the same for the same day and differ between days', () => {
     expect(boardFor('2026-05-01').deck).toEqual(boardFor('2026-05-01').deck);
@@ -187,7 +238,7 @@ describe('boards built from the real data', () => {
     expect(dailySeed(new Date(2026, 0, 5))).toBe('2026-01-05');
   });
 
-  it('bring two different invasive plants and a setback, with time in between, and put something at risk', () => {
+  it('bring two different invaders and a setback, with time in between, and put something at risk', () => {
     expect(INVADERS_ARRIVE[1][0] - INVADERS_ARRIVE[0][1]).toBeGreaterThanOrEqual(2);
     expect(SETBACK_STRIKES[0] - INVADERS_ARRIVE[1][1]).toBeGreaterThanOrEqual(2);
     for (const board of SEEDS.map(boardFor)) {
@@ -202,7 +253,7 @@ describe('boards built from the real data', () => {
   it('do not change when another region is switched on', () => {
     const elsewhere = makeSpecies('bird_magpie', 'songbird', { region: 'france' });
     const all = buildBoard(
-      [elsewhere, ...species], [...symbiosis, makeSymbiosis('predation', elsewhere.id, ['amphibian_green-frog'])], 'northeast_pa', 'a',
+      [elsewhere, ...species], [...symbiosis, makeSymbiosis('predation', elsewhere.id, ['amphibian_green-frog'])], deck, 'a',
     )!;
     expect(all.deck).toEqual(boardFor('a').deck);
   });
@@ -239,7 +290,7 @@ describe('boards built from the real data', () => {
 
   it('come with a goal that can be reached but not by adding just anything', () => {
     for (const seed of SEEDS.slice(0, 15)) {
-      const { board, goal } = buildPuzzle(species, symbiosis, 'northeast_pa', seed)!;
+      const { board, goal } = buildPuzzle(species, symbiosis, deck, seed)!;
       expect(board.seed).toBe(seed);
       expect(goal.stars).toEqual([...goal.stars].sort((a, b) => a - b));
       expect(goal.best).toBeGreaterThanOrEqual(60);
@@ -247,11 +298,11 @@ describe('boards built from the real data', () => {
       expect(starsFor(goal, goal.best)).toBe(3);
       expect(starsFor(goal, 0)).toBe(0);
     }
-    expect(buildPuzzle(species, symbiosis, 'northeast_pa', 'a')).toEqual(buildPuzzle(species, symbiosis, 'northeast_pa', 'a'));
+    expect(buildPuzzle(species, symbiosis, deck, 'a')).toEqual(buildPuzzle(species, symbiosis, deck, 'a'));
   });
 
   it('give nothing rather than a broken puzzle when there is too little data', () => {
-    expect(buildBoard(species, symbiosis, 'nowhere', 'a')).toBeNull();
+    expect(buildBoard(species, symbiosis, { ...deck, region: 'florida' }, 'a')).toBeNull();
   });
 });
 
@@ -266,7 +317,7 @@ describe('the cost of a species', () => {
   });
 
   it('is higher for a species from another kind of land', () => {
-    const from = (habitat: string[]) => ({
+    const from = (habitat: Species['habitat']) => ({
       ...small, speciesById: new Map([...small.speciesById].map(([id, s]) => [id, { ...s, habitat }])),
     });
     const extra = (board: Board, id: string) => costOf(board, ['aster', 'oak'], id).total - costOf(small, ['aster', 'oak'], id).total;
@@ -344,6 +395,153 @@ describe('pillars of the patch', () => {
       expect([...pillarsOf(board, enough)]).toEqual(['oak']);
       expect(scoreOf(board, enough).total - scoreOf(board, enough).chain - needed).toBe(PILLAR_BONUS);
     }
+  });
+});
+
+describe('eating and being eaten', () => {
+  const board: Board = { ...small, setbackStrikes: Infinity, eats: new Map([['vole', ['oak']], ['owl', ['vole']]]), hunters: new Map([['vole', ['owl']]]) };
+  // No deer wander in
+  const web = (patch: string[]) => at(0, { patch, herdBirths: -1000, count: Object.fromEntries(patch.map(id => [id, small.needs.has(id) ? 2 : 12])) });
+  const history = (patch: string[], turns: number) => {
+    const states = [web(patch)];
+    for (let i = 0; i < turns; i++) states.push(play(board, states[i], end));
+    return states;
+  };
+
+  it('lets a plant eater that nothing hunts boom, strip its plant and vanish with it', () => {
+    const states = history(['oak', 'aster', 'vole'], 10);
+    const voles = states.map(s => s.count.vole ?? 0);
+    expect(Math.max(...voles)).toBeGreaterThanOrEqual(RUNAWAY_AT);
+    const last = states[10];
+    expect(last.patch).toEqual(['aster']);
+    expect(last.lost[0].reason).toContain('was stripped by vole');
+  });
+
+  it('settles it with one hunter', () => {
+    const last = history(['oak', 'aster', 'vole', 'owl'], 30)[30];
+    expect(last.patch).toEqual(['oak', 'aster', 'vole', 'owl']);
+    expect(last.count.vole).toBeLessThan(RUNAWAY_AT);
+    expect(last.count.oak).toBeGreaterThan(SPARED);
+  });
+
+  it('says so before it happens', () => {
+    const wild = at(3, { patch: ['oak', 'vole'], count: { oak: 4, vole: 8 } });
+    expect(strippedNext(board, wild)).toEqual([{ id: 'oak', by: 'vole' }]);
+    expect(lostNext(board, wild)).toEqual(['oak', 'vole']);
+    expect(play(board, wild, end).patch).toEqual([]);
+  });
+
+  it('does not count running wild as thriving', () => {
+    const count = { oak: 12, vole: THRIVING_AT, owl: 2 };
+    expect(isThriving(board, { patch: ['oak', 'vole'], count }, 'vole')).toBe(false);
+    expect(isThriving(board, { patch: ['oak', 'vole', 'owl'], count }, 'vole')).toBe(true);
+  });
+
+  it('only lets animals run wild that something in the deck hunts', () => {
+    for (const seed of SEEDS.slice(0, 10)) {
+      const real = boardFor(seed);
+      const all = [...real.start, ...real.deck];
+      for (const [id, hunters] of real.hunters) {
+        expect(hunters.length).toBeGreaterThan(0);
+        expect(isUnhunted(real, all, id)).toBe(false);
+      }
+    }
+  });
+});
+
+describe('a long game', () => {
+  const long = longGameIn(deck, species, symbiosis, 'long-test')!;
+  /** Plays on without much thought, for as long as asked */
+  const playOn = (turns: number) => {
+    let state = startGame(long);
+    const seen = { arrivals: new Set<string>(), setbacks: new Set<number>(), wishes: [state.long!.wish] };
+    while (state.turn < turns) {
+      const card = state.row.find(id => canAdd(long, state, id));
+      const pull = long.invaders.map((i): Move => ({ type: 'pull', id: i.species.id })).find(m => canDo(long, state, m));
+      const move: Move = pull ?? (state.herd >= 3 && canDo(long, state, { type: 'cull' }) ? { type: 'cull' } : card ? { type: 'add', id: card } : end);
+      state = play(long, state, move);
+      Object.keys(state.cover).forEach(id => seen.arrivals.add(id));
+      seen.setbacks.add(state.long!.strikes);
+      if (state.long!.wish !== seen.wishes[seen.wishes.length - 1]) seen.wishes.push(state.long!.wish);
+    }
+    return { state, ...seen };
+  };
+  const { state, arrivals, setbacks, wishes } = playOn(100);
+
+  it('never ends, and keeps bringing invaders and setbacks', () => {
+    expect(isOver(state)).toBe(false);
+    expect(arrivals.size).toBeGreaterThan(6);
+    expect(setbacks.size).toBeGreaterThan(6);
+    expect(state.patch.length).toBeGreaterThan(8);
+  });
+
+  it('follows each wish with another that has not come true yet', () => {
+    expect(state.long!.wishes).toBeGreaterThan(1);
+    expect(wishes).toHaveLength(state.long!.wishes + 1);
+    expect(wishOf(long, state)!.met).toBe(false);
+  });
+
+  it('gives lost species another chance, and never deals one twice', () => {
+    const everywhere = [...state.patch, ...state.row, ...state.deck];
+    expect(new Set(everywhere).size).toBe(everywhere.length);
+    expect(new Set(everywhere)).toEqual(new Set([...long.start, ...long.deck]));
+  });
+
+  it('is the same again when its moves are played again', () => {
+    const moves: Move[] = [];
+    let now = startGame(long);
+    for (let i = 0; i < 60; i++) {
+      const card = now.row.find(id => canAdd(long, now, id));
+      moves.push(card ? { type: 'add', id: card } : end);
+      now = play(long, now, moves[i]);
+    }
+    expect(replay(long, moves)).toEqual(now);
+  });
+});
+
+describe('a pest', () => {
+  const beetle = makeSpecies('beetle', 'beetle', { status: 'i' });
+  const board: Board = { ...small, invaders: [{ species: beetle, targets: ['oak'], arrives: 4, pest: { eatenBy: ['vole', 'owl'] } }] };
+  const infested = (patch: string[], cover = 1) => at(4, { patch, cover: { beetle: cover }, count: { oak: 12, aster: 12, vole: 4, owl: 2 }, effort: 9 });
+
+  it('comes only where its tree is', () => {
+    expect(play(board, at(3, { patch: ['oak', 'aster'] }), end).cover).toEqual({ beetle: 1 });
+    const spared = play(board, at(3, { patch: ['aster'] }), end);
+    expect(spared.cover).toEqual({});
+    expect(spared.news.join()).toContain('found no tree');
+  });
+
+  it('spreads and kills its tree, leaves others alone, and can not be pulled out', () => {
+    const state = infested(['oak', 'aster']);
+    expect(priceOf(board, state, { type: 'pull', id: 'beetle' })).toBeNull();
+    const next = play(board, state, end);
+    expect(next.cover).toEqual({ beetle: 2 });
+    expect(next.news.join()).toContain(`killed ${PEST_BITE} of your oak`);
+    let later = next;
+    for (let i = 0; i < 3; i++) later = play(board, later, end);
+    expect(later.patch).toEqual(['aster']);
+    expect(later.lost[0].reason).toBe('was killed by beetle');
+    // Without the tree it dies back, and then the tree can return
+    expect(canAdd(board, { ...later, row: ['oak'], cover: { beetle: 1 }, effort: 9 }, 'oak')).toBe(false);
+    for (let i = 0; i < MOST_COVER; i++) later = play(board, later, end);
+    expect(later.cover).toEqual({});
+  });
+
+  it('is held by one animal that eats it, and driven out by more', () => {
+    let held = infested(['oak', 'vole']);
+    for (let i = 0; i < 3; i++) held = play(board, held, end);
+    expect(held).toMatchObject({ cover: { beetle: 1 }, patch: ['oak', 'vole'] });
+    expect(DRIVES_PEST_OUT).toBe(2);
+    const out = play(board, infested(['oak', 'vole', 'owl']), end);
+    expect(out.cover).toEqual({});
+    expect(out.patch).toContain('oak');
+  });
+
+  it('is named on its tree and on what eats it, while it matters', () => {
+    expect(pestOf(board, at(1), 'oak')?.species.id).toBe('beetle');
+    expect(pestEatenBy(board, at(1), 'vole')?.species.id).toBe('beetle');
+    expect(pestEatenBy(board, at(6), 'vole')).toBeUndefined();
+    expect(pestEatenBy(board, at(1), 'aster')).toBeUndefined();
   });
 });
 
@@ -447,6 +645,56 @@ describe('the wish', () => {
 describe('silhouettes', () => {
   it('exist for every kind of species in the data', () => {
     for (const form of new Set([...Object.keys(FORM_ICONS), ...species.map(s => s.form)])) expect(shapes[shapeFor(form)], form).toBeDefined();
-    expect([shapeFor('rabbit'), shapeFor('wren'), shapeFor('grass')]).toEqual(['mammal', 'songbird', 'grass']);
+    expect([shapeFor('rabbit'), shapeFor('dove'), shapeFor('grass')]).toEqual(['mammal', 'songbird', 'grass']);
+  });
+});
+
+describe('longer answers to deer and floods', () => {
+  const state = at(0, { patch: ['oak', 'aster'], count: {}, herd: 5, effort: 20 });
+
+  it('keeps deer off everything behind a brush wall, until it rots', () => {
+    let next = play(small, state, { type: 'wall' });
+    expect(next).toMatchObject({ effort: 20 - WALL_COST, wallUntil: WALL_TURNS, herd: 5 });
+    expect(canDo(small, next, { type: 'wall' })).toBe(false);
+    for (let turn = 0; turn < WALL_TURNS; turn++) {
+      expect(eatenNext(small, next)).toEqual([]);
+      next = play(small, next, end);
+    }
+    expect(next.news).toContain('The brush wall has rotted away.');
+    expect(eatenNext(small, next)).not.toEqual([]);
+  });
+
+  it('keeps the herd small for good with a yearly hunt, which counts as reducing it', () => {
+    let next = play(small, state, { type: 'hunt' });
+    expect(next).toMatchObject({ effort: 20 - HUNT_COST, isHunted: true, culls: 1 });
+    expect(canDo(small, next, { type: 'hunt' })).toBe(false);
+    for (let turn = 0; turn < 8; turn++) next = play(small, next, end);
+    expect(next.herd).toBeLessThanOrEqual(HUNT_KEEPS);
+  });
+
+  it('stops a flood with enough kinds of bank-holding plants, and keeps the bonus', () => {
+    const banks = ['willow', 'birch', 'buttonbush'].slice(0, LIVING_BANK);
+    const dry = { habitat: ['forest' as const] };
+    const board: Board = {
+      ...small, setback: SETBACKS.flood, browsed: new Map(),
+      speciesById: new Map([
+        ...[...small.speciesById].map(([id, s]) => [id, { ...s, ...dry }] as const),
+        ...banks.map(id => [id, makeSpecies(id, 'tree', { habitat: ['streamside'], holds_banks: true })] as const),
+      ]),
+    };
+    const before = at(board.setbackStrikes - 1, { patch: ['oak', 'vole', ...banks.slice(1)], effort: PROTECT_COST });
+    expect(wouldBeHit(board, before, 'oak')).toBe(true);
+
+    const banked = { ...before, patch: [...before.patch, banks[0]] };
+    expect(wouldBeHit(board, banked, 'oak')).toBe(false);
+    expect(canDo(board, banked, { type: 'protect' }), 'nothing left to pay for').toBe(false);
+    const after = play(board, banked, end);
+    expect(after.patch).toContain('oak');
+    expect(after.held).toBe(true);
+  });
+
+  it('has enough bank holders in the deck to build a living bank', () => {
+    const holders = deck.species.filter(id => species.find(s => s.id === id)?.holds_banks);
+    expect(holders.length).toBeGreaterThanOrEqual(2 * LIVING_BANK);
   });
 });

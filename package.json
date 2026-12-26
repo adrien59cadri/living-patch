@@ -4,9 +4,6 @@
   "private": true,
   "type": "module",
   "description": "Ecological literacy tool for NE Pennsylvania species",
-  "dependencies": {
-    "@toon-format/toon": "^2.3.0"
-  },
   "scripts": {
     "dev": "cd app && npm run dev",
     "build:dataset": "node build-dataset.js",
@@ -16,7 +13,6 @@
     "test": "cd app && npm run test",
     "test:e2e": "cd app && npm run test:e2e",
     "test:watch": "cd app && npm run test:watch",
-    "test:e2e": "cd app && npm run test:e2e",
     "e2e": "cd app && npm run test:e2e",
     "ci:local": "act push --container-architecture linux/amd64 -P ubuntu-latest=ghcr.io/catthehacker/ubuntu:act-22.04 --workflows .github/workflows/ci.yml --job ci",
     "e2e:local": "npm run build && npm run e2e",
@@ -24,7 +20,6 @@
     "bundle:packs": "node build-dataset.js",
     "bundle:app": "npm run bundle:packs && cd app && npx vite build",
     "bundle:single-file": "npm run bundle:packs && cd app && VITE_SINGLE_FILE=true npx vite build --outDir dist-single-file && rm -f dist-single-file/favicon.svg",
-    "pack:toon-convert": "cd pack-tools && npm run pack:toon-convert",
     "postinstall": "npm --prefix app install --no-fund --no-audit && npm --prefix pack-tools install --no-fund --no-audit",
     "test:data": "cd pack-tools && npm run test:run",
     "check": "npm run pack:validate && npm run lint && npm run test && npm run test:data && npm run build",

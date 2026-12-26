@@ -1,4 +1,4 @@
-import { appetiteOf, canDo, dependOn, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, smotheredNext } from '../../lib/game';
+import { BITE, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, RUNAWAY_BITE } from '../../lib/game';
 import { ACTION_STYLE } from './actionStyle';
 import { LearnMore } from './LearnMore';
 import type { LessonId } from '../../lib/lessons';
@@ -8,6 +8,9 @@ import type { Board, GameState, Move } from '../../lib/game';
 const names = (board: Board, ids: string[]) =>
   (ids.length > 2 ? `${ids.slice(0, 2).map(id => nameOf(board, id)).join(', ')} and ${ids.length - 2} more` : ids.map(id => nameOf(board, id)).join(' and '));
 
+/** A plant eater without a hunter is worth a warning from this many */
+const WATCH_FROM = 4;
+
 interface Tile {
   key: string;
   /** What there is to learn about it, and the species it is about */
@@ -16,32 +19,79 @@ interface Tile {
   icon: string;
   title: string;
   text: string;
+  /** What else to know about it */
+  note?: string;
   /** The plants it would take, whose loss may reach further */
   takes?: string[];
   /** Doing harm at the end of this turn */
   urgent?: boolean;
   /** What to do about it. Left out when there is nothing to do yet */
-  action?: { label: string; move: Move };
+  actions?: { label: string; move: Move }[];
 }
 
 function tilesFor(board: Board, state: GameState): Tile[] {
   const inTurns = (after: number) => (after - state.turn === 1 ? 'after this turn' : `in ${after - state.turn} turns`);
   const eaten = eatenNext(board, state);
+  const dies = diesNext(board, state);
   const tiles: Tile[] = [{
     key: 'deer',
     lesson: 'deer',
     icon: '🦌',
     title: `${state.herd} deer`,
-    text: eaten.length > 0 ? `Will eat ${names(board, eaten)}`
+    note: [
+      isWalled(state) ? `Brush wall for ${state.wallUntil - state.turn} more turn${state.wallUntil - state.turn === 1 ? '' : 's'}` : null,
+      state.isHunted ? 'Yearly hunt arranged' : null,
+    ].filter(Boolean).join('. ') || undefined,
+    text: isWalled(state) ? 'They can\'t get through' : eaten.length > 0 ? `Will eat ${BITE} ${eaten.length > 1 ? 'each ' : ''}of ${names(board, eaten)}`
       : appetiteOf(state.herd) > 0 ? 'Nothing here they can reach' : 'Too few to do harm yet',
-    takes: eaten,
+    takes: eaten.filter(id => dies.includes(id)),
     urgent: eaten.length > 0,
-    action: { label: 'Reduce herd', move: { type: 'cull' } },
+    actions: [
+      { label: 'Reduce herd', move: { type: 'cull' } as Move },
+      { label: 'Brush wall', move: { type: 'wall' } as Move },
+      { label: 'Yearly hunt', move: { type: 'hunt' } as Move },
+    ].filter(a => priceOf(board, state, a.move) !== null),
   }];
 
+  const stripped = strippedNext(board, state);
+  for (const id of state.patch.filter(id => isUnhunted(board, state.patch, id) && countOf(board, state, id) >= WATCH_FROM)) {
+    const plant = stripped.find(s => s.by === id)?.id;
+    tiles.push({
+      key: id,
+      lesson: 'runaway',
+      species: board.speciesById.get(id),
+      icon: '🍽️',
+      title: `${countOf(board, state, id)} ${nameOf(board, id)}`,
+      text: plant ? `Will strip ${RUNAWAY_BITE} of ${nameOf(board, plant)}` : 'Multiplying, as nothing here hunts it',
+      note: `Hunted by ${names(board, board.hunters.get(id)!.filter(h => state.row.includes(h)).concat(board.hunters.get(id)!.filter(h => !state.row.includes(h))))}`,
+      takes: plant && dies.includes(plant) ? [plant] : [],
+      urgent: !!plant,
+    });
+  }
+
   const here = board.invaders.filter(i => state.cover[i.species.id] > 0);
-  for (const { species } of here) {
-    const smothered = smotheredNext(board, state).filter(s => s.by.species.id === species.id).map(s => s.id);
+  for (const invader of here) {
+    const { species, pest } = invader;
+    const attacked = attackedNext(board, state).filter(a => a.by.species.id === species.id);
+    const smothered = attacked.map(a => a.id);
+    if (pest) {
+      const eaters = eatersOf(state.patch, invader);
+      const kills = attacked.length > 0 ? `Will kill ${attacked[0].takes} ${attacked.length > 1 ? 'each ' : ''}of ${names(board, smothered)}` : 'Has no tree left to live on';
+      tiles.push({
+        key: species.id,
+        lesson: 'pest',
+        species,
+        icon: '🐛',
+        title: nameOf(board, species.id),
+        text: kills,
+        note: eaters.length >= DRIVES_PEST_OUT ? `${names(board, eaters)} are driving it out`
+          : eaters.length > 0 ? `${names(board, eaters)} keeps it from spreading`
+          : pest.eatenBy.length > 0 ? 'Spreads until something here eats it' : 'No card here eats it',
+        takes: smothered.filter(id => dies.includes(id)),
+        urgent: true,
+      });
+      continue;
+    }
     tiles.push({
       key: species.id,
       lesson: 'invasive',
@@ -49,9 +99,9 @@ function tilesFor(board: Board, state: GameState): Tile[] {
       icon: '🌿',
       title: nameOf(board, species.id),
       text: smothered.length > 0 ? `Will smother ${names(board, smothered)}` : 'Spreading, and costs you points',
-      takes: smothered,
+      takes: smothered.filter(id => dies.includes(id)),
       urgent: true,
-      action: { label: 'Pull out', move: { type: 'pull', id: species.id } },
+      actions: [{ label: 'Pull out', move: { type: 'pull', id: species.id } }],
     });
   }
   for (const [id, { back, planted }] of Object.entries(state.regrowing)) {
@@ -65,22 +115,37 @@ function tilesFor(board: Board, state: GameState): Tile[] {
       text: more > 0 ? `Back ${inTurns(back)}. Add ${more} plant${more === 1 ? '' : 's'} to stop it` : 'Natives are taking its place',
     });
   }
-  const coming = board.invaders.find(i => i.arrives > state.turn);
+  const [coming] = board.invaders.flatMap(invader => {
+    const arrives = nextArrival(invader, state.turn);
+    return arrives !== null && arrives - state.turn <= (board.isLong ? LONG_INVADER_EVERY : Infinity) && !here.includes(invader) ? [{ ...invader, arrives }] : [];
+  }).sort((a, b) => a.arrives - b.arrives);
   if (coming && here.length === 0) {
-    tiles.push({ key: coming.species.id, lesson: 'invasive', species: coming.species, icon: '🌿', title: nameOf(board, coming.species.id), text: `Invades ${inTurns(coming.arrives)}. Smothers ${names(board, coming.targets)}` });
+    tiles.push({
+      key: coming.species.id,
+      lesson: coming.pest ? 'pest' : 'invasive',
+      species: coming.species,
+      icon: coming.pest ? '🐛' : '🌿',
+      title: nameOf(board, coming.species.id),
+      text: `Invades ${inTurns(coming.arrives)}. ${coming.pest ? 'Kills' : 'Smothers'} ${names(board, coming.targets)}`,
+    });
   }
 
-  const { setback } = board;
-  if (state.turn < board.setbackStrikes) {
-    const risk = isExposed(board, state) ? plantsAtRisk(board, state.patch) : [];
+  const { setback, strikes } = setbackOf(board, state);
+  if (state.turn < strikes) {
+    const risk = isExposed(board, state) ? plantsAtRisk(board, state.patch, setback) : [];
+    // A living bank is planted, not bought, so the tile only says how far along it is
+    const isFlood = setback.id === 'flood';
+    const banks = bankOf(board, state.patch).length;
+    const canBank = isFlood && bankOf(board, [...state.patch, ...state.row, ...state.deck]).length >= LIVING_BANK;
     tiles.push({
       key: 'setback',
       lesson: setback.id,
       icon: setback.icon,
-      title: `${setback.name} ${inTurns(board.setbackStrikes)}`,
-      text: state.isProtected ? 'You are ready for it' : risk.length > 0 ? `At risk: ${names(board, risk)}` : `It ${setback.does}`,
+      title: `${setback.name} ${inTurns(strikes)}`,
+      note: !canBank ? undefined : banks >= LIVING_BANK ? 'Your living bank will hold' : `Living bank: ${banks} of ${LIVING_BANK} bank trees or shrubs`,
+      text: state.isProtected || (isFlood && banks >= LIVING_BANK) ? 'You are ready for it' : risk.length > 0 ? `At risk: ${names(board, risk)}` : `It ${setback.does}`,
       takes: risk,
-      action: setback.protect && !state.isProtected ? { label: setback.protect.label, move: { type: 'protect' } } : undefined,
+      actions: setback.protect && priceOf(board, state, { type: 'protect' }) !== null ? [{ label: setback.protect.label, move: { type: 'protect' } }] : undefined,
     });
   }
   tiles.push({
@@ -89,20 +154,23 @@ function tilesFor(board: Board, state: GameState): Tile[] {
     icon: '🙋',
     title: state.volunteers === 0 ? 'No volunteers yet' : `${state.volunteers} volunteer group${state.volunteers === 1 ? '' : 's'}`,
     text: `You gain ${incomeOf(state)} effort a turn`,
-    action: priceOf(board, state, { type: 'volunteer' }) === null ? undefined : { label: 'Invite', move: { type: 'volunteer' } },
+    actions: priceOf(board, state, { type: 'volunteer' }) === null ? undefined : [{ label: 'Invite', move: { type: 'volunteer' } }],
   });
   return tiles;
 }
 
 /** Everything that acts on the patch besides its species, each with a button to do something about it. */
 export function Land({ board, state, onMove, only }: { board: Board; state: GameState; onMove: (move: Move) => void; only?: string[] }) {
-  const tiles = tilesFor(board, state).filter(tile => !only || only.includes(tile.key));
+  // What does harm now comes first, or it could be out of sight
+  const tiles = tilesFor(board, state).filter(tile => !only || only.includes(tile.key)).sort((a, b) => Number(!!b.urgent) - Number(!!a.urgent));
+  const single = tiles.length === 1;
   return (
-    <section aria-label="Look after the land" className={`grid gap-1.5 ${tiles.length > 1 ? 'grid-cols-2' : ''}`}>
-      {tiles.map(({ key, lesson, species, icon, title, text, takes = [], urgent, action }) => {
+    // A new turn starts the row over, so what is urgent is never swiped out of sight
+    <section key={state.turn} aria-label="Look after the land" className={single ? 'grid' : '-mx-4 flex snap-x gap-1.5 overflow-x-auto px-4 pb-1'}>
+      {tiles.map(({ key, lesson, species, icon, title, text, note, takes = [], urgent, actions = [] }) => {
         const leaving = dependOn(board, state.patch, takes).length;
         const impact = leaving > 0 ? `${leaving} animal${leaving === 1 ? '' : 's'} would leave with ${takes.length === 1 ? 'it' : 'them'}` : null;
-        const look = `flex flex-col rounded-lg border px-2 py-1.5 text-left text-xs leading-4 ${urgent ? 'border-red-300 bg-red-50 text-red-900' : 'border-stone-200 bg-white text-stone-700'}`;
+        const look = `${single ? '' : 'w-[10.25rem] shrink-0 snap-start scroll-ml-4 sm:w-auto sm:flex-1'} flex flex-col rounded-lg border px-2 py-1.5 text-left text-xs leading-4 ${urgent ? 'border-red-300 bg-red-50 text-red-900' : 'border-stone-200 bg-white text-stone-700'}`;
         const words = (
           <>
             <span className="flex items-start justify-between gap-1">
@@ -110,23 +178,29 @@ export function Land({ board, state, onMove, only }: { board: Board; state: Game
               <LearnMore lesson={lesson} species={species} />
             </span>
             <span className="line-clamp-2">{text}</span>
+            {note && <span className="font-semibold">{note}</span>}
             {impact && <span className="font-semibold text-red-800">{impact}</span>}
           </>
         );
-        if (!action) return <div key={key} className={look}>{words}</div>;
-        const price = priceOf(board, state, action.move) ?? 0;
+        if (actions.length === 0) return <div key={key} className={look}>{words}</div>;
         return (
           <div key={key} className={look}>
             {words}
-            <div className="mt-auto pt-1.5">
-              <button
-                onClick={() => onMove(action.move)}
-                disabled={!canDo(board, state, action.move)}
-                aria-label={`${action.label} for ${price} effort. ${title}. ${text}${impact ? `. ${impact}` : ''}`}
-                className={`${ACTION_STYLE} w-full py-2`}
-              >
-                {action.label} · {price}
-              </button>
+            <div className="mt-auto flex flex-col gap-1 pt-1.5">
+              {actions.map(action => {
+                const price = priceOf(board, state, action.move) ?? 0;
+                return (
+                  <button
+                    key={action.label}
+                    onClick={() => onMove(action.move)}
+                    disabled={!canDo(board, state, action.move)}
+                    aria-label={`${action.label} for ${price} effort. ${title}. ${text}${impact ? `. ${impact}` : ''}`}
+                    className={`${ACTION_STYLE} w-full py-2`}
+                  >
+                    {action.label} · {price}
+                  </button>
+                );
+              })}
             </div>
           </div>
         );

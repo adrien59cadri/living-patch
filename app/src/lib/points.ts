@@ -1,6 +1,6 @@
 import {
-  COVER_POINTS, HELD_BONUS, KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, STEP_POINTS, THREATENED_BONUS, WISH_BONUS,
-  appetiteOf, foodChains, incomeOf, isOver, isThreatened, linksOf, nameOf, pillarsOf, play, scoreOf, startGame, unlockedBy, wishOf,
+  COVER_POINTS, HELD_BONUS, HUNT_KEEPS, WALL_TURNS, KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, STEP_POINTS, THREATENED_BONUS, THRIVING_AT, THRIVING_BONUS, WISH_BONUS,
+  appetiteOf, countOf, foodChains, incomeOf, isOver, isThreatened, isThriving, linksOf, nameOf, pillarsOf, play, scoreOf, setbackOf, startGame, unlockedBy, wishOf,
 } from './game';
 import type { Board, GameState, Goal, Link, Loss, Move, Score } from './game';
 
@@ -11,9 +11,21 @@ export interface PointLine {
   text: string;
   /** Null when the line is not about points */
   points: number | null;
+  /** What to light up in the patch for this line */
+  marks?: Marks;
 }
 
-type Patch = Pick<GameState, 'patch' | 'held' | 'wished' | 'cover'> & Partial<Pick<GameState, 'regrowing'>>;
+export interface Marks {
+  species: string[];
+  /** Pairs of species joined by a link */
+  links: [string, string][];
+  /** The species the points are shown on */
+  on?: string;
+}
+
+const mark = (on: string, species: string[] = [on], links: [string, string][] = []): Marks => ({ on, species, links });
+
+type Patch = Pick<GameState, 'patch' | 'held' | 'wished' | 'cover'> & Partial<Pick<GameState, 'regrowing' | 'count'>>;
 
 /** "Cattail, Muskrat and 2 more" */
 function listed(names: string[], most = 3): string {
@@ -40,16 +52,20 @@ export function pointLines(board: Board, before: Patch, after: Patch, why = new 
     const points = worth(chain) - worth(was.get(id));
     if (points !== 0) {
       const path = chain.map(name).join(' → ');
-      lines.push({ points, text: !was.has(id) ? `Food chain: ${path}` : `${name(id)} is now ${points > 0 ? 'higher' : 'lower'} in its food chain: ${path}` });
+      const marks = mark(id, chain, chain.slice(1).map((to, i): [string, string] => [chain[i], to]));
+      lines.push({ points, marks, text: !was.has(id) ? `Food chain: ${path}` : `${name(id)} is now ${points > 0 ? 'higher' : 'lower'} in its food chain: ${path}` });
     }
-    if (!was.has(id) && rare(id)) lines.push({ points: rare(id), text: `${name(id)} is threatened` });
+    if (!was.has(id) && rare(id)) lines.push({ points: rare(id), marks: mark(id), text: `${name(id)} is threatened` });
   }
 
   // Named after the species at the end that came or went, so the list says who is at the other end
   const linkLine = (links: Link[], changed: (id: string) => boolean, sign: 1 | -1) => {
     if (links.length === 0) return;
     const others = [...new Set(links.map(l => (changed(l.from) ? l.to : l.from)))].map(name);
+    const ends = links.map(l => (changed(l.from) ? l.from : l.to));
     lines.push({
+      // A broken link has nothing left to light up
+      marks: sign > 0 ? mark(ends[0], [...new Set(links.flatMap(l => [l.from, l.to]))], links.map(l => [l.from, l.to])) : undefined,
       points: sign * links.length,
       text: sign > 0
         ? `${links.length} link${links.length === 1 ? '' : 's'}: with ${listed(others)}`
@@ -69,12 +85,22 @@ export function pointLines(board: Board, before: Patch, after: Patch, why = new 
   linkLine(had.filter(l => !hasKeys.has(key(l))), id => !is.has(id), -1);
 
   const [stood, stand] = [pillarsOf(board, before.patch), pillarsOf(board, after.patch)];
-  for (const id of stand) if (!stood.has(id)) lines.push({ points: PILLAR_BONUS, text: `${name(id)} is now a pillar of your patch, with ${linksOf(board, after.patch, id).length} links` });
+  for (const id of stand) if (!stood.has(id)) lines.push({ points: PILLAR_BONUS, marks: mark(id, [id], linksOf(board, after.patch, id).map(l => [l.from, l.to])), text: `${name(id)} is now a pillar of your patch, with ${linksOf(board, after.patch, id).length} links` });
   for (const id of stood) if (!stand.has(id)) lines.push({ points: -PILLAR_BONUS, text: `${name(id)} was a pillar of your patch` });
 
-  for (const { species } of board.invaders) {
-    const spread = (after.cover[species.id] ?? 0) - (before.cover[species.id] ?? 0);
-    if (spread !== 0) lines.push({ points: -spread * COVER_POINTS, text: `${name(species.id)} ${after.cover[species.id] ? (spread === after.cover[species.id] ? (before.regrowing?.[species.id] ? 'grew back, because too little was planted in its place' : 'has invaded') : 'spread') : 'is out'}` });
+  const thrives = (patch: Patch) => new Set(patch.patch.filter(id => isThriving(board, { patch: patch.patch, count: patch.count ?? {} }, id)));
+  const [throve, thrive] = [thrives(before), thrives(after)];
+  for (const id of thrive) if (!throve.has(id)) lines.push({ points: THRIVING_BONUS, marks: mark(id), text: `${name(id)} is thriving, with ${THRIVING_AT} or more` });
+  for (const id of throve) if (!thrive.has(id)) lines.push({ points: -THRIVING_BONUS, text: `${name(id)} is no longer thriving` });
+
+  for (const { species, pest } of board.invaders) {
+    const [was, is] = [before.cover[species.id] ?? 0, after.cover[species.id] ?? 0];
+    if (is === was) continue;
+    const what = is === 0 ? (pest ? 'is gone' : 'is out')
+      : is < was ? 'is dying back'
+      : was > 0 ? 'spread'
+      : before.regrowing?.[species.id] ? 'grew back, because too little was planted in its place' : 'has invaded';
+    lines.push({ points: (was - is) * COVER_POINTS, text: `${name(species.id)} ${what}` });
   }
 
   if (after.held && !before.held) lines.push({ points: HELD_BONUS, text: `${board.setback.name} came, and no animal had to leave` });
@@ -92,6 +118,12 @@ function plantLine(board: Board, before: GameState, id: string): string {
   return `No animal here needs ${name} yet`;
 }
 
+/** The young of this turn, kept short: it happens every turn */
+function bornLine(board: Board, before: GameState, after: GameState): string {
+  const gained = after.patch.filter(id => countOf(board, after, id) > countOf(board, before, id)).length;
+  return gained > 0 ? `, and ${gained} species grew in number` : '';
+}
+
 /** What a move changed besides the score. */
 function noteOn(board: Board, before: GameState, after: GameState, move: Move): string | null {
   const appetite = appetiteOf(after.herd);
@@ -100,10 +132,12 @@ function noteOn(board: Board, before: GameState, after: GameState, move: Move): 
     case 'pull': return null;
     case 'fence': return `Deer can't reach ${nameOf(board, move.id)} any more`;
     case 'cull': return `${after.herd} deer left, ${appetite === 0 ? 'too few to do harm' : `eating ${appetite} plant${appetite === 1 ? '' : 's'} a turn`}`;
+    case 'wall': return `Deer can't get through for ${WALL_TURNS} turns`;
+    case 'hunt': return `The hunt takes deer every turn until ${HUNT_KEEPS} are left`;
     case 'volunteer': return `You now gain ${incomeOf(after)} effort a turn`;
-    case 'protect': return board.setback.protect!.done.replace(/\.$/, '');
+    case 'protect': return setbackOf(board, before).setback.protect!.done.replace(/\.$/, '');
     case 'swap': return 'New cards to choose from';
-    case 'end': return isOver(after) ? 'The game is over' : `You gained ${incomeOf(before)} effort`;
+    case 'end': return isOver(after) ? 'The game is over' : `You gained ${incomeOf(before)} effort${bornLine(board, before, after)}`;
   }
 }
 
@@ -114,7 +148,7 @@ export function explainMove(board: Board, before: GameState, after: GameState, m
   return [
     ...pointLines(board, before, after, new Map(lost.map(l => [l.id, l.reason]))),
     ...(note ? [{ text: note, points: null }] : []),
-    // An invasive plant arriving or growing back costs points, so it has its own line already
+    // An invader arriving or growing back costs points, so it has its own line already
     ...after.news.filter(line => !line.includes('has invaded') && !line.includes('grew back')).map(line => ({ text: line.replace(/\.$/, ''), points: null })),
   ];
 }
@@ -129,32 +163,36 @@ export interface MoveRecord {
   chains: string[];
 }
 
-function titleOf(board: Board, move: Move): string {
+function titleOf(board: Board, move: Move, before: GameState): string {
   switch (move.type) {
     case 'add': return `Added ${nameOf(board, move.id)}`;
     case 'pull': return `Pulled out ${nameOf(board, move.id)}`;
     case 'fence': return `Fenced ${nameOf(board, move.id)}`;
     case 'cull': return 'Reduced the deer herd';
+    case 'wall': return 'Built a brush wall';
+    case 'hunt': return 'Arranged a yearly hunt';
     case 'volunteer': return 'Invited volunteers';
-    case 'protect': return board.setback.protect!.label;
+    case 'protect': return setbackOf(board, before).setback.protect!.label;
     case 'swap': return 'Took new cards';
     case 'end': return 'End of the turn';
   }
 }
 
-/** Every move of a game, and what each did to the score. The points add up to the total. */
-export function movesOf(board: Board, moves: Move[]): MoveRecord[] {
+/** Every move of a game, or the last ones, and what each did to the score. All of them add up to the total. */
+export function movesOf(board: Board, moves: Move[], last = Infinity): MoveRecord[] {
   let state = startGame(board);
   const record = (turn: number, title: string, lines: PointLine[], chains: string[] = []): MoveRecord =>
     ({ turn, title, lines, chains, points: lines.reduce((sum, l) => sum + (l.points ?? 0), 0) });
   const start = record(0, 'Starting plants', pointLines(board, { patch: [], held: false, wished: false, cover: {} }, state));
-  const played = moves.map(move => {
+  const skipped = Math.max(0, moves.length - last);
+  const played = moves.flatMap((move, i) => {
     const before = state;
     state = play(board, before, move);
+    if (i < skipped) return [];
     const gone = state.lost.length - before.lost.length;
-    return record(before.turn + 1, `${titleOf(board, move)}${gone > 0 ? `: ${gone} species lost` : ''}`, explainMove(board, before, state, move), chainsOfLoss(board, state.lost.slice(before.lost.length)));
+    return record(before.turn + 1, `${titleOf(board, move, before)}${gone > 0 ? `: ${gone} species lost` : ''}`, explainMove(board, before, state, move), chainsOfLoss(board, state.lost.slice(before.lost.length)));
   });
-  return start.points > 0 ? [start, ...played] : played;
+  return start.points > 0 && skipped === 0 ? [start, ...played] : played;
 }
 
 /** What set off a chain of losses, and everyone who left because of it. Losses that reached no one else are left out. */
@@ -184,12 +222,13 @@ export function logOf(board: Board, records: MoveRecord[]): string {
 }
 
 /** The parts of a score. The same everywhere, so they can be learned. */
-export function partsOf(score: Score): { id: 'chain' | 'links' | 'pillars' | 'threatened' | 'held' | 'wish' | 'cover'; points: number }[] {
+export function partsOf(score: Score): { id: 'chain' | 'links' | 'pillars' | 'threatened' | 'thriving' | 'held' | 'wish' | 'cover'; points: number }[] {
   return [
     { id: 'chain', points: score.chain },
     { id: 'links', points: score.links },
     { id: 'pillars', points: score.pillars * PILLAR_BONUS },
     { id: 'threatened', points: score.threatened * THREATENED_BONUS },
+    { id: 'thriving', points: score.thriving * THRIVING_BONUS },
     { id: 'held', points: score.held ? HELD_BONUS : 0 },
     { id: 'wish', points: score.wished ? WISH_BONUS : 0 },
     { id: 'cover', points: score.cover === 0 ? 0 : -score.cover * COVER_POINTS },
@@ -212,6 +251,15 @@ export function tipFor(board: Board, state: GameState, goal: Goal): string {
   const lost = state.lost.length;
   if (eaten >= 3 && eaten >= smothered) return `Deer ate ${eaten} plants, and you lost ${lost} species in all. Reduce the herd before it grows to 3, or fence the plants your animals need most.`;
   if (smothered >= 3) return `Invasive plants smothered ${smothered} plants. Pull them out as soon as they arrive: they cost less while they are small.`;
+  const stripper = [...board.hunters.keys()].find(id => state.lost.some(l => l.reason.startsWith(`was stripped by ${nameOf(board, id)},`)));
+  if (stripper) return `${nameOf(board, stripper)} ran wild and stripped a plant. Bring in something that hunts it, such as ${listed(board.hunters.get(stripper)!.map(id => nameOf(board, id)))}.`;
+  const pest = board.invaders.find(i => i.pest && state.lost.some(l => l.reason === `was killed by ${nameOf(board, i.species.id)}`));
+  if (pest) {
+    const name = nameOf(board, pest.species.id);
+    return pest.pest!.eatenBy.length > 0
+      ? `${name} killed your trees. Bring in ${listed(pest.pest!.eatenBy.map(id => nameOf(board, id)))} before it spreads: they eat it.`
+      : `${name} killed your trees, and nothing here eats it. Give the animals that rely on them something else before it comes.`;
+  }
   if (state.volunteers === 0 && goal.end.volunteers > 0) return 'Invite volunteers early. They pay for themselves within five turns.';
   const best = partsOf(scoreOf(board, goal.end.patch, goal.end));
   const [gap] = partsOf(scoreOf(board, state.patch, state)).map(({ id, points }, i) => ({ id, missing: best[i].points - points })).sort((a, b) => b.missing - a.missing);
@@ -230,7 +278,9 @@ export function tipFor(board: Board, state: GameState, goal: Goal): string {
       return `Plan for the wish from the start: ${wishOf(board, state)?.text}. It was worth ${WISH_BONUS}, and this patch could grant it.`;
     case 'threatened':
       return `Watch for threatened species. They cost 1 more effort, and earn ${THREATENED_BONUS} extra.`;
+    case 'thriving':
+      return `Give animals more than one food, and plant it early. An animal with ${THRIVING_AT} or more is thriving, and earns ${THRIVING_BONUS} extra.`;
     case 'cover':
-      return `Pull out invasive plants before the end. Each step they spread costs ${COVER_POINTS} points.`;
+      return `Pull out invasive plants, and bring in animals that eat a pest. Each step they spread costs ${COVER_POINTS} points.`;
   }
 }

@@ -8,22 +8,40 @@ const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0');
 const toneOf = (n: number) => (n > 0 ? 'text-emerald-800' : n < 0 ? 'text-red-800' : 'text-stone-600');
 
 /** One line for each thing that changed the score, with its points in front. */
-export function PointList({ lines }: { lines: PointLine[] }) {
+export function PointList({ lines, picked, onPick }: { lines: PointLine[] } & Picking) {
   const scored = lines.some(l => l.points !== null);
   return (
     <ul className="space-y-0.5">
-      {lines.map(({ text, points }, i) => (
-        <li key={i} className="flex gap-2">
-          {scored && <span className={`w-7 shrink-0 text-right font-bold tabular-nums ${toneOf(points ?? 0)}`}>{points !== null && signed(points)}</span>}
-          <span>{text}</span>
-        </li>
-      ))}
+      {lines.map(({ text, points, marks }, i) => {
+        const row = (
+          <>
+            {scored && <span className={`w-7 shrink-0 text-right font-bold tabular-nums ${toneOf(points ?? 0)}`}>{points !== null && signed(points)}</span>}
+            <span>{text}</span>
+          </>
+        );
+        return (
+          <li key={i}>
+            {marks && onPick ? (
+              <button
+                onClick={() => onPick(picked === i ? null : i)}
+                aria-pressed={picked === i}
+                className={`flex w-full gap-2 rounded text-left ${picked === i ? 'bg-violet-100' : 'hover:bg-violet-50'}`}
+              >
+                {row}<span aria-hidden="true" className="ml-auto shrink-0 text-violet-700">◎</span>
+              </button>
+            ) : <div className="flex gap-2">{row}</div>}
+          </li>
+        );
+      })}
     </ul>
   );
 }
 
+/** Which line is being shown in the patch */
+interface Picking { picked?: number | null; onPick?: (line: number | null) => void }
+
 /** One move: what was done, what it earned or cost, and why. */
-export function MovePoints({ record, showTurn = false, undo }: { record: MoveRecord; showTurn?: boolean; undo?: ReactNode }) {
+export function MovePoints({ record, showTurn = false, undo, picked, onPick }: { record: MoveRecord; showTurn?: boolean; undo?: ReactNode } & Picking) {
   return (
     <>
       <p className="mb-1 flex items-center justify-between gap-3">
@@ -38,10 +56,10 @@ export function MovePoints({ record, showTurn = false, undo }: { record: MoveRec
           <ul className="space-y-1">{record.chains.map(chain => <li key={chain} className="font-medium text-red-800">{chain}</li>)}</ul>
           <details className="mt-1">
             <summary className="cursor-pointer py-1 text-emerald-700">Each loss and gain</summary>
-            <PointList lines={record.lines} />
+            <PointList lines={record.lines} picked={picked} onPick={onPick} />
           </details>
         </>
-      ) : <PointList lines={record.lines} />}
+      ) : <PointList lines={record.lines} picked={picked} onPick={onPick} />}
     </>
   );
 }
@@ -55,7 +73,8 @@ export function ScoreTable({ board, state, goal }: { board: Board; state: GameSt
     links: 'Links',
     pillars: 'Pillars of the patch',
     threatened: 'Threatened species',
-    cover: 'Invasive plants',
+    thriving: 'Thriving animals',
+    cover: 'Invasive species',
     wish: isOver(state) ? 'Wish' : 'Wish, at the end',
     held: `${board.setback.name}: ${score.held ? 'your patch held' : state.isProtected ? 'stopped, so no bonus' : state.turn < board.setbackStrikes ? 'still to come' : 'no bonus'}`,
   };

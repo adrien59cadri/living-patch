@@ -2,29 +2,29 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Species } from '../types';
 import {
-  HABITAT_DEFINITIONS,
+  HABITAT_DESCRIPTIONS,
   HABITAT_HIERARCHY,
   getHabitatExamples,
-  type HabitatHierarchyNode,
+  type HierarchyNode,
 } from '../lib/taxonomies';
 import { habitatIcon, habitatLabel } from '../lib/labels';
 import ExampleSpeciesLink from './ExampleSpeciesLink';
+
+const descriptions: Record<string, string> = HABITAT_DESCRIPTIONS;
 
 interface Props {
   speciesById: Map<string, Species>;
 }
 
 function getHabitatSpeciesCount(habitatKey: string, speciesById: Map<string, Species>): number {
-  return Array.from(speciesById.values()).filter(
-    s => Array.isArray(s.habitat) && s.habitat.includes(habitatKey),
-  ).length;
+  return Array.from(speciesById.values()).filter(s => s.habitat?.some(h => h === habitatKey)).length;
 }
 
 function getGroupSpeciesCount(
-  node: HabitatHierarchyNode,
+  node: HierarchyNode,
   speciesById: Map<string, Species>,
 ): number {
-  const childKeys = node.children?.map(c => c.key) ?? [];
+  const childKeys = node.children.map(c => c.key);
   const seen = new Set<string>();
   Array.from(speciesById.values()).forEach(s => {
     if (Array.isArray(s.habitat) && s.habitat.some(h => childKeys.includes(h))) {
@@ -40,16 +40,13 @@ function HabitatNodeItem({
   expandedNodes,
   onToggleNode,
 }: {
-  node: HabitatHierarchyNode;
+  node: HierarchyNode;
   speciesById: Map<string, Species>;
   expandedNodes: Set<string>;
   onToggleNode: (key: string) => void;
 }) {
-  const definition = HABITAT_DEFINITIONS[node.key];
-  if (!definition) return null;
-
   const isExpanded = expandedNodes.has(node.key);
-  const hasChildren = node.children && node.children.length > 0;
+  const hasChildren = node.children.length > 0;
   const displayCount = hasChildren
     ? getGroupSpeciesCount(node, speciesById)
     : getHabitatSpeciesCount(node.key, speciesById);
@@ -62,7 +59,7 @@ function HabitatNodeItem({
       >
         <span className="text-base flex-shrink-0">{habitatIcon(node.key)}</span>
         <span className="flex-1 min-w-0 text-sm font-semibold text-stone-800">
-          {definition.label}
+          {habitatLabel(node.key)}
         </span>
         {displayCount > 0 && (
           <span className="text-xs text-stone-400 flex-shrink-0">{displayCount}</span>
@@ -74,15 +71,13 @@ function HabitatNodeItem({
 
       {isExpanded && (
         <div className="pl-8 pr-3 pb-1.5">
-          <p className="text-xs text-stone-500 leading-relaxed">{definition.description}</p>
+          <p className="text-xs text-stone-500 leading-relaxed">{descriptions[node.key]}</p>
 
           {hasChildren && (
             <div className="mt-2 space-y-1">
-              {node.children!.map(child => {
-                const childDef = HABITAT_DEFINITIONS[child.key];
+              {node.children.map(child => {
                 const childExamples = getHabitatExamples(child.key, speciesById);
                 const childCount = getHabitatSpeciesCount(child.key, speciesById);
-                if (!childDef) return null;
                 return (
                   <details key={child.key} className="group">
                     <summary className="flex items-center gap-1.5 cursor-pointer list-none py-0.5 hover:text-stone-900">
@@ -97,7 +92,7 @@ function HabitatNodeItem({
                     </summary>
                     <div className="pl-4 pb-1">
                       <p className="text-xs text-stone-500 leading-relaxed">
-                        {childDef.description}
+                        {descriptions[child.key]}
                       </p>
                       {childExamples.length > 0 && (
                         <p className="text-xs text-stone-500 mt-1">
@@ -153,7 +148,7 @@ export default function HabitatHierarchySection({ speciesById }: Props) {
         </p>
       </div>
       <div>
-        {HABITAT_HIERARCHY.map(node => (
+        {HABITAT_HIERARCHY.nodes.map(node => (
           <div key={node.key} className="px-2 py-1">
             <HabitatNodeItem
               node={node}

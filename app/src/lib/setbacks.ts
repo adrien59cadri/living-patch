@@ -1,12 +1,12 @@
 import type { Species } from '../types';
 import { belongsIn, onlyIn, settingById } from './settings';
-import type { SettingId } from './settings';
+import type { SetbackId } from '../../../pack-tools/lib/vocabulary';
 
 /**
  * What can go wrong late in a game. Each puzzle has one, announced from the start, on top of the
- * deer and the invasive plants. Why these, and where the facts come from, is in docs/game-design.md.
+ * deer and the invasive plants. The deck says which can come on each kind of land. Why these, and where the facts come from, is in docs/game-design.md.
  */
-export type SetbackId = 'blight' | 'flood' | 'drought';
+export type { SetbackId };
 
 export interface Setback {
   id: SetbackId;
@@ -46,11 +46,4 @@ export const SETBACKS: Record<SetbackId, Setback> = {
     hits: s => onlyIn(s.habitat, creek),
     protect: { label: 'Store water', done: 'You have stored water, so the drought will do no harm.' },
   },
-};
-
-/** Which setbacks suit each kind of land. They take turns, so one never comes two days running. */
-export const SETBACKS_IN: Record<SettingId, SetbackId[]> = {
-  woods: ['blight', 'drought'],
-  meadow: ['drought', 'blight'],
-  creek: ['flood', 'drought'],
 };

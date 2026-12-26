@@ -226,3 +226,64 @@ test('a species can be read about before adding it, for free', async ({ page }) 
   await expect(page.getByRole('region', { name: 'Your patch' }).getByRole('button', { name })).toBeVisible();
 });
 });
+
+test('the long game has no last turn, and is kept apart from the daily patch', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
+  await page.goto('/#/play');
+  await page.getByRole('button', { name: 'Long game' }).click();
+  for (let i = 0; i < 18; i++) await page.getByRole('button', { name: 'End turn' }).click();
+  await expect(page.getByText('Turn 19', { exact: false }).first()).toBeVisible();
+  await page.reload();
+  await expect(page.getByText('Turn 19', { exact: false }).first()).toBeVisible();
+  await page.getByRole('button', { name: "Today's patch" }).click();
+  await expect(page.getByText('Turn 1 of 16')).toBeVisible();
+});
+
+test('cards spell out their links, with the rest behind a button', async ({ page }) => {
+  await page.goto('/#/play');
+  await page.getByRole('button', { name: 'Skip' }).click();
+  const hand = page.getByRole('region', { name: 'Choose one' });
+  const more = hand.getByRole('button', { name: /^Show \d+ more links? of/ });
+  // Links come with a fuller patch, so play until a card has several
+  for (let turn = 0; turn < 10 && (await more.count()) === 0; turn++) {
+    const add = hand.getByRole('button', { name: /^Add .* for \d+ effort/ });
+    while ((await add.count()) > 0) await add.first().click();
+    await hand.getByRole('button', { name: 'End turn' }).click();
+  }
+  const card = hand.getByRole('listitem').filter({ has: page.getByRole('button', { name: /^Show \d+ more links? of/ }) }).first();
+  const links = card.getByRole('listitem');
+  await expect(links).toHaveCount(1);
+  // Once opened, the button says something else, so hold on to the card itself
+  const opened = hand.locator('ul > li').filter({ has: page.getByRole('button', { name: /^Show fewer links of/ }) }).first();
+  await card.getByRole('button', { name: /^Show \d+ more/ }).click();
+  expect(await opened.getByRole('listitem').count()).toBeGreaterThan(1);
+});
+
+test('a score line can be shown alone in the patch', async ({ page }) => {
+  await page.goto('/#/play');
+  await page.getByRole('button', { name: 'Skip' }).click();
+  const chain = page.getByRole('region', { name: 'Last move' }).getByRole('button', { name: /Food chain/ }).first();
+  for (let i = 0; i < 40 && (await chain.count()) === 0; i++) {
+    const add = page.getByRole('button', { name: /^Add .* for \d+ effort/ });
+    await ((await add.count()) > 0 ? add.first() : page.getByRole('button', { name: 'End turn' })).click();
+  }
+  await expect(page.getByRole('region', { name: 'Your patch' })).toContainText('just earned');
+  await chain.click();
+  await expect(chain).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('other ways to see the patch are a beta, off until turned on in settings', async ({ page }) => {
+  await page.goto('/#/play');
+  await page.getByRole('button', { name: 'Skip' }).click();
+  const tabs = page.getByRole('group', { name: 'How to see your patch' });
+  await expect(tabs).toHaveCount(0);
+
+  await page.goto('/#/settings');
+  await page.getByRole('button', { name: 'Off', exact: true }).click();
+  await page.goto('/#/play');
+  await page.getByRole('button', { name: /^Add .* for \d+ effort/ }).first().click();
+  for (const [tab, region] of [['Land', 'Your patch as a landscape'], ['Graphs', 'Graphs of your patch'], ['Story', 'Story of your patch'], ['Web', 'Your patch']]) {
+    await tabs.getByRole('button', { name: tab }).click();
+    await expect(page.getByRole('region', { name: region, exact: true })).toBeVisible();
+  }
+});

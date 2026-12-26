@@ -1,4 +1,5 @@
 import type { LifeStage } from '../types';
+import { monthsLabel } from '../lib/labels';
 
 interface Props {
   stages: LifeStage[];
@@ -17,7 +18,7 @@ export function LifeStageRow({ stages }: Props) {
             {stage.name}
           </span>
           <span className="text-xs text-stone-400 text-center leading-tight">
-            {(stage.months ?? []).join(', ')}
+            {monthsLabel(stage.months)}
           </span>
         </div>
       ))}

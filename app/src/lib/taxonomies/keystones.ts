@@ -1,17 +1,15 @@
 import type { Species } from '../../types';
+import { KEYSTONE_TYPES, keysOf } from '../../../../pack-tools/lib/vocabulary';
+import type { KeystoneType } from '../../../../pack-tools/lib/vocabulary';
 import { getCommonName } from '../labels';
+import { hierarchyOf } from './hierarchy';
 
 export interface KeystoneDefinition {
   label: string;
   description: string;
 }
 
-export interface KeystoneHierarchyNode {
-  key: string;
-  children?: KeystoneHierarchyNode[];
-}
-
-export const KEYSTONE_DEFINITIONS: Record<string, KeystoneDefinition> = {
+export const KEYSTONE_DEFINITIONS: Record<KeystoneType, KeystoneDefinition> = {
   // Top-level categories
   predator: {
     label: 'Predator',
@@ -89,61 +87,22 @@ export const KEYSTONE_DEFINITIONS: Record<string, KeystoneDefinition> = {
   },
 };
 
-export const KEYSTONE_HIERARCHY: KeystoneHierarchyNode[] = [
-  {
-    key: 'predator',
-    children: [
-      { key: 'apex_predator' },
-      { key: 'insectivore' },
-    ],
-  },
-  {
-    key: 'ecosystem_engineer',
-    children: [
-      { key: 'cavity_creator' },
-      { key: 'habitat_modifier' },
-    ],
-  },
-  {
-    key: 'foundation_species',
-  },
-  {
-    key: 'mutualist',
-    children: [
-      { key: 'pollinator' },
-      { key: 'seed_disperser' },
-    ],
-  },
-  {
-    key: 'trophic_anchor',
-    children: [
-      { key: 'host_plant' },
-      { key: 'mast_producer' },
-      { key: 'forage_species' },
-    ],
-  },
-];
+const under: Record<string, { under?: string }> = KEYSTONE_TYPES;
 
-export function getTopLevelKeystoneTypes(): string[] {
-  return KEYSTONE_HIERARCHY.map(node => node.key);
-}
+export const KEYSTONE_HIERARCHY = hierarchyOf(
+  keysOf(under).filter(key => !under[key].under),
+  Object.fromEntries(Object.entries(under).map(([key, word]) => [key, { group: word.under }])),
+);
 
-export function getChildKeystoneTypes(parentKey: string): string[] {
-  const node = KEYSTONE_HIERARCHY.find(n => n.key === parentKey);
-  return node?.children?.map(child => child.key) ?? [];
-}
-
-export function getAllDescendantKeystoneTypes(parentKey: string): string[] {
-  const node = KEYSTONE_HIERARCHY.find(n => n.key === parentKey);
-  return node?.children?.map(child => child.key) ?? [];
-}
+export const getTopLevelKeystoneTypes = KEYSTONE_HIERARCHY.topLevel;
+export const getChildKeystoneTypes = KEYSTONE_HIERARCHY.childrenOf;
 
 export function getKeystonesByType(
   type: string,
   speciesById: Map<string, Species>,
 ): Species[] {
   const subtypes = getChildKeystoneTypes(type);
-  const matchingTypes = new Set([type, ...subtypes]);
+  const matchingTypes = new Set<string>([type, ...subtypes]);
   const keystones: Species[] = [];
   speciesById.forEach((species) => {
     if (species.keystone_type != null && matchingTypes.has(species.keystone_type) && species.is_keystone) {

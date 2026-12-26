@@ -5,10 +5,8 @@ export const shapes: Record<string, { box: string; d: string; from?: string }> =
 
 /** Kinds that share the shape of a close relative */
 const LIKE: Record<string, string> = {
-  eagle: 'raptor', falcon: 'raptor', kite: 'raptor', accipiter: 'raptor', vulture: 'raptor', plover: 'shorebird', quail: 'galliforme',
-  toad: 'frog', treefrog: 'frog', amphibian: 'frog', newt: 'salamander', lizard: 'salamander', skink: 'salamander', anole: 'salamander',
-  glass_lizard: 'snake', reptile: 'snake', worm: 'snake', tortoise: 'turtle',
-  spider: 'bug', arachnid: 'bug', scorpion: 'crustacean', arthropod: 'bug', invertebrate: 'bug', mollusk: 'crustacean',
+  vulture: 'raptor', toad: 'frog', amphibian: 'frog', lizard: 'salamander', reptile: 'snake',
+  spider: 'bug', invertebrate: 'bug', mollusk: 'crustacean',
 };
 
 export function shapeFor(form: string): string {

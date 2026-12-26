@@ -6,6 +6,7 @@ import { TIER_ORDER, TIER_LABELS, TIER_COLORS, formatDate, computeFamiliarityBad
 import { getCommonName } from '../../lib/labels';
 import { SpeciesTierBadge } from '../SpeciesTierBadge';
 import type { FamiliarityTier } from '../../types';
+import { SmallPhoto } from '../SmallPhoto';
 
 type SortKey = 'name' | 'date' | 'count';
 
@@ -122,7 +123,7 @@ export function AllSpeciesTab() {
               >
                 {sp.image?.url && (
                   <div className="shrink-0 w-10 h-10 rounded-md overflow-hidden bg-stone-100">
-                    <img src={sp.image.url} alt={getCommonName(sp.common_name)} className="w-full h-full object-cover" />
+                    <SmallPhoto url={sp.image.url} alt={getCommonName(sp.common_name)} fallback={null} />
                   </div>
                 )}
                 <div className="flex-1 min-w-0">

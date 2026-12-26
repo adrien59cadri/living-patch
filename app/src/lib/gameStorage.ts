@@ -1,8 +1,8 @@
 import type { Move } from './game';
 
-// v8: invasive plants can grow back, so older scores can't be compared
-const BEST_KEY = 'living-patch-game-v8';
-const PROGRESS_KEY = 'living-patch-game-progress-v8';
+// v13: animals use up what they eat, so older scores can't be compared
+const BEST_KEY = 'living-patch-game-v13';
+const PROGRESS_KEY = 'living-patch-game-progress-v13';
 
 /** Games started today, so a refresh picks up where it left off. */
 interface Progress {
@@ -55,7 +55,7 @@ export const savePlace = (id: string) => write(PLACE_KEY, { id });
 
 const GUIDE_KEY = 'living-patch-game-guide';
 // Scores and games from every version so far. Someone who has any has played before
-const PLAYED_BEFORE = [BEST_KEY, PROGRESS_KEY, ...[1, 2, 3, 4, 5, 6, 7].flatMap(v => [`living-patch-game-v${v}`, `living-patch-game-progress-v${v}`])];
+const PLAYED_BEFORE = [BEST_KEY, PROGRESS_KEY, ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].flatMap(v => [`living-patch-game-v${v}`, `living-patch-game-progress-v${v}`])];
 
 /** True until someone has played, or finished or skipped the guided game. */
 export const isNewPlayer = (): boolean => !read(GUIDE_KEY).done && PLAYED_BEFORE.every(key => Object.keys(read(key)).length === 0);
@@ -76,3 +76,25 @@ export function saveMoves(day: string, seed: string, moves: Move[]) {
   const progress = readProgress(day);
   write(PROGRESS_KEY, { ...progress, moves: { ...progress.moves, [seed]: moves } });
 }
+
+const LONG_KEY = 'living-patch-game-long-v1';
+/** The one long game going on in each place, kept until the player starts another */
+export interface LongGame { seed: string; moves: Move[] }
+const longGames = () => read(LONG_KEY) as Record<string, { game?: LongGame; best?: number }>;
+
+export const readLong = (place: string): LongGame | null => {
+  const game = longGames()[place]?.game;
+  return game && typeof game.seed === 'string' && Array.isArray(game.moves) ? game : null;
+};
+export const saveLong = (place: string, game: LongGame) => write(LONG_KEY, { ...longGames(), [place]: { ...longGames()[place], game } });
+/** The most wishes that came true in one long game */
+export const readLongBest = (place: string): number => Number(longGames()[place]?.best) || 0;
+export function saveLongBest(place: string, wishes: number): number {
+  const best = Math.max(readLongBest(place), wishes);
+  write(LONG_KEY, { ...longGames(), [place]: { ...longGames()[place], best } });
+  return best;
+}
+
+const MODE_KEY = 'living-patch-game-mode';
+export const readIsLong = () => read(MODE_KEY).isLong === true;
+export const saveIsLong = (isLong: boolean) => write(MODE_KEY, { isLong });

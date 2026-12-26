@@ -21,15 +21,16 @@ export interface FilterSection {
 }
 
 export function getFilterSections(options: FilterOptions): FilterSection[] {
+  const formChildren = (f: string) => getChildForms(f).filter(c => options.forms.includes(c));
   const habitatChildren = (h: string) => getChildHabitats(h).filter(c => options.habitats.includes(c));
   const keystoneChildren = (k: string) => getChildKeystoneTypes(k).filter(c => options.keystone_types.includes(c));
 
   const sections: FilterSection[] = [
     {
       key: 'forms', title: 'Form', tone: 'amber',
-      items: getTopLevelForms(),
+      items: getTopLevelForms().filter(f => formChildren(f).length > 0 || options.forms.includes(f)),
       label: f => `${formIcon(f)} ${formLabel(f)}`,
-      childrenOf: getChildForms,
+      childrenOf: formChildren,
     },
     {
       key: 'habitats', title: 'Habitat', tone: 'emerald',

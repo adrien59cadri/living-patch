@@ -1,7 +1,9 @@
 /**
- * Centralized design tokens: colors, icons, labels, and categorization
- * Single source of truth for branding, form classification, and UI elements
+ * Colors, icons and labels. The words of the data (forms, habitats, diets, ...) and their labels come from
+ * pack-tools/lib/vocabulary.ts.
  */
+import { DIETS, FORMS, FORM_GROUPS, HABITATS, HABITAT_GROUPS, SEASONS } from '../../../pack-tools/lib/vocabulary';
+import type { FormGroup } from '../../../pack-tools/lib/vocabulary';
 
 // ============================================================================
 // FORM COLORS - Map species form to hex color
@@ -13,7 +15,6 @@ export const FORM_COLORS: Record<string, string> = {
   insect: '#FF9999',         // pastel red/coral
   mammal: '#87CEEB',         // pastel blue (sky blue)
   amphibian: '#A0E7E5',      // pastel turquoise (cyan)
-  frog: '#A0E7E5',           // pastel turquoise (cyan)
   reptile: '#D8B8FF',        // pastel purple/lavender
   fungus: '#D4A574',         // pastel brown (mushroom color)
   default: '#D3D3D3',        // pastel gray
@@ -85,34 +86,23 @@ export const FORM_ICONS: Record<string, string> = {
   duck: '🦆',
   galliforme: '🦃',
   shorebird: '🐦',
-  sparrow: '🐦',
-  eagle: '🦅',
-  falcon: '🦅',
-  accipiter: '🦅',
   vulture: '🦅',
   corvid: '🐦‍⬛',
   dove: '🕊️',
   kingfisher: '🐦',
-  wren: '🐦',
-  towhee: '🐦',
-  plover: '🐦',
   moth: '🦋',
   ant: '🐜',
   grasshopper: '🦗',
   spider: '🕷️',
-  arthropod: '🦀',
   crustacean: '🦀',
   mollusk: '🦪',
   fish: '🐟',
   salamander: '🦎',
-  newt: '🦎',
   toad: '🐸',
-  treefrog: '🐸',
   turtle: '🐢',
   snake: '🐍',
   lizard: '🦎',
   rabbit: '🐇',
-  mouse: '🐁',
   rodent: '🐿️',
   canid: '🦊',
   felid: '🐈',
@@ -120,6 +110,10 @@ export const FORM_ICONS: Record<string, string> = {
   shrew: '🐁',
   grass: '🌾',
   vine: '🍃',
+  amphibian: '🐸',
+  reptile: '🐍',
+  invertebrate: '🦀',
+  nightjar: '🐦',
 };
 
 // ============================================================================
@@ -258,126 +252,29 @@ export function getEcologicalStatusLabel(status: string): string {
 // FORM CATEGORIZATION - Group specific forms into base categories
 // ============================================================================
 
-export const BIRD_FORMS = new Set([
-  'bird', 'woodpecker', 'raptor', 'owl', 'songbird', 'warbler', 'hummingbird', 'wading_bird', 'duck',
-  'shorebird', 'quail', 'sparrow', 'nightjar', 'galliforme', 'plover', 'eagle', 'kite', 'accipiter',
-  'vulture', 'falcon', 'towhee', 'wren', 'dove', 'kingfisher', 'corvid', 'vireo', 'nuthatch',
+const groupOf = new Map<string, FormGroup>([
+  ...Object.entries(FORMS).map(([form, { group }]) => [form, group] as const),
+  ...(Object.keys(FORM_GROUPS) as FormGroup[]).map(group => [group, group] as const),
 ]);
+const formsIn = (...groups: FormGroup[]): Set<string> => new Set([...groupOf].filter(([, g]) => groups.includes(g)).map(([form]) => form));
 
-export const PLANT_FORMS = new Set(['tree', 'wildflower', 'shrub', 'plant', 'vine', 'grass']);
-
-export const INSECT_FORMS = new Set([
-  'butterfly', 'beetle', 'bug', 'bee', 'insect', 'dragonfly', 'moth', 'grasshopper', 'insect_group', 'ant',
-]);
-
-export const WILDLIFE_FORMS = new Set([
-  'frog', 'amphibian', 'mammal', 'reptile', 'bat', 'salamander', 'turtle', 'spider', 'fish', 'invertebrate',
-  'rodent', 'rabbit', 'mouse', 'shrew', 'armadillo', 'mole', 'canid', 'mustelid', 'felid', 'lizard', 'skink',
-  'anole', 'glass_lizard', 'snake', 'tortoise', 'toad', 'treefrog', 'newt', 'scorpion', 'arachnid',
-  'arthropod', 'worm', 'mollusk', 'crustacean',
-]);
-
-export const FUNGI_FORMS = new Set(['fungus']);
+export const BIRD_FORMS = formsIn('bird');
+export const PLANT_FORMS = formsIn('plant');
+export const INSECT_FORMS = formsIn('insect');
+export const FUNGI_FORMS = formsIn('fungus');
+export const WILDLIFE_FORMS = formsIn('mammal', 'invertebrate', 'amphibian', 'reptile', 'fish');
 
 // ============================================================================
 // LABEL MAPS - Human-readable labels for all categorical data
 // ============================================================================
 
-export const FORM_LABELS: Record<string, string> = {
-  bird: 'Bird',
-  woodpecker: 'Woodpecker',
-  raptor: 'Raptor',
-  owl: 'Owl',
-  songbird: 'Songbird',
-  warbler: 'Warbler',
-  hummingbird: 'Hummingbird',
-  wading_bird: 'Wading Bird',
-  duck: 'Duck',
-  bat: 'Bat',
-  mammal: 'Mammal',
-  plant: 'Plant',
-  tree: 'Tree',
-  wildflower: 'Wildflower',
-  shrub: 'Shrub',
-  insect: 'Insect',
-  butterfly: 'Butterfly',
-  beetle: 'Beetle',
-  bug: 'Bug',
-  bee: 'Bee',
-  dragonfly: 'Dragonfly',
-  grasshopper: 'Grasshopper',
-  moth: 'Moth',
-  spider: 'Spider',
-  frog: 'Frog',
-  salamander: 'Salamander',
-  turtle: 'Turtle',
-  amphibian: 'Amphibian',
-  reptile: 'Reptile',
-  fungus: 'Fungus',
-  galliforme: 'Game bird',
-  corvid: 'Crow or jay',
-  canid: 'Fox or wolf',
-  felid: 'Wild cat',
-  mustelid: 'Weasel family',
-  mollusk: 'Mollusk',
-};
+const labelsOf = (...lists: Record<string, { label: string }>[]): Record<string, string> =>
+  Object.fromEntries(lists.flatMap(list => Object.entries(list).map(([word, { label }]) => [word, label])));
 
-export const SEASON_LABELS: Record<string, string> = {
-  year_round: 'Year-round',
-  spring: 'Spring',
-  summer: 'Summer',
-  fall: 'Fall',
-  fall_migrant: 'Fall migrant',
-  late_summer: 'Late summer',
-  winter: 'Winter',
-};
-
-export const HABITAT_LABELS: Record<string, string> = {
-  // Parent / group keys
-  wooded: 'Forest & Woodland',
-  aquatic: 'Wetland & Water',
-  coastal: 'Coast & Ocean',
-  open: 'Open Land',
-  scrub: 'Scrub & Rocky',
-  urban: 'Garden & Urban',
-  // Forest & Woodland
-  forest: 'Forest',
-  woodland: 'Woodland',
-  open_woodland: 'Open woodland',
-  forest_edge: 'Forest edge',
-  woodland_edge: 'Woodland edge',
-  // Wetland & Water
-  wetland: 'Wetland',
-  wetland_edge: 'Wetland edge',
-  marsh: 'Marsh',
-  pond: 'Pond',
-  streamside: 'Streamside',
-  stream_edge: 'Stream edge',
-  riparian: 'Riparian',
-  river: 'River',
-  swamp: 'Swamp',
-  // Coast & Ocean
-  beach: 'Beach',
-  dune: 'Dune',
-  salt_marsh: 'Salt marsh',
-  estuary: 'Estuary',
-  rocky_shore: 'Rocky shore',
-  ocean: 'Ocean',
-  // Open Land
-  field: 'Field',
-  field_edge: 'Field edge',
-  meadow: 'Meadow',
-  dry_meadow: 'Dry meadow',
-  wet_meadow: 'Wet meadow',
-  farmland: 'Farmland',
-  // Scrub & Rocky
-  shrubland: 'Shrubland',
-  rocky_slope: 'Rocky slope',
-  // Garden & Urban
-  garden: 'Garden',
-  park: 'Park',
-  suburban: 'Suburban',
-};
+export const FORM_LABELS = labelsOf(FORM_GROUPS, FORMS);
+export const SEASON_LABELS = labelsOf(SEASONS);
+export const HABITAT_LABELS = labelsOf(HABITAT_GROUPS, HABITATS);
+export const DIET_LABELS = labelsOf(DIETS);
 
 export const HABITAT_ICONS: Record<string, string> = {
   wooded: '🌲',
@@ -386,21 +283,6 @@ export const HABITAT_ICONS: Record<string, string> = {
   open: '🌾',
   scrub: '🪨',
   urban: '🌻',
-};
-
-export const DIET_LABELS: Record<string, string> = {
-  insectivore: 'Insectivore',
-  predator: 'Predator',
-  frugivore: 'Frugivore',
-  nectarivore: 'Nectarivore',
-  herbivore: 'Herbivore',
-  granivore: 'Granivore',
-  omnivore: 'Omnivore',
-  piscivore: 'Piscivore',
-  sap_feeder: 'Sap feeder',
-  invertivore: 'Invertivore',
-  carnivore: 'Carnivore',
-  pollen_eater: 'Pollen eater',
 };
 
 export const SYMBIOSIS_LABELS: Record<string, string> = {
@@ -440,20 +322,9 @@ export const KEYSTONE_TYPE_LABELS: Record<string, string> = {
 // HELPER FUNCTIONS
 // ============================================================================
 
-/**
- * Map form (e.g., "bird", "woodpecker") to base form for color lookup.
- * Specific forms like "woodpecker" → "bird", "shrub" → "plant"
- */
+/** The wide kind of a form: "woodpecker" → "bird" */
 export function getFormBase(form: string): string {
-  if (BIRD_FORMS.has(form)) return 'bird';
-  if (PLANT_FORMS.has(form)) return 'plant';
-  if (INSECT_FORMS.has(form)) return 'insect';
-  if (WILDLIFE_FORMS.has(form)) {
-    if (form === 'frog' || form === 'amphibian') return 'amphibian';
-    if (form === 'bat') return 'mammal';
-    return form;
-  }
-  return form;
+  return groupOf.get(form) ?? form;
 }
 
 /**

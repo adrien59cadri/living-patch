@@ -35,7 +35,7 @@ test('a species in two regions is one entry with a region switcher', async ({ pa
   await expect(page.getByText('Red Admiral', { exact: true })).toHaveCount(1);
   await page.goto('/#/species/insect_red-admiral');
   const switcher = page.getByRole('group', { name: 'Region' });
-  await expect(switcher.getByRole('button', { name: 'Northeast PA' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(switcher.getByRole('button', { name: 'Eastern Pennsylvania' })).toHaveAttribute('aria-pressed', 'true');
   await switcher.getByRole('button', { name: 'France' }).click();
   await expect(switcher.getByRole('button', { name: 'France' })).toHaveAttribute('aria-pressed', 'true');
 });

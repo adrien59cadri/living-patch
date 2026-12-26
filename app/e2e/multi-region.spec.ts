@@ -34,7 +34,7 @@ test.describe('Area filtering (Item 11)', () => {
     await enableFrancePack(page);
 
     // With 2 regions (northeast_pa, france), area chips should be visible
-    const northeastChip = page.getByRole('button', { name: 'Northeast PA' });
+    const northeastChip = page.getByRole('button', { name: 'Eastern Pennsylvania' });
     const franceChip = page.getByRole('button', { name: 'France' });
     
     await expect(northeastChip).toBeVisible();
@@ -45,7 +45,7 @@ test.describe('Area filtering (Item 11)', () => {
     // Enable France pack first
     await enableFrancePack(page);
 
-    const northeastPaChip = page.getByRole('button', { name: 'Northeast PA' });
+    const northeastPaChip = page.getByRole('button', { name: 'Eastern Pennsylvania' });
     const franceChip = page.getByRole('button', { name: 'France' });
 
     await expect(northeastPaChip).toBeVisible();
@@ -86,7 +86,7 @@ test.describe('Area filtering (Item 11)', () => {
     await page.waitForLoadState('networkidle');
 
     // Wait for area chips to be present
-    await expect(page.getByRole('button', { name: 'Northeast PA' })).toBeVisible({ timeout: 10000 });
+    await expect(page.getByRole('button', { name: 'Eastern Pennsylvania' })).toBeVisible({ timeout: 10000 });
     await expect(page.getByRole('button', { name: 'France' })).toBeVisible({ timeout: 10000 });
 
     // France chip should be active (highlighted)
@@ -115,11 +115,11 @@ test.describe('Area filtering (Item 11)', () => {
     await page.waitForLoadState('networkidle');
 
     // Wait for area chips to be present
-    await expect(page.getByRole('button', { name: 'Northeast PA' })).toBeVisible({ timeout: 10000 });
+    await expect(page.getByRole('button', { name: 'Eastern Pennsylvania' })).toBeVisible({ timeout: 10000 });
     await expect(page.getByRole('button', { name: 'France' })).toBeVisible({ timeout: 10000 });
 
-    // Northeast PA chip should be active
-    const nepaChip = page.getByRole('button', { name: 'Northeast PA' });
+    // Eastern Pennsylvania chip should be active
+    const nepaChip = page.getByRole('button', { name: 'Eastern Pennsylvania' });
     const chipClass = await nepaChip.getAttribute('class');
     expect(chipClass).toContain('bg-sky-600');
 
@@ -172,7 +172,7 @@ test.describe('Area filtering (Item 11)', () => {
     await page.waitForLoadState('networkidle');
 
     // Area section shows checkboxes for each region (one per area)
-    const nepaCheckbox = page.getByLabel('Northeast PA');
+    const nepaCheckbox = page.getByLabel('Eastern Pennsylvania');
     const franceCheckbox = page.getByLabel('France');
     await expect(nepaCheckbox).toBeVisible();
     await expect(franceCheckbox).toBeVisible();

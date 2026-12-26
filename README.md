@@ -1,6 +1,6 @@
 # 🌿 LivingPatch
 
-Explore local species and how they depend on each other. LivingPatch covers Northeast Pennsylvania and temperate
+Explore local species and how they depend on each other. LivingPatch covers eastern Pennsylvania and temperate
 France, runs entirely in the browser, and keeps your sightings on your own device. No accounts, no server.
 
 **Live site**: https://adrien59cadri.github.io/living-patch/
@@ -34,14 +34,15 @@ npm run dev     # then open the address it prints
 | `npm run pack:validate` | Check all species and relationship data |
 
 Offline support is only active in a build, so test it with `npm run build && npm run preview`.
-Set `VITE_INCLUDE_DRAFT_PACKS=true` on `build` or `dev` to include draft packs, such as Florida.
+Set `INCLUDE_DRAFTS=true` on `build` or `dev` to include draft packs, such as Florida.
 
 ## How it fits together
 
 ```
 pack-tools/
   taxa.json            every species, once
-  packs/               one file per region: where species occur and how they interact
+  interactions.json    every link between them, once
+  packs/               guides (the species of one region) and decks (a place to play)
   lib/schema.ts        the data format (types are inferred from it)
   lib/interactions.ts  the relationship verbs
 build-dataset.js       validates everything and writes app/public/packs/

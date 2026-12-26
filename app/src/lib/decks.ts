@@ -1,0 +1,36 @@
+import type { Deck, Species, Symbiosis } from '../types';
+import { buildBoard, buildPuzzle } from './game';
+import type { Board, Puzzle } from './game';
+import { regionsOf, viewInRegion } from './occurrences';
+
+/*
+ * A game is always played with one deck: the species of one place, however much data is loaded.
+ * Decks come from the packs, so turning on a pack in Settings is what makes its places available.
+ */
+
+/** Its games keep the plain date as their seed, as they had before there could be other decks */
+const FIRST_DECK = 'pennypack';
+
+export const speciesIn = (deck: Deck, species: Species[]): Species[] => {
+  const recorded = new Set(deck.species);
+  return species.filter(s => recorded.has(s.id) && regionsOf(s).includes(deck.region)).map(s => viewInRegion(s, deck.region));
+};
+
+/** Links recorded in the deck's region, in an order that does not depend on which packs are loaded. */
+function linksIn(deck: Deck, symbiosis: Symbiosis[]): Symbiosis[] {
+  const key = (s: Symbiosis) => [s.source, s.verb, ...[...s.targets].sort()].join('|');
+  return symbiosis
+    .filter(s => !s.regions || s.regions.includes(deck.region))
+    .map(s => ({ s, key: key(s) }))
+    .sort((a, b) => (a.key < b.key ? -1 : 1))
+    .map(({ s }) => s);
+}
+
+/** A game without an end, played with more of the deck. */
+export const longGameIn = (deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string): Board | null =>
+  buildBoard(speciesIn(deck, species), linksIn(deck, symbiosis), deck, seed, true);
+
+export function puzzleIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string): Puzzle | null {
+  // Each deck keeps its own games and best scores for the same day
+  return buildPuzzle(speciesIn(deck, species), linksIn(deck, symbiosis), deck, deck.id === FIRST_DECK ? seed : `${seed}@${deck.id}`);
+}

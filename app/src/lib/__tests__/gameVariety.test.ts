@@ -1,23 +1,22 @@
 import { describe, expect, it } from 'vitest';
-import { EFFORT_PER_TURN, PILLAR_BONUS, bestGame, canAdd, canDo, canLive, chainSteps, costOf, dailySeed, eatenNext, isOver, linksOf, movesFrom, pillarsOf, play, scoreOf, startGame, totalOf, unlockedBy } from '../game';
+import { EFFORT_PER_TURN, MOST_DISCOVERIES, PILLAR_BONUS, bestGame, canAdd, canDo, canLive, chainSteps, costOf, dailySeed, eatenNext, isOver, linksOf, movesFrom, pillarsOf, play, scoreOf, startGame, totalOf, unlockedBy } from '../game';
 import type { Board, GameState, Move } from '../game';
 import { SETTINGS } from '../settings';
 import { WISH_KINDS } from '../wishes';
-import { PLACES, puzzleIn, speciesIn } from '../places';
+import { puzzleIn, speciesIn } from '../decks';
 import { buildIndexes } from '../../data';
-import type { LoadedPack } from '../../data';
-import taxaFile from '../../../../pack-tools/taxa.json';
-import baseFile from '../../../../pack-tools/packs/0-base.json';
+import { basePack } from '../../test/realData';
 
 /*
  * Does the game stay varied? Plays four months of real daily puzzles. Key species such as oaks may
  * turn up often, as they do in the valley. What must change is what is hard, and what works.
  */
-const { species, symbiosis } = buildIndexes([{ ...baseFile, taxa: taxaFile.taxa } as unknown as LoadedPack]);
-const [place] = PLACES;
+const { species, symbiosis, speciesById, decks } = buildIndexes([basePack]);
+const [deck] = decks;
+const familiarityOf = (id: string) => speciesById.get(id)?.familiarity ?? 'recognisable';
 const DAYS = 120;
 const puzzles = Array.from({ length: DAYS }, (_, i) =>
-  puzzleIn(place, species, symbiosis, dailySeed(new Date(2027, 2, 1 + i)))!);
+  puzzleIn(deck, species, symbiosis, dailySeed(new Date(2027, 2, 1 + i)))!);
 const cards = puzzles.map(({ board }) => [...board.start, ...board.deck]);
 const overlap = (a: string[], b: string[]) => a.filter(id => b.includes(id)).length / new Set([...a, ...b]).size;
 const average = (list: number[]) => list.reduce((sum, n) => sum + n, 0) / list.length;
@@ -91,8 +90,8 @@ const byStyle = Object.entries(STYLES).map(([name, style]) => ({
 
 describe('from day to day', () => {
   it('only uses species recorded in the Pennypack valley, and most of those that can appear do', () => {
-    const recorded = new Set(place.species);
-    expect(place.species.filter(id => !species.some(s => s.id === id))).toEqual([]);
+    const recorded = new Set(deck.species);
+    expect(deck.species.filter(id => !species.some(s => s.id === id))).toEqual([]);
     expect(cards.flat().filter(id => !recorded.has(id))).toEqual([]);
     expect(new Set(cards.flat()).size).toBeGreaterThan(120);
   });
@@ -108,9 +107,24 @@ describe('from day to day', () => {
     expect(new Set(settings).size).toBe(3);
   });
 
+  it('deals mostly species people know, with a few to discover', () => {
+    const share = (kind: string) => cards.flat().filter(id => familiarityOf(id) === kind).length / cards.flat().length;
+    const firstRow = puzzles.map(({ board }) => [...board.start, ...startGame(board).row].filter(id => familiarityOf(id) === 'discovery').length);
+    const inDeck = cards.map(c => c.filter(id => familiarityOf(id) === 'discovery').length);
+    // A little-known food is fine as an extra, not as the only way
+    const stuck = puzzles.flatMap(({ board }) => [...board.needs].filter(([, needs]) => needs.some(n => n.providers.every(p => familiarityOf(p) === 'discovery'))).map(([id]) => id));
+    console.info(`familiar ${Math.round(share('familiar') * 100)}%, recognisable ${Math.round(share('recognisable') * 100)}%, discoveries ${Math.round(share('discovery') * 100)}%, most in a deck ${Math.max(...inDeck)}, most at the start ${Math.max(...firstRow)}, only fed by discoveries: ${[...new Set(stuck)].join(', ') || 'none'}`);
+    expect(share('familiar')).toBeGreaterThan(0.55);
+    expect(share('discovery')).toBeGreaterThan(0.04);
+    expect(Math.max(...inDeck)).toBeLessThanOrEqual(MOST_DISCOVERIES + 2);
+    expect(Math.max(...firstRow)).toBeLessThanOrEqual(1);
+    // Its caterpillars really do need this one plant here
+    expect(stuck.filter(id => id !== 'insect_black-swallowtail')).toEqual([]);
+  });
+
   it('knows what kind of land every species belongs in', () => {
     const known = new Set(SETTINGS.flatMap(s => [...s.habitats]));
-    expect(speciesIn(place, species).filter(s => !s.habitat?.some(h => known.has(h))).map(s => s.id)).toEqual([]);
+    expect(speciesIn(deck, species).filter(s => !s.habitat?.some(h => known.has(h))).map(s => s.id)).toEqual([]);
   });
 
   it('brings a different setback from one day to the next, and all of them in a week', () => {
@@ -127,7 +141,16 @@ describe('from day to day', () => {
     expect(puzzles.filter(({ goal }) => !goal.end.wished).map(({ board }) => board.seed)).toEqual([]);
   });
 
-  it('brings different invasive plants from one day to the next', () => {
+  it('brings different invaders from one day to the next, and pests on some days', () => {
+    const pestDays = puzzles.filter(({ board }) => board.invaders.some(i => i.pest));
+    const pests = pestDays.map(({ board }) => board.invaders.find(i => i.pest)!);
+    console.info(`days with a pest: ${pestDays.length} of ${DAYS}, different pests: ${new Set(pests.map(p => p.species.id)).size}`);
+    expect(pestDays.length / DAYS).toBeGreaterThan(0.2);
+    expect(pestDays.length / DAYS).toBeLessThan(0.5);
+    expect(new Set(pests.map(p => p.species.id)).size).toBeGreaterThanOrEqual(3);
+    // There is a tree for it to come to, and where nature has an answer it is dealt in time
+    expect(pestDays.filter(({ board }, i) => !pests[i].targets.some(t => board.start.includes(t)))).toEqual([]);
+    expect(pestDays.filter(({ board }, i) => pests[i].pest!.eatenBy.length > 0 && !board.deck.slice(0, 12).some(id => pests[i].pest!.eatenBy.includes(id)))).toEqual([]);
     const invaders = puzzles.map(({ board }) => board.invaders.map(i => i.species.id));
     expect(invaders.filter((ids, i) => i > 0 && ids.some(id => invaders[i - 1].includes(id)))).toEqual([]);
     expect(new Set(invaders.flat()).size).toBeGreaterThanOrEqual(6);

@@ -5,6 +5,7 @@ import { useDataset } from '../../hooks/useDataset';
 import { TIER_ORDER, TIER_LABELS, TIER_ICONS, TIER_COLORS, computeFamiliarityBadges, deriveTier } from '../../lib/lifeListUtils';
 import { getCommonName } from '../../lib/labels';
 import type { FamiliarityTier } from '../../types';
+import { SmallPhoto } from '../SmallPhoto';
 
 export function ByTierTab() {
   const { entries, sightings } = useLifeList();
@@ -62,7 +63,7 @@ export function ByTierTab() {
                     >
                       {sp.image?.url && (
                         <div className="shrink-0 w-8 h-8 rounded overflow-hidden bg-stone-100">
-                          <img src={sp.image.url} alt={getCommonName(sp.common_name)} className="w-full h-full object-cover" />
+                          <SmallPhoto url={sp.image.url} alt={getCommonName(sp.common_name)} fallback={null} />
                         </div>
                       )}
                       <span className="flex-1 text-sm text-stone-800 font-medium truncate">

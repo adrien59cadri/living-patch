@@ -4,9 +4,7 @@ import { EMPTY_FILTERS, filterSpecies, getFilterOptions } from '../filters';
 import { getFilterSections } from '../filterSections';
 import { makeSpecies, makeSymbiosis } from '../../test/fixtures';
 import { buildIndexes } from '../../data';
-import type { LoadedPack } from '../../data';
-import taxaFile from '../../../../pack-tools/taxa.json';
-import baseFile from '../../../../pack-tools/packs/0-base.json';
+import { basePack } from '../../test/realData';
 
 describe('connections', () => {
   it('counts each partner once, in both directions, and leaves out what is not loaded', () => {
@@ -19,7 +17,7 @@ describe('connections', () => {
 });
 
 describe('keystone species', () => {
-  const { species } = buildIndexes([{ ...baseFile, taxa: taxaFile.taxa } as unknown as LoadedPack]);
+  const { species } = buildIndexes([basePack]);
 
   it('can all be found with the keystone filters', () => {
     const { items } = getFilterSections(getFilterOptions(species)).find(s => s.key === 'keystone_types')!;

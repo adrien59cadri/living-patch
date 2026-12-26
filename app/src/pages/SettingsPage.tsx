@@ -2,9 +2,8 @@ import { useRef, useState } from 'react';
 import { useUserPreferences } from '../hooks/useUserPreferences';
 import { usePacksStore } from '../stores/packs';
 import { useLifeListStore } from '../stores/lifeList';
-import { formatTokens, formatBytes } from '../lib/labels';
+import { formatBytes } from '../lib/labels';
 import { reloadLatest } from '../lib/reloadLatest';
-import type { PackManifestEntry } from '../data';
 import type { LifeListEntry, Sighting, EcologicalStatusMode } from '../types';
 
 const SPECIES_VIEW_MODES: { value: EcologicalStatusMode; label: string; description: string }[] = [
@@ -46,21 +45,6 @@ function isValidBackup(data: unknown): data is BackupFile {
     if (typeof (s as Record<string, unknown>).date !== 'string') return false;
   }
   return true;
-}
-
-function FormatBadge({ format }: { format?: PackManifestEntry['format'] }) {
-  if (format === 'toon') {
-    return (
-      <span className="text-xs font-medium px-2 py-1 rounded bg-violet-100 text-violet-700">
-        toon
-      </span>
-    );
-  }
-  return (
-    <span className="text-xs font-medium px-2 py-1 rounded bg-sky-100 text-sky-700">
-      json
-    </span>
-  );
 }
 
 export default function SettingsPage() {
@@ -225,6 +209,29 @@ export default function SettingsPage() {
         </div>
       </section>
 
+      {/* Trying things out */}
+      <section className="bg-white rounded-lg border border-stone-200 p-6">
+        <h2 className="text-xl font-semibold text-emerald-900 mb-4">Game (beta)</h2>
+        <div className="flex items-center justify-between gap-4">
+          <div className="flex-1">
+            <p id="beta-views" className="font-medium text-stone-800">New ways to see your patch</p>
+            <p className="text-sm text-stone-600 mt-1">
+              Adds tabs to Build a Patch: a landscape, a graph for each species, and the story of what happened. Your games and scores stay the same.
+            </p>
+          </div>
+          <button
+            onClick={() => setPreferences({ ...preferences, betaViews: !preferences.betaViews })}
+            aria-pressed={preferences.betaViews}
+            aria-describedby="beta-views"
+            className={`px-4 py-2 rounded-lg font-medium text-sm transition-colors ${
+              preferences.betaViews ? 'bg-emerald-700 text-white hover:bg-emerald-800' : 'bg-stone-200 text-stone-700 hover:bg-stone-300'
+            }`}
+          >
+            {preferences.betaViews ? 'On' : 'Off'}
+          </button>
+        </div>
+      </section>
+
       {/* Life List Backup & Restore */}
       <section className="bg-white rounded-lg border border-stone-200 p-6">
         <h2 className="text-xl font-semibold text-emerald-900 mb-1">Life List Backup</h2>
@@ -355,7 +362,6 @@ export default function SettingsPage() {
                     <p className="text-xs text-stone-500 mt-1">v{entry.version}</p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <FormatBadge format={entry.format} />
                     <span className={`text-xs font-medium px-2 py-1 rounded ${
                       entry.status === 'published'
                         ? 'bg-emerald-100 text-emerald-700'
@@ -411,15 +417,7 @@ export default function SettingsPage() {
                   {entry.relationsCount > 0 && (
                     <div><span className="font-medium text-emerald-700">{entry.relationsCount}</span> relation{entry.relationsCount !== 1 ? 's' : ''}</div>
                   )}
-                  {(entry.rawTokenEstimate || entry.rawBytes || entry.bundledBytes) && (
-                    <div>
-                      <span className="font-medium text-emerald-700">{formatTokens(entry.rawTokenEstimate ?? 0)}</span>
-                      {' tokens'}
-                      {entry.rawBytes ? <> · <span className="font-medium text-emerald-700">{formatBytes(entry.rawBytes)}</span></> : null}
-                      {' (raw)'}
-                      {entry.bundledBytes ? <> / <span className="font-medium text-emerald-700">{formatBytes(entry.bundledBytes)}</span>{' (bundled)'}</> : null}
-                    </div>
-                  )}
+                  {entry.bytes && <div><span className="font-medium text-emerald-700">{formatBytes(entry.bytes)}</span></div>}
                 </div>
 
                 <div className="mt-3 pt-3 border-t border-stone-200 text-xs text-stone-500">
