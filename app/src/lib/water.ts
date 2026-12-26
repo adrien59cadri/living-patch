@@ -2,6 +2,9 @@ import type { Species } from '../types';
 import { PLANT_FORMS } from './designTokens';
 import { belongsIn, settingById } from './settings';
 
+/** Still water and wet ground, by the words of the data */
+export const WET_HABITATS = ['wetland', 'marsh', 'swamp', 'bog', 'wet_meadow', 'vernal_pool', 'pond'];
+
 /*
  * The four steps between a beaver pond and a meadow. Only a game that starts behind a dam has them
  * (`board.startWater`). What follows a pond, and where that comes from, is in docs/game-design.md.

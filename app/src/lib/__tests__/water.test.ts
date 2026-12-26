@@ -99,7 +99,8 @@ describe('the player and the water', () => {
     expect(back.effort).toBe(state.effort - RAISE_COST);
   });
 
-  it('can end the first chapter on either land', () => {
+  it('could end the first chapter on either land, before chapters had goals', () => {
+    const board = longGameIn(deck, species, symbiosis, 'water', 6)!;
     for (const water of [MEADOW, POND]) {
       const canStay = [...board.start, ...board.deck].filter(id => fitAt(speciesById.get(id)!, water) !== 'none').length;
       expect(standsAtNow(board, { water })).toBe(Math.ceil(canStay * STANDS_WITH));

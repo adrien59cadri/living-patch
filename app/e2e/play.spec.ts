@@ -269,6 +269,9 @@ test('the long game has no last turn, and is kept apart from the daily patch', a
   await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
   await page.goto('/#/play');
   await page.getByRole('button', { name: 'Long game' }).click();
+  const goals = page.getByRole('region', { name: 'Goals of this chapter' });
+  await expect(goals.getByRole('listitem')).toHaveCount(3);
+  await expect(goals.getByText('Chapter 1: Take root')).toBeVisible();
   for (let i = 0; i < 18; i++) await page.getByRole('button', { name: 'End turn' }).click();
   await expect(page.getByText('Turn 19', { exact: false }).first()).toBeVisible();
   await page.reload();

@@ -93,7 +93,22 @@ The same rules on new land, without a last turn. It is for playing longer with s
 - **It is kept apart** from the daily patch, one for each place, until the player starts another.
 - **Measured** over 24 games of 120 turns with a simple careful player: about 5 wishes by turn 60 and 7 by turn 120. The patch grows from 6 animals at turn 10 to some 50, and about 50 species are lost on the way.
 - **A wished-for animal is near**: among the next 15 cards, or the wish could take fifty turns.
-- **Chapters** (games begun from December 2026, `LONG_RULES` 3): the first ends when 80% of the land's species live in the patch and none was lost for 5 turns. The player can stop there or go on. It gives a long game something to achieve.
+- **Chapters with goals** (games begun with `LONG_RULES` 7, `lib/chapters.ts`). Each chapter is a different job with three goals, always in view. All three have to be met at the end of the same turn. The next chapter then opens up species and actions. The idea comes from Terra Nil. A species count, the old goal, told players nothing about why a patch stands.
+
+  | Chapter | Goals | Opens |
+  |---|---|---|
+  | 1. Take root | 15 kinds of animals, 10 of them with a second food or home, 3 turns without a loss | |
+  | 2. Bring back the water | A pond or a dam, 12 kinds of water life, 3 trees or shrubs that hold the bank | Water life, pond (25 effort), dam, yearly hunt, trained volunteers |
+  | 2. Bring back the hunters, on land that is wet from the start | 4 hunters that nothing here hunts, 5 turns without a loss, and 3 turns without an invader (marsh) or the water settled (Beaver pond) | Those hunters, yearly hunt, trained volunteers |
+  | Open play | None yet | The top hunters, where they did not come in chapter 2 |
+
+  - **No chapter can get stuck**: a goal never asks for more than 60% of what was dealt, and a test plays every land through. "3 in 4 animals with a second food" could not be met: even with every card played, only about two thirds have one.
+  - **Held back** are species that would have no place yet. An animal waits too if all it can live on waits. Whatever runs wild, and every pest, keeps something that eats it from the start.
+  - **Trained volunteers** (20 effort) pull out one invasive plant a turn, after it has done a turn of harm.
+  - **Wishes suit the land**: an animal is only wished for if it is at home there. A player's first wish was once a pond fish in dry woods, and it stayed open for 79 turns. Another wish can be had for 2 effort.
+  - **Measured** in 24 games of a careful player: chapter 1 ended at turn 18 to 38 and chapter 2 at turn 26 to 63. A careless player, who adds the first card that fits, often did not finish either in 110 turns.
+  - **Planned**: chapter 3 (make it whole: hunters keep plant eaters in check, and a blight costs no animal) with a tree nursery, and chapter 4 (let it go: stop helping, and see it stand).
+- **Chapters before that** (`LONG_RULES` 3 to 6): the first ends when 80% of the land's species live in the patch and none was lost for 5 turns. The player can stop there or go on. It gives a long game something to achieve.
 - **A pond**, in chapter 2, for 40 effort: pond life feels at home (normal price and room), and every pond species of the place that was not dealt joins the pile. No fish, because a pond for frogs does best without them [K27]. In 7 simulated games of a careful player in the Pennypack valley, the chapter ended at turn 42 to 53, the pond came 4 to 6 turns later, and its 13 to 20 new species had all moved in by turn 67 to 80.
 - **No pond in the marsh**, where all pond life is dealt from the start. Its second chapter needs a project of its own. **No chapters in Let them come** either: simulated players never got that far.
 - **Nest boxes** (games begun with `LONG_RULES` 4): a species that nests in holes and takes boxes (`nest_boxes` in the data, each with its source) stops at 6 of its kind. Boxes cost 4, once per species, and then only food limits it. They also stand in for the woodpecker a wood duck needs, and stay up if the bird is lost. This follows studies in which boxes raised the number of nests, but not for every species, and food or habitat then set the limit [K28, K29].
@@ -118,7 +133,9 @@ A long game in which the player only plants and cares for the land, and animals 
 - Up to two come at the end of a turn, when what they need is here and there are 4 or more of all they can eat, or 6 for an animal of other land. Swapping all cards also brings other animals near.
 - Income is 2 a turn, not 4, because animals cost nothing. In 14 simulated games of a player who plans, 4 a turn left 53 effort unspent by turn 16 and 2 left 18, with about as much in the patch by turn 30.
 - Planning matters (income 4): at turn 16 a player who plans has 142 points, random play 50, and doing nothing -9.
-- Known weakness: over 100 turns, about 6 turns in 10 bring nobody, and the longest wait was 23 turns or more. Early turns are lively; late ones need more to do.
+- **Making way** (`LONG_RULES` 7): after a turn in which nobody came, an animal nearby that no card can help makes way for one that lacks nothing. A player's game had got stuck: every plant was used by turn 22, the same four animals waited from turn 29 on for what could not come, and 28 others never got near. In 15 simulated games of a player who plans, over 60 turns, the longest wait fell from 49 turns to 7 (medians), and turns without arrivals in the first 30 fell from 20 to 7. A player who does nothing still ends with almost no animals.
+- **Looking for others** works without a card left, in games already begun too. When nothing more can come, the game says that the patch is complete.
+- Known weakness: there is no ending, and no goals. The chapters were left out because simulated players never got far enough, which was mostly because of that dead end. Worth trying again.
 
 **How to judge it**: do you find yourself planting for a certain animal? Is waiting for one exciting or dull? Do you miss choosing the animals?
 

@@ -1,5 +1,5 @@
 import { MEADOW, POND, WATER } from '../../lib/water';
-import { leftDry, BEAVERS_DAM, BITE, damBuilders, likesDryGround, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, POND_COST, RUNAWAY_BITE, wantBox } from '../../lib/game';
+import { leftDry, BEAVERS_DAM, BITE, damBuilders, likesDryGround, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, pondCost, RUNAWAY_BITE, wantBox } from '../../lib/game';
 import { ACTION_STYLE } from './actionStyle';
 import { LearnMore } from './LearnMore';
 import type { LessonId } from '../../lib/lessons';
@@ -207,7 +207,7 @@ function tilesFor(board: Board, state: GameState): Tile[] {
       icon: '🐸',
       title: 'Room for a pond',
       text: `${board.pondLife!.length} new species could come, such as ${nameOf(board, board.pondLife!.find(id => board.needs.has(id)) ?? board.pondLife![0])}`,
-      note: state.effort < POND_COST ? `You have ${state.effort} of ${POND_COST} effort` : undefined,
+      note: state.effort < pondCost(board) ? `You have ${state.effort} of ${pondCost(board)} effort` : undefined,
       actions: [{ label: 'Dig a pond', move: { type: 'pond' } }],
     });
   }
@@ -217,7 +217,11 @@ function tilesFor(board: Board, state: GameState): Tile[] {
     icon: '🙋',
     title: state.volunteers === 0 ? 'No volunteers yet' : `${state.volunteers} volunteer group${state.volunteers === 1 ? '' : 's'}`,
     text: `You gain ${incomeOf(board, state)} effort a turn`,
-    actions: priceOf(board, state, { type: 'volunteer' }) === null ? undefined : [{ label: 'Invite', move: { type: 'volunteer' } }],
+    note: state.long?.hasCrew ? 'Trained: they pull one invasive plant a turn' : priceOf(board, state, { type: 'crew' }) !== null ? 'Trained, they pull invasive plants themselves' : undefined,
+    actions: [
+      { label: 'Invite', move: { type: 'volunteer' } as Move },
+      { label: 'Train them', move: { type: 'crew' } as Move },
+    ].filter(a => priceOf(board, state, a.move) !== null),
   });
   return tiles;
 }

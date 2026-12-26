@@ -1,0 +1,33 @@
+import { useState } from 'react';
+import { goalsNow } from '../../lib/chapters';
+import type { Board, GameState } from '../../lib/game';
+
+/** What the chapter asks for, always in view, and what each goal means once tapped */
+export function ChapterGoals({ board, state }: { board: Board; state: GameState }) {
+  const [open, setOpen] = useState(false);
+  const goals = goalsNow(board, state);
+  const number = state.long?.chapter;
+  if (!board.chapters || !number || goals.length === 0) return null;
+  const chapter = board.chapters[number - 1];
+  const next = board.chapters[number];
+  return (
+    <section aria-label="Goals of this chapter" className="rounded-lg border border-emerald-300 bg-white px-3 py-2 text-sm text-stone-800">
+      <h2 className="font-semibold text-stone-900"><span aria-hidden="true">{chapter.icon}</span> Chapter {number}: {chapter.name}</h2>
+      <p className="text-xs text-stone-600">{chapter.job}</p>
+      <ul className="mt-1.5 space-y-1">
+        {goals.map(goal => (
+          <li key={goal.text}>
+            <div className="flex items-baseline gap-2">
+              <span role="img" aria-label={goal.met ? 'Met' : 'Not met yet'} className={goal.met ? 'text-emerald-700' : 'text-stone-500'}>{goal.met ? '☑' : '☐'}</span>
+              <span className={`flex-1 ${goal.met ? 'text-stone-600' : 'font-medium'}`}>{goal.text}</span>
+              <span className="shrink-0 text-xs text-stone-600">{goal.progress}</span>
+            </div>
+            {open && <p className="pl-6 text-xs text-stone-600">{goal.help}</p>}
+          </li>
+        ))}
+      </ul>
+      {open && next.brings.length > 0 && <p className="mt-1.5 text-xs text-stone-700">All of them have to be met at the end of the same turn. {next.brings.length} species and more to do wait after that.</p>}
+      <button onClick={() => setOpen(!open)} aria-expanded={open} className="mt-1 py-1 text-xs font-medium text-emerald-700 underline">{open ? 'Less' : 'What do these mean?'}</button>
+    </section>
+  );
+}

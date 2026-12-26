@@ -128,6 +128,12 @@ function bornLine(board: Board, before: GameState, after: GameState): string {
   return gained > 0 ? `, and ${gained} species grew in number` : '';
 }
 
+/** What a chapter opens up, in a few words */
+function openedBy(board: Board, chapter: number): string {
+  const { brings } = board.chapters![chapter - 1];
+  return brings.length > 0 ? `${brings.length} new species are among your cards` : 'The land is yours to shape';
+}
+
 /** What a move changed besides the score. */
 function noteOn(board: Board, before: GameState, after: GameState, move: Move): string | null {
   const appetite = appetiteOf(after.herd);
@@ -144,7 +150,9 @@ function noteOn(board: Board, before: GameState, after: GameState, move: Move): 
     case 'drain': return `This is now a ${WATER[after.water!].name.toLowerCase()}`;
     case 'dam': return after.water !== undefined ? `This is now a ${WATER[after.water].name.toLowerCase()}` : isWet(before) ? `The dam holds for ${DAM_HOLDS} more turns` : `The ground gets wet. Plants of dry ground have less room, and life of wet ground feels at home`;
     case 'pond': return `Pond life feels at home now${board.pondLife!.length > 0 ? `, and ${board.pondLife!.length} new species are among your cards` : ''}`;
-    case 'goOn': return 'The land has room for more now';
+    case 'crew': return 'They pull out one invasive plant a turn, once it has been here for a turn';
+    case 'wish': return `You wish for something else now: ${wishOf(board, after)!.text}`;
+    case 'goOn': return after.long!.chapter ? openedBy(board, after.long!.chapter) : 'The land has room for more now';
     case 'swap': return 'All cards swapped for new ones';
     case 'end': return isOver(after) && !after.long ? 'The game is over' : `You gained ${incomeOf(board, before)} effort${bornLine(board, before, after)}`;
   }
@@ -188,8 +196,10 @@ function titleOf(board: Board, move: Move, before: GameState): string {
     case 'drain': return 'Let some water out';
     case 'dam': return before.water !== undefined ? 'Raised the water' : isWet(before) ? 'Mended the dam' : 'Dammed the creek';
     case 'pond': return 'Dug a pond';
-    case 'goOn': return 'Went on to the second chapter';
-    case 'swap': return 'Swapped all cards';
+    case 'crew': return 'Trained the volunteers';
+    case 'wish': return 'Asked for another wish';
+    case 'goOn': return before.long!.chapter ? `Went on to chapter ${before.long!.chapter + 1}` : 'Went on to the second chapter';
+    case 'swap': return before.row.length > 0 ? 'Swapped all cards' : 'Looked for other animals';
     case 'end': return 'End of the turn';
   }
 }

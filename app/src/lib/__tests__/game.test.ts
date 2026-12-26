@@ -523,7 +523,7 @@ describe('a long game', () => {
   it('gives lost species another chance, and never deals one twice', () => {
     const everywhere = [...state.patch, ...state.row, ...state.deck];
     expect(new Set(everywhere).size).toBe(everywhere.length);
-    expect(new Set(everywhere)).toEqual(new Set([...long.start, ...long.deck, ...(state.long!.wetDealt ? long.wetLife! : [])]));
+    expect(new Set(everywhere)).toEqual(new Set([...long.start, ...long.deck, ...long.chapters!.slice(0, state.long!.chapter).flatMap(c => c.brings), ...(state.long!.wetDealt ? long.wetLife! : []), ...(state.long!.hasPond ? long.pondLife! : [])]));
   });
 
   it('is the same again when its moves are played again', () => {

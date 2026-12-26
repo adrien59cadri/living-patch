@@ -1,3 +1,4 @@
+import { splitName } from '../../lib/tightName';
 import { useMemo } from 'react';
 import { POND } from '../../lib/water';
 import { isWet, RUNAWAY_AT, countOf, isUnhunted, linksOf, nameOf } from '../../lib/game';
@@ -120,7 +121,7 @@ function Crowd({ board, state, selected, onSelect }: Props) {
           >
             {(isPlant || id === selected) && (
               <span className={`rounded px-1 text-center text-[11px] leading-[13px] ${isPlant ? 'line-clamp-2' : 'whitespace-nowrap'} ${id === selected ? 'z-10 bg-emerald-800 font-medium text-white' : 'bg-white/80 text-stone-900'}`}>
-                {nameOf(board, id)} {countOf(board, state, id)}
+                {isPlant ? splitName(nameOf(board, id))?.kind ?? nameOf(board, id) : nameOf(board, id)} {countOf(board, state, id)}
               </span>
             )}
           </button>

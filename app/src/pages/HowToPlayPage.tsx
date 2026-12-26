@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AWAY_COST, BITE, COMES_AT, COMES_AT_AWAY, COME_AT_ONCE, COST_PER_STEP, COVER_POINTS, CULL_COST, CULL_SIZE, DECK_SIZE, DRIVES_PEST_OUT, EATERS_PER_MEAL, EFFORT_PER_TURN, FENCE_COST, FOOD_EACH,
-  HELD_BONUS, HERD_EATS, HUNT_COST, HUNT_KEEPS, KEYSTONE_LINKS, LIVING_BANK, LONG_DECK_SIZE, LONG_INVADER_EVERY, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, BOX_COST, BEAVERS_DAM, RAISE_COST, DRAIN_COST, DAM_COST, DAM_HOLDS, MEND_COST, ROOM_TOO_WET, HOLES_HOLD, POND_COST, STANDS_AFTER, STANDS_WITH, MIN_CHOICES, MOST_COVER, NEARBY, NEW_ANIMALS, NEW_PLANTS,
+  HELD_BONUS, HERD_EATS, HUNT_COST, HUNT_KEEPS, KEYSTONE_LINKS, LIVING_BANK, LONG_DECK_SIZE, LONG_INVADER_EVERY, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, BOX_COST, BEAVERS_DAM, RAISE_COST, DRAIN_COST, DAM_COST, DAM_HOLDS, MEND_COST, ROOM_TOO_WET, HOLES_HOLD, CHAPTER_POND_COST, CREW_COST, NEW_WISH_COST, STANDS_AFTER, STANDS_WITH, MIN_CHOICES, MOST_COVER, NEARBY, NEW_ANIMALS, NEW_PLANTS,
   PILLAR_BONUS, PILLAR_LINKS, PROTECT_COST, REGROWS_AFTER, ROOM, ROOM_AWAY, ROW_SIZE, RUNAWAY_AT, RUNAWAY_BITE, STARTING_EFFORT, STEP_POINTS, SWAP_COST, THREATENED_BONUS, THRIVING_AT,
   THRIVING_BONUS, TURNS, VOLUNTEER_COST, WALL_COST, WALL_TURNS, WILD_EFFORT_PER_TURN, WISH_BONUS,
 } from '../lib/game';
@@ -83,9 +83,20 @@ export default function HowToPlayPage() {
             and a harder one. Species you lose can come back.
           </p>
           <p>
-            Chapter 1 ends when {Math.round(STANDS_WITH * 100)}% of the species of that land live in your patch and none has been lost for {STANDS_AFTER} turns. In
-            chapter 2 you can dig a pond for {POND_COST} effort. Pond life then feels at home, and frogs, water plants and birds that were not in the pile join
-            it. A marsh is wet already, so it has no pond to dig.
+            <strong>It has chapters.</strong> Each is a different job with three goals, listed under the score. When all three are met at the end of a turn, the chapter is complete and
+            the next one opens up new species and things to do.
+          </p>
+          <List>
+            <li><strong>Chapter 1, Take root:</strong> plants, and the first animals. Give animals a second food or home, so that losing one species does not cost you another.</li>
+            <li><strong>Chapter 2, Bring back the water:</strong> dig a pond for {CHAPTER_POND_COST} effort or dam the creek, and make a home for water life. The marsh and the Beaver pond are wet already, so there it is about the hunters.</li>
+            <li><strong>After that</strong> the land is yours to shape. More chapters are planned.</li>
+          </List>
+          <p>
+            From chapter 2 on you can arrange a yearly hunt, and train your volunteers for {CREW_COST} effort: they then pull out one invasive plant a turn, once it has been here for a turn.
+            If a wish does not suit you, ask for another for {NEW_WISH_COST} effort.
+          </p>
+          <p className="text-stone-600">
+            Games begun before there were goals go on as they were: chapter 1 ends with {Math.round(STANDS_WITH * 100)}% of the species of the land and {STANDS_AFTER} turns without a loss.
           </p>
           <p>
             <strong>Dams</strong> make the ground wet. Life of wet ground then feels at home and a drought does no harm, but plants of dry ground have room for only {ROOM_TOO_WET}. {BEAVERS_DAM} beavers
@@ -94,14 +105,15 @@ export default function HowToPlayPage() {
           <p>
             <strong>The Beaver pond</strong> is a place of its own. You start behind an old dam, and the land can go from pond to marsh, wet meadow and meadow. If the dam breaks, most of the
             water leaves at once, and pond life with it. {BEAVERS_DAM} beavers mend it by themselves and raise the water again, so keep them fed. Without them you can mend it, raise the water a step for {RAISE_COST}, or
-            let it out a step at a time for {DRAIN_COST} and grow a meadow instead. Chapter 1 counts only species that can live there with the water there is.
+            let it out a step at a time for {DRAIN_COST} and grow a meadow instead.
           </p>
         </Mode>
         <Mode name={<>Let them come <span className="font-normal text-stone-600">· beta</span></>} goal="make a place animals choose. Wishes count here too.">
           <p>
             A long game in which you only plant and care for the land. {NEARBY} animals wait nearby, each saying what it still lacks. Up to {COME_AT_ONCE} come at the end of a
             turn, once what they need is here and there are {COMES_AT} or more of all they can eat, or {COMES_AT_AWAY} for an animal of other land. You
-            gain {WILD_EFFORT_PER_TURN} effort a turn, as animals cost nothing.
+            gain {WILD_EFFORT_PER_TURN} effort a turn, as animals cost nothing. After a turn in which nobody came, one that can't come makes way for one that can. You can also
+            look for other animals yourself, for {SWAP_COST} effort.
             {!preferences.betaWild && <> Turn it on in <Link to="/settings" className="text-emerald-700 underline">Settings</Link>.</>}
           </p>
         </Mode>
@@ -166,7 +178,7 @@ export default function HowToPlayPage() {
           <li>
             🦌 <strong>Deer</strong> breed faster the more there are. From {HERD_EATS[0]} they eat {BITE} of a plant each turn, from {HERD_EATS[1]} from two plants, starting with those
             they like best. Reduce the herd by {CULL_SIZE} for {CULL_COST}, or tap a plant to fence it for {FENCE_COST}. A brush wall ({WALL_COST}) keeps them off everything
-            for {WALL_TURNS} turns. A yearly hunt ({HUNT_COST}) takes deer every turn until {HUNT_KEEPS} are left.
+            for {WALL_TURNS} turns. A yearly hunt ({HUNT_COST}) takes deer every turn until {HUNT_KEEPS} are left. In a long game it waits for chapter 2.
           </li>
           <li>
             🌿 <strong>Invasive plants</strong> smother certain plants and spread each turn, up to {MOST_COVER} steps. The longer you wait, the more it takes to pull them out. A pulled plant is back
