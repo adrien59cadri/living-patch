@@ -13,12 +13,15 @@ const VIEWS: Record<PatchView, string> = { web: 'Web', crowd: 'Land', lines: 'Gr
 
 export function ViewTabs({ view, onChange }: { view: PatchView; onChange: (view: PatchView) => void }) {
   return (
-    <div role="group" aria-label="How to see your patch" className="mb-2 grid grid-cols-4 gap-1 rounded-lg bg-stone-200 p-1 text-sm">
+    <div>
+    <p className="mb-1 text-xs text-stone-600">See your patch as (beta)</p>
+    <div role="group" aria-label="How to see your patch" className="grid grid-cols-4 gap-1 rounded-lg bg-stone-200 p-1 text-sm">
       {(Object.keys(VIEWS) as PatchView[]).map(id => (
         <button key={id} onClick={() => onChange(id)} aria-pressed={view === id} className={`rounded-md py-1.5 font-medium ${view === id ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-700'}`}>
           {VIEWS[id]}
         </button>
       ))}
+    </div>
     </div>
   );
 }

@@ -114,7 +114,7 @@ function Game({ board, goal, shelf, place, mode }: { board: Board; goal: Goal | 
     if (marks?.on && points) earned.set(marks.on, (earned.get(marks.on) ?? 0) + points);
   }
   const { preferences } = useUserPreferences();
-  const [chosenView, setView] = useState<PatchView>('web');
+  const [chosenView, setView] = useState<PatchView>('crowd');
   const view = preferences.betaViews ? chosenView : 'web';
   const web = useRef<HTMLDivElement>(null);
   const pick = (line: number | null) => {
@@ -188,6 +188,12 @@ function Game({ board, goal, shelf, place, mode }: { board: Board; goal: Goal | 
   return (
     <div ref={top} className={`scroll-mt-[49px] space-y-3 ${started ? 'min-h-[calc(100dvh-49px)]' : ''}`}>
       <ScoreBar board={board} state={state} goal={goal} total={total} best={best} gain={last?.gain ?? null} />
+      {preferences.betaViews && (
+        <ViewTabs view={view} onChange={next => {
+          setView(next);
+          web.current?.scrollIntoView();
+        }} />
+      )}
       {(latest || undone) && (
         <section aria-label="Last move" aria-live="polite" className="rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm text-stone-800">
           {latest
@@ -205,8 +211,7 @@ function Game({ board, goal, shelf, place, mode }: { board: Board; goal: Goal | 
       <WishLine board={board} state={state} onRead={setReading} />
       <Nearby board={board} state={state} onRead={setReading} />
       {!over && <fieldset disabled={!!watching} className="min-w-0"><Land board={board} state={state} onMove={move} /></fieldset>}
-      <div ref={web}>
-        {preferences.betaViews && <ViewTabs view={view} onChange={setView} />}
+      <div ref={web} className="scroll-mt-28">
         {view === 'web'
           ? <WebView board={board} state={state} fresh={last?.fresh ?? null} selected={shown} onSelect={setSelected} lit={litMarks} points={earned} />
           : <BetaView view={view} board={board} state={state} moves={moves} selected={shown} onSelect={setSelected} />}
