@@ -5,6 +5,8 @@ import { FUNGI_FORMS, PLANT_FORMS } from './designTokens';
 import { getCommonName } from './labels';
 import { SETTINGS, belongsIn } from './settings';
 import type { Setting } from './settings';
+import { SETBACKS, SETBACKS_IN } from './setbacks';
+import type { Setback } from './setbacks';
 
 /**
  * Build a Patch: add species one turn at a time, each for some effort. An animal stays only while
@@ -17,8 +19,11 @@ import type { Setting } from './settings';
 
 export const TURNS = 10;
 export const ROW_SIZE = 5;
-export const INVADER_ARRIVES = 4;
-export const BLIGHT_STRIKES = 8;
+/** The first and last turn after which each can come. Always at least two turns apart, so there is time to prepare */
+export const INVADER_ARRIVES = [3, 5] as const;
+export const SETBACK_STRIKES = [7, 9] as const;
+/** Effort to stop a flood, a drought or the deer. It uses a turn as well */
+export const PROTECT_COST = 3;
 const STARTING_PLANTS = 3;
 const DECK_SIZE = 30;
 const MIN_PLANTS = 12;
@@ -66,6 +71,11 @@ export interface Board {
   links: Link[];
   start: string[];
   deck: string[];
+  /** The invasive plant arrives after this many turns */
+  invaderArrives: number;
+  setback: Setback;
+  /** And the setback comes after this many */
+  setbackStrikes: number;
   invader: { species: Species; targets: string[] } | null;
 }
 
@@ -79,13 +89,15 @@ export interface GameState {
   deck: string[];
   invaderPresent: boolean;
   lost: { id: string; reason: string }[];
-  /** The blight killed a plant that animals relied on, and none of them left */
+  /** The player has paid to stop the setback */
+  isProtected: boolean;
+  /** The setback struck, nothing was done to stop it, and no animal left */
   held: boolean;
   /** What happened in the last turn */
   news: string[];
 }
 
-export type Move = { type: 'add'; id: string } | { type: 'swap' } | { type: 'pull' } | { type: 'wait' };
+export type Move = { type: 'add'; id: string } | { type: 'swap' } | { type: 'pull' } | { type: 'wait' } | { type: 'protect' };
 
 export interface Score {
   total: number;
@@ -169,6 +181,12 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], reg
   const invader = invadersByDay[(dayNumber(seed) ?? Math.floor(random() * invadersByDay.length)) % invadersByDay.length] ?? null;
   const smothered = new Set(invader?.targets);
   const setting = SETTINGS[(dayNumber(seed) ?? Math.floor(random() * SETTINGS.length)) % SETTINGS.length];
+  const day = dayNumber(seed);
+  const possible = SETBACKS_IN[setting.id];
+  const setback = SETBACKS[possible[day === null ? Math.floor(random() * possible.length) : Math.floor(day / SETTINGS.length) % possible.length]];
+  const between = ([first, last]: readonly [number, number]) => first + Math.floor(random() * (last - first + 1));
+  const invaderArrives = between(INVADER_ARRIVES);
+  const setbackStrikes = between(SETBACK_STRIKES);
   const atHome = (id: string) => belongsIn(byId.get(id)!.habitat, setting);
 
   const available = local.filter(s => !s.status);
@@ -206,6 +224,8 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], reg
   };
 
   if (invader) shuffle(invader.targets).slice(0, 3).forEach(choose);
+  const isHit = (id: string) => !!setback.hits?.(byId.get(id)!);
+  shuffle([...plants].filter(isHit)).slice(0, 3).forEach(choose);
 
   // Of three animals drawn at random, take the one with the most links to what is already chosen.
   const linksToChosen = (id: string) => new Set(
@@ -228,9 +248,11 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], reg
   // One starting plant is always at risk from the invader, so its arrival matters.
   const byUse = [...chosen].filter(id => plants.has(id)).sort((a, b) => feeds(b) - feeds(a));
   const threatenedPlant = byUse.filter(id => smothered.has(id)).slice(0, 1);
+  // And one from the setback
+  const exposedPlant = threatenedPlant.some(isHit) ? [] : byUse.filter(id => isHit(id) && !smothered.has(id)).slice(0, 1);
   // The rest are plants of this kind of land where possible
-  const others = shuffle(byUse.filter(id => !smothered.has(id)).sort((a, b) => Number(atHome(b)) - Number(atHome(a))).slice(0, 7));
-  const start = [...threatenedPlant, ...others].slice(0, STARTING_PLANTS);
+  const others = shuffle(byUse.filter(id => !smothered.has(id) && !exposedPlant.includes(id)).sort((a, b) => Number(atHome(b)) - Number(atHome(a))).slice(0, 7));
+  const start = [...threatenedPlant, ...exposedPlant, ...others].slice(0, STARTING_PLANTS);
   // Plants and plant eaters tend to turn up first, hunters later.
   const deck = [...chosen]
     .filter(id => !start.includes(id))
@@ -259,6 +281,9 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], reg
     links: [...links.values()],
     start,
     deck,
+    invaderArrives,
+    setback,
+    setbackStrikes,
     invader: invader && { ...invader, targets: invader.targets.filter(t => chosen.has(t)) },
   };
 }
@@ -274,6 +299,7 @@ export function startGame(board: Board): GameState {
     deck: board.deck.filter(id => !row.includes(id)),
     invaderPresent: false,
     lost: [],
+    isProtected: false,
     held: false,
     news: [],
   };
@@ -386,8 +412,8 @@ export function scoreOf(board: Board, patch: string[], held = false): Score {
   return { species: patch.length, chain, links, threatened, held, total };
 }
 
-/** The plant that the most animals in the patch rely on: the one the blight will take. */
-export function plantAtRisk(board: Board, patch: string[]): string | null {
+/** The plant that the most animals in the patch rely on. */
+function mostUsedPlant(board: Board, patch: string[]): string | null {
   let worst: string | null = null;
   let most = 0;
   for (const id of patch) {
@@ -396,6 +422,27 @@ export function plantAtRisk(board: Board, patch: string[]): string | null {
     if (reliant > most) [worst, most] = [id, reliant];
   }
   return worst;
+}
+
+/** The plants the setback would take from this patch, if nothing is done to stop it. */
+export function plantsAtRisk(board: Board, patch: string[]): string[] {
+  const { hits } = board.setback;
+  if (hits) return patch.filter(id => isPlant(board.speciesById.get(id)!) && hits(board.speciesById.get(id)!));
+  const plant = mostUsedPlant(board, patch);
+  return plant ? [plant] : [];
+}
+
+/** True while the setback is still to come and the player has not stopped it. */
+export const isExposed = (board: Board, state: GameState) => state.turn < board.setbackStrikes && !state.isProtected;
+
+/** True for a plant that the coming setback is known to take. */
+export function wouldBeHit(board: Board, state: GameState, id: string): boolean {
+  const species = board.speciesById.get(id)!;
+  return isExposed(board, state) && isPlant(species) && !!board.setback.hits?.(species);
+}
+
+export function canProtect(board: Board, state: GameState): boolean {
+  return !isOver(state) && !!board.setback.protect && isExposed(board, state) && state.effort >= PROTECT_COST;
 }
 
 /** Remove species, then every animal left without something it needs, and so on. */
@@ -475,6 +522,11 @@ export function play(board: Board, state: GameState, move: Move): GameState {
     if (!state.invaderPresent) return state;
     next.invaderPresent = false;
     next.news = [`You pulled out the ${nameOf(board, board.invader!.species.id)}.`];
+  } else if (move.type === 'protect') {
+    if (!canProtect(board, state)) return state;
+    next.isProtected = true;
+    next.effort = state.effort - PROTECT_COST;
+    next.news = [board.setback.protect!.done];
   }
 
   next.turn = state.turn + 1;
@@ -485,18 +537,18 @@ export function play(board: Board, state: GameState, move: Move): GameState {
       next = removeFrom(board, next, smothered, `was smothered by ${nameOf(board, board.invader.species.id)}`);
     }
   }
-  if (next.turn === INVADER_ARRIVES && board.invader) {
+  if (next.turn === board.invaderArrives && board.invader) {
     next.invaderPresent = true;
     next.news = [...next.news, `${nameOf(board, board.invader.species.id)} has invaded your patch.`];
   }
-  if (next.turn === BLIGHT_STRIKES) {
-    const target = plantAtRisk(board, next.patch);
-    if (target) {
-      const before = next.lost.length;
-      next = removeFrom(board, next, [target], 'was killed by the blight');
-      if (next.lost.length === before + 1) {
-        next = { ...next, held: true, news: [...next.news, 'Your patch held! Every animal had something else to rely on.'] };
-      }
+  if (next.turn === board.setbackStrikes && next.isProtected) {
+    next.news = [...next.news, `${board.setback.name} came, and did no harm.`];
+  } else if (next.turn === board.setbackStrikes) {
+    const animals = (patch: string[]) => patch.filter(id => board.needs.has(id)).length;
+    const before = animals(next.patch);
+    next = removeFrom(board, next, plantsAtRisk(board, next.patch), board.setback.took);
+    if (before > 0 && animals(next.patch) === before) {
+      next = { ...next, held: true, news: [...next.news, `${board.setback.name} came, and every animal still has what it needs. Your patch held!`] };
     }
   }
   return next;
@@ -516,9 +568,10 @@ export function goalFor(board: Board, width = 40): Goal {
       const moves: Move[] = state.row.filter(id => canAdd(board, state, id)).map(id => ({ type: 'add', id }));
       moves.push({ type: 'swap' }, { type: 'wait' });
       if (state.invaderPresent) moves.push({ type: 'pull' });
+      if (canProtect(board, state)) moves.push({ type: 'protect' });
       for (const move of moves) {
         const after = play(board, state, move);
-        const key = [[...after.patch].sort(), after.row, after.effort, after.invaderPresent, after.held].join('|');
+        const key = [[...after.patch].sort(), after.row, after.effort, after.invaderPresent, after.isProtected, after.held].join('|');
         if (!next.has(key)) next.set(key, { state: after, total: scoreOf(board, after.patch, after.held).total });
       }
     }

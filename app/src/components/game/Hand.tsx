@@ -1,4 +1,4 @@
-import { EFFORT_PER_TURN, THREATENED_BONUS, canAdd, canLive, costOf, isBlocked, isThreatened, linksOf, missingFor, nameOf, scoreOf, unlockedBy } from '../../lib/game';
+import { EFFORT_PER_TURN, THREATENED_BONUS, canAdd, canLive, costOf, isBlocked, isThreatened, linksOf, missingFor, nameOf, scoreOf, unlockedBy, wouldBeHit } from '../../lib/game';
 import type { Board, GameState } from '../../lib/game';
 import { Photo } from './Photo';
 
@@ -23,13 +23,12 @@ interface Props {
   /** Opens the details, without using a turn */
   onRead: (id: string) => void;
   onAdd: (id: string) => void;
-  onSwap: () => void;
-  onWait: () => void;
-  onPull: () => void;
+  /** Left out in the guided game, which only adds */
+  others?: { onSwap: () => void; onWait: () => void; onPull: () => void };
 }
 
 /** The species on offer. Stays at the bottom of the screen, and scrolls sideways. */
-export function Hand({ board, state, onRead, onAdd, onSwap, onWait, onPull }: Props) {
+export function Hand({ board, state, onRead, onAdd, others }: Props) {
   return (
     <section
       aria-label="Choose one"
@@ -40,15 +39,15 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onWait, onPull }: Pr
           Effort <span className="text-lg leading-none text-emerald-800">{state.effort}</span>{' '}
           <span className="whitespace-nowrap font-normal text-stone-600">+{EFFORT_PER_TURN} a turn</span>
         </h2>
-        <div className="flex items-center gap-3">
+        {others && <div className="flex items-center gap-3">
           {state.invaderPresent && (
-            <button onClick={onPull} className="rounded-lg bg-red-700 px-3 py-1.5 text-sm font-medium text-white hover:bg-red-800">
+            <button onClick={others.onPull} className="rounded-lg bg-red-700 px-3 py-1.5 text-sm font-medium text-white hover:bg-red-800">
               Pull it out
             </button>
           )}
-          <button onClick={onWait} className="py-1.5 text-sm text-emerald-700 hover:underline">Wait</button>
-          <button onClick={onSwap} className="py-1.5 text-sm text-emerald-700 hover:underline">Swap all</button>
-        </div>
+          <button onClick={others.onWait} className="py-1.5 text-sm text-emerald-700 hover:underline">Wait</button>
+          <button onClick={others.onSwap} className="py-1.5 text-sm text-emerald-700 hover:underline">Swap all</button>
+        </div>}
       </div>
       <ul className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1">
         {state.row.map(id => {
@@ -69,6 +68,7 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onWait, onPull }: Pr
                 </span>
                 <span className="mt-1 line-clamp-3 min-h-8 text-xs leading-4 text-stone-600">
                   {isThreatened(board.speciesById.get(id)!) && <span className="font-medium text-amber-800">Threatened +{THREATENED_BONUS}. </span>}
+                  {wouldBeHit(board, state, id) && <span className="font-medium text-amber-800">{board.setback.icon} {board.setback.risk}. </span>}
                   {shortReason(board, state, id)}
                 </span>
                 <span className="mt-auto flex justify-between gap-1 pt-1 text-xs">

@@ -1,5 +1,70 @@
 import { test, expect } from './fixtures';
 
+test.describe('for someone new', () => {
+  test('the first game teaches the rules in three turns, then opens the real one', async ({ page }) => {
+    await page.goto('/#/play');
+    const guide = page.getByRole('region', { name: 'Guided game' });
+    for (const [i, name] of ['Common Cattail', 'Muskrat', 'American Mink'].entries()) {
+      await expect(guide).toContainText(`step ${i + 1} of 3`);
+      await expect(page.getByRole('button', { name: /^Add .* points?$/ })).toHaveCount(1);
+      await page.getByRole('button', { name: new RegExp(`^Add ${name} for`) }).click();
+    }
+    await expect(guide).toContainText('A food chain of three!');
+    await guide.getByRole('button', { name: "Play today's patch" }).click();
+    await expect(page.getByText('Turn 1 of 10')).toBeVisible();
+    await page.reload();
+    await expect(page.getByText('Turn 1 of 10')).toBeVisible();
+  });
+
+  test('it can be skipped, and opened again from the rules', async ({ page }) => {
+    await page.goto('/#/play');
+    await page.getByRole('button', { name: 'Skip' }).click();
+    await expect(page.getByText('Turn 1 of 10')).toBeVisible();
+    await page.getByText('How to play').click();
+    await page.getByRole('button', { name: 'Play the guided game' }).click();
+    await expect(page.getByRole('region', { name: 'Guided game' })).toBeVisible();
+  });
+});
+
+test.describe('for someone who has played before', () => {
+test.beforeEach(({ page }) => page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}')));
+
+test('the last turn can be taken back, once', async ({ page }) => {
+  await page.goto('/#/play');
+  const patch = page.getByRole('region', { name: 'Your patch' }).getByRole('button');
+  await expect(page.getByText('Turn 1 of 10')).toBeVisible();
+  const before = await patch.count();
+  await page.getByRole('button', { name: /^Add .* points?$/ }).first().click();
+  await expect(patch).toHaveCount(before + 1);
+  await page.getByRole('button', { name: 'Undo turn' }).click();
+  await expect(page.getByText('Turn 1 of 10')).toBeVisible();
+  await expect(patch).toHaveCount(before);
+  await expect(page.getByRole('button', { name: 'Undo turn' })).toBeHidden();
+  await page.reload();
+  await expect(page.getByText('Turn 1 of 10')).toBeVisible();
+});
+
+test('a setback can be stopped for effort', async ({ page }) => {
+  // Three days in a row cover woods, meadow and creek, and at least one can be protected against
+  for (const day of ['2027-03-01', '2027-03-02', '2027-03-03']) {
+    await page.clock.setFixedTime(new Date(`${day}T12:00:00`));
+    await page.goto('/#/play');
+    await page.reload();
+    const wait = page.getByRole('button', { name: 'Wait' });
+    for (let turn = 1; turn <= 6; turn++) {
+      await expect(page.getByText(`Turn ${turn} of 10`)).toBeVisible();
+      await wait.click();
+    }
+    const protect = page.getByRole('button', { name: /· 3 effort$/ });
+    if (await protect.count() === 0) continue;
+    await protect.click();
+    await expect(page.getByText(/will do no harm/).first()).toBeVisible();
+    await expect(protect).toBeHidden();
+    return;
+  }
+  throw new Error('No day offered protection');
+});
+
 test('a whole game can be played, and the best score is kept', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'Play', exact: true }).click();
@@ -87,4 +152,5 @@ test('a species can be read about before adding it, without using a turn', async
   await expect(sheet).toBeHidden();
   await expect(page.getByText('Turn 2 of 10')).toBeVisible();
   await expect(page.getByRole('region', { name: 'Your patch' }).getByRole('button', { name })).toBeVisible();
+});
 });
