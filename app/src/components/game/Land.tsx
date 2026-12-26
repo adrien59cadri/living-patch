@@ -1,4 +1,4 @@
-import { BITE, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, RUNAWAY_BITE } from '../../lib/game';
+import { BITE, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, POND_COST, RUNAWAY_BITE } from '../../lib/game';
 import { ACTION_STYLE } from './actionStyle';
 import { LearnMore } from './LearnMore';
 import type { LessonId } from '../../lib/lessons';
@@ -146,6 +146,18 @@ function tilesFor(board: Board, state: GameState): Tile[] {
       text: state.isProtected || (isFlood && banks >= LIVING_BANK) ? 'You are ready for it' : risk.length > 0 ? `At risk: ${names(board, risk)}` : `It ${setback.does}`,
       takes: risk,
       actions: setback.protect && priceOf(board, state, { type: 'protect' }) !== null ? [{ label: setback.protect.label, move: { type: 'protect' } }] : undefined,
+    });
+  }
+  if (priceOf(board, state, { type: 'pond' }) !== null) {
+    // First in the row once there is enough saved for it
+    tiles[canDo(board, state, { type: 'pond' }) ? 'unshift' : 'push']({
+      key: 'pond',
+      lesson: 'pond',
+      icon: '🐸',
+      title: 'Room for a pond',
+      text: `${board.pondLife!.length} new species could come, such as ${nameOf(board, board.pondLife!.find(id => board.needs.has(id)) ?? board.pondLife![0])}`,
+      note: state.effort < POND_COST ? `You have ${state.effort} of ${POND_COST} effort` : undefined,
+      actions: [{ label: 'Dig a pond', move: { type: 'pond' } }],
     });
   }
   tiles.push({

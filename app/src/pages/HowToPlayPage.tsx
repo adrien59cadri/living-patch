@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AWAY_COST, BITE, COMES_AT, COMES_AT_AWAY, COME_AT_ONCE, COST_PER_STEP, COVER_POINTS, CULL_COST, CULL_SIZE, DECK_SIZE, DRIVES_PEST_OUT, EATERS_PER_MEAL, EFFORT_PER_TURN, FENCE_COST, FOOD_EACH,
-  HELD_BONUS, HERD_EATS, HUNT_COST, HUNT_KEEPS, KEYSTONE_LINKS, LIVING_BANK, LONG_DECK_SIZE, LONG_INVADER_EVERY, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, MIN_CHOICES, MOST_COVER, NEARBY, NEW_ANIMALS, NEW_PLANTS,
+  HELD_BONUS, HERD_EATS, HUNT_COST, HUNT_KEEPS, KEYSTONE_LINKS, LIVING_BANK, LONG_DECK_SIZE, LONG_INVADER_EVERY, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, POND_COST, STANDS_AFTER, STANDS_WITH, MIN_CHOICES, MOST_COVER, NEARBY, NEW_ANIMALS, NEW_PLANTS,
   PILLAR_BONUS, PILLAR_LINKS, PROTECT_COST, REGROWS_AFTER, ROOM, ROOM_AWAY, ROW_SIZE, RUNAWAY_AT, RUNAWAY_BITE, STARTING_EFFORT, STEP_POINTS, SWAP_COST, THREATENED_BONUS, THRIVING_AT,
   THRIVING_BONUS, TURNS, VOLUNTEER_COST, WALL_COST, WALL_TURNS, WILD_EFFORT_PER_TURN, WISH_BONUS,
 } from '../lib/game';
@@ -77,10 +77,15 @@ export default function HowToPlayPage() {
             back one animal, is worth {WISH_BONUS} if it is true at the end. You can replay it, or practice on a random patch.
           </p>
         </Mode>
-        <Mode name="Long game" goal="keep one patch alive, and make as many wishes come true as you can.">
+        <Mode name="Long game" goal="keep one patch alive, until it stands on its own. Then go on, or stop there.">
           <p>
             No last turn. Something new invades every {LONG_INVADER_EVERY} turns, and a setback strikes every {LONG_SETBACK_EVERY}. Each wish that comes true brings {LONG_WISH_EFFORT} effort
             and a harder one. Species you lose can come back.
+          </p>
+          <p>
+            Chapter 1 ends when {Math.round(STANDS_WITH * 100)}% of the species of that land live in your patch and none has been lost for {STANDS_AFTER} turns. In
+            chapter 2 you can dig a pond for {POND_COST} effort. Pond life then feels at home, and frogs, water plants and birds that were not in the pile join
+            it. A marsh is wet already, so it has no pond to dig.
           </p>
         </Mode>
         <Mode name={<>Let them come <span className="font-normal text-stone-600">· beta</span></>} goal="make a place animals choose. Wishes count here too.">

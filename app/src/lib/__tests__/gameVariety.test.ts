@@ -34,7 +34,7 @@ function effortToBring(board: Board, patch: string[], id: string, depth = 3): nu
     effort += cheapest.effort;
     here = [...here, cheapest.p];
   }
-  return effort + costOf(board, here, id).total;
+  return effort + costOf(board, { patch: here }, id).total;
 }
 
 type Style = (board: Board, state: GameState, id: string) => number;
@@ -44,7 +44,7 @@ const STYLES: Record<string, Style> = {
   'climbs the food chain': (b, s, id) => 3 * chainSteps(b, [...s.patch, id]).get(id)! + unlockedBy(b, s, id).length,
   'connects everything': (b, s, id) => linksOf(b, s.patch, id).length + unlockedBy(b, s, id).length / 2,
   'plants first': (b, s, id) => (b.needs.has(id) ? gain(b, s, id) : s.turn < 4 ? 20 : 1),
-  'wants value for effort': (b, s, id) => (gain(b, s, id) + unlockedBy(b, s, id).length) / costOf(b, s.patch, id).total,
+  'wants value for effort': (b, s, id) => (gain(b, s, id) + unlockedBy(b, s, id).length) / costOf(b, s, id).total,
 };
 
 /** How people look after the land. */
@@ -70,7 +70,7 @@ function playStyle(board: Board, style: Style, care: Care): GameState {
     if (chore) return chore;
     // Something to save up for has to be worth the turns spent waiting
     const worth = (id: string) => {
-      const short = Math.max(0, costOf(board, now.patch, id).total - now.effort);
+      const short = Math.max(0, costOf(board, now, id).total - now.effort);
       return (style(board, now, id) + 0.2) / (1 + Math.ceil(short / EFFORT_PER_TURN));
     };
     const [want] = now.row.filter(id => canLive(board, now, id)).sort((a, b) => worth(b) - worth(a));

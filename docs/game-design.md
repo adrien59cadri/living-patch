@@ -93,7 +93,10 @@ The same rules on new land, without a last turn. It is for playing longer with s
 - **It is kept apart** from the daily patch, one for each place, until the player starts another.
 - **Measured** over 24 games of 120 turns with a simple careful player: about 5 wishes by turn 60 and 7 by turn 120. The patch grows from 6 animals at turn 10 to some 50, and about 50 species are lost on the way.
 - **A wished-for animal is near**: among the next 15 cards, or the wish could take fifty turns.
-- **Not solved**: a large, varied patch is calm. After turn 20 almost nothing runs wild, and effort piles up from turn 80 on. True to life, but it needs new trouble or something to spend on.
+- **Chapters** (games begun from December 2026, `LONG_RULES` 3): the first ends when 80% of the land's species live in the patch and none was lost for 5 turns. The player can stop there or go on. It gives a long game something to achieve.
+- **A pond**, in chapter 2, for 40 effort: pond life feels at home (normal price and room), and every pond species of the place that was not dealt joins the pile. No fish, because a pond for frogs does best without them [K27]. In 7 simulated games of a careful player in the Pennypack valley, the chapter ended at turn 42 to 53, the pond came 4 to 6 turns later, and its 13 to 20 new species had all moved in by turn 67 to 80.
+- **No pond in the marsh**, where all pond life is dealt from the start. Its second chapter needs a project of its own. **No chapters in Let them come** either: simulated players never got that far.
+- **Still not solved**: once the pond is full, effort piles up again (about 280 by turn 120). A large, varied patch is calm. After turn 20 almost nothing runs wild, and effort piles up from turn 80 on. True to life, but it needs new trouble or something to spend on.
 
 ## Let them come (beta)
 A long game in which the player only plants and cares for the land, and animals come by themselves. It tests whether that is more fun than choosing them. It is a switch in Settings, off at first.

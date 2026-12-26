@@ -2,7 +2,7 @@
  * What is real behind each part of the game, for those who want to know. Every fact has a source that was
  * checked, and every lesson says what the game makes up. Shown only when asked for.
  */
-export type LessonId = 'deer' | 'invasive' | 'pest' | 'runaway' | 'flood' | 'drought' | 'blight' | 'volunteers' | 'keystone' | 'foodweb';
+export type LessonId = 'deer' | 'invasive' | 'pest' | 'runaway' | 'flood' | 'drought' | 'blight' | 'volunteers' | 'pond' | 'keystone' | 'foodweb';
 
 export interface Lesson {
   icon: string;
@@ -121,6 +121,20 @@ export const LESSONS: Record<LessonId, Lesson> = {
     real: ['People really do this: volunteers clear invasive plants and look after trees along the Pennypack.'],
     game: 'Effort stands for time, money and hands. The numbers are game rules.',
     sources: [{ title: '6abc: volunteers on the Pennypack', url: 'https://6abc.com/post/earth-day-trees-nature-forest/10495848/' }],
+  },
+  pond: {
+    icon: '🐸',
+    title: 'Digging a pond',
+    real: [
+      'Made ponds and wetlands work for frogs and salamanders. In a review of published studies, 89% found as many or more of them there than in natural wetlands.',
+      'Which species come depends on the water, on the land around it, and on how far away they live now.',
+      'Fish eat the eggs of frogs and toads. Penn State advises a pond without fish for those who want amphibians.',
+    ],
+    game: 'Pond life can move in at once, so you see what changed. A real pond fills with life over time. Its price is a game rule, and it never dries out or fills in.',
+    sources: [
+      { title: 'Brown and others, 2012: amphibians in created wetlands', url: 'https://doi.org/10.1155/2012/989872' },
+      { title: 'Penn State Extension: backyard ponds', url: 'https://extension.psu.edu/water-for-wildlife-bird-baths-and-backyard-ponds' },
+    ],
   },
   keystone: {
     icon: '🌳',

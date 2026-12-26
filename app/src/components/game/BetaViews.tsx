@@ -65,7 +65,8 @@ function Crowd({ board, state, selected, onSelect }: Props) {
       y += ROW_STEP;
     }
   }
-  const height = Math.max(y + 24, 200);
+  const { hasPond } = state.long ?? {};
+  const height = Math.max(y + 24, 200) + (hasPond ? 70 : 0);
   // Each animal goes by a plant it is linked to, the one with the least company, or by its prey
   const company = new Map<string, number>();
   for (const id of patch.filter(a => board.needs.has(a))) {
@@ -85,6 +86,7 @@ function Crowd({ board, state, selected, onSelect }: Props) {
       <svg viewBox={`0 0 ${WIDTH} ${height}`} aria-hidden="true" className="absolute inset-0 h-full w-full">
         <rect width={WIDTH} height={SKY + 30} className="fill-sky-100" />
         <path d={`M0 ${SKY + 14}Q90 ${SKY - 16} 190 ${SKY + 8}T${WIDTH} ${SKY}V${height}H0Z`} className="fill-lime-100" />
+        {hasPond && <ellipse cx={WIDTH / 2} cy={height - 44} rx={130} ry={30} className="fill-sky-300 stroke-lime-700" strokeWidth={3} />}
         {order.map(id => {
           const { x, y: base, size, fill } = spots.get(id)!;
           const { box, d } = shapes[shapeFor(form(id))];

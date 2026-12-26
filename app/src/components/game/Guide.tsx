@@ -22,7 +22,7 @@ export function Guide({ board, onDone }: Props) {
   const [plant, eater, hunter] = GUIDE_CHAIN.map(id => nameOf(board, id));
   const [tree, resident] = GUIDE_START.map(id => nameOf(board, id));
   const step = guideStep(board, state);
-  const priceTo = (id: string) => costOf(board, state.patch, id).total;
+  const priceTo = (id: string) => costOf(board, state, id).total;
 
   const words: Record<GuideStep, ReactNode> = {
     plant: <>Everything starts with plants. <strong>Add {plant}</strong>: it costs 1 effort, and look who is waiting for it.</>,
