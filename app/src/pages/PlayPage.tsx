@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDataset } from '../hooks/useDataset';
-import {
+import { AWAY_COST, COST_PER_STEP, EFFORT_PER_TURN, STARTING_EFFORT,
   BLIGHT_STRIKES, HELD_BONUS, INVADER_ARRIVES, STEP_POINTS, THREATENED_BONUS, TURNS,
-  buildPuzzle, chainSteps, dailySeed, isBlocked, isOver, linksOf, missingFor, nameOf,
+  chainSteps, dailySeed, isBlocked, isOver, linksOf, missingFor, nameOf,
   plantAtRisk, play, replay, scoreOf, startGame, unlockedBy,
 } from '../lib/game';
 import type { Board, GameState, Move, Puzzle } from '../lib/game';
-import { readBest, readMoves, readSeed, saveBest, saveMoves, saveSeed } from '../lib/gameStorage';
-import { regionsOf } from '../lib/occurrences';
+import { readBest, readMoves, readPlace, readSeed, saveBest, saveMoves, savePlace, saveSeed } from '../lib/gameStorage';
+import { placesFor, puzzleIn } from '../lib/places';
+import type { Place } from '../lib/places';
+import { AboutSheet } from '../components/game/AboutSheet';
 import { Hand } from '../components/game/Hand';
 import { Result } from '../components/game/Result';
 import { ScoreBar } from '../components/game/ScoreBar';
@@ -15,6 +17,26 @@ import type { Gain } from '../components/game/ScoreBar';
 import { WebView } from '../components/game/WebView';
 
 const names = (board: Board, ids: string[]) => ids.map(id => nameOf(board, id)).join(', ');
+
+/** Where the game is set. A choice once the loaded data covers more than one place. */
+function PlacePicker({ places, place, onChange }: { places: Place[]; place: Place; onChange: (id: string) => void }) {
+  return (
+    <p className="mt-2 flex flex-wrap items-center gap-x-2 text-sm text-stone-600">
+      <span aria-hidden="true">📍</span>
+      {places.length > 1 ? (
+        <select
+          aria-label="Place"
+          value={place.id}
+          onChange={e => onChange(e.target.value)}
+          className="rounded-lg border border-stone-300 bg-white py-1.5 pl-2 pr-8 font-medium text-stone-800"
+        >
+          {places.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
+        </select>
+      ) : <strong className="font-medium text-stone-800">{place.name}</strong>}
+      <span>{place.near} · {place.species.length} species</span>
+    </p>
+  );
+}
 
 /** What is coming, or what is here and doing harm. */
 function Threat({ board, state, risk }: { board: Board; state: GameState; risk: string | null }) {
@@ -54,7 +76,6 @@ function Details({ board, state, id }: { board: Board; state: GameState; id: str
   const missing = offered ? missingFor(board, state, id) : [];
   return (
     <div className="space-y-1">
-      <p className="font-medium text-stone-900">{nameOf(board, id)}</p>
       {offered && isBlocked(board, state, id) && <p>Pull out {nameOf(board, board.invader!.species.id)} first.</p>}
       {missing.map(need => (
         <p key={need.phrase}>
@@ -80,13 +101,14 @@ function Game({ puzzle, day }: { puzzle: Puzzle; day: string }) {
   // Only what was just played animates, not a game restored after a refresh
   const [last, setLast] = useState<{ fresh: string | null; gain: Gain } | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
+  const [reading, setReading] = useState<string | null>(null);
   const [best, setBest] = useState(() => readBest(board.seed));
   const { state } = game;
   const top = useRef<HTMLDivElement>(null);
   const over = isOver(state);
   const { total } = scoreOf(board, state.patch, state.held);
   const risk = state.turn < BLIGHT_STRIKES ? plantAtRisk(board, state.patch) : null;
-  const shown = selected && (state.patch.includes(selected) || (!over && state.row.includes(selected))) ? selected : null;
+  const shown = selected && state.patch.includes(selected) ? selected : null;
 
   // Once play starts, give the space above the score to the web
   const started = last !== null;
@@ -125,7 +147,15 @@ function Game({ puzzle, day }: { puzzle: Puzzle; day: string }) {
       <WebView board={board} state={state} risk={risk} fresh={last?.fresh ?? null} selected={shown} onSelect={setSelected} />
 
       <div aria-live="polite" className="rounded-lg bg-stone-100 p-3 text-sm text-stone-800">
-        {shown ? <Details board={board} state={state} id={shown} />
+        {shown ? (
+          <>
+            <p className="mb-1 flex items-baseline justify-between gap-3">
+              <span className="font-medium text-stone-900">{nameOf(board, shown)}</span>
+              <button onClick={() => setReading(shown)} aria-haspopup="dialog" className="shrink-0 text-emerald-700 underline">Read more</button>
+            </p>
+            <Details board={board} state={state} id={shown} />
+          </>
+        )
           : state.news.length > 0 ? <ul>{state.news.map((line, i) => <li key={i}>{line}</li>)}</ul>
             : 'Tap a species to see its links.'}
       </div>
@@ -136,13 +166,27 @@ function Game({ puzzle, day }: { puzzle: Puzzle; day: string }) {
           <Hand
             board={board}
             state={state}
-            selected={shown}
-            onSelect={setSelected}
+            onRead={setReading}
             onAdd={id => move({ type: 'add', id })}
             onSwap={() => move({ type: 'swap' })}
+            onWait={() => move({ type: 'wait' })}
             onPull={() => move({ type: 'pull' })}
           />
         )}
+
+      {reading && (
+        <AboutSheet
+          key={reading}
+          board={board}
+          state={state}
+          id={reading}
+          over={over}
+          onClose={() => setReading(null)}
+          onAdd={id => { setReading(null); move({ type: 'add', id }); }}
+        >
+          <Details board={board} state={state} id={reading} />
+        </AboutSheet>
+      )}
 
       {state.lost.length > 0 && (
         <section>
@@ -164,15 +208,14 @@ export default function PlayPage() {
     setSeed(next);
     saveSeed(today, next);
   };
-  const regions = useMemo(() => [...new Set(species.flatMap(regionsOf))].sort(), [species]);
-  const puzzle = useMemo(() => {
-    // The same region for everyone, whatever other packs they have switched on
-    for (const region of ['northeast_pa', ...regions]) {
-      const found = buildPuzzle(species, symbiosis, region, seed);
-      if (found) return found;
-    }
-    return null;
-  }, [species, symbiosis, regions, seed]);
+  const places = useMemo(() => placesFor(species), [species]);
+  const [placeId, setPlaceId] = useState(readPlace);
+  const place = places.find(p => p.id === placeId) ?? places[0];
+  const puzzle = useMemo(() => (place ? puzzleIn(place, species, symbiosis, seed) : null), [place, species, symbiosis, seed]);
+  const changePlace = (id: string) => {
+    setPlaceId(id);
+    savePlace(id);
+  };
 
   return (
     <div className="space-y-4">
@@ -181,6 +224,7 @@ export default function PlayPage() {
         <p className="text-sm text-stone-600 mt-1">
           Add species that depend on each other. The longer the food chain, the more points.
         </p>
+        {place && <PlacePicker places={places} place={place} onChange={changePlace} />}
         <details className="mt-2 text-sm text-stone-600">
           <summary className="cursor-pointer font-medium text-emerald-700">How to play</summary>
           <div className="mt-2 space-y-2 rounded-lg border border-stone-200 bg-white p-3">
@@ -188,8 +232,22 @@ export default function PlayPage() {
             <p className="font-medium text-stone-800">Each turn, do one thing</p>
             <ul className="list-disc pl-5">
               <li><strong>Add</strong> one of the species offered. An animal can only go in if what it needs is already there.</li>
-              <li><strong>Swap all</strong> of them for new ones. This uses a turn.</li>
+              <li>Not sure? Tap <strong>Read more</strong> on any card first. Reading doesn't use a turn.</li>
+              <li><strong>Wait</strong> to save effort, or <strong>swap all</strong> of them for new ones. Both use a turn.</li>
               <li><strong>Pull out</strong> the invasive plant, once it has arrived. This uses a turn too.</li>
+            </ul>
+            <p className="font-medium text-stone-800">Effort</p>
+            <ul className="list-disc pl-5">
+              <li>You start with {STARTING_EFFORT} and gain {EFFORT_PER_TURN} each turn.</li>
+              <li>
+                A plant costs 1, an animal that eats plants {1 + COST_PER_STEP}, one that hunts it {1 + 2 * COST_PER_STEP}. A
+                threatened species costs 1 more.
+              </li>
+              <li>
+                Each day is set in woods, meadow or by the creek. A plant from elsewhere costs {AWAY_COST.plant} more, an animal{' '}
+                {AWAY_COST.animal} more.
+              </li>
+              <li>An animal costs 1 less for each extra food your patch has for it, so plant what it eats first.</li>
             </ul>
             <p className="font-medium text-stone-800">Points</p>
             <ul className="list-disc pl-5">

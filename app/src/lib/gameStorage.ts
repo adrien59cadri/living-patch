@@ -1,8 +1,8 @@
 import type { Move } from './game';
 
-// v2: scoring changed, so older scores can't be compared
-const BEST_KEY = 'living-patch-game-v2';
-const PROGRESS_KEY = 'living-patch-game-progress-v2';
+// v3: species now cost effort, so older scores can't be compared
+const BEST_KEY = 'living-patch-game-v3';
+const PROGRESS_KEY = 'living-patch-game-progress-v3';
 
 /** Games started today, so a refresh picks up where it left off. */
 interface Progress {
@@ -44,6 +44,14 @@ function readProgress(day: string): Progress {
   const usable = saved.day === day && typeof saved.seed === 'string' && saved.moves && typeof saved.moves === 'object';
   return usable ? (saved as unknown as Progress) : { day, seed: day, moves: {} };
 }
+
+const PLACE_KEY = 'living-patch-game-place';
+
+export const readPlace = (): string | null => {
+  const { id } = read(PLACE_KEY);
+  return typeof id === 'string' ? id : null;
+};
+export const savePlace = (id: string) => write(PLACE_KEY, { id });
 
 export const readSeed = (day: string): string => readProgress(day).seed;
 
