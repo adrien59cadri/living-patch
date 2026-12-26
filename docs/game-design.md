@@ -132,5 +132,6 @@ A game is always played in one place, with only the species and links recorded t
 
 ## Known limits and ideas
 - Being eaten never removes a species.
-- The valley's most recorded species are not all in the dataset yet, such as song sparrow, bluegill, mayapple and spring beauty.
+- Bluegill is in the data but never a card: it was stocked here and is not native to streams that flow to the Atlantic ([USGS](https://nas.er.usgs.gov/queries/FactSheet.aspx?SpeciesID=385)). The native redbreast sunfish plays that part.
+- Some well recorded species are still missing, such as sensitive fern, Huron skipper and house wren.
 - Shaping the land by actions, and more regions: see `game-plan.md`.

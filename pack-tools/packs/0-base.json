@@ -6683,6 +6683,598 @@
           "spring"
         ],
         "functional_description": "A native member of the carrot family with flat yellow flowers in spring. Black swallowtail caterpillars grow up on it."
+      },
+      {
+        "taxon_id": "bird_song-sparrow",
+        "region": "northeast_pa",
+        "habitat": [
+          "shrubland",
+          "streamside",
+          "wetland",
+          "forest_edge"
+        ],
+        "behavior": [
+          "ground_forager",
+          "perch_singer",
+          "territorial"
+        ],
+        "season": [
+          "year_round"
+        ],
+        "functional_description": "A streaky brown sparrow of brushy streambanks and field edges that sings from an open perch. It eats seeds and insects, and small predators from hawks to snakes and raccoons hunt it or its nest."
+      },
+      {
+        "taxon_id": "bird_gray-catbird",
+        "region": "northeast_pa",
+        "habitat": [
+          "shrubland",
+          "forest_edge"
+        ],
+        "behavior": [
+          "ground_forager",
+          "seed_disperser",
+          "migratory",
+          "vocal"
+        ],
+        "season": [
+          "spring",
+          "summer",
+          "fall"
+        ],
+        "functional_description": "A slate-gray bird of dense shrubs that mews like a cat. About half its food is fruit, so it spreads the seeds of many shrubs, and it hunts ants, beetles and caterpillars in the leaf litter."
+      },
+      {
+        "taxon_id": "bird_red-bellied-woodpecker",
+        "region": "northeast_pa",
+        "habitat": [
+          "forest",
+          "woodland",
+          "deciduous_forest"
+        ],
+        "behavior": [
+          "cavity_excavator",
+          "bark_forager",
+          "cache_retriever"
+        ],
+        "season": [
+          "year_round"
+        ],
+        "functional_description": "A zebra-backed woodpecker of woods with old or dead trees. It eats insects, nuts and fruit, hides acorns in bark, and digs nest holes that other animals use later."
+      },
+      {
+        "taxon_id": "bird_common-grackle",
+        "region": "northeast_pa",
+        "habitat": [
+          "field",
+          "streamside",
+          "forest_edge",
+          "woodland"
+        ],
+        "behavior": [
+          "flocking",
+          "ground_forager",
+          "colonial_nester"
+        ],
+        "season": [
+          "spring",
+          "summer",
+          "fall"
+        ],
+        "functional_description": "A large glossy blackbird that feeds in flocks. It eats almost anything, from insects and acorns to crayfish, small frogs and the eggs of other birds."
+      },
+      {
+        "taxon_id": "bird_dark-eyed-junco",
+        "region": "northeast_pa",
+        "habitat": [
+          "woodland",
+          "forest_edge",
+          "shrubland"
+        ],
+        "behavior": [
+          "ground_forager",
+          "flocking",
+          "migratory"
+        ],
+        "season": [
+          "fall",
+          "winter",
+          "spring"
+        ],
+        "functional_description": "The gray and white \"snowbird\" that arrives from the north and hills in fall and leaves in spring. Winter flocks pick seeds off the ground at wood edges."
+      },
+      {
+        "taxon_id": "bird_red-winged-blackbird",
+        "region": "northeast_pa",
+        "habitat": [
+          "marsh",
+          "wetland",
+          "meadow"
+        ],
+        "behavior": [
+          "territorial",
+          "flocking",
+          "perch_singer"
+        ],
+        "season": [
+          "spring",
+          "summer",
+          "fall"
+        ],
+        "functional_description": "Males flash red shoulders over cattail marshes and wet meadows. It weaves its nest among cattails, rushes or shrubs, feeds its young insects, and eats mostly seeds the rest of the year."
+      },
+      {
+        "taxon_id": "bird_white-throated-sparrow",
+        "region": "northeast_pa",
+        "habitat": [
+          "shrubland",
+          "woodland",
+          "forest_edge"
+        ],
+        "behavior": [
+          "ground_forager",
+          "flocking",
+          "migratory"
+        ],
+        "season": [
+          "fall",
+          "winter",
+          "spring"
+        ],
+        "functional_description": "A winter visitor from the northern forests, known for its clear whistled song. It kicks through leaf litter under thickets for seeds and is regular prey for small raptors."
+      },
+      {
+        "taxon_id": "bird_mallard",
+        "region": "northeast_pa",
+        "habitat": [
+          "pond",
+          "stream",
+          "wetland",
+          "marsh"
+        ],
+        "behavior": [
+          "aquatic",
+          "ground_nester",
+          "flocking"
+        ],
+        "season": [
+          "year_round"
+        ],
+        "functional_description": "The most familiar duck of the creek and its ponds. It dabbles for water plants, seeds and small water animals, and foxes, owls and raccoons hunt it or its eggs."
+      },
+      {
+        "taxon_id": "bird_canada-goose",
+        "region": "northeast_pa",
+        "habitat": [
+          "pond",
+          "stream",
+          "meadow",
+          "wetland"
+        ],
+        "behavior": [
+          "grazer",
+          "flocking",
+          "ground_nester"
+        ],
+        "season": [
+          "year_round"
+        ],
+        "functional_description": "A large grazing waterbird. Many now stay all year on mown grass near water, joined in winter by flocks from farther north. It eats grass, roots and seeds, and its eggs and goslings feed foxes, raccoons and crows."
+      },
+      {
+        "taxon_id": "bird_eastern-phoebe",
+        "region": "northeast_pa",
+        "habitat": [
+          "streamside",
+          "woodland",
+          "forest_edge"
+        ],
+        "behavior": [
+          "hawking",
+          "perch_hunter",
+          "migratory"
+        ],
+        "season": [
+          "spring",
+          "summer",
+          "fall"
+        ],
+        "functional_description": "One of the first flycatchers back in spring. It nests under bridges and ledges near water, wags its tail, and darts out to catch flying insects."
+      },
+      {
+        "taxon_id": "bird_carolina-chickadee",
+        "region": "northeast_pa",
+        "habitat": [
+          "forest",
+          "woodland",
+          "forest_edge"
+        ],
+        "behavior": [
+          "cavity_nester",
+          "gleaning",
+          "flocking"
+        ],
+        "season": [
+          "year_round"
+        ],
+        "functional_description": "The small black-capped bird of the southeastern woods, near the northern edge of its range here, where it meets the Black-capped Chickadee. It eats insects in summer and more seeds and berries in winter."
+      },
+      {
+        "taxon_id": "bird_tufted-titmouse",
+        "region": "northeast_pa",
+        "habitat": [
+          "forest",
+          "woodland",
+          "deciduous_forest"
+        ],
+        "behavior": [
+          "cavity_nester",
+          "gleaning",
+          "cache_retriever"
+        ],
+        "season": [
+          "year_round"
+        ],
+        "functional_description": "A small gray crested bird that stays all year. Caterpillars are a large part of its summer food; in fall and winter it hoards seeds and nuts. It nests in tree holes it cannot dig itself."
+      },
+      {
+        "taxon_id": "bird_chimney-swift",
+        "region": "northeast_pa",
+        "habitat": [
+          "suburban",
+          "woodland",
+          "field"
+        ],
+        "behavior": [
+          "aerial_hunter",
+          "long_distance_migrant",
+          "colonial_rooster"
+        ],
+        "season": [
+          "spring",
+          "summer",
+          "fall"
+        ],
+        "functional_description": "A cigar-shaped bird that spends the day in the air catching insects. It once nested in hollow trees and now mostly uses chimneys. It winters in South America and its numbers are falling."
+      },
+      {
+        "taxon_id": "bird_brown-headed-cowbird",
+        "region": "northeast_pa",
+        "habitat": [
+          "field",
+          "meadow",
+          "forest_edge"
+        ],
+        "behavior": [
+          "ground_forager",
+          "flocking"
+        ],
+        "season": [
+          "year_round"
+        ],
+        "functional_description": "A native bird that builds no nest: it lays its eggs in the nests of other songbirds, which then raise the cowbird chick. It feeds on seeds and insects in open ground."
+      },
+      {
+        "taxon_id": "plant_virginia-spring-beauty",
+        "region": "northeast_pa",
+        "habitat": [
+          "forest",
+          "woodland",
+          "deciduous_forest"
+        ],
+        "behavior": [
+          "spring_ephemeral"
+        ],
+        "season": [
+          "spring"
+        ],
+        "functional_description": "A small pink-striped wildflower that carpets the woods before the trees leaf out, then disappears by midsummer. It is early food for bees, and mice and chipmunks dig up its corms."
+      },
+      {
+        "taxon_id": "plant_mayapple",
+        "region": "northeast_pa",
+        "habitat": [
+          "forest",
+          "woodland",
+          "deciduous_forest"
+        ],
+        "behavior": [
+          "rhizome_spreader",
+          "shade_tolerant",
+          "toxin_producer"
+        ],
+        "season": [
+          "spring",
+          "summer"
+        ],
+        "functional_description": "Umbrella-like leaves rise in colonies from one spreading root. The leaves are poisonous, but box turtles eat the ripe fruit and carry the seeds to new places."
+      },
+      {
+        "taxon_id": "plant_bloodroot",
+        "region": "northeast_pa",
+        "habitat": [
+          "forest",
+          "woodland",
+          "deciduous_forest"
+        ],
+        "behavior": [
+          "spring_ephemeral",
+          "toxin_producer"
+        ],
+        "season": [
+          "spring"
+        ],
+        "functional_description": "A white early spring wildflower with orange-red sap. Its blooms last only a few days and feed early bees with pollen; ants carry off its seeds."
+      },
+      {
+        "taxon_id": "plant_white-snakeroot",
+        "region": "northeast_pa",
+        "habitat": [
+          "woodland",
+          "forest",
+          "forest_edge"
+        ],
+        "behavior": [
+          "shade_tolerant",
+          "fall_bloomer",
+          "toxin_producer"
+        ],
+        "season": [
+          "summer",
+          "fall"
+        ],
+        "functional_description": "A shade plant with clouds of small white flowers from midsummer to October, when little else blooms in the woods. Its leaves are toxic, so deer leave it alone."
+      },
+      {
+        "taxon_id": "plant_yellow-trout-lily",
+        "region": "northeast_pa",
+        "habitat": [
+          "forest",
+          "woodland",
+          "streamside"
+        ],
+        "behavior": [
+          "spring_ephemeral"
+        ],
+        "season": [
+          "spring"
+        ],
+        "functional_description": "Named for its mottled, trout-like leaves. Its colonies can be centuries old and most plants do not flower in a given year. Ants help move its seeds."
+      },
+      {
+        "taxon_id": "plant_pokeweed",
+        "region": "northeast_pa",
+        "habitat": [
+          "forest_edge",
+          "field",
+          "shrubland"
+        ],
+        "behavior": [
+          "pioneer",
+          "fruit_producer",
+          "bird_dispersed",
+          "toxin_producer"
+        ],
+        "season": [
+          "summer",
+          "fall"
+        ],
+        "functional_description": "A tall plant with magenta stems and dark berries that springs up on disturbed ground. The berries poison people but feed many birds, which spread the seeds."
+      },
+      {
+        "taxon_id": "plant_american-sycamore",
+        "region": "northeast_pa",
+        "habitat": [
+          "floodplain",
+          "streamside",
+          "riparian"
+        ],
+        "behavior": [
+          "cavity_provider",
+          "fast_growing",
+          "wind_dispersed"
+        ],
+        "season": [
+          "year_round"
+        ],
+        "functional_description": "The pale, peeling giant of the creek bank. Old trees become hollow and shelter owls, wood ducks, swifts and bats, and its seed balls feed small birds in winter."
+      },
+      {
+        "taxon_id": "plant_black-walnut",
+        "region": "northeast_pa",
+        "habitat": [
+          "floodplain",
+          "deciduous_forest",
+          "riparian"
+        ],
+        "behavior": [
+          "mast_producer",
+          "deciduous"
+        ],
+        "season": [
+          "year_round"
+        ],
+        "functional_description": "A tall tree of rich creek-side soil. Its hard nuts fall in October and feed squirrels and other animals able to open them."
+      },
+      {
+        "taxon_id": "plant_silver-maple",
+        "region": "northeast_pa",
+        "habitat": [
+          "floodplain",
+          "streamside",
+          "riparian"
+        ],
+        "behavior": [
+          "fast_growing",
+          "early_bloomer",
+          "cavity_provider"
+        ],
+        "season": [
+          "year_round"
+        ],
+        "functional_description": "A fast-growing floodplain maple. Squirrels eat its buds at the end of winter, when other food is scarce, and hollows in older trees shelter owls, raccoons and opossums."
+      },
+      {
+        "taxon_id": "plant_blackhaw",
+        "region": "northeast_pa",
+        "habitat": [
+          "woodland",
+          "forest_edge",
+          "shrubland"
+        ],
+        "behavior": [
+          "fruit_producer",
+          "bird_dispersed"
+        ],
+        "season": [
+          "year_round"
+        ],
+        "functional_description": "A native viburnum with flat white flower clusters in spring. Its dark fruit hangs into winter and is eaten by birds, chipmunks and mice."
+      },
+      {
+        "taxon_id": "plant_virginia-bluebells",
+        "region": "northeast_pa",
+        "habitat": [
+          "floodplain",
+          "forest",
+          "streamside"
+        ],
+        "behavior": [
+          "spring_ephemeral",
+          "nectar_source"
+        ],
+        "season": [
+          "spring"
+        ],
+        "functional_description": "Pink buds open into sky-blue bells that cover floodplain woods in April. They feed long-tongued bees and the first hummingbirds, then die back by summer."
+      },
+      {
+        "taxon_id": "insect_common-eastern-bumble-bee",
+        "region": "northeast_pa",
+        "habitat": [
+          "meadow",
+          "field",
+          "woodland",
+          "suburban"
+        ],
+        "behavior": [
+          "pollinator",
+          "social",
+          "buzz_pollinator"
+        ],
+        "season": [
+          "spring",
+          "summer",
+          "fall"
+        ],
+        "functional_description": "The bumble bee people see most in the East. Queens wake early to feed on spring wildflowers and start colonies in old mouse or chipmunk burrows; workers fly until fall."
+      },
+      {
+        "taxon_id": "insect_silver-spotted-skipper",
+        "region": "northeast_pa",
+        "habitat": [
+          "meadow",
+          "field",
+          "forest_edge"
+        ],
+        "behavior": [
+          "diurnal",
+          "rapid_flight"
+        ],
+        "season": [
+          "spring",
+          "summer",
+          "fall"
+        ],
+        "functional_description": "A large brown skipper with a bright silver patch under the wing. Its caterpillars fold leaves of plants in the pea family into shelters, and wasps, ants, birds, frogs and spiders hunt it."
+      },
+      {
+        "taxon_id": "insect_ebony-jewelwing",
+        "region": "northeast_pa",
+        "habitat": [
+          "stream",
+          "streamside",
+          "riparian"
+        ],
+        "behavior": [
+          "aerial_hunter",
+          "diurnal"
+        ],
+        "season": [
+          "late_spring",
+          "summer"
+        ],
+        "functional_description": "A damselfly with black wings and a metallic green body that flutters along shaded streams. Young live underwater and eat small water insects; adults catch insects over the creek."
+      },
+      {
+        "taxon_id": "reptile_common-watersnake",
+        "region": "northeast_pa",
+        "habitat": [
+          "stream",
+          "pond",
+          "wetland",
+          "streamside"
+        ],
+        "behavior": [
+          "aquatic",
+          "basking"
+        ],
+        "season": [
+          "spring",
+          "summer",
+          "fall"
+        ],
+        "functional_description": "A thick, harmless snake of creeks and ponds that is often mistaken for a venomous one. It hunts fish, frogs and crayfish by day and by night."
+      },
+      {
+        "taxon_id": "reptile_dekays-brownsnake",
+        "region": "northeast_pa",
+        "habitat": [
+          "woodland",
+          "forest_edge",
+          "suburban",
+          "field"
+        ],
+        "behavior": [
+          "nocturnal",
+          "cryptic"
+        ],
+        "season": [
+          "spring",
+          "summer",
+          "fall"
+        ],
+        "functional_description": "A small, harmless brown snake that lives under logs and stones, even in city parks. It eats slugs, snails and earthworms, and many animals eat it."
+      },
+      {
+        "taxon_id": "fish_redbreast-sunfish",
+        "region": "northeast_pa",
+        "habitat": [
+          "stream",
+          "pond"
+        ],
+        "behavior": [
+          "diurnal"
+        ],
+        "season": [
+          "year_round"
+        ],
+        "functional_description": "The native sunfish of rivers that flow to the Atlantic, with an orange belly and a long black ear flap. The male builds and guards a nest in the gravel. It eats mostly young water insects."
+      },
+      {
+        "taxon_id": "fish_bluegill",
+        "region": "northeast_pa",
+        "status": "nnna",
+        "habitat": [
+          "pond",
+          "stream"
+        ],
+        "behavior": [
+          "diurnal"
+        ],
+        "season": [
+          "year_round"
+        ],
+        "functional_description": "A common sunfish of ponds and slow water. It is native to the Great Lakes, the Mississippi basin and farther south, but not to the streams that flow to the Atlantic here, where it was stocked for fishing. Herons, kingfishers and raccoons eat it."
       }
     ],
     "taxonomic_groups": [
@@ -19038,6 +19630,3044 @@
             "title": "Animal Diversity Web: Lithobates sylvaticus (wood frog)",
             "url": "https://animaldiversity.org/accounts/Lithobates_sylvaticus/",
             "quote": "Adult wood frogs eat a variety of terrestrial insects and other small invertebrates, especially spiders (Order Araneae), beetles (Order Coleoptera), moth larvae (Order lepidoptera), slugs (Order Stylommatophora) and snails (Order Stylommatophora)."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_coopers-hawk",
+        "targets": [
+          "bird_song-sparrow"
+        ],
+        "strength": "important",
+        "notes": "Bird-hunting hawks catch adult Song Sparrows.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Melospiza melodia (song sparrow)",
+            "url": "https://animaldiversity.org/accounts/Melospiza_melodia/",
+            "quote": "As adults they are most likely to be preyed upon by birds of prey."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_raccoon",
+        "targets": [
+          "bird_song-sparrow"
+        ],
+        "strength": "incidental",
+        "notes": "Raccoons raid the low nests.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Melospiza melodia (song sparrow)",
+            "url": "https://animaldiversity.org/accounts/Melospiza_melodia/",
+            "quote": "As nestlings they may be eaten by snakes, raccoons, skunks, cats, weasels, and other small predators."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_striped-skunk",
+        "targets": [
+          "bird_song-sparrow"
+        ],
+        "strength": "incidental",
+        "notes": "Skunks raid the low nests.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Melospiza melodia (song sparrow)",
+            "url": "https://animaldiversity.org/accounts/Melospiza_melodia/",
+            "quote": "As nestlings they may be eaten by snakes, raccoons, skunks, cats, weasels, and other small predators."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "reptile_rat-snake",
+        "targets": [
+          "bird_song-sparrow"
+        ],
+        "strength": "incidental",
+        "notes": "Snakes take nestlings from the low nests.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Melospiza melodia (song sparrow)",
+            "url": "https://animaldiversity.org/accounts/Melospiza_melodia/",
+            "quote": "As nestlings they may be eaten by snakes, raccoons, skunks, cats, weasels, and other small predators."
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_song-sparrow",
+        "targets": [
+          "plant_little-bluestem",
+          "plant_goldenrod"
+        ],
+        "fulfillment": "any",
+        "strength": "important",
+        "notes": "Seeds of grasses and wildflowers are its main food.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Melospiza melodia (song sparrow)",
+            "url": "https://animaldiversity.org/accounts/Melospiza_melodia/",
+            "quote": "The diet of song sparrows typically consists of seeds, grains, grass, berries and, on some occasions, insects."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_song-sparrow",
+        "targets": [
+          "insect_grasshopper",
+          "insect_fall-field-cricket"
+        ],
+        "fulfillment": "any",
+        "strength": "incidental",
+        "notes": "Catches insects on the ground.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Song sparrow",
+            "url": "https://en.wikipedia.org/wiki/Song_sparrow",
+            "quote": "They eat mainly insects and seeds."
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_gray-catbird",
+        "targets": [
+          "plant_pokeweed"
+        ],
+        "strength": "important",
+        "notes": "Catbirds feed on the ripe berries.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Phytolacca americana",
+            "url": "https://en.wikipedia.org/wiki/Phytolacca_americana",
+            "quote": "Pokeweed berries are reported to be a good food source for songbirds such as gray catbird (Dumetella carolinensis), northern mockingbird (Mimus polyglottos), northern cardinal (Cardinalis cardinals), brown thrasher (Toxostoma rufum), mourning dove (Zenaida macroura), and cedar waxwing (Bombycilla cedrorum)."
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_northern-mockingbird",
+        "targets": [
+          "plant_pokeweed"
+        ],
+        "strength": "important",
+        "notes": "Mockingbirds feed on the ripe berries.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Phytolacca americana",
+            "url": "https://en.wikipedia.org/wiki/Phytolacca_americana",
+            "quote": "Pokeweed berries are reported to be a good food source for songbirds such as gray catbird (Dumetella carolinensis), northern mockingbird (Mimus polyglottos), northern cardinal (Cardinalis cardinals), brown thrasher (Toxostoma rufum), mourning dove (Zenaida macroura), and cedar waxwing (Bombycilla cedrorum)."
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_northern-cardinal",
+        "targets": [
+          "plant_pokeweed"
+        ],
+        "strength": "incidental",
+        "notes": "Cardinals feed on the ripe berries.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Phytolacca americana",
+            "url": "https://en.wikipedia.org/wiki/Phytolacca_americana",
+            "quote": "Pokeweed berries are reported to be a good food source for songbirds such as gray catbird (Dumetella carolinensis), northern mockingbird (Mimus polyglottos), northern cardinal (Cardinalis cardinals), brown thrasher (Toxostoma rufum), mourning dove (Zenaida macroura), and cedar waxwing (Bombycilla cedrorum)."
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_mourning-dove",
+        "targets": [
+          "plant_pokeweed"
+        ],
+        "strength": "incidental",
+        "notes": "Mourning Doves feed on the ripe berries.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Phytolacca americana",
+            "url": "https://en.wikipedia.org/wiki/Phytolacca_americana",
+            "quote": "Pokeweed berries are reported to be a good food source for songbirds such as gray catbird (Dumetella carolinensis), northern mockingbird (Mimus polyglottos), northern cardinal (Cardinalis cardinals), brown thrasher (Toxostoma rufum), mourning dove (Zenaida macroura), and cedar waxwing (Bombycilla cedrorum)."
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_cedar-waxwing",
+        "targets": [
+          "plant_pokeweed"
+        ],
+        "strength": "important",
+        "notes": "Waxwings feed on the ripe berries.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Phytolacca americana",
+            "url": "https://en.wikipedia.org/wiki/Phytolacca_americana",
+            "quote": "Pokeweed berries are reported to be a good food source for songbirds such as gray catbird (Dumetella carolinensis), northern mockingbird (Mimus polyglottos), northern cardinal (Cardinalis cardinals), brown thrasher (Toxostoma rufum), mourning dove (Zenaida macroura), and cedar waxwing (Bombycilla cedrorum)."
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "mammal_raccoon",
+        "targets": [
+          "plant_pokeweed"
+        ],
+        "strength": "incidental",
+        "notes": "Can eat the berries without harm.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Phytolacca americana",
+            "url": "https://en.wikipedia.org/wiki/Phytolacca_americana",
+            "quote": "Small mammals apparently tolerant of its toxins include raccoon, opossum, red and gray foxes, and the white-footed mouse."
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "mammal_virginia-opossum",
+        "targets": [
+          "plant_pokeweed"
+        ],
+        "strength": "incidental",
+        "notes": "Can eat the berries without harm.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Phytolacca americana",
+            "url": "https://en.wikipedia.org/wiki/Phytolacca_americana",
+            "quote": "Small mammals apparently tolerant of its toxins include raccoon, opossum, red and gray foxes, and the white-footed mouse."
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "mammal_red-fox",
+        "targets": [
+          "plant_pokeweed"
+        ],
+        "strength": "incidental",
+        "notes": "Can eat the berries without harm.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Phytolacca americana",
+            "url": "https://en.wikipedia.org/wiki/Phytolacca_americana",
+            "quote": "Small mammals apparently tolerant of its toxins include raccoon, opossum, red and gray foxes, and the white-footed mouse."
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "mammal_gray-fox",
+        "targets": [
+          "plant_pokeweed"
+        ],
+        "strength": "incidental",
+        "notes": "Can eat the berries without harm.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Phytolacca americana",
+            "url": "https://en.wikipedia.org/wiki/Phytolacca_americana",
+            "quote": "Small mammals apparently tolerant of its toxins include raccoon, opossum, red and gray foxes, and the white-footed mouse."
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "mammal_white-footed-mouse",
+        "targets": [
+          "plant_pokeweed"
+        ],
+        "strength": "incidental",
+        "notes": "Can eat the berries without harm.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Phytolacca americana",
+            "url": "https://en.wikipedia.org/wiki/Phytolacca_americana",
+            "quote": "Small mammals apparently tolerant of its toxins include raccoon, opossum, red and gray foxes, and the white-footed mouse."
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_gray-catbird",
+        "targets": [
+          "plant_black-cherry"
+        ],
+        "strength": "important",
+        "notes": "Eats wild cherries in late summer.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Gray catbird",
+            "url": "https://en.wikipedia.org/wiki/Gray_catbird",
+            "quote": "They also eat holly berries, cherries, elderberries, poison ivy, bay, and blackberries."
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_gray-catbird",
+        "targets": [
+          "plant_poison-ivy"
+        ],
+        "strength": "important",
+        "notes": "Eats the white berries and spreads the seeds.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Gray catbird",
+            "url": "https://en.wikipedia.org/wiki/Gray_catbird",
+            "quote": "They also eat holly berries, cherries, elderberries, poison ivy, bay, and blackberries."
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_gray-catbird",
+        "targets": [
+          "plant_american-holly",
+          "plant_winterberry"
+        ],
+        "fulfillment": "any",
+        "strength": "incidental",
+        "notes": "Eats holly berries.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Gray catbird",
+            "url": "https://en.wikipedia.org/wiki/Gray_catbird",
+            "quote": "They also eat holly berries, cherries, elderberries, poison ivy, bay, and blackberries."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_gray-catbird",
+        "targets": [
+          "insect_fall-cankerworm",
+          "insect_grasshopper",
+          "insect_black-carpenter-ant"
+        ],
+        "fulfillment": "any",
+        "strength": "important",
+        "notes": "Feeds itself and its young on insects in summer.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Gray catbird",
+            "url": "https://en.wikipedia.org/wiki/Gray_catbird",
+            "quote": "In summer, gray catbirds will eat mostly ants, beetles, grasshoppers, caterpillars, and moths."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_gray-catbird",
+        "targets": [
+          "insect_spongy-moth"
+        ],
+        "strength": "important",
+        "notes": "Eats the caterpillars during outbreaks. \"Gypsy moth\" is the old name of the spongy moth.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Dumetella carolinensis (gray catbird)",
+            "url": "https://animaldiversity.org/accounts/Dumetella_carolinensis/",
+            "quote": "Gray catbirds are important predators of insects, and may be especially important at controlling infestations of gypsy moth larvae."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_coopers-hawk",
+        "targets": [
+          "bird_gray-catbird"
+        ],
+        "strength": "important",
+        "notes": "Cooper's Hawks catch adults in thickets.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Dumetella carolinensis (gray catbird)",
+            "url": "https://animaldiversity.org/accounts/Dumetella_carolinensis/",
+            "quote": "Adult catbirds are sometimes hunted by raptors such as red-tailed hawks, Cooper's hawks, and peregrine falcons."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_red-tailed-hawk",
+        "targets": [
+          "bird_gray-catbird"
+        ],
+        "strength": "incidental",
+        "notes": "Red-tailed Hawks sometimes catch adults.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Dumetella carolinensis (gray catbird)",
+            "url": "https://animaldiversity.org/accounts/Dumetella_carolinensis/",
+            "quote": "Adult catbirds are sometimes hunted by raptors such as red-tailed hawks, Cooper's hawks, and peregrine falcons."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_peregrine-falcon",
+        "targets": [
+          "bird_gray-catbird"
+        ],
+        "strength": "incidental",
+        "notes": "Peregrine Falcons sometimes catch adults.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Dumetella carolinensis (gray catbird)",
+            "url": "https://animaldiversity.org/accounts/Dumetella_carolinensis/",
+            "quote": "Adult catbirds are sometimes hunted by raptors such as red-tailed hawks, Cooper's hawks, and peregrine falcons."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_common-grackle",
+        "targets": [
+          "bird_gray-catbird"
+        ],
+        "strength": "incidental",
+        "notes": "Grackles take eggs and chicks.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Dumetella carolinensis (gray catbird)",
+            "url": "https://animaldiversity.org/accounts/Dumetella_carolinensis/",
+            "quote": "Snakes, rats, foxes, domestic cats, squirrels and chipmunks, raccoons, blue jays, American crows and common grackles prey on catbird eggs and chicks."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_blue-jay",
+        "targets": [
+          "bird_gray-catbird"
+        ],
+        "strength": "incidental",
+        "notes": "Blue Jays take eggs and chicks.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Dumetella carolinensis (gray catbird)",
+            "url": "https://animaldiversity.org/accounts/Dumetella_carolinensis/",
+            "quote": "Snakes, rats, foxes, domestic cats, squirrels and chipmunks, raccoons, blue jays, American crows and common grackles prey on catbird eggs and chicks."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_american-crow",
+        "targets": [
+          "bird_gray-catbird"
+        ],
+        "strength": "incidental",
+        "notes": "Crows take eggs and chicks.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Dumetella carolinensis (gray catbird)",
+            "url": "https://animaldiversity.org/accounts/Dumetella_carolinensis/",
+            "quote": "Snakes, rats, foxes, domestic cats, squirrels and chipmunks, raccoons, blue jays, American crows and common grackles prey on catbird eggs and chicks."
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_red-bellied-woodpecker",
+        "targets": [
+          "group_oaks"
+        ],
+        "strength": "important",
+        "notes": "Hides acorns in bark cracks and eats them in winter.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Red-bellied woodpecker",
+            "url": "https://en.wikipedia.org/wiki/Red-bellied_woodpecker",
+            "quote": "Field observations indicate that woodpeckers partake extensively in food storage, hiding items such as berries and acorns deep within natural crevices to protect them from interspecific competitors."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_red-bellied-woodpecker",
+        "targets": [
+          "insect_emerald-ash-borer"
+        ],
+        "strength": "important",
+        "notes": "Digs the larvae out of ash bark.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Red-bellied woodpecker",
+            "url": "https://en.wikipedia.org/wiki/Red-bellied_woodpecker",
+            "quote": "It is a major predator of the invasive emerald ash borer in the U.S."
+          }
+        ]
+      },
+      {
+        "verb": "nests_in",
+        "source": "bird_red-bellied-woodpecker",
+        "targets": [
+          "plant_red-maple",
+          "plant_silver-maple",
+          "plant_black-willow"
+        ],
+        "fulfillment": "any",
+        "strength": "important",
+        "notes": "Digs its nest hole in soft or decaying wood.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Red-bellied woodpecker",
+            "url": "https://en.wikipedia.org/wiki/Red-bellied_woodpecker",
+            "quote": "They nest in the decayed cavities of dead trees, old stumps, or in live trees that have softer wood such as elms, maples, or willows; both sexes assist in digging nesting cavities."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_coopers-hawk",
+        "targets": [
+          "bird_red-bellied-woodpecker"
+        ],
+        "strength": "incidental",
+        "notes": "Cooper's Hawks hunt adults.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Red-bellied woodpecker",
+            "url": "https://en.wikipedia.org/wiki/Red-bellied_woodpecker",
+            "quote": "Predators of adult red-bellied woodpeckers include birds of prey such as sharp-shinned hawks and Cooper's hawks, black rat snake, and house cats."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "reptile_rat-snake",
+        "targets": [
+          "bird_red-bellied-woodpecker"
+        ],
+        "strength": "incidental",
+        "notes": "Rat snakes climb to the nest hole.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Red-bellied woodpecker",
+            "url": "https://en.wikipedia.org/wiki/Red-bellied_woodpecker",
+            "quote": "Predators of adult red-bellied woodpeckers include birds of prey such as sharp-shinned hawks and Cooper's hawks, black rat snake, and house cats."
+          }
+        ]
+      },
+      {
+        "verb": "uses_home_made_by",
+        "source": "mammal_eastern-gray-squirrel",
+        "targets": [
+          "bird_red-bellied-woodpecker"
+        ],
+        "strength": "incidental",
+        "notes": "Squirrels move into old nest holes.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Red-bellied woodpecker",
+            "url": "https://en.wikipedia.org/wiki/Red-bellied_woodpecker",
+            "quote": "For example, squirrels and bats use these cavities as shelter."
+          }
+        ]
+      },
+      {
+        "verb": "uses_home_made_by",
+        "source": "mammal_big-brown-bat",
+        "targets": [
+          "bird_red-bellied-woodpecker"
+        ],
+        "strength": "incidental",
+        "notes": "Bats roost in old nest holes.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Red-bellied woodpecker",
+            "url": "https://en.wikipedia.org/wiki/Red-bellied_woodpecker",
+            "quote": "For example, squirrels and bats use these cavities as shelter."
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_red-bellied-woodpecker",
+        "targets": [
+          "plant_black-walnut"
+        ],
+        "strength": "incidental",
+        "notes": "Eats walnut meat, mostly from nuts already opened.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Black Walnut, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/black_walnut.htm",
+            "quote": "They include the American Crow, Pileated Woodpecker, Red-bellied Woodpecker, Blue Jay, and Northern Cardinal."
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_american-crow",
+        "targets": [
+          "plant_black-walnut"
+        ],
+        "strength": "incidental",
+        "notes": "Eats walnut meat, mostly from nuts already opened.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Black Walnut, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/black_walnut.htm",
+            "quote": "They include the American Crow, Pileated Woodpecker, Red-bellied Woodpecker, Blue Jay, and Northern Cardinal."
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_pileated-woodpecker",
+        "targets": [
+          "plant_black-walnut"
+        ],
+        "strength": "incidental",
+        "notes": "Eats walnut meat, mostly from nuts already opened.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Black Walnut, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/black_walnut.htm",
+            "quote": "They include the American Crow, Pileated Woodpecker, Red-bellied Woodpecker, Blue Jay, and Northern Cardinal."
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_blue-jay",
+        "targets": [
+          "plant_black-walnut"
+        ],
+        "strength": "incidental",
+        "notes": "Eats walnut meat, mostly from nuts already opened.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Black Walnut, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/black_walnut.htm",
+            "quote": "They include the American Crow, Pileated Woodpecker, Red-bellied Woodpecker, Blue Jay, and Northern Cardinal."
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_northern-cardinal",
+        "targets": [
+          "plant_black-walnut"
+        ],
+        "strength": "incidental",
+        "notes": "Eats walnut meat, mostly from nuts already opened.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Black Walnut, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/black_walnut.htm",
+            "quote": "They include the American Crow, Pileated Woodpecker, Red-bellied Woodpecker, Blue Jay, and Northern Cardinal."
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_common-grackle",
+        "targets": [
+          "group_oaks"
+        ],
+        "strength": "important",
+        "notes": "Cracks acorns with a ridge inside its bill.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Quiscalus quiscula (common grackle)",
+            "url": "https://animaldiversity.org/accounts/Quiscalus_quiscula/",
+            "quote": "During migration and winter, common grackles eat mostly grains from farm fields and seeds, particularly corn and acorns."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_common-grackle",
+        "targets": [
+          "invertebrate_appalachian-brook-crayfish",
+          "fish_eastern-blacknose-dace",
+          "amphibian_spring-peeper"
+        ],
+        "fulfillment": "any",
+        "strength": "important",
+        "notes": "Wades into shallow water for crayfish, minnows and small frogs.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Quiscalus quiscula (common grackle)",
+            "url": "https://animaldiversity.org/accounts/Quiscalus_quiscula/",
+            "quote": "The diet may also include goldfish, minnows, crayfish, small frogs, salamanders, mice, and small bats, which are caught from the air."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_red-tailed-hawk",
+        "targets": [
+          "bird_common-grackle"
+        ],
+        "strength": "incidental",
+        "notes": "Hunts adult grackles.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Quiscalus quiscula (common grackle)",
+            "url": "https://animaldiversity.org/accounts/Quiscalus_quiscula/",
+            "quote": "Red-tailed hawks, northern harriers, Cooper's hawks, short-eared owls, and great horned owls are predators of adult common grackles."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_northern-harrier",
+        "targets": [
+          "bird_common-grackle"
+        ],
+        "strength": "incidental",
+        "notes": "Hunts adult grackles.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Quiscalus quiscula (common grackle)",
+            "url": "https://animaldiversity.org/accounts/Quiscalus_quiscula/",
+            "quote": "Red-tailed hawks, northern harriers, Cooper's hawks, short-eared owls, and great horned owls are predators of adult common grackles."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_coopers-hawk",
+        "targets": [
+          "bird_common-grackle"
+        ],
+        "strength": "incidental",
+        "notes": "Hunts adult grackles.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Quiscalus quiscula (common grackle)",
+            "url": "https://animaldiversity.org/accounts/Quiscalus_quiscula/",
+            "quote": "Red-tailed hawks, northern harriers, Cooper's hawks, short-eared owls, and great horned owls are predators of adult common grackles."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_great-horned-owl",
+        "targets": [
+          "bird_common-grackle"
+        ],
+        "strength": "incidental",
+        "notes": "Hunts adult grackles.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Quiscalus quiscula (common grackle)",
+            "url": "https://animaldiversity.org/accounts/Quiscalus_quiscula/",
+            "quote": "Red-tailed hawks, northern harriers, Cooper's hawks, short-eared owls, and great horned owls are predators of adult common grackles."
+          }
+        ]
+      },
+      {
+        "verb": "nests_in",
+        "source": "bird_common-grackle",
+        "targets": [
+          "plant_eastern-white-pine"
+        ],
+        "strength": "important",
+        "notes": "Hides its nest in dense pines, often in small colonies.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Common grackle",
+            "url": "https://en.wikipedia.org/wiki/Common_grackle",
+            "quote": "The nest is a well-concealed cup in dense trees (particularly pine) or shrubs, usually near water; sometimes, the common grackle nests in cavities or in man-made structures."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_eastern-screech-owl",
+        "targets": [
+          "bird_dark-eyed-junco"
+        ],
+        "strength": "important",
+        "notes": "Small owls hunt juncos in winter.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Junco hyemalis (dark-eyed junco)",
+            "url": "https://animaldiversity.org/accounts/Junco_hyemalis/",
+            "quote": "Because it inhabits open areas, Junco hyemalis is subject to attack by many different birds, including sharp-shinned hawks, shrikes and owls."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_coopers-hawk",
+        "targets": [
+          "bird_dark-eyed-junco"
+        ],
+        "strength": "incidental",
+        "notes": "Bird-hunting hawks chase winter flocks.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Junco hyemalis (dark-eyed junco)",
+            "url": "https://animaldiversity.org/accounts/Junco_hyemalis/",
+            "quote": "Because it inhabits open areas, Junco hyemalis is subject to attack by many different birds, including sharp-shinned hawks, shrikes and owls."
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_dark-eyed-junco",
+        "targets": [
+          "plant_american-sycamore"
+        ],
+        "strength": "important",
+        "notes": "Picks the seeds out of the hanging seed balls in winter.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "American Sycamore, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/am_sycamore.htm",
+            "quote": "The seeds are eaten by some songbirds during the winter, particularly the Purple Finch, and to a lesser extent the Eastern Goldfinch, Black-Capped Chickadee, Carolina Chickadee, and Slate-Colored Junco."
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_carolina-chickadee",
+        "targets": [
+          "plant_american-sycamore"
+        ],
+        "strength": "important",
+        "notes": "Picks the seeds out of the hanging seed balls in winter.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "American Sycamore, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/am_sycamore.htm",
+            "quote": "The seeds are eaten by some songbirds during the winter, particularly the Purple Finch, and to a lesser extent the Eastern Goldfinch, Black-Capped Chickadee, Carolina Chickadee, and Slate-Colored Junco."
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_black-capped-chickadee",
+        "targets": [
+          "plant_american-sycamore"
+        ],
+        "strength": "incidental",
+        "notes": "Picks the seeds out of the hanging seed balls in winter.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "American Sycamore, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/am_sycamore.htm",
+            "quote": "The seeds are eaten by some songbirds during the winter, particularly the Purple Finch, and to a lesser extent the Eastern Goldfinch, Black-Capped Chickadee, Carolina Chickadee, and Slate-Colored Junco."
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_american-goldfinch",
+        "targets": [
+          "plant_american-sycamore"
+        ],
+        "strength": "incidental",
+        "notes": "Picks the seeds out of the hanging seed balls in winter.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "American Sycamore, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/am_sycamore.htm",
+            "quote": "The seeds are eaten by some songbirds during the winter, particularly the Purple Finch, and to a lesser extent the Eastern Goldfinch, Black-Capped Chickadee, Carolina Chickadee, and Slate-Colored Junco."
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_dark-eyed-junco",
+        "targets": [
+          "plant_little-bluestem",
+          "plant_goldenrod",
+          "plant_new-england-aster"
+        ],
+        "fulfillment": "any",
+        "strength": "important",
+        "notes": "Picks up the seeds of grasses and wildflowers in winter.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Dark-eyed junco",
+            "url": "https://en.wikipedia.org/wiki/Dark-eyed_junco",
+            "quote": "They mainly eat seeds and insects, with seeds comprising three quarters of their year-round diet."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_eastern-screech-owl",
+        "targets": [
+          "bird_white-throated-sparrow"
+        ],
+        "strength": "important",
+        "notes": "A regular winter prey of the screech-owl.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "White-throated sparrow",
+            "url": "https://en.wikipedia.org/wiki/White-throated_sparrow",
+            "quote": "Not to mention numerous mammalian carnivores, at least ten avian predators often hunt them and they are among the most regular prey species for some smaller raptors, i.e. the sharp-shinned hawk and eastern screech-owl."
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_white-throated-sparrow",
+        "targets": [
+          "plant_multiflora-rose"
+        ],
+        "strength": "incidental",
+        "notes": "Eats rose hips, which spreads this invasive rose.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "White-throated sparrow",
+            "url": "https://en.wikipedia.org/wiki/White-throated_sparrow",
+            "quote": "Blackberries, grapes, and rose hips are some fruits they eat."
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_white-throated-sparrow",
+        "targets": [
+          "plant_goldenrod",
+          "plant_white-snakeroot",
+          "plant_little-bluestem"
+        ],
+        "fulfillment": "any",
+        "strength": "important",
+        "notes": "Kicks through leaf litter for fallen seeds.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "White-throated sparrow",
+            "url": "https://en.wikipedia.org/wiki/White-throated_sparrow",
+            "quote": "They mainly eat seeds, insects and berries, and are attracted to bird feeders."
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_white-throated-sparrow",
+        "targets": [
+          "plant_flowering-dogwood",
+          "plant_spicebush",
+          "plant_blackhaw"
+        ],
+        "fulfillment": "any",
+        "strength": "incidental",
+        "notes": "Eats berries in fall.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "White-throated sparrow",
+            "url": "https://en.wikipedia.org/wiki/White-throated_sparrow",
+            "quote": "They mainly eat seeds, insects and berries, and are attracted to bird feeders."
+          }
+        ]
+      },
+      {
+        "verb": "nests_in",
+        "source": "bird_red-winged-blackbird",
+        "targets": [
+          "plant_common-cattail",
+          "plant_black-willow"
+        ],
+        "fulfillment": "any",
+        "strength": "critical",
+        "notes": "Weaves its nest onto cattail stems or low willows over water.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Red-winged blackbird",
+            "url": "https://en.wikipedia.org/wiki/Red-winged_blackbird",
+            "quote": "The nest is built in cattails, rushes, grasses, sedge, or alder or willow bushes."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_red-winged-blackbird",
+        "targets": [
+          "insect_common-whitetail",
+          "insect_eastern-pondhawk",
+          "insect_ebony-jewelwing"
+        ],
+        "fulfillment": "any",
+        "strength": "important",
+        "notes": "Feeds its young on dragonflies and damselflies as they leave the water.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Red-winged blackbird",
+            "url": "https://en.wikipedia.org/wiki/Red-winged_blackbird",
+            "quote": "It prefers insects, such as dragonflies, damselflies, butterflies, moths, and flies, but also consumes snails, frogs, eggs, carrion, worms, spiders and mollusks."
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_red-winged-blackbird",
+        "targets": [
+          "plant_little-bluestem",
+          "plant_goldenrod"
+        ],
+        "fulfillment": "any",
+        "strength": "incidental",
+        "notes": "Eats mostly seeds in fall.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Red-winged blackbird",
+            "url": "https://en.wikipedia.org/wiki/Red-winged_blackbird",
+            "quote": "Seeds and insects make up the bulk of the red-winged blackbird's diet."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_mink",
+        "targets": [
+          "bird_red-winged-blackbird"
+        ],
+        "strength": "important",
+        "notes": "Mink take birds and nests in the marsh.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Red-winged blackbird",
+            "url": "https://en.wikipedia.org/wiki/Red-winged_blackbird",
+            "quote": "Predators of red-winged blackbirds include such species as raccoons, American mink, long-tailed weasels, black-billed magpies, common grackles, owls, red-tailed hawks, short-tailed hawks, and snakes (such as the northern water snake and the plains garter snake)."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_raccoon",
+        "targets": [
+          "bird_red-winged-blackbird"
+        ],
+        "strength": "incidental",
+        "notes": "Raccoons raid marsh nests.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Red-winged blackbird",
+            "url": "https://en.wikipedia.org/wiki/Red-winged_blackbird",
+            "quote": "Predators of red-winged blackbirds include such species as raccoons, American mink, long-tailed weasels, black-billed magpies, common grackles, owls, red-tailed hawks, short-tailed hawks, and snakes (such as the northern water snake and the plains garter snake)."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_red-tailed-hawk",
+        "targets": [
+          "bird_red-winged-blackbird"
+        ],
+        "strength": "incidental",
+        "notes": "Red-tailed Hawks catch adults.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Red-winged blackbird",
+            "url": "https://en.wikipedia.org/wiki/Red-winged_blackbird",
+            "quote": "Predators of red-winged blackbirds include such species as raccoons, American mink, long-tailed weasels, black-billed magpies, common grackles, owls, red-tailed hawks, short-tailed hawks, and snakes (such as the northern water snake and the plains garter snake)."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "reptile_common-watersnake",
+        "targets": [
+          "bird_red-winged-blackbird"
+        ],
+        "strength": "incidental",
+        "notes": "Watersnakes climb to nests over water.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Red-winged blackbird",
+            "url": "https://en.wikipedia.org/wiki/Red-winged_blackbird",
+            "quote": "Predators of red-winged blackbirds include such species as raccoons, American mink, long-tailed weasels, black-billed magpies, common grackles, owls, red-tailed hawks, short-tailed hawks, and snakes (such as the northern water snake and the plains garter snake)."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_mallard",
+        "targets": [
+          "insect_common-whitetail",
+          "insect_leaf-shredding-caddisfly"
+        ],
+        "fulfillment": "any",
+        "strength": "incidental",
+        "notes": "Dabbles for water insects, above all when laying eggs.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Mallard",
+            "url": "https://en.wikipedia.org/wiki/Mallard",
+            "quote": "The majority of the mallard's diet seems to be made up of gastropods, insects (including beetles, flies, lepidopterans, dragonflies, and caddisflies), crustaceans, other arthropods, worms, feces of other birds, many varieties of seeds and plant matter, and roots and tubers."
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "bird_mallard",
+        "targets": [
+          "plant_common-duckweed"
+        ],
+        "strength": "important",
+        "notes": "Skims floating water plants from the surface.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Mallard",
+            "url": "https://en.wikipedia.org/wiki/Mallard",
+            "quote": "Belonging to the subfamily Anatinae of the waterfowl family Anatidae, mallards live in wetlands, eat water plants and small animals, and are social animals preferring to congregate in groups or flocks of varying sizes."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_red-fox",
+        "targets": [
+          "bird_mallard"
+        ],
+        "strength": "important",
+        "notes": "Foxes catch females on the nest.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Mallard",
+            "url": "https://en.wikipedia.org/wiki/Mallard",
+            "quote": "The most prolific natural predators of adult mallards are red foxes (Vulpes vulpes; which most often pick off brooding females) and the faster or larger birds of prey, (e.g. peregrine falcons, Aquila or Haliaeetus eagles)."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_peregrine-falcon",
+        "targets": [
+          "bird_mallard"
+        ],
+        "strength": "incidental",
+        "notes": "Peregrine Falcons catch ducks in flight.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Mallard",
+            "url": "https://en.wikipedia.org/wiki/Mallard",
+            "quote": "The most prolific natural predators of adult mallards are red foxes (Vulpes vulpes; which most often pick off brooding females) and the faster or larger birds of prey, (e.g. peregrine falcons, Aquila or Haliaeetus eagles)."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_bald-eagle",
+        "targets": [
+          "bird_mallard"
+        ],
+        "strength": "incidental",
+        "notes": "Eagles take ducks, mostly in winter.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Mallard",
+            "url": "https://en.wikipedia.org/wiki/Mallard",
+            "quote": "The most prolific natural predators of adult mallards are red foxes (Vulpes vulpes; which most often pick off brooding females) and the faster or larger birds of prey, (e.g. peregrine falcons, Aquila or Haliaeetus eagles)."
+          }
+        ]
+      },
+      {
+        "verb": "uses_home_made_by",
+        "source": "bird_canada-goose",
+        "targets": [
+          "mammal_beaver"
+        ],
+        "strength": "incidental",
+        "notes": "Sometimes nests on top of a beaver lodge.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Canada goose",
+            "url": "https://en.wikipedia.org/wiki/Canada_goose",
+            "quote": "Its nest is usually located in an elevated area near water such as streams, lakes, ponds, and sometimes on a beaver lodge."
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "bird_canada-goose",
+        "targets": [
+          "plant_little-bluestem",
+          "plant_common-cattail",
+          "plant_common-duckweed"
+        ],
+        "fulfillment": "any",
+        "strength": "important",
+        "notes": "Grazes on grasses and water plants.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Branta canadensis (Canada goose)",
+            "url": "https://animaldiversity.org/accounts/Branta_canadensis/",
+            "quote": "Their diet can generally be categorized as herbivorous and consists mainly of leaves, grass, seeds, berries, algae, and roots."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_eastern-coyote",
+        "targets": [
+          "bird_canada-goose"
+        ],
+        "strength": "important",
+        "notes": "Takes eggs and goslings.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Canada goose",
+            "url": "https://en.wikipedia.org/wiki/Canada_goose",
+            "quote": "Known predators of eggs and goslings include coyotes (Canis latrans), Arctic foxes (Vulpes lagopus), northern raccoons (Procyon lotor), red foxes (Vulpes vulpes), large gulls (Larus species), common ravens (Corvus corax), American crows (Corvus brachyrhynchos), carrion crows (in Europe, Corvus corone) and both brown (Ursus arctos) and American black bears (Ursus americanus)."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_red-fox",
+        "targets": [
+          "bird_canada-goose"
+        ],
+        "strength": "important",
+        "notes": "Takes eggs and goslings.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Canada goose",
+            "url": "https://en.wikipedia.org/wiki/Canada_goose",
+            "quote": "Known predators of eggs and goslings include coyotes (Canis latrans), Arctic foxes (Vulpes lagopus), northern raccoons (Procyon lotor), red foxes (Vulpes vulpes), large gulls (Larus species), common ravens (Corvus corax), American crows (Corvus brachyrhynchos), carrion crows (in Europe, Corvus corone) and both brown (Ursus arctos) and American black bears (Ursus americanus)."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_raccoon",
+        "targets": [
+          "bird_canada-goose"
+        ],
+        "strength": "incidental",
+        "notes": "Takes eggs and goslings.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Canada goose",
+            "url": "https://en.wikipedia.org/wiki/Canada_goose",
+            "quote": "Known predators of eggs and goslings include coyotes (Canis latrans), Arctic foxes (Vulpes lagopus), northern raccoons (Procyon lotor), red foxes (Vulpes vulpes), large gulls (Larus species), common ravens (Corvus corax), American crows (Corvus brachyrhynchos), carrion crows (in Europe, Corvus corone) and both brown (Ursus arctos) and American black bears (Ursus americanus)."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_american-crow",
+        "targets": [
+          "bird_canada-goose"
+        ],
+        "strength": "incidental",
+        "notes": "Takes eggs and goslings.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Canada goose",
+            "url": "https://en.wikipedia.org/wiki/Canada_goose",
+            "quote": "Known predators of eggs and goslings include coyotes (Canis latrans), Arctic foxes (Vulpes lagopus), northern raccoons (Procyon lotor), red foxes (Vulpes vulpes), large gulls (Larus species), common ravens (Corvus corax), American crows (Corvus brachyrhynchos), carrion crows (in Europe, Corvus corone) and both brown (Ursus arctos) and American black bears (Ursus americanus)."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_eastern-phoebe",
+        "targets": [
+          "insect_grasshopper"
+        ],
+        "strength": "important",
+        "notes": "Darts from a perch to catch insects.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Eastern phoebe",
+            "url": "https://en.wikipedia.org/wiki/Eastern_phoebe",
+            "quote": "Insects make up a great majority of its summer diet; included are many small wasps, bees, beetles, flies, true bugs, and grasshoppers."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "reptile_rat-snake",
+        "targets": [
+          "bird_eastern-phoebe"
+        ],
+        "strength": "important",
+        "notes": "Raids the nest.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Sayornis phoebe (eastern phoebe)",
+            "url": "https://animaldiversity.org/accounts/Sayornis_phoebe/",
+            "quote": "Common nest predators include blue jays (Cyanocitta cristata), American crows (Corvus brachyrhynchos), house wrens (Troglodytes aedon), raccoons (Procyon lotor), coyotes (Canis latrans), eastern chipmunks (Tamias striatus), white-footed mice (Peromyscus leucopus), and black rat snakes (Pantherophis alleghaniensis)."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_blue-jay",
+        "targets": [
+          "bird_eastern-phoebe"
+        ],
+        "strength": "incidental",
+        "notes": "Raids the nest.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Sayornis phoebe (eastern phoebe)",
+            "url": "https://animaldiversity.org/accounts/Sayornis_phoebe/",
+            "quote": "Common nest predators include blue jays (Cyanocitta cristata), American crows (Corvus brachyrhynchos), house wrens (Troglodytes aedon), raccoons (Procyon lotor), coyotes (Canis latrans), eastern chipmunks (Tamias striatus), white-footed mice (Peromyscus leucopus), and black rat snakes (Pantherophis alleghaniensis)."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_raccoon",
+        "targets": [
+          "bird_eastern-phoebe"
+        ],
+        "strength": "incidental",
+        "notes": "Raids the nest.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Sayornis phoebe (eastern phoebe)",
+            "url": "https://animaldiversity.org/accounts/Sayornis_phoebe/",
+            "quote": "Common nest predators include blue jays (Cyanocitta cristata), American crows (Corvus brachyrhynchos), house wrens (Troglodytes aedon), raccoons (Procyon lotor), coyotes (Canis latrans), eastern chipmunks (Tamias striatus), white-footed mice (Peromyscus leucopus), and black rat snakes (Pantherophis alleghaniensis)."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_eastern-chipmunk",
+        "targets": [
+          "bird_eastern-phoebe"
+        ],
+        "strength": "incidental",
+        "notes": "Raids the nest.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Sayornis phoebe (eastern phoebe)",
+            "url": "https://animaldiversity.org/accounts/Sayornis_phoebe/",
+            "quote": "Common nest predators include blue jays (Cyanocitta cristata), American crows (Corvus brachyrhynchos), house wrens (Troglodytes aedon), raccoons (Procyon lotor), coyotes (Canis latrans), eastern chipmunks (Tamias striatus), white-footed mice (Peromyscus leucopus), and black rat snakes (Pantherophis alleghaniensis)."
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_eastern-phoebe",
+        "targets": [
+          "plant_pokeweed"
+        ],
+        "strength": "important",
+        "notes": "Eats the berries in late summer and fall.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Phytolacca americana",
+            "url": "https://en.wikipedia.org/wiki/Phytolacca_americana",
+            "quote": "Other birds reported to include pokeweed in their diets include bluebirds, crested flycatchers, fish crows, hairy woodpeckers, kingbirds, phoebes, robins, starlings, and yellaw-breasted chats, see Matthews, 1987, op. cit."
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_eastern-bluebird",
+        "targets": [
+          "plant_pokeweed"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the berries in late summer and fall.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Phytolacca americana",
+            "url": "https://en.wikipedia.org/wiki/Phytolacca_americana",
+            "quote": "Other birds reported to include pokeweed in their diets include bluebirds, crested flycatchers, fish crows, hairy woodpeckers, kingbirds, phoebes, robins, starlings, and yellaw-breasted chats, see Matthews, 1987, op. cit."
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_american-robin",
+        "targets": [
+          "plant_pokeweed"
+        ],
+        "strength": "important",
+        "notes": "Eats the berries in late summer and fall.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Phytolacca americana",
+            "url": "https://en.wikipedia.org/wiki/Phytolacca_americana",
+            "quote": "Other birds reported to include pokeweed in their diets include bluebirds, crested flycatchers, fish crows, hairy woodpeckers, kingbirds, phoebes, robins, starlings, and yellaw-breasted chats, see Matthews, 1987, op. cit."
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_eastern-kingbird",
+        "targets": [
+          "plant_pokeweed"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the berries in late summer and fall.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Phytolacca americana",
+            "url": "https://en.wikipedia.org/wiki/Phytolacca_americana",
+            "quote": "Other birds reported to include pokeweed in their diets include bluebirds, crested flycatchers, fish crows, hairy woodpeckers, kingbirds, phoebes, robins, starlings, and yellaw-breasted chats, see Matthews, 1987, op. cit."
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_hairy-woodpecker",
+        "targets": [
+          "plant_pokeweed"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the berries in late summer and fall.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Phytolacca americana",
+            "url": "https://en.wikipedia.org/wiki/Phytolacca_americana",
+            "quote": "Other birds reported to include pokeweed in their diets include bluebirds, crested flycatchers, fish crows, hairy woodpeckers, kingbirds, phoebes, robins, starlings, and yellaw-breasted chats, see Matthews, 1987, op. cit."
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_great-crested-flycatcher",
+        "targets": [
+          "plant_pokeweed"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the berries in late summer and fall.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Phytolacca americana",
+            "url": "https://en.wikipedia.org/wiki/Phytolacca_americana",
+            "quote": "Other birds reported to include pokeweed in their diets include bluebirds, crested flycatchers, fish crows, hairy woodpeckers, kingbirds, phoebes, robins, starlings, and yellaw-breasted chats, see Matthews, 1987, op. cit."
+          }
+        ]
+      },
+      {
+        "verb": "uses_home_made_by",
+        "source": "bird_carolina-chickadee",
+        "targets": [
+          "bird_downy-woodpecker"
+        ],
+        "strength": "incidental",
+        "notes": "Sometimes uses an old woodpecker hole.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Carolina chickadee",
+            "url": "https://en.wikipedia.org/wiki/Carolina_chickadee",
+            "quote": "The Carolina chickadee nests in a hole in a tree; mating pairs excavate the nest, using a natural cavity or sometimes an old woodpecker nest."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_carolina-chickadee",
+        "targets": [
+          "insect_fall-cankerworm",
+          "insect_eastern-tent-caterpillar"
+        ],
+        "fulfillment": "any",
+        "strength": "important",
+        "notes": "Feeds its young on small caterpillars.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Carolina chickadee",
+            "url": "https://en.wikipedia.org/wiki/Carolina_chickadee",
+            "quote": "Insects form a large part of their diet, especially in summer; seeds and berries become important in winter."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_tufted-titmouse",
+        "targets": [
+          "insect_fall-cankerworm",
+          "insect_eastern-tent-caterpillar",
+          "insect_spongy-moth"
+        ],
+        "fulfillment": "any",
+        "strength": "important",
+        "notes": "Caterpillars are its main summer food.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Tufted titmouse",
+            "url": "https://en.wikipedia.org/wiki/Tufted_titmouse",
+            "quote": "Caterpillars constitute a major part of its diet during the summer."
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "bird_tufted-titmouse",
+        "targets": [
+          "group_oaks",
+          "plant_american-beech"
+        ],
+        "fulfillment": "any",
+        "strength": "important",
+        "notes": "Carries off nuts one at a time and hides them for winter.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Tufted titmouse",
+            "url": "https://en.wikipedia.org/wiki/Tufted_titmouse",
+            "quote": "The tufted titmouse gathers food from the ground and from tree branches, frequently consuming a variety of berries, nuts, seeds, small fruits, and insects and other invertebrates."
+          }
+        ]
+      },
+      {
+        "verb": "uses_home_made_by",
+        "source": "bird_tufted-titmouse",
+        "targets": [
+          "bird_downy-woodpecker",
+          "bird_hairy-woodpecker",
+          "bird_red-bellied-woodpecker"
+        ],
+        "fulfillment": "any",
+        "strength": "important",
+        "notes": "Cannot dig its own hole, so it often uses an old woodpecker nest.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Tufted titmouse",
+            "url": "https://en.wikipedia.org/wiki/Tufted_titmouse",
+            "quote": "Tufted titmice nest in a hole in a tree, either a natural cavity, a human-made nest box, or sometimes an old woodpecker nest."
+          }
+        ]
+      },
+      {
+        "verb": "nests_in",
+        "source": "bird_chimney-swift",
+        "targets": [
+          "plant_american-sycamore"
+        ],
+        "strength": "important",
+        "notes": "Nests in hollows of old sycamores.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "American Sycamore, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/am_sycamore.htm",
+            "quote": "As this tree becomes older, its cavities are used as nesting habitat by such birds as the Barred Owl, Screech Owl, Wood Duck, Chimney Swift, and Great Crested Flycatcher."
+          }
+        ]
+      },
+      {
+        "verb": "nests_in",
+        "source": "bird_eastern-screech-owl",
+        "targets": [
+          "plant_american-sycamore"
+        ],
+        "strength": "important",
+        "notes": "Nests in hollows of old sycamores.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "American Sycamore, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/am_sycamore.htm",
+            "quote": "As this tree becomes older, its cavities are used as nesting habitat by such birds as the Barred Owl, Screech Owl, Wood Duck, Chimney Swift, and Great Crested Flycatcher."
+          }
+        ]
+      },
+      {
+        "verb": "nests_in",
+        "source": "bird_wood-duck",
+        "targets": [
+          "plant_american-sycamore"
+        ],
+        "strength": "important",
+        "notes": "Nests in hollows of old sycamores.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "American Sycamore, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/am_sycamore.htm",
+            "quote": "As this tree becomes older, its cavities are used as nesting habitat by such birds as the Barred Owl, Screech Owl, Wood Duck, Chimney Swift, and Great Crested Flycatcher."
+          }
+        ]
+      },
+      {
+        "verb": "nests_in",
+        "source": "bird_barred-owl",
+        "targets": [
+          "plant_american-sycamore"
+        ],
+        "strength": "important",
+        "notes": "Nests in hollows of old sycamores.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "American Sycamore, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/am_sycamore.htm",
+            "quote": "As this tree becomes older, its cavities are used as nesting habitat by such birds as the Barred Owl, Screech Owl, Wood Duck, Chimney Swift, and Great Crested Flycatcher."
+          }
+        ]
+      },
+      {
+        "verb": "nests_in",
+        "source": "bird_great-crested-flycatcher",
+        "targets": [
+          "plant_american-sycamore"
+        ],
+        "strength": "incidental",
+        "notes": "Nests in hollows of old sycamores.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "American Sycamore, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/am_sycamore.htm",
+            "quote": "As this tree becomes older, its cavities are used as nesting habitat by such birds as the Barred Owl, Screech Owl, Wood Duck, Chimney Swift, and Great Crested Flycatcher."
+          }
+        ]
+      },
+      {
+        "verb": "uses_home_made_by",
+        "source": "bird_chimney-swift",
+        "targets": [
+          "bird_pileated-woodpecker"
+        ],
+        "strength": "incidental",
+        "notes": "A few still nest in old Pileated Woodpecker holes.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Chimney swift",
+            "url": "https://en.wikipedia.org/wiki/Chimney_swift",
+            "quote": "It builds a bracket nest of twigs and saliva stuck to a vertical surface, which is almost always a human-built structure, typically a chimney; historically (before European colonists built chimneys), they nested in hollow trees (including old pileated woodpecker nest holes), a few still do so, though only rarely."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_chimney-swift",
+        "targets": [
+          "insect_black-carpenter-ant"
+        ],
+        "strength": "important",
+        "notes": "Catches winged ants and other flying insects.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Chimney swift",
+            "url": "https://en.wikipedia.org/wiki/Chimney_swift",
+            "quote": "The chimney swift feeds primarily on flying insects, but also on airborne spiders."
+          }
+        ]
+      },
+      {
+        "verb": "parasitizes",
+        "source": "bird_brown-headed-cowbird",
+        "targets": [
+          "bird_song-sparrow",
+          "bird_wood-thrush",
+          "bird_common-yellowthroat"
+        ],
+        "fulfillment": "any",
+        "strength": "critical",
+        "notes": "Lays its eggs in their nests; the hosts raise the cowbird chick at the cost of their own.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Molothrus ater (brown-headed cowbird)",
+            "url": "https://animaldiversity.org/accounts/Molothrus_ater/",
+            "quote": "The most commonly utilized hosts include yellow warblers, red-eyed vireos, song sparrows, wood thrushes and common yellowthroats."
+          }
+        ]
+      },
+      {
+        "verb": "parasitizes",
+        "source": "bird_brown-headed-cowbird",
+        "targets": [
+          "bird_eastern-phoebe"
+        ],
+        "strength": "incidental",
+        "notes": "Sometimes lays eggs in phoebe nests.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Eastern phoebe",
+            "url": "https://en.wikipedia.org/wiki/Eastern_phoebe",
+            "quote": "The eastern phoebe is occasionally host to the nest-parasitic brown-headed cowbird (Molothrus ater)."
+          }
+        ]
+      },
+      {
+        "verb": "parasitizes",
+        "source": "bird_brown-headed-cowbird",
+        "targets": [
+          "bird_red-winged-blackbird"
+        ],
+        "strength": "incidental",
+        "notes": "Sometimes lays eggs in blackbird nests.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Red-winged blackbird",
+            "url": "https://en.wikipedia.org/wiki/Red-winged_blackbird",
+            "quote": "The red-winged blackbird is occasionally a victim of brood parasites, particularly brown-headed cowbirds."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_brown-headed-cowbird",
+        "targets": [
+          "insect_grasshopper"
+        ],
+        "strength": "important",
+        "notes": "Picks up insects stirred up by grazing animals.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Molothrus ater (brown-headed cowbird)",
+            "url": "https://animaldiversity.org/accounts/Molothrus_ater/",
+            "quote": "They also feed on spiders and arthropods, such as grasshoppers, leafhoppers and beetles."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_broad-winged-hawk",
+        "targets": [
+          "bird_brown-headed-cowbird"
+        ],
+        "strength": "incidental",
+        "notes": "Broad-winged Hawks take nestlings.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Molothrus ater (brown-headed cowbird)",
+            "url": "https://animaldiversity.org/accounts/Molothrus_ater/",
+            "quote": "Broad-winged hawks and barred owls are common predators of nestlings, as well as northern goshawks, Cooper's hawks, sharp-shinned hawks, northern saw-whet owls, blue jays and northern flying squirrels."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_coopers-hawk",
+        "targets": [
+          "bird_brown-headed-cowbird"
+        ],
+        "strength": "incidental",
+        "notes": "Cooper's Hawks take nestlings.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Molothrus ater (brown-headed cowbird)",
+            "url": "https://animaldiversity.org/accounts/Molothrus_ater/",
+            "quote": "Broad-winged hawks and barred owls are common predators of nestlings, as well as northern goshawks, Cooper's hawks, sharp-shinned hawks, northern saw-whet owls, blue jays and northern flying squirrels."
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_white-footed-mouse",
+        "targets": [
+          "plant_virginia-spring-beauty"
+        ],
+        "strength": "incidental",
+        "notes": "Digs up the starchy corms.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Spring Beauty, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/woodland/plants/spring_beauty.htm",
+            "quote": "The corms of Spring Beauty are dug up and eaten by some small rodents, including the White-Footed Mouse and Eastern Chipmunk (Martin et al., 1951/1961; Wrazen & Svendsen, 1978)."
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_eastern-chipmunk",
+        "targets": [
+          "plant_virginia-spring-beauty"
+        ],
+        "strength": "incidental",
+        "notes": "Digs up the starchy corms.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Spring Beauty, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/woodland/plants/spring_beauty.htm",
+            "quote": "The corms of Spring Beauty are dug up and eaten by some small rodents, including the White-Footed Mouse and Eastern Chipmunk (Martin et al., 1951/1961; Wrazen & Svendsen, 1978)."
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_white-tailed-deer",
+        "targets": [
+          "plant_virginia-spring-beauty"
+        ],
+        "strength": "incidental",
+        "notes": "Browses the leaves a little in spring.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Spring Beauty, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/woodland/plants/spring_beauty.htm",
+            "quote": "The foliage is browsed sparingly by White-Tailed Deer (Augustine, 1997)."
+          }
+        ]
+      },
+      {
+        "verb": "pollinates",
+        "source": "insect_common-eastern-bumble-bee",
+        "targets": [
+          "plant_virginia-spring-beauty"
+        ],
+        "strength": "important",
+        "notes": "Queens feed on the flowers when they wake in early spring.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Spring Beauty, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/woodland/plants/spring_beauty.htm",
+            "quote": "Various kinds of bees visit the flowers, include honey bees, bumblebees, little carpenter bees"
+          }
+        ]
+      },
+      {
+        "verb": "pollinates",
+        "source": "insect_common-eastern-bumble-bee",
+        "targets": [
+          "plant_mayapple"
+        ],
+        "strength": "important",
+        "notes": "Bumble bees are the main pollinators.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Mayapple, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/woodland/plants/mayapple.htm",
+            "quote": "The flowers are cross-pollinated by bumblebees and other long-tongued bees."
+          }
+        ]
+      },
+      {
+        "verb": "spreads_seeds_of",
+        "source": "reptile_eastern-box-turtle",
+        "targets": [
+          "plant_mayapple"
+        ],
+        "strength": "important",
+        "notes": "Eats the ripe fruit and leaves the seeds elsewhere in its droppings.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Mayapple, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/woodland/plants/mayapple.htm",
+            "quote": "The berries are edible if they are fully ripe; they are eaten by box turtles and possibly by such mammals as opossums, raccoons, and skunks."
+          }
+        ]
+      },
+      {
+        "verb": "pollinates",
+        "source": "insect_common-eastern-bumble-bee",
+        "targets": [
+          "plant_bloodroot"
+        ],
+        "strength": "incidental",
+        "notes": "Collects its pollen in early spring.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Bloodroot, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/woodland/plants/bloodroot.htm",
+            "quote": "The pollen of the flowers attracts various kinds of bees, including honeybees, bumblebees, little carpenter bees"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_white-tailed-deer",
+        "targets": [
+          "plant_bloodroot"
+        ],
+        "strength": "incidental",
+        "notes": "Browses the leaves a little.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Bloodroot, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/woodland/plants/bloodroot.htm",
+            "quote": "Consequently, this plant is not often eaten by mammalian herbivores, although White-Tailed Deer browse sparingly on the succulent leaves."
+          }
+        ]
+      },
+      {
+        "verb": "pollinates",
+        "source": "insect_common-eastern-bumble-bee",
+        "targets": [
+          "plant_yellow-trout-lily"
+        ],
+        "strength": "important",
+        "notes": "Queens visit the flowers in April.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Yellow Trout Lily, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/woodland/plants/yl_troutlily.html",
+            "quote": "The nectar and pollen of the flowers attract largely bees, including bumblebees, Mason bees, and Andrenid bees."
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_white-tailed-deer",
+        "targets": [
+          "plant_yellow-trout-lily"
+        ],
+        "strength": "incidental",
+        "notes": "Browses the leaves a little.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Yellow Trout Lily, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/woodland/plants/yl_troutlily.html",
+            "quote": "Because the leaves of this plant are relatively small and inconspicuous, they are browsed by White-tailed Deer to only a limited extent."
+          }
+        ]
+      },
+      {
+        "verb": "pollinates",
+        "source": "insect_common-eastern-bumble-bee",
+        "targets": [
+          "plant_virginia-bluebells"
+        ],
+        "strength": "important",
+        "notes": "Bumble bees reach the nectar deep in the bells.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Virginia Bluebells, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/woodland/plants/bluebells.htm",
+            "quote": "The flowers are cross-pollinated by long-tongued bees primarily, including honeybees, bumblebees, Anthophorid bees"
+          }
+        ]
+      },
+      {
+        "verb": "sips_nectar",
+        "source": "bird_ruby-throated-hummingbird",
+        "targets": [
+          "plant_virginia-bluebells"
+        ],
+        "strength": "incidental",
+        "notes": "Visits the bells soon after it returns in spring.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Virginia Bluebells, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/woodland/plants/bluebells.htm",
+            "quote": "In some areas, the Ruby-Throated Hummingbird has been observed to visit the flowers."
+          }
+        ]
+      },
+      {
+        "verb": "sips_nectar",
+        "source": "insect_hummingbird-clearwing",
+        "targets": [
+          "plant_virginia-bluebells"
+        ],
+        "strength": "incidental",
+        "notes": "Hovers at the bells to drink nectar.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Virginia Bluebells, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/woodland/plants/bluebells.htm",
+            "quote": "Other visitors of the flowers include the Giant Bee Fly (Bombylius major), butterflies, skippers, and Sphinx moths, including a hummingbird moth (Hemaris thysbe)."
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_white-tailed-deer",
+        "targets": [
+          "plant_virginia-bluebells"
+        ],
+        "strength": "incidental",
+        "notes": "Browses the leaves in spring.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Virginia Bluebells, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/woodland/plants/bluebells.htm",
+            "quote": "White-Tailed Deer browse on the foliage occasionally during the spring."
+          }
+        ]
+      },
+      {
+        "verb": "pollinates",
+        "source": "insect_common-eastern-bumble-bee",
+        "targets": [
+          "plant_white-snakeroot"
+        ],
+        "strength": "incidental",
+        "notes": "Feeds on its late flowers in the shade.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Ageratina altissima",
+            "url": "https://en.wikipedia.org/wiki/Ageratina_altissima",
+            "quote": "Its nectar attracts many species of butterflies and moths, bees, wasps, and flies."
+          }
+        ]
+      },
+      {
+        "verb": "sips_nectar",
+        "source": "insect_silver-spotted-skipper",
+        "targets": [
+          "plant_white-snakeroot"
+        ],
+        "strength": "incidental",
+        "notes": "Drinks from its late flowers.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Ageratina altissima",
+            "url": "https://en.wikipedia.org/wiki/Ageratina_altissima",
+            "quote": "Its nectar attracts many species of butterflies and moths, bees, wasps, and flies."
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_beaver",
+        "targets": [
+          "plant_american-sycamore"
+        ],
+        "strength": "incidental",
+        "notes": "Beavers sometimes cut it.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "American Sycamore, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/am_sycamore.htm",
+            "quote": "The leaves and twigs are eaten by White-Tailed Deer only to a limited extent, while the wood is occasionally consumed by the Beaver."
+          }
+        ]
+      },
+      {
+        "verb": "shelters_in",
+        "source": "mammal_big-brown-bat",
+        "targets": [
+          "plant_american-sycamore"
+        ],
+        "strength": "incidental",
+        "notes": "Bats shelter in the hollows.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "American Sycamore, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/am_sycamore.htm",
+            "quote": "Sometimes, a cavity at the base of a tree becomes large enough to accommodate the Black Bear, while smaller cavities are used as dens by tree squirrels, bats, and other mammals."
+          }
+        ]
+      },
+      {
+        "verb": "shelters_in",
+        "source": "mammal_eastern-gray-squirrel",
+        "targets": [
+          "plant_american-sycamore"
+        ],
+        "strength": "incidental",
+        "notes": "Squirrels den in the hollows.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "American Sycamore, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/am_sycamore.htm",
+            "quote": "Sometimes, a cavity at the base of a tree becomes large enough to accommodate the Black Bear, while smaller cavities are used as dens by tree squirrels, bats, and other mammals."
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "mammal_eastern-gray-squirrel",
+        "targets": [
+          "plant_black-walnut"
+        ],
+        "strength": "important",
+        "notes": "Buries the nuts in fall; forgotten ones grow.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Black Walnut, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/black_walnut.htm",
+            "quote": "Mammals that feed on nuts of this tree include the Eastern Gray Squirrel, Fox Squirrel, and American Red Squirrel."
+          }
+        ]
+      },
+      {
+        "verb": "shelters_in",
+        "source": "bird_eastern-screech-owl",
+        "targets": [
+          "plant_black-walnut"
+        ],
+        "strength": "incidental",
+        "notes": "Roosts in it by day.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Black Walnut, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/black_walnut.htm",
+            "quote": "It also serves as a roost tree for the Eastern Screech Owl"
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "mammal_eastern-gray-squirrel",
+        "targets": [
+          "plant_silver-maple"
+        ],
+        "strength": "important",
+        "notes": "Eats the winged seeds in late spring.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Silver Maple, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/silver_maple.htm",
+            "quote": "The seeds in the samaras are also eaten by many mammals, including the Black Bear, Raccoon, Gray Squirrel, Fox Squirrel, Eastern Chipmunk, Cottontail Rabbit, White-Footed Mouse, and Meadow Vole."
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "mammal_eastern-chipmunk",
+        "targets": [
+          "plant_silver-maple"
+        ],
+        "strength": "important",
+        "notes": "Eats the winged seeds in late spring.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Silver Maple, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/silver_maple.htm",
+            "quote": "The seeds in the samaras are also eaten by many mammals, including the Black Bear, Raccoon, Gray Squirrel, Fox Squirrel, Eastern Chipmunk, Cottontail Rabbit, White-Footed Mouse, and Meadow Vole."
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "mammal_raccoon",
+        "targets": [
+          "plant_silver-maple"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the winged seeds in late spring.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Silver Maple, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/silver_maple.htm",
+            "quote": "The seeds in the samaras are also eaten by many mammals, including the Black Bear, Raccoon, Gray Squirrel, Fox Squirrel, Eastern Chipmunk, Cottontail Rabbit, White-Footed Mouse, and Meadow Vole."
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "mammal_white-footed-mouse",
+        "targets": [
+          "plant_silver-maple"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the winged seeds in late spring.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Silver Maple, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/silver_maple.htm",
+            "quote": "The seeds in the samaras are also eaten by many mammals, including the Black Bear, Raccoon, Gray Squirrel, Fox Squirrel, Eastern Chipmunk, Cottontail Rabbit, White-Footed Mouse, and Meadow Vole."
+          }
+        ]
+      },
+      {
+        "verb": "eats_seeds",
+        "source": "mammal_meadow-vole",
+        "targets": [
+          "plant_silver-maple"
+        ],
+        "strength": "incidental",
+        "notes": "Eats the winged seeds in late spring.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Silver Maple, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/silver_maple.htm",
+            "quote": "The seeds in the samaras are also eaten by many mammals, including the Black Bear, Raccoon, Gray Squirrel, Fox Squirrel, Eastern Chipmunk, Cottontail Rabbit, White-Footed Mouse, and Meadow Vole."
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_beaver",
+        "targets": [
+          "plant_silver-maple"
+        ],
+        "strength": "important",
+        "notes": "Beavers eat the bark and build with the wood.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Silver Maple, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/silver_maple.htm",
+            "quote": "Silver Maple is an important source of food and construction material for the American Beaver, while the foliage and twigs are eaten by the White-Tailed Deer."
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_white-tailed-deer",
+        "targets": [
+          "plant_silver-maple"
+        ],
+        "strength": "incidental",
+        "notes": "Browses leaves and twigs.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Silver Maple, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/silver_maple.htm",
+            "quote": "Silver Maple is an important source of food and construction material for the American Beaver, while the foliage and twigs are eaten by the White-Tailed Deer."
+          }
+        ]
+      },
+      {
+        "verb": "nests_in",
+        "source": "bird_eastern-screech-owl",
+        "targets": [
+          "plant_silver-maple"
+        ],
+        "strength": "incidental",
+        "notes": "Nests in hollows of old trees.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Silver Maple, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/silver_maple.htm",
+            "quote": "Because aging trees of Silver Maple often form cavities in their trunks and larger branches, they provide nesting habitat for such birds as the Screech Owl and Wood Duck, and dens for tree squirrels, raccoons, and opossums."
+          }
+        ]
+      },
+      {
+        "verb": "nests_in",
+        "source": "bird_wood-duck",
+        "targets": [
+          "plant_silver-maple"
+        ],
+        "strength": "important",
+        "notes": "Nests in hollows near the water.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Silver Maple, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/silver_maple.htm",
+            "quote": "Because aging trees of Silver Maple often form cavities in their trunks and larger branches, they provide nesting habitat for such birds as the Screech Owl and Wood Duck, and dens for tree squirrels, raccoons, and opossums."
+          }
+        ]
+      },
+      {
+        "verb": "shelters_in",
+        "source": "mammal_raccoon",
+        "targets": [
+          "plant_silver-maple"
+        ],
+        "strength": "incidental",
+        "notes": "Dens in hollows of old trees.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Silver Maple, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/silver_maple.htm",
+            "quote": "Because aging trees of Silver Maple often form cavities in their trunks and larger branches, they provide nesting habitat for such birds as the Screech Owl and Wood Duck, and dens for tree squirrels, raccoons, and opossums."
+          }
+        ]
+      },
+      {
+        "verb": "shelters_in",
+        "source": "mammal_virginia-opossum",
+        "targets": [
+          "plant_silver-maple"
+        ],
+        "strength": "incidental",
+        "notes": "Dens in hollows of old trees.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Silver Maple, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/silver_maple.htm",
+            "quote": "Because aging trees of Silver Maple often form cavities in their trunks and larger branches, they provide nesting habitat for such birds as the Screech Owl and Wood Duck, and dens for tree squirrels, raccoons, and opossums."
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "mammal_eastern-chipmunk",
+        "targets": [
+          "plant_blackhaw"
+        ],
+        "strength": "incidental",
+        "notes": "Eats viburnum fruit.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Blackhaw, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/blackhaw.htm",
+            "quote": "Mammals using Viburnum shrubs as a source of food include the White-tailed Deer (foliage, twigs), Eastern Chipmunk (fruits), White-footed Mouse (fruits, seeds), Deer Mouse (fruits, seeds), and American Black Bear (fruits)"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "mammal_white-footed-mouse",
+        "targets": [
+          "plant_blackhaw"
+        ],
+        "strength": "incidental",
+        "notes": "Eats viburnum fruit and seeds.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Blackhaw, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/blackhaw.htm",
+            "quote": "Mammals using Viburnum shrubs as a source of food include the White-tailed Deer (foliage, twigs), Eastern Chipmunk (fruits), White-footed Mouse (fruits, seeds), Deer Mouse (fruits, seeds), and American Black Bear (fruits)"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_white-tailed-deer",
+        "targets": [
+          "plant_blackhaw"
+        ],
+        "strength": "incidental",
+        "notes": "Browses viburnum leaves and twigs.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Blackhaw, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/blackhaw.htm",
+            "quote": "Mammals using Viburnum shrubs as a source of food include the White-tailed Deer (foliage, twigs), Eastern Chipmunk (fruits), White-footed Mouse (fruits, seeds), Deer Mouse (fruits, seeds), and American Black Bear (fruits)"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_wood-thrush",
+        "targets": [
+          "plant_blackhaw"
+        ],
+        "strength": "incidental",
+        "notes": "Thrushes eat the fruit in fall.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Blackhaw, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/blackhaw.htm",
+            "quote": "The fruits are consumed by both upland gamebirds and songbirds, including thrushes and vireos"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_american-robin",
+        "targets": [
+          "plant_blackhaw"
+        ],
+        "strength": "important",
+        "notes": "Thrushes, robins among them, eat the fruit.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Blackhaw, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/blackhaw.htm",
+            "quote": "The fruits are consumed by both upland gamebirds and songbirds, including thrushes and vireos"
+          }
+        ]
+      },
+      {
+        "verb": "eats_fruit",
+        "source": "bird_gray-catbird",
+        "targets": [
+          "plant_blackhaw"
+        ],
+        "strength": "incidental",
+        "notes": "Songbirds eat the fruit in fall.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Blackhaw, Illinois Wildflowers",
+            "url": "https://www.illinoiswildflowers.info/trees/plants/blackhaw.htm",
+            "quote": "The fruits are consumed by both upland gamebirds and songbirds, including thrushes and vireos"
+          }
+        ]
+      },
+      {
+        "verb": "sips_nectar",
+        "source": "insect_common-eastern-bumble-bee",
+        "targets": [
+          "plant_goldenrod"
+        ],
+        "strength": "important",
+        "notes": "An important fuel for new queens in fall.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Bombus impatiens",
+            "url": "https://en.wikipedia.org/wiki/Bombus_impatiens",
+            "quote": "There are many food plants for B. impatiens including: \"Aster\", Cirsium, Eupatorium, Gelsemium, Malus, Pontederia, Rubus, Solidago, Trifolium, Crocus, Pieris, Rhododendron, barberry, mountain laurel, rose, clover, purple vetch, pickerel weed, purple loosestrife, buttonbush, beggar's ticks, goldenrod, boneset, burdock, and Impatiens from which the bee's name may come."
+          }
+        ]
+      },
+      {
+        "verb": "sips_nectar",
+        "source": "insect_common-eastern-bumble-bee",
+        "targets": [
+          "plant_mountain-laurel"
+        ],
+        "strength": "incidental",
+        "notes": "Visits the flowers in June.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Bombus impatiens",
+            "url": "https://en.wikipedia.org/wiki/Bombus_impatiens",
+            "quote": "There are many food plants for B. impatiens including: \"Aster\", Cirsium, Eupatorium, Gelsemium, Malus, Pontederia, Rubus, Solidago, Trifolium, Crocus, Pieris, Rhododendron, barberry, mountain laurel, rose, clover, purple vetch, pickerel weed, purple loosestrife, buttonbush, beggar's ticks, goldenrod, boneset, burdock, and Impatiens from which the bee's name may come."
+          }
+        ]
+      },
+      {
+        "verb": "sips_nectar",
+        "source": "insect_common-eastern-bumble-bee",
+        "targets": [
+          "plant_spotted-jewelweed"
+        ],
+        "strength": "important",
+        "notes": "Its Latin name, impatiens, probably comes from this plant group.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Bombus impatiens",
+            "url": "https://en.wikipedia.org/wiki/Bombus_impatiens",
+            "quote": "There are many food plants for B. impatiens including: \"Aster\", Cirsium, Eupatorium, Gelsemium, Malus, Pontederia, Rubus, Solidago, Trifolium, Crocus, Pieris, Rhododendron, barberry, mountain laurel, rose, clover, purple vetch, pickerel weed, purple loosestrife, buttonbush, beggar's ticks, goldenrod, boneset, burdock, and Impatiens from which the bee's name may come."
+          }
+        ]
+      },
+      {
+        "verb": "sips_nectar",
+        "source": "insect_common-eastern-bumble-bee",
+        "targets": [
+          "plant_new-england-aster"
+        ],
+        "strength": "important",
+        "notes": "Feeds on asters late in the year.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Bombus impatiens",
+            "url": "https://en.wikipedia.org/wiki/Bombus_impatiens",
+            "quote": "There are many food plants for B. impatiens including: \"Aster\", Cirsium, Eupatorium, Gelsemium, Malus, Pontederia, Rubus, Solidago, Trifolium, Crocus, Pieris, Rhododendron, barberry, mountain laurel, rose, clover, purple vetch, pickerel weed, purple loosestrife, buttonbush, beggar's ticks, goldenrod, boneset, burdock, and Impatiens from which the bee's name may come."
+          }
+        ]
+      },
+      {
+        "verb": "uses_home_made_by",
+        "source": "insect_common-eastern-bumble-bee",
+        "targets": [
+          "mammal_eastern-chipmunk",
+          "mammal_white-footed-mouse"
+        ],
+        "fulfillment": "any",
+        "strength": "important",
+        "notes": "Queens start colonies in old chipmunk or mouse holes.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Bombus impatiens",
+            "url": "https://en.wikipedia.org/wiki/Bombus_impatiens",
+            "quote": "The following spring they emerge from hibernation and set about to get strong on nectar and to find a suitable old mouse or chipmunk hole to begin a colony."
+          }
+        ]
+      },
+      {
+        "verb": "sips_nectar",
+        "source": "insect_silver-spotted-skipper",
+        "targets": [
+          "plant_common-milkweed"
+        ],
+        "strength": "important",
+        "notes": "A favourite nectar flower in summer.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Epargyreus clarus",
+            "url": "https://en.wikipedia.org/wiki/Epargyreus_clarus",
+            "quote": "These include everlasting pea, common milkweed, red clover, buttonbush, blazing star, and thistles."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "amphibian_green-frog",
+        "targets": [
+          "insect_silver-spotted-skipper"
+        ],
+        "strength": "incidental",
+        "notes": "Frogs snap up skippers near water.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Epargyreus clarus",
+            "url": "https://en.wikipedia.org/wiki/Epargyreus_clarus",
+            "quote": "Their predators are wasps, ants, birds, frogs and spiders."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_eastern-kingbird",
+        "targets": [
+          "insect_silver-spotted-skipper"
+        ],
+        "strength": "incidental",
+        "notes": "Birds catch skippers in flight.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Epargyreus clarus",
+            "url": "https://en.wikipedia.org/wiki/Epargyreus_clarus",
+            "quote": "Their predators are wasps, ants, birds, frogs and spiders."
+          }
+        ]
+      },
+      {
+        "verb": "shelters_in",
+        "source": "insect_ebony-jewelwing",
+        "targets": [
+          "plant_black-willow",
+          "plant_spotted-jewelweed",
+          "plant_common-cattail"
+        ],
+        "fulfillment": "any",
+        "strength": "important",
+        "notes": "Rests and shelters among streamside plants.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Calopteryx maculata",
+            "url": "https://en.wikipedia.org/wiki/Calopteryx_maculata",
+            "quote": "The damselfly shelters among various plants and algaes in its habitat, including green algae, yellow water lily, hydrilla, lizard's tail, pickerelweed, common cattail, upright sedge, common bladderwort, common duckweed, black willow, orange jewelweed, spotted Joe-pye weed, poison ivy, wild grape, sassafras, common greenbrier, and buttonbush."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "insect_ebony-jewelwing",
+        "targets": [
+          "insect_leaf-shredding-caddisfly"
+        ],
+        "strength": "incidental",
+        "notes": "Catches caddisflies over the water.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Calopteryx maculata",
+            "url": "https://en.wikipedia.org/wiki/Calopteryx_maculata",
+            "quote": "Prey of this species includes the tiger mosquito, giant willow aphid, fungus gnats, crane flies, large diving beetles, eastern dobsonfly, water fleas, green darner, aquatic oligochaetes, caddisflies, rotifers, copepods, amphipods, dogwood borer, six-spotted tiger beetle, freshwater triclads, and green hydra."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "reptile_common-watersnake",
+        "targets": [
+          "fish_eastern-blacknose-dace",
+          "fish_redbreast-sunfish",
+          "fish_bluegill"
+        ],
+        "fulfillment": "any",
+        "strength": "critical",
+        "notes": "Small fish are its main food.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Nerodia sipedon (northern water snake)",
+            "url": "https://animaldiversity.org/accounts/Nerodia_sipedon/",
+            "quote": "They eat a variety of prey items, including amphibians (adults and tadpoles), fish (alive or dead), crayfish, large insects, leeches, other snakes, turtles, birds, and small mammals such as white-footed mice."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "reptile_common-watersnake",
+        "targets": [
+          "amphibian_green-frog",
+          "amphibian_american-bullfrog"
+        ],
+        "fulfillment": "any",
+        "strength": "important",
+        "notes": "Hunts frogs and tadpoles at the water edge.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Nerodia sipedon (northern water snake)",
+            "url": "https://animaldiversity.org/accounts/Nerodia_sipedon/",
+            "quote": "They eat a variety of prey items, including amphibians (adults and tadpoles), fish (alive or dead), crayfish, large insects, leeches, other snakes, turtles, birds, and small mammals such as white-footed mice."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "reptile_common-watersnake",
+        "targets": [
+          "invertebrate_appalachian-brook-crayfish"
+        ],
+        "strength": "incidental",
+        "notes": "Eats crayfish.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Nerodia sipedon (northern water snake)",
+            "url": "https://animaldiversity.org/accounts/Nerodia_sipedon/",
+            "quote": "They eat a variety of prey items, including amphibians (adults and tadpoles), fish (alive or dead), crayfish, large insects, leeches, other snakes, turtles, birds, and small mammals such as white-footed mice."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "reptile_common-watersnake",
+        "targets": [
+          "mammal_white-footed-mouse"
+        ],
+        "strength": "incidental",
+        "notes": "Now and then takes a mouse on the bank.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Nerodia sipedon (northern water snake)",
+            "url": "https://animaldiversity.org/accounts/Nerodia_sipedon/",
+            "quote": "They eat a variety of prey items, including amphibians (adults and tadpoles), fish (alive or dead), crayfish, large insects, leeches, other snakes, turtles, birds, and small mammals such as white-footed mice."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_raccoon",
+        "targets": [
+          "reptile_common-watersnake"
+        ],
+        "strength": "important",
+        "notes": "Raccoons catch watersnakes along the bank.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Nerodia sipedon (northern water snake)",
+            "url": "https://animaldiversity.org/accounts/Nerodia_sipedon/",
+            "quote": "Northern water snakes are preyed on by large snakes, such as milk snakes and racers, and by raccoons, skunks, and foxes."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_striped-skunk",
+        "targets": [
+          "reptile_common-watersnake"
+        ],
+        "strength": "incidental",
+        "notes": "Skunks catch young watersnakes.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Nerodia sipedon (northern water snake)",
+            "url": "https://animaldiversity.org/accounts/Nerodia_sipedon/",
+            "quote": "Northern water snakes are preyed on by large snakes, such as milk snakes and racers, and by raccoons, skunks, and foxes."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_red-fox",
+        "targets": [
+          "reptile_common-watersnake"
+        ],
+        "strength": "incidental",
+        "notes": "Foxes catch watersnakes on land.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Nerodia sipedon (northern water snake)",
+            "url": "https://animaldiversity.org/accounts/Nerodia_sipedon/",
+            "quote": "Northern water snakes are preyed on by large snakes, such as milk snakes and racers, and by raccoons, skunks, and foxes."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "reptile_common-snapping-turtle",
+        "targets": [
+          "reptile_common-watersnake"
+        ],
+        "strength": "incidental",
+        "notes": "Snapping turtles catch watersnakes.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Common watersnake",
+            "url": "https://en.wikipedia.org/wiki/Common_watersnake",
+            "quote": "N. sipedon has many predators, including birds, raccoons, opossums, foxes, snapping turtles, other snakes, and humans."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_virginia-opossum",
+        "targets": [
+          "reptile_common-watersnake"
+        ],
+        "strength": "incidental",
+        "notes": "Opossums eat watersnakes.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Common watersnake",
+            "url": "https://en.wikipedia.org/wiki/Common_watersnake",
+            "quote": "N. sipedon has many predators, including birds, raccoons, opossums, foxes, snapping turtles, other snakes, and humans."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "reptile_dekays-brownsnake",
+        "targets": [
+          "amphibian_eastern-red-backed-salamander"
+        ],
+        "strength": "incidental",
+        "notes": "Mostly eats slugs and worms, and sometimes a small salamander.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Storeria dekayi (brown snake)",
+            "url": "https://animaldiversity.org/accounts/Storeria_dekayi/",
+            "quote": "Brown snakes feed largely on earthworms, snails, and slugs, but will also eat small salamanders, soft-bodied grubs, and beetles."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_american-crow",
+        "targets": [
+          "reptile_dekays-brownsnake"
+        ],
+        "strength": "important",
+        "notes": "Crows eat this small snake.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Storeria dekayi (brown snake)",
+            "url": "https://animaldiversity.org/accounts/Storeria_dekayi/",
+            "quote": "Brown snakes are eaten by large frogs and toads, larger snakes, American crows, hawks, shrews, weasels, blue jays, and domestic cats."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_blue-jay",
+        "targets": [
+          "reptile_dekays-brownsnake"
+        ],
+        "strength": "important",
+        "notes": "Blue Jays eat this small snake.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Storeria dekayi (brown snake)",
+            "url": "https://animaldiversity.org/accounts/Storeria_dekayi/",
+            "quote": "Brown snakes are eaten by large frogs and toads, larger snakes, American crows, hawks, shrews, weasels, blue jays, and domestic cats."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_red-shouldered-hawk",
+        "targets": [
+          "reptile_dekays-brownsnake"
+        ],
+        "strength": "important",
+        "notes": "Hawks eat small snakes.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Storeria dekayi (brown snake)",
+            "url": "https://animaldiversity.org/accounts/Storeria_dekayi/",
+            "quote": "Brown snakes are eaten by large frogs and toads, larger snakes, American crows, hawks, shrews, weasels, blue jays, and domestic cats."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_northern-short-tailed-shrew",
+        "targets": [
+          "reptile_dekays-brownsnake"
+        ],
+        "strength": "incidental",
+        "notes": "Shrews eat young snakes.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Storeria dekayi (brown snake)",
+            "url": "https://animaldiversity.org/accounts/Storeria_dekayi/",
+            "quote": "Brown snakes are eaten by large frogs and toads, larger snakes, American crows, hawks, shrews, weasels, blue jays, and domestic cats."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "amphibian_american-toad",
+        "targets": [
+          "reptile_dekays-brownsnake"
+        ],
+        "strength": "incidental",
+        "notes": "Large toads swallow young snakes.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Storeria dekayi (brown snake)",
+            "url": "https://animaldiversity.org/accounts/Storeria_dekayi/",
+            "quote": "Brown snakes are eaten by large frogs and toads, larger snakes, American crows, hawks, shrews, weasels, blue jays, and domestic cats."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "fish_redbreast-sunfish",
+        "targets": [
+          "insect_leaf-shredding-caddisfly"
+        ],
+        "strength": "important",
+        "notes": "Young caddisflies and other water insects are its main food.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Redbreast sunfish",
+            "url": "https://en.wikipedia.org/wiki/Redbreast_sunfish",
+            "quote": "Redbreast sunfish mainly consume immature aquatic insects."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "fish_redbreast-sunfish",
+        "targets": [
+          "insect_common-whitetail",
+          "insect_eastern-pondhawk"
+        ],
+        "fulfillment": "any",
+        "strength": "important",
+        "notes": "Eats dragonfly larvae.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Redbreast sunfish",
+            "url": "https://en.wikipedia.org/wiki/Redbreast_sunfish",
+            "quote": "Mayflies, small fish, and dragonfly larvae consist of the majority of the sunfish's diet based on stomach content."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "fish_redbreast-sunfish",
+        "targets": [
+          "fish_eastern-blacknose-dace"
+        ],
+        "strength": "incidental",
+        "notes": "Eats small fish.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Redbreast sunfish",
+            "url": "https://en.wikipedia.org/wiki/Redbreast_sunfish",
+            "quote": "Mayflies, small fish, and dragonfly larvae consist of the majority of the sunfish's diet based on stomach content."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_great-blue-heron",
+        "targets": [
+          "fish_bluegill"
+        ],
+        "strength": "important",
+        "notes": "Herons catch bluegill in the shallows.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Lepomis macrochirus (bluegill)",
+            "url": "https://animaldiversity.org/accounts/Lepomis_macrochirus/",
+            "quote": "Known Predators great blue herons (Ardea herodias) belted kingfishers (Cercyle alcyon) raccoons (Procyon lotor)"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_belted-kingfisher",
+        "targets": [
+          "fish_bluegill"
+        ],
+        "strength": "important",
+        "notes": "Kingfishers dive for small bluegill.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Lepomis macrochirus (bluegill)",
+            "url": "https://animaldiversity.org/accounts/Lepomis_macrochirus/",
+            "quote": "Known Predators great blue herons (Ardea herodias) belted kingfishers (Cercyle alcyon) raccoons (Procyon lotor)"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "mammal_raccoon",
+        "targets": [
+          "fish_bluegill"
+        ],
+        "strength": "incidental",
+        "notes": "Raccoons catch bluegill at the edge.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Lepomis macrochirus (bluegill)",
+            "url": "https://animaldiversity.org/accounts/Lepomis_macrochirus/",
+            "quote": "Known Predators great blue herons (Ardea herodias) belted kingfishers (Cercyle alcyon) raccoons (Procyon lotor)"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "fish_bluegill",
+        "targets": [
+          "insect_common-whitetail",
+          "insect_eastern-pondhawk"
+        ],
+        "fulfillment": "any",
+        "strength": "important",
+        "notes": "Eats the water-living young of dragonflies.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Lepomis macrochirus (bluegill)",
+            "url": "https://animaldiversity.org/accounts/Lepomis_macrochirus/",
+            "quote": "Bluegills are carnivores, primarily eating invertebrates such as snails, worms, shrimp, aquatic insects, small crayfish, and zooplankton."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "reptile_common-snapping-turtle",
+        "targets": [
+          "fish_bluegill"
+        ],
+        "strength": "incidental",
+        "notes": "Snapping turtles eat bluegill.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Bluegill",
+            "url": "https://en.wikipedia.org/wiki/Bluegill",
+            "quote": "The fish are important prey for bass, other larger sunfish, northern pike and muskellunge, walleye, trout, herons, kingfishers, snapping turtles and otters, and play a key role within the food chain of its freshwater ecosystem."
           }
         ]
       }
