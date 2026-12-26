@@ -1,20 +1,24 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { HELD_BONUS, THREATENED_BONUS, nameOf, scoreOf, starsFor } from '../../lib/game';
+import { nameOf, scoreOf, starsFor } from '../../lib/game';
 import type { Board, GameState, Goal } from '../../lib/game';
+import { tipFor } from '../../lib/points';
+import type { TurnRecord } from '../../lib/points';
+import { ScoreTable, TurnList } from './Points';
 import { Stars } from './ScoreBar';
 
 interface Props {
   board: Board;
   state: GameState;
   goal: Goal;
+  turns: TurnRecord[];
   best: number;
   /** True when the last move was just played, rather than restored after a refresh */
   justFinished: boolean;
   onAgain: () => void;
 }
 
-export function Result({ board, state, goal, best, justFinished, onAgain }: Props) {
+export function Result({ board, state, goal, turns, best, justFinished, onAgain }: Props) {
   const [copied, setCopied] = useState<string | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const score = scoreOf(board, state.patch, state.held);
@@ -37,12 +41,6 @@ export function Result({ board, state, goal, best, justFinished, onAgain }: Prop
       setCopied(text);
     }
   };
-  const rows: [string, number][] = [
-    ['Food chains', score.chain],
-    [`${score.links} links`, score.links],
-    [`${score.threatened} threatened species`, score.threatened * THREATENED_BONUS],
-    [`${board.setback.name}: ${score.held ? 'your patch held' : state.isProtected ? 'stopped, so no bonus' : 'no bonus'}`, score.held ? HELD_BONUS : 0],
-  ];
 
   return (
     <section aria-label="Result" className="rounded-xl border border-stone-300 bg-white p-4 space-y-3">
@@ -54,18 +52,15 @@ export function Result({ board, state, goal, best, justFinished, onAgain }: Prop
           Your best for this patch: {best}.
         </p>
       </div>
-      <dl className="mx-auto max-w-xs text-sm text-stone-700">
-        {rows.map(([label, value]) => (
-          <div key={label} className="flex justify-between gap-4 border-b border-stone-100 py-1">
-            <dt>{label}</dt>
-            <dd className="font-medium text-stone-900">{value}</dd>
-          </div>
-        ))}
-        <div className="flex justify-between gap-4 py-1">
-          <dt>Best the computer found</dt>
-          <dd className="font-medium text-stone-900">{goal.best}</dd>
-        </div>
-      </dl>
+      <div className="mx-auto max-w-sm space-y-2">
+        <ScoreTable board={board} state={state} goal={goal} />
+        <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-stone-800"><strong>Next time:</strong> {tipFor(board, state, goal)}</p>
+        <details className="text-sm text-stone-700">
+          <summary className="cursor-pointer font-medium text-emerald-700">See every turn</summary>
+          <div className="mt-2"><TurnList turns={turns} /></div>
+        </details>
+        <p className="text-xs text-stone-600">The best game is the strongest the computer found. It could see every card to come, so you don't have to match it.</p>
+      </div>
       <div className="flex flex-wrap justify-center gap-2">
         <button onClick={share} className="rounded-lg bg-emerald-700 px-3 py-2 text-sm font-medium text-white hover:bg-emerald-800">
           Copy result

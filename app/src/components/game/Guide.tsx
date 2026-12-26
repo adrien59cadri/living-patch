@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { STEP_POINTS, costOf, linksOf, nameOf, play, scoreOf, startGame } from '../../lib/game';
+import { STEP_POINTS, TURNS, costOf, linksOf, nameOf, play, scoreOf, startGame } from '../../lib/game';
 import type { Board } from '../../lib/game';
 import { GUIDE_CHAIN } from '../../lib/guide';
 import { AboutSheet } from './AboutSheet';
@@ -46,7 +46,7 @@ export function Guide({ board, onDone }: Props) {
               the {hunter}, and 1 for each link. Lose the {plant} and both would leave.
             </p>
             <p className="mt-2">
-              In the real game you have ten turns. An invasive plant will arrive, and later a flood, a drought, blight or hungry
+              In the real game you have {TURNS} turns, and every turn shows where its points came from. An invasive plant will arrive, and later a flood, a drought, blight or hungry
               deer. You always know what is coming, so give your animals more than one thing to eat.
             </p>
             <button onClick={onDone} className="mt-3 w-full rounded-lg bg-emerald-700 py-2.5 font-medium text-white hover:bg-emerald-800">
