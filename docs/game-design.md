@@ -33,7 +33,7 @@ A daily game is 16 turns and about 40 decisions. For the one without an end, see
    | Get ready for a flood or a drought | 3 | It does no harm, but there is no bonus |
    | Invite volunteers | 6, then 9, then 12 | 1 more effort every turn |
 
-   **Undo** takes back the last move, once, so slips are safe but the cards to come stay a secret.
+   **Undo** takes back moves as far as the start, and **Redo** makes them again. **Replay** plays the game back from the start, with a slider, and you can play on from any move. A daily game can be replayed as often as you like anyway, so seeing the cards to come is no unfair help. All of it is one list of moves and a place in it (`app/src/lib/timeline.ts`).
 4. **End the turn**, and the land has its own:
    - Invasive plants each take 5 from one plant for every step they have spread, then spread one more, up to 3
    - A plant that was pulled out is back after 4 turns, unless a plant was added since. With 3 deer or more it takes two

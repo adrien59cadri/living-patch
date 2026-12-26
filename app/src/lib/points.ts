@@ -179,15 +179,16 @@ function titleOf(board: Board, move: Move, before: GameState): string {
 }
 
 /** Every move of a game, or the last ones, and what each did to the score. All of them add up to the total. */
-export function movesOf(board: Board, moves: Move[], last = Infinity): MoveRecord[] {
-  let state = startGame(board);
+export function movesOf(board: Board, moves: readonly Move[], last = Infinity, states?: readonly GameState[]): MoveRecord[] {
+  // The states can be handed in when they are known, which saves playing the game again
+  let state = states?.[0] ?? startGame(board);
   const record = (turn: number, title: string, lines: PointLine[], chains: string[] = []): MoveRecord =>
     ({ turn, title, lines, chains, points: lines.reduce((sum, l) => sum + (l.points ?? 0), 0) });
   const start = record(0, 'Starting plants', pointLines(board, { patch: [], held: false, wished: false, cover: {} }, state));
   const skipped = Math.max(0, moves.length - last);
   const played = moves.flatMap((move, i) => {
     const before = state;
-    state = play(board, before, move);
+    state = states?.[i + 1] ?? play(board, before, move);
     if (i < skipped) return [];
     const gone = state.lost.length - before.lost.length;
     const came = move.type === 'end' ? state.patch.filter(id => !before.patch.includes(id)).map(id => nameOf(board, id)) : [];

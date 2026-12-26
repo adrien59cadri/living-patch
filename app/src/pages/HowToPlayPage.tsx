@@ -102,7 +102,7 @@ export default function HowToPlayPage() {
           <li><strong>Trouble moves on</strong>: invaders spread or arrive, deer breed, and the setback strikes when its turn has come.</li>
           <li>In <em>Let them come</em>, new animals move in last.</li>
         </ol>
-        <p>Before you end a turn, the game warns you how many species would go. <strong>Undo</strong> takes back your last move, once.</p>
+        <p>Before you end a turn, the game warns you how many species would go. <strong>Undo</strong> takes back as many moves as you like, <strong>Redo</strong> makes them again, and <strong>Replay</strong> shows the whole game from the start. You can play on from any move in it.</p>
       </Part>
 
       <Part id="species">

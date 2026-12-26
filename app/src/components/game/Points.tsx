@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import type { Board, GameState, Goal } from '../../lib/game';
 import { isOver, scoreOf } from '../../lib/game';
 import { partsOf } from '../../lib/points';
@@ -41,7 +40,7 @@ export function PointList({ lines, picked, onPick }: { lines: PointLine[] } & Pi
 interface Picking { picked?: number | null; onPick?: (line: number | null) => void }
 
 /** One move: what was done, what it earned or cost, and why. */
-export function MovePoints({ record, showTurn = false, undo, picked, onPick }: { record: MoveRecord; showTurn?: boolean; undo?: ReactNode } & Picking) {
+export function MovePoints({ record, showTurn = false, picked, onPick }: { record: MoveRecord; showTurn?: boolean } & Picking) {
   return (
     <>
       <p className="mb-1 flex items-center justify-between gap-3">
@@ -49,7 +48,6 @@ export function MovePoints({ record, showTurn = false, undo, picked, onPick }: {
         {record.points !== 0 && (
           <span className={`shrink-0 font-bold ${toneOf(record.points)}`}>{signed(record.points)} point{Math.abs(record.points) === 1 ? '' : 's'}</span>
         )}
-        {undo}
       </p>
       {record.chains.length > 0 ? (
         <>
