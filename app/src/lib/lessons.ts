@@ -100,7 +100,7 @@ export const LESSONS: Record<LessonId, Lesson> = {
       'Plants make the food. Animals eat plants, other animals eat them, and each step depends on the one below.',
       'Lose a plant that only a few animals can replace, and the loss travels up the chain.',
     ],
-    game: 'The links come from this app\'s data, where most have a source on the species page. In the game an animal leaves at once when its food is gone. Real animals may move, switch food or decline slowly.',
+    game: 'The links come from this app\'s data, where most have a source on the species page. The dots of strength stand for how well a plant has rooted or how many animals there are. How fast they come and go is a game rule: a real oak takes decades to mature.',
     sources: [],
   },
 };

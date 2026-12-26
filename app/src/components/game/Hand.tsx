@@ -1,4 +1,4 @@
-import { SWAP_COST, THREATENED_BONUS, blockerOf, canAdd, canDo, canLive, costOf, incomeOf, isKeystone, isThreatened, linksOf, missingFor, nameOf, unlockedBy, wouldBeHit } from '../../lib/game';
+import { SWAP_COST, THREATENED_BONUS, blockerOf, canAdd, canDo, canLive, costOf, incomeOf, isKeystone, isThreatened, linksOf, missingFor, nameOf, rootingFor, unlockedBy, wouldBeHit } from '../../lib/game';
 import type { Board, GameState } from '../../lib/game';
 import { ACTION_STYLE } from './actionStyle';
 import { Forecast } from './Risks';
@@ -9,11 +9,13 @@ function shortReason(board: Board, state: GameState, id: string): string {
   if (blocker) return `Pull out ${nameOf(board, blocker.species.id)} first`;
   const [need] = missingFor(board, state, id);
   if (need) {
+    const [rooting] = rootingFor(board, state, id);
+    if (rooting) return `${nameOf(board, rooting.id)} feeds it once rooted, in ${rooting.turns} turn${rooting.turns === 1 ? '' : 's'}`;
     const [first, ...more] = need.providers;
     return `Needs ${nameOf(board, first)}${more.length > 0 ? ` or ${more.length} other${more.length === 1 ? '' : 's'}` : ''}`;
   }
   const lets = unlockedBy(board, state, id);
-  if (lets.length > 0) return `Lets in ${nameOf(board, lets[0])}${lets.length > 1 ? ` and ${lets.length - 1} more` : ''}`;
+  if (lets.length > 0) return `${board.needs.has(id) ? 'Lets in' : 'Will feed'} ${nameOf(board, lets[0])}${lets.length > 1 ? ` and ${lets.length - 1} more` : ''}`;
   const links = linksOf(board, state.patch, id).length;
   return links > 0 ? `${links} link${links === 1 ? '' : 's'} with your patch` : 'No links yet';
 }

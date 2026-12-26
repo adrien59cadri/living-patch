@@ -40,7 +40,8 @@ export function pointLines(board: Board, before: Patch, after: Patch, why = new 
     const points = worth(chain) - worth(was.get(id));
     if (points !== 0) {
       const path = chain.map(name).join(' → ');
-      lines.push({ points, text: !was.has(id) ? `Food chain: ${path}` : `${name(id)} is now ${points > 0 ? 'higher' : 'lower'} in its food chain: ${path}` });
+      const hungry = chain.length === 1 && was.has(id);
+      lines.push({ points, text: hungry ? `${name(id)} has nothing to eat, so its food chain is broken` : !was.has(id) ? `Food chain: ${path}` : `${name(id)} is now ${points > 0 ? 'higher' : 'lower'} in its food chain: ${path}` });
     }
     if (!was.has(id) && rare(id)) lines.push({ points: rare(id), text: `${name(id)} is threatened` });
   }
@@ -77,7 +78,7 @@ export function pointLines(board: Board, before: Patch, after: Patch, why = new 
     if (spread !== 0) lines.push({ points: -spread * COVER_POINTS, text: `${name(species.id)} ${after.cover[species.id] ? (spread === after.cover[species.id] ? (before.regrowing?.[species.id] ? 'grew back, because too little was planted in its place' : 'has invaded') : 'spread') : 'is out'}` });
   }
 
-  if (after.held && !before.held) lines.push({ points: HELD_BONUS, text: `${board.setback.name} came, and no animal had to leave` });
+  if (after.held && !before.held) lines.push({ points: HELD_BONUS, text: `${board.setback.name} came, and took nothing with it` });
   if (after.wished && !before.wished) lines.push({ points: WISH_BONUS, text: 'Your wish came true' });
   return lines;
 }
@@ -86,7 +87,7 @@ export function pointLines(board: Board, before: Patch, after: Patch, why = new 
 function plantLine(board: Board, before: GameState, id: string): string {
   const name = nameOf(board, id);
   const lets = unlockedBy(board, before, id);
-  if (lets.length > 0) return `${name} lets in ${listed(lets.map(other => nameOf(board, other)))}`;
+  if (lets.length > 0) return `Once rooted, ${name} lets in ${listed(lets.map(other => nameOf(board, other)))}`;
   const eaters = before.patch.filter(other => board.needs.get(other)?.some(n => n.providers.includes(id)));
   if (eaters.length > 0) return `${name} gives ${listed(eaters.map(other => nameOf(board, other)))} something else to live on`;
   return `No animal here needs ${name} yet`;
@@ -161,7 +162,11 @@ export function movesOf(board: Board, moves: Move[]): MoveRecord[] {
 export function chainsOfLoss(board: Board, lost: Loss[]): string[] {
   const byId = new Map(lost.map(l => [l.id, l]));
   // An animal that lost several foods at once is counted under the last of them to go
-  const startOf = (loss: Loss): Loss => (loss.after?.length ? startOf(byId.get(loss.after[loss.after.length - 1])!) : loss);
+  // One that has been hungry for a while lost its food in an earlier turn
+  const startOf = (loss: Loss): Loss => {
+    const cause = loss.after?.filter(id => byId.has(id)).pop();
+    return cause ? startOf(byId.get(cause)!) : loss;
+  };
   const left = new Map<Loss, string[]>();
   for (const loss of lost) {
     const start = startOf(loss);
@@ -225,7 +230,7 @@ export function tipFor(board: Board, state: GameState, goal: Goal): string {
     case 'held':
       return state.isProtected
         ? `Paying to stop the setback was safe, but it gave up the ${HELD_BONUS}-point bonus.`
-        : `Before the setback strikes, give every animal a second source of food. If none has to leave, you earn ${HELD_BONUS}.`;
+        : `Before the setback strikes, let the plants at risk grow to 3 dots, and give every animal a second source of food. If nothing goes, you earn ${HELD_BONUS}.`;
     case 'wish':
       return `Plan for the wish from the start: ${wishOf(board, state)?.text}. It was worth ${WISH_BONUS}, and this patch could grant it.`;
     case 'threatened':

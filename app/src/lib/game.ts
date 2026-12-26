@@ -51,6 +51,15 @@ export const VOLUNTEER_COST_RISES = 3;
 export const MOST_VOLUNTEERS = 3;
 const pullCost = (cover: number) => 1 + cover;
 
+/** The most dots of strength a species can have */
+export const MOST_STRENGTH = 3;
+/** What the starting plants have, and what a plant needs before a newcomer can live on it */
+export const ROOTED = 2;
+/** Turns in peace to go from 1 dot to 2, and from 2 to 3 */
+export const GROWS_IN = [2, 3] as const;
+/** Dots a flood or drought takes. Deer and invasive plants take 1 a turn, and the blight takes all */
+export const SETBACK_TAKES = 2;
+
 const STARTING_PLANTS = 4;
 const DECK_SIZE = 48;
 const MIN_PLANTS = 20;
@@ -143,6 +152,8 @@ export interface GameState {
   cover: Record<string, number>;
   /** Invasive plants that were pulled out and may come back: when, and how many plants went in since */
   regrowing: Record<string, { back: number; planted: number }>;
+  /** How strong each species is, in dots, and how many turns it has grown towards the next. Left out: 1 dot */
+  strength: Record<string, Strength>;
   /** Plants the deer can't reach */
   fenced: string[];
   /** Each adds 1 effort a turn */
@@ -161,6 +172,14 @@ export interface GameState {
 export type Move =
   | { type: 'add' | 'pull' | 'fence'; id: string }
   | { type: 'swap' | 'cull' | 'volunteer' | 'protect' | 'end' };
+
+export interface Strength {
+  dots: number;
+  /** Turns in peace towards the next dot */
+  grown: number;
+  /** For an animal that has gone hungry: what it lived on */
+  missing?: string[];
+}
 
 export interface Loss {
   id: string;
@@ -421,6 +440,7 @@ export function startGame(board: Board): GameState {
     culls: 0,
     cover: {},
     regrowing: {},
+    strength: Object.fromEntries(board.start.map(id => [id, { dots: ROOTED, grown: 0 }])),
     fenced: [],
     volunteers: 0,
     lost: [],
@@ -446,9 +466,28 @@ export function unmetNeeds(board: Board, patch: string[], id: string): Need[] {
   return (board.needs.get(id) ?? []).filter(need => !need.providers.some(p => patch.includes(p)));
 }
 
+export const strengthOf = (state: Pick<GameState, 'strength'>, id: string, strength = state.strength) => strength[id]?.dots ?? 1;
+
+/** Who can feed a newcomer: animals, and plants that have rooted. */
+export const feedersIn = (board: Board, state: GameState): string[] =>
+  state.patch.filter(id => board.needs.has(id) || strengthOf(state, id) >= ROOTED);
+
+/** Plants here that would feed this newcomer, but have yet to root, and in how many turns they do. */
+export function rootingFor(board: Board, state: GameState, id: string): { id: string; turns: number }[] {
+  return missingFor(board, state, id).flatMap(n => n.providers).filter(p => state.patch.includes(p))
+    .map(p => ({ id: p, turns: turnsToGrow(state, p) })).sort((a, b) => a.turns - b.turns);
+}
+
+/** Turns in peace until the next dot. */
+export const turnsToGrow = (state: GameState, id: string) => GROWS_IN[strengthOf(state, id) - 1] - (state.strength[id]?.grown ?? 0);
+
+/** The foods of an animal that are here. */
+export const foodsOf = (board: Board, patch: string[], id: string) =>
+  [...new Set((board.needs.get(id) ?? []).filter(n => n.kind === 'food').flatMap(n => n.providers))].filter(p => patch.includes(p));
+
 /** "Can't live without milkweed" says it all; listing other foods as well would mislead */
 export function missingFor(board: Board, state: GameState, id: string): Need[] {
-  const unmet = unmetNeeds(board, state.patch, id);
+  const unmet = unmetNeeds(board, feedersIn(board, state), id);
   const critical = unmet.filter(need => need.kind === 'critical');
   return critical.length > 0 ? critical : unmet;
 }
@@ -460,7 +499,7 @@ export function blockerOf(board: Board, state: GameState, id: string): Invader |
 
 /** The patch has what this species needs, whatever it costs. */
 export function canLive(board: Board, state: GameState, id: string): boolean {
-  return !blockerOf(board, state, id) && unmetNeeds(board, state.patch, id).length === 0;
+  return !blockerOf(board, state, id) && unmetNeeds(board, feedersIn(board, state), id).length === 0;
 }
 
 export function canAdd(board: Board, state: GameState, id: string): boolean {
@@ -604,8 +643,12 @@ export function plantsAtRisk(board: Board, patch: string[]): string[] {
   return plant ? [plant] : [];
 }
 
-/** True while the setback is still to come and the player has not stopped it. */
-export const isExposed = (board: Board, state: GameState) => state.turn < board.setbackStrikes && !state.isProtected;
+/** The plants that the setback would take for good, as strong as they are now. */
+export const setbackTakes = (board: Board, state: GameState): string[] =>
+  plantsAtRisk(board, state.patch).filter(id => !board.setback.hits || strengthOf(state, id) <= SETBACK_TAKES);
+
+/** True while the setback is still to come and the player has not stopped it. The guided game has none. */
+export const isExposed = (board: Board, state: GameState) => Number.isFinite(board.setbackStrikes) && state.turn < board.setbackStrikes && !state.isProtected;
 
 /** True for a plant that the coming setback is known to take. */
 export function wouldBeHit(board: Board, state: GameState, id: string): boolean {
@@ -667,52 +710,110 @@ export function dependOn(board: Board, patch: string[], ids: string[]): string[]
 /** How many plants keep an invasive one out. Where deer are eating, some of the young ones don't make it. */
 export const nativesNeeded = (herd: number) => (appetiteOf(herd) > 0 ? 2 : 1);
 
-/** The plants taken at the end of this turn by invasive plants and deer. */
-function takenNext(board: Board, state: GameState): { id: string; reason: string }[] {
-  const smothered = smotheredNext(board, state);
-  return [
-    ...smothered.map(({ id, by }) => ({ id, reason: `was smothered by ${nameOf(board, by.species.id)}` })),
-    ...eatenNext(board, state).filter(id => !smothered.some(s => s.id === id)).map(id => ({ id, reason: 'was eaten by deer' })),
+/** What invasive plants, deer and the setback do at the end of this turn. */
+function hitsNext(board: Board, state: GameState): { land: Hit[]; setback: Hit[] } {
+  const land = [
+    ...smotheredNext(board, state).map(({ id, by }) => ({ id, reason: `was smothered by ${nameOf(board, by.species.id)}`, hurt: `is being smothered by ${nameOf(board, by.species.id)}`, dots: 1 })),
+    ...eatenNext(board, state).map(id => ({ id, reason: 'was eaten by deer', hurt: 'was bitten by deer', dots: 1 })),
   ];
+  const strikes = state.turn + 1 === board.setbackStrikes && isExposed(board, state);
+  return {
+    land,
+    setback: strikes ? plantsAtRisk(board, state.patch).map(id => ({ id, reason: board.setback.took, hurt: `was hit by the ${board.setback.name.toLowerCase()}`, dots: board.setback.hits ? SETBACK_TAKES : MOST_STRENGTH })) : [],
+  };
 }
 
-/** Everything that would go if these species did, them included. */
+/** Everything that would go at once if these species did, them included. */
 export const lossesIf = (board: Board, state: GameState, ids: string[]): Loss[] =>
-  removeFrom(board, { ...state, lost: [] }, ids.map(id => ({ id, reason: '' }))).lost;
+  weaken(board, { ...state, lost: [] }, ids.map(id => ({ id, reason: '', hurt: '', dots: MOST_STRENGTH }))).lost;
+
+/** The patch after the end of this turn, before anything grows, if nothing more is done. */
+export function afterHits(board: Board, state: GameState): GameState {
+  const { land, setback } = hitsNext(board, state);
+  return weaken(board, { ...state, lost: [] }, [...land, ...setback]);
+}
 
 /** Everything that goes when this turn ends, and why, if nothing more is done about it. */
-export function lossesNext(board: Board, state: GameState): Loss[] {
-  let next = removeFrom(board, { ...state, lost: [] }, takenNext(board, state));
-  if (state.turn + 1 === board.setbackStrikes && isExposed(board, state)) {
-    next = removeFrom(board, next, plantsAtRisk(board, next.patch).map(id => ({ id, reason: board.setback.took })));
-  }
-  return next.lost;
+export const lossesNext = (board: Board, state: GameState): Loss[] => afterHits(board, state).lost;
+/** Animals that still stay when this turn ends, but without what they live on. */
+export function hungryNext(board: Board, state: GameState): string[] {
+  const { patch } = afterHits(board, state);
+  return patch.filter(id => unmetNeeds(board, patch, id).length > 0);
 }
 export const lostNext = (board: Board, state: GameState): string[] => lossesNext(board, state).map(l => l.id);
 
-/** Remove species, then every animal left without something it needs, and so on. */
-function removeFrom(board: Board, state: GameState, hit: { id: string; reason: string }[]): GameState {
+/** What happens to a species at the end of a turn, and how many dots of strength it takes. */
+interface Hit {
+  id: string;
+  dots: number;
+  /** Said when it goes, and when it only gets weaker */
+  reason: string;
+  hurt: string;
+}
+
+const listed = (names: string[]) => (names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0]);
+
+/**
+ * Take strength from species. One with none left goes. An animal without something it needs loses a dot
+ * a turn, so a settled one has time to be helped, and a new one leaves at once. That can reach further up.
+ */
+function weaken(board: Board, state: GameState, hits: Hit[]): GameState {
+  const strength = { ...state.strength };
   const lost = [...state.lost];
+  const news = [...state.news];
   let patch = state.patch;
-  const drop = (id: string, why: string, after?: string[]) => {
-    lost.push({ id, reason: why, after });
+  /** True when it is still there */
+  const take = (id: string, dots: number, reason: string, after?: string[]) => {
+    const left = strengthOf(state, id, strength) - dots;
+    if (left > 0) {
+      strength[id] = { dots: left, grown: 0, missing: after };
+      return true;
+    }
+    lost.push({ id, reason, after });
     patch = patch.filter(p => p !== id);
+    delete strength[id];
+    return false;
   };
-  hit.forEach(({ id, reason }) => drop(id, reason));
+  // Deer and an invasive plant can take the same plant in one turn
+  for (const id of new Set(hits.map(h => h.id))) {
+    const own = hits.filter(h => h.id === id);
+    const stays = take(id, own.reduce((sum, h) => sum + h.dots, 0), own[0].reason);
+    if (stays) news.push(`${nameOf(board, id)} ${listed(own.map(h => h.hurt))}, and has ${strength[id].dots} of ${MOST_STRENGTH} dots left.`);
+  }
+  const hungry = new Set<string>();
   for (;;) {
     const present = patch;
-    const leaving = present.filter(id => unmetNeeds(board, present, id).length > 0);
-    if (leaving.length === 0) break;
-    for (const id of leaving) {
+    const starving = present.filter(id => !hungry.has(id) && unmetNeeds(board, present, id).length > 0);
+    if (starving.length === 0) break;
+    for (const id of starving) {
+      hungry.add(id);
       const [need] = unmetNeeds(board, present, id);
       // Say who it depended on, or a long chain of losses looks like it came from nowhere
-      const after = need.providers.filter(p => state.patch.includes(p));
-      const gone = after.map(p => nameOf(board, p));
-      const names = gone.length > 1 ? `${gone.slice(0, -1).join(', ')} and ${gone[gone.length - 1]}` : gone[0];
-      drop(id, need.kind === 'food' ? `left: ${names} ${gone.length > 1 ? 'were' : 'was'} its last food here` : `left: it ${need.phrase} ${names}`, after);
+      const now = need.providers.filter(p => state.patch.includes(p));
+      const after = now.length > 0 ? now : (state.strength[id]?.missing ?? []);
+      const names = listed(after.map(p => nameOf(board, p)));
+      const stays = take(id, 1, need.kind === 'food' ? `left: ${names} ${after.length > 1 ? 'were' : 'was'} its last food here` : `left: it ${need.phrase} ${names}`, after);
+      if (stays) news.push(`${nameOf(board, id)} ${need.kind === 'food' ? 'has nothing to eat' : `${need.phrase} ${names}`} and gets weaker: ${strength[id].dots} of ${MOST_STRENGTH} dots left.`);
     }
   }
-  return { ...state, patch, lost, fenced: state.fenced.filter(id => patch.includes(id)) };
+  return { ...state, patch, lost, news, strength, fenced: state.fenced.filter(id => patch.includes(id)) };
+}
+
+/** Whatever was left in peace grows: plants by themselves, animals when they have more than one food. */
+function grow(board: Board, before: GameState, state: GameState): GameState {
+  const strength = { ...state.strength };
+  const rooted: string[] = [];
+  for (const id of state.patch) {
+    const dots = strengthOf(state, id);
+    if (dots >= MOST_STRENGTH || dots < strengthOf(before, id)) continue;
+    if (board.needs.has(id) && (unmetNeeds(board, state.patch, id).length > 0 || foodsOf(board, state.patch, id).length < 2)) continue;
+    const grown = (strength[id]?.grown ?? 0) + 1;
+    const done = grown >= GROWS_IN[dots - 1];
+    strength[id] = done ? { dots: dots + 1, grown: 0 } : { dots, grown };
+    if (done && dots + 1 === ROOTED && !board.needs.has(id)) rooted.push(nameOf(board, id));
+  }
+  const news = rooted.length > 0 ? [...state.news, `${listed(rooted)} ${rooted.length === 1 ? 'has' : 'have'} rooted and can feed newcomers.`] : state.news;
+  return { ...state, strength, news };
 }
 
 /**
@@ -750,6 +851,7 @@ export function play(board: Board, state: GameState, move: Move): GameState {
   switch (move.type) {
     case 'add': {
       next.patch = [...state.patch, move.id];
+      next.strength = { ...state.strength, [move.id]: { dots: 1, grown: 0 } };
       if (isPlant(board.speciesById.get(move.id)!)) {
         next.regrowing = Object.fromEntries(Object.entries(state.regrowing).map(([id, r]) => [id, { ...r, planted: r.planted + 1 }]));
       }
@@ -784,7 +886,8 @@ export function play(board: Board, state: GameState, move: Move): GameState {
 /** What the land does once the player is done: deer eat, invasive plants spread, and what is coming comes. */
 function endTurn(board: Board, state: GameState): GameState {
   let next: GameState = { ...state, news: [], turn: state.turn + 1, effort: state.effort + incomeOf(board, state) };
-  next = removeFrom(board, next, takenNext(board, state));
+  const { land, setback } = hitsNext(board, state);
+  next = weaken(board, next, [...land, ...setback]);
 
   next.cover = Object.fromEntries(Object.entries(state.cover).map(([id, c]) => [id, Math.min(MOST_COVER, c + 1)]));
   for (const { species, arrives } of board.invaders) {
@@ -808,15 +911,18 @@ function endTurn(board: Board, state: GameState): GameState {
   if (next.turn === board.setbackStrikes && next.isProtected) {
     next.news = [...next.news, `${board.setback.name} came, and did no harm.`];
   } else if (next.turn === board.setbackStrikes) {
-    const animals = (patch: string[]) => patch.filter(id => board.needs.has(id)).length;
-    const before = animals(next.patch);
-    next = removeFrom(board, next, plantsAtRisk(board, next.patch).map(id => ({ id, reason: board.setback.took })));
-    if (before > 0 && animals(next.patch) === before) {
+    // Judged by the animals that still have what they need, against how it would have been without the setback
+    const animals = (patch: string[]) => patch.filter(id => board.needs.has(id) && unmetNeeds(board, patch, id).length === 0).length;
+    const before = animals(weaken(board, state, land).patch);
+    // The blight always kills its plant, so that one doesn't count
+    const spared = !board.setback.hits || !setback.some(h => !next.patch.includes(h.id));
+    if (before > 0 && spared && animals(next.patch) === before) {
       next = { ...next, held: true };
     } else if (before > 0) {
-      next = { ...next, news: [...next.news, `${board.setback.name} came and an animal had to leave, so there is no ${HELD_BONUS}-point bonus.`] };
+      next = { ...next, news: [...next.news, `${board.setback.name} came and took something with it, so there is no ${HELD_BONUS}-point bonus.`] };
     }
   }
+  next = grow(board, state, next);
   next.mostDeer = Math.max(state.mostDeer, next.herd);
   return isOver(next) ? { ...next, wished: wishOf(board, next)?.met ?? false } : next;
 }
@@ -832,9 +938,10 @@ export interface Goal {
 export function dangersOf(board: Board, state: GameState): Map<string, { icon: string; text: string }> {
   if (isOver(state)) return new Map();
   return new Map<string, { icon: string; text: string }>([
-    ...(isExposed(board, state) ? plantsAtRisk(board, state.patch) : []).map(id => [id, { icon: board.setback.icon, text: `at risk from: ${board.setback.name}` }] as const),
+    ...(isExposed(board, state) ? setbackTakes(board, state) : []).map(id => [id, { icon: board.setback.icon, text: `at risk from: ${board.setback.name}` }] as const),
+    ...hungryNext(board, state).map(id => [id, { icon: '🍽️', text: 'will have nothing to eat and get weaker' }] as const),
     ...lossesNext(board, state).filter(l => l.after).map(l => [l.id, { icon: '⚠️', text: 'will leave when this turn ends' }] as const),
-    ...eatenNext(board, state).map(id => [id, { icon: '🦌', text: 'deer will eat it this turn' }] as const),
+    ...eatenNext(board, state).map(id => [id, { icon: '🦌', text: strengthOf(state, id) > 1 ? 'deer will bite it this turn' : 'deer will eat it this turn' }] as const),
     ...smotheredNext(board, state).map(({ id }) => [id, { icon: '🥀', text: 'being smothered' }] as const),
   ]);
 }
@@ -864,7 +971,7 @@ const MOST_ACTIONS = 5;
 export function bestGame(board: Board, from: GameState, width: number): GameState {
   type Entry = { state: GameState; worth: number };
   const best = (entries: Iterable<Entry>, count: number) => [...entries].sort((a, b) => b.worth - a.worth).slice(0, count);
-  const keyOf = (s: GameState) => [[...s.patch].sort(), s.row, s.effort, s.herd, Object.entries(s.cover), JSON.stringify(s.regrowing), s.fenced, s.volunteers, s.isProtected, s.held, wishOf(board, s)?.met].join('|');
+  const keyOf = (s: GameState) => [[...s.patch].sort(), s.row, s.effort, s.herd, Object.entries(s.cover), JSON.stringify(s.regrowing), Object.keys(s.strength).sort().map(id => `${s.strength[id].dots}${s.strength[id].grown}`).join(), s.fenced, s.volunteers, s.isProtected, s.held, wishOf(board, s)?.met].join('|');
   let games = [from];
   while (!isOver(games[0])) {
     const ended = new Map<string, Entry>();

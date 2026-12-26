@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   AWAY_COST, COST_PER_STEP, COVER_POINTS, CULL_COST, CULL_SIZE, EFFORT_PER_TURN, FENCE_COST, HELD_BONUS, HERD_GROWS_EVERY, INVADERS_ARRIVE, MOST_COVER, PROTECT_COST,
-  KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, REGROWS_AFTER, SETBACK_STRIKES, STARTING_EFFORT, SWAP_COST, TURNS, VOLUNTEER_COST,
-  buildBoard, buildPuzzle, canAdd, canDo, chainSteps, costOf, dailySeed, dependOn, eatenNext, isOver, isPlant, lostNext, nameOf, pillarsOf, play, plantsAtRisk, priceOf, replay, scoreOf, starsFor, startGame,
+  KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, REGROWS_AFTER, ROOTED, GROWS_IN, MOST_STRENGTH, SETBACK_STRIKES, STARTING_EFFORT, SWAP_COST, TURNS, VOLUNTEER_COST,
+  buildBoard, buildPuzzle, canAdd, canDo, chainSteps, costOf, dailySeed, dependOn, eatenNext, hungryNext, isOver, isPlant, lostNext, nameOf, pillarsOf, play, plantsAtRisk, priceOf, replay, scoreOf, setbackTakes, starsFor, startGame, strengthOf,
   WISH_BONUS, totalOf, unlockedBy, unmetNeeds, wishOf, wouldBeHit,
 } from '../game';
 import type { Board, GameState, Move } from '../game';
@@ -10,6 +10,7 @@ import type { Wish } from '../wishes';
 import { SETTINGS } from '../settings';
 import { SETBACKS } from '../setbacks';
 import { GUIDE_CHAIN, GUIDE_START, GUIDE_STEPS, guideBoard, guideStep } from '../guide';
+import { risksOf } from '../risks';
 import { shapeFor, shapes } from '../silhouettes';
 import { FORM_ICONS } from '../designTokens';
 import { buildIndexes } from '../../data';
@@ -93,7 +94,7 @@ describe('rules', () => {
   it('lets an invasive plant spread until it is pulled out, for more the longer it grows', () => {
     const board = { ...small, invaders: [{ species: small.speciesById.get('vine')!, targets: ['aster', 'oak'], arrives: 4 }] };
     const pull: Move = { type: 'pull', id: 'vine' };
-    const invaded = play(board, at(3, { patch: ['aster', 'oak'], effort: 9 }), end);
+    const invaded = play(board, at(3, { patch: ['aster', 'oak'], strength: {}, effort: 9 }), end);
     expect(invaded).toMatchObject({ cover: { vine: 1 }, patch: ['aster', 'oak'] });
     expect(totalOf(board, invaded)).toBe(-COVER_POINTS);
     expect(canAdd(board, { ...invaded, patch: [], row: ['oak'] }, 'oak')).toBe(false);
@@ -109,7 +110,7 @@ describe('rules', () => {
   });
 
   it('lets a big herd eat what it likes best, unless it is fenced or the herd is reduced', () => {
-    const state = at(0, { patch: ['oak', 'aster'], herd: 3, effort: 9 });
+    const state = at(0, { patch: ['oak', 'aster'], strength: {}, herd: 3, effort: 9 });
     expect(eatenNext(small, state)).toEqual(['oak']);
     expect(play(small, state, end).patch).toEqual(['aster']);
     expect(eatenNext(small, { ...state, herd: 5 })).toEqual(['oak', 'aster']);
@@ -169,8 +170,8 @@ describe('rules', () => {
   });
 
   it('replays saved moves, and refuses ones that no longer fit', () => {
-    const state = replay(small, [{ type: 'add', id: 'oak' }, end, { type: 'add', id: 'vole' }]);
-    expect(state).toMatchObject({ turn: 1, patch: ['aster', 'oak', 'vole'] });
+    const state = replay(small, [{ type: 'add', id: 'oak' }, end, end, { type: 'add', id: 'vole' }]);
+    expect(state).toMatchObject({ turn: 2, patch: ['aster', 'oak', 'vole'] });
     expect(replay(small, [{ type: 'add', id: 'vole' }])).toBeNull();
   });
 
@@ -230,7 +231,9 @@ describe('boards built from the real data', () => {
         const id = state.row.find(c => canAdd(board, state, c));
         const move: Move = id && state.turn % 4 !== 3 ? { type: 'add', id } : end;
         state = play(board, state, move);
-        expect(state.patch.filter(p => unmetNeeds(board, state.patch, p).length > 0)).toEqual([]);
+        // One without what it needs is on its way out, and a newcomer never is
+        for (const p of state.patch.filter(p => unmetNeeds(board, state.patch, p).length > 0)) expect(state.strength[p].missing!.length).toBeGreaterThan(0);
+        if (move.type === 'add') expect(unmetNeeds(board, state.patch, move.id)).toEqual([]);
         expect(new Set([...state.row, ...state.deck, ...state.patch]).size)
           .toBe(state.row.length + state.deck.length + state.patch.length);
       }
@@ -278,7 +281,7 @@ describe('the cost of a species', () => {
     let state = startGame(small);
     state = play(small, state, { type: 'add', id: 'oak' });
     expect(state.effort).toBe(STARTING_EFFORT - 1);
-    state = play(small, state, { type: 'add', id: 'vole' });
+    state = play(small, { ...state, strength: { oak: { dots: ROOTED, grown: 0 } } }, { type: 'add', id: 'vole' });
     expect(state.effort).toBe(STARTING_EFFORT - 2 - COST_PER_STEP);
     state = { ...state, effort: 1 };
     expect(canAdd(small, state, 'owl')).toBe(false);
@@ -296,7 +299,7 @@ describe('the guided first game', () => {
   /** Plays up to the deer, and checks that each step asks for something that can be done */
   const toTheDeer = () => {
     let state = startGame(board);
-    for (const [i, move] of [plant, eater, end, hunter, end].entries()) {
+    for (const [i, move] of [plant, end, end, eater, hunter].entries()) {
       expect(guideStep(board, state)).toBe(GUIDE_STEPS[i]);
       expect(canDo(board, state, move), GUIDE_STEPS[i]).toBe(true);
       // Only one card can be added at a time, so nobody can go wrong
@@ -321,7 +324,13 @@ describe('the guided first game', () => {
   it('tells the truth about what the deer would do', () => {
     const state = toTheDeer();
     expect(eatenNext(board, state)).toEqual([GUIDE_START[0]]);
-    expect(play(board, state, end).lost.map(l => l.id)).toEqual(GUIDE_START);
+    // This game has no setback, so nothing may be said to be at risk from one
+    expect(risksOf(board, state, GUIDE_START[0]).map(r => r.icon)).toEqual(['🦌']);
+    // A bite a turn, then the beaver holds out for as long as it has dots
+    let next = play(board, state, end);
+    expect(next).toMatchObject({ lost: [], strength: { [GUIDE_START[0]]: { dots: 1 } } });
+    while (next.lost.length < GUIDE_START.length) next = play(board, next, end);
+    expect(next.lost.map(l => l.id)).toEqual(GUIDE_START);
   });
 
   it('is left out when its species are not loaded', () => expect(guideBoard([], [])).toBeNull());
@@ -363,6 +372,62 @@ describe('an invasive plant that was pulled out', () => {
     expect(endTurns(one(0), REGROWS_AFTER + 2).cover).toEqual({});
     expect(endTurns(one(4), REGROWS_AFTER).cover).toEqual({ vine: 1 });
     expect(endTurns(play(board, one(4), { type: 'add', id: 'aster' }), REGROWS_AFTER).cover).toEqual({});
+  });
+});
+
+describe('strength', () => {
+  const dots = (state: GameState, id: string) => strengthOf(state, id);
+  const with_ = (strength: Record<string, number>, over: Partial<GameState> = {}) =>
+    at(4, { patch: Object.keys(strength), strength: Object.fromEntries(Object.entries(strength).map(([id, d]) => [id, { dots: d, grown: 0 }])), herd: 0, ...over });
+  const calm: Board = { ...small, setbackStrikes: Infinity };
+  const after = (state: GameState, turns: number) => Array.from({ length: turns }).reduce<GameState>(s => play(calm, { ...s, herd: state.herd }, end), state);
+
+  it('grows in peace, and only a rooted plant feeds a newcomer', () => {
+    const planted = with_({ oak: 1 }, { row: ['vole'], effort: 9 });
+    expect(canAdd(calm, planted, 'vole')).toBe(false);
+    expect(dots(after(planted, GROWS_IN[0] - 1), 'oak')).toBe(1);
+    const rooted = after(planted, GROWS_IN[0]);
+    expect(dots(rooted, 'oak')).toBe(ROOTED);
+    expect(canAdd(calm, rooted, 'vole')).toBe(true);
+    expect(dots(after(planted, GROWS_IN[0] + GROWS_IN[1]), 'oak')).toBe(MOST_STRENGTH);
+    expect(dots(after(planted, 12), 'oak')).toBe(MOST_STRENGTH);
+  });
+
+  it('shrinks by a dot a bite, and a bite interrupts growing', () => {
+    let state = with_({ oak: 3 }, { herd: 3 });
+    for (const left of [2, 1]) {
+      state = play(calm, state, end);
+      expect(dots(state, 'oak')).toBe(left);
+      expect(state.news.join()).toContain('was bitten by deer');
+    }
+    expect(play(calm, state, end).patch).toEqual([]);
+  });
+
+  it('lets a settled animal hold out for a turn, and saves it if its food comes back', () => {
+    const state = with_({ oak: 1, vole: 3 }, { herd: 3, effort: 9 });
+    expect(lostNext(calm, state)).toEqual(['oak']);
+    expect(hungryNext(calm, state)).toEqual(['vole']);
+    const hungry = play(calm, state, end);
+    expect([hungry.patch, dots(hungry, 'vole')]).toEqual([['vole'], 2]);
+    const left = play(calm, play(calm, hungry, end), end);
+    expect(left.lost.map(l => l.reason)).toEqual(['was eaten by deer', `left: ${nameOf(small, 'oak')} was its last food here`]);
+    const helped = play(calm, { ...hungry, herd: 0, row: ['oak'] }, { type: 'add', id: 'oak' });
+    expect(after(helped, 3).patch).toEqual(['vole', 'oak']);
+  });
+
+  it('makes an animal stronger only when it has two foods', () => {
+    const richer: Board = { ...calm, needs: new Map([['vole', [{ kind: 'food', phrase: 'finds food in', providers: ['oak', 'aster'] }]]]) };
+    const turns = (state: GameState) => play(richer, play(richer, state, end), end);
+    expect(dots(turns(with_({ oak: 2, vole: 1 })), 'vole')).toBe(1);
+    expect(dots(turns(with_({ oak: 2, aster: 2, vole: 1 })), 'vole')).toBe(2);
+  });
+
+  it('lets a mature plant survive a flood, and earns the bonus only if nothing goes', () => {
+    const dry: Board = { ...small, setback: SETBACKS.flood, speciesById: new Map([...small.speciesById].map(([id, s]) => [id, { ...s, habitat: ['forest'] }])) };
+    const strike = (oak: number) => ({ ...with_({ oak, vole: 2 }), turn: dry.setbackStrikes - 1 });
+    expect([setbackTakes(dry, strike(3)), setbackTakes(dry, strike(2))]).toEqual([[], ['oak']]);
+    expect(play(dry, strike(3), end)).toMatchObject({ held: true, patch: ['oak', 'vole'] });
+    expect(play(dry, strike(2), end)).toMatchObject({ held: false, patch: ['vole'] });
   });
 });
 

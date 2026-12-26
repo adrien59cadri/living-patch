@@ -32,9 +32,10 @@ A game is 16 turns and about 40 decisions.
 
    **Undo** takes back the last move, once, so slips are safe but the cards to come stay a secret.
 4. **End the turn**, and the land has its own:
-   - Invasive plants each smother one plant for every step they have spread, then spread one more, up to 3
+   - Invasive plants each take a dot of strength from one plant for every step they have spread, then spread one more, up to 3
    - A plant that was pulled out is back after 4 turns, unless a plant was added since. With 3 deer or more it takes two
-   - Deer eat: nothing below 3, one plant from 3, two from 5. They take those they like best first, then the most recently planted
+   - Deer bite: nothing below 3, a dot off one plant from 3, off two from 5. They take those they like best first, then the most recently planted
+   - Whatever was left in peace grows, see Strength
    - The herd grows by one every second turn, up to 6
    - You gain 4 effort, plus 1 for each volunteer group. Effort you don't spend is kept
 5. **Survive** what is announced: an invasive plant after turn 2 to 4, another after turn 7 to 9, and a setback after turn 11 to 13.
@@ -45,6 +46,25 @@ A game is 16 turns and about 40 decisions.
 - Keep the herd small for good, or fence the few plants that matter
 - Pull out an invasive plant at once, or finish a food chain first and pay more later
 - Which plants to risk near deer, when their favourites also feed the most animals
+
+## Strength: age and numbers in one
+Every species has 1 to 3 dots, shown under its photo. For a plant they stand for age, for an animal for how many there are.
+
+| Dots | Plant | Animal |
+|---|---|---|
+| 1 | Just planted | A few have arrived |
+| 2 | Rooted. Starting plants have this | Settled |
+| 3 | Mature | Thriving |
+
+- **Plants grow** when left in peace: 2 turns to root, 3 more to mature. **Animals grow** at the same pace while they have two or more foods here.
+- **Only a rooted plant feeds a newcomer**, so planting early pays off. An animal already there can live on any plant.
+- **Harm takes dots**: deer and invasive plants 1 a turn, a flood or drought 2, the blight all of them. A bite also starts the growing over. With no dots left a species is gone.
+- **Hungry animals hold out**: without what it needs, an animal loses a dot a turn. A settled one can be saved, one that just came leaves at once.
+- **Nothing extra is saved**: strength is worked out by replaying the moves, so undo and shared games keep working.
+
+**Why these numbers.** Simulated over 14 to 20 days per version. When a flood or drought took 1 or 2 dots and the old bonus rule stayed, a careful player earned the setback bonus nearly every day, against 57% before. Taking all 3 dots restored the challenge but made growing pointless. Now 2 dots with a stricter bonus gives 65%. The same player loses 1 to 2 species a game, instead of 3.
+
+**What is real**: young trees are the vulnerable ones. Drought and deer [slowed them at the Stroud Preserve](https://czo-archive.criticalzone.org/images/national/associated-files/Christina/Field%20Areas/StroudPreserveBufferBrochure_Oct2007.pdf) in Pennsylvania. The number of dots and turns is made up.
 
 ## Effort: what it costs to bring a species in
 Start with 5, gain 4 each turn. These are the prices of species.
@@ -65,13 +85,13 @@ The same patch and cards each day, with a multiplier on effort. Changing level s
 
 | Level | Multiplier | At the start | Each turn | Best game found, on average |
 |---|---|---|---|---|
-| Easy | 1.5 | 8 | 6 | About 152 points |
-| Normal | 1 | 5 | 4 | About 101 |
-| Hard | 0.75 | 4 | 3 | About 78 |
+| Easy | 1.5 | 8 | 6 | About 155 points |
+| Normal | 1 | 5 | 4 | About 111 |
+| Hard | 0.75 | 4 | 3 | About 80 |
 
 - **Prices, deer and what volunteers bring stay the same**, so Hard is about choosing what to let go.
 - **Stars**: Easy keeps Normal's, so they are easier to reach. Hard has its own, set by what that much effort can do.
-- **The wish** was possible on 11 of 16 days tried on Hard, and the rules say it isn't always. Puzzles are chosen on Normal.
+- **The wish** was possible on 10 of 20 days tried on Hard, and the rules say it isn't always. Puzzles are chosen on Normal.
 
 ## Setbacks
 Each patch has one, late in the game, on top of the deer and the invasive plants. It is announced from the first turn, and plants at risk are marked.
@@ -79,11 +99,12 @@ Each patch has one, late in the game, on top of the deer and the invasive plants
 | Setback | Where | What it takes | How to answer |
 |---|---|---|---|
 | Blight | woods, meadow | The plant most animals rely on | Give them more than one source |
-| Flood | creek | Plants that don't grow by water | Creekside plants, or logs to hold the bank |
-| Drought | everywhere | Plants that only grow on wet ground | Plants that also grow elsewhere, or stored water |
+| Flood | creek | 2 dots from plants that don't grow by water | Creekside or mature plants, or logs to hold the bank |
+| Drought | everywhere | 2 dots from plants that only grow on wet ground | Mature plants, ones that also grow elsewhere, or stored water |
 
 - **Protecting costs 3 effort and gives up the 10-point bonus.** It is the safe choice; a patch that holds by itself is the better one.
-- Animals are never hit directly. They leave when what they need is gone.
+- Animals are never hit directly. They weaken and leave when what they need is gone.
+- **The bonus is for losing nothing to it**: no plant goes and no animal loses its food. The blight always kills its plant, so there only the animals count.
 
 **Where the facts come from**
 - **Flood and drought** use `habitat` from the dataset. Simplified: a real flood or drought harms some of these plants and spares others.
@@ -92,7 +113,7 @@ Each patch has one, late in the game, on top of the deer and the invasive plants
 - **Simplified**: numbers of deer, how fast they increase and what things cost are game rules, not measurements. White-tailed deer is not a card, because it is the herd
 
 ## The guided first game
-Six steps by the creek: add cattail, add the muskrat that eats it, end the turn for more effort, add the mink that hunts the muskrat, end the turn again, and then answer the deer. They are about to eat the black willow, and the beaver would leave with it. Reducing the herd and fencing the willow both work, and the end says how they differ. Only one card can be added at a time, so nobody can go wrong. The finish names what the real game adds: invasive plants, setbacks and wishes. New players see it first and can skip it. It can be opened again from How to play. See `app/src/lib/guide.ts`.
+Six steps by the creek: add cattail, end two turns while it roots, add the muskrat that eats it, then the mink that hunts the muskrat, and answer the deer. They bite a dot a turn off the black willow, and the beaver depends on it. Reducing the herd and fencing the willow both work, and the end says how they differ. Only one card can be added at a time, so nobody can go wrong. The finish names what the real game adds: invasive plants, setbacks and wishes. New players see it first and can skip it. It can be opened again from How to play. See `app/src/lib/guide.ts`.
 
 ## What changes from day to day
 - **Land**: woods, meadow or creek, in turn. Based on `habitat` in the data.
@@ -115,7 +136,7 @@ Six steps by the creek: add cattail, add the muskrat that eats it, end the turn 
 | Each step an invasive plant has spread, until it is out | −2 |
 
 - **Plants score nothing alone.** They are the investment.
-- **Pillars reward depth.** A few species that many others depend on are worth more than many loose ones, and losing one hurts. White oak, red oak, black cherry and meadow vole are the most common, without having been picked by hand. They make up about 14% of the best scores.
+- **Pillars reward depth.** A few species that many others depend on are worth more than many loose ones, and losing one hurts. White oak, red oak, black cherry and meadow vole are the most common, without having been picked by hand. They make up about 17% of the best scores.
 - **Keystone and well connected are two things.** A keystone species changes a lot for others; that is a judgement recorded in the data, with a reason. Links are only counted. The two overlap, but [links alone are a weak guide to which species matter most](https://pmc.ncbi.nlm.nih.gov/articles/PMC5008267/). So links earn the reward, and keystones earn it sooner. For plants the overlap is strong: [about 14% of plant genera support over 90% of moths and butterflies](https://pmc.ncbi.nlm.nih.gov/articles/PMC7666120/).
 - **Moments**: points float up as they are earned, longer chains and a patch that holds get their own message, and stars fill in along the way.
 - **Stars**: at 35%, 60% and 85% of the best score a search can find for that puzzle, so every day is fair.
@@ -144,7 +165,7 @@ Players should always know why they did well or badly, but only after the fact. 
 - **A move without points says what it was good for**, such as the animals a plant lets in.
 - **When species are lost**: the box says how many and sums up what caused what, such as "Little Bluestem was eaten by deer → Grasshopper and House Wren left". Below that, and each animal names what it depended on: "Vole left: Oak was its last food here". A player once blamed pulling out a plant for a chain of losses that ending the turn had caused.
 - **Before a loss**: each danger says how many animals would leave with the plants it takes, a line above the cards says how many species go if the turn ends now and opens to say which and why, and tapping a species says who depends on it. Losses are announced in full. What a move would earn is not.
-- **Why a species is at risk**: tapping it, or a card on offer, lists each reason it could go: what takes it, when, why this one, and what helps. Animals about to leave are marked ⚠️ on the web, not only the plants they lose. An animal with one source left says so before anything threatens it. The words are in `app/src/lib/risks.ts`, and `risks.test.ts` plays whole games to check that nothing ever goes without having been explained.
+- **Why a species is at risk**: tapping it, or a card on offer, lists each reason it could go: what takes it, when, why this one, and what helps. Animals about to leave are marked ⚠️ on the web, and those about to go hungry 🍽️, not only the plants they lose. An animal with one source left says so before anything threatens it. The words are in `app/src/lib/risks.ts`, and `risks.test.ts` plays whole games to check that nothing ever goes without having been explained.
 - **At any time**: the game log, with the score by source and every turn so far. It can be copied.
 - **At the end**: the same table next to the best game found, what that game reached, and one tip about what cost the most. Not how it was done, so there is a reason to try again.
 
@@ -191,7 +212,7 @@ Not done yet: land shapes behind the web, shapes in place of the emoji for land 
 | Looking after the land | Only adding species scores under half of what looking after the land does. Small herd and fences stay within 25% of each other |
 | Ways of playing | No single style is best alone on half the days, and suiting the day beats any one style by over 5% (measured: 7%) |
 
-Also check by simulation that planning a few turns ahead beats random play. With these numbers, over 60 days: only adding species 15 points, also pulling out invasive plants 28, and also managing the deer and inviting volunteers 69 (small herd) or 67 (fences). The computer's best is about 99.
+Also check by simulation that planning a few turns ahead beats random play. With these numbers, over 60 days: only adding species 16 points, also pulling out invasive plants 29, and also managing the deer and inviting volunteers 78 (small herd) or 79 (fences). The computer's best is about 111.
 
 ## What we tried
 - **Resting a third of the species each day**: more variety, but it hid the species that matter most here. Dropped.

@@ -4,7 +4,7 @@ test.describe('for someone new', () => {
   test('the first game teaches the rules by playing, then opens the real one', async ({ page }) => {
     await page.goto('/#/play');
     const guide = page.getByRole('region', { name: 'Guided game' });
-    const steps = [/^Add Common Cattail for/, /^Add Muskrat for/, 'End turn', /^Add American Mink for/, 'End turn', /^Reduce herd for/];
+    const steps = [/^Add Common Cattail for/, 'End turn', 'End turn', /^Add Muskrat for/, /^Add American Mink for/, /^Reduce herd for/];
     for (const [i, name] of steps.entries()) {
       await expect(guide).toContainText(`step ${i + 1} of 6`);
       await page.getByRole('button', { name }).click();
@@ -18,7 +18,7 @@ test.describe('for someone new', () => {
 
   test('the deer in the first game can be answered with a fence too', async ({ page }) => {
     await page.goto('/#/play');
-    for (const name of [/^Add Common Cattail for/, /^Add Muskrat for/, 'End turn', /^Add American Mink for/, 'End turn']) {
+    for (const name of [/^Add Common Cattail for/, 'End turn', 'End turn', /^Add Muskrat for/, /^Add American Mink for/]) {
       await page.getByRole('button', { name }).click();
     }
     await page.getByRole('region', { name: 'Your patch' }).getByRole('button', { name: 'Black Willow' }).click();
@@ -294,4 +294,15 @@ test('easy and hard change the effort, and each keeps its own game', async ({ pa
   await expect(page.getByRole('heading', { name: 'Effort 8 +6 a turn' })).toBeVisible();
   await page.getByRole('button', { name: /^Normal/ }).click();
   await expect(page.getByText('Turn 2 of 16')).toBeVisible();
+});
+
+test('a species shows how strong it is, and a new plant says when it can feed others', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
+  await page.goto('/#/play');
+  const patch = page.getByRole('region', { name: 'Your patch' });
+  await patch.getByRole('button', { name: /strength 2 of 3/ }).first().click();
+  await expect(page.getByText('Rooted', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: /^Add .* for 1 effort$/ }).first().click();
+  await patch.getByRole('button', { name: /strength 1 of 3/ }).first().click();
+  await expect(page.getByText(/Rooted after 2 turns in peace/)).toBeVisible();
 });

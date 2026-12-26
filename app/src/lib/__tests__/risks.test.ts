@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { canAdd, dailySeed, isOver, lostNext, play, startGame } from '../game';
+import { canAdd, dailySeed, hungryNext, isOver, lostNext, play, startGame } from '../game';
 import { PLACES, puzzleIn } from '../places';
 import { forecast, risksOf } from '../risks';
 import { buildIndexes } from '../../data';
@@ -31,12 +31,15 @@ describe('why a species could go', () => {
           }
         }
         // The warning above the cards names each of them once
-        const told = forecast(board, state).flatMap(c => [c.id, ...c.leaves.map(l => l.id)]);
+        const told = forecast(board, state).goes.flatMap(c => [c.id, ...c.leaves.map(l => l.id)]);
         expect(told.sort()).toEqual([...going].sort());
+        expect(forecast(board, state).hungry.map(h => h.id)).toEqual(hungryNext(board, state));
+        const { patch } = play(board, state, { type: 'end' });
+        for (const id of hungryNext(board, state)) expect(patch).toContain(id);
         state = play(board, state, { type: 'end' });
       }
       expect(risksOf(board, state, state.patch[0] ?? board.start[0])).toEqual([]);
     }
-    for (const icon of ['🦌', '🥀', '🌿', '⚠️', '🔗', '🍂', '☀️']) expect([...seen]).toContain(icon);
+    for (const icon of ['🦌', '🥀', '🌿', '⚠️', '🍽️', '🔗', '🍂', '☀️']) expect([...seen]).toContain(icon);
   });
 });

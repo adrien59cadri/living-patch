@@ -1,4 +1,4 @@
-import { appetiteOf, canDo, dependOn, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, smotheredNext } from '../../lib/game';
+import { appetiteOf, canDo, dependOn, eatenNext, incomeOf, isExposed, lostNext, nameOf, nativesNeeded, plantsAtRisk, priceOf, setbackTakes, smotheredNext } from '../../lib/game';
 import { ACTION_STYLE } from './actionStyle';
 import { LearnMore } from './LearnMore';
 import type { LessonId } from '../../lib/lessons';
@@ -16,7 +16,7 @@ interface Tile {
   icon: string;
   title: string;
   text: string;
-  /** The plants it would take, whose loss may reach further */
+  /** The plants it would take for good, whose loss may reach further */
   takes?: string[];
   /** Doing harm at the end of this turn */
   urgent?: boolean;
@@ -27,15 +27,17 @@ interface Tile {
 function tilesFor(board: Board, state: GameState): Tile[] {
   const inTurns = (after: number) => (after - state.turn === 1 ? 'after this turn' : `in ${after - state.turn} turns`);
   const eaten = eatenNext(board, state);
+  const going = lostNext(board, state);
+  const lastOf = (ids: string[]) => ids.filter(id => going.includes(id));
   const tiles: Tile[] = [{
     key: 'deer',
     lesson: 'deer',
     icon: '🦌',
     title: `${state.herd} deer`,
-    text: eaten.length > 0 ? `Will eat ${names(board, eaten)}`
+    text: eaten.length > 0 ? `Will bite ${names(board, eaten)}`
       : appetiteOf(state.herd) > 0 ? 'Nothing here they can reach' : 'Too few to do harm yet',
-    takes: eaten,
-    urgent: eaten.length > 0,
+    takes: lastOf(eaten),
+    urgent: lastOf(eaten).length > 0,
     action: { label: 'Reduce herd', move: { type: 'cull' } },
   }];
 
@@ -48,8 +50,8 @@ function tilesFor(board: Board, state: GameState): Tile[] {
       species,
       icon: '🌿',
       title: nameOf(board, species.id),
-      text: smothered.length > 0 ? `Will smother ${names(board, smothered)}` : 'Spreading, and costs you points',
-      takes: smothered,
+      text: smothered.length > 0 ? `Weakens ${names(board, smothered)}` : 'Spreading, and costs you points',
+      takes: lastOf(smothered),
       urgent: true,
       action: { label: 'Pull out', move: { type: 'pull', id: species.id } },
     });
@@ -72,13 +74,14 @@ function tilesFor(board: Board, state: GameState): Tile[] {
 
   const { setback } = board;
   if (state.turn < board.setbackStrikes) {
-    const risk = isExposed(board, state) ? plantsAtRisk(board, state.patch) : [];
+    const risk = isExposed(board, state) ? setbackTakes(board, state) : [];
+    const strong = plantsAtRisk(board, state.patch).length > 0;
     tiles.push({
       key: 'setback',
       lesson: setback.id,
       icon: setback.icon,
       title: `${setback.name} ${inTurns(board.setbackStrikes)}`,
-      text: state.isProtected ? 'You are ready for it' : risk.length > 0 ? `At risk: ${names(board, risk)}` : `It ${setback.does}`,
+      text: state.isProtected ? 'You are ready for it' : risk.length > 0 ? `At risk: ${names(board, risk)}` : strong ? 'Your plants are strong enough' : `It ${setback.does}`,
       takes: risk,
       action: setback.protect && !state.isProtected ? { label: setback.protect.label, move: { type: 'protect' } } : undefined,
     });
@@ -101,7 +104,9 @@ export function Land({ board, state, onMove, only }: { board: Board; state: Game
     <section aria-label="Look after the land" className={`grid gap-1.5 ${tiles.length > 1 ? 'grid-cols-2' : ''}`}>
       {tiles.map(({ key, lesson, species, icon, title, text, takes = [], urgent, action }) => {
         const leaving = dependOn(board, state.patch, takes).length;
-        const impact = leaving > 0 ? `${leaving} animal${leaving === 1 ? '' : 's'} would leave with ${takes.length === 1 ? 'it' : 'them'}` : null;
+        // A setback already names what it would take
+        const taken = key === 'setback' || takes.length === 0 ? null : `${names(board, takes)} would go`;
+        const impact = [taken, leaving > 0 && `${leaving} animal${leaving === 1 ? '' : 's'} would lose ${leaving === 1 ? 'its' : 'their'} food`].filter(Boolean).join(', and ') || null;
         const look = `flex flex-col rounded-lg border px-2 py-1.5 text-left text-xs leading-4 ${urgent ? 'border-red-300 bg-red-50 text-red-900' : 'border-stone-200 bg-white text-stone-700'}`;
         const words = (
           <>

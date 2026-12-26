@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDataset } from '../hooks/useDataset';
 import {
-  AWAY_COST, COST_PER_STEP, COVER_POINTS, CULL_COST, CULL_SIZE, FENCE_COST, HELD_BONUS, HERD_EATS, HERD_GROWS_EVERY, PROTECT_COST,
+  AWAY_COST, COST_PER_STEP, COVER_POINTS, CULL_COST, CULL_SIZE, GROWS_IN, MOST_STRENGTH, FENCE_COST, HELD_BONUS, HERD_EATS, HERD_GROWS_EVERY, PROTECT_COST,
   KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, REGROWS_AFTER, STEP_POINTS, SWAP_COST, THREATENED_BONUS, TURNS, VOLUNTEER_COST, WISH_BONUS,
   atLevel, canDo, chainSteps, dailySeed, effortPerTurn, isOver, nameOf, play, priceOf, replay, startGame, startingEffort, totalOf,
 } from '../lib/game';
@@ -302,8 +302,8 @@ export default function PlayPage() {
               . It takes a minute.
             </p>
             <p>
-              You have {TURNS} turns. In each one, spend your effort on as much as you like, then <strong>end the turn</strong>: the deer
-              eat, invasive plants spread, and you gain new effort. What you don't spend is kept.
+              You have {TURNS} turns. In each one, spend your effort on as much as you like, then <strong>end the turn</strong>: plants grow,
+              deer eat, invasive plants spread, and you gain new effort. What you don't spend is kept.
             </p>
             <p className="font-medium text-stone-800">Bring species in</p>
             <ul className="list-disc pl-5">
@@ -319,14 +319,24 @@ export default function PlayPage() {
               <li>An animal costs 1 less for each extra food your patch has for it, so plant what it eats first.</li>
               <li><strong>New cards</strong> cost {SWAP_COST}. <strong>Read more</strong> is free, and <strong>Undo</strong> takes back your last move.</li>
             </ul>
+            <p className="font-medium text-stone-800">Let them grow strong</p>
+            <ul className="list-disc pl-5">
+              <li>
+                Every species has up to {MOST_STRENGTH} dots of <strong>strength</strong>. A new one has 1. A plant left in peace roots after {GROWS_IN[0]} turns, with 2 dots,
+                and matures after {GROWS_IN[1]} more.
+              </li>
+              <li><strong>Only a rooted plant feeds a newcomer</strong>, so plant early.</li>
+              <li>Harm takes dots. With none left, a species is gone.</li>
+              <li>An animal grows stronger when it has two foods here. Without what it needs it loses a dot a turn, then leaves.</li>
+            </ul>
             <p className="font-medium text-stone-800">Look after the land</p>
             <ul className="list-disc pl-5">
               <li>
-                <strong>Deer</strong> increase by one every {HERD_GROWS_EVERY} turns. From {HERD_EATS[0]} deer they eat a plant each turn, from {HERD_EATS[1]} two,
+                <strong>Deer</strong> increase by one every {HERD_GROWS_EVERY} turns. From {HERD_EATS[0]} deer they bite a dot off a plant each turn, from {HERD_EATS[1]} off two,
                 starting with those they like best. Reduce the herd by {CULL_SIZE} for {CULL_COST}, or tap a plant to fence it for {FENCE_COST}.
               </li>
               <li>
-                <strong>Invasive plants</strong> come twice. They smother certain plants and spread each turn, and the longer you wait the more
+                <strong>Invasive plants</strong> come twice. They take a dot a turn from certain plants and spread each turn, and the longer you wait the more
                 it takes to pull them out. A pulled plant is back after {REGROWS_AFTER} turns, unless you add a plant to take its place. With {HERD_EATS[0]} deer or more it
                 takes two.
               </li>
@@ -348,13 +358,13 @@ export default function PlayPage() {
               <li>Each link between two species: 1.</li>
               <li>A pillar of your patch: {PILLAR_BONUS}. That is a species with {PILLAR_LINKS} links here, or {KEYSTONE_LINKS} for a keystone species such as white oak.</li>
               <li>A threatened species: {THREATENED_BONUS} extra.</li>
-              <li>If the setback strikes and no animal has to leave: {HELD_BONUS}. Not if you paid to stop it.</li>
+              <li>If the setback strikes and takes nothing: {HELD_BONUS}. After blight, that means every animal still has food. Not if you paid to stop it.</li>
               <li>The wish of the day, if it is true at the end: {WISH_BONUS}. {level === 'hard' ? 'On Hard it is not always possible.' : 'It is always possible.'}</li>
               <li>Each step an invasive plant has spread: {COVER_POINTS} less, until it is out.</li>
               <li>When a species goes, its points and its links go too.</li>
             </ul>
             <p>
-              An animal that loses what it needs leaves, which can make others leave too, so give them more than one source.
+              When an animal leaves, others that live on it can go hungry too, so give them more than one source.
               Select a species in your patch to see its links.
             </p>
             <p className="font-medium text-stone-800">What is real, and what is made up</p>

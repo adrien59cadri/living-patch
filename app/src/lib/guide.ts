@@ -34,16 +34,16 @@ export function guideBoard(species: Species[], symbiosis: Symbiosis[]): Board | 
 }
 
 /** What the player learns, in order. */
-export const GUIDE_STEPS = ['plant', 'eater', 'end', 'hunter', 'end again', 'deer'] as const;
+export const GUIDE_STEPS = ['plant', 'end', 'end again', 'eater', 'hunter', 'deer'] as const;
 export type GuideStep = (typeof GUIDE_STEPS)[number];
 
 /** Worked out from the game itself, so it can't get out of step with it. Null once all is done. */
 export function guideStep(board: Board, state: GameState): GuideStep | null {
   const [plant, eater, hunter] = GUIDE_CHAIN.map(id => state.patch.includes(id));
   if (!plant) return 'plant';
-  if (!eater) return 'eater';
   if (state.turn === 0) return 'end';
-  if (!hunter) return 'hunter';
   if (state.turn === 1) return 'end again';
+  if (!eater) return 'eater';
+  if (!hunter) return 'hunter';
   return eatenNext(board, state).length > 0 ? 'deer' : null;
 }

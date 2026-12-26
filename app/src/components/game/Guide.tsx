@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { FENCE_COST, HERD_EATS, TURNS, WISH_BONUS, canDo, costOf, linksOf, nameOf, play, priceOf, startGame, totalOf } from '../../lib/game';
+import { FENCE_COST, GROWS_IN, HERD_EATS, TURNS, WISH_BONUS, canDo, nameOf, play, priceOf, startGame, totalOf } from '../../lib/game';
 import type { Board, Move } from '../../lib/game';
 import { GUIDE_CHAIN, GUIDE_START, GUIDE_STEPS, guideStep } from '../../lib/guide';
 import type { GuideStep } from '../../lib/guide';
@@ -22,17 +22,16 @@ export function Guide({ board, onDone }: Props) {
   const [plant, eater, hunter] = GUIDE_CHAIN.map(id => nameOf(board, id));
   const [tree, resident] = GUIDE_START.map(id => nameOf(board, id));
   const step = guideStep(board, state);
-  const priceTo = (id: string) => costOf(board, state.patch, id).total;
 
   const words: Record<GuideStep, ReactNode> = {
     plant: <>Everything starts with plants. <strong>Add {plant}</strong>: it costs 1 effort, and look who is waiting for it.</>,
-    eater: <>Now the {eater} has food here. <strong>Add {eater}</strong>. You can do as much in a turn as you have effort for.</>,
-    end: <>The {hunter} hunts the {eater}, but it costs {priceTo(GUIDE_CHAIN[2])} and you have {state.effort}. <strong>End the turn</strong> to gain more.</>,
-    hunter: <>Now you can afford it. <strong>Add {hunter}</strong>: the higher in the food chain, the more points.</>,
-    'end again': <>A food chain of three! Your effort is used up, so <strong>end the turn</strong>. Keep an eye on the deer.</>,
+    end: <>A new plant has one dot of strength. It takes {GROWS_IN[0]} turns to root, and only then can the {eater} live on it. <strong>End the turn</strong>: you gain effort as well.</>,
+    'end again': <>One more turn. Plants grow by themselves when they are left in peace. <strong>End the turn</strong> again.</>,
+    eater: <>Two dots: the {plant} has rooted. <strong>Add {eater}</strong>. You can do as much in a turn as you have effort for.</>,
+    hunter: <>The {hunter} hunts the {eater}, so it can come right away. <strong>Add {hunter}</strong>: the higher in the food chain, the more points.</>,
     deer: (
       <>
-        There are {HERD_EATS[0]} deer now, and they will eat the {tree}. Then the {resident} would have nothing to eat and leave.{' '}
+        A food chain of three! But there are {HERD_EATS[0]} deer now, and each turn they bite a dot off the {tree}. With none left it is gone, and the {resident} has nothing to eat.{' '}
         <strong>Reduce the herd</strong>, or <strong>tap the {tree} to fence it</strong>.
       </>
     ),
@@ -74,7 +73,7 @@ export function Guide({ board, onDone }: Props) {
       </section>
       {step === 'deer' && <Land board={board} state={state} onMove={move} only={['deer']} />}
       <WebView board={board} state={state} fresh={fresh} selected={selected} onSelect={setSelected} />
-      {selected && linksOf(board, state.patch, selected).length > 0 && (
+      {selected && state.patch.includes(selected) && (
         <div className="rounded-lg bg-stone-100 p-3 text-sm text-stone-800">
           <Details board={board} state={state} id={selected} />
           {fence && priceOf(board, state, fence) !== null && (

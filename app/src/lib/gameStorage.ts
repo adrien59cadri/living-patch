@@ -3,8 +3,8 @@ import type { Step } from './shareCode';
 import { isLevel } from './levels';
 import type { LevelId } from './levels';
 
-// v8: invasive plants can grow back, so older scores can't be compared
-export const RULES_VERSION = 8;
+// v9: species have strength, so older scores can't be compared
+export const RULES_VERSION = 9;
 const BEST_KEY = `living-patch-game-v${RULES_VERSION}`;
 const PROGRESS_KEY = `living-patch-game-progress-v${RULES_VERSION}`;
 
@@ -69,7 +69,7 @@ export const saveLevel = (id: LevelId) => write(LEVEL_KEY, { id });
 
 const GUIDE_KEY = 'living-patch-game-guide';
 // Scores and games from every version so far. Someone who has any has played before
-const PLAYED_BEFORE = [BEST_KEY, PROGRESS_KEY, ...[1, 2, 3, 4, 5, 6, 7].flatMap(v => [`living-patch-game-v${v}`, `living-patch-game-progress-v${v}`])];
+const PLAYED_BEFORE = [BEST_KEY, PROGRESS_KEY, ...[1, 2, 3, 4, 5, 6, 7, 8].flatMap(v => [`living-patch-game-v${v}`, `living-patch-game-progress-v${v}`])];
 
 /** True until someone has played, or finished or skipped the guided game. */
 export const isNewPlayer = (): boolean => !read(GUIDE_KEY).done && PLAYED_BEFORE.every(key => Object.keys(read(key)).length === 0);

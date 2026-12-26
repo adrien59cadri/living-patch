@@ -30,23 +30,28 @@ export function Risks({ board, state, id }: { board: Board; state: GameState; id
   );
 }
 
-/** The warning above the cards. Opens to say what goes, why, and who leaves because of it. */
+/** The warning above the cards. Opens to say what goes, why, and who leaves or goes hungry because of it. */
 export function Forecast({ board, state }: { board: Board; state: GameState }) {
-  const causes = forecast(board, state);
-  if (causes.length === 0) return null;
-  const losing = causes.reduce((sum, c) => sum + 1 + c.leaves.length, 0);
+  const { goes, hungry } = forecast(board, state);
+  if (goes.length === 0 && hungry.length === 0) return null;
+  const losing = goes.reduce((sum, c) => sum + 1 + c.leaves.length, 0);
+  const parts = [
+    losing > 0 && (losing === 1 ? '1 species goes' : `${losing} species go`),
+    hungry.length > 0 && `${hungry.length} go${hungry.length === 1 ? 'es' : ''} hungry`,
+  ].filter(Boolean).join(', ');
   return (
     <details className="mb-1 text-xs text-red-900">
       <summary className="cursor-pointer py-1 font-semibold">
-        If you end the turn now, {losing === 1 ? '1 species goes' : `${losing} species go`}: <span className="underline">why?</span>
+        If you end the turn now, {parts}: <span className="underline">why?</span>
       </summary>
       <ul className="max-h-40 space-y-1.5 overflow-y-auto rounded-lg border border-red-300 bg-red-50 p-2">
-        {causes.map(({ id, cause, leaves }) => (
+        {goes.map(({ id, cause, leaves }) => (
           <li key={id}>
             <p className="font-semibold">{cause}.</p>
             {leaves.length > 0 && <ul className="ml-3">{leaves.map(l => <li key={l.id}>→ {nameOf(board, l.id)} leaves: {l.why}.</li>)}</ul>}
           </li>
         ))}
+        {hungry.map(({ id, why }) => <li key={id}><strong>{nameOf(board, id)} gets weaker</strong>: {why}.</li>)}
       </ul>
     </details>
   );

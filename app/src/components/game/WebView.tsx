@@ -1,7 +1,8 @@
-import { STEP_POINTS, chainSteps, dangersOf, linksOf, nameOf, pillarsOf } from '../../lib/game';
+import { STEP_POINTS, chainSteps, dangersOf, linksOf, nameOf, pillarsOf, strengthOf } from '../../lib/game';
 import type { Board, GameState } from '../../lib/game';
 import { ROW_HEIGHT, layoutWeb } from '../../lib/webLayout';
 import { Photo } from './Photo';
+import { Dots } from './Strength';
 
 const STEP_NAMES = ['Plants and fungi', 'Eat plants', 'Hunters', 'Top hunters'];
 const BAND_COLORS = ['bg-emerald-100', 'bg-lime-50', 'bg-sky-50', 'bg-indigo-50'];
@@ -87,15 +88,16 @@ export function WebView({ board, state, fresh, selected, onSelect }: Props) {
                   {danger.icon}
                 </span>
               )}
+              <Dots dots={strengthOf(state, id)} className="absolute bottom-0 left-1/2 -translate-x-1/2 rounded-full bg-white px-1 py-[2px] ring-1 ring-stone-300" />
               {pillars.has(id) && (
-                <span aria-hidden="true" className="absolute -bottom-1 -right-3 rounded-full bg-emerald-800 px-1.5 text-[11px] font-bold leading-4 text-white ring-1 ring-white">
+                <span aria-hidden="true" className="absolute bottom-3 -right-4 rounded-full bg-emerald-800 px-1.5 text-[11px] font-bold leading-4 text-white ring-1 ring-white">
                   ×{count}
                 </span>
               )}
               {isFenced && <span aria-hidden="true" className="absolute -left-2 -top-1 text-sm leading-none">🛡️</span>}
             </span>
             <span className="line-clamp-2 rounded bg-white/70 px-0.5 text-center text-[11px] leading-[13px] text-stone-900">{nameOf(board, id)}</span>
-            <span className="sr-only">, {count} link{count === 1 ? '' : 's'}{pillars.has(id) ? ', a pillar of your patch' : ''}{danger ? `, ${danger.text}` : ''}{isFenced ? ', fenced' : ''}</span>
+            <span className="sr-only">, strength {strengthOf(state, id)} of 3, {count} link{count === 1 ? '' : 's'}{pillars.has(id) ? ', a pillar of your patch' : ''}{danger ? `, ${danger.text}` : ''}{isFenced ? ', fenced' : ''}</span>
           </button>
         );
       })}
