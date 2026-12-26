@@ -113,6 +113,21 @@ test('the wish of the day says what to do and how it is going', async ({ page })
   await expect(page.getByText(/\+10 at the end/)).toBeVisible();
 });
 
+test('a quiet icon opens what is real behind the game, with sources', async ({ page }) => {
+  await page.goto('/#/play');
+  await page.getByRole('button', { name: 'Learn more: Why deer matter' }).click();
+  const sheet = page.getByRole('dialog', { name: 'Why deer matter' });
+  await expect(sheet.getByText('In real life')).toBeVisible();
+  await expect(sheet.getByRole('link', { name: 'Pennypack Trust story map' })).toBeVisible();
+  await sheet.getByRole('button', { name: 'Back to the game' }).click();
+  await expect(sheet).toBeHidden();
+  await expect(page.getByText('Turn 1 of 16')).toBeVisible();
+
+  await page.getByText('How to play').click();
+  await page.getByRole('button', { name: 'Keystones and pillars' }).click();
+  await expect(page.getByRole('dialog', { name: 'Keystones and pillars' })).toBeVisible();
+});
+
 test('points are shown after a move, not before', async ({ page }) => {
   await page.goto('/#/play');
   await expect(page.getByRole('region', { name: 'Choose one' })).not.toContainText('point');

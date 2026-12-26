@@ -33,6 +33,7 @@ A game is 16 turns and about 40 decisions.
    **Undo** takes back the last move, once, so slips are safe but the cards to come stay a secret.
 4. **End the turn**, and the land has its own:
    - Invasive plants each smother one plant for every step they have spread, then spread one more, up to 3
+   - A plant that was pulled out is back after 4 turns, unless a plant was added since. With 3 deer or more it takes two
    - Deer eat: nothing below 3, one plant from 3, two from 5. They take those they like best first, then the most recently planted
    - The herd grows by one every second turn, up to 6
    - You gain 4 effort, plus 1 for each volunteer group. Effort you don't spend is kept
@@ -101,7 +102,7 @@ Six steps by the creek: add cattail, add the muskrat that eats it, end the turn 
 | Each step an invasive plant has spread, until it is out | −2 |
 
 - **Plants score nothing alone.** They are the investment.
-- **Pillars reward depth.** A few species that many others depend on are worth more than many loose ones, and losing one hurts. White oak, red oak, black cherry and meadow vole are the most common, without having been picked by hand. They make up about 16% of the best scores.
+- **Pillars reward depth.** A few species that many others depend on are worth more than many loose ones, and losing one hurts. White oak, red oak, black cherry and meadow vole are the most common, without having been picked by hand. They make up about 14% of the best scores.
 - **Keystone and well connected are two things.** A keystone species changes a lot for others; that is a judgement recorded in the data, with a reason. Links are only counted. The two overlap, but [links alone are a weak guide to which species matter most](https://pmc.ncbi.nlm.nih.gov/articles/PMC5008267/). So links earn the reward, and keystones earn it sooner. For plants the overlap is strong: [about 14% of plant genera support over 90% of moths and butterflies](https://pmc.ncbi.nlm.nih.gov/articles/PMC7666120/).
 - **Moments**: points float up as they are earned, longer chains and a patch that holds get their own message, and stars fill in along the way.
 - **Stars**: at 35%, 60% and 85% of the best score a search can find for that puzzle, so every day is fair.
@@ -132,6 +133,12 @@ Players should always know why they did well or badly, but only after the fact. 
 - **Before a loss**: each danger says how many animals would leave with the plants it takes, a line above the cards says how many species go if the turn ends now, and tapping a species says who depends on it. Losses are announced in full. What a move would earn is not.
 - **At any time**: the game log, with the score by source and every turn so far. It can be copied.
 - **At the end**: the same table next to the best game found, what that game reached, and one tip about what cost the most. Not how it was done, so there is a reason to try again.
+
+## Learning from it
+The game should teach without getting in the way. A small ⓘ on each part of the land opens a note in three parts: what happens in real life, what the game makes up, and the sources. The same notes are listed at the end of How to play. They are in `app/src/lib/lessons.ts`.
+
+- **Quiet**: never opened for the player, no points for reading.
+- **Honest**: every fact has a source that was checked, and every note says what is simplified. No source, no fact.
 
 ## Art style: flat paper cut-outs
 Chosen because it is easy to keep consistent, needs no artist, and loads fast on a phone.
@@ -164,7 +171,7 @@ Not done yet: land shapes behind the web, shapes in place of the emoji for land 
 | Looking after the land | Only adding species scores under half of what looking after the land does. Small herd and fences stay within 25% of each other |
 | Ways of playing | No single style is best alone on half the days, and suiting the day beats any one style by over 5% (measured: 7%) |
 
-Also check by simulation that planning a few turns ahead beats random play. With these numbers, over 60 days: only adding species 18 points, also pulling out invasive plants 30, and also managing the deer and inviting volunteers 71 (small herd) or 74 (fences). The computer's best is about 99.
+Also check by simulation that planning a few turns ahead beats random play. With these numbers, over 60 days: only adding species 15 points, also pulling out invasive plants 28, and also managing the deer and inviting volunteers 69 (small herd) or 67 (fences). The computer's best is about 99.
 
 ## What we tried
 - **Resting a third of the species each day**: more variety, but it hid the species that matter most here. Dropped.
@@ -176,6 +183,7 @@ Also check by simulation that planning a few turns ahead beats random play. With
 - **A herd that grows every turn**: nearly all effort went to deer.
 - **Showing points on cards, or a preview of what a move would do**: dropped, because it takes away the puzzle.
 - **"Finish with 1 deer or fewer" as a wish**: it could be bought on the last turn. "Never more than 3" lasts all game.
+- **Invasive plants that stayed out for good once pulled**: easy, and not true to life. Replanting now matters, and more so where deer eat. That fits [a study in Maryland and Virginia](https://doi.org/10.1093/aobpla/plx046) and [seven years of repeated removal at Penn State](https://www.psu.edu/news/research/story/native-forest-plants-rebound-when-invasive-shrubs-are-removed). The numbers are ours.
 - **Earthworms**: mostly introduced here, and the game leaves introduced species out.
 
 ## Places

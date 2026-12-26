@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDataset } from '../hooks/useDataset';
 import {
   AWAY_COST, COST_PER_STEP, COVER_POINTS, CULL_COST, CULL_SIZE, EFFORT_PER_TURN, FENCE_COST, HELD_BONUS, HERD_EATS, HERD_GROWS_EVERY, PROTECT_COST,
-  KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, STARTING_EFFORT, STEP_POINTS, SWAP_COST, THREATENED_BONUS, TURNS, VOLUNTEER_COST, WISH_BONUS,
+  KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, REGROWS_AFTER, STARTING_EFFORT, STEP_POINTS, SWAP_COST, THREATENED_BONUS, TURNS, VOLUNTEER_COST, WISH_BONUS,
   canDo, chainSteps, dailySeed, isOver, nameOf, play, priceOf, replay, startGame, totalOf,
 } from '../lib/game';
 import type { Move, Puzzle } from '../lib/game';
@@ -23,6 +23,9 @@ import { ScoreBar } from '../components/game/ScoreBar';
 import type { Gain } from '../components/game/ScoreBar';
 import { MovePoints, ScoreTable, TurnList } from '../components/game/Points';
 import { movesOf } from '../lib/points';
+import { LearnMore } from '../components/game/LearnMore';
+import { LESSONS } from '../lib/lessons';
+import type { LessonId } from '../lib/lessons';
 import { WishLine } from '../components/game/WishLine';
 import { WebView } from '../components/game/WebView';
 
@@ -268,7 +271,8 @@ export default function PlayPage() {
               </li>
               <li>
                 <strong>Invasive plants</strong> come twice. They smother certain plants and spread each turn, and the longer you wait the more
-                it takes to pull them out.
+                it takes to pull them out. A pulled plant is back after {REGROWS_AFTER} turns, unless you add a plant to take its place. With {HERD_EATS[0]} deer or more it
+                takes two.
               </li>
               <li>
                 <strong>A setback</strong> comes once, late in the game. You can stop a flood or a drought for {PROTECT_COST}.
@@ -296,6 +300,10 @@ export default function PlayPage() {
               An animal that loses what it needs leaves, which can make others leave too, so give them more than one source.
               Select a species in your patch to see its links.
             </p>
+            <p className="font-medium text-stone-800">What is real, and what is made up</p>
+            <ul>
+              {(Object.keys(LESSONS) as LessonId[]).map(id => <li key={id}><LearnMore lesson={id} labelled /></li>)}
+            </ul>
           </div>
         </details>
       </div>

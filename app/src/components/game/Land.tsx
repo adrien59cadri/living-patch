@@ -1,5 +1,8 @@
-import { appetiteOf, canDo, dependOn, eatenNext, incomeOf, isExposed, nameOf, plantsAtRisk, priceOf, smotheredNext } from '../../lib/game';
+import { appetiteOf, canDo, dependOn, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, smotheredNext } from '../../lib/game';
 import { ACTION_STYLE } from './actionStyle';
+import { LearnMore } from './LearnMore';
+import type { LessonId } from '../../lib/lessons';
+import type { Species } from '../../types';
 import type { Board, GameState, Move } from '../../lib/game';
 
 const names = (board: Board, ids: string[]) =>
@@ -7,6 +10,9 @@ const names = (board: Board, ids: string[]) =>
 
 interface Tile {
   key: string;
+  /** What there is to learn about it, and the species it is about */
+  lesson: LessonId;
+  species?: Species;
   icon: string;
   title: string;
   text: string;
@@ -23,6 +29,7 @@ function tilesFor(board: Board, state: GameState): Tile[] {
   const eaten = eatenNext(board, state);
   const tiles: Tile[] = [{
     key: 'deer',
+    lesson: 'deer',
     icon: '🦌',
     title: `${state.herd} deer`,
     text: eaten.length > 0 ? `Will eat ${names(board, eaten)}`
@@ -37,6 +44,8 @@ function tilesFor(board: Board, state: GameState): Tile[] {
     const smothered = smotheredNext(board, state).filter(s => s.by.species.id === species.id).map(s => s.id);
     tiles.push({
       key: species.id,
+      lesson: 'invasive',
+      species,
       icon: '🌿',
       title: nameOf(board, species.id),
       text: smothered.length > 0 ? `Will smother ${names(board, smothered)}` : 'Spreading, and costs you points',
@@ -45,9 +54,20 @@ function tilesFor(board: Board, state: GameState): Tile[] {
       action: { label: 'Pull out', move: { type: 'pull', id: species.id } },
     });
   }
+  for (const [id, { back, planted }] of Object.entries(state.regrowing)) {
+    const more = nativesNeeded(state.herd) - planted;
+    tiles.push({
+      key: id,
+      lesson: 'invasive',
+      species: board.speciesById.get(id) ?? board.invaders.find(i => i.species.id === id)?.species,
+      icon: '🌱',
+      title: `${nameOf(board, id)}: out`,
+      text: more > 0 ? `Back ${inTurns(back)}. Add ${more} plant${more === 1 ? '' : 's'} to stop it` : 'Natives are taking its place',
+    });
+  }
   const coming = board.invaders.find(i => i.arrives > state.turn);
   if (coming && here.length === 0) {
-    tiles.push({ key: coming.species.id, icon: '🌿', title: nameOf(board, coming.species.id), text: `Invades ${inTurns(coming.arrives)}. Smothers ${names(board, coming.targets)}` });
+    tiles.push({ key: coming.species.id, lesson: 'invasive', species: coming.species, icon: '🌿', title: nameOf(board, coming.species.id), text: `Invades ${inTurns(coming.arrives)}. Smothers ${names(board, coming.targets)}` });
   }
 
   const { setback } = board;
@@ -55,6 +75,7 @@ function tilesFor(board: Board, state: GameState): Tile[] {
     const risk = isExposed(board, state) ? plantsAtRisk(board, state.patch) : [];
     tiles.push({
       key: 'setback',
+      lesson: setback.id,
       icon: setback.icon,
       title: `${setback.name} ${inTurns(board.setbackStrikes)}`,
       text: state.isProtected ? 'You are ready for it' : risk.length > 0 ? `At risk: ${names(board, risk)}` : `It ${setback.does}`,
@@ -64,6 +85,7 @@ function tilesFor(board: Board, state: GameState): Tile[] {
   }
   tiles.push({
     key: 'volunteers',
+    lesson: 'volunteers',
     icon: '🙋',
     title: state.volunteers === 0 ? 'No volunteers yet' : `${state.volunteers} volunteer group${state.volunteers === 1 ? '' : 's'}`,
     text: `You gain ${incomeOf(state)} effort a turn`,
@@ -77,18 +99,21 @@ export function Land({ board, state, onMove, only }: { board: Board; state: Game
   const tiles = tilesFor(board, state).filter(tile => !only || only.includes(tile.key));
   return (
     <section aria-label="Look after the land" className={`grid gap-1.5 ${tiles.length > 1 ? 'grid-cols-2' : ''}`}>
-      {tiles.map(({ key, icon, title, text, takes = [], urgent, action }) => {
+      {tiles.map(({ key, lesson, species, icon, title, text, takes = [], urgent, action }) => {
         const leaving = dependOn(board, state.patch, takes).length;
         const impact = leaving > 0 ? `${leaving} animal${leaving === 1 ? '' : 's'} would leave with ${takes.length === 1 ? 'it' : 'them'}` : null;
         const look = `flex flex-col rounded-lg border px-2 py-1.5 text-left text-xs leading-4 ${urgent ? 'border-red-300 bg-red-50 text-red-900' : 'border-stone-200 bg-white text-stone-700'}`;
         const words = (
           <>
-            <span className="font-semibold"><span aria-hidden="true">{icon}</span> {title}</span>
+            <span className="flex items-start justify-between gap-1">
+              <span className="font-semibold"><span aria-hidden="true">{icon}</span> {title}</span>
+              <LearnMore lesson={lesson} species={species} />
+            </span>
             <span className="line-clamp-2">{text}</span>
             {impact && <span className="font-semibold text-red-800">{impact}</span>}
           </>
         );
-        if (!action) return <p key={key} className={look}>{words}</p>;
+        if (!action) return <div key={key} className={look}>{words}</div>;
         const price = priceOf(board, state, action.move) ?? 0;
         return (
           <div key={key} className={look}>

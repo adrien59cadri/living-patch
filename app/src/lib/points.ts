@@ -13,7 +13,7 @@ export interface PointLine {
   points: number | null;
 }
 
-type Patch = Pick<GameState, 'patch' | 'held' | 'wished' | 'cover'>;
+type Patch = Pick<GameState, 'patch' | 'held' | 'wished' | 'cover'> & Partial<Pick<GameState, 'regrowing'>>;
 
 /** "Cattail, Muskrat and 2 more" */
 function listed(names: string[], most = 3): string {
@@ -74,7 +74,7 @@ export function pointLines(board: Board, before: Patch, after: Patch, why = new 
 
   for (const { species } of board.invaders) {
     const spread = (after.cover[species.id] ?? 0) - (before.cover[species.id] ?? 0);
-    if (spread !== 0) lines.push({ points: -spread * COVER_POINTS, text: `${name(species.id)} ${after.cover[species.id] ? (spread === after.cover[species.id] ? 'has invaded' : 'spread') : 'is out'}` });
+    if (spread !== 0) lines.push({ points: -spread * COVER_POINTS, text: `${name(species.id)} ${after.cover[species.id] ? (spread === after.cover[species.id] ? (before.regrowing?.[species.id] ? 'grew back, because too little was planted in its place' : 'has invaded') : 'spread') : 'is out'}` });
   }
 
   if (after.held && !before.held) lines.push({ points: HELD_BONUS, text: `${board.setback.name} came, and no animal had to leave` });
@@ -114,8 +114,8 @@ export function explainMove(board: Board, before: GameState, after: GameState, m
   return [
     ...pointLines(board, before, after, new Map(lost.map(l => [l.id, l.reason]))),
     ...(note ? [{ text: note, points: null }] : []),
-    // An invasive plant arriving costs points, so it has its own line already
-    ...after.news.filter(line => !line.includes('has invaded')).map(line => ({ text: line.replace(/\.$/, ''), points: null })),
+    // An invasive plant arriving or growing back costs points, so it has its own line already
+    ...after.news.filter(line => !line.includes('has invaded') && !line.includes('grew back')).map(line => ({ text: line.replace(/\.$/, ''), points: null })),
   ];
 }
 
