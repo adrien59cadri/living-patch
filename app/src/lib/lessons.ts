@@ -2,7 +2,7 @@
  * What is real behind each part of the game, for those who want to know. Every fact has a source that was
  * checked, and every lesson says what the game makes up. Shown only when asked for.
  */
-export type LessonId = 'deer' | 'invasive' | 'pest' | 'runaway' | 'flood' | 'drought' | 'blight' | 'volunteers' | 'pond' | 'keystone' | 'foodweb';
+export type LessonId = 'deer' | 'invasive' | 'pest' | 'runaway' | 'flood' | 'drought' | 'blight' | 'volunteers' | 'pond' | 'boxes' | 'keystone' | 'foodweb';
 
 export interface Lesson {
   icon: string;
@@ -121,6 +121,22 @@ export const LESSONS: Record<LessonId, Lesson> = {
     real: ['People really do this: volunteers clear invasive plants and look after trees along the Pennypack.'],
     game: 'Effort stands for time, money and hands. The numbers are game rules.',
     sources: [{ title: '6abc: volunteers on the Pennypack', url: 'https://6abc.com/post/earth-day-trees-nature-forest/10495848/' }],
+  },
+  boxes: {
+    icon: '🪺',
+    title: 'Holes and nest boxes',
+    real: [
+      'Many birds nest in holes they cannot dig themselves. They use old woodpecker holes and hollow trees, which are lost when dead trees are cleared away.',
+      'In pine forests in the South, more hole-nesting birds bred where boxes were put up. It helped great crested flycatchers most, bluebirds and titmice a little, and Carolina wrens not at all.',
+      'Only 9% of those boxes were used for nests, so the land around a box matters too.',
+      'Pennsylvania\'s state parks put up and watch nest boxes, a programme that began with the eastern bluebird.',
+    ],
+    game: 'Every bird gets the same help from a box here, and the numbers are game rules. Real boxes also need cleaning, and a guard against predators.',
+    sources: [
+      { title: 'Study of nest boxes in southern pine forests, 2010', url: 'https://doi.org/10.1676/07-130.1' },
+      { title: 'Connecticut DEEP: nest boxes', url: 'https://portal.ct.gov/deep/wildlife/fact-sheets/nest-boxes-and-structures-for-wildlife' },
+      { title: 'Pennsylvania DCNR: cavity-nesting trails', url: 'https://www.pa.gov/agencies/dcnr/education/land-conservation-and-stewardship/cavity-nesting-trails-program.html' },
+    ],
   },
   pond: {
     icon: '🐸',

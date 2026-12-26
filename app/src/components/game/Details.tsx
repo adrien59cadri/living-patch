@@ -1,15 +1,18 @@
-import { huntersOf, isUnhunted, setbackOf, DRIVES_PEST_OUT, THRIVING_AT, birthsOf, blockerOf, countOf, dependOn, roomFor, isKeystone, linksOf, linksToBePillar, missingFor, nameOf, pestEatenBy, pestOf, unlockedBy, wouldBeHit } from '../../lib/game';
+import { HOLES_HOLD, lacksBox, huntersOf, isUnhunted, setbackOf, DRIVES_PEST_OUT, THRIVING_AT, birthsOf, blockerOf, countOf, dependOn, roomFor, isKeystone, linksOf, linksToBePillar, missingFor, nameOf, pestEatenBy, pestOf, unlockedBy, wouldBeHit } from '../../lib/game';
 import { LearnMore } from './LearnMore';
 import type { Board, GameState } from '../../lib/game';
 
 /** How many there are, and where that is heading */
 function Numbers({ board, state, id }: { board: Board; state: GameState; id: string }) {
   const births = birthsOf(board, state, id);
+  const room = roomFor(board, state, id);
+  const isShortOfHoles = lacksBox(board, state, id) && room === HOLES_HOLD;
   return (
     <p>
-      {countOf(board, state, id)} here{isUnhunted(board, state.patch, id) ? '' : `, with ${board.needs.has(id) ? 'food' : 'room'} for ${roomFor(board, state, id)}`}.{' '}
-      {births > 0 ? `${births} young next turn, before anything is eaten.` : births < 0 ? `${-births} fewer next turn: too little food.` : 'No young until there is more room.'}
+      {countOf(board, state, id)} here{isUnhunted(board, state.patch, id) ? '' : `, with ${isShortOfHoles ? 'holes to nest in' : board.needs.has(id) ? 'food' : 'room'} for ${room}`}.{' '}
+      {births > 0 ? `${births} young next turn, before anything is eaten.` : births < 0 ? `${-births} fewer next turn: too little food.` : isShortOfHoles ? 'No young without more holes, or nest boxes.' : 'No young until there is more room.'}
       {board.needs.has(id) && ` Thriving from ${THRIVING_AT}.`}
+      {state.long?.boxes?.includes(id) && ' It has nest boxes.'}
     </p>
   );
 }
@@ -23,7 +26,7 @@ export function Details({ board, state, id }: { board: Board; state: GameState; 
   const { setback } = setbackOf(board, state);
   const wears = (board.eats.get(id) ?? []).filter(p => state.patch.includes(p));
   const [threat, eats] = [pestOf(board, state, id), pestEatenBy(board, state, id)];
-  const dependants = offered ? [] : dependOn(board, state.patch, [id]);
+  const dependants = offered ? [] : dependOn(board, state, [id]);
   const missing = offered ? missingFor(board, state, id) : [];
   return (
     <div className="space-y-1">
@@ -32,7 +35,7 @@ export function Details({ board, state, id }: { board: Board; state: GameState; 
       {missing.map(need => (
         <p key={need.phrase}>
           {need.kind === 'food' ? 'Needs food: ' : "Can't live without "}
-          {need.providers.map(p => nameOf(board, p)).join(' or ')}.
+          {[...need.providers.map(p => nameOf(board, p)), ...(need.isHome && lacksBox(board, state, id) ? ['a nest box'] : [])].join(' or ')}.
         </p>
       ))}
       {links.length > 0

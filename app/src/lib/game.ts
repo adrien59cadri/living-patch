@@ -90,8 +90,12 @@ const AWAY_ODDS = 3;
 /** Playable cards the row should offer whenever the deck still has them */
 export const MIN_CHOICES = 3;
 /** Rules of a new long game. Since 2, a card moves on after a turn in which none was added.
- *  Since 3, a long game has chapters: an ending, and a pond to dig after it */
-export const LONG_RULES = 3;
+ *  Since 3, a long game has chapters: an ending, and a pond to dig after it.
+ *  Since 4, holes to nest in are few, and the player can put up boxes */
+export const LONG_RULES = 4;
+/** Natural holes are enough for this many of each species that nests in them. With boxes, only food limits it */
+export const HOLES_HOLD = 6;
+export const BOX_COST = 4;
 /** The first chapter ends with this share of the land's species in the patch, and this many turns without a loss */
 export const STANDS_WITH = 0.8;
 export const STANDS_AFTER = 5;
@@ -159,6 +163,8 @@ export interface Need {
   /** Reads as "<species> <phrase> <provider>" */
   phrase: string;
   providers: string[];
+  /** A home that another species makes, which a nest box can stand in for */
+  isHome?: boolean;
 }
 
 export interface Link {
@@ -201,6 +207,8 @@ export interface Board {
   rules?: number;
   /** The species it takes to end the first chapter. Left out in long games from before there were chapters */
   standsAt?: number;
+  /** The species that nest in holes and take boxes. Left out where the game has no boxes */
+  takesBox?: string[];
   /** Pond life that is dealt only once there is a pond */
   pondLife?: string[];
   /** The player only plants. Animals come by themselves when the patch suits them */
@@ -263,13 +271,15 @@ export interface GameState {
   long?: { wish: Wish; wishes: number; weathered: number; strikes: number; lastLoss: number; hasAdded?: boolean;
     /** The turn at which the first chapter ended, and whether the player went on after it */
     stood?: number; wentOn?: boolean;
-    hasPond?: boolean };
+    hasPond?: boolean;
+    /** The species that have boxes. They stay up when the species is lost */
+    boxes?: string[] };
   /** The events of the last move. What it did to the score is worked out in points.ts */
   news: string[];
 }
 
 export type Move =
-  | { type: 'add' | 'pull' | 'fence'; id: string }
+  | { type: 'add' | 'pull' | 'fence' | 'box'; id: string }
   | { type: 'swap' | 'cull' | 'wall' | 'hunt' | 'volunteer' | 'protect' | 'pond' | 'goOn' | 'end' };
 
 export interface Loss {
@@ -336,7 +346,7 @@ function collectNeeds(id: string, symbiosis: Symbiosis[]): Need[] {
   return [
     { kind: 'food', phrase: 'finds food in', providers: [...food] },
     ...[...critical].map(([verb, providers]): Need => ({
-      kind: 'critical', phrase: INTERACTION_VERBS[verb].label, providers: [...providers],
+      kind: 'critical', phrase: INTERACTION_VERBS[verb].label, providers: [...providers], ...(verb === 'uses_home_made_by' && { isHome: true }),
     })),
   ];
 }
@@ -591,6 +601,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     eats,
     hunters,
     ...(isLong && version >= 3 && { standsAt: Math.ceil(dealt * STANDS_WITH), pondLife }),
+    ...(isLong && version >= 4 && { takesBox: [...chosen].filter(id => byId.get(id)!.nest_boxes) }),
     ...(isLong && { isLong, setbacks: possible.map(id => SETBACKS[id]).sort((a, b) => Number(b === setback) - Number(a === setback)) }),
     speciesById: byId,
     needs: new Map([...needs].filter(([id]) => chosen.has(id)).map(([id, own]) => [
@@ -731,10 +742,21 @@ export function countOf(board: Board, state: Pick<GameState, 'count'>, id: strin
   return state.count[id] ?? (board.needs.has(id) ? NEW_ANIMALS : NEW_PLANTS);
 }
 
+/** True for a species that nests in holes and has no boxes yet */
+export const lacksBox = (board: Board, state: Pick<GameState, 'long'>, id: string) =>
+  !!board.takesBox?.includes(id) && !state.long?.boxes?.includes(id);
+
+/** Those that boxes would help now: first a card that lacks a home, then animals here that have food for more */
+export function wantBox(board: Board, state: GameState): string[] {
+  const homeless = state.row.filter(id => lacksBox(board, state, id) && missingFor(board, state, id).some(n => n.isHome));
+  const crowded = state.patch.filter(id => lacksBox(board, state, id) && countOf(board, state, id) >= HOLES_HOLD && Math.floor(foodFor(board, state, id) / FOOD_EACH) > HOLES_HOLD);
+  return [...homeless, ...crowded];
+}
+
 /** The most of a species there can ever be here. Plants from another kind of land never do as well */
 export function mostOf(board: Board, state: Pick<GameState, 'long'>, id: string): number {
   const isAway = !board.needs.has(id) && !isAtHome(board, state, id);
-  return board.room?.[id] ?? (isAway ? ROOM_AWAY : ROOM);
+  return board.room?.[id] ?? (isAway ? ROOM_AWAY : lacksBox(board, state, id) ? HOLES_HOLD : ROOM);
 }
 
 /** What hunts an animal here */
@@ -811,13 +833,13 @@ function breed(board: Board, state: GameState): GameState {
   return { ...state, count: Object.fromEntries(state.patch.map(id => [id, countOf(board, state, id) + birthsOf(board, state, id)])) };
 }
 
-export function unmetNeeds(board: Board, patch: string[], id: string): Need[] {
-  return (board.needs.get(id) ?? []).filter(need => !need.providers.some(p => patch.includes(p)));
+export function unmetNeeds(board: Board, patch: string[], id: string, boxes: string[] = []): Need[] {
+  return (board.needs.get(id) ?? []).filter(need => !need.providers.some(p => patch.includes(p)) && !(need.isHome && boxes.includes(id)));
 }
 
 /** "Can't live without milkweed" says it all; listing other foods as well would mislead */
 export function missingFor(board: Board, state: GameState, id: string): Need[] {
-  const unmet = unmetNeeds(board, state.patch, id);
+  const unmet = unmetNeeds(board, state.patch, id, state.long?.boxes);
   const critical = unmet.filter(need => need.kind === 'critical');
   return critical.length > 0 ? critical : unmet;
 }
@@ -829,7 +851,7 @@ export function blockerOf(board: Board, state: GameState, id: string): Invader |
 
 /** The patch has what this species needs, whatever it costs. */
 export function canLive(board: Board, state: GameState, id: string): boolean {
-  return !blockerOf(board, state, id) && unmetNeeds(board, state.patch, id).length === 0;
+  return !blockerOf(board, state, id) && unmetNeeds(board, state.patch, id, state.long?.boxes).length === 0;
 }
 
 /** The animals waiting nearby: the first in the pile. Only where animals come by themselves */
@@ -917,8 +939,8 @@ export function costOf(board: Board, state: Pick<GameState, 'patch' | 'long'>, i
 /** Animals in the row that could come in next if this species were added now. */
 export function unlockedBy(board: Board, state: GameState, id: string): string[] {
   return [...state.row, ...nearbyOf(board, state)].filter(other => other !== id
-    && unmetNeeds(board, state.patch, other).length > 0
-    && unmetNeeds(board, [...state.patch, id], other).length === 0);
+    && unmetNeeds(board, state.patch, other, state.long?.boxes).length > 0
+    && unmetNeeds(board, [...state.patch, id], other, state.long?.boxes).length === 0);
 }
 
 export function linksOf(board: Board, patch: string[], id: string): Link[] {
@@ -1064,6 +1086,7 @@ export function priceOf(board: Board, state: GameState, move: Move): number | nu
     case 'add': return state.row.includes(move.id) && canLive(board, state, move.id) ? costOf(board, state, move.id).total : null;
     case 'pull': return state.cover[move.id] > 0 && !board.invaders.find(i => i.species.id === move.id)?.pest ? pullCost(state.cover[move.id]) : null;
     case 'fence': return state.patch.includes(move.id) && board.browsed.has(move.id) && !state.fenced.includes(move.id) ? FENCE_COST : null;
+    case 'box': return lacksBox(board, state, move.id) && (state.patch.includes(move.id) || state.row.includes(move.id)) ? BOX_COST : null;
     case 'cull': return state.herd > 0 ? CULL_COST : null;
     case 'wall': return state.herd > 0 && !isWalled(state) ? WALL_COST : null;
     case 'hunt': return !state.isHunted ? HUNT_COST : null;
@@ -1130,10 +1153,10 @@ export function diesNext(board: Board, state: GameState): string[] {
 }
 
 /** Who here would have to leave, sooner or later, without these species. */
-export function dependOn(board: Board, patch: string[], ids: string[]): string[] {
+export function dependOn(board: Board, { patch, long }: Pick<GameState, 'patch' | 'long'>, ids: string[]): string[] {
   let left = patch.filter(p => !ids.includes(p));
   for (;;) {
-    const staying = left.filter(p => unmetNeeds(board, left, p).length === 0);
+    const staying = left.filter(p => unmetNeeds(board, left, p, long?.boxes).length === 0);
     if (staying.length === left.length) return patch.filter(p => !ids.includes(p) && !left.includes(p));
     left = staying;
   }
@@ -1149,7 +1172,7 @@ export function lostNext(board: Board, state: GameState): string[] {
   const struck = state.turn + 1 === strikes && isExposed(board, state)
     ? plantsAtRisk(board, state.patch.filter(id => !now.has(id)), setback) : [];
   const gone = [...now, ...struck];
-  return [...gone, ...dependOn(board, state.patch, gone)];
+  return [...gone, ...dependOn(board, state, gone)];
 }
 
 /** Remove species, then every animal left without something it needs, and so on. */
@@ -1163,10 +1186,10 @@ function removeFrom(board: Board, state: GameState, hit: { id: string; reason: s
   hit.forEach(({ id, reason }) => drop(id, reason));
   for (;;) {
     const present = patch;
-    const leaving = present.filter(id => unmetNeeds(board, present, id).length > 0);
+    const leaving = present.filter(id => unmetNeeds(board, present, id, state.long?.boxes).length > 0);
     if (leaving.length === 0) break;
     for (const id of leaving) {
-      const [need] = unmetNeeds(board, present, id);
+      const [need] = unmetNeeds(board, present, id, state.long?.boxes);
       // Say who it depended on, or a long chain of losses looks like it came from nowhere
       const after = need.providers.filter(p => state.patch.includes(p));
       const gone = after.map(p => nameOf(board, p));
@@ -1276,6 +1299,7 @@ export function play(board: Board, state: GameState, move: Move): GameState {
       next.cover = Object.fromEntries(Object.entries(state.cover).filter(([id]) => id !== move.id));
       next.regrowing = { ...state.regrowing, [move.id]: { back: state.turn + REGROWS_AFTER, planted: 0 } };
       break;
+    case 'box': next.long = { ...state.long!, boxes: [...(state.long!.boxes ?? []), move.id] }; break;
     case 'fence': next.fenced = [...state.fenced, move.id]; break;
     case 'cull':
       next.herd = Math.max(0, state.herd - CULL_SIZE);
@@ -1446,6 +1470,7 @@ export function movesFrom(board: Board, state: GameState): Move[] {
     ...state.row.map((id): Move => ({ type: 'add', id })),
     ...board.invaders.map((i): Move => ({ type: 'pull', id: i.species.id })),
     ...eatenNext(board, state).map((id): Move => ({ type: 'fence', id })),
+    ...[...state.row, ...state.patch].map((id): Move => ({ type: 'box', id })),
     { type: 'cull' }, { type: 'wall' }, { type: 'hunt' }, { type: 'volunteer' }, { type: 'protect' }, { type: 'pond' }, { type: 'swap' },
   ];
   return all.filter(move => canDo(board, state, move));

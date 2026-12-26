@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useDataset } from '../hooks/useDataset';
 import { LONG_RULES,
-  FENCE_COST, canDo, chainSteps, dailySeed, isOver, nameOf, priceOf, totalOf,
+  BOX_COST, FENCE_COST, canDo, chainSteps, dailySeed, isOver, nameOf, priceOf, totalOf,
 } from '../lib/game';
 import type { Board, GameState, Goal, Move } from '../lib/game';
 import { readLong, readLongBest, readMode, saveLong, saveMode, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed } from '../lib/gameStorage';
@@ -233,6 +233,15 @@ function Game({ board, goal, shelf, place, mode }: { board: Board; goal: Goal | 
               className={`${ACTION_STYLE} mt-2 px-3 py-2`}
             >
               Fence it · {FENCE_COST}
+            </button>
+          )}
+          {priceOf(board, state, { type: 'box', id: shown }) !== null && !over && !watching && (
+            <button
+              onClick={() => move({ type: 'box', id: shown })}
+              disabled={!canDo(board, state, { type: 'box', id: shown })}
+              className={`${ACTION_STYLE} mt-2 px-3 py-2`}
+            >
+              Put up nest boxes · {BOX_COST}
             </button>
           )}
         </div>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { linkWords, isUnhunted, setbackOf, SWAP_COST, THREATENED_BONUS, blockerOf, canAdd, canDo, canLive, costOf, incomeOf, isKeystone, isThreatened, linksOf, lostNext, missingFor, movesOnNext, nameOf, pestEatenBy, unlockedBy, wouldBeHit } from '../../lib/game';
+import { lacksBox, linkWords, isUnhunted, setbackOf, SWAP_COST, THREATENED_BONUS, blockerOf, canAdd, canDo, canLive, costOf, incomeOf, isKeystone, isThreatened, linksOf, lostNext, missingFor, movesOnNext, nameOf, pestEatenBy, unlockedBy, wouldBeHit } from '../../lib/game';
 import type { Board, GameState } from '../../lib/game';
 import { ACTION_STYLE } from './actionStyle';
 import { Photo } from './Photo';
@@ -12,6 +12,7 @@ function shortReason(board: Board, state: GameState, id: string): string | null 
   const [need] = missingFor(board, state, id);
   if (need) {
     const [first, ...more] = need.providers;
+    if (need.isHome && lacksBox(board, state, id)) return `Needs ${nameOf(board, first)} or a nest box`;
     return `Needs ${nameOf(board, first)}${more.length > 0 ? ` or ${more.length} other${more.length === 1 ? '' : 's'}` : ''}`;
   }
   const pest = pestEatenBy(board, state, id);
