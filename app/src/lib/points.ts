@@ -153,7 +153,7 @@ function noteOn(board: Board, before: GameState, after: GameState, move: Move): 
     case 'crew': return 'They pull out one invasive plant a turn, once it has been here for a turn';
     case 'wish': return `You wish for something else now: ${wishOf(board, after)!.text}`;
     case 'goOn': return after.long!.chapter ? openedBy(board, after.long!.chapter) : 'The land has room for more now';
-    case 'swap': return 'All cards swapped for new ones';
+    case 'swap': return before.row.length > 0 ? 'All cards swapped for new ones' : 'Other animals are nearby';
     case 'end': return isOver(after) && !after.long ? 'The game is over' : `You gained ${incomeOf(board, before)} effort${bornLine(board, before, after)}`;
   }
 }
