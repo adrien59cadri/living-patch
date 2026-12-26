@@ -39,6 +39,8 @@ export function PointList({ lines, picked, onPick }: { lines: PointLine[] } & Pi
 /** Which line is being shown in the patch */
 interface Picking { picked?: number | null; onPick?: (line: number | null) => void }
 
+const TONES = { bad: 'font-medium text-red-800', warn: 'font-medium text-amber-900', good: 'font-medium text-emerald-800', calm: '' };
+
 /** One move: what was done, what it earned or cost, and why. */
 export function MovePoints({ record, showTurn = false, picked, onPick }: { record: MoveRecord; showTurn?: boolean } & Picking) {
   return (
@@ -49,11 +51,15 @@ export function MovePoints({ record, showTurn = false, picked, onPick }: { recor
           <span className={`shrink-0 font-bold ${toneOf(record.points)}`}>{signed(record.points)} point{Math.abs(record.points) === 1 ? '' : 's'}</span>
         )}
       </p>
-      {record.chains.length > 0 ? (
+      {record.headlines ? (
         <>
-          <ul className="space-y-1">{record.chains.map(chain => <li key={chain} className="font-medium text-red-800">{chain}</li>)}</ul>
+          <ul className="space-y-1">
+            {record.headlines.map(({ icon, text, tone }) => (
+              <li key={text} className={`flex gap-2 ${TONES[tone]}`}><span aria-hidden="true" className="w-5 shrink-0 text-center">{icon}</span><span>{text}</span></li>
+            ))}
+          </ul>
           <details className="mt-1">
-            <summary className="cursor-pointer py-1 text-emerald-700">Each loss and gain</summary>
+            <summary className="cursor-pointer py-1 text-emerald-700">Everything that happened</summary>
             <PointList lines={record.lines} picked={picked} onPick={onPick} />
           </details>
         </>

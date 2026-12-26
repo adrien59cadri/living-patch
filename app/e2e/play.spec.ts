@@ -96,6 +96,8 @@ test('several things can be done in a turn, and each says what it did', async ({
   }
   await expect(page.getByText('Turn 1 of 16')).toBeVisible();
   await page.getByRole('button', { name: 'End turn' }).click();
+  await expect(move.getByRole('listitem').first()).toBeVisible();
+  await move.getByText('Everything that happened').click();
   await expect(move.getByText('You gained 4 effort')).toBeVisible();
   await expect(page.getByText('Turn 2 of 16')).toBeVisible();
 
