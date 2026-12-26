@@ -21,6 +21,7 @@
     "bundle:app": "npm run bundle:packs && cd app && npx vite build",
     "bundle:single-file": "npm run bundle:packs && cd app && VITE_SINGLE_FILE=true npx vite build --outDir dist-single-file && rm -f dist-single-file/favicon.svg",
     "postinstall": "npm --prefix app install --no-fund --no-audit && npm --prefix pack-tools install --no-fund --no-audit",
+    "check:online": "tsx pack-tools/cli/check-online.ts",
     "test:data": "cd pack-tools && npm run test:run",
     "check": "npm run pack:validate && npm run lint && npm run test && npm run test:data && npm run build",
     "fetch-images": "npm --prefix pack-tools run fetch-images --",

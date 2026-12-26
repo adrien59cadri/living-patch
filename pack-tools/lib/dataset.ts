@@ -65,6 +65,10 @@ function isSpeciesName(latinName: string): boolean {
   return latinName.includes(' ') && !/ (spp?\.?|family|order|class|phylum)$/i.test(latinName);
 }
 
+const EATS = new Set<string>(['eats', 'eats_plant', 'eats_seeds', 'eats_fruit', 'sips_nectar']);
+const EATS_PLANTS = new Set<string>(['eats_plant', 'eats_seeds', 'eats_fruit']);
+const MEAT_ONLY = new Set<string>(['carnivore', 'insectivore', 'piscivore']);
+
 /** Cross-file rules that a schema alone cannot express. */
 export function checkDataset(taxa: Taxon[], packs: Pack[], interactions: Interaction[]): { errors: string[]; warnings: string[] } {
   const errors: string[] = [];
@@ -139,8 +143,17 @@ export function checkDataset(taxa: Taxon[], packs: Pack[], interactions: Interac
   }
 
   const seenInteractions = new Set<string>();
-  for (const { verb, source, targets, regions, source_stage, target_stage } of interactions) {
+  for (const { verb, source, targets, regions, source_stage, target_stage, evidence } of interactions) {
     const what = `interactions: ${source} ${verb}`;
+    if (!evidence) errors.push(`${what} ${targets.join(', ')}: has no source. Add evidence, or leave the link out`);
+    if (EATS.has(verb)) {
+      const eater = taxonById.get(source);
+      if (eater?.ecological_role === 'producer') errors.push(`${what}: a plant does not eat`);
+      const diet = eater?.diet ?? [];
+      if (EATS_PLANTS.has(verb) && diet.length > 0 && diet.every(d => MEAT_ONLY.has(d))) {
+        warnings.push(`${what} ${targets.join(', ')}: but its diet in taxa.json is only ${diet.join(', ')}`);
+      }
+    }
     for (const region of regions) {
       const known = guides.get(region);
       if (!known) {

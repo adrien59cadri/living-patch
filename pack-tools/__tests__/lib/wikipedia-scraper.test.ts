@@ -3,7 +3,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { extractImageLink, fetchFilePageAndExtractData, fetchWikipediaPage, pageNames, scrapeSpeciesImage, userAgent } from '../../lib/wikipedia-scraper.js';
+import { extractConservationStatus, extractImageLink, fetchFilePageAndExtractData, fetchWikipediaPage, pageNames, scrapeSpeciesImage, userAgent } from '../../lib/wikipedia-scraper.js';
 
 // The scraper uses globalThis.fetch (Node 20+ built-in). Stub it per-test to
 // avoid ESM mock-hoisting issues with node-fetch.
@@ -595,5 +595,18 @@ describe('asking Wikipedia', () => {
   it('tells Wikimedia who to contact, when we say so', () => {
     expect(userAgent('https://example.org/bot')).toBe('LivingPatchBot/1.0 (https://example.org/bot)');
     expect(userAgent('')).not.toContain('()');
+  });
+});
+
+describe('extractConservationStatus', () => {
+  const page = (rating: string, system: string) =>
+    `<table class="infobox biota"><tr><th>Conservation status</th></tr><tr><td><img alt="${rating}" src="x.svg"><br>${rating} (${system})</td></tr></table>`;
+
+  it('reads an IUCN rating', () => {
+    expect(extractConservationStatus(page('Vulnerable', 'IUCN 3.1'))).toBe('VU');
+  });
+
+  it('does not take the rating of another system for one', () => {
+    expect(extractConservationStatus(page('Vulnerable', 'NatureServe'))).toBeNull();
   });
 });

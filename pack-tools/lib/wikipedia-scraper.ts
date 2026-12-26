@@ -336,6 +336,9 @@ export function extractConservationStatus(html: string): ConservationStatus | nu
       if (IUCN_TEXT_MAP[alt.toLowerCase()]) return IUCN_TEXT_MAP[alt.toLowerCase()];
     }
 
+    // Other systems (NatureServe, CITES, the US list) use the same words for their own ratings
+    if (!/IUCN/i.test(infobox.text())) return null;
+
     // Approach 2: any infobox img whose alt is a full IUCN status label
     const altImg = infobox.find('img[alt]').filter((_: number, el: any) => {
       return Boolean(IUCN_TEXT_MAP[($(el).attr('alt') ?? '').toLowerCase()]);

@@ -11,4 +11,5 @@ playwright-report/
 test-results/
 app/src/data/dataset.json
 app/public/packs/
+pack-tools/.cache/
 bundle.html

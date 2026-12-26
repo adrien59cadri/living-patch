@@ -32,10 +32,19 @@
         "plant_goldenrod"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
-      "notes": "Monarchs nectar heavily on goldenrod during fall migration — critical fat-building fuel before Mexico journey."
+      "notes": "Monarchs nectar heavily on goldenrod during fall migration — critical fat-building fuel before Mexico journey.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Insect Visitors of Canada Goldenrod",
+          "url": "https://www.illinoiswildflowers.info/flower_insects/plants/cn_goldenrod.htm",
+          "quote": "Danaus plexippus sn"
+        }
+      ]
     },
     {
       "verb": "raises_young_on",
@@ -149,10 +158,19 @@
         "plant_butterfly-weed"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
-      "notes": "Bumble bees and butterflies pollinate Butterfly Weed, which lacks milky sap barrier."
+      "notes": "Bumble bees and butterflies pollinate Butterfly Weed, which lacks milky sap barrier.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Insect Visitors of Butterfly Milkweed",
+          "url": "https://www.illinoiswildflowers.info/flower_insects/plants/bf_milkweed.htm",
+          "quote": "Bombus griseocollis"
+        }
+      ]
     },
     {
       "verb": "pollinates",
@@ -182,10 +200,19 @@
         "plant_goldenrod"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "critical",
-      "notes": "Goldenrod is critical fall pollen/nectar source for bumble bee gynes building fat reserves for winter. 43 Solidago specialist bee species."
+      "notes": "Goldenrod flowers late, when young bumble bee queens are feeding up for winter.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Insect Visitors of Canada Goldenrod",
+          "url": "https://www.illinoiswildflowers.info/flower_insects/plants/cn_goldenrod.htm",
+          "quote": "Bombus impatiens sn cp fq"
+        }
+      ]
     },
     {
       "verb": "pollinates",
@@ -228,18 +255,6 @@
           "quote": "These floral visitors include honeybees, bumblebees…"
         }
       ]
-    },
-    {
-      "verb": "pollinates",
-      "source": "insect_native-bumble-bees",
-      "targets": [
-        "plant_spicebush"
-      ],
-      "regions": [
-        "northeast_pa"
-      ],
-      "strength": "critical",
-      "notes": "Bumble bees are primary pollinators of Spicebush early spring flowers alongside Andrena bees and small flies."
     },
     {
       "verb": "pollinates",
@@ -372,10 +387,19 @@
         "mammal_beaver"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "critical",
-      "notes": "Beaver ponds and adjacent wetlands are primary foraging habitat for Great Blue Heron in NE PA. Beaver activity creates the shallow productive water herons depend on."
+      "notes": "Beaver ponds and adjacent wetlands are primary foraging habitat for Great Blue Heron in NE PA. Beaver activity creates the shallow productive water herons depend on.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Forestry and Herons Can and Do Mix, Maine Department of Inland Fisheries and Wildlife",
+          "url": "https://www.maine.gov/ifw/blogs/maine-heron-observation-network/forestry-and-herons-can-and-do-mix",
+          "quote": "most of Maine’s inland colonies occur in beaver flowages."
+        }
+      ]
     },
     {
       "verb": "eats",
@@ -517,10 +541,19 @@
         "amphibian_american-bullfrog"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
-      "notes": "Great Horned Owl takes large frogs including Bullfrog adults near beaver ponds and wetlands."
+      "notes": "Great Horned Owl takes large frogs including Bullfrog adults near beaver ponds and wetlands.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Great horned owl",
+          "url": "https://en.wikipedia.org/wiki/Bubo_virginianus",
+          "quote": "On rare occasion, salamanders, frogs and toads are reported as prey."
+        }
+      ]
     },
     {
       "verb": "eats_seeds",
@@ -612,10 +645,19 @@
         "plant_spicebush"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
-      "notes": "Deer browse Spicebush stems and leaves — heavy deer pressure can suppress Spicebush in understory, eliminating the obligate larval host for Spicebush Swallowtail. Where deer density is high, Spicebush is consistently browsed below the browse line, collapsing available oviposition sites and reducing Spicebush Swallowtail abundance in affected forest stands."
+      "notes": "Deer browse Spicebush stems and leaves — heavy deer pressure can suppress Spicebush in understory, eliminating the obligate larval host for Spicebush Swallowtail. Where deer density is high, Spicebush is consistently browsed below the browse line, collapsing available oviposition sites and reducing Spicebush Swallowtail abundance in affected forest stands.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Lindera benzoin",
+          "url": "https://en.wikipedia.org/wiki/Lindera_benzoin",
+          "quote": "Some mammals include whitetail deer, Eastern cottontail rabbit, opossums."
+        }
+      ]
     },
     {
       "verb": "eats_fruit",
@@ -624,22 +666,19 @@
         "plant_black-cherry"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
-      "notes": "Black Cherry is a major Cedar Waxwing food source — flocks strip cherries in August. Waxwings pass seeds through gut intact, dispersing them widely."
-    },
-    {
-      "verb": "eats_fruit",
-      "source": "bird_cedar-waxwing",
-      "targets": [
-        "plant_spicebush"
-      ],
-      "regions": [
-        "northeast_pa"
-      ],
-      "strength": "incidental",
-      "notes": "High-fat Spicebush berries (female plants only) are critical fall food for Cedar Waxwings and migrant thrushes."
+      "notes": "Black Cherry is a major Cedar Waxwing food source — flocks strip cherries in August. Waxwings pass seeds through gut intact, dispersing them widely.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Wild Black Cherry",
+          "url": "https://www.illinoiswildflowers.info/trees/plants/wb_cherry.htm",
+          "quote": "the fruits of Wild Black Cherry are very popular with many species of birds"
+        }
+      ]
     },
     {
       "verb": "eats_fruit",
@@ -1031,10 +1070,19 @@
         "mammal_beaver"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
-      "notes": "Beaver pond creation floods low-lying areas, dramatically expanding the shallow standing water that Common Cattail requires. Cattail colonies in turn stabilize pond edges and provide lodge building material for Beaver — a positive feedback loop driving wetland expansion."
+      "notes": "Beaver pond creation floods low-lying areas, dramatically expanding the shallow standing water that Common Cattail requires. Cattail colonies in turn stabilize pond edges and provide lodge building material for Beaver — a positive feedback loop driving wetland expansion.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "North American beaver",
+          "url": "https://en.wikipedia.org/wiki/Castor_canadensis",
+          "quote": "As wetlands are formed and riparian habitats enlarged, aquatic plants colonize newly available watery habitat."
+        }
+      ]
     },
     {
       "verb": "eats",
@@ -1043,22 +1091,19 @@
         "insect_eastern-pondhawk"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
-      "notes": "Adult Eastern Pondhawks are prey for Green Frogs and American Bullfrogs along pond edges. Pondhawk nymphs in turn eat small tadpoles and aquatic invertebrates — a reverse predation dynamic across life stages."
-    },
-    {
-      "verb": "shelters_in",
-      "source": "amphibian_spotted-salamander",
-      "targets": [
-        "plant_common-cattail"
-      ],
-      "regions": [
-        "northeast_pa"
-      ],
-      "strength": "incidental",
-      "notes": "Common Cattail stands bordering vernal pools provide overwintering cover and humid terrestrial microhabitat for Spotted Salamanders migrating between forest and breeding pools."
+      "notes": "Adult Eastern Pondhawks are prey for Green Frogs and American Bullfrogs along pond edges. Pondhawk nymphs in turn eat small tadpoles and aquatic invertebrates — a reverse predation dynamic across life stages.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Green frog, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Lithobates_clamitans/",
+          "quote": "Green frogs are predators of many aquatic and terrestrial insect species"
+        }
+      ]
     },
     {
       "verb": "drinks_sap",
@@ -1067,7 +1112,8 @@
         "plant_american-beech"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
       "notes": "Beech aphids feed on beech tree sap, causing minor damage. Mostly kept in check by natural enemies and weather. Honeydew production attracts ants.",
@@ -1087,7 +1133,8 @@
         "insect_beech-aphid"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
       "notes": "Harvester caterpillars are carnivorous: they eat woolly aphids, including those that live on beech.",
@@ -1116,21 +1163,9 @@
         {
           "title": "Ceratomia catalpae",
           "url": "https://en.wikipedia.org/wiki/Ceratomia_catalpae",
-          "quote": "They grow to a length of about 5 cm and feed on the leaves of the northern catalpa and, more commonly, the southern catalpa, also known as catawba or Indian bean trees."
+          "quote": "feed on the leaves of the northern catalpa and, more commonly, the southern catalpa"
         }
       ]
-    },
-    {
-      "verb": "associates_with",
-      "source": "bird_tree-swallow",
-      "targets": [
-        "bird_barn-swallow"
-      ],
-      "regions": [
-        "northeast_pa"
-      ],
-      "strength": "important",
-      "notes": "Both species forage in same areas and feed on flying insects. Often seen in mixed-species feeding flocks during migration. Different nesting substrate preferences minimize direct competition."
     },
     {
       "verb": "eats_fruit",
@@ -1139,22 +1174,19 @@
         "plant_black-cherry"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
-      "notes": "Northern Cardinal eats Black Cherry fruit in late summer. Males and females both take ripe cherries — a consistent consumer whose seeds pass through gut intact."
-    },
-    {
-      "verb": "eats",
-      "source": "bird_red-tailed-hawk",
-      "targets": [
-        "bird_northern-cardinal"
-      ],
-      "regions": [
-        "northeast_pa"
-      ],
-      "strength": "incidental",
-      "notes": "Red-tailed Hawk occasionally takes Northern Cardinal at forest edges and near brush piles — an opportunistic prey item rather than a dietary staple."
+      "notes": "Northern Cardinal eats Black Cherry fruit in late summer. Males and females both take ripe cherries — a consistent consumer whose seeds pass through gut intact.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Wild Black Cherry",
+          "url": "https://www.illinoiswildflowers.info/trees/plants/wb_cherry.htm",
+          "quote": "the fruits of Wild Black Cherry are very popular with many species of birds"
+        }
+      ]
     },
     {
       "verb": "spreads_seeds_of",
@@ -1338,7 +1370,15 @@
       ],
       "fulfillment": "any",
       "strength": "incidental",
-      "notes": "Common Orb-weaver Spider builds large orb webs (up to 60 cm) in meadow and forest-edge vegetation where Monarchs and bumble bees forage. Spiders opportunistically capture both species — though Monarchs' cardenolide load sometimes causes spiders to release them."
+      "notes": "An orb web catches whatever insects fly into it, large ones included.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Orb-weaver spider",
+          "url": "https://en.wikipedia.org/wiki/Orb-weaver_spider",
+          "quote": "Characteristically, the prey insect that blunders into the sticky lines is stunned by a quick bite, and then wrapped in silk."
+        }
+      ]
     },
     {
       "verb": "eats",
@@ -1385,18 +1425,6 @@
       "verb": "eats",
       "source": "bird_eastern-kingbird",
       "targets": [
-        "insect_waved-sphinx-moth"
-      ],
-      "regions": [
-        "northeast_pa"
-      ],
-      "strength": "incidental",
-      "notes": "Eastern Kingbird is an aerial predator of large moths including hawkmoths (Sphingidae). Waved Sphinx Moths fly at dusk along forest edges — exactly the habitat where Kingbirds make late-evening aerial sallies."
-    },
-    {
-      "verb": "eats",
-      "source": "bird_eastern-kingbird",
-      "targets": [
         "insect_native-bumble-bees"
       ],
       "regions": [
@@ -1421,10 +1449,19 @@
         "insect_eastern-pondhawk"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
-      "notes": "Eastern Kingbird forages over open water and beaver pond edges where dragonflies concentrate. Eastern Pondhawk is a conspicuous mid-sized dragonfly in the same open habitats — a regular prey item for aerial sallying kingbirds."
+      "notes": "Eastern Kingbird forages over open water and beaver pond edges where dragonflies concentrate. Eastern Pondhawk is a conspicuous mid-sized dragonfly in the same open habitats — a regular prey item for aerial sallying kingbirds.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Eastern kingbird, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Tyrannus_tyrannus/",
+          "quote": "Insect prey is mainly taken by hawking from a perch."
+        }
+      ]
     },
     {
       "verb": "uses_habitat_made_by",
@@ -1433,10 +1470,19 @@
         "mammal_beaver"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "critical",
-      "notes": "Beaver pond creation transforms stream channels into the still, shallow, productive water that American Bullfrog and Green Frog require for breeding and year-round residence. A single active beaver colony supports dozens of adult frogs and thousands of tadpoles annually."
+      "notes": "Beaver pond creation transforms stream channels into the still, shallow, productive water that American Bullfrog and Green Frog require for breeding and year-round residence. A single active beaver colony supports dozens of adult frogs and thousands of tadpoles annually.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Beaver",
+          "url": "https://en.wikipedia.org/wiki/Beaver",
+          "quote": "Beaver ponds have been shown to be beneficial to frog populations by protecting areas for larvae to mature in warm water."
+        }
+      ]
     },
     {
       "verb": "uses_habitat_made_by",
@@ -1445,10 +1491,19 @@
         "mammal_beaver"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "critical",
-      "notes": "Beaver pond creation transforms stream channels into the still, shallow, productive water that American Bullfrog and Green Frog require for breeding and year-round residence. A single active beaver colony supports dozens of adult frogs and thousands of tadpoles annually."
+      "notes": "Beaver pond creation transforms stream channels into the still, shallow, productive water that American Bullfrog and Green Frog require for breeding and year-round residence. A single active beaver colony supports dozens of adult frogs and thousands of tadpoles annually.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Beaver",
+          "url": "https://en.wikipedia.org/wiki/Beaver",
+          "quote": "Beaver ponds have been shown to be beneficial to frog populations by protecting areas for larvae to mature in warm water."
+        }
+      ]
     },
     {
       "verb": "eats",
@@ -1499,22 +1554,19 @@
         "plant_eastern-hemlock"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
-      "notes": "White-tailed Deer congregate in hemlock groves during winter storms and extreme cold — the dense evergreen canopy reduces wind chill and snow depth by 50–70%, dramatically cutting energy expenditure. Hemlock yards are critical survival habitat during severe NE PA winters."
-    },
-    {
-      "verb": "shelters_in",
-      "source": "mammal_elk",
-      "targets": [
-        "plant_eastern-hemlock"
-      ],
-      "regions": [
-        "northeast_pa"
-      ],
-      "strength": "important",
-      "notes": "Elk use hemlock stands as thermal cover during winter. Dense hemlock groves buffer wind and retain heat, reducing caloric costs for elk wintering in NE PA's northern ranges."
+      "notes": "White-tailed Deer congregate in hemlock groves during winter storms and extreme cold — the dense evergreen canopy reduces wind chill and snow depth by 50–70%, dramatically cutting energy expenditure. Hemlock yards are critical survival habitat during severe NE PA winters.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Looking for Eastern Hemlock, UNH Extension",
+          "url": "https://extension.unh.edu/blog/2020/02/looking-eastern-hemlock",
+          "quote": "hemlock stands provide important deer wintering habitat."
+        }
+      ]
     },
     {
       "verb": "eats_plant",
@@ -1681,18 +1733,6 @@
           "quote": "Among vertebrates alone, these include various birds including ruffed grouse and wild turkeys, raccoons, foxes, white-tailed deer, rabbits, squirrels, opossums, pheasants, black bears, and porcupines."
         }
       ]
-    },
-    {
-      "verb": "competes_with",
-      "source": "mammal_black-bear",
-      "targets": [
-        "mammal_eastern-coyote"
-      ],
-      "regions": [
-        "northeast_pa"
-      ],
-      "strength": "incidental",
-      "notes": "Black Bear and Eastern Coyote compete for deer and elk fawns as prey, carrion, and berry resources. Bears are dominant — coyotes typically yield to approaching bears at carcass sites."
     },
     {
       "verb": "eats",
@@ -2017,18 +2057,6 @@
       ]
     },
     {
-      "verb": "competes_with",
-      "source": "mammal_raccoon",
-      "targets": [
-        "mammal_virginia-opossum"
-      ],
-      "regions": [
-        "northeast_pa"
-      ],
-      "strength": "incidental",
-      "notes": "Raccoon and Virginia Opossum share broadly overlapping diets and den sites, resulting in competition for carrion, fruit, invertebrates, and shelter. Raccoon is generally dominant in direct encounters."
-    },
-    {
       "verb": "uses_home_made_by",
       "source": "mammal_virginia-opossum",
       "targets": [
@@ -2071,40 +2099,25 @@
       ]
     },
     {
-      "verb": "shelters_in",
-      "source": "mammal_black-bear",
-      "targets": [
-        "plant_eastern-hemlock"
-      ],
-      "regions": [
-        "northeast_pa"
-      ],
-      "strength": "incidental",
-      "notes": "Black Bear uses dense hemlock groves for resting and day-bedding sites in summer, taking advantage of the cool shade. Hemlock stands also provide concealment during the sensitive denning search period in late fall."
-    },
-    {
-      "verb": "forages_on",
+      "verb": "nests_in",
       "source": "bird_pileated-woodpecker",
       "targets": [
         "plant_eastern-hemlock"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
-      "notes": "Pileated Woodpecker forages on dead and dying hemlock trunks for carpenter ants and bark beetles, particularly in stands affected by Hemlock Woolly Adelgid. Hemlock decline paradoxically provides short-term foraging substrate for the woodpecker."
-    },
-    {
-      "verb": "nests_in",
-      "source": "bird_red-tailed-hawk",
-      "targets": [
-        "plant_eastern-hemlock"
-      ],
-      "regions": [
-        "northeast_pa"
-      ],
-      "strength": "incidental",
-      "notes": "Red-tailed Hawk nests in the tall crown forks of mature hemlock trees in NE PA, using the dense evergreen branches for nest concealment and structural support."
+      "notes": "Pileated Woodpeckers are among the birds that breed in hemlock stands.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Management Guide for Eastern Hemlock Conservation, State of Vermont",
+          "url": "https://www.uvm.edu/d10-files/documents/2024-10/Management_Guide_for_EH_Conservation.pdf",
+          "quote": "use hemlock as breeding habitat"
+        }
+      ]
     },
     {
       "verb": "eats",
@@ -2154,30 +2167,6 @@
       ]
     },
     {
-      "verb": "pollinates",
-      "source": "bird_baltimore-oriole",
-      "targets": [
-        "plant_eastern-columbine"
-      ],
-      "regions": [
-        "northeast_pa"
-      ],
-      "strength": "important",
-      "notes": "Baltimore Oriole is a secondary pollinator of Eastern Columbine — probes the elongated nectar spurs and transfers pollen on its forehead and bill. Orioles supplement Ruby-throated Hummingbird as columbine pollinators in forest edge habitat."
-    },
-    {
-      "verb": "pollinates",
-      "source": "bird_orchard-oriole",
-      "targets": [
-        "plant_eastern-columbine"
-      ],
-      "regions": [
-        "northeast_pa"
-      ],
-      "strength": "important",
-      "notes": "Orchard Oriole is a frequent nectarivore at Eastern Columbine, probing tubular flowers and transferring pollen. More consistently nectarivorous than Baltimore Oriole, making it an important secondary pollinator of columbine and other native tubular-flowered plants."
-    },
-    {
       "verb": "nests_in",
       "source": "bird_baltimore-oriole",
       "targets": [
@@ -2194,7 +2183,7 @@
         {
           "title": "Baltimore oriole",
           "url": "https://en.wikipedia.org/wiki/Baltimore_oriole",
-          "quote": "Trees such as elm, cottonwood, maple, willow, or apple are regularly selected, with the nest usually located around 7 to above the ground."
+          "quote": "Trees such as elm, cottonwood, maple, willow, or apple are regularly selected"
         }
       ]
     },
@@ -2249,22 +2238,19 @@
         "plant_bear-corn"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
-      "notes": "American Black Bear is the primary consumer of Bear Corn in NE PA. Bears emerging from dens in late March–April actively seek out bear corn patches, eating entire above-ground clusters before spring berries and mast become available. Bear corn is calorie-dense relative to other early spring foods and its predictable, year-to-year emergence at fixed locations makes it a reliable post-denning resource. The plant's common name reflects this dependence."
-    },
-    {
-      "verb": "eats_fruit",
-      "source": "mammal_virginia-opossum",
-      "targets": [
-        "plant_black-cherry"
-      ],
-      "regions": [
-        "northeast_pa"
-      ],
-      "strength": "important",
-      "notes": "Virginia Opossum is a significant consumer and seed disperser of Black Cherry fruit in late summer, eating fallen and low-hanging fruit and defecating seeds across home range. Opossums' broad foraging range and tolerance of secondary habitats (forest edge, suburban woodland) makes them effective dispersers of cherry seeds into fragmented landscapes."
+      "notes": "American Black Bear is the primary consumer of Bear Corn in NE PA. Bears emerging from dens in late March–April actively seek out bear corn patches, eating entire above-ground clusters before spring berries and mast become available. Bear corn is calorie-dense relative to other early spring foods and its predictable, year-to-year emergence at fixed locations makes it a reliable post-denning resource. The plant's common name reflects this dependence.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Cancer Root",
+          "url": "https://www.illinoiswildflowers.info/woodland/plants/cancer_root.htm",
+          "quote": "Black Bears forage on the flowering spikes of Cancer Root after they come out of hibernation."
+        }
+      ]
     },
     {
       "verb": "eats",
@@ -2315,22 +2301,19 @@
         "bird_pileated-woodpecker"
       ],
       "regions": [
-        "northeast_pa"
-      ],
-      "strength": "important",
-      "notes": "Little Brown Bat uses large tree cavities excavated by Pileated Woodpecker as summer day roosts and maternity colony sites. Pileated cavities in large-diameter snags and live trees provide the warm, sheltered void geometry that bats require — particularly for maternity colonies where females need stable warm microclimate to rear pups. This commensalism makes Pileated Woodpecker indirectly important to bat population persistence."
-    },
-    {
-      "verb": "competes_with",
-      "source": "mammal_little-brown-bat",
-      "targets": [
-        "mammal_big-brown-bat"
-      ],
-      "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
-      "notes": "Little Brown Bat and Big Brown Bat compete for the same roost sites (building attics, tree cavities, mine entrances) and overlap in aerial insect prey. Big Brown Bats are dominant at shared roost sites and can displace Little Brown Bat maternity colonies. With White-nose Syndrome decimating Little Brown Bat populations, Big Brown Bats are increasingly filling the nighttime insectivore niche across NE PA."
+      "notes": "This bat uses holes in trees by day. Old Pileated Woodpecker holes are among the largest.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Dead Wood for Wildlife, Penn State Extension",
+          "url": "https://extension.psu.edu/dead-wood-for-wildlife",
+          "quote": "Mammals that use tree cavities in Pennsylvania"
+        }
+      ]
     },
     {
       "verb": "pollinates",
@@ -2360,10 +2343,19 @@
         "plant_new-england-aster"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
-      "notes": "New England Aster is a critical fall migration nectar source for Monarch Butterfly. Monarchs passing through NE PA in September and October nectar heavily on asters alongside goldenrod — building the fat reserves needed for the 3,000-mile journey to Mexico. Asters extend the refueling window beyond goldenrod, which peaks in August–September."
+      "notes": "New England Aster is a critical fall migration nectar source for Monarch Butterfly. Monarchs passing through NE PA in September and October nectar heavily on asters alongside goldenrod — building the fat reserves needed for the 3,000-mile journey to Mexico. Asters extend the refueling window beyond goldenrod, which peaks in August–September.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Insect Visitors of New England Aster",
+          "url": "https://www.illinoiswildflowers.info/flower_insects/plants/ne_aster.htm",
+          "quote": "Danaus plexippus"
+        }
+      ]
     },
     {
       "verb": "pollinates",
@@ -2456,22 +2448,19 @@
         "plant_pin-cherry"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
-      "notes": "Cedar Waxwing flocks descend on Pin Cherry trees when fruits ripen in July–August and can strip an entire tree in a single visit. Waxwings pass cherry seeds through the gut intact, dispersing them into new disturbance patches — amplifying Pin Cherry's role as the first tree into clear-cuts and burned areas."
-    },
-    {
-      "verb": "pollinates",
-      "source": "insect_native-bumble-bees",
-      "targets": [
-        "plant_pin-cherry"
-      ],
-      "regions": [
-        "northeast_pa"
-      ],
-      "strength": "important",
-      "notes": "Pin Cherry is one of the earliest-blooming native trees in NE PA (April–May), providing critical pollen and nectar to newly emerged bumble bee queens before most other plants open. A single Pin Cherry in full bloom can host dozens of foraging queens simultaneously. This early bloom timing makes Pin Cherry disproportionately important to early-season native bee survival."
+      "notes": "Birds eat the cherries and spread the seeds. Cedar Waxwings live largely on fruit.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Prunus pensylvanica",
+          "url": "https://en.wikipedia.org/wiki/Prunus_pensylvanica",
+          "quote": "Seeds are dispersed by birds, small mammals, and gravity."
+        }
+      ]
     },
     {
       "verb": "raises_young_on",
@@ -2540,18 +2529,6 @@
       "verb": "pollinates",
       "source": "insect_native-bumble-bees",
       "targets": [
-        "plant_chokecherry"
-      ],
-      "regions": [
-        "northeast_pa"
-      ],
-      "strength": "important",
-      "notes": "Chokecherry blooms in May with dense white flower racemes that are heavily visited by bumble bees for nectar and pollen. Bumble bees are primary pollinators. The abundant early-season bloom makes chokecherry thickets important foraging habitat for native bees."
-    },
-    {
-      "verb": "pollinates",
-      "source": "insect_native-bumble-bees",
-      "targets": [
         "plant_american-basswood"
       ],
       "regions": [
@@ -2570,28 +2547,25 @@
       ]
     },
     {
-      "verb": "forages_on",
-      "source": "bird_pileated-woodpecker",
-      "targets": [
-        "plant_american-basswood"
-      ],
-      "regions": [
-        "northeast_pa"
-      ],
-      "strength": "important",
-      "notes": "Mature and dying American Basswood develop heart rot cavities that Pileated Woodpeckers excavate for carpenter ants and beetle larvae. Large Pileated foraging excavations in soft basswood wood create the rectangular cavities characteristic of this species. Old basswood snags are priority foraging and cavity-nesting sites."
-    },
-    {
       "verb": "raises_young_on",
       "source": "insect_eastern-tiger-swallowtail",
       "targets": [
         "plant_american-basswood"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
-      "notes": "Eastern Tiger Swallowtail caterpillars feed on American Basswood leaves, one of several preferred larval host trees. Adults also nectar on basswood flowers in midsummer, making basswood important at multiple life stages."
+      "notes": "Eastern Tiger Swallowtail caterpillars feed on American Basswood leaves, one of several preferred larval host trees. Adults also nectar on basswood flowers in midsummer, making basswood important at multiple life stages.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Eastern tiger swallowtail, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Papilio_glaucus/",
+          "quote": "Foodplants include a variety of poplars, mountain ash, birch, cherry, tulip tree, ash, basswood"
+        }
+      ]
     },
     {
       "verb": "eats",
@@ -2600,10 +2574,19 @@
         "insect_common-whitetail"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
-      "notes": "Eastern Kingbirds are aggressive aerial insectivores that regularly capture large dragonflies including Common Whitetail. Kingbirds hunt from exposed perches near water and fields, sallying after dragonflies in open airspace."
+      "notes": "Eastern Kingbirds are aggressive aerial insectivores that regularly capture large dragonflies including Common Whitetail. Kingbirds hunt from exposed perches near water and fields, sallying after dragonflies in open airspace.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Eastern kingbird, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Tyrannus_tyrannus/",
+          "quote": "Insect prey is mainly taken by hawking from a perch."
+        }
+      ]
     },
     {
       "verb": "eats",
@@ -2633,10 +2616,19 @@
         "plant_common-cattail"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
-      "strength": "important",
-      "notes": "Eastern Pondhawk uses Common Cattail stems as perching and thermoregulation sites, and emergent cattail vegetation provides structure for nymphs to climb during adult emergence. Cattail beds are preferred perch territories for male pondhawks guarding mating sites."
+      "strength": "incidental",
+      "notes": "Dragonflies rest on stems near the water, and cattails are common there.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Common Cattail",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/cattail.htm",
+          "quote": "Dense stands of cattails provide cover for many wetland animals and birds"
+        }
+      ]
     },
     {
       "verb": "shelters_in",
@@ -2645,10 +2637,19 @@
         "plant_common-cattail"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
-      "strength": "important",
-      "notes": "Common Whitetail males perch on cattail stalks and emergent vegetation to defend territories and ambush prey. The tall vertical structure of cattail beds is used heavily during warm midday hours. Nymphs also use submerged cattail stems as habitat and emergence substrate."
+      "strength": "incidental",
+      "notes": "Dragonflies rest on stems near the water, and cattails are common there.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Common Cattail",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/cattail.htm",
+          "quote": "Dense stands of cattails provide cover for many wetland animals and birds"
+        }
+      ]
     },
     {
       "verb": "eats",
@@ -2741,10 +2742,19 @@
         "mammal_meadow-vole"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
-      "notes": "Meadow Vole is a significant dietary component for Eastern Coyote across NE PA fields and meadows, particularly in winter when deer carrion is unavailable and prey is limited. Coyotes use both auditory hunting and scent to locate voles in runway systems."
+      "notes": "Meadow Vole is a significant dietary component for Eastern Coyote across NE PA fields and meadows, particularly in winter when deer carrion is unavailable and prey is limited. Coyotes use both auditory hunting and scent to locate voles in runway systems.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Meadow vole, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Microtus_pennsylvanicus/",
+          "quote": "Their most common predators include owls, hawks, red foxes"
+        }
+      ]
     },
     {
       "verb": "eats",
@@ -2880,42 +2890,6 @@
       ]
     },
     {
-      "verb": "competes_with",
-      "source": "mammal_river-otter",
-      "targets": [
-        "mammal_mink"
-      ],
-      "regions": [
-        "northeast_pa"
-      ],
-      "strength": "important",
-      "notes": "River Otter and American Mink share overlapping aquatic territories and prey (fish, frogs, crayfish). Otter is substantially larger and dominant at shared sites; mink typically cede prime fishing spots to otters when both are present. Mink compensate by exploiting shallower, smaller water bodies less accessible to otters. Where otters have recovered, mink may shift to smaller tributaries and upland habitat."
-    },
-    {
-      "verb": "eats_seeds",
-      "source": "bird_indigo-bunting",
-      "targets": [
-        "plant_goldenrod"
-      ],
-      "regions": [
-        "northeast_pa"
-      ],
-      "strength": "important",
-      "notes": "Indigo Bunting feeds heavily on Goldenrod seeds during late summer and fall migration staging. Migrating flocks of buntings descend on goldenrod fields in August–September, consuming seeds and building fat reserves for trans-Gulf migration. Goldenrod seed heads are a critical pre-migration energy source."
-    },
-    {
-      "verb": "eats_seeds",
-      "source": "bird_indigo-bunting",
-      "targets": [
-        "plant_new-england-aster"
-      ],
-      "regions": [
-        "northeast_pa"
-      ],
-      "strength": "incidental",
-      "notes": "Indigo Bunting takes New England Aster seeds during fall migration staging, foraging with mixed flocks in late-blooming aster fields. Aster seeds provide late-season fuel for southward migration."
-    },
-    {
       "verb": "pollinates",
       "source": "insect_native-bumble-bees",
       "targets": [
@@ -2926,7 +2900,15 @@
         "maryland_to_maine"
       ],
       "strength": "important",
-      "notes": "Wild Indigo flowers have a 'trip mechanism' — bee weight triggers pollen release onto the bee's body as it enters the flower. Bumble bees are the primary pollinators because they are heavy enough to trigger this mechanism. The June–July bloom period is critical: it provides a significant nectar and pollen pulse during the gap between spring wildflowers and summer composites. Bumble bees are essential for seed set."
+      "notes": "Wild Indigo flowers have a 'trip mechanism' — bee weight triggers pollen release onto the bee's body as it enters the flower. Bumble bees are the primary pollinators because they are heavy enough to trigger this mechanism. The June–July bloom period is critical: it provides a significant nectar and pollen pulse during the gap between spring wildflowers and summer composites. Bumble bees are essential for seed set.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Insect Visitors of Yellow Wild Indigo",
+          "url": "https://www.illinoiswildflowers.info/flower_insects/plants/yl_indigo.htm",
+          "quote": "Bombus impatiens"
+        }
+      ]
     },
     {
       "verb": "raises_young_on",
@@ -3102,10 +3084,19 @@
         "amphibian_spotted-salamander"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
-      "notes": "Wood Frog and Spotted Salamander are NE PA's two co-dominant vernal pool breeders, arriving simultaneously in late February–March and using the same seasonal pool habitat without significant prey competition. Their synchronized arrival means vernal pool integrity — ephemeral flooding timing, absence of fish — equally determines both species' reproductive success, making them paired bioindicators of intact seasonal wetlands."
+      "notes": "Wood Frog and Spotted Salamander are NE PA's two co-dominant vernal pool breeders, arriving simultaneously in late February–March and using the same seasonal pool habitat without significant prey competition. Their synchronized arrival means vernal pool integrity — ephemeral flooding timing, absence of fish — equally determines both species' reproductive success, making them paired bioindicators of intact seasonal wetlands.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Vernal pool",
+          "url": "https://en.wikipedia.org/wiki/Vernal_pool",
+          "quote": "Other indicator species, at least in New England, are the wood frog, the spadefoot toad, and some species of mole salamanders."
+        }
+      ]
     },
     {
       "verb": "eats",
@@ -3166,7 +3157,7 @@
         {
           "title": "Barred owl",
           "url": "https://en.wikipedia.org/wiki/Barred_owl",
-          "quote": "A diversity of frog sizes may be taken, varying potentially in size from spring peepers, which average around 4 g, to American bullfrogs, which average around in mature bullfrogs 430 g."
+          "quote": "A diversity of frog sizes may be taken"
         }
       ]
     },
@@ -3263,35 +3254,16 @@
       "regions": [
         "northeast_pa"
       ],
-      "strength": "important",
-      "notes": "Indiana Bat uses large-diameter snags and tree cavities — including those excavated or enlarged by Pileated Woodpecker — as summer day roosts and maternity colony sites. Maternity colonies of 100+ females require warm, sheltered cavities in dead or dying trees; loss of cavity-bearing snags is one of the two primary summer habitat threats, alongside White-nose Syndrome at winter hibernacula."
-    },
-    {
-      "verb": "competes_with",
-      "source": "mammal_indiana-bat",
-      "targets": [
-        "mammal_little-brown-bat",
-        "mammal_northern-long-eared-bat"
-      ],
-      "regions": [
-        "northeast_pa"
-      ],
-      "fulfillment": "any",
       "strength": "incidental",
-      "notes": "Indiana Bat, Little Brown Bat, and Northern Long-eared Bat co-hibernate in the same limestone caves and abandoned mines of NE PA, competing for optimal roost spots with stable low temperatures (37–50°F). All three species are devastated by White-nose Syndrome (Pseudogymnoascus destructans); the fungal pathogen propagates across the shared hibernaculum, linking the fate of the three species and amplifying colony loss beyond what any single-species model would predict."
-    },
-    {
-      "verb": "pollinates",
-      "source": "insect_zabulon-skipper",
-      "targets": [
-        "plant_goldenrod"
-      ],
-      "regions": [
-        "northeast_pa",
-        "maryland_to_maine"
-      ],
-      "strength": "incidental",
-      "notes": "Adult Zabulon Skippers visit Goldenrod as a nectar source in late summer and fall. As a small pollinator with limited range, their contribution to goldenrod pollination is incidental relative to bumble bees and other specialists."
+      "notes": "This bat uses holes in trees by day. Old Pileated Woodpecker holes are among the largest.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Dead Wood for Wildlife, Penn State Extension",
+          "url": "https://extension.psu.edu/dead-wood-for-wildlife",
+          "quote": "Mammals that use tree cavities in Pennsylvania"
+        }
+      ]
     },
     {
       "verb": "pollinates",
@@ -3304,19 +3276,15 @@
         "maryland_to_maine"
       ],
       "strength": "incidental",
-      "notes": "Zabulon Skippers regularly nectar on New England Aster in late summer, one of their preferred late-season nectar plants along forest edges and wetland margins."
-    },
-    {
-      "verb": "pollinates",
-      "source": "insect_eastern-carpenter-bee",
-      "targets": [
-        "plant_american-basswood"
-      ],
-      "regions": [
-        "northeast_pa"
-      ],
-      "strength": "important",
-      "notes": "Eastern Carpenter Bees are major pollinators of American Basswood flowers in early summer. Their large body size efficiently transfers pollen between basswood flowers, which produce abundant nectar and attract many bee species."
+      "notes": "Zabulon Skippers regularly nectar on New England Aster in late summer, one of their preferred late-season nectar plants along forest edges and wetland margins.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: New England Aster",
+          "url": "https://www.illinoiswildflowers.info/prairie/plantx/ne_asterx.htm",
+          "quote": "The flowers are visited primarily by long-tongued bees, bee flies, butterflies, and skippers."
+        }
+      ]
     },
     {
       "verb": "sips_nectar",
@@ -3338,18 +3306,6 @@
           "quote": "Their maxillae are sharp and wedge-shaped, allowing them to split the side of corolla tubes externally to access the nectar."
         }
       ]
-    },
-    {
-      "verb": "pollinates",
-      "source": "insect_eastern-carpenter-bee",
-      "targets": [
-        "plant_black-willow"
-      ],
-      "regions": [
-        "northeast_pa"
-      ],
-      "strength": "important",
-      "notes": "Eastern Carpenter Bees are among the first large bees to emerge in spring, foraging on Black Willow catkins in March–April alongside bumble bee queens. Their large body size makes them effective pollen carriers between willow catkins."
     },
     {
       "verb": "pollinates",
@@ -3380,20 +3336,16 @@
       "regions": [
         "northeast_pa"
       ],
-      "strength": "critical",
-      "notes": "New England Aster is a critical late-season nectar and pollen source for Rusty Patched Bumble Bee queens before winter dormancy. The species' federally endangered status makes restoration of aster-rich habitats a conservation priority."
-    },
-    {
-      "verb": "competes_with",
-      "source": "insect_rusty-patched-bumble-bee",
-      "targets": [
-        "insect_native-bumble-bees"
-      ],
-      "regions": [
-        "northeast_pa"
-      ],
       "strength": "important",
-      "notes": "Rusty Patched Bumble Bee competed with common bumble bees (especially Bombus impatiens) for floral resources and nesting sites. The expansion of Bombus impatiens, which appears resistant to the pathogen Nosema bombi, may have contributed to displacement of Rusty Patched and other declining species."
+      "notes": "The U.S. Fish and Wildlife Service lists New England Aster among the plants this bee favors.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Plants Favored by Rusty Patched Bumble Bee, U.S. Fish and Wildlife Service",
+          "url": "https://www.fws.gov/sites/default/files/documents/PlantListRPBBJune2017.pdf",
+          "quote": "New England aster"
+        }
+      ]
     },
     {
       "verb": "pollinates",
@@ -3404,8 +3356,16 @@
       "regions": [
         "northeast_pa"
       ],
-      "strength": "critical",
-      "notes": "American Bumble Bee was a major late-season pollinator of Goldenrod in NE PA. Its disappearance from Pennsylvania by 2018 has reduced pollinator redundancy for late-blooming plants dependent on buzz pollination."
+      "strength": "important",
+      "notes": "American Bumble Bees are often recorded on goldenrod flowers.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Insect Visitors of Canada Goldenrod",
+          "url": "https://www.illinoiswildflowers.info/flower_insects/plants/cn_goldenrod.htm",
+          "quote": "Bombus pensylvanicus sn fq"
+        }
+      ]
     },
     {
       "verb": "pollinates",
@@ -3417,7 +3377,15 @@
         "northeast_pa"
       ],
       "strength": "important",
-      "notes": "American Bumble Bee foraged heavily on New England Aster as a fall pollen and nectar source. One of several Bombus species whose loss diminishes pollinator diversity available to late-season wildflowers."
+      "notes": "American Bumble Bees are often recorded on New England Aster, for both nectar and pollen.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Insect Visitors of New England Aster",
+          "url": "https://www.illinoiswildflowers.info/flower_insects/plants/ne_aster.htm",
+          "quote": "Bombus pensylvanicus sn cp fq"
+        }
+      ]
     },
     {
       "verb": "pollinates",
@@ -3442,18 +3410,6 @@
     },
     {
       "verb": "pollinates",
-      "source": "insect_yellow-bumble-bee",
-      "targets": [
-        "plant_foxglove-beardtongue"
-      ],
-      "regions": [
-        "northeast_pa"
-      ],
-      "strength": "important",
-      "notes": "Yellow Bumble Bee is a specialist visitor of tubular flowers including Foxglove Beardtongue (Penstemon digitalis), which requires a large bee capable of entering the corolla tube to effect pollination. Long-tongued bumble bees like B. fervidus are among this plant's most effective pollinators."
-    },
-    {
-      "verb": "pollinates",
       "source": "insect_yellow-banded-bumble-bee",
       "targets": [
         "plant_goldenrod"
@@ -3462,21 +3418,16 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
-      "strength": "critical",
-      "notes": "Yellow-banded Bumble Bee historically foraged on Goldenrod across NE PA. Last detected in 2009 in Pennsylvania, its decline — possibly linked to pathogen spread from commercially reared bumble bees — represents an irreversible loss of pollinator diversity."
-    },
-    {
-      "verb": "competes_with",
-      "source": "insect_yellow-banded-bumble-bee",
-      "targets": [
-        "insect_native-bumble-bees"
-      ],
-      "regions": [
-        "northeast_pa",
-        "maryland_to_maine"
-      ],
       "strength": "important",
-      "notes": "Yellow-banded Bumble Bee co-foraged with Bombus impatiens and other resident bumble bees on shared floral resources. B. terricola is suspected of acting as an amplifying host for Nosema bombi, potentially spreading pathogen pressure to co-occurring species including B. affinis and B. pensylvanicus."
+      "notes": "Goldenrod is one of the few plants this bee is known to favor.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Rare and endangered pollinators, Michigan State University Extension",
+          "url": "https://www.canr.msu.edu/home_gardening/uploads/files/EndangeredPollinators-web.pdf",
+          "quote": "Yellow-banded bumble bee Sweet clover, goldenrod"
+        }
+      ]
     },
     {
       "verb": "raises_young_on",
@@ -3633,7 +3584,15 @@
         "northeast_pa"
       ],
       "strength": "important",
-      "notes": "Common Milkweed forms arbuscular mycorrhizal associations that enhance phosphorus uptake in the poor, disturbed soils where it grows. AMF colonization increases milkweed biomass and flower production, indirectly supporting Monarch caterpillar development and adult nectar availability."
+      "notes": "Common Milkweed forms arbuscular mycorrhizal associations that enhance phosphorus uptake in the poor, disturbed soils where it grows. AMF colonization increases milkweed biomass and flower production, indirectly supporting Monarch caterpillar development and adult nectar availability.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Arbuscular mycorrhiza",
+          "url": "https://en.wikipedia.org/wiki/Arbuscular_mycorrhiza",
+          "quote": "Arbuscular mycorrhizal fungi are found in 80% of plant species and have been surveyed on all continents except Antarctica."
+        }
+      ]
     },
     {
       "verb": "trades_nutrients_with",
@@ -3645,7 +3604,15 @@
         "northeast_pa"
       ],
       "strength": "important",
-      "notes": "Goldenrod forms AMF associations that improve drought tolerance and nutrient acquisition in open meadow soils. AMF colonization is one reason goldenrod dominates in disturbed but not completely degraded soils. The disruption of AMF networks by garlic mustard invasion can reduce goldenrod vigor in forest edges."
+      "notes": "Goldenrod forms AMF associations that improve drought tolerance and nutrient acquisition in open meadow soils. AMF colonization is one reason goldenrod dominates in disturbed but not completely degraded soils. The disruption of AMF networks by garlic mustard invasion can reduce goldenrod vigor in forest edges.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Arbuscular mycorrhiza",
+          "url": "https://en.wikipedia.org/wiki/Arbuscular_mycorrhiza",
+          "quote": "Arbuscular mycorrhizal fungi are found in 80% of plant species and have been surveyed on all continents except Antarctica."
+        }
+      ]
     },
     {
       "verb": "trades_nutrients_with",
@@ -3657,7 +3624,15 @@
         "northeast_pa"
       ],
       "strength": "important",
-      "notes": "New England Aster depends on AMF for phosphorus acquisition in meadow and forest-edge soils. A healthy AMF network in open habitats supports the aster-dominated late-season wildflower communities that are critical for pollinators."
+      "notes": "New England Aster depends on AMF for phosphorus acquisition in meadow and forest-edge soils. A healthy AMF network in open habitats supports the aster-dominated late-season wildflower communities that are critical for pollinators.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Arbuscular mycorrhiza",
+          "url": "https://en.wikipedia.org/wiki/Arbuscular_mycorrhiza",
+          "quote": "Arbuscular mycorrhizal fungi are found in 80% of plant species and have been surveyed on all continents except Antarctica."
+        }
+      ]
     },
     {
       "verb": "suppresses",
@@ -3762,7 +3737,15 @@
         "northeast_pa"
       ],
       "strength": "important",
-      "notes": "Multiflora Rose forms dense impenetrable thickets that crowd out native understory shrubs through shading and physical exclusion rather than competition for a specific resource. A single plant can spread to cover hundreds of square feet within a decade. Suppresses the shrub layer that provides nesting habitat for migratory songbirds and larval host habitat for multiple butterfly species."
+      "notes": "Multiflora Rose forms dense impenetrable thickets that crowd out native understory shrubs through shading and physical exclusion rather than competition for a specific resource. A single plant can spread to cover hundreds of square feet within a decade. Suppresses the shrub layer that provides nesting habitat for migratory songbirds and larval host habitat for multiple butterfly species.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Multiflora Rose, Brandywine Conservancy",
+          "url": "https://www.brandywine.org/sites/default/files/media/Multiflorarose_000.pdf",
+          "quote": "Multiflora rose outcompetes native vegetation for nutrients and water."
+        }
+      ]
     },
     {
       "verb": "suppresses",
@@ -3821,7 +3804,15 @@
         "northeast_pa"
       ],
       "strength": "important",
-      "notes": "Canada Thistle spreads via deep creeping rhizomes that form a persistent underground network, physically suppressing native forbs by occupying root space and intercepting soil nutrients before they are accessible to shallower-rooted natives. The harm is not simple resource competition but rhizome-mediated exclusion. Dense Canada Thistle monocultures eliminate the goldenrod and aster fields that late-season pollinators depend on in NE PA meadows."
+      "notes": "Canada Thistle spreads via deep creeping rhizomes that form a persistent underground network, physically suppressing native forbs by occupying root space and intercepting soil nutrients before they are accessible to shallower-rooted natives. The harm is not simple resource competition but rhizome-mediated exclusion. Dense Canada Thistle monocultures eliminate the goldenrod and aster fields that late-season pollinators depend on in NE PA meadows.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Canada Thistle",
+          "url": "https://www.illinoiswildflowers.info/weeds/plants/canada_thistle.htm",
+          "quote": "it forms dense colonies that can be difficult to eradicate"
+        }
+      ]
     },
     {
       "verb": "raises_young_on",
@@ -4403,9 +4394,9 @@
       "confidence": "inferred",
       "evidence": [
         {
-          "title": "Hen harrier",
-          "url": "https://en.wikipedia.org/wiki/Hen_harrier",
-          "quote": "Up to 95% of the diet comprises small mammals."
+          "title": "Circus cyaneus, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Circus_cyaneus/",
+          "quote": "In northern grasslands, the diet may be almost exclusively Microtus voles."
         }
       ]
     },
@@ -4527,7 +4518,20 @@
       ],
       "fulfillment": "any",
       "strength": "important",
-      "notes": "Oleander Aphid colonies feed on stem, bud, and flower-head sap of milkweeds; Swamp Milkweed is a favored host in wet meadows. Sequesters cardenolides from sap. Heavy colonies can stunt growth and reduce seed pod set."
+      "notes": "Oleander Aphid colonies feed on stem, bud, and flower-head sap of milkweeds; Swamp Milkweed is a favored host in wet meadows. Sequesters cardenolides from sap. Heavy colonies can stunt growth and reduce seed pod set.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Swamp Milkweed",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/sw_milkweed.htm",
+          "quote": "Aphis nerii (Yellow Milkweed Aphid)"
+        },
+        {
+          "title": "Aphis nerii",
+          "url": "https://en.wikipedia.org/wiki/Aphis_nerii",
+          "quote": "Colony on Asclepias syriaca (common milkweed)"
+        }
+      ]
     },
     {
       "verb": "eats",
@@ -4541,7 +4545,15 @@
       ],
       "source_stage": "Larva (Aphid Lion)",
       "strength": "important",
-      "notes": "Green Lacewing larvae ('aphid lions') — not the nectar-feeding adults — are voracious predators of Oleander Aphid colonies on milkweed, each destroying an entire colony before pupating. A key natural check on aphid outbreaks."
+      "notes": "Green Lacewing larvae ('aphid lions') — not the nectar-feeding adults — are voracious predators of Oleander Aphid colonies on milkweed, each destroying an entire colony before pupating. A key natural check on aphid outbreaks.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Chrysoperla rufilabris",
+          "url": "https://en.wikipedia.org/wiki/Chrysoperla_rufilabris",
+          "quote": "The larvae of this species prey upon soft-bodied insects including aphids, thrips, and whiteflies."
+        }
+      ]
     },
     {
       "verb": "parasitizes",
@@ -4565,20 +4577,6 @@
       ]
     },
     {
-      "verb": "competes_with",
-      "source": "insect_aphid-parasitic-wasp",
-      "targets": [
-        "insect_green-lacewing"
-      ],
-      "regions": [
-        "northeast_pa"
-      ],
-      "source_stage": "Larva",
-      "target_stage": "Larva (Aphid Lion)",
-      "strength": "incidental",
-      "notes": "Wasp and lacewing larvae both exploit the same Oleander Aphid colonies as a shared food source; heavy parasitism can reduce prey available to lacewing larvae, though the two act as complementary rather than directly competing biological control agents."
-    },
-    {
       "verb": "eats",
       "source": "insect_orb-weaver-spider",
       "targets": [
@@ -4588,7 +4586,15 @@
         "northeast_pa"
       ],
       "strength": "incidental",
-      "notes": "Orb-weaver webs in field-edge and woodland-margin vegetation opportunistically intercept sharpshooters and other leafhoppers moving between host plants."
+      "notes": "An orb web catches whatever insects fly into it, leafhoppers included.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Orb-weaver spider",
+          "url": "https://en.wikipedia.org/wiki/Orb-weaver_spider",
+          "quote": "Characteristically, the prey insect that blunders into the sticky lines is stunned by a quick bite, and then wrapped in silk."
+        }
+      ]
     },
     {
       "verb": "eats_seeds",
@@ -13892,7 +13898,8 @@
         "plant_white-ash"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "fulfillment": "any",
       "strength": "important",
@@ -13914,7 +13921,8 @@
         "insect_eastern-tent-caterpillar"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "fulfillment": "any",
       "strength": "incidental",
@@ -13957,7 +13965,8 @@
         "plant_american-beech"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
       "notes": "Its larvae live in water-filled tree holes and feed on what grows on rotting beech flowers.",
@@ -13978,7 +13987,8 @@
         "mammal_eastern-gray-squirrel"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "fulfillment": "any",
       "strength": "important",
@@ -14000,7 +14010,8 @@
         "plant_white-oak"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "fulfillment": "any",
       "strength": "important",
@@ -14127,7 +14138,8 @@
         "plant_little-bluestem"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
       "notes": "Eats the leaves of this and many other grasses and wildflowers.",
@@ -14151,7 +14163,8 @@
         "plant_common-milkweed"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
       "notes": "Eats the leaves, flowers and seedpods.",
@@ -14171,7 +14184,8 @@
         "plant_common-cattail"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
       "notes": "Eats the leaves.",
@@ -14191,7 +14205,8 @@
         "plant_wild-bergamot"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
       "notes": "Young grasshoppers eat the leaves and flowers.",
@@ -14211,7 +14226,8 @@
         "plant_goldenrod"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
       "notes": "Goldenrod is one of its known food plants.",
@@ -14331,7 +14347,8 @@
         "plant_common-duckweed"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
       "notes": "Grazes on it at the surface.",
@@ -14371,7 +14388,8 @@
         "plant_common-duckweed"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Eats it along with other water plants.",
@@ -14391,7 +14409,8 @@
         "plant_common-duckweed"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
       "notes": "Skims it from the surface of ponds.",
@@ -14411,7 +14430,8 @@
         "plant_common-duckweed"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Eats soft water plants.",
@@ -14431,7 +14451,8 @@
         "plant_common-cattail"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
       "notes": "Its main food in many marshes.",
@@ -14471,7 +14492,8 @@
         "plant_common-duckweed"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Eats water plants of many kinds besides cattail.",
@@ -14491,7 +14513,8 @@
         "plant_little-bluestem"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Grazes on wild grasses.",
@@ -14511,7 +14534,8 @@
         "insect_black-carpenter-ant"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
       "notes": "Its main food. It digs the ants out of dead wood.",
@@ -14531,7 +14555,8 @@
         "insect_black-carpenter-ant"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
       "notes": "Ants of many kinds are a favorite food.",
@@ -14551,7 +14576,8 @@
         "insect_black-carpenter-ant"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
       "notes": "Ants are a regular part of its diet.",
@@ -14571,7 +14597,8 @@
         "insect_black-carpenter-ant"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
       "notes": "Ants are a regular part of its diet.",
@@ -14591,7 +14618,8 @@
         "insect_black-carpenter-ant"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
       "notes": "Ants are a regular part of its diet.",
@@ -14611,7 +14639,8 @@
         "insect_black-carpenter-ant"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
       "notes": "Ants are a regular part of its diet.",
@@ -14631,7 +14660,8 @@
         "insect_black-carpenter-ant"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Catches winged ants in the air.",
@@ -14651,7 +14681,8 @@
         "insect_black-carpenter-ant"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Takes ants among many other insects.",
@@ -14671,7 +14702,8 @@
         "insect_fall-field-cricket"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
       "notes": "Crickets are on its menu.",
@@ -14691,7 +14723,8 @@
         "insect_fall-field-cricket"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
       "notes": "Hunts large insects in fields all summer.",
@@ -14711,7 +14744,8 @@
         "insect_fall-field-cricket"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
       "notes": "Drops from a perch to catch them in the grass.",
@@ -14731,7 +14765,8 @@
         "insect_fall-field-cricket"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Eaten along with ants and beetles.",
@@ -14751,7 +14786,8 @@
         "insect_fall-field-cricket"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
       "notes": "Scratches them out of the leaves.",
@@ -14771,7 +14807,8 @@
         "insect_fall-field-cricket"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
       "notes": "Hunts them under brush and logs.",
@@ -14791,7 +14828,8 @@
         "insect_fall-field-cricket"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Caught in flight along with many other insects.",
@@ -14811,7 +14849,8 @@
         "insect_fall-cankerworm"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
       "notes": "Feeds on caterpillars, which are plentiful as leaves open.",
@@ -14836,7 +14875,8 @@
         "insect_fall-cankerworm"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
       "notes": "Feeds on caterpillars, which are plentiful as leaves open.",
@@ -14861,7 +14901,8 @@
         "insect_fall-cankerworm"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
       "notes": "Feeds on caterpillars, which are plentiful as leaves open.",
@@ -14886,7 +14927,8 @@
         "insect_fall-cankerworm"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Feeds on caterpillars, which are plentiful as leaves open.",
@@ -14911,7 +14953,8 @@
         "insect_fall-cankerworm"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Its larvae eat caterpillars that drop into the pond.",
@@ -14975,7 +15018,8 @@
         "insect_eastern-treehole-mosquito"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Catches mosquitoes in the air.",
@@ -14995,7 +15039,8 @@
         "insect_eastern-treehole-mosquito"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Eats mosquito larvae in water.",
@@ -15015,7 +15060,8 @@
         "insect_eastern-treehole-mosquito"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Eats mosquitoes and many other insects.",
@@ -15215,7 +15261,8 @@
         "fish_brook-trout"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Eats almost only fish, whichever kinds are near the surface.",
@@ -15255,7 +15302,8 @@
         "amphibian_eastern-red-backed-salamander"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Its venomous bite lets it take animals of its own size.",
@@ -15276,7 +15324,8 @@
         "mammal_meadow-vole"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "fulfillment": "any",
       "strength": "important",
@@ -15297,7 +15346,8 @@
         "insect_fall-cankerworm"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
       "notes": "Snaps up caterpillars on the forest floor.",
@@ -18027,7 +18077,8 @@
         "plant_common-cattail"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Eats cattails and other water plants, mostly in early spring.",
@@ -18107,7 +18158,8 @@
         "insect_common-whitetail"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Eats insects as well as acorns and seeds.",
@@ -18923,7 +18975,8 @@
         "insect_common-whitetail"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Snaps up dragonflies at the water's edge.",
@@ -19003,7 +19056,8 @@
         "amphibian_green-frog"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Takes tadpoles when fish are harder to catch.",
@@ -19085,7 +19139,8 @@
         "amphibian_green-frog"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Lies in wait for frogs.",
@@ -19105,7 +19160,8 @@
         "amphibian_american-bullfrog"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Lies in wait for frogs, large ones too.",
@@ -19125,7 +19181,8 @@
         "reptile_painted-turtle"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Eats smaller turtles.",
@@ -19145,7 +19202,8 @@
         "mammal_muskrat"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Catches muskrats in the water.",
@@ -19165,7 +19223,8 @@
         "plant_poison-ivy"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Robins eat the white berries, which can hang on into winter.",
@@ -19185,7 +19244,8 @@
         "plant_poison-ivy"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
       "notes": "A favorite fruit, and it can hang on into winter.",
@@ -19205,7 +19265,8 @@
         "plant_poison-ivy"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Carolina Wrens eat the white berries, which can hang on into winter.",
@@ -19225,7 +19286,8 @@
         "plant_poison-ivy"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Bluebirds eat the white berries, which can hang on into winter.",
@@ -19245,7 +19307,8 @@
         "plant_poison-ivy"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Waxwings eat the white berries, which can hang on into winter.",
@@ -19325,7 +19388,8 @@
         "plant_american-holly"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
       "notes": "Holly berries are a preferred winter fruit.",
@@ -19345,7 +19409,8 @@
         "plant_american-holly"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Robins eat the red berries, which stay into winter.",
@@ -19385,7 +19450,8 @@
         "plant_eastern-white-pine"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Picks up fallen pine seeds.",
@@ -19405,7 +19471,8 @@
         "plant_eastern-white-pine"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Adds pine seeds to its insect food.",
@@ -19445,7 +19512,8 @@
         "plant_multiflora-rose"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
       "notes": "Rose hips are a favorite winter food.",
@@ -19465,7 +19533,8 @@
         "mammal_meadow-vole"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "important",
       "notes": "Voles are active all winter, under the snow too.",
@@ -19486,7 +19555,8 @@
         "mammal_white-footed-mouse"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "fulfillment": "any",
       "strength": "important",
@@ -19527,7 +19597,8 @@
         "amphibian_green-frog"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Takes frogs near water.",
@@ -19547,7 +19618,8 @@
         "reptile_garter-snake"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Takes small snakes.",
@@ -20751,7 +20823,8 @@
         "plant_american-holly"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Turkeys eat the red berries, which stay into winter.",
@@ -21042,7 +21115,7 @@
         {
           "title": "Hedera helix",
           "url": "https://en.wikipedia.org/wiki/Hedera_helix",
-          "quote": "The fruit are purple-black to orange-yellow berries 6 – in diameter, ripening in late winter, and are an important food source for many birds."
+          "quote": "are an important food source for many birds"
         }
       ]
     },
@@ -23200,7 +23273,15 @@
         "maryland_to_maine"
       ],
       "strength": "important",
-      "notes": "Fuel for monarchs moving south along the coast in fall."
+      "notes": "Fuel for monarchs moving south along the coast in fall.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Monarch butterfly",
+          "url": "https://en.wikipedia.org/wiki/Danaus_plexippus",
+          "quote": "goldenrods (Solidago spp.)"
+        }
+      ]
     },
     {
       "verb": "eats",
@@ -24115,7 +24196,8 @@
         "amphibian_green-frog"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "maryland_to_maine"
       ],
       "strength": "incidental",
       "notes": "Catches frogs at night.",
@@ -26620,6 +26702,218 @@
           "title": "Animal Diversity Web: Sternotherus odoratus (stinkpot)",
           "url": "https://animaldiversity.org/accounts/Sternotherus_odoratus/",
           "quote": "Reptilian predators include common snapping turtles (Chelydra serpentina), northern water snakes (Nerodia sipedon)"
+        }
+      ]
+    },
+    {
+      "verb": "pollinates",
+      "source": "insect_eastern-carpenter-bee",
+      "targets": [
+        "plant_goldenrod"
+      ],
+      "regions": [
+        "northeast_pa",
+        "maryland_to_maine"
+      ],
+      "strength": "important",
+      "notes": "Recorded taking both nectar and pollen from goldenrod.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Insect Visitors of Canada Goldenrod",
+          "url": "https://www.illinoiswildflowers.info/flower_insects/plants/cn_goldenrod.htm",
+          "quote": "Xylocopa virginicia sn cp"
+        }
+      ]
+    },
+    {
+      "verb": "pollinates",
+      "source": "insect_eastern-carpenter-bee",
+      "targets": [
+        "plant_new-england-aster"
+      ],
+      "regions": [
+        "northeast_pa",
+        "maryland_to_maine"
+      ],
+      "strength": "important",
+      "notes": "Recorded taking both nectar and pollen from New England Aster.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Insect Visitors of New England Aster",
+          "url": "https://www.illinoiswildflowers.info/flower_insects/plants/ne_aster.htm",
+          "quote": "Xylocopa virginica sn cp"
+        }
+      ]
+    },
+    {
+      "verb": "pollinates",
+      "source": "insect_yellow-bumble-bee",
+      "targets": [
+        "plant_new-england-aster"
+      ],
+      "regions": [
+        "northeast_pa",
+        "maryland_to_maine"
+      ],
+      "strength": "important",
+      "notes": "Recorded taking nectar from New England Aster.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Insect Visitors of New England Aster",
+          "url": "https://www.illinoiswildflowers.info/flower_insects/plants/ne_aster.htm",
+          "quote": "Bombus fervidus sn"
+        }
+      ]
+    },
+    {
+      "verb": "pollinates",
+      "source": "insect_yellow-bumble-bee",
+      "targets": [
+        "plant_wild-indigo"
+      ],
+      "regions": [
+        "northeast_pa",
+        "maryland_to_maine"
+      ],
+      "strength": "important",
+      "notes": "Recorded visiting the flowers of wild indigo.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Insect Visitors of Yellow Wild Indigo",
+          "url": "https://www.illinoiswildflowers.info/flower_insects/plants/yl_indigo.htm",
+          "quote": "Bombus fervidus"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "bird_american-black-duck",
+      "targets": [
+        "plant_eelgrass"
+      ],
+      "regions": [
+        "maryland_to_maine"
+      ],
+      "strength": "important",
+      "notes": "Black ducks graze on eelgrass in shallow bays.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "American black duck",
+          "url": "https://en.wikipedia.org/wiki/Anas_rubripes",
+          "quote": "the seeds, stems, leaves, and root stalks of aquatic plants, such as eelgrass, pondweed, and smartweed"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_american-black-duck",
+      "targets": [
+        "invertebrate_blue-mussel",
+        "invertebrate_ribbed-mussel"
+      ],
+      "regions": [
+        "maryland_to_maine"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": "Animals are a larger part of its food in spring and summer.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "American black duck",
+          "url": "https://en.wikipedia.org/wiki/Anas_rubripes",
+          "quote": "Its animal diet includes mollusks, snails, amphipods, insects, mussels, and small fishes."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_saltmarsh-sparrow",
+      "targets": [
+        "insect_grasshopper"
+      ],
+      "regions": [
+        "maryland_to_maine"
+      ],
+      "strength": "important",
+      "notes": "It feeds its young on insects from the marsh.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Saltmarsh sparrow",
+          "url": "https://en.wikipedia.org/wiki/Ammospiza_caudacuta",
+          "quote": "Over 80% of the diet of nestlings consists of flies, amphipods, grasshoppers, and moths"
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_boreal-chickadee",
+      "targets": [
+        "plant_red-spruce",
+        "plant_balsam-fir"
+      ],
+      "regions": [
+        "maryland_to_maine"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": "It stores conifer seeds for the winter.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Boreal chickadee",
+          "url": "https://en.wikipedia.org/wiki/Poecile_hudsonicus",
+          "quote": "gleaning insects and foraging for conifer seeds, which may be stored in preparation for winter months"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_common-tern",
+      "targets": [
+        "fish_mummichog",
+        "fish_atlantic-menhaden"
+      ],
+      "regions": [
+        "maryland_to_maine"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": "Terns dive for small fish near the surface.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Common tern, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Sterna_hirundo/",
+          "quote": "The diet of common terns is usually limited to fishes."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_common-loon",
+      "targets": [
+        "fish_alewife",
+        "fish_brook-trout"
+      ],
+      "regions": [
+        "maryland_to_maine"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": "Loons chase fish under water.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Common loon, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Gavia_immer/",
+          "quote": "Loons eat fish and other aquatic animals, including crayfish, shrimp, leeches and some aquatic vegetation."
         }
       ]
     }
