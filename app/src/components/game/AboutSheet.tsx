@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import type { ReactNode } from 'react';
-import { canAdd, nameOf, scoreOf } from '../../lib/game';
+import { COST_PER_STEP, canAdd, canLive, costOf, nameOf, scoreOf } from '../../lib/game';
 import type { Board, GameState } from '../../lib/game';
 import { viewInRegion } from '../../lib/occurrences';
 import { ConservationBadge } from '../ConservationBadge';
@@ -25,6 +25,14 @@ export function AboutSheet({ board, state, id, over, onClose, onAdd, children }:
   const name = nameOf(board, id);
   const offered = !over && state.row.includes(id);
   const playable = offered && canAdd(board, state, id);
+  const cost = costOf(board, state.patch, id);
+  const tooDear = offered && !playable && canLive(board, state, id);
+  const why = [
+    cost.step === 0 ? '1 for a plant or fungus' : `1, and ${COST_PER_STEP * cost.step} for its place in the food chain`,
+    cost.away > 0 && `${cost.away} because it belongs in other land`,
+    cost.threatened && '1 because it is threatened',
+    cost.extraFood > 0 && `less ${cost.extraFood} for the extra food it finds here (an animal never costs under 2)`,
+  ].filter(Boolean).join(', ');
   const gain = scoreOf(board, [...state.patch, id]).total - scoreOf(board, state.patch).total;
 
   // The browser keeps focus inside, closes on Escape, and gives focus back afterwards
@@ -55,6 +63,7 @@ export function AboutSheet({ board, state, id, over, onClose, onAdd, children }:
             <div className="rounded-lg bg-stone-100 p-3 text-sm">
               <h3 className="mb-1 font-semibold text-stone-900">In your patch</h3>
               {children}
+              {(playable || tooDear) && <p className="mt-2"><strong>Costs {cost.total} effort</strong>: {why}. You have {state.effort}.</p>}
             </div>
             <p className="text-xs text-stone-600">
               {species.image?.author && <>Photo: {species.image.author}. </>}
@@ -75,7 +84,7 @@ export function AboutSheet({ board, state, id, over, onClose, onAdd, children }:
               disabled={!playable}
               className="flex-1 rounded-lg bg-emerald-700 py-2.5 text-sm font-medium text-white hover:bg-emerald-800 disabled:bg-stone-200 disabled:text-stone-600"
             >
-              {playable ? `Add to patch${gain > 0 ? ` +${gain}` : ''}` : "Can't be added yet"}
+              {playable ? `Add to patch${gain > 0 ? ` +${gain}` : ''}` : tooDear ? `Save ${cost.total - state.effort} more effort` : "Can't be added yet"}
             </button>
           )}
         </div>

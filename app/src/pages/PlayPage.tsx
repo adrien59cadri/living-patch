@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDataset } from '../hooks/useDataset';
-import {
+import { AWAY_COST, COST_PER_STEP, EFFORT_PER_TURN, STARTING_EFFORT,
   BLIGHT_STRIKES, HELD_BONUS, INVADER_ARRIVES, STEP_POINTS, THREATENED_BONUS, TURNS,
   buildPuzzle, chainSteps, dailySeed, isBlocked, isOver, linksOf, missingFor, nameOf,
   plantAtRisk, play, replay, scoreOf, startGame, unlockedBy,
@@ -8,6 +8,7 @@ import {
 import type { Board, GameState, Move, Puzzle } from '../lib/game';
 import { readBest, readMoves, readSeed, saveBest, saveMoves, saveSeed } from '../lib/gameStorage';
 import { regionsOf } from '../lib/occurrences';
+import { GAME_PLACE, GAME_REGION, speciesInPlace } from '../lib/pennypack';
 import { AboutSheet } from '../components/game/AboutSheet';
 import { Hand } from '../components/game/Hand';
 import { Result } from '../components/game/Result';
@@ -130,7 +131,7 @@ function Game({ puzzle, day }: { puzzle: Puzzle; day: string }) {
           <>
             <p className="mb-1 flex items-baseline justify-between gap-3">
               <span className="font-medium text-stone-900">{nameOf(board, shown)}</span>
-              <button onClick={() => setReading(shown)} aria-haspopup="dialog" className="shrink-0 text-emerald-700 underline">Read about it</button>
+              <button onClick={() => setReading(shown)} aria-haspopup="dialog" className="shrink-0 text-emerald-700 underline">Read more</button>
             </p>
             <Details board={board} state={state} id={shown} />
           </>
@@ -148,6 +149,7 @@ function Game({ puzzle, day }: { puzzle: Puzzle; day: string }) {
             onRead={setReading}
             onAdd={id => move({ type: 'add', id })}
             onSwap={() => move({ type: 'swap' })}
+            onWait={() => move({ type: 'wait' })}
             onPull={() => move({ type: 'pull' })}
           />
         )}
@@ -189,7 +191,9 @@ export default function PlayPage() {
   const regions = useMemo(() => [...new Set(species.flatMap(regionsOf))].sort(), [species]);
   const puzzle = useMemo(() => {
     // The same region for everyone, whatever other packs they have switched on
-    for (const region of ['northeast_pa', ...regions]) {
+    const here = buildPuzzle(speciesInPlace(species), symbiosis, GAME_REGION, seed);
+    if (here) return here;
+    for (const region of regions) {
       const found = buildPuzzle(species, symbiosis, region, seed);
       if (found) return found;
     }
@@ -201,7 +205,8 @@ export default function PlayPage() {
       <div>
         <h1 className="text-2xl font-bold text-stone-800">Build a Patch</h1>
         <p className="text-sm text-stone-600 mt-1">
-          Add species that depend on each other. The longer the food chain, the more points.
+          Rebuild a patch of the {GAME_PLACE}, near Philadelphia. Add species that depend on each other: the longer the food
+          chain, the more points.
         </p>
         <details className="mt-2 text-sm text-stone-600">
           <summary className="cursor-pointer font-medium text-emerald-700">How to play</summary>
@@ -210,9 +215,22 @@ export default function PlayPage() {
             <p className="font-medium text-stone-800">Each turn, do one thing</p>
             <ul className="list-disc pl-5">
               <li><strong>Add</strong> one of the species offered. An animal can only go in if what it needs is already there.</li>
-              <li>Not sure? <strong>Read about it</strong> on any card first. Reading doesn't use a turn.</li>
-              <li><strong>Swap all</strong> of them for new ones. This uses a turn.</li>
+              <li>Not sure? Tap <strong>Read more</strong> on any card first. Reading doesn't use a turn.</li>
+              <li><strong>Wait</strong> to save effort, or <strong>swap all</strong> of them for new ones. Both use a turn.</li>
               <li><strong>Pull out</strong> the invasive plant, once it has arrived. This uses a turn too.</li>
+            </ul>
+            <p className="font-medium text-stone-800">Effort</p>
+            <ul className="list-disc pl-5">
+              <li>You start with {STARTING_EFFORT} and gain {EFFORT_PER_TURN} each turn.</li>
+              <li>
+                A plant costs 1, an animal that eats plants {1 + COST_PER_STEP}, one that hunts it {1 + 2 * COST_PER_STEP}. A
+                threatened species costs 1 more.
+              </li>
+              <li>
+                Each day is set in woods, meadow or by the creek. A plant from elsewhere costs {AWAY_COST.plant} more, an animal{' '}
+                {AWAY_COST.animal} more.
+              </li>
+              <li>An animal costs 1 less for each extra food your patch has for it, so plant what it eats first.</li>
             </ul>
             <p className="font-medium text-stone-800">Points</p>
             <ul className="list-disc pl-5">

@@ -28,7 +28,7 @@ Full guide: `pack-tools/README.md`.
 - `buildIndexes` (`app/src/data/index.ts`) joins packs: a species in two regions is one `Species` with several `occurrences`. Use `occurrencesOf` / `viewInRegion` (`app/src/lib/occurrences.ts`) for anything regional.
 - `app/src/lib/filterSections.ts` drives both the chip bar and the filter panel. Add filters there once.
 - `impact.ts` and `planting.ts` depend on verb direction, `strength` and `fulfillment`.
-- `app/src/lib/game.ts` (rules, no React), `PlayPage.tsx` and `components/game/` are the Build a Patch game. `buildPuzzle` deals again when a puzzle is too thin or too easy; if you change points, check that planning still beats random play. Its puzzles are generated from the interactions, so data changes change the daily patch.
+- `app/src/lib/game.ts` (rules, no React), `PlayPage.tsx` and `components/game/` are the Build a Patch game. `buildPuzzle` deals again when a puzzle is too thin or too easy; if you change points, check that planning still beats random play. Its puzzles are generated from the interactions, so data changes change the daily patch. Read `docs/game-design.md` before changing a rule, and update it in the same commit. The game is set in the Pennypack Creek valley: `app/src/data/pennypack.json` lists which Northeast PA species it may use. `gameVariety.test.ts` plays two months of puzzles to check they stay varied.
 - `npm run pack:validate` must pass; the build stops otherwise. Run `npm run check` before pushing.
 
 ---

@@ -3,13 +3,16 @@ import type { InteractionVerb } from '../../../pack-tools/lib/interactions';
 import type { Species, Symbiosis } from '../types';
 import { FUNGI_FORMS, PLANT_FORMS } from './designTokens';
 import { getCommonName } from './labels';
+import { SETTINGS, belongsIn } from './settings';
+import type { Setting } from './settings';
 
 /**
- * Build a Patch: add species one turn at a time. Plants can always be added; an animal stays only
- * while something it needs is in the patch. Everything here is worked out from the dataset.
+ * Build a Patch: add species one turn at a time, each for some effort. An animal stays only while
+ * something it needs is in the patch. Everything here is worked out from the dataset. The rules and the
+ * reasons for them are in docs/game-design.md: keep it in step with this file.
  *
- * The points were tuned by simulation: on the Northeast PA data, a player who thinks a few turns
- * ahead scores about half as much again as one who adds species at random.
+ * The points were tuned by simulation: a player who thinks a few turns ahead scores about
+ * half as much again as one who adds species at random.
  */
 
 export const TURNS = 10;
@@ -19,6 +22,16 @@ export const BLIGHT_STRIKES = 8;
 const STARTING_PLANTS = 3;
 const DECK_SIZE = 30;
 const MIN_PLANTS = 12;
+/** Playable cards the row should offer whenever the deck still has them */
+const MIN_CHOICES = 2;
+/** Effort in hand on the first turn, and gained with each turn after it */
+export const STARTING_EFFORT = 4;
+export const EFFORT_PER_TURN = 3;
+/** Extra effort for each step above the plants */
+export const COST_PER_STEP = 2;
+const LEAST_ANIMAL_COST = 2;
+/** Extra effort for a species that belongs in another kind of land */
+export const AWAY_COST = { plant: 1, animal: 3 };
 const THREATENED = new Set(['VU', 'EN', 'CR']);
 export const THREATENED_BONUS = 2;
 export const HELD_BONUS = 10;
@@ -45,6 +58,8 @@ export interface Link { from: string; to: string; phrase: string }
 /** Everything about one puzzle that does not change during play. */
 export interface Board {
   seed: string;
+  /** The kind of land the patch is on */
+  setting: Setting;
   speciesById: Map<string, Species>;
   needs: Map<string, Need[]>;
   /** One link per pair of species */
@@ -57,6 +72,8 @@ export interface Board {
 export interface GameState {
   /** Turns already played */
   turn: number;
+  /** What there is to spend on new species */
+  effort: number;
   patch: string[];
   row: string[];
   deck: string[];
@@ -68,7 +85,7 @@ export interface GameState {
   news: string[];
 }
 
-export type Move = { type: 'add'; id: string } | { type: 'swap' } | { type: 'pull' };
+export type Move = { type: 'add'; id: string } | { type: 'swap' } | { type: 'pull' } | { type: 'wait' };
 
 export interface Score {
   total: number;
@@ -95,6 +112,13 @@ export function seededRandom(seed: string): () => number {
 export function dailySeed(date: Date): string {
   const two = (n: number) => String(n).padStart(2, '0');
   return `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}`;
+}
+
+/** Days since 1970 for a daily seed, or null for a random one. */
+function dayNumber(seed: string): number | null {
+  const day = /^\d{4}-\d{2}-\d{2}/.exec(seed);
+  const days = day ? Date.parse(day[0]) / 86_400_000 : NaN;
+  return Number.isNaN(days) ? null : days;
 }
 
 function collectNeeds(id: string, symbiosis: Symbiosis[]): Need[] {
@@ -133,10 +157,25 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], reg
       .filter(t => t !== sym.source),
   }));
 
-  const plants = new Set(local.filter(s => PLANT_FORMS.has(s.form) && !s.status).map(s => s.id));
+  // A different invader each day, so the same one never comes two days running
+  const invadersByDay = local
+    .filter(s => s.status === 'i')
+    .map(s => ({
+      species: s,
+      targets: [...new Set(symbiosis.filter(x => x.verb === 'suppresses' && x.source === s.id).flatMap(x => x.targets))]
+        .filter(t => byId.has(t) && PLANT_FORMS.has(byId.get(t)!.form) && !byId.get(t)!.status),
+    }))
+    .filter(i => i.targets.length > 0);
+  const invader = invadersByDay[(dayNumber(seed) ?? Math.floor(random() * invadersByDay.length)) % invadersByDay.length] ?? null;
+  const smothered = new Set(invader?.targets);
+  const setting = SETTINGS[(dayNumber(seed) ?? Math.floor(random() * SETTINGS.length)) % SETTINGS.length];
+  const atHome = (id: string) => belongsIn(byId.get(id)!.habitat, setting);
+
+  const available = local.filter(s => !s.status);
+  const plants = new Set(available.filter(s => PLANT_FORMS.has(s.form)).map(s => s.id));
   const needs = new Map<string, Need[]>();
-  for (const s of local) {
-    if (PLANT_FORMS.has(s.form) || s.status) continue;
+  for (const s of available) {
+    if (PLANT_FORMS.has(s.form)) continue;
     const own = collectNeeds(s.id, symbiosis);
     if (own.length > 0) needs.set(s.id, own);
   }
@@ -166,17 +205,6 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], reg
     }
   };
 
-  const invaders = shuffle(
-    local
-      .filter(s => s.status === 'i')
-      .map(s => ({
-        species: s,
-        targets: [...new Set(symbiosis.filter(x => x.verb === 'suppresses' && x.source === s.id).flatMap(x => x.targets))]
-          .filter(t => plants.has(t)),
-      }))
-      .filter(i => i.targets.length > 0),
-  );
-  const invader = invaders[0] ?? null;
   if (invader) shuffle(invader.targets).slice(0, 3).forEach(choose);
 
   // Of three animals drawn at random, take the one with the most links to what is already chosen.
@@ -197,11 +225,11 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], reg
   while (spare.length > 0 && (chosen.size < DECK_SIZE || plantCount() < MIN_PLANTS)) chosen.add(spare.shift()!);
   if (plantCount() < STARTING_PLANTS || chosen.size < DECK_SIZE / 2) return null;
 
-  const invaderTargets = new Set(invader?.targets);
   // One starting plant is always at risk from the invader, so its arrival matters.
   const byUse = [...chosen].filter(id => plants.has(id)).sort((a, b) => feeds(b) - feeds(a));
-  const threatenedPlant = byUse.filter(id => invaderTargets.has(id)).slice(0, 1);
-  const others = shuffle(byUse.filter(id => !invaderTargets.has(id)).slice(0, 7));
+  const threatenedPlant = byUse.filter(id => smothered.has(id)).slice(0, 1);
+  // The rest are plants of this kind of land where possible
+  const others = shuffle(byUse.filter(id => !smothered.has(id)).sort((a, b) => Number(atHome(b)) - Number(atHome(a))).slice(0, 7));
   const start = [...threatenedPlant, ...others].slice(0, STARTING_PLANTS);
   // Plants and plant eaters tend to turn up first, hunters later.
   const deck = [...chosen]
@@ -223,6 +251,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], reg
 
   return {
     seed,
+    setting,
     speciesById: byId,
     needs: new Map([...needs].filter(([id]) => chosen.has(id)).map(([id, own]) => [
       id, own.map(n => ({ ...n, providers: n.providers.filter(p => chosen.has(p)) })),
@@ -235,11 +264,14 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], reg
 }
 
 export function startGame(board: Board): GameState {
+  const empty = { turn: 0, effort: STARTING_EFFORT, patch: [...board.start], invaderPresent: false } as GameState;
+  const row = drawCards(board, empty, [], board.deck, ROW_SIZE);
   return {
     turn: 0,
+    effort: STARTING_EFFORT,
     patch: [...board.start],
-    row: board.deck.slice(0, ROW_SIZE),
-    deck: board.deck.slice(ROW_SIZE),
+    row,
+    deck: board.deck.filter(id => !row.includes(id)),
     invaderPresent: false,
     lost: [],
     held: false,
@@ -272,9 +304,43 @@ export function isBlocked(board: Board, state: GameState, id: string): boolean {
   return state.invaderPresent && !!board.invader?.targets.includes(id);
 }
 
+/** The patch has what this species needs, whatever it costs. */
+export function canLive(board: Board, state: GameState, id: string): boolean {
+  return !isBlocked(board, state, id) && unmetNeeds(board, state.patch, id).length === 0;
+}
+
 export function canAdd(board: Board, state: GameState, id: string): boolean {
-  return !isOver(state) && state.row.includes(id) && !isBlocked(board, state, id)
-    && unmetNeeds(board, state.patch, id).length === 0;
+  return !isOver(state) && state.row.includes(id) && canLive(board, state, id) && costOf(board, state.patch, id).total <= state.effort;
+}
+
+export interface Cost {
+  total: number;
+  /** Steps above the plants, each one harder */
+  step: number;
+  /** Food already here beyond the first kind, each one making it easier */
+  extraFood: number;
+  threatened: boolean;
+  /** Added because the species belongs in another kind of land */
+  away: number;
+}
+
+/**
+ * The effort it takes to bring a species in, given what the patch is like now. Plants take 1. An animal
+ * takes more for each step up the food chain and if threatened, less 1 for each extra food it finds.
+ * Both take more when they belong in another kind of land.
+ */
+export function costOf(board: Board, patch: string[], id: string): Cost {
+  const isAway = !belongsIn(board.speciesById.get(id)!.habitat, board.setting);
+  if (!board.needs.has(id)) {
+    const away = isAway ? AWAY_COST.plant : 0;
+    return { total: 1 + away, step: 0, extraFood: 0, threatened: false, away };
+  }
+  const away = isAway ? AWAY_COST.animal : 0;
+  const step = Math.max(1, chainSteps(board, [...patch, id]).get(id)!);
+  const foods = new Set(board.needs.get(id)!.filter(n => n.kind === 'food').flatMap(n => n.providers).filter(p => patch.includes(p)));
+  const extraFood = Math.max(0, foods.size - 1);
+  const threatened = isThreatened(board.speciesById.get(id)!);
+  return { total: Math.max(LEAST_ANIMAL_COST, 1 + step * COST_PER_STEP + (threatened ? 1 : 0) + away - extraFood), step, extraFood, threatened, away };
 }
 
 /** Animals in the row that could come in next if this species were added now. */
@@ -368,6 +434,20 @@ export function replay(board: Board, moves: Move[]): GameState | null {
   return state;
 }
 
+/** The next cards from the pile, reaching further down when needed so that the row offers a real choice. */
+function drawCards(board: Board, state: GameState, kept: string[], pile: string[], count: number): string[] {
+  const playable = (id: string) => canLive(board, state, id);
+  const drawn: string[] = [];
+  while (drawn.length < count) {
+    const left = pile.filter(id => !drawn.includes(id));
+    if (left.length === 0) break;
+    const missing = MIN_CHOICES - [...kept, ...drawn].filter(playable).length;
+    const reach = missing >= count - drawn.length ? left.find(playable) : undefined;
+    drawn.push(reach ?? left[0]);
+  }
+  return drawn;
+}
+
 export function play(board: Board, state: GameState, move: Move): GameState {
   if (isOver(state)) return state;
   let next: GameState = { ...state, news: [] };
@@ -375,9 +455,12 @@ export function play(board: Board, state: GameState, move: Move): GameState {
   if (move.type === 'add') {
     if (!canAdd(board, state, move.id)) return state;
     next.patch = [...state.patch, move.id];
+    next.effort = state.effort - costOf(board, state.patch, move.id).total;
     // The new card takes the place of the old one, so the rest of the row stays put.
-    next.row = state.row.flatMap(id => (id === move.id ? state.deck.slice(0, 1) : [id]));
-    next.deck = state.deck.slice(1);
+    const kept = state.row.filter(id => id !== move.id);
+    const [card] = drawCards(board, next, kept, state.deck, 1);
+    next.row = state.row.flatMap(id => (id !== move.id ? [id] : card ? [card] : []));
+    next.deck = state.deck.filter(id => id !== card);
     const gained = linksOf(board, state.patch, move.id);
     next.news = [
       `${nameOf(board, move.id)} joined the patch.`,
@@ -385,15 +468,17 @@ export function play(board: Board, state: GameState, move: Move): GameState {
     ];
   } else if (move.type === 'swap') {
     const pile = [...state.deck, ...state.row];
-    next.row = pile.slice(0, ROW_SIZE);
-    next.deck = pile.slice(ROW_SIZE);
-  } else {
+    const drawn = drawCards(board, next, [], pile, ROW_SIZE);
+    next.row = drawn;
+    next.deck = pile.filter(id => !drawn.includes(id));
+  } else if (move.type === 'pull') {
     if (!state.invaderPresent) return state;
     next.invaderPresent = false;
     next.news = [`You pulled out the ${nameOf(board, board.invader!.species.id)}.`];
   }
 
   next.turn = state.turn + 1;
+  next.effort += EFFORT_PER_TURN;
   if (next.invaderPresent && board.invader) {
     const smothered = next.patch.filter(id => board.invader!.targets.includes(id));
     if (smothered.length > 0) {
@@ -429,11 +514,11 @@ export function goalFor(board: Board, width = 40): Goal {
     const next = new Map<string, { state: GameState; total: number }>();
     for (const state of games) {
       const moves: Move[] = state.row.filter(id => canAdd(board, state, id)).map(id => ({ type: 'add', id }));
-      moves.push({ type: 'swap' });
+      moves.push({ type: 'swap' }, { type: 'wait' });
       if (state.invaderPresent) moves.push({ type: 'pull' });
       for (const move of moves) {
         const after = play(board, state, move);
-        const key = [[...after.patch].sort(), after.row, after.invaderPresent, after.held].join('|');
+        const key = [[...after.patch].sort(), after.row, after.effort, after.invaderPresent, after.held].join('|');
         if (!next.has(key)) next.set(key, { state: after, total: scoreOf(board, after.patch, after.held).total });
       }
     }

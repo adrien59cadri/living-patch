@@ -75,14 +75,14 @@ test('a species can be read about before adding it, without using a turn', async
   const card = page.getByRole('region', { name: 'Choose one' }).getByRole('listitem').filter({ has: page.getByRole('button', { name: /^Add / }) }).first();
   const name = (await card.getByRole('button', { name: /^Add / }).getAttribute('aria-label'))!.match(/^Add (.*) for/)![1];
 
-  await card.getByText('Read about it').click();
+  await card.getByText('Read more').click();
   const sheet = page.getByRole('dialog', { name: `About ${name}` });
   await expect(sheet.getByRole('heading', { name })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(sheet).toBeHidden();
   await expect(page.getByText('Turn 1 of 10')).toBeVisible();
 
-  await card.getByText('Read about it').click();
+  await card.getByText('Read more').click();
   await sheet.getByRole('button', { name: /^Add to patch/ }).click();
   await expect(sheet).toBeHidden();
   await expect(page.getByText('Turn 2 of 10')).toBeVisible();

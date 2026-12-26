@@ -30,7 +30,7 @@ export function ScoreBar({ board, state, goal, total, best, gain }: Props) {
     <div className="sticky top-[49px] z-[9] -mx-4 border-b border-stone-200 bg-stone-50 px-4 py-2">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <p className="text-sm font-medium text-stone-800">{isOver(state) ? 'Finished' : `Turn ${state.turn + 1} of ${TURNS}`}</p>
+          <p className="text-sm font-medium text-stone-800">{isOver(state) ? 'Finished' : `Turn ${state.turn + 1} of ${TURNS}`}<span className="font-normal text-stone-600"> · {board.setting.icon} {board.setting.name}</span></p>
           <div aria-hidden="true" className="mt-1 flex items-center gap-1">
             {Array.from({ length: TURNS }, (_, i) => {
               const event = i + 1 === BLIGHT_STRIKES ? '🍂' : i + 1 === INVADER_ARRIVES && board.invader ? '🌿' : null;

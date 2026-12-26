@@ -32,11 +32,17 @@ Allow users to customize which organism types to track and display:
 - **Fungi**: see `plan-fungi-support.md`
 
 ### 4. Build a Patch: shape the land
+See `game-plan.md` for how this fits the short, mid and long term.
+
 Let players change the soil and land itself, so that species which could not live there before can move in.
-- **Land as part of the patch**: a puzzle starts with certain conditions, such as dry, sunny or bare ground
+- **Already there**: each puzzle is set in woods, meadow or by the creek, and species from elsewhere cost more (see `game-design.md`)
+- **Land that changes**: let one patch hold more than one kind of land, so shaping it makes new species cheaper
 - **Actions that cost a turn**: for example dig a pond, leave dead wood, let leaves lie, or stop mowing
 - **New species open up**: a pond lets in frogs, dragonflies and duckweed; dead wood lets in woodpeckers and carpenter ants
 - **Species change the land too**: beavers make ponds, and trees bring shade
-- **Data**: `habitat` on each occurrence is a starting point, but its values need grouping into a few kinds of land. Soil needs are not recorded yet and would need sources
+- **Data**: `app/src/lib/settings.ts` groups `habitat` into three kinds of land. Soil needs are not recorded yet and would need sources
 
 **Impact**: Teaches that habitat comes first, and gives players something to plan beyond which card to add. Check by simulation that planning still beats random play.
+
+### 5. More regions for the game
+The Pennypack Creek valley is the focus for now. Each further region needs its own list of recorded species, like `app/src/data/pennypack.json`.
