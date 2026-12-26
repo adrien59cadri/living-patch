@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDataset } from '../hooks/useDataset';
 import {
   AWAY_COST, COST_PER_STEP, COVER_POINTS, CULL_COST, CULL_SIZE, EFFORT_PER_TURN, FENCE_COST, HELD_BONUS, HERD_EATS, HERD_GROWS_EVERY, PROTECT_COST,
-  STARTING_EFFORT, STEP_POINTS, SWAP_COST, THREATENED_BONUS, TURNS, VOLUNTEER_COST,
+  STARTING_EFFORT, STEP_POINTS, SWAP_COST, THREATENED_BONUS, TURNS, VOLUNTEER_COST, WISH_BONUS,
   canDo, chainSteps, dailySeed, isOver, nameOf, play, priceOf, replay, startGame, totalOf,
 } from '../lib/game';
 import type { Move, Puzzle } from '../lib/game';
@@ -21,6 +21,7 @@ import { ScoreBar } from '../components/game/ScoreBar';
 import type { Gain } from '../components/game/ScoreBar';
 import { MovePoints, ScoreTable, TurnList } from '../components/game/Points';
 import { movesOf } from '../lib/points';
+import { WishLine } from '../components/game/WishLine';
 import { WebView } from '../components/game/WebView';
 
 /** Where the game is set. A choice once the loaded data covers more than one place. */
@@ -79,7 +80,7 @@ function Game({ puzzle, day }: { puzzle: Puzzle; day: string }) {
     const after = totalOf(board, next);
     const fresh = m.type === 'add' && next.patch.includes(m.id) ? m.id : null;
     const step = fresh ? chainSteps(board, next.patch).get(fresh)! : 0;
-    const label = next.held && !state.held ? 'Your patch held!' : step >= 2 ? `Food chain of ${step + 1}!` : null;
+    const label = next.wished ? 'Your wish came true!' : next.held && !state.held ? 'Your patch held!' : step >= 2 ? `Food chain of ${step + 1}!` : null;
     setGame({ state: next, moves });
     setLast({ fresh, gain: { points: after - total, label: after > total ? label : null, key: moves.length } });
     setSelected(null);
@@ -117,6 +118,7 @@ function Game({ puzzle, day }: { puzzle: Puzzle; day: string }) {
             : <p>Move taken back.</p>}
         </section>
       )}
+      <WishLine board={board} state={state} onRead={setReading} />
       {!over && <Land board={board} state={state} onMove={move} />}
       <WebView board={board} state={state} fresh={last?.fresh ?? null} selected={shown} onSelect={setSelected} />
 
@@ -157,10 +159,8 @@ function Game({ puzzle, day }: { puzzle: Puzzle; day: string }) {
             state={state}
             onRead={setReading}
             onAdd={id => move({ type: 'add', id })}
-            others={{
-              onSwap: () => move({ type: 'swap' }),
-              onEnd: () => move({ type: 'end' }),
-            }}
+            onSwap={() => move({ type: 'swap' })}
+            onEnd={() => move({ type: 'end' })}
           />
         )}
 
@@ -231,7 +231,7 @@ export default function PlayPage() {
               <button onClick={() => { rules.current!.open = false; setGuided(true); }} className="font-medium text-emerald-700 underline">
                 Play the guided game
               </button>
-              . It takes three turns.
+              . It takes a minute.
             </p>
             <p>
               You have {TURNS} turns. In each one, spend your effort on as much as you like, then <strong>end the turn</strong>: the deer
@@ -277,6 +277,7 @@ export default function PlayPage() {
               </li>
               <li>Each link between two species: 1. A threatened species: {THREATENED_BONUS} extra.</li>
               <li>If the setback strikes and no animal has to leave: {HELD_BONUS}. Not if you paid to stop it.</li>
+              <li>The wish of the day, if it is true at the end: {WISH_BONUS}. It is always possible.</li>
               <li>Each step an invasive plant has spread: {COVER_POINTS} less, until it is out.</li>
               <li>When a species goes, its points and its links go too.</li>
             </ul>

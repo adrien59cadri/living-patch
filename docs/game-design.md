@@ -78,7 +78,7 @@ Each patch has one, late in the game, on top of the deer and the invasive plants
 - **Simplified**: numbers of deer, how fast they increase and what things cost are game rules, not measurements. White-tailed deer is not a card, because it is the herd
 
 ## The guided first game
-Three turns by the creek: cattail, then the muskrat that eats it, then the mink that hunts the muskrat. Only one card can be added at each step, so nobody can go wrong. New players see it first and can skip it. It can be opened again from How to play. See `app/src/lib/guide.ts`.
+Six steps by the creek: add cattail, add the muskrat that eats it, end the turn for more effort, add the mink that hunts the muskrat, end the turn again, and then answer the deer. They are about to eat the black willow, and the beaver would leave with it. Reducing the herd and fencing the willow both work, and the end says how they differ. Only one card can be added at a time, so nobody can go wrong. The finish names what the real game adds: invasive plants, setbacks and wishes. New players see it first and can skip it. It can be opened again from How to play. See `app/src/lib/guide.ts`.
 
 ## What changes from day to day
 - **Land**: woods, meadow or creek, in turn. Based on `habitat` in the data.
@@ -86,6 +86,7 @@ Three turns by the creek: cattail, then the muskrat that eats it, then the mink 
 - **Invasive plants**: two, both different from the day before.
 - **Setback**: a different kind from the day before, and at least one plant at risk from the start, except from blight.
 - **Timing**: every event moves by a turn or two.
+- **Wish**: see below. Never the same kind as the day before.
 - **Cards**: about 48 a day out of the species recorded in the valley. The row always has two that could live in the patch, while the deck still has them.
 
 ## Rewards
@@ -95,6 +96,7 @@ Three turns by the creek: cattail, then the muskrat that eats it, then the mink 
 | Each link between two species | 1 |
 | Threatened species | 2 |
 | No animal leaves when the setback strikes, without paying to stop it | 10 |
+| The wish came true | 10 |
 | Each step an invasive plant has spread, until it is out | −2 |
 
 - **Plants score nothing alone.** They are the investment.
@@ -102,8 +104,23 @@ Three turns by the creek: cattail, then the muskrat that eats it, then the mink 
 - **Stars**: at 35%, 60% and 85% of the best score a search can find for that puzzle, so every day is fair.
 - **Weak puzzles are dealt again**: when the best score is too low, or adding anything at random does nearly as well.
 
+## The wish of the day
+One goal besides points, worth 10, judged when the game ends. It is there so that the same way of playing is not always right. Rules in `app/src/lib/wishes.ts`.
+
+| Wish | What it asks of you |
+|---|---|
+| Bring back a species, such as the wood duck | Find its food, and be ready when its card comes. It is among the first 24 cards |
+| Finish with 8 animals, without reducing the herd | Fences instead of culls |
+| Finish with 5 birds, mammals or insects | Pass up better cards |
+| Never have more than 3 deer | Culls instead of fences, all game |
+| Finish with 4 hunters | Build food chains upward |
+
+- **It can always come true.** A patch is only dealt when the computer's best game grants the wish as well. `gameVariety.test.ts` checks this for 120 days.
+- **It is not a gift.** Simple ways of playing get it on about half the days. The two deer wishes each suit one way of playing and rule out the other.
+- **No streaks or missed-day penalties.** In a [survey of 178 players](https://doi.org/10.1145/3549489), daily rewards were motivating for some, and a chore or a fear of missing out for others. So a wish is part of a game you wanted to play, never a reason you have to.
+
 ## Explaining the points
-Players should always know why they did well or badly, but only after the fact. Every place uses the same sources: food chains, links, threatened species, the setback and invasive plants.
+Players should always know why they did well or badly, but only after the fact. Every place uses the same sources: food chains, links, threatened species, the setback, the wish and invasive plants.
 
 - **Before a move**: the cost, the links and the dangers. Not the points, or playing becomes picking the highest number.
 - **After every move**: a box under the score lists each gain and loss with its reason, such as "Food chain: Cattail → Muskrat → Mink" or "White Oak was eaten by deer". The lines always add up to the change in score, which `points.test.ts` checks.
@@ -140,7 +157,7 @@ Not done yet: land shapes behind the web, shapes in place of the emoji for land 
 | Looking after the land | Only adding species scores under half of what looking after the land does. Small herd and fences stay within 25% of each other |
 | Ways of playing | No single style is best alone on half the days, and suiting the day beats any one style by over 5% (measured: 7%) |
 
-Also check by simulation that planning a few turns ahead beats random play. With these numbers, over 60 days: only adding species 15 points, also pulling out invasive plants 26, and also managing the deer and inviting volunteers 55 (small herd) or 60 (fences). The computer's best is about 75.
+Also check by simulation that planning a few turns ahead beats random play. With these numbers, over 60 days: only adding species 20 points, also pulling out invasive plants 30, and also managing the deer and inviting volunteers 62 (small herd) or 65 (fences). The computer's best is about 85.
 
 ## What we tried
 - **Resting a third of the species each day**: more variety, but it hid the species that matter most here. Dropped.
@@ -151,6 +168,7 @@ Also check by simulation that planning a few turns ahead beats random play. With
 - **Cheap volunteers** (5, then 7 and 9): three groups were always right. **Fences at 2**: never worth it.
 - **A herd that grows every turn**: nearly all effort went to deer.
 - **Showing points on cards, or a preview of what a move would do**: dropped, because it takes away the puzzle.
+- **"Finish with 1 deer or fewer" as a wish**: it could be bought on the last turn. "Never more than 3" lasts all game.
 - **Earthworms**: mostly introduced here, and the game leaves introduced species out.
 
 ## Places

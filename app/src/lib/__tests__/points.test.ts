@@ -53,7 +53,7 @@ describe('where points come from', () => {
     const board = guideBoard(species, symbiosis)!;
     const patch = [...board.start, ...GUIDE_CHAIN];
     expect(foodChains(board, patch).get(GUIDE_CHAIN[2])).toEqual(GUIDE_CHAIN);
-    const lines = pointLines(board, { patch: patch.slice(0, -1), held: false, cover: {} }, { patch, held: false, cover: {} });
+    const lines = pointLines(board, { patch: patch.slice(0, -1), held: false, wished: false, cover: {} }, { patch, held: false, wished: false, cover: {} });
     expect(lines[0]).toEqual({ points: STEP_POINTS[2], text: 'Food chain: Common Cattail → Muskrat → American Mink' });
   });
 

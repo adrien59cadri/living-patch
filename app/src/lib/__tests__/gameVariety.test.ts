@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { EFFORT_PER_TURN, bestGame, canAdd, canDo, canLive, chainSteps, costOf, dailySeed, eatenNext, isOver, linksOf, movesFrom, play, scoreOf, startGame, totalOf, unlockedBy } from '../game';
 import type { Board, GameState, Move } from '../game';
 import { SETTINGS } from '../settings';
+import { WISH_KINDS } from '../wishes';
 import { PLACES, puzzleIn, speciesIn } from '../places';
 import { buildIndexes } from '../../data';
 import type { LoadedPack } from '../../data';
@@ -119,6 +120,13 @@ describe('from day to day', () => {
     expect(new Set(puzzles.map(({ board }) => [...board.invaders.map(i => i.arrives), board.setbackStrikes].join())).size).toBeGreaterThan(20);
   });
 
+  it('wishes for something else every day, and it can always come true', () => {
+    const wishes = puzzles.map(({ board }) => board.wish!);
+    expect(wishes.filter((wish, i) => i > 0 && wish.kind === wishes[i - 1].kind)).toEqual([]);
+    expect(new Set(wishes.slice(0, 10).map(w => w.kind)).size).toBe(WISH_KINDS.length);
+    expect(puzzles.filter(({ goal }) => !goal.end.wished).map(({ board }) => board.seed)).toEqual([]);
+  });
+
   it('brings different invasive plants from one day to the next', () => {
     const invaders = puzzles.map(({ board }) => board.invaders.map(i => i.species.id));
     expect(invaders.filter((ids, i) => i > 0 && ids.some(id => invaders[i - 1].includes(id)))).toEqual([]);
@@ -181,6 +189,18 @@ describe('within one patch', () => {
 });
 
 describe('between ways of playing', () => {
+  it('does not grant the wish to everyone, nor always to the same way of playing', () => {
+    const rates = Object.fromEntries(['keeps the herd small', 'fences its plants'].map(care => [care, WISH_KINDS.map(kind => {
+      const days = puzzles.filter(({ board }) => board.wish!.kind === kind);
+      return days.filter(({ board }) => playStyle(board, STYLES['wants value for effort'], CARES[care]).wished).length / days.length;
+    })]));
+    console.info(Object.entries(rates).map(([care, r]) =>
+      `wish granted, ${care}: ${WISH_KINDS.map((kind, i) => `${kind} ${Math.round(r[i] * 100)}%`).join(', ')}`).join('\n'));
+    for (const r of Object.values(rates)) expect(average(r)).toBeLessThan(0.8);
+    const [cull, fence] = [rates['keeps the herd small'], rates['fences its plants']];
+    expect(cull[WISH_KINDS.indexOf('no_cull')]).toBeLessThan(fence[WISH_KINDS.indexOf('no_cull')]);
+  });
+
   it('rewards looking after the land, with more than one good way to do it', () => {
     const days = puzzles.slice(0, 60);
     const means = Object.fromEntries(Object.entries(CARES).map(([name, care]) =>

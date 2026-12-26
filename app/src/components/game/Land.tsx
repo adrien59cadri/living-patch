@@ -67,10 +67,11 @@ function tilesFor(board: Board, state: GameState): Tile[] {
 }
 
 /** Everything that acts on the patch besides its species. Tap one to do something about it. */
-export function Land({ board, state, onMove }: { board: Board; state: GameState; onMove: (move: Move) => void }) {
+export function Land({ board, state, onMove, only }: { board: Board; state: GameState; onMove: (move: Move) => void; only?: string[] }) {
+  const tiles = tilesFor(board, state).filter(tile => !only || only.includes(tile.key));
   return (
-    <section aria-label="Look after the land" className="grid grid-cols-2 gap-1.5">
-      {tilesFor(board, state).map(({ key, icon, title, text, urgent, action }) => {
+    <section aria-label="Look after the land" className={`grid gap-1.5 ${tiles.length > 1 ? 'grid-cols-2' : ''}`}>
+      {tiles.map(({ key, icon, title, text, urgent, action }) => {
         const look = `flex flex-col rounded-lg border px-2 py-1.5 text-left text-xs leading-4 ${urgent ? 'border-red-300 bg-red-50 text-red-900' : 'border-stone-200 bg-white text-stone-700'}`;
         const words = (
           <>

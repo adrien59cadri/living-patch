@@ -1,19 +1,29 @@
 import { test, expect } from './fixtures';
 
 test.describe('for someone new', () => {
-  test('the first game teaches the rules in three turns, then opens the real one', async ({ page }) => {
+  test('the first game teaches the rules by playing, then opens the real one', async ({ page }) => {
     await page.goto('/#/play');
     const guide = page.getByRole('region', { name: 'Guided game' });
-    for (const [i, name] of ['Common Cattail', 'Muskrat', 'American Mink'].entries()) {
-      await expect(guide).toContainText(`step ${i + 1} of 3`);
-      await expect(page.getByRole('button', { name: /^Add .* effort$/ })).toHaveCount(1);
-      await page.getByRole('button', { name: new RegExp(`^Add ${name} for`) }).click();
+    const steps = [/^Add Common Cattail for/, /^Add Muskrat for/, 'End turn', /^Add American Mink for/, 'End turn', /^Reduce herd for/];
+    for (const [i, name] of steps.entries()) {
+      await expect(guide).toContainText(`step ${i + 1} of 6`);
+      await page.getByRole('button', { name }).click();
     }
-    await expect(guide).toContainText('A food chain of three!');
+    await expect(guide).toContainText('The Black Willow is safe');
     await guide.getByRole('button', { name: "Play today's patch" }).click();
     await expect(page.getByText('Turn 1 of 16')).toBeVisible();
     await page.reload();
     await expect(page.getByText('Turn 1 of 16')).toBeVisible();
+  });
+
+  test('the deer in the first game can be answered with a fence too', async ({ page }) => {
+    await page.goto('/#/play');
+    for (const name of [/^Add Common Cattail for/, /^Add Muskrat for/, 'End turn', /^Add American Mink for/, 'End turn']) {
+      await page.getByRole('button', { name }).click();
+    }
+    await page.getByRole('region', { name: 'Your patch' }).getByRole('button', { name: 'Black Willow' }).click();
+    await page.getByRole('button', { name: /^Fence it/ }).click();
+    await expect(page.getByRole('region', { name: 'Guided game' })).toContainText('A fence lasts all game');
   });
 
   test('it can be skipped, and opened again from the rules', async ({ page }) => {
@@ -93,6 +103,12 @@ test('the land can be looked after', async ({ page }) => {
   for (let i = 0; i < await plants.count() && await fence.count() === 0; i++) await plants.nth(i).click();
   await fence.click();
   await expect(page.getByText(/^Deer can't reach .* any more$/).first()).toBeVisible();
+});
+
+test('the wish of the day says what to do and how it is going', async ({ page }) => {
+  await page.goto('/#/play');
+  await expect(page.getByText(/^Wish: /)).toBeVisible();
+  await expect(page.getByText(/\+10 at the end/)).toBeVisible();
 });
 
 test('points are shown after a move, not before', async ({ page }) => {

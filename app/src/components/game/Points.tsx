@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Board, GameState, Goal } from '../../lib/game';
-import { scoreOf } from '../../lib/game';
+import { isOver, scoreOf } from '../../lib/game';
 import { partsOf } from '../../lib/points';
 import type { MoveRecord, PointLine } from '../../lib/points';
 
@@ -47,6 +47,7 @@ export function ScoreTable({ board, state, goal }: { board: Board; state: GameSt
     links: 'Links',
     threatened: 'Threatened species',
     cover: 'Invasive plants',
+    wish: isOver(state) ? 'Wish' : 'Wish, at the end',
     held: `${board.setback.name}: ${score.held ? 'your patch held' : state.isProtected ? 'stopped, so no bonus' : state.turn < board.setbackStrikes ? 'still to come' : 'no bonus'}`,
   };
   return (

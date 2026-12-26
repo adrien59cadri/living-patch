@@ -22,12 +22,13 @@ interface Props {
   /** Opens the details, which is free */
   onRead: (id: string) => void;
   onAdd: (id: string) => void;
-  /** Left out in the guided game, which only adds */
-  others?: { onSwap: () => void; onEnd: () => void };
+  /** Left out in the guided game when it is not time for them */
+  onSwap?: () => void;
+  onEnd?: () => void;
 }
 
 /** The species on offer. Stays at the bottom of the screen, and scrolls sideways. */
-export function Hand({ board, state, onRead, onAdd, others }: Props) {
+export function Hand({ board, state, onRead, onAdd, onSwap, onEnd }: Props) {
   return (
     <section
       aria-label="Choose one"
@@ -38,16 +39,16 @@ export function Hand({ board, state, onRead, onAdd, others }: Props) {
           Effort <span className="text-lg leading-none text-emerald-800">{state.effort}</span>{' '}
           <span className="whitespace-nowrap font-normal text-stone-600">+{incomeOf(state)} a turn</span>
         </h2>
-        {others && <div className="flex items-center gap-3">
-          <button
-            onClick={others.onSwap}
+        <div className="flex items-center gap-3">
+          {onSwap && <button
+            onClick={onSwap}
             disabled={!canDo(board, state, { type: 'swap' })}
             className="py-1.5 text-sm text-emerald-700 hover:underline disabled:text-stone-500 disabled:no-underline"
           >
             New cards · {SWAP_COST}
-          </button>
-          <button onClick={others.onEnd} className="rounded-lg bg-stone-800 px-3 py-1.5 text-sm font-medium text-white hover:bg-stone-900">End turn</button>
-        </div>}
+          </button>}
+          {onEnd && <button onClick={onEnd} className="rounded-lg bg-stone-800 px-3 py-1.5 text-sm font-medium text-white hover:bg-stone-900">End turn</button>}
+        </div>
       </div>
       <ul className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1">
         {state.row.map(id => {
@@ -66,6 +67,7 @@ export function Hand({ board, state, onRead, onAdd, others }: Props) {
                   <span className="line-clamp-3 text-xs font-medium leading-4 text-stone-900">{name}</span>
                 </span>
                 <span className="mt-1 line-clamp-3 min-h-8 text-xs leading-4 text-stone-600">
+                  {board.wish?.kind === 'bring' && board.wish.id === id && <span className="font-medium text-amber-800">✨ Your wish. </span>}
                   {isThreatened(board.speciesById.get(id)!) && <span className="font-medium text-amber-800">Threatened +{THREATENED_BONUS}. </span>}
                   {wouldBeHit(board, state, id) && <span className="font-medium text-amber-800">{board.setback.icon} {board.setback.risk}. </span>}
                   {board.browsed.get(id) && <span className="font-medium text-amber-800">🦌 Deer like it. </span>}

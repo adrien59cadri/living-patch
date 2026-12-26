@@ -1,5 +1,6 @@
 import {
-  COVER_POINTS, HELD_BONUS, STEP_POINTS, THREATENED_BONUS, appetiteOf, foodChains, incomeOf, isThreatened, nameOf, play, scoreOf, startGame, unlockedBy,
+  COVER_POINTS, HELD_BONUS, STEP_POINTS, THREATENED_BONUS, WISH_BONUS,
+  appetiteOf, foodChains, incomeOf, isOver, isThreatened, nameOf, play, scoreOf, startGame, unlockedBy, wishOf,
 } from './game';
 import type { Board, GameState, Goal, Link, Move, Score } from './game';
 
@@ -12,7 +13,7 @@ export interface PointLine {
   points: number | null;
 }
 
-type Patch = Pick<GameState, 'patch' | 'held' | 'cover'>;
+type Patch = Pick<GameState, 'patch' | 'held' | 'wished' | 'cover'>;
 
 /** "Cattail, Muskrat and 2 more" */
 function listed(names: string[], most = 3): string {
@@ -73,6 +74,7 @@ export function pointLines(board: Board, before: Patch, after: Patch, why = new 
   }
 
   if (after.held && !before.held) lines.push({ points: HELD_BONUS, text: `${board.setback.name} came, and no animal had to leave` });
+  if (after.wished && !before.wished) lines.push({ points: WISH_BONUS, text: 'Your wish came true' });
   return lines;
 }
 
@@ -97,7 +99,7 @@ function noteOn(board: Board, before: GameState, after: GameState, move: Move): 
     case 'volunteer': return `You now gain ${incomeOf(after)} effort a turn`;
     case 'protect': return board.setback.protect!.done.replace(/\.$/, '');
     case 'swap': return 'New cards to choose from';
-    case 'end': return `You gained ${incomeOf(before)} effort`;
+    case 'end': return isOver(after) ? 'The game is over' : `You gained ${incomeOf(before)} effort`;
   }
 }
 
@@ -139,7 +141,7 @@ export function movesOf(board: Board, moves: Move[]): MoveRecord[] {
   let state = startGame(board);
   const record = (turn: number, title: string, lines: PointLine[]): MoveRecord =>
     ({ turn, title, lines, points: lines.reduce((sum, l) => sum + (l.points ?? 0), 0) });
-  const start = record(0, 'Starting plants', pointLines(board, { patch: [], held: false, cover: {} }, state));
+  const start = record(0, 'Starting plants', pointLines(board, { patch: [], held: false, wished: false, cover: {} }, state));
   const played = moves.map(move => {
     const before = state;
     state = play(board, before, move);
@@ -149,12 +151,13 @@ export function movesOf(board: Board, moves: Move[]): MoveRecord[] {
 }
 
 /** The parts of a score. The same everywhere, so they can be learned. */
-export function partsOf(score: Score): { id: 'chain' | 'links' | 'threatened' | 'held' | 'cover'; points: number }[] {
+export function partsOf(score: Score): { id: 'chain' | 'links' | 'threatened' | 'held' | 'wish' | 'cover'; points: number }[] {
   return [
     { id: 'chain', points: score.chain },
     { id: 'links', points: score.links },
     { id: 'threatened', points: score.threatened * THREATENED_BONUS },
     { id: 'held', points: score.held ? HELD_BONUS : 0 },
+    { id: 'wish', points: score.wished ? WISH_BONUS : 0 },
     { id: 'cover', points: score.cover === 0 ? 0 : -score.cover * COVER_POINTS },
   ];
 }
@@ -187,6 +190,8 @@ export function tipFor(board: Board, state: GameState, goal: Goal): string {
       return state.isProtected
         ? `Paying to stop the setback was safe, but it gave up the ${HELD_BONUS}-point bonus.`
         : `Before the setback strikes, give every animal a second source of food. If none has to leave, you earn ${HELD_BONUS}.`;
+    case 'wish':
+      return `Plan for the wish from the start: ${wishOf(board, state)?.text}. It was worth ${WISH_BONUS}, and this patch could grant it.`;
     case 'threatened':
       return `Watch for threatened species. They cost 1 more effort, and earn ${THREATENED_BONUS} extra.`;
     case 'cover':
