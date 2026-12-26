@@ -37,7 +37,7 @@ A grade is about how a claim was measured, not how well known the organisation i
 ### Insects that kill trees
 - **Ash borer, partly disagree**: woodpeckers cut its numbers by up to 85% per tree in Ohio [K13], but in New York and Maryland the effect varied and "may not be a substantial factor" in control [K14]. Together: birds eat many, and ash trees still die.
 - **Spongy moth**: when moths are few, small mammals such as mice kill more of them than anything else [K15].
-- **Hemlock adelgid**: no native animal controls it. The state has released beetles that eat it since 1999 [K16].
+- **Hemlock adelgid**: the state has released beetles that eat only this insect since 1999 [K16]. We have not checked whether any native animal keeps it in check.
 - **Beech leaf disease**: a new disease, first seen in Ohio in 2012, that also kills beeches in the Pennypack Preserve [K17, K18].
 
 ### Birds and caterpillars
@@ -46,7 +46,7 @@ A grade is about how a claim was measured, not how well known the organisation i
 
 ### Pennypack Creek
 - The city counted 39 kinds of fish in 2002 and 36 in 2007, mostly hardy ones. The most common were satinfin shiner, blacknose dace, white sucker, redbreast sunfish, green sunfish and American eel [K22].
-- Brook trout, fallfish and three other native fish are gone from the creek [K22]. The trout people catch there are stocked.
+- Brook trout, fallfish and three other native fish are gone from the creek [K22]. The trout people catch there are stocked. iNaturalist has one research-grade record each of brook trout and fallfish in the watershed, which could be a stocked fish, a wrong name or a return. Not checked.
 - Water insects are mostly midges and net-spinning caddisflies. Kinds that need clean water are nearly absent [K22].
 - Streams lined with trees are wider and hold more life per length than those without, in 16 eastern streams [K23].
 
@@ -67,6 +67,15 @@ A grade is about how a claim was measured, not how well known the organisation i
 3. **Recovery that lags**: after the herd shrinks, plants lost long ago stay away until someone plants them [K2, K6]. This suits the long game.
 4. **A clean creek as a goal**: brook trout as something to win back at the end of a long creek game, not a card on day one.
 5. **Release beetles** against the hemlock adelgid, as the state does [K16].
+
+## How far to trust this
+
+- **The search was not systematic.** A few searches per topic, mostly stopping once a good source turned up. Expect studies we missed, above all ones that disagree.
+- **Mostly summaries.** For most studies we read only the authors' summary (see the Read column), so limits they state further down are not recorded here.
+- **Checked by machine**: every quote on the species links added with this work appears on a saved copy of its page. That shows the words are there, not that the page is right.
+- **Not checked**: no second reader has compared our summaries with the sources.
+- **Not covered**: soils and earthworms, fire, stormwater and stream repair, pollinator surveys, amphibian crossings, bats, meadow mowing, costs of restoration work.
+- **Most species links rest on general reference sites** (Wikipedia, Animal Diversity Web, Illinois Wildflowers), not on studies from this valley.
 
 ## Left out, and why
 
