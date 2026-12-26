@@ -18,12 +18,12 @@ Every stage has to pass the same tests:
 - Links, needs and prices come from real data
 
 ## Short term: make today's game easier and livelier
-1. **A guided first game**: three turns that teach plant, plant eater, hunter by doing it. *Built*
+1. **A guided first game**: six steps that teach plant, plant eater, hunter, effort and deer by doing it. *Built*
 2. **Undo** the last turn, so trying things is safe. *Built*
 3. ~~Show what if~~: *dropped. Seeing points before a move takes away the puzzle. What was possible is shown at the end instead*
 4. **Setbacks that vary**: flood, drought and hungry deer, on changing turns and always announced. *Built: one per puzzle, besides the invasive plant*
 5. **Looking after the land**: 16 turns with several moves in each. Reduce the deer, fence plants, pull out invasive plants, invite volunteers. Each gain and loss is explained after the move. *Built*
-6. **A wish of the day**: "Bring back the wood duck". A clear goal beats a number
+6. **A wish of the day**: "Bring back the wood duck". A clear goal beats a number. *Built, with five kinds*
 7. **Field journal**: every species you have brought in, with a streak for daily play
 
 Why first: all fit the current screen, and events are the biggest gap in variety.

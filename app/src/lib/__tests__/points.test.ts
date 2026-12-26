@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { STEP_POINTS, buildPuzzle, foodChains, isOver, movesFrom, play, scoreOf, seededRandom, startGame, totalOf } from '../game';
+import { STEP_POINTS, buildPuzzle, foodChains, isOver, movesFrom, nameOf, play, scoreOf, seededRandom, startGame, totalOf } from '../game';
 import type { GameState, Move } from '../game';
 import { GUIDE_CHAIN, guideBoard } from '../guide';
-import { couldHaveBeen, explainMove, movesOf, partsOf, pointLines, tipFor } from '../points';
+import { chainsOfLoss, couldHaveBeen, explainMove, movesOf, partsOf, pointLines, tipFor } from '../points';
 import { buildIndexes } from '../../data';
 import type { LoadedPack } from '../../data';
 import taxaFile from '../../../../pack-tools/taxa.json';
@@ -53,8 +53,16 @@ describe('where points come from', () => {
     const board = guideBoard(species, symbiosis)!;
     const patch = [...board.start, ...GUIDE_CHAIN];
     expect(foodChains(board, patch).get(GUIDE_CHAIN[2])).toEqual(GUIDE_CHAIN);
-    const lines = pointLines(board, { patch: patch.slice(0, -1), held: false, cover: {} }, { patch, held: false, cover: {} });
+    const lines = pointLines(board, { patch: patch.slice(0, -1), held: false, wished: false, cover: {} }, { patch, held: false, wished: false, cover: {} });
     expect(lines[0]).toEqual({ points: STEP_POINTS[2], text: 'Food chain: Common Cattail → Muskrat → American Mink' });
+  });
+
+  it('sums up what caused what', () => {
+    const { board } = puzzles[0];
+    const [a, b, c, d] = board.deck;
+    const name = (id: string) => nameOf(board, id);
+    const lost = [{ id: a, reason: 'was eaten by deer' }, { id: d, reason: 'was eaten by deer' }, { id: b, reason: 'left', after: [a] }, { id: c, reason: 'left', after: [b] }];
+    expect(chainsOfLoss(board, lost)).toEqual([`${name(a)} was eaten by deer → ${name(b)} and ${name(c)} left`]);
   });
 
   it('gives the reason when a species goes, once', () => {

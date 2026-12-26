@@ -1,19 +1,29 @@
 import { test, expect } from './fixtures';
 
 test.describe('for someone new', () => {
-  test('the first game teaches the rules in three turns, then opens the real one', async ({ page }) => {
+  test('the first game teaches the rules by playing, then opens the real one', async ({ page }) => {
     await page.goto('/#/play');
     const guide = page.getByRole('region', { name: 'Guided game' });
-    for (const [i, name] of ['Common Cattail', 'Muskrat', 'American Mink'].entries()) {
-      await expect(guide).toContainText(`step ${i + 1} of 3`);
-      await expect(page.getByRole('button', { name: /^Add .* effort$/ })).toHaveCount(1);
-      await page.getByRole('button', { name: new RegExp(`^Add ${name} for`) }).click();
+    const steps = [/^Add Common Cattail for/, /^Add Muskrat for/, 'End turn', /^Add American Mink for/, 'End turn', /^Reduce herd for/];
+    for (const [i, name] of steps.entries()) {
+      await expect(guide).toContainText(`step ${i + 1} of 6`);
+      await page.getByRole('button', { name }).click();
     }
-    await expect(guide).toContainText('A food chain of three!');
+    await expect(guide).toContainText('The Black Willow is safe');
     await guide.getByRole('button', { name: "Play today's patch" }).click();
     await expect(page.getByText('Turn 1 of 16')).toBeVisible();
     await page.reload();
     await expect(page.getByText('Turn 1 of 16')).toBeVisible();
+  });
+
+  test('the deer in the first game can be answered with a fence too', async ({ page }) => {
+    await page.goto('/#/play');
+    for (const name of [/^Add Common Cattail for/, /^Add Muskrat for/, 'End turn', /^Add American Mink for/, 'End turn']) {
+      await page.getByRole('button', { name }).click();
+    }
+    await page.getByRole('region', { name: 'Your patch' }).getByRole('button', { name: 'Black Willow' }).click();
+    await page.getByRole('button', { name: /^Fence it/ }).click();
+    await expect(page.getByRole('region', { name: 'Guided game' })).toContainText('A fence lasts all game');
   });
 
   test('it can be skipped, and opened again from the rules', async ({ page }) => {
@@ -61,7 +71,9 @@ test('several things can be done in a turn, and each says what it did', async ({
   await expect(move.getByText('You gained 4 effort')).toBeVisible();
   await expect(page.getByText('Turn 2 of 16')).toBeVisible();
 
-  await page.getByText(/^Where your .* points? come from$/).click();
+  await page.getByText(/^Game log: every turn/).click();
+  await page.getByRole('button', { name: 'Copy log' }).click();
+  await expect(page.getByText(/Copied\. Paste it anywhere|Build a Patch \d{4}/)).toBeVisible();
   await expect(page.getByRole('rowheader', { name: 'Food chains' })).toBeVisible();
   await page.reload();
   await expect(move.getByText('Turn 1: End of the turn')).toBeVisible();
@@ -95,6 +107,12 @@ test('the land can be looked after', async ({ page }) => {
   await expect(page.getByText(/^Deer can't reach .* any more$/).first()).toBeVisible();
 });
 
+test('the wish of the day says what to do and how it is going', async ({ page }) => {
+  await page.goto('/#/play');
+  await expect(page.getByText(/^Wish: /)).toBeVisible();
+  await expect(page.getByText(/\+10 at the end/)).toBeVisible();
+});
+
 test('points are shown after a move, not before', async ({ page }) => {
   await page.goto('/#/play');
   await expect(page.getByRole('region', { name: 'Choose one' })).not.toContainText('point');
@@ -117,7 +135,7 @@ test('a whole game can be played, and the best score is kept', async ({ page }) 
   await expect(result.getByRole('img', { name: /of 3 stars/ })).toBeVisible();
   await expect(result.getByText('Next time:')).toBeVisible();
   await expect(result.getByText(/points were possible here/)).toBeVisible();
-  await result.getByText('See every turn').click();
+  await result.getByText('Game log: every turn').click();
   await expect(result.getByText('Turn 16', { exact: true })).toBeVisible();
   await result.getByRole('button', { name: 'Copy result' }).click();
   await expect(result.getByRole('status')).toBeVisible();

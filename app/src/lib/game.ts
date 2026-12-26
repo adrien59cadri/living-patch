@@ -7,6 +7,8 @@ import { SETTINGS, belongsIn } from './settings';
 import type { Setting } from './settings';
 import { SETBACKS, SETBACKS_IN } from './setbacks';
 import type { Setback } from './setbacks';
+import { WISH_KINDS, isInGroup, wishProgress, wishText } from './wishes';
+import type { GroupId, Wish, WishKind } from './wishes';
 import deerFile from '../data/deer.json';
 
 /**
@@ -63,6 +65,11 @@ export const AWAY_COST = { plant: 1, animal: 3 };
 const THREATENED = new Set(['VU', 'EN', 'CR']);
 export const THREATENED_BONUS = 2;
 export const HELD_BONUS = 10;
+export const WISH_BONUS = 10;
+/** A species with this many links in the patch is one of its pillars. A keystone species needs fewer */
+export const PILLAR_LINKS = 5;
+export const KEYSTONE_LINKS = 3;
+export const PILLAR_BONUS = 3;
 /** Points for a plant, a plant eater, a hunter, and a hunter of hunters */
 export const STEP_POINTS = [0, 2, 5, 9];
 /** Share of the best score found that earns one, two and three stars */
@@ -106,6 +113,8 @@ export interface Board {
   herd: number;
   /** Plants deer eat, and whether deer damage them badly enough to pick them first */
   browsed: Map<string, boolean>;
+  /** Left out of the guided game */
+  wish: Wish | null;
 }
 
 export interface Invader { species: Species; targets: string[]; arrives: number }
@@ -120,17 +129,23 @@ export interface GameState {
   deck: string[];
   /** How many deer there are */
   herd: number;
+  /** The most there have been */
+  mostDeer: number;
+  /** How often the player reduced the herd */
+  culls: number;
   /** How far each invasive plant has spread, by its ID. Those that are not here are left out */
   cover: Record<string, number>;
   /** Plants the deer can't reach */
   fenced: string[];
   /** Each adds 1 effort a turn */
   volunteers: number;
-  lost: { id: string; reason: string }[];
+  lost: Loss[];
   /** The player has paid to stop the setback */
   isProtected: boolean;
   /** The setback struck, nothing was done to stop it, and no animal left */
   held: boolean;
+  /** The game is over and the wish came true */
+  wished: boolean;
   /** The events of the last move. What it did to the score is worked out in points.ts */
   news: string[];
 }
@@ -139,14 +154,24 @@ export type Move =
   | { type: 'add' | 'pull' | 'fence'; id: string }
   | { type: 'swap' | 'cull' | 'volunteer' | 'protect' | 'end' };
 
+export interface Loss {
+  id: string;
+  reason: string;
+  /** For an animal that left: what it depended on, which went first */
+  after?: string[];
+}
+
 export interface Score {
   total: number;
   species: number;
   /** Points for each species' step in its food chain */
   chain: number;
   links: number;
+  /** Species that many others here are linked to */
+  pillars: number;
   threatened: number;
   held: boolean;
+  wished: boolean;
   /** Steps that invasive plants have spread, each losing points */
   cover: number;
 }
@@ -194,6 +219,43 @@ function collectNeeds(id: string, symbiosis: Symbiosis[]): Need[] {
       kind: 'critical', phrase: INTERACTION_VERBS[verb].label, providers: [...providers],
     })),
   ];
+}
+
+/** How much a wish asks for */
+const WISHED_GROUP = 5;
+const WISHED_HUNTERS = 4;
+const WISHED_DEER = 3;
+const WISHED_ANIMALS = 8;
+/** A wished-for animal is among this many first cards, so there is time to prepare for it */
+const WISH_WITHIN = 24;
+/** Insects and spiders matter as much, but few people long for one */
+const WORTH_WISHING_FOR = /^(bird|mammal|reptile|amphibian|fish)_/;
+
+/** The wish for a patch. Kinds take turns; one that this deck is too thin for makes way for another. */
+function wishFor(day: number | null, random: () => number, deck: string[], depth: Map<string, number>, atHome: (id: string) => boolean): Wish {
+  const first = day ?? Math.floor(random() * WISH_KINDS.length);
+  const pick = <T,>(items: T[]): T | undefined => items[Math.floor(random() * items.length)];
+  const make = (kind: WishKind): Wish | null => {
+    switch (kind) {
+      case 'bring': {
+        const hunters = deck.slice(0, WISH_WITHIN).filter(id => depth.get(id)! >= 2 && WORTH_WISHING_FOR.test(id));
+        const id = pick(hunters.filter(atHome)) ?? pick(hunters);
+        return id ? { kind, id } : null;
+      }
+      case 'group': {
+        const group = pick((['bird', 'mammal', 'insect'] as GroupId[]).filter(g => deck.filter(id => isInGroup(id, g)).length >= WISHED_GROUP + 2));
+        return group ? { kind, group, count: WISHED_GROUP } : null;
+      }
+      case 'hunters': return deck.filter(id => depth.get(id)! >= 2).length >= WISHED_HUNTERS * 2 ? { kind, count: WISHED_HUNTERS } : null;
+      case 'few_deer': return { kind, most: WISHED_DEER };
+      case 'no_cull': return { kind, animals: WISHED_ANIMALS };
+    }
+  };
+  // By twos, so that the stand-in is not what tomorrow brings
+  for (let i = 0; ; i++) {
+    const wish = make(WISH_KINDS[(first + 2 * i) % WISH_KINDS.length]);
+    if (wish) return wish;
+  }
 }
 
 /** Returns null when the enabled data is too small for a puzzle. */
@@ -335,6 +397,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], reg
     herd: STARTING_HERD,
     browsed: new Map([...chosen].filter(id => plants.has(id) && (DAMAGED_BY_DEER.has(id) || eatenByDeer.has(id)))
       .map(id => [id, DAMAGED_BY_DEER.has(id)])),
+    wish: wishFor(day, random, deck, depth, atHome),
   };
 }
 
@@ -346,12 +409,15 @@ export function startGame(board: Board): GameState {
     row: [],
     deck: board.deck,
     herd: board.herd,
+    mostDeer: board.herd,
+    culls: 0,
     cover: {},
     fenced: [],
     volunteers: 0,
     lost: [],
     isProtected: false,
     held: false,
+    wished: false,
     news: [],
   };
   const row = drawCards(board, empty, [], board.deck, ROW_SIZE);
@@ -463,15 +529,48 @@ export function chainSteps(board: Board, patch: string[]): Map<string, number> {
   return new Map([...foodChains(board, patch)].map(([id, chain]) => [id, chain.length - 1]));
 }
 
+export const isKeystone = (board: Board, id: string) => board.speciesById.get(id)!.is_keystone === true;
+export const linksToBePillar = (board: Board, id: string) => (isKeystone(board, id) ? KEYSTONE_LINKS : PILLAR_LINKS);
+
+/** The species of a patch that many others are linked to. */
+export const pillarsOf = (board: Board, patch: string[]): Set<string> =>
+  new Set(patch.filter(id => linksOf(board, patch, id).length >= linksToBePillar(board, id)));
+
 /** The score of a patch by itself, or of a whole game with what else counts. */
-export function scoreOf(board: Board, patch: string[], { held = false, cover = {} }: Partial<Pick<GameState, 'held' | 'cover'>> = {}): Score {
+export function scoreOf(board: Board, patch: string[], { held = false, wished = false, cover = {} }: Partial<Pick<GameState, 'held' | 'wished' | 'cover'>> = {}): Score {
   const here = new Set(patch);
-  const links = board.links.filter(l => here.has(l.from) && here.has(l.to)).length;
+  let links = 0;
+  const linksEach = new Map<string, number>();
+  for (const { from, to } of board.links) {
+    if (!here.has(from) || !here.has(to)) continue;
+    links += 1;
+    linksEach.set(from, (linksEach.get(from) ?? 0) + 1);
+    linksEach.set(to, (linksEach.get(to) ?? 0) + 1);
+  }
+  let pillars = 0;
+  for (const [id, count] of linksEach) if (count >= linksToBePillar(board, id)) pillars += 1;
   const threatened = patch.filter(id => isThreatened(board.speciesById.get(id)!)).length;
   const chain = [...chainSteps(board, patch).values()].reduce((sum, step) => sum + STEP_POINTS[step], 0);
   const spread = Object.values(cover).reduce((sum, c) => sum + c, 0);
-  const total = chain + links + threatened * THREATENED_BONUS + (held ? HELD_BONUS : 0) - spread * COVER_POINTS;
-  return { species: patch.length, chain, links, threatened, held, cover: spread, total };
+  const total = chain + links + pillars * PILLAR_BONUS + threatened * THREATENED_BONUS + (held ? HELD_BONUS : 0) + (wished ? WISH_BONUS : 0) - spread * COVER_POINTS;
+  return { species: patch.length, chain, links, pillars, threatened, held, wished, cover: spread, total };
+}
+
+/** The wish of this patch in words, and how it is going. */
+export function wishOf(board: Board, state: GameState): { text: string; progress: string; met: boolean } | null {
+  if (!board.wish) return null;
+  const { met, text } = wishProgress(board.wish, {
+    patch: state.patch,
+    herd: state.herd,
+    mostDeer: state.mostDeer,
+    culls: state.culls,
+    animals: state.patch.filter(id => board.needs.has(id)),
+    // Worked out only when asked for: the search below looks at thousands of patches
+    get hunters() {
+      return [...chainSteps(board, state.patch).values()].filter(step => step >= 2).length;
+    },
+  });
+  return { text: wishText(board.wish, id => nameOf(board, id)), progress: text, met };
 }
 
 export const totalOf = (board: Board, state: GameState) => scoreOf(board, state.patch, state).total;
@@ -544,12 +643,31 @@ export function smotheredNext(board: Board, state: GameState): { id: string; by:
     state.patch.filter(id => by.targets.includes(id)).slice(0, state.cover[by.species.id] ?? 0).map(id => ({ id, by })));
 }
 
+/** Who here would have to leave, sooner or later, without these species. */
+export function dependOn(board: Board, patch: string[], ids: string[]): string[] {
+  let left = patch.filter(p => !ids.includes(p));
+  for (;;) {
+    const staying = left.filter(p => unmetNeeds(board, left, p).length === 0);
+    if (staying.length === left.length) return patch.filter(p => !ids.includes(p) && !left.includes(p));
+    left = staying;
+  }
+}
+
+/** Everything that goes when this turn ends, if nothing more is done about it. */
+export function lostNext(board: Board, state: GameState): string[] {
+  const now = new Set([...eatenNext(board, state), ...smotheredNext(board, state).map(s => s.id)]);
+  const struck = state.turn + 1 === board.setbackStrikes && isExposed(board, state)
+    ? plantsAtRisk(board, state.patch.filter(id => !now.has(id))) : [];
+  const gone = [...now, ...struck];
+  return [...gone, ...dependOn(board, state.patch, gone)];
+}
+
 /** Remove species, then every animal left without something it needs, and so on. */
 function removeFrom(board: Board, state: GameState, hit: { id: string; reason: string }[]): GameState {
   const lost = [...state.lost];
   let patch = state.patch;
-  const drop = (id: string, why: string) => {
-    lost.push({ id, reason: why });
+  const drop = (id: string, why: string, after?: string[]) => {
+    lost.push({ id, reason: why, after });
     patch = patch.filter(p => p !== id);
   };
   hit.forEach(({ id, reason }) => drop(id, reason));
@@ -559,7 +677,11 @@ function removeFrom(board: Board, state: GameState, hit: { id: string; reason: s
     if (leaving.length === 0) break;
     for (const id of leaving) {
       const [need] = unmetNeeds(board, present, id);
-      drop(id, need.kind === 'food' ? 'left: nothing here for it to eat' : `left: it ${need.phrase} something that is gone`);
+      // Say who it depended on, or a long chain of losses looks like it came from nowhere
+      const after = need.providers.filter(p => state.patch.includes(p));
+      const gone = after.map(p => nameOf(board, p));
+      const names = gone.length > 1 ? `${gone.slice(0, -1).join(', ')} and ${gone[gone.length - 1]}` : gone[0];
+      drop(id, need.kind === 'food' ? `left: ${names} ${gone.length > 1 ? 'were' : 'was'} its last food here` : `left: it ${need.phrase} ${names}`, after);
     }
   }
   return { ...state, patch, lost, fenced: state.fenced.filter(id => patch.includes(id)) };
@@ -617,7 +739,10 @@ export function play(board: Board, state: GameState, move: Move): GameState {
       next.cover = Object.fromEntries(Object.entries(state.cover).filter(([id]) => id !== move.id));
       break;
     case 'fence': next.fenced = [...state.fenced, move.id]; break;
-    case 'cull': next.herd = Math.max(0, state.herd - CULL_SIZE); break;
+    case 'cull':
+      next.herd = Math.max(0, state.herd - CULL_SIZE);
+      next.culls = state.culls + 1;
+      break;
     case 'volunteer': next.volunteers = state.volunteers + 1; break;
     case 'protect': next.isProtected = true; break;
   }
@@ -654,7 +779,8 @@ function endTurn(board: Board, state: GameState): GameState {
       next = { ...next, news: [...next.news, `${board.setback.name} came and an animal had to leave, so there is no ${HELD_BONUS}-point bonus.`] };
     }
   }
-  return next;
+  next.mostDeer = Math.max(state.mostDeer, next.herd);
+  return isOver(next) ? { ...next, wished: wishOf(board, next)?.met ?? false } : next;
 }
 
 export interface Goal {
@@ -664,7 +790,7 @@ export interface Goal {
   stars: number[];
 }
 
-/** The plants in danger, and from what. What happens to the animals is for the player to work out. */
+/** The plants in danger, and from what. See lostNext for what happens to the animals. */
 export function dangersOf(board: Board, state: GameState): Map<string, { icon: string; text: string }> {
   if (isOver(state)) return new Map();
   return new Map<string, { icon: string; text: string }>([
@@ -686,9 +812,10 @@ export function movesFrom(board: Board, state: GameState): Move[] {
 }
 
 /** Points, and what the state of the land is likely to bring in or cost in the turns left. */
-function promise(state: GameState, total: number): number {
+function promise(board: Board, state: GameState, total: number): number {
   const left = TURNS - state.turn;
-  return total + Math.min(left * 2, state.effort) * 0.8 + state.volunteers * left * 0.9 - Math.max(0, state.herd - 1) * Math.min(left, 6) * 0.35;
+  const wish = wishOf(board, state)?.met && left > 0 ? WISH_BONUS * 0.8 : 0;
+  return total + wish + Math.min(left * 2, state.effort) * 0.8 + state.volunteers * left * 0.9 - Math.max(0, state.herd - 1) * Math.min(left, 6) * 0.35;
 }
 
 /** Actions in one turn that the search looks at */
@@ -698,7 +825,7 @@ const MOST_ACTIONS = 5;
 export function bestGame(board: Board, from: GameState, width: number): GameState {
   type Entry = { state: GameState; worth: number };
   const best = (entries: Iterable<Entry>, count: number) => [...entries].sort((a, b) => b.worth - a.worth).slice(0, count);
-  const keyOf = (s: GameState) => [[...s.patch].sort(), s.row, s.effort, s.herd, Object.entries(s.cover), s.fenced, s.volunteers, s.isProtected, s.held].join('|');
+  const keyOf = (s: GameState) => [[...s.patch].sort(), s.row, s.effort, s.herd, Object.entries(s.cover), s.fenced, s.volunteers, s.isProtected, s.held, wishOf(board, s)?.met].join('|');
   let games = [from];
   while (!isOver(games[0])) {
     const ended = new Map<string, Entry>();
@@ -708,12 +835,14 @@ export function bestGame(board: Board, from: GameState, width: number): GameStat
       for (const state of open) {
         const after = endTurn(board, state);
         const key = keyOf(after);
-        if (!ended.has(key)) ended.set(key, { state: after, worth: promise(after, totalOf(board, after)) });
+        if (!ended.has(key)) ended.set(key, { state: after, worth: promise(board, after, totalOf(board, after)) });
         if (action === MOST_ACTIONS) continue;
         for (const move of movesFrom(board, state)) {
+          // Reducing the herd looks good early on, and would spoil this wish
+          if (move.type === 'cull' && board.wish?.kind === 'no_cull') continue;
           const acted = play(board, state, move);
           const actedKey = keyOf(acted);
-          if (!next.has(actedKey)) next.set(actedKey, { state: acted, worth: promise(acted, totalOf(board, acted)) });
+          if (!next.has(actedKey)) next.set(actedKey, { state: acted, worth: promise(board, acted, totalOf(board, acted)) });
         }
       }
       open = best(next.values(), width).map(e => e.state);
@@ -727,7 +856,7 @@ export function bestGame(board: Board, from: GameState, width: number): GameStat
  * A strong score for this puzzle, and the scores that earn each star. The search sees the whole
  * deck, which a player cannot, so stars ask for less.
  */
-export function goalFor(board: Board, width = 12): Goal {
+export function goalFor(board: Board, width = 8): Goal {
   const end = bestGame(board, startGame(board), width);
   const best = totalOf(board, end);
   return { best, end, stars: STAR_SHARES.map(share => Math.max(1, Math.round(best * share))) };
@@ -762,13 +891,17 @@ function casualScore(board: Board): number {
  * pay off. Settles for the deal with the highest best score when the enabled data can't do better.
  */
 export function buildPuzzle(allSpecies: Species[], allSymbiosis: Symbiosis[], region: string, seed: string): Puzzle | null {
+  const rank = ({ best, end }: Goal) => best + (end.wished ? 1000 : 0);
   let fallback: Puzzle | null = null;
   for (let deal = 0; deal < PUZZLE_TRIES; deal++) {
     const board = buildBoard(allSpecies, allSymbiosis, region, deal === 0 ? seed : `${seed}/${deal}`);
     if (!board) return null;
     const puzzle = { board: { ...board, seed }, goal: goalFor(board) };
-    if (puzzle.goal.best >= MIN_BEST && casualScore(board) <= puzzle.goal.best * MAX_CASUAL_SHARE) return puzzle;
-    if (!fallback || puzzle.goal.best > fallback.goal.best) fallback = puzzle;
+    // The wish has to go together with a good score
+    const { best, end } = puzzle.goal;
+    if (end.wished && best >= MIN_BEST && casualScore(board) <= best * MAX_CASUAL_SHARE) return puzzle;
+    // Without a better deal, one where the wish can come true still goes first
+    if (!fallback || rank(puzzle.goal) > rank(fallback.goal)) fallback = puzzle;
   }
   return fallback;
 }

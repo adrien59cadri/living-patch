@@ -1,5 +1,6 @@
-import { SWAP_COST, THREATENED_BONUS, blockerOf, canAdd, canDo, canLive, costOf, incomeOf, isThreatened, linksOf, missingFor, nameOf, unlockedBy, wouldBeHit } from '../../lib/game';
+import { SWAP_COST, THREATENED_BONUS, blockerOf, canAdd, canDo, canLive, costOf, incomeOf, isKeystone, isThreatened, linksOf, lostNext, missingFor, nameOf, unlockedBy, wouldBeHit } from '../../lib/game';
 import type { Board, GameState } from '../../lib/game';
+import { ACTION_STYLE } from './actionStyle';
 import { Photo } from './Photo';
 
 function shortReason(board: Board, state: GameState, id: string): string {
@@ -22,12 +23,14 @@ interface Props {
   /** Opens the details, which is free */
   onRead: (id: string) => void;
   onAdd: (id: string) => void;
-  /** Left out in the guided game, which only adds */
-  others?: { onSwap: () => void; onEnd: () => void };
+  /** Left out in the guided game when it is not time for them */
+  onSwap?: () => void;
+  onEnd?: () => void;
 }
 
 /** The species on offer. Stays at the bottom of the screen, and scrolls sideways. */
-export function Hand({ board, state, onRead, onAdd, others }: Props) {
+export function Hand({ board, state, onRead, onAdd, onSwap, onEnd }: Props) {
+  const losing = lostNext(board, state).length;
   return (
     <section
       aria-label="Choose one"
@@ -38,17 +41,22 @@ export function Hand({ board, state, onRead, onAdd, others }: Props) {
           Effort <span className="text-lg leading-none text-emerald-800">{state.effort}</span>{' '}
           <span className="whitespace-nowrap font-normal text-stone-600">+{incomeOf(state)} a turn</span>
         </h2>
-        {others && <div className="flex items-center gap-3">
-          <button
-            onClick={others.onSwap}
+        <div className="flex items-center gap-2">
+          {onSwap && <button
+            onClick={onSwap}
             disabled={!canDo(board, state, { type: 'swap' })}
-            className="py-1.5 text-sm text-emerald-700 hover:underline disabled:text-stone-500 disabled:no-underline"
+            className={`${ACTION_STYLE} px-3 py-1.5 text-sm`}
           >
             New cards · {SWAP_COST}
-          </button>
-          <button onClick={others.onEnd} className="rounded-lg bg-stone-800 px-3 py-1.5 text-sm font-medium text-white hover:bg-stone-900">End turn</button>
-        </div>}
+          </button>}
+          {onEnd && <button onClick={onEnd} className="rounded-lg bg-stone-800 px-3 py-1.5 text-sm font-medium text-white hover:bg-stone-900">End turn</button>}
+        </div>
       </div>
+      {onEnd && losing > 0 && (
+        <p className="text-xs font-semibold text-red-800">
+          <span aria-hidden="true">⚠️</span> If you end the turn now, {losing === 1 ? '1 species goes' : `${losing} species go`}
+        </p>
+      )}
       <ul className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1">
         {state.row.map(id => {
           const playable = canAdd(board, state, id);
@@ -66,6 +74,8 @@ export function Hand({ board, state, onRead, onAdd, others }: Props) {
                   <span className="line-clamp-3 text-xs font-medium leading-4 text-stone-900">{name}</span>
                 </span>
                 <span className="mt-1 line-clamp-3 min-h-8 text-xs leading-4 text-stone-600">
+                  {board.wish?.kind === 'bring' && board.wish.id === id && <span className="font-medium text-amber-800">✨ Your wish. </span>}
+                  {isKeystone(board, id) && <span className="font-medium text-emerald-800">Keystone. </span>}
                   {isThreatened(board.speciesById.get(id)!) && <span className="font-medium text-amber-800">Threatened +{THREATENED_BONUS}. </span>}
                   {wouldBeHit(board, state, id) && <span className="font-medium text-amber-800">{board.setback.icon} {board.setback.risk}. </span>}
                   {board.browsed.get(id) && <span className="font-medium text-amber-800">🦌 Deer like it. </span>}

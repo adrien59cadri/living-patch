@@ -30,9 +30,11 @@ interface Props {
   taxonomicGroupIds?: Set<string>;
   /** All interactions, for the "what if it disappeared" section */
   symbiosis?: Symbiosis[];
+  /** How many other species it is linked to */
+  links?: number;
 }
 
-export function SpeciesCard({ species, symbiotes, habitatNeighbors, related, speciesById, taxonomicGroupIds, symbiosis }: Props) {
+export function SpeciesCard({ species, symbiotes, habitatNeighbors, related, speciesById, taxonomicGroupIds, symbiosis, links }: Props) {
   const [showScientificName, setShowScientificName] = useState(false);
   const [sightingModalOpen, setSightingModalOpen] = useState(false);
   // Remember which photo failed, so another species' photo is still tried
@@ -101,7 +103,7 @@ export function SpeciesCard({ species, symbiotes, habitatNeighbors, related, spe
       </div>
 
       {/* 3. Tags row */}
-      <TagRow species={species} linkable />
+      <TagRow species={species} linkable links={links} />
 
       {/* 4. Functional description */}
       <p className="text-stone-600 text-sm leading-relaxed">

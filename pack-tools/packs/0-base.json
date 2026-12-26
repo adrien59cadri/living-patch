@@ -512,7 +512,7 @@
           "fruiting"
         ],
         "is_keystone": true,
-        "keystone_type": "prey_base",
+        "keystone_type": "host_plant",
         "keystone_description": "Second only to oaks in total Lepidoptera support (456 species). Cherries fuel migrant thrushes, waxwings, and many other birds. Primary host for Eastern Tiger Swallowtail in PA. Eastern Tent Caterpillar — conspicuous spring indicator — depends on it."
       },
       {
@@ -2085,7 +2085,7 @@
           }
         ],
         "is_keystone": true,
-        "keystone_type": "aerial_insect_suppression",
+        "keystone_type": "insectivore",
         "keystone_description": "Critical aerial insectivore in open habitats and water margins. Single pair can consume thousands of mosquitoes and flies per season. Population health reflects water quality and insect abundance. Requires cavity nesting sites (dead trees or boxes) and open foraging habitat in proximity."
       },
       {
@@ -2779,7 +2779,7 @@
         ],
         "functional_description": "Small, stout, short-tailed vole abundant in grassy fields, meadows, and wet meadow edges throughout NE PA. Creates dense surface runway networks through grass and under snow. Herbivore eating grasses, sedges, roots, and bulbs — capable of significant vegetation impacts at high densities. Population undergoes boom-bust cycles every 2–4 years, with peak years reaching 1,000+ individuals per acre. These cycles drive corresponding fluctuations in predator populations across open habitats: Red-tailed Hawk, American Kestrel, Red Fox, and American Mink all increase when voles peak. Active year-round including under snow, where subnivean runway systems provide winter foraging. Among the most important prey species in NE PA food webs.",
         "is_keystone": true,
-        "keystone_type": "prey_base",
+        "keystone_type": "forage_species",
         "keystone_description": "One of NE PA's most abundant small mammals and the foundational prey species of open habitats. Population cycles drive corresponding booms and crashes in Red-tailed Hawk, American Kestrel, Red Fox, Eastern Coyote, and American Mink abundance. A landscape-level driver of predator population dynamics across meadows and fields."
       },
       {
@@ -2924,7 +2924,7 @@
         ],
         "functional_description": "Small, active songbird with black cap and bib, white cheeks. Year-round PA resident in northeastern white pine and mixed forests. Acrobatic feeder — hangs upside-down to extract insects from bark and twigs. Winter diet switches to seeds; critical goldenrod gall excavator alongside Downy Woodpecker. Joins mixed-species winter flocks. Cavity nester using woodpecker holes and nest boxes. Highly social; chickadees maintain complex dominance hierarchies and share information about food sources and predators through vocalizations (including the distinctive 'chick-a-dee-dee-dee' call).",
         "is_keystone": true,
-        "keystone_type": "food_web_connector",
+        "keystone_type": "trophic_anchor",
         "keystone_description": "Winter seed consumer and invertebrate predator. Critical link between woody plants (seeds and galls) and predators through social flocking behavior. Chickadee presence indicates healthy understory structure and predator-tolerant forest edge habitat. Social information transmission about predators enhances flock vigilance and survival."
       },
       {
@@ -2998,7 +2998,7 @@
         ],
         "functional_description": "Small salmonid trout endemic to northeastern North America. Native to NE PA cold-water streams and headwater creeks — requires water below 65°F year-round. Distinctive coloring: dark back with light wavy 'vermiculated' markings; red-orange spots ringed in blue on sides. Top and middle predators in stream food webs — feeds on aquatic insect nymphs (mayflies, caddisflies, stoneflies) as juveniles; larger adults take sculpin, other small fish, and terrestrial insects. Brook Trout presence is an indicator of clean, well-oxygenated, cold water with intact riparian forest providing leaf-litter input and temperature regulation. Once abundant throughout NE PA but now restricted to headwater tributaries due to stream warming and siltation from deforestation and agriculture.",
         "is_keystone": true,
-        "keystone_type": "indicator_species",
+        "keystone_type": "predator",
         "keystone_description": "Top predator in cold-water stream food webs; controls aquatic insect populations. Primary indicator of high-quality watershed conditions — brook trout populations reflect stream temperature, dissolved oxygen, substrate quality, and absence of chemical pollution. Presence signals intact riparian forest, groundwater recharge, and minimal human disturbance. Brook Trout populations have contracted to <10% of historical range in PA; restoration efforts focus on riparian forest recovery and dam removal to reconnect headwater habitat."
       },
       {

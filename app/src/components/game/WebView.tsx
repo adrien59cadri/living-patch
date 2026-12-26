@@ -1,4 +1,4 @@
-import { STEP_POINTS, chainSteps, dangersOf, linksOf, nameOf } from '../../lib/game';
+import { STEP_POINTS, chainSteps, dangersOf, linksOf, nameOf, pillarsOf } from '../../lib/game';
 import type { Board, GameState } from '../../lib/game';
 import { ROW_HEIGHT, layoutWeb } from '../../lib/webLayout';
 import { Photo } from './Photo';
@@ -24,6 +24,7 @@ export function WebView({ board, state, fresh, selected, onSelect }: Props) {
   const links = board.links.filter(l => spots.has(l.from) && spots.has(l.to));
   const near = selected ? new Set([selected, ...linksOf(board, patch, selected).flatMap(l => [l.from, l.to])]) : null;
   const dangers = dangersOf(board, state);
+  const pillars = pillarsOf(board, patch);
 
   if (patch.length === 0) {
     return (
@@ -86,10 +87,15 @@ export function WebView({ board, state, fresh, selected, onSelect }: Props) {
                   {danger.icon}
                 </span>
               )}
+              {pillars.has(id) && (
+                <span aria-hidden="true" className="absolute -bottom-1 -right-3 rounded-full bg-emerald-800 px-1.5 text-[11px] font-bold leading-4 text-white ring-1 ring-white">
+                  ×{count}
+                </span>
+              )}
               {isFenced && <span aria-hidden="true" className="absolute -left-2 -top-1 text-sm leading-none">🛡️</span>}
             </span>
             <span className="line-clamp-2 rounded bg-white/70 px-0.5 text-center text-[11px] leading-[13px] text-stone-900">{nameOf(board, id)}</span>
-            <span className="sr-only">, {count} link{count === 1 ? '' : 's'}{danger ? `, ${danger.text}` : ''}{isFenced ? ', fenced' : ''}</span>
+            <span className="sr-only">, {count} link{count === 1 ? '' : 's'}{pillars.has(id) ? ', a pillar of your patch' : ''}{danger ? `, ${danger.text}` : ''}{isFenced ? ', fenced' : ''}</span>
           </button>
         );
       })}

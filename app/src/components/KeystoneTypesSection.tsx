@@ -19,8 +19,8 @@ export default function KeystoneTypesSection({
       <div>
         <h2 className="text-lg font-bold text-stone-800">Keystone Characteristics</h2>
         <p className="text-sm text-stone-600 mt-1">
-          Keystone species have outsized importance to their ecosystems. Click to learn what makes
-          each type special.
+          A keystone species changes a lot for many others, for better or worse. Many are also the most connected, but not all: what
+          counts is how much would change without them. Click to learn what makes each type special.
         </p>
       </div>
 

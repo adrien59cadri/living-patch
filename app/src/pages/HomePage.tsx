@@ -11,11 +11,12 @@ import { SpeciesList } from '../components/SpeciesList';
 import { LifeListStats } from '../components/LifeListStats';
 
 export default function HomePage() {
-  const { species, groups } = useDataset();
+  const { species, groups, connections } = useDataset();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { preferences } = useUserPreferences();
 
+  const [byLinks, setByLinks] = useState(searchParams.get('sort') === 'links');
   const [isAdvancedOpen, setIsAdvancedOpen] = useState(false);
 
   const [filters, setFilters] = useState<FilterState>(() => {
@@ -35,9 +36,10 @@ export default function HomePage() {
     };
   });
 
-  // Sync filters to URL when they change (but not on mount)
-  const handleFilterChange = (newFilters: FilterState) => {
+  // Sync filters and order to URL when they change (but not on mount)
+  const handleFilterChange = (newFilters: FilterState, sortByLinks = byLinks) => {
     setFilters(newFilters);
+    setByLinks(sortByLinks);
     
     // Build URL params from new filters
     const params = new URLSearchParams();
@@ -49,12 +51,18 @@ export default function HomePage() {
     newFilters.conservation_statuses.forEach(cs => params.append('conservation_status', cs));
     newFilters.ecological_statuses.forEach(es => params.append('ecological_status', es));
     
+    if (sortByLinks) params.append('sort', 'links');
+
     const queryString = params.toString();
     navigate(queryString ? `?${queryString}` : '/');
   };
 
   const options = useMemo(() => getFilterOptions(species), [species]);
   const filteredSpecies = useMemo(() => filterSpecies(species, filters), [species, filters]);
+  const listed = useMemo(
+    () => (byLinks ? [...filteredSpecies].sort((a, b) => connections.get(b.id)! - connections.get(a.id)!) : filteredSpecies),
+    [byLinks, filteredSpecies, connections],
+  );
   const filteredGroups = useMemo(() => filterSpecies(groups, filters), [groups, filters]);
 
   const activeFilterCount =
@@ -90,17 +98,31 @@ export default function HomePage() {
         </button>
       </div>
 
-      <QuickFilterBar options={options} filters={filters} onChange={handleFilterChange} />
+      <QuickFilterBar options={options} filters={filters} onChange={next => handleFilterChange(next)} />
 
       {isAdvancedOpen && (
-        <FilterPanel options={options} filters={filters} onChange={handleFilterChange} />
+        <FilterPanel options={options} filters={filters} onChange={next => handleFilterChange(next)} />
       )}
 
-      <p className="text-xs text-stone-400">
-        {filteredSpecies.length}
-        {filteredSpecies.length !== species.length ? ` of ${species.length}` : ''} species
-      </p>
-      <SpeciesList species={filteredSpecies} groups={filteredGroups} />
+      <div className="flex items-center justify-between gap-3 text-xs">
+        <p className="text-stone-500">
+          {filteredSpecies.length}
+          {filteredSpecies.length !== species.length ? ` of ${species.length}` : ''} species
+        </p>
+        <button
+          onClick={() => handleFilterChange(filters, !byLinks)}
+          aria-pressed={byLinks}
+          className={`rounded-full border px-3 py-1.5 font-medium ${byLinks ? 'border-emerald-700 bg-emerald-700 text-white' : 'border-stone-300 bg-white text-stone-700 hover:border-emerald-300'}`}
+        >
+          Most connected first
+        </button>
+      </div>
+      {byLinks && (
+        <p className="text-xs text-stone-600">
+          Links are the species each one eats, feeds, shelters, pollinates or competes with in this app's data. Well-studied species tend to have more.
+        </p>
+      )}
+      <SpeciesList species={listed} groups={filteredGroups} connections={byLinks ? connections : undefined} />
     </div>
   );
 }

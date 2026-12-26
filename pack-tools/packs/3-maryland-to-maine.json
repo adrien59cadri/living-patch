@@ -2884,7 +2884,7 @@
           "fruiting"
         ],
         "is_keystone": true,
-        "keystone_type": "prey_base",
+        "keystone_type": "host_plant",
         "keystone_description": "Second only to oaks in total Lepidoptera support (456 species). Cherries fuel migrant thrushes, waxwings, and many other birds. Eastern Tent Caterpillar — conspicuous spring indicator — depends on it."
       },
       {
@@ -4118,7 +4118,7 @@
           }
         ],
         "is_keystone": true,
-        "keystone_type": "aerial_insect_suppression",
+        "keystone_type": "insectivore",
         "keystone_description": "Critical aerial insectivore in open habitats and water margins. Single pair can consume thousands of mosquitoes and flies per season. Population health reflects water quality and insect abundance. Requires cavity nesting sites (dead trees or boxes) and open foraging habitat in proximity."
       },
       {
@@ -4705,7 +4705,7 @@
         ],
         "functional_description": "Small, stout rodent that cuts runways through the grass. Breeds quickly, and feeds hawks, owls, foxes, weasels and snakes.",
         "is_keystone": true,
-        "keystone_type": "prey_base",
+        "keystone_type": "forage_species",
         "keystone_description": "Population cycles drive corresponding booms and crashes in Red-tailed Hawk, American Kestrel, Red Fox, Eastern Coyote, and American Mink abundance. A landscape-level driver of predator population dynamics across meadows and fields."
       },
       {
@@ -4850,7 +4850,7 @@
         ],
         "functional_description": "Small, tame bird with a black cap and bib, active all winter. Hides thousands of seeds and remembers where. Its alarm calls warn other birds.",
         "is_keystone": true,
-        "keystone_type": "food_web_connector",
+        "keystone_type": "trophic_anchor",
         "keystone_description": "Winter seed consumer and invertebrate predator. Critical link between woody plants (seeds and galls) and predators through social flocking behavior. Chickadee presence indicates healthy understory structure and predator-tolerant forest edge habitat. Social information transmission about predators enhances flock vigilance and survival."
       },
       {
@@ -4871,7 +4871,7 @@
         ],
         "functional_description": "Native char of cold, clean streams, with pale worm-like markings on its back. Needs shade and cold water, so it disappears when streams warm.",
         "is_keystone": true,
-        "keystone_type": "indicator_species",
+        "keystone_type": "predator",
         "keystone_description": "Top predator in cold-water stream food webs; controls aquatic insect populations. Primary indicator of high-quality watershed conditions — brook trout populations reflect stream temperature, dissolved oxygen, substrate quality, and absence of chemical pollution. Presence signals intact riparian forest, groundwater recharge, and minimal human disturbance."
       },
       {

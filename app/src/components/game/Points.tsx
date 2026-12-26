@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Board, GameState, Goal } from '../../lib/game';
-import { scoreOf } from '../../lib/game';
+import { isOver, scoreOf } from '../../lib/game';
 import { partsOf } from '../../lib/points';
 import type { MoveRecord, PointLine } from '../../lib/points';
 
@@ -26,14 +26,22 @@ export function PointList({ lines }: { lines: PointLine[] }) {
 export function MovePoints({ record, showTurn = false, undo }: { record: MoveRecord; showTurn?: boolean; undo?: ReactNode }) {
   return (
     <>
-      <p className="mb-1 flex items-baseline justify-between gap-3">
+      <p className="mb-1 flex items-center justify-between gap-3">
         <span className="mr-auto font-medium text-stone-900">{showTurn && record.turn > 0 && `Turn ${record.turn}: `}{record.title}</span>
         {record.points !== 0 && (
           <span className={`shrink-0 font-bold ${toneOf(record.points)}`}>{signed(record.points)} point{Math.abs(record.points) === 1 ? '' : 's'}</span>
         )}
         {undo}
       </p>
-      <PointList lines={record.lines} />
+      {record.chains.length > 0 ? (
+        <>
+          <ul className="space-y-1">{record.chains.map(chain => <li key={chain} className="font-medium text-red-800">{chain}</li>)}</ul>
+          <details className="mt-1">
+            <summary className="cursor-pointer py-1 text-emerald-700">Each loss and gain</summary>
+            <PointList lines={record.lines} />
+          </details>
+        </>
+      ) : <PointList lines={record.lines} />}
     </>
   );
 }
@@ -45,8 +53,10 @@ export function ScoreTable({ board, state, goal }: { board: Board; state: GameSt
   const labels = {
     chain: 'Food chains',
     links: 'Links',
+    pillars: 'Pillars of the patch',
     threatened: 'Threatened species',
     cover: 'Invasive plants',
+    wish: isOver(state) ? 'Wish' : 'Wish, at the end',
     held: `${board.setback.name}: ${score.held ? 'your patch held' : state.isProtected ? 'stopped, so no bonus' : state.turn < board.setbackStrikes ? 'still to come' : 'no bonus'}`,
   };
   return (

@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { buildIndexes } from '../data';
+import { countConnections } from '../lib/connections';
 import { usePacksStore } from '../stores/packs';
 
 export function useDataset() {
@@ -16,6 +17,7 @@ export function useDataset() {
       symbiosisBySpeciesId: indexes.symbiosisBySpeciesId,
       relationsBySpeciesId: indexes.relationsBySpeciesId,
       symbiosis: indexes.symbiosis,
+      connections: countConnections(indexes.species, indexes.symbiosis),
       currentIdByAlias: indexes.currentIdByAlias,
     };
   }, [loadedPacks]);

@@ -1,14 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import {
   AWAY_COST, COST_PER_STEP, COVER_POINTS, CULL_COST, CULL_SIZE, EFFORT_PER_TURN, FENCE_COST, HELD_BONUS, HERD_GROWS_EVERY, INVADERS_ARRIVE, MOST_COVER, PROTECT_COST,
-  SETBACK_STRIKES, STARTING_EFFORT, SWAP_COST, TURNS, VOLUNTEER_COST,
-  buildBoard, buildPuzzle, canAdd, canDo, chainSteps, costOf, dailySeed, eatenNext, isOver, isPlant, play, plantsAtRisk, priceOf, replay, scoreOf, starsFor, startGame,
-  totalOf, unlockedBy, unmetNeeds, wouldBeHit,
+  KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, SETBACK_STRIKES, STARTING_EFFORT, SWAP_COST, TURNS, VOLUNTEER_COST,
+  buildBoard, buildPuzzle, canAdd, canDo, chainSteps, costOf, dailySeed, dependOn, eatenNext, isOver, isPlant, lostNext, nameOf, pillarsOf, play, plantsAtRisk, priceOf, replay, scoreOf, starsFor, startGame,
+  WISH_BONUS, totalOf, unlockedBy, unmetNeeds, wishOf, wouldBeHit,
 } from '../game';
 import type { Board, GameState, Move } from '../game';
+import type { Wish } from '../wishes';
 import { SETTINGS } from '../settings';
 import { SETBACKS } from '../setbacks';
-import { GUIDE_CHAIN, guideBoard } from '../guide';
+import { GUIDE_CHAIN, GUIDE_START, GUIDE_STEPS, guideBoard, guideStep } from '../guide';
 import { shapeFor, shapes } from '../silhouettes';
 import { FORM_ICONS } from '../designTokens';
 import { buildIndexes } from '../../data';
@@ -41,6 +42,7 @@ const small: Board = {
   browsed: new Map([['oak', true], ['aster', false]]),
   setback: SETBACKS.blight,
   setbackStrikes: 8,
+  wish: null,
 };
 const at = (turn: number, over: Partial<GameState> = {}): GameState => ({ ...startGame(small), turn, ...over });
 const end: Move = { type: 'end' };
@@ -63,7 +65,7 @@ describe('rules', () => {
 
   it('scores food chains, links and threatened species', () => {
     // Vole 2 + owl 5, two links, one threatened species for 2
-    expect(scoreOf(small, ['oak', 'vole', 'owl'])).toEqual({ species: 3, chain: 7, links: 2, threatened: 1, held: false, cover: 0, total: 11 });
+    expect(scoreOf(small, ['oak', 'vole', 'owl'])).toEqual({ species: 3, chain: 7, links: 2, pillars: 0, threatened: 1, held: false, wished: false, cover: 0, total: 11 });
     expect(scoreOf(small, ['oak', 'aster']).total).toBe(0);
   });
 
@@ -289,15 +291,137 @@ describe('the cost of a species', () => {
 });
 
 describe('the guided first game', () => {
-  it('can always be finished in three turns with real links', () => {
-    const board = guideBoard(species, symbiosis)!;
+  const board = guideBoard(species, symbiosis)!;
+  const [plant, eater, hunter] = GUIDE_CHAIN.map((id): Move => ({ type: 'add', id }));
+  /** Plays up to the deer, and checks that each step asks for something that can be done */
+  const toTheDeer = () => {
     let state = startGame(board);
-    for (const id of GUIDE_CHAIN) {
-      expect(state.row.filter(c => canAdd(board, state, c))).toEqual([id]);
-      state = play(board, play(board, state, { type: 'add', id }), end);
+    for (const [i, move] of [plant, eater, end, hunter, end].entries()) {
+      expect(guideStep(board, state)).toBe(GUIDE_STEPS[i]);
+      expect(canDo(board, state, move), GUIDE_STEPS[i]).toBe(true);
+      // Only one card can be added at a time, so nobody can go wrong
+      expect(state.row.filter(c => canAdd(board, state, c))).toEqual(move.type === 'add' ? [move.id] : []);
+      state = play(board, state, move);
     }
     expect(chainSteps(board, state.patch).get(GUIDE_CHAIN[2])).toBe(2);
-    expect(guideBoard([], [])).toBeNull();
+    expect(guideStep(board, state)).toBe('deer');
+    return state;
+  };
+
+  it('ends well with either answer to the deer', () => {
+    for (const answer of [{ type: 'cull' }, { type: 'fence', id: GUIDE_START[0] }] as Move[]) {
+      const state = toTheDeer();
+      expect(canDo(board, state, answer)).toBe(true);
+      const after = play(board, state, answer);
+      expect(guideStep(board, after)).toBeNull();
+      expect(play(board, after, end).patch).toEqual(expect.arrayContaining(GUIDE_START));
+    }
+  });
+
+  it('tells the truth about what the deer would do', () => {
+    const state = toTheDeer();
+    expect(eatenNext(board, state)).toEqual([GUIDE_START[0]]);
+    expect(play(board, state, end).lost.map(l => l.id)).toEqual(GUIDE_START);
+  });
+
+  it('is left out when its species are not loaded', () => expect(guideBoard([], [])).toBeNull());
+});
+
+describe('pillars of the patch', () => {
+  const animals = Array.from({ length: PILLAR_LINKS }, (_, i) => `animal${i}`);
+  const boardWith = (isKeystone?: true): Board => ({
+    ...small,
+    speciesById: new Map([makeSpecies('oak', 'tree', { is_keystone: isKeystone }), ...animals.map(id => makeSpecies(id, 'mammal'))].map(s => [s.id, s])),
+    needs: new Map(animals.map(id => [id, [{ kind: 'food', phrase: 'finds food in', providers: ['oak'] }]])),
+    links: animals.map(id => ({ from: id, to: 'oak', phrase: 'eats seeds of' })),
+  });
+
+  it('are species with many links, and a keystone species needs fewer', () => {
+    for (const [board, needed] of [[boardWith(), PILLAR_LINKS], [boardWith(true), KEYSTONE_LINKS]] as const) {
+      const without = ['oak', ...animals.slice(0, needed - 1)];
+      const enough = ['oak', ...animals.slice(0, needed)];
+      expect([...pillarsOf(board, without)]).toEqual([]);
+      expect([...pillarsOf(board, enough)]).toEqual(['oak']);
+      expect(scoreOf(board, enough).total - scoreOf(board, enough).chain - needed).toBe(PILLAR_BONUS);
+    }
+  });
+});
+
+describe('losing species', () => {
+  it('never comes from pulling out a plant', () => {
+    const vine = small.speciesById.get('vine')!;
+    const board = { ...small, invaders: [{ species: vine, targets: ['oak'], arrives: 1 }] };
+    const state = at(4, { patch: ['oak', 'vole', 'owl'], cover: { vine: 3 }, effort: 9 });
+    const after = play(board, state, { type: 'pull', id: 'vine' });
+    expect(after.patch).toEqual(state.patch);
+    expect(after.lost).toEqual([]);
+  });
+
+  it('names what each animal depended on, all the way up, and says so beforehand', () => {
+    const state = at(4, { patch: ['oak', 'vole', 'owl'], herd: 3 });
+    expect(dependOn(small, state.patch, ['oak'])).toEqual(['vole', 'owl']);
+    const { lost } = play(small, state, end);
+    expect(lost.map(l => l.id)).toEqual(['oak', 'vole', 'owl']);
+    expect(lost[1].reason).toBe(`left: ${nameOf(small, 'oak')} was its last food here`);
+    expect(lost[2].reason).toBe(`left: ${nameOf(small, 'vole')} was its last food here`);
+  });
+});
+
+describe('the warning before the end of a turn', () => {
+  it('names exactly what is lost, over whole careless games', () => {
+    let losses = 0;
+    for (const seed of SEEDS) {
+      const board = boardFor(seed);
+      let state = startGame(board);
+      while (!isOver(state)) {
+        const id = state.row.find(c => canAdd(board, state, c));
+        if (id) state = play(board, state, { type: 'add', id });
+        const warned = lostNext(board, state);
+        const after = play(board, state, end);
+        expect([...warned].sort()).toEqual(state.patch.filter(p => !after.patch.includes(p)).sort());
+        losses += warned.length;
+        state = after;
+      }
+    }
+    expect(losses).toBeGreaterThan(50);
+  });
+});
+
+describe('the wish', () => {
+  const nearEnd = (wish: Wish, over: Partial<GameState> = {}) => {
+    const board = { ...small, wish };
+    return { board, state: at(TURNS - 1, { patch: ['oak', 'vole', 'owl'], ...over }) };
+  };
+  const granted = (wish: Wish, over?: Partial<GameState>) => {
+    const { board, state } = nearEnd(wish, over);
+    return play(board, state, end).wished;
+  };
+
+  it('is granted or not for each kind', () => {
+    expect(granted({ kind: 'bring', id: 'owl' })).toBe(true);
+    expect(granted({ kind: 'bring', id: 'aster' })).toBe(false);
+    expect(granted({ kind: 'hunters', count: 1 })).toBe(true);
+    expect(granted({ kind: 'hunters', count: 2 })).toBe(false);
+    expect(granted({ kind: 'few_deer', most: 3 }, { herd: 0, mostDeer: 3 })).toBe(true);
+    expect(granted({ kind: 'few_deer', most: 3 }, { herd: 0, mostDeer: 4 })).toBe(false);
+    expect(granted({ kind: 'no_cull', animals: 2 })).toBe(true);
+    expect(granted({ kind: 'no_cull', animals: 2 }, { culls: 1 })).toBe(false);
+    expect(granted({ kind: 'no_cull', animals: 3 })).toBe(false);
+    expect(granted({ kind: 'group', group: 'bird', count: 1 })).toBe(false);
+  });
+
+  it('counts only once the game is over', () => {
+    const { board, state } = nearEnd({ kind: 'bring', id: 'owl' });
+    expect(wishOf(board, state)!.met).toBe(true);
+    const after = play(board, state, end);
+    expect(state.wished).toBe(false);
+    expect(totalOf(board, after) - totalOf(board, state)).toBe(WISH_BONUS);
+  });
+
+  it('remembers that the herd was reduced', () => {
+    const wish: Wish = { kind: 'no_cull', animals: 1 };
+    const { board, state } = nearEnd(wish, { herd: 4, effort: CULL_COST });
+    expect(play(board, play(board, state, { type: 'cull' }), end).wished).toBe(false);
   });
 });
 

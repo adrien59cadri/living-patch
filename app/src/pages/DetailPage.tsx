@@ -8,7 +8,7 @@ import { SpeciesCard } from '../components/SpeciesCard';
 
 export default function DetailPage() {
   const { id } = useParams<{ id: string }>();
-  const { species, speciesById, symbiosisBySpeciesId, relationsBySpeciesId, taxonomicGroupIds, symbiosis, currentIdByAlias } = useDataset();
+  const { species, speciesById, symbiosisBySpeciesId, relationsBySpeciesId, taxonomicGroupIds, symbiosis, connections, currentIdByAlias } = useDataset();
   const [region, setRegion] = useState<string | null>(null);
 
   const currentSpecies = id ? speciesById.get(id) : undefined;
@@ -77,6 +77,7 @@ export default function DetailPage() {
         </div>
       )}
       <SpeciesCard
+        links={connections.get(currentSpecies.id)}
         species={viewInRegion(currentSpecies, shownRegion)}
         symbiosis={symbiosis}
         symbiotes={symbiotes}

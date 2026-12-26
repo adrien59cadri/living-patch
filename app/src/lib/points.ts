@@ -1,7 +1,8 @@
 import {
-  COVER_POINTS, HELD_BONUS, STEP_POINTS, THREATENED_BONUS, appetiteOf, foodChains, incomeOf, isThreatened, nameOf, play, scoreOf, startGame, unlockedBy,
+  COVER_POINTS, HELD_BONUS, KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, STEP_POINTS, THREATENED_BONUS, WISH_BONUS,
+  appetiteOf, foodChains, incomeOf, isOver, isThreatened, linksOf, nameOf, pillarsOf, play, scoreOf, startGame, unlockedBy, wishOf,
 } from './game';
-import type { Board, GameState, Goal, Link, Move, Score } from './game';
+import type { Board, GameState, Goal, Link, Loss, Move, Score } from './game';
 
 /**
  * Says where points come from. The lines of a turn always add up to the change in the score.
@@ -12,7 +13,7 @@ export interface PointLine {
   points: number | null;
 }
 
-type Patch = Pick<GameState, 'patch' | 'held' | 'cover'>;
+type Patch = Pick<GameState, 'patch' | 'held' | 'wished' | 'cover'>;
 
 /** "Cattail, Muskrat and 2 more" */
 function listed(names: string[], most = 3): string {
@@ -67,12 +68,17 @@ export function pointLines(board: Board, before: Patch, after: Patch, why = new 
   }
   linkLine(had.filter(l => !hasKeys.has(key(l))), id => !is.has(id), -1);
 
+  const [stood, stand] = [pillarsOf(board, before.patch), pillarsOf(board, after.patch)];
+  for (const id of stand) if (!stood.has(id)) lines.push({ points: PILLAR_BONUS, text: `${name(id)} is now a pillar of your patch, with ${linksOf(board, after.patch, id).length} links` });
+  for (const id of stood) if (!stand.has(id)) lines.push({ points: -PILLAR_BONUS, text: `${name(id)} was a pillar of your patch` });
+
   for (const { species } of board.invaders) {
     const spread = (after.cover[species.id] ?? 0) - (before.cover[species.id] ?? 0);
     if (spread !== 0) lines.push({ points: -spread * COVER_POINTS, text: `${name(species.id)} ${after.cover[species.id] ? (spread === after.cover[species.id] ? 'has invaded' : 'spread') : 'is out'}` });
   }
 
   if (after.held && !before.held) lines.push({ points: HELD_BONUS, text: `${board.setback.name} came, and no animal had to leave` });
+  if (after.wished && !before.wished) lines.push({ points: WISH_BONUS, text: 'Your wish came true' });
   return lines;
 }
 
@@ -97,7 +103,7 @@ function noteOn(board: Board, before: GameState, after: GameState, move: Move): 
     case 'volunteer': return `You now gain ${incomeOf(after)} effort a turn`;
     case 'protect': return board.setback.protect!.done.replace(/\.$/, '');
     case 'swap': return 'New cards to choose from';
-    case 'end': return `You gained ${incomeOf(before)} effort`;
+    case 'end': return isOver(after) ? 'The game is over' : `You gained ${incomeOf(before)} effort`;
   }
 }
 
@@ -119,6 +125,8 @@ export interface MoveRecord {
   title: string;
   points: number;
   lines: PointLine[];
+  /** What caused what, when losing one species cost others */
+  chains: string[];
 }
 
 function titleOf(board: Board, move: Move): string {
@@ -137,24 +145,53 @@ function titleOf(board: Board, move: Move): string {
 /** Every move of a game, and what each did to the score. The points add up to the total. */
 export function movesOf(board: Board, moves: Move[]): MoveRecord[] {
   let state = startGame(board);
-  const record = (turn: number, title: string, lines: PointLine[]): MoveRecord =>
-    ({ turn, title, lines, points: lines.reduce((sum, l) => sum + (l.points ?? 0), 0) });
-  const start = record(0, 'Starting plants', pointLines(board, { patch: [], held: false, cover: {} }, state));
+  const record = (turn: number, title: string, lines: PointLine[], chains: string[] = []): MoveRecord =>
+    ({ turn, title, lines, chains, points: lines.reduce((sum, l) => sum + (l.points ?? 0), 0) });
+  const start = record(0, 'Starting plants', pointLines(board, { patch: [], held: false, wished: false, cover: {} }, state));
   const played = moves.map(move => {
     const before = state;
     state = play(board, before, move);
-    return record(before.turn + 1, titleOf(board, move), explainMove(board, before, state, move));
+    const gone = state.lost.length - before.lost.length;
+    return record(before.turn + 1, `${titleOf(board, move)}${gone > 0 ? `: ${gone} species lost` : ''}`, explainMove(board, before, state, move), chainsOfLoss(board, state.lost.slice(before.lost.length)));
   });
   return start.points > 0 ? [start, ...played] : played;
 }
 
+/** What set off a chain of losses, and everyone who left because of it. Losses that reached no one else are left out. */
+export function chainsOfLoss(board: Board, lost: Loss[]): string[] {
+  const byId = new Map(lost.map(l => [l.id, l]));
+  // An animal that lost several foods at once is counted under the last of them to go
+  const startOf = (loss: Loss): Loss => (loss.after?.length ? startOf(byId.get(loss.after[loss.after.length - 1])!) : loss);
+  const left = new Map<Loss, string[]>();
+  for (const loss of lost) {
+    const start = startOf(loss);
+    if (start !== loss) left.set(start, [...(left.get(start) ?? []), nameOf(board, loss.id)]);
+  }
+  return [...left].map(([{ id, reason }, names]) => `${nameOf(board, id)} ${reason} → ${listed(names, 4)} left`);
+}
+
+/** The whole game as plain text, to share when something looks wrong. */
+export function logOf(board: Board, records: MoveRecord[]): string {
+  const signed = (n: number) => (n > 0 ? `+${n}` : `${n}`);
+  return [
+    `Build a Patch ${board.seed}, ${board.setting.id}`,
+    ...records.flatMap(r => [
+      `${r.turn > 0 ? `Turn ${r.turn}: ` : ''}${r.title} (${signed(r.points)})`,
+      ...r.chains.map(chain => `  ${chain}`),
+      ...r.lines.map(l => `  ${l.points === null ? '' : `${signed(l.points)} `}${l.text}`),
+    ]),
+  ].join('\n');
+}
+
 /** The parts of a score. The same everywhere, so they can be learned. */
-export function partsOf(score: Score): { id: 'chain' | 'links' | 'threatened' | 'held' | 'cover'; points: number }[] {
+export function partsOf(score: Score): { id: 'chain' | 'links' | 'pillars' | 'threatened' | 'held' | 'wish' | 'cover'; points: number }[] {
   return [
     { id: 'chain', points: score.chain },
     { id: 'links', points: score.links },
+    { id: 'pillars', points: score.pillars * PILLAR_BONUS },
     { id: 'threatened', points: score.threatened * THREATENED_BONUS },
     { id: 'held', points: score.held ? HELD_BONUS : 0 },
+    { id: 'wish', points: score.wished ? WISH_BONUS : 0 },
     { id: 'cover', points: score.cover === 0 ? 0 : -score.cover * COVER_POINTS },
   ];
 }
@@ -183,10 +220,14 @@ export function tipFor(board: Board, state: GameState, goal: Goal): string {
       return `Build upward: a plant, an animal that eats it, then a hunter. Hunters earn ${STEP_POINTS[2]} and top hunters ${STEP_POINTS[3]}, against ${STEP_POINTS[1]} for a plant eater.`;
     case 'links':
       return 'Look for species that link to several already in your patch. Each link is a point.';
+    case 'pillars':
+      return `Gather species around a few that many others depend on. One with ${PILLAR_LINKS} links is a pillar, and a keystone species needs only ${KEYSTONE_LINKS}. Then keep it safe from deer.`;
     case 'held':
       return state.isProtected
         ? `Paying to stop the setback was safe, but it gave up the ${HELD_BONUS}-point bonus.`
         : `Before the setback strikes, give every animal a second source of food. If none has to leave, you earn ${HELD_BONUS}.`;
+    case 'wish':
+      return `Plan for the wish from the start: ${wishOf(board, state)?.text}. It was worth ${WISH_BONUS}, and this patch could grant it.`;
     case 'threatened':
       return `Watch for threatened species. They cost 1 more effort, and earn ${THREATENED_BONUS} extra.`;
     case 'cover':

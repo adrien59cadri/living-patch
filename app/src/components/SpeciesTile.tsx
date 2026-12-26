@@ -13,9 +13,11 @@ interface Props {
   species: Species;
   related?: RelatedEntry;
   isGroup?: boolean;
+  /** How many species it is linked to, when the list is about that */
+  links?: number;
 }
 
-export function SpeciesTile({ species, related, isGroup }: Props) {
+export function SpeciesTile({ species, related, isGroup, links }: Props) {
   // Determine if this is a group: explicit prop > related.isGroup > false
   const actualIsGroup = isGroup ?? related?.isGroup ?? false;
 
@@ -68,6 +70,11 @@ export function SpeciesTile({ species, related, isGroup }: Props) {
           {!actualIsGroup && species.form && (
             <span className="text-xs bg-stone-100 text-stone-500 px-2 py-0.5 rounded-full">
               {formLabel(species.form)}
+            </span>
+          )}
+          {links !== undefined && (
+            <span className="text-xs bg-emerald-700 text-white px-2 py-0.5 rounded-full font-medium">
+              {links} link{links === 1 ? '' : 's'}
             </span>
           )}
           {species.is_keystone && <KeystoneBadge type={species.keystone_type} />}
