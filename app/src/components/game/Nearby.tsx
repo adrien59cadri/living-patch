@@ -1,6 +1,7 @@
 import { COMES_AT, COMES_AT_AWAY, COME_AT_ONCE, lackOf, nameOf, nearbyOf } from '../../lib/game';
 import type { Board, GameState } from '../../lib/game';
 import { Photo } from './Photo';
+import { TightName } from './TightName';
 
 /** What an animal is still waiting for, in a few words */
 function lackWords(board: Board, state: GameState, id: string): string | null {
@@ -33,7 +34,7 @@ export function Nearby({ board, state, onRead }: { board: Board; state: GameStat
                 className={`flex h-full w-full flex-col items-center rounded-lg border p-1 text-center text-xs leading-4 ${lack ? 'border-stone-200' : 'border-emerald-600 bg-emerald-50'}`}
               >
                 <Photo board={board} id={id} className={`h-11 w-11 rounded-full text-xl ${lack ? 'opacity-60 grayscale' : ''}`} />
-                <span className="mt-1 line-clamp-2 font-medium text-stone-900 [overflow-wrap:anywhere]">{wish?.kind === 'bring' && wish.id === id && <span role="img" aria-label="Your wish">✨ </span>}{nameOf(board, id)}</span>
+                <span className="mt-1 max-w-full font-medium text-stone-900 [overflow-wrap:anywhere]">{wish?.kind === 'bring' && wish.id === id && <span role="img" aria-label="Your wish">✨ </span>}<TightName name={nameOf(board, id)} /></span>
                 <span className={lack ? 'line-clamp-3 text-stone-600 [overflow-wrap:anywhere]' : 'font-medium text-emerald-800'}>{lack ?? (waits ? 'Next' : 'Coming')}</span>
               </button>
             </li>

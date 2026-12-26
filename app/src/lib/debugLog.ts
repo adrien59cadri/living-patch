@@ -1,4 +1,4 @@
-import { canLive, costOf, countOf, incomeOf, nameOf, setbackOf, totalOf, wishOf } from './game';
+import { canLive, costOf, countOf, incomeOf, nameOf, play, setbackOf, startGame, totalOf, wishOf } from './game';
 import type { Board, GameState, Move } from './game';
 import type { Mode } from './gameStorage';
 import { logOf, movesOf } from './points';
@@ -11,6 +11,49 @@ const MARK = 'Replay code: ';
 /** Moves as short words, such as "add plant_white-oak" */
 const encode = ({ moves, ...rest }: GameCode) => JSON.stringify({ ...rest, moves: moves.map(m => ('id' in m ? `${m.type} ${m.id}` : m.type)) });
 
+/** One letter for each move. A species follows as its place among those it could be, so two letters are enough */
+const LETTERS: Record<Move['type'], string> = {
+  add: 'a', pull: 'p', fence: 'f', box: 'b', swap: 's', cull: 'c', wall: 'w', hunt: 'h', volunteer: 'v', protect: 'r', dam: 'd', drain: 'n', pond: 'o', crew: 't', wish: 'i', goOn: 'g', end: 'e',
+};
+const SHORT_MARK = 'Short code: ';
+/** The species a move can be about, always in the same order at that point of the game */
+const choicesFor = (board: Board, state: GameState, type: Move['type']): string[] =>
+  type === 'add' ? state.row : type === 'pull' ? board.invaders.map(i => i.species.id) : [...board.speciesById.keys()].sort();
+
+/** The game as one short line. Turns in a row in which nothing was done become a number: "e3" */
+function shorten(board: Board, { moves, ...code }: GameCode): string {
+  let state = startGame(board);
+  const words = moves.map(move => {
+    const at = 'id' in move ? `${choicesFor(board, state, move.type).indexOf(move.id)}` : '';
+    state = play(board, state, move);
+    return LETTERS[move.type] + at;
+  }).join('').replace(/e{2,}/g, ends => `e${ends.length}`);
+  return `${SHORT_MARK}${code.place}/${code.mode}/${code.seed}/${code.rules ?? 1}/${words}`;
+}
+
+/** Reads a game back from a short code. The board is dealt again from its seed, to know which species each number stands for */
+export function shortCodeIn(log: string, boardFor: (code: Omit<GameCode, 'moves'>) => Board | null): GameCode | null {
+  const line = log.split('\n').find(l => l.startsWith(SHORT_MARK));
+  if (!line) return null;
+  const [place, mode, seed, rules, words] = line.slice(SHORT_MARK.length).trim().split('/');
+  const code = { place, mode: mode as Mode, seed, rules: Number(rules) };
+  const board = boardFor(code);
+  if (!board) return null;
+  let state = startGame(board);
+  const moves: Move[] = [];
+  for (const [, letter, digits] of (words ?? '').matchAll(/([a-z])(\d*)/g)) {
+    const type = (Object.keys(LETTERS) as Move['type'][]).find(t => LETTERS[t] === letter);
+    if (!type) return null;
+    const isAbout = ['add', 'pull', 'fence', 'box'].includes(type);
+    for (let i = 0; i < (isAbout ? 1 : Number(digits || 1)); i++) {
+      const move = (isAbout ? { type, id: choicesFor(board, state, type)[Number(digits)] } : { type }) as Move;
+      moves.push(move);
+      state = play(board, state, move);
+    }
+  }
+  return { ...code, moves };
+}
+
 /** Reads the game back from a pasted log. Null when it has no replay code. */
 export function codeIn(log: string): GameCode | null {
   const line = log.split('\n').find(l => l.startsWith(MARK));
@@ -21,7 +64,7 @@ export function codeIn(log: string): GameCode | null {
 
 /** The whole game in little text, for a report. The first line is to check that playing it again ends the same way */
 export const shortLogOf = (board: Board, state: GameState, code: GameCode): string =>
-  `Build a Patch ${board.seed}, ${board.setting.id}: turn ${state.turn + 1}, ${state.patch.length} species, ${totalOf(board, state)} points\n${MARK}${encode(code)}`;
+  `Build a Patch ${board.seed}, ${board.setting.id}: turn ${state.turn + 1}, ${state.patch.length} species, ${totalOf(board, state)} points\n${shorten(board, code)}`;
 
 /** Every turn, how things stand, what is on offer, and the code to play it again. For finding out what went wrong. */
 export function debugLogOf(board: Board, state: GameState, code: GameCode): string {

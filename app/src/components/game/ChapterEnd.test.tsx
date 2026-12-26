@@ -11,7 +11,9 @@ import { Land } from './Land';
 
 const { species, symbiosis, decks } = buildIndexes([basePack]);
 const deck = decks.find(d => d.id === 'pennypack')!;
-const woods = ['a', 'b', 'c', 'd', 'e', 'f'].map(seed => longGameIn(deck, species, symbiosis, seed)!).find(b => b.setting.id === 'woods')!;
+/** The last rules before chapters had goals, which games begun then still follow */
+const BEFORE_GOALS = 6;
+const woods = ['a', 'b', 'c', 'd', 'e', 'f'].map(seed => longGameIn(deck, species, symbiosis, seed, BEFORE_GOALS)!).find(b => b.setting.id === 'woods')!;
 
 /** A calm patch, one turn from the end of the first chapter: enough species, all of them fed */
 function almostThere(board: Board): GameState {
@@ -25,7 +27,7 @@ function almostThere(board: Board): GameState {
   return { ...start, patch, row: [], deck: [], herd: 0, turn: STANDS_AFTER, count: Object.fromEntries(patch.map(id => [id, 5])), long: { ...start.long!, strikes: 99 } };
 }
 
-describe('the chapters of a long game', () => {
+describe('the chapters of a long game begun before they had goals', () => {
   const before = almostThere(woods);
   const stood = play(woods, before, { type: 'end' });
 
@@ -66,7 +68,7 @@ describe('the chapters of a long game', () => {
 
   it('pond life is never a fish, was never a card before, and can find food', () => {
     for (const d of decks) {
-      const board = longGameIn(d, species, symbiosis, 'pond')!;
+      const board = longGameIn(d, species, symbiosis, 'pond', BEFORE_GOALS)!;
       const dealt = [...board.start, ...board.deck];
       for (const id of board.pondLife!) {
         expect(board.speciesById.get(id)!.form).not.toBe('fish');

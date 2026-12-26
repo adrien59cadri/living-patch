@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { LONG_WISH_EFFORT, THRIVING_AT, WISH_BONUS, isOver, nameOf, wishOf } from '../../lib/game';
+import { LONG_WISH_EFFORT, NEW_WISH_COST, THRIVING_AT, WISH_BONUS, canDo, isOver, nameOf, priceOf, wishOf } from '../../lib/game';
 import type { Board, GameState } from '../../lib/game';
+import { ACTION_STYLE } from './actionStyle';
 import { wishHelp } from '../../lib/wishes';
 
 /** The wish of this patch, and how it is going. Tapping it says what a wish is, and what counts for this one. */
-export function WishLine({ board, state, onRead }: { board: Board; state: GameState; onRead: (id: string) => void }) {
+export function WishLine({ board, state, onRead, onSwap }: { board: Board; state: GameState; onRead: (id: string) => void; onSwap?: () => void }) {
   const [open, setOpen] = useState(false);
   const wish = wishOf(board, state);
   const about = state.long?.wish ?? board.wish;
@@ -24,6 +25,9 @@ export function WishLine({ board, state, onRead }: { board: Board; state: GameSt
               ? `Wishes are extra goals. Each brings ${LONG_WISH_EFFORT} effort, then a new one appears. There is no time limit, and nothing is lost if you ignore it.`
               : `A wish is an extra goal, worth ${WISH_BONUS} points if it is true at the end.`}
           </p>
+          {onSwap && priceOf(board, state, { type: 'wish' }) !== null && (
+            <button onClick={onSwap} disabled={!canDo(board, state, { type: 'wish' })} className={`${ACTION_STYLE} mr-3 px-3 py-1.5`}>Another wish · {NEW_WISH_COST}</button>
+          )}
           {about.kind === 'bring' && (
             <button aria-haspopup="dialog" onClick={() => onRead(about.id)} className="py-1 font-medium text-emerald-800 underline">About {nameOf(board, about.id)}</button>
           )}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { codeIn, debugLogOf, shortLogOf } from '../debugLog';
+import { codeIn, debugLogOf, shortCodeIn, shortLogOf } from '../debugLog';
 import { longGameIn } from '../decks';
 import { canAdd, play, replay, startGame } from '../game';
 import type { Move } from '../game';
@@ -28,9 +28,11 @@ describe('the detailed log', () => {
 
   it('has a short form that is enough to play the game again', () => {
     const short = shortLogOf(board, state, { place: decks[0].id, mode: 'long', seed: board.seed, rules: board.rules, moves });
-    expect(replay(board, codeIn(short)!.moves)).toEqual(state);
+    const code = shortCodeIn(`Look\n${short}\n`, c => longGameIn(decks.find(d => d.id === c.place)!, species, symbiosis, c.seed, c.rules));
+    expect(code!.moves).toEqual(moves);
+    expect(replay(board, code!.moves)).toEqual(state);
     expect(short).toContain(`turn ${state.turn + 1}, ${state.patch.length} species`);
-    expect(short.length).toBeLessThan(log.length / 2);
+    expect(short.length).toBeLessThan(200);
   });
 
   it('has the first turn, and how things stand', () => {

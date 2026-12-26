@@ -14,6 +14,7 @@ import { ACTION_STYLE } from '../components/game/actionStyle';
 import { AboutSheet } from '../components/game/AboutSheet';
 import { debugLogOf, shortLogOf } from '../lib/debugLog';
 import { CopyLog } from '../components/game/CopyLog';
+import { ChapterGoals } from '../components/game/ChapterGoals';
 import { ChapterEnd } from '../components/game/ChapterEnd';
 import { Details } from '../components/game/Details';
 import { Guide } from '../components/game/Guide';
@@ -212,7 +213,8 @@ function Game({ board, goal, shelf, place, mode }: { board: Board; goal: Goal | 
           <button onClick={watch} disabled={!canUndo(line)} className={`${ACTION_STYLE} py-1.5`}>▶ Replay</button>
         </div>
       )}
-      <WishLine board={board} state={state} onRead={setReading} />
+      {!over && <ChapterGoals board={board} state={state} />}
+      <WishLine board={board} state={state} onRead={setReading} onSwap={over || watching ? undefined : () => move({ type: 'wish' })} />
       <Nearby board={board} state={state} onRead={setReading} />
       {!over && <fieldset disabled={!!watching} className="min-w-0"><Land board={board} state={state} onMove={move} /></fieldset>}
       <div ref={web} className="scroll-mt-28">

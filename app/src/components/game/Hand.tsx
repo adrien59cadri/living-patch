@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { groundNote, lacksBox, linkWords, isUnhunted, setbackOf, SWAP_COST, THREATENED_BONUS, blockerOf, canAdd, canDo, canLive, costOf, incomeOf, isKeystone, isThreatened, linksOf, lostNext, missingFor, movesOnNext, nameOf, pestEatenBy, unlockedBy, wouldBeHit } from '../../lib/game';
+import { groundNote, lacksBox, linkWords, isUnhunted, setbackOf, SWAP_COST, THREATENED_BONUS, blockerOf, canAdd, canMoreCome, canDo, canLive, costOf, incomeOf, isKeystone, isThreatened, linksOf, lostNext, missingFor, movesOnNext, nameOf, pestEatenBy, unlockedBy, wouldBeHit } from '../../lib/game';
 import type { Board, GameState } from '../../lib/game';
 import { ACTION_STYLE } from './actionStyle';
 import { Photo } from './Photo';
@@ -80,11 +80,11 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd }: Props) {
         <div className="flex items-center gap-2">
           {onSwap && <button
             onClick={onSwap}
-            aria-label={`Swap all cards for ${SWAP_COST} effort`}
+            aria-label={`${state.row.length > 0 ? 'Swap all cards' : 'Look for other animals'} for ${SWAP_COST} effort`}
             disabled={!canDo(board, state, { type: 'swap' })}
             className={`${ACTION_STYLE} whitespace-nowrap px-3 py-1.5 text-sm`}
           >
-            Swap all · {SWAP_COST}
+            {state.row.length === 0 && board.animalsCome ? 'Other animals' : 'Swap all'} · {SWAP_COST}
           </button>}
           {onEnd && <button onClick={onEnd} className="whitespace-nowrap rounded-lg bg-stone-800 px-3 py-1.5 text-sm font-medium text-white hover:bg-stone-900">End turn</button>}
         </div>
@@ -94,7 +94,13 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd }: Props) {
           <span aria-hidden="true">⚠️</span> If you end the turn now, {losing === 1 ? '1 species goes' : `${losing} species go`}
         </p>
       )}
-      {state.row.length === 0 && <p className="py-2 text-sm text-stone-600">Every species is in your patch. One that is lost is offered here again after the turn.</p>}
+      {state.row.length === 0 && (
+        <p className="py-2 text-sm text-stone-600">
+          {!board.animalsCome ? 'Every species is in your patch. One that is lost is offered here again after the turn.'
+            : canMoreCome(board, state) ? 'Every plant is in your patch, but more animals can still come. Look for others with the button above.'
+            : 'Every plant is in your patch, and every animal that can live on them has come. Your patch is complete.'}
+        </p>
+      )}
       <ul className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1">
         {state.row.map(id => {
           const playable = canAdd(board, state, id);

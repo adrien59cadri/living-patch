@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { STEP_POINTS, chainSteps, countOf, dangersOf, isThreatened, isThriving, linksOf, nameOf, pillarsOf } from '../../lib/game';
+import { TightName } from './TightName';
 import type { Board, GameState } from '../../lib/game';
 import { ROW_HEIGHT, layoutWeb } from '../../lib/webLayout';
 import { Photo } from './Photo';
@@ -155,7 +156,7 @@ export function WebView({ board, state, fresh, selected, onSelect, lit = [], poi
               )}
               {isFenced && <span aria-hidden="true" className="absolute -left-2 -top-1 text-sm leading-none">🛡️</span>}
             </span>
-            <span className="line-clamp-2 rounded bg-white/70 px-0.5 text-center text-[11px] leading-[13px] text-stone-900">{nameOf(board, id)}</span>
+            <TightName name={nameOf(board, id)} className="rounded bg-white/70 px-0.5 text-center text-[11px] leading-[13px] text-stone-900" />
             <span className="sr-only">, {countOf(board, state, id)} here{isThriving(board, state, id) ? ', thriving' : ''}, {count} link{count === 1 ? '' : 's'}{isRare ? ', threatened' : ''}{earned ? `, just earned ${earned}` : ''}{pillars.has(id) ? ', a pillar of your patch' : ''}{danger ? `, ${danger.text}` : ''}{isFenced ? ', fenced' : ''}</span>
           </button>
         );
