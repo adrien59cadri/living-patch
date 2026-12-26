@@ -319,6 +319,7 @@
     {
       "id": "mammal_beaver",
       "common_name": "Beaver",
+      "builds_dams": true,
       "latin_name": "Castor canadensis",
       "form": "mammal",
       "diet": [
@@ -337,8 +338,7 @@
         "author": "Steve from Washington, DC, USA",
         "source_url": "https://en.wikipedia.org/wiki/Castor_canadensis"
       },
-      "conservation_status": "LC",
-      "builds_dams": true
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_eastern-gray-squirrel",
@@ -853,8 +853,7 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Black_Swallowtail%2C_male%2C_Ottawa.jpg/960px-Black_Swallowtail%2C_male%2C_Ottawa.jpg",
         "author": "D. Gordon E. Robertson",
         "source_url": "https://en.wikipedia.org/wiki/Papilio_polyxenes"
-      },
-      "conservation_status": "LC"
+      }
     },
     {
       "id": "insect_eastern-tiger-swallowtail",
@@ -5756,7 +5755,7 @@
         "author": "U.S. Fish & Wildlife Service",
         "source_url": "https://en.wikipedia.org/wiki/Myotis_sodalis"
       },
-      "conservation_status": "EN"
+      "conservation_status": "NT"
     },
     {
       "id": "mammal_northern-long-eared-bat",
@@ -6079,8 +6078,7 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Female_Zabulon_Skipper.jpg/960px-Female_Zabulon_Skipper.jpg",
         "author": "Kenneth Dwain Harrelson, aka HaarFager at en.wikipedia",
         "source_url": "https://en.wikipedia.org/wiki/Poanes_zabulon"
-      },
-      "conservation_status": "LC"
+      }
     },
     {
       "id": "insect_eastern-carpenter-bee",
@@ -6111,8 +6109,7 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Carpenter_bee.jpg/960px-Carpenter_bee.jpg",
         "author": "Daniel Schwen",
         "source_url": "https://en.wikipedia.org/wiki/Xylocopa_virginica"
-      },
-      "conservation_status": "LC"
+      }
     },
     {
       "id": "insect_rusty-patched-bumble-bee",
@@ -6145,7 +6142,7 @@
         "author": "USGS Bee Inventory and Monitoring Lab from Beltsville, Maryland, USA",
         "source_url": "https://en.wikipedia.org/wiki/Bombus_affinis"
       },
-      "conservation_status": "EN"
+      "conservation_status": "CR"
     },
     {
       "id": "insect_american-bumble-bee",
@@ -6269,8 +6266,7 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Peponapis_pruinosa_-_Pruinose_Squash_Bee_01.jpg/960px-Peponapis_pruinosa_-_Pruinose_Squash_Bee_01.jpg",
         "author": "USGS Bee Inventory and Monitoring Lab",
         "source_url": "https://en.wikipedia.org/wiki/Peponapis_pruinosa"
-      },
-      "conservation_status": "LC"
+      }
     },
     {
       "id": "insect_cuckoo-bee",
@@ -6296,8 +6292,7 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Epeoloides_pilosula_f.jpg/960px-Epeoloides_pilosula_f.jpg",
         "author": "The Packer Lab",
         "source_url": "https://en.wikipedia.org/wiki/Epeoloides_pilosulus"
-      },
-      "conservation_status": "CR"
+      }
     },
     {
       "id": "plant_white-turtlehead",
@@ -7070,7 +7065,8 @@
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Sambucus_nigra_004.jpg/960px-Sambucus_nigra_004.jpg",
         "author": "Willow"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_common-ivy",
@@ -7121,7 +7117,8 @@
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Peacock_butterfly_%28Aglais_io%29_2.jpg/960px-Peacock_butterfly_%28Aglais_io%29_2.jpg",
         "author": "Charles J. Sharp"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "butterfly_brimstone",
@@ -7255,7 +7252,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Hispid_cotton_rat_%28Sigmodon_hispidus%29_-_National_Butterfly_Center_-_Mission_-_Texas_-_USA.jpg",
         "author": "Chuck Homler d/b/a Focus On Wildlife",
         "source_url": "https://en.wikipedia.org/wiki/Sigmodon_hispidus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_marsh-rabbit",
@@ -7282,7 +7280,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Sylvilagus_palustris_-_Peter_Chen_2.0_-_473222718.jpeg",
         "author": "Peter Chen 2.0",
         "source_url": "https://en.wikipedia.org/wiki/Sylvilagus_palustris"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_cotton-mouse",
@@ -7309,7 +7308,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Peromyscus_gossypinus.jpg",
         "author": "This file is lacking source information.",
         "source_url": "https://en.wikipedia.org/wiki/Peromyscus_gossypinus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_eastern-woodrat",
@@ -7336,7 +7336,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Key_Largo_woodrat_%2815610225542%29.jpg/960px-Key_Largo_woodrat_%2815610225542%29.jpg",
         "author": "U.S. Fish and Wildlife Service Southeast Region",
         "source_url": "https://en.wikipedia.org/wiki/Neotoma_floridana"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_southeastern-pocket-gopher",
@@ -7362,7 +7363,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Geomys_pinetis.jpg",
         "author": "Enwebb",
         "source_url": "https://en.wikipedia.org/wiki/Geomys_pinetis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_florida-mouse",
@@ -7388,7 +7390,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Podomys_floridanus.jpg",
         "author": "Scott Ward",
         "source_url": "https://en.wikipedia.org/wiki/Podomys_floridanus"
-      }
+      },
+      "conservation_status": "NT"
     },
     {
       "id": "mammal_least-shrew",
@@ -7412,7 +7415,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Shrew1opt.jpg",
         "author": "Writer danny",
         "source_url": "https://en.wikipedia.org/wiki/Cryptotis_parva"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_southern-short-tailed-shrew",
@@ -7436,7 +7440,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Southern_short-tailed_shrew.jpg",
         "author": "work of the US government: http://cars.er.usgs.gov/pics/paynesprairie/paynes/paynes_33.html",
         "source_url": "https://en.wikipedia.org/wiki/Blarina_carolinensis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_nine-banded-armadillo",
@@ -7464,7 +7469,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Dasypus_novemcinctus_en_Zool%C3%B3gico_de_Paraguan%C3%A1.jpg",
         "author": "Aramburu Carlos",
         "source_url": "https://en.wikipedia.org/wiki/Dasypus_novemcinctus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_golden-mouse",
@@ -7492,7 +7498,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Ochrotomys_nuttalli_1835_harlan_Medical_and_physical_researches.jpg",
         "author": "Lehman & Duval Lith.; uncredited artist",
         "source_url": "https://en.wikipedia.org/wiki/Ochrotomys_nuttalli"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_round-tailed-muskrat",
@@ -7520,7 +7527,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Round-tailed_Muskrat_Neofiber_alleni.png",
         "author": "Wikimedia Commons",
         "source_url": "https://en.wikipedia.org/wiki/Neofiber_alleni"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_woodland-vole",
@@ -7548,7 +7556,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Woodland_Vole_Microtus_Pinetorum.jpg",
         "author": "Wikimedia Commons",
         "source_url": "https://en.wikipedia.org/wiki/Microtus_pinetorum"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_oldfield-mouse",
@@ -7575,7 +7584,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Peromyscus_polionotus_ammobates.jpg",
         "author": "Jackie Isaacs/USFWS",
         "source_url": "https://en.wikipedia.org/wiki/Peromyscus_polionotus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_eastern-mole",
@@ -7601,7 +7611,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/ScalopusAquaticus.jpg",
         "author": "Kenneth Catania, Vanderbilt University",
         "source_url": "https://en.wikipedia.org/wiki/Scalopus_aquaticus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_rice-rat",
@@ -7629,7 +7640,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Oryzomys_palustris_in_vegetation.jpg",
         "author": "Centers for Disease Control and Prevention (presumably)",
         "source_url": "https://en.wikipedia.org/wiki/Oryzomys_palustris"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_gray-fox",
@@ -7749,7 +7761,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Spilogale_putorius_%282%29.jpg",
         "author": "A National Park Service employee",
         "source_url": "https://en.wikipedia.org/wiki/Spilogale_putorius"
-      }
+      },
+      "conservation_status": "VU"
     },
     {
       "id": "mammal_fisher",
@@ -7885,7 +7898,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Colinus_virginianus_Chincoteague.jpg",
         "author": "Matt Tillett from Cumberland, MD, USA",
         "source_url": "https://en.wikipedia.org/wiki/Colinus_virginianus"
-      }
+      },
+      "conservation_status": "NT"
     },
     {
       "id": "bird_eastern-meadowlark",
@@ -7911,7 +7925,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Eastern_meadowlark_%28Sturnella_magna_mexicana%29_Orange_Walk.jpg",
         "author": "Charles J. Sharp",
         "source_url": "https://en.wikipedia.org/wiki/Sturnella_magna"
-      }
+      },
+      "conservation_status": "NT"
     },
     {
       "id": "bird_brown-thrasher",
@@ -7967,7 +7982,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Peucaea_aestivalis_131605655_%28cropped%29.jpg",
         "author": "ntitelbaum",
         "source_url": "https://en.wikipedia.org/wiki/Aimophila_aestivalis"
-      }
+      },
+      "conservation_status": "NT"
     },
     {
       "id": "bird_common-nighthawk",
@@ -8084,7 +8100,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Field_sparrow_in_CP_%2841484%29_%28cropped%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Spizella_pusilla"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_grasshopper-sparrow",
@@ -8107,7 +8124,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Grasshopper_Sparrow_-_Geronimo_Trail_-_CNF_-_NM_-_2015-09-12at09-11-0018_%2821738356828%29.jpg",
         "author": "HarmonyonPlanetEarth",
         "source_url": "https://en.wikipedia.org/wiki/Ammodramus_savannarum"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_savannah-sparrow",
@@ -8134,7 +8152,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Passerculus_sandwichensis_crop.jpg",
         "author": "Cephas",
         "source_url": "https://en.wikipedia.org/wiki/Passerculus_sandwichensis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_pine-warbler",
@@ -8159,7 +8178,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Pine_warbler_%2890070%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Setophaga_pinus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_red-shouldered-hawk",
@@ -8306,7 +8326,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Swallow-tailed_Kite_%2834163638494%29.jpg",
         "author": "Andy Morffew from Itchen Abbas, Hampshire, UK",
         "source_url": "https://en.wikipedia.org/wiki/Elanoides_forficatus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_sharp-shinned-hawk",
@@ -8329,7 +8350,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Female_Sharp-shinned_Hawk_with_prey_%28Starling%29.jpg",
         "author": "Kozarluha",
         "source_url": "https://en.wikipedia.org/wiki/Accipiter_striatus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_osprey",
@@ -8420,7 +8442,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Black_vulture_%28Coragyps_atratus_brasiliensis%29_Peten.jpg",
         "author": "Charles J. Sharp",
         "source_url": "https://en.wikipedia.org/wiki/Coragyps_atratus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_peregrine-falcon",
@@ -8541,7 +8564,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Melanerpes-erythrocephalus-003.jpg",
         "author": "Mdf",
         "source_url": "https://en.wikipedia.org/wiki/Melanerpes_erythrocephalus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_northern-mockingbird",
@@ -8715,7 +8739,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Edit_white-eyed_vireo_blandair_4.20.20_DSC_0224.jpg",
         "author": "lwolfartist",
         "source_url": "https://en.wikipedia.org/wiki/Vireo_griseus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_brown-headed-nuthatch",
@@ -8741,7 +8766,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/BrownHeadedNuthatch.jpg",
         "author": "Daniel Polin",
         "source_url": "https://en.wikipedia.org/wiki/Sitta_pusilla"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_hairy-woodpecker",
@@ -8799,7 +8825,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Eastern_Fence_Lizard_03-20-08.png",
         "author": "SchloughM",
         "source_url": "https://en.wikipedia.org/wiki/Sceloporus_undulatus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_six-lined-racerunner",
@@ -8822,7 +8849,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Six-lined_racerunner_%28Aspidoscelis_sexlineatus%29_Madden_Haag.jpg",
         "author": "MH Herpetology",
         "source_url": "https://en.wikipedia.org/wiki/Aspidoscelis_sexlineata"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_southeastern-five-lined-skink",
@@ -8849,7 +8877,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Southeastern_Five-lined_Skink%2C_adult_male%2C_FL.jpg",
         "author": "D. Gordon E. Robertson",
         "source_url": "https://en.wikipedia.org/wiki/Plestiodon_inexpectatus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_florida-scrub-lizard",
@@ -8874,7 +8903,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Florida_Scrub_Lizard_-_Sceloporus_woodi%2C_Lake_June-in-Winter_Scrub_State_Park%2C_Lake_Placid%2C_Florida.jpg",
         "author": "Judy Gallagher",
         "source_url": "https://en.wikipedia.org/wiki/Sceloporus_woodi"
-      }
+      },
+      "conservation_status": "NT"
     },
     {
       "id": "reptile_green-anole",
@@ -8902,7 +8932,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Anole_Lizard_Hilo_Hawaii_edit.jpg",
         "author": "Paul Hirst (Phirst)",
         "source_url": "https://en.wikipedia.org/wiki/Anolis_carolinensis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_brown-anole",
@@ -8929,7 +8960,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Brown_Anole_%28Anolis_sagrei%29.jpg",
         "author": "Nosferattus",
         "source_url": "https://en.wikipedia.org/wiki/Anolis_sagrei"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_broad-headed-skink",
@@ -8956,7 +8988,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Eumeces_laticeps_%28male%29.jpg",
         "author": "Ryan Somma",
         "source_url": "https://en.wikipedia.org/wiki/Plestiodon_laticeps"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_ground-skink",
@@ -8986,7 +9019,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Scincella_lateralis_-_Turner_Brockman_-_325862127.jpeg",
         "author": "Turner Brockman",
         "source_url": "https://en.wikipedia.org/wiki/Scincella_lateralis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_mole-skink",
@@ -9011,7 +9045,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Florida_Keys_Mole_Skink_%28Plestiodon_egregius_egregius%29_Madden_Haag.jpg",
         "author": "MH Herpetology",
         "source_url": "https://en.wikipedia.org/wiki/Plestiodon_egregius"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_eastern-glass-lizard",
@@ -9058,7 +9093,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Western_Slender_Glass_Lizard_%28Ophisaurus_attenuatus%29_%2814238435636%29.jpg",
         "author": "Peter Paplanus from St. Louis, Missouri",
         "source_url": "https://en.wikipedia.org/wiki/Ophisaurus_attenuatus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_eastern-collared-lizard",
@@ -9082,7 +9118,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Common_Collared_Lizard.jpg",
         "author": "Dakota L.",
         "source_url": "https://en.wikipedia.org/wiki/Crotaphytus_collaris"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_eastern-earless-lizard",
@@ -9104,7 +9141,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Holbrookia_maculata_-_Flickr_-_aspidoscelis.jpg/960px-Holbrookia_maculata_-_Flickr_-_aspidoscelis.jpg",
         "author": "Patrick Alexander from Las Cruces, NM",
         "source_url": "https://en.wikipedia.org/wiki/Holbrookia_maculata"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_spiny-lizard",
@@ -9128,7 +9166,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Sceloporus_spinosus%2C_Eastern_spiny_lizard%2C_Tamaulipas.jpg",
         "author": "William L. Farr",
         "source_url": "https://en.wikipedia.org/wiki/Sceloporus_spinosus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_florida-sand-skink",
@@ -9150,7 +9189,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Sand_Skink.jpg",
         "author": "USGS",
         "source_url": "https://en.wikipedia.org/wiki/Neoseps_reynoldsi"
-      }
+      },
+      "conservation_status": "VU"
     },
     {
       "id": "reptile_eastern-indigo-snake",
@@ -9174,7 +9214,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Eastern_Indigo_Snake.jpg",
         "author": "Dirk Stevenson",
         "source_url": "https://en.wikipedia.org/wiki/Drymarchon_couperi"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_eastern-diamondback-rattlesnake",
@@ -9202,7 +9243,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Adult_Crotalus_adamanteus.jpg",
         "author": "Caudatejake",
         "source_url": "https://en.wikipedia.org/wiki/Crotalus_adamanteus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_florida-pine-snake",
@@ -9248,7 +9290,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Eastern_coachwhip_%28Masticophis_flagellum_flagellum%29_Madden_Haag.jpg",
         "author": "MH Herpetology",
         "source_url": "https://en.wikipedia.org/wiki/Masticophis_flagellum"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_garter-snake",
@@ -9309,7 +9352,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/CornSnake.jpg",
         "author": "Ethan Porcaro",
         "source_url": "https://en.wikipedia.org/wiki/Pantherophis_guttatus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_black-racer",
@@ -9366,7 +9410,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Eastern_kingsnake_%28Lampropeltis_getula%29.jpg",
         "author": "MH Herpetology",
         "source_url": "https://en.wikipedia.org/wiki/Lampropeltis_getula"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_rough-green-snake",
@@ -9390,7 +9435,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Opheodrys_aestivus_-_Turner_Brockman_-_326180046.jpeg",
         "author": "Turner Brockman",
         "source_url": "https://en.wikipedia.org/wiki/Opheodrys_aestivus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_scarlet-kingsnake",
@@ -9413,7 +9459,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Scarlet_kingsnake_%28Lampropeltis_elapsoides%29.jpg",
         "author": "MH Herpetology",
         "source_url": "https://en.wikipedia.org/wiki/Lampropeltis_elapsoides"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_cottonmouth",
@@ -9441,7 +9488,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Agkistrodon_piscivorus_piscivorus_CDC.png",
         "author": "CDC/ Edward J. Wozniak D.V.M., Ph.D., John Willson at the University of Georgia, at the Savannah Riv",
         "source_url": "https://en.wikipedia.org/wiki/Agkistrodon_piscivorus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_copperhead",
@@ -9522,7 +9570,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Coral_009.jpg",
         "author": "Norman.benton",
         "source_url": "https://en.wikipedia.org/wiki/Micrurus_fulvius"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_ringneck-snake",
@@ -9628,7 +9677,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Gopher_Tortoise_-_Gopherus_polyphemus%2C_Lake_June-in-Winter_Scrub_State_Park%2C_Lake_Placid%2C_Florida_-_31527638716.jpg",
         "author": "Judy Gallagher",
         "source_url": "https://en.wikipedia.org/wiki/Gopherus_polyphemus"
-      }
+      },
+      "conservation_status": "CR"
     },
     {
       "id": "reptile_eastern-mud-turtle",
@@ -9656,7 +9706,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Kinosternon_subrubrum.jpg",
         "author": "Hhmb",
         "source_url": "https://en.wikipedia.org/wiki/Kinosternon_subrubrum"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_striped-mud-turtle",
@@ -9683,7 +9734,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Kinosternon_baurii_349332056_%28cropped%29.jpg",
         "author": "Andrew Durso",
         "source_url": "https://en.wikipedia.org/wiki/Kinosternon_baurii"
-      }
+      },
+      "conservation_status": "NT"
     },
     {
       "id": "reptile_florida-softshell-turtle",
@@ -9710,7 +9762,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Floridasoftshellturtle-cropped.jpg",
         "author": "Johnskate17",
         "source_url": "https://en.wikipedia.org/wiki/Apalone_ferox"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_diamondback-terrapin",
@@ -9823,7 +9876,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Alligator_snapping_turtle.jpg",
         "author": "Gary M. Stolz/U.S. Fish and Wildlife Service",
         "source_url": "https://en.wikipedia.org/wiki/Macrochelys_temminckii"
-      }
+      },
+      "conservation_status": "EN"
     },
     {
       "id": "reptile_florida-red-bellied-cooter",
@@ -9851,7 +9905,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Florida_Redbelly_Turtle.jpg",
         "author": "JamieS93",
         "source_url": "https://en.wikipedia.org/wiki/Pseudemys_nelsoni"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_peninsula-cooter",
@@ -9878,7 +9933,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Peninsular_cooter_%2895003%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Pseudemys_peninsularis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_florida-chicken-turtle",
@@ -9928,7 +9984,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Sternothernus_minor.jpg",
         "author": "Greg Hume",
         "source_url": "https://en.wikipedia.org/wiki/Sternotherus_minor"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_common-musk-turtle",
@@ -9955,7 +10012,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Stinkpot_Turtle_%28cropped%29.jpg",
         "author": "Ontley",
         "source_url": "https://en.wikipedia.org/wiki/Sternotherus_odoratus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_eastern-spiny-softshell",
@@ -9981,7 +10039,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Spiny_softshell_turtle_%28Apalone_spinifera%29.jpg",
         "author": "U.S. Fish and Wildlife Service Headquarters",
         "source_url": "https://en.wikipedia.org/wiki/Apalone_spinifera"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_suwannee-cooter",
@@ -10029,7 +10088,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Gopher_frog_%28Rana_capito%29_Madden_Haag.jpg",
         "author": "MH Herpetology",
         "source_url": "https://en.wikipedia.org/wiki/Rana_capito"
-      }
+      },
+      "conservation_status": "VU"
     },
     {
       "id": "amphibian_southern-toad",
@@ -10055,7 +10115,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Anaxyrus_terrestris_Stanton_1.jpg/960px-Anaxyrus_terrestris_Stanton_1.jpg",
         "author": "Rstanton13",
         "source_url": "https://en.wikipedia.org/wiki/Southern_toad"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "amphibian_eastern-narrow-mouthed-toad",
@@ -10081,7 +10142,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Gastrophryne_carolinensis.jpg",
         "author": "From http://www.pwrc.usgs.gov/armiatlas/species.cfm?recordID=173468",
         "source_url": "https://en.wikipedia.org/wiki/Gastrophryne_carolinensis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "amphibian_oak-toad",
@@ -10107,7 +10169,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/B_quercicus_USGS.jpg",
         "author": "Wikimedia Commons",
         "source_url": "https://en.wikipedia.org/wiki/Bufo_quercicus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "amphibian_green-tree-frog",
@@ -10133,7 +10196,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Dryophytes_cinereus_-_Turner_Brockman_-_379427681.jpeg",
         "author": "Turner Brockman",
         "source_url": "https://en.wikipedia.org/wiki/Hyla_cinerea"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "amphibian_squirrel-tree-frog",
@@ -10155,7 +10219,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Hyla_squirella2.jpg",
         "author": "Jim Conrad",
         "source_url": "https://en.wikipedia.org/wiki/Hyla_squirella"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "amphibian_barking-tree-frog",
@@ -10182,7 +10247,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Hyla_gratiosa_UMFS_2014_2.JPG",
         "author": "Fredlyfish4",
         "source_url": "https://en.wikipedia.org/wiki/Hyla_gratiosa"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "amphibian_pine-woods-tree-frog",
@@ -10207,7 +10273,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Hyla_femoralis.jpg",
         "author": "Jeromi Hefner; USGS",
         "source_url": "https://en.wikipedia.org/wiki/Hyla_femoralis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "amphibian_little-grass-frog",
@@ -10230,7 +10297,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Pseudacris_ocularis_128359473.jpg",
         "author": "Lyn Roueche",
         "source_url": "https://en.wikipedia.org/wiki/Pseudacris_ocularis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "amphibian_florida-cricket-frog",
@@ -10277,7 +10345,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Southern_cricket_frog_%28Acris_gryllus%29.jpg",
         "author": "MH Herpetology",
         "source_url": "https://en.wikipedia.org/wiki/Acris_gryllus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "amphibian_pig-frog",
@@ -10303,7 +10372,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/PigFrog_Gam.jpg",
         "author": "JeffreyGammon",
         "source_url": "https://en.wikipedia.org/wiki/Pig_Frog"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "amphibian_leopard-frog",
@@ -10329,7 +10399,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Southern_Leopard_Frog%2C_Missouri_Ozarks.JPG",
         "author": "Bob Warrick",
         "source_url": "https://en.wikipedia.org/wiki/Lithobates_sphenocephalus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "amphibian_carpenter-frog",
@@ -10355,7 +10426,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Carpenter_frog_%28Rana_virgatipes%29.jpg",
         "author": "MH Herpetology",
         "source_url": "https://en.wikipedia.org/wiki/Lithobates_virgatipes"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "amphibian_eastern-tiger-salamander",
@@ -10378,7 +10450,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Salamandra_Tigre.png",
         "author": "Carla Isabel Ribeiro",
         "source_url": "https://en.wikipedia.org/wiki/Ambystoma_tigrinum"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "amphibian_marbled-salamander",
@@ -10428,7 +10501,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Ambystoma_talpoideum_at_UMFS_2.JPG",
         "author": "Fredlyfish4",
         "source_url": "https://en.wikipedia.org/wiki/Ambystoma_talpoideum"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "amphibian_slimy-salamander",
@@ -10451,7 +10525,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Plethodon_glutonosus.jpg",
         "author": "Caudatejake",
         "source_url": "https://en.wikipedia.org/wiki/Plethodon_glutinosus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "amphibian_mud-salamander",
@@ -10477,7 +10552,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Eastern_Mud_Salamander.jpg",
         "author": "Caudatejake",
         "source_url": "https://en.wikipedia.org/wiki/Pseudotriton_montanus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "amphibian_two-lined-salamander",
@@ -10536,7 +10612,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Eurycea_guttoli%281%29.jpg",
         "author": "John D. Wilson",
         "source_url": "https://en.wikipedia.org/wiki/Three-lined_Salamander"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "amphibian_four-toed-salamander",
@@ -10559,7 +10636,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Hemidactylium_scutatum.jpg",
         "author": "Brian.gratwicke",
         "source_url": "https://en.wikipedia.org/wiki/Hemidactylium_scutatum"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "amphibian_dwarf-salamander",
@@ -10582,7 +10660,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/E_quadridigitata_USGS.jpg",
         "author": "USGS",
         "source_url": "https://en.wikipedia.org/wiki/Eurycea_quadridigitata"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "amphibian_southern-dusky-salamander",
@@ -10608,7 +10687,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Desmognathus_auriculatus.jpg",
         "author": "Caudatejake",
         "source_url": "https://en.wikipedia.org/wiki/Desmognathus_auriculatus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "amphibian_eastern-newt",
@@ -10667,7 +10747,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Striped_Newt%2C_Osceola_County_Fl.jpg",
         "author": "Glenn Bartolotti",
         "source_url": "https://en.wikipedia.org/wiki/Notophthalmus_perstriatus"
-      }
+      },
+      "conservation_status": "NT"
     },
     {
       "id": "amphibian_flatwoods-salamander",
@@ -10690,7 +10771,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Frosted_Flatwoods_Salamander_%28Ambystoma_cingulatum%29.jpg",
         "author": "Stilo88",
         "source_url": "https://en.wikipedia.org/wiki/Ambystoma_cingulatum"
-      }
+      },
+      "conservation_status": "EN"
     },
     {
       "id": "amphibian_hellbender",
@@ -10716,7 +10798,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Hellbender.jpg",
         "author": "Brian Gratwicke",
         "source_url": "https://en.wikipedia.org/wiki/Cryptobranchus_alleganiensis"
-      }
+      },
+      "conservation_status": "VU"
     },
     {
       "id": "invertebrate_gopher-tortoise-skipper",
@@ -11001,7 +11084,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Pinus_palustris_UGA1.jpg",
         "author": "Chuck Bargeron, University of Georgia",
         "source_url": "https://en.wikipedia.org/wiki/Pinus_palustris"
-      }
+      },
+      "conservation_status": "EN"
     },
     {
       "id": "plant_turkey-oak",
@@ -11020,7 +11104,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/AmericanTurkeyOakLeaves.jpg",
         "author": "27th March 2004",
         "source_url": "https://en.wikipedia.org/wiki/Quercus_laevis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_sand-live-oak",
@@ -11043,7 +11128,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Quercus_geminata_%28homeredwardprice%29.jpg",
         "author": "homeredwardprice",
         "source_url": "https://en.wikipedia.org/wiki/Quercus_geminata"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_bluejack-oak",
@@ -11062,7 +11148,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Quercus_incana_-_Turner_Brockman_-_768736303.jpeg",
         "author": "Turner Brockman",
         "source_url": "https://en.wikipedia.org/wiki/Quercus_incana"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_sand-pine",
@@ -11084,7 +11171,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Pinus_clausa_-_Turner_Brockman_-_685491429.jpeg",
         "author": "Turner Brockman",
         "source_url": "https://en.wikipedia.org/wiki/Pinus_clausa"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_slash-pine",
@@ -11107,7 +11195,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Pinus_elliottii%281%29.jpg",
         "author": "Mason Brock (Masebrock)",
         "source_url": "https://en.wikipedia.org/wiki/Pinus_elliottii"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_loblolly-pine",
@@ -11127,7 +11216,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Loblolly_Pines_South_Mississippi.JPG",
         "author": "Woodlot",
         "source_url": "https://en.wikipedia.org/wiki/Pinus_taeda"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_southern-magnolia",
@@ -11150,7 +11240,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Magn%C3%B2lia_a_Verbania.JPG",
         "author": "Josep Renalias Lohen11",
         "source_url": "https://en.wikipedia.org/wiki/Magnolia_grandiflora"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_sweetgum",
@@ -11255,7 +11346,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Taxodium_distichum_NRCSMS01010.jpg",
         "author": "Wikimedia Commons",
         "source_url": "https://en.wikipedia.org/wiki/Taxodium_distichum"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_southern-red-oak",
@@ -11277,7 +11369,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Quercus_falcata_-_Turner_Brockman_-_768743000.jpeg",
         "author": "Turner Brockman",
         "source_url": "https://en.wikipedia.org/wiki/Quercus_falcata"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_blackjack-oak",
@@ -11296,7 +11389,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Blackjack_and_little_bluestem.png",
         "author": "DeepFork (talk) (Uploads)",
         "source_url": "https://en.wikipedia.org/wiki/Quercus_marilandica"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_laurel-oak",
@@ -11318,7 +11412,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Quercus_laurifolia_-_Turner_Brockman_-_612233308.jpeg",
         "author": "Turner Brockman",
         "source_url": "https://en.wikipedia.org/wiki/Quercus_laurifolia"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_water-oak",
@@ -11341,7 +11436,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Quercus_nigra_USDA.jpg",
         "author": "Wikimedia Commons",
         "source_url": "https://en.wikipedia.org/wiki/Quercus_nigra"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_wiregrass",
@@ -12101,7 +12197,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Callicarpa_americana_infructescence.jpg",
         "author": "Alex Abair",
         "source_url": "https://en.wikipedia.org/wiki/Callicarpa_americana"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_gallberry",
@@ -12124,7 +12221,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Ilex_glabra_251258583.jpg",
         "author": "Alex Abair",
         "source_url": "https://en.wikipedia.org/wiki/Ilex_glabra"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_wax-myrtle",
@@ -12147,7 +12245,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Starr_031108-0155_Morella_cerifera.jpg",
         "author": "Forest & Kim Starr",
         "source_url": "https://en.wikipedia.org/wiki/Myrica_cerifera"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_florida-rosemary",
@@ -16758,7 +16857,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/RiverBirchBark01.JPG",
         "author": "Greg Hume",
         "source_url": "https://en.wikipedia.org/wiki/Betula_nigra"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_buttonbush",
@@ -16788,7 +16888,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Cephalanthus_occidentalis_occidentalis1.jpg",
         "author": "The Cosmonaut",
         "source_url": "https://en.wikipedia.org/wiki/Cephalanthus_occidentalis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_american-elderberry",
@@ -16844,7 +16945,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/American_Hornbeam_Leaves_600.jpg",
         "author": "Photo by and (c)2005 Derek Ramsey (Ram-Man)",
         "source_url": "https://en.wikipedia.org/wiki/Carpinus_caroliniana"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_cutleaf-coneflower",
@@ -16899,7 +17001,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Lobelia_siphilitica.jpg",
         "author": "Eric Hunt",
         "source_url": "https://en.wikipedia.org/wiki/Lobelia_siphilitica"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_wood-nettle",
@@ -17001,7 +17104,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Lythrum_salicaria_-_harilik_kukesaba.jpg",
         "author": "Ivar Leidus",
         "source_url": "https://en.wikipedia.org/wiki/Lythrum_salicaria"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "fish_white-sucker",
@@ -17028,7 +17132,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/White_Sucker%2C_Catostomus_commersonii.jpg",
         "author": "Brian Gratwicke",
         "source_url": "https://en.wikipedia.org/wiki/Catostomus_commersonii"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "fish_creek-chub",
@@ -17053,7 +17158,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Creek_Chub%2C_Semotilus_atromaculatus.jpg",
         "author": "Brian Gratwicke",
         "source_url": "https://en.wikipedia.org/wiki/Semotilus_atromaculatus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "fish_pumpkinseed",
@@ -17082,7 +17188,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Lepomis_adult.jpg",
         "author": "Lorenz Seebauer",
         "source_url": "https://en.wikipedia.org/wiki/Lepomis_gibbosus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_green-heron",
@@ -17112,7 +17219,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Green_heron_%28Butorides_virescens%29%2C_South_Padre_Island%2C_Texas%2C_USA_%28cropped%29.jpg",
         "author": "Chuck Homler d/b/a Focus On Wildlife",
         "source_url": "https://en.wikipedia.org/wiki/Butorides_virescens"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_louisiana-waterthrush",
@@ -17143,7 +17251,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Louisiana_waterthrush_%28Parkesia_motacilla%29_Orange_Walk.jpg",
         "author": "Charles J. Sharp",
         "source_url": "https://en.wikipedia.org/wiki/Parkesia_motacilla"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_northern-rough-winged-swallow",
@@ -17174,7 +17283,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/20250514_northern_rough_winged_swallow_bolton_notch_state_park_PD200438_crop.jpg",
         "author": "Paul Danese",
         "source_url": "https://en.wikipedia.org/wiki/Stelgidopteryx_serripennis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "insect_question-mark",
@@ -17205,7 +17315,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Question_Mark_Polygonia_interrogationis_Wings_3008px.jpg",
         "author": "Photo by and (c)2007 Derek Ramsey (Ram-Man)",
         "source_url": "https://en.wikipedia.org/wiki/Polygonia_interrogationis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "insect_net-spinning-caddisfly",
@@ -17261,7 +17372,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/2024-08-20_14_33_27_Fully_open_American_White_Water_Lily_flower_and_leaves_in_a_shallow_cove_of_Success_Lake_within_the_Colliers_Mills_Wildlife_Management_Area_in_Jackson_Township%2C_Ocean_County%2C_New_Jersey.jpg",
         "author": "Famartin",
         "source_url": "https://en.wikipedia.org/wiki/Nymphaea_odorata"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_spatterdock",
@@ -17343,7 +17455,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Peltandra_virginica_MA.jpg",
         "author": "Miguel Andrade",
         "source_url": "https://en.wikipedia.org/wiki/Peltandra_virginica"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_lizards-tail",
@@ -17425,7 +17538,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Sagittaria_latifolia_%28flowers%29.jpg/960px-Sagittaria_latifolia_%28flowers%29.jpg",
         "author": "Wikimedia Commons",
         "source_url": "https://en.wikipedia.org/wiki/Sagittaria_latifolia"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "fish_smallmouth-bass",
@@ -17453,7 +17567,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Smallmouth_Bass_%2849561724026%29.jpg",
         "author": "USFWS Mountain Prairie",
         "source_url": "https://en.wikipedia.org/wiki/Micropterus_dolomieu"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "fish_largemouth-bass",
@@ -17481,7 +17596,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Largemouth_Bass_%28Micropterus_salmoides%29_June_2023_%28cropped%29.jpg",
         "author": "USFWS Mountain Prairie",
         "source_url": "https://en.wikipedia.org/wiki/Micropterus_nigricans"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "fish_rock-bass",
@@ -17509,7 +17625,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Rock_Bass.jpg",
         "author": "Illustration by Ted Walke for the Pennsylvania Fish & Boat Commission",
         "source_url": "https://en.wikipedia.org/wiki/Ambloplites_rupestris"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "fish_tessellated-darter",
@@ -17535,7 +17652,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Tesselated_darter_%28Etheostoma_olmstedi%29.jpg",
         "author": "Painting by Ellen Edmonson",
         "source_url": "https://en.wikipedia.org/wiki/Etheostoma_olmstedi"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "fish_banded-killifish",
@@ -17564,7 +17682,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Fundulus_diaphanus_RR_08-11-19_0560_%2848532888296%29.jpg",
         "author": "Smithsonian Environmental Research Center",
         "source_url": "https://en.wikipedia.org/wiki/Fundulus_diaphanus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "fish_common-shiner",
@@ -17591,7 +17710,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Common_Shiner_%28Luxilus_cornutus%29_Breeding_Male_%2851758080652%29.jpg",
         "author": "USFWS Mountain Prairie",
         "source_url": "https://en.wikipedia.org/wiki/Luxilus_cornutus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_common-reed",
@@ -17617,7 +17737,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Reed_panicle_at_Brodalen_1.jpg",
         "author": "W.carter",
         "source_url": "https://en.wikipedia.org/wiki/Phragmites_australis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_wild-rice",
@@ -17669,7 +17790,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Swamp_rose-mallow.jpg",
         "author": "The Cosmonaut",
         "source_url": "https://en.wikipedia.org/wiki/Hibiscus_moscheutos"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_great-egret",
@@ -17699,7 +17821,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Great_Egret_%28Ardea_alba%29_in_Breeding_Plumage%2C_Cape_May_County%2C_New_Jersey%2C_USA_%28cropped%29.png",
         "author": "Chuck Homler (FocusOnWildlife.Me)",
         "source_url": "https://en.wikipedia.org/wiki/Ardea_alba"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_marsh-wren",
@@ -17728,7 +17851,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Marshwrenusfws.jpg",
         "author": "USFWS Mountain Prairie",
         "source_url": "https://en.wikipedia.org/wiki/Cistothorus_palustris"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_swamp-sparrow",
@@ -17755,7 +17879,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Melospiza_georgiana_MP_01%2C_crop.jpg",
         "author": "Cephas",
         "source_url": "https://en.wikipedia.org/wiki/Melospiza_georgiana"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_american-coot",
@@ -17784,7 +17909,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/American_coot_in_Prospect_Park_%2806152%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Fulica_americana"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_green-winged-teal",
@@ -17816,7 +17942,8 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Eurasian_teal_%28Anas_crecca_crecca%29_male_Qingshui.jpg",
         "author": "Charles J. Sharp",
         "source_url": "https://en.wikipedia.org/wiki/Anas_crecca"
-      }
+      },
+      "conservation_status": "LC"
     }
   ]
 }

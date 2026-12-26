@@ -129,6 +129,7 @@ Audit of 26 December 2026, over all 559 species and 1,288 pieces of evidence.
 | Is each quote on the page it cites? | 1,243 of the 1,247 we could check. The other 4 lose a number when read by a program, and were not checked by hand. 15 pages were too busy to open, and 26 pieces of evidence have no quote |
 | Does a source marked "documented" name both species? | 822 of 843 pairs plainly. The other 21 use a group ("rabbits", "acorns") or a shortened list of predators; the predator lists we looked up do name the animal |
 | Are the birds, mammals, reptiles, amphibians, fish and plants of the two Northeast guides recorded there? (iNaturalist) | All but two rare mammals, Indiana bat and water shrew. Both are rare or hard to see, so that proves nothing |
+| Is each conservation status the IUCN's? (Wikipedia) | 132 missing ones added. Five we already had came from other rating systems or could not be confirmed, and were removed; Indiana bat and rusty patched bumble bee were out of date. The script now accepts only IUCN ratings |
 | Links that contradict diet or kind of life | None. 3 plant eaters that sometimes take animals, each with a source |
 
 **What the audit does not show**: that a quote supports exactly what we claim, or that the 423 links marked "inferred" hold for the species itself.
