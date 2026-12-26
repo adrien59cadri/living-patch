@@ -10,6 +10,7 @@ import type { Setback } from './setbacks';
 import { WISH_KINDS, isInGroup, wishProgress, wishText } from './wishes';
 import type { GroupId, Wish, WishKind } from './wishes';
 import deerFile from '../data/deer.json';
+import familiarity from '../data/familiarity.json';
 
 /**
  * Build a Patch: each turn, spend effort on species and on looking after the land, then end the turn and
@@ -97,6 +98,16 @@ const STAR_SHARES = [0.35, 0.6, 0.85];
 
 const DEER = 'mammal_white-tailed-deer';
 const DAMAGED_BY_DEER = new Set(deerFile.eaten);
+const FAMILIAR = new Set(familiarity.familiar);
+const DISCOVERY = new Set(familiarity.discovery);
+/** Shorter everyday names, where the full one says little to most people */
+const EVERYDAY_NAMES: Record<string, string> = familiarity.names;
+/** How well players are likely to know a species. See familiarity.json */
+export const familiarityOf = (id: string) => (FAMILIAR.has(id) ? 'familiar' : DISCOVERY.has(id) ? 'discovery' : 'recognisable');
+/** The most little-known species in a deck, and among the first cards */
+export const MOST_DISCOVERIES = 5;
+/** How much more often familiar food is dealt than food most people could only recognise */
+const UNFAMILIAR_ODDS = 3;
 
 const FOOD_VERBS = new Set<InteractionVerb>([
   'eats', 'eats_plant', 'eats_seeds', 'eats_fruit', 'sips_nectar', 'drinks_sap', 'raises_young_on',
@@ -355,7 +366,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], reg
   for (const own of needs.values()) for (const p of new Set(own.flatMap(n => n.providers))) eaters.set(p, (eaters.get(p) ?? 0) + 1);
   /** One of these at random, more often those that belong on this land, and less often those that feed everyone */
   const pickFood = (ids: string[]) =>
-    ids.map(id => ({ id, at: random() * (eaters.get(id) ?? 1) * (atHome(id) ? 1 : AWAY_ODDS) })).sort((a, b) => a.at - b.at)[0].id;
+    ids.map(id => ({ id, at: random() * (eaters.get(id) ?? 1) * (atHome(id) ? 1 : AWAY_ODDS) * (FAMILIAR.has(id) ? 1 : UNFAMILIAR_ODDS) })).sort((a, b) => a.at - b.at)[0].id;
   const chosen = new Set<string>();
   // Adding an animal also adds something for each of its needs, down to the plants.
   const choose = (id: string) => {
@@ -363,14 +374,18 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], reg
     chosen.add(id);
     for (const need of needs.get(id) ?? []) {
       const below = need.providers.filter(p => (depth.get(p) ?? Infinity) < depth.get(id)!);
-      if (!below.some(p => chosen.has(p))) choose(pickFood(below));
+      // A little-known species is never the only way to feed an animal, if something better known would do
+      const known = below.filter(p => !DISCOVERY.has(p));
+      const foods = known.length > 0 ? known : below;
+      if (!foods.some(p => chosen.has(p))) choose(pickFood(foods));
     }
   };
 
-  for (const { targets } of coming) shuffle(targets).slice(0, 3).forEach(choose);
+  const knownFirst = (ids: string[]) => shuffle(ids).sort((a, b) => Number(DISCOVERY.has(a)) - Number(DISCOVERY.has(b)));
+  for (const { targets } of coming) knownFirst(targets).slice(0, 3).forEach(choose);
   const isHit = (id: string) => !!setback.hits?.(byId.get(id)!);
-  shuffle([...plants].filter(isHit)).slice(0, 3).forEach(choose);
-  shuffle([...plants].filter(id => DAMAGED_BY_DEER.has(id))).slice(0, 4).forEach(choose);
+  knownFirst([...plants].filter(isHit)).slice(0, 3).forEach(choose);
+  knownFirst([...plants].filter(id => DAMAGED_BY_DEER.has(id))).slice(0, 4).forEach(choose);
 
   // Of a few animals drawn at random, take the one that suits this land and has links to what is already
   // chosen, unless there are many of its kind. Otherwise birds, the best recorded, crowd out frogs and turtles.
@@ -378,7 +393,10 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], reg
     symbiosis.flatMap(x => (x.source === id ? x.targets : x.targets.includes(id) ? [x.source] : [])).filter(o => chosen.has(o)),
   ).size;
   const kindOf = (id: string) => id.split('_')[0];
-  const suits = (id: string) => Math.min(3, linksToChosen(id)) + (atHome(id) ? 3 : 0)
+  const discoveries = () => [...chosen].filter(id => DISCOVERY.has(id)).length;
+  /** Most of a deck should be species people know, with a few to discover */
+  const knownAs = (id: string) => (FAMILIAR.has(id) ? 3 : !DISCOVERY.has(id) ? 0 : discoveries() < MOST_DISCOVERIES ? 0 : -20);
+  const suits = (id: string) => Math.min(3, linksToChosen(id)) + (atHome(id) ? 3 : 0) + knownAs(id)
     - [...chosen].filter(other => kindOf(other) === kindOf(id)).length / 2;
   let animals = shuffle([...depth.keys()].filter(id => needs.has(id)));
   while (animals.length > 0 && chosen.size < DECK_SIZE - 4) {
@@ -389,24 +407,24 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], reg
   // Fill up with the plants that feed the most animals already chosen.
   const feeds = (plant: string) =>
     [...chosen].filter(id => needs.get(id)?.some(n => n.providers.includes(plant))).length;
-  const useful = (plant: string) => Math.min(3, feeds(plant)) + (atHome(plant) ? 2 : 0);
+  const useful = (plant: string) => Math.min(3, feeds(plant)) + (atHome(plant) ? 2 : 0) + knownAs(plant);
   const spare = shuffle([...plants].filter(p => !chosen.has(p))).sort((a, b) => useful(b) - useful(a));
   const plantCount = () => [...chosen].filter(id => plants.has(id)).length;
   while (spare.length > 0 && (chosen.size < DECK_SIZE || plantCount() < MIN_PLANTS)) chosen.add(spare.shift()!);
   if (plantCount() < STARTING_PLANTS || chosen.size < DECK_SIZE / 2) return null;
 
   // One starting plant is always at risk from an invasive plant, so its arrival matters.
-  const byUse = [...chosen].filter(id => plants.has(id)).sort((a, b) => feeds(b) - feeds(a));
+  const byUse = [...chosen].filter(id => plants.has(id)).sort((a, b) => Number(DISCOVERY.has(a)) - Number(DISCOVERY.has(b)) || feeds(b) - feeds(a));
   const threatenedPlant = byUse.filter(id => smothered.has(id)).slice(0, 1);
   // And one from the setback
   const exposedPlant = threatenedPlant.some(isHit) ? [] : byUse.filter(id => isHit(id) && !smothered.has(id)).slice(0, 1);
   // The rest are plants of this kind of land where possible
   const others = shuffle(byUse.filter(id => !smothered.has(id) && !exposedPlant.includes(id)).sort((a, b) => Number(atHome(b)) - Number(atHome(a))).slice(0, 7));
   const start = [...threatenedPlant, ...exposedPlant, ...others].slice(0, STARTING_PLANTS);
-  // Plants and plant eaters tend to turn up first, hunters later.
+  // Plants and plant eaters tend to turn up first, hunters later. Little-known species wait until the game is under way.
   const deck = [...chosen]
     .filter(id => !start.includes(id))
-    .map(id => ({ id, at: random() + depth.get(id)! * 0.08 }))
+    .map(id => ({ id, at: (DISCOVERY.has(id) ? 0.25 + random() * 0.75 : random()) + depth.get(id)! * 0.08 }))
     .sort((a, b) => a.at - b.at)
     .map(({ id }) => id);
 
@@ -474,7 +492,7 @@ export const isThreatened = (species: Species) => THREATENED.has(species.conserv
 export const isOver = (state: GameState) => state.turn >= TURNS;
 
 export function nameOf(board: Board, id: string): string {
-  return getCommonName(board.speciesById.get(id)?.common_name ?? id);
+  return EVERYDAY_NAMES[id] ?? getCommonName(board.speciesById.get(id)?.common_name ?? id);
 }
 
 /** How many of a species the patch holds. A species with no count yet has just arrived */

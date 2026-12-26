@@ -18557,6 +18557,23 @@
       },
       {
         "verb": "eats",
+        "source": "amphibian_american-bullfrog",
+        "targets": [
+          "invertebrate_appalachian-brook-crayfish"
+        ],
+        "strength": "incidental",
+        "notes": "Eats almost anything that fits in its mouth, crayfish included.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "American bullfrog",
+            "url": "https://en.wikipedia.org/wiki/American_bullfrog",
+            "quote": "other frogs and toads, other amphibians, crayfish, other crustaceans, small birds"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
         "source": "reptile_common-snapping-turtle",
         "targets": [
           "reptile_garter-snake"
@@ -19173,6 +19190,23 @@
         ]
       },
       {
+        "verb": "eats",
+        "source": "reptile_painted-turtle",
+        "targets": [
+          "invertebrate_appalachian-brook-crayfish"
+        ],
+        "strength": "incidental",
+        "notes": "Eats crayfish and other small water animals.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Chrysemys picta (painted turtle)",
+              "url": "https://animaldiversity.org/accounts/Chrysemys_picta/",
+              "quote": "Painted turtles feed mainly on plants, small animals, such as fish , crustaceans , aquatic insects"
+          }
+        ]
+      },
+      {
         "verb": "eats_plant",
         "source": "reptile_common-snapping-turtle",
         "targets": [
@@ -19254,6 +19288,23 @@
             "title": "Muskrat",
             "url": "https://en.wikipedia.org/wiki/Muskrat",
             "quote": "Plant materials compose about 95% of their diets, but they also eat small animals, such as freshwater mussels, frogs, crayfish, fish, and small turtles."
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "mammal_muskrat",
+        "targets": [
+          "plant_common-duckweed"
+        ],
+        "strength": "incidental",
+        "notes": "Eats water plants of many kinds besides cattail.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Muskrat",
+            "url": "https://en.wikipedia.org/wiki/Muskrat",
+            "quote": "Muskrats feed mostly on cattail and other aquatic vegetation but also eat small animals."
           }
         ]
       },
@@ -19806,6 +19857,23 @@
       },
       {
         "verb": "eats",
+        "source": "bird_american-bittern",
+        "targets": [
+          "fish_eastern-blacknose-dace"
+        ],
+        "strength": "important",
+        "notes": "Stands still among the reeds and stabs small fish.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Botaurus lentiginosus (American bittern)",
+            "url": "https://animaldiversity.org/accounts/Botaurus_lentiginosus/",
+            "quote": "The basic diet of the American Bittern includes insects, amphibians, crayfish, and small fish and mammals."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
         "source": "insect_common-whitetail",
         "targets": [
           "invertebrate_appalachian-brook-crayfish"
@@ -19869,6 +19937,23 @@
             "title": "Animal Diversity Web: Pandion haliaetus (osprey)",
             "url": "https://animaldiversity.org/accounts/Pandion_haliaetus/",
             "quote": "Their diet consists almost exclusively of fish (≥99% of prey items)."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_osprey",
+        "targets": [
+          "fish_redbreast-sunfish"
+        ],
+        "strength": "important",
+        "notes": "Fish are nearly all it eats.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Pandion haliaetus (osprey)",
+            "url": "https://animaldiversity.org/accounts/Pandion_haliaetus/",
+            "quote": "Ospreys have several morphological adaptations to their unique fish-eating lifestyle."
           }
         ]
       },
@@ -20995,6 +21080,23 @@
       },
       {
         "verb": "eats",
+        "source": "mammal_mink",
+        "targets": [
+          "invertebrate_appalachian-brook-crayfish"
+        ],
+        "strength": "incidental",
+        "notes": "Hunts crayfish along the bank.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "American mink",
+            "url": "https://en.wikipedia.org/wiki/American_mink",
+            "quote": "The American mink is a carnivore that feeds on rodents, fish, crustaceans, frogs, and birds."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
         "source": "mammal_raccoon",
         "targets": [
           "bird_red-winged-blackbird"
@@ -21335,6 +21437,23 @@
             "title": "Phytolacca americana",
             "url": "https://en.wikipedia.org/wiki/Phytolacca_americana",
             "quote": "Other birds reported to include pokeweed in their diets include bluebirds, crested flycatchers, fish crows, hairy woodpeckers, kingbirds, phoebes, robins, starlings, and yellaw-breasted chats, see Matthews, 1987, op. cit."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_eastern-phoebe",
+        "targets": [
+          "insect_fall-field-cricket"
+        ],
+        "strength": "incidental",
+        "notes": "Catches crickets as well as flying insects.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Sayornis phoebe (eastern phoebe)",
+            "url": "https://animaldiversity.org/accounts/Sayornis_phoebe/",
+            "quote": "Orthoptera (grasshoppers, crickets, katydids, and locusts)"
           }
         ]
       },
@@ -22203,6 +22322,23 @@
       },
       {
         "verb": "eats_plant",
+        "source": "mammal_beaver",
+        "targets": [
+          "plant_common-cattail"
+        ],
+        "strength": "incidental",
+        "notes": "Eats cattails and other water plants, mostly in early spring.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "North American beaver",
+            "url": "https://en.wikipedia.org/wiki/North_American_beaver",
+            "quote": "They also eat cattails, water lilies, and other aquatic vegetation, especially in the early spring."
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
         "source": "mammal_white-tailed-deer",
         "targets": [
           "plant_silver-maple"
@@ -22249,6 +22385,23 @@
             "title": "Silver Maple, Illinois Wildflowers",
             "url": "https://www.illinoiswildflowers.info/trees/plants/silver_maple.htm",
             "quote": "Because aging trees of Silver Maple often form cavities in their trunks and larger branches, they provide nesting habitat for such birds as the Screech Owl and Wood Duck, and dens for tree squirrels, raccoons, and opossums."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_wood-duck",
+        "targets": [
+          "insect_common-whitetail"
+        ],
+        "strength": "incidental",
+        "notes": "Eats insects as well as acorns and seeds.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Aix sponsa (wood duck)",
+            "url": "https://animaldiversity.org/accounts/Aix_sponsa/",
+            "quote": "Odonata (dragonflies and damselflies)"
           }
         ]
       },
@@ -22638,6 +22791,23 @@
       },
       {
         "verb": "eats",
+        "source": "reptile_common-watersnake",
+        "targets": [
+          "amphibian_wood-frog"
+        ],
+        "strength": "incidental",
+        "notes": "Hunts frogs at the water.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Wood frog",
+            "url": "https://en.wikipedia.org/wiki/Wood_frog",
+            "quote": "Adult wood frogs are prey for larger frogs, garter snakes, ribbon snakes, northern water snakes, herons, raccoons, skunks, and American mink."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
         "source": "mammal_raccoon",
         "targets": [
           "reptile_common-watersnake"
@@ -22895,6 +23065,57 @@
       },
       {
         "verb": "eats",
+        "source": "bird_great-blue-heron",
+        "targets": [
+          "invertebrate_appalachian-brook-crayfish"
+        ],
+        "strength": "incidental",
+        "notes": "Picks crayfish out of the shallows.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Ardea herodias (great blue heron)",
+            "url": "https://animaldiversity.org/accounts/Ardea_herodias/",
+            "quote": "Great blue herons' diet consists of mainly fish, but also includes frogs, salamanders, lizards, snakes, young birds, small mammals, shrimp, crabs, crayfish, dragonflies, grasshoppers"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_great-blue-heron",
+        "targets": [
+          "insect_common-whitetail"
+        ],
+        "strength": "incidental",
+        "notes": "Snaps up dragonflies at the water's edge.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Ardea herodias (great blue heron)",
+            "url": "https://animaldiversity.org/accounts/Ardea_herodias/",
+            "quote": "Great blue herons' diet consists of mainly fish, but also includes frogs, salamanders, lizards, snakes, young birds, small mammals, shrimp, crabs, crayfish, dragonflies, grasshoppers"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_great-blue-heron",
+        "targets": [
+          "fish_redbreast-sunfish"
+        ],
+        "strength": "important",
+        "notes": "Fish are its main food, sunfish among them.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Great blue heron",
+            "url": "https://en.wikipedia.org/wiki/Great_blue_heron",
+            "quote": "Eating a large sunfish"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
         "source": "bird_belted-kingfisher",
         "targets": [
           "fish_bluegill"
@@ -22907,6 +23128,40 @@
             "title": "Animal Diversity Web: Lepomis macrochirus (bluegill)",
             "url": "https://animaldiversity.org/accounts/Lepomis_macrochirus/",
             "quote": "Known Predators great blue herons (Ardea herodias) belted kingfishers (Cercyle alcyon) raccoons (Procyon lotor)"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_belted-kingfisher",
+        "targets": [
+          "fish_redbreast-sunfish"
+        ],
+        "strength": "important",
+        "notes": "Dives for small fish.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Belted kingfisher, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Megaceryle_alcyon/",
+            "quote": "Their preferred prey is fish"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_belted-kingfisher",
+        "targets": [
+          "amphibian_green-frog"
+        ],
+        "strength": "incidental",
+        "notes": "Takes tadpoles when fish are harder to catch.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Belted kingfisher, Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Megaceryle_alcyon/",
+            "quote": "Later on, crayfish, tadpoles, and even insects are incorporated into their diet."
           }
         ]
       },
@@ -22960,6 +23215,74 @@
             "title": "Bluegill",
             "url": "https://en.wikipedia.org/wiki/Bluegill",
             "quote": "The fish are important prey for bass, other larger sunfish, northern pike and muskellunge, walleye, trout, herons, kingfishers, snapping turtles and otters, and play a key role within the food chain of its freshwater ecosystem."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "reptile_common-snapping-turtle",
+        "targets": [
+          "amphibian_green-frog"
+        ],
+        "strength": "incidental",
+        "notes": "Lies in wait for frogs.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Common snapping turtle",
+            "url": "https://en.wikipedia.org/wiki/Common_snapping_turtle",
+            "quote": "prey on anything they can swallow, including many invertebrates, fish, frogs, other amphibians, reptiles (including snakes and smaller turtles), unwary birds, and small mammals."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "reptile_common-snapping-turtle",
+        "targets": [
+          "amphibian_american-bullfrog"
+        ],
+        "strength": "incidental",
+        "notes": "Lies in wait for frogs, large ones too.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Common snapping turtle",
+            "url": "https://en.wikipedia.org/wiki/Common_snapping_turtle",
+            "quote": "prey on anything they can swallow, including many invertebrates, fish, frogs, other amphibians, reptiles (including snakes and smaller turtles), unwary birds, and small mammals."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "reptile_common-snapping-turtle",
+        "targets": [
+          "reptile_painted-turtle"
+        ],
+        "strength": "incidental",
+        "notes": "Eats smaller turtles.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Common snapping turtle",
+            "url": "https://en.wikipedia.org/wiki/Common_snapping_turtle",
+            "quote": "prey on anything they can swallow, including many invertebrates, fish, frogs, other amphibians, reptiles (including snakes and smaller turtles), unwary birds, and small mammals."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "reptile_common-snapping-turtle",
+        "targets": [
+          "mammal_muskrat"
+        ],
+        "strength": "incidental",
+        "notes": "Catches muskrats in the water.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Muskrat",
+            "url": "https://en.wikipedia.org/wiki/Muskrat",
+            "quote": "Muskrats provide an important food resource for many other animals, including pikes, snapping turtles"
           }
         ]
       },
@@ -23251,6 +23574,57 @@
             "title": "Red-shouldered hawk",
             "url": "https://en.wikipedia.org/wiki/Red-shouldered_hawk",
             "quote": "Voles, gophers, mice, moles and chipmunks may locally be favored based on abundance."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_red-shouldered-hawk",
+        "targets": [
+          "invertebrate_appalachian-brook-crayfish"
+        ],
+        "strength": "incidental",
+        "notes": "Hunts crayfish along wooded streams.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Buteo lineatus (red-shouldered hawk)",
+            "url": "https://animaldiversity.org/accounts/Buteo_lineatus/",
+            "quote": "Crayfish are important prey for red-shouldered hawks in some regions."
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_red-shouldered-hawk",
+        "targets": [
+          "amphibian_green-frog"
+        ],
+        "strength": "incidental",
+        "notes": "Takes frogs near water.",
+        "confidence": "inferred",
+        "evidence": [
+          {
+            "title": "Animal Diversity Web: Buteo lineatus (red-shouldered hawk)",
+            "url": "https://animaldiversity.org/accounts/Buteo_lineatus/",
+            "quote": "toads, frogs and lizards"
+          }
+        ]
+      },
+      {
+        "verb": "eats",
+        "source": "bird_red-shouldered-hawk",
+        "targets": [
+          "reptile_garter-snake"
+        ],
+        "strength": "incidental",
+        "notes": "Takes small snakes.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Red-shouldered hawk",
+            "url": "https://en.wikipedia.org/wiki/Red-shouldered_hawk",
+            "quote": "Eating a garter snake"
           }
         ]
       },

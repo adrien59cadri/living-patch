@@ -1,8 +1,8 @@
 import type { Move } from './game';
 
-// v10: decks and thriving changed, so older scores can't be compared
-const BEST_KEY = 'living-patch-game-v10';
-const PROGRESS_KEY = 'living-patch-game-progress-v10';
+// v11: decks of mostly familiar species, so older scores can't be compared
+const BEST_KEY = 'living-patch-game-v11';
+const PROGRESS_KEY = 'living-patch-game-progress-v11';
 
 /** Games started today, so a refresh picks up where it left off. */
 interface Progress {
@@ -55,7 +55,7 @@ export const savePlace = (id: string) => write(PLACE_KEY, { id });
 
 const GUIDE_KEY = 'living-patch-game-guide';
 // Scores and games from every version so far. Someone who has any has played before
-const PLAYED_BEFORE = [BEST_KEY, PROGRESS_KEY, ...[1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap(v => [`living-patch-game-v${v}`, `living-patch-game-progress-v${v}`])];
+const PLAYED_BEFORE = [BEST_KEY, PROGRESS_KEY, ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].flatMap(v => [`living-patch-game-v${v}`, `living-patch-game-progress-v${v}`])];
 
 /** True until someone has played, or finished or skipped the guided game. */
 export const isNewPlayer = (): boolean => !read(GUIDE_KEY).done && PLAYED_BEFORE.every(key => Object.keys(read(key)).length === 0);

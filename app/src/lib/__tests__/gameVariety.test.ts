@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EFFORT_PER_TURN, PILLAR_BONUS, bestGame, canAdd, canDo, canLive, chainSteps, costOf, dailySeed, eatenNext, isOver, linksOf, movesFrom, pillarsOf, play, scoreOf, startGame, totalOf, unlockedBy } from '../game';
+import { EFFORT_PER_TURN, MOST_DISCOVERIES, PILLAR_BONUS, bestGame, canAdd, canDo, canLive, chainSteps, costOf, dailySeed, eatenNext, familiarityOf, isOver, linksOf, movesFrom, pillarsOf, play, scoreOf, startGame, totalOf, unlockedBy } from '../game';
 import type { Board, GameState, Move } from '../game';
 import { SETTINGS } from '../settings';
 import { WISH_KINDS } from '../wishes';
@@ -106,6 +106,21 @@ describe('from day to day', () => {
     const settings = puzzles.map(({ board }) => board.setting.id);
     expect(settings.filter((id, i) => i > 0 && id === settings[i - 1])).toEqual([]);
     expect(new Set(settings).size).toBe(3);
+  });
+
+  it('deals mostly species people know, with a few to discover', () => {
+    const share = (kind: string) => cards.flat().filter(id => familiarityOf(id) === kind).length / cards.flat().length;
+    const firstRow = puzzles.map(({ board }) => [...board.start, ...startGame(board).row].filter(id => familiarityOf(id) === 'discovery').length);
+    const inDeck = cards.map(c => c.filter(id => familiarityOf(id) === 'discovery').length);
+    // A little-known food is fine as an extra, not as the only way
+    const stuck = puzzles.flatMap(({ board }) => [...board.needs].filter(([, needs]) => needs.some(n => n.providers.every(p => familiarityOf(p) === 'discovery'))).map(([id]) => id));
+    console.info(`familiar ${Math.round(share('familiar') * 100)}%, recognisable ${Math.round(share('recognisable') * 100)}%, discoveries ${Math.round(share('discovery') * 100)}%, most in a deck ${Math.max(...inDeck)}, most at the start ${Math.max(...firstRow)}, only fed by discoveries: ${[...new Set(stuck)].join(', ') || 'none'}`);
+    expect(share('familiar')).toBeGreaterThan(0.55);
+    expect(share('discovery')).toBeGreaterThan(0.04);
+    expect(Math.max(...inDeck)).toBeLessThanOrEqual(MOST_DISCOVERIES + 2);
+    expect(Math.max(...firstRow)).toBeLessThanOrEqual(1);
+    // Its caterpillars really do need this one plant here
+    expect(stuck.filter(id => id !== 'insect_black-swallowtail')).toEqual([]);
   });
 
   it('knows what kind of land every species belongs in', () => {

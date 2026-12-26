@@ -9,6 +9,7 @@ Players rebuild a patch of the Pennypack Creek valley, near Philadelphia. They s
 - **Real relationships only.** Links, needs and prices come from the dataset. If the game feels wrong, fix the data or the rule, never invent a link.
 - **Key species may repeat.** Oaks and cherries hold this valley together, so they can turn up often. What should change from day to day is what is hard to bring in.
 - **The start matters.** The same animal should be easy in one patch and hard in another.
+- **Mostly familiar, with a few discoveries.** A game full of unknown names is hard to follow; one without any teaches nothing new.
 - **Learn before you commit.** Every card can be read in full for free.
 - **Looking after the land is half the game.** Restoration is mostly managing deer and invasive plants, so adding species alone should do badly.
 - **Dangers are announced, answers are not.** Players see what is about to be harmed. They see who would leave, and points only after they act. What was possible is shown at the end, so a patch is worth playing again.
@@ -107,6 +108,7 @@ Six steps by the creek: add cattail, add the muskrat that eats it, end the turn 
 - **Wish**: see below. Never the same kind as the day before.
 - **Cards**: about 48 a day out of the species recorded in the valley. The row always has three that could live in the patch, while the deck still has them. A new row shows those first.
 - **What is dealt**: animals that belong on this land and link to the others come first, unless there are many of their kind already, so that birds don't crowd out frogs and turtles. Food that feeds very many others is dealt less often than food for a few.
+- **Known and unknown**: `app/src/data/familiarity.json` says which species players are likely to know, which are discoveries, and gives everyday names such as Inchworm for the fall cankerworm. The full name is under Read more. It is a judgement, not data, so correct it freely. A deck is about 58% familiar, 35% recognisable and 7% discoveries, five at most. None is there at the start, and none is an animal's only food, except golden alexanders for the black swallowtail, whose caterpillars need it.
 
 ## Rewards
 | Reward | Points |
@@ -186,12 +188,13 @@ Not done yet: land shapes behind the web, shapes in place of the emoji for land 
 | Day to day | Under 30% of cards shared with the day before, never the same land, invasive plant or setback twice running |
 | Different starts | Over 70% of animals take at least twice the effort on some days than on others |
 | Within a patch | More than two openings can earn two stars, and lead to different patches |
+| Known species | Over 55% of cards familiar, at most one discovery at the start, and none that an animal can't do without |
 | Pillars | 8% to 25% of the best score, more than half of them keystone species, and over 20 different ones |
 | Choice | At least three moves to choose from on over 75% of turns, besides new cards and ending the turn |
 | Looking after the land | Only adding species scores under half of what looking after the land does. Small herd and fences stay within 25% of each other |
 | Ways of playing | No single style is best alone on half the days, and suiting the day beats any one style by over 5% (measured: 6%) |
 
-Also check by simulation that planning a few turns ahead beats random play. With these numbers, over 60 days: only adding species 19 points, also pulling out invasive plants 33, and also managing the deer and inviting volunteers about 71, whether by a small herd or by fences.
+Also check by simulation that planning a few turns ahead beats random play. With these numbers, over 60 days: only adding species 24 points, also pulling out invasive plants 33, and also managing the deer and inviting volunteers 77 (small herd) or 71 (fences).
 
 ## What we tried
 - **Resting a third of the species each day**: more variety, but it hid the species that matter most here. Dropped.
@@ -221,7 +224,7 @@ A game is always played in one place, with only the species and links recorded t
 `app/src/data/places/pennypack.json` lists the species and explains the rule: research-grade iNaturalist records in the watershed, with a slightly wider area for sensitive species whose location is blurred. Small night-time insects are under-recorded, so missing from the list does not mean missing from the valley.
 
 ## Known limits and ideas
-- Creek days score lower than woods, about 92 against 141 at best, because fewer creek species and links are recorded. Stars are set for each puzzle, so they are as hard to earn.
+- Creek days score lower than woods, about 93 against 140 at best, because fewer creek species and links are recorded. Stars are set for each puzzle, so they are as hard to earn.
 - A few well recorded species can never be dealt, because all their food in the data is missing from the valley: black-and-white warbler, killdeer, big brown bat and two-lined salamander.
 - Being eaten by another animal in the patch never lowers a number. Hunters that thin their prey would be the next step for breeding.
 - Bluegill is in the data but never a card: it was stocked here and is not native to streams that flow to the Atlantic ([USGS](https://nas.er.usgs.gov/queries/FactSheet.aspx?SpeciesID=385)). The native redbreast sunfish plays that part.
