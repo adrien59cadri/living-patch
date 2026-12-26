@@ -247,7 +247,8 @@ function Game({ board, goal, shelf, place, mode }: { board: Board; goal: Goal | 
         </div>
       ) : <p className="text-sm text-stone-600">Tap a species to see its links{!over && !watching && ', or to fence a plant'}.</p>}
 
-      {!over && !watching && records.length > 0 && (
+      {/* A finished daily game has its log in the result. A long game has nowhere else to find it */}
+      {!(over && goal) && !watching && records.length > 0 && (
         <details className="text-sm text-stone-700">
           <summary className="cursor-pointer font-medium text-emerald-700">Game log: {board.isLong ? 'the latest turns' : 'every turn'}, and where your {total} point{total === 1 ? '' : 's'} come from</summary>
           <div className="mt-2 space-y-4 rounded-lg border border-stone-200 bg-white p-3">

@@ -143,7 +143,7 @@ function tilesFor(board: Board, state: GameState): Tile[] {
       lesson: setback.id,
       icon: setback.icon,
       title: `${setback.name} ${inTurns(strikes)}`,
-      note: !canBank ? undefined : banks >= LIVING_BANK ? 'Your living bank will hold' : `Living bank: ${banks} of ${LIVING_BANK} bank trees or shrubs`,
+      note: setback.id === 'blight' && risk.length > 0 ? blightNote(board, state, risk) : !canBank ? undefined : banks >= LIVING_BANK ? 'Your living bank will hold' : `Living bank: ${banks} of ${LIVING_BANK} bank trees or shrubs`,
       text: state.isProtected || (isFlood && banks >= LIVING_BANK) ? 'You are ready for it' : risk.length > 0 ? `At risk: ${names(board, risk)}` : `It ${setback.does}`,
       takes: risk,
       actions: setback.protect && priceOf(board, state, { type: 'protect' }) !== null ? [{ label: setback.protect.label, move: { type: 'protect' } }] : undefined,
@@ -220,6 +220,14 @@ function tilesFor(board: Board, state: GameState): Tile[] {
     actions: priceOf(board, state, { type: 'volunteer' }) === null ? undefined : [{ label: 'Invite', move: { type: 'volunteer' } }],
   });
   return tiles;
+}
+
+/** The blight can't be stopped, but what it does to the animals can. Says which ones, as they need another food or home */
+function blightNote(board: Board, state: GameState, risk: string[]): string {
+  const leaving = dependOn(board, state, risk);
+  return leaving.length === 0
+    ? "It can't be stopped, but no animal would leave: all have something else to live on"
+    : `It can't be stopped. Plant something else for ${names(board, leaving)}`;
 }
 
 /** Everything that acts on the patch besides its species, each with a button to do something about it. */
