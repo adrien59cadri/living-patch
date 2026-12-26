@@ -10,7 +10,7 @@ const landsOf = (habitat: string): readonly Land[] => HABITATS[habitat as Habita
 const setting = (id: Land, name: string, icon: string): Setting =>
   ({ id, name, icon, habitats: new Set(Object.keys(HABITATS).filter(h => landsOf(h).includes(id))) });
 
-export const SETTINGS: Setting[] = [setting('woods', 'Woods', '🌳'), setting('meadow', 'Meadow', '🌾'), setting('creek', 'Creek', '💧')];
+export const SETTINGS: Setting[] = [setting('woods', 'Woods', '🌳'), setting('meadow', 'Meadow', '🌾'), setting('creek', 'Creek', '💧'), setting('marsh', 'Marsh', '🪷')];
 
 const isKnown = (habitat: string) => landsOf(habitat).length > 0;
 

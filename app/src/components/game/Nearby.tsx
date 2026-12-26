@@ -41,7 +41,7 @@ export function Nearby({ board, state, onRead }: { board: Board; state: GameStat
       </ul>
       <details className="mt-1 text-xs text-stone-600">
         <summary className="cursor-pointer">How animals come</summary>
-        <p className="mt-1">Up to {COME_AT_ONCE} come at the end of a turn, when what they need is here and there are {COMES_AT} or more of all they can eat, or {COMES_AT_AWAY} for an animal of other land. New cards also bring other animals near.</p>
+        <p className="mt-1">Up to {COME_AT_ONCE} come at the end of a turn, when what they need is here and there are {COMES_AT} or more of all they can eat, or {COMES_AT_AWAY} for an animal of other land. Swapping all cards also brings other animals near.</p>
       </details>
     </section>
   );

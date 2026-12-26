@@ -79,7 +79,12 @@ export function saveMoves(day: string, seed: string, moves: Move[]) {
 
 const LONG_KEY = 'living-patch-game-long-v1';
 /** The one long game going on in each place, kept until the player starts another */
-export interface LongGame { seed: string; moves: Move[] }
+export interface LongGame {
+  seed: string;
+  moves: Move[];
+  /** The rules it started with. Left out in games from before there was more than one set */
+  rules?: number;
+}
 const longGames = () => read(LONG_KEY) as Record<string, { game?: LongGame; best?: number }>;
 
 export const readLong = (place: string): LongGame | null => {

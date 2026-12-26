@@ -15,7 +15,7 @@ export const REGIONS = {
 } as const;
 
 /** The kinds of land a patch can be on */
-export const LANDS = ['woods', 'meadow', 'creek'] as const;
+export const LANDS = ['woods', 'meadow', 'creek', 'marsh'] as const;
 export type Land = (typeof LANDS)[number];
 
 /** What can go wrong late in a game. The rules are in the app (setbacks.ts); a deck says which it has. */
@@ -51,19 +51,19 @@ export const HABITATS = {
   woodland: { label: 'Woodland', group: 'wooded', lands: ['woods'], formerly: ['open_woodland'] },
   forest_edge: { label: 'Forest edge', group: 'wooded', lands: ['woods'], edge: true, formerly: ['woodland_edge'] },
 
-  wetland: { label: 'Wetland', group: 'aquatic', lands: ['creek'], formerly: ['wetland_edge', 'seepage'] },
-  marsh: { label: 'Marsh', group: 'aquatic', lands: ['creek'], formerly: ['freshwater_marsh'] },
-  swamp: { label: 'Swamp', group: 'aquatic', lands: ['creek'] },
-  bog: { label: 'Bog', group: 'aquatic', lands: ['creek'] },
-  vernal_pool: { label: 'Vernal pool', group: 'aquatic', lands: ['creek'] },
-  pond: { label: 'Pond', group: 'aquatic', lands: ['creek'], formerly: ['beaver_pond', 'spring_fed_pond', 'shallow_water', 'water'] },
-  lake: { label: 'Lake', group: 'aquatic', lands: ['creek'] },
+  wetland: { label: 'Wetland', group: 'aquatic', lands: ['creek', 'marsh'], formerly: ['wetland_edge', 'seepage'] },
+  marsh: { label: 'Marsh', group: 'aquatic', lands: ['creek', 'marsh'], formerly: ['freshwater_marsh'] },
+  swamp: { label: 'Swamp', group: 'aquatic', lands: ['creek', 'marsh'] },
+  bog: { label: 'Bog', group: 'aquatic', lands: ['creek', 'marsh'] },
+  vernal_pool: { label: 'Vernal pool', group: 'aquatic', lands: ['creek', 'marsh'] },
+  pond: { label: 'Pond', group: 'aquatic', lands: ['creek', 'marsh'], formerly: ['beaver_pond', 'spring_fed_pond', 'shallow_water', 'water'] },
+  lake: { label: 'Lake', group: 'aquatic', lands: ['creek', 'marsh'] },
   stream: { label: 'Stream', group: 'aquatic', lands: ['creek'], formerly: ['cold_water_creek', 'spring'] },
   river: { label: 'River', group: 'aquatic', lands: ['creek'] },
   streamside: { label: 'Streamside', group: 'aquatic', lands: ['creek'], edge: true, formerly: ['riparian', 'stream_edge', 'floodplain'] },
 
   meadow: { label: 'Meadow', group: 'open', lands: ['meadow'], formerly: ['dry_meadow'] },
-  wet_meadow: { label: 'Wet meadow', group: 'open', lands: ['meadow', 'creek'], formerly: ['meadow_wet'] },
+  wet_meadow: { label: 'Wet meadow', group: 'open', lands: ['meadow', 'creek', 'marsh'], formerly: ['meadow_wet'] },
   grassland: { label: 'Grassland', group: 'open', lands: ['meadow'], formerly: ['prairie'] },
   field: { label: 'Field', group: 'open', lands: ['meadow'], formerly: ['field_edge', 'open_field', 'open_areas'] },
   farmland: { label: 'Farmland', group: 'open', lands: ['meadow'], formerly: ['agricultural', 'cultivated', 'cultivated_field'] },
@@ -74,8 +74,8 @@ export const HABITATS = {
 
   beach: { label: 'Beach', group: 'coastal', lands: [], formerly: ['sandy_shore', 'sand_bar', 'coastal'] },
   dune: { label: 'Dune', group: 'coastal', lands: [] },
-  salt_marsh: { label: 'Salt marsh', group: 'coastal', lands: ['creek'] },
-  estuary: { label: 'Estuary', group: 'coastal', lands: ['creek'] },
+  salt_marsh: { label: 'Salt marsh', group: 'coastal', lands: ['creek', 'marsh'] },
+  estuary: { label: 'Estuary', group: 'coastal', lands: ['creek', 'marsh'] },
   rocky_shore: { label: 'Rocky shore', group: 'coastal', lands: [] },
   ocean: { label: 'Ocean', group: 'coastal', lands: [] },
 

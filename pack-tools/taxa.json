@@ -17543,6 +17543,231 @@
         "author": "USFWS Mountain Prairie",
         "source_url": "https://en.wikipedia.org/wiki/Luxilus_cornutus"
       }
+    },
+    {
+      "id": "plant_common-reed",
+      "common_name": "Common Reed",
+      "latin_name": "Phragmites australis",
+      "form": "grass",
+      "ecological_role": "producer",
+      "functional_description": "A grass up to 15 feet tall with feathery plumes. The kind brought from Europe forms dense stands in marshes that crowd out cattails and other plants, and it is poor food for ducks. A rare native kind also exists.",
+      "habitat": [
+        "marsh",
+        "wetland",
+        "estuary",
+        "roadside"
+      ],
+      "behavior": [
+        "spreads_by_roots",
+        "thicket_forming"
+      ],
+      "season": [
+        "year_round"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Reed_panicle_at_Brodalen_1.jpg",
+        "author": "W.carter",
+        "source_url": "https://en.wikipedia.org/wiki/Phragmites_australis"
+      }
+    },
+    {
+      "id": "plant_wild-rice",
+      "common_name": "Wild Rice",
+      "latin_name": "Zizania aquatica",
+      "form": "grass",
+      "ecological_role": "producer",
+      "functional_description": "A tall native grass of freshwater marshes, including those with tides. It grows from seed each year, and ducks and red-winged blackbirds eat its grain.",
+      "habitat": [
+        "marsh",
+        "river",
+        "streamside"
+      ],
+      "behavior": [
+        "aquatic"
+      ],
+      "season": [
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Zizania_palustris_%2820150198216%29.jpg",
+        "author": "Matt Lavin from Bozeman, Montana, USA",
+        "source_url": "https://en.wikipedia.org/wiki/Zizania_aquatica"
+      }
+    },
+    {
+      "id": "plant_swamp-rose-mallow",
+      "common_name": "Swamp Rose Mallow",
+      "short_name": "Rose Mallow",
+      "latin_name": "Hibiscus moscheutos",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "functional_description": "A native hibiscus of open marshes with white or pink flowers as wide as a hand. Bumble bees pollinate it, and hummingbirds drink its nectar.",
+      "habitat": [
+        "marsh",
+        "swamp",
+        "streamside"
+      ],
+      "behavior": [
+        "summer_bloomer",
+        "nectar_source"
+      ],
+      "season": [
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Swamp_rose-mallow.jpg",
+        "author": "The Cosmonaut",
+        "source_url": "https://en.wikipedia.org/wiki/Hibiscus_moscheutos"
+      }
+    },
+    {
+      "id": "bird_great-egret",
+      "common_name": "Great Egret",
+      "latin_name": "Ardea alba",
+      "form": "wading_bird",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "functional_description": "A tall white heron that wades slowly and strikes at fish and frogs. It nests in groups, high in trees.",
+      "habitat": [
+        "marsh",
+        "pond",
+        "estuary"
+      ],
+      "behavior": [
+        "semi_aquatic",
+        "colonial"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Great_Egret_%28Ardea_alba%29_in_Breeding_Plumage%2C_Cape_May_County%2C_New_Jersey%2C_USA_%28cropped%29.png",
+        "author": "Chuck Homler (FocusOnWildlife.Me)",
+        "source_url": "https://en.wikipedia.org/wiki/Ardea_alba"
+      }
+    },
+    {
+      "id": "bird_marsh-wren",
+      "common_name": "Marsh Wren",
+      "latin_name": "Cistothorus palustris",
+      "form": "songbird",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "functional_description": "A small brown singer of cattail marshes. The male builds several nests, and the female picks one or builds her own. It eats insects and spiders.",
+      "habitat": [
+        "marsh",
+        "wetland"
+      ],
+      "behavior": [
+        "vocal",
+        "territorial"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Marshwrenusfws.jpg",
+        "author": "USFWS Mountain Prairie",
+        "source_url": "https://en.wikipedia.org/wiki/Cistothorus_palustris"
+      }
+    },
+    {
+      "id": "bird_swamp-sparrow",
+      "common_name": "Swamp Sparrow",
+      "latin_name": "Melospiza georgiana",
+      "form": "songbird",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "functional_description": "A sparrow that wades in shallow water for insects and seeds. It eats mostly insects in spring and mostly seeds by fall, and nests just above the water.",
+      "habitat": [
+        "marsh",
+        "wetland"
+      ],
+      "behavior": [
+        "ground_forager",
+        "vocal"
+      ],
+      "season": [
+        "year_round"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Melospiza_georgiana_MP_01%2C_crop.jpg",
+        "author": "Cephas",
+        "source_url": "https://en.wikipedia.org/wiki/Melospiza_georgiana"
+      }
+    },
+    {
+      "id": "bird_american-coot",
+      "common_name": "American Coot",
+      "short_name": "Coot",
+      "latin_name": "Fulica americana",
+      "form": "duck",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "functional_description": "A dark water bird with a white bill. It swims like a duck but belongs to the rail family. It dives for water plants and builds a floating nest of dead cattails.",
+      "habitat": [
+        "pond",
+        "marsh",
+        "lake"
+      ],
+      "behavior": [
+        "aquatic",
+        "social"
+      ],
+      "season": [
+        "year_round"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/American_coot_in_Prospect_Park_%2806152%29.jpg",
+        "author": "Rhododendrites",
+        "source_url": "https://en.wikipedia.org/wiki/Fulica_americana"
+      }
+    },
+    {
+      "id": "bird_green-winged-teal",
+      "common_name": "Green-winged Teal",
+      "short_name": "Teal",
+      "latin_name": "Anas crecca",
+      "form": "duck",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "functional_description": "The smallest dabbling duck here. It comes from the north for fall, winter and spring, and eats seeds of marsh plants.",
+      "habitat": [
+        "marsh",
+        "pond",
+        "estuary"
+      ],
+      "behavior": [
+        "aquatic",
+        "migratory",
+        "social"
+      ],
+      "season": [
+        "fall",
+        "winter",
+        "spring"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Eurasian_teal_%28Anas_crecca_crecca%29_male_Qingshui.jpg",
+        "author": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Anas_crecca"
+      }
     }
   ]
 }

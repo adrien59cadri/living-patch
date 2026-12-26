@@ -41,7 +41,7 @@ test.describe('for someone new', () => {
 test.describe('for someone who has played before', () => {
 test.beforeEach(({ page }) => page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}')));
 
-test('the last move can be taken back, once', async ({ page }) => {
+test('every move can be taken back and made again', async ({ page }) => {
   await page.goto('/#/play');
   const patch = page.getByRole('region', { name: 'Your patch' }).getByRole('button');
   await expect(page.getByText('Turn 1 of 16')).toBeVisible();
@@ -51,9 +51,35 @@ test('the last move can be taken back, once', async ({ page }) => {
   await page.getByRole('button', { name: 'Undo' }).click();
   await expect(page.getByText('Turn 1 of 16')).toBeVisible();
   await expect(patch).toHaveCount(before);
-  await expect(page.getByRole('button', { name: 'Undo' })).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Undo' })).toBeDisabled();
+  await page.getByRole('button', { name: 'Redo' }).click();
+  await expect(patch).toHaveCount(before + 1);
+  await page.getByRole('button', { name: 'End turn' }).click();
+  await page.getByRole('button', { name: 'End turn' }).click();
+  await expect(page.getByText('Turn 3 of 16')).toBeVisible();
+  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Undo' }).click();
+  await expect(patch).toHaveCount(before);
   await page.reload();
   await expect(page.getByText('Turn 1 of 16')).toBeVisible();
+});
+
+test('a game can be watched again, and played on from any move', async ({ page }) => {
+  await page.goto('/#/play');
+  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'End turn' }).click();
+  await page.getByRole('button', { name: 'Replay' }).click();
+  const replay = page.getByRole('region', { name: 'Replay' });
+  await expect(page.getByRole('region', { name: 'Choose one' })).toBeHidden();
+  // It plays by itself to the end
+  await expect(replay.getByText('3 of 3 moves')).toBeVisible();
+  await replay.getByRole('button', { name: 'Back to my game' }).click();
+  await expect(page.getByText('Turn 4 of 16')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Replay' }).click();
+  await replay.getByRole('button', { name: 'Pause' }).click();
+  await replay.getByRole('slider', { name: 'Move' }).fill('1');
+  await replay.getByRole('button', { name: 'Play on from here' }).click();
+  await expect(page.getByText('Turn 2 of 16')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Choose one' })).toBeVisible();
 });
 
 test('several things can be done in a turn, and each says what it did', async ({ page }) => {
@@ -65,8 +91,8 @@ test('several things can be done in a turn, and each says what it did', async ({
   await add.click();
   await expect(move.getByText(`Turn 1: Added ${name}`)).toBeVisible();
   if (Number(cost) < 5) {
-    await page.getByRole('button', { name: /^New cards/ }).click();
-    await expect(move.getByText('Turn 1: Took new cards')).toBeVisible();
+    await page.getByRole('button', { name: /^Swap all cards/ }).click();
+    await expect(move.getByText('Turn 1: Swapped all cards')).toBeVisible();
   }
   await expect(page.getByText('Turn 1 of 16')).toBeVisible();
   await page.getByRole('button', { name: 'End turn' }).click();
@@ -74,6 +100,8 @@ test('several things can be done in a turn, and each says what it did', async ({
   await expect(page.getByText('Turn 2 of 16')).toBeVisible();
 
   await page.getByText(/^Game log: every turn/).click();
+  await page.getByRole('button', { name: 'Copy full details' }).click();
+  await expect(page.getByText(/Copied\. Paste it anywhere|Replay code: /)).toBeVisible();
   await page.getByRole('button', { name: 'Copy log' }).click();
   await expect(page.getByText(/Copied\. Paste it anywhere|Build a Patch \d{4}/)).toBeVisible();
   await expect(page.getByRole('rowheader', { name: 'Food chains' })).toBeVisible();
@@ -315,4 +343,20 @@ test('animals come by themselves, once that way to play is turned on', async ({ 
   await page.reload();
   await expect(page.getByText('Turn 2', { exact: false }).first()).toBeVisible();
   await expect(nearby).toBeVisible();
+});
+
+test('a wish explains itself when tapped', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
+  await page.goto('#/play');
+  await page.getByRole('button', { name: 'Long game' }).click();
+  await page.getByRole('button', { name: /Wish: / }).click();
+  await expect(page.getByText(/Wishes are extra goals/)).toBeVisible();
+});
+
+test('the marsh can be chosen as a place', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
+  await page.goto('#/play');
+  await page.getByRole('combobox').first().selectOption('tinicum');
+  await expect(page.getByText(/in Philadelphia · \d+ species/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'End turn' })).toBeVisible();
 });

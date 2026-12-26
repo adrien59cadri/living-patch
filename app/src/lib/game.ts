@@ -82,13 +82,15 @@ export const MOST_VOLUNTEERS = 3;
 const pullCost = (cover: number) => 1 + cover;
 
 const STARTING_PLANTS = 4;
-const DECK_SIZE = 48;
-const LONG_DECK_SIZE = 90;
+export const DECK_SIZE = 48;
+export const LONG_DECK_SIZE = 90;
 const MIN_PLANTS = 20;
 /** How much less often food from another kind of land is dealt */
 const AWAY_ODDS = 3;
 /** Playable cards the row should offer whenever the deck still has them */
-const MIN_CHOICES = 3;
+export const MIN_CHOICES = 3;
+/** Rules of a new long game. Since 2, a card moves on after a turn in which none was added */
+export const LONG_RULES = 2;
 /** Effort in hand on the first turn, and gained with each turn after it */
 export const STARTING_EFFORT = 5;
 export const EFFORT_PER_TURN = 4;
@@ -189,6 +191,8 @@ export interface Board {
   wish: Wish | null;
   /** A game without an end: invaders and setbacks keep coming, and one wish follows another */
   isLong?: boolean;
+  /** Which rules a long game started with. A saved game is played again from its moves, so it keeps them */
+  rules?: number;
   /** The player only plants. Animals come by themselves when the patch suits them */
   animalsCome?: boolean;
   /** The setbacks of a long game, in turn */
@@ -246,7 +250,7 @@ export interface GameState {
   /** The game is over and the wish came true */
   wished: boolean;
   /** Only in a long game: what is wished for now, and what has been achieved */
-  long?: { wish: Wish; wishes: number; weathered: number; strikes: number; lastLoss: number };
+  long?: { wish: Wish; wishes: number; weathered: number; strikes: number; lastLoss: number; hasAdded?: boolean };
   /** The events of the last move. What it did to the score is worked out in points.ts */
   news: string[];
 }
@@ -1169,13 +1173,41 @@ function drawCards(board: Board, state: GameState, kept: string[], pile: string[
   return drawn.sort((a, b) => Number(playable(b)) - Number(playable(a)));
 }
 
+/** In a long game, the card that makes way for a new one if this turn ends with none added. Never the one wished for */
+export function movesOnNext(board: Board, state: GameState): string | null {
+  if (!state.long || (board.rules ?? 1) < 2 || state.long.hasAdded || state.deck.length === 0) return null;
+  const { wish } = state.long;
+  return state.row.find(id => wish.kind !== 'bring' || id !== wish.id) ?? null;
+}
+
+/** Without this, a row of cards nobody wants would stay the same for good */
+function moveOn(board: Board, before: GameState, state: GameState): GameState {
+  const gone = movesOnNext(board, before);
+  if (!gone) return state;
+  const kept = state.row.filter(id => id !== gone);
+  const [card] = drawCards(board, state, kept, state.deck, 1);
+  if (!card) return state;
+  return { ...state, row: [...kept, card], deck: [...state.deck.filter(id => id !== card), gone] };
+}
+
+/** Deals into empty places. A long game can use up the pile, and species lost after that go back into it. */
+function refillRow(board: Board, state: GameState): GameState {
+  if (!board.isLong || state.row.length >= ROW_SIZE) return state;
+  const drawn = drawCards(board, state, state.row, state.deck, ROW_SIZE - state.row.length);
+  return drawn.length === 0 ? state : { ...state, row: [...state.row, ...drawn], deck: state.deck.filter(id => !drawn.includes(id)) };
+}
+
 export function play(board: Board, state: GameState, move: Move): GameState {
   if (!canDo(board, state, move)) return state;
-  if (move.type === 'end') return keepWishNear(board, endTurn(board, state));
+  if (move.type === 'end') {
+    const next = refillRow(board, moveOn(board, state, endTurn(board, state)));
+    return keepWishNear(board, next.long?.hasAdded ? { ...next, long: { ...next.long, hasAdded: false } } : next);
+  }
   const next: GameState = { ...state, news: [], effort: state.effort - priceOf(board, state, move)! };
   switch (move.type) {
     case 'add': {
       next.patch = [...state.patch, move.id];
+      if (state.long) next.long = { ...state.long, hasAdded: true };
       next.count = { ...state.count, [move.id]: Math.min(board.needs.has(move.id) ? NEW_ANIMALS : NEW_PLANTS, mostOf(board, move.id)) };
       if (isPlant(board.speciesById.get(move.id)!)) {
         next.regrowing = Object.fromEntries(Object.entries(state.regrowing).map(([id, r]) => [id, { ...r, planted: r.planted + 1 }]));

@@ -1,16 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { puzzleIn, speciesIn } from '../decks';
+import { belongsIn } from '../settings';
 import { buildIndexes } from '../../data';
 import { basePack, coastPack } from '../../test/realData';
 
-const [pennypack] = buildIndexes([basePack]).decks;
+const [pennypack, tinicum] = buildIndexes([basePack]).decks;
 const coast = { ...pennypack, id: 'coast', region: 'maryland_to_maine' as const };
 
 describe('decks', () => {
   it('come with their pack', () => {
-    expect(buildIndexes([basePack]).decks.map(p => p.id)).toEqual(['pennypack']);
+    expect(buildIndexes([basePack]).decks.map(p => p.id)).toEqual(['pennypack', 'tinicum']);
     expect(buildIndexes([coastPack]).decks).toEqual([]);
-    expect(buildIndexes([coastPack, basePack]).decks).toEqual([pennypack]);
+    expect(buildIndexes([coastPack, basePack]).decks).toEqual([pennypack, tinicum]);
   });
 
   it('use a subset of the loaded species', () => {
@@ -34,4 +35,19 @@ describe('decks', () => {
     const d = buildIndexes([basePack, coastPack]);
     expect(puzzleIn(coast, d.species, d.symbiosis, '2027-03-01')!.board.seed).not.toBe(puzzleIn(pennypack, d.species, d.symbiosis, '2027-03-01')!.board.seed);
   });
+
+  it('of the marsh deal a marsh, with plenty to do', () => {
+    const { species, symbiosis } = buildIndexes([basePack]);
+    const seen = new Set<string>();
+    const share: number[] = [];
+    for (const day of ['2027-03-01', '2027-03-02', '2027-03-03', '2027-03-04', '2027-03-05', '2027-03-06']) {
+      const { board, goal } = puzzleIn(tinicum, species, symbiosis, day)!;
+      expect(board.setting.id).toBe('marsh');
+      expect(goal.best).toBeGreaterThan(70);
+      board.deck.forEach(id => seen.add(id));
+      share.push(board.deck.filter(id => belongsIn(board.speciesById.get(id)!.habitat, board.setting)).length / board.deck.length);
+    }
+    expect(Math.min(...share)).toBeGreaterThan(0.5);
+    expect(seen.size).toBeGreaterThan(60);
+  }, 30000);
 });

@@ -5,6 +5,7 @@ Use it to check a scenario before building it. Checked December 2026.
 
 - **[sources.md](sources.md)** lists every source with a link, how the work was done, a grade, and how much of it we read.
 - **[coverage.md](coverage.md)** reviews which Northeast species and links are still missing.
+- **[../places.md](../places.md)** lists restoration projects in the wider region, what each teaches, and which could become a game.
 - We keep links, not copies. Prefer a DOI, or the page of a government or university library.
 - Evidence for a single link between two species belongs in `pack-tools/interactions.json`, not here.
 

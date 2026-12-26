@@ -1671,6 +1671,40 @@
         },
         {
           "id": "fish_common-shiner"
+        },
+        {
+          "id": "plant_common-reed",
+          "status": "i"
+        },
+        {
+          "id": "plant_wild-rice"
+        },
+        {
+          "id": "plant_swamp-rose-mallow"
+        },
+        {
+          "id": "bird_great-egret",
+          "familiarity": "familiar"
+        },
+        {
+          "id": "bird_marsh-wren"
+        },
+        {
+          "id": "bird_swamp-sparrow"
+        },
+        {
+          "id": "bird_american-coot"
+        },
+        {
+          "id": "bird_green-winged-teal"
+        },
+        {
+          "id": "bird_american-black-duck",
+          "functional_description": "A dark cousin of the mallard that eats seeds, water plants and small water animals. Its numbers have fallen by more than half since the mid-1900s."
+        },
+        {
+          "id": "reptile_common-musk-turtle",
+          "functional_description": "A small turtle, also called stinkpot for the smell it gives off when scared. It walks the bottom of ponds and slow water, eating water plants, snails, insects and crayfish."
         }
       ],
       "taxonomic_groups": [
@@ -2147,6 +2181,147 @@
         "reptile_painted-turtle",
         "reptile_rat-snake",
         "reptile_ringneck-snake"
+      ]
+    },
+    {
+      "id": "tinicum",
+      "name": "Tinicum Marsh",
+      "near": "in Philadelphia",
+      "region": "northeast_pa",
+      "about": "Northeast PA species with research-grade iNaturalist records at the John Heinz National Wildlife Refuge at Tinicum (place 119370), which protects the largest freshwater tidal marsh left in Pennsylvania. To keep it a marsh, plants are those of wetlands, plus two floodplain trees and the invasive plants recorded there, and animals of other land are in only if they have at least two links with wetland species. No record does not prove a species is absent.",
+      "source": "https://www.inaturalist.org/observations?place_id=119370&quality_grade=research&view=species",
+      "checked": "2026-12-26",
+      "lands": [
+        {
+          "land": "marsh",
+          "setbacks": [
+            "flood",
+            "blight"
+          ]
+        }
+      ],
+      "grazer": "mammal_white-tailed-deer",
+      "species": [
+        "amphibian_american-bullfrog",
+        "amphibian_american-toad",
+        "amphibian_green-frog",
+        "amphibian_spring-peeper",
+        "amphibian_wood-frog",
+        "bird_american-bittern",
+        "bird_american-black-duck",
+        "bird_american-coot",
+        "bird_american-crow",
+        "bird_american-goldfinch",
+        "bird_american-kestrel",
+        "bird_bald-eagle",
+        "bird_barn-swallow",
+        "bird_belted-kingfisher",
+        "bird_brown-headed-cowbird",
+        "bird_brown-thrasher",
+        "bird_canada-goose",
+        "bird_cedar-waxwing",
+        "bird_common-grackle",
+        "bird_common-yellowthroat",
+        "bird_coopers-hawk",
+        "bird_eastern-kingbird",
+        "bird_gray-catbird",
+        "bird_great-blue-heron",
+        "bird_great-egret",
+        "bird_great-horned-owl",
+        "bird_green-heron",
+        "bird_green-winged-teal",
+        "bird_mallard",
+        "bird_marsh-wren",
+        "bird_northern-harrier",
+        "bird_northern-rough-winged-swallow",
+        "bird_osprey",
+        "bird_peregrine-falcon",
+        "bird_pileated-woodpecker",
+        "bird_red-bellied-woodpecker",
+        "bird_red-shouldered-hawk",
+        "bird_red-tailed-hawk",
+        "bird_red-winged-blackbird",
+        "bird_ruby-throated-hummingbird",
+        "bird_song-sparrow",
+        "bird_swamp-sparrow",
+        "bird_tree-swallow",
+        "bird_wild-turkey",
+        "bird_wood-duck",
+        "fish_banded-killifish",
+        "fish_largemouth-bass",
+        "fish_pumpkinseed",
+        "fish_redbreast-sunfish",
+        "insect_black-swallowtail",
+        "insect_common-eastern-bumble-bee",
+        "insect_common-whitetail",
+        "insect_eastern-pondhawk",
+        "insect_fall-cankerworm",
+        "insect_fall-field-cricket",
+        "insect_grasshopper",
+        "insect_monarch-butterfly",
+        "insect_mourning-cloak",
+        "insect_oleander-aphid",
+        "insect_silver-spotted-skipper",
+        "insect_zabulon-skipper",
+        "mammal_beaver",
+        "mammal_cottontail-rabbit",
+        "mammal_eastern-coyote",
+        "mammal_eastern-gray-squirrel",
+        "mammal_groundhog",
+        "mammal_meadow-vole",
+        "mammal_mink",
+        "mammal_muskrat",
+        "mammal_raccoon",
+        "mammal_red-fox",
+        "mammal_striped-skunk",
+        "mammal_virginia-opossum",
+        "mammal_white-footed-mouse",
+        "mammal_white-tailed-deer",
+        "plant_american-elderberry",
+        "plant_american-sycamore",
+        "plant_arrow-arum",
+        "plant_black-gum",
+        "plant_black-willow",
+        "plant_box-elder",
+        "plant_buttonbush",
+        "plant_canada-thistle",
+        "plant_cardinal-flower",
+        "plant_common-arrowhead",
+        "plant_common-cattail",
+        "plant_common-duckweed",
+        "plant_common-reed",
+        "plant_cutleaf-coneflower",
+        "plant_garlic-mustard",
+        "plant_golden-alexanders",
+        "plant_japanese-barberry",
+        "plant_japanese-honeysuckle",
+        "plant_japanese-knotweed",
+        "plant_japanese-stiltgrass",
+        "plant_japanese-wineberry",
+        "plant_lesser-celandine",
+        "plant_multiflora-rose",
+        "plant_new-england-aster",
+        "plant_oriental-bittersweet",
+        "plant_pickerelweed",
+        "plant_purple-loosestrife",
+        "plant_red-maple",
+        "plant_river-birch",
+        "plant_sensitive-fern",
+        "plant_silver-maple",
+        "plant_skunk-cabbage",
+        "plant_spatterdock",
+        "plant_spotted-jewelweed",
+        "plant_swamp-milkweed",
+        "plant_swamp-rose-mallow",
+        "plant_tree-of-heaven",
+        "plant_wild-rice",
+        "plant_winterberry",
+        "reptile_common-musk-turtle",
+        "reptile_common-snapping-turtle",
+        "reptile_common-watersnake",
+        "reptile_dekays-brownsnake",
+        "reptile_garter-snake",
+        "reptile_painted-turtle"
       ]
     }
   ]

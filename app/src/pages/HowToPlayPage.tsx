@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  AWAY_COST, BITE, COMES_AT, COMES_AT_AWAY, COME_AT_ONCE, COST_PER_STEP, COVER_POINTS, CULL_COST, CULL_SIZE, DRIVES_PEST_OUT, EATERS_PER_MEAL, EFFORT_PER_TURN, FENCE_COST, FOOD_EACH,
-  HELD_BONUS, HERD_EATS, HUNT_COST, HUNT_KEEPS, KEYSTONE_LINKS, LIVING_BANK, LONG_INVADER_EVERY, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, MOST_COVER, NEARBY, NEW_ANIMALS, NEW_PLANTS,
-  PILLAR_BONUS, PILLAR_LINKS, PROTECT_COST, REGROWS_AFTER, ROOM, ROOM_AWAY, RUNAWAY_AT, RUNAWAY_BITE, STARTING_EFFORT, STEP_POINTS, SWAP_COST, THREATENED_BONUS, THRIVING_AT,
+  AWAY_COST, BITE, COMES_AT, COMES_AT_AWAY, COME_AT_ONCE, COST_PER_STEP, COVER_POINTS, CULL_COST, CULL_SIZE, DECK_SIZE, DRIVES_PEST_OUT, EATERS_PER_MEAL, EFFORT_PER_TURN, FENCE_COST, FOOD_EACH,
+  HELD_BONUS, HERD_EATS, HUNT_COST, HUNT_KEEPS, KEYSTONE_LINKS, LIVING_BANK, LONG_DECK_SIZE, LONG_INVADER_EVERY, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, MIN_CHOICES, MOST_COVER, NEARBY, NEW_ANIMALS, NEW_PLANTS,
+  PILLAR_BONUS, PILLAR_LINKS, PROTECT_COST, REGROWS_AFTER, ROOM, ROOM_AWAY, ROW_SIZE, RUNAWAY_AT, RUNAWAY_BITE, STARTING_EFFORT, STEP_POINTS, SWAP_COST, THREATENED_BONUS, THRIVING_AT,
   THRIVING_BONUS, TURNS, VOLUNTEER_COST, WALL_COST, WALL_TURNS, WILD_EFFORT_PER_TURN, WISH_BONUS,
 } from '../lib/game';
 import { SETBACKS } from '../lib/setbacks';
@@ -14,7 +14,7 @@ import { ACTION_STYLE } from '../components/game/actionStyle';
 import { useUserPreferences } from '../hooks/useUserPreferences';
 
 const PARTS = [
-  ['goal', 'The goal'], ['modes', 'Ways to play'], ['turn', 'A turn'], ['species', 'Bringing species in'],
+  ['goal', 'The goal'], ['modes', 'Ways to play'], ['turn', 'A turn'], ['species', 'Bringing species in'], ['cards', 'Your cards'], ['wishes', 'Wishes'],
   ['numbers', 'How the land lives'], ['trouble', 'Trouble and answers'], ['points', 'Points'], ['real', 'What is real'],
 ] as const;
 type PartId = (typeof PARTS)[number][0];
@@ -102,7 +102,7 @@ export default function HowToPlayPage() {
           <li><strong>Trouble moves on</strong>: invaders spread or arrive, deer breed, and the setback strikes when its turn has come.</li>
           <li>In <em>Let them come</em>, new animals move in last.</li>
         </ol>
-        <p>Before you end a turn, the game warns you how many species would go. <strong>Undo</strong> takes back your last move, once.</p>
+        <p>Before you end a turn, the game warns you how many species would go. <strong>Undo</strong> takes back as many moves as you like, <strong>Redo</strong> makes them again, and <strong>Replay</strong> shows the whole game from the start. You can play on from any move in it.</p>
       </Part>
 
       <Part id="species">
@@ -111,8 +111,25 @@ export default function HowToPlayPage() {
           <li>A plant costs 1 effort, an animal that eats plants {1 + COST_PER_STEP}, one that hunts it {1 + 2 * COST_PER_STEP}. A threatened species costs 1 more.</li>
           <li>An animal costs 1 less for each extra food your patch has for it, so plant what it eats first.</li>
           <li>Each patch is one kind of land. A plant that belongs elsewhere costs {AWAY_COST.plant} more, an animal {AWAY_COST.animal} more.</li>
-          <li><strong>New cards</strong> cost {SWAP_COST}. <strong>Read more</strong> is free.</li>
+          <li><strong>Read more</strong> is free.</li>
         </List>
+      </Part>
+
+      <Part id="cards">
+        <List>
+          <li>Each game has its own pile, drawn from the species recorded in that place: about {DECK_SIZE} for a daily patch, {LONG_DECK_SIZE} for a long game. Every animal in it has something in the pile to live on.</li>
+          <li>Plants and plant eaters tend to come first, hunters later. Most are well known, with a few to discover.</li>
+          <li>You see {ROW_SIZE} cards. When you add one, the next from the pile takes its place. If you could add fewer than {MIN_CHOICES}, the game looks further down the pile for one you can.</li>
+          <li><strong>Swap all</strong> costs {SWAP_COST} and replaces the whole row. The old cards go under the pile and come round again.</li>
+          <li>In a long game, one card makes way for a new one after each turn in which you add nothing. The card says so. A species you lose goes back under the pile.</li>
+        </List>
+      </Part>
+
+      <Part id="wishes">
+        <p>
+          A wish is an extra goal, shown above your patch. In a long game it brings {LONG_WISH_EFFORT} effort when it comes true, and then a new one appears. There is
+          no time limit, and nothing is lost if you ignore it. A daily patch has one, worth {WISH_BONUS} points if it is true at the end. Tap a wish to see what counts.
+        </p>
       </Part>
 
       <Part id="numbers">

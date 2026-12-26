@@ -1,23 +1,34 @@
-import { LONG_WISH_EFFORT, WISH_BONUS, isOver, wishOf } from '../../lib/game';
+import { useState } from 'react';
+import { LONG_WISH_EFFORT, THRIVING_AT, WISH_BONUS, isOver, nameOf, wishOf } from '../../lib/game';
 import type { Board, GameState } from '../../lib/game';
+import { wishHelp } from '../../lib/wishes';
 
-/** The wish of this patch, and how it is going. Tapping a wished-for species opens its details. */
+/** The wish of this patch, and how it is going. Tapping it says what a wish is, and what counts for this one. */
 export function WishLine({ board, state, onRead }: { board: Board; state: GameState; onRead: (id: string) => void }) {
+  const [open, setOpen] = useState(false);
   const wish = wishOf(board, state);
   const about = state.long?.wish ?? board.wish;
   if (!wish || !about) return null;
-  const look = `flex w-full items-baseline gap-2 rounded-lg border px-3 py-1.5 text-left text-xs leading-4 ${
-    wish.met ? 'border-emerald-300 bg-emerald-50 text-emerald-900' : 'border-amber-300 bg-amber-50 text-stone-800'
-  }`;
-  const words = (
-    <>
-      <span aria-hidden="true">✨</span>
-      <span className="flex-1"><strong>Wish: {wish.text}</strong> · {state.long ? `+${LONG_WISH_EFFORT} effort` : `+${WISH_BONUS} ${isOver(state) ? '' : 'at the end'}`}</span>
-      <span className="shrink-0">{wish.met && <span aria-hidden="true">✓ </span>}{wish.progress}</span>
-    </>
+  return (
+    <div className={`rounded-lg border text-xs leading-4 ${wish.met ? 'border-emerald-300 bg-emerald-50 text-emerald-900' : 'border-amber-300 bg-amber-50 text-stone-800'}`}>
+      <button onClick={() => setOpen(!open)} aria-expanded={open} className="flex w-full items-baseline gap-2 px-3 py-1.5 text-left">
+        <span aria-hidden="true">✨</span>
+        <span className="flex-1"><strong>Wish: {wish.text}</strong> · {state.long ? `+${LONG_WISH_EFFORT} effort` : `+${WISH_BONUS} ${isOver(state) ? '' : 'at the end'}`}</span>
+        <span className="shrink-0">{wish.met && <span aria-hidden="true">✓ </span>}{wish.progress} <span aria-hidden="true">{open ? '▴' : '▾'}</span></span>
+      </button>
+      {open && (
+        <div className="space-y-1 px-3 pb-2">
+          <p>{wishHelp(about, THRIVING_AT)}</p>
+          <p>
+            {state.long
+              ? `Wishes are extra goals. Each brings ${LONG_WISH_EFFORT} effort, then a new one appears. There is no time limit, and nothing is lost if you ignore it.`
+              : `A wish is an extra goal, worth ${WISH_BONUS} points if it is true at the end.`}
+          </p>
+          {about.kind === 'bring' && (
+            <button aria-haspopup="dialog" onClick={() => onRead(about.id)} className="py-1 font-medium text-emerald-800 underline">About {nameOf(board, about.id)}</button>
+          )}
+        </div>
+      )}
+    </div>
   );
-  const id = about.kind === 'bring' ? about.id : null;
-  return id
-    ? <button aria-haspopup="dialog" onClick={() => onRead(id)} className={look}>{words}</button>
-    : <p className={look}>{words}</p>;
 }

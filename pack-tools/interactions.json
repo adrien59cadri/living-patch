@@ -22713,6 +22713,7 @@
         "bird_american-black-duck"
       ],
       "regions": [
+        "northeast_pa",
         "maryland_to_maine"
       ],
       "strength": "incidental",
@@ -22773,6 +22774,7 @@
         "bird_american-black-duck"
       ],
       "regions": [
+        "northeast_pa",
         "maryland_to_maine"
       ],
       "strength": "incidental",
@@ -22793,6 +22795,7 @@
         "bird_american-black-duck"
       ],
       "regions": [
+        "northeast_pa",
         "maryland_to_maine"
       ],
       "strength": "incidental",
@@ -22813,6 +22816,7 @@
         "bird_american-black-duck"
       ],
       "regions": [
+        "northeast_pa",
         "maryland_to_maine"
       ],
       "strength": "incidental",
@@ -25798,6 +25802,824 @@
           "title": "Wikipedia: Common shiner",
           "url": "https://en.wikipedia.org/wiki/Common_shiner",
           "quote": "Common shiners often spawn over the nest of a creek chub"
+        }
+      ]
+    },
+    {
+      "verb": "suppresses",
+      "source": "plant_common-reed",
+      "targets": [
+        "plant_common-cattail"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "critical",
+      "notes": "Measured in marshes on Lake Erie, not at Tinicum.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Phragmites and carbon in Great Lakes marshes, Frontiers in Environmental Science, 2019",
+          "url": "https://www.frontiersin.org/articles/10.3389/fenvs.2019.00112/full",
+          "quote": "primarily replacing cattail marsh"
+        }
+      ]
+    },
+    {
+      "verb": "suppresses",
+      "source": "plant_common-reed",
+      "targets": [
+        "plant_wild-rice",
+        "plant_pickerelweed",
+        "plant_swamp-milkweed"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": "The page says other plants, without naming these.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Chesapeake Bay Program: Phragmites",
+          "url": "https://www.chesapeakebay.net/discover/field-guide/entry/phragmites",
+          "quote": "Phragmites form large, dense stands that crowd out other plants."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_great-egret",
+      "targets": [
+        "amphibian_green-frog",
+        "amphibian_american-bullfrog"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": "The page says frogs, without naming these.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Ardea alba (great egret)",
+          "url": "https://animaldiversity.org/accounts/Ardea_alba/",
+          "quote": "Frogs, snakes, crayfish, fish, mice, crickets, aquatic insects, grasshoppers, and many other insects constitute the typical diet of a great egret."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_great-egret",
+      "targets": [
+        "fish_banded-killifish",
+        "fish_pumpkinseed"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "fulfillment": "any",
+      "strength": "critical",
+      "notes": "The page says fish, without naming these.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Ardea alba (great egret)",
+          "url": "https://animaldiversity.org/accounts/Ardea_alba/",
+          "quote": "Frogs, snakes, crayfish, fish, mice, crickets, aquatic insects, grasshoppers, and many other insects constitute the typical diet of a great egret."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_great-egret",
+      "targets": [
+        "insect_grasshopper",
+        "insect_fall-field-cricket"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "fulfillment": "any",
+      "strength": "incidental",
+      "notes": "It eats crickets and grasshoppers as well as water animals.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Ardea alba (great egret)",
+          "url": "https://animaldiversity.org/accounts/Ardea_alba/",
+          "quote": "Frogs, snakes, crayfish, fish, mice, crickets, aquatic insects, grasshoppers, and many other insects constitute the typical diet of a great egret."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_raccoon",
+      "targets": [
+        "bird_great-egret"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Raccoons take eggs and chicks.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Ardea alba (great egret)",
+          "url": "https://animaldiversity.org/accounts/Ardea_alba/",
+          "quote": "raccoons (Procyon lotor, which are the most threatening)"
+        }
+      ]
+    },
+    {
+      "verb": "nests_in",
+      "source": "bird_marsh-wren",
+      "targets": [
+        "plant_common-cattail"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "critical",
+      "notes": "It lives among cattails and bulrushes, and lines nests with cattail down.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Cistothorus palustris (marsh wren)",
+          "url": "https://animaldiversity.org/accounts/Cistothorus_palustris/",
+          "quote": "Cattails and bulbrush is the vegetation that dominates most Marsh Wren habitat."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_marsh-wren",
+      "targets": [
+        "insect_common-whitetail",
+        "insect_eastern-pondhawk",
+        "insect_native-bumble-bees"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": "The page names groups of insects, not these.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Cistothorus palustris (marsh wren)",
+          "url": "https://animaldiversity.org/accounts/Cistothorus_palustris/",
+          "quote": "Marsh Wrens mainly eat invertebrates, especially insects (e.g. bees, ants, wasps, beetles, and moths) and spiders as well as aquatic invertebrates in freshwater marshes."
+        }
+      ]
+    },
+    {
+      "verb": "nests_in",
+      "source": "bird_swamp-sparrow",
+      "targets": [
+        "plant_common-cattail",
+        "plant_buttonbush"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": "The page names cattails. Buttonbush stands for the bushes it speaks of.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Audubon Field Guide: Swamp Sparrow",
+          "url": "https://www.audubon.org/field-guide/bird/swamp-sparrow",
+          "quote": "Placed in marsh vegetation such as cattails, sedge tussocks, or bushes"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_swamp-sparrow",
+      "targets": [
+        "insect_grasshopper",
+        "insect_fall-field-cricket"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": "Insects are most of its food in spring and summer.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Audubon Field Guide: Swamp Sparrow",
+          "url": "https://www.audubon.org/field-guide/bird/swamp-sparrow",
+          "quote": "Diet includes many beetles, caterpillars, grasshoppers, crickets, ants, and many others, as well as other arthropods."
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "bird_american-coot",
+      "targets": [
+        "plant_coontail"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "It eats both the leaves and the seeds, diving to reach them.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Coontail",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/coontail.html",
+          "quote": "Both the foliage and seeds of this aquatic plant are eaten by the American Coot (Fulica americana)"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "bird_american-coot",
+      "targets": [
+        "plant_common-duckweed"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "The page says pond plants, without naming this one.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Fulica americana (American coot)",
+          "url": "https://animaldiversity.org/accounts/Fulica_americana/",
+          "quote": "insects, and vegetation found in the pond"
+        }
+      ]
+    },
+    {
+      "verb": "nests_in",
+      "source": "bird_american-coot",
+      "targets": [
+        "plant_common-cattail"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Its floating nest is built from dead cattail leaves and similar plants.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Audubon Field Guide: American Coot",
+          "url": "https://www.audubon.org/field-guide/bird/american-coot",
+          "quote": "is floating platform of dead cattails, bulrushes, sedges"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_osprey",
+      "targets": [
+        "bird_american-coot"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "The source names the osprey as a main predator of coots.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Fulica americana (American coot)",
+          "url": "https://animaldiversity.org/accounts/Fulica_americana/",
+          "quote": "Known Predators osprey (Pandion haliaetus) bald eagles (Haliaeetus leucocephalus) raccoons (Procyon lotor) striped skunks (Mephitis mephitis) red foxes (Vulpes vulpes) coyotes (Canis latrans)"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_bald-eagle",
+      "targets": [
+        "bird_american-coot"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "The source lists bald eagles among those that hunt it.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Fulica americana (American coot)",
+          "url": "https://animaldiversity.org/accounts/Fulica_americana/",
+          "quote": "Known Predators osprey (Pandion haliaetus) bald eagles (Haliaeetus leucocephalus) raccoons (Procyon lotor) striped skunks (Mephitis mephitis) red foxes (Vulpes vulpes) coyotes (Canis latrans)"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_raccoon",
+      "targets": [
+        "bird_american-coot"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Raccoons mostly take eggs and chicks.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Fulica americana (American coot)",
+          "url": "https://animaldiversity.org/accounts/Fulica_americana/",
+          "quote": "Known Predators osprey (Pandion haliaetus) bald eagles (Haliaeetus leucocephalus) raccoons (Procyon lotor) striped skunks (Mephitis mephitis) red foxes (Vulpes vulpes) coyotes (Canis latrans)"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_red-fox",
+      "targets": [
+        "bird_american-coot"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "The source lists red foxes among those that hunt it.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Fulica americana (American coot)",
+          "url": "https://animaldiversity.org/accounts/Fulica_americana/",
+          "quote": "Known Predators osprey (Pandion haliaetus) bald eagles (Haliaeetus leucocephalus) raccoons (Procyon lotor) striped skunks (Mephitis mephitis) red foxes (Vulpes vulpes) coyotes (Canis latrans)"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "reptile_common-snapping-turtle",
+      "targets": [
+        "bird_american-coot"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "It takes eggs and young coots.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Chesapeake Bay Program: American coot",
+          "url": "https://www.chesapeakebay.net/discover/field-guide/entry/american-coot",
+          "quote": "are vulnerable to a variety of smaller predators, including raccoons, skunks and snapping turtles"
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_green-winged-teal",
+      "targets": [
+        "plant_pickerelweed"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Teal eat the seeds now and then.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Pickerelweed",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/pickerelweed.htm",
+          "quote": "The large edible seeds are eaten occasionally by various ducks, including the Mallard, Black Duck, Green-Winged Teal, and Wood Duck."
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_american-black-duck",
+      "targets": [
+        "plant_pickerelweed"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Black ducks eat the seeds now and then.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Pickerelweed",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/pickerelweed.htm",
+          "quote": "The large edible seeds are eaten occasionally by various ducks, including the Mallard, Black Duck, Green-Winged Teal, and Wood Duck."
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_green-winged-teal",
+      "targets": [
+        "plant_wild-rice"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "The page says waterfowl, without naming species.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Chesapeake Bay Program: Wild rice",
+          "url": "https://www.chesapeakebay.net/discover/field-guide/entry/wild-rice",
+          "quote": "Wild rice is an important source of food for birds, including waterfowl and red-winged blackbirds"
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_american-black-duck",
+      "targets": [
+        "plant_wild-rice"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "The page says waterfowl, without naming species.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Chesapeake Bay Program: Wild rice",
+          "url": "https://www.chesapeakebay.net/discover/field-guide/entry/wild-rice",
+          "quote": "Wild rice is an important source of food for birds, including waterfowl and red-winged blackbirds"
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_mallard",
+      "targets": [
+        "plant_wild-rice"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "The page says waterfowl, without naming species.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Chesapeake Bay Program: Wild rice",
+          "url": "https://www.chesapeakebay.net/discover/field-guide/entry/wild-rice",
+          "quote": "Wild rice is an important source of food for birds, including waterfowl and red-winged blackbirds"
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_wood-duck",
+      "targets": [
+        "plant_wild-rice"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "The page says waterfowl, without naming species.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Chesapeake Bay Program: Wild rice",
+          "url": "https://www.chesapeakebay.net/discover/field-guide/entry/wild-rice",
+          "quote": "Wild rice is an important source of food for birds, including waterfowl and red-winged blackbirds"
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_red-winged-blackbird",
+      "targets": [
+        "plant_wild-rice"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "One of the birds that eat the grain.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Chesapeake Bay Program: Wild rice",
+          "url": "https://www.chesapeakebay.net/discover/field-guide/entry/wild-rice",
+          "quote": "Wild rice is an important source of food for birds, including waterfowl and red-winged blackbirds"
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_american-black-duck",
+      "targets": [
+        "plant_spatterdock"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Black ducks eat the seeds of this pond lily.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Spatterdock",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/spatterdock.htm",
+          "quote": "its seeds are eaten by such waterfowl as the Wood Duck, Black Duck"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_bald-eagle",
+      "targets": [
+        "bird_green-winged-teal"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Eagles take teal resting on the water.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Anas crecca (green-winged teal)",
+          "url": "https://animaldiversity.org/accounts/Anas_crecca/",
+          "quote": "are notable predators known to attack Green-winged teal as they loaf on the water"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_northern-harrier",
+      "targets": [
+        "bird_green-winged-teal"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Harriers take teal resting on the water.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Anas crecca (green-winged teal)",
+          "url": "https://animaldiversity.org/accounts/Anas_crecca/",
+          "quote": "are notable predators known to attack Green-winged teal as they loaf on the water"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_peregrine-falcon",
+      "targets": [
+        "bird_green-winged-teal"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Falcons take teal resting on the water.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Anas crecca (green-winged teal)",
+          "url": "https://animaldiversity.org/accounts/Anas_crecca/",
+          "quote": "are notable predators known to attack Green-winged teal as they loaf on the water"
+        }
+      ]
+    },
+    {
+      "verb": "pollinates",
+      "source": "insect_common-eastern-bumble-bee",
+      "targets": [
+        "plant_swamp-rose-mallow"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "The page says bumblebees, without naming this one.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Swamp Rose Mallow",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/sw_rsmallow.htm",
+          "quote": "The flowers are cross-pollinated by bumblebees and other long-tongued bees"
+        }
+      ]
+    },
+    {
+      "verb": "pollinates",
+      "source": "insect_native-bumble-bees",
+      "targets": [
+        "plant_swamp-rose-mallow"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Bumble bees carry pollen between the large flowers.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Swamp Rose Mallow",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/sw_rsmallow.htm",
+          "quote": "The flowers are cross-pollinated by bumblebees and other long-tongued bees"
+        }
+      ]
+    },
+    {
+      "verb": "sips_nectar",
+      "source": "bird_ruby-throated-hummingbird",
+      "targets": [
+        "plant_swamp-rose-mallow"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "It visits the flowers for nectar.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Swamp Rose Mallow",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/sw_rsmallow.htm",
+          "quote": "The Ruby-Throated Hummingbird is another nectar-seeking visitor of the flowers."
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "reptile_common-musk-turtle",
+      "targets": [
+        "plant_coontail"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "One of several water plants it eats.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Coontail",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/coontail.html",
+          "quote": "Turtles also feed on this aquatic plant, including the Musk Turtle (Sternotherus odoratus)"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "reptile_common-musk-turtle",
+      "targets": [
+        "plant_fragrant-water-lily"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "It eats the leaves, stalks and seeds.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Fragrant Water Lily",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/fr_waterlily.htm",
+          "quote": "and Sternotherus odoratus (Musk Turtle)"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "reptile_common-musk-turtle",
+      "targets": [
+        "plant_spatterdock"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "It eats the seeds or leaves.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Spatterdock",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/spatterdock.htm",
+          "quote": "and Stinkpot (Sternotherus odoratus)"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "reptile_common-musk-turtle",
+      "targets": [
+        "insect_common-whitetail",
+        "insect_eastern-pondhawk"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": "The page says dragonflies, without naming these.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Sternotherus odoratus (stinkpot)",
+          "url": "https://animaldiversity.org/accounts/Sternotherus_odoratus/",
+          "quote": "They eat dragonflies (family Odonata)"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_bald-eagle",
+      "targets": [
+        "reptile_common-musk-turtle"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "The source lists bald eagles among its hunters.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Sternotherus odoratus (stinkpot)",
+          "url": "https://animaldiversity.org/accounts/Sternotherus_odoratus/",
+          "quote": "Avian predators include bald eagles (Haliaeetus leucocephalus), red-shouldered hawks (Buteo lineatus)"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_red-shouldered-hawk",
+      "targets": [
+        "reptile_common-musk-turtle"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "The source lists this hawk among its hunters.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Sternotherus odoratus (stinkpot)",
+          "url": "https://animaldiversity.org/accounts/Sternotherus_odoratus/",
+          "quote": "Avian predators include bald eagles (Haliaeetus leucocephalus), red-shouldered hawks (Buteo lineatus)"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "reptile_common-snapping-turtle",
+      "targets": [
+        "reptile_common-musk-turtle"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "The source lists snapping turtles among its hunters.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Sternotherus odoratus (stinkpot)",
+          "url": "https://animaldiversity.org/accounts/Sternotherus_odoratus/",
+          "quote": "Reptilian predators include common snapping turtles (Chelydra serpentina), northern water snakes (Nerodia sipedon)"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "reptile_common-watersnake",
+      "targets": [
+        "reptile_common-musk-turtle"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "The source lists this snake among its hunters, of young and adults.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Sternotherus odoratus (stinkpot)",
+          "url": "https://animaldiversity.org/accounts/Sternotherus_odoratus/",
+          "quote": "Reptilian predators include common snapping turtles (Chelydra serpentina), northern water snakes (Nerodia sipedon)"
         }
       ]
     }

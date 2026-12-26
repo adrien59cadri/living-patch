@@ -24,7 +24,7 @@ A daily game is 16 turns and about 40 decisions. For the one without an end, see
    | Move | Effort | What it does |
    |---|---|---|
    | Add a species | see below | Only if the patch has what it needs |
-   | New cards | 1 | Replaces all five |
+   | Swap all | 1 | Replaces all five |
    | Reduce the herd | 3 | Two fewer deer |
    | Fence a plant | 1 | Deer can't reach it for the rest of the game |
    | Build a brush wall | 4 | Deer can't reach any plant for 4 turns, then it rots |
@@ -33,7 +33,7 @@ A daily game is 16 turns and about 40 decisions. For the one without an end, see
    | Get ready for a flood or a drought | 3 | It does no harm, but there is no bonus |
    | Invite volunteers | 6, then 9, then 12 | 1 more effort every turn |
 
-   **Undo** takes back the last move, once, so slips are safe but the cards to come stay a secret.
+   **Undo** takes back moves as far as the start, and **Redo** makes them again. **Replay** plays the game back from the start, with a slider, and you can play on from any move. A daily game can be replayed as often as you like anyway, so seeing the cards to come is no unfair help. All of it is one list of moves and a place in it (`app/src/lib/timeline.ts`).
 4. **End the turn**, and the land has its own:
    - Invasive plants each take 5 from one plant for every step they have spread, then spread one more, up to 3
    - A plant that was pulled out is back after 4 turns, unless a plant was added since. With 3 deer or more it takes two
@@ -100,7 +100,7 @@ A long game in which the player only plants and cares for the land, and animals 
 
 - Cards are only plants, and one of them always helps an animal nearby.
 - Four animals wait nearby. Each says the one thing it still lacks: an invader in the way, a species it needs, or more food.
-- Up to two come at the end of a turn, when what they need is here and there are 4 or more of all they can eat, or 6 for an animal of other land. New cards also bring other animals near.
+- Up to two come at the end of a turn, when what they need is here and there are 4 or more of all they can eat, or 6 for an animal of other land. Swapping all cards also brings other animals near.
 - Income is 2 a turn, not 4, because animals cost nothing. In 14 simulated games of a player who plans, 4 a turn left 53 effort unspent by turn 16 and 2 left 18, with about as much in the patch by turn 30.
 - Planning matters (income 4): at turn 16 a player who plans has 142 points, random play 50, and doing nothing -9.
 - Known weakness: over 100 turns, about 6 turns in 10 bring nobody, and the longest wait was 23 turns or more. Early turns are lively; late ones need more to do.
@@ -287,11 +287,19 @@ Also check by simulation that planning a few turns ahead beats random play. With
 - **Every plant eater can run wild**: true to the rule but not to life. Monarchs stripped the milkweed. Now it takes a source.
 - **Earthworms**: mostly introduced here, and the game leaves introduced species out.
 
+## What players told us, and what changed
+From a long game of 61 turns, December 2026:
+- **"I lost a species and it cannot come back."** Once the pile was used up, nothing dealt a lost species again. Now empty places in the row are filled after each turn.
+- **"I got stuck with 3 plants that deer like, and nothing changed."** In a long game, one card now makes way for a new one after a turn in which none was added. The card says so, and a wished-for animal stays. The daily patch keeps its cards still, as saving up for one is part of the puzzle. Long games begun before this keep their old rule (`rules` in the saved game): they are played again from their moves, so a changed rule would break them.
+- **"I thought I'd get 1 new card."** The button now says Swap all.
+- **"I did not understand what wishes were."** Tapping a wish explains it and says what counts.
+- **"So many species it was hard to see."** From 24 species on, lines show only for the species tapped or just added, and buttons show those in danger, few in number, or pillars.
+
 ## Places
 A game is always played in one place, with only the species and links recorded there, however much data is loaded. In the data, a place is a **deck**: its species, its kinds of land, the setbacks that take turns on each, and the animal that grazes. Costs, timing and points are the same for all.
 
 - **Settings decides what is available**: a place can be chosen once the data of its region is loaded.
-- **The player picks one place.** The Play page shows it, and becomes a menu when there is more than one. Only the Pennypack Creek valley exists for now.
+- **The player picks one place.** The Play page shows it, and becomes a menu when there is more than one. There are two: the Pennypack Creek valley, and Tinicum Marsh in Philadelphia, a wetland with its own kind of land. Its deck keeps out dry-land plants, so that it plays like a marsh. Ideas for others are in [`places.md`](places.md).
 - **Same place, same day, same patch** for everyone, whatever else they have loaded. `decks.test.ts` checks this.
 - **To add a place**: add it to `decks` in the pack that has its guide. Each place keeps its own games and best scores.
 

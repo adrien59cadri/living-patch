@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useDataset } from '../hooks/useDataset';
-import {
-  FENCE_COST, canDo, chainSteps, dailySeed, isOver, nameOf, play, priceOf, replay, startGame, totalOf,
+import { LONG_RULES,
+  FENCE_COST, canDo, chainSteps, dailySeed, isOver, nameOf, priceOf, totalOf,
 } from '../lib/game';
 import type { Board, GameState, Goal, Move } from '../lib/game';
 import { readLong, readLongBest, readMode, saveLong, saveMode, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed } from '../lib/gameStorage';
@@ -12,6 +12,7 @@ import type { Deck } from '../types';
 import { guideBoard } from '../lib/guide';
 import { ACTION_STYLE } from '../components/game/actionStyle';
 import { AboutSheet } from '../components/game/AboutSheet';
+import { debugLogOf } from '../lib/debugLog';
 import { CopyLog } from '../components/game/CopyLog';
 import { Details } from '../components/game/Details';
 import { Guide } from '../components/game/Guide';
@@ -24,6 +25,10 @@ import { ScoreBar } from '../components/game/ScoreBar';
 import type { Gain } from '../components/game/ScoreBar';
 import { MovePoints, ScoreTable, TurnList } from '../components/game/Points';
 import { movesOf } from '../lib/points';
+import { canRedo, canUndo, goTo, makeMove, movesTo, stateAt, timelineOf } from '../lib/timeline';
+import type { Timeline } from '../lib/timeline';
+import { ReplayBar } from '../components/game/ReplayBar';
+import type { Speed } from '../components/game/ReplayBar';
 import { WishLine } from '../components/game/WishLine';
 import { BetaView, ViewTabs } from '../components/game/BetaViews';
 import type { PatchView } from '../components/game/BetaViews';
@@ -61,7 +66,7 @@ const shelfOfDay = (board: Board, day: string): Shelf => ({
 });
 const longShelf = (board: Board, place: string): Shelf => ({
   read: () => readLong(place)?.moves ?? [],
-  save: moves => saveLong(place, { seed: board.seed, moves }),
+  save: moves => saveLong(place, { seed: board.seed, moves, rules: board.rules }),
   best: () => readLongBest(place),
   saveBest: state => saveLongBest(place, state.long!.wishes),
 });
@@ -69,22 +74,37 @@ const longShelf = (board: Board, place: string): Shelf => ({
 /** A long game goes on for hundreds of moves, so its log only has the latest */
 const LONG_LOG = 40;
 
+/** What one move did, to show it off: the species that came, and what it was worth */
+function effectOf(board: Board, before: GameState, move: Move, after: GameState, key: number): { fresh: string | null; gain: Gain } {
+  const points = totalOf(board, after) - totalOf(board, before);
+  const came = move.type === 'end' ? after.patch.filter(id => !before.patch.includes(id)) : [];
+  const fresh = move.type === 'add' && after.patch.includes(move.id) ? move.id : came[0] ?? null;
+  const step = fresh ? chainSteps(board, after.patch).get(fresh)! : 0;
+  const label = after.wished || (after.long && after.long.wishes > before.long!.wishes) ? 'Your wish came true!'
+    : after.held && !before.held ? 'Your patch held!'
+    : came.length > 1 ? `${came.length} species came!`
+    : came.length === 1 ? `${nameOf(board, came[0])} came!`
+    : step >= 2 ? `Food chain of ${step + 1}!` : null;
+  return { fresh, gain: { points, label: points > 0 || after.long ? label : null, key } };
+}
+
 /** Without a goal it is a long game, which has no stars and no end. */
-function Game({ board, goal, shelf }: { board: Board; goal: Goal | null; shelf: Shelf }) {
-  const [game, setGame] = useState(() => {
-    const moves = shelf.read();
-    const state = replay(board, moves);
-    return state ? { state, moves } : { state: startGame(board), moves: [] };
-  });
+function Game({ board, goal, shelf, place, mode }: { board: Board; goal: Goal | null; shelf: Shelf; place: string; mode: Mode }) {
+  const [line, setLine] = useState<Timeline>(() => timelineOf(board, shelf.read()) ?? timelineOf(board, [])!);
+  // While watching, the game is played back and can't be changed. `from` is where to return to
+  const [watching, setWatching] = useState<{ from: number; playing: boolean } | null>(null);
+  const [speed, setSpeed] = useState<Speed>(1);
   // Only what was just played animates, not a game restored after a refresh
   const [last, setLast] = useState<{ fresh: string | null; gain: Gain } | null>(null);
   const [undone, setUndone] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const [reading, setReading] = useState<string | null>(null);
   const [best, setBest] = useState(shelf.best);
-  const { state } = game;
-  const records = useMemo(() => movesOf(board, game.moves, board.isLong ? LONG_LOG : Infinity), [board, game.moves]);
-  const latest = game.moves.length > 0 && !undone ? records[records.length - 1] : null;
+  const state = stateAt(line);
+  const moves = useMemo(() => movesTo(line), [line]);
+  const records = useMemo(() => movesOf(board, moves, board.isLong ? LONG_LOG : Infinity, line.states), [board, moves, line.states]);
+  const details = () => debugLogOf(board, state, { place, mode, seed: board.seed, rules: board.rules, moves });
+  const latest = moves.length > 0 && !undone ? records[records.length - 1] : null;
   // The score line the player tapped, to see it alone in the patch. A new move starts over
   const [picked, setPicked] = useState<number | null>(null);
   const shownLines = latest ? latest.lines.filter((l, i) => (picked === null ? (l.points ?? 0) > 0 : i === picked)) : [];
@@ -94,7 +114,7 @@ function Game({ board, goal, shelf }: { board: Board; goal: Goal | null; shelf: 
     if (marks?.on && points) earned.set(marks.on, (earned.get(marks.on) ?? 0) + points);
   }
   const { preferences } = useUserPreferences();
-  const [chosenView, setView] = useState<PatchView>('web');
+  const [chosenView, setView] = useState<PatchView>('crowd');
   const view = preferences.betaViews ? chosenView : 'web';
   const web = useRef<HTMLDivElement>(null);
   const pick = (line: number | null) => {
@@ -118,44 +138,47 @@ function Game({ board, goal, shelf }: { board: Board; goal: Goal | null; shelf: 
   }, [started]);
 
   // After a loss, show what caused it, wherever the page was scrolled to
-  const lostNow = last !== null && !undone && !over && (latest?.chains.length ?? 0) > 0 ? game.moves.length : 0;
+  const lostNow = last !== null && !undone && !over && !watching && (latest?.chains.length ?? 0) > 0 ? moves.length : 0;
   useEffect(() => {
     if (lostNow > 0) top.current?.scrollIntoView();
   }, [lostNow]);
 
-  const move = (m: Move) => {
-    const next = play(board, state, m);
-    if (next === state) return;
-    const moves = [...game.moves, m];
-    const after = totalOf(board, next);
-    const came = m.type === 'end' ? next.patch.filter(id => !state.patch.includes(id)) : [];
-    const fresh = m.type === 'add' && next.patch.includes(m.id) ? m.id : came[0] ?? null;
-    const step = fresh ? chainSteps(board, next.patch).get(fresh)! : 0;
-    const label = next.wished || (next.long && next.long.wishes > state.long!.wishes) ? 'Your wish came true!' : next.held && !state.held ? 'Your patch held!' : came.length > 0 ? (came.length === 1 ? `${nameOf(board, came[0])} came!` : `${came.length} species came!`) : step >= 2 ? `Food chain of ${step + 1}!` : null;
-    setGame({ state: next, moves });
-    setLast({ fresh, gain: { points: after - total, label: after > total || next.long ? label : null, key: moves.length } });
+  /** Shows another place in the game. A step forward animates, whether it is played or watched */
+  const show = (next: Timeline) => {
+    const isStep = next.at === line.at + 1;
+    setLine(next);
+    setLast(isStep ? effectOf(board, state, next.moves[line.at], stateAt(next), next.at) : { fresh: null, gain: { points: 0, label: null, key: -1 } });
     setSelected(null);
     setPicked(null);
-    setUndone(false);
-    shelf.save(moves);
-    setBest(shelf.saveBest(next));
+    setUndone(next.at < line.at && !watching);
   };
 
-  // One move back, for a slip or a second thought. Not further, or the cards to come would be no secret
-  const undo = () => {
-    const moves = game.moves.slice(0, -1);
-    const state = replay(board, moves);
-    if (!state) return;
-    setGame({ state, moves });
-    setLast({ fresh: null, gain: { points: 0, label: null, key: -1 } });
+  const move = (m: Move) => {
+    const next = makeMove(board, line, m);
+    if (!next || watching) return;
+    show(next);
+    shelf.save(movesTo(next));
+    setBest(shelf.saveBest(stateAt(next)));
+  };
+
+  /** Undo, redo, and playing on from a turn seen in the replay */
+  const settle = (at: number) => {
+    const next = goTo(line, at);
+    show(next);
+    shelf.save(movesTo(next));
+  };
+
+  const watch = () => {
+    setWatching({ from: line.at, playing: true });
     setSelected(null);
     setPicked(null);
-    setUndone(true);
-    shelf.save(moves);
+    setLine(goTo(line, 0));
+    setLast({ fresh: null, gain: { points: 0, label: null, key: -1 } });
+    top.current?.scrollIntoView();
   };
 
   const restart = () => {
-    setGame({ state: startGame(board), moves: [] });
+    setLine(timelineOf(board, [])!);
     setLast(null);
     setSelected(null);
     setPicked(null);
@@ -165,21 +188,33 @@ function Game({ board, goal, shelf }: { board: Board; goal: Goal | null; shelf: 
   return (
     <div ref={top} className={`scroll-mt-[49px] space-y-3 ${started ? 'min-h-[calc(100dvh-49px)]' : ''}`}>
       <ScoreBar board={board} state={state} goal={goal} total={total} best={best} gain={last?.gain ?? null} />
+      {preferences.betaViews && (
+        <ViewTabs view={view} onChange={next => {
+          setView(next);
+          web.current?.scrollIntoView();
+        }} />
+      )}
       {(latest || undone) && (
         <section aria-label="Last move" aria-live="polite" className="rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm text-stone-800">
           {latest
-            ? <MovePoints record={latest} showTurn picked={picked} onPick={pick} undo={last && !over && <button onClick={undo} className={`${ACTION_STYLE} px-3 py-1`}>Undo</button>} />
+            ? <MovePoints record={latest} showTurn picked={picked} onPick={pick} />
             : <p>Move taken back.</p>}
         </section>
       )}
+      {!watching && line.moves.length > 0 && (
+        <div role="group" aria-label="Moves" className="grid grid-cols-3 gap-2 text-sm">
+          <button onClick={() => settle(line.at - 1)} disabled={!canUndo(line)} className={`${ACTION_STYLE} py-1.5`}>↶ Undo</button>
+          <button onClick={() => settle(line.at + 1)} disabled={!canRedo(line)} className={`${ACTION_STYLE} py-1.5`}>↷ Redo</button>
+          <button onClick={watch} disabled={!canUndo(line)} className={`${ACTION_STYLE} py-1.5`}>▶ Replay</button>
+        </div>
+      )}
       <WishLine board={board} state={state} onRead={setReading} />
       <Nearby board={board} state={state} onRead={setReading} />
-      {!over && <Land board={board} state={state} onMove={move} />}
-      <div ref={web}>
-        {preferences.betaViews && <ViewTabs view={view} onChange={setView} />}
+      {!over && <fieldset disabled={!!watching} className="min-w-0"><Land board={board} state={state} onMove={move} /></fieldset>}
+      <div ref={web} className="scroll-mt-28">
         {view === 'web'
           ? <WebView board={board} state={state} fresh={last?.fresh ?? null} selected={shown} onSelect={setSelected} lit={litMarks} points={earned} />
-          : <BetaView view={view} board={board} state={state} moves={game.moves} selected={shown} onSelect={setSelected} />}
+          : <BetaView view={view} board={board} state={state} moves={moves} selected={shown} onSelect={setSelected} />}
       </div>
 
       {shown ? (
@@ -189,7 +224,7 @@ function Game({ board, goal, shelf }: { board: Board; goal: Goal | null; shelf: 
             <button onClick={() => setReading(shown)} aria-haspopup="dialog" className="shrink-0 text-emerald-700 underline">Read more</button>
           </p>
           <Details board={board} state={state} id={shown} />
-          {priceOf(board, state, { type: 'fence', id: shown }) !== null && !over && (
+          {priceOf(board, state, { type: 'fence', id: shown }) !== null && !over && !watching && (
             <button
               onClick={() => move({ type: 'fence', id: shown })}
               disabled={!canDo(board, state, { type: 'fence', id: shown })}
@@ -199,21 +234,34 @@ function Game({ board, goal, shelf }: { board: Board; goal: Goal | null; shelf: 
             </button>
           )}
         </div>
-      ) : <p className="text-sm text-stone-600">Tap a species to see its links{!over && ', or to fence a plant'}.</p>}
+      ) : <p className="text-sm text-stone-600">Tap a species to see its links{!over && !watching && ', or to fence a plant'}.</p>}
 
-      {!over && records.length > 0 && (
+      {!over && !watching && records.length > 0 && (
         <details className="text-sm text-stone-700">
           <summary className="cursor-pointer font-medium text-emerald-700">Game log: {board.isLong ? 'the latest turns' : 'every turn'}, and where your {total} point{total === 1 ? '' : 's'} come from</summary>
           <div className="mt-2 space-y-4 rounded-lg border border-stone-200 bg-white p-3">
             <ScoreTable board={board} state={state} />
-            <CopyLog board={board} moves={records} />
+            <CopyLog board={board} moves={records} details={details} />
             <TurnList moves={records} />
           </div>
         </details>
       )}
 
-      {over && goal
-        ? <Result board={board} state={state} goal={goal} moves={records} best={best} justFinished={last !== null} onAgain={restart} />
+      {watching
+        ? (
+          <ReplayBar
+            line={line}
+            playing={watching.playing}
+            speed={speed}
+            onPlaying={playing => setWatching({ ...watching, playing })}
+            onSpeed={setSpeed}
+            onGo={at => show(goTo(line, at))}
+            onPlayFrom={() => { setWatching(null); settle(line.at); }}
+            onClose={() => { setWatching(null); show(goTo(line, watching.from)); }}
+          />
+        )
+        : over && goal
+        ? <Result board={board} state={state} goal={goal} moves={records} details={details} best={best} justFinished={last !== null} onAgain={restart} />
         : (
           <Hand
             board={board}
@@ -231,7 +279,7 @@ function Game({ board, goal, shelf }: { board: Board; goal: Goal | null; shelf: 
           board={board}
           state={state}
           id={reading}
-          over={over}
+          over={over || !!watching}
           onClose={() => setReading(null)}
           onAdd={id => { setReading(null); move({ type: 'add', id }); }}
         >
@@ -280,11 +328,13 @@ export default function PlayPage() {
   const longBoard = useMemo(() => {
     if (!place || !isLong) return null;
     const build = mode === 'wild' ? wildGameIn : longGameIn;
-    return build(place, species, symbiosis, longSeed ?? readLong(shelfId)?.seed ?? newSeed());
+    const saved = readLong(shelfId);
+    if (!saved || (longSeed && longSeed !== saved.seed)) return build(place, species, symbiosis, longSeed ?? newSeed());
+    return build(place, species, symbiosis, saved.seed, saved.rules ?? 1);
   }, [place, shelfId, species, symbiosis, mode, isLong, longSeed]);
   const startLong = () => {
     const seed = newSeed();
-    saveLong(shelfId, { seed, moves: [] });
+    saveLong(shelfId, { seed, moves: [], rules: LONG_RULES });
     setLongSeed(seed);
   };
   const guide = useMemo(() => guideBoard(species, symbiosis), [species, symbiosis]);
@@ -324,8 +374,8 @@ export default function PlayPage() {
       )}
       {!(guided && guide) && longBoard && <NewGame onStart={startLong} />}
       {guided && guide ? <Guide board={guide} onDone={endGuide} />
-        : longBoard ? <Game key={`${mode}/${longBoard.seed}`} board={longBoard} goal={null} shelf={longShelf(longBoard, shelfId)} />
-        : puzzle ? <Game key={puzzle.board.seed} board={puzzle.board} goal={puzzle.goal} shelf={shelfOfDay(puzzle.board, today)} /> : (
+        : longBoard ? <Game key={`${mode}/${longBoard.seed}`} board={longBoard} goal={null} shelf={longShelf(longBoard, shelfId)} place={place.id} mode={mode} />
+        : puzzle ? <Game key={puzzle.board.seed} board={puzzle.board} goal={puzzle.goal} shelf={shelfOfDay(puzzle.board, today)} place={place.id} mode={mode} /> : (
         <p className="py-8 text-center text-sm text-stone-500">
           The game needs more species. Turn on the 0-base pack in Settings.
         </p>

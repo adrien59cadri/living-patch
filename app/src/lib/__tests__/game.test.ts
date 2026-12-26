@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   AWAY_COST, BITE, COST_PER_STEP, FOOD_EACH, MOST_DEER, NEW_ANIMALS, NEW_PLANTS, ROOM, THRIVING_AT, THRIVING_BONUS, COVER_POINTS, CULL_COST, CULL_SIZE, EFFORT_PER_TURN, FENCE_COST, HELD_BONUS, HERD_BREEDS_AT, INVADERS_ARRIVE, MOST_COVER, PROTECT_COST,
   DRIVES_PEST_OUT, KEYSTONE_LINKS, PEST_BITE, PILLAR_BONUS, PILLAR_LINKS, REGROWS_AFTER, RUNAWAY_AT, SPARED, SETBACK_STRIKES, STARTING_EFFORT, SWAP_COST, TURNS, VOLUNTEER_COST,
-  birthsOf, buildBoard, canAdd, countOf, diesNext, roomFor, canDo, chainSteps, costOf, dailySeed, dependOn, eatenNext, isOver, isPlant, isThriving, isUnhunted, strippedNext, lostNext, nameOf, pestEatenBy, pestOf, pillarsOf, play, plantsAtRisk, priceOf, replay, scoreOf, starsFor, startGame,
+  birthsOf, buildBoard, canAdd, countOf, diesNext, roomFor, canDo, chainSteps, costOf, dailySeed, dependOn, eatenNext, isOver, isPlant, isThriving, isUnhunted, strippedNext, lostNext, movesOnNext, nameOf, pestEatenBy, pestOf, pillarsOf, play, plantsAtRisk, priceOf, replay, scoreOf, starsFor, startGame,
   HUNT_COST, HUNT_KEEPS, LIVING_BANK, WALL_COST, WALL_TURNS,
   WISH_BONUS, totalOf, unlockedBy, unmetNeeds, wishOf, wouldBeHit,
 } from '../game';
@@ -473,6 +473,37 @@ describe('a long game', () => {
     expect(arrivals.size).toBeGreaterThan(6);
     expect(setbacks.size).toBeGreaterThan(6);
     expect(state.patch.length).toBeGreaterThan(8);
+  });
+
+  it('offers a lost species again, even after the last card was played', () => {
+    const start = startGame(long);
+    const lost = long.start[0];
+    const used: GameState = { ...start, row: [], deck: [lost], patch: start.patch.filter(id => id !== lost) };
+    const next = play(long, used, end);
+    expect(next.row).toContain(lost);
+    expect(next.deck).not.toContain(lost);
+  });
+
+  it('moves a card on after a turn in which none was added, but not the one wished for', () => {
+    let state = startGame(long);
+    const first = movesOnNext(long, state)!;
+    const row = state.row;
+    state = play(long, state, end);
+    expect(state.row).toHaveLength(row.length);
+    expect(state.row).not.toContain(first);
+    expect(state.deck[state.deck.length - 1]).toBe(first);
+    const [card] = state.row.filter(id => canAdd(long, state, id));
+    const added = play(long, state, { type: 'add', id: card });
+    expect(movesOnNext(long, added)).toBeNull();
+    expect(play(long, added, end).row).toEqual(added.row);
+    const wished: GameState = { ...state, long: { ...state.long!, wish: { kind: 'bring', id: state.row[0] } } };
+    expect(movesOnNext(long, wished)).toBe(state.row[1]);
+  });
+
+  it('keeps the cards still in games that began before that rule', () => {
+    const old = longGameIn(deck, species, symbiosis, 'long-test', 1)!;
+    const start = startGame(old);
+    expect(play(old, start, end).row).toEqual(start.row);
   });
 
   it('follows each wish with another that has not come true yet', () => {
