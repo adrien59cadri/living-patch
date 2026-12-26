@@ -1016,7 +1016,8 @@
           "familiarity": "familiar"
         },
         {
-          "id": "mammal_muskrat"
+          "id": "mammal_muskrat",
+          "familiarity": "familiar"
         },
         {
           "id": "mammal_northern-short-tailed-shrew"
@@ -1206,7 +1207,8 @@
           "familiarity": "familiar"
         },
         {
-          "id": "bird_belted-kingfisher"
+          "id": "bird_belted-kingfisher",
+          "familiarity": "familiar"
         },
         {
           "id": "bird_american-crow",
@@ -1548,6 +1550,75 @@
           "id": "bird_red-eyed-vireo",
           "functional_description": "One of the commonest summer singers in the treetops. It picks caterpillars off leaves, and turns to fruit before and during migration.",
           "familiarity": "discovery"
+        },
+        {
+          "id": "plant_river-birch"
+        },
+        {
+          "id": "plant_buttonbush"
+        },
+        {
+          "id": "plant_american-elderberry",
+          "familiarity": "familiar"
+        },
+        {
+          "id": "plant_american-hornbeam"
+        },
+        {
+          "id": "plant_cutleaf-coneflower"
+        },
+        {
+          "id": "plant_great-blue-lobelia"
+        },
+        {
+          "id": "plant_wood-nettle",
+          "familiarity": "discovery"
+        },
+        {
+          "id": "plant_sensitive-fern"
+        },
+        {
+          "id": "plant_lesser-celandine",
+          "status": "i"
+        },
+        {
+          "id": "plant_purple-loosestrife",
+          "status": "i"
+        },
+        {
+          "id": "fish_white-sucker",
+          "familiarity": "discovery"
+        },
+        {
+          "id": "fish_creek-chub",
+          "familiarity": "discovery"
+        },
+        {
+          "id": "fish_pumpkinseed",
+          "familiarity": "familiar"
+        },
+        {
+          "id": "bird_green-heron",
+          "familiarity": "familiar"
+        },
+        {
+          "id": "bird_louisiana-waterthrush",
+          "familiarity": "discovery"
+        },
+        {
+          "id": "bird_northern-rough-winged-swallow"
+        },
+        {
+          "id": "insect_question-mark"
+        },
+        {
+          "id": "fish_american-eel",
+          "functional_description": "Snake-shaped fish that is born in the Sargasso Sea, grows up in rivers and creeks, and returns to the ocean once to spawn and die. Dams block its way; it was one of the six most common fish in the city's 2007 survey of Pennypack Creek.",
+          "familiarity": "familiar"
+        },
+        {
+          "id": "insect_net-spinning-caddisfly",
+          "functional_description": "Young caddisflies live between stones in running water, where they spin small nets to catch bits of food drifting by. They are among the most common small animals on the bed of Pennypack Creek, and many fish and birds eat them."
         }
       ],
       "taxonomic_groups": [
@@ -1736,7 +1807,7 @@
       "name": "Pennypack Creek valley",
       "near": "near Philadelphia",
       "region": "northeast_pa",
-      "about": "Northeast PA species with research-grade iNaturalist records in the Pennypack Creek watershed (place 137671), or at least two within 40.03 to 40.17 N, 75.13 to 75.00 W, since iNaturalist blurs where sensitive species were seen. Renamed species were matched by their current name. The two fungus entries are whole groups found wherever their host plants grow. No record does not prove a species is absent.",
+      "about": "Northeast PA species with research-grade iNaturalist records in the Pennypack Creek watershed (place 137671), or at least two within 40.03 to 40.17 N, 75.13 to 75.00 W, since iNaturalist blurs where sensitive species were seen. Renamed species were matched by their current name. The two fungus entries are whole groups found wherever their host plants grow. No record does not prove a species is absent. Fish follow the Philadelphia Water Department's 2002 and 2007 surveys: American eel and net-spinning caddisflies were counted there, and brook trout is gone from the creek.",
       "source": "https://www.inaturalist.org/observations?place_id=137671&quality_grade=research&view=species",
       "checked": "2026-12-26",
       "lands": [
@@ -1813,16 +1884,19 @@
         "bird_great-blue-heron",
         "bird_great-crested-flycatcher",
         "bird_great-horned-owl",
+        "bird_green-heron",
         "bird_hairy-woodpecker",
         "bird_house-wren",
         "bird_indigo-bunting",
         "bird_killdeer",
+        "bird_louisiana-waterthrush",
         "bird_mallard",
         "bird_mourning-dove",
         "bird_northern-cardinal",
         "bird_northern-flicker",
         "bird_northern-harrier",
         "bird_northern-mockingbird",
+        "bird_northern-rough-winged-swallow",
         "bird_orchard-oriole",
         "bird_osprey",
         "bird_peregrine-falcon",
@@ -1847,10 +1921,13 @@
         "bird_wood-thrush",
         "bird_yellow-bellied-sapsucker",
         "bird_yellow-rumped-warbler",
+        "fish_american-eel",
         "fish_bluegill",
-        "fish_brook-trout",
+        "fish_creek-chub",
         "fish_eastern-blacknose-dace",
+        "fish_pumpkinseed",
         "fish_redbreast-sunfish",
+        "fish_white-sucker",
         "fungus_arbuscular-mycorrhizal",
         "fungus_ectomycorrhizal",
         "fungus_turkey-tail",
@@ -1878,7 +1955,9 @@
         "insect_monarch-butterfly",
         "insect_mourning-cloak",
         "insect_native-bumble-bees",
+        "insect_net-spinning-caddisfly",
         "insect_oleander-aphid",
+        "insect_question-mark",
         "insect_red-admiral",
         "insect_red-milkweed-beetle",
         "insect_silver-spotted-skipper",
@@ -1913,7 +1992,9 @@
         "plant_american-basswood",
         "plant_american-beech",
         "plant_american-chestnut",
+        "plant_american-elderberry",
         "plant_american-holly",
+        "plant_american-hornbeam",
         "plant_american-sycamore",
         "plant_bear-corn",
         "plant_bitternut-hickory",
@@ -1925,6 +2006,7 @@
         "plant_bloodroot",
         "plant_box-elder",
         "plant_butterfly-weed",
+        "plant_buttonbush",
         "plant_canada-thistle",
         "plant_cardinal-flower",
         "plant_common-cattail",
@@ -1932,6 +2014,7 @@
         "plant_common-milkweed",
         "plant_common-periwinkle",
         "plant_common-violet",
+        "plant_cutleaf-coneflower",
         "plant_eastern-columbine",
         "plant_eastern-hemlock",
         "plant_eastern-red-cedar",
@@ -1942,6 +2025,7 @@
         "plant_garlic-mustard",
         "plant_golden-alexanders",
         "plant_goldenrod",
+        "plant_great-blue-lobelia",
         "plant_great-rhododendron",
         "plant_hackberry",
         "plant_highbush-blueberry",
@@ -1952,6 +2036,7 @@
         "plant_japanese-knotweed",
         "plant_japanese-stiltgrass",
         "plant_japanese-wineberry",
+        "plant_lesser-celandine",
         "plant_little-bluestem",
         "plant_mayapple",
         "plant_mountain-laurel",
@@ -1964,7 +2049,9 @@
         "plant_poison-ivy",
         "plant_pokeweed",
         "plant_porcelainberry",
+        "plant_purple-loosestrife",
         "plant_red-maple",
+        "plant_river-birch",
         "plant_sassafras",
         "plant_shagbark-hickory",
         "plant_silver-maple",
@@ -1987,6 +2074,7 @@
         "plant_wild-bergamot",
         "plant_winterberry",
         "plant_witch-hazel",
+        "plant_wood-nettle",
         "plant_yellow-trout-lily",
         "reptile_common-snapping-turtle",
         "reptile_common-watersnake",

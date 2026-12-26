@@ -3,7 +3,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { extractImageLink, fetchFilePageAndExtractData, fetchWikipediaPage, pageNames, scrapeSpeciesImage } from '../../lib/wikipedia-scraper.js';
+import { extractImageLink, fetchFilePageAndExtractData, fetchWikipediaPage, pageNames, scrapeSpeciesImage, userAgent } from '../../lib/wikipedia-scraper.js';
 
 // The scraper uses globalThis.fetch (Node 20+ built-in). Stub it per-test to
 // avoid ESM mock-hoisting issues with node-fetch.
@@ -583,5 +583,10 @@ describe('asking Wikipedia', () => {
       text: async () => '<div id="file"><img src="//upload.wikimedia.org/wikipedia/commons/a/ab/Oak.jpg?utm_source=en.wikipedia.org"></div>',
     });
     expect((await fetchFilePageAndExtractData('/wiki/File:Oak.jpg'))?.url).toBe('https://upload.wikimedia.org/wikipedia/commons/a/ab/Oak.jpg');
+  });
+
+  it('tells Wikimedia who to contact, when we say so', () => {
+    expect(userAgent('https://example.org/bot')).toBe('LivingPatchBot/1.0 (https://example.org/bot)');
+    expect(userAgent('')).not.toContain('()');
   });
 });

@@ -35,6 +35,14 @@ const IUCN_TEXT_MAP: Record<string, ConservationStatus> = {
   'dd': 'DD',
 };
 
+/**
+ * Who is asking. Wikimedia wants scripts to say how to reach their owner, and may refuse those that do not.
+ * Set WIKIMEDIA_CONTACT to a web page or an address before a long run.
+ */
+export function userAgent(contact = process.env.WIKIMEDIA_CONTACT?.trim()): string {
+  return contact ? `LivingPatchBot/1.0 (${contact})` : 'Mozilla/5.0 (compatible; LivingPatchBot/1.0)';
+}
+
 /** Too many requests, or busy: ask again later. Anything else is an answer */
 const ASK_AGAIN = [429, 503];
 const MAX_TRIES = 5;
@@ -46,7 +54,7 @@ const MAX_TRIES = 5;
 async function fetchPolitely(url: string): Promise<Response> {
   for (let attempt = 1; ; attempt++) {
     const response = await fetch(url, {
-      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; LivingPatchBot/1.0)' },
+      headers: { 'User-Agent': userAgent() },
     });
     if (!ASK_AGAIN.includes(response.status)) return response;
     if (attempt === MAX_TRIES) throw new Error(`Wikipedia still answers ${response.status} after ${MAX_TRIES} tries. Run again later`);

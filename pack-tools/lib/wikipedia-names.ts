@@ -7,6 +7,7 @@
  */
 
 import fetch from 'node-fetch';
+import { userAgent } from './wikipedia-scraper.js';
 
 const API_BASE = 'https://en.wikipedia.org/w/api.php';
 
@@ -27,7 +28,7 @@ export async function resolveWikipediaTitle(name: string): Promise<string | null
 
   try {
     const response = await fetch(url, {
-      headers: { 'User-Agent': 'LivingPatchBot/1.0 (https://github.com/livingpatch)' },
+      headers: { 'User-Agent': userAgent() },
     });
 
     if (!response.ok) return null;
@@ -66,7 +67,7 @@ export async function fetchLangLink(pageTitle: string, lang: string): Promise<st
 
   try {
     const response = await fetch(url, {
-      headers: { 'User-Agent': 'LivingPatchBot/1.0 (https://github.com/livingpatch)' },
+      headers: { 'User-Agent': userAgent() },
     });
 
     if (!response.ok) return null;

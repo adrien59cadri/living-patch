@@ -16679,6 +16679,506 @@
         "source_url": "https://en.wikipedia.org/wiki/Vireo_olivaceus"
       },
       "conservation_status": "LC"
+    },
+    {
+      "id": "plant_river-birch",
+      "common_name": "River Birch",
+      "latin_name": "Betula nigra",
+      "form": "tree",
+      "ecological_role": "producer",
+      "functional_description": "A birch with peeling, tan bark that grows on riverbanks and in floodplains, and moves into ground that floods have opened up. Beavers eat its bark and build with its branches.",
+      "habitat": [
+        "streamside",
+        "river",
+        "swamp"
+      ],
+      "behavior": [
+        "pioneer",
+        "deciduous",
+        "wind_dispersed"
+      ],
+      "season": [
+        "year_round"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/RiverBirchBark01.JPG",
+        "author": "Greg Hume",
+        "source_url": "https://en.wikipedia.org/wiki/Betula_nigra"
+      }
+    },
+    {
+      "id": "plant_buttonbush",
+      "common_name": "Buttonbush",
+      "latin_name": "Cephalanthus occidentalis",
+      "form": "shrub",
+      "ecological_role": "producer",
+      "functional_description": "A shrub that can stand in water for long periods. Its round white flower heads look like pincushions and draw bees and butterflies; ducks eat the seeds.",
+      "habitat": [
+        "streamside",
+        "swamp",
+        "pond",
+        "wetland"
+      ],
+      "behavior": [
+        "summer_bloomer",
+        "nectar_source",
+        "thicket_forming"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Cephalanthus_occidentalis_occidentalis1.jpg",
+        "author": "The Cosmonaut",
+        "source_url": "https://en.wikipedia.org/wiki/Cephalanthus_occidentalis"
+      }
+    },
+    {
+      "id": "plant_american-elderberry",
+      "common_name": "American Elderberry",
+      "short_name": "Elderberry",
+      "latin_name": "Sambucus canadensis",
+      "form": "shrub",
+      "ecological_role": "producer",
+      "functional_description": "A shrub of damp ground with flat white flower heads and clusters of dark berries that many birds eat.",
+      "habitat": [
+        "streamside",
+        "wet_meadow",
+        "forest_edge"
+      ],
+      "behavior": [
+        "summer_bloomer",
+        "fruit_producer",
+        "thicket_forming",
+        "animal_dispersed"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Sambucus_nigra_subsp_canadensis_-_Indiana.jpg",
+        "author": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Sambucus_canadensis"
+      }
+    },
+    {
+      "id": "plant_american-hornbeam",
+      "common_name": "American Hornbeam",
+      "short_name": "Hornbeam",
+      "latin_name": "Carpinus caroliniana",
+      "form": "tree",
+      "ecological_role": "producer",
+      "functional_description": "A small tree of shady stream banks. Its smooth grey trunk ripples like muscle, so it is also called musclewood. Deer eat it only now and then, which helps it spread where they are many.",
+      "habitat": [
+        "streamside",
+        "forest"
+      ],
+      "behavior": [
+        "shade_tolerant",
+        "deciduous"
+      ],
+      "season": [
+        "year_round"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/American_Hornbeam_Leaves_600.jpg",
+        "author": "Photo by and (c)2005 Derek Ramsey (Ram-Man)",
+        "source_url": "https://en.wikipedia.org/wiki/Carpinus_caroliniana"
+      }
+    },
+    {
+      "id": "plant_cutleaf-coneflower",
+      "common_name": "Cutleaf Coneflower",
+      "latin_name": "Rudbeckia laciniata",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "functional_description": "A tall wildflower of moist ground, with drooping yellow petals around a green centre. Bees, wasps and butterflies visit it in late summer.",
+      "habitat": [
+        "streamside",
+        "wet_meadow",
+        "woodland"
+      ],
+      "behavior": [
+        "summer_bloomer",
+        "nectar_source"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Oohangousou.JPG",
+        "author": "Σ64",
+        "source_url": "https://en.wikipedia.org/wiki/Rudbeckia_laciniata"
+      }
+    },
+    {
+      "id": "plant_great-blue-lobelia",
+      "common_name": "Great Blue Lobelia",
+      "short_name": "Blue Lobelia",
+      "latin_name": "Lobelia siphilitica",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "functional_description": "A blue relative of the cardinal flower that grows on wet ground. Bumble bees are its main pollinators: they are heavy enough to push the flower open.",
+      "habitat": [
+        "streamside",
+        "wet_meadow",
+        "swamp"
+      ],
+      "behavior": [
+        "summer_bloomer",
+        "nectar_source",
+        "toxic"
+      ],
+      "season": [
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Lobelia_siphilitica.jpg",
+        "author": "Eric Hunt",
+        "source_url": "https://en.wikipedia.org/wiki/Lobelia_siphilitica"
+      }
+    },
+    {
+      "id": "plant_wood-nettle",
+      "common_name": "Wood Nettle",
+      "latin_name": "Laportea canadensis",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "functional_description": "A native nettle with stinging hairs that grows in shady floodplain woods. Red admiral and question mark caterpillars feed on it.",
+      "habitat": [
+        "streamside",
+        "forest"
+      ],
+      "behavior": [
+        "shade_tolerant"
+      ],
+      "season": [
+        "spring",
+        "summer"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Gardenology.org-IMG_1442_bbg09.jpg",
+        "author": "Raffi Kojian",
+        "source_url": "https://en.wikipedia.org/wiki/Laportea_canadensis"
+      }
+    },
+    {
+      "id": "plant_sensitive-fern",
+      "common_name": "Sensitive Fern",
+      "latin_name": "Onoclea sensibilis",
+      "form": "plant",
+      "ecological_role": "producer",
+      "functional_description": "A fern of wet ground whose leaves die at the first frost, which gave it its name. Its bead-like fertile stalks stay standing through winter.",
+      "habitat": [
+        "streamside",
+        "wetland",
+        "swamp"
+      ],
+      "behavior": [
+        "deciduous",
+        "shade_tolerant"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Onoclea_sensibilis_3.jpg",
+        "author": "peganum",
+        "source_url": "https://en.wikipedia.org/wiki/Onoclea_sensibilis"
+      }
+    },
+    {
+      "id": "plant_lesser-celandine",
+      "common_name": "Lesser Celandine",
+      "latin_name": "Ficaria verna",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "functional_description": "A low European plant with shiny yellow flowers. It carpets floodplains in early spring, before native wildflowers can grow, and moving water carries it to new places.",
+      "habitat": [
+        "streamside",
+        "forest"
+      ],
+      "behavior": [
+        "spring_ephemeral",
+        "spring_bloomer",
+        "toxic"
+      ],
+      "season": [
+        "spring"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Flowers_%282425723494%29_cropped.jpg",
+        "author": "Michal Osmenda from Brussels, Belgium",
+        "source_url": "https://en.wikipedia.org/wiki/Ficaria_verna"
+      }
+    },
+    {
+      "id": "plant_purple-loosestrife",
+      "common_name": "Purple Loosestrife",
+      "latin_name": "Lythrum salicaria",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "functional_description": "A tall European garden plant with purple flower spikes. Bees use it, but in wetlands it can form dense stands that shut out other plants.",
+      "habitat": [
+        "wetland",
+        "marsh",
+        "streamside"
+      ],
+      "behavior": [
+        "summer_bloomer",
+        "thicket_forming"
+      ],
+      "season": [
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Lythrum_salicaria_-_harilik_kukesaba.jpg",
+        "author": "Ivar Leidus",
+        "source_url": "https://en.wikipedia.org/wiki/Lythrum_salicaria"
+      }
+    },
+    {
+      "id": "fish_white-sucker",
+      "common_name": "White Sucker",
+      "latin_name": "Catostomus commersonii",
+      "form": "fish",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "functional_description": "A fish that sucks small animals from the stream bed with a mouth on the underside of its head.",
+      "habitat": [
+        "stream",
+        "river",
+        "pond"
+      ],
+      "behavior": [
+        "aquatic"
+      ],
+      "season": [
+        "year_round"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/White_Sucker%2C_Catostomus_commersonii.jpg",
+        "author": "Brian Gratwicke",
+        "source_url": "https://en.wikipedia.org/wiki/Catostomus_commersonii"
+      }
+    },
+    {
+      "id": "fish_creek-chub",
+      "common_name": "Creek Chub",
+      "latin_name": "Semotilus atromaculatus",
+      "form": "fish",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "functional_description": "A large minnow of small streams. Young ones eat water insects; big ones eat smaller fish and crayfish. It copes with damaged streams better than most fish.",
+      "habitat": [
+        "stream"
+      ],
+      "behavior": [
+        "aquatic"
+      ],
+      "season": [
+        "year_round"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Creek_Chub%2C_Semotilus_atromaculatus.jpg",
+        "author": "Brian Gratwicke",
+        "source_url": "https://en.wikipedia.org/wiki/Semotilus_atromaculatus"
+      }
+    },
+    {
+      "id": "fish_pumpkinseed",
+      "common_name": "Pumpkinseed",
+      "short_name": "Pumpkinseed Sunfish",
+      "latin_name": "Lepomis gibbosus",
+      "form": "fish",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "functional_description": "A bright native sunfish with a red spot behind the gill. The male clears a nest in the gravel and guards it.",
+      "habitat": [
+        "pond",
+        "stream",
+        "lake"
+      ],
+      "behavior": [
+        "aquatic",
+        "diurnal"
+      ],
+      "season": [
+        "year_round"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Lepomis_adult.jpg",
+        "author": "Lorenz Seebauer",
+        "source_url": "https://en.wikipedia.org/wiki/Lepomis_gibbosus"
+      }
+    },
+    {
+      "id": "bird_green-heron",
+      "common_name": "Green Heron",
+      "latin_name": "Butorides virescens",
+      "form": "wading_bird",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "functional_description": "A small, dark heron that crouches by the water and waits for fish to come close.",
+      "habitat": [
+        "streamside",
+        "pond",
+        "marsh",
+        "swamp"
+      ],
+      "behavior": [
+        "ambush_hunter",
+        "migratory"
+      ],
+      "season": [
+        "spring",
+        "summer"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Green_heron_%28Butorides_virescens%29%2C_South_Padre_Island%2C_Texas%2C_USA_%28cropped%29.jpg",
+        "author": "Chuck Homler d/b/a Focus On Wildlife",
+        "source_url": "https://en.wikipedia.org/wiki/Butorides_virescens"
+      }
+    },
+    {
+      "id": "bird_louisiana-waterthrush",
+      "common_name": "Louisiana Waterthrush",
+      "short_name": "Waterthrush",
+      "latin_name": "Parkesia motacilla",
+      "form": "warbler",
+      "diet": [
+        "invertivore"
+      ],
+      "ecological_role": "carnivore",
+      "functional_description": "A streaky brown warbler that walks along streams, bobbing its tail and turning over wet leaves to find water insects. It nests in the bank.",
+      "habitat": [
+        "streamside",
+        "stream",
+        "forest"
+      ],
+      "behavior": [
+        "ground_nester",
+        "ground_forager",
+        "migratory"
+      ],
+      "season": [
+        "spring",
+        "summer"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Louisiana_waterthrush_%28Parkesia_motacilla%29_Orange_Walk.jpg",
+        "author": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Parkesia_motacilla"
+      }
+    },
+    {
+      "id": "bird_northern-rough-winged-swallow",
+      "common_name": "Northern Rough-winged Swallow",
+      "short_name": "Rough-winged Swallow",
+      "latin_name": "Stelgidopteryx serripennis",
+      "form": "songbird",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "carnivore",
+      "functional_description": "A plain brown swallow that catches insects over the water. It nests in a tunnel in a dirt bank, one it dug or one a kingfisher left.",
+      "habitat": [
+        "streamside",
+        "river",
+        "pond"
+      ],
+      "behavior": [
+        "aerial_hunter",
+        "burrower",
+        "migratory"
+      ],
+      "season": [
+        "spring",
+        "summer"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/20250514_northern_rough_winged_swallow_bolton_notch_state_park_PD200438_crop.jpg",
+        "author": "Paul Danese",
+        "source_url": "https://en.wikipedia.org/wiki/Stelgidopteryx_serripennis"
+      }
+    },
+    {
+      "id": "insect_question-mark",
+      "common_name": "Question Mark",
+      "short_name": "Question Mark Butterfly",
+      "latin_name": "Polygonia interrogationis",
+      "form": "butterfly",
+      "diet": [
+        "frugivore",
+        "sap_feeder"
+      ],
+      "ecological_role": "herbivore",
+      "functional_description": "An orange butterfly that looks like a dead leaf when it closes its wings, with a small silver question mark on each hindwing. It prefers rotting fruit and sap to flowers.",
+      "habitat": [
+        "forest_edge",
+        "streamside",
+        "woodland"
+      ],
+      "behavior": [
+        "camouflaged"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Question_Mark_Polygonia_interrogationis_Wings_3008px.jpg",
+        "author": "Photo by and (c)2007 Derek Ramsey (Ram-Man)",
+        "source_url": "https://en.wikipedia.org/wiki/Polygonia_interrogationis"
+      }
+    },
+    {
+      "id": "insect_net-spinning-caddisfly",
+      "common_name": "Net-spinning Caddisfly",
+      "short_name": "Caddisfly",
+      "latin_name": "Hydropsychidae",
+      "form": "insect",
+      "diet": [
+        "detritivore"
+      ],
+      "ecological_role": "decomposer",
+      "functional_description": "Young caddisflies live between stones in running water, where they spin small nets to catch bits of food drifting by. They cope with damaged streams, and many fish and birds eat them.",
+      "habitat": [
+        "stream",
+        "river"
+      ],
+      "behavior": [
+        "aquatic",
+        "filter_feeder",
+        "web_builder"
+      ],
+      "season": [
+        "year_round"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Hydropsyche.pellucidula.jpg",
+        "author": "James K. Lindsey",
+        "source_url": "https://en.wikipedia.org/wiki/Hydropsychidae"
+      }
     }
   ]
 }

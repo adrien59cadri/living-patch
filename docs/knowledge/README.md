@@ -1,0 +1,83 @@
+# Knowledge base
+
+What studies and official reports say about restoring land like the Pennypack Creek valley, and what that means for our data and the game.
+Use it to check a scenario before building it. Checked December 2026.
+
+- **[sources.md](sources.md)** lists every source with a link, how the work was done, a grade, and how much of it we read.
+- We keep links, not copies. Prefer a DOI, or the page of a government or university library.
+- Evidence for a single link between two species belongs in `pack-tools/interactions.json`, not here.
+
+## Grades
+
+A grade is about how a claim was measured, not how well known the organisation is.
+
+| Grade | Means | Use |
+|---|---|---|
+| **A** | Peer reviewed, with a comparison (fenced and unfenced, treated and untreated) or many sites | Can decide a rule or a fact |
+| **B** | Peer reviewed at one or two sites, or a public agency's monitoring with its method stated | Can support a rule. Look for a second source |
+| **C** | Real numbers without a stated method, or a first-hand account from people doing the work here | Shows that something happens here. Never the only reason for a number |
+| Left out | No numbers, no method, or only the organisation's own account of its success | Not used |
+
+## What they say, by topic
+
+### Deer
+- **Agree**: many deer leave few young trees and few kinds of wildflower. This holds in a 60-year fenced plot [K1, K2], five herd sizes tested side by side [K3], and 39 eastern national parks [K4].
+- **Agree**: fewer deer means more seedlings. Seedlings rose 21-fold at Catoctin and more than doubled at Rock Creek [K5].
+- **Disagree, on how far the forest recovers**: ten years without deer made young trees taller but did not bring more kinds [K6]. Valley Forge still rated "Significant Concern" after its herd was cut [K7]. The likely reason fits both: what was lost has no seeds left nearby [K2], and ferns or stiltgrass have taken the ground. More seedlings is not yet a forest.
+- **Disagree, on black cherry**: with many deer, new growth became "nearly pure black cherry" in one study [K3], while black cherry is one of four trees that declined by 55 to 100% in another [K1]. The first followed five years in large pens, partly after cutting; the second compared one 60-year-old plot with the forest beside it. We leave black cherry out of the deer's favourites, which fits only the first.
+
+### Invasive plants
+- **Agree**: removing them helps natives. Seven years of repeated removal brought more kinds, more native plants and more young canopy trees [K8].
+- **Complete each other**: young oaks increased only where invasive plants were removed *and* deer kept out [K9].
+- **Disagree, on stiltgrass**: in one ten-year study natives came back only behind fences, after a drought had thinned the grass [K10]. In New Jersey suburbs, fencing made little difference to invasive plants [K11]. Forests near each other can differ this much.
+
+### Planting trees
+- Trees planted in the Pennypack Preserve need "at least 25 yr" of care before they are safe from deer and shade out invasive plants [K12]. One organisation, two plantings, but it is this very valley.
+
+### Insects that kill trees
+- **Ash borer, partly disagree**: woodpeckers cut its numbers by up to 85% per tree in Ohio [K13], but in New York and Maryland the effect varied and "may not be a substantial factor" in control [K14]. Together: birds eat many, and ash trees still die.
+- **Spongy moth**: when moths are few, small mammals such as mice kill more of them than anything else [K15].
+- **Hemlock adelgid**: no native animal controls it. The state has released beetles that eat it since 1999 [K16].
+- **Beech leaf disease**: a new disease, first seen in Ohio in 2012, that also kills beeches in the Pennypack Preserve [K17, K18].
+
+### Birds and caterpillars
+- **Agree**: birds eat many caterpillars, more of those that eat many kinds of plants [K19]. Chickadees need yards with over 70% native plants to raise enough young [K20].
+- **Unexpected**: past heavy browsing did not leave songbirds much less to eat, because black cherry carries so many caterpillars [K21].
+
+### Pennypack Creek
+- The city counted 39 kinds of fish in 2002 and 36 in 2007, mostly hardy ones. The most common were satinfin shiner, blacknose dace, white sucker, redbreast sunfish, green sunfish and American eel [K22].
+- Brook trout, fallfish and three other native fish are gone from the creek [K22]. The trout people catch there are stocked.
+- Water insects are mostly midges and net-spinning caddisflies. Kinds that need clean water are nearly absent [K22].
+- Streams lined with trees are wider and hold more life per length than those without, in 16 eastern streams [K23].
+
+## Does the game agree?
+
+| In the game or data | Verdict |
+|---|---|
+| Fewer deer, or fences, before planting pays off | Supported [K3, K4, K5] |
+| Invasive plants return unless natives are planted, and more so with many deer | Supported [K8, K9]. The number of turns is ours |
+| Deer browse some plants first | Supported. Black cherry is in dispute, see above |
+| Brook trout in the valley's deck | **Wrong, fixed**: taken out of the deck. It stays in the regional guide, since it lives in clean streams elsewhere |
+| Only four fish, and few streamside plants | **Fixed**: 18 streamside species added, chosen from the city's surveys [K22] and local iNaturalist records. The net-spinning caddisfly feeds most of the creek |
+| Only birds eat spongy moths | **Wrong, fixed**: white-footed mouse added |
+
+### Proposed, not done
+1. **Beech leaf disease** as a setback for beech, next to the blight. It is happening in the preserve now.
+2. **More birds on the ash borer** (downy and hairy woodpecker, white-breasted nuthatch) [K13, K24], but birds alone should slow it, not stop it.
+3. **Recovery that lags**: after the herd shrinks, plants lost long ago stay away until someone plants them [K2, K6]. This suits the long game.
+4. **A clean creek as a goal**: brook trout as something to win back at the end of a long creek game, not a card on day one.
+5. **Release beetles** against the hemlock adelgid, as the state does [K16].
+
+## Left out, and why
+
+| Source | Why |
+|---|---|
+| [Mossy Earth](https://www.mossy.earth/) | It publishes field reports and some survival rates, but we found no study by others or with a comparison, and its projects are far from here. Good for ideas, not for facts |
+| Valley Forge press release on seedlings (2015) | The park's own monitoring brief [K7] covers the same years with its method, and is more careful |
+| Pennypack Trust strategic plan | A plan, not measurements |
+| Penn State and city news pages | We cite the study they are about |
+
+## Adding a source
+1. Read the methods first: how many plots, how long, compared with what?
+2. Give it the next K number and a grade in `sources.md`. Say how much you read.
+3. If it disagrees with a source here, write that down above instead of choosing one.

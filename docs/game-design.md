@@ -272,12 +272,12 @@ A game is always played in one place, with only the species and links recorded t
 - **To add a place**: add it to `decks` in the pack that has its guide. Each place keeps its own games and best scores.
 
 ## Where the species come from
-The `pennypack` deck in `pack-tools/packs/0-base.json` lists the species and explains the rule: research-grade iNaturalist records in the watershed, with a slightly wider area for sensitive species whose location is blurred. Small night-time insects are under-recorded, so missing from the list does not mean missing from the valley.
+The `pennypack` deck in `pack-tools/packs/0-base.json` lists the species and explains the rule: research-grade iNaturalist records in the watershed, with a slightly wider area for sensitive species whose location is blurred. Small night-time insects are under-recorded, so missing from the list does not mean missing from the valley. Fish are checked against the city's surveys of the creek ([2002 and 2007](https://water.phila.gov/pool/files/Pennypack_CCR_Entire.pdf)): brook trout is left out because it is gone from the creek, and American eel is in although iNaturalist has no record. What restoration studies say about the rules is in [knowledge](knowledge/README.md).
 
 ## Known limits and ideas
-- Creek days score lower than woods, about 93 against 140 at best, because fewer creek species and links are recorded. Stars are set for each puzzle, so they are as hard to earn.
+- Creek days score lower than woods, about 100 against 140 at best, because fewer creek species and links are recorded. Stars are set for each puzzle, so they are as hard to earn.
 - A few well recorded species can never be dealt, because all their food in the data is missing from the valley: black-and-white warbler, killdeer, big brown bat and two-lined salamander.
 - Whether the long game needs seasons, good and bad years, or a mode to just watch is open.
 - Bluegill is in the data but never a card: it was stocked here and is not native to streams that flow to the Atlantic ([USGS](https://nas.er.usgs.gov/queries/FactSheet.aspx?SpeciesID=385)). The native redbreast sunfish plays that part.
-- Some well recorded species are still missing, such as sensitive fern and Huron skipper.
+- Some well recorded species are still missing, such as the Huron skipper. Sensitive fern is in the guide but not a card, because hardly anything here is known to need it.
 - Shaping the land by actions, and more regions: see `game-plan.md`.

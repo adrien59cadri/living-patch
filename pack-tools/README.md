@@ -52,6 +52,10 @@ npm run fetch-conservation-status -- --only-missing
 npm run fetch-names                      # fill in names
 ```
 
+The commands that read Wikipedia wait when it answers "too many requests" (429). It asks scripts to say who runs
+them, so put a web page or an address first: `WIKIMEDIA_CONTACT=https://… npm run fetch-images -- --only-missing`.
+Shared cloud servers are refused more often than a home connection.
+
 `npm run build` runs the same validation and stops if anything is wrong. The app never sees bad data.
 
 ## Adding a species

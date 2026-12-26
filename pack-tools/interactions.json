@@ -14018,11 +14018,13 @@
       "verb": "eats",
       "source": "invertebrate_appalachian-brook-crayfish",
       "targets": [
-        "insect_leaf-shredding-caddisfly"
+        "insect_leaf-shredding-caddisfly",
+        "insect_net-spinning-caddisfly"
       ],
       "regions": [
         "northeast_pa"
       ],
+      "fulfillment": "any",
       "strength": "important",
       "notes": "Catches insect larvae on the stream bed.",
       "confidence": "inferred",
@@ -14060,11 +14062,13 @@
       "verb": "eats",
       "source": "fish_eastern-blacknose-dace",
       "targets": [
-        "insect_leaf-shredding-caddisfly"
+        "insect_leaf-shredding-caddisfly",
+        "insect_net-spinning-caddisfly"
       ],
       "regions": [
         "northeast_pa"
       ],
+      "fulfillment": "any",
       "strength": "important",
       "notes": "Picks young caddisflies off the stream bed.",
       "confidence": "inferred",
@@ -14924,11 +14928,13 @@
       "verb": "eats",
       "source": "amphibian_two-lined-salamander",
       "targets": [
-        "insect_leaf-shredding-caddisfly"
+        "insect_leaf-shredding-caddisfly",
+        "insect_net-spinning-caddisfly"
       ],
       "regions": [
         "northeast_pa"
       ],
+      "fulfillment": "any",
       "strength": "important",
       "notes": "Its larvae hunt young insects in the stream.",
       "confidence": "inferred",
@@ -14944,11 +14950,13 @@
       "verb": "eats",
       "source": "bird_tree-swallow",
       "targets": [
-        "insect_leaf-shredding-caddisfly"
+        "insect_leaf-shredding-caddisfly",
+        "insect_net-spinning-caddisfly"
       ],
       "regions": [
         "northeast_pa"
       ],
+      "fulfillment": "any",
       "strength": "incidental",
       "notes": "Catches the winged adults over water.",
       "confidence": "inferred",
@@ -16638,7 +16646,8 @@
       "source": "bird_mallard",
       "targets": [
         "insect_common-whitetail",
-        "insect_leaf-shredding-caddisfly"
+        "insect_leaf-shredding-caddisfly",
+        "insect_net-spinning-caddisfly"
       ],
       "regions": [
         "northeast_pa"
@@ -18460,11 +18469,13 @@
       "verb": "eats",
       "source": "insect_ebony-jewelwing",
       "targets": [
-        "insect_leaf-shredding-caddisfly"
+        "insect_leaf-shredding-caddisfly",
+        "insect_net-spinning-caddisfly"
       ],
       "regions": [
         "northeast_pa"
       ],
+      "fulfillment": "any",
       "strength": "incidental",
       "notes": "Catches caddisflies over the water.",
       "confidence": "inferred",
@@ -18805,11 +18816,13 @@
       "verb": "eats",
       "source": "fish_redbreast-sunfish",
       "targets": [
-        "insect_leaf-shredding-caddisfly"
+        "insect_leaf-shredding-caddisfly",
+        "insect_net-spinning-caddisfly"
       ],
       "regions": [
         "northeast_pa"
       ],
+      "fulfillment": "any",
       "strength": "important",
       "notes": "Young caddisflies and other water insects are its main food.",
       "confidence": "inferred",
@@ -23222,6 +23235,1315 @@
           "title": "Eastern small-footed myotis",
           "url": "https://en.wikipedia.org/wiki/Eastern_small-footed_myotis",
           "quote": "Moths compose nearly half of their diet, and they forage primarily on soft-bodied prey."
+        }
+      ]
+    },
+    {
+      "verb": "raises_young_on",
+      "source": "insect_mourning-cloak",
+      "targets": [
+        "plant_river-birch"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Its caterpillars feed on birch leaves.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: River Birch",
+          "url": "https://www.illinoiswildflowers.info/trees/plants/river_birch.htm",
+          "quote": "caterpillars of the butterfly Nymphalis antiopa (Mourning Cloak)"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "mammal_beaver",
+      "targets": [
+        "plant_river-birch"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Eats the bark and builds with the branches.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: River Birch",
+          "url": "https://www.illinoiswildflowers.info/trees/plants/river_birch.htm",
+          "quote": "Beavers feed on the wood and bark of River Birch, and they use its branches in the construction of their dams and lodges."
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "mammal_white-tailed-deer",
+      "targets": [
+        "plant_river-birch"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Browses twigs and leaves.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: River Birch",
+          "url": "https://www.illinoiswildflowers.info/trees/plants/river_birch.htm",
+          "quote": "White-Tailed Deer browse on the twigs and foliage"
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_black-capped-chickadee",
+      "targets": [
+        "plant_river-birch"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "The page lists the black-capped chickadee among these birds.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: River Birch",
+          "url": "https://www.illinoiswildflowers.info/trees/plants/river_birch.htm",
+          "quote": "some species of birds eat the seeds, buds, or catkins of birch trees"
+        }
+      ]
+    },
+    {
+      "verb": "pollinates",
+      "source": "insect_common-eastern-bumble-bee",
+      "targets": [
+        "plant_buttonbush"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Bumble bees visit the round flower heads for nectar and pollen.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Buttonbush",
+          "url": "https://www.illinoiswildflowers.info/trees/plants/buttonbush.htm",
+          "quote": "The nectar and pollen of the flowers attract honeybees, bumblebees"
+        }
+      ]
+    },
+    {
+      "verb": "sips_nectar",
+      "source": "bird_ruby-throated-hummingbird",
+      "targets": [
+        "plant_buttonbush"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Sometimes drinks from the flowers.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Buttonbush",
+          "url": "https://www.illinoiswildflowers.info/trees/plants/buttonbush.htm",
+          "quote": "the Ruby-throated Hummingbird sometimes visits the flowers for nectar"
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_mallard",
+      "targets": [
+        "plant_buttonbush"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Ducks eat the seeds in fall.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Buttonbush",
+          "url": "https://www.illinoiswildflowers.info/trees/plants/buttonbush.htm",
+          "quote": "During fall migration, ducks and other birds eat the seeds of Buttonbush"
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_wood-duck",
+      "targets": [
+        "plant_buttonbush"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Ducks eat the seeds in fall.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Buttonbush",
+          "url": "https://www.illinoiswildflowers.info/trees/plants/buttonbush.htm",
+          "quote": "During fall migration, ducks and other birds eat the seeds of Buttonbush"
+        }
+      ]
+    },
+    {
+      "verb": "nests_in",
+      "source": "bird_common-grackle",
+      "targets": [
+        "plant_buttonbush"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Sometimes nests in the shrub.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Buttonbush",
+          "url": "https://www.illinoiswildflowers.info/trees/plants/buttonbush.htm",
+          "quote": "Such birds as the Common Grackle and King Rail occasionally use Buttonbush shrubs as nesting sites"
+        }
+      ]
+    },
+    {
+      "verb": "eats_fruit",
+      "source": "bird_cedar-waxwing",
+      "targets": [
+        "plant_american-elderberry"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Eats the ripe berries.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Common Elderberry",
+          "url": "https://www.illinoiswildflowers.info/trees/plants/cm_elder.htm",
+          "quote": "the fruits of Common Elderberry are a popular food source for many species of birds, including the Cedar Waxwing, Northern Cardinal, Blue Jay, Song Sparrow, Common Grackle, Gray Catbird"
+        }
+      ]
+    },
+    {
+      "verb": "eats_fruit",
+      "source": "bird_gray-catbird",
+      "targets": [
+        "plant_american-elderberry"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Eats the ripe berries.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Common Elderberry",
+          "url": "https://www.illinoiswildflowers.info/trees/plants/cm_elder.htm",
+          "quote": "the fruits of Common Elderberry are a popular food source for many species of birds, including the Cedar Waxwing, Northern Cardinal, Blue Jay, Song Sparrow, Common Grackle, Gray Catbird"
+        }
+      ]
+    },
+    {
+      "verb": "eats_fruit",
+      "source": "bird_northern-cardinal",
+      "targets": [
+        "plant_american-elderberry"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Eats the ripe berries.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Common Elderberry",
+          "url": "https://www.illinoiswildflowers.info/trees/plants/cm_elder.htm",
+          "quote": "the fruits of Common Elderberry are a popular food source for many species of birds, including the Cedar Waxwing, Northern Cardinal, Blue Jay, Song Sparrow, Common Grackle, Gray Catbird"
+        }
+      ]
+    },
+    {
+      "verb": "eats_fruit",
+      "source": "bird_blue-jay",
+      "targets": [
+        "plant_american-elderberry"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Eats the ripe berries.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Common Elderberry",
+          "url": "https://www.illinoiswildflowers.info/trees/plants/cm_elder.htm",
+          "quote": "the fruits of Common Elderberry are a popular food source for many species of birds, including the Cedar Waxwing, Northern Cardinal, Blue Jay, Song Sparrow, Common Grackle, Gray Catbird"
+        }
+      ]
+    },
+    {
+      "verb": "eats_fruit",
+      "source": "bird_common-grackle",
+      "targets": [
+        "plant_american-elderberry"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Eats the ripe berries.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Common Elderberry",
+          "url": "https://www.illinoiswildflowers.info/trees/plants/cm_elder.htm",
+          "quote": "the fruits of Common Elderberry are a popular food source for many species of birds, including the Cedar Waxwing, Northern Cardinal, Blue Jay, Song Sparrow, Common Grackle, Gray Catbird"
+        }
+      ]
+    },
+    {
+      "verb": "eats_fruit",
+      "source": "reptile_eastern-box-turtle",
+      "targets": [
+        "plant_american-elderberry"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Eats berries that hang low or have fallen.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Common Elderberry",
+          "url": "https://www.illinoiswildflowers.info/trees/plants/cm_elder.htm",
+          "quote": "the Eastern Box Turtle (Terrapene carolina) and Eastern Mud Turtle (Kinosternum subrubrum), have been observed to feed on the fruits"
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_wood-duck",
+      "targets": [
+        "plant_american-hornbeam"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Eats the small nuts.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Musclewood",
+          "url": "https://www.illinoiswildflowers.info/trees/plants/musclewood.html",
+          "quote": "The nutlets of Musclewood are eaten by the Wood Duck, Mallard, Northern Cardinal, Evening Grosbeak, American Goldfinch, Bobwhite Quail, Yellow-rumped Warbler, Ruffed Grouse, Wild Turkey"
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_mallard",
+      "targets": [
+        "plant_american-hornbeam"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Eats the small nuts.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Musclewood",
+          "url": "https://www.illinoiswildflowers.info/trees/plants/musclewood.html",
+          "quote": "The nutlets of Musclewood are eaten by the Wood Duck, Mallard, Northern Cardinal, Evening Grosbeak, American Goldfinch, Bobwhite Quail, Yellow-rumped Warbler, Ruffed Grouse, Wild Turkey"
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_american-goldfinch",
+      "targets": [
+        "plant_american-hornbeam"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Eats the small nuts.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Musclewood",
+          "url": "https://www.illinoiswildflowers.info/trees/plants/musclewood.html",
+          "quote": "The nutlets of Musclewood are eaten by the Wood Duck, Mallard, Northern Cardinal, Evening Grosbeak, American Goldfinch, Bobwhite Quail, Yellow-rumped Warbler, Ruffed Grouse, Wild Turkey"
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_wild-turkey",
+      "targets": [
+        "plant_american-hornbeam"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Eats the small nuts.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Musclewood",
+          "url": "https://www.illinoiswildflowers.info/trees/plants/musclewood.html",
+          "quote": "The nutlets of Musclewood are eaten by the Wood Duck, Mallard, Northern Cardinal, Evening Grosbeak, American Goldfinch, Bobwhite Quail, Yellow-rumped Warbler, Ruffed Grouse, Wild Turkey"
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "mammal_eastern-gray-squirrel",
+      "targets": [
+        "plant_american-hornbeam"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Eats the small nuts.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Musclewood",
+          "url": "https://www.illinoiswildflowers.info/trees/plants/musclewood.html",
+          "quote": "the Eastern Gray Squirrel eats the nutlets of Musclewood"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "mammal_white-tailed-deer",
+      "targets": [
+        "plant_american-hornbeam"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Browses it now and then, but prefers other plants.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Musclewood",
+          "url": "https://www.illinoiswildflowers.info/trees/plants/musclewood.html",
+          "quote": "the White-Tailed Deer occasionally browses on its leaves and twigs, but it is not preferred as a food plant"
+        }
+      ]
+    },
+    {
+      "verb": "nests_in",
+      "source": "bird_wood-thrush",
+      "targets": [
+        "plant_american-hornbeam"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Has been seen nesting in its branches.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Musclewood",
+          "url": "https://www.illinoiswildflowers.info/trees/plants/musclewood.html",
+          "quote": "the Wood Thrush has been observed to build nests in its branches"
+        }
+      ]
+    },
+    {
+      "verb": "pollinates",
+      "source": "insect_common-eastern-bumble-bee",
+      "targets": [
+        "plant_cutleaf-coneflower"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Bees visit the flowers for nectar and pollen.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Cutleaf Coneflower",
+          "url": "https://www.illinoiswildflowers.info/savanna/plants/cl_coneflower.htm",
+          "quote": "The nectar and pollen of the flowerheads attract many kinds of insects, including long-tongued bees"
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_american-goldfinch",
+      "targets": [
+        "plant_cutleaf-coneflower"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Picks some seeds from the dry flower heads.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Cutleaf Coneflower",
+          "url": "https://www.illinoiswildflowers.info/savanna/plants/cl_coneflower.htm",
+          "quote": "the Common Goldfinch, eats the seeds to a limited extent"
+        }
+      ]
+    },
+    {
+      "verb": "pollinates",
+      "source": "insect_common-eastern-bumble-bee",
+      "targets": [
+        "plant_great-blue-lobelia"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "critical",
+      "notes": "Bumble bees are its main visitors.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Great Blue Lobelia",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/gb_lobeliax.htm",
+          "quote": "The nectar and pollen of the flowers attract primarily bumblebees and other long-tongued bees"
+        }
+      ]
+    },
+    {
+      "verb": "sips_nectar",
+      "source": "bird_ruby-throated-hummingbird",
+      "targets": [
+        "plant_great-blue-lobelia"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Visits now and then.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Great Blue Lobelia",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/gb_lobeliax.htm",
+          "quote": "Less common visitors include the Ruby-Throated Hummingbird"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "mammal_white-tailed-deer",
+      "targets": [
+        "plant_great-blue-lobelia"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Eats it now and then, though most mammals avoid it.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Great Blue Lobelia",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/gb_lobeliax.htm",
+          "quote": "deer occasionally eat this plant"
+        }
+      ]
+    },
+    {
+      "verb": "raises_young_on",
+      "source": "insect_question-mark",
+      "targets": [
+        "plant_wood-nettle"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Its caterpillars eat the leaves.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Wood Nettle",
+          "url": "https://www.illinoiswildflowers.info/woodland/plants/wood_nettle.htm",
+          "quote": "The caterpillars of the following butterflies feed on the foliage: Polygonia comma (Comma), Polygonia interrogationis (Question Mark), and Vanessa atalanta (Red Admiral)."
+        }
+      ]
+    },
+    {
+      "verb": "raises_young_on",
+      "source": "insect_red-admiral",
+      "targets": [
+        "plant_wood-nettle"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Its caterpillars eat the leaves.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Wood Nettle",
+          "url": "https://www.illinoiswildflowers.info/woodland/plants/wood_nettle.htm",
+          "quote": "The caterpillars of the following butterflies feed on the foliage: Polygonia comma (Comma), Polygonia interrogationis (Question Mark), and Vanessa atalanta (Red Admiral)."
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "mammal_white-tailed-deer",
+      "targets": [
+        "plant_wood-nettle"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Browses it now and then, despite the stinging hairs.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Wood Nettle",
+          "url": "https://www.illinoiswildflowers.info/woodland/plants/wood_nettle.htm",
+          "quote": "White-tailed Deer also browse on the foliage of Wood Nettle occasionally, notwithstanding the stinging hairs."
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "mammal_white-tailed-deer",
+      "targets": [
+        "plant_sensitive-fern"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Browses the leaves a little.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Sensitive Fern",
+          "url": "https://www.illinoiswildflowers.info/grasses/plants/sensitive_fern.htm",
+          "quote": "deer may browse on the infertile leaves to a limited extent"
+        }
+      ]
+    },
+    {
+      "verb": "suppresses",
+      "source": "plant_lesser-celandine",
+      "targets": [
+        "plant_virginia-spring-beauty"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Its leaves cover the ground first, so native spring wildflowers get little light and space.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Penn State Extension: Lesser Celandine",
+          "url": "https://extension.psu.edu/lesser-celandine",
+          "quote": "These infestations can inhibit or prevent the growth of native plants, especially native spring ephemerals such as spring beauty (Claytonia virginica)"
+        }
+      ]
+    },
+    {
+      "verb": "suppresses",
+      "source": "plant_lesser-celandine",
+      "targets": [
+        "plant_virginia-bluebells",
+        "plant_yellow-trout-lily"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "The page names other spring wildflowers; these grow in the same moist ground.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Penn State Extension: Lesser Celandine",
+          "url": "https://extension.psu.edu/lesser-celandine",
+          "quote": "These infestations can inhibit or prevent the growth of native plants, especially native spring ephemerals"
+        }
+      ]
+    },
+    {
+      "verb": "suppresses",
+      "source": "plant_purple-loosestrife",
+      "targets": [
+        "plant_common-cattail",
+        "plant_swamp-milkweed"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Its dense stands shut out other wetland plants.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Purple Loosestrife",
+          "url": "https://www.illinoiswildflowers.info/weeds/plants/pp_loosestrife.htm",
+          "quote": "invades wetlands, sometimes forming dense stands that exclude other plants"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_white-sucker",
+      "targets": [
+        "insect_leaf-shredding-caddisfly",
+        "insect_net-spinning-caddisfly"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": "Caddisflies are among the small animals of the stream bed.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Catostomus commersonii (white sucker)",
+          "url": "https://animaldiversity.org/accounts/Catostomus_commersonii/",
+          "quote": "Adult white suckers feed primarily on zooplankton and benthic invertebrates"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_bald-eagle",
+      "targets": [
+        "fish_white-sucker"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Catches small suckers.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Catostomus commersonii (white sucker)",
+          "url": "https://animaldiversity.org/accounts/Catostomus_commersonii/",
+          "quote": "Small white suckers are also eaten by bald eagles, herons, loons, and ospreys."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_osprey",
+      "targets": [
+        "fish_white-sucker"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Catches small suckers.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Catostomus commersonii (white sucker)",
+          "url": "https://animaldiversity.org/accounts/Catostomus_commersonii/",
+          "quote": "Small white suckers are also eaten by bald eagles, herons, loons, and ospreys."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_great-blue-heron",
+      "targets": [
+        "fish_white-sucker"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Catches small suckers in the shallows.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Catostomus commersonii (white sucker)",
+          "url": "https://animaldiversity.org/accounts/Catostomus_commersonii/",
+          "quote": "Small white suckers are also eaten by bald eagles, herons, loons, and ospreys."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_creek-chub",
+      "targets": [
+        "insect_leaf-shredding-caddisfly",
+        "insect_net-spinning-caddisfly"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": "Young chubs eat water insects.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Semotilus atromaculatus (creek chub)",
+          "url": "https://animaldiversity.org/accounts/Semotilus_atromaculatus/",
+          "quote": "they consume aquatic insect larvae"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_creek-chub",
+      "targets": [
+        "fish_eastern-blacknose-dace"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Big chubs eat smaller fish.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Semotilus atromaculatus (creek chub)",
+          "url": "https://animaldiversity.org/accounts/Semotilus_atromaculatus/",
+          "quote": "Further growth leads to consumption of smaller fish, including other creek chubs, amphibians, crayfish, and mollusks."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_creek-chub",
+      "targets": [
+        "invertebrate_appalachian-brook-crayfish"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Big chubs eat small crayfish.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Semotilus atromaculatus (creek chub)",
+          "url": "https://animaldiversity.org/accounts/Semotilus_atromaculatus/",
+          "quote": "Further growth leads to consumption of smaller fish, including other creek chubs, amphibians, crayfish, and mollusks."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_american-eel",
+      "targets": [
+        "invertebrate_appalachian-brook-crayfish"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Hunts crustaceans at night.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Anguilla rostrata (American eel)",
+          "url": "https://animaldiversity.org/accounts/Anguilla_rostrata/",
+          "quote": "consuming insects, crustaceans, clams, worms, fish and frogs"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_american-eel",
+      "targets": [
+        "fish_pumpkinseed"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Eels are known to eat this sunfish.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Lepomis gibbosus (pumpkinseed)",
+          "url": "https://animaldiversity.org/accounts/Lepomis_gibbosus/",
+          "quote": "Amia calva (bowfin), Anguilla rostrata (American eel)"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_american-eel",
+      "targets": [
+        "amphibian_green-frog"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Catches frogs at night.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Anguilla rostrata (American eel)",
+          "url": "https://animaldiversity.org/accounts/Anguilla_rostrata/",
+          "quote": "consuming insects, crustaceans, clams, worms, fish and frogs"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_great-blue-heron",
+      "targets": [
+        "fish_pumpkinseed"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Herons are on its list of known predators.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Lepomis gibbosus (pumpkinseed)",
+          "url": "https://animaldiversity.org/accounts/Lepomis_gibbosus/",
+          "quote": "mergansers (Lophodytes and Mergus), cormorants (Phalacrocorax), herons (Ardeidae), and humans"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_pumpkinseed",
+      "targets": [
+        "insect_common-whitetail",
+        "insect_ebony-jewelwing",
+        "insect_leaf-shredding-caddisfly",
+        "insect_net-spinning-caddisfly"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": "All three live in the water when young.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Lepomis gibbosus (pumpkinseed)",
+          "url": "https://animaldiversity.org/accounts/Lepomis_gibbosus/",
+          "quote": "Pumpkinseeds consume a diverse diet of small prey including insects, insect larvae, mollusks, snails, crustaceans, leeches, and small fish."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_belted-kingfisher",
+      "targets": [
+        "fish_creek-chub"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Dives for small fish.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Megaceryle alcyon (belted kingfisher)",
+          "url": "https://animaldiversity.org/accounts/Megaceryle_alcyon/",
+          "quote": "Their preferred prey is fish, and then crayfish."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_belted-kingfisher",
+      "targets": [
+        "fish_pumpkinseed"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Dives for small fish.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Megaceryle alcyon (belted kingfisher)",
+          "url": "https://animaldiversity.org/accounts/Megaceryle_alcyon/",
+          "quote": "Their preferred prey is fish, and then crayfish."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_mink",
+      "targets": [
+        "fish_creek-chub",
+        "fish_white-sucker"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": "Catches fish along the bank.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Neovison vison (American mink)",
+          "url": "https://animaldiversity.org/accounts/Neovison_vison/",
+          "quote": "Fish, ducks and other water fowl provide additional food choices."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "reptile_common-watersnake",
+      "targets": [
+        "fish_creek-chub",
+        "fish_pumpkinseed"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": "Hunts fish in the shallows.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Nerodia sipedon (northern water snake)",
+          "url": "https://animaldiversity.org/accounts/Nerodia_sipedon/",
+          "quote": "fish (alive or dead)"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_green-heron",
+      "targets": [
+        "fish_eastern-blacknose-dace",
+        "fish_creek-chub",
+        "fish_pumpkinseed",
+        "fish_redbreast-sunfish"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "fulfillment": "any",
+      "strength": "critical",
+      "notes": "Dace and chubs are kinds of minnow.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Butorides virescens (green heron)",
+          "url": "https://animaldiversity.org/accounts/Butorides_virescens/",
+          "quote": "Some of the many fish eaten are: minnows, sunfish, catfish, perch, eels"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_green-heron",
+      "targets": [
+        "invertebrate_appalachian-brook-crayfish"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Picks crayfish from the shallows.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Butorides virescens (green heron)",
+          "url": "https://animaldiversity.org/accounts/Butorides_virescens/",
+          "quote": "leeches, earthworms, dragonflies, damselflies, waterbugs, grasshoppers, and crayfish"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_green-heron",
+      "targets": [
+        "insect_common-whitetail",
+        "insect_ebony-jewelwing"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "fulfillment": "any",
+      "strength": "incidental",
+      "notes": "Snaps up dragonflies and damselflies.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Butorides virescens (green heron)",
+          "url": "https://animaldiversity.org/accounts/Butorides_virescens/",
+          "quote": "leeches, earthworms, dragonflies, damselflies, waterbugs, grasshoppers, and crayfish"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_green-heron",
+      "targets": [
+        "amphibian_green-frog"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Catches frogs and tadpoles.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Butorides virescens (green heron)",
+          "url": "https://animaldiversity.org/accounts/Butorides_virescens/",
+          "quote": "rodents, lizards, frogs, tadpoles, and snakes"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_raccoon",
+      "targets": [
+        "bird_green-heron"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Raids nests.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Butorides virescens (green heron)",
+          "url": "https://animaldiversity.org/accounts/Butorides_virescens/",
+          "quote": "Raccoons eat nestlings."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_louisiana-waterthrush",
+      "targets": [
+        "insect_leaf-shredding-caddisfly",
+        "insect_net-spinning-caddisfly"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "fulfillment": "any",
+      "strength": "critical",
+      "notes": "Turns over wet leaves to find water insects.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Louisiana waterthrush",
+          "url": "https://animaldiversity.org/accounts/Seiurus_motacilla/",
+          "quote": "feeding primarily on aquatic insects and insect larvae"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_louisiana-waterthrush",
+      "targets": [
+        "amphibian_two-lined-salamander"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Sometimes takes small amphibians.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Louisiana waterthrush",
+          "url": "https://animaldiversity.org/accounts/Seiurus_motacilla/",
+          "quote": "they do feed on other small aquatic animals such as mollusks, crustaceans, small fish and amphibians"
+        }
+      ]
+    },
+    {
+      "verb": "parasitizes",
+      "source": "bird_brown-headed-cowbird",
+      "targets": [
+        "bird_louisiana-waterthrush"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Lays its eggs in the waterthrush's nest.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Audubon Field Guide: Louisiana Waterthrush",
+          "url": "https://www.audubon.org/field-guide/bird/louisiana-waterthrush",
+          "quote": "Frequently parasitized by Brown-headed Cowbirds."
+        }
+      ]
+    },
+    {
+      "verb": "uses_home_made_by",
+      "source": "bird_northern-rough-winged-swallow",
+      "targets": [
+        "bird_belted-kingfisher"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "It can also dig its own tunnel, or use a drainpipe.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Audubon Field Guide: Northern Rough-winged Swallow",
+          "url": "https://www.audubon.org/field-guide/bird/northern-rough-winged-swallow",
+          "quote": "may use old burrow of Bank Swallow, kingfisher, or ground squirrel"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_northern-rough-winged-swallow",
+      "targets": [
+        "insect_ebony-jewelwing"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Catches damselflies in flight.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Audubon Field Guide: Northern Rough-winged Swallow",
+          "url": "https://www.audubon.org/field-guide/bird/northern-rough-winged-swallow",
+          "quote": "Also eats some moths, caterpillars, mayflies, damselflies, spiders."
+        }
+      ]
+    },
+    {
+      "verb": "raises_young_on",
+      "source": "insect_question-mark",
+      "targets": [
+        "plant_hackberry"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Its caterpillars eat the leaves.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Common Hackberry",
+          "url": "https://www.illinoiswildflowers.info/trees/plants/hackberry.html",
+          "quote": "caterpillars of several butterflies feed on the foliage of this tree: Asterocampa celtis (Hackberry Emperor), Asterocampa clyton (Tawny Emperor), Libytheana carinenta bachmannii (Snout Butterfly), Nymphalis antiopa (Mourning Cloak), and Polygonia interrogationis (Question Mark)"
+        }
+      ]
+    },
+    {
+      "verb": "raises_young_on",
+      "source": "insect_question-mark",
+      "targets": [
+        "plant_stinging-nettle"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Its caterpillars eat the leaves.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Slender Nettle",
+          "url": "https://www.illinoiswildflowers.info/savanna/plants/sl_nettle.htm",
+          "quote": "Caterpillars of the butterflies Vanessa atalanta (Red Admiral), Nymphalis milberti (Milbert's Tortoiseshell), Polygonia comma (Comma), and Polygonia interrogationis (Question Mark) feed on the foliage of Urtica spp. (nettles)."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_white-footed-mouse",
+      "targets": [
+        "insect_spongy-moth"
+      ],
+      "regions": [
+        "northeast_pa",
+        "maryland_to_maine"
+      ],
+      "strength": "important",
+      "notes": "Mice eat the pupae. When moths are few, small mammals kill more of them than anything else.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Forest type affects predation on gypsy moth pupae (Liebhold, Raffa and Diss)",
+          "url": "https://research.fs.usda.gov/treesearch/21533",
+          "quote": "The results indicated that small mammals caused more mortality than did invertebrates."
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "insect_net-spinning-caddisfly",
+      "targets": [
+        "plant_american-sycamore",
+        "plant_red-maple",
+        "plant_silver-maple",
+        "plant_box-elder",
+        "plant_river-birch",
+        "plant_black-willow"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": "Its net catches bits of fallen leaves and algae drifting by. Trees along the creek supply many of the leaves.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "USGS: food of a net-spinning caddisfly, Hydropsyche morosa",
+          "url": "https://pubs.usgs.gov/publication/1014815",
+          "quote": "Between April and October, when feeding nets were widespread, detritus represented between 72 and 94% of the total volume of food material found in the guts, while algae represented less than 18%."
         }
       ]
     }
