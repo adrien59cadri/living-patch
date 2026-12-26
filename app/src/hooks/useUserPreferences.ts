@@ -6,12 +6,15 @@ export interface UserPreferences {
   ecologicalStatusMode: EcologicalStatusMode;
   /** Try other ways to see the patch in the game */
   betaViews: boolean;
+  /** A third way to play, in which animals come by themselves */
+  betaWild: boolean;
 }
 
 export const defaultPreferences: UserPreferences = {
   showThumbnailsInList: false,
   ecologicalStatusMode: 'all',
   betaViews: false,
+  betaWild: false,
 };
 
 export const STORAGE_KEY = 'living-patch-preferences';

@@ -153,7 +153,7 @@ function tilesFor(board: Board, state: GameState): Tile[] {
     lesson: 'volunteers',
     icon: '🙋',
     title: state.volunteers === 0 ? 'No volunteers yet' : `${state.volunteers} volunteer group${state.volunteers === 1 ? '' : 's'}`,
-    text: `You gain ${incomeOf(state)} effort a turn`,
+    text: `You gain ${incomeOf(board, state)} effort a turn`,
     actions: priceOf(board, state, { type: 'volunteer' }) === null ? undefined : [{ label: 'Invite', move: { type: 'volunteer' } }],
   });
   return tiles;

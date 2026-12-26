@@ -212,23 +212,29 @@ export default function SettingsPage() {
       {/* Trying things out */}
       <section className="bg-white rounded-lg border border-stone-200 p-6">
         <h2 className="text-xl font-semibold text-emerald-900 mb-4">Game (beta)</h2>
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex-1">
-            <p id="beta-views" className="font-medium text-stone-800">New ways to see your patch</p>
-            <p className="text-sm text-stone-600 mt-1">
-              Adds tabs to Build a Patch: a landscape, a graph for each species, and the story of what happened. Your games and scores stay the same.
-            </p>
-          </div>
-          <button
-            onClick={() => setPreferences({ ...preferences, betaViews: !preferences.betaViews })}
-            aria-pressed={preferences.betaViews}
-            aria-describedby="beta-views"
-            className={`px-4 py-2 rounded-lg font-medium text-sm transition-colors ${
-              preferences.betaViews ? 'bg-emerald-700 text-white hover:bg-emerald-800' : 'bg-stone-200 text-stone-700 hover:bg-stone-300'
-            }`}
-          >
-            {preferences.betaViews ? 'On' : 'Off'}
-          </button>
+        <div className="space-y-4">
+          {([
+            ['betaWild', 'Let them come', 'A third way to play Build a Patch. You only plant and care for the land, and animals come by themselves when it suits them.'],
+            ['betaViews', 'New ways to see your patch', 'Adds tabs to Build a Patch: a landscape, a graph for each species, and the story of what happened. Your games and scores stay the same.'],
+          ] as const).map(([key, name, about]) => (
+            <div key={key} className="flex items-center justify-between gap-4">
+              <div className="flex-1">
+                <p className="font-medium text-stone-800">{name}</p>
+                <p id={key} className="text-sm text-stone-600 mt-1">{about}</p>
+              </div>
+              <button
+                onClick={() => setPreferences({ ...preferences, [key]: !preferences[key] })}
+                aria-pressed={preferences[key]}
+                aria-label={`${name}: ${preferences[key] ? 'on' : 'off'}`}
+                aria-describedby={key}
+                className={`px-4 py-2 rounded-lg font-medium text-sm transition-colors ${
+                  preferences[key] ? 'bg-emerald-700 text-white hover:bg-emerald-800' : 'bg-stone-200 text-stone-700 hover:bg-stone-300'
+                }`}
+              >
+                {preferences[key] ? 'On' : 'Off'}
+              </button>
+            </div>
+          ))}
         </div>
       </section>
 

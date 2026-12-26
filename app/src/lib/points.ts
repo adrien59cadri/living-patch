@@ -134,10 +134,10 @@ function noteOn(board: Board, before: GameState, after: GameState, move: Move): 
     case 'cull': return `${after.herd} deer left, ${appetite === 0 ? 'too few to do harm' : `eating ${appetite} plant${appetite === 1 ? '' : 's'} a turn`}`;
     case 'wall': return `Deer can't get through for ${WALL_TURNS} turns`;
     case 'hunt': return `The hunt takes deer every turn until ${HUNT_KEEPS} are left`;
-    case 'volunteer': return `You now gain ${incomeOf(after)} effort a turn`;
+    case 'volunteer': return `You now gain ${incomeOf(board, after)} effort a turn`;
     case 'protect': return setbackOf(board, before).setback.protect!.done.replace(/\.$/, '');
     case 'swap': return 'New cards to choose from';
-    case 'end': return isOver(after) ? 'The game is over' : `You gained ${incomeOf(before)} effort${bornLine(board, before, after)}`;
+    case 'end': return isOver(after) ? 'The game is over' : `You gained ${incomeOf(board, before)} effort${bornLine(board, before, after)}`;
   }
 }
 
@@ -190,7 +190,8 @@ export function movesOf(board: Board, moves: Move[], last = Infinity): MoveRecor
     state = play(board, before, move);
     if (i < skipped) return [];
     const gone = state.lost.length - before.lost.length;
-    return record(before.turn + 1, `${titleOf(board, move, before)}${gone > 0 ? `: ${gone} species lost` : ''}`, explainMove(board, before, state, move), chainsOfLoss(board, state.lost.slice(before.lost.length)));
+    const came = move.type === 'end' ? state.patch.filter(id => !before.patch.includes(id)).map(id => nameOf(board, id)) : [];
+    return record(before.turn + 1, `${titleOf(board, move, before)}${gone > 0 ? `: ${gone} species lost` : ''}${came.length > 0 ? `: ${listed(came)} came` : ''}`, explainMove(board, before, state, move), chainsOfLoss(board, state.lost.slice(before.lost.length)));
   });
   return start.points > 0 && skipped === 0 ? [start, ...played] : played;
 }
