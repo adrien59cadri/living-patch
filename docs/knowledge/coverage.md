@@ -2,6 +2,8 @@
 
 Checked December 2026 against research-grade [iNaturalist](https://www.inaturalist.org/) records.
 
+**Since this review**, 7 water plants and 6 fish were added (fragrant water lily, spatterdock, pickerelweed, arrow arum, lizard's tail, coontail, common arrowhead; smallmouth, largemouth and rock bass, tessellated darter, banded killifish, common shiner). The tables below are from before. Coontail and common arrowhead have no research-grade record in the watershed, so they are in the guide but not in the Pennypack cards. The three bass were stocked: their native range is [farther west](https://nas.er.usgs.gov/queries/factsheet.aspx?SpeciesID=396).
+
 **Read this first**
 - The yardstick is what people photograph. It favours what is big, common, daytime and easy to name, and says little about what matters most to the land.
 - We compare with the 100 most recorded species of each group (fewer where fewer are recorded).
@@ -45,7 +47,7 @@ From the Pennypack records unless said otherwise.
 | Mammals | Domestic cat, brown rat, house mouse, southern flying squirrel, eastern red bat, deer mouse |
 | Reptiles | Pond slider, northern map turtle, musk turtle, five-lined skink, milksnake |
 | Amphibians | Pickerel frog, Fowler's toad. In Pennsylvania several salamanders and the leopard frog |
-| Fish | Banded killifish, largemouth and smallmouth bass, common shiner, rock bass, green sunfish, tessellated darter, brown and rainbow trout |
+| Fish | Green sunfish, brown and rainbow trout. *Added since: banded killifish, common shiner, tessellated darter, and largemouth, smallmouth and rock bass* |
 | Insects | Huron skipper, honey bee, Asian lady beetle, two mantises, small white, Peck's skipper, blue dasher |
 | Spiders, snails, mussels | Nearly all. Orchard orbweaver, jumping spiders, fishing spiders, eastern elliptio mussel |
 | Fungi | Nearly all: chicken of the woods, dryad's saddle, bracket fungi, lichens |

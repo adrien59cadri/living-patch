@@ -1619,6 +1619,58 @@
         {
           "id": "insect_net-spinning-caddisfly",
           "functional_description": "Young caddisflies live between stones in running water, where they spin small nets to catch bits of food drifting by. They are among the most common small animals on the bed of Pennypack Creek, and many fish and birds eat them."
+        },
+        {
+          "id": "plant_fragrant-water-lily",
+          "familiarity": "familiar"
+        },
+        {
+          "id": "plant_spatterdock"
+        },
+        {
+          "id": "plant_pickerelweed"
+        },
+        {
+          "id": "plant_arrow-arum",
+          "familiarity": "discovery"
+        },
+        {
+          "id": "plant_lizards-tail",
+          "familiarity": "discovery"
+        },
+        {
+          "id": "plant_coontail"
+        },
+        {
+          "id": "plant_common-arrowhead",
+          "familiarity": "familiar"
+        },
+        {
+          "id": "fish_smallmouth-bass",
+          "status": "nnna",
+          "functional_description": "A strong fish of clear, rocky water that hunts by sight. Adults eat crayfish, insects and other fish. It was brought here for fishing: its home is farther west.",
+          "familiarity": "familiar"
+        },
+        {
+          "id": "fish_largemouth-bass",
+          "status": "nnna",
+          "functional_description": "A large hunter of ponds and slow water that swallows fish, frogs and crayfish whole. Until recently it shared the name Micropterus salmoides with the Florida bass. It was brought here for fishing: its home is farther west.",
+          "familiarity": "familiar"
+        },
+        {
+          "id": "fish_rock-bass",
+          "status": "nnna",
+          "functional_description": "A stocky, red-eyed member of the sunfish family. It eats crayfish, insect larvae and smaller fish, and the male guards the nest. It was brought here for fishing: its home is farther west."
+        },
+        {
+          "id": "fish_tessellated-darter",
+          "familiarity": "discovery"
+        },
+        {
+          "id": "fish_banded-killifish"
+        },
+        {
+          "id": "fish_common-shiner"
         }
       ],
       "taxonomic_groups": [
@@ -1922,11 +1974,17 @@
         "bird_yellow-bellied-sapsucker",
         "bird_yellow-rumped-warbler",
         "fish_american-eel",
+        "fish_banded-killifish",
         "fish_bluegill",
+        "fish_common-shiner",
         "fish_creek-chub",
         "fish_eastern-blacknose-dace",
+        "fish_largemouth-bass",
         "fish_pumpkinseed",
         "fish_redbreast-sunfish",
+        "fish_rock-bass",
+        "fish_smallmouth-bass",
+        "fish_tessellated-darter",
         "fish_white-sucker",
         "fungus_arbuscular-mycorrhizal",
         "fungus_ectomycorrhizal",
@@ -1996,6 +2054,7 @@
         "plant_american-holly",
         "plant_american-hornbeam",
         "plant_american-sycamore",
+        "plant_arrow-arum",
         "plant_bear-corn",
         "plant_bitternut-hickory",
         "plant_black-cherry",
@@ -2022,6 +2081,7 @@
         "plant_eastern-white-pine",
         "plant_flowering-dogwood",
         "plant_foxglove-beardtongue",
+        "plant_fragrant-water-lily",
         "plant_garlic-mustard",
         "plant_golden-alexanders",
         "plant_goldenrod",
@@ -2038,6 +2098,7 @@
         "plant_japanese-wineberry",
         "plant_lesser-celandine",
         "plant_little-bluestem",
+        "plant_lizards-tail",
         "plant_mayapple",
         "plant_mountain-laurel",
         "plant_multiflora-rose",
@@ -2046,6 +2107,7 @@
         "plant_norway-spruce",
         "plant_oriental-bittersweet",
         "plant_pawpaw",
+        "plant_pickerelweed",
         "plant_poison-ivy",
         "plant_pokeweed",
         "plant_porcelainberry",
@@ -2056,6 +2118,7 @@
         "plant_shagbark-hickory",
         "plant_silver-maple",
         "plant_skunk-cabbage",
+        "plant_spatterdock",
         "plant_spicebush",
         "plant_spotted-jewelweed",
         "plant_stinging-nettle",

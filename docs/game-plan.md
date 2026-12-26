@@ -32,7 +32,7 @@ Why first: all fit the current screen, and events are the biggest gap in variety
 - **The valley's own cast**: add the most recorded species still missing, with sourced links. *Added: 32, among them song sparrow, mayapple, spring beauty and redbreast sunfish. Then 11 migratory birds*
 - **Seasons** (*on hold: too complex for now, and they need much more data*): one game is one year, and winter is the exam. The full plan, with a simulation, is in [`seasons-plan.md`](seasons-plan.md). It also covers rooting time, water storage, seed bank, spread, and keeping a player's profile
 - **More setbacks**, once the first three prove fun
-- **Animals that arrive by themselves** when the patch suits them, tried in the card game first
+- **Animals that arrive by themselves** when the patch suits them, tried in the card game first. How it could work, and which moves are missing, is in [`interventions.md`](interventions.md)
 
 ## Later: the land becomes the board
 A new way to play, built beside the current one until it proves more fun.

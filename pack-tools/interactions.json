@@ -24546,6 +24546,1260 @@
           "quote": "Between April and October, when feeding nets were widespread, detritus represented between 72 and 94% of the total volume of food material found in the guts, while algae represented less than 18%."
         }
       ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "mammal_muskrat",
+      "targets": [
+        "plant_fragrant-water-lily"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Muskrat eats Fragrant Water Lily.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Fragrant Water Lily",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/fr_waterlily.htm",
+          "quote": "The foliage and rootstocks are favorite sources of food for muskrats and beavers."
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "mammal_beaver",
+      "targets": [
+        "plant_fragrant-water-lily"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Beaver eats Fragrant Water Lily.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Fragrant Water Lily",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/fr_waterlily.htm",
+          "quote": "The foliage and rootstocks are favorite sources of food for muskrats and beavers."
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "reptile_common-snapping-turtle",
+      "targets": [
+        "plant_fragrant-water-lily"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Common Snapping Turtle eats Fragrant Water Lily.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Fragrant Water Lily",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/fr_waterlily.htm",
+          "quote": "Various turtles also feed on the leaves, petioles, and fruits/seeds of water lilies, including Chelydra serpentina (Snapping Turtle), Chrysemys picta marginata (Midwestern Painted Turtle)"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "reptile_painted-turtle",
+      "targets": [
+        "plant_fragrant-water-lily"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Painted Turtle eats Fragrant Water Lily.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Fragrant Water Lily",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/fr_waterlily.htm",
+          "quote": "Various turtles also feed on the leaves, petioles, and fruits/seeds of water lilies, including Chelydra serpentina (Snapping Turtle), Chrysemys picta marginata (Midwestern Painted Turtle)"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "mammal_white-tailed-deer",
+      "targets": [
+        "plant_fragrant-water-lily"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "White-tailed Deer eats Fragrant Water Lily.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Fragrant Water Lily",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/fr_waterlily.htm",
+          "quote": "White-Tailed Deer occasionally enter the water to feed on the foliage of water lilies."
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_wood-duck",
+      "targets": [
+        "plant_spatterdock"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Wood Duck eats the seeds of Spatterdock.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Spatterdock",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/spatterdock.htm",
+          "quote": "its seeds are eaten by such waterfowl as the Wood Duck, Black Duck"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "mammal_beaver",
+      "targets": [
+        "plant_spatterdock"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Beaver eats Spatterdock.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Spatterdock",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/spatterdock.htm",
+          "quote": "The rhizomes are sometimes eaten by the American Beaver and Muskrat"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "mammal_muskrat",
+      "targets": [
+        "plant_spatterdock"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Muskrat eats Spatterdock.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Spatterdock",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/spatterdock.htm",
+          "quote": "The rhizomes are sometimes eaten by the American Beaver and Muskrat"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "reptile_common-snapping-turtle",
+      "targets": [
+        "plant_spatterdock"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Common Snapping Turtle eats Spatterdock.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Spatterdock",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/spatterdock.htm",
+          "quote": "Some turtles also feed on either the seeds or foliage, including the Snapping Turtle, Painted Turtle"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "reptile_painted-turtle",
+      "targets": [
+        "plant_spatterdock"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Painted Turtle eats Spatterdock.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Spatterdock",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/spatterdock.htm",
+          "quote": "Some turtles also feed on either the seeds or foliage, including the Snapping Turtle, Painted Turtle"
+        }
+      ]
+    },
+    {
+      "verb": "pollinates",
+      "source": "insect_native-bumble-bees",
+      "targets": [
+        "plant_pickerelweed"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Native Bumble Bees visits the flowers of Pickerelweed for nectar and pollen. Our source names bumble bees as visitors, not as proven pollinators.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Pickerelweed",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/pickerelweed.htm",
+          "quote": "The nectar and pollen of the flowers attract Bombus spp."
+        }
+      ]
+    },
+    {
+      "verb": "pollinates",
+      "source": "insect_common-eastern-bumble-bee",
+      "targets": [
+        "plant_pickerelweed"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Common Eastern Bumble Bee visits the flowers of Pickerelweed for nectar and pollen. Our source names bumble bees as visitors, not as proven pollinators.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Pickerelweed",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/pickerelweed.htm",
+          "quote": "The nectar and pollen of the flowers attract Bombus spp."
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_mallard",
+      "targets": [
+        "plant_pickerelweed"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Mallard eats the seeds of Pickerelweed.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Pickerelweed",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/pickerelweed.htm",
+          "quote": "The large edible seeds are eaten occasionally by various ducks, including the Mallard, Black Duck, Green-Winged Teal, and Wood Duck."
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_wood-duck",
+      "targets": [
+        "plant_pickerelweed"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Wood Duck eats the seeds of Pickerelweed.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Pickerelweed",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/pickerelweed.htm",
+          "quote": "The large edible seeds are eaten occasionally by various ducks, including the Mallard, Black Duck, Green-Winged Teal, and Wood Duck."
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "mammal_muskrat",
+      "targets": [
+        "plant_pickerelweed"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Muskrat eats Pickerelweed.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Pickerelweed",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/pickerelweed.htm",
+          "quote": "Muskrats and White-Tailed Deer occasionally browse on the foliage."
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "mammal_white-tailed-deer",
+      "targets": [
+        "plant_pickerelweed"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "White-tailed Deer eats Pickerelweed.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Pickerelweed",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/pickerelweed.htm",
+          "quote": "Muskrats and White-Tailed Deer occasionally browse on the foliage."
+        }
+      ]
+    },
+    {
+      "verb": "shelters_in",
+      "source": "fish_pumpkinseed",
+      "targets": [
+        "plant_pickerelweed"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Pumpkinseed finds cover among the stems and leaves of Pickerelweed. Our source says fish, without naming species.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Pickerelweed",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/pickerelweed.htm",
+          "quote": "When this plant forms dense colonies, it provides cover for fish and other aquatic wildlife."
+        }
+      ]
+    },
+    {
+      "verb": "shelters_in",
+      "source": "fish_banded-killifish",
+      "targets": [
+        "plant_pickerelweed"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Banded Killifish finds cover among the stems and leaves of Pickerelweed. Our source says fish, without naming species.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Pickerelweed",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/pickerelweed.htm",
+          "quote": "When this plant forms dense colonies, it provides cover for fish and other aquatic wildlife."
+        }
+      ]
+    },
+    {
+      "verb": "eats_fruit",
+      "source": "bird_wood-duck",
+      "targets": [
+        "plant_arrow-arum"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Wood Duck eats the berries of Arrow Arum.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Arrow Arum",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/arrow_arum.html",
+          "quote": "The berries are eaten by the Wood Duck, Mallard, and King Rail"
+        }
+      ]
+    },
+    {
+      "verb": "eats_fruit",
+      "source": "bird_mallard",
+      "targets": [
+        "plant_arrow-arum"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Mallard eats the berries of Arrow Arum.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Arrow Arum",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/arrow_arum.html",
+          "quote": "The berries are eaten by the Wood Duck, Mallard, and King Rail"
+        }
+      ]
+    },
+    {
+      "verb": "spreads_seeds_of",
+      "source": "bird_wood-duck",
+      "targets": [
+        "plant_arrow-arum"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Wood Duck probably carries the seeds of Arrow Arum to new places.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Arrow Arum",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/arrow_arum.html",
+          "quote": "these birds probably spread the seeds into new areas"
+        }
+      ]
+    },
+    {
+      "verb": "spreads_seeds_of",
+      "source": "bird_mallard",
+      "targets": [
+        "plant_arrow-arum"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Mallard probably carries the seeds of Arrow Arum to new places.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Arrow Arum",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/arrow_arum.html",
+          "quote": "these birds probably spread the seeds into new areas"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "reptile_common-snapping-turtle",
+      "targets": [
+        "plant_arrow-arum"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Common Snapping Turtle eats Arrow Arum. Our source calls this \"some evidence\".",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Arrow Arum",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/arrow_arum.html",
+          "quote": "use Arrow Arum as a food source"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "reptile_painted-turtle",
+      "targets": [
+        "plant_arrow-arum"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Painted Turtle eats Arrow Arum. Our source calls this \"some evidence\".",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Arrow Arum",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/arrow_arum.html",
+          "quote": "use Arrow Arum as a food source"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "reptile_common-snapping-turtle",
+      "targets": [
+        "plant_coontail"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Common Snapping Turtle eats Coontail.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Coontail",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/coontail.html",
+          "quote": "Turtles also feed on this aquatic plant, including the Musk Turtle (Sternotherus odoratus), Snapping Turtle (Chelydra serpentina)"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "reptile_painted-turtle",
+      "targets": [
+        "plant_coontail"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Painted Turtle eats Coontail.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Coontail",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/coontail.html",
+          "quote": "Turtles also feed on this aquatic plant, including the Musk Turtle (Sternotherus odoratus), Snapping Turtle (Chelydra serpentina)"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "fish_pumpkinseed",
+      "targets": [
+        "plant_coontail"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Pumpkinseed eats Coontail.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Coontail",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/coontail.html",
+          "quote": "this aquatic plant is also eaten by a freshwater fish, the Pumpkinseed (Lepomis gibbosus)"
+        }
+      ]
+    },
+    {
+      "verb": "shelters_in",
+      "source": "fish_bluegill",
+      "targets": [
+        "plant_coontail"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Bluegill finds cover among the stems and leaves of Coontail. Our source says young fish, without naming species.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Wikipedia: Ceratophyllum demersum",
+          "url": "https://en.wikipedia.org/wiki/Ceratophyllum_demersum",
+          "quote": "provide excellent cover for newly hatched fish"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "mammal_muskrat",
+      "targets": [
+        "plant_common-arrowhead"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Muskrat eats Common Arrowhead.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Common Arrowhead",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/cm_arrowhead.htm",
+          "quote": "muskrats feed on the stalk bases, crowns, and tubers"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "reptile_common-snapping-turtle",
+      "targets": [
+        "plant_common-arrowhead"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Common Snapping Turtle eats Common Arrowhead.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Common Arrowhead",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/cm_arrowhead.htm",
+          "quote": "such turtles as Chelydra serpentina (Snapping Turtle), Chrysemys picta (Painted Turtle)"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "reptile_painted-turtle",
+      "targets": [
+        "plant_common-arrowhead"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Painted Turtle eats Common Arrowhead.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Common Arrowhead",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/cm_arrowhead.htm",
+          "quote": "such turtles as Chelydra serpentina (Snapping Turtle), Chrysemys picta (Painted Turtle)"
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_wood-duck",
+      "targets": [
+        "plant_common-arrowhead"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Wood Duck eats the seeds of Common Arrowhead. Our source says ducks, without naming species.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Common Arrowhead",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/cm_arrowhead.htm",
+          "quote": "The tubers and seeds of this species are an important source of food to ducks."
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_mallard",
+      "targets": [
+        "plant_common-arrowhead"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Mallard eats the seeds of Common Arrowhead. Our source says ducks, without naming species.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Common Arrowhead",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/cm_arrowhead.htm",
+          "quote": "The tubers and seeds of this species are an important source of food to ducks."
+        }
+      ]
+    },
+    {
+      "verb": "pollinates",
+      "source": "insect_common-eastern-bumble-bee",
+      "targets": [
+        "plant_common-arrowhead"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Common Eastern Bumble Bee visits the flowers of Common Arrowhead for nectar and pollen.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Common Arrowhead",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/cm_arrowhead.htm",
+          "quote": "The nectar and pollen of the flowers attract a variety of insects, including honeybees, bumblebees"
+        }
+      ]
+    },
+    {
+      "verb": "shelters_in",
+      "source": "amphibian_green-frog",
+      "targets": [
+        "plant_lizards-tail"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Green Frog finds cover among the stems and leaves of Lizard's Tail. Our source says wildlife, without naming species.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Lizard's Tail",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/lizard_tail.htm",
+          "quote": "Because Lizard's Tail often forms dense colonies of plants, it provides significant cover for various kinds of wildlife in wetland areas."
+        }
+      ]
+    },
+    {
+      "verb": "shelters_in",
+      "source": "amphibian_two-lined-salamander",
+      "targets": [
+        "plant_lizards-tail"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Two-lined Salamander finds cover among the stems and leaves of Lizard's Tail. Our source says wildlife, without naming species.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Lizard's Tail",
+          "url": "https://www.illinoiswildflowers.info/wetland/plants/lizard_tail.htm",
+          "quote": "Because Lizard's Tail often forms dense colonies of plants, it provides significant cover for various kinds of wildlife in wetland areas."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_smallmouth-bass",
+      "targets": [
+        "invertebrate_appalachian-brook-crayfish"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "critical",
+      "notes": "Smallmouth Bass hunts Appalachian Brook Crayfish. Our source says crayfish, without naming this one.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Micropterus dolomieu (smallmouth bass)",
+          "url": "https://animaldiversity.org/accounts/Micropterus_dolomieu/",
+          "quote": "subsisting on such varied foods as crayfish, amphibians, insects, and other fish"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_smallmouth-bass",
+      "targets": [
+        "fish_eastern-blacknose-dace",
+        "fish_creek-chub",
+        "fish_tessellated-darter"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": "Smallmouth Bass hunts Eastern Blacknose Dace, Creek Chub or Tessellated Darter. Our source says other fish, without naming these.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Micropterus dolomieu (smallmouth bass)",
+          "url": "https://animaldiversity.org/accounts/Micropterus_dolomieu/",
+          "quote": "subsisting on such varied foods as crayfish, amphibians, insects, and other fish"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_smallmouth-bass",
+      "targets": [
+        "fish_common-shiner"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Smallmouth Bass hunts Common Shiner.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Wikipedia: Common shiner",
+          "url": "https://en.wikipedia.org/wiki/Common_shiner",
+          "quote": "Predators of the common shiner include fish (such as the smallmouth bass"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_osprey",
+      "targets": [
+        "fish_smallmouth-bass"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Osprey hunts Smallmouth Bass.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Micropterus dolomieu (smallmouth bass)",
+          "url": "https://animaldiversity.org/accounts/Micropterus_dolomieu/",
+          "quote": "Known Predators fish (Actinopterygii) turtles (Testudines) osprey (Pandion haliaetus) kingfishers (Alcedininae)"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_belted-kingfisher",
+      "targets": [
+        "fish_smallmouth-bass"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Belted Kingfisher hunts Smallmouth Bass.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Micropterus dolomieu (smallmouth bass)",
+          "url": "https://animaldiversity.org/accounts/Micropterus_dolomieu/",
+          "quote": "Known Predators fish (Actinopterygii) turtles (Testudines) osprey (Pandion haliaetus) kingfishers (Alcedininae)"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_largemouth-bass",
+      "targets": [
+        "fish_bluegill"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "critical",
+      "notes": "Largemouth Bass hunts Bluegill.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Micropterus salmoides (largemouth bass)",
+          "url": "https://animaldiversity.org/accounts/Micropterus_salmoides/",
+          "quote": "They also feed on sunfish such as bluegill"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_largemouth-bass",
+      "targets": [
+        "fish_pumpkinseed",
+        "fish_redbreast-sunfish"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": "Largemouth Bass hunts Pumpkinseed or Redbreast Sunfish.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Micropterus salmoides (largemouth bass)",
+          "url": "https://animaldiversity.org/accounts/Micropterus_salmoides/",
+          "quote": "They also feed on sunfish such as bluegill"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_largemouth-bass",
+      "targets": [
+        "fish_banded-killifish"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Largemouth Bass hunts Banded Killifish.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Wikipedia: Banded killifish",
+          "url": "https://en.wikipedia.org/wiki/Banded_killifish",
+          "quote": "they are a food source for larger fish such as largemouth bass"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_largemouth-bass",
+      "targets": [
+        "amphibian_green-frog",
+        "amphibian_american-bullfrog"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "fulfillment": "any",
+      "strength": "incidental",
+      "notes": "Largemouth Bass hunts Green Frog or American Bullfrog.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Micropterus salmoides (largemouth bass)",
+          "url": "https://animaldiversity.org/accounts/Micropterus_salmoides/",
+          "quote": "Adults also eat microcrustacens, frogs, and other largemouth bass."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_great-blue-heron",
+      "targets": [
+        "fish_largemouth-bass"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Great Blue Heron hunts Largemouth Bass.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Micropterus salmoides (largemouth bass)",
+          "url": "https://animaldiversity.org/accounts/Micropterus_salmoides/",
+          "quote": "Young largemouth bass are targeted by great blue herons Ardea herodias"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "reptile_common-watersnake",
+      "targets": [
+        "fish_largemouth-bass"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Common Watersnake hunts Largemouth Bass.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Micropterus salmoides (largemouth bass)",
+          "url": "https://animaldiversity.org/accounts/Micropterus_salmoides/",
+          "quote": "northern water snake Nerodia sipedon"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_american-eel",
+      "targets": [
+        "fish_largemouth-bass"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "American Eel hunts Largemouth Bass.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Micropterus salmoides (largemouth bass)",
+          "url": "https://animaldiversity.org/accounts/Micropterus_salmoides/",
+          "quote": "and the American eel Anguilla rostrata"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_bald-eagle",
+      "targets": [
+        "fish_largemouth-bass"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Bald Eagle hunts Largemouth Bass.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Micropterus salmoides (largemouth bass)",
+          "url": "https://animaldiversity.org/accounts/Micropterus_salmoides/",
+          "quote": "bald eagle Haliaeetus leucocephalus"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_belted-kingfisher",
+      "targets": [
+        "fish_largemouth-bass"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Belted Kingfisher hunts Largemouth Bass.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Micropterus salmoides (largemouth bass)",
+          "url": "https://animaldiversity.org/accounts/Micropterus_salmoides/",
+          "quote": "Multiple species of kingfishers and bitterns feed on this bass"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_rock-bass",
+      "targets": [
+        "invertebrate_appalachian-brook-crayfish"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "critical",
+      "notes": "Rock Bass hunts Appalachian Brook Crayfish.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Ambloplites rupestris (rock bass)",
+          "url": "https://animaldiversity.org/accounts/Ambloplites_rupestris/",
+          "quote": "Rock bass also prey on small crustaceans like crayfish, insects such as small larvae, and smaller fish"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_rock-bass",
+      "targets": [
+        "fish_eastern-blacknose-dace",
+        "fish_common-shiner"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": "Rock Bass hunts Eastern Blacknose Dace or Common Shiner.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Ambloplites rupestris (rock bass)",
+          "url": "https://animaldiversity.org/accounts/Ambloplites_rupestris/",
+          "quote": "Rock bass also prey on small crustaceans like crayfish, insects such as small larvae, and smaller fish"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_rock-bass",
+      "targets": [
+        "insect_net-spinning-caddisfly"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Rock Bass hunts Net-spinning Caddisfly.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Ambloplites rupestris (rock bass)",
+          "url": "https://animaldiversity.org/accounts/Ambloplites_rupestris/",
+          "quote": "Rock bass also prey on small crustaceans like crayfish, insects such as small larvae, and smaller fish"
+        }
+      ]
+    },
+    {
+      "verb": "competes_with",
+      "source": "fish_rock-bass",
+      "targets": [
+        "fish_smallmouth-bass"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Rock Bass and Smallmouth Bass want the same food.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Wikipedia: Rock bass",
+          "url": "https://en.wikipedia.org/wiki/Rock_bass",
+          "quote": "Rock bass compete with smallmouth bass for food."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "reptile_common-watersnake",
+      "targets": [
+        "fish_rock-bass",
+        "fish_tessellated-darter",
+        "fish_common-shiner"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": "Common Watersnake hunts Rock Bass, Tessellated Darter or Common Shiner. Our source says fish, without naming these.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Nerodia sipedon (northern water snake)",
+          "url": "https://animaldiversity.org/accounts/Nerodia_sipedon/",
+          "quote": "They eat a variety of prey items, including amphibians (adults and tadpoles), fish (alive or dead)"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_tessellated-darter",
+      "targets": [
+        "insect_net-spinning-caddisfly"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "critical",
+      "notes": "Tessellated Darter hunts Net-spinning Caddisfly.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Wikipedia: Tessellated darter",
+          "url": "https://en.wikipedia.org/wiki/Tessellated_darter",
+          "quote": "Tessellated darters eat crustaceans and small insects when they are small, gradually shifting to larger insects as the fish get bigger."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_banded-killifish",
+      "targets": [
+        "insect_net-spinning-caddisfly",
+        "insect_ebony-jewelwing"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "fulfillment": "any",
+      "strength": "critical",
+      "notes": "Banded Killifish hunts Net-spinning Caddisfly or Ebony Jewelwing.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Wikipedia: Banded killifish",
+          "url": "https://en.wikipedia.org/wiki/Banded_killifish",
+          "quote": "The adults feed on a variety of items such as insects, nymphs, mollusks"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_belted-kingfisher",
+      "targets": [
+        "fish_banded-killifish"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Belted Kingfisher hunts Banded Killifish.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Wikipedia: Banded killifish",
+          "url": "https://en.wikipedia.org/wiki/Banded_killifish",
+          "quote": "They are also a food source for birds such as belted kingfisher"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_great-blue-heron",
+      "targets": [
+        "fish_banded-killifish"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Great Blue Heron hunts Banded Killifish.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Wikipedia: Banded killifish",
+          "url": "https://en.wikipedia.org/wiki/Banded_killifish",
+          "quote": "common merganser (Mergus merganser), and herons"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_green-heron",
+      "targets": [
+        "fish_banded-killifish"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Green Heron hunts Banded Killifish.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Wikipedia: Banded killifish",
+          "url": "https://en.wikipedia.org/wiki/Banded_killifish",
+          "quote": "common merganser (Mergus merganser), and herons"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_common-shiner",
+      "targets": [
+        "insect_net-spinning-caddisfly"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "critical",
+      "notes": "Common Shiner hunts Net-spinning Caddisfly.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Wikipedia: Common shiner",
+          "url": "https://en.wikipedia.org/wiki/Common_shiner",
+          "quote": "The common shiner eats \"terrestrial and aquatic insects, vegetation, and other fishes.\""
+        }
+      ]
+    },
+    {
+      "verb": "uses_home_made_by",
+      "source": "fish_common-shiner",
+      "targets": [
+        "fish_creek-chub"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "The creek chub builds and guards a gravel nest. Shiners lay their eggs in it too.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Wikipedia: Common shiner",
+          "url": "https://en.wikipedia.org/wiki/Common_shiner",
+          "quote": "Common shiners often spawn over the nest of a creek chub"
+        }
+      ]
     }
   ]
 }

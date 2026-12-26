@@ -441,8 +441,8 @@
     },
     {
       "id": "plant_black-willow",
-      "holds_banks": true,
       "common_name": "Black Willow",
+      "holds_banks": true,
       "latin_name": "Salix nigra",
       "form": "tree",
       "ecological_role": "producer",
@@ -4910,8 +4910,8 @@
     },
     {
       "id": "plant_box-elder",
-      "holds_banks": true,
       "common_name": "Box Elder",
+      "holds_banks": true,
       "latin_name": "Acer negundo",
       "form": "tree",
       "ecological_role": "producer",
@@ -16081,8 +16081,8 @@
     },
     {
       "id": "plant_american-sycamore",
-      "holds_banks": true,
       "common_name": "American Sycamore",
+      "holds_banks": true,
       "latin_name": "Platanus occidentalis",
       "form": "tree",
       "ecological_role": "producer",
@@ -16130,8 +16130,8 @@
     },
     {
       "id": "plant_silver-maple",
-      "holds_banks": true,
       "common_name": "Silver Maple",
+      "holds_banks": true,
       "latin_name": "Acer saccharinum",
       "form": "tree",
       "ecological_role": "producer",
@@ -16686,8 +16686,8 @@
     },
     {
       "id": "plant_river-birch",
-      "holds_banks": true,
       "common_name": "River Birch",
+      "holds_banks": true,
       "latin_name": "Betula nigra",
       "form": "tree",
       "ecological_role": "producer",
@@ -16713,8 +16713,8 @@
     },
     {
       "id": "plant_buttonbush",
-      "holds_banks": true,
       "common_name": "Buttonbush",
+      "holds_banks": true,
       "latin_name": "Cephalanthus occidentalis",
       "form": "shrub",
       "ecological_role": "producer",
@@ -16743,9 +16743,9 @@
     },
     {
       "id": "plant_american-elderberry",
-      "holds_banks": true,
       "common_name": "American Elderberry",
       "short_name": "Elderberry",
+      "holds_banks": true,
       "latin_name": "Sambucus canadensis",
       "form": "shrub",
       "ecological_role": "producer",
@@ -17185,6 +17185,363 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Hydropsyche.pellucidula.jpg",
         "author": "James K. Lindsey",
         "source_url": "https://en.wikipedia.org/wiki/Hydropsychidae"
+      }
+    },
+    {
+      "id": "plant_fragrant-water-lily",
+      "common_name": "Fragrant Water Lily",
+      "short_name": "Water Lily",
+      "latin_name": "Nymphaea odorata",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "functional_description": "A water plant with round floating leaves and large, sweet-smelling white flowers. Turtles, muskrats and beavers eat it.",
+      "habitat": [
+        "pond",
+        "lake"
+      ],
+      "behavior": [
+        "aquatic",
+        "summer_bloomer"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/2024-08-20_14_33_27_Fully_open_American_White_Water_Lily_flower_and_leaves_in_a_shallow_cove_of_Success_Lake_within_the_Colliers_Mills_Wildlife_Management_Area_in_Jackson_Township%2C_Ocean_County%2C_New_Jersey.jpg",
+        "author": "Famartin",
+        "source_url": "https://en.wikipedia.org/wiki/Nymphaea_odorata"
+      }
+    },
+    {
+      "id": "plant_spatterdock",
+      "common_name": "Spatterdock",
+      "short_name": "Yellow Pond Lily",
+      "latin_name": "Nuphar advena",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "functional_description": "A pond lily with yellow, ball-shaped flowers and large leaves that stand above the water. Wood ducks eat its seeds, and turtles eat its leaves.",
+      "habitat": [
+        "pond",
+        "marsh",
+        "river"
+      ],
+      "behavior": [
+        "aquatic",
+        "summer_bloomer"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Nuphar_advena_263442397.jpg",
+        "author": "Alex Abair",
+        "source_url": "https://en.wikipedia.org/wiki/Nuphar_advena"
+      }
+    },
+    {
+      "id": "plant_pickerelweed",
+      "common_name": "Pickerelweed",
+      "latin_name": "Pontederia cordata",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "functional_description": "A plant of shallow water with spikes of blue-violet flowers. Bumble bees visit the flowers, ducks eat the seeds, and fish hide among the stems.",
+      "habitat": [
+        "pond",
+        "marsh",
+        "streamside"
+      ],
+      "behavior": [
+        "aquatic",
+        "summer_bloomer",
+        "nectar_source"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Pontederia_cordata_4_PP.jpg",
+        "author": "Cephas",
+        "source_url": "https://en.wikipedia.org/wiki/Pontederia_cordata"
+      }
+    },
+    {
+      "id": "plant_arrow-arum",
+      "common_name": "Arrow Arum",
+      "latin_name": "Peltandra virginica",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "functional_description": "A plant of shallow water with large arrow-shaped leaves. Wood ducks and mallards eat its berries.",
+      "habitat": [
+        "swamp",
+        "pond",
+        "river"
+      ],
+      "behavior": [
+        "aquatic"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Peltandra_virginica_MA.jpg",
+        "author": "Miguel Andrade",
+        "source_url": "https://en.wikipedia.org/wiki/Peltandra_virginica"
+      }
+    },
+    {
+      "id": "plant_lizards-tail",
+      "common_name": "Lizard's Tail",
+      "latin_name": "Saururus cernuus",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "functional_description": "A plant of shady wet ground and slow water, named for its nodding spikes of white flowers. Its dense patches give wildlife cover.",
+      "habitat": [
+        "swamp",
+        "streamside",
+        "vernal_pool"
+      ],
+      "behavior": [
+        "aquatic",
+        "summer_bloomer",
+        "shade_tolerant"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Saururus_cernuus_2.jpg",
+        "author": "Eric Hunt",
+        "source_url": "https://en.wikipedia.org/wiki/Saururus_cernuus"
+      }
+    },
+    {
+      "id": "plant_coontail",
+      "common_name": "Coontail",
+      "latin_name": "Ceratophyllum demersum",
+      "form": "plant",
+      "ecological_role": "producer",
+      "functional_description": "A plant that lives underwater without roots, with bushy leaves like a raccoon's tail. Turtles and ducks eat it, and young fish hide in it.",
+      "habitat": [
+        "pond",
+        "lake",
+        "stream"
+      ],
+      "behavior": [
+        "aquatic"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Ceratophyllum_demersum_-_chiuluan_-_193786724.jpeg",
+        "author": "chiuluan",
+        "source_url": "https://en.wikipedia.org/wiki/Ceratophyllum_demersum"
+      }
+    },
+    {
+      "id": "plant_common-arrowhead",
+      "common_name": "Common Arrowhead",
+      "short_name": "Arrowhead",
+      "latin_name": "Sagittaria latifolia",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "functional_description": "A plant of shallow water with arrow-shaped leaves and white flowers, also called duck potato. Muskrats eat its tubers, and ducks eat its seeds.",
+      "habitat": [
+        "marsh",
+        "pond",
+        "streamside"
+      ],
+      "behavior": [
+        "aquatic",
+        "summer_bloomer"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Sagittaria_latifolia_%28flowers%29.jpg/960px-Sagittaria_latifolia_%28flowers%29.jpg",
+        "author": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Sagittaria_latifolia"
+      }
+    },
+    {
+      "id": "fish_smallmouth-bass",
+      "common_name": "Smallmouth Bass",
+      "latin_name": "Micropterus dolomieu",
+      "form": "fish",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "functional_description": "A strong fish of clear, rocky water that hunts by sight. Adults eat crayfish, insects and other fish.",
+      "habitat": [
+        "stream",
+        "river",
+        "lake"
+      ],
+      "behavior": [
+        "aquatic",
+        "active_hunter"
+      ],
+      "season": [
+        "year_round"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Smallmouth_Bass_%2849561724026%29.jpg",
+        "author": "USFWS Mountain Prairie",
+        "source_url": "https://en.wikipedia.org/wiki/Micropterus_dolomieu"
+      }
+    },
+    {
+      "id": "fish_largemouth-bass",
+      "common_name": "Largemouth Bass",
+      "latin_name": "Micropterus nigricans",
+      "form": "fish",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "functional_description": "A large hunter of ponds and slow water that swallows fish, frogs and crayfish whole. Until recently it shared the name Micropterus salmoides with the Florida bass.",
+      "habitat": [
+        "pond",
+        "lake",
+        "river"
+      ],
+      "behavior": [
+        "aquatic",
+        "ambush_hunter"
+      ],
+      "season": [
+        "year_round"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Largemouth_Bass_%28Micropterus_salmoides%29_June_2023_%28cropped%29.jpg",
+        "author": "USFWS Mountain Prairie",
+        "source_url": "https://en.wikipedia.org/wiki/Micropterus_nigricans"
+      }
+    },
+    {
+      "id": "fish_rock-bass",
+      "common_name": "Rock Bass",
+      "latin_name": "Ambloplites rupestris",
+      "form": "fish",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "functional_description": "A stocky, red-eyed member of the sunfish family. It eats crayfish, insect larvae and smaller fish, and the male guards the nest.",
+      "habitat": [
+        "stream",
+        "river",
+        "lake"
+      ],
+      "behavior": [
+        "aquatic",
+        "ambush_hunter"
+      ],
+      "season": [
+        "year_round"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Rock_Bass.jpg",
+        "author": "Illustration by Ted Walke for the Pennsylvania Fish & Boat Commission",
+        "source_url": "https://en.wikipedia.org/wiki/Ambloplites_rupestris"
+      }
+    },
+    {
+      "id": "fish_tessellated-darter",
+      "common_name": "Tessellated Darter",
+      "latin_name": "Etheostoma olmstedi",
+      "form": "fish",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "functional_description": "A small, sand-colored fish of the stream bed. It eats small water insects, and the males guard nests of eggs, sometimes including another male's.",
+      "habitat": [
+        "stream",
+        "river"
+      ],
+      "behavior": [
+        "aquatic"
+      ],
+      "season": [
+        "year_round"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Tesselated_darter_%28Etheostoma_olmstedi%29.jpg",
+        "author": "Painting by Ellen Edmonson",
+        "source_url": "https://en.wikipedia.org/wiki/Etheostoma_olmstedi"
+      }
+    },
+    {
+      "id": "fish_banded-killifish",
+      "common_name": "Banded Killifish",
+      "short_name": "Killifish",
+      "latin_name": "Fundulus diaphanus",
+      "form": "fish",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "functional_description": "A small striped fish of shallow, slow water. It eats insects, including mosquito larvae, and feeds herons, kingfishers and bass.",
+      "habitat": [
+        "stream",
+        "pond",
+        "lake"
+      ],
+      "behavior": [
+        "aquatic",
+        "social"
+      ],
+      "season": [
+        "year_round"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Fundulus_diaphanus_RR_08-11-19_0560_%2848532888296%29.jpg",
+        "author": "Smithsonian Environmental Research Center",
+        "source_url": "https://en.wikipedia.org/wiki/Fundulus_diaphanus"
+      }
+    },
+    {
+      "id": "fish_common-shiner",
+      "common_name": "Common Shiner",
+      "latin_name": "Luxilus cornutus",
+      "form": "fish",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "functional_description": "A silvery minnow of streams. It often lays its eggs over the nest a creek chub has built.",
+      "habitat": [
+        "stream",
+        "river"
+      ],
+      "behavior": [
+        "aquatic",
+        "social"
+      ],
+      "season": [
+        "year_round"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Common_Shiner_%28Luxilus_cornutus%29_Breeding_Male_%2851758080652%29.jpg",
+        "author": "USFWS Mountain Prairie",
+        "source_url": "https://en.wikipedia.org/wiki/Luxilus_cornutus"
       }
     }
   ]

@@ -1,0 +1,73 @@
+# What the player can do: an audit
+
+A review and a proposal, December 2026. Nothing proposed here is built. `game-design.md` has the rules as they are.
+
+## What there is now
+
+Nine moves, besides ending the turn. "Used" is the share of 90 daily games in which the computer's best-found game used the move. It looks for points, not fun, and it isn't a study of players.
+
+| Move | Effort | Answers | Used |
+|---|---|---|---|
+| Add a species | varies | Everything | Always |
+| New cards | 1 | A bad hand | Not measured |
+| Invite volunteers | 6, 9, 12 | Too little effort | 98% |
+| Reduce the herd | 3 | Deer | 69% |
+| Brush wall | 4 | Deer | 36% |
+| Fence a plant | 1 | Deer | 26% |
+| Yearly hunt | 7 | Deer | **0%** |
+| Pull out an invasive plant | 2 and up | Invasive plants | Not measured |
+| Get ready for flood or drought | 3 | Setback | 2 of the 56 days with one |
+
+A living bank of trees, which is a result of what you plant rather than a move, stood at the end of 8 of the 14 flood days.
+
+## What that shows
+
+1. **Four of the nine answer deer.** Pests, drought and blight have no move of their own except paying before a drought.
+2. **Almost every move stops something bad.** Only adding a species makes something good happen, and that is picking a card.
+3. **Two moves are close to dead.** The yearly hunt costs too much to pay back in 16 turns, though it may suit the long game. Paying to be ready gives up a 10-point bonus.
+4. **Volunteers are not a choice.** Nearly every good game takes them.
+5. **Nothing changes the land.** Real restoration is mostly that: water, wood, soil and mowing.
+
+## Proposed: moves that make a place, not only defend it
+
+Each one changes a condition, and the change is what helps species. None is a new system: each uses links or habitats already in the data. Costs would be set by simulation.
+
+| Move | What it would do | Uses | Ready? |
+|---|---|---|---|
+| **Put up a nest box** | Stands in for a woodpecker hole for one bird that needs one | The `uses_home_made_by` links | Data is there. Check which birds use boxes |
+| **Leave dead wood** | Woodpeckers, salamanders and fungi find food and cover | Needs a list of what uses dead wood, with sources | Needs data |
+| **Dig a pond** | Pond species feel at home on any land | The `pond` habitat, 38 species in the deck | Data is there |
+| **Stop mowing** | Meadow plants come up by themselves for a few turns | The `field` and `meadow` habitats | Data is there. Needs a source |
+| **Release beetles** | Slows the hemlock woolly adelgid, as the state does [K16] | The pest rules | Only for that pest |
+
+**And tidy what exists**
+- Show the yearly hunt only in the long game, or make it cheaper
+- Make getting ready for a drought something you see, such as mulch or shade, instead of a payment
+- Keep to about six buttons at a time: show a move only on days when it can matter
+
+**Order**: nest box first, as it is small and tests the idea. Then the pond, which gives the new water plants and fish a place on any day.
+
+[K16] is in [`knowledge/sources.md`](knowledge/sources.md). Soil, stream repair and mowing are not covered there yet and need sources before they are built.
+
+## Later: a mode where species come by themselves
+
+You never pick an animal. You plant, dig, leave wood and manage deer, and species turn up when the place suits them. It fits the promise in `game-plan.md`: *you don't collect animals, you make a place they choose*.
+
+**How a turn could go**
+1. You spend effort on land and plants only
+2. At the end of the turn, up to two species arrive from those whose needs are met
+3. Some leave when their needs stop being met, as today
+4. Two or three silhouettes show who is close, and the one thing each still lacks: "Wood duck: needs a tree hole"
+
+**What we already have**: what each animal needs, how many there is room for, leaving, and the daily puzzle. The long game already runs without an end.
+
+**What is missing**: conditions other than food, homes and habitat (dead wood, open water, mowing), and an order of arrival that feels fair rather than random.
+
+**The main risk** is waiting without knowing why. The silhouettes are what prevents it, so they come first.
+
+**Undecided**
+- Should invasive species also come by themselves when the ground is bare or deer are many? It is true to life, and makes trouble something you caused
+- Is chance involved, or does a species always come when its needs are met? Always is easier to learn from
+- Points, or a field journal of who came?
+
+**A cheap test**: a beta switch on the long game that hides animal cards and lets animals arrive, using today's rules and moves. If it is fun with only plants, the new moves will make it better. If not, we learn that before building them.
