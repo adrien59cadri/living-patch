@@ -1,3 +1,4 @@
+import { WATER } from './water';
 import {
   DAM_HOLDS, HOLES_HOLD, isWet,
   COVER_POINTS, HELD_BONUS, HUNT_KEEPS, WALL_TURNS, KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, STEP_POINTS, THREATENED_BONUS, THRIVING_AT, THRIVING_BONUS, WISH_BONUS,
@@ -140,7 +141,8 @@ function noteOn(board: Board, before: GameState, after: GameState, move: Move): 
     case 'hunt': return `The hunt takes deer every turn until ${HUNT_KEEPS} are left`;
     case 'volunteer': return `You now gain ${incomeOf(board, after)} effort a turn`;
     case 'protect': return setbackOf(board, before).setback.protect!.done.replace(/\.$/, '');
-    case 'dam': return isWet(before) ? `The dam holds for ${DAM_HOLDS} more turns` : `The ground gets wet. Plants of dry ground have less room, and life of wet ground feels at home`;
+    case 'drain': return `This is now a ${WATER[after.water!].name.toLowerCase()}`;
+    case 'dam': return after.water !== undefined ? `This is now a ${WATER[after.water].name.toLowerCase()}` : isWet(before) ? `The dam holds for ${DAM_HOLDS} more turns` : `The ground gets wet. Plants of dry ground have less room, and life of wet ground feels at home`;
     case 'pond': return `Pond life feels at home now${board.pondLife!.length > 0 ? `, and ${board.pondLife!.length} new species are among your cards` : ''}`;
     case 'goOn': return 'The land has room for more now';
     case 'swap': return 'All cards swapped for new ones';
@@ -183,7 +185,8 @@ function titleOf(board: Board, move: Move, before: GameState): string {
     case 'hunt': return 'Arranged a yearly hunt';
     case 'volunteer': return 'Invited volunteers';
     case 'protect': return setbackOf(board, before).setback.protect!.label;
-    case 'dam': return isWet(before) ? 'Mended the dam' : 'Dammed the creek';
+    case 'drain': return 'Let some water out';
+    case 'dam': return before.water !== undefined ? 'Raised the water' : isWet(before) ? 'Mended the dam' : 'Dammed the creek';
     case 'pond': return 'Dug a pond';
     case 'goOn': return 'Went on to the second chapter';
     case 'swap': return 'Swapped all cards';

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AWAY_COST, BITE, COMES_AT, COMES_AT_AWAY, COME_AT_ONCE, COST_PER_STEP, COVER_POINTS, CULL_COST, CULL_SIZE, DECK_SIZE, DRIVES_PEST_OUT, EATERS_PER_MEAL, EFFORT_PER_TURN, FENCE_COST, FOOD_EACH,
-  HELD_BONUS, HERD_EATS, HUNT_COST, HUNT_KEEPS, KEYSTONE_LINKS, LIVING_BANK, LONG_DECK_SIZE, LONG_INVADER_EVERY, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, BOX_COST, BEAVERS_DAM, DAM_COST, DAM_HOLDS, MEND_COST, ROOM_TOO_WET, HOLES_HOLD, POND_COST, STANDS_AFTER, STANDS_WITH, MIN_CHOICES, MOST_COVER, NEARBY, NEW_ANIMALS, NEW_PLANTS,
+  HELD_BONUS, HERD_EATS, HUNT_COST, HUNT_KEEPS, KEYSTONE_LINKS, LIVING_BANK, LONG_DECK_SIZE, LONG_INVADER_EVERY, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, BOX_COST, BEAVERS_DAM, RAISE_COST, DRAIN_COST, DAM_COST, DAM_HOLDS, MEND_COST, ROOM_TOO_WET, HOLES_HOLD, POND_COST, STANDS_AFTER, STANDS_WITH, MIN_CHOICES, MOST_COVER, NEARBY, NEW_ANIMALS, NEW_PLANTS,
   PILLAR_BONUS, PILLAR_LINKS, PROTECT_COST, REGROWS_AFTER, ROOM, ROOM_AWAY, ROW_SIZE, RUNAWAY_AT, RUNAWAY_BITE, STARTING_EFFORT, STEP_POINTS, SWAP_COST, THREATENED_BONUS, THRIVING_AT,
   THRIVING_BONUS, TURNS, VOLUNTEER_COST, WALL_COST, WALL_TURNS, WILD_EFFORT_PER_TURN, WISH_BONUS,
 } from '../lib/game';
@@ -91,6 +91,11 @@ export default function HowToPlayPage() {
             <strong>Dams</strong> make the ground wet. Life of wet ground then feels at home and a drought does no harm, but plants of dry ground have room for only {ROOM_TOO_WET}. {BEAVERS_DAM} beavers
             build a dam by themselves and keep it up. In chapter 2 you can build one for {DAM_COST} effort. It washes out after {DAM_HOLDS} turns unless you mend it for {MEND_COST}. There is no dam in the marsh.
           </p>
+          <p>
+            <strong>The Beaver pond</strong> is a place of its own. You start behind an old dam, and the land can go from pond to marsh, wet meadow and meadow. If the dam breaks, most of the
+            water leaves at once, and pond life with it. {BEAVERS_DAM} beavers mend it by themselves and raise the water again, so keep them fed. Without them you can mend it, raise the water a step for {RAISE_COST}, or
+            let it out a step at a time for {DRAIN_COST} and grow a meadow instead. Chapter 1 counts only species that can live there with the water there is.
+          </p>
         </Mode>
         <Mode name={<>Let them come <span className="font-normal text-stone-600">· beta</span></>} goal="make a place animals choose. Wishes count here too.">
           <p>
@@ -172,7 +177,7 @@ export default function HowToPlayPage() {
             them, {DRIVES_PEST_OUT} drive them out. Without their tree they never settle.
           </li>
           <li>
-            <strong>Setbacks</strong> are announced from the start. You can get ready for a flood or a drought for {PROTECT_COST}. Against a flood you can instead plant a living
+            <strong>Setbacks</strong> are announced from the start. You can get ready for a flood, a drought or a dam break for {PROTECT_COST}. Against a flood you can instead plant a living
             bank: {LIVING_BANK} kinds of streamside trees or shrubs, such as black willow or buttonbush.
             <ul className="mt-1 space-y-1">
               {Object.values(SETBACKS).map(({ id, icon, name, does }) => <li key={id}>{icon} <strong>{name}</strong>: {does}.</li>)}

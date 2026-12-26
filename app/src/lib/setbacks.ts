@@ -1,4 +1,5 @@
 import type { Species } from '../types';
+import { POND, afterBreak, fitAt } from './water';
 import { belongsIn, onlyIn, settingById } from './settings';
 import type { SetbackId } from '../../../pack-tools/lib/vocabulary';
 
@@ -20,12 +21,19 @@ export interface Setback {
   took: string;
   /** Which plants it takes. Left out for the blight, which takes the plant most animals rely on */
   hits?: (species: Species) => boolean;
+  /** Takes animals as well, when the ground they live on goes */
+  hitsAnimals?: true;
   /** What a player can pay for to stop it */
   protect?: { label: string; done: string };
 }
 
 /** What a drought does while a dam holds water back */
 export const WATERED_DROUGHT = { does: 'finds water behind the dam, and does no harm', hits: () => false, protect: undefined };
+
+/** What a break does while enough beavers live here */
+export const MENDED_BREAK = { does: 'is mended by your beavers overnight, and does no harm', hits: () => false, protect: undefined };
+/** And when there is no water left to lose */
+export const EMPTY_BREAK = { does: 'finds no water left to let out', hits: () => false, protect: undefined };
 
 const creek = settingById('creek');
 
@@ -48,5 +56,13 @@ export const SETBACKS: Record<SetbackId, Setback> = {
     risk: 'A drought would kill it', took: 'dried out in the drought',
     hits: s => onlyIn(s.habitat, creek),
     protect: { label: 'Store water', done: 'You have stored water, so the drought will do no harm.' },
+  },
+  dam_break: {
+    id: 'dam_break', name: 'Dam break', icon: '🌧️',
+    does: 'lets out most of the water, and what lives in it goes too',
+    risk: 'Would go if the dam broke', took: 'could not stay when the water went',
+    // From a full pond. Later in a game it depends on the water there is: see setbackOf
+    hits: s => fitAt(s, afterBreak(POND)) === 'none', hitsAnimals: true,
+    protect: { label: 'Mend the dam', done: 'You mended the dam, so it will hold.' },
   },
 };

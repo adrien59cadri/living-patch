@@ -7,10 +7,12 @@ export type SettingId = Land;
 export interface Setting { id: SettingId; name: string; icon: string; habitats: Set<string> }
 
 const landsOf = (habitat: string): readonly Land[] => HABITATS[habitat as Habitat]?.lands ?? [];
-const setting = (id: Land, name: string, icon: string): Setting =>
-  ({ id, name, icon, habitats: new Set(Object.keys(HABITATS).filter(h => landsOf(h).includes(id))) });
+const setting = (id: Land, name: string, icon: string, like: Land[] = [id]): Setting =>
+  ({ id, name, icon, habitats: new Set(Object.keys(HABITATS).filter(h => landsOf(h).some(land => like.includes(land)))) });
 
-export const SETTINGS: Setting[] = [setting('woods', 'Woods', '🌳'), setting('meadow', 'Meadow', '🌾'), setting('creek', 'Creek', '💧'), setting('marsh', 'Marsh', '🪷')];
+export const SETTINGS: Setting[] = [setting('woods', 'Woods', '🌳'), setting('meadow', 'Meadow', '🌾'), setting('creek', 'Creek', '💧'), setting('marsh', 'Marsh', '🪷'),
+  // Water one day and grass another, so life of both is dealt
+  setting('beaver_pond', 'Beaver pond', '🦫', ['creek', 'meadow'])];
 
 const isKnown = (habitat: string) => landsOf(habitat).length > 0;
 

@@ -2,7 +2,7 @@
  * What is real behind each part of the game, for those who want to know. Every fact has a source that was
  * checked, and every lesson says what the game makes up. Shown only when asked for.
  */
-export type LessonId = 'deer' | 'invasive' | 'pest' | 'runaway' | 'flood' | 'drought' | 'blight' | 'volunteers' | 'pond' | 'dam' | 'boxes' | 'keystone' | 'foodweb';
+export type LessonId = 'deer' | 'invasive' | 'pest' | 'runaway' | 'flood' | 'drought' | 'dam_break' | 'blight' | 'volunteers' | 'pond' | 'dam' | 'boxes' | 'keystone' | 'foodweb';
 
 export interface Lesson {
   icon: string;
@@ -103,6 +103,22 @@ export const LESSONS: Record<LessonId, Lesson> = {
     real: ['It happens here: southeastern Pennsylvania was under a drought watch in autumn 2024.', 'Plants that only grow on wet ground have the most to lose.'],
     game: 'A real drought harms more than wetland plants, and not all of them. Here it goes by where each plant grows.',
     sources: [{ title: 'National Weather Service: drought statement, November 2024', url: 'https://www.weather.gov/media/phi/DGT/DGT_PHI_11012024.pdf' }],
+  },
+  dam_break: {
+    icon: '🌧️',
+    title: 'When a beaver dam gives way',
+    real: [
+      'Beavers mend their dam all the time. The Pennsylvania Game Commission says an abandoned one may last several years, until it gives way in the spring thaw or after long, hard rain.',
+      'Most of the water then drains off. Grass grows in the rich soil first, and berry bushes and shrubs later.',
+      'At a beaver pond in Alabama, a meadow of soft rush covered the whole pond within a year of the last break. Alders moved in after it.',
+      'In time it can turn back into woodland, until beavers return.',
+    ],
+    game: 'A pond drains in one night here, and what grows where goes by each species\' own data. How often a dam breaks and how fast beavers rebuild are game rules. No study we found counts what grows after a dam breaks in Pennsylvania.',
+    sources: [
+      { title: 'Pennsylvania Game Commission: beaver', url: 'https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/beaver' },
+      { title: 'Penn State: the life of a pond', url: 'https://www.psu.edu/news/research/story/life-pond' },
+      { title: 'University of Alabama: a wetland after its beaver dam failed', url: 'https://twe.as.ua.edu/?p=15' },
+    ],
   },
   blight: {
     icon: '🍂',

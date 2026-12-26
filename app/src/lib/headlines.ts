@@ -1,3 +1,4 @@
+import { WATER } from './water';
 import { countOf, dangersOf, isPlant, isWet, nameOf, setbackOf } from './game';
 import type { Board, GameState } from './game';
 import { chainGroups, listed } from './points';
@@ -54,7 +55,9 @@ export function headlinesOf(board: Board, before: GameState, after: GameState): 
   const thinned: Headline[] = thinner.length > 0 && nearlyGone.length === 0 ? [{ icon: '📉', tone: 'calm', text: `Fewer ${listed(thinner)} than before` }] : [];
 
   const stands: Headline[] = after.long?.stood === after.turn && !before.long!.stood ? [{ icon: '🌳', tone: 'good', text: 'Your patch stands on its own' }] : [];
-  const water: Headline[] = isWet(after) && !isWet(before) ? [{ icon: '🦫', tone: 'warn', text: 'Beavers dammed the creek. The ground is getting wet' }]
+  const steps = (after.water ?? 0) - (before.water ?? 0);
+  const water: Headline[] = steps !== 0 ? [{ icon: steps > 0 ? '🦫' : '💧', tone: 'warn', text: `${steps > 0 ? 'Your beavers raised the water' : 'The dam gave way'}. This is now a ${WATER[after.water!].name.toLowerCase()}` }]
+    : isWet(after) && !isWet(before) ? [{ icon: '🦫', tone: 'warn', text: 'Beavers dammed the creek. The ground is getting wet' }]
     : isWet(before) && !isWet(after) ? [{ icon: '💧', tone: 'warn', text: 'The dam washed out. The ground is drying' }] : [];
   const all = [...stands, ...water, ...losses, ...arrived, ...nearlyGone, ...wish, ...arrivals, ...weathered, ...beaten, ...spread, ...thinned];
   if (all.length === 0) {

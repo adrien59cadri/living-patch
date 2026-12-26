@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { isTooWet, lacksBox, linkWords, isUnhunted, setbackOf, SWAP_COST, THREATENED_BONUS, blockerOf, canAdd, canDo, canLive, costOf, incomeOf, isKeystone, isThreatened, linksOf, lostNext, missingFor, movesOnNext, nameOf, pestEatenBy, unlockedBy, wouldBeHit } from '../../lib/game';
+import { groundNote, lacksBox, linkWords, isUnhunted, setbackOf, SWAP_COST, THREATENED_BONUS, blockerOf, canAdd, canDo, canLive, costOf, incomeOf, isKeystone, isThreatened, linksOf, lostNext, missingFor, movesOnNext, nameOf, pestEatenBy, unlockedBy, wouldBeHit } from '../../lib/game';
 import type { Board, GameState } from '../../lib/game';
 import { ACTION_STYLE } from './actionStyle';
 import { Photo } from './Photo';
@@ -115,7 +115,7 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd }: Props) {
                   {wish?.kind === 'bring' && wish.id === id && <span className="font-medium text-amber-800">✨ Your wish. </span>}
                   {isKeystone(board, id) && <span className="font-medium text-emerald-800">Keystone. </span>}
                   {isThreatened(board.speciesById.get(id)!) && <span className="font-medium text-amber-800">Threatened +{THREATENED_BONUS}. </span>}
-                  {isTooWet(board, state, id) && <span className="font-medium text-amber-800">💧 Likes it drier. </span>}
+                  {groundNote(board, state, id) && <span className="font-medium text-amber-800">💧 {groundNote(board, state, id)}. </span>}
                   {wouldBeHit(board, state, id) && <span className="font-medium text-amber-800">{setback.icon} {setback.risk}. </span>}
                   {board.browsed.get(id) && <span className="font-medium text-amber-800">🦌 Deer like it. </span>}
                   {shortReason(board, state, id)}

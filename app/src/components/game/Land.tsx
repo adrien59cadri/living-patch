@@ -1,4 +1,5 @@
-import { BEAVERS_DAM, BITE, damBuilders, likesDryGround, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, POND_COST, RUNAWAY_BITE, wantBox } from '../../lib/game';
+import { MEADOW, POND, WATER } from '../../lib/water';
+import { leftDry, BEAVERS_DAM, BITE, damBuilders, likesDryGround, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, POND_COST, RUNAWAY_BITE, wantBox } from '../../lib/game';
 import { ACTION_STYLE } from './actionStyle';
 import { LearnMore } from './LearnMore';
 import type { LessonId } from '../../lib/lessons';
@@ -162,6 +163,25 @@ function tilesFor(board: Board, state: GameState): Tile[] {
     });
   }
   const beavers = damBuilders(board, state);
+  if (state.water !== undefined) {
+    const { water } = state;
+    const dry = priceOf(board, state, { type: 'drain' }) === null ? [] : leftDry(board, state, water - 1);
+    // What this place is about, so it comes before the rest
+    tiles.unshift({
+      key: 'water',
+      lesson: 'dam_break',
+      icon: WATER[water].icon,
+      title: `${WATER[water].name}${beavers > 0 ? ` · ${beavers} beaver${beavers === 1 ? '' : 's'}` : ''}`,
+      text: beavers >= BEAVERS_DAM ? (water < POND ? 'Your beavers are raising the dam' : 'Your beavers keep the dam up')
+        : beavers > 0 ? `${BEAVERS_DAM} beavers would look after the dam`
+        : water === MEADOW ? 'The creek runs free, and the ground is dry' : 'An old dam, and no beavers to mend it',
+      note: dry.length > 0 ? `Without this much water, ${dry.length} species would go` : undefined,
+      actions: [
+        ...(priceOf(board, state, { type: 'dam' }) !== null ? [{ label: 'Raise the water', move: { type: 'dam' } as const }] : []),
+        ...(priceOf(board, state, { type: 'drain' }) !== null ? [{ label: 'Let some out', move: { type: 'drain' } as const }] : []),
+      ],
+    });
+  }
   const damPrice = priceOf(board, state, { type: 'dam' });
   const until = state.long?.damUntil;
   if (board.wetLife && (until !== undefined || damPrice !== null || beavers > 0)) {

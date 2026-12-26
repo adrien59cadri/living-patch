@@ -1,4 +1,5 @@
-import { STANDS_AFTER, nextArrival, setbackOf, TURNS, isOver, starsFor } from '../../lib/game';
+import { WATER } from '../../lib/water';
+import { standsAtNow, STANDS_AFTER, nextArrival, setbackOf, TURNS, isOver, starsFor } from '../../lib/game';
 import type { Board, GameState, Goal } from '../../lib/game';
 
 export interface Gain { points: number; label: string | null; key: number }
@@ -29,11 +30,12 @@ export function ScoreBar({ board, state, goal, total, best, gain }: Props) {
   // A long game shows the turns just played and those ahead
   const from = state.long ? Math.max(0, state.turn - 3) : 0;
   const { setback, strikes } = setbackOf(board, state);
+  const standsAt = standsAtNow(board, state);
   return (
     <div className="sticky top-[49px] z-[9] -mx-4 border-b border-stone-200 bg-stone-50 px-4 py-2">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <p className="text-sm font-medium text-stone-800">{isOver(state) ? (state.long ? 'Chapter 1 complete' : 'Finished') : `${state.long?.wentOn ? 'Chapter 2 · ' : ''}Turn ${state.turn + 1}${state.long ? '' : ` of ${TURNS}`}`}<span className="font-normal text-stone-600"> · {board.setting.icon} {board.setting.name}</span></p>
+          <p className="text-sm font-medium text-stone-800">{isOver(state) ? (state.long ? 'Chapter 1 complete' : 'Finished') : `${state.long?.wentOn ? 'Chapter 2 · ' : ''}Turn ${state.turn + 1}${state.long ? '' : ` of ${TURNS}`}`}<span className="font-normal text-stone-600"> · {(state.water === undefined ? board.setting : WATER[state.water]).icon} {(state.water === undefined ? board.setting : WATER[state.water]).name}</span></p>
           <div aria-hidden="true" className="mt-1 flex items-center gap-1">
             {Array.from({ length: TURNS }, (_, n) => {
               const i = from + n;
@@ -68,14 +70,14 @@ export function ScoreBar({ board, state, goal, total, best, gain }: Props) {
       {goal && <div aria-hidden="true" className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-stone-200">
         <div className="h-full rounded-full bg-amber-500 motion-safe:transition-[width] duration-500" style={{ width: `${Math.min(100, (total / full) * 100)}%` }} />
       </div>}
-      {board.standsAt !== undefined && !state.long?.stood && (
+      {standsAt !== undefined && !state.long?.stood && (
         <div className="mt-1.5">
           <div aria-hidden="true" className="h-1.5 overflow-hidden rounded-full bg-stone-200">
-            <div className="h-full rounded-full bg-emerald-600 motion-safe:transition-[width] duration-500" style={{ width: `${Math.min(100, (state.patch.length / board.standsAt) * 100)}%` }} />
+            <div className="h-full rounded-full bg-emerald-600 motion-safe:transition-[width] duration-500" style={{ width: `${Math.min(100, (state.patch.length / standsAt) * 100)}%` }} />
           </div>
           <p className="mt-0.5 text-xs text-stone-600">
-            {state.patch.length < board.standsAt
-              ? `Chapter 1: ${state.patch.length} of ${board.standsAt} species`
+            {state.patch.length < standsAt
+              ? `Chapter 1: ${state.patch.length} of ${standsAt} species`
               : `Chapter 1: ${Math.min(STANDS_AFTER, state.turn - state.long!.lastLoss)} of ${STANDS_AFTER} turns without a loss`}
           </p>
         </div>
