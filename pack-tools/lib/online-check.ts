@@ -29,6 +29,10 @@ export function wordsOf(html: string): string {
   return $.root().text();
 }
 
+/** Some sites answer a script with a line such as "Request unsuccessful" instead of the page, and call it a success */
+export const isBlocked = (text: string) =>
+  normalise(text).length < 150 || (text.length < 3000 && /incapsula|captcha|access denied|are you a robot|enable javascript/i.test(text));
+
 /** Is the quote there, word for word? An ellipsis stands for words left out. */
 export function hasQuote(page: string, quote: string): boolean {
   const text = normalise(page);

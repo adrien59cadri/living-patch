@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { hasQuote, isSpeciesName, iucnIn, judgeName, wordsOf } from '../../lib/online-check.js';
+import { hasQuote, isBlocked, isSpeciesName, iucnIn, judgeName, wordsOf } from '../../lib/online-check.js';
 
 describe('finding a quote', () => {
   const page = wordsOf('<p>Black Bears forage on the <i>flowering spikes</i><sup class="reference">[3]</sup> — after hibernation.</p><script>var no = "secret words"</script>');
@@ -16,6 +16,13 @@ describe('finding a quote', () => {
     expect(hasQuote(page, 'Black Bears eat the flowering spikes')).toBe(false);
     expect(hasQuote(page, 'secret words')).toBe(false);
     expect(hasQuote(page, '…')).toBe(false);
+  });
+});
+
+describe('a page that is not the page', () => {
+  it('is told from a real one', () => {
+    expect(isBlocked('Request unsuccessful. Incapsula incident ID: 2215-42')).toBe(true);
+    expect(isBlocked('Yellow-banded bumble bees visit goldenrod in the fall. '.repeat(10))).toBe(false);
   });
 });
 

@@ -3,7 +3,7 @@
 /**
  * Checks the data against the outside world. Changes nothing. Exits with 1 when something is wrong.
  *
- *   npm run check:online                      # everything (about 6 minutes the first time)
+ *   npm run check:online                      # everything (about 8 minutes the first time)
  *   npm run check:online -- quotes names      # only some: quotes, names, ranges, status
  *   npm run check:online -- --changed main    # quotes: only those that are not in that branch or commit
  *   npm run check:online -- --fresh           # do not use pages kept from an earlier run (they last 30 days)
@@ -22,7 +22,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import chalk from 'chalk';
 import { loadDataset } from '../lib/dataset.js';
-import { PLACES, claimsOf, hasQuote, isSpeciesName, iucnIn, judgeName, wordsOf } from '../lib/online-check.js';
+import { PLACES, claimsOf, hasQuote, isBlocked, isSpeciesName, iucnIn, judgeName, wordsOf } from '../lib/online-check.js';
 import type { Finding, GbifMatch } from '../lib/online-check.js';
 import { delay } from '../lib/rate-limiter.js';
 import { userAgent } from '../lib/wikipedia-scraper.js';
@@ -90,6 +90,7 @@ async function read(url: string): Promise<{ text: string; asked: boolean }> {
       throw new Error('is a PDF, and pdftotext (poppler-utils) could not read it');
     }
   } else text = wordsOf(body.toString('utf-8'));
+  if (isBlocked(text)) throw new Error('sent no real page. It may shut out scripts: look at it in a browser');
   fs.mkdirSync(cacheDir, { recursive: true });
   fs.writeFileSync(file, text);
   return { text, asked: true };
