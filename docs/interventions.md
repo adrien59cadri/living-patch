@@ -16,7 +16,7 @@ Nine moves, besides ending the turn. "Used" is the share of 90 daily games in wh
 | Fence a plant | 1 | Deer | 26% |
 | Yearly hunt | 7 | Deer | **0%** |
 | Pull out an invasive plant | 2 and up | Invasive plants | Not measured |
-| Get ready for flood or drought | 3 | Setback | 2% (3% of the days with one) |
+| Get ready for flood or drought | 3 | Setback | 2 of the 56 days with one |
 
 A living bank of trees, which is a result of what you plant rather than a move, stood at the end of 8 of the 14 flood days.
 
