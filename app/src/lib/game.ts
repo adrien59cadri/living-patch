@@ -66,6 +66,10 @@ const THREATENED = new Set(['VU', 'EN', 'CR']);
 export const THREATENED_BONUS = 2;
 export const HELD_BONUS = 10;
 export const WISH_BONUS = 10;
+/** A species with this many links in the patch is one of its pillars. A keystone species needs fewer */
+export const PILLAR_LINKS = 5;
+export const KEYSTONE_LINKS = 3;
+export const PILLAR_BONUS = 3;
 /** Points for a plant, a plant eater, a hunter, and a hunter of hunters */
 export const STEP_POINTS = [0, 2, 5, 9];
 /** Share of the best score found that earns one, two and three stars */
@@ -135,7 +139,7 @@ export interface GameState {
   fenced: string[];
   /** Each adds 1 effort a turn */
   volunteers: number;
-  lost: { id: string; reason: string }[];
+  lost: Loss[];
   /** The player has paid to stop the setback */
   isProtected: boolean;
   /** The setback struck, nothing was done to stop it, and no animal left */
@@ -150,12 +154,21 @@ export type Move =
   | { type: 'add' | 'pull' | 'fence'; id: string }
   | { type: 'swap' | 'cull' | 'volunteer' | 'protect' | 'end' };
 
+export interface Loss {
+  id: string;
+  reason: string;
+  /** For an animal that left: what it depended on, which went first */
+  after?: string[];
+}
+
 export interface Score {
   total: number;
   species: number;
   /** Points for each species' step in its food chain */
   chain: number;
   links: number;
+  /** Species that many others here are linked to */
+  pillars: number;
   threatened: number;
   held: boolean;
   wished: boolean;
@@ -516,15 +529,31 @@ export function chainSteps(board: Board, patch: string[]): Map<string, number> {
   return new Map([...foodChains(board, patch)].map(([id, chain]) => [id, chain.length - 1]));
 }
 
+export const isKeystone = (board: Board, id: string) => board.speciesById.get(id)!.is_keystone === true;
+export const linksToBePillar = (board: Board, id: string) => (isKeystone(board, id) ? KEYSTONE_LINKS : PILLAR_LINKS);
+
+/** The species of a patch that many others are linked to. */
+export const pillarsOf = (board: Board, patch: string[]): Set<string> =>
+  new Set(patch.filter(id => linksOf(board, patch, id).length >= linksToBePillar(board, id)));
+
 /** The score of a patch by itself, or of a whole game with what else counts. */
 export function scoreOf(board: Board, patch: string[], { held = false, wished = false, cover = {} }: Partial<Pick<GameState, 'held' | 'wished' | 'cover'>> = {}): Score {
   const here = new Set(patch);
-  const links = board.links.filter(l => here.has(l.from) && here.has(l.to)).length;
+  let links = 0;
+  const linksEach = new Map<string, number>();
+  for (const { from, to } of board.links) {
+    if (!here.has(from) || !here.has(to)) continue;
+    links += 1;
+    linksEach.set(from, (linksEach.get(from) ?? 0) + 1);
+    linksEach.set(to, (linksEach.get(to) ?? 0) + 1);
+  }
+  let pillars = 0;
+  for (const [id, count] of linksEach) if (count >= linksToBePillar(board, id)) pillars += 1;
   const threatened = patch.filter(id => isThreatened(board.speciesById.get(id)!)).length;
   const chain = [...chainSteps(board, patch).values()].reduce((sum, step) => sum + STEP_POINTS[step], 0);
   const spread = Object.values(cover).reduce((sum, c) => sum + c, 0);
-  const total = chain + links + threatened * THREATENED_BONUS + (held ? HELD_BONUS : 0) + (wished ? WISH_BONUS : 0) - spread * COVER_POINTS;
-  return { species: patch.length, chain, links, threatened, held, wished, cover: spread, total };
+  const total = chain + links + pillars * PILLAR_BONUS + threatened * THREATENED_BONUS + (held ? HELD_BONUS : 0) + (wished ? WISH_BONUS : 0) - spread * COVER_POINTS;
+  return { species: patch.length, chain, links, pillars, threatened, held, wished, cover: spread, total };
 }
 
 /** The wish of this patch in words, and how it is going. */
@@ -614,12 +643,31 @@ export function smotheredNext(board: Board, state: GameState): { id: string; by:
     state.patch.filter(id => by.targets.includes(id)).slice(0, state.cover[by.species.id] ?? 0).map(id => ({ id, by })));
 }
 
+/** Who here would have to leave, sooner or later, without these species. */
+export function dependOn(board: Board, patch: string[], ids: string[]): string[] {
+  let left = patch.filter(p => !ids.includes(p));
+  for (;;) {
+    const staying = left.filter(p => unmetNeeds(board, left, p).length === 0);
+    if (staying.length === left.length) return patch.filter(p => !ids.includes(p) && !left.includes(p));
+    left = staying;
+  }
+}
+
+/** Everything that goes when this turn ends, if nothing more is done about it. */
+export function lostNext(board: Board, state: GameState): string[] {
+  const now = new Set([...eatenNext(board, state), ...smotheredNext(board, state).map(s => s.id)]);
+  const struck = state.turn + 1 === board.setbackStrikes && isExposed(board, state)
+    ? plantsAtRisk(board, state.patch.filter(id => !now.has(id))) : [];
+  const gone = [...now, ...struck];
+  return [...gone, ...dependOn(board, state.patch, gone)];
+}
+
 /** Remove species, then every animal left without something it needs, and so on. */
 function removeFrom(board: Board, state: GameState, hit: { id: string; reason: string }[]): GameState {
   const lost = [...state.lost];
   let patch = state.patch;
-  const drop = (id: string, why: string) => {
-    lost.push({ id, reason: why });
+  const drop = (id: string, why: string, after?: string[]) => {
+    lost.push({ id, reason: why, after });
     patch = patch.filter(p => p !== id);
   };
   hit.forEach(({ id, reason }) => drop(id, reason));
@@ -629,7 +677,11 @@ function removeFrom(board: Board, state: GameState, hit: { id: string; reason: s
     if (leaving.length === 0) break;
     for (const id of leaving) {
       const [need] = unmetNeeds(board, present, id);
-      drop(id, need.kind === 'food' ? 'left: nothing here for it to eat' : `left: it ${need.phrase} something that is gone`);
+      // Say who it depended on, or a long chain of losses looks like it came from nowhere
+      const after = need.providers.filter(p => state.patch.includes(p));
+      const gone = after.map(p => nameOf(board, p));
+      const names = gone.length > 1 ? `${gone.slice(0, -1).join(', ')} and ${gone[gone.length - 1]}` : gone[0];
+      drop(id, need.kind === 'food' ? `left: ${names} ${gone.length > 1 ? 'were' : 'was'} its last food here` : `left: it ${need.phrase} ${names}`, after);
     }
   }
   return { ...state, patch, lost, fenced: state.fenced.filter(id => patch.includes(id)) };
@@ -738,7 +790,7 @@ export interface Goal {
   stars: number[];
 }
 
-/** The plants in danger, and from what. What happens to the animals is for the player to work out. */
+/** The plants in danger, and from what. See lostNext for what happens to the animals. */
 export function dangersOf(board: Board, state: GameState): Map<string, { icon: string; text: string }> {
   if (isOver(state)) return new Map();
   return new Map<string, { icon: string; text: string }>([

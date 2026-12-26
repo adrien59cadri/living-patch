@@ -4,6 +4,7 @@ import { nameOf, scoreOf, starsFor } from '../../lib/game';
 import type { Board, GameState, Goal } from '../../lib/game';
 import { couldHaveBeen, tipFor } from '../../lib/points';
 import type { MoveRecord } from '../../lib/points';
+import { CopyLog } from './CopyLog';
 import { ScoreTable, TurnList } from './Points';
 import { Stars } from './ScoreBar';
 
@@ -57,8 +58,8 @@ export function Result({ board, state, goal, moves, best, justFinished, onAgain 
         {score.total < goal.best && <p className="text-sm text-stone-800">{couldHaveBeen(board, goal)}</p>}
         <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-stone-800"><strong>Next time:</strong> {tipFor(board, state, goal)}</p>
         <details className="text-sm text-stone-700">
-          <summary className="cursor-pointer font-medium text-emerald-700">See every turn</summary>
-          <div className="mt-2"><TurnList moves={moves} /></div>
+          <summary className="cursor-pointer font-medium text-emerald-700">Game log: every turn</summary>
+          <div className="mt-2 space-y-4"><CopyLog board={board} moves={moves} /><TurnList moves={moves} /></div>
         </details>
         <p className="text-xs text-stone-600">The best game is the strongest the computer found. It could see every card to come, so you don't have to match it.</p>
       </div>

@@ -6,6 +6,8 @@ import {
   getAllDescendantForms,
   getTopLevelHabitats,
   getAllDescendantHabitats,
+  getTopLevelKeystoneTypes,
+  getAllDescendantKeystoneTypes,
   CONSERVATION_ORDERED,
 } from './taxonomies';
 
@@ -38,6 +40,8 @@ export function filterSpecies(species: Species[], filters: FilterState): Species
   const formKeys = new Set(expandKeys(forms, getTopLevelForms(), getAllDescendantForms));
   const habitatKeys = new Set(expandKeys(habitats, getTopLevelHabitats(), getAllDescendantHabitats));
 
+  const keystoneKeys = new Set(expandKeys(keystone_types, getTopLevelKeystoneTypes(), getAllDescendantKeystoneTypes));
+
   return species.filter(s => {
     if (formKeys.size > 0 && !formKeys.has(s.form)) return false;
     if (conservation_statuses.length > 0) {
@@ -50,9 +54,7 @@ export function filterSpecies(species: Species[], filters: FilterState): Species
       if (areas.length > 0 && !areas.includes(o.region)) return false;
       if (seasons.length > 0 && !seasons.some(f => o.season?.includes(f))) return false;
       if (habitatKeys.size > 0 && !o.habitat?.some(h => habitatKeys.has(h))) return false;
-      if (keystone_types.length > 0) {
-        if (!o.is_keystone || !o.keystone_type || !keystone_types.includes(o.keystone_type)) return false;
-      }
+      if (keystoneKeys.size > 0 && !(o.is_keystone && o.keystone_type && keystoneKeys.has(o.keystone_type))) return false;
       if (ecological_statuses.length > 0 && !ecological_statuses.includes(o.status ?? 'n')) return false;
       if (!q) return true;
       return [

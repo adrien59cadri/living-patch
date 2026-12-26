@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EFFORT_PER_TURN, bestGame, canAdd, canDo, canLive, chainSteps, costOf, dailySeed, eatenNext, isOver, linksOf, movesFrom, play, scoreOf, startGame, totalOf, unlockedBy } from '../game';
+import { EFFORT_PER_TURN, PILLAR_BONUS, bestGame, canAdd, canDo, canLive, chainSteps, costOf, dailySeed, eatenNext, isOver, linksOf, movesFrom, pillarsOf, play, scoreOf, startGame, totalOf, unlockedBy } from '../game';
 import type { Board, GameState, Move } from '../game';
 import { SETTINGS } from '../settings';
 import { WISH_KINDS } from '../wishes';
@@ -167,6 +167,17 @@ describe('within one patch', () => {
     console.info(`openings that can earn two stars: ${openings.toFixed(1)}, how alike their best patches are: ${alike.toFixed(2)}`);
     expect(openings).toBeGreaterThan(2);
     expect(alike).toBeLessThan(0.75);
+  });
+
+  it('has pillars that matter, without deciding the game alone', () => {
+    const shares = puzzles.map(({ board, goal }) => (scoreOf(board, goal.end.patch).pillars * PILLAR_BONUS) / goal.best);
+    const which = puzzles.flatMap(({ board, goal }) => [...pillarsOf(board, goal.end.patch)]);
+    const keystones = which.filter(id => species.find(s => s.id === id)!.is_keystone).length / which.length;
+    console.info(`share of the best score from pillars: ${Math.round(average(shares) * 100)}%, keystone species among them: ${Math.round(keystones * 100)}%, different pillars: ${new Set(which).size}`);
+    expect(average(shares)).toBeGreaterThan(0.08);
+    expect(average(shares)).toBeLessThan(0.25);
+    expect(keystones).toBeGreaterThan(0.5);
+    expect(new Set(which).size).toBeGreaterThan(20);
   });
 
   it('offers a real choice on most turns', () => {

@@ -52,3 +52,15 @@ and red-eyed vireo, the most recorded migrants that were missing.
 
 - The warbler and kinglet are marked fall to spring because they do not breed here. How many stay all winter near Philadelphia was not checked
 - The bird tables also list crows, juncos, flickers, hermit thrushes and others for poison ivy and white pine. Links for species already in the data can be added from the same pages
+
+## Ideas for the game, checked against studies (December 2026)
+
+| Idea | What was found | Verdict |
+|---|---|---|
+| Coyotes keep the deer herd down | [Penn State](https://www.psu.edu/news/research/story/research-indicates-coyote-predation-deer-east-manageable): coyote predation alone does not make eastern deer decline | Dropped: it would teach something wrong |
+| Beavers soften a drought | Dams raised water storage in [Washington State](https://pubs.usgs.gov/publication/70233469). Nothing found for Pennsylvania | Open: needs an eastern source |
+| Pulling invasive plants works better with fewer deer | [Five-year study in Maryland and Virginia](https://doi.org/10.1093/aobpla/plx046), read as a summary only: oaks increased only where both were done | Promising |
+| Keep removing, and natives return | [Penn State Arboretum](https://www.psu.edu/news/research/story/native-forest-plants-rebound-when-invasive-shrubs-are-removed): seven years of repeated removal | Promising: invasives could come back unless kept out |
+| A longer guided game | [Test with 45,000 players](https://grail.cs.washington.edu/projects/game-abtesting/chi2012/): tutorials helped in a complex game, not in simple ones | Built. Whether ours counts as complex is a guess |
+| Daily rewards and streaks | [Survey of 178 players](https://doi.org/10.1145/3549489): motivating for some, a chore for others | Wish yes, streak penalties no |
+| Links as a measure of importance | [Study of 20 food webs](https://pmc.ncbi.nlm.nih.gov/articles/PMC5008267/): well connected species may be overrated as keystones | Both are shown, and kept apart |

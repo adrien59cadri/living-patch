@@ -327,3 +327,18 @@ test.describe('Quick filter bar', () => {
     await expect(page).toHaveURL(/habitat=forest/);
   });
 });
+
+test('the most connected species can be put first, and pages say how many links there are', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Most connected first' }).click();
+  const tiles = page.locator('a[href*="/species/"]').filter({ hasText: /\d+ links/ });
+  const links = async (i: number) => Number((await tiles.nth(i).innerText()).match(/(\d+) links/)![1]);
+  expect(await links(0)).toBeGreaterThanOrEqual(await links(1));
+  expect(await links(1)).toBeGreaterThan(await links(30));
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Most connected first' })).toHaveAttribute('aria-pressed', 'true');
+
+  await page.goto('/#/species/plant_white-oak');
+  await page.getByText(/^Linked to \d+ species$/).click();
+  await expect(page.getByRole('button', { name: 'Most connected first' })).toHaveAttribute('aria-pressed', 'true');
+});

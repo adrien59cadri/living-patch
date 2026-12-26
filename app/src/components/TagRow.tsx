@@ -52,9 +52,11 @@ export function FormTag({ form }: FormTagProps) {
 interface TagRowProps {
   species: Species;
   linkable?: boolean;
+  /** How many other species it is linked to */
+  links?: number;
 }
 
-export function TagRow({ species, linkable }: TagRowProps) {
+export function TagRow({ species, linkable, links = 0 }: TagRowProps) {
   const seasonChip = activeMonthsLabel(species.active_months);
 
   return (
@@ -67,6 +69,13 @@ export function TagRow({ species, linkable }: TagRowProps) {
           to={linkable && species.keystone_type ? `/?keystone_type=${species.keystone_type}` : undefined}
         >
           <KeystoneBadge type={species.keystone_type} />
+        </TagLink>
+      )}
+      {links > 0 && (
+        <TagLink to={linkable ? '/?sort=links' : undefined}>
+          <span className="inline-block text-xs bg-emerald-700 text-white px-2 py-0.5 rounded-full font-medium">
+            Linked to {links} species
+          </span>
         </TagLink>
       )}
       {species.conservation_status && (

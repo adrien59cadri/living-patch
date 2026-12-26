@@ -5,6 +5,7 @@ import type { Board, Move } from '../../lib/game';
 import { GUIDE_CHAIN, GUIDE_START, GUIDE_STEPS, guideStep } from '../../lib/guide';
 import type { GuideStep } from '../../lib/guide';
 import { AboutSheet } from './AboutSheet';
+import { ACTION_STYLE } from './actionStyle';
 import { Details } from './Details';
 import { Hand } from './Hand';
 import { Land } from './Land';
@@ -48,9 +49,9 @@ export function Guide({ board, onDone }: Props) {
   return (
     <div className="space-y-3">
       <section aria-label="Guided game" aria-live="polite" className="rounded-xl border border-emerald-300 bg-white p-3 text-sm text-stone-800">
-        <p className="mb-1 flex items-baseline justify-between gap-3 text-xs text-stone-600">
+        <p className="mb-1 flex items-center justify-between gap-3 text-xs text-stone-600">
           <span>{step ? `Your first patch · step ${GUIDE_STEPS.indexOf(step) + 1} of ${GUIDE_STEPS.length}` : 'Guided game finished'}</span>
-          {step && <button onClick={onDone} className="shrink-0 py-1 text-emerald-700 underline">Skip</button>}
+          {step && <button onClick={onDone} className={`${ACTION_STYLE} shrink-0 px-3 py-1.5`}>Skip</button>}
         </p>
         {step ? <p className="text-base leading-6">{words[step]}</p> : (
           <>
@@ -80,7 +81,7 @@ export function Guide({ board, onDone }: Props) {
             <button
               onClick={() => move(fence)}
               disabled={!canDo(board, state, fence)}
-              className="mt-2 rounded-lg border border-stone-400 bg-white px-3 py-1.5 font-medium text-stone-800 hover:bg-stone-50"
+              className={`${ACTION_STYLE} mt-2 px-3 py-2`}
             >
               Fence it · {FENCE_COST}
             </button>

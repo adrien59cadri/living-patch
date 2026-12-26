@@ -1,4 +1,5 @@
-import { appetiteOf, canDo, eatenNext, incomeOf, isExposed, nameOf, plantsAtRisk, priceOf, smotheredNext } from '../../lib/game';
+import { appetiteOf, canDo, dependOn, eatenNext, incomeOf, isExposed, nameOf, plantsAtRisk, priceOf, smotheredNext } from '../../lib/game';
+import { ACTION_STYLE } from './actionStyle';
 import type { Board, GameState, Move } from '../../lib/game';
 
 const names = (board: Board, ids: string[]) =>
@@ -9,6 +10,8 @@ interface Tile {
   icon: string;
   title: string;
   text: string;
+  /** The plants it would take, whose loss may reach further */
+  takes?: string[];
   /** Doing harm at the end of this turn */
   urgent?: boolean;
   /** What to do about it. Left out when there is nothing to do yet */
@@ -24,6 +27,7 @@ function tilesFor(board: Board, state: GameState): Tile[] {
     title: `${state.herd} deer`,
     text: eaten.length > 0 ? `Will eat ${names(board, eaten)}`
       : appetiteOf(state.herd) > 0 ? 'Nothing here they can reach' : 'Too few to do harm yet',
+    takes: eaten,
     urgent: eaten.length > 0,
     action: { label: 'Reduce herd', move: { type: 'cull' } },
   }];
@@ -36,6 +40,7 @@ function tilesFor(board: Board, state: GameState): Tile[] {
       icon: '🌿',
       title: nameOf(board, species.id),
       text: smothered.length > 0 ? `Will smother ${names(board, smothered)}` : 'Spreading, and costs you points',
+      takes: smothered,
       urgent: true,
       action: { label: 'Pull out', move: { type: 'pull', id: species.id } },
     });
@@ -53,6 +58,7 @@ function tilesFor(board: Board, state: GameState): Tile[] {
       icon: setback.icon,
       title: `${setback.name} ${inTurns(board.setbackStrikes)}`,
       text: state.isProtected ? 'You are ready for it' : risk.length > 0 ? `At risk: ${names(board, risk)}` : `It ${setback.does}`,
+      takes: risk,
       action: setback.protect && !state.isProtected ? { label: setback.protect.label, move: { type: 'protect' } } : undefined,
     });
   }
@@ -66,33 +72,38 @@ function tilesFor(board: Board, state: GameState): Tile[] {
   return tiles;
 }
 
-/** Everything that acts on the patch besides its species. Tap one to do something about it. */
+/** Everything that acts on the patch besides its species, each with a button to do something about it. */
 export function Land({ board, state, onMove, only }: { board: Board; state: GameState; onMove: (move: Move) => void; only?: string[] }) {
   const tiles = tilesFor(board, state).filter(tile => !only || only.includes(tile.key));
   return (
     <section aria-label="Look after the land" className={`grid gap-1.5 ${tiles.length > 1 ? 'grid-cols-2' : ''}`}>
-      {tiles.map(({ key, icon, title, text, urgent, action }) => {
+      {tiles.map(({ key, icon, title, text, takes = [], urgent, action }) => {
+        const leaving = dependOn(board, state.patch, takes).length;
+        const impact = leaving > 0 ? `${leaving} animal${leaving === 1 ? '' : 's'} would leave with ${takes.length === 1 ? 'it' : 'them'}` : null;
         const look = `flex flex-col rounded-lg border px-2 py-1.5 text-left text-xs leading-4 ${urgent ? 'border-red-300 bg-red-50 text-red-900' : 'border-stone-200 bg-white text-stone-700'}`;
         const words = (
           <>
             <span className="font-semibold"><span aria-hidden="true">{icon}</span> {title}</span>
             <span className="line-clamp-2">{text}</span>
+            {impact && <span className="font-semibold text-red-800">{impact}</span>}
           </>
         );
         if (!action) return <p key={key} className={look}>{words}</p>;
         const price = priceOf(board, state, action.move) ?? 0;
-        const enabled = canDo(board, state, action.move);
         return (
-          <button
-            key={key}
-            onClick={() => onMove(action.move)}
-            disabled={!enabled}
-            aria-label={`${action.label} for ${price} effort. ${title}. ${text}`}
-            className={`${look} ${enabled ? 'hover:border-emerald-600' : ''}`}
-          >
+          <div key={key} className={look}>
             {words}
-            <span className={`mt-auto pt-0.5 font-semibold ${enabled ? 'text-emerald-700 underline' : 'text-stone-600'}`}>{action.label} · {price}</span>
-          </button>
+            <div className="mt-auto pt-1.5">
+              <button
+                onClick={() => onMove(action.move)}
+                disabled={!canDo(board, state, action.move)}
+                aria-label={`${action.label} for ${price} effort. ${title}. ${text}${impact ? `. ${impact}` : ''}`}
+                className={`${ACTION_STYLE} w-full py-2`}
+              >
+                {action.label} · {price}
+              </button>
+            </div>
+          </div>
         );
       })}
     </section>

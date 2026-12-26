@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   AWAY_COST, COST_PER_STEP, COVER_POINTS, CULL_COST, CULL_SIZE, EFFORT_PER_TURN, FENCE_COST, HELD_BONUS, HERD_GROWS_EVERY, INVADERS_ARRIVE, MOST_COVER, PROTECT_COST,
-  SETBACK_STRIKES, STARTING_EFFORT, SWAP_COST, TURNS, VOLUNTEER_COST,
-  buildBoard, buildPuzzle, canAdd, canDo, chainSteps, costOf, dailySeed, eatenNext, isOver, isPlant, play, plantsAtRisk, priceOf, replay, scoreOf, starsFor, startGame,
+  KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, SETBACK_STRIKES, STARTING_EFFORT, SWAP_COST, TURNS, VOLUNTEER_COST,
+  buildBoard, buildPuzzle, canAdd, canDo, chainSteps, costOf, dailySeed, dependOn, eatenNext, isOver, isPlant, lostNext, nameOf, pillarsOf, play, plantsAtRisk, priceOf, replay, scoreOf, starsFor, startGame,
   WISH_BONUS, totalOf, unlockedBy, unmetNeeds, wishOf, wouldBeHit,
 } from '../game';
 import type { Board, GameState, Move } from '../game';
@@ -65,7 +65,7 @@ describe('rules', () => {
 
   it('scores food chains, links and threatened species', () => {
     // Vole 2 + owl 5, two links, one threatened species for 2
-    expect(scoreOf(small, ['oak', 'vole', 'owl'])).toEqual({ species: 3, chain: 7, links: 2, threatened: 1, held: false, wished: false, cover: 0, total: 11 });
+    expect(scoreOf(small, ['oak', 'vole', 'owl'])).toEqual({ species: 3, chain: 7, links: 2, pillars: 0, threatened: 1, held: false, wished: false, cover: 0, total: 11 });
     expect(scoreOf(small, ['oak', 'aster']).total).toBe(0);
   });
 
@@ -325,6 +325,66 @@ describe('the guided first game', () => {
   });
 
   it('is left out when its species are not loaded', () => expect(guideBoard([], [])).toBeNull());
+});
+
+describe('pillars of the patch', () => {
+  const animals = Array.from({ length: PILLAR_LINKS }, (_, i) => `animal${i}`);
+  const boardWith = (isKeystone?: true): Board => ({
+    ...small,
+    speciesById: new Map([makeSpecies('oak', 'tree', { is_keystone: isKeystone }), ...animals.map(id => makeSpecies(id, 'mammal'))].map(s => [s.id, s])),
+    needs: new Map(animals.map(id => [id, [{ kind: 'food', phrase: 'finds food in', providers: ['oak'] }]])),
+    links: animals.map(id => ({ from: id, to: 'oak', phrase: 'eats seeds of' })),
+  });
+
+  it('are species with many links, and a keystone species needs fewer', () => {
+    for (const [board, needed] of [[boardWith(), PILLAR_LINKS], [boardWith(true), KEYSTONE_LINKS]] as const) {
+      const without = ['oak', ...animals.slice(0, needed - 1)];
+      const enough = ['oak', ...animals.slice(0, needed)];
+      expect([...pillarsOf(board, without)]).toEqual([]);
+      expect([...pillarsOf(board, enough)]).toEqual(['oak']);
+      expect(scoreOf(board, enough).total - scoreOf(board, enough).chain - needed).toBe(PILLAR_BONUS);
+    }
+  });
+});
+
+describe('losing species', () => {
+  it('never comes from pulling out a plant', () => {
+    const vine = small.speciesById.get('vine')!;
+    const board = { ...small, invaders: [{ species: vine, targets: ['oak'], arrives: 1 }] };
+    const state = at(4, { patch: ['oak', 'vole', 'owl'], cover: { vine: 3 }, effort: 9 });
+    const after = play(board, state, { type: 'pull', id: 'vine' });
+    expect(after.patch).toEqual(state.patch);
+    expect(after.lost).toEqual([]);
+  });
+
+  it('names what each animal depended on, all the way up, and says so beforehand', () => {
+    const state = at(4, { patch: ['oak', 'vole', 'owl'], herd: 3 });
+    expect(dependOn(small, state.patch, ['oak'])).toEqual(['vole', 'owl']);
+    const { lost } = play(small, state, end);
+    expect(lost.map(l => l.id)).toEqual(['oak', 'vole', 'owl']);
+    expect(lost[1].reason).toBe(`left: ${nameOf(small, 'oak')} was its last food here`);
+    expect(lost[2].reason).toBe(`left: ${nameOf(small, 'vole')} was its last food here`);
+  });
+});
+
+describe('the warning before the end of a turn', () => {
+  it('names exactly what is lost, over whole careless games', () => {
+    let losses = 0;
+    for (const seed of SEEDS) {
+      const board = boardFor(seed);
+      let state = startGame(board);
+      while (!isOver(state)) {
+        const id = state.row.find(c => canAdd(board, state, c));
+        if (id) state = play(board, state, { type: 'add', id });
+        const warned = lostNext(board, state);
+        const after = play(board, state, end);
+        expect([...warned].sort()).toEqual(state.patch.filter(p => !after.patch.includes(p)).sort());
+        losses += warned.length;
+        state = after;
+      }
+    }
+    expect(losses).toBeGreaterThan(50);
+  });
 });
 
 describe('the wish', () => {

@@ -71,7 +71,9 @@ test('several things can be done in a turn, and each says what it did', async ({
   await expect(move.getByText('You gained 4 effort')).toBeVisible();
   await expect(page.getByText('Turn 2 of 16')).toBeVisible();
 
-  await page.getByText(/^Where your .* points? come from$/).click();
+  await page.getByText(/^Game log: every turn/).click();
+  await page.getByRole('button', { name: 'Copy log' }).click();
+  await expect(page.getByText(/Copied\. Paste it anywhere|Build a Patch \d{4}/)).toBeVisible();
   await expect(page.getByRole('rowheader', { name: 'Food chains' })).toBeVisible();
   await page.reload();
   await expect(move.getByText('Turn 1: End of the turn')).toBeVisible();
@@ -133,7 +135,7 @@ test('a whole game can be played, and the best score is kept', async ({ page }) 
   await expect(result.getByRole('img', { name: /of 3 stars/ })).toBeVisible();
   await expect(result.getByText('Next time:')).toBeVisible();
   await expect(result.getByText(/points were possible here/)).toBeVisible();
-  await result.getByText('See every turn').click();
+  await result.getByText('Game log: every turn').click();
   await expect(result.getByText('Turn 16', { exact: true })).toBeVisible();
   await result.getByRole('button', { name: 'Copy result' }).click();
   await expect(result.getByRole('status')).toBeVisible();

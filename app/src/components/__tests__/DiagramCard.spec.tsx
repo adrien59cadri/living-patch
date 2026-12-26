@@ -122,6 +122,7 @@ describe('DiagramCard - Direct Relationships Display', () => {
       speciesById,
       symbiosisBySpeciesId,
       relationsBySpeciesId: new Map(),
+      connections: new Map(),
       currentIdByAlias: new Map(),
     });
   });
@@ -288,6 +289,7 @@ describe('DiagramCard - Direct Relationships Display', () => {
       speciesById: extendedSpeciesById,
       symbiosisBySpeciesId: extendedSymbiosisBySpeciesId,
       relationsBySpeciesId: new Map(),
+      connections: new Map(),
       currentIdByAlias: new Map(),
     });
 
