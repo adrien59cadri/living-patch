@@ -2,6 +2,12 @@
 
 A proposal, not a commitment. `game-design.md` describes the game as it is now.
 
+## The focus now
+**One biome that feels like the Pennypack valley, played with cards, fun on a phone.** Decided so far:
+- Shaping the land is a later feature, not the next step
+- Real places as levels are a long-term extra, like an expansion
+- More regions come later too. The game already has a place to choose them, fixed to Pennypack for now
+
 ## What the game should feel like
 **You don't collect animals. You make a place they choose.** The best moment should be an animal turning up because of something you did three turns ago.
 
@@ -15,13 +21,19 @@ Every stage has to pass the same tests:
 1. **A guided first game**: three turns that teach plant, plant eater, hunter by doing it
 2. **Undo** the last turn, so trying things is safe
 3. **Show what if**: touch a card and see its links and points on the web before adding it
-4. **Events that vary**: drought, late frost, a hungry deer herd or a storm, two per puzzle, on changing turns and always announced
+4. **Setbacks that vary**: flood, drought and hungry deer to begin with, two per puzzle, on changing turns and always announced (see below)
 5. **A wish of the day**: "Bring back the wood duck". A clear goal beats a number
 6. **Field journal**: every species you have brought in, with a streak for daily play
 
 Why first: all fit the current screen, and events are the biggest gap in variety.
 
-## Mid term: the land becomes the board
+## Mid term: a richer Pennypack
+- **The valley's own cast**: add the most recorded species still missing, such as song sparrow, bluegill, mayapple and spring beauty, with sourced links
+- **Seasons**: the data already has active seasons. Spring flowers and winter birds would change which cards turn up
+- **More setbacks**, once the first three prove fun
+- **Animals that arrive by themselves** when the patch suits them, tried in the card game first
+
+## Later: the land becomes the board
 A new way to play, built beside the current one until it proves more fun.
 
 - **A small map** of about 12 to 16 tiles in the valley: creek, bank, woods, meadow, lawn. Seen from above, drawn in 2D, filling the width of a phone
@@ -36,19 +48,46 @@ Why: placing things is more fun than picking from a row, it is easier to read th
 **Needs**: habitat grouped more finely, a few traits per species (needs water, dead wood, large trees), each with a source.
 
 ## Long term: look after the valley
-- **Real places** along the Pennypack as levels, from a mown lawn to old woods, each with its own problem
 - **A patch that lasts**: come back each day to a place that has grown, with yearly goals such as bringing back a lost species
 - **Outside and inside the game meet**: a species ticked in the life list starts a game with a bonus
 - **Share a patch**: send yours as a puzzle for a friend to improve
 - **More regions**, each with its own recorded species and land
+- **Extra, like an expansion: real places** along the Pennypack as levels, from a mown lawn to old woods, each with its own problem
 
 ## 2D, 3D or canvas?
 Illustrated 2D, with ordinary web elements at first. It stays sharp, quick and usable with a screen reader on any phone. Canvas is worth it only if the map needs many moving things at once. 3D would cost the most in art and battery, and adds little to decisions about who lives next to whom.
 
+## Setbacks: more challenge from weather, soil and people
+Restoration is mostly dealing with setbacks. These come from Mossy Earth's projects and field reports, turned into game ideas. In every case the trouble is announced, and there is something to do about it.
+
+| What happens in real projects | In the game |
+|---|---|
+| Storms and floods stopped work at a riverside site in Portugal ([Wilder Mira](https://www.mossy.earth/projects/wilder-mira)) | **Flood**: by the creek, bare ground washes away. Plants on the bank hold it |
+| Log barriers filled with wood chips hold soil on cleared slopes, with acorns sown alongside (Wilder Mira) | **Erosion and poor soil**: planting costs more until you lay logs. Clearing invasives leaves bare soil, so plant straight after |
+| Cut eucalyptus can grow back from the stump, so ways to stop it are being tested (Wilder Mira) | **Regrowth**: an invasive pulled once comes back weaker, unless something native takes its place |
+| Non-native grass smothers saplings and is cut at intervals. The hope is that clusters of trees will shade it out ([Wilder Yasuní](https://www.mossy.earth/projects/wilder-yasuni)) | **Tree islands**: plants grouped together protect each other, while single ones struggle |
+| Young trees die: 71% had survived in one count, and capybara damaged others (Wilder Yasuní) | **Browsing**: deer eat unprotected saplings. Fence them, or bring in thorny cover |
+| Soil fungi are being tested as a help for planted birch ([forest fungi trial](https://www.mossy.earth/projects/restoring-forest-fungi)) | **Living soil**: fungi make trees near them sturdier. The data already has them |
+| After a severe wildfire, beaver-like dams helped slow a river, and beavers moved in beside them ([Poudre watershed](https://www.mossy.earth/projects/reviving-the-upper-poudre-watershed)) | **Fire or drought**: hold water with small dams. Do it well and the beaver comes by itself |
+| Drained land is rewetted by closing ditches or digging channels ([Mýrar](https://www.mossy.earth/projects/restoring-ancient-wetlands), [Danube wetlands](https://www.mossy.earth/projects/restoring-wetlands)) | **Drained land**: close a ditch and a dry tile becomes marsh. Dry-land plants there suffer |
+| A mild winter without frost made it hard to move machines onto the peat (Mýrar) | **Wrong weather**: some actions only work in some seasons |
+| A disappearing pond was to be dug larger, to last at least 30 years ([newt pond](https://www.mossy.earth/projects/great-crested-newt-pond-restoration)) | **Ponds fill in**: small ones silt up, so size is a real choice |
+
+**How to use them**
+- **Two at a time**, drawn from about eight, so each puzzle has its own problem
+- **Announce, then strike**: always at least two turns to prepare
+- **More than one answer**: spend effort now, choose tougher plants, or accept the loss
+- **A setback can open a door**: floods bring creek species, and dead trees bring woodpeckers
+- **Short term**: flood, drought and deer fit today's card game. Soil, ditches and tree islands need the map
+- **"Try it both ways"**: Mossy Earth tests methods side by side. At the end, show what the patch would have been without your best move
+
+These examples come from Portugal, Ecuador, Iceland and elsewhere. Before building one, find a source showing that it happens in the Pennypack valley, and which local species resist it.
+
 ## Order and checkpoints
-1. Ship effort, settings and Pennypack; then the guided game, undo, "what if" and varied events
-2. Build a rough map version with about 20 species and plain shapes. Have 5 people play both
-3. **Go on only if** they choose to play the map again, unprompted. Otherwise keep the card game and borrow what worked
-4. Then art, sound and the full species list; the lasting valley last, since it depends on the core being fun
+1. Ship effort, settings and Pennypack
+2. The guided first game, undo, "what if", and the first three setbacks
+3. The valley's missing species, then seasons
+4. Have 5 people play. **Go on to the land board only if** they come back to the card game unprompted
+5. Then a rough map with about 20 species and plain shapes, before any art
 
 **Biggest risks**: the map becoming too fiddly on a small screen, art taking longer than rules, and sourced habitat needs being slow to collect.

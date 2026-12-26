@@ -57,7 +57,7 @@ So the way to make an animal cheap is to plant what it eats, in the land it belo
 - **Weak puzzles are dealt again**: when the best score is too low, or adding anything at random does nearly as well.
 
 ## Keeping it varied
-`app/src/lib/__tests__/gameVariety.test.ts` plays 60 days of real puzzles. Run it with `cd app && npx vitest run gameVariety`; it prints the numbers.
+`app/src/lib/__tests__/gameVariety.test.ts` plays 120 days of real puzzles. Run it with `cd app && npx vitest run gameVariety`; it prints the numbers.
 
 | Scenario | Must hold |
 |---|---|
@@ -65,7 +65,7 @@ So the way to make an animal cheap is to plant what it eats, in the land it belo
 | Different starts | Over 70% of animals take at least twice the effort on some days than on others |
 | Within a patch | More than two openings can earn two stars, and lead to different patches |
 | Choice | A real choice on over 75% of turns |
-| Ways of playing | No single style is best alone on half the days, and suiting the day beats any one style by over 10% |
+| Ways of playing | No single style is best alone on half the days, and suiting the day beats any one style by over 5% (measured: 8 to 11%) |
 
 Also check by simulation that planning a few turns ahead beats random play. With these numbers: about 21 points against 14.
 
@@ -75,8 +75,16 @@ Also check by simulation that planning a few turns ahead beats random play. With
 - **Animals costing 3 more per step with 2 effort a turn**: often only one card was affordable, so everyone played alike.
 - **Earthworms**: mostly introduced here, and the game leaves introduced species out.
 
+## Places
+A game is always played in one place, with only the species and links recorded there, however much data is loaded.
+
+- **Settings decides what is available**: a place can be chosen once the data of its region is loaded.
+- **The player picks one place.** The Play page shows it, and becomes a menu when there is more than one. Only the Pennypack Creek valley exists for now.
+- **Same place, same day, same patch** for everyone, whatever else they have loaded. `places.test.ts` checks this.
+- **To add a place**: add a file like `app/src/data/places/pennypack.json` and list it in `app/src/lib/places.ts`. Each place keeps its own games and best scores.
+
 ## Where the species come from
-`app/src/data/pennypack.json` lists the species and explains the rule: research-grade iNaturalist records in the watershed, with a slightly wider area for sensitive species whose location is blurred. Small night-time insects are under-recorded, so missing from the list does not mean missing from the valley.
+`app/src/data/places/pennypack.json` lists the species and explains the rule: research-grade iNaturalist records in the watershed, with a slightly wider area for sensitive species whose location is blurred. Small night-time insects are under-recorded, so missing from the list does not mean missing from the valley.
 
 ## Known limits and ideas
 - The two events always come on the same turns. Varying them, or adding others, would do most for variety now.

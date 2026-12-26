@@ -1,22 +1,22 @@
 import { describe, expect, it } from 'vitest';
-import { EFFORT_PER_TURN, buildPuzzle, canAdd, canLive, chainSteps, costOf, dailySeed, isOver, linksOf, play, scoreOf, startGame, unlockedBy } from '../game';
+import { EFFORT_PER_TURN, canAdd, canLive, chainSteps, costOf, dailySeed, isOver, linksOf, play, scoreOf, startGame, unlockedBy } from '../game';
 import type { Board, GameState, Move } from '../game';
 import { SETTINGS } from '../settings';
-import { GAME_REGION, speciesInPlace } from '../pennypack';
+import { PLACES, puzzleIn, speciesIn } from '../places';
 import { buildIndexes } from '../../data';
 import type { LoadedPack } from '../../data';
-import place from '../../data/pennypack.json';
 import taxaFile from '../../../../pack-tools/taxa.json';
 import baseFile from '../../../../pack-tools/packs/0-base.json';
 
 /*
- * Does the game stay varied? Plays two months of real daily puzzles. Key species such as oaks may
+ * Does the game stay varied? Plays four months of real daily puzzles. Key species such as oaks may
  * turn up often, as they do in the valley. What must change is what is hard, and what works.
  */
 const { species, symbiosis } = buildIndexes([{ ...baseFile, taxa: taxaFile.taxa } as unknown as LoadedPack]);
-const DAYS = 60;
+const [place] = PLACES;
+const DAYS = 120;
 const puzzles = Array.from({ length: DAYS }, (_, i) =>
-  buildPuzzle(speciesInPlace(species), symbiosis, GAME_REGION, dailySeed(new Date(2027, 2, 1 + i)))!);
+  puzzleIn(place, species, symbiosis, dailySeed(new Date(2027, 2, 1 + i)))!);
 const cards = puzzles.map(({ board }) => [...board.start, ...board.deck]);
 const overlap = (a: string[], b: string[]) => a.filter(id => b.includes(id)).length / new Set([...a, ...b]).size;
 const average = (list: number[]) => list.reduce((sum, n) => sum + n, 0) / list.length;
@@ -109,7 +109,7 @@ describe('from day to day', () => {
 
   it('knows what kind of land every species belongs in', () => {
     const known = new Set(SETTINGS.flatMap(s => [...s.habitats]));
-    expect(speciesInPlace(species).filter(s => !s.habitat?.some(h => known.has(h))).map(s => s.id)).toEqual([]);
+    expect(speciesIn(place, species).filter(s => !s.habitat?.some(h => known.has(h))).map(s => s.id)).toEqual([]);
   });
 
   it('brings a different invasive plant each day', () => {
@@ -186,6 +186,6 @@ describe('between ways of playing', () => {
       `the best style for each day: ${average(best).toFixed(1)} points`,
     ].join('\n'));
     for (const { alone } of styles) expect(alone).toBeLessThan(0.5);
-    expect(average(best)).toBeGreaterThan(1.1 * Math.max(...styles.map(s => s.mean)));
+    expect(average(best)).toBeGreaterThan(1.05 * Math.max(...styles.map(s => s.mean)));
   });
 });

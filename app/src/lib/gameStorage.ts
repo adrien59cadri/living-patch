@@ -45,6 +45,14 @@ function readProgress(day: string): Progress {
   return usable ? (saved as unknown as Progress) : { day, seed: day, moves: {} };
 }
 
+const PLACE_KEY = 'living-patch-game-place';
+
+export const readPlace = (): string | null => {
+  const { id } = read(PLACE_KEY);
+  return typeof id === 'string' ? id : null;
+};
+export const savePlace = (id: string) => write(PLACE_KEY, { id });
+
 export const readSeed = (day: string): string => readProgress(day).seed;
 
 export function readMoves(day: string, seed: string): Move[] {

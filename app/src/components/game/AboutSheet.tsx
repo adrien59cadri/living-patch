@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import { COST_PER_STEP, canAdd, canLive, costOf, nameOf, scoreOf } from '../../lib/game';
 import type { Board, GameState } from '../../lib/game';
-import { viewInRegion } from '../../lib/occurrences';
 import { ConservationBadge } from '../ConservationBadge';
 import { Photo } from './Photo';
 
@@ -21,7 +20,7 @@ interface Props {
 /** Everything about one species, read without leaving the game or using a turn. */
 export function AboutSheet({ board, state, id, over, onClose, onAdd, children }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const species = viewInRegion(board.speciesById.get(id)!, 'northeast_pa');
+  const species = board.speciesById.get(id)!;
   const name = nameOf(board, id);
   const offered = !over && state.row.includes(id);
   const playable = offered && canAdd(board, state, id);

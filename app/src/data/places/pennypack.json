@@ -1,5 +1,8 @@
 {
+  "id": "pennypack",
   "name": "Pennypack Creek valley",
+  "near": "near Philadelphia",
+  "region": "northeast_pa",
   "about": "Northeast PA species with research-grade iNaturalist records in the Pennypack Creek watershed (place 137671), or at least two within 40.03 to 40.17 N, 75.13 to 75.00 W, since iNaturalist blurs where sensitive species were seen. Renamed species were matched by their current name. The two fungus entries are whole groups found wherever their host plants grow. No record does not prove a species is absent.",
   "source": "https://www.inaturalist.org/observations?place_id=137671&quality_grade=research&view=species",
   "checked": "2026-12-26",

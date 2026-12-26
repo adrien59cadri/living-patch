@@ -31,7 +31,7 @@ Allow users to customize which organism types to track and display:
 - **More keystone plants**: see `keystone-plants-ecoregion5.md` for the genera still missing
 - **Fungi**: see `plan-fungi-support.md`
 
-### 4. Build a Patch: shape the land
+### 4. Build a Patch: shape the land (later)
 See `game-plan.md` for how this fits the short, mid and long term.
 
 Let players change the soil and land itself, so that species which could not live there before can move in.
@@ -45,4 +45,4 @@ Let players change the soil and land itself, so that species which could not liv
 **Impact**: Teaches that habitat comes first, and gives players something to plan beyond which card to add. Check by simulation that planning still beats random play.
 
 ### 5. More regions for the game
-The Pennypack Creek valley is the focus for now. Each further region needs its own list of recorded species, like `app/src/data/pennypack.json`.
+The Pennypack Creek valley is the focus for now. Each further region needs its own list of recorded species, like `app/src/data/places/pennypack.json`.

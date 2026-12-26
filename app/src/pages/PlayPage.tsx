@@ -2,13 +2,13 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDataset } from '../hooks/useDataset';
 import { AWAY_COST, COST_PER_STEP, EFFORT_PER_TURN, STARTING_EFFORT,
   BLIGHT_STRIKES, HELD_BONUS, INVADER_ARRIVES, STEP_POINTS, THREATENED_BONUS, TURNS,
-  buildPuzzle, chainSteps, dailySeed, isBlocked, isOver, linksOf, missingFor, nameOf,
+  chainSteps, dailySeed, isBlocked, isOver, linksOf, missingFor, nameOf,
   plantAtRisk, play, replay, scoreOf, startGame, unlockedBy,
 } from '../lib/game';
 import type { Board, GameState, Move, Puzzle } from '../lib/game';
-import { readBest, readMoves, readSeed, saveBest, saveMoves, saveSeed } from '../lib/gameStorage';
-import { regionsOf } from '../lib/occurrences';
-import { GAME_PLACE, GAME_REGION, speciesInPlace } from '../lib/pennypack';
+import { readBest, readMoves, readPlace, readSeed, saveBest, saveMoves, savePlace, saveSeed } from '../lib/gameStorage';
+import { placesFor, puzzleIn } from '../lib/places';
+import type { Place } from '../lib/places';
 import { AboutSheet } from '../components/game/AboutSheet';
 import { Hand } from '../components/game/Hand';
 import { Result } from '../components/game/Result';
@@ -17,6 +17,26 @@ import type { Gain } from '../components/game/ScoreBar';
 import { WebView } from '../components/game/WebView';
 
 const names = (board: Board, ids: string[]) => ids.map(id => nameOf(board, id)).join(', ');
+
+/** Where the game is set. A choice once the loaded data covers more than one place. */
+function PlacePicker({ places, place, onChange }: { places: Place[]; place: Place; onChange: (id: string) => void }) {
+  return (
+    <p className="mt-2 flex flex-wrap items-center gap-x-2 text-sm text-stone-600">
+      <span aria-hidden="true">📍</span>
+      {places.length > 1 ? (
+        <select
+          aria-label="Place"
+          value={place.id}
+          onChange={e => onChange(e.target.value)}
+          className="rounded-lg border border-stone-300 bg-white py-1.5 pl-2 pr-8 font-medium text-stone-800"
+        >
+          {places.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
+        </select>
+      ) : <strong className="font-medium text-stone-800">{place.name}</strong>}
+      <span>{place.near} · {place.species.length} species</span>
+    </p>
+  );
+}
 
 /** What is coming, or what is here and doing harm. */
 function Threat({ board, state, risk }: { board: Board; state: GameState; risk: string | null }) {
@@ -188,26 +208,23 @@ export default function PlayPage() {
     setSeed(next);
     saveSeed(today, next);
   };
-  const regions = useMemo(() => [...new Set(species.flatMap(regionsOf))].sort(), [species]);
-  const puzzle = useMemo(() => {
-    // The same region for everyone, whatever other packs they have switched on
-    const here = buildPuzzle(speciesInPlace(species), symbiosis, GAME_REGION, seed);
-    if (here) return here;
-    for (const region of regions) {
-      const found = buildPuzzle(species, symbiosis, region, seed);
-      if (found) return found;
-    }
-    return null;
-  }, [species, symbiosis, regions, seed]);
+  const places = useMemo(() => placesFor(species), [species]);
+  const [placeId, setPlaceId] = useState(readPlace);
+  const place = places.find(p => p.id === placeId) ?? places[0];
+  const puzzle = useMemo(() => (place ? puzzleIn(place, species, symbiosis, seed) : null), [place, species, symbiosis, seed]);
+  const changePlace = (id: string) => {
+    setPlaceId(id);
+    savePlace(id);
+  };
 
   return (
     <div className="space-y-4">
       <div>
         <h1 className="text-2xl font-bold text-stone-800">Build a Patch</h1>
         <p className="text-sm text-stone-600 mt-1">
-          Rebuild a patch of the {GAME_PLACE}, near Philadelphia. Add species that depend on each other: the longer the food
-          chain, the more points.
+          Add species that depend on each other. The longer the food chain, the more points.
         </p>
+        {place && <PlacePicker places={places} place={place} onChange={changePlace} />}
         <details className="mt-2 text-sm text-stone-600">
           <summary className="cursor-pointer font-medium text-emerald-700">How to play</summary>
           <div className="mt-2 space-y-2 rounded-lg border border-stone-200 bg-white p-3">
