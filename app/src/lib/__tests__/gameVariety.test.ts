@@ -3,22 +3,20 @@ import { EFFORT_PER_TURN, MOST_DISCOVERIES, PILLAR_BONUS, bestGame, canAdd, canD
 import type { Board, GameState, Move } from '../game';
 import { SETTINGS } from '../settings';
 import { WISH_KINDS } from '../wishes';
-import { puzzleIn, speciesIn } from '../places';
+import { puzzleIn, speciesIn } from '../decks';
 import { buildIndexes } from '../../data';
-import type { LoadedPack } from '../../data';
-import taxaFile from '../../../../pack-tools/taxa.json';
-import baseFile from '../../../../pack-tools/packs/0-base.json';
+import { basePack } from '../../test/realData';
 
 /*
  * Does the game stay varied? Plays four months of real daily puzzles. Key species such as oaks may
  * turn up often, as they do in the valley. What must change is what is hard, and what works.
  */
-const { species, symbiosis, speciesById, places } = buildIndexes([{ ...baseFile, taxa: taxaFile.taxa } as unknown as LoadedPack]);
-const [place] = places;
+const { species, symbiosis, speciesById, decks } = buildIndexes([basePack]);
+const [deck] = decks;
 const familiarityOf = (id: string) => speciesById.get(id)?.familiarity ?? 'recognisable';
 const DAYS = 120;
 const puzzles = Array.from({ length: DAYS }, (_, i) =>
-  puzzleIn(place, species, symbiosis, dailySeed(new Date(2027, 2, 1 + i)))!);
+  puzzleIn(deck, species, symbiosis, dailySeed(new Date(2027, 2, 1 + i)))!);
 const cards = puzzles.map(({ board }) => [...board.start, ...board.deck]);
 const overlap = (a: string[], b: string[]) => a.filter(id => b.includes(id)).length / new Set([...a, ...b]).size;
 const average = (list: number[]) => list.reduce((sum, n) => sum + n, 0) / list.length;
@@ -92,8 +90,8 @@ const byStyle = Object.entries(STYLES).map(([name, style]) => ({
 
 describe('from day to day', () => {
   it('only uses species recorded in the Pennypack valley, and most of those that can appear do', () => {
-    const recorded = new Set(place.species);
-    expect(place.species.filter(id => !species.some(s => s.id === id))).toEqual([]);
+    const recorded = new Set(deck.species);
+    expect(deck.species.filter(id => !species.some(s => s.id === id))).toEqual([]);
     expect(cards.flat().filter(id => !recorded.has(id))).toEqual([]);
     expect(new Set(cards.flat()).size).toBeGreaterThan(120);
   });
@@ -126,7 +124,7 @@ describe('from day to day', () => {
 
   it('knows what kind of land every species belongs in', () => {
     const known = new Set(SETTINGS.flatMap(s => [...s.habitats]));
-    expect(speciesIn(place, species).filter(s => !s.habitat?.some(h => known.has(h))).map(s => s.id)).toEqual([]);
+    expect(speciesIn(deck, species).filter(s => !s.habitat?.some(h => known.has(h))).map(s => s.id)).toEqual([]);
   });
 
   it('brings a different setback from one day to the next, and all of them in a week', () => {

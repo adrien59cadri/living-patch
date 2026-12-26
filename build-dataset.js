@@ -3,7 +3,7 @@
 /**
  * Validate all pack data and write what the app downloads:
  *
- *   app/public/packs/{id}.json      one self-contained file per pack (pack + the taxa it uses)
+ *   app/public/packs/{id}.json      one self-contained file per pack (guides and decks, with what they use of the catalogue)
  *   app/public/packs/manifest.json  metadata and counts only
  *
  * Any invalid data stops the build. Runs automatically before `npm run dev` and `npm run build`.
@@ -16,13 +16,14 @@ import { fileURLToPath } from 'url';
 import { register } from 'tsx/esm/api';
 
 register();
-const { loadDataset, bundlePack } = await import('./pack-tools/lib/dataset.ts');
+const { loadDataset } = await import('./pack-tools/lib/dataset.ts');
+const { bundlePack } = await import('./pack-tools/lib/bundle.ts');
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const outputDir = path.join(root, 'app', 'public', 'packs');
 const includeDrafts = process.env.INCLUDE_DRAFTS === 'true';
 
-const { taxa, packs, errors, warnings } = loadDataset(path.join(root, 'pack-tools'));
+const { taxa, interactions, packs, errors, warnings } = loadDataset(path.join(root, 'pack-tools'));
 
 if (errors.length > 0) {
   console.error(`❌ ${errors.length} problem(s) in the pack data:`);
@@ -30,35 +31,29 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-// Rough size guide shown in Settings (about 1.3 words per token)
-const estimateTokens = text => Math.ceil(text.trim().split(/\s+/).length / 1.3);
-
 fs.rmSync(outputDir, { recursive: true, force: true });
 fs.mkdirSync(outputDir, { recursive: true });
 
 const manifest = [];
-for (const { pack, raw, format } of packs) {
+for (const { pack } of packs) {
   if (pack.metadata.status === 'draft' && !includeDrafts) {
     console.log(`⊘ ${pack.metadata.id}: draft, not bundled`);
     continue;
   }
-  const json = JSON.stringify(bundlePack(pack, taxa));
+  const bundle = bundlePack(pack, taxa, interactions);
+  const json = JSON.stringify(bundle);
   fs.writeFileSync(path.join(outputDir, `${pack.metadata.id}.json`), json);
 
-  const { occurrences, taxonomic_groups, interactions, relations } = pack.data;
+  const { data } = bundle;
   manifest.push({
     ...pack.metadata,
-    format,
-    rawTokenEstimate: estimateTokens(raw),
-    rawBytes: Buffer.byteLength(raw),
-    bundledTokenEstimate: estimateTokens(json),
-    bundledBytes: Buffer.byteLength(json),
-    speciesCount: occurrences.length,
-    groupCount: taxonomic_groups.length,
-    interactionCount: interactions.length,
-    relationsCount: relations.length,
+    bytes: Buffer.byteLength(json),
+    speciesCount: data.occurrences.length,
+    groupCount: data.taxonomic_groups.length,
+    interactionCount: data.interactions.length,
+    relationsCount: data.relations.length,
   });
-  console.log(`✓ ${pack.metadata.id}: ${occurrences.length} species, ${interactions.length} interactions`);
+  console.log(`✓ ${pack.metadata.id}: ${data.occurrences.length} species, ${data.interactions.length} interactions, ${data.decks.length} deck(s)`);
 }
 fs.writeFileSync(path.join(outputDir, 'manifest.json'), JSON.stringify(manifest, null, 2));
 

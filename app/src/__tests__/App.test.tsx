@@ -34,7 +34,7 @@ describe('App component mounting', () => {
 
   test('renders location text in header', () => {
     render(<App />);
-    expect(screen.getByText('Northeast PA')).toBeInTheDocument();
+    expect(screen.getByText('Eastern Pennsylvania')).toBeInTheDocument();
   });
 
   test('renders home page content by default', () => {

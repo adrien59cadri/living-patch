@@ -1,19 +1,16 @@
 import { describe, it } from 'vitest';
 import { buildPuzzle, costOf, dailySeed, isPlant, scoreOf, seededRandom } from '../src/lib/game';
 import type { Board } from '../src/lib/game';
-import { PLACES } from '../src/lib/places';
 import { buildIndexes } from '../src/data';
-import type { LoadedPack } from '../src/data';
 import type { Species, Symbiosis } from '../src/types';
-import taxaFile from '../../pack-tools/taxa.json';
-import baseFile from '../../pack-tools/packs/0-base.json';
+import { basePack } from '../src/test/realData';
 
 /*
  * Would seasons make a better game? Tries sets of rules on the same real decks and measures how they
  * play. The results and what they led to are in docs/seasons-plan.md. Nothing here is in the game.
  */
-const { species, symbiosis } = buildIndexes([{ ...baseFile, taxa: taxaFile.taxa } as unknown as LoadedPack]);
-const place = new Set(PLACES[0].species);
+const { species, symbiosis, decks: [deck] } = buildIndexes([basePack]);
+const place = new Set(deck.species);
 const all = species.filter(s => place.has(s.id));
 
 type Season = 0 | 1 | 2 | 3;
@@ -258,7 +255,7 @@ function search(g: Game, width: number, from = g.start()): { state: State; path:
 const mean = (l: number[]) => l.reduce((a, b) => a + b, 0) / Math.max(1, l.length);
 const pct = (n: number) => `${Math.round(n * 100)}%`;
 const DAYS = 45;
-const boards = Array.from({ length: DAYS }, (_, i) => buildPuzzle(all, symbiosis, PLACES[0].region, dailySeed(new Date(2027, 2, 1 + i)))!.board);
+const boards = Array.from({ length: DAYS }, (_, i) => buildPuzzle(all, symbiosis, deck, dailySeed(new Date(2027, 2, 1 + i)))!.board);
 
 const VARIANTS: Record<string, Rules> = {
   '0 no seasons': {},

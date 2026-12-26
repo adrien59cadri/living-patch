@@ -1,0 +1,1321 @@
+{
+  "metadata": {
+    "id": "florida-base",
+    "author": "LivingPatch Contributors",
+    "version": "2.0.0",
+    "schemaVersion": "3.0.0",
+    "description": "Florida species — mammals, birds, reptiles, amphibians, invertebrates, plants, and fungi",
+    "createdDate": "2026-06-02T00:00:00.000Z",
+    "status": "draft"
+  },
+  "guides": [
+    {
+      "region": "florida",
+      "species": [
+        {
+          "id": "mammal_cottontail-rabbit",
+          "habitat": [
+            "grassland",
+            "field",
+            "shrubland"
+          ],
+          "behavior": [
+            "crepuscular"
+          ],
+          "functional_description": "Small rabbit found in open fields and brushy areas. Important prey for raptors and carnivorous mammals."
+        },
+        {
+          "id": "mammal_hispid-cotton-rat",
+          "functional_description": "Medium-sized rodent of grasslands and marshes. Prolific breeder providing food for snakes and raptors."
+        },
+        {
+          "id": "mammal_marsh-rabbit",
+          "functional_description": "Small rabbit specialized for wetland habitats. Excellent swimmer adapted to Florida marshes."
+        },
+        {
+          "id": "mammal_cotton-mouse",
+          "functional_description": "Small arboreal mouse found in various habitats from pine forests to swamps."
+        },
+        {
+          "id": "mammal_eastern-woodrat",
+          "functional_description": "Rat-sized rodent that builds elaborate stick nests. Found in forests and rocky outcrops."
+        },
+        {
+          "id": "mammal_southeastern-pocket-gopher",
+          "functional_description": "Burrowing rodent creating extensive tunnel systems in sandy soils. Creates habitat structure for other species.",
+          "is_keystone": true,
+          "keystone_type": "ecosystem_engineer",
+          "keystone_description": "Creates burrow systems used by other species; disturbed soil affects plant communities."
+        },
+        {
+          "id": "mammal_florida-mouse",
+          "functional_description": "Endemic to Florida. Specialized for scrubby pine forests and palmetto flatwoods."
+        },
+        {
+          "id": "mammal_least-shrew",
+          "functional_description": "Tiny shrew hunting insects and small invertebrates in grasslands."
+        },
+        {
+          "id": "mammal_southern-short-tailed-shrew",
+          "functional_description": "Venomous shrew hunting small vertebrates and invertebrates."
+        },
+        {
+          "id": "mammal_nine-banded-armadillo",
+          "functional_description": "Armored mammal that digs for insects and invertebrates. Creates burrows and disturbs soil."
+        },
+        {
+          "id": "mammal_golden-mouse",
+          "functional_description": "Beautiful golden-colored mouse that forages in trees and shrubs."
+        },
+        {
+          "id": "mammal_round-tailed-muskrat",
+          "functional_description": "Semi-aquatic rodent of Florida marshes and wetlands."
+        },
+        {
+          "id": "mammal_woodland-vole",
+          "functional_description": "Small vole that creates underground burrows and tunnels."
+        },
+        {
+          "id": "mammal_oldfield-mouse",
+          "functional_description": "Pale-colored mouse of open fields and scrublands."
+        },
+        {
+          "id": "mammal_eastern-mole",
+          "functional_description": "Burrowing mole hunting earthworms and soil invertebrates."
+        },
+        {
+          "id": "mammal_rice-rat",
+          "functional_description": "Semi-aquatic rodent of marshes and grasslands."
+        },
+        {
+          "id": "mammal_gray-fox",
+          "behavior": [
+            "crepuscular",
+            "solitary"
+          ],
+          "functional_description": "Small canid that can climb trees. Hunts small mammals and birds."
+        },
+        {
+          "id": "mammal_long-tailed-weasel",
+          "habitat": [
+            "forest",
+            "grassland",
+            "wetland"
+          ],
+          "behavior": [
+            "solitary"
+          ],
+          "functional_description": "Slender mustelid predator hunting small mammals and birds."
+        },
+        {
+          "id": "mammal_bobcat",
+          "habitat": [
+            "forest",
+            "shrubland",
+            "swamp"
+          ],
+          "behavior": [
+            "nocturnal",
+            "solitary"
+          ],
+          "functional_description": "Medium-sized wild cat. Apex predator of rabbits, rodents, and small mammals.",
+          "is_keystone": true,
+          "keystone_type": "predator",
+          "keystone_description": "Controls rabbit and small mammal populations; maintains ecosystem balance."
+        },
+        {
+          "id": "mammal_eastern-spotted-skunk",
+          "functional_description": "Smaller spotted skunk with potent defense. Hunts insects and small invertebrates."
+        },
+        {
+          "id": "mammal_mink",
+          "habitat": [
+            "wetland",
+            "marsh",
+            "stream"
+          ],
+          "behavior": [
+            "nocturnal",
+            "semi_aquatic"
+          ],
+          "functional_description": "Semi-aquatic mustelid predator of fish, frogs, and small mammals."
+        },
+        {
+          "id": "mammal_eastern-coyote",
+          "habitat": [
+            "grassland",
+            "forest",
+            "shrubland"
+          ],
+          "behavior": [
+            "crepuscular",
+            "social"
+          ],
+          "functional_description": "Adaptable canid predator hunting small to medium mammals."
+        },
+        {
+          "id": "mammal_fisher",
+          "habitat": [
+            "forest",
+            "woodland"
+          ],
+          "behavior": [
+            "nocturnal",
+            "arboreal"
+          ],
+          "functional_description": "Tree-climbing mustelid that hunts porcupines and other small mammals."
+        },
+        {
+          "id": "mammal_domestic-cat-feral",
+          "functional_description": "Invasive feral cat. Significant predator of birds and small mammals."
+        },
+        {
+          "id": "mammal_domestic-dog-feral",
+          "functional_description": "Invasive feral dog. Pack hunters that prey on various wildlife."
+        },
+        {
+          "id": "mammal_florida-panther",
+          "functional_description": "Critically endangered large felid. Apex predator of deer and wild boar.",
+          "is_keystone": true,
+          "keystone_type": "predator",
+          "keystone_description": "Apex predator controlling herbivore populations; critically endangered with fewer than 200 individuals."
+        },
+        {
+          "id": "bird_northern-bobwhite-quail",
+          "functional_description": "Ground-nesting quail of grasslands and scrublands. Depends on longleaf pine understory."
+        },
+        {
+          "id": "bird_eastern-meadowlark",
+          "functional_description": "Yellow-breasted songbird of open grasslands. Iconic grassland specialist."
+        },
+        {
+          "id": "bird_brown-thrasher",
+          "habitat": [
+            "shrubland",
+            "grassland",
+            "field"
+          ],
+          "behavior": [
+            "ground_nester"
+          ],
+          "season": [
+            "year_round"
+          ],
+          "functional_description": "Rufous songbird that forages in dense vegetation. Excellent mimic."
+        },
+        {
+          "id": "bird_bachmans-sparrow",
+          "functional_description": "Rare grassland sparrow dependent on longleaf pine ecosystems."
+        },
+        {
+          "id": "bird_common-nighthawk",
+          "behavior": [
+            "aerial_hunter",
+            "crepuscular"
+          ],
+          "functional_description": "Aerial insectivore hunting insects at dusk. Ground nester."
+        },
+        {
+          "id": "bird_wild-turkey",
+          "habitat": [
+            "forest",
+            "woodland",
+            "shrubland"
+          ],
+          "behavior": [
+            "ground_nester"
+          ],
+          "functional_description": "Large game bird that forages on forest floor. Roosts in trees."
+        },
+        {
+          "id": "bird_killdeer",
+          "habitat": [
+            "grassland",
+            "wetland",
+            "field"
+          ],
+          "season": [
+            "year_round"
+          ],
+          "functional_description": "Small plover with distinctive broken-wing display. Ground nester of open areas."
+        },
+        {
+          "id": "bird_field-sparrow",
+          "functional_description": "Small sparrow of open grasslands. Distinctive pink bill."
+        },
+        {
+          "id": "bird_grasshopper-sparrow",
+          "functional_description": "Tiny grassland sparrow. Ground nester that forages for insects."
+        },
+        {
+          "id": "bird_savannah-sparrow",
+          "functional_description": "Small sparrow of grasslands and marshes."
+        },
+        {
+          "id": "bird_pine-warbler",
+          "functional_description": "Yellow warbler of pine forests. Year-round resident in southeastern pines."
+        },
+        {
+          "id": "bird_red-shouldered-hawk",
+          "habitat": [
+            "forest",
+            "woodland",
+            "wetland"
+          ],
+          "behavior": [
+            "soaring",
+            "perch_hunter"
+          ],
+          "functional_description": "Forest hawk with red shoulder patch. Hunts small mammals and reptiles.",
+          "is_keystone": true,
+          "keystone_type": "predator",
+          "keystone_description": "Controls small mammal and reptile populations in forest habitats."
+        },
+        {
+          "id": "bird_eastern-screech-owl",
+          "habitat": [
+            "forest",
+            "woodland",
+            "town"
+          ],
+          "functional_description": "Small owl with distinctive whinny call. Nocturnal hunter of small animals."
+        },
+        {
+          "id": "bird_bald-eagle",
+          "habitat": [
+            "wetland",
+            "river",
+            "lake"
+          ],
+          "behavior": [
+            "soaring"
+          ],
+          "functional_description": "Large eagle with white head. Fish hunter near water bodies.",
+          "is_keystone": true,
+          "keystone_type": "predator",
+          "keystone_description": "Apex aquatic predator; recovered from near extinction."
+        },
+        {
+          "id": "bird_broad-winged-hawk",
+          "habitat": [
+            "forest",
+            "woodland"
+          ],
+          "behavior": [
+            "soaring"
+          ],
+          "functional_description": "Forest hawk that hunts small mammals and reptiles."
+        },
+        {
+          "id": "bird_swallow-tailed-kite",
+          "functional_description": "Graceful aerial insectivore with forked tail. Hunts insects while soaring."
+        },
+        {
+          "id": "bird_sharp-shinned-hawk",
+          "functional_description": "Smallest hawk. Hunts small songbirds in dense vegetation."
+        },
+        {
+          "id": "bird_osprey",
+          "habitat": [
+            "wetland",
+            "river",
+            "lake"
+          ],
+          "behavior": [
+            "hoverer"
+          ],
+          "season": [
+            "year_round"
+          ],
+          "functional_description": "Fish-hunting raptor that plunges into water. Near-global distribution."
+        },
+        {
+          "id": "bird_turkey-vulture",
+          "habitat": [
+            "field",
+            "forest",
+            "town"
+          ],
+          "season": [
+            "year_round"
+          ],
+          "functional_description": "Dark soaring vulture that feeds on carrion. Highly olfactory."
+        },
+        {
+          "id": "bird_black-vulture",
+          "functional_description": "All-black vulture. Carrion feeder that soars in thermals."
+        },
+        {
+          "id": "bird_peregrine-falcon",
+          "habitat": [
+            "field",
+            "beach",
+            "town"
+          ],
+          "behavior": [
+            "active_hunter"
+          ],
+          "functional_description": "Fastest bird alive. Hunts other birds in high-speed pursuits.",
+          "is_keystone": true,
+          "keystone_type": "predator",
+          "keystone_description": "Apex avian predator; recovered from near extinction."
+        },
+        {
+          "id": "bird_eastern-towhee",
+          "habitat": [
+            "shrubland",
+            "grassland",
+            "forest_edge"
+          ],
+          "behavior": [
+            "ground_forager"
+          ],
+          "season": [
+            "year_round"
+          ],
+          "functional_description": "Red-eyed towhee that forages on the ground."
+        },
+        {
+          "id": "bird_carolina-wren",
+          "habitat": [
+            "shrubland",
+            "forest",
+            "town"
+          ],
+          "behavior": [
+            "cavity_nester"
+          ],
+          "functional_description": "Large wren with loud song. Cavity nester of scrubby areas."
+        },
+        {
+          "id": "bird_red-headed-woodpecker",
+          "functional_description": "Beautiful woodpecker with all-red head. Cavity excavator."
+        },
+        {
+          "id": "bird_northern-mockingbird",
+          "habitat": [
+            "shrubland",
+            "grassland",
+            "town"
+          ],
+          "behavior": [
+            "camouflaged"
+          ],
+          "functional_description": "Excellent mimic with diverse song. Year-round resident."
+        },
+        {
+          "id": "bird_mourning-dove",
+          "habitat": [
+            "field",
+            "grassland",
+            "town"
+          ],
+          "behavior": [
+            "ground_forager"
+          ],
+          "functional_description": "Gray dove with mournful cooing call. Ground feeder."
+        },
+        {
+          "id": "bird_belted-kingfisher",
+          "habitat": [
+            "river",
+            "lake",
+            "beach"
+          ],
+          "behavior": [
+            "cavity_nester"
+          ],
+          "functional_description": "Blue-gray kingfisher that hunts fish from perches. Cavity nester."
+        },
+        {
+          "id": "bird_american-crow",
+          "habitat": [
+            "forest",
+            "grassland",
+            "town"
+          ],
+          "functional_description": "Black corvid with high intelligence. Omnivorous opportunist."
+        },
+        {
+          "id": "bird_fish-crow",
+          "functional_description": "Smaller corvid specialized for aquatic areas."
+        },
+        {
+          "id": "bird_white-eyed-vireo",
+          "functional_description": "Small vireo that gleans insects from foliage."
+        },
+        {
+          "id": "bird_brown-headed-nuthatch",
+          "functional_description": "Pine specialist that forages on bark. Cooperative breeder."
+        },
+        {
+          "id": "bird_hairy-woodpecker",
+          "habitat": [
+            "forest",
+            "woodland"
+          ],
+          "behavior": [
+            "bark_forager",
+            "cavity_nester"
+          ],
+          "functional_description": "Larger woodpecker. Bark forager and cavity excavator."
+        },
+        {
+          "id": "reptile_eastern-fence-lizard",
+          "functional_description": "Common fence-climbing lizard. Insect hunter."
+        },
+        {
+          "id": "reptile_six-lined-racerunner",
+          "functional_description": "Fast lizard with six light stripes. Ground dweller."
+        },
+        {
+          "id": "reptile_southeastern-five-lined-skink",
+          "functional_description": "Common skink with five light lines. Fast and agile."
+        },
+        {
+          "id": "reptile_florida-scrub-lizard",
+          "functional_description": "Scrub habitat specialist. Threatened by habitat loss."
+        },
+        {
+          "id": "reptile_green-anole",
+          "functional_description": "Green lizard that changes color. Tree-climber."
+        },
+        {
+          "id": "reptile_brown-anole",
+          "functional_description": "Invasive lizard from Caribbean. Outcompetes native anole."
+        },
+        {
+          "id": "reptile_broad-headed-skink",
+          "functional_description": "Large skink. Males have reddish heads. Tree climber."
+        },
+        {
+          "id": "reptile_ground-skink",
+          "functional_description": "Tiny skink of leaf litter."
+        },
+        {
+          "id": "reptile_mole-skink",
+          "functional_description": "Sandy soil specialist. Secretive burrower."
+        },
+        {
+          "id": "reptile_eastern-glass-lizard",
+          "functional_description": "Legless lizard. Preys on snakes and other reptiles."
+        },
+        {
+          "id": "reptile_slender-glass-lizard",
+          "functional_description": "Slender legless lizard. Preys on small reptiles."
+        },
+        {
+          "id": "reptile_eastern-collared-lizard",
+          "functional_description": "Large aggressive lizard with collar marking. Eats other lizards."
+        },
+        {
+          "id": "reptile_eastern-earless-lizard",
+          "functional_description": "Small sandy-area lizard without external ears."
+        },
+        {
+          "id": "reptile_spiny-lizard",
+          "functional_description": "Spiny-backed lizard of rocky habitats."
+        },
+        {
+          "id": "reptile_florida-sand-skink",
+          "functional_description": "Endemic to Florida. Sandy soil specialist with reduced limbs."
+        },
+        {
+          "id": "reptile_eastern-indigo-snake",
+          "functional_description": "Large glossy snake. Eats other snakes including venomous ones.",
+          "is_keystone": true,
+          "keystone_type": "predator",
+          "keystone_description": "Controls snake populations; threatened species."
+        },
+        {
+          "id": "reptile_eastern-diamondback-rattlesnake",
+          "functional_description": "Large venomous rattlesnake. Threatened by habitat loss.",
+          "is_keystone": true,
+          "keystone_type": "predator",
+          "keystone_description": "Apex predator of small mammals; threatened species."
+        },
+        {
+          "id": "reptile_florida-pine-snake",
+          "functional_description": "Burrowing snake of pine habitats. Hunts small mammals."
+        },
+        {
+          "id": "reptile_eastern-coachwhip",
+          "functional_description": "Fast active snake. Hunts lizards and small snakes."
+        },
+        {
+          "id": "reptile_garter-snake",
+          "habitat": [
+            "wetland",
+            "grassland",
+            "forest"
+          ],
+          "behavior": [
+            "semi_aquatic",
+            "active_hunter"
+          ],
+          "season": [
+            "year_round"
+          ],
+          "functional_description": "Common striped snake. Hunts small animals near water."
+        },
+        {
+          "id": "reptile_corn-snake",
+          "functional_description": "Beautiful patterned snake. Small mammal hunter."
+        },
+        {
+          "id": "reptile_black-racer",
+          "habitat": [
+            "grassland",
+            "forest",
+            "shrubland"
+          ],
+          "behavior": [
+            "active_hunter"
+          ],
+          "season": [
+            "year_round"
+          ],
+          "functional_description": "Fast black snake. Hunts small reptiles and mammals."
+        },
+        {
+          "id": "reptile_eastern-kingsnake",
+          "functional_description": "Banded snake that eats other snakes including venomous ones."
+        },
+        {
+          "id": "reptile_rough-green-snake",
+          "functional_description": "Green snake that hunts insects in vegetation."
+        },
+        {
+          "id": "reptile_scarlet-kingsnake",
+          "functional_description": "Beautiful banded snake. Mimics coral snake. Eats other snakes."
+        },
+        {
+          "id": "reptile_cottonmouth",
+          "functional_description": "Venomous water snake. Hunts fish and small animals."
+        },
+        {
+          "id": "reptile_copperhead",
+          "habitat": [
+            "forest",
+            "woodland",
+            "rocky_slope"
+          ],
+          "behavior": [
+            "venomous",
+            "ambush_hunter"
+          ],
+          "functional_description": "Venomous pit viper. Hunts small mammals."
+        },
+        {
+          "id": "reptile_timber-rattlesnake",
+          "behavior": [
+            "venomous",
+            "ambush_hunter"
+          ],
+          "functional_description": "Venomous pit viper of forested areas."
+        },
+        {
+          "id": "reptile_coral-snake",
+          "functional_description": "Highly venomous but reclusive snake. Red, yellow, black banding."
+        },
+        {
+          "id": "reptile_ringneck-snake",
+          "season": [
+            "year_round"
+          ],
+          "functional_description": "Small secretive snake with neck ring."
+        },
+        {
+          "id": "reptile_rat-snake",
+          "habitat": [
+            "forest",
+            "woodland",
+            "town"
+          ],
+          "behavior": [
+            "arboreal"
+          ],
+          "season": [
+            "year_round"
+          ],
+          "functional_description": "Tree-climbing snake that hunts rodents. Beneficial."
+        },
+        {
+          "id": "reptile_florida-box-turtle",
+          "functional_description": "Domed turtle of upland habitats. Eats plants and invertebrates."
+        },
+        {
+          "id": "reptile_gopher-tortoise",
+          "functional_description": "Burrowing tortoise of sandy areas. Creates burrows used by 300+ species.",
+          "is_keystone": true,
+          "keystone_type": "ecosystem_engineer",
+          "keystone_description": "Creates burrow system used by over 300 vertebrate and invertebrate species."
+        },
+        {
+          "id": "reptile_eastern-mud-turtle",
+          "functional_description": "Small aquatic turtle of freshwater habitats."
+        },
+        {
+          "id": "reptile_striped-mud-turtle",
+          "functional_description": "Striped aquatic turtle of freshwater wetlands."
+        },
+        {
+          "id": "reptile_florida-softshell-turtle",
+          "functional_description": "Aggressive aquatic turtle with soft shell."
+        },
+        {
+          "id": "reptile_diamondback-terrapin",
+          "functional_description": "Salt marsh specialist. Threatened by crab trap drowning."
+        },
+        {
+          "id": "reptile_spotted-turtle",
+          "habitat": [
+            "wetland",
+            "marsh",
+            "pond"
+          ],
+          "behavior": [
+            "aquatic"
+          ],
+          "functional_description": "Small spotted turtle of freshwater wetlands."
+        },
+        {
+          "id": "reptile_common-snapping-turtle",
+          "habitat": [
+            "wetland",
+            "river",
+            "lake"
+          ],
+          "behavior": [
+            "aquatic"
+          ],
+          "season": [
+            "year_round"
+          ],
+          "functional_description": "Large aggressive turtle with powerful jaws."
+        },
+        {
+          "id": "reptile_alligator-snapping-turtle",
+          "functional_description": "Large aquatic turtle with powerful jaws and lure."
+        },
+        {
+          "id": "reptile_florida-red-bellied-cooter",
+          "functional_description": "Colorful basking turtle of freshwater habitats."
+        },
+        {
+          "id": "reptile_peninsula-cooter",
+          "functional_description": "Florida endemic basking turtle."
+        },
+        {
+          "id": "reptile_florida-chicken-turtle",
+          "functional_description": "Aquatic turtle of shallow wetlands."
+        },
+        {
+          "id": "reptile_loggerhead-musk-turtle",
+          "functional_description": "Small aquatic turtle with musky odor defense."
+        },
+        {
+          "id": "reptile_common-musk-turtle",
+          "functional_description": "Small aquatic turtle with musk gland defense."
+        },
+        {
+          "id": "reptile_eastern-spiny-softshell",
+          "functional_description": "Aquatic softshell turtle with spiny shell."
+        },
+        {
+          "id": "reptile_suwannee-cooter",
+          "functional_description": "Florida endemic basking turtle."
+        },
+        {
+          "id": "amphibian_gopher-frog",
+          "functional_description": "Frog specialist of gopher tortoise burrows. Threatened by habitat loss."
+        },
+        {
+          "id": "amphibian_southern-toad",
+          "functional_description": "Common toad that hunts insects at night."
+        },
+        {
+          "id": "amphibian_eastern-narrow-mouthed-toad",
+          "functional_description": "Tiny toad that hunts ants and small insects."
+        },
+        {
+          "id": "amphibian_oak-toad",
+          "functional_description": "Tiny toad of oak scrublands."
+        },
+        {
+          "id": "amphibian_green-tree-frog",
+          "functional_description": "Bright green frog that climbs vegetation near water."
+        },
+        {
+          "id": "amphibian_squirrel-tree-frog",
+          "functional_description": "Tiny brown tree frog."
+        },
+        {
+          "id": "amphibian_barking-tree-frog",
+          "functional_description": "Large tree frog with loud barking call."
+        },
+        {
+          "id": "amphibian_pine-woods-tree-frog",
+          "functional_description": "Small tree frog of longleaf pine forests."
+        },
+        {
+          "id": "amphibian_little-grass-frog",
+          "functional_description": "Tiny frog of grasslands and marshes."
+        },
+        {
+          "id": "amphibian_florida-cricket-frog",
+          "functional_description": "Tiny frog with cricket-like calls."
+        },
+        {
+          "id": "amphibian_southern-cricket-frog",
+          "functional_description": "Small frog with cricket calls."
+        },
+        {
+          "id": "amphibian_pig-frog",
+          "functional_description": "Aquatic frog with pig-like grunts."
+        },
+        {
+          "id": "amphibian_leopard-frog",
+          "functional_description": "Spotted frog of wetlands."
+        },
+        {
+          "id": "amphibian_carpenter-frog",
+          "functional_description": "Aquatic frog with distinctive carpenter-like calls."
+        },
+        {
+          "id": "amphibian_eastern-tiger-salamander",
+          "functional_description": "Large salamander with yellow spots. Carnivorous."
+        },
+        {
+          "id": "amphibian_marbled-salamander",
+          "habitat": [
+            "forest",
+            "wetland"
+          ],
+          "behavior": [
+            "burrower"
+          ],
+          "functional_description": "Marbled-patterned salamander."
+        },
+        {
+          "id": "amphibian_mole-salamander",
+          "functional_description": "Small burrowing salamander."
+        },
+        {
+          "id": "amphibian_slimy-salamander",
+          "functional_description": "Lungless salamander of forests."
+        },
+        {
+          "id": "amphibian_northern-red-salamander",
+          "habitat": [
+            "stream",
+            "forest"
+          ],
+          "behavior": [
+            "semi_aquatic"
+          ],
+          "season": [
+            "year_round"
+          ],
+          "functional_description": "Bright red aquatic salamander."
+        },
+        {
+          "id": "amphibian_mud-salamander",
+          "functional_description": "Reddish semi-aquatic salamander."
+        },
+        {
+          "id": "amphibian_two-lined-salamander",
+          "habitat": [
+            "stream",
+            "forest"
+          ],
+          "behavior": [
+            "semi_aquatic"
+          ],
+          "season": [
+            "year_round"
+          ],
+          "functional_description": "Lungless salamander of streams."
+        },
+        {
+          "id": "amphibian_three-lined-salamander",
+          "functional_description": "Three-striped lungless salamander."
+        },
+        {
+          "id": "amphibian_four-toed-salamander",
+          "functional_description": "Tiny salamander with four toes on hind feet."
+        },
+        {
+          "id": "amphibian_dwarf-salamander",
+          "functional_description": "Tiny lungless salamander."
+        },
+        {
+          "id": "amphibian_southern-dusky-salamander",
+          "functional_description": "Dusky semi-aquatic salamander of streams."
+        },
+        {
+          "id": "amphibian_eastern-newt",
+          "habitat": [
+            "pond",
+            "wetland"
+          ],
+          "behavior": [
+            "aquatic"
+          ],
+          "season": [
+            "year_round"
+          ],
+          "functional_description": "Aquatic newt with toxic skin."
+        },
+        {
+          "id": "amphibian_striped-newt",
+          "functional_description": "Striped aquatic newt."
+        },
+        {
+          "id": "amphibian_flatwoods-salamander",
+          "functional_description": "Endangered longleaf pine specialist."
+        },
+        {
+          "id": "amphibian_hellbender",
+          "functional_description": "Large aquatic salamander that hunts crayfish."
+        },
+        {
+          "id": "invertebrate_gopher-tortoise-skipper",
+          "functional_description": "Rare butterfly specialist of gopher tortoise habitat."
+        },
+        {
+          "id": "invertebrate_florida-harvester-ant",
+          "functional_description": "Harvester ant that collects seeds. Food source for many species."
+        },
+        {
+          "id": "invertebrate_southern-house-spider",
+          "functional_description": "Common beneficial spider that eats insects."
+        },
+        {
+          "id": "invertebrate_hentz-striped-scorpion",
+          "functional_description": "Small scorpion that hunts insects."
+        },
+        {
+          "id": "invertebrate_trapdoor-spider",
+          "functional_description": "Ambush hunter in burrows with trapdoor."
+        },
+        {
+          "id": "invertebrate_wolf-spider",
+          "functional_description": "Ground-hunting spider without web."
+        },
+        {
+          "id": "invertebrate_black-widow-spider",
+          "functional_description": "Venomous spider but shy and rarely bites."
+        },
+        {
+          "id": "invertebrate_brown-recluse-spider",
+          "functional_description": "Venomous reclusive spider."
+        },
+        {
+          "id": "invertebrate_jumping-spider",
+          "functional_description": "Intelligent spider that hunts with vision."
+        },
+        {
+          "id": "invertebrate_orb-weaver-spider",
+          "functional_description": "Web-building spider with geometric web."
+        },
+        {
+          "id": "invertebrate_funnel-web-spider",
+          "functional_description": "Spider with funnel web in grass."
+        },
+        {
+          "id": "plant_longleaf-pine",
+          "functional_description": "Keystone ecosystem tree adapted to fire. Supports 300+ species.",
+          "is_keystone": true,
+          "keystone_type": "ecosystem_engineer",
+          "keystone_description": "Dominant tree of longleaf pine ecosystem; supports extraordinary biodiversity"
+        },
+        {
+          "id": "plant_turkey-oak",
+          "functional_description": "Oak tree of longleaf pine ecosystem. Produces acorns for wildlife."
+        },
+        {
+          "id": "plant_sand-live-oak",
+          "functional_description": "Oak of sandy areas. Mast producer for wildlife."
+        },
+        {
+          "id": "plant_bluejack-oak",
+          "functional_description": "Small oak of upland sandy areas."
+        },
+        {
+          "id": "plant_sand-pine",
+          "functional_description": "Pine of sandy soils adapted to fire."
+        },
+        {
+          "id": "plant_slash-pine",
+          "functional_description": "Pine of flatwoods and wetlands."
+        },
+        {
+          "id": "plant_loblolly-pine",
+          "functional_description": "Fast-growing pine used in forestry."
+        },
+        {
+          "id": "plant_southern-magnolia",
+          "functional_description": "Large evergreen tree with fragrant flowers."
+        },
+        {
+          "id": "plant_sweetgum",
+          "functional_description": "Hardwood tree of wet areas."
+        },
+        {
+          "id": "plant_red-maple",
+          "habitat": [
+            "wetland",
+            "forest"
+          ],
+          "behavior": [
+            "deciduous"
+          ],
+          "functional_description": "Adaptable hardwood of wet and dry areas."
+        },
+        {
+          "id": "plant_eastern-red-cedar",
+          "habitat": [
+            "woodland",
+            "rocky_slope"
+          ],
+          "behavior": [
+            "evergreen"
+          ],
+          "functional_description": "Evergreen conifer of dry uplands."
+        },
+        {
+          "id": "plant_bald-cypress",
+          "functional_description": "Conifer of swamps and wetlands. Deciduous in winter."
+        },
+        {
+          "id": "plant_southern-red-oak",
+          "functional_description": "Large red oak with acorns."
+        },
+        {
+          "id": "plant_blackjack-oak",
+          "functional_description": "Small oak of upland areas."
+        },
+        {
+          "id": "plant_laurel-oak",
+          "functional_description": "Oak with narrow leaves. Mast producer."
+        },
+        {
+          "id": "plant_water-oak",
+          "functional_description": "Oak of wetter areas."
+        },
+        {
+          "id": "plant_wiregrass",
+          "functional_description": "Foundational grass of longleaf pine ecosystem."
+        },
+        {
+          "id": "plant_saw-palmetto",
+          "functional_description": "Shrub with blue berries. Food for wildlife."
+        },
+        {
+          "id": "invertebrate_ant-lion",
+          "functional_description": "Larva creates cone trap in sand to catch ants."
+        },
+        {
+          "id": "invertebrate_mole-cricket",
+          "functional_description": "Burrowing cricket that hunts soil invertebrates."
+        },
+        {
+          "id": "invertebrate_velvet-ant",
+          "functional_description": "Parasitic wasp that hunts ground-nesting insects."
+        },
+        {
+          "id": "invertebrate_grasshopper",
+          "functional_description": "Herbivorous jumping insect. Food for many predators."
+        },
+        {
+          "id": "invertebrate_cricket",
+          "functional_description": "Nocturnal singing insect. Important food for wildlife."
+        },
+        {
+          "id": "invertebrate_katydid",
+          "functional_description": "Leaf-like insect that sings at night."
+        },
+        {
+          "id": "invertebrate_cicada",
+          "functional_description": "Large insect with loud buzzing call. Emerges from soil after years."
+        },
+        {
+          "id": "invertebrate_dragonfly",
+          "functional_description": "Aquatic nymph and aerial adult predator of mosquitoes and small insects.",
+          "is_keystone": true,
+          "keystone_type": "predator",
+          "keystone_description": "Aquatic nymphs are apex invertebrate predators; adults control flying insect populations"
+        },
+        {
+          "id": "invertebrate_butterfly",
+          "functional_description": "Diverse butterfly species. Important pollinators and herbivores."
+        },
+        {
+          "id": "invertebrate_moth",
+          "functional_description": "Nocturnal pollinators and herbivores. Important food for birds and bats."
+        },
+        {
+          "id": "invertebrate_bee",
+          "functional_description": "Essential pollinators. Diverse native species and honeybees.",
+          "is_keystone": true,
+          "keystone_type": "pollinator",
+          "keystone_description": "Critical pollinators for plants; essential ecosystem service provider"
+        },
+        {
+          "id": "invertebrate_wasp",
+          "functional_description": "Predatory and parasitic wasps. Control pest populations."
+        },
+        {
+          "id": "invertebrate_termite",
+          "functional_description": "Wood decomposer. Creates colonies in trees and soil."
+        },
+        {
+          "id": "invertebrate_dung-beetle",
+          "functional_description": "Processes dung and cycles nutrients."
+        },
+        {
+          "id": "invertebrate_ground-beetle",
+          "functional_description": "Predatory ground beetle that hunts other insects."
+        },
+        {
+          "id": "invertebrate_lynx-spider",
+          "functional_description": "Active hunter on plants. Controls pest insects."
+        },
+        {
+          "id": "invertebrate_crab-spider",
+          "functional_description": "Camouflaged flower spider that ambushes pollinators."
+        },
+        {
+          "id": "invertebrate_fishing-spider",
+          "functional_description": "Spider that hunts on water surface and underwater."
+        },
+        {
+          "id": "invertebrate_huntsman-spider",
+          "functional_description": "Fast hunter on walls and vegetation. Beneficial insectivore."
+        },
+        {
+          "id": "invertebrate_daddy-longlegs",
+          "functional_description": "Long-legged arachnid. Scavenger and detritivore."
+        },
+        {
+          "id": "invertebrate_pseudoscorpion",
+          "functional_description": "Tiny scorpion-like arachnid that hunts mites and small insects."
+        },
+        {
+          "id": "invertebrate_centipede",
+          "functional_description": "Many-legged predator of soil invertebrates."
+        },
+        {
+          "id": "invertebrate_millipede",
+          "functional_description": "Many-legged decomposer. Processes leaf litter and detritus."
+        },
+        {
+          "id": "invertebrate_earthworm",
+          "functional_description": "Soil-dwelling decomposer. Aerates soil and processes detritus.",
+          "is_keystone": true,
+          "keystone_type": "ecosystem_engineer",
+          "keystone_description": "Essential soil processors; aerate soil and cycle nutrients"
+        },
+        {
+          "id": "invertebrate_snail",
+          "functional_description": "Shelled mollusk. Herbivore and detritivore."
+        },
+        {
+          "id": "invertebrate_slug",
+          "functional_description": "Shell-less mollusk. Plant herbivore."
+        },
+        {
+          "id": "invertebrate_sowbug",
+          "functional_description": "Terrestrial crustacean. Processes decaying material."
+        },
+        {
+          "id": "invertebrate_pillbug",
+          "functional_description": "Armored terrestrial crustacean. Decomposes organic matter."
+        },
+        {
+          "id": "invertebrate_earwig",
+          "functional_description": "Pincered insect. Omnivorous scavenger."
+        },
+        {
+          "id": "invertebrate_springtail",
+          "functional_description": "Tiny jumping arthropod of soil. Important decomposer."
+        },
+        {
+          "id": "plant_blueberry",
+          "functional_description": "Berry-producing shrub. Food for birds and mammals."
+        },
+        {
+          "id": "plant_beautyberry",
+          "functional_description": "Shrub with brilliant purple berries. Wildlife food."
+        },
+        {
+          "id": "plant_gallberry",
+          "functional_description": "Holly shrub with black berries."
+        },
+        {
+          "id": "plant_wax-myrtle",
+          "functional_description": "Aromatic shrub with waxy berries."
+        },
+        {
+          "id": "plant_florida-rosemary",
+          "functional_description": "Endemic scrub specialist. Fire-adapted."
+        },
+        {
+          "id": "fungus_truffle",
+          "functional_description": "Underground fungus forming symbiotic relationships with tree roots."
+        },
+        {
+          "id": "fungus_bolete",
+          "functional_description": "Fungus with pores instead of gills. Forms mycorrhizal relationships."
+        },
+        {
+          "id": "fungus_chanterelle",
+          "functional_description": "Funnel-shaped fungus that forms symbiotic relationships with trees."
+        },
+        {
+          "id": "fungus_amanita",
+          "functional_description": "Mycorrhizal fungus. Some species highly toxic."
+        },
+        {
+          "id": "fungus_russula",
+          "functional_description": "Brittle fungus forming mycorrhizal relationships with trees."
+        },
+        {
+          "id": "fungus_milkcap",
+          "functional_description": "Fungus that exudes milky latex. Mycorrhizal partner with trees."
+        },
+        {
+          "id": "fungus_puffball",
+          "functional_description": "Fungus that releases spores in clouds when squeezed."
+        },
+        {
+          "id": "fungus_morel",
+          "functional_description": "Honeycomb-patterned fungus. Spring fruiter."
+        },
+        {
+          "id": "fungus_polypore",
+          "functional_description": "Bracket fungus decomposing dead wood."
+        }
+      ],
+      "taxonomic_groups": [
+        {
+          "id": "group_small_mammals",
+          "label": "Small Mammals",
+          "common_traits": "Small rodents, shrews, and other small mammals; important prey for raptors and predators; seed dispersers",
+          "notes": "Rodentia, Soricomorpha; includes rabbits, rats, mice, shrews, moles"
+        },
+        {
+          "id": "group_predatory_mammals",
+          "label": "Predatory Mammals",
+          "common_traits": "Carnivorous and omnivorous mammals; predators of small animals; keystone species in many ecosystems",
+          "notes": "Carnivora; includes mustelids, felids, canids, ursids"
+        },
+        {
+          "id": "group_ground_nesting_birds",
+          "label": "Ground-Nesting Birds",
+          "common_traits": "Birds that nest on the ground; grassland and scrubland specialists; depend on open habitats",
+          "notes": "Various orders; includes quail, meadowlarks, sparrows, nighthawks"
+        },
+        {
+          "id": "group_raptors",
+          "label": "Raptors",
+          "common_traits": "Birds of prey; apex and secondary predators; cavity nesters or open nesters; hunt birds, mammals, and reptiles",
+          "notes": "Falconiformes, Strigiformes; eagles, hawks, owls, falcons, kites"
+        },
+        {
+          "id": "group_other_birds",
+          "label": "Other Birds",
+          "common_traits": "Diverse songbirds and other species; varied diets and habitats; important seed dispersers and insect controllers",
+          "notes": "Various orders; includes woodpeckers, corvids, warblers, kingfishers, wrens"
+        },
+        {
+          "id": "group_lizards",
+          "label": "Lizards",
+          "common_traits": "Scaled reptiles; mostly insectivorous; diurnal and cryptic species; threatened by habitat loss",
+          "notes": "Squamata; includes skinks, anoles, glass lizards, fence lizards"
+        },
+        {
+          "id": "group_snakes",
+          "label": "Snakes",
+          "common_traits": "Legless reptiles; ophiophagous and rodent hunters; venomous and non-venomous species; important predators",
+          "notes": "Squamata, Serpentes; includes rattlesnakes, kingsnakes, water snakes, rat snakes"
+        },
+        {
+          "id": "group_other_reptiles",
+          "label": "Turtles and Other Reptiles",
+          "common_traits": "Armored reptiles; aquatic and terrestrial species; long-lived; keystone ecosystem engineers",
+          "notes": "Testudines; includes box turtles, terapins, cooters, mud turtles, snappers"
+        },
+        {
+          "id": "group_frogs_toads",
+          "label": "Frogs & Toads",
+          "common_traits": "Amphibians with aquatic larval stage; bioindicators of water quality; chorus callers; varied habitat preferences",
+          "notes": "Order Anura; families Ranidae, Hylidae, Bufonidae"
+        },
+        {
+          "id": "group_salamanders",
+          "label": "Salamanders",
+          "common_traits": "Aquatic and terrestrial amphibians; lungless and lunged species; moisture-dependent; important in food webs",
+          "notes": "Order Caudata; families Ambystomatidae, Plethodontidae, Proteidae"
+        },
+        {
+          "id": "group_insects",
+          "label": "Insects",
+          "common_traits": "Arthropods with six legs; include herbivores, predators, pollinators, and decomposers; enormous diversity",
+          "notes": "Class Insecta; includes beetles, butterflies, ants, wasps, dragonflies, grasshoppers"
+        },
+        {
+          "id": "group_spiders_arachnids",
+          "label": "Spiders & Arachnids",
+          "common_traits": "Eight-legged arthropods; predators of insects and small animals; venomous; web-builders and hunters",
+          "notes": "Class Arachnida; orders Araneae and Scorpiones"
+        },
+        {
+          "id": "group_pine_trees",
+          "label": "Pine Trees",
+          "common_traits": "Coniferous trees; fire-adapted in longleaf pine ecosystem; provide habitat structure; needle-bearing evergreens",
+          "notes": "Genus Pinus; includes Longleaf, Slash, Loblolly, and Sand Pine"
+        },
+        {
+          "id": "group_hardwoods",
+          "label": "Hardwood Trees",
+          "common_traits": "Broad-leaved trees; deciduous and evergreen species; important in forest structure; diverse wildlife habitat",
+          "notes": "Various families; includes magnolia, sweetgum, maple, and cypress species"
+        },
+        {
+          "id": "group_conifers",
+          "label": "Coniferous Trees",
+          "common_traits": "Needle or scale-bearing evergreens; adapted to various environments; provide year-round structure",
+          "notes": "Includes pine, cedar, and cypress families"
+        },
+        {
+          "id": "group_grasses",
+          "label": "Grasses",
+          "common_traits": "Herbaceous plants; fire-adapted; foundational to grassland and longleaf pine ecosystems",
+          "notes": "Family Poaceae; includes wiregrass and dropseed species essential to ecosystem structure"
+        },
+        {
+          "id": "group_shrubs",
+          "label": "Shrubs & Understory Plants",
+          "common_traits": "Woody and herbaceous shrubs; berry and fruit producers; essential wildlife food sources; understory dominants",
+          "notes": "Various families; includes palmetto, blueberry, beautyberry, and other mast-producing species"
+        },
+        {
+          "id": "group_other_invertebrates",
+          "label": "Other Invertebrates",
+          "common_traits": "Diverse arthropods, mollusks, and worms; essential decomposers and food web members; soil and detritus processors",
+          "notes": "Includes centipedes, millipedes, earthworms, snails, slugs, crustaceans, springtails"
+        },
+        {
+          "id": "group_fungi",
+          "label": "Fungi",
+          "common_traits": "Decomposers and mycorrhizal partners; form symbiotic relationships with plant roots; essential nutrient cyclers; diverse morphology",
+          "notes": "Kingdom Fungi; includes mushrooms, truffles, polypores, and other fungal fruiting bodies"
+        }
+      ],
+      "relations": []
+    }
+  ],
+  "decks": []
+}

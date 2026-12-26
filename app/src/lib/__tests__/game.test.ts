@@ -5,6 +5,7 @@ import {
   birthsOf, buildBoard, buildPuzzle, canAdd, countOf, diesNext, roomFor, canDo, chainSteps, costOf, dailySeed, dependOn, eatenNext, isOver, isPlant, lostNext, nameOf, pillarsOf, play, plantsAtRisk, priceOf, replay, scoreOf, starsFor, startGame,
   WISH_BONUS, totalOf, unlockedBy, unmetNeeds, wishOf, wouldBeHit,
 } from '../game';
+import type { Species } from '../../types';
 import type { Board, GameState, Move } from '../game';
 import type { Wish } from '../wishes';
 import { SETTINGS } from '../settings';
@@ -13,13 +14,11 @@ import { GUIDE_CHAIN, GUIDE_START, GUIDE_STEPS, guideBoard, guideStep } from '..
 import { shapeFor, shapes } from '../silhouettes';
 import { FORM_ICONS } from '../designTokens';
 import { buildIndexes } from '../../data';
-import type { LoadedPack } from '../../data';
 import { makeSpecies, makeSymbiosis } from '../../test/fixtures';
-import taxaFile from '../../../../pack-tools/taxa.json';
-import baseFile from '../../../../pack-tools/packs/0-base.json';
+import { basePack } from '../../test/realData';
 
-const { species, symbiosis } = buildIndexes([{ ...baseFile, taxa: taxaFile.taxa } as unknown as LoadedPack]);
-const boardFor = (seed: string) => buildBoard(species, symbiosis, 'northeast_pa', seed)!;
+const { species, symbiosis, decks: [deck] } = buildIndexes([basePack]);
+const boardFor = (seed: string) => buildBoard(species, symbiosis, deck, seed)!;
 const SEEDS = Array.from({ length: 40 }, (_, i) => `2026-01-${i}`);
 
 const small: Board = {
@@ -154,7 +153,7 @@ describe('rules', () => {
   });
 
   it('can stop a setback for effort, without the bonus', () => {
-    const wet = new Map([...small.speciesById].map(([id, s]) => [id, { ...s, habitat: ['forest'] }]));
+    const wet = new Map([...small.speciesById].map(([id, s]) => [id, { ...s, habitat: ['forest' as const] }]));
     const board = { ...small, speciesById: wet, setback: SETBACKS.flood, browsed: new Map() };
     const before = at(3, { patch: ['oak', 'vole'], effort: PROTECT_COST });
     expect(wouldBeHit(board, before, 'oak')).toBe(true);
@@ -250,7 +249,7 @@ describe('boards built from the real data', () => {
   it('do not change when another region is switched on', () => {
     const elsewhere = makeSpecies('bird_magpie', 'songbird', { region: 'france' });
     const all = buildBoard(
-      [elsewhere, ...species], [...symbiosis, makeSymbiosis('predation', elsewhere.id, ['amphibian_green-frog'])], 'northeast_pa', 'a',
+      [elsewhere, ...species], [...symbiosis, makeSymbiosis('predation', elsewhere.id, ['amphibian_green-frog'])], deck, 'a',
     )!;
     expect(all.deck).toEqual(boardFor('a').deck);
   });
@@ -287,7 +286,7 @@ describe('boards built from the real data', () => {
 
   it('come with a goal that can be reached but not by adding just anything', () => {
     for (const seed of SEEDS.slice(0, 15)) {
-      const { board, goal } = buildPuzzle(species, symbiosis, 'northeast_pa', seed)!;
+      const { board, goal } = buildPuzzle(species, symbiosis, deck, seed)!;
       expect(board.seed).toBe(seed);
       expect(goal.stars).toEqual([...goal.stars].sort((a, b) => a - b));
       expect(goal.best).toBeGreaterThanOrEqual(60);
@@ -295,11 +294,11 @@ describe('boards built from the real data', () => {
       expect(starsFor(goal, goal.best)).toBe(3);
       expect(starsFor(goal, 0)).toBe(0);
     }
-    expect(buildPuzzle(species, symbiosis, 'northeast_pa', 'a')).toEqual(buildPuzzle(species, symbiosis, 'northeast_pa', 'a'));
+    expect(buildPuzzle(species, symbiosis, deck, 'a')).toEqual(buildPuzzle(species, symbiosis, deck, 'a'));
   });
 
   it('give nothing rather than a broken puzzle when there is too little data', () => {
-    expect(buildBoard(species, symbiosis, 'nowhere', 'a')).toBeNull();
+    expect(buildBoard(species, symbiosis, { ...deck, region: 'florida' }, 'a')).toBeNull();
   });
 });
 
@@ -314,7 +313,7 @@ describe('the cost of a species', () => {
   });
 
   it('is higher for a species from another kind of land', () => {
-    const from = (habitat: string[]) => ({
+    const from = (habitat: Species['habitat']) => ({
       ...small, speciesById: new Map([...small.speciesById].map(([id, s]) => [id, { ...s, habitat }])),
     });
     const extra = (board: Board, id: string) => costOf(board, ['aster', 'oak'], id).total - costOf(small, ['aster', 'oak'], id).total;
@@ -495,6 +494,6 @@ describe('the wish', () => {
 describe('silhouettes', () => {
   it('exist for every kind of species in the data', () => {
     for (const form of new Set([...Object.keys(FORM_ICONS), ...species.map(s => s.form)])) expect(shapes[shapeFor(form)], form).toBeDefined();
-    expect([shapeFor('rabbit'), shapeFor('wren'), shapeFor('grass')]).toEqual(['mammal', 'songbird', 'grass']);
+    expect([shapeFor('rabbit'), shapeFor('dove'), shapeFor('grass')]).toEqual(['mammal', 'songbird', 'grass']);
   });
 });

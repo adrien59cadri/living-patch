@@ -4,12 +4,10 @@ import type { GameState, Move } from '../game';
 import { GUIDE_CHAIN, guideBoard } from '../guide';
 import { chainsOfLoss, couldHaveBeen, explainMove, movesOf, partsOf, pointLines, tipFor } from '../points';
 import { buildIndexes } from '../../data';
-import type { LoadedPack } from '../../data';
-import taxaFile from '../../../../pack-tools/taxa.json';
-import baseFile from '../../../../pack-tools/packs/0-base.json';
+import { basePack } from '../../test/realData';
 
-const { species, symbiosis } = buildIndexes([{ ...baseFile, taxa: taxaFile.taxa } as unknown as LoadedPack]);
-const puzzles = Array.from({ length: 30 }, (_, i) => buildPuzzle(species, symbiosis, 'northeast_pa', `2027-04-${i}`)!);
+const { species, symbiosis, decks: [deck] } = buildIndexes([basePack]);
+const puzzles = Array.from({ length: 30 }, (_, i) => buildPuzzle(species, symbiosis, deck, `2027-04-${i}`)!);
 
 /** Careless games, so that plenty goes wrong as well as right. */
 function randomGame(index: number) {

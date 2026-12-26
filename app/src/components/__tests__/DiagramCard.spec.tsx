@@ -17,13 +17,13 @@ describe('DiagramCard - Direct Relationships Display', () => {
       latin_name: 'Danaus plexippus',
       form: 'butterfly',
       habitat: ['meadow', 'field'],
-      diet: ['nectar', 'milkweed_leaves'],
-      behavior: ['migration', 'nectaring'],
+      diet: ['nectarivore'],
+      behavior: ['migratory'],
       season: ['summer', 'fall'],
       functional_description: 'Iconic orange and black butterfly',
       life_stages: [],
       region: 'northeast_pa',
-      ecological_role: 'pollinator',
+      ecological_role: 'herbivore',
     },
     {
       id: 'plant_common-milkweed',
@@ -124,7 +124,7 @@ describe('DiagramCard - Direct Relationships Display', () => {
       relationsBySpeciesId: new Map(),
       connections: new Map(),
       currentIdByAlias: new Map(),
-      places: [],
+      decks: [],
     });
   });
 
@@ -249,7 +249,7 @@ describe('DiagramCard - Direct Relationships Display', () => {
         latin_name: 'Neoscona sp.',
         form: 'insect',
         habitat: ['meadow'],
-        diet: ['insect_eater'],
+        diet: ['insectivore'],
         behavior: ['web_builder'],
         season: ['year_round'],
         functional_description: 'Web-building spider',
@@ -292,7 +292,7 @@ describe('DiagramCard - Direct Relationships Display', () => {
       relationsBySpeciesId: new Map(),
       connections: new Map(),
       currentIdByAlias: new Map(),
-      places: [],
+      decks: [],
     });
 
     const { container } = render(

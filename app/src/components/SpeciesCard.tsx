@@ -1,5 +1,5 @@
 import { useState, Suspense, lazy } from 'react';
-import type { Species, LifeStage, Symbiosis } from '../types';
+import type { Species, Symbiosis } from '../types';
 import type { RelatedEntry } from '../lib/relationships';
 import { getHabitatNeighborsByCategory } from '../lib/relationships';
 import { getCommonName, getAltNames } from '../lib/labels';
@@ -40,9 +40,7 @@ export function SpeciesCard({ species, symbiotes, habitatNeighbors, related, spe
   // Remember which photo failed, so another species' photo is still tried
   const [failedPhoto, setFailedPhoto] = useState<string>();
   const photo = species.image?.url;
-  const stages = ((species.life_stages ?? []) as LifeStage[]).filter(
-    s => typeof s === 'object' && s !== null
-  );
+  const stages = species.life_stages ?? [];
 
   const habitatNeighborCategories = getHabitatNeighborsByCategory(habitatNeighbors);
 

@@ -1,27 +1,30 @@
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { describe, it, expect } from 'vitest';
-import { bundlePack, checkDataset, loadDataset } from '../../lib/dataset.js';
-import type { Interaction, Pack, Taxon } from '../../lib/schema.js';
+import { bundlePack } from '../../lib/bundle.js';
+import { checkDataset, loadDataset } from '../../lib/dataset.js';
+import type { Deck, GuideSpecies, Interaction, Pack, Taxon } from '../../lib/schema.js';
+import type { Region } from '../../lib/vocabulary.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
 const taxon = (id: string, latin_name: string, extra: Partial<Taxon> = {}): Taxon => ({
-  id, common_name: id, latin_name, form: 'songbird', ...extra,
+  id, common_name: id, latin_name, form: 'songbird', functional_description: 'x', ...extra,
 });
-const pack = (id: string, region: string, taxonIds: string[], interactions: Interaction[] = []): Pack => ({
+const pack = (id: string, region: Region, species: (string | GuideSpecies)[], decks: Deck[] = []): Pack => ({
   metadata: {
     id, createdDate: '2026-01-01T00:00:00Z', author: 'T', version: '1.0.0',
-    schemaVersion: '2.0.0', description: 'd', status: 'published',
+    schemaVersion: '3.0.0', description: 'd', status: 'published',
   },
-  data: {
-    occurrences: taxonIds.map(taxon_id => ({ taxon_id, region, functional_description: 'x' })),
-    taxonomic_groups: [], interactions, relations: [], places: [],
-  },
+  guides: [{ region, species: species.map(s => (typeof s === 'string' ? { id: s } : s)), taxonomic_groups: [], relations: [] }],
+  decks,
 });
-const eats = (source: string, target: string): Interaction => ({
-  verb: 'eats', source, targets: [target], strength: 'important', notes: 'n',
+const eats = (source: string, target: string, regions: Region[] = ['france']): Interaction => ({
+  verb: 'eats', source, targets: [target], regions, strength: 'important', notes: 'n',
 });
+const errorsOf = (taxa: Taxon[], packs: Pack[], links: Interaction[] = []) => checkDataset(taxa, packs, links).errors;
+const a = taxon('bird_a', 'Aus bus');
+const b = taxon('bird_b', 'Bus cus');
 
 describe('the real dataset', () => {
   it('has no errors', () => {
@@ -29,68 +32,65 @@ describe('the real dataset', () => {
   });
 });
 
-describe('checkDataset', () => {
-  const a = taxon('bird_a', 'Aus bus');
-  const b = taxon('bird_b', 'Bus cus');
-
-  it('allows one species in two regions', () => {
-    expect(checkDataset([a], [pack('p1', 'here', ['bird_a']), pack('p2', 'there', ['bird_a'])]).errors).toEqual([]);
-  });
-
-  it('rejects the same species under two IDs', () => {
-    const twin = taxon('mammal_a', 'Aus bus');
-    expect(checkDataset([a, twin], [pack('p', 'here', ['bird_a', 'mammal_a'])]).errors[0]).toContain('merge them');
-  });
-
-  it('allows several taxa in one wider group', () => {
+describe('the catalogue', () => {
+  it('rejects the same species under two IDs, but allows several taxa in one wider group', () => {
+    expect(errorsOf([a, taxon('mammal_a', 'Aus bus')], [pack('p', 'france', ['bird_a', 'mammal_a'])])[0]).toContain('merge them');
     const taxa = [taxon('insect_moth', 'Lepidoptera order'), taxon('insect_butterfly', 'Lepidoptera order')];
-    expect(checkDataset(taxa, [pack('p', 'here', taxa.map(t => t.id))]).errors).toEqual([]);
+    expect(errorsOf(taxa, [pack('p', 'france', taxa.map(t => t.id))])).toEqual([]);
   });
 
-  it('rejects interactions that leave the pack, repeat, or reuse an alias', () => {
-    expect(checkDataset([a, b], [pack('p1', 'x', ['bird_a'], [eats('bird_a', 'bird_b')]), pack('p2', 'y', ['bird_b'])]).errors[0])
-      .toContain('not in this pack');
-    expect(checkDataset([a, b], [pack('p', 'x', ['bird_a', 'bird_b'], [eats('bird_a', 'bird_b'), eats('bird_a', 'bird_b')])]).errors[0])
-      .toContain('duplicate interaction');
-    expect(checkDataset([a, { ...b, aliases: ['bird_a'] }], [pack('p', 'x', ['bird_a', 'bird_b'])]).errors[0])
-      .toContain('already in use');
+  it('rejects an alias that is already an ID', () => {
+    expect(errorsOf([a, { ...b, aliases: ['bird_a'] }], [pack('p', 'france', ['bird_a', 'bird_b'])])[0]).toContain('already in use');
   });
-});
 
-describe('life stages in interactions', () => {
-  const a = taxon('bird_a', 'Aus bus');
-  const b = taxon('bird_b', 'Bus cus');
-  const withStage = (source_stage: string) => {
-    const p = pack('p', 'here', ['bird_a', 'bird_b'], [{ ...eats('bird_a', 'bird_b'), source_stage }]);
-    p.data.occurrences[0].life_stages = [{ icon: 'x', name: 'Larva', description: 'd', months: [] }];
-    return checkDataset([a, b], [p]).errors;
-  };
+  it('records a link only where both species are, once for each region', () => {
+    const packs = [pack('p1', 'france', ['bird_a', 'bird_b']), pack('p2', 'florida', ['bird_a'])];
+    expect(errorsOf([a, b], packs, [eats('bird_a', 'bird_b')])).toEqual([]);
+    expect(errorsOf([a, b], packs, [eats('bird_a', 'bird_b', ['florida'])])[0]).toContain('bird_b is not in the florida guide');
+    expect(errorsOf([a, b], packs, [eats('bird_a', 'bird_b'), eats('bird_a', 'bird_b')])[0]).toContain('duplicate interaction in france');
+  });
 
-  it('accepts a stage listed on the species and rejects any other', () => {
-    expect(withStage('Larva')).toEqual([]);
-    expect(withStage('Pupa')[0]).toContain('no life stage called "Pupa"');
+  it('accepts a life stage listed on the species and rejects any other', () => {
+    const withStage = { ...a, life_stages: [{ icon: 'x', name: 'Larva', description: 'd' }] };
+    const find = (source_stage: string) => errorsOf([withStage, b], [pack('p', 'france', ['bird_a', 'bird_b'])], [{ ...eats('bird_a', 'bird_b'), source_stage }]);
+    expect(find('Larva')).toEqual([]);
+    expect(find('Pupa')[0]).toContain('no life stage called "Pupa"');
   });
 });
 
-describe('places', () => {
-  const a = taxon('bird_a', 'Aus bus');
-  const withPlace = (region: string, species: string[]) => {
-    const p = pack('p', 'here', ['bird_a']);
-    p.data.places = [{ id: 'park', name: 'Park', near: 'town', region, about: 'a', source: 'https://example.com', checked: '2026-01-01', species }];
-    return checkDataset([a], [p]).errors;
-  };
+describe('guides', () => {
+  it('may share a species, but there is one for each region', () => {
+    expect(errorsOf([a], [pack('p1', 'france', ['bird_a']), pack('p2', 'florida', ['bird_a'])])).toEqual([]);
+    expect(errorsOf([a], [pack('p1', 'france', ['bird_a']), pack('p2', 'france', ['bird_a'])])[0]).toContain('already has a guide');
+  });
 
-  it('list species that occur in their region, once each', () => {
-    expect(withPlace('here', ['bird_a'])).toEqual([]);
-    expect(withPlace('there', ['bird_a'])[0]).toContain('does not occur in there');
-    expect(withPlace('here', ['bird_b'])[0]).toContain('does not occur in here');
-    expect(withPlace('here', ['bird_a', 'bird_a'])[0]).toContain('twice');
+  it('say only what differs from usual, and leave no species without a description', () => {
+    expect(errorsOf([a], [pack('p', 'france', [{ id: 'bird_a', functional_description: 'x' }])])[0]).toContain('repeats its usual functional_description');
+    expect(errorsOf([{ ...a, functional_description: undefined }], [pack('p', 'france', ['bird_a'])])[0]).toContain('no functional_description');
+  });
+});
+
+describe('decks', () => {
+  const withDeck = (region: Region, species: string[], grazer = 'bird_a') => errorsOf([a, b], [pack('p', 'france', ['bird_a', 'bird_b'], [{
+    id: 'park', name: 'Park', near: 'town', region, about: 'a', source: 'https://example.com', checked: '2026-01-01',
+    lands: [{ land: 'woods', setbacks: ['blight'] }], grazer, species,
+  }])]);
+
+  it('list species of their guide, once each, with the grazer among them', () => {
+    expect(withDeck('france', ['bird_a'])).toEqual([]);
+    expect(withDeck('florida', ['bird_a'])[0]).toContain('must be in the same pack as its guide');
+    expect(withDeck('france', ['bird_a', 'bird_c'])[0]).toContain('bird_c is not in the france guide');
+    expect(withDeck('france', ['bird_a', 'bird_a'])[0]).toContain('twice');
+    expect(withDeck('france', ['bird_a'], 'bird_b')[0]).toContain('grazer');
   });
 });
 
 describe('bundlePack', () => {
-  it('includes only the taxa the pack uses', () => {
-    const taxa = [taxon('bird_a', 'Aus bus'), taxon('bird_b', 'Bus cus')];
-    expect(bundlePack(pack('p', 'x', ['bird_b']), taxa).taxa.map(t => t.id)).toEqual(['bird_b']);
+  it('fills a guide in with what is usual, and takes along only what it uses', () => {
+    const usual = taxon('bird_b', 'Bus cus', { habitat: ['forest'], season: ['summer'] });
+    const { taxa, data } = bundlePack(pack('p', 'france', [{ id: 'bird_b', season: ['winter'] }]), [a, usual], [eats('bird_a', 'bird_b', ['florida'])]);
+    expect(taxa).toEqual([{ id: 'bird_b', common_name: 'bird_b', latin_name: 'Bus cus', form: 'songbird' }]);
+    expect(data.occurrences).toEqual([{ taxon_id: 'bird_b', region: 'france', functional_description: 'x', habitat: ['forest'], season: ['winter'] }]);
+    expect(data.interactions).toEqual([]);
   });
 });

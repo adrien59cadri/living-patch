@@ -14,23 +14,25 @@
 
 ---
 
-## Data model (v2) — read this first
+## Data model (v3) — read this first
 
-This replaces what older sections below say about `species`, `symbiosis`, `type` and `pack-tools/types.ts`.
+This replaces what older sections below say about `species`, `symbiosis`, `type`, `data.interactions` and `pack-tools/types.ts`.
 Full guide: `pack-tools/README.md`.
 
 - **`pack-tools/lib/schema.ts` is the only definition of the data.** Types are inferred from it; the app imports them. Never redeclare them.
-- **Taxon** (`pack-tools/taxa.json`): facts true everywhere. Renamed IDs go in `aliases`, so links and life lists keep working.
-- **Occurrence** (`data.occurrences` in a pack): how a taxon lives in one region (status, habitat, season, keystone role, description).
-- **All species data belongs in `taxa.json` or a pack**, never in `app/src`. The app holds only rules, labels and drawings.
-- Regions: `northeast_pa` (always on), `maryland_to_maine` and `france` (turned on in Settings), `florida` (draft). See the table in `pack-tools/README.md`.
-- **Interaction** (`data.interactions`): `source` *verb* `targets`. Verbs live in `pack-tools/lib/interactions.ts`; the category (mutualism, herbivory, …) is derived, never stored.
+- **`pack-tools/lib/vocabulary.ts` holds every word the data may use** (regions, habitats, forms, diets, seasons, behaviors, keystone types), once, with its label and the old words it replaces. App labels, filters and game lands come from it. Read its rules before adding a word.
+- **Catalogue**, written once: species in `pack-tools/taxa.json` (with how they usually live), links in `pack-tools/interactions.json` (with the `regions` they hold in). Renamed IDs go in `aliases`, so links and life lists keep working.
+- **Guide** (`guides` in a pack): the species of one region, by ID, with only what differs there (status, keystone role, familiarity, a different description). One guide per region. Regions are plain names: no nesting or overlap logic.
+- **Deck** (`decks` in a pack): the species, lands, setbacks and grazer of one game, chosen from one guide in the same pack.
+- `pack-tools/lib/bundle.ts` joins these into what the app downloads, where a guide entry becomes a full **Occurrence**. Tests use the same code through `app/src/test/realData.ts`.
+- **All species data belongs in the catalogue or a pack**, never in `app/src`. The app holds only rules, descriptions of words, and drawings.
+- Regions: `northeast_pa` (shown as "Eastern Pennsylvania", always on), `maryland_to_maine` and `france` (turned on in Settings), `florida` (draft).
+- **Interaction**: `source` *verb* `targets`. Verbs live in `pack-tools/lib/interactions.ts`; the category (mutualism, herbivory, …) is derived, never stored.
 - **Evidence**: `confidence` (`documented` | `inferred`) and `evidence` go together. Leave both out if there is no source. Never invent a citation or a quote.
 - `buildIndexes` (`app/src/data/index.ts`) joins packs: a species in two regions is one `Species` with several `occurrences`. Use `occurrencesOf` / `viewInRegion` (`app/src/lib/occurrences.ts`) for anything regional.
 - `app/src/lib/filterSections.ts` drives both the chip bar and the filter panel. Add filters there once.
-- `keystone_type` must be a key in `app/src/lib/taxonomies/keystones.ts`, or the species can't be found by that filter.
 - `impact.ts` and `planting.ts` depend on verb direction, `strength` and `fulfillment`.
-- `app/src/lib/game.ts` (rules, no React), `PlayPage.tsx` and `components/game/` are the Build a Patch game. `buildPuzzle` deals again when a puzzle is too thin or too easy; if you change points, check that planning still beats random play. Its puzzles are generated from the interactions, so data changes change the daily patch. Species with many links in a patch are its "pillars"; `is_keystone` lowers how many they need. Every species has a number (`count`) and breeds each turn (`birthsOf`, `roomFor`). Read `docs/game-design.md` before changing a rule, and update it in the same commit. The game is set in the Pennypack Creek valley: `data.places` in the pack lists which species it may use. `familiarity` on an occurrence says which species players know, so a deck is mostly familiar; mark little-known new species `discovery`. `short_name` on a taxon is its everyday name in the game, and `deer_damage` marks plants deer damage badly. `gameVariety.test.ts` plays four months of puzzles to check they stay varied.
+- `app/src/lib/game.ts` (rules, no React), `PlayPage.tsx` and `components/game/` are the Build a Patch game. `buildPuzzle` deals again when a puzzle is too thin or too easy; if you change points, check that planning still beats random play. Its puzzles are generated from the interactions, so data changes change the daily patch. Species with many links in a patch are its "pillars"; `is_keystone` lowers how many they need. Every species has a number (`count`) and breeds each turn (`birthsOf`, `roomFor`). Read `docs/game-design.md` before changing a rule, and update it in the same commit. The game is set in the Pennypack Creek valley: the `pennypack` deck in `0-base.json` lists which species it may use. `familiarity` in a guide says which species players know, so a deck is mostly familiar; mark little-known new species `discovery`. `short_name` on a taxon is its everyday name in the game, and `deer_damage` marks plants deer damage badly. `gameVariety.test.ts` plays four months of puzzles to check they stay varied.
 - `npm run pack:validate` must pass; the build stops otherwise. Run `npm run check` before pushing.
 
 ---
@@ -207,8 +209,10 @@ living-patch/
 │   │   ├── wikipedia-scraper.ts   # Cheerio-based HTML parsing
 │   │   ├── schema.ts              # The data format; all types come from here
 │   │   └── interactions.ts        # Relationship verbs
+│   │   ├── vocabulary.ts          # Every word the data may use
 │   ├── taxa.json                  # Every species, once
-│   └── packs/                     # One file per region
+│   ├── interactions.json          # Every link, once
+│   └── packs/                     # Guides (one per region) and decks
 │
 ├── build-dataset.js               # Merge packs into public/packs/
 ├── package.json
@@ -222,14 +226,12 @@ living-patch/
 
 ## Relationship Data Conventions
 
-### Two arrays, two shapes
+### Two shapes
 
-The pack JSON has two top-level relationship arrays with different schemas:
-
-| Array | Schema | Shape | Use for |
+| Where | Schema | Shape | Use for |
 |---|---|---|---|
-| `data.interactions` | `InteractionSchema` | `verb` + `source` + `targets[]` + `fulfillment?` + `source_stage?` / `target_stage?` | Directional ecological interactions |
-| `data.relations` | `RelationSchema` | `members[]` | Undirected groupings (taxonomic, ecological guild) |
+| `interactions.json` | `InteractionSchema` | `verb` + `source` + `targets[]` + `regions[]` + `fulfillment?` + `source_stage?` / `target_stage?` | Directional ecological interactions |
+| `relations` in a guide | `RelationSchema` | `members[]` | Undirected groupings (taxonomic, ecological guild) |
 
 ### source / target convention
 
@@ -302,7 +304,7 @@ npm run test:data                          # Tests for the data tools
 - Use `--fix-authors` flag to re-scrape only the 3 remaining `"Wikimedia Commons"` fallbacks if better data becomes available
 
 ### Typical changes
-1. **Add a new species field** → update `pack-tools/lib/schema.ts` (taxon or occurrence); the types follow
+1. **Add a new species field** → update `pack-tools/lib/schema.ts` (taxon or guide); the types follow
 2. **Add labels** → `app/src/lib/labels.ts` + `app/src/lib/designTokens.ts`
 3. **Add filter** → `app/src/lib/filters.ts` + UI components
 4. **Add Learn page section** → new component file + render in `LearnPage.tsx`

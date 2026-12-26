@@ -1,11 +1,11 @@
 import { INTERACTION_VERBS } from '../../../pack-tools/lib/interactions';
 import type { InteractionVerb } from '../../../pack-tools/lib/interactions';
-import type { Species, Symbiosis } from '../types';
+import type { Deck, Species, Symbiosis } from '../types';
 import { FUNGI_FORMS, PLANT_FORMS } from './designTokens';
 import { getCommonName } from './labels';
-import { SETTINGS, belongsIn } from './settings';
+import { belongsIn, settingById } from './settings';
 import type { Setting } from './settings';
-import { SETBACKS, SETBACKS_IN } from './setbacks';
+import { SETBACKS } from './setbacks';
 import type { Setback } from './setbacks';
 import { WISH_KINDS, isInGroup, wishProgress, wishText } from './wishes';
 import type { GroupId, Wish, WishKind } from './wishes';
@@ -94,7 +94,6 @@ export const STEP_POINTS = [0, 2, 5, 9];
 /** Share of the best score found that earns one, two and three stars */
 const STAR_SHARES = [0.35, 0.6, 0.85];
 
-const DEER = 'mammal_white-tailed-deer';
 /** The most little-known species in a deck, and among the first cards */
 export const MOST_DISCOVERIES = 5;
 /** How much more often familiar food is dealt than food most people could only recognise */
@@ -290,9 +289,13 @@ function wishFor(day: number | null, random: () => number, deck: string[], depth
   }
 }
 
+/** What a deck decides about its games. Everything else is the same for all. */
+export type DeckRules = Pick<Deck, 'region' | 'lands' | 'grazer'>;
+
 /** Returns null when the enabled data is too small for a puzzle. */
-export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], region: string, seed: string): Board | null {
+export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rules: DeckRules, seed: string): Board | null {
   const random = seededRandom(seed);
+  const { region, lands, grazer } = rules;
   const local = allSpecies
     .filter(s => (s.occurrences ?? []).some(o => o.region === region) || s.region === region)
     .sort((a, b) => (a.id < b.id ? -1 : 1));
@@ -322,17 +325,17 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], reg
   const coming = [...new Set([0, Math.floor(invadersByDay.length / 2)])]
     .flatMap(apart => invadersByDay[(firstInvader + apart) % invadersByDay.length] ?? []);
   const smothered = new Set(coming.flatMap(i => i.targets));
-  const setting = SETTINGS[(dayNumber(seed) ?? Math.floor(random() * SETTINGS.length)) % SETTINGS.length];
   const day = dayNumber(seed);
-  const possible = SETBACKS_IN[setting.id];
-  const setback = SETBACKS[possible[day === null ? Math.floor(random() * possible.length) : Math.floor(day / SETTINGS.length) % possible.length]];
+  const { land, setbacks: possible } = lands[(day ?? Math.floor(random() * lands.length)) % lands.length];
+  const setting = settingById(land);
+  const setback = SETBACKS[possible[day === null ? Math.floor(random() * possible.length) : Math.floor(day / lands.length) % possible.length]];
   const between = ([first, last]: readonly [number, number]) => first + Math.floor(random() * (last - first + 1));
   const arrivals = INVADERS_ARRIVE.map(between);
   const setbackStrikes = between(SETBACK_STRIKES);
   const atHome = (id: string) => belongsIn(byId.get(id)!.habitat, setting);
 
   // The deer are already here, as the herd
-  const available = local.filter(s => !s.status && s.id !== DEER);
+  const available = local.filter(s => !s.status && s.id !== grazer);
   const plants = new Set(available.filter(s => PLANT_FORMS.has(s.form)).map(s => s.id));
   const needs = new Map<string, Need[]>();
   for (const s of available) {
@@ -422,7 +425,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], reg
     .sort((a, b) => a.at - b.at)
     .map(({ id }) => id);
 
-  const eatenByDeer = new Set(symbiosis.filter(x => x.source === DEER && FOOD_VERBS.has(x.verb)).flatMap(x => x.targets));
+  const eatenByDeer = new Set(symbiosis.filter(x => x.source === grazer && FOOD_VERBS.has(x.verb)).flatMap(x => x.targets));
   const links = new Map<string, Link>();
   for (const { source, targets, verb } of symbiosis) {
     if (verb === 'suppresses' || !chosen.has(source)) continue;
@@ -1034,11 +1037,11 @@ function casualScore(board: Board): number {
  * The puzzle for a seed. Some deals are thin or play themselves, so deal again until good choices
  * pay off. Settles for the deal with the highest best score when the enabled data can't do better.
  */
-export function buildPuzzle(allSpecies: Species[], allSymbiosis: Symbiosis[], region: string, seed: string): Puzzle | null {
+export function buildPuzzle(allSpecies: Species[], allSymbiosis: Symbiosis[], rules: DeckRules, seed: string): Puzzle | null {
   const rank = ({ best, end }: Goal) => best + (end.wished ? 1000 : 0);
   let fallback: Puzzle | null = null;
   for (let deal = 0; deal < PUZZLE_TRIES; deal++) {
-    const board = buildBoard(allSpecies, allSymbiosis, region, deal === 0 ? seed : `${seed}/${deal}`);
+    const board = buildBoard(allSpecies, allSymbiosis, rules, deal === 0 ? seed : `${seed}/${deal}`);
     if (!board) return null;
     const puzzle = { board: { ...board, seed }, goal: goalFor(board) };
     // The wish has to go together with a good score

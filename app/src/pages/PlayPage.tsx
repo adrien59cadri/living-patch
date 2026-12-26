@@ -7,8 +7,8 @@ import {
 } from '../lib/game';
 import type { Move, Puzzle } from '../lib/game';
 import { isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed } from '../lib/gameStorage';
-import { puzzleIn } from '../lib/places';
-import type { Place } from '../types';
+import { puzzleIn } from '../lib/decks';
+import type { Deck } from '../types';
 import { guideBoard } from '../lib/guide';
 import { SETBACKS } from '../lib/setbacks';
 import { ACTION_STYLE } from '../components/game/actionStyle';
@@ -30,7 +30,7 @@ import { WishLine } from '../components/game/WishLine';
 import { WebView } from '../components/game/WebView';
 
 /** Where the game is set. A choice once the loaded data covers more than one place. */
-function PlacePicker({ places, place, onChange }: { places: Place[]; place: Place; onChange: (id: string) => void }) {
+function PlacePicker({ places, place, onChange }: { places: Deck[]; place: Deck; onChange: (id: string) => void }) {
   return (
     <p className="mt-2 flex flex-wrap items-center gap-x-2 text-sm text-stone-600">
       <span aria-hidden="true">📍</span>
@@ -203,7 +203,7 @@ function Game({ puzzle, day }: { puzzle: Puzzle; day: string }) {
 }
 
 export default function PlayPage() {
-  const { species, symbiosis, places } = useDataset();
+  const { species, symbiosis, decks } = useDataset();
   const [today] = useState(() => dailySeed(new Date()));
   const [seed, setSeed] = useState(() => readSeed(today));
   const changeSeed = (next: string) => {
@@ -211,7 +211,7 @@ export default function PlayPage() {
     saveSeed(today, next);
   };
   const [placeId, setPlaceId] = useState(readPlace);
-  const place = places.find(p => p.id === placeId) ?? places[0];
+  const place = decks.find(d => d.id === placeId) ?? decks[0];
   const puzzle = useMemo(() => (place ? puzzleIn(place, species, symbiosis, seed) : null), [place, species, symbiosis, seed]);
   const guide = useMemo(() => guideBoard(species, symbiosis), [species, symbiosis]);
   const [guided, setGuided] = useState(isNewPlayer);
@@ -233,7 +233,7 @@ export default function PlayPage() {
         <p className="text-sm text-stone-600 mt-1">
           Add species that depend on each other. The longer the food chain, the more points.
         </p>
-        {place && <PlacePicker places={places} place={place} onChange={changePlace} />}
+        {place && <PlacePicker places={decks} place={place} onChange={changePlace} />}
         <details ref={rules} className="mt-2 text-sm text-stone-600">
           <summary className="cursor-pointer font-medium text-emerald-700">How to play</summary>
           <div className="mt-2 space-y-2 rounded-lg border border-stone-200 bg-white p-3">
@@ -315,7 +315,7 @@ export default function PlayPage() {
       </div>
       {guided && guide ? <Guide board={guide} onDone={endGuide} /> : puzzle ? <Game key={puzzle.board.seed} puzzle={puzzle} day={today} /> : (
         <p className="py-8 text-center text-sm text-stone-500">
-          The game needs more species. Turn on the Northeast PA pack in Settings.
+          The game needs more species. Turn on the 0-base pack in Settings.
         </p>
       )}
       {!(guided && guide) && <p className="text-xs text-stone-500">

@@ -1,34 +1,26 @@
 /**
- * Loads taxa.json and every pack, and checks that they fit together.
+ * Loads the catalogue (taxa.json, interactions.json) and every pack, and checks that they fit together.
  * Used by the validator CLI, the app build and the tests, so all three agree.
  */
 
 import fs from 'fs';
 import path from 'path';
-import { decode } from '@toon-format/toon';
 import type { ZodError, ZodTypeAny, infer as ZodInfer } from 'zod';
-import { PackSchema, TaxaFileSchema } from './schema.js';
-import type { BundledPack, Pack, Taxon } from './schema.js';
+import { LIVING, occurrenceOf } from './bundle.js';
+import { InteractionsFileSchema, PackSchema, TaxaFileSchema } from './schema.js';
+import type { Interaction, Occurrence, Pack, Taxon } from './schema.js';
 
 export interface LoadedPackFile {
   file: string;
-  format: 'json' | 'toon';
-  raw: string;
   pack: Pack;
 }
 
 export interface Dataset {
   taxa: Taxon[];
+  interactions: Interaction[];
   packs: LoadedPackFile[];
   errors: string[];
   warnings: string[];
-}
-
-/** Parse a pack or taxa file by extension. */
-export function parseDataFile(filePath: string): { raw: string; data: unknown; format: 'json' | 'toon' } {
-  const raw = fs.readFileSync(filePath, 'utf-8');
-  const format = filePath.endsWith('.toon') ? 'toon' : 'json';
-  return { raw, data: format === 'toon' ? decode(raw) : JSON.parse(raw), format };
 }
 
 function formatIssues(file: string, error: ZodError): string[] {
@@ -39,37 +31,33 @@ function readValidated<S extends ZodTypeAny>(
   filePath: string,
   schema: S,
   errors: string[],
-): { raw: string; format: 'json' | 'toon'; value: ZodInfer<S> } | null {
+): ZodInfer<S> | null {
   const file = path.basename(filePath);
   try {
-    const { raw, data, format } = parseDataFile(filePath);
-    const result = schema.safeParse(data);
-    if (!result.success) {
-      errors.push(...formatIssues(file, result.error));
-      return null;
-    }
-    return { raw, format, value: result.data };
+    const result = schema.safeParse(JSON.parse(fs.readFileSync(filePath, 'utf-8')));
+    if (result.success) return result.data;
+    errors.push(...formatIssues(file, result.error));
   } catch (err) {
     errors.push(`${file}: ${err instanceof Error ? err.message : String(err)}`);
-    return null;
   }
+  return null;
 }
 
 /** Load and fully check the dataset. Never throws for bad data: read `errors`. */
 export function loadDataset(packToolsDir: string): Dataset {
   const errors: string[] = [];
-  const taxaFile = readValidated(path.join(packToolsDir, 'taxa.json'), TaxaFileSchema, errors);
-  const taxa = taxaFile?.value.taxa ?? [];
+  const taxa = readValidated(path.join(packToolsDir, 'taxa.json'), TaxaFileSchema, errors)?.taxa ?? [];
+  const interactions = readValidated(path.join(packToolsDir, 'interactions.json'), InteractionsFileSchema, errors)?.interactions ?? [];
 
   const packsDir = path.join(packToolsDir, 'packs');
   const packs: LoadedPackFile[] = [];
-  for (const file of fs.readdirSync(packsDir).filter(f => /\.(json|toon)$/.test(f)).sort()) {
-    const loaded = readValidated(path.join(packsDir, file), PackSchema, errors);
-    if (loaded) packs.push({ file, format: loaded.format, raw: loaded.raw, pack: loaded.value });
+  for (const file of fs.readdirSync(packsDir).filter(f => f.endsWith('.json')).sort()) {
+    const pack = readValidated(path.join(packsDir, file), PackSchema, errors);
+    if (pack) packs.push({ file, pack });
   }
 
-  const checks = checkDataset(taxa, packs.map(p => p.pack));
-  return { taxa, packs, errors: [...errors, ...checks.errors], warnings: checks.warnings };
+  const checks = checkDataset(taxa, packs.map(p => p.pack), interactions);
+  return { taxa, interactions, packs, errors: [...errors, ...checks.errors], warnings: checks.warnings };
 }
 
 /** False for wider groups such as "Solidago spp." or "Lepidoptera order". */
@@ -78,7 +66,7 @@ function isSpeciesName(latinName: string): boolean {
 }
 
 /** Cross-file rules that a schema alone cannot express. */
-export function checkDataset(taxa: Taxon[], packs: Pack[]): { errors: string[]; warnings: string[] } {
+export function checkDataset(taxa: Taxon[], packs: Pack[], interactions: Interaction[]): { errors: string[]; warnings: string[] } {
   const errors: string[] = [];
   const warnings: string[] = [];
 
@@ -106,88 +94,101 @@ export function checkDataset(taxa: Taxon[], packs: Pack[]): { errors: string[]; 
   }
 
   const packIds = new Set<string>();
-  const seenOccurrences = new Set<string>();
   const usedTaxa = new Set<string>();
   const allGroups = new Set<string>();
-  const allPlaces = new Set<string>();
+  const allDecks = new Set<string>();
   const taxonById = new Map(taxa.map(t => [t.id, t]));
+  /** What each guide holds, by region: species with everything filled in, and groups with nothing */
+  const guides = new Map<string, Map<string, Occurrence | null>>();
 
-  for (const { metadata, data } of packs) {
-    const at = metadata.id;
-    if (packIds.has(at)) errors.push(`${at}: duplicate pack ID`);
-    packIds.add(at);
+  for (const { metadata, guides: own } of packs) {
+    if (packIds.has(metadata.id)) errors.push(`${metadata.id}: duplicate pack ID`);
+    packIds.add(metadata.id);
 
-    const known = new Set<string>();
-    for (const group of data.taxonomic_groups) {
-      if (allGroups.has(group.id)) errors.push(`${at}: duplicate group ID ${group.id}`);
-      allGroups.add(group.id);
-      known.add(group.id);
-    }
+    for (const guide of own) {
+      const at = `${metadata.id}: ${guide.region} guide`;
+      if (guides.has(guide.region)) errors.push(`${at}: this region already has a guide. Add to that one`);
+      const known = new Map<string, Occurrence | null>();
+      guides.set(guide.region, known);
 
-    for (const occurrence of data.occurrences) {
-      const { taxon_id, region } = occurrence;
-      if (!ids.has(taxon_id)) errors.push(`${at}: occurrence of unknown taxon ${taxon_id}`);
-      const key = `${taxon_id}@${region}`;
-      if (seenOccurrences.has(key)) errors.push(`${at}: ${taxon_id} is listed twice in ${region}`);
-      seenOccurrences.add(key);
-      usedTaxa.add(taxon_id);
-      known.add(taxon_id);
-    }
-
-    // A pack can be enabled on its own, so everything it refers to must be inside it.
-    const requireKnown = (id: string, where: string) => {
-      if (!known.has(id)) errors.push(`${at}: ${where} refers to ${id}, which is not in this pack`);
-    };
-
-    const requireStage = (id: string, stage: string | undefined) => {
-      if (stage === undefined) return;
-      const stages = data.occurrences.find(o => o.taxon_id === id)?.life_stages ?? [];
-      if (!stages.some(s => typeof s !== 'string' && s.name === stage)) {
-        errors.push(`${at}: ${id} has no life stage called "${stage}"`);
+      for (const group of guide.taxonomic_groups) {
+        if (allGroups.has(group.id)) errors.push(`${at}: duplicate group ID ${group.id}`);
+        allGroups.add(group.id);
+        known.set(group.id, null);
       }
-    };
+      for (const entry of guide.species) {
+        const taxon = taxonById.get(entry.id);
+        if (!taxon) errors.push(`${at}: unknown species ${entry.id}`);
+        if (known.has(entry.id)) errors.push(`${at}: ${entry.id} is listed twice`);
+        const occurrence = occurrenceOf(entry, taxon, guide.region);
+        if (taxon && !occurrence.functional_description) errors.push(`${at}: ${entry.id} has no functional_description, here or in taxa.json`);
+        for (const key of LIVING) {
+          if (entry[key] !== undefined && JSON.stringify(entry[key]) === JSON.stringify(taxon?.[key])) {
+            errors.push(`${at}: ${entry.id} repeats its usual ${key}. Leave it out`);
+          }
+        }
+        known.set(entry.id, occurrence);
+        usedTaxa.add(entry.id);
+      }
+      for (const relation of guide.relations) {
+        for (const member of relation.members) {
+          if (!known.has(member)) errors.push(`${at}: relation "${relation.type}" refers to ${member}, which is not in this guide`);
+        }
+      }
+    }
+  }
 
-    const seenInteractions = new Set<string>();
-    for (const { verb, source, targets, source_stage, target_stage } of data.interactions) {
-      requireStage(source, source_stage);
-      requireStage(targets[0], target_stage);
-      requireKnown(source, `"${verb}"`);
+  const seenInteractions = new Set<string>();
+  for (const { verb, source, targets, regions, source_stage, target_stage } of interactions) {
+    const what = `interactions: ${source} ${verb}`;
+    for (const region of regions) {
+      const known = guides.get(region);
+      if (!known) {
+        errors.push(`${what}: there is no guide for ${region}`);
+        continue;
+      }
+      for (const id of [source, ...targets]) {
+        if (!known.has(id)) errors.push(`${what}: ${id} is not in the ${region} guide`);
+      }
+      for (const [id, stage] of [[source, source_stage], [targets[0], target_stage]] as const) {
+        if (stage !== undefined && !known.get(id)?.life_stages?.some(s => s.name === stage)) {
+          errors.push(`${what}: ${id} has no life stage called "${stage}" in the ${region} guide`);
+        }
+      }
       for (const target of targets) {
-        requireKnown(target, `${source} "${verb}"`);
-        const key = `${verb}|${source}|${target}`;
-        if (seenInteractions.has(key)) errors.push(`${at}: duplicate interaction ${source} ${verb} ${target}`);
+        const key = `${region}|${verb}|${source}|${target}`;
+        if (seenInteractions.has(key)) errors.push(`${what} ${target}: duplicate interaction in ${region}`);
         seenInteractions.add(key);
       }
     }
-    for (const relation of data.relations) {
-      for (const member of relation.members) requireKnown(member, `relation "${relation.type}"`);
-    }
-    for (const place of data.places) {
-      if (allPlaces.has(place.id)) errors.push(`${at}: duplicate place ID ${place.id}`);
-      allPlaces.add(place.id);
-      const here = new Set(data.occurrences.filter(o => o.region === place.region).map(o => o.taxon_id));
+  }
+
+  for (const { metadata, guides: own, decks } of packs) {
+    for (const deck of decks) {
+      const at = `${metadata.id}: ${deck.id} deck`;
+      if (allDecks.has(deck.id)) errors.push(`${at}: duplicate deck ID`);
+      allDecks.add(deck.id);
+      const known = guides.get(deck.region);
+      // The app loads one pack at a time, and a deck is no use without its guide
+      if (!own.some(g => g.region === deck.region)) errors.push(`${at}: must be in the same pack as its guide (${deck.region})`);
       const listed = new Set<string>();
-      for (const id of place.species) {
-        if (!here.has(id)) errors.push(`${at}: place ${place.id} lists ${id}, which does not occur in ${place.region} in this pack`);
-        if (listed.has(id)) errors.push(`${at}: place ${place.id} lists ${id} twice`);
+      for (const id of deck.species) {
+        if (known && !known.get(id)) errors.push(`${at}: ${id} is not in the ${deck.region} guide`);
+        if (listed.has(id)) errors.push(`${at}: ${id} is listed twice`);
         listed.add(id);
       }
+      if (!listed.has(deck.grazer)) errors.push(`${at}: its grazer ${deck.grazer} is not one of its species`);
     }
-    for (const id of known) {
-      const group = taxonById.get(id)?.taxonomic_group;
-      if (group && !group.startsWith('group_')) warnings.push(`taxa: ${id} has unusual taxonomic_group "${group}"`);
-    }
+  }
+
+  for (const taxon of taxa) {
+    const group = taxon.taxonomic_group;
+    if (group && !allGroups.has(group)) warnings.push(`taxa: ${taxon.id} is in "${group}", which no guide describes`);
   }
 
   for (const id of ids) {
-    if (!usedTaxa.has(id)) errors.push(`taxa: ${id} does not occur in any pack`);
+    if (!usedTaxa.has(id)) errors.push(`taxa: ${id} is not in any guide`);
   }
 
   return { errors, warnings };
-}
-
-/** The self-contained file the app downloads: a pack plus just the taxa it uses. */
-export function bundlePack(pack: Pack, taxa: Taxon[]): BundledPack {
-  const used = new Set(pack.data.occurrences.map(o => o.taxon_id));
-  return { ...pack, taxa: taxa.filter(t => used.has(t.id)) };
 }

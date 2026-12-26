@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Species } from '../types';
-import { FORM_DEFINITIONS, getFormExamples, FORM_HIERARCHY, type FormHierarchyNode } from '../lib/taxonomies';
-import { formIcon } from '../lib/labels';
+import { FORM_DESCRIPTIONS, getFormExamples, FORM_HIERARCHY, type HierarchyNode } from '../lib/taxonomies';
+import { formIcon, formLabel } from '../lib/labels';
 import ExampleSpeciesLink from './ExampleSpeciesLink';
+
+const descriptions: Record<string, string> = FORM_DESCRIPTIONS;
 
 interface FormHierarchySectionProps {
   expanded: string | null;
@@ -13,7 +15,7 @@ interface FormHierarchySectionProps {
 }
 
 function getTotalDescendantCount(
-  node: FormHierarchyNode,
+  node: HierarchyNode,
   speciesById: Map<string, Species>,
   taxonomicGroupIds: Set<string>,
 ): number {
@@ -27,10 +29,8 @@ function getTotalDescendantCount(
 
   total += countForm(node.key);
 
-  if (node.children) {
-    for (const child of node.children) {
-      total += getTotalDescendantCount(child, speciesById, taxonomicGroupIds);
-    }
+  for (const child of node.children) {
+    total += getTotalDescendantCount(child, speciesById, taxonomicGroupIds);
   }
 
   return total;
@@ -44,17 +44,14 @@ function FormNodeItem({
   onToggleNode,
   level = 0,
 }: {
-  node: FormHierarchyNode;
+  node: HierarchyNode;
   speciesById: Map<string, Species>;
   taxonomicGroupIds: Set<string>;
   expandedNodes: Set<string>;
   onToggleNode: (key: string) => void;
   level?: number;
 }) {
-  const definition = FORM_DEFINITIONS[node.key];
-  if (!definition) return null;
-
-  const hasChildren = node.children && node.children.length > 0;
+  const hasChildren = node.children.length > 0;
   const isExpanded = expandedNodes.has(node.key);
   const examples = getFormExamples(node.key, speciesById);
   const exampleCount = Array.from(speciesById.values()).filter(
@@ -76,7 +73,7 @@ function FormNodeItem({
       >
         <span className="text-base flex-shrink-0">{formIcon(node.key)}</span>
         <span className={`flex-1 min-w-0 text-sm ${level === 0 ? 'font-semibold' : 'font-medium'} text-stone-800`}>
-          {definition.label}
+          {formLabel(node.key)}
         </span>
         {displayCount > 0 && (
           <span className="text-xs text-stone-400 flex-shrink-0">{displayCount}</span>
@@ -92,7 +89,7 @@ function FormNodeItem({
           className="pr-3 pb-1.5"
         >
           <p className="text-xs text-stone-500 leading-relaxed">
-            {definition.description}
+            {descriptions[node.key]}
           </p>
           {examples.length > 0 && (
             <p className="text-xs text-stone-500 mt-1">
@@ -117,7 +114,7 @@ function FormNodeItem({
 
       {isExpanded && hasChildren && (
         <div>
-          {node.children!.map((child) => (
+          {node.children.map((child) => (
             <FormNodeItem
               key={child.key}
               node={child}
@@ -160,7 +157,7 @@ export default function FormHierarchySection({
       </div>
 
       <div>
-        {FORM_HIERARCHY.map((node) => (
+        {FORM_HIERARCHY.nodes.map((node) => (
           <FormNodeItem
             key={node.key}
             node={node}

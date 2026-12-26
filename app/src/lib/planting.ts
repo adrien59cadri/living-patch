@@ -43,7 +43,7 @@ export function rankPlants(
         o =>
           (o.status === undefined || o.status === 'n') &&
           (!region || o.region === region) &&
-          (!habitat || o.habitat?.includes(habitat)),
+          (!habitat || o.habitat?.some(h => h === habitat)),
       ),
   );
 

@@ -1,14 +1,11 @@
 import type { BundledPack, PackMetadata, TaxonomicGroup } from '../../../pack-tools/lib/schema';
 import { categoryOf } from '../../../pack-tools/lib/interactions';
-import type { Occurrence, Place, Relation, Species, Symbiosis, Taxon } from '../types';
+import type { Deck, Occurrence, Relation, Species, Symbiosis, Taxon } from '../types';
 
 /** Entry in manifest.json — metadata + counts, no species data. */
 export interface PackManifestEntry extends PackMetadata {
-  format?: 'json' | 'toon';
-  rawTokenEstimate?: number;
-  rawBytes?: number;
-  bundledTokenEstimate?: number;
-  bundledBytes?: number;
+  /** Size of the download */
+  bytes?: number;
   speciesCount: number;
   groupCount: number;
   interactionCount: number;
@@ -28,7 +25,7 @@ export interface DatasetIndexes {
   /** Retired ID → current ID */
   currentIdByAlias: Map<string, string>;
   /** Where a game can be set */
-  places: Place[];
+  decks: Deck[];
 }
 
 /** One species from a taxon and every place it occurs. The first occurrence is the default view. */
@@ -73,10 +70,10 @@ export function buildIndexes(packs: LoadedPack[]): DatasetIndexes {
 
   const species: Species[] = [];
   const currentIdByAlias = new Map<string, string>();
-  for (const [id, places] of occurrences) {
+  for (const [id, found] of occurrences) {
     const taxon = taxa.get(id);
     if (!taxon) continue; // The build guarantees this; a stale cached pack might not.
-    species.push(joinSpecies(taxon, places));
+    species.push(joinSpecies(taxon, found));
     for (const alias of taxon.aliases ?? []) currentIdByAlias.set(alias, id);
   }
 
@@ -85,21 +82,20 @@ export function buildIndexes(packs: LoadedPack[]): DatasetIndexes {
       groupAsSpecies(
         group,
         species.filter(s => s.taxonomic_group === group.id),
-        pack.data.occurrences[0]?.region ?? '',
+        group.region,
       ),
     ),
   );
 
   const interactions = new Map<string, Symbiosis>();
   for (const pack of packs) {
-    const regions = [...new Set(pack.data.occurrences.map(o => o.region))];
     for (const interaction of pack.data.interactions) {
       const key = [interaction.verb, interaction.source, ...[...interaction.targets].sort()].join('|');
       const existing = interactions.get(key);
       if (existing) {
-        existing.regions = [...new Set([...(existing.regions ?? []), ...regions])];
+        existing.regions = [...new Set([...(existing.regions ?? []), ...interaction.regions])];
       } else {
-        interactions.set(key, { ...interaction, type: categoryOf(interaction.verb), regions });
+        interactions.set(key, { ...interaction, type: categoryOf(interaction.verb) });
       }
     }
   }
@@ -123,6 +119,6 @@ export function buildIndexes(packs: LoadedPack[]): DatasetIndexes {
     symbiosisBySpeciesId,
     relationsBySpeciesId,
     currentIdByAlias,
-    places: packs.flatMap(p => p.data.places ?? []),
+    decks: packs.flatMap(p => p.data.decks),
   };
 }

@@ -1,38 +1,7 @@
-// Form taxonomy
-export {
-  FORM_DEFINITIONS,
-  FORM_HIERARCHY,
-  getTopLevelForms,
-  getChildForms,
-  getAllDescendantForms,
-  getFormExamples,
-  type FormDefinition,
-  type FormHierarchyNode,
-} from './forms';
-
-// Keystone taxonomy
-export {
-  KEYSTONE_DEFINITIONS,
-  KEYSTONE_HIERARCHY,
-  getTopLevelKeystoneTypes,
-  getChildKeystoneTypes,
-  getAllDescendantKeystoneTypes,
-  getKeystonesByType,
-  type KeystoneDefinition,
-  type KeystoneHierarchyNode,
-} from './keystones';
-
-// Habitat taxonomy
-export {
-  HABITAT_DEFINITIONS,
-  HABITAT_HIERARCHY,
-  getTopLevelHabitats,
-  getChildHabitats,
-  getAllDescendantHabitats,
-  getHabitatExamples,
-  type HabitatDefinition,
-  type HabitatHierarchyNode,
-} from './habitats';
+export { type HierarchyNode } from './hierarchy';
+export { FORM_DESCRIPTIONS, FORM_HIERARCHY, getTopLevelForms, getChildForms, getFormExamples } from './forms';
+export { KEYSTONE_DEFINITIONS, KEYSTONE_HIERARCHY, getTopLevelKeystoneTypes, getChildKeystoneTypes, getKeystonesByType } from './keystones';
+export { HABITAT_DESCRIPTIONS, HABITAT_HIERARCHY, getTopLevelHabitats, getChildHabitats, getHabitatExamples } from './habitats';
 
 // Symbiosis
 export {

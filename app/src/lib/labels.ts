@@ -13,7 +13,8 @@ import {
   SYMBIOSIS_LABELS,
   KEYSTONE_TYPE_LABELS,
 } from './designTokens';
-import type { EcologicalStatus } from '../types';
+import { REGIONS } from '../../../pack-tools/lib/vocabulary';
+import type { EcologicalStatus, Months } from '../types';
 
 /**
  * Format a slug string to a human-readable label.
@@ -103,13 +104,6 @@ export function formatBytes(bytes: number): string {
   return bytes + ' B';
 }
 
-export function formatTokens(tokens: number): string {
-  if (tokens >= 1000) {
-    return (tokens / 1000).toFixed(1) + 'K';
-  }
-  return tokens.toString();
-}
-
 export { ECOLOGICAL_STATUS_LABELS, ECOLOGICAL_STATUS_DESCRIPTIONS };
 
 import type { CommonName } from '../types';
@@ -136,17 +130,14 @@ export function getAltNames(name: CommonName | undefined | null): { lang: string
 }
 
 export function areaLabel(region: string): string {
-  const map: Record<string, string> = {
-    northeast_pa: 'Northeast PA',
-    france: 'France',
-    florida: 'Florida',
-    maryland_to_maine: 'Maryland to Maine',
-  };
-  return map[region] ?? region;
+  return (REGIONS as Record<string, { label: string }>)[region]?.label ?? region;
 }
 
-export function activeMonthsLabel(active_months?: string[] | null): string | null {
-  if (!active_months || active_months.length === 0) return null;
-  const first = active_months[0];
-  return first === 'Jan-Dec' ? 'Year-round' : first;
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** "May-Sep", "Jun, Aug-Oct", or "Year-round". */
+export function monthsLabel(months?: Months | null): string | null {
+  if (!months || months.length === 0) return null;
+  if (months[0].from === 1 && months[0].to === 12) return 'Year-round';
+  return months.map(({ from, to }) => (from === to ? MONTHS[from - 1] : `${MONTHS[from - 1]}-${MONTHS[to - 1]}`)).join(', ');
 }

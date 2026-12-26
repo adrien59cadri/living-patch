@@ -1,13 +1,14 @@
 import { describe, it, expect } from 'vitest';
-import { InteractionSchema, OccurrenceSchema, TaxonSchema } from '../../lib/schema.js';
+import { GuideSpeciesSchema, InteractionSchema, TaxonSchema } from '../../lib/schema.js';
 import { INTERACTION_VERBS, categoryOf } from '../../lib/interactions.js';
 
 const taxon = { id: 'bird_blue-jay', common_name: 'Blue Jay', latin_name: 'Cyanocitta cristata', form: 'songbird' };
-const occurrence = { taxon_id: 'bird_blue-jay', region: 'northeast_pa', functional_description: 'A jay.' };
+const entry = { id: 'bird_blue-jay' };
 const interaction = {
   verb: 'spreads_seeds_of',
   source: 'bird_blue-jay',
   targets: ['plant_white-oak'],
+  regions: ['northeast_pa'],
   strength: 'critical',
   notes: 'Caches acorns.',
 };
@@ -36,14 +37,18 @@ describe('TaxonSchema', () => {
   });
 });
 
-describe('OccurrenceSchema', () => {
-  it('names the replacement for a deprecated value', () => {
-    const result = OccurrenceSchema.safeParse({ ...occurrence, habitat: ['rocky_slopes'] });
-    expect(result.error?.issues[0].message).toContain('rocky_slope"');
+describe('GuideSpeciesSchema', () => {
+  it('names the word to use instead of an old one, and refuses an unknown one', () => {
+    const find = (habitat: string) => GuideSpeciesSchema.safeParse({ ...entry, habitat: [habitat] }).error?.issues[0].message;
+    expect(find('woodland_edge')).toContain('Use "forest_edge"');
+    expect(find('leaf_litter')).toContain('not a word in vocabulary.ts');
+    expect(find('forest_edge')).toBeUndefined();
   });
 
-  it('rejects empty lists', () => {
-    expect(OccurrenceSchema.safeParse({ ...occurrence, habitat: [] }).success).toBe(false);
+  it('rejects empty lists, and months that are not numbers', () => {
+    expect(GuideSpeciesSchema.safeParse({ ...entry, habitat: [] }).success).toBe(false);
+    expect(GuideSpeciesSchema.safeParse({ ...entry, active_months: [{ from: 11, to: 2 }] }).success).toBe(true);
+    expect(GuideSpeciesSchema.safeParse({ ...entry, active_months: ['Nov-Feb'] }).success).toBe(false);
   });
 });
 

@@ -3,6 +3,8 @@ import { KEYSTONE_DEFINITIONS, KEYSTONE_HIERARCHY, getKeystonesByType } from '..
 import { getKeystoneIcon } from '../lib/designTokens';
 import ExampleSpeciesLink from './ExampleSpeciesLink';
 
+const definitions: Record<string, { label: string; description: string }> = KEYSTONE_DEFINITIONS;
+
 interface KeystoneTypesSectionProps {
   expanded: string | null;
   onToggle: (type: string | null) => void;
@@ -25,8 +27,8 @@ export default function KeystoneTypesSection({
       </div>
 
       <div>
-        {KEYSTONE_HIERARCHY.map(parentNode => {
-          const parentDef = KEYSTONE_DEFINITIONS[parentNode.key];
+        {KEYSTONE_HIERARCHY.nodes.map(parentNode => {
+          const parentDef = definitions[parentNode.key];
           const isExpanded = expanded === parentNode.key;
           const icon = getKeystoneIcon(parentNode.key);
           const allSpecies = getKeystonesByType(parentNode.key, speciesById);
@@ -59,7 +61,7 @@ export default function KeystoneTypesSection({
 
                   {/* Subtypes */}
                   {parentNode.children?.map(childNode => {
-                    const childDef = KEYSTONE_DEFINITIONS[childNode.key];
+                    const childDef = definitions[childNode.key];
                     const childSpecies = speciesById
                       ? Array.from(speciesById.values()).filter(
                           s => s.keystone_type === childNode.key && s.is_keystone,

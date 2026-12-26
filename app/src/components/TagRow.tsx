@@ -5,7 +5,7 @@ import {
   habitatLabel,
   dietLabel,
   behaviorLabel,
-  activeMonthsLabel,
+  monthsLabel,
 } from '../lib/labels';
 import { KeystoneBadge } from './KeystoneBadge';
 import { ConservationBadge } from './ConservationBadge';
@@ -57,7 +57,7 @@ interface TagRowProps {
 }
 
 export function TagRow({ species, linkable, links = 0 }: TagRowProps) {
-  const seasonChip = activeMonthsLabel(species.active_months);
+  const seasonChip = monthsLabel(species.active_months);
 
   return (
     <div className="flex flex-wrap gap-1.5 items-center">

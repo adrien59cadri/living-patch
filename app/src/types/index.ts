@@ -7,15 +7,16 @@ import type {
   EcologicalStatus,
   Interaction,
   LifeStage,
+  Months,
   Occurrence,
-  Place,
+  Deck,
   Relation,
   Strength,
   Taxon,
 } from '../../../pack-tools/lib/schema';
 import type { InteractionCategory } from '../../../pack-tools/lib/interactions';
 
-export type { CommonName, ConservationStatus, EcologicalStatus, LifeStage, Occurrence, Place, Relation, Taxon };
+export type { CommonName, ConservationStatus, EcologicalStatus, LifeStage, Months, Occurrence, Deck, Relation, Taxon };
 export type { Confidence, Evidence } from '../../../pack-tools/lib/schema';
 export type { InteractionCategory, InteractionVerb } from '../../../pack-tools/lib/interactions';
 
@@ -25,16 +26,18 @@ export type EcologicalStatusMode = 'all' | 'native_only' | 'non_native_invasive'
  * A taxon joined with how it lives here. The top-level regional fields come from the first
  * enabled pack that has the species; `occurrences` holds every region.
  */
-export interface Species extends Omit<Taxon, 'latin_name'>, Omit<Occurrence, 'taxon_id'> {
+export interface Species extends Omit<Taxon, 'latin_name' | 'form' | keyof Occurrence>, Omit<Occurrence, 'taxon_id'> {
   /** Missing only for species groups */
   latin_name?: string;
+  /** A word from FORMS or FORM_GROUPS in vocabulary.ts */
+  form: string;
   occurrences?: Occurrence[];
 }
 
 export type SymbiosisStrength = Strength;
 
 /** An interaction with its academic category, and the regions it was recorded in. */
-export interface Symbiosis extends Interaction {
+export interface Symbiosis extends Omit<Interaction, 'regions'> {
   type: InteractionCategory;
   regions?: string[];
 }

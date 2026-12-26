@@ -1,61 +1,51 @@
 /**
- * Zod schemas for LivingPatch data (schema version 2).
+ * Zod schemas for LivingPatch data (schema version 3).
  *
  * This file is the only definition of the data model. TypeScript types in both
  * `pack-tools` and `app` are inferred from it — do not hand-write copies.
  *
- *   Taxon       what a species is, everywhere   (pack-tools/taxa.json)
- *   Occurrence  how it lives in one region      (packs/*.data.occurrences)
- *   Interaction who does what to whom           (packs/*.data.interactions)
+ *   The catalogue, written once for everyone:
+ *     Taxon         what a species is, and how it usually lives   (taxa.json)
+ *     Interaction   who does what to whom, and in which regions   (interactions.json)
+ *   Packs, what people download (packs/*.json):
+ *     Guide         every species of one region, with only what differs there
+ *     Deck          the species and dangers one game uses, chosen from one guide
  *
- * All objects are strict: an unknown or misspelled field is an error, not ignored.
+ * The words used in them are in vocabulary.ts. All objects are strict: an unknown or misspelled field is an
+ * error, not ignored.
  */
 
 import { z } from 'zod';
 import { INTERACTION_VERB_KEYS } from './interactions.js';
+import {
+  BEHAVIORS, DIETS, FORMS, FORM_GROUPS, HABITATS, KEYSTONE_TYPES, LANDS, REGIONS, ROLES, SEASONS, SETBACK_IDS, keysOf, replacements,
+} from './vocabulary.js';
 
-export const SCHEMA_VERSION = '2.0.0';
+export const SCHEMA_VERSION = '3.0.0';
 
 /** Format: category_slug (e.g., bird_pileated-woodpecker) */
 const TAXON_ID_PATTERN = /^[a-z]+_[a-z0-9_-]+$/;
 const PACK_ID_PATTERN = /^[a-z0-9_-]+$/;
-const REGION_PATTERN = /^[a-z0-9_]+$/;
 const SEMVER_PATTERN = /^\d+\.\d+\.\d+$/;
-
-/** Values that were renamed or consolidated. Storing one is an error. */
-const DEPRECATED_VALUES: Record<string, string> = {
-  insect_eater: 'insectivore',
-  fruit_eater: 'frugivore',
-  seed_eater: 'granivore',
-  nectar_feeder: 'nectarivore',
-  nectivore: 'nectarivore',
-  plant_sap_feeder: 'sap_feeder',
-  invertebrate_eater: 'invertivore',
-  disturbed_areas: 'disturbed_site',
-  rocky_slopes: 'rocky_slope',
-  migratory_seasonal: 'migratory',
-  colony_forming: 'colonial',
-  mast_producing: 'mast_producer',
-};
 
 const TaxonId = z
   .string()
   .regex(TAXON_ID_PATTERN, 'ID must match pattern: category_slug (e.g., bird_pileated-woodpecker)');
 
-const slugList = () =>
-  z
-    .array(
-      z.string().min(1).superRefine((value, ctx) => {
-        const canonical = DEPRECATED_VALUES[value];
-        if (canonical) {
-          ctx.addIssue({
-            code: z.ZodIssueCode.custom,
-            message: `deprecated value "${value}" — use "${canonical}" instead`,
-          });
-        }
-      }),
-    )
-    .min(1, 'must not be empty — omit the field instead');
+/** One word from a list in vocabulary.ts. Says which word to use instead of an old one. */
+function word<K extends string>(words: readonly [K, ...K[]], old: Map<string, string> = new Map()) {
+  return z.enum(words, {
+    errorMap: (_, ctx) => {
+      const instead = old.get(String(ctx.data));
+      return { message: instead ? `"${ctx.data}" is an old word. Use "${instead}"` : `"${ctx.data}" is not a word in vocabulary.ts` };
+    },
+  });
+}
+
+const listOf = <T extends z.ZodTypeAny>(item: T) => z.array(item).min(1, 'must not be empty. Leave the field out instead');
+
+export const RegionSchema = word(keysOf(REGIONS));
+const FormSchema = word([...keysOf(FORMS), ...keysOf(FORM_GROUPS)], replacements(FORMS));
 
 export const ConservationStatusSchema = z.enum(['EX', 'EW', 'CR', 'EN', 'VU', 'NT', 'LC', 'DD']);
 
@@ -79,6 +69,32 @@ export const ImageSchema = z
   })
   .strict();
 
+// ── How it lives ─────────────────────────────────────────────────────────────
+
+const Month = z.number().int().min(1).max(12);
+
+/** Stretches of the year, by month number. { from: 11, to: 2 } runs over New Year. */
+export const MonthsSchema = listOf(z.object({ from: Month, to: Month }).strict());
+
+export const LifeStageSchema = z
+  .object({
+    icon: z.string().optional(),
+    name: z.string().min(1),
+    description: z.string().min(1),
+    months: MonthsSchema.optional(),
+  })
+  .strict();
+
+/** Written on the taxon as it usually is, and again in a guide only where it differs. */
+const livingFields = {
+  functional_description: z.string().min(1).optional(),
+  habitat: listOf(word(keysOf(HABITATS), replacements(HABITATS))).optional(),
+  behavior: listOf(word(BEHAVIORS)).optional(),
+  season: listOf(word(keysOf(SEASONS), replacements(SEASONS))).optional(),
+  active_months: MonthsSchema.optional(),
+  life_stages: z.array(LifeStageSchema).min(1).optional(),
+};
+
 // ── Taxon ────────────────────────────────────────────────────────────────────
 
 export const TaxonSchema = z
@@ -90,10 +106,11 @@ export const TaxonSchema = z
     /** An everyday name for the game, where the full one says little to most people */
     short_name: z.string().min(1).optional(),
     latin_name: z.string().min(1),
-    form: z.string().min(1),
-    diet: slugList().optional(),
-    ecological_role: z.string().min(1).optional(),
+    form: FormSchema,
+    diet: listOf(word(keysOf(DIETS), replacements(DIETS))).optional(),
+    ecological_role: word(ROLES).optional(),
     taxonomic_group: z.string().min(1).optional(),
+    ...livingFields,
     image: ImageSchema.optional(),
     conservation_status: ConservationStatusSchema.optional(),
   })
@@ -117,31 +134,17 @@ export const EvidenceSchema = z
   })
   .strict();
 
-// ── Occurrence ───────────────────────────────────────────────────────────────
+// ── Guide entry ──────────────────────────────────────────────────────────────
 
-export const LifeStageSchema = z
+/** A species in a guide. Being listed means it is found there; everything else says how it differs or stands there. */
+export const GuideSpeciesSchema = z
   .object({
-    icon: z.string().optional(),
-    name: z.string().min(1),
-    description: z.string().min(1),
-    months: z.array(z.string()).optional(),
-  })
-  .strict();
-
-export const OccurrenceSchema = z
-  .object({
-    taxon_id: TaxonId,
-    region: z.string().regex(REGION_PATTERN),
+    id: TaxonId,
     status: EcologicalStatusSchema.optional(),
-    habitat: slugList().optional(),
-    behavior: slugList().optional(),
-    season: slugList().optional(),
-    active_months: z.array(z.string()).min(1).optional(),
-    functional_description: z.string().min(1),
-    life_stages: z.union([z.array(LifeStageSchema).min(1), z.array(z.string()).min(1)]).optional(),
+    ...livingFields,
     /** Only stored when true — absence means non-keystone */
     is_keystone: z.literal(true).optional(),
-    keystone_type: z.string().min(1).optional(),
+    keystone_type: word(keysOf(KEYSTONE_TYPES)).optional(),
     keystone_description: z.string().min(1).optional(),
     /**
      * How well people here are likely to know it. A judgement, not a finding. Leave it out when the name
@@ -173,6 +176,8 @@ export const InteractionSchema = z
     /** The species that acts or benefits */
     source: TaxonId,
     targets: z.array(TaxonId).min(1, 'must have at least one target'),
+    /** Where it holds. Both species must be in the guide of each. */
+    regions: listOf(RegionSchema),
     /** Only with several targets. 'any' = one is enough. 'all' = every one is needed. */
     fulfillment: z.enum(['any', 'all']).optional(),
     /** Only when the claim is about one life stage: the name of a stage listed on that species. */
@@ -201,6 +206,10 @@ export const InteractionSchema = z
 
 // ── Groups, relations, packs ─────────────────────────────────────────────────
 
+export const InteractionsFileSchema = z
+  .object({ schemaVersion: z.literal(SCHEMA_VERSION), interactions: z.array(InteractionSchema) })
+  .strict();
+
 export const TaxonomicGroupSchema = z
   .object({
     id: TaxonId,
@@ -218,19 +227,33 @@ export const RelationSchema = z
   })
   .strict();
 
-/** Somewhere a game can be set, with the species recorded there. */
-export const PlaceSchema = z
+/** All that is recorded in one region. Each region has one guide, so everyone who has it has the same. */
+export const GuideSchema = z
+  .object({
+    region: RegionSchema,
+    species: z.array(GuideSpeciesSchema).min(1),
+    taxonomic_groups: z.array(TaxonomicGroupSchema).default([]),
+    relations: z.array(RelationSchema).default([]),
+  })
+  .strict();
+
+/** A place to play: which species of a guide take part, and what can go wrong. The rules themselves are in the app. */
+export const DeckSchema = z
   .object({
     id: z.string().regex(PACK_ID_PATTERN),
     name: z.string().min(1),
     /** Where that is, for people who don't know it: "near Philadelphia" */
     near: z.string().min(1),
-    /** The region whose occurrences this place uses */
-    region: z.string().regex(REGION_PATTERN),
+    /** The guide it is chosen from */
+    region: RegionSchema,
     /** How the list was made, where from, and when */
     about: z.string().min(1),
     source: z.string().url(),
     checked: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    /** The kinds of land, which take turns by day, and the setbacks that take turns on each */
+    lands: listOf(z.object({ land: word(LANDS), setbacks: listOf(word(SETBACK_IDS)) }).strict()),
+    /** The animal that multiplies and eats the plants. It is not a card. */
+    grazer: TaxonId,
     species: z.array(TaxonId).min(1),
   })
   .strict();
@@ -248,17 +271,13 @@ export const PackMetadataSchema = z
   })
   .strict();
 
-export const PackDataSchema = z
+export const PackSchema = z
   .object({
-    occurrences: z.array(OccurrenceSchema),
-    taxonomic_groups: z.array(TaxonomicGroupSchema).default([]),
-    interactions: z.array(InteractionSchema).default([]),
-    relations: z.array(RelationSchema).default([]),
-    places: z.array(PlaceSchema).default([]),
+    metadata: PackMetadataSchema,
+    guides: z.array(GuideSchema).default([]),
+    decks: z.array(DeckSchema).default([]),
   })
   .strict();
-
-export const PackSchema = z.object({ metadata: PackMetadataSchema, data: PackDataSchema }).strict();
 
 export type CommonName = z.infer<typeof CommonNameSchema>;
 export type ConservationStatus = z.infer<typeof ConservationStatusSchema>;
@@ -266,19 +285,35 @@ export type EcologicalStatus = z.infer<typeof EcologicalStatusSchema>;
 export type LifeStage = z.infer<typeof LifeStageSchema>;
 export type Taxon = z.infer<typeof TaxonSchema>;
 export type TaxaFile = z.infer<typeof TaxaFileSchema>;
-export type Occurrence = z.infer<typeof OccurrenceSchema>;
+export type Months = z.infer<typeof MonthsSchema>;
+export type GuideSpecies = z.infer<typeof GuideSpeciesSchema>;
+export type Guide = z.infer<typeof GuideSchema>;
 export type Evidence = z.infer<typeof EvidenceSchema>;
 export type Confidence = z.infer<typeof ConfidenceSchema>;
 export type Strength = z.infer<typeof StrengthSchema>;
 export type Interaction = z.infer<typeof InteractionSchema>;
 export type TaxonomicGroup = z.infer<typeof TaxonomicGroupSchema>;
 export type Relation = z.infer<typeof RelationSchema>;
-export type Place = z.infer<typeof PlaceSchema>;
+export type Deck = z.infer<typeof DeckSchema>;
 export type PackMetadata = z.infer<typeof PackMetadataSchema>;
-export type PackData = z.infer<typeof PackDataSchema>;
 export type Pack = z.infer<typeof PackSchema>;
 
-/** What the app downloads: a pack plus the taxa it refers to. */
-export interface BundledPack extends Pack {
+/** How a species lives in one region: its guide entry, filled in with what is usual for it. */
+export interface Occurrence extends Omit<GuideSpecies, 'id' | 'functional_description'> {
+  taxon_id: string;
+  region: string;
+  functional_description: string;
+}
+
+/** What the app downloads: the guides and decks of a pack, with everything they need from the catalogue. */
+export interface BundledPack {
+  metadata: PackMetadata;
   taxa: Taxon[];
+  data: {
+    occurrences: Occurrence[];
+    taxonomic_groups: (TaxonomicGroup & { region: string })[];
+    interactions: Interaction[];
+    relations: Relation[];
+    decks: Deck[];
+  };
 }

@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { useDataset } from '../hooks/useDataset';
-import { filterSpecies, getFilterOptions, ecologicalStatusModeToStatuses } from '../lib/filters';
+import { filterSpecies, getFilterOptions, upToDate, ecologicalStatusModeToStatuses } from '../lib/filters';
 import type { FilterState } from '../lib/filters';
 import { useUserPreferences } from '../hooks/useUserPreferences';
 import { SearchBar } from '../components/SearchBar';
@@ -23,9 +23,9 @@ export default function HomePage() {
     const urlStatuses = searchParams.getAll('ecological_status');
     return {
       search: '',
-      forms: searchParams.getAll('form'),
-      seasons: searchParams.getAll('season'),
-      habitats: searchParams.getAll('habitat'),
+      forms: upToDate('form', searchParams.getAll('form')),
+      seasons: upToDate('season', searchParams.getAll('season')),
+      habitats: upToDate('habitat', searchParams.getAll('habitat')),
       keystone_types: searchParams.getAll('keystone_type'),
       areas: searchParams.getAll('area'),
       conservation_statuses: searchParams.getAll('conservation_status'),

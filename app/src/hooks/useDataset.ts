@@ -19,7 +19,7 @@ export function useDataset() {
       symbiosis: indexes.symbiosis,
       connections: countConnections(indexes.species, indexes.symbiosis),
       currentIdByAlias: indexes.currentIdByAlias,
-      places: indexes.places,
+      decks: indexes.decks,
     };
   }, [loadedPacks]);
 }

@@ -100,7 +100,7 @@ Each patch has one, late in the game, on top of the deer and the invasive plants
 Six steps by the creek: add cattail, add the muskrat that eats it, end the turn for more effort, add the mink that hunts the muskrat, end the turn again, and then answer the deer. They are about to eat the black willow, and the beaver would leave with it. Reducing the herd and fencing the willow both work, and the end says how they differ. Only one card can be added at a time, so nobody can go wrong. The finish names what the real game adds: invasive plants, setbacks and wishes. New players see it first and can skip it. It can be opened again from How to play. See `app/src/lib/guide.ts`.
 
 ## What changes from day to day
-- **Land**: woods, meadow or creek, in turn. Based on `habitat` in the data.
+- **Land**: woods, meadow or creek, in turn. Based on `habitat` in the data. `pack-tools/lib/vocabulary.ts` says which habitats count as which land.
 - **Starting plants**: four, from that kind of land where possible. One is always at risk from an invasive plant.
 - **Invasive plants**: two, both different from the day before.
 - **Setback**: a different kind from the day before, and at least one plant at risk from the start, except from blight.
@@ -213,15 +213,15 @@ Also check by simulation that planning a few turns ahead beats random play. With
 - **Earthworms**: mostly introduced here, and the game leaves introduced species out.
 
 ## Places
-A game is always played in one place, with only the species and links recorded there, however much data is loaded.
+A game is always played in one place, with only the species and links recorded there, however much data is loaded. In the data, a place is a **deck**: its species, its kinds of land, the setbacks that take turns on each, and the animal that grazes. Costs, timing and points are the same for all.
 
 - **Settings decides what is available**: a place can be chosen once the data of its region is loaded.
 - **The player picks one place.** The Play page shows it, and becomes a menu when there is more than one. Only the Pennypack Creek valley exists for now.
-- **Same place, same day, same patch** for everyone, whatever else they have loaded. `places.test.ts` checks this.
-- **To add a place**: add it to `places` in the pack of its region. Each place keeps its own games and best scores.
+- **Same place, same day, same patch** for everyone, whatever else they have loaded. `decks.test.ts` checks this.
+- **To add a place**: add it to `decks` in the pack that has its guide. Each place keeps its own games and best scores.
 
 ## Where the species come from
-The `pennypack` place in `pack-tools/packs/0-base.json` lists the species and explains the rule: research-grade iNaturalist records in the watershed, with a slightly wider area for sensitive species whose location is blurred. Small night-time insects are under-recorded, so missing from the list does not mean missing from the valley.
+The `pennypack` deck in `pack-tools/packs/0-base.json` lists the species and explains the rule: research-grade iNaturalist records in the watershed, with a slightly wider area for sensitive species whose location is blurred. Small night-time insects are under-recorded, so missing from the list does not mean missing from the valley.
 
 ## Known limits and ideas
 - Creek days score lower than woods, about 93 against 140 at best, because fewer creek species and links are recorded. Stars are set for each puzzle, so they are as hard to earn.

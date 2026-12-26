@@ -2,9 +2,8 @@ import { useRef, useState } from 'react';
 import { useUserPreferences } from '../hooks/useUserPreferences';
 import { usePacksStore } from '../stores/packs';
 import { useLifeListStore } from '../stores/lifeList';
-import { formatTokens, formatBytes } from '../lib/labels';
+import { formatBytes } from '../lib/labels';
 import { reloadLatest } from '../lib/reloadLatest';
-import type { PackManifestEntry } from '../data';
 import type { LifeListEntry, Sighting, EcologicalStatusMode } from '../types';
 
 const SPECIES_VIEW_MODES: { value: EcologicalStatusMode; label: string; description: string }[] = [
@@ -46,21 +45,6 @@ function isValidBackup(data: unknown): data is BackupFile {
     if (typeof (s as Record<string, unknown>).date !== 'string') return false;
   }
   return true;
-}
-
-function FormatBadge({ format }: { format?: PackManifestEntry['format'] }) {
-  if (format === 'toon') {
-    return (
-      <span className="text-xs font-medium px-2 py-1 rounded bg-violet-100 text-violet-700">
-        toon
-      </span>
-    );
-  }
-  return (
-    <span className="text-xs font-medium px-2 py-1 rounded bg-sky-100 text-sky-700">
-      json
-    </span>
-  );
 }
 
 export default function SettingsPage() {
@@ -355,7 +339,6 @@ export default function SettingsPage() {
                     <p className="text-xs text-stone-500 mt-1">v{entry.version}</p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <FormatBadge format={entry.format} />
                     <span className={`text-xs font-medium px-2 py-1 rounded ${
                       entry.status === 'published'
                         ? 'bg-emerald-100 text-emerald-700'
@@ -411,15 +394,7 @@ export default function SettingsPage() {
                   {entry.relationsCount > 0 && (
                     <div><span className="font-medium text-emerald-700">{entry.relationsCount}</span> relation{entry.relationsCount !== 1 ? 's' : ''}</div>
                   )}
-                  {(entry.rawTokenEstimate || entry.rawBytes || entry.bundledBytes) && (
-                    <div>
-                      <span className="font-medium text-emerald-700">{formatTokens(entry.rawTokenEstimate ?? 0)}</span>
-                      {' tokens'}
-                      {entry.rawBytes ? <> · <span className="font-medium text-emerald-700">{formatBytes(entry.rawBytes)}</span></> : null}
-                      {' (raw)'}
-                      {entry.bundledBytes ? <> / <span className="font-medium text-emerald-700">{formatBytes(entry.bundledBytes)}</span>{' (bundled)'}</> : null}
-                    </div>
-                  )}
+                  {entry.bytes && <div><span className="font-medium text-emerald-700">{formatBytes(entry.bytes)}</span></div>}
                 </div>
 
                 <div className="mt-3 pt-3 border-t border-stone-200 text-xs text-stone-500">

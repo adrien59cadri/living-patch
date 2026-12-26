@@ -60,9 +60,8 @@ export const mockPlantSpecies: Species = {
   behavior: ['nectar_source'],
   season: ['summer'],
   functional_description: 'Primary milkweed for Monarch in NE PA.',
-  life_stages: ['mature', 'flowering'],
   region: 'northeast_pa',
-  active_months: ['Jun-Sep'],
+  active_months: [{ from: 6, to: 9 }],
 };
 
 export const mockBirdSpecies: Species = {
@@ -76,7 +75,7 @@ export const mockBirdSpecies: Species = {
   season: ['spring', 'summer'],
   functional_description: 'Common lawn thrush.',
   region: 'northeast_pa',
-  active_months: ['Mar-Nov'],
+  active_months: [{ from: 3, to: 11 }],
 };
 
 export const mockGroupSpecies: Species = {
@@ -90,10 +89,10 @@ export const mockGroupSpecies: Species = {
 };
 
 const mockLifeStages: LifeStage[] = [
-  { icon: '🥚', name: 'Egg',        description: 'Tiny egg', months: ['Jun-Aug'] },
-  { icon: '🐛', name: 'Caterpillar', description: 'Striped larva', months: ['Jun-Sep'] },
-  { icon: '🫘', name: 'Chrysalis',  description: 'Jade green', months: ['Jul-Sep'] },
-  { icon: '🦋', name: 'Adult',      description: 'Orange and black', months: ['May-Oct'] },
+  { icon: '🥚', name: 'Egg',        description: 'Tiny egg', months: [{ from: 6, to: 8 }] },
+  { icon: '🐛', name: 'Caterpillar', description: 'Striped larva', months: [{ from: 6, to: 9 }] },
+  { icon: '🫘', name: 'Chrysalis',  description: 'Jade green', months: [{ from: 7, to: 9 }] },
+  { icon: '🦋', name: 'Adult',      description: 'Orange and black', months: [{ from: 5, to: 10 }] },
 ];
 
 export const mockMonarch: Species = {
@@ -103,8 +102,8 @@ export const mockMonarch: Species = {
   form: 'butterfly',
   habitat: ['field', 'meadow', 'garden'],
   diet: ['nectarivore'],
-  behavior: ['long_distance_migrant'],
-  season: ['spring', 'summer', 'fall_migrant'],
+  behavior: ['migratory'],
+  season: ['spring', 'summer', 'fall'],
   functional_description:
     'Orange and black butterfly obligate on milkweed. Iconic migrant.',
   life_stages: mockLifeStages,
@@ -113,21 +112,21 @@ export const mockMonarch: Species = {
   is_keystone: true,
   keystone_type: 'mutualist',
   keystone_description: 'Obligate on milkweed — cannot breed without genus Asclepias.',
-  active_months: ['May-Oct'],
+  active_months: [{ from: 5, to: 10 }],
 };
 
 export const mockMonarchYearRound: Species = {
   ...mockMonarch,
   id: 'mock_year-round',
   common_name: 'Year-Round Species',
-  active_months: ['Jan-Dec'],
+  active_months: [{ from: 1, to: 12 }],
 };
 
 export const mockNoLifeStages: Species = {
   ...mockMonarch,
   id: 'mock_no-stages',
   common_name: 'No Stages Species',
-  life_stages: ['mature', 'flowering'], // string-only, should be ignored
+  life_stages: undefined
 };
 
 // ── Symbiosis fixtures ───────────────────────────────────────────────────────
