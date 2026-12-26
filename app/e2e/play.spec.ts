@@ -226,3 +226,15 @@ test('a species can be read about before adding it, for free', async ({ page }) 
   await expect(page.getByRole('region', { name: 'Your patch' }).getByRole('button', { name })).toBeVisible();
 });
 });
+
+test('the long game has no last turn, and is kept apart from the daily patch', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
+  await page.goto('/#/play');
+  await page.getByRole('button', { name: 'Long game' }).click();
+  for (let i = 0; i < 18; i++) await page.getByRole('button', { name: 'End turn' }).click();
+  await expect(page.getByText('Turn 19', { exact: false }).first()).toBeVisible();
+  await page.reload();
+  await expect(page.getByText('Turn 19', { exact: false }).first()).toBeVisible();
+  await page.getByRole('button', { name: "Today's patch" }).click();
+  await expect(page.getByText('Turn 1 of 16')).toBeVisible();
+});

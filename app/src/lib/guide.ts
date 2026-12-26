@@ -27,7 +27,8 @@ export function guideBoard(species: Species[], symbiosis: Symbiosis[]): Board | 
   }
   return {
     seed: 'guide', setting: settingById('creek'), speciesById, needs, links, start: GUIDE_START, deck: GUIDE_CHAIN,
-    invaders: [], setback: SETBACKS.blight, setbackStrikes: Infinity, wish: null,
+    // Nobody eats anything up while there is so much else to learn
+    eats: new Map(), hunters: new Map(), invaders: [], setback: SETBACKS.blight, setbackStrikes: Infinity, wish: null,
     // One more deer comes after the second turn, and then there are enough to do harm
     herd: HERD_EATS[0] - Math.floor((2 * (HERD_EATS[0] - 1)) / HERD_BREEDS_AT), browsed: new Map([[GUIDE_START[0], true]]),
     // Only a few willows fit on this bank, so the deer can finish them in one go

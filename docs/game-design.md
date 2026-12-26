@@ -15,7 +15,7 @@ Players rebuild a patch of the Pennypack Creek valley, near Philadelphia. They s
 - **Dangers are announced, answers are not.** Players see what is about to be harmed. They see who would leave, and points only after they act. What was possible is shown at the end, so a patch is worth playing again.
 
 ## The loop
-A game is 16 turns and about 40 decisions.
+A daily game is 16 turns and about 40 decisions. For the one without an end, see The long game.
 
 1. **Look** at the land, the starting plants, the deer, what is on its way, and five cards.
 2. **Read** about any species for free.
@@ -37,6 +37,7 @@ A game is 16 turns and about 40 decisions.
    - A plant that was pulled out is back after 4 turns, unless a plant was added since. With 3 deer or more it takes two
    - A pest takes 3 from each of its trees for every step it has spread, then spreads or shrinks. See Pests
    - Deer eat 5 of a plant: nothing below 3 deer, one plant from 3, two from 5. They take those they like best first, then the most recently planted
+   - Animals eat, and those that run wild strip a plant. See Eating and being eaten
    - Every species breeds, and so do the deer, up to 6. See Breeding
    - You gain 4 effort, plus 1 for each volunteer group. Effort you don't spend is kept
 5. **Survive** what is announced: an invader after turn 2 to 4, another after turn 7 to 9, and a setback after turn 11 to 13.
@@ -63,7 +64,34 @@ Every species in the patch has a number, shown on its photo. At the end of each 
 - **Deer** add their number to a count each turn, and there is one more for every 4. So 2 deer take two turns, and 4 take one. With none left, one wanders in after four turns.
 - **Planting early pays**: a stand that has had time to grow survives a bite, and a new one doesn't.
 - **Numbers shrink up the food chain** by themselves, since each step needs twice as much below it.
-- **Simplified**: births and room are game rules, not measurements, and the same for an oak and a vole. Animals don't use up what they eat.
+- **Simplified**: births and room are game rules, not measurements, and the same for an oak and a vole.
+
+## Eating and being eaten
+This is what makes the patch move by itself: hunters thin their prey, and plant eaters thin their plants.
+
+- **Each animal takes 1 for every 3 of its own number**, rounded up, from whatever it eats that there is most of. It always leaves 3, so ordinary eating never ends a species.
+- **Only some links use anything up**: eating leaves, bark, sap or prey, and raising young on a plant. Nectar, pollen, seeds and fruit do no harm.
+- **Running wild**: five animals are known for outbreaks: meadow vole, muskrat, red-legged grasshopper, fall cankerworm and eastern tent caterpillar. When nothing in the patch hunts one of them, it grows by half each turn as long as it has food. From 6 on it strips 4 of a plant a turn, down to the last. Then it starves, by half a turn.
+- **One hunter settles it**, and the card of each hunter says so. An animal that runs wild doesn't count as thriving.
+- **It is announced** like every other danger: from 4 on it has a tile that names the plant it will strip and what would hunt it.
+- **Who can run wild is data**: `outbreaks` on a species in `taxa.json`, with a source and its words. Monarchs and wood ducks eat plants too, but nobody calls them a plague, so they never do.
+- **Simplified**: in real life one hunter is rarely enough. [Predators often don't control voles](https://extension.psu.edu/voles), which breed faster, and studies disagree on whether birds help oaks. Outbreaks also end through disease, parasites and weather. The note in the game says so.
+
+## The long game
+The same rules on new land, without a last turn. It is for playing longer with something to achieve, not a quiet sandbox.
+
+| What | In a long game |
+|---|---|
+| Invaders | One every 6 turns. All of the valley's take turns, a pest after every two plants |
+| Setbacks | One every 12 turns, in turn. The 10 points for holding are earned each time |
+| Wishes | One at a time. Each that comes true brings 5 effort and the next one, which asks for a little more |
+| Cards | 90 species. Those that are lost go back to the bottom of the deck |
+| Best | The most wishes granted in one game. No stars |
+
+- **It is kept apart** from the daily patch, one for each place, until the player starts another.
+- **Measured** over 24 games of 120 turns with a simple careful player: about 5 wishes by turn 60 and 7 by turn 120. The patch grows from 6 animals at turn 10 to some 50, and about 50 species are lost on the way.
+- **A wished-for animal is near**: among the next 15 cards, or the wish could take fifty turns.
+- **Not solved**: a large, varied patch is calm. After turn 20 almost nothing runs wild, and effort piles up from turn 80 on. True to life, but it needs new trouble or something to spend on.
 
 ## Effort: what it costs to bring a species in
 Start with 5, gain 4 each turn. These are the prices of species.
@@ -213,7 +241,7 @@ Not done yet: land shapes behind the web, shapes in place of the emoji for land 
 | Looking after the land | Only adding species scores under half of what looking after the land does. Small herd and fences stay within 25% of each other |
 | Ways of playing | No single style is best alone on half the days, and suiting the day beats any one style by over 5% (measured: 6%) |
 
-Also check by simulation that planning a few turns ahead beats random play. With these numbers, over 60 days: only adding species 24 points, also pulling out invasive plants 33, and also managing the deer and inviting volunteers 77 (small herd) or 71 (fences).
+Also check by simulation that planning a few turns ahead beats random play. With these numbers, over 60 days: only adding species 20 points, also pulling out invasive plants 28, and also managing the deer and inviting volunteers 75 (small herd) or 73 (fences).
 
 ## What we tried
 - **Pests that vanish with their tree**: they cost next to nothing. Dying back a step a turn also keeps the tree from being replanted at once.
@@ -231,6 +259,8 @@ Also check by simulation that planning a few turns ahead beats random play. With
 - **Deer and invasive plants taking 4 of a plant**: stands recovered so fast that only adding species scored almost half of what looking after the land does. At 5 it is under a third. At 6 it was much the same as at 5.
 - **Thriving at 5, for 1 point**: nearly every animal got there by itself, and nearly every plant reached 12, so numbers decided nothing.
 - **Always dealing the best linked animal**: little bluestem was in 94% of decks and fall cankerworm in 90%. The cause was thin data as much as the dealing: grasshoppers had one food plant. Look for missing links before changing the rules.
+- **Room that follows what is left of the food**: every number froze after about 6 turns, and only 3% to 15% still moved. Growing until the plants are bare, then starving, gives the rise and fall one can see.
+- **Every plant eater can run wild**: true to the rule but not to life. Monarchs stripped the milkweed. Now it takes a source.
 - **Earthworms**: mostly introduced here, and the game leaves introduced species out.
 
 ## Places
@@ -247,7 +277,7 @@ The `pennypack` deck in `pack-tools/packs/0-base.json` lists the species and exp
 ## Known limits and ideas
 - Creek days score lower than woods, about 93 against 140 at best, because fewer creek species and links are recorded. Stars are set for each puzzle, so they are as hard to earn.
 - A few well recorded species can never be dealt, because all their food in the data is missing from the valley: black-and-white warbler, killdeer, big brown bat and two-lined salamander.
-- Being eaten by another animal in the patch never lowers a number. Hunters that thin their prey would be the next step for breeding.
+- Whether the long game needs seasons, good and bad years, or a mode to just watch is open.
 - Bluegill is in the data but never a card: it was stocked here and is not native to streams that flow to the Atlantic ([USGS](https://nas.er.usgs.gov/queries/FactSheet.aspx?SpeciesID=385)). The native redbreast sunfish plays that part.
 - Some well recorded species are still missing, such as sensitive fern and Huron skipper.
 - Shaping the land by actions, and more regions: see `game-plan.md`.

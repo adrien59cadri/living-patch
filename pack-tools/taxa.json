@@ -1340,6 +1340,11 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Malacosoma_americanum_caterpillar.jpg/500px-Malacosoma_americanum_caterpillar.jpg",
         "author": "СССР",
         "source_url": "https://en.wikipedia.org/wiki/Malacosoma_americanum"
+      },
+      "outbreaks": {
+        "title": "Penn State Extension: eastern tent caterpillar",
+        "url": "https://extension.psu.edu/eastern-tent-caterpillar",
+        "quote": "When caterpillars are abundant, they can completely defoliate an infested tree."
       }
     },
     {
@@ -1532,6 +1537,11 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Red-legged_grasshopper_%2872625%29.jpg/960px-Red-legged_grasshopper_%2872625%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Melanoplus_femurrubrum"
+      },
+      "outbreaks": {
+        "title": "Colorado State University Extension: grasshoppers",
+        "url": "https://extension.colostate.edu/resource/grasshopper-control-in-gardens-and-small-acreages/",
+        "quote": "For many reasons, grasshopper populations fluctuate greatly from year to year and may cause serious damage during periodic outbreaks."
       }
     },
     {
@@ -3794,6 +3804,11 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Eastern_meadow_vole_%28Microtus_pennsylvanicus%29_emerging_from_a_runway_in_the_snow_in_Kennebunk%2C_Maine%2C_USA.jpg/960px-Eastern_meadow_vole_%28Microtus_pennsylvanicus%29_emerging_from_a_runway_in_the_snow_in_Kennebunk%2C_Maine%2C_USA.jpg",
         "author": "Chuck Homler d/b/a Focus On Wildlife",
         "source_url": "https://en.wikipedia.org/wiki/Microtus_pennsylvanicus"
+      },
+      "outbreaks": {
+        "title": "Penn State Extension: voles",
+        "url": "https://extension.psu.edu/voles",
+        "quote": "Extremely high vole densities sometimes can occur during population irruptions."
       }
     },
     {
@@ -12079,6 +12094,11 @@
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Muskrat_swimming_Ottawa.jpg/960px-Muskrat_swimming_Ottawa.jpg",
         "author": "D. Gordon E. Robertson",
         "source_url": "https://en.wikipedia.org/wiki/Muskrat"
+      },
+      "outbreaks": {
+        "title": "US Forest Service: Ondatra zibethicus",
+        "url": "https://research.fs.usda.gov/feis/species-reviews/onzi",
+        "quote": "In Gulf coastal marshes these booms cause \"eat-outs\", which are areas of extensive overharvest of Olney bulrush by common muskrats."
       }
     },
     {
@@ -14451,6 +14471,11 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Alsophila_pometaria_1510033.jpg/500px-Alsophila_pometaria_1510033.jpg",
         "author": "USDA Forest Service - Region 8 Archive, USDA Forest Service, Bugwood.org",
         "source_url": "https://en.wikipedia.org/wiki/Alsophila_pometaria"
+      },
+      "outbreaks": {
+        "title": "Penn State Extension: fall cankerworm",
+        "url": "https://extension.psu.edu/fall-cankerworm",
+        "quote": "It causes some defoliation in the forest every year, with larger outbreaks occasionally."
       }
     },
     {

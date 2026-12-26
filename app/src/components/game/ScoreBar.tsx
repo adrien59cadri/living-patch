@@ -1,4 +1,4 @@
-import { TURNS, isOver, starsFor } from '../../lib/game';
+import { nextArrival, setbackOf, TURNS, isOver, starsFor } from '../../lib/game';
 import type { Board, GameState, Goal } from '../../lib/game';
 
 export interface Gain { points: number; label: string | null; key: number }
@@ -20,21 +20,25 @@ export function Stars({ earned, animate = false, className = '' }: { earned: num
   );
 }
 
-interface Props { board: Board; state: GameState; goal: Goal; total: number; best: number; gain: Gain | null }
+interface Props { board: Board; state: GameState; goal: Goal | null; total: number; best: number; gain: Gain | null }
 
 /** Turns, score and stars. Stays in view while the page scrolls. */
 export function ScoreBar({ board, state, goal, total, best, gain }: Props) {
-  const next = goal.stars.find(needed => needed > total);
-  const full = goal.stars[goal.stars.length - 1];
+  const next = goal?.stars.find(needed => needed > total);
+  const full = goal ? goal.stars[goal.stars.length - 1] : 0;
+  // A long game shows the turns just played and those ahead
+  const from = state.long ? Math.max(0, state.turn - 3) : 0;
+  const { setback, strikes } = setbackOf(board, state);
   return (
     <div className="sticky top-[49px] z-[9] -mx-4 border-b border-stone-200 bg-stone-50 px-4 py-2">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <p className="text-sm font-medium text-stone-800">{isOver(state) ? 'Finished' : `Turn ${state.turn + 1} of ${TURNS}`}<span className="font-normal text-stone-600"> · {board.setting.icon} {board.setting.name}</span></p>
+          <p className="text-sm font-medium text-stone-800">{isOver(state) ? 'Finished' : `Turn ${state.turn + 1}${state.long ? '' : ` of ${TURNS}`}`}<span className="font-normal text-stone-600"> · {board.setting.icon} {board.setting.name}</span></p>
           <div aria-hidden="true" className="mt-1 flex items-center gap-1">
-            {Array.from({ length: TURNS }, (_, i) => {
-              const invader = board.invaders.find(v => v.arrives === i + 1);
-              const event = i + 1 === board.setbackStrikes ? board.setback.icon : invader ? (invader.pest ? '🐛' : '🌿') : null;
+            {Array.from({ length: TURNS }, (_, n) => {
+              const i = from + n;
+              const invader = board.invaders.find(v => nextArrival(v, i) === i + 1);
+              const event = i + 1 === strikes ? setback.icon : invader ? (invader.pest ? '🐛' : '🌿') : null;
               const done = i < state.turn;
               return event
                 ? <span key={i} className={`text-xs leading-none ${done ? 'opacity-40' : ''}`}>{event}</span>
@@ -44,10 +48,10 @@ export function ScoreBar({ board, state, goal, total, best, gain }: Props) {
         </div>
         <div className="relative text-right">
           <p className="text-sm text-stone-700">
-            <Stars earned={starsFor(goal, total)} className="mr-2 text-base" />
+            {goal && <Stars earned={starsFor(goal, total)} className="mr-2 text-base" />}
             <strong key={total} className="patch-bump inline-block text-2xl leading-none text-stone-900">{total}</strong> points
           </p>
-          <p className="text-xs text-stone-600">{next ? `next star at ${next}` : 'all stars earned'} · best {best}</p>
+          <p className="text-xs text-stone-600">{state.long ? `✨ ${state.long.wishes} wish${state.long.wishes === 1 ? '' : 'es'} · best ${best}` : `${next ? `next star at ${next}` : 'all stars earned'} · best ${best}`}</p>
           {gain && gain.points !== 0 && (
             <span
               key={gain.key}
@@ -61,9 +65,9 @@ export function ScoreBar({ board, state, goal, total, best, gain }: Props) {
           )}
         </div>
       </div>
-      <div aria-hidden="true" className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-stone-200">
+      {goal && <div aria-hidden="true" className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-stone-200">
         <div className="h-full rounded-full bg-amber-500 motion-safe:transition-[width] duration-500" style={{ width: `${Math.min(100, (total / full) * 100)}%` }} />
-      </div>
+      </div>}
     </div>
   );
 }

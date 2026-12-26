@@ -1,6 +1,6 @@
 import type { Deck, Species, Symbiosis } from '../types';
-import { buildPuzzle } from './game';
-import type { Puzzle } from './game';
+import { buildBoard, buildPuzzle } from './game';
+import type { Board, Puzzle } from './game';
 import { regionsOf, viewInRegion } from './occurrences';
 
 /*
@@ -25,6 +25,10 @@ function linksIn(deck: Deck, symbiosis: Symbiosis[]): Symbiosis[] {
     .sort((a, b) => (a.key < b.key ? -1 : 1))
     .map(({ s }) => s);
 }
+
+/** A game without an end, played with more of the deck. */
+export const longGameIn = (deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string): Board | null =>
+  buildBoard(speciesIn(deck, species), linksIn(deck, symbiosis), deck, seed, true);
 
 export function puzzleIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string): Puzzle | null {
   // Each deck keeps its own games and best scores for the same day

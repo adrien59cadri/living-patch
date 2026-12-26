@@ -95,6 +95,17 @@ const livingFields = {
   life_stages: z.array(LifeStageSchema).min(1).optional(),
 };
 
+// ── Evidence ─────────────────────────────────────────────────────────────────
+
+export const EvidenceSchema = z
+  .object({
+    title: z.string().min(1),
+    url: z.string().url(),
+    /** The sentence that supports the claim, word for word. */
+    quote: z.string().min(1).optional(),
+  })
+  .strict();
+
 // ── Taxon ────────────────────────────────────────────────────────────────────
 
 export const TaxonSchema = z
@@ -113,6 +124,8 @@ export const TaxonSchema = z
     ...livingFields,
     image: ImageSchema.optional(),
     conservation_status: ConservationStatusSchema.optional(),
+    /** The source that says it sometimes multiplies until it strips plants. In the game it runs wild without a hunter */
+    outbreaks: EvidenceSchema.optional(),
   })
   .strict();
 
@@ -120,17 +133,6 @@ export const TaxaFileSchema = z
   .object({
     schemaVersion: z.literal(SCHEMA_VERSION),
     taxa: z.array(TaxonSchema),
-  })
-  .strict();
-
-// ── Evidence ─────────────────────────────────────────────────────────────────
-
-export const EvidenceSchema = z
-  .object({
-    title: z.string().min(1),
-    url: z.string().url(),
-    /** The sentence that supports the claim, word for word. */
-    quote: z.string().min(1).optional(),
   })
   .strict();
 

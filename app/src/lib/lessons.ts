@@ -2,7 +2,7 @@
  * What is real behind each part of the game, for those who want to know. Every fact has a source that was
  * checked, and every lesson says what the game makes up. Shown only when asked for.
  */
-export type LessonId = 'deer' | 'invasive' | 'pest' | 'flood' | 'drought' | 'blight' | 'volunteers' | 'keystone' | 'foodweb';
+export type LessonId = 'deer' | 'invasive' | 'pest' | 'runaway' | 'flood' | 'drought' | 'blight' | 'volunteers' | 'keystone' | 'foodweb';
 
 export interface Lesson {
   icon: string;
@@ -59,6 +59,21 @@ export const LESSONS: Record<LessonId, Lesson> = {
       { title: 'Pennsylvania DCNR: hemlock woolly adelgid', url: 'https://www.pa.gov/agencies/dcnr/conservation/forests-and-tree/insects-and-diseases/hemlock-woolly-adelgid.html' },
       { title: 'Jennings and others, 2013: woodpeckers and ash borers', url: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3857315/' },
       { title: 'US Forest Service, 1995: what eats spongy moths', url: 'https://webarchive.library.unt.edu/web/20130216084233/http:/na.fs.fed.us/wv/eis/info_bulletins/info_bull3.pdf' },
+    ],
+  },
+  runaway: {
+    icon: '🍽️',
+    title: 'Too many plant eaters',
+    real: [
+      'Small plant eaters can multiply fast. Meadow voles reach a peak every 2 to 5 years, and eat bark and crops when there are many.',
+      'Hawks, owls, snakes, weasels and foxes all hunt voles. They can help keep numbers low, but often can\'t stop a boom, because voles breed faster than they do.',
+      'Birds that eat caterpillars can help trees. In one study white oaks grew more where birds could reach them. In another, birds made no clear difference to young oaks.',
+    ],
+    game: 'One hunter is enough to settle a plant eater, and without one it always runs wild. Real numbers also follow food, weather and disease. Only eating leaves, bark, sap or prey uses anything up here, not taking nectar, seeds or fruit.',
+    sources: [
+      { title: 'Penn State Extension: voles', url: 'https://extension.psu.edu/voles' },
+      { title: 'Marquis and Whelan, 1994: birds and white oak', url: 'https://doi.org/10.2307/1941605' },
+      { title: 'USGS, 2002: weak effects of birds on young oaks', url: 'https://pubs.usgs.gov/publication/70024205' },
     ],
   },
   flood: {

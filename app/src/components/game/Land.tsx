@@ -1,4 +1,4 @@
-import { BITE, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, eatersOf } from '../../lib/game';
+import { BITE, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, eatersOf, countOf, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, RUNAWAY_BITE } from '../../lib/game';
 import { ACTION_STYLE } from './actionStyle';
 import { LearnMore } from './LearnMore';
 import type { LessonId } from '../../lib/lessons';
@@ -7,6 +7,9 @@ import type { Board, GameState, Move } from '../../lib/game';
 
 const names = (board: Board, ids: string[]) =>
   (ids.length > 2 ? `${ids.slice(0, 2).map(id => nameOf(board, id)).join(', ')} and ${ids.length - 2} more` : ids.map(id => nameOf(board, id)).join(' and '));
+
+/** A plant eater without a hunter is worth a warning from this many */
+const WATCH_FROM = 4;
 
 interface Tile {
   key: string;
@@ -41,6 +44,22 @@ function tilesFor(board: Board, state: GameState): Tile[] {
     urgent: eaten.length > 0,
     action: { label: 'Reduce herd', move: { type: 'cull' } },
   }];
+
+  const stripped = strippedNext(board, state);
+  for (const id of state.patch.filter(id => isUnhunted(board, state.patch, id) && countOf(board, state, id) >= WATCH_FROM)) {
+    const plant = stripped.find(s => s.by === id)?.id;
+    tiles.push({
+      key: id,
+      lesson: 'runaway',
+      species: board.speciesById.get(id),
+      icon: '🍽️',
+      title: `${countOf(board, state, id)} ${nameOf(board, id)}`,
+      text: plant ? `Will strip ${RUNAWAY_BITE} of ${nameOf(board, plant)}` : 'Multiplying, as nothing here hunts it',
+      note: `Hunted by ${names(board, board.hunters.get(id)!.filter(h => state.row.includes(h)).concat(board.hunters.get(id)!.filter(h => !state.row.includes(h))))}`,
+      takes: plant && dies.includes(plant) ? [plant] : [],
+      urgent: !!plant,
+    });
+  }
 
   const here = board.invaders.filter(i => state.cover[i.species.id] > 0);
   for (const invader of here) {
@@ -88,7 +107,10 @@ function tilesFor(board: Board, state: GameState): Tile[] {
       text: more > 0 ? `Back ${inTurns(back)}. Add ${more} plant${more === 1 ? '' : 's'} to stop it` : 'Natives are taking its place',
     });
   }
-  const coming = board.invaders.find(i => i.arrives > state.turn);
+  const [coming] = board.invaders.flatMap(invader => {
+    const arrives = nextArrival(invader, state.turn);
+    return arrives !== null && arrives - state.turn <= (board.isLong ? LONG_INVADER_EVERY : Infinity) && !here.includes(invader) ? [{ ...invader, arrives }] : [];
+  }).sort((a, b) => a.arrives - b.arrives);
   if (coming && here.length === 0) {
     tiles.push({
       key: coming.species.id,
@@ -100,14 +122,14 @@ function tilesFor(board: Board, state: GameState): Tile[] {
     });
   }
 
-  const { setback } = board;
-  if (state.turn < board.setbackStrikes) {
-    const risk = isExposed(board, state) ? plantsAtRisk(board, state.patch) : [];
+  const { setback, strikes } = setbackOf(board, state);
+  if (state.turn < strikes) {
+    const risk = isExposed(board, state) ? plantsAtRisk(board, state.patch, setback) : [];
     tiles.push({
       key: 'setback',
       lesson: setback.id,
       icon: setback.icon,
-      title: `${setback.name} ${inTurns(board.setbackStrikes)}`,
+      title: `${setback.name} ${inTurns(strikes)}`,
       text: state.isProtected ? 'You are ready for it' : risk.length > 0 ? `At risk: ${names(board, risk)}` : `It ${setback.does}`,
       takes: risk,
       action: setback.protect && !state.isProtected ? { label: setback.protect.label, move: { type: 'protect' } } : undefined,

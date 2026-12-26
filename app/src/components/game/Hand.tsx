@@ -1,4 +1,4 @@
-import { SWAP_COST, THREATENED_BONUS, blockerOf, canAdd, canDo, canLive, costOf, incomeOf, isKeystone, isThreatened, linksOf, lostNext, missingFor, nameOf, pestEatenBy, unlockedBy, wouldBeHit } from '../../lib/game';
+import { isUnhunted, setbackOf, SWAP_COST, THREATENED_BONUS, blockerOf, canAdd, canDo, canLive, costOf, incomeOf, isKeystone, isThreatened, linksOf, lostNext, missingFor, nameOf, pestEatenBy, unlockedBy, wouldBeHit } from '../../lib/game';
 import type { Board, GameState } from '../../lib/game';
 import { ACTION_STYLE } from './actionStyle';
 import { Photo } from './Photo';
@@ -14,6 +14,9 @@ function shortReason(board: Board, state: GameState, id: string): string {
   }
   const pest = pestEatenBy(board, state, id);
   if (pest) return `Eats ${nameOf(board, pest.species.id)}`;
+  const [wild] = state.patch.filter(other => isUnhunted(board, state.patch, other) && board.hunters.get(other)!.includes(id));
+  if (wild) return `Hunts ${nameOf(board, wild)}, which runs wild`;
+  if (isUnhunted(board, [...state.patch, id], id)) return 'Nothing here hunts it yet';
   const lets = unlockedBy(board, state, id);
   if (lets.length > 0) return `Lets in ${nameOf(board, lets[0])}${lets.length > 1 ? ` and ${lets.length - 1} more` : ''}`;
   const links = linksOf(board, state.patch, id).length;
@@ -34,6 +37,8 @@ interface Props {
 /** The species on offer. Stays at the bottom of the screen, and scrolls sideways. */
 export function Hand({ board, state, onRead, onAdd, onSwap, onEnd }: Props) {
   const losing = lostNext(board, state).length;
+  const { setback } = setbackOf(board, state);
+  const wish = state.long?.wish ?? board.wish;
   return (
     <section
       aria-label="Choose one"
@@ -77,10 +82,10 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd }: Props) {
                   <span className="line-clamp-3 text-xs font-medium leading-4 text-stone-900">{name}</span>
                 </span>
                 <span className="mt-1 line-clamp-3 min-h-8 text-xs leading-4 text-stone-600">
-                  {board.wish?.kind === 'bring' && board.wish.id === id && <span className="font-medium text-amber-800">✨ Your wish. </span>}
+                  {wish?.kind === 'bring' && wish.id === id && <span className="font-medium text-amber-800">✨ Your wish. </span>}
                   {isKeystone(board, id) && <span className="font-medium text-emerald-800">Keystone. </span>}
                   {isThreatened(board.speciesById.get(id)!) && <span className="font-medium text-amber-800">Threatened +{THREATENED_BONUS}. </span>}
-                  {wouldBeHit(board, state, id) && <span className="font-medium text-amber-800">{board.setback.icon} {board.setback.risk}. </span>}
+                  {wouldBeHit(board, state, id) && <span className="font-medium text-amber-800">{setback.icon} {setback.risk}. </span>}
                   {board.browsed.get(id) && <span className="font-medium text-amber-800">🦌 Deer like it. </span>}
                   {shortReason(board, state, id)}
                 </span>

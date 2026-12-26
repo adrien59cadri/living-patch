@@ -1,6 +1,6 @@
 import {
   COVER_POINTS, HELD_BONUS, KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, STEP_POINTS, THREATENED_BONUS, THRIVING_AT, THRIVING_BONUS, WISH_BONUS,
-  appetiteOf, countOf, foodChains, incomeOf, isOver, isThreatened, isThriving, linksOf, nameOf, pillarsOf, play, scoreOf, startGame, unlockedBy, wishOf,
+  appetiteOf, countOf, foodChains, incomeOf, isOver, isThreatened, isThriving, linksOf, nameOf, pillarsOf, play, scoreOf, setbackOf, startGame, unlockedBy, wishOf,
 } from './game';
 import type { Board, GameState, Goal, Link, Loss, Move, Score } from './game';
 
@@ -72,7 +72,7 @@ export function pointLines(board: Board, before: Patch, after: Patch, why = new 
   for (const id of stand) if (!stood.has(id)) lines.push({ points: PILLAR_BONUS, text: `${name(id)} is now a pillar of your patch, with ${linksOf(board, after.patch, id).length} links` });
   for (const id of stood) if (!stand.has(id)) lines.push({ points: -PILLAR_BONUS, text: `${name(id)} was a pillar of your patch` });
 
-  const thrives = (patch: Patch) => new Set(patch.patch.filter(id => isThriving(board, { count: patch.count ?? {} }, id)));
+  const thrives = (patch: Patch) => new Set(patch.patch.filter(id => isThriving(board, { patch: patch.patch, count: patch.count ?? {} }, id)));
   const [throve, thrive] = [thrives(before), thrives(after)];
   for (const id of thrive) if (!throve.has(id)) lines.push({ points: THRIVING_BONUS, text: `${name(id)} is thriving, with ${THRIVING_AT} or more` });
   for (const id of throve) if (!thrive.has(id)) lines.push({ points: -THRIVING_BONUS, text: `${name(id)} is no longer thriving` });
@@ -117,7 +117,7 @@ function noteOn(board: Board, before: GameState, after: GameState, move: Move): 
     case 'fence': return `Deer can't reach ${nameOf(board, move.id)} any more`;
     case 'cull': return `${after.herd} deer left, ${appetite === 0 ? 'too few to do harm' : `eating ${appetite} plant${appetite === 1 ? '' : 's'} a turn`}`;
     case 'volunteer': return `You now gain ${incomeOf(after)} effort a turn`;
-    case 'protect': return board.setback.protect!.done.replace(/\.$/, '');
+    case 'protect': return setbackOf(board, before).setback.protect!.done.replace(/\.$/, '');
     case 'swap': return 'New cards to choose from';
     case 'end': return isOver(after) ? 'The game is over' : `You gained ${incomeOf(before)} effort${bornLine(board, before, after)}`;
   }
@@ -145,32 +145,34 @@ export interface MoveRecord {
   chains: string[];
 }
 
-function titleOf(board: Board, move: Move): string {
+function titleOf(board: Board, move: Move, before: GameState): string {
   switch (move.type) {
     case 'add': return `Added ${nameOf(board, move.id)}`;
     case 'pull': return `Pulled out ${nameOf(board, move.id)}`;
     case 'fence': return `Fenced ${nameOf(board, move.id)}`;
     case 'cull': return 'Reduced the deer herd';
     case 'volunteer': return 'Invited volunteers';
-    case 'protect': return board.setback.protect!.label;
+    case 'protect': return setbackOf(board, before).setback.protect!.label;
     case 'swap': return 'Took new cards';
     case 'end': return 'End of the turn';
   }
 }
 
-/** Every move of a game, and what each did to the score. The points add up to the total. */
-export function movesOf(board: Board, moves: Move[]): MoveRecord[] {
+/** Every move of a game, or the last ones, and what each did to the score. All of them add up to the total. */
+export function movesOf(board: Board, moves: Move[], last = Infinity): MoveRecord[] {
   let state = startGame(board);
   const record = (turn: number, title: string, lines: PointLine[], chains: string[] = []): MoveRecord =>
     ({ turn, title, lines, chains, points: lines.reduce((sum, l) => sum + (l.points ?? 0), 0) });
   const start = record(0, 'Starting plants', pointLines(board, { patch: [], held: false, wished: false, cover: {} }, state));
-  const played = moves.map(move => {
+  const skipped = Math.max(0, moves.length - last);
+  const played = moves.flatMap((move, i) => {
     const before = state;
     state = play(board, before, move);
+    if (i < skipped) return [];
     const gone = state.lost.length - before.lost.length;
-    return record(before.turn + 1, `${titleOf(board, move)}${gone > 0 ? `: ${gone} species lost` : ''}`, explainMove(board, before, state, move), chainsOfLoss(board, state.lost.slice(before.lost.length)));
+    return record(before.turn + 1, `${titleOf(board, move, before)}${gone > 0 ? `: ${gone} species lost` : ''}`, explainMove(board, before, state, move), chainsOfLoss(board, state.lost.slice(before.lost.length)));
   });
-  return start.points > 0 ? [start, ...played] : played;
+  return start.points > 0 && skipped === 0 ? [start, ...played] : played;
 }
 
 /** What set off a chain of losses, and everyone who left because of it. Losses that reached no one else are left out. */
@@ -229,6 +231,8 @@ export function tipFor(board: Board, state: GameState, goal: Goal): string {
   const lost = state.lost.length;
   if (eaten >= 3 && eaten >= smothered) return `Deer ate ${eaten} plants, and you lost ${lost} species in all. Reduce the herd before it grows to 3, or fence the plants your animals need most.`;
   if (smothered >= 3) return `Invasive plants smothered ${smothered} plants. Pull them out as soon as they arrive: they cost less while they are small.`;
+  const stripper = [...board.hunters.keys()].find(id => state.lost.some(l => l.reason.startsWith(`was stripped by ${nameOf(board, id)},`)));
+  if (stripper) return `${nameOf(board, stripper)} ran wild and stripped a plant. Bring in something that hunts it, such as ${listed(board.hunters.get(stripper)!.map(id => nameOf(board, id)))}.`;
   const pest = board.invaders.find(i => i.pest && state.lost.some(l => l.reason === `was killed by ${nameOf(board, i.species.id)}`));
   if (pest) {
     const name = nameOf(board, pest.species.id);
