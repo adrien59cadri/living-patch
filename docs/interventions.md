@@ -49,6 +49,30 @@ Each one changes a condition, and the change is what helps species. None is a ne
 
 [K16] is in [`knowledge/sources.md`](knowledge/sources.md). Soil, stream repair and mowing are not covered there yet and need sources before they are built.
 
+## Later: change the land itself
+
+Adrien's idea, December 2026: dams like a beaver's, felling and draining, done by the player or by an animal. Not decided or built.
+
+**The idea**: a patch gets two things that can change, **how wet** and **how open** it is. Every change has winners and losers, which no move has today: pond and boxes only help.
+
+| Change | By you | By an animal or by itself | Gains | Loses |
+|---|---|---|---|---|
+| **Wetter** | Build a small dam like a beaver's | A beaver, once it has enough to eat | Wetland and pond life | Trees and plants of dry ground |
+| **Drier** | Drain | A dam nobody looks after washes out in a flood | Plants of dry ground | Wetland life |
+| **More open** | Fell a few trees | Beavers, pests, blight, storms | Meadow plants and what lives on them | Species of deep woods; invasive plants may come in sooner |
+| **More shade** | Plant trees | Trees grow in when nothing holds them back | Species of the woods | Meadow plants |
+
+- **The beaver is the best start.** It is already a card, with eight species that use what it makes. Your dam costs effort and needs upkeep. A beaver does it for free, but where it likes, and it eats your trees.
+- **Draining fits better as how a patch begins** than as a move. A game could start on drained or cleared land, and bringing the water back is the goal. Draining as a move can stay, with its price visible.
+- **It could give chapter 2 its aim, and the marsh a project**: a marsh has no use for a pond, but water that rises and falls matters there.
+- **No map needed at first**: two dials on the whole patch would test it. Tiles come later, see `game-plan.md`.
+
+**What to read before building** (found by search, not read yet, so not graded)
+- Maryland DNR on [beavers and small dams](https://news.maryland.gov/dnr/2021/01/01/leave-it-to-beavers-keystone-species-provides-nature-based-restoration), the closest to the valley. Early findings
+- [Big Spring Run](https://www.epa.gov/sites/default/files/2016-01/documents/pa_bigspringrun.pdf), Lancaster County, PA: old mill mud dug out, and a wet meadow came back
+- Most measured results for dams like a beaver's come from western streams, such as [Bridge Creek, Oregon](https://www.nature.com/articles/srep28581)
+- Still missing: closing ditches in the mid-Atlantic, felling and what follows, and which of our species flooding kills
+
 ## Later: a mode where species come by themselves
 
 You never pick an animal. You plant, dig, leave wood and manage deer, and species turn up when the place suits them. It fits the promise in `game-plan.md`: *you don't collect animals, you make a place they choose*.
