@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { POND } from '../../lib/water';
 import { isWet, RUNAWAY_AT, countOf, isUnhunted, linksOf, nameOf } from '../../lib/game';
 import type { Board, GameState, Move } from '../../lib/game';
 import { BIRD_FORMS, INSECT_FORMS } from '../../lib/designTokens';
@@ -65,8 +66,8 @@ function Crowd({ board, state, selected, onSelect }: Props) {
       y += ROW_STEP;
     }
   }
-  const { hasPond } = state.long ?? {};
-  const hasDam = isWet(state);
+  const hasPond = state.long?.hasPond || state.water === POND;
+  const hasDam = isWet(state) || !!state.water;
   const height = Math.max(y + 24, 200) + (hasPond ? 70 : 0) + (hasDam ? 34 : 0);
   // Each animal goes by a plant it is linked to, the one with the least company, or by its prey
   const company = new Map<string, number>();

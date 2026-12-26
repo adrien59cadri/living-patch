@@ -15,11 +15,12 @@ export const REGIONS = {
 } as const;
 
 /** The kinds of land a patch can be on */
-export const LANDS = ['woods', 'meadow', 'creek', 'marsh'] as const;
+/** `beaver_pond` changes during a game, so it has no habitats of its own: see water.ts in the app */
+export const LANDS = ['woods', 'meadow', 'creek', 'marsh', 'beaver_pond'] as const;
 export type Land = (typeof LANDS)[number];
 
 /** What can go wrong late in a game. The rules are in the app (setbacks.ts); a deck says which it has. */
-export const SETBACK_IDS = ['blight', 'flood', 'drought'] as const;
+export const SETBACK_IDS = ['blight', 'flood', 'drought', 'dam_break'] as const;
 
 export const HABITAT_GROUPS = {
   wooded: { label: 'Forest & Woodland' },

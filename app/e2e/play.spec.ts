@@ -355,6 +355,17 @@ test('a wish explains itself when tapped', async ({ page }) => {
   await expect(page.getByText(/Wishes are extra goals/)).toBeVisible();
 });
 
+test('the beaver pond can be drained a step at a time', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
+  await page.goto('#/play');
+  await page.getByRole('combobox').first().selectOption('beaver_pond');
+  await page.getByRole('button', { name: 'Long game' }).click();
+  const land = page.getByRole('region', { name: 'Look after the land' });
+  await expect(land.getByText(/^\S* ?Pond$/)).toBeVisible();
+  await land.getByRole('button', { name: /Let some out/ }).click();
+  await expect(land.getByText(/^\S* ?Marsh$/)).toBeVisible();
+});
+
 test('the marsh can be chosen as a place', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
   await page.goto('#/play');
