@@ -2829,7 +2829,13 @@
         "omnivore"
       ],
       "ecological_role": "omnivore",
-      "taxonomic_group": "group_ground_nesting_birds"
+      "taxonomic_group": "group_ground_nesting_birds",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Brown_thrasher_in_CP_%2802147%29.jpg/500px-Brown_thrasher_in_CP_%2802147%29.jpg",
+        "author": "Rhododendrites",
+        "source_url": "https://en.wikipedia.org/wiki/Toxostoma_rufum"
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_bachmans-sparrow",
@@ -2851,7 +2857,13 @@
         "insectivore"
       ],
       "ecological_role": "carnivore",
-      "taxonomic_group": "group_ground_nesting_birds"
+      "taxonomic_group": "group_ground_nesting_birds",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Common_Nighthawk_%2814428313550%29.jpg/500px-Common_Nighthawk_%2814428313550%29.jpg",
+        "author": "Andy Reago & Chrissy McClarren",
+        "source_url": "https://en.wikipedia.org/wiki/Chordeiles_minor"
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_wild-turkey",
@@ -7001,6 +7013,151 @@
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Bluegill_%28cropped%29.jpg/500px-Bluegill_%28cropped%29.jpg",
         "author": "Paleo1954",
         "source_url": "https://en.wikipedia.org/wiki/Lepomis_macrochirus"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_yellow-rumped-warbler",
+      "common_name": "Yellow-rumped Warbler",
+      "latin_name": "Setophaga coronata",
+      "form": "songbird",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Yellow-rumped_warbler_singing_%2841612%29_%28cropped%29.jpg/500px-Yellow-rumped_warbler_singing_%2841612%29_%28cropped%29.jpg",
+        "author": "Rhododendrites",
+        "source_url": "https://en.wikipedia.org/wiki/Setophaga_coronata"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_ruby-crowned-kinglet",
+      "common_name": "Ruby-crowned Kinglet",
+      "latin_name": "Corthylio calendula",
+      "form": "songbird",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "predator",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Regulus_calendula_MP_3.jpg/500px-Regulus_calendula_MP_3.jpg",
+        "author": "Cephas",
+        "source_url": "https://en.wikipedia.org/wiki/Corthylio_calendula"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_chipping-sparrow",
+      "common_name": "Chipping Sparrow",
+      "latin_name": "Spizella passerina",
+      "form": "songbird",
+      "diet": [
+        "granivore",
+        "insectivore"
+      ],
+      "ecological_role": "omnivore",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Spizella-passerina-015_edit.jpg/500px-Spizella-passerina-015_edit.jpg",
+        "author": "Mdf, Edited by Fir0002",
+        "source_url": "https://en.wikipedia.org/wiki/Spizella_passerina"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_house-wren",
+      "common_name": "House Wren",
+      "latin_name": "Troglodytes aedon",
+      "form": "songbird",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "predator",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/20250926_house_wren_point_meadows_PD201015.jpg/500px-20250926_house_wren_point_meadows_PD201015.jpg",
+        "author": "Paul Danese",
+        "source_url": "https://en.wikipedia.org/wiki/Troglodytes_aedon"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_american-redstart",
+      "common_name": "American Redstart",
+      "latin_name": "Setophaga ruticilla",
+      "form": "songbird",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "predator",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/American_redstart_in_JBWR_%2824754%29.jpg/500px-American_redstart_in_JBWR_%2824754%29.jpg",
+        "author": "Rhododendrites",
+        "source_url": "https://en.wikipedia.org/wiki/Setophaga_ruticilla"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_black-and-white-warbler",
+      "common_name": "Black-and-white Warbler",
+      "latin_name": "Mniotilta varia",
+      "form": "songbird",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "predator",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Black-and-white_warbler_in_Prospect_Park_%2806193%292.jpg/500px-Black-and-white_warbler_in_Prospect_Park_%2806193%292.jpg",
+        "author": "Rhododendrites",
+        "source_url": "https://en.wikipedia.org/wiki/Mniotilta_varia"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_rose-breasted-grosbeak",
+      "common_name": "Rose-breasted Grosbeak",
+      "latin_name": "Pheucticus ludovicianus",
+      "form": "songbird",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/RosebreastedGrosbeak08.jpg/500px-RosebreastedGrosbeak08.jpg",
+        "author": "John Harrison",
+        "source_url": "https://en.wikipedia.org/wiki/Pheucticus_ludovicianus"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_eastern-wood-pewee",
+      "common_name": "Eastern Wood-Pewee",
+      "latin_name": "Contopus virens",
+      "form": "songbird",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "predator",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Eastern_wood_pewee_%2871095%29.jpg/500px-Eastern_wood_pewee_%2871095%29.jpg",
+        "author": "Rhododendrites",
+        "source_url": "https://en.wikipedia.org/wiki/Contopus_virens"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_red-eyed-vireo",
+      "common_name": "Red-eyed Vireo",
+      "latin_name": "Vireo olivaceus",
+      "form": "songbird",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Vireo_olivaceus_-Madison_-Wisconsin_-USA-8.jpg/960px-Vireo_olivaceus_-Madison_-Wisconsin_-USA-8.jpg",
+        "author": "John Benson from Madison WI",
+        "source_url": "https://en.wikipedia.org/wiki/Vireo_olivaceus"
       },
       "conservation_status": "LC"
     }

@@ -82,7 +82,7 @@ All the valley's species have seasons, which is enough to try step 1. Two gaps:
 - For the map: **how seeds travel** (wind, ants, birds, squirrels, roots), with a source for each plant
 
 ## Order of work
-1. **Data**: winter food for the 13 animals, bloom and fruit months for the plants that feed most animals
+1. **Data**: winter food for the 13 animals (*looked up, see [`research-notes.md`](research-notes.md)*), bloom and fruit months for the plants that feed most animals
 2. **Step 1**: seasons for guests and food, a one-turn winter, the season strip and dots. Use rule set 8. Go on only if careless play stays under 50% and people can say why an animal left
 3. **Step 2**: rooting time and water storage together, never one without the other. The drought becomes a summer event
 4. **Step 3**: population with a limit, and the seed bank, once a patch can last for more than one year
