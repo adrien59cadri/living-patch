@@ -128,6 +128,8 @@ export const TaxonSchema = z
     conservation_status: ConservationStatusSchema.optional(),
     /** The source that says it sometimes multiplies until it strips plants. In the game it runs wild without a hunter */
     outbreaks: EvidenceSchema.optional(),
+    /** The source that says it takes nest boxes. For those that nest in holes they don't make, so not for woodpeckers */
+    nest_boxes: EvidenceSchema.optional(),
   })
   .strict();
 

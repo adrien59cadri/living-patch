@@ -178,7 +178,11 @@
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Falco_sparverius"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "nest_boxes": {
+        "title": "Connecticut DEEP: nest boxes and structures for wildlife",
+        "url": "https://portal.ct.gov/deep/wildlife/fact-sheets/nest-boxes-and-structures-for-wildlife"
+      }
     },
     {
       "id": "bird_eastern-bluebird",
@@ -209,7 +213,11 @@
         "author": "Sandysphotos2009",
         "source_url": "https://en.wikipedia.org/wiki/Sialia_sialis"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "nest_boxes": {
+        "title": "Connecticut DEEP: nest boxes and structures for wildlife",
+        "url": "https://portal.ct.gov/deep/wildlife/fact-sheets/nest-boxes-and-structures-for-wildlife"
+      }
     },
     {
       "id": "bird_downy-woodpecker",
@@ -1285,7 +1293,11 @@
         "author": "Chuck Homler d/b/a FocusOnwWildlife",
         "source_url": "https://en.wikipedia.org/wiki/Aix_sponsa"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "nest_boxes": {
+        "title": "Connecticut DEEP: nest boxes and structures for wildlife",
+        "url": "https://portal.ct.gov/deep/wildlife/fact-sheets/nest-boxes-and-structures-for-wildlife"
+      }
     },
     {
       "id": "mammal_flying-squirrel",
@@ -1312,7 +1324,11 @@
         "author": "(c) Louis Imbeau, some rights reserved (CC BY)",
         "source_url": "https://en.wikipedia.org/wiki/Glaucomys_sabrinus"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "nest_boxes": {
+        "title": "Connecticut DEEP: nest boxes and structures for wildlife",
+        "url": "https://portal.ct.gov/deep/wildlife/fact-sheets/nest-boxes-and-structures-for-wildlife"
+      }
     },
     {
       "id": "insect_eastern-tent-caterpillar",
@@ -1441,7 +1457,11 @@
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Sitta_carolinensis"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "nest_boxes": {
+        "title": "Connecticut DEEP: nest boxes and structures for wildlife",
+        "url": "https://portal.ct.gov/deep/wildlife/fact-sheets/nest-boxes-and-structures-for-wildlife"
+      }
     },
     {
       "id": "bird_great-crested-flycatcher",
@@ -1474,7 +1494,11 @@
         "author": "Polinova",
         "source_url": "https://en.wikipedia.org/wiki/Myiarchus_crinitus"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "nest_boxes": {
+        "title": "Connecticut DEEP: nest boxes and structures for wildlife",
+        "url": "https://portal.ct.gov/deep/wildlife/fact-sheets/nest-boxes-and-structures-for-wildlife"
+      }
     },
     {
       "id": "insect_grasshopper",
@@ -2921,7 +2945,11 @@
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Tachycineta_bicolor"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "nest_boxes": {
+        "title": "Connecticut DEEP: nest boxes and structures for wildlife",
+        "url": "https://portal.ct.gov/deep/wildlife/fact-sheets/nest-boxes-and-structures-for-wildlife"
+      }
     },
     {
       "id": "bird_barn-swallow",
@@ -4021,7 +4049,11 @@
         "author": "Mdf",
         "source_url": "https://en.wikipedia.org/wiki/Black-capped_Chickadee"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "nest_boxes": {
+        "title": "Connecticut DEEP: nest boxes and structures for wildlife",
+        "url": "https://portal.ct.gov/deep/wildlife/fact-sheets/nest-boxes-and-structures-for-wildlife"
+      }
     },
     {
       "id": "insect_zebra-swallowtail",
@@ -8186,7 +8218,11 @@
         "author": "Wolfgang Wander",
         "source_url": "https://en.wikipedia.org/wiki/Eastern_screech_owl"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "nest_boxes": {
+        "title": "Connecticut DEEP: nest boxes and structures for wildlife",
+        "url": "https://portal.ct.gov/deep/wildlife/fact-sheets/nest-boxes-and-structures-for-wildlife"
+      }
     },
     {
       "id": "bird_bald-eagle",
@@ -15839,7 +15875,11 @@
         "author": "Dan Pancamo",
         "source_url": "https://en.wikipedia.org/wiki/Poecile_carolinensis"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "nest_boxes": {
+        "title": "Pennsylvania DCNR: cavity-nesting trails program",
+        "url": "https://www.pa.gov/agencies/dcnr/education/land-conservation-and-stewardship/cavity-nesting-trails-program.html"
+      }
     },
     {
       "id": "bird_tufted-titmouse",
@@ -15868,7 +15908,11 @@
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Baeolophus_bicolor"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "nest_boxes": {
+        "title": "Connecticut DEEP: nest boxes and structures for wildlife",
+        "url": "https://portal.ct.gov/deep/wildlife/fact-sheets/nest-boxes-and-structures-for-wildlife"
+      }
     },
     {
       "id": "bird_chimney-swift",
@@ -16527,7 +16571,11 @@
         "author": "Paul Danese",
         "source_url": "https://en.wikipedia.org/wiki/Troglodytes_aedon"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "nest_boxes": {
+        "title": "Connecticut DEEP: nest boxes and structures for wildlife",
+        "url": "https://portal.ct.gov/deep/wildlife/fact-sheets/nest-boxes-and-structures-for-wildlife"
+      }
     },
     {
       "id": "bird_american-redstart",

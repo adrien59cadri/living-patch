@@ -34,7 +34,7 @@ Each one changes a condition, and the change is what helps species. None is a ne
 
 | Move | What it would do | Uses | Ready? |
 |---|---|---|---|
-| **Put up a nest box** | Stands in for a woodpecker hole for one bird that needs one | The `uses_home_made_by` links | Data is there. Check which birds use boxes |
+| **Put up nest boxes** | Birds that nest in holes can grow beyond what natural holes allow. Stands in for a woodpecker | `nest_boxes` on 12 species, each with its source [K28, K29, K30] | **Built** for the long game |
 | **Leave dead wood** | Woodpeckers, salamanders and fungi find food and cover | Needs a list of what uses dead wood, with sources | Needs data |
 | **Dig a pond** | Pond species feel at home on any land, and those not dealt join the pile | The `pond` habitat, without fish [K26, K27] | **Built** for the long game, chapter 2 |
 | **Stop mowing** | Meadow plants come up by themselves for a few turns | The `field` and `meadow` habitats | Data is there. Needs a source |

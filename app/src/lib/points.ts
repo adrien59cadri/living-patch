@@ -1,4 +1,5 @@
 import {
+  HOLES_HOLD,
   COVER_POINTS, HELD_BONUS, HUNT_KEEPS, WALL_TURNS, KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, STEP_POINTS, THREATENED_BONUS, THRIVING_AT, THRIVING_BONUS, WISH_BONUS,
   appetiteOf, countOf, foodChains, incomeOf, isOver, isThreatened, isThriving, linksOf, nameOf, pillarsOf, play, scoreOf, setbackOf, startGame, unlockedBy, wishOf,
 } from './game';
@@ -133,6 +134,7 @@ function noteOn(board: Board, before: GameState, after: GameState, move: Move): 
     case 'add': return board.needs.has(move.id) ? null : plantLine(board, before, move.id);
     case 'pull': return null;
     case 'fence': return `Deer can't reach ${nameOf(board, move.id)} any more`;
+    case 'box': return before.patch.includes(move.id) ? `${nameOf(board, move.id)} can grow beyond ${HOLES_HOLD} now, as far as its food goes` : `${nameOf(board, move.id)} has a home here now`;
     case 'cull': return `${after.herd} deer left, ${appetite === 0 ? 'too few to do harm' : `eating ${appetite} plant${appetite === 1 ? '' : 's'} a turn`}`;
     case 'wall': return `Deer can't get through for ${WALL_TURNS} turns`;
     case 'hunt': return `The hunt takes deer every turn until ${HUNT_KEEPS} are left`;
@@ -174,6 +176,7 @@ function titleOf(board: Board, move: Move, before: GameState): string {
     case 'add': return `Added ${nameOf(board, move.id)}`;
     case 'pull': return `Pulled out ${nameOf(board, move.id)}`;
     case 'fence': return `Fenced ${nameOf(board, move.id)}`;
+    case 'box': return `Put up nest boxes for ${nameOf(board, move.id)}`;
     case 'cull': return 'Reduced the deer herd';
     case 'wall': return 'Built a brush wall';
     case 'hunt': return 'Arranged a yearly hunt';

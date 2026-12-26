@@ -615,7 +615,7 @@ describe('losing species', () => {
 
   it('names what each animal depended on, all the way up, and says so beforehand', () => {
     const state = at(4, { patch: ['oak', 'vole', 'owl'], herd: 3 });
-    expect(dependOn(small, state.patch, ['oak'])).toEqual(['vole', 'owl']);
+    expect(dependOn(small, state, ['oak'])).toEqual(['vole', 'owl']);
     const { lost } = play(small, state, end);
     expect(lost.map(l => l.id)).toEqual(['oak', 'vole', 'owl']);
     expect(lost[1].reason).toBe(`left: ${nameOf(small, 'oak')} was its last food here`);

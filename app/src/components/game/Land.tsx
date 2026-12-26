@@ -1,4 +1,4 @@
-import { BITE, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, POND_COST, RUNAWAY_BITE } from '../../lib/game';
+import { BITE, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, POND_COST, RUNAWAY_BITE, wantBox } from '../../lib/game';
 import { ACTION_STYLE } from './actionStyle';
 import { LearnMore } from './LearnMore';
 import type { LessonId } from '../../lib/lessons';
@@ -148,6 +148,19 @@ function tilesFor(board: Board, state: GameState): Tile[] {
       actions: setback.protect && priceOf(board, state, { type: 'protect' }) !== null ? [{ label: setback.protect.label, move: { type: 'protect' } }] : undefined,
     });
   }
+  const [bird, ...others] = wantBox(board, state);
+  if (bird) {
+    const food = `${countOf(board, state, bird)} here. No holes left for more to nest in`;
+    tiles.push({
+      key: 'box',
+      lesson: 'boxes',
+      icon: '🪺',
+      title: nameOf(board, bird),
+      text: state.patch.includes(bird) ? food : 'Can come if it has a home',
+      note: others.length > 0 ? `${others.length} more could use boxes` : undefined,
+      actions: [{ label: 'Nest boxes', move: { type: 'box', id: bird } }],
+    });
+  }
   if (priceOf(board, state, { type: 'pond' }) !== null) {
     // First in the row once there is enough saved for it
     tiles[canDo(board, state, { type: 'pond' }) ? 'unshift' : 'push']({
@@ -180,7 +193,7 @@ export function Land({ board, state, onMove, only }: { board: Board; state: Game
     // A new turn starts the row over, so what is urgent is never swiped out of sight
     <section key={state.turn} aria-label="Look after the land" className={single ? 'grid' : '-mx-4 flex snap-x gap-1.5 overflow-x-auto px-4 pb-1'}>
       {tiles.map(({ key, lesson, species, icon, title, text, note, takes = [], urgent, actions = [] }) => {
-        const leaving = dependOn(board, state.patch, takes).length;
+        const leaving = dependOn(board, state, takes).length;
         const impact = leaving > 0 ? `${leaving} animal${leaving === 1 ? '' : 's'} would leave with ${takes.length === 1 ? 'it' : 'them'}` : null;
         const look = `${single ? '' : 'w-[10.25rem] shrink-0 snap-start scroll-ml-4 sm:w-auto sm:flex-1'} flex flex-col rounded-lg border px-2 py-1.5 text-left text-xs leading-4 ${urgent ? 'border-red-300 bg-red-50 text-red-900' : 'border-stone-200 bg-white text-stone-700'}`;
         const words = (
