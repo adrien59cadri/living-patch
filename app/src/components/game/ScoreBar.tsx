@@ -33,7 +33,7 @@ export function ScoreBar({ board, state, goal, total, best, gain }: Props) {
           <p className="text-sm font-medium text-stone-800">{isOver(state) ? 'Finished' : `Turn ${state.turn + 1} of ${TURNS}`}<span className="font-normal text-stone-600"> · {board.setting.icon} {board.setting.name}</span></p>
           <div aria-hidden="true" className="mt-1 flex items-center gap-1">
             {Array.from({ length: TURNS }, (_, i) => {
-              const event = i + 1 === board.setbackStrikes ? board.setback.icon : i + 1 === board.invaderArrives && board.invader ? '🌿' : null;
+              const event = i + 1 === board.setbackStrikes ? board.setback.icon : board.invaders.some(v => v.arrives === i + 1) ? '🌿' : null;
               const done = i < state.turn;
               return event
                 ? <span key={i} className={`text-xs leading-none ${done ? 'opacity-40' : ''}`}>{event}</span>

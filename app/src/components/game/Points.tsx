@@ -1,7 +1,8 @@
+import type { ReactNode } from 'react';
 import type { Board, GameState, Goal } from '../../lib/game';
 import { scoreOf } from '../../lib/game';
 import { partsOf } from '../../lib/points';
-import type { PointLine, TurnRecord } from '../../lib/points';
+import type { MoveRecord, PointLine } from '../../lib/points';
 
 const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0');
 const toneOf = (n: number) => (n > 0 ? 'text-emerald-800' : n < 0 ? 'text-red-800' : 'text-stone-600');
@@ -21,15 +22,16 @@ export function PointList({ lines }: { lines: PointLine[] }) {
   );
 }
 
-/** One turn: what was done, what it earned or cost, and why. */
-export function TurnPoints({ record }: { record: TurnRecord }) {
+/** One move: what was done, what it earned or cost, and why. */
+export function MovePoints({ record, showTurn = false, undo }: { record: MoveRecord; showTurn?: boolean; undo?: ReactNode }) {
   return (
     <>
       <p className="mb-1 flex items-baseline justify-between gap-3">
-        <span className="font-medium text-stone-900">{record.turn > 0 && `Turn ${record.turn}: `}{record.title}</span>
-        <span className={`shrink-0 font-bold ${toneOf(record.points)}`}>
-          {record.points === 0 ? 'No points' : `${signed(record.points)} point${Math.abs(record.points) === 1 ? '' : 's'}`}
-        </span>
+        <span className="mr-auto font-medium text-stone-900">{showTurn && record.turn > 0 && `Turn ${record.turn}: `}{record.title}</span>
+        {record.points !== 0 && (
+          <span className={`shrink-0 font-bold ${toneOf(record.points)}`}>{signed(record.points)} point{Math.abs(record.points) === 1 ? '' : 's'}</span>
+        )}
+        {undo}
       </p>
       <PointList lines={record.lines} />
     </>
@@ -38,12 +40,13 @@ export function TurnPoints({ record }: { record: TurnRecord }) {
 
 /** The score by where it came from, next to the best game's when that may be shown. */
 export function ScoreTable({ board, state, goal }: { board: Board; state: GameState; goal?: Goal }) {
-  const score = scoreOf(board, state.patch, state.held);
-  const best = goal && partsOf(goal.bestScore);
+  const score = scoreOf(board, state.patch, state);
+  const best = goal && partsOf(scoreOf(board, goal.end.patch, goal.end));
   const labels = {
     chain: 'Food chains',
     links: 'Links',
     threatened: 'Threatened species',
+    cover: 'Invasive plants',
     held: `${board.setback.name}: ${score.held ? 'your patch held' : state.isProtected ? 'stopped, so no bonus' : state.turn < board.setbackStrikes ? 'still to come' : 'no bonus'}`,
   };
   return (
@@ -73,11 +76,17 @@ export function ScoreTable({ board, state, goal }: { board: Board; state: GameSt
   );
 }
 
-/** Every turn so far, the latest first. */
-export function TurnList({ turns }: { turns: TurnRecord[] }) {
+/** Every turn so far with its moves, the latest turn first. */
+export function TurnList({ moves }: { moves: MoveRecord[] }) {
+  const turns = [...new Set(moves.map(m => m.turn))].reverse();
   return (
-    <ol className="space-y-3">
-      {[...turns].reverse().map(record => <li key={record.turn}><TurnPoints record={record} /></li>)}
+    <ol className="space-y-4">
+      {turns.map(turn => (
+        <li key={turn}>
+          <p className="mb-1 border-b border-stone-200 text-xs font-semibold text-stone-600">{turn === 0 ? 'At the start' : `Turn ${turn}`}</p>
+          <div className="space-y-2">{moves.filter(m => m.turn === turn).map((record, i) => <div key={i}><MovePoints record={record} /></div>)}</div>
+        </li>
+      ))}
     </ol>
   );
 }
