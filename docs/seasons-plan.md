@@ -1,6 +1,8 @@
 # Seasons, spread and stores: a plan
 
-A proposal, backed by a simulation. None of it is in the game yet. `game-design.md` describes the game as it is; `game-plan.md` is the wider plan.
+**On hold.** Decided in December 2026: leave seasons out of the game for now. They add a lot of rules, and need much more data on each species. This page is kept for later.
+
+A proposal, backed by a simulation. None of it is in the game. `game-design.md` describes the game as it is; `game-plan.md` is the wider plan.
 
 **In short**: one game becomes one year. The season decides which animals are around, what there is to eat, and how well new plants take. Winter is the exam. Spread, a seed bank and water storage come in after that, and spread only becomes a big part of the game on the map.
 

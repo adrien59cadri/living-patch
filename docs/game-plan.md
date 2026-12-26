@@ -29,7 +29,7 @@ Why first: all fit the current screen, and events are the biggest gap in variety
 
 ## Mid term: a richer Pennypack
 - **The valley's own cast**: add the most recorded species still missing, with sourced links. *Added: 32, among them song sparrow, mayapple, spring beauty and redbreast sunfish*
-- **Seasons**: one game is one year, and winter is the exam. The full plan, with a simulation, is in [`seasons-plan.md`](seasons-plan.md). It also covers rooting time, water storage, seed bank, spread, and keeping a player's profile
+- **Seasons** (*on hold: too complex for now, and they need much more data*): one game is one year, and winter is the exam. The full plan, with a simulation, is in [`seasons-plan.md`](seasons-plan.md). It also covers rooting time, water storage, seed bank, spread, and keeping a player's profile
 - **More setbacks**, once the first three prove fun
 - **Animals that arrive by themselves** when the patch suits them, tried in the card game first
 
@@ -86,7 +86,7 @@ These examples come from Portugal, Ecuador, Iceland and elsewhere. Before buildi
 ## Order and checkpoints
 1. Ship effort, settings and Pennypack
 2. The guided first game, undo, "what if", and the first three setbacks
-3. The valley's missing species, then seasons
+3. The valley's missing species. Seasons are on hold
 4. Have 5 people play. **Go on to the land board only if** they come back to the card game unprompted
 5. Then a rough map with about 20 species and plain shapes, before any art
 
