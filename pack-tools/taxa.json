@@ -21,12 +21,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/PileatedWoodpeckerFeedingonTree%2C_crop.jpg/960px-PileatedWoodpeckerFeedingonTree%2C_crop.jpg",
         "author": "Joshlaymon",
         "source_url": "https://en.wikipedia.org/wiki/Dryocopus_pileatus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_red-tailed-hawk",
@@ -50,12 +50,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Red-tailed_Hawk_%2845812546121%29.jpg/960px-Red-tailed_Hawk_%2845812546121%29.jpg",
         "author": "Becky Matsubara from El Sobrante, California",
         "source_url": "https://en.wikipedia.org/wiki/Buteo_jamaicensis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_great-horned-owl",
@@ -84,12 +84,12 @@
           "to": 12
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Bubo_virginianus_06.jpg/500px-Bubo_virginianus_06.jpg",
         "author": "Greg Hume",
         "source_url": "https://en.wikipedia.org/wiki/Bubo_virginianus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_cedar-waxwing",
@@ -114,12 +114,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Cedar_Waxwing_-_Bombycilla_cedrorum%2C_George_Washington%27s_Birthplace_National_Monument%2C_Colonial_Beach%2C_Virginia_%2839997434862%29.jpg/500px-Cedar_Waxwing_-_Bombycilla_cedrorum%2C_George_Washington%27s_Birthplace_National_Monument%2C_Colonial_Beach%2C_Virginia_%2839997434862%29.jpg",
         "author": "Judy Gallagher",
         "source_url": "https://en.wikipedia.org/wiki/Bombycilla_cedrorum"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_common-yellowthroat",
@@ -144,12 +144,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Common_yellowthroat_in_PP_%2814155%29.jpg/960px-Common_yellowthroat_in_PP_%2814155%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Geothlypis_trichas"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_american-kestrel",
@@ -173,12 +173,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Kestrel_by_Gravesend_Bay_%2882125%29.jpg/960px-Kestrel_by_Gravesend_Bay_%2882125%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Falco_sparverius"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_eastern-bluebird",
@@ -204,12 +204,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Sialia_sialis_-Michigan%2C_USA_-pair-8c.jpg/960px-Sialia_sialis_-Michigan%2C_USA_-pair-8c.jpg",
         "author": "Sandysphotos2009",
         "source_url": "https://en.wikipedia.org/wiki/Sialia_sialis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_downy-woodpecker",
@@ -232,12 +232,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Dryobates_pubescens_UL_03.jpg/960px-Dryobates_pubescens_UL_03.jpg",
         "author": "Cephas",
         "source_url": "https://en.wikipedia.org/wiki/Dryobates_pubescens"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_ruby-throated-hummingbird",
@@ -269,12 +269,12 @@
           "to": 9
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Archilochus_colubris_-flying_-male-8.jpg/960px-Archilochus_colubris_-flying_-male-8.jpg",
         "author": "jeffreyw",
         "source_url": "https://en.wikipedia.org/wiki/Archilochus_colubris"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_great-blue-heron",
@@ -301,12 +301,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/GreatBlueHeronInARiver.jpg/960px-GreatBlueHeronInARiver.jpg",
         "author": "DallasPenner",
         "source_url": "https://en.wikipedia.org/wiki/Ardea_herodias"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_beaver",
@@ -324,12 +324,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/American_Beaver.jpg",
         "author": "Steve from Washington, DC, USA",
         "source_url": "https://en.wikipedia.org/wiki/Castor_canadensis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_eastern-gray-squirrel",
@@ -353,12 +353,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/EasternGraySquirrel_GAm.jpg/960px-EasternGraySquirrel_GAm.jpg",
         "author": "JeffreyGammon",
         "source_url": "https://en.wikipedia.org/wiki/Sciurus_carolinensis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_white-tailed-deer",
@@ -381,12 +381,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/White-tailed_deer.jpg/960px-White-tailed_deer.jpg",
         "author": "USDA photo by Scott Bauer",
         "source_url": "https://en.wikipedia.org/wiki/Odocoileus_virginianus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_white-oak",
@@ -407,12 +407,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Keeler_Oak_Tree_-_distance_photo%2C_May_2013.jpg/960px-Keeler_Oak_Tree_-_distance_photo%2C_May_2013.jpg",
         "author": "Marty Aligata at English Wikipedia",
         "source_url": "https://en.wikipedia.org/wiki/Quercus_alba"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_northern-red-oak",
@@ -432,12 +432,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Quercus_rubra_%40_Tortworth_Court.jpg/960px-Quercus_rubra_%40_Tortworth_Court.jpg",
         "author": "Velela",
         "source_url": "https://en.wikipedia.org/wiki/Quercus_rubra"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_black-willow",
@@ -465,12 +465,12 @@
           "to": 6
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Salix_nigra_Morton_180-88-3.jpg/500px-Salix_nigra_Morton_180-88-3.jpg",
         "author": "Bruce Marlin",
         "source_url": "https://en.wikipedia.org/wiki/Salix_nigra"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_common-milkweed",
@@ -498,12 +498,12 @@
           "to": 10
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Asclepias_syriacus.tif/lossy-page1-500px-Asclepias_syriacus.tif.jpg",
         "author": "Amos Oliver Doyle",
         "source_url": "https://en.wikipedia.org/wiki/Asclepias_syriaca"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_butterfly-weed",
@@ -549,12 +549,12 @@
       "season": [
         "summer"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Swamp_milkweed_monarch.jpg",
         "author": "The original uploader was Teune at English Wikipedia.",
         "source_url": "https://en.wikipedia.org/wiki/Asclepias_incarnata"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_goldenrod",
@@ -648,12 +648,12 @@
           "to": 10
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Spicebush_%284506720062%29.jpg/500px-Spicebush_%284506720062%29.jpg",
         "author": "Jason Hollinger",
         "source_url": "https://en.wikipedia.org/wiki/Lindera_benzoin"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_black-cherry",
@@ -674,12 +674,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Amerikaanse_vogelkers_Prunus_serotina_closeup.jpg/500px-Amerikaanse_vogelkers_Prunus_serotina_closeup.jpg",
         "author": "Wikimedia Commons",
         "source_url": "https://en.wikipedia.org/wiki/Prunus_serotina"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "insect_monarch-butterfly",
@@ -756,12 +756,12 @@
           ]
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Monarch_Butterfly_Danaus_plexippus_Male_2664px.jpg/960px-Monarch_Butterfly_Danaus_plexippus_Male_2664px.jpg",
         "author": "Photo by and (c)2007 Derek Ramsey (Ram-Man)",
         "source_url": "https://en.wikipedia.org/wiki/Danaus_plexippus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "insect_black-swallowtail",
@@ -839,12 +839,12 @@
           ]
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Black_Swallowtail%2C_male%2C_Ottawa.jpg/960px-Black_Swallowtail%2C_male%2C_Ottawa.jpg",
         "author": "D. Gordon E. Robertson",
         "source_url": "https://en.wikipedia.org/wiki/Papilio_polyxenes"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "insect_eastern-tiger-swallowtail",
@@ -1249,12 +1249,12 @@
           ]
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/North-American-bullfrog1.jpg/960px-North-American-bullfrog1.jpg",
         "author": "Carl D. Howe",
         "source_url": "https://en.wikipedia.org/wiki/Lithobates_catesbeianus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_wood-duck",
@@ -1279,12 +1279,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Wood_Duck_Wissahickon_Creek.png/960px-Wood_Duck_Wissahickon_Creek.png",
         "author": "Chuck Homler d/b/a FocusOnwWildlife",
         "source_url": "https://en.wikipedia.org/wiki/Aix_sponsa"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_flying-squirrel",
@@ -1306,12 +1306,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Northern_Flying_Squirrel%2C_D%27Alembert%2C_6400_Route_d%27Aiguebelle%2C_Rouyn-Noranda%2C_QC%2C_Canada_imported_from_iNaturalist_photo_41110662.jpg/960px-Northern_Flying_Squirrel%2C_D%27Alembert%2C_6400_Route_d%27Aiguebelle%2C_Rouyn-Noranda%2C_QC%2C_Canada_imported_from_iNaturalist_photo_41110662.jpg",
         "author": "(c) Louis Imbeau, some rights reserved (CC BY)",
         "source_url": "https://en.wikipedia.org/wiki/Glaucomys_sabrinus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "insect_eastern-tent-caterpillar",
@@ -1372,12 +1372,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Male_northern_cardinal_in_Central_Park_%2852612%29.jpg/500px-Male_northern_cardinal_in_Central_Park_%2852612%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Cardinalis_cardinalis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_blue-jay",
@@ -1404,12 +1404,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Blue_jay_in_PP_%2830960%29.jpg/500px-Blue_jay_in_PP_%2830960%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Cyanocitta_cristata"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_white-breasted-nuthatch",
@@ -1435,12 +1435,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/White-breasted_nuthatch_%2826471%29.jpg/960px-White-breasted_nuthatch_%2826471%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Sitta_carolinensis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_great-crested-flycatcher",
@@ -1468,12 +1468,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/GreatCrestedFlycatcher.jpg/960px-GreatCrestedFlycatcher.jpg",
         "author": "Polinova",
         "source_url": "https://en.wikipedia.org/wiki/Myiarchus_crinitus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "insect_grasshopper",
@@ -1739,12 +1739,12 @@
           ]
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Male_Green_Frog_-_Hunterdon_County%2C_NJ.jpg/960px-Male_Green_Frog_-_Hunterdon_County%2C_NJ.jpg",
         "author": "Contrabaroness",
         "source_url": "https://en.wikipedia.org/wiki/Lithobates_clamitans"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_painted-turtle",
@@ -1810,12 +1810,12 @@
           ]
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Painted_turtle_%28Chrysemys_picta%29_Madden_Haag.jpg/960px-Painted_turtle_%28Chrysemys_picta%29_Madden_Haag.jpg",
         "author": "MH Herpetology",
         "source_url": "https://en.wikipedia.org/wiki/Chrysemys_picta"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "insect_eastern-pondhawk",
@@ -1884,12 +1884,12 @@
           ]
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Eastern_Pondhawk%2C_male%2C_Florida.jpg/960px-Eastern_Pondhawk%2C_male%2C_Florida.jpg",
         "author": "D. Gordon E. Robertson",
         "source_url": "https://en.wikipedia.org/wiki/Erythemis_simplicicollis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "insect_common-whitetail",
@@ -1992,12 +1992,12 @@
           "to": 11
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Bulrush_%28Typha_latifolia%29_%288139113636%29.jpg/500px-Bulrush_%28Typha_latifolia%29_%288139113636%29.jpg",
         "author": "Peter O'Connor aka anemoneprojectors from Stevenage, United Kingdom",
         "source_url": "https://en.wikipedia.org/wiki/Typha_latifolia"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "amphibian_spotted-salamander",
@@ -2071,12 +2071,12 @@
           ]
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Spotted_Salamander%2C_Cantley%2C_Quebec.jpg/960px-Spotted_Salamander%2C_Cantley%2C_Quebec.jpg",
         "author": "D. Gordon E. Robertson",
         "source_url": "https://en.wikipedia.org/wiki/Ambystoma_maculatum"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "amphibian_eastern-red-backed-salamander",
@@ -2130,12 +2130,12 @@
           ]
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Adult_Female_Plethodon_cinereus.jpg/960px-Adult_Female_Plethodon_cinereus.jpg",
         "author": "Alex Karasoulos",
         "source_url": "https://en.wikipedia.org/wiki/Plethodon_cinereus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "amphibian_northern-red-salamander",
@@ -2165,12 +2165,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Northern_red_salamander_%28Pseudotriton_ruber%29.JPG/960px-Northern_red_salamander_%28Pseudotriton_ruber%29.JPG",
         "author": "Leif Van Laar",
         "source_url": "https://en.wikipedia.org/wiki/Pseudotriton_ruber"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_mink",
@@ -2199,12 +2199,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/MinkforWiki.jpg/960px-MinkforWiki.jpg",
         "author": "Needsmoreritalin",
         "source_url": "https://en.wikipedia.org/wiki/Neovison_vison"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_american-beech",
@@ -2291,12 +2291,12 @@
           ]
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Beech_with_Branches.jpg/500px-Beech_with_Branches.jpg",
         "author": "Marqqq",
         "source_url": "https://en.wikipedia.org/wiki/Fagus_grandifolia"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "insect_beech-aphid",
@@ -2546,12 +2546,12 @@
           ]
         }
       ],
-      "conservation_status": "DD",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Catalpa_bignonioides_inflorescence.jpg/960px-Catalpa_bignonioides_inflorescence.jpg",
         "author": "Le.Loup.Gris",
         "source_url": "https://en.wikipedia.org/wiki/Catalpa_bignonioides"
-      }
+      },
+      "conservation_status": "DD"
     },
     {
       "id": "insect_catalpa-sphinx-moth",
@@ -2819,12 +2819,12 @@
           ]
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Eastern_kingbird_on_the_hunt_%2856948%29.jpg/960px-Eastern_kingbird_on_the_hunt_%2856948%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Tyrannus_tyrannus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_tree-swallow",
@@ -2915,12 +2915,12 @@
           ]
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Tree_swallow_in_JBWR_%2825579%29.jpg/960px-Tree_swallow_in_JBWR_%2825579%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Tachycineta_bicolor"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_barn-swallow",
@@ -3001,12 +3001,12 @@
           ]
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Rauchschwalbe_Hirundo_rustica.jpg/960px-Rauchschwalbe_Hirundo_rustica.jpg",
         "author": "Andreas Trepte",
         "source_url": "https://en.wikipedia.org/wiki/Hirundo_rustica"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_baltimore-oriole",
@@ -3112,12 +3112,12 @@
           ]
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Baltimore_Oriole-_dorsum.jpg/960px-Baltimore_Oriole-_dorsum.jpg",
         "author": "TonyCastro",
         "source_url": "https://en.wikipedia.org/wiki/Icterus_galbula"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_orchard-oriole",
@@ -3152,12 +3152,12 @@
           "to": 8
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Orchard_Oriole_by_Dan_Pancamo_1.jpg/500px-Orchard_Oriole_by_Dan_Pancamo_1.jpg",
         "author": "Dan Pancamo",
         "source_url": "https://en.wikipedia.org/wiki/Icterus_spurius"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_eastern-hemlock",
@@ -3182,12 +3182,12 @@
           "to": 12
         }
       ],
-      "conservation_status": "NT",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Tsuga_canadensis_morton.jpg/330px-Tsuga_canadensis_morton.jpg",
         "author": "Bruce Marlin",
         "source_url": "https://en.wikipedia.org/wiki/Tsuga_canadensis"
-      }
+      },
+      "conservation_status": "NT"
     },
     {
       "id": "mammal_elk",
@@ -3219,12 +3219,12 @@
           "to": 12
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Jasper.Wapiti-Hirsch.P1033401.jpg/960px-Jasper.Wapiti-Hirsch.P1033401.jpg",
         "author": "Membeth",
         "source_url": "https://en.wikipedia.org/wiki/Cervus_canadensis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_black-bear",
@@ -3256,12 +3256,12 @@
           "to": 11
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/01_Schwarzb%C3%A4r.jpg",
         "author": "Diginatur",
         "source_url": "https://en.wikipedia.org/wiki/Ursus_americanus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_raccoon",
@@ -3292,12 +3292,12 @@
           "to": 12
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Raccoon_in_Central_Park_%2835264%29.jpg/960px-Raccoon_in_Central_Park_%2835264%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Procyon_lotor"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_eastern-coyote",
@@ -3327,12 +3327,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/2009-Coyote-Yosemite.jpg",
         "author": "Yathin S Krishnappa",
         "source_url": "https://en.wikipedia.org/wiki/Canis_latrans"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_groundhog",
@@ -3365,12 +3365,12 @@
           "to": 10
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Marmota_monax_UL_04.jpg/960px-Marmota_monax_UL_04.jpg",
         "author": "Cephas",
         "source_url": "https://en.wikipedia.org/wiki/Marmota_monax"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_virginia-opossum",
@@ -3400,12 +3400,12 @@
           "to": 12
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Opossum_2.jpg/960px-Opossum_2.jpg",
         "author": "Cody Pope",
         "source_url": "https://en.wikipedia.org/wiki/Didelphis_virginiana"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_bear-corn",
@@ -3467,12 +3467,12 @@
           "to": 12
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_%28cropped%29.jpg/960px-Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_%28cropped%29.jpg",
         "author": "ClaudiaTen",
         "source_url": "https://en.wikipedia.org/wiki/Vulpes_vulpes"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_little-brown-bat",
@@ -3563,12 +3563,12 @@
           ]
         }
       ],
-      "conservation_status": "EN",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Little_Brown_Myotis_%28cropped%29.JPG/960px-Little_Brown_Myotis_%28cropped%29.JPG",
         "author": "SMBishop",
         "source_url": "https://en.wikipedia.org/wiki/Myotis_lucifugus"
-      }
+      },
+      "conservation_status": "EN"
     },
     {
       "id": "mammal_big-brown-bat",
@@ -3601,12 +3601,12 @@
           "to": 10
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Big_brown_bat_crawl.png/960px-Big_brown_bat_crawl.png",
         "author": "John MacGregor (Land Between the Lakes KY/TN)",
         "source_url": "https://en.wikipedia.org/wiki/Eptesicus_fuscus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_new-england-aster",
@@ -3699,12 +3699,12 @@
           "to": 9
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Prunus_pensylvanica_Cleaned.jpg/500px-Prunus_pensylvanica_Cleaned.jpg",
         "author": "Prunus_pennsylvanica_139-8486.jpg: M.S. del, J.N.Fitch, lith.",
         "source_url": "https://en.wikipedia.org/wiki/Prunus_pensylvanica"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_chokecherry",
@@ -3732,12 +3732,12 @@
           "to": 9
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Prunus_virginiana_flowers.jpg/960px-Prunus_virginiana_flowers.jpg",
         "author": "Nadiatalent",
         "source_url": "https://en.wikipedia.org/wiki/Prunus_virginiana"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_american-basswood",
@@ -3765,12 +3765,12 @@
           "to": 12
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Tilia_americana_%28American_Linden%29_%2828268263222%29.jpg/500px-Tilia_americana_%28American_Linden%29_%2828268263222%29.jpg",
         "author": "Plant Image Library",
         "source_url": "https://en.wikipedia.org/wiki/Tilia_americana"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_meadow-vole",
@@ -3799,12 +3799,12 @@
           "to": 12
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Eastern_meadow_vole_%28Microtus_pennsylvanicus%29_emerging_from_a_runway_in_the_snow_in_Kennebunk%2C_Maine%2C_USA.jpg/960px-Eastern_meadow_vole_%28Microtus_pennsylvanicus%29_emerging_from_a_runway_in_the_snow_in_Kennebunk%2C_Maine%2C_USA.jpg",
         "author": "Chuck Homler d/b/a Focus On Wildlife",
         "source_url": "https://en.wikipedia.org/wiki/Microtus_pennsylvanicus"
       },
+      "conservation_status": "LC",
       "outbreaks": {
         "title": "Penn State Extension: voles",
         "url": "https://extension.psu.edu/voles",
@@ -3842,12 +3842,12 @@
           "to": 12
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/White-footed_Mouse%2C_Cantley%2C_Quebec.jpg/960px-White-footed_Mouse%2C_Cantley%2C_Quebec.jpg",
         "author": "D. Gordon E. Robertson",
         "source_url": "https://en.wikipedia.org/wiki/Peromyscus_leucopus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_river-otter",
@@ -3877,12 +3877,12 @@
           "to": 12
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Northern_River_Otter_on_Seedskadee_NWR_%2822802102984%29.jpg/960px-Northern_River_Otter_on_Seedskadee_NWR_%2822802102984%29.jpg",
         "author": "USFWS Mountain-Prairie",
         "source_url": "https://en.wikipedia.org/wiki/Lontra_canadensis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_indigo-bunting",
@@ -3915,12 +3915,12 @@
           "to": 9
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Indigo_Bunting_by_Dan_Pancamo_4.jpg/960px-Indigo_Bunting_by_Dan_Pancamo_4.jpg",
         "author": "Dan Pancamo",
         "source_url": "https://en.wikipedia.org/wiki/Passerina_cyanea"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_wild-indigo",
@@ -3984,12 +3984,12 @@
           "to": 10
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Asimina_triloba3.jpg/960px-Asimina_triloba3.jpg",
         "author": "Scott Bauer, USDA",
         "source_url": "https://en.wikipedia.org/wiki/Asimina_triloba"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_black-capped-chickadee",
@@ -4015,12 +4015,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Poecile-atricapilla-001.jpg/960px-Poecile-atricapilla-001.jpg",
         "author": "Mdf",
         "source_url": "https://en.wikipedia.org/wiki/Black-capped_Chickadee"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "insect_zebra-swallowtail",
@@ -4121,12 +4121,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Brook_trout_in_water.jpg",
         "author": "Jay Fleming (US Nat'l Park Svc)",
         "source_url": "https://en.wikipedia.org/wiki/Salvelinus_fontinalis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_american-holly",
@@ -4188,12 +4188,12 @@
           ]
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Ilex_opaca_USDA.jpg/960px-Ilex_opaca_USDA.jpg",
         "author": "Wikimedia Commons",
         "source_url": "https://en.wikipedia.org/wiki/Ilex_opaca"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_bitternut-hickory",
@@ -4248,12 +4248,12 @@
           ]
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Carya_cordiformis.jpg/960px-Carya_cordiformis.jpg",
         "author": "MPF",
         "source_url": "https://en.wikipedia.org/wiki/Carya_cordiformis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_shagbark-hickory",
@@ -4307,12 +4307,12 @@
           ]
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/2021-03-03_10_34_58_Shagbark_Hickory_trunk_within_the_woodlands_along_the_West_Branch_Shabakunk_Creek_in_Ewing_Township%2C_Mercer_County%2C_New_Jersey.jpg/500px-2021-03-03_10_34_58_Shagbark_Hickory_trunk_within_the_woodlands_along_the_West_Branch_Shabakunk_Creek_in_Ewing_Township%2C_Mercer_County%2C_New_Jersey.jpg",
         "author": "Famartin",
         "source_url": "https://en.wikipedia.org/wiki/Carya_ovata"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_black-gum",
@@ -4386,12 +4386,12 @@
           ]
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Nyssa_sylvatica_v_sylvatica.jpg/960px-Nyssa_sylvatica_v_sylvatica.jpg",
         "author": "Eric Hunt",
         "source_url": "https://en.wikipedia.org/wiki/Nyssa_sylvatica"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_eastern-white-pine",
@@ -4454,12 +4454,12 @@
           ]
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Pinus_strobus_trees.jpg",
         "author": "US FWS",
         "source_url": "https://en.wikipedia.org/wiki/Pinus_strobus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_norway-spruce",
@@ -4519,12 +4519,12 @@
           ]
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Kuusk_Keila-Paldiski_rdt_%C3%A4%C3%A4res.jpg/500px-Kuusk_Keila-Paldiski_rdt_%C3%A4%C3%A4res.jpg",
         "author": "Ivar Leidus",
         "source_url": "https://en.wikipedia.org/wiki/Picea_abies"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_flowering-dogwood",
@@ -4599,12 +4599,12 @@
           ]
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Cornus_florida_Arkansas.jpg/960px-Cornus_florida_Arkansas.jpg",
         "author": "Eric Hunt",
         "source_url": "https://en.wikipedia.org/wiki/Cornus_florida"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_sassafras",
@@ -4682,12 +4682,12 @@
           ]
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Sassafras_Leaves_June_Nbg_%28261691941%29.jpeg/960px-Sassafras_Leaves_June_Nbg_%28261691941%29.jpeg",
         "author": "Imported from 500px (archived version) by the Archive Team. (detail page)",
         "source_url": "https://en.wikipedia.org/wiki/Sassafras_albidum"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_eastern-redbud",
@@ -4762,12 +4762,12 @@
           ]
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/RedbudOhio02.jpg/960px-RedbudOhio02.jpg",
         "author": "Greg Hume",
         "source_url": "https://en.wikipedia.org/wiki/Cercis_canadensis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_hackberry",
@@ -4824,12 +4824,12 @@
           ]
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Celtis_occidentalis_20090606.jpg/500px-Celtis_occidentalis_20090606.jpg",
         "author": "Chhe (talk)",
         "source_url": "https://en.wikipedia.org/wiki/Celtis_occidentalis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_tulip-poplar",
@@ -4900,12 +4900,12 @@
           ]
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Liriodendron_tulipifera_%28arbre%29_-_Laeken.JPG/500px-Liriodendron_tulipifera_%28arbre%29_-_Laeken.JPG",
         "author": "Jean-Pol GRANDMONT",
         "source_url": "https://en.wikipedia.org/wiki/Liriodendron_tulipifera"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_box-elder",
@@ -4974,12 +4974,12 @@
           ]
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Acer_negundo_44809168.jpg/960px-Acer_negundo_44809168.jpg",
         "author": "CK Kelly",
         "source_url": "https://en.wikipedia.org/wiki/Acer_negundo"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_serviceberry",
@@ -5057,12 +5057,12 @@
           ]
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Amelanchier_arborea_leaves.JPG/960px-Amelanchier_arborea_leaves.JPG",
         "author": "Dcrjsr",
         "source_url": "https://en.wikipedia.org/wiki/Amelanchier_arborea"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_sweet-birch",
@@ -5139,12 +5139,12 @@
           ]
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Betula_lenta_1.jpg/500px-Betula_lenta_1.jpg",
         "author": "Lynk media",
         "source_url": "https://en.wikipedia.org/wiki/Betula_lenta"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_hophornbeam",
@@ -5214,12 +5214,12 @@
           ]
         }
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Ostrya_virginiana_2.jpg/500px-Ostrya_virginiana_2.jpg",
         "author": "Eric Hunt",
         "source_url": "https://en.wikipedia.org/wiki/Ostrya_virginiana"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_japanese-honeysuckle",
@@ -5536,12 +5536,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Botaurus_lentiginosus_28079.JPG/500px-Botaurus_lentiginosus_28079.JPG",
         "author": "Walter Siegmund",
         "source_url": "https://en.wikipedia.org/wiki/Botaurus_lentiginosus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_loggerhead-shrike",
@@ -5565,12 +5565,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "NT",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Shrike_Loggerhead_JG.jpg/960px-Shrike_Loggerhead_JG.jpg",
         "author": "JeffreyGammon",
         "source_url": "https://en.wikipedia.org/wiki/Lanius_ludovicianus"
-      }
+      },
+      "conservation_status": "NT"
     },
     {
       "id": "bird_piping-plover",
@@ -5594,12 +5594,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "NT",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Charadrius-melodus-004_edit.jpg/960px-Charadrius-melodus-004_edit.jpg",
         "author": "Mdf",
         "source_url": "https://en.wikipedia.org/wiki/Charadrius_melodus"
-      }
+      },
+      "conservation_status": "NT"
     },
     {
       "id": "bird_short-eared-owl",
@@ -5627,12 +5627,12 @@
         "fall",
         "winter"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Short_Eared_Owl_on_the_Ground.jpg/960px-Short_Eared_Owl_on_the_Ground.jpg",
         "author": "Sumeet Moghe",
         "source_url": "https://en.wikipedia.org/wiki/Asio_flammeus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_long-eared-owl",
@@ -5657,12 +5657,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Long-eared_Owl_-_Kisjuszallas_-_Hungary_S4E0920_%2815671750198%29.jpg/500px-Long-eared_Owl_-_Kisjuszallas_-_Hungary_S4E0920_%2815671750198%29.jpg",
         "author": "Francesco Veronesi from Italy",
         "source_url": "https://en.wikipedia.org/wiki/Asio_otus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_northern-harrier",
@@ -5687,12 +5687,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Circus_cyaneus_265961899.jpg/960px-Circus_cyaneus_265961899.jpg",
         "author": "Александр Чегодаев",
         "source_url": "https://en.wikipedia.org/wiki/Circus_cyaneus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_indiana-bat",
@@ -5716,12 +5716,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "EN",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Indiana_Bat_FWS.jpg",
         "author": "U.S. Fish & Wildlife Service",
         "source_url": "https://en.wikipedia.org/wiki/Myotis_sodalis"
-      }
+      },
+      "conservation_status": "EN"
     },
     {
       "id": "mammal_northern-long-eared-bat",
@@ -5745,12 +5745,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "NT",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Myotis_septentrionalis_1870.jpg/500px-Myotis_septentrionalis_1870.jpg",
         "author": "Jomegat",
         "source_url": "https://en.wikipedia.org/wiki/Myotis_septentrionalis"
-      }
+      },
+      "conservation_status": "NT"
     },
     {
       "id": "mammal_allegheny-woodrat",
@@ -5774,12 +5774,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "NT",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Neotoma_magister.jpg/960px-Neotoma_magister.jpg",
         "author": "Alan Cressler",
         "source_url": "https://en.wikipedia.org/wiki/Neotoma_magister"
-      }
+      },
+      "conservation_status": "NT"
     },
     {
       "id": "mammal_eastern-small-footed-bat",
@@ -5803,12 +5803,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "EN",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Eastern_small-footed_bat.jpg/960px-Eastern_small-footed_bat.jpg",
         "author": "Paul Moosman",
         "source_url": "https://en.wikipedia.org/wiki/Myotis_leibii"
-      }
+      },
+      "conservation_status": "EN"
     },
     {
       "id": "mammal_west-virginia-water-shrew",
@@ -5833,12 +5833,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Water_shrew_on_Pebble_Creek_%2827952099349%29_%28cropped%29.jpg/960px-Water_shrew_on_Pebble_Creek_%2827952099349%29_%28cropped%29.jpg",
         "author": "Yellowstone National Park",
         "source_url": "https://en.wikipedia.org/wiki/Sorex_palustris"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_barred-owl",
@@ -5862,12 +5862,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Strix-varia-005.jpg/960px-Strix-varia-005.jpg",
         "author": "Mdf",
         "source_url": "https://en.wikipedia.org/wiki/Strix_varia"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_coopers-hawk",
@@ -5890,12 +5890,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Accipiter_cooperii_m_Sam_Smith_Toronto3.jpg/960px-Accipiter_cooperii_m_Sam_Smith_Toronto3.jpg",
         "author": "Mykola Swarnyk",
         "source_url": "https://en.wikipedia.org/wiki/Accipiter_cooperii"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_northern-flicker",
@@ -5920,12 +5920,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Northern_yellow-shafted_flicker_male_%2833737%29_%28cropped%29.jpg/960px-Northern_yellow-shafted_flicker_male_%2833737%29_%28cropped%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Colaptes_auratus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_striped-skunk",
@@ -5951,12 +5951,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Skunk_about_to_spray.jpg/500px-Skunk_about_to_spray.jpg",
         "author": "Wallace Keck",
         "source_url": "https://en.wikipedia.org/wiki/Mephitis_mephitis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_cottontail-rabbit",
@@ -5985,12 +5985,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Eastern_cottontail_%28Sylvilagus_floridanus%29_foraging_on_ground_vegetation.jpg/960px-Eastern_cottontail_%28Sylvilagus_floridanus%29_foraging_on_ground_vegetation.jpg",
         "author": "StBlueD",
         "source_url": "https://en.wikipedia.org/wiki/Sylvilagus_floridanus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "amphibian_wood-frog",
@@ -6013,12 +6013,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Lithobates_sylvaticus_%28Woodfrog%29.jpg/960px-Lithobates_sylvaticus_%28Woodfrog%29.jpg",
         "author": "Brian Gratwicke",
         "source_url": "https://en.wikipedia.org/wiki/Rana_sylvatica"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "insect_zabulon-skipper",
@@ -6040,12 +6040,12 @@
         "spring",
         "summer"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Female_Zabulon_Skipper.jpg/960px-Female_Zabulon_Skipper.jpg",
         "author": "Kenneth Dwain Harrelson, aka HaarFager at en.wikipedia",
         "source_url": "https://en.wikipedia.org/wiki/Poanes_zabulon"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "insect_eastern-carpenter-bee",
@@ -6072,12 +6072,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Carpenter_bee.jpg/960px-Carpenter_bee.jpg",
         "author": "Daniel Schwen",
         "source_url": "https://en.wikipedia.org/wiki/Xylocopa_virginica"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "insect_rusty-patched-bumble-bee",
@@ -6105,12 +6105,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "EN",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Bombus_affinis%2C_F%2C_side%2C_sky_meadows%2C_virginia_2014-09-22-18.05.02_ZS_PMax_%2815169110488%29.jpg/960px-Bombus_affinis%2C_F%2C_side%2C_sky_meadows%2C_virginia_2014-09-22-18.05.02_ZS_PMax_%2815169110488%29.jpg",
         "author": "USGS Bee Inventory and Monitoring Lab from Beltsville, Maryland, USA",
         "source_url": "https://en.wikipedia.org/wiki/Bombus_affinis"
-      }
+      },
+      "conservation_status": "EN"
     },
     {
       "id": "insect_american-bumble-bee",
@@ -6137,12 +6137,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "VU",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Bombus_pensylvanicus_queen_Virginia.jpg/960px-Bombus_pensylvanicus_queen_Virginia.jpg",
         "author": "Louise Woodrich",
         "source_url": "https://en.wikipedia.org/wiki/Bombus_pensylvanicus"
-      }
+      },
+      "conservation_status": "VU"
     },
     {
       "id": "insect_yellow-bumble-bee",
@@ -6170,12 +6170,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "VU",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Golden_Northern_Bumble_Bee_%28Bombus_fervidus%29_%2814855286195%29.jpg/960px-Golden_Northern_Bumble_Bee_%28Bombus_fervidus%29_%2814855286195%29.jpg",
         "author": "Andrew C",
         "source_url": "https://en.wikipedia.org/wiki/Bombus_fervidus"
-      }
+      },
+      "conservation_status": "VU"
     },
     {
       "id": "insect_yellow-banded-bumble-bee",
@@ -6203,12 +6203,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "VU",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Bombus_terricola_86642514.jpg/960px-Bombus_terricola_86642514.jpg",
         "author": "Rob Foster",
         "source_url": "https://en.wikipedia.org/wiki/Bombus_terricola"
-      }
+      },
+      "conservation_status": "VU"
     },
     {
       "id": "insect_squash-bee",
@@ -6230,12 +6230,12 @@
       "season": [
         "summer"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Peponapis_pruinosa_-_Pruinose_Squash_Bee_01.jpg/960px-Peponapis_pruinosa_-_Pruinose_Squash_Bee_01.jpg",
         "author": "USGS Bee Inventory and Monitoring Lab",
         "source_url": "https://en.wikipedia.org/wiki/Peponapis_pruinosa"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "insect_cuckoo-bee",
@@ -6257,12 +6257,12 @@
       "season": [
         "summer"
       ],
-      "conservation_status": "CR",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Epeoloides_pilosula_f.jpg/960px-Epeoloides_pilosula_f.jpg",
         "author": "The Packer Lab",
         "source_url": "https://en.wikipedia.org/wiki/Epeoloides_pilosulus"
-      }
+      },
+      "conservation_status": "CR"
     },
     {
       "id": "plant_white-turtlehead",
@@ -6522,12 +6522,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/VanessaAtalanta_Closeup.jpg/960px-VanessaAtalanta_Closeup.jpg",
         "author": "Christian Fischer",
         "source_url": "https://en.wikipedia.org/wiki/Vanessa_atalanta"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "fungus_arbuscular-mycorrhizal",
@@ -6629,12 +6629,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Brennnessel_fg01.jpg/960px-Brennnessel_fg01.jpg",
         "author": "Franz Xaver",
         "source_url": "https://en.wikipedia.org/wiki/Urtica_dioica"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_european-robin",
@@ -6659,11 +6659,11 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Erithacus_rubecula_with_cocked_head.jpg/960px-Erithacus_rubecula_with_cocked_head.jpg",
         "author": "Francis C. Franklin"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_great-tit",
@@ -6689,11 +6689,11 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Great_tit_%28Parus_major%29%2C_Parc_du_Rouge-Cloitre%2C_For%C3%AAt_de_Soignes%2C_Brussels_%2826194636951%29.jpg/960px-Great_tit_%28Parus_major%29%2C_Parc_du_Rouge-Cloitre%2C_For%C3%AAt_de_Soignes%2C_Brussels_%2826194636951%29.jpg",
         "author": "Frank Vassen from Brussels, Belgium"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_european-green-woodpecker",
@@ -6718,11 +6718,11 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/European_green_woodpecker_%28Picus_viridis%29_female_Barnes.jpg/500px-European_green_woodpecker_%28Picus_viridis%29_female_Barnes.jpg",
         "author": "Wikimedia Commons"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_eurasian-jay",
@@ -6745,11 +6745,11 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Garrulus_glandarius_1_Luc_Viatour.jpg/960px-Garrulus_glandarius_1_Luc_Viatour.jpg",
         "author": "Luc Viatour"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_common-cuckoo",
@@ -6771,11 +6771,11 @@
         "spring",
         "summer"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Cuckoo_%2851169010335%29.jpg/960px-Cuckoo_%2851169010335%29.jpg",
         "author": "Andy  Morffew from Itchen Abbas, Hampshire, UK"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_common-kestrel",
@@ -6800,11 +6800,11 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Common_kestrel_falco_tinnunculus.jpg/500px-Common_kestrel_falco_tinnunculus.jpg",
         "author": "Andreas Trepte"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_wild-boar",
@@ -6828,11 +6828,11 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Wildschwein%2C_N%C3%A4he_Pulverstampftor_%28cropped%29.jpg/960px-Wildschwein%2C_N%C3%A4he_Pulverstampftor_%28cropped%29.jpg",
         "author": "Valentin Panzirsch"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_roe-deer",
@@ -6857,11 +6857,11 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Roe_deer_%28Capreolus_capreolus%29_young_male_Cumnor.jpg/960px-Roe_deer_%28Capreolus_capreolus%29_young_male_Cumnor.jpg",
         "author": "Wikimedia Commons"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_european-hedgehog",
@@ -6889,11 +6889,11 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "NT",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Erinaceus_europaeus_LC0119.jpg/960px-Erinaceus_europaeus_LC0119.jpg",
         "author": "Jörg Hempel"
-      }
+      },
+      "conservation_status": "NT"
     },
     {
       "id": "mammal_european-badger",
@@ -6917,11 +6917,11 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/M%C3%A4yr%C3%A4_%C3%84ht%C3%A4ri_4.jpg/960px-M%C3%A4yr%C3%A4_%C3%84ht%C3%A4ri_4.jpg",
         "author": "kallerna"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_eurasian-red-squirrel",
@@ -6945,11 +6945,11 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Squirrel_posing.jpg/960px-Squirrel_posing.jpg",
         "author": "Peter Trimming"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "tree_pedunculate-oak",
@@ -6966,11 +6966,11 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Quercus_robur.jpg/500px-Quercus_robur.jpg",
         "author": "Wikimedia Commons"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "tree_european-beech",
@@ -6987,11 +6987,11 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Fagus-sylvatica-cansiglio-forest-italy.jpg/500px-Fagus-sylvatica-cansiglio-forest-italy.jpg",
         "author": "GooseCanada"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "tree_sweet-chestnut",
@@ -7008,11 +7008,11 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Chestnuts.jpg/960px-Chestnuts.jpg",
         "author": "Fir0002"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_elderberry",
@@ -7053,11 +7053,11 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Hedera_helix_Dover.jpg/960px-Hedera_helix_Dover.jpg",
         "author": "kallerna"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "butterfly_european-peacock",
@@ -7112,11 +7112,11 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Common_brimstone_butterfly_%28Gonepteryx_rhamni%29_male_in_flight.jpg/960px-Common_brimstone_butterfly_%28Gonepteryx_rhamni%29_male_in_flight.jpg",
         "author": "Wikimedia Commons"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "butterfly_old-world-swallowtail",
@@ -7189,11 +7189,11 @@
         "spring",
         "summer"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Daucus_carota_May_2008-1_edit.jpg/960px-Daucus_carota_May_2008-1_edit.jpg",
         "author": "Alvesgaspar"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_hispid-cotton-rat",
@@ -7215,7 +7215,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Hispid_cotton_rat_%28Sigmodon_hispidus%29_-_National_Butterfly_Center_-_Mission_-_Texas_-_USA.jpg",
+        "author": "Chuck Homler d/b/a Focus On Wildlife",
+        "source_url": "https://en.wikipedia.org/wiki/Sigmodon_hispidus"
+      }
     },
     {
       "id": "mammal_marsh-rabbit",
@@ -7237,7 +7242,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Sylvilagus_palustris_-_Peter_Chen_2.0_-_473222718.jpeg",
+        "author": "Peter Chen 2.0",
+        "source_url": "https://en.wikipedia.org/wiki/Sylvilagus_palustris"
+      }
     },
     {
       "id": "mammal_cotton-mouse",
@@ -7259,7 +7269,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Peromyscus_gossypinus.jpg",
+        "author": "This file is lacking source information.",
+        "source_url": "https://en.wikipedia.org/wiki/Peromyscus_gossypinus"
+      }
     },
     {
       "id": "mammal_eastern-woodrat",
@@ -7281,7 +7296,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Neotoma_floridana_smalli_close.jpg",
+        "author": "\"Photo credit: U.S. Fish and Wildlife Service\"",
+        "source_url": "https://en.wikipedia.org/wiki/Neotoma_floridana"
+      }
     },
     {
       "id": "mammal_southeastern-pocket-gopher",
@@ -7302,7 +7322,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Geomys_pinetis.jpg",
+        "author": "Enwebb",
+        "source_url": "https://en.wikipedia.org/wiki/Geomys_pinetis"
+      }
     },
     {
       "id": "mammal_florida-mouse",
@@ -7323,7 +7348,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Podomys_floridanus.jpg",
+        "author": "Scott Ward",
+        "source_url": "https://en.wikipedia.org/wiki/Podomys_floridanus"
+      }
     },
     {
       "id": "mammal_least-shrew",
@@ -7342,7 +7372,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Shrew1opt.jpg",
+        "author": "Writer danny",
+        "source_url": "https://en.wikipedia.org/wiki/Cryptotis_parva"
+      }
     },
     {
       "id": "mammal_southern-short-tailed-shrew",
@@ -7361,7 +7396,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Southern_short-tailed_shrew.jpg",
+        "author": "work of the US government: http://cars.er.usgs.gov/pics/paynesprairie/paynes/paynes_33.html",
+        "source_url": "https://en.wikipedia.org/wiki/Blarina_carolinensis"
+      }
     },
     {
       "id": "mammal_nine-banded-armadillo",
@@ -7384,7 +7424,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Dasypus_novemcinctus_en_Zool%C3%B3gico_de_Paraguan%C3%A1.jpg",
+        "author": "Aramburu Carlos",
+        "source_url": "https://en.wikipedia.org/wiki/Dasypus_novemcinctus"
+      }
     },
     {
       "id": "mammal_golden-mouse",
@@ -7407,7 +7452,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Ochrotomys_nuttalli_1835_harlan_Medical_and_physical_researches.jpg",
+        "author": "Lehman & Duval Lith.; uncredited artist",
+        "source_url": "https://en.wikipedia.org/wiki/Ochrotomys_nuttalli"
+      }
     },
     {
       "id": "mammal_round-tailed-muskrat",
@@ -7430,7 +7480,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Round-tailed_Muskrat_Neofiber_alleni.png",
+        "author": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Neofiber_alleni"
+      }
     },
     {
       "id": "mammal_woodland-vole",
@@ -7453,7 +7508,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Woodland_Vole_Microtus_Pinetorum.jpg",
+        "author": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Microtus_pinetorum"
+      }
     },
     {
       "id": "mammal_oldfield-mouse",
@@ -7475,7 +7535,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Peromyscus_polionotus_ammobates.jpg",
+        "author": "Jackie Isaacs/USFWS",
+        "source_url": "https://en.wikipedia.org/wiki/Peromyscus_polionotus"
+      }
     },
     {
       "id": "mammal_eastern-mole",
@@ -7496,7 +7561,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/ScalopusAquaticus.jpg",
+        "author": "Kenneth Catania, Vanderbilt University",
+        "source_url": "https://en.wikipedia.org/wiki/Scalopus_aquaticus"
+      }
     },
     {
       "id": "mammal_rice-rat",
@@ -7519,7 +7589,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Oryzomys_palustris_in_vegetation.jpg",
+        "author": "Centers for Disease Control and Prevention (presumably)",
+        "source_url": "https://en.wikipedia.org/wiki/Oryzomys_palustris"
+      }
     },
     {
       "id": "mammal_gray-fox",
@@ -7545,12 +7620,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Gray_fox.jpg/960px-Gray_fox.jpg",
         "author": "VJAnderson",
         "source_url": "https://en.wikipedia.org/wiki/Gray_fox"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_long-tailed-weasel",
@@ -7575,12 +7650,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Long-tailed_Weasel%2C_Sonoma_County%2C_US-CA%2C_US_imported_from_iNaturalist_photo_108909271.jpg/960px-Long-tailed_Weasel%2C_Sonoma_County%2C_US-CA%2C_US_imported_from_iNaturalist_photo_108909271.jpg",
         "author": "benjchristensen",
         "source_url": "https://en.wikipedia.org/wiki/Long-tailed_weasel"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_bobcat",
@@ -7607,12 +7682,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Bobcat_at_Columbus_Zoo_Boo.jpg/960px-Bobcat_at_Columbus_Zoo_Boo.jpg",
         "author": "Becker1999 (Paul and Cathy)",
         "source_url": "https://en.wikipedia.org/wiki/Bobcat"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_eastern-spotted-skunk",
@@ -7634,7 +7709,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Spilogale_putorius_%282%29.jpg",
+        "author": "A National Park Service employee",
+        "source_url": "https://en.wikipedia.org/wiki/Spilogale_putorius"
+      }
     },
     {
       "id": "mammal_fisher",
@@ -7658,12 +7738,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Fishers_%2814584727897%29.jpg/960px-Fishers_%2814584727897%29.jpg",
         "author": "Mount Rainier National Park from Ashford, WA, United States",
         "source_url": "https://en.wikipedia.org/wiki/Fisher_(animal)"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_domestic-cat-feral",
@@ -7682,7 +7762,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Siam_lilacpoint.jpg",
+        "author": "Karin Langner-Bahmann, upload von Martin Bahmann",
+        "source_url": "https://en.wikipedia.org/wiki/Felis_catus"
+      }
     },
     {
       "id": "mammal_domestic-dog-feral",
@@ -7704,7 +7789,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Lengthy_body_Kanni.jpg",
+        "author": "Crkuberan",
+        "source_url": "https://en.wikipedia.org/wiki/Canis_familiaris"
+      }
     },
     {
       "id": "mammal_florida-panther",
@@ -7727,7 +7817,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Everglades_National_Park_Florida_Panther.jpg",
+        "author": "National Park Service Photo by Rodney Cammauf",
+        "source_url": "https://en.wikipedia.org/wiki/Florida_Panther"
+      }
     },
     {
       "id": "bird_northern-bobwhite-quail",
@@ -7750,7 +7845,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Colinus_virginianus_Chincoteague.jpg",
+        "author": "Matt Tillett from Cumberland, MD, USA",
+        "source_url": "https://en.wikipedia.org/wiki/Colinus_virginianus"
+      }
     },
     {
       "id": "bird_eastern-meadowlark",
@@ -7771,7 +7871,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Eastern_meadowlark_%28Sturnella_magna_mexicana%29_Orange_Walk.jpg",
+        "author": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Sturnella_magna"
+      }
     },
     {
       "id": "bird_brown-thrasher",
@@ -7798,12 +7903,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Brown_thrasher_in_CP_%2802147%29.jpg/500px-Brown_thrasher_in_CP_%2802147%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Toxostoma_rufum"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_bachmans-sparrow",
@@ -7822,7 +7927,12 @@
       ],
       "behavior": [
         "ground_nester"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Peucaea_aestivalis_131605655_%28cropped%29.jpg",
+        "author": "ntitelbaum",
+        "source_url": "https://en.wikipedia.org/wiki/Aimophila_aestivalis"
+      }
     },
     {
       "id": "bird_common-nighthawk",
@@ -7844,12 +7954,12 @@
         "ground_nester",
         "migratory"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Common_Nighthawk_%2814428313550%29.jpg/500px-Common_Nighthawk_%2814428313550%29.jpg",
         "author": "Andy Reago & Chrissy McClarren",
         "source_url": "https://en.wikipedia.org/wiki/Chordeiles_minor"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_wild-turkey",
@@ -7875,12 +7985,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/20260428_tom_wild_turkey_matthaei_botanical_gardens_PD08952.jpg/960px-20260428_tom_wild_turkey_matthaei_botanical_gardens_PD08952.jpg",
         "author": "Paul Danese",
         "source_url": "https://en.wikipedia.org/wiki/Wild_turkey"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_killdeer",
@@ -7907,12 +8017,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "NT",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Killdeer_Heislerville.png/960px-Killdeer_Heislerville.png",
         "author": "Charles Homler d/b/a FocusOnWildlife",
         "source_url": "https://en.wikipedia.org/wiki/Killdeer"
-      }
+      },
+      "conservation_status": "NT"
     },
     {
       "id": "bird_field-sparrow",
@@ -7934,7 +8044,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Field_sparrow_in_CP_%2841484%29_%28cropped%29.jpg",
+        "author": "Rhododendrites",
+        "source_url": "https://en.wikipedia.org/wiki/Spizella_pusilla"
+      }
     },
     {
       "id": "bird_grasshopper-sparrow",
@@ -7952,7 +8067,12 @@
       ],
       "behavior": [
         "ground_nester"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Grasshopper_Sparrow_-_Geronimo_Trail_-_CNF_-_NM_-_2015-09-12at09-11-0018_%2821738356828%29.jpg",
+        "author": "HarmonyonPlanetEarth",
+        "source_url": "https://en.wikipedia.org/wiki/Ammodramus_savannarum"
+      }
     },
     {
       "id": "bird_savannah-sparrow",
@@ -7974,7 +8094,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Passerculus_sandwichensis_crop.jpg",
+        "author": "Cephas",
+        "source_url": "https://en.wikipedia.org/wiki/Passerculus_sandwichensis"
+      }
     },
     {
       "id": "bird_pine-warbler",
@@ -7994,7 +8119,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Pine_warbler_%2890070%29.jpg",
+        "author": "Rhododendrites",
+        "source_url": "https://en.wikipedia.org/wiki/Setophaga_pinus"
+      }
     },
     {
       "id": "bird_red-shouldered-hawk",
@@ -8019,12 +8149,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Red-shouldered_Hawk_%28Buteo_lineatus%29_-_Blue_Cypress_Lake%2C_Florida.jpg/960px-Red-shouldered_Hawk_%28Buteo_lineatus%29_-_Blue_Cypress_Lake%2C_Florida.jpg",
         "author": "Andy Morffew from Itchen Abbas, Hampshire, UK",
         "source_url": "https://en.wikipedia.org/wiki/Red-shouldered_hawk"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_eastern-screech-owl",
@@ -8049,12 +8179,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Eastern_Screech_Owl.jpg/960px-Eastern_Screech_Owl.jpg",
         "author": "Wolfgang Wander",
         "source_url": "https://en.wikipedia.org/wiki/Eastern_screech_owl"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_bald-eagle",
@@ -8080,12 +8210,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Bald_eagle_about_to_fly_in_Alaska_%282016%29.jpg/960px-Bald_eagle_about_to_fly_in_Alaska_%282016%29.jpg",
         "author": "Andy Morffew from Itchen Abbas, Hampshire, UK",
         "source_url": "https://en.wikipedia.org/wiki/Bald_eagle"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_broad-winged-hawk",
@@ -8108,12 +8238,12 @@
         "migratory",
         "social"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Julie_Waters_broad_winged_hawk.JPG",
         "author": "Original uploader was JulieFromVT (Julie Waters) at en.wikipedia",
         "source_url": "https://en.wikipedia.org/wiki/Broad-winged_hawk"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_swallow-tailed-kite",
@@ -8132,7 +8262,12 @@
       "behavior": [
         "aerial_hunter",
         "social"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Swallow-tailed_Kite_%2834163638494%29.jpg",
+        "author": "Andy Morffew from Itchen Abbas, Hampshire, UK",
+        "source_url": "https://en.wikipedia.org/wiki/Elanoides_forficatus"
+      }
     },
     {
       "id": "bird_sharp-shinned-hawk",
@@ -8150,7 +8285,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Female_Sharp-shinned_Hawk_with_prey_%28Starling%29.jpg",
+        "author": "Kozarluha",
+        "source_url": "https://en.wikipedia.org/wiki/Accipiter_striatus"
+      }
     },
     {
       "id": "bird_osprey",
@@ -8178,12 +8318,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Osprey_Perched_Snag_Heislerville.jpg/960px-Osprey_Perched_Snag_Heislerville.jpg",
         "author": "Chuck Homler / Focus On Wildlife",
         "source_url": "https://en.wikipedia.org/wiki/Osprey"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_turkey-vulture",
@@ -8210,12 +8350,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Eastern_Turkey_Vulture_%28Canada%29.jpg/960px-Eastern_Turkey_Vulture_%28Canada%29.jpg",
         "author": "Peter K Burian",
         "source_url": "https://en.wikipedia.org/wiki/Turkey_vulture"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_black-vulture",
@@ -8236,7 +8376,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Black_vulture_%28Coragyps_atratus_brasiliensis%29_Peten.jpg",
+        "author": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Coragyps_atratus"
+      }
     },
     {
       "id": "bird_peregrine-falcon",
@@ -8262,12 +8407,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Falco_peregrinus_m_Humber_Bay_Park_Toronto.jpg/960px-Falco_peregrinus_m_Humber_Bay_Park_Toronto.jpg",
         "author": "Mykola Swarnyk",
         "source_url": "https://en.wikipedia.org/wiki/Peregrine_falcon"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_eastern-towhee",
@@ -8294,12 +8439,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/20241004_eastern_towhee_pleasant_valley_PD207764.jpg/960px-20241004_eastern_towhee_pleasant_valley_PD207764.jpg",
         "author": "Paul Danese",
         "source_url": "https://en.wikipedia.org/wiki/Eastern_towhee"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_carolina-wren",
@@ -8325,12 +8470,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Carolina_wren_%2814391%29.jpg/960px-Carolina_wren_%2814391%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Carolina_wren"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_red-headed-woodpecker",
@@ -8352,7 +8497,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Melanerpes-erythrocephalus-003.jpg",
+        "author": "Mdf",
+        "source_url": "https://en.wikipedia.org/wiki/Melanerpes_erythrocephalus"
+      }
     },
     {
       "id": "bird_northern-mockingbird",
@@ -8378,12 +8528,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Mockingbird_in_Bay_Ridge_%2885082%29.jpg/960px-Mockingbird_in_Bay_Ridge_%2885082%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Northern_mockingbird"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_mourning-dove",
@@ -8409,12 +8559,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Mourning_dove_perched_%2861179%29.jpg/960px-Mourning_dove_perched_%2861179%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Mourning_dove"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_belted-kingfisher",
@@ -8439,12 +8589,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/BeltedKingfisherJG_Male.jpg/960px-BeltedKingfisherJG_Male.jpg",
         "author": "JeffreyGammon",
         "source_url": "https://en.wikipedia.org/wiki/Belted_kingfisher"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_american-crow",
@@ -8469,12 +8619,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Corvus-brachyrhynchos-001.jpg/960px-Corvus-brachyrhynchos-001.jpg",
         "author": "Wikimedia Commons",
         "source_url": "https://en.wikipedia.org/wiki/American_crow"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_fish-crow",
@@ -8494,12 +8644,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Fish_crow_in_Red_Hook_%2842712%29.jpg/960px-Fish_crow_in_Red_Hook_%2842712%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Fish_crow"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_white-eyed-vireo",
@@ -8521,7 +8671,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Edit_white-eyed_vireo_blandair_4.20.20_DSC_0224.jpg",
+        "author": "lwolfartist",
+        "source_url": "https://en.wikipedia.org/wiki/Vireo_griseus"
+      }
     },
     {
       "id": "bird_brown-headed-nuthatch",
@@ -8542,7 +8697,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/BrownHeadedNuthatch.jpg",
+        "author": "Daniel Polin",
+        "source_url": "https://en.wikipedia.org/wiki/Sitta_pusilla"
+      }
     },
     {
       "id": "bird_hairy-woodpecker",
@@ -8567,12 +8727,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Picoides_villosus_monticola_male1.jpg",
         "author": "JerryFriedman",
         "source_url": "https://en.wikipedia.org/wiki/Hairy_woodpecker"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_eastern-fence-lizard",
@@ -8595,7 +8755,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Eastern_Fence_Lizard_03-20-08.png",
+        "author": "SchloughM",
+        "source_url": "https://en.wikipedia.org/wiki/Sceloporus_undulatus"
+      }
     },
     {
       "id": "reptile_six-lined-racerunner",
@@ -8613,7 +8778,12 @@
       ],
       "behavior": [
         "diurnal"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Six-lined_racerunner_%28Aspidoscelis_sexlineatus%29_Madden_Haag.jpg",
+        "author": "MH Herpetology",
+        "source_url": "https://en.wikipedia.org/wiki/Aspidoscelis_sexlineata"
+      }
     },
     {
       "id": "reptile_southeastern-five-lined-skink",
@@ -8635,7 +8805,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Southeastern_Five-lined_Skink%2C_adult_male%2C_FL.jpg",
+        "author": "D. Gordon E. Robertson",
+        "source_url": "https://en.wikipedia.org/wiki/Plestiodon_inexpectatus"
+      }
     },
     {
       "id": "reptile_florida-scrub-lizard",
@@ -8655,7 +8830,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Florida_Scrub_Lizard_-_Sceloporus_woodi%2C_Lake_June-in-Winter_Scrub_State_Park%2C_Lake_Placid%2C_Florida.jpg",
+        "author": "Judy Gallagher",
+        "source_url": "https://en.wikipedia.org/wiki/Sceloporus_woodi"
+      }
     },
     {
       "id": "reptile_green-anole",
@@ -8678,7 +8858,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Anole_Lizard_Hilo_Hawaii_edit.jpg",
+        "author": "Paul Hirst (Phirst)",
+        "source_url": "https://en.wikipedia.org/wiki/Anolis_carolinensis"
+      }
     },
     {
       "id": "reptile_brown-anole",
@@ -8700,7 +8885,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Brown_Anole_%28Anolis_sagrei%29.jpg",
+        "author": "Nosferattus",
+        "source_url": "https://en.wikipedia.org/wiki/Anolis_sagrei"
+      }
     },
     {
       "id": "reptile_broad-headed-skink",
@@ -8722,7 +8912,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Eumeces_laticeps_%28male%29.jpg",
+        "author": "Ryan Somma",
+        "source_url": "https://en.wikipedia.org/wiki/Plestiodon_laticeps"
+      }
     },
     {
       "id": "reptile_ground-skink",
@@ -8747,7 +8942,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Scincella_lateralis_-_Turner_Brockman_-_325862127.jpeg",
+        "author": "Turner Brockman",
+        "source_url": "https://en.wikipedia.org/wiki/Scincella_lateralis"
+      }
     },
     {
       "id": "reptile_mole-skink",
@@ -8767,7 +8967,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Florida_Keys_Mole_Skink_%28Plestiodon_egregius_egregius%29_Madden_Haag.jpg",
+        "author": "MH Herpetology",
+        "source_url": "https://en.wikipedia.org/wiki/Plestiodon_egregius"
+      }
     },
     {
       "id": "reptile_eastern-glass-lizard",
@@ -8786,7 +8991,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Eastern_Glass_Lizard.jpg",
+        "author": "en:user:Fl295",
+        "source_url": "https://en.wikipedia.org/wiki/Ophisaurus_ventralis"
+      }
     },
     {
       "id": "reptile_slender-glass-lizard",
@@ -8804,7 +9014,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Western_Slender_Glass_Lizard_%28Ophisaurus_attenuatus%29_%2814238435636%29.jpg",
+        "author": "Peter Paplanus from St. Louis, Missouri",
+        "source_url": "https://en.wikipedia.org/wiki/Ophisaurus_attenuatus"
+      }
     },
     {
       "id": "reptile_eastern-collared-lizard",
@@ -8823,7 +9038,12 @@
       ],
       "behavior": [
         "diurnal"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Common_Collared_Lizard.jpg",
+        "author": "Dakota L.",
+        "source_url": "https://en.wikipedia.org/wiki/Crotaphytus_collaris"
+      }
     },
     {
       "id": "reptile_eastern-earless-lizard",
@@ -8840,7 +9060,12 @@
       ],
       "behavior": [
         "diurnal"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/en/f/f9/Holbrookia_maculata.jpg",
+        "author": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Holbrookia_maculata"
+      }
     },
     {
       "id": "reptile_spiny-lizard",
@@ -8859,7 +9084,12 @@
       "behavior": [
         "diurnal",
         "basking"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Sceloporus_spinosus%2C_Eastern_spiny_lizard%2C_Tamaulipas.jpg",
+        "author": "William L. Farr",
+        "source_url": "https://en.wikipedia.org/wiki/Sceloporus_spinosus"
+      }
     },
     {
       "id": "reptile_florida-sand-skink",
@@ -8876,7 +9106,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Sand_Skink.jpg",
+        "author": "USGS",
+        "source_url": "https://en.wikipedia.org/wiki/Neoseps_reynoldsi"
+      }
     },
     {
       "id": "reptile_eastern-indigo-snake",
@@ -8895,7 +9130,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Eastern_Indigo_Snake.jpg",
+        "author": "Dirk Stevenson",
+        "source_url": "https://en.wikipedia.org/wiki/Drymarchon_couperi"
+      }
     },
     {
       "id": "reptile_eastern-diamondback-rattlesnake",
@@ -8918,7 +9158,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Adult_Crotalus_adamanteus.jpg",
+        "author": "Caudatejake",
+        "source_url": "https://en.wikipedia.org/wiki/Crotalus_adamanteus"
+      }
     },
     {
       "id": "reptile_florida-pine-snake",
@@ -8935,7 +9180,12 @@
       ],
       "behavior": [
         "burrower"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Pituophis_melanoleucus_mugitus%2C_Florida_Pine_Snake.jpg",
+        "author": "Bladerunner8u",
+        "source_url": "https://en.wikipedia.org/wiki/Florida_Pine_Snake"
+      }
     },
     {
       "id": "reptile_eastern-coachwhip",
@@ -8954,7 +9204,12 @@
       ],
       "behavior": [
         "active_hunter"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Eastern_coachwhip_%28Masticophis_flagellum_flagellum%29_Madden_Haag.jpg",
+        "author": "MH Herpetology",
+        "source_url": "https://en.wikipedia.org/wiki/Masticophis_flagellum"
+      }
     },
     {
       "id": "reptile_garter-snake",
@@ -8982,12 +9237,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Thamnophis_sirtalis_sirtalis_Wooster.jpg/960px-Thamnophis_sirtalis_sirtalis_Wooster.jpg",
         "author": "Wilson44691",
         "source_url": "https://en.wikipedia.org/wiki/Common_garter_snake"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_corn-snake",
@@ -9010,7 +9265,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/CornSnake.jpg",
+        "author": "Ethan Porcaro",
+        "source_url": "https://en.wikipedia.org/wiki/Pantherophis_guttatus"
+      }
     },
     {
       "id": "reptile_black-racer",
@@ -9038,12 +9298,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Coluber_constrictor_ssp._constrictor%2C_United_States_imported_from_iNaturalist_photo_370142239.jpg/960px-Coluber_constrictor_ssp._constrictor%2C_United_States_imported_from_iNaturalist_photo_370142239.jpg",
         "author": "(c) Deana Tempest Thomas, some rights reserved (CC BY)",
         "source_url": "https://en.wikipedia.org/wiki/Eastern_racer"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_eastern-kingsnake",
@@ -9062,7 +9322,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Eastern_kingsnake_%28Lampropeltis_getula%29.jpg",
+        "author": "MH Herpetology",
+        "source_url": "https://en.wikipedia.org/wiki/Lampropeltis_getula"
+      }
     },
     {
       "id": "reptile_rough-green-snake",
@@ -9081,7 +9346,12 @@
       "behavior": [
         "arboreal",
         "diurnal"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Opheodrys_aestivus_-_Turner_Brockman_-_326180046.jpeg",
+        "author": "Turner Brockman",
+        "source_url": "https://en.wikipedia.org/wiki/Opheodrys_aestivus"
+      }
     },
     {
       "id": "reptile_scarlet-kingsnake",
@@ -9099,7 +9369,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Scarlet_kingsnake_%28Lampropeltis_elapsoides%29.jpg",
+        "author": "MH Herpetology",
+        "source_url": "https://en.wikipedia.org/wiki/Lampropeltis_elapsoides"
+      }
     },
     {
       "id": "reptile_cottonmouth",
@@ -9122,7 +9397,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Agkistrodon_piscivorus_piscivorus_CDC.png",
+        "author": "CDC/ Edward J. Wozniak D.V.M., Ph.D., John Willson at the University of Georgia, at the Savannah Riv",
+        "source_url": "https://en.wikipedia.org/wiki/Agkistrodon_piscivorus"
+      }
     },
     {
       "id": "reptile_copperhead",
@@ -9144,12 +9424,12 @@
         "ambush_hunter",
         "hibernator"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Agkistrodon_contortrix_contortrix_CDC-a.png/960px-Agkistrodon_contortrix_contortrix_CDC-a.png",
         "author": "Wikimedia Commons",
         "source_url": "https://en.wikipedia.org/wiki/Eastern_copperhead"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_timber-rattlesnake",
@@ -9171,12 +9451,12 @@
         "hibernator",
         "colonial"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Timber_Rattlesnake_%28Crotalus_horridus%29_-_Flickr_-_2ndPeter.jpg/960px-Timber_Rattlesnake_%28Crotalus_horridus%29_-_Flickr_-_2ndPeter.jpg",
         "author": "Peter Paplanus from St. Louis, Missouri",
         "source_url": "https://en.wikipedia.org/wiki/Timber_rattlesnake"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_coral-snake",
@@ -9198,7 +9478,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Coral_009.jpg",
+        "author": "Norman.benton",
+        "source_url": "https://en.wikipedia.org/wiki/Micrurus_fulvius"
+      }
     },
     {
       "id": "reptile_ringneck-snake",
@@ -9220,12 +9505,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Ring-necked_Snake_%28Diadophis_punctatus%29.jpg/960px-Ring-necked_Snake_%28Diadophis_punctatus%29.jpg",
         "author": "Benjamin Genter",
         "source_url": "https://en.wikipedia.org/wiki/Ring-necked_snake"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_rat-snake",
@@ -9252,12 +9537,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Gray_Ratsnake_%28Pantherophis_spiloides%29_%2843567652625%29_%28cropped%29.jpg/960px-Gray_Ratsnake_%28Pantherophis_spiloides%29_%2843567652625%29_%28cropped%29.jpg",
         "author": "Will Brown",
         "source_url": "https://en.wikipedia.org/wiki/Central_ratsnake"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_florida-box-turtle",
@@ -9273,7 +9558,12 @@
         "forest",
         "shrubland",
         "grassland"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Florida_Box_Turtle_Digon3.jpg",
+        "author": "“Jonathan Zander (Digon3)\"",
+        "source_url": "https://en.wikipedia.org/wiki/Florida_Box_Turtle"
+      }
     },
     {
       "id": "reptile_gopher-tortoise",
@@ -9294,7 +9584,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Gopher_Tortoise_-_Gopherus_polyphemus%2C_Lake_June-in-Winter_Scrub_State_Park%2C_Lake_Placid%2C_Florida_-_31527638716.jpg",
+        "author": "Judy Gallagher",
+        "source_url": "https://en.wikipedia.org/wiki/Gopherus_polyphemus"
+      }
     },
     {
       "id": "reptile_eastern-mud-turtle",
@@ -9317,7 +9612,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Kinosternon_subrubrum.jpg",
+        "author": "Hhmb",
+        "source_url": "https://en.wikipedia.org/wiki/Kinosternon_subrubrum"
+      }
     },
     {
       "id": "reptile_striped-mud-turtle",
@@ -9339,7 +9639,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Kinosternon_baurii_349332056_%28cropped%29.jpg",
+        "author": "Andrew Durso",
+        "source_url": "https://en.wikipedia.org/wiki/Kinosternon_baurii"
+      }
     },
     {
       "id": "reptile_florida-softshell-turtle",
@@ -9361,7 +9666,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Floridasoftshellturtle-cropped.jpg",
+        "author": "Johnskate17",
+        "source_url": "https://en.wikipedia.org/wiki/Apalone_ferox"
+      }
     },
     {
       "id": "reptile_diamondback-terrapin",
@@ -9380,12 +9690,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "VU",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Diamond_terrapin_turtle_reptile_malaclemys_terrapin.jpg/960px-Diamond_terrapin_turtle_reptile_malaclemys_terrapin.jpg",
         "author": "Ryan Hagerty",
         "source_url": "https://en.wikipedia.org/wiki/Diamondback_terrapin"
-      }
+      },
+      "conservation_status": "VU"
     },
     {
       "id": "reptile_spotted-turtle",
@@ -9408,12 +9718,12 @@
         "semi_aquatic",
         "basking"
       ],
-      "conservation_status": "EN",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Spotted_Turtle_Virginia_March_2023.jpg/960px-Spotted_Turtle_Virginia_March_2023.jpg",
         "author": "hug_78",
         "source_url": "https://en.wikipedia.org/wiki/Spotted_turtle"
-      }
+      },
+      "conservation_status": "EN"
     },
     {
       "id": "reptile_common-snapping-turtle",
@@ -9442,12 +9752,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Snapping_Turtle_Heinz.png/960px-Snapping_Turtle_Heinz.png",
         "author": "Chuck Homler, Focus On Wildlife",
         "source_url": "https://en.wikipedia.org/wiki/Common_snapping_turtle"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_alligator-snapping-turtle",
@@ -9469,7 +9779,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Alligator_snapping_turtle.jpg",
+        "author": "Gary M. Stolz/U.S. Fish and Wildlife Service",
+        "source_url": "https://en.wikipedia.org/wiki/Macrochelys_temminckii"
+      }
     },
     {
       "id": "reptile_florida-red-bellied-cooter",
@@ -9492,7 +9807,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Florida_Redbelly_Turtle.jpg",
+        "author": "JamieS93",
+        "source_url": "https://en.wikipedia.org/wiki/Pseudemys_nelsoni"
+      }
     },
     {
       "id": "reptile_peninsula-cooter",
@@ -9514,7 +9834,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Peninsular_cooter_%2895003%29.jpg",
+        "author": "Rhododendrites",
+        "source_url": "https://en.wikipedia.org/wiki/Pseudemys_peninsularis"
+      }
     },
     {
       "id": "reptile_florida-chicken-turtle",
@@ -9535,7 +9860,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/DSC_0477_%287844387340%29.jpg",
+        "author": "Virginia State Parks staff",
+        "source_url": "https://en.wikipedia.org/wiki/Deirochelys_reticularia"
+      }
     },
     {
       "id": "reptile_loggerhead-musk-turtle",
@@ -9554,7 +9884,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Sternothernus_minor.jpg",
+        "author": "Greg Hume",
+        "source_url": "https://en.wikipedia.org/wiki/Sternotherus_minor"
+      }
     },
     {
       "id": "reptile_common-musk-turtle",
@@ -9576,7 +9911,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Stinkpot_Turtle_%28cropped%29.jpg",
+        "author": "Ontley",
+        "source_url": "https://en.wikipedia.org/wiki/Sternotherus_odoratus"
+      }
     },
     {
       "id": "reptile_eastern-spiny-softshell",
@@ -9597,7 +9937,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Spiny_softshell_turtle_%28Apalone_spinifera%29.jpg",
+        "author": "U.S. Fish and Wildlife Service Headquarters",
+        "source_url": "https://en.wikipedia.org/wiki/Apalone_spinifera"
+      }
     },
     {
       "id": "reptile_suwannee-cooter",
@@ -9618,7 +9963,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Suwannee_River_Cooter_-_Pseudemys_concinna_suwanniensis%2C_Lower_Suwannee_National_Wildlife_Refuge%2C_Chiefland%2C_Florida.jpg",
+        "author": "Judy Gallagher",
+        "source_url": "https://en.wikipedia.org/wiki/Suwannee_cooter"
+      }
     },
     {
       "id": "amphibian_gopher-frog",
@@ -9635,7 +9985,12 @@
       ],
       "behavior": [
         "burrower"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Gopher_frog_%28Rana_capito%29_Madden_Haag.jpg",
+        "author": "MH Herpetology",
+        "source_url": "https://en.wikipedia.org/wiki/Rana_capito"
+      }
     },
     {
       "id": "amphibian_southern-toad",
@@ -9656,7 +10011,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Benjamint444-userspace-tag.jpg",
+        "author": "Benjamint444",
+        "source_url": "https://en.wikipedia.org/wiki/Rhinella_marina"
+      }
     },
     {
       "id": "amphibian_eastern-narrow-mouthed-toad",
@@ -9677,7 +10037,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Gastrophryne_carolinensis.jpg",
+        "author": "From http://www.pwrc.usgs.gov/armiatlas/species.cfm?recordID=173468",
+        "source_url": "https://en.wikipedia.org/wiki/Gastrophryne_carolinensis"
+      }
     },
     {
       "id": "amphibian_oak-toad",
@@ -9698,7 +10063,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/B_quercicus_USGS.jpg",
+        "author": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Bufo_quercicus"
+      }
     },
     {
       "id": "amphibian_green-tree-frog",
@@ -9719,7 +10089,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Dryophytes_cinereus_-_Turner_Brockman_-_379427681.jpeg",
+        "author": "Turner Brockman",
+        "source_url": "https://en.wikipedia.org/wiki/Hyla_cinerea"
+      }
     },
     {
       "id": "amphibian_squirrel-tree-frog",
@@ -9736,7 +10111,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Hyla_squirella2.jpg",
+        "author": "Jim Conrad",
+        "source_url": "https://en.wikipedia.org/wiki/Hyla_squirella"
+      }
     },
     {
       "id": "amphibian_barking-tree-frog",
@@ -9758,7 +10138,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Hyla_gratiosa_UMFS_2014_2.JPG",
+        "author": "Fredlyfish4",
+        "source_url": "https://en.wikipedia.org/wiki/Hyla_gratiosa"
+      }
     },
     {
       "id": "amphibian_pine-woods-tree-frog",
@@ -9778,7 +10163,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Hyla_femoralis.jpg",
+        "author": "Jeromi Hefner; USGS",
+        "source_url": "https://en.wikipedia.org/wiki/Hyla_femoralis"
+      }
     },
     {
       "id": "amphibian_little-grass-frog",
@@ -9796,7 +10186,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Pseudacris_ocularis_128359473.jpg",
+        "author": "Lyn Roueche",
+        "source_url": "https://en.wikipedia.org/wiki/Pseudacris_ocularis"
+      }
     },
     {
       "id": "amphibian_florida-cricket-frog",
@@ -9814,7 +10209,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Southern_cricket_frog_%28Acris_gryllus%29.jpg",
+        "author": "MH Herpetology",
+        "source_url": "https://en.wikipedia.org/wiki/Acris_gryllus"
+      }
     },
     {
       "id": "amphibian_southern-cricket-frog",
@@ -9833,7 +10233,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Southern_cricket_frog_%28Acris_gryllus%29.jpg",
+        "author": "MH Herpetology",
+        "source_url": "https://en.wikipedia.org/wiki/Acris_gryllus"
+      }
     },
     {
       "id": "amphibian_pig-frog",
@@ -9854,7 +10259,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/PigFrog_Gam.jpg",
+        "author": "JeffreyGammon",
+        "source_url": "https://en.wikipedia.org/wiki/Pig_Frog"
+      }
     },
     {
       "id": "amphibian_leopard-frog",
@@ -9875,7 +10285,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Southern_Leopard_Frog%2C_Missouri_Ozarks.JPG",
+        "author": "Bob Warrick",
+        "source_url": "https://en.wikipedia.org/wiki/Lithobates_sphenocephalus"
+      }
     },
     {
       "id": "amphibian_carpenter-frog",
@@ -9896,7 +10311,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Carpenter_frog_%28Rana_virgatipes%29.jpg",
+        "author": "MH Herpetology",
+        "source_url": "https://en.wikipedia.org/wiki/Lithobates_virgatipes"
+      }
     },
     {
       "id": "amphibian_eastern-tiger-salamander",
@@ -9914,7 +10334,12 @@
       ],
       "behavior": [
         "burrower"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Salamandra_Tigre.png",
+        "author": "Carla Isabel Ribeiro",
+        "source_url": "https://en.wikipedia.org/wiki/Ambystoma_tigrinum"
+      }
     },
     {
       "id": "amphibian_marbled-salamander",
@@ -9936,12 +10361,12 @@
         "burrower",
         "nocturnal"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Marbled_salamander_%2814367751333%29.jpg/960px-Marbled_salamander_%2814367751333%29.jpg",
         "author": "Brian Gratwicke from DC, USA",
         "source_url": "https://en.wikipedia.org/wiki/Marbled_salamander"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "amphibian_mole-salamander",
@@ -9959,7 +10384,12 @@
       ],
       "behavior": [
         "burrower"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Ambystoma_talpoideum_at_UMFS_2.JPG",
+        "author": "Fredlyfish4",
+        "source_url": "https://en.wikipedia.org/wiki/Ambystoma_talpoideum"
+      }
     },
     {
       "id": "amphibian_slimy-salamander",
@@ -9977,7 +10407,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Plethodon_glutonosus.jpg",
+        "author": "Caudatejake",
+        "source_url": "https://en.wikipedia.org/wiki/Plethodon_glutinosus"
+      }
     },
     {
       "id": "amphibian_mud-salamander",
@@ -9998,7 +10433,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Eastern_Mud_Salamander.jpg",
+        "author": "Caudatejake",
+        "source_url": "https://en.wikipedia.org/wiki/Pseudotriton_montanus"
+      }
     },
     {
       "id": "amphibian_two-lined-salamander",
@@ -10026,12 +10466,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Northern_Two-lined_Salamander_Eurycea_bislineata.jpg/960px-Northern_Two-lined_Salamander_Eurycea_bislineata.jpg",
         "author": "Brian Gratwicke",
         "source_url": "https://en.wikipedia.org/wiki/Northern_two-lined_salamander"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "amphibian_three-lined-salamander",
@@ -10052,7 +10492,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Eurycea_guttoli%281%29.jpg",
+        "author": "John D. Wilson",
+        "source_url": "https://en.wikipedia.org/wiki/Three-lined_Salamander"
+      }
     },
     {
       "id": "amphibian_four-toed-salamander",
@@ -10070,7 +10515,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Hemidactylium_scutatum.jpg",
+        "author": "Brian.gratwicke",
+        "source_url": "https://en.wikipedia.org/wiki/Hemidactylium_scutatum"
+      }
     },
     {
       "id": "amphibian_dwarf-salamander",
@@ -10088,7 +10538,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/E_quadridigitata_USGS.jpg",
+        "author": "USGS",
+        "source_url": "https://en.wikipedia.org/wiki/Eurycea_quadridigitata"
+      }
     },
     {
       "id": "amphibian_southern-dusky-salamander",
@@ -10109,7 +10564,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Desmognathus_auriculatus.jpg",
+        "author": "Caudatejake",
+        "source_url": "https://en.wikipedia.org/wiki/Desmognathus_auriculatus"
+      }
     },
     {
       "id": "amphibian_eastern-newt",
@@ -10137,12 +10597,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Redspotted_newt.jpg/960px-Redspotted_newt.jpg",
         "author": "Brian Gratwicke",
         "source_url": "https://en.wikipedia.org/wiki/Eastern_newt"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "amphibian_striped-newt",
@@ -10163,7 +10623,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Striped_Newt%2C_Osceola_County_Fl.jpg",
+        "author": "Glenn Bartolotti",
+        "source_url": "https://en.wikipedia.org/wiki/Notophthalmus_perstriatus"
+      }
     },
     {
       "id": "amphibian_flatwoods-salamander",
@@ -10181,7 +10646,12 @@
       ],
       "behavior": [
         "burrower"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Frosted_Flatwoods_Salamander_%28Ambystoma_cingulatum%29.jpg",
+        "author": "Stilo88",
+        "source_url": "https://en.wikipedia.org/wiki/Ambystoma_cingulatum"
+      }
     },
     {
       "id": "amphibian_hellbender",
@@ -10202,7 +10672,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Hellbender.jpg",
+        "author": "Brian Gratwicke",
+        "source_url": "https://en.wikipedia.org/wiki/Cryptobranchus_alleganiensis"
+      }
     },
     {
       "id": "invertebrate_gopher-tortoise-skipper",
@@ -10240,7 +10715,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Pogonomyrmex_badius_casent0103057_profile_1.jpg",
+        "author": "April Nobile",
+        "source_url": "https://en.wikipedia.org/wiki/Pogonomyrmex_badius"
+      }
     },
     {
       "id": "invertebrate_southern-house-spider",
@@ -10260,7 +10740,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Kukulcaniahibernalis.JPG",
+        "author": "Theresa Thom",
+        "source_url": "https://en.wikipedia.org/wiki/Kukulcania_hibernalis"
+      }
     },
     {
       "id": "invertebrate_hentz-striped-scorpion",
@@ -10281,7 +10766,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Centruroides_hentzi_122644221.jpg",
+        "author": "Kai Squires",
+        "source_url": "https://en.wikipedia.org/wiki/Centruroides_hentzi"
+      }
     },
     {
       "id": "invertebrate_trapdoor-spider",
@@ -10301,7 +10791,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Ummidia_sp.jpg",
+        "author": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Ummidia"
+      }
     },
     {
       "id": "invertebrate_wolf-spider",
@@ -10322,7 +10817,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Wolf_spider_tunnel.jpg",
+        "author": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Wolf_Spider"
+      }
     },
     {
       "id": "invertebrate_black-widow-spider",
@@ -10343,7 +10843,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Latrodectus_mactans_eating.JPG",
+        "author": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Latrodectus_mactans"
+      }
     },
     {
       "id": "invertebrate_brown-recluse-spider",
@@ -10363,7 +10868,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Loxosceles_reclusa_-_Turner_Brockman_-_285979668.jpeg",
+        "author": "Turner Brockman",
+        "source_url": "https://en.wikipedia.org/wiki/Loxosceles_reclusa"
+      }
     },
     {
       "id": "invertebrate_jumping-spider",
@@ -10377,7 +10887,12 @@
       "taxonomic_group": "group_spiders_arachnids",
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/CombineZ_family_logo.png",
+        "author": "Kevincollins123",
+        "source_url": "https://en.wikipedia.org/wiki/Jumping_Spider"
+      }
     },
     {
       "id": "invertebrate_orb-weaver-spider",
@@ -10397,7 +10912,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Araneus_diadematus_MHNT_Femelle_Fronton.jpg",
+        "author": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Araneidae"
+      }
     },
     {
       "id": "invertebrate_funnel-web-spider",
@@ -10418,7 +10938,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Grass_Spider_-_Agelenopsis_species_possibly_pennsylvanica%3F%2C_Vernon%2C_British_Columbia.jpg",
+        "author": "Judy Gallagher",
+        "source_url": "https://en.wikipedia.org/wiki/Agelenopsis"
+      }
     },
     {
       "id": "plant_longleaf-pine",
@@ -10432,7 +10957,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Pinus_palustris_UGA1.jpg",
+        "author": "Chuck Bargeron, University of Georgia",
+        "source_url": "https://en.wikipedia.org/wiki/Pinus_palustris"
+      }
     },
     {
       "id": "plant_turkey-oak",
@@ -10446,7 +10976,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/AmericanTurkeyOakLeaves.jpg",
+        "author": "27th March 2004",
+        "source_url": "https://en.wikipedia.org/wiki/Quercus_laevis"
+      }
     },
     {
       "id": "plant_sand-live-oak",
@@ -10464,7 +10999,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Quercus_geminata_%28homeredwardprice%29.jpg",
+        "author": "homeredwardprice",
+        "source_url": "https://en.wikipedia.org/wiki/Quercus_geminata"
+      }
     },
     {
       "id": "plant_bluejack-oak",
@@ -10478,7 +11018,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Quercus_incana_-_Turner_Brockman_-_768736303.jpeg",
+        "author": "Turner Brockman",
+        "source_url": "https://en.wikipedia.org/wiki/Quercus_incana"
+      }
     },
     {
       "id": "plant_sand-pine",
@@ -10495,7 +11040,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Pinus_clausa_-_Turner_Brockman_-_685491429.jpeg",
+        "author": "Turner Brockman",
+        "source_url": "https://en.wikipedia.org/wiki/Pinus_clausa"
+      }
     },
     {
       "id": "plant_slash-pine",
@@ -10513,7 +11063,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Pinus_elliottii%281%29.jpg",
+        "author": "Mason Brock (Masebrock)",
+        "source_url": "https://en.wikipedia.org/wiki/Pinus_elliottii"
+      }
     },
     {
       "id": "plant_loblolly-pine",
@@ -10528,7 +11083,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Loblolly_Pines_South_Mississippi.JPG",
+        "author": "Woodlot",
+        "source_url": "https://en.wikipedia.org/wiki/Pinus_taeda"
+      }
     },
     {
       "id": "plant_southern-magnolia",
@@ -10546,7 +11106,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Magn%C3%B2lia_a_Verbania.JPG",
+        "author": "Josep Renalias Lohen11",
+        "source_url": "https://en.wikipedia.org/wiki/Magnolia_grandiflora"
+      }
     },
     {
       "id": "plant_sweetgum",
@@ -10565,12 +11130,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/2014-11-02_13_06_29_Sweet_Gum_during_autumn_along_Lower_Ferry_Road_in_Ewing%2C_New_Jersey.JPG/960px-2014-11-02_13_06_29_Sweet_Gum_during_autumn_along_Lower_Ferry_Road_in_Ewing%2C_New_Jersey.JPG",
         "author": "Famartin",
         "source_url": "https://en.wikipedia.org/wiki/Liquidambar_styraciflua"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_red-maple",
@@ -10594,12 +11159,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Acer_rubrum_15-p.bot-a.rubrum-114.jpg/960px-Acer_rubrum_15-p.bot-a.rubrum-114.jpg",
         "author": "Ayotte, Gilles, 1948-",
         "source_url": "https://en.wikipedia.org/wiki/Acer_rubrum"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_eastern-red-cedar",
@@ -10623,12 +11188,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/2014-05-13_08_32_55_Eastern_Red_Cedar_at_South_Riding_Golf_Club_in_South_Riding%2C_Virginia.JPG/960px-2014-05-13_08_32_55_Eastern_Red_Cedar_at_South_Riding_Golf_Club_in_South_Riding%2C_Virginia.JPG",
         "author": "Famartin",
         "source_url": "https://en.wikipedia.org/wiki/Juniperus_virginiana"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_bald-cypress",
@@ -10646,7 +11211,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Taxodium_distichum_NRCSMS01010.jpg",
+        "author": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Taxodium_distichum"
+      }
     },
     {
       "id": "plant_southern-red-oak",
@@ -10663,7 +11233,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Quercus_falcata_-_Turner_Brockman_-_768743000.jpeg",
+        "author": "Turner Brockman",
+        "source_url": "https://en.wikipedia.org/wiki/Quercus_falcata"
+      }
     },
     {
       "id": "plant_blackjack-oak",
@@ -10677,7 +11252,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Blackjack_and_little_bluestem.png",
+        "author": "DeepFork (talk) (Uploads)",
+        "source_url": "https://en.wikipedia.org/wiki/Quercus_marilandica"
+      }
     },
     {
       "id": "plant_laurel-oak",
@@ -10694,7 +11274,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Quercus_laurifolia_-_Turner_Brockman_-_612233308.jpeg",
+        "author": "Turner Brockman",
+        "source_url": "https://en.wikipedia.org/wiki/Quercus_laurifolia"
+      }
     },
     {
       "id": "plant_water-oak",
@@ -10712,7 +11297,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Quercus_nigra_USDA.jpg",
+        "author": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Quercus_nigra"
+      }
     },
     {
       "id": "plant_wiregrass",
@@ -10730,7 +11320,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Aristida_stricta.jpg",
+        "author": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Aristida_stricta"
+      }
     },
     {
       "id": "plant_saw-palmetto",
@@ -10748,7 +11343,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Serenoa_repens_-_Turner_Brockman_-_685949466.jpeg",
+        "author": "Turner Brockman",
+        "source_url": "https://en.wikipedia.org/wiki/Serenoa_repens"
+      }
     },
     {
       "id": "invertebrate_ant-lion",
@@ -10765,7 +11365,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Myrmeleon_pictifrons.jpg",
+        "author": "dhobern",
+        "source_url": "https://en.wikipedia.org/wiki/Myrmeleon"
+      }
     },
     {
       "id": "invertebrate_mole-cricket",
@@ -10785,7 +11390,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Gryllotalpa_gryllotalpa_MHNT.jpg",
+        "author": "Didier Descouens",
+        "source_url": "https://en.wikipedia.org/wiki/Gryllotalpa"
+      }
     },
     {
       "id": "invertebrate_velvet-ant",
@@ -10806,7 +11416,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Velvet_ants_-_female_-_various_Dasymutilla.jpg",
+        "author": "Jengod",
+        "source_url": "https://en.wikipedia.org/wiki/Velvet_Ant"
+      }
     },
     {
       "id": "invertebrate_grasshopper",
@@ -10824,7 +11439,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Coryphistes_ruricola.jpg",
+        "author": "fir0002 (flagstaffotos)",
+        "source_url": "https://en.wikipedia.org/wiki/Acrididae"
+      }
     },
     {
       "id": "invertebrate_cricket",
@@ -10845,7 +11465,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Gryllus_campestris_female_%284724690375%29.jpg",
+        "author": "Gilles San Martin from Namur, Belgium",
+        "source_url": "https://en.wikipedia.org/wiki/Gryllidae"
+      }
     },
     {
       "id": "invertebrate_katydid",
@@ -10866,7 +11491,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Tettigonia_viridissima_qtl2.jpg",
+        "author": "Quartl",
+        "source_url": "https://en.wikipedia.org/wiki/Katydid"
+      }
     },
     {
       "id": "invertebrate_cicada",
@@ -10886,7 +11516,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Cicada_-_Neotibicen_linnei%2C_Woodbridge%2C_Virginia.jpg",
+        "author": "Judy Gallagher",
+        "source_url": "https://en.wikipedia.org/wiki/Cicada"
+      }
     },
     {
       "id": "invertebrate_dragonfly",
@@ -10908,7 +11543,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Red_grasshawk_%28Neurothemis_fluctuans%29_male_Phuket_2.jpg",
+        "author": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Dragonfly"
+      }
     },
     {
       "id": "invertebrate_butterfly",
@@ -10926,7 +11566,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Fesoj_-_Papilio_machaon_%28by%29.jpg",
+        "author": "fesoj",
+        "source_url": "https://en.wikipedia.org/wiki/Butterfly"
+      }
     },
     {
       "id": "invertebrate_moth",
@@ -10948,7 +11593,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Autographa_gamma_en_Trachelospermum_jasminoides_-_02.jpg",
+        "author": "Carlos Delgado",
+        "source_url": "https://en.wikipedia.org/wiki/Moth"
+      }
     },
     {
       "id": "invertebrate_bee",
@@ -10966,7 +11616,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Apis_mellifera_-_Cirsium_arvense_-_Keila.jpg",
+        "author": "Ivar Leidus",
+        "source_url": "https://en.wikipedia.org/wiki/Apidae"
+      }
     },
     {
       "id": "invertebrate_wasp",
@@ -10980,7 +11635,12 @@
       "taxonomic_group": "group_insects",
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Makro_Freak_bar.jpg",
+        "author": "Richard Bartz, Munich aka Makro Freak",
+        "source_url": "https://en.wikipedia.org/wiki/Vespidae"
+      }
     },
     {
       "id": "invertebrate_termite",
@@ -10997,7 +11657,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Coptotermes_formosanus_shiraki_USGov_k8204-7.jpg",
+        "author": "Photo by Scott Bauer.",
+        "source_url": "https://en.wikipedia.org/wiki/Termite"
+      }
     },
     {
       "id": "invertebrate_dung-beetle",
@@ -11011,7 +11676,12 @@
       "taxonomic_group": "group_insects",
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Scarabaeus_viettei_01.jpg",
+        "author": "Axel Strauß",
+        "source_url": "https://en.wikipedia.org/wiki/Dung_Beetle"
+      }
     },
     {
       "id": "invertebrate_ground-beetle",
@@ -11028,7 +11698,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Carabus_auratus_with_prey.jpg",
+        "author": "Soebe",
+        "source_url": "https://en.wikipedia.org/wiki/Ground_Beetle"
+      }
     },
     {
       "id": "invertebrate_lynx-spider",
@@ -11045,7 +11720,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Oxyopes_salticus_Kaldari_02.jpg",
+        "author": "Kaldari",
+        "source_url": "https://en.wikipedia.org/wiki/Oxyopidae"
+      }
     },
     {
       "id": "invertebrate_crab-spider",
@@ -11062,7 +11742,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Crab_Spider_6299.jpg",
+        "author": "Vengolis",
+        "source_url": "https://en.wikipedia.org/wiki/Crab_Spider"
+      }
     },
     {
       "id": "invertebrate_fishing-spider",
@@ -11083,7 +11768,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Dolomedes_fimbriatus.jpg",
+        "author": "Foto: N.Vėlavičienė",
+        "source_url": "https://en.wikipedia.org/wiki/Dolomedes"
+      }
     },
     {
       "id": "invertebrate_huntsman-spider",
@@ -11103,7 +11793,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Sparassidae_Palystes_castaneus_mature_female_9923s.jpg",
+        "author": "JonRichfield",
+        "source_url": "https://en.wikipedia.org/wiki/Huntsman_Spider"
+      }
     },
     {
       "id": "invertebrate_daddy-longlegs",
@@ -11117,7 +11812,12 @@
       "taxonomic_group": "group_spiders_arachnids",
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Opiliones_harvestman.jpg",
+        "author": "Bruce Marlin",
+        "source_url": "https://en.wikipedia.org/wiki/Opiliones"
+      }
     },
     {
       "id": "invertebrate_pseudoscorpion",
@@ -11131,7 +11831,12 @@
       "taxonomic_group": "group_spiders_arachnids",
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Neobisium_sylvaticum_03.jpg",
+        "author": "BKoe",
+        "source_url": "https://en.wikipedia.org/wiki/Pseudoscorpion"
+      }
     },
     {
       "id": "invertebrate_centipede",
@@ -11145,7 +11850,12 @@
       "taxonomic_group": "group_other_invertebrates",
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Chilopoda_collage.png",
+        "author": "Thomas Brown",
+        "source_url": "https://en.wikipedia.org/wiki/Centipede"
+      }
     },
     {
       "id": "invertebrate_millipede",
@@ -11159,7 +11869,12 @@
       "taxonomic_group": "group_other_invertebrates",
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Millipede_collage.jpg",
+        "author": "Golovatch, S.; Mikhaljova, E.; Chang, H.Hedin, MarshalIoannou, N. VandenSpiegel, D., Golovatch, S.Ch",
+        "source_url": "https://en.wikipedia.org/wiki/Millipede"
+      }
     },
     {
       "id": "invertebrate_earthworm",
@@ -11173,7 +11888,12 @@
       "taxonomic_group": "group_other_invertebrates",
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Eisenia_foetida_R.H._%288%29.JPG",
+        "author": "Rob Hille",
+        "source_url": "https://en.wikipedia.org/wiki/Earthworm"
+      }
     },
     {
       "id": "invertebrate_snail",
@@ -11190,7 +11910,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Snail.jpg",
+        "author": "Geierunited",
+        "source_url": "https://en.wikipedia.org/wiki/Snail"
+      }
     },
     {
       "id": "invertebrate_slug",
@@ -11207,7 +11932,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Slugs_1896.png",
+        "author": "Adams, Lionel Ernest (1854–1945)",
+        "source_url": "https://en.wikipedia.org/wiki/Slug"
+      }
     },
     {
       "id": "invertebrate_sowbug",
@@ -11221,7 +11951,12 @@
       "taxonomic_group": "group_other_invertebrates",
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Common_Shiny_Woodlouse_%2830538333473%29.jpg",
+        "author": "Katja Schulz from Washington, D. C., USA",
+        "source_url": "https://en.wikipedia.org/wiki/Oniscus_asellus"
+      }
     },
     {
       "id": "invertebrate_pillbug",
@@ -11235,7 +11970,12 @@
       "taxonomic_group": "group_other_invertebrates",
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Armadillidium_vulgare_male.jpg",
+        "author": "Xeroporcellio",
+        "source_url": "https://en.wikipedia.org/wiki/Armadillidium_vulgare"
+      }
     },
     {
       "id": "invertebrate_earwig",
@@ -11252,7 +11992,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Earwig_on_white_background.jpg",
+        "author": "fir0002 (flagstaffotos)",
+        "source_url": "https://en.wikipedia.org/wiki/Earwig"
+      }
     },
     {
       "id": "invertebrate_springtail",
@@ -11266,7 +12011,12 @@
       "taxonomic_group": "group_other_invertebrates",
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Orchesella_cincta.jpg",
+        "author": "Mvuijlst",
+        "source_url": "https://en.wikipedia.org/wiki/Springtail"
+      }
     },
     {
       "id": "plant_blueberry",
@@ -11284,7 +12034,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Blueberries.jpg",
+        "author": "The original Uploader was Oven Fresh at English Wikipedia",
+        "source_url": "https://en.wikipedia.org/wiki/Blueberry"
+      }
     },
     {
       "id": "plant_beautyberry",
@@ -11302,7 +12057,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Callicarpa_americana_infructescence.jpg",
+        "author": "Alex Abair",
+        "source_url": "https://en.wikipedia.org/wiki/Callicarpa_americana"
+      }
     },
     {
       "id": "plant_gallberry",
@@ -11320,7 +12080,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Ilex_glabra_251258583.jpg",
+        "author": "Alex Abair",
+        "source_url": "https://en.wikipedia.org/wiki/Ilex_glabra"
+      }
     },
     {
       "id": "plant_wax-myrtle",
@@ -11338,7 +12103,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Starr_031108-0155_Morella_cerifera.jpg",
+        "author": "Forest & Kim Starr",
+        "source_url": "https://en.wikipedia.org/wiki/Myrica_cerifera"
+      }
     },
     {
       "id": "plant_florida-rosemary",
@@ -11355,7 +12125,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Ceratiola_ericoides_-_Turner_Brockman_-_685493341.jpeg",
+        "author": "Turner Brockman",
+        "source_url": "https://en.wikipedia.org/wiki/Ceratiola_ericoides"
+      }
     },
     {
       "id": "fungus_truffle",
@@ -11372,7 +12147,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Tuber_gibbosum_85547.jpg",
+        "author": "Ryane Snow (snowman)",
+        "source_url": "https://en.wikipedia.org/wiki/Tuber_(fungus)"
+      }
     },
     {
       "id": "fungus_bolete",
@@ -11389,7 +12169,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Boletus_edulis_EtgHollande_041031_091.jpg",
+        "author": "Strobilomyces",
+        "source_url": "https://en.wikipedia.org/wiki/Boletaceae"
+      }
     },
     {
       "id": "fungus_chanterelle",
@@ -11407,7 +12192,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/2007-07-14_Cantharellus_cibarius.jpg",
+        "author": "Andreas Kunze",
+        "source_url": "https://en.wikipedia.org/wiki/Cantharellus"
+      }
     },
     {
       "id": "fungus_amanita",
@@ -11425,7 +12215,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Fliegenpilz-1.jpg",
+        "author": "Artist",
+        "source_url": "https://en.wikipedia.org/wiki/Amanita"
+      }
     },
     {
       "id": "fungus_russula",
@@ -11442,7 +12237,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Russulamexicana.jpg",
+        "author": "Alan Rockefeller",
+        "source_url": "https://en.wikipedia.org/wiki/Russula"
+      }
     },
     {
       "id": "fungus_milkcap",
@@ -11459,7 +12259,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Lactarius_torminosus_%283%29.JPG",
+        "author": "Th. Kuhnigk",
+        "source_url": "https://en.wikipedia.org/wiki/Lactarius"
+      }
     },
     {
       "id": "fungus_puffball",
@@ -11474,7 +12279,12 @@
       ],
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Single_lycoperdon_perlatum.jpg",
+        "author": "Daniel Ullrich, Threedots",
+        "source_url": "https://en.wikipedia.org/wiki/Lycoperdon"
+      }
     },
     {
       "id": "fungus_morel",
@@ -11488,7 +12298,12 @@
       ],
       "season": [
         "spring"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Morchella_conica_1_beentree.jpg",
+        "author": "Beentree",
+        "source_url": "https://en.wikipedia.org/wiki/Morel"
+      }
     },
     {
       "id": "fungus_polypore",
@@ -11499,7 +12314,12 @@
       "taxonomic_group": "group_fungi",
       "season": [
         "year_round"
-      ]
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Polyporus_squamosus_Molter.jpg",
+        "author": "Dan Molter",
+        "source_url": "https://en.wikipedia.org/wiki/Polyporaceae"
+      }
     },
     {
       "id": "insect_broad-headed-sharpshooter",
@@ -11754,12 +12574,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Ruffed_grouse_%2880585%29.jpg/960px-Ruffed_grouse_%2880585%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Ruffed_grouse"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_wood-thrush",
@@ -11785,12 +12605,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Wood_thrush_%28Hylocichla_mustelina%29_Peten.jpg/960px-Wood_thrush_%28Hylocichla_mustelina%29_Peten.jpg",
         "author": "Charles J. Sharp",
         "source_url": "https://en.wikipedia.org/wiki/Wood_thrush"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_scarlet-tanager",
@@ -11817,12 +12637,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Scarlet_tanager_in_GWC_%2850867%29.jpg/960px-Scarlet_tanager_in_GWC_%2850867%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Scarlet_tanager"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_american-robin",
@@ -11849,12 +12669,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/American_robin_%2871307%29.jpg/960px-American_robin_%2871307%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/American_robin"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_yellow-bellied-sapsucker",
@@ -11881,12 +12701,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Yellow-bellied_sapsucker_in_CP_%2840484%29.jpg/960px-Yellow-bellied_sapsucker_in_CP_%2840484%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Yellow-bellied_sapsucker"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_american-goldfinch",
@@ -11909,12 +12729,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Carduelis_tristis_-Michigan%2C_USA_-male-8.jpg/960px-Carduelis_tristis_-Michigan%2C_USA_-male-8.jpg",
         "author": "Rodney Campbell",
         "source_url": "https://en.wikipedia.org/wiki/American_goldfinch"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_blackburnian-warbler",
@@ -11938,12 +12758,12 @@
         "spring",
         "summer"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Blackburnian_warbler_%28Setophaga_fusca%29_male_San_Isidro.jpg/960px-Blackburnian_warbler_%28Setophaga_fusca%29_male_San_Isidro.jpg",
         "author": "Charles J. Sharp",
         "source_url": "https://en.wikipedia.org/wiki/Blackburnian_warbler"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_eastern-chipmunk",
@@ -11972,12 +12792,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Chipmunk_with_stuffed_cheeks_in_Prospect_Park_%2805980%29.jpg/960px-Chipmunk_with_stuffed_cheeks_in_Prospect_Park_%2805980%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Eastern_chipmunk"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_american-red-squirrel",
@@ -12002,12 +12822,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Richardson%27s_red_squirrel_%28Tamiasciurus_hudsonicus_richardsoni%29_Moraine_Lake.jpg/960px-Richardson%27s_red_squirrel_%28Tamiasciurus_hudsonicus_richardsoni%29_Moraine_Lake.jpg",
         "author": "Charles J. Sharp",
         "source_url": "https://en.wikipedia.org/wiki/American_red_squirrel"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_snowshoe-hare",
@@ -12031,12 +12851,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Lepus_americanus_5459_cropped.jpg/960px-Lepus_americanus_5459_cropped.jpg",
         "author": "Walter Siegmund",
         "source_url": "https://en.wikipedia.org/wiki/Snowshoe_hare"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_porcupine",
@@ -12060,12 +12880,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/North_American_porcupine_%28Erethizon_dorsatum_nigrescens%29_Yoho.jpg/960px-North_American_porcupine_%28Erethizon_dorsatum_nigrescens%29_Yoho.jpg",
         "author": "Charles J. Sharp",
         "source_url": "https://en.wikipedia.org/wiki/North_American_porcupine"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_muskrat",
@@ -12089,12 +12909,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Muskrat_swimming_Ottawa.jpg/960px-Muskrat_swimming_Ottawa.jpg",
         "author": "D. Gordon E. Robertson",
         "source_url": "https://en.wikipedia.org/wiki/Muskrat"
       },
+      "conservation_status": "LC",
       "outbreaks": {
         "title": "US Forest Service: Ondatra zibethicus",
         "url": "https://research.fs.usda.gov/feis/species-reviews/onzi",
@@ -12122,12 +12942,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Blarina_brevicauda.jpg",
         "author": "Gilles Gonthier from Canada",
         "source_url": "https://en.wikipedia.org/wiki/Northern_short-tailed_shrew"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "amphibian_spring-peeper",
@@ -12154,12 +12974,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/H_crucifer_USGS.jpg",
         "author": "USGS",
         "source_url": "https://en.wikipedia.org/wiki/Spring_peeper"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "amphibian_american-toad",
@@ -12187,12 +13007,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Bufo_americanus_PJC1.jpg/960px-Bufo_americanus_PJC1.jpg",
         "author": "Cephas",
         "source_url": "https://en.wikipedia.org/wiki/American_toad"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "amphibian_gray-treefrog",
@@ -12220,12 +13040,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Gray_tree_frog_in_arboreal_forest_habitat%2C_MA.jpg",
         "author": "Randidawn",
         "source_url": "https://en.wikipedia.org/wiki/Gray_treefrog"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_eastern-box-turtle",
@@ -12252,12 +13072,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "VU",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Florida_Box_Turtle_Digon3.jpg/960px-Florida_Box_Turtle_Digon3.jpg",
         "author": "Jonathan Zander ( Digon3 )",
         "source_url": "https://en.wikipedia.org/wiki/Common_box_turtle"
-      }
+      },
+      "conservation_status": "VU"
     },
     {
       "id": "reptile_wood-turtle",
@@ -12283,12 +13103,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "EN",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/WoodTurtle.jpg/960px-WoodTurtle.jpg",
         "author": "Ltshears",
         "source_url": "https://en.wikipedia.org/wiki/Wood_turtle"
-      }
+      },
+      "conservation_status": "EN"
     },
     {
       "id": "plant_sugar-maple",
@@ -12310,12 +13130,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Acer_saccharum_1-jgreenlee_%285098070608%29.jpg/960px-Acer_saccharum_1-jgreenlee_%285098070608%29.jpg",
         "author": "Superior National Forest",
         "source_url": "https://en.wikipedia.org/wiki/Acer_saccharum"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_yellow-birch",
@@ -12336,12 +13156,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Betula_alleghaniensis_5349050.jpg/960px-Betula_alleghaniensis_5349050.jpg",
         "author": "Keith Kanoti",
         "source_url": "https://en.wikipedia.org/wiki/Betula_alleghaniensis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_mountain-laurel",
@@ -12361,12 +13181,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Kalmia_Latifolia.jpg",
         "author": "Arx Fortis at English Wikipedia",
         "source_url": "https://en.wikipedia.org/wiki/Kalmia_latifolia"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_great-rhododendron",
@@ -12388,12 +13208,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/American_Rhododendron.jpg/960px-American_Rhododendron.jpg",
         "author": "HoosierMan1816",
         "source_url": "https://en.wikipedia.org/wiki/Rhododendron_maximum"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_highbush-blueberry",
@@ -12437,12 +13257,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Hamamelis_virginiana_FlowersLeaves_BotGardBln0906.JPG/960px-Hamamelis_virginiana_FlowersLeaves_BotGardBln0906.JPG",
         "author": "Wikimedia Commons",
         "source_url": "https://en.wikipedia.org/wiki/Hamamelis_virginiana"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_winterberry",
@@ -12463,12 +13283,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Ilex_verticillata_fruits_and_foliage_1.JPG/960px-Ilex_verticillata_fruits_and_foliage_1.JPG",
         "author": "SB_Johnny",
         "source_url": "https://en.wikipedia.org/wiki/Ilex_verticillata"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_skunk-cabbage",
@@ -12488,12 +13308,12 @@
         "spring",
         "summer"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/SKUNKCABBAGE-MOSS-400X575.jpg",
         "author": "Sue Sweeney.",
         "source_url": "https://en.wikipedia.org/wiki/Symplocarpus_foetidus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_red-trillium",
@@ -12614,12 +13434,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Lobelia_cardinalis_-_Cardinal_Flower.jpg/960px-Lobelia_cardinalis_-_Cardinal_Flower.jpg",
         "author": "Barnes, Dr. Thomas G.",
         "source_url": "https://en.wikipedia.org/wiki/Lobelia_cardinalis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_spotted-jewelweed",
@@ -12641,12 +13461,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Potapsco_fg13.jpg/960px-Potapsco_fg13.jpg",
         "author": "Fritz Geller-Grimm",
         "source_url": "https://en.wikipedia.org/wiki/Impatiens_capensis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_american-chestnut",
@@ -12666,12 +13486,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "CR",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/American_Chestnut.JPG/960px-American_Chestnut.JPG",
         "author": "Peatcher (Wikipedia)",
         "source_url": "https://en.wikipedia.org/wiki/American_chestnut"
-      }
+      },
+      "conservation_status": "CR"
     },
     {
       "id": "plant_white-ash",
@@ -12692,12 +13512,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "CR",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Fraxinus_americana_002.jpg/960px-Fraxinus_americana_002.jpg",
         "author": "Willow",
         "source_url": "https://en.wikipedia.org/wiki/Fraxinus_americana"
-      }
+      },
+      "conservation_status": "CR"
     },
     {
       "id": "plant_pitch-pine",
@@ -12718,12 +13538,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Pitch_pine_in_Quogue_%2892734p%29.jpg/960px-Pitch_pine_in_Quogue_%2892734p%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Pinus_rigida"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_virginia-creeper",
@@ -12744,12 +13564,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Virginia_creeper_Parthenocissus_quinquifolia_169.JPG/960px-Virginia_creeper_Parthenocissus_quinquifolia_169.JPG",
         "author": "Linnaeus",
         "source_url": "https://en.wikipedia.org/wiki/Parthenocissus_quinquefolia"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_poison-ivy",
@@ -12770,12 +13590,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/2014-10-29_13_43_39_Poison_Ivy_foliage_during_autumn_leaf_coloration_in_Ewing%2C_New_Jersey.JPG/960px-2014-10-29_13_43_39_Poison_Ivy_foliage_during_autumn_leaf_coloration_in_Ewing%2C_New_Jersey.JPG",
         "author": "Famartin",
         "source_url": "https://en.wikipedia.org/wiki/Toxicodendron_radicans"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "insect_luna-moth",
@@ -13021,12 +13841,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/G%C3%B6tterbaum_%28Ailanthus_altissima%29.jpg",
         "author": "Darkone",
         "source_url": "https://en.wikipedia.org/wiki/Ailanthus_altissima"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_japanese-barberry",
@@ -13125,12 +13945,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Alaska_moose.jpg/960px-Alaska_moose.jpg",
         "author": "Paxson Woelber",
         "source_url": "https://en.wikipedia.org/wiki/Moose"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_canada-lynx",
@@ -13151,12 +13971,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Canada_lynx_by_Michael_Zahra_%28cropped%29.jpg/960px-Canada_lynx_by_Michael_Zahra_%28cropped%29.jpg",
         "author": "Michael Zahra",
         "source_url": "https://en.wikipedia.org/wiki/Canada_lynx"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_american-marten",
@@ -13178,12 +13998,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Newfoundland_Pine_Marten.jpg",
         "author": "Bailey Parsons",
         "source_url": "https://en.wikipedia.org/wiki/American_marten"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_harbor-seal",
@@ -13206,12 +14026,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Common_seal_%28Phoca_vitulina%29_2.jpg/960px-Common_seal_%28Phoca_vitulina%29_2.jpg",
         "author": "Charles J. Sharp",
         "source_url": "https://en.wikipedia.org/wiki/Harbor_seal"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_gray-seal",
@@ -13234,12 +14054,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Focas_grises_%28Halichoerus_grypus%29%2C_playa_de_Horsey%2C_Norfolk%2C_Inglaterra%2C_2022-11-20%2C_DD_11.jpg/960px-Focas_grises_%28Halichoerus_grypus%29%2C_playa_de_Horsey%2C_Norfolk%2C_Inglaterra%2C_2022-11-20%2C_DD_11.jpg",
         "author": "Diego Delso",
         "source_url": "https://en.wikipedia.org/wiki/Grey_seal"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "mammal_humpback-whale",
@@ -13262,12 +14082,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Humpback_whale_breaching_off_Cabo_San_Lucas.jpg/960px-Humpback_whale_breaching_off_Cabo_San_Lucas.jpg",
         "author": "Juan Cruzado Cortés",
         "source_url": "https://en.wikipedia.org/wiki/Humpback_whale"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_atlantic-puffin",
@@ -13290,12 +14110,12 @@
         "spring",
         "summer"
       ],
-      "conservation_status": "VU",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Puffin_%28Fratercula_arctica%29.jpg/960px-Puffin_%28Fratercula_arctica%29.jpg",
         "author": "Charles J. Sharp",
         "source_url": "https://en.wikipedia.org/wiki/Atlantic_puffin"
-      }
+      },
+      "conservation_status": "VU"
     },
     {
       "id": "bird_common-loon",
@@ -13319,12 +14139,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Gavia_immer_-Minocqua%2C_Wisconsin%2C_USA_-swimming-8.jpg/960px-Gavia_immer_-Minocqua%2C_Wisconsin%2C_USA_-swimming-8.jpg",
         "author": "John Picken from Chicago, USA",
         "source_url": "https://en.wikipedia.org/wiki/Common_loon"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_herring-gull",
@@ -13347,12 +14167,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Herring_Gull_Very_Close.jpg/960px-Herring_Gull_Very_Close.jpg",
         "author": "Chuck Homler d/b/a Focus On Wildlife",
         "source_url": "https://en.wikipedia.org/wiki/American_herring_gull"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_common-eider",
@@ -13374,12 +14194,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "NT",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/%D0%9F%D1%83%D1%85%D1%96%D0%B2%D0%BA%D0%B0_%D0%BD%D0%B0_%D0%9A%D1%96%D0%BD%D0%B1%D1%83%D1%80%D0%BD%D1%81%D1%8C%D0%BA%D1%96%D0%B9_%D0%BA%D0%BE%D1%81%D1%96.jpg/960px-%D0%9F%D1%83%D1%85%D1%96%D0%B2%D0%BA%D0%B0_%D0%BD%D0%B0_%D0%9A%D1%96%D0%BD%D0%B1%D1%83%D1%80%D0%BD%D1%81%D1%8C%D0%BA%D1%96%D0%B9_%D0%BA%D0%BE%D1%81%D1%96.jpg",
         "author": "Ryzhkov Sergey",
         "source_url": "https://en.wikipedia.org/wiki/Common_eider"
-      }
+      },
+      "conservation_status": "NT"
     },
     {
       "id": "bird_american-oystercatcher",
@@ -13403,12 +14223,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/American_oystercatcher_on_Fort_Tilden_beach_%2893754%29.jpg/960px-American_oystercatcher_on_Fort_Tilden_beach_%2893754%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/American_oystercatcher"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_red-knot",
@@ -13431,12 +14251,12 @@
         "spring",
         "fall"
       ],
-      "conservation_status": "NT",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Rufa_red_knot_%28Calidris_canutus_rufa%29_in_Delaware_Bay%2C_New_Jersey.jpg/960px-Rufa_red_knot_%28Calidris_canutus_rufa%29_in_Delaware_Bay%2C_New_Jersey.jpg",
         "author": "Chuck Homler d/b/a Focus On Wildlife",
         "source_url": "https://en.wikipedia.org/wiki/Red_knot"
-      }
+      },
+      "conservation_status": "NT"
     },
     {
       "id": "bird_ruddy-turnstone",
@@ -13460,12 +14280,12 @@
         "fall",
         "winter"
       ],
-      "conservation_status": "NT",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Ruddy_turnstone_%28Arenaria_interpres%29_Breeding_Plumage_Heislerville_WMA%2C_Cumberland_County%2C_New_Jersey%2C_USA.jpg/960px-Ruddy_turnstone_%28Arenaria_interpres%29_Breeding_Plumage_Heislerville_WMA%2C_Cumberland_County%2C_New_Jersey%2C_USA.jpg",
         "author": "Chuck Homler d/b/a Focus On Wildlife",
         "source_url": "https://en.wikipedia.org/wiki/Ruddy_turnstone"
-      }
+      },
+      "conservation_status": "NT"
     },
     {
       "id": "bird_saltmarsh-sparrow",
@@ -13488,12 +14308,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "EN",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Saltmarsh_sparrow_perched_in_the_marsh_%2850140976278%29_%28cropped%29.jpg/960px-Saltmarsh_sparrow_perched_in_the_marsh_%2850140976278%29_%28cropped%29.jpg",
         "author": "U.S. Fish and Wildlife Service Northeast Region",
         "source_url": "https://en.wikipedia.org/wiki/Saltmarsh_sparrow"
-      }
+      },
+      "conservation_status": "EN"
     },
     {
       "id": "bird_common-tern",
@@ -13519,12 +14339,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/2014-05-18_Sterna_hirundo%2C_Killingworth_Lake%2C_Northumberland_04.jpg/960px-2014-05-18_Sterna_hirundo%2C_Killingworth_Lake%2C_Northumberland_04.jpg",
         "author": "MPF",
         "source_url": "https://en.wikipedia.org/wiki/Common_tern"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_american-black-duck",
@@ -13547,12 +14367,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/American_Black_Duck_pair_at_Green_Wood_Cemetery%2C_Brooklyn_%2862110%29.jpg/960px-American_Black_Duck_pair_at_Green_Wood_Cemetery%2C_Brooklyn_%2862110%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/American_black_duck"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_clapper-rail",
@@ -13575,12 +14395,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Rallus_crepitans_-_Adam_Jackson_-_459370105.jpeg/960px-Rallus_crepitans_-_Adam_Jackson_-_459370105.jpeg",
         "author": "Adam Jackson",
         "source_url": "https://en.wikipedia.org/wiki/Clapper_rail"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_boreal-chickadee",
@@ -13602,12 +14422,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Poecile_hudsonicus_7.jpg/960px-Poecile_hudsonicus_7.jpg",
         "author": "David Mitchell",
         "source_url": "https://en.wikipedia.org/wiki/Boreal_chickadee"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_loggerhead-sea-turtle",
@@ -13630,12 +14450,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "VU",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Loggerhead_sea_turtle.jpg/960px-Loggerhead_sea_turtle.jpg",
         "author": "ukanda",
         "source_url": "https://en.wikipedia.org/wiki/Loggerhead_sea_turtle"
-      }
+      },
+      "conservation_status": "VU"
     },
     {
       "id": "fish_striped-bass",
@@ -13659,12 +14479,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Morone_saxatilis_SI2.jpg",
         "author": "D Ross Robertson",
         "source_url": "https://en.wikipedia.org/wiki/Striped_bass"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "fish_atlantic-menhaden",
@@ -13689,12 +14509,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Brevoortia_tyrannus1.jpg",
         "author": "Brian.gratwicke",
         "source_url": "https://en.wikipedia.org/wiki/Atlantic_menhaden"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "fish_atlantic-salmon",
@@ -13717,12 +14537,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "NT",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Wst_atlantischer_lachs_stoer_001.jpg",
         "author": "Wolfgang Striewski",
         "source_url": "https://en.wikipedia.org/wiki/Atlantic_salmon"
-      }
+      },
+      "conservation_status": "NT"
     },
     {
       "id": "fish_alewife",
@@ -13747,12 +14567,12 @@
         "spring",
         "summer"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Alosa_pseudoharengus.jpg",
         "author": "Wikimedia Commons",
         "source_url": "https://en.wikipedia.org/wiki/Alewife_(fish)"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "fish_american-eel",
@@ -13777,12 +14597,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "EN",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/American_Eel.jpg/960px-American_Eel.jpg",
         "author": "Ellen Edmonson and Hugh Chrisp",
         "source_url": "https://en.wikipedia.org/wiki/American_eel"
-      }
+      },
+      "conservation_status": "EN"
     },
     {
       "id": "fish_mummichog",
@@ -13804,12 +14624,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Mummichog.jpg",
         "author": "NOAA",
         "source_url": "https://en.wikipedia.org/wiki/Mummichog"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "invertebrate_horseshoe-crab",
@@ -13832,12 +14652,12 @@
         "spring",
         "summer"
       ],
-      "conservation_status": "VU",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Limulus_polyphemus_%28aq.%29.jpg/960px-Limulus_polyphemus_%28aq.%29.jpg",
         "author": "Hans Hillewaert",
         "source_url": "https://en.wikipedia.org/wiki/Atlantic_horseshoe_crab"
-      }
+      },
+      "conservation_status": "VU"
     },
     {
       "id": "invertebrate_blue-crab",
@@ -13885,12 +14705,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Nur01521_-_Flickr_-_NOAA_Photo_Library.jpg/960px-Nur01521_-_Flickr_-_NOAA_Photo_Library.jpg",
         "author": "OAR/National Undersea Research Program (NURP).",
         "source_url": "https://en.wikipedia.org/wiki/American_lobster"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "invertebrate_blue-mussel",
@@ -14109,12 +14929,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Zostera_marina_-_National_Museum_of_Nature_and_Science%2C_Tokyo_-_DSC07663.JPG/960px-Zostera_marina_-_National_Museum_of_Nature_and_Science%2C_Tokyo_-_DSC07663.JPG",
         "author": "Daderot",
         "source_url": "https://en.wikipedia.org/wiki/Zostera_marina"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_american-beachgrass",
@@ -14183,12 +15003,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "DD",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Prunus_maritima.jpg",
         "author": "Wikimedia Commons",
         "source_url": "https://en.wikipedia.org/wiki/Prunus_maritima"
-      }
+      },
+      "conservation_status": "DD"
     },
     {
       "id": "plant_northern-bayberry",
@@ -14209,12 +15029,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Northern_Bayberry_Leaf_Cluster_2420px.jpg/960px-Northern_Bayberry_Leaf_Cluster_2420px.jpg",
         "author": "Derek Ramsey ( Ram-Man )",
         "source_url": "https://en.wikipedia.org/wiki/Myrica_pensylvanica"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_rugosa-rose",
@@ -14257,12 +15077,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Abies_balsamea.jpg/960px-Abies_balsamea.jpg",
         "author": "U.S. Fish and Wildlife Service",
         "source_url": "https://en.wikipedia.org/wiki/Abies_balsamea"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_red-spruce",
@@ -14280,12 +15100,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Picea_rubens_UGA5349098.jpg/960px-Picea_rubens_UGA5349098.jpg",
         "author": "Keith Kanoti, Maine Forest Service, Bugwood.org",
         "source_url": "https://en.wikipedia.org/wiki/Picea_rubens"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_atlantic-white-cedar",
@@ -14304,12 +15124,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/2013-05-10_13_29_55_Atlantic_White_Cedar_near_the_edge_of_a_bog_along_the_Mount_Misery_Trail_in_Brendan_T._Byrne_State_Forest%2C_New_Jersey.jpg/960px-2013-05-10_13_29_55_Atlantic_White_Cedar_near_the_edge_of_a_bog_along_the_Mount_Misery_Trail_in_Brendan_T._Byrne_State_Forest%2C_New_Jersey.jpg",
         "author": "Famartin",
         "source_url": "https://en.wikipedia.org/wiki/Chamaecyparis_thyoides"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "insect_hessels-hairstreak",
@@ -14354,12 +15174,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/13._The_Fall_of_Acadia_%284039110079%29.jpg/960px-13._The_Fall_of_Acadia_%284039110079%29.jpg",
         "author": "InAweofGod'sCreation",
         "source_url": "https://en.wikipedia.org/wiki/Betula_papyrifera"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "insect_spruce-budworm",
@@ -14555,12 +15375,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Cambarus_bartonii_-_Turner_Brockman_-_716646911.jpeg/960px-Cambarus_bartonii_-_Turner_Brockman_-_716646911.jpeg",
         "author": "Turner Brockman",
         "source_url": "https://en.wikipedia.org/wiki/Cambarus_bartonii"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "fish_eastern-blacknose-dace",
@@ -14581,12 +15401,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Blacknose_dace_-_Rhinichthys_atratulus.jpg/500px-Blacknose_dace_-_Rhinichthys_atratulus.jpg",
         "author": "Brian Gratwicke",
         "source_url": "https://en.wikipedia.org/wiki/Rhinichthys_atratulus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_little-bluestem",
@@ -14651,12 +15471,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Eendekroos_dicht_bijeen.JPG/500px-Eendekroos_dicht_bijeen.JPG",
         "author": "Barbarossa",
         "source_url": "https://en.wikipedia.org/wiki/Lemna_minor"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_golden-alexanders",
@@ -14706,12 +15526,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Song_sparrow_in_Prospect_Park_%2893031%29.jpg/960px-Song_sparrow_in_Prospect_Park_%2893031%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Melospiza_melodia"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_gray-catbird",
@@ -14737,12 +15557,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Gray_catbird_%2885315%29.jpg/500px-Gray_catbird_%2885315%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Dumetella_carolinensis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_red-bellied-woodpecker",
@@ -14766,12 +15586,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Red-bellied_Woodpecker-27527.jpg/960px-Red-bellied_Woodpecker-27527.jpg",
         "author": "Ken Thomas",
         "source_url": "https://en.wikipedia.org/wiki/Melanerpes_carolinus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_common-grackle",
@@ -14798,12 +15618,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "NT",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Common_grackle_in_PP_%2836732%29.jpg/960px-Common_grackle_in_PP_%2836732%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Quiscalus_quiscula"
-      }
+      },
+      "conservation_status": "NT"
     },
     {
       "id": "bird_dark-eyed-junco",
@@ -14830,12 +15650,12 @@
         "winter",
         "spring"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Junco_hyemalis_hyemalis_CT1_%28cropped%29.jpg/960px-Junco_hyemalis_hyemalis_CT1_%28cropped%29.jpg",
         "author": "Cephas",
         "source_url": "https://en.wikipedia.org/wiki/Junco_hyemalis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_red-winged-blackbird",
@@ -14861,12 +15681,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Red-Winged_Blackbird.png/960px-Red-Winged_Blackbird.png",
         "author": "Chuck Homler, Focus On Wildlife",
         "source_url": "https://en.wikipedia.org/wiki/Agelaius_phoeniceus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_white-throated-sparrow",
@@ -14892,12 +15712,12 @@
         "winter",
         "spring"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Zonotrichia_albicollis_CT1.jpg/500px-Zonotrichia_albicollis_CT1.jpg",
         "author": "Cephas",
         "source_url": "https://en.wikipedia.org/wiki/Zonotrichia_albicollis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_mallard",
@@ -14922,12 +15742,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Anas_platyrhynchos_male_female_quadrat.jpg/960px-Anas_platyrhynchos_male_female_quadrat.jpg",
         "author": "Richard Bartz",
         "source_url": "https://en.wikipedia.org/wiki/Anas_platyrhynchos"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_canada-goose",
@@ -14952,12 +15772,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Canada_goose_on_Seedskadee_NWR_%2827826185489%29.jpg/960px-Canada_goose_on_Seedskadee_NWR_%2827826185489%29.jpg",
         "author": "USFWS Mountain-Prairie",
         "source_url": "https://en.wikipedia.org/wiki/Branta_canadensis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_eastern-phoebe",
@@ -14983,12 +15803,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Sayornis_phoebe_-Owen_Conservation_Park%2C_Madison%2C_Wisconsin%2C_USA-8.jpg/500px-Sayornis_phoebe_-Owen_Conservation_Park%2C_Madison%2C_Wisconsin%2C_USA-8.jpg",
         "author": "John Benson",
         "source_url": "https://en.wikipedia.org/wiki/Sayornis_phoebe"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_carolina-chickadee",
@@ -15012,12 +15832,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Carolina_Chickadee1_by_Dan_Pancamo.jpg/960px-Carolina_Chickadee1_by_Dan_Pancamo.jpg",
         "author": "Dan Pancamo",
         "source_url": "https://en.wikipedia.org/wiki/Poecile_carolinensis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_tufted-titmouse",
@@ -15041,12 +15861,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Tufted_titmouse_%2884917%29.jpg/960px-Tufted_titmouse_%2884917%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Baeolophus_bicolor"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_chimney-swift",
@@ -15072,12 +15892,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "VU",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Chaetura_pelagica%2C_by_Lake_Erie%2C_Cleveland%2C_Ohio%2C_USA_339593191.jpg/500px-Chaetura_pelagica%2C_by_Lake_Erie%2C_Cleveland%2C_Ohio%2C_USA_339593191.jpg",
         "author": "Adam Jackson",
         "source_url": "https://en.wikipedia.org/wiki/Chaetura_pelagica"
-      }
+      },
+      "conservation_status": "VU"
     },
     {
       "id": "bird_brown-headed-cowbird",
@@ -15100,12 +15920,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Brown-headed_cowbird_male_%2871126%29.jpg/960px-Brown-headed_cowbird_male_%2871126%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Molothrus_ater"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_virginia-spring-beauty",
@@ -15174,12 +15994,12 @@
       "season": [
         "spring"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Sanguinaria_canadensis_Arkansas.jpg/960px-Sanguinaria_canadensis_Arkansas.jpg",
         "author": "Eric Hunt",
         "source_url": "https://en.wikipedia.org/wiki/Sanguinaria_canadensis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_white-snakeroot",
@@ -15274,12 +16094,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Pawling_Sycamore%2C_Valley_Forge_National_Historic_Park%2C_Pennsylvania_June_2024.jpg/960px-Pawling_Sycamore%2C_Valley_Forge_National_Historic_Park%2C_Pennsylvania_June_2024.jpg",
         "author": "Marty Aligata",
         "source_url": "https://en.wikipedia.org/wiki/Platanus_occidentalis"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_black-walnut",
@@ -15298,12 +16118,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Black_Walnut_nut_and_leave_detail.JPG/500px-Black_Walnut_nut_and_leave_detail.JPG",
         "author": "Wikimedia Commons",
         "source_url": "https://en.wikipedia.org/wiki/Juglans_nigra"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_silver-maple",
@@ -15322,12 +16142,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Silber-Ahorn_%28Acer_saccharinum%29.jpg/960px-Silber-Ahorn_%28Acer_saccharinum%29.jpg",
         "author": "Darkone",
         "source_url": "https://en.wikipedia.org/wiki/Acer_saccharinum"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_blackhaw",
@@ -15347,12 +16167,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Viburnum_prunifolium_USDA1.jpg/500px-Viburnum_prunifolium_USDA1.jpg",
         "author": "Robert H. Mohlenbrock. USDA SCS",
         "source_url": "https://en.wikipedia.org/wiki/Viburnum_prunifolium"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "plant_virginia-bluebells",
@@ -15401,12 +16221,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Bombus_impatiens%2C_f%2C_queen%2C_charles_co_%2818239590966%29.jpg/500px-Bombus_impatiens%2C_f%2C_queen%2C_charles_co_%2818239590966%29.jpg",
         "author": "USGS Bee Inventory and Monitoring Lab",
         "source_url": "https://en.wikipedia.org/wiki/Bombus_impatiens"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "insect_silver-spotted-skipper",
@@ -15489,12 +16309,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Nerodia_sipedonPCSL02111B1.jpg/960px-Nerodia_sipedonPCSL02111B1.jpg",
         "author": "Patrick Coin",
         "source_url": "https://en.wikipedia.org/wiki/Nerodia_sipedon"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "reptile_dekays-brownsnake",
@@ -15521,12 +16341,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Dekay%27s_Brownsnake_%28Storeria_dekayi%29.jpg/500px-Dekay%27s_Brownsnake_%28Storeria_dekayi%29.jpg",
         "author": "Benjamin Genter",
         "source_url": "https://en.wikipedia.org/wiki/Storeria_dekayi"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "fish_redbreast-sunfish",
@@ -15547,12 +16367,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Lepomis_auritus.jpg/960px-Lepomis_auritus.jpg",
         "author": "Duane Raver",
         "source_url": "https://en.wikipedia.org/wiki/Lepomis_auritus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "fish_bluegill",
@@ -15573,12 +16393,12 @@
       "season": [
         "year_round"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Bluegill_%28cropped%29.jpg/500px-Bluegill_%28cropped%29.jpg",
         "author": "Paleo1954",
         "source_url": "https://en.wikipedia.org/wiki/Lepomis_macrochirus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_yellow-rumped-warbler",
@@ -15604,12 +16424,12 @@
         "winter",
         "spring"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Yellow-rumped_warbler_singing_%2841612%29_%28cropped%29.jpg/500px-Yellow-rumped_warbler_singing_%2841612%29_%28cropped%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Setophaga_coronata"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_ruby-crowned-kinglet",
@@ -15634,12 +16454,12 @@
         "winter",
         "spring"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Regulus_calendula_MP_3.jpg/500px-Regulus_calendula_MP_3.jpg",
         "author": "Cephas",
         "source_url": "https://en.wikipedia.org/wiki/Corthylio_calendula"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_chipping-sparrow",
@@ -15666,12 +16486,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Spizella-passerina-015_edit.jpg/500px-Spizella-passerina-015_edit.jpg",
         "author": "Mdf, Edited by Fir0002",
         "source_url": "https://en.wikipedia.org/wiki/Spizella_passerina"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_house-wren",
@@ -15698,12 +16518,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/20250926_house_wren_point_meadows_PD201015.jpg/500px-20250926_house_wren_point_meadows_PD201015.jpg",
         "author": "Paul Danese",
         "source_url": "https://en.wikipedia.org/wiki/Troglodytes_aedon"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_american-redstart",
@@ -15729,12 +16549,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/American_redstart_in_JBWR_%2824754%29.jpg/500px-American_redstart_in_JBWR_%2824754%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Setophaga_ruticilla"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_black-and-white-warbler",
@@ -15760,12 +16580,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Black-and-white_warbler_in_Prospect_Park_%2806193%292.jpg/500px-Black-and-white_warbler_in_Prospect_Park_%2806193%292.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Mniotilta_varia"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_rose-breasted-grosbeak",
@@ -15791,12 +16611,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/RosebreastedGrosbeak08.jpg/500px-RosebreastedGrosbeak08.jpg",
         "author": "John Harrison",
         "source_url": "https://en.wikipedia.org/wiki/Pheucticus_ludovicianus"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_eastern-wood-pewee",
@@ -15822,12 +16642,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Eastern_wood_pewee_%2871095%29.jpg/500px-Eastern_wood_pewee_%2871095%29.jpg",
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Contopus_virens"
-      }
+      },
+      "conservation_status": "LC"
     },
     {
       "id": "bird_red-eyed-vireo",
@@ -15853,12 +16673,12 @@
         "summer",
         "fall"
       ],
-      "conservation_status": "LC",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Vireo_olivaceus_-Madison_-Wisconsin_-USA-8.jpg/960px-Vireo_olivaceus_-Madison_-Wisconsin_-USA-8.jpg",
         "author": "John Benson from Madison WI",
         "source_url": "https://en.wikipedia.org/wiki/Vireo_olivaceus"
-      }
+      },
+      "conservation_status": "LC"
     }
   ]
 }

@@ -8,6 +8,7 @@ import { formLabel, getCommonName } from '../lib/labels';
 import { useUserPreferences } from '../hooks/useUserPreferences';
 import { SpeciesTierBadge } from './SpeciesTierBadge';
 import { useSpeciesTier, useSpeciesSightingCount } from '../hooks/useLifeList';
+import { SmallPhoto } from './SmallPhoto';
 
 interface Props {
   species: Species;
@@ -39,16 +40,7 @@ export function SpeciesTile({ species, related, isGroup, links }: Props) {
     >
       {!actualIsGroup && preferences.showThumbnailsInList && (
         <div className="shrink-0 w-14 h-14 bg-stone-100 rounded-md flex items-center justify-center overflow-hidden border border-stone-200">
-          {species.image?.url ? (
-            <img
-              src={species.image.url}
-              alt={getCommonName(species.common_name)}
-              loading="lazy"
-              className="w-full h-full object-cover"
-            />
-          ) : (
-            <span className="text-lg">📷</span>
-          )}
+          <SmallPhoto url={species.image?.url} alt={getCommonName(species.common_name)} fallback={<span className="text-lg">📷</span>} />
         </div>
       )}
       <div className="flex-1 min-w-0">

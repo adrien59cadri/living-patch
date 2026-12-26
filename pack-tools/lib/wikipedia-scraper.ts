@@ -6,6 +6,7 @@
  */
 
 import { load } from 'cheerio';
+import { delay } from './rate-limiter.js';
 
 interface ScrapedImage {
   url: string;
@@ -34,6 +35,26 @@ const IUCN_TEXT_MAP: Record<string, ConservationStatus> = {
   'dd': 'DD',
 };
 
+/** Too many requests, or busy: ask again later. Anything else is an answer */
+const ASK_AGAIN = [429, 503];
+const MAX_TRIES = 5;
+
+/**
+ * Fetches a page, and waits as long as Wikipedia asks when it wants fewer requests.
+ * Without this, a refusal would look the same as a species without a page.
+ */
+async function fetchPolitely(url: string): Promise<Response> {
+  for (let attempt = 1; ; attempt++) {
+    const response = await fetch(url, {
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; LivingPatchBot/1.0)' },
+    });
+    if (!ASK_AGAIN.includes(response.status)) return response;
+    if (attempt === MAX_TRIES) throw new Error(`Wikipedia still answers ${response.status} after ${MAX_TRIES} tries. Run again later`);
+    const asked = Number(response.headers?.get('retry-after')) * 1000;
+    await delay(Math.min(asked > 0 ? asked : 5000 * attempt, 120000));
+  }
+}
+
 /**
  * Converts a species name to a Wikipedia page title
  * Handles URL encoding and spaces
@@ -44,8 +65,8 @@ function speciesNameToWikiTitle(name: string): string {
   const trimmed = name.trim();
   const words = trimmed.split(/\s+/);
   
-  // Check if it looks like a scientific name (two words, first capitalized, second lowercase)
-  if (words.length === 2 && /^[A-Z]/.test(words[0]) && /^[a-z]/.test(words[1])) {
+  // A scientific name has its first word capitalized and one or two more in lowercase
+  if (words.length <= 3 && /^[A-Z]/.test(words[0]) && words.length > 1 && words.slice(1).every(word => /^[a-z]/.test(word))) {
     // Preserve original casing for scientific names
     return words.join('_');
   }
@@ -54,6 +75,25 @@ function speciesNameToWikiTitle(name: string): string {
   return words
     .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
     .join('_');
+}
+
+/**
+ * The pages to look for, best first: the scientific name, then what it is part of, then the common name.
+ * "Dolomedes species" and "Solidago spp." are on the page of the genus, "Vespidae family" on that of the family,
+ * and a subspecies such as "Acris gryllus dorsalis" on that of its species.
+ */
+export function pageNames(latinName: string | null | undefined, commonName: string): string[] {
+  // Wikipedia titles most species as "Suwannee cooter"
+  const common = commonName.replace(/\s*\(.*\)/, '');
+  const names = [common, common.charAt(0) + common.slice(1).toLowerCase()];
+  const latin = latinName?.trim();
+  if (!latin) return [...new Set(names)];
+  const group = latin.match(/^(\w+)\s+(?:spp?\.?|species|genus|family|order)$/i)?.[1];
+  const subspecies = latin.match(/^([A-Z]\w+ [a-z-]+) [a-z-]+$/)?.[1];
+  // An order is too wide: butterflies and moths would get the same photo
+  const wide = / order$/i.test(latin);
+  const found = wide ? [...names, latin, group] : [latin, group, subspecies, ...names];
+  return [...new Set(found.filter((name): name is string => !!name))];
 }
 
 /**
@@ -66,11 +106,7 @@ export async function fetchWikipediaPage(speciesName: string): Promise<string | 
     const title = speciesNameToWikiTitle(speciesName);
     const url = `https://en.wikipedia.org/wiki/${encodeURIComponent(title)}`;
     
-    const response = await fetch(url, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; LivingPatchBot/1.0)',
-      },
-    });
+    const response = await fetchPolitely(url);
 
     if (!response.ok) {
       return null;
@@ -127,11 +163,7 @@ export async function fetchFilePageAndExtractData(fileLink: string): Promise<Scr
     // Wikipedia links file pages as relative, protocol-relative or absolute addresses
     const fileUrl = new URL(fileLink, 'https://en.wikipedia.org').toString();
     
-    const response = await fetch(fileUrl, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; LivingPatchBot/1.0)',
-      },
-    });
+    const response = await fetchPolitely(fileUrl);
 
     if (!response.ok) {
       return null;
@@ -184,6 +216,8 @@ export async function fetchFilePageAndExtractData(fileLink: string): Promise<Scr
       'inconnu',
       'desconocido',
       'photographer',
+      // What the Source field says when the photographer uploaded it
+      'own work',
     ];
     const isPlaceholder = (text: string) =>
       AUTHOR_PLACEHOLDERS.some(p => text.toLowerCase().startsWith(p));
@@ -254,6 +288,9 @@ export async function fetchFilePageAndExtractData(fileLink: string): Promise<Scr
     if (!imageUrl) {
       return null;
     }
+
+    // Wikipedia adds codes that track where a picture is used
+    imageUrl = imageUrl.split('?')[0];
 
     return {
       url: imageUrl,
@@ -332,13 +369,7 @@ export async function scrapeConservationStatus(
   latinName: string | null | undefined,
   commonName: string,
 ): Promise<ConservationStatus | null> {
-  const namesToTry: string[] = [];
-  if (latinName?.trim()) {
-    namesToTry.push(latinName);
-    const sppMatch = latinName.match(/^(\w+)\s+spp\.?$/i);
-    if (sppMatch) namesToTry.push(sppMatch[1]);
-  }
-  namesToTry.push(commonName);
+  const namesToTry = pageNames(latinName, commonName);
 
   for (const name of namesToTry) {
     try {
@@ -364,22 +395,7 @@ export async function scrapeSpeciesImage(
   latinName: string | null | undefined,
   commonName: string,
 ): Promise<ScrapedImage | null> {
-  // Build list of names to try, prioritizing scientific names
-  const namesToTry: string[] = [];
-  
-  if (latinName && latinName.trim()) {
-    namesToTry.push(latinName);
-    
-    // For "spp." (plural species) names, also try just the genus
-    // e.g., "Solidago spp." → also try "Solidago"
-    const sppMatch = latinName.match(/^(\w+)\s+spp\.?$/i);
-    if (sppMatch) {
-      namesToTry.push(sppMatch[1]); // Add genus name
-    }
-  }
-  
-  // Always try common name as fallback
-  namesToTry.push(commonName);
+  const namesToTry = pageNames(latinName, commonName);
 
   for (const name of namesToTry) {
     try {
