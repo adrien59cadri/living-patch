@@ -7,6 +7,7 @@ import type { Board, GameState, Move } from '../../lib/game';
 import { headlinesOf } from '../../lib/headlines';
 import { basePack } from '../../test/realData';
 import { ChapterEnd } from './ChapterEnd';
+import { Land } from './Land';
 
 const { species, symbiosis, decks } = buildIndexes([basePack]);
 const deck = decks.find(d => d.id === 'pennypack')!;
@@ -97,5 +98,23 @@ describe('the chapters of a long game', () => {
     expect(screen.getByText(new RegExp(`${woods.pondLife!.length} species that had no place`))).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Go on to chapter 2' }));
     expect(goOn).toHaveBeenCalled();
+  });
+
+  it('says what the goal was, and that the game is not over', () => {
+    render(<ChapterEnd board={woods} state={stood} justFinished={false} onGoOn={() => {}} />);
+    expect(screen.getByText(/That was the goal of chapter 1/).textContent).toContain(`${woods.standsAt} species`);
+  });
+});
+
+describe('the blight', () => {
+  it.each([true, false])('says how to be ready for it, or that all is well (%s)', isReady => {
+    const board = ['a', 'b', 'c', 'd', 'e', 'f'].map(seed => longGameIn(deck, species, symbiosis, seed)!).find(b => b.setbacks![0].id === 'blight')!;
+    // An animal, and one plant it eats or two
+    const [animal, needs] = [...board.needs].find(([, own]) => own.length === 1 && own[0].kind === 'food' && own[0].providers.filter(p => !board.needs.has(p)).length > 1)!;
+    const plants = needs[0].providers.filter(p => !board.needs.has(p)).slice(0, isReady ? 2 : 1);
+    const start = startGame(board);
+    const state: GameState = { ...start, patch: [...plants, animal], count: Object.fromEntries([...plants, animal].map(id => [id, 10])) };
+    render(<Land board={board} state={state} onMove={() => {}} only={['setback']} />);
+    expect(screen.getByText(isReady ? /no animal would leave/ : /Plant something else for/)).toBeInTheDocument();
   });
 });

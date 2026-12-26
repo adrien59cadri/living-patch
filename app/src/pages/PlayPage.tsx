@@ -12,7 +12,7 @@ import type { Deck } from '../types';
 import { guideBoard } from '../lib/guide';
 import { ACTION_STYLE } from '../components/game/actionStyle';
 import { AboutSheet } from '../components/game/AboutSheet';
-import { debugLogOf } from '../lib/debugLog';
+import { debugLogOf, shortLogOf } from '../lib/debugLog';
 import { CopyLog } from '../components/game/CopyLog';
 import { ChapterEnd } from '../components/game/ChapterEnd';
 import { Details } from '../components/game/Details';
@@ -104,7 +104,9 @@ function Game({ board, goal, shelf, place, mode }: { board: Board; goal: Goal | 
   const state = stateAt(line);
   const moves = useMemo(() => movesTo(line), [line]);
   const records = useMemo(() => movesOf(board, moves, board.isLong ? LONG_LOG : Infinity, line.states), [board, moves, line.states]);
-  const details = () => debugLogOf(board, state, { place, mode, seed: board.seed, rules: board.rules, moves });
+  const code = { place, mode, seed: board.seed, rules: board.rules, moves };
+  const details = () => debugLogOf(board, state, code);
+  const short = () => shortLogOf(board, state, code);
   const latest = moves.length > 0 && !undone ? records[records.length - 1] : null;
   // The score line the player tapped, to see it alone in the patch. A new move starts over
   const [picked, setPicked] = useState<number | null>(null);
@@ -247,12 +249,13 @@ function Game({ board, goal, shelf, place, mode }: { board: Board; goal: Goal | 
         </div>
       ) : <p className="text-sm text-stone-600">Tap a species to see its links{!over && !watching && ', or to fence a plant'}.</p>}
 
-      {!over && !watching && records.length > 0 && (
+      {/* A finished daily game has its log in the result. A long game has nowhere else to find it */}
+      {!(over && goal) && !watching && records.length > 0 && (
         <details className="text-sm text-stone-700">
           <summary className="cursor-pointer font-medium text-emerald-700">Game log: {board.isLong ? 'the latest turns' : 'every turn'}, and where your {total} point{total === 1 ? '' : 's'} come from</summary>
           <div className="mt-2 space-y-4 rounded-lg border border-stone-200 bg-white p-3">
             <ScoreTable board={board} state={state} />
-            <CopyLog board={board} moves={records} details={details} />
+            <CopyLog board={board} moves={records} details={details} short={short} />
             <TurnList moves={records} />
           </div>
         </details>
@@ -272,7 +275,7 @@ function Game({ board, goal, shelf, place, mode }: { board: Board; goal: Goal | 
           />
         )
         : over && goal
-        ? <Result board={board} state={state} goal={goal} moves={records} details={details} best={best} justFinished={last !== null} onAgain={restart} />
+        ? <Result board={board} state={state} goal={goal} moves={records} details={details} short={short} best={best} justFinished={last !== null} onAgain={restart} />
         : !over && (
           <Hand
             board={board}

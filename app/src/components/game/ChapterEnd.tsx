@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { POND_COST, STANDS_AFTER, chainSteps, linksOf, nameOf, scoreOf } from '../../lib/game';
+import { POND_COST, STANDS_AFTER, STANDS_WITH, standsAtNow, chainSteps, linksOf, nameOf, scoreOf } from '../../lib/game';
 import type { Board, GameState } from '../../lib/game';
 import { listed } from '../../lib/points';
 
@@ -30,7 +30,7 @@ export function ChapterEnd({ board, state, justFinished, onGoOn }: Props) {
     ['Links between them', links],
     ['Longest food chain', `${longest} species`],
     ['Wishes that came true', long!.wishes],
-    ['Setbacks it held against', long!.weathered],
+    ['Setbacks it withstood by itself', long!.weathered],
     ['Losses along the way', state.lost.length],
   ];
   const newLife = board.pondLife!.length;
@@ -41,6 +41,10 @@ export function ChapterEnd({ board, state, justFinished, onGoOn }: Props) {
         <h2 ref={heading} tabIndex={-1} className="mt-1 text-2xl font-bold text-stone-900 outline-none">Your patch stands on its own</h2>
         <p>{state.turn} turns ago there were {board.start.length} plants here. Now {patch.length} species live together, and none has been lost for {STANDS_AFTER} turns.</p>
       </div>
+      <p className="mx-auto max-w-sm">
+        <strong>Why now?</strong> That was the goal of chapter 1: {standsAtNow(board, state)} species, which is {Math.round(STANDS_WITH * 100)}% of those that can live on this land, and {STANDS_AFTER} turns
+        in a row without losing one. Your game is not over, and nothing went wrong.
+      </p>
       <dl className="mx-auto max-w-sm">
         {facts.map(([what, value]) => (
           <div key={what} className="flex justify-between border-t border-stone-200 py-1 first:border-t-0">

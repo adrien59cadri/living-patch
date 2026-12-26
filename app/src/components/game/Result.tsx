@@ -15,13 +15,14 @@ interface Props {
   moves: MoveRecord[];
   /** The log with everything needed to play this game again */
   details: () => string;
+  short: () => string;
   best: number;
   /** True when the last move was just played, rather than restored after a refresh */
   justFinished: boolean;
   onAgain: () => void;
 }
 
-export function Result({ board, state, goal, moves, details, best, justFinished, onAgain }: Props) {
+export function Result({ board, state, goal, moves, details, short, best, justFinished, onAgain }: Props) {
   const [copied, setCopied] = useState<string | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const score = scoreOf(board, state.patch, state);
@@ -61,7 +62,7 @@ export function Result({ board, state, goal, moves, details, best, justFinished,
         <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-stone-800"><strong>Next time:</strong> {tipFor(board, state, goal)}</p>
         <details className="text-sm text-stone-700">
           <summary className="cursor-pointer font-medium text-emerald-700">Game log: every turn</summary>
-          <div className="mt-2 space-y-4"><CopyLog board={board} moves={moves} details={details} /><TurnList moves={moves} /></div>
+          <div className="mt-2 space-y-4"><CopyLog board={board} moves={moves} details={details} short={short} /><TurnList moves={moves} /></div>
         </details>
         <p className="text-xs text-stone-600">The best game is the strongest the computer found. It could see every card to come, so you don't have to match it.</p>
       </div>

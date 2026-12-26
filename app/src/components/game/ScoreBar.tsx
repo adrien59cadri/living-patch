@@ -53,7 +53,7 @@ export function ScoreBar({ board, state, goal, total, best, gain }: Props) {
             {goal && <Stars earned={starsFor(goal, total)} className="mr-2 text-base" />}
             <strong key={total} className="patch-bump inline-block text-2xl leading-none text-stone-900">{total}</strong> points
           </p>
-          <p className="text-xs text-stone-600">{state.long ? `✨ ${state.long.wishes} wish${state.long.wishes === 1 ? '' : 'es'} · best ${best}` : `${next ? `next star at ${next}` : 'all stars earned'} · best ${best}`}</p>
+          <p className="text-xs text-stone-600">{state.long ? `✨ ${state.long.wishes} wish${state.long.wishes === 1 ? '' : 'es'} · record ${best}` : `${next ? `next star at ${next}` : 'all stars earned'} · best ${best}`}</p>
           {gain && gain.points !== 0 && (
             <span
               key={gain.key}
