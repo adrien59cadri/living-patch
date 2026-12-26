@@ -5,7 +5,7 @@ import { FUNGI_FORMS, PLANT_FORMS } from './designTokens';
 import { getCommonName } from './labels';
 import { belongsIn, settingById } from './settings';
 import type { Setting } from './settings';
-import { SETBACKS } from './setbacks';
+import { SETBACKS, WATERED_DROUGHT } from './setbacks';
 import type { Setback } from './setbacks';
 import { WISH_KINDS, isInGroup, wishProgress, wishText } from './wishes';
 import type { GroupId, Wish, WishKind } from './wishes';
@@ -91,8 +91,18 @@ const AWAY_ODDS = 3;
 export const MIN_CHOICES = 3;
 /** Rules of a new long game. Since 2, a card moves on after a turn in which none was added.
  *  Since 3, a long game has chapters: an ending, and a pond to dig after it.
- *  Since 4, holes to nest in are few, and the player can put up boxes */
-export const LONG_RULES = 4;
+ *  Since 4, holes to nest in are few, and the player can put up boxes.
+ *  Since 5, beavers and the player can dam the creek */
+export const LONG_RULES = 5;
+/** This many beavers build a dam by themselves. While any live here, they keep it up */
+export const BEAVERS_DAM = 4;
+/** The player's own dam: what it costs to build and to mend, how long it holds, and from when it can be mended */
+export const DAM_COST = 15;
+export const MEND_COST = 6;
+export const DAM_HOLDS = 12;
+export const MEND_WITHIN = 6;
+/** On wet ground, a plant of dry ground has room for this many */
+export const ROOM_TOO_WET = 6;
 /** Natural holes are enough for this many of each species that nests in them. With boxes, only food limits it */
 export const HOLES_HOLD = 6;
 export const BOX_COST = 4;
@@ -209,6 +219,8 @@ export interface Board {
   standsAt?: number;
   /** The species that nest in holes and take boxes. Left out where the game has no boxes */
   takesBox?: string[];
+  /** Life of wet ground that is dealt only once the creek is dammed. Left out where no dam can be built */
+  wetLife?: string[];
   /** Pond life that is dealt only once there is a pond */
   pondLife?: string[];
   /** The player only plants. Animals come by themselves when the patch suits them */
@@ -272,6 +284,10 @@ export interface GameState {
     /** The turn at which the first chapter ended, and whether the player went on after it */
     stood?: number; wentOn?: boolean;
     hasPond?: boolean;
+    /** The turn at which the dam washes out, unless it is mended. Left out without a dam */
+    damUntil?: number;
+    /** Life of wet ground has been dealt */
+    wetDealt?: boolean;
     /** The species that have boxes. They stay up when the species is lost */
     boxes?: string[] };
   /** The events of the last move. What it did to the score is worked out in points.ts */
@@ -280,7 +296,7 @@ export interface GameState {
 
 export type Move =
   | { type: 'add' | 'pull' | 'fence' | 'box'; id: string }
-  | { type: 'swap' | 'cull' | 'wall' | 'hunt' | 'volunteer' | 'protect' | 'pond' | 'goOn' | 'end' };
+  | { type: 'swap' | 'cull' | 'wall' | 'hunt' | 'volunteer' | 'protect' | 'dam' | 'pond' | 'goOn' | 'end' };
 
 export interface Loss {
   id: string;
@@ -559,20 +575,28 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   // Every pond species of the place that was not dealt, as long as it can find food here. No fish: a pond
   // for frogs does best without them
   const dealt = start.length + deck.length;
-  const pondLife: string[] = [];
-  if (isLong && version >= 3) {
-    const waiting = new Set([...plants, ...needs.keys()].filter(id => !chosen.has(id) && livesInPond(byId.get(id)!)));
+  const deckOnly = new Set(chosen);
+  const waitingFor = (livesThere: (species: Species) => boolean): string[] => {
+    const waiting = new Set([...plants, ...needs.keys()].filter(id => !chosen.has(id) && livesThere(byId.get(id)!)));
+    const here = new Set(deckOnly);
+    const coming: string[] = [];
     for (let found = true; found;) {
       found = false;
       for (const id of shuffle([...waiting])) {
-        if (!(needs.get(id) ?? []).every(n => n.providers.some(p => p !== id && chosen.has(p)))) continue;
+        if (!(needs.get(id) ?? []).every(n => n.providers.some(p => p !== id && here.has(p)))) continue;
         waiting.delete(id);
+        here.add(id);
         chosen.add(id);
-        pondLife.push(id);
+        coming.push(id);
         found = true;
       }
     }
-  }
+    return coming;
+  };
+  const pondLife = isLong && version >= 3 ? waitingFor(livesInPond) : [];
+  // A tidal marsh has no creek to dam
+  const canDam = isLong && version >= 5 && land !== 'marsh';
+  const wetLife = canDam ? waitingFor(likesWetGround) : [];
 
   const eatenByDeer = new Set(symbiosis.filter(x => x.source === grazer && FOOD_VERBS.has(x.verb)).flatMap(x => x.targets));
   const links = new Map<string, Link>();
@@ -601,6 +625,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     eats,
     hunters,
     ...(isLong && version >= 3 && { standsAt: Math.ceil(dealt * STANDS_WITH), pondLife }),
+    ...(canDam && { wetLife }),
     ...(isLong && version >= 4 && { takesBox: [...chosen].filter(id => byId.get(id)!.nest_boxes) }),
     ...(isLong && { isLong, setbacks: possible.map(id => SETBACKS[id]).sort((a, b) => Number(b === setback) - Number(a === setback)) }),
     speciesById: byId,
@@ -663,16 +688,30 @@ export const isOver = (state: GameState) => (state.long ? !!state.long.stood && 
 
 const livesInPond = (species: Species) => !!species.habitat?.includes('pond') && species.form !== 'fish';
 /** True for a species of this kind of land, and for pond life once there is a pond */
-function isAtHome(board: Board, state: Pick<GameState, 'long'>, id: string): boolean {
+export function isAtHome(board: Board, state: Pick<GameState, 'long'>, id: string): boolean {
   const species = board.speciesById.get(id)!;
-  return belongsIn(species.habitat, board.setting) || (!!state.long?.hasPond && livesInPond(species));
+  return belongsIn(species.habitat, board.setting) || (!!state.long?.hasPond && livesInPond(species)) || (isWet(state) && likesWetGround(species));
 }
+
+const WET_GROUND = new Set(['wetland', 'marsh', 'swamp', 'bog', 'wet_meadow', 'vernal_pool', 'pond']);
+/** Plants go by their wetland rating, animals by where they are known to live */
+export const likesWetGround = (species: Species) =>
+  (PLANT_FORMS.has(species.form) ? species.wetland_rating === 'OBL' || species.wetland_rating === 'FACW' : !!species.habitat?.some(h => WET_GROUND.has(h)));
+export const likesDryGround = (species: Species) => species.wetland_rating === 'FACU' || species.wetland_rating === 'UPL';
+/** True while a dam holds the water back */
+export const isWet = (state: Pick<GameState, 'long'>) => state.long?.damUntil !== undefined;
+/** True for a plant that has less room now, because the ground is wet */
+export const isTooWet = (board: Board, state: Pick<GameState, 'long'>, id: string) => isWet(state) && likesDryGround(board.speciesById.get(id)!);
+/** How many here can build a dam, and keep it up */
+export const damBuilders = (board: Board, state: GameState): number =>
+  state.patch.filter(id => board.speciesById.get(id)!.builds_dams).reduce((sum, id) => sum + countOf(board, state, id), 0);
 
 /** The setback that is on its way, or was the last one, and the turn it strikes after */
 export function setbackOf(board: Board, state: GameState): { setback: Setback; strikes: number } {
   if (!state.long || !board.setbacks) return { setback: board.setback, strikes: board.setbackStrikes };
   const { strikes } = state.long;
-  return { setback: board.setbacks[Math.round((strikes - board.setbackStrikes) / LONG_SETBACK_EVERY) % board.setbacks.length], strikes };
+  const setback = board.setbacks[Math.round((strikes - board.setbackStrikes) / LONG_SETBACK_EVERY) % board.setbacks.length];
+  return { setback: setback.id === 'drought' && isWet(state) ? { ...setback, ...WATERED_DROUGHT } : setback, strikes };
 }
 
 /** The turn after which an invader comes next, or null when it won't */
@@ -756,7 +795,7 @@ export function wantBox(board: Board, state: GameState): string[] {
 /** The most of a species there can ever be here. Plants from another kind of land never do as well */
 export function mostOf(board: Board, state: Pick<GameState, 'long'>, id: string): number {
   const isAway = !board.needs.has(id) && !isAtHome(board, state, id);
-  return board.room?.[id] ?? (isAway ? ROOM_AWAY : lacksBox(board, state, id) ? HOLES_HOLD : ROOM);
+  return board.room?.[id] ?? (isAway ? ROOM_AWAY : isTooWet(board, state, id) ? ROOM_TOO_WET : lacksBox(board, state, id) ? HOLES_HOLD : ROOM);
 }
 
 /** What hunts an animal here */
@@ -1097,6 +1136,13 @@ export function priceOf(board: Board, state: GameState, move: Move): number | nu
       return protect && !isDone && isExposed(board, state) ? PROTECT_COST : null;
     }
     case 'pond': return state.long?.wentOn && !state.long.hasPond && board.pondLife!.length > 0 ? POND_COST : null;
+    case 'dam': {
+      if (!board.wetLife || !state.long) return null;
+      const { damUntil, wentOn } = state.long;
+      if (damUntil === undefined) return wentOn ? DAM_COST : null;
+      // Beavers mend it themselves
+      return damBuilders(board, state) === 0 && damUntil - state.turn <= MEND_WITHIN ? MEND_COST : null;
+    }
     case 'goOn': return state.long?.stood && !state.long.wentOn ? 0 : null;
     case 'swap': return state.row.length > 0 ? SWAP_COST : null;
     case 'end': return 0;
@@ -1257,6 +1303,14 @@ function moveOn(board: Board, before: GameState, state: GameState): GameState {
   return { ...state, row: [...kept, card], deck: [...state.deck.filter(id => id !== card), gone] };
 }
 
+/** Species that a change of the land brings are on offer at once. The cards that were there go under the pile */
+function dealAtOnce(board: Board, state: GameState, coming: string[]): GameState {
+  if (coming.length === 0) return state;
+  const pile = [...coming, ...state.deck, ...state.row];
+  const row = drawCards(board, state, [], pile, ROW_SIZE);
+  return { ...state, row, deck: pile.filter(id => !row.includes(id)) };
+}
+
 /** Deals into empty places. A long game can use up the pile, and species lost after that go back into it. */
 function refillRow(board: Board, state: GameState): GameState {
   if (!board.isLong || state.row.length >= ROW_SIZE) return state;
@@ -1312,13 +1366,14 @@ export function play(board: Board, state: GameState, move: Move): GameState {
       break;
     case 'volunteer': next.volunteers = state.volunteers + 1; break;
     case 'protect': next.isProtected = true; break;
+    case 'dam': {
+      const isNew = !state.long!.wetDealt;
+      next.long = { ...state.long!, damUntil: state.turn + DAM_HOLDS, wetDealt: true };
+      return keepWishNear(board, isNew ? dealAtOnce(board, next, board.wetLife!) : next);
+    }
     case 'pond': {
-      // Its species are on offer at once. The cards that were there go under the pile
       next.long = { ...state.long!, hasPond: true };
-      const pile = [...board.pondLife!, ...state.deck, ...state.row];
-      next.row = drawCards(board, next, [], pile, ROW_SIZE);
-      next.deck = pile.filter(id => !next.row.includes(id));
-      return keepWishNear(board, next);
+      return keepWishNear(board, dealAtOnce(board, next, board.pondLife!));
     }
   }
   return keepWishNear(board, next);
@@ -1438,6 +1493,19 @@ function longTurn(board: Board, before: GameState, after: GameState): GameState 
     long.wishes += 1;
     long.wish = nextWish(board, next, long.wishes);
   }
+  if (board.wetLife) {
+    const beavers = damBuilders(board, next);
+    if (beavers > 0 && (long.damUntil !== undefined || beavers >= BEAVERS_DAM)) {
+      if (long.damUntil === undefined) next.news = [...next.news, 'Beavers dammed the creek, and the ground is getting wet.'];
+      long.damUntil = next.turn + DAM_HOLDS;
+      // The player did not choose this moment, so the cards on offer stay
+      if (!long.wetDealt) next.deck = [...board.wetLife, ...next.deck];
+      long.wetDealt = true;
+    } else if (long.damUntil !== undefined && next.turn >= long.damUntil) {
+      delete long.damUntil;
+      next.news = [...next.news, 'The dam washed out, and the ground is drying.'];
+    }
+  }
   if (board.standsAt && !long.stood && next.patch.length >= board.standsAt && next.turn - long.lastLoss >= STANDS_AFTER) {
     long.stood = next.turn;
     next.news = [...next.news, 'Your patch stands on its own.'];
@@ -1471,7 +1539,7 @@ export function movesFrom(board: Board, state: GameState): Move[] {
     ...board.invaders.map((i): Move => ({ type: 'pull', id: i.species.id })),
     ...eatenNext(board, state).map((id): Move => ({ type: 'fence', id })),
     ...[...state.row, ...state.patch].map((id): Move => ({ type: 'box', id })),
-    { type: 'cull' }, { type: 'wall' }, { type: 'hunt' }, { type: 'volunteer' }, { type: 'protect' }, { type: 'pond' }, { type: 'swap' },
+    { type: 'cull' }, { type: 'wall' }, { type: 'hunt' }, { type: 'volunteer' }, { type: 'protect' }, { type: 'dam' }, { type: 'pond' }, { type: 'swap' },
   ];
   return all.filter(move => canDo(board, state, move));
 }

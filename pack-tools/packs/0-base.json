@@ -94,7 +94,8 @@
           "deer_damage": {
             "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
             "url": "https://extension.rutgers.edu/deer-resistant-plants"
-          }
+          },
+          "wetland_rating": "FACU"
         },
         {
           "id": "plant_northern-red-oak",
@@ -105,7 +106,8 @@
           "deer_damage": {
             "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
             "url": "https://extension.rutgers.edu/deer-resistant-plants"
-          }
+          },
+          "wetland_rating": "FACU"
         },
         {
           "id": "plant_black-willow",
@@ -113,20 +115,23 @@
           "deer_damage": {
             "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
             "url": "https://extension.rutgers.edu/deer-resistant-plants"
-          }
+          },
+          "wetland_rating": "OBL"
         },
         {
           "id": "plant_common-milkweed",
           "is_keystone": true,
           "keystone_type": "host_plant",
           "keystone_description": "Anchor of the milkweed guild. Monarch cannot breed without it. Also essential for Red Milkweed Beetle (root larvae obligate), Large Milkweed Bug (seed specialist), Milkweed Tussock Moth, and 11 additional Asclepias-specialist insects. Critical fall nectar source.",
-          "familiarity": "familiar"
+          "familiarity": "familiar",
+          "wetland_rating": "FACU"
         },
         {
           "id": "plant_butterfly-weed"
         },
         {
-          "id": "plant_swamp-milkweed"
+          "id": "plant_swamp-milkweed",
+          "wetland_rating": "OBL"
         },
         {
           "id": "plant_goldenrod",
@@ -137,11 +142,13 @@
           "familiarity": "familiar"
         },
         {
-          "id": "plant_eastern-columbine"
+          "id": "plant_eastern-columbine",
+          "wetland_rating": "FAC"
         },
         {
           "id": "plant_spicebush",
-          "functional_description": "Fragrant understory shrub. Earliest woody bloom in PA forests (March–April), providing critical nectar before other plants open. Obligate host for Spicebush Swallowtail. Dioecious — only female plants produce the high-fat red berries that fuel fall migrating thrushes."
+          "functional_description": "Fragrant understory shrub. Earliest woody bloom in PA forests (March–April), providing critical nectar before other plants open. Obligate host for Spicebush Swallowtail. Dioecious — only female plants produce the high-fat red berries that fuel fall migrating thrushes.",
+          "wetland_rating": "FAC"
         },
         {
           "id": "plant_black-cherry",
@@ -149,7 +156,8 @@
           "is_keystone": true,
           "keystone_type": "host_plant",
           "keystone_description": "Second only to oaks in total Lepidoptera support (456 species). Cherries fuel migrant thrushes, waxwings, and many other birds. Primary host for Eastern Tiger Swallowtail in PA. Eastern Tent Caterpillar — conspicuous spring indicator — depends on it.",
-          "familiarity": "familiar"
+          "familiarity": "familiar",
+          "wetland_rating": "FACU"
         },
         {
           "id": "insect_monarch-butterfly",
@@ -260,7 +268,8 @@
           "is_keystone": true,
           "keystone_type": "foundation_species",
           "keystone_description": "Foundation species of NE PA freshwater marshes. Dense stands are obligate nesting habitat for marsh-breeding birds (Red-winged Blackbird, Marsh Wren, Common Yellowthroat). Root rhizomes are primary winter food for Muskrat. Beaver pond creation and cattail expansion are tightly linked — each amplifying the other.",
-          "familiarity": "familiar"
+          "familiarity": "familiar",
+          "wetland_rating": "OBL"
         },
         {
           "id": "amphibian_spotted-salamander",
@@ -324,7 +333,8 @@
           "is_keystone": true,
           "keystone_type": "mast_producer",
           "keystone_description": "Keystone mast-producing tree supporting diverse wildlife in fall/winter including birds, mammals, and arthropods. Provides critical food when other resources scarce. Also key host for numerous insect species including aphids, scale insects, and defoliating insects. Long lifespan and structural complexity support diverse forest community.",
-          "familiarity": "familiar"
+          "familiarity": "familiar",
+          "wetland_rating": "FACU"
         },
         {
           "id": "insect_beech-aphid",
@@ -337,7 +347,8 @@
         {
           "id": "plant_southern-catalpa",
           "functional_description": "Medium-sized deciduous tree with large heart-shaped leaves and showy white trumpet flowers with purple spots and yellow throat. Flowers in spring attract pollinators and hummingbirds. Produces long thin seed pods (cigar-like) in fall. Native to southeastern US but naturalized in PA. Valuable as ornamental and host plant for Catalpa Sphinx larvae.",
-          "status": "nnna"
+          "status": "nnna",
+          "wetland_rating": "FACU"
         },
         {
           "id": "insect_catalpa-sphinx-moth",
@@ -436,7 +447,8 @@
           "deer_damage": {
             "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
             "url": "https://extension.rutgers.edu/deer-resistant-plants"
-          }
+          },
+          "wetland_rating": "FACU"
         },
         {
           "id": "mammal_elk",
@@ -554,7 +566,8 @@
           "functional_description": "One of the most ecologically critical native wildflowers in NE PA. Tall (2–6 ft) with deep purple ray flowers and yellow disk centers. Blooms September–October — among the very last native plants to flower before frost, providing an irreplaceable nectar bridge for migrating Monarchs, native bumble bees building winter fat reserves, and dozens of butterfly and beetle species. A single aster plant can produce thousands of florets. Colonizes roadsides, wet meadows, and disturbed edges; thrives in full sun to light shade.",
           "is_keystone": true,
           "keystone_type": "mutualist",
-          "keystone_description": "The keystone late-season wildflower of NE PA. Blooms when virtually all other native nectar sources have gone to seed — providing critical late-migration fuel for Monarch Butterfly (fall migration) and the last major pollen and nectar resource for native bumble bee queens before winter dormancy. Loss of roadside and meadow aster patches is linked to bumble bee colony failure rates in fall."
+          "keystone_description": "The keystone late-season wildflower of NE PA. Blooms when virtually all other native nectar sources have gone to seed — providing critical late-migration fuel for Monarch Butterfly (fall migration) and the last major pollen and nectar resource for native bumble bee queens before winter dormancy. Loss of roadside and meadow aster patches is linked to bumble bee colony failure rates in fall.",
+          "wetland_rating": "FACW"
         },
         {
           "id": "plant_foxglove-beardtongue",
@@ -562,15 +575,18 @@
           "deer_damage": {
             "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
             "url": "https://extension.rutgers.edu/deer-resistant-plants"
-          }
+          },
+          "wetland_rating": "FAC"
         },
         {
           "id": "plant_pin-cherry",
-          "functional_description": "Small fast-growing tree (15–35 ft) that is the first woody plant to colonize clear-cuts, burns, and forest disturbances in NE PA. Named for its tiny bright-red cherries borne in clusters along the branches in July–August. Among the first trees to bloom in spring (April–May), providing critical early nectar when bumble bee queens are newly emerged. Supports a rich caterpillar community on Prunus foliage. Tiny cherries are eagerly eaten by Cedar Waxwings, American Robins, thrushes, and Black Bears — making Pin Cherry one of the most important wildlife food trees in early successional habitat."
+          "functional_description": "Small fast-growing tree (15–35 ft) that is the first woody plant to colonize clear-cuts, burns, and forest disturbances in NE PA. Named for its tiny bright-red cherries borne in clusters along the branches in July–August. Among the first trees to bloom in spring (April–May), providing critical early nectar when bumble bee queens are newly emerged. Supports a rich caterpillar community on Prunus foliage. Tiny cherries are eagerly eaten by Cedar Waxwings, American Robins, thrushes, and Black Bears — making Pin Cherry one of the most important wildlife food trees in early successional habitat.",
+          "wetland_rating": "FACU"
         },
         {
           "id": "plant_chokecherry",
-          "functional_description": "Large native shrub or small tree (up to 30 ft) bearing dense clusters of dark red-to-black astringent cherries in late summer. One of the most important wildlife food shrubs in NE PA: the fruits are heavily used by Cedar Waxwings, American Robins, thrushes, Black Bear, and other frugivores from August through September. Blooms in May with showy white cylindrical flower clusters that attract bumble bees and other pollinators. Major larval host for Eastern Tent Caterpillar — silk tents in branch forks are a classic spring sight. The name 'chokecherry' reflects the fruit's intense astringency when raw; the same compounds (cyanogenic glycosides) deter most mammal herbivores but don't stop birds."
+          "functional_description": "Large native shrub or small tree (up to 30 ft) bearing dense clusters of dark red-to-black astringent cherries in late summer. One of the most important wildlife food shrubs in NE PA: the fruits are heavily used by Cedar Waxwings, American Robins, thrushes, Black Bear, and other frugivores from August through September. Blooms in May with showy white cylindrical flower clusters that attract bumble bees and other pollinators. Major larval host for Eastern Tent Caterpillar — silk tents in branch forks are a classic spring sight. The name 'chokecherry' reflects the fruit's intense astringency when raw; the same compounds (cyanogenic glycosides) deter most mammal herbivores but don't stop birds.",
+          "wetland_rating": "FACU"
         },
         {
           "id": "plant_american-basswood",
@@ -581,7 +597,8 @@
           "deer_damage": {
             "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
             "url": "https://extension.rutgers.edu/deer-resistant-plants"
-          }
+          },
+          "wetland_rating": "FACU"
         },
         {
           "id": "mammal_meadow-vole",
@@ -611,7 +628,8 @@
         },
         {
           "id": "plant_pawpaw",
-          "functional_description": "Small understory tree forming clonal thickets along stream bottoms and rich woodland slopes. Leaves are the largest of any native North American tree. Maroon flowers bloom April–May before leaves emerge, pollinated by sap beetles attracted to their fetid, yeasty scent. Fruits ripen August–October — largest native fruit in North America, with banana-custard flavor eaten by foxes, raccoons, opossums, and bears. Foliage and bark contain acetogenins making Pawpaw virtually deer-proof — increasingly dominant in over-browsed PA forests. Sole larval host plant for the Zebra Swallowtail butterfly; that butterfly cannot complete its life cycle without Asimina."
+          "functional_description": "Small understory tree forming clonal thickets along stream bottoms and rich woodland slopes. Leaves are the largest of any native North American tree. Maroon flowers bloom April–May before leaves emerge, pollinated by sap beetles attracted to their fetid, yeasty scent. Fruits ripen August–October — largest native fruit in North America, with banana-custard flavor eaten by foxes, raccoons, opossums, and bears. Foliage and bark contain acetogenins making Pawpaw virtually deer-proof — increasingly dominant in over-browsed PA forests. Sole larval host plant for the Zebra Swallowtail butterfly; that butterfly cannot complete its life cycle without Asimina.",
+          "wetland_rating": "FAC"
         },
         {
           "id": "bird_black-capped-chickadee",
@@ -636,11 +654,13 @@
         {
           "id": "plant_american-holly",
           "functional_description": "Medium evergreen tree with glossy dark green leaves and waxy thorny margins. Produces bright red berries in fall that persist through winter — key winter food for robins, cedar waxwings, and other birds. Dioecious — only female trees produce berries. Long-lived (100+ years). Important understory evergreen in NE PA forests.",
-          "familiarity": "familiar"
+          "familiarity": "familiar",
+          "wetland_rating": "FACU"
         },
         {
           "id": "plant_bitternut-hickory",
-          "functional_description": "Large deciduous tree with compound pinnate leaves and hard-shelled nuts encased in thin husks. Named for extremely bitter kernel — unpalatable to most wildlife. More abundant in NE PA than Shagbark. Produces prolific nut crops. Important timber tree; wood used for tool handles and smoking meats."
+          "functional_description": "Large deciduous tree with compound pinnate leaves and hard-shelled nuts encased in thin husks. Named for extremely bitter kernel — unpalatable to most wildlife. More abundant in NE PA than Shagbark. Produces prolific nut crops. Important timber tree; wood used for tool handles and smoking meats.",
+          "wetland_rating": "FACU"
         },
         {
           "id": "plant_shagbark-hickory",
@@ -648,15 +668,18 @@
           "is_keystone": true,
           "keystone_type": "mast_producer",
           "keystone_description": "Produces highly nutritious sweet nuts preferred by squirrels, deer, and other wildlife. Less abundant than White Oak but equally valuable where present. Critical fall food source for many mammal species.",
-          "familiarity": "familiar"
+          "familiarity": "familiar",
+          "wetland_rating": "FACU"
         },
         {
           "id": "plant_black-gum",
-          "familiarity": "discovery"
+          "familiarity": "discovery",
+          "wetland_rating": "FAC"
         },
         {
           "id": "plant_eastern-white-pine",
-          "familiarity": "familiar"
+          "familiarity": "familiar",
+          "wetland_rating": "FACU"
         },
         {
           "id": "plant_norway-spruce",
@@ -670,46 +693,56 @@
           "deer_damage": {
             "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
             "url": "https://extension.rutgers.edu/deer-resistant-plants"
-          }
+          },
+          "wetland_rating": "FACU"
         },
         {
           "id": "plant_sassafras",
           "is_keystone": true,
           "keystone_type": "host_plant",
-          "keystone_description": "Obligate host plant for Spicebush Swallowtail butterfly caterpillars — along with Spicebush, one of only two native Lauraceae family members in NE PA. Berries provide fall food for songbirds during migration."
+          "keystone_description": "Obligate host plant for Spicebush Swallowtail butterfly caterpillars — along with Spicebush, one of only two native Lauraceae family members in NE PA. Berries provide fall food for songbirds during migration.",
+          "wetland_rating": "FACU"
         },
         {
           "id": "plant_eastern-redbud",
           "deer_damage": {
             "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
             "url": "https://extension.rutgers.edu/deer-resistant-plants"
-          }
+          },
+          "wetland_rating": "FACU"
         },
         {
           "id": "plant_hackberry",
-          "familiarity": "discovery"
+          "familiarity": "discovery",
+          "wetland_rating": "FACU"
         },
         {
-          "id": "plant_tulip-poplar"
+          "id": "plant_tulip-poplar",
+          "wetland_rating": "FACU"
         },
         {
           "id": "plant_box-elder",
-          "familiarity": "discovery"
+          "familiarity": "discovery",
+          "wetland_rating": "FAC"
         },
         {
-          "id": "plant_serviceberry"
+          "id": "plant_serviceberry",
+          "wetland_rating": "FAC"
         },
         {
-          "id": "plant_sweet-birch"
+          "id": "plant_sweet-birch",
+          "wetland_rating": "FACU"
         },
         {
           "id": "plant_hophornbeam",
-          "familiarity": "discovery"
+          "familiarity": "discovery",
+          "wetland_rating": "FACU"
         },
         {
           "id": "plant_japanese-honeysuckle",
           "status": "i",
-          "functional_description": "Semi-evergreen vine that smothers native shrubs and saplings under a dense twining canopy. Spreads by stolons and bird-dispersed black berries. Fragrant white-to-yellow tubular flowers (May–June) attract hummingbirds and sphinx moths — but the ecological cost is severe: dense growth shades out native understory plants and prevents tree regeneration. One of the most widespread invasive vines along Pennypack trails and riparian edges."
+          "functional_description": "Semi-evergreen vine that smothers native shrubs and saplings under a dense twining canopy. Spreads by stolons and bird-dispersed black berries. Fragrant white-to-yellow tubular flowers (May–June) attract hummingbirds and sphinx moths — but the ecological cost is severe: dense growth shades out native understory plants and prevents tree regeneration. One of the most widespread invasive vines along Pennypack trails and riparian edges.",
+          "wetland_rating": "FACU"
         },
         {
           "id": "plant_porcelainberry",
@@ -719,16 +752,19 @@
         {
           "id": "plant_oriental-bittersweet",
           "status": "i",
-          "functional_description": "Woody vine that girdles and strangles trees by coiling tightly around trunks and branches, eventually killing them under its weight and shade. Yellow-orange berries split open in fall to reveal red seeds — widely dispersed by birds. Aggressively outcompetes native American bittersweet (Celastrus scandens), which is now rare in PA. A serious threat to forest edge and intact woodland."
+          "functional_description": "Woody vine that girdles and strangles trees by coiling tightly around trunks and branches, eventually killing them under its weight and shade. Yellow-orange berries split open in fall to reveal red seeds — widely dispersed by birds. Aggressively outcompetes native American bittersweet (Celastrus scandens), which is now rare in PA. A serious threat to forest edge and intact woodland.",
+          "wetland_rating": "FACU"
         },
         {
           "id": "plant_canada-thistle",
-          "status": "i"
+          "status": "i",
+          "wetland_rating": "FACU"
         },
         {
           "id": "plant_multiflora-rose",
           "status": "i",
-          "functional_description": "Arching thorny shrub that forms impenetrable thickets along forest edges, roadsides, and stream banks, displacing native shrubs like spicebush and elderberry. A single plant can produce over half a million seeds per year, dispersed by birds through the winter. Ironically promoted by conservation agencies in the 1930s–50s for erosion control and wildlife cover — now one of PA's most problematic invasives. White flower clusters in May are fragrant but the long-term cost to native shrubland is severe."
+          "functional_description": "Arching thorny shrub that forms impenetrable thickets along forest edges, roadsides, and stream banks, displacing native shrubs like spicebush and elderberry. A single plant can produce over half a million seeds per year, dispersed by birds through the winter. Ironically promoted by conservation agencies in the 1930s–50s for erosion control and wildlife cover — now one of PA's most problematic invasives. White flower clusters in May are fragrant but the long-term cost to native shrubland is severe.",
+          "wetland_rating": "FACU"
         },
         {
           "id": "plant_common-periwinkle",
@@ -738,11 +774,13 @@
         {
           "id": "plant_japanese-wineberry",
           "status": "i",
-          "functional_description": "Arching cane shrub with distinctive red sticky-hairy stems that form dense thickets along stream banks and forest edges. Outcompetes native blackberries and raspberries (Rubus spp.) for space and pollinators. Red edible berries in July are dispersed by birds, deer, and humans. Spreads both by tip-rooting canes and seeds. Particularly aggressive along Pennypack riparian corridors where disturbance and light gaps favor its establishment."
+          "functional_description": "Arching cane shrub with distinctive red sticky-hairy stems that form dense thickets along stream banks and forest edges. Outcompetes native blackberries and raspberries (Rubus spp.) for space and pollinators. Red edible berries in July are dispersed by birds, deer, and humans. Spreads both by tip-rooting canes and seeds. Particularly aggressive along Pennypack riparian corridors where disturbance and light gaps favor its establishment.",
+          "wetland_rating": "FACU"
         },
         {
           "id": "plant_garlic-mustard",
-          "status": "i"
+          "status": "i",
+          "wetland_rating": "FACU"
         },
         {
           "id": "bird_american-bittern",
@@ -850,7 +888,8 @@
           "deer_damage": {
             "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
             "url": "https://extension.rutgers.edu/deer-resistant-plants"
-          }
+          },
+          "wetland_rating": "OBL"
         },
         {
           "id": "plant_common-violet",
@@ -859,7 +898,8 @@
           "deer_damage": {
             "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
             "url": "https://extension.rutgers.edu/deer-resistant-plants"
-          }
+          },
+          "wetland_rating": "FAC"
         },
         {
           "id": "insect_baltimore-checkerspot",
@@ -957,7 +997,8 @@
             }
           ],
           "functional_description": "Tall perennial with hollow stinging hairs (trichomes) containing formic acid, histamine, and serotonin that cause immediate skin irritation. Native throughout NE PA in rich, disturbed soils along stream banks and field edges. Ecologically critical as the primary larval host for Red Admiral and Eastern Comma butterflies — both require Urtica to complete their life cycle. Young spring shoots are highly nutritious and historically harvested as a cooked green. Spreads by rhizomes forming dense patches. A strong nutrient indicator: dense nettles mark historically fertilized or disturbed soils.",
-          "familiarity": "familiar"
+          "familiarity": "familiar",
+          "wetland_rating": "FACU"
         },
         {
           "id": "insect_broad-headed-sharpshooter",
@@ -1041,10 +1082,12 @@
         },
         {
           "id": "plant_sugar-maple",
-          "familiarity": "familiar"
+          "familiarity": "familiar",
+          "wetland_rating": "FACU"
         },
         {
-          "id": "plant_yellow-birch"
+          "id": "plant_yellow-birch",
+          "wetland_rating": "FAC"
         },
         {
           "id": "plant_mountain-laurel",
@@ -1052,45 +1095,57 @@
           "deer_damage": {
             "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
             "url": "https://extension.rutgers.edu/deer-resistant-plants"
-          }
+          },
+          "wetland_rating": "FACU"
         },
         {
           "id": "plant_great-rhododendron",
           "deer_damage": {
             "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
             "url": "https://extension.rutgers.edu/deer-resistant-plants"
-          }
+          },
+          "wetland_rating": "FAC"
         },
         {
           "id": "plant_highbush-blueberry",
-          "familiarity": "familiar"
+          "familiarity": "familiar",
+          "wetland_rating": "FACW"
         },
         {
-          "id": "plant_witch-hazel"
+          "id": "plant_witch-hazel",
+          "wetland_rating": "FACU"
         },
         {
-          "id": "plant_winterberry"
+          "id": "plant_winterberry",
+          "wetland_rating": "FACW"
         },
         {
-          "id": "plant_skunk-cabbage"
+          "id": "plant_skunk-cabbage",
+          "wetland_rating": "OBL"
         },
         {
-          "id": "plant_red-trillium"
+          "id": "plant_red-trillium",
+          "wetland_rating": "FACU"
         },
         {
-          "id": "plant_jack-in-the-pulpit"
+          "id": "plant_jack-in-the-pulpit",
+          "wetland_rating": "FACW"
         },
         {
-          "id": "plant_wild-bergamot"
+          "id": "plant_wild-bergamot",
+          "wetland_rating": "UPL"
         },
         {
-          "id": "plant_spotted-joe-pye-weed"
+          "id": "plant_spotted-joe-pye-weed",
+          "wetland_rating": "FACW"
         },
         {
-          "id": "plant_cardinal-flower"
+          "id": "plant_cardinal-flower",
+          "wetland_rating": "FACW"
         },
         {
-          "id": "plant_spotted-jewelweed"
+          "id": "plant_spotted-jewelweed",
+          "wetland_rating": "FACW"
         },
         {
           "id": "plant_american-chestnut",
@@ -1098,21 +1153,25 @@
         },
         {
           "id": "plant_white-ash",
-          "familiarity": "familiar"
+          "familiarity": "familiar",
+          "wetland_rating": "FACU"
         },
         {
-          "id": "plant_pitch-pine"
+          "id": "plant_pitch-pine",
+          "wetland_rating": "FACU"
         },
         {
           "id": "plant_virginia-creeper",
           "deer_damage": {
             "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
             "url": "https://extension.rutgers.edu/deer-resistant-plants"
-          }
+          },
+          "wetland_rating": "FACU"
         },
         {
           "id": "plant_poison-ivy",
-          "familiarity": "familiar"
+          "familiarity": "familiar",
+          "wetland_rating": "FAC"
         },
         {
           "id": "insect_luna-moth"
@@ -1145,20 +1204,24 @@
         },
         {
           "id": "plant_tree-of-heaven",
-          "status": "i"
+          "status": "i",
+          "wetland_rating": "FACU"
         },
         {
           "id": "plant_japanese-barberry",
           "status": "i",
-          "functional_description": "Thorny garden shrub that has spread into woods. Deer avoid it, so it replaces the native plants they eat. Dense stands shelter ticks. Pennsylvania has banned its sale."
+          "functional_description": "Thorny garden shrub that has spread into woods. Deer avoid it, so it replaces the native plants they eat. Dense stands shelter ticks. Pennsylvania has banned its sale.",
+          "wetland_rating": "FACU"
         },
         {
           "id": "plant_japanese-stiltgrass",
-          "status": "i"
+          "status": "i",
+          "wetland_rating": "FAC"
         },
         {
           "id": "plant_japanese-knotweed",
-          "status": "i"
+          "status": "i",
+          "wetland_rating": "FACU"
         },
         {
           "id": "bird_bald-eagle",
@@ -1299,10 +1362,12 @@
         },
         {
           "id": "plant_red-maple",
-          "familiarity": "familiar"
+          "familiarity": "familiar",
+          "wetland_rating": "FAC"
         },
         {
-          "id": "plant_eastern-red-cedar"
+          "id": "plant_eastern-red-cedar",
+          "wetland_rating": "FACU"
         },
         {
           "id": "insect_fall-field-cricket",
@@ -1338,7 +1403,8 @@
         },
         {
           "id": "plant_little-bluestem",
-          "functional_description": "A native bunch grass of dry, open ground that turns copper in fall. Grasshoppers and the caterpillars of several skippers feed on it, and small birds eat its seeds in winter."
+          "functional_description": "A native bunch grass of dry, open ground that turns copper in fall. Grasshoppers and the caterpillars of several skippers feed on it, and small birds eat its seeds in winter.",
+          "wetland_rating": "FACU"
         },
         {
           "id": "plant_woodland-sunflower",
@@ -1347,12 +1413,14 @@
         {
           "id": "plant_common-duckweed",
           "functional_description": "A tiny plant that floats on still water, often covering a pond in green. Ducks and turtles eat it.",
-          "familiarity": "familiar"
+          "familiarity": "familiar",
+          "wetland_rating": "OBL"
         },
         {
           "id": "plant_golden-alexanders",
           "functional_description": "A native member of the carrot family with flat yellow flowers in spring. Black swallowtail caterpillars grow up on it.",
-          "familiarity": "discovery"
+          "familiarity": "discovery",
+          "wetland_rating": "FAC"
         },
         {
           "id": "bird_song-sparrow",
@@ -1416,20 +1484,24 @@
         },
         {
           "id": "plant_virginia-spring-beauty",
-          "functional_description": "A small pink-striped wildflower that carpets the woods before the trees leaf out, then disappears by midsummer. It is early food for bees, and mice and chipmunks dig up its corms."
+          "functional_description": "A small pink-striped wildflower that carpets the woods before the trees leaf out, then disappears by midsummer. It is early food for bees, and mice and chipmunks dig up its corms.",
+          "wetland_rating": "FAC"
         },
         {
           "id": "plant_mayapple",
-          "functional_description": "Umbrella-like leaves rise in colonies from one spreading root. The leaves are poisonous, but box turtles eat the ripe fruit and carry the seeds to new places."
+          "functional_description": "Umbrella-like leaves rise in colonies from one spreading root. The leaves are poisonous, but box turtles eat the ripe fruit and carry the seeds to new places.",
+          "wetland_rating": "FACU"
         },
         {
           "id": "plant_bloodroot",
-          "functional_description": "A white early spring wildflower with orange-red sap. Its blooms last only a few days and feed early bees with pollen; ants carry off its seeds."
+          "functional_description": "A white early spring wildflower with orange-red sap. Its blooms last only a few days and feed early bees with pollen; ants carry off its seeds.",
+          "wetland_rating": "UPL"
         },
         {
           "id": "plant_white-snakeroot",
           "functional_description": "A shade plant with clouds of small white flowers from midsummer to October, when little else blooms in the woods. Its leaves are toxic, so deer leave it alone.",
-          "familiarity": "discovery"
+          "familiarity": "discovery",
+          "wetland_rating": "FACU"
         },
         {
           "id": "plant_yellow-trout-lily",
@@ -1437,31 +1509,37 @@
         },
         {
           "id": "plant_pokeweed",
-          "functional_description": "A tall plant with magenta stems and dark berries that springs up on disturbed ground. The berries poison people but feed many birds, which spread the seeds."
+          "functional_description": "A tall plant with magenta stems and dark berries that springs up on disturbed ground. The berries poison people but feed many birds, which spread the seeds.",
+          "wetland_rating": "FACU"
         },
         {
           "id": "plant_american-sycamore",
           "functional_description": "The pale, peeling giant of the creek bank. Old trees become hollow and shelter owls, wood ducks, swifts and bats, and its seed balls feed small birds in winter.",
-          "familiarity": "familiar"
+          "familiarity": "familiar",
+          "wetland_rating": "FACW"
         },
         {
           "id": "plant_black-walnut",
           "functional_description": "A tall tree of rich creek-side soil. Its hard nuts fall in October and feed squirrels and other animals able to open them.",
-          "familiarity": "familiar"
+          "familiarity": "familiar",
+          "wetland_rating": "FACU"
         },
         {
           "id": "plant_silver-maple",
           "functional_description": "A fast-growing floodplain maple. Squirrels eat its buds at the end of winter, when other food is scarce, and hollows in older trees shelter owls, raccoons and opossums.",
-          "familiarity": "familiar"
+          "familiarity": "familiar",
+          "wetland_rating": "FACW"
         },
         {
           "id": "plant_blackhaw",
           "functional_description": "A native viburnum with flat white flower clusters in spring. Its dark fruit hangs into winter and is eaten by birds, chipmunks and mice.",
-          "familiarity": "discovery"
+          "familiarity": "discovery",
+          "wetland_rating": "FACU"
         },
         {
           "id": "plant_virginia-bluebells",
-          "functional_description": "Pink buds open into sky-blue bells that cover floodplain woods in April. They feed long-tongued bees and the first hummingbirds, then die back by summer."
+          "functional_description": "Pink buds open into sky-blue bells that cover floodplain woods in April. They feed long-tongued bees and the first hummingbirds, then die back by summer.",
+          "wetland_rating": "FACW"
         },
         {
           "id": "insect_common-eastern-bumble-bee",
@@ -1552,38 +1630,47 @@
           "familiarity": "discovery"
         },
         {
-          "id": "plant_river-birch"
+          "id": "plant_river-birch",
+          "wetland_rating": "FACW"
         },
         {
-          "id": "plant_buttonbush"
+          "id": "plant_buttonbush",
+          "wetland_rating": "OBL"
         },
         {
           "id": "plant_american-elderberry",
           "familiarity": "familiar"
         },
         {
-          "id": "plant_american-hornbeam"
+          "id": "plant_american-hornbeam",
+          "wetland_rating": "FAC"
         },
         {
-          "id": "plant_cutleaf-coneflower"
+          "id": "plant_cutleaf-coneflower",
+          "wetland_rating": "FACW"
         },
         {
-          "id": "plant_great-blue-lobelia"
+          "id": "plant_great-blue-lobelia",
+          "wetland_rating": "FACW"
         },
         {
           "id": "plant_wood-nettle",
-          "familiarity": "discovery"
+          "familiarity": "discovery",
+          "wetland_rating": "FAC"
         },
         {
-          "id": "plant_sensitive-fern"
+          "id": "plant_sensitive-fern",
+          "wetland_rating": "FACW"
         },
         {
           "id": "plant_lesser-celandine",
-          "status": "i"
+          "status": "i",
+          "wetland_rating": "FAC"
         },
         {
           "id": "plant_purple-loosestrife",
-          "status": "i"
+          "status": "i",
+          "wetland_rating": "FACW"
         },
         {
           "id": "fish_white-sucker",
@@ -1622,28 +1709,35 @@
         },
         {
           "id": "plant_fragrant-water-lily",
-          "familiarity": "familiar"
+          "familiarity": "familiar",
+          "wetland_rating": "OBL"
         },
         {
-          "id": "plant_spatterdock"
+          "id": "plant_spatterdock",
+          "wetland_rating": "OBL"
         },
         {
-          "id": "plant_pickerelweed"
+          "id": "plant_pickerelweed",
+          "wetland_rating": "OBL"
         },
         {
           "id": "plant_arrow-arum",
-          "familiarity": "discovery"
+          "familiarity": "discovery",
+          "wetland_rating": "OBL"
         },
         {
           "id": "plant_lizards-tail",
-          "familiarity": "discovery"
+          "familiarity": "discovery",
+          "wetland_rating": "OBL"
         },
         {
-          "id": "plant_coontail"
+          "id": "plant_coontail",
+          "wetland_rating": "OBL"
         },
         {
           "id": "plant_common-arrowhead",
-          "familiarity": "familiar"
+          "familiarity": "familiar",
+          "wetland_rating": "OBL"
         },
         {
           "id": "fish_smallmouth-bass",
@@ -1674,13 +1768,16 @@
         },
         {
           "id": "plant_common-reed",
-          "status": "i"
+          "status": "i",
+          "wetland_rating": "FACW"
         },
         {
-          "id": "plant_wild-rice"
+          "id": "plant_wild-rice",
+          "wetland_rating": "OBL"
         },
         {
-          "id": "plant_swamp-rose-mallow"
+          "id": "plant_swamp-rose-mallow",
+          "wetland_rating": "OBL"
         },
         {
           "id": "bird_great-egret",

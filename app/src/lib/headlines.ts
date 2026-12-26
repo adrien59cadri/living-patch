@@ -1,4 +1,4 @@
-import { countOf, dangersOf, isPlant, nameOf, setbackOf } from './game';
+import { countOf, dangersOf, isPlant, isWet, nameOf, setbackOf } from './game';
 import type { Board, GameState } from './game';
 import { chainGroups, listed } from './points';
 
@@ -54,7 +54,9 @@ export function headlinesOf(board: Board, before: GameState, after: GameState): 
   const thinned: Headline[] = thinner.length > 0 && nearlyGone.length === 0 ? [{ icon: '📉', tone: 'calm', text: `Fewer ${listed(thinner)} than before` }] : [];
 
   const stands: Headline[] = after.long?.stood === after.turn && !before.long!.stood ? [{ icon: '🌳', tone: 'good', text: 'Your patch stands on its own' }] : [];
-  const all = [...stands, ...losses, ...arrived, ...nearlyGone, ...wish, ...arrivals, ...weathered, ...beaten, ...spread, ...thinned];
+  const water: Headline[] = isWet(after) && !isWet(before) ? [{ icon: '🦫', tone: 'warn', text: 'Beavers dammed the creek. The ground is getting wet' }]
+    : isWet(before) && !isWet(after) ? [{ icon: '💧', tone: 'warn', text: 'The dam washed out. The ground is drying' }] : [];
+  const all = [...stands, ...water, ...losses, ...arrived, ...nearlyGone, ...wish, ...arrivals, ...weathered, ...beaten, ...spread, ...thinned];
   if (all.length === 0) {
     const grew = after.patch.filter(id => countOf(board, after, id) > countOf(board, before, id)).length;
     return [{ icon: '🌱', tone: 'calm', text: `A quiet turn${grew > 0 ? `: ${grew} species grew in number` : ''}` }];

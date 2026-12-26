@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { RUNAWAY_AT, countOf, isUnhunted, linksOf, nameOf } from '../../lib/game';
+import { isWet, RUNAWAY_AT, countOf, isUnhunted, linksOf, nameOf } from '../../lib/game';
 import type { Board, GameState, Move } from '../../lib/game';
 import { BIRD_FORMS, INSECT_FORMS } from '../../lib/designTokens';
 import { historyOf } from '../../lib/turns';
@@ -66,7 +66,8 @@ function Crowd({ board, state, selected, onSelect }: Props) {
     }
   }
   const { hasPond } = state.long ?? {};
-  const height = Math.max(y + 24, 200) + (hasPond ? 70 : 0);
+  const hasDam = isWet(state);
+  const height = Math.max(y + 24, 200) + (hasPond ? 70 : 0) + (hasDam ? 34 : 0);
   // Each animal goes by a plant it is linked to, the one with the least company, or by its prey
   const company = new Map<string, number>();
   for (const id of patch.filter(a => board.needs.has(a))) {
@@ -86,7 +87,8 @@ function Crowd({ board, state, selected, onSelect }: Props) {
       <svg viewBox={`0 0 ${WIDTH} ${height}`} aria-hidden="true" className="absolute inset-0 h-full w-full">
         <rect width={WIDTH} height={SKY + 30} className="fill-sky-100" />
         <path d={`M0 ${SKY + 14}Q90 ${SKY - 16} 190 ${SKY + 8}T${WIDTH} ${SKY}V${height}H0Z`} className="fill-lime-100" />
-        {hasPond && <ellipse cx={WIDTH / 2} cy={height - 44} rx={130} ry={30} className="fill-sky-300 stroke-lime-700" strokeWidth={3} />}
+        {hasPond && <ellipse cx={WIDTH / 2} cy={height - 44 - (hasDam ? 34 : 0)} rx={130} ry={30} className="fill-sky-300 stroke-lime-700" strokeWidth={3} />}
+        {hasDam && <><rect y={height - 24} width={WIDTH} height={24} className="fill-sky-300" /><path d={`M${WIDTH * 0.7} ${height}l10 -34M${WIDTH * 0.7 + 10} ${height}l-4 -34M${WIDTH * 0.7 - 6} ${height - 10}l24 -10`} className="stroke-amber-900" strokeWidth={5} strokeLinecap="round" /></>}
         {order.map(id => {
           const { x, y: base, size, fill } = spots.get(id)!;
           const { box, d } = shapes[shapeFor(form(id))];

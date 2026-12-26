@@ -1,4 +1,4 @@
-import { BITE, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, POND_COST, RUNAWAY_BITE, wantBox } from '../../lib/game';
+import { BEAVERS_DAM, BITE, damBuilders, likesDryGround, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, POND_COST, RUNAWAY_BITE, wantBox } from '../../lib/game';
 import { ACTION_STYLE } from './actionStyle';
 import { LearnMore } from './LearnMore';
 import type { LessonId } from '../../lib/lessons';
@@ -159,6 +159,24 @@ function tilesFor(board: Board, state: GameState): Tile[] {
       text: state.patch.includes(bird) ? food : 'Can come if it has a home',
       note: others.length > 0 ? `${others.length} more could use boxes` : undefined,
       actions: [{ label: 'Nest boxes', move: { type: 'box', id: bird } }],
+    });
+  }
+  const beavers = damBuilders(board, state);
+  const damPrice = priceOf(board, state, { type: 'dam' });
+  const until = state.long?.damUntil;
+  if (board.wetLife && (until !== undefined || damPrice !== null || beavers > 0)) {
+    const dry = state.patch.filter(id => likesDryGround(board.speciesById.get(id)!)).length;
+    const lose = dry > 0 ? `${dry} plant${dry === 1 ? '' : 's'} of dry ground ${until === undefined ? 'would have' : dry === 1 ? 'has' : 'have'} less room` : 'Life of wet ground feels at home';
+    tiles.push({
+      key: 'dam',
+      lesson: 'dam',
+      icon: '🦫',
+      title: until === undefined ? (beavers > 0 ? `${beavers} beaver${beavers === 1 ? '' : 's'}` : 'Dam the creek') : beavers > 0 ? 'Beaver dam' : `Your dam: ${until - state.turn} turn${until - state.turn === 1 ? '' : 's'} left`,
+      text: lose,
+      note: until !== undefined ? (beavers > 0 ? 'Beavers keep it up' : undefined)
+        : beavers > 0 ? `${BEAVERS_DAM} of them will dam the creek`
+        : !state.long!.wetDealt && board.wetLife.length > 0 ? `${board.wetLife.length} new species could come` : undefined,
+      actions: damPrice === null ? undefined : [{ label: until === undefined ? 'Build a dam' : 'Mend the dam', move: { type: 'dam' } }],
     });
   }
   if (priceOf(board, state, { type: 'pond' }) !== null) {

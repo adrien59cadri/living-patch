@@ -118,6 +118,8 @@ export const TaxonSchema = z
     short_name: z.string().min(1).optional(),
     /** A tree or shrub whose roots hold a stream bank. In the game, a few kinds together stop a flood */
     holds_banks: z.boolean().optional(),
+    /** An animal that dams streams. In the game, enough of them wet the ground */
+    builds_dams: z.literal(true).optional(),
     latin_name: z.string().min(1),
     form: FormSchema,
     diet: listOf(word(keysOf(DIETS), replacements(DIETS))).optional(),
@@ -162,6 +164,11 @@ export const GuideSpeciesSchema = z
      * safer or not rated.
      */
     deer_damage: EvidenceSchema.optional(),
+    /**
+     * Only for plants: how much it grows in wetlands here, from OBL (nearly always) to UPL (nearly never).
+     * From the National Wetland Plant List for this region, as shown on USDA PLANTS. Left out when not rated.
+     */
+    wetland_rating: z.enum(['OBL', 'FACW', 'FAC', 'FACU', 'UPL']).optional(),
   })
   .strict();
 

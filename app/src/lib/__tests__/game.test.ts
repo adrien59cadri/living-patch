@@ -523,7 +523,7 @@ describe('a long game', () => {
   it('gives lost species another chance, and never deals one twice', () => {
     const everywhere = [...state.patch, ...state.row, ...state.deck];
     expect(new Set(everywhere).size).toBe(everywhere.length);
-    expect(new Set(everywhere)).toEqual(new Set([...long.start, ...long.deck]));
+    expect(new Set(everywhere)).toEqual(new Set([...long.start, ...long.deck, ...(state.long!.wetDealt ? long.wetLife! : [])]));
   });
 
   it('is the same again when its moves are played again', () => {

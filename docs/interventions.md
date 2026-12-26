@@ -51,7 +51,7 @@ Each one changes a condition, and the change is what helps species. None is a ne
 
 ## Later: change the land itself
 
-Adrien's idea, December 2026: dams like a beaver's, felling and draining, done by the player or by an animal. Not decided or built.
+Adrien's idea, December 2026: dams like a beaver's, felling and draining, done by the player or by an animal. **The dam is built** for the long game, see `game-design.md`. Draining, felling and starting on drained land are not.
 
 **The idea**: a patch gets two things that can change, **how wet** and **how open** it is. Every change has winners and losers, which no move has today: pond and boxes only help.
 
@@ -67,11 +67,10 @@ Adrien's idea, December 2026: dams like a beaver's, felling and draining, done b
 - **It could give chapter 2 its aim, and the marsh a project**: a marsh has no use for a pond, but water that rises and falls matters there.
 - **No map needed at first**: two dials on the whole patch would test it. Tiles come later, see `game-plan.md`.
 
-**What to read before building** (found by search, not read yet, so not graded)
-- Maryland DNR on [beavers and small dams](https://news.maryland.gov/dnr/2021/01/01/leave-it-to-beavers-keystone-species-provides-nature-based-restoration), the closest to the valley. Early findings
-- [Big Spring Run](https://www.epa.gov/sites/default/files/2016-01/documents/pa_bigspringrun.pdf), Lancaster County, PA: old mill mud dug out, and a wet meadow came back
-- Most measured results for dams like a beaver's come from western streams, such as [Bridge Creek, Oregon](https://www.nature.com/articles/srep28581)
-- Still missing: closing ditches in the mid-Atlantic, felling and what follows, and which of our species flooding kills
+**What was read** is graded in [`knowledge/sources.md`](knowledge/sources.md) [K31 to K34].
+
+- Most measured results for dams like a beaver's come from western streams, such as [Bridge Creek, Oregon](https://www.nature.com/articles/srep28581) (found by search, not read)
+- Still missing: closing ditches in the mid-Atlantic, felling and what follows, and which of our species flooding kills. The game uses how often each plant grows in wetlands instead, which is not the same
 
 ## Later: a mode where species come by themselves
 

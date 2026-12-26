@@ -4,6 +4,29 @@ Checked December 2026 against research-grade [iNaturalist](https://www.inaturali
 
 **Since this review**, 7 water plants and 6 fish were added (fragrant water lily, spatterdock, pickerelweed, arrow arum, lizard's tail, coontail, common arrowhead; smallmouth, largemouth and rock bass, tessellated darter, banded killifish, common shiner). The tables below are from before. Coontail and common arrowhead have no research-grade record in the watershed, so they are in the guide but not in the Pennypack cards. The three bass were stocked: their native range is [farther west](https://nas.er.usgs.gov/queries/factsheet.aspx?SpeciesID=396).
 
+**Checked again on 26 December 2026**, against the same iNaturalist counts. The tables below are from the first check; these are the changes and what still stands.
+
+| | First check | Now |
+|---|---|---|
+| Eastern Pennsylvania guide | 302 species | 325 |
+| Pennypack cards | 249 | 260 |
+| Fish of the Pennypack, 25 most recorded | 6 | 12 |
+| Fish of Pennsylvania, 25 most recorded | 7 | 13 |
+| Plants, birds, mammals, insects | | About the same |
+| Spiders, snails and mussels, fungi | Nearly none | Still nearly none |
+| Links without a source, Eastern Pennsylvania | not counted | 70 of 1,197 |
+| Animals without food marked for Maryland to Maine | 102 of 238 | **114 of 250**. Still the largest gap |
+
+**By scenario**, counting Eastern Pennsylvania, then with Maryland to Maine added:
+
+| Land | Animals / plants | With Maryland to Maine | Links among them |
+|---|---|---|---|
+| Meadow and field | 74 / 23 | 74 / 23 | 187 |
+| Fresh wetland and pond | 69 / 34 | 73 / 36 | 267, then 274 |
+| Brackish and salt marsh, estuary | 8 / 1 | 30 / 5 | 5, then 43 |
+
+Meadow and fresh wetland are ready to play. Brackish marsh is not: 5 plants and 43 links are too few for a game that lasts.
+
 **Read this first**
 - The yardstick is what people photograph. It favours what is big, common, daytime and easy to name, and says little about what matters most to the land.
 - We compare with the 100 most recorded species of each group (fewer where fewer are recorded).
