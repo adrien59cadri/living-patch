@@ -5702,7 +5702,7 @@
     {
       "id": "bird_northern-harrier",
       "common_name": "Northern Harrier",
-      "latin_name": "Circus cyaneus",
+      "latin_name": "Circus hudsonius",
       "form": "raptor",
       "diet": [
         "carnivore"
@@ -5723,9 +5723,9 @@
         "year_round"
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Circus_cyaneus_265961899.jpg/960px-Circus_cyaneus_265961899.jpg",
-        "author": "Александр Чегодаев",
-        "source_url": "https://en.wikipedia.org/wiki/Circus_cyaneus"
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/20250215_northern_harrier_hockanum_reservoir_PD208081.jpg/960px-20250215_northern_harrier_hockanum_reservoir_PD208081.jpg",
+        "author": "Paul Danese",
+        "source_url": "https://en.wikipedia.org/wiki/Northern_harrier"
       },
       "conservation_status": "LC"
     },
@@ -5907,7 +5907,7 @@
     {
       "id": "bird_coopers-hawk",
       "common_name": "Cooper's Hawk",
-      "latin_name": "Accipiter cooperii",
+      "latin_name": "Astur cooperii",
       "form": "raptor",
       "diet": [
         "carnivore"
@@ -10282,7 +10282,7 @@
     {
       "id": "amphibian_pig-frog",
       "common_name": "Pig Frog",
-      "latin_name": "Pseudophryne hammondi",
+      "latin_name": "Lithobates grylio",
       "form": "frog",
       "diet": [
         "insectivore"
@@ -10515,7 +10515,7 @@
     {
       "id": "amphibian_three-lined-salamander",
       "common_name": "Three-lined Salamander",
-      "latin_name": "Eurycea trilineata",
+      "latin_name": "Eurycea guttolineata",
       "form": "salamander",
       "diet": [
         "insectivore"

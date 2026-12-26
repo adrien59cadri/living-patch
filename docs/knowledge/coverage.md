@@ -118,3 +118,26 @@ For 77 of those 102, a food link exists but is marked only for Pennsylvania. Eac
 5. **Vernal pools and swamps**, if they become places in the game.
 
 Not every gap should be filled: the game needs species people can tell apart and links with a source.
+
+## Is what we have correct?
+
+Audit of 26 December 2026, over all 559 species and 1,288 pieces of evidence.
+
+| Check | Result |
+|---|---|
+| Is each scientific name real, and the right kind of life? (GBIF) | Four wrong or out of date, fixed: northern harrier, Cooper's hawk, and two Florida amphibians. The southern toad was fixed just before. **One species, the "gopher tortoise skipper" (Florida draft), is in neither GBIF nor Wikimedia Commons** |
+| Is each quote on the page it cites? | 1,243 of the 1,247 we could check. The other 4 lose a number when read by a program, and were not checked by hand. 15 pages were too busy to open, and 26 pieces of evidence have no quote |
+| Does a source marked "documented" name both species? | 822 of 843 pairs plainly. The other 21 use a group ("rabbits", "acorns") or a shortened list of predators; the predator lists we looked up do name the animal |
+| Are the birds, mammals, reptiles, amphibians, fish and plants of the two Northeast guides recorded there? (iNaturalist) | All but two rare mammals, Indiana bat and water shrew. Both are rare or hard to see, so that proves nothing |
+| Links that contradict diet or kind of life | None. 3 plant eaters that sometimes take animals, each with a source |
+
+**What the audit does not show**: that a quote supports exactly what we claim, or that the 423 links marked "inferred" hold for the species itself.
+
+### What to do, in order
+1. **Source or drop the links without evidence**: 71. Some make strong claims, such as "primary pollinator"
+2. **Food for Maryland to Maine**: 114 of 250 animals have none marked there, though most have a link marked for Pennsylvania
+3. **Norway spruce is marked invasive** without a source. Check the state's list
+4. **Turkey vulture has no food**, because no link word covers eating what is already dead
+5. **No native bullies** (`status: 'nb'`) are marked in any region, though the app has a filter and a Learn section for them
+6. **Florida stays a draft**: 207 species and not one link. The skipper should go unless a source turns up
+7. **Groups we barely have**: spiders, snails, mussels and fungi
