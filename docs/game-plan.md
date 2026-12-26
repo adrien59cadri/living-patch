@@ -28,7 +28,7 @@ Every stage has to pass the same tests:
 Why first: all fit the current screen, and events are the biggest gap in variety.
 
 ## Mid term: a richer Pennypack
-- **The valley's own cast**: add the most recorded species still missing, such as song sparrow, bluegill, mayapple and spring beauty, with sourced links
+- **The valley's own cast**: add the most recorded species still missing, with sourced links. *Added: 32, among them song sparrow, mayapple, spring beauty and redbreast sunfish*
 - **Seasons**: the data already has active seasons. Spring flowers and winter birds would change which cards turn up
 - **More setbacks**, once the first three prove fun
 - **Animals that arrive by themselves** when the patch suits them, tried in the card game first

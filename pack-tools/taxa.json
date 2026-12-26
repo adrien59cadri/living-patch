@@ -6531,6 +6531,478 @@
         "source_url": "https://en.wikipedia.org/wiki/Zizia_aurea"
       },
       "taxonomic_group": "group_carrot-family-plants"
+    },
+    {
+      "id": "bird_song-sparrow",
+      "common_name": "Song Sparrow",
+      "latin_name": "Melospiza melodia",
+      "form": "songbird",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Song_sparrow_in_Prospect_Park_%2893031%29.jpg/960px-Song_sparrow_in_Prospect_Park_%2893031%29.jpg",
+        "author": "Rhododendrites",
+        "source_url": "https://en.wikipedia.org/wiki/Melospiza_melodia"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_gray-catbird",
+      "common_name": "Gray Catbird",
+      "latin_name": "Dumetella carolinensis",
+      "form": "songbird",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Gray_catbird_%2885315%29.jpg/500px-Gray_catbird_%2885315%29.jpg",
+        "author": "Rhododendrites",
+        "source_url": "https://en.wikipedia.org/wiki/Dumetella_carolinensis"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_red-bellied-woodpecker",
+      "common_name": "Red-bellied Woodpecker",
+      "latin_name": "Melanerpes carolinus",
+      "form": "woodpecker",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Red-bellied_Woodpecker-27527.jpg/960px-Red-bellied_Woodpecker-27527.jpg",
+        "author": "Ken Thomas",
+        "source_url": "https://en.wikipedia.org/wiki/Melanerpes_carolinus"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_common-grackle",
+      "common_name": "Common Grackle",
+      "latin_name": "Quiscalus quiscula",
+      "form": "songbird",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Common_grackle_in_PP_%2836732%29.jpg/960px-Common_grackle_in_PP_%2836732%29.jpg",
+        "author": "Rhododendrites",
+        "source_url": "https://en.wikipedia.org/wiki/Quiscalus_quiscula"
+      },
+      "conservation_status": "NT"
+    },
+    {
+      "id": "bird_dark-eyed-junco",
+      "common_name": "Dark-eyed Junco",
+      "latin_name": "Junco hyemalis",
+      "form": "songbird",
+      "diet": [
+        "granivore",
+        "insectivore"
+      ],
+      "ecological_role": "omnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Junco_hyemalis_hyemalis_CT1_%28cropped%29.jpg/960px-Junco_hyemalis_hyemalis_CT1_%28cropped%29.jpg",
+        "author": "Cephas",
+        "source_url": "https://en.wikipedia.org/wiki/Junco_hyemalis"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_red-winged-blackbird",
+      "common_name": "Red-winged Blackbird",
+      "latin_name": "Agelaius phoeniceus",
+      "form": "songbird",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Red-Winged_Blackbird.png/960px-Red-Winged_Blackbird.png",
+        "author": "Chuck Homler, Focus On Wildlife",
+        "source_url": "https://en.wikipedia.org/wiki/Agelaius_phoeniceus"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_white-throated-sparrow",
+      "common_name": "White-throated Sparrow",
+      "latin_name": "Zonotrichia albicollis",
+      "form": "songbird",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Zonotrichia_albicollis_CT1.jpg/500px-Zonotrichia_albicollis_CT1.jpg",
+        "author": "Cephas",
+        "source_url": "https://en.wikipedia.org/wiki/Zonotrichia_albicollis"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_mallard",
+      "common_name": "Mallard",
+      "latin_name": "Anas platyrhynchos",
+      "form": "duck",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Makro_Freak_bar.jpg",
+        "author": "Richard Bartz",
+        "source_url": "https://en.wikipedia.org/wiki/Anas_platyrhynchos"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_canada-goose",
+      "common_name": "Canada Goose",
+      "latin_name": "Branta canadensis",
+      "form": "duck",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Canada_goose_on_Seedskadee_NWR_%2827826185489%29.jpg/960px-Canada_goose_on_Seedskadee_NWR_%2827826185489%29.jpg",
+        "author": "USFWS Mountain-Prairie",
+        "source_url": "https://en.wikipedia.org/wiki/Branta_canadensis"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_eastern-phoebe",
+      "common_name": "Eastern Phoebe",
+      "latin_name": "Sayornis phoebe",
+      "form": "songbird",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "predator",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Sayornis_phoebe_-Owen_Conservation_Park%2C_Madison%2C_Wisconsin%2C_USA-8.jpg/500px-Sayornis_phoebe_-Owen_Conservation_Park%2C_Madison%2C_Wisconsin%2C_USA-8.jpg",
+        "author": "John Benson",
+        "source_url": "https://en.wikipedia.org/wiki/Sayornis_phoebe"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_carolina-chickadee",
+      "common_name": "Carolina Chickadee",
+      "latin_name": "Poecile carolinensis",
+      "form": "songbird",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Carolina_Chickadee1_by_Dan_Pancamo.jpg/960px-Carolina_Chickadee1_by_Dan_Pancamo.jpg",
+        "author": "Dan Pancamo",
+        "source_url": "https://en.wikipedia.org/wiki/Poecile_carolinensis"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_tufted-titmouse",
+      "common_name": "Tufted Titmouse",
+      "latin_name": "Baeolophus bicolor",
+      "form": "songbird",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Tufted_titmouse_%2884917%29.jpg/960px-Tufted_titmouse_%2884917%29.jpg",
+        "author": "Rhododendrites",
+        "source_url": "https://en.wikipedia.org/wiki/Baeolophus_bicolor"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_chimney-swift",
+      "common_name": "Chimney Swift",
+      "latin_name": "Chaetura pelagica",
+      "form": "songbird",
+      "diet": [
+        "insectivore"
+      ],
+      "ecological_role": "predator",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Chaetura_pelagica%2C_by_Lake_Erie%2C_Cleveland%2C_Ohio%2C_USA_339593191.jpg/500px-Chaetura_pelagica%2C_by_Lake_Erie%2C_Cleveland%2C_Ohio%2C_USA_339593191.jpg",
+        "author": "Adam Jackson",
+        "source_url": "https://en.wikipedia.org/wiki/Chaetura_pelagica"
+      },
+      "conservation_status": "VU"
+    },
+    {
+      "id": "bird_brown-headed-cowbird",
+      "common_name": "Brown-headed Cowbird",
+      "latin_name": "Molothrus ater",
+      "form": "songbird",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Brown-headed_cowbird_male_%2871126%29.jpg/960px-Brown-headed_cowbird_male_%2871126%29.jpg",
+        "author": "Rhododendrites",
+        "source_url": "https://en.wikipedia.org/wiki/Molothrus_ater"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_virginia-spring-beauty",
+      "common_name": "Virginia Spring Beauty",
+      "latin_name": "Claytonia virginica",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Claytonia_virginica_2_Radnor_Lake.jpg/960px-Claytonia_virginica_2_Radnor_Lake.jpg",
+        "author": "Kaldari",
+        "source_url": "https://en.wikipedia.org/wiki/Claytonia_virginica"
+      }
+    },
+    {
+      "id": "plant_mayapple",
+      "common_name": "Mayapple",
+      "latin_name": "Podophyllum peltatum",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Podophyllum_peltatum_Arkansas.jpg/960px-Podophyllum_peltatum_Arkansas.jpg",
+        "author": "Eric Hunt",
+        "source_url": "https://en.wikipedia.org/wiki/Podophyllum_peltatum"
+      }
+    },
+    {
+      "id": "plant_bloodroot",
+      "common_name": "Bloodroot",
+      "latin_name": "Sanguinaria canadensis",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Sanguinaria_canadensis_Arkansas.jpg/960px-Sanguinaria_canadensis_Arkansas.jpg",
+        "author": "Eric Hunt",
+        "source_url": "https://en.wikipedia.org/wiki/Sanguinaria_canadensis"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_white-snakeroot",
+      "common_name": "White Snakeroot",
+      "latin_name": "Ageratina altissima",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Eupatorium-rugosum-flowers.JPG/500px-Eupatorium-rugosum-flowers.JPG",
+        "author": "Sten Porse",
+        "source_url": "https://en.wikipedia.org/wiki/Ageratina_altissima"
+      }
+    },
+    {
+      "id": "plant_yellow-trout-lily",
+      "common_name": "Yellow Trout Lily",
+      "latin_name": "Erythronium americanum",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Erythronium_americanum_-_anterior.jpg/500px-Erythronium_americanum_-_anterior.jpg",
+        "author": "The Cosmonaut",
+        "source_url": "https://en.wikipedia.org/wiki/Erythronium_americanum"
+      }
+    },
+    {
+      "id": "plant_pokeweed",
+      "common_name": "American Pokeweed",
+      "latin_name": "Phytolacca americana",
+      "form": "plant",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Pokeweed_bush_in_Northumberland_County%2C_Pennsylvania.JPG/500px-Pokeweed_bush_in_Northumberland_County%2C_Pennsylvania.JPG",
+        "author": "Jakec",
+        "source_url": "https://en.wikipedia.org/wiki/Phytolacca_americana"
+      }
+    },
+    {
+      "id": "plant_american-sycamore",
+      "common_name": "American Sycamore",
+      "latin_name": "Platanus occidentalis",
+      "form": "tree",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Pawling_Sycamore%2C_Valley_Forge_National_Historic_Park%2C_Pennsylvania_June_2024.jpg/960px-Pawling_Sycamore%2C_Valley_Forge_National_Historic_Park%2C_Pennsylvania_June_2024.jpg",
+        "author": "Marty Aligata",
+        "source_url": "https://en.wikipedia.org/wiki/Platanus_occidentalis"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_black-walnut",
+      "common_name": "Black Walnut",
+      "latin_name": "Juglans nigra",
+      "form": "tree",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Black_Walnut_nut_and_leave_detail.JPG/500px-Black_Walnut_nut_and_leave_detail.JPG",
+        "author": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Juglans_nigra"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_silver-maple",
+      "common_name": "Silver Maple",
+      "latin_name": "Acer saccharinum",
+      "form": "tree",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Silber-Ahorn_%28Acer_saccharinum%29.jpg/960px-Silber-Ahorn_%28Acer_saccharinum%29.jpg",
+        "author": "Darkone",
+        "source_url": "https://en.wikipedia.org/wiki/Acer_saccharinum"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_blackhaw",
+      "common_name": "Blackhaw",
+      "latin_name": "Viburnum prunifolium",
+      "form": "shrub",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Viburnum_prunifolium_USDA1.jpg/500px-Viburnum_prunifolium_USDA1.jpg",
+        "author": "Robert H. Mohlenbrock. USDA SCS",
+        "source_url": "https://en.wikipedia.org/wiki/Viburnum_prunifolium"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "plant_virginia-bluebells",
+      "common_name": "Virginia Bluebells",
+      "latin_name": "Mertensia virginica",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Mertensia_virginica.bbg.jpg/500px-Mertensia_virginica.bbg.jpg",
+        "author": "Khan \"Sadh\" N. Mostafa",
+        "source_url": "https://en.wikipedia.org/wiki/Mertensia_virginica"
+      }
+    },
+    {
+      "id": "insect_common-eastern-bumble-bee",
+      "common_name": "Common Eastern Bumble Bee",
+      "latin_name": "Bombus impatiens",
+      "form": "bee",
+      "diet": [
+        "nectarivore"
+      ],
+      "ecological_role": "pollinator",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Bombus_impatiens%2C_f%2C_queen%2C_charles_co_%2818239590966%29.jpg/500px-Bombus_impatiens%2C_f%2C_queen%2C_charles_co_%2818239590966%29.jpg",
+        "author": "USGS Bee Inventory and Monitoring Lab",
+        "source_url": "https://en.wikipedia.org/wiki/Bombus_impatiens"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "insect_silver-spotted-skipper",
+      "common_name": "Silver-spotted Skipper",
+      "latin_name": "Epargyreus clarus",
+      "form": "butterfly",
+      "diet": [
+        "nectarivore"
+      ],
+      "ecological_role": "pollinator",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Silver-spotted_Skipper_Epargyreus_clarus_Feeding_2116px.jpg/960px-Silver-spotted_Skipper_Epargyreus_clarus_Feeding_2116px.jpg",
+        "author": "Photo by and (c)2008 Derek Ramsey (Ram-Man)",
+        "source_url": "https://en.wikipedia.org/wiki/Epargyreus_clarus"
+      }
+    },
+    {
+      "id": "insect_ebony-jewelwing",
+      "common_name": "Ebony Jewelwing",
+      "latin_name": "Calopteryx maculata",
+      "form": "dragonfly",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "predator",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Ebony_Jewelwing%2C_male%2C_Gatineau_Park.jpg/500px-Ebony_Jewelwing%2C_male%2C_Gatineau_Park.jpg",
+        "author": "D. Gordon E. Robertson",
+        "source_url": "https://en.wikipedia.org/wiki/Calopteryx_maculata"
+      }
+    },
+    {
+      "id": "reptile_common-watersnake",
+      "common_name": "Common Watersnake",
+      "latin_name": "Nerodia sipedon",
+      "form": "snake",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "predator",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Nerodia_sipedonPCSL02111B1.jpg/960px-Nerodia_sipedonPCSL02111B1.jpg",
+        "author": "Patrick Coin",
+        "source_url": "https://en.wikipedia.org/wiki/Nerodia_sipedon"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "reptile_dekays-brownsnake",
+      "common_name": "DeKay's Brownsnake",
+      "latin_name": "Storeria dekayi",
+      "form": "snake",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "predator",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Dekay%27s_Brownsnake_%28Storeria_dekayi%29.jpg/500px-Dekay%27s_Brownsnake_%28Storeria_dekayi%29.jpg",
+        "author": "Benjamin Genter",
+        "source_url": "https://en.wikipedia.org/wiki/Storeria_dekayi"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "fish_redbreast-sunfish",
+      "common_name": "Redbreast Sunfish",
+      "latin_name": "Lepomis auritus",
+      "form": "fish",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "predator",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Lepomis_auritus.jpg/960px-Lepomis_auritus.jpg",
+        "author": "Duane Raver",
+        "source_url": "https://en.wikipedia.org/wiki/Lepomis_auritus"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "fish_bluegill",
+      "common_name": "Bluegill",
+      "latin_name": "Lepomis macrochirus",
+      "form": "fish",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "predator",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Bluegill_%28cropped%29.jpg/500px-Bluegill_%28cropped%29.jpg",
+        "author": "Paleo1954",
+        "source_url": "https://en.wikipedia.org/wiki/Lepomis_macrochirus"
+      },
+      "conservation_status": "LC"
     }
   ]
 }
