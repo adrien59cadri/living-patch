@@ -1,13 +1,12 @@
-import deer from '../data/deer.json';
 import type { Species } from '../types';
 import { belongsIn, onlyIn, settingById } from './settings';
 import type { SettingId } from './settings';
 
 /**
  * What can go wrong late in a game. Each puzzle has one, announced from the start, on top of the
- * invasive plant. Why these, and where the facts come from, is in docs/game-design.md.
+ * deer and the invasive plants. Why these, and where the facts come from, is in docs/game-design.md.
  */
-export type SetbackId = 'blight' | 'flood' | 'drought' | 'deer';
+export type SetbackId = 'blight' | 'flood' | 'drought';
 
 export interface Setback {
   id: SetbackId;
@@ -26,7 +25,6 @@ export interface Setback {
 }
 
 const creek = settingById('creek');
-const eaten = new Set(deer.eaten);
 
 export const SETBACKS: Record<SetbackId, Setback> = {
   blight: {
@@ -48,18 +46,11 @@ export const SETBACKS: Record<SetbackId, Setback> = {
     hits: s => onlyIn(s.habitat, creek),
     protect: { label: 'Store water', done: 'You have stored water, so the drought will do no harm.' },
   },
-  deer: {
-    id: 'deer', name: 'Hungry deer', icon: '🦌',
-    does: 'they eat the young plants they like best',
-    risk: 'Deer would eat it', took: 'was eaten by deer',
-    hits: s => eaten.has(s.id),
-    protect: { label: 'Put up a fence', done: 'Your patch is fenced, so the deer will do no harm.' },
-  },
 };
 
 /** Which setbacks suit each kind of land. They take turns, so one never comes two days running. */
 export const SETBACKS_IN: Record<SettingId, SetbackId[]> = {
-  woods: ['deer', 'blight'],
-  meadow: ['blight', 'deer'],
+  woods: ['blight', 'drought'],
+  meadow: ['drought', 'blight'],
   creek: ['flood', 'drought'],
 };

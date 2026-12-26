@@ -134,6 +134,16 @@ describe('Wikipedia Scraper', () => {
       });
     });
 
+    it('should take the photo itself, not a banner in its description', async () => {
+      const upload = 'https://upload.wikimedia.org/wikipedia/commons';
+      fetchMock.mockResolvedValue({
+        ok: true,
+        text: async () => `<div><img src="${upload}/8/8b/Makro_Freak_bar.jpg"></div>
+          <div id="file"><a href="#"><img src="${upload}/b/bf/Mallard.jpg"></a></div>`,
+      });
+      expect((await fetchFilePageAndExtractData('/wiki/File:Mallard.jpg'))?.url).toBe(`${upload}/b/bf/Mallard.jpg`);
+    });
+
     it.each([
       ['/wiki/File:Test.jpg', 'https://en.wikipedia.org/wiki/File:Test.jpg'],
       ['//commons.wikimedia.org/wiki/File:Test.jpg', 'https://commons.wikimedia.org/wiki/File:Test.jpg'],

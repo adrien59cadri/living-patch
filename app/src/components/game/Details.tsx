@@ -1,4 +1,4 @@
-import { isBlocked, linksOf, missingFor, nameOf, unlockedBy, wouldBeHit } from '../../lib/game';
+import { blockerOf, linksOf, missingFor, nameOf, unlockedBy, wouldBeHit } from '../../lib/game';
 import type { Board, GameState } from '../../lib/game';
 
 /** Everything about the selected species, whether it is in the patch or on offer. */
@@ -6,10 +6,11 @@ export function Details({ board, state, id }: { board: Board; state: GameState; 
   const links = linksOf(board, state.patch, id);
   const offered = !state.patch.includes(id);
   const lets = offered ? unlockedBy(board, state, id) : [];
+  const blocker = blockerOf(board, state, id);
   const missing = offered ? missingFor(board, state, id) : [];
   return (
     <div className="space-y-1">
-      {offered && isBlocked(board, state, id) && <p>Pull out {nameOf(board, board.invader!.species.id)} first.</p>}
+      {offered && blocker && <p>Pull out {nameOf(board, blocker.species.id)} first.</p>}
       {missing.map(need => (
         <p key={need.phrase}>
           {need.kind === 'food' ? 'Needs food: ' : "Can't live without "}
@@ -20,6 +21,8 @@ export function Details({ board, state, id }: { board: Board; state: GameState; 
         ? <ul>{links.map(l => <li key={l.from + l.to}>{nameOf(board, l.from)} {l.phrase} {nameOf(board, l.to)}.</li>)}</ul>
         : missing.length === 0 && <p>No links with your patch yet.</p>}
       {wouldBeHit(board, state, id) && <p>{board.setback.icon} {board.setback.risk}.</p>}
+      {board.browsed.has(id) && !state.fenced.includes(id) && <p>🦌 Deer {board.browsed.get(id) ? 'like this plant best' : 'eat this plant'}.</p>}
+      {state.fenced.includes(id) && <p>🛡️ Fenced, so deer can't reach it.</p>}
       {lets.length > 0 && <p>Lets in {lets.map(other => nameOf(board, other)).join(', ')}.</p>}
     </div>
   );

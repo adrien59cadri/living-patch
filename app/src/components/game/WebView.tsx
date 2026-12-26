@@ -1,4 +1,4 @@
-import { STEP_POINTS, chainSteps, linksOf, nameOf } from '../../lib/game';
+import { STEP_POINTS, chainSteps, dangersOf, linksOf, nameOf } from '../../lib/game';
 import type { Board, GameState } from '../../lib/game';
 import { ROW_HEIGHT, layoutWeb } from '../../lib/webLayout';
 import { Photo } from './Photo';
@@ -9,8 +9,6 @@ const BAND_COLORS = ['bg-emerald-100', 'bg-lime-50', 'bg-sky-50', 'bg-indigo-50'
 interface Props {
   board: Board;
   state: GameState;
-  /** The plants the setback would take now */
-  risk: string[];
   /** The species just added, which is the one that animates */
   fresh: string | null;
   /** A species in the patch, or one of the cards on offer */
@@ -19,13 +17,13 @@ interface Props {
 }
 
 /** The patch as a food web: photos joined by a line for each link. */
-export function WebView({ board, state, risk, fresh, selected, onSelect }: Props) {
+export function WebView({ board, state, fresh, selected, onSelect }: Props) {
   const { patch } = state;
   const steps = chainSteps(board, patch);
   const { spots, bands, height } = layoutWeb(patch, steps, STEP_POINTS.length - 1);
   const links = board.links.filter(l => spots.has(l.from) && spots.has(l.to));
   const near = selected ? new Set([selected, ...linksOf(board, patch, selected).flatMap(l => [l.from, l.to])]) : null;
-  const smothered = new Set(state.invaderPresent ? board.invader?.targets : []);
+  const dangers = dangersOf(board, state);
 
   if (patch.length === 0) {
     return (
@@ -64,7 +62,8 @@ export function WebView({ board, state, risk, fresh, selected, onSelect }: Props
       {patch.map(id => {
         const spot = spots.get(id)!;
         const count = linksOf(board, patch, id).length;
-        const danger = smothered.has(id) ? 'being smothered' : risk.includes(id) ? `at risk from: ${board.setback.name}` : null;
+        const danger = dangers.get(id);
+        const isFenced = state.fenced.includes(id);
         return (
           <button
             key={id}
@@ -84,12 +83,13 @@ export function WebView({ board, state, risk, fresh, selected, onSelect }: Props
               />
               {danger && (
                 <span aria-hidden="true" className="absolute -right-2 -top-1 text-base leading-none">
-                  {smothered.has(id) ? '🥀' : board.setback.icon}
+                  {danger.icon}
                 </span>
               )}
+              {isFenced && <span aria-hidden="true" className="absolute -left-2 -top-1 text-sm leading-none">🛡️</span>}
             </span>
             <span className="line-clamp-2 rounded bg-white/70 px-0.5 text-center text-[11px] leading-[13px] text-stone-900">{nameOf(board, id)}</span>
-            <span className="sr-only">, {count} link{count === 1 ? '' : 's'}{danger ? `, ${danger}` : ''}</span>
+            <span className="sr-only">, {count} link{count === 1 ? '' : 's'}{danger ? `, ${danger.text}` : ''}{isFenced ? ', fenced' : ''}</span>
           </button>
         );
       })}

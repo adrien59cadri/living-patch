@@ -27,7 +27,8 @@ export function Guide({ board, onDone }: Props) {
   const add = (id: string) => {
     setReading(null);
     setSelected(null);
-    setState(play(board, state, { type: 'add', id }));
+    // Each step is a whole turn, so there is enough effort for the next
+    setState(play(board, play(board, state, { type: 'add', id }), { type: 'end' }));
     setFresh(id);
   };
 
@@ -46,8 +47,8 @@ export function Guide({ board, onDone }: Props) {
               the {hunter}, and 1 for each link. Lose the {plant} and both would leave.
             </p>
             <p className="mt-2">
-              In the real game you have {TURNS} turns, and every turn shows where its points came from. An invasive plant will arrive, and later a flood, a drought, blight or hungry
-              deer. You always know what is coming, so give your animals more than one thing to eat.
+              In the real game you have {TURNS} turns, and can do several things in each. The land needs you too: keep the deer few, pull
+              out invasive plants, and get ready for a flood, a drought or blight. You always see what is coming.
             </p>
             <button onClick={onDone} className="mt-3 w-full rounded-lg bg-emerald-700 py-2.5 font-medium text-white hover:bg-emerald-800">
               Play today's patch
@@ -55,7 +56,7 @@ export function Guide({ board, onDone }: Props) {
           </>
         ) : <p className="text-base leading-6">{steps[state.turn]}</p>}
       </section>
-      <WebView board={board} state={state} risk={[]} fresh={fresh} selected={selected} onSelect={setSelected} />
+      <WebView board={board} state={state} fresh={fresh} selected={selected} onSelect={setSelected} />
       {selected && linksOf(board, state.patch, selected).length > 0 && (
         <div className="rounded-lg bg-stone-100 p-3 text-sm text-stone-800"><Details board={board} state={state} id={selected} /></div>
       )}

@@ -146,7 +146,10 @@ export async function fetchFilePageAndExtractData(fileLink: string): Promise<Scr
     
     // Primary approach: Look for the actual image on the page (the file itself)
     // This should be an img tag with src containing upload.wikimedia.org/wikipedia/commons
-    const fileImages = $('img[src*="upload.wikimedia.org/wikipedia/commons"]');
+    // The page marks it with #file. Descriptions can hold other pictures, such as a photographer's banner
+    const anyImages = $('img[src*="upload.wikimedia.org/wikipedia/commons"]');
+    const mainImage = anyImages.filter('#file img');
+    const fileImages = mainImage.length > 0 ? mainImage : anyImages;
     if (fileImages.length > 0) {
       const src = fileImages.first().attr('src');
       if (src) {

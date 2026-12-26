@@ -24,6 +24,6 @@ export function guideBoard(species: Species[], symbiosis: Symbiosis[]): Board | 
   }
   return {
     seed: 'guide', setting: settingById('creek'), speciesById, needs, links, start: START, deck: GUIDE_CHAIN,
-    invader: null, invaderArrives: Infinity, setback: SETBACKS.blight, setbackStrikes: Infinity,
+    invaders: [], setback: SETBACKS.blight, setbackStrikes: Infinity, herd: 0, browsed: new Map(),
   };
 }

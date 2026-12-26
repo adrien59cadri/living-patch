@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { STEP_POINTS, buildPuzzle, canAdd, canProtect, foodChains, isOver, play, scoreOf, seededRandom, startGame } from '../game';
+import { STEP_POINTS, buildPuzzle, foodChains, isOver, movesFrom, play, scoreOf, seededRandom, startGame, totalOf } from '../game';
 import type { GameState, Move } from '../game';
 import { GUIDE_CHAIN, guideBoard } from '../guide';
-import { explainTurn, partsOf, pointLines, tipFor, turnsOf } from '../points';
+import { couldHaveBeen, explainMove, movesOf, partsOf, pointLines, tipFor } from '../points';
 import { buildIndexes } from '../../data';
 import type { LoadedPack } from '../../data';
 import taxaFile from '../../../../pack-tools/taxa.json';
@@ -18,10 +18,7 @@ function randomGame(index: number) {
   let state = startGame(board);
   const steps: { before: GameState; after: GameState; move: Move }[] = [];
   while (!isOver(state)) {
-    const moves: Move[] = state.row.filter(id => canAdd(board, state, id)).flatMap(id => [{ type: 'add', id }, { type: 'add', id }]);
-    moves.push({ type: 'wait' }, { type: 'swap' });
-    if (state.invaderPresent) moves.push({ type: 'pull' });
-    if (canProtect(board, state)) moves.push({ type: 'protect' });
+    const moves: Move[] = [...movesFrom(board, state), { type: 'end' }];
     const move = moves[Math.floor(random() * moves.length)];
     const after = play(board, state, move);
     steps.push({ before: state, after, move });
@@ -29,25 +26,24 @@ function randomGame(index: number) {
   }
   return { board, steps, state };
 }
-const total = (board: Parameters<typeof scoreOf>[0], s: GameState) => scoreOf(board, s.patch, s.held).total;
 
 describe('where points come from', () => {
-  it('adds up to exactly what the score changed by, on every turn', () => {
+  it('adds up to exactly what the score changed by, on every move', () => {
     let losses = 0;
     let held = 0;
     for (let i = 0; i < puzzles.length; i++) {
       const { board, steps, state } = randomGame(i);
       for (const { before, after, move } of steps) {
-        const lines = explainTurn(board, before, after, move);
-        const change = total(board, after) - total(board, before);
+        const lines = explainMove(board, before, after, move);
+        const change = totalOf(board, after) - totalOf(board, before);
         expect(lines.reduce((sum, l) => sum + (l.points ?? 0), 0)).toBe(change);
-        expect(lines.length, 'every turn says something').toBeGreaterThan(0);
+        expect(lines.length, 'every move says something').toBeGreaterThan(0);
         if (change < 0) losses += 1;
         if (after.held && !before.held) held += 1;
       }
-      const turns = turnsOf(board, steps.map(s => s.move));
-      expect(turns.reduce((sum, t) => sum + t.points, 0)).toBe(total(board, state));
-      expect(partsOf(scoreOf(board, state.patch, state.held)).reduce((sum, p) => sum + p.points, 0)).toBe(total(board, state));
+      const records = movesOf(board, steps.map(s => s.move));
+      expect(records.reduce((sum, t) => sum + t.points, 0)).toBe(totalOf(board, state));
+      expect(partsOf(scoreOf(board, state.patch, state)).reduce((sum, p) => sum + p.points, 0)).toBe(totalOf(board, state));
     }
     expect(losses).toBeGreaterThan(5);
     expect(held).toBeGreaterThan(0);
@@ -57,7 +53,7 @@ describe('where points come from', () => {
     const board = guideBoard(species, symbiosis)!;
     const patch = [...board.start, ...GUIDE_CHAIN];
     expect(foodChains(board, patch).get(GUIDE_CHAIN[2])).toEqual(GUIDE_CHAIN);
-    const lines = pointLines(board, { patch: patch.slice(0, -1), held: false }, { patch, held: false });
+    const lines = pointLines(board, { patch: patch.slice(0, -1), held: false, cover: {} }, { patch, held: false, cover: {} });
     expect(lines[0]).toEqual({ points: STEP_POINTS[2], text: 'Food chain: Common Cattail → Muskrat → American Mink' });
   });
 
@@ -65,7 +61,7 @@ describe('where points come from', () => {
     for (let i = 0; i < puzzles.length; i++) {
       const { board, steps } = randomGame(i);
       for (const { before, after, move } of steps) {
-        const lines = explainTurn(board, before, after, move);
+        const lines = explainMove(board, before, after, move);
         for (const { reason } of after.lost.slice(before.lost.length)) expect(lines.some(l => l.text.endsWith(reason))).toBe(true);
         expect(new Set(lines.map(l => l.text)).size).toBe(lines.length);
       }
@@ -75,7 +71,7 @@ describe('where points come from', () => {
   it('ends with one thing to try, and says so when there is nothing to add', () => {
     const { board, state } = randomGame(0);
     const { goal } = puzzles[0];
-    expect(goal.bestScore.total).toBe(goal.best);
+    expect(couldHaveBeen(board, goal)).toContain(`${goal.best} points were possible here`);
     expect(tipFor(board, state, goal).length).toBeGreaterThan(20);
     expect(tipFor(board, state, { ...goal, best: 0 })).toContain('You matched');
   });

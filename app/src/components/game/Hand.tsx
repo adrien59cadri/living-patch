@@ -1,11 +1,10 @@
-import { EFFORT_PER_TURN, THREATENED_BONUS, canAdd, canLive, costOf, isBlocked, isThreatened, linksOf, missingFor, nameOf, scoreOf, unlockedBy, wouldBeHit } from '../../lib/game';
+import { SWAP_COST, THREATENED_BONUS, blockerOf, canAdd, canDo, canLive, costOf, incomeOf, isThreatened, linksOf, missingFor, nameOf, unlockedBy, wouldBeHit } from '../../lib/game';
 import type { Board, GameState } from '../../lib/game';
 import { Photo } from './Photo';
 
-const points = (n: number) => `${n} point${n === 1 ? '' : 's'}`;
-
 function shortReason(board: Board, state: GameState, id: string): string {
-  if (isBlocked(board, state, id)) return `Pull out ${nameOf(board, board.invader!.species.id)} first`;
+  const blocker = blockerOf(board, state, id);
+  if (blocker) return `Pull out ${nameOf(board, blocker.species.id)} first`;
   const [need] = missingFor(board, state, id);
   if (need) {
     const [first, ...more] = need.providers;
@@ -20,11 +19,11 @@ function shortReason(board: Board, state: GameState, id: string): string {
 interface Props {
   board: Board;
   state: GameState;
-  /** Opens the details, without using a turn */
+  /** Opens the details, which is free */
   onRead: (id: string) => void;
   onAdd: (id: string) => void;
   /** Left out in the guided game, which only adds */
-  others?: { onSwap: () => void; onWait: () => void; onPull: () => void };
+  others?: { onSwap: () => void; onEnd: () => void };
 }
 
 /** The species on offer. Stays at the bottom of the screen, and scrolls sideways. */
@@ -37,16 +36,17 @@ export function Hand({ board, state, onRead, onAdd, others }: Props) {
       <div className="mb-2 flex items-center justify-between gap-3">
         <h2 className="text-sm font-semibold text-stone-800">
           Effort <span className="text-lg leading-none text-emerald-800">{state.effort}</span>{' '}
-          <span className="whitespace-nowrap font-normal text-stone-600">+{EFFORT_PER_TURN} a turn</span>
+          <span className="whitespace-nowrap font-normal text-stone-600">+{incomeOf(state)} a turn</span>
         </h2>
         {others && <div className="flex items-center gap-3">
-          {state.invaderPresent && (
-            <button onClick={others.onPull} className="rounded-lg bg-red-700 px-3 py-1.5 text-sm font-medium text-white hover:bg-red-800">
-              Pull it out
-            </button>
-          )}
-          <button onClick={others.onWait} className="py-1.5 text-sm text-emerald-700 hover:underline">Wait</button>
-          <button onClick={others.onSwap} className="py-1.5 text-sm text-emerald-700 hover:underline">Swap all</button>
+          <button
+            onClick={others.onSwap}
+            disabled={!canDo(board, state, { type: 'swap' })}
+            className="py-1.5 text-sm text-emerald-700 hover:underline disabled:text-stone-500 disabled:no-underline"
+          >
+            New cards · {SWAP_COST}
+          </button>
+          <button onClick={others.onEnd} className="rounded-lg bg-stone-800 px-3 py-1.5 text-sm font-medium text-white hover:bg-stone-900">End turn</button>
         </div>}
       </div>
       <ul className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1">
@@ -54,7 +54,6 @@ export function Hand({ board, state, onRead, onAdd, others }: Props) {
           const playable = canAdd(board, state, id);
           const cost = costOf(board, state.patch, id).total;
           const tooDear = !playable && canLive(board, state, id);
-          const gain = scoreOf(board, [...state.patch, id]).total - scoreOf(board, state.patch).total;
           const name = nameOf(board, id);
           return (
             <li
@@ -69,20 +68,18 @@ export function Hand({ board, state, onRead, onAdd, others }: Props) {
                 <span className="mt-1 line-clamp-3 min-h-8 text-xs leading-4 text-stone-600">
                   {isThreatened(board.speciesById.get(id)!) && <span className="font-medium text-amber-800">Threatened +{THREATENED_BONUS}. </span>}
                   {wouldBeHit(board, state, id) && <span className="font-medium text-amber-800">{board.setback.icon} {board.setback.risk}. </span>}
+                  {board.browsed.get(id) && <span className="font-medium text-amber-800">🦌 Deer like it. </span>}
                   {shortReason(board, state, id)}
                 </span>
-                <span className="mt-auto flex justify-between gap-1 pt-1 text-xs">
-                  <span className="whitespace-nowrap font-medium text-emerald-700 underline">Read more</span>
-                  {(playable || tooDear) && <span className={tooDear ? 'whitespace-nowrap font-semibold text-red-800' : 'whitespace-nowrap text-stone-700'}>Costs {cost}</span>}
-                </span>
+                <span className="mt-auto pt-1 text-xs font-medium text-emerald-700 underline">Read more</span>
               </button>
               <button
                 onClick={() => onAdd(id)}
                 disabled={!playable}
-                aria-label={playable ? `Add ${name} for ${points(gain)}` : tooDear ? `${name} costs ${cost} effort, you have ${state.effort}` : `${name} can't be added yet`}
+                aria-label={playable ? `Add ${name} for ${cost} effort` : tooDear ? `${name} costs ${cost} effort, you have ${state.effort}` : `${name} can't be added yet`}
                 className="mt-1.5 rounded-lg bg-emerald-700 py-2 text-sm font-medium text-white hover:bg-emerald-800 disabled:bg-stone-200 disabled:text-stone-600"
               >
-                {playable ? (gain > 0 ? `Add +${gain}` : 'Add') : tooDear ? `Save ${cost - state.effort} more` : 'Not yet'}
+                {playable ? `Add · ${cost}` : tooDear ? `Costs ${cost}` : 'Not yet'}
               </button>
             </li>
           );

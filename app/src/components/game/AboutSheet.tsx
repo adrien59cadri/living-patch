@@ -1,12 +1,10 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import type { ReactNode } from 'react';
-import { COST_PER_STEP, canAdd, canLive, costOf, nameOf, scoreOf } from '../../lib/game';
+import { COST_PER_STEP, canAdd, canLive, costOf, nameOf } from '../../lib/game';
 import type { Board, GameState } from '../../lib/game';
-import { pointLines } from '../../lib/points';
 import { ConservationBadge } from '../ConservationBadge';
 import { Photo } from './Photo';
-import { PointList } from './Points';
 
 interface Props {
   board: Board;
@@ -19,7 +17,7 @@ interface Props {
   children: ReactNode;
 }
 
-/** Everything about one species, read without leaving the game or using a turn. */
+/** Everything about one species, read without leaving the game or spending effort. */
 export function AboutSheet({ board, state, id, over, onClose, onAdd, children }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const species = board.speciesById.get(id)!;
@@ -34,8 +32,6 @@ export function AboutSheet({ board, state, id, over, onClose, onAdd, children }:
     cost.threatened && '1 because it is threatened',
     cost.extraFood > 0 && `less ${cost.extraFood} for the extra food it finds here (an animal never costs under 2)`,
   ].filter(Boolean).join(', ');
-  const earns = pointLines(board, { patch: state.patch, held: false }, { patch: [...state.patch, id], held: false });
-  const gain = scoreOf(board, [...state.patch, id]).total - scoreOf(board, state.patch).total;
 
   // The browser keeps focus inside, closes on Escape, and gives focus back afterwards
   useEffect(() => {
@@ -66,12 +62,6 @@ export function AboutSheet({ board, state, id, over, onClose, onAdd, children }:
               <h3 className="mb-1 font-semibold text-stone-900">In your patch</h3>
               {children}
               {(playable || tooDear) && <p className="mt-2"><strong>Costs {cost.total} effort</strong>: {why}. You have {state.effort}.</p>}
-              {(playable || tooDear) && (
-                <div className="mt-2">
-                  <p><strong>Earns {gain} point{gain === 1 ? '' : 's'}</strong>{gain === 0 ? ' now. Plants earn points through the animals they feed.' : ' now:'}</p>
-                  {gain > 0 && <PointList lines={earns} />}
-                </div>
-              )}
             </div>
             <p className="text-xs text-stone-600">
               {species.image?.author && <>Photo: {species.image.author}. </>}
@@ -92,7 +82,7 @@ export function AboutSheet({ board, state, id, over, onClose, onAdd, children }:
               disabled={!playable}
               className="flex-1 rounded-lg bg-emerald-700 py-2.5 text-sm font-medium text-white hover:bg-emerald-800 disabled:bg-stone-200 disabled:text-stone-600"
             >
-              {playable ? `Add to patch${gain > 0 ? ` +${gain}` : ''}` : tooDear ? `Save ${cost.total - state.effort} more effort` : "Can't be added yet"}
+              {playable ? `Add to patch · ${cost.total}` : tooDear ? `Save ${cost.total - state.effort} more effort` : "Can't be added yet"}
             </button>
           )}
         </div>

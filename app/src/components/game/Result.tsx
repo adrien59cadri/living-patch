@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { nameOf, scoreOf, starsFor } from '../../lib/game';
 import type { Board, GameState, Goal } from '../../lib/game';
-import { tipFor } from '../../lib/points';
-import type { TurnRecord } from '../../lib/points';
+import { couldHaveBeen, tipFor } from '../../lib/points';
+import type { MoveRecord } from '../../lib/points';
 import { ScoreTable, TurnList } from './Points';
 import { Stars } from './ScoreBar';
 
@@ -11,17 +11,17 @@ interface Props {
   board: Board;
   state: GameState;
   goal: Goal;
-  turns: TurnRecord[];
+  moves: MoveRecord[];
   best: number;
   /** True when the last move was just played, rather than restored after a refresh */
   justFinished: boolean;
   onAgain: () => void;
 }
 
-export function Result({ board, state, goal, turns, best, justFinished, onAgain }: Props) {
+export function Result({ board, state, goal, moves, best, justFinished, onAgain }: Props) {
   const [copied, setCopied] = useState<string | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  const score = scoreOf(board, state.patch, state.held);
+  const score = scoreOf(board, state.patch, state);
   const stars = starsFor(goal, score.total);
   const next = goal.stars.find(needed => needed > score.total);
 
@@ -54,10 +54,11 @@ export function Result({ board, state, goal, turns, best, justFinished, onAgain 
       </div>
       <div className="mx-auto max-w-sm space-y-2">
         <ScoreTable board={board} state={state} goal={goal} />
+        {score.total < goal.best && <p className="text-sm text-stone-800">{couldHaveBeen(board, goal)}</p>}
         <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-stone-800"><strong>Next time:</strong> {tipFor(board, state, goal)}</p>
         <details className="text-sm text-stone-700">
           <summary className="cursor-pointer font-medium text-emerald-700">See every turn</summary>
-          <div className="mt-2"><TurnList turns={turns} /></div>
+          <div className="mt-2"><TurnList moves={moves} /></div>
         </details>
         <p className="text-xs text-stone-600">The best game is the strongest the computer found. It could see every card to come, so you don't have to match it.</p>
       </div>

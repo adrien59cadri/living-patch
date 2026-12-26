@@ -12,7 +12,7 @@ A proposal, not a commitment. `game-design.md` describes the game as it is now.
 **You don't collect animals. You make a place they choose.** The best moment should be an animal turning up because of something you did three turns ago.
 
 Every stage has to pass the same tests:
-- Playable with one thumb, upright, in about 5 minutes
+- Playable with one thumb, upright, in 5 to 10 minutes
 - A new player makes a sensible first move within 30 seconds, without reading rules
 - Planning beats random play, and `gameVariety.test.ts` still holds
 - Links, needs and prices come from real data
@@ -20,9 +20,9 @@ Every stage has to pass the same tests:
 ## Short term: make today's game easier and livelier
 1. **A guided first game**: three turns that teach plant, plant eater, hunter by doing it. *Built*
 2. **Undo** the last turn, so trying things is safe. *Built*
-3. **Show what if**: touch a card and see its links and points on the web before adding it
+3. ~~Show what if~~: *dropped. Seeing points before a move takes away the puzzle. What was possible is shown at the end instead*
 4. **Setbacks that vary**: flood, drought and hungry deer, on changing turns and always announced. *Built: one per puzzle, besides the invasive plant*
-5. **Longer games, and points that explain themselves**: 14 turns, with each gain and loss listed after every turn. *Built*
+5. **Looking after the land**: 16 turns with several moves in each. Reduce the deer, fence plants, pull out invasive plants, invite volunteers. Each gain and loss is explained after the move. *Built*
 6. **A wish of the day**: "Bring back the wood duck". A clear goal beats a number
 7. **Field journal**: every species you have brought in, with a streak for daily play
 
@@ -67,7 +67,7 @@ Restoration is mostly dealing with setbacks. These come from Mossy Earth's proje
 | Log barriers filled with wood chips hold soil on cleared slopes, with acorns sown alongside (Wilder Mira) | **Erosion and poor soil**: planting costs more until you lay logs. Clearing invasives leaves bare soil, so plant straight after |
 | Cut eucalyptus can grow back from the stump, so ways to stop it are being tested (Wilder Mira) | **Regrowth**: an invasive pulled once comes back weaker, unless something native takes its place |
 | Non-native grass smothers saplings and is cut at intervals. The hope is that clusters of trees will shade it out ([Wilder Yasuní](https://www.mossy.earth/projects/wilder-yasuni)) | **Tree islands**: plants grouped together protect each other, while single ones struggle |
-| Young trees die: 71% had survived in one count, and capybara damaged others (Wilder Yasuní) | **Browsing**: deer eat unprotected saplings. Fence them, or bring in thorny cover |
+| Young trees die: 71% had survived in one count, and capybara damaged others (Wilder Yasuní) | **Browsing**: deer eat unprotected saplings. Fence them, or bring in thorny cover. *Built, with reducing the herd* |
 | Soil fungi are being tested as a help for planted birch ([forest fungi trial](https://www.mossy.earth/projects/restoring-forest-fungi)) | **Living soil**: fungi make trees near them sturdier. The data already has them |
 | After a severe wildfire, beaver-like dams helped slow a river, and beavers moved in beside them ([Poudre watershed](https://www.mossy.earth/projects/reviving-the-upper-poudre-watershed)) | **Fire or drought**: hold water with small dams. Do it well and the beaver comes by itself |
 | Drained land is rewetted by closing ditches or digging channels ([Mýrar](https://www.mossy.earth/projects/restoring-ancient-wetlands), [Danube wetlands](https://www.mossy.earth/projects/restoring-wetlands)) | **Drained land**: close a ditch and a dry tile becomes marsh. Dry-land plants there suffer |
@@ -86,7 +86,7 @@ These examples come from Portugal, Ecuador, Iceland and elsewhere. Before buildi
 
 ## Order and checkpoints
 1. Ship effort, settings and Pennypack
-2. The guided first game, undo, "what if", and the first three setbacks
+2. The guided first game, undo, setbacks, and looking after the land
 3. The valley's missing species. Seasons are on hold
 4. Have 5 people play. **Go on to the land board only if** they come back to the card game unprompted
 5. Then a rough map with about 20 species and plain shapes, before any art

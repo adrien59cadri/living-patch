@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EFFORT_PER_TURN, canAdd, canLive, canProtect, chainSteps, costOf, dailySeed, isOver, linksOf, play, scoreOf, startGame, unlockedBy } from '../game';
+import { EFFORT_PER_TURN, bestGame, canAdd, canDo, canLive, chainSteps, costOf, dailySeed, eatenNext, isOver, linksOf, movesFrom, play, scoreOf, startGame, totalOf, unlockedBy } from '../game';
 import type { Board, GameState, Move } from '../game';
 import { SETTINGS } from '../settings';
 import { PLACES, puzzleIn, speciesIn } from '../places';
@@ -20,7 +20,6 @@ const puzzles = Array.from({ length: DAYS }, (_, i) =>
 const cards = puzzles.map(({ board }) => [...board.start, ...board.deck]);
 const overlap = (a: string[], b: string[]) => a.filter(id => b.includes(id)).length / new Set([...a, ...b]).size;
 const average = (list: number[]) => list.reduce((sum, n) => sum + n, 0) / list.length;
-const total = (board: Board, state: GameState) => scoreOf(board, state.patch, state.held).total;
 
 /** The least effort to bring an animal in from here, counting whatever it still needs to eat. */
 function effortToBring(board: Board, patch: string[], id: string, depth = 3): number {
@@ -40,7 +39,7 @@ function effortToBring(board: Board, patch: string[], id: string, depth = 3): nu
 
 type Style = (board: Board, state: GameState, id: string) => number;
 const gain = (b: Board, s: GameState, id: string) => scoreOf(b, [...s.patch, id]).total - scoreOf(b, s.patch).total;
-/** Ways people play: each values different species. */
+/** Which species people prefer. */
 const STYLES: Record<string, Style> = {
   'climbs the food chain': (b, s, id) => 3 * chainSteps(b, [...s.patch, id]).get(id)! + unlockedBy(b, s, id).length,
   'connects everything': (b, s, id) => linksOf(b, s.patch, id).length + unlockedBy(b, s, id).length / 2,
@@ -48,45 +47,45 @@ const STYLES: Record<string, Style> = {
   'wants value for effort': (b, s, id) => (gain(b, s, id) + unlockedBy(b, s, id).length) / costOf(b, s.patch, id).total,
 };
 
-function playStyle(board: Board, style: Style): GameState {
+/** How people look after the land. */
+interface Care { pulls: boolean; volunteers: number; deer: 'cull' | 'fence' | 'ignore' }
+const CARES: Record<string, Care> = {
+  'only adds species': { pulls: false, volunteers: 0, deer: 'ignore' },
+  'pulls invasive plants': { pulls: true, volunteers: 0, deer: 'ignore' },
+  'keeps the herd small': { pulls: true, volunteers: 2, deer: 'cull' },
+  'fences its plants': { pulls: true, volunteers: 2, deer: 'fence' },
+};
+
+function playStyle(board: Board, style: Style, care: Care): GameState {
   let state = startGame(board);
-  while (!isOver(state)) {
+  const next = (): Move => {
     const now = state;
+    const wanted: Move[] = [
+      ...(care.pulls ? board.invaders.map((i): Move => ({ type: 'pull', id: i.species.id })) : []),
+      ...(care.deer === 'cull' && now.herd >= 3 ? [{ type: 'cull' } as Move] : []),
+      ...(care.deer === 'fence' ? eatenNext(board, now).map((id): Move => ({ type: 'fence', id })) : []),
+      ...(now.volunteers < care.volunteers && now.turn < 8 ? [{ type: 'volunteer' } as Move] : []),
+    ];
+    const chore = wanted.find(m => canDo(board, now, m));
+    if (chore) return chore;
     // Something to save up for has to be worth the turns spent waiting
     const worth = (id: string) => {
       const short = Math.max(0, costOf(board, now.patch, id).total - now.effort);
-      return style(board, now, id) / (1 + Math.ceil(short / EFFORT_PER_TURN));
+      return (style(board, now, id) + 0.2) / (1 + Math.ceil(short / EFFORT_PER_TURN));
     };
-    const [want] = state.row.filter(id => canLive(board, state, id)).sort((a, b) => worth(b) - worth(a));
-    const move: Move = state.invaderPresent ? { type: 'pull' }
-      : !want ? { type: 'swap' } : canAdd(board, state, want) ? { type: 'add', id: want } : { type: 'wait' };
-    state = play(board, state, move);
-  }
+    const [want] = now.row.filter(id => canLive(board, now, id)).sort((a, b) => worth(b) - worth(a));
+    const useful = want && style(board, now, want) > 0;
+    if (useful) return canAdd(board, now, want) ? { type: 'add', id: want } : { type: 'end' };
+    // Nothing useful on offer: look for something better, or plant something cheap for later
+    if (now.effort > 1 && canDo(board, now, { type: 'swap' })) return { type: 'swap' };
+    return want && canAdd(board, now, want) ? { type: 'add', id: want } : { type: 'end' };
+  };
+  while (!isOver(state)) state = play(board, state, next());
   return state;
 }
 
-/** The best game found from here: the same kind of search that sets the stars, only narrower. */
-function bestFrom(board: Board, from: GameState, width = 12): GameState {
-  let games = [from];
-  while (!isOver(games[0])) {
-    const next = new Map<string, GameState>();
-    for (const state of games) {
-      const moves: Move[] = state.row.filter(id => canAdd(board, state, id)).map(id => ({ type: 'add', id }));
-      moves.push({ type: 'swap' }, { type: 'wait' });
-      if (state.invaderPresent) moves.push({ type: 'pull' });
-      if (canProtect(board, state)) moves.push({ type: 'protect' });
-      for (const move of moves) {
-        const after = play(board, state, move);
-        next.set([[...after.patch].sort(), after.row, after.effort, after.invaderPresent, after.isProtected].join('|'), after);
-      }
-    }
-    games = [...next.values()].sort((a, b) => total(board, b) - total(board, a)).slice(0, width);
-  }
-  return games[0];
-}
-
 const byStyle = Object.entries(STYLES).map(([name, style]) => ({
-  name, scores: puzzles.map(({ board }) => total(board, playStyle(board, style))),
+  name, scores: puzzles.map(({ board }) => totalOf(board, playStyle(board, style, CARES['keeps the herd small']))),
 }));
 
 describe('from day to day', () => {
@@ -116,14 +115,14 @@ describe('from day to day', () => {
   it('brings a different setback from one day to the next, and all of them in a week', () => {
     const setbacks = puzzles.map(({ board }) => board.setback.id);
     expect(setbacks.filter((id, i) => i > 0 && id === setbacks[i - 1])).toEqual([]);
-    expect(new Set(setbacks.slice(0, 7)).size).toBe(4);
-    expect(new Set(puzzles.map(({ board }) => `${board.invaderArrives}, ${board.setbackStrikes}`)).size).toBe(9);
+    expect(new Set(setbacks.slice(0, 7)).size).toBe(3);
+    expect(new Set(puzzles.map(({ board }) => [...board.invaders.map(i => i.arrives), board.setbackStrikes].join())).size).toBeGreaterThan(20);
   });
 
-  it('brings a different invasive plant each day', () => {
-    const invaders = puzzles.map(({ board }) => board.invader!.species.id);
-    expect(invaders.filter((id, i) => i > 0 && id === invaders[i - 1])).toEqual([]);
-    expect(new Set(invaders).size).toBeGreaterThanOrEqual(6);
+  it('brings different invasive plants from one day to the next', () => {
+    const invaders = puzzles.map(({ board }) => board.invaders.map(i => i.species.id));
+    expect(invaders.filter((ids, i) => i > 0 && ids.some(id => invaders[i - 1].includes(id)))).toEqual([]);
+    expect(new Set(invaders.flat()).size).toBeGreaterThanOrEqual(6);
   });
 });
 
@@ -149,8 +148,8 @@ describe('within one patch', () => {
     const sample = puzzles.slice(0, 21).map(({ board, goal }) => {
       const start = startGame(board);
       const good = start.row.filter(id => canAdd(board, start, id))
-        .map(id => bestFrom(board, play(board, start, { type: 'add', id })))
-        .filter(end => total(board, end) >= goal.stars[1])
+        .map(id => bestGame(board, play(board, start, { type: 'add', id }), 6))
+        .filter(end => totalOf(board, end) >= goal.stars[1])
         // Every game shares the starting plants, so only what was added counts
         .map(end => end.patch.filter(id => !board.start.includes(id)));
       return { openings: good.length, alike: good.flatMap((a, i) => good.slice(i + 1).map(b => overlap(a, b))) };
@@ -170,9 +169,10 @@ describe('within one patch', () => {
       while (!isOver(state)) {
         const open = state.row.filter(id => canAdd(board, state, id));
         turns += 1;
-        // Buying now or saving up for something better are both choices
-        if (open.length >= 1 && state.row.filter(id => canLive(board, state, id)).length >= 2) choices += 1;
-        state = play(board, state, open.length > 0 ? { type: 'add', id: open[0] } : { type: 'swap' });
+        // Besides new cards and ending the turn, which are always there
+        if (movesFrom(board, state).filter(m => m.type !== 'swap').length >= 3) choices += 1;
+        if (open.length > 0) state = play(board, state, { type: 'add', id: open[0] });
+        state = play(board, state, { type: 'end' });
       }
     }
     console.info(`turns with a choice: ${Math.round((choices / turns) * 100)}%`);
@@ -181,6 +181,16 @@ describe('within one patch', () => {
 });
 
 describe('between ways of playing', () => {
+  it('rewards looking after the land, with more than one good way to do it', () => {
+    const days = puzzles.slice(0, 60);
+    const means = Object.fromEntries(Object.entries(CARES).map(([name, care]) =>
+      [name, average(days.map(({ board }) => totalOf(board, playStyle(board, STYLES['wants value for effort'], care))))]));
+    console.info(Object.entries(means).map(([name, mean]) => `${name}: ${mean.toFixed(1)} points`).join('\n'));
+    const [cull, fence] = [means['keeps the herd small'], means['fences its plants']];
+    expect(means['only adds species']).toBeLessThan(0.5 * Math.min(cull, fence));
+    expect(Math.min(cull, fence)).toBeGreaterThan(0.75 * Math.max(cull, fence));
+  });
+
   it('has no single style that is best every day, so it pays to suit your play to the patch', () => {
     const best = puzzles.map((_, day) => Math.max(...byStyle.map(s => s.scores[day])));
     const styles = byStyle.map(({ name, scores }) => ({
