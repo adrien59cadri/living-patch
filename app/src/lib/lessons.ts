@@ -82,7 +82,7 @@ export const LESSONS: Record<LessonId, Lesson> = {
   },
   flood: {
     icon: '🌊',
-    title: 'Floods on the Pennypack',
+    title: 'Floods and bare banks',
     real: [
       'Flooding and eroding banks are known problems along Pennypack Creek.',
       'Plants that belong by the water cope with floods better than others.',
