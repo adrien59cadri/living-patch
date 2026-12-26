@@ -20,7 +20,7 @@ function pack(id: string, region: string, status: 'i' | undefined, habitat: stri
       ],
       taxonomic_groups: [],
       interactions: [{ verb: 'raises_young_on', source: 'insect_moth', targets: ['plant_vine'], strength: 'critical', notes: 'n' }],
-      relations: [],
+      relations: [], places: [],
     },
   };
 }

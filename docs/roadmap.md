@@ -45,4 +45,4 @@ Let players change the soil and land itself, so that species which could not liv
 **Impact**: Teaches that habitat comes first, and gives players something to plan beyond which card to add. Check by simulation that planning still beats random play.
 
 ### 5. More regions for the game
-The Pennypack Creek valley is the focus for now. Each further region needs its own list of recorded species, like `app/src/data/places/pennypack.json`.
+The Pennypack Creek valley is the focus for now. Each further region needs its own list of recorded species, like the `pennypack` place in `pack-tools/packs/0-base.json`.

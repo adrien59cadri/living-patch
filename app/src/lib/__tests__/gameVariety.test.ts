@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { EFFORT_PER_TURN, MOST_DISCOVERIES, PILLAR_BONUS, bestGame, canAdd, canDo, canLive, chainSteps, costOf, dailySeed, eatenNext, familiarityOf, isOver, linksOf, movesFrom, pillarsOf, play, scoreOf, startGame, totalOf, unlockedBy } from '../game';
+import { EFFORT_PER_TURN, MOST_DISCOVERIES, PILLAR_BONUS, bestGame, canAdd, canDo, canLive, chainSteps, costOf, dailySeed, eatenNext, isOver, linksOf, movesFrom, pillarsOf, play, scoreOf, startGame, totalOf, unlockedBy } from '../game';
 import type { Board, GameState, Move } from '../game';
 import { SETTINGS } from '../settings';
 import { WISH_KINDS } from '../wishes';
-import { PLACES, puzzleIn, speciesIn } from '../places';
+import { puzzleIn, speciesIn } from '../places';
 import { buildIndexes } from '../../data';
 import type { LoadedPack } from '../../data';
 import taxaFile from '../../../../pack-tools/taxa.json';
@@ -13,8 +13,9 @@ import baseFile from '../../../../pack-tools/packs/0-base.json';
  * Does the game stay varied? Plays four months of real daily puzzles. Key species such as oaks may
  * turn up often, as they do in the valley. What must change is what is hard, and what works.
  */
-const { species, symbiosis } = buildIndexes([{ ...baseFile, taxa: taxaFile.taxa } as unknown as LoadedPack]);
-const [place] = PLACES;
+const { species, symbiosis, speciesById, places } = buildIndexes([{ ...baseFile, taxa: taxaFile.taxa } as unknown as LoadedPack]);
+const [place] = places;
+const familiarityOf = (id: string) => speciesById.get(id)?.familiarity ?? 'recognisable';
 const DAYS = 120;
 const puzzles = Array.from({ length: DAYS }, (_, i) =>
   puzzleIn(place, species, symbiosis, dailySeed(new Date(2027, 2, 1 + i)))!);

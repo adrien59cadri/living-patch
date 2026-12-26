@@ -109,6 +109,7 @@ export function checkDataset(taxa: Taxon[], packs: Pack[]): { errors: string[]; 
   const seenOccurrences = new Set<string>();
   const usedTaxa = new Set<string>();
   const allGroups = new Set<string>();
+  const allPlaces = new Set<string>();
   const taxonById = new Map(taxa.map(t => [t.id, t]));
 
   for (const { metadata, data } of packs) {
@@ -160,6 +161,17 @@ export function checkDataset(taxa: Taxon[], packs: Pack[]): { errors: string[]; 
     }
     for (const relation of data.relations) {
       for (const member of relation.members) requireKnown(member, `relation "${relation.type}"`);
+    }
+    for (const place of data.places) {
+      if (allPlaces.has(place.id)) errors.push(`${at}: duplicate place ID ${place.id}`);
+      allPlaces.add(place.id);
+      const here = new Set(data.occurrences.filter(o => o.region === place.region).map(o => o.taxon_id));
+      const listed = new Set<string>();
+      for (const id of place.species) {
+        if (!here.has(id)) errors.push(`${at}: place ${place.id} lists ${id}, which does not occur in ${place.region} in this pack`);
+        if (listed.has(id)) errors.push(`${at}: place ${place.id} lists ${id} twice`);
+        listed.add(id);
+      }
     }
     for (const id of known) {
       const group = taxonById.get(id)?.taxonomic_group;

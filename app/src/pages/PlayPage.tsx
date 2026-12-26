@@ -7,8 +7,8 @@ import {
 } from '../lib/game';
 import type { Move, Puzzle } from '../lib/game';
 import { isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed } from '../lib/gameStorage';
-import { placesFor, puzzleIn } from '../lib/places';
-import type { Place } from '../lib/places';
+import { puzzleIn } from '../lib/places';
+import type { Place } from '../types';
 import { guideBoard } from '../lib/guide';
 import { SETBACKS } from '../lib/setbacks';
 import { ACTION_STYLE } from '../components/game/actionStyle';
@@ -203,14 +203,13 @@ function Game({ puzzle, day }: { puzzle: Puzzle; day: string }) {
 }
 
 export default function PlayPage() {
-  const { species, symbiosis } = useDataset();
+  const { species, symbiosis, places } = useDataset();
   const [today] = useState(() => dailySeed(new Date()));
   const [seed, setSeed] = useState(() => readSeed(today));
   const changeSeed = (next: string) => {
     setSeed(next);
     saveSeed(today, next);
   };
-  const places = useMemo(() => placesFor(species), [species]);
   const [placeId, setPlaceId] = useState(readPlace);
   const place = places.find(p => p.id === placeId) ?? places[0];
   const puzzle = useMemo(() => (place ? puzzleIn(place, species, symbiosis, seed) : null), [place, species, symbiosis, seed]);

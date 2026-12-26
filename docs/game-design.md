@@ -92,7 +92,7 @@ Each patch has one, late in the game, on top of the deer and the invasive plants
 
 **Where the facts come from**
 - **Flood and drought** use `habitat` from the dataset. Simplified: a real flood or drought harms some of these plants and spares others.
-- **What deer eat**: first their favourites, from `app/src/data/deer.json`, then any plant the dataset says white-tailed deer eat. Favourites are the plants rated C or D in [Rutgers bulletin E271](https://extension.rutgers.edu/deer-resistant-plants), from northern New Jersey. Black cherry is left out; the file says why.
+- **What deer eat**: first their favourites, marked `deer_damage` in the pack, then any plant the dataset says white-tailed deer eat. Favourites are the plants rated C or D in [Rutgers bulletin E271](https://extension.rutgers.edu/deer-resistant-plants), from northern New Jersey. Black cherry is left out; `pack-tools/README.md` says why.
 - **They happen here**: flooding and bank erosion in the [Pennypack Creek study](https://tyler.temple.edu/sites/tyler/files/p/PPCreek_ExecSum.pdf), a [drought watch in the southeast of the state](https://www.weather.gov/media/phi/DGT/DGT_PHI_11012024.pdf) in autumn 2024, and [two decades of planting trees among deer](https://er.uwpress.org/content/30/1/59) in the Pennypack Preserve. The Pennypack Trust [fences deer out](https://storymaps.arcgis.com/stories/93717060116148d58b0f277366603ce2) of gaps and old fields, and [volunteers clear invasive plants](https://6abc.com/post/earth-day-trees-nature-forest/10495848/) there. The state reduces herds with [extra hunting permits](https://www.pa.gov/agencies/dcnr/conservation/wildlife-biodiversity/biodiversity-managament/deer-management.html) where forests can't grow back.
 - **Simplified**: numbers of deer, how fast they increase and what things cost are game rules, not measurements. White-tailed deer is not a card, because it is the herd
 
@@ -108,7 +108,7 @@ Six steps by the creek: add cattail, add the muskrat that eats it, end the turn 
 - **Wish**: see below. Never the same kind as the day before.
 - **Cards**: about 48 a day out of the species recorded in the valley. The row always has three that could live in the patch, while the deck still has them. A new row shows those first.
 - **What is dealt**: animals that belong on this land and link to the others come first, unless there are many of their kind already, so that birds don't crowd out frogs and turtles. Food that feeds very many others is dealt less often than food for a few.
-- **Known and unknown**: `app/src/data/familiarity.json` says which species players are likely to know, which are discoveries, and gives everyday names such as Inchworm for the fall cankerworm. The full name is under Read more. It is a judgement, not data, so correct it freely. A deck is about 58% familiar, 35% recognisable and 7% discoveries, five at most. None is there at the start, and none is an animal's only food, except golden alexanders for the black swallowtail, whose caterpillars need it.
+- **Known and unknown**: in the pack, `familiarity` marks the species players are likely to know and those that are discoveries, and `short_name` in `taxa.json` gives everyday names such as Inchworm for the fall cankerworm. The full name is under Read more. It is a judgement, not data, so correct it freely. A deck is about 58% familiar, 35% recognisable and 7% discoveries, five at most. None is there at the start, and none is an animal's only food, except golden alexanders for the black swallowtail, whose caterpillars need it.
 
 ## Rewards
 | Reward | Points |
@@ -218,10 +218,10 @@ A game is always played in one place, with only the species and links recorded t
 - **Settings decides what is available**: a place can be chosen once the data of its region is loaded.
 - **The player picks one place.** The Play page shows it, and becomes a menu when there is more than one. Only the Pennypack Creek valley exists for now.
 - **Same place, same day, same patch** for everyone, whatever else they have loaded. `places.test.ts` checks this.
-- **To add a place**: add a file like `app/src/data/places/pennypack.json` and list it in `app/src/lib/places.ts`. Each place keeps its own games and best scores.
+- **To add a place**: add it to `places` in the pack of its region. Each place keeps its own games and best scores.
 
 ## Where the species come from
-`app/src/data/places/pennypack.json` lists the species and explains the rule: research-grade iNaturalist records in the watershed, with a slightly wider area for sensitive species whose location is blurred. Small night-time insects are under-recorded, so missing from the list does not mean missing from the valley.
+The `pennypack` place in `pack-tools/packs/0-base.json` lists the species and explains the rule: research-grade iNaturalist records in the watershed, with a slightly wider area for sensitive species whose location is blurred. Small night-time insects are under-recorded, so missing from the list does not mean missing from the valley.
 
 ## Known limits and ideas
 - Creek days score lower than woods, about 93 against 140 at best, because fewer creek species and links are recorded. Stars are set for each puzzle, so they are as hard to earn.

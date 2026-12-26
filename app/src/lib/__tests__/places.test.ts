@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PLACES, placesFor, puzzleIn, speciesIn } from '../places';
+import { puzzleIn, speciesIn } from '../places';
 import { buildIndexes } from '../../data';
 import type { LoadedPack } from '../../data';
 import taxaFile from '../../../../pack-tools/taxa.json';
@@ -7,15 +7,14 @@ import baseFile from '../../../../pack-tools/packs/0-base.json';
 import coastFile from '../../../../pack-tools/packs/3-maryland-to-maine.json';
 
 const load = (...files: object[]) => buildIndexes(files.map(f => ({ ...f, taxa: taxaFile.taxa }) as unknown as LoadedPack));
-const [pennypack] = PLACES;
+const [pennypack] = load(baseFile).places;
 const coast = { ...pennypack, id: 'coast', region: 'maryland_to_maine' };
 
 describe('places', () => {
-  it('can be chosen only when the data of their region is loaded', () => {
-    const both = [pennypack, coast];
-    expect(placesFor(load(baseFile).species, both)).toEqual([pennypack]);
-    expect(placesFor(load(baseFile, coastFile).species, both)).toEqual(both);
-    expect(placesFor([], both)).toEqual([]);
+  it('come with the pack of their region', () => {
+    expect(load(baseFile).places.map(p => p.id)).toEqual(['pennypack']);
+    expect(load(coastFile).places).toEqual([]);
+    expect(load(coastFile, baseFile).places).toEqual([pennypack]);
   });
 
   it('use a subset of the loaded species', () => {

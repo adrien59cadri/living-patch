@@ -87,6 +87,8 @@ export const TaxonSchema = z
     /** Earlier IDs for the same species. Old links and life lists are resolved through these. */
     aliases: z.array(TaxonId).min(1).optional(),
     common_name: CommonNameSchema,
+    /** An everyday name for the game, where the full one says little to most people */
+    short_name: z.string().min(1).optional(),
     latin_name: z.string().min(1),
     form: z.string().min(1),
     diet: slugList().optional(),
@@ -101,6 +103,17 @@ export const TaxaFileSchema = z
   .object({
     schemaVersion: z.literal(SCHEMA_VERSION),
     taxa: z.array(TaxonSchema),
+  })
+  .strict();
+
+// ── Evidence ─────────────────────────────────────────────────────────────────
+
+export const EvidenceSchema = z
+  .object({
+    title: z.string().min(1),
+    url: z.string().url(),
+    /** The sentence that supports the claim, word for word. */
+    quote: z.string().min(1).optional(),
   })
   .strict();
 
@@ -130,19 +143,20 @@ export const OccurrenceSchema = z
     is_keystone: z.literal(true).optional(),
     keystone_type: z.string().min(1).optional(),
     keystone_description: z.string().min(1).optional(),
+    /**
+     * How well people here are likely to know it. A judgement, not a finding. Leave it out when the name
+     * alone says what it is, as for most species. The game deals mostly familiar ones and few discoveries.
+     */
+    familiarity: z.enum(['familiar', 'discovery']).optional(),
+    /**
+     * Only for plants that deer damage badly, with the source that says so. Without it a plant is either
+     * safer or not rated.
+     */
+    deer_damage: EvidenceSchema.optional(),
   })
   .strict();
 
 // ── Interaction ──────────────────────────────────────────────────────────────
-
-export const EvidenceSchema = z
-  .object({
-    title: z.string().min(1),
-    url: z.string().url(),
-    /** The sentence that supports the claim, word for word. */
-    quote: z.string().min(1).optional(),
-  })
-  .strict();
 
 /**
  * documented  a cited source says this about these species
@@ -204,6 +218,23 @@ export const RelationSchema = z
   })
   .strict();
 
+/** Somewhere a game can be set, with the species recorded there. */
+export const PlaceSchema = z
+  .object({
+    id: z.string().regex(PACK_ID_PATTERN),
+    name: z.string().min(1),
+    /** Where that is, for people who don't know it: "near Philadelphia" */
+    near: z.string().min(1),
+    /** The region whose occurrences this place uses */
+    region: z.string().regex(REGION_PATTERN),
+    /** How the list was made, where from, and when */
+    about: z.string().min(1),
+    source: z.string().url(),
+    checked: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    species: z.array(TaxonId).min(1),
+  })
+  .strict();
+
 export const PackMetadataSchema = z
   .object({
     id: z.string().regex(PACK_ID_PATTERN, 'Pack ID must contain only lowercase letters, numbers, hyphens, and underscores'),
@@ -223,6 +254,7 @@ export const PackDataSchema = z
     taxonomic_groups: z.array(TaxonomicGroupSchema).default([]),
     interactions: z.array(InteractionSchema).default([]),
     relations: z.array(RelationSchema).default([]),
+    places: z.array(PlaceSchema).default([]),
   })
   .strict();
 
@@ -241,6 +273,7 @@ export type Strength = z.infer<typeof StrengthSchema>;
 export type Interaction = z.infer<typeof InteractionSchema>;
 export type TaxonomicGroup = z.infer<typeof TaxonomicGroupSchema>;
 export type Relation = z.infer<typeof RelationSchema>;
+export type Place = z.infer<typeof PlaceSchema>;
 export type PackMetadata = z.infer<typeof PackMetadataSchema>;
 export type PackData = z.infer<typeof PackDataSchema>;
 export type Pack = z.infer<typeof PackSchema>;

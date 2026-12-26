@@ -124,6 +124,7 @@ describe('DiagramCard - Direct Relationships Display', () => {
       relationsBySpeciesId: new Map(),
       connections: new Map(),
       currentIdByAlias: new Map(),
+      places: [],
     });
   });
 
@@ -291,6 +292,7 @@ describe('DiagramCard - Direct Relationships Display', () => {
       relationsBySpeciesId: new Map(),
       connections: new Map(),
       currentIdByAlias: new Map(),
+      places: [],
     });
 
     const { container } = render(

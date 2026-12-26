@@ -62,6 +62,12 @@ npm run fetch-names                      # fill in names
 
    `status` is `i` (invasive), `nb` (native bully) or `nnna` (non-native, not aggressive). Leave it out for natives.
 
+Three optional fields are used by the Build a Patch game:
+
+- `short_name` (taxon): an everyday name, such as "Inchworm" for the fall cankerworm.
+- `familiarity` (occurrence): `familiar` if most people here know it, `discovery` if few do. Leave it out for the rest. This is a judgement, so correct it freely.
+- `deer_damage` (occurrence): the source that says deer damage this plant badly. Pennsylvania's come from Rutgers bulletin E271: the species, or its whole genus ("sp."), is rated C or D there. Black cherry is left out although "Prunus sp." is rated D, because in Pennsylvania forests it is what grows back under heavy browsing.
+
 To rename an ID, put the old one in the taxon's `aliases`. Links and life lists that use it keep working.
 
 ## Adding an interaction
@@ -105,10 +111,15 @@ To rename an ID, put the old one in the taxon's `aliases`. Links and life lists 
 
 "What if it disappeared?" and "What should I plant?" are worked out from these entries, so direction and strength matter.
 
+## Adding a place
+
+A place is somewhere the game can be set. Add it to `places` in its region's pack, following `pennypack` in `0-base.json`:
+the species recorded there, how the list was made (`about`), its `source`, and when it was `checked`.
+
 ## Adding a pack
 
-Add a file to `packs/` with `metadata` and `data` (`occurrences`, `taxonomic_groups`, `interactions`, `relations`),
+Add a file to `packs/` with `metadata` and `data` (`occurrences`, `taxonomic_groups`, `interactions`, `relations`, `places`),
 following `0-base.json`. Use `"status": "draft"` until it is ready: drafts are validated, but left out of the app
-unless it is built with `VITE_INCLUDE_DRAFT_PACKS=true`.
+unless it is built with `INCLUDE_DRAFTS=true`.
 
 `relations` is for undirected groupings (`members`), such as an ecological guild.

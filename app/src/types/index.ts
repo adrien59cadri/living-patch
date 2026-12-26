@@ -8,13 +8,14 @@ import type {
   Interaction,
   LifeStage,
   Occurrence,
+  Place,
   Relation,
   Strength,
   Taxon,
 } from '../../../pack-tools/lib/schema';
 import type { InteractionCategory } from '../../../pack-tools/lib/interactions';
 
-export type { CommonName, ConservationStatus, EcologicalStatus, LifeStage, Occurrence, Relation, Taxon };
+export type { CommonName, ConservationStatus, EcologicalStatus, LifeStage, Occurrence, Place, Relation, Taxon };
 export type { Confidence, Evidence } from '../../../pack-tools/lib/schema';
 export type { InteractionCategory, InteractionVerb } from '../../../pack-tools/lib/interactions';
 

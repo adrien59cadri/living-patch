@@ -594,6 +594,7 @@
     {
       "id": "insect_grasshopper",
       "common_name": "Red-legged Grasshopper",
+      "short_name": "Grasshopper",
       "latin_name": "Melanoplus femurrubrum",
       "form": "grasshopper",
       "diet": [
@@ -672,6 +673,7 @@
     {
       "id": "insect_eastern-pondhawk",
       "common_name": "Eastern Pondhawk",
+      "short_name": "Pondhawk Dragonfly",
       "latin_name": "Erythemis simplicicollis",
       "form": "dragonfly",
       "diet": [
@@ -689,6 +691,7 @@
     {
       "id": "insect_common-whitetail",
       "common_name": "Common Whitetail",
+      "short_name": "Whitetail Dragonfly",
       "latin_name": "Plathemis lydia",
       "form": "dragonfly",
       "diet": [
@@ -2119,6 +2122,7 @@
         "en": "Red Admiral",
         "fr": "Vulcain"
       },
+      "short_name": "Red Admiral Butterfly",
       "latin_name": "Vanessa atalanta",
       "form": "butterfly",
       "diet": [
@@ -5513,6 +5517,7 @@
     {
       "id": "insect_great-spangled-fritillary",
       "common_name": "Great Spangled Fritillary",
+      "short_name": "Fritillary Butterfly",
       "latin_name": "Speyeria cybele",
       "form": "butterfly",
       "diet": [
@@ -5528,6 +5533,7 @@
     {
       "id": "insect_mourning-cloak",
       "common_name": "Mourning Cloak",
+      "short_name": "Mourning Cloak Butterfly",
       "latin_name": "Nymphalis antiopa",
       "form": "butterfly",
       "diet": [
@@ -6388,6 +6394,7 @@
     {
       "id": "insect_fall-field-cricket",
       "common_name": "Fall Field Cricket",
+      "short_name": "Field Cricket",
       "latin_name": "Gryllus pennsylvanicus",
       "form": "insect",
       "diet": [
@@ -6403,6 +6410,7 @@
     {
       "id": "insect_black-carpenter-ant",
       "common_name": "Black Carpenter Ant",
+      "short_name": "Carpenter Ant",
       "latin_name": "Camponotus pennsylvanicus",
       "form": "ant",
       "diet": [
@@ -6418,6 +6426,7 @@
     {
       "id": "insect_fall-cankerworm",
       "common_name": "Fall Cankerworm Moth",
+      "short_name": "Inchworm",
       "latin_name": "Alsophila pometaria",
       "form": "moth",
       "diet": [
@@ -6464,6 +6473,7 @@
     {
       "id": "invertebrate_appalachian-brook-crayfish",
       "common_name": "Appalachian Brook Crayfish",
+      "short_name": "Crayfish",
       "latin_name": "Cambarus bartonii",
       "form": "crustacean",
       "diet": [
@@ -6481,6 +6491,7 @@
     {
       "id": "fish_eastern-blacknose-dace",
       "common_name": "Eastern Blacknose Dace",
+      "short_name": "Dace Minnow",
       "latin_name": "Rhinichthys atratulus",
       "form": "fish",
       "diet": [
@@ -6497,6 +6508,7 @@
     {
       "id": "plant_little-bluestem",
       "common_name": "Little Bluestem",
+      "short_name": "Bluestem Grass",
       "latin_name": "Schizachyrium scoparium",
       "form": "grass",
       "ecological_role": "producer",
@@ -6925,6 +6937,7 @@
     {
       "id": "insect_silver-spotted-skipper",
       "common_name": "Silver-spotted Skipper",
+      "short_name": "Skipper Butterfly",
       "latin_name": "Epargyreus clarus",
       "form": "butterfly",
       "diet": [
@@ -6940,6 +6953,7 @@
     {
       "id": "insect_ebony-jewelwing",
       "common_name": "Ebony Jewelwing",
+      "short_name": "Jewelwing Damselfly",
       "latin_name": "Calopteryx maculata",
       "form": "dragonfly",
       "diet": [
@@ -6971,6 +6985,7 @@
     {
       "id": "reptile_dekays-brownsnake",
       "common_name": "DeKay's Brownsnake",
+      "short_name": "Little Brown Snake",
       "latin_name": "Storeria dekayi",
       "form": "snake",
       "diet": [

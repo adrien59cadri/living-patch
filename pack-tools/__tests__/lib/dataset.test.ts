@@ -16,7 +16,7 @@ const pack = (id: string, region: string, taxonIds: string[], interactions: Inte
   },
   data: {
     occurrences: taxonIds.map(taxon_id => ({ taxon_id, region, functional_description: 'x' })),
-    taxonomic_groups: [], interactions, relations: [],
+    taxonomic_groups: [], interactions, relations: [], places: [],
   },
 });
 const eats = (source: string, target: string): Interaction => ({
@@ -69,6 +69,22 @@ describe('life stages in interactions', () => {
   it('accepts a stage listed on the species and rejects any other', () => {
     expect(withStage('Larva')).toEqual([]);
     expect(withStage('Pupa')[0]).toContain('no life stage called "Pupa"');
+  });
+});
+
+describe('places', () => {
+  const a = taxon('bird_a', 'Aus bus');
+  const withPlace = (region: string, species: string[]) => {
+    const p = pack('p', 'here', ['bird_a']);
+    p.data.places = [{ id: 'park', name: 'Park', near: 'town', region, about: 'a', source: 'https://example.com', checked: '2026-01-01', species }];
+    return checkDataset([a], [p]).errors;
+  };
+
+  it('list species that occur in their region, once each', () => {
+    expect(withPlace('here', ['bird_a'])).toEqual([]);
+    expect(withPlace('there', ['bird_a'])[0]).toContain('does not occur in there');
+    expect(withPlace('here', ['bird_b'])[0]).toContain('does not occur in here');
+    expect(withPlace('here', ['bird_a', 'bird_a'])[0]).toContain('twice');
   });
 });
 

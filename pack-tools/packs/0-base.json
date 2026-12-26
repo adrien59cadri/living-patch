@@ -26,7 +26,8 @@
         "functional_description": "Largest woodpecker in PA. Black with red crest. Excavates large rectangular holes in dead trees searching for carpenter ants, creating cavities used by owls, kestrels, and flying squirrels.",
         "is_keystone": true,
         "keystone_type": "ecosystem_engineer",
-        "keystone_description": "Primary cavity excavator. Abandoned cavities used by Great Horned Owl, American Kestrel, Wood Duck, and flying squirrels. Creates snags that structure the entire forest bird community."
+        "keystone_description": "Primary cavity excavator. Abandoned cavities used by Great Horned Owl, American Kestrel, Wood Duck, and flying squirrels. Creates snags that structure the entire forest bird community.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "bird_red-tailed-hawk",
@@ -46,7 +47,8 @@
         "functional_description": "Large broad-winged hawk with rusty-red tail. Hunts from elevated perches and open soaring. Eats mostly small mammals; controls rodent and squirrel populations.",
         "is_keystone": true,
         "keystone_type": "predator",
-        "keystone_description": "Apex daytime predator of open habitats. Controls gray squirrel, vole, and cottontail populations. Major fall migration corridor at Kittatinny Ridge (Hawk Mountain)."
+        "keystone_description": "Apex daytime predator of open habitats. Controls gray squirrel, vole, and cottontail populations. Major fall migration corridor at Kittatinny Ridge (Hawk Mountain).",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "bird_great-horned-owl",
@@ -69,7 +71,8 @@
         "functional_description": "Largest owl in PA. Earlike tufts, yellow eyes. Hunts at night. Earliest-nesting PA bird — eggs laid January–February. Uniquely tolerates skunk spray.",
         "is_keystone": true,
         "keystone_type": "predator",
-        "keystone_description": "Apex nocturnal predator. Controls rabbits, squirrels, skunks, and even other raptors. Depends on Pileated Woodpecker cavities and abandoned Red-tailed Hawk nests."
+        "keystone_description": "Apex nocturnal predator. Controls rabbits, squirrels, skunks, and even other raptors. Depends on Pileated Woodpecker cavities and abandoned Red-tailed Hawk nests.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "bird_cedar-waxwing",
@@ -106,7 +109,8 @@
           "summer",
           "fall_migrant"
         ],
-        "functional_description": "Small warbler, male with black mask. Sings witchety-witchety-witch. Nests low in marsh vegetation. Host to Brown-headed Cowbird brood parasitism. Eats insects including butterflies."
+        "functional_description": "Small warbler, male with black mask. Sings witchety-witchety-witch. Nests low in marsh vegetation. Host to Brown-headed Cowbird brood parasitism. Eats insects including butterflies.",
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "bird_american-kestrel",
@@ -142,7 +146,8 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "Small thrush with electric blue back, rusty breast. Cavity nester; uses nest boxes. Eats insects in summer, native berries in winter. Secondary cavity user — depends on woodpecker holes."
+        "functional_description": "Small thrush with electric blue back, rusty breast. Cavity nester; uses nest boxes. Eats insects in summer, native berries in winter. Secondary cavity user — depends on woodpecker holes.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "bird_downy-woodpecker",
@@ -158,7 +163,8 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "Smallest PA woodpecker. Black-and-white with small bill. Joins mixed winter flocks. Key winter forager: excavates goldenrod galls to eat Eurosta gall fly larvae inside — a critical food-web link."
+        "functional_description": "Smallest PA woodpecker. Black-and-white with small bill. Joins mixed winter flocks. Key winter forager: excavates goldenrod galls to eat Eurosta gall fly larvae inside — a critical food-web link.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "bird_ruby-throated-hummingbird",
@@ -179,7 +185,8 @@
         "active_months": [
           "May-Sep"
         ],
-        "functional_description": "Only breeding hummingbird in eastern NA. Arrives late April coinciding with Eastern Columbine bloom. Primary pollinator of red tubular native flowers. Also eats insects for protein; uses Yellow-bellied Sapsucker sap wells in spring."
+        "functional_description": "Only breeding hummingbird in eastern NA. Arrives late April coinciding with Eastern Columbine bloom. Primary pollinator of red tubular native flowers. Also eats insects for protein; uses Yellow-bellied Sapsucker sap wells in spring.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "bird_great-blue-heron",
@@ -199,7 +206,8 @@
           "summer",
           "fall"
         ],
-        "functional_description": "Largest heron in NA — 4 ft tall. Stands motionless in shallows then strikes. Eats fish, frogs, snakes, rodents. Nests colonially in heronries of up to 500 nests. Strongly associated with beaver ponds in PA."
+        "functional_description": "Largest heron in NA — 4 ft tall. Stands motionless in shallows then strikes. Eats fish, frogs, snakes, rodents. Nests colonially in heronries of up to 500 nests. Strongly associated with beaver ponds in PA.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "mammal_beaver",
@@ -219,7 +227,8 @@
         "functional_description": "Largest NA rodent. Fells trees, builds dams, creates ponds. Transforms streams into wetland habitat that supports herons, ducks, frogs, and countless other species. Kits born April–June in lodge.",
         "is_keystone": true,
         "keystone_type": "ecosystem_engineer",
-        "keystone_description": "Single most powerful landscape engineer in NE PA. Beaver ponds create habitat for Great Blue Heron, Wood Duck, Hooded Merganser, American Bullfrog, Spotted Salamander, painted turtles, and muskrat. Beaver-killed snags multiply cavity supply for Pileated Woodpecker."
+        "keystone_description": "Single most powerful landscape engineer in NE PA. Beaver ponds create habitat for Great Blue Heron, Wood Duck, Hooded Merganser, American Bullfrog, Spotted Salamander, painted turtles, and muskrat. Beaver-killed snags multiply cavity supply for Pileated Woodpecker.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "mammal_eastern-gray-squirrel",
@@ -236,7 +245,8 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "Gray bushy-tailed rodent. Buries acorns in scatter-hoards, forgetting many — making it a critical oak regenerator alongside Blue Jays. Prefers White Oak acorns (lower tannins). Active year-round; no hibernation."
+        "functional_description": "Gray bushy-tailed rodent. Buries acorns in scatter-hoards, forgetting many — making it a critical oak regenerator alongside Blue Jays. Prefers White Oak acorns (lower tannins). Active year-round; no hibernation.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "mammal_white-tailed-deer",
@@ -256,7 +266,8 @@
         "functional_description": "Most abundant large mammal in PA. Overabundant in absence of natural predators. Suppresses oak seedlings, eliminates native wildflowers (Trillium, orchids), and facilitates invasive plants. Fawns born (spotted) late May–June.",
         "is_keystone": true,
         "keystone_type": "ecosystem_engineer",
-        "keystone_description": "At high densities, suppresses oak seedling regeneration, eliminates native wildflowers (Trillium, native orchids), and facilitates invasive plant spread. When regulated by predators (coyote, bear), browsing pressure restores native understory diversity — a trophic cascade driver whose presence or absence reshapes the entire forest floor."
+        "keystone_description": "At high densities, suppresses oak seedling regeneration, eliminates native wildflowers (Trillium, native orchids), and facilitates invasive plant spread. When regulated by predators (coyote, bear), browsing pressure restores native understory diversity — a trophic cascade driver whose presence or absence reshapes the entire forest floor.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "plant_white-oak",
@@ -281,7 +292,12 @@
         ],
         "is_keystone": true,
         "keystone_type": "foundation_species",
-        "keystone_description": "Hosts more wildlife than almost any other native tree. Acorns feed squirrels, deer, turkey, jays, woodpeckers, black bear. Leaves support 557 Lepidoptera caterpillar species. Long-lived — a single mature white oak feeds dozens of species."
+        "keystone_description": "Hosts more wildlife than almost any other native tree. Acorns feed squirrels, deer, turkey, jays, woodpeckers, black bear. Leaves support 557 Lepidoptera caterpillar species. Long-lived — a single mature white oak feeds dozens of species.",
+        "familiarity": "familiar",
+        "deer_damage": {
+          "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
+          "url": "https://extension.rutgers.edu/deer-resistant-plants"
+        }
       },
       {
         "taxon_id": "plant_northern-red-oak",
@@ -305,7 +321,12 @@
         ],
         "is_keystone": true,
         "keystone_type": "foundation_species",
-        "keystone_description": "Co-dominant with White Oak in NE PA upland forests. Acorns high-tannin — cached by squirrels longer than white oak acorns. Same broad wildlife support as Q. alba."
+        "keystone_description": "Co-dominant with White Oak in NE PA upland forests. Acorns high-tannin — cached by squirrels longer than white oak acorns. Same broad wildlife support as Q. alba.",
+        "familiarity": "familiar",
+        "deer_damage": {
+          "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
+          "url": "https://extension.rutgers.edu/deer-resistant-plants"
+        }
       },
       {
         "taxon_id": "plant_black-willow",
@@ -331,7 +352,12 @@
           "seedling",
           "mature",
           "flowering"
-        ]
+        ],
+        "familiarity": "familiar",
+        "deer_damage": {
+          "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
+          "url": "https://extension.rutgers.edu/deer-resistant-plants"
+        }
       },
       {
         "taxon_id": "plant_common-milkweed",
@@ -361,7 +387,8 @@
         ],
         "is_keystone": true,
         "keystone_type": "host_plant",
-        "keystone_description": "Anchor of the milkweed guild. Monarch cannot breed without it. Also essential for Red Milkweed Beetle (root larvae obligate), Large Milkweed Bug (seed specialist), Milkweed Tussock Moth, and 11 additional Asclepias-specialist insects. Critical fall nectar source."
+        "keystone_description": "Anchor of the milkweed guild. Monarch cannot breed without it. Also essential for Red Milkweed Beetle (root larvae obligate), Large Milkweed Bug (seed specialist), Milkweed Tussock Moth, and 11 additional Asclepias-specialist insects. Critical fall nectar source.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "plant_butterfly-weed",
@@ -434,7 +461,8 @@
         ],
         "is_keystone": true,
         "keystone_type": "foundation_species",
-        "keystone_description": "Dominant late-season nectar source for migrating Monarchs, 43 specialist native bee species, bumble bee gynes (fall queens building fat reserves), and dozens of generalist pollinators. Eurosta gall larvae are critical winter food for Downy Woodpeckers and Black-capped Chickadees."
+        "keystone_description": "Dominant late-season nectar source for migrating Monarchs, 43 specialist native bee species, bumble bee gynes (fall queens building fat reserves), and dozens of generalist pollinators. Eurosta gall larvae are critical winter food for Downy Woodpeckers and Black-capped Chickadees.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "plant_eastern-columbine",
@@ -513,7 +541,8 @@
         ],
         "is_keystone": true,
         "keystone_type": "host_plant",
-        "keystone_description": "Second only to oaks in total Lepidoptera support (456 species). Cherries fuel migrant thrushes, waxwings, and many other birds. Primary host for Eastern Tiger Swallowtail in PA. Eastern Tent Caterpillar — conspicuous spring indicator — depends on it."
+        "keystone_description": "Second only to oaks in total Lepidoptera support (456 species). Cherries fuel migrant thrushes, waxwings, and many other birds. Primary host for Eastern Tiger Swallowtail in PA. Eastern Tent Caterpillar — conspicuous spring indicator — depends on it.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "insect_monarch-butterfly",
@@ -573,7 +602,8 @@
         ],
         "is_keystone": true,
         "keystone_type": "mutualist",
-        "keystone_description": "Obligate on milkweed — cannot breed without genus Asclepias. Pollinates milkweed and goldenrod. Iconic indicator of agricultural landscape health."
+        "keystone_description": "Obligate on milkweed — cannot breed without genus Asclepias. Pollinates milkweed and goldenrod. Iconic indicator of agricultural landscape health.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "insect_black-swallowtail",
@@ -681,7 +711,8 @@
               "Apr-Sep"
             ]
           }
-        ]
+        ],
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "insect_spicebush-swallowtail",
@@ -855,7 +886,8 @@
         ],
         "is_keystone": true,
         "keystone_type": "pollinator",
-        "keystone_description": "Essential pollinators of milkweed, columbine, goldenrod, native blueberries, and 100+ other plants. Primary pollinators of Common Milkweed (produce 8x more seed pods than nocturnal moths). Buzz pollination is unique among bees. Black Willow catkins are critical first-of-spring food."
+        "keystone_description": "Essential pollinators of milkweed, columbine, goldenrod, native blueberries, and 100+ other plants. Primary pollinators of Common Milkweed (produce 8x more seed pods than nocturnal moths). Buzz pollination is unique among bees. Black Willow catkins are critical first-of-spring food.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "amphibian_american-bullfrog",
@@ -912,7 +944,8 @@
               "Apr-Oct"
             ]
           }
-        ]
+        ],
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "bird_wood-duck",
@@ -930,7 +963,8 @@
           "summer",
           "fall"
         ],
-        "functional_description": "Most colorful NA duck. Males iridescent green head, females brown with white teardrop eye-patch. Nests in cavities — depends on large cavities like those excavated by Pileated Woodpeckers or created by beavers. Perches on branches."
+        "functional_description": "Most colorful NA duck. Males iridescent green head, females brown with white teardrop eye-patch. Nests in cavities — depends on large cavities like those excavated by Pileated Woodpeckers or created by beavers. Perches on branches.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "mammal_flying-squirrel",
@@ -983,7 +1017,8 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "Brilliant red male with black face mask; duller tan female. Thick conical bill adapted for cracking seeds. Year-round resident eating primarily seeds from grasses, forbs, and shrubs; supplements with insects during breeding season. Males sing year-round from exposed perches. Strong pair bond; both parents feed fledglings."
+        "functional_description": "Brilliant red male with black face mask; duller tan female. Thick conical bill adapted for cracking seeds. Year-round resident eating primarily seeds from grasses, forbs, and shrubs; supplements with insects during breeding season. Males sing year-round from exposed perches. Strong pair bond; both parents feed fledglings.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "bird_blue-jay",
@@ -1007,7 +1042,8 @@
         "functional_description": "Striking blue, white, and black jay with prominent crest. Loud, harsh calls and excellent mimicry of hawk calls. Caches 3,000–5,000 acorns per fall — carrying up to 5 in its expandable throat pouch, transporting them up to 1 mile from source trees. In fragmented NE PA where forest patches are isolated by farms, roads, and development, blue jays are the primary mechanism connecting and regenerating oak stands. Also eats insects, eggs, and nestlings.",
         "is_keystone": true,
         "keystone_type": "ecosystem_engineer",
-        "keystone_description": "The keystone acorn disperser of eastern North America. Each Blue Jay caches 3,000–5,000 acorns per fall, carrying up to 5 in its expandable throat pouch and transporting them up to 1 mile — far beyond squirrel dispersal range. Responsible for rapid post-glacial oak reforestation. In today’s fragmented landscape, blue jays are the primary species moving oak seeds across farm fields, roads, and development gaps to establish new forest patches (Pesendorfer et al. 2016, Cornell Lab)."
+        "keystone_description": "The keystone acorn disperser of eastern North America. Each Blue Jay caches 3,000–5,000 acorns per fall, carrying up to 5 in its expandable throat pouch and transporting them up to 1 mile — far beyond squirrel dispersal range. Responsible for rapid post-glacial oak reforestation. In today’s fragmented landscape, blue jays are the primary species moving oak seeds across farm fields, roads, and development gaps to establish new forest patches (Pesendorfer et al. 2016, Cornell Lab).",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "bird_white-breasted-nuthatch",
@@ -1046,7 +1082,8 @@
           "summer",
           "fall"
         ],
-        "functional_description": "Crested flycatcher with yellowish belly and russet tail. Hunts flying insects from exposed perches using aerial sallies — sallying up to 100 feet to catch flying insects in mid-air. Loud, sharp 'wheep' call. Nests in tree cavities, often using shed snake skin as lining material — function unknown but possibly deters predators. Migratory; arrives late April, departs by early September."
+        "functional_description": "Crested flycatcher with yellowish belly and russet tail. Hunts flying insects from exposed perches using aerial sallies — sallying up to 100 feet to catch flying insects in mid-air. Loud, sharp 'wheep' call. Nests in tree cavities, often using shed snake skin as lining material — function unknown but possibly deters predators. Migratory; arrives late April, departs by early September.",
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "insect_grasshopper",
@@ -1093,7 +1130,8 @@
               "Jul-Oct"
             ]
           }
-        ]
+        ],
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "insect_bark-beetle",
@@ -1237,7 +1275,8 @@
               "Apr-Oct"
             ]
           }
-        ]
+        ],
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "reptile_painted-turtle",
@@ -1287,7 +1326,8 @@
               "Apr-Oct"
             ]
           }
-        ]
+        ],
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "insect_eastern-pondhawk",
@@ -1387,7 +1427,8 @@
               "May-Sep"
             ]
           }
-        ]
+        ],
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "plant_common-cattail",
@@ -1418,7 +1459,8 @@
         ],
         "is_keystone": true,
         "keystone_type": "foundation_species",
-        "keystone_description": "Foundation species of NE PA freshwater marshes. Dense stands are obligate nesting habitat for marsh-breeding birds (Red-winged Blackbird, Marsh Wren, Common Yellowthroat). Root rhizomes are primary winter food for Muskrat. Beaver pond creation and cattail expansion are tightly linked — each amplifying the other."
+        "keystone_description": "Foundation species of NE PA freshwater marshes. Dense stands are obligate nesting habitat for marsh-breeding birds (Red-winged Blackbird, Marsh Wren, Common Yellowthroat). Root rhizomes are primary winter food for Muskrat. Beaver pond creation and cattail expansion are tightly linked — each amplifying the other.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "amphibian_spotted-salamander",
@@ -1559,7 +1601,8 @@
               "Jan-Dec"
             ]
           }
-        ]
+        ],
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "mammal_mink",
@@ -1647,7 +1690,8 @@
         ],
         "is_keystone": true,
         "keystone_type": "mast_producer",
-        "keystone_description": "Keystone mast-producing tree supporting diverse wildlife in fall/winter including birds, mammals, and arthropods. Provides critical food when other resources scarce. Also key host for numerous insect species including aphids, scale insects, and defoliating insects. Long lifespan and structural complexity support diverse forest community."
+        "keystone_description": "Keystone mast-producing tree supporting diverse wildlife in fall/winter including birds, mammals, and arthropods. Provides critical food when other resources scarce. Also key host for numerous insect species including aphids, scale insects, and defoliating insects. Long lifespan and structural complexity support diverse forest community.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "insect_beech-aphid",
@@ -1760,7 +1804,8 @@
               "May-Oct"
             ]
           }
-        ]
+        ],
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "plant_southern-catalpa",
@@ -1940,7 +1985,8 @@
               "May-Sep"
             ]
           }
-        ]
+        ],
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "bird_eastern-kingbird",
@@ -2145,7 +2191,8 @@
               "Jul-Aug"
             ]
           }
-        ]
+        ],
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "bird_baltimore-oriole",
@@ -2220,7 +2267,8 @@
               "Aug-Sep"
             ]
           }
-        ]
+        ],
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "bird_orchard-oriole",
@@ -2285,7 +2333,8 @@
               "Jul-Aug"
             ]
           }
-        ]
+        ],
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "plant_eastern-hemlock",
@@ -2315,7 +2364,12 @@
         ],
         "is_keystone": true,
         "keystone_type": "foundation_species",
-        "keystone_description": "Creates unique cool-stream and ravine microhabitats that no other PA tree can replicate. Hemlock groves are thermal refugia for deer and elk in winter, support brook trout via stream cooling, and provide cavity substrate for Pileated Woodpecker. Loss of hemlock causes cascading collapse of cool-stream ecosystems."
+        "keystone_description": "Creates unique cool-stream and ravine microhabitats that no other PA tree can replicate. Hemlock groves are thermal refugia for deer and elk in winter, support brook trout via stream cooling, and provide cavity substrate for Pileated Woodpecker. Loss of hemlock causes cascading collapse of cool-stream ecosystems.",
+        "familiarity": "familiar",
+        "deer_damage": {
+          "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
+          "url": "https://extension.rutgers.edu/deer-resistant-plants"
+        }
       },
       {
         "taxon_id": "mammal_elk",
@@ -2387,7 +2441,8 @@
         "active_months": [
           "Jan-Dec"
         ],
-        "functional_description": "Medium-sized masked omnivore abundant throughout NE PA. Highly adaptable; thrives in forests, wetlands, and suburban edges. Diet includes crayfish, frogs, turtle eggs, salamander egg masses, bird eggs, invertebrates, fruit, acorns, and carrion. Den in tree cavities (especially Pileated Woodpecker excavations), hollow logs, and groundhog burrows. Litters of 2–5 kits born April–May. Major predator of wetland amphibian eggs (spotted salamander, wood frog) and painted turtle nests. Raccoon density in NE PA has increased substantially with forest fragmentation and suburban expansion."
+        "functional_description": "Medium-sized masked omnivore abundant throughout NE PA. Highly adaptable; thrives in forests, wetlands, and suburban edges. Diet includes crayfish, frogs, turtle eggs, salamander egg masses, bird eggs, invertebrates, fruit, acorns, and carrion. Den in tree cavities (especially Pileated Woodpecker excavations), hollow logs, and groundhog burrows. Litters of 2–5 kits born April–May. Major predator of wetland amphibian eggs (spotted salamander, wood frog) and painted turtle nests. Raccoon density in NE PA has increased substantially with forest fragmentation and suburban expansion.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "mammal_eastern-coyote",
@@ -2411,7 +2466,8 @@
         "active_months": [
           "Jan-Dec"
         ],
-        "functional_description": "The Eastern Coyote is a hybrid of western Coyote and Eastern Wolf, larger than its western counterpart (35–55 lbs). Colonized PA by the 1980s following wolf extirpation. Now established throughout NE PA. Primary predators of White-tailed Deer fawns (May–June) and weakened adults in winter, providing a partial top-down check on deer populations in the absence of wolves. Also takes Elk calves, rabbits, groundhogs, raccoons, and carrion. Pair-bonds year-round; pups born April–May in earthen dens. Howling choruses audible year-round. Suppresses Red Fox through direct competition — foxes retreat to more suburban edges where coyote pressure is lower."
+        "functional_description": "The Eastern Coyote is a hybrid of western Coyote and Eastern Wolf, larger than its western counterpart (35–55 lbs). Colonized PA by the 1980s following wolf extirpation. Now established throughout NE PA. Primary predators of White-tailed Deer fawns (May–June) and weakened adults in winter, providing a partial top-down check on deer populations in the absence of wolves. Also takes Elk calves, rabbits, groundhogs, raccoons, and carrion. Pair-bonds year-round; pups born April–May in earthen dens. Howling choruses audible year-round. Suppresses Red Fox through direct competition — foxes retreat to more suburban edges where coyote pressure is lower.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "mammal_groundhog",
@@ -2436,7 +2492,8 @@
         "active_months": [
           "Mar-Oct"
         ],
-        "functional_description": "PA's largest ground squirrel. Excavates extensive burrow systems (5+ ft deep, 25+ ft long) with multiple entrances — creating shelter used by Virginia Opossum, Raccoon, Red Fox, Cottontail Rabbit, and numerous snake and invertebrate species long after the groundhog vacates or dies. True hibernator: enters torpor October–November and emerges February–March. Primarily a grazer and browser of grasses, clovers, and garden crops. 2–6 young born April–May underground. Major prey base for Red-tailed Hawk, Eastern Coyote, Red Fox, and Black Bear throughout the active season."
+        "functional_description": "PA's largest ground squirrel. Excavates extensive burrow systems (5+ ft deep, 25+ ft long) with multiple entrances — creating shelter used by Virginia Opossum, Raccoon, Red Fox, Cottontail Rabbit, and numerous snake and invertebrate species long after the groundhog vacates or dies. True hibernator: enters torpor October–November and emerges February–March. Primarily a grazer and browser of grasses, clovers, and garden crops. 2–6 young born April–May underground. Major prey base for Red-tailed Hawk, Eastern Coyote, Red Fox, and Black Bear throughout the active season.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "mammal_virginia-opossum",
@@ -2459,7 +2516,8 @@
         "active_months": [
           "Jan-Dec"
         ],
-        "functional_description": "North America's only marsupial; young complete development in mother's pouch. Diet is extremely broad: carrion, invertebrates, fruit, bird eggs, ticks (a single opossum consumes 5,000+ ticks per season), frogs, snakes, and garbage. Highly resistant to rabies due to lower body temperature. Immune to pit viper venom. Famously 'plays dead' (thanatosis) when threatened. Den in hollow logs, brush piles, and abandoned groundhog or skunk burrows. Litters of 6–20 joeys born after 13-day gestation; 8–9 survive on average attached to nipples in pouch for 2 months. Expanded northward in PA with warming winters over past 40 years."
+        "functional_description": "North America's only marsupial; young complete development in mother's pouch. Diet is extremely broad: carrion, invertebrates, fruit, bird eggs, ticks (a single opossum consumes 5,000+ ticks per season), frogs, snakes, and garbage. Highly resistant to rabies due to lower body temperature. Immune to pit viper venom. Famously 'plays dead' (thanatosis) when threatened. Den in hollow logs, brush piles, and abandoned groundhog or skunk burrows. Litters of 6–20 joeys born after 13-day gestation; 8–9 survive on average attached to nipples in pouch for 2 months. Expanded northward in PA with warming winters over past 40 years.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "plant_bear-corn",
@@ -2479,7 +2537,8 @@
         "active_months": [
           "Apr-Jun"
         ],
-        "functional_description": "A holoparasitic plant with no chlorophyll — steals carbohydrates entirely from the roots of oaks (Quercus spp.). Emerges as pale yellow-brown, corn-cob-like clusters from the forest floor in April–June. Cannot photosynthesize; its entire carbon budget comes from host root connections that develop as a dense underground tuber-like mass. One of the most important early-spring food sources for American Black Bear: bears emerge from dens in late March–April when calorie-rich foods are scarce and actively seek bear corn patches, which recur in the same locations year to year. The plant's common name derives directly from this relationship."
+        "functional_description": "A holoparasitic plant with no chlorophyll — steals carbohydrates entirely from the roots of oaks (Quercus spp.). Emerges as pale yellow-brown, corn-cob-like clusters from the forest floor in April–June. Cannot photosynthesize; its entire carbon budget comes from host root connections that develop as a dense underground tuber-like mass. One of the most important early-spring food sources for American Black Bear: bears emerge from dens in late March–April when calorie-rich foods are scarce and actively seek bear corn patches, which recur in the same locations year to year. The plant's common name derives directly from this relationship.",
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "mammal_red-fox",
@@ -2503,7 +2562,8 @@
         "active_months": [
           "Jan-Dec"
         ],
-        "functional_description": "Rusty-red medium canid with white-tipped tail. Highly adaptable generalist predator of forest edges and open habitats. Diet includes voles, meadow mice, cottontail rabbits, groundhogs, birds, insects, berries, and carrion. Uses a distinctive pouncing 'mousing' technique to catch prey under snow. Monogamous pairs den in earthen burrows February–May; 4–6 kits per litter. Eastern Coyote is a dominant competitor — coyote colonization of NE PA since the 1980s has displaced Red Fox from core forest habitats into suburban fringes where coyote pressure is reduced. Red Fox in turn suppresses populations of smaller predators like weasels."
+        "functional_description": "Rusty-red medium canid with white-tipped tail. Highly adaptable generalist predator of forest edges and open habitats. Diet includes voles, meadow mice, cottontail rabbits, groundhogs, birds, insects, berries, and carrion. Uses a distinctive pouncing 'mousing' technique to catch prey under snow. Monogamous pairs den in earthen burrows February–May; 4–6 kits per litter. Eastern Coyote is a dominant competitor — coyote colonization of NE PA since the 1980s has displaced Red Fox from core forest habitats into suburban fringes where coyote pressure is reduced. Red Fox in turn suppresses populations of smaller predators like weasels.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "mammal_little-brown-bat",
@@ -2687,7 +2747,12 @@
         "active_months": [
           "May-Jul"
         ],
-        "functional_description": "Tall native wildflower (2–4 ft) with showy white-to-pale-pink tubular flowers that closely resemble true foxglove (Digitalis). One of the most common native Penstemon in eastern North America. Blooms May–July in open meadows, forest edges, and roadsides. Tubular flowers with a hairy lower lip ('beardtongue') are precisely shaped for bumble bee pollination — large bees force entry and contact anthers on their backs. Also visited by Ruby-throated Hummingbirds probing for nectar. Long-lived perennial forming attractive clumps. Critical bridge-season pollinator plant between spring ephemerals and summer wildflowers."
+        "functional_description": "Tall native wildflower (2–4 ft) with showy white-to-pale-pink tubular flowers that closely resemble true foxglove (Digitalis). One of the most common native Penstemon in eastern North America. Blooms May–July in open meadows, forest edges, and roadsides. Tubular flowers with a hairy lower lip ('beardtongue') are precisely shaped for bumble bee pollination — large bees force entry and contact anthers on their backs. Also visited by Ruby-throated Hummingbirds probing for nectar. Long-lived perennial forming attractive clumps. Critical bridge-season pollinator plant between spring ephemerals and summer wildflowers.",
+        "familiarity": "discovery",
+        "deer_damage": {
+          "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
+          "url": "https://extension.rutgers.edu/deer-resistant-plants"
+        }
       },
       {
         "taxon_id": "plant_pin-cherry",
@@ -2755,7 +2820,11 @@
         "functional_description": "Large forest tree (60–120 ft) known throughout NE PA as the 'bee tree.' Produces dense clusters of pale yellow, intensely fragrant flowers in late June–early July — among the most productive nectar sources of any eastern North American tree. A single basswood in full bloom can be heard buzzing from 50 feet away as hundreds of bees work it simultaneously. The bloom is brief (7–10 days) but immense: a single mature tree can produce more nectar during its bloom than an acre of clover. Soft, light wood decays relatively quickly, creating hollow trunks and cavity-rich snags. Hosts 130+ Lepidoptera species including Eastern Tiger Swallowtail. Inner bark (bast) was used by Indigenous peoples for rope, cordage, and baskets — the source of the name 'basswood.'",
         "is_keystone": true,
         "keystone_type": "mutualist",
-        "keystone_description": "Premier midsummer pollinator tree of NE PA forests. When spring wildflowers are gone and summer has few blooming species, basswood delivers an enormous single-species nectar pulse in late June–July that sustains bumble bee colonies through peak queen production. Soft decaying wood creates cavity habitat for woodpeckers, Wood Ducks, and small mammals. A landscape-level resource that many species time their activity around."
+        "keystone_description": "Premier midsummer pollinator tree of NE PA forests. When spring wildflowers are gone and summer has few blooming species, basswood delivers an enormous single-species nectar pulse in late June–July that sustains bumble bee colonies through peak queen production. Soft decaying wood creates cavity habitat for woodpeckers, Wood Ducks, and small mammals. A landscape-level resource that many species time their activity around.",
+        "deer_damage": {
+          "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
+          "url": "https://extension.rutgers.edu/deer-resistant-plants"
+        }
       },
       {
         "taxon_id": "mammal_meadow-vole",
@@ -2803,7 +2872,8 @@
         "active_months": [
           "Jan-Dec"
         ],
-        "functional_description": "Perhaps Pennsylvania's most abundant wild mammal, found in virtually every woodland, forest edge, and brushy habitat in NE PA. Eats insects, acorns, berries, mushrooms, and seeds — an omnivore linking plant and animal food webs. Scatter-hoards thousands of acorns per fall, caching more than it retrieves and acting as a secondary oak disperser. Active year-round with population peaks in late fall following mast years. Primary reservoir host for the Lyme disease bacterium (Borrelia burgdorferi): larval deer ticks feed on white-footed mice in July, pick up the spirochete, and molt into infectious nymphs the following spring. Prey for Great Horned Owl, Barred Owl, Red Fox, and Weasels."
+        "functional_description": "Perhaps Pennsylvania's most abundant wild mammal, found in virtually every woodland, forest edge, and brushy habitat in NE PA. Eats insects, acorns, berries, mushrooms, and seeds — an omnivore linking plant and animal food webs. Scatter-hoards thousands of acorns per fall, caching more than it retrieves and acting as a secondary oak disperser. Active year-round with population peaks in late fall following mast years. Primary reservoir host for the Lyme disease bacterium (Borrelia burgdorferi): larval deer ticks feed on white-footed mice in July, pick up the spirochete, and molt into infectious nymphs the following spring. Prey for Great Horned Owl, Barred Owl, Red Fox, and Weasels.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "mammal_river-otter",
@@ -2925,7 +2995,8 @@
         "functional_description": "Small, active songbird with black cap and bib, white cheeks. Year-round PA resident in northeastern white pine and mixed forests. Acrobatic feeder — hangs upside-down to extract insects from bark and twigs. Winter diet switches to seeds; critical goldenrod gall excavator alongside Downy Woodpecker. Joins mixed-species winter flocks. Cavity nester using woodpecker holes and nest boxes. Highly social; chickadees maintain complex dominance hierarchies and share information about food sources and predators through vocalizations (including the distinctive 'chick-a-dee-dee-dee' call).",
         "is_keystone": true,
         "keystone_type": "trophic_anchor",
-        "keystone_description": "Winter seed consumer and invertebrate predator. Critical link between woody plants (seeds and galls) and predators through social flocking behavior. Chickadee presence indicates healthy understory structure and predator-tolerant forest edge habitat. Social information transmission about predators enhances flock vigilance and survival."
+        "keystone_description": "Winter seed consumer and invertebrate predator. Critical link between woody plants (seeds and galls) and predators through social flocking behavior. Chickadee presence indicates healthy understory structure and predator-tolerant forest edge habitat. Social information transmission about predators enhances flock vigilance and survival.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "insect_zebra-swallowtail",
@@ -2999,7 +3070,8 @@
         "functional_description": "Small salmonid trout endemic to northeastern North America. Native to NE PA cold-water streams and headwater creeks — requires water below 65°F year-round. Distinctive coloring: dark back with light wavy 'vermiculated' markings; red-orange spots ringed in blue on sides. Top and middle predators in stream food webs — feeds on aquatic insect nymphs (mayflies, caddisflies, stoneflies) as juveniles; larger adults take sculpin, other small fish, and terrestrial insects. Brook Trout presence is an indicator of clean, well-oxygenated, cold water with intact riparian forest providing leaf-litter input and temperature regulation. Once abundant throughout NE PA but now restricted to headwater tributaries due to stream warming and siltation from deforestation and agriculture.",
         "is_keystone": true,
         "keystone_type": "predator",
-        "keystone_description": "Top predator in cold-water stream food webs; controls aquatic insect populations. Primary indicator of high-quality watershed conditions — brook trout populations reflect stream temperature, dissolved oxygen, substrate quality, and absence of chemical pollution. Presence signals intact riparian forest, groundwater recharge, and minimal human disturbance. Brook Trout populations have contracted to <10% of historical range in PA; restoration efforts focus on riparian forest recovery and dam removal to reconnect headwater habitat."
+        "keystone_description": "Top predator in cold-water stream food webs; controls aquatic insect populations. Primary indicator of high-quality watershed conditions — brook trout populations reflect stream temperature, dissolved oxygen, substrate quality, and absence of chemical pollution. Presence signals intact riparian forest, groundwater recharge, and minimal human disturbance. Brook Trout populations have contracted to <10% of historical range in PA; restoration efforts focus on riparian forest recovery and dam removal to reconnect headwater habitat.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "plant_american-holly",
@@ -3046,7 +3118,8 @@
               "Oct-Feb"
             ]
           }
-        ]
+        ],
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "plant_bitternut-hickory",
@@ -3136,7 +3209,8 @@
         ],
         "is_keystone": true,
         "keystone_type": "mast_producer",
-        "keystone_description": "Produces highly nutritious sweet nuts preferred by squirrels, deer, and other wildlife. Less abundant than White Oak but equally valuable where present. Critical fall food source for many mammal species."
+        "keystone_description": "Produces highly nutritious sweet nuts preferred by squirrels, deer, and other wildlife. Less abundant than White Oak but equally valuable where present. Critical fall food source for many mammal species.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "plant_black-gum",
@@ -3191,7 +3265,8 @@
               "Aug-Oct"
             ]
           }
-        ]
+        ],
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "plant_eastern-white-pine",
@@ -3239,7 +3314,8 @@
               "Aug-Oct"
             ]
           }
-        ]
+        ],
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "plant_norway-spruce",
@@ -3344,7 +3420,12 @@
               "Oct-Nov"
             ]
           }
-        ]
+        ],
+        "familiarity": "familiar",
+        "deer_damage": {
+          "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
+          "url": "https://extension.rutgers.edu/deer-resistant-plants"
+        }
       },
       {
         "taxon_id": "plant_sassafras",
@@ -3463,7 +3544,11 @@
               "Sep-Nov"
             ]
           }
-        ]
+        ],
+        "deer_damage": {
+          "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
+          "url": "https://extension.rutgers.edu/deer-resistant-plants"
+        }
       },
       {
         "taxon_id": "plant_hackberry",
@@ -3507,7 +3592,8 @@
               "Aug-Oct"
             ]
           }
-        ]
+        ],
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "plant_tulip-poplar",
@@ -3613,7 +3699,8 @@
               "Sep-Oct"
             ]
           }
-        ]
+        ],
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "plant_serviceberry",
@@ -3783,7 +3870,8 @@
               "Oct-Nov"
             ]
           }
-        ]
+        ],
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "plant_japanese-honeysuckle",
@@ -4059,7 +4147,8 @@
           "summer",
           "fall_migrant"
         ],
-        "functional_description": "Cryptic wetland specialist requiring intact cattail marshes. Endangered due to 50%+ loss of Pennsylvania wetlands; remaining marshes threatened by sedimentation and eutrophication. Booming call advertising in breeding season indicates marsh health."
+        "functional_description": "Cryptic wetland specialist requiring intact cattail marshes. Endangered due to 50%+ loss of Pennsylvania wetlands; remaining marshes threatened by sedimentation and eutrophication. Booming call advertising in breeding season indicates marsh health.",
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "bird_loggerhead-shrike",
@@ -4318,7 +4407,8 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "Bold black-and-white mustelid with an effective sulfur-compound spray defense. Eats insects, white grubs, small rodents, bird eggs, berries, and carrion. Loosely hibernates through severe cold. Great Horned Owl is its primary predator — relying on vision rather than smell, owls are unaffected by the musk spray; adult Great Horned Owls frequently smell strongly of skunk. Important controller of ground-nesting yellowjacket colonies and white grub populations."
+        "functional_description": "Bold black-and-white mustelid with an effective sulfur-compound spray defense. Eats insects, white grubs, small rodents, bird eggs, berries, and carrion. Loosely hibernates through severe cold. Great Horned Owl is its primary predator — relying on vision rather than smell, owls are unaffected by the musk spray; adult Great Horned Owls frequently smell strongly of skunk. Important controller of ground-nesting yellowjacket colonies and white grub populations.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "mammal_cottontail-rabbit",
@@ -4337,7 +4427,8 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "Compact rabbit with a white cotton-ball tail. Among NE PA's most abundant herbivores — eats grasses, forbs, and in winter shifts to bark and woody stems. Produces 3–4 litters per year. Forms a critical dietary base for NE PA's predator community: Red-tailed Hawk, Great Horned Owl, Red Fox, Eastern Coyote, and Mink all depend on cottontail as primary prey at some point in the year."
+        "functional_description": "Compact rabbit with a white cotton-ball tail. Among NE PA's most abundant herbivores — eats grasses, forbs, and in winter shifts to bark and woody stems. Produces 3–4 litters per year. Forms a critical dietary base for NE PA's predator community: Red-tailed Hawk, Great Horned Owl, Red Fox, Eastern Coyote, and Mink all depend on cottontail as primary prey at some point in the year.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "amphibian_wood-frog",
@@ -4376,7 +4467,8 @@
           "late_spring",
           "summer"
         ],
-        "functional_description": "Small skipper butterfly with rapid, darting flight characteristic of the Hesperiidae family. Larvae feed on Lovegrasses (Eragrostis) and Purpletop (Tridens flavus). Adults are active in late May and later, patrolling grassy forest edges and wetland margins where they visit flowers like Pickerelweed for nectar."
+        "functional_description": "Small skipper butterfly with rapid, darting flight characteristic of the Hesperiidae family. Larvae feed on Lovegrasses (Eragrostis) and Purpletop (Tridens flavus). Adults are active in late May and later, patrolling grassy forest edges and wetland margins where they visit flowers like Pickerelweed for nectar.",
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "insect_eastern-carpenter-bee",
@@ -4458,7 +4550,8 @@
           "summer",
           "fall"
         ],
-        "functional_description": "Native bumble bee with bright yellow and black coloration. Historically present across NE PA. Populations have crashed — last recorded in Pennsylvania in 2018. Rapid decline mirrors broader bumble bee population collapse across eastern North America. Specialized for flowers with tubular or complex morphology. May have been displaced by Bombus impatiens in some regions."
+        "functional_description": "Native bumble bee with bright yellow and black coloration. Historically present across NE PA. Populations have crashed — last recorded in Pennsylvania in 2018. Rapid decline mirrors broader bumble bee population collapse across eastern North America. Specialized for flowers with tubular or complex morphology. May have been displaced by Bombus impatiens in some regions.",
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "insect_yellow-banded-bumble-bee",
@@ -4496,7 +4589,8 @@
         "season": [
           "early_summer"
         ],
-        "functional_description": "Specialist solitary bee found primarily in cultivated areas where its host plants are grown. Exclusively forages on pollen from squash, pumpkin, and melon flowers (Cucurbitaceae family) — cannot complete lifecycle without these crops. Nests in ground burrows. Emerges early in the morning to forage before flowers close. One of the most efficient pollinators of squash and pumpkin crops in NE PA and across North America."
+        "functional_description": "Specialist solitary bee found primarily in cultivated areas where its host plants are grown. Exclusively forages on pollen from squash, pumpkin, and melon flowers (Cucurbitaceae family) — cannot complete lifecycle without these crops. Nests in ground burrows. Emerges early in the morning to forage before flowers close. One of the most efficient pollinators of squash and pumpkin crops in NE PA and across North America.",
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "insect_cuckoo-bee",
@@ -4539,7 +4633,12 @@
           "seedling",
           "rosette",
           "flowering"
-        ]
+        ],
+        "familiarity": "discovery",
+        "deer_damage": {
+          "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
+          "url": "https://extension.rutgers.edu/deer-resistant-plants"
+        }
       },
       {
         "taxon_id": "plant_common-violet",
@@ -4565,7 +4664,12 @@
           "seedling",
           "rosette",
           "flowering"
-        ]
+        ],
+        "familiarity": "familiar",
+        "deer_damage": {
+          "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
+          "url": "https://extension.rutgers.edu/deer-resistant-plants"
+        }
       },
       {
         "taxon_id": "insect_baltimore-checkerspot",
@@ -4759,7 +4863,8 @@
         "functional_description": "Invisible yet foundational: Arbuscular Mycorrhizal Fungi (AMF) form symbiotic networks with the roots of approximately 80% of land plant species, including most wildflowers, shrubs, grasses, and agricultural crops. Fungal threads (hyphae) penetrate plant root cells and extend far into surrounding soil, dramatically expanding the plant's ability to absorb phosphorus, water, and micronutrients in exchange for plant-produced sugars. AMF networks underpin plant community diversity and ecosystem productivity. Critically threatened by garlic mustard: this invasive plant exudes allelopathic chemicals (glucosinolate breakdown products) that disrupt AMF networks, starving native plants of fungal partners and creating a reinforcing invasion cycle. AMF cannot be seen without laboratory analysis, making them one of the most ecologically important invisible forces in NE PA forests.",
         "is_keystone": true,
         "keystone_type": "mutualist",
-        "keystone_description": "Partners with ~80% of land plant species. AMF networks determine plant community diversity, enable nutrient cycling, and are directly disrupted by garlic mustard invasion."
+        "keystone_description": "Partners with ~80% of land plant species. AMF networks determine plant community diversity, enable nutrient cycling, and are directly disrupted by garlic mustard invasion.",
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "fungus_ectomycorrhizal",
@@ -4783,7 +4888,8 @@
         "functional_description": "Ectomycorrhizal Fungi (EMF) form mutualistic networks with forest trees — primarily oaks, beeches, birches, pines, and spruces. Unlike arbuscular mycorrhizal fungi, EMF wrap around root tips rather than entering cells, extending mycelial networks through the forest floor and connecting multiple trees in what ecologists call the \"wood wide web.\" Trees share carbon, water, and nutrients through these networks, with large trees subsidizing seedlings in low-light conditions. EMF produce visible mushrooms (boletes, chanterelles, amanitas, russulas) that are the reproductive bodies of these underground networks. Essential for oak and beech forest regeneration: seedlings that cannot connect to EMF networks have dramatically reduced survival. One reason forest fragmentation is so damaging — isolated soil patches may lack the EMF inoculum needed for tree establishment.",
         "is_keystone": true,
         "keystone_type": "mutualist",
-        "keystone_description": "Forms the underground mycelial network connecting forest trees. Enables oak and beech forest regeneration; produces the fruiting bodies (mushrooms) of the forest floor."
+        "keystone_description": "Forms the underground mycelial network connecting forest trees. Enables oak and beech forest regeneration; produces the fruiting bodies (mushrooms) of the forest floor.",
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "fungus_turkey-tail",
@@ -4831,7 +4937,8 @@
           "shoot",
           "flowering",
           "seeding"
-        ]
+        ],
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "insect_broad-headed-sharpshooter",
@@ -4852,7 +4959,8 @@
         "active_months": [
           "Jun-Oct"
         ],
-        "functional_description": "Large, brightly marked leafhopper (blue-green head, orange-red wing margins) in the 'sharpshooter' group (tribe Proconiini) — named for the fine jet of excess fluid nymphs and adults expel after filtering huge volumes of dilute xylem sap through the gut. Polyphagous xylem feeder on trees, shrubs, and herbaceous plants along NE PA field edges and woodland margins. Feeding and salivary secretions can transmit Xylella fastidiosa, the bacterium behind bacterial leaf scorch in oaks, sycamores, and other landscape trees. Preyed on by orb-weaver spiders, robber flies, and insectivorous songbirds."
+        "functional_description": "Large, brightly marked leafhopper (blue-green head, orange-red wing margins) in the 'sharpshooter' group (tribe Proconiini) — named for the fine jet of excess fluid nymphs and adults expel after filtering huge volumes of dilute xylem sap through the gut. Polyphagous xylem feeder on trees, shrubs, and herbaceous plants along NE PA field edges and woodland margins. Feeding and salivary secretions can transmit Xylella fastidiosa, the bacterium behind bacterial leaf scorch in oaks, sycamores, and other landscape trees. Preyed on by orb-weaver spiders, robber flies, and insectivorous songbirds.",
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "insect_oleander-aphid",
@@ -5064,7 +5172,8 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "Orange-breasted thrush of lawns and woods. Pulls earthworms in spring and summer, then gathers in flocks to eat berries, spreading the seeds."
+        "functional_description": "Orange-breasted thrush of lawns and woods. Pulls earthworms in spring and summer, then gathers in flocks to eat berries, spreading the seeds.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "bird_yellow-bellied-sapsucker",
@@ -5101,7 +5210,8 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "Bright yellow summer finch that eats almost nothing but seeds. Nests later than most birds, when thistles and other plants have gone to seed."
+        "functional_description": "Bright yellow summer finch that eats almost nothing but seeds. Nests later than most birds, when thistles and other plants have gone to seed.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "bird_blackburnian-warbler",
@@ -5118,7 +5228,8 @@
           "spring",
           "summer"
         ],
-        "functional_description": "Tiny warbler with a flame-orange throat. Breeds high in conifers and picks caterpillars and spiders from the needles."
+        "functional_description": "Tiny warbler with a flame-orange throat. Breeds high in conifers and picks caterpillars and spiders from the needles.",
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "mammal_eastern-chipmunk",
@@ -5138,7 +5249,8 @@
           "summer",
           "fall"
         ],
-        "functional_description": "Striped ground squirrel that carries nuts and seeds to its burrow in stretchy cheek pouches. Wakes through the winter to eat from its store. Food for hawks, weasels, foxes and bobcats."
+        "functional_description": "Striped ground squirrel that carries nuts and seeds to its burrow in stretchy cheek pouches. Wakes through the winter to eat from its store. Food for hawks, weasels, foxes and bobcats.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "mammal_american-red-squirrel",
@@ -5190,7 +5302,8 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "Slow, tree-climbing rodent covered in about 30,000 quills. Eats leaves and buds in summer, inner bark and conifer needles in winter."
+        "functional_description": "Slow, tree-climbing rodent covered in about 30,000 quills. Eats leaves and buds in summer, inner bark and conifer needles in winter.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "mammal_muskrat",
@@ -5267,7 +5380,8 @@
           "summer",
           "fall"
         ],
-        "functional_description": "Warty, long-lived toad of woods and gardens. Eats insects, slugs and worms, and breeds in shallow water with a long, musical trill."
+        "functional_description": "Warty, long-lived toad of woods and gardens. Eats insects, slugs and worms, and breeds in shallow water with a long, musical trill.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "amphibian_gray-treefrog",
@@ -5309,7 +5423,8 @@
           "summer",
           "fall"
         ],
-        "functional_description": "Land turtle with a hinged shell it can close completely. May live for decades within a small home area, so roads and collecting do lasting harm."
+        "functional_description": "Land turtle with a hinged shell it can close completely. May live for decades within a small home area, so roads and collecting do lasting harm.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "reptile_wood-turtle",
@@ -5347,7 +5462,8 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "Long-lived shade tree of rich northern hardwood forest, famous for orange fall color and maple syrup. Its seeds, sap and hollows serve many animals."
+        "functional_description": "Long-lived shade tree of rich northern hardwood forest, famous for orange fall color and maple syrup. Its seeds, sap and hollows serve many animals.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "plant_yellow-birch",
@@ -5381,7 +5497,11 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "Evergreen shrub and Pennsylvania's state flower. Its cup-shaped blossoms flick pollen onto visiting bees. All parts are poisonous to people and livestock."
+        "functional_description": "Evergreen shrub and Pennsylvania's state flower. Its cup-shaped blossoms flick pollen onto visiting bees. All parts are poisonous to people and livestock.",
+        "deer_damage": {
+          "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
+          "url": "https://extension.rutgers.edu/deer-resistant-plants"
+        }
       },
       {
         "taxon_id": "plant_great-rhododendron",
@@ -5399,7 +5519,11 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "Large evergreen shrub that forms dense thickets along shaded streams. Gives winter cover, and curls its leaves in hard cold."
+        "functional_description": "Large evergreen shrub that forms dense thickets along shaded streams. Gives winter cover, and curls its leaves in hard cold.",
+        "deer_damage": {
+          "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
+          "url": "https://extension.rutgers.edu/deer-resistant-plants"
+        }
       },
       {
         "taxon_id": "plant_highbush-blueberry",
@@ -5416,7 +5540,8 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "Native shrub that is the parent of most cultivated blueberries. Bell-shaped spring flowers feed bees; the summer berries feed bears, foxes, turtles and birds."
+        "functional_description": "Native shrub that is the parent of most cultivated blueberries. Bell-shaped spring flowers feed bees; the summer berries feed bears, foxes, turtles and birds.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "plant_witch-hazel",
@@ -5589,7 +5714,8 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "Once among the most common trees of the eastern forest and a huge source of nuts. A fungus brought from Asia around 1900 killed billions. Old roots still send up sprouts, which rarely live long enough to seed."
+        "functional_description": "Once among the most common trees of the eastern forest and a huge source of nuts. A fungus brought from Asia around 1900 killed billions. Old roots still send up sprouts, which rarely live long enough to seed.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "plant_white-ash",
@@ -5606,7 +5732,8 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "Tall hardwood used for baseball bats, now critically endangered. The emerald ash borer has killed most mature trees across the region."
+        "functional_description": "Tall hardwood used for baseball bats, now critically endangered. The emerald ash borer has killed most mature trees across the region.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "plant_pitch-pine",
@@ -5640,7 +5767,11 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "Native climbing vine with five leaflets, scarlet in fall. Birds eat the dark blue berries, which are poisonous to people."
+        "functional_description": "Native climbing vine with five leaflets, scarlet in fall. Birds eat the dark blue berries, which are poisonous to people.",
+        "deer_damage": {
+          "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
+          "url": "https://extension.rutgers.edu/deer-resistant-plants"
+        }
       },
       {
         "taxon_id": "plant_poison-ivy",
@@ -5657,7 +5788,8 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "Three-leaflet native vine or shrub whose oil gives most people an itchy rash. Wildlife is unaffected: its white berries are important winter food for birds."
+        "functional_description": "Three-leaflet native vine or shrub whose oil gives most people an itchy rash. Wildlife is unaffected: its white berries are important winter food for birds.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "insect_luna-moth",
@@ -5728,7 +5860,8 @@
           "spring",
           "summer"
         ],
-        "functional_description": "Day-flying moth with clear wings that hovers at flowers and is often taken for a hummingbird."
+        "functional_description": "Day-flying moth with clear wings that hovers at flowers and is often taken for a hummingbird.",
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "insect_spotted-lanternfly",
@@ -5893,7 +6026,8 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "Large, white-headed eagle that hunts fish and steals them from ospreys. The pesticide DDT nearly wiped it out here; it now nests in every state from Maryland to Maine."
+        "functional_description": "Large, white-headed eagle that hunts fish and steals them from ospreys. The pesticide DDT nearly wiped it out here; it now nests in every state from Maryland to Maine.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "bird_osprey",
@@ -5913,7 +6047,8 @@
           "summer",
           "fall"
         ],
-        "functional_description": "Fish-eating hawk that plunges feet first into water. Nests on dead trees, channel markers and platforms. It recovered after DDT was banned."
+        "functional_description": "Fish-eating hawk that plunges feet first into water. Nests on dead trees, channel markers and platforms. It recovered after DDT was banned.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "bird_red-shouldered-hawk",
@@ -5970,7 +6105,8 @@
           "summer",
           "fall"
         ],
-        "functional_description": "Large, red-headed soaring bird that finds dead animals by smell. It cleans up carcasses other animals leave behind."
+        "functional_description": "Large, red-headed soaring bird that finds dead animals by smell. It cleans up carcasses other animals leave behind.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "bird_peregrine-falcon",
@@ -5988,7 +6124,8 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "The fastest animal alive, diving on birds at over 200 miles an hour. It vanished from the East because of DDT and was brought back by releases. Many pairs nest on bridges and tall buildings."
+        "functional_description": "The fastest animal alive, diving on birds at over 200 miles an hour. It vanished from the East because of DDT and was brought back by releases. Many pairs nest on bridges and tall buildings.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "bird_eastern-screech-owl",
@@ -6006,7 +6143,8 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "Robin-sized owl, gray or rust-red, with a whinnying call. Nests in tree holes, even in city parks."
+        "functional_description": "Robin-sized owl, gray or rust-red, with a whinnying call. Nests in tree holes, even in city parks.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "bird_wild-turkey",
@@ -6024,7 +6162,8 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "Large ground bird that eats acorns, seeds and insects and roosts in trees. Nearly gone from the region by 1900, it was successfully restored."
+        "functional_description": "Large ground bird that eats acorns, seeds and insects and roosts in trees. Nearly gone from the region by 1900, it was successfully restored.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "bird_carolina-wren",
@@ -6060,7 +6199,8 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "Gray bird that strings together copied songs, sometimes all night. Defends berry bushes in winter."
+        "functional_description": "Gray bird that strings together copied songs, sometimes all night. Defends berry bushes in winter.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "bird_mourning-dove",
@@ -6079,7 +6219,8 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "Slender dove with a soft, sad call. Lives almost entirely on seeds and is a main prey of hawks."
+        "functional_description": "Slender dove with a soft, sad call. Lives almost entirely on seeds and is a main prey of hawks.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "bird_belted-kingfisher",
@@ -6116,7 +6257,8 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "Clever, social bird that eats almost anything, including eggs and young birds. Gathers in winter roosts of thousands."
+        "functional_description": "Clever, social bird that eats almost anything, including eggs and young birds. Gathers in winter roosts of thousands.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "bird_hairy-woodpecker",
@@ -6190,7 +6332,8 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "Fox of woods and brush, and one of very few members of the dog family that climbs trees. Eats rabbits, mice, insects and much fruit."
+        "functional_description": "Fox of woods and brush, and one of very few members of the dog family that climbs trees. Eats rabbits, mice, insects and much fruit.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "mammal_long-tailed-weasel",
@@ -6263,7 +6406,8 @@
           "summer",
           "fall"
         ],
-        "functional_description": "The most often seen snake in the region, with three yellow stripes. Eats worms, frogs and toads, and copes with the poison in their skin."
+        "functional_description": "The most often seen snake in the region, with three yellow stripes. Eats worms, frogs and toads, and copes with the poison in their skin.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "reptile_black-racer",
@@ -6360,7 +6504,8 @@
           "summer",
           "fall"
         ],
-        "functional_description": "Pencil-thin snake with a golden collar that hides under rocks and logs. Eats small salamanders, redbacks especially."
+        "functional_description": "Pencil-thin snake with a golden collar that hides under rocks and logs. Eats small salamanders, redbacks especially.",
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "reptile_common-snapping-turtle",
@@ -6381,7 +6526,8 @@
           "summer",
           "fall"
         ],
-        "functional_description": "Large, prehistoric-looking turtle with powerful jaws. Defensive on land but shy in water. Eats plants, fish, frogs and carrion."
+        "functional_description": "Large, prehistoric-looking turtle with powerful jaws. Defensive on land but shy in water. Eats plants, fish, frogs and carrion.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "reptile_spotted-turtle",
@@ -6459,7 +6605,8 @@
           "summer",
           "fall"
         ],
-        "functional_description": "Slim, yellowish salamander found under stones in small streams and springs."
+        "functional_description": "Slim, yellowish salamander found under stones in small streams and springs.",
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "plant_red-maple",
@@ -6478,7 +6625,8 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "One of the most common trees of eastern North America, at home from swamps to dry ridges. Its red flowers open before the leaves and feed early bees."
+        "functional_description": "One of the most common trees of eastern North America, at home from swamps to dry ridges. Its red flowers open before the leaves and feed early bees.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "plant_eastern-red-cedar",
@@ -6516,7 +6664,8 @@
           "summer",
           "fall"
         ],
-        "functional_description": "The large black cricket heard chirping from late summer until frost. It eats seeds and small insects on the ground, and is food for many birds and toads."
+        "functional_description": "The large black cricket heard chirping from late summer until frost. It eats seeds and small insects on the ground, and is food for many birds and toads.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "insect_black-carpenter-ant",
@@ -6535,7 +6684,8 @@
           "summer",
           "fall"
         ],
-        "functional_description": "One of the largest ants in the region. It tunnels in dead wood to nest but does not eat it, and hunts other insects. It is a main food of pileated woodpeckers."
+        "functional_description": "One of the largest ants in the region. It tunnels in dead wood to nest but does not eat it, and hunts other insects. It is a main food of pileated woodpeckers.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "insect_fall-cankerworm",
@@ -6602,7 +6752,8 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "A native crayfish of small, cool streams. It hunts and scavenges along the bottom, and is food for raccoons, otters and kingfishers."
+        "functional_description": "A native crayfish of small, cool streams. It hunts and scavenges along the bottom, and is food for raccoons, otters and kingfishers.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "fish_eastern-blacknose-dace",
@@ -6617,7 +6768,8 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "A small striped fish of rocky streams. It eats insects and other tiny animals, and is eaten by trout and herons."
+        "functional_description": "A small striped fish of rocky streams. It eats insects and other tiny animals, and is eaten by trout and herons.",
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "plant_little-bluestem",
@@ -6665,7 +6817,8 @@
           "summer",
           "fall"
         ],
-        "functional_description": "A tiny plant that floats on still water, often covering a pond in green. Ducks and turtles eat it."
+        "functional_description": "A tiny plant that floats on still water, often covering a pond in green. Ducks and turtles eat it.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "plant_golden-alexanders",
@@ -6682,7 +6835,8 @@
         "season": [
           "spring"
         ],
-        "functional_description": "A native member of the carrot family with flat yellow flowers in spring. Black swallowtail caterpillars grow up on it."
+        "functional_description": "A native member of the carrot family with flat yellow flowers in spring. Black swallowtail caterpillars grow up on it.",
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "bird_song-sparrow",
@@ -6800,7 +6954,8 @@
           "summer",
           "fall"
         ],
-        "functional_description": "Males flash red shoulders over cattail marshes and wet meadows. It weaves its nest among cattails, rushes or shrubs, feeds its young insects, and eats mostly seeds the rest of the year."
+        "functional_description": "Males flash red shoulders over cattail marshes and wet meadows. It weaves its nest among cattails, rushes or shrubs, feeds its young insects, and eats mostly seeds the rest of the year.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "bird_white-throated-sparrow",
@@ -6839,7 +6994,8 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "The most familiar duck of the creek and its ponds. It dabbles for water plants, seeds and small water animals, and foxes, owls and raccoons hunt it or its eggs."
+        "functional_description": "The most familiar duck of the creek and its ponds. It dabbles for water plants, seeds and small water animals, and foxes, owls and raccoons hunt it or its eggs.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "bird_canada-goose",
@@ -6858,7 +7014,8 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "A large grazing waterbird. Many now stay all year on mown grass near water, joined in winter by flocks from farther north. It eats grass, roots and seeds, and its eggs and goslings feed foxes, raccoons and crows."
+        "functional_description": "A large grazing waterbird. Many now stay all year on mown grass near water, joined in winter by flocks from farther north. It eats grass, roots and seeds, and its eggs and goslings feed foxes, raccoons and crows.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "bird_eastern-phoebe",
@@ -6896,7 +7053,8 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "The small black-capped bird of the southeastern woods, near the northern edge of its range here, where it meets the Black-capped Chickadee. It eats insects in summer and more seeds and berries in winter."
+        "functional_description": "The small black-capped bird of the southeastern woods, near the northern edge of its range here, where it meets the Black-capped Chickadee. It eats insects in summer and more seeds and berries in winter.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "bird_tufted-titmouse",
@@ -7022,7 +7180,8 @@
           "summer",
           "fall"
         ],
-        "functional_description": "A shade plant with clouds of small white flowers from midsummer to October, when little else blooms in the woods. Its leaves are toxic, so deer leave it alone."
+        "functional_description": "A shade plant with clouds of small white flowers from midsummer to October, when little else blooms in the woods. Its leaves are toxic, so deer leave it alone.",
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "plant_yellow-trout-lily",
@@ -7076,7 +7235,8 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "The pale, peeling giant of the creek bank. Old trees become hollow and shelter owls, wood ducks, swifts and bats, and its seed balls feed small birds in winter."
+        "functional_description": "The pale, peeling giant of the creek bank. Old trees become hollow and shelter owls, wood ducks, swifts and bats, and its seed balls feed small birds in winter.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "plant_black-walnut",
@@ -7093,7 +7253,8 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "A tall tree of rich creek-side soil. Its hard nuts fall in October and feed squirrels and other animals able to open them."
+        "functional_description": "A tall tree of rich creek-side soil. Its hard nuts fall in October and feed squirrels and other animals able to open them.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "plant_silver-maple",
@@ -7111,7 +7272,8 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "A fast-growing floodplain maple. Squirrels eat its buds at the end of winter, when other food is scarce, and hollows in older trees shelter owls, raccoons and opossums."
+        "functional_description": "A fast-growing floodplain maple. Squirrels eat its buds at the end of winter, when other food is scarce, and hollows in older trees shelter owls, raccoons and opossums.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "plant_blackhaw",
@@ -7128,7 +7290,8 @@
         "season": [
           "year_round"
         ],
-        "functional_description": "A native viburnum with flat white flower clusters in spring. Its dark fruit hangs into winter and is eaten by birds, chipmunks and mice."
+        "functional_description": "A native viburnum with flat white flower clusters in spring. Its dark fruit hangs into winter and is eaten by birds, chipmunks and mice.",
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "plant_virginia-bluebells",
@@ -7166,7 +7329,8 @@
           "summer",
           "fall"
         ],
-        "functional_description": "The bumble bee people see most in the East. Queens wake early to feed on spring wildflowers and start colonies in old mouse or chipmunk burrows; workers fly until fall."
+        "functional_description": "The bumble bee people see most in the East. Queens wake early to feed on spring wildflowers and start colonies in old mouse or chipmunk burrows; workers fly until fall.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "insect_silver-spotted-skipper",
@@ -7243,7 +7407,8 @@
           "summer",
           "fall"
         ],
-        "functional_description": "A small, harmless brown snake that lives under logs and stones, even in city parks. It eats slugs, snails and earthworms, and many animals eat it."
+        "functional_description": "A small, harmless brown snake that lives under logs and stones, even in city parks. It eats slugs, snails and earthworms, and many animals eat it.",
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "fish_redbreast-sunfish",
@@ -7294,7 +7459,8 @@
           "winter",
           "spring"
         ],
-        "functional_description": "A small warbler with a bright yellow rump that comes through in flocks, and some stay for the cold months. Unlike most warblers it can live on fruit, such as poison ivy berries, when insects run out."
+        "functional_description": "A small warbler with a bright yellow rump that comes through in flocks, and some stay for the cold months. Unlike most warblers it can live on fruit, such as poison ivy berries, when insects run out.",
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "bird_ruby-crowned-kinglet",
@@ -7314,7 +7480,8 @@
           "winter",
           "spring"
         ],
-        "functional_description": "A tiny, restless olive bird that flicks its wings as it hunts insects and spiders. The male raises a red crown patch when excited."
+        "functional_description": "A tiny, restless olive bird that flicks its wings as it hunts insects and spiders. The male raises a red crown patch when excited.",
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "bird_chipping-sparrow",
@@ -7356,7 +7523,8 @@
           "summer",
           "fall"
         ],
-        "functional_description": "A small brown wren with a loud bubbling song. It takes over old woodpecker holes and nest boxes and hunts insects and spiders in low shrubs."
+        "functional_description": "A small brown wren with a loud bubbling song. It takes over old woodpecker holes and nest boxes and hunts insects and spiders in low shrubs.",
+        "familiarity": "familiar"
       },
       {
         "taxon_id": "bird_american-redstart",
@@ -7376,7 +7544,8 @@
           "summer",
           "fall"
         ],
-        "functional_description": "A lively warbler that fans its orange or yellow tail patches to flush insects, then catches them in the air."
+        "functional_description": "A lively warbler that fans its orange or yellow tail patches to flush insects, then catches them in the air.",
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "bird_black-and-white-warbler",
@@ -7396,7 +7565,8 @@
           "summer",
           "fall"
         ],
-        "functional_description": "A striped warbler that creeps along trunks and branches like a nuthatch, picking insects out of the bark. It nests on the forest floor."
+        "functional_description": "A striped warbler that creeps along trunks and branches like a nuthatch, picking insects out of the bark. It nests on the forest floor.",
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "bird_common-nighthawk",
@@ -7417,7 +7587,8 @@
           "summer",
           "fall"
         ],
-        "functional_description": "A long-winged bird that catches flying insects at dawn and dusk and nests on bare ground. Its numbers are falling."
+        "functional_description": "A long-winged bird that catches flying insects at dawn and dusk and nests on bare ground. Its numbers are falling.",
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "bird_brown-thrasher",
@@ -7478,7 +7649,8 @@
           "summer",
           "fall"
         ],
-        "functional_description": "A plain olive flycatcher known by its whistled \"pee-a-wee\". It waits on a branch and flies out to snatch passing insects."
+        "functional_description": "A plain olive flycatcher known by its whistled \"pee-a-wee\". It waits on a branch and flies out to snatch passing insects.",
+        "familiarity": "discovery"
       },
       {
         "taxon_id": "bird_red-eyed-vireo",
@@ -7498,7 +7670,8 @@
           "summer",
           "fall"
         ],
-        "functional_description": "One of the commonest summer singers in the treetops. It picks caterpillars off leaves, and turns to fruit before and during migration."
+        "functional_description": "One of the commonest summer singers in the treetops. It picks caterpillars off leaves, and turns to fruit before and during migration.",
+        "familiarity": "discovery"
       }
     ],
     "taxonomic_groups": [
@@ -19201,8 +19374,8 @@
         "evidence": [
           {
             "title": "Animal Diversity Web: Chrysemys picta (painted turtle)",
-              "url": "https://animaldiversity.org/accounts/Chrysemys_picta/",
-              "quote": "Painted turtles feed mainly on plants, small animals, such as fish , crustaceans , aquatic insects"
+            "url": "https://animaldiversity.org/accounts/Chrysemys_picta/",
+            "quote": "Painted turtles feed mainly on plants, small animals, such as fish , crustaceans , aquatic insects"
           }
         ]
       },
@@ -24731,6 +24904,251 @@
           "insect_common-whitetail"
         ],
         "notes": "Two of the most abundant and visible dragonflies of NE PA ponds and slow streams. Both are perch-and-pursue hunters with strong sexual dimorphism — males brilliantly colored (blue in Pondhawk, chalky white in Whitetail), females cryptic green/brown. Nymphs are top invertebrate predators in lentic systems; adults control aerial insect populations including mosquitoes. Both species can be seen patrolling the same pond simultaneously."
+      }
+    ],
+    "places": [
+      {
+        "id": "pennypack",
+        "name": "Pennypack Creek valley",
+        "near": "near Philadelphia",
+        "region": "northeast_pa",
+        "about": "Northeast PA species with research-grade iNaturalist records in the Pennypack Creek watershed (place 137671), or at least two within 40.03 to 40.17 N, 75.13 to 75.00 W, since iNaturalist blurs where sensitive species were seen. Renamed species were matched by their current name. The two fungus entries are whole groups found wherever their host plants grow. No record does not prove a species is absent.",
+        "source": "https://www.inaturalist.org/observations?place_id=137671&quality_grade=research&view=species",
+        "checked": "2026-12-26",
+        "species": [
+          "amphibian_american-bullfrog",
+          "amphibian_american-toad",
+          "amphibian_eastern-newt",
+          "amphibian_eastern-red-backed-salamander",
+          "amphibian_gray-treefrog",
+          "amphibian_green-frog",
+          "amphibian_northern-red-salamander",
+          "amphibian_spring-peeper",
+          "amphibian_two-lined-salamander",
+          "amphibian_wood-frog",
+          "bird_american-bittern",
+          "bird_american-crow",
+          "bird_american-goldfinch",
+          "bird_american-kestrel",
+          "bird_american-redstart",
+          "bird_american-robin",
+          "bird_bald-eagle",
+          "bird_baltimore-oriole",
+          "bird_barn-swallow",
+          "bird_belted-kingfisher",
+          "bird_black-and-white-warbler",
+          "bird_black-capped-chickadee",
+          "bird_blackburnian-warbler",
+          "bird_blue-jay",
+          "bird_broad-winged-hawk",
+          "bird_brown-headed-cowbird",
+          "bird_brown-thrasher",
+          "bird_canada-goose",
+          "bird_carolina-chickadee",
+          "bird_carolina-wren",
+          "bird_cedar-waxwing",
+          "bird_chimney-swift",
+          "bird_chipping-sparrow",
+          "bird_common-grackle",
+          "bird_common-nighthawk",
+          "bird_common-yellowthroat",
+          "bird_coopers-hawk",
+          "bird_dark-eyed-junco",
+          "bird_downy-woodpecker",
+          "bird_eastern-bluebird",
+          "bird_eastern-kingbird",
+          "bird_eastern-phoebe",
+          "bird_eastern-screech-owl",
+          "bird_eastern-towhee",
+          "bird_eastern-wood-pewee",
+          "bird_gray-catbird",
+          "bird_great-blue-heron",
+          "bird_great-crested-flycatcher",
+          "bird_great-horned-owl",
+          "bird_hairy-woodpecker",
+          "bird_house-wren",
+          "bird_indigo-bunting",
+          "bird_killdeer",
+          "bird_mallard",
+          "bird_mourning-dove",
+          "bird_northern-cardinal",
+          "bird_northern-flicker",
+          "bird_northern-harrier",
+          "bird_northern-mockingbird",
+          "bird_orchard-oriole",
+          "bird_osprey",
+          "bird_peregrine-falcon",
+          "bird_pileated-woodpecker",
+          "bird_red-bellied-woodpecker",
+          "bird_red-eyed-vireo",
+          "bird_red-shouldered-hawk",
+          "bird_red-tailed-hawk",
+          "bird_red-winged-blackbird",
+          "bird_rose-breasted-grosbeak",
+          "bird_ruby-crowned-kinglet",
+          "bird_ruby-throated-hummingbird",
+          "bird_scarlet-tanager",
+          "bird_song-sparrow",
+          "bird_tree-swallow",
+          "bird_tufted-titmouse",
+          "bird_turkey-vulture",
+          "bird_white-breasted-nuthatch",
+          "bird_white-throated-sparrow",
+          "bird_wild-turkey",
+          "bird_wood-duck",
+          "bird_wood-thrush",
+          "bird_yellow-bellied-sapsucker",
+          "bird_yellow-rumped-warbler",
+          "fish_bluegill",
+          "fish_brook-trout",
+          "fish_eastern-blacknose-dace",
+          "fish_redbreast-sunfish",
+          "fungus_arbuscular-mycorrhizal",
+          "fungus_ectomycorrhizal",
+          "fungus_turkey-tail",
+          "insect_american-bumble-bee",
+          "insect_black-carpenter-ant",
+          "insect_black-swallowtail",
+          "insect_broad-headed-sharpshooter",
+          "insect_common-eastern-bumble-bee",
+          "insect_common-whitetail",
+          "insect_eastern-carpenter-bee",
+          "insect_eastern-pondhawk",
+          "insect_eastern-tent-caterpillar",
+          "insect_eastern-tiger-swallowtail",
+          "insect_ebony-jewelwing",
+          "insect_emerald-ash-borer",
+          "insect_fall-cankerworm",
+          "insect_fall-field-cricket",
+          "insect_grasshopper",
+          "insect_great-spangled-fritillary",
+          "insect_harvester-butterfly",
+          "insect_hemlock-woolly-adelgid",
+          "insect_hummingbird-clearwing",
+          "insect_large-milkweed-bug",
+          "insect_luna-moth",
+          "insect_monarch-butterfly",
+          "insect_mourning-cloak",
+          "insect_native-bumble-bees",
+          "insect_oleander-aphid",
+          "insect_red-admiral",
+          "insect_red-milkweed-beetle",
+          "insect_silver-spotted-skipper",
+          "insect_spicebush-swallowtail",
+          "insect_spongy-moth",
+          "insect_spotted-lanternfly",
+          "insect_squash-bee",
+          "insect_waved-sphinx-moth",
+          "insect_yellow-bumble-bee",
+          "insect_zabulon-skipper",
+          "insect_zebra-swallowtail",
+          "invertebrate_appalachian-brook-crayfish",
+          "mammal_beaver",
+          "mammal_big-brown-bat",
+          "mammal_cottontail-rabbit",
+          "mammal_eastern-chipmunk",
+          "mammal_eastern-coyote",
+          "mammal_eastern-gray-squirrel",
+          "mammal_gray-fox",
+          "mammal_groundhog",
+          "mammal_meadow-vole",
+          "mammal_mink",
+          "mammal_muskrat",
+          "mammal_northern-short-tailed-shrew",
+          "mammal_porcupine",
+          "mammal_raccoon",
+          "mammal_red-fox",
+          "mammal_striped-skunk",
+          "mammal_virginia-opossum",
+          "mammal_white-footed-mouse",
+          "mammal_white-tailed-deer",
+          "plant_american-basswood",
+          "plant_american-beech",
+          "plant_american-chestnut",
+          "plant_american-holly",
+          "plant_american-sycamore",
+          "plant_bear-corn",
+          "plant_bitternut-hickory",
+          "plant_black-cherry",
+          "plant_black-gum",
+          "plant_black-walnut",
+          "plant_black-willow",
+          "plant_blackhaw",
+          "plant_bloodroot",
+          "plant_box-elder",
+          "plant_butterfly-weed",
+          "plant_canada-thistle",
+          "plant_cardinal-flower",
+          "plant_common-cattail",
+          "plant_common-duckweed",
+          "plant_common-milkweed",
+          "plant_common-periwinkle",
+          "plant_common-violet",
+          "plant_eastern-columbine",
+          "plant_eastern-hemlock",
+          "plant_eastern-red-cedar",
+          "plant_eastern-redbud",
+          "plant_eastern-white-pine",
+          "plant_flowering-dogwood",
+          "plant_foxglove-beardtongue",
+          "plant_garlic-mustard",
+          "plant_golden-alexanders",
+          "plant_goldenrod",
+          "plant_great-rhododendron",
+          "plant_hackberry",
+          "plant_highbush-blueberry",
+          "plant_hophornbeam",
+          "plant_jack-in-the-pulpit",
+          "plant_japanese-barberry",
+          "plant_japanese-honeysuckle",
+          "plant_japanese-knotweed",
+          "plant_japanese-stiltgrass",
+          "plant_japanese-wineberry",
+          "plant_little-bluestem",
+          "plant_mayapple",
+          "plant_mountain-laurel",
+          "plant_multiflora-rose",
+          "plant_new-england-aster",
+          "plant_northern-red-oak",
+          "plant_norway-spruce",
+          "plant_oriental-bittersweet",
+          "plant_pawpaw",
+          "plant_poison-ivy",
+          "plant_pokeweed",
+          "plant_porcelainberry",
+          "plant_red-maple",
+          "plant_sassafras",
+          "plant_shagbark-hickory",
+          "plant_silver-maple",
+          "plant_skunk-cabbage",
+          "plant_spicebush",
+          "plant_spotted-jewelweed",
+          "plant_stinging-nettle",
+          "plant_sugar-maple",
+          "plant_swamp-milkweed",
+          "plant_sweet-birch",
+          "plant_tree-of-heaven",
+          "plant_tulip-poplar",
+          "plant_virginia-bluebells",
+          "plant_virginia-creeper",
+          "plant_virginia-spring-beauty",
+          "plant_white-ash",
+          "plant_white-oak",
+          "plant_white-snakeroot",
+          "plant_white-turtlehead",
+          "plant_wild-bergamot",
+          "plant_winterberry",
+          "plant_witch-hazel",
+          "plant_yellow-trout-lily",
+          "reptile_common-snapping-turtle",
+          "reptile_common-watersnake",
+          "reptile_dekays-brownsnake",
+          "reptile_eastern-box-turtle",
+          "reptile_garter-snake",
+          "reptile_painted-turtle",
+          "reptile_rat-snake",
+          "reptile_ringneck-snake"
+        ]
       }
     ]
   }
