@@ -126,6 +126,17 @@ export const SPARED = 3;
 export const RUNAWAY_AT = 6;
 export const RUNAWAY_BITE = 4;
 
+/** Where animals come by themselves: how many wait nearby, how many of them come in a turn at most */
+export const NEARBY = 4;
+/** Effort a turn there. Less, as only plants and care cost any */
+export const WILD_EFFORT_PER_TURN = 2;
+export const COME_AT_ONCE = 2;
+/** Of all it can eat, there have to be this many. More for an animal that belongs in another kind of land */
+export const COMES_AT = 4;
+export const COMES_AT_AWAY = 6;
+/** At least this many of those nearby could come with what is on offer now */
+const WITHIN_REACH = 2;
+
 /** Ways of eating that leave fewer behind. Taking seeds, fruit, nectar or pollen does a plant no harm */
 const WEARING_VERBS = new Set<InteractionVerb>(['eats', 'eats_plant', 'drinks_sap', 'raises_young_on']);
 
@@ -178,6 +189,8 @@ export interface Board {
   wish: Wish | null;
   /** A game without an end: invaders and setbacks keep coming, and one wish follows another */
   isLong?: boolean;
+  /** The player only plants. Animals come by themselves when the patch suits them */
+  animalsCome?: boolean;
   /** The setbacks of a long game, in turn */
   setbacks?: Setback[];
   /** Room for fewer than usual of a species. Only the guided game uses it */
@@ -590,8 +603,8 @@ export function startGame(board: Board): GameState {
     news: [],
   };
   const row = drawCards(board, empty, [], board.deck, ROW_SIZE);
-  const state = { ...empty, row, deck: board.deck.filter(id => !row.includes(id)) };
-  return board.isLong ? { ...state, long: { wish: nextWish(board, state, 0), wishes: 0, weathered: 0, strikes: board.setbackStrikes, lastLoss: 0 } } : state;
+  const state = gather(board, { ...empty, row, deck: board.deck.filter(id => !row.includes(id)) }, []);
+  return board.isLong ? keepWishNear(board, { ...state, long: { wish: nextWish(board, state, 0), wishes: 0, weathered: 0, strikes: board.setbackStrikes, lastLoss: 0 } }) : state;
 }
 
 export const isPlant = (species: Species) => PLANT_FORMS.has(species.form);
@@ -614,8 +627,12 @@ export function nextArrival({ arrives, every }: Invader, turn: number): number |
 
 /** A wished-for animal is among this many next cards, and stays there until it comes */
 const LONG_WISH_WITHIN = 15;
-function keepWishNear(state: GameState): GameState {
+function keepWishNear(board: Board, state: GameState): GameState {
   const wish = state.long?.wish;
+  if (board.animalsCome) {
+    if (wish?.kind !== 'bring' || !state.deck.includes(wish.id) || nearbyOf(board, state).includes(wish.id)) return state;
+    return { ...state, deck: [wish.id, ...state.deck.filter(id => id !== wish.id)] };
+  }
   if (wish?.kind !== 'bring' || state.deck.indexOf(wish.id) < LONG_WISH_WITHIN) return state;
   const deck = state.deck.filter(id => id !== wish.id);
   return { ...state, deck: [...deck.slice(0, LONG_WISH_WITHIN - 1), wish.id, ...deck.slice(LONG_WISH_WITHIN - 1)] };
@@ -691,9 +708,13 @@ export function roomFor(board: Board, state: Pick<GameState, 'patch' | 'count'>,
   const most = mostOf(board, id);
   const needs = board.needs.get(id);
   if (!needs) return most;
-  const foods = new Set(needs.filter(n => n.kind === 'food').flatMap(n => n.providers).filter(p => p !== id && state.patch.includes(p)));
-  const food = [...foods].reduce((sum, p) => sum + countOf(board, state, p), 0);
-  return Math.max(1, Math.min(most, Math.floor(food / FOOD_EACH)));
+  return Math.max(1, Math.min(most, Math.floor(foodFor(board, state, id) / FOOD_EACH)));
+}
+
+/** How many there are of all that an animal can eat here */
+function foodFor(board: Board, state: Pick<GameState, 'patch' | 'count'>, id: string): number {
+  const foods = new Set(board.needs.get(id)!.filter(n => n.kind === 'food').flatMap(n => n.providers).filter(p => p !== id && state.patch.includes(p)));
+  return [...foods].reduce((sum, p) => sum + countOf(board, state, p), 0);
 }
 
 /**
@@ -766,6 +787,53 @@ export function canLive(board: Board, state: GameState, id: string): boolean {
   return !blockerOf(board, state, id) && unmetNeeds(board, state.patch, id).length === 0;
 }
 
+/** The animals waiting nearby: the first in the pile. Only where animals come by themselves */
+export const nearbyOf = (board: Board, state: Pick<GameState, 'deck'>): string[] =>
+  board.animalsCome ? state.deck.filter(id => board.needs.has(id)).slice(0, NEARBY) : [];
+
+/** What still keeps an animal nearby from coming, or null when it comes at the end of this turn */
+export type Lack = { kind: 'invader'; id: string } | { kind: 'need'; need: Need } | { kind: 'food'; have: number; takes: number };
+export function lackOf(board: Board, state: GameState, id: string): Lack | null {
+  const blocker = blockerOf(board, state, id);
+  if (blocker) return { kind: 'invader', id: blocker.species.id };
+  const [need] = missingFor(board, state, id);
+  if (need) return { kind: 'need', need };
+  if (!board.needs.get(id)!.some(n => n.kind === 'food')) return null;
+  const takes = belongsIn(board.speciesById.get(id)!.habitat, board.setting) ? COMES_AT : COMES_AT_AWAY;
+  const have = foodFor(board, state, id);
+  return have < takes ? { kind: 'food', have, takes } : null;
+}
+
+/**
+ * Fills up the animals nearby from the pile, by putting them first in it. A few of them can always be
+ * reached with the plants on offer and the others nearby, so there is something to work towards.
+ */
+function gather(board: Board, state: GameState, staying: string[]): GameState {
+  if (!board.animalsCome) return state;
+  const near = [...staying];
+  const isInReach = (id: string) => unmetNeeds(board, [...state.patch, ...state.row, ...near], id).length === 0;
+  while (near.length < NEARBY) {
+    const left = state.deck.filter(id => board.needs.has(id) && !near.includes(id));
+    if (left.length === 0) break;
+    const missing = WITHIN_REACH - near.filter(isInReach).length;
+    near.push((missing >= NEARBY - near.length || near.length < missing ? left.find(isInReach) : undefined) ?? left[0]);
+  }
+  return { ...state, deck: [...near, ...state.deck.filter(id => !near.includes(id))] };
+}
+
+/** The end of a turn where animals come by themselves: those that find what they need move in */
+function settle(board: Board, state: GameState): GameState {
+  const near = nearbyOf(board, state);
+  const coming = near.filter(id => lackOf(board, state, id) === null).slice(0, COME_AT_ONCE);
+  const next = {
+    ...state,
+    patch: [...state.patch, ...coming],
+    count: { ...state.count, ...Object.fromEntries(coming.map(id => [id, Math.min(NEW_ANIMALS, mostOf(board, id))])) },
+    deck: state.deck.filter(id => !coming.includes(id)),
+  };
+  return gather(board, next, near.filter(id => !coming.includes(id)));
+}
+
 export function canAdd(board: Board, state: GameState, id: string): boolean {
   return canDo(board, state, { type: 'add', id });
 }
@@ -802,7 +870,7 @@ export function costOf(board: Board, patch: string[], id: string): Cost {
 
 /** Animals in the row that could come in next if this species were added now. */
 export function unlockedBy(board: Board, state: GameState, id: string): string[] {
-  return state.row.filter(other => other !== id
+  return [...state.row, ...nearbyOf(board, state)].filter(other => other !== id
     && unmetNeeds(board, state.patch, other).length > 0
     && unmetNeeds(board, [...state.patch, id], other).length === 0);
 }
@@ -942,7 +1010,7 @@ export function wouldBeHit(board: Board, state: GameState, id: string): boolean 
   return isExposed(board, state) && isPlant(species) && !!setback.hits?.(species);
 }
 
-export const incomeOf = (state: GameState) => EFFORT_PER_TURN + state.volunteers;
+export const incomeOf = (board: Board, state: GameState) => (board.animalsCome ? WILD_EFFORT_PER_TURN : EFFORT_PER_TURN) + state.volunteers;
 
 /** What a move costs now, or null when there is nothing for it to do. */
 export function priceOf(board: Board, state: GameState, move: Move): number | null {
@@ -1082,6 +1150,14 @@ export function replay(board: Board, moves: Move[]): GameState | null {
 function drawCards(board: Board, state: GameState, kept: string[], pile: string[], count: number): string[] {
   const playable = (id: string) => canLive(board, state, id);
   const drawn: string[] = [];
+  const near = nearbyOf(board, state);
+  const isWanted = (id: string) => near.some(animal => unmetNeeds(board, state.patch, animal).some(n => n.providers.includes(id)));
+  if (board.animalsCome) {
+    pile = pile.filter(id => !board.needs.has(id));
+    // One of the plants on offer always helps an animal nearby
+    const wanted = count > 0 && !kept.some(isWanted) ? pile.find(isWanted) : undefined;
+    if (wanted) drawn.push(wanted);
+  }
   while (drawn.length < count) {
     const left = pile.filter(id => !drawn.includes(id));
     if (left.length === 0) break;
@@ -1095,7 +1171,7 @@ function drawCards(board: Board, state: GameState, kept: string[], pile: string[
 
 export function play(board: Board, state: GameState, move: Move): GameState {
   if (!canDo(board, state, move)) return state;
-  if (move.type === 'end') return keepWishNear(endTurn(board, state));
+  if (move.type === 'end') return keepWishNear(board, endTurn(board, state));
   const next: GameState = { ...state, news: [], effort: state.effort - priceOf(board, state, move)! };
   switch (move.type) {
     case 'add': {
@@ -1112,10 +1188,12 @@ export function play(board: Board, state: GameState, move: Move): GameState {
       break;
     }
     case 'swap': {
-      const pile = [...state.deck, ...state.row];
-      next.row = drawCards(board, next, [], pile, ROW_SIZE);
+      // Where animals come by themselves, others come near as well
+      const near = nearbyOf(board, state);
+      const pile = [...state.deck.filter(id => !near.includes(id)), ...state.row, ...near];
+      next.row = drawCards(board, { ...next, deck: pile }, [], pile, ROW_SIZE);
       next.deck = pile.filter(id => !next.row.includes(id));
-      break;
+      return keepWishNear(board, gather(board, next, []));
     }
     case 'pull':
       next.cover = Object.fromEntries(Object.entries(state.cover).filter(([id]) => id !== move.id));
@@ -1134,12 +1212,12 @@ export function play(board: Board, state: GameState, move: Move): GameState {
     case 'volunteer': next.volunteers = state.volunteers + 1; break;
     case 'protect': next.isProtected = true; break;
   }
-  return keepWishNear(next);
+  return keepWishNear(board, next);
 }
 
 /** What the land does once the player is done: deer eat, invaders spread, and what is coming comes. */
 function endTurn(board: Board, state: GameState): GameState {
-  let next: GameState = { ...state, news: [], turn: state.turn + 1, effort: state.effort + incomeOf(state) };
+  let next: GameState = { ...state, news: [], turn: state.turn + 1, effort: state.effort + incomeOf(board, state) };
   const attacked = attackedNext(board, state);
   const eaten = eatenNext(board, state);
   const dies = diesNext(board, state);
@@ -1225,6 +1303,7 @@ function endTurn(board: Board, state: GameState): GameState {
       next = { ...next, news: [...next.news, `${setback.name} came and an animal had to leave${state.long ? '' : `, so there is no ${HELD_BONUS}-point bonus`}.`] };
     }
   }
+  if (board.animalsCome) next = settle(board, next);
   next.mostDeer = Math.max(state.mostDeer, next.herd);
   if (state.long) return longTurn(board, state, next);
   return isOver(next) ? { ...next, wished: wishOf(board, next)?.met ?? false } : next;

@@ -70,4 +70,4 @@ You never pick an animal. You plant, dig, leave wood and manage deer, and specie
 - Is chance involved, or does a species always come when its needs are met? Always is easier to learn from
 - Points, or a field journal of who came?
 
-**A cheap test**: a beta switch on the long game that hides animal cards and lets animals arrive, using today's rules and moves. If it is fun with only plants, the new moves will make it better. If not, we learn that before building them.
+**Being tried out** as "Let them come" (see `game-design.md`): a beta switch on the long game that hides animal cards and lets animals arrive, using today's rules and moves. If it is fun with only plants, the new moves will make it better. If not, we learn that before building them.

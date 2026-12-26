@@ -1,0 +1,191 @@
+import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  AWAY_COST, BITE, COMES_AT, COMES_AT_AWAY, COME_AT_ONCE, COST_PER_STEP, COVER_POINTS, CULL_COST, CULL_SIZE, DRIVES_PEST_OUT, EATERS_PER_MEAL, EFFORT_PER_TURN, FENCE_COST, FOOD_EACH,
+  HELD_BONUS, HERD_EATS, HUNT_COST, HUNT_KEEPS, KEYSTONE_LINKS, LIVING_BANK, LONG_INVADER_EVERY, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, MOST_COVER, NEARBY, NEW_ANIMALS, NEW_PLANTS,
+  PILLAR_BONUS, PILLAR_LINKS, PROTECT_COST, REGROWS_AFTER, ROOM, ROOM_AWAY, RUNAWAY_AT, RUNAWAY_BITE, STARTING_EFFORT, STEP_POINTS, SWAP_COST, THREATENED_BONUS, THRIVING_AT,
+  THRIVING_BONUS, TURNS, VOLUNTEER_COST, WALL_COST, WALL_TURNS, WILD_EFFORT_PER_TURN, WISH_BONUS,
+} from '../lib/game';
+import { SETBACKS } from '../lib/setbacks';
+import { LESSONS } from '../lib/lessons';
+import type { LessonId } from '../lib/lessons';
+import { LearnMore } from '../components/game/LearnMore';
+import { ACTION_STYLE } from '../components/game/actionStyle';
+import { useUserPreferences } from '../hooks/useUserPreferences';
+
+const PARTS = [
+  ['goal', 'The goal'], ['modes', 'Ways to play'], ['turn', 'A turn'], ['species', 'Bringing species in'],
+  ['numbers', 'How the land lives'], ['trouble', 'Trouble and answers'], ['points', 'Points'], ['real', 'What is real'],
+] as const;
+type PartId = (typeof PARTS)[number][0];
+
+function Part({ id, children }: { id: PartId; children: ReactNode }) {
+  return (
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-16 space-y-2 rounded-lg border border-stone-200 bg-white p-4">
+      <h2 id={`${id}-title`} className="text-lg font-semibold text-emerald-900">{PARTS.find(p => p[0] === id)![1]}</h2>
+      {children}
+    </section>
+  );
+}
+
+function List({ children }: { children: ReactNode }) {
+  return <ul className="list-disc space-y-1.5 pl-5">{children}</ul>;
+}
+
+function Mode({ name, goal, children }: { name: ReactNode; goal: string; children: ReactNode }) {
+  return (
+    <div className="rounded-lg bg-stone-100 p-3">
+      <h3 className="font-semibold text-stone-900">{name}</h3>
+      <p><strong>Goal:</strong> {goal}</p>
+      <div className="mt-1">{children}</div>
+    </div>
+  );
+}
+
+/** The rules of Build a Patch in one place. Every number comes from the rules themselves. */
+export default function HowToPlayPage() {
+  const { preferences } = useUserPreferences();
+  // The address holds the page, so an ordinary #link would leave it
+  const jump = (id: PartId) => document.getElementById(id)?.scrollIntoView();
+  return (
+    <div className="space-y-4 text-sm leading-6 text-stone-700">
+      <div>
+        <Link to="/play" className="text-emerald-700 underline">← Build a Patch</Link>
+        <h1 className="mt-1 text-2xl font-bold text-stone-800">How to play</h1>
+        <p>New here? The guided game teaches the basics by doing them, in about a minute.</p>
+        <Link to="/play?guide=1" className={`${ACTION_STYLE} mt-2 inline-block px-3 py-1.5`}>Play the guided game</Link>
+      </div>
+
+      <nav aria-label="On this page" className="flex flex-wrap gap-2">
+        {PARTS.map(([id, title]) => (
+          <button key={id} onClick={() => jump(id)} className="rounded-full border border-stone-300 bg-white px-3 py-1.5 text-stone-800 hover:bg-stone-50">{title}</button>
+        ))}
+      </nav>
+
+      <Part id="goal">
+        <p>
+          <strong>Build a piece of land where species keep each other alive.</strong> Plants feed animals, and those feed hunters. The longer
+          the food chains and the more links between species, the more points.
+        </p>
+        <p>An animal that loses what it needs leaves, which can make others leave too. So the best patch is not the biggest one, but one where every animal has more than one thing to live on.</p>
+      </Part>
+
+      <Part id="modes">
+        <Mode name="Today's patch" goal={`the most points in ${TURNS} turns.`}>
+          <p>
+            A new puzzle each day, the same for everyone. Stars show how close you came to the best game the computer found. A wish, such as bringing
+            back one animal, is worth {WISH_BONUS} if it is true at the end. You can replay it, or practice on a random patch.
+          </p>
+        </Mode>
+        <Mode name="Long game" goal="keep one patch alive, and make as many wishes come true as you can.">
+          <p>
+            No last turn. Something new invades every {LONG_INVADER_EVERY} turns, and a setback strikes every {LONG_SETBACK_EVERY}. Each wish that comes true brings {LONG_WISH_EFFORT} effort
+            and a harder one. Species you lose can come back.
+          </p>
+        </Mode>
+        <Mode name={<>Let them come <span className="font-normal text-stone-600">· beta</span></>} goal="make a place animals choose. Wishes count here too.">
+          <p>
+            A long game in which you only plant and care for the land. {NEARBY} animals wait nearby, each saying what it still lacks. Up to {COME_AT_ONCE} come at the end of a
+            turn, once what they need is here and there are {COMES_AT} or more of all they can eat, or {COMES_AT_AWAY} for an animal of other land. You
+            gain {WILD_EFFORT_PER_TURN} effort a turn, as animals cost nothing.
+            {!preferences.betaWild && <> Turn it on in <Link to="/settings" className="text-emerald-700 underline">Settings</Link>.</>}
+          </p>
+        </Mode>
+      </Part>
+
+      <Part id="turn">
+        <p>First you act, then the land does.</p>
+        <ol className="list-decimal space-y-1.5 pl-5">
+          <li><strong>Spend effort</strong> on as much as you like. You start with {STARTING_EFFORT} and gain {EFFORT_PER_TURN} a turn. What you don't spend is kept.</li>
+          <li><strong>End the turn.</strong> Invaders and deer take from plants, and what can't live here any more leaves.</li>
+          <li><strong>Every species breeds</strong>, then animals eat.</li>
+          <li><strong>Trouble moves on</strong>: invaders spread or arrive, deer breed, and the setback strikes when its turn has come.</li>
+          <li>In <em>Let them come</em>, new animals move in last.</li>
+        </ol>
+        <p>Before you end a turn, the game warns you how many species would go. <strong>Undo</strong> takes back your last move, once.</p>
+      </Part>
+
+      <Part id="species">
+        <List>
+          <li>An animal can only go in if what it needs is already there. Its card says what that is.</li>
+          <li>A plant costs 1 effort, an animal that eats plants {1 + COST_PER_STEP}, one that hunts it {1 + 2 * COST_PER_STEP}. A threatened species costs 1 more.</li>
+          <li>An animal costs 1 less for each extra food your patch has for it, so plant what it eats first.</li>
+          <li>Each patch is one kind of land. A plant that belongs elsewhere costs {AWAY_COST.plant} more, an animal {AWAY_COST.animal} more.</li>
+          <li><strong>New cards</strong> cost {SWAP_COST}. <strong>Read more</strong> is free.</li>
+        </List>
+      </Part>
+
+      <Part id="numbers">
+        <p>The number on each species is how many there are. The land runs by itself from these rules:</p>
+        <List>
+          <li><strong>More breed more.</strong> A few have few young, more have more, and it slows down as room runs out.</li>
+          <li><strong>Room.</strong> A new plant starts as {NEW_PLANTS} and has room for {ROOM}, or {ROOM_AWAY} in the wrong kind of land. A new animal starts as {NEW_ANIMALS}, and there is food for one of them per {FOOD_EACH} of what it eats.</li>
+          <li><strong>Eating uses things up.</strong> An animal takes one of what there is most of, for every {EATERS_PER_MEAL} of its own. It leaves a few. Taking nectar, seeds or fruit does no harm.</li>
+          <li><strong>Without hunters, some run wild.</strong> A few plant eaters multiply when nothing here hunts them. From {RUNAWAY_AT} on they strip {RUNAWAY_BITE} of a plant a turn, down to the last, and then starve. One hunter is enough.</li>
+          <li><strong>Losses spread.</strong> When a species goes, whatever had nothing else to live on goes with it.</li>
+        </List>
+      </Part>
+
+      <Part id="trouble">
+        <List>
+          <li>
+            🦌 <strong>Deer</strong> breed faster the more there are. From {HERD_EATS[0]} they eat {BITE} of a plant each turn, from {HERD_EATS[1]} from two plants, starting with those
+            they like best. Reduce the herd by {CULL_SIZE} for {CULL_COST}, or tap a plant to fence it for {FENCE_COST}. A brush wall ({WALL_COST}) keeps them off everything
+            for {WALL_TURNS} turns. A yearly hunt ({HUNT_COST}) takes deer every turn until {HUNT_KEEPS} are left.
+          </li>
+          <li>
+            🌿 <strong>Invasive plants</strong> smother certain plants and spread each turn, up to {MOST_COVER} steps. The longer you wait, the more it takes to pull them out. A pulled plant is back
+            after {REGROWS_AFTER} turns, unless you add a plant to take its place. With {HERD_EATS[0]} deer or more it takes two.
+          </li>
+          <li>
+            🐛 <strong>Pests</strong> are insects that kill certain trees. They can't be pulled out. They spread each turn unless an animal here eats them: one holds
+            them, {DRIVES_PEST_OUT} drive them out. Without their tree they never settle.
+          </li>
+          <li>
+            <strong>Setbacks</strong> are announced from the start. You can get ready for a flood or a drought for {PROTECT_COST}. Against a flood you can instead plant a living
+            bank: {LIVING_BANK} kinds of streamside trees or shrubs, such as black willow or buttonbush.
+            <ul className="mt-1 space-y-1">
+              {Object.values(SETBACKS).map(({ id, icon, name, does }) => <li key={id}>{icon} <strong>{name}</strong>: {does}.</li>)}
+            </ul>
+          </li>
+          <li>🙋 <strong>Volunteers</strong> bring 1 more effort every turn. The first group costs {VOLUNTEER_COST}.</li>
+        </List>
+      </Part>
+
+      <Part id="points">
+        <table className="w-full text-left">
+          <thead className="sr-only"><tr><th>What</th><th>Points</th></tr></thead>
+          <tbody>
+            {([
+              ['An animal that eats plants', STEP_POINTS[1]],
+              ['One that eats that animal', STEP_POINTS[2]],
+              ['The next one up', STEP_POINTS[3]],
+              ['Each link between two species', 1],
+              [`A pillar: ${PILLAR_LINKS} links, or ${KEYSTONE_LINKS} for a keystone species`, PILLAR_BONUS],
+              ['A threatened species', THREATENED_BONUS],
+              [`A thriving animal, with ${THRIVING_AT} or more`, THRIVING_BONUS],
+              ['The setback strikes and no animal leaves, without paying to stop it', HELD_BONUS],
+              ['The wish of the day, at the end', WISH_BONUS],
+              ['Each step an invader has spread', -COVER_POINTS],
+            ] as const).map(([what, points]) => (
+              <tr key={what} className="border-t border-stone-200 first:border-t-0">
+                <td className="py-1.5 pr-3">{what}</td>
+                <td className="whitespace-nowrap py-1.5 text-right font-semibold text-stone-900">{points > 0 ? `+${points}` : `−${-points}`}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p>Plants earn nothing alone, but everything needs them. When a species goes, its points and links go too. After each move, tap a score line to see it in your patch.</p>
+      </Part>
+
+      <Part id="real">
+        <p>Who eats, shelters in or pollinates whom comes from this app's data. Numbers, speeds and prices are game rules. More on each part:</p>
+        <ul>
+          {(Object.keys(LESSONS) as LessonId[]).map(id => <li key={id}><LearnMore lesson={id} labelled /></li>)}
+        </ul>
+      </Part>
+
+      <Link to="/play" className="block rounded-lg bg-emerald-700 py-2.5 text-center font-medium text-white hover:bg-emerald-800">Back to your patch</Link>
+    </div>
+  );
+}

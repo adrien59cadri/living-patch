@@ -30,6 +30,12 @@ function linksIn(deck: Deck, symbiosis: Symbiosis[]): Symbiosis[] {
 export const longGameIn = (deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string): Board | null =>
   buildBoard(speciesIn(deck, species), linksIn(deck, symbiosis), deck, seed, true);
 
+/** A long game in which the player only plants, and animals come by themselves. Being tried out */
+export function wildGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string): Board | null {
+  const board = longGameIn(deck, species, symbiosis, seed);
+  return board && { ...board, animalsCome: true };
+}
+
 export function puzzleIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string): Puzzle | null {
   // Each deck keeps its own games and best scores for the same day
   return buildPuzzle(speciesIn(deck, species), linksIn(deck, symbiosis), deck, deck.id === FIRST_DECK ? seed : `${seed}@${deck.id}`);

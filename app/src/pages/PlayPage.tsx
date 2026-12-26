@@ -1,32 +1,28 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useDataset } from '../hooks/useDataset';
 import {
-  EATERS_PER_MEAL, HUNT_COST, HUNT_KEEPS, LIVING_BANK, WALL_COST, WALL_TURNS, LONG_INVADER_EVERY, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, RUNAWAY_AT, RUNAWAY_BITE,
-  AWAY_COST, BITE, COST_PER_STEP, FOOD_EACH, NEW_ANIMALS, NEW_PLANTS, ROOM, ROOM_AWAY, THRIVING_AT, THRIVING_BONUS, COVER_POINTS, CULL_COST, CULL_SIZE, DRIVES_PEST_OUT, EFFORT_PER_TURN, FENCE_COST, HELD_BONUS, HERD_EATS, PROTECT_COST,
-  KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, REGROWS_AFTER, STARTING_EFFORT, STEP_POINTS, SWAP_COST, THREATENED_BONUS, TURNS, VOLUNTEER_COST, WISH_BONUS,
-  canDo, chainSteps, dailySeed, isOver, nameOf, play, priceOf, replay, startGame, totalOf,
+  FENCE_COST, canDo, chainSteps, dailySeed, isOver, nameOf, play, priceOf, replay, startGame, totalOf,
 } from '../lib/game';
 import type { Board, GameState, Goal, Move } from '../lib/game';
-import { readIsLong, readLong, readLongBest, saveIsLong, saveLong, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed } from '../lib/gameStorage';
-import { longGameIn, puzzleIn } from '../lib/decks';
+import { readLong, readLongBest, readMode, saveLong, saveMode, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed } from '../lib/gameStorage';
+import { longGameIn, puzzleIn, wildGameIn } from '../lib/decks';
+import type { Mode } from '../lib/gameStorage';
 import type { Deck } from '../types';
 import { guideBoard } from '../lib/guide';
-import { SETBACKS } from '../lib/setbacks';
 import { ACTION_STYLE } from '../components/game/actionStyle';
 import { AboutSheet } from '../components/game/AboutSheet';
 import { CopyLog } from '../components/game/CopyLog';
 import { Details } from '../components/game/Details';
 import { Guide } from '../components/game/Guide';
 import { Hand } from '../components/game/Hand';
+import { Nearby } from '../components/game/Nearby';
 import { Land } from '../components/game/Land';
 import { Result } from '../components/game/Result';
 import { ScoreBar } from '../components/game/ScoreBar';
 import type { Gain } from '../components/game/ScoreBar';
 import { MovePoints, ScoreTable, TurnList } from '../components/game/Points';
 import { movesOf } from '../lib/points';
-import { LearnMore } from '../components/game/LearnMore';
-import { LESSONS } from '../lib/lessons';
-import type { LessonId } from '../lib/lessons';
 import { WishLine } from '../components/game/WishLine';
 import { BetaView, ViewTabs } from '../components/game/BetaViews';
 import type { PatchView } from '../components/game/BetaViews';
@@ -131,9 +127,10 @@ function Game({ board, goal, shelf }: { board: Board; goal: Goal | null; shelf: 
     if (next === state) return;
     const moves = [...game.moves, m];
     const after = totalOf(board, next);
-    const fresh = m.type === 'add' && next.patch.includes(m.id) ? m.id : null;
+    const came = m.type === 'end' ? next.patch.filter(id => !state.patch.includes(id)) : [];
+    const fresh = m.type === 'add' && next.patch.includes(m.id) ? m.id : came[0] ?? null;
     const step = fresh ? chainSteps(board, next.patch).get(fresh)! : 0;
-    const label = next.wished || (next.long && next.long.wishes > state.long!.wishes) ? 'Your wish came true!' : next.held && !state.held ? 'Your patch held!' : step >= 2 ? `Food chain of ${step + 1}!` : null;
+    const label = next.wished || (next.long && next.long.wishes > state.long!.wishes) ? 'Your wish came true!' : next.held && !state.held ? 'Your patch held!' : came.length > 0 ? (came.length === 1 ? `${nameOf(board, came[0])} came!` : `${came.length} species came!`) : step >= 2 ? `Food chain of ${step + 1}!` : null;
     setGame({ state: next, moves });
     setLast({ fresh, gain: { points: after - total, label: after > total || next.long ? label : null, key: moves.length } });
     setSelected(null);
@@ -175,6 +172,7 @@ function Game({ board, goal, shelf }: { board: Board; goal: Goal | null; shelf: 
         </section>
       )}
       <WishLine board={board} state={state} onRead={setReading} />
+      <Nearby board={board} state={state} onRead={setReading} />
       {!over && <Land board={board} state={state} onMove={move} />}
       <div ref={web}>
         {preferences.betaViews && <ViewTabs view={view} onChange={setView} />}
@@ -264,28 +262,38 @@ export default function PlayPage() {
   };
   const [placeId, setPlaceId] = useState(readPlace);
   const place = decks.find(d => d.id === placeId) ?? decks[0];
-  const [isLong, setIsLong] = useState(readIsLong);
-  const changeMode = (next: boolean) => {
-    setIsLong(next);
-    saveIsLong(next);
+  const { preferences } = useUserPreferences();
+  const [savedMode, setSavedMode] = useState(readMode);
+  // The third way to play is only there while its beta is on
+  const mode = savedMode === 'wild' && !preferences.betaWild ? 'day' : savedMode;
+  const isLong = mode !== 'day';
+  const changeMode = (next: Mode) => {
+    setSavedMode(next);
+    setLongSeed(null);
+    saveMode(next);
   };
   const puzzle = useMemo(() => (place && !isLong ? puzzleIn(place, species, symbiosis, seed) : null), [place, species, symbiosis, seed, isLong]);
   const [longSeed, setLongSeed] = useState<string | null>(null);
+  // Each endless mode keeps its own game in each place
+  const shelfId = place && (mode === 'wild' ? `${place.id}/wild` : place.id);
   const longBoard = useMemo(() => {
     if (!place || !isLong) return null;
-    return longGameIn(place, species, symbiosis, longSeed ?? readLong(place.id)?.seed ?? newSeed());
-  }, [place, species, symbiosis, isLong, longSeed]);
+    const build = mode === 'wild' ? wildGameIn : longGameIn;
+    return build(place, species, symbiosis, longSeed ?? readLong(shelfId)?.seed ?? newSeed());
+  }, [place, shelfId, species, symbiosis, mode, isLong, longSeed]);
   const startLong = () => {
     const seed = newSeed();
-    saveLong(place.id, { seed, moves: [] });
+    saveLong(shelfId, { seed, moves: [] });
     setLongSeed(seed);
   };
   const guide = useMemo(() => guideBoard(species, symbiosis), [species, symbiosis]);
-  const [guided, setGuided] = useState(isNewPlayer);
-  const rules = useRef<HTMLDetailsElement>(null);
+  const [params, setParams] = useSearchParams();
+  const [isNew, setIsNew] = useState(isNewPlayer);
+  const guided = isNew || params.has('guide');
   const endGuide = () => {
     saveGuideDone();
-    setGuided(false);
+    setIsNew(false);
+    setParams({}, { replace: true });
     window.scrollTo(0, 0);
   };
   const changePlace = (id: string) => {
@@ -302,115 +310,19 @@ export default function PlayPage() {
           Add species that depend on each other. The longer the food chain, the more points.
         </p>
         {place && <PlacePicker places={decks} place={place} onChange={changePlace} />}
-        <details ref={rules} className="mt-2 text-sm text-stone-600">
-          <summary className="cursor-pointer font-medium text-emerald-700">How to play</summary>
-          <div className="mt-2 space-y-2 rounded-lg border border-stone-200 bg-white p-3">
-            <p>
-              New here?{' '}
-              <button onClick={() => { rules.current!.open = false; setGuided(true); }} className={`${ACTION_STYLE} px-3 py-1.5`}>
-                Play the guided game
-              </button>
-              . It takes a minute.
-            </p>
-            <p>
-              You have {TURNS} turns. In each one, spend your effort on as much as you like, then <strong>end the turn</strong>: the deer
-              eat, invaders spread, and you gain new effort. What you don't spend is kept.
-            </p>
-            <p className="font-medium text-stone-800">Bring species in</p>
-            <ul className="list-disc pl-5">
-              <li><strong>Add</strong> one of the species offered. An animal can only go in if what it needs is already there.</li>
-              <li>
-                A plant costs 1 effort, an animal that eats plants {1 + COST_PER_STEP}, one that hunts it {1 + 2 * COST_PER_STEP}. A
-                threatened species costs 1 more.
-              </li>
-              <li>
-                Each day is set in woods, meadow or by the creek. A plant from elsewhere costs {AWAY_COST.plant} more, an animal{' '}
-                {AWAY_COST.animal} more.
-              </li>
-              <li>An animal costs 1 less for each extra food your patch has for it, so plant what it eats first.</li>
-              <li><strong>New cards</strong> cost {SWAP_COST}. <strong>Read more</strong> is free, and <strong>Undo</strong> takes back your last move.</li>
-            </ul>
-            <p className="font-medium text-stone-800">Numbers grow</p>
-            <ul className="list-disc pl-5">
-              <li>A new plant starts as {NEW_PLANTS}, an animal as {NEW_ANIMALS}. At the end of each turn they breed: the more there are, the more young.</li>
-              <li>A plant has room for {ROOM}, or {ROOM_AWAY} if it belongs in another kind of land. An animal has food for one of its own per {FOOD_EACH} of what it eats, so give it several foods.</li>
-              <li>
-                Animals use up what they eat: one of what there is most of, for every {EATERS_PER_MEAL} of their own. They always leave a few. Taking nectar,
-                seeds or fruit does no harm.
-              </li>
-              <li>
-                <strong>A plant eater that nothing here hunts</strong> runs wild. It multiplies, strips {RUNAWAY_BITE} of a plant a turn from {RUNAWAY_AT} on, down
-                to the last, and then starves. One animal that hunts it is enough. While it runs wild it doesn't count as thriving.
-              </li>
-              <li>A big stand survives deer and invasive plants for a while. A small one is gone at once.</li>
-            </ul>
-            <p className="font-medium text-stone-800">Look after the land</p>
-            <ul className="list-disc pl-5">
-              <li>
-                <strong>Deer</strong> breed faster the more there are. From {HERD_EATS[0]} deer they eat {BITE} of a plant each turn, from {HERD_EATS[1]} from two plants,
-                starting with those they like best. Reduce the herd by {CULL_SIZE} for {CULL_COST}, or tap a plant to fence it for {FENCE_COST}. A brush
-                wall ({WALL_COST}) keeps them off everything for {WALL_TURNS} turns. A yearly hunt ({HUNT_COST}) is arranged once and takes deer every turn until {HUNT_KEEPS} are left.
-              </li>
-              <li>
-                <strong>Invaders</strong> come twice. <strong>Invasive plants</strong> smother certain plants and spread each turn, and the longer you wait the more
-                it takes to pull them out. A pulled plant is back after {REGROWS_AFTER} turns, unless you add a plant to take its place. With {HERD_EATS[0]} deer or more it
-                takes two.
-              </li>
-              <li>
-                <strong>Pests</strong> are insects that kill certain trees, and come instead of a plant on some days. They can't be pulled out. Each turn they
-                spread, unless an animal here eats them: one holds them, {DRIVES_PEST_OUT} drive them out. Without their tree they never settle.
-              </li>
-              <li>
-                <strong>A setback</strong> comes once, late in the game. You can stop a flood or a drought for {PROTECT_COST}. Against a flood you can
-                instead plant a living bank: {LIVING_BANK} kinds of streamside trees or shrubs such as black willow or buttonbush. It costs no more than the plants, keeps the bonus, and stays.
-                <ul className="mt-1 list-none space-y-1">
-                  {Object.values(SETBACKS).map(({ id, icon, name, does }) => <li key={id}>{icon} <strong>{name}</strong>: {does}.</li>)}
-                </ul>
-              </li>
-              <li><strong>Volunteers</strong> bring 1 more effort every turn. The first group costs {VOLUNTEER_COST}. You start with {STARTING_EFFORT} effort and gain {EFFORT_PER_TURN} a turn.</li>
-            </ul>
-            <p className="font-medium text-stone-800">Points</p>
-            <ul className="list-disc pl-5">
-              <li>
-                An animal that eats plants is worth {STEP_POINTS[1]}, one that eats that animal {STEP_POINTS[2]}, and the next
-                one up {STEP_POINTS[3]}. Plants are worth nothing alone, but everything needs them.
-              </li>
-              <li>Each link between two species: 1.</li>
-              <li>A pillar of your patch: {PILLAR_BONUS}. That is a species with {PILLAR_LINKS} links here, or {KEYSTONE_LINKS} for a keystone species such as white oak.</li>
-              <li>A threatened species: {THREATENED_BONUS} extra.</li>
-              <li>A thriving animal, with {THRIVING_AT} or more: {THRIVING_BONUS} extra. Its number turns gold. That takes more than one food.</li>
-              <li>If the setback strikes and no animal has to leave: {HELD_BONUS}. Not if you paid to stop it.</li>
-              <li>The wish of the day, if it is true at the end: {WISH_BONUS}. It is always possible.</li>
-              <li>Each step an invasive plant or a pest has spread: {COVER_POINTS} less, until it is gone.</li>
-              <li>When a species goes, its points and its links go too.</li>
-            </ul>
-            <p>
-              An animal that loses what it needs leaves, which can make others leave too, so give them more than one source.
-              Select a species in your patch to see its links.
-            </p>
-            <p className="font-medium text-stone-800">The long game</p>
-            <p>
-              The same rules without an end. Something new invades every {LONG_INVADER_EVERY} turns, and a setback strikes every {LONG_SETBACK_EVERY}. Each wish
-              that comes true brings {LONG_WISH_EFFORT} effort and a harder one. See how many you can grant. Species you lose can come back.
-            </p>
-            <p className="font-medium text-stone-800">What is real, and what is made up</p>
-            <ul>
-              {(Object.keys(LESSONS) as LessonId[]).map(id => <li key={id}><LearnMore lesson={id} labelled /></li>)}
-            </ul>
-          </div>
-        </details>
+        <p className="mt-1 text-sm"><Link to="/play/how" className="inline-block py-1 font-medium text-emerald-700 underline">How to play</Link> <span aria-hidden="true">·</span> <Link to="/settings" className="inline-block py-1 font-medium text-emerald-700 underline">Try new features</Link></p>
       </div>
       {!(guided && guide) && (
-        <div role="group" aria-label="Kind of game" className="grid grid-cols-2 gap-1 rounded-lg bg-stone-200 p-1 text-sm">
-          {[false, true].map(long => (
-            <button key={String(long)} onClick={() => changeMode(long)} aria-pressed={isLong === long} className={`rounded-md py-1.5 font-medium ${isLong === long ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-700'}`}>
-              {long ? 'Long game' : "Today's patch"}
+        <div role="group" aria-label="Kind of game" className="grid auto-cols-fr grid-flow-col gap-1 rounded-lg bg-stone-200 p-1 text-sm">
+          {([['day', "Today's patch"], ['long', 'Long game'], ...(preferences.betaWild ? [['wild', 'Let them come']] : [])] as [Mode, string][]).map(([id, name]) => (
+            <button key={id} onClick={() => changeMode(id)} aria-pressed={mode === id} className={`rounded-md px-1 py-1.5 font-medium ${mode === id ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-700'}`}>
+              {name}
             </button>
           ))}
         </div>
       )}
       {guided && guide ? <Guide board={guide} onDone={endGuide} />
-        : longBoard ? <Game key={longBoard.seed} board={longBoard} goal={null} shelf={longShelf(longBoard, place.id)} />
+        : longBoard ? <Game key={`${mode}/${longBoard.seed}`} board={longBoard} goal={null} shelf={longShelf(longBoard, shelfId)} />
         : puzzle ? <Game key={puzzle.board.seed} board={puzzle.board} goal={puzzle.goal} shelf={shelfOfDay(puzzle.board, today)} /> : (
         <p className="py-8 text-center text-sm text-stone-500">
           The game needs more species. Turn on the 0-base pack in Settings.

@@ -96,5 +96,11 @@ export function saveLongBest(place: string, wishes: number): number {
 }
 
 const MODE_KEY = 'living-patch-game-mode';
-export const readIsLong = () => read(MODE_KEY).isLong === true;
-export const saveIsLong = (isLong: boolean) => write(MODE_KEY, { isLong });
+/** Today's patch, the long game, or the one where animals come by themselves */
+export type Mode = 'day' | 'long' | 'wild';
+export const readMode = (): Mode => {
+  const { mode, isLong } = read(MODE_KEY);
+  // Before there were three modes, only isLong was kept
+  return mode === 'long' || mode === 'wild' ? mode : mode === undefined && isLong === true ? 'long' : 'day';
+};
+export const saveMode = (mode: Mode) => write(MODE_KEY, { mode });

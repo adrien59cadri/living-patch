@@ -66,6 +66,10 @@ export function historyOf(board: Board, moves: Move[]): History {
         why: left ? sentence(reason.slice('left: '.length)) : `It ${reason}`,
       });
     }
+    // Where animals come by themselves, they do so last
+    for (const id of state.patch.filter(id => !before.patch.includes(id))) {
+      beats.push({ turn, id, tone: 'good', ...arrival(board, { ...state, patch: state.patch.filter(p => p !== id) }, id) });
+    }
     for (const id of state.patch) {
       if (!isUnhunted(board, state.patch, id) || countOf(board, state, id) < RUNAWAY_AT) continue;
       if (before.patch.includes(id) && isUnhunted(board, before.patch, id) && countOf(board, before, id) >= RUNAWAY_AT) continue;

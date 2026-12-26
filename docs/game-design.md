@@ -95,6 +95,18 @@ The same rules on new land, without a last turn. It is for playing longer with s
 - **A wished-for animal is near**: among the next 15 cards, or the wish could take fifty turns.
 - **Not solved**: a large, varied patch is calm. After turn 20 almost nothing runs wild, and effort piles up from turn 80 on. True to life, but it needs new trouble or something to spend on.
 
+## Let them come (beta)
+A long game in which the player only plants and cares for the land, and animals come by themselves. It tests whether that is more fun than choosing them. It is a switch in Settings, off at first.
+
+- Cards are only plants, and one of them always helps an animal nearby.
+- Four animals wait nearby. Each says the one thing it still lacks: an invader in the way, a species it needs, or more food.
+- Up to two come at the end of a turn, when what they need is here and there are 4 or more of all they can eat, or 6 for an animal of other land. New cards also bring other animals near.
+- Income is 2 a turn, not 4, because animals cost nothing. In 14 simulated games of a player who plans, 4 a turn left 53 effort unspent by turn 16 and 2 left 18, with about as much in the patch by turn 30.
+- Planning matters (income 4): at turn 16 a player who plans has 142 points, random play 50, and doing nothing -9.
+- Known weakness: over 100 turns, about 6 turns in 10 bring nobody, and the longest wait was 23 turns or more. Early turns are lively; late ones need more to do.
+
+**How to judge it**: do you find yourself planting for a certain animal? Is waiting for one exciting or dull? Do you miss choosing the animals?
+
 ## Effort: what it costs to bring a species in
 Start with 5, gain 4 each turn. These are the prices of species.
 
