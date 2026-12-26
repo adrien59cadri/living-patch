@@ -1,15 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { buildPuzzle, countOf, isOver, linkWords, linksOf, movesFrom, nameOf, play, seededRandom, startGame } from '../game';
+import { countOf, isOver, linkWords, linksOf, movesFrom, nameOf, play, seededRandom, startGame } from '../game';
 import type { Move } from '../game';
 import { historyOf } from '../turns';
+import { puzzleIn } from '../decks';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 
 const { species, symbiosis, decks: [deck] } = buildIndexes([basePack]);
 
 describe('the story of a game', () => {
-  const games = Array.from({ length: 8 }, (_, i) => {
-    const { board } = buildPuzzle(species, symbiosis, deck, `2027-05-${i}`)!;
+  const games = Array.from({ length: 24 }, (_, i) => {
+    const { board } = puzzleIn(deck, species, symbiosis, `2027-05-${i}`)!;
     const random = seededRandom(`turns/${i}`);
     let state = startGame(board);
     const moves: Move[] = [];

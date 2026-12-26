@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { STEP_POINTS, buildPuzzle, foodChains, isOver, movesFrom, nameOf, play, scoreOf, seededRandom, startGame, totalOf } from '../game';
+import { STEP_POINTS, foodChains, isOver, movesFrom, nameOf, play, scoreOf, seededRandom, startGame, totalOf } from '../game';
 import type { GameState, Move } from '../game';
 import { GUIDE_CHAIN, guideBoard } from '../guide';
 import { chainsOfLoss, couldHaveBeen, explainMove, movesOf, partsOf, pointLines, tipFor } from '../points';
+import { puzzleIn } from '../decks';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 
 const { species, symbiosis, decks: [deck] } = buildIndexes([basePack]);
-const puzzles = Array.from({ length: 30 }, (_, i) => buildPuzzle(species, symbiosis, deck, `2027-04-${i}`)!);
+const puzzles = Array.from({ length: 30 }, (_, i) => puzzleIn(deck, species, symbiosis, `2027-04-${i}`)!);
 
 /** Careless games, so that plenty goes wrong as well as right. */
 function randomGame(index: number) {

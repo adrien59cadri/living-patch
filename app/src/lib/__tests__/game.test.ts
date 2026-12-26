@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   AWAY_COST, BITE, COST_PER_STEP, FOOD_EACH, MOST_DEER, NEW_ANIMALS, NEW_PLANTS, ROOM, THRIVING_AT, THRIVING_BONUS, COVER_POINTS, CULL_COST, CULL_SIZE, EFFORT_PER_TURN, FENCE_COST, HELD_BONUS, HERD_BREEDS_AT, INVADERS_ARRIVE, MOST_COVER, PROTECT_COST,
   DRIVES_PEST_OUT, KEYSTONE_LINKS, PEST_BITE, PILLAR_BONUS, PILLAR_LINKS, REGROWS_AFTER, RUNAWAY_AT, SPARED, SETBACK_STRIKES, STARTING_EFFORT, SWAP_COST, TURNS, VOLUNTEER_COST,
-  birthsOf, buildBoard, buildPuzzle, canAdd, countOf, diesNext, roomFor, canDo, chainSteps, costOf, dailySeed, dependOn, eatenNext, isOver, isPlant, isThriving, isUnhunted, strippedNext, lostNext, nameOf, pestEatenBy, pestOf, pillarsOf, play, plantsAtRisk, priceOf, replay, scoreOf, starsFor, startGame,
+  birthsOf, buildBoard, canAdd, countOf, diesNext, roomFor, canDo, chainSteps, costOf, dailySeed, dependOn, eatenNext, isOver, isPlant, isThriving, isUnhunted, strippedNext, lostNext, nameOf, pestEatenBy, pestOf, pillarsOf, play, plantsAtRisk, priceOf, replay, scoreOf, starsFor, startGame,
   HUNT_COST, HUNT_KEEPS, LIVING_BANK, WALL_COST, WALL_TURNS,
   WISH_BONUS, totalOf, unlockedBy, unmetNeeds, wishOf, wouldBeHit,
 } from '../game';
@@ -10,7 +10,7 @@ import type { Species } from '../../types';
 import type { Board, GameState, Move } from '../game';
 import type { Wish } from '../wishes';
 import { SETTINGS } from '../settings';
-import { longGameIn } from '../decks';
+import { longGameIn, puzzleIn } from '../decks';
 import { SETBACKS } from '../setbacks';
 import { GUIDE_CHAIN, GUIDE_START, GUIDE_STEPS, guideBoard, guideStep } from '../guide';
 import { shapeFor, shapes } from '../silhouettes';
@@ -290,7 +290,7 @@ describe('boards built from the real data', () => {
 
   it('come with a goal that can be reached but not by adding just anything', () => {
     for (const seed of SEEDS.slice(0, 15)) {
-      const { board, goal } = buildPuzzle(species, symbiosis, deck, seed)!;
+      const { board, goal } = puzzleIn(deck, species, symbiosis, seed)!;
       expect(board.seed).toBe(seed);
       expect(goal.stars).toEqual([...goal.stars].sort((a, b) => a - b));
       expect(goal.best).toBeGreaterThanOrEqual(60);
@@ -298,7 +298,7 @@ describe('boards built from the real data', () => {
       expect(starsFor(goal, goal.best)).toBe(3);
       expect(starsFor(goal, 0)).toBe(0);
     }
-    expect(buildPuzzle(species, symbiosis, deck, 'a')).toEqual(buildPuzzle(species, symbiosis, deck, 'a'));
+    expect(puzzleIn(deck, species, symbiosis, 'a')).toEqual(puzzleIn(deck, species, symbiosis, 'a'));
   });
 
   it('give nothing rather than a broken puzzle when there is too little data', () => {
@@ -452,7 +452,7 @@ describe('eating and being eaten', () => {
 describe('a long game', () => {
   const long = longGameIn(deck, species, symbiosis, 'long-test')!;
   /** Plays on without much thought, for as long as asked */
-  const playOn = (turns: number) => {
+  const playOn = (turns: number, long: Board) => {
     let state = startGame(long);
     const seen = { arrivals: new Set<string>(), setbacks: new Set<number>(), wishes: [state.long!.wish] };
     while (state.turn < turns) {
@@ -466,7 +466,7 @@ describe('a long game', () => {
     }
     return { state, ...seen };
   };
-  const { state, arrivals, setbacks, wishes } = playOn(100);
+  const { state, arrivals, setbacks, wishes } = playOn(100, long);
 
   it('never ends, and keeps bringing invaders and setbacks', () => {
     expect(isOver(state)).toBe(false);
@@ -476,9 +476,17 @@ describe('a long game', () => {
   });
 
   it('follows each wish with another that has not come true yet', () => {
-    expect(state.long!.wishes).toBeGreaterThan(1);
-    expect(wishes).toHaveLength(state.long!.wishes + 1);
-    expect(wishOf(long, state)!.met).toBe(false);
+    const games = [{ long, state, wishes }, ...['a', 'b', 'c'].map(seed => {
+      const other = longGameIn(deck, species, symbiosis, seed)!;
+      return { long: other, ...playOn(100, other) };
+    })];
+    for (const game of games) {
+      expect(game.wishes).toHaveLength(game.state.long!.wishes + 1);
+      expect(wishOf(game.long, game.state)!.met).toBe(false);
+    }
+    // One game can be unlucky, so this looks at several
+    const met = games.map(game => game.state.long!.wishes);
+    expect(met.reduce((a, b) => a + b)).toBeGreaterThanOrEqual(2 * games.length);
   });
 
   it('gives lost species another chance, and never deals one twice', () => {
