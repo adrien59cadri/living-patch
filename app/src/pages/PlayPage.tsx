@@ -14,6 +14,7 @@ import { ACTION_STYLE } from '../components/game/actionStyle';
 import { AboutSheet } from '../components/game/AboutSheet';
 import { debugLogOf } from '../lib/debugLog';
 import { CopyLog } from '../components/game/CopyLog';
+import { ChapterEnd } from '../components/game/ChapterEnd';
 import { Details } from '../components/game/Details';
 import { Guide } from '../components/game/Guide';
 import { Hand } from '../components/game/Hand';
@@ -188,6 +189,7 @@ function Game({ board, goal, shelf, place, mode }: { board: Board; goal: Goal | 
   return (
     <div ref={top} className={`scroll-mt-[49px] space-y-3 ${started ? 'min-h-[calc(100dvh-49px)]' : ''}`}>
       <ScoreBar board={board} state={state} goal={goal} total={total} best={best} gain={last?.gain ?? null} />
+      {over && state.long && !watching && <ChapterEnd board={board} state={state} justFinished={last !== null} onGoOn={() => move({ type: 'goOn' })} />}
       {preferences.betaViews && (
         <ViewTabs view={view} onChange={next => {
           setView(next);
@@ -262,7 +264,7 @@ function Game({ board, goal, shelf, place, mode }: { board: Board; goal: Goal | 
         )
         : over && goal
         ? <Result board={board} state={state} goal={goal} moves={records} details={details} best={best} justFinished={last !== null} onAgain={restart} />
-        : (
+        : !over && (
           <Hand
             board={board}
             state={state}

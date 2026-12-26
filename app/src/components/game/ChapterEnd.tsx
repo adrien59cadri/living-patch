@@ -1,0 +1,62 @@
+import { useEffect, useRef } from 'react';
+import { POND_COST, STANDS_AFTER, chainSteps, linksOf, nameOf, scoreOf } from '../../lib/game';
+import type { Board, GameState } from '../../lib/game';
+import { listed } from '../../lib/points';
+
+interface Props {
+  board: Board;
+  state: GameState;
+  /** True when the turn that ended the chapter was just played */
+  justFinished: boolean;
+  onGoOn: () => void;
+}
+
+/** The end of a long game's first chapter. The player can leave it at that, or go on. */
+export function ChapterEnd({ board, state, justFinished, onGoOn }: Props) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    // The page scrolls to the top after each turn, where this is
+    if (justFinished) heading.current?.focus({ preventScroll: true });
+  }, [justFinished]);
+
+  const { patch, long } = state;
+  const animals = patch.filter(id => board.needs.has(id)).length;
+  const { links } = scoreOf(board, patch, state);
+  const longest = Math.max(...chainSteps(board, patch).values()) + 1;
+  const mostLinked = patch.map(id => ({ id, links: linksOf(board, patch, id).length })).sort((a, b) => b.links - a.links).slice(0, 3).map(({ id }) => nameOf(board, id));
+  const facts: [string, string | number][] = [
+    ['Animals', animals],
+    ['Plants', patch.length - animals],
+    ['Links between them', links],
+    ['Longest food chain', `${longest} species`],
+    ['Wishes that came true', long!.wishes],
+    ['Setbacks it held against', long!.weathered],
+    ['Losses along the way', state.lost.length],
+  ];
+  const newLife = board.pondLife!.length;
+  return (
+    <section aria-label="End of the chapter" className="space-y-3 rounded-xl border border-emerald-700 bg-white p-4 text-sm text-stone-800">
+      <div className="text-center">
+        <p aria-hidden="true" className="text-4xl">🌳</p>
+        <h2 ref={heading} tabIndex={-1} className="mt-1 text-2xl font-bold text-stone-900 outline-none">Your patch stands on its own</h2>
+        <p>{state.turn} turns ago there were {board.start.length} plants here. Now {patch.length} species live together, and none has been lost for {STANDS_AFTER} turns.</p>
+      </div>
+      <dl className="mx-auto max-w-sm">
+        {facts.map(([what, value]) => (
+          <div key={what} className="flex justify-between border-t border-stone-200 py-1 first:border-t-0">
+            <dt>{what}</dt><dd className="font-semibold text-stone-900">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mx-auto max-w-sm"><strong>At the heart of it:</strong> {listed(mostLinked)}, with the most links of all.</p>
+      <div className="mx-auto max-w-sm space-y-2 rounded-lg bg-emerald-50 p-3">
+        <p>
+          <strong>You can stop here, proud of it.</strong> Or go on with the same patch.{' '}
+          {newLife > 0 ? `In chapter 2 you can dig a pond for ${POND_COST} effort, which brings ${newLife} species that had no place here before.` : 'Wishes, invaders and setbacks keep coming.'}
+        </p>
+        <button onClick={onGoOn} className="w-full rounded-lg bg-emerald-700 px-3 py-2.5 font-medium text-white hover:bg-emerald-800">Go on to chapter 2</button>
+      </div>
+      <p className="text-center text-xs text-stone-600">To begin again on new land, use New game at the top.</p>
+    </section>
+  );
+}

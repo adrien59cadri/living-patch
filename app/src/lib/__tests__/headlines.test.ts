@@ -12,7 +12,7 @@ const board = longGameIn(decks[0], species, symbiosis, 'headlines')!;
 describe('the headlines of a turn', () => {
   const turns: [GameState, GameState][] = [];
   let state = startGame(board);
-  while (state.turn < 50) {
+  while (state.turn < 50 && !state.long!.stood) {
     const card = state.row.find(id => canAdd(board, state, id));
     const move: Move = card ? { type: 'add', id: card } : { type: 'end' };
     const next = play(board, state, move);

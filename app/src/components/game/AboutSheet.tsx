@@ -25,7 +25,7 @@ export function AboutSheet({ board, state, id, over, onClose, onAdd, children }:
   const name = nameOf(board, id);
   const offered = !over && state.row.includes(id);
   const playable = offered && canAdd(board, state, id);
-  const cost = costOf(board, state.patch, id);
+  const cost = costOf(board, state, id);
   const tooDear = offered && !playable && canLive(board, state, id);
   const why = [
     cost.step === 0 ? '1 for a plant or fungus' : `1, and ${COST_PER_STEP * cost.step} for its place in the food chain`,

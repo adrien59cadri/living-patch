@@ -97,7 +97,7 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd }: Props) {
       <ul className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1">
         {state.row.map(id => {
           const playable = canAdd(board, state, id);
-          const cost = costOf(board, state.patch, id).total;
+          const cost = costOf(board, state, id).total;
           const tooDear = !playable && canLive(board, state, id);
           const name = nameOf(board, id);
           return (

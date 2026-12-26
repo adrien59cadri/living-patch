@@ -53,7 +53,8 @@ export function headlinesOf(board: Board, before: GameState, after: GameState): 
   const thinner = after.patch.filter(id => isPlant(board.speciesById.get(id)!) && countOf(board, after, id) < countOf(board, before, id)).map(name);
   const thinned: Headline[] = thinner.length > 0 && nearlyGone.length === 0 ? [{ icon: '📉', tone: 'calm', text: `Fewer ${listed(thinner)} than before` }] : [];
 
-  const all = [...losses, ...arrived, ...nearlyGone, ...wish, ...arrivals, ...weathered, ...beaten, ...spread, ...thinned];
+  const stands: Headline[] = after.long?.stood === after.turn && !before.long!.stood ? [{ icon: '🌳', tone: 'good', text: 'Your patch stands on its own' }] : [];
+  const all = [...stands, ...losses, ...arrived, ...nearlyGone, ...wish, ...arrivals, ...weathered, ...beaten, ...spread, ...thinned];
   if (all.length === 0) {
     const grew = after.patch.filter(id => countOf(board, after, id) > countOf(board, before, id)).length;
     return [{ icon: '🌱', tone: 'calm', text: `A quiet turn${grew > 0 ? `: ${grew} species grew in number` : ''}` }];

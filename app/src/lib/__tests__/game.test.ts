@@ -308,19 +308,19 @@ describe('boards built from the real data', () => {
 
 describe('the cost of a species', () => {
   it('rises up the food chain, and falls when there is more to eat', () => {
-    expect(costOf(small, ['aster'], 'oak').total).toBe(1);
-    expect(costOf(small, ['oak'], 'vole').total).toBe(1 + COST_PER_STEP);
+    expect(costOf(small, { patch: ['aster'] }, 'oak').total).toBe(1);
+    expect(costOf(small, { patch: ['oak'] }, 'vole').total).toBe(1 + COST_PER_STEP);
     // Endangered, so 1 more
-    expect(costOf(small, ['oak', 'vole'], 'owl').total).toBe(2 + 2 * COST_PER_STEP);
+    expect(costOf(small, { patch: ['oak', 'vole'] }, 'owl').total).toBe(2 + 2 * COST_PER_STEP);
     const richer: Board = { ...small, needs: new Map([['vole', [{ kind: 'food', phrase: 'finds food in', providers: ['oak', 'aster'] }]]]) };
-    expect(costOf(richer, ['oak', 'aster'], 'vole').total).toBe(COST_PER_STEP);
+    expect(costOf(richer, { patch: ['oak', 'aster'] }, 'vole').total).toBe(COST_PER_STEP);
   });
 
   it('is higher for a species from another kind of land', () => {
     const from = (habitat: Species['habitat']) => ({
       ...small, speciesById: new Map([...small.speciesById].map(([id, s]) => [id, { ...s, habitat }])),
     });
-    const extra = (board: Board, id: string) => costOf(board, ['aster', 'oak'], id).total - costOf(small, ['aster', 'oak'], id).total;
+    const extra = (board: Board, id: string) => costOf(board, { patch: ['aster', 'oak'] }, id).total - costOf(small, { patch: ['aster', 'oak'] }, id).total;
     expect([extra(from(['pond']), 'oak'), extra(from(['pond']), 'vole')]).toEqual([AWAY_COST.plant, AWAY_COST.animal]);
     expect(extra(from(['pond', 'meadow']), 'vole')).toBe(0);
   });
@@ -458,7 +458,7 @@ describe('a long game', () => {
     while (state.turn < turns) {
       const card = state.row.find(id => canAdd(long, state, id));
       const pull = long.invaders.map((i): Move => ({ type: 'pull', id: i.species.id })).find(m => canDo(long, state, m));
-      const move: Move = pull ?? (state.herd >= 3 && canDo(long, state, { type: 'cull' }) ? { type: 'cull' } : card ? { type: 'add', id: card } : end);
+      const move: Move = isOver(state) ? { type: 'goOn' } : pull ?? (state.herd >= 3 && canDo(long, state, { type: 'cull' }) ? { type: 'cull' } : card ? { type: 'add', id: card } : end);
       state = play(long, state, move);
       Object.keys(state.cover).forEach(id => seen.arrivals.add(id));
       seen.setbacks.add(state.long!.strikes);

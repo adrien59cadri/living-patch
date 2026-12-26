@@ -138,8 +138,10 @@ function noteOn(board: Board, before: GameState, after: GameState, move: Move): 
     case 'hunt': return `The hunt takes deer every turn until ${HUNT_KEEPS} are left`;
     case 'volunteer': return `You now gain ${incomeOf(board, after)} effort a turn`;
     case 'protect': return setbackOf(board, before).setback.protect!.done.replace(/\.$/, '');
+    case 'pond': return `Pond life feels at home now${board.pondLife!.length > 0 ? `, and ${board.pondLife!.length} new species are among your cards` : ''}`;
+    case 'goOn': return 'The land has room for more now';
     case 'swap': return 'All cards swapped for new ones';
-    case 'end': return isOver(after) ? 'The game is over' : `You gained ${incomeOf(board, before)} effort${bornLine(board, before, after)}`;
+    case 'end': return isOver(after) && !after.long ? 'The game is over' : `You gained ${incomeOf(board, before)} effort${bornLine(board, before, after)}`;
   }
 }
 
@@ -177,6 +179,8 @@ function titleOf(board: Board, move: Move, before: GameState): string {
     case 'hunt': return 'Arranged a yearly hunt';
     case 'volunteer': return 'Invited volunteers';
     case 'protect': return setbackOf(board, before).setback.protect!.label;
+    case 'pond': return 'Dug a pond';
+    case 'goOn': return 'Went on to the second chapter';
     case 'swap': return 'Swapped all cards';
     case 'end': return 'End of the turn';
   }

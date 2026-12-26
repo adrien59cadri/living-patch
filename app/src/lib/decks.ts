@@ -28,13 +28,14 @@ function linksIn(deck: Deck, symbiosis: Symbiosis[]): Symbiosis[] {
 
 /** A game without an end, played with more of the deck. */
 export function longGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string, rules = LONG_RULES): Board | null {
-  const board = buildBoard(speciesIn(deck, species), linksIn(deck, symbiosis), deck, seed, true);
+  const board = buildBoard(speciesIn(deck, species), linksIn(deck, symbiosis), deck, seed, true, rules);
   return board && { ...board, rules };
 }
 
 /** A long game in which the player only plants, and animals come by themselves. Being tried out */
 export function wildGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string, rules = LONG_RULES): Board | null {
-  const board = longGameIn(deck, species, symbiosis, seed, rules);
+  // No chapters here yet: simulated players never got as far as an ending
+  const board = longGameIn(deck, species, symbiosis, seed, Math.min(rules, 2));
   return board && { ...board, animalsCome: true };
 }
 

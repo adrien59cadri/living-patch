@@ -29,5 +29,7 @@ Grades are explained in the [README](README.md). **Read** says what we based it 
 | K23 | Sweeney and others 2004, [forest beside streams](https://doi.org/10.1073/pnas.0405895101) | 16 streams, wooded and cleared parts | A | Abstract |
 | K24 | Koenig and others 2013, [birds after the ash borer](https://doi.org/10.1007/s10530-013-0435-x), Michigan | Bird counts by volunteers, compared with five other cities | A | Abstract |
 | K25 | Philadelphia Parks and Recreation, [deer in city parks](https://allegheny-saf.squarespace.com/s/15-Urban-Restoration_Helms-Witmer-edits-copy-2.pdf) | 129 deer per square mile in Pennypack Park in 2000, 86 in 2016. How they were counted is not said | C | Slides |
+| K26 | Brown and others 2012, [amphibians in created and restored wetlands](https://doi.org/10.1155/2012/989872) | Review of published studies. In 89%, as many or more amphibians as in natural wetlands. Species differ | A | Abstract |
+| K27 | Penn State Extension, [backyard ponds](https://extension.psu.edu/water-for-wildlife-bird-baths-and-backyard-ponds) | Advice, no data given: no fish in a pond meant for amphibians | C | Key passages |
 
 Still to read: Horsley, Stout and deCalesta 2003 (four herd sizes over ten years, PA) and Abrams and Johnson 2012 ([Valley Forge fences](https://doi.org/10.3159/torrey-d-11-00075.1)). Both could settle how black cherry and oaks respond.

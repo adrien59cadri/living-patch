@@ -33,7 +33,7 @@ export function debugLogOf(board: Board, state: GameState, code: GameCode): stri
     `Next setback: ${setback.name}, turn ${strikes}${state.isProtected ? ', protected' : ''}`,
     `Invaders: ${list(Object.entries(state.cover).map(([id, n]) => `${nameOf(board, id)} ${n}`))}`,
     ...(wish ? [`Wish: ${wish.text}, ${wish.progress}`] : []),
-    `On offer: ${list(state.row.map(id => `${nameOf(board, id)} (${canLive(board, state, id) ? `costs ${costOf(board, state.patch, id).total}` : 'cannot live here yet'})`))}`,
+    `On offer: ${list(state.row.map(id => `${nameOf(board, id)} (${canLive(board, state, id) ? `costs ${costOf(board, state, id).total}` : 'cannot live here yet'})`))}`,
     `Lost and not back: ${list(lost.map(id => `${nameOf(board, id)} (${where(id)})`))}`,
     `Patch: ${list(state.patch.map(id => `${nameOf(board, id)} ${countOf(board, state, id)}`))}`,
     '',
