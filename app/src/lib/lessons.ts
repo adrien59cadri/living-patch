@@ -21,6 +21,8 @@ export const LESSONS: Record<LessonId, Lesson> = {
       'Deer eat some plants far more than others. Where there are many deer, young oaks and wildflowers struggle to grow back.',
       'In the Pennypack valley, the Pennypack Trust fences deer out of gaps in the woods and old fields. Pennsylvania also allows extra hunting where forests can\'t grow back.',
       'Coyotes do eat fawns, but in the East they do not lower deer numbers by themselves.',
+      'Foresters pile logging brush into tall walls that keep deer out while young trees grow, an idea developed at Cornell.',
+      'Some parks arrange a hunt every year. Philadelphia has run one that included Pennypack Park.',
     ],
     game: 'How many deer there are, how fast they increase and what they cost you are game rules, not measurements.',
     sources: [
@@ -28,6 +30,8 @@ export const LESSONS: Record<LessonId, Lesson> = {
       { title: 'Pennsylvania DCNR: deer management', url: 'https://www.pa.gov/agencies/dcnr/conservation/wildlife-biodiversity/biodiversity-managament/deer-management.html' },
       { title: 'Rutgers: plants rated by deer resistance', url: 'https://extension.rutgers.edu/deer-resistant-plants' },
       { title: 'Penn State: coyotes and deer', url: 'https://www.psu.edu/news/research/story/research-indicates-coyote-predation-deer-east-manageable' },
+      { title: 'Cornell: slash walls', url: 'https://cals.cornell.edu/news/2025/10/slash-walls-prevent-deer-impacts-forest-regeneration' },
+      { title: 'Northeast Times, 2015: deer management in city parks', url: 'https://northeasttimes.com/2015/04/24/deer-management-program-helps-control-overpopulation' },
     ],
   },
   invasive: {
@@ -82,9 +86,16 @@ export const LESSONS: Record<LessonId, Lesson> = {
     real: [
       'Flooding and eroding banks are known problems along Pennypack Creek.',
       'Plants that belong by the water cope with floods better than others.',
+      'Cuttings of black willow and dogwood root into the bank and help stop it washing away. On a bank that is eroding badly, plants may not be enough on their own.',
+      'Trees and shrubs along streams also slow water running off the land.',
     ],
-    game: 'A real flood spares some dry-land plants and harms some creekside ones. Here it goes by where each plant grows.',
-    sources: [{ title: 'Pennypack Creek study, Temple University', url: 'https://tyler.temple.edu/sites/tyler/files/p/PPCreek_ExecSum.pdf' }],
+    game: 'A real flood spares some dry-land plants and harms some creekside ones. Here it goes by where each plant grows. Three kinds of bank-holding trees or shrubs stop any flood at once; real roots take years, and the list of which plants count is the game\'s own.',
+    sources: [
+      { title: 'Pennypack Creek study, Temple University', url: 'https://tyler.temple.edu/sites/tyler/files/p/PPCreek_ExecSum.pdf' },
+      { title: 'Penn State Extension: live staking', url: 'https://extension.psu.edu/live-staking-a-how-to-guide' },
+      { title: 'Penn State Extension: streambank stabilization', url: 'https://extension.psu.edu/streambank-stabilization' },
+      { title: 'Pennsylvania DCNR: streamside buffers', url: 'https://www.dcnr.pa.gov/GoodNatured/Pages/Article.aspx?post=79' },
+    ],
   },
   drought: {
     icon: '☀️',

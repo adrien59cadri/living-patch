@@ -27,6 +27,8 @@ A daily game is 16 turns and about 40 decisions. For the one without an end, see
    | New cards | 1 | Replaces all five |
    | Reduce the herd | 3 | Two fewer deer |
    | Fence a plant | 1 | Deer can't reach it for the rest of the game |
+   | Build a brush wall | 4 | Deer can't reach any plant for 4 turns, then it rots |
+   | Arrange a yearly hunt | 7 | Once. Each turn it takes up to two deer, until two are left. Counts as reducing the herd |
    | Pull out an invasive plant | 2, then 1 more for each step it has spread | Removes it |
    | Get ready for a flood or a drought | 3 | It does no harm, but there is no bonus |
    | Invite volunteers | 6, then 9, then 12 | 1 more effort every turn |
@@ -135,9 +137,12 @@ Each patch has one, late in the game, on top of the deer and the invaders. It is
 
 - **Protecting costs 3 effort and gives up the 10-point bonus.** It is the safe choice; a patch that holds by itself is the better one.
 - Animals are never hit directly. They leave when what they need is gone.
+- **A living bank stops any flood**: three kinds of trees or shrubs marked `holds_banks`. There is nothing to buy, the 10-point bonus is kept, and in the long game it works every time. So there are two answers to a flood: logs now, or planting ahead.
 
 **Where the facts come from**
 - **Flood and drought** use `habitat` from the dataset. Simplified: a real flood or drought harms some of these plants and spares others.
+- **Living bank**: Penn State Extension describes [live stakes](https://extension.psu.edu/live-staking-a-how-to-guide) of black willow and dogwood holding banks, and notes a planted buffer [may not be enough alone](https://extension.psu.edu/streambank-stabilization). Which other species hold banks, and that three kinds are enough, are game rules.
+- **Brush wall and yearly hunt**: [slash walls](https://cals.cornell.edu/news/2025/10/slash-walls-prevent-deer-impacts-forest-regeneration) from Cornell, and [managed hunts in Philadelphia parks](https://northeasttimes.com/2015/04/24/deer-management-program-helps-control-overpopulation) (a 2015 report; whether it still runs is not checked). How long a wall lasts and what both cost are game rules.
 - **What deer eat**: first their favourites, marked `deer_damage` in the pack, then any plant the dataset says white-tailed deer eat. Favourites are the plants rated C or D in [Rutgers bulletin E271](https://extension.rutgers.edu/deer-resistant-plants), from northern New Jersey. Black cherry is left out; `pack-tools/README.md` says why.
 - **They happen here**: flooding and bank erosion in the [Pennypack Creek study](https://tyler.temple.edu/sites/tyler/files/p/PPCreek_ExecSum.pdf), a [drought watch in the southeast of the state](https://www.weather.gov/media/phi/DGT/DGT_PHI_11012024.pdf) in autumn 2024, and [two decades of planting trees among deer](https://er.uwpress.org/content/30/1/59) in the Pennypack Preserve. The Pennypack Trust [fences deer out](https://storymaps.arcgis.com/stories/93717060116148d58b0f277366603ce2) of gaps and old fields, and [volunteers clear invasive plants](https://6abc.com/post/earth-day-trees-nature-forest/10495848/) there. The state reduces herds with [extra hunting permits](https://www.pa.gov/agencies/dcnr/conservation/wildlife-biodiversity/biodiversity-managament/deer-management.html) where forests can't grow back.
 - **Simplified**: numbers of deer, how fast they increase and what things cost are game rules, not measurements. White-tailed deer is not a card, because it is the herd
@@ -225,6 +230,9 @@ Chosen because it is easy to keep consistent, needs no artist, and loads fast on
 3. **Simple shapes in code** for everything else, such as land, effort and setbacks.
 
 Not done yet: land shapes behind the web, shapes in place of the emoji for land and setbacks.
+
+## Seeing where points came from
+After a move, the species and links that earned points are lit violet in the patch, with the points on the species. Tapping a score line shows that line alone. Threatened species carry a star at all times.
 
 ## Keeping it varied
 `app/src/lib/__tests__/gameVariety.test.ts` plays 120 days of real puzzles. Run it with `cd app && npx vitest run gameVariety`; it prints the numbers.

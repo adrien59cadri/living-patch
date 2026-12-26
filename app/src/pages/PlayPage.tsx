@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDataset } from '../hooks/useDataset';
 import {
-  EATERS_PER_MEAL, LONG_INVADER_EVERY, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, RUNAWAY_AT, RUNAWAY_BITE,
+  EATERS_PER_MEAL, HUNT_COST, HUNT_KEEPS, LIVING_BANK, WALL_COST, WALL_TURNS, LONG_INVADER_EVERY, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, RUNAWAY_AT, RUNAWAY_BITE,
   AWAY_COST, BITE, COST_PER_STEP, FOOD_EACH, NEW_ANIMALS, NEW_PLANTS, ROOM, ROOM_AWAY, THRIVING_AT, THRIVING_BONUS, COVER_POINTS, CULL_COST, CULL_SIZE, DRIVES_PEST_OUT, EFFORT_PER_TURN, FENCE_COST, HELD_BONUS, HERD_EATS, PROTECT_COST,
   KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, REGROWS_AFTER, STARTING_EFFORT, STEP_POINTS, SWAP_COST, THREATENED_BONUS, TURNS, VOLUNTEER_COST, WISH_BONUS,
   canDo, chainSteps, dailySeed, isOver, nameOf, play, priceOf, replay, startGame, totalOf,
@@ -85,6 +85,20 @@ function Game({ board, goal, shelf }: { board: Board; goal: Goal | null; shelf: 
   const { state } = game;
   const records = useMemo(() => movesOf(board, game.moves, board.isLong ? LONG_LOG : Infinity), [board, game.moves]);
   const latest = game.moves.length > 0 && !undone ? records[records.length - 1] : null;
+  // The score line the player tapped, to see it alone in the patch. A new move starts over
+  const [picked, setPicked] = useState<number | null>(null);
+  const shownLines = latest ? latest.lines.filter((l, i) => (picked === null ? (l.points ?? 0) > 0 : i === picked)) : [];
+  const litMarks = shownLines.flatMap(l => (l.marks ? [l.marks] : []));
+  const earned = new Map<string, number>();
+  for (const { marks, points } of shownLines) {
+    if (marks?.on && points) earned.set(marks.on, (earned.get(marks.on) ?? 0) + points);
+  }
+  const web = useRef<HTMLDivElement>(null);
+  const pick = (line: number | null) => {
+    setPicked(line);
+    setSelected(null);
+    if (line !== null) web.current?.scrollIntoView({ block: 'nearest' });
+  };
   const top = useRef<HTMLDivElement>(null);
   const over = isOver(state);
   const total = totalOf(board, state);
@@ -115,6 +129,7 @@ function Game({ board, goal, shelf }: { board: Board; goal: Goal | null; shelf: 
     setGame({ state: next, moves });
     setLast({ fresh, gain: { points: after - total, label: after > total || next.long ? label : null, key: moves.length } });
     setSelected(null);
+    setPicked(null);
     setUndone(false);
     shelf.save(moves);
     setBest(shelf.saveBest(next));
@@ -128,6 +143,7 @@ function Game({ board, goal, shelf }: { board: Board; goal: Goal | null; shelf: 
     setGame({ state, moves });
     setLast({ fresh: null, gain: { points: 0, label: null, key: -1 } });
     setSelected(null);
+    setPicked(null);
     setUndone(true);
     shelf.save(moves);
   };
@@ -136,6 +152,7 @@ function Game({ board, goal, shelf }: { board: Board; goal: Goal | null; shelf: 
     setGame({ state: startGame(board), moves: [] });
     setLast(null);
     setSelected(null);
+    setPicked(null);
     shelf.save([]);
   };
 
@@ -145,13 +162,15 @@ function Game({ board, goal, shelf }: { board: Board; goal: Goal | null; shelf: 
       {(latest || undone) && (
         <section aria-label="Last move" aria-live="polite" className="rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm text-stone-800">
           {latest
-            ? <MovePoints record={latest} showTurn undo={last && !over && <button onClick={undo} className={`${ACTION_STYLE} px-3 py-1`}>Undo</button>} />
+            ? <MovePoints record={latest} showTurn picked={picked} onPick={pick} undo={last && !over && <button onClick={undo} className={`${ACTION_STYLE} px-3 py-1`}>Undo</button>} />
             : <p>Move taken back.</p>}
         </section>
       )}
       <WishLine board={board} state={state} onRead={setReading} />
       {!over && <Land board={board} state={state} onMove={move} />}
-      <WebView board={board} state={state} fresh={last?.fresh ?? null} selected={shown} onSelect={setSelected} />
+      <div ref={web}>
+        <WebView board={board} state={state} fresh={last?.fresh ?? null} selected={shown} onSelect={setSelected} lit={litMarks} points={earned} />
+      </div>
 
       {shown ? (
         <div aria-live="polite" className="rounded-lg bg-stone-100 p-3 text-sm text-stone-800">
@@ -318,7 +337,8 @@ export default function PlayPage() {
             <ul className="list-disc pl-5">
               <li>
                 <strong>Deer</strong> breed faster the more there are. From {HERD_EATS[0]} deer they eat {BITE} of a plant each turn, from {HERD_EATS[1]} from two plants,
-                starting with those they like best. Reduce the herd by {CULL_SIZE} for {CULL_COST}, or tap a plant to fence it for {FENCE_COST}.
+                starting with those they like best. Reduce the herd by {CULL_SIZE} for {CULL_COST}, or tap a plant to fence it for {FENCE_COST}. A brush
+                wall ({WALL_COST}) keeps them off everything for {WALL_TURNS} turns. A yearly hunt ({HUNT_COST}) is arranged once and takes deer every turn until {HUNT_KEEPS} are left.
               </li>
               <li>
                 <strong>Invaders</strong> come twice. <strong>Invasive plants</strong> smother certain plants and spread each turn, and the longer you wait the more
@@ -330,7 +350,8 @@ export default function PlayPage() {
                 spread, unless an animal here eats them: one holds them, {DRIVES_PEST_OUT} drive them out. Without their tree they never settle.
               </li>
               <li>
-                <strong>A setback</strong> comes once, late in the game. You can stop a flood or a drought for {PROTECT_COST}.
+                <strong>A setback</strong> comes once, late in the game. You can stop a flood or a drought for {PROTECT_COST}. Against a flood you can
+                instead plant a living bank: {LIVING_BANK} kinds of streamside trees or shrubs such as black willow or buttonbush. It costs no more than the plants, keeps the bonus, and stays.
                 <ul className="mt-1 list-none space-y-1">
                   {Object.values(SETBACKS).map(({ id, icon, name, does }) => <li key={id}>{icon} <strong>{name}</strong>: {does}.</li>)}
                 </ul>

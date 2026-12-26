@@ -67,6 +67,14 @@ export const FENCE_COST = 1;
 export const CULL_COST = 3;
 export const CULL_SIZE = 2;
 export const PROTECT_COST = 3;
+/** This many kinds of bank-holding trees and shrubs make a living bank, which stops any flood */
+export const LIVING_BANK = 3;
+/** A wall of piled brush keeps deer off every plant for this many turns, then rots */
+export const WALL_COST = 4;
+export const WALL_TURNS = 4;
+/** A yearly hunt is arranged once. Each turn it takes up to CULL_SIZE deer, until this many are left */
+export const HUNT_COST = 7;
+export const HUNT_KEEPS = 2;
 /** The first group of volunteers, and how much more each next one takes to organise */
 export const VOLUNTEER_COST = 6;
 export const VOLUNTEER_COST_RISES = 3;
@@ -205,6 +213,10 @@ export interface GameState {
   regrowing: Record<string, { back: number; planted: number }>;
   /** Plants the deer can't reach */
   fenced: string[];
+  /** The turn at which the brush wall has rotted. 0 when there never was one */
+  wallUntil: number;
+  /** True once a yearly hunt is arranged */
+  isHunted: boolean;
   /** Each adds 1 effort a turn */
   volunteers: number;
   lost: Loss[];
@@ -222,7 +234,7 @@ export interface GameState {
 
 export type Move =
   | { type: 'add' | 'pull' | 'fence'; id: string }
-  | { type: 'swap' | 'cull' | 'volunteer' | 'protect' | 'end' };
+  | { type: 'swap' | 'cull' | 'wall' | 'hunt' | 'volunteer' | 'protect' | 'end' };
 
 export interface Loss {
   id: string;
@@ -562,6 +574,8 @@ export function startGame(board: Board): GameState {
     cover: {},
     regrowing: {},
     fenced: [],
+    wallUntil: 0,
+    isHunted: false,
     volunteers: 0,
     lost: [],
     isProtected: false,
@@ -889,8 +903,15 @@ function mostUsedPlant(board: Board, patch: string[]): string | null {
   return worst;
 }
 
+/** The trees and shrubs here that hold the stream bank */
+export const bankOf = (board: Board, patch: string[]) => patch.filter(id => board.speciesById.get(id)!.holds_banks);
+/** True when enough of them stand together to stop a flood */
+export const hasLivingBank = (board: Board, patch: string[]) => bankOf(board, patch).length >= LIVING_BANK;
+export const isWalled = (state: GameState) => state.turn < state.wallUntil;
+
 /** The plants the setback would take from this patch, if nothing is done to stop it. */
-export function plantsAtRisk(board: Board, patch: string[], { hits } = board.setback): string[] {
+export function plantsAtRisk(board: Board, patch: string[], { id, hits } = board.setback): string[] {
+  if (id === 'flood' && hasLivingBank(board, patch)) return [];
   if (hits) return patch.filter(id => isPlant(board.speciesById.get(id)!) && hits(board.speciesById.get(id)!));
   const plant = mostUsedPlant(board, patch);
   return plant ? [plant] : [];
@@ -902,7 +923,9 @@ export const isExposed = (board: Board, state: GameState) => state.turn < setbac
 /** True for a plant that the coming setback is known to take. */
 export function wouldBeHit(board: Board, state: GameState, id: string): boolean {
   const species = board.speciesById.get(id)!;
-  return isExposed(board, state) && isPlant(species) && !!setbackOf(board, state).setback.hits?.(species);
+  const { setback } = setbackOf(board, state);
+  if (setback.id === 'flood' && hasLivingBank(board, state.patch)) return false;
+  return isExposed(board, state) && isPlant(species) && !!setback.hits?.(species);
 }
 
 export const incomeOf = (state: GameState) => EFFORT_PER_TURN + state.volunteers;
@@ -914,8 +937,14 @@ export function priceOf(board: Board, state: GameState, move: Move): number | nu
     case 'pull': return state.cover[move.id] > 0 && !board.invaders.find(i => i.species.id === move.id)?.pest ? pullCost(state.cover[move.id]) : null;
     case 'fence': return state.patch.includes(move.id) && board.browsed.has(move.id) && !state.fenced.includes(move.id) ? FENCE_COST : null;
     case 'cull': return state.herd > 0 ? CULL_COST : null;
+    case 'wall': return state.herd > 0 && !isWalled(state) ? WALL_COST : null;
+    case 'hunt': return !state.isHunted ? HUNT_COST : null;
     case 'volunteer': return state.volunteers < MOST_VOLUNTEERS ? VOLUNTEER_COST + state.volunteers * VOLUNTEER_COST_RISES : null;
-    case 'protect': return setbackOf(board, state).setback.protect && isExposed(board, state) ? PROTECT_COST : null;
+    case 'protect': {
+      const { id, protect } = setbackOf(board, state).setback;
+      const isDone = id === 'flood' && hasLivingBank(board, state.patch);
+      return protect && !isDone && isExposed(board, state) ? PROTECT_COST : null;
+    }
     case 'swap': return state.row.length > 0 ? SWAP_COST : null;
     case 'end': return 0;
   }
@@ -931,6 +960,7 @@ export const appetiteOf = (herd: number) => HERD_EATS.filter(size => herd >= siz
 
 /** The plants deer eat at the end of this turn: those they like best first, then the most recently planted. */
 export function eatenNext(board: Board, state: GameState): string[] {
+  if (isWalled(state)) return [];
   return state.patch
     .filter(id => board.browsed.has(id) && !state.fenced.includes(id))
     .reverse()
@@ -1082,6 +1112,11 @@ export function play(board: Board, state: GameState, move: Move): GameState {
       next.herd = Math.max(0, state.herd - CULL_SIZE);
       next.culls = state.culls + 1;
       break;
+    case 'wall': next.wallUntil = state.turn + WALL_TURNS; break;
+    case 'hunt':
+      next.isHunted = true;
+      next.culls = state.culls + 1;
+      break;
     case 'volunteer': next.volunteers = state.volunteers + 1; break;
     case 'protect': next.isProtected = true; break;
   }
@@ -1157,7 +1192,13 @@ function endTurn(board: Board, state: GameState): GameState {
     next.herdBirths = births % HERD_BREEDS_AT;
   }
 
+  if (state.isHunted) next.herd = Math.max(Math.min(next.herd, HUNT_KEEPS), next.herd - CULL_SIZE);
+  if (isWalled(state) && !isWalled(next)) next.news = [...next.news, 'The brush wall has rotted away.'];
+
   const { setback, strikes } = setbackOf(board, state);
+  if (next.turn === strikes && setback.id === 'flood' && !next.isProtected && hasLivingBank(board, next.patch)) {
+    next.news = [...next.news, 'The roots of your living bank held, so the flood washed nothing away.'];
+  }
   if (next.turn === strikes && next.isProtected) {
     next.news = [...next.news, `${setback.name} came, and did no harm.`];
   } else if (next.turn === strikes) {
@@ -1223,7 +1264,7 @@ export function movesFrom(board: Board, state: GameState): Move[] {
     ...state.row.map((id): Move => ({ type: 'add', id })),
     ...board.invaders.map((i): Move => ({ type: 'pull', id: i.species.id })),
     ...eatenNext(board, state).map((id): Move => ({ type: 'fence', id })),
-    { type: 'cull' }, { type: 'volunteer' }, { type: 'protect' }, { type: 'swap' },
+    { type: 'cull' }, { type: 'wall' }, { type: 'hunt' }, { type: 'volunteer' }, { type: 'protect' }, { type: 'swap' },
   ];
   return all.filter(move => canDo(board, state, move));
 }
@@ -1232,7 +1273,9 @@ export function movesFrom(board: Board, state: GameState): Move[] {
 function promise(board: Board, state: GameState, total: number): number {
   const left = TURNS - state.turn;
   const wish = wishOf(board, state)?.met && left > 0 ? WISH_BONUS * 0.8 : 0;
-  return total + wish + Math.min(left * 2, state.effort) * 0.8 + state.volunteers * left * 0.9 - Math.max(0, state.herd - 1) * Math.min(left, 6) * 0.35;
+  // A wall or a hunt holds the deer off for some of the turns to come
+  const harm = state.isHunted ? Math.min(1, left) : Math.max(0, Math.min(left, 6) - Math.max(0, state.wallUntil - state.turn));
+  return total + wish + Math.min(left * 2, state.effort) * 0.8 + state.volunteers * left * 0.9 - Math.max(0, state.herd - 1) * harm * 0.35;
 }
 
 /** Actions in one turn that the search looks at */
@@ -1242,7 +1285,7 @@ const MOST_ACTIONS = 5;
 export function bestGame(board: Board, from: GameState, width: number): GameState {
   type Entry = { state: GameState; worth: number };
   const best = (entries: Iterable<Entry>, count: number) => [...entries].sort((a, b) => b.worth - a.worth).slice(0, count);
-  const keyOf = (s: GameState) => [[...s.patch].sort(), s.row, s.effort, s.herd, Object.entries(s.cover), JSON.stringify(s.count), s.herdBirths, JSON.stringify(s.regrowing), s.fenced, s.volunteers, s.isProtected, s.held, wishOf(board, s)?.met].join('|');
+  const keyOf = (s: GameState) => [[...s.patch].sort(), s.row, s.effort, s.herd, Object.entries(s.cover), JSON.stringify(s.count), s.herdBirths, JSON.stringify(s.regrowing), s.fenced, s.wallUntil, s.isHunted, s.volunteers, s.isProtected, s.held, wishOf(board, s)?.met].join('|');
   let games = [from];
   while (!isOver(games[0])) {
     const ended = new Map<string, Entry>();
@@ -1256,7 +1299,7 @@ export function bestGame(board: Board, from: GameState, width: number): GameStat
         if (action === MOST_ACTIONS) continue;
         for (const move of movesFrom(board, state)) {
           // Reducing the herd looks good early on, and would spoil this wish
-          if (move.type === 'cull' && board.wish?.kind === 'no_cull') continue;
+          if ((move.type === 'cull' || move.type === 'hunt') && board.wish?.kind === 'no_cull') continue;
           const acted = play(board, state, move);
           const actedKey = keyOf(acted);
           if (!next.has(actedKey)) next.set(actedKey, { state: acted, worth: promise(board, acted, totalOf(board, acted)) });

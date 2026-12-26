@@ -3,6 +3,7 @@ import {
   AWAY_COST, BITE, COST_PER_STEP, FOOD_EACH, MOST_DEER, NEW_ANIMALS, NEW_PLANTS, ROOM, THRIVING_AT, THRIVING_BONUS, COVER_POINTS, CULL_COST, CULL_SIZE, EFFORT_PER_TURN, FENCE_COST, HELD_BONUS, HERD_BREEDS_AT, INVADERS_ARRIVE, MOST_COVER, PROTECT_COST,
   DRIVES_PEST_OUT, KEYSTONE_LINKS, PEST_BITE, PILLAR_BONUS, PILLAR_LINKS, REGROWS_AFTER, RUNAWAY_AT, SPARED, SETBACK_STRIKES, STARTING_EFFORT, SWAP_COST, TURNS, VOLUNTEER_COST,
   birthsOf, buildBoard, buildPuzzle, canAdd, countOf, diesNext, roomFor, canDo, chainSteps, costOf, dailySeed, dependOn, eatenNext, isOver, isPlant, isThriving, isUnhunted, strippedNext, lostNext, nameOf, pestEatenBy, pestOf, pillarsOf, play, plantsAtRisk, priceOf, replay, scoreOf, starsFor, startGame,
+  HUNT_COST, HUNT_KEEPS, LIVING_BANK, WALL_COST, WALL_TURNS,
   WISH_BONUS, totalOf, unlockedBy, unmetNeeds, wishOf, wouldBeHit,
 } from '../game';
 import type { Species } from '../../types';
@@ -645,5 +646,55 @@ describe('silhouettes', () => {
   it('exist for every kind of species in the data', () => {
     for (const form of new Set([...Object.keys(FORM_ICONS), ...species.map(s => s.form)])) expect(shapes[shapeFor(form)], form).toBeDefined();
     expect([shapeFor('rabbit'), shapeFor('dove'), shapeFor('grass')]).toEqual(['mammal', 'songbird', 'grass']);
+  });
+});
+
+describe('longer answers to deer and floods', () => {
+  const state = at(0, { patch: ['oak', 'aster'], count: {}, herd: 5, effort: 20 });
+
+  it('keeps deer off everything behind a brush wall, until it rots', () => {
+    let next = play(small, state, { type: 'wall' });
+    expect(next).toMatchObject({ effort: 20 - WALL_COST, wallUntil: WALL_TURNS, herd: 5 });
+    expect(canDo(small, next, { type: 'wall' })).toBe(false);
+    for (let turn = 0; turn < WALL_TURNS; turn++) {
+      expect(eatenNext(small, next)).toEqual([]);
+      next = play(small, next, end);
+    }
+    expect(next.news).toContain('The brush wall has rotted away.');
+    expect(eatenNext(small, next)).not.toEqual([]);
+  });
+
+  it('keeps the herd small for good with a yearly hunt, which counts as reducing it', () => {
+    let next = play(small, state, { type: 'hunt' });
+    expect(next).toMatchObject({ effort: 20 - HUNT_COST, isHunted: true, culls: 1 });
+    expect(canDo(small, next, { type: 'hunt' })).toBe(false);
+    for (let turn = 0; turn < 8; turn++) next = play(small, next, end);
+    expect(next.herd).toBeLessThanOrEqual(HUNT_KEEPS);
+  });
+
+  it('stops a flood with enough kinds of bank-holding plants, and keeps the bonus', () => {
+    const banks = ['willow', 'birch', 'buttonbush'].slice(0, LIVING_BANK);
+    const dry = { habitat: ['forest' as const] };
+    const board: Board = {
+      ...small, setback: SETBACKS.flood, browsed: new Map(),
+      speciesById: new Map([
+        ...[...small.speciesById].map(([id, s]) => [id, { ...s, ...dry }] as const),
+        ...banks.map(id => [id, makeSpecies(id, 'tree', { habitat: ['streamside'], holds_banks: true })] as const),
+      ]),
+    };
+    const before = at(board.setbackStrikes - 1, { patch: ['oak', 'vole', ...banks.slice(1)], effort: PROTECT_COST });
+    expect(wouldBeHit(board, before, 'oak')).toBe(true);
+
+    const banked = { ...before, patch: [...before.patch, banks[0]] };
+    expect(wouldBeHit(board, banked, 'oak')).toBe(false);
+    expect(canDo(board, banked, { type: 'protect' }), 'nothing left to pay for').toBe(false);
+    const after = play(board, banked, end);
+    expect(after.patch).toContain('oak');
+    expect(after.held).toBe(true);
+  });
+
+  it('has enough bank holders in the deck to build a living bank', () => {
+    const holders = deck.species.filter(id => species.find(s => s.id === id)?.holds_banks);
+    expect(holders.length).toBeGreaterThanOrEqual(2 * LIVING_BANK);
   });
 });

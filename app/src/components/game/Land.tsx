@@ -1,4 +1,4 @@
-import { BITE, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, eatersOf, countOf, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, RUNAWAY_BITE } from '../../lib/game';
+import { BITE, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, RUNAWAY_BITE } from '../../lib/game';
 import { ACTION_STYLE } from './actionStyle';
 import { LearnMore } from './LearnMore';
 import type { LessonId } from '../../lib/lessons';
@@ -26,7 +26,7 @@ interface Tile {
   /** Doing harm at the end of this turn */
   urgent?: boolean;
   /** What to do about it. Left out when there is nothing to do yet */
-  action?: { label: string; move: Move };
+  actions?: { label: string; move: Move }[];
 }
 
 function tilesFor(board: Board, state: GameState): Tile[] {
@@ -38,11 +38,19 @@ function tilesFor(board: Board, state: GameState): Tile[] {
     lesson: 'deer',
     icon: '🦌',
     title: `${state.herd} deer`,
-    text: eaten.length > 0 ? `Will eat ${BITE} ${eaten.length > 1 ? 'each ' : ''}of ${names(board, eaten)}`
+    note: [
+      isWalled(state) ? `Brush wall for ${state.wallUntil - state.turn} more turn${state.wallUntil - state.turn === 1 ? '' : 's'}` : null,
+      state.isHunted ? 'Yearly hunt arranged' : null,
+    ].filter(Boolean).join('. ') || undefined,
+    text: isWalled(state) ? 'They can\'t get through' : eaten.length > 0 ? `Will eat ${BITE} ${eaten.length > 1 ? 'each ' : ''}of ${names(board, eaten)}`
       : appetiteOf(state.herd) > 0 ? 'Nothing here they can reach' : 'Too few to do harm yet',
     takes: eaten.filter(id => dies.includes(id)),
     urgent: eaten.length > 0,
-    action: { label: 'Reduce herd', move: { type: 'cull' } },
+    actions: [
+      { label: 'Reduce herd', move: { type: 'cull' } as Move },
+      { label: 'Brush wall', move: { type: 'wall' } as Move },
+      { label: 'Yearly hunt', move: { type: 'hunt' } as Move },
+    ].filter(a => priceOf(board, state, a.move) !== null),
   }];
 
   const stripped = strippedNext(board, state);
@@ -93,7 +101,7 @@ function tilesFor(board: Board, state: GameState): Tile[] {
       text: smothered.length > 0 ? `Will smother ${names(board, smothered)}` : 'Spreading, and costs you points',
       takes: smothered.filter(id => dies.includes(id)),
       urgent: true,
-      action: { label: 'Pull out', move: { type: 'pull', id: species.id } },
+      actions: [{ label: 'Pull out', move: { type: 'pull', id: species.id } }],
     });
   }
   for (const [id, { back, planted }] of Object.entries(state.regrowing)) {
@@ -125,14 +133,19 @@ function tilesFor(board: Board, state: GameState): Tile[] {
   const { setback, strikes } = setbackOf(board, state);
   if (state.turn < strikes) {
     const risk = isExposed(board, state) ? plantsAtRisk(board, state.patch, setback) : [];
+    // A living bank is planted, not bought, so the tile only says how far along it is
+    const isFlood = setback.id === 'flood';
+    const banks = bankOf(board, state.patch).length;
+    const canBank = isFlood && bankOf(board, [...state.patch, ...state.row, ...state.deck]).length >= LIVING_BANK;
     tiles.push({
       key: 'setback',
       lesson: setback.id,
       icon: setback.icon,
       title: `${setback.name} ${inTurns(strikes)}`,
-      text: state.isProtected ? 'You are ready for it' : risk.length > 0 ? `At risk: ${names(board, risk)}` : `It ${setback.does}`,
+      note: !canBank ? undefined : banks >= LIVING_BANK ? 'Your living bank will hold' : `Living bank: ${banks} of ${LIVING_BANK} bank trees or shrubs`,
+      text: state.isProtected || (isFlood && banks >= LIVING_BANK) ? 'You are ready for it' : risk.length > 0 ? `At risk: ${names(board, risk)}` : `It ${setback.does}`,
       takes: risk,
-      action: setback.protect && !state.isProtected ? { label: setback.protect.label, move: { type: 'protect' } } : undefined,
+      actions: setback.protect && priceOf(board, state, { type: 'protect' }) !== null ? [{ label: setback.protect.label, move: { type: 'protect' } }] : undefined,
     });
   }
   tiles.push({
@@ -141,7 +154,7 @@ function tilesFor(board: Board, state: GameState): Tile[] {
     icon: '🙋',
     title: state.volunteers === 0 ? 'No volunteers yet' : `${state.volunteers} volunteer group${state.volunteers === 1 ? '' : 's'}`,
     text: `You gain ${incomeOf(state)} effort a turn`,
-    action: priceOf(board, state, { type: 'volunteer' }) === null ? undefined : { label: 'Invite', move: { type: 'volunteer' } },
+    actions: priceOf(board, state, { type: 'volunteer' }) === null ? undefined : [{ label: 'Invite', move: { type: 'volunteer' } }],
   });
   return tiles;
 }
@@ -154,7 +167,7 @@ export function Land({ board, state, onMove, only }: { board: Board; state: Game
   return (
     // A new turn starts the row over, so what is urgent is never swiped out of sight
     <section key={state.turn} aria-label="Look after the land" className={single ? 'grid' : '-mx-4 flex snap-x gap-1.5 overflow-x-auto px-4 pb-1'}>
-      {tiles.map(({ key, lesson, species, icon, title, text, note, takes = [], urgent, action }) => {
+      {tiles.map(({ key, lesson, species, icon, title, text, note, takes = [], urgent, actions = [] }) => {
         const leaving = dependOn(board, state.patch, takes).length;
         const impact = leaving > 0 ? `${leaving} animal${leaving === 1 ? '' : 's'} would leave with ${takes.length === 1 ? 'it' : 'them'}` : null;
         const look = `${single ? '' : 'w-[10.25rem] shrink-0 snap-start scroll-ml-4 sm:w-auto sm:flex-1'} flex flex-col rounded-lg border px-2 py-1.5 text-left text-xs leading-4 ${urgent ? 'border-red-300 bg-red-50 text-red-900' : 'border-stone-200 bg-white text-stone-700'}`;
@@ -169,20 +182,25 @@ export function Land({ board, state, onMove, only }: { board: Board; state: Game
             {impact && <span className="font-semibold text-red-800">{impact}</span>}
           </>
         );
-        if (!action) return <div key={key} className={look}>{words}</div>;
-        const price = priceOf(board, state, action.move) ?? 0;
+        if (actions.length === 0) return <div key={key} className={look}>{words}</div>;
         return (
           <div key={key} className={look}>
             {words}
-            <div className="mt-auto pt-1.5">
-              <button
-                onClick={() => onMove(action.move)}
-                disabled={!canDo(board, state, action.move)}
-                aria-label={`${action.label} for ${price} effort. ${title}. ${text}${impact ? `. ${impact}` : ''}`}
-                className={`${ACTION_STYLE} w-full py-2`}
-              >
-                {action.label} · {price}
-              </button>
+            <div className="mt-auto flex flex-col gap-1 pt-1.5">
+              {actions.map(action => {
+                const price = priceOf(board, state, action.move) ?? 0;
+                return (
+                  <button
+                    key={action.label}
+                    onClick={() => onMove(action.move)}
+                    disabled={!canDo(board, state, action.move)}
+                    aria-label={`${action.label} for ${price} effort. ${title}. ${text}${impact ? `. ${impact}` : ''}`}
+                    className={`${ACTION_STYLE} w-full py-2`}
+                  >
+                    {action.label} · {price}
+                  </button>
+                );
+              })}
             </div>
           </div>
         );

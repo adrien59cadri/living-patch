@@ -441,6 +441,7 @@
     },
     {
       "id": "plant_black-willow",
+      "holds_banks": true,
       "common_name": "Black Willow",
       "latin_name": "Salix nigra",
       "form": "tree",
@@ -4909,6 +4910,7 @@
     },
     {
       "id": "plant_box-elder",
+      "holds_banks": true,
       "common_name": "Box Elder",
       "latin_name": "Acer negundo",
       "form": "tree",
@@ -16079,6 +16081,7 @@
     },
     {
       "id": "plant_american-sycamore",
+      "holds_banks": true,
       "common_name": "American Sycamore",
       "latin_name": "Platanus occidentalis",
       "form": "tree",
@@ -16127,6 +16130,7 @@
     },
     {
       "id": "plant_silver-maple",
+      "holds_banks": true,
       "common_name": "Silver Maple",
       "latin_name": "Acer saccharinum",
       "form": "tree",
@@ -16682,6 +16686,7 @@
     },
     {
       "id": "plant_river-birch",
+      "holds_banks": true,
       "common_name": "River Birch",
       "latin_name": "Betula nigra",
       "form": "tree",
@@ -16708,6 +16713,7 @@
     },
     {
       "id": "plant_buttonbush",
+      "holds_banks": true,
       "common_name": "Buttonbush",
       "latin_name": "Cephalanthus occidentalis",
       "form": "shrub",
@@ -16737,6 +16743,7 @@
     },
     {
       "id": "plant_american-elderberry",
+      "holds_banks": true,
       "common_name": "American Elderberry",
       "short_name": "Elderberry",
       "latin_name": "Sambucus canadensis",

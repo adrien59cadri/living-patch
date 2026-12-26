@@ -1,5 +1,5 @@
 import {
-  COVER_POINTS, HELD_BONUS, KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, STEP_POINTS, THREATENED_BONUS, THRIVING_AT, THRIVING_BONUS, WISH_BONUS,
+  COVER_POINTS, HELD_BONUS, HUNT_KEEPS, WALL_TURNS, KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, STEP_POINTS, THREATENED_BONUS, THRIVING_AT, THRIVING_BONUS, WISH_BONUS,
   appetiteOf, countOf, foodChains, incomeOf, isOver, isThreatened, isThriving, linksOf, nameOf, pillarsOf, play, scoreOf, setbackOf, startGame, unlockedBy, wishOf,
 } from './game';
 import type { Board, GameState, Goal, Link, Loss, Move, Score } from './game';
@@ -11,7 +11,19 @@ export interface PointLine {
   text: string;
   /** Null when the line is not about points */
   points: number | null;
+  /** What to light up in the patch for this line */
+  marks?: Marks;
 }
+
+export interface Marks {
+  species: string[];
+  /** Pairs of species joined by a link */
+  links: [string, string][];
+  /** The species the points are shown on */
+  on?: string;
+}
+
+const mark = (on: string, species: string[] = [on], links: [string, string][] = []): Marks => ({ on, species, links });
 
 type Patch = Pick<GameState, 'patch' | 'held' | 'wished' | 'cover'> & Partial<Pick<GameState, 'regrowing' | 'count'>>;
 
@@ -40,16 +52,20 @@ export function pointLines(board: Board, before: Patch, after: Patch, why = new 
     const points = worth(chain) - worth(was.get(id));
     if (points !== 0) {
       const path = chain.map(name).join(' → ');
-      lines.push({ points, text: !was.has(id) ? `Food chain: ${path}` : `${name(id)} is now ${points > 0 ? 'higher' : 'lower'} in its food chain: ${path}` });
+      const marks = mark(id, chain, chain.slice(1).map((to, i): [string, string] => [chain[i], to]));
+      lines.push({ points, marks, text: !was.has(id) ? `Food chain: ${path}` : `${name(id)} is now ${points > 0 ? 'higher' : 'lower'} in its food chain: ${path}` });
     }
-    if (!was.has(id) && rare(id)) lines.push({ points: rare(id), text: `${name(id)} is threatened` });
+    if (!was.has(id) && rare(id)) lines.push({ points: rare(id), marks: mark(id), text: `${name(id)} is threatened` });
   }
 
   // Named after the species at the end that came or went, so the list says who is at the other end
   const linkLine = (links: Link[], changed: (id: string) => boolean, sign: 1 | -1) => {
     if (links.length === 0) return;
     const others = [...new Set(links.map(l => (changed(l.from) ? l.to : l.from)))].map(name);
+    const ends = links.map(l => (changed(l.from) ? l.from : l.to));
     lines.push({
+      // A broken link has nothing left to light up
+      marks: sign > 0 ? mark(ends[0], [...new Set(links.flatMap(l => [l.from, l.to]))], links.map(l => [l.from, l.to])) : undefined,
       points: sign * links.length,
       text: sign > 0
         ? `${links.length} link${links.length === 1 ? '' : 's'}: with ${listed(others)}`
@@ -69,12 +85,12 @@ export function pointLines(board: Board, before: Patch, after: Patch, why = new 
   linkLine(had.filter(l => !hasKeys.has(key(l))), id => !is.has(id), -1);
 
   const [stood, stand] = [pillarsOf(board, before.patch), pillarsOf(board, after.patch)];
-  for (const id of stand) if (!stood.has(id)) lines.push({ points: PILLAR_BONUS, text: `${name(id)} is now a pillar of your patch, with ${linksOf(board, after.patch, id).length} links` });
+  for (const id of stand) if (!stood.has(id)) lines.push({ points: PILLAR_BONUS, marks: mark(id, [id], linksOf(board, after.patch, id).map(l => [l.from, l.to])), text: `${name(id)} is now a pillar of your patch, with ${linksOf(board, after.patch, id).length} links` });
   for (const id of stood) if (!stand.has(id)) lines.push({ points: -PILLAR_BONUS, text: `${name(id)} was a pillar of your patch` });
 
   const thrives = (patch: Patch) => new Set(patch.patch.filter(id => isThriving(board, { patch: patch.patch, count: patch.count ?? {} }, id)));
   const [throve, thrive] = [thrives(before), thrives(after)];
-  for (const id of thrive) if (!throve.has(id)) lines.push({ points: THRIVING_BONUS, text: `${name(id)} is thriving, with ${THRIVING_AT} or more` });
+  for (const id of thrive) if (!throve.has(id)) lines.push({ points: THRIVING_BONUS, marks: mark(id), text: `${name(id)} is thriving, with ${THRIVING_AT} or more` });
   for (const id of throve) if (!thrive.has(id)) lines.push({ points: -THRIVING_BONUS, text: `${name(id)} is no longer thriving` });
 
   for (const { species, pest } of board.invaders) {
@@ -116,6 +132,8 @@ function noteOn(board: Board, before: GameState, after: GameState, move: Move): 
     case 'pull': return null;
     case 'fence': return `Deer can't reach ${nameOf(board, move.id)} any more`;
     case 'cull': return `${after.herd} deer left, ${appetite === 0 ? 'too few to do harm' : `eating ${appetite} plant${appetite === 1 ? '' : 's'} a turn`}`;
+    case 'wall': return `Deer can't get through for ${WALL_TURNS} turns`;
+    case 'hunt': return `The hunt takes deer every turn until ${HUNT_KEEPS} are left`;
     case 'volunteer': return `You now gain ${incomeOf(after)} effort a turn`;
     case 'protect': return setbackOf(board, before).setback.protect!.done.replace(/\.$/, '');
     case 'swap': return 'New cards to choose from';
@@ -151,6 +169,8 @@ function titleOf(board: Board, move: Move, before: GameState): string {
     case 'pull': return `Pulled out ${nameOf(board, move.id)}`;
     case 'fence': return `Fenced ${nameOf(board, move.id)}`;
     case 'cull': return 'Reduced the deer herd';
+    case 'wall': return 'Built a brush wall';
+    case 'hunt': return 'Arranged a yearly hunt';
     case 'volunteer': return 'Invited volunteers';
     case 'protect': return setbackOf(board, before).setback.protect!.label;
     case 'swap': return 'Took new cards';

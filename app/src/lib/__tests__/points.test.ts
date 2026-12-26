@@ -55,7 +55,7 @@ describe('where points come from', () => {
     const patch = [...board.start, ...GUIDE_CHAIN];
     expect(foodChains(board, patch).get(GUIDE_CHAIN[2])).toEqual(GUIDE_CHAIN);
     const lines = pointLines(board, { patch: patch.slice(0, -1), held: false, wished: false, cover: {} }, { patch, held: false, wished: false, cover: {} });
-    expect(lines[0]).toEqual({ points: STEP_POINTS[2], text: 'Food chain: Common Cattail → Muskrat → American Mink' });
+    expect(lines[0]).toMatchObject({ points: STEP_POINTS[2], text: 'Food chain: Common Cattail → Muskrat → American Mink' });
   });
 
   it('sums up what caused what', () => {
@@ -83,5 +83,25 @@ describe('where points come from', () => {
     expect(couldHaveBeen(board, goal)).toContain(`${goal.best} points were possible here`);
     expect(tipFor(board, state, goal).length).toBeGreaterThan(20);
     expect(tipFor(board, state, { ...goal, best: 0 })).toContain('You matched');
+  });
+});
+
+describe('what a score line lights up', () => {
+  it('names only species in the patch, joined by links that are there', () => {
+    let marked = 0;
+    for (let i = 0; i < 10; i++) {
+      const { board, steps } = randomGame(i);
+      for (const { before, after, move } of steps) {
+        for (const { points, marks } of explainMove(board, before, after, move)) {
+          if (!marks || (points ?? 0) <= 0) continue;
+          marked += 1;
+          for (const id of [...marks.species, marks.on!]) expect(after.patch).toContain(id);
+          for (const [a, b] of marks.links) {
+            expect(board.links.some(l => (l.from === a && l.to === b) || (l.from === b && l.to === a)), `${a} and ${b}`).toBe(true);
+          }
+        }
+      }
+    }
+    expect(marked).toBeGreaterThan(20);
   });
 });

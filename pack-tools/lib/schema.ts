@@ -116,6 +116,8 @@ export const TaxonSchema = z
     common_name: CommonNameSchema,
     /** An everyday name for the game, where the full one says little to most people */
     short_name: z.string().min(1).optional(),
+    /** A tree or shrub whose roots hold a stream bank. In the game, a few kinds together stop a flood */
+    holds_banks: z.boolean().optional(),
     latin_name: z.string().min(1),
     form: FormSchema,
     diet: listOf(word(keysOf(DIETS), replacements(DIETS))).optional(),
