@@ -1,6 +1,8 @@
 # Seasons, spread and stores: a plan
 
-A proposal, backed by a simulation. None of it is in the game yet. `game-design.md` describes the game as it is; `game-plan.md` is the wider plan.
+**On hold.** Decided in December 2026: leave seasons out of the game for now. They add a lot of rules, and need much more data on each species. This page is kept for later.
+
+A proposal, backed by a simulation. None of it is in the game. `game-design.md` describes the game as it is; `game-plan.md` is the wider plan.
 
 **In short**: one game becomes one year. The season decides which animals are around, what there is to eat, and how well new plants take. Winter is the exam. Spread, a seed bank and water storage come in after that, and spread only becomes a big part of the game on the map.
 
@@ -80,7 +82,7 @@ All the valley's species have seasons, which is enough to try step 1. Two gaps:
 - For the map: **how seeds travel** (wind, ants, birds, squirrels, roots), with a source for each plant
 
 ## Order of work
-1. **Data**: winter food for the 13 animals, bloom and fruit months for the plants that feed most animals
+1. **Data**: winter food for the 13 animals (*looked up, see [`research-notes.md`](research-notes.md)*), bloom and fruit months for the plants that feed most animals
 2. **Step 1**: seasons for guests and food, a one-turn winter, the season strip and dots. Use rule set 8. Go on only if careless play stays under 50% and people can say why an animal left
 3. **Step 2**: rooting time and water storage together, never one without the other. The drought becomes a summer event
 4. **Step 3**: population with a limit, and the seed bank, once a patch can last for more than one year

@@ -133,5 +133,5 @@ A game is always played in one place, with only the species and links recorded t
 ## Known limits and ideas
 - Being eaten never removes a species.
 - Bluegill is in the data but never a card: it was stocked here and is not native to streams that flow to the Atlantic ([USGS](https://nas.er.usgs.gov/queries/FactSheet.aspx?SpeciesID=385)). The native redbreast sunfish plays that part.
-- Some well recorded species are still missing, such as sensitive fern, Huron skipper and house wren.
+- Some well recorded species are still missing, such as sensitive fern and Huron skipper.
 - Shaping the land by actions, and more regions: see `game-plan.md`.

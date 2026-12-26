@@ -3,6 +3,7 @@ import { useUserPreferences } from '../hooks/useUserPreferences';
 import { usePacksStore } from '../stores/packs';
 import { useLifeListStore } from '../stores/lifeList';
 import { formatTokens, formatBytes } from '../lib/labels';
+import { reloadLatest } from '../lib/reloadLatest';
 import type { PackManifestEntry } from '../data';
 import type { LifeListEntry, Sighting, EcologicalStatusMode } from '../types';
 
@@ -70,6 +71,12 @@ export default function SettingsPage() {
   const [pendingBackup, setPendingBackup] = useState<BackupFile | null>(null);
   const [importError, setImportError] = useState<string | null>(null);
   const [importSuccess, setImportSuccess] = useState(false);
+  const [reload, setReload] = useState<'idle' | 'busy' | 'failed'>('idle');
+
+  function handleReload() {
+    setReload('busy');
+    reloadLatest().catch(() => setReload('failed'));
+  }
 
   const isEmpty = entries.length === 0 && sightings.length === 0;
 
@@ -137,6 +144,26 @@ export default function SettingsPage() {
       <div>
         <h1 className="text-3xl font-bold mb-6 text-emerald-900">Settings</h1>
       </div>
+
+      {/* App version: the single-file build has nothing newer to fetch */}
+      {import.meta.env.VITE_SINGLE_FILE !== 'true' && <section className="bg-white rounded-lg border border-stone-200 p-6">
+        <h2 className="text-xl font-semibold text-emerald-900 mb-1">App Version</h2>
+        <div className="flex items-center justify-between gap-4">
+          <p className="text-sm text-stone-600">
+            Missing new species or features? Reload to get the newest version. Your life list, scores and settings are kept.
+          </p>
+          <button
+            onClick={handleReload}
+            disabled={reload === 'busy'}
+            className="shrink-0 px-4 py-2 rounded-lg font-medium text-sm transition-colors bg-emerald-600 text-white hover:bg-emerald-700 disabled:bg-stone-200 disabled:text-stone-400"
+          >
+            {reload === 'busy' ? 'Reloading…' : 'Reload app'}
+          </button>
+        </div>
+        {reload === 'failed' && (
+          <p className="text-sm text-red-600 mt-3">Couldn’t reach the server. Check your connection and try again.</p>
+        )}
+      </section>}
 
       {/* Species View */}
       <section className="bg-white rounded-lg border border-stone-200 p-6">

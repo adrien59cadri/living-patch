@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react';
 
-/** Says when a newer version of the app has been downloaded, and switches to it on request. */
+/**
+ * Switches to a newer version of the app once it has been downloaded: by itself while the page has
+ * not been touched yet, so nothing is lost, and otherwise when asked. Phones keep pages open for
+ * weeks, so each return to the page also checks for a newer version.
+ */
 export function UpdateBanner() {
   const [waiting, setWaiting] = useState<ServiceWorker | null>(null);
 
@@ -16,9 +20,24 @@ export function UpdateBanner() {
     };
     container.addEventListener('controllerchange', reload);
 
+    let touched = false;
+    const touch = () => { touched = true; };
+    const touches = ['pointerdown', 'keydown'] as const;
+    touches.forEach(type => window.addEventListener(type, touch, { once: true, capture: true }));
+
+    let current: ServiceWorkerRegistration | undefined;
+    const check = () => {
+      // Fails when offline, which is fine
+      if (document.visibilityState === 'visible') current?.update().catch(() => {});
+    };
+    document.addEventListener('visibilitychange', check);
+
     const watch = (registration: ServiceWorkerRegistration) => {
+      current = registration;
       const offer = () => {
-        if (registration.waiting && container.controller) setWaiting(registration.waiting);
+        if (!registration.waiting || !container.controller) return;
+        setWaiting(registration.waiting);
+        if (!touched) registration.waiting.postMessage('skip-waiting-if-only-page');
       };
       offer();
       const follow = () => registration.installing?.addEventListener('statechange', offer);
@@ -27,7 +46,11 @@ export function UpdateBanner() {
     };
     container.ready.then(watch);
 
-    return () => container.removeEventListener('controllerchange', reload);
+    return () => {
+      container.removeEventListener('controllerchange', reload);
+      document.removeEventListener('visibilitychange', check);
+      touches.forEach(type => window.removeEventListener(type, touch, { capture: true }));
+    };
   }, []);
 
   if (!waiting) return null;
