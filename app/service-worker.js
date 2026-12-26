@@ -2,9 +2,12 @@
  * Offline support. Built by the plugin in vite.config.ts, which fills in the two placeholders.
  *
  * The whole app and every pack are stored on the first visit. Photos come from Wikimedia, so
- * each one is stored the first time it is seen. A new version waits until the visitor asks for it
- * (see UpdateBanner) or closes every tab of the old one, and every open page then reloads, so a
- * page never mixes files from two builds.
+ * each one is stored the first time it is seen. A new version takes over when the visitor opens
+ * the app and has not touched it yet, asks for it (see UpdateBanner for both), or closes every tab
+ * of the old one. Every open page then reloads, so a page never mixes files from two builds.
+ *
+ * Copies published before the app could do this wait until every tab is closed, which on a phone
+ * may never happen. The first worker of this kind takes over from them by itself, once.
  *
  * If a release without this file is ever published (a rollback), the worker notices that it is
  * gone and removes itself, so visitors are not stuck on the withdrawn version.
@@ -15,6 +18,9 @@ const FILES = __FILES__;
 const APP_CACHE = `living-patch-app-${VERSION}`;
 const PHOTO_CACHE = 'living-patch-photos-v1';
 const MAX_PHOTOS = 400;
+/** Stored once a worker of this kind is in charge, so the one-time takeover is not repeated */
+const MARKER = 'living-patch-updates-itself';
+let replacingOldKind = false;
 const PHOTO_HOSTS = ['upload.wikimedia.org', 'thumb.wikimedia.org'];
 
 const scope = self.registration.scope;
@@ -22,9 +28,12 @@ const appUrls = new Set(FILES.map(file => new URL(file, scope).href));
 
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(APP_CACHE).then(cache =>
-      cache.addAll([...appUrls].map(url => new Request(url, { cache: 'reload' }))),
-    ),
+    (async () => {
+      const cache = await caches.open(APP_CACHE);
+      await cache.addAll([...appUrls].map(url => new Request(url, { cache: 'reload' })));
+      replacingOldKind = !!self.registration.active && !(await caches.has(MARKER));
+      if (replacingOldKind) await self.skipWaiting();
+    })(),
   );
 });
 
@@ -36,12 +45,26 @@ self.addEventListener('activate', event => {
         names.filter(n => n.startsWith('living-patch-app-') && n !== APP_CACHE).map(n => caches.delete(n)),
       );
       await self.clients.claim();
+      await caches.open(MARKER);
+      if (replacingOldKind) {
+        // Old pages don't reload by themselves. Not awaited: loading a page waits for this to end
+        const pages = await self.clients.matchAll({ type: 'window' });
+        pages.forEach(page => page.navigate(page.url).catch(() => {}));
+      }
     })(),
   );
 });
 
 self.addEventListener('message', event => {
   if (event.data === 'skip-waiting') self.skipWaiting();
+  // Another open page may have something half typed in it, and would be reloaded too
+  if (event.data === 'skip-waiting-if-only-page') {
+    event.waitUntil(
+      self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(pages => {
+        if (pages.filter(page => page.url.startsWith(scope)).length <= 1) return self.skipWaiting();
+      }),
+    );
+  }
 });
 
 async function photo(url) {
