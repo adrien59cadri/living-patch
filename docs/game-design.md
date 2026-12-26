@@ -56,6 +56,18 @@ So the way to make an animal cheap is to plant what it eats, in the land it belo
 - **Stars**: at 30%, 55% and 80% of the best score a search can find for that puzzle, so every day is fair.
 - **Weak puzzles are dealt again**: when the best score is too low, or adding anything at random does nearly as well.
 
+## Art style: flat paper cut-outs
+Chosen because it is easy to keep consistent, needs no artist, and loads fast on a phone.
+
+- **2D for now.** Isometric or another flat trick for depth is fine later. No real 3D.
+- **Land**: flat shapes with soft edges and no outlines, textures or gradients, drawn as SVG in code. One layer of shadow at most.
+- **Species**: the real photo in a round white frame, always. People should recognise the animal outdoors.
+- **When a photo is missing**: one flat silhouette per kind of species. The emoji used today are a stand-in, because they look different on every phone.
+- **Colour**: a few tones each for woods (deep green), meadow (straw yellow) and creek (blue-green), on the app's stone background. Red only for harm, amber only for reward.
+- **Movement**: short and only to show what changed. None when the device asks for reduced motion.
+
+Not done yet: land shapes behind the web, silhouettes in place of emoji.
+
 ## Keeping it varied
 `app/src/lib/__tests__/gameVariety.test.ts` plays 120 days of real puzzles. Run it with `cd app && npx vitest run gameVariety`; it prints the numbers.
 

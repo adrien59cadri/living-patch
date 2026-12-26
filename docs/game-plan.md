@@ -54,8 +54,8 @@ Why: placing things is more fun than picking from a row, it is easier to read th
 - **More regions**, each with its own recorded species and land
 - **Extra, like an expansion: real places** along the Pennypack as levels, from a mown lawn to old woods, each with its own problem
 
-## 2D, 3D or canvas?
-Illustrated 2D, with ordinary web elements at first. It stays sharp, quick and usable with a screen reader on any phone. Canvas is worth it only if the map needs many moving things at once. 3D would cost the most in art and battery, and adds little to decisions about who lives next to whom.
+## Look
+Decided: flat 2D paper cut-outs, described in `game-design.md`. Isometric is an option if the land board is built. No real 3D. Ordinary web elements and SVG until something needs canvas.
 
 ## Setbacks: more challenge from weather, soil and people
 Restoration is mostly dealing with setbacks. These come from Mossy Earth's projects and field reports, turned into game ideas. In every case the trouble is announced, and there is something to do about it.
