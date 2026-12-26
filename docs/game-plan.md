@@ -29,7 +29,7 @@ Why first: all fit the current screen, and events are the biggest gap in variety
 
 ## Mid term: a richer Pennypack
 - **The valley's own cast**: add the most recorded species still missing, with sourced links. *Added: 32, among them song sparrow, mayapple, spring beauty and redbreast sunfish*
-- **Seasons**: the data already has active seasons. Spring flowers and winter birds would change which cards turn up
+- **Seasons**: one game is one year, and winter is the exam. The full plan, with a simulation, is in [`seasons-plan.md`](seasons-plan.md). It also covers rooting time, water storage, seed bank, spread, and keeping a player's profile
 - **More setbacks**, once the first three prove fun
 - **Animals that arrive by themselves** when the patch suits them, tried in the card game first
 
