@@ -1,6 +1,6 @@
 import {
   COVER_POINTS, HELD_BONUS, KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, STEP_POINTS, THREATENED_BONUS, THRIVING_AT, THRIVING_BONUS, WISH_BONUS,
-  appetiteOf, foodChains, incomeOf, isOver, isThreatened, isThriving, linksOf, nameOf, pillarsOf, play, scoreOf, startGame, unlockedBy, wishOf,
+  appetiteOf, countOf, foodChains, incomeOf, isOver, isThreatened, isThriving, linksOf, nameOf, pillarsOf, play, scoreOf, startGame, unlockedBy, wishOf,
 } from './game';
 import type { Board, GameState, Goal, Link, Loss, Move, Score } from './game';
 
@@ -97,6 +97,12 @@ function plantLine(board: Board, before: GameState, id: string): string {
   return `No animal here needs ${name} yet`;
 }
 
+/** The young of this turn, kept short: it happens every turn */
+function bornLine(board: Board, before: GameState, after: GameState): string {
+  const gained = after.patch.filter(id => countOf(board, after, id) > countOf(board, before, id)).length;
+  return gained > 0 ? `, and ${gained} species grew in number` : '';
+}
+
 /** What a move changed besides the score. */
 function noteOn(board: Board, before: GameState, after: GameState, move: Move): string | null {
   const appetite = appetiteOf(after.herd);
@@ -108,7 +114,7 @@ function noteOn(board: Board, before: GameState, after: GameState, move: Move): 
     case 'volunteer': return `You now gain ${incomeOf(after)} effort a turn`;
     case 'protect': return board.setback.protect!.done.replace(/\.$/, '');
     case 'swap': return 'New cards to choose from';
-    case 'end': return isOver(after) ? 'The game is over' : `You gained ${incomeOf(before)} effort`;
+    case 'end': return isOver(after) ? 'The game is over' : `You gained ${incomeOf(before)} effort${bornLine(board, before, after)}`;
   }
 }
 
@@ -237,7 +243,7 @@ export function tipFor(board: Board, state: GameState, goal: Goal): string {
     case 'threatened':
       return `Watch for threatened species. They cost 1 more effort, and earn ${THREATENED_BONUS} extra.`;
     case 'thriving':
-      return `Plant food early and in variety. An animal with ${THRIVING_AT} or more is thriving, and earns ${THRIVING_BONUS} extra.`;
+      return `Give animals more than one food, and plant it early. An animal with ${THRIVING_AT} or more is thriving, and earns ${THRIVING_BONUS} extra.`;
     case 'cover':
       return `Pull out invasive plants before the end. Each step they spread costs ${COVER_POINTS} points.`;
   }

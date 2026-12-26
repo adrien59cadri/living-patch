@@ -38,15 +38,16 @@ export const HERD_BREEDS_AT = 4;
 export const NEW_PLANTS = 4;
 export const NEW_ANIMALS = 2;
 export const STARTING_STAND = 8;
-/** The most of one species the patch has room for */
+/** The most of one species the patch has room for, and of a plant that belongs in another kind of land */
 export const ROOM = 12;
+export const ROOM_AWAY = 6;
 /** An animal needs this many of its food to support each one of its own */
 export const FOOD_EACH = 2;
 /** How many the deer, or an invasive plant, take from a plant in one turn */
 export const BITE = 5;
-/** An animal with this many is thriving */
-export const THRIVING_AT = 5;
-export const THRIVING_BONUS = 1;
+/** An animal with this many is thriving. More than one full plant can feed, so it takes a varied diet */
+export const THRIVING_AT = 7;
+export const THRIVING_BONUS = 2;
 /** An invasive plant spreads one step a turn, up to this many. It smothers one plant a turn for each step */
 export const MOST_COVER = 3;
 /** Points lost for each step an invasive plant has spread */
@@ -67,8 +68,10 @@ const pullCost = (cover: number) => 1 + cover;
 const STARTING_PLANTS = 4;
 const DECK_SIZE = 48;
 const MIN_PLANTS = 20;
+/** How much less often food from another kind of land is dealt */
+const AWAY_ODDS = 3;
 /** Playable cards the row should offer whenever the deck still has them */
-const MIN_CHOICES = 2;
+const MIN_CHOICES = 3;
 /** Effort in hand on the first turn, and gained with each turn after it */
 export const STARTING_EFFORT = 5;
 export const EFFORT_PER_TURN = 4;
@@ -347,6 +350,12 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], reg
   const shuffle = <T,>(items: T[]) =>
     items.map(item => ({ item, at: random() })).sort((a, b) => a.at - b.at).map(({ item }) => item);
 
+  // A few species feed very many others. Without this they would be in the deck nearly every day
+  const eaters = new Map<string, number>();
+  for (const own of needs.values()) for (const p of new Set(own.flatMap(n => n.providers))) eaters.set(p, (eaters.get(p) ?? 0) + 1);
+  /** One of these at random, more often those that belong on this land, and less often those that feed everyone */
+  const pickFood = (ids: string[]) =>
+    ids.map(id => ({ id, at: random() * (eaters.get(id) ?? 1) * (atHome(id) ? 1 : AWAY_ODDS) })).sort((a, b) => a.at - b.at)[0].id;
   const chosen = new Set<string>();
   // Adding an animal also adds something for each of its needs, down to the plants.
   const choose = (id: string) => {
@@ -354,7 +363,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], reg
     chosen.add(id);
     for (const need of needs.get(id) ?? []) {
       const below = need.providers.filter(p => (depth.get(p) ?? Infinity) < depth.get(id)!);
-      if (!below.some(p => chosen.has(p))) choose(shuffle(below)[0]);
+      if (!below.some(p => chosen.has(p))) choose(pickFood(below));
     }
   };
 
@@ -363,20 +372,25 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], reg
   shuffle([...plants].filter(isHit)).slice(0, 3).forEach(choose);
   shuffle([...plants].filter(id => DAMAGED_BY_DEER.has(id))).slice(0, 4).forEach(choose);
 
-  // Of three animals drawn at random, take the one with the most links to what is already chosen.
+  // Of a few animals drawn at random, take the one that suits this land and has links to what is already
+  // chosen, unless there are many of its kind. Otherwise birds, the best recorded, crowd out frogs and turtles.
   const linksToChosen = (id: string) => new Set(
     symbiosis.flatMap(x => (x.source === id ? x.targets : x.targets.includes(id) ? [x.source] : [])).filter(o => chosen.has(o)),
   ).size;
+  const kindOf = (id: string) => id.split('_')[0];
+  const suits = (id: string) => Math.min(3, linksToChosen(id)) + (atHome(id) ? 3 : 0)
+    - [...chosen].filter(other => kindOf(other) === kindOf(id)).length / 2;
   let animals = shuffle([...depth.keys()].filter(id => needs.has(id)));
   while (animals.length > 0 && chosen.size < DECK_SIZE - 4) {
-    const id = animals.slice(0, 3).sort((a, b) => linksToChosen(b) - linksToChosen(a))[0];
+    const id = animals.slice(0, 5).sort((a, b) => suits(b) - suits(a))[0];
     choose(id);
     animals = animals.filter(other => other !== id);
   }
   // Fill up with the plants that feed the most animals already chosen.
   const feeds = (plant: string) =>
     [...chosen].filter(id => needs.get(id)?.some(n => n.providers.includes(plant))).length;
-  const spare = shuffle([...plants].filter(p => !chosen.has(p))).sort((a, b) => feeds(b) - feeds(a));
+  const useful = (plant: string) => Math.min(3, feeds(plant)) + (atHome(plant) ? 2 : 0);
+  const spare = shuffle([...plants].filter(p => !chosen.has(p))).sort((a, b) => useful(b) - useful(a));
   const plantCount = () => [...chosen].filter(id => plants.has(id)).length;
   while (spare.length > 0 && (chosen.size < DECK_SIZE || plantCount() < MIN_PLANTS)) chosen.add(spare.shift()!);
   if (plantCount() < STARTING_PLANTS || chosen.size < DECK_SIZE / 2) return null;
@@ -435,7 +449,7 @@ export function startGame(board: Board): GameState {
     patch: [...board.start],
     row: [],
     deck: board.deck,
-    count: Object.fromEntries(board.start.map(id => [id, Math.min(STARTING_STAND, board.room?.[id] ?? ROOM)])),
+    count: Object.fromEntries(board.start.map(id => [id, Math.min(STARTING_STAND, mostOf(board, id))])),
     herd: board.herd,
     herdBirths: 0,
     mostDeer: board.herd,
@@ -468,9 +482,15 @@ export function countOf(board: Board, state: Pick<GameState, 'count'>, id: strin
   return state.count[id] ?? (board.needs.has(id) ? NEW_ANIMALS : NEW_PLANTS);
 }
 
+/** The most of a species there can ever be here. Plants from another kind of land never do as well */
+export function mostOf(board: Board, id: string): number {
+  const isAway = !board.needs.has(id) && !belongsIn(board.speciesById.get(id)!.habitat, board.setting);
+  return board.room?.[id] ?? (isAway ? ROOM_AWAY : ROOM);
+}
+
 /** How many the patch can feed or hold: space for a plant, and food for an animal */
 export function roomFor(board: Board, state: Pick<GameState, 'patch' | 'count'>, id: string): number {
-  const most = board.room?.[id] ?? ROOM;
+  const most = mostOf(board, id);
   const needs = board.needs.get(id);
   if (!needs) return most;
   const foods = new Set(needs.filter(n => n.kind === 'food').flatMap(n => n.providers).filter(p => p !== id && state.patch.includes(p)));
@@ -789,7 +809,8 @@ function drawCards(board: Board, state: GameState, kept: string[], pile: string[
     const reach = missing >= count - drawn.length ? left.find(playable) : undefined;
     drawn.push(reach ?? left[0]);
   }
-  return drawn;
+  // On a phone only the first cards are in view, so start with those that can be added
+  return drawn.sort((a, b) => Number(playable(b)) - Number(playable(a)));
 }
 
 export function play(board: Board, state: GameState, move: Move): GameState {
@@ -799,7 +820,7 @@ export function play(board: Board, state: GameState, move: Move): GameState {
   switch (move.type) {
     case 'add': {
       next.patch = [...state.patch, move.id];
-      next.count = { ...state.count, [move.id]: Math.min(board.needs.has(move.id) ? NEW_ANIMALS : NEW_PLANTS, board.room?.[move.id] ?? ROOM) };
+      next.count = { ...state.count, [move.id]: Math.min(board.needs.has(move.id) ? NEW_ANIMALS : NEW_PLANTS, mostOf(board, move.id)) };
       if (isPlant(board.speciesById.get(move.id)!)) {
         next.regrowing = Object.fromEntries(Object.entries(state.regrowing).map(([id, r]) => [id, { ...r, planted: r.planted + 1 }]));
       }
@@ -845,15 +866,12 @@ function endTurn(board: Board, state: GameState): GameState {
   for (const { id, verb } of bites) {
     const left = countOf(board, { count }, id) - BITE;
     count[id] = Math.max(0, left);
-    if (!dies.includes(id)) next.news = [...next.news, `${verb} ${BITE} of your ${nameOf(board, id)}, and ${left} are left.`];
+    if (!dies.includes(id)) next.news = [...next.news, `${verb} ${BITE} of your ${nameOf(board, id)}, ${left} left.`];
   }
   next.count = count;
   next = removeFrom(board, next, dies.map(id => ({ id, reason: bites.find(b => b.id === id)!.gone })));
 
-  const before = next;
   next = breed(board, next);
-  const born = next.patch.reduce((sum, id) => sum + Math.max(0, countOf(board, next, id) - countOf(board, before, id)), 0);
-  if (born > 0) next.news = [...next.news, `${born} young plants and animals joined your patch.`];
 
   next.cover = Object.fromEntries(Object.entries(state.cover).map(([id, c]) => [id, Math.min(MOST_COVER, c + 1)]));
   for (const { species, arrives } of board.invaders) {

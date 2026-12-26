@@ -54,9 +54,9 @@ Every species in the patch has a number, shown on its photo. At the end of each 
 | What | Number |
 |---|---|
 | A new plant, a new animal, a starting plant | 4, 2, 8 |
-| Room for a plant | 12 |
+| Room for a plant | 12, or 6 if it belongs in another kind of land |
 | Room for an animal | 1 for every 2 of all it can eat here, at least 1 and up to 12 |
-| Thriving, for an animal | 5 or more |
+| Thriving, for an animal | 7 or more. One kind of food feeds at most 6, so it takes a varied diet |
 
 - **Deer** add their number to a count each turn, and there is one more for every 4. So 2 deer take two turns, and 4 take one. With none left, one wanders in after four turns.
 - **Planting early pays**: a stand that has had time to grow survives a bite, and a new one doesn't.
@@ -105,7 +105,8 @@ Six steps by the creek: add cattail, add the muskrat that eats it, end the turn 
 - **Setback**: a different kind from the day before, and at least one plant at risk from the start, except from blight.
 - **Timing**: every event moves by a turn or two.
 - **Wish**: see below. Never the same kind as the day before.
-- **Cards**: about 48 a day out of the species recorded in the valley. The row always has two that could live in the patch, while the deck still has them.
+- **Cards**: about 48 a day out of the species recorded in the valley. The row always has three that could live in the patch, while the deck still has them. A new row shows those first.
+- **What is dealt**: animals that belong on this land and link to the others come first, unless there are many of their kind already, so that birds don't crowd out frogs and turtles. Food that feeds very many others is dealt less often than food for a few.
 
 ## Rewards
 | Reward | Points |
@@ -114,13 +115,13 @@ Six steps by the creek: add cattail, add the muskrat that eats it, end the turn 
 | Each link between two species | 1 |
 | Pillar of the patch: a species with 5 links here, or 3 for a keystone species | 3 |
 | Threatened species | 2 |
-| Thriving animal, with 5 or more | 1 |
+| Thriving animal, with 7 or more | 2 |
 | No animal leaves when the setback strikes, without paying to stop it | 10 |
 | The wish came true | 10 |
 | Each step an invasive plant has spread, until it is out | −2 |
 
 - **Plants score nothing alone.** They are the investment.
-- **Pillars reward depth.** A few species that many others depend on are worth more than many loose ones, and losing one hurts. White oak, red oak, black cherry and meadow vole are the most common, without having been picked by hand. They make up about 15% of the best scores.
+- **Pillars reward depth.** A few species that many others depend on are worth more than many loose ones, and losing one hurts. White oak, red oak, black cherry and meadow vole are the most common, without having been picked by hand. They make up about 13% of the best scores.
 - **Keystone and well connected are two things.** A keystone species changes a lot for others; that is a judgement recorded in the data, with a reason. Links are only counted. The two overlap, but [links alone are a weak guide to which species matter most](https://pmc.ncbi.nlm.nih.gov/articles/PMC5008267/). So links earn the reward, and keystones earn it sooner. For plants the overlap is strong: [about 14% of plant genera support over 90% of moths and butterflies](https://pmc.ncbi.nlm.nih.gov/articles/PMC7666120/).
 - **Moments**: points float up as they are earned, longer chains and a patch that holds get their own message, and stars fill in along the way.
 - **Stars**: at 35%, 60% and 85% of the best score a search can find for that puzzle, so every day is fair.
@@ -167,6 +168,7 @@ Chosen because it is easy to keep consistent, needs no artist, and loads fast on
 - **Actions are buttons, always**: a border or a fill (`actionStyle.ts`). Underlined text only opens something to read.
 - **When a photo is missing**: one flat silhouette per kind of species, from `app/src/data/silhouettes.json`. Emoji look different on every phone.
 - **Colour**: a few tones each for woods (deep green), meadow (straw yellow) and creek (blue-green), on the app's stone background. Red only for harm, amber only for reward.
+- **On a phone the food web comes first**: whatever acts on the land is one row to swipe, what does harm now in front.
 - **Movement**: short and only to show what changed. None when the device asks for reduced motion.
 
 **Where pictures come from.** There is no artist and no image storage, so nothing is uploaded or bought:
@@ -189,7 +191,7 @@ Not done yet: land shapes behind the web, shapes in place of the emoji for land 
 | Looking after the land | Only adding species scores under half of what looking after the land does. Small herd and fences stay within 25% of each other |
 | Ways of playing | No single style is best alone on half the days, and suiting the day beats any one style by over 5% (measured: 6%) |
 
-Also check by simulation that planning a few turns ahead beats random play. With these numbers, over 60 days: only adding species 23 points, also pulling out invasive plants 37, and also managing the deer and inviting volunteers 81 (small herd) or 76 (fences).
+Also check by simulation that planning a few turns ahead beats random play. With these numbers, over 60 days: only adding species 19 points, also pulling out invasive plants 33, and also managing the deer and inviting volunteers about 71, whether by a small herd or by fences.
 
 ## What we tried
 - **Resting a third of the species each day**: more variety, but it hid the species that matter most here. Dropped.
@@ -203,6 +205,8 @@ Also check by simulation that planning a few turns ahead beats random play. With
 - **"Finish with 1 deer or fewer" as a wish**: it could be bought on the last turn. "Never more than 3" lasts all game.
 - **Invasive plants that stayed out for good once pulled**: easy, and not true to life. Replanting now matters, and more so where deer eat. That fits [a study in Maryland and Virginia](https://doi.org/10.1093/aobpla/plx046) and [seven years of repeated removal at Penn State](https://www.psu.edu/news/research/story/native-forest-plants-rebound-when-invasive-shrubs-are-removed). The numbers are ours.
 - **Deer and invasive plants taking 4 of a plant**: stands recovered so fast that only adding species scored almost half of what looking after the land does. At 5 it is under a third. At 6 it was much the same as at 5.
+- **Thriving at 5, for 1 point**: nearly every animal got there by itself, and nearly every plant reached 12, so numbers decided nothing.
+- **Always dealing the best linked animal**: little bluestem was in 94% of decks and fall cankerworm in 90%. The cause was thin data as much as the dealing: grasshoppers had one food plant. Look for missing links before changing the rules.
 - **Earthworms**: mostly introduced here, and the game leaves introduced species out.
 
 ## Places
@@ -217,6 +221,8 @@ A game is always played in one place, with only the species and links recorded t
 `app/src/data/places/pennypack.json` lists the species and explains the rule: research-grade iNaturalist records in the watershed, with a slightly wider area for sensitive species whose location is blurred. Small night-time insects are under-recorded, so missing from the list does not mean missing from the valley.
 
 ## Known limits and ideas
+- Creek days score lower than woods, about 92 against 141 at best, because fewer creek species and links are recorded. Stars are set for each puzzle, so they are as hard to earn.
+- A few well recorded species can never be dealt, because all their food in the data is missing from the valley: black-and-white warbler, killdeer, big brown bat and two-lined salamander.
 - Being eaten by another animal in the patch never lowers a number. Hunters that thin their prey would be the next step for breeding.
 - Bluegill is in the data but never a card: it was stocked here and is not native to streams that flow to the Atlantic ([USGS](https://nas.er.usgs.gov/queries/FactSheet.aspx?SpeciesID=385)). The native redbreast sunfish plays that part.
 - Some well recorded species are still missing, such as sensitive fern and Huron skipper.

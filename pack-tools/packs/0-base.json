@@ -8275,7 +8275,7 @@
         "targets": [
           "plant_black-cherry"
         ],
-        "strength": "incidental",
+        "strength": "important",
         "notes": "Black Cherry is the primary PA host for Eastern Tent Caterpillar. Silk tents in spring branches are conspicuous ecosystem indicator. Mass outbreaks attract numerous predators and parasitoids.",
         "confidence": "documented",
         "evidence": [
@@ -8649,7 +8649,7 @@
         "targets": [
           "insect_bark-beetle"
         ],
-        "strength": "critical",
+        "strength": "important",
         "notes": "Bark beetles and carpenter ants are the two primary prey driving Pileated Woodpecker foraging. Pileated excavates large rectangular holes specifically to reach bark beetle larval galleries in dead and dying trees — the foundational predation link explaining why Pileated Woodpeckers are drawn to snags.",
         "confidence": "inferred",
         "evidence": [
@@ -9571,7 +9571,7 @@
         "targets": [
           "plant_pin-cherry"
         ],
-        "strength": "critical",
+        "strength": "important",
         "notes": "Pin Cherry is among the primary PA hosts for Eastern Tent Caterpillar in early successional habitat. The characteristic silk tents appear in Pin Cherry branch forks in April–May and can defoliate entire trees during peak outbreak years. Because Pin Cherry dominates disturbed patches, tent caterpillar outbreaks are especially conspicuous in recently cleared areas.",
         "confidence": "documented",
         "evidence": [
@@ -18999,6 +18999,74 @@
           {
             "title": "Insects feeding on Schizachyrium scoparium, Illinois Wildflowers",
             "url": "https://illinoiswildflowers.info/plant_insects/plants/schizachyrium_scoparium.html"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "insect_grasshopper",
+        "targets": [
+          "plant_common-milkweed"
+        ],
+        "strength": "important",
+        "notes": "Eats the leaves, flowers and seedpods.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Insects feeding on Asclepias syriaca, Illinois Wildflowers",
+            "url": "https://illinoiswildflowers.info/plant_insects/plants/asclepias_syriaca.html",
+            "quote": "Melanoplus femurrubrum (Red-legged Grasshopper) [feeds on leaves, flowers, & seedpods; field observations]"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "insect_grasshopper",
+        "targets": [
+          "plant_common-cattail"
+        ],
+        "strength": "important",
+        "notes": "Eats the leaves.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Insects feeding on Typha latifolia, Illinois Wildflowers",
+            "url": "https://illinoiswildflowers.info/plant_insects/plants/typha_latifolia.html",
+            "quote": "Melanoplus femurrubrum (Red-legged Grasshopper) [feeds on leaves, field observations]"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "insect_grasshopper",
+        "targets": [
+          "plant_wild-bergamot"
+        ],
+        "strength": "important",
+        "notes": "Young grasshoppers eat the leaves and flowers.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Insects feeding on Monarda fistulosa, Illinois Wildflowers",
+            "url": "https://illinoiswildflowers.info/plant_insects/plants/monarda_fistulosa.html",
+            "quote": "Melanoplus femurrubrum (Red-legged Grasshopper) [nymphs feed on leaves & flowers, field observations]"
+          }
+        ]
+      },
+      {
+        "verb": "eats_plant",
+        "source": "insect_grasshopper",
+        "targets": [
+          "plant_goldenrod"
+        ],
+        "strength": "important",
+        "notes": "Goldenrod is one of its known food plants.",
+        "confidence": "documented",
+        "evidence": [
+          {
+            "title": "Redlegged Grasshopper, Grasshoppers of Wyoming and the West",
+            "url": "https://www.uwyo.edu/entomology/grasshoppers/field-guide/mefe.html",
+            "quote": "Known host plants consist of legumes (birdsfoot trefoil, white and yellow sweetclover, lespedeza, milkvetches, and alfalfa); composites (dandelion, chicory, Canada goldenrod, kochia, and western ragweed)"
           }
         ]
       },

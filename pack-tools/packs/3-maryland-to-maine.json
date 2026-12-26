@@ -13011,7 +13011,7 @@
         "targets": [
           "plant_black-cherry"
         ],
-        "strength": "incidental",
+        "strength": "important",
         "notes": "Black Cherry is the primary host for Eastern Tent Caterpillar. Silk tents in spring branches are conspicuous ecosystem indicator. Mass outbreaks attract numerous predators and parasitoids.",
         "confidence": "documented",
         "evidence": [
@@ -13874,7 +13874,7 @@
         "targets": [
           "plant_pin-cherry"
         ],
-        "strength": "critical",
+        "strength": "important",
         "notes": "Pin Cherry is among the primary hosts for Eastern Tent Caterpillar in early successional habitat. The characteristic silk tents appear in Pin Cherry branch forks in April–May and can defoliate entire trees during peak outbreak years. Because Pin Cherry dominates disturbed patches, tent caterpillar outbreaks are especially conspicuous in recently cleared areas.",
         "confidence": "documented",
         "evidence": [

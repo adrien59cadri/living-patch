@@ -33,7 +33,7 @@ function tilesFor(board: Board, state: GameState): Tile[] {
     lesson: 'deer',
     icon: '🦌',
     title: `${state.herd} deer`,
-    text: eaten.length > 0 ? `Will eat ${BITE} each of ${names(board, eaten)}`
+    text: eaten.length > 0 ? `Will eat ${BITE} ${eaten.length > 1 ? 'each ' : ''}of ${names(board, eaten)}`
       : appetiteOf(state.herd) > 0 ? 'Nothing here they can reach' : 'Too few to do harm yet',
     takes: eaten.filter(id => dies.includes(id)),
     urgent: eaten.length > 0,
@@ -97,13 +97,16 @@ function tilesFor(board: Board, state: GameState): Tile[] {
 
 /** Everything that acts on the patch besides its species, each with a button to do something about it. */
 export function Land({ board, state, onMove, only }: { board: Board; state: GameState; onMove: (move: Move) => void; only?: string[] }) {
-  const tiles = tilesFor(board, state).filter(tile => !only || only.includes(tile.key));
+  // What does harm now comes first, or it could be out of sight
+  const tiles = tilesFor(board, state).filter(tile => !only || only.includes(tile.key)).sort((a, b) => Number(!!b.urgent) - Number(!!a.urgent));
+  const single = tiles.length === 1;
   return (
-    <section aria-label="Look after the land" className={`grid gap-1.5 ${tiles.length > 1 ? 'grid-cols-2' : ''}`}>
+    // A new turn starts the row over, so what is urgent is never swiped out of sight
+    <section key={state.turn} aria-label="Look after the land" className={single ? 'grid' : '-mx-4 flex snap-x gap-1.5 overflow-x-auto px-4 pb-1'}>
       {tiles.map(({ key, lesson, species, icon, title, text, takes = [], urgent, action }) => {
         const leaving = dependOn(board, state.patch, takes).length;
         const impact = leaving > 0 ? `${leaving} animal${leaving === 1 ? '' : 's'} would leave with ${takes.length === 1 ? 'it' : 'them'}` : null;
-        const look = `flex flex-col rounded-lg border px-2 py-1.5 text-left text-xs leading-4 ${urgent ? 'border-red-300 bg-red-50 text-red-900' : 'border-stone-200 bg-white text-stone-700'}`;
+        const look = `${single ? '' : 'w-[10.25rem] shrink-0 snap-start scroll-ml-4 sm:w-auto sm:flex-1'} flex flex-col rounded-lg border px-2 py-1.5 text-left text-xs leading-4 ${urgent ? 'border-red-300 bg-red-50 text-red-900' : 'border-stone-200 bg-white text-stone-700'}`;
         const words = (
           <>
             <span className="flex items-start justify-between gap-1">
