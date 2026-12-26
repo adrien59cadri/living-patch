@@ -293,6 +293,7 @@ From a long game of 61 turns, December 2026:
 - **"I got stuck with 3 plants that deer like, and nothing changed."** In a long game, one card now makes way for a new one after a turn in which none was added. The card says so, and a wished-for animal stays. The daily patch keeps its cards still, as saving up for one is part of the puzzle. Long games begun before this keep their old rule (`rules` in the saved game): they are played again from their moves, so a changed rule would break them.
 - **"I thought I'd get 1 new card."** The button now says Swap all.
 - **"I did not understand what wishes were."** Tapping a wish explains it and says what counts.
+- **A late turn had a dozen events, and the ones that mattered got lost.** The end of a turn now shows one to three headlines (`headlines.ts`): losses with what they caused, invaders with what they threaten, plants nearly gone, then good news. One place is kept for good news. The full list, with points, is one tap away.
 - **"So many species it was hard to see."** From 24 species on, lines show only for the species tapped or just added, and buttons show those in danger, few in number, or pillars.
 
 ## Places

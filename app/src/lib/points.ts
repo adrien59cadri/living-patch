@@ -2,6 +2,8 @@ import {
   COVER_POINTS, HELD_BONUS, HUNT_KEEPS, WALL_TURNS, KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, STEP_POINTS, THREATENED_BONUS, THRIVING_AT, THRIVING_BONUS, WISH_BONUS,
   appetiteOf, countOf, foodChains, incomeOf, isOver, isThreatened, isThriving, linksOf, nameOf, pillarsOf, play, scoreOf, setbackOf, startGame, unlockedBy, wishOf,
 } from './game';
+import { headlinesOf } from './headlines';
+import type { Headline } from './headlines';
 import type { Board, GameState, Goal, Link, Loss, Move, Score } from './game';
 
 /**
@@ -28,7 +30,7 @@ const mark = (on: string, species: string[] = [on], links: [string, string][] = 
 type Patch = Pick<GameState, 'patch' | 'held' | 'wished' | 'cover'> & Partial<Pick<GameState, 'regrowing' | 'count'>>;
 
 /** "Cattail, Muskrat and 2 more" */
-function listed(names: string[], most = 3): string {
+export function listed(names: string[], most = 3): string {
   const shown = names.length > most ? names.slice(0, most - 1) : names;
   const rest = names.length - shown.length;
   const parts = rest > 0 ? [...shown, `${rest} more`] : shown;
@@ -161,6 +163,8 @@ export interface MoveRecord {
   lines: PointLine[];
   /** What caused what, when losing one species cost others */
   chains: string[];
+  /** The few things that mattered most, when this ended a turn */
+  headlines?: Headline[];
 }
 
 function titleOf(board: Board, move: Move, before: GameState): string {
@@ -192,22 +196,26 @@ export function movesOf(board: Board, moves: readonly Move[], last = Infinity, s
     if (i < skipped) return [];
     const gone = state.lost.length - before.lost.length;
     const came = move.type === 'end' ? state.patch.filter(id => !before.patch.includes(id)).map(id => nameOf(board, id)) : [];
-    return record(before.turn + 1, `${titleOf(board, move, before)}${gone > 0 ? `: ${gone} species lost` : ''}${came.length > 0 ? `: ${listed(came)} came` : ''}`, explainMove(board, before, state, move), chainsOfLoss(board, state.lost.slice(before.lost.length)));
+    const made = record(before.turn + 1, `${titleOf(board, move, before)}${gone > 0 ? `: ${gone} species lost` : ''}${came.length > 0 ? `: ${listed(came)} came` : ''}`, explainMove(board, before, state, move), chainsOfLoss(board, state.lost.slice(before.lost.length)));
+    return move.type === 'end' ? { ...made, headlines: headlinesOf(board, before, state) } : made;
   });
   return start.points > 0 && skipped === 0 ? [start, ...played] : played;
 }
 
 /** What set off a chain of losses, and everyone who left because of it. Losses that reached no one else are left out. */
-export function chainsOfLoss(board: Board, lost: Loss[]): string[] {
+export const chainsOfLoss = (board: Board, lost: Loss[]): string[] => chainGroups(board, lost).map(c => c.text);
+
+/** The same, with everyone in it */
+export function chainGroups(board: Board, lost: Loss[]): { text: string; ids: string[] }[] {
   const byId = new Map(lost.map(l => [l.id, l]));
   // An animal that lost several foods at once is counted under the last of them to go
   const startOf = (loss: Loss): Loss => (loss.after?.length ? startOf(byId.get(loss.after[loss.after.length - 1])!) : loss);
   const left = new Map<Loss, string[]>();
   for (const loss of lost) {
     const start = startOf(loss);
-    if (start !== loss) left.set(start, [...(left.get(start) ?? []), nameOf(board, loss.id)]);
+    if (start !== loss) left.set(start, [...(left.get(start) ?? []), loss.id]);
   }
-  return [...left].map(([{ id, reason }, names]) => `${nameOf(board, id)} ${reason} → ${listed(names, 4)} left`);
+  return [...left].map(([{ id, reason }, ids]) => ({ ids: [id, ...ids], text: `${nameOf(board, id)} ${reason} → ${listed(ids.map(i => nameOf(board, i)), 4)} left` }));
 }
 
 /** The whole game as plain text, to share when something looks wrong. */
