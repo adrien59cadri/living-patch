@@ -1,15 +1,19 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDataset } from '../hooks/useDataset';
 import { AWAY_COST, COST_PER_STEP, EFFORT_PER_TURN, STARTING_EFFORT,
-  BLIGHT_STRIKES, HELD_BONUS, INVADER_ARRIVES, STEP_POINTS, THREATENED_BONUS, TURNS,
-  chainSteps, dailySeed, isBlocked, isOver, linksOf, missingFor, nameOf,
-  plantAtRisk, play, replay, scoreOf, startGame, unlockedBy,
+  HELD_BONUS, PROTECT_COST, STEP_POINTS, THREATENED_BONUS, TURNS,
+  chainSteps, dailySeed, isOver, nameOf,
+  canProtect, isExposed, plantsAtRisk, play, replay, scoreOf, startGame,
 } from '../lib/game';
 import type { Board, GameState, Move, Puzzle } from '../lib/game';
-import { readBest, readMoves, readPlace, readSeed, saveBest, saveMoves, savePlace, saveSeed } from '../lib/gameStorage';
+import { isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed } from '../lib/gameStorage';
 import { placesFor, puzzleIn } from '../lib/places';
 import type { Place } from '../lib/places';
+import { guideBoard } from '../lib/guide';
+import { SETBACKS } from '../lib/setbacks';
 import { AboutSheet } from '../components/game/AboutSheet';
+import { Details } from '../components/game/Details';
+import { Guide } from '../components/game/Guide';
 import { Hand } from '../components/game/Hand';
 import { Result } from '../components/game/Result';
 import { ScoreBar } from '../components/game/ScoreBar';
@@ -39,54 +43,41 @@ function PlacePicker({ places, place, onChange }: { places: Place[]; place: Plac
 }
 
 /** What is coming, or what is here and doing harm. */
-function Threat({ board, state, risk }: { board: Board; state: GameState; risk: string | null }) {
-  const { invader } = board;
+function Threat({ board, state, risk, onProtect }: { board: Board; state: GameState; risk: string[]; onProtect: () => void }) {
+  const { invader, setback } = board;
   const inTurns = (turn: number) => (turn - state.turn === 1 ? 'after this turn' : `in ${turn - state.turn} turns`);
-  if (state.invaderPresent && invader) {
-    return (
-      <p className="rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-900">
-        🥀 <strong>{nameOf(board, invader.species.id)}</strong> smothers {names(board, invader.targets)} at the end of every
-        turn. Pull it out, or let them go.
-      </p>
-    );
-  }
-  if (invader && state.turn < INVADER_ARRIVES) {
-    return (
-      <p className="text-sm text-stone-700">
-        🌿 <strong>{nameOf(board, invader.species.id)}</strong> invades {inTurns(INVADER_ARRIVES)}. It smothers {names(board, invader.targets)}.
-      </p>
-    );
-  }
-  if (state.turn < BLIGHT_STRIKES) {
-    return (
-      <p className="text-sm text-stone-700">
-        🍂 <strong>Blight</strong> strikes {inTurns(BLIGHT_STRIKES)}
-        {risk ? <> and would kill <strong>{nameOf(board, risk)}</strong>, which most animals rely on. Give them something else too</> : null}.
-      </p>
-    );
-  }
-  return null;
-}
-
-/** Everything about the selected species, whether it is in the patch or on offer. */
-function Details({ board, state, id }: { board: Board; state: GameState; id: string }) {
-  const links = linksOf(board, state.patch, id);
-  const offered = !state.patch.includes(id);
-  const lets = offered ? unlockedBy(board, state, id) : [];
-  const missing = offered ? missingFor(board, state, id) : [];
+  const waiting = invader && state.turn < board.invaderArrives;
   return (
-    <div className="space-y-1">
-      {offered && isBlocked(board, state, id) && <p>Pull out {nameOf(board, board.invader!.species.id)} first.</p>}
-      {missing.map(need => (
-        <p key={need.phrase}>
-          {need.kind === 'food' ? 'Needs food: ' : "Can't live without "}
-          {need.providers.map(p => nameOf(board, p)).join(' or ')}.
+    <div className="space-y-2 text-sm text-stone-700">
+      {state.invaderPresent && invader && (
+        <p className="rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-red-900">
+          🥀 <strong>{nameOf(board, invader.species.id)}</strong> smothers {names(board, invader.targets)} at the end of every
+          turn. Pull it out, or let them go.
         </p>
+      )}
+      {waiting && (
+        <p>
+          🌿 <strong>{nameOf(board, invader.species.id)}</strong> invades {inTurns(board.invaderArrives)}. It smothers {names(board, invader.targets)}.
+        </p>
+      )}
+      {state.turn < board.setbackStrikes && (state.isProtected ? <p>{setback.icon} {setback.protect?.done}</p> : (
+        <div>
+          <p>
+            {setback.icon} <strong>{setback.name}</strong> {inTurns(board.setbackStrikes)}: {setback.does}
+            {risk.length > 0 && <>. Now at risk: <strong>{names(board, risk)}</strong></>}.
+            {!setback.hits && risk.length > 0 && ' Give them something else too.'}
+          </p>
+          {setback.protect && !waiting && (
+            <button
+              onClick={onProtect}
+              disabled={!canProtect(board, state)}
+              className="mt-1.5 rounded-lg border border-stone-400 bg-white px-3 py-1.5 font-medium text-stone-800 hover:bg-stone-50 disabled:border-stone-200 disabled:bg-stone-100 disabled:text-stone-600"
+            >
+              {setback.protect.label} · {PROTECT_COST} effort
+            </button>
+          )}
+        </div>
       ))}
-      {links.length > 0
-        ? <ul>{links.map(l => <li key={l.from + l.to}>{nameOf(board, l.from)} {l.phrase} {nameOf(board, l.to)}.</li>)}</ul>
-        : missing.length === 0 && <p>No links with your patch yet.</p>}
-      {lets.length > 0 && <p>Lets in {names(board, lets)}.</p>}
     </div>
   );
 }
@@ -100,6 +91,7 @@ function Game({ puzzle, day }: { puzzle: Puzzle; day: string }) {
   });
   // Only what was just played animates, not a game restored after a refresh
   const [last, setLast] = useState<{ fresh: string | null; gain: Gain } | null>(null);
+  const [undone, setUndone] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const [reading, setReading] = useState<string | null>(null);
   const [best, setBest] = useState(() => readBest(board.seed));
@@ -107,7 +99,7 @@ function Game({ puzzle, day }: { puzzle: Puzzle; day: string }) {
   const top = useRef<HTMLDivElement>(null);
   const over = isOver(state);
   const { total } = scoreOf(board, state.patch, state.held);
-  const risk = state.turn < BLIGHT_STRIKES ? plantAtRisk(board, state.patch) : null;
+  const risk = isExposed(board, state) ? plantsAtRisk(board, state.patch) : [];
   const shown = selected && state.patch.includes(selected) ? selected : null;
 
   // Once play starts, give the space above the score to the web
@@ -129,8 +121,21 @@ function Game({ puzzle, day }: { puzzle: Puzzle; day: string }) {
     setGame({ state: next, moves });
     setLast({ fresh, gain: { points: after - total, label: after > total ? label : null, key: next.turn } });
     setSelected(null);
+    setUndone(false);
     saveMoves(day, board.seed, moves);
     if (isOver(next)) setBest(saveBest(board.seed, after));
+  };
+
+  // One turn back, for a slip or a second thought. Not further, or the cards to come would be no secret
+  const undo = () => {
+    const moves = game.moves.slice(0, -1);
+    const state = replay(board, moves);
+    if (!state) return;
+    setGame({ state, moves });
+    setLast({ fresh: null, gain: { points: 0, label: null, key: -1 } });
+    setSelected(null);
+    setUndone(true);
+    saveMoves(day, board.seed, moves);
   };
 
   const restart = () => {
@@ -143,7 +148,7 @@ function Game({ puzzle, day }: { puzzle: Puzzle; day: string }) {
   return (
     <div ref={top} className={`scroll-mt-[49px] space-y-3 ${started ? 'min-h-[calc(100dvh-49px)]' : ''}`}>
       <ScoreBar board={board} state={state} goal={goal} total={total} best={best} gain={last?.gain ?? null} />
-      {!over && <Threat board={board} state={state} risk={risk} />}
+      {!over && <Threat board={board} state={state} risk={risk} onProtect={() => move({ type: 'protect' })} />}
       <WebView board={board} state={state} risk={risk} fresh={last?.fresh ?? null} selected={shown} onSelect={setSelected} />
 
       <div aria-live="polite" className="rounded-lg bg-stone-100 p-3 text-sm text-stone-800">
@@ -156,8 +161,12 @@ function Game({ puzzle, day }: { puzzle: Puzzle; day: string }) {
             <Details board={board} state={state} id={shown} />
           </>
         )
-          : state.news.length > 0 ? <ul>{state.news.map((line, i) => <li key={i}>{line}</li>)}</ul>
-            : 'Tap a species to see its links.'}
+          : (
+            <div className="flex items-start justify-between gap-3">
+              {state.news.length > 0 ? <ul>{state.news.map((line, i) => <li key={i}>{line}</li>)}</ul> : <p>{undone ? 'Turn taken back. ' : ''}Tap a species to see its links.</p>}
+              {last && !undone && !over && <button onClick={undo} className="shrink-0 text-emerald-700 underline">Undo turn</button>}
+            </div>
+          )}
       </div>
 
       {over
@@ -168,9 +177,11 @@ function Game({ puzzle, day }: { puzzle: Puzzle; day: string }) {
             state={state}
             onRead={setReading}
             onAdd={id => move({ type: 'add', id })}
-            onSwap={() => move({ type: 'swap' })}
-            onWait={() => move({ type: 'wait' })}
-            onPull={() => move({ type: 'pull' })}
+            others={{
+              onSwap: () => move({ type: 'swap' }),
+              onWait: () => move({ type: 'wait' }),
+              onPull: () => move({ type: 'pull' }),
+            }}
           />
         )}
 
@@ -212,6 +223,14 @@ export default function PlayPage() {
   const [placeId, setPlaceId] = useState(readPlace);
   const place = places.find(p => p.id === placeId) ?? places[0];
   const puzzle = useMemo(() => (place ? puzzleIn(place, species, symbiosis, seed) : null), [place, species, symbiosis, seed]);
+  const guide = useMemo(() => guideBoard(species, symbiosis), [species, symbiosis]);
+  const [guided, setGuided] = useState(isNewPlayer);
+  const rules = useRef<HTMLDetailsElement>(null);
+  const endGuide = () => {
+    saveGuideDone();
+    setGuided(false);
+    window.scrollTo(0, 0);
+  };
   const changePlace = (id: string) => {
     setPlaceId(id);
     savePlace(id);
@@ -225,15 +244,23 @@ export default function PlayPage() {
           Add species that depend on each other. The longer the food chain, the more points.
         </p>
         {place && <PlacePicker places={places} place={place} onChange={changePlace} />}
-        <details className="mt-2 text-sm text-stone-600">
+        <details ref={rules} className="mt-2 text-sm text-stone-600">
           <summary className="cursor-pointer font-medium text-emerald-700">How to play</summary>
           <div className="mt-2 space-y-2 rounded-lg border border-stone-200 bg-white p-3">
+            <p>
+              New here?{' '}
+              <button onClick={() => { rules.current!.open = false; setGuided(true); }} className="font-medium text-emerald-700 underline">
+                Play the guided game
+              </button>
+              . It takes three turns.
+            </p>
             <p>You have {TURNS} turns to build a web of species that depend on each other.</p>
             <p className="font-medium text-stone-800">Each turn, do one thing</p>
             <ul className="list-disc pl-5">
               <li><strong>Add</strong> one of the species offered. An animal can only go in if what it needs is already there.</li>
               <li>Not sure? Tap <strong>Read more</strong> on any card first. Reading doesn't use a turn.</li>
               <li><strong>Wait</strong> to save effort, or <strong>swap all</strong> of them for new ones. Both use a turn.</li>
+              <li>Changed your mind? <strong>Undo</strong> takes back the last turn.</li>
               <li><strong>Pull out</strong> the invasive plant, once it has arrived. This uses a turn too.</li>
             </ul>
             <p className="font-medium text-stone-800">Effort</p>
@@ -256,17 +283,20 @@ export default function PlayPage() {
                 one up {STEP_POINTS[3]}. Plants are worth nothing alone, but everything needs them.
               </li>
               <li>Each link between two species: 1. A threatened species: {THREATENED_BONUS} extra.</li>
-              <li>If the blight strikes and no animal has to leave: {HELD_BONUS}.</li>
+              <li>If the setback strikes and no animal has to leave: {HELD_BONUS}. Not if you paid to stop it.</li>
             </ul>
             <p className="font-medium text-stone-800">Two things to plan for</p>
             <ul className="list-disc pl-5">
               <li>
-                <strong>Invasive plant:</strong> arrives after turn {INVADER_ARRIVES}. It smothers certain plants, named
+                <strong>Invasive plant:</strong> arrives after turn 3, 4 or 5. It smothers certain plants, named
                 above your patch, until you pull it out.
               </li>
               <li>
-                <strong>Blight:</strong> strikes after turn {BLIGHT_STRIKES} and kills the plant that most of your animals
-                rely on.
+                <strong>A setback:</strong> one of these, after turn 7, 8 or 9. You can pay {PROTECT_COST} effort and a turn to
+                stop all but the blight.
+                <ul className="mt-1 list-none space-y-1">
+                  {Object.values(SETBACKS).map(({ id, icon, name, does }) => <li key={id}>{icon} <strong>{name}</strong>: {does}.</li>)}
+                </ul>
               </li>
             </ul>
             <p>
@@ -276,20 +306,20 @@ export default function PlayPage() {
           </div>
         </details>
       </div>
-      {puzzle ? <Game key={puzzle.board.seed} puzzle={puzzle} day={today} /> : (
+      {guided && guide ? <Guide board={guide} onDone={endGuide} /> : puzzle ? <Game key={puzzle.board.seed} puzzle={puzzle} day={today} /> : (
         <p className="py-8 text-center text-sm text-stone-500">
           The game needs more species. Turn on the Northeast PA pack in Settings.
         </p>
       )}
-      <p className="text-xs text-stone-500">
-        {seed === today ? "Today's patch is the same for everyone. " : 'This is a practice patch. '}
-        <button
-          onClick={() => changeSeed(seed === today ? `practice-${Math.random().toString(36).slice(2, 7)}` : today)}
-          className="text-emerald-700 underline"
-        >
-          {seed === today ? 'Practice on a random patch' : "Back to today's patch"}
-        </button>
-      </p>
+      {!(guided && guide) && <p className="text-xs text-stone-500">
+          {seed === today ? "Today's patch is the same for everyone. " : 'This is a practice patch. '}
+          <button
+            onClick={() => changeSeed(seed === today ? `practice-${Math.random().toString(36).slice(2, 7)}` : today)}
+            className="text-emerald-700 underline"
+          >
+            {seed === today ? 'Practice on a random patch' : "Back to today's patch"}
+          </button>
+        </p>}
       <p className="text-xs text-stone-500">
         The links come from this app's data. The rest is simplified: here, being eaten never removes a species.
       </p>

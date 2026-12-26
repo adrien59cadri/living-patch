@@ -1,8 +1,8 @@
 import type { Move } from './game';
 
-// v3: species now cost effort, so older scores can't be compared
-const BEST_KEY = 'living-patch-game-v3';
-const PROGRESS_KEY = 'living-patch-game-progress-v3';
+// v4: setbacks now vary, so older scores can't be compared
+const BEST_KEY = 'living-patch-game-v4';
+const PROGRESS_KEY = 'living-patch-game-progress-v4';
 
 /** Games started today, so a refresh picks up where it left off. */
 interface Progress {
@@ -52,6 +52,14 @@ export const readPlace = (): string | null => {
   return typeof id === 'string' ? id : null;
 };
 export const savePlace = (id: string) => write(PLACE_KEY, { id });
+
+const GUIDE_KEY = 'living-patch-game-guide';
+// Scores and games from every version so far. Someone who has any has played before
+const PLAYED_BEFORE = [BEST_KEY, PROGRESS_KEY, ...[1, 2, 3].flatMap(v => [`living-patch-game-v${v}`, `living-patch-game-progress-v${v}`])];
+
+/** True until someone has played, or finished or skipped the guided game. */
+export const isNewPlayer = (): boolean => !read(GUIDE_KEY).done && PLAYED_BEFORE.every(key => Object.keys(read(key)).length === 0);
+export const saveGuideDone = () => write(GUIDE_KEY, { done: true });
 
 export const readSeed = (day: string): string => readProgress(day).seed;
 

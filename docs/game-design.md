@@ -1,6 +1,6 @@
 # Build a Patch: how the game works and why
 
-The rules are in `app/src/lib/game.ts`, the kinds of land in `app/src/lib/settings.ts`. Change this file whenever a rule changes.
+The rules are in `app/src/lib/game.ts`, the kinds of land in `app/src/lib/settings.ts`, the setbacks in `app/src/lib/setbacks.ts`. Change this file whenever a rule changes.
 
 ## The idea
 Players rebuild a patch of the Pennypack Creek valley, near Philadelphia. They should come away knowing that animals depend on particular plants and on each other, and that a varied web survives trouble.
@@ -19,8 +19,11 @@ Players rebuild a patch of the Pennypack Creek valley, near Philadelphia. They s
    - **Wait** to save effort and keep the same cards.
    - **Swap all** the cards.
    - **Pull out** the invasive plant once it has arrived.
+   - **Protect** the patch from the setback that is coming.
+
+   **Undo** takes back the last turn, once, so trying things is safe but the cards to come stay a secret.
 4. **See the web grow**: the species pops in and its links draw themselves.
-5. **Survive** two known events: the invasive plant arrives after turn 4, and blight kills the most relied-on plant after turn 8.
+5. **Survive** two known events: an invasive plant after turn 3, 4 or 5, and a setback after turn 7, 8 or 9.
 6. **Finish** with stars, a best score, and a result to share. A new patch comes each day, the same for everyone.
 
 ## Effort: what it costs to bring a species in
@@ -37,10 +40,34 @@ Start with 4, gain 3 each turn.
 
 So the way to make an animal cheap is to plant what it eats, in the land it belongs to. The details sheet spells out each price.
 
+## Setbacks
+Each patch has one, announced from the first turn. Plants at risk are marked in the web and on the cards.
+
+| Setback | Where | What it takes | How to answer |
+|---|---|---|---|
+| Blight | woods, meadow | The plant most animals rely on | Give them more than one source |
+| Hungry deer | woods, meadow | Plants deer damage badly | Plants they avoid, or a fence |
+| Flood | creek | Plants that don't grow by water | Creekside plants, or logs to hold the bank |
+| Drought | creek | Plants that only grow on wet ground | Plants that also grow elsewhere, or stored water |
+
+- **Protecting costs 3 effort and a turn, and gives up the 10-point bonus.** It is the safe choice; a patch that holds by itself is the better one.
+- **Measured over 72 days**: the best play protects in about half the floods and hardly ever otherwise. So protection is a safety net, not a must.
+- Animals are never hit directly. They leave when what they need is gone.
+
+**Where the facts come from**
+- **Flood and drought** use `habitat` from the dataset. Simplified: a real flood or drought harms some of these plants and spares others.
+- **Deer** use `app/src/data/deer.json`: plants rated C or D in [Rutgers bulletin E271](https://extension.rutgers.edu/deer-resistant-plants), from northern New Jersey. Black cherry is left out; the file says why.
+- **They happen here**: flooding and bank erosion in the [Pennypack Creek study](https://tyler.temple.edu/sites/tyler/files/p/PPCreek_ExecSum.pdf), a [drought watch in the southeast of the state](https://www.weather.gov/media/phi/DGT/DGT_PHI_11012024.pdf) in autumn 2024, and [two decades of planting trees among deer](https://er.uwpress.org/content/30/1/59) in the Pennypack Preserve.
+
+## The guided first game
+Three turns by the creek: cattail, then the muskrat that eats it, then the mink that hunts the muskrat. Only one card can be added at each step, so nobody can go wrong. New players see it first and can skip it. It can be opened again from How to play. See `app/src/lib/guide.ts`.
+
 ## What changes from day to day
 - **Land**: woods, meadow or creek, in turn. Based on `habitat` in the data.
 - **Starting plants**: three, from that kind of land where possible. One is always at risk from the invasive plant.
 - **Invasive plant**: a different one each day.
+- **Setback**: a different kind from the day before, and at least one plant at risk from the start, except from blight.
+- **Timing**: both events move by a turn or two.
 - **Cards**: about 30 a day out of the species recorded in the valley. The row always has two that could live in the patch, while the deck still has them.
 
 ## Rewards
@@ -49,7 +76,7 @@ So the way to make an animal cheap is to plant what it eats, in the land it belo
 | Animal by its step in the food chain | 2, 5, 9 |
 | Each link between two species | 1 |
 | Threatened species | 2 |
-| No animal leaves when the blight strikes | 10 |
+| No animal leaves when the setback strikes, without paying to stop it | 10 |
 
 - **Plants score nothing alone.** They are the investment.
 - **Moments**: points float up as they are earned, longer chains and a patch that holds get their own message, and stars fill in along the way.
@@ -62,7 +89,7 @@ Chosen because it is easy to keep consistent, needs no artist, and loads fast on
 - **2D for now.** Isometric or another flat trick for depth is fine later. No real 3D.
 - **Land**: flat shapes with soft edges and no outlines, textures or gradients, drawn as SVG in code. One layer of shadow at most.
 - **Species**: the real photo in a round white frame, always. People should recognise the animal outdoors.
-- **When a photo is missing**: one flat silhouette per kind of species. The emoji used today are a stand-in, because they look different on every phone.
+- **When a photo is missing**: one flat silhouette per kind of species, from `app/src/data/silhouettes.json`. Emoji look different on every phone.
 - **Colour**: a few tones each for woods (deep green), meadow (straw yellow) and creek (blue-green), on the app's stone background. Red only for harm, amber only for reward.
 - **Movement**: short and only to show what changed. None when the device asks for reduced motion.
 
@@ -71,14 +98,14 @@ Chosen because it is easy to keep consistent, needs no artist, and loads fast on
 2. **Silhouettes** from [PhyloPic](https://www.phylopic.org) where a photo is missing: free, small, and mostly public domain. Prefer those that need no credit.
 3. **Simple shapes in code** for everything else, such as land, effort and setbacks.
 
-Not done yet: land shapes behind the web, silhouettes in place of emoji.
+Not done yet: land shapes behind the web, shapes in place of the emoji for land and setbacks.
 
 ## Keeping it varied
 `app/src/lib/__tests__/gameVariety.test.ts` plays 120 days of real puzzles. Run it with `cd app && npx vitest run gameVariety`; it prints the numbers.
 
 | Scenario | Must hold |
 |---|---|
-| Day to day | Under 30% of cards shared with the day before, never the same land or invasive plant twice running |
+| Day to day | Under 30% of cards shared with the day before, never the same land, invasive plant or setback twice running |
 | Different starts | Over 70% of animals take at least twice the effort on some days than on others |
 | Within a patch | More than two openings can earn two stars, and lead to different patches |
 | Choice | A real choice on over 75% of turns |
@@ -104,7 +131,6 @@ A game is always played in one place, with only the species and links recorded t
 `app/src/data/places/pennypack.json` lists the species and explains the rule: research-grade iNaturalist records in the watershed, with a slightly wider area for sensitive species whose location is blurred. Small night-time insects are under-recorded, so missing from the list does not mean missing from the valley.
 
 ## Known limits and ideas
-- The two events always come on the same turns. Varying them, or adding others, would do most for variety now.
 - Being eaten never removes a species.
 - The valley's most recorded species are not all in the dataset yet, such as song sparrow, bluegill, mayapple and spring beauty.
 - Shaping the land by actions, and more regions: see `game-plan.md`.

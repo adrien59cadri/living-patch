@@ -18,10 +18,10 @@ Every stage has to pass the same tests:
 - Links, needs and prices come from real data
 
 ## Short term: make today's game easier and livelier
-1. **A guided first game**: three turns that teach plant, plant eater, hunter by doing it
-2. **Undo** the last turn, so trying things is safe
+1. **A guided first game**: three turns that teach plant, plant eater, hunter by doing it. *Built*
+2. **Undo** the last turn, so trying things is safe. *Built*
 3. **Show what if**: touch a card and see its links and points on the web before adding it
-4. **Setbacks that vary**: flood, drought and hungry deer to begin with, two per puzzle, on changing turns and always announced (see below)
+4. **Setbacks that vary**: flood, drought and hungry deer, on changing turns and always announced. *Built: one per puzzle, besides the invasive plant*
 5. **A wish of the day**: "Bring back the wood duck". A clear goal beats a number
 6. **Field journal**: every species you have brought in, with a streak for daily play
 

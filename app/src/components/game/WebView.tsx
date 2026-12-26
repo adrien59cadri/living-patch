@@ -9,8 +9,8 @@ const BAND_COLORS = ['bg-emerald-100', 'bg-lime-50', 'bg-sky-50', 'bg-indigo-50'
 interface Props {
   board: Board;
   state: GameState;
-  /** The plant the blight would take now */
-  risk: string | null;
+  /** The plants the setback would take now */
+  risk: string[];
   /** The species just added, which is the one that animates */
   fresh: string | null;
   /** A species in the patch, or one of the cards on offer */
@@ -64,7 +64,7 @@ export function WebView({ board, state, risk, fresh, selected, onSelect }: Props
       {patch.map(id => {
         const spot = spots.get(id)!;
         const count = linksOf(board, patch, id).length;
-        const danger = smothered.has(id) ? 'being smothered' : id === risk ? 'at risk from the blight' : null;
+        const danger = smothered.has(id) ? 'being smothered' : risk.includes(id) ? `at risk from: ${board.setback.name}` : null;
         return (
           <button
             key={id}
@@ -84,7 +84,7 @@ export function WebView({ board, state, risk, fresh, selected, onSelect }: Props
               />
               {danger && (
                 <span aria-hidden="true" className="absolute -right-2 -top-1 text-base leading-none">
-                  {smothered.has(id) ? '🥀' : '🍂'}
+                  {smothered.has(id) ? '🥀' : board.setback.icon}
                 </span>
               )}
             </span>

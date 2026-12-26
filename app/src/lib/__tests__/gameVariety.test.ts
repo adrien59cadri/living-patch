@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EFFORT_PER_TURN, canAdd, canLive, chainSteps, costOf, dailySeed, isOver, linksOf, play, scoreOf, startGame, unlockedBy } from '../game';
+import { EFFORT_PER_TURN, canAdd, canLive, canProtect, chainSteps, costOf, dailySeed, isOver, linksOf, play, scoreOf, startGame, unlockedBy } from '../game';
 import type { Board, GameState, Move } from '../game';
 import { SETTINGS } from '../settings';
 import { PLACES, puzzleIn, speciesIn } from '../places';
@@ -74,9 +74,10 @@ function bestFrom(board: Board, from: GameState, width = 12): GameState {
       const moves: Move[] = state.row.filter(id => canAdd(board, state, id)).map(id => ({ type: 'add', id }));
       moves.push({ type: 'swap' }, { type: 'wait' });
       if (state.invaderPresent) moves.push({ type: 'pull' });
+      if (canProtect(board, state)) moves.push({ type: 'protect' });
       for (const move of moves) {
         const after = play(board, state, move);
-        next.set([[...after.patch].sort(), after.row, after.effort, after.invaderPresent].join('|'), after);
+        next.set([[...after.patch].sort(), after.row, after.effort, after.invaderPresent, after.isProtected].join('|'), after);
       }
     }
     games = [...next.values()].sort((a, b) => total(board, b) - total(board, a)).slice(0, width);
@@ -110,6 +111,13 @@ describe('from day to day', () => {
   it('knows what kind of land every species belongs in', () => {
     const known = new Set(SETTINGS.flatMap(s => [...s.habitats]));
     expect(speciesIn(place, species).filter(s => !s.habitat?.some(h => known.has(h))).map(s => s.id)).toEqual([]);
+  });
+
+  it('brings a different setback from one day to the next, and all of them in a week', () => {
+    const setbacks = puzzles.map(({ board }) => board.setback.id);
+    expect(setbacks.filter((id, i) => i > 0 && id === setbacks[i - 1])).toEqual([]);
+    expect(new Set(setbacks.slice(0, 7)).size).toBe(4);
+    expect(new Set(puzzles.map(({ board }) => `${board.invaderArrives}, ${board.setbackStrikes}`)).size).toBe(9);
   });
 
   it('brings a different invasive plant each day', () => {

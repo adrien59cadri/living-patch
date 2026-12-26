@@ -36,3 +36,11 @@ export function belongsIn(habitat: readonly string[] | null | undefined, setting
   const known = (habitat ?? []).filter(h => KNOWN.has(h));
   return known.length === 0 || known.some(h => setting.habitats.has(h));
 }
+
+/** True when every place the species is known to live is this kind of land. */
+export function onlyIn(habitat: readonly string[] | null | undefined, setting: Setting): boolean {
+  const known = (habitat ?? []).filter(h => KNOWN.has(h));
+  return known.length > 0 && known.every(h => setting.habitats.has(h));
+}
+
+export const settingById = (id: SettingId): Setting => SETTINGS.find(s => s.id === id)!;

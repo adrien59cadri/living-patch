@@ -28,7 +28,7 @@ export function Result({ board, state, goal, best, justFinished, onAgain }: Prop
     heading.current?.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
   }, [justFinished]);
 
-  const text = `Build a Patch ${board.seed}: ${score.total} points ${'⭐'.repeat(stars)}\n🌿 ${score.species} species  🔗 ${score.links} links${score.held ? '  🍂 survived the blight' : ''}`;
+  const text = `Build a Patch ${board.seed}: ${score.total} points ${'⭐'.repeat(stars)}\n🌿 ${score.species} species  🔗 ${score.links} links${score.held ? `  ${board.setback.icon} my patch held` : ''}`;
   const share = async () => {
     try {
       await navigator.clipboard.writeText(text);
@@ -41,7 +41,7 @@ export function Result({ board, state, goal, best, justFinished, onAgain }: Prop
     ['Food chains', score.chain],
     [`${score.links} links`, score.links],
     [`${score.threatened} threatened species`, score.threatened * THREATENED_BONUS],
-    [score.held ? 'Your patch held in the blight' : 'No bonus from the blight', score.held ? HELD_BONUS : 0],
+    [`${board.setback.name}: ${score.held ? 'your patch held' : state.isProtected ? 'stopped, so no bonus' : 'no bonus'}`, score.held ? HELD_BONUS : 0],
   ];
 
   return (
