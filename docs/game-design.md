@@ -220,7 +220,11 @@ A long game can start next to another long game of the player (`lib/patches.ts`,
 - **"Let them come" shows it most**, as asked: up to 12 species come over instead of 6, and they stand under "From next door" with where they come from. Measured in 5 games each, next to a Pennypack patch in which everything thrives: 67 species at turn 40 in the Backyard wood instead of 43, and 74 at Tinicum instead of 47. With cards 29 instead of 21, and 24 instead of 15.
 - **What we found making it**: no fish was ever dealt at Tinicum, as nothing there fed the small ones. Since rules 16 it has midges and algae.
 - **What can cross** is shown on the map: signs on the lines say how life gets across, and tapping one lists every species that could (`crossers`), and what the player's patches would send now. "Start the map over" drops all long games after asking, and keeps records and daily games.
-- **Not yet**: mammals, frogs and turtles that would walk. What stops them is roads, which the game does not have.
+- **A wildlife corridor** (`corridor` move, 25) takes a road between two places out of the way, for good and both ways. The paths in the pack say where a road is (`road`). Up to 4 kinds that go on foot and thrive then come over (`MOST_WALKING`), on top of those that fly. Not to Tinicum, which is 25 km away. The roads are made up.
+- **Who can walk over**: only the 19 kinds with `arrives` by `land`. Cameras saw 14 of them in a passage under a road (K45, K47, K48). The other 5 are frogs, toads and newts of kinds found at the tunnels in Vermont (K46). No source was found for box turtles, chipmunks, skunks or rabbits, so they can't.
+- **A tree of what can be done for the map** (`lib/tree.ts`, shown on the map page). Each is learned by doing something in a patch first: collect seed and build a nursery to share one, have a fish to open a stream, bring in 2 kinds that walk to make a corridor. It stays learned until the map is started over.
+- **The tree only hides buttons, it is not a rule**: `priceOf` never asks what was learned, so saved games play back the same and it needed no new `LONG_RULES`.
+- **Measured** in 60 simulated games of 60 turns: no fish ever reached 7, so one fish of any number is enough. The Beaver pond has one by turn 7, and Pennypack only once a pond is dug.
 - **Measured** in 9 simulated Pennypack games of 40 turns, with and without help from a real player's Beaver pond: 22, 34 and 62 species at turns 10, 20 and 40 instead of 21, 33 and 60, and as many losses. A small push, as intended.
 
 ## Let them come (beta)

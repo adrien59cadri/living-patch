@@ -1,4 +1,5 @@
 import type { Help, Move } from './game';
+import type { LearnId } from './tree';
 
 // v14: daily patches are calmer, so older scores can't be compared
 const BEST_KEY = 'living-patch-game-v14';
@@ -95,16 +96,33 @@ export const readLong = (place: string): LongGame | null => {
   return game && typeof game.seed === 'string' && Array.isArray(game.moves) ? game : null;
 };
 const WORLD_KEY = 'living-patch-game-world-v1';
+/** What is kept for the whole map: streams opened and corridors made by games that are gone, and what the player has learned */
+type World = 'opened' | 'corridors' | 'learned';
+const worldNow = (what: World): string[] => { const kept = read(WORLD_KEY)[what]; return Array.isArray(kept) ? kept : []; };
+const addToWorld = (what: World, ids: string[]) => {
+  const all = new Set([...worldNow(what), ...ids]);
+  if (all.size > worldNow(what).length) write(WORLD_KEY, { ...read(WORLD_KEY), [what]: [...all] });
+};
+/** A corridor between two places, the same from either side */
+export const corridorOf = (a: string, b: string) => [a, b].sort().join('|');
+const placeOf = (shelf: string) => shelf.replace('/wild', '');
 const openedIn = (game: LongGame | null): string[] => (game?.moves ?? []).flatMap(m => (m.type === 'open' ? [m.id] : []));
-/** What was done for the whole map by games that are gone */
-const openedBefore = (): string[] => { const { opened } = read(WORLD_KEY); return Array.isArray(opened) ? opened : []; };
+const corridorsIn = (shelf: string, game: LongGame | null): string[] => (game?.moves ?? []).flatMap(m => (m.type === 'corridor' ? [corridorOf(placeOf(shelf), m.id)] : []));
 /** The places a stream was opened to. Taken from the moves of each game, so that undoing one closes it again */
-export const openedStreams = (): string[] => [...new Set([...openedBefore(), ...Object.keys(longGames()).flatMap(shelf => openedIn(readLong(shelf)))])];
+export const openedStreams = (): string[] => [...new Set([...worldNow('opened'), ...Object.keys(longGames()).flatMap(shelf => openedIn(readLong(shelf)))])];
+/** The wildlife corridors, each named by the two places it joins (`corridorOf`). Undoing takes one away too */
+export const madeCorridors = (): string[] => [...new Set([...worldNow('corridors'), ...Object.keys(longGames()).flatMap(shelf => corridorsIn(shelf, readLong(shelf)))])];
+/** What the player has learned by doing. It stays learned, whatever becomes of the patch */
+export const readLearned = (): LearnId[] => worldNow('learned') as LearnId[];
+export const saveLearned = (ids: LearnId[]) => addToWorld('learned', ids);
 
 export function saveLong(place: string, game: LongGame) {
   const last = readLong(place);
-  // A new game takes the place of the old one, but a stream it opened stays open
-  if (last && last.seed !== game.seed && openedIn(last).length > 0) write(WORLD_KEY, { opened: [...new Set([...openedBefore(), ...openedIn(last)])] });
+  // A new game takes the place of the old one, but what it did for the whole map stays
+  if (last && last.seed !== game.seed) {
+    addToWorld('opened', openedIn(last));
+    addToWorld('corridors', corridorsIn(place, last));
+  }
   write(LONG_KEY, { ...longGames(), [place]: { ...longGames()[place], game } });
 }
 /** The most wishes that came true in one long game */
@@ -117,7 +135,7 @@ export function saveLongBest(place: string, wishes: number): number {
 
 /** The shelves with a long game on them that was begun */
 export const startedLong = (): string[] => Object.keys(longGames()).filter(shelf => readLong(shelf)?.moves.length);
-/** Starts the whole map over: every long game goes, and the streams are blocked again. Records and daily games stay */
+/** Starts the whole map over: every long game goes, with all that was done for the map and learned. Records and daily games stay */
 export function clearLong() {
   write(WORLD_KEY, {});
   write(LONG_KEY, Object.fromEntries(Object.entries(longGames()).flatMap(([shelf, { best }]) => (best ? [[shelf, { best }]] : []))));

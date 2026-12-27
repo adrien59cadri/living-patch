@@ -105,26 +105,14 @@ In the Beaver pond, life comes over from the creek and from other ponds. Those n
 **World actions** (idea from a player; the first two are built, December 2026)
 - What a patch does for the whole map, so that spare effort late in a long game has a use. Bought in one patch, felt in new games elsewhere. The rule: help is fixed when a new game starts, and an empty map stays fair
 - Built: **share the nursery** and **open a blocked stream**. See `game-design.md`
-- **Plant a corridor**: a new way between two places, so that mammals, frogs and turtles can walk across. Needs sources on what really uses one
 - **Shared deer hunt**: fewer deer at the start in every connected place, as deer do not stop at a boundary
 - **Volunteer crew**: pulls out one of the first weeds in the next place
 - **Effects nobody pays for**: beavers upstream soften droughts and floods downstream, and hunting birds of one patch thin out pests next door. The other way round, a patch full of ivy could send seeds. Try the good ones first, as the bad ones may feel like a punishment
 
-**A tech tree for the whole map** (idea from a player, December 2026)
-- What the player can do for the map grows in branches, and blocks on the map (dams, a road pipe, later a road) show which branch takes them away
-- A step is **unlocked by doing something in a patch**, not only by saving effort, so that it teaches why it matters
-
-| Branch | First | Then | Last |
-|---|---|---|---|
-| Plants | Collect seed | Nursery | Shared nursery |
-| Water | Mend a dam | Build a dam | Open a blocked stream |
-| Wildlife | Nest boxes | Manage deer | Wildlife corridor |
-| People | Invite volunteers | Train them | Crews that work across patches, cats kept indoors |
-
-- **Rules**: basic actions are never locked, so one patch on an empty map still plays well. Unlocks are copied into a game when it starts, as help is, so saved games do not change. Nature's way stays cheapest. Each step has a short lesson with a source. Not in daily patches, which stay casual
-- **First version, small**: only the world actions (shared nursery, stream, corridor, deer hunt) are in the tree, and chapters go on unlocking the rest. For example, opening a stream could ask for a patch that kept its fish through a dry year
-- **Risk**: it turns into a chore, or someone who plays one place never sees the last steps. Check in simulation how many games each step takes, and stop at about two
-- **Before building**: decide what happens to players who opened a stream already (they keep it), and where the tree is shown (the map page)
+**A tech tree for the whole map** (idea from a player, December 2026). **First version built**: three branches on the map page, each with something to learn first in a patch. See [game design](game-design.md)
+- **Later, a fourth branch, People**: invite volunteers, train them, then crews that work across patches, and cats kept indoors
+- **Later, steps within a patch** (dams, boxes, deer) in the tree. Basic actions are never locked, so one patch on an empty map still plays well. Not in daily patches, which stay casual
+- **To watch**: whether learning feels like a chore, and whether someone who plays one place ever sees the last steps
 
 **Cats, a problem people can solve** (planned)
 - The domestic cat is recorded in both real places (18 times at Pennypack, 7 at Tinicum), and only a feral cat of Florida is in the data. It needs its own entry for eastern Pennsylvania, with links to the birds and small mammals it kills

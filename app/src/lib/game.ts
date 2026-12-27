@@ -346,6 +346,8 @@ export interface Board {
   stock?: string[];
   /** The places a blocked stream can be opened to from here */
   opens?: Deck['opens'];
+  /** The roads a wildlife corridor can cross from here. Only in long games */
+  roads?: Deck['roads'];
   /** The player only plants. Animals come by themselves when the patch suits them */
   animalsCome?: boolean;
   /** The setbacks of a long game, in turn */
@@ -455,6 +457,8 @@ export interface GameState {
     isShared?: boolean;
     /** The places a blocked stream was opened to from here */
     opened?: string[];
+    /** The places a wildlife corridor was made to from here */
+    joined?: string[];
     /** The species that have boxes. They stay up when the species is lost */
     boxes?: string[] };
   /** The events of the last move. What it did to the score is worked out in points.ts */
@@ -466,7 +470,7 @@ export { dailySeed, seededRandom } from './random';
 
 export type Move =
   // `open` names the place at the other end of a blocked stream, the others a species
-  | { type: 'add' | 'pull' | 'fence' | 'box' | 'seed' | 'raise' | 'open'; id: string }
+  | { type: 'add' | 'pull' | 'fence' | 'box' | 'seed' | 'raise' | 'open' | 'corridor'; id: string }
   | { type: 'swap' | 'cull' | 'wall' | 'hunt' | 'volunteer' | 'protect' | 'dam' | 'drain' | 'pond' | 'crew' | 'deer_fence' | 'nursery' | 'wish' | 'goOn' | 'end' | 'mow' | 'mow_part' | 'mow_plan' | 'girdle' | 'fell' | 'gap_plan' | 'share' };
 
 export interface Loss {
@@ -574,7 +578,7 @@ function wishFor(day: number | null, random: () => number, deck: string[], depth
 
 /** What a deck decides about its games. Everything else is the same for all. */
 export type Neighbor = NonNullable<Deck['neighbors']>[number];
-export type DeckRules = Pick<Deck, 'region' | 'lands' | 'grazer' | 'neighbors' | 'begins_with' | 'opens'> & { help?: Help };
+export type DeckRules = Pick<Deck, 'region' | 'lands' | 'grazer' | 'neighbors' | 'begins_with' | 'opens' | 'roads'> & { help?: Help };
 /** What another patch of the player and the opened streams give a new game. Without a patch, `place` and `name` are empty. Kept with that game, so changing the other patch later can't change it */
 export interface Help {
   /** The deck it was played with, and its name */
@@ -599,13 +603,15 @@ export const SHARE_COST = 10;
 export const STOCK_PLANTS = 7;
 /** Takes a dam or a pipe out of the stream to another place, for all games to come */
 export const OPEN_COST = 25;
+/** Plants a strip of trees and shrubs to another place, with a passage under the road, for all games to come */
+export const CORRIDOR_COST = 25;
 
 /** Returns null when the enabled data is too small for a puzzle. */
 export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rules: DeckRules, seed: string, isLong = false, version = LONG_RULES): Board | null {
   const deckSize = isLong ? LONG_DECK_SIZE : DECK_SIZE;
   const mostDiscoveries = isLong ? 2 * MOST_DISCOVERIES : MOST_DISCOVERIES;
   const random = seededRandom(seed);
-  const { region, lands, grazer, neighbors: nextDoor = [], help, begins_with: begins, opens } = rules;
+  const { region, lands, grazer, neighbors: nextDoor = [], help, begins_with: begins, opens, roads } = rules;
   const local = allSpecies
     .filter(s => (s.occurrences ?? []).some(o => o.region === region) || s.region === region)
     .sort((a, b) => (a.id < b.id ? -1 : 1));
@@ -918,6 +924,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     ...(comers.length > 0 && { comers, neighbors }),
     ...(help && { help, seeds, stock: stock.filter(id => !start.includes(id)) }),
     ...(isLong && opens && { opens }),
+    ...(isLong && roads && { roads }),
     eats,
     hunters,
     ...(isLong && version >= 3 && { pondLife, ...(split ? { chapters: split.chapters, waterLife: split.waterLife, topHunters: split.topHunters } : { standsAt: Math.ceil(dealt * STANDS_WITH) }) }),
@@ -1394,7 +1401,7 @@ export function comersOf(board: Board, state: GameState): { ready: string[]; wai
   return { ready: away.filter(id => !waiting.includes(id)).sort((a, b) => Number(wasLost(a)) - Number(wasLost(b))), waiting };
 }
 
-const COMES_BY = { water: 'by water and wind', air: 'through the air', birds: 'on water birds', stream: 'up the stream' } as const;
+const COMES_BY = { water: 'by water and wind', air: 'through the air', birds: 'on water birds', stream: 'up the stream', land: 'on foot' } as const;
 /** The place next door it comes from */
 export const neighborOf = (board: Board, id: string) => board.neighbors?.find(n => n.species.includes(id));
 
@@ -1644,6 +1651,7 @@ export function priceOf(board: Board, state: GameState, move: Move): number | nu
     case 'seed': return canGiveSeed(board, state, move.id) ? SEED_COST : null;
     case 'share': return canHelp(state) && state.long!.hasNursery && !state.long!.isShared ? SHARE_COST : null;
     case 'open': return canHelp(state) && board.opens?.some(o => o.to === move.id) && !state.long!.opened?.includes(move.id) ? OPEN_COST : null;
+    case 'corridor': return canHelp(state) && board.roads?.some(r => r.to === move.id) && !state.long!.joined?.includes(move.id) ? CORRIDOR_COST : null;
     case 'cull': return state.herd > 0 ? CULL_COST : null;
     case 'wall': return !isLasting(board) && state.herd > 0 && !isWalled(state) && !state.long?.hasDeerFence ? WALL_COST : null;
     // Where animals come by themselves there is half the effort, and the deer cost as much
@@ -1885,7 +1893,7 @@ export function play(board: Board, state: GameState, move: Move): GameState {
   const next = playMove(board, state, move);
   if (next === state || !hasAllFour(board) || move.type === 'end' || move.type === 'goOn') return next;
   // This helps other places, not this one
-  if (move.type === 'share' || move.type === 'open') return next;
+  if (move.type === 'share' || move.type === 'open' || move.type === 'corridor') return next;
   // Trained volunteers would have pulled it out themselves
   if (move.type === 'pull' && state.long!.hasCrew && isSince14(board)) return next;
   return { ...next, long: { ...next.long!, lastHelp: state.turn + 1 } };
@@ -1953,6 +1961,7 @@ function playMove(board: Board, state: GameState, move: Move): GameState {
     case 'deer_fence': next.long = { ...state.long!, hasDeerFence: true }; break;
     case 'share': next.long = { ...state.long!, isShared: true }; break;
     case 'open': next.long = { ...state.long!, opened: [...(state.long!.opened ?? []), move.id] }; break;
+    case 'corridor': next.long = { ...state.long!, joined: [...(state.long!.joined ?? []), move.id] }; break;
     case 'nursery': next.long = { ...state.long!, hasNursery: true }; break;
     case 'raise': next.long = { ...state.long!, raises: move.id === RAISE_SCARCEST ? undefined : move.id }; break;
     case 'wish': {

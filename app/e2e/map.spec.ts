@@ -65,3 +65,22 @@ test('an opened stream shows on the map, and its fish wait next door where anima
   await expect(nearby.getByRole('button', { name: /American Eel/ })).toBeVisible();
   await expect(nearby.getByText('🐟 from the river')).toBeVisible();
 });
+
+test('the map says what to learn first, and a corridor takes the road out of the way', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('/#/play/map');
+  const tree = page.getByRole('region', { name: 'Work for the whole map' });
+  await expect(tree.getByRole('img', { name: 'Locked' })).toHaveCount(3);
+  const sign = page.getByRole('button', { name: /^What can cross between Meadow and Pennypack/ });
+  await expect(sign).toHaveAccessibleName(/road in the way/);
+  await sign.click();
+  await expect(page.getByText('A road is in the way.')).toBeVisible();
+  await page.evaluate(() => localStorage.setItem('living-patch-game-world-v1', '{"corridors":["meadow|pennypack"],"learned":["walkers","fish"]}'));
+  await page.reload();
+  await expect(sign).not.toHaveAccessibleName(/road in the way/);
+  await sign.click();
+  await expect(page.getByText('You made a wildlife corridor.')).toBeVisible();
+  await expect(tree.getByRole('img', { name: 'Locked' })).toHaveCount(1);
+  await expect(tree.getByRole('img', { name: 'Done', exact: true })).toHaveCount(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+});

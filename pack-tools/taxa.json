@@ -369,7 +369,13 @@
         "author": "JeffreyGammon",
         "source_url": "https://en.wikipedia.org/wiki/Sciurus_carolinensis"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "arrives": {
+        "title": "Sparks and Gates, 2017: culverts under roads in Maryland",
+        "url": "https://www.conservationevidence.com/individual-study/8161",
+        "quote": "found that culverts were used by a range of mammal species to cross roads",
+        "by": "land"
+      }
     },
     {
       "id": "mammal_white-tailed-deer",
@@ -1808,7 +1814,13 @@
         "author": "Contrabaroness",
         "source_url": "https://en.wikipedia.org/wiki/Lithobates_clamitans"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "arrives": {
+        "title": "University of Vermont, 2025: tunnels for amphibians",
+        "url": "https://www.uvm.edu/uvmnews/news/amphibian-road-mortality-drops-over-80-wildlife-underpasses-study-shows",
+        "quote": "benefited the most from the underpasses, with consistent use and drastically fewer fatalities",
+        "by": "land"
+      }
     },
     {
       "id": "reptile_painted-turtle",
@@ -1879,7 +1891,13 @@
         "author": "MH Herpetology",
         "source_url": "https://en.wikipedia.org/wiki/Chrysemys_picta"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "arrives": {
+        "title": "Baxter-Gilbert and others, 2015: reptiles and passages under a highway",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4373904/",
+        "quote": "were photographed in the ecopassages on 6 occasions",
+        "by": "land"
+      }
     },
     {
       "id": "insect_eastern-pondhawk",
@@ -2284,7 +2302,13 @@
         "author": "Needsmoreritalin",
         "source_url": "https://en.wikipedia.org/wiki/Neovison_vison"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "arrives": {
+        "title": "Baxter-Gilbert and others, 2015: reptiles and passages under a highway",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4373904/",
+        "quote": "A number of potential reptile predators were also seen using the ecopassages",
+        "by": "land"
+      }
     },
     {
       "id": "plant_american-beech",
@@ -3398,7 +3422,13 @@
         "author": "Rhododendrites",
         "source_url": "https://en.wikipedia.org/wiki/Procyon_lotor"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "arrives": {
+        "title": "Sparks and Gates, 2017: culverts under roads in Maryland",
+        "url": "https://www.conservationevidence.com/individual-study/8161",
+        "quote": "found that culverts were used by a range of mammal species to cross roads",
+        "by": "land"
+      }
     },
     {
       "id": "mammal_eastern-coyote",
@@ -3434,7 +3464,13 @@
         "author": "Yathin S Krishnappa",
         "source_url": "https://en.wikipedia.org/wiki/Canis_latrans"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "arrives": {
+        "title": "Baxter-Gilbert and others, 2015: reptiles and passages under a highway",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4373904/",
+        "quote": "A number of potential reptile predators were also seen using the ecopassages",
+        "by": "land"
+      }
     },
     {
       "id": "mammal_groundhog",
@@ -3472,7 +3508,13 @@
         "author": "Cephas",
         "source_url": "https://en.wikipedia.org/wiki/Marmota_monax"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "arrives": {
+        "title": "Sparks and Gates, 2017: culverts under roads in Maryland",
+        "url": "https://www.conservationevidence.com/individual-study/8161",
+        "quote": "found that culverts were used by a range of mammal species to cross roads",
+        "by": "land"
+      }
     },
     {
       "id": "mammal_virginia-opossum",
@@ -3507,7 +3549,13 @@
         "author": "Cody Pope",
         "source_url": "https://en.wikipedia.org/wiki/Didelphis_virginiana"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "arrives": {
+        "title": "Sparks and Gates, 2017: culverts under roads in Maryland",
+        "url": "https://www.conservationevidence.com/individual-study/8161",
+        "quote": "found that culverts were used by a range of mammal species to cross roads",
+        "by": "land"
+      }
     },
     {
       "id": "plant_bear-corn",
@@ -3580,7 +3628,13 @@
         "author": "ClaudiaTen",
         "source_url": "https://en.wikipedia.org/wiki/Vulpes_vulpes"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "arrives": {
+        "title": "Sparks and Gates, 2017: culverts under roads in Maryland",
+        "url": "https://www.conservationevidence.com/individual-study/8161",
+        "quote": "found that culverts were used by a range of mammal species to cross roads",
+        "by": "land"
+      }
     },
     {
       "id": "mammal_little-brown-bat",
@@ -3978,7 +4032,13 @@
         "author": "D. Gordon E. Robertson",
         "source_url": "https://en.wikipedia.org/wiki/Peromyscus_leucopus"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "arrives": {
+        "title": "Sparks and Gates, 2017: culverts under roads in Maryland",
+        "url": "https://www.conservationevidence.com/individual-study/8161",
+        "quote": "found that culverts were used by a range of mammal species to cross roads",
+        "by": "land"
+      }
     },
     {
       "id": "mammal_river-otter",
@@ -6254,7 +6314,13 @@
         "author": "Brian Gratwicke",
         "source_url": "https://en.wikipedia.org/wiki/Rana_sylvatica"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "arrives": {
+        "title": "University of Vermont, 2025: tunnels for amphibians",
+        "url": "https://www.uvm.edu/uvmnews/news/amphibian-road-mortality-drops-over-80-wildlife-underpasses-study-shows",
+        "quote": "benefited the most from the underpasses, with consistent use and drastically fewer fatalities",
+        "by": "land"
+      }
     },
     {
       "id": "insect_zabulon-skipper",
@@ -7895,7 +7961,13 @@
         "author": "VJAnderson",
         "source_url": "https://en.wikipedia.org/wiki/Gray_fox"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "arrives": {
+        "title": "Sparks and Gates, 2017: culverts under roads in Maryland",
+        "url": "https://www.conservationevidence.com/individual-study/8161",
+        "quote": "found that culverts were used by a range of mammal species to cross roads",
+        "by": "land"
+      }
     },
     {
       "id": "mammal_long-tailed-weasel",
@@ -9550,7 +9622,13 @@
         "author": "Wilson44691",
         "source_url": "https://en.wikipedia.org/wiki/Common_garter_snake"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "arrives": {
+        "title": "Marcelino and others: wildlife underpasses in Monkton, Vermont",
+        "url": "https://www.researchsquare.com/article/rs-5551430/latest",
+        "quote": "We also observed a few bird species and common gartersnakes",
+        "by": "land"
+      }
     },
     {
       "id": "reptile_corn-snake",
@@ -10075,7 +10153,13 @@
         "author": "Chuck Homler, Focus On Wildlife",
         "source_url": "https://en.wikipedia.org/wiki/Common_snapping_turtle"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "arrives": {
+        "title": "Baxter-Gilbert and others, 2015: reptiles and passages under a highway",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4373904/",
+        "quote": "An adult snapping turtle (0.2% of photos)",
+        "by": "land"
+      }
     },
     {
       "id": "reptile_alligator-snapping-turtle",
@@ -10947,7 +11031,13 @@
         "author": "Brian Gratwicke",
         "source_url": "https://en.wikipedia.org/wiki/Eastern_newt"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "arrives": {
+        "title": "University of Vermont, 2025: tunnels for amphibians",
+        "url": "https://www.uvm.edu/uvmnews/news/amphibian-road-mortality-drops-over-80-wildlife-underpasses-study-shows",
+        "quote": "benefited the most from the underpasses, with consistent use and drastically fewer fatalities",
+        "by": "land"
+      }
     },
     {
       "id": "amphibian_striped-newt",
@@ -13240,7 +13330,13 @@
         "author": "Charles J. Sharp",
         "source_url": "https://en.wikipedia.org/wiki/North_American_porcupine"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "arrives": {
+        "title": "Marcelino and others: wildlife underpasses in Monkton, Vermont",
+        "url": "https://www.researchsquare.com/article/rs-5551430/latest",
+        "quote": "using the underpass complex to safely cross the road",
+        "by": "land"
+      }
     },
     {
       "id": "mammal_muskrat",
@@ -13367,7 +13463,13 @@
         "author": "Cephas",
         "source_url": "https://en.wikipedia.org/wiki/American_toad"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "arrives": {
+        "title": "University of Vermont, 2025: tunnels for amphibians",
+        "url": "https://www.uvm.edu/uvmnews/news/amphibian-road-mortality-drops-over-80-wildlife-underpasses-study-shows",
+        "quote": "benefited the most from the underpasses, with consistent use and drastically fewer fatalities",
+        "by": "land"
+      }
     },
     {
       "id": "amphibian_gray-treefrog",
@@ -16855,7 +16957,13 @@
         "author": "Patrick Coin",
         "source_url": "https://en.wikipedia.org/wiki/Nerodia_sipedon"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "arrives": {
+        "title": "Baxter-Gilbert and others, 2015: reptiles and passages under a highway",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4373904/",
+        "quote": "were also photographed in the ecopassages",
+        "by": "land"
+      }
     },
     {
       "id": "reptile_dekays-brownsnake",
@@ -18578,7 +18686,13 @@
         "author": "Brian Gratwicke",
         "source_url": "https://en.wikipedia.org/wiki/Lithobates_palustris"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "arrives": {
+        "title": "University of Vermont, 2025: tunnels for amphibians",
+        "url": "https://www.uvm.edu/uvmnews/news/amphibian-road-mortality-drops-over-80-wildlife-underpasses-study-shows",
+        "quote": "benefited the most from the underpasses, with consistent use and drastically fewer fatalities",
+        "by": "land"
+      }
     },
     {
       "id": "amphibian_fowlers-toad",

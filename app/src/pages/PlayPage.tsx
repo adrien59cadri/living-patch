@@ -5,10 +5,11 @@ import { LONG_RULES,
   BOX_COST, FENCE_COST, SEED_COST, canDo, chainSteps, dailySeed, isOver, nameOf, priceOf, totalOf,
 } from '../lib/game';
 import type { Board, GameState, Goal, Help, Move } from '../lib/game';
-import { newSeed, readLong, readLongBest, readMode, saveLong, saveMode, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed, openedStreams } from '../lib/gameStorage';
+import { newSeed, readLong, readLongBest, readMode, saveLong, saveMode, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed, corridorOf, madeCorridors, openedStreams, readLearned, saveLearned } from '../lib/gameStorage';
 import { longGameIn, puzzleIn, wildGameIn } from '../lib/decks';
 import type { Mode } from '../lib/gameStorage';
 import { connectedTo, helpFrom, patchesOf, pathsNow, withRiver } from '../lib/patches';
+import { learnedIn } from '../lib/tree';
 import type { Deck } from '../types';
 import { getCommonName } from '../lib/labels';
 import { guideBoard } from '../lib/guide';
@@ -135,6 +136,11 @@ function Game({ board, goal, shelf, place, mode, connected = [] }: { board: Boar
   const total = totalOf(board, state);
   const shown = selected && state.patch.includes(selected) ? selected : null;
 
+  // What was learned here stays learned for the whole map. Not while watching, as that is the past
+  useEffect(() => {
+    if (!watching) saveLearned(learnedIn(board, state));
+  }, [board, state, watching]);
+
   // Once play starts, give the space above the score to the web
   const started = last !== null;
   useEffect(() => {
@@ -218,7 +224,7 @@ function Game({ board, goal, shelf, place, mode, connected = [] }: { board: Boar
       {!over && <ChapterGoals board={board} state={state} />}
       <WishLine board={board} state={state} onRead={setReading} onSwap={over || watching ? undefined : () => move({ type: 'wish' })} />
       <Nearby board={board} state={state} onRead={setReading} />
-      {!over && <fieldset disabled={!!watching} className="min-w-0"><Land board={board} state={state} onMove={move} isConnected={connected.length > 0} opened={openedStreams()} /></fieldset>}
+      {!over && <fieldset disabled={!!watching} className="min-w-0"><Land board={board} state={state} onMove={move} isConnected={connected.length > 0} world={{ opened: openedStreams(), joined: connected.filter(d => madeCorridors().includes(corridorOf(place, d.id))).map(d => d.id), learned: readLearned() }} /></fieldset>}
       <div ref={web} className="scroll-mt-28">
         {view === 'web'
           ? <WebView board={board} state={state} fresh={last?.fresh ?? null} selected={shown} onSelect={setSelected} lit={litMarks} points={earned} />
@@ -361,7 +367,7 @@ export default function PlayPage() {
     const rules = saved.rules ?? 1;
     return mode === 'wild' ? wildGameIn(place, species, symbiosis, saved.seed, rules, saved.help) : longGameIn(place, species, symbiosis, saved.seed, rules, rules, saved.help);
   }, [place, shelfId, species, symbiosis, paths, mode, isLong, longSeed]);
-  const connected = useMemo(() => (place && mode !== 'day' ? connectedTo(place.id, pathsNow(paths, openedStreams()), decks) : []), [place, paths, decks, mode]);
+  const connected = useMemo(() => (place && mode !== 'day' ? connectedTo(place.id, pathsNow(paths, openedStreams(), madeCorridors()), decks) : []), [place, paths, decks, mode]);
   /** What the player's other patches could give a new game here. Their games are played back for it, so only when asked */
   const offers = () => connected.flatMap(({ deck, by }) => {
     // The patch that was played in the same way comes first. Only one of the two is offered
