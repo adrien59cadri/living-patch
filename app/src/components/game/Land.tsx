@@ -36,7 +36,7 @@ interface Tile {
   picker?: { label: string; value: string; options: { id: string; name: string }[]; move: (id: string) => Move };
 }
 
-function tilesFor(board: Board, state: GameState, isConnected: boolean): Tile[] {
+function tilesFor(board: Board, state: GameState, isConnected: boolean, opened: string[]): Tile[] {
   const inTurns = (after: number) => (after - state.turn === 1 ? 'after this turn' : `in ${after - state.turn} turns`);
   const eaten = eatenNext(board, state);
   const dies = diesNext(board, state);
@@ -293,13 +293,14 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean): Tile[] 
     });
   }
   const { ready, waiting } = comersOf(board, state);
-  if (board.neighbors && ready.length + waiting.length > 0) {
+  // Where animals come by themselves, they are shown with the others that are nearby
+  if (board.neighbors && !board.animalsCome && ready.length + waiting.length > 0) {
     const from = (id: string) => fromWhere(board, id);
     const [next] = ready.length > 0 ? ready : waiting;
     const left = ready.length + waiting.length - 1;
     tiles.push({
       key: 'neighbors',
-      lesson: board.help?.species.includes(next) ? 'patches' : 'neighbors',
+      lesson: board.help?.brought?.includes(next) ? 'open_stream' : board.help?.species.includes(next) ? 'patches' : 'neighbors',
       icon: neighborOf(board, next)!.icon,
       title: 'From next door',
       text: ready.length > 0 ? `${nameOf(board, next)} can come from ${from(next)}` : `${nameOf(board, next)}, from ${from(next)}, waits. ${lackWords(board, state, next)}`,
@@ -313,9 +314,25 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean): Tile[] 
       lesson: 'patches',
       icon: '🤝',
       title: 'Help your next patch',
-      text: seeds.length > 0 ? `Seed collected: ${names(board, seeds)}` : `Collect seed here for ${SEED_COST} effort, to start with elsewhere`,
+      text: [
+        seeds.length > 0 ? `Seed collected: ${names(board, seeds)}` : `Collect seed here for ${SEED_COST} effort, to start with elsewhere`,
+        state.long!.isShared ? 'Your nursery raises plants for them too' : state.long!.hasNursery ? 'Your nursery could raise plants for them too' : null,
+      ].filter(Boolean).join('. '),
       note: seeds.length < MOST_SEEDS ? `Tap a plant with ${THRIVING_AT} or more, up to ${MOST_SEEDS} kinds` : 'That is all the seed one patch can give',
+      actions: priceOf(board, state, { type: 'share' }) === null ? undefined : [{ label: 'Share the nursery', move: { type: 'share' } }],
     });
+    const blocked = (board.opens ?? []).filter(o => priceOf(board, state, { type: 'open', id: o.to }) !== null && !opened.includes(o.to));
+    if (blocked.length > 0) {
+      tiles.push({
+        key: 'streams',
+        lesson: 'open_stream',
+        icon: '🐟',
+        title: 'Blocked streams',
+        text: `Fish can't get to ${blocked.map(o => o.name).join(' or ')}`,
+        note: 'Opened, they come by themselves in every new game there',
+        actions: blocked.map(o => ({ label: `Open to ${o.name}`, move: { type: 'open', id: o.to } as Move })),
+      });
+    }
   }
   const damPrice = priceOf(board, state, { type: 'dam' });
   const until = state.long?.damUntil;
@@ -387,8 +404,8 @@ function blightNote(board: Board, state: GameState, risk: string[]): string {
 }
 
 /** Everything that acts on the patch besides its species, each with a button to do something about it. */
-export function Land({ board, state, onMove, only, isConnected = false }: { board: Board; state: GameState; onMove: (move: Move) => void; only?: string[]; isConnected?: boolean }) {
-  const found = tilesFor(board, state, isConnected).filter(tile => !only || only.includes(tile.key));
+export function Land({ board, state, onMove, only, isConnected = false, opened = [] }: { board: Board; state: GameState; onMove: (move: Move) => void; only?: string[]; isConnected?: boolean; opened?: string[] }) {
+  const found = tilesFor(board, state, isConnected, opened).filter(tile => !only || only.includes(tile.key));
   // What does harm now comes first, or it could be out of sight. The order then holds for the turn: a tile that
   // moved once dealt with would drag the row sideways after it, since the row snaps to its tiles
   const byHarm = [...found].sort((a, b) => Number(!!b.urgent) - Number(!!a.urgent)).map(tile => tile.key);

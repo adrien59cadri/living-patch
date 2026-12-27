@@ -5,10 +5,10 @@ import { LONG_RULES,
   BOX_COST, FENCE_COST, SEED_COST, canDo, chainSteps, dailySeed, isOver, nameOf, priceOf, totalOf,
 } from '../lib/game';
 import type { Board, GameState, Goal, Help, Move } from '../lib/game';
-import { newSeed, readLong, readLongBest, readMode, saveLong, saveMode, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed } from '../lib/gameStorage';
+import { newSeed, readLong, readLongBest, readMode, saveLong, saveMode, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed, openedStreams } from '../lib/gameStorage';
 import { longGameIn, puzzleIn, wildGameIn } from '../lib/decks';
 import type { Mode } from '../lib/gameStorage';
-import { connectedTo, helpFrom, patchesOf } from '../lib/patches';
+import { connectedTo, helpFrom, patchesOf, pathsNow, withRiver } from '../lib/patches';
 import type { Deck } from '../types';
 import { getCommonName } from '../lib/labels';
 import { guideBoard } from '../lib/guide';
@@ -218,7 +218,7 @@ function Game({ board, goal, shelf, place, mode, connected = [] }: { board: Boar
       {!over && <ChapterGoals board={board} state={state} />}
       <WishLine board={board} state={state} onRead={setReading} onSwap={over || watching ? undefined : () => move({ type: 'wish' })} />
       <Nearby board={board} state={state} onRead={setReading} />
-      {!over && <fieldset disabled={!!watching} className="min-w-0"><Land board={board} state={state} onMove={move} isConnected={connected.length > 0} /></fieldset>}
+      {!over && <fieldset disabled={!!watching} className="min-w-0"><Land board={board} state={state} onMove={move} isConnected={connected.length > 0} opened={openedStreams()} /></fieldset>}
       <div ref={web} className="scroll-mt-28">
         {view === 'web'
           ? <WebView board={board} state={state} fresh={last?.fresh ?? null} selected={shown} onSelect={setSelected} lit={litMarks} points={earned} />
@@ -353,22 +353,24 @@ export default function PlayPage() {
   const shelfId = place && (mode === 'wild' ? `${place.id}/wild` : place.id);
   const longBoard = useMemo(() => {
     if (!place || !isLong) return null;
-    const build = mode === 'wild' ? wildGameIn : longGameIn;
     const saved = readLong(shelfId);
-    if (!saved || (longSeed && longSeed !== saved.seed)) return build(place, species, symbiosis, longSeed ?? newSeed());
+    if (!saved || (longSeed && longSeed !== saved.seed)) {
+      const [seed, help] = [longSeed ?? newSeed(), withRiver(undefined, place.id, paths, openedStreams())];
+      return mode === 'wild' ? wildGameIn(place, species, symbiosis, seed, LONG_RULES, help) : longGameIn(place, species, symbiosis, seed, LONG_RULES, LONG_RULES, help);
+    }
     const rules = saved.rules ?? 1;
     return mode === 'wild' ? wildGameIn(place, species, symbiosis, saved.seed, rules, saved.help) : longGameIn(place, species, symbiosis, saved.seed, rules, rules, saved.help);
-  }, [place, shelfId, species, symbiosis, mode, isLong, longSeed]);
-  const connected = useMemo(() => (place && mode !== 'day' ? connectedTo(place.id, paths, decks) : []), [place, paths, decks, mode]);
+  }, [place, shelfId, species, symbiosis, paths, mode, isLong, longSeed]);
+  const connected = useMemo(() => (place && mode !== 'day' ? connectedTo(place.id, pathsNow(paths, openedStreams()), decks) : []), [place, paths, decks, mode]);
   /** What the player's other patches could give a new game here. Their games are played back for it, so only when asked */
   const offers = () => connected.flatMap(({ deck, by }) => {
     // The patch that was played in the same way comes first. Only one of the two is offered
     const patches = patchesOf(deck, { species, symbiosis }, readLong, mode === 'wild');
-    return patches.map(patch => helpFrom(patch, place, by)).find(help => help !== null) ?? [];
+    return patches.map(patch => helpFrom(patch, place, by, mode === 'wild')).find(help => help !== null) ?? [];
   });
   const startLong = (help?: Help) => {
     const seed = newSeed();
-    saveLong(shelfId, { seed, moves: [], rules: LONG_RULES, help });
+    saveLong(shelfId, { seed, moves: [], rules: LONG_RULES, help: withRiver(help, place.id, paths, openedStreams()) });
     setLongSeed(seed);
   };
   const guide = useMemo(() => guideBoard(species, symbiosis), [species, symbiosis]);
@@ -406,7 +408,7 @@ export default function PlayPage() {
           ))}
         </div>
       )}
-      {!(guided && guide) && longBoard && <NewGame key={shelfId} onStart={startLong} offers={offers} nameOf={id => getCommonName(speciesById.get(id)?.common_name) ?? id} />}
+      {!(guided && guide) && longBoard && <NewGame key={shelfId} onStart={startLong} offers={offers} brought={place && withRiver(undefined, place.id, paths, openedStreams())?.brought} nameOf={id => getCommonName(speciesById.get(id)?.common_name) ?? id} />}
       {guided && guide ? <Guide board={guide} onDone={endGuide} />
         : longBoard ? <Game key={`${mode}/${longBoard.seed}`} board={longBoard} goal={null} shelf={longShelf(longBoard, shelfId)} place={place.id} mode={mode} connected={connected.map(c => c.deck)} />
         : puzzle ? <Game key={puzzle.board.seed} board={puzzle.board} goal={puzzle.goal} shelf={shelfOfDay(puzzle.board, today)} place={place.id} mode={mode} /> : (

@@ -100,5 +100,13 @@ In the Beaver pond, life comes over from the creek and from other ponds. Those n
 - Short goals and few cards, with a plain line on what happens in nature and a link to the source
 - It builds on the guided first game, can be skipped, and locks no place
 
+**World actions** (idea from a player; the first two are built, December 2026)
+- What a patch does for the whole map, so that spare effort late in a long game has a use. Bought in one patch, felt in new games elsewhere. The rule: help is fixed when a new game starts, and an empty map stays fair
+- Built: **share the nursery** and **open a blocked stream**. See `game-design.md`
+- **Plant a corridor**: a new way between two places, so that mammals, frogs and turtles can walk across. Needs sources on what really uses one
+- **Shared deer hunt**: fewer deer at the start in every connected place, as deer do not stop at a boundary
+- **Volunteer crew**: pulls out one of the first weeds in the next place
+- **Effects nobody pays for**: beavers upstream soften droughts and floods downstream, and hunting birds of one patch thin out pests next door. The other way round, a patch full of ivy could send seeds. Try the good ones first, as the bad ones may feel like a punishment
+
 ### 6. More regions for the game
 The Pennypack Creek valley is the focus for now. Each further region needs its own list of recorded species, like the `pennypack` deck in `pack-tools/packs/0-base.json`.

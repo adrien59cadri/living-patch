@@ -1,0 +1,109 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { buildIndexes } from '../../data';
+import { basePack } from '../../test/realData';
+import { shortCodeIn, shortLogOf } from '../debugLog';
+import { longGameIn, wildGameIn } from '../decks';
+import { OPEN_COST, SHARE_COST, STOCK_PLANTS, canDo, comersOf, costOf, countOf, nearbyOf, play, priceOf, startGame } from '../game';
+import type { GameState, Move } from '../game';
+import { clearLong, openedStreams, saveLong } from '../gameStorage';
+import { MOST_STOCK, crossers, helpFrom, pathsNow, withRiver } from '../patches';
+
+const { species, symbiosis, decks, paths, speciesById } = buildIndexes([basePack]);
+const deckOf = (id: string) => decks.find(d => d.id === id)!;
+const [pennypack, wood, tinicum] = ['pennypack', 'backyard_wood', 'tinicum'].map(deckOf);
+const board = longGameIn(pennypack, species, symbiosis, 'a')!;
+/** The Pennypack patch in chapter 3, with a nursery and much of every plant */
+const grown = (): GameState => {
+  const start = startGame(board);
+  const plants = [...board.speciesById.keys()].filter(id => id.startsWith('plant_') && !board.speciesById.get(id)!.status).slice(0, 40);
+  return { ...start, effort: 200, patch: plants, count: Object.fromEntries(plants.map(id => [id, 8])), long: { ...start.long!, chapter: 3, wentOn: true, hasNursery: true, lastHelp: 0 } };
+};
+const river = withRiver(undefined, 'backyard_wood', paths, ['backyard_wood']);
+
+describe('a shared nursery', () => {
+  it('needs a nursery, costs effort once, and does not count as help for this patch', () => {
+    expect(priceOf(board, { ...grown(), long: { ...grown().long!, hasNursery: false } }, { type: 'share' })).toBeNull();
+    const shared = play(board, grown(), { type: 'share' });
+    expect(shared.effort).toBe(200 - SHARE_COST);
+    expect(shared.long!.lastHelp).toBe(0);
+    expect(priceOf(board, shared, { type: 'share' })).toBeNull();
+  });
+
+  it('raises plants that thrive there and can live in the next place, for free and many at once', () => {
+    const patch = (state: GameState) => ({ deck: pennypack, board, state });
+    expect(helpFrom(patch(grown()), wood, ['air'])?.stock).toBeUndefined();
+    const help = helpFrom(patch(play(board, grown(), { type: 'share' })), wood, ['air'])!;
+    expect(help.stock).toHaveLength(MOST_STOCK);
+    for (const build of [longGameIn(wood, species, symbiosis, 'b', undefined, undefined, help)!, wildGameIn(wood, species, symbiosis, 'b', undefined, help)!]) {
+      expect(build.stock!.length).toBeGreaterThan(0);
+      const start = startGame(build);
+      const id = start.row.find(i => build.stock!.includes(i))!;
+      expect(id, 'one is on offer from the start').toBeDefined();
+      expect(costOf(build, start, id).total).toBe(0);
+      expect(countOf(build, play(build, start, { type: 'add', id }), id)).toBe(STOCK_PLANTS);
+    }
+  });
+});
+
+describe('opening a blocked stream', () => {
+  beforeEach(() => localStorage.clear());
+
+  it('can be done from the place at its other end, once for each place', () => {
+    expect(board.opens!.map(o => o.to).sort()).toEqual(['backyard_wood', 'tinicum']);
+    expect(longGameIn(tinicum, species, symbiosis, 'a')!.opens).toBeUndefined();
+    expect(priceOf(board, startGame(board), { type: 'open', id: 'tinicum' })).toBeNull();
+    const open = play(board, grown(), { type: 'open', id: 'tinicum' });
+    expect(open.effort).toBe(200 - OPEN_COST);
+    expect(canDo(board, open, { type: 'open', id: 'tinicum' })).toBe(false);
+    expect(canDo(board, open, { type: 'open', id: 'backyard_wood' })).toBe(true);
+  });
+
+  it('brings fish that no card would, in both kinds of long game', () => {
+    expect(withRiver(undefined, 'backyard_wood', paths, [])).toBeUndefined();
+    for (const id of river!.brought!) expect(wood.species).not.toContain(id);
+    for (const seed of ['a', 'b', 'c', 'd']) {
+      for (const next of [longGameIn(wood, species, symbiosis, seed, undefined, undefined, river)!, wildGameIn(wood, species, symbiosis, seed, undefined, river)!]) {
+        expect([...next.comers!].sort()).toEqual([...river!.brought!].sort());
+        expect(next.deck.filter(id => river!.brought!.includes(id))).toEqual([]);
+        // Something each of them eats was dealt, so they can come one day
+        for (const id of next.comers!) for (const need of next.needs.get(id)!) expect(need.providers.length, id).toBeGreaterThan(0);
+        const start = startGame(next);
+        expect(comersOf(next, start).ready.length + comersOf(next, start).waiting.length).toBe(river!.brought!.length);
+        expect(nearbyOf(next, start).some(id => river!.brought!.includes(id))).toBe(false);
+      }
+    }
+  });
+
+  it('brings eels to the marsh, where nobody has recorded one', () => {
+    const help = withRiver(undefined, 'tinicum', paths, ['tinicum']);
+    for (const seed of ['a', 'b', 'c', 'd']) expect(wildGameIn(tinicum, species, symbiosis, seed, undefined, help)!.comers).toEqual(['fish_american-eel']);
+  });
+
+  it('lets life of the stream cross that could not before', () => {
+    const between = (opened: string[]) => crossers(pennypack, tinicum, pathsNow(paths, opened).find(p => p.opens?.to === 'tinicum')!.by, species).map(s => s.id);
+    expect(between([])).not.toContain('fish_pumpkinseed');
+    expect(between(['tinicum'])).toContain('fish_pumpkinseed');
+    for (const { opens } of paths) for (const id of opens?.brings ?? []) expect(speciesById.get(id)!.arrives?.by).toBe('stream');
+  });
+
+  it('stays open when the game is replaced, closes when undone, and is blocked again on a fresh map', () => {
+    const moves: Move[] = [{ type: 'open', id: 'tinicum' }];
+    saveLong('pennypack', { seed: 'a', moves });
+    expect(openedStreams()).toEqual(['tinicum']);
+    saveLong('pennypack', { seed: 'a', moves: [] });
+    expect(openedStreams()).toEqual([]);
+    saveLong('pennypack', { seed: 'a', moves });
+    saveLong('pennypack', { seed: 'b', moves: [] });
+    expect(openedStreams()).toEqual(['tinicum']);
+    clearLong();
+    expect(openedStreams()).toEqual([]);
+  });
+
+  it('is kept in the short code', () => {
+    const help = { ...river!, stock: ['plant_white-oak'] };
+    const next = longGameIn(wood, species, symbiosis, 'a', undefined, undefined, help)!;
+    const code = { place: 'backyard_wood', mode: 'long' as const, seed: 'a', rules: next.rules!, help, moves: [{ type: 'end' }] as Move[] };
+    const end = play(next, startGame(next), { type: 'end' });
+    expect(shortCodeIn(shortLogOf(next, end, code), () => next)).toEqual(code);
+  });
+});

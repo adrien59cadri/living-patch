@@ -114,6 +114,14 @@ export function buildIndexes(packs: LoadedPack[]): DatasetIndexes {
     for (const id of relation.members) pushTo(relationsBySpeciesId, id, relation);
   }
 
+  const decks: Deck[] = packs.flatMap(p => p.data.decks);
+  const paths = packs.flatMap(p => p.data.paths ?? []);
+  /** The blocked streams that can be opened from a place: those that lead from it to another */
+  const opensFrom = (id: string) => paths.flatMap(({ between, opens }) => {
+    const to = opens && opens.to !== id && between.includes(id) ? decks.find(d => d.id === opens.to) : undefined;
+    return to ? [{ to: to.id, name: to.name }] : [];
+  });
+
   return {
     species,
     taxonomicGroups,
@@ -123,8 +131,8 @@ export function buildIndexes(packs: LoadedPack[]): DatasetIndexes {
     symbiosisBySpeciesId,
     relationsBySpeciesId,
     currentIdByAlias,
-    decks: packs.flatMap(p => p.data.decks),
-    paths: packs.flatMap(p => p.data.paths ?? []),
+    decks: decks.map(d => (opensFrom(d.id).length > 0 ? { ...d, opens: opensFrom(d.id) } : d)),
+    paths,
     lines: packs.flatMap(p => p.data.lines ?? []),
   };
 }

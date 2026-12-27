@@ -94,7 +94,19 @@ export const readLong = (place: string): LongGame | null => {
   const game = longGames()[place]?.game;
   return game && typeof game.seed === 'string' && Array.isArray(game.moves) ? game : null;
 };
-export const saveLong = (place: string, game: LongGame) => write(LONG_KEY, { ...longGames(), [place]: { ...longGames()[place], game } });
+const WORLD_KEY = 'living-patch-game-world-v1';
+const openedIn = (game: LongGame | null): string[] => (game?.moves ?? []).flatMap(m => (m.type === 'open' ? [m.id] : []));
+/** What was done for the whole map by games that are gone */
+const openedBefore = (): string[] => { const { opened } = read(WORLD_KEY); return Array.isArray(opened) ? opened : []; };
+/** The places a stream was opened to. Taken from the moves of each game, so that undoing one closes it again */
+export const openedStreams = (): string[] => [...new Set([...openedBefore(), ...Object.keys(longGames()).flatMap(shelf => openedIn(readLong(shelf)))])];
+
+export function saveLong(place: string, game: LongGame) {
+  const last = readLong(place);
+  // A new game takes the place of the old one, but a stream it opened stays open
+  if (last && last.seed !== game.seed && openedIn(last).length > 0) write(WORLD_KEY, { opened: [...new Set([...openedBefore(), ...openedIn(last)])] });
+  write(LONG_KEY, { ...longGames(), [place]: { ...longGames()[place], game } });
+}
 /** The most wishes that came true in one long game */
 export const readLongBest = (place: string): number => Number(longGames()[place]?.best) || 0;
 export function saveLongBest(place: string, wishes: number): number {
@@ -105,8 +117,9 @@ export function saveLongBest(place: string, wishes: number): number {
 
 /** The shelves with a long game on them that was begun */
 export const startedLong = (): string[] => Object.keys(longGames()).filter(shelf => readLong(shelf)?.moves.length);
-/** Starts the whole map over: every long game goes. Records and daily games stay */
+/** Starts the whole map over: every long game goes, and the streams are blocked again. Records and daily games stay */
 export function clearLong() {
+  write(WORLD_KEY, {});
   write(LONG_KEY, Object.fromEntries(Object.entries(longGames()).flatMap(([shelf, { best }]) => (best ? [[shelf, { best }]] : []))));
 }
 

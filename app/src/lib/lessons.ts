@@ -2,7 +2,7 @@
  * What is real behind each part of the game, for those who want to know. Every fact has a source that was
  * checked, and every lesson says what the game makes up. Shown only when asked for.
  */
-export type LessonId = 'deer' | 'invasive' | 'pest' | 'runaway' | 'flood' | 'drought' | 'dam_break' | 'dry_year' | 'blight' | 'volunteers' | 'neighbors' | 'patches' | 'meadow' | 'light' | 'pond' | 'dam' | 'boxes' | 'keystone' | 'foodweb';
+export type LessonId = 'deer' | 'invasive' | 'pest' | 'runaway' | 'flood' | 'drought' | 'dam_break' | 'dry_year' | 'blight' | 'volunteers' | 'neighbors' | 'patches' | 'open_stream' | 'meadow' | 'light' | 'pond' | 'dam' | 'boxes' | 'keystone' | 'foodweb';
 
 export interface Lesson {
   icon: string;
@@ -168,6 +168,21 @@ export const LESSONS: Record<LessonId, Lesson> = {
     sources: [
       { title: 'University of Wisconsin: habitat corridors over 18 years', url: 'https://news.wisc.edu/?p=64037' },
       { title: 'Bureau of Land Management: Seeds of Success, quick guide', url: 'https://www.blm.gov/sites/default/files/docs/2026-03/SOS_Protocol_Quick_Guide_And_Glossary_2026.pdf' },
+    ],
+  },
+  open_stream: {
+    icon: '🐟',
+    title: 'Why open a blocked stream',
+    real: [
+      'Eels grow up in fresh water and spawn in the ocean, so a dam far downstream matters. After a large dam came out of a Virginia river in 2004, eels became more common in streams far above it.',
+      'In 2012 and 2013 three old mill dams were taken out of Darby Creek, which runs through Tinicum Marsh, to let eels, herring and other fish pass.',
+      'A pipe under a road can be as bad as a dam when it hangs above the water. In a stream in Kansas no fish got up past one. In each of the 3 years after it came out, creek chubs did.',
+    ],
+    game: 'What a stream costs to open, which fish come, and that they come with each new game are game rules. That the dams at Tinicum still stand when you begin is made up, and so is the pipe at the Backyard wood.',
+    sources: [
+      { title: 'Hitt and others, 2012: dam removal and eels', url: 'https://pubs.usgs.gov/publication/70039369' },
+      { title: 'NOAA: three dams out of Darby Creek', url: 'https://response.restoration.noaa.gov/node/1216' },
+      { title: 'Fish and a perched culvert, 2023', url: 'https://pubs.usgs.gov/publication/70256633' },
     ],
   },
   light: {

@@ -28,7 +28,7 @@ export function AboutSheet({ board, state, id, over, onClose, onAdd, children }:
   const cost = costOf(board, state, id);
   const tooDear = offered && !playable && canLive(board, state, id);
   const why = [
-    cost.step === 0 ? '1 for a plant or fungus' : `1, and ${COST_PER_STEP * cost.step} for its place in the food chain`,
+    board.stock?.includes(id) ? 'free, as your nursery raised it' : cost.step === 0 ? '1 for a plant or fungus' : `1, and ${COST_PER_STEP * cost.step} for its place in the food chain`,
     cost.away > 0 && `${cost.away} because it belongs in other land`,
     cost.threatened && '1 because it is threatened',
     cost.extraFood > 0 && `less ${cost.extraFood} for the extra food it finds here (an animal never costs under 2)`,

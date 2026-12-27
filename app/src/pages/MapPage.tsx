@@ -2,11 +2,11 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDataset } from '../hooks/useDataset';
 import { getCommonName } from '../lib/labels';
-import { LONG_RULES, MOST_SEEDS, canHelp, isOver } from '../lib/game';
+import { LONG_RULES, MOST_SEEDS, OPEN_COST, canHelp, isOver } from '../lib/game';
 import type { Help } from '../lib/game';
 import { ACTION_STYLE } from '../components/game/actionStyle';
-import { clearLong, newSeed, readLong, readMode, readPlace, saveLong, saveMode, savePlace, startedLong } from '../lib/gameStorage';
-import { connectedTo, crossers, helpFrom, patchesOf } from '../lib/patches';
+import { clearLong, newSeed, openedStreams, readLong, readMode, readPlace, saveLong, saveMode, savePlace, startedLong } from '../lib/gameStorage';
+import { connectedTo, crossers, helpFrom, patchesOf, pathsNow, withRiver } from '../lib/patches';
 import type { Patch } from '../lib/patches';
 import { listed } from '../lib/points';
 import { settingById } from '../lib/settings';
@@ -62,8 +62,21 @@ function Crossers({ species }: { species: Species[] }) {
   );
 }
 
+/** A stream that is blocked, or was, and what opening it does */
+function Stream({ path, isBlocked, to, from, names }: { path: Path; isBlocked: boolean; to: Deck; from: Deck; names: string }) {
+  const { what, about, source } = path.opens!;
+  return (
+    <div className={`rounded-lg p-3 ${isBlocked ? 'bg-amber-50' : 'bg-sky-50'}`}>
+      <p>{isBlocked
+        ? <><strong>🚧 {what} {what.endsWith('s') ? 'block' : 'blocks'} the stream.</strong> Open it from a long game in {from.name}, from chapter 2 on, for {OPEN_COST} effort. What it lets through in every new game in {to.name}, without a card: {names}.</>
+        : <><strong>🐟 You opened the stream.</strong> What it lets through in every new game in {to.name}, without a card: {names}.</>}</p>
+      <p className="mt-1 text-xs text-stone-600">{about} <a href={source} target="_blank" rel="noopener noreferrer" className="underline">Source ↗</a></p>
+    </div>
+  );
+}
+
 /** Starts every long game over. Says what goes, and asks first */
-function StartOver({ names, onClear }: { names: string[]; onClear: () => void }) {
+function StartOver({ names, hasOpened, onClear }: { names: string[]; hasOpened: boolean; onClear: () => void }) {
   const [asking, setAsking] = useState(false);
   if (names.length === 0) return null;
   const button = `${ACTION_STYLE} px-3 py-2`;
@@ -71,7 +84,7 @@ function StartOver({ names, onClear }: { names: string[]; onClear: () => void })
     <section aria-label="Start the map over" className="rounded-lg border border-stone-200 bg-white p-4">
       {asking ? (
         <>
-          <p role="status"><strong>Give up your long game{names.length === 1 ? '' : 's'} in {listed(names, Infinity)}?</strong> {names.length === 1 ? 'It' : 'They'} can’t be brought back. Your records, today’s patch and your life list stay.</p>
+          <p role="status"><strong>Give up your long game{names.length === 1 ? '' : 's'} in {listed(names, Infinity)}?</strong> {names.length === 1 ? 'It' : 'They'} can’t be brought back. {hasOpened && 'The streams you opened are blocked again. '}Your records, today’s patch and your life list stay.</p>
           <div className="mt-3 flex flex-wrap gap-2">
             <button onClick={() => setAsking(false)} className={button}>Keep my patches</button>
             <button onClick={() => { onClear(); setAsking(false); }} className="rounded-lg bg-red-700 px-3 py-2 font-medium text-white hover:bg-red-800">Start the whole map over</button>
@@ -89,12 +102,17 @@ function StartOver({ names, onClear }: { names: string[]; onClear: () => void })
 
 /** Every place to play, drawn like a metro map. Any stop can be played, in any order */
 export default function MapPage() {
-  const { species, symbiosis, decks, paths, lines, speciesById } = useDataset();
+  const { species, symbiosis, decks, paths: drawn, lines, speciesById } = useDataset();
   const navigate = useNavigate();
   const [picked, setPicked] = useState(readPlace);
   const [cleared, setCleared] = useState(0);
+  const opened = openedStreams();
+  const paths = pathsNow(drawn, opened);
   // The way between two places that was tapped, to see what can cross
-  const [way, setWay] = useState<Path | null>(null);
+  const [tapped, setWay] = useState<string | null>(null);
+  const way = paths.find(p => p.between.join() === tapped) ?? null;
+  const isWild = readMode() === 'wild';
+  const isBlocked = (path: Path) => !!path.opens && !opened.includes(path.opens.to);
   const patches = useMemo(() => {
     const wildFirst = readMode() === 'wild';
     return new Map(decks.map(deck => [deck.id, patchesOf(deck, { species, symbiosis }, readLong, wildFirst)]));
@@ -118,14 +136,15 @@ export default function MapPage() {
       <h2 className="text-lg font-semibold text-stone-900">{iconOf(a)} {a.name} ↔ {iconOf(b)} {b.name}</h2>
       <p>Life gets across {listed(path.by.map(by => BY[by]), Infinity)}. Other plants and animals can’t cross by themselves. You can carry seed of up to {MOST_SEEDS} plants.</p>
       {[[a, b], [b, a]].map(([from, to]) => {
-        const help = patches.get(from.id)!.map(p => helpFrom(p, to, path.by)).find(h => h !== null);
+        const help = patches.get(from.id)!.map(p => helpFrom(p, to, path.by, isWild)).find(h => h !== null);
         return (
           <p key={from.id}><strong>{from.name} → {to.name}:</strong> {help
-            ? `${names([...help.species, ...help.seeds])} would come to a new game now.`
+            ? `${names([...help.species, ...help.seeds, ...(help.stock ?? [])])} would come to a new game now.`
             : patches.get(from.id)!.length === 0 ? 'you have no long game there yet.'
               : patches.get(from.id)!.some(p => canHelp(p.state)) ? 'nothing thrives there yet that can live here too.' : 'it can help once its first chapter is complete.'}</p>
         );
       })}
+      {path.opens && <Stream path={path} isBlocked={isBlocked(path)} to={deckOf(path.opens.to)} from={path.opens.to === a.id ? b : a} names={names(path.opens.brings)} />}
       <Crossers species={crossers(a, b, path.by, species)} />
       <p className="text-xs text-stone-600">{path.about}</p>
     </section>
@@ -134,7 +153,7 @@ export default function MapPage() {
   const isEmpty = !readLong(shelf)?.moves.length;
   /** Goes to the long game there. With help, a new one starts, so only where nothing would be lost */
   const open = (help?: Help) => {
-    if (help) saveLong(shelf, { seed: newSeed(), moves: [], rules: LONG_RULES, help });
+    if (help) saveLong(shelf, { seed: newSeed(), moves: [], rules: LONG_RULES, help: withRiver(help, place.id, drawn, opened) });
     savePlace(place.id);
     if (readMode() === 'day') saveMode('long');
     navigate('/play');
@@ -187,18 +206,18 @@ export default function MapPage() {
             return (
               <button
                 key={path.between.join()}
-                onClick={() => setWay(path)}
+                onClick={() => setWay(path.between.join())}
                 aria-pressed={way === path}
-                aria-label={`What can cross between ${a.name} and ${b.name}`}
+                aria-label={`What can cross between ${a.name} and ${b.name}${isBlocked(path) ? ', stream blocked' : ''}`}
                 className={`absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border-2 px-1.5 py-1 text-xs leading-none ${way === path ? 'border-stone-900 bg-emerald-100' : 'border-stone-400 bg-white'}`}
                 style={{ left: `${(100 * x) / width}%`, top: `${(100 * y) / height}%` }}
               >
-                {path.by.map(by => WAY_ICON[by]).join('')}
+                {path.by.map(by => WAY_ICON[by]).join('')}{isBlocked(path) && '🚧'}
               </button>
             );
           })}
         </div>
-        <p className="px-1 pt-1 text-xs text-stone-600">Tap the signs on the lines to see what can cross: {listed([...new Set(tracks.flatMap(p => p.by))].map(by => `${WAY_ICON[by]} ${BY[by]}`), Infinity)}.</p>
+        <p className="px-1 pt-1 text-xs text-stone-600">Tap the signs on the lines to see what can cross: {listed([...new Set(tracks.flatMap(p => p.by))].map(by => `${WAY_ICON[by]} ${BY[by]}`), Infinity)}.{tracks.some(isBlocked) && ' 🚧 A blocked stream you can open.'}</p>
         <p className="px-1 pt-1 text-xs text-stone-600"><span aria-hidden="true" className="mr-1 inline-block h-3 w-3 rounded-full border-2 border-stone-500 bg-emerald-200 align-[-2px]" />Green: this patch can help its neighbors.</p>
       </div>
 
@@ -213,7 +232,7 @@ export default function MapPage() {
         <ul className="space-y-2">
           {connectedTo(place.id, paths, decks).map(({ deck, by, about }) => {
             const theirs = patches.get(deck.id)!;
-            const help = theirs.map(p => helpFrom(p, place, by)).find(h => h !== null);
+            const help = theirs.map(p => helpFrom(p, place, by, isWild)).find(h => h !== null);
             return (
               <li key={deck.id} className="rounded-lg bg-stone-100 p-3">
                 <p><strong>{iconOf(deck)} From your {deck.name}</strong>, {listed(by.map(way => BY[way]))}.</p>
@@ -221,6 +240,7 @@ export default function MapPage() {
                   {help ? <>
                     {help.species.length > 0 && <>{names(help.species)} thrive there now and can come over. </>}
                     {help.seeds.length > 0 && <>You have seed of {names(help.seeds)}. </>}
+                    {help.stock && <>Its nursery raises {names(help.stock)} for you. </>}
                     {!isEmpty && 'Start a new game here to use it.'}
                   </> : theirs.length === 0 ? 'You have no long game there yet.'
                     : theirs.some(p => canHelp(p.state)) ? 'Nothing thrives there yet that can live here too.' : 'It can help once its first chapter is complete.'}
@@ -243,7 +263,7 @@ export default function MapPage() {
           </div>
         ))}
       </section>
-      <StartOver names={started} onClear={() => { clearLong(); setCleared(n => n + 1); }} />
+      <StartOver names={started} hasOpened={opened.length > 0} onClear={() => { clearLong(); setCleared(n => n + 1); }} />
     </div>
   );
 }

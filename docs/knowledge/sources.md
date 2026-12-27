@@ -44,6 +44,9 @@ Grades are explained in the [README](README.md). **Read** says what we based it 
 | K38 | Schlosser and Kallemeyn 2000, [fish across land shaped by beavers](https://pubs.usgs.gov/publication/70022221), Minnesota | Ponds and streams compared by drainage. Fewer fish and fewer kinds where rock blocks the way in | A | Abstract |
 | K39 | Bowersox and others 1995, [canopy openings and deer in oak woods](https://research.fs.usda.gov/treesearch/12758), Gettysburg | Closed, half open and fully open plots, half of them fenced. Plant cover on the ground 38%, 50% and 75% | A | Abstract |
 | K40 | Penn State Extension, [dead wood for wildlife](https://extension.psu.edu/dead-wood-for-wildlife) | Advice for landowners. Holes in live or dead trees are used by 35 kinds of birds and 20 of mammals in Pennsylvania | C | Full page |
+| K41 | Hitt, Eyler and Wofford 2012, [eels after a dam came out](https://pubs.usgs.gov/publication/70039369), Virginia | Headwater streams of Shenandoah National Park before and after 2004 | B | Abstract |
+| K42 | NOAA 2014, [three mill dams out of Darby Creek](https://response.restoration.noaa.gov/node/1216), near Philadelphia | A report on the work, by those who did it. Young blueback herring seen near Tinicum | C | Full page |
+| K43 | Study of 2023, [fish and a perched culvert](https://pubs.usgs.gov/publication/70256633), Kansas | Tagged fish of 3 species, 3 years before and after it was removed. None got up before, all 3 after | B | Abstract |
 
 Wetland ratings of plants (`wetland_rating`) are the National Wetland Plant List's for the Eastern Mountains and Piedmont, read from [USDA PLANTS](https://plants.usda.gov/) in December 2026. 11 plants of the Eastern Pennsylvania guide have none.
 
