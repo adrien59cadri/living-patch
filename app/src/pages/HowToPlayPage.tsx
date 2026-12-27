@@ -98,7 +98,7 @@ export default function HowToPlayPage() {
           </List>
           <p>
             From chapter 2 on you can arrange a yearly hunt, and train your volunteers for {CREW_COST} effort: they then pull out one invasive plant a turn, once it has been here for a turn.
-            From chapter 3 on a deer fence ({DEER_FENCE_COST}) keeps deer out for good, and a plant nursery ({NURSERY_COST}) adds {NURSERY_GROWS} a turn to the plant you have the fewest of.
+            From chapter 3 on a deer fence ({DEER_FENCE_COST}) keeps deer out for good, and a plant nursery ({NURSERY_COST}) adds {NURSERY_GROWS} a turn to the plant you have the fewest of, or to one you pick on the volunteers tile. Picking costs nothing, but it counts as doing something, so quiet turns start again.
             If a wish does not suit you, ask for another for {NEW_WISH_COST} effort.
           </p>
           <p className="text-stone-600">
@@ -169,6 +169,8 @@ export default function HowToPlayPage() {
           <li>Each game has its own pile, drawn from the species recorded in that place: about {DECK_SIZE} for a daily patch, {LONG_DECK_SIZE} for a long game. Every animal in it has something in the pile to live on.</li>
           <li>Plants and plant eaters tend to come first, hunters later. Most are well known, with a few to discover.</li>
           <li>You see {ROW_SIZE} cards. When you add one, the next from the pile takes its place. If you could add fewer than {MIN_CHOICES}, the game looks further down the pile for one you can.</li>
+          <li>When the first two cards can be added and one further along can't yet, that one is shown second, so you see it coming.</li>
+          <li><strong>What could come</strong>, above the cards, shows what is left in the pile of this chapter. It names what is one step away, and only counts the rest. The order of the pile stays hidden.</li>
           <li><strong>Swap all</strong> costs {SWAP_COST} and replaces the whole row. The old cards go under the pile and come round again.</li>
           <li><strong>Help is near.</strong> In a long game, the next cards hold a hunter for what runs wild, if one can live here. At the Beaver pond they also hold a beaver, and food for it until it has three kinds.</li>
           <li><strong>🎯 Counts for a goal</strong> on a card means it brings a goal of this chapter closer.</li>

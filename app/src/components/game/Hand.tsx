@@ -1,8 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { groundNote, lacksBox, linkWords, isUnhunted, setbackOf, SWAP_COST, THREATENED_BONUS, blockerOf, canAdd, canMoreCome, canDo, canLive, costOf, damBuilders, incomeOf, isKeystone, isThreatened, linksOf, lostNext, missingFor, movesOnNext, nameOf, pestEatenBy, unlockedBy, wouldBeHit } from '../../lib/game';
 import { helpsGoal } from '../../lib/chapters';
 import type { Board, GameState } from '../../lib/game';
+import { couldCome, handOrder } from '../../lib/ahead';
+import type { OneStep } from '../../lib/ahead';
 import { ACTION_STYLE } from './actionStyle';
+import { AheadPanel } from './Ahead';
 import { Photo } from './Photo';
 
 /** The one thing to know before adding it. Its links are listed apart */
@@ -60,10 +63,25 @@ interface Props {
   /** Left out in the guided game when it is not time for them */
   onSwap?: () => void;
   onEnd?: () => void;
+  /** Shows what could still come, and keeps a card that can't be added yet in view. Not in the guided game */
+  planAhead?: boolean;
 }
 
 /** The species on offer. Stays at the bottom of the screen, and scrolls sideways. */
-export function Hand({ board, state, onRead, onAdd, onSwap, onEnd }: Props) {
+export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, planAhead = false }: Props) {
+  const [isAhead, setAhead] = useState(false);
+  const [step, setStep] = useState<OneStep | null>(null);
+  const ahead = planAhead ? couldCome(board, state) : null;
+  const waiting = ahead ? ahead.ready + ahead.close.length + ahead.far.plants + ahead.far.hunters + ahead.far.animals : 0;
+  // What was marked is forgotten once it can be added, or has left the pile
+  const marked = isAhead ? ahead?.close.find(e => e.id === step?.id) : undefined;
+  const opens = new Set(marked?.needs.flat());
+  const cards = planAhead ? handOrder(board, state) : state.row;
+  const list = useRef<HTMLUListElement>(null);
+  // A marked card further along would be out of sight
+  useEffect(() => {
+    if (marked?.id) list.current?.querySelector('[data-opens]')?.scrollIntoView?.({ block: 'nearest', inline: 'start' });
+  }, [marked?.id]);
   const losing = lostNext(board, state).length;
   const { setback } = setbackOf(board, state);
   const wish = state.long?.wish ?? board.wish;
@@ -95,6 +113,14 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd }: Props) {
           <span aria-hidden="true">⚠️</span> If you end the turn now, {losing === 1 ? '1 species goes' : `${losing} species go`}
         </p>
       )}
+      {ahead && waiting > 0 && (
+        <>
+          <button onClick={() => setAhead(!isAhead)} aria-expanded={isAhead} className="mb-1 py-1 text-xs font-medium text-emerald-700 underline">
+            <span aria-hidden="true">{isAhead ? '▼' : '▲'} </span>What could come ({waiting})
+          </button>
+          {isAhead && <AheadPanel board={board} ahead={ahead} row={state.row} shown={marked?.id ?? null} onShow={setStep} onRead={onRead} />}
+        </>
+      )}
       {state.row.length === 0 && (
         <p className="py-2 text-sm text-stone-600">
           {!board.animalsCome ? 'Every species is in your patch. One that is lost is offered here again after the turn.'
@@ -102,8 +128,8 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd }: Props) {
             : 'Every plant is in your patch, and every animal that can live on them has come. Your patch is complete.'}
         </p>
       )}
-      <ul className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1">
-        {state.row.map(id => {
+      <ul ref={list} className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1">
+        {cards.map(id => {
           const playable = canAdd(board, state, id);
           const cost = costOf(board, state, id).total;
           const tooDear = !playable && canLive(board, state, id);
@@ -111,8 +137,10 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd }: Props) {
           return (
             <li
               key={id}
-              className={`flex w-[8.75rem] shrink-0 snap-start scroll-ml-4 flex-col rounded-lg border border-stone-300 p-2 ${playable ? 'bg-white' : 'bg-stone-100'}`}
+              data-opens={opens.has(id) || undefined}
+              className={`flex w-[8.75rem] shrink-0 snap-start scroll-ml-4 flex-col rounded-lg border p-2 ${opens.has(id) ? 'border-emerald-600 ring-2 ring-inset ring-emerald-600' : 'border-stone-300'} ${playable ? 'bg-white' : 'bg-stone-100'}`}
             >
+              {opens.has(id) && <p className="mb-1 text-xs font-semibold leading-4 text-emerald-800">Opens {nameOf(board, marked!.id)}</p>}
               <button onClick={() => onRead(id)} aria-haspopup="dialog" className="flex flex-col text-left">
                 <span className="flex items-center gap-2">
                   <Photo board={board} id={id} className={`h-10 w-10 rounded-md text-xl ${playable ? '' : 'grayscale'}`} />

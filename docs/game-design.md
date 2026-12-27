@@ -2,6 +2,13 @@
 
 The rules are in `app/src/lib/game.ts`, the kinds of land in `app/src/lib/settings.ts`, the setbacks in `app/src/lib/setbacks.ts`, and the words that explain points in `app/src/lib/points.ts`. Change this file whenever a rule changes.
 
+## Seeing what is coming
+
+Players only saw cards they could use, so needs rarely shaped a plan. Two changes to the view, none to dealing:
+
+- **One card that can't be added yet** is moved to second place when the first two can, as a phone shows only the first few.
+- **What could come** lists the pile of this chapter: by name what is one card or one weed pulled away, only counted by kind what is further off. It never shows the order of the pile or what later chapters bring.
+
 ## The idea
 Players rebuild a patch of the Pennypack Creek valley, near Philadelphia. They should come away knowing that animals depend on particular plants and on each other, and that a varied web survives trouble.
 
@@ -110,7 +117,7 @@ The same rules on new land, without a last turn. It is for playing longer with s
   - **Wishes suit the land**: an animal is only wished for if it is at home there. A player's first wish was once a pond fish in dry woods, and it stayed open for 79 turns. Another wish can be had for 2 effort.
   - **Measured** in 24 games of a careful player: chapter 1 ended at turn 18 to 38 and chapter 2 at turn 26 to 63. A careless player, who adds the first card that fits, often did not finish either in 110 turns.
   - **All four chapters**: in 24 simulated games of a player who sees to the deer first, half of them in Let them come, every one finished chapter 4: at turn 60 to 115 in the long game, and 40 to 86 in Let them come. A careless player, who adds the first card that fits, never finished chapter 3 in 130 turns, and mostly not chapter 1. With 12 thriving animals and 8 pillars as goals, four of those games never finished chapter 3, while the pillars were there before it began.
-  - **A deer fence and a nursery** give late effort a use, and make chapter 4 safer. The nursery adds 3 a turn to the plant there is least of. Their prices are game rules.
+  - **A deer fence and a nursery** give late effort a use, and make chapter 4 safer. The nursery adds 3 a turn to the plant there is least of, or to one the player picks. Picking is free but is a move, so it starts the quiet turns again. Their prices are game rules.
   - **In Let them come the yearly hunt can be had from the start**, as there is half the effort and deer cost as much. It helps when deer are bad: with the hunt locked all 12 careful games still finished, but the hardest one took until turn 50 for chapter 1, not 31.
 - **Chapters before that** (`LONG_RULES` 3 to 6): the first ends when 80% of the land's species live in the patch and none was lost for 5 turns. The player can stop there or go on. It gives a long game something to achieve.
 - **A pond**, in chapter 2, for 40 effort: pond life feels at home (normal price and room), and every pond species of the place that was not dealt joins the pile. No fish, because a pond for frogs does best without them [K27]. In 7 simulated games of a careful player in the Pennypack valley, the chapter ended at turn 42 to 53, the pond came 4 to 6 turns later, and its 13 to 20 new species had all moved in by turn 67 to 80.

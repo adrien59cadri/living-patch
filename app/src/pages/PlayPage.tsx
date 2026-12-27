@@ -297,6 +297,7 @@ function Game({ board, goal, shelf, place, mode, connected = [] }: { board: Boar
             onAdd={id => move({ type: 'add', id })}
             onSwap={() => move({ type: 'swap' })}
             onEnd={() => move({ type: 'end' })}
+            planAhead
           />
         )}
 

@@ -2,7 +2,7 @@ import { WATER } from './water';
 import { GROWTH } from './growth';
 import {
   DAM_HOLDS, HOLES_HOLD, hurtByMowing, isWet,
-  COVER_POINTS, HELD_BONUS, HUNT_KEEPS, NURSERY_GROWS, WALL_TURNS, KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, STEP_POINTS, THREATENED_BONUS, THRIVING_AT, THRIVING_BONUS, WISH_BONUS,
+  COVER_POINTS, HELD_BONUS, HUNT_KEEPS, NURSERY_GROWS, RAISE_SCARCEST, WALL_TURNS, KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, STEP_POINTS, THREATENED_BONUS, THRIVING_AT, THRIVING_BONUS, WISH_BONUS,
   appetiteOf, countOf, foodChains, incomeOf, isOver, isThreatened, isThriving, linksOf, nameOf, pillarsOf, play, scoreOf, setbackOf, startGame, unlockedBy, wishOf,
 } from './game';
 import { headlinesOf } from './headlines';
@@ -157,7 +157,8 @@ function noteOn(board: Board, before: GameState, after: GameState, move: Move): 
     case 'pond': return `Pond life feels at home now${board.pondLife!.length > 0 ? `, and ${board.pondLife!.length} new species are among your cards` : ''}`;
     case 'crew': return 'They pull out one invasive plant a turn, once it has been here for a turn';
     case 'deer_fence': return 'Deer can\'t reach any of your plants from now on';
-    case 'nursery': return `Each turn it plants out ${NURSERY_GROWS} of the plant you have the fewest of`;
+    case 'nursery': return `Each turn it plants out ${NURSERY_GROWS} of your scarcest plant, or of one you choose`;
+    case 'raise': return move.id === RAISE_SCARCEST ? 'It takes whichever plant there is least of' : `It adds ${NURSERY_GROWS} of them a turn while they have room`;
     case 'wish': return `You wish for something else now: ${wishOf(board, after)!.text}`;
     case 'goOn': return after.long!.chapter ? openedBy(board, after.long!.chapter) : 'The land has room for more now';
     case 'swap': return before.row.length > 0 ? 'All cards swapped for new ones' : 'Other animals are nearby';
@@ -210,6 +211,7 @@ function titleOf(board: Board, move: Move, before: GameState): string {
     case 'crew': return 'Trained the volunteers';
     case 'deer_fence': return 'Fenced the whole patch';
     case 'nursery': return 'Started a plant nursery';
+    case 'raise': return move.id === RAISE_SCARCEST ? 'Set the nursery back to the scarcest plant' : `Set the nursery to raise ${nameOf(board, move.id)}`;
     case 'wish': return 'Asked for another wish';
     case 'goOn': return before.long!.chapter ? `Went on to chapter ${before.long!.chapter + 1}` : 'Went on to the second chapter';
     case 'swap': return before.row.length > 0 ? 'Swapped all cards' : 'Looked for other animals';

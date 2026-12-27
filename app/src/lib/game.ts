@@ -171,6 +171,8 @@ export const DEER_FENCE_COST = 25;
 export const NURSERY_COST = 15;
 /** The nursery adds this many a turn to the plant that has the fewest */
 export const NURSERY_GROWS = 3;
+/** Says to the nursery: whichever plant there is least of */
+export const RAISE_SCARCEST = 'auto';
 /** Effort in hand on the first turn, and gained with each turn after it */
 export const STARTING_EFFORT = 5;
 export const EFFORT_PER_TURN = 4;
@@ -368,6 +370,8 @@ export interface GameState {
     hasCrew?: boolean;
     hasDeerFence?: boolean;
     hasNursery?: boolean;
+    /** The plant the player told the nursery to raise. Left out, it takes the scarcest */
+    raises?: string;
     /** How things stood when this chapter began: setbacks withstood, and species in the patch */
     weatheredBefore?: number; speciesBefore?: number;
     /** The turn at the end of which the player had last done something */
@@ -398,7 +402,7 @@ export interface GameState {
 }
 
 export type Move =
-  | { type: 'add' | 'pull' | 'fence' | 'box' | 'seed'; id: string }
+  | { type: 'add' | 'pull' | 'fence' | 'box' | 'seed' | 'raise'; id: string }
   | { type: 'swap' | 'cull' | 'wall' | 'hunt' | 'volunteer' | 'protect' | 'dam' | 'drain' | 'pond' | 'crew' | 'deer_fence' | 'nursery' | 'wish' | 'goOn' | 'end' | 'mow' | 'mow_part' | 'mow_plan' };
 
 export interface Loss {
@@ -1149,15 +1153,24 @@ function breed(board: Board, state: GameState): GameState {
   return { ...state, count: Object.fromEntries(state.patch.map(id => [id, countOf(board, state, id) + (isStunted(id) ? Math.min(0, birthsOf(board, state, id)) : birthsOf(board, state, id))])) };
 }
 
-/** The nursery plants out young ones of whatever plant there is least of and still has room */
+/** The plants a nursery can raise: those of the patch, not ones that came over by themselves */
+export const raisable = (board: Board, state: GameState): string[] =>
+  state.patch.filter(id => isPlant(board.speciesById.get(id)!) && !board.comers?.includes(id));
+
+/** What the nursery raises next: the chosen plant while it is here with room, or else the scarcest with room */
+export function raisedNext(board: Board, state: GameState): string | undefined {
+  if (!state.long?.hasNursery) return undefined;
+  const withRoom = raisable(board, state).filter(id => countOf(board, state, id) < roomFor(board, state, id));
+  const { raises } = state.long;
+  return raises && withRoom.includes(raises) ? raises : withRoom.sort((a, b) => countOf(board, state, a) - countOf(board, state, b))[0];
+}
+
+/** The nursery plants out young ones */
 function raise(board: Board, state: GameState): GameState {
-  if (!state.long?.hasNursery) return state;
-  const [fewest] = state.patch
-    .filter(id => isPlant(board.speciesById.get(id)!) && !board.comers?.includes(id) && countOf(board, state, id) < roomFor(board, state, id))
-    .sort((a, b) => countOf(board, state, a) - countOf(board, state, b));
-  if (!fewest) return state;
-  const count = Math.min(roomFor(board, state, fewest), countOf(board, state, fewest) + NURSERY_GROWS);
-  return { ...state, count: { ...state.count, [fewest]: count }, news: [...state.news, `Your nursery planted out ${count - countOf(board, state, fewest)} ${nameOf(board, fewest)}.`] };
+  const id = raisedNext(board, state);
+  if (!id) return state;
+  const count = Math.min(roomFor(board, state, id), countOf(board, state, id) + NURSERY_GROWS);
+  return { ...state, count: { ...state.count, [id]: count }, news: [...state.news, `Your nursery planted out ${count - countOf(board, state, id)} ${nameOf(board, id)}.`] };
 }
 
 export function unmetNeeds(board: Board, patch: string[], id: string, boxes: string[] = []): Need[] {
@@ -1487,6 +1500,7 @@ export function priceOf(board: Board, state: GameState, move: Move): number | nu
     case 'crew': return (state.long?.chapter ?? 1) > 1 && !state.long!.hasCrew ? CREW_COST : null;
     case 'deer_fence': return hasAllFour(board) && state.long!.chapter! > 2 && !state.long!.hasDeerFence ? DEER_FENCE_COST : null;
     case 'nursery': return hasAllFour(board) && state.long!.chapter! > 2 && !state.long!.hasNursery ? NURSERY_COST : null;
+    case 'raise': return state.long?.hasNursery && (move.id === RAISE_SCARCEST ? state.long.raises !== undefined : move.id !== state.long.raises && raisable(board, state).includes(move.id)) ? 0 : null;
     case 'wish': return state.long && (board.rules ?? 1) >= 7 ? NEW_WISH_COST : null;
     case 'volunteer': return state.volunteers < MOST_VOLUNTEERS ? VOLUNTEER_COST + state.volunteers * VOLUNTEER_COST_RISES : null;
     case 'protect': {
@@ -1761,6 +1775,7 @@ function playMove(board: Board, state: GameState, move: Move): GameState {
     case 'crew': next.long = { ...state.long!, hasCrew: true }; break;
     case 'deer_fence': next.long = { ...state.long!, hasDeerFence: true }; break;
     case 'nursery': next.long = { ...state.long!, hasNursery: true }; break;
+    case 'raise': next.long = { ...state.long!, raises: move.id === RAISE_SCARCEST ? undefined : move.id }; break;
     case 'wish': {
       const skipped = (state.long!.skipped ?? 0) + 1;
       next.long = { ...state.long!, skipped, wish: nextWish(board, state, state.long!.wishes + skipped) };
