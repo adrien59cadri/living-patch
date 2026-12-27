@@ -16,7 +16,7 @@ export const REGIONS = {
 
 /** The kinds of land a patch can be on */
 /** `beaver_pond` changes during a game, so it has no habitats of its own: see water.ts in the app. So does `old_field`: see growth.ts */
-export const LANDS = ['woods', 'meadow', 'creek', 'marsh', 'beaver_pond', 'old_field'] as const;
+export const LANDS = ['woods', 'meadow', 'creek', 'marsh', 'beaver_pond', 'old_field', 'shady_woods'] as const;
 export type Land = (typeof LANDS)[number];
 
 /** What can go wrong late in a game. The rules are in the app (setbacks.ts); a deck says which it has. */
@@ -25,6 +25,15 @@ export const SETBACK_IDS = ['blight', 'flood', 'drought', 'dam_break', 'dry_year
 /** How life gets from one place to another by itself */
 export const WAYS = ['water', 'air', 'birds', 'stream'] as const;
 export type Way = (typeof WAYS)[number];
+
+/** The light a plant grows well in. The hours are those of the NC State plant database */
+export const LIGHTS = {
+  sun: { label: 'Full sun' },
+  part_shade: { label: 'Part shade' },
+  dappled: { label: 'Dappled shade' },
+  shade: { label: 'Deep shade' },
+} as const;
+export type Light = keyof typeof LIGHTS;
 
 /** What is eaten of an animal, when a link is only about that */
 export const ANIMAL_PARTS = {

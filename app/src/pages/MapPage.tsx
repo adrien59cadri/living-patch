@@ -2,16 +2,16 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDataset } from '../hooks/useDataset';
 import { getCommonName } from '../lib/labels';
-import { LONG_RULES, canHelp, isOver } from '../lib/game';
+import { LONG_RULES, MOST_SEEDS, canHelp, isOver } from '../lib/game';
 import type { Help } from '../lib/game';
 import { ACTION_STYLE } from '../components/game/actionStyle';
-import { newSeed, readLong, readMode, readPlace, saveLong, saveMode, savePlace } from '../lib/gameStorage';
-import { connectedTo, helpFrom, patchesOf } from '../lib/patches';
+import { clearLong, newSeed, readLong, readMode, readPlace, saveLong, saveMode, savePlace, startedLong } from '../lib/gameStorage';
+import { connectedTo, crossers, helpFrom, patchesOf } from '../lib/patches';
 import type { Patch } from '../lib/patches';
 import { listed } from '../lib/points';
 import { settingById } from '../lib/settings';
 import type { Way } from '../../../pack-tools/lib/vocabulary';
-import type { Deck, Line } from '../types';
+import type { Deck, Line, Path, Species } from '../types';
 
 /** One for each line, in the order of the pack. The name of a line is always next to its color */
 const COLORS = ['#0f766e', '#b45309', '#6d28d9', '#be185d'];
@@ -22,7 +22,14 @@ const EDGE = { x: 52, y: 26, below: 72 };
 const BESIDE = 7;
 const BY: Record<Way, string> = { stream: 'up and down the stream', air: 'through the air', birds: 'carried by water birds', water: 'by water and wind' };
 
+const WAY_ICON: Record<Way, string> = { stream: '🐟', air: '🐦', birds: '🦆', water: '💧' };
+
 const at = ({ map_spot: [column, row] }: Deck) => ({ x: EDGE.x + column * COLUMN, y: EDGE.y + row * ROW });
+
+/** Halfway along the track, on its longest straight piece, clear of the names under the stops */
+function middleOf(from: { x: number; y: number }, to: { x: number; y: number }) {
+  return from.x === to.x ? { x: from.x, y: (from.y + to.y) / 2 + 18 } : { x: (from.x + to.x) / 2, y: to.y };
+}
 
 /** From one stop to the next: straight, or down first and then across, with a slanted corner */
 function trackOf(from: { x: number; y: number }, to: { x: number; y: number }): string {
@@ -42,15 +49,58 @@ function statusOf(patch: Patch | undefined): string {
   return `Chapter ${chapter} · ${state.patch.length} species`;
 }
 
+const KINDS: [string, string][] = [['bird', 'Birds'], ['insect', 'Insects'], ['mammal', 'Mammals'], ['plant', 'Plants'], ['fish', 'Fish']];
+/** What can go between two places, by kind, for those who want to see all of it */
+function Crossers({ species }: { species: Species[] }) {
+  const groups = [...KINDS.map(([kind, name]) => ({ name, of: species.filter(s => s.id.startsWith(`${kind}_`)) })),
+    { name: 'Others', of: species.filter(s => !KINDS.some(([kind]) => s.id.startsWith(`${kind}_`))) }].filter(g => g.of.length > 0);
+  return (
+    <details className="mt-2">
+      <summary className="cursor-pointer py-1 font-medium text-emerald-800">{species.length} species could cross: {listed(groups.map(g => `${g.of.length} ${g.of.length === 1 ? g.name.toLowerCase().replace(/s$/, '') : g.name.toLowerCase()}`), Infinity)}</summary>
+      {groups.map(g => <p key={g.name} className="mt-1"><strong>{g.name}:</strong> {listed(g.of.map(s => getCommonName(s.common_name)), Infinity)}</p>)}
+    </details>
+  );
+}
+
+/** Starts every long game over. Says what goes, and asks first */
+function StartOver({ names, onClear }: { names: string[]; onClear: () => void }) {
+  const [asking, setAsking] = useState(false);
+  if (names.length === 0) return null;
+  const button = `${ACTION_STYLE} px-3 py-2`;
+  return (
+    <section aria-label="Start the map over" className="rounded-lg border border-stone-200 bg-white p-4">
+      {asking ? (
+        <>
+          <p role="status"><strong>Give up your long game{names.length === 1 ? '' : 's'} in {listed(names, Infinity)}?</strong> {names.length === 1 ? 'It' : 'They'} can’t be brought back. Your records, today’s patch and your life list stay.</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button onClick={() => setAsking(false)} className={button}>Keep my patches</button>
+            <button onClick={() => { onClear(); setAsking(false); }} className="rounded-lg bg-red-700 px-3 py-2 font-medium text-white hover:bg-red-800">Start the whole map over</button>
+          </div>
+        </>
+      ) : (
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p>Want a fresh map, with every place empty?</p>
+          <button onClick={() => setAsking(true)} className={button}>Start the map over</button>
+        </div>
+      )}
+    </section>
+  );
+}
+
 /** Every place to play, drawn like a metro map. Any stop can be played, in any order */
 export default function MapPage() {
   const { species, symbiosis, decks, paths, lines, speciesById } = useDataset();
   const navigate = useNavigate();
   const [picked, setPicked] = useState(readPlace);
+  const [cleared, setCleared] = useState(0);
+  // The way between two places that was tapped, to see what can cross
+  const [way, setWay] = useState<Path | null>(null);
   const patches = useMemo(() => {
     const wildFirst = readMode() === 'wild';
     return new Map(decks.map(deck => [deck.id, patchesOf(deck, { species, symbiosis }, readLong, wildFirst)]));
-  }, [decks, species, symbiosis]);
+    // `cleared` is there to look again once the map is started over
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [decks, species, symbiosis, cleared]);
   const place = decks.find(d => d.id === picked) ?? decks[0];
   if (!place) return <p className="py-8 text-center text-sm text-stone-500">There is no place to play yet. Turn on the 0-base pack in Settings.</p>;
 
@@ -60,6 +110,26 @@ export default function MapPage() {
   const color = (line: Line) => COLORS[lines.indexOf(line) % COLORS.length];
   const iconOf = (deck: Deck) => (deck.lands.length > 1 ? '🌳' : settingById(deck.lands[0].land).icon);
   const names = (ids: string[]) => listed(ids.map(id => getCommonName(speciesById.get(id)?.common_name) || id), Infinity);
+  const tracks = paths.filter(p => p.between.every(id => decks.some(d => d.id === id)));
+  const started = [...new Set(startedLong().map(shelf => shelf.replace('/wild', '')))].flatMap(id => decks.find(d => d.id === id)?.name ?? []);
+  /** Both directions of one way: what could cross, and what the player's patches would send now */
+  const between = (path: Path, [a, b]: Deck[]) => (
+    <section aria-label={`Between ${a.name} and ${b.name}`} className="space-y-2 rounded-lg border border-stone-200 bg-white p-4">
+      <h2 className="text-lg font-semibold text-stone-900">{iconOf(a)} {a.name} ↔ {iconOf(b)} {b.name}</h2>
+      <p>Life gets across {listed(path.by.map(by => BY[by]), Infinity)}. Other plants and animals can’t cross by themselves. You can carry seed of up to {MOST_SEEDS} plants.</p>
+      {[[a, b], [b, a]].map(([from, to]) => {
+        const help = patches.get(from.id)!.map(p => helpFrom(p, to, path.by)).find(h => h !== null);
+        return (
+          <p key={from.id}><strong>{from.name} → {to.name}:</strong> {help
+            ? `${names([...help.species, ...help.seeds])} would come to a new game now.`
+            : patches.get(from.id)!.length === 0 ? 'you have no long game there yet.'
+              : patches.get(from.id)!.some(p => canHelp(p.state)) ? 'nothing thrives there yet that can live here too.' : 'it can help once its first chapter is complete.'}</p>
+        );
+      })}
+      <Crossers species={crossers(a, b, path.by, species)} />
+      <p className="text-xs text-stone-600">{path.about}</p>
+    </section>
+  );
   const shelf = readMode() === 'wild' ? `${place.id}/wild` : place.id;
   const isEmpty = !readLong(shelf)?.moves.length;
   /** Goes to the long game there. With help, a new one starts, so only where nothing would be lost */
@@ -95,13 +165,13 @@ export default function MapPage() {
           </svg>
           {decks.map(deck => {
             const { x, y } = at(deck);
-            const isPicked = deck.id === place.id;
+            const isPicked = way ? way.between.includes(deck.id) : deck.id === place.id;
             const helps = patches.get(deck.id)!.some(p => canHelp(p.state));
             return (
               <button
                 key={deck.id}
-                onClick={() => setPicked(deck.id)}
-                aria-pressed={isPicked}
+                onClick={() => { setPicked(deck.id); setWay(null); }}
+                aria-pressed={!way && isPicked}
                 className="absolute flex w-[6.5rem] -translate-x-1/2 flex-col items-center text-center"
                 style={{ left: `${(100 * x) / width}%`, top: `${(100 * (y - 19)) / height}%` }}
               >
@@ -111,11 +181,29 @@ export default function MapPage() {
               </button>
             );
           })}
+          {tracks.map(path => {
+            const [a, b] = path.between.map(deckOf);
+            const { x, y } = middleOf(at(a), at(b));
+            return (
+              <button
+                key={path.between.join()}
+                onClick={() => setWay(path)}
+                aria-pressed={way === path}
+                aria-label={`What can cross between ${a.name} and ${b.name}`}
+                className={`absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border-2 px-1.5 py-1 text-xs leading-none ${way === path ? 'border-stone-900 bg-emerald-100' : 'border-stone-400 bg-white'}`}
+                style={{ left: `${(100 * x) / width}%`, top: `${(100 * y) / height}%` }}
+              >
+                {path.by.map(by => WAY_ICON[by]).join('')}
+              </button>
+            );
+          })}
         </div>
+        <p className="px-1 pt-1 text-xs text-stone-600">Tap the signs on the lines to see what can cross: {listed([...new Set(tracks.flatMap(p => p.by))].map(by => `${WAY_ICON[by]} ${BY[by]}`), Infinity)}.</p>
         <p className="px-1 pt-1 text-xs text-stone-600"><span aria-hidden="true" className="mr-1 inline-block h-3 w-3 rounded-full border-2 border-stone-500 bg-emerald-200 align-[-2px]" />Green: this patch can help its neighbors.</p>
       </div>
 
-      <section aria-label={place.name} className="space-y-3 rounded-lg border border-stone-200 bg-white p-4">
+      {way && between(way, way.between.map(deckOf))}
+      {!way && <section aria-label={place.name} className="space-y-3 rounded-lg border border-stone-200 bg-white p-4">
         <div>
           <h2 className="text-lg font-semibold text-stone-900">{iconOf(place)} {place.name}</h2>
           <p>{place.near} · {statusOf(patches.get(place.id)![0])}</p>
@@ -138,12 +226,13 @@ export default function MapPage() {
                     : theirs.some(p => canHelp(p.state)) ? 'Nothing thrives there yet that can live here too.' : 'It can help once its first chapter is complete.'}
                 </p>
                 {help && isEmpty && <button onClick={() => open(help)} className={`${ACTION_STYLE} mt-2 w-full px-3 py-2`}>Start next to your {deck.name}</button>}
+                <Crossers species={crossers(deck, place, by, species)} />
                 <p className="mt-1 text-xs text-stone-600">{about}</p>
               </li>
             );
           })}
         </ul>
-      </section>
+      </section>}
 
       <section aria-label="Lines" className="space-y-2">
         {lines.map(line => (
@@ -154,6 +243,7 @@ export default function MapPage() {
           </div>
         ))}
       </section>
+      <StartOver names={started} onClear={() => { clearLong(); setCleared(n => n + 1); }} />
     </div>
   );
 }

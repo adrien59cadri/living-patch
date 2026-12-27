@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { HANDS_OFF, goalsNow } from '../chapters';
+import { GAPS } from '../light';
 import { longGameIn, wildGameIn } from '../decks';
 import { CREW_COST, NEW_WISH_COST, NURSERY_GROWS, canDo, countOf, eatenNext, hasGround, isAtHome, isOver, isWet, play, priceOf, replay, startGame, unmetNeeds } from '../game';
 import type { Board, GameState, Move } from '../game';
@@ -13,6 +14,8 @@ const end: Move = { type: 'end' };
 
 /** Everything dealt by this chapter, all of it living here, with calm turns, a setback withstood and helpers behind it */
 function everythingIn(board: Board, state: GameState): GameState {
+  // In the wood, trees were taken out to let light in
+  if (state.light !== undefined) state = { ...state, light: GAPS, opened: state.turn + 10 };
   const patch = [...new Set([...board.start, ...state.patch])];
   const pile = [...state.row, ...state.deck];
   for (let grew = true; grew;) {

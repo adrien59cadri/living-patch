@@ -13,7 +13,7 @@ const encode = ({ moves, ...rest }: GameCode) => JSON.stringify({ ...rest, moves
 
 /** One letter for each move. A species follows as its place among those it could be, so two letters are enough */
 const LETTERS: Record<Move['type'], string> = {
-  add: 'a', pull: 'p', fence: 'f', box: 'b', swap: 's', cull: 'c', wall: 'w', hunt: 'h', volunteer: 'v', protect: 'r', dam: 'd', drain: 'n', pond: 'o', crew: 't', deer_fence: 'x', nursery: 'y', raise: 'q', wish: 'i', goOn: 'g', end: 'e', seed: 'j', mow: 'm', mow_part: 'l', mow_plan: 'k',
+  add: 'a', pull: 'p', fence: 'f', box: 'b', swap: 's', cull: 'c', wall: 'w', hunt: 'h', volunteer: 'v', protect: 'r', dam: 'd', drain: 'n', pond: 'o', crew: 't', deer_fence: 'x', nursery: 'y', raise: 'q', wish: 'i', goOn: 'g', end: 'e', seed: 'j', mow: 'm', mow_part: 'l', mow_plan: 'k', girdle: 'u', fell: 'z', gap_plan: 'G',
 };
 const SHORT_MARK = 'Short code: ';
 /** The species a move can be about, always in the same order at that point of the game */
@@ -48,7 +48,7 @@ export function shortCodeIn(log: string, boardFor: (code: Omit<GameCode, 'moves'
   if (!board) return null;
   let state = startGame(board);
   const moves: Move[] = [];
-  for (const [, letter, digits] of (words ?? '').matchAll(/([a-z])(\d*)/g)) {
+  for (const [, letter, digits] of (words ?? '').matchAll(/([a-zA-Z])(\d*)/g)) {
     const type = (Object.keys(LETTERS) as Move['type'][]).find(t => LETTERS[t] === letter);
     if (!type) return null;
     const isAbout = ['add', 'pull', 'fence', 'box', 'seed', 'raise'].includes(type);
@@ -83,7 +83,7 @@ export function debugLogOf(board: Board, state: GameState, code: GameCode): stri
   return [
     logOf(board, movesOf(board, code.moves)),
     '',
-    `Now: turn ${state.turn + 1}, effort ${state.effort} (+${incomeOf(board, state)} a turn), ${state.herd} deer, ${state.patch.length} species, ${state.deck.length} cards in the pile${state.water === undefined ? '' : `, water ${state.water} of 3`}${state.woody === undefined ? '' : `, trees ${state.woody} of 3`}`,
+    `Now: turn ${state.turn + 1}, effort ${state.effort} (+${incomeOf(board, state)} a turn), ${state.herd} deer, ${state.patch.length} species, ${state.deck.length} cards in the pile${state.water === undefined ? '' : `, water ${state.water} of 3`}${state.woody === undefined ? '' : `, trees ${state.woody} of 3`}${state.light === undefined ? '' : `, light ${state.light} of 2`}`,
     `Next setback: ${setback.name}, turn ${strikes}${state.isProtected ? ', protected' : ''}`,
     `Invaders: ${list(Object.entries(state.cover).map(([id, n]) => `${nameOf(board, id)} ${n}`))}`,
     ...(wish ? [`Wish: ${wish.text}, ${wish.progress}`] : []),

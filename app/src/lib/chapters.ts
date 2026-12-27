@@ -1,7 +1,8 @@
 import { VOLES_HOLD } from './growth';
+import { isFloorPlant } from './light';
 import type { Species } from '../types';
 import {
-  BEAVERS_DAM, KEYSTONE_LINKS, LIVING_BANK, PILLAR_LINKS, THRIVING_AT, bankOf, damBuilders, isThreatened, isThriving, isWet, likesWetGround, pillarsOf, setbackOf,
+  BEAVERS_DAM, KEYSTONE_LINKS, LIVING_BANK, PILLAR_LINKS, THRIVING_AT, bankOf, damBuilders, floorPlants, isThreatened, isThriving, isWet, likesWetGround, pillarsOf, setbackOf,
 } from './game';
 import type { Board, GameState, Need } from './game';
 import { belongsIn, onlyIn, settingById } from './settings';
@@ -26,6 +27,10 @@ export type ChapterGoal =
   | { kind: 'clear'; turns: number }
   | { kind: 'settle_water' }
   | { kind: 'open'; turns: number }
+  /** Kinds of plants under the trees */
+  | { kind: 'floor'; count: number }
+  /** Turns in which light reached the floor of the woods */
+  | { kind: 'lit'; turns: number }
   /** Species that many others are linked to */
   | { kind: 'pillars'; count: number }
   /** A setback in this chapter that costs no animal, though nothing was done to stop it */
@@ -65,6 +70,9 @@ const TOP_HUNTERS = 4;
 const SECOND_CALM = 5;
 const CLEAR_TURNS = 3;
 const OPEN_TURNS = 10;
+const LIT_TURNS = 10;
+const FIRST_FLOOR = 8;
+const SECOND_FLOOR = 16;
 const PILLARS = 25;
 const RARE = 3;
 const THRIVING = 8;
@@ -179,7 +187,14 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
   const reach = [...start, ...first];
   const withBackup = animals.filter(id => hasBackup(needs.get(id)!, reach)).length;
   const upTo = (most: number, supply: number) => Math.min(most, Math.floor(supply * REACHABLE));
-  const takeRoot: Chapter = {
+  const isWood = setting.id === 'shady_woods';
+  const isFloor = (id: string) => isFloorPlant(speciesById.get(id)!);
+  const takeRoot: Chapter = isWood ? {
+    name: 'Under the trees', icon: '🌱',
+    job: 'The tall trees and their birds are here, but the floor is full of weeds. Pull them out, and plant what grows in the shade.',
+    goals: [{ kind: 'floor', count: upTo(FIRST_FLOOR, reach.filter(isFloor).length) }, { kind: 'clear', turns: CLEAR_TURNS }, { kind: 'calm', turns: FIRST_CALM }],
+    brings: [], opens: [],
+  } : {
     name: 'Take root', icon: '🌱',
     job: 'Get plants growing, and the first animals that live on them.',
     goals: [{ kind: 'animals', count: upTo(dealt.hasNeighbors ? FIRST_ANIMALS_WITH_NEIGHBORS : FIRST_ANIMALS, animals.length) }, { kind: 'backup', count: upTo(FIRST_BACKUP, withBackup) }, { kind: 'calm', turns: FIRST_CALM }],
@@ -187,7 +202,14 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
   };
   const waterLife = [...inWater.filter(isWater), ...pondLife, ...wetLife];
   const hunterGoal: ChapterGoal & { count: number } = { kind: 'top_hunters', count: upTo(TOP_HUNTERS, atTheTop.length) };
-  const second: Chapter = setting.id === 'old_field'
+  const second: Chapter = isWood
+    ? {
+      name: 'Let the light in', icon: '🌤️',
+      job: 'Take out a tree here and there, and plant the gaps before weeds fill them. The crowns close over them again.',
+      goals: [{ kind: 'floor', count: upTo(SECOND_FLOOR, [...reach, ...heldPlants].filter(isFloor).length) }, { kind: 'lit', turns: LIT_TURNS }, { kind: 'calm', turns: SECOND_CALM }],
+      brings: [...atTheTop, ...heldPlants], opens: ['keeping the gaps open', 'a yearly hunt', 'trained volunteers'],
+    }
+    : setting.id === 'old_field'
     ? {
       name: 'Keep it open', icon: '🌾',
       job: 'Shrubs and trees keep closing in. Find a way to hold the meadow open, and make room for hunters.',
@@ -273,6 +295,8 @@ export function goalsNow(board: Board, state: GameState): Progress[] {
         return count(`At least ${need} species`, state.patch.length, need, `That is ${Math.round(STILL_HERE * 100)}% of the ${long.speciesBefore ?? 0} you had when this chapter began. A few may come and go.`);
       }
       case 'open': return count(`${goal.turns} turns without a thicket`, state.turn - Math.max(long.lastThicket ?? 0, long.began ?? 0), goal.turns, `Mow, or keep ${VOLES_HOLD} voles in the grass: they eat the seedlings of trees.`);
+      case 'floor': return count(`${goal.count} kinds of plants under the trees`, floorPlants(board, state.patch).length, goal.count, 'Shrubs, vines, ferns and wildflowers. Trees do not count.');
+      case 'lit': return count(`${goal.turns} turns with light on the floor`, state.turn - Math.max(long.lastShade ?? 0, long.began ?? 0), goal.turns, 'Kill or cut a tree. Starts again when the woods fall back into deep shade.');
       case 'settle_water': {
         const beavers = damBuilders(board, state);
         const met = state.water === MEADOW || beavers >= BEAVERS_DAM;
@@ -298,6 +322,7 @@ export function helpsGoal(board: Board, state: GameState, id: string): boolean {
       case 'rare': return isThreatened(species);
       case 'settle_water': return !!species.builds_dams;
       case 'open': return !!species.eats_seedlings;
+      case 'floor': return isFloorPlant(species);
       default: return false;
     }
   });

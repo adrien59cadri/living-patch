@@ -18,7 +18,7 @@
 import { z } from 'zod';
 import { INTERACTION_VERB_KEYS } from './interactions.js';
 import {
-  ANIMAL_PARTS, BEHAVIORS, DIETS, EARLY_STAGES, FORMS, FORM_GROUPS, HABITATS, KEYSTONE_TYPES, LANDS, PLANT_PARTS, REGIONS, ROLES, SEASONS, SETBACK_IDS, WAYS, keysOf, replacements,
+  ANIMAL_PARTS, BEHAVIORS, DIETS, EARLY_STAGES, FORMS, FORM_GROUPS, HABITATS, KEYSTONE_TYPES, LANDS, LIGHTS, PLANT_PARTS, REGIONS, ROLES, SEASONS, SETBACK_IDS, WAYS, keysOf, replacements,
 } from './vocabulary.js';
 
 export const SCHEMA_VERSION = '3.0.0';
@@ -128,6 +128,8 @@ export const TaxonSchema = z
     ecological_role: word(ROLES).optional(),
     taxonomic_group: z.string().min(1).optional(),
     ...livingFields,
+    /** Only for plants: the light it grows well in, from the NC State plant database. See pack-tools/README.md */
+    light: listOf(z.enum(keysOf(LIGHTS))).optional(),
     image: ImageSchema.optional(),
     conservation_status: ConservationStatusSchema.optional(),
     /** The source that says it sometimes multiplies until it strips plants. In the game it runs wild without a hunter */
@@ -297,6 +299,8 @@ export const DeckSchema = z
     /** The animal that multiplies and eats the plants. It is not a card. */
     grazer: TaxonId,
     species: z.array(TaxonId).min(1),
+    /** What is here before the player does anything, instead of a few plants. Animals only stay if their needs are met */
+    begins_with: z.object({ species: z.array(TaxonId).min(1), weeds: z.array(TaxonId).min(1) }).strict().optional(),
     /** Column and row on the map of places. A drawing like a metro map, so not where it really is */
     map_spot: z.tuple([z.number().int().nonnegative(), z.number().int().nonnegative()]),
     /** One entry for each time links changed */

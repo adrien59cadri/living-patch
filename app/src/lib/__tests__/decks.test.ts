@@ -5,7 +5,7 @@ import { belongsIn } from '../settings';
 import { buildIndexes } from '../../data';
 import { basePack, coastPack } from '../../test/realData';
 
-const [pennypack, tinicum, beaverPond, meadow] = buildIndexes([basePack]).decks;
+const [pennypack, tinicum, beaverPond, meadow, wood] = buildIndexes([basePack]).decks;
 const coast = { ...pennypack, id: 'coast', region: 'maryland_to_maine' as const };
 
 const FIRST_CARDS = [
@@ -21,9 +21,9 @@ const FIRST_CARDS = [
 
 describe('decks', () => {
   it('come with their pack', () => {
-    expect(buildIndexes([basePack]).decks.map(p => p.id)).toEqual(['pennypack', 'tinicum', 'beaver_pond', 'meadow']);
+    expect(buildIndexes([basePack]).decks.map(p => p.id)).toEqual(['pennypack', 'tinicum', 'beaver_pond', 'meadow', 'backyard_wood']);
     expect(buildIndexes([coastPack]).decks).toEqual([]);
-    expect(buildIndexes([coastPack, basePack]).decks).toEqual([pennypack, tinicum, beaverPond, meadow]);
+    expect(buildIndexes([coastPack, basePack]).decks).toEqual([pennypack, tinicum, beaverPond, meadow, wood]);
   });
 
   it('use a subset of the loaded species', () => {

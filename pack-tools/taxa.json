@@ -412,6 +412,10 @@
         "woodland",
         "field"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "mast_producer"
       ],
@@ -436,6 +440,10 @@
       "habitat": [
         "forest",
         "woodland"
+      ],
+      "light": [
+        "sun",
+        "part_shade"
       ],
       "behavior": [
         "mast_producer"
@@ -462,6 +470,10 @@
       "habitat": [
         "streamside",
         "wetland"
+      ],
+      "light": [
+        "sun",
+        "part_shade"
       ],
       "behavior": [
         "pioneer",
@@ -497,6 +509,9 @@
         "garden",
         "roadside"
       ],
+      "light": [
+        "sun"
+      ],
       "behavior": [
         "nectar_source",
         "toxic"
@@ -530,6 +545,10 @@
         "meadow",
         "garden"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "nectar_source"
       ],
@@ -555,6 +574,10 @@
         "streamside",
         "wet_meadow"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "nectar_source"
       ],
@@ -578,6 +601,9 @@
         "field",
         "meadow",
         "forest_edge"
+      ],
+      "light": [
+        "sun"
       ],
       "behavior": [
         "nectar_source",
@@ -612,6 +638,10 @@
         "woodland",
         "garden"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "nectar_source",
         "spring_bloomer"
@@ -642,6 +672,9 @@
         "woodland",
         "forest_edge",
         "streamside"
+      ],
+      "light": [
+        "part_shade"
       ],
       "behavior": [
         "spring_bloomer",
@@ -678,6 +711,9 @@
         "forest",
         "woodland",
         "forest_edge"
+      ],
+      "light": [
+        "sun"
       ],
       "behavior": [
         "fruit_producer",
@@ -2018,6 +2054,10 @@
         "pond",
         "streamside"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "spreads_by_roots",
         "wind_dispersed",
@@ -2257,6 +2297,11 @@
         "deciduous_forest",
         "mixed_forest",
         "forest"
+      ],
+      "light": [
+        "sun",
+        "part_shade",
+        "dappled"
       ],
       "behavior": [
         "deciduous",
@@ -2513,6 +2558,10 @@
         "roadside",
         "garden",
         "forest_edge"
+      ],
+      "light": [
+        "sun",
+        "part_shade"
       ],
       "behavior": [
         "deciduous",
@@ -3216,6 +3265,11 @@
         "streamside",
         "rocky_slope"
       ],
+      "light": [
+        "part_shade",
+        "dappled",
+        "shade"
+      ],
       "behavior": [
         "evergreen"
       ],
@@ -3466,6 +3520,12 @@
         "forest",
         "woodland"
       ],
+      "light": [
+        "sun",
+        "part_shade",
+        "dappled",
+        "shade"
+      ],
       "behavior": [
         "spring_ephemeral"
       ],
@@ -3669,6 +3729,10 @@
         "forest_edge",
         "streamside"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "fall_bloomer",
         "colonial",
@@ -3701,6 +3765,10 @@
         "field",
         "forest_edge"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "summer_bloomer",
         "thicket_forming"
@@ -3732,6 +3800,9 @@
         "forest_edge",
         "woodland",
         "shrubland"
+      ],
+      "light": [
+        "sun"
       ],
       "behavior": [
         "pioneer",
@@ -3766,6 +3837,10 @@
         "shrubland",
         "streamside"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "thicket_forming",
         "animal_dispersed",
@@ -3798,6 +3873,10 @@
         "woodland",
         "forest_edge",
         "streamside"
+      ],
+      "light": [
+        "sun",
+        "part_shade"
       ],
       "behavior": [
         "mast_producer",
@@ -3987,6 +4066,10 @@
         "woodland",
         "rocky_slope"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "nitrogen_fixer",
         "drought_tolerant"
@@ -4018,6 +4101,11 @@
         "woodland",
         "streamside",
         "forest_edge"
+      ],
+      "light": [
+        "sun",
+        "part_shade",
+        "shade"
       ],
       "behavior": [
         "fruit_producer",
@@ -4196,6 +4284,10 @@
         "forest",
         "streamside"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "evergreen",
         "fruit_producer"
@@ -4262,6 +4354,10 @@
         "mixed_forest",
         "streamside"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "mast_producer",
         "soil_stabilizer"
@@ -4321,6 +4417,11 @@
         "deciduous_forest",
         "woodland",
         "forest_edge"
+      ],
+      "light": [
+        "sun",
+        "part_shade",
+        "shade"
       ],
       "behavior": [
         "mast_producer"
@@ -4382,6 +4483,9 @@
         "mixed_forest",
         "streamside",
         "wetland"
+      ],
+      "light": [
+        "sun"
       ],
       "behavior": [
         "fall_color",
@@ -4462,6 +4566,10 @@
         "woodland",
         "roadside"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "evergreen",
         "pioneer"
@@ -4528,6 +4636,9 @@
         "forest_edge",
         "roadside"
       ],
+      "light": [
+        "sun"
+      ],
       "behavior": [
         "evergreen"
       ],
@@ -4592,6 +4703,10 @@
         "deciduous_forest",
         "woodland",
         "forest"
+      ],
+      "light": [
+        "sun",
+        "part_shade"
       ],
       "behavior": [
         "spring_bloomer",
@@ -4675,6 +4790,10 @@
         "forest_edge",
         "roadside"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "spring_bloomer",
         "fruit_producer",
@@ -4757,6 +4876,10 @@
         "forest_edge",
         "streamside"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "spring_bloomer"
       ],
@@ -4838,6 +4961,11 @@
         "forest_edge",
         "streamside"
       ],
+      "light": [
+        "sun",
+        "part_shade",
+        "shade"
+      ],
       "behavior": [
         "fruit_producer",
         "pioneer"
@@ -4897,6 +5025,9 @@
       "habitat": [
         "deciduous_forest",
         "woodland"
+      ],
+      "light": [
+        "sun"
       ],
       "behavior": [
         "spring_bloomer"
@@ -4977,6 +5108,10 @@
         "forest_edge",
         "roadside"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "pioneer",
         "seed_producer",
@@ -5050,6 +5185,10 @@
         "forest_edge",
         "streamside",
         "roadside"
+      ],
+      "light": [
+        "sun",
+        "part_shade"
       ],
       "behavior": [
         "spring_bloomer",
@@ -5132,6 +5271,11 @@
         "deciduous_forest",
         "woodland",
         "forest_edge"
+      ],
+      "light": [
+        "sun",
+        "part_shade",
+        "shade"
       ],
       "behavior": [
         "aromatic",
@@ -5216,6 +5360,11 @@
         "forest",
         "rocky_slope"
       ],
+      "light": [
+        "sun",
+        "part_shade",
+        "shade"
+      ],
       "season": [
         "year_round"
       ],
@@ -5289,6 +5438,10 @@
         "shrubland",
         "streamside",
         "roadside"
+      ],
+      "light": [
+        "sun",
+        "part_shade"
       ],
       "behavior": [
         "fast_growing",
@@ -5365,6 +5518,10 @@
         "roadside",
         "shrubland"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "fast_growing",
         "animal_dispersed",
@@ -5401,6 +5558,10 @@
         "field",
         "roadside",
         "grassland"
+      ],
+      "light": [
+        "sun",
+        "part_shade"
       ],
       "behavior": [
         "spreads_by_roots",
@@ -5439,6 +5600,10 @@
         "streamside",
         "field"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "thicket_forming",
         "animal_dispersed",
@@ -5476,6 +5641,11 @@
         "roadside",
         "garden"
       ],
+      "light": [
+        "sun",
+        "part_shade",
+        "dappled"
+      ],
       "behavior": [
         "evergreen",
         "spreads_by_roots",
@@ -5507,6 +5677,10 @@
         "streamside",
         "roadside",
         "shrubland"
+      ],
+      "light": [
+        "sun",
+        "part_shade"
       ],
       "behavior": [
         "thicket_forming",
@@ -5546,6 +5720,10 @@
         "streamside",
         "roadside",
         "woodland"
+      ],
+      "light": [
+        "part_shade",
+        "shade"
       ],
       "behavior": [
         "fast_growing",
@@ -6329,6 +6507,10 @@
         "streamside",
         "wet_meadow"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "season": [
         "summer",
         "fall"
@@ -6356,6 +6538,12 @@
         "meadow",
         "forest_edge",
         "garden"
+      ],
+      "light": [
+        "sun",
+        "part_shade",
+        "dappled",
+        "shade"
       ],
       "behavior": [
         "spring_bloomer"
@@ -6677,6 +6865,11 @@
         "roadside",
         "field",
         "meadow"
+      ],
+      "light": [
+        "sun",
+        "part_shade",
+        "dappled"
       ],
       "season": [
         "spring",
@@ -7104,6 +7297,12 @@
         "forest",
         "woodland",
         "garden"
+      ],
+      "light": [
+        "sun",
+        "part_shade",
+        "dappled",
+        "shade"
       ],
       "season": [
         "year_round"
@@ -11291,6 +11490,10 @@
         "town",
         "deciduous_forest"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "spring_bloomer",
         "fast_growing",
@@ -11319,6 +11522,10 @@
         "rocky_slope",
         "forest_edge",
         "dune"
+      ],
+      "light": [
+        "sun",
+        "part_shade"
       ],
       "behavior": [
         "evergreen",
@@ -13270,6 +13477,10 @@
         "forest",
         "mixed_forest"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "shade_tolerant",
         "fall_color",
@@ -13297,6 +13508,10 @@
         "forest",
         "rocky_slope"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "seed_producer",
         "wind_dispersed"
@@ -13321,6 +13536,11 @@
         "forest",
         "woodland",
         "rocky_slope"
+      ],
+      "light": [
+        "sun",
+        "part_shade",
+        "dappled"
       ],
       "behavior": [
         "evergreen",
@@ -13347,6 +13567,11 @@
         "forest",
         "rocky_slope",
         "streamside"
+      ],
+      "light": [
+        "sun",
+        "part_shade",
+        "shade"
       ],
       "behavior": [
         "evergreen",
@@ -13375,6 +13600,10 @@
         "bog",
         "woodland"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "fruit_producer",
         "spring_bloomer"
@@ -13398,6 +13627,10 @@
       "habitat": [
         "forest",
         "streamside"
+      ],
+      "light": [
+        "sun",
+        "part_shade"
       ],
       "behavior": [
         "fall_bloomer"
@@ -13424,6 +13657,11 @@
         "streamside",
         "bog"
       ],
+      "light": [
+        "sun",
+        "part_shade",
+        "shade"
+      ],
       "behavior": [
         "fruit_producer",
         "deciduous"
@@ -13448,6 +13686,11 @@
       "habitat": [
         "wetland",
         "streamside"
+      ],
+      "light": [
+        "part_shade",
+        "dappled",
+        "shade"
       ],
       "behavior": [
         "spring_bloomer"
@@ -13474,6 +13717,11 @@
         "forest",
         "deciduous_forest"
       ],
+      "light": [
+        "part_shade",
+        "dappled",
+        "shade"
+      ],
       "behavior": [
         "spring_ephemeral"
       ],
@@ -13496,6 +13744,10 @@
       "habitat": [
         "forest",
         "wetland"
+      ],
+      "light": [
+        "part_shade",
+        "shade"
       ],
       "behavior": [
         "spring_bloomer",
@@ -13523,6 +13775,10 @@
         "meadow",
         "field"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "nectar_source",
         "aromatic"
@@ -13547,6 +13803,10 @@
         "wet_meadow",
         "wetland",
         "streamside"
+      ],
+      "light": [
+        "sun",
+        "part_shade"
       ],
       "behavior": [
         "nectar_source",
@@ -13573,6 +13833,11 @@
         "streamside",
         "wetland",
         "wet_meadow"
+      ],
+      "light": [
+        "sun",
+        "part_shade",
+        "dappled"
       ],
       "behavior": [
         "nectar_source",
@@ -13601,6 +13866,11 @@
         "wetland",
         "forest_edge"
       ],
+      "light": [
+        "part_shade",
+        "dappled",
+        "shade"
+      ],
       "behavior": [
         "nectar_source",
         "fall_bloomer"
@@ -13628,6 +13898,10 @@
         "forest",
         "rocky_slope"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "mast_producer"
       ],
@@ -13652,6 +13926,11 @@
         "deciduous_forest",
         "forest",
         "woodland"
+      ],
+      "light": [
+        "sun",
+        "part_shade",
+        "shade"
       ],
       "behavior": [
         "seed_producer",
@@ -13679,6 +13958,10 @@
         "woodland",
         "rocky_slope"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "evergreen",
         "drought_tolerant"
@@ -13705,6 +13988,11 @@
         "forest_edge",
         "woodland"
       ],
+      "light": [
+        "sun",
+        "part_shade",
+        "dappled"
+      ],
       "behavior": [
         "fruit_producer",
         "fall_color"
@@ -13730,6 +14018,11 @@
         "forest_edge",
         "woodland",
         "roadside"
+      ],
+      "light": [
+        "sun",
+        "part_shade",
+        "dappled"
       ],
       "behavior": [
         "fruit_producer",
@@ -13982,6 +14275,10 @@
         "roadside",
         "town"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "fast_growing",
         "pioneer"
@@ -14006,6 +14303,10 @@
         "forest",
         "forest_edge",
         "roadside"
+      ],
+      "light": [
+        "sun",
+        "part_shade"
       ],
       "behavior": [
         "thicket_forming",
@@ -14032,6 +14333,11 @@
         "streamside",
         "roadside"
       ],
+      "light": [
+        "sun",
+        "part_shade",
+        "dappled"
+      ],
       "behavior": [
         "pioneer"
       ],
@@ -14055,6 +14361,9 @@
       "habitat": [
         "streamside",
         "roadside"
+      ],
+      "light": [
+        "sun"
       ],
       "behavior": [
         "spreads_by_roots",
@@ -15567,6 +15876,9 @@
         "meadow",
         "field"
       ],
+      "light": [
+        "sun"
+      ],
       "season": [
         "summer",
         "fall"
@@ -15586,6 +15898,10 @@
       "habitat": [
         "woodland",
         "forest_edge"
+      ],
+      "light": [
+        "sun",
+        "part_shade"
       ],
       "behavior": [
         "nectar_source",
@@ -15610,6 +15926,10 @@
       "habitat": [
         "pond",
         "marsh"
+      ],
+      "light": [
+        "sun",
+        "part_shade"
       ],
       "behavior": [
         "aquatic"
@@ -15643,6 +15963,10 @@
         "meadow",
         "wet_meadow",
         "forest_edge"
+      ],
+      "light": [
+        "sun",
+        "part_shade"
       ],
       "behavior": [
         "nectar_source",
@@ -16101,6 +16425,11 @@
         "woodland",
         "deciduous_forest"
       ],
+      "light": [
+        "sun",
+        "part_shade",
+        "dappled"
+      ],
       "behavior": [
         "spring_ephemeral"
       ],
@@ -16123,6 +16452,10 @@
         "forest",
         "woodland",
         "deciduous_forest"
+      ],
+      "light": [
+        "part_shade",
+        "shade"
       ],
       "behavior": [
         "spreads_by_roots",
@@ -16150,6 +16483,10 @@
         "woodland",
         "deciduous_forest"
       ],
+      "light": [
+        "part_shade",
+        "shade"
+      ],
       "behavior": [
         "spring_ephemeral",
         "toxic"
@@ -16174,6 +16511,11 @@
         "woodland",
         "forest",
         "forest_edge"
+      ],
+      "light": [
+        "sun",
+        "part_shade",
+        "shade"
       ],
       "behavior": [
         "shade_tolerant",
@@ -16201,6 +16543,10 @@
         "woodland",
         "streamside"
       ],
+      "light": [
+        "part_shade",
+        "shade"
+      ],
       "behavior": [
         "spring_ephemeral"
       ],
@@ -16223,6 +16569,10 @@
         "forest_edge",
         "field",
         "shrubland"
+      ],
+      "light": [
+        "sun",
+        "part_shade"
       ],
       "behavior": [
         "pioneer",
@@ -16250,6 +16600,9 @@
       "habitat": [
         "streamside"
       ],
+      "light": [
+        "sun"
+      ],
       "behavior": [
         "cavity_excavator",
         "fast_growing",
@@ -16275,6 +16628,10 @@
         "streamside",
         "deciduous_forest"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "mast_producer",
         "deciduous"
@@ -16298,6 +16655,10 @@
       "ecological_role": "producer",
       "habitat": [
         "streamside"
+      ],
+      "light": [
+        "sun",
+        "part_shade"
       ],
       "behavior": [
         "fast_growing",
@@ -16325,6 +16686,10 @@
         "forest_edge",
         "shrubland"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "fruit_producer",
         "animal_dispersed"
@@ -16348,6 +16713,10 @@
       "habitat": [
         "streamside",
         "forest"
+      ],
+      "light": [
+        "part_shade",
+        "shade"
       ],
       "behavior": [
         "spring_ephemeral",
@@ -16870,6 +17239,10 @@
         "river",
         "swamp"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "pioneer",
         "deciduous",
@@ -16898,6 +17271,10 @@
         "swamp",
         "pond",
         "wetland"
+      ],
+      "light": [
+        "sun",
+        "part_shade"
       ],
       "behavior": [
         "summer_bloomer",
@@ -16930,6 +17307,10 @@
         "wet_meadow",
         "forest_edge"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "summer_bloomer",
         "fruit_producer",
@@ -16959,6 +17340,10 @@
         "streamside",
         "forest"
       ],
+      "light": [
+        "part_shade",
+        "shade"
+      ],
       "behavior": [
         "shade_tolerant",
         "deciduous"
@@ -16984,6 +17369,10 @@
         "streamside",
         "wet_meadow",
         "woodland"
+      ],
+      "light": [
+        "sun",
+        "part_shade"
       ],
       "behavior": [
         "summer_bloomer",
@@ -17013,6 +17402,11 @@
         "wet_meadow",
         "swamp"
       ],
+      "light": [
+        "sun",
+        "part_shade",
+        "dappled"
+      ],
       "behavior": [
         "summer_bloomer",
         "nectar_source",
@@ -17040,6 +17434,11 @@
         "streamside",
         "forest"
       ],
+      "light": [
+        "part_shade",
+        "dappled",
+        "shade"
+      ],
       "behavior": [
         "shade_tolerant"
       ],
@@ -17064,6 +17463,11 @@
         "streamside",
         "wetland",
         "swamp"
+      ],
+      "light": [
+        "sun",
+        "part_shade",
+        "dappled"
       ],
       "behavior": [
         "deciduous",
@@ -17091,6 +17495,9 @@
         "streamside",
         "forest"
       ],
+      "light": [
+        "part_shade"
+      ],
       "behavior": [
         "spring_ephemeral",
         "spring_bloomer",
@@ -17116,6 +17523,9 @@
         "wetland",
         "marsh",
         "streamside"
+      ],
+      "light": [
+        "sun"
       ],
       "behavior": [
         "summer_bloomer",
@@ -17446,6 +17856,10 @@
         "marsh",
         "streamside"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "aquatic",
         "summer_bloomer",
@@ -17474,6 +17888,11 @@
         "pond",
         "river"
       ],
+      "light": [
+        "sun",
+        "part_shade",
+        "shade"
+      ],
       "behavior": [
         "aquatic"
       ],
@@ -17500,6 +17919,10 @@
         "swamp",
         "streamside",
         "vernal_pool"
+      ],
+      "light": [
+        "sun",
+        "part_shade"
       ],
       "behavior": [
         "aquatic",
@@ -17555,6 +17978,10 @@
         "marsh",
         "pond",
         "streamside"
+      ],
+      "light": [
+        "sun",
+        "part_shade"
       ],
       "behavior": [
         "aquatic",
@@ -17763,6 +18190,9 @@
         "estuary",
         "roadside"
       ],
+      "light": [
+        "sun"
+      ],
       "behavior": [
         "spreads_by_roots",
         "thicket_forming"
@@ -17814,6 +18244,10 @@
         "marsh",
         "swamp",
         "streamside"
+      ],
+      "light": [
+        "sun",
+        "part_shade"
       ],
       "behavior": [
         "summer_bloomer",
@@ -18022,6 +18456,10 @@
         "pond",
         "streamside"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "aquatic",
         "spreads_by_roots",
@@ -18049,6 +18487,9 @@
         "pond",
         "streamside"
       ],
+      "light": [
+        "sun"
+      ],
       "behavior": [
         "colonial"
       ],
@@ -18074,6 +18515,10 @@
         "marsh",
         "pond",
         "streamside"
+      ],
+      "light": [
+        "sun",
+        "part_shade"
       ],
       "behavior": [
         "spreads_by_roots"
@@ -18400,6 +18845,10 @@
         "woodland",
         "garden"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "fruit_producer",
         "animal_dispersed",
@@ -18428,6 +18877,10 @@
         "woodland",
         "garden"
       ],
+      "light": [
+        "part_shade",
+        "shade"
+      ],
       "behavior": [
         "evergreen",
         "spreads_by_roots",
@@ -18453,6 +18906,11 @@
         "forest",
         "woodland",
         "garden"
+      ],
+      "light": [
+        "part_shade",
+        "dappled",
+        "shade"
       ],
       "behavior": [
         "spreads_by_roots",
@@ -18506,6 +18964,10 @@
         "woodland",
         "garden"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "summer_bloomer",
         "nectar_source",
@@ -18531,6 +18993,10 @@
       "habitat": [
         "woodland",
         "streamside"
+      ],
+      "light": [
+        "sun",
+        "part_shade"
       ],
       "behavior": [
         "spring_bloomer",
@@ -18558,6 +19024,10 @@
         "forest",
         "woodland",
         "streamside"
+      ],
+      "light": [
+        "sun",
+        "part_shade"
       ],
       "behavior": [
         "spring_bloomer",
@@ -18587,6 +19057,10 @@
         "forest",
         "rocky_slope"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "mast_producer",
         "deciduous",
@@ -18612,6 +19086,10 @@
         "forest",
         "woodland"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "mast_producer",
         "deciduous"
@@ -18635,6 +19113,9 @@
         "meadow",
         "grassland",
         "field"
+      ],
+      "light": [
+        "sun"
       ],
       "behavior": [
         "seed_producer",
@@ -18663,6 +19144,10 @@
         "field",
         "wet_meadow"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "seed_producer",
         "drought_tolerant"
@@ -18690,6 +19175,11 @@
         "field",
         "roadside"
       ],
+      "light": [
+        "sun",
+        "part_shade",
+        "dappled"
+      ],
       "behavior": [
         "seed_producer",
         "drought_tolerant"
@@ -18716,6 +19206,10 @@
         "field",
         "roadside",
         "garden"
+      ],
+      "light": [
+        "sun",
+        "part_shade"
       ],
       "behavior": [
         "summer_bloomer",
@@ -18745,6 +19239,10 @@
         "field",
         "grassland"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "summer_bloomer",
         "nectar_source",
@@ -18773,6 +19271,10 @@
         "wet_meadow",
         "field"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "summer_bloomer",
         "nectar_source",
@@ -18799,6 +19301,9 @@
         "meadow",
         "field",
         "roadside"
+      ],
+      "light": [
+        "sun"
       ],
       "behavior": [
         "summer_bloomer",
@@ -18828,6 +19333,10 @@
         "field",
         "roadside"
       ],
+      "light": [
+        "sun",
+        "part_shade"
+      ],
       "behavior": [
         "summer_bloomer",
         "nectar_source",
@@ -18855,6 +19364,10 @@
         "meadow",
         "field",
         "woodland"
+      ],
+      "light": [
+        "sun",
+        "part_shade"
       ],
       "behavior": [
         "summer_bloomer",

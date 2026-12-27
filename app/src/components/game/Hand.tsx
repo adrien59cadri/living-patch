@@ -155,7 +155,7 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, planAhead = f
                   {!!state.water && board.speciesById.get(id)!.builds_dams && damBuilders(board, state) === 0 && <span className="font-medium text-emerald-800">Looks after the dam. </span>}
                   {isKeystone(board, id) && <span className="font-medium text-emerald-800">Keystone. </span>}
                   {isThreatened(board.speciesById.get(id)!) && <span className="font-medium text-amber-800">Threatened +{THREATENED_BONUS}. </span>}
-                  {groundNote(board, state, id) && <span className="font-medium text-amber-800">{state.woody === undefined ? '💧' : '🌾'} {groundNote(board, state, id)}. </span>}
+                  {groundNote(board, state, id) && <span className="font-medium text-amber-800">{state.light !== undefined ? '☀️' : state.woody === undefined ? '💧' : '🌾'} {groundNote(board, state, id)}. </span>}
                   {riskWords(board, state, id) && <span className="font-medium text-amber-800">⚠️ {riskWords(board, state, id)}. </span>}
                   {wouldBeHit(board, state, id) && <span className="font-medium text-amber-800">{setback.icon} {setback.risk}. </span>}
                   {board.browsed.get(id) && <span className="font-medium text-amber-800">🦌 Deer like it. </span>}

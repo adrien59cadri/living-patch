@@ -183,6 +183,18 @@ The `meadow` deck starts on land `old_field`: an open field that turns into wood
 - **Left out**: fire, which the same page recommends, and deer, which slow trees but eat the wildflowers with them ([DiTommaso and others 2014](https://doi.org/10.1371/journal.pone.0091155)).
 - **What we found making it**: voles had no link to grass, so they never became many. That link was added with rules 14. At first only 9 of 48 cards needed open land, and the best daily games let the woods come; now it is about 15, and most best games mow.
 
+## The backyard wood: letting light in
+The `backyard_wood` deck starts on land `shady_woods`, in the shade of trees that are there already (`lib/light.ts`, `state.light` from 0, deep shade, to 2, sunny gaps). It comes from a player who looks after such a place ([`places.md`](places.md)).
+
+- **Full above, poor below.** Every other place starts almost empty. Here `begins_with` in the deck puts five kinds of trees, a squirrel, a mouse, three woodpeckers and a hawk in the patch, and two weeds on the floor. Chapter 1 is about the floor.
+- **Plants go by their `light`** in the data. Too dark or too bright leaves half the room; what needs full sun can't live in deep shade. Trees are the shade, so they always fit, and animals follow their food.
+- **Nature's way first**: a tree killed standing costs 3 effort and takes 3 turns, and its holes are homes for all that nest in them, as nest boxes are. Cutting one down costs 5 and works at once. Either takes 3 of the kind of tree with the fewest links here, and a kind is never cut to the last.
+- **Crowns close** a step 8 turns after light was last let in. From chapter 2 a plan for 20 keeps the gaps open, as one tree a year would.
+- **Light helps weeds**: they spread twice as fast in sunny gaps. That they gain is known (K34 and K39 in [sources](knowledge/sources.md)); twice is a game rule.
+- **Chapter 2 is "Let the light in"**: plants under the trees, 10 turns with light on the floor, and 5 without a loss.
+- **In 8 simulated long games** for each way of playing, chapters ended at turn 17 to 19, 63 to 66 and 76, much as in the Meadow, and 7 of 8 were through chapter 4 by turn 90. A player who never lets light in stays in chapter 2, so opening is a must and only when and how much is a choice.
+- **Left out**: the creek, leaf litter, and choosing which tree goes. No older game changes, as only this land has light.
+
 ## Cards that run out (`LONG_RULES` 14)
 A player of the Beaver pond in "Let them come" had only plants of dry ground from chapter 2 on, no cards at all after turn 28, and 204 effort at the end. Their last chapter took 37 turns, as each weed they pulled started the 10 quiet turns again.
 
@@ -200,6 +212,7 @@ A long game can start next to another long game of the player (`lib/patches.ts`,
 - **It is copied when the game starts** (`board.help`, saved with the game and in both replay codes), so playing on in the first patch changes nothing in the second. Games without help are dealt as before, so it needed no new `LONG_RULES`.
 - **Why it is true to life**: patches linked by strips of habitat gained 24 more kinds of plants in 18 years than patches without ([Damschen and others 2019](https://news.wisc.edu/?p=64037)). That is plants in South Carolina. Which places are linked here, and the numbers, are game rules. Each path says in `about` what is real.
 - **The map** (`/play/map`, `MapPage.tsx`) draws it like a metro map: places are stops, stories are lines (`lines` in the pack), and `map_spot` on a deck says where. Nothing is locked. A stop turns green once its patch can help, and picking one says what could come, and why the two are linked.
+- **What can cross** is shown on the map: signs on the lines say how life gets across, and tapping one lists every species that could (`crossers`), and what the player's patches would send now. "Start the map over" drops all long games after asking, and keeps records and daily games.
 - **Not yet**: mammals, frogs and turtles that would walk. What stops them is roads, which the game does not have.
 - **Measured** in 9 simulated Pennypack games of 40 turns, with and without help from a real player's Beaver pond: 22, 34 and 62 species at turns 10, 20 and 40 instead of 21, 33 and 60, and as many losses. A small push, as intended.
 
@@ -425,7 +438,7 @@ From a long game of 61 turns, December 2026:
 A game is always played in one place, with only the species and links recorded there, however much data is loaded. In the data, a place is a **deck**: its species, its kinds of land, the setbacks that take turns on each, and the animal that grazes. Costs, timing and points are the same for all.
 
 - **Settings decides what is available**: a place can be chosen once the data of its region is loaded.
-- **The player picks one place.** The Play page shows it, and becomes a menu when there is more than one. There are two: the Pennypack Creek valley, and Tinicum Marsh in Philadelphia, a wetland with its own kind of land. Its deck keeps out dry-land plants, so that it plays like a marsh. Ideas for others are in [`places.md`](places.md).
+- **The player picks one place.** The Play page shows it, and becomes a menu when there is more than one. There are five: the Pennypack Creek valley, Tinicum Marsh in Philadelphia, and three that are no single real place, the Beaver pond, the Meadow and the Backyard wood. Tinicum is a wetland with its own kind of land. Its deck keeps out dry-land plants, so that it plays like a marsh. Ideas for others are in [`places.md`](places.md).
 - **Same place, same day, same patch** for everyone, whatever else they have loaded. `decks.test.ts` checks this.
 - **To add a place**: add it to `decks` in the pack that has its guide. Each place keeps its own games and best scores.
 

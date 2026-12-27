@@ -1,6 +1,7 @@
 import { goalsNow } from '../../lib/chapters';
 import { WATER } from '../../lib/water';
 import { GROWTH } from '../../lib/growth';
+import { LIGHT } from '../../lib/light';
 import { standsAtNow, STANDS_AFTER, nextArrival, setbackOf, TURNS, isOver, starsFor } from '../../lib/game';
 import type { Board, GameState, Goal } from '../../lib/game';
 
@@ -34,7 +35,7 @@ export function ScoreBar({ board, state, goal, total, best, gain }: Props) {
   const { setback, strikes } = setbackOf(board, state);
   const standsAt = standsAtNow(board, state);
   const goals = isOver(state) ? [] : goalsNow(board, state);
-  const land = state.water !== undefined ? WATER[state.water] : state.woody !== undefined ? GROWTH[state.woody] : board.setting;
+  const land = state.water !== undefined ? WATER[state.water] : state.woody !== undefined ? GROWTH[state.woody] : state.light !== undefined ? LIGHT[state.light] : board.setting;
   return (
     <div className="sticky top-[49px] z-[9] -mx-4 border-b border-stone-200 bg-stone-50 px-4 py-2">
       <div className="flex items-center justify-between gap-3">

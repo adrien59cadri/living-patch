@@ -1,6 +1,6 @@
 # Plan: land that changes
 
-Not built yet. December 2026. It makes "shape the land" in `roadmap.md` concrete, and is what the shaded backyard wood in `places.md` needs.
+December 2026. Steps 1 and 3 are built: light in the data and the app, and the Backyard wood (`light.ts`). Steps 2, 4 and 5 are not. It makes "shape the land" in `roadmap.md` concrete, and is what the shaded backyard wood in `places.md` needs.
 
 ## The idea
 A habitat is not chosen, it is **the result of the ground at that moment**. Change the light or the water, and a wood becomes a wet meadow, with other life in it. Three things change the ground: what the player does, what lives there, and setbacks.
@@ -44,7 +44,7 @@ Same three fits as today: at home, less room, or can't live here. New is that a 
 
 ## Data
 - **Light for each plant**: a new `light` field, a list of `sun`, `part_shade`, `shade`. The [NC State plant database](https://plants.ces.ncsu.edu/) has it for 106 of the 113 Eastern Pennsylvania plants we had, with soil drainage for nearly all of them and acidity for most. One source keeps it consistent
-- **Its limits**: it says what grows well in a garden, in North Carolina. Half of the plants are "sun or part shade", so it tells apart meadow and forest-floor plants better than the ones between. Check 20 against [Illinois Wildflowers](https://www.illinoiswildflowers.info/) first, and use `habitat` where the two disagree
+- **Its limits**: it says what grows well in a garden, in North Carolina. Half of the plants are "sun or part shade", so it tells apart meadow and forest-floor plants better than the ones between. We compared 21 with [Illinois Wildflowers](https://www.illinoiswildflowers.info/): 20 agree. For Japanese knotweed NC State says only full sun, the other that it also grows in light shade
 - **Animals** follow their food and homes, and `habitat`. They need no light of their own
 
 ## Steps

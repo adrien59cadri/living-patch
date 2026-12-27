@@ -14,6 +14,7 @@ import type { Way } from '../../../pack-tools/lib/vocabulary';
 import { EMPTY_BREAK, MENDED_BREAK, SETBACKS, WATERED_DROUGHT } from './setbacks';
 import type { Setback, SetbackId } from './setbacks';
 import type { Fit } from './water';
+import { CROWNS_CLOSE_AFTER, DAPPLED, DEEP_SHADE, GAPS, GIRDLED_FALLS_AFTER, LIGHT, TREES_CUT, isFloorPlant, isShadePlant, lightFit, wantsMoreLight } from './light';
 import { CLOSES_EVERY, GROWTH, OPEN, THICKET, VOLES_HOLD, YOUNG_WOODS, atHomeInField, growthFit, isOpenLife, isWoody } from './growth';
 import { MARSH, MEADOW, POND, WATER, WET_HABITATS, afterBreak, atHomeAt, fitAt } from './water';
 import { WISH_KINDS, isInGroup, wishProgress, wishText } from './wishes';
@@ -51,6 +52,10 @@ export const HERD_BREEDS_AT = 4;
 export const NEW_PLANTS = 4;
 export const NEW_ANIMALS = 2;
 export const STARTING_STAND = 8;
+/** Where animals are here from the start, each kind has this many */
+export const STARTING_ANIMALS = 4;
+/** In shady woods, at least this many plants that grow in deep shade are dealt. Half as many in a daily game */
+const SHADE_PLANTS = 16;
 /** The most of one species the patch has room for, and of a plant that belongs in another kind of land */
 export const ROOM = 12;
 export const ROOM_AWAY = 6;
@@ -155,6 +160,10 @@ export const DRAIN_COST = 3;
 export const MOW_PART_COST = 4;
 export const MOW_COST = 5;
 export const MOW_PLAN_COST = 20;
+/** Letting light into a wood: a tree killed standing, one cut down, and one taken out whenever a gap closes */
+export const GIRDLE_COST = 3;
+export const FELL_COST = 5;
+export const GAP_PLAN_COST = 20;
 /** How many turns a dry year lasts. The water falls a step after every so many of them, unless enough beavers hold it.
  *  When it is over, the rain brings a step back sooner, so the pond is full again before the next setback */
 export const DRY_LASTS = 6;
@@ -310,6 +319,10 @@ export interface Board {
   takesBox?: string[];
   /** Set where the game starts behind an old dam: how much water there is. See water.ts */
   startWater?: number;
+  /** Set in shady woods: how much light there is at first. See light.ts */
+  startLight?: number;
+  /** Invasive plants that are here from the start, and how far each has spread */
+  startCover?: Record<string, number>;
   /** Set on an old field: how far shrubs and trees have come in. See growth.ts */
   startWoody?: number;
   /** Life of wet ground that is dealt only once the creek is dammed. Left out where no dam can be built */
@@ -375,6 +388,12 @@ export interface GameState {
   water?: number;
   /** Only on an old field: how far shrubs and trees have closed in, from 0, open, to 3, young woods */
   woody?: number;
+  /** Only in shady woods: how much light reaches the floor. See light.ts */
+  light?: number;
+  /** The turn light was last let in */
+  opened?: number;
+  /** The turn a tree that was killed standing lets light in */
+  opensAt?: number;
   lost: Loss[];
   /** The player has paid to stop the setback */
   isProtected: boolean;
@@ -411,6 +430,10 @@ export interface GameState {
     dry?: { until: number; water: number; lost: number };
     /** Life of wet ground has been dealt */
     wetDealt?: boolean;
+    /** A tree is taken out whenever a gap closes, for good */
+    keepsGaps?: boolean;
+    /** Turn of the last turn in deep shade */
+    lastShade?: number;
     /** A third of the field is mown each year, for good */
     hasMowing?: boolean;
     /** The last turn that ended in a thicket or worse */
@@ -428,7 +451,7 @@ export { dailySeed, seededRandom } from './random';
 
 export type Move =
   | { type: 'add' | 'pull' | 'fence' | 'box' | 'seed' | 'raise'; id: string }
-  | { type: 'swap' | 'cull' | 'wall' | 'hunt' | 'volunteer' | 'protect' | 'dam' | 'drain' | 'pond' | 'crew' | 'deer_fence' | 'nursery' | 'wish' | 'goOn' | 'end' | 'mow' | 'mow_part' | 'mow_plan' };
+  | { type: 'swap' | 'cull' | 'wall' | 'hunt' | 'volunteer' | 'protect' | 'dam' | 'drain' | 'pond' | 'crew' | 'deer_fence' | 'nursery' | 'wish' | 'goOn' | 'end' | 'mow' | 'mow_part' | 'mow_plan' | 'girdle' | 'fell' | 'gap_plan' };
 
 export interface Loss {
   id: string;
@@ -535,7 +558,7 @@ function wishFor(day: number | null, random: () => number, deck: string[], depth
 
 /** What a deck decides about its games. Everything else is the same for all. */
 export type Neighbor = NonNullable<Deck['neighbors']>[number];
-export type DeckRules = Pick<Deck, 'region' | 'lands' | 'grazer' | 'neighbors'> & { help?: Help };
+export type DeckRules = Pick<Deck, 'region' | 'lands' | 'grazer' | 'neighbors' | 'begins_with'> & { help?: Help };
 /** What another patch of the player gives a new game. Kept with that game, so changing the other patch later can't change it */
 export interface Help {
   /** The deck it was played with, and its name */
@@ -557,7 +580,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   const deckSize = isLong ? LONG_DECK_SIZE : DECK_SIZE;
   const mostDiscoveries = isLong ? 2 * MOST_DISCOVERIES : MOST_DISCOVERIES;
   const random = seededRandom(seed);
-  const { region, lands, grazer, neighbors: nextDoor = [], help } = rules;
+  const { region, lands, grazer, neighbors: nextDoor = [], help, begins_with: begins } = rules;
   const local = allSpecies
     .filter(s => (s.occurrences ?? []).some(o => o.region === region) || s.region === region)
     .sort((a, b) => (a.id < b.id ? -1 : 1));
@@ -591,6 +614,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   const { land, setbacks: possible, long_setbacks: longOnly } = lands[(day ?? Math.floor(random() * lands.length)) % lands.length];
   const isBehindDam = land === 'beaver_pond';
   const isField = land === 'old_field';
+  const isShady = land === 'shady_woods';
   const setting = settingById(land);
   // A long game behind a dam begins with what sets it apart
   const setback = isBehindDam && isLong ? SETBACKS.dam_break : SETBACKS[possible[day === null ? Math.floor(random() * possible.length) : Math.floor(day / lands.length) % possible.length]];
@@ -617,6 +641,12 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     const plantsFirst = invadersByDay.map((_, i) => invadersByDay[(firstInvader + i) % invadersByDay.length]);
     const pestsToo = pests.map(({ species, targets }) => ({ species, targets, pest: { eatenBy: eatersOfPest(species.id) } }));
     coming.splice(0, coming.length, ...plantsFirst.flatMap((p, i) => (i % 2 === 1 && pestsToo[(i - 1) / 2] ? [p, pestsToo[(i - 1) / 2]] : [p])));
+  }
+  // What grows here already comes first, so a daily game has those and no others
+  const weeds = (begins?.weeds ?? []).filter(id => invadersByDay.some(i => i.species.id === id));
+  if (weeds.length > 0) {
+    const rest = coming.filter(i => !weeds.includes(i.species.id));
+    coming.splice(0, coming.length, ...weeds.map(id => invadersByDay.find(i => i.species.id === id)!), ...(isLong ? rest : rest.filter(i => i.pest)));
   }
   const attacked = new Set(coming.flatMap(i => i.targets));
 
@@ -683,6 +713,16 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   if (isBehindDam && isLong && version >= 10) {
     knownFirst([...plants].filter(id => !chosen.has(id) && atHomeAt(byId.get(id)!, POND))).slice(0, POND_PLANTS).forEach(choose);
   }
+  // All of what is here at first, as long as each animal finds what it needs among the rest
+  const here = (begins?.species ?? []).filter(id => depth.has(id));
+  for (let left = here.length + 1; left > here.length;) {
+    left = here.length;
+    here.splice(0, here.length, ...here.filter(id => (needs.get(id) ?? []).every(n => n.providers.some(p => p !== id && here.includes(p)))));
+  }
+  here.forEach(id => chosen.add(id));
+  if (isShady) {
+    knownFirst([...plants].filter(id => !chosen.has(id) && isShadePlant(byId.get(id)!))).slice(0, isLong ? SHADE_PLANTS : SHADE_PLANTS / 2).forEach(choose);
+  }
   if (isField && isLong && version >= 15) {
     knownFirst([...plants].filter(id => !chosen.has(id) && isOpenLife(byId.get(id)!))).slice(0, FIELD_PLANTS).forEach(choose);
   }
@@ -718,7 +758,9 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   // Fill up with the plants that feed the most animals already chosen.
   const feeds = (plant: string) =>
     [...chosen].filter(id => needs.get(id)?.some(n => n.providers.includes(plant))).length;
-  const useful = (plant: string) => Math.min(3, feeds(plant)) + (atHome(plant) ? 2 : 0) + needsOpen(plant) + knownAs(plant);
+  // The trees of a shady wood are there already. What it lacks is a floor
+  const isMoreShade = (id: string) => isShady && !isFloorPlant(byId.get(id)!);
+  const useful = (plant: string) => Math.min(3, feeds(plant)) + (atHome(plant) ? 2 : 0) - (isMoreShade(plant) ? 6 : 0) + needsOpen(plant) + knownAs(plant);
   const spare = shuffle([...plants].filter(p => !chosen.has(p))).sort((a, b) => useful(b) - useful(a));
   const plantCount = () => [...chosen].filter(id => plants.has(id)).length;
   while (spare.length > 0 && (chosen.size < places || plantCount() < MIN_PLANTS)) chosen.add(spare.shift()!);
@@ -733,7 +775,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   const fitsNow = (id: string) => (isBehindDam ? atHomeAt(byId.get(id)!, POND) : isField ? atHomeInField(byId.get(id)!, OPEN) : atHome(id));
   // The rest are plants of this kind of land where possible
   const others = shuffle(byUse.filter(id => !attacked.has(id) && !exposedPlant.includes(id)).sort((a, b) => Number(fitsNow(b)) - Number(fitsNow(a))).slice(0, 7));
-  const start = [...threatenedPlant, ...exposedPlant, ...others].slice(0, STARTING_PLANTS);
+  const start = here.length > 0 ? here : [...threatenedPlant, ...exposedPlant, ...others].slice(0, STARTING_PLANTS);
   start.push(...seeds.filter(id => !start.includes(id)));
   // A pond is never without algae
   start.push(...comers.filter(id => byId.get(id)!.form === 'algae'));
@@ -775,9 +817,9 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     }
     return coming;
   };
-  const pondLife = isLong && version >= 3 && !isBehindDam && !isField ? waitingFor(livesInPond) : [];
+  const pondLife = isLong && version >= 3 && !isBehindDam && !isField && !isShady ? waitingFor(livesInPond) : [];
   // A tidal marsh has no creek to dam
-  const canDam = isLong && version >= 5 && land !== 'marsh' && !isBehindDam && !isField;
+  const canDam = isLong && version >= 5 && land !== 'marsh' && !isBehindDam && !isField && !isShady;
   const wetLife = canDam ? waitingFor(likesWetGround) : [];
   // Enough to choose from for a living bank, which the second chapter asks for
   const holdsBank = (id: string) => !!byId.get(id)!.holds_banks;
@@ -814,7 +856,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   // Every link is worked out by now, so what waits for a later chapter is only a matter of when it is dealt
   const split = isLong && version >= 7 ? chaptersOf({
     setting, speciesById: byId, needs, eats, hunters, start, comers, hasNeighbors: nextDoor.length > 0 && comers.length > 0, deck, pondLife, wetLife, spareBank,
-    pestEaters: coming.flatMap(i => (i.pest ? [i.pest.eatenBy] : [])), skipsWater: isBehindDam || isField || land === 'marsh',
+    pestEaters: coming.flatMap(i => (i.pest ? [i.pest.eatenBy] : [])), skipsWater: isBehindDam || isField || isShady || land === 'marsh',
     hasAllFour: version >= 8,
     laterPlants, holdsPlants: version >= 14, handsOff: version >= 14 ? HANDS_OFF : HANDS_OFF_BEFORE,
     isBest: id => (isBehindDam ? atHomeAt(byId.get(id)!, POND, true) : atHome(id)),
@@ -827,6 +869,8 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     setting,
     ...(isBehindDam && { startWater: POND }),
     ...(isField && { startWoody: OPEN }),
+    ...(isShady && { startLight: DEEP_SHADE }),
+    ...(weeds.length > 0 && { startCover: Object.fromEntries(weeds.map(id => [id, 1])) }),
     ...(comers.length > 0 && { comers, neighbors }),
     ...(help && { help, seeds }),
     eats,
@@ -850,7 +894,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     invaders: coming.map((i, n) => ({
       ...i,
       targets: i.targets.filter(t => chosen.has(t)),
-      ...(isLong ? { arrives: arrivals[0] + n * LONG_INVADER_EVERY, every: coming.length * LONG_INVADER_EVERY } : { arrives: arrivals[n] }),
+      ...(isLong ? { arrives: arrivals[0] + n * LONG_INVADER_EVERY, every: coming.length * LONG_INVADER_EVERY } : { arrives: weeds.includes(i.species.id) ? 0 : arrivals[n] ?? arrivals[1] }),
       ...(i.pest && { pest: { eatenBy: i.pest.eatenBy.filter(id => chosen.has(id)) } }),
     })),
     setback,
@@ -867,16 +911,17 @@ export function startGame(board: Board): GameState {
     turn: 0,
     ...(board.startWater !== undefined && { water: board.startWater }),
     ...(board.startWoody !== undefined && { woody: board.startWoody }),
+    ...(board.startLight !== undefined && { light: board.startLight, opened: 0 }),
     effort: STARTING_EFFORT,
     patch: [...board.start],
     row: [],
     deck: board.deck,
-    count: Object.fromEntries(board.start.map(id => [id, Math.min(board.seeds?.includes(id) ? NEW_PLANTS : STARTING_STAND, mostOf(board, { water: board.startWater, woody: board.startWoody }, id))])),
+    count: Object.fromEntries(board.start.map(id => [id, Math.min(board.seeds?.includes(id) ? NEW_PLANTS : board.needs.has(id) ? STARTING_ANIMALS : STARTING_STAND, mostOf(board, { water: board.startWater, woody: board.startWoody, light: board.startLight }, id))])),
     herd: board.herd,
     herdBirths: 0,
     mostDeer: board.herd,
     culls: 0,
-    cover: {},
+    cover: board.startCover ?? {},
     regrowing: {},
     fenced: [],
     wallUntil: 0,
@@ -894,15 +939,16 @@ export function startGame(board: Board): GameState {
 }
 
 /** What decides how wet the ground is */
-type Ground = Pick<GameState, 'long' | 'water' | 'woody'>;
+type Ground = Pick<GameState, 'long' | 'water' | 'woody' | 'light'>;
 /** Daily games have no rules of their own, and always follow the newest */
 const isSince14 = (board: Board) => (board.rules ?? LONG_RULES) >= 14;
 /** Whether plants of damp ground are at home on the edge of a pond */
 const hasEdge = isSince14;
 /** How well the ground suits a species. Always right where neither water nor woods come and go */
-const groundFit = (board: Board, state: Pick<GameState, 'water' | 'woody'>, id: string): Fit => {
+const groundFit = (board: Board, state: Pick<GameState, 'water' | 'woody' | 'light'>, id: string): Fit => {
   const species = board.speciesById.get(id)!;
-  return state.water !== undefined ? fitAt(species, state.water, hasEdge(board)) : state.woody !== undefined ? growthFit(species, state.woody) : 'full';
+  return state.water !== undefined ? fitAt(species, state.water, hasEdge(board)) : state.woody !== undefined ? growthFit(species, state.woody)
+    : state.light !== undefined ? lightFit(species, state.light) : 'full';
 };
 
 export const isPlant = (species: Species) => PLANT_FORMS.has(species.form);
@@ -918,6 +964,7 @@ export function isAtHome(board: Board, state: Ground, id: string): boolean {
   const species = board.speciesById.get(id)!;
   if (state.water !== undefined) return atHomeAt(species, state.water, hasEdge(board));
   if (state.woody !== undefined) return atHomeInField(species, state.woody);
+  if (state.light !== undefined) return belongsIn(species.habitat, board.setting) && lightFit(species, state.light) === 'full';
   return belongsIn(species.habitat, board.setting) || (!!state.long?.hasPond && livesInPond(species)) || (isWet(state) && likesWetGround(species));
 }
 
@@ -941,6 +988,7 @@ export const hasGround = (board: Board, state: Ground, id: string) => groundFit(
 export function groundNote(board: Board, state: Ground, id: string): string | null {
   if (isTooWet(board, state, id)) return state.water !== undefined && state.water >= MARSH && isPlant(board.speciesById.get(id)!) ? 'Grows higher up the bank' : 'Likes it drier';
   if (groundFit(board, state, id) === 'full') return null;
+  if (state.light !== undefined) return !hasGround(board, state, id) ? 'Needs sun' : wantsMoreLight(board.speciesById.get(id)!, state.light) ? 'Likes more light' : 'Likes more shade';
   if (state.woody !== undefined) return !hasGround(board, state, id) ? 'Needs open land' : state.woody === OPEN ? 'Wants taller cover' : 'Likes it more open';
   return hasGround(board, state, id) ? 'Likes it wetter' : 'Needs more water';
 }
@@ -1119,7 +1167,7 @@ export const isUnhunted = (board: Board, patch: string[], id: string): boolean =
   !!board.speciesById.get(id)?.outbreaks && board.hunters.has(id) && !!board.eats.get(id)?.some(p => !board.needs.has(p) && patch.includes(p)) && huntersOf(board, patch, id).length === 0;
 
 /** How many the patch can feed or hold: space for a plant, and food for an animal */
-export function roomFor(board: Board, state: Pick<GameState, 'patch' | 'count' | 'long' | 'water' | 'woody'>, id: string): number {
+export function roomFor(board: Board, state: Pick<GameState, 'patch' | 'count' | 'long' | 'water' | 'woody' | 'light'>, id: string): number {
   const most = mostOf(board, state, id);
   const needs = board.needs.get(id);
   if (!needs) return most;
@@ -1136,7 +1184,7 @@ function foodFor(board: Board, state: Pick<GameState, 'patch' | 'count'>, id: st
  * Births this turn, or deaths when negative. Births rise with the number there already, and fall as the
  * room fills up. With more than there is room for, half of those too many are lost.
  */
-export function birthsOf(board: Board, state: Pick<GameState, 'patch' | 'count' | 'long' | 'water' | 'woody'>, id: string): number {
+export function birthsOf(board: Board, state: Pick<GameState, 'patch' | 'count' | 'long' | 'water' | 'woody' | 'light'>, id: string): number {
   const have = countOf(board, state, id);
   if (isUnhunted(board, state.patch, id)) {
     const isBare = !board.eats.get(id)!.some(p => !board.needs.has(p) && state.patch.includes(p) && countOf(board, state, p) > SPARED);
@@ -1362,7 +1410,7 @@ export interface Cost {
  * takes more for each step up the food chain and if threatened, less 1 for each extra food it finds.
  * Both take more when they belong in another kind of land.
  */
-export function costOf(board: Board, state: Pick<GameState, 'patch' | 'long' | 'water' | 'woody'>, id: string): Cost {
+export function costOf(board: Board, state: Pick<GameState, 'patch' | 'long' | 'water' | 'woody' | 'light'>, id: string): Cost {
   const { patch } = state;
   const isAway = !isAtHome(board, state, id);
   if (!board.needs.has(id)) {
@@ -1577,6 +1625,9 @@ export function priceOf(board: Board, state: GameState, move: Move): number | nu
     case 'mow_part': return state.woody && !state.long?.hasMowing ? MOW_PART_COST : null;
     case 'mow': return state.woody && state.woody >= THICKET && !state.long?.hasMowing ? MOW_COST : null;
     case 'mow_plan': return state.woody !== undefined && (state.long?.chapter ?? 1) > 1 && !state.long!.hasMowing ? MOW_PLAN_COST : null;
+    case 'girdle': return canOpen(board, state) && state.opensAt === undefined ? GIRDLE_COST : null;
+    case 'fell': return canOpen(board, state) ? FELL_COST : null;
+    case 'gap_plan': return !!state.light && (state.long?.chapter ?? 1) > 1 && !state.long!.keepsGaps ? GAP_PLAN_COST : null;
     case 'goOn': return state.long && isOver(state) ? 0 : null;
     // Where animals come by themselves, others can be looked for even when every plant is used
     case 'swap': return state.row.length > 0 || hasMoreNearby(board, state) ? SWAP_COST : null;
@@ -1716,13 +1767,14 @@ function drawCards(board: Board, state: GameState, kept: string[], pile: string[
   const suits = (id: string) => groundNote(board, state, id) === null;
   // Since rules 15 a plant is always among the cards while there are any: only plants let new animals in and keep them fed
   const isPlant = (id: string) => !board.needs.has(id);
-  const isTall = (id: string) => isWoody(board.speciesById.get(id)!);
+  const isTall = (id: string) => (state.light !== undefined ? board.speciesById.get(id)!.form === 'tree' : isWoody(board.speciesById.get(id)!));
+  const limitsTall = state.woody !== undefined || state.light !== undefined;
   const isSince15 = !!state.long && (board.rules ?? 1) >= 15 && !board.animalsCome;
   if (isSince15 && count > 0 && !kept.some(isPlant)) {
     const plants = pile.filter(isPlant);
     const fitting = plants.filter(suits);
     // On a field what grows with the grass comes first
-    const plant = (state.woody === undefined ? undefined : fitting.find(id => !isTall(id))) ?? fitting[0] ?? plants[0];
+    const plant = (limitsTall ? fitting.find(id => !isTall(id)) : undefined) ?? fitting[0] ?? plants[0];
     if (plant) drawn.push(plant);
   }
   while (drawn.length < count) {
@@ -1730,7 +1782,7 @@ function drawCards(board: Board, state: GameState, kept: string[], pile: string[
     if (all.length === 0) break;
     let left = all;
     if (isLasting(board) && [...kept, ...drawn].some(id => !suits(id)) && left.some(suits)) left = left.filter(suits);
-    if (isSince15 && state.woody !== undefined && [...kept, ...drawn].filter(isTall).length >= MOST_WOODY && left.some(id => !isTall(id))) left = left.filter(id => !isTall(id));
+    if (isSince15 && limitsTall && [...kept, ...drawn].filter(isTall).length >= MOST_WOODY && left.some(id => !isTall(id))) left = left.filter(id => !isTall(id));
     const missing = MIN_CHOICES - [...kept, ...drawn].filter(playable).length;
     // A real choice comes before the ground
     const reach = missing >= count - drawn.length ? left.find(playable) ?? all.find(playable) : undefined;
@@ -1858,6 +1910,18 @@ function playMove(board: Board, state: GameState, move: Move): GameState {
       return keepWishNear(board, setWoody(board, { ...next, count }, OPEN));
     }
     case 'mow_plan': next.long = { ...state.long!, hasMowing: true }; break;
+    case 'girdle': {
+      const tree = treeToCut(board, state)!;
+      next.count = { ...state.count, [tree]: countOf(board, state, tree) - TREES_CUT };
+      next.opensAt = state.turn + GIRDLED_FALLS_AFTER;
+      break;
+    }
+    case 'fell': {
+      const tree = treeToCut(board, state)!;
+      const count = { ...state.count, [tree]: countOf(board, state, tree) - TREES_CUT };
+      return keepWishNear(board, setLight(board, { ...next, count, opened: state.turn }, state.light! + 1));
+    }
+    case 'gap_plan': next.long = { ...state.long!, keepsGaps: true }; break;
     case 'drain': return keepWishNear(board, setWater(board, next, state.water! - 1));
     case 'dam': {
       if (state.water !== undefined) return keepWishNear(board, setWater(board, next, state.water + 1));
@@ -1913,6 +1977,45 @@ function closeIn(board: Board, before: GameState, state: GameState): GameState {
   return state.turn % CLOSES_EVERY === 0 && isHeldByVoles(board, before) && !before.long?.hasMowing
     ? { ...state, news: [...state.news, 'Your voles ate the seedlings of trees, so the meadow stayed open.'] } : state;
 }
+
+/** The kind of tree that is taken out: of those with trees to spare, the one with the fewest links here */
+export function treeToCut(board: Board, state: Pick<GameState, 'patch' | 'count'>): string | null {
+  const spare = state.patch.filter(id => board.speciesById.get(id)!.form === 'tree' && countOf(board, state, id) > TREES_CUT + 1);
+  const links = new Map(spare.map(id => [id, linksOf(board, state.patch, id).length]));
+  return spare.reduce<string | null>((least, id) => (least === null || links.get(id)! < links.get(least)! ? id : least), null);
+}
+const canOpen = (board: Board, state: GameState) =>
+  state.light !== undefined && state.light + Number(state.opensAt !== undefined) < GAPS && treeToCut(board, state) !== null;
+/** What has no place here with this much light */
+export const leftInShade = (board: Board, state: Pick<GameState, 'patch'>, light: number) => state.patch.filter(id => lightFit(board.speciesById.get(id)!, light) === 'none');
+
+/** More or less light reaches the floor. What is at home in it is next in the pile */
+function setLight(board: Board, state: GameState, light: number): GameState {
+  const next = { ...removeFrom(board, state, leftInShade(board, state, light).map(id => ({ id, reason: 'could not live in the shade when the gap closed' }))), light };
+  const isHome = (id: string) => isAtHome(board, next, id);
+  return keepChoice(board, { ...next, deck: [...next.deck.filter(isHome), ...next.deck.filter(id => !isHome(id))] });
+}
+/** The turn after which the crowns close a step, or null when it is as dark as it gets, or kept open */
+export const crownsCloseNext = (state: GameState): number | null => (!state.light || state.long?.keepsGaps ? null : state.opened! + CROWNS_CLOSE_AFTER);
+
+/** The end of a turn in shady woods */
+function lightTurn(board: Board, before: GameState, state: GameState): GameState {
+  let next = state;
+  if (state.opensAt === state.turn) {
+    const light = Math.min(GAPS, state.light! + 1);
+    // Its holes are homes for whatever nests in them
+    const boxes = [...new Set([...(state.long?.boxes ?? []), ...(board.takesBox ?? [])])];
+    next = { ...setLight(board, { ...state, ...(state.long && { long: { ...state.long, boxes } }) }, light), opensAt: undefined, opened: state.turn };
+    next.news = [...next.news, `The tree you killed has lost its leaves. This is now ${LIGHT[light].name.toLowerCase()}, and its holes are homes for birds.`];
+  } else if (crownsCloseNext(before) === state.turn) {
+    const light = state.light! - 1;
+    next = { ...setLight(board, state, light), opened: state.turn };
+    next.news = [...next.news, `The crowns closed over the gap. This is now ${LIGHT[light].name.toLowerCase()}.`];
+  }
+  return next;
+}
+/** Plants of the floor that are here: all but trees */
+export const floorPlants = (board: Board, patch: string[]): string[] => patch.filter(id => isFloorPlant(board.speciesById.get(id)!));
 
 /** The water rises or falls. What can't live here any more goes, and what is at home now is next in the pile */
 function setWater(board: Board, state: GameState, water: number): GameState {
@@ -1995,7 +2098,9 @@ function endTurn(board: Board, state: GameState): GameState {
 
   next = raise(board, feed(board, breed(board, next)));
 
-  next.cover = Object.fromEntries(Object.entries(state.cover).map(([id, c]) => [id, Math.min(MOST_COVER, c + 1)]));
+  // Light helps weeds too. Pests are counted below
+  const spreads = state.light === GAPS ? 2 : 1;
+  next.cover = Object.fromEntries(Object.entries(state.cover).map(([id, c]) => [id, Math.min(MOST_COVER, c + spreads)]));
   for (const invader of board.invaders.filter(i => i.pest && state.cover[i.species.id] > 0)) {
     const { species, targets } = invader;
     const eaters = eatersOf(state.patch, invader);
@@ -2085,6 +2190,7 @@ function endTurn(board: Board, state: GameState): GameState {
     next = { ...setWater(board, next, next.water + 1), news: [...next.news, `Your beavers raised their dam. ${waterNews(next.water, next.water + 1)}`] };
   }
   if (state.woody !== undefined) next = closeIn(board, state, next);
+  if (state.light !== undefined) next = lightTurn(board, state, next);
   if (board.comers) next = arrive(board, next);
   if (board.animalsCome) next = settle(board, next);
   next.mostDeer = Math.max(state.mostDeer, next.herd);
@@ -2139,6 +2245,7 @@ function longTurn(board: Board, before: GameState, after: GameState): GameState 
   }
   if (Object.keys(next.cover).length > 0) long.lastInvader = next.turn;
   if ((next.woody ?? 0) >= THICKET) long.lastThicket = next.turn;
+  if (next.light !== undefined && next.light < DAPPLED) long.lastShade = next.turn;
   const goals = goalsNow(board, next);
   if (goals.length > 0 && goals.every(g => g.met)) {
     long.isDone = true;
@@ -2180,7 +2287,7 @@ export function movesFrom(board: Board, state: GameState): Move[] {
     ...board.invaders.map((i): Move => ({ type: 'pull', id: i.species.id })),
     ...eatenNext(board, state).map((id): Move => ({ type: 'fence', id })),
     ...[...state.row, ...nearbyOf(board, state), ...state.patch].map((id): Move => ({ type: 'box', id })),
-    { type: 'cull' }, { type: 'wall' }, { type: 'hunt' }, { type: 'volunteer' }, { type: 'protect' }, { type: 'dam' }, { type: 'drain' }, { type: 'pond' }, { type: 'crew' }, { type: 'deer_fence' }, { type: 'nursery' }, { type: 'swap' }, { type: 'mow_part' }, { type: 'mow' }, { type: 'mow_plan' },
+    { type: 'cull' }, { type: 'wall' }, { type: 'hunt' }, { type: 'volunteer' }, { type: 'protect' }, { type: 'dam' }, { type: 'drain' }, { type: 'pond' }, { type: 'crew' }, { type: 'deer_fence' }, { type: 'nursery' }, { type: 'swap' }, { type: 'mow_part' }, { type: 'mow' }, { type: 'mow_plan' }, { type: 'girdle' }, { type: 'fell' }, { type: 'gap_plan' },
   ];
   return all.filter(move => canDo(board, state, move));
 }
@@ -2201,7 +2308,7 @@ const MOST_ACTIONS = 5;
 export function bestGame(board: Board, from: GameState, width: number): GameState {
   type Entry = { state: GameState; worth: number };
   const best = (entries: Iterable<Entry>, count: number) => [...entries].sort((a, b) => b.worth - a.worth).slice(0, count);
-  const keyOf = (s: GameState) => [[...s.patch].sort(), s.row, s.effort, s.herd, Object.entries(s.cover), JSON.stringify(s.count), s.herdBirths, JSON.stringify(s.regrowing), s.fenced, s.wallUntil, s.isHunted, s.volunteers, s.water, s.woody, s.isProtected, s.held, wishOf(board, s)?.met].join('|');
+  const keyOf = (s: GameState) => [[...s.patch].sort(), s.row, s.effort, s.herd, Object.entries(s.cover), JSON.stringify(s.count), s.herdBirths, JSON.stringify(s.regrowing), s.fenced, s.wallUntil, s.isHunted, s.volunteers, s.water, s.woody, s.light, s.opensAt, s.isProtected, s.held, wishOf(board, s)?.met].join('|');
   let games = [from];
   while (!isOver(games[0])) {
     const ended = new Map<string, Entry>();

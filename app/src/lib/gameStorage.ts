@@ -103,6 +103,13 @@ export function saveLongBest(place: string, wishes: number): number {
   return best;
 }
 
+/** The shelves with a long game on them that was begun */
+export const startedLong = (): string[] => Object.keys(longGames()).filter(shelf => readLong(shelf)?.moves.length);
+/** Starts the whole map over: every long game goes. Records and daily games stay */
+export function clearLong() {
+  write(LONG_KEY, Object.fromEntries(Object.entries(longGames()).flatMap(([shelf, { best }]) => (best ? [[shelf, { best }]] : []))));
+}
+
 const MODE_KEY = 'living-patch-game-mode';
 /** Today's patch, the long game, or the one where animals come by themselves */
 export type Mode = 'day' | 'long' | 'wild';
