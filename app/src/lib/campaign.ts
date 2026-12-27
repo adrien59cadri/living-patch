@@ -1,0 +1,91 @@
+import type { EventId, Outcome } from '../../../pack-tools/lib/campaign-events';
+import type { Campaign, CampaignStep, Deck, Species, Symbiosis } from '../types';
+import { withGoals } from './chapters';
+import { wildGameIn } from './decks';
+import { BEAVERS_DAM, LONG_RULES, damBuilders, isOver, lostNext, setbackOf } from './game';
+import type { Board, GameState, Move } from './game';
+import { newSeed } from './gameStorage';
+import type { CampaignSave, LongGame } from './gameStorage';
+import { makeMove, stateAt, timelineOf } from './timeline';
+import type { Timeline } from './timeline';
+
+/*
+ * A campaign: missions one after another, on patches that stay. Its games are ordinary ones in which animals come
+ * by themselves, kept apart from those of the map, so neither can spoil the other. The missions are in the pack,
+ * the reasons in docs/game-design.md.
+ */
+
+interface Data { species: Species[]; symbiosis: Symbiosis[]; decks: Deck[] }
+
+export const newCampaign = (campaign: Campaign): CampaignSave => ({ id: campaign.id, done: 0, isPlaying: false, chosen: [], from: 0, games: {}, seconds: 0 });
+
+/** The mission that is next, or being played. None when the campaign is complete */
+export const stepOf = (campaign: Campaign, save: CampaignSave): CampaignStep | undefined => campaign.steps[save.done];
+
+/** The board of a patch, with the goals of every mission there. Streams and corridors belong to the map, so there are none here */
+export function campaignBoard(campaign: Campaign, place: string, game: LongGame, { species, symbiosis, decks }: Data): Board | null {
+  const deck = decks.find(d => d.id === place);
+  const board = deck ? wildGameIn({ ...deck, opens: undefined, roads: undefined }, species, symbiosis, game.seed, game.rules) : null;
+  return board && campaign.steps.filter(s => s.place === place).reduce((b, s) => withGoals(b, s.chapter, s.goals ?? []), board);
+}
+
+/** What happened at the place of a mission since the last visit */
+export const eventsOf = (step: CampaignStep, chosen: string[]) =>
+  (step.events ?? []).filter(e => (!e.if || chosen.includes(e.if)) && (!e.unless || !chosen.includes(e.unless)));
+
+export interface Effect { place: string; event: EventId; /** Without this choice it happens, with it not */ spares: boolean }
+/** What a choice changes in later missions. Taken from their events, so that it can't promise anything else */
+export const effectsOf = (campaign: Campaign, option: string): Effect[] =>
+  campaign.steps.flatMap(({ place, events = [] }) => events.filter(e => e.if === option || e.unless === option).map(e => ({ place, event: e.event, spares: e.unless === option })));
+
+/** Opens the patch of the next mission: a new one, or the one that was left, with what happened there since */
+export function beginStep(campaign: Campaign, save: CampaignSave, data: Data): CampaignSave | null {
+  const step = stepOf(campaign, save);
+  if (!step) return null;
+  const game = save.games[step.place] ?? { seed: newSeed(step.start), moves: [], rules: LONG_RULES };
+  const board = campaignBoard(campaign, step.place, game, data);
+  let line = board && timelineOf(board, game.moves);
+  if (!board || !line) return null;
+  if (isOver(stateAt(line))) line = makeMove(board, line, { type: 'goOn' })!;
+  for (const { event } of eventsOf(step, save.chosen)) line = makeMove(board, line, { type: 'event', id: event }) ?? line;
+  return { ...save, isPlaying: true, from: line.moves.length, games: { ...save.games, [step.place]: { ...game, moves: [...line.moves] } } };
+}
+
+export const isStepDone = (step: CampaignStep, state: GameState) => isOver(state) && (state.long!.chapter ?? 0) >= step.chapter;
+
+/** What an ending means for later missions, besides what the player chooses */
+export const outcomesOf = (board: Board, state: GameState): Outcome[] =>
+  (state.water !== undefined && state.water > 0 && damBuilders(board, state) >= BEAVERS_DAM ? ['dam_holds'] : []);
+
+/** Closes a mission. A dam can be lost again later, so its outcome is that of the last visit */
+export function finishStep(step: CampaignStep, save: CampaignSave, board: Board, state: GameState, choice?: string): CampaignSave {
+  const kept = state.water === undefined ? save.chosen : save.chosen.filter(id => id !== 'dam_holds');
+  return { ...save, done: save.done + 1, isPlaying: false, chosen: [...kept, ...outcomesOf(board, state), ...(step.choice && choice ? [choice] : [])] };
+}
+
+/** Back to how the mission began, with the same news */
+export const retryStep = (step: CampaignStep, save: CampaignSave): CampaignSave => {
+  const game = save.games[step.place];
+  return { ...save, games: { ...save.games, [step.place]: { ...game, moves: game.moves.slice(0, save.from) } } };
+};
+
+export const turnsIn = (moves: readonly Move[]) => moves.filter(m => m.type === 'end').length;
+
+/** At most this many turns go by at once */
+export const MOST_WAIT = 5;
+
+/** Ends turns until something happens that the player may want to act on. Always at least one */
+export function waitFrom(board: Board, line: Timeline): Timeline {
+  let next = line;
+  for (let turns = 0; turns < MOST_WAIT; turns++) {
+    const before = stateAt(next);
+    next = makeMove(board, next, { type: 'end' }) ?? next;
+    const after = stateAt(next);
+    const isQuiet = !isOver(after) && after.patch.length === before.patch.length && after.lost.length === before.lost.length
+      && after.long!.wishes === before.long!.wishes && after.water === before.water
+      && Object.keys(after.cover).every(id => before.cover[id] > 0)
+      && lostNext(board, after).length === 0 && setbackOf(board, after).strikes - after.turn > 1;
+    if (!isQuiet) break;
+  }
+  return next;
+}

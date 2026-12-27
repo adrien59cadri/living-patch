@@ -6,6 +6,7 @@
 import fs from 'fs';
 import path from 'path';
 import type { ZodError, ZodTypeAny, infer as ZodInfer } from 'zod';
+import { OUTCOMES } from './campaign-events.js';
 import { LIVING, occurrenceOf } from './bundle.js';
 import { InteractionsFileSchema, PackSchema, TaxaFileSchema } from './schema.js';
 import type { Interaction, Occurrence, Pack, Taxon } from './schema.js';
@@ -223,6 +224,29 @@ export function checkDataset(taxa: Taxon[], packs: Pack[], interactions: Interac
       if (!between.includes(opens.to)) errors.push(`${at}: opens to ${opens.to}, which is not one of its places`);
       if (paths.filter(p => p.opens?.to === opens.to).length > 1) errors.push(`${at}: more than one path opens to ${opens.to}`);
       for (const id of opens.brings) if (taxa.find(t => t.id === id)?.arrives?.by !== 'stream') errors.push(`${at}: ${id} has no source for traveling by stream`);
+    }
+  }
+
+  for (const { metadata, campaigns, decks } of packs) {
+    for (const campaign of campaigns) {
+      const known = new Set<string>(OUTCOMES);
+      const visits = new Map<string, number>();
+      campaign.steps.forEach((step, i) => {
+        const at = `${metadata.id}: campaign ${campaign.id}, ${step.id}`;
+        const deck = decks.find(d => d.id === step.place);
+        if (campaign.steps.findIndex(s => s.id === step.id) !== i) errors.push(`${at}: listed twice`);
+        if (!deck) errors.push(`${at}: there is no deck ${step.place} in this pack`);
+        const before = visits.get(step.place) ?? 0;
+        if (step.chapter !== before + 1) errors.push(`${at}: plays chapter ${step.chapter} of ${step.place}, but chapter ${before + 1} comes next there`);
+        if (step.start && before > 0) errors.push(`${at}: goes on with a patch, so it can't have a start`);
+        if (step.start && !deck?.starts?.some(s => s.id === step.start)) errors.push(`${at}: ${step.place} has no start ${step.start}`);
+        visits.set(step.place, step.chapter);
+        for (const id of (step.events ?? []).flatMap(e => [e.if, e.unless])) if (id && !known.has(id)) errors.push(`${at}: an event depends on ${id}, which can't have been chosen yet`);
+        for (const { id } of step.choice?.options ?? []) {
+          if (known.has(id)) errors.push(`${at}: choice ${id} is listed twice`);
+          known.add(id);
+        }
+      });
     }
   }
 

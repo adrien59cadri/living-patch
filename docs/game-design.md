@@ -175,6 +175,19 @@ The same rules on new land, without a last turn. It is for playing longer with s
 - **In 7 simulated Pennypack games** of 120 turns, beavers dammed the creek in the 4 that had them. In the 3 others a player who built one had 20 to 23 more species and about 250 more points, but 3 to 6 fewer thriving. Spare effort at turn 90 fell in all three, and stayed high at turn 120.
 - **Still not solved**: once the pond is full, effort piles up again (about 280 by turn 120). A large, varied patch is calm. After turn 20 almost nothing runs wild, and effort piles up from turn 80 on. True to life, but it needs new trouble or something to spend on.
 
+## The campaign (a trial)
+Year 1 of "Bring the creek back" (`campaigns` in the pack, `lib/campaign.ts`, `CampaignPage.tsx`), turned on by `preferences.betaCampaign`.
+
+- **Six missions on two patches.** The Beaver pond and the Pennypack are each visited three times, and every visit plays the next chapter of the same game. It is played as Let them come. Its games are kept apart from those of the map (`CampaignSave`), and it opens no streams or corridors there.
+- **Goals of its own.** Coming back to a grown patch met a chapter's goals in 5 to 8 turns. So a mission adds goals, or replaces those of the same kind (`goals` of a step, `withGoals`). They ask for 60% of what is dealt at most, and never change the deal.
+- **While you were away**: a patch stays as it was left, and what is new are `events` (`lib/events.ts`). Each is a move (`event`) made when the mission begins, so saved games and short codes replay it. It can't be undone.
+- **One decision after a mission.** Help goes to one of the two patches, and the other goes without. The screen takes what a choice does from the events of later missions (`effectsOf`), so it can't promise anything else.
+- **Upstream helps downstream**: when 4 beavers keep the dam, the next setback at the creek comes 6 turns later. At four sites in England, floods peaked lower and later after beavers had built dams ([study of 2021](https://doi.org/10.1002/hyp.14017)). Letting the pond drain is quicker, but gives the creek nothing. The 6 turns are a game rule, as are the numbers of all events.
+- **Wait** ends up to 5 turns, and stops when a species comes or goes, a weed moves in, a wish comes true, the water changes, something is in danger, or a setback is next. It is only in the campaign so far.
+- **Nobody gets stuck**: a mission can be tried again from its first turn, and left after 35 turns. What was not done waits for the next visit.
+- **Measured** in 24 simulated years of a simple careful player: 20 came to the end, in about 100 turns. The others lost control of the Pennypack in late summer, or lacked one thriving animal.
+- **IDs of missions and choices are kept in saved campaigns**, so never rename them. New events go at the end of `EVENT_IDS`, as short codes count them.
+
 ## The meadow: trees close in
 The `meadow` deck starts on land `old_field`: an open field that turns into woods by itself (`lib/growth.ts`, `state.woody` from 0, open, to 3, young woods).
 

@@ -3927,5 +3927,279 @@
         "pennypack"
       ]
     }
+  ],
+  "campaigns": [
+    {
+      "id": "creek_year_one",
+      "name": "Bring the creek back: year 1",
+      "about": "The Beaver pond lies on a side stream of Pennypack Creek. You look after both for a year. The patches stay, and what you choose for one is felt in the other.",
+      "steps": [
+        {
+          "id": "mend_the_dam",
+          "season": "Early spring",
+          "name": "The broken dam",
+          "icon": "🌧️",
+          "place": "beaver_pond",
+          "start": "broken_dam",
+          "chapter": 1,
+          "before": "The beavers are gone and their dam gave way over the winter. You can bring them back, or let the ground dry into a meadow. A meadow is quicker. But a dam that beavers look after also slows the water on its way to the creek below.",
+          "after": "The ground has settled, and animals are finding their way back. Downstream, the first spring storm has just hit the creek.",
+          "choice": {
+            "ask": "You have volunteers for one weekend. Where do they go?",
+            "options": [
+              {
+                "id": "weekend_creek",
+                "name": "To the creek",
+                "icon": "🌊",
+                "about": "Knotweed came in with the flood. They dig it out before you begin there."
+              },
+              {
+                "id": "weekend_pond",
+                "name": "To the pond",
+                "icon": "🦫",
+                "about": "They keep watch over the shore, so that no weeds move in while you are away."
+              }
+            ]
+          }
+        },
+        {
+          "id": "bare_banks",
+          "season": "Late spring",
+          "name": "Bare banks",
+          "icon": "🌊",
+          "place": "pennypack",
+          "start": "flood",
+          "chapter": 1,
+          "before": "The storm tore the plants off the banks of the creek. The next flood is on its way.",
+          "after": "Roots hold the banks again. Summer is coming, and with it the deer.",
+          "events": [
+            {
+              "event": "slow_water",
+              "if": "dam_holds",
+              "about": "Your beavers’ dam upstream slows the water. In a study of four sites in England, floods peaked lower and later once beavers had built dams.",
+              "source": "https://doi.org/10.1002/hyp.14017"
+            },
+            {
+              "event": "volunteers",
+              "if": "weekend_creek",
+              "about": "The volunteers have dug out the knotweed."
+            }
+          ],
+          "choice": {
+            "ask": "Hunters can take deer in one place this season. Where?",
+            "options": [
+              {
+                "id": "hunt_pond",
+                "name": "At the pond",
+                "icon": "🦫",
+                "about": "It keeps the herd away from the plants on the shore."
+              },
+              {
+                "id": "hunt_creek",
+                "name": "By the creek",
+                "icon": "🌊",
+                "about": "It keeps the herd away from your young trees."
+              }
+            ]
+          }
+        },
+        {
+          "id": "hunters_return",
+          "season": "Summer",
+          "name": "Back at the pond",
+          "icon": "🦉",
+          "place": "beaver_pond",
+          "chapter": 2,
+          "goals": [
+            {
+              "kind": "animals",
+              "count": 40
+            },
+            {
+              "kind": "thriving",
+              "count": 8
+            }
+          ],
+          "before": "You have not been at the pond for a while. The patch is as you left it, with some news. Now there is enough life here for the hunters at the top.",
+          "after": "Owls, hawks or otters hunt here again. That only works above a rich patch.",
+          "events": [
+            {
+              "event": "weeds_came",
+              "unless": "weekend_pond",
+              "about": "Nobody watched the shore."
+            },
+            {
+              "event": "hunters",
+              "if": "hunt_pond",
+              "about": "The hunters have been here."
+            },
+            {
+              "event": "deer_came",
+              "unless": "hunt_pond",
+              "about": "The herd found the pond."
+            }
+          ],
+          "choice": {
+            "ask": "A school has raised young plants for you. Where do they go?",
+            "options": [
+              {
+                "id": "plants_creek",
+                "name": "To the creek",
+                "icon": "🌊",
+                "about": "More roots on the banks before the wet season."
+              },
+              {
+                "id": "plants_pond",
+                "name": "To the pond",
+                "icon": "🦫",
+                "about": "More food for the animals there before winter."
+              }
+            ]
+          }
+        },
+        {
+          "id": "water_life",
+          "season": "Late summer",
+          "name": "Water for the creek",
+          "icon": "💧",
+          "place": "pennypack",
+          "chapter": 2,
+          "goals": [
+            {
+              "kind": "animals",
+              "count": 35
+            },
+            {
+              "kind": "bank"
+            },
+            {
+              "kind": "few_deer",
+              "most": 2
+            }
+          ],
+          "before": "The banks hold. Now make room for water, and for all that lives in it.",
+          "after": "Frogs, fish and water plants are back beside the creek. Autumn storms come next.",
+          "events": [
+            {
+              "event": "slow_water",
+              "if": "dam_holds",
+              "about": "The dam upstream still holds water back.",
+              "source": "https://doi.org/10.1002/hyp.14017"
+            },
+            {
+              "event": "hunters",
+              "if": "hunt_creek",
+              "about": "The hunters have been here."
+            },
+            {
+              "event": "deer_came",
+              "unless": "hunt_creek",
+              "about": "The deer moved to the creek."
+            },
+            {
+              "event": "seedlings",
+              "if": "plants_creek",
+              "about": "The school has planted along the banks."
+            }
+          ],
+          "choice": {
+            "ask": "A crew of volunteers has finished its training. Where will it stay?",
+            "options": [
+              {
+                "id": "crew_pond",
+                "name": "At the pond",
+                "icon": "🦫",
+                "about": "You go there next, before the storms."
+              },
+              {
+                "id": "crew_creek",
+                "name": "By the creek",
+                "icon": "🌊",
+                "about": "You go there last, in winter."
+              }
+            ]
+          }
+        },
+        {
+          "id": "ready_for_storms",
+          "season": "Autumn",
+          "name": "Storm season",
+          "icon": "🍂",
+          "place": "beaver_pond",
+          "chapter": 3,
+          "goals": [
+            {
+              "kind": "animals",
+              "count": 50
+            },
+            {
+              "kind": "thriving",
+              "count": 13
+            },
+            {
+              "kind": "pillars",
+              "count": 45
+            }
+          ],
+          "before": "A patch with many links takes a storm better. Tie this one together, then let a storm come without paying to stop it.",
+          "after": "The storm passed, and every animal stayed. One place is left before the year ends.",
+          "events": [
+            {
+              "event": "seedlings",
+              "if": "plants_pond",
+              "about": "The school has planted along the shore."
+            },
+            {
+              "event": "crew",
+              "if": "crew_pond",
+              "about": "The crew has settled in."
+            },
+            {
+              "event": "weeds_came",
+              "unless": "crew_pond",
+              "about": "Seeds came in with the water."
+            }
+          ]
+        },
+        {
+          "id": "whole_creek",
+          "season": "Winter",
+          "name": "The whole creek",
+          "icon": "🦅",
+          "place": "pennypack",
+          "chapter": 3,
+          "goals": [
+            {
+              "kind": "thriving",
+              "count": 10
+            },
+            {
+              "kind": "looked_after"
+            }
+          ],
+          "before": "The last job of the year: bring back the hunters at the top, and see the creek through a storm.",
+          "after": "The creek has come through a whole year.",
+          "events": [
+            {
+              "event": "slow_water",
+              "if": "dam_holds",
+              "about": "The dam upstream still holds water back.",
+              "source": "https://doi.org/10.1002/hyp.14017"
+            },
+            {
+              "event": "crew",
+              "if": "crew_creek",
+              "about": "The crew has settled in."
+            },
+            {
+              "event": "weeds_came",
+              "unless": "crew_creek",
+              "about": "Nobody watched the banks."
+            }
+          ]
+        }
+      ],
+      "end": "Two patches that were in ruins have come through a whole year, and what happens in one is felt in the other. The next years could bring in the meadow, the woods and the marsh."
+    }
   ]
 }

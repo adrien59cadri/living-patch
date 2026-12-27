@@ -52,6 +52,7 @@ Grades are explained in the [README](README.md). **Read** says what we based it 
 | K46 | University of Vermont 2025, [tunnels for amphibians](https://www.uvm.edu/uvmnews/news/amphibian-road-mortality-drops-over-80-wildlife-underpasses-study-shows), Monkton | 5 years before and 7 after, with and without tunnels. Deaths on the road down 80%. For climbing frogs the drop was not significant | A | News report |
 | K47 | The same study, [preprint](https://www.researchsquare.com/article/rs-5551430/latest) | Which 12 kinds were found, and mammals and garter snakes on camera | B | Full text, parts |
 | K48 | Baxter-Gilbert and others 2015, [reptiles and passages under a highway](https://pmc.ncbi.nlm.nih.gov/articles/PMC4373904/), Ontario | Before and after, with a control. Few turtles went in, and gaps in the fence made it fail. **Disagrees with K46** on how well passages work | A | Full text, parts |
+| K49 | Puttock and others 2021, [beaver dams and floods at four sites](https://doi.org/10.1002/hyp.14017), England | Before and after, over 1000 storms, Eurasian beaver. Floods peaked lower and later, also in the largest storms measured. It varied by site and season | A | Abstract |
 
 Wetland ratings of plants (`wetland_rating`) are the National Wetland Plant List's for the Eastern Mountains and Piedmont, read from [USDA PLANTS](https://plants.usda.gov/) in December 2026. 11 plants of the Eastern Pennsylvania guide have none.
 

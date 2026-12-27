@@ -66,12 +66,14 @@ interface Props {
   /** Left out in the guided game when it is not time for them */
   onSwap?: () => void;
   onEnd?: () => void;
+  /** Ends quiet turns in a row, until something happens. Only in a campaign so far */
+  onWait?: () => void;
   /** Shows what could still come, and keeps a card that can't be added yet in view. Not in the guided game */
   planAhead?: boolean;
 }
 
 /** The species on offer. Stays at the bottom of the screen, and scrolls sideways. */
-export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, planAhead = false }: Props) {
+export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, onWait, planAhead = false }: Props) {
   const [isAhead, setAhead] = useState(false);
   const [step, setStep] = useState<OneStep | null>(null);
   const ahead = planAhead ? couldCome(board, state) : null;
@@ -108,6 +110,7 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, planAhead = f
           >
             {state.row.length === 0 && board.animalsCome ? 'Other animals' : 'Swap all'} · {SWAP_COST}
           </button>}
+          {onWait && <button onClick={onWait} disabled={losing > 0} title="Ends up to 5 turns, until something happens" className={`${ACTION_STYLE} whitespace-nowrap px-3 py-1.5 text-sm`}>Wait ⏩</button>}
           {onEnd && <button onClick={onEnd} className="whitespace-nowrap rounded-lg bg-stone-800 px-3 py-1.5 text-sm font-medium text-white hover:bg-stone-900">End turn</button>}
         </div>
       </div>

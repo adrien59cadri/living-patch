@@ -1,0 +1,176 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { EVENT_IDS } from '../../../../pack-tools/lib/campaign-events';
+import { buildIndexes } from '../../data';
+import { basePack } from '../../test/realData';
+import { MOST_WAIT, beginStep, campaignBoard, effectsOf, eventsOf, finishStep, isStepDone, newCampaign, retryStep, stepOf, turnsIn, waitFrom } from '../campaign';
+import { goalsNow } from '../chapters';
+import { shortCodeIn, shortLogOf } from '../debugLog';
+import { wildGameIn } from '../decks';
+import { canDo, costOf, countOf, isPlant, play, startGame } from '../game';
+import type { Board, GameState, Move } from '../game';
+import { openedStreams, readCampaign, readLong, saveCampaign, startedLong } from '../gameStorage';
+import type { CampaignSave } from '../gameStorage';
+import { makeMove, stateAt, timelineOf } from '../timeline';
+import type { Timeline } from '../timeline';
+
+const data = buildIndexes([basePack]);
+const [campaign] = data.campaigns;
+const boardOf = (save: CampaignSave) => campaignBoard(campaign, stepOf(campaign, save)!.place, save.games[stepOf(campaign, save)!.place], data)!;
+const lineOf = (save: CampaignSave) => timelineOf(boardOf(save), save.games[stepOf(campaign, save)!.place].moves)!;
+
+/** Someone who sees to weeds and deer first, saves up for the pond, and then plants */
+function careful(board: Board, state: GameState, needsPond: boolean): Move | undefined {
+  const pond: Move = { type: 'pond' };
+  const land: Move[] = [...Object.keys(state.cover).map(id => ({ type: 'pull', id }) as Move), ...(state.herd > 2 && !state.isHunted && state.herd < 5 ? [{ type: 'cull' } as Move] : []),
+    ...(needsPond && !state.long!.hasPond ? [pond] : [{ type: 'hunt' } as Move, ...(state.long!.chapter! > 1 ? [{ type: 'crew' } as Move] : [])])];
+  const care = land.find(m => canDo(board, state, m));
+  if (care || (state.herd >= 5 && !state.isHunted)) return care;
+  const bank = (id: string) => Number(board.speciesById.get(id)!.holds_banks ?? 0);
+  const [card] = state.row.filter(id => canDo(board, state, { type: 'add', id })).sort((a, b) => bank(b) - bank(a) || costOf(board, state, a).total - costOf(board, state, b).total);
+  return card ? { type: 'add', id: card } : undefined;
+}
+
+/** Plays a whole year. Returns the turns of each mission, up to one that takes too long */
+function playYear(option: number, name: string): { turns: number[]; save: CampaignSave } {
+  let save = newCampaign(campaign);
+  const turns: number[] = [];
+  for (const step of campaign.steps) {
+    // The same deals each time the tests run
+    if (!save.games[step.place]) save = { ...save, games: { ...save.games, [step.place]: { seed: `${name}~${step.start}`, moves: [], rules: wildGameIn(data.decks[0], data.species, data.symbiosis, 'a')!.rules } } };
+    save = beginStep(campaign, save, data)!;
+    const board = boardOf(save);
+    let line: Timeline = lineOf(save);
+    const from = stateAt(line).turn;
+    while (!isStepDone(step, stateAt(line)) && stateAt(line).turn - from < 60) {
+      for (let n = 0; n < 4; n++) {
+        const move = careful(board, stateAt(line), step.goals?.some(g => g.kind === 'bank') ?? false);
+        if (!move) break;
+        line = makeMove(board, line, move)!;
+      }
+      line = makeMove(board, line, { type: 'end' })!;
+    }
+    save = { ...save, games: { ...save.games, [step.place]: { ...save.games[step.place], moves: [...line.moves] } } };
+    if (!isStepDone(step, stateAt(line))) break;
+    turns.push(stateAt(line).turn - from);
+    save = finishStep(step, save, board, stateAt(line), step.choice?.options[option].id);
+  }
+  return { turns, save };
+}
+
+beforeEach(() => localStorage.clear());
+
+describe('the first year of the campaign', () => {
+  it('can be played to its end, whatever is chosen', () => {
+    for (const option of [0, 1]) {
+      const years = ['a', 'b', 'c', 'd', 'e'].map(name => playYear(option, name));
+      const done = years.filter(y => y.turns.length === campaign.steps.length);
+      expect(done.length, `choices ${option}: ${JSON.stringify(years.map(y => y.turns))}`).toBeGreaterThanOrEqual(3);
+      for (const { turns, save } of done) {
+        expect(stepOf(campaign, save)).toBeUndefined();
+        expect(turns.reduce((a, b) => a + b)).toBeGreaterThan(60);
+      }
+    }
+  });
+
+  it('asks for nothing that can never be met', () => {
+    for (const { place, start, chapter, goals = [] } of campaign.steps) {
+      const board = campaignBoard(campaign, place, { seed: `a~${start}`, moves: [] , rules: 17 }, data)!;
+      const kinds = board.chapters![chapter - 1].goals.map(g => g.kind);
+      for (const { kind } of goals) expect(kinds.filter(k => k === kind)).toHaveLength(1);
+      const all = [...board.start, ...board.deck, ...(board.comers ?? []), ...board.chapters!.flatMap(c => c.brings)];
+      const state = { ...startGame(board), patch: all, long: { ...startGame(board).long!, chapter } };
+      for (const goal of board.chapters![chapter - 1].goals) if (goal.kind === 'animals') expect(all.filter(id => board.needs.has(id)).length).toBeGreaterThan(goal.count);
+      expect(goalsNow(board, state)).toHaveLength(kinds.length);
+    }
+  });
+
+  it('deals the same game as without its goals', () => {
+    const deck = { ...data.decks.find(d => d.id === 'beaver_pond')!, opens: undefined, roads: undefined };
+    const plain = wildGameIn(deck, data.species, data.symbiosis, 'a~broken_dam')!;
+    const board = campaignBoard(campaign, 'beaver_pond', { seed: 'a~broken_dam', moves: [], rules: plain.rules }, data)!;
+    expect([board.start, board.deck, board.invaders.map(i => i.species.id)]).toEqual([plain.start, plain.deck, plain.invaders.map(i => i.species.id)]);
+  });
+
+  it('makes every choice matter later, in a way that can be shown', () => {
+    for (const { choice } of campaign.steps) for (const { id } of choice?.options ?? []) expect([id, effectsOf(campaign, id).length > 0]).toEqual([id, true]);
+    const pond = campaign.steps[2];
+    expect(eventsOf(pond, ['weekend_pond', 'hunt_pond']).map(e => e.event)).toEqual(['hunters']);
+    expect(eventsOf(pond, []).map(e => e.event)).toEqual(['weeds_came', 'deer_came']);
+  });
+
+  it('goes back to the same patch, with what happened there since', () => {
+    const { save } = playYear(0, 'a');
+    const pond = save.games.beaver_pond.moves;
+    const visits = pond.flatMap((m, i) => (m.type === 'goOn' ? [pond.slice(i + 1, i + 3)] : []));
+    expect(visits[0]).toEqual([{ type: 'event', id: 'weeds_came' }, { type: 'event', id: 'hunters' }]);
+  });
+
+  it('can try a mission again, but not the news it began with', () => {
+    let save = beginStep(campaign, { ...newCampaign(campaign), done: 1, chosen: ['dam_holds', 'weekend_creek'] }, data)!;
+    expect(save.from).toBe(2);
+    const { moves } = save.games.pennypack;
+    save = { ...save, games: { pennypack: { ...save.games.pennypack, moves: [...moves, { type: 'end' }] } } };
+    expect(retryStep(campaign.steps[1], save).games.pennypack.moves).toEqual(moves);
+  });
+
+  it('remembers a dam as it was on the last visit', () => {
+    const save = beginStep(campaign, newCampaign(campaign), data)!;
+    const [board, state] = [boardOf(save), stateAt(lineOf(save))];
+    const kept = { ...state, water: 3, patch: [...state.patch, 'mammal_beaver'], count: { ...state.count, mammal_beaver: 6 } };
+    const next = finishStep(campaign.steps[0], save, board, kept, 'weekend_pond');
+    expect(next.chosen).toEqual(['dam_holds', 'weekend_pond']);
+    expect(finishStep(campaign.steps[2], next, board, state, 'plants_pond').chosen).toEqual(['weekend_pond', 'plants_pond']);
+  });
+
+  it('is kept apart from the games of the map', () => {
+    const save = beginStep(campaign, newCampaign(campaign), data)!;
+    saveCampaign(save);
+    expect(readCampaign(campaign.id)).toEqual(save);
+    expect(readCampaign('another')).toBeNull();
+    expect([readLong('beaver_pond/wild'), startedLong(), openedStreams()]).toEqual([null, [], []]);
+    saveCampaign(null);
+    expect(readCampaign(campaign.id)).toBeNull();
+  });
+});
+
+describe('what happens while the player is away', () => {
+  const save = beginStep(campaign, { ...newCampaign(campaign), done: 1 }, data)!;
+  const [board, state] = [boardOf(save), { ...stateAt(lineOf(save)), herd: 4 }];
+  const after = (id: string) => play(board, state, { type: 'event', id });
+
+  it('does what the choices say', () => {
+    expect(Object.keys(state.cover)).toHaveLength(1);
+    expect(after('volunteers').cover).toEqual({});
+    expect(after('hunters').herd).toBe(1);
+    expect(after('deer_came').herd).toBe(6);
+    expect(after('slow_water').long!.strikes).toBe(state.long!.strikes + 6);
+    expect(after('crew').long!.hasCrew).toBe(true);
+    expect(Object.keys(after('weeds_came').cover)).toHaveLength(2);
+    const plants = state.patch.filter(id => isPlant(board.speciesById.get(id)!));
+    expect(plants.every(id => countOf(board, after('seedlings'), id) >= countOf(board, state, id))).toBe(true);
+    expect(after('meteor')).toBe(state);
+  });
+
+  it('is part of a short code, so that a reported game can be played again', () => {
+    const moves: Move[] = [...EVENT_IDS.map(id => ({ type: 'event', id }) as Move), { type: 'end' }];
+    const start = startGame(board);
+    const code = { place: 'pennypack', mode: 'wild' as const, seed: board.seed, rules: board.rules, moves };
+    expect(shortCodeIn(shortLogOf(board, moves.reduce((s, m) => play(board, s, m), start), code), () => board)?.moves).toEqual(moves);
+  });
+});
+
+describe('waiting', () => {
+  it('ends at least one turn and a few at most, and never more than one in which something happened', () => {
+    const board = boardOf(beginStep(campaign, newCampaign(campaign), data)!);
+    let line = timelineOf(board, [])!;
+    for (let i = 0; i < 12; i++) {
+      const next = waitFrom(board, line);
+      const turns = turnsIn(next.moves) - turnsIn(line.moves);
+      expect(turns).toBeGreaterThan(0);
+      expect(turns).toBeLessThanOrEqual(MOST_WAIT);
+      const quiet = next.states.slice(line.at, next.at);
+      for (const s of quiet) expect([s.patch.length, s.lost.length]).toEqual([quiet[0].patch.length, quiet[0].lost.length]);
+      line = next;
+    }
+  });
+});

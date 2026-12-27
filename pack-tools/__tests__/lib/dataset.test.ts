@@ -17,7 +17,7 @@ const pack = (id: string, region: Region, species: (string | GuideSpecies)[], de
     schemaVersion: '3.0.0', description: 'd', status: 'published',
   },
   guides: [{ region, species: species.map(s => (typeof s === 'string' ? { id: s } : s)), taxonomic_groups: [], relations: [] }],
-  decks, paths: [], lines: [],
+  decks, paths: [], lines: [], campaigns: [],
 });
 const eats = (source: string, target: string, regions: Region[] = ['france']): Interaction => ({
   verb: 'eats', source, targets: [target], regions, strength: 'important', notes: 'n',
@@ -91,6 +91,15 @@ describe('decks', () => {
   it('are on a line only where a path links each two stops', () => {
     const lines = [{ name: 'L', about: 'a', stops: ['park', 'wood'] }];
     expect(errorsOf([a, b], [{ ...pack('p', 'france', ['bird_a', 'bird_b']), lines }]).join()).toContain('no path links park and wood');
+  });
+
+  it('are played in a campaign one chapter at a time, and only earlier choices count', () => {
+    const step = { id: 'a', season: 's', name: 'n', icon: 'i', place: 'park', chapter: 1, before: 'b', after: 'a' };
+    const errors = (...steps: object[]) => errorsOf([a, b], [{ ...pack('p', 'france', ['bird_a', 'bird_b']), campaigns: [{ id: 'c', name: 'n', about: 'a', end: 'e', steps: steps as never }] }]).join();
+    expect(errors(step)).toContain('there is no deck park');
+    expect(errors(step, { ...step, id: 'b' })).toContain('chapter 2 comes next there');
+    expect(errors({ ...step, events: [{ event: 'crew', if: 'later', about: 'a' }] })).toContain("depends on later, which can't have been chosen yet");
+    expect(errors({ ...step, events: [{ event: 'crew', if: 'dam_holds', about: 'a' }] })).not.toContain('depends on');
   });
 
   it('list species of their guide, once each, with the grazer among them', () => {

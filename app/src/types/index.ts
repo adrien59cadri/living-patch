@@ -2,6 +2,7 @@
  * The data model is defined once, in pack-tools/lib/schema.ts. These are the app's views of it.
  */
 import type {
+  Campaign,
   CommonName,
   ConservationStatus,
   EcologicalStatus,
@@ -18,10 +19,11 @@ import type {
 } from '../../../pack-tools/lib/schema';
 import type { InteractionCategory } from '../../../pack-tools/lib/interactions';
 
-export type { CommonName, ConservationStatus, EcologicalStatus, LifeStage, Months, Occurrence, Path, Line, Relation, Taxon };
+export type { Campaign, CommonName, ConservationStatus, EcologicalStatus, LifeStage, Months, Occurrence, Path, Line, Relation, Taxon };
 /** A deck, with the blocked streams that can be opened from there */
 export type Start = NonNullable<PackDeck['starts']>[number];
 export type Deck = PackDeck & { opens?: { to: string; name: string }[]; roads?: { to: string; name: string; what: string }[] };
+export type CampaignStep = Campaign['steps'][number];
 export type { Confidence, Evidence } from '../../../pack-tools/lib/schema';
 export type { InteractionCategory, InteractionVerb } from '../../../pack-tools/lib/interactions';
 
