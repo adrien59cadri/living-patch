@@ -52,6 +52,12 @@ Let players change the soil and land itself, so that species which could not liv
 - **Species change the land too**: beavers make ponds, and trees bring shade
 - **Data**: `pack-tools/lib/vocabulary.ts` groups `habitat` into three kinds of land. Soil needs are not recorded yet and would need sources
 
+**Letting in light** (idea from a player)
+- Take out a tree because it is invasive, or because its shade keeps the undergrowth down. Shade would be a state of the land, in steps, like water at the Beaver pond and trees in the Meadow
+- Leaving it as dead wood, standing or lying, fits "nature's way first" better than hauling it off
+- Light helps weeds as well, so a gap has to be planted or watched
+- First use: a shaded backyard wood with a creek, see `places.md`
+
 **Impact**: Teaches that habitat comes first, and gives players something to plan beyond which card to add. Check by simulation that planning still beats random play.
 
 ### 5. Patches that are neighbors (later)

@@ -33,6 +33,27 @@ Asked for in December 2026. The beaver wetland (deck `beaver_pond`) and the mead
 - **Mowing dates** for Pennsylvania: outside the nesting season, April to August, and a third of the field a year ([Game Commission](https://www.pa.gov/agencies/pgc/habitat-management/landowner-assistance/improving-habitat-for-wildlife/mowing-and-wildlife), page).
 - **Still to find**: salt in the Delaware's marshes.
 
+## A shaded backyard wood, with a creek (idea, December 2026)
+From a player who looks after such a place: steep woods with a creek, very tall trees, deep shade, few grasses, and garden plants gone wild.
+
+- **How it starts**: most of the top of the food chain is here already (red-tailed and Cooper's hawks, foxes, coyote, five kinds of woodpeckers, flying squirrels), above a floor of ivy, multiflora rose, porcelainberry, spurge and old garden shrubs. Every other place starts almost empty. This one starts **full above and poor below**
+- **What is new to do**: **choose where light falls.** Take out a tree, girdle it and leave it standing dead, or leave one that fell, and plant the gap before the weeds do
+- **Two reasons to take a tree out**: it is invasive itself, or its shade keeps the undergrowth from growing
+- **What goes wrong**: light helps invasive plants too. Where beavers felled trees in New York there was more light and more invasive plants (K34 in [sources](knowledge/sources.md)). A gap opened before the weeds are out, or not planted, would fill with them
+- **What it costs**: an old tree feeds and houses many species. The game would show who depends on it before it is cut
+- **What happened there**: the invasive plants were pulled as far as possible and the forsythia cut back hard. Some trees came down and let in light, turtlehead and hawthorn were planted, and goldenrod came by itself. One garden, told by its owner, so it gives the story and not a number
+- **Goals that fit**: a floor of natives under the trees, a gap that holds without weeding, and no hunter or woodpecker lost on the way
+
+| Species named | |
+|---|---|
+| In the Pennypack game | Gray squirrel, chipmunk, both foxes, groundhog, meadow vole, white-footed mouse, coyote, both hawks, woodpeckers, garter snake, rat snake, white and red oak, beech, holly, white pine, dogwood, white ash, rhododendron, turtlehead, goldenrod, multiflora rose, porcelainberry |
+| In the app, not in that game | Flying squirrel, black racer |
+| Missing for Pennsylvania | Woodland vole (we have it for elsewhere), other oaks, hawthorn, native azaleas, English ivy (only in the France pack), forsythia, spurge or pachysandra, creeping garden plants |
+
+- **To ask the player**: which "spurge" (pachysandra is often called Japanese spurge), which bell-like plant, whether the vole is a meadow or a woodland vole, whether "lady glove" is foxglove or the native beardtongue, and whether the ash trees have ash borer
+- **To find first**: a study from the region on what grows in gaps of different sizes, with and without weeding and deer
+- `docs/roadmap.md` has the action by itself, as it could serve the Pennypack woods too
+
 ## Oysters, mussels and clams
 | Place | What happened | Grade, read | What it teaches |
 |---|---|---|---|
