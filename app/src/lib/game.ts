@@ -105,8 +105,9 @@ export const MIN_CHOICES = 3;
  *  Since 8, there are four chapters, also where animals come by themselves.
  *  Since 10, decks may hold species added since (`added` in a deck), and behind a dam a long game holds
  *  places for plants of deep water (`POND_PLANTS`).
- *  Since 11, some life comes to a pond by itself, and takes no card (`board.comers`) */
-export const LONG_RULES = 11;
+ *  Since 11, some life comes to a pond by itself, and takes no card (`board.comers`).
+ *  Since 12, the answer to a problem is among the next cards (`answersFor`) */
+export const LONG_RULES = 12;
 /** Since rules 9 a long game offers the natural way first, and what is bought lasts for good */
 export const isLasting = (board: Board) => (board.rules ?? 1) >= 9;
 /** What holding off a setback for good costs */
@@ -854,9 +855,48 @@ export function nextArrival({ arrives, every }: Invader, turn: number): number |
   return every ? arrives + every * (Math.floor((turn - arrives) / every) + 1) : null;
 }
 
+/** An answer to a problem is among this many next cards */
+const ANSWER_WITHIN = 5;
+/** Beavers with fewer kinds of food than this are one bad turn away from trouble */
+const BEAVER_FOODS = 3;
+
+/** What the patch is short of, each with the species that would help: hunters of what runs wild, a beaver for the pond, and food for it */
+function answersFor(board: Board, state: GameState): string[][] {
+  if (!state.long || (board.rules ?? 1) < 12 || board.animalsCome) return [];
+  const isBuilder = (id: string) => !!board.speciesById.get(id)!.builds_dams;
+  const answers = state.patch.filter(id => isUnhunted(board, state.patch, id)).map(id => board.hunters.get(id)!);
+  const here = state.patch.filter(isBuilder);
+  const builders = here.length > 0 ? here : state.water ? [...board.needs.keys()].filter(isBuilder) : [];
+  if (here.length === 0 && builders.length > 0) answers.push(builders);
+  for (const id of builders) {
+    const foods = [...new Set(board.needs.get(id)!.filter(n => n.kind === 'food').flatMap(n => n.providers))];
+    const missing = foods.filter(f => !state.patch.includes(f));
+    if (foods.length - missing.length < BEAVER_FOODS) answers.push(missing);
+  }
+  return answers;
+}
+
+/** Moves one answer to each problem up the pile, unless one is on offer or close already */
+function keepAnswersNear(board: Board, state: GameState): GameState {
+  const close = state.deck.slice(0, ANSWER_WITHIN);
+  const picked = new Set<string>();
+  for (const answer of answersFor(board, state)) {
+    const helps = (id: string) => answer.includes(id) && canLive(board, state, id);
+    if (state.row.some(helps)) continue;
+    const found = state.deck.find(helps);
+    if (found) picked.add(found);
+  }
+  if ([...picked].every(id => close.includes(id))) return state;
+  // All of them move together, or one would push another out of reach
+  const rest = state.deck.filter(id => !picked.has(id));
+  const at = Math.max(0, ANSWER_WITHIN - picked.size);
+  return { ...state, deck: [...rest.slice(0, at), ...picked, ...rest.slice(at)] };
+}
+
 /** A wished-for animal is among this many next cards, and stays there until it comes */
 const LONG_WISH_WITHIN = 15;
-function keepWishNear(board: Board, state: GameState): GameState {
+function keepWishNear(board: Board, before: GameState): GameState {
+  const state = keepAnswersNear(board, before);
   const wish = state.long?.wish;
   if (board.animalsCome) {
     if (wish?.kind !== 'bring' || !state.deck.includes(wish.id) || nearbyOf(board, state).includes(wish.id)) return state;
@@ -1496,11 +1536,12 @@ function drawCards(board: Board, state: GameState, kept: string[], pile: string[
   return drawn.sort((a, b) => Number(playable(b)) - Number(playable(a)));
 }
 
-/** In a long game, the card that makes way for a new one if this turn ends with none added. Never the one wished for */
+/** In a long game, the card that makes way for a new one if this turn ends with none added. Never the one wished for, or one that answers a problem */
 export function movesOnNext(board: Board, state: GameState): string | null {
   if (!state.long || (board.rules ?? 1) < 2 || state.long.hasAdded || state.deck.length === 0) return null;
   const { wish } = state.long;
-  const free = state.row.filter(id => wish.kind !== 'bring' || id !== wish.id);
+  const answers = answersFor(board, state).flat();
+  const free = state.row.filter(id => (wish.kind !== 'bring' || id !== wish.id) && !(answers.includes(id) && canLive(board, state, id)));
   // One that does not like the ground makes way before one that does
   return (isLasting(board) ? free.find(id => groundNote(board, state, id) !== null) : undefined) ?? free[0] ?? null;
 }
