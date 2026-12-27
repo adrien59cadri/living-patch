@@ -42,6 +42,8 @@ Asked for by a player: more varied starting situations, and a specific goal to r
 - Changes how daily patches are dealt. A day already under way needs to stay as it was
 
 ### 4. Build a Patch: shape the land (later)
+**The plan is in [land-plan.md](land-plan.md)**: light and water decide what a place is, and both can change.
+
 See `game-plan.md` for how this fits the short, mid and long term.
 
 Let players change the soil and land itself, so that species which could not live there before can move in.

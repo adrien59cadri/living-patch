@@ -42,6 +42,7 @@ Grades are explained in the [README](README.md). **Read** says what we based it 
 | K36 | Mitchell, Tilman and Groth 2002, [plant diversity and fungal disease](https://doi.org/10.1890/0012-9658(2002)083[1713:EOGPSD]2.0.CO;2), Minnesota grassland | Planted plots of 1 to 24 species. Almost three times the leaf disease in single-species plots | A | Abstract |
 | K37 | Layton 1989, [small animals in new experimental ponds](https://vtechworks.lib.vt.edu/items/97208e3c-ba12-4ef2-bed1-369fa603392e), Virginia | New ponds sampled from filling on. Midges first, then beetles, mayflies and dragonflies | B | Abstract |
 | K38 | Schlosser and Kallemeyn 2000, [fish across land shaped by beavers](https://pubs.usgs.gov/publication/70022221), Minnesota | Ponds and streams compared by drainage. Fewer fish and fewer kinds where rock blocks the way in | A | Abstract |
+| K39 | Bowersox and others 1995, [canopy openings and deer in oak woods](https://research.fs.usda.gov/treesearch/12758), Gettysburg | Closed, half open and fully open plots, half of them fenced. Plant cover on the ground 38%, 50% and 75% | A | Abstract |
 
 Wetland ratings of plants (`wetland_rating`) are the National Wetland Plant List's for the Eastern Mountains and Piedmont, read from [USDA PLANTS](https://plants.usda.gov/) in December 2026. 11 plants of the Eastern Pennsylvania guide have none.
 

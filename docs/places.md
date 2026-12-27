@@ -48,11 +48,11 @@ From a player who looks after such a place: steep woods with a creek, very tall 
 | Species named | |
 |---|---|
 | In the Pennypack game | Gray squirrel, chipmunk, both foxes, groundhog, meadow vole, white-footed mouse, coyote, both hawks, woodpeckers, garter snake, rat snake, white and red oak, beech, holly, white pine, dogwood, rhododendron, mountain laurel, turtlehead, goldenrod, multiflora rose, porcelainberry |
-| In the app, not in that game | Flying squirrel, black racer |
-| Missing for Pennsylvania | Woodland vole (we have it for elsewhere), other oaks, hawthorn, native azaleas, burning bush, Japanese pachysandra, lily of the valley, English ivy (only in the France pack), forsythia, garden foxglove (the app has only the native foxglove beardtongue) |
+| In the app, not in that game | Flying squirrel, black racer. Added for this: woodland vole, chestnut oak, black oak, cockspur hawthorn, pinxter azalea, burning bush, Japanese pachysandra, lily of the valley, English ivy, forsythia, common foxglove |
 
-- **To check**: whether the vole is a meadow or a woodland vole, and the status in Pennsylvania of each garden plant, with a source, before it is marked invasive
-- **To find first**: a study from the region on what grows in gaps of different sizes, with and without weeding and deer
+- **To check**: whether the vole there is a meadow or a woodland vole, and which hawthorn and azalea. Ivy, burning bush and pachysandra are on the state's [invasive plant fact sheets](https://www.pa.gov/agencies/dcnr/conservation/wild-plants/invasive-plants/invasive-plant-fact-sheets); the other garden plants are not, so they are marked not native, not spreading
+- **A study to build on**: closed, half open and fully open oak woods at Gettysburg, with and without deer (K39 in [sources](knowledge/sources.md)). It does not cover weeding
+- **How it would work**: [the plan for land that changes](land-plan.md)
 - `docs/roadmap.md` has the action by itself, as it could serve the Pennypack woods too
 
 ## Oysters, mussels and clams
