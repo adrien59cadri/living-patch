@@ -54,6 +54,8 @@ Let players change the soil and land itself, so that species which could not liv
 
 **Letting in light** (idea from a player)
 - Take out a tree because it is invasive, or because its shade keeps the undergrowth down. Shade would be a state of the land, in steps, like water at the Beaver pond and trees in the Meadow
+- **Needs data on light first**: each place should say its light (full sun, part shade, shade), moisture and ground (such as a rocky slope), and each plant the light it takes. Today moisture is covered in part by `wetland_rating` (101 of 113 Northeast PA plants), and light only by the `shade_tolerant` word (7 of them). One source for all plants, such as the USDA or a native plant database, would keep it consistent
+- With that, the Plant page could also match plants to a real garden's light and moisture
 - Leaving it as dead wood, standing or lying, fits "nature's way first" better than hauling it off
 - Light helps weeds as well, so a gap has to be planted or watched
 - First use: a shaded backyard wood with a creek, see `places.md`
