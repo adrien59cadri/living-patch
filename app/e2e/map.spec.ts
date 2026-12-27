@@ -106,3 +106,24 @@ test('a tap on a place opens its game, and asks first where a neighbor can help'
   await page.getByRole('button', { name: /^Pennypack/ }).click();
   await expect(page.getByText('Chapter 3').first()).toBeVisible();
 });
+
+test('a new game can begin in a situation of its own, from the map and from New game', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
+  await page.goto('/#/play/map');
+  await page.getByRole('button', { name: /^Pennypack/ }).click();
+  const choice = page.getByRole('region', { name: 'Pennypack Creek valley', exact: true });
+  await expect(choice.getByRole('radio', { name: 'The usual start' })).toBeChecked();
+  await choice.getByRole('radio', { name: 'Too many deer' }).check();
+  await expect(choice.getByText(/129 deer per square mile/)).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  await choice.getByRole('button', { name: 'Play here' }).click();
+  await expect(page.getByText('Chapter 1: Too many deer')).toBeVisible();
+  await expect(page.getByText('At most 2 deer')).toBeVisible();
+  await page.reload();
+  await expect(page.getByText('Chapter 1: Too many deer')).toBeVisible();
+  await page.getByRole('button', { name: 'New game' }).click();
+  await page.getByRole('radio', { name: 'After a flood' }).check();
+  await page.getByRole('button', { name: /New patch/ }).click();
+  await expect(page.getByText('Chapter 1: After a flood')).toBeVisible();
+});

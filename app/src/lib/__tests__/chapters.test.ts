@@ -2,20 +2,25 @@ import { describe, expect, it } from 'vitest';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { HANDS_OFF, goalsNow } from '../chapters';
+import { OPEN } from '../growth';
 import { GAPS } from '../light';
 import { longGameIn, wildGameIn } from '../decks';
 import { CREW_COST, NEW_WISH_COST, NURSERY_GROWS, canDo, countOf, eatenNext, hasGround, isAtHome, isOver, isWet, play, priceOf, replay, startGame, unmetNeeds } from '../game';
 import type { Board, GameState, Move } from '../game';
+import type { Deck } from '../../types';
 
 const { species, symbiosis, decks } = buildIndexes([basePack]);
-const boards = decks.flatMap(d => ['a', 'b', 'c', 'd'].map(seed => longGameIn(d, species, symbiosis, seed)!));
-const wild = decks.flatMap(d => ['a', 'b'].map(seed => wildGameIn(d, species, symbiosis, seed)!));
+const seedsOf = (deck: Deck, seeds: string[]) => [...seeds, ...(deck.starts ?? []).flatMap(s => seeds.slice(0, 2).map(seed => `${seed}~${s.id}`))];
+const boards = decks.flatMap(d => seedsOf(d, ['a', 'b', 'c', 'd']).map(seed => longGameIn(d, species, symbiosis, seed)!));
+const wild = decks.flatMap(d => seedsOf(d, ['a', 'b']).map(seed => wildGameIn(d, species, symbiosis, seed)!));
 const end: Move = { type: 'end' };
 
 /** Everything dealt by this chapter, all of it living here, with calm turns, a setback withstood and helpers behind it */
 function everythingIn(board: Board, state: GameState): GameState {
   // In the wood, trees were taken out to let light in
   if (state.light !== undefined) state = { ...state, light: GAPS, opened: state.turn + 10 };
+  // And in an overgrown field the shrubs were mown
+  if (state.woody) state = { ...state, woody: OPEN };
   const patch = [...new Set([...board.start, ...state.patch])];
   const pile = [...state.row, ...state.deck];
   for (let grew = true; grew;) {

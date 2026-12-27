@@ -371,8 +371,8 @@ export default function PlayPage() {
     const patches = patchesOf(deck, { species, symbiosis }, readLong, mode === 'wild');
     return patches.map(patch => helpFrom(patch, place, by, mode === 'wild')).find(help => help !== null) ?? [];
   });
-  const startLong = (help?: Help) => {
-    const seed = newSeed();
+  const startLong = (help?: Help, start?: string) => {
+    const seed = newSeed(start);
     saveLong(shelfId, { seed, moves: [], rules: LONG_RULES, help: withRiver(help, place.id, paths, openedStreams()) });
     setLongSeed(seed);
   };
@@ -417,7 +417,7 @@ export default function PlayPage() {
           ))}
         </div>
       )}
-      {!(guided && guide) && longBoard && <NewGame key={shelfId} onStart={startLong} onRestart={restart} offers={offers} brought={place && withRiver(undefined, place.id, paths, openedStreams())?.brought} nameOf={id => getCommonName(speciesById.get(id)?.common_name) ?? id} />}
+      {!(guided && guide) && longBoard && <NewGame key={shelfId} onStart={startLong} onRestart={restart} starts={place.starts} offers={offers} brought={place && withRiver(undefined, place.id, paths, openedStreams())?.brought} nameOf={id => getCommonName(speciesById.get(id)?.common_name) ?? id} />}
       {guided && guide ? <Guide board={guide} onDone={endGuide} />
         : longBoard ? <Game key={`${mode}/${longBoard.seed}/${run}`} board={longBoard} goal={null} shelf={longShelf(longBoard, shelfId)} place={place.id} mode={mode} connected={connected.map(c => c.deck)} />
         : puzzle ? <Game key={puzzle.board.seed} board={puzzle.board} goal={puzzle.goal} shelf={shelfOfDay(puzzle.board, today)} place={place.id} mode={mode} /> : (

@@ -88,7 +88,8 @@ export interface LongGame {
   /** What another patch gave it at the start */
   help?: Help;
 }
-export const newSeed = () => `long-${Math.random().toString(36).slice(2, 7)}`;
+/** Another deal of cards. `start` is one of the ways a game can begin in that place (`startOf`) */
+export const newSeed = (start?: string) => `long-${Math.random().toString(36).slice(2, 7)}${start ? `~${start}` : ''}`;
 const longGames = () => read(LONG_KEY) as Record<string, { game?: LongGame; best?: number }>;
 
 export const readLong = (place: string): LongGame | null => {

@@ -2,12 +2,16 @@ import { useState } from 'react';
 import { STOCK_PLANTS } from '../../lib/game';
 import type { Help } from '../../lib/game';
 import { listed } from '../../lib/points';
+import type { Start } from '../../types';
+import { StartPicker } from './StartPicker';
 import { ACTION_STYLE } from './actionStyle';
 
 interface Props {
-  onStart: (help?: Help) => void;
+  onStart: (help?: Help, start?: string) => void;
   /** Plays the same patch again from its first turn: the same land, cards and trouble */
   onRestart: () => void;
+  /** Other ways a game can begin here */
+  starts?: Start[];
   /** What the player's other patches could give. Asked for only when a new game is about to start */
   offers?: () => Help[];
   nameOf?: (id: string) => string;
@@ -16,12 +20,13 @@ interface Props {
 }
 
 /** Starts an endless game: the same one again, or a new one. Asks first, as the old one can't be brought back */
-export function NewGame({ onStart, onRestart, offers = () => [], nameOf = id => id, brought = [] }: Props) {
+export function NewGame({ onStart, onRestart, starts = [], offers = () => [], nameOf = id => id, brought = [] }: Props) {
   const [asking, setAsking] = useState<Help[] | null>(null);
+  const [begins, setBegins] = useState<Start | null>(null);
   const button = `${ACTION_STYLE} px-3 py-1.5`;
   const start = (help?: Help) => {
     setAsking(null);
-    onStart(help);
+    onStart(help, begins?.id);
   };
   return (
     <div className="space-y-2 text-sm text-stone-600">
@@ -29,6 +34,7 @@ export function NewGame({ onStart, onRestart, offers = () => [], nameOf = id => 
         <p role="status">{asking ? 'Give up this patch? It can’t be brought back.' : 'Your patch is kept between visits.'}</p>
         {asking ? <button onClick={() => setAsking(null)} className={button}>Keep playing</button> : <button onClick={() => setAsking(offers())} className={button}>New game</button>}
       </div>
+      {asking && starts.length > 0 && <StartPicker starts={starts} picked={begins} onPick={setBegins} />}
       {asking && (
         <div className="grid grid-cols-2 gap-2">
           <button onClick={() => { setAsking(null); onRestart(); }} className={`${ACTION_STYLE} p-3 text-left`}>
@@ -36,8 +42,8 @@ export function NewGame({ onStart, onRestart, offers = () => [], nameOf = id => 
             <span className="block text-xs font-normal text-stone-600">Same land, same cards, from turn 1</span>
           </button>
           <button onClick={() => start()} className={`${ACTION_STYLE} p-3 text-left`}>
-            <span className="block font-semibold">🎲 New patch</span>
-            <span className="block text-xs font-normal text-stone-600">Another deal of cards{asking.length > 0 && ', without help'}</span>
+            <span className="block font-semibold">{begins?.icon ?? '🎲'} New patch</span>
+            <span className="block text-xs font-normal text-stone-600">{begins ? begins.name : 'Another deal of cards'}{asking.length > 0 && ', without help'}</span>
           </button>
         </div>
       )}

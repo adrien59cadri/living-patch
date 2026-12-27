@@ -1,4 +1,4 @@
-import type { Deck, Species, Symbiosis } from '../types';
+import type { Deck, Species, Start, Symbiosis } from '../types';
 import { INTERACTION_VERBS } from '../../../pack-tools/lib/interactions';
 import { LONG_RULES, buildBoard, buildPuzzle } from './game';
 import type { Board, Help, Puzzle } from './game';
@@ -44,9 +44,15 @@ function linksIn(deck: Deck, symbiosis: Symbiosis[]): Symbiosis[] {
     .map(({ s }) => s);
 }
 
+/**
+ * How a game with this seed began, when not in the usual way. It is part of the seed ("long-abc12~flood"), so whatever
+ * keeps or copies a game keeps it too: saved games, short codes, and the patches on the map
+ */
+export const startOf = (deck: Deck, seed: string): Start | undefined => deck.starts?.find(s => seed.endsWith(`~${s.id}`));
+
 /** A game without an end, played with more of the deck. */
 export function longGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string, rules = LONG_RULES, linksOf = rules, help?: Help): Board | null {
-  const board = buildBoard(speciesAt(help?.brought ? { ...deck, species: [...new Set([...deck.species, ...help.brought])] } : deck, species, linksOf), linksIn(deck, linksAt(deck, symbiosis, linksOf)), { ...deck, help }, seed, true, rules);
+  const board = buildBoard(speciesAt(help?.brought ? { ...deck, species: [...new Set([...deck.species, ...help.brought])] } : deck, species, linksOf), linksIn(deck, linksAt(deck, symbiosis, linksOf)), { ...deck, help, start: startOf(deck, seed) }, seed, true, rules);
   return board && { ...board, rules };
 }
 

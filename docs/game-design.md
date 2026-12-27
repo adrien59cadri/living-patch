@@ -197,6 +197,24 @@ The `backyard_wood` deck starts on land `shady_woods`, in the shade of trees tha
 - **In 8 simulated long games** for each way of playing, chapters ended at turn 17 to 19, 63 to 66 and 76, much as in the Meadow, and 7 of 8 were through chapter 4 by turn 90. A player who never lets light in stays in chapter 2, so opening is a must and only when and how much is a choice.
 - **Left out**: the creek, leaf litter, and choosing which tree goes. No older game changes, as only this land has light.
 
+## Other ways a game can begin
+A long game in the Pennypack valley, the Meadow or the Beaver pond can begin in a situation of its own (`starts` in the deck). The land, cards and later chapters stay the same. What changes is what is there on turn 1, and one goal of chapter 1, in place of the animals with a second food.
+
+| Start | What is there | Its own goal |
+|---|---|---|
+| Pennypack: **After a flood** | Bare creek banks, knotweed, and a flood as the first setback | Three trees or shrubs that hold the bank |
+| Pennypack: **Too many deer** | Four kinds of trees, a squirrel, and the biggest herd there can be | At most 2 deer |
+| Meadow: **A mown lawn** | Violets and one oak | Kinds of grasses and wildflowers |
+| Meadow: **An overgrown field** | A thicket, with multiflora rose | 4 turns without a thicket |
+| Beaver pond: **After the dam broke** | A wet meadow without beavers | Two beavers keep the dam, or it becomes a meadow |
+| Beaver pond: **Choked with reeds** | A pond with common reed and purple loosestrife | 3 turns without an invader |
+
+- **Each has a source**, shown where the player chooses. How much of each plant there is, and the size of the herd, are game rules.
+- **The start is part of the seed** ("long-abc12~flood", read by `startOf`). So saved games, restarts, short codes and patches on the map keep it, and usual games are dealt as before. Never rename a start, or change what it begins with, once players have it: their saved games would no longer play back.
+- **A goal is not asked for twice**: where chapter 1 of a start has a goal of chapter 2, chapter 2 asks for something else.
+- **Simulated in December 2026**, 12 games for each start and each way to play. A simple player who saves up for lasting help completes chapter 1 between turns 9 and 45 or so. Doing nothing never does. The overgrown field is the hardest, and one of 12 was lost by not mowing in time.
+- Daily patches do not use them yet.
+
 ## Cards that run out (`LONG_RULES` 14)
 A player of the Beaver pond in "Let them come" had only plants of dry ground from chapter 2 on, no cards at all after turn 28, and 204 effort at the end. Their last chapter took 37 turns, as each weed they pulled started the 10 quiet turns again.
 
