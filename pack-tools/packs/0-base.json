@@ -1854,6 +1854,57 @@
         },
         {
           "id": "invertebrate_pond-snail"
+        },
+        {
+          "id": "plant_burning-bush",
+          "status": "i",
+          "functional_description": "Garden shrub from East Asia, sold for its bright red fall leaves. Birds eat the berries and drop the seeds in woods, where it crowds out native plants. All parts are poisonous to people."
+        },
+        {
+          "id": "plant_japanese-pachysandra",
+          "status": "i",
+          "functional_description": "Evergreen ground cover from East Asia, also called Japanese spurge. It rarely comes up from seed, but creeps from gardens into the woods next door and is hard to remove."
+        },
+        {
+          "id": "plant_lily-of-the-valley",
+          "status": "nnna",
+          "functional_description": "Garden flower from Europe and Asia, with sweet-smelling white bells in spring. It spreads slowly by its roots and can choke out its neighbors. Every part is very poisonous."
+        },
+        {
+          "id": "plant_garden-forsythia",
+          "status": "nnna",
+          "functional_description": "Garden shrub bred from Asian parents, covered in yellow flowers before the leaves come. It does best in sun and often outlives the garden it was planted in."
+        },
+        {
+          "id": "plant_common-foxglove",
+          "status": "nnna",
+          "functional_description": "Tall European flower with purple, spotted bells, also called lady's glove. It sows itself where light reaches the ground. All of it is poisonous. The native foxglove beardtongue looks like a small white one."
+        },
+        {
+          "id": "plant_cockspur-hawthorn",
+          "functional_description": "Small, dense native tree with white flowers, red fruit and thorns up to 4 inches long. One of many kinds of hawthorn, which are hard to tell apart."
+        },
+        {
+          "id": "plant_pinxter-azalea",
+          "functional_description": "Native azalea of moist, acid woods, with pink flowers in spring that open before or with the leaves. It grows best under high, open shade."
+        },
+        {
+          "id": "plant_chestnut-oak",
+          "functional_description": "The oak of rocky ridges and slopes, with deeply furrowed bark. Its acorns are among the largest of American oaks and fall weeks before those of most others."
+        },
+        {
+          "id": "plant_black-oak",
+          "functional_description": "Oak with dark, blocky bark and glossy leaves. It needs more light than white oak or beech, so in deep shade its young trees lose out."
+        },
+        {
+          "id": "plant_common-ivy",
+          "status": "i",
+          "functional_description": "Known here as English ivy. An evergreen vine from Europe that covers the ground and climbs trees. It smothers what grows below, and birds carry its seeds from gardens to woods."
+        },
+        {
+          "id": "mammal_woodland-vole",
+          "familiarity": "discovery",
+          "functional_description": "Small, short-tailed vole of the woods. It lives just under the leaves, in shallow tunnels, and eats roots, bulbs, seeds and nuts."
         }
       ],
       "taxonomic_groups": [

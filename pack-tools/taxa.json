@@ -18388,6 +18388,242 @@
         "quote": "Migratory waterfowl have long been proposed as long-distance dispersers of freshwater snails",
         "by": "birds"
       }
+    },
+    {
+      "id": "plant_burning-bush",
+      "common_name": "Burning Bush",
+      "latin_name": "Euonymus alatus",
+      "form": "shrub",
+      "ecological_role": "producer",
+      "habitat": [
+        "forest",
+        "woodland",
+        "garden"
+      ],
+      "behavior": [
+        "fruit_producer",
+        "animal_dispersed",
+        "fall_color",
+        "shade_tolerant"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Euonymous_alatus.jpg",
+        "author": "Chris Barton/Gif absarnt",
+        "source_url": "https://en.wikipedia.org/wiki/Euonymus_alatus"
+      }
+    },
+    {
+      "id": "plant_japanese-pachysandra",
+      "common_name": "Japanese Pachysandra",
+      "latin_name": "Pachysandra terminalis",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "habitat": [
+        "forest",
+        "woodland",
+        "garden"
+      ],
+      "behavior": [
+        "evergreen",
+        "spreads_by_roots",
+        "shade_tolerant",
+        "spring_bloomer"
+      ],
+      "season": [
+        "year_round"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Pachysandra_terminalis0.jpg",
+        "author": "Kurt Stüber",
+        "source_url": "https://en.wikipedia.org/wiki/Pachysandra_terminalis"
+      }
+    },
+    {
+      "id": "plant_lily-of-the-valley",
+      "common_name": "Lily of the Valley",
+      "latin_name": "Convallaria majalis",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "habitat": [
+        "forest",
+        "woodland",
+        "garden"
+      ],
+      "behavior": [
+        "spreads_by_roots",
+        "shade_tolerant",
+        "spring_bloomer",
+        "toxic",
+        "aromatic"
+      ],
+      "season": [
+        "spring",
+        "summer"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Convallaria_majalis_inflorescence_-_Keila.jpg",
+        "author": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Convallaria_majalis"
+      }
+    },
+    {
+      "id": "plant_garden-forsythia",
+      "common_name": "Forsythia",
+      "latin_name": "Forsythia × intermedia",
+      "form": "shrub",
+      "ecological_role": "producer",
+      "habitat": [
+        "garden",
+        "roadside"
+      ],
+      "behavior": [
+        "spring_bloomer",
+        "fast_growing"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Forsythia_flower.JPG",
+        "author": "Seha bs",
+        "source_url": "https://en.wikipedia.org/wiki/Forsythia"
+      }
+    },
+    {
+      "id": "plant_common-foxglove",
+      "common_name": "Common Foxglove",
+      "latin_name": "Digitalis purpurea",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "habitat": [
+        "woodland",
+        "garden"
+      ],
+      "behavior": [
+        "summer_bloomer",
+        "nectar_source",
+        "toxic"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Digitalis_purpurea_LC0101.jpg",
+        "author": "Jörg Hempel",
+        "source_url": "https://en.wikipedia.org/wiki/Digitalis_purpurea"
+      }
+    },
+    {
+      "id": "plant_cockspur-hawthorn",
+      "common_name": "Cockspur Hawthorn",
+      "latin_name": "Crataegus crus-galli",
+      "form": "tree",
+      "ecological_role": "producer",
+      "habitat": [
+        "woodland",
+        "streamside"
+      ],
+      "behavior": [
+        "spring_bloomer",
+        "fruit_producer",
+        "deciduous"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Crataegus_crus_galli_4.jpg",
+        "author": "Nadiatalent",
+        "source_url": "https://en.wikipedia.org/wiki/Crataegus_crus-galli"
+      }
+    },
+    {
+      "id": "plant_pinxter-azalea",
+      "common_name": "Pinxter Azalea",
+      "latin_name": "Rhododendron periclymenoides",
+      "form": "shrub",
+      "ecological_role": "producer",
+      "habitat": [
+        "forest",
+        "woodland",
+        "streamside"
+      ],
+      "behavior": [
+        "spring_bloomer",
+        "nectar_source",
+        "deciduous",
+        "shade_tolerant"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Rhododendron_periclymenoides%2C_Kentucky.jpg",
+        "author": "Mason Brock (Masebrock)",
+        "source_url": "https://en.wikipedia.org/wiki/Rhododendron_periclymenoides"
+      }
+    },
+    {
+      "id": "plant_chestnut-oak",
+      "common_name": "Chestnut Oak",
+      "latin_name": "Quercus montana",
+      "form": "tree",
+      "ecological_role": "producer",
+      "taxonomic_group": "group_oaks",
+      "habitat": [
+        "forest",
+        "rocky_slope"
+      ],
+      "behavior": [
+        "mast_producer",
+        "deciduous",
+        "drought_tolerant"
+      ],
+      "season": [
+        "year_round"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Chestnut_Oak_in_Weiser_State_Forest.JPG",
+        "author": "Jakec",
+        "source_url": "https://en.wikipedia.org/wiki/Quercus_montana"
+      }
+    },
+    {
+      "id": "plant_black-oak",
+      "common_name": "Black Oak",
+      "latin_name": "Quercus velutina",
+      "form": "tree",
+      "ecological_role": "producer",
+      "taxonomic_group": "group_oaks",
+      "habitat": [
+        "forest",
+        "woodland"
+      ],
+      "behavior": [
+        "mast_producer",
+        "deciduous"
+      ],
+      "season": [
+        "year_round"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Quercus_velutina_001.jpg",
+        "author": "Willow",
+        "source_url": "https://en.wikipedia.org/wiki/Quercus_velutina"
+      }
     }
   ]
 }
