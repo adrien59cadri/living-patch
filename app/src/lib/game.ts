@@ -104,8 +104,9 @@ export const MIN_CHOICES = 3;
  *  Where animals come by themselves, one that can't come makes way for one that can.
  *  Since 8, there are four chapters, also where animals come by themselves.
  *  Since 10, decks may hold species added since (`added` in a deck), and behind a dam a long game holds
- *  places for plants of deep water (`POND_PLANTS`) */
-export const LONG_RULES = 10;
+ *  places for plants of deep water (`POND_PLANTS`).
+ *  Since 11, some life comes to a pond by itself, and takes no card (`board.comers`) */
+export const LONG_RULES = 11;
 /** Since rules 9 a long game offers the natural way first, and what is bought lasts for good */
 export const isLasting = (board: Board) => (board.rules ?? 1) >= 9;
 /** What holding off a setback for good costs */
@@ -192,6 +193,8 @@ export const NEARBY = 4;
 /** Effort a turn there. Less, as only plants and care cost any */
 export const WILD_EFFORT_PER_TURN = 2;
 export const COME_AT_ONCE = 2;
+/** What came by itself and was lost can come again on every so many turns */
+const COMES_AGAIN_EVERY = 5;
 /** Of all it can eat, there have to be this many. More for an animal that belongs in another kind of land */
 export const COMES_AT = 4;
 export const COMES_AT_AWAY = 6;
@@ -269,6 +272,9 @@ export interface Board {
   wetLife?: string[];
   /** Pond life that is dealt only once there is a pond */
   pondLife?: string[];
+  /** What comes over from the neighbors by itself, one a turn, once it can live here. Never a card */
+  comers?: string[];
+  neighbors?: Neighbor[];
   /** The player only plants. Animals come by themselves when the patch suits them */
   animalsCome?: boolean;
   /** The setbacks of a long game, in turn */
@@ -469,14 +475,15 @@ function wishFor(day: number | null, random: () => number, deck: string[], depth
 }
 
 /** What a deck decides about its games. Everything else is the same for all. */
-export type DeckRules = Pick<Deck, 'region' | 'lands' | 'grazer'>;
+export type Neighbor = NonNullable<Deck['neighbors']>[number];
+export type DeckRules = Pick<Deck, 'region' | 'lands' | 'grazer' | 'neighbors'>;
 
 /** Returns null when the enabled data is too small for a puzzle. */
 export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rules: DeckRules, seed: string, isLong = false, version = LONG_RULES): Board | null {
   const deckSize = isLong ? LONG_DECK_SIZE : DECK_SIZE;
   const mostDiscoveries = isLong ? 2 * MOST_DISCOVERIES : MOST_DISCOVERIES;
   const random = seededRandom(seed);
-  const { region, lands, grazer } = rules;
+  const { region, lands, grazer, neighbors = [] } = rules;
   const local = allSpecies
     .filter(s => (s.occurrences ?? []).some(o => o.region === region) || s.region === region)
     .sort((a, b) => (a.id < b.id ? -1 : 1));
@@ -583,10 +590,15 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
 
   const knownFirst = (ids: string[]) => shuffle(ids).sort((a, b) => Number(isDiscovery(a)) - Number(isDiscovery(b)));
   // Without beavers nobody would mend their dam
+  // What comes over from the neighbors is counted on as food, on top of the cards, so that it takes none
+  const comers = isLong && version >= 11 && neighbors.length > 0
+    ? shuffle(neighbors.flatMap(n => n.species).filter(id => byId.get(id)?.arrives && depth.has(id))).sort((a, b) => depth.get(a)! - depth.get(b)!) : [];
+  comers.forEach(id => chosen.add(id));
+  const places = deckSize + comers.length;
   const builders = isBehindDam ? available.filter(s => s.builds_dams && depth.has(s.id)).map(s => s.id) : [];
   builders.forEach(choose);
   if (isBehindDam && isLong && version >= 10) {
-    knownFirst([...plants].filter(id => atHomeAt(byId.get(id)!, POND))).slice(0, POND_PLANTS).forEach(choose);
+    knownFirst([...plants].filter(id => !chosen.has(id) && atHomeAt(byId.get(id)!, POND))).slice(0, POND_PLANTS).forEach(choose);
   }
   for (const { targets, pest } of coming) {
     knownFirst(targets).slice(0, 3).forEach(choose);
@@ -610,7 +622,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   const suits = (id: string) => Math.min(3, linksToChosen(id)) + (atHome(id) ? 3 : 0) + knownAs(id)
     - [...chosen].filter(other => kindOf(other) === kindOf(id)).length / 2;
   let animals = shuffle([...depth.keys()].filter(id => needs.has(id)));
-  while (animals.length > 0 && chosen.size < deckSize - 4) {
+  while (animals.length > 0 && chosen.size < places - 4) {
     const id = animals.slice(0, 5).sort((a, b) => suits(b) - suits(a))[0];
     choose(id);
     animals = animals.filter(other => other !== id);
@@ -621,12 +633,12 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   const useful = (plant: string) => Math.min(3, feeds(plant)) + (atHome(plant) ? 2 : 0) + knownAs(plant);
   const spare = shuffle([...plants].filter(p => !chosen.has(p))).sort((a, b) => useful(b) - useful(a));
   const plantCount = () => [...chosen].filter(id => plants.has(id)).length;
-  while (spare.length > 0 && (chosen.size < deckSize || plantCount() < MIN_PLANTS)) chosen.add(spare.shift()!);
+  while (spare.length > 0 && (chosen.size < places || plantCount() < MIN_PLANTS)) chosen.add(spare.shift()!);
   if (plantCount() < STARTING_PLANTS || chosen.size < DECK_SIZE / 2) return null;
 
   // One starting plant is always at risk from an invader, so its arrival matters. A pest needs a tree to come to
   const hosts = new Set(coming.filter(i => i.pest).flatMap(i => i.targets));
-  const byUse = [...chosen].filter(id => plants.has(id)).sort((a, b) => Number(isDiscovery(a)) - Number(isDiscovery(b)) || feeds(b) - feeds(a));
+  const byUse = [...chosen].filter(id => plants.has(id) && !comers.includes(id)).sort((a, b) => Number(isDiscovery(a)) - Number(isDiscovery(b)) || feeds(b) - feeds(a));
   const threatenedPlant = byUse.filter(id => (hosts.size > 0 ? hosts : attacked).has(id)).slice(0, 1);
   // And one from the setback
   const exposedPlant = threatenedPlant.some(isHit) ? [] : byUse.filter(id => isHit(id) && !attacked.has(id)).slice(0, 1);
@@ -634,9 +646,11 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   // The rest are plants of this kind of land where possible
   const others = shuffle(byUse.filter(id => !attacked.has(id) && !exposedPlant.includes(id)).sort((a, b) => Number(fitsNow(b)) - Number(fitsNow(a))).slice(0, 7));
   const start = [...threatenedPlant, ...exposedPlant, ...others].slice(0, STARTING_PLANTS);
+  // A pond is never without algae
+  start.push(...comers.filter(id => byId.get(id)!.form === 'algae'));
   // Plants and plant eaters tend to turn up first, hunters later. Little-known species wait until the game is under way.
   const deck = [...chosen]
-    .filter(id => !start.includes(id))
+    .filter(id => !start.includes(id) && !comers.includes(id))
     .map(id => ({ id, at: (isDiscovery(id) ? 0.25 + random() * 0.75 : random()) + depth.get(id)! * 0.08 }))
     .sort((a, b) => a.at - b.at)
     .map(({ id }) => id);
@@ -705,7 +719,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
 
   // Every link is worked out by now, so what waits for a later chapter is only a matter of when it is dealt
   const split = isLong && version >= 7 ? chaptersOf({
-    setting, speciesById: byId, needs, eats, hunters, start, deck, pondLife, wetLife, spareBank,
+    setting, speciesById: byId, needs, eats, hunters, start, comers, deck, pondLife, wetLife, spareBank,
     pestEaters: coming.flatMap(i => (i.pest ? [i.pest.eatenBy] : [])), isWetLand: isBehindDam || land === 'marsh',
     hasAllFour: version >= 8,
     isRare: id => isThreatened(byId.get(id)!),
@@ -716,6 +730,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     seed,
     setting,
     ...(isBehindDam && { startWater: POND }),
+    ...(comers.length > 0 && { comers, neighbors }),
     eats,
     hunters,
     ...(isLong && version >= 3 && { pondLife, ...(split ? { chapters: split.chapters, waterLife: split.waterLife, topHunters: split.topHunters } : { standsAt: Math.ceil(dealt * STANDS_WITH) }) }),
@@ -998,7 +1013,7 @@ function breed(board: Board, state: GameState): GameState {
 function raise(board: Board, state: GameState): GameState {
   if (!state.long?.hasNursery) return state;
   const [fewest] = state.patch
-    .filter(id => isPlant(board.speciesById.get(id)!) && countOf(board, state, id) < roomFor(board, state, id))
+    .filter(id => isPlant(board.speciesById.get(id)!) && !board.comers?.includes(id) && countOf(board, state, id) < roomFor(board, state, id))
     .sort((a, b) => countOf(board, state, a) - countOf(board, state, b));
   if (!fewest) return state;
   const count = Math.min(roomFor(board, state, fewest), countOf(board, state, fewest) + NURSERY_GROWS);
@@ -1046,7 +1061,7 @@ export function lackOf(board: Board, state: GameState, id: string): Lack | null 
   if (!hasGround(board, state, id)) return { kind: 'ground' };
   const [need] = missingFor(board, state, id);
   if (need) return { kind: 'need', need };
-  if (!board.needs.get(id)!.some(n => n.kind === 'food')) return null;
+  if (!board.needs.get(id)?.some(n => n.kind === 'food')) return null;
   const takes = isAtHome(board, state, id) ? COMES_AT : COMES_AT_AWAY;
   const have = foodFor(board, state, id);
   return have < takes ? { kind: 'food', have, takes } : null;
@@ -1067,6 +1082,29 @@ function gather(board: Board, state: GameState, staying: string[]): GameState {
     near.push((missing >= NEARBY - near.length || near.length < missing ? left.find(isInReach) : undefined) ?? left[0]);
   }
   return { ...state, deck: [...near, ...state.deck.filter(id => !near.includes(id))] };
+}
+
+/** What could come by itself now, and what still waits for food or water. Those lost come later than those that never came */
+export function comersOf(board: Board, state: GameState): { ready: string[]; waiting: string[] } {
+  const away = (board.comers ?? []).filter(id => !state.patch.includes(id));
+  const waiting = away.filter(id => lackOf(board, state, id) !== null);
+  const wasLost = (id: string) => state.lost.some(l => l.id === id);
+  return { ready: away.filter(id => !waiting.includes(id)).sort((a, b) => Number(wasLost(a)) - Number(wasLost(b))), waiting };
+}
+
+const COMES_BY = { water: 'by water and wind', air: 'through the air', birds: 'on water birds', stream: 'up the stream' } as const;
+/** The place next door it comes from */
+export const neighborOf = (board: Board, id: string) => board.neighbors?.find(n => n.species.includes(id));
+
+/** The end of a turn with neighbors: one species comes over by itself */
+function arrive(board: Board, state: GameState): GameState {
+  const [id] = comersOf(board, state).ready;
+  if (!id || (state.lost.some(l => l.id === id) && state.turn % COMES_AGAIN_EVERY !== 0)) return state;
+  const count = Math.min(board.needs.has(id) ? NEW_ANIMALS : NEW_PLANTS, mostOf(board, state, id));
+  return {
+    ...state, patch: [...state.patch, id], count: { ...state.count, [id]: count },
+    news: [...state.news, `${nameOf(board, id)} came by itself, ${COMES_BY[board.speciesById.get(id)!.arrives!.by]}, from ${neighborOf(board, id)!.name.toLowerCase()}.`],
+  };
 }
 
 /** The end of a turn where animals come by themselves: those that find what they need move in */
@@ -1237,7 +1275,7 @@ function mostUsedPlant(board: Board, patch: string[]): string | null {
   let worst: string | null = null;
   let most = 0;
   for (const id of patch) {
-    if (!isPlant(board.speciesById.get(id)!)) continue;
+    if (!isPlant(board.speciesById.get(id)!) || board.comers?.includes(id)) continue;
     const reliant = patch.filter(other => board.needs.get(other)?.some(n => n.providers.includes(id))).length;
     if (reliant > most) [worst, most] = [id, reliant];
   }
@@ -1411,8 +1449,8 @@ function removeFrom(board: Board, state: GameState, hit: { id: string; reason: s
     }
   }
   const count = Object.fromEntries(Object.entries(state.count).filter(([id]) => patch.includes(id)));
-  // In a long game they may come back one day
-  const deck = state.long ? [...state.deck, ...state.patch.filter(id => !patch.includes(id))] : state.deck;
+  // In a long game they may come back one day. What comes by itself never turns into a card
+  const deck = state.long ? [...state.deck, ...state.patch.filter(id => !patch.includes(id) && !board.comers?.includes(id))] : state.deck;
   return { ...state, patch, lost, count, deck, fenced: state.fenced.filter(id => patch.includes(id)) };
 }
 
@@ -1708,6 +1746,7 @@ function endTurn(board: Board, state: GameState): GameState {
   if (next.water !== undefined && next.water < POND && next.turn % BEAVERS_RAISE_EVERY === 0 && damBuilders(board, next) >= BEAVERS_DAM) {
     next = { ...setWater(board, next, next.water + 1), news: [...next.news, `Your beavers raised their dam. ${waterNews(next.water, next.water + 1)}`] };
   }
+  if (board.comers) next = arrive(board, next);
   if (board.animalsCome) next = settle(board, next);
   next.mostDeer = Math.max(state.mostDeer, next.herd);
   if (state.long) return longTurn(board, state, next);

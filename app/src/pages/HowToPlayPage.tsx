@@ -111,6 +111,10 @@ export default function HowToPlayPage() {
             water leaves at once, and pond life with it. In a long game one beaver mends it, and {BEAVERS_DAM} raise the water again, so keep them fed. Without them you can mend it, raise the water a step for {RAISE_COST}, or
             let it out a step at a time for {DRAIN_COST} and grow a meadow instead.
           </p>
+          <p>
+            <strong>Next door</strong> to the Beaver pond are a creek and other ponds. In a long game algae, water insects, snails and small fish come over from there by themselves: one a turn, free and
+            without a card, once there is water and food for them. Those you lose can come back later. Everything else you bring yourself, with cards.
+          </p>
         </Mode>
         <Mode name={<>Let them come <span className="font-normal text-stone-600">· beta</span></>} goal="make a place animals choose. Wishes count here too.">
           <p>

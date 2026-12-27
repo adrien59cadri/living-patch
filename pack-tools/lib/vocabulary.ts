@@ -158,6 +158,7 @@ export const FORMS = {
   vine: { label: 'Vine', group: 'plant' },
   wildflower: { label: 'Wildflower', group: 'plant' },
   grass: { label: 'Grass', group: 'plant' },
+  algae: { label: 'Algae', group: 'plant' },
 
   butterfly: { label: 'Butterfly', group: 'insect' },
   moth: { label: 'Moth', group: 'insect' },

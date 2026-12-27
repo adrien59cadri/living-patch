@@ -44,5 +44,12 @@ Let players change the soil and land itself, so that species which could not liv
 
 **Impact**: Teaches that habitat comes first, and gives players something to plan beyond which card to add. Check by simulation that planning still beats random play.
 
-### 5. More regions for the game
+### 5. Patches that are neighbors (later)
+In the Beaver pond, life comes over from the creek and from other ponds. Those neighbors are written in the deck (`neighbors`). Ideas that build on it, none decided:
+- **Your own patches as neighbors**: what thrives in one long game can come over to another, if it can travel there (`arrives`)
+- **Moving plants yourself**: take some of a species with many in one patch and plant them in another. Real projects do this with care, so check sources first on which plants, how many and where from
+- **A way in**: a stream that is blocked keeps fish out, and opening it lets them come
+- **Seeds in the soil**: a short list per place, shown beforehand, that comes up when the ground dries or gets wet. Needs sources on which seeds last
+
+### 6. More regions for the game
 The Pennypack Creek valley is the focus for now. Each further region needs its own list of recorded species, like the `pennypack` deck in `pack-tools/packs/0-base.json`.

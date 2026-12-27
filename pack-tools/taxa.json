@@ -1917,7 +1917,13 @@
         "author": "D. Gordon E. Robertson",
         "source_url": "https://en.wikipedia.org/wiki/Erythemis_simplicicollis"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "arrives": {
+        "title": "Virginia Tech: macroinvertebrate colonization in new experimental ponds",
+        "url": "https://vtechworks.lib.vt.edu/items/97208e3c-ba12-4ef2-bed1-369fa603392e",
+        "quote": "Diptera, primarily several genera of chironomids, were followed in colonizing the ponds by Coleoptera, Ephemeroptera, and odonata.",
+        "by": "air"
+      }
     },
     {
       "id": "insect_common-whitetail",
@@ -1992,6 +1998,12 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Common_whitetail.jpg",
         "author": "Bruce Marlin",
         "source_url": "https://en.wikipedia.org/wiki/Plathemis_lydia"
+      },
+      "arrives": {
+        "title": "Virginia Tech: macroinvertebrate colonization in new experimental ponds",
+        "url": "https://vtechworks.lib.vt.edu/items/97208e3c-ba12-4ef2-bed1-369fa603392e",
+        "quote": "Diptera, primarily several genera of chironomids, were followed in colonizing the ponds by Coleoptera, Ephemeroptera, and odonata.",
+        "by": "air"
       }
     },
     {
@@ -15608,7 +15620,13 @@
         "author": "Barbarossa",
         "source_url": "https://en.wikipedia.org/wiki/Lemna_minor"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "arrives": {
+        "title": "Penn State Extension: duckweed and watermeal",
+        "url": "https://extension.psu.edu/duckweed-and-watermeal",
+        "quote": "they are also a major transporter of duckweed and watermeal into ponds",
+        "by": "birds"
+      }
     },
     {
       "id": "plant_golden-alexanders",
@@ -16515,7 +16533,13 @@
         "author": "Duane Raver",
         "source_url": "https://en.wikipedia.org/wiki/Lepomis_auritus"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "arrives": {
+        "title": "USGS: fish in a beaver-influenced landscape",
+        "url": "https://pubs.usgs.gov/publication/70022221",
+        "quote": "Geological barriers to fish dispersal at outlets of some drainages has reduced fish abundance and species richness.",
+        "by": "stream"
+      }
     },
     {
       "id": "fish_bluegill",
@@ -17186,7 +17210,13 @@
         "author": "Lorenz Seebauer",
         "source_url": "https://en.wikipedia.org/wiki/Lepomis_gibbosus"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "arrives": {
+        "title": "USGS: fish in a beaver-influenced landscape",
+        "url": "https://pubs.usgs.gov/publication/70022221",
+        "quote": "Geological barriers to fish dispersal at outlets of some drainages has reduced fish abundance and species richness.",
+        "by": "stream"
+      }
     },
     {
       "id": "bird_green-heron",
@@ -17680,7 +17710,13 @@
         "author": "Smithsonian Environmental Research Center",
         "source_url": "https://en.wikipedia.org/wiki/Fundulus_diaphanus"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "arrives": {
+        "title": "USGS: fish in a beaver-influenced landscape",
+        "url": "https://pubs.usgs.gov/publication/70022221",
+        "quote": "Geological barriers to fish dispersal at outlets of some drainages has reduced fish abundance and species richness.",
+        "by": "stream"
+      }
     },
     {
       "id": "fish_common-shiner",
@@ -18176,6 +18212,178 @@
         "source_url": "https://en.wikipedia.org/wiki/Graptemys_geographica"
       },
       "conservation_status": "LC"
+    },
+    {
+      "id": "plant_green-algae",
+      "common_name": "Green Algae",
+      "short_name": "Algae",
+      "latin_name": "Chlorophyta",
+      "form": "algae",
+      "ecological_role": "producer",
+      "functional_description": "Simple green life without roots or leaves, from single cells to soft threads. It comes to any sunny pond by itself, and most small water animals live on it.",
+      "habitat": [
+        "pond",
+        "lake"
+      ],
+      "behavior": [
+        "aquatic",
+        "fast_growing"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Cladophora.JPG",
+        "author": "B.navez",
+        "source_url": "https://en.wikipedia.org/wiki/Cladophora"
+      },
+      "arrives": {
+        "title": "Wikipedia: Algae",
+        "url": "https://en.wikipedia.org/wiki/Algae",
+        "quote": "The spores of freshwater algae are dispersed mainly by running water and wind, as well as by living carriers.",
+        "by": "water"
+      }
+    },
+    {
+      "id": "invertebrate_water-flea",
+      "common_name": "Water Flea",
+      "latin_name": "Daphnia",
+      "form": "crustacean",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "functional_description": "A swimming crustacean the size of a pinhead. It strains algae out of the water, and small fish live on it.",
+      "habitat": [
+        "pond",
+        "lake"
+      ],
+      "behavior": [
+        "aquatic"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Daphnia_pulex.png",
+        "author": "Paul Hebert",
+        "source_url": "https://en.wikipedia.org/wiki/Daphnia"
+      },
+      "arrives": {
+        "title": "Hessen and others, 2019: zooplankton and birds",
+        "url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2019.00074/full",
+        "quote": "birds undoubtedly can transmit animals or resting stages",
+        "by": "birds"
+      }
+    },
+    {
+      "id": "insect_midge",
+      "common_name": "Midges",
+      "latin_name": "Chironomidae",
+      "form": "insect",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "functional_description": "Small flies that do not bite. Their larvae live in the mud of ponds, often the first animals there, and feed fish, frogs and birds.",
+      "habitat": [
+        "pond",
+        "lake",
+        "marsh"
+      ],
+      "behavior": [
+        "aquatic"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Chironomus_plumosus01.jpg",
+        "author": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Chironomidae"
+      },
+      "arrives": {
+        "title": "Virginia Tech: macroinvertebrate colonization in new experimental ponds",
+        "url": "https://vtechworks.lib.vt.edu/items/97208e3c-ba12-4ef2-bed1-369fa603392e",
+        "quote": "Diptera, primarily several genera of chironomids, were followed in colonizing the ponds by Coleoptera, Ephemeroptera, and odonata.",
+        "by": "air"
+      }
+    },
+    {
+      "id": "insect_mayfly",
+      "common_name": "Mayflies",
+      "latin_name": "Ephemeroptera",
+      "form": "insect",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "functional_description": "The young graze on algae under water for months. The winged adults live for a day or so, and feed fish, birds and dragonflies.",
+      "habitat": [
+        "pond",
+        "lake"
+      ],
+      "behavior": [
+        "aquatic"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Rhithrogena_germanica_subimago_on_Equisetum_hyemale.jpg",
+        "author": "Richard Bartz",
+        "source_url": "https://en.wikipedia.org/wiki/Ephemeroptera"
+      },
+      "arrives": {
+        "title": "Virginia Tech: macroinvertebrate colonization in new experimental ponds",
+        "url": "https://vtechworks.lib.vt.edu/items/97208e3c-ba12-4ef2-bed1-369fa603392e",
+        "quote": "Diptera, primarily several genera of chironomids, were followed in colonizing the ponds by Coleoptera, Ephemeroptera, and odonata.",
+        "by": "air"
+      }
+    },
+    {
+      "id": "invertebrate_pond-snail",
+      "common_name": "Bladder Snail",
+      "short_name": "Pond Snail",
+      "latin_name": "Physella acuta",
+      "form": "mollusk",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "functional_description": "A small pond snail that scrapes algae off stems and stones. Sunfish and turtles crush it.",
+      "habitat": [
+        "pond",
+        "lake",
+        "marsh"
+      ],
+      "behavior": [
+        "aquatic"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Blasenschnecke_01.jpg",
+        "author": "Dat doris",
+        "source_url": "https://en.wikipedia.org/wiki/Physella_acuta"
+      },
+      "arrives": {
+        "title": "Planorbella snails in the western United States, 2020",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7390334/",
+        "quote": "Migratory waterfowl have long been proposed as long-distance dispersers of freshwater snails",
+        "by": "birds"
+      }
     }
   ]
 }

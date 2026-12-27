@@ -1,6 +1,7 @@
 import { MEADOW, POND, WATER } from '../../lib/water';
-import { leftDry, BEAVERS_DAM, BITE, damBuilders, likesDryGround, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, pondCost, RUNAWAY_BITE, wantBox, damKeepers, hasFawnHunter, isLasting, isMixed, plantKinds, MIX_KINDS } from '../../lib/game';
+import { leftDry, BEAVERS_DAM, BITE, damBuilders, likesDryGround, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, pondCost, RUNAWAY_BITE, wantBox, damKeepers, comersOf, neighborOf, hasFawnHunter, isLasting, isMixed, plantKinds, MIX_KINDS } from '../../lib/game';
 import { ACTION_STYLE } from './actionStyle';
+import { lackWords } from './lackWords';
 import { LearnMore } from './LearnMore';
 import type { LessonId } from '../../lib/lessons';
 import type { Species } from '../../types';
@@ -211,6 +212,20 @@ function tilesFor(board: Board, state: GameState): Tile[] {
         ...(priceOf(board, state, { type: 'dam' }) !== null ? [{ label: 'Raise the water', move: { type: 'dam' } as const }] : []),
         ...(priceOf(board, state, { type: 'drain' }) !== null ? [{ label: 'Let some out', move: { type: 'drain' } as const }] : []),
       ],
+    });
+  }
+  const { ready, waiting } = comersOf(board, state);
+  if (board.neighbors && ready.length + waiting.length > 0) {
+    const from = (id: string) => neighborOf(board, id)!.name.toLowerCase();
+    const [next] = ready.length > 0 ? ready : waiting;
+    const left = ready.length + waiting.length - 1;
+    tiles.push({
+      key: 'neighbors',
+      lesson: 'neighbors',
+      icon: neighborOf(board, next)!.icon,
+      title: 'From next door',
+      text: ready.length > 0 ? `${nameOf(board, next)} can come from ${from(next)}` : `${nameOf(board, next)}, from ${from(next)}, waits. ${lackWords(board, state, next)}`,
+      note: `Free, and takes no card${left > 0 ? `. ${left} more could follow` : ''}`,
     });
   }
   const damPrice = priceOf(board, state, { type: 'dam' });

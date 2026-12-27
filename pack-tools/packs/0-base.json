@@ -1839,6 +1839,21 @@
         {
           "id": "reptile_northern-map-turtle",
           "familiarity": "discovery"
+        },
+        {
+          "id": "plant_green-algae"
+        },
+        {
+          "id": "invertebrate_water-flea"
+        },
+        {
+          "id": "insect_midge"
+        },
+        {
+          "id": "insect_mayfly"
+        },
+        {
+          "id": "invertebrate_pond-snail"
         }
       ],
       "taxonomic_groups": [
@@ -2722,7 +2737,7 @@
       "name": "Beaver pond",
       "near": "in eastern Pennsylvania",
       "region": "northeast_pa",
-      "about": "Not one real pond, but species that live near Philadelphia: those of the Pennypack and Tinicum decks that belong in still water, marsh or meadow. Plants are those of wetlands (OBL or FACW) and of open ground, and animals those known from either. So both a pond and the meadow that follows it have their own life.",
+      "about": "Not one real pond, but species that live near Philadelphia: those of the Pennypack and Tinicum decks that belong in still water, marsh or meadow. Plants are those of wetlands (OBL or FACW) and of open ground, and animals those known from either. So both a pond and the meadow that follows it have their own life. Algae, midges, mayflies, water fleas and the bladder snail were added as the base of a pond's food chain: all are recorded in Pennsylvania on iNaturalist, though water fleas not in either place.",
       "source": "https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/beaver",
       "checked": "2026-12-26",
       "lands": [
@@ -2888,7 +2903,12 @@
         "plant_soft-rush",
         "plant_northern-blue-flag",
         "amphibian_pickerel-frog",
-        "reptile_pond-slider"
+        "reptile_pond-slider",
+        "plant_green-algae",
+        "invertebrate_water-flea",
+        "insect_midge",
+        "insect_mayfly",
+        "invertebrate_pond-snail"
       ],
       "added": [
         {
@@ -2900,6 +2920,41 @@
             "plant_northern-blue-flag",
             "amphibian_pickerel-frog",
             "reptile_pond-slider"
+          ]
+        },
+        {
+          "rules": 11,
+          "species": [
+            "plant_green-algae",
+            "invertebrate_water-flea",
+            "insect_midge",
+            "insect_mayfly",
+            "invertebrate_pond-snail"
+          ]
+        }
+      ],
+      "neighbors": [
+        {
+          "name": "The creek",
+          "icon": "🏞️",
+          "species": [
+            "fish_banded-killifish",
+            "fish_pumpkinseed",
+            "fish_redbreast-sunfish"
+          ]
+        },
+        {
+          "name": "Ponds nearby",
+          "icon": "💧",
+          "species": [
+            "plant_green-algae",
+            "plant_common-duckweed",
+            "invertebrate_water-flea",
+            "invertebrate_pond-snail",
+            "insect_midge",
+            "insect_mayfly",
+            "insect_common-whitetail",
+            "insect_eastern-pondhawk"
           ]
         }
       ]

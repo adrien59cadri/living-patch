@@ -109,6 +109,7 @@ export const FORM_ICONS: Record<string, string> = {
   mustelid: '🦦',
   shrew: '🐁',
   grass: '🌾',
+  algae: '🟢',
   vine: '🍃',
   amphibian: '🐸',
   reptile: '🐍',

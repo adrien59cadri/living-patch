@@ -47,6 +47,7 @@ const SHALLOWS = new Set(['streamside', 'wetland', 'swamp', 'wet_meadow', 'verna
 /** Plants go by their wetland rating, animals by where they are known to live. A creek still runs when the pond is gone */
 function kindOf({ form, habitat, wetland_rating: rating }: Species): keyof typeof FITS {
   const places: readonly string[] = habitat ?? [];
+  if (form === 'algae') return 'water';
   if (PLANT_FORMS.has(form)) {
     if (rating === 'OBL') return places.some(h => OPEN_WATER.has(h)) && !places.some(h => SHALLOWS.has(h)) ? 'water' : 'marsh';
     if (rating === 'FACW') return 'damp';

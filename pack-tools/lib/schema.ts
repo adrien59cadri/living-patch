@@ -132,6 +132,8 @@ export const TaxonSchema = z
     conservation_status: ConservationStatusSchema.optional(),
     /** The source that says it sometimes multiplies until it strips plants. In the game it runs wild without a hunter */
     outbreaks: EvidenceSchema.optional(),
+    /** How it travels to a pond by itself, and the source that says so. A deck's `neighbors` say where from */
+    arrives: EvidenceSchema.extend({ by: z.enum(['water', 'air', 'birds', 'stream']) }).strict().optional(),
     /** The source that says it takes nest boxes. For those that nest in holes they don't make, so not for woodpeckers */
     nest_boxes: EvidenceSchema.optional(),
   })
@@ -290,6 +292,8 @@ export const DeckSchema = z
     grazer: TaxonId,
     species: z.array(TaxonId).min(1),
     old_links: OldLinksSchema.optional(),
+    /** Places next to this one, and the species that come over from them by themselves, without a card. Each needs `arrives` */
+    neighbors: z.array(z.object({ name: z.string().min(1), icon: z.string().min(1), species: z.array(TaxonId).min(1) }).strict()).min(1).optional(),
     /** Species added since long games began. A game saved with rules before `rules` is dealt without them */
     added: z.array(z.object({ rules: z.number().int().positive(), species: z.array(TaxonId).min(1) }).strict()).optional(),
   })

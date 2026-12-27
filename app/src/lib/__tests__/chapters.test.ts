@@ -55,7 +55,7 @@ describe('chapters with goals', () => {
       const later = [...second.brings, ...third.brings];
       expect(later.length).toBeGreaterThan(5);
       expect(later.filter(id => early.includes(id))).toEqual([]);
-      const reach = [...early];
+      const reach = [...early, ...board.comers ?? []];
       for (const id of early) for (const need of board.needs.get(id) ?? []) expect(need.providers.some(p => reach.includes(p)), id).toBe(true);
       // What runs wild has something to hunt it from the start
       for (const id of early.filter(id => board.speciesById.get(id)!.outbreaks && board.hunters.has(id))) {

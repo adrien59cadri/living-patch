@@ -2,7 +2,7 @@
  * What is real behind each part of the game, for those who want to know. Every fact has a source that was
  * checked, and every lesson says what the game makes up. Shown only when asked for.
  */
-export type LessonId = 'deer' | 'invasive' | 'pest' | 'runaway' | 'flood' | 'drought' | 'dam_break' | 'blight' | 'volunteers' | 'pond' | 'dam' | 'boxes' | 'keystone' | 'foodweb';
+export type LessonId = 'deer' | 'invasive' | 'pest' | 'runaway' | 'flood' | 'drought' | 'dam_break' | 'blight' | 'volunteers' | 'neighbors' | 'pond' | 'dam' | 'boxes' | 'keystone' | 'foodweb';
 
 export interface Lesson {
   icon: string;
@@ -140,6 +140,24 @@ export const LESSONS: Record<LessonId, Lesson> = {
     real: ['People really do this: volunteers clear invasive plants and look after trees along the Pennypack.'],
     game: 'Effort stands for time, money and hands. The numbers are game rules.',
     sources: [{ title: '6abc: volunteers on the Pennypack', url: 'https://6abc.com/post/earth-day-trees-nature-forest/10495848/' }],
+  },
+  neighbors: {
+    icon: '🏞️',
+    title: 'Life that comes by itself',
+    real: [
+      'In new ponds in Virginia, midges came first. Beetles, mayflies and dragonflies followed. Nobody put them there.',
+      'Water birds carry duckweed from pond to pond between their feathers. They may carry snails and the eggs of water fleas too, though how often is not known.',
+      'Fish need a way in. At beaver ponds in Minnesota there were fewer fish, of fewer kinds, where rock kept them from swimming up from the lake.',
+      'So a place depends on what lives next door. What no neighbor has must be brought.',
+    ],
+    game: 'One species comes at the end of a turn, as soon as there is water and food for it. That pace, and how many come, are game rules. Which species live next door is our choice for this place, not a survey.',
+    sources: [
+      { title: 'Virginia Tech: small animals in new ponds', url: 'https://vtechworks.lib.vt.edu/items/97208e3c-ba12-4ef2-bed1-369fa603392e' },
+      { title: 'Penn State Extension: duckweed and watermeal', url: 'https://extension.psu.edu/duckweed-and-watermeal' },
+      { title: 'USGS: fish across land shaped by beavers', url: 'https://pubs.usgs.gov/publication/70022221' },
+      { title: 'Hessen and others, 2019: zooplankton and birds', url: 'https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2019.00074/full' },
+      { title: 'Planorbella snails in the western United States, 2020', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7390334/' },
+    ],
   },
   boxes: {
     icon: '🪺',

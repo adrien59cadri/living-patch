@@ -52,3 +52,17 @@ describe('the beaver tile', () => {
     expect(screen.getByText('It left: its last food went')).toBeInTheDocument();
   });
 });
+
+describe('the tile for what comes from next door', () => {
+  const board = longGameIn(decks.find(d => d.id === 'beaver_pond')!, species, symbiosis, 'a')!;
+  const start = startGame(board);
+  const show = (state: GameState) => render(<Land board={board} state={state} onMove={() => {}} only={['neighbors']} />);
+
+  it('names who can come, or what the first still lacks', () => {
+    const { unmount } = show(start);
+    expect(screen.getByText(/can come from (ponds nearby|the creek)/)).toBeInTheDocument();
+    unmount();
+    show({ ...start, patch: [], water: 0 });
+    expect(screen.getByText(/waits\. (Needs|More food)/)).toBeInTheDocument();
+  });
+});

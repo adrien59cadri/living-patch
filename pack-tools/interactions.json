@@ -27236,6 +27236,426 @@
           "quote": "Additional prey types are crayfish and beetles"
         }
       ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "invertebrate_water-flea",
+      "targets": [
+        "plant_green-algae"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Water fleas strain tiny algae out of the water.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Wikipedia: Daphnia",
+          "url": "https://en.wikipedia.org/wiki/Daphnia",
+          "quote": "ingesting mainly unicellular algae and various sorts of organic detritus"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "insect_midge",
+      "targets": [
+        "plant_green-algae"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "The larvae of some midges live on algae. Many others eat dead plant matter.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Chironomidae",
+          "url": "https://animaldiversity.org/accounts/Chironomidae/",
+          "quote": "some species are herbivores, specialize in feeding on algae"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "insect_mayfly",
+      "targets": [
+        "plant_green-algae"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Young mayflies graze on algae.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Missouri Department of Conservation: Mayflies",
+          "url": "https://mdc.mo.gov/discover-nature/field-guide/mayflies",
+          "quote": "eating algae and other small plants"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "invertebrate_pond-snail",
+      "targets": [
+        "plant_green-algae"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Bladder snails scrape algae off what grows and lies in the water.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Wikipedia: Physella acuta",
+          "url": "https://en.wikipedia.org/wiki/Physella_acuta",
+          "quote": "Their diet consists of algae and organic detritus"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "amphibian_green-frog",
+      "targets": [
+        "plant_green-algae"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Green Frog tadpoles eat algae.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Green Frog",
+          "url": "https://animaldiversity.org/accounts/Lithobates_clamitans/",
+          "quote": "Tadpoles mainly eat diatoms, but also eat other algae"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "amphibian_american-bullfrog",
+      "targets": [
+        "plant_green-algae"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "American Bullfrog tadpoles eat mainly algae.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Virginia Herpetological Society: American Bullfrog",
+          "url": "https://www.virginiaherpetologicalsociety.com/amphibians/frogsandtoads/american-bullfrog/index.php",
+          "quote": "The diet of larvae consists mainly of algae"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "insect_common-whitetail",
+      "targets": [
+        "insect_mayfly"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Young Common Whitetails hunt mayfly larvae under water.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Wikipedia: Common whitetail",
+          "url": "https://en.wikipedia.org/wiki/Common_whitetail",
+          "quote": "They feed on aquatic invertebrates such as mayfly larvae and small crayfish"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "insect_eastern-pondhawk",
+      "targets": [
+        "insect_mayfly"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Young dragonflies hunt mayfly larvae. The source is about dragonflies as a whole.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "NC State: Odonata",
+          "url": "https://genent.cals.ncsu.edu/insect-identification/order-odonata/",
+          "quote": "feed opportunistically on other forms of aquatic life including mayfly naiads, small crustaceans, annelids, and mollusks"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "insect_eastern-pondhawk",
+      "targets": [
+        "invertebrate_water-flea"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Young dragonflies hunt small crustaceans. The source is about dragonflies as a whole.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "NC State: Odonata",
+          "url": "https://genent.cals.ncsu.edu/insect-identification/order-odonata/",
+          "quote": "feed opportunistically on other forms of aquatic life including mayfly naiads, small crustaceans, annelids, and mollusks"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_banded-killifish",
+      "targets": [
+        "insect_midge"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "critical",
+      "notes": "Banded Killifish eat insects and their young; the source does not name midges.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Wikipedia: Banded killifish",
+          "url": "https://en.wikipedia.org/wiki/Banded_killifish",
+          "quote": "The adults feed on a variety of items such as insects"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_banded-killifish",
+      "targets": [
+        "invertebrate_water-flea"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "critical",
+      "notes": "Banded Killifish eat small crustaceans; the source does not name water fleas.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Wikipedia: Banded killifish",
+          "url": "https://en.wikipedia.org/wiki/Banded_killifish",
+          "quote": "and other small crustaceans"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_pumpkinseed",
+      "targets": [
+        "invertebrate_pond-snail"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Pumpkinseeds crush and eat snails; the source does not name this one.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Pumpkinseed",
+          "url": "https://animaldiversity.org/accounts/Lepomis_gibbosus/",
+          "quote": "insects, insect larvae, mollusks, snails, crustaceans, leeches, and small fish"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_pumpkinseed",
+      "targets": [
+        "insect_midge"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Pumpkinseeds eat insect larvae; the source does not name midges.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Pumpkinseed",
+          "url": "https://animaldiversity.org/accounts/Lepomis_gibbosus/",
+          "quote": "insects, insect larvae, mollusks, snails, crustaceans, leeches, and small fish"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_redbreast-sunfish",
+      "targets": [
+        "insect_mayfly"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Mayflies are a large part of what Redbreast Sunfish eat.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Wikipedia: Redbreast sunfish",
+          "url": "https://en.wikipedia.org/wiki/Redbreast_sunfish",
+          "quote": "Mayflies, small fish, and dragonfly larvae consist of the majority of the sunfish's diet"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_white-sucker",
+      "targets": [
+        "insect_midge"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "White Suckers eat midge larvae off the bottom.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: White Sucker",
+          "url": "https://animaldiversity.org/accounts/Catostomus_commersonii/",
+          "quote": "chironomid larvae, mayflies"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_white-sucker",
+      "targets": [
+        "insect_mayfly"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "White Suckers eat young mayflies.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: White Sucker",
+          "url": "https://animaldiversity.org/accounts/Catostomus_commersonii/",
+          "quote": "chironomid larvae, mayflies"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_tree-swallow",
+      "targets": [
+        "insect_mayfly"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Tree Swallows catch mayflies over water.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Tree Swallow",
+          "url": "https://animaldiversity.org/accounts/Tachycineta_bicolor/",
+          "quote": "are also common prey"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_tree-swallow",
+      "targets": [
+        "insect_midge"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Tree Swallows live mainly on flies; the source does not name midges.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Tree Swallow",
+          "url": "https://animaldiversity.org/accounts/Tachycineta_bicolor/",
+          "quote": "Swallows feed from dawn until dusk, mainly on"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "reptile_common-musk-turtle",
+      "targets": [
+        "invertebrate_pond-snail"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Common Musk Turtles eat mollusks; the source does not name this snail.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Common Musk Turtle",
+          "url": "https://animaldiversity.org/accounts/Sternotherus_odoratus/",
+          "quote": "They also eat mollusks"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_mallard",
+      "targets": [
+        "invertebrate_pond-snail"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Mallards eat snails; the source does not name this one.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Mallard",
+          "url": "https://animaldiversity.org/accounts/Anas_platyrhynchos/",
+          "quote": "insects, worms, gastropods"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "insect_common-whitetail",
+      "targets": [
+        "insect_midge"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Young Common Whitetails hunt small water animals; the source does not name midges.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Wikipedia: Common whitetail",
+          "url": "https://en.wikipedia.org/wiki/Common_whitetail",
+          "quote": "They feed on aquatic invertebrates such as mayfly larvae and small crayfish"
+        }
+      ]
     }
   ]
 }

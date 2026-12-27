@@ -77,6 +77,8 @@ export const FORM_DESCRIPTIONS: Record<Form, string> = {
     'Native flowering plants that attract pollinators and provide nectar and seeds. Color and diversity of the meadow; foundation of food webs.',
   grass:
     'Grasses and grass-like plants. They hold the soil, and shelter insects and ground-nesting birds.',
+  algae:
+    'Simple green life without roots, stems or leaves. The base of the food chain in ponds and lakes.',
   butterfly:
     'Winged insects with complete life cycles (egg, caterpillar, chrysalis, adult). Adults pollinate flowers; caterpillars are food for birds. Indicators of ecosystem health.',
   moth:
