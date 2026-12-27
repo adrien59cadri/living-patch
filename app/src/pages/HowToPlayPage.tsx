@@ -3,7 +3,7 @@ import { HANDS_OFF, STILL_HERE } from '../lib/chapters';
 import { Link } from 'react-router-dom';
 import {
   AWAY_COST, BITE, COMES_AT, COMES_AT_AWAY, COME_AT_ONCE, COST_PER_STEP, COVER_POINTS, CULL_COST, CULL_SIZE, DECK_SIZE, DRIVES_PEST_OUT, EATERS_PER_MEAL, EFFORT_PER_TURN, FENCE_COST, FOOD_EACH,
-  HELD_BONUS, HERD_EATS, HUNT_COST, HUNT_KEEPS, KEYSTONE_LINKS, LIVING_BANK, LONG_DECK_SIZE, LONG_INVADER_EVERY, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, BOX_COST, BEAVERS_DAM, RAISE_COST, DRAIN_COST, DAM_COST, DAM_HOLDS, MEND_COST, ROOM_TOO_WET, HOLES_HOLD, CHAPTER_POND_COST, CREW_COST, DEER_FENCE_COST, NURSERY_COST, NURSERY_GROWS, NEW_WISH_COST, STANDS_AFTER, STANDS_WITH, MIN_CHOICES, MOST_COVER, NEARBY, NEW_ANIMALS, NEW_PLANTS,
+  HELD_BONUS, HERD_EATS, HUNT_COST, HUNT_KEEPS, KEYSTONE_LINKS, LASTING_COST, LIVING_BANK, MIX_KINDS, LONG_DECK_SIZE, LONG_INVADER_EVERY, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, BOX_COST, BEAVERS_DAM, RAISE_COST, DRAIN_COST, DAM_COST, ROOM_TOO_WET, HOLES_HOLD, CHAPTER_POND_COST, CREW_COST, DEER_FENCE_COST, NURSERY_COST, NURSERY_GROWS, NEW_WISH_COST, STANDS_AFTER, STANDS_WITH, MIN_CHOICES, MOST_COVER, NEARBY, NEW_ANIMALS, NEW_PLANTS,
   PILLAR_BONUS, PILLAR_LINKS, PROTECT_COST, REGROWS_AFTER, ROOM, ROOM_AWAY, ROW_SIZE, RUNAWAY_AT, RUNAWAY_BITE, STARTING_EFFORT, STEP_POINTS, SWAP_COST, THREATENED_BONUS, THRIVING_AT,
   THRIVING_BONUS, TURNS, VOLUNTEER_COST, WALL_COST, WALL_TURNS, WILD_EFFORT_PER_TURN, WISH_BONUS,
 } from '../lib/game';
@@ -104,11 +104,11 @@ export default function HowToPlayPage() {
           </p>
           <p>
             <strong>Dams</strong> make the ground wet. Life of wet ground then feels at home and a drought does no harm, but plants of dry ground have room for only {ROOM_TOO_WET}. {BEAVERS_DAM} beavers
-            build a dam by themselves and keep it up. In chapter 2 you can build one for {DAM_COST} effort. It washes out after {DAM_HOLDS} turns unless you mend it for {MEND_COST}. There is no dam in the marsh.
+            build a dam by themselves and keep it up. In chapter 2 you can build one for {DAM_COST} effort. It holds for good. There is no dam in the marsh.
           </p>
           <p>
             <strong>The Beaver pond</strong> is a place of its own. You start behind an old dam, and the land can go from pond to marsh, wet meadow and meadow. If the dam breaks, most of the
-            water leaves at once, and pond life with it. {BEAVERS_DAM} beavers mend it by themselves and raise the water again, so keep them fed. Without them you can mend it, raise the water a step for {RAISE_COST}, or
+            water leaves at once, and pond life with it. In a long game one beaver mends it, and {BEAVERS_DAM} raise the water again, so keep them fed. Without them you can mend it, raise the water a step for {RAISE_COST}, or
             let it out a step at a time for {DRAIN_COST} and grow a meadow instead.
           </p>
         </Mode>
@@ -181,8 +181,8 @@ export default function HowToPlayPage() {
         <List>
           <li>
             🦌 <strong>Deer</strong> breed faster the more there are. From {HERD_EATS[0]} they eat {BITE} of a plant each turn, from {HERD_EATS[1]} from two plants, starting with those
-            they like best. Reduce the herd by {CULL_SIZE} for {CULL_COST}, or tap a plant to fence it for {FENCE_COST}. A brush wall ({WALL_COST}) keeps them off everything
-            for {WALL_TURNS} turns. A yearly hunt ({HUNT_COST}) takes deer every turn until {HUNT_KEEPS} are left. In a long game it waits for chapter 2, unless animals come by themselves.
+            they like best. Reduce the herd by {CULL_SIZE} for {CULL_COST}, or tap a plant to fence it for {FENCE_COST}. In a daily patch a brush wall ({WALL_COST}) keeps them off everything
+            for {WALL_TURNS} turns. In a long game a coyote, black bear or bobcat eats fawns, and the herd grows half as fast. A yearly hunt ({HUNT_COST}) takes deer every turn until {HUNT_KEEPS} are left. In a long game it waits for chapter 2, unless animals come by themselves.
           </li>
           <li>
             🌿 <strong>Invasive plants</strong> smother certain plants and spread each turn, up to {MOST_COVER} steps. The longer you wait, the more it takes to pull them out. A pulled plant is back
@@ -193,7 +193,8 @@ export default function HowToPlayPage() {
             them, {DRIVES_PEST_OUT} drive them out. Without their tree they never settle.
           </li>
           <li>
-            <strong>Setbacks</strong> are announced from the start. You can get ready for a flood, a drought or a dam break for {PROTECT_COST}. Against a flood you can instead plant a living
+            <strong>Setbacks</strong> are announced from the start. You can get ready for a flood, a drought or a dam break for {PROTECT_COST}, one time. In a long game it costs {LASTING_COST} and lasts for good.
+            There, {MIX_KINDS} kinds of plants or more also halve what a blight takes. Against a flood you can instead plant a living
             bank: {LIVING_BANK} kinds of streamside trees or shrubs, such as black willow or buttonbush.
             <ul className="mt-1 space-y-1">
               {Object.values(SETBACKS).map(({ id, icon, name, does }) => <li key={id}>{icon} <strong>{name}</strong>: {does}.</li>)}

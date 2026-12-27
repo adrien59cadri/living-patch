@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { longGameIn, puzzleIn } from '../decks';
-import { BEAVERS_DAM, BEAVERS_RAISE_EVERY, DRAIN_COST, MIN_CHOICES, NEW_ANIMALS, RAISE_COST, ROOM_TOO_WET, STANDS_WITH, canLive, groundNote, isAtHome, leftDry, plantsAtRisk, play, priceOf, replay, roomFor, setbackOf, standsAtNow, startGame } from '../game';
+import { BEAVERS_DAM, BEAVERS_RAISE_EVERY, DRAIN_COST, MIN_CHOICES, RAISE_COST, ROOM_TOO_WET, STANDS_WITH, canLive, groundNote, isAtHome, leftDry, plantsAtRisk, play, priceOf, replay, roomFor, setbackOf, standsAtNow, startGame } from '../game';
 import type { GameState, Move } from '../game';
 import { MARSH, MEADOW, POND, WET_MEADOW, fitAt } from '../water';
 
@@ -73,8 +73,10 @@ describe('a dam break', () => {
     const state = withThese([LILY], BEAVERS_DAM);
     expect(plantsAtRisk(board, state.patch, setbackOf(board, state).setback)).toEqual([]);
     for (const type of ['protect', 'dam', 'drain'] as const) expect(priceOf(board, state, { type })).toBeNull();
-    const few = withThese([LILY], NEW_ANIMALS);
-    expect(priceOf(board, few, { type: 'protect' })).not.toBeNull();
+    // One is enough to mend it, and with none it is up to the player
+    const one = withThese([LILY], 1);
+    expect(plantsAtRisk(board, one.patch, setbackOf(board, one).setback)).toEqual([]);
+    expect(priceOf(board, withThese([LILY]), { type: 'protect' })).not.toBeNull();
     // They raise the water again, a step at a time
     let low: GameState = { ...state, water: MEADOW, patch: state.patch.filter(id => id !== LILY) };
     for (let i = 0; i < BEAVERS_RAISE_EVERY; i++) low = end({ ...low, herd: 0, cover: {} });

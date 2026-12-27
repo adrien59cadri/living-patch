@@ -49,7 +49,15 @@ describe('a dam', () => {
     expect(wet.count[dry]).toBeGreaterThanOrEqual(ROOM_TOO_WET);
   });
 
-  it('washes out unless it is mended', () => {
+  it('holds for good once built', () => {
+    let wet = dam(board, later(board));
+    for (let i = 0; i < 2 * DAM_HOLDS; i++) wet = end(board, { ...wet, herd: 0, cover: {} });
+    expect(isWet(wet)).toBe(true);
+    expect(priceOf(board, { ...wet, effort: 60 }, { type: 'dam' })).toBeNull();
+  });
+
+  it('washed out unless mended, in games begun before rules 9', () => {
+    const board = longGameIn(deck, species, symbiosis, boards.find(b => b.setting.id === 'woods')!.seed, 8)!;
     const state = later(board);
     let wet = dam(board, state);
     expect(priceOf(board, wet, { type: 'dam' })).toBeNull();
