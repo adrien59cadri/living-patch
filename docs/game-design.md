@@ -12,6 +12,7 @@ Players rebuild a patch of the Pennypack Creek valley, near Philadelphia. They s
 - **Mostly familiar, with a few discoveries.** A game full of unknown names is hard to follow; one without any teaches nothing new.
 - **Learn before you commit.** Every card can be read in full for free.
 - **Looking after the land is half the game.** Restoration is mostly managing deer and invaders, so adding species alone should do badly.
+- **Nature's way first, and lasting over repeated.** Where an animal or a planting can do a job, offer that before anything built or done by hand. What is built or bought should last for good, or a long time, not need doing again. (Adrien, December 2026. Daily patches, 16 turns long, keep their short-term moves.)
 - **Dangers are announced, answers are not.** Players see what is about to be harmed. They see who would leave, and points only after they act. What was possible is shown at the end, so a patch is worth playing again.
 
 ## The loop
@@ -117,12 +118,12 @@ The same rules on new land, without a last turn. It is for playing longer with s
 - **Nest boxes** (games begun with `LONG_RULES` 4): a species that nests in holes and takes boxes (`nest_boxes` in the data, each with its source) stops at 6 of its kind. Boxes cost 4, once per species, and then only food limits it. They also stand in for the woodpecker a wood duck needs, and stay up if the bird is lost. This follows studies in which boxes raised the number of nests, but not for every species, and food or habitat then set the limit [K28, K29].
 - **Boxes are a small choice, not a way to spend late effort.** In 7 simulated games of 120 turns with and without them, a careful player bought 1 to 5, had 1 to 7 more thriving species, and gained 2 to 14 points.
 - **Sourced links only** (games begun with `LONG_RULES` 6): 29 links without a source are gone. A saved game is played again from its moves, so any changed link can spoil it. Older games therefore keep the links they began with (`old_links` in a deck).
-- **Dams** (games begun with `LONG_RULES` 5): a dam makes the ground wet. Life of wet ground feels at home, what was not dealt joins the pile, and a drought does no harm. Plants of dry ground (`wetland_rating` FACU or UPL) have room for only 6. From 4 beavers on, they build one by themselves in any chapter and keep it up, which the land row announces. In chapter 2 the player can build one for 15 effort. It holds 12 turns, and mending costs 6. Why: every other move only helps, and this one has losers too.
+- **Dams** (games begun with `LONG_RULES` 5): a dam makes the ground wet. Life of wet ground feels at home, what was not dealt joins the pile, and a drought does no harm. Plants of dry ground (`wetland_rating` FACU or UPL) have room for only 6. From 4 beavers on, they build one by themselves in any chapter and keep it up, which the land row announces. In chapter 2 the player can build one for 15 effort. It holds for good (`LONG_RULES` 9; before that it held 12 turns, and mending cost 6). Why a dam at all: every other move only helps, and this one has losers too.
 - **Not in the marsh**, which has no creek to dam, and in Let them come only since `LONG_RULES` 8.
 - **The Beaver pond** (deck `beaver_pond`, land `beaver_pond`, rules in `water.ts`): the game starts behind an old dam, and `state.water` goes from 3 (pond) through marsh and wet meadow to 0 (meadow).
   - **Who fits where** comes from the data. Plants go by `wetland_rating`, and OBL plants that only live in open water count as water plants. Fish that also live in streams stay on in the creek, others need the pond. Animals known only from still water and wetland leave when it is a meadow. Where the ground is wrong there is room for 6, and where there is none the species goes. It can come back.
   - **The dam break** is a setback of this land. A full pond becomes a wet meadow at once, and later a meadow. The Pennsylvania Game Commission says an abandoned dam gives way after the thaw or long rain, "Most of the pond water drains off, leaving an open area", and that grass comes first and shrubs later ([beaver profile](https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/beaver)). An [Alabama pond](https://twe.as.ua.edu/?p=15) was a rush meadow within a year. We found no eastern study that counts what grows, so what appears here is not a forecast.
-  - **From 4 beavers on**, they mend every break and raise the water a step every 3 turns. With fewer, the player can mend the dam, and in a long game raise the water a step for 10 or let it out a step for 3. Letting it out by hand is gentler than a break: marsh comes first, so fewer species go at once.
+  - **One beaver mends every break** (`LONG_RULES` 9), and from 4 on they also raise the water a step every 3 turns. With fewer, the player can mend the dam, and in a long game raise the water a step for 10 or let it out a step for 3. Letting it out by hand is gentler than a break: marsh comes first, so fewer species go at once.
   - **Chapter 1** counts only species that can live there with the water there is, or a meadow could never reach it (70 of 90 can live there).
   - **In 12 simulated long games** of 100 turns (run before the dam break was made the first setback of every long game), chapter 1 ended at turn 40 to 53 on either land. With beavers all 90 species lived there and it scored 705 to 781; mending without them gave 472 to 552, and the meadow 395 to 468. So the pond with beavers is the richer patch, and the meadow is a valid place to end up, not the best score.
 - **In 7 simulated Pennypack games** of 120 turns, beavers dammed the creek in the 4 that had them. In the 3 others a player who built one had 20 to 23 more species and about 250 more points, but 3 to 6 fewer thriving. Spare effort at turn 90 fell in all three, and stayed high at turn 120.
@@ -173,6 +174,21 @@ On about a third of the days, one of the two invaders is an insect that kills tr
 
 **Where the facts come from**: a pest is an invasive animal with a `suppresses` link to a plant, each with a source. Spongy moth on oaks from [Penn State Extension](https://extension.psu.edu/spongy-moth-impacts-to-oak-forests-in-pennsylvania), and the adelgid from [Pennsylvania DCNR](https://www.pa.gov/agencies/dcnr/conservation/forests-and-tree/insects-and-diseases/hemlock-woolly-adelgid.html). **Spotted lanternfly is left out**: it has been seen to kill [only grapevines, tree of heaven and black walnut saplings](https://extension.psu.edu/spotted-lanternfly-frequently-asked-questions), not the maples and cherries it feeds on here. **Simplified**: birds keep spongy moth low, but [do not stop an outbreak](https://webarchive.library.unt.edu/web/20130216084233/http:/na.fs.fed.us/wv/eis/info_bulletins/info_bull3.pdf), and woodpeckers alone [may not control ash borers](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3857315/).
 
+## Nature's way, and lasting (`LONG_RULES` 9)
+In a long game, also where animals come by themselves:
+
+| Trouble | Nature's way | What is bought |
+|---|---|---|
+| Deer | A coyote, black bear or bobcat in the patch halves how fast the herd grows | Cull, plant fence, yearly hunt, deer fence. **No brush wall** |
+| Flood | A living bank | Logs: 8, for good |
+| Drought | Beaver water | Stored water: 8, for good |
+| Blight | 20 kinds of plants or more: it takes half of one plant, not all of it | Nothing |
+| Dam | One beaver keeps it up | The player's dam holds for good |
+| Invaders | Plants take their place. With none left to add, a pulled one stays gone | Pulling, trained volunteers |
+
+- **Fawns**: in central Pennsylvania predators were 46% of fawn deaths, mostly black bears and coyotes ([USGS](https://pubs.usgs.gov/publication/70027090)). The [Game Commission](https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/white-tailed-deer/predation-and-deer-population) finds no sign that they shrink the herd. So the game slows it and never lowers it. Half is a game number.
+- **Mixed plants**: in a grassland experiment, leaf fungi took almost three times as much of single-species plots as of plots with 24 ([Mitchell and others 2002](https://doi.org/10.1890/0012-9658(2002)083[1713:EOGPSD]2.0.CO;2), abstract). It is grassland and leaf fungi, not trees, and the game's 20 kinds and half are game numbers.
+
 ## Setbacks
 Each patch has one, late in the game, on top of the deer and the invaders. It is announced from the first turn, and plants at risk are marked.
 
@@ -182,7 +198,7 @@ Each patch has one, late in the game, on top of the deer and the invaders. It is
 | Flood | creek | Plants that don't grow by water | Creekside plants, or logs to hold the bank |
 | Drought | everywhere | Plants that only grow on wet ground | Plants that also grow elsewhere, or stored water |
 
-- **Protecting costs 3 effort and gives up the 10-point bonus.** It is the safe choice; a patch that holds by itself is the better one.
+- **Protecting costs 3 effort and gives up the 10-point bonus.** It is the safe choice; a patch that holds by itself is the better one. In a long game since `LONG_RULES` 9 it costs 8 and lasts.
 - Animals are never hit directly. They leave when what they need is gone.
 - **A living bank stops any flood**: three kinds of trees or shrubs marked `holds_banks`. There is nothing to buy, the 10-point bonus is kept, and in the long game it works every time. So there are two answers to a flood: logs now, or planting ahead.
 

@@ -120,6 +120,8 @@ export const TaxonSchema = z
     holds_banks: z.boolean().optional(),
     /** An animal that dams streams. In the game, enough of them wet the ground */
     builds_dams: z.literal(true).optional(),
+    /** Eats deer fawns: with one here the game's herd grows more slowly */
+    hunts_fawns: z.literal(true).optional(),
     latin_name: z.string().min(1),
     form: FormSchema,
     diet: listOf(word(keysOf(DIETS), replacements(DIETS))).optional(),

@@ -3263,6 +3263,7 @@
     {
       "id": "mammal_black-bear",
       "common_name": "American Black Bear",
+      "hunts_fawns": true,
       "latin_name": "Ursus americanus",
       "form": "mammal",
       "diet": [
@@ -3339,6 +3340,7 @@
         "mammal_coyote"
       ],
       "common_name": "Coyote",
+      "hunts_fawns": true,
       "latin_name": "Canis latrans",
       "form": "mammal",
       "diet": [
@@ -7713,6 +7715,7 @@
     {
       "id": "mammal_bobcat",
       "common_name": "Bobcat",
+      "hunts_fawns": true,
       "latin_name": "Lynx rufus",
       "form": "felid",
       "diet": [
