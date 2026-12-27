@@ -1941,6 +1941,45 @@
         {
           "id": "plant_oxeye-sunflower",
           "functional_description": "Sunny native wildflower that blooms for much of the summer. Bees and butterflies visit it, and birds may eat the seeds."
+        },
+        {
+          "id": "bird_sharp-shinned-hawk",
+          "season": [
+            "fall",
+            "winter",
+            "spring"
+          ],
+          "functional_description": "The smallest of the bird-hunting hawks, a regular visitor to gardens with bird feeders. Around Philadelphia it is seen from fall to spring and is rare in summer."
+        },
+        {
+          "id": "bird_merlin",
+          "season": [
+            "fall",
+            "winter",
+            "spring"
+          ]
+        },
+        {
+          "id": "bird_northern-saw-whet-owl",
+          "season": [
+            "fall",
+            "winter"
+          ],
+          "familiarity": "discovery"
+        },
+        {
+          "id": "reptile_eastern-milksnake",
+          "familiarity": "discovery"
+        },
+        {
+          "id": "mammal_brown-rat",
+          "familiarity": "familiar",
+          "status": "i"
+        },
+        {
+          "id": "mammal_house-mouse",
+          "familiarity": "familiar",
+          "status": "nnna"
         }
       ],
       "taxonomic_groups": [
@@ -2424,7 +2463,10 @@
         "amphibian_pickerel-frog",
         "amphibian_fowlers-toad",
         "reptile_pond-slider",
-        "reptile_northern-map-turtle"
+        "reptile_northern-map-turtle",
+        "bird_sharp-shinned-hawk",
+        "bird_merlin",
+        "reptile_eastern-milksnake"
       ],
       "old_links": [
         {
@@ -2615,6 +2657,28 @@
           "not_yet": [
             "mammal_meadow-vole eats_plant plant_little-bluestem,plant_goldenrod,plant_common-violet"
           ]
+        },
+        {
+          "until_rules": 16,
+          "links": [],
+          "not_yet": [
+            "mammal_raccoon eats reptile_common-snapping-turtle",
+            "mammal_striped-skunk eats reptile_common-snapping-turtle",
+            "mammal_red-fox eats reptile_common-snapping-turtle",
+            "bird_american-crow eats reptile_common-snapping-turtle",
+            "bird_great-blue-heron eats reptile_common-snapping-turtle",
+            "amphibian_american-bullfrog eats reptile_common-snapping-turtle",
+            "mammal_raccoon eats reptile_eastern-box-turtle",
+            "mammal_striped-skunk eats reptile_eastern-box-turtle",
+            "bird_american-crow eats reptile_eastern-box-turtle",
+            "mammal_raccoon eats reptile_northern-map-turtle",
+            "mammal_striped-skunk eats reptile_northern-map-turtle",
+            "mammal_red-fox eats reptile_northern-map-turtle",
+            "bird_american-crow eats reptile_northern-map-turtle",
+            "mammal_raccoon eats reptile_pond-slider",
+            "mammal_virginia-opossum eats reptile_pond-slider",
+            "reptile_rat-snake eats mammal_white-footed-mouse,mammal_meadow-vole"
+          ]
         }
       ],
       "added": [
@@ -2629,6 +2693,14 @@
             "amphibian_fowlers-toad",
             "reptile_pond-slider",
             "reptile_northern-map-turtle"
+          ]
+        },
+        {
+          "rules": 17,
+          "species": [
+            "bird_sharp-shinned-hawk",
+            "bird_merlin",
+            "reptile_eastern-milksnake"
           ]
         }
       ],
@@ -2780,7 +2852,12 @@
         "plant_northern-blue-flag",
         "reptile_pond-slider",
         "insect_midge",
-        "plant_green-algae"
+        "plant_green-algae",
+        "bird_sharp-shinned-hawk",
+        "bird_merlin",
+        "bird_northern-saw-whet-owl",
+        "reptile_rat-snake",
+        "reptile_black-racer"
       ],
       "old_links": [
         {
@@ -2830,6 +2907,20 @@
           "not_yet": [
             "mammal_meadow-vole eats_plant plant_little-bluestem,plant_goldenrod,plant_common-violet"
           ]
+        },
+        {
+          "until_rules": 16,
+          "links": [],
+          "not_yet": [
+            "mammal_raccoon eats reptile_common-snapping-turtle",
+            "mammal_striped-skunk eats reptile_common-snapping-turtle",
+            "mammal_red-fox eats reptile_common-snapping-turtle",
+            "bird_american-crow eats reptile_common-snapping-turtle",
+            "bird_great-blue-heron eats reptile_common-snapping-turtle",
+            "amphibian_american-bullfrog eats reptile_common-snapping-turtle",
+            "mammal_raccoon eats reptile_pond-slider",
+            "mammal_virginia-opossum eats reptile_pond-slider"
+          ]
         }
       ],
       "added": [
@@ -2846,6 +2937,16 @@
             "plant_soft-rush",
             "plant_northern-blue-flag",
             "reptile_pond-slider"
+          ]
+        },
+        {
+          "rules": 17,
+          "species": [
+            "bird_sharp-shinned-hawk",
+            "bird_merlin",
+            "bird_northern-saw-whet-owl",
+            "reptile_rat-snake",
+            "reptile_black-racer"
           ]
         }
       ],
@@ -3093,6 +3194,23 @@
           "not_yet": [
             "mammal_meadow-vole eats_plant plant_little-bluestem,plant_goldenrod,plant_common-violet"
           ]
+        },
+        {
+          "until_rules": 16,
+          "links": [],
+          "not_yet": [
+            "mammal_raccoon eats reptile_common-snapping-turtle",
+            "mammal_striped-skunk eats reptile_common-snapping-turtle",
+            "mammal_red-fox eats reptile_common-snapping-turtle",
+            "bird_american-crow eats reptile_common-snapping-turtle",
+            "bird_great-blue-heron eats reptile_common-snapping-turtle",
+            "amphibian_american-bullfrog eats reptile_common-snapping-turtle",
+            "mammal_raccoon eats reptile_eastern-box-turtle",
+            "mammal_striped-skunk eats reptile_eastern-box-turtle",
+            "bird_american-crow eats reptile_eastern-box-turtle",
+            "mammal_raccoon eats reptile_pond-slider",
+            "mammal_virginia-opossum eats reptile_pond-slider"
+          ]
         }
       ],
       "map_spot": [
@@ -3235,7 +3353,9 @@
         "plant_new-york-ironweed",
         "plant_partridge-pea",
         "plant_common-evening-primrose",
-        "plant_oxeye-sunflower"
+        "plant_oxeye-sunflower",
+        "bird_merlin",
+        "reptile_eastern-milksnake"
       ],
       "map_spot": [
         1,
@@ -3254,6 +3374,24 @@
             "plant_partridge-pea",
             "plant_common-evening-primrose",
             "plant_oxeye-sunflower"
+          ]
+        },
+        {
+          "rules": 17,
+          "species": [
+            "bird_merlin",
+            "reptile_eastern-milksnake"
+          ]
+        }
+      ],
+      "old_links": [
+        {
+          "until_rules": 16,
+          "links": [],
+          "not_yet": [
+            "mammal_striped-skunk eats reptile_eastern-box-turtle",
+            "bird_american-crow eats reptile_eastern-box-turtle",
+            "reptile_black-racer eats mammal_white-footed-mouse,mammal_meadow-vole"
           ]
         }
       ]
@@ -3492,7 +3630,9 @@
         "plant_common-ivy",
         "mammal_meadow-vole",
         "mammal_woodland-vole",
-        "plant_oxeye-sunflower"
+        "plant_oxeye-sunflower",
+        "bird_sharp-shinned-hawk",
+        "reptile_eastern-milksnake"
       ],
       "begins_with": {
         "species": [
@@ -3517,6 +3657,36 @@
       "map_spot": [
         2,
         0
+      ],
+      "old_links": [
+        {
+          "until_rules": 16,
+          "links": [],
+          "not_yet": [
+            "mammal_raccoon eats reptile_common-snapping-turtle",
+            "mammal_striped-skunk eats reptile_common-snapping-turtle",
+            "mammal_red-fox eats reptile_common-snapping-turtle",
+            "bird_american-crow eats reptile_common-snapping-turtle",
+            "mammal_raccoon eats reptile_eastern-box-turtle",
+            "mammal_striped-skunk eats reptile_eastern-box-turtle",
+            "bird_american-crow eats reptile_eastern-box-turtle",
+            "mammal_raccoon eats reptile_northern-map-turtle",
+            "mammal_striped-skunk eats reptile_northern-map-turtle",
+            "mammal_red-fox eats reptile_northern-map-turtle",
+            "bird_american-crow eats reptile_northern-map-turtle",
+            "reptile_rat-snake eats mammal_white-footed-mouse,mammal_meadow-vole",
+            "reptile_black-racer eats mammal_white-footed-mouse,mammal_meadow-vole"
+          ]
+        }
+      ],
+      "added": [
+        {
+          "rules": 17,
+          "species": [
+            "bird_sharp-shinned-hawk",
+            "reptile_eastern-milksnake"
+          ]
+        }
       ]
     }
   ],

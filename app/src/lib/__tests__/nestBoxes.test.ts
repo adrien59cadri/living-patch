@@ -9,7 +9,7 @@ const { species, symbiosis, decks } = buildIndexes([basePack]);
 const deck = decks.find(d => d.id === 'pennypack')!;
 const DUCK = 'bird_wood-duck';
 const WOODPECKER = 'bird_pileated-woodpecker';
-const board = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'].map(seed => longGameIn(deck, species, symbiosis, seed)!)
+const board = [...'abcdefghijklmnopqrstuvwx'].map(seed => longGameIn(deck, species, symbiosis, seed)!)
   // Whatever waits for a later chapter is dealt here from the start
   .map(b => ({ ...b, deck: [...b.deck, ...b.chapters!.flatMap(c => c.brings)] }))
   .find(b => [DUCK, WOODPECKER].every(id => b.deck.includes(id)))!;

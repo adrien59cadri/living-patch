@@ -15,7 +15,7 @@ import { EMPTY_BREAK, MENDED_BREAK, SETBACKS, WATERED_DROUGHT } from './setbacks
 import type { Setback, SetbackId } from './setbacks';
 import type { Fit } from './water';
 import { CROWNS_CLOSE_AFTER, DAPPLED, DEEP_SHADE, GAPS, GIRDLED_FALLS_AFTER, LIGHT, TREES_CUT, isFloorPlant, isShadePlant, lightFit, wantsMoreLight } from './light';
-import { CLOSES_EVERY, GROWTH, OPEN, THICKET, VOLES_HOLD, YOUNG_WOODS, atHomeInField, growthFit, isOpenLife, isWoody } from './growth';
+import { CLOSES_EVERY, DAILY_CLOSES_EVERY, GROWTH, OPEN, THICKET, VOLES_HOLD, YOUNG_WOODS, atHomeInField, growthFit, isOpenLife, isWoody } from './growth';
 import { MARSH, MEADOW, POND, WATER, WET_HABITATS, afterBreak, atHomeAt, fitAt } from './water';
 import { WISH_KINDS, isInGroup, wishProgress, wishText } from './wishes';
 import type { GroupId, Wish, WishKind } from './wishes';
@@ -47,6 +47,9 @@ export const MOST_DEER = 6;
 export const HERD_EATS = [3, 5] as const;
 /** Deer breed in proportion to their number: there is one more each time the births add up to this */
 export const HERD_BREEDS_AT = 4;
+/** A daily patch is meant to be casual: its deer breed slower, so there is time to notice them */
+export const DAILY_HERD_BREEDS_AT = 12;
+export const breedsAt = ({ isCalm }: Pick<Board, 'isCalm'>) => (isCalm ? DAILY_HERD_BREEDS_AT : HERD_BREEDS_AT);
 
 /** How many there are when a plant or an animal is added, and in the starting stands */
 export const NEW_PLANTS = 4;
@@ -128,8 +131,9 @@ export const MIN_CHOICES = 3;
  *  Since 14, meadow voles eat grass and wildflowers (`old_links` in a deck), and a change of the land never turns an animal into a card where animals come by themselves.
  *  Plants of damp ground are at home on the edge of a pond, some plants wait for later chapters, and the last chapter is shorter.
  *  Since 15, an animal without its usual food or home can come, but is at risk (`board.soft`)
- *  Since 16, Tinicum Marsh has midges and algae, so that fish find food there (`added` in the deck) */
-export const LONG_RULES = 16;
+ *  Since 16, Tinicum Marsh has midges and algae, so that fish find food there (`added` in the deck)
+ *  Since 17, there are more hawks, owls and snakes, and raccoons and others raid the nests of all turtles */
+export const LONG_RULES = 17;
 /** The most there can be of an animal at risk */
 export const AT_RISK_ROOM = 4;
 /** An animal that is not closely tied to what it eats here needs this many kinds of food */
@@ -214,7 +218,7 @@ export const PILLAR_BONUS = 3;
 /** Points for a plant, a plant eater, a hunter, and a hunter of hunters */
 export const STEP_POINTS = [0, 2, 5, 9];
 /** Share of the best score found that earns one, two and three stars */
-const STAR_SHARES = [0.35, 0.6, 0.85];
+const STAR_SHARES = [0.25, 0.55, 0.85];
 
 /** The most little-known species in a deck, and among the first cards */
 export const MOST_DISCOVERIES = 5;
@@ -307,6 +311,8 @@ export interface Board {
   wish: Wish | null;
   /** A game without an end: invaders and setbacks keep coming, and one wish follows another */
   isLong?: boolean;
+  /** A daily patch: deer breed slower and a field closes in slower, so it can be played casually */
+  isCalm?: boolean;
   /** Which rules a long game started with. A saved game is played again from its moves, so it keeps them */
   rules?: number;
   /** The species it takes to end the first chapter. Left out in long games from before there were chapters */
@@ -939,6 +945,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     setback,
     setbackStrikes,
     herd: STARTING_HERD,
+    ...(!isLong && { isCalm: true }),
     browsed: new Map([...chosen].filter(id => plants.has(id) && (damagedByDeer(id) || eatenByDeer.has(id)))
       .map(id => [id, damagedByDeer(id)])),
     wish: isLong ? null : wishFor(day, random, deck, depth, atHome),
@@ -2005,10 +2012,11 @@ function setWoody(board: Board, state: GameState, woody: number): GameState {
   return keepChoice(board, { ...next, deck: [...next.deck.filter(isHome), ...next.deck.filter(id => !isHome(id))] });
 }
 
+const closesEvery = (board: Board) => (board.isCalm ? DAILY_CLOSES_EVERY : CLOSES_EVERY);
 /** The turn after which the field closes in a step more, or null when it stays as it is */
 export function closesNext(board: Board, state: GameState): number | null {
   if (state.woody === undefined || state.woody === YOUNG_WOODS || (state.long?.hasMowing && state.woody > OPEN)) return null;
-  const every = isHeldByVoles(board, state) ? 2 * CLOSES_EVERY : CLOSES_EVERY;
+  const every = closesEvery(board) * (isHeldByVoles(board, state) ? 2 : 1);
   return every * (Math.floor(state.turn / every) + 1);
 }
 /** Voles eat seedlings under standing grass. What has grown into a thicket is beyond them */
@@ -2024,7 +2032,7 @@ function closeIn(board: Board, before: GameState, state: GameState): GameState {
     const woody = before.woody! + 1;
     return { ...setWoody(board, state, woody), news: [...state.news, `Shrubs and trees closed in. This is now ${woody === YOUNG_WOODS ? '' : 'a '}${GROWTH[woody].name.toLowerCase()}.`] };
   }
-  return state.turn % CLOSES_EVERY === 0 && isHeldByVoles(board, before) && !before.long?.hasMowing
+  return state.turn % closesEvery(board) === 0 && isHeldByVoles(board, before) && !before.long?.hasMowing
     ? { ...state, news: [...state.news, 'Your voles ate the seedlings of trees, so the meadow stayed open.'] } : state;
 }
 
@@ -2197,9 +2205,9 @@ function endTurn(board: Board, state: GameState): GameState {
   // Deer breed in proportion to their number. With none left, some still wander in
   if (next.herd < MOST_DEER) {
     const births = state.herdBirths + Math.max(1, state.herd) * (hasFawnHunter(board, next.patch) ? 0.5 : 1);
-    next.herd += Math.floor(births / HERD_BREEDS_AT);
+    next.herd += Math.floor(births / breedsAt(board));
     next.herd = Math.min(MOST_DEER, next.herd);
-    next.herdBirths = births % HERD_BREEDS_AT;
+    next.herdBirths = births % breedsAt(board);
   }
 
   if (state.isHunted) next.herd = Math.max(Math.min(next.herd, HUNT_KEEPS), next.herd - CULL_SIZE);
@@ -2400,7 +2408,7 @@ export const starsFor = (goal: Goal, total: number) => goal.stars.filter(needed 
 export interface Puzzle { board: Board; goal: Goal }
 
 const MIN_BEST = 60;
-const MAX_CASUAL_SHARE = 0.35;
+const MAX_CASUAL_SHARE = 0.45;
 const CASUAL_GAMES = 8;
 const PUZZLE_TRIES = 24;
 

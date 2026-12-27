@@ -41,6 +41,7 @@ Players rebuild a patch of the Pennypack Creek valley, near Philadelphia. They s
 - **Mostly familiar, with a few discoveries.** A game full of unknown names is hard to follow; one without any teaches nothing new.
 - **Learn before you commit.** Every card can be read in full for free.
 - **Looking after the land is half the game.** Restoration is mostly managing deer and invaders, so adding species alone should do badly.
+- **Daily patches are casual and fun.** (Adrien, December 2026.) Someone who adds what fits and never deals with the deer should still get a star on most days, and looking after the land should still pay off clearly. `casualDaily.test.ts` and `gameVariety.test.ts` check both. The hard choices belong in the long game.
 - **Nature's way first, and lasting over repeated.** Where an animal or a planting can do a job, offer that before anything built or done by hand. What is built or bought should last for good, or a long time, not need doing again. (Adrien, December 2026. Daily patches, 16 turns long, keep their short-term moves.)
 - **Dangers are announced, answers are not.** Players see what is about to be harmed. They see who would leave, and points only after they act. What was possible is shown at the end, so a patch is worth playing again.
 
@@ -93,7 +94,7 @@ Every species in the patch has a number, shown on its photo. At the end of each 
 | Room for an animal | 1 for every 2 of all it can eat here, at least 1 and up to 12 |
 | Thriving, for an animal | 7 or more. One kind of food feeds at most 6, so it takes a varied diet |
 
-- **Deer** add their number to a count each turn, and there is one more for every 4. So 2 deer take two turns, and 4 take one. With none left, one wanders in after four turns.
+- **Deer** add their number to a count each turn, and there is one more for every 4. So 2 deer take two turns, and 4 take one. In a daily patch it is one more for every 12, and a field closes in every 6 turns instead of 4. Before that a casual player lost 16 species a game at Pennypack and 26 in the Meadow, mostly to deer, and got no star on 16 and 24 of 24 days. Now it is 3 and 1 of 24. The first star also asks for less, 25% of a strong score instead of 35%. With none left, one wanders in after four turns.
 - **Planting early pays**: a stand that has had time to grow survives a bite, and a new one doesn't.
 - **Numbers shrink up the food chain** by themselves, since each step needs twice as much below it.
 - **Simplified**: births and room are game rules, not measurements, and the same for an oak and a vole.
@@ -454,6 +455,7 @@ The `pennypack` deck in `pack-tools/packs/0-base.json` lists the species and exp
 - Creek days score lower than woods, about 100 against 140 at best, because fewer creek species and links are recorded. Stars are set for each puzzle, so they are as hard to earn.
 - A few well recorded species can never be dealt, because all their food in the data is missing from the valley: black-and-white warbler, killdeer, big brown bat and two-lined salamander.
 - Whether the long game needs seasons, good and bad years, or a mode to just watch is open.
+- **Brown rat and house mouse are in the guide but never cards**, like all species that people brought here. They feed hawks, owls and snakes in the food web of the app. In the game they could come as pests that raid nests: see the cat in `roadmap.md`.
 - Bluegill is in the data but never a card: it was stocked here and is not native to streams that flow to the Atlantic ([USGS](https://nas.er.usgs.gov/queries/FactSheet.aspx?SpeciesID=385)). The native redbreast sunfish plays that part.
 - Some well recorded species are still missing, such as the Huron skipper. Sensitive fern is in the guide but not a card, because hardly anything here is known to need it.
 - Shaping the land by actions, and more regions: see `game-plan.md`.

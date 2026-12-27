@@ -45,14 +45,17 @@ describe('what comes over from the neighbors', () => {
 
   it('never turns into a card, not even after a dam break', () => {
     for (const make of [longGameIn, wildGameIn]) {
-      // A deal in which some are lost both ways
-      const board = make(pond, species, symbiosis, 'd')!;
-      let state = startGame(board);
-      for (let i = 0; i < 40; i++) {
-        state = play(board, state, { type: 'end' });
-        expect([...state.row, ...state.deck].filter(id => board.comers!.includes(id))).toEqual([]);
-      }
-      expect(state.lost.some(l => board.comers!.includes(l.id))).toBe(true);
+      const lost = ['a', 'h', 'n'].map(seed => {
+        const board = make(pond, species, symbiosis, seed)!;
+        let state = startGame(board);
+        for (let i = 0; i < 40; i++) {
+          state = play(board, state, { type: 'end' });
+          expect([...state.row, ...state.deck].filter(id => board.comers!.includes(id))).toEqual([]);
+        }
+        return state.lost.some(l => board.comers!.includes(l.id));
+      });
+      // Or this would show nothing
+      expect(lost).toContain(true);
     }
   });
 

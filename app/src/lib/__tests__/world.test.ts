@@ -34,7 +34,7 @@ describe('a shared nursery', () => {
     expect(helpFrom(patch(grown()), wood, ['air'])?.stock).toBeUndefined();
     const help = helpFrom(patch(play(board, grown(), { type: 'share' })), wood, ['air'])!;
     expect(help.stock).toHaveLength(MOST_STOCK);
-    for (const build of [longGameIn(wood, species, symbiosis, 'b', undefined, undefined, help)!, wildGameIn(wood, species, symbiosis, 'b', undefined, help)!]) {
+    for (const build of [longGameIn(wood, species, symbiosis, 'c', undefined, undefined, help)!, wildGameIn(wood, species, symbiosis, 'c', undefined, help)!]) {
       expect(build.stock!.length).toBeGreaterThan(0);
       const start = startGame(build);
       const id = start.row.find(i => build.stock!.includes(i))!;

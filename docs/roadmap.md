@@ -36,6 +36,8 @@ Allow users to customize which organism types to track and display:
 
 ### Build a Patch: a more fun daily patch (later)
 
+**Done, December 2026**: daily patches are calmer (slower deer, slower woods in the Meadow, an easier first star). See "Principles" in `game-design.md`. What follows builds on that, and has to keep it casual.
+
 Asked for by a player: more varied starting situations, and a specific goal to reach.
 
 - **Start from more situations**, not only a few healthy plants: after a flood, overrun by an invader, heavily browsed by deer, a mown field, a pond that dried out, or a patch that is half built and missing something
@@ -107,6 +109,30 @@ In the Beaver pond, life comes over from the creek and from other ponds. Those n
 - **Shared deer hunt**: fewer deer at the start in every connected place, as deer do not stop at a boundary
 - **Volunteer crew**: pulls out one of the first weeds in the next place
 - **Effects nobody pays for**: beavers upstream soften droughts and floods downstream, and hunting birds of one patch thin out pests next door. The other way round, a patch full of ivy could send seeds. Try the good ones first, as the bad ones may feel like a punishment
+
+**A tech tree for the whole map** (idea from a player, December 2026)
+- What the player can do for the map grows in branches, and blocks on the map (dams, a road pipe, later a road) show which branch takes them away
+- A step is **unlocked by doing something in a patch**, not only by saving effort, so that it teaches why it matters
+
+| Branch | First | Then | Last |
+|---|---|---|---|
+| Plants | Collect seed | Nursery | Shared nursery |
+| Water | Mend a dam | Build a dam | Open a blocked stream |
+| Wildlife | Nest boxes | Manage deer | Wildlife corridor |
+| People | Invite volunteers | Train them | Crews that work across patches, cats kept indoors |
+
+- **Rules**: basic actions are never locked, so one patch on an empty map still plays well. Unlocks are copied into a game when it starts, as help is, so saved games do not change. Nature's way stays cheapest. Each step has a short lesson with a source. Not in daily patches, which stay casual
+- **First version, small**: only the world actions (shared nursery, stream, corridor, deer hunt) are in the tree, and chapters go on unlocking the rest. For example, opening a stream could ask for a patch that kept its fish through a dry year
+- **Risk**: it turns into a chore, or someone who plays one place never sees the last steps. Check in simulation how many games each step takes, and stop at about two
+- **Before building**: decide what happens to players who opened a stream already (they keep it), and where the tree is shown (the map page)
+
+**Cats, a problem people can solve** (planned)
+- The domestic cat is recorded in both real places (18 times at Pennypack, 7 at Tinicum), and only a feral cat of Florida is in the data. It needs its own entry for eastern Pennsylvania, with links to the birds and small mammals it kills
+- [Loss, Will and Marra 2013](https://doi.org/10.1038/ncomms2380) estimate that cats kill billions of birds and mammals a year in the United States, and that cats without an owner do most of it. So keeping pets in is only part of the answer. The size of the number is disputed: say "many"
+- **In the game** a cat comes from the houses next door, never as a card. It thins out small birds, chipmunks and mice a little each turn, and nothing here holds it back. The rat could work the same way, but owls, hawks and snakes do hold it back
+- **The answer is with people**: talk to the neighbors, so that cats stay indoors. It costs effort once and lasts. In the tree it belongs to the People branch and helps every patch
+- **Tone**: cats are loved. It is about keeping them in, for the birds and for the cat. No harm to a cat is ever an action or a picture
+- Long games only, from chapter 2, with a new `LONG_RULES` number. To research first: what kinds of keeping cats in work, and by how much
 
 ### 6. More regions for the game
 The Pennypack Creek valley is the focus for now. Each further region needs its own list of recorded species, like the `pennypack` deck in `pack-tools/packs/0-base.json`.

@@ -20,6 +20,8 @@ export const GROWTH = [
 
 /** The field gains a step of shrubs and trees after every so many turns, and half as fast with this many voles in it */
 export const CLOSES_EVERY = 4;
+/** A daily patch is meant to be casual, so its field closes in slower */
+export const DAILY_CLOSES_EVERY = 6;
 export const VOLES_HOLD = 6;
 
 /** For each kind of life, its fit from open meadow to young woods */
