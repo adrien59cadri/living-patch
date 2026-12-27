@@ -1,18 +1,8 @@
-import { COMES_AT, COMES_AT_AWAY, COME_AT_ONCE, lackOf, nameOf, nearbyOf } from '../../lib/game';
+import { COMES_AT, COMES_AT_AWAY, COME_AT_ONCE, nameOf, nearbyOf } from '../../lib/game';
 import type { Board, GameState } from '../../lib/game';
+import { lackWords } from './lackWords';
 import { Photo } from './Photo';
 import { TightName } from './TightName';
-
-/** What an animal is still waiting for, in a few words */
-function lackWords(board: Board, state: GameState, id: string): string | null {
-  const lack = lackOf(board, state, id);
-  if (!lack) return null;
-  if (lack.kind === 'invader') return `Kept out by ${nameOf(board, lack.id)}`;
-  if (lack.kind === 'ground') return 'Needs more water';
-  if (lack.kind === 'food') return `More food: ${lack.have} of ${lack.takes}`;
-  const [first, ...more] = lack.need.providers;
-  return `Needs ${nameOf(board, first)}${more.length > 0 ? ` or ${more.length} other${more.length === 1 ? '' : 's'}` : ''}`;
-}
 
 /** The animals that could come next, and the one thing each still lacks. Grey until it is ready to come */
 export function Nearby({ board, state, onRead }: { board: Board; state: GameState; onRead: (id: string) => void }) {

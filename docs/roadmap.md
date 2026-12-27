@@ -44,5 +44,26 @@ Let players change the soil and land itself, so that species which could not liv
 
 **Impact**: Teaches that habitat comes first, and gives players something to plan beyond which card to add. Check by simulation that planning still beats random play.
 
-### 5. More regions for the game
+### 5. Patches that are neighbors (later)
+In the Beaver pond, life comes over from the creek and from other ponds. Those neighbors are written in the deck (`neighbors`). Later, the player's own patches could be neighbors too.
+
+**Start with patches played one after another** (a map of patches comes later, if at all)
+- What thrived in a finished patch is a reservoir for the next one, say further down the same creek
+- Only what can travel comes by itself (`arrives`): fish with the stream, insects through the air, duckweed on water birds
+- **Transplanting**: what travels poorly could be moved from an earlier patch at a lower cost, if it has many there. Real projects do this with care, so check sources first on which plants, how many and where from
+- Why: a patch keeps mattering after its last chapter, and it shows that one healthy place helps restore the next
+
+**To decide**
+- What counts as thriving, for example a number of individuals, so that a lucky arrival does not spread
+- How much it helps: each place keeps modest neighbors of its own, and the player's patch adds a few species, one at a time
+- A new game copies the list when it starts and saves it, so that changing the earlier patch cannot break its replay
+- A map with patches helping each other both ways is richer, but much more work to build and to balance
+
+**First trial**: two places along the same creek, the first feeding the second. Play the Beaver pond's neighbors first, to see whether free arrivals feel good.
+
+**Related ideas**
+- **A way in**: a blocked stream keeps fish out, and opening it lets them come
+- **Seeds in the soil**: a short list per place, shown beforehand and at most two at a time, that comes up after a dam break or draining. Needs sources on which seeds last
+
+### 6. More regions for the game
 The Pennypack Creek valley is the focus for now. Each further region needs its own list of recorded species, like the `pennypack` deck in `pack-tools/packs/0-base.json`.

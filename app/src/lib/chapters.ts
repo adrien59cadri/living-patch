@@ -52,6 +52,8 @@ export interface Chapter {
 
 /** A careful player meets the later ones, a careless one does not: see docs/game-design.md. The most a goal asks for. It asks for less where fewer are dealt, so that no chapter can get stuck */
 const FIRST_ANIMALS = 15;
+/** More where some come over by themselves, or doing nothing would nearly meet it */
+const FIRST_ANIMALS_WITH_NEIGHBORS = 20;
 const FIRST_BACKUP = 10;
 /** Of all that is dealt, a goal asks for this share at most */
 const REACHABLE = 0.6;
@@ -86,6 +88,8 @@ interface Dealt {
   eats: Map<string, string[]>;
   hunters: Map<string, string[]>;
   start: string[];
+  /** What comes by itself, so that it needs no card */
+  comers: string[];
   deck: string[];
   /** What keeps each pest down */
   pestEaters: string[][];
@@ -103,7 +107,8 @@ interface Dealt {
 
 /** Splits what was dealt over the chapters. An animal never comes before the only things it can live on. */
 export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[]; waterLife: string[]; topHunters: string[] } {
-  const { setting, speciesById, needs, eats, hunters, start, deck, pestEaters, pondLife, wetLife, isWetLand } = dealt;
+  const { setting, speciesById, needs, eats, hunters, comers, deck, pestEaters, pondLife, wetLife, isWetLand } = dealt;
+  const start = [...new Set([...dealt.start, ...comers])];
   const all = [...start, ...deck];
   const isWater = (id: string) => isWaterLife(speciesById.get(id)!, setting, !needs.has(id));
 
@@ -145,7 +150,7 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
   const takeRoot: Chapter = {
     name: 'Take root', icon: '🌱',
     job: 'Get plants growing, and the first animals that live on them.',
-    goals: [{ kind: 'animals', count: upTo(FIRST_ANIMALS, animals.length) }, { kind: 'backup', count: upTo(FIRST_BACKUP, withBackup) }, { kind: 'calm', turns: FIRST_CALM }],
+    goals: [{ kind: 'animals', count: upTo(comers.length > 0 ? FIRST_ANIMALS_WITH_NEIGHBORS : FIRST_ANIMALS, animals.length) }, { kind: 'backup', count: upTo(FIRST_BACKUP, withBackup) }, { kind: 'calm', turns: FIRST_CALM }],
     brings: [], opens: [],
   };
   const waterLife = [...inWater.filter(isWater), ...pondLife, ...wetLife];

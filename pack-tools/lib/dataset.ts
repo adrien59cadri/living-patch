@@ -190,6 +190,10 @@ export function checkDataset(taxa: Taxon[], packs: Pack[], interactions: Interac
         if (listed.has(id)) errors.push(`${at}: ${id} is listed twice`);
         listed.add(id);
       }
+      for (const id of (deck.neighbors ?? []).flatMap(n => n.species)) {
+        if (!listed.has(id)) errors.push(`${at}: ${id} comes from a neighbor, but is not one of its species`);
+        if (!taxonById.get(id)?.arrives) errors.push(`${at}: ${id} comes from a neighbor, but has no \`arrives\` to say how`);
+      }
       if (!listed.has(deck.grazer)) errors.push(`${at}: its grazer ${deck.grazer} is not one of its species`);
     }
   }

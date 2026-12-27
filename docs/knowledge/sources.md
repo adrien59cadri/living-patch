@@ -40,6 +40,8 @@ Grades are explained in the [README](README.md). **Read** says what we based it 
 | K34 | Study of 2024, [gaps made by beavers and invasive plants](https://doi.org/10.47761/sqli6534), New York | 38 trees, felled and not. More light and more invasive plants where beavers felled | B | Abstract |
 | K35 | Vreeland and others 2004, [what kills fawns in Pennsylvania](https://pubs.usgs.gov/publication/70027090), with the Game Commission on [predators and the herd](https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/white-tailed-deer/predation-and-deer-population) | Tagged fawns followed for 34 weeks. Predators were 46% of 106 deaths, but the herd shows no decline | A | Abstract and key passages |
 | K36 | Mitchell, Tilman and Groth 2002, [plant diversity and fungal disease](https://doi.org/10.1890/0012-9658(2002)083[1713:EOGPSD]2.0.CO;2), Minnesota grassland | Planted plots of 1 to 24 species. Almost three times the leaf disease in single-species plots | A | Abstract |
+| K37 | Layton 1989, [small animals in new experimental ponds](https://vtechworks.lib.vt.edu/items/97208e3c-ba12-4ef2-bed1-369fa603392e), Virginia | New ponds sampled from filling on. Midges first, then beetles, mayflies and dragonflies | B | Abstract |
+| K38 | Schlosser and Kallemeyn 2000, [fish across land shaped by beavers](https://pubs.usgs.gov/publication/70022221), Minnesota | Ponds and streams compared by drainage. Fewer fish and fewer kinds where rock blocks the way in | A | Abstract |
 
 Wetland ratings of plants (`wetland_rating`) are the National Wetland Plant List's for the Eastern Mountains and Piedmont, read from [USDA PLANTS](https://plants.usda.gov/) in December 2026. 11 plants of the Eastern Pennsylvania guide have none.
 

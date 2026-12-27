@@ -33,7 +33,7 @@ describe.each(decks.map(deck => [deck.id, deck] as const))('where animals come b
   it('lets in the animals that lack nothing, a few at a time', () => {
     let came = 0;
     moves.forEach((move, i) => {
-      const arrived = states[i + 1].patch.filter(id => isAnimal(id) && !states[i].patch.includes(id));
+      const arrived = states[i + 1].patch.filter(id => isAnimal(id) && !states[i].patch.includes(id) && !board.comers?.includes(id));
       expect(arrived.length).toBeLessThanOrEqual(move.type === 'end' ? COME_AT_ONCE : 0);
       came += arrived.length;
     });
