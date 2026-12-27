@@ -29330,6 +29330,1054 @@
           "quote": "Its flowers are attractive to bees, butterflies and other pollinators."
         }
       ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_raccoon",
+      "targets": [
+        "reptile_common-snapping-turtle"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "takes": [
+        "eggs",
+        "young"
+      ],
+      "strength": "important",
+      "notes": "Digs up nests for the eggs, and takes hatchlings on their way to water.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Chelydra serpentina, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Chelydra_serpentina/",
+          "quote": "The eggs and hatchlings of snapping turtles may be eaten by other large turtles"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_striped-skunk",
+      "targets": [
+        "reptile_common-snapping-turtle"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "takes": [
+        "eggs",
+        "young"
+      ],
+      "strength": "incidental",
+      "notes": "Digs up nests and eats the eggs.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Chelydra serpentina, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Chelydra_serpentina/",
+          "quote": "The eggs and hatchlings of snapping turtles may be eaten by other large turtles"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_red-fox",
+      "targets": [
+        "reptile_common-snapping-turtle"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "takes": [
+        "eggs",
+        "young"
+      ],
+      "strength": "incidental",
+      "notes": "Digs up nests and eats the eggs.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Chelydra serpentina, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Chelydra_serpentina/",
+          "quote": "The eggs and hatchlings of snapping turtles may be eaten by other large turtles"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_american-crow",
+      "targets": [
+        "reptile_common-snapping-turtle"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "takes": [
+        "eggs",
+        "young"
+      ],
+      "strength": "incidental",
+      "notes": "Picks up hatchlings and eggs left open by others.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Chelydra serpentina, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Chelydra_serpentina/",
+          "quote": "The eggs and hatchlings of snapping turtles may be eaten by other large turtles"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_great-blue-heron",
+      "targets": [
+        "reptile_common-snapping-turtle"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "takes": [
+        "young"
+      ],
+      "strength": "incidental",
+      "notes": "Takes hatchlings in shallow water.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Chelydra serpentina, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Chelydra_serpentina/",
+          "quote": "The eggs and hatchlings of snapping turtles may be eaten by other large turtles"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "amphibian_american-bullfrog",
+      "targets": [
+        "reptile_common-snapping-turtle"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "takes": [
+        "young"
+      ],
+      "strength": "incidental",
+      "notes": "Swallows hatchlings.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Chelydra serpentina, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Chelydra_serpentina/",
+          "quote": "The eggs and hatchlings of snapping turtles may be eaten by other large turtles"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_raccoon",
+      "targets": [
+        "reptile_eastern-box-turtle"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "takes": [
+        "eggs",
+        "young"
+      ],
+      "strength": "important",
+      "notes": "Raids nests and takes young turtles, whose shells are still soft.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Terrapene carolina, Fire Effects Information System (US Forest Service)",
+          "url": "https://research.fs.usda.gov/feis/species-reviews/teca",
+          "quote": "Common mammalian predators of box turtles are northern raccoons (Procyon lotor), skunks (Mephitis mephitis and Spilogale spp.)"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_striped-skunk",
+      "targets": [
+        "reptile_eastern-box-turtle"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "takes": [
+        "eggs",
+        "young"
+      ],
+      "strength": "incidental",
+      "notes": "Raids nests and takes young turtles.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Terrapene carolina, Fire Effects Information System (US Forest Service)",
+          "url": "https://research.fs.usda.gov/feis/species-reviews/teca",
+          "quote": "Common mammalian predators of box turtles are northern raccoons (Procyon lotor), skunks (Mephitis mephitis and Spilogale spp.)"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_american-crow",
+      "targets": [
+        "reptile_eastern-box-turtle"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "takes": [
+        "young"
+      ],
+      "strength": "incidental",
+      "notes": "Takes young turtles, whose shells are still soft.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Terrapene carolina, Fire Effects Information System (US Forest Service)",
+          "url": "https://research.fs.usda.gov/feis/species-reviews/teca",
+          "quote": "Birds that prey upon eastern box turtles include American crows (Corvus brachyrhynchos)"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_raccoon",
+      "targets": [
+        "reptile_northern-map-turtle"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "takes": [
+        "eggs"
+      ],
+      "strength": "important",
+      "notes": "Digs up the freshly laid eggs.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Northern Map Turtle, Missouri Department of Conservation",
+          "url": "https://mdc.mo.gov/discover-nature/field-guide/northern-map-turtle",
+          "quote": "Natural predators of northern map turtles include raccoons, striped skunks, and red foxes that dig up and eat freshly laid turtle eggs."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_striped-skunk",
+      "targets": [
+        "reptile_northern-map-turtle"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "takes": [
+        "eggs"
+      ],
+      "strength": "incidental",
+      "notes": "Digs up the freshly laid eggs.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Northern Map Turtle, Missouri Department of Conservation",
+          "url": "https://mdc.mo.gov/discover-nature/field-guide/northern-map-turtle",
+          "quote": "Natural predators of northern map turtles include raccoons, striped skunks, and red foxes that dig up and eat freshly laid turtle eggs."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_red-fox",
+      "targets": [
+        "reptile_northern-map-turtle"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "takes": [
+        "eggs"
+      ],
+      "strength": "incidental",
+      "notes": "Digs up the freshly laid eggs.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Northern Map Turtle, Missouri Department of Conservation",
+          "url": "https://mdc.mo.gov/discover-nature/field-guide/northern-map-turtle",
+          "quote": "Natural predators of northern map turtles include raccoons, striped skunks, and red foxes that dig up and eat freshly laid turtle eggs."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_american-crow",
+      "targets": [
+        "reptile_northern-map-turtle"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "takes": [
+        "young"
+      ],
+      "strength": "incidental",
+      "notes": "Takes turtles that have just hatched.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Northern Map Turtle, Missouri Department of Conservation",
+          "url": "https://mdc.mo.gov/discover-nature/field-guide/northern-map-turtle",
+          "quote": "Newly hatched turtles may be eaten by crows, otters, and coyotes."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_raccoon",
+      "targets": [
+        "reptile_pond-slider"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "takes": [
+        "eggs",
+        "young"
+      ],
+      "strength": "incidental",
+      "notes": "Raids nests and takes young turtles.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Trachemys scripta, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Trachemys_scripta/",
+          "quote": "Mammalian predators are many skunks, raccoons"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_virginia-opossum",
+      "targets": [
+        "reptile_pond-slider"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "takes": [
+        "young"
+      ],
+      "strength": "incidental",
+      "notes": "Eats sliders, mostly small ones.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Trachemys scripta, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Trachemys_scripta/",
+          "quote": "Marsupials, such as opossums, regularly feed on slider turtles."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_raccoon",
+      "targets": [
+        "reptile_wood-turtle"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "takes": [
+        "eggs",
+        "young"
+      ],
+      "strength": "important",
+      "notes": "Raids nests of the wood turtle. Whole clutches are often lost.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Wood and spotted turtles, Pennsylvania Fish and Boat Commission",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/education/activitiesandeducationportal/otherturtles.pdf",
+          "quote": "Nests and hatchling turtles are extremely vulnerable to predators such as crows, foxes, opossums, raccoons and skunks"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_striped-skunk",
+      "targets": [
+        "reptile_wood-turtle"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "takes": [
+        "eggs",
+        "young"
+      ],
+      "strength": "incidental",
+      "notes": "Digs up nests and takes hatchlings.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Wood and spotted turtles, Pennsylvania Fish and Boat Commission",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/education/activitiesandeducationportal/otherturtles.pdf",
+          "quote": "Nests and hatchling turtles are extremely vulnerable to predators such as crows, foxes, opossums, raccoons and skunks"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_virginia-opossum",
+      "targets": [
+        "reptile_wood-turtle"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "takes": [
+        "eggs",
+        "young"
+      ],
+      "strength": "incidental",
+      "notes": "Raids nests and takes hatchlings.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Wood and spotted turtles, Pennsylvania Fish and Boat Commission",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/education/activitiesandeducationportal/otherturtles.pdf",
+          "quote": "Nests and hatchling turtles are extremely vulnerable to predators such as crows, foxes, opossums, raccoons and skunks"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_striped-skunk",
+      "targets": [
+        "reptile_spotted-turtle"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "takes": [
+        "eggs",
+        "young"
+      ],
+      "strength": "incidental",
+      "notes": "Digs up nests and takes hatchlings.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Wood and spotted turtles, Pennsylvania Fish and Boat Commission",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/education/activitiesandeducationportal/otherturtles.pdf",
+          "quote": "Nests and hatchling turtles are extremely vulnerable to predators such as crows, foxes, opossums, raccoons and skunks"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_virginia-opossum",
+      "targets": [
+        "reptile_spotted-turtle"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "takes": [
+        "eggs",
+        "young"
+      ],
+      "strength": "incidental",
+      "notes": "Raids nests and takes hatchlings.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Wood and spotted turtles, Pennsylvania Fish and Boat Commission",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/fishandboat/documents/education/activitiesandeducationportal/otherturtles.pdf",
+          "quote": "Nests and hatchling turtles are extremely vulnerable to predators such as crows, foxes, opossums, raccoons and skunks"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_sharp-shinned-hawk",
+      "targets": [
+        "bird_song-sparrow",
+        "bird_white-throated-sparrow",
+        "bird_american-goldfinch",
+        "bird_black-capped-chickadee",
+        "bird_carolina-wren",
+        "bird_yellow-rumped-warbler"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "fulfillment": "any",
+      "strength": "critical",
+      "notes": "Lives on small birds it surprises from cover, often near bird feeders. The sources name the kinds of birds, not each species.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Sharp-shinned hawk",
+          "url": "https://en.wikipedia.org/wiki/Sharp-shinned_hawk",
+          "quote": "The great majority of this hawk's prey are small birds, especially various songbirds such as sparrows"
+        },
+        {
+          "title": "Accipiter striatus, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Accipiter_striatus/",
+          "quote": "Small birds comprise ninety percent of a sharp-shinned hawk’s diet"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_sharp-shinned-hawk",
+      "targets": [
+        "bird_american-robin"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Females are larger and take birds up to the size of a robin.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Sharp-shinned hawk",
+          "url": "https://en.wikipedia.org/wiki/Sharp-shinned_hawk",
+          "quote": "females will pursue larger prey, such as American robins and flickers"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_sharp-shinned-hawk",
+      "targets": [
+        "bird_northern-flicker"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Females are larger and sometimes take a flicker.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Sharp-shinned hawk",
+          "url": "https://en.wikipedia.org/wiki/Sharp-shinned_hawk",
+          "quote": "females will pursue larger prey, such as American robins and flickers"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_sharp-shinned-hawk",
+      "targets": [
+        "bird_red-bellied-woodpecker"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Takes adults now and then.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Red-bellied woodpecker",
+          "url": "https://en.wikipedia.org/wiki/Red-bellied_woodpecker",
+          "quote": "Predators of adult red-bellied woodpeckers include birds of prey such as sharp-shinned hawks and Cooper's hawks, black rat snake, and house cats."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_peregrine-falcon",
+      "targets": [
+        "bird_sharp-shinned-hawk"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Larger falcons catch smaller hawks.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Accipiter striatus, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Accipiter_striatus/",
+          "quote": "Known predators of sharp-shinned hawks include"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_merlin",
+      "targets": [
+        "bird_song-sparrow",
+        "bird_white-throated-sparrow",
+        "bird_american-goldfinch",
+        "bird_swamp-sparrow"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "fulfillment": "any",
+      "strength": "critical",
+      "notes": "Chases small birds in the open. The source names larks, sparrows and finches, not each species.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Falco columbarius, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Falco_columbarius/",
+          "quote": "Merlins prey mainly on small birds of the ground and low vegetation"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_peregrine-falcon",
+      "targets": [
+        "bird_merlin"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "The larger falcon hunts the smaller one.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Merlin (bird)",
+          "url": "https://en.wikipedia.org/wiki/Merlin_(bird)",
+          "quote": "Adult merlins may be preyed on by larger raptors, especially peregrine falcons"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_great-horned-owl",
+      "targets": [
+        "bird_merlin"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Takes smaller birds of prey at night.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Merlin (bird)",
+          "url": "https://en.wikipedia.org/wiki/Merlin_(bird)",
+          "quote": "Adult merlins may be preyed on by larger raptors, especially peregrine falcons"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_northern-saw-whet-owl",
+      "targets": [
+        "mammal_white-footed-mouse",
+        "mammal_meadow-vole",
+        "mammal_northern-short-tailed-shrew"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "fulfillment": "any",
+      "strength": "critical",
+      "notes": "Hunts mice above all, then voles and shrews.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Northern saw-whet owl",
+          "url": "https://en.wikipedia.org/wiki/Northern_saw-whet_owl",
+          "quote": "the Swengels counted saw-whet owls as most often eating deer mice"
+        },
+        {
+          "title": "Aegolius acadicus, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Aegolius_acadicus/",
+          "quote": "The northern saw-whet owl diet consists primarily of small mammals"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_great-horned-owl",
+      "targets": [
+        "bird_northern-saw-whet-owl"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Hunts the smaller owl.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Aegolius acadicus, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Aegolius_acadicus/",
+          "quote": "Great horned owls are the only species that has been directly observed predating northern saw-whet owls."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "reptile_eastern-milksnake",
+      "targets": [
+        "mammal_white-footed-mouse",
+        "mammal_meadow-vole"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "fulfillment": "any",
+      "strength": "critical",
+      "notes": "Hunts mice and voles, often at night.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Lampropeltis triangulum, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Lampropeltis_triangulum/",
+          "quote": "Adults feed mainly on rodents such as voles, mice, and rats"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "reptile_eastern-milksnake",
+      "targets": [
+        "reptile_ringneck-snake"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Eats small snakes. Found in a study in Kansas.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Eastern milk snake",
+          "url": "https://en.wikipedia.org/wiki/Eastern_milk_snake",
+          "quote": "2 Diadophis punctatus"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "reptile_eastern-milksnake",
+      "targets": [
+        "bird_chipping-sparrow"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "takes": [
+        "eggs",
+        "chicks"
+      ],
+      "strength": "incidental",
+      "notes": "Raids nests for eggs and chicks.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Animal Diversity Web: Spizella passerina (Chipping Sparrow)",
+          "url": "https://animaldiversity.org/accounts/Spizella_passerina/",
+          "quote": "Nest predators include black rat snakes (Elaphe obsoleta), eastern milk snakes (Lampropeltis triangulum)"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_raccoon",
+      "targets": [
+        "reptile_eastern-milksnake"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Eats milksnakes now and then.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Lampropeltis triangulum, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Lampropeltis_triangulum/",
+          "quote": "Milk snakes are prey for animals such as raccoons, foxes, skunks, and coyotes."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_striped-skunk",
+      "targets": [
+        "reptile_eastern-milksnake"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Eats milksnakes now and then.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Lampropeltis triangulum, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Lampropeltis_triangulum/",
+          "quote": "Milk snakes are prey for animals such as raccoons, foxes, skunks, and coyotes."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_red-fox",
+      "targets": [
+        "reptile_eastern-milksnake"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Eats milksnakes now and then.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Lampropeltis triangulum, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Lampropeltis_triangulum/",
+          "quote": "Milk snakes are prey for animals such as raccoons, foxes, skunks, and coyotes."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_eastern-coyote",
+      "targets": [
+        "reptile_eastern-milksnake"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Eats milksnakes now and then.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Lampropeltis triangulum, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Lampropeltis_triangulum/",
+          "quote": "Milk snakes are prey for animals such as raccoons, foxes, skunks, and coyotes."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "reptile_rat-snake",
+      "targets": [
+        "mammal_white-footed-mouse",
+        "mammal_meadow-vole"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": "Hunts mice and voles, squeezing them. The source is about its close relative, the western rat snake.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Pantherophis obsoletus, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Pantherophis_obsoletus/",
+          "quote": "Adult western rat snakes feed upon mammals including prairie voles"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "reptile_black-racer",
+      "targets": [
+        "mammal_white-footed-mouse",
+        "mammal_meadow-vole"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": "Chases mice and voles. The source says young rodents and shrews, not which species.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Coluber constrictor, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Coluber_constrictor/",
+          "quote": "young rodents and shrews"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_red-tailed-hawk",
+      "targets": [
+        "mammal_brown-rat"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Catches rats in and around cities.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Red-tailed hawk",
+          "url": "https://en.wikipedia.org/wiki/Red-tailed_hawk",
+          "quote": "the species can also be found in cities, where common prey such as rock pigeons and brown rats may support their populations"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_great-horned-owl",
+      "targets": [
+        "mammal_brown-rat"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Rats are among the few kinds of prey it mostly lives on.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Great horned owl",
+          "url": "https://en.wikipedia.org/wiki/Great_horned_owl",
+          "quote": "and one introduced pest, the brown rat"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "reptile_eastern-milksnake",
+      "targets": [
+        "mammal_brown-rat"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Takes young rats around barns.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Lampropeltis triangulum, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Lampropeltis_triangulum/",
+          "quote": "Adults feed mainly on rodents such as voles, mice, and rats"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_brown-rat",
+      "targets": [
+        "reptile_eastern-box-turtle"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "takes": [
+        "young"
+      ],
+      "strength": "incidental",
+      "notes": "Rats eat box turtles. The source does not say which rat.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Terrapene carolina, Fire Effects Information System (US Forest Service)",
+          "url": "https://research.fs.usda.gov/feis/species-reviews/teca",
+          "quote": "and rats (Rattus spp.)"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_brown-rat",
+      "targets": [
+        "mammal_house-mouse"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Rats kill and eat mice.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Rattus norvegicus, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Rattus_norvegicus/",
+          "quote": "Also preyed upon by Norway rats are chicks, mice, birds, and small lizards."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_northern-saw-whet-owl",
+      "targets": [
+        "mammal_house-mouse"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Eats house mice, among other small mammals.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Aegolius acadicus, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Aegolius_acadicus/",
+          "quote": "The northern saw-whet owl diet consists primarily of small mammals"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_red-fox",
+      "targets": [
+        "mammal_house-mouse"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Hunts mice in fields and near farms.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Mus musculus, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Mus_musculus/",
+          "quote": "House mice are eaten by a wide variety of small predators throughout the world"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "reptile_rat-snake",
+      "targets": [
+        "mammal_house-mouse"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Hunts mice around barns.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Pantherophis obsoletus, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Pantherophis_obsoletus/",
+          "quote": "Adult western rat snakes feed upon mammals including prairie voles"
+        }
+      ]
     }
   ]
 }

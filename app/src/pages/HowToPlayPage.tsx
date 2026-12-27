@@ -10,7 +10,7 @@ import { AT_RISK_ROOM, VARIED_DIET,
 } from '../lib/game';
 import { SETBACKS } from '../lib/setbacks';
 import { MOST_COMING, MOST_STOCK } from '../lib/patches';
-import { CLOSES_EVERY, VOLES_HOLD } from '../lib/growth';
+import { CLOSES_EVERY, DAILY_CLOSES_EVERY, VOLES_HOLD } from '../lib/growth';
 import { LESSONS } from '../lib/lessons';
 import type { LessonId } from '../lib/lessons';
 import { LearnMore } from '../components/game/LearnMore';
@@ -115,7 +115,7 @@ export default function HowToPlayPage() {
             let it out a step at a time for {DRAIN_COST} and grow a meadow instead.
           </p>
           <p>
-            <strong>The Meadow</strong> starts open, and shrubs and trees close in a step every {CLOSES_EVERY} turns. In a thicket the plants of open land have less room, and in young woods they go. {VOLES_HOLD} meadow voles
+            <strong>The Meadow</strong> starts open, and shrubs and trees close in a step every {CLOSES_EVERY} turns, or {DAILY_CLOSES_EVERY} in a daily patch. In a thicket the plants of open land have less room, and in young woods they go. {VOLES_HOLD} meadow voles
             eat enough seedlings to make it take twice as long. You can mow a third for {MOW_PART_COST} effort, or all of it for {MOW_COST}, which halves the insects and what lives in the grass. From chapter 2 a third
             can be mown each year for good, for {MOW_PLAN_COST}.
           </p>
@@ -216,7 +216,7 @@ export default function HowToPlayPage() {
       <Part id="trouble">
         <List>
           <li>
-            🦌 <strong>Deer</strong> breed faster the more there are. From {HERD_EATS[0]} they eat {BITE} of a plant each turn, from {HERD_EATS[1]} from two plants, starting with those
+            🦌 <strong>Deer</strong> breed faster the more there are, and much slower in a daily patch. From {HERD_EATS[0]} they eat {BITE} of a plant each turn, from {HERD_EATS[1]} from two plants, starting with those
             they like best. Reduce the herd by {CULL_SIZE} for {CULL_COST}, or tap a plant to fence it for {FENCE_COST}. In a daily patch a brush wall ({WALL_COST}) keeps them off everything
             for {WALL_TURNS} turns. In a long game a coyote, black bear or bobcat eats fawns, and the herd grows half as fast. A yearly hunt ({HUNT_COST}) takes deer every turn until {HUNT_KEEPS} are left. In a long game it waits for chapter 2, unless animals come by themselves.
           </li>

@@ -19397,6 +19397,150 @@
         "author": "Alvesgaspar",
         "source_url": "https://en.wikipedia.org/wiki/Heliopsis_helianthoides"
       }
+    },
+    {
+      "id": "bird_merlin",
+      "common_name": "Merlin",
+      "latin_name": "Falco columbarius",
+      "form": "raptor",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "functional_description": "Small, fast falcon that chases down small birds in the open, such as sparrows and finches. Not much bigger than a kestrel, but heavier and stronger.",
+      "habitat": [
+        "field",
+        "marsh",
+        "forest_edge"
+      ],
+      "behavior": [
+        "diurnal"
+      ],
+      "season": [
+        "year_round"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Merlin_in_Prospect_Park_%2863386%29.jpg/960px-Merlin_in_Prospect_Park_%2863386%29.jpg",
+        "author": "Rhododendrites",
+        "source_url": "https://en.wikipedia.org/wiki/Falco_columbarius"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "bird_northern-saw-whet-owl",
+      "common_name": "Northern Saw-whet Owl",
+      "latin_name": "Aegolius acadicus",
+      "form": "owl",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "functional_description": "The smallest owl of eastern North America. Hunts mice and voles at night by sound alone, and hides in dense branches by day.",
+      "habitat": [
+        "forest",
+        "woodland",
+        "marsh"
+      ],
+      "behavior": [
+        "nocturnal"
+      ],
+      "season": [
+        "year_round"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Male_Northern_Saw-whet_Owl_%287364047820%29.jpg/960px-Male_Northern_Saw-whet_Owl_%287364047820%29.jpg",
+        "author": "Kameron Perensovich",
+        "source_url": "https://en.wikipedia.org/wiki/Aegolius_acadicus"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "reptile_eastern-milksnake",
+      "common_name": "Eastern Milksnake",
+      "latin_name": "Lampropeltis triangulum",
+      "form": "snake",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_snakes",
+      "functional_description": "Harmless snake with red-brown blotches, often killed because it looks like a copperhead. Hunts mice at night, also around barns.",
+      "habitat": [
+        "forest_edge",
+        "field",
+        "farmland"
+      ],
+      "behavior": [
+        "nocturnal",
+        "hibernator"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Eastern_Milk_Snake_%289273329716%29.jpg/960px-Eastern_Milk_Snake_%289273329716%29.jpg",
+        "author": "David Whelan",
+        "source_url": "https://en.wikipedia.org/wiki/Eastern_milk_snake"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "mammal_brown-rat",
+      "common_name": "Brown Rat",
+      "latin_name": "Rattus norvegicus",
+      "form": "rodent",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "functional_description": "Brought by ships from the Old World, and at home wherever people leave food. Eats nearly anything, also chicks, mice and young turtles. Poison meant for rats also kills the hawks and owls that eat them.",
+      "habitat": [
+        "farmland",
+        "garden"
+      ],
+      "behavior": [
+        "nocturnal",
+        "burrower"
+      ],
+      "season": [
+        "year_round"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Brown_Rat_%28Rattus_norvegicus%29.jpg/960px-Brown_Rat_%28Rattus_norvegicus%29.jpg",
+        "author": "Dunpharlain",
+        "source_url": "https://en.wikipedia.org/wiki/Rattus_norvegicus"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "mammal_house-mouse",
+      "common_name": "House Mouse",
+      "latin_name": "Mus musculus",
+      "form": "rodent",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "functional_description": "Came with people from the Old World and mostly lives in or near buildings. Eats seeds, roots and insects.",
+      "habitat": [
+        "farmland",
+        "garden"
+      ],
+      "behavior": [
+        "nocturnal",
+        "food_cacher"
+      ],
+      "season": [
+        "year_round"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Mouse_white_background.jpg",
+        "author": "US National Institute of General Medical Sciences",
+        "source_url": "https://en.wikipedia.org/wiki/Mus_musculus"
+      },
+      "conservation_status": "LC"
     }
   ]
 }
