@@ -39,7 +39,10 @@ test('the backyard wood opens to the light', async ({ page }) => {
   await page.goto('/#/play/map');
   await page.getByRole('button', { name: /^Backyard wood/ }).click();
   await expect(page.getByText('🌲 Deep shade').first()).toBeVisible();
-  await page.getByRole('button', { name: /Cut one down/ }).click();
+  const cut = page.getByRole('button', { name: /Cut one down/ });
+  // The deal is random, and tall cards can leave the button under a fixed bar
+  await cut.evaluate(button => window.scrollBy(0, button.getBoundingClientRect().top - 150));
+  await cut.click();
   await expect(page.getByText('🌳 Dappled shade').first()).toBeVisible();
 });
 
