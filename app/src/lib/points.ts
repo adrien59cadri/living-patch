@@ -4,8 +4,7 @@ import { GIRDLED_FALLS_AFTER, LIGHT, TREES_CUT } from './light';
 import {
   DAM_HOLDS, HOLES_HOLD, hurtByMowing, treeToCut, isWet,
   COVER_POINTS, HELD_BONUS, HUNT_KEEPS, NURSERY_GROWS, RAISE_SCARCEST, WALL_TURNS, KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, STEP_POINTS, THREATENED_BONUS, THRIVING_AT, THRIVING_BONUS, WISH_BONUS,
-  appetiteOf, countOf, foodChains, incomeOf, isOver, isThreatened, isThriving, linksOf, nameOf, pillarsOf, play, scoreOf, setbackOf, startGame, unlockedBy, wishOf,
-} from './game';
+  appetiteOf, countOf, foodChains, incomeOf, isOver, isThreatened, isThriving, linksOf, nameOf, pillarsOf, play, scoreOf, setbackOf, startGame, unlockedBy, wishOf, STOCK_PLANTS } from './game';
 import { headlinesOf } from './headlines';
 import type { Headline } from './headlines';
 import type { Board, GameState, Goal, Link, Loss, Move, Score } from './game';
@@ -142,6 +141,8 @@ function noteOn(board: Board, before: GameState, after: GameState, move: Move): 
   switch (move.type) {
     case 'add': return board.needs.has(move.id) ? null : plantLine(board, before, move.id);
     case 'pull': return null;
+    case 'share': return `It raises plants that thrive here for new games next to this patch. They are free there, and ${STOCK_PLANTS} go out at once`;
+    case 'open': return `Fish can come by themselves in every new game there, for good`;
     case 'seed': return `Little enough to do it no harm. It can grow from the start in a new long game next to this patch`;
     case 'fence': return `Deer can't reach ${nameOf(board, move.id)} any more`;
     case 'box': return before.patch.includes(move.id) ? `${nameOf(board, move.id)} can grow beyond ${HOLES_HOLD} now, as far as its food goes` : `${nameOf(board, move.id)} has a home here now`;
@@ -197,6 +198,8 @@ export interface MoveRecord {
 function titleOf(board: Board, move: Move, before: GameState): string {
   switch (move.type) {
     case 'add': return `Added ${nameOf(board, move.id)}`;
+    case 'share': return 'Shared the nursery';
+    case 'open': return `Opened the stream to ${board.opens!.find(o => o.to === move.id)!.name}`;
     case 'seed': return `Collected seed of ${nameOf(board, move.id)}`;
     case 'pull': return `Pulled out ${nameOf(board, move.id)}`;
     case 'fence': return `Fenced ${nameOf(board, move.id)}`;

@@ -151,6 +151,7 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, planAhead = f
                 </span>
                 <span className={`mt-1 text-xs leading-4 text-stone-600 ${riskWords(board, state, id) ? 'line-clamp-5' : 'line-clamp-3'}`}>
                   {wish?.kind === 'bring' && wish.id === id && <span className="font-medium text-amber-800">✨ Your wish. </span>}
+                  {board.stock?.includes(id) && <span className="font-medium text-emerald-800">🪴 From your nursery. </span>}
                   {helpsGoal(board, state, id) && <span className="font-medium text-emerald-800">🎯 Counts for a goal. </span>}
                   {!!state.water && board.speciesById.get(id)!.builds_dams && damBuilders(board, state) === 0 && <span className="font-medium text-emerald-800">Looks after the dam. </span>}
                   {isKeystone(board, id) && <span className="font-medium text-emerald-800">Keystone. </span>}

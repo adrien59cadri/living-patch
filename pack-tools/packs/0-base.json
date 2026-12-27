@@ -2778,7 +2778,9 @@
         "reptile_painted-turtle",
         "plant_soft-rush",
         "plant_northern-blue-flag",
-        "reptile_pond-slider"
+        "reptile_pond-slider",
+        "insect_midge",
+        "plant_green-algae"
       ],
       "old_links": [
         {
@@ -2831,6 +2833,13 @@
         }
       ],
       "added": [
+        {
+          "rules": 16,
+          "species": [
+            "insect_midge",
+            "plant_green-algae"
+          ]
+        },
         {
           "rules": 10,
           "species": [
@@ -3533,7 +3542,16 @@
         "air",
         "birds"
       ],
-      "about": "Both are in Philadelphia, about 25 km apart. Birds and strong-flying insects can cross that. Pennypack Creek and Darby Creek both run into the Delaware, but we have no source for fish going from one to the other."
+      "about": "Both are in Philadelphia, about 25 km apart. Birds and strong-flying insects can cross that. Pennypack Creek and Darby Creek both run into the Delaware.",
+      "opens": {
+        "to": "tinicum",
+        "what": "Old mill dams",
+        "brings": [
+          "fish_american-eel"
+        ],
+        "about": "In 2012 and 2013 three old mill dams were taken out of Darby Creek, which runs through the marsh, to let eels, herring and other fish pass. That the dams still stand when you begin, and that they lie between these two places, is made up.",
+        "source": "https://response.restoration.noaa.gov/node/1216"
+      }
     },
     {
       "between": [
@@ -3573,7 +3591,17 @@
       "by": [
         "air"
       ],
-      "about": "The wood is not one real place. Here it lies close to Pennypack Creek, near enough for birds and strong-flying insects. It has a creek too, but we do not say which, so no fish or water life comes from it."
+      "about": "The wood is not one real place. Here it lies close to Pennypack Creek, near enough for birds and strong-flying insects.",
+      "opens": {
+        "to": "backyard_wood",
+        "what": "A road pipe",
+        "brings": [
+          "fish_american-eel",
+          "fish_creek-chub"
+        ],
+        "about": "The wood has a small creek. That it runs into Pennypack Creek, and that a pipe under a road hangs too high for fish to get in, is made up. Such pipes are real: in a stream in Kansas no fish got past one, and creek chubs did in each of the 3 years after it was taken out.",
+        "source": "https://pubs.usgs.gov/publication/70256633"
+      }
     }
   ],
   "lines": [

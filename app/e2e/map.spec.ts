@@ -21,6 +21,7 @@ test('the map shows what can cross between two places', async ({ page }) => {
 
 test('the whole map can be started over, after asking', async ({ page }) => {
   await page.goto('/#/play/map');
+  await expect(page.getByRole('button', { name: /^Meadow/ })).toBeVisible();
   await page.evaluate(games => localStorage.setItem('living-patch-game-long-v1', JSON.stringify(games)), GAMES);
   await page.reload();
   await page.getByRole('button', { name: 'Start the map over' }).click();
@@ -40,4 +41,27 @@ test('the backyard wood opens to the light', async ({ page }) => {
   await expect(page.getByText('🌲 Deep shade').first()).toBeVisible();
   await page.getByRole('button', { name: /Cut one down/ }).click();
   await expect(page.getByText('🌳 Dappled shade').first()).toBeVisible();
+});
+
+test('an opened stream shows on the map, and its fish wait next door where animals come by themselves', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
+  await page.goto('/#/play/map');
+  const sign = page.getByRole('button', { name: /^What can cross between Backyard wood and Pennypack/ });
+  await expect(sign).toHaveAccessibleName(/stream blocked/);
+  await sign.click();
+  await expect(page.getByText(/A road pipe blocks the stream/)).toBeVisible();
+  await page.evaluate(() => {
+    localStorage.setItem('living-patch-game-world-v1', '{"opened":["backyard_wood"]}');
+    localStorage.setItem('living-patch-game-mode', '{"mode":"wild"}');
+    localStorage.setItem('living-patch-game-place', '{"id":"backyard_wood"}');
+    const key = 'living-patch-preferences';
+    const kept = JSON.parse(localStorage.getItem(key) ?? '{}');
+    localStorage.setItem(key, JSON.stringify({ ...kept, betaWild: true }));
+  });
+  await page.reload();
+  await expect(sign).not.toHaveAccessibleName(/stream blocked/);
+  await page.goto('/#/play');
+  const nearby = page.getByRole('region', { name: 'Nearby' });
+  await expect(nearby.getByRole('button', { name: /American Eel/ })).toBeVisible();
+  await expect(nearby.getByText('🐟 from the river')).toBeVisible();
 });

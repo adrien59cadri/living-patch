@@ -319,6 +319,11 @@ export const PathSchema = z
     by: listOf(z.enum(WAYS)),
     /** Why these two can be linked, and what is made up about it */
     about: z.string().min(1),
+    /**
+     * The stream between them is blocked until the player opens it from the other place. Then what travels by stream
+     * can cross, and `brings` come by themselves in every new game at `to`, also those not in its deck
+     */
+    opens: z.object({ to: z.string().min(1), what: z.string().min(1), brings: z.array(TaxonId).min(1), about: z.string().min(1), source: z.string().url() }).strict().optional(),
   })
   .strict();
 

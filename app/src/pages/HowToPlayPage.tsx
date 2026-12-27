@@ -4,12 +4,12 @@ import { HANDS_OFF, STILL_HERE } from '../lib/chapters';
 import { Link } from 'react-router-dom';
 import { AT_RISK_ROOM, VARIED_DIET,
   AWAY_COST, BITE, COMES_AT, COMES_AT_AWAY, COME_AT_ONCE, COST_PER_STEP, COVER_POINTS, CULL_COST, CULL_SIZE, DECK_SIZE, DRIVES_PEST_OUT, EATERS_PER_MEAL, EFFORT_PER_TURN, FENCE_COST, FOOD_EACH,
-  HELD_BONUS, HERD_EATS, HUNT_COST, HUNT_KEEPS, KEYSTONE_LINKS, LASTING_COST, LIVING_BANK, MIX_KINDS, LONG_DECK_SIZE, LONG_INVADER_EVERY, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, BOX_COST, BEAVERS_DAM, DRY_LASTS, MOST_SEEDS, MOW_COST, MOW_PART_COST, MOW_PLAN_COST, GIRDLE_COST, FELL_COST, GAP_PLAN_COST, SEED_COST, RAISE_COST, DRAIN_COST, DAM_COST, ROOM_TOO_WET, HOLES_HOLD, CHAPTER_POND_COST, CREW_COST, DEER_FENCE_COST, NURSERY_COST, NURSERY_GROWS, NEW_WISH_COST, STANDS_AFTER, STANDS_WITH, MIN_CHOICES, MOST_COVER, NEARBY, NEW_ANIMALS, NEW_PLANTS,
+  HELD_BONUS, HERD_EATS, HUNT_COST, HUNT_KEEPS, KEYSTONE_LINKS, LASTING_COST, LIVING_BANK, MIX_KINDS, LONG_DECK_SIZE, LONG_INVADER_EVERY, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, BOX_COST, BEAVERS_DAM, DRY_LASTS, MOST_SEEDS, MOW_COST, MOW_PART_COST, MOW_PLAN_COST, GIRDLE_COST, FELL_COST, GAP_PLAN_COST, OPEN_COST, SHARE_COST, STOCK_PLANTS, SEED_COST, RAISE_COST, DRAIN_COST, DAM_COST, ROOM_TOO_WET, HOLES_HOLD, CHAPTER_POND_COST, CREW_COST, DEER_FENCE_COST, NURSERY_COST, NURSERY_GROWS, NEW_WISH_COST, STANDS_AFTER, STANDS_WITH, MIN_CHOICES, MOST_COVER, NEARBY, NEW_ANIMALS, NEW_PLANTS,
   PILLAR_BONUS, PILLAR_LINKS, PROTECT_COST, REGROWS_AFTER, ROOM, ROOM_AWAY, ROW_SIZE, RUNAWAY_AT, RUNAWAY_BITE, STARTING_EFFORT, STEP_POINTS, SWAP_COST, THREATENED_BONUS, THRIVING_AT,
   THRIVING_BONUS, TURNS, VOLUNTEER_COST, WALL_COST, WALL_TURNS, WILD_EFFORT_PER_TURN, WISH_BONUS,
 } from '../lib/game';
 import { SETBACKS } from '../lib/setbacks';
-import { MOST_COMING } from '../lib/patches';
+import { MOST_COMING, MOST_STOCK } from '../lib/patches';
 import { CLOSES_EVERY, VOLES_HOLD } from '../lib/growth';
 import { LESSONS } from '../lib/lessons';
 import type { LessonId } from '../lib/lessons';
@@ -123,6 +123,11 @@ export default function HowToPlayPage() {
             <strong>The Backyard wood</strong> starts the other way round: the tall trees, woodpeckers and a hawk are there, and the floor is full of weeds. Little grows in deep shade, so let light in a step at a time.
             Kill a tree and leave it standing for {GIRDLE_COST} effort: it takes {GIRDLED_FALLS_AFTER} turns, and birds nest in its holes. Or cut one down for {FELL_COST}, and the light is there at once. Each takes {TREES_CUT} of one kind of tree.
             The crowns close a step after {CROWNS_CLOSE_AFTER} turns, and what needs sun goes when it is dark again. In sunny gaps weeds spread twice as fast. From chapter 2 the gaps can be kept open for good, for {GAP_PLAN_COST}.
+          </p>
+          <p>
+            <strong>Work for the whole map.</strong> A patch past its first chapter can take a dam or a pipe out of the stream to another place, for {OPEN_COST} effort. Fish then come by themselves in
+            every new game there, for good. A patch with a nursery can share it for {SHARE_COST}: a new game next to it gets up to {MOST_STOCK} kinds of its plants as free cards, with {STOCK_PLANTS} plants each.
+            In “Let them come” twice as many species come over from a neighbor, and you see them under “From next door”.
           </p>
           <p>
             <strong>Patches help each other.</strong> Once a long game has finished its first chapter, a new long game in a place connected to it can start next to it. Up to {MOST_COMING} species that thrive there

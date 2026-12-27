@@ -1,7 +1,7 @@
 import type { Deck, Path, Species, Symbiosis } from '../types';
 import type { Way } from '../../../pack-tools/lib/vocabulary';
 import { longGameIn, wildGameIn } from './decks';
-import { MOST_SEEDS, THRIVING_AT, canHelp, countOf, linksOf, wayOf } from './game';
+import { MOST_SEEDS, THRIVING_AT, canHelp, countOf, isPlant, linksOf, wayOf } from './game';
 import type { Board, GameState, Help } from './game';
 import type { LongGame } from './gameStorage';
 import { stateAt, timelineOf } from './timeline';
@@ -13,6 +13,10 @@ import { stateAt, timelineOf } from './timeline';
 
 /** At most this many come over from one patch, so that most of a game is still its own cards */
 export const MOST_COMING = 6;
+/** Where animals come by themselves, neighbors matter more */
+export const MOST_COMING_WILD = 12;
+/** A shared nursery raises this many kinds for a new game */
+export const MOST_STOCK = 6;
 
 interface Data { species: Species[]; symbiosis: Symbiosis[] }
 export interface Patch { deck: Deck; board: Board; state: GameState }
@@ -62,10 +66,27 @@ export function travelers({ board, state }: Patch, to: Deck, by: readonly Way[])
 }
 
 /** What a patch gives a new game elsewhere, or null when it can't help yet or has nothing to give */
-export function helpFrom(patch: Patch, to: Deck, by: readonly Way[]): Help | null {
+export function helpFrom(patch: Patch, to: Deck, by: readonly Way[], isWild = false): Help | null {
   if (!canHelp(patch.state)) return null;
   const seeds = (patch.state.long!.seeds ?? []).filter(id => to.species.includes(id)).slice(0, MOST_SEEDS);
   const wild = new Set((to.neighbors ?? []).flatMap(n => n.species));
-  const species = travelers(patch, to, by).filter(id => !seeds.includes(id) && !wild.has(id)).slice(0, MOST_COMING);
-  return species.length + seeds.length > 0 ? { place: patch.deck.id, name: patch.deck.name, species, seeds } : null;
+  const species = travelers(patch, to, by).filter(id => !seeds.includes(id) && !wild.has(id)).slice(0, isWild ? MOST_COMING_WILD : MOST_COMING);
+  const stock = patch.state.long!.isShared ? stockFor(patch, to).filter(id => !seeds.includes(id) && !species.includes(id)).slice(0, MOST_STOCK) : [];
+  return species.length + seeds.length + stock.length > 0 ? { place: patch.deck.id, name: patch.deck.name, species, seeds, ...(stock.length > 0 && { stock }) } : null;
+}
+
+/** The plants that thrive here and can live there, those with the most links first. People carry them, so any plant will do */
+const stockFor = ({ board, state }: Patch, to: Deck): string[] =>
+  state.patch
+    .filter(id => isPlant(board.speciesById.get(id)!) && to.species.includes(id) && countOf(board, state, id) >= THRIVING_AT)
+    .sort((a, b) => linksOf(board, state.patch, b).length - linksOf(board, state.patch, a).length || (a < b ? -1 : 1));
+
+/** The paths as they are now: life of the stream also gets through where the player opened it */
+export const pathsNow = (paths: Path[], opened: string[]): Path[] =>
+  paths.map(p => (p.opens && opened.includes(p.opens.to) && !p.by.includes('stream') ? { ...p, by: ['stream', ...p.by] } : p));
+
+/** Adds what the opened streams bring to every new game in a place, whether or not a patch helps it too */
+export function withRiver(help: Help | undefined, place: string, paths: Path[], opened: string[]): Help | undefined {
+  const brought = opened.includes(place) ? paths.find(p => p.opens?.to === place)?.opens!.brings : undefined;
+  return brought ? { ...(help ?? { place: '', name: '', species: [], seeds: [] }), brought } : help;
 }

@@ -15035,6 +15035,12 @@
       "id": "fish_american-eel",
       "common_name": "American Eel",
       "latin_name": "Anguilla rostrata",
+      "arrives": {
+        "title": "Hitt and others, 2012: dam removal and eels in distant headwater streams",
+        "url": "https://pubs.usgs.gov/publication/70039369",
+        "quote": "Eel abundances in headwater streams increased significantly after the removal of Embrey Dam.",
+        "by": "stream"
+      },
       "form": "fish",
       "diet": [
         "carnivore"
@@ -15042,6 +15048,7 @@
       "ecological_role": "carnivore",
       "habitat": [
         "river",
+        "stream",
         "estuary",
         "pond",
         "ocean"
@@ -17574,6 +17581,12 @@
       "id": "fish_creek-chub",
       "common_name": "Creek Chub",
       "latin_name": "Semotilus atromaculatus",
+      "arrives": {
+        "title": "Fish and a perched culvert in a prairie stream, 2023",
+        "url": "https://pubs.usgs.gov/publication/70256633",
+        "quote": "In contrast, tagged individuals of all 3 species were detected above the road crossing in each of the 3 y following removal.",
+        "by": "stream"
+      },
       "form": "fish",
       "diet": [
         "carnivore"
