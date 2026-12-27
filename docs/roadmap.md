@@ -100,17 +100,31 @@ In the Beaver pond, life comes over from the creek and from other ponds. Those n
 **Starting situations** (built, December 2026): six other ways to begin a long game. See `game-design.md`. Next: for the backyard wood and Tinicum, and as goals for the daily patch
 
 **A campaign** (idea from a player, December 2026; a plan, not built)
-- **What it is**: the map played as one story, in which each patch begins with a situation, and what the player did before shows in the next one. The free map stays next to it, and no place is ever locked there
-- **First story, "Bring the creek back"**, five steps down the water line, all with parts that exist:
-  1. *Beaver pond, after the dam broke*: settle the water. Teaches that beavers keep water on the land
-  2. *Meadow, an overgrown field*: open it. Teaches that open land needs care
-  3. *Pennypack, too many deer*: help the woods come back. Teaches what a missing hunter does
-  4. *Pennypack, after a flood*: hold the banks. With beavers upstream in step 1 the first flood does less harm
-  5. *Tinicum*: the fish and birds of the earlier steps arrive. The ending shows the whole valley
-- **How long**: a step ends with its first chapter, or its second at most, so about 15 to 25 turns. A player can stay longer and finish a patch
-- **What carries over**: what thrives, seed, the nursery, opened streams and corridors, as today, and one line of story on what the last step changed. Losing a step costs nothing but a new try
-- **To build**: a list of steps in the pack (`campaigns`: place, start, what ends the step, a line before and after), a page or a band on the map with the next step, and its own shelf of saved games, so that it never overwrites a free game
-- **To decide**: whether effects of earlier choices should ever make a later step harder. A first version only helps
+- **What it is**: the map played as one long story, "Bring the creek back". It should last for **hours, over many visits**, not one evening. The free map stays next to it, and no place is ever locked there
+- **How long**: five places, each played through its four chapters and visited again later. At 60 to 80 turns a place that is 300 to 400 turns, plus the returns. If a turn takes about half a minute, that is 3 to 4 hours. Both numbers are guesses: measure them with players first
+- **Length must come from new problems, not more turns.** Five things carry it:
+  1. **Patches stay.** You look after one valley, not a row of levels. A patch that stands by itself goes on living while you work elsewhere
+  2. **You come back.** Something happens in an old patch (a dry year, a new weed, deer from next door), and what you built there decides how bad it is
+  3. **Goals for the valley**, met by several patches together: eels from Tinicum up to the Backyard wood, a fox that can walk from the Meadow to the woods, a hawk that nests in three places
+  4. **The tree of work for the whole map** opens step by step: nursery, streams, corridors, then people
+  5. **Each act teaches one new idea**, with a line on what really happens and its source
+
+| Act | Where | What it is about | What opens |
+|---|---|---|---|
+| 1. Water | Beaver pond after the dam broke, then Pennypack after a flood | Beavers and living banks hold water and soil | Opening the stream |
+| 2. Open land | The overgrown Meadow, then the lawn beside it | Grassland needs care, and connects places | The nursery, the corridor |
+| 3. The woods | Pennypack with too many deer, then the Backyard wood | Hunters, deer, light and shade | Work with neighbors: volunteers, cats kept in |
+| 4. The valley | Tinicum choked with reeds, and back to every patch | A hard year hits all of them at once | The ending: the whole creek, and what you brought back |
+
+- **Short visits**: each act is made of steps of 15 to 25 turns with a goal, a small ending and a line of story, so that a few minutes always get somewhere
+- **Losing**: a step can be tried again from its beginning. Nothing earlier is lost
+- **To build, in this order**
+  1. **Act 1 alone**, as a trial: a list of steps in the pack (`campaigns`: place, start, chapter that ends it, a line before and after), a "next step" band on the map, and its own saved games, so that a free game is never overwritten. This is where we learn how long a turn takes, and whether the story pulls
+  2. **Coming back**: events in a patch that was finished. Needs a rule for what happened there meanwhile: it stays as it was left, and the event is what is new
+  3. **Goals for the valley**, counted over all saved patches
+  4. Acts 2 to 4, one at a time. New places such as the mountain brook could become later acts
+- **To decide**: whether earlier choices can make a later step harder. A first version only helps
+- **To watch**: the same chapters five times over would feel like work. An act may skip a chapter that teaches nothing new
 - It could take the place of the learning run below, which it does better
 
 **A learning run** (idea)
