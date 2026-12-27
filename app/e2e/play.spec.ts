@@ -378,3 +378,18 @@ test('the marsh can be chosen as a place', async ({ page }) => {
   await expect(page.getByText(/in Philadelphia · \d+ species/)).toBeVisible();
   await expect(page.getByRole('button', { name: 'End turn' })).toBeVisible();
 });
+
+test('a place can be picked on the map, and the meadow is mown', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
+  await page.goto('#/play');
+  await page.getByRole('link', { name: 'Map of places' }).click();
+  await page.getByRole('button', { name: /^Meadow/ }).click();
+  await expect(page.getByRole('region', { name: 'Meadow' })).toContainText('You have no long game there yet.');
+  await page.getByRole('button', { name: 'Play here' }).click();
+  const land = page.getByRole('region', { name: 'Look after the land' });
+  await expect(land.getByText('Open meadow')).toBeVisible();
+  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'End turn' }).click();
+  await expect(land.getByText('Meadow with shrubs')).toBeVisible();
+  await land.getByRole('button', { name: /Mow a third/ }).click();
+  await expect(land.getByText('Open meadow')).toBeVisible();
+});

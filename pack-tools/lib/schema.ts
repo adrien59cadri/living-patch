@@ -295,6 +295,8 @@ export const DeckSchema = z
     /** The animal that multiplies and eats the plants. It is not a card. */
     grazer: TaxonId,
     species: z.array(TaxonId).min(1),
+    /** Column and row on the map of places. A drawing like a metro map, so not where it really is */
+    map_spot: z.tuple([z.number().int().nonnegative(), z.number().int().nonnegative()]),
     /** One entry for each time links changed */
     old_links: z.array(OldLinksSchema).min(1).optional(),
     /** Places next to this one, and the species that come over from them by themselves, without a card. Each needs `arrives` */
@@ -312,6 +314,11 @@ export const PathSchema = z
     /** Why these two can be linked, and what is made up about it */
     about: z.string().min(1),
   })
+  .strict();
+
+/** A story told by places one after another, drawn as a line on the map. Each two in a row need a path */
+export const LineSchema = z
+  .object({ name: z.string().min(1), about: z.string().min(1), stops: z.array(z.string().min(1)).min(2) })
   .strict();
 
 export const PackMetadataSchema = z
@@ -333,6 +340,7 @@ export const PackSchema = z
     guides: z.array(GuideSchema).default([]),
     decks: z.array(DeckSchema).default([]),
     paths: z.array(PathSchema).default([]),
+    lines: z.array(LineSchema).default([]),
   })
   .strict();
 
@@ -353,6 +361,7 @@ export type TaxonomicGroup = z.infer<typeof TaxonomicGroupSchema>;
 export type Relation = z.infer<typeof RelationSchema>;
 export type Deck = z.infer<typeof DeckSchema>;
 export type Path = z.infer<typeof PathSchema>;
+export type Line = z.infer<typeof LineSchema>;
 export type PackMetadata = z.infer<typeof PackMetadataSchema>;
 export type Pack = z.infer<typeof PackSchema>;
 
@@ -374,5 +383,6 @@ export interface BundledPack {
     relations: Relation[];
     decks: Deck[];
     paths: Path[];
+    lines: Line[];
   };
 }

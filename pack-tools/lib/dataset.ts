@@ -198,7 +198,15 @@ export function checkDataset(taxa: Taxon[], packs: Pack[], interactions: Interac
     }
   }
 
-  for (const { metadata, paths } of packs) {
+  for (const { metadata, paths, lines, decks } of packs) {
+    const linked = new Set(paths.flatMap(({ between: [a, b] }) => [`${a} ${b}`, `${b} ${a}`]));
+    for (const { name, stops } of lines) {
+      stops.slice(1).forEach((stop, i) => {
+        if (!linked.has(`${stops[i]} ${stop}`)) errors.push(`${metadata.id}: line ${name}: no path links ${stops[i]} and ${stop}`);
+      });
+    }
+    const spots = decks.map(d => d.map_spot.join());
+    if (new Set(spots).size < spots.length) errors.push(`${metadata.id}: two decks have the same map_spot`);
     for (const { between } of paths) {
       const at = `${metadata.id}: path ${between.join(' to ')}`;
       if (between[0] === between[1]) errors.push(`${at}: links a place to itself`);

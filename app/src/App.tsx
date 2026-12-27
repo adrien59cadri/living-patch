@@ -24,6 +24,7 @@ const RelationshipDiagramPage = lazy(async () => {
 
 const PlayPage = lazy(() => import('./pages/PlayPage'));
 const HowToPlayPage = lazy(() => import('./pages/HowToPlayPage'));
+const MapPage = lazy(() => import('./pages/MapPage'));
 
 function RegionNames() {
   const { species } = useDataset();
@@ -108,6 +109,7 @@ export default function App() {
                     <Route path="/life-list" element={<LifeListPage />} />
                     <Route path="/plant" element={<PlantPage />} />
                     <Route path="/play" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><PlayPage /></Suspense>} />
+                    <Route path="/play/map" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><MapPage /></Suspense>} />
                     <Route path="/play/how" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><HowToPlayPage /></Suspense>} />
                     <Route path="/learn" element={<LearnPage />} />
                     <Route path="/settings" element={<SettingsPage />} />

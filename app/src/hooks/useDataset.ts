@@ -21,6 +21,7 @@ export function useDataset() {
       currentIdByAlias: indexes.currentIdByAlias,
       decks: indexes.decks,
       paths: indexes.paths,
+      lines: indexes.lines,
     };
   }, [loadedPacks]);
 }

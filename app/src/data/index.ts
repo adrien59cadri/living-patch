@@ -1,6 +1,6 @@
 import type { BundledPack, PackMetadata, TaxonomicGroup } from '../../../pack-tools/lib/schema';
 import { categoryOf } from '../../../pack-tools/lib/interactions';
-import type { Deck, Path, Occurrence, Relation, Species, Symbiosis, Taxon } from '../types';
+import type { Deck, Line, Path, Occurrence, Relation, Species, Symbiosis, Taxon } from '../types';
 
 /** Entry in manifest.json — metadata + counts, no species data. */
 export interface PackManifestEntry extends PackMetadata {
@@ -28,6 +28,8 @@ export interface DatasetIndexes {
   decks: Deck[];
   /** Which places a player's patches can connect */
   paths: Path[];
+  /** Stories told by places one after another */
+  lines: Line[];
 }
 
 /** One species from a taxon and every place it occurs. The first occurrence is the default view. */
@@ -123,5 +125,6 @@ export function buildIndexes(packs: LoadedPack[]): DatasetIndexes {
     currentIdByAlias,
     decks: packs.flatMap(p => p.data.decks),
     paths: packs.flatMap(p => p.data.paths ?? []),
+    lines: packs.flatMap(p => p.data.lines ?? []),
   };
 }

@@ -2544,6 +2544,10 @@
             "reptile_northern-map-turtle"
           ]
         }
+      ],
+      "map_spot": [
+        1,
+        1
       ]
     },
     {
@@ -2748,6 +2752,10 @@
             "reptile_pond-slider"
           ]
         }
+      ],
+      "map_spot": [
+        2,
+        1
       ]
     },
     {
@@ -2990,6 +2998,10 @@
             "mammal_meadow-vole eats_plant plant_little-bluestem,plant_goldenrod,plant_common-violet"
           ]
         }
+      ],
+      "map_spot": [
+        0,
+        0
       ]
     },
     {
@@ -3119,6 +3131,10 @@
         "bird_brown-thrasher",
         "plant_american-elderberry",
         "amphibian_fowlers-toad"
+      ],
+      "map_spot": [
+        1,
+        0
       ]
     }
   ],
@@ -3152,8 +3168,7 @@
         "meadow"
       ],
       "by": [
-        "air",
-        "birds"
+        "air"
       ],
       "about": "Neither is one real place. When a beaver pond drains, grass grows on its floor first, so a meadow is what often lies next to one."
     },
@@ -3163,10 +3178,29 @@
         "pennypack"
       ],
       "by": [
-        "air",
-        "birds"
+        "air"
       ],
       "about": "The meadow is not one real place. Here it lies close to Pennypack Creek, near enough for birds and strong-flying insects."
+    }
+  ],
+  "lines": [
+    {
+      "name": "Water line",
+      "about": "Follow the water: from a pond that beavers made, down to a creek, and on to the marsh where the tide comes in.",
+      "stops": [
+        "beaver_pond",
+        "pennypack",
+        "tinicum"
+      ]
+    },
+    {
+      "name": "Meadow line",
+      "about": "What happens when a pond drains: grass grows on its floor, then shrubs and trees move in from the woods by the creek.",
+      "stops": [
+        "beaver_pond",
+        "meadow",
+        "pennypack"
+      ]
     }
   ]
 }

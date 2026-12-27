@@ -87,6 +87,7 @@ export interface LongGame {
   /** What another patch gave it at the start */
   help?: Help;
 }
+export const newSeed = () => `long-${Math.random().toString(36).slice(2, 7)}`;
 const longGames = () => read(LONG_KEY) as Record<string, { game?: LongGame; best?: number }>;
 
 export const readLong = (place: string): LongGame | null => {

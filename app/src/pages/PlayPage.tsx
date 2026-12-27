@@ -5,10 +5,10 @@ import { LONG_RULES,
   BOX_COST, FENCE_COST, SEED_COST, canDo, chainSteps, dailySeed, isOver, nameOf, priceOf, totalOf,
 } from '../lib/game';
 import type { Board, GameState, Goal, Help, Move } from '../lib/game';
-import { readLong, readLongBest, readMode, saveLong, saveMode, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed } from '../lib/gameStorage';
+import { newSeed, readLong, readLongBest, readMode, saveLong, saveMode, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed } from '../lib/gameStorage';
 import { longGameIn, puzzleIn, wildGameIn } from '../lib/decks';
 import type { Mode } from '../lib/gameStorage';
-import { connectedTo, helpFrom, patchOf } from '../lib/patches';
+import { connectedTo, helpFrom, patchesOf } from '../lib/patches';
 import type { Deck } from '../types';
 import { getCommonName } from '../lib/labels';
 import { guideBoard } from '../lib/guide';
@@ -326,8 +326,6 @@ function Game({ board, goal, shelf, place, mode, connected = [] }: { board: Boar
   );
 }
 
-const newSeed = () => `long-${Math.random().toString(36).slice(2, 7)}`;
-
 export default function PlayPage() {
   const { species, symbiosis, decks, paths, speciesById } = useDataset();
   const [today] = useState(() => dailySeed(new Date()));
@@ -363,13 +361,9 @@ export default function PlayPage() {
   const connected = useMemo(() => (place && mode !== 'day' ? connectedTo(place.id, paths, decks) : []), [place, paths, decks, mode]);
   /** What the player's other patches could give a new game here. Their games are played back for it, so only when asked */
   const offers = () => connected.flatMap(({ deck, by }) => {
-    // The patch it was played in the same way comes first. Only one of the two is offered
-    const [first, second] = [false, true].sort((a, b) => Number(b === (mode === 'wild')) - Number(a === (mode === 'wild')))
-      .map(isWild => () => {
-        const patch = patchOf(deck, { species, symbiosis }, readLong(isWild ? `${deck.id}/wild` : deck.id), isWild);
-        return patch && helpFrom(patch, place, by);
-      });
-    return first() ?? second() ?? [];
+    // The patch that was played in the same way comes first. Only one of the two is offered
+    const patches = patchesOf(deck, { species, symbiosis }, readLong, mode === 'wild');
+    return patches.map(patch => helpFrom(patch, place, by)).find(help => help !== null) ?? [];
   });
   const startLong = (help?: Help) => {
     const seed = newSeed();
@@ -400,7 +394,7 @@ export default function PlayPage() {
           Add species that depend on each other. The longer the food chain, the more points.
         </p>
         {place && <PlacePicker places={decks} place={place} onChange={changePlace} />}
-        <p className="mt-1 text-sm"><Link to="/play/how" className="inline-block py-1 font-medium text-emerald-700 underline">How to play</Link> <span aria-hidden="true">·</span> <Link to="/settings" className="inline-block py-1 font-medium text-emerald-700 underline">Try new features</Link></p>
+        <p className="mt-1 text-sm">{decks.length > 1 && <><Link to="/play/map" className="inline-block py-1 font-medium text-emerald-700 underline">Map of places</Link> <span aria-hidden="true">·</span> </>}<Link to="/play/how" className="inline-block py-1 font-medium text-emerald-700 underline">How to play</Link> <span aria-hidden="true">·</span> <Link to="/settings" className="inline-block py-1 font-medium text-emerald-700 underline">Try new features</Link></p>
       </div>
       {!(guided && guide) && (
         <div role="group" aria-label="Kind of game" className="grid auto-cols-fr grid-flow-col gap-1 rounded-lg bg-stone-200 p-1 text-sm">

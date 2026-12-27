@@ -17,7 +17,7 @@ const pack = (id: string, region: Region, species: (string | GuideSpecies)[], de
     schemaVersion: '3.0.0', description: 'd', status: 'published',
   },
   guides: [{ region, species: species.map(s => (typeof s === 'string' ? { id: s } : s)), taxonomic_groups: [], relations: [] }],
-  decks, paths: [],
+  decks, paths: [], lines: [],
 });
 const eats = (source: string, target: string, regions: Region[] = ['france']): Interaction => ({
   verb: 'eats', source, targets: [target], regions, strength: 'important', notes: 'n',
@@ -86,13 +86,18 @@ describe('guides', () => {
 describe('decks', () => {
   const withDeck = (region: Region, species: string[], grazer = 'bird_a') => errorsOf([a, b], [pack('p', 'france', ['bird_a', 'bird_b'], [{
     id: 'park', name: 'Park', near: 'town', region, about: 'a', source: 'https://example.com', checked: '2026-01-01',
-    lands: [{ land: 'woods', setbacks: ['blight'] }], grazer, species,
+    lands: [{ land: 'woods', setbacks: ['blight'] }], grazer, species, map_spot: [0, 0],
   }])]);
 
   it('are linked by paths that lead somewhere', () => {
     const path = (between: [string, string]) => errorsOf([a, b], [{ ...pack('p', 'france', ['bird_a', 'bird_b']), paths: [{ between, by: ['air'], about: 'a' }] }]);
     expect(path(['park', 'park'])[0]).toContain('links a place to itself');
     expect(path(['park', 'wood']).join()).toContain('there is no deck wood');
+  });
+
+  it('are on a line only where a path links each two stops', () => {
+    const lines = [{ name: 'L', about: 'a', stops: ['park', 'wood'] }];
+    expect(errorsOf([a, b], [{ ...pack('p', 'france', ['bird_a', 'bird_b']), lines }]).join()).toContain('no path links park and wood');
   });
 
   it('list species of their guide, once each, with the grazer among them', () => {

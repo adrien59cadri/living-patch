@@ -27,12 +27,16 @@ export function patchOf(deck: Deck, { species, symbiosis }: Data, saved: LongGam
   return line ? { deck, board, state: stateAt(line) } : null;
 }
 
+/** The long games kept in a place: the one with cards, and the one where animals come by themselves */
+export const patchesOf = (deck: Deck, data: Data, read: (shelf: string) => LongGame | null, wildFirst = false): Patch[] =>
+  [wildFirst, !wildFirst].flatMap(isWild => patchOf(deck, data, read(isWild ? `${deck.id}/wild` : deck.id), isWild) ?? []);
+
 /** The places this one is connected to, and how life gets there */
-export const connectedTo = (id: string, paths: Path[], decks: Deck[]): { deck: Deck; by: readonly Way[] }[] =>
-  paths.flatMap(({ between, by }) => {
+export const connectedTo = (id: string, paths: Path[], decks: Deck[]): { deck: Deck; by: readonly Way[]; about: string }[] =>
+  paths.flatMap(({ between, by, about }) => {
     const other = between[0] === id ? between[1] : between[1] === id ? between[0] : null;
     const deck = decks.find(d => d.id === other);
-    return deck ? [{ deck, by }] : [];
+    return deck ? [{ deck, by, about }] : [];
   });
 
 /** What thrives here and can get to that place by itself. Those with the most links first */
