@@ -349,6 +349,9 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "bark"
+      ],
       "strength": "incidental",
       "notes": "Black Willow is a primary food tree for Beaver — bark and cambium eaten; tree felled for dam/lodge construction.",
       "confidence": "inferred",
@@ -989,6 +992,9 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "young"
+      ],
       "strength": "incidental",
       "notes": "Great Blue Heron occasionally takes juvenile Painted Turtles; adults too large to handle.",
       "confidence": "inferred",
@@ -1032,7 +1038,7 @@
         "maryland_to_maine"
       ],
       "strength": "incidental",
-      "notes": "Mink preys on Wood Duck eggs and ducklings; a natural predation pressure on cavity-nesting ducks in beaver pond habitat.",
+      "notes": "Mink hunt Wood Ducks around beaver ponds, where the ducks nest in tree holes.",
       "confidence": "documented",
       "evidence": [
         {
@@ -1136,6 +1142,7 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "by": "caterpillar",
       "strength": "important",
       "notes": "Harvester caterpillars are carnivorous: they eat woolly aphids, including those that live on beech.",
       "confidence": "inferred",
@@ -1577,6 +1584,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "leaves",
+        "twigs"
+      ],
       "strength": "important",
       "notes": "Elk browse the leaves and twigs of oaks.",
       "confidence": "documented",
@@ -1617,6 +1628,9 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "calves"
+      ],
       "strength": "incidental",
       "notes": "Eastern Coyote targets newborn Elk calves (May–June) when calves are left alone in vegetation by the cow. Coyote predation accounts for significant calf mortality in NE PA during the first weeks of life.",
       "confidence": "documented",
@@ -1637,6 +1651,9 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "calves"
+      ],
       "strength": "incidental",
       "notes": "Black Bear is an important predator of Elk calves in late May–June. Bears locate and consume calves hidden in vegetation; a primary mortality source for neonatal elk in PA's recovered population.",
       "confidence": "inferred",
@@ -1644,7 +1661,7 @@
         {
           "title": "Elk",
           "url": "https://en.wikipedia.org/wiki/Elk",
-          "quote": "Predators of elk include wolves, coyotes, brown and black bears, cougars, and Siberian tigers."
+          "quote": "bears are the most significant predators of calves"
         }
       ]
     },
@@ -1657,6 +1674,9 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "fawns"
       ],
       "strength": "important",
       "notes": "Black Bear is a significant predator of White-tailed Deer fawns during May–June when spotted fawns are left alone by does. Fawn predation by bears can account for 15–30% of fawn mortality in the region's forested landscapes.",
@@ -1787,6 +1807,9 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "eggs"
       ],
       "strength": "important",
       "notes": "Raccoon is the primary predator of Painted Turtle nest sites. Females excavate nests in June–July and raccoons locate and excavate 50–90% of nests within days of laying at many sites. A leading cause of turtle population decline in human-adjacent wetlands.",
@@ -2240,6 +2263,9 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "flowers"
       ],
       "strength": "important",
       "notes": "American Black Bear is the primary consumer of Bear Corn in NE PA. Bears emerging from dens in late March–April actively seek out bear corn patches, eating entire above-ground clusters before spring berries and mast become available. Bear corn is calorie-dense relative to other early spring foods and its predictable, year-to-year emergence at fixed locations makes it a reliable post-denning resource. The plant's common name reflects this dependence.",
@@ -4096,6 +4122,10 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "buds",
+        "seeds"
+      ],
       "strength": "incidental",
       "notes": "Deer eat the buds and nutlets.",
       "confidence": "documented",
@@ -4116,6 +4146,10 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "buds",
+        "seeds"
       ],
       "strength": "incidental",
       "notes": "Rabbits eat the buds and nutlets.",
@@ -4305,6 +4339,10 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "eggs",
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Raccoons raid plover nests on beaches.",
       "confidence": "documented",
@@ -4325,6 +4363,10 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "eggs",
+        "chicks"
       ],
       "strength": "incidental",
       "notes": "Foxes raid plover nests on beaches.",
@@ -4543,7 +4585,7 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
-      "source_stage": "Larva (Aphid Lion)",
+      "by": "larva",
       "strength": "important",
       "notes": "Green Lacewing larvae ('aphid lions') — not the nectar-feeding adults — are voracious predators of Oleander Aphid colonies on milkweed, each destroying an entire colony before pupating. A key natural check on aphid outbreaks.",
       "confidence": "inferred",
@@ -4564,7 +4606,6 @@
       "regions": [
         "northeast_pa"
       ],
-      "source_stage": "Adult",
       "strength": "important",
       "notes": "Female wasps oviposit single eggs into living Oleander Aphids; the larva develops inside as an endoparasitoid, eventually killing and mummifying the host. Major natural regulator of aphid colonies on milkweed.",
       "confidence": "inferred",
@@ -4753,6 +4794,10 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "bark",
+        "twigs"
+      ],
       "strength": "incidental",
       "notes": "Gnaws the bark and twigs of saplings.",
       "confidence": "documented",
@@ -4773,6 +4818,9 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "bark"
       ],
       "strength": "incidental",
       "notes": "Eats the bark of saplings.",
@@ -4960,14 +5008,18 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "leaves",
+        "twigs"
+      ],
       "strength": "incidental",
-      "notes": "White-tailed Deers feed on willow twigs, bark, leaves or catkins.",
+      "notes": "Browses willow twigs and leaves.",
       "confidence": "documented",
       "evidence": [
         {
           "title": "Black Willow (Salix nigra), Illinois Wildflowers",
           "url": "https://www.illinoiswildflowers.info/trees/plants/bl_willow.htm",
-          "quote": "Mammals that use Black Willow and other willow species as a source of food include the American Beaver (wood, bark), American Moose and White-tailed Deer (twigs, foliage)…"
+          "quote": "Mammals that use Black Willow and other willow species as a source of food include the American Beaver (wood, bark), American Moose and White-tailed Deer (twigs, foliage), Prairie Vole and Meadow Vole (catkins, foliage), Muskrat and Cottontail Rabbit (bark), Fox Squirrel (buds, catkins), and American Black Bear (buds, catkins, leaves)."
         }
       ]
     },
@@ -4981,14 +5033,18 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "flowers",
+        "leaves"
+      ],
       "strength": "incidental",
-      "notes": "Meadow Voles feed on willow twigs, bark, leaves or catkins.",
+      "notes": "Eats willow catkins and leaves.",
       "confidence": "documented",
       "evidence": [
         {
           "title": "Black Willow (Salix nigra), Illinois Wildflowers",
           "url": "https://www.illinoiswildflowers.info/trees/plants/bl_willow.htm",
-          "quote": "Mammals that use Black Willow and other willow species as a source of food include the American Beaver (wood, bark), American Moose and White-tailed Deer (twigs, foliage), Prairie Vole and Meadow Vole (catkins, foliage)…"
+          "quote": "Mammals that use Black Willow and other willow species as a source of food include the American Beaver (wood, bark), American Moose and White-tailed Deer (twigs, foliage), Prairie Vole and Meadow Vole (catkins, foliage), Muskrat and Cottontail Rabbit (bark), Fox Squirrel (buds, catkins), and American Black Bear (buds, catkins, leaves)."
         }
       ]
     },
@@ -5002,14 +5058,17 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "bark"
+      ],
       "strength": "incidental",
-      "notes": "Eastern Cottontails feed on willow twigs, bark, leaves or catkins.",
+      "notes": "Eats willow bark.",
       "confidence": "documented",
       "evidence": [
         {
           "title": "Black Willow (Salix nigra), Illinois Wildflowers",
           "url": "https://www.illinoiswildflowers.info/trees/plants/bl_willow.htm",
-          "quote": "Mammals that use Black Willow and other willow species as a source of food include … Cottontail Rabbit (bark)…"
+          "quote": "Mammals that use Black Willow and other willow species as a source of food include the American Beaver (wood, bark), American Moose and White-tailed Deer (twigs, foliage), Prairie Vole and Meadow Vole (catkins, foliage), Muskrat and Cottontail Rabbit (bark), Fox Squirrel (buds, catkins), and American Black Bear (buds, catkins, leaves)."
         }
       ]
     },
@@ -5023,14 +5082,19 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "buds",
+        "flowers",
+        "leaves"
+      ],
       "strength": "incidental",
-      "notes": "American Black Bears feed on willow twigs, bark, leaves or catkins.",
+      "notes": "Eats willow buds, catkins and leaves.",
       "confidence": "documented",
       "evidence": [
         {
           "title": "Black Willow (Salix nigra), Illinois Wildflowers",
           "url": "https://www.illinoiswildflowers.info/trees/plants/bl_willow.htm",
-          "quote": "Mammals that use Black Willow and other willow species as a source of food include … American Black Bear (buds, catkins, l…"
+          "quote": "Mammals that use Black Willow and other willow species as a source of food include the American Beaver (wood, bark), American Moose and White-tailed Deer (twigs, foliage), Prairie Vole and Meadow Vole (catkins, foliage), Muskrat and Cottontail Rabbit (bark), Fox Squirrel (buds, catkins), and American Black Bear (buds, catkins, leaves)."
         }
       ]
     },
@@ -5190,6 +5254,10 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "leaves",
+        "twigs"
       ],
       "strength": "incidental",
       "notes": "Sometimes browses the leaves and twigs.",
@@ -5525,6 +5593,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "leaves",
+        "twigs"
+      ],
       "strength": "incidental",
       "notes": "Browses the leaves and twigs.",
       "confidence": "documented",
@@ -5608,6 +5680,10 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "leaves",
+        "twigs"
       ],
       "strength": "important",
       "notes": "Browses the leaves and twigs. Heavy browsing can stop young hemlocks from growing up.",
@@ -5797,6 +5873,10 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "leaves",
+        "twigs"
+      ],
       "strength": "incidental",
       "notes": "Browses the twigs and needles, mostly in winter.",
       "confidence": "documented",
@@ -5817,6 +5897,9 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "seedlings"
       ],
       "strength": "incidental",
       "notes": "Eats small saplings.",
@@ -5969,6 +6052,10 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "leaves",
+        "twigs"
+      ],
       "strength": "incidental",
       "notes": "Browses spruce a little when better food is scarce.",
       "confidence": "inferred",
@@ -6092,6 +6179,10 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "leaves",
+        "twigs"
+      ],
       "strength": "incidental",
       "notes": "Browses the leaves and twigs now and then.",
       "confidence": "documented",
@@ -6111,6 +6202,10 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "leaves",
+        "twigs"
       ],
       "strength": "incidental",
       "notes": "Browses the leaves and twigs now and then.",
@@ -6133,6 +6228,10 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "leaves",
+        "twigs"
+      ],
       "strength": "incidental",
       "notes": "Browses the leaves and twigs.",
       "confidence": "documented",
@@ -6152,6 +6251,10 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "leaves",
+        "twigs"
       ],
       "strength": "incidental",
       "notes": "Browses the leaves and twigs.",
@@ -6173,6 +6276,9 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "bark"
       ],
       "strength": "incidental",
       "notes": "Eats the bark of saplings in winter.",
@@ -6426,6 +6532,9 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "twigs"
+      ],
       "strength": "incidental",
       "notes": "Eats the twigs in winter.",
       "confidence": "documented",
@@ -6467,6 +6576,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "leaves",
+        "twigs"
+      ],
       "strength": "incidental",
       "notes": "Browses the leaves and twigs.",
       "confidence": "documented",
@@ -6488,6 +6601,10 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "leaves",
+        "twigs"
+      ],
       "strength": "incidental",
       "notes": "Browses the leaves and twigs.",
       "confidence": "documented",
@@ -6508,6 +6625,10 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "bark",
+        "twigs"
       ],
       "strength": "incidental",
       "notes": "Eats bark, twigs and saplings.",
@@ -6635,6 +6756,10 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "leaves",
+        "twigs"
+      ],
       "strength": "incidental",
       "notes": "Browses the leaves and twigs.",
       "confidence": "documented",
@@ -6655,6 +6780,11 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "bark",
+        "buds",
+        "twigs"
       ],
       "strength": "incidental",
       "notes": "Eats the bark, buds and twigs of young trees in winter.",
@@ -6843,6 +6973,10 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "leaves",
+        "twigs"
+      ],
       "strength": "incidental",
       "notes": "Browses the twigs and leaves.",
       "confidence": "documented",
@@ -6884,6 +7018,9 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "twigs"
       ],
       "strength": "incidental",
       "notes": "Browses the twigs.",
@@ -7011,6 +7148,10 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "leaves",
+        "twigs"
+      ],
       "strength": "incidental",
       "notes": "Browses the twigs and leaves.",
       "confidence": "documented",
@@ -7073,6 +7214,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "leaves",
+        "twigs"
+      ],
       "strength": "incidental",
       "notes": "Has been seen browsing the leaves and twigs.",
       "confidence": "documented",
@@ -7115,6 +7260,9 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "leaves"
+      ],
       "strength": "incidental",
       "notes": "Eats the leaves when better food is scarce.",
       "confidence": "documented",
@@ -7135,6 +7283,9 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "leaves"
       ],
       "strength": "incidental",
       "notes": "Eats the leaves when better food is scarce.",
@@ -7220,6 +7371,9 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "leaves"
+      ],
       "strength": "incidental",
       "notes": "Sometimes eats the leaves.",
       "confidence": "documented",
@@ -7240,6 +7394,9 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "leaves"
       ],
       "strength": "incidental",
       "notes": "Sometimes eats the leaves.",
@@ -7325,6 +7482,9 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "leaves"
+      ],
       "strength": "incidental",
       "notes": "Eats the leaves, which stay green late in the year.",
       "confidence": "documented",
@@ -7332,7 +7492,7 @@
         {
           "title": "Japanese Honeysuckle (Lonicera japonica), Illinois Wildflowers",
           "url": "https://www.illinoiswildflowers.info/weeds/plants/jp_honeysuckle.htm",
-          "quote": "is eaten by many mammalian herbivores, including the Cottontail Rabbit and White-Tailed Deer."
+          "quote": "The foliage of Japanese Honeysuckle is eaten by many mammalian herbivores, including the Cottontail Rabbit and White-Tailed Deer."
         }
       ]
     },
@@ -7346,6 +7506,9 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "leaves"
+      ],
       "strength": "incidental",
       "notes": "Eats the leaves, which stay green late in the year.",
       "confidence": "documented",
@@ -7353,7 +7516,7 @@
         {
           "title": "Japanese Honeysuckle (Lonicera japonica), Illinois Wildflowers",
           "url": "https://www.illinoiswildflowers.info/weeds/plants/jp_honeysuckle.htm",
-          "quote": "is eaten by many mammalian herbivores, including the Cottontail Rabbit and White-Tailed Deer."
+          "quote": "The foliage of Japanese Honeysuckle is eaten by many mammalian herbivores, including the Cottontail Rabbit and White-Tailed Deer."
         }
       ]
     },
@@ -7535,6 +7698,10 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "leaves",
+        "twigs"
+      ],
       "strength": "incidental",
       "notes": "Browses wild roses in spite of the thorns.",
       "confidence": "inferred",
@@ -7554,6 +7721,10 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "leaves",
+        "twigs"
       ],
       "strength": "incidental",
       "notes": "Browses wild roses in spite of the thorns.",
@@ -7575,6 +7746,10 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "leaves",
+        "twigs"
       ],
       "strength": "incidental",
       "notes": "Browses wild roses in spite of the thorns.",
@@ -7891,8 +8066,10 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
-      "source_stage": "Nymph",
-      "target_stage": "Tadpole",
+      "takes": [
+        "tadpoles"
+      ],
+      "by": "nymph",
       "strength": "incidental",
       "notes": "The underwater nymphs take tadpoles as well as mosquito and mayfly larvae.",
       "confidence": "inferred",
@@ -7998,6 +8175,9 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "larvae"
+      ],
       "strength": "incidental",
       "notes": "Eats the underwater young of many insects.",
       "confidence": "inferred",
@@ -8059,6 +8239,9 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "larvae"
       ],
       "strength": "incidental",
       "notes": "Eats water insects along with plants, small fish and carrion.",
@@ -8227,6 +8410,10 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "eggs",
+        "chicks"
       ],
       "strength": "incidental",
       "notes": "Raids nest holes.",
@@ -8624,7 +8811,10 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
-      "source_stage": "Larva",
+      "takes": [
+        "tadpoles"
+      ],
+      "by": "larva",
       "strength": "important",
       "notes": "In spring pools the salamander larvae hunt wood frog tadpoles.",
       "confidence": "inferred",
@@ -8814,6 +9004,10 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "leaves",
+        "twigs"
+      ],
       "strength": "important",
       "notes": "White-tailed Deers browse the twigs and leaves.",
       "confidence": "documented",
@@ -8834,6 +9028,9 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "wood"
       ],
       "strength": "incidental",
       "notes": "Beavers eat the wood and use branches in dams and lodges.",
@@ -9150,6 +9347,9 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "seedlings"
+      ],
       "strength": "important",
       "notes": "Browsing on seedlings and saplings can stop young birches from growing up.",
       "confidence": "documented",
@@ -9171,6 +9371,9 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "seedlings"
+      ],
       "strength": "incidental",
       "notes": "Browsing on seedlings and saplings can stop young birches from growing up.",
       "confidence": "documented",
@@ -9191,6 +9394,10 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "bark",
+        "wood"
       ],
       "strength": "incidental",
       "notes": "Beavers gnaw the bark and wood.",
@@ -9360,6 +9567,10 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "leaves",
+        "twigs"
+      ],
       "strength": "incidental",
       "notes": "Deer browse the leaves and twigs now and then.",
       "confidence": "documented",
@@ -9381,6 +9592,9 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "bark"
+      ],
       "strength": "incidental",
       "notes": "Porcupines feed on the bark and wood.",
       "confidence": "documented",
@@ -9401,6 +9615,9 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "bark"
       ],
       "strength": "incidental",
       "notes": "Beavers feed on the bark and wood.",
@@ -9570,6 +9787,10 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "leaves",
+        "twigs"
+      ],
       "strength": "important",
       "notes": "Deer browse the twigs, mostly in winter.",
       "confidence": "documented",
@@ -9589,6 +9810,10 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "leaves",
+        "twigs"
       ],
       "strength": "incidental",
       "notes": "Elk browse the twigs, mostly in winter.",
@@ -9610,6 +9835,9 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "seedlings"
       ],
       "strength": "incidental",
       "notes": "Rabbits sometimes eat the seedlings.",
@@ -9841,6 +10069,10 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "leaves",
+        "twigs"
       ],
       "strength": "incidental",
       "notes": "Deer browse it only a little.",
@@ -10157,6 +10389,10 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "leaves",
+        "twigs"
+      ],
       "strength": "incidental",
       "notes": "Deer browse the sprouts.",
       "confidence": "documented",
@@ -10431,6 +10667,9 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "leaves"
+      ],
       "strength": "incidental",
       "notes": "Deer browse the juicy leaves.",
       "confidence": "documented",
@@ -10619,6 +10858,9 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "leaves"
+      ],
       "strength": "important",
       "notes": "Heavy browsing by deer can wipe out trillium patches.",
       "confidence": "documented",
@@ -10640,6 +10882,9 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "leaves"
+      ],
       "strength": "incidental",
       "notes": "Bears eat the young leaves when little else is up.",
       "confidence": "documented",
@@ -10660,6 +10905,9 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "leaves"
       ],
       "strength": "incidental",
       "notes": "Snapping turtles eat the young leaves when little else is up.",
@@ -10745,6 +10993,9 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "bark"
+      ],
       "strength": "incidental",
       "notes": "Rabbits sometimes gnaw the bark.",
       "confidence": "documented",
@@ -10828,6 +11079,9 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "twigs"
       ],
       "strength": "incidental",
       "notes": "Deer browse the twigs.",
@@ -10913,6 +11167,9 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "leaves"
+      ],
       "strength": "incidental",
       "notes": "Deer browse the leaves.",
       "confidence": "documented",
@@ -10933,6 +11190,9 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "leaves"
       ],
       "strength": "incidental",
       "notes": "Deer eat the leaves without harm.",
@@ -11942,6 +12202,9 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "bark"
+      ],
       "strength": "incidental",
       "notes": "Porcupines strip and eat the bark.",
       "confidence": "documented",
@@ -11984,6 +12247,10 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "eggs",
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Raids nests for eggs and chicks.",
       "confidence": "documented",
@@ -11992,6 +12259,11 @@
           "title": "Dendroica fusca, Animal Diversity Web",
           "url": "https://animaldiversity.org/accounts/Dendroica_fusca/",
           "quote": "Known Predators sharp-shinned hawks (Accipiter striatus) Cooper's hawks (Accipiter cooperii) red squirrels…"
+        },
+        {
+          "title": "Dendroica fusca, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Dendroica_fusca/",
+          "quote": "Most predation is on eggs, hatchlings, and fledglings, or on adults as they watch and defend nests."
         }
       ]
     },
@@ -12005,6 +12277,10 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "eggs",
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Raids nests for eggs and chicks.",
       "confidence": "documented",
@@ -12013,6 +12289,11 @@
           "title": "Dendroica fusca, Animal Diversity Web",
           "url": "https://animaldiversity.org/accounts/Dendroica_fusca/",
           "quote": "Known Predators sharp-shinned hawks (Accipiter striatus) Cooper's hawks (Accipiter cooperii) red squirrels (Tamiasciurus hudsonicus) blue jays…"
+        },
+        {
+          "title": "Dendroica fusca, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Dendroica_fusca/",
+          "quote": "Most predation is on eggs, hatchlings, and fledglings, or on adults as they watch and defend nests."
         }
       ]
     },
@@ -12025,6 +12306,10 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "eggs",
+        "chicks"
       ],
       "strength": "incidental",
       "notes": "Jays take eggs and young.",
@@ -12046,6 +12331,10 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "eggs",
+        "chicks"
       ],
       "strength": "incidental",
       "notes": "Crows take eggs and young.",
@@ -12194,6 +12483,10 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "eggs",
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Raids nests for eggs and chicks.",
       "confidence": "documented",
@@ -12214,6 +12507,10 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "eggs",
+        "chicks"
       ],
       "strength": "incidental",
       "notes": "Raids nests for eggs and chicks.",
@@ -12236,6 +12533,10 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "eggs",
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Raids nests for eggs and chicks.",
       "confidence": "documented",
@@ -12256,6 +12557,10 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "eggs",
+        "chicks"
       ],
       "strength": "incidental",
       "notes": "Raids nests for eggs and chicks.",
@@ -12278,6 +12583,10 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "eggs",
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Raids nests for eggs and chicks.",
       "confidence": "documented",
@@ -12298,6 +12607,10 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "eggs",
+        "chicks"
       ],
       "strength": "incidental",
       "notes": "Raids nests for eggs and chicks.",
@@ -12340,6 +12653,9 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "caterpillars"
       ],
       "strength": "incidental",
       "notes": "Tanagers eat the caterpillars.",
@@ -12530,6 +12846,10 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "tadpoles"
+      ],
+      "by": "larva",
       "strength": "important",
       "notes": "Salamander larvae hunt the tadpoles in spring pools.",
       "confidence": "inferred",
@@ -12551,6 +12871,10 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "tadpoles"
+      ],
+      "by": "larva",
       "strength": "incidental",
       "notes": "Its larvae hatch in fall, so they are big enough to eat tadpoles in spring.",
       "confidence": "inferred",
@@ -12656,6 +12980,9 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Owls take chicks from the nest at night.",
       "confidence": "documented",
@@ -12697,6 +13024,10 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "eggs",
+        "chicks"
       ],
       "strength": "incidental",
       "notes": "Raids nests for eggs and chicks.",
@@ -12929,6 +13260,9 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "eggs"
+      ],
       "strength": "incidental",
       "notes": "Newts eat the eggs in spring pools.",
       "confidence": "inferred",
@@ -12991,6 +13325,9 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "seedlings"
       ],
       "strength": "incidental",
       "notes": "Deer eat seedlings and new sprouts.",
@@ -13118,6 +13455,10 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "eggs",
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Crows raid nests for eggs.",
       "confidence": "documented",
@@ -13125,7 +13466,7 @@
         {
           "title": "Buteo platypterus, Animal Diversity Web",
           "url": "https://animaldiversity.org/accounts/Buteo_platypterus/",
-          "quote": "Known Predators raccoons (Procyon lotor) porcupines (Erethizon dorsatum) American crows…"
+          "quote": "Broad-winged hawk eggs and chicks are vulnerable to predation from avian and climbing predators, including raccoons, porcupines, American crows, black bears and great horned owls."
         }
       ]
     },
@@ -13433,6 +13774,10 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "eggs",
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Raids nests on the ground for eggs.",
       "confidence": "documented",
@@ -13453,6 +13798,10 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "eggs",
+        "chicks"
       ],
       "strength": "incidental",
       "notes": "Raids nests on the ground for eggs.",
@@ -13475,6 +13824,10 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "eggs",
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Raids nests on the ground for eggs.",
       "confidence": "documented",
@@ -13495,6 +13848,10 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "eggs",
+        "chicks"
       ],
       "strength": "incidental",
       "notes": "Raids nests on the ground for eggs.",
@@ -13747,6 +14104,10 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "eggs",
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Raids nests for eggs and chicks.",
       "confidence": "documented",
@@ -13767,6 +14128,10 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "eggs",
+        "chicks"
       ],
       "strength": "incidental",
       "notes": "Raids nests for eggs and chicks.",
@@ -13789,6 +14154,10 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "eggs",
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Raids nests for eggs and chicks.",
       "confidence": "documented",
@@ -13809,6 +14178,10 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "eggs",
+        "chicks"
       ],
       "strength": "incidental",
       "notes": "Raids nests for eggs and chicks.",
@@ -13902,6 +14275,10 @@
         "maryland_to_maine"
       ],
       "fulfillment": "any",
+      "takes": [
+        "leaves"
+      ],
+      "by": "caterpillar",
       "strength": "important",
       "notes": "Its caterpillars eat the new spring leaves.",
       "confidence": "documented",
@@ -13968,6 +14345,7 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "by": "larva",
       "strength": "important",
       "notes": "Its larvae live in water-filled tree holes and feed on what grows on rotting beech flowers.",
       "confidence": "documented",
@@ -14014,6 +14392,10 @@
         "maryland_to_maine"
       ],
       "fulfillment": "any",
+      "takes": [
+        "fallen_leaves"
+      ],
+      "by": "larva",
       "strength": "important",
       "notes": "Shreds their fallen leaves in streams, once they have softened.",
       "confidence": "documented",
@@ -14036,6 +14418,9 @@
         "northeast_pa"
       ],
       "fulfillment": "any",
+      "takes": [
+        "larvae"
+      ],
       "strength": "important",
       "notes": "Catches insect larvae on the stream bed.",
       "confidence": "inferred",
@@ -14058,6 +14443,9 @@
         "northeast_pa"
       ],
       "fulfillment": "any",
+      "takes": [
+        "tadpoles"
+      ],
       "strength": "incidental",
       "notes": "Takes tadpoles where they share the water.",
       "confidence": "inferred",
@@ -14080,6 +14468,9 @@
         "northeast_pa"
       ],
       "fulfillment": "any",
+      "takes": [
+        "larvae"
+      ],
       "strength": "important",
       "notes": "Picks young caddisflies off the stream bed.",
       "confidence": "inferred",
@@ -14099,6 +14490,9 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "young"
       ],
       "strength": "incidental",
       "notes": "Eats very young crayfish.",
@@ -14141,6 +14535,9 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "leaves"
+      ],
       "strength": "important",
       "notes": "Eats the leaves of this and many other grasses and wildflowers.",
       "confidence": "documented",
@@ -14166,6 +14563,10 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "flowers",
+        "leaves"
+      ],
       "strength": "important",
       "notes": "Eats the leaves, flowers and seedpods.",
       "confidence": "documented",
@@ -14186,6 +14587,9 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "leaves"
       ],
       "strength": "important",
       "notes": "Eats the leaves.",
@@ -14208,6 +14612,11 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "flowers",
+        "leaves"
+      ],
+      "by": "nymph",
       "strength": "important",
       "notes": "Young grasshoppers eat the leaves and flowers.",
       "confidence": "documented",
@@ -14956,6 +15365,7 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "by": "larva",
       "strength": "incidental",
       "notes": "Its larvae eat caterpillars that drop into the pond.",
       "confidence": "inferred",
@@ -14978,6 +15388,10 @@
         "northeast_pa"
       ],
       "fulfillment": "any",
+      "takes": [
+        "larvae"
+      ],
+      "by": "larva",
       "strength": "important",
       "notes": "Its larvae hunt young insects in the stream.",
       "confidence": "inferred",
@@ -15041,6 +15455,9 @@
       "regions": [
         "northeast_pa",
         "maryland_to_maine"
+      ],
+      "takes": [
+        "larvae"
       ],
       "strength": "incidental",
       "notes": "Eats mosquito larvae in water.",
@@ -15203,6 +15620,7 @@
       "regions": [
         "northeast_pa"
       ],
+      "by": "nymph",
       "strength": "incidental",
       "notes": "Its young live underwater and catch small crayfish.",
       "confidence": "inferred",
@@ -15389,6 +15807,9 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Raccoons raid the low nests.",
       "confidence": "inferred",
@@ -15409,6 +15830,9 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Skunks raid the low nests.",
       "confidence": "inferred",
@@ -15428,6 +15852,9 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "chicks"
       ],
       "strength": "incidental",
       "notes": "Snakes take nestlings from the low nests.",
@@ -15778,6 +16205,9 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "caterpillars"
+      ],
       "strength": "important",
       "notes": "Eats the caterpillars during outbreaks. \"Gypsy moth\" is the old name of the spongy moth.",
       "confidence": "documented",
@@ -15858,6 +16288,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "eggs",
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Grackles take eggs and chicks.",
       "confidence": "documented",
@@ -15878,6 +16312,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "eggs",
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Blue Jays take eggs and chicks.",
       "confidence": "documented",
@@ -15897,6 +16335,10 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "eggs",
+        "chicks"
       ],
       "strength": "incidental",
       "notes": "Crows take eggs and chicks.",
@@ -16846,6 +17288,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "eggs",
+        "goslings"
+      ],
       "strength": "important",
       "notes": "Takes eggs and goslings.",
       "confidence": "documented",
@@ -16865,6 +17311,10 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "eggs",
+        "goslings"
       ],
       "strength": "important",
       "notes": "Takes eggs and goslings.",
@@ -16886,6 +17336,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "eggs",
+        "goslings"
+      ],
       "strength": "incidental",
       "notes": "Takes eggs and goslings.",
       "confidence": "documented",
@@ -16905,6 +17359,10 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "eggs",
+        "goslings"
       ],
       "strength": "incidental",
       "notes": "Takes eggs and goslings.",
@@ -16946,6 +17404,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "eggs",
+        "chicks"
+      ],
       "strength": "important",
       "notes": "Raids the nest.",
       "confidence": "documented",
@@ -16965,6 +17427,10 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "eggs",
+        "chicks"
       ],
       "strength": "incidental",
       "notes": "Raids the nest.",
@@ -16986,6 +17452,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "eggs",
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Raids the nest.",
       "confidence": "documented",
@@ -17005,6 +17475,10 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "eggs",
+        "chicks"
       ],
       "strength": "incidental",
       "notes": "Raids the nest.",
@@ -17499,6 +17973,9 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Broad-winged Hawks take nestlings.",
       "confidence": "documented",
@@ -17518,6 +17995,9 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "chicks"
       ],
       "strength": "incidental",
       "notes": "Cooper's Hawks take nestlings.",
@@ -17539,6 +18019,9 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "corms"
+      ],
       "strength": "incidental",
       "notes": "Digs up the starchy corms.",
       "confidence": "documented",
@@ -17559,6 +18042,9 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "corms"
+      ],
       "strength": "incidental",
       "notes": "Digs up the starchy corms.",
       "confidence": "documented",
@@ -17578,6 +18064,9 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "leaves"
       ],
       "strength": "incidental",
       "notes": "Browses the leaves a little in spring.",
@@ -17679,6 +18168,9 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "leaves"
+      ],
       "strength": "incidental",
       "notes": "Browses the leaves a little.",
       "confidence": "documented",
@@ -17718,6 +18210,9 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "leaves"
       ],
       "strength": "incidental",
       "notes": "Browses the leaves a little.",
@@ -17799,6 +18294,9 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "leaves"
+      ],
       "strength": "incidental",
       "notes": "Browses the leaves in spring.",
       "confidence": "documented",
@@ -17858,6 +18356,9 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "wood"
       ],
       "strength": "incidental",
       "notes": "Beavers sometimes cut it.",
@@ -18058,10 +18559,10 @@
         "plant_goldenrod",
         "plant_common-violet"
       ],
-      "fulfillment": "any",
       "regions": [
         "northeast_pa"
       ],
+      "fulfillment": "any",
       "strength": "important",
       "notes": "Voles live mostly on grasses and other green plants. The source names no species, so these stand for the grasses and wildflowers of a field.",
       "confidence": "inferred",
@@ -18122,6 +18623,10 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "leaves",
+        "twigs"
       ],
       "strength": "incidental",
       "notes": "Browses leaves and twigs.",
@@ -18283,6 +18788,10 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "leaves",
+        "twigs"
       ],
       "strength": "incidental",
       "notes": "Browses viburnum leaves and twigs.",
@@ -18898,6 +19407,9 @@
         "northeast_pa"
       ],
       "fulfillment": "any",
+      "takes": [
+        "larvae"
+      ],
       "strength": "important",
       "notes": "Young caddisflies and other water insects are its main food.",
       "confidence": "inferred",
@@ -18920,6 +19432,9 @@
         "northeast_pa"
       ],
       "fulfillment": "any",
+      "takes": [
+        "larvae"
+      ],
       "strength": "important",
       "notes": "Eats dragonfly larvae.",
       "confidence": "inferred",
@@ -19082,6 +19597,9 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "tadpoles"
+      ],
       "strength": "incidental",
       "notes": "Takes tadpoles when fish are harder to catch.",
       "confidence": "inferred",
@@ -19124,6 +19642,9 @@
         "northeast_pa"
       ],
       "fulfillment": "any",
+      "takes": [
+        "larvae"
+      ],
       "strength": "important",
       "notes": "Eats the water-living young of dragonflies.",
       "confidence": "inferred",
@@ -19784,6 +20305,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "eggs",
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Rat snakes raid the nests.",
       "confidence": "documented",
@@ -19803,6 +20328,10 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "eggs",
+        "chicks"
       ],
       "strength": "incidental",
       "notes": "Garter snakes raid the nests.",
@@ -19824,6 +20353,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "eggs",
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Blue Jays take eggs and young.",
       "confidence": "documented",
@@ -19843,6 +20376,10 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "eggs",
+        "chicks"
       ],
       "strength": "incidental",
       "notes": "Crows take eggs and young.",
@@ -20088,6 +20625,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "eggs",
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Takes eggs and young.",
       "confidence": "documented",
@@ -20096,6 +20637,11 @@
           "title": "Animal Diversity Web: Setophaga ruticilla (American Redstart)",
           "url": "https://animaldiversity.org/accounts/Setophaga_ruticilla/",
           "quote": "Common terrestrial predators include red squirrels, fishers, eastern chipmunks, black bears, flying squirrels"
+        },
+        {
+          "title": "Animal Diversity Web: Setophaga ruticilla (American Redstart)",
+          "url": "https://animaldiversity.org/accounts/Setophaga_ruticilla/",
+          "quote": "Highest rates of predation occur during the breeding season when eggs and helpless nestlings are abundant and easy prey for terrestrial predators."
         }
       ]
     },
@@ -20108,6 +20654,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "eggs",
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Takes eggs and young.",
       "confidence": "documented",
@@ -20116,6 +20666,11 @@
           "title": "Animal Diversity Web: Setophaga ruticilla (American Redstart)",
           "url": "https://animaldiversity.org/accounts/Setophaga_ruticilla/",
           "quote": "Common terrestrial predators include red squirrels, fishers, eastern chipmunks, black bears, flying squirrels"
+        },
+        {
+          "title": "Animal Diversity Web: Setophaga ruticilla (American Redstart)",
+          "url": "https://animaldiversity.org/accounts/Setophaga_ruticilla/",
+          "quote": "Highest rates of predation occur during the breeding season when eggs and helpless nestlings are abundant and easy prey for terrestrial predators."
         }
       ]
     },
@@ -20128,6 +20683,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "eggs",
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Takes eggs at night.",
       "confidence": "documented",
@@ -20136,6 +20695,11 @@
           "title": "Animal Diversity Web: Setophaga ruticilla (American Redstart)",
           "url": "https://animaldiversity.org/accounts/Setophaga_ruticilla/",
           "quote": "Common terrestrial predators include red squirrels, fishers, eastern chipmunks, black bears, flying squirrels"
+        },
+        {
+          "title": "Animal Diversity Web: Setophaga ruticilla (American Redstart)",
+          "url": "https://animaldiversity.org/accounts/Setophaga_ruticilla/",
+          "quote": "Highest rates of predation occur during the breeding season when eggs and helpless nestlings are abundant and easy prey for terrestrial predators."
         }
       ]
     },
@@ -20148,6 +20712,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "eggs",
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Blue Jays may take nestlings.",
       "confidence": "inferred",
@@ -20156,6 +20724,11 @@
           "title": "Animal Diversity Web: Setophaga ruticilla (American Redstart)",
           "url": "https://animaldiversity.org/accounts/Setophaga_ruticilla/",
           "quote": "Possible aerial predators include jaegers, blue jays"
+        },
+        {
+          "title": "Animal Diversity Web: Setophaga ruticilla (American Redstart)",
+          "url": "https://animaldiversity.org/accounts/Setophaga_ruticilla/",
+          "quote": "Aerial predators take nestlings, eggs, or even adults in flight."
         }
       ]
     },
@@ -20228,6 +20801,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "eggs",
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Likely to raid the ground nests.",
       "confidence": "inferred",
@@ -20247,6 +20824,10 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "eggs",
+        "chicks"
       ],
       "strength": "incidental",
       "notes": "Likely to raid the ground nests.",
@@ -20408,6 +20989,9 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "eggs"
+      ],
       "strength": "incidental",
       "notes": "Catbirds break and eat the eggs.",
       "confidence": "documented",
@@ -20428,6 +21012,9 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "eggs"
+      ],
       "strength": "incidental",
       "notes": "Garter snakes eat the eggs.",
       "confidence": "documented",
@@ -20436,6 +21023,11 @@
           "title": "Animal Diversity Web: Toxostoma rufum (Brown Thrasher)",
           "url": "https://animaldiversity.org/accounts/Toxostoma_rufum/",
           "quote": "Known Predators gray catbirds (Dumetella carolinensis) eastern yellowbelly racers (Coluber constrictor) common garter snakes (Thamnophis sirtalis) Great Plains rat snakes (Elaphe emoryi) common king snakes (Lampropeltis getula), milk snakes (Lampropeltis triangulum) prarie king snakes (Lampropeltis calligaster) black rat snake (Elaphe obsoleta) bull snakes (Pituophis) domestic cats (Felis silvestris) peregrine falcons (Falco peregrinus)"
+        },
+        {
+          "title": "Animal Diversity Web: Toxostoma rufum (Brown Thrasher)",
+          "url": "https://animaldiversity.org/accounts/Toxostoma_rufum/",
+          "quote": "The eggs of brown thrashers are also preyed on by many species of snakes."
         }
       ]
     },
@@ -20448,6 +21040,9 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "eggs"
+      ],
       "strength": "incidental",
       "notes": "Rat snakes eat the eggs.",
       "confidence": "documented",
@@ -20456,6 +21051,11 @@
           "title": "Animal Diversity Web: Toxostoma rufum (Brown Thrasher)",
           "url": "https://animaldiversity.org/accounts/Toxostoma_rufum/",
           "quote": "Known Predators gray catbirds (Dumetella carolinensis) eastern yellowbelly racers (Coluber constrictor) common garter snakes (Thamnophis sirtalis) Great Plains rat snakes (Elaphe emoryi) common king snakes (Lampropeltis getula), milk snakes (Lampropeltis triangulum) prarie king snakes (Lampropeltis calligaster) black rat snake (Elaphe obsoleta) bull snakes (Pituophis) domestic cats (Felis silvestris) peregrine falcons (Falco peregrinus)"
+        },
+        {
+          "title": "Animal Diversity Web: Toxostoma rufum (Brown Thrasher)",
+          "url": "https://animaldiversity.org/accounts/Toxostoma_rufum/",
+          "quote": "The eggs of brown thrashers are also preyed on by many species of snakes."
         }
       ]
     },
@@ -20508,6 +21108,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "buds",
+        "flowers"
+      ],
       "strength": "incidental",
       "notes": "Eats beech buds and flowers in spring.",
       "confidence": "documented",
@@ -20528,6 +21132,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "eggs",
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Blue Jays raid the nests.",
       "confidence": "documented",
@@ -20547,6 +21155,10 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "eggs",
+        "chicks"
       ],
       "strength": "incidental",
       "notes": "Grackles raid the nests.",
@@ -20748,6 +21360,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "eggs",
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Takes eggs and young.",
       "confidence": "documented",
@@ -20767,6 +21383,10 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "eggs",
+        "chicks"
       ],
       "strength": "incidental",
       "notes": "Takes eggs and young.",
@@ -20788,6 +21408,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "eggs",
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Takes eggs and young.",
       "confidence": "documented",
@@ -20807,6 +21431,10 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "eggs",
+        "chicks"
       ],
       "strength": "incidental",
       "notes": "Takes eggs and young.",
@@ -21151,6 +21779,9 @@
       "regions": [
         "maryland_to_maine"
       ],
+      "takes": [
+        "twigs"
+      ],
       "strength": "incidental",
       "notes": "Moose browse the twigs.",
       "confidence": "documented",
@@ -21291,6 +21922,9 @@
       "regions": [
         "maryland_to_maine"
       ],
+      "takes": [
+        "buds"
+      ],
       "strength": "important",
       "notes": "Grouse eat the buds, an important winter food.",
       "confidence": "documented",
@@ -21351,6 +21985,10 @@
       "regions": [
         "maryland_to_maine"
       ],
+      "takes": [
+        "bark",
+        "wood"
+      ],
       "strength": "incidental",
       "notes": "Beavers gnaw the wood and inner bark.",
       "confidence": "documented",
@@ -21370,6 +22008,9 @@
       ],
       "regions": [
         "maryland_to_maine"
+      ],
+      "takes": [
+        "bark"
       ],
       "strength": "incidental",
       "notes": "Porcupines feed on the inner bark.",
@@ -21411,6 +22052,9 @@
       "regions": [
         "maryland_to_maine"
       ],
+      "takes": [
+        "seedlings"
+      ],
       "strength": "important",
       "notes": "Hares browse the seedlings.",
       "confidence": "documented",
@@ -21430,6 +22074,9 @@
       ],
       "regions": [
         "maryland_to_maine"
+      ],
+      "takes": [
+        "leaves"
       ],
       "strength": "incidental",
       "notes": "Deer eat many of the leaves in fall.",
@@ -21470,6 +22117,10 @@
       ],
       "regions": [
         "maryland_to_maine"
+      ],
+      "takes": [
+        "leaves",
+        "twigs"
       ],
       "strength": "incidental",
       "notes": "Moose browse the leaves and twigs now and then.",
@@ -21550,6 +22201,9 @@
       ],
       "regions": [
         "maryland_to_maine"
+      ],
+      "takes": [
+        "leaves"
       ],
       "strength": "incidental",
       "notes": "Moose eat the leaves without harm.",
@@ -21891,6 +22545,9 @@
       "regions": [
         "maryland_to_maine"
       ],
+      "takes": [
+        "eggs"
+      ],
       "strength": "critical",
       "notes": "The eggs fuel the last leg to the Arctic. Knots declined when crabs were overfished.",
       "confidence": "documented",
@@ -21910,6 +22567,9 @@
       ],
       "regions": [
         "maryland_to_maine"
+      ],
+      "takes": [
+        "eggs"
       ],
       "strength": "important",
       "notes": "Turnstones dig up the buried eggs, which other birds then share.",
@@ -22030,6 +22690,9 @@
       ],
       "regions": [
         "maryland_to_maine"
+      ],
+      "takes": [
+        "shoots"
       ],
       "strength": "critical",
       "notes": "It grazes the shoots and climbs them to escape crabs.",
@@ -22531,6 +23194,9 @@
       "regions": [
         "maryland_to_maine"
       ],
+      "takes": [
+        "young"
+      ],
       "strength": "incidental",
       "notes": "Bass take young eels.",
       "confidence": "documented",
@@ -22691,14 +23357,17 @@
       "regions": [
         "maryland_to_maine"
       ],
+      "takes": [
+        "eggs"
+      ],
       "strength": "incidental",
-      "notes": "Takes eggs and chicks from beach nests.",
+      "notes": "Takes eggs from beach nests.",
       "confidence": "documented",
       "evidence": [
         {
           "title": "Haematopus palliatus, Animal Diversity Web",
           "url": "https://animaldiversity.org/accounts/Haematopus_palliatus/",
-          "quote": "While skunks, raccoons…"
+          "quote": "While skunks, raccoons, great black-backed gulls, and herring gulls all prey on American oystercatcher eggs"
         }
       ]
     },
@@ -22711,14 +23380,17 @@
       "regions": [
         "maryland_to_maine"
       ],
+      "takes": [
+        "eggs"
+      ],
       "strength": "incidental",
-      "notes": "Takes eggs and chicks from beach nests.",
+      "notes": "Takes eggs from beach nests.",
       "confidence": "documented",
       "evidence": [
         {
           "title": "Haematopus palliatus, Animal Diversity Web",
           "url": "https://animaldiversity.org/accounts/Haematopus_palliatus/",
-          "quote": "While skunks, raccoons, great black-backed gulls, and herring gulls…"
+          "quote": "While skunks, raccoons, great black-backed gulls, and herring gulls all prey on American oystercatcher eggs"
         }
       ]
     },
@@ -22790,6 +23462,10 @@
       ],
       "regions": [
         "maryland_to_maine"
+      ],
+      "takes": [
+        "eggs",
+        "ducklings"
       ],
       "strength": "incidental",
       "notes": "Gulls take eggs and ducklings.",
@@ -22873,6 +23549,9 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "ducklings"
+      ],
       "strength": "incidental",
       "notes": "Takes ducklings.",
       "confidence": "documented",
@@ -22894,6 +23573,9 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "ducklings"
+      ],
       "strength": "incidental",
       "notes": "Takes ducklings.",
       "confidence": "documented",
@@ -22915,6 +23597,9 @@
         "northeast_pa",
         "maryland_to_maine"
       ],
+      "takes": [
+        "eggs"
+      ],
       "strength": "incidental",
       "notes": "Raids nests for eggs.",
       "confidence": "documented",
@@ -22935,6 +23620,10 @@
       "regions": [
         "maryland_to_maine"
       ],
+      "takes": [
+        "eggs",
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Takes eggs or chicks.",
       "confidence": "documented",
@@ -22942,7 +23631,7 @@
         {
           "title": "Gavia immer, Animal Diversity Web",
           "url": "https://animaldiversity.org/accounts/Gavia_immer/",
-          "quote": "Known Predators gulls (Larus) crows (Corvus) ravens (Corvus) raccoons…"
+          "quote": "Gulls, crows, ravens, bald eagles raccoons, skunks, minks and weasels, snapping turtles and large fish are predators of loon eggs and chicks."
         }
       ]
     },
@@ -22975,6 +23664,10 @@
       "regions": [
         "maryland_to_maine"
       ],
+      "takes": [
+        "eggs",
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Takes eggs or chicks.",
       "confidence": "documented",
@@ -22982,7 +23675,7 @@
         {
           "title": "Gavia immer, Animal Diversity Web",
           "url": "https://animaldiversity.org/accounts/Gavia_immer/",
-          "quote": "Known Predators gulls (Larus) crows (Corvus) ravens (Corvus) raccoons (Procyon lotor) skunks (Mephitinae) minks and weasels (Mustela) snapping turtles…"
+          "quote": "Gulls, crows, ravens, bald eagles raccoons, skunks, minks and weasels, snapping turtles and large fish are predators of loon eggs and chicks."
         }
       ]
     },
@@ -23115,6 +23808,9 @@
       "regions": [
         "maryland_to_maine"
       ],
+      "takes": [
+        "eggs"
+      ],
       "strength": "important",
       "notes": "The worst nest raider: it digs up whole clutches.",
       "confidence": "documented",
@@ -23214,6 +23910,10 @@
       ],
       "regions": [
         "maryland_to_maine"
+      ],
+      "takes": [
+        "eggs",
+        "chicks"
       ],
       "strength": "incidental",
       "notes": "Raids colonies for eggs and chicks.",
@@ -23375,6 +24075,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "bark",
+        "wood"
+      ],
       "strength": "important",
       "notes": "Eats the bark and builds with the branches.",
       "confidence": "documented",
@@ -23394,6 +24098,10 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "leaves",
+        "twigs"
       ],
       "strength": "incidental",
       "notes": "Browses twigs and leaves.",
@@ -23755,6 +24463,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "leaves",
+        "twigs"
+      ],
       "strength": "incidental",
       "notes": "Browses it now and then, but prefers other plants.",
       "confidence": "documented",
@@ -23935,6 +24647,9 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "leaves"
+      ],
       "strength": "incidental",
       "notes": "Browses it now and then, despite the stinging hairs.",
       "confidence": "documented",
@@ -23954,6 +24669,9 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "leaves"
       ],
       "strength": "incidental",
       "notes": "Browses the leaves a little.",
@@ -24121,6 +24839,9 @@
         "northeast_pa"
       ],
       "fulfillment": "any",
+      "takes": [
+        "larvae"
+      ],
       "strength": "important",
       "notes": "Young chubs eat water insects.",
       "confidence": "inferred",
@@ -24266,6 +24987,9 @@
         "northeast_pa"
       ],
       "fulfillment": "any",
+      "takes": [
+        "larvae"
+      ],
       "strength": "important",
       "notes": "All three live in the water when young.",
       "confidence": "inferred",
@@ -24456,6 +25180,9 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Raids nests.",
       "confidence": "documented",
@@ -24645,6 +25372,9 @@
         "northeast_pa"
       ],
       "fulfillment": "any",
+      "takes": [
+        "fallen_leaves"
+      ],
       "strength": "important",
       "notes": "Its net catches bits of fallen leaves and algae drifting by. Trees along the creek supply many of the leaves.",
       "confidence": "inferred",
@@ -24664,6 +25394,10 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "leaves",
+        "rootstocks"
       ],
       "strength": "important",
       "notes": "Muskrat eats Fragrant Water Lily.",
@@ -24685,6 +25419,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "leaves",
+        "rootstocks"
+      ],
       "strength": "important",
       "notes": "Beaver eats Fragrant Water Lily.",
       "confidence": "documented",
@@ -24704,6 +25442,10 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "leaves",
+        "seeds"
       ],
       "strength": "important",
       "notes": "Common Snapping Turtle eats Fragrant Water Lily.",
@@ -24725,6 +25467,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "leaves",
+        "seeds"
+      ],
       "strength": "important",
       "notes": "Painted Turtle eats Fragrant Water Lily.",
       "confidence": "documented",
@@ -24744,6 +25490,9 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "leaves"
       ],
       "strength": "incidental",
       "notes": "White-tailed Deer eats Fragrant Water Lily.",
@@ -24785,6 +25534,9 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "rootstocks"
+      ],
       "strength": "incidental",
       "notes": "Beaver eats Spatterdock.",
       "confidence": "documented",
@@ -24804,6 +25556,9 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "rootstocks"
       ],
       "strength": "incidental",
       "notes": "Muskrat eats Spatterdock.",
@@ -24825,6 +25580,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "leaves",
+        "seeds"
+      ],
       "strength": "important",
       "notes": "Common Snapping Turtle eats Spatterdock.",
       "confidence": "documented",
@@ -24844,6 +25603,10 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "leaves",
+        "seeds"
       ],
       "strength": "important",
       "notes": "Painted Turtle eats Spatterdock.",
@@ -24945,6 +25708,9 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "leaves"
+      ],
       "strength": "incidental",
       "notes": "Muskrat eats Pickerelweed.",
       "confidence": "documented",
@@ -24964,6 +25730,9 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "leaves"
       ],
       "strength": "incidental",
       "notes": "White-tailed Deer eats Pickerelweed.",
@@ -25224,6 +25993,9 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "tubers"
       ],
       "strength": "important",
       "notes": "Muskrat eats Common Arrowhead.",
@@ -25572,6 +26344,9 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "young"
+      ],
       "strength": "important",
       "notes": "Great Blue Heron hunts Largemouth Bass.",
       "confidence": "documented",
@@ -25714,6 +26489,9 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "larvae"
+      ],
       "strength": "incidental",
       "notes": "Rock Bass hunts Net-spinning Caddisfly.",
       "confidence": "inferred",
@@ -25799,6 +26577,9 @@
         "northeast_pa"
       ],
       "fulfillment": "any",
+      "takes": [
+        "larvae"
+      ],
       "strength": "critical",
       "notes": "Banded Killifish hunts Net-spinning Caddisfly or Ebony Jewelwing.",
       "confidence": "inferred",
@@ -26028,6 +26809,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "eggs",
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Raccoons take eggs and chicks.",
       "confidence": "documented",
@@ -26035,7 +26820,7 @@
         {
           "title": "Animal Diversity Web: Ardea alba (great egret)",
           "url": "https://animaldiversity.org/accounts/Ardea_alba/",
-          "quote": "raccoons (Procyon lotor, which are the most threatening)"
+          "quote": "However, eggs and nestlings are exposed to numerous predators including crows (family Corvidae), vultures (family Cathartidae), and raccoons (Procyon lotor, which are the most threatening)."
         }
       ]
     },
@@ -26134,6 +26919,10 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "leaves",
+        "seeds"
       ],
       "strength": "important",
       "notes": "It eats both the leaves and the seeds, diving to reach them.",
@@ -26235,6 +27024,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "eggs",
+        "chicks"
+      ],
       "strength": "incidental",
       "notes": "Raccoons mostly take eggs and chicks.",
       "confidence": "documented",
@@ -26242,7 +27035,7 @@
         {
           "title": "Animal Diversity Web: Fulica americana (American coot)",
           "url": "https://animaldiversity.org/accounts/Fulica_americana/",
-          "quote": "Known Predators osprey (Pandion haliaetus) bald eagles (Haliaeetus leucocephalus) raccoons (Procyon lotor) striped skunks (Mephitis mephitis) red foxes (Vulpes vulpes) coyotes (Canis latrans)"
+          "quote": "Eggs and nestlings are preyed upon by raccoons, skunks, foxes, coyotes, snapping turtles, and many other small predators."
         }
       ]
     },
@@ -26274,6 +27067,10 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "eggs",
+        "chicks"
       ],
       "strength": "incidental",
       "notes": "It takes eggs and young coots.",
@@ -26595,6 +27392,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "leaves",
+        "seeds"
+      ],
       "strength": "important",
       "notes": "It eats the leaves, stalks and seeds.",
       "confidence": "documented",
@@ -26614,6 +27415,10 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "leaves",
+        "seeds"
       ],
       "strength": "important",
       "notes": "It eats the seeds or leaves.",
@@ -26949,6 +27754,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "leaves",
+        "rootstocks"
+      ],
       "strength": "important",
       "notes": "Muskrats eat the leaves and rootstocks of Soft Rush.",
       "confidence": "documented",
@@ -26969,6 +27778,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "roots",
+        "shoots"
+      ],
       "strength": "incidental",
       "notes": "Muskrats eat some roots, sprouts and stems of Tussock Sedge.",
       "confidence": "documented",
@@ -26988,6 +27801,10 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "leaves",
+        "rootstocks"
       ],
       "strength": "important",
       "notes": "Muskrats eat the leaves and rhizomes of Great Bulrush.",
@@ -27229,6 +28046,9 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "larvae"
+      ],
       "strength": "incidental",
       "notes": "Map turtles eat caddisfly cases; the source does not name this caddisfly.",
       "confidence": "inferred",
@@ -27289,6 +28109,7 @@
       "regions": [
         "northeast_pa"
       ],
+      "by": "larva",
       "strength": "important",
       "notes": "The larvae of some midges live on algae. Many others eat dead plant matter.",
       "confidence": "documented",
@@ -27309,6 +28130,7 @@
       "regions": [
         "northeast_pa"
       ],
+      "by": "nymph",
       "strength": "important",
       "notes": "Young mayflies graze on algae.",
       "confidence": "documented",
@@ -27349,6 +28171,7 @@
       "regions": [
         "northeast_pa"
       ],
+      "by": "tadpole",
       "strength": "incidental",
       "notes": "Green Frog tadpoles eat algae.",
       "confidence": "documented",
@@ -27369,6 +28192,7 @@
       "regions": [
         "northeast_pa"
       ],
+      "by": "tadpole",
       "strength": "incidental",
       "notes": "American Bullfrog tadpoles eat mainly algae.",
       "confidence": "documented",
@@ -27389,6 +28213,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "larvae"
+      ],
+      "by": "nymph",
       "strength": "important",
       "notes": "Young Common Whitetails hunt mayfly larvae under water.",
       "confidence": "documented",
@@ -27409,6 +28237,10 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "larvae"
+      ],
+      "by": "nymph",
       "strength": "important",
       "notes": "Young dragonflies hunt mayfly larvae. The source is about dragonflies as a whole.",
       "confidence": "inferred",
@@ -27429,6 +28261,7 @@
       "regions": [
         "northeast_pa"
       ],
+      "by": "nymph",
       "strength": "incidental",
       "notes": "Young dragonflies hunt small crustaceans. The source is about dragonflies as a whole.",
       "confidence": "inferred",
@@ -27509,6 +28342,9 @@
       "regions": [
         "northeast_pa"
       ],
+      "takes": [
+        "larvae"
+      ],
       "strength": "important",
       "notes": "Pumpkinseeds eat insect larvae; the source does not name midges.",
       "confidence": "inferred",
@@ -27548,6 +28384,9 @@
       ],
       "regions": [
         "northeast_pa"
+      ],
+      "takes": [
+        "larvae"
       ],
       "strength": "important",
       "notes": "White Suckers eat midge larvae off the bottom.",
@@ -27669,6 +28508,7 @@
       "regions": [
         "northeast_pa"
       ],
+      "by": "nymph",
       "strength": "important",
       "notes": "Young Common Whitetails hunt small water animals; the source does not name midges.",
       "confidence": "inferred",

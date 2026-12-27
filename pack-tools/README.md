@@ -146,7 +146,8 @@ Add it to `interactions.json`, or add your region to `regions` if the link is al
 - `regions`: where it holds. Both species must be in the guide of each. Keep `notes` true for all of them.
 - The academic category (mutualism, predation, …) comes from the verb. Don't write it.
 - `fulfillment: "any"` means one of several targets is enough. `"all"` means every one is needed.
-- `source_stage` / `target_stage`: only when the claim is about one life stage. Use the name of a stage listed under that species' `life_stages`, such as `"Larva"`.
+- `takes`: what is eaten, when it is not the whole: `["eggs", "goslings"]` with `eats`, `["bark", "twigs"]` with `eats_plant`. The app then says "eats eggs and goslings of". Add it whenever the source says so. Leave it out when adults are taken too.
+- `by`: only when the young do it and the adults don't, such as `"tadpole"`.
 - `strength`: `critical` (can't live here without it), `important`, or `incidental`.
 - `confidence` and `evidence` go together. Use `documented` when the source names both species, and `inferred`
   when it only supports the claim more broadly ("owls", "Asteraceae").

@@ -18,7 +18,7 @@
 import { z } from 'zod';
 import { INTERACTION_VERB_KEYS } from './interactions.js';
 import {
-  BEHAVIORS, DIETS, FORMS, FORM_GROUPS, HABITATS, KEYSTONE_TYPES, LANDS, REGIONS, ROLES, SEASONS, SETBACK_IDS, WAYS, keysOf, replacements,
+  ANIMAL_PARTS, BEHAVIORS, DIETS, EARLY_STAGES, FORMS, FORM_GROUPS, HABITATS, KEYSTONE_TYPES, LANDS, PLANT_PARTS, REGIONS, ROLES, SEASONS, SETBACK_IDS, WAYS, keysOf, replacements,
 } from './vocabulary.js';
 
 export const SCHEMA_VERSION = '3.0.0';
@@ -199,9 +199,10 @@ export const InteractionSchema = z
     regions: listOf(RegionSchema),
     /** Only with several targets. 'any' = one is enough. 'all' = every one is needed. */
     fulfillment: z.enum(['any', 'all']).optional(),
-    /** Only when the claim is about one life stage: the name of a stage listed on that species. */
-    source_stage: z.string().min(1).optional(),
-    target_stage: z.string().min(1).optional(),
+    /** What is eaten, when it is not the whole: a crow takes the eggs of a goose. True of every target. */
+    takes: listOf(z.enum([...keysOf(ANIMAL_PARTS), ...keysOf(PLANT_PARTS)])).optional(),
+    /** Only when the young do it and the adults don't: a tadpole eats algae. */
+    by: z.enum(keysOf(EARLY_STAGES)).optional(),
     strength: StrengthSchema,
     notes: z.string().min(1),
     confidence: ConfidenceSchema.optional(),
@@ -212,8 +213,9 @@ export const InteractionSchema = z
     if (value.fulfillment !== undefined && value.targets.length === 1) {
       ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'fulfillment needs more than one target' });
     }
-    if (value.target_stage !== undefined && value.targets.length > 1) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'target_stage needs a single target' });
+    for (const part of value.takes ?? []) {
+      const verb = part in ANIMAL_PARTS ? 'eats' : 'eats_plant';
+      if (value.verb !== verb) ctx.addIssue({ code: z.ZodIssueCode.custom, message: `takes "${part}" only goes with ${verb}` });
     }
     if (value.targets.includes(value.source)) {
       ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'a species cannot interact with itself' });

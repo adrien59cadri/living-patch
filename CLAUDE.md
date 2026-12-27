@@ -27,7 +27,7 @@ Full guide: `pack-tools/README.md`.
 - `pack-tools/lib/bundle.ts` joins these into what the app downloads, where a guide entry becomes a full **Occurrence**. Tests use the same code through `app/src/test/realData.ts`.
 - **All species data belongs in the catalogue or a pack**, never in `app/src`. The app holds only rules, descriptions of words, and drawings.
 - Regions: `northeast_pa` (shown as "Eastern Pennsylvania", always on), `maryland_to_maine` and `france` (turned on in Settings), `florida` (draft).
-- **Interaction**: `source` *verb* `targets`. Verbs live in `pack-tools/lib/interactions.ts`; the category (mutualism, herbivory, …) is derived, never stored.
+- **Interaction**: `source` *verb* `targets`. Verbs live in `pack-tools/lib/interactions.ts`; the category (mutualism, herbivory, …) is derived, never stored. `takes` says what is eaten when it is not the whole (eggs, bark), and `by` that only the young do it. Always put a link in words with `wordsOf`, so a crow "eats eggs and goslings of" a goose, not "eats" it.
 - **Evidence**: `confidence` (`documented` | `inferred`) and `evidence` go together. Every link needs a source, or the build stops: leave the link out if there is none. Never invent a citation or a quote. After adding links, run `npm run check:online -- quotes --changed main`: it looks for each quote on its page. The other parts (`names`, `ranges`, `status`) are in `pack-tools/README.md`.
 - `buildIndexes` (`app/src/data/index.ts`) joins packs: a species in two regions is one `Species` with several `occurrences`. Use `occurrencesOf` / `viewInRegion` (`app/src/lib/occurrences.ts`) for anything regional.
 - `app/src/lib/filterSections.ts` drives both the chip bar and the filter panel. Add filters there once.

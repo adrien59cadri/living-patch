@@ -26,6 +26,46 @@ export const SETBACK_IDS = ['blight', 'flood', 'drought', 'dam_break', 'dry_year
 export const WAYS = ['water', 'air', 'birds', 'stream'] as const;
 export type Way = (typeof WAYS)[number];
 
+/** What is eaten of an animal, when a link is only about that */
+export const ANIMAL_PARTS = {
+  eggs: { label: 'eggs' },
+  chicks: { label: 'chicks' },
+  goslings: { label: 'goslings' },
+  ducklings: { label: 'ducklings' },
+  fawns: { label: 'fawns' },
+  calves: { label: 'calves' },
+  tadpoles: { label: 'tadpoles' },
+  caterpillars: { label: 'caterpillars' },
+  larvae: { label: 'larvae' },
+  young: { label: 'young' },
+} as const;
+
+/** What is eaten of a plant. Seeds, fruit, nectar and sap have verbs of their own, for when a link is only about them */
+export const PLANT_PARTS = {
+  leaves: { label: 'leaves' },
+  fallen_leaves: { label: 'fallen leaves' },
+  twigs: { label: 'twigs' },
+  bark: { label: 'bark' },
+  wood: { label: 'wood' },
+  buds: { label: 'buds' },
+  flowers: { label: 'flowers' },
+  seeds: { label: 'seeds' },
+  shoots: { label: 'shoots' },
+  seedlings: { label: 'seedlings' },
+  roots: { label: 'roots' },
+  rootstocks: { label: 'rootstocks' },
+  corms: { label: 'corms' },
+  tubers: { label: 'tubers' },
+} as const;
+
+/** The stage of life in which a species does something it does not do later */
+export const EARLY_STAGES = {
+  caterpillar: { label: 'caterpillar', many: 'caterpillars' },
+  larva: { label: 'larva', many: 'larvae' },
+  nymph: { label: 'nymph', many: 'nymphs' },
+  tadpole: { label: 'tadpole', many: 'tadpoles' },
+} as const;
+
 export const HABITAT_GROUPS = {
   wooded: { label: 'Forest & Woodland' },
   aquatic: { label: 'Wetland & Water' },
@@ -231,6 +271,8 @@ export const BEHAVIORS = [
   'shade_tolerant', 'drought_tolerant', 'salt_tolerant', 'fire_adapted', 'mycorrhizal',
 ] as const;
 
+export type Part = keyof typeof ANIMAL_PARTS | keyof typeof PLANT_PARTS;
+export type EarlyStage = keyof typeof EARLY_STAGES;
 export type Region = keyof typeof REGIONS;
 export type Habitat = keyof typeof HABITATS;
 export type HabitatGroup = keyof typeof HABITAT_GROUPS;

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { GuideSpeciesSchema, InteractionSchema, TaxonSchema } from '../../lib/schema.js';
-import { INTERACTION_VERBS, categoryOf } from '../../lib/interactions.js';
+import { INTERACTION_VERBS, categoryOf, wordsOf } from '../../lib/interactions.js';
 
 const taxon = { id: 'bird_blue-jay', common_name: 'Blue Jay', latin_name: 'Cyanocitta cristata', form: 'songbird' };
 const entry = { id: 'bird_blue-jay' };
@@ -70,10 +70,26 @@ describe('InteractionSchema', () => {
   });
 });
 
+describe('what a link takes', () => {
+  const link = { ...interaction, verb: 'eats', takes: ['eggs'] };
+  it('fits the verb', () => {
+    expect(InteractionSchema.safeParse(link).success).toBe(true);
+    expect(InteractionSchema.safeParse({ ...link, takes: ['bark'] }).success).toBe(false);
+    expect(InteractionSchema.safeParse({ ...link, verb: 'eats_plant' }).success).toBe(false);
+    expect(InteractionSchema.safeParse({ ...link, by: 'egg' }).success).toBe(false);
+  });
+});
+
 describe('interaction verbs', () => {
   it('derives the category from the verb', () => {
     expect(categoryOf('raises_young_on')).toBe('herbivory');
     expect(categoryOf('pollinates')).toBe('mutualism');
+  });
+
+  it('says what is eaten, and when only the young eat it', () => {
+    const crow = { verb: 'eats', takes: ['eggs', 'goslings'] } as const;
+    expect(wordsOf({ ...crow, takes: [...crow.takes] })).toEqual({ label: 'eats eggs and goslings of', inverse: 'loses eggs and goslings to' });
+    expect(wordsOf({ verb: 'eats_plant', by: 'tadpole' })).toMatchObject({ label: 'feeds on', whileYoung: 'while still a tadpole', many: 'tadpoles' });
   });
 
   it('gives every verb readable phrases in both directions', () => {

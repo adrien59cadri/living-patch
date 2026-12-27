@@ -1,4 +1,5 @@
-import { INTERACTION_VERBS } from '../../../pack-tools/lib/interactions';
+import { INTERACTION_VERBS, wordsOf } from '../../../pack-tools/lib/interactions';
+import type { LinkWords } from '../../../pack-tools/lib/interactions';
 import type { InteractionVerb } from '../../../pack-tools/lib/interactions';
 import type { Deck, Species, Symbiosis } from '../types';
 import { FUNGI_FORMS, PLANT_FORMS } from './designTokens';
@@ -241,9 +242,7 @@ export interface Need {
 export interface Link {
   from: string;
   to: string;
-  phrase: string;
-  /** The same link told from the other end: "is eaten by" */
-  inverse?: string;
+  words: LinkWords;
 }
 
 /** Everything about one puzzle that does not change during play. */
@@ -763,12 +762,13 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
 
   const eatenByDeer = new Set(symbiosis.filter(x => x.source === grazer && FOOD_VERBS.has(x.verb)).flatMap(x => x.targets));
   const links = new Map<string, Link>();
-  for (const { source, targets, verb } of symbiosis) {
+  for (const sym of symbiosis) {
+    const { source, targets, verb } = sym;
     if (verb === 'suppresses' || !chosen.has(source)) continue;
     for (const target of targets) {
       const key = [source, target].sort().join('|');
       if (chosen.has(target) && !links.has(key)) {
-        links.set(key, { from: source, to: target, phrase: INTERACTION_VERBS[verb].label, inverse: INTERACTION_VERBS[verb].inverse });
+        links.set(key, { from: source, to: target, words: wordsOf(sym) });
       }
     }
   }
@@ -1325,11 +1325,15 @@ export function linksOf(board: Pick<Board, 'links'>, patch: string[], id: string
 
 /** A link in few words, told of the species at one end: "Eats fruit of Elderberry", "Eaten by Red Fox" */
 export function linkWords(board: Board, link: Link, id: string): string {
-  if (link.from !== id && !link.inverse) return `${nameOf(board, link.from)} ${link.phrase} it`;
-  const [words, other] = link.from === id ? [link.phrase, link.to] : [link.inverse!, link.from];
+  const { label, inverse, whileYoung, many } = link.words;
+  const [words, other, end] = link.from === id ? [label, link.to, whileYoung] : [inverse, link.from, many];
   const short = words.replace(/^is (an? )?/, '');
-  return `${short.charAt(0).toUpperCase()}${short.slice(1)} ${nameOf(board, other)}`;
+  return `${short.charAt(0).toUpperCase()}${short.slice(1)} ${nameOf(board, other)}${end ? ` ${end}` : ''}`;
 }
+
+/** The same as a sentence with both names: "American Crow eats eggs and goslings of Canada Goose" */
+export const linkSentence = (board: Board, { from, to, words }: Link): string =>
+  [nameOf(board, from), words.label, nameOf(board, to), words.whileYoung].filter(Boolean).join(' ');
 
 /**
  * The longest food chain below each species, from what is at the bottom up to the species itself.

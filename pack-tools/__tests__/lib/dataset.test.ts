@@ -62,13 +62,6 @@ describe('the catalogue', () => {
     const warnings = checkDataset([{ ...a, image: undefined, diet: ['insectivore'] }, b], packs, [{ ...eats('bird_a', 'bird_b'), verb: 'eats_fruit' }]).warnings;
     expect(warnings.some(w => w.includes('is only insectivore'))).toBe(true);
   });
-
-  it('accepts a life stage listed on the species and rejects any other', () => {
-    const withStage = { ...a, life_stages: [{ icon: 'x', name: 'Larva', description: 'd' }] };
-    const find = (source_stage: string) => errorsOf([withStage, b], [pack('p', 'france', ['bird_a', 'bird_b'])], [{ ...eats('bird_a', 'bird_b'), source_stage }]);
-    expect(find('Larva')).toEqual([]);
-    expect(find('Pupa')[0]).toContain('no life stage called "Pupa"');
-  });
 });
 
 describe('guides', () => {

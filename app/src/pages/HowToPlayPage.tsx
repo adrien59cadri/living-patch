@@ -152,7 +152,7 @@ export default function HowToPlayPage() {
 
       <Part id="species">
         <List>
-          <li>An animal can only go in if what it needs is already there. Its card says what that is.</li>
+          <li>An animal can go in once your patch has one thing it eats, and anything it can't live without, such as a tree hole. Until then its card is gray and says what is missing.</li>
           <li>A plant costs 1 effort, an animal that eats plants {1 + COST_PER_STEP}, one that hunts it {1 + 2 * COST_PER_STEP}. A threatened species costs 1 more.</li>
           <li>An animal costs 1 less for each extra food your patch has for it, so plant what it eats first.</li>
           <li>Each patch is one kind of land. A plant that belongs elsewhere costs {AWAY_COST.plant} more, an animal {AWAY_COST.animal} more.</li>
@@ -255,7 +255,7 @@ export default function HowToPlayPage() {
         </ul>
       </Part>
 
-      <Link to="/play" className="block rounded-lg bg-emerald-700 py-2.5 text-center font-medium text-white hover:bg-emerald-800">Back to your patch</Link>
+      <Link to="/play" className="sticky bottom-3 z-[5] block rounded-lg bg-emerald-700 py-2.5 text-center font-medium text-white shadow-lg hover:bg-emerald-800">Back to your patch</Link>
     </div>
   );
 }

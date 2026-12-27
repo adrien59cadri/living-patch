@@ -44,6 +44,13 @@ Let players change the soil and land itself, so that species which could not liv
 
 **Impact**: Teaches that habitat comes first, and gives players something to plan beyond which card to add. Check by simulation that planning still beats random play.
 
+**Hard and soft needs** (idea from a player)
+- Today an animal is blocked or it is fine: any one food lets it in, even one it only eats now and then
+- **Hard**: no food at all, or a `critical` need is missing. The card stays blocked and says why
+- **Soft**: only `incidental` food, or its usual nest site or shelter is missing. It can come, but is "at risk": fewer of them, and it leaves first
+- Show locked cards on purpose, with what would open them, as something to plan for
+- The strengths are in the data already. Needs a new `LONG_RULES` number, and a check that the risk is worth taking at times
+
 ### 5. Patches that are neighbors (later)
 In the Beaver pond, life comes over from the creek and from other ponds. Those neighbors are written in the deck (`neighbors`). Later, the player's own patches could be neighbors too.
 

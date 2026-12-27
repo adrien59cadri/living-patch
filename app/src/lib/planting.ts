@@ -1,4 +1,4 @@
-import { INTERACTION_VERBS } from '../../../pack-tools/lib/interactions';
+import { INTERACTION_VERBS, wordsOf } from '../../../pack-tools/lib/interactions';
 import { FUNGI_FORMS, PLANT_FORMS } from './designTokens';
 import { occurrencesOf } from './occurrences';
 import type { Species, Symbiosis, SymbiosisStrength } from '../types';
@@ -51,7 +51,7 @@ export function rankPlants(
     .map(plant => {
       const supports = new Map<string, SupportedSpecies>();
       for (const sym of symbiosis) {
-        const { dependency, inverse } = INTERACTION_VERBS[sym.verb];
+        const { dependency } = INTERACTION_VERBS[sym.verb];
         if (dependency === 'none') continue;
         // "Oaks" as a target covers every oak
         if (!sym.targets.some(id => id === plant.id || (plant.taxonomic_group && id === plant.taxonomic_group))) continue;
@@ -62,7 +62,7 @@ export function rankPlants(
 
         const known = supports.get(animal.id);
         if (!known || STRENGTH_ORDER[sym.strength] < STRENGTH_ORDER[known.strength]) {
-          supports.set(animal.id, { species: animal, phrase: inverse, strength: sym.strength });
+          supports.set(animal.id, { species: animal, phrase: wordsOf(sym).inverse, strength: sym.strength });
         }
       }
       const list = [...supports.values()].sort((a, b) => STRENGTH_ORDER[a.strength] - STRENGTH_ORDER[b.strength]);
