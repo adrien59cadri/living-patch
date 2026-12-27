@@ -143,7 +143,7 @@ export function checkDataset(taxa: Taxon[], packs: Pack[], interactions: Interac
   }
 
   const seenInteractions = new Set<string>();
-  for (const { verb, source, targets, regions, source_stage, target_stage, evidence } of interactions) {
+  for (const { verb, source, targets, regions, evidence } of interactions) {
     const what = `interactions: ${source} ${verb}`;
     if (!evidence) errors.push(`${what} ${targets.join(', ')}: has no source. Add evidence, or leave the link out`);
     if (EATS.has(verb)) {
@@ -162,11 +162,6 @@ export function checkDataset(taxa: Taxon[], packs: Pack[], interactions: Interac
       }
       for (const id of [source, ...targets]) {
         if (!known.has(id)) errors.push(`${what}: ${id} is not in the ${region} guide`);
-      }
-      for (const [id, stage] of [[source, source_stage], [targets[0], target_stage]] as const) {
-        if (stage !== undefined && !known.get(id)?.life_stages?.some(s => s.name === stage)) {
-          errors.push(`${what}: ${id} has no life stage called "${stage}" in the ${region} guide`);
-        }
       }
       for (const target of targets) {
         const key = `${region}|${verb}|${source}|${target}`;

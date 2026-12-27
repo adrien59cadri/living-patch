@@ -1,4 +1,4 @@
-import { HOLES_HOLD, ROOM_TOO_WET, groundNote, hasGround, lacksBox, huntersOf, isUnhunted, setbackOf, DRIVES_PEST_OUT, THRIVING_AT, birthsOf, blockerOf, countOf, dependOn, roomFor, isKeystone, linksOf, linksToBePillar, missingFor, nameOf, pestEatenBy, pestOf, unlockedBy, wouldBeHit } from '../../lib/game';
+import { HOLES_HOLD, ROOM_TOO_WET, groundNote, hasGround, lacksBox, huntersOf, isUnhunted, setbackOf, DRIVES_PEST_OUT, THRIVING_AT, birthsOf, blockerOf, countOf, dependOn, roomFor, isKeystone, linkSentence, linksOf, linksToBePillar, missingFor, nameOf, pestEatenBy, pestOf, unlockedBy, wouldBeHit } from '../../lib/game';
 import { LearnMore } from './LearnMore';
 import type { Board, GameState } from '../../lib/game';
 
@@ -39,7 +39,7 @@ export function Details({ board, state, id }: { board: Board; state: GameState; 
         </p>
       ))}
       {links.length > 0
-        ? <ul>{links.map(l => <li key={l.from + l.to}>{nameOf(board, l.from)} {l.phrase} {nameOf(board, l.to)}.</li>)}</ul>
+        ? <ul>{links.map(l => <li key={l.from + l.to}>{linkSentence(board, l)}.</li>)}</ul>
         : missing.length === 0 && <p>No links with your patch yet.</p>}
       {dependants.length > 0 && <p><strong>Without it, {dependants.length === 1 ? 'one species leaves' : `${dependants.length} species leave`}</strong>: {dependants.map(d => nameOf(board, d)).join(', ')}.</p>}
       {!offered && links.length >= linksToBePillar(board, id) && <p>A pillar of your patch, with {links.length} links. <LearnMore lesson="keystone" labelled /></p>}

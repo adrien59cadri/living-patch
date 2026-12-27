@@ -220,12 +220,12 @@ describe('life stages', () => {
     const lacewing = makeSpecies('insect_lacewing', 'insect');
     const aphid = makeSpecies('insect_aphid', 'insect');
     const speciesById = new Map([[lacewing.id, lacewing], [aphid.id, aphid]]);
-    const sym = { ...makeSymbiosis('predation', lacewing.id, [aphid.id]), source_stage: 'Larva' };
+    const sym = { ...makeSymbiosis('predation', lacewing.id, [aphid.id]), by: 'larva' as const };
     const bySpecies = new Map([[lacewing.id, [sym]], [aphid.id, [sym]]]);
 
     const [fromLacewing] = getRelatedEntries(lacewing.id, bySpecies, new Map(), speciesById);
-    expect(fromLacewing).toMatchObject({ ownStage: 'Larva', partnerStage: undefined });
+    expect(fromLacewing).toMatchObject({ ownStage: 'larva', partnerStage: undefined });
     const [fromAphid] = getRelatedEntries(aphid.id, bySpecies, new Map(), speciesById);
-    expect(fromAphid).toMatchObject({ ownStage: undefined, partnerStage: 'Larva' });
+    expect(fromAphid).toMatchObject({ ownStage: undefined, partnerStage: 'larvae' });
   });
 });

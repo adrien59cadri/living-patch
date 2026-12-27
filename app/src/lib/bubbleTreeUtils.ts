@@ -1,5 +1,5 @@
 import type { Species, Symbiosis, SymbiosisStrength } from '../types';
-import { INTERACTION_VERBS } from '../../../pack-tools/lib/interactions';
+import { wordsOf } from '../../../pack-tools/lib/interactions';
 import { getCommonName } from './labels';
 import {
   getFormColor as designGetFormColor,
@@ -185,11 +185,12 @@ export function transformToNodesEdges(
             direction: linkDirection,
             description: [
               getCommonName(speciesById.get(symbiosis.source)?.common_name ?? symbiosis.source),
-              INTERACTION_VERBS[symbiosis.verb].label,
+              wordsOf(symbiosis).label,
               symbiosis.source === currentId
                 ? getCommonName(otherSpecies.common_name)
                 : getCommonName(speciesById.get(currentId)?.common_name ?? currentId),
-            ].join(' '),
+              wordsOf(symbiosis).whileYoung ?? '',
+            ].join(' ').trim(),
           });
 
           // Add neighbor to queue if not visited

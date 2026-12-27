@@ -46,7 +46,7 @@ export function SpeciesTile({ species, related, isGroup, links }: Props) {
       <div className="flex-1 min-w-0">
         {related?.phrase && (
           <p className="text-xs text-stone-500">
-            {related.ownStage && `As ${related.ownStage.toLowerCase()}: `}
+            {related.ownStage && `As a ${related.ownStage}: `}
             {related.phrase}
           </p>
         )}
@@ -75,7 +75,7 @@ export function SpeciesTile({ species, related, isGroup, links }: Props) {
           )}
           {related?.partnerStage && (
             <span className="text-xs bg-stone-100 text-stone-500 px-2 py-0.5 rounded-full">
-              {related.partnerStage}
+              only {related.partnerStage}
             </span>
           )}
           {related?.strength === 'critical' && (

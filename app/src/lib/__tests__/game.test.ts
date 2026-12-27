@@ -35,7 +35,7 @@ const small: Board = {
     ['vole', [{ kind: 'food', phrase: 'finds food in', providers: ['oak'] }]],
     ['owl', [{ kind: 'food', phrase: 'finds food in', providers: ['vole'] }]],
   ]),
-  links: [{ from: 'vole', to: 'oak', phrase: 'eats seeds of' }, { from: 'owl', to: 'vole', phrase: 'eats' }],
+  links: [{ from: 'vole', to: 'oak', words: { label: 'eats seeds of', inverse: 'gives seeds to' } }, { from: 'owl', to: 'vole', words: { label: 'eats', inverse: 'is eaten by' } }],
   start: ['aster'],
   deck: ['owl', 'vole', 'oak'],
   invaders: [],
@@ -384,7 +384,7 @@ describe('pillars of the patch', () => {
     ...small,
     speciesById: new Map([makeSpecies('oak', 'tree', { is_keystone: isKeystone }), ...animals.map(id => makeSpecies(id, 'mammal'))].map(s => [s.id, s])),
     needs: new Map(animals.map(id => [id, [{ kind: 'food', phrase: 'finds food in', providers: ['oak'] }]])),
-    links: animals.map(id => ({ from: id, to: 'oak', phrase: 'eats seeds of' })),
+    links: animals.map(id => ({ from: id, to: 'oak', words: { label: 'eats seeds of', inverse: 'gives seeds to' } })),
   });
 
   it('are species with many links, and a keystone species needs fewer', () => {

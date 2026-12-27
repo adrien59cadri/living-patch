@@ -1,5 +1,5 @@
 import type { Species, Symbiosis, Relation, SymbiosisStrength } from '../types';
-import { INTERACTION_VERBS } from '../../../pack-tools/lib/interactions';
+import { wordsOf } from '../../../pack-tools/lib/interactions';
 import { formLabel, formIcon } from './labels';
 import {
   BIRD_FORMS,
@@ -18,7 +18,7 @@ export interface RelatedEntry {
   role: SymbiosisRole;
   /** Plain-language link, read from the page's species: "eats", "is pollinated by" */
   phrase?: string;
-  /** Set when only one life stage of the partner, or of the page's own species, is involved */
+  /** Set when only the young of the partner ("tadpoles"), or of the page's own species ("tadpole"), do it */
   partnerStage?: string;
   ownStage?: string;
   strength: SymbiosisStrength;
@@ -44,13 +44,13 @@ export function getSymbiotes(
     return partnerIds.flatMap(partnerId => {
       const partner = speciesById.get(partnerId);
       if (!partner) return [];
-      const verb = INTERACTION_VERBS[sym.verb];
+      const words = wordsOf(sym);
       return [{
         species: partner,
         symbiosis: sym,
-        phrase: isActor ? verb.label : verb.inverse,
-        partnerStage: isActor ? sym.target_stage : sym.source_stage,
-        ownStage: isActor ? sym.source_stage : sym.target_stage,
+        phrase: isActor ? words.label : words.inverse,
+        partnerStage: isActor ? undefined : words.many,
+        ownStage: isActor ? sym.by : undefined,
         role: sym.type,
         strength: sym.strength,
         fulfillment: sym.fulfillment,

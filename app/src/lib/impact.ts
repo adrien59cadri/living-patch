@@ -1,4 +1,4 @@
-import { INTERACTION_VERBS } from '../../../pack-tools/lib/interactions';
+import { INTERACTION_VERBS, wordsOf } from '../../../pack-tools/lib/interactions';
 import type { Species, Symbiosis } from '../types';
 
 /**
@@ -78,7 +78,9 @@ function assessNeed(need: Need, gone: Set<string>) {
 
     if (!worst || LEVEL_ORDER[level] < LEVEL_ORDER[worst.level]) worst = { level, lostId, symbiosis };
   }
-  return worst && { ...worst, phrase: need.phrase, alternatives: remaining };
+  // "Eats eggs of", when that is all this link is about
+  const phrase = worst?.symbiosis.takes ? wordsOf(worst.symbiosis).label : need.phrase;
+  return worst && { ...worst, phrase, alternatives: remaining };
 }
 
 /**

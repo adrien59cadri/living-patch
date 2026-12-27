@@ -7,6 +7,9 @@
  * Convention: `source` is always the species that acts or benefits.
  */
 
+import { ANIMAL_PARTS, EARLY_STAGES, PLANT_PARTS } from './vocabulary.js';
+import type { EarlyStage, Part } from './vocabulary.js';
+
 export type InteractionCategory =
   | 'mutualism'
   | 'commensalism'
@@ -15,6 +18,16 @@ export type InteractionCategory =
   | 'parasitism'
   | 'competition'
   | 'amensalism';
+
+/** A link in words. As a sentence: "<source> <label> <target> <whileYoung>", or "<target> <inverse> <source> <many>" */
+export interface LinkWords {
+  label: string;
+  inverse: string;
+  /** "while still a tadpole", when only the young do it */
+  whileYoung?: string;
+  /** "tadpoles" */
+  many?: string;
+}
 
 /** Who loses something if the other party disappears. */
 export type Dependency = 'source' | 'both' | 'none';
@@ -66,4 +79,18 @@ export const INTERACTION_VERB_KEYS = Object.keys(INTERACTION_VERBS) as [Interact
 
 export function categoryOf(verb: InteractionVerb): InteractionCategory {
   return INTERACTION_VERBS[verb].category;
+}
+
+const PARTS: Record<Part, { label: string }> = { ...ANIMAL_PARTS, ...PLANT_PARTS };
+
+/** What a link says, down to what is eaten and by whom: a crow "eats eggs and goslings of" a goose, not "eats" it */
+export function wordsOf({ verb, takes, by }: { verb: InteractionVerb; takes?: Part[]; by?: EarlyStage }): LinkWords {
+  const { label, inverse } = INTERACTION_VERBS[verb];
+  const parts = takes?.map(p => PARTS[p].label);
+  const listed = parts && (parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}` : parts[0]);
+  return {
+    label: listed ? `eats ${listed} of` : label,
+    inverse: listed ? `loses ${listed} to` : inverse,
+    ...(by && { whileYoung: `while still a ${EARLY_STAGES[by].label}`, many: EARLY_STAGES[by].many }),
+  };
 }

@@ -393,3 +393,11 @@ test('a place can be picked on the map, and the meadow is mown', async ({ page }
   await land.getByRole('button', { name: /Mow a third/ }).click();
   await expect(land.getByText('Open meadow')).toBeVisible();
 });
+
+test('the way back to the game stays in view on the rules page', async ({ page }) => {
+  await page.goto('#/play/how');
+  const back = page.getByRole('link', { name: 'Back to your patch' });
+  await expect(back).toBeInViewport();
+  await page.getByRole('region', { name: 'Trouble and answers' }).scrollIntoViewIfNeeded();
+  await expect(back).toBeInViewport();
+});

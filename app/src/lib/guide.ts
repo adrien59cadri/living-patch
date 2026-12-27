@@ -1,5 +1,5 @@
 import type { Species, Symbiosis } from '../types';
-import { INTERACTION_VERBS } from '../../../pack-tools/lib/interactions';
+import { wordsOf } from '../../../pack-tools/lib/interactions';
 import { HERD_BREEDS_AT, HERD_EATS, NEW_PLANTS, eatenNext } from './game';
 import type { Board, GameState, Link, Need } from './game';
 import { SETBACKS } from './setbacks';
@@ -23,7 +23,7 @@ export function guideBoard(species: Species[], symbiosis: Symbiosis[]): Board | 
     const sym = symbiosis.find(s => s.source === id && s.targets.includes(food));
     if (!sym) return null;
     needs.set(id, [{ kind: 'food', phrase: 'finds food in', providers: [food] }]);
-    links.push({ from: id, to: food, phrase: INTERACTION_VERBS[sym.verb].label });
+    links.push({ from: id, to: food, words: wordsOf(sym) });
   }
   return {
     seed: 'guide', setting: settingById('creek'), speciesById, needs, links, start: GUIDE_START, deck: GUIDE_CHAIN,
