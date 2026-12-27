@@ -10,13 +10,14 @@ import type {
   Months,
   Occurrence,
   Deck,
+  Path,
   Relation,
   Strength,
   Taxon,
 } from '../../../pack-tools/lib/schema';
 import type { InteractionCategory } from '../../../pack-tools/lib/interactions';
 
-export type { CommonName, ConservationStatus, EcologicalStatus, LifeStage, Months, Occurrence, Deck, Relation, Taxon };
+export type { CommonName, ConservationStatus, EcologicalStatus, LifeStage, Months, Occurrence, Deck, Path, Relation, Taxon };
 export type { Confidence, Evidence } from '../../../pack-tools/lib/schema';
 export type { InteractionCategory, InteractionVerb } from '../../../pack-tools/lib/interactions';
 

@@ -2965,5 +2965,30 @@
         }
       ]
     }
+  ],
+  "paths": [
+    {
+      "between": [
+        "beaver_pond",
+        "pennypack"
+      ],
+      "by": [
+        "stream",
+        "air",
+        "birds"
+      ],
+      "about": "The Beaver pond is not one real place. Here it lies on a side stream of Pennypack Creek, where fish could swim between the two."
+    },
+    {
+      "between": [
+        "pennypack",
+        "tinicum"
+      ],
+      "by": [
+        "air",
+        "birds"
+      ],
+      "about": "Both are in Philadelphia, about 25 km apart. Birds and strong-flying insects can cross that. Pennypack Creek and Darby Creek both run into the Delaware, but we have no source for fish going from one to the other."
+    }
   ]
 }

@@ -2,13 +2,15 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useDataset } from '../hooks/useDataset';
 import { LONG_RULES,
-  BOX_COST, FENCE_COST, canDo, chainSteps, dailySeed, isOver, nameOf, priceOf, totalOf,
+  BOX_COST, FENCE_COST, SEED_COST, canDo, chainSteps, dailySeed, isOver, nameOf, priceOf, totalOf,
 } from '../lib/game';
-import type { Board, GameState, Goal, Move } from '../lib/game';
+import type { Board, GameState, Goal, Help, Move } from '../lib/game';
 import { readLong, readLongBest, readMode, saveLong, saveMode, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed } from '../lib/gameStorage';
 import { longGameIn, puzzleIn, wildGameIn } from '../lib/decks';
 import type { Mode } from '../lib/gameStorage';
+import { connectedTo, helpFrom, patchOf } from '../lib/patches';
 import type { Deck } from '../types';
+import { getCommonName } from '../lib/labels';
 import { guideBoard } from '../lib/guide';
 import { ACTION_STYLE } from '../components/game/actionStyle';
 import { AboutSheet } from '../components/game/AboutSheet';
@@ -68,7 +70,7 @@ const shelfOfDay = (board: Board, day: string): Shelf => ({
 });
 const longShelf = (board: Board, place: string): Shelf => ({
   read: () => readLong(place)?.moves ?? [],
-  save: moves => saveLong(place, { seed: board.seed, moves, rules: board.rules }),
+  save: moves => saveLong(place, { seed: board.seed, moves, rules: board.rules, help: board.help }),
   best: () => readLongBest(place),
   saveBest: state => saveLongBest(place, state.long!.wishes),
 });
@@ -91,7 +93,7 @@ function effectOf(board: Board, before: GameState, move: Move, after: GameState,
 }
 
 /** Without a goal it is a long game, which has no stars and no end. */
-function Game({ board, goal, shelf, place, mode }: { board: Board; goal: Goal | null; shelf: Shelf; place: string; mode: Mode }) {
+function Game({ board, goal, shelf, place, mode, connected = [] }: { board: Board; goal: Goal | null; shelf: Shelf; place: string; mode: Mode; connected?: Deck[] }) {
   const [line, setLine] = useState<Timeline>(() => timelineOf(board, shelf.read()) ?? timelineOf(board, [])!);
   // While watching, the game is played back and can't be changed. `from` is where to return to
   const [watching, setWatching] = useState<{ from: number; playing: boolean } | null>(null);
@@ -105,7 +107,7 @@ function Game({ board, goal, shelf, place, mode }: { board: Board; goal: Goal | 
   const state = stateAt(line);
   const moves = useMemo(() => movesTo(line), [line]);
   const records = useMemo(() => movesOf(board, moves, board.isLong ? LONG_LOG : Infinity, line.states), [board, moves, line.states]);
-  const code = { place, mode, seed: board.seed, rules: board.rules, moves };
+  const code = { place, mode, seed: board.seed, rules: board.rules, help: board.help, moves };
   const details = () => debugLogOf(board, state, code);
   const short = () => shortLogOf(board, state, code);
   const latest = moves.length > 0 && !undone ? records[records.length - 1] : null;
@@ -192,7 +194,7 @@ function Game({ board, goal, shelf, place, mode }: { board: Board; goal: Goal | 
   return (
     <div ref={top} className={`scroll-mt-[49px] space-y-3 ${started ? 'min-h-[calc(100dvh-49px)]' : ''}`}>
       <ScoreBar board={board} state={state} goal={goal} total={total} best={best} gain={last?.gain ?? null} />
-      {over && state.long && !watching && <ChapterEnd board={board} state={state} justFinished={last !== null} onGoOn={() => move({ type: 'goOn' })} />}
+      {over && state.long && !watching && <ChapterEnd board={board} state={state} justFinished={last !== null} onGoOn={() => move({ type: 'goOn' })} connected={connected.map(d => d.name)} />}
       {preferences.betaViews && (
         <ViewTabs view={view} onChange={next => {
           setView(next);
@@ -216,7 +218,7 @@ function Game({ board, goal, shelf, place, mode }: { board: Board; goal: Goal | 
       {!over && <ChapterGoals board={board} state={state} />}
       <WishLine board={board} state={state} onRead={setReading} onSwap={over || watching ? undefined : () => move({ type: 'wish' })} />
       <Nearby board={board} state={state} onRead={setReading} />
-      {!over && <fieldset disabled={!!watching} className="min-w-0"><Land board={board} state={state} onMove={move} /></fieldset>}
+      {!over && <fieldset disabled={!!watching} className="min-w-0"><Land board={board} state={state} onMove={move} isConnected={connected.length > 0} /></fieldset>}
       <div ref={web} className="scroll-mt-28">
         {view === 'web'
           ? <WebView board={board} state={state} fresh={last?.fresh ?? null} selected={shown} onSelect={setSelected} lit={litMarks} points={earned} />
@@ -246,6 +248,15 @@ function Game({ board, goal, shelf, place, mode }: { board: Board; goal: Goal | 
               className={`${ACTION_STYLE} mt-2 px-3 py-2`}
             >
               Put up nest boxes · {BOX_COST}
+            </button>
+          )}
+          {priceOf(board, state, { type: 'seed', id: shown }) !== null && connected.some(d => d.species.includes(shown)) && !over && !watching && (
+            <button
+              onClick={() => move({ type: 'seed', id: shown })}
+              disabled={!canDo(board, state, { type: 'seed', id: shown })}
+              className={`${ACTION_STYLE} mt-2 px-3 py-2`}
+            >
+              Collect seed for {connected.filter(d => d.species.includes(shown)).map(d => d.name).join(' or ')} · {SEED_COST}
             </button>
           )}
         </div>
@@ -318,7 +329,7 @@ function Game({ board, goal, shelf, place, mode }: { board: Board; goal: Goal | 
 const newSeed = () => `long-${Math.random().toString(36).slice(2, 7)}`;
 
 export default function PlayPage() {
-  const { species, symbiosis, decks } = useDataset();
+  const { species, symbiosis, decks, paths, speciesById } = useDataset();
   const [today] = useState(() => dailySeed(new Date()));
   const [seed, setSeed] = useState(() => readSeed(today));
   const changeSeed = (next: string) => {
@@ -346,11 +357,18 @@ export default function PlayPage() {
     const build = mode === 'wild' ? wildGameIn : longGameIn;
     const saved = readLong(shelfId);
     if (!saved || (longSeed && longSeed !== saved.seed)) return build(place, species, symbiosis, longSeed ?? newSeed());
-    return build(place, species, symbiosis, saved.seed, saved.rules ?? 1);
+    const rules = saved.rules ?? 1;
+    return mode === 'wild' ? wildGameIn(place, species, symbiosis, saved.seed, rules) : longGameIn(place, species, symbiosis, saved.seed, rules, rules, saved.help);
   }, [place, shelfId, species, symbiosis, mode, isLong, longSeed]);
-  const startLong = () => {
+  const connected = useMemo(() => (place && mode === 'long' ? connectedTo(place.id, paths, decks) : []), [place, paths, decks, mode]);
+  /** What the player's other patches could give a new game here. Their games are played back for it, so only when asked */
+  const offers = () => connected.flatMap(({ deck, by }) => {
+    const patch = patchOf(deck, { species, symbiosis }, readLong(deck.id));
+    return (patch && helpFrom(patch, place, by)) ?? [];
+  });
+  const startLong = (help?: Help) => {
     const seed = newSeed();
-    saveLong(shelfId, { seed, moves: [], rules: LONG_RULES });
+    saveLong(shelfId, { seed, moves: [], rules: LONG_RULES, help });
     setLongSeed(seed);
   };
   const guide = useMemo(() => guideBoard(species, symbiosis), [species, symbiosis]);
@@ -388,9 +406,9 @@ export default function PlayPage() {
           ))}
         </div>
       )}
-      {!(guided && guide) && longBoard && <NewGame onStart={startLong} />}
+      {!(guided && guide) && longBoard && <NewGame key={shelfId} onStart={startLong} offers={offers} nameOf={id => getCommonName(speciesById.get(id)?.common_name) ?? id} />}
       {guided && guide ? <Guide board={guide} onDone={endGuide} />
-        : longBoard ? <Game key={`${mode}/${longBoard.seed}`} board={longBoard} goal={null} shelf={longShelf(longBoard, shelfId)} place={place.id} mode={mode} />
+        : longBoard ? <Game key={`${mode}/${longBoard.seed}`} board={longBoard} goal={null} shelf={longShelf(longBoard, shelfId)} place={place.id} mode={mode} connected={connected.map(c => c.deck)} />
         : puzzle ? <Game key={puzzle.board.seed} board={puzzle.board} goal={puzzle.goal} shelf={shelfOfDay(puzzle.board, today)} place={place.id} mode={mode} /> : (
         <p className="py-8 text-center text-sm text-stone-500">
           The game needs more species. Turn on the 0-base pack in Settings.

@@ -18,7 +18,7 @@
 import { z } from 'zod';
 import { INTERACTION_VERB_KEYS } from './interactions.js';
 import {
-  BEHAVIORS, DIETS, FORMS, FORM_GROUPS, HABITATS, KEYSTONE_TYPES, LANDS, REGIONS, ROLES, SEASONS, SETBACK_IDS, keysOf, replacements,
+  BEHAVIORS, DIETS, FORMS, FORM_GROUPS, HABITATS, KEYSTONE_TYPES, LANDS, REGIONS, ROLES, SEASONS, SETBACK_IDS, WAYS, keysOf, replacements,
 } from './vocabulary.js';
 
 export const SCHEMA_VERSION = '3.0.0';
@@ -133,7 +133,7 @@ export const TaxonSchema = z
     /** The source that says it sometimes multiplies until it strips plants. In the game it runs wild without a hunter */
     outbreaks: EvidenceSchema.optional(),
     /** How it travels to a pond by itself, and the source that says so. A deck's `neighbors` say where from */
-    arrives: EvidenceSchema.extend({ by: z.enum(['water', 'air', 'birds', 'stream']) }).strict().optional(),
+    arrives: EvidenceSchema.extend({ by: z.enum(WAYS) }).strict().optional(),
     /** The source that says it takes nest boxes. For those that nest in holes they don't make, so not for woodpeckers */
     nest_boxes: EvidenceSchema.optional(),
   })
@@ -301,6 +301,16 @@ export const DeckSchema = z
   })
   .strict();
 
+/** Two decks that a player's patches can connect, in both directions, and how life gets between them */
+export const PathSchema = z
+  .object({
+    between: z.tuple([z.string().min(1), z.string().min(1)]),
+    by: listOf(z.enum(WAYS)),
+    /** Why these two can be linked, and what is made up about it */
+    about: z.string().min(1),
+  })
+  .strict();
+
 export const PackMetadataSchema = z
   .object({
     id: z.string().regex(PACK_ID_PATTERN, 'Pack ID must contain only lowercase letters, numbers, hyphens, and underscores'),
@@ -319,6 +329,7 @@ export const PackSchema = z
     metadata: PackMetadataSchema,
     guides: z.array(GuideSchema).default([]),
     decks: z.array(DeckSchema).default([]),
+    paths: z.array(PathSchema).default([]),
   })
   .strict();
 
@@ -338,6 +349,7 @@ export type Interaction = z.infer<typeof InteractionSchema>;
 export type TaxonomicGroup = z.infer<typeof TaxonomicGroupSchema>;
 export type Relation = z.infer<typeof RelationSchema>;
 export type Deck = z.infer<typeof DeckSchema>;
+export type Path = z.infer<typeof PathSchema>;
 export type PackMetadata = z.infer<typeof PackMetadataSchema>;
 export type Pack = z.infer<typeof PackSchema>;
 
@@ -358,5 +370,6 @@ export interface BundledPack {
     interactions: Interaction[];
     relations: Relation[];
     decks: Deck[];
+    paths: Path[];
   };
 }

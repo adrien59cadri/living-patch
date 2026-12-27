@@ -1,7 +1,7 @@
 import type { Deck, Species, Symbiosis } from '../types';
 import { INTERACTION_VERBS } from '../../../pack-tools/lib/interactions';
 import { LONG_RULES, buildBoard, buildPuzzle } from './game';
-import type { Board, Puzzle } from './game';
+import type { Board, Help, Puzzle } from './game';
 import { regionsOf, viewInRegion } from './occurrences';
 
 /*
@@ -45,8 +45,8 @@ function linksIn(deck: Deck, symbiosis: Symbiosis[]): Symbiosis[] {
 }
 
 /** A game without an end, played with more of the deck. */
-export function longGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string, rules = LONG_RULES, linksOf = rules): Board | null {
-  const board = buildBoard(speciesAt(deck, species, linksOf), linksIn(deck, linksAt(deck, symbiosis, linksOf)), deck, seed, true, rules);
+export function longGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string, rules = LONG_RULES, linksOf = rules, help?: Help): Board | null {
+  const board = buildBoard(speciesAt(deck, species, linksOf), linksIn(deck, linksAt(deck, symbiosis, linksOf)), { ...deck, help }, seed, true, rules);
   return board && { ...board, rules };
 }
 

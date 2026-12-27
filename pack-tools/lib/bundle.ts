@@ -34,6 +34,7 @@ export function bundlePack(pack: Pack, taxa: Taxon[], interactions: Interaction[
         .filter(i => i.regions.length > 0),
       relations: guides.flatMap(g => g.relations ?? []),
       decks: pack.decks ?? [],
+      paths: pack.paths ?? [],
     },
   };
 }

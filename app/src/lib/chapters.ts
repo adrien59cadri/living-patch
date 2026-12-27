@@ -90,6 +90,8 @@ interface Dealt {
   start: string[];
   /** What comes by itself, so that it needs no card */
   comers: string[];
+  /** Some come from the wild around it, not only from another patch of the player */
+  hasNeighbors: boolean;
   deck: string[];
   /** What keeps each pest down */
   pestEaters: string[][];
@@ -150,7 +152,7 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
   const takeRoot: Chapter = {
     name: 'Take root', icon: '🌱',
     job: 'Get plants growing, and the first animals that live on them.',
-    goals: [{ kind: 'animals', count: upTo(comers.length > 0 ? FIRST_ANIMALS_WITH_NEIGHBORS : FIRST_ANIMALS, animals.length) }, { kind: 'backup', count: upTo(FIRST_BACKUP, withBackup) }, { kind: 'calm', turns: FIRST_CALM }],
+    goals: [{ kind: 'animals', count: upTo(dealt.hasNeighbors ? FIRST_ANIMALS_WITH_NEIGHBORS : FIRST_ANIMALS, animals.length) }, { kind: 'backup', count: upTo(FIRST_BACKUP, withBackup) }, { kind: 'calm', turns: FIRST_CALM }],
     brings: [], opens: [],
   };
   const waterLife = [...inWater.filter(isWater), ...pondLife, ...wetLife];

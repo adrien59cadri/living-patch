@@ -1,0 +1,112 @@
+import { describe, expect, it } from 'vitest';
+import { buildIndexes } from '../../data';
+import { basePack } from '../../test/realData';
+import { shortCodeIn, shortLogOf } from '../debugLog';
+import { longGameIn } from '../decks';
+import { MOST_SEEDS, canDo, comersOf, countOf, play, startGame, wayOf } from '../game';
+import type { GameState, Help, Move } from '../game';
+import { MOST_COMING, connectedTo, helpFrom, patchOf } from '../patches';
+
+const { species, symbiosis, decks, paths, speciesById } = buildIndexes([basePack]);
+const deckOf = (id: string) => decks.find(d => d.id === id)!;
+const pond = deckOf('beaver_pond');
+const creek = deckOf('pennypack');
+const WAYS_THERE = connectedTo('beaver_pond', paths, decks).find(c => c.deck.id === 'pennypack')!.by;
+const FLYER = 'butterfly_monarch-butterfly';
+
+/** A patch in its second chapter in which everything of the deck thrives */
+function richPatch() {
+  const board = longGameIn(pond, species, symbiosis, 'a')!;
+  const start = startGame(board);
+  const patch = [...new Set([...start.patch, ...board.deck, ...board.comers!])];
+  const state: GameState = { ...start, patch, row: [], deck: [], effort: 99, count: Object.fromEntries(patch.map(id => [id, 12])), long: { ...start.long!, chapter: 2, wentOn: true } };
+  return { deck: pond, board, state };
+}
+
+describe('patches that help each other', () => {
+  it('are linked both ways', () => {
+    expect(connectedTo('pennypack', paths, decks).map(c => c.deck.id)).toEqual(expect.arrayContaining(['beaver_pond', 'tinicum']));
+    expect(connectedTo('tinicum', paths, decks).map(c => c.deck.id)).toContain('pennypack');
+  });
+
+  it('only send what thrives, lives there too and has a way to go, from the second chapter on', () => {
+    const rich = richPatch();
+    const help = helpFrom(rich, creek, WAYS_THERE)!;
+    expect(help.species.length).toBe(MOST_COMING);
+    for (const id of help.species) {
+      expect(creek.species).toContain(id);
+      expect(WAYS_THERE).toContain(wayOf(speciesById.get(id)!));
+    }
+    const early = { ...rich, state: { ...rich.state, long: { ...rich.state.long!, chapter: 1 } } };
+    expect(helpFrom(early, creek, WAYS_THERE)).toBeNull();
+    const poor = { ...rich, state: { ...rich.state, count: Object.fromEntries(rich.state.patch.map(id => [id, 3])) } };
+    expect(helpFrom(poor, creek, WAYS_THERE)).toBeNull();
+  });
+
+  it('give seed of plants there are plenty of, a few kinds only', () => {
+    const { board, state } = richPatch();
+    const plants = state.patch.filter(id => !board.needs.has(id));
+    let now = state;
+    for (const id of plants.slice(0, MOST_SEEDS)) now = play(board, now, { type: 'seed', id });
+    expect(now.long!.seeds).toEqual(plants.slice(0, MOST_SEEDS));
+    expect(canDo(board, now, { type: 'seed', id: plants[MOST_SEEDS] })).toBe(false);
+    expect(canDo(board, state, { type: 'seed', id: state.patch.find(id => board.needs.has(id))! })).toBe(false);
+    expect(canDo(board, { ...state, long: { ...state.long!, chapter: 1 } }, { type: 'seed', id: plants[0] })).toBe(false);
+  });
+});
+
+describe('a game next to another patch', () => {
+  const help: Help = { place: 'beaver_pond', name: 'Beaver pond', species: [FLYER, 'bird_american-goldfinch', 'bird_red-tailed-hawk'].filter(id => speciesById.has(id)), seeds: ['plant_common-milkweed'] };
+  const seeds = ['a', 'b', 'c', 'd', 'e', 'f'];
+
+  it('starts with its seed, and has what comes over outside the cards', () => {
+    let grown = 0;
+    let coming = 0;
+    for (const seed of seeds) {
+      const board = longGameIn(creek, species, symbiosis, seed, undefined, undefined, help)!;
+      const cards = [...board.deck, ...board.chapters!.flatMap(c => c.brings)];
+      const start = startGame(board);
+      for (const id of board.seeds!) {
+        grown++;
+        expect(start.patch).toContain(id);
+      }
+      for (const id of board.comers ?? []) {
+        coming++;
+        expect(cards).not.toContain(id);
+      }
+      expect(new Set(start.patch).size).toBe(start.patch.length);
+    }
+    expect(grown).toBeGreaterThan(0);
+    expect(coming).toBeGreaterThan(0);
+  });
+
+  it('says where they came from', () => {
+    const board = longGameIn(creek, species, symbiosis, seeds.find(s => longGameIn(creek, species, symbiosis, s, undefined, undefined, help)!.comers)!, undefined, undefined, help)!;
+    const start = startGame(board);
+    const [id] = board.comers!;
+    const foods = [...new Set(board.needs.get(id)!.flatMap(n => n.providers))];
+    const patch = [...new Set([...start.patch, ...foods])].filter(p => p !== id);
+    const state = { ...start, patch, herd: 0, count: Object.fromEntries(patch.map(p => [p, 12])) };
+    expect(comersOf(board, state).ready).toContain(id);
+    const after = play({ ...board, invaders: [] }, state, { type: 'end' });
+    expect(after.news.join()).toMatch(/came by itself, .* from your Beaver pond/);
+    expect(countOf(board, after, comersOf(board, state).ready[0])).toBeGreaterThan(0);
+  });
+
+  it('is dealt as ever without help', () => {
+    const plain = longGameIn(creek, species, symbiosis, 'a')!;
+    expect(plain.help).toBeUndefined();
+    expect(plain.comers).toBeUndefined();
+  });
+
+  it('can be played again from what is saved, and from its short code', () => {
+    const board = longGameIn(creek, species, symbiosis, 'b', undefined, undefined, help)!;
+    const moves: Move[] = [{ type: 'end' }, { type: 'swap' }, { type: 'end' }];
+    const state = moves.reduce((s, m) => play(board, s, m), startGame(board));
+    expect(patchOf(creek, { species, symbiosis }, { seed: 'b', moves, rules: board.rules, help })!.state).toEqual(state);
+    const log = shortLogOf(board, state, { place: 'pennypack', mode: 'long', seed: 'b', rules: board.rules, help, moves });
+    const code = shortCodeIn(log, c => longGameIn(creek, species, symbiosis, c.seed, c.rules, c.rules, c.help))!;
+    expect(code.help).toEqual(help);
+    expect(code.moves).toEqual(moves);
+  });
+});

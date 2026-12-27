@@ -144,6 +144,17 @@ The same rules on new land, without a last turn. It is for playing longer with s
 - **In 7 simulated Pennypack games** of 120 turns, beavers dammed the creek in the 4 that had them. In the 3 others a player who built one had 20 to 23 more species and about 250 more points, but 3 to 6 fewer thriving. Spare effort at turn 90 fell in all three, and stayed high at turn 120.
 - **Still not solved**: once the pond is full, effort piles up again (about 280 by turn 120). A large, varied patch is calm. After turn 20 almost nothing runs wild, and effort piles up from turn 80 on. True to life, but it needs new trouble or something to spend on.
 
+## Patches that help each other
+A long game can start next to another long game of the player (`lib/patches.ts`, `paths` in the pack). It gives a patch a purpose after its last chapter, and effort somewhere to go.
+
+- **From chapter 2 on** a patch can help. New game in a connected place then offers to start next to it, or alone. The old patch stays as it is.
+- **What comes over**: up to 6 species with 7 or more of their own that also live in the new place and have a way to get there (`wayOf`). Birds, bats, butterflies, moths, bees and dragonflies fly. Everything else needs `arrives` with a source. They work like the wild neighbors (`board.comers`): one a turn, once there is what they need, and never a card. Only those of the land that was dealt come.
+- **Seed**: 8 effort for one plant with 7 or more, up to 3 kinds. It grows from the start in the new game. The federal [Seeds of Success](https://www.blm.gov/sites/default/files/docs/2026-03/SOS_Protocol_Quick_Guide_And_Glossary_2026.pdf) rule is at most 20% of the ripe seed in a day, so the patch loses nothing.
+- **It is copied when the game starts** (`board.help`, saved with the game and in both replay codes), so playing on in the first patch changes nothing in the second. Games without help are dealt as before, so it needed no new `LONG_RULES`.
+- **Why it is true to life**: patches linked by strips of habitat gained 24 more kinds of plants in 18 years than patches without ([Damschen and others 2019](https://news.wisc.edu/?p=64037)). That is plants in South Carolina. Which places are linked here, and the numbers, are game rules. Each path says in `about` what is real.
+- **Not yet**: mammals, frogs and turtles that would walk. What stops them is roads, which the game does not have.
+- **Measured** in 9 simulated Pennypack games of 40 turns, with and without help from a real player's Beaver pond: 22, 34 and 62 species at turns 10, 20 and 40 instead of 21, 33 and 60, and as many losses. A small push, as intended.
+
 ## Let them come (beta)
 A long game in which the player only plants and cares for the land, and animals come by themselves. It tests whether that is more fun than choosing them. It is a switch in Settings, off at first.
 

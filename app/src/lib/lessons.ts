@@ -2,7 +2,7 @@
  * What is real behind each part of the game, for those who want to know. Every fact has a source that was
  * checked, and every lesson says what the game makes up. Shown only when asked for.
  */
-export type LessonId = 'deer' | 'invasive' | 'pest' | 'runaway' | 'flood' | 'drought' | 'dam_break' | 'dry_year' | 'blight' | 'volunteers' | 'neighbors' | 'pond' | 'dam' | 'boxes' | 'keystone' | 'foodweb';
+export type LessonId = 'deer' | 'invasive' | 'pest' | 'runaway' | 'flood' | 'drought' | 'dam_break' | 'dry_year' | 'blight' | 'volunteers' | 'neighbors' | 'patches' | 'pond' | 'dam' | 'boxes' | 'keystone' | 'foodweb';
 
 export interface Lesson {
   icon: string;
@@ -155,6 +155,20 @@ export const LESSONS: Record<LessonId, Lesson> = {
     real: ['People really do this: volunteers clear invasive plants and look after trees along the Pennypack.'],
     game: 'Effort stands for time, money and hands. The numbers are game rules.',
     sources: [{ title: '6abc: volunteers on the Pennypack', url: 'https://6abc.com/post/earth-day-trees-nature-forest/10495848/' }],
+  },
+  patches: {
+    icon: '🤝',
+    title: 'Patches that help each other',
+    real: [
+      'In South Carolina, researchers linked some restored patches of pine savanna with strips of the same habitat and left others alone. After 18 years the linked ones had 24 more kinds of plants on average.',
+      'Each year 5% more new species arrived in the linked patches, and 2% fewer disappeared.',
+      'Seed for restoration is collected in the wild with care. The federal Seeds of Success program takes no more than 20% of the ripe seed of a population in a day.',
+    ],
+    game: 'The study was of plants, over years. Here birds, bats, butterflies, moths, bees and dragonflies fly between nearby places, and a few others go the way a source says they travel. Which places are linked, and that only what thrives sends some over, are game rules.',
+    sources: [
+      { title: 'University of Wisconsin: habitat corridors over 18 years', url: 'https://news.wisc.edu/?p=64037' },
+      { title: 'Bureau of Land Management: Seeds of Success, quick guide', url: 'https://www.blm.gov/sites/default/files/docs/2026-03/SOS_Protocol_Quick_Guide_And_Glossary_2026.pdf' },
+    ],
   },
   neighbors: {
     icon: '🏞️',

@@ -11,10 +11,12 @@ interface Props {
   /** True when the turn that ended the chapter was just played */
   justFinished: boolean;
   onGoOn: () => void;
+  /** The places that this patch could help */
+  connected?: string[];
 }
 
 /** The end of a chapter of a long game. The player can leave it at that, or go on. */
-export function ChapterEnd({ board, state, justFinished, onGoOn }: Props) {
+export function ChapterEnd({ board, state, justFinished, onGoOn, connected = [] }: Props) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     // The page scrolls to the top after each turn, where this is
@@ -91,6 +93,11 @@ export function ChapterEnd({ board, state, justFinished, onGoOn }: Props) {
         )}
         <button onClick={onGoOn} className="w-full rounded-lg bg-emerald-700 px-3 py-2.5 font-medium text-white hover:bg-emerald-800">{next && next.goals.length === 0 ? 'Go on with this patch' : `Go on to chapter ${number + 1}`}</button>
       </div>
+      {connected.length > 0 && !!board.chapters && (
+        <p className="mx-auto max-w-sm rounded-lg bg-stone-100 p-3">
+          🤝 <strong>This patch can help another now.</strong> What thrives here can come over to a new long game in {connected.join(' or ')}. Go on here first, and you can also collect seed for it. This patch stays as it is.
+        </p>
+      )}
       <p className="text-center text-xs text-stone-600">To begin again on new land, use New game at the top.</p>
     </section>
   );

@@ -198,6 +198,14 @@ export function checkDataset(taxa: Taxon[], packs: Pack[], interactions: Interac
     }
   }
 
+  for (const { metadata, paths } of packs) {
+    for (const { between } of paths) {
+      const at = `${metadata.id}: path ${between.join(' to ')}`;
+      if (between[0] === between[1]) errors.push(`${at}: links a place to itself`);
+      for (const id of between) if (!allDecks.has(id)) errors.push(`${at}: there is no deck ${id}`);
+    }
+  }
+
   for (const taxon of taxa) {
     const group = taxon.taxonomic_group;
     if (group && !allGroups.has(group)) warnings.push(`taxa: ${taxon.id} is in "${group}", which no guide describes`);

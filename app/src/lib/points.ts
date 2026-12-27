@@ -140,6 +140,7 @@ function noteOn(board: Board, before: GameState, after: GameState, move: Move): 
   switch (move.type) {
     case 'add': return board.needs.has(move.id) ? null : plantLine(board, before, move.id);
     case 'pull': return null;
+    case 'seed': return `Little enough to do it no harm. It can grow from the start in a new long game next to this patch`;
     case 'fence': return `Deer can't reach ${nameOf(board, move.id)} any more`;
     case 'box': return before.patch.includes(move.id) ? `${nameOf(board, move.id)} can grow beyond ${HOLES_HOLD} now, as far as its food goes` : `${nameOf(board, move.id)} has a home here now`;
     case 'cull': return `${after.herd} deer left, ${appetite === 0 ? 'too few to do harm' : `eating ${appetite} plant${appetite === 1 ? '' : 's'} a turn`}`;
@@ -187,6 +188,7 @@ export interface MoveRecord {
 function titleOf(board: Board, move: Move, before: GameState): string {
   switch (move.type) {
     case 'add': return `Added ${nameOf(board, move.id)}`;
+    case 'seed': return `Collected seed of ${nameOf(board, move.id)}`;
     case 'pull': return `Pulled out ${nameOf(board, move.id)}`;
     case 'fence': return `Fenced ${nameOf(board, move.id)}`;
     case 'box': return `Put up nest boxes for ${nameOf(board, move.id)}`;

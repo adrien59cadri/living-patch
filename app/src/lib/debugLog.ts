@@ -1,10 +1,10 @@
 import { canLive, costOf, countOf, incomeOf, nameOf, play, setbackOf, startGame, totalOf, wishOf } from './game';
-import type { Board, GameState, Move } from './game';
+import type { Board, GameState, Help, Move } from './game';
 import type { Mode } from './gameStorage';
 import { logOf, movesOf } from './points';
 
 /** All it takes to play a game again exactly: a game has no luck beyond its seed. */
-export interface GameCode { place: string; mode: Mode; seed: string; rules?: number; moves: Move[] }
+export interface GameCode { place: string; mode: Mode; seed: string; rules?: number; help?: Help; moves: Move[] }
 
 const MARK = 'Replay code: ';
 
@@ -13,7 +13,7 @@ const encode = ({ moves, ...rest }: GameCode) => JSON.stringify({ ...rest, moves
 
 /** One letter for each move. A species follows as its place among those it could be, so two letters are enough */
 const LETTERS: Record<Move['type'], string> = {
-  add: 'a', pull: 'p', fence: 'f', box: 'b', swap: 's', cull: 'c', wall: 'w', hunt: 'h', volunteer: 'v', protect: 'r', dam: 'd', drain: 'n', pond: 'o', crew: 't', deer_fence: 'x', nursery: 'y', wish: 'i', goOn: 'g', end: 'e',
+  add: 'a', pull: 'p', fence: 'f', box: 'b', swap: 's', cull: 'c', wall: 'w', hunt: 'h', volunteer: 'v', protect: 'r', dam: 'd', drain: 'n', pond: 'o', crew: 't', deer_fence: 'x', nursery: 'y', wish: 'i', goOn: 'g', end: 'e', seed: 'j',
 };
 const SHORT_MARK = 'Short code: ';
 /** The species a move can be about, always in the same order at that point of the game */
@@ -28,15 +28,21 @@ function shorten(board: Board, { moves, ...code }: GameCode): string {
     state = play(board, state, move);
     return LETTERS[move.type] + at;
   }).join('').replace(/e{2,}/g, ends => `e${ends.length}`);
-  return `${SHORT_MARK}${code.place}/${code.mode}/${code.seed}/${code.rules ?? 1}/${words}`;
+  return `${SHORT_MARK}${code.place}/${code.mode}/${code.seed}/${code.rules ?? 1}/${words}${code.help ? `/${[code.help.place, code.help.name, code.help.species.join(','), code.help.seeds.join(',')].join('+')}` : ''}`;
 }
+
+const helpIn = (text: string): Help => {
+  const [place, name, species, seeds] = text.split('+');
+  const list = (ids = '') => ids.split(',').filter(Boolean);
+  return { place, name, species: list(species), seeds: list(seeds) };
+};
 
 /** Reads a game back from a short code. The board is dealt again from its seed, to know which species each number stands for */
 export function shortCodeIn(log: string, boardFor: (code: Omit<GameCode, 'moves'>) => Board | null): GameCode | null {
   const line = log.split('\n').find(l => l.startsWith(SHORT_MARK));
   if (!line) return null;
-  const [place, mode, seed, rules, words] = line.slice(SHORT_MARK.length).trim().split('/');
-  const code = { place, mode: mode as Mode, seed, rules: Number(rules) };
+  const [place, mode, seed, rules, words, from] = line.slice(SHORT_MARK.length).trim().split('/');
+  const code = { place, mode: mode as Mode, seed, rules: Number(rules), ...(from && { help: helpIn(from) }) };
   const board = boardFor(code);
   if (!board) return null;
   let state = startGame(board);
@@ -44,7 +50,7 @@ export function shortCodeIn(log: string, boardFor: (code: Omit<GameCode, 'moves'
   for (const [, letter, digits] of (words ?? '').matchAll(/([a-z])(\d*)/g)) {
     const type = (Object.keys(LETTERS) as Move['type'][]).find(t => LETTERS[t] === letter);
     if (!type) return null;
-    const isAbout = ['add', 'pull', 'fence', 'box'].includes(type);
+    const isAbout = ['add', 'pull', 'fence', 'box', 'seed'].includes(type);
     for (let i = 0; i < (isAbout ? 1 : Number(digits || 1)); i++) {
       const move = (isAbout ? { type, id: choicesFor(board, state, type)[Number(digits)] } : { type }) as Move;
       moves.push(move);

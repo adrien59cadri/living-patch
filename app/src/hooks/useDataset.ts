@@ -20,6 +20,7 @@ export function useDataset() {
       connections: countConnections(indexes.species, indexes.symbiosis),
       currentIdByAlias: indexes.currentIdByAlias,
       decks: indexes.decks,
+      paths: indexes.paths,
     };
   }, [loadedPacks]);
 }

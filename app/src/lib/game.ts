@@ -7,6 +7,8 @@ import { chaptersOf, goalsNow } from './chapters';
 import type { Chapter } from './chapters';
 import { belongsIn, settingById } from './settings';
 import type { Setting } from './settings';
+import { FLYING_FORMS } from '../../../pack-tools/lib/vocabulary';
+import type { Way } from '../../../pack-tools/lib/vocabulary';
 import { EMPTY_BREAK, MENDED_BREAK, SETBACKS, WATERED_DROUGHT } from './setbacks';
 import type { Setback, SetbackId } from './setbacks';
 import { MARSH, MEADOW, POND, WATER, WET_HABITATS, afterBreak, atHomeAt, fitAt } from './water';
@@ -282,6 +284,9 @@ export interface Board {
   /** What comes over from the neighbors by itself, one a turn, once it can live here. Never a card */
   comers?: string[];
   neighbors?: Neighbor[];
+  /** Another patch of the player that this one began with help from, and the plants that grew from its seed */
+  help?: Help;
+  seeds?: string[];
   /** The player only plants. Animals come by themselves when the patch suits them */
   animalsCome?: boolean;
   /** The setbacks of a long game, in turn */
@@ -367,6 +372,8 @@ export interface GameState {
     dry?: { until: number; water: number; lost: number };
     /** Life of wet ground has been dealt */
     wetDealt?: boolean;
+    /** Plants whose seed was collected for another patch */
+    seeds?: string[];
     /** The species that have boxes. They stay up when the species is lost */
     boxes?: string[] };
   /** The events of the last move. What it did to the score is worked out in points.ts */
@@ -374,7 +381,7 @@ export interface GameState {
 }
 
 export type Move =
-  | { type: 'add' | 'pull' | 'fence' | 'box'; id: string }
+  | { type: 'add' | 'pull' | 'fence' | 'box' | 'seed'; id: string }
   | { type: 'swap' | 'cull' | 'wall' | 'hunt' | 'volunteer' | 'protect' | 'dam' | 'drain' | 'pond' | 'crew' | 'deer_fence' | 'nursery' | 'wish' | 'goOn' | 'end' };
 
 export interface Loss {
@@ -485,14 +492,29 @@ function wishFor(day: number | null, random: () => number, deck: string[], depth
 
 /** What a deck decides about its games. Everything else is the same for all. */
 export type Neighbor = NonNullable<Deck['neighbors']>[number];
-export type DeckRules = Pick<Deck, 'region' | 'lands' | 'grazer' | 'neighbors'>;
+export type DeckRules = Pick<Deck, 'region' | 'lands' | 'grazer' | 'neighbors'> & { help?: Help };
+/** What another patch of the player gives a new game. Kept with that game, so changing the other patch later can't change it */
+export interface Help {
+  /** The deck it was played with, and its name */
+  place: string;
+  name: string;
+  /** What thrived there and can get here by itself */
+  species: string[];
+  /** The plants whose seed was collected there. They grow here from the start */
+  seeds: string[];
+}
+/** How a species gets to a place nearby by itself, or null when we know of no way */
+export const wayOf = (species: Species): Way | null => species.arrives?.by ?? (FLYING_FORMS.has(species.form) ? 'air' : null);
+/** How many plants of a patch seed can be collected of, and what each costs. Taking little seed does not harm them */
+export const MOST_SEEDS = 3;
+export const SEED_COST = 8;
 
 /** Returns null when the enabled data is too small for a puzzle. */
 export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rules: DeckRules, seed: string, isLong = false, version = LONG_RULES): Board | null {
   const deckSize = isLong ? LONG_DECK_SIZE : DECK_SIZE;
   const mostDiscoveries = isLong ? 2 * MOST_DISCOVERIES : MOST_DISCOVERIES;
   const random = seededRandom(seed);
-  const { region, lands, grazer, neighbors = [] } = rules;
+  const { region, lands, grazer, neighbors: nextDoor = [], help } = rules;
   const local = allSpecies
     .filter(s => (s.occurrences ?? []).some(o => o.region === region) || s.region === region)
     .sort((a, b) => (a.id < b.id ? -1 : 1));
@@ -600,10 +622,16 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   const knownFirst = (ids: string[]) => shuffle(ids).sort((a, b) => Number(isDiscovery(a)) - Number(isDiscovery(b)));
   // Without beavers nobody would mend their dam
   // What comes over from the neighbors is counted on as food, on top of the cards, so that it takes none
+  // From the player's own patch only what belongs on this land, or it would sit and wait for ever
+  const fits = (id: string) => depth.has(id) && atHome(id) && (isBehindDam || !livesOnlyInPond(byId.get(id)!));
+  const known = new Set(nextDoor.flatMap(n => n.species));
+  const fromPatch = (help?.species ?? []).filter(id => !known.has(id) && fits(id));
+  const neighbors: Neighbor[] = [...nextDoor, ...(fromPatch.length > 0 ? [{ name: `Your ${help!.name}`, icon: '🤝', species: fromPatch }] : [])];
+  const seeds = (help?.seeds ?? []).filter(id => plants.has(id) && fits(id) && !known.has(id));
   const comers = isLong && version >= 11 && neighbors.length > 0
-    ? shuffle(neighbors.flatMap(n => n.species).filter(id => byId.get(id)?.arrives && depth.has(id))).sort((a, b) => depth.get(a)! - depth.get(b)!) : [];
-  comers.forEach(id => chosen.add(id));
-  const places = deckSize + comers.length;
+    ? shuffle(neighbors.flatMap(n => n.species).filter(id => wayOf(byId.get(id)!) && depth.has(id))).sort((a, b) => depth.get(a)! - depth.get(b)!) : [];
+  [...comers, ...seeds].forEach(id => chosen.add(id));
+  const places = deckSize + comers.length + seeds.length;
   const builders = isBehindDam ? available.filter(s => s.builds_dams && depth.has(s.id)).map(s => s.id) : [];
   builders.forEach(choose);
   if (isBehindDam && isLong && version >= 10) {
@@ -655,6 +683,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   // The rest are plants of this kind of land where possible
   const others = shuffle(byUse.filter(id => !attacked.has(id) && !exposedPlant.includes(id)).sort((a, b) => Number(fitsNow(b)) - Number(fitsNow(a))).slice(0, 7));
   const start = [...threatenedPlant, ...exposedPlant, ...others].slice(0, STARTING_PLANTS);
+  start.push(...seeds.filter(id => !start.includes(id)));
   // A pond is never without algae
   start.push(...comers.filter(id => byId.get(id)!.form === 'algae'));
   // Plants and plant eaters tend to turn up first, hunters later. Little-known species wait until the game is under way.
@@ -728,7 +757,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
 
   // Every link is worked out by now, so what waits for a later chapter is only a matter of when it is dealt
   const split = isLong && version >= 7 ? chaptersOf({
-    setting, speciesById: byId, needs, eats, hunters, start, comers, deck, pondLife, wetLife, spareBank,
+    setting, speciesById: byId, needs, eats, hunters, start, comers, hasNeighbors: nextDoor.length > 0 && comers.length > 0, deck, pondLife, wetLife, spareBank,
     pestEaters: coming.flatMap(i => (i.pest ? [i.pest.eatenBy] : [])), isWetLand: isBehindDam || land === 'marsh',
     hasAllFour: version >= 8,
     isRare: id => isThreatened(byId.get(id)!),
@@ -740,6 +769,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     setting,
     ...(isBehindDam && { startWater: POND }),
     ...(comers.length > 0 && { comers, neighbors }),
+    ...(help && { help, seeds }),
     eats,
     hunters,
     ...(isLong && version >= 3 && { pondLife, ...(split ? { chapters: split.chapters, waterLife: split.waterLife, topHunters: split.topHunters } : { standsAt: Math.ceil(dealt * STANDS_WITH) }) }),
@@ -780,7 +810,7 @@ export function startGame(board: Board): GameState {
     patch: [...board.start],
     row: [],
     deck: board.deck,
-    count: Object.fromEntries(board.start.map(id => [id, Math.min(STARTING_STAND, mostOf(board, { water: board.startWater }, id))])),
+    count: Object.fromEntries(board.start.map(id => [id, Math.min(board.seeds?.includes(id) ? NEW_PLANTS : STARTING_STAND, mostOf(board, { water: board.startWater }, id))])),
     herd: board.herd,
     herdBirths: 0,
     mostDeer: board.herd,
@@ -811,6 +841,7 @@ export const isThreatened = (species: Species) => THREATENED.has(species.conserv
 /** A daily game ends after its last turn. A long one stops at the end of its first chapter, until the player goes on */
 export const isOver = (state: GameState) => (state.long?.chapter ? !!state.long.isDone : state.long ? !!state.long.stood && !state.long.wentOn : state.turn >= TURNS);
 
+const livesOnlyInPond = (species: Species) => !!species.habitat?.length && species.habitat.every(h => h === 'pond' || h === 'lake');
 const livesInPond = (species: Species) => !!species.habitat?.includes('pond') && species.form !== 'fish';
 /** True for a species of this kind of land, and for pond life once there is a pond */
 export function isAtHome(board: Board, state: Ground, id: string): boolean {
@@ -1163,6 +1194,12 @@ const COMES_BY = { water: 'by water and wind', air: 'through the air', birds: 'o
 /** The place next door it comes from */
 export const neighborOf = (board: Board, id: string) => board.neighbors?.find(n => n.species.includes(id));
 
+/** Its name within a sentence: "the creek", "your Beaver pond" */
+export const fromWhere = (board: Board, id: string) => {
+  const { name } = neighborOf(board, id)!;
+  return name[0].toLowerCase() + name.slice(1);
+};
+
 /** The end of a turn with neighbors: one species comes over by itself */
 function arrive(board: Board, state: GameState): GameState {
   const [id] = comersOf(board, state).ready;
@@ -1170,7 +1207,7 @@ function arrive(board: Board, state: GameState): GameState {
   const count = Math.min(board.needs.has(id) ? NEW_ANIMALS : NEW_PLANTS, mostOf(board, state, id));
   return {
     ...state, patch: [...state.patch, id], count: { ...state.count, [id]: count },
-    news: [...state.news, `${nameOf(board, id)} came by itself, ${COMES_BY[board.speciesById.get(id)!.arrives!.by]}, from ${neighborOf(board, id)!.name.toLowerCase()}.`],
+    news: [...state.news, `${nameOf(board, id)} came by itself, ${COMES_BY[wayOf(board.speciesById.get(id)!)!]}, from ${fromWhere(board, id)}.`],
   };
 }
 
@@ -1382,6 +1419,13 @@ export const pondCost = (board: Board) => (board.chapters ? CHAPTER_POND_COST : 
 /** False in games begun when there were only two chapters */
 const hasAllFour = (board: Board) => !!board.chapters && (board.rules ?? 1) >= 8;
 
+/** Once it has taken root, a patch can help another */
+export const canHelp = (state: Pick<GameState, 'long'>) => (state.long?.chapter ?? 1) > 1;
+/** Seed is only taken where there is plenty of a plant */
+const canGiveSeed = (board: Board, state: GameState, id: string) =>
+  canHelp(state) && state.patch.includes(id) && isPlant(board.speciesById.get(id)!) && countOf(board, state, id) >= THRIVING_AT
+  && (state.long!.seeds ?? []).length < MOST_SEEDS && !state.long!.seeds?.includes(id);
+
 /** What a move costs now, or null when there is nothing for it to do. */
 export function priceOf(board: Board, state: GameState, move: Move): number | null {
   switch (move.type) {
@@ -1389,6 +1433,7 @@ export function priceOf(board: Board, state: GameState, move: Move): number | nu
     case 'pull': return state.cover[move.id] > 0 && !board.invaders.find(i => i.species.id === move.id)?.pest ? pullCost(state.cover[move.id]) : null;
     case 'fence': return state.patch.includes(move.id) && board.browsed.has(move.id) && !state.fenced.includes(move.id) ? FENCE_COST : null;
     case 'box': return lacksBox(board, state, move.id) && [...state.patch, ...state.row, ...nearbyOf(board, state)].includes(move.id) ? BOX_COST : null;
+    case 'seed': return canGiveSeed(board, state, move.id) ? SEED_COST : null;
     case 'cull': return state.herd > 0 ? CULL_COST : null;
     case 'wall': return !isLasting(board) && state.herd > 0 && !isWalled(state) && !state.long?.hasDeerFence ? WALL_COST : null;
     // Where animals come by themselves there is half the effort, and the deer cost as much
@@ -1647,6 +1692,7 @@ function playMove(board: Board, state: GameState, move: Move): GameState {
       break;
     case 'box': next.long = { ...state.long!, boxes: [...(state.long!.boxes ?? []), move.id] }; break;
     case 'fence': next.fenced = [...state.fenced, move.id]; break;
+    case 'seed': next.long = { ...state.long!, seeds: [...(state.long!.seeds ?? []), move.id] }; break;
     case 'cull':
       next.herd = Math.max(0, state.herd - CULL_SIZE);
       next.culls = state.culls + 1;
