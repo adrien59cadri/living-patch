@@ -131,7 +131,7 @@ describe('the game behind a dam', () => {
   }, 30000);
 
   it('begins a long game with the dam break', () => {
-    for (const seed of ['a', 'b', 'c', 'd']) expect(longGameIn(deck, species, symbiosis, seed)!.setbacks!.map(s => s.id)).toEqual(['dam_break', 'blight']);
+    for (const seed of ['a', 'b', 'c', 'd']) expect(longGameIn(deck, species, symbiosis, seed)!.setbacks!.map(s => s.id)).toEqual(['dam_break', 'blight', 'dry_year']);
   });
 
   it('can be played again from its moves', () => {

@@ -9,7 +9,7 @@ import { belongsIn, settingById } from './settings';
 import type { Setting } from './settings';
 import { EMPTY_BREAK, MENDED_BREAK, SETBACKS, WATERED_DROUGHT } from './setbacks';
 import type { Setback, SetbackId } from './setbacks';
-import { MEADOW, POND, WATER, WET_HABITATS, afterBreak, atHomeAt, fitAt } from './water';
+import { MARSH, MEADOW, POND, WATER, WET_HABITATS, afterBreak, atHomeAt, fitAt } from './water';
 import { WISH_KINDS, isInGroup, wishProgress, wishText } from './wishes';
 import type { GroupId, Wish, WishKind } from './wishes';
 
@@ -106,8 +106,9 @@ export const MIN_CHOICES = 3;
  *  Since 10, decks may hold species added since (`added` in a deck), and behind a dam a long game holds
  *  places for plants of deep water (`POND_PLANTS`).
  *  Since 11, some life comes to a pond by itself, and takes no card (`board.comers`).
- *  Since 12, the answer to a problem is among the next cards (`answersFor`) */
-export const LONG_RULES = 12;
+ *  Since 12, the answer to a problem is among the next cards (`answersFor`).
+ *  Since 13, a dry year can come (`long_setbacks` in a deck) */
+export const LONG_RULES = 13;
 /** Since rules 9 a long game offers the natural way first, and what is bought lasts for good */
 export const isLasting = (board: Board) => (board.rules ?? 1) >= 9;
 /** What holding off a setback for good costs */
@@ -131,6 +132,11 @@ export const MEND_WITHIN = 6;
 export const BEAVERS_RAISE_EVERY = 3;
 export const RAISE_COST = 10;
 export const DRAIN_COST = 3;
+/** How many turns a dry year lasts. The water falls a step after every so many of them, unless enough beavers hold it.
+ *  When it is over, the rain brings a step back sooner, so the pond is full again before the next setback */
+export const DRY_LASTS = 6;
+export const DRY_FALLS_EVERY = 3;
+export const DRY_REFILLS_EVERY = 2;
 /** On ground that is too wet, or too dry, there is room for this many */
 export const ROOM_TOO_WET = 6;
 /** Natural holes are enough for this many of each species that nests in them. With boxes, only food limits it */
@@ -357,6 +363,8 @@ export interface GameState {
     /** Setbacks held off for good */
     protected?: SetbackId[];
     damUntil?: number;
+    /** A dry year: the turn after which it is over, how much water there was before, and how many species were lost by then */
+    dry?: { until: number; water: number; lost: number };
     /** Life of wet ground has been dealt */
     wetDealt?: boolean;
     /** The species that have boxes. They stay up when the species is lost */
@@ -515,7 +523,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   const coming: Omit<Invader, 'arrives'>[] = [...new Set([0, Math.floor(invadersByDay.length / 2)])]
     .flatMap(apart => invadersByDay[(firstInvader + apart) % invadersByDay.length] ?? []);
   const day = dayNumber(seed);
-  const { land, setbacks: possible } = lands[(day ?? Math.floor(random() * lands.length)) % lands.length];
+  const { land, setbacks: possible, long_setbacks: longOnly } = lands[(day ?? Math.floor(random() * lands.length)) % lands.length];
   const isBehindDam = land === 'beaver_pond';
   const setting = settingById(land);
   // A long game behind a dam begins with what sets it apart
@@ -737,7 +745,10 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     ...(isLong && version >= 3 && { pondLife, ...(split ? { chapters: split.chapters, waterLife: split.waterLife, topHunters: split.topHunters } : { standsAt: Math.ceil(dealt * STANDS_WITH) }) }),
     ...(canDam && { wetLife }),
     ...(isLong && version >= 4 && { takesBox: [...chosen].filter(id => byId.get(id)!.nest_boxes) }),
-    ...(isLong && { isLong, setbacks: possible.map(id => SETBACKS[id]).sort((a, b) => Number(b === setback) - Number(a === setback)) }),
+    ...(isLong && { isLong, setbacks: [
+      ...possible.map(id => SETBACKS[id]).sort((a, b) => Number(b === setback) - Number(a === setback)),
+      ...(longOnly && version >= longOnly.rules ? longOnly.setbacks.map(id => SETBACKS[id]) : []),
+    ] }),
     speciesById: byId,
     needs: new Map([...needs].filter(([id]) => chosen.has(id)).map(([id, own]) => [
       // Pond life goes last, as the first is what a card names
@@ -836,11 +847,26 @@ export const leftDry = (board: Board, state: Pick<GameState, 'patch'>, water: nu
 export const damBuilders = (board: Board, state: GameState): number =>
   state.patch.filter(id => board.speciesById.get(id)!.builds_dams).reduce((sum, id) => sum + countOf(board, state, id), 0);
 
+/** True while a dry year lasts */
+export const isDry = (state: Pick<GameState, 'turn' | 'long'>) => !!state.long?.dry && state.turn <= state.long.dry.until;
+/** Where the water would end up after so many dry turns, with as many beavers as now */
+export const lowestInDryYear = (board: Board, state: GameState, turns: number): number =>
+  (damBuilders(board, state) >= BEAVERS_DAM ? state.water! : Math.max(MEADOW, state.water! - Math.floor(turns / DRY_FALLS_EVERY)));
+/** In a dry year only what stands in water still grows */
+const growsInDryYear = (board: Board, state: Pick<GameState, 'water'>, id: string) => {
+  const species = board.speciesById.get(id)!;
+  return state.water! >= MARSH && (species.form === 'algae' || species.wetland_rating === 'OBL');
+};
+
 /** The setback that is on its way, or was the last one, and the turn it strikes after */
 export function setbackOf(board: Board, state: GameState): { setback: Setback; strikes: number } {
   const strikes = state.long?.strikes ?? board.setbackStrikes;
   const setback = !state.long || !board.setbacks ? board.setback
     : board.setbacks[Math.round((strikes - board.setbackStrikes) / LONG_SETBACK_EVERY) % board.setbacks.length];
+  if (setback.id === 'dry_year' && state.water !== undefined) {
+    const lowest = lowestInDryYear(board, state, DRY_LASTS);
+    return { setback: { ...setback, hits: (s: Species) => fitAt(s, lowest) === 'none' }, strikes };
+  }
   if (setback.id === 'dam_break' && state.water !== undefined) {
     const { water } = state;
     const now = water === MEADOW ? EMPTY_BREAK : damBuilders(board, state) >= damKeepers(board) ? MENDED_BREAK : { hits: (s: Species) => fitAt(s, afterBreak(water)) === 'none' };
@@ -1046,7 +1072,8 @@ function feed(board: Board, state: GameState): GameState {
 
 /** Every species breeds at once, each from how things stood before */
 function breed(board: Board, state: GameState): GameState {
-  return { ...state, count: Object.fromEntries(state.patch.map(id => [id, countOf(board, state, id) + birthsOf(board, state, id)])) };
+  const isStunted = (id: string) => isDry(state) && !board.needs.has(id) && !growsInDryYear(board, state, id);
+  return { ...state, count: Object.fromEntries(state.patch.map(id => [id, countOf(board, state, id) + (isStunted(id) ? Math.min(0, birthsOf(board, state, id)) : birthsOf(board, state, id))])) };
 }
 
 /** The nursery plants out young ones of whatever plant there is least of and still has room */
@@ -1378,9 +1405,9 @@ export function priceOf(board: Board, state: GameState, move: Move): number | nu
     }
     case 'pond': return state.long?.wentOn && !state.long.hasPond && board.pondLife!.length > 0 ? pondCost(board) : null;
     // Where enough beavers live, they decide
-    case 'drain': return state.long && !!state.water && damBuilders(board, state) < BEAVERS_DAM ? DRAIN_COST : null;
+    case 'drain': return state.long && !!state.water && !state.long.dry && damBuilders(board, state) < BEAVERS_DAM ? DRAIN_COST : null;
     case 'dam': {
-      if (state.water !== undefined) return state.long && state.water < POND && damBuilders(board, state) < BEAVERS_DAM ? RAISE_COST : null;
+      if (state.water !== undefined) return state.long && state.water < POND && !state.long.dry && damBuilders(board, state) < BEAVERS_DAM ? RAISE_COST : null;
       if (!board.wetLife || !state.long) return null;
       const { damUntil, wentOn } = state.long;
       if (damUntil === undefined) return wentOn ? DAM_COST : null;
@@ -1678,6 +1705,26 @@ function keepChoice(board: Board, state: GameState): GameState {
   }
   return { ...state, row, deck };
 }
+/** A dry year goes on, or the rain that ends it fills the pond again */
+function dryTurn(board: Board, state: GameState): GameState {
+  const long = state.long!;
+  const { until, water, lost } = long.dry!;
+  const passed = DRY_LASTS - (until - state.turn);
+  let next = state;
+  if (passed <= DRY_LASTS && passed % DRY_FALLS_EVERY === 0 && next.water! > MEADOW) {
+    if (damBuilders(board, next) >= BEAVERS_DAM) next = { ...next, news: [...next.news, 'Your beavers held the water back through the drought.'] };
+    else next = { ...setWater(board, next, next.water! - 1), news: [...next.news, `The water fell. ${waterNews(next.water!, next.water! - 1)}`] };
+  }
+  if (next.turn < until) return next;
+  if (next.turn === until) {
+    const held = !next.lost.slice(lost).some(l => board.needs.has(l.id));
+    return { ...next, long: { ...next.long!, weathered: long.weathered + Number(held) }, news: [...next.news, held ? 'It rained at last. The dry year cost you no animal.' : 'It rained at last, and plants grow again.'] };
+  }
+  if (next.water! < water && (next.turn - until) % DRY_REFILLS_EVERY === 0) {
+    next = { ...setWater(board, next, next.water! + 1), news: [...next.news, `Rain filled the pond. ${waterNews(next.water!, next.water! + 1)}`] };
+  }
+  return next.water! >= water ? { ...next, long: { ...next.long!, dry: undefined } } : next;
+}
 const waterNews = (from: number, to: number) => `Your ${WATER[from].name.toLowerCase()} is now a ${WATER[to].name.toLowerCase()}.`;
 
 /** What the land does once the player is done: deer eat, invaders spread, and what is coming comes. */
@@ -1764,7 +1811,10 @@ function endTurn(board: Board, state: GameState): GameState {
   if (next.turn === strikes && setback.id === 'flood' && !next.isProtected && hasLivingBank(board, next.patch)) {
     next.news = [...next.news, 'The roots of your living bank held, so the flood washed nothing away.'];
   }
-  if (next.turn === strikes && next.isProtected) {
+  if (next.turn === strikes && setback.id === 'dry_year') {
+    const dry = { until: next.turn + DRY_LASTS, water: next.water!, lost: next.lost.length };
+    next = { ...next, long: { ...next.long!, dry }, news: [...next.news, `A dry year begins. For ${DRY_LASTS} turns only plants that stand in water grow.`] };
+  } else if (next.turn === strikes && next.isProtected) {
     next.news = [...next.news, `${setback.name} came, and did no harm.`];
   } else if (next.turn === strikes) {
     const animals = (patch: string[]) => patch.filter(id => board.needs.has(id)).length;
@@ -1784,7 +1834,8 @@ function endTurn(board: Board, state: GameState): GameState {
       next = { ...setWater(board, next, water), news: [...next.news, `The dam gave way. ${waterNews(state.water!, water)}`] };
     }
   }
-  if (next.water !== undefined && next.water < POND && next.turn % BEAVERS_RAISE_EVERY === 0 && damBuilders(board, next) >= BEAVERS_DAM) {
+  if (state.long?.dry) next = dryTurn(board, next);
+  if (next.water !== undefined && next.water < POND && !isDry(next) && next.turn % BEAVERS_RAISE_EVERY === 0 && damBuilders(board, next) >= BEAVERS_DAM) {
     next = { ...setWater(board, next, next.water + 1), news: [...next.news, `Your beavers raised their dam. ${waterNews(next.water, next.water + 1)}`] };
   }
   if (board.comers) next = arrive(board, next);
@@ -1801,7 +1852,8 @@ export const standsAtNow = (board: Board, state: Ground): number | undefined =>
 
 /** What a long game keeps track of: a setback may be followed by the next, and a wish too */
 function longTurn(board: Board, before: GameState, after: GameState): GameState {
-  const long = { ...before.long! };
+  // What the turn itself changed, such as a dry year
+  const long = { ...after.long! };
   const next: GameState = { ...after, held: false, long };
   if (after.lost.length > before.lost.length) long.lastLoss = after.turn;
   if (after.turn === long.strikes) {

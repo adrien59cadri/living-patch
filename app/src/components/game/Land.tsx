@@ -159,6 +159,20 @@ function tilesFor(board: Board, state: GameState): Tile[] {
     });
   }
 
+  const dry = state.long?.dry;
+  if (dry) {
+    const left = dry.until - state.turn;
+    const held = damBuilders(board, state) >= BEAVERS_DAM;
+    tiles.push({
+      key: 'dry',
+      lesson: 'dry_year',
+      icon: left > 0 ? '☀️' : '🌧️',
+      title: left > 0 ? `Dry year: ${left} turn${left === 1 ? '' : 's'} left` : 'The rain is back',
+      text: left > 0 ? 'Only plants that stand in water grow' : 'The pond is filling again',
+      note: left <= 0 ? undefined : held ? 'Your beavers hold the water' : `${BEAVERS_DAM} beavers would hold the water`,
+      urgent: left > 0,
+    });
+  }
   const { setback, strikes } = setbackOf(board, state);
   if (state.turn < strikes) {
     const risk = isExposed(board, state) ? plantsAtRisk(board, state.patch, setback) : [];
@@ -171,7 +185,8 @@ function tilesFor(board: Board, state: GameState): Tile[] {
       lesson: setback.id,
       icon: setback.icon,
       title: `${setback.name} ${inTurns(strikes)}`,
-      note: state.isProtected && isLasting(board) ? 'What you built lasts for good'
+      note: setback.id === 'dry_year' ? (damBuilders(board, state) >= BEAVERS_DAM ? 'Your beavers will hold the water, but plants still stop growing' : `The water falls, unless ${BEAVERS_DAM} beavers hold it`)
+        : state.isProtected && isLasting(board) ? 'What you built lasts for good'
         : setback.id === 'blight' && risk.length > 0 ? `${blightNote(board, state, risk)}${isLasting(board) ? `. Plant mix: ${plantKinds(board, state.patch)} of ${MIX_KINDS} kinds` : ''}`
         : setback.id === 'blight' && isMixed(board, state.patch) ? 'Your mix of plants slows it'
         : !canBank ? undefined : banks >= LIVING_BANK ? 'Your living bank will hold' : `Living bank: ${banks} of ${LIVING_BANK} bank trees or shrubs`,
@@ -193,7 +208,7 @@ function tilesFor(board: Board, state: GameState): Tile[] {
       actions: [{ label: 'Nest boxes', move: { type: 'box', id: bird } }],
     });
   }
-  const beavers = damBuilders(board, state);
+  const builders = damBuilders(board, state);
   if (state.water !== undefined) {
     const { water } = state;
     const dry = priceOf(board, state, { type: 'drain' }) === null ? [] : leftDry(board, state, water - 1);
@@ -202,10 +217,10 @@ function tilesFor(board: Board, state: GameState): Tile[] {
       key: 'water',
       lesson: 'dam_break',
       icon: WATER[water].icon,
-      title: `${WATER[water].name}${beavers > 0 ? ` · ${beavers} beaver${beavers === 1 ? '' : 's'}` : ''}`,
-      text: beavers >= BEAVERS_DAM ? (water < POND ? 'Your beavers are raising the dam' : 'Your beavers keep the dam up')
-        : beavers >= damKeepers(board) ? 'Your beaver keeps the dam up'
-        : beavers > 0 ? `${BEAVERS_DAM} beavers would look after the dam`
+      title: `${WATER[water].name}${builders > 0 ? ` · ${builders} beaver${builders === 1 ? '' : 's'}` : ''}`,
+      text: builders >= BEAVERS_DAM ? (water < POND ? 'Your beavers are raising the dam' : 'Your beavers keep the dam up')
+        : builders >= damKeepers(board) ? 'Your beaver keeps the dam up'
+        : builders > 0 ? `${BEAVERS_DAM} beavers would look after the dam`
         : water === MEADOW ? 'The creek runs free, and the ground is dry' : 'An old dam, and no beavers to mend it',
       note: dry.length > 0 ? `Without this much water, ${dry.length} species would go` : undefined,
       actions: [
@@ -230,17 +245,17 @@ function tilesFor(board: Board, state: GameState): Tile[] {
   }
   const damPrice = priceOf(board, state, { type: 'dam' });
   const until = state.long?.damUntil;
-  if (board.wetLife && (until !== undefined || damPrice !== null || beavers > 0)) {
+  if (board.wetLife && (until !== undefined || damPrice !== null || builders > 0)) {
     const dry = state.patch.filter(id => likesDryGround(board.speciesById.get(id)!)).length;
     const lose = dry > 0 ? `${dry} plant${dry === 1 ? '' : 's'} of dry ground ${until === undefined ? 'would have' : dry === 1 ? 'has' : 'have'} less room` : 'Life of wet ground feels at home';
     tiles.push({
       key: 'dam',
       lesson: 'dam',
       icon: '🦫',
-      title: until === undefined ? (beavers > 0 ? `${beavers} beaver${beavers === 1 ? '' : 's'}` : 'Dam the creek') : beavers > 0 ? 'Beaver dam' : isLasting(board) ? 'Your dam' : `Your dam: ${until - state.turn} turn${until - state.turn === 1 ? '' : 's'} left`,
+      title: until === undefined ? (builders > 0 ? `${builders} beaver${builders === 1 ? '' : 's'}` : 'Dam the creek') : builders > 0 ? 'Beaver dam' : isLasting(board) ? 'Your dam' : `Your dam: ${until - state.turn} turn${until - state.turn === 1 ? '' : 's'} left`,
       text: lose,
-      note: until !== undefined ? (beavers > 0 ? 'Beavers keep it up' : isLasting(board) ? 'It holds for good' : undefined)
-        : beavers > 0 ? `${BEAVERS_DAM} of them will dam the creek`
+      note: until !== undefined ? (builders > 0 ? 'Beavers keep it up' : isLasting(board) ? 'It holds for good' : undefined)
+        : builders > 0 ? `${BEAVERS_DAM} of them will dam the creek`
         : !state.long!.wetDealt && board.wetLife.length > 0 ? `${board.wetLife.length} new species could come` : undefined,
       actions: damPrice === null ? undefined : [{ label: until === undefined ? 'Build a dam' : 'Mend the dam', move: { type: 'dam' } }],
     });
