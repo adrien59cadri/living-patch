@@ -72,5 +72,10 @@ In the Beaver pond, life comes over from the creek and from other ponds. Those n
 - Next: zones and a world level, once there are more places
 - Each station needs its own researched species list and a problem that plays differently, so grow it one place at a time
 
+**A learning run** (idea)
+- A short guided path along the map that teaches one thing at each stop, say food chains in the valley, water at the Beaver pond, then keeping the Meadow open
+- Short goals and few cards, with a plain line on what happens in nature and a link to the source
+- It builds on the guided first game, can be skipped, and locks no place
+
 ### 6. More regions for the game
 The Pennypack Creek valley is the focus for now. Each further region needs its own list of recorded species, like the `pennypack` deck in `pack-tools/packs/0-base.json`.
