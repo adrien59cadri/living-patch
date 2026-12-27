@@ -87,6 +87,9 @@ const pullCost = (cover: number) => 1 + cover;
 const STARTING_PLANTS = 4;
 export const DECK_SIZE = 48;
 export const LONG_DECK_SIZE = 90;
+/** Behind a dam a long game holds places for plants of deep water, which are few (rules 10). Not more, as
+ *  each takes a card from something else */
+export const POND_PLANTS = 14;
 const MIN_PLANTS = 20;
 /** How much less often food from another kind of land is dealt */
 const AWAY_ODDS = 3;
@@ -100,7 +103,8 @@ export const MIN_CHOICES = 3;
  *  Since 7, chapters have goals, and hold back species and actions. See chapters.ts.
  *  Where animals come by themselves, one that can't come makes way for one that can.
  *  Since 8, there are four chapters, also where animals come by themselves.
- *  Since 10, decks may hold species added since (`added` in a deck) */
+ *  Since 10, decks may hold species added since (`added` in a deck), and behind a dam a long game holds
+ *  places for plants of deep water (`POND_PLANTS`) */
 export const LONG_RULES = 10;
 /** Since rules 9 a long game offers the natural way first, and what is bought lasts for good */
 export const isLasting = (board: Board) => (board.rules ?? 1) >= 9;
@@ -581,6 +585,9 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   // Without beavers nobody would mend their dam
   const builders = isBehindDam ? available.filter(s => s.builds_dams && depth.has(s.id)).map(s => s.id) : [];
   builders.forEach(choose);
+  if (isBehindDam && isLong && version >= 10) {
+    knownFirst([...plants].filter(id => atHomeAt(byId.get(id)!, POND))).slice(0, POND_PLANTS).forEach(choose);
+  }
   for (const { targets, pest } of coming) {
     knownFirst(targets).slice(0, 3).forEach(choose);
     // There is always an answer to a pest, where nature has one
