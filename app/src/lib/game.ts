@@ -99,8 +99,9 @@ export const MIN_CHOICES = 3;
  *  Since 6, links without a source are gone. Older games keep the links they began with (`old_links` in a deck)
  *  Since 7, chapters have goals, and hold back species and actions. See chapters.ts.
  *  Where animals come by themselves, one that can't come makes way for one that can.
- *  Since 8, there are four chapters, also where animals come by themselves */
-export const LONG_RULES = 9;
+ *  Since 8, there are four chapters, also where animals come by themselves.
+ *  Since 10, decks may hold species added since (`added` in a deck) */
+export const LONG_RULES = 10;
 /** Since rules 9 a long game offers the natural way first, and what is bought lasts for good */
 export const isLasting = (board: Board) => (board.rules ?? 1) >= 9;
 /** What holding off a setback for good costs */

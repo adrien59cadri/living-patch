@@ -62,7 +62,10 @@ describe('since rules 9', () => {
     expect(plantsAtRisk(board, state.patch, setback)).toEqual([]);
     const after = play(board, { ...state, herd: 0 }, end);
     expect(after.news.join(' ')).toContain('slowed the blight');
-    expect(many.filter(id => countOf(board, after, id) <= 4).length).toBeGreaterThan(0);
+    // The same turn without the blight, as the plant grows again at once
+    const calm = play(board, { ...state, turn: state.turn - 1, herd: 0 }, end);
+    const sick = many.find(id => after.news[0].includes(String(board.speciesById.get(id)!.common_name)))!;
+    expect(countOf(board, after, sick)).toBeLessThan(countOf(board, calm, sick));
     expect(many.every(id => after.patch.includes(id))).toBe(true);
     // One kind fewer, and it takes the whole plant
     expect(plantsAtRisk(board, [...many.slice(0, -1), animal], setback)).toHaveLength(1);

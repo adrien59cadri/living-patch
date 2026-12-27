@@ -26916,6 +26916,326 @@
           "quote": "Loons eat fish and other aquatic animals, including crayfish, shrimp, leeches and some aquatic vegetation."
         }
       ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "mammal_muskrat",
+      "targets": [
+        "plant_soft-rush"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Muskrats eat the leaves and rootstocks of Soft Rush.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Soft Rush",
+          "url": "https://www.illinoiswildflowers.info/grasses/plants/soft_rush.htm",
+          "quote": "Muskrats are known to feed on the foliage and rootstocks of Soft Rush"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "mammal_muskrat",
+      "targets": [
+        "plant_tussock-sedge"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Muskrats eat some roots, sprouts and stems of Tussock Sedge.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Tussock Sedge",
+          "url": "https://www.illinoiswildflowers.info/grasses/plants/tussock_sedge.html",
+          "quote": "Muskrats feed on the roots, sprouts, and culms of these plants."
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "mammal_muskrat",
+      "targets": [
+        "plant_great-bulrush"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Muskrats eat the leaves and rhizomes of Great Bulrush.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Great Bulrush",
+          "url": "https://www.illinoiswildflowers.info/grasses/plants/gt_bulrush.htm",
+          "quote": "Muskrats feed on the foliage and rhizomes."
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_mallard",
+      "targets": [
+        "plant_tussock-sedge"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Ducks eat the seeds of wetland sedges. The source names ducks, not the Mallard.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Tussock Sedge",
+          "url": "https://www.illinoiswildflowers.info/grasses/plants/tussock_sedge.html",
+          "quote": "The seeds and spikelets of wetland sedges are an important source of food to many ducks, rails, and other wetland birds"
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_mallard",
+      "targets": [
+        "plant_great-bulrush"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Ducks eat bulrush seeds. The source names ducks, not the Mallard.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Great Bulrush",
+          "url": "https://www.illinoiswildflowers.info/grasses/plants/gt_bulrush.htm",
+          "quote": "the seedheads of Great Bulrush and other bulrushes are an important source of food to many wetland birds, particularly ducks"
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "reptile_common-snapping-turtle",
+      "targets": [
+        "plant_tussock-sedge"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Snapping turtles have been recorded eating sedge seed heads.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Illinois Wildflowers: Tussock Sedge",
+          "url": "https://www.illinoiswildflowers.info/grasses/plants/tussock_sedge.html",
+          "quote": "feeding on the spikelets and possibly other parts of sedges"
+        }
+      ]
+    },
+    {
+      "verb": "sips_nectar",
+      "source": "bird_ruby-throated-hummingbird",
+      "targets": [
+        "plant_northern-blue-flag"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Hummingbirds visit the flowers of Northern Blue Flag.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Lady Bird Johnson Wildflower Center: Iris versicolor",
+          "url": "https://www.wildflower.org/plants/result.php?id_plant=IRVE2",
+          "quote": "Use Wildlife: Hummingbirds"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "amphibian_pickerel-frog",
+      "targets": [
+        "insect_fall-field-cricket"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Pickerel Frogs eat insects; the source does not name Fall Field Cricket.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Virginia Herpetological Society: Pickerel Frog",
+          "url": "https://www.virginiaherpetologicalsociety.com/amphibians/frogsandtoads/pickerel-frog/index.php",
+          "quote": "Adults are reported to feed on insects, spiders, and other invertebrates"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "amphibian_pickerel-frog",
+      "targets": [
+        "insect_grasshopper"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Pickerel Frogs eat insects; the source does not name grasshoppers.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Virginia Herpetological Society: Pickerel Frog",
+          "url": "https://www.virginiaherpetologicalsociety.com/amphibians/frogsandtoads/pickerel-frog/index.php",
+          "quote": "Adults are reported to feed on insects, spiders, and other invertebrates"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "amphibian_green-frog",
+      "targets": [
+        "amphibian_pickerel-frog"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Green Frogs can eat small adult Pickerel Frogs. This was seen in captivity.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Virginia Herpetological Society: Pickerel Frog",
+          "url": "https://www.virginiaherpetologicalsociety.com/amphibians/frogsandtoads/pickerel-frog/index.php",
+          "quote": "will eat small adults"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "amphibian_fowlers-toad",
+      "targets": [
+        "insect_black-carpenter-ant"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Fowler's Toads eat many ants; the source does not name this one.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Virginia Herpetological Society: Fowler's Toad",
+          "url": "https://www.virginiaherpetologicalsociety.com/amphibians/frogsandtoads/fowlers-toad/index.php",
+          "quote": "feed on a variety of invertebrates, especially beetles and ants"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_raccoon",
+      "targets": [
+        "amphibian_fowlers-toad"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Raccoons eat Fowler's Toads.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Virginia Herpetological Society: Fowler's Toad",
+          "url": "https://www.virginiaherpetologicalsociety.com/amphibians/frogsandtoads/fowlers-toad/index.php",
+          "quote": "will eat A. Fowler’s Toads"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "amphibian_american-bullfrog",
+      "targets": [
+        "amphibian_fowlers-toad"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "American Bullfrogs eat Fowler's Toads.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Virginia Herpetological Society: Fowler's Toad",
+          "url": "https://www.virginiaherpetologicalsociety.com/amphibians/frogsandtoads/fowlers-toad/index.php",
+          "quote": "will eat A. Fowler’s Toads"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "reptile_pond-slider",
+      "targets": [
+        "plant_common-duckweed"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Adult Pond Sliders eat water plants; the source does not name duckweed.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Virginia Herpetological Society: Red-eared Slider",
+          "url": "https://www.virginiaherpetologicalsociety.com/reptiles/turtles/red-eared-slider/index.php",
+          "quote": "As adults, they eat aquatic vegetation"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "reptile_northern-map-turtle",
+      "targets": [
+        "insect_net-spinning-caddisfly"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Map turtles eat caddisfly cases; the source does not name this caddisfly.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Virginia Herpetological Society: Northern Map Turtle",
+          "url": "https://www.virginiaherpetologicalsociety.com/reptiles/turtles/northern-map-turtle/index.php",
+          "quote": "mollusks, fish (carrion), mayfly larvae, damselfly larvae, vegetation, and caddisfly cases"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "reptile_northern-map-turtle",
+      "targets": [
+        "invertebrate_appalachian-brook-crayfish"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Map turtles eat crayfish; the source does not name this one.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Virginia Herpetological Society: Northern Map Turtle",
+          "url": "https://www.virginiaherpetologicalsociety.com/reptiles/turtles/northern-map-turtle/index.php",
+          "quote": "Additional prey types are crayfish and beetles"
+        }
+      ]
     }
   ]
 }
