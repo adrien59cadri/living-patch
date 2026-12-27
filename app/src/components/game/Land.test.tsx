@@ -31,3 +31,24 @@ describe('the yearly hunt on the deer tile', () => {
     expect(screen.getByRole('button', { name: /Yearly hunt/ })).toBeInTheDocument();
   });
 });
+
+describe('the beaver tile', () => {
+  const BEAVER = 'mammal_beaver';
+  const board = longGameIn(decks.find(d => d.id === 'beaver_pond')!, species, symbiosis, 'a')!;
+  const start = startGame(board);
+  const [food, other] = board.needs.get(BEAVER)!.flatMap(n => n.providers);
+  const show = (patch: string[], lost: GameState['lost'] = []) =>
+    render(<Land board={board} state={{ ...start, patch, lost, count: Object.fromEntries(patch.map(id => [id, 5])) }} onMove={() => {}} only={['beaver']} />);
+
+  it('warns when one food is left, and not with two', () => {
+    show([food, BEAVER]);
+    expect(screen.getByText(/one food left/)).toBeInTheDocument();
+    show([food, other, BEAVER]);
+    expect(screen.getAllByText(/one food left/)).toHaveLength(1);
+  });
+
+  it('says why the last beaver left', () => {
+    show([food], [{ id: BEAVER, reason: 'left: its last food went' }]);
+    expect(screen.getByText('It left: its last food went')).toBeInTheDocument();
+  });
+});
