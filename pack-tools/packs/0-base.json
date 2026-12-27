@@ -2746,7 +2746,13 @@
           "setbacks": [
             "dam_break",
             "blight"
-          ]
+          ],
+          "long_setbacks": {
+            "rules": 13,
+            "setbacks": [
+              "dry_year"
+            ]
+          }
         }
       ],
       "grazer": "mammal_white-tailed-deer",

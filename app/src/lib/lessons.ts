@@ -2,7 +2,7 @@
  * What is real behind each part of the game, for those who want to know. Every fact has a source that was
  * checked, and every lesson says what the game makes up. Shown only when asked for.
  */
-export type LessonId = 'deer' | 'invasive' | 'pest' | 'runaway' | 'flood' | 'drought' | 'dam_break' | 'blight' | 'volunteers' | 'neighbors' | 'pond' | 'dam' | 'boxes' | 'keystone' | 'foodweb';
+export type LessonId = 'deer' | 'invasive' | 'pest' | 'runaway' | 'flood' | 'drought' | 'dam_break' | 'dry_year' | 'blight' | 'volunteers' | 'neighbors' | 'pond' | 'dam' | 'boxes' | 'keystone' | 'foodweb';
 
 export interface Lesson {
   icon: string;
@@ -120,6 +120,21 @@ export const LESSONS: Record<LessonId, Lesson> = {
       { title: 'Pennsylvania Game Commission: beaver', url: 'https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/beaver' },
       { title: 'Penn State: the life of a pond', url: 'https://www.psu.edu/news/research/story/life-pond' },
       { title: 'University of Alabama: a wetland after its beaver dam failed', url: 'https://twe.as.ua.edu/?p=15' },
+    ],
+  },
+  dry_year: {
+    icon: '☀️',
+    title: 'A dry year at a beaver pond',
+    real: [
+      'In a national park in Alberta, ponds where beavers worked held water through 2002, the driest year on record there. Ponds without them were visibly drier, and some turned to mud.',
+      'Over 54 years there, drought explained most of the change in open water, and with beavers there was far more of it.',
+      'The same authors warn that beavers can\'t withstand every drought: long or repeated ones could end their colonies.',
+      'Southeastern Pennsylvania was under a drought watch in autumn 2024.',
+    ],
+    game: 'Four beavers or more hold the water here. The study is from western Canada, and counted open water, not what lives in it. How long a dry year lasts, how fast the water falls and returns, and that only plants standing in water grow are game rules.',
+    sources: [
+      { title: 'Hood and Bayley, 2008: beaver and open water', url: 'https://doi.org/10.1016/j.biocon.2007.12.003' },
+      { title: 'National Weather Service: drought statement, November 2024', url: 'https://www.weather.gov/media/phi/DGT/DGT_PHI_11012024.pdf' },
     ],
   },
   blight: {

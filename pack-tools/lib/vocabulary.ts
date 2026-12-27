@@ -20,7 +20,7 @@ export const LANDS = ['woods', 'meadow', 'creek', 'marsh', 'beaver_pond'] as con
 export type Land = (typeof LANDS)[number];
 
 /** What can go wrong late in a game. The rules are in the app (setbacks.ts); a deck says which it has. */
-export const SETBACK_IDS = ['blight', 'flood', 'drought', 'dam_break'] as const;
+export const SETBACK_IDS = ['blight', 'flood', 'drought', 'dam_break', 'dry_year'] as const;
 
 export const HABITAT_GROUPS = {
   wooded: { label: 'Forest & Woodland' },

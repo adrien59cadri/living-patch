@@ -287,7 +287,9 @@ export const DeckSchema = z
     source: z.string().url(),
     checked: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     /** The kinds of land, which take turns by day, and the setbacks that take turns on each */
-    lands: listOf(z.object({ land: word(LANDS), setbacks: listOf(word(SETBACK_IDS)) }).strict()),
+    lands: listOf(z.object({ land: word(LANDS), setbacks: listOf(word(SETBACK_IDS)),
+      /** Only in long games, and only in those begun with these rules or later. They come after the first setback */
+      long_setbacks: z.object({ rules: z.number().int().positive(), setbacks: listOf(word(SETBACK_IDS)) }).strict().optional() }).strict()),
     /** The animal that multiplies and eats the plants. It is not a card. */
     grazer: TaxonId,
     species: z.array(TaxonId).min(1),

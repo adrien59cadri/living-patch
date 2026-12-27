@@ -65,4 +65,11 @@ export const SETBACKS: Record<SetbackId, Setback> = {
     hits: s => fitAt(s, afterBreak(POND)) === 'none', hitsAnimals: true,
     protect: { label: 'Mend the dam', done: 'You mended the dam, so it will hold.' },
   },
+  dry_year: {
+    id: 'dry_year', name: 'Dry year', icon: '☀️',
+    does: 'stops plants from growing for some turns, while everything goes on eating',
+    risk: 'Would go if the water fell', took: 'could not stay when the water fell',
+    // What it takes depends on how many beavers there are: see setbackOf
+    hits: () => false, hitsAnimals: true,
+  },
 };
