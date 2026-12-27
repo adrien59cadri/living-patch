@@ -2339,188 +2339,197 @@
         "reptile_pond-slider",
         "reptile_northern-map-turtle"
       ],
-      "old_links": {
-        "until_rules": 5,
-        "links": [
-          {
-            "verb": "pollinates",
-            "source": "insect_native-bumble-bees",
-            "targets": [
-              "plant_spicebush"
-            ],
-            "strength": "critical"
-          },
-          {
-            "verb": "eats_fruit",
-            "source": "bird_cedar-waxwing",
-            "targets": [
-              "plant_spicebush"
-            ],
-            "strength": "incidental"
-          },
-          {
-            "verb": "associates_with",
-            "source": "bird_tree-swallow",
-            "targets": [
-              "bird_barn-swallow"
-            ],
-            "strength": "important"
-          },
-          {
-            "verb": "eats",
-            "source": "bird_red-tailed-hawk",
-            "targets": [
-              "bird_northern-cardinal"
-            ],
-            "strength": "incidental"
-          },
-          {
-            "verb": "eats",
-            "source": "bird_eastern-kingbird",
-            "targets": [
-              "insect_waved-sphinx-moth"
-            ],
-            "strength": "incidental"
-          },
-          {
-            "verb": "competes_with",
-            "source": "mammal_raccoon",
-            "targets": [
-              "mammal_virginia-opossum"
-            ],
-            "strength": "incidental"
-          },
-          {
-            "verb": "forages_on",
-            "source": "bird_pileated-woodpecker",
-            "targets": [
-              "plant_eastern-hemlock"
-            ],
-            "strength": "incidental"
-          },
-          {
-            "verb": "nests_in",
-            "source": "bird_red-tailed-hawk",
-            "targets": [
-              "plant_eastern-hemlock"
-            ],
-            "strength": "incidental"
-          },
-          {
-            "verb": "pollinates",
-            "source": "bird_baltimore-oriole",
-            "targets": [
-              "plant_eastern-columbine"
-            ],
-            "strength": "important"
-          },
-          {
-            "verb": "pollinates",
-            "source": "bird_orchard-oriole",
-            "targets": [
-              "plant_eastern-columbine"
-            ],
-            "strength": "important"
-          },
-          {
-            "verb": "eats_fruit",
-            "source": "mammal_virginia-opossum",
-            "targets": [
-              "plant_black-cherry"
-            ],
-            "strength": "important"
-          },
-          {
-            "verb": "forages_on",
-            "source": "bird_pileated-woodpecker",
-            "targets": [
-              "plant_american-basswood"
-            ],
-            "strength": "important"
-          },
-          {
-            "verb": "shelters_in",
-            "source": "insect_eastern-pondhawk",
-            "targets": [
-              "plant_common-cattail"
-            ],
-            "strength": "important"
-          },
-          {
-            "verb": "shelters_in",
-            "source": "insect_common-whitetail",
-            "targets": [
-              "plant_common-cattail"
-            ],
-            "strength": "important"
-          },
-          {
-            "verb": "eats_seeds",
-            "source": "bird_indigo-bunting",
-            "targets": [
-              "plant_goldenrod"
-            ],
-            "strength": "important"
-          },
-          {
-            "verb": "eats_seeds",
-            "source": "bird_indigo-bunting",
-            "targets": [
-              "plant_new-england-aster"
-            ],
-            "strength": "incidental"
-          },
-          {
-            "verb": "pollinates",
-            "source": "insect_zabulon-skipper",
-            "targets": [
-              "plant_goldenrod"
-            ],
-            "strength": "incidental"
-          },
-          {
-            "verb": "pollinates",
-            "source": "insect_eastern-carpenter-bee",
-            "targets": [
-              "plant_american-basswood"
-            ],
-            "strength": "important"
-          },
-          {
-            "verb": "pollinates",
-            "source": "insect_eastern-carpenter-bee",
-            "targets": [
-              "plant_black-willow"
-            ],
-            "strength": "important"
-          },
-          {
-            "verb": "pollinates",
-            "source": "insect_american-bumble-bee",
-            "targets": [
-              "plant_goldenrod"
-            ],
-            "strength": "critical"
-          },
-          {
-            "verb": "pollinates",
-            "source": "insect_yellow-bumble-bee",
-            "targets": [
-              "plant_foxglove-beardtongue"
-            ],
-            "strength": "important"
-          }
-        ],
-        "not_yet": [
-          "bird_pileated-woodpecker nests_in plant_eastern-hemlock",
-          "insect_eastern-pondhawk shelters_in plant_common-cattail",
-          "insect_common-whitetail shelters_in plant_common-cattail",
-          "insect_american-bumble-bee pollinates plant_goldenrod",
-          "insect_eastern-carpenter-bee pollinates plant_goldenrod",
-          "insect_eastern-carpenter-bee pollinates plant_new-england-aster",
-          "insect_yellow-bumble-bee pollinates plant_new-england-aster"
-        ]
-      },
+      "old_links": [
+        {
+          "until_rules": 5,
+          "links": [
+            {
+              "verb": "pollinates",
+              "source": "insect_native-bumble-bees",
+              "targets": [
+                "plant_spicebush"
+              ],
+              "strength": "critical"
+            },
+            {
+              "verb": "eats_fruit",
+              "source": "bird_cedar-waxwing",
+              "targets": [
+                "plant_spicebush"
+              ],
+              "strength": "incidental"
+            },
+            {
+              "verb": "associates_with",
+              "source": "bird_tree-swallow",
+              "targets": [
+                "bird_barn-swallow"
+              ],
+              "strength": "important"
+            },
+            {
+              "verb": "eats",
+              "source": "bird_red-tailed-hawk",
+              "targets": [
+                "bird_northern-cardinal"
+              ],
+              "strength": "incidental"
+            },
+            {
+              "verb": "eats",
+              "source": "bird_eastern-kingbird",
+              "targets": [
+                "insect_waved-sphinx-moth"
+              ],
+              "strength": "incidental"
+            },
+            {
+              "verb": "competes_with",
+              "source": "mammal_raccoon",
+              "targets": [
+                "mammal_virginia-opossum"
+              ],
+              "strength": "incidental"
+            },
+            {
+              "verb": "forages_on",
+              "source": "bird_pileated-woodpecker",
+              "targets": [
+                "plant_eastern-hemlock"
+              ],
+              "strength": "incidental"
+            },
+            {
+              "verb": "nests_in",
+              "source": "bird_red-tailed-hawk",
+              "targets": [
+                "plant_eastern-hemlock"
+              ],
+              "strength": "incidental"
+            },
+            {
+              "verb": "pollinates",
+              "source": "bird_baltimore-oriole",
+              "targets": [
+                "plant_eastern-columbine"
+              ],
+              "strength": "important"
+            },
+            {
+              "verb": "pollinates",
+              "source": "bird_orchard-oriole",
+              "targets": [
+                "plant_eastern-columbine"
+              ],
+              "strength": "important"
+            },
+            {
+              "verb": "eats_fruit",
+              "source": "mammal_virginia-opossum",
+              "targets": [
+                "plant_black-cherry"
+              ],
+              "strength": "important"
+            },
+            {
+              "verb": "forages_on",
+              "source": "bird_pileated-woodpecker",
+              "targets": [
+                "plant_american-basswood"
+              ],
+              "strength": "important"
+            },
+            {
+              "verb": "shelters_in",
+              "source": "insect_eastern-pondhawk",
+              "targets": [
+                "plant_common-cattail"
+              ],
+              "strength": "important"
+            },
+            {
+              "verb": "shelters_in",
+              "source": "insect_common-whitetail",
+              "targets": [
+                "plant_common-cattail"
+              ],
+              "strength": "important"
+            },
+            {
+              "verb": "eats_seeds",
+              "source": "bird_indigo-bunting",
+              "targets": [
+                "plant_goldenrod"
+              ],
+              "strength": "important"
+            },
+            {
+              "verb": "eats_seeds",
+              "source": "bird_indigo-bunting",
+              "targets": [
+                "plant_new-england-aster"
+              ],
+              "strength": "incidental"
+            },
+            {
+              "verb": "pollinates",
+              "source": "insect_zabulon-skipper",
+              "targets": [
+                "plant_goldenrod"
+              ],
+              "strength": "incidental"
+            },
+            {
+              "verb": "pollinates",
+              "source": "insect_eastern-carpenter-bee",
+              "targets": [
+                "plant_american-basswood"
+              ],
+              "strength": "important"
+            },
+            {
+              "verb": "pollinates",
+              "source": "insect_eastern-carpenter-bee",
+              "targets": [
+                "plant_black-willow"
+              ],
+              "strength": "important"
+            },
+            {
+              "verb": "pollinates",
+              "source": "insect_american-bumble-bee",
+              "targets": [
+                "plant_goldenrod"
+              ],
+              "strength": "critical"
+            },
+            {
+              "verb": "pollinates",
+              "source": "insect_yellow-bumble-bee",
+              "targets": [
+                "plant_foxglove-beardtongue"
+              ],
+              "strength": "important"
+            }
+          ],
+          "not_yet": [
+            "bird_pileated-woodpecker nests_in plant_eastern-hemlock",
+            "insect_eastern-pondhawk shelters_in plant_common-cattail",
+            "insect_common-whitetail shelters_in plant_common-cattail",
+            "insect_american-bumble-bee pollinates plant_goldenrod",
+            "insect_eastern-carpenter-bee pollinates plant_goldenrod",
+            "insect_eastern-carpenter-bee pollinates plant_new-england-aster",
+            "insect_yellow-bumble-bee pollinates plant_new-england-aster"
+          ]
+        },
+        {
+          "until_rules": 13,
+          "links": [],
+          "not_yet": [
+            "mammal_meadow-vole eats_plant plant_little-bluestem,plant_goldenrod,plant_common-violet"
+          ]
+        }
+      ],
       "added": [
         {
           "rules": 10,
@@ -2535,6 +2544,10 @@
             "reptile_northern-map-turtle"
           ]
         }
+      ],
+      "map_spot": [
+        1,
+        1
       ]
     },
     {
@@ -2680,47 +2693,56 @@
         "plant_northern-blue-flag",
         "reptile_pond-slider"
       ],
-      "old_links": {
-        "until_rules": 5,
-        "links": [
-          {
-            "verb": "associates_with",
-            "source": "bird_tree-swallow",
-            "targets": [
-              "bird_barn-swallow"
-            ],
-            "strength": "important"
-          },
-          {
-            "verb": "competes_with",
-            "source": "mammal_raccoon",
-            "targets": [
-              "mammal_virginia-opossum"
-            ],
-            "strength": "incidental"
-          },
-          {
-            "verb": "shelters_in",
-            "source": "insect_eastern-pondhawk",
-            "targets": [
-              "plant_common-cattail"
-            ],
-            "strength": "important"
-          },
-          {
-            "verb": "shelters_in",
-            "source": "insect_common-whitetail",
-            "targets": [
-              "plant_common-cattail"
-            ],
-            "strength": "important"
-          }
-        ],
-        "not_yet": [
-          "insect_eastern-pondhawk shelters_in plant_common-cattail",
-          "insect_common-whitetail shelters_in plant_common-cattail"
-        ]
-      },
+      "old_links": [
+        {
+          "until_rules": 5,
+          "links": [
+            {
+              "verb": "associates_with",
+              "source": "bird_tree-swallow",
+              "targets": [
+                "bird_barn-swallow"
+              ],
+              "strength": "important"
+            },
+            {
+              "verb": "competes_with",
+              "source": "mammal_raccoon",
+              "targets": [
+                "mammal_virginia-opossum"
+              ],
+              "strength": "incidental"
+            },
+            {
+              "verb": "shelters_in",
+              "source": "insect_eastern-pondhawk",
+              "targets": [
+                "plant_common-cattail"
+              ],
+              "strength": "important"
+            },
+            {
+              "verb": "shelters_in",
+              "source": "insect_common-whitetail",
+              "targets": [
+                "plant_common-cattail"
+              ],
+              "strength": "important"
+            }
+          ],
+          "not_yet": [
+            "insect_eastern-pondhawk shelters_in plant_common-cattail",
+            "insect_common-whitetail shelters_in plant_common-cattail"
+          ]
+        },
+        {
+          "until_rules": 13,
+          "links": [],
+          "not_yet": [
+            "mammal_meadow-vole eats_plant plant_little-bluestem,plant_goldenrod,plant_common-violet"
+          ]
+        }
+      ],
       "added": [
         {
           "rules": 10,
@@ -2730,6 +2752,10 @@
             "reptile_pond-slider"
           ]
         }
+      ],
+      "map_spot": [
+        2,
+        1
       ]
     },
     {
@@ -2963,6 +2989,217 @@
             "insect_eastern-pondhawk"
           ]
         }
+      ],
+      "old_links": [
+        {
+          "until_rules": 13,
+          "links": [],
+          "not_yet": [
+            "mammal_meadow-vole eats_plant plant_little-bluestem,plant_goldenrod,plant_common-violet"
+          ]
+        }
+      ],
+      "map_spot": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "meadow",
+      "name": "Meadow",
+      "near": "in eastern Pennsylvania",
+      "region": "northeast_pa",
+      "about": "Not one real meadow, but species that live near Philadelphia: those of the Pennypack and Beaver pond decks that are known from fields, meadows or grassland, birds and insects of shrubs and gardens, and the shrubs, trees and invasive plants that move into a field when nobody mows it. A few more from the guide of eastern Pennsylvania were added.",
+      "source": "https://www.pa.gov/agencies/pgc/habitat-management/landowner-assistance/improving-habitat-for-wildlife/mowing-and-wildlife",
+      "checked": "2026-12-27",
+      "lands": [
+        {
+          "land": "old_field",
+          "setbacks": [
+            "blight",
+            "drought"
+          ]
+        }
+      ],
+      "grazer": "mammal_white-tailed-deer",
+      "species": [
+        "bird_red-tailed-hawk",
+        "bird_common-yellowthroat",
+        "bird_american-kestrel",
+        "bird_eastern-bluebird",
+        "mammal_white-tailed-deer",
+        "plant_white-oak",
+        "plant_northern-red-oak",
+        "plant_common-milkweed",
+        "plant_butterfly-weed",
+        "plant_goldenrod",
+        "plant_spicebush",
+        "plant_black-cherry",
+        "insect_monarch-butterfly",
+        "insect_black-swallowtail",
+        "insect_eastern-tiger-swallowtail",
+        "insect_red-milkweed-beetle",
+        "insect_large-milkweed-bug",
+        "insect_native-bumble-bees",
+        "bird_northern-cardinal",
+        "insect_grasshopper",
+        "insect_orb-weaver-spider",
+        "insect_common-whitetail",
+        "bird_eastern-kingbird",
+        "bird_tree-swallow",
+        "bird_barn-swallow",
+        "bird_orchard-oriole",
+        "mammal_eastern-coyote",
+        "mammal_groundhog",
+        "mammal_virginia-opossum",
+        "mammal_red-fox",
+        "plant_new-england-aster",
+        "plant_foxglove-beardtongue",
+        "plant_pin-cherry",
+        "plant_chokecherry",
+        "mammal_meadow-vole",
+        "mammal_white-footed-mouse",
+        "bird_indigo-bunting",
+        "plant_wild-indigo",
+        "plant_eastern-white-pine",
+        "plant_flowering-dogwood",
+        "plant_sassafras",
+        "plant_eastern-redbud",
+        "plant_hackberry",
+        "plant_serviceberry",
+        "plant_japanese-honeysuckle",
+        "plant_oriental-bittersweet",
+        "plant_canada-thistle",
+        "plant_multiflora-rose",
+        "plant_japanese-wineberry",
+        "bird_northern-harrier",
+        "bird_northern-flicker",
+        "mammal_striped-skunk",
+        "mammal_cottontail-rabbit",
+        "insect_zabulon-skipper",
+        "insect_eastern-carpenter-bee",
+        "insect_american-bumble-bee",
+        "insect_yellow-bumble-bee",
+        "insect_squash-bee",
+        "plant_common-violet",
+        "insect_red-admiral",
+        "fungus_arbuscular-mycorrhizal",
+        "plant_stinging-nettle",
+        "insect_broad-headed-sharpshooter",
+        "insect_green-lacewing",
+        "bird_american-robin",
+        "bird_american-goldfinch",
+        "mammal_northern-short-tailed-shrew",
+        "amphibian_american-toad",
+        "reptile_eastern-box-turtle",
+        "plant_wild-bergamot",
+        "plant_white-ash",
+        "insect_great-spangled-fritillary",
+        "insect_hummingbird-clearwing",
+        "bird_turkey-vulture",
+        "bird_wild-turkey",
+        "bird_northern-mockingbird",
+        "bird_mourning-dove",
+        "bird_american-crow",
+        "bird_eastern-towhee",
+        "bird_killdeer",
+        "mammal_long-tailed-weasel",
+        "reptile_garter-snake",
+        "reptile_black-racer",
+        "plant_red-maple",
+        "plant_eastern-red-cedar",
+        "insect_fall-field-cricket",
+        "plant_little-bluestem",
+        "plant_golden-alexanders",
+        "bird_song-sparrow",
+        "bird_gray-catbird",
+        "bird_common-grackle",
+        "bird_dark-eyed-junco",
+        "bird_red-winged-blackbird",
+        "bird_white-throated-sparrow",
+        "bird_canada-goose",
+        "bird_chimney-swift",
+        "bird_brown-headed-cowbird",
+        "plant_pokeweed",
+        "plant_blackhaw",
+        "insect_common-eastern-bumble-bee",
+        "insect_silver-spotted-skipper",
+        "reptile_dekays-brownsnake",
+        "bird_yellow-rumped-warbler",
+        "bird_house-wren",
+        "bird_common-nighthawk",
+        "bird_brown-thrasher",
+        "plant_american-elderberry",
+        "amphibian_fowlers-toad"
+      ],
+      "map_spot": [
+        1,
+        0
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "between": [
+        "beaver_pond",
+        "pennypack"
+      ],
+      "by": [
+        "stream",
+        "air",
+        "birds"
+      ],
+      "about": "The Beaver pond is not one real place. Here it lies on a side stream of Pennypack Creek, where fish could swim between the two."
+    },
+    {
+      "between": [
+        "pennypack",
+        "tinicum"
+      ],
+      "by": [
+        "air",
+        "birds"
+      ],
+      "about": "Both are in Philadelphia, about 25 km apart. Birds and strong-flying insects can cross that. Pennypack Creek and Darby Creek both run into the Delaware, but we have no source for fish going from one to the other."
+    },
+    {
+      "between": [
+        "beaver_pond",
+        "meadow"
+      ],
+      "by": [
+        "air"
+      ],
+      "about": "Neither is one real place. When a beaver pond drains, grass grows on its floor first, so a meadow is what often lies next to one."
+    },
+    {
+      "between": [
+        "meadow",
+        "pennypack"
+      ],
+      "by": [
+        "air"
+      ],
+      "about": "The meadow is not one real place. Here it lies close to Pennypack Creek, near enough for birds and strong-flying insects."
+    }
+  ],
+  "lines": [
+    {
+      "name": "Water line",
+      "about": "Follow the water: from a pond that beavers made, down to a creek, and on to the marsh where the tide comes in.",
+      "stops": [
+        "beaver_pond",
+        "pennypack",
+        "tinicum"
+      ]
+    },
+    {
+      "name": "Meadow line",
+      "about": "What happens when a pond drains: grass grows on its floor, then shrubs and trees move in from the woods by the creek.",
+      "stops": [
+        "beaver_pond",
+        "meadow",
+        "pennypack"
       ]
     }
   ]

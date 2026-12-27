@@ -144,6 +144,36 @@ The same rules on new land, without a last turn. It is for playing longer with s
 - **In 7 simulated Pennypack games** of 120 turns, beavers dammed the creek in the 4 that had them. In the 3 others a player who built one had 20 to 23 more species and about 250 more points, but 3 to 6 fewer thriving. Spare effort at turn 90 fell in all three, and stayed high at turn 120.
 - **Still not solved**: once the pond is full, effort piles up again (about 280 by turn 120). A large, varied patch is calm. After turn 20 almost nothing runs wild, and effort piles up from turn 80 on. True to life, but it needs new trouble or something to spend on.
 
+## The meadow: trees close in
+The `meadow` deck starts on land `old_field`: an open field that turns into woods by itself (`lib/growth.ts`, `state.woody` from 0, open, to 3, young woods).
+
+- **A step every 4 turns.** From a thicket on, plants of open land have half the room, and in young woods they and the animals of open land go. Trees, shrubs and birds of cover gain. Trees can't be kept out for free, and letting them come is a choice with a price.
+- **Nature's way first**: 6 meadow voles or more double the time it takes, until there is a thicket. In fenced plots nearly all tree seedlings were eaten where voles were many, and few in clearings without grass ([Ostfeld and Canham 1993](https://doi.org/10.2307/1939937)). Hunters thin the voles, so chapter 2 asks for both. A vole is always dealt early.
+- **Mowing**: a third for 4 effort, one step back, no harm. All of it for 5, back to open, but insects, life of the grass and what was growing tall lose half. For good, from chapter 2: a third each year for 20. The [Game Commission](https://www.pa.gov/agencies/pgc/habitat-management/landowner-assistance/improving-habitat-for-wildlife/mowing-and-wildlife) advises a third a year, after mid August.
+- **Chapter 2 is "Keep it open"**: hunters, 10 turns without a thicket, and 5 without a loss.
+- **Left out**: fire, which the same page recommends, and deer, which slow trees but eat the wildflowers with them ([DiTommaso and others 2014](https://doi.org/10.1371/journal.pone.0091155)).
+- **What we found making it**: voles had no link to grass, so they never became many. That link was added with rules 14. At first only 9 of 48 cards needed open land, and the best daily games let the woods come; now it is about 15, and most best games mow.
+
+## Cards that run out (`LONG_RULES` 14)
+A player of the Beaver pond in "Let them come" had only plants of dry ground from chapter 2 on, no cards at all after turn 28, and 204 effort at the end. Their last chapter took 37 turns, as each weed they pulled started the 10 quiet turns again.
+
+- **Some plants wait**: half of those that do well on the land and a quarter of the others come with chapter 2, and 10 more plants, on top of the cards, with chapter 3.
+- **A pond has an edge**: plants of damp ground (FACW) have full room there. The others "grow higher up the bank", with less room.
+- **Chapter 4 asks for 5 quiet turns**, not 10, and pulling a weed does not count as help once volunteers are trained.
+- **Measured** in 6 simulated games: chapter 4 ends at turn 44 in "Let them come", where the same player never finished it in 70 turns.
+
+## Patches that help each other
+A long game can start next to another long game of the player (`lib/patches.ts`, `paths` in the pack). It gives a patch a purpose after its last chapter, and effort somewhere to go.
+
+- **From chapter 2 on** a patch can help. New game in a connected place then offers to start next to it, or alone. The old patch stays as it is.
+- **What comes over**: up to 6 species with 7 or more of their own that also live in the new place and have a way to get there (`wayOf`). Birds, bats, butterflies, moths, bees and dragonflies fly. Everything else needs `arrives` with a source. They work like the wild neighbors (`board.comers`): one a turn, once there is what they need, and never a card. Only those of the land that was dealt come.
+- **Seed**: 8 effort for one plant with 7 or more, up to 3 kinds. It grows from the start in the new game. The federal [Seeds of Success](https://www.blm.gov/sites/default/files/docs/2026-03/SOS_Protocol_Quick_Guide_And_Glossary_2026.pdf) rule is at most 20% of the ripe seed in a day, so the patch loses nothing.
+- **It is copied when the game starts** (`board.help`, saved with the game and in both replay codes), so playing on in the first patch changes nothing in the second. Games without help are dealt as before, so it needed no new `LONG_RULES`.
+- **Why it is true to life**: patches linked by strips of habitat gained 24 more kinds of plants in 18 years than patches without ([Damschen and others 2019](https://news.wisc.edu/?p=64037)). That is plants in South Carolina. Which places are linked here, and the numbers, are game rules. Each path says in `about` what is real.
+- **The map** (`/play/map`, `MapPage.tsx`) draws it like a metro map: places are stops, stories are lines (`lines` in the pack), and `map_spot` on a deck says where. Nothing is locked. A stop turns green once its patch can help, and picking one says what could come, and why the two are linked.
+- **Not yet**: mammals, frogs and turtles that would walk. What stops them is roads, which the game does not have.
+- **Measured** in 9 simulated Pennypack games of 40 turns, with and without help from a real player's Beaver pond: 22, 34 and 62 species at turns 10, 20 and 40 instead of 21, 33 and 60, and as many losses. A small push, as intended.
+
 ## Let them come (beta)
 A long game in which the player only plants and cares for the land, and animals come by themselves. It tests whether that is more fun than choosing them. It is a switch in Settings, off at first.
 

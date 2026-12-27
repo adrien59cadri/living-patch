@@ -15,12 +15,16 @@ export const REGIONS = {
 } as const;
 
 /** The kinds of land a patch can be on */
-/** `beaver_pond` changes during a game, so it has no habitats of its own: see water.ts in the app */
-export const LANDS = ['woods', 'meadow', 'creek', 'marsh', 'beaver_pond'] as const;
+/** `beaver_pond` changes during a game, so it has no habitats of its own: see water.ts in the app. So does `old_field`: see growth.ts */
+export const LANDS = ['woods', 'meadow', 'creek', 'marsh', 'beaver_pond', 'old_field'] as const;
 export type Land = (typeof LANDS)[number];
 
 /** What can go wrong late in a game. The rules are in the app (setbacks.ts); a deck says which it has. */
 export const SETBACK_IDS = ['blight', 'flood', 'drought', 'dam_break', 'dry_year'] as const;
+
+/** How life gets from one place to another by itself */
+export const WAYS = ['water', 'air', 'birds', 'stream'] as const;
+export type Way = (typeof WAYS)[number];
 
 export const HABITAT_GROUPS = {
   wooded: { label: 'Forest & Woodland' },
@@ -243,3 +247,9 @@ export const keysOf = <K extends string>(words: Record<K, unknown>) => Object.ke
 export function replacements(words: Record<string, { label: string; formerly?: readonly string[] }>): Map<string, string> {
   return new Map(Object.entries(words).flatMap(([word, { formerly = [] }]) => formerly.map(old => [old, word] as const)));
 }
+
+/** Birds, bats and strong-flying insects get to places nearby by themselves. Turkeys and pheasants mostly walk */
+export const FLYING_FORMS: ReadonlySet<string> = new Set([
+  ...Object.entries(FORMS).filter(([id, f]) => f.group === 'bird' && id !== 'galliforme').map(([id]) => id),
+  'bat', 'butterfly', 'moth', 'bee', 'dragonfly',
+]);

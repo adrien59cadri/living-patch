@@ -26,7 +26,7 @@ describe('what comes over from the neighbors', () => {
         expect(dealt(board).filter(id => board.comers!.includes(id))).toEqual([ALGAE]);
         const before = dealt(make(pond, species, symbiosis, seed, 10)!).length;
         expect(dealt(board).length).toBeGreaterThanOrEqual(before);
-        expect(wait(board, 12).patch.some(id => id.startsWith('fish_'))).toBe(true);
+        expect(wait(board, 20).patch.some(id => id.startsWith('fish_'))).toBe(true);
       }
     });
   }

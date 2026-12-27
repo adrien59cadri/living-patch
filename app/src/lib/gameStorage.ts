@@ -1,4 +1,4 @@
-import type { Move } from './game';
+import type { Help, Move } from './game';
 
 // v13: animals use up what they eat, so older scores can't be compared
 const BEST_KEY = 'living-patch-game-v13';
@@ -84,7 +84,10 @@ export interface LongGame {
   moves: Move[];
   /** The rules it started with. Left out in games from before there was more than one set */
   rules?: number;
+  /** What another patch gave it at the start */
+  help?: Help;
 }
+export const newSeed = () => `long-${Math.random().toString(36).slice(2, 7)}`;
 const longGames = () => read(LONG_KEY) as Record<string, { game?: LongGame; best?: number }>;
 
 export const readLong = (place: string): LongGame | null => {

@@ -18052,6 +18052,29 @@
     },
     {
       "verb": "eats_plant",
+      "source": "mammal_meadow-vole",
+      "targets": [
+        "plant_little-bluestem",
+        "plant_goldenrod",
+        "plant_common-violet"
+      ],
+      "fulfillment": "any",
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Voles live mostly on grasses and other green plants. The source names no species, so these stand for the grasses and wildflowers of a field.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Penn State Extension: voles",
+          "url": "https://extension.psu.edu/voles",
+          "quote": "Voles eat a wide variety of plants, most frequently grasses and forbs."
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
       "source": "mammal_beaver",
       "targets": [
         "plant_silver-maple"

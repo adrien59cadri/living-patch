@@ -12,7 +12,9 @@ const setting = (id: Land, name: string, icon: string, like: Land[] = [id]): Set
 
 export const SETTINGS: Setting[] = [setting('woods', 'Woods', '🌳'), setting('meadow', 'Meadow', '🌾'), setting('creek', 'Creek', '💧'), setting('marsh', 'Marsh', '🪷'),
   // Water one day and grass another, so life of both is dealt
-  setting('beaver_pond', 'Beaver pond', '🦫', ['creek', 'meadow'])];
+  setting('beaver_pond', 'Beaver pond', '🦫', ['creek', 'meadow']),
+  // Starts as a meadow, and woods grow into it
+  setting('old_field', 'Old field', '🌾', ['meadow'])];
 
 const isKnown = (habitat: string) => landsOf(habitat).length > 0;
 

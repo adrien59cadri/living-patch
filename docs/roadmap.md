@@ -65,12 +65,17 @@ In the Beaver pond, life comes over from the creek and from other ponds. Those n
 - **A way in**: a blocked stream keeps fish out, and opening it lets them come
 - **Seeds in the soil**: a short list per place, shown beforehand and at most two at a time, that comes up after a dam break or draining. Needs sources on which seeds last
 
-**A map of places, drawn like a metro map** (idea)
+**A map of places, drawn like a metro map** (first version built, `/play/map`: four places on a water line and a meadow line)
 - **Zones** are big areas (the Delaware valley, the Pine Barrens, the coast), **lines** are stories with a color, **stations** are places to play, and **links** say what can travel between two places. A place on two lines gets species from both
 - Schematic, so it needs no real geography, but only link places that something can plausibly get between. Check each connection before drawing it
 - No locked stations: a finished neighbor only gives extra help
-- Start with one line of three places that exist (Beaver pond, Pennypack, Tinicum). A world level comes once there are several lines
+- Next: zones and a world level, once there are more places
 - Each station needs its own researched species list and a problem that plays differently, so grow it one place at a time
+
+**A learning run** (idea)
+- A short guided path along the map that teaches one thing at each stop, say food chains in the valley, water at the Beaver pond, then keeping the Meadow open
+- Short goals and few cards, with a plain line on what happens in nature and a link to the source
+- It builds on the guided first game, can be skipped, and locks no place
 
 ### 6. More regions for the game
 The Pennypack Creek valley is the focus for now. Each further region needs its own list of recorded species, like the `pennypack` deck in `pack-tools/packs/0-base.json`.

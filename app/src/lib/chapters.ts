@@ -1,3 +1,4 @@
+import { VOLES_HOLD } from './growth';
 import type { Species } from '../types';
 import {
   BEAVERS_DAM, KEYSTONE_LINKS, LIVING_BANK, PILLAR_LINKS, THRIVING_AT, bankOf, damBuilders, isThreatened, isThriving, isWet, likesWetGround, pillarsOf, setbackOf,
@@ -24,6 +25,7 @@ export type ChapterGoal =
   /** Turns without an invader */
   | { kind: 'clear'; turns: number }
   | { kind: 'settle_water' }
+  | { kind: 'open'; turns: number }
   /** Species that many others are linked to */
   | { kind: 'pillars'; count: number }
   /** A setback in this chapter that costs no animal, though nothing was done to stop it */
@@ -62,10 +64,16 @@ const WATER_SPECIES = 12;
 const TOP_HUNTERS = 4;
 const SECOND_CALM = 5;
 const CLEAR_TURNS = 3;
+const OPEN_TURNS = 10;
 const PILLARS = 25;
 const RARE = 3;
 const THRIVING = 8;
-export const HANDS_OFF = 10;
+export const HANDS_OFF = 5;
+/** In games begun before rules 14 */
+export const HANDS_OFF_BEFORE = 10;
+/** The share of the plants that waits for the second chapter. More of those that do well here, as players add them first */
+const HELD_BEST = 1 / 2;
+const HELD_OTHERS = 1 / 4;
 export const STILL_HERE = 0.9;
 
 const creek = settingById('creek');
@@ -90,6 +98,8 @@ interface Dealt {
   start: string[];
   /** What comes by itself, so that it needs no card */
   comers: string[];
+  /** Some come from the wild around it, not only from another patch of the player */
+  hasNeighbors: boolean;
   deck: string[];
   /** What keeps each pest down */
   pestEaters: string[][];
@@ -97,7 +107,15 @@ interface Dealt {
   wetLife: string[];
   /** Trees and shrubs that hold a bank and were not dealt */
   spareBank: string[];
-  isWetLand: boolean;
+  /** Water is not what the second chapter is about: it is wet already, or a dry field */
+  skipsWater: boolean;
+  /** Plants on top of the cards, for the third chapter */
+  laterPlants: string[];
+  /** Some of the plants wait for the second chapter */
+  holdsPlants: boolean;
+  /** Has all the room it wants on this land as it is at the start */
+  isBest: (id: string) => boolean;
+  handsOff: number;
   /** Games begun with rules 7 end with chapter 2 */
   hasAllFour: boolean;
   isRare: (id: string) => boolean;
@@ -107,7 +125,7 @@ interface Dealt {
 
 /** Splits what was dealt over the chapters. An animal never comes before the only things it can live on. */
 export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[]; waterLife: string[]; topHunters: string[] } {
-  const { setting, speciesById, needs, eats, hunters, comers, deck, pestEaters, pondLife, wetLife, isWetLand } = dealt;
+  const { setting, speciesById, needs, eats, hunters, comers, deck, pestEaters, pondLife, wetLife, skipsWater } = dealt;
   const start = [...new Set([...dealt.start, ...comers])];
   const all = [...start, ...deck];
   const isWater = (id: string) => isWaterLife(speciesById.get(id)!, setting, !needs.has(id));
@@ -125,7 +143,7 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
     }
     return held;
   };
-  const water = isWetLand ? new Set<string>() : withThoseRelying(new Set(deck.filter(isWater)));
+  const water = skipsWater ? new Set<string>() : withThoseRelying(new Set(deck.filter(isWater)));
 
   // Nothing here hunts them, and they hunt more than insects
   const early = deck.filter(id => !water.has(id));
@@ -141,7 +159,21 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
   const later = withThoseRelying(new Set([...water, ...top]));
   const inWater = deck.filter(id => water.has(id));
   const atTheTop = deck.filter(id => later.has(id) && !water.has(id));
-  const first = deck.filter(id => !later.has(id));
+  const dealtFirst = deck.filter(id => !later.has(id));
+  const held = new Set<string>();
+  if (dealt.holdsPlants) {
+    // As many of those that do well here as of the others, and never the only food or home of an animal dealt before
+    const eaters = dealtFirst.filter(id => needs.has(id));
+    const isSpare = (id: string) => eaters.every(e => needs.get(e)!.every(n => !n.providers.includes(id)
+      || n.providers.filter(p => p !== id && !held.has(p) && (start.includes(p) || dealtFirst.includes(p))).length > 1));
+    for (const isBest of [true, false]) {
+      const plants = dealtFirst.filter(id => !needs.has(id) && dealt.isBest(id) === isBest);
+      const most = Math.floor(plants.length * (isBest ? HELD_BEST : HELD_OTHERS));
+      for (const id of plants.reverse()) if ([...held].filter(h => dealt.isBest(h) === isBest).length < most && isSpare(id)) held.add(id);
+    }
+  }
+  const first = dealtFirst.filter(id => !held.has(id));
+  const heldPlants = deck.filter(id => held.has(id));
 
   const animals = first.filter(id => needs.has(id));
   const reach = [...start, ...first];
@@ -150,39 +182,46 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
   const takeRoot: Chapter = {
     name: 'Take root', icon: '🌱',
     job: 'Get plants growing, and the first animals that live on them.',
-    goals: [{ kind: 'animals', count: upTo(comers.length > 0 ? FIRST_ANIMALS_WITH_NEIGHBORS : FIRST_ANIMALS, animals.length) }, { kind: 'backup', count: upTo(FIRST_BACKUP, withBackup) }, { kind: 'calm', turns: FIRST_CALM }],
+    goals: [{ kind: 'animals', count: upTo(dealt.hasNeighbors ? FIRST_ANIMALS_WITH_NEIGHBORS : FIRST_ANIMALS, animals.length) }, { kind: 'backup', count: upTo(FIRST_BACKUP, withBackup) }, { kind: 'calm', turns: FIRST_CALM }],
     brings: [], opens: [],
   };
   const waterLife = [...inWater.filter(isWater), ...pondLife, ...wetLife];
   const hunterGoal: ChapterGoal & { count: number } = { kind: 'top_hunters', count: upTo(TOP_HUNTERS, atTheTop.length) };
-  const second: Chapter = isWetLand
+  const second: Chapter = setting.id === 'old_field'
+    ? {
+      name: 'Keep it open', icon: '🌾',
+      job: 'Shrubs and trees keep closing in. Find a way to hold the meadow open, and make room for hunters.',
+      goals: [hunterGoal, { kind: 'open', turns: OPEN_TURNS }, { kind: 'calm', turns: SECOND_CALM }],
+      brings: [...atTheTop, ...heldPlants], opens: ['mowing a third each year', 'a yearly hunt', 'trained volunteers'],
+    }
+    : skipsWater
     ? {
       name: 'Bring back the hunters', icon: '🦉',
       job: setting.id === 'beaver_pond' ? 'Hunters at the top need a rich patch below them. Settle how much water there will be.' : 'Hunters at the top need a rich patch below them. Keep invaders out of the marsh.',
       goals: [hunterGoal, setting.id === 'beaver_pond' ? { kind: 'settle_water' } : { kind: 'clear', turns: CLEAR_TURNS }, { kind: 'calm', turns: SECOND_CALM }],
-      brings: atTheTop, opens: ['a yearly hunt', 'trained volunteers'],
+      brings: [...atTheTop, ...heldPlants], opens: ['a yearly hunt', 'trained volunteers'],
     }
     : {
       name: 'Bring back the water', icon: '💧',
       job: 'Dig a pond or dam the creek, and make it a home for water life.',
       goals: [{ kind: 'water' }, { kind: 'water_life', count: upTo(WATER_SPECIES, waterLife.length) }, { kind: 'bank' }],
-      brings: [...inWater, ...dealt.spareBank], opens: ['a pond', 'a dam', 'a yearly hunt', 'trained volunteers'],
+      brings: [...inWater, ...dealt.spareBank, ...heldPlants], opens: ['a pond', 'a dam', 'a yearly hunt', 'trained volunteers'],
     };
-  const open: Chapter = { name: 'Your own way', icon: '🌳', job: '', goals: [], brings: isWetLand || dealt.hasAllFour ? [] : atTheTop, opens: [] };
+  const open: Chapter = { name: 'Your own way', icon: '🌳', job: '', goals: [], brings: skipsWater || dealt.hasAllFour ? [] : atTheTop, opens: [] };
   const rare = upTo(RARE, all.filter(dealt.isRare).length);
   const whole: Chapter = {
     name: 'Make it whole', icon: '🦅',
-    job: isWetLand ? 'Tie the patch together, so that a bad turn costs no animal.' : 'Bring back the hunters at the top, and tie the patch together, so that a bad turn costs no animal.',
+    job: skipsWater ? 'Tie the patch together, so that a bad turn costs no animal.' : 'Bring back the hunters at the top, and tie the patch together, so that a bad turn costs no animal.',
     goals: [
-      !isWetLand && hunterGoal.count > 0 ? hunterGoal : rare > 1 ? { kind: 'rare', count: rare } : { kind: 'thriving', count: upTo(THRIVING, animals.length) },
+      !skipsWater && hunterGoal.count > 0 ? hunterGoal : rare > 1 ? { kind: 'rare', count: rare } : { kind: 'thriving', count: upTo(THRIVING, animals.length) },
       { kind: 'pillars', count: upTo(PILLARS, dealt.pillarsAmong(all)) }, { kind: 'storm' },
     ],
-    brings: isWetLand ? [] : atTheTop, opens: ['a deer fence', 'a plant nursery'],
+    brings: [...(skipsWater ? [] : atTheTop), ...dealt.laterPlants], opens: ['a deer fence', 'a plant nursery'],
   };
   const letGo: Chapter = {
     name: 'Let it go', icon: '🍃',
-    job: `Set up what works without you. Then only end turns, ${HANDS_OFF} in a row, and see if it stands.`,
-    goals: [{ kind: 'looked_after' }, { kind: 'hands_off', turns: HANDS_OFF }, { kind: 'still_here' }],
+    job: `Set up what works without you. Then only end turns, ${dealt.handsOff} in a row, and see if it stands.`,
+    goals: [{ kind: 'looked_after' }, { kind: 'hands_off', turns: dealt.handsOff }, { kind: 'still_here' }],
     brings: [], opens: [],
   };
   return { chapters: [takeRoot, second, ...(dealt.hasAllFour ? [whole, letGo] : []), open], deck: first, waterLife, topHunters: atTheTop };
@@ -233,6 +272,7 @@ export function goalsNow(board: Board, state: GameState): Progress[] {
         const need = Math.ceil((long.speciesBefore ?? 0) * STILL_HERE);
         return count(`At least ${need} species`, state.patch.length, need, `That is ${Math.round(STILL_HERE * 100)}% of the ${long.speciesBefore ?? 0} you had when this chapter began. A few may come and go.`);
       }
+      case 'open': return count(`${goal.turns} turns without a thicket`, state.turn - Math.max(long.lastThicket ?? 0, long.began ?? 0), goal.turns, `Mow, or keep ${VOLES_HOLD} voles in the grass: they eat the seedlings of trees.`);
       case 'settle_water': {
         const beavers = damBuilders(board, state);
         const met = state.water === MEADOW || beavers >= BEAVERS_DAM;
@@ -257,6 +297,7 @@ export function helpsGoal(board: Board, state: GameState, id: string): boolean {
       case 'bank': return !!species.holds_banks;
       case 'rare': return isThreatened(species);
       case 'settle_water': return !!species.builds_dams;
+      case 'open': return !!species.eats_seedlings;
       default: return false;
     }
   });

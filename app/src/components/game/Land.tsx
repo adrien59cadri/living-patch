@@ -1,5 +1,6 @@
 import { MEADOW, POND, WATER } from '../../lib/water';
-import { leftDry, BEAVERS_DAM, BITE, damBuilders, likesDryGround, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, pondCost, RUNAWAY_BITE, wantBox, damKeepers, comersOf, neighborOf, hasFawnHunter, isLasting, isMixed, plantKinds, MIX_KINDS } from '../../lib/game';
+import { GROWTH, THICKET, VOLES_HOLD } from '../../lib/growth';
+import { closesNext, hurtByMowing, leftShaded, seedlingEaters, MOST_SEEDS, SEED_COST, THRIVING_AT, canHelp, fromWhere, leftDry, BEAVERS_DAM, BITE, damBuilders, likesDryGround, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, pondCost, RUNAWAY_BITE, wantBox, damKeepers, comersOf, neighborOf, hasFawnHunter, isLasting, isMixed, plantKinds, MIX_KINDS } from '../../lib/game';
 import { ACTION_STYLE } from './actionStyle';
 import { lackWords } from './lackWords';
 import { LearnMore } from './LearnMore';
@@ -31,7 +32,7 @@ interface Tile {
   actions?: { label: string; move: Move }[];
 }
 
-function tilesFor(board: Board, state: GameState): Tile[] {
+function tilesFor(board: Board, state: GameState, isConnected: boolean): Tile[] {
   const inTurns = (after: number) => (after - state.turn === 1 ? 'after this turn' : `in ${after - state.turn} turns`);
   const eaten = eatenNext(board, state);
   const dies = diesNext(board, state);
@@ -229,18 +230,56 @@ function tilesFor(board: Board, state: GameState): Tile[] {
       ],
     });
   }
+  if (state.woody !== undefined) {
+    const { woody } = state;
+    const closes = closesNext(board, state);
+    const gone = closes !== null ? leftShaded(board, state, woody + 1).length : 0;
+    const voles = seedlingEaters(board, state);
+    const hurt = hurtByMowing(board, state).length;
+    // What this place is about, so it comes before the rest
+    tiles.unshift({
+      key: 'growth',
+      lesson: 'meadow',
+      icon: GROWTH[woody].icon,
+      title: GROWTH[woody].name,
+      text: state.long?.hasMowing ? 'A third is mown each year, so it stays open'
+        : closes === null ? 'Trees have taken over. Mow to begin again' : `Shrubs and trees close in ${inTurns(closes)}`,
+      note: [
+        gone > 0 ? `${gone} species of open land would go` : null,
+        state.long?.hasMowing || woody >= THICKET ? null : voles >= VOLES_HOLD ? 'Your voles eat tree seedlings, so it takes twice as long' : `${VOLES_HOLD} meadow voles would slow them down${voles > 0 ? `. You have ${voles}` : ''}`,
+        priceOf(board, state, { type: 'mow' }) !== null && hurt > 0 ? `Mowing all of it halves ${hurt} species` : null,
+      ].filter(Boolean).join('. ') || undefined,
+      urgent: gone > 0 && closes! - state.turn <= 2,
+      actions: ([
+        { label: 'Mow a third', move: { type: 'mow_part' } },
+        { label: 'Mow all of it', move: { type: 'mow' } },
+        { label: 'A third each year', move: { type: 'mow_plan' } },
+      ] as const).filter(a => priceOf(board, state, a.move) !== null),
+    });
+  }
   const { ready, waiting } = comersOf(board, state);
   if (board.neighbors && ready.length + waiting.length > 0) {
-    const from = (id: string) => neighborOf(board, id)!.name.toLowerCase();
+    const from = (id: string) => fromWhere(board, id);
     const [next] = ready.length > 0 ? ready : waiting;
     const left = ready.length + waiting.length - 1;
     tiles.push({
       key: 'neighbors',
-      lesson: 'neighbors',
+      lesson: board.help?.species.includes(next) ? 'patches' : 'neighbors',
       icon: neighborOf(board, next)!.icon,
       title: 'From next door',
       text: ready.length > 0 ? `${nameOf(board, next)} can come from ${from(next)}` : `${nameOf(board, next)}, from ${from(next)}, waits. ${lackWords(board, state, next)}`,
       note: `Free, and takes no card${left > 0 ? `. ${left} more could follow` : ''}`,
+    });
+  }
+  if (canHelp(state) && isConnected) {
+    const seeds = state.long!.seeds ?? [];
+    tiles.push({
+      key: 'seeds',
+      lesson: 'patches',
+      icon: '🤝',
+      title: 'Help your next patch',
+      text: seeds.length > 0 ? `Seed collected: ${names(board, seeds)}` : `Collect seed here for ${SEED_COST} effort, to start with elsewhere`,
+      note: seeds.length < MOST_SEEDS ? `Tap a plant with ${THRIVING_AT} or more, up to ${MOST_SEEDS} kinds` : 'That is all the seed one patch can give',
     });
   }
   const damPrice = priceOf(board, state, { type: 'dam' });
@@ -300,9 +339,9 @@ function blightNote(board: Board, state: GameState, risk: string[]): string {
 }
 
 /** Everything that acts on the patch besides its species, each with a button to do something about it. */
-export function Land({ board, state, onMove, only }: { board: Board; state: GameState; onMove: (move: Move) => void; only?: string[] }) {
+export function Land({ board, state, onMove, only, isConnected = false }: { board: Board; state: GameState; onMove: (move: Move) => void; only?: string[]; isConnected?: boolean }) {
   // What does harm now comes first, or it could be out of sight
-  const tiles = tilesFor(board, state).filter(tile => !only || only.includes(tile.key)).sort((a, b) => Number(!!b.urgent) - Number(!!a.urgent));
+  const tiles = tilesFor(board, state, isConnected).filter(tile => !only || only.includes(tile.key)).sort((a, b) => Number(!!b.urgent) - Number(!!a.urgent));
   const single = tiles.length === 1;
   return (
     // A new turn starts the row over, so what is urgent is never swiped out of sight

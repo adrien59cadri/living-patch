@@ -125,6 +125,8 @@ describe('DiagramCard - Direct Relationships Display', () => {
       connections: new Map(),
       currentIdByAlias: new Map(),
       decks: [],
+      paths: [],
+      lines: [],
     });
   });
 
@@ -293,6 +295,8 @@ describe('DiagramCard - Direct Relationships Display', () => {
       connections: new Map(),
       currentIdByAlias: new Map(),
       decks: [],
+      paths: [],
+      lines: [],
     });
 
     const { container } = render(

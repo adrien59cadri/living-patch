@@ -3,11 +3,13 @@ import { HANDS_OFF, STILL_HERE } from '../lib/chapters';
 import { Link } from 'react-router-dom';
 import {
   AWAY_COST, BITE, COMES_AT, COMES_AT_AWAY, COME_AT_ONCE, COST_PER_STEP, COVER_POINTS, CULL_COST, CULL_SIZE, DECK_SIZE, DRIVES_PEST_OUT, EATERS_PER_MEAL, EFFORT_PER_TURN, FENCE_COST, FOOD_EACH,
-  HELD_BONUS, HERD_EATS, HUNT_COST, HUNT_KEEPS, KEYSTONE_LINKS, LASTING_COST, LIVING_BANK, MIX_KINDS, LONG_DECK_SIZE, LONG_INVADER_EVERY, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, BOX_COST, BEAVERS_DAM, DRY_LASTS, RAISE_COST, DRAIN_COST, DAM_COST, ROOM_TOO_WET, HOLES_HOLD, CHAPTER_POND_COST, CREW_COST, DEER_FENCE_COST, NURSERY_COST, NURSERY_GROWS, NEW_WISH_COST, STANDS_AFTER, STANDS_WITH, MIN_CHOICES, MOST_COVER, NEARBY, NEW_ANIMALS, NEW_PLANTS,
+  HELD_BONUS, HERD_EATS, HUNT_COST, HUNT_KEEPS, KEYSTONE_LINKS, LASTING_COST, LIVING_BANK, MIX_KINDS, LONG_DECK_SIZE, LONG_INVADER_EVERY, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, BOX_COST, BEAVERS_DAM, DRY_LASTS, MOST_SEEDS, MOW_COST, MOW_PART_COST, MOW_PLAN_COST, SEED_COST, RAISE_COST, DRAIN_COST, DAM_COST, ROOM_TOO_WET, HOLES_HOLD, CHAPTER_POND_COST, CREW_COST, DEER_FENCE_COST, NURSERY_COST, NURSERY_GROWS, NEW_WISH_COST, STANDS_AFTER, STANDS_WITH, MIN_CHOICES, MOST_COVER, NEARBY, NEW_ANIMALS, NEW_PLANTS,
   PILLAR_BONUS, PILLAR_LINKS, PROTECT_COST, REGROWS_AFTER, ROOM, ROOM_AWAY, ROW_SIZE, RUNAWAY_AT, RUNAWAY_BITE, STARTING_EFFORT, STEP_POINTS, SWAP_COST, THREATENED_BONUS, THRIVING_AT,
   THRIVING_BONUS, TURNS, VOLUNTEER_COST, WALL_COST, WALL_TURNS, WILD_EFFORT_PER_TURN, WISH_BONUS,
 } from '../lib/game';
 import { SETBACKS } from '../lib/setbacks';
+import { MOST_COMING } from '../lib/patches';
+import { CLOSES_EVERY, VOLES_HOLD } from '../lib/growth';
 import { LESSONS } from '../lib/lessons';
 import type { LessonId } from '../lib/lessons';
 import { LearnMore } from '../components/game/LearnMore';
@@ -89,9 +91,9 @@ export default function HowToPlayPage() {
           </p>
           <List>
             <li><strong>Chapter 1, Take root:</strong> plants, and the first animals. Give animals a second food or home, so that losing one species does not cost you another.</li>
-            <li><strong>Chapter 2, Bring back the water:</strong> dig a pond for {CHAPTER_POND_COST} effort or dam the creek, and make a home for water life. The marsh and the Beaver pond are wet already, so there it is about the hunters.</li>
+            <li><strong>Chapter 2, Bring back the water:</strong> dig a pond for {CHAPTER_POND_COST} effort or dam the creek, and make a home for water life. The marsh and the Beaver pond are wet already, so there it is about the hunters, and in the Meadow about keeping it open.</li>
             <li><strong>Chapter 3, Make it whole:</strong> hunters from the top of the food chain, many pillars, and a setback that costs no animal though you paid nothing to stop it.</li>
-            <li><strong>Chapter 4, Let it go:</strong> set up what works without you, then only end turns, {HANDS_OFF} in a row. At least {Math.round(STILL_HERE * 100)}% as many species have to be here as when the chapter began.</li>
+            <li><strong>Chapter 4, Let it go:</strong> set up what works without you, then only end turns, {HANDS_OFF} in a row. Pulling weeds is fine once your volunteers are trained. At least {Math.round(STILL_HERE * 100)}% as many species have to be here as when the chapter began.</li>
             <li><strong>After that</strong> the land is yours to shape.</li>
           </List>
           <p>
@@ -110,6 +112,15 @@ export default function HowToPlayPage() {
             <strong>The Beaver pond</strong> is a place of its own. You start behind an old dam, and the land can go from pond to marsh, wet meadow and meadow. If the dam breaks, most of the
             water leaves at once, and pond life with it. In a long game one beaver mends it, and {BEAVERS_DAM} raise the water again, so keep them fed. Without them you can mend it, raise the water a step for {RAISE_COST}, or
             let it out a step at a time for {DRAIN_COST} and grow a meadow instead.
+          </p>
+          <p>
+            <strong>The Meadow</strong> starts open, and shrubs and trees close in a step every {CLOSES_EVERY} turns. In a thicket the plants of open land have less room, and in young woods they go. {VOLES_HOLD} meadow voles
+            eat enough seedlings to make it take twice as long. You can mow a third for {MOW_PART_COST} effort, or all of it for {MOW_COST}, which halves the insects and what lives in the grass. From chapter 2 a third
+            can be mown each year for good, for {MOW_PLAN_COST}.
+          </p>
+          <p>
+            <strong>Patches help each other.</strong> Once a long game has finished its first chapter, a new long game in a place connected to it can start next to it. Up to {MOST_COMING} species that thrive there
+            come over by themselves, and seed you collected there ({SEED_COST} effort a plant, {MOST_SEEDS} kinds at most) grows from the start.
           </p>
           <p>
             <strong>Next door</strong> to the Beaver pond are a creek and other ponds. In a long game algae, water insects, snails and small fish come over from there by themselves: one a turn, free and

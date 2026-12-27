@@ -2,7 +2,7 @@
  * What is real behind each part of the game, for those who want to know. Every fact has a source that was
  * checked, and every lesson says what the game makes up. Shown only when asked for.
  */
-export type LessonId = 'deer' | 'invasive' | 'pest' | 'runaway' | 'flood' | 'drought' | 'dam_break' | 'dry_year' | 'blight' | 'volunteers' | 'neighbors' | 'pond' | 'dam' | 'boxes' | 'keystone' | 'foodweb';
+export type LessonId = 'deer' | 'invasive' | 'pest' | 'runaway' | 'flood' | 'drought' | 'dam_break' | 'dry_year' | 'blight' | 'volunteers' | 'neighbors' | 'patches' | 'meadow' | 'pond' | 'dam' | 'boxes' | 'keystone' | 'foodweb';
 
 export interface Lesson {
   icon: string;
@@ -155,6 +155,36 @@ export const LESSONS: Record<LessonId, Lesson> = {
     real: ['People really do this: volunteers clear invasive plants and look after trees along the Pennypack.'],
     game: 'Effort stands for time, money and hands. The numbers are game rules.',
     sources: [{ title: '6abc: volunteers on the Pennypack', url: 'https://6abc.com/post/earth-day-trees-nature-forest/10495848/' }],
+  },
+  patches: {
+    icon: '🤝',
+    title: 'Patches that help each other',
+    real: [
+      'In South Carolina, researchers linked some restored patches of pine savanna with strips of the same habitat and left others alone. After 18 years the linked ones had 24 more kinds of plants on average.',
+      'Each year 5% more new species arrived in the linked patches, and 2% fewer disappeared.',
+      'Seed for restoration is collected in the wild with care. The federal Seeds of Success program takes no more than 20% of the ripe seed of a population in a day.',
+    ],
+    game: 'The study was of plants, over years. Here birds, bats, butterflies, moths, bees and dragonflies fly between nearby places, and a few others go the way a source says they travel. Which places are linked, and that only what thrives sends some over, are game rules.',
+    sources: [
+      { title: 'University of Wisconsin: habitat corridors over 18 years', url: 'https://news.wisc.edu/?p=64037' },
+      { title: 'Bureau of Land Management: Seeds of Success, quick guide', url: 'https://www.blm.gov/sites/default/files/docs/2026-03/SOS_Protocol_Quick_Guide_And_Glossary_2026.pdf' },
+    ],
+  },
+  meadow: {
+    icon: '🌾',
+    title: 'Why a meadow does not stay a meadow',
+    real: [
+      'Without mowing or another disturbance, shrubs and trees take over grassland in Pennsylvania, and its wildlife makes way for that of the woods.',
+      'The Pennsylvania Game Commission advises to mow a third of a field each year, so that each part is cut every third year, and to wait until mid August, after the nesting season. Mowing earlier destroys nests and kills young animals.',
+      'Voles hold trees back too. In a study with fenced plots, nearly all tree seedlings were eaten where meadow voles were many. In small clearings without grass over them, they ate few.',
+      'Deer also slow the trees down, but in a study at Cornell they ate the native plants with them.',
+    ],
+    game: 'A few turns stand for years. Six voles for half the speed is a game rule, and so is what mowing everything at once costs. Fire also keeps meadows open, but is left out here.',
+    sources: [
+      { title: 'Pennsylvania Game Commission: mowing and wildlife', url: 'https://www.pa.gov/agencies/pgc/habitat-management/landowner-assistance/improving-habitat-for-wildlife/mowing-and-wildlife' },
+      { title: 'Ostfeld and Canham, 1993: voles and tree seedlings', url: 'https://doi.org/10.2307/1939937' },
+      { title: 'DiTommaso and others, 2014: deer delay succession', url: 'https://doi.org/10.1371/journal.pone.0091155' },
+    ],
   },
   neighbors: {
     icon: '🏞️',
