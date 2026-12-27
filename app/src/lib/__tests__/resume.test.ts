@@ -7,7 +7,7 @@ import { resumeOf } from '../resume';
 
 const { species, symbiosis, decks } = buildIndexes([basePack]);
 const day = '2027-01-05';
-const now = (hasWild = false) => resumeOf(decks, day, hasWild);
+const now = () => resumeOf(decks, day);
 beforeEach(() => localStorage.clear());
 
 describe('what the home page picks up', () => {
@@ -27,11 +27,13 @@ describe('what the home page picks up', () => {
     expect(now().long).toBeNull();
   });
 
-  it('offers "Let them come" only while its beta is on', () => {
+  it('offers the game played last, also where animals come by themselves', () => {
     saveMode('wild');
     saveLong('pennypack/wild', { seed: 'long-a', moves: [{ type: 'end' }] });
-    expect(now().long).toBeNull();
-    expect(now(true).long?.mode).toBe('wild');
+    saveLong('pennypack', { seed: 'long-b', moves: [{ type: 'end' }] });
+    expect(now().long?.mode).toBe('wild');
+    saveMode('long');
+    expect(now().long?.mode).toBe('long');
   });
 
   it("finds today's patch under the seed the game keeps it by, in every place", () => {

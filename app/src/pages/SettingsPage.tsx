@@ -214,7 +214,6 @@ export default function SettingsPage() {
         <h2 className="text-xl font-semibold text-emerald-900 mb-4">Game (beta)</h2>
         <div className="space-y-4">
           {([
-            ['betaWild', 'Let them come', 'A third way to play Build a Patch. You only plant and care for the land, and animals come by themselves when it suits them.'],
             ['betaViews', 'New ways to see your patch', 'Adds tabs to Build a Patch: a landscape, a graph for each species, and the story of what happened. Your games and scores stay the same.'],
           ] as const).map(([key, name, about]) => (
             <div key={key} className="flex items-center justify-between gap-4">

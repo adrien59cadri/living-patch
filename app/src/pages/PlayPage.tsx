@@ -5,7 +5,7 @@ import { LONG_RULES,
   BOX_COST, FENCE_COST, SEED_COST, canDo, chainSteps, dailySeed, isOver, nameOf, priceOf, totalOf,
 } from '../lib/game';
 import type { Board, GameState, Goal, Help, Move } from '../lib/game';
-import { newSeed, readLong, readLongBest, readMode, saveLong, saveMode, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed, corridorOf, madeCorridors, openedStreams, readLearned, saveLearned } from '../lib/gameStorage';
+import { newSeed, readLong, readLongBest, readMode, restartLong, saveLong, saveMode, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed, corridorOf, madeCorridors, openedStreams, readLearned, saveLearned } from '../lib/gameStorage';
 import { longGameIn, puzzleIn, wildGameIn } from '../lib/decks';
 import type { Mode } from '../lib/gameStorage';
 import { connectedTo, helpFrom, patchesOf, pathsNow, withRiver } from '../lib/patches';
@@ -218,7 +218,7 @@ function Game({ board, goal, shelf, place, mode, connected = [] }: { board: Boar
         <div role="group" aria-label="Moves" className="grid grid-cols-3 gap-2 text-sm">
           <button onClick={() => settle(line.at - 1)} disabled={!canUndo(line)} className={`${ACTION_STYLE} py-1.5`}>↶ Undo</button>
           <button onClick={() => settle(line.at + 1)} disabled={!canRedo(line)} className={`${ACTION_STYLE} py-1.5`}>↷ Redo</button>
-          <button onClick={watch} disabled={!canUndo(line)} className={`${ACTION_STYLE} py-1.5`}>▶ Replay</button>
+          <button onClick={watch} disabled={!canUndo(line)} className={`${ACTION_STYLE} py-1.5`}>▶ Watch replay</button>
         </div>
       )}
       {!over && <ChapterGoals board={board} state={state} />}
@@ -343,13 +343,10 @@ export default function PlayPage() {
   };
   const [placeId, setPlaceId] = useState(readPlace);
   const place = decks.find(d => d.id === placeId) ?? decks[0];
-  const { preferences } = useUserPreferences();
-  const [savedMode, setSavedMode] = useState(readMode);
-  // The third way to play is only there while its beta is on
-  const mode = savedMode === 'wild' && !preferences.betaWild ? 'day' : savedMode;
+  const [mode, setMode] = useState(readMode);
   const isLong = mode !== 'day';
   const changeMode = (next: Mode) => {
-    setSavedMode(next);
+    setMode(next);
     setLongSeed(null);
     saveMode(next);
   };
@@ -379,6 +376,12 @@ export default function PlayPage() {
     saveLong(shelfId, { seed, moves: [], rules: LONG_RULES, help: withRiver(help, place.id, paths, openedStreams()) });
     setLongSeed(seed);
   };
+  // Counts restarts, as the game begins again on the same board
+  const [run, setRun] = useState(0);
+  const restart = () => {
+    restartLong(shelfId);
+    setRun(n => n + 1);
+  };
   const guide = useMemo(() => guideBoard(species, symbiosis), [species, symbiosis]);
   const [params, setParams] = useSearchParams();
   const [isNew, setIsNew] = useState(isNewPlayer);
@@ -407,16 +410,16 @@ export default function PlayPage() {
       </div>
       {!(guided && guide) && (
         <div role="group" aria-label="Kind of game" className="grid auto-cols-fr grid-flow-col gap-1 rounded-lg bg-stone-200 p-1 text-sm">
-          {([['day', "Today's patch"], ['long', 'Long game'], ...(preferences.betaWild ? [['wild', 'Let them come']] : [])] as [Mode, string][]).map(([id, name]) => (
+          {([['day', "Today's patch"], ['long', 'Long game'], ['wild', 'Let them come']] as [Mode, string][]).map(([id, name]) => (
             <button key={id} onClick={() => changeMode(id)} aria-pressed={mode === id} className={`rounded-md px-1 py-1.5 font-medium ${mode === id ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-700'}`}>
               {name}
             </button>
           ))}
         </div>
       )}
-      {!(guided && guide) && longBoard && <NewGame key={shelfId} onStart={startLong} offers={offers} brought={place && withRiver(undefined, place.id, paths, openedStreams())?.brought} nameOf={id => getCommonName(speciesById.get(id)?.common_name) ?? id} />}
+      {!(guided && guide) && longBoard && <NewGame key={shelfId} onStart={startLong} onRestart={restart} offers={offers} brought={place && withRiver(undefined, place.id, paths, openedStreams())?.brought} nameOf={id => getCommonName(speciesById.get(id)?.common_name) ?? id} />}
       {guided && guide ? <Guide board={guide} onDone={endGuide} />
-        : longBoard ? <Game key={`${mode}/${longBoard.seed}`} board={longBoard} goal={null} shelf={longShelf(longBoard, shelfId)} place={place.id} mode={mode} connected={connected.map(c => c.deck)} />
+        : longBoard ? <Game key={`${mode}/${longBoard.seed}/${run}`} board={longBoard} goal={null} shelf={longShelf(longBoard, shelfId)} place={place.id} mode={mode} connected={connected.map(c => c.deck)} />
         : puzzle ? <Game key={puzzle.board.seed} board={puzzle.board} goal={puzzle.goal} shelf={shelfOfDay(puzzle.board, today)} place={place.id} mode={mode} /> : (
         <p className="py-8 text-center text-sm text-stone-500">
           The game needs more species. Turn on the 0-base pack in Settings.

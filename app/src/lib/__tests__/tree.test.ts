@@ -5,7 +5,7 @@ import { shortCodeIn, shortLogOf } from '../debugLog';
 import { longGameIn, wildGameIn } from '../decks';
 import { CORRIDOR_COST, canDo, comersOf, play, priceOf, startGame, wayOf } from '../game';
 import type { GameState, Move } from '../game';
-import { clearLong, corridorOf, madeCorridors, openedStreams, readLearned, saveLearned, saveLong } from '../gameStorage';
+import { clearLong, corridorOf, madeCorridors, openedStreams, readLearned, readLong, restartLong, saveLearned, saveLong } from '../gameStorage';
 import { MOST_COMING, MOST_WALKING, connectedTo, crossers, helpFrom, pathsNow } from '../patches';
 import { TREE, learnedIn, stillToLearn } from '../tree';
 
@@ -77,6 +77,14 @@ describe('a wildlife corridor', () => {
     expect(openedStreams()).toEqual(['tinicum']);
     clearLong();
     expect(madeCorridors()).toEqual([]);
+  });
+
+  it('stays when the game is restarted, which keeps the deal, the rules and the help', () => {
+    const game = { seed: 'a', rules: 15, help: { place: 'meadow', name: 'Meadow', species: [], seeds: ['plant_white-oak'] } };
+    saveLong('pennypack', { ...game, moves: [{ type: 'corridor', id: 'meadow' }, { type: 'end' }] });
+    restartLong('pennypack');
+    expect(readLong('pennypack')).toEqual({ ...game, moves: [] });
+    expect(madeCorridors()).toEqual(['meadow|pennypack']);
   });
 
   it('is kept in the short code', () => {

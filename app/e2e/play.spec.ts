@@ -66,7 +66,7 @@ test('every move can be taken back and made again', async ({ page }) => {
 test('a game can be watched again, and played on from any move', async ({ page }) => {
   await page.goto('/#/play');
   for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'End turn' }).click();
-  await page.getByRole('button', { name: 'Replay' }).click();
+  await page.getByRole('button', { name: 'Watch replay' }).click();
   const replay = page.getByRole('region', { name: 'Replay' });
   await expect(page.getByRole('region', { name: 'Choose one' })).toBeHidden();
   // It plays by itself to the end
@@ -74,7 +74,7 @@ test('a game can be watched again, and played on from any move', async ({ page }
   await replay.getByRole('button', { name: 'Back to my game' }).click();
   await expect(page.getByText('Turn 4 of 16')).toBeVisible();
 
-  await page.getByRole('button', { name: 'Replay' }).click();
+  await page.getByRole('button', { name: 'Watch replay' }).click();
   await replay.getByRole('button', { name: 'Pause' }).click();
   await replay.getByRole('slider', { name: 'Move' }).fill('1');
   await replay.getByRole('button', { name: 'Play on from here' }).click();
@@ -280,8 +280,15 @@ test('the long game has no last turn, and is kept apart from the daily patch', a
   await page.getByRole('button', { name: 'Keep playing' }).click();
   await expect(page.getByText('Turn 19', { exact: false }).first()).toBeVisible();
   await page.getByRole('button', { name: 'New game' }).click();
-  await page.getByRole('button', { name: 'Start over' }).click();
+  const seedNow = () => page.evaluate(() => JSON.parse(localStorage.getItem('living-patch-game-long-v1')!).pennypack.game.seed as string);
+  const seed = await seedNow();
+  await page.getByRole('button', { name: /Restart this patch/ }).click();
   await expect(page.getByText('Turn 19', { exact: false })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Watch replay' })).toHaveCount(0);
+  expect(await seedNow()).toBe(seed);
+  await page.getByRole('button', { name: 'New game' }).click();
+  await page.getByRole('button', { name: /New patch/ }).click();
+  await expect.poll(seedNow).not.toBe(seed);
   await page.getByRole('button', { name: "Today's patch" }).click();
   await expect(page.getByText('Turn 1 of 16')).toBeVisible();
 });
@@ -335,12 +342,8 @@ test('other ways to see the patch are a beta, off until turned on in settings', 
   }
 });
 
-test('animals come by themselves, once that way to play is turned on', async ({ page }) => {
+test('animals come by themselves, in the third way to play', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
-  await page.goto('/#/play');
-  await expect(page.getByRole('button', { name: 'Let them come' })).toBeHidden();
-  await page.goto('/#/settings');
-  await page.getByRole('button', { name: 'Let them come: off' }).click();
   await page.goto('/#/play');
   await page.getByRole('button', { name: 'Let them come' }).click();
   const nearby = page.getByRole('region', { name: 'Nearby' });
@@ -356,7 +359,10 @@ test('a wish explains itself when tapped', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
   await page.goto('#/play');
   await page.getByRole('button', { name: 'Long game' }).click();
-  await page.getByRole('button', { name: /Wish: / }).click();
+  const wish = page.getByRole('button', { name: /Wish: / });
+  // The deal is random, and tall cards can leave it under a fixed bar
+  await wish.evaluate(button => window.scrollBy(0, button.getBoundingClientRect().top - 150));
+  await wish.click();
   await expect(page.getByText(/Wishes are extra goals/)).toBeVisible();
 });
 
@@ -384,8 +390,7 @@ test('a place can be picked on the map, and the meadow is mown', async ({ page }
   await page.goto('#/play');
   await page.getByRole('link', { name: 'Map of places' }).click();
   await page.getByRole('button', { name: /^Meadow/ }).click();
-  await expect(page.getByRole('region', { name: 'Meadow' })).toContainText('You have no long game there yet.');
-  await page.getByRole('button', { name: 'Play here' }).click();
+  await page.getByRole('button', { name: 'Long game' }).click();
   const land = page.getByRole('region', { name: 'Look after the land' });
   await expect(land.getByText('Open meadow')).toBeVisible();
   for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'End turn' }).click();

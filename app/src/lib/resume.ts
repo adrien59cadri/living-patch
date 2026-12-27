@@ -10,12 +10,12 @@ export interface Resume {
 }
 
 /** The first place is played with the bare day as its seed, the others with their own name added (`puzzleIn`) */
-export function resumeOf(places: { id: string; name: string }[], today: string, hasWild: boolean): Resume {
+export function resumeOf(places: { id: string; name: string }[], today: string): Resume {
   const place = places.find(p => p.id === readPlace()) ?? places[0];
   if (!place) return { long: null, day: 'new', isNew: isNewPlayer() };
   const mode = readMode();
   const longIn = (kind: Mode) => {
-    const game = kind === 'wild' && !hasWild ? null : readLong(kind === 'wild' ? `${place.id}/wild` : place.id);
+    const game = readLong(kind === 'wild' ? `${place.id}/wild` : place.id);
     return game && game.moves.length > 0 ? { place: place.name, turn: 1 + game.moves.filter(m => m.type === 'end').length, mode: kind } : null;
   };
   // The one played last comes first

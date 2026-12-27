@@ -116,13 +116,22 @@ export const madeCorridors = (): string[] => [...new Set([...worldNow('corridors
 export const readLearned = (): LearnId[] => worldNow('learned') as LearnId[];
 export const saveLearned = (ids: LearnId[]) => addToWorld('learned', ids);
 
+/** The game goes, but what it did for the whole map stays */
+function keepForWorld(place: string, game: LongGame) {
+  addToWorld('opened', openedIn(game));
+  addToWorld('corridors', corridorsIn(place, game));
+}
+/** Back to the first turn of the same game, dealt by the same rules and with the same help */
+export function restartLong(place: string) {
+  const last = readLong(place);
+  if (!last) return;
+  keepForWorld(place, last);
+  saveLong(place, { ...last, moves: [] });
+}
+
 export function saveLong(place: string, game: LongGame) {
   const last = readLong(place);
-  // A new game takes the place of the old one, but what it did for the whole map stays
-  if (last && last.seed !== game.seed) {
-    addToWorld('opened', openedIn(last));
-    addToWorld('corridors', corridorsIn(place, last));
-  }
+  if (last && last.seed !== game.seed) keepForWorld(place, last);
   write(LONG_KEY, { ...longGames(), [place]: { ...longGames()[place], game } });
 }
 /** The most wishes that came true in one long game */

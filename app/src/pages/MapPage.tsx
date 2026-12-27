@@ -1,11 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDataset } from '../hooks/useDataset';
 import { getCommonName } from '../lib/labels';
 import { CORRIDOR_COST, LONG_RULES, MOST_SEEDS, OPEN_COST, SHARE_COST, canHelp, isOver } from '../lib/game';
 import type { Help } from '../lib/game';
 import { ACTION_STYLE } from '../components/game/actionStyle';
-import { clearLong, madeCorridors, newSeed, openedStreams, readLearned, readLong, readMode, readPlace, saveLong, saveMode, savePlace, startedLong } from '../lib/gameStorage';
+import { clearLong, madeCorridors, newSeed, openedStreams, readLearned, readLong, readPlace, saveLong, saveMode, savePlace, startedLong } from '../lib/gameStorage';
 import { connectedTo, crossers, MOST_WALKING, helpFrom, patchesOf, pathsNow, withRiver } from '../lib/patches';
 import type { Patch } from '../lib/patches';
 import { listed } from '../lib/points';
@@ -42,8 +42,11 @@ function trackOf(from: { x: number; y: number }, to: { x: number; y: number }): 
   return `L${from.x} ${to.y - down} L${from.x + across} ${to.y} L${to.x} ${to.y}`;
 }
 
+/** The game the map opens: the one where animals come by themselves. One played with cards still helps the neighbors */
+const wildOf = (patches: Patch[]) => patches.find(p => p.board.animalsCome);
+
 function statusOf(patch: Patch | undefined): string {
-  if (!patch) return 'No long game yet';
+  if (!patch) return 'Not started yet';
   const { state } = patch;
   const chapter = state.long?.chapter;
   if (!chapter) return `${state.patch.length} species`;
@@ -148,17 +151,21 @@ export default function MapPage() {
   const navigate = useNavigate();
   const [picked, setPicked] = useState(readPlace);
   const [cleared, setCleared] = useState(0);
+  // Counts the taps on a place where there is something to choose, to bring that choice into view
+  const [asked, setAsked] = useState(0);
+  const choice = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (asked > 0) choice.current?.scrollIntoView();
+  }, [asked]);
   const opened = openedStreams();
   const corridors = madeCorridors();
   const paths = pathsNow(drawn, opened, corridors);
   // The way between two places that was tapped, to see what can cross
   const [tapped, setWay] = useState<string | null>(null);
   const way = paths.find(p => p.between.join() === tapped) ?? null;
-  const isWild = readMode() === 'wild';
   const isBlocked = (path: Path) => !!path.opens && !opened.includes(path.opens.to);
   const patches = useMemo(() => {
-    const wildFirst = readMode() === 'wild';
-    return new Map(decks.map(deck => [deck.id, patchesOf(deck, { species, symbiosis }, readLong, wildFirst)]));
+    return new Map(decks.map(deck => [deck.id, patchesOf(deck, { species, symbiosis }, readLong, true)]));
     // `cleared` is there to look again once the map is started over
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [decks, species, symbiosis, cleared]);
@@ -184,11 +191,11 @@ export default function MapPage() {
       <h2 className="text-lg font-semibold text-stone-900">{iconOf(a)} {a.name} ↔ {iconOf(b)} {b.name}</h2>
       <p>Life gets across {listed(path.by.map(by => BY[by]), Infinity)}. The rest can’t cross by itself. You can carry seed of up to {MOST_SEEDS} plants.</p>
       {[[a, b], [b, a]].map(([from, to]) => {
-        const help = patches.get(from.id)!.map(p => helpFrom(p, to, path.by, isWild)).find(h => h !== null);
+        const help = patches.get(from.id)!.map(p => helpFrom(p, to, path.by, true)).find(h => h !== null);
         return (
           <p key={from.id}><strong>{from.name} → {to.name}:</strong> {help
             ? `${names([...help.species, ...help.seeds, ...(help.stock ?? [])])} would come to a new game now.`
-            : patches.get(from.id)!.length === 0 ? 'you have no long game there yet.'
+            : patches.get(from.id)!.length === 0 ? 'you have not played there yet.'
               : patches.get(from.id)!.some(p => canHelp(p.state)) ? 'nothing thrives there yet that can live here too.' : 'it can help once its first chapter is complete.'}</p>
         );
       })}
@@ -198,21 +205,32 @@ export default function MapPage() {
       <p className="text-xs text-stone-600">{path.about}</p>
     </section>
   );
-  const shelf = readMode() === 'wild' ? `${place.id}/wild` : place.id;
-  const isEmpty = !readLong(shelf)?.moves.length;
-  /** Goes to the long game there. With help, a new one starts, so only where nothing would be lost */
-  const open = (help?: Help) => {
-    if (help) saveLong(shelf, { seed: newSeed(), moves: [], rules: LONG_RULES, help: withRiver(help, place.id, drawn, opened) });
-    savePlace(place.id);
-    if (readMode() === 'day') saveMode('long');
+  const isEmptyAt = (id: string) => !readLong(`${id}/wild`)?.moves.length;
+  const isEmpty = isEmptyAt(place.id);
+  /** Goes to the game there. With help, a new one starts, so only where nothing would be lost */
+  const open = (id: string, help?: Help) => {
+    if (help) saveLong(`${id}/wild`, { seed: newSeed(), moves: [], rules: LONG_RULES, help: withRiver(help, id, drawn, opened) });
+    savePlace(id);
+    saveMode('wild');
     navigate('/play');
+  };
+  const helpersOf = (deck: Deck) => connectedTo(deck.id, paths, decks).flatMap(({ deck: other, by }) => {
+    const help = patches.get(other.id)!.map(p => helpFrom(p, deck, by, true)).find(h => h !== null);
+    return help ? [help] : [];
+  });
+  /** A tap plays there. Only where a new game could start with help, the player chooses how first */
+  const tap = (deck: Deck) => {
+    if (!isEmptyAt(deck.id) || helpersOf(deck).length === 0) return open(deck.id);
+    setPicked(deck.id);
+    setWay(null);
+    setAsked(n => n + 1);
   };
 
   return (
     <div className="space-y-4 text-sm text-stone-700">
       <div>
         <h1 className="text-2xl font-bold text-stone-800">Map of places</h1>
-        <p className="mt-1">Play them in any order. What thrives in one patch can come over to a new one along the lines. It is drawn like a metro map, so distances are not real.</p>
+        <p className="mt-1">Tap a place to play there, in any order. You care for the land and animals come by themselves, also from your other patches along the lines. It is drawn like a metro map, so distances are not real.</p>
       </div>
 
       <div className="rounded-lg border border-stone-200 bg-white p-2">
@@ -238,14 +256,14 @@ export default function MapPage() {
             return (
               <button
                 key={deck.id}
-                onClick={() => { setPicked(deck.id); setWay(null); }}
-                aria-pressed={!way && isPicked}
+                onClick={() => tap(deck)}
+                aria-current={!way && isPicked ? 'true' : undefined}
                 className="absolute flex w-[6.5rem] -translate-x-1/2 flex-col items-center text-center"
                 style={{ left: `${(100 * x) / width}%`, top: `${(100 * (y - 19)) / height}%` }}
               >
                 <span aria-hidden="true" className={`flex h-10 w-10 items-center justify-center rounded-full border-4 text-lg ${isPicked ? 'border-stone-900' : 'border-stone-500'} ${helps ? 'bg-emerald-200' : 'bg-white'}`}>{iconOf(deck)}</span>
                 <span className={`mt-0.5 rounded bg-white px-1 leading-tight ${isPicked ? 'font-bold text-stone-900' : 'font-medium text-stone-800'}`}>{deck.name}</span>
-                <span className="rounded bg-white px-1 text-[0.6875rem] leading-tight text-stone-600">{statusOf(patches.get(deck.id)![0]).replace(/ · .*/, '')}</span>
+                <span className="rounded bg-white px-1 text-[0.6875rem] leading-tight text-stone-600">{statusOf(wildOf(patches.get(deck.id)!)).replace(/ · .*/, '')}</span>
               </button>
             );
           })}
@@ -271,17 +289,18 @@ export default function MapPage() {
       </div>
 
       {way && between(way, way.between.map(deckOf))}
-      {!way && <section aria-label={place.name} className="space-y-3 rounded-lg border border-stone-200 bg-white p-4">
+      {!way && <section ref={choice} aria-label={place.name} className="scroll-mt-16 space-y-3 rounded-lg border border-stone-200 bg-white p-4">
         <div>
           <h2 className="text-lg font-semibold text-stone-900">{iconOf(place)} {place.name}</h2>
-          <p>{place.near} · {statusOf(patches.get(place.id)![0])}</p>
+          <p>{place.near} · {statusOf(wildOf(patches.get(place.id)!))}</p>
+          {isEmpty && helpersOf(place).length > 0 && <p className="mt-1 font-medium text-emerald-800">A patch of yours next door can help. Start next to it below, or alone.</p>}
         </div>
-        <button onClick={() => open()} className="w-full rounded-lg bg-emerald-700 px-3 py-2 font-medium text-white hover:bg-emerald-800">{isEmpty ? 'Play here' : 'Go on here'}</button>
+        <button onClick={() => open(place.id)} className="w-full rounded-lg bg-emerald-700 px-3 py-2 font-medium text-white hover:bg-emerald-800">{!isEmpty ? 'Go on here' : helpersOf(place).length > 0 ? 'Start alone' : 'Play here'}</button>
         <h3 className="font-semibold text-stone-900">What can come here from its neighbors</h3>
         <ul className="space-y-2">
           {connectedTo(place.id, paths, decks).map(({ deck, by, about }) => {
             const theirs = patches.get(deck.id)!;
-            const help = theirs.map(p => helpFrom(p, place, by, isWild)).find(h => h !== null);
+            const help = theirs.map(p => helpFrom(p, place, by, true)).find(h => h !== null);
             return (
               <li key={deck.id} className="rounded-lg bg-stone-100 p-3">
                 <p><strong>{iconOf(deck)} From your {deck.name}</strong>, {listed(by.map(way => BY[way]))}.</p>
@@ -291,10 +310,10 @@ export default function MapPage() {
                     {help.seeds.length > 0 && <>You have seed of {names(help.seeds)}. </>}
                     {help.stock && <>Its nursery raises {names(help.stock)} for you. </>}
                     {!isEmpty && 'Start a new game here to use it.'}
-                  </> : theirs.length === 0 ? 'You have no long game there yet.'
+                  </> : theirs.length === 0 ? 'You have not played there yet.'
                     : theirs.some(p => canHelp(p.state)) ? 'Nothing thrives there yet that can live here too.' : 'It can help once its first chapter is complete.'}
                 </p>
-                {help && isEmpty && <button onClick={() => open(help)} className={`${ACTION_STYLE} mt-2 w-full px-3 py-2`}>Start next to your {deck.name}</button>}
+                {help && isEmpty && <button onClick={() => open(place.id, help)} className={`${ACTION_STYLE} mt-2 w-full px-3 py-2`}>Start next to your {deck.name}</button>}
                 <Crossers species={crossers(deck, place, by, species)} />
                 <p className="mt-1 text-xs text-stone-600">{about}</p>
               </li>

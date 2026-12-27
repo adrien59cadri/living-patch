@@ -4,7 +4,6 @@ import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { SmallPhoto } from '../components/SmallPhoto';
 import { useDataset } from '../hooks/useDataset';
 import { useLifeList } from '../hooks/useLifeList';
-import { useUserPreferences } from '../hooks/useUserPreferences';
 import { chainOfDay } from '../lib/chainOfDay';
 import { saveMode } from '../lib/gameStorage';
 import type { Mode } from '../lib/gameStorage';
@@ -55,11 +54,10 @@ function Search() {
 export default function HomePage() {
   const { species, symbiosis, decks } = useDataset();
   const { entries } = useLifeList();
-  const { preferences } = useUserPreferences();
   const [params] = useSearchParams();
   const [today] = useState(() => dailySeed(new Date()));
   const chain = useMemo(() => chainOfDay(species, symbiosis, HOME_REGION, today), [species, symbiosis, today]);
-  const { long, day, isNew } = useMemo(() => resumeOf(decks, today, preferences.betaWild), [decks, today, preferences.betaWild]);
+  const { long, day, isNew } = useMemo(() => resumeOf(decks, today), [decks, today]);
 
   // The species list used to be here, so its filters may be in a link or a bookmark
   if (params.size > 0) return <Navigate to={`/species?${params}`} replace />;
@@ -117,7 +115,7 @@ export default function HomePage() {
           <ul className="mt-3 divide-y divide-stone-200">
             {(long || isNew) && <Row to="/play" onClick={play('day')} name="Today's patch">{dayWords}</Row>}
             {!long && <Row to="/play" onClick={play('long')} name="Long game">Look after one place for as long as you like</Row>}
-            <Row to="/play/map" name="Map of places">{decks.length} places to play, and how they connect</Row>
+            <Row to="/play/map" name="Map of places">{decks.length} connected places, where animals come by themselves</Row>
             <Row to="/play/how" name="How to play">The rules, and what to do when things go wrong</Row>
           </ul>
         </section>
