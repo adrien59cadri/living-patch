@@ -1,5 +1,6 @@
 import { WATER } from './water';
 import { GROWTH } from './growth';
+import { LIGHT } from './light';
 import { LEFT_FIRST, countOf, dangersOf, isPlant, isOver, isWet, nameOf, setbackOf } from './game';
 import type { Board, GameState } from './game';
 import { chainGroups, listed } from './points';
@@ -62,7 +63,8 @@ export function headlinesOf(board: Board, before: GameState, after: GameState): 
     : isWet(after) && !isWet(before) ? [{ icon: '🦫', tone: 'warn', text: 'Beavers dammed the creek. The ground is getting wet' }]
     : isWet(before) && !isWet(after) ? [{ icon: '💧', tone: 'warn', text: 'The dam washed out. The ground is drying' }] : [];
   const closed: Headline[] = (after.woody ?? 0) > (before.woody ?? 0) ? [{ icon: GROWTH[after.woody!].icon, tone: 'warn', text: `Shrubs and trees closed in: ${GROWTH[after.woody!].name.toLowerCase()} now` }] : [];
-  const all = [...stands, ...water, ...closed, ...losses, ...arrived, ...nearlyGone, ...wish, ...arrivals, ...weathered, ...beaten, ...spread, ...thinned];
+  const light: Headline[] = after.light !== before.light ? [{ icon: LIGHT[after.light!].icon, tone: after.light! > before.light! ? 'good' : 'warn', text: `${after.light! > before.light! ? 'A dead tree let the light in' : 'The crowns closed over the gap'}: ${LIGHT[after.light!].name.toLowerCase()} now` }] : [];
+  const all = [...stands, ...water, ...closed, ...light, ...losses, ...arrived, ...nearlyGone, ...wish, ...arrivals, ...weathered, ...beaten, ...spread, ...thinned];
   if (all.length === 0) {
     const grew = after.patch.filter(id => countOf(board, after, id) > countOf(board, before, id)).length;
     return [{ icon: '🌱', tone: 'calm', text: `A quiet turn${grew > 0 ? `: ${grew} species grew in number` : ''}` }];

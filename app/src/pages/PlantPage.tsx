@@ -5,7 +5,9 @@ import { rankPlants } from '../lib/planting';
 import type { PlantRanking } from '../lib/planting';
 import { regionsOf, occurrencesOf } from '../lib/occurrences';
 import { PLANT_FORMS } from '../lib/designTokens';
-import { areaLabel, formLabel, getCommonName, habitatLabel } from '../lib/labels';
+import { LIGHTS } from '../../../pack-tools/lib/vocabulary';
+import type { Light } from '../../../pack-tools/lib/vocabulary';
+import { areaLabel, formLabel, getCommonName, habitatLabel, lightWords } from '../lib/labels';
 
 const PAGE_SIZE = 10;
 
@@ -43,6 +45,7 @@ function PlantCard({ ranking, rank }: { ranking: PlantRanking; rank: number }) {
           <p className="text-sm text-stone-700 mt-0.5">
             Supports {supports.length} animal{supports.length === 1 ? '' : 's'}
           </p>
+          {plant.light && <p className="text-xs text-stone-600 mt-0.5"><span aria-hidden="true">☀️</span> Grows in {lightWords(plant.light)}</p>}
           {critical.length > 0 && (
             <p className="text-xs text-stone-500 mt-0.5">
               Critical for {critical.map(s => getCommonName(s.species.common_name)).join(', ')}
@@ -79,6 +82,7 @@ export default function PlantPage() {
   const [chosenRegion, setRegion] = useState('');
   const [habitat, setHabitat] = useState('');
   const [form, setForm] = useState('');
+  const [light, setLight] = useState('');
   const [limit, setLimit] = useState(PAGE_SIZE);
 
   const regions = useMemo(() => [...new Set(species.flatMap(regionsOf))].sort(), [species]);
@@ -90,7 +94,8 @@ export default function PlantPage() {
   const habitats = [...new Set(everyPlant.flatMap(r =>
     occurrencesOf(r.plant).filter(o => o.region === region).flatMap(o => o.habitat ?? []),
   ))].sort();
-  const ranked = rankPlants(species, symbiosis, { region, habitat: habitat || undefined, form: form || undefined });
+  const ranked = rankPlants(species, symbiosis, { region, habitat: habitat || undefined, form: form || undefined })
+    .filter(({ plant }) => !light || (plant.light as string[] | undefined)?.includes(light));
 
   return (
     <div className="space-y-4">
@@ -115,11 +120,12 @@ export default function PlantPage() {
           </label>
         )}
         <Select label="Where it will grow" value={habitat} options={habitats} labelOf={habitatLabel} onChange={setHabitat} />
+        <Select label="Light" value={light} options={Object.keys(LIGHTS)} labelOf={l => LIGHTS[l as Light].label} onChange={setLight} />
         <Select label="Kind of plant" value={form} options={forms} labelOf={formLabel} onChange={setForm} />
       </div>
 
       {ranked.length === 0 ? (
-        <p className="py-8 text-center text-sm text-stone-500">No plants match. Try a different place or kind of plant.</p>
+        <p className="py-8 text-center text-sm text-stone-500">No plants match. Try a different place, light or kind of plant.</p>
       ) : (
         <ol className="space-y-2">
           {ranked.slice(0, limit).map((ranking, i) => (
@@ -135,7 +141,7 @@ export default function PlantPage() {
 
       <p className="text-xs text-stone-500">
         Counts only the relationships recorded here, so a low rank can simply mean a plant is less documented.
-        Check mature size, soil and light before you plant.
+        Light is what NC State University says for gardens. Check mature size and soil before you plant.
       </p>
     </div>
   );

@@ -2,7 +2,7 @@
  * What is real behind each part of the game, for those who want to know. Every fact has a source that was
  * checked, and every lesson says what the game makes up. Shown only when asked for.
  */
-export type LessonId = 'deer' | 'invasive' | 'pest' | 'runaway' | 'flood' | 'drought' | 'dam_break' | 'dry_year' | 'blight' | 'volunteers' | 'neighbors' | 'patches' | 'meadow' | 'pond' | 'dam' | 'boxes' | 'keystone' | 'foodweb';
+export type LessonId = 'deer' | 'invasive' | 'pest' | 'runaway' | 'flood' | 'drought' | 'dam_break' | 'dry_year' | 'blight' | 'volunteers' | 'neighbors' | 'patches' | 'meadow' | 'light' | 'pond' | 'dam' | 'boxes' | 'keystone' | 'foodweb';
 
 export interface Lesson {
   icon: string;
@@ -168,6 +168,23 @@ export const LESSONS: Record<LessonId, Lesson> = {
     sources: [
       { title: 'University of Wisconsin: habitat corridors over 18 years', url: 'https://news.wisc.edu/?p=64037' },
       { title: 'Bureau of Land Management: Seeds of Success, quick guide', url: 'https://www.blm.gov/sites/default/files/docs/2026-03/SOS_Protocol_Quick_Guide_And_Glossary_2026.pdf' },
+    ],
+  },
+  light: {
+    icon: '🌤️',
+    title: 'Why light matters in a wood',
+    real: [
+      'Under closed trees little grows on the ground. In oak woods at Gettysburg, plants covered 38% of the ground under closed trees, 50% where half of them were cut, and 75% where all were.',
+      'Light helps weeds too. In New York, places where beavers had felled trees had more light, and more invasive plants.',
+      'A tree does not have to come down. Cut through the bark all around, it dies standing. Holes in live or dead trees are used by 35 kinds of birds and 20 of mammals in Pennsylvania.',
+      'Which plant grows in how much light comes from the plant database of NC State University, which is written for gardeners in North Carolina.',
+    ],
+    game: 'Three steps of light stand in for a wood that has a gap here and shade there. How fast a gap closes, and how much faster weeds spread in it, are game rules. So is how fast a killed tree loses its leaves.',
+    sources: [
+      { title: 'Bowersox and others, 1995: canopy openings at Gettysburg', url: 'https://research.fs.usda.gov/treesearch/12758' },
+      { title: 'Beavers, gaps and invasive plants in New York, 2024', url: 'https://doi.org/10.47761/sqli6534' },
+      { title: 'Penn State Extension: dead wood for wildlife', url: 'https://extension.psu.edu/dead-wood-for-wildlife' },
+      { title: 'NC State plant database', url: 'https://plants.ces.ncsu.edu/' },
     ],
   },
   meadow: {

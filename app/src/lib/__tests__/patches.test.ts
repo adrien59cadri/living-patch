@@ -5,7 +5,8 @@ import { shortCodeIn, shortLogOf } from '../debugLog';
 import { longGameIn } from '../decks';
 import { MOST_SEEDS, canDo, comersOf, countOf, play, startGame, wayOf } from '../game';
 import type { GameState, Help, Move } from '../game';
-import { MOST_COMING, connectedTo, helpFrom, patchOf } from '../patches';
+import { clearLong, readLong, readLongBest, saveLong, saveLongBest, startedLong } from '../gameStorage';
+import { MOST_COMING, connectedTo, crossers, helpFrom, patchOf } from '../patches';
 
 const { species, symbiosis, decks, paths, speciesById } = buildIndexes([basePack]);
 const deckOf = (id: string) => decks.find(d => d.id === id)!;
@@ -108,5 +109,32 @@ describe('a game next to another patch', () => {
     const code = shortCodeIn(log, c => longGameIn(creek, species, symbiosis, c.seed, c.rules, c.rules, c.help))!;
     expect(code.help).toEqual(help);
     expect(code.moves).toEqual(moves);
+  });
+});
+
+describe('what could cross between two places', () => {
+  it('is the same both ways, lives in both, and has a way to get there', () => {
+    for (const { between, by } of paths) {
+      const [a, b] = between.map(id => decks.find(d => d.id === id)!);
+      const there = crossers(a, b, by, species).map(s => s.id);
+      expect(there).toEqual(crossers(b, a, by, species).map(s => s.id));
+      expect(there.length).toBeGreaterThan(5);
+      for (const id of there) expect(a.species.includes(id) && b.species.includes(id) && by.includes(wayOf(speciesById.get(id)!)!), id).toBe(true);
+    }
+  });
+});
+
+describe('starting the map over', () => {
+  it('drops every long game and keeps the records', () => {
+    localStorage.clear();
+    saveLong('meadow', { seed: 'a', moves: [{ type: 'end' }] });
+    saveLong('pennypack/wild', { seed: 'b', moves: [{ type: 'end' }] });
+    saveLong('tinicum', { seed: 'c', moves: [] });
+    saveLongBest('meadow', 7);
+    expect(startedLong()).toEqual(['meadow', 'pennypack/wild']);
+    clearLong();
+    expect(startedLong()).toEqual([]);
+    expect(readLong('meadow')).toBeNull();
+    expect(readLongBest('meadow')).toBe(7);
   });
 });

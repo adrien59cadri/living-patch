@@ -15,7 +15,7 @@ async function enableFrancePack(page: Page) {
     await disableButton.waitFor({ timeout: 10000 });
   }
 
-  await page.goto('/#/');
+  await page.goto('/#/species');
   await page.waitForLoadState('networkidle');
   await page.getByText(/European Robin/i).first().waitFor({ timeout: 10000 });
 }

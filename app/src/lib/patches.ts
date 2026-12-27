@@ -39,6 +39,16 @@ export const connectedTo = (id: string, paths: Path[], decks: Deck[]): { deck: D
     return deck ? [{ deck, by, about }] : [];
   });
 
+/** Everything that can live in both places and get from one to the other by itself, whatever is there now. The same both ways */
+export function crossers(a: Deck, b: Deck, by: readonly Way[], species: Species[]): Species[] {
+  const there = new Set(b.species);
+  const here = new Set(a.species.filter(id => there.has(id)));
+  return species.filter(s => {
+    const way = wayOf(s);
+    return here.has(s.id) && !s.status && way !== null && by.includes(way);
+  });
+}
+
 /** What thrives here and can get to that place by itself. Those with the most links first */
 export function travelers({ board, state }: Patch, to: Deck, by: readonly Way[]): string[] {
   const lives = new Set(to.species);

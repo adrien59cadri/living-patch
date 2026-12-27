@@ -107,7 +107,7 @@ function HabitatNodeItem({
                           ))}
                           {' · '}
                           <Link
-                            to={`/?habitat=${child.key}`}
+                            to={`/species?habitat=${child.key}`}
                             className="text-emerald-600 hover:underline"
                           >
                             see all

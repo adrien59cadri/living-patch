@@ -46,7 +46,7 @@ export function Details({ board, state, id }: { board: Board; state: GameState; 
       {dependants.length > 0 && <p><strong>Without it, {dependants.length === 1 ? 'one species leaves' : `${dependants.length} species leave`}</strong>: {dependants.map(d => nameOf(board, d)).join(', ')}.</p>}
       {!offered && links.length >= linksToBePillar(board, id) && <p>A pillar of your patch, with {links.length} links. <LearnMore lesson="keystone" labelled /></p>}
       {isKeystone(board, id) && (offered || links.length < linksToBePillar(board, id)) && <p>Keystone species: {linksToBePillar(board, id)} links make it a pillar of your patch. <LearnMore lesson="keystone" labelled /></p>}
-      {groundNote(board, state, id) && <p>{state.woody === undefined ? '💧' : '🌾'} {groundNote(board, state, id)}{hasGround(board, state, id) ? `, so there is room for ${ROOM_TOO_WET} at most` : ' to live here'}.</p>}
+      {groundNote(board, state, id) && <p>{state.light !== undefined ? '☀️' : state.woody === undefined ? '💧' : '🌾'} {groundNote(board, state, id)}{hasGround(board, state, id) ? `, so there is room for ${ROOM_TOO_WET} at most` : ' to live here'}.</p>}
       {wouldBeHit(board, state, id) && <p>{setback.icon} {setback.risk}.</p>}
       {riskWords(board, state, id) && <p>⚠️ {riskWords(board, state, id)}. {RISK_MEANS}</p>}
       {offered && settledBy(board, state, id).length > 0 && <p>Settles {settledBy(board, state, id).map(a => nameOf(board, a)).join(', ')}, at risk now.</p>}

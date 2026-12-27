@@ -2,7 +2,7 @@ import { useState, Suspense, lazy } from 'react';
 import type { Species, Symbiosis } from '../types';
 import type { RelatedEntry } from '../lib/relationships';
 import { getHabitatNeighborsByCategory } from '../lib/relationships';
-import { getCommonName, getAltNames } from '../lib/labels';
+import { getCommonName, getAltNames, lightWords } from '../lib/labels';
 import { getFormIcon } from '../lib/designTokens';
 import { LifeStageRow } from './LifeStageRow';
 import { KeyRelationshipsSection } from './KeyRelationshipsSection';
@@ -107,6 +107,11 @@ export function SpeciesCard({ species, symbiotes, habitatNeighbors, related, spe
       <p className="text-stone-600 text-sm leading-relaxed">
         {species.functional_description}
       </p>
+      {species.light && (
+        <p className="text-stone-600 text-sm">
+          <span aria-hidden="true">☀️</span> Grows in {lightWords(species.light)}. <a href="https://plants.ces.ncsu.edu/" target="_blank" rel="noopener noreferrer" className="text-xs underline">NC State, for gardens ↗</a>
+        </p>
+      )}
 
       {/* 5. Life stages */}
       {stages.length > 0 && (

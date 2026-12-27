@@ -18,7 +18,7 @@ export function RelationshipDiagramPage() {
   // Check for early return after all hooks
   useEffect(() => {
     if (!focalSpeciesId) {
-      navigate('/');
+      navigate('/species');
     }
   }, [focalSpeciesId, navigate]);
 

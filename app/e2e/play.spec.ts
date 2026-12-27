@@ -168,7 +168,7 @@ test('points are shown after a move, not before', async ({ page }) => {
 });
 
 test('a whole game can be played, and the best score is kept', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#/species');
   await page.getByRole('link', { name: 'Play', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Build a Patch' })).toBeVisible();
 

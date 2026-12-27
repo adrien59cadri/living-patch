@@ -1,5 +1,5 @@
 import { describe, test, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import App from '../App';
 
 vi.mock('../stores/packs');
@@ -18,7 +18,7 @@ describe('App component mounting', () => {
 
   test('renders navigation links in header', () => {
     render(<App />);
-    const learn = screen.getByRole('link', { name: /Learn/ });
+    const learn = within(screen.getByRole('navigation', { name: 'Main' })).getByRole('link', { name: 'Learn' });
     const settings = screen.getByRole('link', { name: /Settings/ });
     expect(learn).toBeInTheDocument();
     expect(settings).toBeInTheDocument();

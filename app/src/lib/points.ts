@@ -1,7 +1,8 @@
 import { WATER } from './water';
 import { GROWTH } from './growth';
+import { GIRDLED_FALLS_AFTER, LIGHT, TREES_CUT } from './light';
 import {
-  DAM_HOLDS, HOLES_HOLD, hurtByMowing, isWet,
+  DAM_HOLDS, HOLES_HOLD, hurtByMowing, treeToCut, isWet,
   COVER_POINTS, HELD_BONUS, HUNT_KEEPS, NURSERY_GROWS, RAISE_SCARCEST, WALL_TURNS, KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, STEP_POINTS, THREATENED_BONUS, THRIVING_AT, THRIVING_BONUS, WISH_BONUS,
   appetiteOf, countOf, foodChains, incomeOf, isOver, isThreatened, isThriving, linksOf, nameOf, pillarsOf, play, scoreOf, setbackOf, startGame, unlockedBy, wishOf,
 } from './game';
@@ -151,6 +152,9 @@ function noteOn(board: Board, before: GameState, after: GameState, move: Move): 
     case 'protect': return setbackOf(board, before).setback.protect!.done.replace(/\.$/, '');
     case 'mow_part': return `A third of the field was cut. ${GROWTH[after.woody!].name} now`;
     case 'mow': return `The whole field was cut at once. ${listed(hurtByMowing(board, before).map(id => nameOf(board, id))) ?? 'Nothing'} lost half`;
+    case 'girdle': return `${TREES_CUT} of your ${nameOf(board, treeToCut(board, before)!)} are dying where they stand. In ${GIRDLED_FALLS_AFTER} turns they let the light in`;
+    case 'fell': return `${TREES_CUT} of your ${nameOf(board, treeToCut(board, before)!)} are down. ${LIGHT[after.light!].name} now`;
+    case 'gap_plan': return 'Whenever a gap closes over, a tree next to it comes out';
     case 'mow_plan': return 'A third is mown each year in late summer, after the nesting season';
     case 'drain': return `This is now a ${WATER[after.water!].name.toLowerCase()}`;
     case 'dam': return after.water !== undefined ? `This is now a ${WATER[after.water].name.toLowerCase()}` : isWet(before) ? `The dam holds for ${DAM_HOLDS} more turns` : `The ground gets wet. Plants of dry ground have less room, and life of wet ground feels at home`;
@@ -204,6 +208,9 @@ function titleOf(board: Board, move: Move, before: GameState): string {
     case 'protect': return setbackOf(board, before).setback.protect!.label;
     case 'mow_part': return 'Mowed a third of the field';
     case 'mow': return 'Mowed the whole field';
+    case 'girdle': return 'Killed a tree and left it standing';
+    case 'fell': return 'Cut down a tree';
+    case 'gap_plan': return 'Planned to keep the gaps open';
     case 'mow_plan': return 'Planned mowing by thirds';
     case 'drain': return 'Let some water out';
     case 'dam': return before.water !== undefined ? 'Raised the water' : isWet(before) ? 'Mended the dam' : 'Dammed the creek';

@@ -1,3 +1,5 @@
+import { LIGHTS } from '../../../pack-tools/lib/vocabulary';
+import type { Light } from '../../../pack-tools/lib/vocabulary';
 import {
   getFormIcon,
   getKeystoneLabel,
@@ -141,3 +143,7 @@ export function monthsLabel(months?: Months | null): string | null {
   if (months[0].from === 1 && months[0].to === 12) return 'Year-round';
   return months.map(({ from, to }) => (from === to ? MONTHS[from - 1] : `${MONTHS[from - 1]}-${MONTHS[to - 1]}`)).join(', ');
 }
+
+/** The light a plant grows well in: "full sun or part shade" */
+export const lightWords = (light: readonly Light[]): string =>
+  light.map(l => LIGHTS[l].label.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' or $1');

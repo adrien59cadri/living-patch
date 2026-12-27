@@ -45,13 +45,13 @@ const VALID_BACKUP = {
 };
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#/species');
   await page.evaluate(() => localStorage.clear());
 });
 
 test.describe('Settings page', () => {
   test('Settings link in header navigates to /settings', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/#/species');
     await page.getByRole('link', { name: /settings/i }).click();
     await expect(page).toHaveURL(SETTINGS_URL);
     await expect(page.getByRole('heading', { name: /settings/i })).toBeVisible();

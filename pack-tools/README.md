@@ -114,6 +114,8 @@ Three optional fields are used by the Build a Patch game:
 - `outbreaks` (taxon): the source that says this animal sometimes multiplies until it strips plants. In the game it runs wild when nothing hunts it.
 - `familiarity` (guide): `familiar` if most people there know it, `discovery` if few do. Leave it out for the rest. This is a judgement, so correct it freely.
 - `deer_damage` (guide): the source that says deer damage this plant badly. Pennsylvania's come from Rutgers bulletin E271: the species, or its whole genus ("sp."), is rated C or D there. Black cherry is left out although "Prunus sp." is rated D, because in Pennsylvania forests it is what grows back under heavy browsing.
+- `light` (taxon): for plants, the light it grows well in: `sun`, `part_shade`, `dappled`, `shade`. All from the [NC State plant database](https://plants.ces.ncsu.edu/), which is written for gardens in North Carolina. Leave it out when a plant is not there.
+- `begins_with` (deck): what is in the patch from the start, and which weeds. An animal is left out unless the rest of that list feeds it.
 - `builds_dams` (taxon): the beaver. Enough of them wet the ground in the long game.
 - `wetland_rating` (guide): for plants, from OBL (nearly always in wetlands) to UPL (nearly never), from the National Wetland Plant List for that region. Leave it out when a plant is not rated.
 

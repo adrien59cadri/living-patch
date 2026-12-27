@@ -10,11 +10,15 @@ const landsOf = (habitat: string): readonly Land[] => HABITATS[habitat as Habita
 const setting = (id: Land, name: string, icon: string, like: Land[] = [id]): Setting =>
   ({ id, name, icon, habitats: new Set(Object.keys(HABITATS).filter(h => landsOf(h).some(land => like.includes(land)))) });
 
+const withStreamside = (woods: Setting): Setting => ({ ...woods, habitats: new Set([...woods.habitats, 'streamside', 'stream']) });
+
 export const SETTINGS: Setting[] = [setting('woods', 'Woods', '🌳'), setting('meadow', 'Meadow', '🌾'), setting('creek', 'Creek', '💧'), setting('marsh', 'Marsh', '🪷'),
   // Water one day and grass another, so life of both is dealt
   setting('beaver_pond', 'Beaver pond', '🦫', ['creek', 'meadow']),
   // Starts as a meadow, and woods grow into it
-  setting('old_field', 'Old field', '🌾', ['meadow'])];
+  setting('old_field', 'Old field', '🌾', ['meadow']),
+  // Woods on a slope down to a creek
+  withStreamside(setting('shady_woods', 'Shady woods', '🌲', ['woods']))];
 
 const isKnown = (habitat: string) => landsOf(habitat).length > 0;
 

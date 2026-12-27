@@ -33,10 +33,10 @@ describe('DetailPage', () => {
     ).toBeInTheDocument();
   });
 
-  test('renders back link pointing to home', () => {
+  test('renders back link pointing to the list', () => {
     renderDetailPage('insect_monarch-butterfly');
     const back = screen.getByRole('link', { name: /all species/i });
-    expect(back).toHaveAttribute('href', '/');
+    expect(back).toHaveAttribute('href', '/species');
   });
 
   test('renders keystone badge for monarch', () => {

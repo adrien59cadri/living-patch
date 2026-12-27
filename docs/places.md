@@ -33,7 +33,9 @@ Asked for in December 2026. The beaver wetland (deck `beaver_pond`) and the mead
 - **Mowing dates** for Pennsylvania: outside the nesting season, April to August, and a third of the field a year ([Game Commission](https://www.pa.gov/agencies/pgc/habitat-management/landowner-assistance/improving-habitat-for-wildlife/mowing-and-wildlife), page).
 - **Still to find**: salt in the Delaware's marshes.
 
-## A shaded backyard wood, with a creek (idea, December 2026)
+## A shaded backyard wood, with a creek (built, December 2026)
+The deck `backyard_wood`. What the game makes of it is in `game-design.md`. Not in yet: the creek itself, the slope, acid soil, and garden plants that do not spread.
+
 From a player who looks after such a place: steep woods with a creek, very tall trees, deep shade, few grasses, and garden plants gone wild.
 
 - **The ground**: shade to part shade, a bit wet, on a rocky slope down to the creek. Mountain laurel, rhododendron and holly grow here, which hints at acid soil (our guess, not measured)

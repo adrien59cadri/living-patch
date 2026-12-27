@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { MEADOW, POND, WATER } from '../../lib/water';
+import { GAPS, GIRDLED_FALLS_AFTER, LIGHT } from '../../lib/light';
 import { GROWTH, THICKET, VOLES_HOLD } from '../../lib/growth';
-import { closesNext, hurtByMowing, leftShaded, seedlingEaters, MOST_SEEDS, SEED_COST, THRIVING_AT, canHelp, fromWhere, leftDry, BEAVERS_DAM, BITE, damBuilders, likesDryGround, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, firstToLeave, risksOf, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, raisable, raisedNext, NURSERY_GROWS, RAISE_SCARCEST, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, isOver, pondCost, RUNAWAY_BITE, wantBox, damKeepers, comersOf, neighborOf, hasFawnHunter, isLasting, isMixed, plantKinds, MIX_KINDS } from '../../lib/game';
+import { closesNext, crownsCloseNext, leftInShade, treeToCut, hurtByMowing, leftShaded, seedlingEaters, MOST_SEEDS, SEED_COST, THRIVING_AT, canHelp, fromWhere, leftDry, BEAVERS_DAM, BITE, damBuilders, likesDryGround, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, firstToLeave, risksOf, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, raisable, raisedNext, NURSERY_GROWS, RAISE_SCARCEST, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, isOver, pondCost, RUNAWAY_BITE, wantBox, damKeepers, comersOf, neighborOf, hasFawnHunter, isLasting, isMixed, plantKinds, MIX_KINDS } from '../../lib/game';
 import { ACTION_STYLE } from './actionStyle';
 import { lackWords } from './lackWords';
 import { LearnMore } from './LearnMore';
@@ -259,6 +260,35 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean): Tile[] 
         { label: 'Mow a third', move: { type: 'mow_part' } },
         { label: 'Mow all of it', move: { type: 'mow' } },
         { label: 'A third each year', move: { type: 'mow_plan' } },
+      ] as const).filter(a => priceOf(board, state, a.move) !== null),
+    });
+  }
+  if (state.light !== undefined) {
+    const { light, opensAt } = state;
+    const closes = crownsCloseNext(state);
+    const gone = closes !== null ? leftInShade(board, state, light - 1).length : 0;
+    const tree = treeToCut(board, state);
+    const canCut = priceOf(board, state, { type: 'fell' }) !== null;
+    const weeds = board.invaders.filter(i => !i.pest && state.cover[i.species.id] > 0).length;
+    // What this place is about, so it comes before the rest
+    tiles.unshift({
+      key: 'light',
+      lesson: 'light',
+      icon: LIGHT[light].icon,
+      title: LIGHT[light].name,
+      text: opensAt !== undefined ? `A dying tree lets light in ${inTurns(opensAt)}`
+        : state.long?.keepsGaps ? 'A tree comes out whenever a gap closes'
+        : closes !== null ? `The crowns close over it ${inTurns(closes)}` : 'The crowns are closed. Only shade plants do well',
+      note: [
+        gone > 0 ? `${gone} species that need sun would go` : null,
+        canCut && weeds > 0 ? 'Weeds spread twice as fast in sunny gaps, so pull them first' : null,
+        canCut ? `Takes a few ${nameOf(board, tree!)}. A tree left standing dead takes ${GIRDLED_FALLS_AFTER} turns, and has holes for birds` : light < GAPS && !tree ? 'No kind of tree can spare any' : null,
+      ].filter(Boolean).join('. ') || undefined,
+      urgent: gone > 0 && closes! - state.turn <= 2,
+      actions: ([
+        { label: 'Kill a tree, leave it standing', move: { type: 'girdle' } },
+        { label: 'Cut one down', move: { type: 'fell' } },
+        { label: 'Keep the gaps open', move: { type: 'gap_plan' } },
       ] as const).filter(a => priceOf(board, state, a.move) !== null),
     });
   }

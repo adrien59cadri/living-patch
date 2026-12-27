@@ -3,6 +3,7 @@ import { UpdateBanner } from './components/UpdateBanner';
 import { Link } from 'react-router-dom';
 import { Suspense, lazy, useEffect } from 'react';
 import HomePage from './pages/HomePage';
+import SpeciesPage from './pages/SpeciesPage';
 import DetailPage from './pages/DetailPage';
 import NeighborListView from './pages/NeighborListView';
 import LearnPage from './pages/LearnPage';
@@ -68,7 +69,13 @@ export default function App() {
                       </Link>
                       <RegionNames />
                     </div>
-                    <div className="flex items-center gap-4 whitespace-nowrap">
+                    <nav aria-label="Main" className="flex items-center gap-3 whitespace-nowrap sm:gap-4">
+                      <Link
+                        to="/species"
+                        className="text-sm text-stone-600 hover:text-emerald-700 no-underline"
+                      >
+                        Species
+                      </Link>
                       <Link
                         to="/play"
                         className="text-sm text-stone-600 hover:text-emerald-700 no-underline"
@@ -97,15 +104,17 @@ export default function App() {
                         to="/settings"
                         className="text-sm text-stone-600 hover:text-emerald-700 no-underline"
                       >
-                        Settings
+                        <span aria-hidden="true" className="sm:hidden">⚙️</span>
+                        <span className="sr-only sm:not-sr-only">Settings</span>
                       </Link>
-                    </div>
+                    </nav>
                   </div>
                 </header>
                 <UpdateBanner />
                 <main className="max-w-3xl mx-auto px-4 py-6">
                   <Routes>
                     <Route path="/" element={<HomePage />} />
+                    <Route path="/species" element={<SpeciesPage />} />
                     <Route path="/life-list" element={<LifeListPage />} />
                     <Route path="/plant" element={<PlantPage />} />
                     <Route path="/play" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><PlayPage /></Suspense>} />
