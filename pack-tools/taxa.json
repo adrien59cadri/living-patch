@@ -18624,6 +18624,253 @@
         "author": "Willow",
         "source_url": "https://en.wikipedia.org/wiki/Quercus_velutina"
       }
+    },
+    {
+      "id": "plant_indiangrass",
+      "common_name": "Indiangrass",
+      "latin_name": "Sorghastrum nutans",
+      "form": "grass",
+      "ecological_role": "producer",
+      "habitat": [
+        "meadow",
+        "grassland",
+        "field"
+      ],
+      "behavior": [
+        "seed_producer",
+        "drought_tolerant"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Sorghastrum_nutans_Tennessee.jpg",
+        "author": "Mason Brock (Masebrock)",
+        "source_url": "https://en.wikipedia.org/wiki/Sorghastrum_nutans"
+      }
+    },
+    {
+      "id": "plant_switchgrass",
+      "common_name": "Switchgrass",
+      "latin_name": "Panicum virgatum",
+      "form": "grass",
+      "ecological_role": "producer",
+      "habitat": [
+        "meadow",
+        "grassland",
+        "field",
+        "wet_meadow"
+      ],
+      "behavior": [
+        "seed_producer",
+        "drought_tolerant"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Panicum_virgatum.jpg",
+        "author": "Warren Gretz, DOE/NREL",
+        "source_url": "https://en.wikipedia.org/wiki/Panicum_virgatum"
+      }
+    },
+    {
+      "id": "plant_purpletop",
+      "common_name": "Purpletop",
+      "latin_name": "Tridens flavus",
+      "form": "grass",
+      "ecological_role": "producer",
+      "habitat": [
+        "meadow",
+        "grassland",
+        "field",
+        "roadside"
+      ],
+      "behavior": [
+        "seed_producer",
+        "drought_tolerant"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Tridens_flavus.jpg",
+        "author": "Mason Brock (Masebrock)",
+        "source_url": "https://en.wikipedia.org/wiki/Tridens_flavus"
+      }
+    },
+    {
+      "id": "plant_black-eyed-susan",
+      "common_name": "Black-eyed Susan",
+      "latin_name": "Rudbeckia hirta",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "habitat": [
+        "meadow",
+        "field",
+        "roadside",
+        "garden"
+      ],
+      "behavior": [
+        "summer_bloomer",
+        "nectar_source",
+        "seed_producer",
+        "pioneer"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Rudbeckia_hirta_kz03.jpg",
+        "author": "Krzysztof Ziarnek, Kenraiz",
+        "source_url": "https://en.wikipedia.org/wiki/Rudbeckia_hirta"
+      }
+    },
+    {
+      "id": "plant_narrowleaf-mountain-mint",
+      "common_name": "Narrowleaf Mountain Mint",
+      "latin_name": "Pycnanthemum tenuifolium",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "habitat": [
+        "meadow",
+        "field",
+        "grassland"
+      ],
+      "behavior": [
+        "summer_bloomer",
+        "nectar_source",
+        "aromatic",
+        "spreads_by_roots"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Pycnanthemum_tenuifolium_inflorescence_and_upper_cauline_leaves.jpg",
+        "author": "Alex Abair",
+        "source_url": "https://en.wikipedia.org/wiki/Pycnanthemum_tenuifolium"
+      }
+    },
+    {
+      "id": "plant_new-york-ironweed",
+      "common_name": "New York Ironweed",
+      "latin_name": "Vernonia noveboracensis",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "habitat": [
+        "meadow",
+        "wet_meadow",
+        "field"
+      ],
+      "behavior": [
+        "summer_bloomer",
+        "nectar_source",
+        "seed_producer"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Vernonia_noveboracensis_1.JPG",
+        "author": "User:SB_Johnny",
+        "source_url": "https://en.wikipedia.org/wiki/Vernonia_noveboracensis"
+      }
+    },
+    {
+      "id": "plant_partridge-pea",
+      "common_name": "Partridge Pea",
+      "latin_name": "Chamaecrista fasciculata",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "habitat": [
+        "meadow",
+        "field",
+        "roadside"
+      ],
+      "behavior": [
+        "summer_bloomer",
+        "nectar_source",
+        "seed_producer",
+        "pioneer"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Partridge.jpg",
+        "author": "Crazytwoknobs",
+        "source_url": "https://en.wikipedia.org/wiki/Chamaecrista_fasciculata"
+      }
+    },
+    {
+      "id": "plant_common-evening-primrose",
+      "common_name": "Common Evening Primrose",
+      "latin_name": "Oenothera biennis",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "habitat": [
+        "meadow",
+        "field",
+        "roadside"
+      ],
+      "behavior": [
+        "summer_bloomer",
+        "nectar_source",
+        "seed_producer",
+        "pioneer"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Oenothera_biennis%2C_Vic-la-Gardiole_01.jpg",
+        "author": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Oenothera_biennis"
+      }
+    },
+    {
+      "id": "plant_oxeye-sunflower",
+      "common_name": "Oxeye Sunflower",
+      "latin_name": "Heliopsis helianthoides",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "habitat": [
+        "meadow",
+        "field",
+        "woodland"
+      ],
+      "behavior": [
+        "summer_bloomer",
+        "nectar_source",
+        "seed_producer"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Heliopsis_July_2011-2.jpg",
+        "author": "Alvesgaspar",
+        "source_url": "https://en.wikipedia.org/wiki/Heliopsis_helianthoides"
+      }
     }
   ]
 }

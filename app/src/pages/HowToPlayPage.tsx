@@ -174,12 +174,13 @@ export default function HowToPlayPage() {
           <li>Each game has its own pile, drawn from the species recorded in that place: about {DECK_SIZE} for a daily patch, {LONG_DECK_SIZE} for a long game. Every animal in it has something in the pile to live on.</li>
           <li>Plants and plant eaters tend to come first, hunters later. Most are well known, with a few to discover.</li>
           <li>You see {ROW_SIZE} cards. When you add one, the next from the pile takes its place. If you could add fewer than {MIN_CHOICES}, the game looks further down the pile for one you can.</li>
+          <li>In a long game, one of them is always a plant while any are left in the pile. In the Meadow, grasses and wildflowers come before trees and shrubs.</li>
           <li>When the first two cards can be added and one further along can't yet, that one is shown second, so you see it coming.</li>
           <li><strong>What could come</strong>, above the cards, shows what is left in the pile of this chapter. It names what is one step away, and only counts the rest. The order of the pile stays hidden.</li>
           <li><strong>Swap all</strong> costs {SWAP_COST} and replaces the whole row. The old cards go under the pile and come round again.</li>
           <li><strong>Help is near.</strong> In a long game, the next cards hold a hunter for what runs wild, if one can live here. At the Beaver pond they also hold a beaver, and food for it until it has three kinds.</li>
           <li><strong>🎯 Counts for a goal</strong> on a card means it brings a goal of this chapter closer.</li>
-          <li>In a long game, one card makes way for a new one after each turn in which you add nothing. The card says so. A species you lose goes back under the pile.</li>
+          <li>In a long game, one card, usually the one there longest, makes way for a new one after each turn in which you add nothing. The card says so. A species you lose goes back under the pile.</li>
         </List>
       </Part>
 

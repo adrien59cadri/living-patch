@@ -98,6 +98,10 @@ export const POND_PLANTS = 14;
 const MIN_PLANTS = 20;
 /** Plants that only come with the third chapter, on top of the cards (rules 14) */
 const LATER_PLANTS = 10;
+/** Since rules 15 a field is dealt at least this many kinds of grass and wildflowers, or trees and animals fill the cards */
+const FIELD_PLANTS = 10;
+/** And no more than this many trees and shrubs are on offer at once, while there is something else */
+const MOST_WOODY = 2;
 /** How much less often food from another kind of land is dealt */
 const AWAY_ODDS = 3;
 /** Playable cards the row should offer whenever the deck still has them */
@@ -691,6 +695,9 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   builders.forEach(choose);
   if (isBehindDam && isLong && version >= 10) {
     knownFirst([...plants].filter(id => !chosen.has(id) && atHomeAt(byId.get(id)!, POND))).slice(0, POND_PLANTS).forEach(choose);
+  }
+  if (isField && isLong && version >= 15) {
+    knownFirst([...plants].filter(id => !chosen.has(id) && isOpenLife(byId.get(id)!))).slice(0, FIELD_PLANTS).forEach(choose);
   }
   for (const { targets, pest } of coming) {
     knownFirst(targets).slice(0, 3).forEach(choose);
@@ -1720,11 +1727,23 @@ function drawCards(board: Board, state: GameState, kept: string[], pile: string[
   }
   // Since rules 9, only one card at a time may be for ground this is not, or the row can fill with them
   const suits = (id: string) => groundNote(board, state, id) === null;
+  // Since rules 15 a plant is always among the cards while there are any: only plants let new animals in and keep them fed
+  const isPlant = (id: string) => !board.needs.has(id);
+  const isTall = (id: string) => isWoody(board.speciesById.get(id)!);
+  const isSince15 = !!state.long && (board.rules ?? 1) >= 15 && !board.animalsCome;
+  if (isSince15 && count > 0 && !kept.some(isPlant)) {
+    const plants = pile.filter(isPlant);
+    const fitting = plants.filter(suits);
+    // On a field what grows with the grass comes first
+    const plant = (state.woody === undefined ? undefined : fitting.find(id => !isTall(id))) ?? fitting[0] ?? plants[0];
+    if (plant) drawn.push(plant);
+  }
   while (drawn.length < count) {
     const all = pile.filter(id => !drawn.includes(id));
     if (all.length === 0) break;
     let left = all;
     if (isLasting(board) && [...kept, ...drawn].some(id => !suits(id)) && left.some(suits)) left = left.filter(suits);
+    if (isSince15 && state.woody !== undefined && [...kept, ...drawn].filter(isTall).length >= MOST_WOODY && left.some(id => !isTall(id))) left = left.filter(id => !isTall(id));
     const missing = MIN_CHOICES - [...kept, ...drawn].filter(playable).length;
     // A real choice comes before the ground
     const reach = missing >= count - drawn.length ? left.find(playable) ?? all.find(playable) : undefined;
@@ -1740,8 +1759,9 @@ export function movesOnNext(board: Board, state: GameState): string | null {
   const { wish } = state.long;
   const answers = answersFor(board, state).flat();
   const free = state.row.filter(id => (wish.kind !== 'bring' || id !== wish.id) && !(answers.includes(id) && canLive(board, state, id)));
-  // One that does not like the ground makes way before one that does
-  return (isLasting(board) ? free.find(id => groundNote(board, state, id) !== null) : undefined) ?? free[0] ?? null;
+  // One that does not like the ground makes way before one that does. Not since rules 15: that was the same place
+  // each turn, often the plant's, and the rest of the row stayed for good. Now the one there longest goes
+  return (isLasting(board) && board.rules! < 15 ? free.find(id => groundNote(board, state, id) !== null) : undefined) ?? free[0] ?? null;
 }
 
 /** Without this, a row of cards nobody wants would stay the same for good */

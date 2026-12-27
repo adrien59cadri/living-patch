@@ -58,7 +58,7 @@ test.describe('Species detail page — Monarch Butterfly', () => {
 
   test('habitat neighbors section shows plants category', async ({ page }) => {
     await page.goto(MONARCH_URL);
-    await expect(page.getByText('Plants')).toBeVisible();
+    await expect(page.getByRole('link', { name: /Plants \(\d+\)/ })).toBeVisible();
   });
 
   test('Log Sighting button is present and enabled', async ({ page }) => {

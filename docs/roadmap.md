@@ -2,6 +2,14 @@
 
 ## Planned Features (Next Priority)
 
+### A home page (idea from Adrien, December 2026)
+The app opens on the species list, and nothing says there is a game. It has two sides, and the first page should show both:
+- **Explore**, like Merlin: find a species, see what it depends on, keep a life list, choose what to plant
+- **Play**: today's patch, the long games and the map of places
+- **For someone who has been here before**, it picks up where they were: "Meadow, turn 12", life list count, today's patch if not played yet
+- The two sides feed each other: a card in the game opens the species' page, and a species' page could say where in the game it lives
+- The species list moves to its own address. Old links with filters must keep working
+
 ### 1. Plant Trait Expansion: Allergen & Reproduction Info
 Extend plant species data with human health and reproduction information:
 - Add allergen classification (highly allergenic, mildly allergenic, non-allergenic)

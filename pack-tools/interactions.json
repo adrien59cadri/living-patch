@@ -29010,6 +29010,326 @@
           "quote": "mostly herbivorous animals that feed on tubers, roots, seeds, leaves, and nuts."
         }
       ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "insect_grasshopper",
+      "targets": [
+        "plant_indiangrass"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Grasshoppers feed on the leaves.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Sorghastrum nutans, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/sorghastrum-nutans/",
+          "quote": "Preferred food source for various grasshopper species."
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_song-sparrow",
+      "targets": [
+        "plant_indiangrass"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Songbirds eat the seeds in fall and winter.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Sorghastrum nutans, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/sorghastrum-nutans/",
+          "quote": "Seeds are eaten by songbirds and small mammals."
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "mammal_white-footed-mouse",
+      "targets": [
+        "plant_indiangrass"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Small mammals eat the seeds.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Sorghastrum nutans, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/sorghastrum-nutans/",
+          "quote": "Seeds are eaten by songbirds and small mammals."
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_dark-eyed-junco",
+      "targets": [
+        "plant_switchgrass"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Songbirds eat the seeds in winter.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Panicum virgatum, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/panicum-virgatum/",
+          "quote": "Seeds are eaten by songbirds and small mammals in the winter."
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_song-sparrow",
+      "targets": [
+        "plant_switchgrass"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Songbirds eat the seeds in winter.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Panicum virgatum, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/panicum-virgatum/",
+          "quote": "Seeds are eaten by songbirds and small mammals in the winter."
+        }
+      ]
+    },
+    {
+      "verb": "raises_young_on",
+      "source": "insect_zabulon-skipper",
+      "targets": [
+        "plant_purpletop"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "The caterpillars feed on the leaves.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Purpletop (Tridens flavus), Illinois Wildflowers",
+          "url": "https://www.illinoiswildflowers.info/grasses/plants/purpletop.htm",
+          "quote": "The caterpillars of several skippers feed on the foliage of Purpletop, including Poanes hobomok (Hobomok Skipper), Poanes zabulon (Zabulon Skipper)"
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_american-goldfinch",
+      "targets": [
+        "plant_black-eyed-susan"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Goldfinches pick the seeds from the dry flower heads.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Rudbeckia hirta, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/rudbeckia-hirta/",
+          "quote": "American goldfinches, eat the seeds in the fall."
+        }
+      ]
+    },
+    {
+      "verb": "pollinates",
+      "source": "insect_native-bumble-bees",
+      "targets": [
+        "plant_narrowleaf-mountain-mint"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Bumble bees crowd the small flowers in summer.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Pycnanthemum tenuifolium, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/pycnanthemum-tenuifolium/",
+          "quote": "they attract native bees, bumblebees and honey bees."
+        }
+      ]
+    },
+    {
+      "verb": "sips_nectar",
+      "source": "insect_eastern-tiger-swallowtail",
+      "targets": [
+        "plant_narrowleaf-mountain-mint"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Butterflies drink the nectar.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Pycnanthemum tenuifolium, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/pycnanthemum-tenuifolium/",
+          "quote": "This plant attracts bees, butterflies and other pollinators including native sweat bees."
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_american-goldfinch",
+      "targets": [
+        "plant_new-york-ironweed"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Songbirds eat the seeds.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Vernonia noveboracensis, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/vernonia-noveboracensis/",
+          "quote": "Songbirds eat the seeds."
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_wild-turkey",
+      "targets": [
+        "plant_partridge-pea"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Turkeys eat the seeds.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Chamaecrista fasciculata, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/chamaecrista-fasciculata/",
+          "quote": "seeds are consumed by songbirds, quail and wild turkeys."
+        }
+      ]
+    },
+    {
+      "verb": "pollinates",
+      "source": "insect_native-bumble-bees",
+      "targets": [
+        "plant_partridge-pea"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Bees with long tongues visit the flowers.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Partridge Pea (Chamaecrista fasciculata), Illinois Wildflowers",
+          "url": "https://www.illinoiswildflowers.info/prairie/plantx/part_peax.htm",
+          "quote": "Long-tongued bees are responsible for pollination of the flowers, which includes such visitors as honeybees, bumblebees"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "mammal_white-tailed-deer",
+      "targets": [
+        "plant_partridge-pea"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Deer browse the leaves.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Chamaecrista fasciculata, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/chamaecrista-fasciculata/",
+          "quote": "Deer browse the foliage."
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_american-goldfinch",
+      "targets": [
+        "plant_common-evening-primrose"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Birds come for the seeds.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Oenothera biennis, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/oenothera-biennis/",
+          "quote": "Seeds attract birds."
+        }
+      ]
+    },
+    {
+      "verb": "pollinates",
+      "source": "insect_native-bumble-bees",
+      "targets": [
+        "plant_oxeye-sunflower"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Bees visit the flowers.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Heliopsis helianthoides, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/heliopsis-helianthoides/",
+          "quote": "Its flowers are attractive to bees, butterflies and other pollinators."
+        }
+      ]
+    },
+    {
+      "verb": "sips_nectar",
+      "source": "insect_monarch-butterfly",
+      "targets": [
+        "plant_oxeye-sunflower"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Butterflies drink the nectar.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Heliopsis helianthoides, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/heliopsis-helianthoides/",
+          "quote": "Its flowers are attractive to bees, butterflies and other pollinators."
+        }
+      ]
     }
   ]
 }

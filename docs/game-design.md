@@ -14,6 +14,16 @@ An animal used to be blocked or fine: one food of any kind let it in for good.
 - Not in daily patches, in games from before, for what comes from next door, or in "Let them come", where the player does not choose who comes.
 - Played by a script, 8 games in each place: 3 to 15% of the animals added were at risk. Taking the chance did better than never taking it in Pennypack, and about as well elsewhere. Chapters end 0 to 5 turns later than under rules 14. These are game rules, not measurements.
 
+## A plant among the cards (`LONG_RULES` 15)
+
+A player's Meadow (long-7j4db, 101 turns) offered nothing but animals on 70 of the 73 turns that had cards. The pile began with 50 animals and 19 plants, 13 of those trees or shrubs.
+
+- **One plant is always on offer** while the pile has any, and one that suits the ground if possible (`drawCards`). Before, 46 to 74% of the turns in simulated games had only animals. Now 0 to 3%
+- **In the Meadow** at least 10 kinds of grass and wildflowers are dealt (`FIELD_PLANTS`). They come before trees, and at most 2 trees or shrubs are on offer at once (`MOST_WOODY`)
+- **Nine plants were added to the Meadow**, three of them grasses. It had one
+- **The card there longest makes way** when a turn passes with none added. Before, it was the one that did not suit the ground. That would now often be the plant, and the others would stay for good: a player who took no risks finished 2 Meadows of 8
+- Not in daily patches, in games from before, or in "Let them come", where all cards are plants
+
 ## Seeing what is coming
 
 Players only saw cards they could use, so needs rarely shaped a plan. Two changes to the view, none to dealing:

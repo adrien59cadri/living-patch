@@ -48,7 +48,7 @@ describe('the meadow', () => {
   });
 
   it('can be mown in part without harm, or all at once at a price', () => {
-    const state = { ...withThese(start, { [BLUESTEM]: 8, 'insect_monarch-butterfly': 8 }), woody: THICKET, effort: 50 };
+    const state = { ...withThese(start, { [BLUESTEM]: 8, 'plant_common-milkweed': 8, 'insect_monarch-butterfly': 8 }), woody: THICKET, effort: 50 };
     const part = play(board, state, { type: 'mow_part' });
     expect(part.woody).toBe(1);
     expect(part.count).toEqual(state.count);

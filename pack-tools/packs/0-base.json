@@ -1905,6 +1905,42 @@
           "id": "mammal_woodland-vole",
           "familiarity": "discovery",
           "functional_description": "Small, short-tailed vole of the woods. It lives just under the leaves, in shallow tunnels, and eats roots, bulbs, seeds and nuts."
+        },
+        {
+          "id": "plant_indiangrass",
+          "functional_description": "Tall native grass of old meadows, golden in fall. It stands through winter, when birds and small mammals shelter in it and eat the seeds."
+        },
+        {
+          "id": "plant_switchgrass",
+          "functional_description": "Native grass that grows in big clumps and stays upright in winter. Its seeds feed birds when little else is left."
+        },
+        {
+          "id": "plant_purpletop",
+          "functional_description": "Native grass with loose, purple seed heads that feel oily. Caterpillars of several skipper butterflies live on its leaves."
+        },
+        {
+          "id": "plant_black-eyed-susan",
+          "functional_description": "Yellow flower with a dark center, among the first to bloom in a new meadow. Goldfinches eat the seeds in fall."
+        },
+        {
+          "id": "plant_narrowleaf-mountain-mint",
+          "functional_description": "Native mint with small white flowers that hum with bees and butterflies in summer."
+        },
+        {
+          "id": "plant_new-york-ironweed",
+          "functional_description": "Tall wildflower with deep purple blooms in late summer. Songbirds eat the seeds, and some bees nest in the dead stems."
+        },
+        {
+          "id": "plant_partridge-pea",
+          "functional_description": "Yellow wildflower that lives a single year and comes back from seed on bare ground. Turkeys and quail eat the seeds."
+        },
+        {
+          "id": "plant_common-evening-primrose",
+          "functional_description": "Its yellow flowers open in the evening for moths. It moves in quickly where the ground was disturbed, and birds come for the seeds."
+        },
+        {
+          "id": "plant_oxeye-sunflower",
+          "functional_description": "Sunny native wildflower that blooms for much of the summer. Bees and butterflies visit it, and birds may eat the seeds."
         }
       ],
       "taxonomic_groups": [
@@ -3181,11 +3217,36 @@
         "bird_common-nighthawk",
         "bird_brown-thrasher",
         "plant_american-elderberry",
-        "amphibian_fowlers-toad"
+        "amphibian_fowlers-toad",
+        "plant_indiangrass",
+        "plant_switchgrass",
+        "plant_purpletop",
+        "plant_black-eyed-susan",
+        "plant_narrowleaf-mountain-mint",
+        "plant_new-york-ironweed",
+        "plant_partridge-pea",
+        "plant_common-evening-primrose",
+        "plant_oxeye-sunflower"
       ],
       "map_spot": [
         1,
         0
+      ],
+      "added": [
+        {
+          "rules": 15,
+          "species": [
+            "plant_indiangrass",
+            "plant_switchgrass",
+            "plant_purpletop",
+            "plant_black-eyed-susan",
+            "plant_narrowleaf-mountain-mint",
+            "plant_new-york-ironweed",
+            "plant_partridge-pea",
+            "plant_common-evening-primrose",
+            "plant_oxeye-sunflower"
+          ]
+        }
       ]
     }
   ],
