@@ -13,7 +13,7 @@ const encode = ({ moves, ...rest }: GameCode) => JSON.stringify({ ...rest, moves
 
 /** One letter for each move. A species follows as its place among those it could be, so two letters are enough */
 const LETTERS: Record<Move['type'], string> = {
-  add: 'a', pull: 'p', fence: 'f', box: 'b', swap: 's', cull: 'c', wall: 'w', hunt: 'h', volunteer: 'v', protect: 'r', dam: 'd', drain: 'n', pond: 'o', crew: 't', deer_fence: 'x', nursery: 'y', wish: 'i', goOn: 'g', end: 'e', seed: 'j',
+  add: 'a', pull: 'p', fence: 'f', box: 'b', swap: 's', cull: 'c', wall: 'w', hunt: 'h', volunteer: 'v', protect: 'r', dam: 'd', drain: 'n', pond: 'o', crew: 't', deer_fence: 'x', nursery: 'y', wish: 'i', goOn: 'g', end: 'e', seed: 'j', mow: 'm', mow_part: 'l', mow_plan: 'k',
 };
 const SHORT_MARK = 'Short code: ';
 /** The species a move can be about, always in the same order at that point of the game */
@@ -82,7 +82,7 @@ export function debugLogOf(board: Board, state: GameState, code: GameCode): stri
   return [
     logOf(board, movesOf(board, code.moves)),
     '',
-    `Now: turn ${state.turn + 1}, effort ${state.effort} (+${incomeOf(board, state)} a turn), ${state.herd} deer, ${state.patch.length} species, ${state.deck.length} cards in the pile${state.water === undefined ? '' : `, water ${state.water} of 3`}`,
+    `Now: turn ${state.turn + 1}, effort ${state.effort} (+${incomeOf(board, state)} a turn), ${state.herd} deer, ${state.patch.length} species, ${state.deck.length} cards in the pile${state.water === undefined ? '' : `, water ${state.water} of 3`}${state.woody === undefined ? '' : `, trees ${state.woody} of 3`}`,
     `Next setback: ${setback.name}, turn ${strikes}${state.isProtected ? ', protected' : ''}`,
     `Invaders: ${list(Object.entries(state.cover).map(([id, n]) => `${nameOf(board, id)} ${n}`))}`,
     ...(wish ? [`Wish: ${wish.text}, ${wish.progress}`] : []),

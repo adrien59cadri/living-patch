@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
-import { goalsNow } from '../chapters';
+import { HANDS_OFF, goalsNow } from '../chapters';
 import { longGameIn, wildGameIn } from '../decks';
 import { CREW_COST, NEW_WISH_COST, NURSERY_GROWS, canDo, countOf, eatenNext, hasGround, isAtHome, isOver, isWet, play, priceOf, replay, startGame, unmetNeeds } from '../game';
 import type { Board, GameState, Move } from '../game';
@@ -78,16 +78,28 @@ describe('chapters with goals', () => {
     expect(water(dammed)).toBe(true);
   });
 
+  it('do not count pulling weeds as help once trained volunteers would do it, from rules 14', () => {
+    for (const [rules, turns] of [[14, 2], [13, 0]] as const) {
+      const board = longGameIn(decks[0], species, symbiosis, 'a', rules)!;
+      const start = startGame(board);
+      const weed = board.invaders[0].species.id;
+      const last: GameState = { ...start, effort: 50, herd: 0, long: { ...start.long!, chapter: 4, wentOn: true, began: 0, speciesBefore: 4, hasCrew: true } };
+      const waited = play(board, last, end);
+      const pulled = play(board, { ...waited, cover: { [weed]: 1 } }, { type: 'pull', id: weed });
+      expect(goalsNow(board, play(board, pulled, end))[1].progress).toBe(`${turns} of ${rules === 14 ? HANDS_OFF : 10}`);
+    }
+  });
+
   it('count the turns without help from the last thing the player did', () => {
     const board = boards[0];
     const start = startGame(board);
     const last: GameState = { ...start, effort: 50, long: { ...start.long!, chapter: 4, wentOn: true, began: 0, speciesBefore: 4 } };
     const turns = (state: GameState) => goalsNow(board, state)[1].progress;
     const waited = play(board, play(board, last, end), end);
-    expect(turns(waited)).toBe('2 of 10');
+    expect(turns(waited)).toBe(`2 of ${HANDS_OFF}`);
     const helped = play(board, waited, { type: 'volunteer' });
-    expect(turns(play(board, helped, end))).toBe('0 of 10');
-    expect(turns(play(board, play(board, helped, end), end))).toBe('1 of 10');
+    expect(turns(play(board, helped, end))).toBe(`0 of ${HANDS_OFF}`);
+    expect(turns(play(board, play(board, helped, end), end))).toBe(`1 of ${HANDS_OFF}`);
   });
 
   it('offer a deer fence and a nursery from the third', () => {

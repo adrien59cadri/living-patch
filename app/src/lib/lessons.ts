@@ -2,7 +2,7 @@
  * What is real behind each part of the game, for those who want to know. Every fact has a source that was
  * checked, and every lesson says what the game makes up. Shown only when asked for.
  */
-export type LessonId = 'deer' | 'invasive' | 'pest' | 'runaway' | 'flood' | 'drought' | 'dam_break' | 'dry_year' | 'blight' | 'volunteers' | 'neighbors' | 'patches' | 'pond' | 'dam' | 'boxes' | 'keystone' | 'foodweb';
+export type LessonId = 'deer' | 'invasive' | 'pest' | 'runaway' | 'flood' | 'drought' | 'dam_break' | 'dry_year' | 'blight' | 'volunteers' | 'neighbors' | 'patches' | 'meadow' | 'pond' | 'dam' | 'boxes' | 'keystone' | 'foodweb';
 
 export interface Lesson {
   icon: string;
@@ -168,6 +168,22 @@ export const LESSONS: Record<LessonId, Lesson> = {
     sources: [
       { title: 'University of Wisconsin: habitat corridors over 18 years', url: 'https://news.wisc.edu/?p=64037' },
       { title: 'Bureau of Land Management: Seeds of Success, quick guide', url: 'https://www.blm.gov/sites/default/files/docs/2026-03/SOS_Protocol_Quick_Guide_And_Glossary_2026.pdf' },
+    ],
+  },
+  meadow: {
+    icon: '🌾',
+    title: 'Why a meadow does not stay a meadow',
+    real: [
+      'Without mowing or another disturbance, shrubs and trees take over grassland in Pennsylvania, and its wildlife makes way for that of the woods.',
+      'The Pennsylvania Game Commission advises to mow a third of a field each year, so that each part is cut every third year, and to wait until mid August, after the nesting season. Mowing earlier destroys nests and kills young animals.',
+      'Voles hold trees back too. In a study with fenced plots, nearly all tree seedlings were eaten where meadow voles were many. In small clearings without grass over them, they ate few.',
+      'Deer also slow the trees down, but in a study at Cornell they ate the native plants with them.',
+    ],
+    game: 'A few turns stand for years. Six voles for half the speed is a game rule, and so is what mowing everything at once costs. Fire also keeps meadows open, but is left out here.',
+    sources: [
+      { title: 'Pennsylvania Game Commission: mowing and wildlife', url: 'https://www.pa.gov/agencies/pgc/habitat-management/landowner-assistance/improving-habitat-for-wildlife/mowing-and-wildlife' },
+      { title: 'Ostfeld and Canham, 1993: voles and tree seedlings', url: 'https://doi.org/10.2307/1939937' },
+      { title: 'DiTommaso and others, 2014: deer delay succession', url: 'https://doi.org/10.1371/journal.pone.0091155' },
     ],
   },
   neighbors: {

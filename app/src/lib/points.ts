@@ -1,6 +1,7 @@
 import { WATER } from './water';
+import { GROWTH } from './growth';
 import {
-  DAM_HOLDS, HOLES_HOLD, isWet,
+  DAM_HOLDS, HOLES_HOLD, hurtByMowing, isWet,
   COVER_POINTS, HELD_BONUS, HUNT_KEEPS, NURSERY_GROWS, WALL_TURNS, KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, STEP_POINTS, THREATENED_BONUS, THRIVING_AT, THRIVING_BONUS, WISH_BONUS,
   appetiteOf, countOf, foodChains, incomeOf, isOver, isThreatened, isThriving, linksOf, nameOf, pillarsOf, play, scoreOf, setbackOf, startGame, unlockedBy, wishOf,
 } from './game';
@@ -148,6 +149,9 @@ function noteOn(board: Board, before: GameState, after: GameState, move: Move): 
     case 'hunt': return `The hunt takes deer every turn until ${HUNT_KEEPS} are left`;
     case 'volunteer': return `You now gain ${incomeOf(board, after)} effort a turn`;
     case 'protect': return setbackOf(board, before).setback.protect!.done.replace(/\.$/, '');
+    case 'mow_part': return `A third of the field was cut. ${GROWTH[after.woody!].name} now`;
+    case 'mow': return `The whole field was cut at once. ${listed(hurtByMowing(board, before).map(id => nameOf(board, id))) ?? 'Nothing'} lost half`;
+    case 'mow_plan': return 'A third is mown each year in late summer, after the nesting season';
     case 'drain': return `This is now a ${WATER[after.water!].name.toLowerCase()}`;
     case 'dam': return after.water !== undefined ? `This is now a ${WATER[after.water].name.toLowerCase()}` : isWet(before) ? `The dam holds for ${DAM_HOLDS} more turns` : `The ground gets wet. Plants of dry ground have less room, and life of wet ground feels at home`;
     case 'pond': return `Pond life feels at home now${board.pondLife!.length > 0 ? `, and ${board.pondLife!.length} new species are among your cards` : ''}`;
@@ -197,6 +201,9 @@ function titleOf(board: Board, move: Move, before: GameState): string {
     case 'hunt': return 'Arranged a yearly hunt';
     case 'volunteer': return 'Invited volunteers';
     case 'protect': return setbackOf(board, before).setback.protect!.label;
+    case 'mow_part': return 'Mowed a third of the field';
+    case 'mow': return 'Mowed the whole field';
+    case 'mow_plan': return 'Planned mowing by thirds';
     case 'drain': return 'Let some water out';
     case 'dam': return before.water !== undefined ? 'Raised the water' : isWet(before) ? 'Mended the dam' : 'Dammed the creek';
     case 'pond': return 'Dug a pond';

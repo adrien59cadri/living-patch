@@ -1,6 +1,6 @@
 import type { Deck, Path, Species, Symbiosis } from '../types';
 import type { Way } from '../../../pack-tools/lib/vocabulary';
-import { longGameIn } from './decks';
+import { longGameIn, wildGameIn } from './decks';
 import { MOST_SEEDS, THRIVING_AT, canHelp, countOf, linksOf, wayOf } from './game';
 import type { Board, GameState, Help } from './game';
 import type { LongGame } from './gameStorage';
@@ -18,10 +18,11 @@ interface Data { species: Species[]; symbiosis: Symbiosis[] }
 export interface Patch { deck: Deck; board: Board; state: GameState }
 
 /** A saved long game as it stands now, or null when it no longer plays */
-export function patchOf(deck: Deck, { species, symbiosis }: Data, saved: LongGame | null): Patch | null {
+export function patchOf(deck: Deck, { species, symbiosis }: Data, saved: LongGame | null, isWild = false): Patch | null {
   if (!saved) return null;
   const rules = saved.rules ?? 1;
-  const board = longGameIn(deck, species, symbiosis, saved.seed, rules, rules, saved.help);
+  const board = isWild ? wildGameIn(deck, species, symbiosis, saved.seed, rules, saved.help)
+    : longGameIn(deck, species, symbiosis, saved.seed, rules, rules, saved.help);
   const line = board && timelineOf(board, saved.moves);
   return line ? { deck, board, state: stateAt(line) } : null;
 }

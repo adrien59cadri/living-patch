@@ -358,13 +358,18 @@ export default function PlayPage() {
     const saved = readLong(shelfId);
     if (!saved || (longSeed && longSeed !== saved.seed)) return build(place, species, symbiosis, longSeed ?? newSeed());
     const rules = saved.rules ?? 1;
-    return mode === 'wild' ? wildGameIn(place, species, symbiosis, saved.seed, rules) : longGameIn(place, species, symbiosis, saved.seed, rules, rules, saved.help);
+    return mode === 'wild' ? wildGameIn(place, species, symbiosis, saved.seed, rules, saved.help) : longGameIn(place, species, symbiosis, saved.seed, rules, rules, saved.help);
   }, [place, shelfId, species, symbiosis, mode, isLong, longSeed]);
-  const connected = useMemo(() => (place && mode === 'long' ? connectedTo(place.id, paths, decks) : []), [place, paths, decks, mode]);
+  const connected = useMemo(() => (place && mode !== 'day' ? connectedTo(place.id, paths, decks) : []), [place, paths, decks, mode]);
   /** What the player's other patches could give a new game here. Their games are played back for it, so only when asked */
   const offers = () => connected.flatMap(({ deck, by }) => {
-    const patch = patchOf(deck, { species, symbiosis }, readLong(deck.id));
-    return (patch && helpFrom(patch, place, by)) ?? [];
+    // The patch it was played in the same way comes first. Only one of the two is offered
+    const [first, second] = [false, true].sort((a, b) => Number(b === (mode === 'wild')) - Number(a === (mode === 'wild')))
+      .map(isWild => () => {
+        const patch = patchOf(deck, { species, symbiosis }, readLong(isWild ? `${deck.id}/wild` : deck.id), isWild);
+        return patch && helpFrom(patch, place, by);
+      });
+    return first() ?? second() ?? [];
   });
   const startLong = (help?: Help) => {
     const seed = newSeed();

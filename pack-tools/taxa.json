@@ -3857,6 +3857,10 @@
         "title": "Penn State Extension: voles",
         "url": "https://extension.psu.edu/voles",
         "quote": "Extremely high vole densities sometimes can occur during population irruptions."
+      },
+      "eats_seedlings": {
+        "title": "Ostfeld & Canham 1993, Ecology: meadow voles and tree seedlings in old fields",
+        "url": "https://doi.org/10.2307/1939937"
       }
     },
     {

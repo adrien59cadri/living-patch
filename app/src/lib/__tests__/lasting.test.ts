@@ -8,7 +8,7 @@ const { species, symbiosis, decks } = buildIndexes([basePack]);
 const board = longGameIn(decks.find(d => d.id === 'pennypack')!, species, symbiosis, 'a')!;
 const older = longGameIn(decks.find(d => d.id === 'pennypack')!, species, symbiosis, 'a', 8)!;
 const end = { type: 'end' } as const;
-const PLANTS = board.deck.concat(board.start).filter(id => board.speciesById.get(id)!.form !== undefined && !board.needs.has(id));
+const PLANTS = board.deck.concat(board.start, board.chapters!.flatMap(c => c.brings)).filter(id => board.speciesById.get(id)!.form !== undefined && !board.needs.has(id));
 
 const rich = (b: Board, patch = b.start): GameState => {
   const start = startGame(b);

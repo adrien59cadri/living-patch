@@ -136,6 +136,8 @@ export const TaxonSchema = z
     arrives: EvidenceSchema.extend({ by: z.enum(WAYS) }).strict().optional(),
     /** The source that says it takes nest boxes. For those that nest in holes they don't make, so not for woodpeckers */
     nest_boxes: EvidenceSchema.optional(),
+    /** The source that says it eats enough tree seedlings to slow the trees that grow into a meadow */
+    eats_seedlings: EvidenceSchema.optional(),
   })
   .strict();
 
@@ -293,7 +295,8 @@ export const DeckSchema = z
     /** The animal that multiplies and eats the plants. It is not a card. */
     grazer: TaxonId,
     species: z.array(TaxonId).min(1),
-    old_links: OldLinksSchema.optional(),
+    /** One entry for each time links changed */
+    old_links: z.array(OldLinksSchema).min(1).optional(),
     /** Places next to this one, and the species that come over from them by themselves, without a card. Each needs `arrives` */
     neighbors: z.array(z.object({ name: z.string().min(1), icon: z.string().min(1), species: z.array(TaxonId).min(1) }).strict()).min(1).optional(),
     /** Species added since long games began. A game saved with rules before `rules` is dealt without them */

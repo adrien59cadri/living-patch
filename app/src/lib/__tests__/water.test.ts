@@ -42,7 +42,7 @@ describe('the ground', () => {
   it('leaves less room for what it does not suit, and says so on the card', () => {
     const state = withThese([MILKWEED]);
     expect(roomFor(board, state, MILKWEED)).toBe(ROOM_TOO_WET);
-    expect(groundNote(board, state, MILKWEED)).toBe('Likes it drier');
+    expect(groundNote(board, state, MILKWEED)).toBe('Grows higher up the bank');
     expect(groundNote(board, { water: MARSH }, LILY)).toBe('Likes it wetter');
     expect(groundNote(board, { water: MEADOW }, LILY)).toBe('Needs more water');
     expect(canLive(board, { ...state, water: MEADOW }, LILY)).toBe(false);

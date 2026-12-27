@@ -1,5 +1,6 @@
 import { MEADOW, POND, WATER } from '../../lib/water';
-import { MOST_SEEDS, SEED_COST, THRIVING_AT, canHelp, fromWhere, leftDry, BEAVERS_DAM, BITE, damBuilders, likesDryGround, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, pondCost, RUNAWAY_BITE, wantBox, damKeepers, comersOf, neighborOf, hasFawnHunter, isLasting, isMixed, plantKinds, MIX_KINDS } from '../../lib/game';
+import { GROWTH, THICKET, VOLES_HOLD } from '../../lib/growth';
+import { closesNext, hurtByMowing, leftShaded, seedlingEaters, MOST_SEEDS, SEED_COST, THRIVING_AT, canHelp, fromWhere, leftDry, BEAVERS_DAM, BITE, damBuilders, likesDryGround, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, pondCost, RUNAWAY_BITE, wantBox, damKeepers, comersOf, neighborOf, hasFawnHunter, isLasting, isMixed, plantKinds, MIX_KINDS } from '../../lib/game';
 import { ACTION_STYLE } from './actionStyle';
 import { lackWords } from './lackWords';
 import { LearnMore } from './LearnMore';
@@ -227,6 +228,33 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean): Tile[] 
         ...(priceOf(board, state, { type: 'dam' }) !== null ? [{ label: 'Raise the water', move: { type: 'dam' } as const }] : []),
         ...(priceOf(board, state, { type: 'drain' }) !== null ? [{ label: 'Let some out', move: { type: 'drain' } as const }] : []),
       ],
+    });
+  }
+  if (state.woody !== undefined) {
+    const { woody } = state;
+    const closes = closesNext(board, state);
+    const gone = closes !== null ? leftShaded(board, state, woody + 1).length : 0;
+    const voles = seedlingEaters(board, state);
+    const hurt = hurtByMowing(board, state).length;
+    // What this place is about, so it comes before the rest
+    tiles.unshift({
+      key: 'growth',
+      lesson: 'meadow',
+      icon: GROWTH[woody].icon,
+      title: GROWTH[woody].name,
+      text: state.long?.hasMowing ? 'A third is mown each year, so it stays open'
+        : closes === null ? 'Trees have taken over. Mow to begin again' : `Shrubs and trees close in ${inTurns(closes)}`,
+      note: [
+        gone > 0 ? `${gone} species of open land would go` : null,
+        state.long?.hasMowing || woody >= THICKET ? null : voles >= VOLES_HOLD ? 'Your voles eat tree seedlings, so it takes twice as long' : `${VOLES_HOLD} meadow voles would slow them down${voles > 0 ? `. You have ${voles}` : ''}`,
+        priceOf(board, state, { type: 'mow' }) !== null && hurt > 0 ? `Mowing all of it halves ${hurt} species` : null,
+      ].filter(Boolean).join('. ') || undefined,
+      urgent: gone > 0 && closes! - state.turn <= 2,
+      actions: ([
+        { label: 'Mow a third', move: { type: 'mow_part' } },
+        { label: 'Mow all of it', move: { type: 'mow' } },
+        { label: 'A third each year', move: { type: 'mow_plan' } },
+      ] as const).filter(a => priceOf(board, state, a.move) !== null),
     });
   }
   const { ready, waiting } = comersOf(board, state);

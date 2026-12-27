@@ -19,12 +19,12 @@ export const speciesIn = (deck: Deck, species: Species[]): Species[] => {
 
 /** The links a game with these rules was dealt from. Older ones keep theirs, or saved games would no longer play. */
 function linksAt(deck: Deck, symbiosis: Symbiosis[], rules: number): Symbiosis[] {
-  const old = deck.old_links;
-  if (!old || rules > old.until_rules) return symbiosis;
-  const notYet = new Set(old.not_yet);
+  const old = (deck.old_links ?? []).filter(o => rules <= o.until_rules);
+  if (old.length === 0) return symbiosis;
+  const notYet = new Set(old.flatMap(o => o.not_yet));
   return [
     ...symbiosis.filter(s => !notYet.has(`${s.source} ${s.verb} ${s.targets.join(',')}`)),
-    ...old.links.map(link => ({ ...link, notes: '', type: INTERACTION_VERBS[link.verb].category })),
+    ...old.flatMap(o => o.links).map(link => ({ ...link, notes: '', type: INTERACTION_VERBS[link.verb].category })),
   ];
 }
 
@@ -51,9 +51,9 @@ export function longGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[
 }
 
 /** A long game in which the player only plants, and animals come by themselves. Being tried out */
-export function wildGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string, rules = LONG_RULES): Board | null {
+export function wildGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string, rules = LONG_RULES, help?: Help): Board | null {
   // Games begun before rules 8 have no chapters here
-  const board = longGameIn(deck, species, symbiosis, seed, rules < 8 ? Math.min(rules, 2) : rules, rules);
+  const board = longGameIn(deck, species, symbiosis, seed, rules < 8 ? Math.min(rules, 2) : rules, rules, help);
   return board && { ...board, rules, animalsCome: true };
 }
 

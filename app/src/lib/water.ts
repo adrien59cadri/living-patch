@@ -57,11 +57,15 @@ function kindOf({ form, habitat, wetland_rating: rating }: Species): keyof typeo
   return places.length > 0 && places.every(h => STILL_WET.has(h)) ? 'wet' : 'any';
 }
 
-export const fitAt = (species: Species, water: number): Fit => FITS[kindOf(species)][water];
+/** Plants of damp ground grow well on the edge of a pond. Games begun before rules 14 did not count that (`hasEdge`) */
+export const fitAt = (species: Species, water: number, hasEdge = false): Fit => {
+  const kind = kindOf(species);
+  return hasEdge && kind === 'damp' ? 'full' : FITS[kind][water];
+};
 
 /** True where the species comes without extra effort */
-export function atHomeAt(species: Species, water: number): boolean {
-  if (PLANT_FORMS.has(species.form)) return fitAt(species, water) === 'full';
+export function atHomeAt(species: Species, water: number, hasEdge = false): boolean {
+  if (PLANT_FORMS.has(species.form)) return fitAt(species, water, hasEdge) === 'full';
   if (fitAt(species, water) === 'none') return false;
   return (water > MEADOW && belongsIn(species.habitat, settingById('creek'))) || (water < MARSH && belongsIn(species.habitat, settingById('meadow')));
 }
