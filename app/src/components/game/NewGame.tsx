@@ -6,6 +6,8 @@ import { ACTION_STYLE } from './actionStyle';
 
 interface Props {
   onStart: (help?: Help) => void;
+  /** Plays the same patch again from its first turn: the same land, cards and trouble */
+  onRestart: () => void;
   /** What the player's other patches could give. Asked for only when a new game is about to start */
   offers?: () => Help[];
   nameOf?: (id: string) => string;
@@ -13,8 +15,8 @@ interface Props {
   brought?: string[];
 }
 
-/** Starts an endless game over. Asks first, as the old one can't be brought back */
-export function NewGame({ onStart, offers = () => [], nameOf = id => id, brought = [] }: Props) {
+/** Starts an endless game: the same one again, or a new one. Asks first, as the old one can't be brought back */
+export function NewGame({ onStart, onRestart, offers = () => [], nameOf = id => id, brought = [] }: Props) {
   const [asking, setAsking] = useState<Help[] | null>(null);
   const button = `${ACTION_STYLE} px-3 py-1.5`;
   const start = (help?: Help) => {
@@ -25,14 +27,21 @@ export function NewGame({ onStart, offers = () => [], nameOf = id => id, brought
     <div className="space-y-2 text-sm text-stone-600">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p role="status">{asking ? 'Give up this patch? It can’t be brought back.' : 'Your patch is kept between visits.'}</p>
-        {asking ? (
-          <div className="flex gap-2">
-            <button onClick={() => setAsking(null)} className={button}>Keep playing</button>
-            <button onClick={() => start()} className={button}>{asking.length > 0 ? 'Start over alone' : 'Start over'}</button>
-          </div>
-        ) : <button onClick={() => setAsking(offers())} className={button}>New game</button>}
+        {asking ? <button onClick={() => setAsking(null)} className={button}>Keep playing</button> : <button onClick={() => setAsking(offers())} className={button}>New game</button>}
       </div>
-      {asking && brought.length > 0 && <p>🐟 The stream is open, so {listed(brought.map(nameOf), Infinity)} can come by {brought.length === 1 ? 'itself' : 'themselves'} either way.</p>}
+      {asking && (
+        <div className="grid grid-cols-2 gap-2">
+          <button onClick={() => { setAsking(null); onRestart(); }} className={`${ACTION_STYLE} p-3 text-left`}>
+            <span className="block font-semibold">↺ Restart this patch</span>
+            <span className="block text-xs font-normal text-stone-600">Same land, same cards, from turn 1</span>
+          </button>
+          <button onClick={() => start()} className={`${ACTION_STYLE} p-3 text-left`}>
+            <span className="block font-semibold">🎲 New patch</span>
+            <span className="block text-xs font-normal text-stone-600">Another deal of cards{asking.length > 0 && ', without help'}</span>
+          </button>
+        </div>
+      )}
+      {asking && brought.length > 0 && <p>🐟 The stream is open, so {listed(brought.map(nameOf), Infinity)} can come by {brought.length === 1 ? 'itself' : 'themselves'} in a new patch.</p>}
       {asking?.map(help => (
         <div key={help.place} className="rounded-lg border border-emerald-700 bg-white p-3 text-stone-800">
           <p><strong>🤝 Your {help.name} can help.</strong>{' '}

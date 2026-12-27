@@ -122,6 +122,12 @@ export function buildIndexes(packs: LoadedPack[]): DatasetIndexes {
     return to ? [{ to: to.id, name: to.name }] : [];
   });
 
+  /** The roads a corridor can cross from a place. It can be made from either side */
+  const roadsFrom = (id: string) => paths.flatMap(({ between, road }) => {
+    const to = road && between.includes(id) ? decks.find(d => d.id === between.find(other => other !== id)) : undefined;
+    return to ? [{ to: to.id, name: to.name, what: road!.what }] : [];
+  });
+
   return {
     species,
     taxonomicGroups,
@@ -131,7 +137,7 @@ export function buildIndexes(packs: LoadedPack[]): DatasetIndexes {
     symbiosisBySpeciesId,
     relationsBySpeciesId,
     currentIdByAlias,
-    decks: decks.map(d => (opensFrom(d.id).length > 0 ? { ...d, opens: opensFrom(d.id) } : d)),
+    decks: decks.map(d => ({ ...d, ...(opensFrom(d.id).length > 0 && { opens: opensFrom(d.id) }), ...(roadsFrom(d.id).length > 0 && { roads: roadsFrom(d.id) }) })),
     paths,
     lines: packs.flatMap(p => p.data.lines ?? []),
   };

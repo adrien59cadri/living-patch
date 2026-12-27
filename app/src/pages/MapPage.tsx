@@ -1,14 +1,16 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDataset } from '../hooks/useDataset';
 import { getCommonName } from '../lib/labels';
-import { LONG_RULES, MOST_SEEDS, OPEN_COST, canHelp, isOver } from '../lib/game';
+import { CORRIDOR_COST, LONG_RULES, MOST_SEEDS, OPEN_COST, SHARE_COST, canHelp, isOver } from '../lib/game';
 import type { Help } from '../lib/game';
 import { ACTION_STYLE } from '../components/game/actionStyle';
-import { clearLong, newSeed, openedStreams, readLong, readMode, readPlace, saveLong, saveMode, savePlace, startedLong } from '../lib/gameStorage';
-import { connectedTo, crossers, helpFrom, patchesOf, pathsNow, withRiver } from '../lib/patches';
+import { clearLong, madeCorridors, newSeed, openedStreams, readLearned, readLong, readPlace, saveLong, saveMode, savePlace, startedLong } from '../lib/gameStorage';
+import { connectedTo, crossers, MOST_WALKING, helpFrom, patchesOf, pathsNow, withRiver } from '../lib/patches';
 import type { Patch } from '../lib/patches';
 import { listed } from '../lib/points';
+import { TREE, learnText, learnedIn } from '../lib/tree';
+import type { LearnId, WorldMove } from '../lib/tree';
 import { settingById } from '../lib/settings';
 import type { Way } from '../../../pack-tools/lib/vocabulary';
 import type { Deck, Line, Path, Species } from '../types';
@@ -20,9 +22,9 @@ const ROW = 105;
 const EDGE = { x: 52, y: 26, below: 72 };
 /** How far apart lines run that share a piece of the way */
 const BESIDE = 7;
-const BY: Record<Way, string> = { stream: 'up and down the stream', air: 'through the air', birds: 'carried by water birds', water: 'by water and wind' };
+const BY: Record<Way, string> = { stream: 'up and down the stream', air: 'through the air', birds: 'carried by water birds', water: 'by water and wind', land: 'on foot, over the corridor' };
 
-const WAY_ICON: Record<Way, string> = { stream: '🐟', air: '🐦', birds: '🦆', water: '💧' };
+const WAY_ICON: Record<Way, string> = { stream: '🐟', air: '🐦', birds: '🦆', water: '💧', land: '🐾' };
 
 const at = ({ map_spot: [column, row] }: Deck) => ({ x: EDGE.x + column * COLUMN, y: EDGE.y + row * ROW });
 
@@ -40,8 +42,11 @@ function trackOf(from: { x: number; y: number }, to: { x: number; y: number }): 
   return `L${from.x} ${to.y - down} L${from.x + across} ${to.y} L${to.x} ${to.y}`;
 }
 
+/** The game the map opens: the one where animals come by themselves. One played with cards still helps the neighbors */
+const wildOf = (patches: Patch[]) => patches.find(p => p.board.animalsCome);
+
 function statusOf(patch: Patch | undefined): string {
-  if (!patch) return 'No long game yet';
+  if (!patch) return 'Not started yet';
   const { state } = patch;
   const chapter = state.long?.chapter;
   if (!chapter) return `${state.patch.length} species`;
@@ -75,6 +80,46 @@ function Stream({ path, isBlocked, to, from, names }: { path: Path; isBlocked: b
   );
 }
 
+/** A road that keeps animals from walking across, or the corridor over it */
+function Road({ what, isJoined, a, b, walkers }: { what: string; isJoined: boolean; a: Deck; b: Deck; walkers: Species[] }) {
+  const names = listed(walkers.map(s => getCommonName(s.common_name)), Infinity);
+  return (
+    <div className={`rounded-lg p-3 ${isJoined ? 'bg-emerald-50' : 'bg-amber-50'}`}>
+      {isJoined
+        ? <p><strong>🐾 You made a wildlife corridor.</strong> Up to {MOST_WALKING} kinds of animals can now walk to a new game from a patch next to it. They must live well there. These can: {names}.</p>
+        : <p><strong>🚗 {what} is in the way.</strong> Make a wildlife corridor from a long game in {a.name} or {b.name}, from chapter 2 on, for {CORRIDOR_COST} effort. Then these could walk across: {names}.</p>}
+      <p className="mt-1 text-xs text-stone-600">The road is made up. In studies these animals used passages under roads, or fewer of them died where there was one. <a href="https://digitalcommons.usu.edu/wild_facpub/777" target="_blank" rel="noopener noreferrer" className="underline">Why corridors help ↗</a></p>
+    </div>
+  );
+}
+
+const PRICE: Record<WorldMove, number> = { share: SHARE_COST, open: OPEN_COST, corridor: CORRIDOR_COST };
+/** What the player can do for the whole map, and what to learn first by doing it in a patch */
+function Tree({ learned, done }: { learned: LearnId[]; done: Record<WorldMove, boolean> }) {
+  return (
+    <section aria-label="Work for the whole map" className="rounded-lg border border-stone-200 bg-white p-4">
+      <h2 className="text-lg font-semibold text-stone-900">Work for the whole map</h2>
+      <p className="mt-1">What you do in one patch teaches you something for all of them. Once learned, it stays learned.</p>
+      <ul className="mt-3 grid gap-3 sm:grid-cols-3">
+        {TREE.map(({ name, icon, first, move, then, gives }) => {
+          const isOpen = first.every(id => learned.includes(id));
+          return (
+            <li key={name} className={`rounded-lg border p-3 ${done[move] ? 'border-emerald-700 bg-emerald-50' : 'border-stone-200'}`}>
+              <h3 className="font-semibold text-stone-900"><span aria-hidden="true">{icon}</span> {name}</h3>
+              <ol className="mt-1 space-y-1">
+                {first.map(id => (
+                  <li key={id} className="flex gap-1.5"><span role="img" aria-label={learned.includes(id) ? 'Learned' : 'Not learned yet'}>{learned.includes(id) ? '✅' : '⬜'}</span><span>{learnText(id)}</span></li>
+                ))}
+                <li className="flex gap-1.5 border-t border-stone-200 pt-1"><span role="img" aria-label={done[move] ? 'Done' : isOpen ? 'You can do this' : 'Locked'}>{done[move] ? '✅' : isOpen ? '🔓' : '🔒'}</span><span><strong>{then}</strong> · {PRICE[move]} effort. {gives}{isOpen && !done[move] && ' Do it from a long game, from chapter 2 on.'}</span></li>
+              </ol>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
 /** Starts every long game over. Says what goes, and asks first */
 function StartOver({ names, hasOpened, onClear }: { names: string[]; hasOpened: boolean; onClear: () => void }) {
   const [asking, setAsking] = useState(false);
@@ -84,7 +129,7 @@ function StartOver({ names, hasOpened, onClear }: { names: string[]; hasOpened: 
     <section aria-label="Start the map over" className="rounded-lg border border-stone-200 bg-white p-4">
       {asking ? (
         <>
-          <p role="status"><strong>Give up your long game{names.length === 1 ? '' : 's'} in {listed(names, Infinity)}?</strong> {names.length === 1 ? 'It' : 'They'} can’t be brought back. {hasOpened && 'The streams you opened are blocked again. '}Your records, today’s patch and your life list stay.</p>
+          <p role="status"><strong>Give up your long game{names.length === 1 ? '' : 's'} in {listed(names, Infinity)}?</strong> {names.length === 1 ? 'It' : 'They'} can’t be brought back. {hasOpened && 'The streams you opened are blocked again, the corridors go, and what you learned for the map is forgotten. '}Your records, today’s patch and your life list stay.</p>
           <div className="mt-3 flex flex-wrap gap-2">
             <button onClick={() => setAsking(false)} className={button}>Keep my patches</button>
             <button onClick={() => { onClear(); setAsking(false); }} className="rounded-lg bg-red-700 px-3 py-2 font-medium text-white hover:bg-red-800">Start the whole map over</button>
@@ -106,19 +151,29 @@ export default function MapPage() {
   const navigate = useNavigate();
   const [picked, setPicked] = useState(readPlace);
   const [cleared, setCleared] = useState(0);
+  // Counts the taps on a place where there is something to choose, to bring that choice into view
+  const [asked, setAsked] = useState(0);
+  const choice = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (asked > 0) choice.current?.scrollIntoView();
+  }, [asked]);
   const opened = openedStreams();
-  const paths = pathsNow(drawn, opened);
+  const corridors = madeCorridors();
+  const paths = pathsNow(drawn, opened, corridors);
   // The way between two places that was tapped, to see what can cross
   const [tapped, setWay] = useState<string | null>(null);
   const way = paths.find(p => p.between.join() === tapped) ?? null;
-  const isWild = readMode() === 'wild';
   const isBlocked = (path: Path) => !!path.opens && !opened.includes(path.opens.to);
   const patches = useMemo(() => {
-    const wildFirst = readMode() === 'wild';
-    return new Map(decks.map(deck => [deck.id, patchesOf(deck, { species, symbiosis }, readLong, wildFirst)]));
+    return new Map(decks.map(deck => [deck.id, patchesOf(deck, { species, symbiosis }, readLong, true)]));
     // `cleared` is there to look again once the map is started over
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [decks, species, symbiosis, cleared]);
+  // Games from before there was a tree have taught their player something too
+  const learned = [...new Set([...readLearned(), ...[...patches.values()].flat().flatMap(p => learnedIn(p.board, p.state))])];
+  const done: Record<WorldMove, boolean> = {
+    share: [...patches.values()].flat().some(p => p.state.long?.isShared), open: opened.length > 0, corridor: corridors.length > 0,
+  };
   const place = decks.find(d => d.id === picked) ?? decks[0];
   if (!place) return <p className="py-8 text-center text-sm text-stone-500">There is no place to play yet. Turn on the 0-base pack in Settings.</p>;
 
@@ -134,36 +189,48 @@ export default function MapPage() {
   const between = (path: Path, [a, b]: Deck[]) => (
     <section aria-label={`Between ${a.name} and ${b.name}`} className="space-y-2 rounded-lg border border-stone-200 bg-white p-4">
       <h2 className="text-lg font-semibold text-stone-900">{iconOf(a)} {a.name} ↔ {iconOf(b)} {b.name}</h2>
-      <p>Life gets across {listed(path.by.map(by => BY[by]), Infinity)}. Other plants and animals can’t cross by themselves. You can carry seed of up to {MOST_SEEDS} plants.</p>
+      <p>Life gets across {listed(path.by.map(by => BY[by]), Infinity)}. The rest can’t cross by itself. You can carry seed of up to {MOST_SEEDS} plants.</p>
       {[[a, b], [b, a]].map(([from, to]) => {
-        const help = patches.get(from.id)!.map(p => helpFrom(p, to, path.by, isWild)).find(h => h !== null);
+        const help = patches.get(from.id)!.map(p => helpFrom(p, to, path.by, true)).find(h => h !== null);
         return (
           <p key={from.id}><strong>{from.name} → {to.name}:</strong> {help
             ? `${names([...help.species, ...help.seeds, ...(help.stock ?? [])])} would come to a new game now.`
-            : patches.get(from.id)!.length === 0 ? 'you have no long game there yet.'
+            : patches.get(from.id)!.length === 0 ? 'you have not played there yet.'
               : patches.get(from.id)!.some(p => canHelp(p.state)) ? 'nothing thrives there yet that can live here too.' : 'it can help once its first chapter is complete.'}</p>
         );
       })}
       {path.opens && <Stream path={path} isBlocked={isBlocked(path)} to={deckOf(path.opens.to)} from={path.opens.to === a.id ? b : a} names={names(path.opens.brings)} />}
+      {path.road && <Road what={path.road.what} isJoined={path.by.includes('land')} a={a} b={b} walkers={crossers(a, b, ['land'], species)} />}
       <Crossers species={crossers(a, b, path.by, species)} />
       <p className="text-xs text-stone-600">{path.about}</p>
     </section>
   );
-  const shelf = readMode() === 'wild' ? `${place.id}/wild` : place.id;
-  const isEmpty = !readLong(shelf)?.moves.length;
-  /** Goes to the long game there. With help, a new one starts, so only where nothing would be lost */
-  const open = (help?: Help) => {
-    if (help) saveLong(shelf, { seed: newSeed(), moves: [], rules: LONG_RULES, help: withRiver(help, place.id, drawn, opened) });
-    savePlace(place.id);
-    if (readMode() === 'day') saveMode('long');
+  const isEmptyAt = (id: string) => !readLong(`${id}/wild`)?.moves.length;
+  const isEmpty = isEmptyAt(place.id);
+  /** Goes to the game there. With help, a new one starts, so only where nothing would be lost */
+  const open = (id: string, help?: Help) => {
+    if (help) saveLong(`${id}/wild`, { seed: newSeed(), moves: [], rules: LONG_RULES, help: withRiver(help, id, drawn, opened) });
+    savePlace(id);
+    saveMode('wild');
     navigate('/play');
+  };
+  const helpersOf = (deck: Deck) => connectedTo(deck.id, paths, decks).flatMap(({ deck: other, by }) => {
+    const help = patches.get(other.id)!.map(p => helpFrom(p, deck, by, true)).find(h => h !== null);
+    return help ? [help] : [];
+  });
+  /** A tap plays there. Only where a new game could start with help, the player chooses how first */
+  const tap = (deck: Deck) => {
+    if (!isEmptyAt(deck.id) || helpersOf(deck).length === 0) return open(deck.id);
+    setPicked(deck.id);
+    setWay(null);
+    setAsked(n => n + 1);
   };
 
   return (
     <div className="space-y-4 text-sm text-stone-700">
       <div>
         <h1 className="text-2xl font-bold text-stone-800">Map of places</h1>
-        <p className="mt-1">Play them in any order. What thrives in one patch can come over to a new one along the lines. It is drawn like a metro map, so distances are not real.</p>
+        <p className="mt-1">Tap a place to play there, in any order. You care for the land and animals come by themselves, also from your other patches along the lines. It is drawn like a metro map, so distances are not real.</p>
       </div>
 
       <div className="rounded-lg border border-stone-200 bg-white p-2">
@@ -189,14 +256,14 @@ export default function MapPage() {
             return (
               <button
                 key={deck.id}
-                onClick={() => { setPicked(deck.id); setWay(null); }}
-                aria-pressed={!way && isPicked}
+                onClick={() => tap(deck)}
+                aria-current={!way && isPicked ? 'true' : undefined}
                 className="absolute flex w-[6.5rem] -translate-x-1/2 flex-col items-center text-center"
                 style={{ left: `${(100 * x) / width}%`, top: `${(100 * (y - 19)) / height}%` }}
               >
                 <span aria-hidden="true" className={`flex h-10 w-10 items-center justify-center rounded-full border-4 text-lg ${isPicked ? 'border-stone-900' : 'border-stone-500'} ${helps ? 'bg-emerald-200' : 'bg-white'}`}>{iconOf(deck)}</span>
                 <span className={`mt-0.5 rounded bg-white px-1 leading-tight ${isPicked ? 'font-bold text-stone-900' : 'font-medium text-stone-800'}`}>{deck.name}</span>
-                <span className="rounded bg-white px-1 text-[0.6875rem] leading-tight text-stone-600">{statusOf(patches.get(deck.id)![0]).replace(/ · .*/, '')}</span>
+                <span className="rounded bg-white px-1 text-[0.6875rem] leading-tight text-stone-600">{statusOf(wildOf(patches.get(deck.id)!)).replace(/ · .*/, '')}</span>
               </button>
             );
           })}
@@ -208,31 +275,32 @@ export default function MapPage() {
                 key={path.between.join()}
                 onClick={() => setWay(path.between.join())}
                 aria-pressed={way === path}
-                aria-label={`What can cross between ${a.name} and ${b.name}${isBlocked(path) ? ', stream blocked' : ''}`}
+                aria-label={`What can cross between ${a.name} and ${b.name}${isBlocked(path) ? ', stream blocked' : ''}${path.road && !path.by.includes('land') ? ', road in the way' : ''}`}
                 className={`absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border-2 px-1.5 py-1 text-xs leading-none ${way === path ? 'border-stone-900 bg-emerald-100' : 'border-stone-400 bg-white'}`}
                 style={{ left: `${(100 * x) / width}%`, top: `${(100 * y) / height}%` }}
               >
-                {path.by.map(by => WAY_ICON[by]).join('')}{isBlocked(path) && '🚧'}
+                {path.by.map(by => WAY_ICON[by]).join('')}{isBlocked(path) && '🚧'}{path.road && !path.by.includes('land') && '🚗'}
               </button>
             );
           })}
         </div>
-        <p className="px-1 pt-1 text-xs text-stone-600">Tap the signs on the lines to see what can cross: {listed([...new Set(tracks.flatMap(p => p.by))].map(by => `${WAY_ICON[by]} ${BY[by]}`), Infinity)}.{tracks.some(isBlocked) && ' 🚧 A blocked stream you can open.'}</p>
+        <p className="px-1 pt-1 text-xs text-stone-600">Tap the signs on the lines to see what can cross: {listed([...new Set(tracks.flatMap(p => p.by))].map(by => `${WAY_ICON[by]} ${BY[by]}`), Infinity)}.{tracks.some(isBlocked) && ' 🚧 A blocked stream you can open.'}{tracks.some(p => p.road && !p.by.includes('land')) && ' 🚗 A road in the way of those on foot.'}</p>
         <p className="px-1 pt-1 text-xs text-stone-600"><span aria-hidden="true" className="mr-1 inline-block h-3 w-3 rounded-full border-2 border-stone-500 bg-emerald-200 align-[-2px]" />Green: this patch can help its neighbors.</p>
       </div>
 
       {way && between(way, way.between.map(deckOf))}
-      {!way && <section aria-label={place.name} className="space-y-3 rounded-lg border border-stone-200 bg-white p-4">
+      {!way && <section ref={choice} aria-label={place.name} className="scroll-mt-16 space-y-3 rounded-lg border border-stone-200 bg-white p-4">
         <div>
           <h2 className="text-lg font-semibold text-stone-900">{iconOf(place)} {place.name}</h2>
-          <p>{place.near} · {statusOf(patches.get(place.id)![0])}</p>
+          <p>{place.near} · {statusOf(wildOf(patches.get(place.id)!))}</p>
+          {isEmpty && helpersOf(place).length > 0 && <p className="mt-1 font-medium text-emerald-800">A patch of yours next door can help. Start next to it below, or alone.</p>}
         </div>
-        <button onClick={() => open()} className="w-full rounded-lg bg-emerald-700 px-3 py-2 font-medium text-white hover:bg-emerald-800">{isEmpty ? 'Play here' : 'Go on here'}</button>
+        <button onClick={() => open(place.id)} className="w-full rounded-lg bg-emerald-700 px-3 py-2 font-medium text-white hover:bg-emerald-800">{!isEmpty ? 'Go on here' : helpersOf(place).length > 0 ? 'Start alone' : 'Play here'}</button>
         <h3 className="font-semibold text-stone-900">What can come here from its neighbors</h3>
         <ul className="space-y-2">
           {connectedTo(place.id, paths, decks).map(({ deck, by, about }) => {
             const theirs = patches.get(deck.id)!;
-            const help = theirs.map(p => helpFrom(p, place, by, isWild)).find(h => h !== null);
+            const help = theirs.map(p => helpFrom(p, place, by, true)).find(h => h !== null);
             return (
               <li key={deck.id} className="rounded-lg bg-stone-100 p-3">
                 <p><strong>{iconOf(deck)} From your {deck.name}</strong>, {listed(by.map(way => BY[way]))}.</p>
@@ -242,10 +310,10 @@ export default function MapPage() {
                     {help.seeds.length > 0 && <>You have seed of {names(help.seeds)}. </>}
                     {help.stock && <>Its nursery raises {names(help.stock)} for you. </>}
                     {!isEmpty && 'Start a new game here to use it.'}
-                  </> : theirs.length === 0 ? 'You have no long game there yet.'
+                  </> : theirs.length === 0 ? 'You have not played there yet.'
                     : theirs.some(p => canHelp(p.state)) ? 'Nothing thrives there yet that can live here too.' : 'It can help once its first chapter is complete.'}
                 </p>
-                {help && isEmpty && <button onClick={() => open(help)} className={`${ACTION_STYLE} mt-2 w-full px-3 py-2`}>Start next to your {deck.name}</button>}
+                {help && isEmpty && <button onClick={() => open(place.id, help)} className={`${ACTION_STYLE} mt-2 w-full px-3 py-2`}>Start next to your {deck.name}</button>}
                 <Crossers species={crossers(deck, place, by, species)} />
                 <p className="mt-1 text-xs text-stone-600">{about}</p>
               </li>
@@ -253,6 +321,8 @@ export default function MapPage() {
           })}
         </ul>
       </section>}
+
+      <Tree learned={learned} done={done} />
 
       <section aria-label="Lines" className="space-y-2">
         {lines.map(line => (
@@ -263,7 +333,7 @@ export default function MapPage() {
           </div>
         ))}
       </section>
-      <StartOver names={started} hasOpened={opened.length > 0} onClear={() => { clearLong(); setCleared(n => n + 1); }} />
+      <StartOver names={started} hasOpened={opened.length + corridors.length + learned.length > 0} onClear={() => { clearLong(); setCleared(n => n + 1); }} />
     </div>
   );
 }

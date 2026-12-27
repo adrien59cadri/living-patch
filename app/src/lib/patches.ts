@@ -3,6 +3,7 @@ import type { Way } from '../../../pack-tools/lib/vocabulary';
 import { longGameIn, wildGameIn } from './decks';
 import { MOST_SEEDS, THRIVING_AT, canHelp, countOf, isPlant, linksOf, wayOf } from './game';
 import type { Board, GameState, Help } from './game';
+import { corridorOf } from './gameStorage';
 import type { LongGame } from './gameStorage';
 import { stateAt, timelineOf } from './timeline';
 
@@ -17,6 +18,8 @@ export const MOST_COMING = 6;
 export const MOST_COMING_WILD = 12;
 /** A shared nursery raises this many kinds for a new game */
 export const MOST_STOCK = 6;
+/** Over a wildlife corridor this many walk across, besides those that fly or swim */
+export const MOST_WALKING = 4;
 
 interface Data { species: Species[]; symbiosis: Symbiosis[] }
 export interface Patch { deck: Deck; board: Board; state: GameState }
@@ -70,7 +73,9 @@ export function helpFrom(patch: Patch, to: Deck, by: readonly Way[], isWild = fa
   if (!canHelp(patch.state)) return null;
   const seeds = (patch.state.long!.seeds ?? []).filter(id => to.species.includes(id)).slice(0, MOST_SEEDS);
   const wild = new Set((to.neighbors ?? []).flatMap(n => n.species));
-  const species = travelers(patch, to, by).filter(id => !seeds.includes(id) && !wild.has(id)).slice(0, isWild ? MOST_COMING_WILD : MOST_COMING);
+  const coming = travelers(patch, to, by).filter(id => !seeds.includes(id) && !wild.has(id));
+  const walks = (id: string) => wayOf(patch.board.speciesById.get(id)!) === 'land';
+  const species = [...coming.filter(id => !walks(id)).slice(0, isWild ? MOST_COMING_WILD : MOST_COMING), ...coming.filter(walks).slice(0, MOST_WALKING)];
   const stock = patch.state.long!.isShared ? stockFor(patch, to).filter(id => !seeds.includes(id) && !species.includes(id)).slice(0, MOST_STOCK) : [];
   return species.length + seeds.length + stock.length > 0 ? { place: patch.deck.id, name: patch.deck.name, species, seeds, ...(stock.length > 0 && { stock }) } : null;
 }
@@ -81,9 +86,13 @@ const stockFor = ({ board, state }: Patch, to: Deck): string[] =>
     .filter(id => isPlant(board.speciesById.get(id)!) && to.species.includes(id) && countOf(board, state, id) >= THRIVING_AT)
     .sort((a, b) => linksOf(board, state.patch, b).length - linksOf(board, state.patch, a).length || (a < b ? -1 : 1));
 
-/** The paths as they are now: life of the stream also gets through where the player opened it */
-export const pathsNow = (paths: Path[], opened: string[]): Path[] =>
-  paths.map(p => (p.opens && opened.includes(p.opens.to) && !p.by.includes('stream') ? { ...p, by: ['stream', ...p.by] } : p));
+/** The paths as they are now: life of the stream also gets through where the player opened it, and animals walk over a corridor */
+export const pathsNow = (paths: Path[], opened: string[], corridors: string[] = []): Path[] =>
+  paths.map(p => {
+    const isOpen = p.opens && opened.includes(p.opens.to) && !p.by.includes('stream');
+    const isJoined = p.road && corridors.includes(corridorOf(...p.between));
+    return isOpen || isJoined ? { ...p, by: [...(isOpen ? ['stream' as const] : []), ...p.by, ...(isJoined ? ['land' as const] : [])] } : p;
+  });
 
 /** Adds what the opened streams bring to every new game in a place, whether or not a patch helps it too */
 export function withRiver(help: Help | undefined, place: string, paths: Path[], opened: string[]): Help | undefined {

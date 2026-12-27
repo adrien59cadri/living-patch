@@ -205,10 +205,11 @@ export function checkDataset(taxa: Taxon[], packs: Pack[], interactions: Interac
     }
     const spots = decks.map(d => d.map_spot.join());
     if (new Set(spots).size < spots.length) errors.push(`${metadata.id}: two decks have the same map_spot`);
-    for (const { between, opens } of paths) {
+    for (const { between, by, opens } of paths) {
       const at = `${metadata.id}: path ${between.join(' to ')}`;
       if (between[0] === between[1]) errors.push(`${at}: links a place to itself`);
       for (const id of between) if (!allDecks.has(id)) errors.push(`${at}: there is no deck ${id}`);
+      if (by.includes('land')) errors.push(`${at}: animals can only walk across once the player makes a corridor. Give it a \`road\` instead`);
       if (!opens) continue;
       if (!between.includes(opens.to)) errors.push(`${at}: opens to ${opens.to}, which is not one of its places`);
       if (paths.filter(p => p.opens?.to === opens.to).length > 1) errors.push(`${at}: more than one path opens to ${opens.to}`);

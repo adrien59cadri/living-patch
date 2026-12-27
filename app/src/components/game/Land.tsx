@@ -3,6 +3,8 @@ import { MEADOW, POND, WATER } from '../../lib/water';
 import { GAPS, GIRDLED_FALLS_AFTER, LIGHT } from '../../lib/light';
 import { GROWTH, THICKET, VOLES_HOLD } from '../../lib/growth';
 import { closesNext, crownsCloseNext, leftInShade, treeToCut, hurtByMowing, leftShaded, seedlingEaters, MOST_SEEDS, SEED_COST, THRIVING_AT, canHelp, fromWhere, leftDry, BEAVERS_DAM, BITE, damBuilders, likesDryGround, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, firstToLeave, risksOf, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, raisable, raisedNext, NURSERY_GROWS, RAISE_SCARCEST, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, isOver, pondCost, RUNAWAY_BITE, wantBox, damKeepers, comersOf, neighborOf, hasFawnHunter, isLasting, isMixed, plantKinds, MIX_KINDS } from '../../lib/game';
+import { learnText, learnedIn, stillToLearn } from '../../lib/tree';
+import type { LearnId, WorldMove } from '../../lib/tree';
 import { ACTION_STYLE } from './actionStyle';
 import { lackWords } from './lackWords';
 import { LearnMore } from './LearnMore';
@@ -36,7 +38,11 @@ interface Tile {
   picker?: { label: string; value: string; options: { id: string; name: string }[]; move: (id: string) => Move };
 }
 
-function tilesFor(board: Board, state: GameState, isConnected: boolean, opened: string[]): Tile[] {
+/** What was done for the whole map so far: streams opened, places a corridor leads to from here, and what the player has learned */
+export interface World { opened: string[]; joined: string[]; learned: LearnId[] }
+const NO_WORLD: World = { opened: [], joined: [], learned: [] };
+
+function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened, joined, learned }: World): Tile[] {
   const inTurns = (after: number) => (after - state.turn === 1 ? 'after this turn' : `in ${after - state.turn} turns`);
   const eaten = eatenNext(board, state);
   const dies = diesNext(board, state);
@@ -309,6 +315,8 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, opened: 
   }
   if (canHelp(state) && isConnected) {
     const seeds = state.long!.seeds ?? [];
+    const toLearn = (move: WorldMove) => stillToLearn(move, [...learned, ...learnedIn(board, state)]);
+    const lockOf = (move: WorldMove) => (toLearn(move).length > 0 ? `🔒 First: ${toLearn(move).map(learnText).join('. ')}` : null);
     tiles.push({
       key: 'seeds',
       lesson: 'patches',
@@ -316,10 +324,10 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, opened: 
       title: 'Help your next patch',
       text: [
         seeds.length > 0 ? `Seed collected: ${names(board, seeds)}` : `Collect seed here for ${SEED_COST} effort, to start with elsewhere`,
-        state.long!.isShared ? 'Your nursery raises plants for them too' : state.long!.hasNursery ? 'Your nursery could raise plants for them too' : null,
+        state.long!.isShared ? 'Your nursery raises plants for them too' : state.long!.hasNursery ? (toLearn('share').length > 0 ? 'Collect seed once, and you can share your nursery too' : 'Your nursery could raise plants for them too') : null,
       ].filter(Boolean).join('. '),
       note: seeds.length < MOST_SEEDS ? `Tap a plant with ${THRIVING_AT} or more, up to ${MOST_SEEDS} kinds` : 'That is all the seed one patch can give',
-      actions: priceOf(board, state, { type: 'share' }) === null ? undefined : [{ label: 'Share the nursery', move: { type: 'share' } }],
+      actions: priceOf(board, state, { type: 'share' }) === null || toLearn('share').length > 0 ? undefined : [{ label: 'Share the nursery', move: { type: 'share' } }],
     });
     const blocked = (board.opens ?? []).filter(o => priceOf(board, state, { type: 'open', id: o.to }) !== null && !opened.includes(o.to));
     if (blocked.length > 0) {
@@ -329,8 +337,20 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, opened: 
         icon: '🐟',
         title: 'Blocked streams',
         text: `Fish can't get to ${blocked.map(o => o.name).join(' or ')}`,
-        note: 'Opened, they come by themselves in every new game there',
-        actions: blocked.map(o => ({ label: `Open to ${o.name}`, move: { type: 'open', id: o.to } as Move })),
+        note: lockOf('open') ?? 'Opened, they come by themselves in every new game there',
+        actions: lockOf('open') ? undefined : blocked.map(o => ({ label: `Open to ${o.name}`, move: { type: 'open', id: o.to } as Move })),
+      });
+    }
+    const roads = (board.roads ?? []).filter(r => priceOf(board, state, { type: 'corridor', id: r.to }) !== null && !joined.includes(r.to));
+    if (roads.length > 0) {
+      tiles.push({
+        key: 'roads',
+        lesson: 'corridor',
+        icon: '🐾',
+        title: 'Roads in the way',
+        text: `Frogs, turtles and foxes can't walk to ${roads.map(r => r.name).join(' or ')}`,
+        note: lockOf('corridor') ?? 'A strip of trees and a passage under the road lets them, both ways, for good',
+        actions: lockOf('corridor') ? undefined : roads.map(r => ({ label: `Corridor to ${r.name}`, move: { type: 'corridor', id: r.to } as Move })),
       });
     }
   }
@@ -404,8 +424,8 @@ function blightNote(board: Board, state: GameState, risk: string[]): string {
 }
 
 /** Everything that acts on the patch besides its species, each with a button to do something about it. */
-export function Land({ board, state, onMove, only, isConnected = false, opened = [] }: { board: Board; state: GameState; onMove: (move: Move) => void; only?: string[]; isConnected?: boolean; opened?: string[] }) {
-  const found = tilesFor(board, state, isConnected, opened).filter(tile => !only || only.includes(tile.key));
+export function Land({ board, state, onMove, only, isConnected = false, world = NO_WORLD }: { board: Board; state: GameState; onMove: (move: Move) => void; only?: string[]; isConnected?: boolean; world?: World }) {
+  const found = tilesFor(board, state, isConnected, world).filter(tile => !only || only.includes(tile.key));
   // What does harm now comes first, or it could be out of sight. The order then holds for the turn: a tile that
   // moved once dealt with would drag the row sideways after it, since the row snaps to its tiles
   const byHarm = [...found].sort((a, b) => Number(!!b.urgent) - Number(!!a.urgent)).map(tile => tile.key);

@@ -3701,7 +3701,10 @@
         "air",
         "birds"
       ],
-      "about": "The Beaver pond is not one real place. Here it lies on a side stream of Pennypack Creek, where fish could swim between the two."
+      "about": "The Beaver pond is not one real place. Here it lies on a side stream of Pennypack Creek, where fish could swim between the two.",
+      "road": {
+        "what": "A road along the creek"
+      }
     },
     {
       "between": [
@@ -3731,7 +3734,10 @@
       "by": [
         "air"
       ],
-      "about": "Neither is one real place. When a beaver pond drains, grass grows on its floor first, so a meadow is what often lies next to one."
+      "about": "Neither is one real place. When a beaver pond drains, grass grows on its floor first, so a meadow is what often lies next to one.",
+      "road": {
+        "what": "A lane"
+      }
     },
     {
       "between": [
@@ -3741,7 +3747,10 @@
       "by": [
         "air"
       ],
-      "about": "The meadow is not one real place. Here it lies close to Pennypack Creek, near enough for birds and strong-flying insects."
+      "about": "The meadow is not one real place. Here it lies close to Pennypack Creek, near enough for birds and strong-flying insects.",
+      "road": {
+        "what": "A road"
+      }
     },
     {
       "between": [
@@ -3751,7 +3760,10 @@
       "by": [
         "air"
       ],
-      "about": "Neither is one real place. Here the wood lies next to the meadow, as woods grow into a field that nobody mows."
+      "about": "Neither is one real place. Here the wood lies next to the meadow, as woods grow into a field that nobody mows.",
+      "road": {
+        "what": "A lane"
+      }
     },
     {
       "between": [
@@ -3771,6 +3783,9 @@
         ],
         "about": "The wood has a small creek. That it runs into Pennypack Creek, and that a pipe under a road hangs too high for fish to get in, is made up. Such pipes are real: in a stream in Kansas no fish got past one, and creek chubs did in each of the 3 years after it was taken out.",
         "source": "https://pubs.usgs.gov/publication/70256633"
+      },
+      "road": {
+        "what": "A busy road"
       }
     }
   ],

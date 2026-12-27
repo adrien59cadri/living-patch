@@ -2,7 +2,7 @@
  * What is real behind each part of the game, for those who want to know. Every fact has a source that was
  * checked, and every lesson says what the game makes up. Shown only when asked for.
  */
-export type LessonId = 'deer' | 'invasive' | 'pest' | 'runaway' | 'flood' | 'drought' | 'dam_break' | 'dry_year' | 'blight' | 'volunteers' | 'neighbors' | 'patches' | 'open_stream' | 'meadow' | 'light' | 'pond' | 'dam' | 'boxes' | 'keystone' | 'foodweb';
+export type LessonId = 'deer' | 'invasive' | 'pest' | 'runaway' | 'flood' | 'drought' | 'dam_break' | 'dry_year' | 'blight' | 'volunteers' | 'neighbors' | 'patches' | 'open_stream' | 'corridor' | 'meadow' | 'light' | 'pond' | 'dam' | 'boxes' | 'keystone' | 'foodweb';
 
 export interface Lesson {
   icon: string;
@@ -183,6 +183,23 @@ export const LESSONS: Record<LessonId, Lesson> = {
       { title: 'Hitt and others, 2012: dam removal and eels', url: 'https://pubs.usgs.gov/publication/70039369' },
       { title: 'NOAA: three dams out of Darby Creek', url: 'https://response.restoration.noaa.gov/node/1216' },
       { title: 'Fish and a perched culvert, 2023', url: 'https://pubs.usgs.gov/publication/70256633' },
+    ],
+  },
+  corridor: {
+    icon: '🐾',
+    title: 'Why make a wildlife corridor',
+    real: [
+      'Animals that go on foot are cut off by roads. Taking 35 studies together, about half as many again moved between places joined by a strip of habitat as between places that were not.',
+      'Cameras in 265 culverts under Maryland roads saw raccoons, opossums, groundhogs, red and gray foxes, gray squirrels and white-footed mice go through.',
+      'In Vermont, two tunnels with low walls that lead to them cut deaths of frogs, toads and salamanders on the road by about 80%.',
+      'It does not work for all. Next to a highway in Ontario most painted turtles would not go in, and the fence that led to the passages had gaps. So how it is built matters.',
+    ],
+    game: 'The roads between these places are made up. So are the price, and that a corridor lasts for good. Only animals that a study saw at such a passage walk over here, or frogs, toads and newts of kinds found at the Vermont tunnels.',
+    sources: [
+      { title: 'Gilbert-Norton and others, 2010: corridors increase movement', url: 'https://digitalcommons.usu.edu/wild_facpub/777' },
+      { title: 'Sparks and Gates, 2017: culverts in Maryland', url: 'https://www.conservationevidence.com/individual-study/8161' },
+      { title: 'University of Vermont, 2025: tunnels for amphibians', url: 'https://www.uvm.edu/uvmnews/news/amphibian-road-mortality-drops-over-80-wildlife-underpasses-study-shows' },
+      { title: 'Baxter-Gilbert and others, 2015: reptiles at a highway', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4373904/' },
     ],
   },
   light: {

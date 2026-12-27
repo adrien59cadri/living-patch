@@ -98,7 +98,7 @@ export function ChapterEnd({ board, state, justFinished, onGoOn, connected = [] 
           🤝 <strong>This patch can help another now.</strong> What thrives here can come over to a new long game in {connected.join(' or ')}. Go on here first, and you can also collect seed for it. This patch stays as it is.
         </p>
       )}
-      <p className="text-center text-xs text-stone-600">To begin again on new land, use New game at the top.</p>
+      <p className="text-center text-xs text-stone-600">To play this patch again or get another one, use New game at the top.</p>
     </section>
   );
 }

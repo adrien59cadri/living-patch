@@ -4,18 +4,17 @@ import { HANDS_OFF, STILL_HERE } from '../lib/chapters';
 import { Link } from 'react-router-dom';
 import { AT_RISK_ROOM, VARIED_DIET,
   AWAY_COST, BITE, COMES_AT, COMES_AT_AWAY, COME_AT_ONCE, COST_PER_STEP, COVER_POINTS, CULL_COST, CULL_SIZE, DECK_SIZE, DRIVES_PEST_OUT, EATERS_PER_MEAL, EFFORT_PER_TURN, FENCE_COST, FOOD_EACH,
-  HELD_BONUS, HERD_EATS, HUNT_COST, HUNT_KEEPS, KEYSTONE_LINKS, LASTING_COST, LIVING_BANK, MIX_KINDS, LONG_DECK_SIZE, LONG_INVADER_EVERY, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, BOX_COST, BEAVERS_DAM, DRY_LASTS, MOST_SEEDS, MOW_COST, MOW_PART_COST, MOW_PLAN_COST, GIRDLE_COST, FELL_COST, GAP_PLAN_COST, OPEN_COST, SHARE_COST, STOCK_PLANTS, SEED_COST, RAISE_COST, DRAIN_COST, DAM_COST, ROOM_TOO_WET, HOLES_HOLD, CHAPTER_POND_COST, CREW_COST, DEER_FENCE_COST, NURSERY_COST, NURSERY_GROWS, NEW_WISH_COST, STANDS_AFTER, STANDS_WITH, MIN_CHOICES, MOST_COVER, NEARBY, NEW_ANIMALS, NEW_PLANTS,
+  HELD_BONUS, HERD_EATS, HUNT_COST, HUNT_KEEPS, KEYSTONE_LINKS, LASTING_COST, LIVING_BANK, MIX_KINDS, LONG_DECK_SIZE, LONG_INVADER_EVERY, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, BOX_COST, BEAVERS_DAM, DRY_LASTS, MOST_SEEDS, MOW_COST, MOW_PART_COST, MOW_PLAN_COST, GIRDLE_COST, FELL_COST, GAP_PLAN_COST, OPEN_COST, CORRIDOR_COST, SHARE_COST, STOCK_PLANTS, SEED_COST, RAISE_COST, DRAIN_COST, DAM_COST, ROOM_TOO_WET, HOLES_HOLD, CHAPTER_POND_COST, CREW_COST, DEER_FENCE_COST, NURSERY_COST, NURSERY_GROWS, NEW_WISH_COST, STANDS_AFTER, STANDS_WITH, MIN_CHOICES, MOST_COVER, NEARBY, NEW_ANIMALS, NEW_PLANTS,
   PILLAR_BONUS, PILLAR_LINKS, PROTECT_COST, REGROWS_AFTER, ROOM, ROOM_AWAY, ROW_SIZE, RUNAWAY_AT, RUNAWAY_BITE, STARTING_EFFORT, STEP_POINTS, SWAP_COST, THREATENED_BONUS, THRIVING_AT,
   THRIVING_BONUS, TURNS, VOLUNTEER_COST, WALL_COST, WALL_TURNS, WILD_EFFORT_PER_TURN, WISH_BONUS,
 } from '../lib/game';
 import { SETBACKS } from '../lib/setbacks';
-import { MOST_COMING, MOST_STOCK } from '../lib/patches';
+import { MOST_COMING, MOST_STOCK, MOST_WALKING } from '../lib/patches';
 import { CLOSES_EVERY, DAILY_CLOSES_EVERY, VOLES_HOLD } from '../lib/growth';
 import { LESSONS } from '../lib/lessons';
 import type { LessonId } from '../lib/lessons';
 import { LearnMore } from '../components/game/LearnMore';
 import { ACTION_STYLE } from '../components/game/actionStyle';
-import { useUserPreferences } from '../hooks/useUserPreferences';
 
 const PARTS = [
   ['goal', 'The goal'], ['modes', 'Ways to play'], ['turn', 'A turn'], ['species', 'Bringing species in'], ['cards', 'Your cards'], ['wishes', 'Wishes'],
@@ -48,7 +47,6 @@ function Mode({ name, goal, children }: { name: ReactNode; goal: string; childre
 
 /** The rules of Build a Patch in one place. Every number comes from the rules themselves. */
 export default function HowToPlayPage() {
-  const { preferences } = useUserPreferences();
   // The address holds the page, so an ordinary #link would leave it
   const jump = (id: PartId) => document.getElementById(id)?.scrollIntoView();
   return (
@@ -127,6 +125,7 @@ export default function HowToPlayPage() {
           <p>
             <strong>Work for the whole map.</strong> A patch past its first chapter can take a dam or a pipe out of the stream to another place, for {OPEN_COST} effort. Fish then come by themselves in
             every new game there, for good. A patch with a nursery can share it for {SHARE_COST}: a new game next to it gets up to {MOST_STOCK} kinds of its plants as free cards, with {STOCK_PLANTS} plants each.
+            A wildlife corridor for {CORRIDOR_COST} takes a road out of the way: up to {MOST_WALKING} kinds of frogs, turtles, foxes and others then walk to a new game next door. Each of these must be learned first, by doing something in a patch. The map says what.
             In “Let them come” twice as many species come over from a neighbor, and you see them under “From next door”.
           </p>
           <p>
@@ -138,13 +137,13 @@ export default function HowToPlayPage() {
             without a card, once there is water and food for them. Those you lose can come back later. Everything else you bring yourself, with cards.
           </p>
         </Mode>
-        <Mode name={<>Let them come <span className="font-normal text-stone-600">· beta</span></>} goal="make a place animals choose. Wishes count here too.">
+        <Mode name="Let them come" goal="make a place animals choose. Wishes count here too.">
           <p>
             A long game in which you only plant and care for the land. {NEARBY} animals wait nearby, each saying what it still lacks. Up to {COME_AT_ONCE} come at the end of a
             turn, once what they need is here and there are {COMES_AT} or more of all they can eat, or {COMES_AT_AWAY} for an animal of other land. You
             gain {WILD_EFFORT_PER_TURN} effort a turn, as animals cost nothing. After a turn in which nobody came, one that can't come makes way for one that can. You can also
             look for other animals yourself, for {SWAP_COST} effort. It has the same four chapters as the long game, but you can arrange a yearly hunt from the start.
-            {!preferences.betaWild && <> Turn it on in <Link to="/settings" className="text-emerald-700 underline">Settings</Link>.</>}
+            The <Link to="/play/map" className="text-emerald-700 underline">map of places</Link> is played this way: tap a place to go to its patch.
           </p>
         </Mode>
       </Part>
@@ -158,7 +157,7 @@ export default function HowToPlayPage() {
           <li><strong>Trouble moves on</strong>: invaders spread or arrive, deer breed, and the setback strikes when its turn has come.</li>
           <li>In <em>Let them come</em>, new animals move in last.</li>
         </ol>
-        <p>Before you end a turn, the game warns you how many species would go. <strong>Undo</strong> takes back as many moves as you like, <strong>Redo</strong> makes them again, and <strong>Replay</strong> shows the whole game from the start. You can play on from any move in it.</p>
+        <p>Before you end a turn, the game warns you how many species would go. <strong>Undo</strong> takes back as many moves as you like, <strong>Redo</strong> makes them again, and <strong>Watch replay</strong> plays your game back for you to watch. You can play on from any move in it. In a long game, <strong>New game</strong> lets you restart the same patch, with the same land and cards, or get a new one.</p>
       </Part>
 
       <Part id="species">
