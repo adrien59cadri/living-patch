@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { MEADOW, POND, WATER } from '../../lib/water';
 import { GROWTH, THICKET, VOLES_HOLD } from '../../lib/growth';
 import { closesNext, hurtByMowing, leftShaded, seedlingEaters, MOST_SEEDS, SEED_COST, THRIVING_AT, canHelp, fromWhere, leftDry, BEAVERS_DAM, BITE, damBuilders, likesDryGround, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, firstToLeave, risksOf, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, raisable, raisedNext, NURSERY_GROWS, RAISE_SCARCEST, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, isOver, pondCost, RUNAWAY_BITE, wantBox, damKeepers, comersOf, neighborOf, hasFawnHunter, isLasting, isMixed, plantKinds, MIX_KINDS } from '../../lib/game';
@@ -357,8 +358,17 @@ function blightNote(board: Board, state: GameState, risk: string[]): string {
 
 /** Everything that acts on the patch besides its species, each with a button to do something about it. */
 export function Land({ board, state, onMove, only, isConnected = false }: { board: Board; state: GameState; onMove: (move: Move) => void; only?: string[]; isConnected?: boolean }) {
-  // What does harm now comes first, or it could be out of sight
-  const tiles = tilesFor(board, state, isConnected).filter(tile => !only || only.includes(tile.key)).sort((a, b) => Number(!!b.urgent) - Number(!!a.urgent));
+  const found = tilesFor(board, state, isConnected).filter(tile => !only || only.includes(tile.key));
+  // What does harm now comes first, or it could be out of sight. The order then holds for the turn: a tile that
+  // moved once dealt with would drag the row sideways after it, since the row snaps to its tiles
+  const byHarm = [...found].sort((a, b) => Number(!!b.urgent) - Number(!!a.urgent)).map(tile => tile.key);
+  const [kept, setKept] = useState({ board, turn: state.turn, keys: byHarm });
+  const isStale = kept.board !== board || kept.turn !== state.turn;
+  // What turns up during the turn goes to the end
+  const added = byHarm.filter(key => !kept.keys.includes(key));
+  if (isStale || added.length > 0) setKept({ board, turn: state.turn, keys: isStale ? byHarm : [...kept.keys, ...added] });
+  const keys = isStale ? byHarm : [...kept.keys, ...added];
+  const tiles = found.sort((a, b) => keys.indexOf(a.key) - keys.indexOf(b.key));
   const single = tiles.length === 1;
   return (
     // A new turn starts the row over, so what is urgent is never swiped out of sight
