@@ -28,6 +28,12 @@ function linksAt(deck: Deck, symbiosis: Symbiosis[], rules: number): Symbiosis[]
   ];
 }
 
+/** The species a game with these rules was dealt from: newer ones would deal a saved game differently */
+function speciesAt(deck: Deck, species: Species[], rules: number): Species[] {
+  const notYet = new Set(deck.added?.filter(a => rules < a.rules).flatMap(a => a.species));
+  return speciesIn(deck, species).filter(s => !notYet.has(s.id));
+}
+
 /** Links recorded in the deck's region, in an order that does not depend on which packs are loaded. */
 function linksIn(deck: Deck, symbiosis: Symbiosis[]): Symbiosis[] {
   const key = (s: Symbiosis) => [s.source, s.verb, ...[...s.targets].sort()].join('|');
@@ -40,7 +46,7 @@ function linksIn(deck: Deck, symbiosis: Symbiosis[]): Symbiosis[] {
 
 /** A game without an end, played with more of the deck. */
 export function longGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string, rules = LONG_RULES, linksOf = rules): Board | null {
-  const board = buildBoard(speciesIn(deck, species), linksIn(deck, linksAt(deck, symbiosis, linksOf)), deck, seed, true, rules);
+  const board = buildBoard(speciesAt(deck, species, linksOf), linksIn(deck, linksAt(deck, symbiosis, linksOf)), deck, seed, true, rules);
   return board && { ...board, rules };
 }
 

@@ -17941,6 +17941,241 @@
         "source_url": "https://en.wikipedia.org/wiki/Anas_crecca"
       },
       "conservation_status": "LC"
+    },
+    {
+      "id": "plant_tussock-sedge",
+      "common_name": "Tussock Sedge",
+      "latin_name": "Carex stricta",
+      "form": "grass",
+      "ecological_role": "producer",
+      "functional_description": "A sedge that grows in raised clumps in wet meadows and marshes. Ducks and rails eat its seeds, and its dense stands give them cover.",
+      "habitat": [
+        "wetland",
+        "marsh",
+        "pond",
+        "streamside"
+      ],
+      "behavior": [
+        "spreads_by_roots",
+        "colonial"
+      ],
+      "season": [
+        "year_round"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Carex_stricta.jpg",
+        "author": "gmayfield10",
+        "source_url": "https://en.wikipedia.org/wiki/Carex_stricta"
+      }
+    },
+    {
+      "id": "plant_great-bulrush",
+      "common_name": "Great Bulrush",
+      "short_name": "Bulrush",
+      "latin_name": "Schoenoplectus tabernaemontani",
+      "form": "grass",
+      "ecological_role": "producer",
+      "functional_description": "Tall, round stems standing in shallow water. Its seeds feed ducks, muskrats eat its stems and roots, and its stands give birds cover.",
+      "habitat": [
+        "wetland",
+        "marsh",
+        "pond",
+        "streamside"
+      ],
+      "behavior": [
+        "aquatic",
+        "spreads_by_roots",
+        "colonial"
+      ],
+      "season": [
+        "year_round"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/SchoenoplectusTabernaemontani.jpg",
+        "author": "Christian Fischer",
+        "source_url": "https://en.wikipedia.org/wiki/Schoenoplectus_tabernaemontani"
+      }
+    },
+    {
+      "id": "plant_soft-rush",
+      "common_name": "Soft Rush",
+      "latin_name": "Juncus effusus",
+      "form": "grass",
+      "ecological_role": "producer",
+      "functional_description": "A clump of smooth green stems in wet ground. Muskrats eat it, and birds hide and nest in its stands.",
+      "habitat": [
+        "wetland",
+        "marsh",
+        "pond",
+        "streamside"
+      ],
+      "behavior": [
+        "colonial"
+      ],
+      "season": [
+        "year_round"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Juncus_effuses.jpg",
+        "author": "The original uploader was Meggar at English Wikipedia.",
+        "source_url": "https://en.wikipedia.org/wiki/Juncus_effusus"
+      }
+    },
+    {
+      "id": "plant_northern-blue-flag",
+      "common_name": "Northern Blue Flag",
+      "short_name": "Blue Flag",
+      "latin_name": "Iris versicolor",
+      "form": "wildflower",
+      "ecological_role": "producer",
+      "functional_description": "A wild iris of marsh edges, with violet-blue flowers in early summer that hummingbirds visit. Its roots are poisonous to eat.",
+      "habitat": [
+        "wetland",
+        "marsh",
+        "pond",
+        "streamside"
+      ],
+      "behavior": [
+        "spreads_by_roots"
+      ],
+      "season": [
+        "year_round"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Blue_Flag%2C_Ottawa.jpg",
+        "author": "D. Gordon E. Robertson",
+        "source_url": "https://en.wikipedia.org/wiki/Iris_versicolor"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "amphibian_pickerel-frog",
+      "common_name": "Pickerel Frog",
+      "latin_name": "Lithobates palustris",
+      "form": "frog",
+      "diet": [
+        "invertivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_frogs",
+      "functional_description": "A tan frog with two rows of square dark spots. It hunts insects and spiders near cool, clean water, and its skin is irritating to would-be predators.",
+      "habitat": [
+        "pond",
+        "stream",
+        "wetland",
+        "marsh"
+      ],
+      "behavior": [
+        "aquatic",
+        "vocal",
+        "nocturnal"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Pickerel_Frog.jpg",
+        "author": "Brian Gratwicke",
+        "source_url": "https://en.wikipedia.org/wiki/Lithobates_palustris"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "amphibian_fowlers-toad",
+      "common_name": "Fowler's Toad",
+      "latin_name": "Anaxyrus fowleri",
+      "form": "toad",
+      "diet": [
+        "invertivore"
+      ],
+      "ecological_role": "carnivore",
+      "taxonomic_group": "group_toads",
+      "functional_description": "A toad of sandy ground near water, much like the American Toad but with three or more warts in each dark spot. It eats mostly beetles and ants.",
+      "habitat": [
+        "field",
+        "forest",
+        "pond"
+      ],
+      "behavior": [
+        "nocturnal",
+        "burrower",
+        "vocal"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Anaxyrus_fowleri_Stanton_2_%28cropped%29.jpg",
+        "author": "Rstanton13",
+        "source_url": "https://en.wikipedia.org/wiki/Anaxyrus_fowleri"
+      },
+      "conservation_status": "NT"
+    },
+    {
+      "id": "reptile_pond-slider",
+      "common_name": "Pond Slider",
+      "short_name": "Slider",
+      "latin_name": "Trachemys scripta",
+      "form": "turtle",
+      "diet": [
+        "omnivore"
+      ],
+      "ecological_role": "omnivore",
+      "functional_description": "A basking turtle with a red stripe behind the eye, brought here by the pet trade. It eats water plants, small fish and tadpoles.",
+      "habitat": [
+        "pond",
+        "wetland",
+        "marsh"
+      ],
+      "behavior": [
+        "basking",
+        "aquatic"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Red-eared_Slider_Thailand.JPG",
+        "author": "Happyswissman",
+        "source_url": "https://en.wikipedia.org/wiki/Trachemys_scripta"
+      },
+      "conservation_status": "LC"
+    },
+    {
+      "id": "reptile_northern-map-turtle",
+      "common_name": "Northern Map Turtle",
+      "latin_name": "Graptemys geographica",
+      "form": "turtle",
+      "diet": [
+        "carnivore"
+      ],
+      "ecological_role": "carnivore",
+      "functional_description": "A river turtle with fine map-like lines on its shell. It eats snails, mussels, insect larvae and crayfish.",
+      "habitat": [
+        "stream",
+        "pond"
+      ],
+      "behavior": [
+        "basking",
+        "aquatic"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Northern_Map_Turtle.jpg",
+        "author": "D. Gordon E. Robertson",
+        "source_url": "https://en.wikipedia.org/wiki/Graptemys_geographica"
+      },
+      "conservation_status": "LC"
     }
   ]
 }

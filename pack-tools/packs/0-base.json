@@ -1802,6 +1802,43 @@
         {
           "id": "reptile_common-musk-turtle",
           "functional_description": "A small turtle, also called stinkpot for the smell it gives off when scared. It walks the bottom of ponds and slow water, eating water plants, snails, insects and crayfish."
+        },
+        {
+          "id": "plant_tussock-sedge",
+          "wetland_rating": "OBL",
+          "familiarity": "discovery"
+        },
+        {
+          "id": "plant_great-bulrush",
+          "wetland_rating": "OBL",
+          "familiarity": "discovery"
+        },
+        {
+          "id": "plant_soft-rush",
+          "wetland_rating": "OBL",
+          "familiarity": "discovery"
+        },
+        {
+          "id": "plant_northern-blue-flag",
+          "wetland_rating": "OBL",
+          "familiarity": "discovery"
+        },
+        {
+          "id": "amphibian_pickerel-frog",
+          "familiarity": "discovery"
+        },
+        {
+          "id": "amphibian_fowlers-toad",
+          "familiarity": "discovery"
+        },
+        {
+          "id": "reptile_pond-slider",
+          "familiarity": "familiar",
+          "status": "nnna"
+        },
+        {
+          "id": "reptile_northern-map-turtle",
+          "familiarity": "discovery"
         }
       ],
       "taxonomic_groups": [
@@ -2277,7 +2314,15 @@
         "reptile_garter-snake",
         "reptile_painted-turtle",
         "reptile_rat-snake",
-        "reptile_ringneck-snake"
+        "reptile_ringneck-snake",
+        "plant_tussock-sedge",
+        "plant_great-bulrush",
+        "plant_soft-rush",
+        "plant_northern-blue-flag",
+        "amphibian_pickerel-frog",
+        "amphibian_fowlers-toad",
+        "reptile_pond-slider",
+        "reptile_northern-map-turtle"
       ],
       "old_links": {
         "until_rules": 5,
@@ -2460,7 +2505,22 @@
           "insect_eastern-carpenter-bee pollinates plant_new-england-aster",
           "insect_yellow-bumble-bee pollinates plant_new-england-aster"
         ]
-      }
+      },
+      "added": [
+        {
+          "rules": 10,
+          "species": [
+            "plant_tussock-sedge",
+            "plant_great-bulrush",
+            "plant_soft-rush",
+            "plant_northern-blue-flag",
+            "amphibian_pickerel-frog",
+            "amphibian_fowlers-toad",
+            "reptile_pond-slider",
+            "reptile_northern-map-turtle"
+          ]
+        }
+      ]
     },
     {
       "id": "tinicum",
@@ -2600,7 +2660,10 @@
         "reptile_common-watersnake",
         "reptile_dekays-brownsnake",
         "reptile_garter-snake",
-        "reptile_painted-turtle"
+        "reptile_painted-turtle",
+        "plant_soft-rush",
+        "plant_northern-blue-flag",
+        "reptile_pond-slider"
       ],
       "old_links": {
         "until_rules": 5,
@@ -2642,7 +2705,17 @@
           "insect_eastern-pondhawk shelters_in plant_common-cattail",
           "insect_common-whitetail shelters_in plant_common-cattail"
         ]
-      }
+      },
+      "added": [
+        {
+          "rules": 10,
+          "species": [
+            "plant_soft-rush",
+            "plant_northern-blue-flag",
+            "reptile_pond-slider"
+          ]
+        }
+      ]
     },
     {
       "id": "beaver_pond",
@@ -2809,7 +2882,26 @@
         "reptile_dekays-brownsnake",
         "reptile_eastern-box-turtle",
         "reptile_garter-snake",
-        "reptile_painted-turtle"
+        "reptile_painted-turtle",
+        "plant_tussock-sedge",
+        "plant_great-bulrush",
+        "plant_soft-rush",
+        "plant_northern-blue-flag",
+        "amphibian_pickerel-frog",
+        "reptile_pond-slider"
+      ],
+      "added": [
+        {
+          "rules": 10,
+          "species": [
+            "plant_tussock-sedge",
+            "plant_great-bulrush",
+            "plant_soft-rush",
+            "plant_northern-blue-flag",
+            "amphibian_pickerel-frog",
+            "reptile_pond-slider"
+          ]
+        }
       ]
     }
   ]

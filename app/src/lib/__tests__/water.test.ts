@@ -78,7 +78,9 @@ describe('a dam break', () => {
     expect(plantsAtRisk(board, one.patch, setbackOf(board, one).setback)).toEqual([]);
     expect(priceOf(board, withThese([LILY]), { type: 'protect' })).not.toBeNull();
     // They raise the water again, a step at a time
-    let low: GameState = { ...state, water: MEADOW, patch: state.patch.filter(id => id !== LILY) };
+    // Trees enough to feed them all
+    const fed = withThese(['plant_silver-maple', 'plant_river-birch'], BEAVERS_DAM);
+    let low: GameState = { ...fed, water: MEADOW, patch: fed.patch.filter(id => id !== LILY) };
     for (let i = 0; i < BEAVERS_RAISE_EVERY; i++) low = end({ ...low, herd: 0, cover: {} });
     expect(low.water).toBe(WET_MEADOW);
   });

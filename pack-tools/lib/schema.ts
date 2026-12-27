@@ -290,6 +290,8 @@ export const DeckSchema = z
     grazer: TaxonId,
     species: z.array(TaxonId).min(1),
     old_links: OldLinksSchema.optional(),
+    /** Species added since long games began. A game saved with rules before `rules` is dealt without them */
+    added: z.array(z.object({ rules: z.number().int().positive(), species: z.array(TaxonId).min(1) }).strict()).optional(),
   })
   .strict();
 
