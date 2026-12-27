@@ -1,6 +1,6 @@
 import { MEADOW, POND, WATER } from '../../lib/water';
 import { GROWTH, THICKET, VOLES_HOLD } from '../../lib/growth';
-import { closesNext, hurtByMowing, leftShaded, seedlingEaters, MOST_SEEDS, SEED_COST, THRIVING_AT, canHelp, fromWhere, leftDry, BEAVERS_DAM, BITE, damBuilders, likesDryGround, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, pondCost, RUNAWAY_BITE, wantBox, damKeepers, comersOf, neighborOf, hasFawnHunter, isLasting, isMixed, plantKinds, MIX_KINDS } from '../../lib/game';
+import { closesNext, hurtByMowing, leftShaded, seedlingEaters, MOST_SEEDS, SEED_COST, THRIVING_AT, canHelp, fromWhere, leftDry, BEAVERS_DAM, BITE, damBuilders, likesDryGround, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, raisable, raisedNext, NURSERY_GROWS, RAISE_SCARCEST, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, isOver, pondCost, RUNAWAY_BITE, wantBox, damKeepers, comersOf, neighborOf, hasFawnHunter, isLasting, isMixed, plantKinds, MIX_KINDS } from '../../lib/game';
 import { ACTION_STYLE } from './actionStyle';
 import { lackWords } from './lackWords';
 import { LearnMore } from './LearnMore';
@@ -30,6 +30,8 @@ interface Tile {
   urgent?: boolean;
   /** What to do about it. Left out when there is nothing to do yet */
   actions?: { label: string; move: Move }[];
+  /** A free choice among several, such as what the nursery raises */
+  picker?: { label: string; value: string; options: { id: string; name: string }[]; move: (id: string) => Move };
 }
 
 function tilesFor(board: Board, state: GameState, isConnected: boolean): Tile[] {
@@ -319,15 +321,28 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean): Tile[] 
     text: `You gain ${incomeOf(board, state)} effort a turn`,
     note: [
       state.long?.hasCrew ? 'Trained: they pull one invasive plant a turn' : priceOf(board, state, { type: 'crew' }) !== null ? 'Trained, they pull invasive plants themselves' : null,
-      state.long?.hasNursery ? 'Their nursery raises what there is least of' : priceOf(board, state, { type: 'nursery' }) !== null ? 'A nursery would raise what there is least of' : null,
+      state.long?.hasNursery ? nurseryNote(board, state) : priceOf(board, state, { type: 'nursery' }) !== null ? `A nursery would plant ${NURSERY_GROWS} of your scarcest plant each turn` : null,
     ].filter(Boolean).join('. ') || undefined,
     actions: [
       { label: 'Invite', move: { type: 'volunteer' } as Move },
       { label: 'Train them', move: { type: 'crew' } as Move },
       { label: 'Plant nursery', move: { type: 'nursery' } as Move },
     ].filter(a => priceOf(board, state, a.move) !== null),
+    picker: state.long?.hasNursery ? {
+      label: 'Nursery raises',
+      value: state.long.raises && state.patch.includes(state.long.raises) ? state.long.raises : RAISE_SCARCEST,
+      options: [{ id: RAISE_SCARCEST, name: 'The scarcest plant' }, ...raisable(board, state).map(id => ({ id, name: `${nameOf(board, id)} (${countOf(board, state, id)})` }))],
+      move: (id: string): Move => ({ type: 'raise', id }),
+    } : undefined,
   });
   return tiles;
+}
+
+/** What the nursery does at the end of this turn */
+function nurseryNote(board: Board, state: GameState): string {
+  const id = raisedNext(board, state);
+  const each = `The nursery plants ${NURSERY_GROWS} a turn`;
+  return id ? `${each}. Next: ${nameOf(board, id)} (${countOf(board, state, id)})` : `${each}, once a plant has room`;
 }
 
 /** The blight can't be stopped, but what it does to the animals can. Says which ones, as they need another food or home */
@@ -346,7 +361,7 @@ export function Land({ board, state, onMove, only, isConnected = false }: { boar
   return (
     // A new turn starts the row over, so what is urgent is never swiped out of sight
     <section key={state.turn} aria-label="Look after the land" className={single ? 'grid' : '-mx-4 flex snap-x gap-1.5 overflow-x-auto px-4 pb-1'}>
-      {tiles.map(({ key, lesson, species, icon, title, text, note, takes = [], urgent, actions = [] }) => {
+      {tiles.map(({ key, lesson, species, icon, title, text, note, takes = [], urgent, actions = [], picker }) => {
         const leaving = dependOn(board, state, takes).length;
         const impact = leaving > 0 ? `${leaving} animal${leaving === 1 ? '' : 's'} would leave with ${takes.length === 1 ? 'it' : 'them'}` : null;
         const look = `${single ? '' : 'w-[10.25rem] shrink-0 snap-start scroll-ml-4 sm:w-auto sm:flex-1'} flex flex-col rounded-lg border px-2 py-1.5 text-left text-xs leading-4 ${urgent ? 'border-red-300 bg-red-50 text-red-900' : 'border-stone-200 bg-white text-stone-700'}`;
@@ -361,10 +376,24 @@ export function Land({ board, state, onMove, only, isConnected = false }: { boar
             {impact && <span className="font-semibold text-red-800">{impact}</span>}
           </>
         );
-        if (actions.length === 0) return <div key={key} className={look}>{words}</div>;
+        const choice = picker && (
+          <label className="mt-1 block">
+            <span className="sr-only">{picker.label}</span>
+            <select
+              value={picker.value}
+              onChange={e => onMove(picker.move(e.target.value))}
+              disabled={isOver(state)}
+              className="w-full rounded-lg border border-stone-300 bg-white py-1.5 text-xs text-stone-800"
+            >
+              {picker.options.map(o => <option key={o.id} value={o.id}>{o.name}</option>)}
+            </select>
+          </label>
+        );
+        if (actions.length === 0) return <div key={key} className={look}>{words}{choice}</div>;
         return (
           <div key={key} className={look}>
             {words}
+            {choice}
             <div className="mt-auto flex flex-col gap-1 pt-1.5">
               {actions.map(action => {
                 const price = priceOf(board, state, action.move) ?? 0;

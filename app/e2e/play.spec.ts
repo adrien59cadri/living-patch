@@ -401,3 +401,10 @@ test('the way back to the game stays in view on the rules page', async ({ page }
   await page.getByRole('region', { name: 'Trouble and answers' }).scrollIntoViewIfNeeded();
   await expect(back).toBeInViewport();
 });
+
+test('what is still in the pile can be looked at from the cards', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
+  await page.goto('#/play');
+  await page.getByRole('button', { name: /What could come/ }).click();
+  await expect(page.getByRole('region', { name: 'What could come' })).toContainText('One step away');
+});

@@ -31,6 +31,16 @@ Allow users to customize which organism types to track and display:
 - **More keystone plants**: see `keystone-plants-ecoregion5.md` for the genera still missing
 - **Fungi**: see `plan-fungi-support.md`
 
+### Build a Patch: a more fun daily patch (later)
+
+Asked for by a player: more varied starting situations, and a specific goal to reach.
+
+- **Start from more situations**, not only a few healthy plants: after a flood, overrun by an invader, heavily browsed by deer, a mown field, a pond that dried out, or a patch that is half built and missing something
+- **A goal for the day** that fits the situation, such as bring the frogs back, clear an invader and keep it out, get an owl to stay, or keep every species through a dry year
+- Today's patch already has a setback, invaders and a wish. The goal would replace the wish as the point of the day, with the score as how well it was done
+- To check for each: it can be reached from that start, more than one way of playing reaches it, and it is not reached by ending turns. `gameVariety.test.ts` is the place
+- Changes how daily patches are dealt. A day already under way needs to stay as it was
+
 ### 4. Build a Patch: shape the land (later)
 See `game-plan.md` for how this fits the short, mid and long term.
 

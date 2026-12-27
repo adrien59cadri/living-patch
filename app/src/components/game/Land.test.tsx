@@ -1,9 +1,9 @@
-import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { longGameIn, wildGameIn } from '../../lib/decks';
-import { startGame, type Board, type GameState } from '../../lib/game';
+import { play, raisable, startGame, type Board, type GameState } from '../../lib/game';
 import { Land } from './Land';
 
 const { species, symbiosis, decks } = buildIndexes([basePack]);
@@ -64,5 +64,20 @@ describe('the tile for what comes from next door', () => {
     unmount();
     show({ ...start, patch: [], water: 0 });
     expect(screen.getByText(/waits\. (Needs|More food)/)).toBeInTheDocument();
+  });
+});
+
+describe('the nursery on the volunteers tile', () => {
+  const board = longGameIn(decks[0], species, symbiosis, 'a')!;
+  let state = startGame(board);
+  for (const id of state.row) state = play(board, state, { type: 'add', id });
+
+  it('lets the player pick which plant it raises', () => {
+    const onMove = vi.fn();
+    const [plant] = raisable(board, state);
+    render(<Land board={board} state={{ ...state, long: { ...state.long!, hasNursery: true } }} onMove={onMove} only={['volunteers']} />);
+    fireEvent.change(screen.getByRole('combobox', { name: 'Nursery raises' }), { target: { value: plant } });
+    expect(onMove).toHaveBeenCalledWith({ type: 'raise', id: plant });
+    expect(screen.getByText(/The nursery plants 3 a turn/)).toBeInTheDocument();
   });
 });
