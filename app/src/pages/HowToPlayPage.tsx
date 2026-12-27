@@ -159,6 +159,8 @@ export default function HowToPlayPage() {
           <li>Plants and plant eaters tend to come first, hunters later. Most are well known, with a few to discover.</li>
           <li>You see {ROW_SIZE} cards. When you add one, the next from the pile takes its place. If you could add fewer than {MIN_CHOICES}, the game looks further down the pile for one you can.</li>
           <li><strong>Swap all</strong> costs {SWAP_COST} and replaces the whole row. The old cards go under the pile and come round again.</li>
+          <li><strong>Help is near.</strong> In a long game, the next cards hold a hunter for what runs wild, if one can live here. At the Beaver pond they also hold a beaver, and food for it until it has three kinds.</li>
+          <li><strong>🎯 Counts for a goal</strong> on a card means it brings a goal of this chapter closer.</li>
           <li>In a long game, one card makes way for a new one after each turn in which you add nothing. The card says so. A species you lose goes back under the pile.</li>
         </List>
       </Part>

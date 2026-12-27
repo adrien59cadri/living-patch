@@ -241,3 +241,23 @@ export function goalsNow(board: Board, state: GameState): Progress[] {
     }
   });
 }
+
+/** Whether adding this species brings a goal of this chapter closer. Not said of goals that nearly every card helps */
+export function helpsGoal(board: Board, state: GameState, id: string): boolean {
+  const long = state.long;
+  if (!board.chapters || !long?.chapter || long.isDone) return false;
+  const { goals } = board.chapters[long.chapter - 1];
+  const progress = goalsNow(board, state);
+  const species = board.speciesById.get(id)!;
+  return goals.some((goal, i) => {
+    if (progress[i].met) return false;
+    switch (goal.kind) {
+      case 'top_hunters': return board.topHunters!.includes(id);
+      case 'water_life': return board.waterLife!.includes(id);
+      case 'bank': return !!species.holds_banks;
+      case 'rare': return isThreatened(species);
+      case 'settle_water': return !!species.builds_dams;
+      default: return false;
+    }
+  });
+}

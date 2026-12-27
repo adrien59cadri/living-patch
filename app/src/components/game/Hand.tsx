@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { groundNote, lacksBox, linkWords, isUnhunted, setbackOf, SWAP_COST, THREATENED_BONUS, blockerOf, canAdd, canMoreCome, canDo, canLive, costOf, incomeOf, isKeystone, isThreatened, linksOf, lostNext, missingFor, movesOnNext, nameOf, pestEatenBy, unlockedBy, wouldBeHit } from '../../lib/game';
+import { groundNote, lacksBox, linkWords, isUnhunted, setbackOf, SWAP_COST, THREATENED_BONUS, blockerOf, canAdd, canMoreCome, canDo, canLive, costOf, damBuilders, incomeOf, isKeystone, isThreatened, linksOf, lostNext, missingFor, movesOnNext, nameOf, pestEatenBy, unlockedBy, wouldBeHit } from '../../lib/game';
+import { helpsGoal } from '../../lib/chapters';
 import type { Board, GameState } from '../../lib/game';
 import { ACTION_STYLE } from './actionStyle';
 import { Photo } from './Photo';
@@ -119,6 +120,8 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd }: Props) {
                 </span>
                 <span className="mt-1 line-clamp-3 text-xs leading-4 text-stone-600">
                   {wish?.kind === 'bring' && wish.id === id && <span className="font-medium text-amber-800">✨ Your wish. </span>}
+                  {helpsGoal(board, state, id) && <span className="font-medium text-emerald-800">🎯 Counts for a goal. </span>}
+                  {!!state.water && board.speciesById.get(id)!.builds_dams && damBuilders(board, state) === 0 && <span className="font-medium text-emerald-800">Looks after the dam. </span>}
                   {isKeystone(board, id) && <span className="font-medium text-emerald-800">Keystone. </span>}
                   {isThreatened(board.speciesById.get(id)!) && <span className="font-medium text-amber-800">Threatened +{THREATENED_BONUS}. </span>}
                   {groundNote(board, state, id) && <span className="font-medium text-amber-800">💧 {groundNote(board, state, id)}. </span>}
