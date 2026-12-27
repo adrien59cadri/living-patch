@@ -115,8 +115,8 @@ export default function HowToPlayPage() {
           <p>
             <strong>Patches help each other.</strong> Once a long game has finished its first chapter, a new long game in a place connected to it can start next to it. Up to {MOST_COMING} species that thrive there
             come over by themselves, and seed you collected there ({SEED_COST} effort a plant, {MOST_SEEDS} kinds at most) grows from the start.
-          </li>
-          <li>
+          </p>
+          <p>
             <strong>Next door</strong> to the Beaver pond are a creek and other ponds. In a long game algae, water insects, snails and small fish come over from there by themselves: one a turn, free and
             without a card, once there is water and food for them. Those you lose can come back later. Everything else you bring yourself, with cards.
           </p>
