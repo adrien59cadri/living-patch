@@ -42,6 +42,7 @@ Players rebuild a patch of the Pennypack Creek valley, near Philadelphia. They s
 - **Learn before you commit.** Every card can be read in full for free.
 - **Looking after the land is half the game.** Restoration is mostly managing deer and invaders, so adding species alone should do badly.
 - **Daily patches are casual and fun.** (Adrien, December 2026.) Someone who adds what fits and never deals with the deer should still get a star on most days, and looking after the land should still pay off clearly. `casualDaily.test.ts` and `gameVariety.test.ts` check both. The hard choices belong in the long game.
+- **Never suggest what does not belong here.** Species people brought, invasive or not, are never a card, a wish, a neighbor or something an animal "needs". They only come as trouble. `nativesOnly.test.ts` checks every place.
 - **Nature's way first, and lasting over repeated.** Where an animal or a planting can do a job, offer that before anything built or done by hand. What is built or bought should last for good, or a long time, not need doing again. (Adrien, December 2026. Daily patches, 16 turns long, keep their short-term moves.)
 - **Dangers are announced, answers are not.** Players see what is about to be harmed. They see who would leave, and points only after they act. What was possible is shown at the end, so a patch is worth playing again.
 

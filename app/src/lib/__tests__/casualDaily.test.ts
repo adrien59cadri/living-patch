@@ -40,11 +40,4 @@ describe('a daily patch', () => {
     const [daily, long] = [puzzleIn(decks[0], species, symbiosis, DAYS[0])!.board, longGameIn(decks[0], species, symbiosis, 'a')!];
     expect(breedsAt(daily)).toBeGreaterThan(2 * breedsAt(long));
   });
-
-  it('never offers rats, house mice or other species that do not belong here', () => {
-    for (const deck of decks) {
-      const { board } = puzzleIn(deck, species, symbiosis, DAYS[1])!;
-      expect(board.deck.filter(id => board.speciesById.get(id)!.status)).toEqual([]);
-    }
-  });
 });
