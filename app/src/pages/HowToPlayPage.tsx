@@ -157,7 +157,7 @@ export default function HowToPlayPage() {
           <li><strong>Trouble moves on</strong>: invaders spread or arrive, deer breed, and the setback strikes when its turn has come.</li>
           <li>In <em>Let them come</em>, new animals move in last.</li>
         </ol>
-        <p>Before you end a turn, the game warns you how many species would go. <strong>Undo</strong> takes back as many moves as you like, <strong>Redo</strong> makes them again, and <strong>Watch replay</strong> plays your game back for you to watch. You can play on from any move in it. In a long game, <strong>New game</strong> lets you restart the same patch, with the same land and cards, or get a new one.</p>
+        <p>Before you end a turn, the game warns you how many species would go. <strong>Undo</strong> takes back as many moves as you like, <strong>Redo</strong> makes them again, and <strong>Watch replay</strong> plays your game back for you to watch. You can play on from any move in it. In a long game, <strong>New game</strong> lets you restart the same patch, with the same land and cards, or get a new one. In some places you can also choose how it begins, such as after a flood.</p>
       </Part>
 
       <Part id="species">

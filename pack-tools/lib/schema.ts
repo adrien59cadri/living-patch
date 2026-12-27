@@ -279,6 +279,35 @@ const OldLinksSchema = z
   })
   .strict();
 
+/**
+ * Another way a long game in a place can begin: what is there on the first turn, and a job of its own in the first
+ * chapter. Its ID becomes part of the seed of a saved game, so never rename one or change what it begins with
+ */
+export const StartSchema = z
+  .object({
+    id: z.string().regex(/^[a-z]+(_[a-z]+)*$/),
+    name: z.string().min(1),
+    icon: z.string().min(1),
+    /** What happened here, for the player to choose by. `source` backs it */
+    about: z.string().min(1),
+    source: z.string().url(),
+    /** What to do about it in the first chapter */
+    job: z.string().min(1),
+    /** The goal that is only in the first chapter of this start. The app knows what each means */
+    goal: z.enum(['bank', 'few_deer', 'grassland', 'open', 'settle_water', 'clear']),
+    /** One of the lands of the deck, where it has more than one */
+    land: word(LANDS).optional(),
+    /** Comes first */
+    setback: word(SETBACK_IDS).optional(),
+    species: z.array(TaxonId).min(1),
+    weeds: z.array(TaxonId).min(1).optional(),
+    herd: z.number().int().positive().optional(),
+    /** Steps, as in the app: 0 meadow to 3 pond, and 0 open to 3 young woods */
+    water: z.number().int().min(0).max(3).optional(),
+    woody: z.number().int().min(0).max(3).optional(),
+  })
+  .strict();
+
 /** A place to play: which species of a guide take part, and what can go wrong. The rules themselves are in the app. */
 export const DeckSchema = z
   .object({
@@ -301,6 +330,8 @@ export const DeckSchema = z
     species: z.array(TaxonId).min(1),
     /** What is here before the player does anything, instead of a few plants. Animals only stay if their needs are met */
     begins_with: z.object({ species: z.array(TaxonId).min(1), weeds: z.array(TaxonId).min(1) }).strict().optional(),
+    /** Other ways a long game can begin here, besides the usual one */
+    starts: z.array(StartSchema).min(1).optional(),
     /** Column and row on the map of places. A drawing like a metro map, so not where it really is */
     map_spot: z.tuple([z.number().int().nonnegative(), z.number().int().nonnegative()]),
     /** One entry for each time links changed */

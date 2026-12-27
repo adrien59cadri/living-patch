@@ -4,6 +4,7 @@ import { useDataset } from '../hooks/useDataset';
 import { getCommonName } from '../lib/labels';
 import { CORRIDOR_COST, LONG_RULES, MOST_SEEDS, OPEN_COST, SHARE_COST, canHelp, isOver } from '../lib/game';
 import type { Help } from '../lib/game';
+import { StartPicker } from '../components/game/StartPicker';
 import { ACTION_STYLE } from '../components/game/actionStyle';
 import { clearLong, madeCorridors, newSeed, openedStreams, readLearned, readLong, readPlace, saveLong, saveMode, savePlace, startedLong } from '../lib/gameStorage';
 import { connectedTo, crossers, MOST_WALKING, helpFrom, patchesOf, pathsNow, withRiver } from '../lib/patches';
@@ -13,7 +14,7 @@ import { TREE, learnText, learnedIn } from '../lib/tree';
 import type { LearnId, WorldMove } from '../lib/tree';
 import { settingById } from '../lib/settings';
 import type { Way } from '../../../pack-tools/lib/vocabulary';
-import type { Deck, Line, Path, Species } from '../types';
+import type { Deck, Line, Path, Species, Start } from '../types';
 
 /** One for each line, in the order of the pack. The name of a line is always next to its color */
 const COLORS = ['#0f766e', '#b45309', '#6d28d9', '#be185d'];
@@ -153,6 +154,8 @@ export default function MapPage() {
   const [cleared, setCleared] = useState(0);
   // Counts the taps on a place where there is something to choose, to bring that choice into view
   const [asked, setAsked] = useState(0);
+  // How a new game begins there. Another place starts with the usual one again
+  const [begins, setBegins] = useState<Start | null>(null);
   const choice = useRef<HTMLElement>(null);
   useEffect(() => {
     if (asked > 0) choice.current?.scrollIntoView();
@@ -207,9 +210,9 @@ export default function MapPage() {
   );
   const isEmptyAt = (id: string) => !readLong(`${id}/wild`)?.moves.length;
   const isEmpty = isEmptyAt(place.id);
-  /** Goes to the game there. With help, a new one starts, so only where nothing would be lost */
-  const open = (id: string, help?: Help) => {
-    if (help) saveLong(`${id}/wild`, { seed: newSeed(), moves: [], rules: LONG_RULES, help: withRiver(help, id, drawn, opened) });
+  /** Goes to the game there. With help or a start of its own, a new one begins, so only where nothing would be lost */
+  const open = (id: string, help?: Help, start?: Start | null) => {
+    if (help || start) saveLong(`${id}/wild`, { seed: newSeed(start?.id), moves: [], rules: LONG_RULES, help: withRiver(help, id, drawn, opened) });
     savePlace(id);
     saveMode('wild');
     navigate('/play');
@@ -218,10 +221,11 @@ export default function MapPage() {
     const help = patches.get(other.id)!.map(p => helpFrom(p, deck, by, true)).find(h => h !== null);
     return help ? [help] : [];
   });
-  /** A tap plays there. Only where a new game could start with help, the player chooses how first */
+  /** A tap plays there. Only where there is more than one way to start a new game, the player chooses first */
   const tap = (deck: Deck) => {
-    if (!isEmptyAt(deck.id) || helpersOf(deck).length === 0) return open(deck.id);
+    if (!isEmptyAt(deck.id) || (helpersOf(deck).length === 0 && !deck.starts)) return open(deck.id);
     setPicked(deck.id);
+    setBegins(null);
     setWay(null);
     setAsked(n => n + 1);
   };
@@ -295,7 +299,8 @@ export default function MapPage() {
           <p>{place.near} · {statusOf(wildOf(patches.get(place.id)!))}</p>
           {isEmpty && helpersOf(place).length > 0 && <p className="mt-1 font-medium text-emerald-800">A patch of yours next door can help. Start next to it below, or alone.</p>}
         </div>
-        <button onClick={() => open(place.id)} className="w-full rounded-lg bg-emerald-700 px-3 py-2 font-medium text-white hover:bg-emerald-800">{!isEmpty ? 'Go on here' : helpersOf(place).length > 0 ? 'Start alone' : 'Play here'}</button>
+        {isEmpty && place.starts && <StartPicker starts={place.starts} picked={begins} onPick={setBegins} />}
+        <button onClick={() => open(place.id, undefined, isEmpty ? begins : null)} className="w-full rounded-lg bg-emerald-700 px-3 py-2 font-medium text-white hover:bg-emerald-800">{!isEmpty ? 'Go on here' : helpersOf(place).length > 0 ? 'Start alone' : 'Play here'}</button>
         <h3 className="font-semibold text-stone-900">What can come here from its neighbors</h3>
         <ul className="space-y-2">
           {connectedTo(place.id, paths, decks).map(({ deck, by, about }) => {
@@ -313,7 +318,7 @@ export default function MapPage() {
                   </> : theirs.length === 0 ? 'You have not played there yet.'
                     : theirs.some(p => canHelp(p.state)) ? 'Nothing thrives there yet that can live here too.' : 'It can help once its first chapter is complete.'}
                 </p>
-                {help && isEmpty && <button onClick={() => open(place.id, help)} className={`${ACTION_STYLE} mt-2 w-full px-3 py-2`}>Start next to your {deck.name}</button>}
+                {help && isEmpty && <button onClick={() => open(place.id, help, begins)} className={`${ACTION_STYLE} mt-2 w-full px-3 py-2`}>Start next to your {deck.name}</button>}
                 <Crossers species={crossers(deck, place, by, species)} />
                 <p className="mt-1 text-xs text-stone-600">{about}</p>
               </li>

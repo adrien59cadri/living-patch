@@ -2,7 +2,7 @@ import { seededRandom } from './random';
 import { INTERACTION_VERBS, wordsOf } from '../../../pack-tools/lib/interactions';
 import type { LinkWords } from '../../../pack-tools/lib/interactions';
 import type { InteractionVerb } from '../../../pack-tools/lib/interactions';
-import type { Deck, Species, Symbiosis } from '../types';
+import type { Deck, Species, Start, Symbiosis } from '../types';
 import { FUNGI_FORMS, PLANT_FORMS } from './designTokens';
 import { getCommonName } from './labels';
 import { HANDS_OFF, HANDS_OFF_BEFORE, chaptersOf, goalsNow } from './chapters';
@@ -578,7 +578,7 @@ function wishFor(day: number | null, random: () => number, deck: string[], depth
 
 /** What a deck decides about its games. Everything else is the same for all. */
 export type Neighbor = NonNullable<Deck['neighbors']>[number];
-export type DeckRules = Pick<Deck, 'region' | 'lands' | 'grazer' | 'neighbors' | 'begins_with' | 'opens' | 'roads'> & { help?: Help };
+export type DeckRules = Pick<Deck, 'region' | 'lands' | 'grazer' | 'neighbors' | 'begins_with' | 'opens' | 'roads'> & { help?: Help; start?: Start };
 /** What another patch of the player and the opened streams give a new game. Without a patch, `place` and `name` are empty. Kept with that game, so changing the other patch later can't change it */
 export interface Help {
   /** The deck it was played with, and its name */
@@ -611,7 +611,9 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   const deckSize = isLong ? LONG_DECK_SIZE : DECK_SIZE;
   const mostDiscoveries = isLong ? 2 * MOST_DISCOVERIES : MOST_DISCOVERIES;
   const random = seededRandom(seed);
-  const { region, lands, grazer, neighbors: nextDoor = [], help, begins_with: begins, opens, roads } = rules;
+  const { region, grazer, neighbors: nextDoor = [], help, opens, roads, start: situation } = rules;
+  const lands = situation?.land ? rules.lands.filter(l => l.land === situation.land) : rules.lands;
+  const begins = situation ?? rules.begins_with;
   const local = allSpecies
     .filter(s => (s.occurrences ?? []).some(o => o.region === region) || s.region === region)
     .sort((a, b) => (a.id < b.id ? -1 : 1));
@@ -648,7 +650,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   const isShady = land === 'shady_woods';
   const setting = settingById(land);
   // A long game behind a dam begins with what sets it apart
-  const setback = isBehindDam && isLong ? SETBACKS.dam_break : SETBACKS[possible[day === null ? Math.floor(random() * possible.length) : Math.floor(day / lands.length) % possible.length]];
+  const setback = situation?.setback ? SETBACKS[situation.setback] : isBehindDam && isLong ? SETBACKS.dam_break : SETBACKS[possible[day === null ? Math.floor(random() * possible.length) : Math.floor(day / lands.length) % possible.length]];
   const between = ([first, last]: readonly [number, number]) => first + Math.floor(random() * (last - first + 1));
   const arrivals = INVADERS_ARRIVE.map(between);
   const setbackStrikes = between(SETBACK_STRIKES);
@@ -767,6 +769,8 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     // There is always an answer to a pest, where nature has one
     knownFirst((pest?.eatenBy ?? []).filter(id => depth.has(id))).slice(0, DRIVES_PEST_OUT + 1).forEach(choose);
   }
+  // The first chapter asks for these, so there are enough to choose from
+  if (situation?.goal === 'bank') knownFirst([...plants].filter(id => byId.get(id)!.holds_banks)).slice(0, LIVING_BANK + 2).forEach(choose);
   const isHit = (id: string) => !!setback.hits?.(byId.get(id)!);
   knownFirst([...plants].filter(isHit)).slice(0, 3).forEach(choose);
   knownFirst([...plants].filter(id => damagedByDeer(id))).slice(0, 4).forEach(choose);
@@ -813,8 +817,8 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   const others = shuffle(byUse.filter(id => !attacked.has(id) && !exposedPlant.includes(id)).sort((a, b) => Number(fitsNow(b)) - Number(fitsNow(a))).slice(0, 7));
   const start = here.length > 0 ? here : [...threatenedPlant, ...exposedPlant, ...others].slice(0, STARTING_PLANTS);
   start.push(...seeds.filter(id => !start.includes(id)));
-  // A pond is never without algae
-  start.push(...comers.filter(id => byId.get(id)!.form === 'algae'));
+  // A pond is never without algae, unless it drained before the game began
+  start.push(...comers.filter(id => byId.get(id)!.form === 'algae' && fitAt(byId.get(id)!, situation?.water ?? POND) !== 'none'));
   // Plants and plant eaters tend to turn up first, hunters later. Little-known species wait until the game is under way.
   const deck = [...chosen]
     .filter(id => !start.includes(id) && !comers.includes(id))
@@ -830,6 +834,14 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   for (const id of builders) {
     const at = deck.indexOf(id);
     if (at >= EATER_WITHIN) deck.splice(Math.floor(random() * EATER_WITHIN), 0, ...deck.splice(at, 1));
+  }
+
+  // What can live on the ground as it is now comes before what has to wait for it to change
+  const water = situation?.water ?? POND;
+  const woody = situation?.woody ?? OPEN;
+  if (situation && (isBehindDam || isField)) {
+    const isReady = (id: string) => (isBehindDam ? fitAt(byId.get(id)!, water, true) : growthFit(byId.get(id)!, woody)) !== 'none';
+    deck.splice(0, deck.length, ...deck.filter(isReady), ...deck.filter(id => !isReady(id)));
   }
 
   // What the fish of an opened stream eat comes early, with what that needs itself, or opening it would show too late
@@ -908,7 +920,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     setting, speciesById: byId, needs, eats, hunters, start, comers, hasNeighbors: nextDoor.length > 0 && comers.length > 0, deck, pondLife, wetLife, spareBank,
     pestEaters: coming.flatMap(i => (i.pest ? [i.pest.eatenBy] : [])), skipsWater: isBehindDam || isField || isShady || land === 'marsh',
     hasAllFour: version >= 8,
-    laterPlants, holdsPlants: version >= 14, handsOff: version >= 14 ? HANDS_OFF : HANDS_OFF_BEFORE,
+    situation, laterPlants, holdsPlants: version >= 14, handsOff: version >= 14 ? HANDS_OFF : HANDS_OFF_BEFORE,
     isBest: id => (isBehindDam ? atHomeAt(byId.get(id)!, POND, true) : atHome(id)),
     isRare: id => isThreatened(byId.get(id)!),
     pillarsAmong: ids => pillarsOf({ links: [...links.values()], speciesById: byId }, ids).size,
@@ -917,8 +929,8 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   return {
     seed,
     setting,
-    ...(isBehindDam && { startWater: POND }),
-    ...(isField && { startWoody: OPEN }),
+    ...(isBehindDam && { startWater: water }),
+    ...(isField && { startWoody: woody }),
     ...(isShady && { startLight: DEEP_SHADE }),
     ...(weeds.length > 0 && { startCover: Object.fromEntries(weeds.map(id => [id, 1])) }),
     ...(comers.length > 0 && { comers, neighbors }),
@@ -951,7 +963,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     })),
     setback,
     setbackStrikes,
-    herd: STARTING_HERD,
+    herd: situation?.herd ?? STARTING_HERD,
     ...(!isLong && { isCalm: true }),
     browsed: new Map([...chosen].filter(id => plants.has(id) && (damagedByDeer(id) || eatenByDeer.has(id)))
       .map(id => [id, damagedByDeer(id)])),

@@ -2707,6 +2707,45 @@
       "map_spot": [
         1,
         1
+      ],
+      "starts": [
+        {
+          "id": "flood",
+          "name": "After a flood",
+          "icon": "🌊",
+          "about": "A flood tore the plants off the banks of the creek. It also carried in pieces of knotweed, which grow into new plants. Knotweed holds a bank poorly, so the next flood takes more.",
+          "source": "https://extension.psu.edu/japanese-knotweed",
+          "job": "The banks are bare and knotweed is moving in. Get trees and shrubs growing that hold the soil, before the next flood.",
+          "goal": "bank",
+          "land": "creek",
+          "setback": "flood",
+          "species": [
+            "plant_silver-maple",
+            "plant_spotted-jewelweed",
+            "plant_tulip-poplar"
+          ],
+          "weeds": [
+            "plant_japanese-knotweed"
+          ]
+        },
+        {
+          "id": "deer",
+          "name": "Too many deer",
+          "icon": "🦌",
+          "about": "The trees still stand, but deer ate nearly all that grew under them. City slides give 129 deer per square mile in Pennypack Park in 2000, and 86 in 2016.",
+          "source": "https://allegheny-saf.squarespace.com/s/15-Urban-Restoration_Helms-Witmer-edits-copy-2.pdf",
+          "job": "The herd is as big as it gets, and eats what you plant. Bring it down, then fill the empty floor.",
+          "goal": "few_deer",
+          "land": "woods",
+          "species": [
+            "plant_white-oak",
+            "plant_tulip-poplar",
+            "plant_american-beech",
+            "plant_black-cherry",
+            "mammal_eastern-gray-squirrel"
+          ],
+          "herd": 6
+        }
       ]
     },
     {
@@ -3216,6 +3255,42 @@
       "map_spot": [
         0,
         0
+      ],
+      "starts": [
+        {
+          "id": "broken_dam",
+          "name": "After the dam broke",
+          "icon": "🌧️",
+          "about": "The beavers are gone, and nobody mended their dam. Dams need care, above all after heavy rain. The pond has drained to a wet meadow.",
+          "source": "https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/beaver",
+          "job": "Choose: bring the beavers and the water back, or let the ground dry and become a meadow.",
+          "goal": "settle_water",
+          "species": [
+            "plant_tussock-sedge",
+            "plant_soft-rush",
+            "plant_swamp-milkweed",
+            "plant_spotted-jewelweed"
+          ],
+          "water": 1
+        },
+        {
+          "id": "reeds",
+          "name": "Choked with reeds",
+          "icon": "🌾",
+          "about": "Common reed and purple loosestrife crowd the edge of the pond. In a five-year study in Chesapeake marshes, treating the reed year after year let native plants come back, though the places still differed from untouched ones.",
+          "source": "https://doi.org/10.1002/ecs2.4392",
+          "job": "Two weeds have the shore. Clear them out, and give the space to native plants before they return.",
+          "goal": "clear",
+          "species": [
+            "plant_common-cattail",
+            "plant_fragrant-water-lily",
+            "plant_buttonbush"
+          ],
+          "weeds": [
+            "plant_common-reed",
+            "plant_purple-loosestrife"
+          ]
+        }
       ]
     },
     {
@@ -3393,6 +3468,41 @@
             "bird_american-crow eats reptile_eastern-box-turtle",
             "reptile_black-racer eats mammal_white-footed-mouse,mammal_meadow-vole"
           ]
+        }
+      ],
+      "starts": [
+        {
+          "id": "lawn",
+          "name": "A mown lawn",
+          "icon": "🏡",
+          "about": "Grass cut every week, with a few violets and one oak. A lawn may look healthy, but constant mowing takes homes and food away from wildlife.",
+          "source": "https://www.pa.gov/agencies/pgc/habitat-management/landowner-assistance/improving-habitat-for-wildlife/mowing-and-wildlife",
+          "job": "Almost nothing lives here yet. Sow native grasses and wildflowers, and the animals follow.",
+          "goal": "grassland",
+          "species": [
+            "plant_common-violet",
+            "plant_white-oak"
+          ]
+        },
+        {
+          "id": "overgrown",
+          "name": "An overgrown field",
+          "icon": "🪾",
+          "about": "Nobody has mown this field for years. Without mowing or fire, shrubs and trees take the place of a grassland.",
+          "source": "https://www.pa.gov/agencies/pgc/habitat-management/landowner-assistance/improving-habitat-for-wildlife/mowing-and-wildlife",
+          "job": "It is a thicket, full of multiflora rose. Open it up again, and keep it open.",
+          "goal": "open",
+          "species": [
+            "plant_eastern-red-cedar",
+            "plant_black-cherry",
+            "plant_blackhaw",
+            "plant_goldenrod",
+            "plant_little-bluestem"
+          ],
+          "weeds": [
+            "plant_multiflora-rose"
+          ],
+          "woody": 2
         }
       ]
     },

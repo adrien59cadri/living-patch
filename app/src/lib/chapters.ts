@@ -1,6 +1,6 @@
-import { VOLES_HOLD } from './growth';
+import { VOLES_HOLD, isOpenLife } from './growth';
 import { isFloorPlant } from './light';
-import type { Species } from '../types';
+import type { Species, Start } from '../types';
 import {
   BEAVERS_DAM, KEYSTONE_LINKS, LIVING_BANK, PILLAR_LINKS, THRIVING_AT, bankOf, damBuilders, floorPlants, isThreatened, isThriving, isWet, likesWetGround, pillarsOf, setbackOf,
 } from './game';
@@ -27,6 +27,10 @@ export type ChapterGoal =
   | { kind: 'clear'; turns: number }
   | { kind: 'settle_water' }
   | { kind: 'open'; turns: number }
+  /** A herd no bigger than this */
+  | { kind: 'few_deer'; most: number }
+  /** Kinds of plants of open ground */
+  | { kind: 'grassland'; count: number }
   /** Kinds of plants under the trees */
   | { kind: 'floor'; count: number }
   /** Turns in which light reached the floor of the woods */
@@ -71,6 +75,9 @@ const SECOND_CALM = 5;
 const CLEAR_TURNS = 3;
 const OPEN_TURNS = 10;
 const LIT_TURNS = 10;
+const FIRST_OPEN_TURNS = 4;
+const FEW_DEER = 2;
+const GRASSLAND = 10;
 const FIRST_FLOOR = 8;
 const SECOND_FLOOR = 16;
 const PILLARS = 25;
@@ -117,6 +124,8 @@ interface Dealt {
   spareBank: string[];
   /** Water is not what the second chapter is about: it is wet already, or a dry field */
   skipsWater: boolean;
+  /** How the game began, when not in the usual way. The first chapter is about it */
+  situation?: Start;
   /** Plants on top of the cards, for the third chapter */
   laterPlants: string[];
   /** Some of the plants wait for the second chapter */
@@ -133,7 +142,7 @@ interface Dealt {
 
 /** Splits what was dealt over the chapters. An animal never comes before the only things it can live on. */
 export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[]; waterLife: string[]; topHunters: string[] } {
-  const { setting, speciesById, needs, eats, hunters, comers, deck, pestEaters, pondLife, wetLife, skipsWater } = dealt;
+  const { setting, speciesById, needs, eats, hunters, comers, deck, pestEaters, pondLife, wetLife, skipsWater, situation } = dealt;
   const start = [...new Set([...dealt.start, ...comers])];
   const all = [...start, ...deck];
   const isWater = (id: string) => isWaterLife(speciesById.get(id)!, setting, !needs.has(id));
@@ -172,7 +181,8 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
   if (dealt.holdsPlants) {
     // As many of those that do well here as of the others, and never the only food or home of an animal dealt before
     const eaters = dealtFirst.filter(id => needs.has(id));
-    const isSpare = (id: string) => eaters.every(e => needs.get(e)!.every(n => !n.providers.includes(id)
+    const isAskedFor = (id: string) => situation?.goal === 'bank' && !!speciesById.get(id)!.holds_banks;
+    const isSpare = (id: string) => !isAskedFor(id) && eaters.every(e => needs.get(e)!.every(n => !n.providers.includes(id)
       || n.providers.filter(p => p !== id && !held.has(p) && (start.includes(p) || dealtFirst.includes(p))).length > 1));
     for (const isBest of [true, false]) {
       const plants = dealtFirst.filter(id => !needs.has(id) && dealt.isBest(id) === isBest);
@@ -189,7 +199,25 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
   const upTo = (most: number, supply: number) => Math.min(most, Math.floor(supply * REACHABLE));
   const isWood = setting.id === 'shady_woods';
   const isFloor = (id: string) => isFloorPlant(speciesById.get(id)!);
-  const takeRoot: Chapter = isWood ? {
+  const isGrassland = (id: string) => !needs.has(id) && isOpenLife(speciesById.get(id)!);
+  /** What only this start asks for, in place of animals with a second food */
+  const ownGoal = (goal: Start['goal']): ChapterGoal => {
+    switch (goal) {
+      case 'bank': case 'settle_water': return { kind: goal };
+      case 'few_deer': return { kind: 'few_deer', most: FEW_DEER };
+      case 'grassland': return { kind: 'grassland', count: upTo(GRASSLAND, reach.filter(isGrassland).length) };
+      case 'open': return { kind: 'open', turns: FIRST_OPEN_TURNS };
+      case 'clear': return { kind: 'clear', turns: CLEAR_TURNS };
+    }
+  };
+  /** A goal the first chapter had already is not asked for again */
+  const orElse = (goal: ChapterGoal, other: ChapterGoal): ChapterGoal => (situation?.goal === goal.kind ? other : goal);
+  const animalGoal: ChapterGoal = { kind: 'animals', count: upTo(dealt.hasNeighbors ? FIRST_ANIMALS_WITH_NEIGHBORS : FIRST_ANIMALS, animals.length) };
+  const takeRoot: Chapter = situation ? {
+    name: situation.name, icon: situation.icon, job: situation.job,
+    goals: [ownGoal(situation.goal), animalGoal, { kind: 'calm', turns: FIRST_CALM }],
+    brings: [], opens: [],
+  } : isWood ? {
     name: 'Under the trees', icon: '🌱',
     job: 'The tall trees and their birds are here, but the floor is full of weeds. Pull them out, and plant what grows in the shade.',
     goals: [{ kind: 'floor', count: upTo(FIRST_FLOOR, reach.filter(isFloor).length) }, { kind: 'clear', turns: CLEAR_TURNS }, { kind: 'calm', turns: FIRST_CALM }],
@@ -197,7 +225,7 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
   } : {
     name: 'Take root', icon: '🌱',
     job: 'Get plants growing, and the first animals that live on them.',
-    goals: [{ kind: 'animals', count: upTo(dealt.hasNeighbors ? FIRST_ANIMALS_WITH_NEIGHBORS : FIRST_ANIMALS, animals.length) }, { kind: 'backup', count: upTo(FIRST_BACKUP, withBackup) }, { kind: 'calm', turns: FIRST_CALM }],
+    goals: [animalGoal, { kind: 'backup', count: upTo(FIRST_BACKUP, withBackup) }, { kind: 'calm', turns: FIRST_CALM }],
     brings: [], opens: [],
   };
   const waterLife = [...inWater.filter(isWater), ...pondLife, ...wetLife];
@@ -220,13 +248,13 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
     ? {
       name: 'Bring back the hunters', icon: '🦉',
       job: setting.id === 'beaver_pond' ? 'Hunters at the top need a rich patch below them. Settle how much water there will be.' : 'Hunters at the top need a rich patch below them. Keep invaders out of the marsh.',
-      goals: [hunterGoal, setting.id === 'beaver_pond' ? { kind: 'settle_water' } : { kind: 'clear', turns: CLEAR_TURNS }, { kind: 'calm', turns: SECOND_CALM }],
+      goals: [hunterGoal, setting.id === 'beaver_pond' ? orElse({ kind: 'settle_water' }, { kind: 'clear', turns: CLEAR_TURNS }) : { kind: 'clear', turns: CLEAR_TURNS }, { kind: 'calm', turns: SECOND_CALM }],
       brings: [...atTheTop, ...heldPlants], opens: ['a yearly hunt', 'trained volunteers'],
     }
     : {
       name: 'Bring back the water', icon: '💧',
       job: 'Dig a pond or dam the creek, and make it a home for water life.',
-      goals: [{ kind: 'water' }, { kind: 'water_life', count: upTo(WATER_SPECIES, waterLife.length) }, { kind: 'bank' }],
+      goals: [{ kind: 'water' }, { kind: 'water_life', count: upTo(WATER_SPECIES, waterLife.length) }, orElse({ kind: 'bank' }, { kind: 'calm', turns: SECOND_CALM })],
       brings: [...inWater, ...dealt.spareBank, ...heldPlants], opens: ['a pond', 'a dam', 'a yearly hunt', 'trained volunteers'],
     };
   const open: Chapter = { name: 'Your own way', icon: '🌳', job: '', goals: [], brings: skipsWater || dealt.hasAllFour ? [] : atTheTop, opens: [] };
@@ -295,6 +323,8 @@ export function goalsNow(board: Board, state: GameState): Progress[] {
         return count(`At least ${need} species`, state.patch.length, need, `That is ${Math.round(STILL_HERE * 100)}% of the ${long.speciesBefore ?? 0} you had when this chapter began. A few may come and go.`);
       }
       case 'open': return count(`${goal.turns} turns without a thicket`, state.turn - Math.max(long.lastThicket ?? 0, long.began ?? 0), goal.turns, `Mow, or keep ${VOLES_HOLD} voles in the grass: they eat the seedlings of trees.`);
+      case 'few_deer': return { met: state.herd <= goal.most, text: `At most ${goal.most} deer`, progress: `${state.herd} now`, help: 'Reduce the herd, or pay for a yearly hunt. Those that stay go on breeding.' };
+      case 'grassland': return count(`${goal.count} kinds of grasses and wildflowers`, state.patch.filter(id => !board.needs.has(id) && isOpenLife(board.speciesById.get(id)!)).length, goal.count, 'Plants of open ground. Trees and shrubs do not count.');
       case 'floor': return count(`${goal.count} kinds of plants under the trees`, floorPlants(board, state.patch).length, goal.count, 'Shrubs, vines, ferns and wildflowers. Trees do not count.');
       case 'lit': return count(`${goal.turns} turns with light on the floor`, state.turn - Math.max(long.lastShade ?? 0, long.began ?? 0), goal.turns, 'Kill or cut a tree. Starts again when the woods fall back into deep shade.');
       case 'settle_water': {
@@ -322,6 +352,7 @@ export function helpsGoal(board: Board, state: GameState, id: string): boolean {
       case 'rare': return isThreatened(species);
       case 'settle_water': return !!species.builds_dams;
       case 'open': return !!species.eats_seedlings;
+      case 'grassland': return !board.needs.has(id) && isOpenLife(species);
       case 'floor': return isFloorPlant(species);
       default: return false;
     }

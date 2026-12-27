@@ -192,6 +192,15 @@ export function checkDataset(taxa: Taxon[], packs: Pack[], interactions: Interac
       for (const id of [...(deck.begins_with?.species ?? []), ...(deck.begins_with?.weeds ?? [])]) {
         if (!listed.has(id)) errors.push(`${at}: begins with ${id}, which is not one of its species`);
       }
+      for (const start of deck.starts ?? []) {
+        const what = `${at}: start ${start.id}`;
+        if (deck.starts!.filter(s => s.id === start.id).length > 1) errors.push(`${what}: listed twice`);
+        for (const id of [...start.species, ...(start.weeds ?? [])]) if (!listed.has(id)) errors.push(`${what}: begins with ${id}, which is not one of the deck's species`);
+        for (const id of start.weeds ?? []) if (known?.get(id) && known.get(id)!.status !== 'i') errors.push(`${what}: ${id} is not invasive, so it can't be a weed`);
+        const lands = deck.lands.filter(l => !start.land || l.land === start.land);
+        if (lands.length !== 1) errors.push(`${what}: must be on exactly one land of the deck`);
+        if (start.setback && !lands.some(l => l.setbacks.includes(start.setback!))) errors.push(`${what}: ${start.setback} is not a setback of its land`);
+      }
       if (!listed.has(deck.grazer)) errors.push(`${at}: its grazer ${deck.grazer} is not one of its species`);
     }
   }

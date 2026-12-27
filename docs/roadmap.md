@@ -97,6 +97,22 @@ In the Beaver pond, life comes over from the creek and from other ponds. Those n
 - Next: zones and a world level, once there are more places
 - Each station needs its own researched species list and a problem that plays differently, so grow it one place at a time
 
+**Starting situations** (built, December 2026): six other ways to begin a long game. See `game-design.md`. Next: for the backyard wood and Tinicum, and as goals for the daily patch
+
+**A campaign** (idea from a player, December 2026; a plan, not built)
+- **What it is**: the map played as one story, in which each patch begins with a situation, and what the player did before shows in the next one. The free map stays next to it, and no place is ever locked there
+- **First story, "Bring the creek back"**, five steps down the water line, all with parts that exist:
+  1. *Beaver pond, after the dam broke*: settle the water. Teaches that beavers keep water on the land
+  2. *Meadow, an overgrown field*: open it. Teaches that open land needs care
+  3. *Pennypack, too many deer*: help the woods come back. Teaches what a missing hunter does
+  4. *Pennypack, after a flood*: hold the banks. With beavers upstream in step 1 the first flood does less harm
+  5. *Tinicum*: the fish and birds of the earlier steps arrive. The ending shows the whole valley
+- **How long**: a step ends with its first chapter, or its second at most, so about 15 to 25 turns. A player can stay longer and finish a patch
+- **What carries over**: what thrives, seed, the nursery, opened streams and corridors, as today, and one line of story on what the last step changed. Losing a step costs nothing but a new try
+- **To build**: a list of steps in the pack (`campaigns`: place, start, what ends the step, a line before and after), a page or a band on the map with the next step, and its own shelf of saved games, so that it never overwrites a free game
+- **To decide**: whether effects of earlier choices should ever make a later step harder. A first version only helps
+- It could take the place of the learning run below, which it does better
+
 **A learning run** (idea)
 - A short guided path along the map that teaches one thing at each stop, say food chains in the valley, water at the Beaver pond, then keeping the Meadow open
 - Short goals and few cards, with a plain line on what happens in nature and a link to the source
