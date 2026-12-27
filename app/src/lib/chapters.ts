@@ -259,7 +259,7 @@ export function goalsNow(board: Board, state: GameState): Progress[] {
         const { setback, strikes } = setbackOf(board, state);
         const met = long.weathered > (long.weatheredBefore ?? 0);
         const turns = strikes - state.turn;
-        return { met, text: 'A setback that costs no animal', progress: met ? 'Done' : `${setback.name} in ${turns} turn${turns === 1 ? '' : 's'}`, help: 'Pay nothing to stop it, or it does not count. Animals stay if they have something else to live on.' };
+        return { met, text: 'A setback that costs no animal', progress: met ? 'Done' : `${setback.name} in ${turns} turn${turns === 1 ? '' : 's'}`, help: `Pay nothing to stop it, or it does not count. Animals stay if they have something else to live on.${board.soft && !board.animalsCome ? ' Those already at risk are not held against you.' : ''}` };
       }
       case 'rare': return count(`${goal.count} threatened species`, state.patch.filter(id => isThreatened(board.speciesById.get(id)!)).length, goal.count, 'Their cards say so. They have a ⭐.');
       case 'thriving': return count(`${goal.count} kinds of animals thriving`, state.patch.filter(id => isThriving(board, state, id)).length, goal.count, `An animal thrives from ${THRIVING_AT} of its kind on. More food means more of them.`);

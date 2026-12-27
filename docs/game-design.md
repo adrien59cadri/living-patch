@@ -2,6 +2,18 @@
 
 The rules are in `app/src/lib/game.ts`, the kinds of land in `app/src/lib/settings.ts`, the setbacks in `app/src/lib/setbacks.ts`, and the words that explain points in `app/src/lib/points.ts`. Change this file whenever a rule changes.
 
+## Hard and soft needs (`LONG_RULES` 15)
+
+An animal used to be blocked or fine: one food of any kind let it in for good.
+
+- **Hard needs** still lock the card: no food at all, or a `critical` link missing.
+- **Soft needs** let it in at risk (`board.soft`, `risksOf`): it has one kind of food, and that link is only `incidental`, or it has none of its `important` homes. A second kind of food, a home or a nest box settles it.
+- **At risk** means room for 4 at most, and it leaves first when a setback strikes. Not when the player or the land holds the setback off (a living bank, a mix of plants).
+- Animals that leave this way do not count against "a setback that costs no animal", or taking a chance could stall a chapter.
+- `important` in the data can be about what is eaten rather than who eats it, so no text may call such a food the animal's main one.
+- Not in daily patches, in games from before, for what comes from next door, or in "Let them come", where the player does not choose who comes.
+- Played by a script, 8 games in each place: 3 to 15% of the animals added were at risk. Taking the chance did better than never taking it in Pennypack, and about as well elsewhere. Chapters end 0 to 5 turns later than under rules 14. These are game rules, not measurements.
+
 ## Seeing what is coming
 
 Players only saw cards they could use, so needs rarely shaped a plan. Two changes to the view, none to dealing:

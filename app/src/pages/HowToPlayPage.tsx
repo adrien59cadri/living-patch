@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { HANDS_OFF, STILL_HERE } from '../lib/chapters';
 import { Link } from 'react-router-dom';
-import {
+import { AT_RISK_ROOM, VARIED_DIET,
   AWAY_COST, BITE, COMES_AT, COMES_AT_AWAY, COME_AT_ONCE, COST_PER_STEP, COVER_POINTS, CULL_COST, CULL_SIZE, DECK_SIZE, DRIVES_PEST_OUT, EATERS_PER_MEAL, EFFORT_PER_TURN, FENCE_COST, FOOD_EACH,
   HELD_BONUS, HERD_EATS, HUNT_COST, HUNT_KEEPS, KEYSTONE_LINKS, LASTING_COST, LIVING_BANK, MIX_KINDS, LONG_DECK_SIZE, LONG_INVADER_EVERY, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, BOX_COST, BEAVERS_DAM, DRY_LASTS, MOST_SEEDS, MOW_COST, MOW_PART_COST, MOW_PLAN_COST, SEED_COST, RAISE_COST, DRAIN_COST, DAM_COST, ROOM_TOO_WET, HOLES_HOLD, CHAPTER_POND_COST, CREW_COST, DEER_FENCE_COST, NURSERY_COST, NURSERY_GROWS, NEW_WISH_COST, STANDS_AFTER, STANDS_WITH, MIN_CHOICES, MOST_COVER, NEARBY, NEW_ANIMALS, NEW_PLANTS,
   PILLAR_BONUS, PILLAR_LINKS, PROTECT_COST, REGROWS_AFTER, ROOM, ROOM_AWAY, ROW_SIZE, RUNAWAY_AT, RUNAWAY_BITE, STARTING_EFFORT, STEP_POINTS, SWAP_COST, THREATENED_BONUS, THRIVING_AT,
@@ -153,6 +153,11 @@ export default function HowToPlayPage() {
       <Part id="species">
         <List>
           <li>An animal can go in once your patch has one thing it eats, and anything it can't live without, such as a tree hole. Until then its card is gray and says what is missing.</li>
+          <li>
+            <strong>⚠️ At risk.</strong> In a long game an animal can come before all is ready for it: with a single kind of food that it is not closely tied to, or without
+            its usual home. Then there is room for {AT_RISK_ROOM} at most, and it leaves first when a setback comes that nothing holds off. {VARIED_DIET} kinds of food, a home or a nest box
+            settle it. So it is a bet: can you settle it in time?
+          </li>
           <li>A plant costs 1 effort, an animal that eats plants {1 + COST_PER_STEP}, one that hunts it {1 + 2 * COST_PER_STEP}. A threatened species costs 1 more.</li>
           <li>An animal costs 1 less for each extra food your patch has for it, so plant what it eats first.</li>
           <li>Each patch is one kind of land. A plant that belongs elsewhere costs {AWAY_COST.plant} more, an animal {AWAY_COST.animal} more.</li>

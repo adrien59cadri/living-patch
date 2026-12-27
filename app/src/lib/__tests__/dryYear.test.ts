@@ -15,7 +15,9 @@ const board = longGameIn(pond, species, symbiosis, 'a')!;
 function before(beavers: number, b: Board = board): GameState {
   const start = startGame(b);
   const land = b.deck.filter(id => !b.needs.has(id) && b.speciesById.get(id)!.wetland_rating === 'FACW').slice(0, 3);
-  const patch = [...new Set([...start.patch, ...land, ...(beavers > 0 ? [BEAVER] : [])])];
+  // With two kinds of food they are not at risk
+  const foods = b.needs.get(BEAVER)![0].providers.slice(0, 2);
+  const patch = [...new Set([...start.patch, ...land, ...(beavers > 0 ? [BEAVER, ...foods] : [])])];
   const strikes = b.setbackStrikes + 2 * 12;
   return {
     ...start, patch, turn: strikes - 1, herd: 0,

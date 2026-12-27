@@ -25,7 +25,7 @@ export function AheadPanel({ board, ahead, row, shown, onShow, onRead }: Props) 
   const far = [count(ahead.far.plants, 'plant or fungus', 'plants and fungi'), count(ahead.far.hunters, 'hunter'), count(ahead.far.animals, 'other animal')].filter(Boolean);
   return (
     <section aria-label="What could come" className="mb-2 max-h-[22dvh] overflow-y-auto rounded-lg border border-stone-200 bg-stone-50 p-2 text-xs leading-4 text-stone-700">
-      {ahead.ready > 0 && <p>{ahead.ready} more could be added now, once dealt.</p>}
+      {ahead.ready > 0 && <p>{ahead.ready} more could be added now, once dealt{ahead.risky > 0 && <>, {ahead.risky} of them at risk</>}.</p>}
       {ahead.close.length > 0 && (
         <>
           <h3 className="mt-1 font-semibold text-stone-800">One step away</h3>

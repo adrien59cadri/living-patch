@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { groundNote, lacksBox, linkWords, isUnhunted, setbackOf, SWAP_COST, THREATENED_BONUS, blockerOf, canAdd, canMoreCome, canDo, canLive, costOf, damBuilders, incomeOf, isKeystone, isThreatened, linksOf, lostNext, missingFor, movesOnNext, nameOf, pestEatenBy, unlockedBy, wouldBeHit } from '../../lib/game';
+import { groundNote, lacksBox, linkWords, isUnhunted, setbackOf, SWAP_COST, THREATENED_BONUS, blockerOf, canAdd, canMoreCome, canDo, canLive, costOf, damBuilders, incomeOf, isKeystone, isThreatened, linksOf, lostNext, missingFor, movesOnNext, nameOf, pestEatenBy, settledBy, unlockedBy, wouldBeHit } from '../../lib/game';
 import { helpsGoal } from '../../lib/chapters';
 import type { Board, GameState } from '../../lib/game';
 import { couldCome, handOrder } from '../../lib/ahead';
@@ -7,6 +7,7 @@ import type { OneStep } from '../../lib/ahead';
 import { ACTION_STYLE } from './actionStyle';
 import { AheadPanel } from './Ahead';
 import { Photo } from './Photo';
+import { riskWords } from './riskWords';
 
 /** The one thing to know before adding it. Its links are listed apart */
 function shortReason(board: Board, state: GameState, id: string): string | null {
@@ -24,6 +25,8 @@ function shortReason(board: Board, state: GameState, id: string): string | null 
   const [wild] = state.patch.filter(other => isUnhunted(board, state.patch, other) && board.hunters.get(other)!.includes(id));
   if (wild) return `Hunts ${nameOf(board, wild)}, which runs wild`;
   if (isUnhunted(board, [...state.patch, id], id)) return 'Nothing here hunts it yet';
+  const [safe, ...others] = settledBy(board, state, id);
+  if (safe) return `Settles ${nameOf(board, safe)}${others.length > 0 ? ` and ${others.length} more` : ''}, at risk now`;
   const lets = unlockedBy(board, state, id);
   if (lets.length > 0) return `Lets in ${nameOf(board, lets[0])}${lets.length > 1 ? ` and ${lets.length - 1} more` : ''}`;
   return linksOf(board, state.patch, id).length > 0 ? null : 'No links yet';
@@ -146,13 +149,14 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, planAhead = f
                   <Photo board={board} id={id} className={`h-10 w-10 rounded-md text-xl ${playable ? '' : 'grayscale'}`} />
                   <span className="line-clamp-3 text-xs font-medium leading-4 text-stone-900">{name}</span>
                 </span>
-                <span className="mt-1 line-clamp-3 text-xs leading-4 text-stone-600">
+                <span className={`mt-1 text-xs leading-4 text-stone-600 ${riskWords(board, state, id) ? 'line-clamp-5' : 'line-clamp-3'}`}>
                   {wish?.kind === 'bring' && wish.id === id && <span className="font-medium text-amber-800">✨ Your wish. </span>}
                   {helpsGoal(board, state, id) && <span className="font-medium text-emerald-800">🎯 Counts for a goal. </span>}
                   {!!state.water && board.speciesById.get(id)!.builds_dams && damBuilders(board, state) === 0 && <span className="font-medium text-emerald-800">Looks after the dam. </span>}
                   {isKeystone(board, id) && <span className="font-medium text-emerald-800">Keystone. </span>}
                   {isThreatened(board.speciesById.get(id)!) && <span className="font-medium text-amber-800">Threatened +{THREATENED_BONUS}. </span>}
                   {groundNote(board, state, id) && <span className="font-medium text-amber-800">{state.woody === undefined ? '💧' : '🌾'} {groundNote(board, state, id)}. </span>}
+                  {riskWords(board, state, id) && <span className="font-medium text-amber-800">⚠️ {riskWords(board, state, id)}. </span>}
                   {wouldBeHit(board, state, id) && <span className="font-medium text-amber-800">{setback.icon} {setback.risk}. </span>}
                   {board.browsed.get(id) && <span className="font-medium text-amber-800">🦌 Deer like it. </span>}
                   {shortReason(board, state, id)}

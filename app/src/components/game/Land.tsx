@@ -1,6 +1,6 @@
 import { MEADOW, POND, WATER } from '../../lib/water';
 import { GROWTH, THICKET, VOLES_HOLD } from '../../lib/growth';
-import { closesNext, hurtByMowing, leftShaded, seedlingEaters, MOST_SEEDS, SEED_COST, THRIVING_AT, canHelp, fromWhere, leftDry, BEAVERS_DAM, BITE, damBuilders, likesDryGround, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, raisable, raisedNext, NURSERY_GROWS, RAISE_SCARCEST, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, isOver, pondCost, RUNAWAY_BITE, wantBox, damKeepers, comersOf, neighborOf, hasFawnHunter, isLasting, isMixed, plantKinds, MIX_KINDS } from '../../lib/game';
+import { closesNext, hurtByMowing, leftShaded, seedlingEaters, MOST_SEEDS, SEED_COST, THRIVING_AT, canHelp, fromWhere, leftDry, BEAVERS_DAM, BITE, damBuilders, likesDryGround, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, firstToLeave, risksOf, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, raisable, raisedNext, NURSERY_GROWS, RAISE_SCARCEST, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, isOver, pondCost, RUNAWAY_BITE, wantBox, damKeepers, comersOf, neighborOf, hasFawnHunter, isLasting, isMixed, plantKinds, MIX_KINDS } from '../../lib/game';
 import { ACTION_STYLE } from './actionStyle';
 import { lackWords } from './lackWords';
 import { LearnMore } from './LearnMore';
@@ -183,16 +183,18 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean): Tile[] 
     const isFlood = setback.id === 'flood';
     const banks = bankOf(board, state.patch).length;
     const canBank = isFlood && bankOf(board, [...state.patch, ...state.row, ...state.deck]).length >= LIVING_BANK;
+    const first = isExposed(board, state) ? firstToLeave(board, state, setback) : [];
+    const note = setback.id === 'dry_year' ? (damBuilders(board, state) >= BEAVERS_DAM ? 'Your beavers will hold the water, but plants still stop growing' : `The water falls, unless ${BEAVERS_DAM} beavers hold it`)
+      : state.isProtected && isLasting(board) ? 'What you built lasts for good'
+      : setback.id === 'blight' && risk.length > 0 ? `${blightNote(board, state, risk)}${isLasting(board) ? `. Plant mix: ${plantKinds(board, state.patch)} of ${MIX_KINDS} kinds` : ''}`
+      : setback.id === 'blight' && isMixed(board, state.patch) ? 'Your mix of plants slows it'
+      : !canBank ? undefined : banks >= LIVING_BANK ? 'Your living bank will hold' : `Living bank: ${banks} of ${LIVING_BANK} bank trees or shrubs`;
     tiles.push({
       key: 'setback',
       lesson: setback.id,
       icon: setback.icon,
       title: `${setback.name} ${inTurns(strikes)}`,
-      note: setback.id === 'dry_year' ? (damBuilders(board, state) >= BEAVERS_DAM ? 'Your beavers will hold the water, but plants still stop growing' : `The water falls, unless ${BEAVERS_DAM} beavers hold it`)
-        : state.isProtected && isLasting(board) ? 'What you built lasts for good'
-        : setback.id === 'blight' && risk.length > 0 ? `${blightNote(board, state, risk)}${isLasting(board) ? `. Plant mix: ${plantKinds(board, state.patch)} of ${MIX_KINDS} kinds` : ''}`
-        : setback.id === 'blight' && isMixed(board, state.patch) ? 'Your mix of plants slows it'
-        : !canBank ? undefined : banks >= LIVING_BANK ? 'Your living bank will hold' : `Living bank: ${banks} of ${LIVING_BANK} bank trees or shrubs`,
+      note: [note, first.length > 0 && `First to leave: ${names(board, first)}`].filter(Boolean).join('. ') || undefined,
       text: state.isProtected || (isFlood && banks >= LIVING_BANK) ? 'You are ready for it' : setback.id === 'blight' && isMixed(board, state.patch) ? 'It will take only half of one plant' : risk.length > 0 ? `At risk: ${names(board, risk)}` : `It ${setback.does}`,
       takes: risk,
       actions: setback.protect && priceOf(board, state, { type: 'protect' }) !== null ? [{ label: isLasting(board) ? `${setback.protect.label}, for good` : setback.protect.label, move: { type: 'protect' } }] : undefined,
@@ -206,7 +208,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean): Tile[] 
       lesson: 'boxes',
       icon: '🪺',
       title: nameOf(board, bird),
-      text: state.patch.includes(bird) ? food : 'Can come if it has a home',
+      text: !state.patch.includes(bird) ? 'Can come if it has a home' : risksOf(board, state, bird).some(n => n.kind === 'home') ? 'At risk: it has none of its usual homes here' : food,
       note: others.length > 0 ? `${others.length} more could use boxes` : undefined,
       actions: [{ label: 'Nest boxes', move: { type: 'box', id: bird } }],
     });

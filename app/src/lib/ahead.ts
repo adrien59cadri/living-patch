@@ -1,5 +1,5 @@
 /** What a player can plan for: the order of the cards on offer, and what waits further down the pile */
-import { blockerOf, canLive, groundNote, nameOf, unmetNeeds } from './game';
+import { blockerOf, canLive, groundNote, nameOf, risksOf, unmetNeeds } from './game';
 import type { Board, GameState } from './game';
 
 /**
@@ -25,6 +25,8 @@ export interface OneStep {
 export interface Ahead {
   /** Could be added as things stand, once it is dealt */
   ready: number;
+  /** Those among them that would be at risk */
+  risky: number;
   /** One card away from being possible */
   close: OneStep[];
   /** Further off, only counted, so that nothing is given away */
@@ -39,10 +41,11 @@ export function couldCome(board: Board, state: GameState): Ahead {
   const pile = state.deck.filter(id => !(board.animalsCome && board.needs.has(id)));
   const obtainable = new Set([...state.row, ...pile].filter(id => canLive(board, state, id)));
   const hunters = new Set([...board.hunters.values()].flat());
-  const ahead: Ahead = { ready: 0, close: [], far: { plants: 0, hunters: 0, animals: 0 } };
+  const ahead: Ahead = { ready: 0, risky: 0, close: [], far: { plants: 0, hunters: 0, animals: 0 } };
   for (const id of pile) {
     if (canLive(board, state, id)) {
       ahead.ready += 1;
+      ahead.risky += Number(risksOf(board, state, id).length > 0);
       continue;
     }
     const blocker = blockerOf(board, state, id);
