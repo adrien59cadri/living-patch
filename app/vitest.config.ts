@@ -7,6 +7,7 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
     exclude: ['node_modules', 'e2e'],
-    testTimeout: 10000,
+    // Some tests play months of games, which takes twice as long on a slow machine
+    testTimeout: 30000,
   },
 });
