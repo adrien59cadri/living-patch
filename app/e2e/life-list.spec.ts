@@ -5,7 +5,7 @@ const LIFE_LIST_URL = '/#/life-list';
 
 // Each test in this file needs a clean localStorage — clear before each test
 test.beforeEach(async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#/species');
   await page.evaluate(() => localStorage.clear());
 });
 
@@ -100,7 +100,7 @@ test.describe('Tier selector', () => {
 
 test.describe('Life List page', () => {
   test('Life List link in header navigates to /life-list', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/#/species');
     await page.getByRole('link', { name: /life list/i }).click();
     await expect(page).toHaveURL(LIFE_LIST_URL);
     await expect(page.getByRole('heading', { name: /my life list/i })).toBeVisible();
@@ -163,7 +163,7 @@ test.describe('Life List page', () => {
 
 test.describe('LifeListStats bar on home page', () => {
   test('stats bar hidden when no sightings or tiers', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/#/species');
     await expect(page.getByText(/\d+ observed/)).not.toBeVisible();
   });
 
@@ -172,7 +172,7 @@ test.describe('LifeListStats bar on home page', () => {
     await page.getByRole('button', { name: /log sighting/i }).click();
     await page.getByRole('button', { name: /save sighting/i }).click();
     await page.getByRole('button', { name: /done/i }).click();
-    await page.goto('/');
+    await page.goto('/#/species');
     await expect(page.getByText(/\d+ observed/)).toBeVisible();
   });
 
@@ -181,7 +181,7 @@ test.describe('LifeListStats bar on home page', () => {
     await page.getByRole('button', { name: /log sighting/i }).click();
     await page.getByRole('button', { name: /save sighting/i }).click();
     await page.getByRole('button', { name: /done/i }).click();
-    await page.goto('/');
+    await page.goto('/#/species');
     // LifeListStats renders a link containing 'View life list'
     await page.getByRole('link', { name: /life list/i }).first().click();
     await expect(page).toHaveURL(LIFE_LIST_URL);

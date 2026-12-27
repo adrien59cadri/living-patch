@@ -17,7 +17,7 @@ export default function NeighborListView() {
     return (
       <div className="text-center py-12 space-y-3">
         <p className="text-stone-400">Species not found.</p>
-        <Link to="/" className="text-emerald-600 hover:underline text-sm">
+        <Link to="/species" className="text-emerald-600 hover:underline text-sm">
           ← Back to list
         </Link>
       </div>

@@ -61,12 +61,12 @@ export function TagRow({ species, linkable, links = 0 }: TagRowProps) {
 
   return (
     <div className="flex flex-wrap gap-1.5 items-center">
-      <TagLink to={linkable ? `/?form=${species.form}` : undefined}>
+      <TagLink to={linkable ? `/species?form=${species.form}` : undefined}>
         <FormTag form={species.form} />
       </TagLink>
       {species.is_keystone && (
         <TagLink
-          to={linkable && species.keystone_type ? `/?keystone_type=${species.keystone_type}` : undefined}
+          to={linkable && species.keystone_type ? `/species?keystone_type=${species.keystone_type}` : undefined}
         >
           <KeystoneBadge type={species.keystone_type} />
         </TagLink>
@@ -80,18 +80,18 @@ export function TagRow({ species, linkable, links = 0 }: TagRowProps) {
       )}
       {species.conservation_status && (
         <TagLink
-          to={linkable ? `/?conservation_status=${species.conservation_status}` : undefined}
+          to={linkable ? `/species?conservation_status=${species.conservation_status}` : undefined}
         >
           <ConservationBadge status={species.conservation_status} />
         </TagLink>
       )}
       {species.status && (
-        <TagLink to={linkable ? `/?ecological_status=${species.status}` : undefined}>
+        <TagLink to={linkable ? `/species?ecological_status=${species.status}` : undefined}>
           <EcologicalStatusBadge status={species.status} />
         </TagLink>
       )}
       {(species.habitat ?? []).map(h => (
-        <TagLink key={h} to={linkable ? `/?habitat=${h}` : undefined}>
+        <TagLink key={h} to={linkable ? `/species?habitat=${h}` : undefined}>
           <Tag label={habitatLabel(h)} variant="habitat" />
         </TagLink>
       ))}

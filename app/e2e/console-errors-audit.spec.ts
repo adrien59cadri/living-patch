@@ -25,8 +25,9 @@ test.describe('No application errors on any page', () => {
   }
 
   test('Home (NE PA)', async ({ page }) => assertNoAppErrors(page, '/#/'));
-  test('Home filtered — france', async ({ page }) => assertNoAppErrors(page, '/#/?area=france'));
-  test('Home filtered — northeast_pa', async ({ page }) => assertNoAppErrors(page, '/#/?area=northeast_pa'));
+  test('Species list', async ({ page }) => assertNoAppErrors(page, '/#/species'));
+  test('Home filtered — france', async ({ page }) => assertNoAppErrors(page, '/#/species?area=france'));
+  test('Home filtered — northeast_pa', async ({ page }) => assertNoAppErrors(page, '/#/species?area=northeast_pa'));
   test('Settings', async ({ page }) => assertNoAppErrors(page, '/#/settings'));
   test('Life List', async ({ page }) => assertNoAppErrors(page, '/#/life-list'));
   test('Monarch Butterfly detail', async ({ page }) => assertNoAppErrors(page, '/#/species/insect_monarch-butterfly'));

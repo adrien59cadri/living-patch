@@ -16,7 +16,7 @@ test('"What if it disappeared?" names the species that depend on it', async ({ p
 });
 
 test('the planting page ranks natives and filters by habitat', async ({ page }) => {
-  await page.goto('/#/');
+  await page.goto('/#/species');
   await page.getByRole('link', { name: 'Plant', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'What should I plant?' })).toBeVisible();
   const first = page.getByRole('listitem').first();
@@ -31,7 +31,7 @@ test('the planting page ranks natives and filters by habitat', async ({ page }) 
 
 test('a species in two regions is one entry with a region switcher', async ({ page }) => {
   await page.addInitScript(bothPacks);
-  await page.goto('/#/');
+  await page.goto('/#/species');
   await expect(page.getByText('Red Admiral', { exact: true })).toHaveCount(1);
   await page.goto('/#/species/insect_red-admiral');
   const switcher = page.getByRole('group', { name: 'Region' });

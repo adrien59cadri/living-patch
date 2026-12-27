@@ -20,7 +20,7 @@ async function enableFrancePack(page: Page) {
 
   // Use /#/ (explicit home hash) so this is a guaranteed hash-change navigation
   // (no page reload), preserving the Zustand store with france-base already loaded.
-  await page.goto('/#/');
+  await page.goto('/#/species');
   await page.waitForLoadState('networkidle');
   
   // Wait for French species to actually render in the dataset before continuing
@@ -82,7 +82,7 @@ test.describe('Area filtering (Item 11)', () => {
     });
 
     // Navigate directly with URL param in correct HashRouter format (fresh page load)
-    await page.goto('/#/?area=france');
+    await page.goto('/#/species?area=france');
     await page.waitForLoadState('networkidle');
 
     // Wait for area chips to be present
@@ -111,7 +111,7 @@ test.describe('Area filtering (Item 11)', () => {
     });
 
     // Navigate directly with URL param in correct HashRouter format (fresh page load)
-    await page.goto('/#/?area=northeast_pa');
+    await page.goto('/#/species?area=northeast_pa');
     await page.waitForLoadState('networkidle');
 
     // Wait for area chips to be present
@@ -194,7 +194,7 @@ test.describe('Area filtering (Item 11)', () => {
     }
 
     // Go to home via hash navigation to preserve in-memory store state
-    await page.goto('/#/');
+    await page.goto('/#/species');
     await page.waitForLoadState('networkidle');
 
     const filtersButton = page.getByRole('button', { name: /Filters/ });
@@ -218,7 +218,7 @@ test.describe('Area filtering (Item 11)', () => {
     });
 
     // Navigate directly with area param in correct HashRouter format (fresh page load)
-    await page.goto('/#/?area=france');
+    await page.goto('/#/species?area=france');
     await page.waitForLoadState('networkidle');
 
     // Ensure the advanced filter panel is open
@@ -331,7 +331,7 @@ test.describe('Pack management (Item 9)', () => {
     await page.getByRole('button', { name: 'Disable france-base' }).click();
     await page.waitForLoadState('networkidle');
 
-    await page.goto('/#/');
+    await page.goto('/#/species');
     await page.waitForLoadState('networkidle');
 
     await expect(page.getByText('European Robin', { exact: true })).not.toBeVisible();
@@ -352,7 +352,7 @@ test.describe('Pack management (Item 9)', () => {
     await page.getByRole('button', { name: 'Enable france-base' }).click();
     await page.waitForLoadState('networkidle');
 
-    await page.goto('/#/');
+    await page.goto('/#/species');
     await page.waitForLoadState('networkidle');
 
     await expect(page.getByText('European Robin', { exact: true })).toBeVisible();
@@ -385,7 +385,7 @@ test.describe('Pack management (Item 9)', () => {
     await page.getByRole('button', { name: 'Disable france-base' }).click();
     await page.waitForLoadState('networkidle');
 
-    await page.goto('/#/');
+    await page.goto('/#/species');
     await page.waitForLoadState('networkidle');
     await expect(page.getByText('European Robin', { exact: true })).not.toBeVisible();
 
@@ -403,7 +403,7 @@ test.describe('Pack management (Item 9)', () => {
     await page.getByRole('button', { name: 'Disable 0-base' }).click();
     await page.waitForLoadState('networkidle');
 
-    await page.goto('/#/');
+    await page.goto('/#/species');
     await page.waitForLoadState('networkidle');
 
     await expect(page.getByText('Pileated Woodpecker', { exact: true })).not.toBeVisible();

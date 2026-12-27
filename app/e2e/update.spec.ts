@@ -31,7 +31,7 @@ test.beforeEach(async ({ context }) => {
     }
   });
   await new Promise<void>(resolve => { server.listen(0, resolve); });
-  url = `http://localhost:${(server.address() as AddressInfo).port}/`;
+  url = `http://localhost:${(server.address() as AddressInfo).port}/#/species`;
   await context.route(/https:\/\/(upload|thumb)\.wikimedia\.org\//, route => route.fulfill({ status: 200, body: '' }));
 });
 test.afterEach(() => { server.closeAllConnections(); server.close(); });

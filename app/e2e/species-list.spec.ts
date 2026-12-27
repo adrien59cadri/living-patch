@@ -15,7 +15,7 @@ test.describe('Species list page basic functionality', () => {
       errors.push(`Uncaught exception: ${error.message}`);
     });
 
-    await page.goto('/');
+    await page.goto('/#/species');
     await page.waitForLoadState('networkidle');
 
     // Check that the root element exists in DOM (React mounted)
@@ -47,12 +47,12 @@ test.describe('Species list page basic functionality', () => {
   });
 
   test('homepage loads successfully', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/#/species');
     await page.waitForLoadState('networkidle');
   });
 
   test('page title or heading is present', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/#/species');
     await page.waitForLoadState('networkidle');
 
     // Look for search bar which should be on the page (most reliable indicator of page load)
@@ -61,7 +61,7 @@ test.describe('Species list page basic functionality', () => {
   });
 
   test('search bar is on the page', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/#/species');
     await page.waitForLoadState('networkidle');
 
     const searchBar = page.getByRole('searchbox');
@@ -69,7 +69,7 @@ test.describe('Species list page basic functionality', () => {
   });
 
   test('species list text is visible', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/#/species');
     await page.waitForLoadState('networkidle');
 
     // Look for species in the list (try common name or "species" text)
@@ -78,7 +78,7 @@ test.describe('Species list page basic functionality', () => {
   });
 
   test('pack loads with correct species count', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/#/species');
     await page.waitForLoadState('networkidle');
 
     // Check that a species count is displayed (flexible on exact number)
@@ -87,7 +87,7 @@ test.describe('Species list page basic functionality', () => {
   });
 
   test('pack contains expected keystone species', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/#/species');
     await page.waitForLoadState('networkidle');
 
     // Verify key species from the dataset are present
@@ -108,7 +108,7 @@ test.describe('Species list page basic functionality', () => {
   });
 
   test('taxonomic groups are loaded', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/#/species');
     await page.waitForLoadState('networkidle');
 
     // Groups section is below species list, so scroll down to view it
@@ -126,7 +126,7 @@ test.describe('Search bar', () => {
     page.on('pageerror', err => errors.push(err.message));
     page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
 
-    await page.goto('/');
+    await page.goto('/#/species');
     await page.waitForLoadState('networkidle');
 
     const searchBar = page.getByRole('searchbox');
@@ -145,7 +145,7 @@ test.describe('Search bar', () => {
     page.on('pageerror', err => errors.push(err.message));
     page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
 
-    await page.goto('/');
+    await page.goto('/#/species');
     await page.waitForLoadState('networkidle');
 
     const searchBar = page.getByRole('searchbox');
@@ -161,7 +161,7 @@ test.describe('Search bar', () => {
   });
 
   test('"orb" finds Cross Spider', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/#/species');
     await page.waitForLoadState('networkidle');
 
     const searchBar = page.getByRole('searchbox');
@@ -172,7 +172,7 @@ test.describe('Search bar', () => {
   });
 
   test('"CROSS" (uppercase) finds Cross Spider', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/#/species');
     await page.waitForLoadState('networkidle');
 
     const searchBar = page.getByRole('searchbox');
@@ -183,7 +183,7 @@ test.describe('Search bar', () => {
   });
 
   test('search filters species list correctly', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/#/species');
     await page.waitForLoadState('networkidle');
 
     const searchBar = page.getByRole('searchbox');
@@ -199,7 +199,7 @@ test.describe('Search bar', () => {
   });
 
   test('search with no matches shows empty state', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/#/species');
     await page.waitForLoadState('networkidle');
 
     const searchBar = page.getByRole('searchbox');
@@ -210,7 +210,7 @@ test.describe('Search bar', () => {
   });
 
   test('clearing search restores full species list', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/#/species');
     await page.waitForLoadState('networkidle');
 
     const searchBar = page.getByRole('searchbox');
@@ -227,7 +227,7 @@ test.describe('Search bar', () => {
   });
 
   test('search works across latin names', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/#/species');
     await page.waitForLoadState('networkidle');
 
     const searchBar = page.getByRole('searchbox');
@@ -241,7 +241,7 @@ test.describe('Search bar', () => {
 
 test.describe('Quick filter bar', () => {
   test('form chips are visible on the list page', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/#/species');
     await page.waitForLoadState('networkidle');
 
     // Top-level form chips should be visible (labels now include emoji icons)
@@ -259,7 +259,7 @@ test.describe('Quick filter bar', () => {
   });
 
   test('clicking form chip filters species list', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/#/species');
     await page.waitForLoadState('networkidle');
 
     // Expand Insect to access Butterfly (top-level chip excludes sub-chip prefix └─)
@@ -273,7 +273,7 @@ test.describe('Quick filter bar', () => {
   });
 
   test('clicking active form chip again deselects it and restores full list', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/#/species');
     await page.waitForLoadState('networkidle');
 
     // Expand Insect and click Butterfly (top-level chip excludes sub-chip prefix └─)
@@ -291,7 +291,7 @@ test.describe('Quick filter bar', () => {
   });
 
   test('habitat chip filters species list', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/#/species');
     await page.waitForLoadState('networkidle');
 
     // Click the filter panel to expand habitat options if not visible
@@ -311,7 +311,7 @@ test.describe('Quick filter bar', () => {
   });
 
   test('URL param ?form= pre-applies form filter', async ({ page }) => {
-    await page.goto('/?form=butterfly');
+    await page.goto('/#/species?form=butterfly');
     await page.waitForLoadState('networkidle');
 
     // Monarch Butterfly should be visible (butterfly form)
@@ -321,7 +321,7 @@ test.describe('Quick filter bar', () => {
 
   test('URL param ?habitat= pre-applies habitat filter', async ({ page }) => {
     // Test that habitat URL parameter is parsed (FilterPanel tests validate filtering logic)
-    await page.goto('/?habitat=forest');
+    await page.goto('/#/species?habitat=forest');
     await page.waitForLoadState('networkidle');
     // Filter param should be processed without error
     await expect(page).toHaveURL(/habitat=forest/);
@@ -329,7 +329,7 @@ test.describe('Quick filter bar', () => {
 });
 
 test('the most connected species can be put first, and pages say how many links there are', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#/species');
   await page.getByRole('button', { name: 'Most connected first' }).click();
   const tiles = page.locator('a[href*="/species/"]').filter({ hasText: /\d+ links/ });
   const links = async (i: number) => Number((await tiles.nth(i).innerText()).match(/(\d+) links/)![1]);

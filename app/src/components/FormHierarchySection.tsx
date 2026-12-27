@@ -102,7 +102,7 @@ function FormNodeItem({
               ))}
               {' · '}
               <Link
-                to={`/?form=${node.key}`}
+                to={`/species?form=${node.key}`}
                 className="text-emerald-600 hover:underline"
               >
                 see all

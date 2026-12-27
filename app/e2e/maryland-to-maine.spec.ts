@@ -10,7 +10,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('the coastal region can be picked and lists shore species', async ({ page }) => {
-  await page.goto('/#/?area=maryland_to_maine&habitat=ocean');
+  await page.goto('/#/species?area=maryland_to_maine&habitat=ocean');
   await expect(page.getByRole('button', { name: 'Maryland to Maine' })).toBeVisible();
   await expect(page.getByText('Humpback Whale').first()).toBeVisible();
   await expect(page.getByText('Pileated Woodpecker')).toHaveCount(0);
