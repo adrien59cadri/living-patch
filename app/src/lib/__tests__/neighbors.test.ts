@@ -45,7 +45,8 @@ describe('what comes over from the neighbors', () => {
 
   it('never turns into a card, not even after a dam break', () => {
     for (const make of [longGameIn, wildGameIn]) {
-      const board = make(pond, species, symbiosis, 'a')!;
+      // A deal in which some are lost both ways
+      const board = make(pond, species, symbiosis, 'd')!;
       let state = startGame(board);
       for (let i = 0; i < 40; i++) {
         state = play(board, state, { type: 'end' });

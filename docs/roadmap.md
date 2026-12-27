@@ -2,6 +2,14 @@
 
 ## Planned Features (Next Priority)
 
+### A home page (idea from Adrien, December 2026)
+The app opens on the species list, and nothing says there is a game. It has two sides, and the first page should show both:
+- **Explore**, like Merlin: find a species, see what it depends on, keep a life list, choose what to plant
+- **Play**: today's patch, the long games and the map of places
+- **For someone who has been here before**, it picks up where they were: "Meadow, turn 12", life list count, today's patch if not played yet
+- The two sides feed each other: a card in the game opens the species' page, and a species' page could say where in the game it lives
+- The species list moves to its own address. Old links with filters must keep working
+
 ### 1. Plant Trait Expansion: Allergen & Reproduction Info
 Extend plant species data with human health and reproduction information:
 - Add allergen classification (highly allergenic, mildly allergenic, non-allergenic)
@@ -42,6 +50,8 @@ Asked for by a player: more varied starting situations, and a specific goal to r
 - Changes how daily patches are dealt. A day already under way needs to stay as it was
 
 ### 4. Build a Patch: shape the land (later)
+**The plan is in [land-plan.md](land-plan.md)**: light and water decide what a place is, and both can change.
+
 See `game-plan.md` for how this fits the short, mid and long term.
 
 Let players change the soil and land itself, so that species which could not live there before can move in.
@@ -52,14 +62,15 @@ Let players change the soil and land itself, so that species which could not liv
 - **Species change the land too**: beavers make ponds, and trees bring shade
 - **Data**: `pack-tools/lib/vocabulary.ts` groups `habitat` into three kinds of land. Soil needs are not recorded yet and would need sources
 
-**Impact**: Teaches that habitat comes first, and gives players something to plan beyond which card to add. Check by simulation that planning still beats random play.
+**Letting in light** (idea from a player)
+- Take out a tree because it is invasive, or because its shade keeps the undergrowth down. Shade would be a state of the land, in steps, like water at the Beaver pond and trees in the Meadow
+- **Needs data on light first**: each place should say its light (full sun, part shade, shade), moisture and ground (such as a rocky slope), and each plant the light it takes. Today moisture is covered in part by `wetland_rating` (101 of 113 Northeast PA plants), and light only by the `shade_tolerant` word (7 of them). One source for all plants, such as the USDA or a native plant database, would keep it consistent
+- With that, the Plant page could also match plants to a real garden's light and moisture
+- Leaving it as dead wood, standing or lying, fits "nature's way first" better than hauling it off
+- Light helps weeds as well, so a gap has to be planted or watched
+- First use: a shaded backyard wood with a creek, see `places.md`
 
-**Hard and soft needs** (idea from a player)
-- Today an animal is blocked or it is fine: any one food lets it in, even one it only eats now and then
-- **Hard**: no food at all, or a `critical` need is missing. The card stays blocked and says why
-- **Soft**: only `incidental` food, or its usual nest site or shelter is missing. It can come, but is "at risk": fewer of them, and it leaves first
-- Show locked cards on purpose, with what would open them, as something to plan for
-- The strengths are in the data already. Needs a new `LONG_RULES` number, and a check that the risk is worth taking at times
+**Impact**: Teaches that habitat comes first, and gives players something to plan beyond which card to add. Check by simulation that planning still beats random play.
 
 ### 5. Patches that are neighbors (later)
 In the Beaver pond, life comes over from the creek and from other ponds. Those neighbors are written in the deck (`neighbors`). Later, the player's own patches could be neighbors too.

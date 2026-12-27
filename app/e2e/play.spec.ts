@@ -390,7 +390,11 @@ test('a place can be picked on the map, and the meadow is mown', async ({ page }
   await expect(land.getByText('Open meadow')).toBeVisible();
   for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'End turn' }).click();
   await expect(land.getByText('Meadow with shrubs')).toBeVisible();
-  await land.getByRole('button', { name: /Mow a third/ }).click();
+  const mow = land.getByRole('button', { name: /Mow a third/ });
+  // The deal is random, and tall cards can leave the button under a fixed bar
+  // Just under the score bar, above the cards
+  await mow.evaluate(button => window.scrollBy(0, button.getBoundingClientRect().top - 150));
+  await mow.click();
   await expect(land.getByText('Open meadow')).toBeVisible();
 });
 

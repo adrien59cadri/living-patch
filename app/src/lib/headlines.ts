@@ -1,6 +1,6 @@
 import { WATER } from './water';
 import { GROWTH } from './growth';
-import { countOf, dangersOf, isPlant, isOver, isWet, nameOf, setbackOf } from './game';
+import { LEFT_FIRST, countOf, dangersOf, isPlant, isOver, isWet, nameOf, setbackOf } from './game';
 import type { Board, GameState } from './game';
 import { chainGroups, listed } from './points';
 
@@ -49,7 +49,7 @@ export function headlinesOf(board: Board, before: GameState, after: GameState): 
   const arrivals: Headline[] = came.length > 0 ? [{ icon: '🐾', tone: 'good', text: `${listed(came)} came` }] : [];
   const wish: Headline[] = after.wished || (after.long && after.long.wishes > before.long!.wishes) ? [{ icon: '✨', tone: 'good', text: 'Your wish came true' }] : [];
   const { setback, strikes } = setbackOf(board, before);
-  const weathered: Headline[] = after.turn === strikes && !lost.some(l => l.reason === setback.took)
+  const weathered: Headline[] = after.turn === strikes && !lost.some(l => l.reason === setback.took || l.reason.startsWith(LEFT_FIRST))
     ? [{ icon: setback.icon, tone: 'good', text: `${setback.name} came, and your patch held` }] : [];
 
   const thinner = after.patch.filter(id => isPlant(board.speciesById.get(id)!) && countOf(board, after, id) < countOf(board, before, id)).map(name);

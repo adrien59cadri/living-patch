@@ -1854,6 +1854,93 @@
         },
         {
           "id": "invertebrate_pond-snail"
+        },
+        {
+          "id": "plant_burning-bush",
+          "status": "i",
+          "functional_description": "Garden shrub from East Asia, sold for its bright red fall leaves. Birds eat the berries and drop the seeds in woods, where it crowds out native plants. All parts are poisonous to people."
+        },
+        {
+          "id": "plant_japanese-pachysandra",
+          "status": "i",
+          "functional_description": "Evergreen ground cover from East Asia, also called Japanese spurge. It rarely comes up from seed, but creeps from gardens into the woods next door and is hard to remove."
+        },
+        {
+          "id": "plant_lily-of-the-valley",
+          "status": "nnna",
+          "functional_description": "Garden flower from Europe and Asia, with sweet-smelling white bells in spring. It spreads slowly by its roots and can choke out its neighbors. Every part is very poisonous."
+        },
+        {
+          "id": "plant_garden-forsythia",
+          "status": "nnna",
+          "functional_description": "Garden shrub bred from Asian parents, covered in yellow flowers before the leaves come. It does best in sun and often outlives the garden it was planted in."
+        },
+        {
+          "id": "plant_common-foxglove",
+          "status": "nnna",
+          "functional_description": "Tall European flower with purple, spotted bells, also called lady's glove. It sows itself where light reaches the ground. All of it is poisonous. The native foxglove beardtongue looks like a small white one."
+        },
+        {
+          "id": "plant_cockspur-hawthorn",
+          "functional_description": "Small, dense native tree with white flowers, red fruit and thorns up to 4 inches long. One of many kinds of hawthorn, which are hard to tell apart."
+        },
+        {
+          "id": "plant_pinxter-azalea",
+          "functional_description": "Native azalea of moist, acid woods, with pink flowers in spring that open before or with the leaves. It grows best under high, open shade."
+        },
+        {
+          "id": "plant_chestnut-oak",
+          "functional_description": "The oak of rocky ridges and slopes, with deeply furrowed bark. Its acorns are among the largest of American oaks and fall weeks before those of most others."
+        },
+        {
+          "id": "plant_black-oak",
+          "functional_description": "Oak with dark, blocky bark and glossy leaves. It needs more light than white oak or beech, so in deep shade its young trees lose out."
+        },
+        {
+          "id": "plant_common-ivy",
+          "status": "i",
+          "functional_description": "Known here as English ivy. An evergreen vine from Europe that covers the ground and climbs trees. It smothers what grows below, and birds carry its seeds from gardens to woods."
+        },
+        {
+          "id": "mammal_woodland-vole",
+          "familiarity": "discovery",
+          "functional_description": "Small, short-tailed vole of the woods. It lives just under the leaves, in shallow tunnels, and eats roots, bulbs, seeds and nuts."
+        },
+        {
+          "id": "plant_indiangrass",
+          "functional_description": "Tall native grass of old meadows, golden in fall. It stands through winter, when birds and small mammals shelter in it and eat the seeds."
+        },
+        {
+          "id": "plant_switchgrass",
+          "functional_description": "Native grass that grows in big clumps and stays upright in winter. Its seeds feed birds when little else is left."
+        },
+        {
+          "id": "plant_purpletop",
+          "functional_description": "Native grass with loose, purple seed heads that feel oily. Caterpillars of several skipper butterflies live on its leaves."
+        },
+        {
+          "id": "plant_black-eyed-susan",
+          "functional_description": "Yellow flower with a dark center, among the first to bloom in a new meadow. Goldfinches eat the seeds in fall."
+        },
+        {
+          "id": "plant_narrowleaf-mountain-mint",
+          "functional_description": "Native mint with small white flowers that hum with bees and butterflies in summer."
+        },
+        {
+          "id": "plant_new-york-ironweed",
+          "functional_description": "Tall wildflower with deep purple blooms in late summer. Songbirds eat the seeds, and some bees nest in the dead stems."
+        },
+        {
+          "id": "plant_partridge-pea",
+          "functional_description": "Yellow wildflower that lives a single year and comes back from seed on bare ground. Turkeys and quail eat the seeds."
+        },
+        {
+          "id": "plant_common-evening-primrose",
+          "functional_description": "Its yellow flowers open in the evening for moths. It moves in quickly where the ground was disturbed, and birds come for the seeds."
+        },
+        {
+          "id": "plant_oxeye-sunflower",
+          "functional_description": "Sunny native wildflower that blooms for much of the summer. Bees and butterflies visit it, and birds may eat the seeds."
         }
       ],
       "taxonomic_groups": [
@@ -3130,11 +3217,36 @@
         "bird_common-nighthawk",
         "bird_brown-thrasher",
         "plant_american-elderberry",
-        "amphibian_fowlers-toad"
+        "amphibian_fowlers-toad",
+        "plant_indiangrass",
+        "plant_switchgrass",
+        "plant_purpletop",
+        "plant_black-eyed-susan",
+        "plant_narrowleaf-mountain-mint",
+        "plant_new-york-ironweed",
+        "plant_partridge-pea",
+        "plant_common-evening-primrose",
+        "plant_oxeye-sunflower"
       ],
       "map_spot": [
         1,
         0
+      ],
+      "added": [
+        {
+          "rules": 15,
+          "species": [
+            "plant_indiangrass",
+            "plant_switchgrass",
+            "plant_purpletop",
+            "plant_black-eyed-susan",
+            "plant_narrowleaf-mountain-mint",
+            "plant_new-york-ironweed",
+            "plant_partridge-pea",
+            "plant_common-evening-primrose",
+            "plant_oxeye-sunflower"
+          ]
+        }
       ]
     }
   ],

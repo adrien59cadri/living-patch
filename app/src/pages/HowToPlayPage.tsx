@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { HANDS_OFF, STILL_HERE } from '../lib/chapters';
 import { Link } from 'react-router-dom';
-import {
+import { AT_RISK_ROOM, VARIED_DIET,
   AWAY_COST, BITE, COMES_AT, COMES_AT_AWAY, COME_AT_ONCE, COST_PER_STEP, COVER_POINTS, CULL_COST, CULL_SIZE, DECK_SIZE, DRIVES_PEST_OUT, EATERS_PER_MEAL, EFFORT_PER_TURN, FENCE_COST, FOOD_EACH,
   HELD_BONUS, HERD_EATS, HUNT_COST, HUNT_KEEPS, KEYSTONE_LINKS, LASTING_COST, LIVING_BANK, MIX_KINDS, LONG_DECK_SIZE, LONG_INVADER_EVERY, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, BOX_COST, BEAVERS_DAM, DRY_LASTS, MOST_SEEDS, MOW_COST, MOW_PART_COST, MOW_PLAN_COST, SEED_COST, RAISE_COST, DRAIN_COST, DAM_COST, ROOM_TOO_WET, HOLES_HOLD, CHAPTER_POND_COST, CREW_COST, DEER_FENCE_COST, NURSERY_COST, NURSERY_GROWS, NEW_WISH_COST, STANDS_AFTER, STANDS_WITH, MIN_CHOICES, MOST_COVER, NEARBY, NEW_ANIMALS, NEW_PLANTS,
   PILLAR_BONUS, PILLAR_LINKS, PROTECT_COST, REGROWS_AFTER, ROOM, ROOM_AWAY, ROW_SIZE, RUNAWAY_AT, RUNAWAY_BITE, STARTING_EFFORT, STEP_POINTS, SWAP_COST, THREATENED_BONUS, THRIVING_AT,
@@ -153,6 +153,11 @@ export default function HowToPlayPage() {
       <Part id="species">
         <List>
           <li>An animal can go in once your patch has one thing it eats, and anything it can't live without, such as a tree hole. Until then its card is gray and says what is missing.</li>
+          <li>
+            <strong>⚠️ At risk.</strong> In a long game an animal can come before all is ready for it: with a single kind of food that it is not closely tied to, or without
+            its usual home. Then there is room for {AT_RISK_ROOM} at most, and it leaves first when a setback comes that nothing holds off. {VARIED_DIET} kinds of food, a home or a nest box
+            settle it. So it is a bet: can you settle it in time?
+          </li>
           <li>A plant costs 1 effort, an animal that eats plants {1 + COST_PER_STEP}, one that hunts it {1 + 2 * COST_PER_STEP}. A threatened species costs 1 more.</li>
           <li>An animal costs 1 less for each extra food your patch has for it, so plant what it eats first.</li>
           <li>Each patch is one kind of land. A plant that belongs elsewhere costs {AWAY_COST.plant} more, an animal {AWAY_COST.animal} more.</li>
@@ -169,12 +174,13 @@ export default function HowToPlayPage() {
           <li>Each game has its own pile, drawn from the species recorded in that place: about {DECK_SIZE} for a daily patch, {LONG_DECK_SIZE} for a long game. Every animal in it has something in the pile to live on.</li>
           <li>Plants and plant eaters tend to come first, hunters later. Most are well known, with a few to discover.</li>
           <li>You see {ROW_SIZE} cards. When you add one, the next from the pile takes its place. If you could add fewer than {MIN_CHOICES}, the game looks further down the pile for one you can.</li>
+          <li>In a long game, one of them is always a plant while any are left in the pile. In the Meadow, grasses and wildflowers come before trees and shrubs.</li>
           <li>When the first two cards can be added and one further along can't yet, that one is shown second, so you see it coming.</li>
           <li><strong>What could come</strong>, above the cards, shows what is left in the pile of this chapter. It names what is one step away, and only counts the rest. The order of the pile stays hidden.</li>
           <li><strong>Swap all</strong> costs {SWAP_COST} and replaces the whole row. The old cards go under the pile and come round again.</li>
           <li><strong>Help is near.</strong> In a long game, the next cards hold a hunter for what runs wild, if one can live here. At the Beaver pond they also hold a beaver, and food for it until it has three kinds.</li>
           <li><strong>🎯 Counts for a goal</strong> on a card means it brings a goal of this chapter closer.</li>
-          <li>In a long game, one card makes way for a new one after each turn in which you add nothing. The card says so. A species you lose goes back under the pile.</li>
+          <li>In a long game, one card, usually the one there longest, makes way for a new one after each turn in which you add nothing. The card says so. A species you lose goes back under the pile.</li>
         </List>
       </Part>
 

@@ -28519,6 +28519,817 @@
           "quote": "They feed on aquatic invertebrates such as mayfly larvae and small crayfish"
         }
       ]
+    },
+    {
+      "verb": "suppresses",
+      "source": "plant_common-ivy",
+      "targets": [
+        "plant_red-trillium",
+        "plant_bloodroot",
+        "plant_common-violet"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "English ivy covers the ground and keeps wildflowers from coming up.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Hedera helix, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/hedera-helix/",
+          "quote": "it smothers the ground, preventing native wildflower, shrub and tree seedlings from sprouting."
+        }
+      ]
+    },
+    {
+      "verb": "suppresses",
+      "source": "plant_common-ivy",
+      "targets": [
+        "plant_white-oak",
+        "plant_american-beech"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "English ivy climbs trees and in time can kill them.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Hedera helix, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/hedera-helix/",
+          "quote": "causes English ivy to climb trees and shrubs and will eventually kill them."
+        }
+      ]
+    },
+    {
+      "verb": "eats_fruit",
+      "source": "bird_american-robin",
+      "targets": [
+        "plant_common-ivy"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Birds eat ivy berries in late winter and spread the seeds.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Hedera helix",
+          "url": "https://en.wikipedia.org/wiki/Hedera_helix",
+          "quote": "are an important food source for many birds"
+        }
+      ]
+    },
+    {
+      "verb": "eats_fruit",
+      "source": "bird_american-robin",
+      "targets": [
+        "plant_burning-bush"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Birds eat the berries in fall, which takes the shrub into the woods.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Euonymus alatus, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/euonymus-alatus/",
+          "quote": "The fall berries are eaten by birds, and the seeds are easily spread by birds."
+        }
+      ]
+    },
+    {
+      "verb": "suppresses",
+      "source": "plant_burning-bush",
+      "targets": [
+        "plant_spicebush",
+        "plant_common-violet"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Burning bush crowds out native plants in woods.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Euonymus alatus",
+          "url": "https://en.wikipedia.org/wiki/Euonymus_alatus",
+          "quote": "where it can outcompete native vegetation and disrupt local ecosystems"
+        }
+      ]
+    },
+    {
+      "verb": "pollinates",
+      "source": "insect_native-bumble-bees",
+      "targets": [
+        "plant_common-foxglove"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Bumble bees climb into the bells for nectar.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Digitalis purpurea, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/digitalis-purpurea/",
+          "quote": "Nectar attracts bumblebees and hummingbirds."
+        }
+      ]
+    },
+    {
+      "verb": "sips_nectar",
+      "source": "bird_ruby-throated-hummingbird",
+      "targets": [
+        "plant_common-foxglove"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Hummingbirds drink the nectar.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Digitalis purpurea, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/digitalis-purpurea/",
+          "quote": "Nectar attracts bumblebees and hummingbirds."
+        }
+      ]
+    },
+    {
+      "verb": "sips_nectar",
+      "source": "bird_ruby-throated-hummingbird",
+      "targets": [
+        "plant_pinxter-azalea"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "It flowers in spring, when hummingbirds come back.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Rhododendron periclymenoides, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/rhododendron-periclymenoides/",
+          "quote": "Hummingbirds and swallowtail butterflies are attracted to the blooms."
+        }
+      ]
+    },
+    {
+      "verb": "sips_nectar",
+      "source": "insect_eastern-tiger-swallowtail",
+      "targets": [
+        "plant_pinxter-azalea"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Swallowtails visit the flowers.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Rhododendron periclymenoides, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/rhododendron-periclymenoides/",
+          "quote": "Hummingbirds and swallowtail butterflies are attracted to the blooms."
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "mammal_eastern-gray-squirrel",
+      "targets": [
+        "plant_black-oak"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Eats the acorns.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Black Oak (Quercus velutina), Illinois Wildflowers",
+          "url": "https://www.illinoiswildflowers.info/trees/plants/black_oak.html",
+          "quote": "They include such species as the Gray Fox, White-tailed Deer, Prairie Vole, Meadow Vole, White-footed Mouse, Virginia Opossum, Raccoon, Southern Flying Squirrel, Eastern Gray Squirrel, Fox Squirrel, American Red Squirrel, Eastern Chipmunk"
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "mammal_flying-squirrel",
+      "targets": [
+        "plant_black-oak"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Eats the acorns.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Black Oak (Quercus velutina), Illinois Wildflowers",
+          "url": "https://www.illinoiswildflowers.info/trees/plants/black_oak.html",
+          "quote": "They include such species as the Gray Fox, White-tailed Deer, Prairie Vole, Meadow Vole, White-footed Mouse, Virginia Opossum, Raccoon, Southern Flying Squirrel, Eastern Gray Squirrel, Fox Squirrel, American Red Squirrel, Eastern Chipmunk"
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "mammal_eastern-chipmunk",
+      "targets": [
+        "plant_black-oak"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Eats the acorns.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Black Oak (Quercus velutina), Illinois Wildflowers",
+          "url": "https://www.illinoiswildflowers.info/trees/plants/black_oak.html",
+          "quote": "They include such species as the Gray Fox, White-tailed Deer, Prairie Vole, Meadow Vole, White-footed Mouse, Virginia Opossum, Raccoon, Southern Flying Squirrel, Eastern Gray Squirrel, Fox Squirrel, American Red Squirrel, Eastern Chipmunk"
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "mammal_white-footed-mouse",
+      "targets": [
+        "plant_black-oak"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Eats the acorns.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Black Oak (Quercus velutina), Illinois Wildflowers",
+          "url": "https://www.illinoiswildflowers.info/trees/plants/black_oak.html",
+          "quote": "They include such species as the Gray Fox, White-tailed Deer, Prairie Vole, Meadow Vole, White-footed Mouse, Virginia Opossum, Raccoon, Southern Flying Squirrel, Eastern Gray Squirrel, Fox Squirrel, American Red Squirrel, Eastern Chipmunk"
+        }
+      ]
+    },
+    {
+      "verb": "spreads_seeds_of",
+      "source": "bird_blue-jay",
+      "targets": [
+        "plant_black-oak"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Blue jays carry acorns off to hide them, and some are never found again.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Black Oak (Quercus velutina), Illinois Wildflowers",
+          "url": "https://www.illinoiswildflowers.info/trees/plants/black_oak.html",
+          "quote": "Tree squirrels and bluejays, in particular, spread acorns to new locations."
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "mammal_white-tailed-deer",
+      "targets": [
+        "plant_black-oak"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "takes": [
+        "leaves",
+        "twigs"
+      ],
+      "strength": "incidental",
+      "notes": "Deer browse the twigs and leaves of oaks.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Black Oak (Quercus velutina), Illinois Wildflowers",
+          "url": "https://www.illinoiswildflowers.info/trees/plants/black_oak.html",
+          "quote": "Elk and White-tailed Deer browse on the twigs and foliage of oaks"
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "mammal_eastern-gray-squirrel",
+      "targets": [
+        "plant_chestnut-oak"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Eats the large, early acorns.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Quercus montana",
+          "url": "https://en.wikipedia.org/wiki/Quercus_montana",
+          "quote": "The acorns of the chestnut oak are a valuable wildlife food."
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_wild-turkey",
+      "targets": [
+        "plant_chestnut-oak"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Eats the large, early acorns.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Quercus montana",
+          "url": "https://en.wikipedia.org/wiki/Quercus_montana",
+          "quote": "The acorns of the chestnut oak are a valuable wildlife food."
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "mammal_eastern-chipmunk",
+      "targets": [
+        "plant_chestnut-oak"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Eats the large, early acorns.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Quercus montana",
+          "url": "https://en.wikipedia.org/wiki/Quercus_montana",
+          "quote": "The acorns of the chestnut oak are a valuable wildlife food."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_red-fox",
+      "targets": [
+        "mammal_woodland-vole"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Hunts voles, among other small animals.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Microtus pinetorum, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Microtus_pinetorum/",
+          "quote": "Woodland voles have numerous predators"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_red-tailed-hawk",
+      "targets": [
+        "mammal_woodland-vole"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Hunts voles, among other small animals.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Microtus pinetorum, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Microtus_pinetorum/",
+          "quote": "Woodland voles have numerous predators"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_barred-owl",
+      "targets": [
+        "mammal_woodland-vole"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Hunts voles, among other small animals.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Microtus pinetorum, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Microtus_pinetorum/",
+          "quote": "Woodland voles have numerous predators"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "reptile_rat-snake",
+      "targets": [
+        "mammal_woodland-vole"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Hunts voles, among other small animals.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Microtus pinetorum, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Microtus_pinetorum/",
+          "quote": "Woodland voles have numerous predators"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_long-tailed-weasel",
+      "targets": [
+        "mammal_woodland-vole"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Hunts voles, among other small animals.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Microtus pinetorum, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Microtus_pinetorum/",
+          "quote": "Woodland voles have numerous predators"
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "mammal_woodland-vole",
+      "targets": [
+        "plant_white-oak",
+        "plant_northern-red-oak",
+        "plant_american-beech"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": "Eats nuts and seeds that fall to the forest floor.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Microtus pinetorum, Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Microtus_pinetorum/",
+          "quote": "mostly herbivorous animals that feed on tubers, roots, seeds, leaves, and nuts."
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "insect_grasshopper",
+      "targets": [
+        "plant_indiangrass"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Grasshoppers feed on the leaves.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Sorghastrum nutans, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/sorghastrum-nutans/",
+          "quote": "Preferred food source for various grasshopper species."
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_song-sparrow",
+      "targets": [
+        "plant_indiangrass"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Songbirds eat the seeds in fall and winter.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Sorghastrum nutans, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/sorghastrum-nutans/",
+          "quote": "Seeds are eaten by songbirds and small mammals."
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "mammal_white-footed-mouse",
+      "targets": [
+        "plant_indiangrass"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Small mammals eat the seeds.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Sorghastrum nutans, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/sorghastrum-nutans/",
+          "quote": "Seeds are eaten by songbirds and small mammals."
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_dark-eyed-junco",
+      "targets": [
+        "plant_switchgrass"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Songbirds eat the seeds in winter.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Panicum virgatum, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/panicum-virgatum/",
+          "quote": "Seeds are eaten by songbirds and small mammals in the winter."
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_song-sparrow",
+      "targets": [
+        "plant_switchgrass"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Songbirds eat the seeds in winter.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Panicum virgatum, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/panicum-virgatum/",
+          "quote": "Seeds are eaten by songbirds and small mammals in the winter."
+        }
+      ]
+    },
+    {
+      "verb": "raises_young_on",
+      "source": "insect_zabulon-skipper",
+      "targets": [
+        "plant_purpletop"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "The caterpillars feed on the leaves.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Purpletop (Tridens flavus), Illinois Wildflowers",
+          "url": "https://www.illinoiswildflowers.info/grasses/plants/purpletop.htm",
+          "quote": "The caterpillars of several skippers feed on the foliage of Purpletop, including Poanes hobomok (Hobomok Skipper), Poanes zabulon (Zabulon Skipper)"
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_american-goldfinch",
+      "targets": [
+        "plant_black-eyed-susan"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Goldfinches pick the seeds from the dry flower heads.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Rudbeckia hirta, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/rudbeckia-hirta/",
+          "quote": "American goldfinches, eat the seeds in the fall."
+        }
+      ]
+    },
+    {
+      "verb": "pollinates",
+      "source": "insect_native-bumble-bees",
+      "targets": [
+        "plant_narrowleaf-mountain-mint"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Bumble bees crowd the small flowers in summer.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Pycnanthemum tenuifolium, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/pycnanthemum-tenuifolium/",
+          "quote": "they attract native bees, bumblebees and honey bees."
+        }
+      ]
+    },
+    {
+      "verb": "sips_nectar",
+      "source": "insect_eastern-tiger-swallowtail",
+      "targets": [
+        "plant_narrowleaf-mountain-mint"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Butterflies drink the nectar.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Pycnanthemum tenuifolium, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/pycnanthemum-tenuifolium/",
+          "quote": "This plant attracts bees, butterflies and other pollinators including native sweat bees."
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_american-goldfinch",
+      "targets": [
+        "plant_new-york-ironweed"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Songbirds eat the seeds.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Vernonia noveboracensis, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/vernonia-noveboracensis/",
+          "quote": "Songbirds eat the seeds."
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_wild-turkey",
+      "targets": [
+        "plant_partridge-pea"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Turkeys eat the seeds.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Chamaecrista fasciculata, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/chamaecrista-fasciculata/",
+          "quote": "seeds are consumed by songbirds, quail and wild turkeys."
+        }
+      ]
+    },
+    {
+      "verb": "pollinates",
+      "source": "insect_native-bumble-bees",
+      "targets": [
+        "plant_partridge-pea"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "Bees with long tongues visit the flowers.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Partridge Pea (Chamaecrista fasciculata), Illinois Wildflowers",
+          "url": "https://www.illinoiswildflowers.info/prairie/plantx/part_peax.htm",
+          "quote": "Long-tongued bees are responsible for pollination of the flowers, which includes such visitors as honeybees, bumblebees"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "mammal_white-tailed-deer",
+      "targets": [
+        "plant_partridge-pea"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Deer browse the leaves.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Chamaecrista fasciculata, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/chamaecrista-fasciculata/",
+          "quote": "Deer browse the foliage."
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_american-goldfinch",
+      "targets": [
+        "plant_common-evening-primrose"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Birds come for the seeds.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Oenothera biennis, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/oenothera-biennis/",
+          "quote": "Seeds attract birds."
+        }
+      ]
+    },
+    {
+      "verb": "pollinates",
+      "source": "insect_native-bumble-bees",
+      "targets": [
+        "plant_oxeye-sunflower"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Bees visit the flowers.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Heliopsis helianthoides, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/heliopsis-helianthoides/",
+          "quote": "Its flowers are attractive to bees, butterflies and other pollinators."
+        }
+      ]
+    },
+    {
+      "verb": "sips_nectar",
+      "source": "insect_monarch-butterfly",
+      "targets": [
+        "plant_oxeye-sunflower"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "incidental",
+      "notes": "Butterflies drink the nectar.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Heliopsis helianthoides, NC State Extension Gardener Plant Toolbox",
+          "url": "https://plants.ces.ncsu.edu/plants/heliopsis-helianthoides/",
+          "quote": "Its flowers are attractive to bees, butterflies and other pollinators."
+        }
+      ]
     }
   ]
 }

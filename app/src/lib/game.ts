@@ -98,6 +98,10 @@ export const POND_PLANTS = 14;
 const MIN_PLANTS = 20;
 /** Plants that only come with the third chapter, on top of the cards (rules 14) */
 const LATER_PLANTS = 10;
+/** Since rules 15 a field is dealt at least this many kinds of grass and wildflowers, or trees and animals fill the cards */
+const FIELD_PLANTS = 10;
+/** And no more than this many trees and shrubs are on offer at once, while there is something else */
+const MOST_WOODY = 2;
 /** How much less often food from another kind of land is dealt */
 const AWAY_ODDS = 3;
 /** Playable cards the row should offer whenever the deck still has them */
@@ -116,8 +120,13 @@ export const MIN_CHOICES = 3;
  *  Since 12, the answer to a problem is among the next cards (`answersFor`).
  *  Since 13, a dry year can come (`long_setbacks` in a deck)
  *  Since 14, meadow voles eat grass and wildflowers (`old_links` in a deck), and a change of the land never turns an animal into a card where animals come by themselves.
- *  Plants of damp ground are at home on the edge of a pond, some plants wait for later chapters, and the last chapter is shorter */
-export const LONG_RULES = 14;
+ *  Plants of damp ground are at home on the edge of a pond, some plants wait for later chapters, and the last chapter is shorter.
+ *  Since 15, an animal without its usual food or home can come, but is at risk (`board.soft`) */
+export const LONG_RULES = 15;
+/** The most there can be of an animal at risk */
+export const AT_RISK_ROOM = 4;
+/** An animal that is not closely tied to what it eats here needs this many kinds of food */
+export const VARIED_DIET = 2;
 /** Since rules 9 a long game offers the natural way first, and what is bought lasts for good */
 export const isLasting = (board: Board) => (board.rules ?? 1) >= 9;
 /** What holding off a setback for good costs */
@@ -241,6 +250,16 @@ export interface Need {
   isHome?: boolean;
 }
 
+/** What an animal usually has. Without it, it can come but is at risk. Met when any one provider is in the patch */
+export interface SoftNeed {
+  /**
+   * Food that is enough alone, or its usual nest site or shelter. Such food is not always its main one: `important`
+   * in the data may be about what is eaten. So a second kind of any food will do too, and no text calls it the main food
+   */
+  kind: 'food' | 'home';
+  providers: string[];
+}
+
 export interface Link {
   from: string;
   to: string;
@@ -254,6 +273,8 @@ export interface Board {
   setting: Setting;
   speciesById: Map<string, Species>;
   needs: Map<string, Need[]>;
+  /** Left out in games without soft needs: daily patches, and long games from before rules 15 */
+  soft?: Map<string, SoftNeed[]>;
   /** What each animal eats up: plants by their leaves or sap, and prey */
   eats: Map<string, string[]>;
   /** The other way round: what hunts each animal */
@@ -474,6 +495,20 @@ function collectNeeds(id: string, symbiosis: Symbiosis[]): Need[] {
   ];
 }
 
+const HOME_VERBS = new Set<InteractionVerb>(['nests_in', 'uses_home_made_by', 'uses_habitat_made_by', 'shelters_in']);
+
+/** Only what this game has: a need that nothing here could meet would put an animal at risk for good */
+function collectSoft(id: string, symbiosis: Symbiosis[], isHere: (id: string) => boolean): SoftNeed[] {
+  const own = symbiosis.filter(s => s.source === id);
+  const providersOf = (links: Symbiosis[]) => [...new Set(links.filter(s => s.strength !== 'incidental').flatMap(s => s.targets))].filter(isHere);
+  const homes = own.filter(s => HOME_VERBS.has(s.verb));
+  return [
+    { kind: 'food' as const, providers: providersOf(own.filter(s => FOOD_VERBS.has(s.verb))) },
+    // A home it can't live without is a need of its own already
+    { kind: 'home' as const, providers: homes.some(s => s.strength === 'critical') ? [] : providersOf(homes) },
+  ].filter(n => n.providers.length > 0);
+}
+
 /** How much a wish asks for */
 const WISHED_GROUP = 5;
 const WISHED_HUNTERS = 4;
@@ -661,6 +696,9 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   if (isBehindDam && isLong && version >= 10) {
     knownFirst([...plants].filter(id => !chosen.has(id) && atHomeAt(byId.get(id)!, POND))).slice(0, POND_PLANTS).forEach(choose);
   }
+  if (isField && isLong && version >= 15) {
+    knownFirst([...plants].filter(id => !chosen.has(id) && isOpenLife(byId.get(id)!))).slice(0, FIELD_PLANTS).forEach(choose);
+  }
   for (const { targets, pest } of coming) {
     knownFirst(targets).slice(0, 3).forEach(choose);
     // There is always an answer to a pest, where nature has one
@@ -818,6 +856,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
       // Pond life goes last, as the first is what a card names
       id, own.map(n => ({ ...n, providers: n.providers.filter(p => chosen.has(p)).sort((a, b) => Number(pondLife.includes(a)) - Number(pondLife.includes(b))) })),
     ])),
+    ...(isLong && version >= 15 && { soft: new Map([...needs.keys()].filter(id => chosen.has(id) && !comers.includes(id)).map(id => [id, collectSoft(id, symbiosis, p => chosen.has(p))])) }),
     links: [...links.values()],
     start,
     deck: split?.deck ?? deck,
@@ -1066,8 +1105,11 @@ export const lacksBox = (board: Board, state: Pick<GameState, 'long'>, id: strin
 
 /** Those that boxes would help now: first a card that lacks a home, then animals here that have food for more */
 export function wantBox(board: Board, state: GameState): string[] {
-  const homeless = [...state.row, ...nearbyOf(board, state)].filter(id => lacksBox(board, state, id) && missingFor(board, state, id).some(n => n.isHome));
-  const crowded = state.patch.filter(id => lacksBox(board, state, id) && countOf(board, state, id) >= HOLES_HOLD && Math.floor(foodFor(board, state, id) / FOOD_EACH) > HOLES_HOLD);
+  const homeless = [
+    ...[...state.row, ...nearbyOf(board, state)].filter(id => lacksBox(board, state, id) && missingFor(board, state, id).some(n => n.isHome)),
+    ...state.patch.filter(id => lacksBox(board, state, id) && risksOf(board, state, id).some(n => n.kind === 'home')),
+  ];
+  const crowded = state.patch.filter(id => !homeless.includes(id) && lacksBox(board, state, id) && countOf(board, state, id) >= HOLES_HOLD && Math.floor(foodFor(board, state, id) / FOOD_EACH) > HOLES_HOLD);
   return [...homeless, ...crowded];
 }
 
@@ -1094,7 +1136,7 @@ export function roomFor(board: Board, state: Pick<GameState, 'patch' | 'count' |
   const most = mostOf(board, state, id);
   const needs = board.needs.get(id);
   if (!needs) return most;
-  return Math.max(1, Math.min(most, Math.floor(foodFor(board, state, id) / FOOD_EACH)));
+  return Math.max(1, Math.min(most, risksOf(board, state, id).length > 0 ? AT_RISK_ROOM : ROOM, Math.floor(foodFor(board, state, id) / FOOD_EACH)));
 }
 
 /** How many there are of all that an animal can eat here */
@@ -1182,6 +1224,32 @@ export function missingFor(board: Board, state: GameState, id: string): Need[] {
   const unmet = unmetNeeds(board, state.patch, id, state.long?.boxes);
   const critical = unmet.filter(need => need.kind === 'critical');
   return critical.length > 0 ? critical : unmet;
+}
+
+/**
+ * The usual food or home that this animal lacks here, so that it is at risk. Not where animals come by
+ * themselves, as it is no choice of the player there
+ */
+export function risksOf(board: Board, { patch, long }: Pick<GameState, 'patch' | 'long'>, id: string): SoftNeed[] {
+  if (board.animalsCome) return [];
+  const isVaried = () => new Set(board.needs.get(id)!.filter(n => n.kind === 'food').flatMap(n => n.providers).filter(p => p !== id && patch.includes(p))).size >= VARIED_DIET;
+  return (board.soft?.get(id) ?? []).filter(n => !n.providers.some(p => patch.includes(p)) && !(n.kind === 'home' ? long?.boxes?.includes(id) : isVaried()));
+}
+
+/** What would settle an animal at risk, those on offer first: another kind of food, or a home */
+export function settlersOf(board: Board, state: GameState, id: string, { kind, providers }: SoftNeed): string[] {
+  const any = kind === 'home' ? providers : board.needs.get(id)!.filter(n => n.kind === 'food').flatMap(n => n.providers);
+  return [...new Set(any)].filter(p => p !== id && !state.patch.includes(p)).sort((a, b) => Number(state.row.includes(b)) - Number(state.row.includes(a)));
+}
+
+/** Animals at risk here that adding this species would settle */
+export const settledBy = (board: Board, state: GameState, id: string): string[] =>
+  state.patch.filter(a => risksOf(board, state, a).length > 0 && risksOf(board, { ...state, patch: [...state.patch, id] }, a).length === 0);
+
+/** The animals that leave first when the coming setback strikes. None where the land itself holds it off */
+export function firstToLeave(board: Board, state: Pick<GameState, 'patch' | 'long'>, { id }: Setback): string[] {
+  if (id === 'flood' && hasLivingBank(board, state.patch) || id === 'blight' && isMixed(board, state.patch)) return [];
+  return state.patch.filter(a => risksOf(board, state, a).length > 0);
 }
 
 /** The invader that is here and would kill this species. */
@@ -1597,7 +1665,9 @@ export function lostNext(board: Board, state: GameState): string[] {
   const { setback, strikes } = setbackOf(board, state);
   const struck = state.turn + 1 === strikes && isExposed(board, state)
     ? plantsAtRisk(board, state.patch.filter(id => !now.has(id)), setback) : [];
-  const gone = [...now, ...struck];
+  const left = state.patch.filter(id => !now.has(id) && !struck.includes(id));
+  const first = state.turn + 1 === strikes && isExposed(board, state) ? firstToLeave(board, { ...state, patch: left }, setback) : [];
+  const gone = [...now, ...struck, ...first];
   return [...gone, ...dependOn(board, state, gone)];
 }
 
@@ -1657,11 +1727,23 @@ function drawCards(board: Board, state: GameState, kept: string[], pile: string[
   }
   // Since rules 9, only one card at a time may be for ground this is not, or the row can fill with them
   const suits = (id: string) => groundNote(board, state, id) === null;
+  // Since rules 15 a plant is always among the cards while there are any: only plants let new animals in and keep them fed
+  const isPlant = (id: string) => !board.needs.has(id);
+  const isTall = (id: string) => isWoody(board.speciesById.get(id)!);
+  const isSince15 = !!state.long && (board.rules ?? 1) >= 15 && !board.animalsCome;
+  if (isSince15 && count > 0 && !kept.some(isPlant)) {
+    const plants = pile.filter(isPlant);
+    const fitting = plants.filter(suits);
+    // On a field what grows with the grass comes first
+    const plant = (state.woody === undefined ? undefined : fitting.find(id => !isTall(id))) ?? fitting[0] ?? plants[0];
+    if (plant) drawn.push(plant);
+  }
   while (drawn.length < count) {
     const all = pile.filter(id => !drawn.includes(id));
     if (all.length === 0) break;
     let left = all;
     if (isLasting(board) && [...kept, ...drawn].some(id => !suits(id)) && left.some(suits)) left = left.filter(suits);
+    if (isSince15 && state.woody !== undefined && [...kept, ...drawn].filter(isTall).length >= MOST_WOODY && left.some(id => !isTall(id))) left = left.filter(id => !isTall(id));
     const missing = MIN_CHOICES - [...kept, ...drawn].filter(playable).length;
     // A real choice comes before the ground
     const reach = missing >= count - drawn.length ? left.find(playable) ?? all.find(playable) : undefined;
@@ -1677,8 +1759,9 @@ export function movesOnNext(board: Board, state: GameState): string | null {
   const { wish } = state.long;
   const answers = answersFor(board, state).flat();
   const free = state.row.filter(id => (wish.kind !== 'bring' || id !== wish.id) && !(answers.includes(id) && canLive(board, state, id)));
-  // One that does not like the ground makes way before one that does
-  return (isLasting(board) ? free.find(id => groundNote(board, state, id) !== null) : undefined) ?? free[0] ?? null;
+  // One that does not like the ground makes way before one that does. Not since rules 15: that was the same place
+  // each turn, often the plant's, and the rest of the row stayed for good. Now the one there longest goes
+  return (isLasting(board) && board.rules! < 15 ? free.find(id => groundNote(board, state, id) !== null) : undefined) ?? free[0] ?? null;
 }
 
 /** Without this, a row of cards nobody wants would stay the same for good */
@@ -1890,6 +1973,17 @@ function dryTurn(board: Board, state: GameState): GameState {
 const waterNews = (from: number, to: number) => `Your ${WATER[from].name.toLowerCase()} is now a ${WATER[to].name.toLowerCase()}.`;
 
 /** What the land does once the player is done: deer eat, invaders spread, and what is coming comes. */
+/** How the reason begins for an animal at risk that a setback drove out */
+export const LEFT_FIRST = 'left first when';
+
+/** A setback is hardest on animals that lack their usual food or home */
+function driveOut(board: Board, state: GameState, setback: Setback): GameState {
+  return removeFrom(board, state, firstToLeave(board, state, setback).map(id => {
+    const isFood = risksOf(board, state, id).some(n => n.kind === 'food');
+    return { id, reason: `${LEFT_FIRST} ${setback.name} came: it had ${isFood ? 'only one kind of food' : 'none of its usual homes'}` };
+  }));
+}
+
 function endTurn(board: Board, state: GameState): GameState {
   let next: GameState = { ...state, news: [], turn: state.turn + 1, effort: state.effort + incomeOf(board, state) };
   const attacked = attackedNext(board, state);
@@ -1974,12 +2068,15 @@ function endTurn(board: Board, state: GameState): GameState {
     next.news = [...next.news, 'The roots of your living bank held, so the flood washed nothing away.'];
   }
   if (next.turn === strikes && setback.id === 'dry_year') {
+    next = driveOut(board, next, setback);
     const dry = { until: next.turn + DRY_LASTS, water: next.water!, lost: next.lost.length };
     next = { ...next, long: { ...next.long!, dry }, news: [...next.news, `A dry year begins. For ${DRY_LASTS} turns only plants that stand in water grow.`] };
   } else if (next.turn === strikes && next.isProtected) {
     next.news = [...next.news, `${setback.name} came, and did no harm.`];
   } else if (next.turn === strikes) {
     const animals = (patch: string[]) => patch.filter(id => board.needs.has(id)).length;
+    // Animals at risk go first and are not held against the patch, or taking a chance on one could stall a chapter
+    next = driveOut(board, next, setback);
     const before = animals(next.patch);
     next = removeFrom(board, next, plantsAtRisk(board, next.patch, setback).map(id => ({ id, reason: setback.took })));
     const sick = setback.id === 'blight' && isMixed(board, next.patch) ? mostUsedPlant(board, next.patch) : null;
@@ -2082,6 +2179,7 @@ export function dangersOf(board: Board, state: GameState): Map<string, { icon: s
   const { setback } = setbackOf(board, state);
   return new Map<string, { icon: string; text: string }>([
     ...(isExposed(board, state) ? plantsAtRisk(board, state.patch, setback) : []).map(id => [id, { icon: setback.icon, text: `at risk from: ${setback.name}` }] as const),
+    ...state.patch.filter(id => risksOf(board, state, id).length > 0).map(id => [id, { icon: '⚠️', text: `at risk: ${risksOf(board, state, id)[0].kind === 'food' ? 'only one kind of food here' : 'none of its usual homes here'}` }] as const),
     ...strippedNext(board, state).map(({ id, by }) => [id, { icon: '🍽️', text: `${nameOf(board, by)} is stripping it` }] as const),
     ...eatenNext(board, state).map(id => [id, { icon: '🦌', text: diesNext(board, state).includes(id) ? 'deer will eat the last of it this turn' : 'deer will thin it this turn' }] as const),
     ...attackedNext(board, state).map(({ id, by }) => [id, by.pest ? { icon: '🐛', text: `${nameOf(board, by.species.id)} is killing it` } : { icon: '🥀', text: 'being smothered' }] as const),
