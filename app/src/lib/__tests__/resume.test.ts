@@ -3,6 +3,7 @@ import { saveBest, saveLong, saveMode, saveMoves, savePlace } from '../gameStora
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { puzzleIn } from '../decks';
+import { lastPath } from '../playPaths';
 import { resumeOf } from '../resume';
 
 const { species, symbiosis, decks } = buildIndexes([basePack]);
@@ -19,7 +20,7 @@ describe('what the home page picks up', () => {
     savePlace('meadow');
     saveLong('meadow', { seed: 'long-a', moves: [{ type: 'end' }, { type: 'end' }] });
     saveLong('pennypack', { seed: 'long-b', moves: [{ type: 'end' }] });
-    expect(now().long).toEqual({ place: decks.find(d => d.id === 'meadow')!.name, turn: 3, mode: 'long' });
+    expect(now().long).toEqual({ id: 'meadow', place: decks.find(d => d.id === 'meadow')!.name, turn: 3, mode: 'long' });
   });
 
   it('leaves out a long game in which nothing was done', () => {
@@ -34,6 +35,21 @@ describe('what the home page picks up', () => {
     expect(now().long?.mode).toBe('wild');
     saveMode('long');
     expect(now().long?.mode).toBe('long');
+  });
+
+  it('keeps the way back to a patch of the world while single patches are played elsewhere', () => {
+    saveLong('tinicum/wild', { seed: 'long-a', moves: [{ type: 'end' }] });
+    saveLong('meadow', { seed: 'long-b', moves: [{ type: 'end' }] });
+    saveMode('wild', 'tinicum');
+    savePlace('meadow');
+    saveMode('day', 'meadow');
+    expect(now().long).toMatchObject({ id: 'tinicum', mode: 'wild' });
+    expect(lastPath(decks)).toBe('/play/today');
+    saveMode('day', 'meadow', true);
+    expect(lastPath(decks)).toBe('/play/practice');
+    saveMode('long', 'meadow');
+    expect(now().long).toMatchObject({ id: 'meadow', mode: 'long' });
+    expect(lastPath(decks)).toBe('/play/long/meadow');
   });
 
   it("finds today's patch under the seed the game keeps it by, in every place", () => {

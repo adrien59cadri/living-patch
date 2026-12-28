@@ -3,7 +3,7 @@ import { test, expect } from './fixtures';
 
 test.describe('for someone new', () => {
   test('the first game teaches the rules by playing, then opens the real one', async ({ page }) => {
-    await page.goto('/#/play');
+    await page.goto('/#/play/today');
     const guide = page.getByRole('region', { name: 'Guided game' });
     const steps = [/^Add Common Cattail for/, /^Add Muskrat for/, 'End turn', /^Add American Mink for/, 'End turn', /^Reduce herd for/];
     for (const [i, name] of steps.entries()) {
@@ -18,7 +18,7 @@ test.describe('for someone new', () => {
   });
 
   test('the deer in the first game can be answered with a fence too', async ({ page }) => {
-    await page.goto('/#/play');
+    await page.goto('/#/play/today');
     for (const name of [/^Add Common Cattail for/, /^Add Muskrat for/, 'End turn', /^Add American Mink for/, 'End turn']) {
       await page.getByRole('button', { name }).click();
     }
@@ -27,8 +27,16 @@ test.describe('for someone new', () => {
     await expect(page.getByRole('region', { name: 'Guided game' })).toContainText('A fence lasts all game');
   });
 
-  test('it can be skipped, and opened again from the rules', async ({ page }) => {
+  test('the menu waits until the first game is over', async ({ page }) => {
     await page.goto('/#/play');
+    await expect(page.getByRole('heading', { name: 'Your first patch' })).toBeVisible();
+    await page.getByRole('button', { name: 'Skip' }).click();
+    await page.getByRole('navigation', { name: 'Where you are' }).getByRole('link', { name: 'Play' }).click();
+    await expect(page.getByRole('region', { name: 'Single patch' })).toBeVisible();
+  });
+
+  test('it can be skipped, and opened again from the rules', async ({ page }) => {
+    await page.goto('/#/play/today');
     await page.getByRole('button', { name: 'Skip' }).click();
     await expect(page.getByText('Turn 1 of 16')).toBeVisible();
     await page.getByRole('link', { name: 'How to play' }).click();
@@ -43,7 +51,7 @@ test.describe('for someone who has played before', () => {
 test.beforeEach(({ page }) => page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}')));
 
 test('every move can be taken back and made again', async ({ page }) => {
-  await page.goto('/#/play');
+  await page.goto('/#/play/today');
   const patch = page.getByRole('region', { name: 'Your patch' }).getByRole('button');
   await expect(page.getByText('Turn 1 of 16')).toBeVisible();
   const before = await patch.count();
@@ -65,7 +73,7 @@ test('every move can be taken back and made again', async ({ page }) => {
 });
 
 test('a game can be watched again, and played on from any move', async ({ page }) => {
-  await page.goto('/#/play');
+  await page.goto('/#/play/today');
   for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'End turn' }).click();
   await page.getByRole('button', { name: 'Watch replay' }).click();
   const replay = page.getByRole('region', { name: 'Replay' });
@@ -84,7 +92,7 @@ test('a game can be watched again, and played on from any move', async ({ page }
 });
 
 test('several things can be done in a turn, and each says what it did', async ({ page }) => {
-  await page.goto('/#/play');
+  await page.goto('/#/play/today');
   const move = page.getByRole('region', { name: 'Last move' });
   await expect(move).toBeHidden();
   const add = page.getByRole('button', { name: /^Add .* effort$/ }).first();
@@ -116,7 +124,7 @@ test('several things can be done in a turn, and each says what it did', async ({
 
 test('the land can be looked after', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2027-03-01T12:00:00'));
-  await page.goto('/#/play');
+  await page.goto('/#/play/today');
   const land = page.getByRole('region', { name: 'Look after the land' });
   await expect(land.getByText('2 deer')).toBeVisible();
   await land.getByRole('button', { name: /^Reduce herd for 3 effort/ }).click();
@@ -143,13 +151,13 @@ test('the land can be looked after', async ({ page }) => {
 });
 
 test('the wish of the day says what to do and how it is going', async ({ page }) => {
-  await page.goto('/#/play');
+  await page.goto('/#/play/today');
   await expect(page.getByText(/^Wish: /)).toBeVisible();
   await expect(page.getByText(/\+10 at the end/)).toBeVisible();
 });
 
 test('a quiet icon opens what is real behind the game, with sources', async ({ page }) => {
-  await page.goto('/#/play');
+  await page.goto('/#/play/today');
   await page.getByRole('button', { name: 'Learn more: Why deer matter' }).click();
   const sheet = page.getByRole('dialog', { name: 'Why deer matter' });
   await expect(sheet.getByText('In real life')).toBeVisible();
@@ -164,14 +172,15 @@ test('a quiet icon opens what is real behind the game, with sources', async ({ p
 });
 
 test('points are shown after a move, not before', async ({ page }) => {
-  await page.goto('/#/play');
+  await page.goto('/#/play/today');
   await expect(page.getByRole('region', { name: 'Choose one' })).not.toContainText('point');
 });
 
 test('a whole game can be played, and the best score is kept', async ({ page }) => {
   await page.goto('/#/species');
   await page.getByRole('link', { name: 'Play', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Build a Patch' })).toBeVisible();
+  await page.getByRole('link', { name: /^Today's patch/ }).click();
+  await expect(page.getByRole('heading', { name: "Today's patch" })).toBeVisible();
 
   for (let turn = 1; turn <= 16; turn++) {
     await expect(page.getByText(`Turn ${turn} of 16`)).toBeVisible();
@@ -198,24 +207,24 @@ test('a whole game can be played, and the best score is kept', async ({ page }) 
 });
 
 test('a refresh keeps the game in progress, in practice too', async ({ page }) => {
-  await page.goto('/#/play');
+  await page.goto('/#/play/today');
   const endTurn = page.getByRole('button', { name: 'End turn' });
   await endTurn.click();
   await endTurn.click();
   await page.reload();
   await expect(page.getByText('Turn 3 of 16')).toBeVisible();
 
-  await page.getByRole('button', { name: 'Practice on a random patch' }).click();
+  await page.getByRole('link', { name: 'Practice on a random patch' }).click();
   await endTurn.click();
   await page.reload();
   await expect(page.getByText('This is a practice patch.')).toBeVisible();
   await expect(page.getByText('Turn 2 of 16')).toBeVisible();
-  await page.getByRole('button', { name: "Back to today's patch" }).click();
+  await page.getByRole('link', { name: "Back to today's patch" }).click();
   await expect(page.getByText('Turn 3 of 16')).toBeVisible();
 });
 
 test('a page explains the goal, the ways to play and the rules', async ({ page }) => {
-  await page.goto('/#/play');
+  await page.goto('/#/play/today');
   await page.getByRole('link', { name: 'How to play' }).click();
   for (const title of ['The goal', 'Ways to play', 'Slower pace', 'Bring the creek back', 'A turn', 'How the land lives', 'Trouble and answers', 'Points']) {
     await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible();
@@ -230,7 +239,7 @@ test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
   test('the score and the choices stay on screen, and a choice shows its links', async ({ page }) => {
-    await page.goto('/#/play');
+    await page.goto('/#/play/today');
     const add = page.getByRole('button', { name: /^Add .* effort$/ }).first();
     const name = (await add.getAttribute('aria-label'))!.match(/^Add (.*) for/)![1];
     await expect(page.getByText('Turn 1 of 16')).toBeInViewport();
@@ -248,7 +257,7 @@ test.describe('on a phone', () => {
 });
 
 test('a species can be read about before adding it, for free', async ({ page }) => {
-  await page.goto('/#/play');
+  await page.goto('/#/play/today');
   const card = page.getByRole('region', { name: 'Choose one' }).getByRole('listitem').filter({ has: page.getByRole('button', { name: /^Add / }) }).first();
   const name = (await card.getByRole('button', { name: /^Add / }).getAttribute('aria-label'))!.match(/^Add (.*) for/)![1];
 
@@ -268,8 +277,7 @@ test('a species can be read about before adding it, for free', async ({ page }) 
 
 test('the long game has no last turn, and is kept apart from the daily patch', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
-  await page.goto('/#/play');
-  await page.getByRole('button', { name: 'Long game' }).click();
+  await page.goto('/#/play/long');
   const goals = page.getByRole('region', { name: 'Goals of this chapter' });
   await expect(goals.getByRole('listitem')).toHaveCount(3);
   await expect(goals.getByText('Chapter 1: Take root')).toBeVisible();
@@ -290,12 +298,13 @@ test('the long game has no last turn, and is kept apart from the daily patch', a
   await page.getByRole('button', { name: 'New game' }).click();
   await page.getByRole('button', { name: /New patch/ }).click();
   await expect.poll(seedNow).not.toBe(seed);
-  await page.getByRole('button', { name: "Today's patch" }).click();
+  await page.getByRole('link', { name: 'Play', exact: true }).first().click();
+  await page.getByRole('link', { name: /^Today's patch/ }).click();
   await expect(page.getByText('Turn 1 of 16')).toBeVisible();
 });
 
 test('cards spell out their links, with the rest behind a button', async ({ page }) => {
-  await page.goto('/#/play');
+  await page.goto('/#/play/today');
   await page.getByRole('button', { name: 'Skip' }).click();
   const hand = page.getByRole('region', { name: 'Choose one' });
   const more = hand.getByRole('button', { name: /^Show \d+ more links? of/ });
@@ -315,7 +324,7 @@ test('cards spell out their links, with the rest behind a button', async ({ page
 });
 
 test('a score line can be shown alone in the patch', async ({ page }) => {
-  await page.goto('/#/play');
+  await page.goto('/#/play/today');
   await page.getByRole('button', { name: 'Skip' }).click();
   const chain = page.getByRole('region', { name: 'Last move' }).getByRole('button', { name: /Food chain/ }).first();
   for (let i = 0; i < 40 && (await chain.count()) === 0; i++) {
@@ -328,7 +337,7 @@ test('a score line can be shown alone in the patch', async ({ page }) => {
 });
 
 test('the patch can be seen in four ways', async ({ page }) => {
-  await page.goto('/#/play');
+  await page.goto('/#/play/today');
   await page.getByRole('button', { name: 'Skip' }).click();
   const tabs = page.getByRole('group', { name: 'How to see your patch' });
   await page.getByRole('button', { name: /^Add .* for \d+ effort/ }).first().click();
@@ -340,8 +349,7 @@ test('the patch can be seen in four ways', async ({ page }) => {
 
 test('animals come by themselves, in the third way to play', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
-  await page.goto('/#/play');
-  await page.getByRole('button', { name: 'Let them come' }).click();
+  await page.goto('/#/play/world/northeast_pa/pennypack');
   const nearby = page.getByRole('region', { name: 'Nearby' });
   await expect(nearby.getByRole('listitem')).toHaveCount(4);
   await nearby.getByRole('button').first().click();
@@ -360,8 +368,7 @@ test('a grown patch shows which animals are here and which breed', async ({ page
     localStorage.setItem('living-patch-game-guide', '{"done":true}');
     localStorage.setItem('living-patch-game-long-v1', game);
   }, JSON.stringify(helper));
-  await page.goto('/#/play');
-  await page.getByRole('button', { name: 'Let them come' }).click();
+  await page.goto('/#/play/world/northeast_pa/pennypack');
   const settling = page.getByRole('region', { name: 'Settling in' });
   await expect(settling.getByText('breeding')).toBeVisible();
   const first = settling.getByRole('list', { name: 'Here, no young' }).getByRole('button').first();
@@ -374,8 +381,7 @@ test('a grown patch shows which animals are here and which breed', async ({ page
 
 test('a wish explains itself when tapped', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
-  await page.goto('#/play');
-  await page.getByRole('button', { name: 'Long game' }).click();
+  await page.goto('#/play/long');
   const wish = page.getByRole('button', { name: /Wish: / });
   // The deal is random, and tall cards can leave it under a fixed bar
   await wish.evaluate(button => window.scrollBy(0, button.getBoundingClientRect().top - 150));
@@ -385,9 +391,8 @@ test('a wish explains itself when tapped', async ({ page }) => {
 
 test('the beaver pond can be drained a step at a time', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
-  await page.goto('#/play');
+  await page.goto('#/play/long');
   await page.getByRole('combobox').first().selectOption('beaver_pond');
-  await page.getByRole('button', { name: 'Long game' }).click();
   const land = page.getByRole('region', { name: 'Look after the land' });
   await expect(land.getByText(/^\S* ?Pond$/)).toBeVisible();
   await land.getByRole('button', { name: /Let some out/ }).click();
@@ -396,7 +401,7 @@ test('the beaver pond can be drained a step at a time', async ({ page }) => {
 
 test('the marsh can be chosen as a place', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
-  await page.goto('#/play');
+  await page.goto('#/play/today');
   await page.getByRole('combobox').first().selectOption('tinicum');
   await expect(page.getByText(/in Philadelphia · \d+ species/)).toBeVisible();
   await expect(page.getByRole('button', { name: 'End turn' })).toBeVisible();
@@ -405,10 +410,10 @@ test('the marsh can be chosen as a place', async ({ page }) => {
 test('a place can be picked on the map, and the meadow is mown', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
   await page.goto('#/play');
-  await page.getByRole('link', { name: 'Map of places' }).click();
+  await page.getByRole('link', { name: /^Map of/ }).first().click();
   await page.getByRole('button', { name: /^Meadow/ }).click();
   await page.getByRole('button', { name: 'Play here' }).click();
-  await page.getByRole('button', { name: 'Long game' }).click();
+  await expect(page).toHaveURL(/#\/play\/world\/northeast_pa\/meadow$/);
   const land = page.getByRole('region', { name: 'Look after the land' });
   await expect(land.getByText('Open meadow')).toBeVisible();
   for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'End turn' }).click();
@@ -431,7 +436,31 @@ test('the way back to the game stays in view on the rules page', async ({ page }
 
 test('what is still in the pile can be looked at from the cards', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
-  await page.goto('#/play');
+  await page.goto('#/play/today');
   await page.getByRole('button', { name: /What could come/ }).click();
   await expect(page.getByRole('region', { name: 'What could come' })).toContainText('One step away');
+});
+
+test('the menu tells single patches from the world, and keeps the way back to it', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
+  await page.goto('/#/play');
+  await expect(page.getByRole('link', { name: /^Go on/ })).toHaveCount(0);
+  await expect(page.getByRole('region', { name: 'Your world' })).toContainText(/0 of \d+ places started/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  // The old address of the map still works
+  await page.goto('/#/play/map');
+  await page.getByRole('button', { name: /^Tinicum Marsh/ }).click();
+  await expect(page.getByRole('heading', { name: 'Tinicum Marsh', level: 1 })).toBeVisible();
+  await page.getByRole('button', { name: 'End turn' }).click();
+  const up = page.getByRole('navigation', { name: 'Where you are' });
+  await up.getByRole('link', { name: 'Map of Eastern Pennsylvania' }).click();
+  await expect(page.getByRole('heading', { name: 'Map of places' })).toBeVisible();
+  await up.getByRole('link', { name: 'Play' }).click();
+  await expect(page.getByRole('region', { name: 'Your world' })).toContainText(/1 of \d+ places started/);
+  await page.getByRole('link', { name: /^Today's patch/ }).click();
+  await expect(page.getByText('Turn 1 of 16')).toBeVisible();
+  await up.getByRole('link', { name: 'Play' }).click();
+  await page.getByRole('link', { name: 'Go on: Tinicum Marsh, turn 2' }).click();
+  await expect(page).toHaveURL(/#\/play\/world\/northeast_pa\/tinicum$/);
 });

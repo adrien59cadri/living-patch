@@ -1,18 +1,21 @@
-import { useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { REGIONS } from '../../../pack-tools/lib/vocabulary';
 import { useDataset } from '../hooks/useDataset';
 import { LONG_RULES, dailySeed, isOver,  totalOf } from '../lib/game';
 import type { Board, Help } from '../lib/game';
-import { newSeed, readLong, readLongBest, readMode, restartLong, saveLong, saveMode, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed, builtLadders, madeCorridors, openedStreams } from '../lib/gameStorage';
+import { newSeed, readLong, readLongBest, restartLong, saveLong, saveMode, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed, builtLadders, madeCorridors, openedStreams } from '../lib/gameStorage';
 import { firstsIn, saveFirsts, savePatchRecord } from '../lib/records';
 import { longGameIn, puzzleIn, wildGameIn } from '../lib/decks';
 import type { Mode } from '../lib/gameStorage';
 import { connectedTo, helpFrom, patchesOf, pathsNow, withRiver } from '../lib/patches';
+import { PRACTICE, TODAY, WORLD, longPath, mapPath } from '../lib/playPaths';
 import { realPlace } from '../lib/realLife';
 import type { Deck } from '../types';
 import { getCommonName } from '../lib/labels';
 import { guideBoard } from '../lib/guide';
 import { ACTION_STYLE } from '../components/game/actionStyle';
+import { Crumbs } from '../components/game/Crumbs';
 import { Guide } from '../components/game/Guide';
 import { NewGame } from '../components/game/NewGame';
 import { useUserPreferences } from '../hooks/useUserPreferences';
@@ -57,24 +60,34 @@ const longShelf = (board: Board, place: string): Shelf => ({
 });
 
 
-export default function PlayPage() {
+interface Props { mode: Mode; isPractice?: boolean }
+const newPractice = () => `practice-${Math.random().toString(36).slice(2, 7)}`;
+
+/** One kind of game in one place. The address says which, so going to another starts this page afresh */
+export default function PlayPage(props: Props) {
+  const { place } = useParams();
+  return <Play key={`${props.mode}/${props.isPractice}/${place}`} {...props} asked={place} />;
+}
+
+function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
   const { species, symbiosis, decks, paths, speciesById } = useDataset();
   const { preferences } = useUserPreferences();
   const [today] = useState(() => dailySeed(new Date()));
-  const [seed, setSeed] = useState(() => readSeed(today));
-  const changeSeed = (next: string) => {
-    setSeed(next);
-    saveSeed(today, next);
-  };
-  const [placeId, setPlaceId] = useState(readPlace);
-  const place = decks.find(d => d.id === placeId) ?? decks[0];
-  const [mode, setMode] = useState(readMode);
+  // A practice patch is kept for the day
+  const [seed, setSeed] = useState(() => (!isPractice ? today : readSeed(today) === today ? newPractice() : readSeed(today)));
+  useEffect(() => {
+    if (isPractice) saveSeed(today, seed);
+  }, [isPractice, today, seed]);
+  const [placeId, setPlaceId] = useState(() => asked ?? readPlace());
+  const known = decks.find(d => d.id === placeId);
+  const place = known ?? decks[0];
   const isLong = mode !== 'day';
-  const changeMode = (next: Mode) => {
-    setMode(next);
-    setLongSeed(null);
-    saveMode(next);
-  };
+  // For the way back, and for "Go on"
+  useEffect(() => {
+    if (!place) return;
+    savePlace(place.id);
+    saveMode(mode, place.id, isPractice);
+  }, [mode, place, isPractice]);
   const puzzle = useMemo(() => (place && !isLong ? puzzleIn(place, species, symbiosis, seed) : null), [place, species, symbiosis, seed, isLong]);
   const [longSeed, setLongSeed] = useState<string | null>(null);
   // Each endless mode keeps its own game in each place
@@ -113,57 +126,44 @@ export default function PlayPage() {
   const [params, setParams] = useSearchParams();
   const [isNew, setIsNew] = useState(isNewPlayer);
   const guided = isNew || params.has('guide');
+  const isGuided = guided && guide !== null;
   const endGuide = () => {
     saveGuideDone();
     setIsNew(false);
     setParams({}, { replace: true });
     window.scrollTo(0, 0);
   };
-  const changePlace = (id: string) => {
-    setPlaceId(id);
-    setLongSeed(null);
-    savePlace(id);
-  };
+  const navigate = useNavigate();
+  const changePlace = (id: string) => (isLong ? navigate(longPath(id)) : setPlaceId(id));
+  // A place of a pack that is turned off
+  if (mode === 'wild' && decks.length > 0 && !known) return <Navigate to={WORLD} replace />;
 
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-bold text-stone-800">Build a Patch</h1>
+        <Crumbs trail={mode === 'wild' && place ? [[`Map of ${REGIONS[place.region].label}`, mapPath(place.region)]] : []} />
+        <h1 className="text-2xl font-bold text-stone-800">{isGuided ? 'Your first patch' : mode === 'wild' && place ? place.name : isLong ? 'Long game' : isPractice ? 'Practice' : "Today's patch"}</h1>
         <p className="text-sm text-stone-600 mt-1">
-          Add species that depend on each other. The longer the food chain, the more points.
+          {mode === 'wild' && !isGuided ? 'Care for the land, and animals come by themselves. What you do here helps the rest of your world.' : 'Add species that depend on each other. The longer the food chain, the more points.'}
         </p>
-        {place && <PlacePicker places={decks} place={place} onChange={changePlace} />}
-        <p className="mt-1 text-sm">{decks.length > 1 && <><Link to="/play/map" className="inline-block py-1 font-medium text-emerald-700 underline">Map of places</Link> <span aria-hidden="true">·</span> </>}<Link to="/play/records" className="inline-block py-1 font-medium text-emerald-700 underline">Achievements</Link> <span aria-hidden="true">·</span> <Link to="/play/how" className="inline-block py-1 font-medium text-emerald-700 underline">How to play</Link> <span aria-hidden="true">·</span> <Link to={place ? realPlace(place.id) : '/real'} className="inline-block py-1 font-medium text-emerald-700 underline">The real place</Link> <span aria-hidden="true">·</span> <Link to="/settings" className="inline-block py-1 font-medium text-emerald-700 underline">Try new features</Link></p>
+        {place && !isGuided && (mode === 'wild' ? <p className="mt-1 text-sm text-stone-600"><span aria-hidden="true">📍</span> {place.near} · {place.species.length} species</p> : <PlacePicker places={decks} place={place} onChange={changePlace} />)}
+        <p className="mt-1 text-sm"><Link to="/play/how" className="inline-block py-1 font-medium text-emerald-700 underline">How to play</Link> <span aria-hidden="true">·</span> <Link to={place ? realPlace(place.id) : '/real'} className="inline-block py-1 font-medium text-emerald-700 underline">The real place</Link></p>
       </div>
-      {preferences.betaCampaign && !(guided && guide) && (
-        <Link to="/play/campaign" className="block rounded-lg border border-emerald-700 bg-white p-3 text-sm text-stone-700 no-underline hover:bg-emerald-50"><strong className="text-emerald-800">🏞️ Campaign: bring the creek back</strong> <span className="text-xs">(trial)</span><br />Six missions over one year, on patches that you come back to</Link>
-      )}
-      {!(guided && guide) && (
-        <div role="group" aria-label="Kind of game" className="grid auto-cols-fr grid-flow-col gap-1 rounded-lg bg-stone-200 p-1 text-sm">
-          {([['day', "Today's patch"], ['long', 'Long game'], ['wild', 'Let them come']] as [Mode, string][]).map(([id, name]) => (
-            <button key={id} onClick={() => changeMode(id)} aria-pressed={mode === id} className={`rounded-md px-1 py-1.5 font-medium ${mode === id ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-700'}`}>
-              {name}
-            </button>
-          ))}
-        </div>
-      )}
-      {!(guided && guide) && longBoard && <NewGame key={shelfId} canBeSlow={preferences.betaSlow} level={preferences.level} onStart={startLong} onRestart={restart} starts={place.starts} offers={offers} brought={place && withRiver(undefined, place.id, paths, openedStreams(), builtLadders())?.brought} nameOf={id => getCommonName(speciesById.get(id)?.common_name) ?? id} />}
-      {guided && guide ? <Guide board={guide} onDone={endGuide} />
+      {!isGuided && longBoard && <NewGame key={shelfId} canBeSlow={preferences.betaSlow} level={preferences.level} onStart={startLong} onRestart={restart} starts={place.starts} offers={offers} brought={place && withRiver(undefined, place.id, paths, openedStreams(), builtLadders())?.brought} nameOf={id => getCommonName(speciesById.get(id)?.common_name) ?? id} />}
+      {isGuided ? <Guide board={guide} onDone={endGuide} next={isLong ? 'Go to your patch' : "Play today's patch"} />
         : longBoard ? <Game key={`${mode}/${longBoard.seed}/${run}`} board={longBoard} goal={null} shelf={longShelf(longBoard, shelfId)} place={place.id} mode={mode} connected={connected.map(c => c.deck)} />
         : puzzle ? <Game key={puzzle.board.seed} board={puzzle.board} goal={puzzle.goal} shelf={shelfOfDay(puzzle.board, today)} place={place.id} mode={mode} /> : (
         <p className="py-8 text-center text-sm text-stone-500">
           The game needs more species. Turn on the 0-base pack in Settings.
         </p>
       )}
-      {!(guided && guide) && !isLong && <p className="text-xs text-stone-500">
-          {seed === today ? "Today's patch is the same for everyone. " : 'This is a practice patch. '}
-          <button
-            onClick={() => changeSeed(seed === today ? `practice-${Math.random().toString(36).slice(2, 7)}` : today)}
-            className={`${ACTION_STYLE} px-3 py-1.5`}
-          >
-            {seed === today ? 'Practice on a random patch' : "Back to today's patch"}
-          </button>
-        </p>}
+      {!isGuided && !isLong && (
+        <p className="flex flex-wrap items-center gap-2 text-xs text-stone-600">
+          {isPractice ? 'This is a practice patch.' : "Today's patch is the same for everyone."}
+          {isPractice && <button onClick={() => setSeed(newPractice())} className={`${ACTION_STYLE} px-3 py-1.5`}>Another practice patch</button>}
+          <Link to={isPractice ? TODAY : PRACTICE} className={`${ACTION_STYLE} px-3 py-1.5`}>{isPractice ? "Back to today's patch" : 'Practice on a random patch'}</Link>
+        </p>
+      )}
       <p className="text-xs text-stone-500">
         The links come from this app's data. The rest is simplified: numbers, speeds and prices are game rules.
       </p>

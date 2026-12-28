@@ -19,8 +19,8 @@ Self-contained work that any agent or person can take. The shared rules are in [
 
 | Work | Files | State |
 |---|---|---|
-| The Play menu and its addresses ([game modes](game-modes.md), step 1) | `PlayPage.tsx`, `App.tsx`, `HomePage.tsx`, `MapPage.tsx` | Next |
-| World in one mode, then places that open as you go (steps 3 and 4) | `game.ts`, `decks.ts`, `patches.ts`, `MapPage.tsx` | After that |
+| The Play menu and its addresses ([game modes](game-modes.md), step 1) | `PlayPage.tsx`, `App.tsx`, `HomePage.tsx`, `MapPage.tsx` | Built, about to be merged |
+| World in one mode, then places that open as you go (steps 3 and 4) | `game.ts`, `decks.ts`, `patches.ts`, `MapPage.tsx` | Next |
 | Difficulty that no longer changes the deal | `level.ts`, `decks.ts`, `gameStorage.ts` | After that |
 
 A task that needs a change to `game.ts` or a new `LONG_RULES` number is not one for this list. Say so in the pull request instead.

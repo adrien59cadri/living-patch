@@ -15,7 +15,7 @@ test('the home page leads to the species and to the game', async ({ page }) => {
 
   await page.goto('/#/');
   await page.getByRole('link', { name: 'Play your first patch' }).click();
-  await expect(page.getByRole('heading', { name: 'Build a Patch' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Your first patch' })).toBeVisible();
 });
 
 test('someone who has played goes on with their long game', async ({ page }) => {
@@ -26,7 +26,7 @@ test('someone who has played goes on with their long game', async ({ page }) => 
   });
   await page.goto('/');
   await page.getByRole('link', { name: /^Go on: .*, turn 3$/ }).click();
-  await expect(page.getByRole('button', { name: 'Long game' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page).toHaveURL(/#\/play\/long\/meadow$/);
   await expect(page.getByText(/Turn 3\b/).first()).toBeVisible();
 });
 

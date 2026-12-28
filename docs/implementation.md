@@ -8,7 +8,7 @@
 2. **Build.** [build-dataset.js](../build-dataset.js) validates the source and uses [bundle.ts](../pack-tools/lib/bundle.ts) to join it into regional packs. The manifest and JSON under `app/public/packs/` are generated. Edit source files in `pack-tools/` and regenerate them. The [real-data test helper](../app/src/test/realData.ts) uses the same bundling logic.
 3. **Load.** The [pack store](../app/src/stores/packs.ts) fetches the manifest and enabled packs, starting with `0-base`. [useDataset](../app/src/hooks/useDataset.ts) calls [buildIndexes](../app/src/data/index.ts) with loaded packs and the preferred species language. A shared taxon has one identity and several occurrences. Use the regional view for ecological status and deck selection.
 4. **Render.** [App.tsx](../app/src/App.tsx) uses hash routing. Explore reads the indexes directly. The home page can show a chain and resume link without loading the game engine. Play routes load on demand.
-5. **Simulate.** [PlayPage](../app/src/pages/PlayPage.tsx) chooses the place, mode and save. [decks.ts](../app/src/lib/decks.ts) selects regional species and orders links consistently across pack combinations. [game.ts](../app/src/lib/game.ts) deals a board, creates the initial state and applies moves without React. [Game.tsx](../app/src/components/game/Game.tsx) renders the result and uses a `Shelf` supplied by the page to read and save moves. Campaigns reuse this component.
+5. **Simulate.** [PlayPage](../app/src/pages/PlayPage.tsx) plays one mode in one place, as its address says ([playPaths.ts](../app/src/lib/playPaths.ts)). [decks.ts](../app/src/lib/decks.ts) selects regional species and orders links consistently across pack combinations. [game.ts](../app/src/lib/game.ts) deals a board, creates the initial state and applies moves without React. [Game.tsx](../app/src/components/game/Game.tsx) renders the result and uses a `Shelf` supplied by the page to read and save moves. Campaigns reuse this component.
 
 If a species appears in Explore but is missing from Play, check the deck's species list, region, saved rules and chapter restrictions before changing the catalog.
 
@@ -106,4 +106,4 @@ Check [restoration research](knowledge/README.md) and [place proposals](places.m
 ### Experiments
 
 - `preferences.betaSlow` offers slower new long games. [slow.ts](../app/src/lib/slow.ts) limits additions and delays plant maturity. Use `grownOf(state)` for available food and habitat, and the whole patch when deciding whether existing animals stay.
-- `preferences.betaCampaign` enables `/play/campaign`. Pack `campaigns` supply missions, `lib/campaign.ts` handles progression and `lib/events.ts` applies effects between visits as moves.
+- `preferences.betaCampaign` enables `/play/story`. Pack `campaigns` supply missions, `lib/campaign.ts` handles progression and `lib/events.ts` applies effects between visits as moves.

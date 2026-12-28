@@ -24,7 +24,7 @@ Start with the guided game. Spend effort to add species and care for the land, t
 |---|---|
 | Daily patch | Solve a shared puzzle for the day, earn stars or practice on a random deal. |
 | Long game | Work through four chapters, then keep tending the patch. |
-| Let them come | Plant and manage habitat so animals can arrive on their own. The [map](https://adrien59cadri.github.io/living-patch/#/play/map) uses this mode. |
+| Let them come | Plant and manage habitat so animals can arrive on their own. The [map](https://adrien59cadri.github.io/living-patch/#/play/world) uses this mode. |
 
 Play Pennypack, Tinicum, Beaver pond, Meadow and Backyard wood in Pennsylvania, or enable France for the Élorn valley. Opening streams, sharing nursery plants and building wildlife corridors can help new games nearby.
 

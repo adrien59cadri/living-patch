@@ -1,14 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useDataset } from '../hooks/useDataset';
 import { usePacksStore } from '../stores/packs';
 import { getCommonName } from '../lib/labels';
 import { CORRIDOR_COST, LONG_RULES, MOST_SEEDS, LADDER_COST, OPEN_COST, canHelp, isOver, totalOf } from '../lib/game';
+import { mapPath, patchPath } from '../lib/playPaths';
 import { realPlace } from '../lib/realLife';
+import { Crumbs } from '../components/game/Crumbs';
 import type { Help } from '../lib/game';
 import { StartPicker } from '../components/game/StartPicker';
 import { ACTION_STYLE } from '../components/game/actionStyle';
-import { builtLadders, clearLong, madeCorridors, newSeed, openedStreams, readLearned, readLong, readPlace, saveLong, saveMode, savePlace, startedLong } from '../lib/gameStorage';
+import { builtLadders, clearLong, madeCorridors, newSeed, openedStreams, readLearned, readLong, readPlace, saveLong, startedLong } from '../lib/gameStorage';
 import { connectedTo, crossers, MOST_WALKING, helpFrom, patchesOf, pathsNow, withRiver } from '../lib/patches';
 import type { Patch } from '../lib/patches';
 import { listed } from '../lib/points';
@@ -136,6 +138,7 @@ export default function MapPage() {
   const { species, symbiosis, decks, paths: drawn, lines: allLines, planned: allPlanned, speciesById } = useDataset();
   const { togglePack, loadingPackIds } = usePacksStore();
   const navigate = useNavigate();
+  const { region: shown } = useParams();
   const [picked, setPicked] = useState(readPlace);
   const [cleared, setCleared] = useState(0);
   // Counts the taps on a place where there is something to choose, to bring that choice into view
@@ -185,7 +188,7 @@ export default function MapPage() {
   const done: Record<WorldMove, boolean> = {
     share: [...patches.values()].flat().some(p => p.state.long?.isShared), open: opened.length > 0, corridor: corridors.length > 0,
   };
-  const place = decks.find(d => d.id === picked) ?? decks[0];
+  const place = decks.find(d => d.id === picked && (!shown || d.region === shown)) ?? decks.find(d => d.region === shown) ?? decks[0];
   if (!place) return <p className="py-8 text-center text-sm text-stone-500">There is no place to play yet. Turn on the 0-base pack in Settings.</p>;
 
   // One map for each region. The place that is picked says which is open
@@ -246,9 +249,7 @@ export default function MapPage() {
   /** Goes to the game there. With help or a start of its own, a new one begins, so only where nothing would be lost */
   const open = (id: string, help?: Help, start?: Start | null) => {
     if (help || start) saveLong(`${id}/wild`, { seed: newSeed(start?.id, false, preferences.level), moves: [], rules: LONG_RULES, help: withRiver(help, id, drawn, opened, ladders) });
-    savePlace(id);
-    saveMode('wild');
-    navigate('/play');
+    navigate(patchPath(deckOf(id)));
   };
   const helpersOf = (deck: Deck) => connectedTo(deck.id, paths, decks).flatMap(({ deck: other, by }) => {
     const help = patches.get(other.id)!.map(p => helpFrom(p, deck, by, true)).find(h => h !== null);
@@ -267,6 +268,7 @@ export default function MapPage() {
   return (
     <div className="space-y-4 text-sm text-stone-700">
       <div>
+        <Crumbs />
         <h1 className="text-2xl font-bold text-stone-800">Map of places</h1>
         <p className="mt-1">Tap a place to play there. The order is up to you, and some places open the way to others. You care for the land and animals come by themselves{lines.length > 0 && ', also from your other patches along the lines'}. It is drawn like a metro map, so distances are not real.</p>
         <p className="mt-1"><Link to="/play/records" className="inline-block py-1 font-medium text-emerald-700 underline">🏆 Achievements</Link> <span aria-hidden="true">·</span> <Link to="/real" className="inline-block py-1 font-medium text-emerald-700 underline">🌍 In real life</Link></p>
@@ -276,7 +278,7 @@ export default function MapPage() {
               <button
                 key={region}
                 aria-pressed={region === place.region}
-                onClick={() => { setPicked(decks.find(d => d.region === region)!.id); setBegins(null); setWay(null); setIdea(null); }}
+                onClick={() => { setPicked(decks.find(d => d.region === region)!.id); setBegins(null); setWay(null); setIdea(null); navigate(mapPath(region), { replace: true }); }}
                 className={`rounded-full border px-3 py-1.5 font-medium ${region === place.region ? 'border-emerald-700 bg-emerald-700 text-white' : 'border-stone-400 bg-white text-stone-800'}`}
               >{REGIONS[region].label}{isUnfinished(region) && <span className="font-normal"> · in progress</span>}</button>
             ))}

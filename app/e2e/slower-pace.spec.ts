@@ -6,12 +6,12 @@ test('the slower pace is a trial: few cards a turn, and plants grow first', asyn
     localStorage.setItem('living-patch-game-guide', '{"done":true}');
     localStorage.setItem('living-patch-game-mode', '{"mode":"wild"}');
   });
-  await page.goto('/#/play');
+  await page.goto('/#/play/world/northeast_pa/pennypack');
   await page.getByRole('button', { name: 'New game' }).click();
   await expect(page.getByRole('checkbox', { name: /Slower pace/ })).toHaveCount(0);
   await page.goto('/#/settings');
   await page.getByRole('button', { name: 'Slower pace: off' }).click();
-  await page.goto('/#/play');
+  await page.goto('/#/play/world/northeast_pa/pennypack');
   await page.getByRole('button', { name: 'New game' }).click();
   await page.getByRole('checkbox', { name: /Slower pace/ }).check();
   await page.getByRole('button', { name: /New patch/ }).click();

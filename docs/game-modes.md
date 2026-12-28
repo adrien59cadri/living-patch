@@ -1,8 +1,8 @@
 # Game modes, and how Play is laid out
 
-A plan from December 2026. Step 1 is being built. It answers two questions: which games belong together, and how the screens show it. Resets and the world overview are in the [roadmap](roadmap.md#next).
+A plan from December 2026. Step 1 is built; until step 2, the way back in a patch goes to the map of its region. It answers two questions: which games belong together, and how the screens show it. Resets and the world overview are in the [roadmap](roadmap.md#next).
 
-## What is unclear today
+## What was unclear
 
 - Three modes sit side by side as equal tabs: Today's patch, Long game and Let them come. The map and the campaign are links beside them. Nothing says what adds up to something bigger
 - **An ordinary Long game counts for the map too**: it helps neighbors, opens streams and learns steps of the tech tree. Yet the map itself only starts "Let them come". So one place can hold two games that both feed one world
