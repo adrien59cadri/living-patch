@@ -123,3 +123,7 @@ Check [restoration research](knowledge/README.md) and [place proposals](places.m
 
 - `preferences.betaSlow` offers slower new long games. [slow.ts](../app/src/lib/slow.ts) limits additions and delays plant maturity. Use `grownOf(state)` for available food and habitat, and the whole patch when deciding whether existing animals stay.
 - `preferences.betaCampaign` enables `/play/story`. Pack `campaigns` supply missions, `lib/campaign.ts` handles progression and `lib/events.ts` applies effects between visits as moves.
+
+## Regional map codes
+
+[Map transfer](../app/src/lib/mapCode.ts) stores one LPMap1 JSON line after a readable summary. It keeps regional history separately from current wild games so undoing a stream move still works. Each game uses the short replay format including original help and rules. Preview validates the region and replays every patch before confirmation. The limits are 100,000 characters and 3,000 moves per patch. A new format needs a new prefix. Other regions share the world difficulty, so a conflicting import is refused. Undo lasts until leaving the map.

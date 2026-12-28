@@ -23,7 +23,7 @@ const choicesFor = (board: Board, state: GameState, type: Move['type']): string[
     : [...(type === 'raise' ? [RAISE_SCARCEST] : []), ...[...board.speciesById.keys()].sort()];
 
 /** The game as one short line. Turns in a row in which nothing was done become a number: "e3" */
-function shorten(board: Board, { moves, ...code }: GameCode): string {
+export function shorten(board: Board, { moves, ...code }: GameCode): string {
   let state = startGame(board);
   const words = moves.map(move => {
     const at = 'id' in move ? `${choicesFor(board, state, move.type).indexOf(move.id)}` : '';

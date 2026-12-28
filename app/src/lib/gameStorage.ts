@@ -272,3 +272,54 @@ export const readEndless = (): { mode: Mode; place: string } | null => {
 };
 export const saveMode = (mode: Mode, place?: string, isPractice = false) =>
   write(MODE_KEY, { mode, isPractice, endless: mode === 'day' ? readEndless() : place ? { mode, place } : null });
+
+/** Only persisted map history. Current games contribute their own connections on replay. */
+export function mapHistory(scope: MapScope) {
+  const here = (id: string) => scope.places.includes(id);
+  const old = (get: Parameters<typeof contributions>[0]) =>
+    contributions((key, game) => key.endsWith('/wild') ? [] : get(key, game));
+  return {
+    opened: combined('opened', old((_, g) => madeIn(g, 'open'))).filter(here),
+    ladders: combined('ladders', old((_, g) => madeIn(g, 'ladder'))).filter(here),
+    corridors: combined('corridors', old(corridorsIn)).filter(pair => pair.split('|').every(here)),
+    played: combined('played', old((key, g) => isOnMap(key, g) ? [key] : [])).filter(here),
+    learned: readLearned(scope.region), open: readOpen(scope).filter(here), level: worldLevel(),
+  };
+}
+
+export type RegionSave = ReturnType<typeof mapHistory> & { games: Record<string, LongGame> };
+
+/** Replace just this region. Keep the original strings for rollback, including legacy accounting. */
+export function replaceRegion({ places, region }: MapScope, next: RegionSave) {
+  const before = [LONG_KEY, WORLD_KEY].map(key => localStorage.getItem(key));
+  const games = longGames();
+  const outside = worldPlaces().some(id => !places.includes(id));
+  if (outside && next.level && worldLevel() !== next.level) throw new Error('This map has a different difficulty. All regions share one difficulty.');
+  for (const id of places) {
+    const key = id + '/wild';
+    const best = games[key]?.best;
+    delete games[key];
+    if (next.games[id] || best !== undefined) games[key] = { best, game: next.games[id] };
+    const single = games[id];
+    if (single?.game && (single.game.rules ?? 1) < ALONE_SINCE) single.countedFrom = single.game.moves.length;
+  }
+  const world: Record<string, unknown> = {
+    ...read(WORLD_KEY), [lessonsKey(region)]: next.learned, [openKey(region)]: next.open,
+    level: outside ? worldLevel() : next.level,
+  };
+  for (const key of ['opened', 'ladders', 'played', 'corridors'] as const) {
+    world[key] = [...worldNow(key).filter(value => !value.split('|').some(id => places.includes(id))), ...next[key]];
+  }
+  const restore = () => [LONG_KEY, WORLD_KEY].forEach((key, i) => {
+    if (before[i] === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, before[i]!);
+  });
+  try {
+    localStorage.setItem(LONG_KEY, JSON.stringify(games));
+    localStorage.setItem(WORLD_KEY, JSON.stringify(world));
+  } catch {
+    restore();
+    throw new Error('Not enough storage to load this map.');
+  }
+  return restore;
+}
