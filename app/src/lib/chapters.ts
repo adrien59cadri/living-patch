@@ -130,6 +130,7 @@ interface Dealt {
   /** Water is not what the second chapter is about: it is wet already, or a dry field */
   skipsWater: boolean;
   /** How the game began, when not in the usual way. The first chapter is about it */
+  hasGrazer: boolean;
   situation?: Start;
   /** Plants on top of the cards, for the third chapter */
   laterPlants: string[];
@@ -216,7 +217,7 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
   const ownGoal = (goal: Start['goal']): ChapterGoal => {
     switch (goal) {
       case 'bank': case 'settle_water': return { kind: goal };
-      case 'few_deer': return { kind: 'few_deer', most: FEW_DEER };
+      case 'few_deer': return !dealt.hasGrazer ? { kind: 'clear', turns: CLEAR_TURNS } : { kind: 'few_deer', most: FEW_DEER };
       case 'grassland': return { kind: 'grassland', count: upTo(GRASSLAND, reach.filter(isGrassland).length) };
       case 'open': return { kind: 'open', turns: FIRST_OPEN_TURNS };
       case 'clear': return { kind: 'clear', turns: CLEAR_TURNS };
@@ -249,8 +250,8 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
     const planted = [...reach, ...heldPlants];
     if (setting.id === 'woods') return {
       name: 'Fill the forest floor', icon: '🌿',
-      job: 'Deer eat what grows under the trees. Bring the herd down, and plant the floor again.',
-      goals: [orElse({ kind: 'few_deer', most: FEW_DEER }, clear), { kind: 'floor', count: upTo(FIRST_FLOOR, planted.filter(isFloor).length) }, calm],
+      job: !dealt.hasGrazer ? 'Keep weeds out and plant the forest floor.' : 'Deer eat what grows under the trees. Bring the herd down, and plant the floor again.',
+      goals: [!dealt.hasGrazer ? clear : orElse({ kind: 'few_deer', most: FEW_DEER }, clear), { kind: 'floor', count: upTo(FIRST_FLOOR, planted.filter(isFloor).length) }, calm],
     };
     if (setting.id === 'meadow') return {
       name: 'Fill the meadow', icon: '🌼',
@@ -317,12 +318,17 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
     goals: [{ kind: 'looked_after' }, { kind: 'hands_off', turns: dealt.handsOff }, { kind: 'still_here' }],
     brings: [], opens: [],
   };
-  return { chapters: [takeRoot, second, ...(dealt.hasAllFour ? [whole, letGo] : []), open], deck: first, waterLife, topHunters: atTheTop };
+  const chapters = [takeRoot, second, ...(dealt.hasAllFour ? [whole, letGo] : []), open];
+  if (!dealt.hasGrazer) for (const chapter of chapters) {
+    chapter.opens = chapter.opens.filter(action => action !== 'a yearly hunt' && action !== 'a deer fence');
+  }
+  return { chapters, deck: first, waterLife, topHunters: atTheTop };
 }
 
 /** The same board with more asked of one chapter, for a mission of a campaign. Goals change nothing else, so a game plays the same */
 export function withGoals(board: Board, number: number, more: ChapterGoal[]): Board {
   const { chapters } = board;
+  if (!board.grazer) more = more.filter(goal => goal.kind !== 'few_deer');
   if (!chapters || more.length === 0) return board;
   const here = [...new Set([...board.start, ...(board.comers ?? []), ...board.deck, ...chapters.slice(0, number).flatMap(c => c.brings)])];
   const animals = here.filter(id => board.needs.has(id));
@@ -382,6 +388,7 @@ export function goalsNow(board: Board, state: GameState): Progress[] {
       case 'rare': return count(`${goal.count} threatened species`, state.patch.filter(id => isThreatened(board.speciesById.get(id)!)).length, goal.count, 'Their cards say so. They have a ⭐.');
       case 'thriving': return count(`${goal.count} kinds of animals thriving`, state.patch.filter(id => isThriving(board, state, id)).length, goal.count, `An animal thrives from ${THRIVING_AT} of its kind on. More food means more of them.`);
       case 'looked_after': {
+        if (!board.grazer) return count('Weeds are looked after', Number(!!long.hasCrew), 1, 'Train volunteers to pull weeds without you.');
         const isKept = state.isHunted || !!long.hasDeerFence;
         return { met: isKept && !!long.hasCrew, text: 'Deer and weeds are looked after', progress: `${Number(isKept) + Number(!!long.hasCrew)} of 2`, help: 'A yearly hunt or a deer fence for the deer, and trained volunteers for the weeds. Both go on without you.' };
       }

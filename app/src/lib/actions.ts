@@ -1,5 +1,5 @@
 import {
-  BOX_COST, CORRIDOR_COST, CREW_COST, CULL_COST, CULL_SIZE, DAM_COST, DEER_FENCE_COST, FELL_COST, LADDER_COST, FENCE_COST, GAP_PLAN_COST, GIRDLE_COST, HOLES_HOLD, HUNT_COST, HUNT_KEEPS,
+  herdAction, BOX_COST, CORRIDOR_COST, CREW_COST, CULL_COST, CULL_SIZE, DAM_COST, DEER_FENCE_COST, FELL_COST, LADDER_COST, FENCE_COST, GAP_PLAN_COST, GIRDLE_COST, HOLES_HOLD, HUNT_COST, HUNT_KEEPS,
   LASTING_COST, MOST_SEEDS, MOST_VOLUNTEERS, MOW_COST, MOW_PART_COST, MOW_PLAN_COST, NURSERY_COST, NURSERY_GROWS, OPEN_COST, PROTECT_COST, SEED_COST, SHARE_COST, THRIVING_AT, VOLUNTEER_COST,
   WALL_COST, WALL_TURNS, DRAIN_COST, RAISE_COST, isLasting, pondCost, priceOf, pullCost,
 } from './game';
@@ -90,6 +90,7 @@ const chapterOf = (state: GameState) => state.long?.chapter ?? 1;
 /** How these actions stand in this game. Those that this game never offers are left out. `buttons` are on the tile now */
 export function actionsNow(board: Board, state: GameState, ids: readonly ActionId[], buttons: readonly Move[] = [], learned: LearnId[] = []): ActionNow[] {
   return ids.flatMap(id => {
+    if (!board.grazer && herdAction(id)) return [];
     const { icon, name, does, cost, from: opens, isDone, how } = ACTIONS[id];
     const from = typeof opens === 'function' ? opens(board) : opens;
     const button = buttons.find(m => m.type === id);

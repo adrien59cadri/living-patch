@@ -51,7 +51,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
   const inTurns = (after: number) => (after - state.turn === 1 ? 'after this turn' : `in ${after - state.turn} turns`);
   const eaten = eatenNext(board, state);
   const dies = diesNext(board, state);
-  const tiles: Tile[] = [{
+  const tiles: Tile[] = board.grazer ? [{
     key: 'deer',
     lesson: 'deer',
     about: ['cull', 'fence', 'wall', 'hunt', 'deer_fence'],
@@ -75,7 +75,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       { label: 'Yearly hunt', move: { type: 'hunt' } as Move },
       { label: 'Deer fence', move: { type: 'deer_fence' } as Move },
     ].filter(a => priceOf(board, state, a.move) !== null),
-  }];
+  }] : [];
 
   // A player lost their beaver without noticing, and with it what keeps the water up
   const isBuilder = (id: string) => !!board.speciesById.get(id)!.builds_dams;
