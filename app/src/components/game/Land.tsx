@@ -167,6 +167,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
     });
   }
   const [coming] = board.invaders.flatMap(invader => {
+    if (state.long?.retreat && !invader.pest) return [];
     const arrives = nextArrival(invader, state.turn);
     return arrives !== null && arrives - state.turn <= (board.isLong ? LONG_INVADER_EVERY : Infinity) && !here.includes(invader) ? [{ ...invader, arrives }] : [];
   }).sort((a, b) => a.arrives - b.arrives);
@@ -431,7 +432,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
     picker: state.long?.hasNursery ? {
       label: 'Nursery raises',
       value: state.long.raises && state.patch.includes(state.long.raises) ? state.long.raises : RAISE_SCARCEST,
-      options: [{ id: RAISE_SCARCEST, name: 'The scarcest plant' }, ...raisable(board, state).map(id => ({ id, name: `${nameOf(board, id)} (${countOf(board, state, id)})` }))],
+      options: [{ id: RAISE_SCARCEST, name: board.valleyTrial ? 'Rotate scarce plants' : 'The scarcest plant' }, ...raisable(board, state).map(id => ({ id, name: `${nameOf(board, id)} (${countOf(board, state, id)})` }))],
       move: (id: string): Move => ({ type: 'raise', id }),
     } : undefined,
   });

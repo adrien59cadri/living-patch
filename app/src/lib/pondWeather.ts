@@ -1,9 +1,13 @@
+import { VALLEY } from './stepBack';
 import { seededRandom } from './random';
 import { POND, WATER } from './water';
 
 // Version the optional rules in the saved seed. Never feed this suffix to the card deal.
 export const WEATHER = '!pond1';
-export const plainSeed = (seed: string) => seed.endsWith(WEATHER) ? seed.slice(0, -WEATHER.length) : seed;
+export const plainSeed = (seed: string) => seed.replace(/!valley1$/, '').replace(/!pond1$/, '');
+export function trialMark(id: string | undefined, wild: boolean, preferences: { betaWeather: boolean; betaValley?: boolean }) {
+  return id === 'beaver_pond' ? (preferences.betaWeather ? WEATHER : '') + (wild && preferences.betaValley ? VALLEY : '') : '';
+}
 export const workPrices = { mend: 1, build: 2, outlet: 1, close: 1 };
 export type Work = keyof typeof workPrices;
 export interface Dam { height: number; leak: number; outlet: boolean }

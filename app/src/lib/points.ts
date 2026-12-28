@@ -151,6 +151,7 @@ export function noteOn(board: Board, before: GameState, after: GameState, move: 
     case 'cull': return `${after.herd} deer left, ${appetite === 0 ? 'too few to do harm' : `eating ${appetite} plant${appetite === 1 ? '' : 's'} a turn`}`;
     case 'wall': return `Deer can't get through for ${WALL_TURNS} turns`;
     case 'hunt': return `The hunt takes deer every turn until ${HUNT_KEEPS} are left`;
+    case 'stepBack': return `Payment ${after.long!.retreat!.paid} of 6 · ${after.volunteers} groups left`;
     case 'volunteer': return `You now gain ${incomeOf(board, after)} effort a turn`;
     case 'protect': return setbackOf(board, before).setback.protect!.done.replace(/\.$/, '');
     case 'mow_part': return `A third of the field was cut. ${GROWTH[after.woody!].name} now`;
@@ -213,6 +214,7 @@ export function titleOf(board: Board, move: Move, before: GameState): string {
     case 'cull': return 'Reduced the deer herd';
     case 'wall': return 'Built a brush wall';
     case 'hunt': return 'Arranged a yearly hunt';
+    case 'stepBack': return 'Step back';
     case 'volunteer': return 'Invited volunteers';
     case 'protect': return setbackOf(board, before).setback.protect!.label;
     case 'mow_part': return 'Mowed a third of the field';

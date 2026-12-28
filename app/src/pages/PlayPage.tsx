@@ -1,4 +1,4 @@
-import { WEATHER } from '../lib/pondWeather';
+import { trialMark } from '../lib/pondWeather';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { REGIONS } from '../../../pack-tools/lib/vocabulary';
@@ -114,12 +114,12 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
   // The whole world has one level. A single patch takes the one in Settings
   const begunAt = mode === 'wild' ? worldLevel() : null;
   const level = begunAt ?? preferences.level;
-  const weatherMark = preferences.betaWeather && place?.id === 'beaver_pond' ? WEATHER : '';
+  const trialSuffix = trialMark(place?.id, mode === 'wild', preferences);
   const longBoard = useMemo(() => {
     if (!place || !isLong) return null;
     const saved = readLong(shelfId);
     if (!saved || (longSeed && longSeed !== saved.seed)) {
-      const seed = longSeed ?? newSeed(undefined, false, level) + weatherMark;
+      const seed = longSeed ?? newSeed(undefined, false, level) + trialSuffix;
       return mode === 'wild' ? wildGameIn(place, species, symbiosis, seed, LONG_RULES, withRiver(undefined, place.id, paths, openedStreams(), builtLadders())) : longGameIn(place, species, symbiosis, seed);
     }
     const rules = saved.rules ?? 1;
@@ -135,7 +135,7 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
     return patches.map(patch => helpFrom(patch, place, by, true)).find(help => help !== null) ?? [];
   });
   const startLong = (help?: Help, start?: string, isSlow?: boolean) => {
-    const seed = newSeed(start, isSlow, level) + weatherMark;
+    const seed = newSeed(start, isSlow, level) + trialSuffix;
     saveLong(shelfId, { seed, moves: [], rules: LONG_RULES, ...(mode === 'wild' && { help: withRiver(help, place.id, paths, openedStreams(), builtLadders()) }) });
     setLongSeed(seed);
   };

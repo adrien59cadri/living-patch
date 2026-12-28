@@ -14,7 +14,7 @@ const encode = ({ moves, ...rest }: GameCode) => JSON.stringify({ ...rest, moves
 
 /** One letter for each move. A species follows as its place among those it could be, so two letters are enough */
 const LETTERS: Record<Move['type'], string> = {
-  add: 'a', pull: 'p', fence: 'f', box: 'b', swap: 's', cull: 'c', wall: 'w', hunt: 'h', volunteer: 'v', protect: 'r', dam: 'd', mend: 'M', build: 'B', outlet: 'U', close: 'F', drain: 'n', pond: 'o', crew: 't', deer_fence: 'x', nursery: 'y', raise: 'q', wish: 'i', goOn: 'g', end: 'e', seed: 'j', mow: 'm', mow_part: 'l', mow_plan: 'k', girdle: 'u', fell: 'z', gap_plan: 'G', share: 'S', open: 'O', ladder: 'L', corridor: 'C', event: 'E',
+  stepBack: 'V', add: 'a', pull: 'p', fence: 'f', box: 'b', swap: 's', cull: 'c', wall: 'w', hunt: 'h', volunteer: 'v', protect: 'r', dam: 'd', mend: 'M', build: 'B', outlet: 'U', close: 'F', drain: 'n', pond: 'o', crew: 't', deer_fence: 'x', nursery: 'y', raise: 'q', wish: 'i', goOn: 'g', end: 'e', seed: 'j', mow: 'm', mow_part: 'l', mow_plan: 'k', girdle: 'u', fell: 'z', gap_plan: 'G', share: 'S', open: 'O', ladder: 'L', corridor: 'C', event: 'E',
 };
 const SHORT_MARK = 'Short code: ';
 /** The species a move can be about, always in the same order at that point of the game */
@@ -87,6 +87,7 @@ export function debugLogOf(board: Board, state: GameState, code: GameCode): stri
   const where = (id: string) => (state.row.includes(id) ? 'on offer' : state.deck.includes(id) ? `${state.deck.indexOf(id) + 1} in the pile` : 'gone for good');
   return [
     logOf(board, movesOf(board, code.moves)),
+    ...(state.long?.retreat ? ['Step back v1 · ' + JSON.stringify(state.long.retreat)] : []),
     ...(state.dam ? ['Pond weather v1 · water ' + state.water + ' · dam ' + JSON.stringify(state.dam)] : []),
     '',
     `Now: turn ${state.turn + 1}, effort ${state.effort} (+${incomeOf(board, state)} a turn)${board.grazer ? `, ${state.herd} deer` : ''}, ${state.patch.length} species, ${state.deck.length} cards in the pile${state.water === undefined ? '' : `, water ${state.water} of 3`}${state.woody === undefined ? '' : `, trees ${state.woody} of 3`}${state.light === undefined ? '' : `, light ${state.light} of 2`}`,

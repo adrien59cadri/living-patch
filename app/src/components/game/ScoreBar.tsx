@@ -2,7 +2,7 @@ import { goalsNow } from '../../lib/chapters';
 import { WATER } from '../../lib/water';
 import { GROWTH } from '../../lib/growth';
 import { LIGHT } from '../../lib/light';
-import { standsAtNow, STANDS_AFTER, nextArrival, setbackOf, TURNS, isOver, starsFor } from '../../lib/game';
+import { standsAtNow, STANDS_AFTER, weedDue, nextArrival, setbackOf, TURNS, isOver, starsFor } from '../../lib/game';
 import type { Board, GameState, Goal } from '../../lib/game';
 
 export interface Gain { points: number; label: string | null; key: number }
@@ -44,7 +44,8 @@ export function ScoreBar({ board, state, goal, total, best, gain }: Props) {
           <div aria-hidden="true" className="mt-1 flex items-center gap-1">
             {Array.from({ length: TURNS }, (_, n) => {
               const i = from + n;
-              const invader = board.invaders.find(v => nextArrival(v, i) === i + 1);
+              const invader = board.invaders.find(v => (v.pest || !state.long?.retreat || i < state.long.retreat.started) && nextArrival(v, i) === i + 1)
+                ?? (state.long?.retreat && i >= state.long.retreat.started ? weedDue(board, state, i) : undefined);
               const event = i + 1 === strikes ? setback.icon : invader ? (invader.pest ? '🐛' : '🌿') : null;
               const done = i < state.turn;
               return event

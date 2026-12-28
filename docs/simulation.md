@@ -226,3 +226,11 @@ Omit `grazer` to turn off the herd. A deck with a grazer can override any of the
 | bite | 5 | Individuals taken from each selected plant. |
 
 The roaming herd can feed outside the patch. Local food determines what gets bitten, without limiting the herd itself. Resident animals still need local providers. Changing settings on a released deck requires a replay compatibility review.
+
+### Stepping back at the Beaver pond
+
+A new wild pond seed can end in `!valley1`, after the optional weather marker. The deal omits both markers. The nursery rotates among the three scarcest eligible plants, avoiding the last when possible. An explicit nursery target still wins.
+
+In chapter five the first Step back payment (short code `V`) stops training, recruitment and automatic pulls. The weed schedule changes to one attempt every third turn, cycling through plant invaders. Pests keep their own schedule. At the start of that turn ten thriving plant kinds, twenty plant kinds and two thriving wetland plants at marsh level or higher each add 25 percentage points of resistance. The seed and turn determine the draw. This is a trial calibration. [Evidence and limitations](game-design.md#the-valley-without-us-trial).
+
+Payments three and six release one group each, keeping at least one. Starting the turn after payment six, a manual pull, remaining weed or loss breaks the ten-turn streak. Once earned, the achievement stays. Run `npx tsx app/sim/audit/valley.ts` for the paired comparison.
