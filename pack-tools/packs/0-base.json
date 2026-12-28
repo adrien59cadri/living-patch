@@ -2725,6 +2725,7 @@
           ]
         }
       ],
+      "state": "published",
       "map_spot": [
         1,
         1
@@ -3034,6 +3035,7 @@
           ]
         }
       ],
+      "state": "published",
       "map_spot": [
         2,
         2
@@ -3320,6 +3322,7 @@
           ]
         }
       ],
+      "state": "published",
       "map_spot": [
         0,
         0
@@ -3515,6 +3518,7 @@
         "bird_merlin",
         "reptile_eastern-milksnake"
       ],
+      "state": "published",
       "map_spot": [
         1,
         0
@@ -3858,6 +3862,7 @@
           "plant_burning-bush"
         ]
       },
+      "state": "published",
       "map_spot": [
         2,
         0

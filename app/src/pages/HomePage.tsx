@@ -3,7 +3,7 @@ import type { FormEvent } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { Row } from '../components/Row';
 import { SmallPhoto } from '../components/SmallPhoto';
-import { useDataset } from '../hooks/useDataset';
+import { usePlaces } from '../hooks/usePlaces';
 import { useLifeList } from '../hooks/useLifeList';
 import { chainOfDay } from '../lib/chainOfDay';
 import { getCommonName } from '../lib/labels';
@@ -37,7 +37,7 @@ function Search() {
 }
 
 export default function HomePage() {
-  const { species, symbiosis, decks } = useDataset();
+  const { species, symbiosis, decks } = usePlaces();
   const { entries } = useLifeList();
   const [params] = useSearchParams();
   const [today] = useState(() => dailySeed(new Date()));

@@ -1184,6 +1184,21 @@
           "id": "plant_little-bluestem",
           "functional_description": "A native bunch grass of dry, open ground that turns copper in fall. Grasshoppers and the caterpillars of several skippers feed on it, and small birds eat its seeds in winter.",
           "wetland_rating": "FACU"
+        },
+        {
+          "id": "fish_naked-goby"
+        },
+        {
+          "id": "fish_atlantic-silverside"
+        },
+        {
+          "id": "fish_bay-anchovy"
+        },
+        {
+          "id": "fish_winter-flounder"
+        },
+        {
+          "id": "invertebrate_eastern-mud-snail"
         }
       ],
       "taxonomic_groups": [],

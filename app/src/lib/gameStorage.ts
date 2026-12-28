@@ -1,5 +1,5 @@
 import { nextMap } from './recordStore';
-import { LEVEL_IDS, levelMark, levelOf } from './level';
+import { LEVELS, LEVEL_IDS, levelMark, levelOf } from './level';
 import type { Level } from './level';
 import { SLOW_SEED } from './slow';
 import type { Help, Move } from './game';
@@ -294,7 +294,9 @@ export function replaceRegion({ places, region }: MapScope, next: RegionSave) {
   const before = [LONG_KEY, WORLD_KEY].map(key => localStorage.getItem(key));
   const games = longGames();
   const outside = worldPlaces().some(id => !places.includes(id));
-  if (outside && next.level && worldLevel() !== next.level) throw new Error('This map has a different difficulty. All regions share one difficulty.');
+  if (outside && next.level && worldLevel() !== next.level) throw new Error(
+    `This map uses ${LEVELS[next.level].name} difficulty. Other regions share a different difficulty. Load a matching map or use an empty world.`,
+  );
   for (const id of places) {
     const key = id + '/wild';
     const best = games[key]?.best;

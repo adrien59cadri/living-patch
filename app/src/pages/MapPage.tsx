@@ -1,7 +1,7 @@
 import { TrialButton } from '../components/game/TrialButton';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
-import { useDataset } from '../hooks/useDataset';
+import { usePlaces } from '../hooks/usePlaces';
 import { usePacksStore } from '../stores/packs';
 import { getCommonName } from '../lib/labels';
 import { CORRIDOR_COST, LONG_RULES, MOST_SEEDS, LADDER_COST, OPEN_COST, canHelp, isOver } from '../lib/game';
@@ -34,8 +34,6 @@ import type { Deck, Line, Path, Species, Start } from '../types';
 const COLORS = ['#0f766e', '#b45309', '#6d28d9', '#be185d'];
 /** The pack that holds the places in France */
 const FRANCE = 'france-base';
-/** How far a place is that can't be played yet */
-const STATES = { in_progress: 'In progress', idea: 'Future idea' };
 const COLUMN = 110;
 const ROW = 105;
 const EDGE = { x: 52, y: 26, below: 72 };
@@ -119,7 +117,7 @@ function Road({ what, isJoined, a, b, walkers }: { what: string; isJoined: boole
 
 /** Every place to play, drawn like a metro map. What is done in one opens others (opening.ts) */
 export default function MapPage({ legacy = false }: { legacy?: boolean }) {
-  const { species, symbiosis, decks, paths: drawn, lines: allLines, planned: allPlanned, speciesById } = useDataset();
+  const { species, symbiosis, decks, paths: drawn, lines: allLines, planned: allPlanned, speciesById } = usePlaces();
   const { togglePack, loadingPackIds } = usePacksStore();
   const navigate = useNavigate();
   const { region: shown } = useParams();
@@ -174,7 +172,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
   if (!place) return <p className="py-8 text-center text-sm text-stone-500">There is no place to play yet. Turn on the 0-base pack in Settings.</p>;
 
   // One map for each region. The place that is picked says which is open
-  const regions = [...new Set(decks.map(d => d.region))];
+  const regions = [...new Set([...decks, ...allPlanned].map(d => d.region))];
   const here = decks.filter(d => d.region === place.region);
   const ids = here.map(d => d.id);
   const begun = begunPlaces(ids);
@@ -182,8 +180,8 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
   const isOpen = (id: string) => openIds.includes(id);
   const planned = allPlanned.filter(p => p.region === place.region);
   const about = planned.find(p => p.name === idea);
-  const isUnfinished = (region: string) => allPlanned.some(p => p.region === region && p.state === 'in_progress');
-  const making = planned.filter(p => p.state === 'in_progress').map(p => p.name);
+  const isUnfinished = (region: string) => decks.some(p => p.region === region && p.state === 'development');
+  const making = here.filter(p => p.state === 'development');
   const lines = allLines.filter(l => l.stops.every(id => here.some(d => d.id === id)));
   const spots = [...here, ...planned].map(d => d.map_spot);
   const width = EDGE.x * 2 + Math.max(...spots.map(([column]) => column)) * COLUMN;
@@ -218,6 +216,16 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
   );
   if (legacy) return <Navigate to={mapPath(place.region)} replace />;
   if (!shown) return <WorldOverview {...{ decks, patches, planned: allPlanned, paths: drawn, opened, onReset, addPack }} />;
+  const ideas = allPlanned.filter(p => p.region === shown);
+  if (shown !== place.region && ideas.length) return <section className="space-y-3">
+    <Crumbs trail={[[ 'World', WORLD ]]} />
+    <h1 className="text-2xl font-bold">{REGIONS[ideas[0].region].label}</h1>
+    <p>Only ideas are visible. To play unfinished places, turn on “Show places in development on the map” in <Link to="/settings" className="underline">Settings</Link>.</p>
+    {ideas.map(p => <details key={p.name} className="rounded-lg border bg-white p-3">
+      <summary>{p.icon} {p.name} · Future idea</summary><p>{p.about}</p>
+      {p.real && <Link className="underline" to={realPlace(p.name)}>Learn more about the real place</Link>}
+    </details>)}
+  </section>;
   if (shown !== place.region) return <Navigate to={WORLD} replace />;
   /** Both directions of one way: what could cross, and what the player's patches would send now */
   const between = (path: Path, [a, b]: Deck[]) => (
@@ -284,19 +292,17 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
               <button
                 key={region}
                 aria-pressed={region === place.region}
-                onClick={() => { setPicked(decks.find(d => d.region === region)!.id); setBegins(null); setWay(null); setIdea(null); navigate(mapPath(region), { replace: true }); }}
+                onClick={() => { setPicked(decks.find(d => d.region === region)?.id ?? null); setBegins(null); setWay(null); setIdea(null); navigate(mapPath(region), { replace: true }); }}
                 className={`rounded-full border px-3 py-1.5 font-medium ${region === place.region ? 'border-emerald-700 bg-emerald-700 text-white' : 'border-stone-400 bg-white text-stone-800'}`}
-              >{REGIONS[region].label}{isUnfinished(region) && <span className="font-normal"> · in progress</span>}</button>
+              >{REGIONS[region].label}{isUnfinished(region) && <span className="font-normal"> · in development</span>}</button>
             ))}
           </div>
         ) : addPack}
       </div>
 
-      {making.length > 0 && (
-        <p role="note" className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2">
-          🚧 <strong>This map is in progress.</strong> So far you can play here: {listed(here.map(d => d.name), Infinity)}. {listed(making, Infinity)} {making.length === 1 ? 'is' : 'are'} being made, and the rest are ideas for the future.
-        </p>
-      )}
+      {making.map(deck => <p key={deck.id} role="note" className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2">
+        🚧 <strong>{deck.name} · In development.</strong> {deck.missing}
+      </p>)}
 
       <div className="rounded-lg border border-stone-200 bg-white p-2">
         {blockedRivers.length > 0 && (
@@ -322,13 +328,13 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
               );
             })}
           </svg>
-          {planned.map(({ name, icon, state, ...spot }) => {
+          {planned.map(({ name, icon, ...spot }) => {
             const { x, y } = at(spot);
             return (
               <button key={name} onClick={() => { setIdea(name); setWay(null); }} aria-pressed={idea === name} className="absolute flex w-[6.5rem] -translate-x-1/2 flex-col items-center text-center" style={{ left: `${(100 * x) / width}%`, top: `${(100 * (y - 19)) / height}%` }}>
-                <span aria-hidden="true" className={`flex h-10 w-10 items-center justify-center rounded-full border-2 border-dashed text-lg ${idea === name ? 'border-stone-900' : state === 'in_progress' ? 'border-amber-600' : 'border-stone-400'} ${state === 'in_progress' ? 'bg-amber-50' : 'bg-stone-50'}`}><span className={state === 'idea' ? 'opacity-50 grayscale' : ''}>{icon}</span></span>
+                <span aria-hidden="true" className={`flex h-10 w-10 items-center justify-center rounded-full border-2 border-dashed text-lg ${idea === name ? 'border-stone-900' : 'border-stone-400'} bg-stone-50`}><span className="opacity-50 grayscale">{icon}</span></span>
                 <span className="mt-0.5 max-w-[5rem] px-0.5 text-xs leading-tight text-stone-600">{name}</span>
-                <span className={`px-1 text-[0.6875rem] leading-tight ${state === 'in_progress' ? 'font-medium text-amber-800' : 'text-stone-600'}`}>{STATES[state]}</span>
+                <span className="px-1 text-[0.6875rem] leading-tight text-stone-600">Future idea</span>
               </button>
             );
           })}
@@ -348,7 +354,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
                   {isOpen(deck.id) ? iconOf(deck) : '🔒'}
                   {opensFrom(deck.id).length > 0 && <span className="absolute -right-3 -top-2 rounded-full border border-stone-400 bg-white px-0.5 text-xs">🔑</span>}
                 </span>
-                <span className={`mt-0.5 rounded bg-white px-1 leading-tight ${isPicked ? 'font-bold text-stone-900' : 'font-medium text-stone-800'}`}>{deck.name}</span>
+                <span className={`mt-0.5 rounded bg-white px-1 leading-tight ${isPicked ? 'font-bold text-stone-900' : 'font-medium text-stone-800'}`}>{deck.state === 'development' && '🚧 '}{deck.name}</span>
                 <span className="rounded bg-white px-1 text-[0.6875rem] leading-tight text-stone-600">{isOpen(deck.id) ? statusOf(wildOf(patches.get(deck.id)!)).replace(/ · .*/, '') : 'Not open yet'}</span>
                 {opensFrom(deck.id).length > 0 && <span className="sr-only">Can open a blocked stream</span>}
               </button>
@@ -383,7 +389,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
           {about.name === 'Oyster reef' && place.region === 'northeast_pa' ? <>
             <p>The full map place is a future idea. Play a three-minute trial on two reefs now.</p>
             <TrialButton trial="betaReef" to="/play/reef" label={preferences.betaReef ? 'Play Two reefs, one boat' : 'Turn it on and play'} />
-          </> : <p className="font-medium">{about.state === 'in_progress' ? '🚧 In progress. You can’t play here yet.' : '💡 An idea for the future. You can’t play here yet.'}</p>}
+          </> : <p className="font-medium">💡 An idea for the future. You can’t play here yet.</p>}
           <p>{about.about}</p>
           {about.real && <p><Link to={realPlace(about.name)} className="inline-block py-1 font-medium text-emerald-700 underline">🌍 Learn more about the real place</Link></p>}
         </section>

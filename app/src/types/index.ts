@@ -24,7 +24,7 @@ export type { Campaign, CommonName, ConservationStatus, EcologicalStatus, Months
 /** What is true about the place behind a patch */
 export interface RealPlace { facts: string[]; links: { title: string; url: string }[] }
 /** A deck, with the blocked streams that can be opened from there */
-export type PackDeck = Omit<BundledDeck, 'name' | 'near' | 'about' | 'real'> & { name: string; near: string; about: string; real?: RealPlace };
+export type PackDeck = Omit<BundledDeck, 'missing' | 'name' | 'near' | 'about' | 'real'> & { name: string; missing?: string; near: string; about: string; real?: RealPlace };
 /** A place that is not a game yet */
 export type Planned = Omit<PlannedPlace, 'name' | 'about' | 'real'> & { name: string; about: string; real?: RealPlace };
 export type Start = NonNullable<PackDeck['starts']>[number];

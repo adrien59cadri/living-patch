@@ -327,6 +327,8 @@ export const RealPlaceSchema = z
 /** A place to play: which species of a guide take part, and what can go wrong. The rules themselves are in the app. */
 export const DeckSchema = z
   .object({
+    state: z.enum(['published', 'development']),
+    missing: TextSchema.optional(),
     id: z.string().regex(PACK_ID_PATTERN),
     name: TextSchema,
     /** Where that is, for people who don't know it: "near Philadelphia" */
@@ -370,7 +372,8 @@ export const DeckSchema = z
     /** Species added since long games began. A game saved with rules before `rules` is dealt without them */
     added: z.array(z.object({ rules: z.number().int().positive(), species: z.array(TaxonId).min(1) }).strict()).optional(),
   })
-  .strict();
+  .strict()
+  .refine(d => d.state !== 'development' || !!d.missing, { message: 'Describe what is missing in this development deck', path: ['missing'] });
 
 /** Two decks that a player's patches can connect, in both directions, and how life gets between them */
 export const PathSchema = z
@@ -439,7 +442,7 @@ export const CampaignSchema = z
 
 /** A place that is not a game yet: being made, or only an idea. `about` says what the player would do there */
 export const PlannedPlaceSchema = z
-  .object({ name: TextSchema, icon: z.string().min(1), region: RegionSchema, map_spot: z.tuple([z.number().int().nonnegative(), z.number().int().nonnegative()]), state: z.enum(['in_progress', 'idea']), about: TextSchema, real: RealPlaceSchema.optional() })
+  .object({ name: TextSchema, icon: z.string().min(1), region: RegionSchema, map_spot: z.tuple([z.number().int().nonnegative(), z.number().int().nonnegative()]), state: z.literal('idea'), about: TextSchema, real: RealPlaceSchema.optional() })
   .strict();
 
 export const PackMetadataSchema = z

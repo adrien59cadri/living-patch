@@ -8,6 +8,8 @@ test('restart one region, then the world, without erasing other saves or achieve
   const link = (name: string | RegExp) => page.getByRole('link', { name });
   const saves = () => page.evaluate(() => JSON.parse(localStorage.getItem('living-patch-game-long-v1') ?? '{}'));
   const firsts = () => page.evaluate(() => JSON.parse(localStorage.getItem('living-patch-records-v1') ?? '{}').firsts);
+  await page.goto('/#/settings');
+  await page.getByLabel('Show places in development on the map').check();
   await page.goto('/#/play/world');
   await button(/Add the map of France/).click();
   await expect(link(/^France/)).toBeVisible();

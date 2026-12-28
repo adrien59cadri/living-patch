@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="220" viewBox="0 0 360 220" role="img" aria-label="Full pond. Three spill downstream. The pond stays full.">
+ <rect width="360" height="220" rx="16" fill="#eff6f4"/>
+ <g fill="#173e37" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">
+ <text x="180" y="27" font-weight="bold" font-size="18">Full pond</text>
+ <text x="114" y="58">↓ Rain +2</text><text x="240" y="58">↑ Air −0</text>
+ <rect x="78" y="73" width="204" height="70" rx="10" fill="white" stroke="#167666"/>
+ <text x="180" y="96">Stored 4 · Limit 4</text>
+ <text x="180" y="127" font-weight="bold" font-size="21" fill="#055f79">Next 4 / 4</text>
+ <text x="39" y="102">In</text><text x="39" y="124">+1 →</text>
+ <text x="321" y="102">Out</text><text x="321" y="124">→ −3</text>
+ <text x="180" y="170" font-size="16">4 + 2 + 1 − 0 − 3 = 4</text>
+ <text x="180" y="199">Three spill downstream. The pond stays full.</text></g>
+</svg>

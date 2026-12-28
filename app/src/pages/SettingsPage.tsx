@@ -257,9 +257,14 @@ export default function SettingsPage() {
             </button>
           ))}
         </div>
+        <label className="mt-6 flex items-center gap-3 font-medium">
+          <input type="checkbox" checked={!!preferences.showDevelopment} onChange={e => setPreferences({ ...preferences, showDevelopment: e.target.checked })} />
+          Show places in development on the map
+        </label>
+        <p className="mt-1 text-sm text-stone-600">Saved places stay available. New daily patches use published places only.</p>
         <h3 className="mt-6 font-medium text-stone-800">All places open</h3>
         <div className="flex items-center justify-between gap-4">
-          <p id="all-places" className="text-sm text-stone-600">In your world, what grows in one patch opens other places. Turn this on to play any place from the start. Single patches always have every place.</p>
+          <p id="all-places" className="text-sm text-stone-600">In your world, what grows in one patch opens other places. Turn this on to play any place from the start. This does not change which places are in development.</p>
           <button
             onClick={() => setPreferences({ ...preferences, allPlaces: !preferences.allPlaces })}
             aria-pressed={preferences.allPlaces}

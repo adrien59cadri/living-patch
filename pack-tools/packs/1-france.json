@@ -1103,6 +1103,11 @@
         "plant_green-algae",
         "plant_soft-rush"
       ],
+      "state": "development",
+      "missing": {
+        "en": "The valley has no connections to other French patches yet.",
+        "fr": "La vallée n’est pas encore reliée aux autres sites français."
+      },
       "map_spot": [
         0,
         1
@@ -1156,7 +1161,7 @@
         1,
         1
       ],
-      "state": "in_progress",
+      "state": "idea",
       "about": {
         "en": "Leave the river room. Floods wipe the sandbanks clean for terns, and without them willows close the banks in. The species are listed. The rules for sand and floods are still to build.",
         "fr": "Laisser de la place au fleuve. Les crues nettoient les bancs de sable pour les sternes, et sans elles les saules les referment. Les espèces sont listées. Les règles du sable et des crues restent à construire."

@@ -35944,6 +35944,130 @@
           "quote": "Juveniles of L. cariosa transformed on P. flavescens and M. americana."
         }
       ]
+    },
+    {
+      "verb": "nests_in",
+      "source": "fish_naked-goby",
+      "targets": [
+        "invertebrate_eastern-oyster"
+      ],
+      "regions": [
+        "maryland_to_maine"
+      ],
+      "strength": "incidental",
+      "notes": "An empty shell can hold a nest even after the oyster dies.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Chesapeake Bay Program — Gobies",
+          "url": "https://www.chesapeakebay.net/discover/field-guide/entry/gobies",
+          "quote": "eggs inside of empty oyster shells"
+        }
+      ]
+    },
+    {
+      "verb": "shelters_in",
+      "source": "fish_naked-goby",
+      "targets": [
+        "invertebrate_eastern-oyster"
+      ],
+      "regions": [
+        "maryland_to_maine"
+      ],
+      "strength": "incidental",
+      "notes": "Gaps in shell provide cover. Rocks and pilings also offer shelter.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Chesapeake Bay Program — Gobies",
+          "url": "https://www.chesapeakebay.net/discover/field-guide/entry/gobies",
+          "quote": "hide from predators within the small crevices of oyster reefs"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_striped-bass",
+      "targets": [
+        "fish_naked-goby"
+      ],
+      "regions": [
+        "maryland_to_maine"
+      ],
+      "strength": "incidental",
+      "notes": "One possible goby prey species in the estuary.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Chesapeake Bay Program — Gobies",
+          "url": "https://www.chesapeakebay.net/discover/field-guide/entry/gobies",
+          "quote": "striped bass, bluefish and weakfish prey on gobies"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_striped-bass",
+      "targets": [
+        "fish_atlantic-silverside"
+      ],
+      "regions": [
+        "maryland_to_maine"
+      ],
+      "strength": "incidental",
+      "notes": "Silversides are schooling prey in shallow water.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Chesapeake Bay Program — Atlantic Silverside",
+          "url": "https://www.chesapeakebay.net/discover/field-guide/entry/atlantic-silverside",
+          "quote": "bluefish, mackerel and striped bass"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_mummichog",
+      "targets": [
+        "fish_atlantic-silverside"
+      ],
+      "regions": [
+        "maryland_to_maine"
+      ],
+      "strength": "incidental",
+      "notes": "Mummichogs eat the earliest stages.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Chesapeake Bay Program — Atlantic Silverside",
+          "url": "https://www.chesapeakebay.net/discover/field-guide/entry/atlantic-silverside",
+          "quote": "mummichog eat their eggs and larvae"
+        }
+      ],
+      "takes": [
+        "eggs",
+        "larvae"
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_striped-bass",
+      "targets": [
+        "fish_bay-anchovy"
+      ],
+      "regions": [
+        "maryland_to_maine"
+      ],
+      "strength": "incidental",
+      "notes": "Bay anchovies are one of several small fish taken by bass.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Chesapeake Bay Program — Bay Anchovy",
+          "url": "https://www.chesapeakebay.net/discover/field-guide/entry/bay-anchovy",
+          "quote": "larger predators such as bluefish, weakfish and striped bass"
+        }
+      ]
     }
   ]
 }
