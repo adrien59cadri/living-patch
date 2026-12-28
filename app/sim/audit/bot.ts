@@ -1,0 +1,36 @@
+/** The simple players of the audits. They look only at what the screen shows */
+import { canAdd, costOf, linksOf, priceOf, unlockedBy } from '../../src/lib/game';
+import type { Board, GameState, Move } from '../../src/lib/game';
+
+export const end: Move = { type: 'end' };
+export type Policy = 'cards' | 'care' | 'noVolunteers' | 'noHunt' | 'randomCare';
+
+// Save for the next priority instead of spending the last effort on a cheap card.
+export function choose(b: Board, s: GameState, policy: Policy, random: () => number): Move {
+  const chapter = s.long?.chapter;
+  if (policy !== 'cards') {
+    const priorities: Move[] = [];
+    if (s.volunteers < 2 && s.turn < 8 && policy !== 'noVolunteers') priorities.push({ type: 'volunteer' });
+    if (policy !== 'noHunt') priorities.push({ type: 'hunt' });
+    if (!s.isHunted && s.herd >= 3) priorities.push({ type: 'cull' });
+    priorities.push({ type: 'crew' });
+    if (!s.long?.hasCrew) for (const id of Object.keys(s.cover)) priorities.push({ type: 'pull', id });
+    if (chapter === 4) priorities.push({ type: 'deer_fence' });
+    if (chapter === 4 && s.long?.hasCrew && (s.isHunted || s.long.hasDeerFence)) return end;
+    if (s.light === 0) priorities.push({ type: 'fell' });
+    priorities.push({ type: 'mow_plan' }, { type: 'gap_plan' }, { type: 'mow_part' });
+    if (s.water !== undefined && s.water < 2) priorities.push({ type: 'dam' });
+    priorities.push({ type: 'pond' }, { type: 'nursery' });
+    for (const move of priorities) {
+      const price = priceOf(b, s, move);
+      if (price !== null) return price <= s.effort ? move : end;
+    }
+  }
+  const cards = s.row.filter(id => canAdd(b, s, id));
+  if (!cards.length) return end;
+  const value = (id: string) => (1 + linksOf(b, s.patch, id).length + unlockedBy(b, s, id).length) / Math.max(1, costOf(b, s, id).total);
+  const id = policy === 'cards' || policy === 'randomCare'
+    ? cards[Math.floor(random() * cards.length)]
+    : cards.reduce((a, c) => value(c) > value(a) ? c : a);
+  return { type: 'add', id };
+}

@@ -33,11 +33,11 @@ const mark = (on: string, species: string[] = [on], links: [string, string][] = 
 type Patch = Pick<GameState, 'patch' | 'held' | 'wished' | 'cover'> & Partial<Pick<GameState, 'regrowing' | 'count'>>;
 
 /** "Cattail, Muskrat and 2 more" */
-export function listed(names: string[], most = 3): string {
+export function listed(names: string[], most = 3, last = 'and'): string {
   const shown = names.length > most ? names.slice(0, most - 1) : names;
   const rest = names.length - shown.length;
   const parts = rest > 0 ? [...shown, `${rest} more`] : shown;
-  return parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}` : parts[0];
+  return parts.length > 1 ? `${parts.slice(0, -1).join(', ')} ${last} ${parts[parts.length - 1]}` : parts[0];
 }
 
 const linksIn = (board: Board, patch: string[]) => {

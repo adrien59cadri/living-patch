@@ -33,6 +33,10 @@ export const SETBACK_IDS = ['blight', 'flood', 'drought', 'dam_break', 'dry_year
 export const WAYS = ['water', 'air', 'birds', 'stream', 'land'] as const;
 export type Way = (typeof WAYS)[number];
 
+/** What has to happen in one patch before another place opens */
+export const OPENERS = ['chapter_2', 'living_bank', 'forest_birds', 'shared_nursery'] as const;
+export type Opener = (typeof OPENERS)[number];
+
 /** The light a plant grows well in. The hours are those of the NC State plant database */
 export const LIGHTS = {
   sun: { label: 'Full sun' },

@@ -11,9 +11,11 @@ import { Crumbs } from '../components/game/Crumbs';
 import type { Help } from '../lib/game';
 import { StartPicker } from '../components/game/StartPicker';
 import { ACTION_STYLE } from '../components/game/actionStyle';
-import { builtLadders, corridorOf, madeCorridors, newSeed, openedStreams, readLearned, readLong, readPlace, saveLong, worldLevel } from '../lib/gameStorage';
+import { begunPlaces, builtLadders, corridorOf, madeCorridors, newSeed, openedStreams, readLearned, readLong, readOpen, readPlace, saveLong, saveOpen, worldLevel } from '../lib/gameStorage';
 import { connectedTo, crossers, MOST_WALKING, helpFrom, patchesOf, pathsNow, withRiver } from '../lib/patches';
 import type { Patch } from '../lib/patches';
+import { openPlaces, opensNow } from '../lib/opening';
+import { WaitsFor } from '../components/game/Opens';
 import { listed } from '../lib/points';
 import { learnedIn } from '../lib/tree';
 import { firstsIn, saveFirsts, saveMapRecord, savePatchRecord } from '../lib/records';
@@ -55,6 +57,9 @@ function trackOf(from: { x: number; y: number }, to: { x: number; y: number }): 
   const across = Math.sign(to.x - from.x) * slant;
   return `L${from.x} ${to.y - down} L${from.x + across} ${to.y} L${to.x} ${to.y}`;
 }
+
+/** What the patches of a map open as they are now */
+const openedNow = (map: Deck[], patches: Map<string, Patch[]>) => map.flatMap(d => patches.get(d.id)!.filter(p => p.board.animalsCome).flatMap(p => opensNow(d.id, p, map)));
 
 /** The game the map opens: the one where animals come by themselves. One played with cards still helps the neighbors */
 const wildOf = (patches: Patch[]) => patches.find(p => p.board.animalsCome);
@@ -109,7 +114,7 @@ function Road({ what, isJoined, a, b, walkers }: { what: string; isJoined: boole
   );
 }
 
-/** Every place to play, drawn like a metro map. Any stop can be played, in any order */
+/** Every place to play, drawn like a metro map. What is done in one opens others (opening.ts) */
 export default function MapPage({ legacy = false }: { legacy?: boolean }) {
   const { species, symbiosis, decks, paths: drawn, lines: allLines, planned: allPlanned, speciesById } = useDataset();
   const { togglePack, loadingPackIds } = usePacksStore();
@@ -149,6 +154,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
     }
     for (const region of new Set(decks.map(d => d.region))) {
       const there = decks.filter(d => d.region === region);
+      saveOpen({ region, places: there.map(d => d.id) }, openedNow(there, patches));
       const rooted = there.flatMap(d => patches.get(d.id)!.filter(p => p.board.animalsCome && canHelp(p.state)));
       saveMapRecord(region, rooted, LONG_RULES);
       const streams = drawn.filter(p => p.opens && there.some(d => d.id === p.opens!.to));
@@ -165,6 +171,10 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
   // One map for each region. The place that is picked says which is open
   const regions = [...new Set(decks.map(d => d.region))];
   const here = decks.filter(d => d.region === place.region);
+  const ids = here.map(d => d.id);
+  const begun = begunPlaces(ids);
+  const openIds = preferences.allPlaces ? ids : openPlaces(here, [...readOpen({ region: place.region, places: ids }), ...openedNow(here, patches)], begun);
+  const isOpen = (id: string) => openIds.includes(id);
   const planned = allPlanned.filter(p => p.region === place.region);
   const about = planned.find(p => p.name === idea);
   const isUnfinished = (region: string) => allPlanned.some(p => p.region === region && p.state === 'in_progress');
@@ -249,7 +259,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
   /** A tap plays there. Only where there is more than one way to start a new game, the player chooses first */
   const tap = (deck: Deck) => {
     setIdea(null);
-    if (!isEmptyAt(deck.id) || (helpersOf(deck).length === 0 && !deck.starts)) return open(deck.id);
+    if (isOpen(deck.id) && (!isEmptyAt(deck.id) || (helpersOf(deck).length === 0 && !deck.starts))) return open(deck.id);
     setPicked(deck.id);
     setBegins(null);
     setWay(null);
@@ -261,7 +271,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
       <div>
         <Crumbs trail={[['World', WORLD]]} />
         <h1 className="text-2xl font-bold text-stone-800">Map of places</h1>
-        <p className="mt-1">Tap a place to play there. The order is up to you, and some places open the way to others. You care for the land and animals come by themselves{lines.length > 0 && ', also from your other patches along the lines'}. It is drawn like a metro map, so distances are not real.</p>
+        <p className="mt-1">{openIds.length === ids.length ? 'Tap a place to play there, in any order.' : begun.length === 0 ? `Pick where to begin: ${listed(here.filter(d => isOpen(d.id)).map(d => d.name), Infinity, 'or')}. What you do there opens the others.` : 'Tap a place to play there. What you do in one opens others, so the order matters. Tap a 🔒 to see what it waits for.'} You care for the land and animals come by themselves{lines.length > 0 && ', also from your other patches along the lines'}. It is drawn like a metro map, so distances are not real.</p>
         <p className="mt-1"><Link to="/play/records" className="inline-block py-1 font-medium text-emerald-700 underline">🏆 Achievements</Link> <span aria-hidden="true">·</span> <Link to="/real" className="inline-block py-1 font-medium text-emerald-700 underline">🌍 In real life</Link></p>
         {regions.length > 1 ? (
           <div role="group" aria-label="Which map" className="mt-3 flex flex-wrap gap-2">
@@ -329,12 +339,12 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
                 className="absolute flex w-[6.5rem] -translate-x-1/2 flex-col items-center text-center"
                 style={{ left: `${(100 * x) / width}%`, top: `${(100 * (y - 19)) / height}%` }}
               >
-                <span aria-hidden="true" className={`flex h-10 w-10 items-center justify-center rounded-full border-4 text-lg ${isPicked ? 'border-stone-900' : 'border-stone-500'} ${helps ? 'bg-emerald-200' : 'bg-white'} relative`}>
-                  {iconOf(deck)}
+                <span aria-hidden="true" className={`flex h-10 w-10 items-center justify-center rounded-full border-4 text-lg ${isPicked ? 'border-stone-900' : 'border-stone-500'} ${helps ? 'bg-emerald-200' : isOpen(deck.id) ? 'bg-white' : 'bg-stone-200'} relative`}>
+                  {isOpen(deck.id) ? iconOf(deck) : '🔒'}
                   {opensFrom(deck.id).length > 0 && <span className="absolute -right-3 -top-2 rounded-full border border-stone-400 bg-white px-0.5 text-xs">🔑</span>}
                 </span>
                 <span className={`mt-0.5 rounded bg-white px-1 leading-tight ${isPicked ? 'font-bold text-stone-900' : 'font-medium text-stone-800'}`}>{deck.name}</span>
-                <span className="rounded bg-white px-1 text-[0.6875rem] leading-tight text-stone-600">{statusOf(wildOf(patches.get(deck.id)!)).replace(/ · .*/, '')}</span>
+                <span className="rounded bg-white px-1 text-[0.6875rem] leading-tight text-stone-600">{isOpen(deck.id) ? statusOf(wildOf(patches.get(deck.id)!)).replace(/ · .*/, '') : 'Not open yet'}</span>
                 {opensFrom(deck.id).length > 0 && <span className="sr-only">Can open a blocked stream</span>}
               </button>
             );
@@ -374,12 +384,14 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
       {!way && !about && <section ref={choice} aria-label={place.name} className="scroll-mt-16 space-y-3 rounded-lg border border-stone-200 bg-white p-4">
         <div>
           <h2 className="text-lg font-semibold text-stone-900">{iconOf(place)} {place.name}</h2>
-          <p>{place.near} · {statusOf(wildOf(patches.get(place.id)!))}</p>
+          <p>{place.near} · {isOpen(place.id) ? statusOf(wildOf(patches.get(place.id)!)) : '🔒 Not open yet'}</p>
           {place.real && <p><Link to={realPlace(place.id)} className="inline-block py-1 font-medium text-emerald-700 underline">🌍 Learn more about the real place</Link></p>}
-          {isEmpty && helpersOf(place).length > 0 && <p className="mt-1 font-medium text-emerald-800">A patch of yours next door can help. Start next to it below, or alone.</p>}
+          {isOpen(place.id) && isEmpty && helpersOf(place).length > 0 && <p className="mt-1 font-medium text-emerald-800">A patch of yours next door can help. Start next to it below, or alone.</p>}
         </div>
-        {isEmpty && place.starts && <StartPicker starts={place.starts} picked={begins} onPick={setBegins} />}
-        <button onClick={() => open(place.id, undefined, isEmpty ? begins : null)} className="w-full rounded-lg bg-emerald-700 px-3 py-2 font-medium text-white hover:bg-emerald-800">{!isEmpty ? 'Go on here' : helpersOf(place).length > 0 ? 'Start alone' : 'Play here'}</button>
+        {!isOpen(place.id) && <WaitsFor deck={place} map={here} patchOf={id => wildOf(patches.get(id)!)} />}
+        {!isOpen(place.id) && <p className="text-xs text-stone-600">You can also open every place in <Link to="/settings" className="text-emerald-700 underline">Settings</Link>.</p>}
+        {isOpen(place.id) && isEmpty && place.starts && <StartPicker starts={place.starts} picked={begins} onPick={setBegins} />}
+        {isOpen(place.id) && <button onClick={() => open(place.id, undefined, isEmpty ? begins : null)} className="w-full rounded-lg bg-emerald-700 px-3 py-2 font-medium text-white hover:bg-emerald-800">{!isEmpty ? 'Go on here' : helpersOf(place).length > 0 ? 'Start alone' : 'Play here'}</button>}
         {(opensFrom(place.id).length > 0 || blockedTo(place.id)) && (
           <ul aria-label="Streams" className="space-y-2">
             {opensFrom(place.id).map(p => (
@@ -407,7 +419,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
                   </> : theirs.length === 0 ? 'You have not played there yet.'
                     : theirs.some(p => canHelp(p.state)) ? 'Nothing thrives there yet that can live here too.' : 'It can help once its first chapter is complete.'}
                 </p>
-                {help && isEmpty && <button onClick={() => open(place.id, help, begins)} className={`${ACTION_STYLE} mt-2 w-full px-3 py-2`}>Start next to your {deck.name}</button>}
+                {help && isEmpty && isOpen(place.id) && <button onClick={() => open(place.id, help, begins)} className={`${ACTION_STYLE} mt-2 w-full px-3 py-2`}>Start next to your {deck.name}</button>}
                 <Crossers species={crossers(deck, place, by, species)} />
                 <p className="mt-1 text-xs text-stone-600">{about}</p>
               </li>
