@@ -1,0 +1,202 @@
+# How Build a Patch simulates a living place
+
+A patch is a list of species and a count for each. A link can make a species possible, feed it, put it at risk or add points. Those effects use different parts of the same record. The order in which the engine applies them explains most surprises.
+
+[Deal](#dealing-a-place) · [Interactions](#one-record-several-effects) · [Turn order](#one-turn-in-order) · [Population math](#how-many-can-live-here) · [Losses](#how-losses-propagate) · [Landscape](#how-the-land-changes) · [Arrivals](#how-species-travel) · [Score](#why-the-score-changes) · [Replay](#reading-a-debug-log)
+
+This describes new games under long rules 19 and the current daily puzzle. Counts, effort, timings and point values are game design choices. A turn has no fixed real-world duration. The [player guide](../app/src/pages/HowToPlayPage.tsx) explains choices, [design notes](game-design.md) explain their rationale and the [implementation guide](implementation.md#long-games-and-replay-versions) covers compatibility.
+
+## A patch in miniature
+
+Imagine one plant, a caterpillar that needs it and a bird that eats the caterpillar. Assume no other needs or food.
+
+1. Planting makes the caterpillar possible. The bird still needs the caterpillar in the patch. In slower play the plant first has to mature.
+2. Ten plants can support five caterpillars under ordinary conditions. With three caterpillars, one more is born this turn. The bird's births still use the **three** caterpillars present before breeding.
+3. Animals then eat. The four caterpillars can take two plants. Ordinary feeding leaves at least three of its target. Deer and invaders can remove the last plant.
+4. If deer eat all five remaining plants on a later turn, the caterpillar loses its only food. The bird then loses its only food. An alternative prey species can save the bird. An alternative food for the caterpillar cannot replace a separate critical host requirement.
+
+This example isolates one chain. Real deals combine many chains, competing demands, shelter, changing land and arrivals.
+
+```mermaid
+flowchart TD
+    A[Last host plant disappears] --> B{Caterpillar still has a suitable host?}
+    B -->|Yes| C[It stays. Less food can reduce births.]
+    B -->|No| D[Caterpillar leaves]
+    D --> E{Bird has other food and all critical needs?}
+    E -->|Yes| F[Bird stays. Recalculate room.]
+    E -->|No| G[Bird leaves. Check its dependents next.]
+```
+
+## Dealing a place
+
+[decks.ts](../app/src/lib/decks.ts) selects a place and its regional occurrences. A deck is the pool of recorded candidates. The **board** is one deal from that pool. **State** is the changing patch, counts, effort, cards, threats and progress. A **move** is one decision. Playing three cards and ending the turn makes four moves.
+
+[buildBoard in game.ts](../app/src/lib/game.ts) orders candidates by ID, expands group targets to local members when needed and discards self-targets. The grazer becomes a separate herd. Invasive species with suitable suppression links become threats. The ordinary pool uses species with no regional status flag.
+
+Starting with plants, the engine repeatedly admits candidates for which each required need has a reachable provider. A closed circle of predators with no route to food cannot get started. This initial depth answers whether a species can be supported. Its eventual score uses the chains actually present.
+
+A seed selects the land, starting community, threats, wish and pile within the deck's constraints. The target pool sizes are 48 for daily and 90 for long games. A start such as a flood can constrain the land. Chapters reserve some species for later. The row normally holds five cards. Playing a card replaces it in place. Long games try to keep a plant, a useful response to trouble and the wish within reach. When no card was added, an eligible card can rotate to the back. [ahead.ts](../app/src/lib/ahead.ts) can change display order without changing the underlying row.
+
+### Why a daily puzzle has stars
+
+The date identifies the daily deal. Outside Pennypack, `puzzleIn` appends the deck ID. [buildPuzzle](../app/src/lib/game.ts) tries up to 24 deals. For each, `bestGame` explores possible moves, merges similar states and keeps a limited number of promising paths (normally eight). It can see the pile. Its best score is a benchmark, with no guarantee of optimal play.
+
+The preferred deal lets the search meet the wish and score at least 60, with the casual strategy at most 45% of that score. Otherwise the best fallback favors a fulfilled wish. Star cutoffs are 25%, 55% and 85% of the benchmark, rounded to whole points with a minimum of one. For a benchmark of 120 that means 30, 66 and 102.
+
+## One record, several effects
+
+Read a record as **source does something to targets**. In “bird eats caterpillar” the arrow points from bird to caterpillar. Food supports the bird in the opposite direction. [Verb definitions](../pack-tools/lib/interactions.ts) specify who depends on whom. The catalog stores evidence and confidence. Neither acts as a random chance of success.
+
+| Question in Play | What the engine calculates |
+|---|---|
+| Can it enter? | `collectNeeds` groups all food providers together. Each critical verb with a dependency adds a separate group. Every group needs at least one provider. A nest box can substitute for the critical home made by another species. Ground and invaders can independently block entry. |
+| What counts as food? | Eating prey, plants, seeds or fruit, sipping nectar, drinking sap, raising young on a host, pollinating, parasitizing and decomposing all count. A non-plant needs a food link to enter this dependency model. |
+| Does feeding reduce the provider's count? | Only `eats`, `eats_plant`, `drinks_sap` and `raises_young_on` enter the consumption list. A link exclusively about droppings is excluded. A pollinator can depend on a flower without consuming a whole plant. |
+| Is a resident vulnerable? | In standard modern long games, `collectSoft` looks for non-incidental food and homes available in the deal. Missing the usual food can be offset by two kinds of food. A box can cover a missing home. An at-risk animal has room for at most four and may leave first in a setback. Let them come skips this penalty. |
+| Does the pair score? | The board keeps one link per unordered pair, excluding `suppresses`. Multiple verbs or reciprocal links between the same two species still score once. Both endpoints must be present. |
+
+### Why Explore can give a different answer
+
+[simulateLoss](../app/src/lib/impact.ts) asks what could be affected across the supplied catalog. Removing a group also removes its members. Needs are grouped by verb and direction. A mutual dependency can affect both endpoints. A verb marked with no dependency carries no loss wave.
+
+- Losing one option inside an interchangeable set is minor if another remains. If only a separate alternative for the same need survives, a critical loss is strained and weaker losses are minor.
+- With no alternative, or when all listed providers are required, critical means severe, important means strained and incidental means minor. Only severe cases join the next wave. Repeat until no new severe cases appear.
+- The result also identifies species potentially released from the original pressure, such as prey of a lost predator. It does not estimate their population increase.
+
+Play instead asks which residents still meet their needs **here**. Within a critical verb it pools providers even for catalog records marked `fulfillment: all`. It does not run Explore's severity algorithm. A bird can leave a small patch even if the regional guide lists many alternative foods.
+
+[rankPlants](../app/src/lib/planting.ts) answers a third question. It counts distinct supported animals for eligible native plants, includes links to plant groups, retains each animal's strongest relationship and breaks ties by critical count. This ranking is independent of game points.
+
+## One turn in order
+
+The UI calls `play(board, state, move)`. `priceOf` returns a price or no legal action. `canDo` also checks effort, game completion and the slower pace limit. A rejected move returns the same state object. A legal action such as mowing can change the land immediately. Only `end` advances the turn.
+
+You start with five effort. Unspent effort carries over. A plant costs one plus one away from home. Shared nursery stock waives the base price. An animal costs one plus twice its chain step (at least one step), plus one if threatened and three if away, minus one per extra food kind, with a minimum price of two. A second prey can both lower the price and make the new resident safer.
+
+The following is the order in [endTurn and longTurn](../app/src/lib/game.ts). Each stage sees earlier changes unless it explicitly reads the opening state.
+
+| Stage | What changes | Why the order matters |
+|---|---|---|
+| 1. Advance | Increment the turn, clear news, add four effort or two in Let them come, plus volunteers. Mature plants whose timers expire. | A maturing plant can support breeding this turn. |
+| 2. Apply damage | Choose invader, deer and outbreak targets from the opening state. Sum damage per plant, remove depleted species and resolve dependent losses. | Two individually survivable attacks can be fatal together. A lost species cannot breed its way back this turn. |
+| 3. Grow and feed | Breed all survivors from the same snapshot. Feed them in patch order. The nursery then raises its chosen plant or the scarcest eligible one. | Newborns can eat. Plants raised by the nursery miss this feeding round. |
+| 4. Update invasions | Spread cover, adjust pests, let a trained crew pull an existing weed, admit scheduled invaders and check regrowth. | A crew acts after damage. A fresh invasion normally starts hurting plants next turn. |
+| 5. Update deer | Accumulate births, apply the herd cap and any yearly hunt. | The opening herd already browsed. The changed herd affects future bites. |
+| 6. Resolve trouble | Apply the scheduled setback and defenses. Process dry periods, beaver water changes, meadow succession and canopy closure when relevant. | New ground conditions can remove species and trigger another cascade. |
+| 7. Admit arrivals | Check deck neighbors first, then nearby animals in Let them come. | Arrivals can count toward goals immediately but missed this turn's breeding and feeding. |
+| 8. Record progress | Long games update losses, weathered setbacks, wishes, dam effects and chapter goals. Daily games check the final wish after turn 16. | A wish is checked against the resulting patch. Briefly satisfying it between moves may not count. |
+| 9. Prepare the next move | Back in `playMove`, rotate or refill cards, reset slower additions and keep the wish near. | A saved move includes all these consequences. |
+
+### Slower pace
+
+[slow.ts](../app/src/lib/slow.ts) caps player additions at two per turn. Trees mature after five turns, shrubs and vines after three and other plants after two. Automatic arrivals use their own limits. A sapling joins the patch immediately. `grownOf` excludes it from entry checks and food capacity until maturity. The removal cascade checks the entire patch, so an existing animal can remain while a young replacement grows. A low food count can still shrink its population.
+
+## How many can live here?
+
+**Room.** A normal upper limit is 12. Land, wetness, missing nest holes and board-specific limits can lower it. For animals, add the counts of distinct usable food species, divide by two and round down. Use the smallest applicable limit, with a floor of one. The floor cannot rescue an animal missing a required provider. A suitable animal with ten food individuals has room for five. Without a needed nest box a hole-limited species usually stops at six.
+
+**Births.** Let N be the current count and R the room. Below capacity the increase is N × (R − N) / R rounded to the nearest whole number, at least one and at most the remaining room. At capacity it is zero. Above capacity lose half the excess, rounded up. With N = 2 and R = 5 the increase is one (1.2 rounded), for a new count of three. Newly growing plants wait. Dry years suppress positive growth of plants outside standing water.
+
+**Feeding.** Each consumer selects the most numerous eligible prey at that moment. Ties keep the first candidate. Demand is one per three consumers rounded up. Feeding leaves at least three prey when that many were present. If only two remain, it takes none. Later consumers see what earlier ones left.
+
+**Outbreaks.** A species flagged for outbreaks can escape normal limits when it has plant food and a known hunter in the deal but none present. It grows by roughly half up to its ceiling while food is plentiful and loses roughly half when the plants are bare. Dense outbreaks strip plants separately from ordinary feeding. Adding the hunter changes the growth rule even before its first meal.
+
+## How losses propagate
+
+`diesNext` totals direct damage. `removeFrom` removes the direct victims together, then tests all survivors against the remaining species. It removes one complete wave at a time until every surviving need has a provider. Each loss records a reason and can point back to the providers that disappeared. The count and fence lists are cleaned up too. In a long game most lost species go to the back of the pile. Natural neighbors return through their own arrival mechanism.
+
+The preview `lostNext` estimates immediate bites, exposed setback losses and dependencies. It does not run the entire turn. For a discrepancy, compare the actual state after `play` with the preview, especially when the land changes.
+
+| Pressure | How it propagates | What interrupts it |
+|---|---|---|
+| Deer | At three deer one plant is browsed, at five two are browsed. Each loses five. Preferred plants come first, newest first within a preference. | Individual fences protect selected plants. A deer fence protects the patch. Fawn hunters halve the breeding contribution. An empty herd can receive newcomers. |
+| Invasive plants | Each cover step attacks another susceptible species for five. Cover tops out at three and grows twice as fast in sunny gaps. | Pull and fill the gap within four turns. Usually one planting suffices, or two under browsing pressure. Current lasting rules also handle an exhausted supply of plantable cards. |
+| Animal pests | Every susceptible host loses three times the cover. Ordinary pest cover changes by one minus the number of eater species while hosts remain. | For a pest marked `only_slowed`, two eater species allow growth only every third turn. The ash borer persists while hosts remain. Without hosts cover declines. |
+| Setbacks | Long games schedule trouble every 12 turns and invasions every six. An exposed setback can first displace at-risk animals, then remove plants and their dependents. | Three bank-holding species resist floods, seven hedge species can stop runoff and hedgerow drought, and a mix of 20 plant kinds turns a blight into a partial loss. Purchased protection and natural resilience have different rewards. |
+
+## How the land changes
+
+| Place or feature | Feedback loop |
+|---|---|
+| [Beaver pond](../app/src/lib/water.ts) | Water ranges from meadow through wet meadow and marsh to pond. Losing a dam drops the level. Plants feed beavers, beavers raise water and the new level changes which plants can stay. Dry years interrupt recovery. |
+| Pond and wet ground | Digging a pond releases reserved aquatic species. A dam can wet the surrounding ground. Wetland ratings change room for plants. These effects are distinct from the Beaver pond's water gauge. |
+| [Meadow](../app/src/lib/growth.ts) | Woody growth moves open land toward young woods. Voles slow succession. Mowing restores open ground but can reduce grass dwellers and insects. A management plan can keep part open. |
+| [Backyard wood](../app/src/lib/light.ts) | Felling opens a gap immediately. Girdling delays the opening and leaves standing wood. Crowns close over time. Light helps both the understory and weeds. |
+| Élorn valley | Hedge-forming plants hold soil back. Runoff can drive out species that require clean gravel. Habitat engineering can therefore protect a fish without feeding it. |
+
+## How species travel
+
+**Within a patch.** In Let them come, plants are cards and four animals wait nearby. `lackOf` checks blocking invaders, ground, required providers and food abundance, in that order. An animal normally needs four food individuals at home or six away. Up to two ready animals enter together. If none comes, a blocked candidate can make way for a ready one. The deal tries to offer a plant that helps.
+
+**From next door.** A separate list of neighbors supplies at most one ready arrival per turn. Newcomers have priority over returning losses. Returning neighbors are eligible every fifth turn. These species never need a card. A neighbor can arrive before the nearby animals are evaluated.
+
+**Across the map.** [patches.ts](../app/src/lib/patches.ts) filters a contributing patch by destination list, travel route, regional status and count of at least seven. Better-connected species come first. Up to six ordinary travelers (twelve in wild mode) and four walkers can be selected. Seeds, nursery stock and opened waterways have their own effects. The receiving game snapshots help at creation. Replaying it later does not resample the donor.
+
+[Map learning](../app/src/lib/tree.ts) controls when the player sees an action. Replay uses the legal move rules. Opening a stream, sharing a nursery or creating a corridor spends local effort for future games elsewhere.
+
+## Why the score changes
+
+The score is recalculated from the surviving patch. It is possible to lose points without losing a species, for instance when an animal falls below the thriving threshold.
+
+| Component | Points |
+|---|---|
+| Food chain | For each species follow its longest available food path without repeating a species. Zero, one, two and three or more steps give 0, 2, 5 and 9 points. |
+| Connections | One per distinct linked pair. |
+| Pillars | Three per species with at least five links, or three links for a designated keystone. |
+| Threat and abundance | Two per threatened species (VU, EN or CR). Two per animal at seven or more individuals unless it is an unchecked outbreak. |
+| Daily milestones | Ten each for holding through the setback and meeting the final wish when the respective flags are set. |
+| Invasion | Subtract two per cover step across all invaders. |
+
+In the opening example the chain contributes 0 + 2 + 5 and the two pairs add 2. That is nine before bonuses or penalties. If the bird goes, five chain points and one link go with it. [points.ts](../app/src/lib/points.ts) compares consecutive states to explain the difference.
+
+### Long games and campaigns
+
+A fulfilled long wish brings five effort and a new wish. The four chapters build a community, address a local problem, test resilience and finally ask the player to step back. [goalsNow](../app/src/lib/chapters.ts) evaluates the dealt goals together at turn end. The last chapter checks five quiet turns and at least 90% of the starting species count alongside its care goal of trained weed volunteers and either a yearly hunt or a deer fence. It counts species, so replacements can count. Map work and pulling with a trained crew are exceptions to the usual quiet-time reset.
+
+At a chapter boundary `isOver` becomes true. A simulator must issue `goOn` to continue, release reserved species and record the next baseline. After the final chapter play can continue freely. [Campaign missions](../app/src/lib/campaign.ts) reuse wild boards with mission goals. Choices can insert [events](../app/src/lib/events.ts) on a later visit. Undo stops at the mission's starting move.
+
+## Reading a debug log
+
+The [copy buttons](../app/src/components/game/CopyLog.tsx) expose three different views of the same history.
+
+| Button | Contents and use |
+|---|---|
+| Copy log | Human-readable changes and points. Use it to explain a turn. |
+| Copy full details | The move history, current effort, herd, land, invaders, wish, offers, losses and counts, then a line beginning `Replay code: `. Use this when a card or loss looks wrong. |
+| Copy short code | A check line with seed, setting, displayed turn, species count and score, then `Short code: ` and a compact record. Use it for a quick reproduction. |
+
+[debugLog.ts](../app/src/lib/debugLog.ts) stores the place, mode, seed, rules, optional help and ordered moves. The full form is JSON with moves such as `add plant_white-oak` or `end`. The short form is `place/mode/seed/rules/moves[/help]`. The help fields are donor ID, name, travelers, seeds, stock and waterway arrivals, separated by plus signs. Lists use commas.
+
+**Read a fragment.** In `a0a1e3`, play the first card in the internal row, then the second card in the updated row, then end three turns. The digits after an action with a target are a zero-based index. After an untargeted action they can encode repetition. Case matters. `g` continues a chapter and `G` sets a gap plan. Pulls index invaders, routes index destinations, events index the stable event list and most other targets use sorted species IDs. Nursery selection also includes the automatic choice.
+
+### A real replay, move by move
+
+These two lines describe the same Pennypack game. The full code names the plant. The short code relies on the first card in this particular deal.
+
+```text
+Short code: pennypack/long/long-guide/19/a0e3
+Replay code: {"place":"pennypack","mode":"long","seed":"long-guide","rules":19,"moves":["add plant_yellow-trout-lily","end","end","end"]}
+```
+
+| After move | Displayed turn | Effort | Species | Japanese knotweed cover | Score |
+|---|---:|---:|---:|---:|---:|
+| Play yellow trout lily | 1 | 4 | 5 | 0 | 2 |
+| End | 2 | 8 | 5 | 0 | 2 |
+| End | 3 | 12 | 5 | 1 | 0 |
+| End | 4 | 16 | 5 | 2 | −2 |
+
+One threatened species contributes two points. There are no scoring pairs or food chains. Knotweed cover costs four points by the last row. The player has more effort, the same five species and a falling score. The check line reads `Build a Patch long-guide, creek: turn 4, 5 species, -2 points`.
+
+### What the views remember
+
+[Timeline](../app/src/lib/timeline.ts) keeps the state after every move in memory. Undo, redo and replay move a cursor. Playing from the middle discards the later branch. Saving and copying use only moves up to that cursor. [historyOf](../app/src/lib/turns.ts) replays those decisions into population snapshots and story events for Land, Graphs and Story. A graph point summarizes a turn. A timeline step can be a single action within that turn.
+
+### Reproduce a report
+
+1. Keep the original text and check line. [codeIn](../app/src/lib/debugLog.ts) looks for a full replay line. Missing markers give null and malformed JSON can throw. For a short code, `shortCodeIn` needs a board-building callback because each move changes the choices for the next one. These are developer helpers. There is no need to overwrite a player's save.
+2. Load the same pack and deck. Use `longGameIn` or `wildGameIn` with the original seed, version and help. For a daily board, resolve the place suffix once and use the daily puzzle selection path. For campaign goals use `campaignBoard` with the matching campaign. A patch code does not contain the entire campaign history.
+3. Run `replay(board, moves)` or [timelineOf](../app/src/lib/timeline.ts). Decoding alone does not prove the moves are legal. If replay returns null, step through `play` until a move returns the previous state. Inspect that move's price, row, blockers, chapter and effort.
+4. Compare `state.turn + 1`, `state.patch.length` and `totalOf(board, state)` with the check line. A matching score can hide different counts. Compare full details where available. In a timeline, state zero is the deal and state i follows i moves. Find the first difference before tracing later losses.
+5. Use [debugLog.test.ts](../app/src/lib/__tests__/debugLog.test.ts) as a working example. From the root run `npm --prefix app test -- debugLog.test.ts timeline.test.ts arrivals.test.ts patches.test.ts`. A durable regression test checks the resulting state as well as decoding.
+
+For a long code that no longer reproduces, first check historical links, deck additions and starting help in the [compatibility guide](implementation.md#changing-a-deal-or-rule). A changed deal can assign a different species to the same short index.

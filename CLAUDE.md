@@ -13,6 +13,8 @@ Keep always-loaded instructions (`CLAUDE.md` and `pack-tools/.instructions.md`) 
 
 ## Before changing the project
 
+Use the relevant [on-demand workflow](.claude/skills/) for data, catalog, simulation or balance work. Other tools can read the same SKILL.md files directly.
+
 - LivingPatch combines a species catalog, a personal Life List and Build a Patch. Consult the relevant section of [implementation notes](docs/implementation.md) for code paths and constraints. Ignore archived plans.
 - Keep species data in the catalog and packs. Infer types from `pack-tools/lib/schema.ts` and reuse `pack-tools/lib/vocabulary.ts`.
 - For data work, follow [pack instructions](pack-tools/.instructions.md). Preserve species IDs and aliases so links and saved sightings survive renames.

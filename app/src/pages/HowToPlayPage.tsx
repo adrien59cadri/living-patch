@@ -1,3 +1,4 @@
+import { ADDS_A_TURN, GROWS_OTHER, GROWS_SHRUB, GROWS_TREE } from '../lib/slow';
 import { CROWNS_CLOSE_AFTER, GIRDLED_FALLS_AFTER, TREES_CUT } from '../lib/light';
 import type { ReactNode } from 'react';
 import { HANDS_OFF, STILL_HERE } from '../lib/chapters';
@@ -146,12 +147,22 @@ export default function HowToPlayPage() {
             The <Link to="/play/map" className="text-emerald-700 underline">map of places</Link> is played this way: tap a place to go to its patch.
           </p>
         </Mode>
+        <p>In <Link to="/settings" className="text-emerald-700 underline">Settings</Link> you can try two experiments.</p>
+        <Mode name="Slower pace" goal="plan ahead for animals that need mature plants.">
+          <p>Choose this pace when starting a new long game or Let them come. You can play up to {ADDS_A_TURN} species cards a turn.
+            Trees take {GROWS_TREE} turns to support animals, shrubs and vines {GROWS_SHRUB}, and other plants {GROWS_OTHER}.
+            You can still spend effort caring for the land while you wait.</p>
+        </Mode>
+        <Mode name="Bring the creek back" goal="complete six missions over a year in the valley.">
+          <p>Return to the same places in this campaign. Animals come on their own, and your choices between missions can change what happens on your next visit.
+            Campaign patches are saved separately from your map games.</p>
+        </Mode>
       </Part>
 
       <Part id="turn">
         <p>First you act, then the land does.</p>
         <ol className="list-decimal space-y-1.5 pl-5">
-          <li><strong>Spend effort</strong> on as much as you like. You start with {STARTING_EFFORT} and gain {EFFORT_PER_TURN} a turn. What you don't spend is kept.</li>
+          <li><strong>Spend effort</strong> on cards and actions. You start with {STARTING_EFFORT}. Each turn brings {EFFORT_PER_TURN} more, or {WILD_EFFORT_PER_TURN} in Let them come, plus help from volunteers. What you don't spend is kept.</li>
           <li><strong>End the turn.</strong> Invaders and deer take from plants, and what can't live here any more leaves.</li>
           <li><strong>Every species breeds</strong>, then animals eat.</li>
           <li><strong>Trouble moves on</strong>: invaders spread or arrive, deer breed, and the setback strikes when its turn has come.</li>

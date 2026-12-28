@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { codeIn, debugLogOf, shortCodeIn, shortLogOf } from '../debugLog';
 import { longGameIn } from '../decks';
-import { canAdd, play, replay, startGame } from '../game';
+import { canAdd, play, replay, startGame, totalOf } from '../game';
 import type { Move } from '../game';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
@@ -40,4 +40,22 @@ describe('the detailed log', () => {
     expect(log).toContain(`Now: turn ${state.turn + 1}, effort ${state.effort}`);
     expect(codeIn('Build a Patch, no code')).toBeNull();
   });
+});
+
+it('reproduces the rules 19 example in docs/simulation.md', () => {
+  const deck = decks.find(d => d.id === 'pennypack')!;
+  const board = longGameIn(deck, species, symbiosis, 'long-guide', 19)!;
+  const code = shortCodeIn('Short code: pennypack/long/long-guide/19/a0e3', () => board)!;
+  expect(code.moves[0]).toEqual({ type: 'add', id: 'plant_yellow-trout-lily' });
+  let state = startGame(board);
+  const trace = code.moves.map(move => {
+    state = play(board, state, move);
+    return [state.turn + 1, state.effort, state.patch.length, state.cover['plant_japanese-knotweed'] ?? 0, totalOf(board, state)];
+  });
+  expect(trace).toEqual([
+    [1, 4, 5, 0, 2],
+    [2, 8, 5, 0, 2],
+    [3, 12, 5, 1, 0],
+    [4, 16, 5, 2, -2],
+  ]);
 });
