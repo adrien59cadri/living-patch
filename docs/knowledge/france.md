@@ -74,7 +74,7 @@ Same method, grades and limits as the [main page](README.md). Every [K] number i
 
 ## How far to trust this
 - **Mostly summaries.** For nearly all studies we read only the authors' summary. The search was not systematic.
-- **Thin or empty**: Basque and southern Landes marshes, terns on Loire islands, low flow in the Loire apart from salmon, Tronçais, fire in Les Landes, worms and soil in farm fields. Do not build on these before reading more.
+- **Thin or empty**: Basque and southern Landes marshes, lower Cher nesting counts, low flow in the Loire apart from salmon, Tronçais, fire in Les Landes, worms and soil in farm fields. Do not build on these before reading more.
 - **From elsewhere**: K59 includes Swiss sites, K63 covers Europe and K77 is Spanish.
 - **One without a link**: K71 was read as a file, and is named so that it can be searched for.
 
@@ -88,3 +88,36 @@ Same method, grades and limits as the [main page](README.md). Every [K] number i
 | English study of birds and bats in hedges of different ages | We could not get at its summary to check it |
 | [Rewilding Europe](https://rewildingeurope.com/landscapes/dauphine-alps/) and [Rewilding France](https://rewilding-france.com/en/the-dauphine-alps/) on the Dauphiné Alps | The organisations' own account. No study or method is given for any figure, and much of the work is still planned. Good for ideas, see [places-france.md](../places-france.md) |
 | Marais d'Orx slides, Loire tern thesis, Loire salmon model | The files could not be downloaded |
+
+## Spring on the middle Loire and lower Cher
+
+**Before nesting, which bank should the crew protect?** Spend one visit surveying alternative high ground or marking a low island against landings. In winter choose between clearing one overgrown bar and reconnecting a side arm. Score young reaching flight separately from occupied nests. This is a candidate scenario, with no site selected.
+
+### The open window
+
+- Low water exposes sand. A pulse can redistribute deposits and reopen a channel, but also submerge nests. [DREAL guide](https://www.centre-val-de-loire.developpement-durable.gouv.fr/IMG/pdf/guide_1.pdf#page=37) (C, PDF p. 37, intervention guidance) and [regional conservancy](https://web.cen-centrevaldeloire.org/la-nature-en-region-centre-valdeloire/les-differents-milieux-naturels/les-milieux-alluviaux/355-les-greves-et-bancs-de-sable?showall=&start=1) (C, excerpt) describe mobile deposits and rapid willow and poplar establishment. A bare summer window can close within the breeding season. No fixed years-to-woodland value was found.
+- [K58](sources.md) follows cleared and untreated Loire islands near Orléans for ten years. The initial loss and later increase concern **plant richness**, neither years of bare sand nor tern success. Manual clearance removes growth without restoring the flow regime. [Onema](https://ofb.gouv.fr/sites/ofb-gouv-fr/files/rex_r3_loire_ok_0.pdf#page=3) (C, PDF p. 3) documents giving water room again through side-channel reconnection at Gros Ormeau, Indre-et-Loire. No nesting gain measured there.
+- [National little tern guidance](https://inpn.mnhn.fr/docs/cahab/fiches/Sterne-naine.pdf#page=3) (C, indexed excerpt) discusses temporary fencing and signs. On the Loire between Montsoreau and Saumur, [the regional park](https://www.parc-loire-anjou-touraine.fr/les-sternes-sont-de-retour-la-vigilance-de-tous-egalement) (C, article) reports no fledging in 2023 despite protection and signs. Early exposure connected bars to shore and people could walk out. This downstream comparison is separate from the Loiret counts.
+
+### Birds and denominators
+
+Both terns return in spring and use sandy colonies during April–September [according to the park](https://www.parc-loire-anjou-touraine.fr/les-sternes-sont-de-retour-la-vigilance-de-tous-egalement). Actual settlement can wait until June. Loiret Nature Environnement reports repeated site visits. These are pairs settling on the **Loire in Loiret**, not estimates for the Cher river.
+
+| Source and coverage | Little tern pairs | Common tern pairs | What followed |
+|---|---:|---:|---|
+| [2023](https://www.loiret-nature-environnement.org/system/files/inline-files/LNE-rapport-activite%CC%81s_2023.pdf#page=36) C, PDF pp. 4 and 36 | 132 | 198 | Report also mentions avian influenza. Pair counts alone cannot attribute losses. |
+| [Early June 2024](https://www.loiret-nature-environnement.org/system/files/inline-files/LNE-rapport-activite%CC%81s-2024.pdf#page=13) C, PDF p. 13 | 99 | 204 | Initial settlement. A June flood then submerged most nesting sites. |
+| [End of June 2024, after the flood](https://www.loiret-nature-environnement.org/system/files/inline-files/LNE-rapport-activite%CC%81s-2024.pdf#page=5) C, PDF pp. 5 and 13 | **8** | **60** | Updated nesting count for the same season. At Beaugency 3 little and 15 common pairs tried again and failed, probably predation. At Alboeuf observers saw 5 little and about 40 common chicks. Chicks are not confirmed fledglings. |
+
+Little ringed plover lays from the second half of April through July [MNHN account](https://inpn.mnhn.fr/docs/cahab/fiches/Petit-gravelot.pdf#page=2) (C, indexed p. 2). Late floods, trampling, disturbance and dogs threaten eggs and chicks. [Natura 2000](https://www.donnees.centre.developpement-durable.gouv.fr/Natura2000/Docob_FR2610004/Docob_ZPS_ValleesLoireAllier_TomeI_090825.pdf#page=55) (C, indexed p. 55) quotes 700–800 pairs for the **combined Loire–Allier** corridor in Nièvre and Cher departments in 1999 and 1,300–1,500 for the **whole Loire basin** in 2006. Different coverage prevents any trend inference. No comparable lower Cher series for these three birds was verified. Cher département is not the lower Cher river.
+
+### Two gaps in the guide
+
+- [Établissement public Loire, 2015](https://sage-cher-aval.fr/wp-content/uploads/2024/10/4561210-Rapport-intermediaire-final.pdf#page=110) (C, PDF pp. 100, 103–105, 110–111). Water primrose was widespread in the Tours reach of the Cher, particularly below Rochepinard on the canalized section. Dense growth impeded boats. Removal was planned near Savonnières and Ballan-Miré. The inventory names both *Ludwigia grandiflora* and *L. peploides*. Confirm identity at the selected patch before assigning a species. No proof here of eradication.
+- [DREAL Centre survey leaflet](https://www.centre-val-de-loire.developpement-durable.gouv.fr/IMG/pdf/plaquette_d_information_corbicules_cle5efd1e.pdf) (B for mapped occurrence, C for impact attribution, both pages). Asian clam *Corbicula fluminea* spread upstream in the Loire and into the Cher. The filter feeder consumes phytoplankton. The agency reports a Cher decline in phytoplankton from 2005 and a smaller chlorophyll reduction on the Loire. Do not assign the entire change to clams or reward filtration automatically.
+
+| Measured | Reported interpretation | Would have to invent |
+|---|---|---|
+| Occupied pairs, inundated colonies and chicks in Loiret | Predation suspected at Beaugency | Nest survival per flood height and benefit of fencing |
+| Loire vegetation after clearance | Willows colonize exposed sediment quickly | How many turns one clearing buys |
+| Cher plant distribution and regional clam records | Channel obstruction and filtration | Costs, spread rates and any effect on fish or tern food |
