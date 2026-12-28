@@ -19,7 +19,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 5 | [Evidence for what animals do](#5-evidence-for-what-animals-do) | Research | Small | Open |
 | 6 | [Habitat in the Life List](#6-habitat-in-the-life-list) | Fix | Small | Open |
 | 7 | [From a species to the game](#7-from-a-species-to-the-game) | Build | Small | Open |
-| 9 | [Scheduled simulation runs](#9-scheduled-simulation-runs) | Repo | Medium | Open |
+| 9 | [Scheduled simulation runs](#9-scheduled-simulation-runs) | Repo | Medium | Done [#161](https://github.com/adrien59cadri/living-patch/pull/161) |
 | 10 | [New York Harbor species](#10-new-york-harbor-species) | Research | Medium | Done [#152](https://github.com/adrien59cadri/living-patch/pull/152) |
 | 11 | [Sources for the Basque Country](#11-sources-for-the-basque-country) | Research | Small | Open |
 | 12 | [UK research](#12-uk-research) | Research | Small | Open |

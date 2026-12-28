@@ -1,0 +1,44 @@
+name: Weekly simulation
+on:
+  schedule:
+    - cron: '37 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --ignore-scripts
+          npm install --prefix pack-tools --ignore-scripts
+          npm ci --prefix app --ignore-scripts
+      - name: Find previous successful main run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id=$(gh run list --workflow simulation.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          if [ -n "$id" ]; then
+            gh run download "$id" -n simulation -D prior || echo "::warning::Previous artifact unavailable, using baseline"
+          fi
+      - name: Run and compare
+        run: |
+          start=$SECONDS
+          npm run --silent audit:simulation > "$RUNNER_TEMP/runs.json"
+          export AUDIT_SECONDS=$((SECONDS - start))
+          prior=prior/summary.json
+          if [ ! -f "$prior" ]; then prior=app/sim/audit/baseline.json; fi
+          node app/sim/audit/weekly.mjs "$RUNNER_TEMP/runs.json" summary.json "$prior" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: simulation
+          path: summary.json
+          if-no-files-found: error
