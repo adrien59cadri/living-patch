@@ -10,6 +10,7 @@ export interface UserPreferences {
   speciesLanguage: Language;
   /** Offer the campaign, which is a trial */
   betaCampaign: boolean;
+  betaReef: boolean;
   /** Offer a slower pace for new long games, which is a trial */
   betaSlow: boolean;
   /** Play any place of a map from the start, instead of opening one with another */
@@ -23,6 +24,7 @@ export const defaultPreferences: UserPreferences = {
   ecologicalStatusMode: 'all',
   speciesLanguage: 'en',
   betaCampaign: false,
+  betaReef: false,
   betaSlow: false,
   allPlaces: false,
   level: 'usual',
