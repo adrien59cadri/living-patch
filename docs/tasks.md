@@ -13,7 +13,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 19 | [Tidy the documents](#19-tidy-the-documents) | Repo | Medium | Open |
 | 20 | [Take the herd out of game.ts](#20-take-the-herd-out-of-gamets) | Repo | Medium | Open |
 | 21 | [Sand and floods on the Loire](#21-sand-and-floods-on-the-loire) | Research | Medium | Done [#171](https://github.com/adrien59cadri/living-patch/pull/171) |
-| 22 | [How water moves](#22-how-water-moves) | Research and design | Medium | Open |
+| 22 | [How water moves](#22-how-water-moves) | Research and design | Medium | Done [#168](https://github.com/adrien59cadri/living-patch/pull/168) |
 | 18 | [Oyster trial](#18-oyster-trial) | Build | Medium | Done [#160](https://github.com/adrien59cadri/living-patch/pull/160) |
 | 4 | [Playable replays](#4-playable-replays) | Build | Medium | Done [#154](https://github.com/adrien59cadri/living-patch/pull/154) |
 | 5 | [Evidence for what animals do](#5-evidence-for-what-animals-do) | Research | Small | Done [#162](https://github.com/adrien59cadri/living-patch/pull/162) |
