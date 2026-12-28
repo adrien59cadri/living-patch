@@ -216,6 +216,15 @@ For P7, build on the [Mossy Earth notes](knowledge/mossy-earth.md) and [European
 
 ## Later
 
+### Shared development tools
+
+Build on the [pack inspectors](implementation.md#inspect-source-packs) and [shared skills](../.claude/skills/). These are suggestions for future work.
+
+- Alongside playable replays, add a command to show the first illegal move or unexpected loss from a copied code. For scheduled runs, compare matched results across revisions and show outliers with reproduction steps.
+- Check local documentation links and research source IDs, grades and duplicate citations automatically. Keep scientific interpretation in human review.
+- If the task queue grows, list eligible work from [tasks](tasks.md) and flag open claims. Keep that page as the source of truth.
+- When reviews recur, standardize ecological review, playtesting, documentation checks and campaign design. Extend existing skills first. Add a new one only for a distinct decision or deliverable.
+
 ### Daily goals and starting situations
 
 Asked for by a player: more varied starting situations, and a specific goal to reach.
