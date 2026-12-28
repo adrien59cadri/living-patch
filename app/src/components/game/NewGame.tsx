@@ -11,6 +11,8 @@ import { StartPicker } from './StartPicker';
 import { ACTION_STYLE } from './actionStyle';
 
 interface Props {
+  trial?: string;
+  hasSave?: boolean;
   onStart: (help?: Help, start?: string, isSlow?: boolean) => void;
   /** Offer the slower pace, which is a trial */
   canBeSlow?: boolean;
@@ -30,10 +32,10 @@ interface Props {
 }
 
 /** Starts an endless game: the same one again, or a new one. Asks first, as the old one can't be brought back */
-export function NewGame({ onStart, onRestart, starts = [], offers = () => [], nameOf = id => id, brought = [], canBeSlow = false, level = 'usual', isWorldLevel = false }: Props) {
-  const [asking, setAsking] = useState<Help[] | null>(null);
+export function NewGame({ trial, hasSave, onStart, onRestart, starts = [], offers = () => [], nameOf = id => id, brought = [], canBeSlow = false, level = 'usual', isWorldLevel = false }: Props) {
+  const [asking, setAsking] = useState<Help[] | null>(() => trial && (hasSave || trial === 'betaSlow') ? offers() : null);
   const [begins, setBegins] = useState<Start | null>(null);
-  const [isSlow, setSlow] = useState(false);
+  const [isSlow, setSlow] = useState(trial === 'betaSlow');
   const button = `${ACTION_STYLE} px-3 py-1.5`;
   const start = (help?: Help) => {
     setAsking(null);
@@ -42,8 +44,8 @@ export function NewGame({ onStart, onRestart, starts = [], offers = () => [], na
   return (
     <div className="space-y-2 text-sm text-stone-600">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p role="status">{asking ? 'Give up this patch? It can’t be brought back.' : 'Your patch is kept between visits.'}</p>
-        {asking ? <button onClick={() => setAsking(null)} className={button}>Keep playing</button> : <button onClick={() => setAsking(offers())} className={button}>New game</button>}
+        <p role="status">{asking ? trial && !hasSave ? 'Choose a new patch to start the trial.' : 'Your saved patch keeps its rules. Starting a new patch replaces it permanently.' : 'Your patch is kept between visits.'}</p>
+        {asking ? <button onClick={() => setAsking(null)} className={button}>{trial && hasSave ? 'Continue saved game' : 'Keep playing'}</button> : <button onClick={() => setAsking(offers())} className={button}>New game</button>}
       </div>
       {asking && starts.length > 0 && <StartPicker starts={starts} picked={begins} onPick={setBegins} />}
       {asking && canBeSlow && (
