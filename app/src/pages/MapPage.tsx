@@ -1,3 +1,4 @@
+import { MapTransfer } from '../components/game/MapTransfer';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useDataset } from '../hooks/useDataset';
@@ -121,6 +122,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
   const navigate = useNavigate();
   const { region: shown } = useParams();
   const [picked, setPicked] = useState(readPlace);
+  const transferred = useRef(false);
   const [cleared, setCleared] = useState(0);
   // Counts the taps on a place where there is something to choose, to bring that choice into view
   const [asked, setAsked] = useState(0);
@@ -148,6 +150,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
   }, [decks, species, symbiosis, cleared]);
   // Keep the scores, also of patches from before there were achievements, and what only the whole map shows
   useEffect(() => {
+    if (transferred.current) { transferred.current = false; return; }
     for (const [id, all] of patches) for (const { board, state } of all) {
       savePatchRecord(board, state, id);
       saveFirsts(firstsIn(board, state));
@@ -437,6 +440,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
           </div>
         ))}
       </section>
+      <MapTransfer key={"transfer-" + place.region} here={here} refresh={() => { transferred.current = true; onReset(); }} />
       <Restart key={place.region} decks={here} region={place.region} onReset={onReset} />
     </div>
   );
