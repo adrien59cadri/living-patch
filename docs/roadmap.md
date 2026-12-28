@@ -2,7 +2,7 @@
 
 [Shipped](#shipped) · [Experiments](#experiments) · [Next](#next) · [Simulation priorities](#simulation-priorities) · [Research](#research) · [Later](#later)
 
-December 2026. This page tracks status and open questions. For current behavior see the [simulation guide](simulation.md), [Life List](life-list.md) and [game design](game-design.md). The proposals below carry no delivery dates.
+December 2026. This page tracks status and open questions. Work that is ready to pick up is in [tasks](tasks.md). For current behavior see the [simulation guide](simulation.md), [Life List](life-list.md) and [game design](game-design.md). The proposals below carry no delivery dates.
 
 ## Shipped
 

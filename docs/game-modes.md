@@ -1,6 +1,6 @@
 # Game modes, and how Play is laid out
 
-A proposal from December 2026, not built. It answers two questions: which games belong together, and how the screens show it. Resets and the world overview are in the [roadmap](roadmap.md#next).
+A plan from December 2026. Step 1 is being built. It answers two questions: which games belong together, and how the screens show it. Resets and the world overview are in the [roadmap](roadmap.md#next).
 
 ## What is unclear today
 
@@ -77,8 +77,8 @@ Each can be shipped by itself.
 
 **How to judge step 1**: someone new finds Today's patch in one tap, and someone with a world is back in their patch in one tap. That is no more than today.
 
-## To decide
+## Decided, December 2026
 
-1. Should Long games stop counting for the world (step 3)? *Suggested: yes, for new ones only*
-2. "Single patch" or "Skirmish"? *Suggested: Single patch*
-3. One difficulty for a whole world, or one for each patch? *Suggested: for the world, so that scores and the order of places compare*
+1. New Long games stop counting for the world (step 3). Those already begun keep what they have
+2. The name is "Single patch"
+3. One difficulty for a whole world, so that scores and the order of places compare
