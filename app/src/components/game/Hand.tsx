@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { groundNote, lacksBox, linkWords, isUnhunted, setbackOf, SWAP_COST, THREATENED_BONUS, blockerOf, canAdd, canMoreCome, canDo, canLive, costOf, damBuilders, incomeOf, isKeystone, isThreatened, linksOf, lostNext, missingFor, movesOnNext, nameOf, pestEatenBy, settledBy, unlockedBy, wouldBeHit } from '../../lib/game';
+import { groundNote, lacksBox, lossesNext, linkWords, isUnhunted, setbackOf, SWAP_COST, THREATENED_BONUS, blockerOf, canAdd, canMoreCome, canDo, canLive, costOf, damBuilders, incomeOf, isKeystone, isThreatened, linksOf, missingFor, movesOnNext, nameOf, pestEatenBy, settledBy, unlockedBy, wouldBeHit } from '../../lib/game';
 import { helpsGoal } from '../../lib/chapters';
 import type { Board, GameState } from '../../lib/game';
 import { couldCome, handOrder } from '../../lib/ahead';
@@ -90,7 +90,8 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, onWait, planA
   useEffect(() => {
     if (marked?.id) list.current?.querySelector('[data-opens]')?.scrollIntoView?.({ block: 'nearest', inline: 'start' });
   }, [marked?.id]);
-  const losing = lostNext(board, state).length;
+  const losses = lossesNext(board, state);
+  const losing = losses.length;
   const { setback } = setbackOf(board, state);
   const wish = state.long?.wish ?? board.wish;
   const leaving = onEnd ? movesOnNext(board, state) : null;
@@ -119,9 +120,13 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, onWait, planA
       </div>
       {board.isSlow && <p className="mb-1 text-xs text-stone-600"><span aria-hidden="true">🐢 </span>{addsLeft(board, state) > 0 ? <>You can add <strong>{addsLeft(board, state)}</strong> more this turn</> : `You added ${ADDS_A_TURN} this turn. End the turn to add more`}</p>}
       {onEnd && losing > 0 && (
-        <p className="text-xs font-semibold text-red-800">
-          <span aria-hidden="true">⚠️</span> If you end the turn now, {losing === 1 ? '1 species goes' : `${losing} species go`}
-        </p>
+        <details className="text-xs text-red-800">
+          <summary className="cursor-pointer py-1 font-semibold">⚠️ If you end the turn now, {losing === 1 ? '1 species goes' : `${losing} species go`}: why?</summary>
+          <p>If nothing changes, this is what the story will say:</p>
+          <ul aria-label="Goes next" className="max-h-28 space-y-1 overflow-y-auto pb-2">
+            {losses.map(({ id, reason }) => <li key={id}><strong>{nameOf(board, id)}</strong> {reason}</li>)}
+          </ul>
+        </details>
       )}
       {ahead && waiting > 0 && (
         <>

@@ -107,7 +107,7 @@ The following is the order in [endTurn and longTurn](../app/src/lib/game.ts). Ea
 
 `diesNext` totals direct damage. `removeFrom` removes the direct victims together, then tests all survivors against the remaining species. It removes one complete wave at a time until every surviving need has a provider. Each loss records a reason and can point back to the providers that disappeared. The count and fence lists are cleaned up too. In a long game most lost species go to the back of the pile. Natural neighbors return through their own arrival mechanism.
 
-The preview `lostNext` estimates immediate bites, exposed setback losses and dependencies. It does not run the entire turn. For a discrepancy, compare the actual state after `play` with the preview, especially when the land changes.
+The preview `lossesNext` plays the coming turn and returns its loss records, so it always agrees with `play`. `lostNext` gives only the IDs. The line above the cards counts them, and opens to say why each one goes.
 
 | Pressure | How it propagates | What interrupts it |
 |---|---|---|

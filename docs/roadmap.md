@@ -2,7 +2,7 @@
 
 [Shipped](#shipped) · [Experiments](#experiments) · [Next](#next) · [Simulation priorities](#simulation-priorities) · [Research](#research) · [Later](#later)
 
-December 2026. This page tracks status and open questions. For current behavior see the [simulation guide](simulation.md), [Life List](life-list.md) and [game design](game-design.md). The proposals below carry no delivery dates.
+December 2026. This page tracks status and open questions. Work that is ready to pick up is in [tasks](tasks.md). For current behavior see the [simulation guide](simulation.md), [Life List](life-list.md) and [game design](game-design.md). The proposals below carry no delivery dates.
 
 ## Shipped
 
@@ -92,6 +92,28 @@ Year one is playable. The longer arc below is a proposal.
 
 ## Next
 
+### Game modes and the Play menu
+
+Make the world one mode (Let them come), and Today's patch, Practice and Long games single patches that stand alone. `/play` becomes a menu that shows it. See the [proposal](game-modes.md), with steps and open questions.
+
+### World overview and reset controls
+
+Prioritize this before adding another playable region. Today the map shows one region at a time, but **Start the map over** calls [clearLong](../app/src/lib/gameStorage.ts) and clears long games and map progress across every region. First, make the global scope explicit in the button and confirmation, even if regional resets ship later.
+
+Propose a **World → regional map → patch** hierarchy. At `#/play/world`, show all regions together. Each region should open its map and show active patches, completed chapters, biodiversity, restoration score and progress on connections. Show the combined current world score, link to restoration achievements and label future regions separately. Keep historical bests distinct from current progress.
+
+| Action | Where | Intended effect |
+|---|---|---|
+| Restart this patch | Long game → New game | Replay the same starting deal in the current mode. |
+| New patch | Long game → New game | Replace that game with a fresh deal. |
+| Restart map | Regional map | Clear the world games, connections and learning for the named region only. Preserve every other region. A Long game is a [single patch](game-modes.md), so it is restarted on its own page. |
+| Restart world | World overview | Clear the world games of every region, corridors, stream openings, ladders and map learning. |
+| Clear achievements | Settings | Clear recorded high scores and firsts while keeping all playable progress. |
+
+Before confirming a reset, name the affected places and explain what stays. Preserve daily games, campaigns and the Life List throughout. Only Settings clears achievements.
+
+**Acceptance check.** Start games in Pennsylvania and France, build a connection and earn an achievement. Cancel a reset and verify nothing changes. Restart one region, reload and verify the other region still plays from its saved moves. Restart the world and verify both regions are empty and achievements remain. Test clearing achievements separately with active games in both regions.
+
 ### Connect Explore and Play
 
 Show where a species can appear in the game on its detail page. Distinguish membership in a deck from presence in the current deal.
@@ -147,7 +169,7 @@ Proposed for review after the [P3 simulation audit](https://github.com/adrien59c
 |---|---|---|
 | **P3.1 · Playable replays** | Medium | Let players open a URL or paste a code, step through decisions, inspect population changes and take over in a sandbox. Keep saves and achievements untouched. Export interesting audit runs as repeatable test cases and check that each opens at the expected turn, score and species counts. |
 | **P7 · UK research** | Small | Prepare a separate, sourced research PR for the [UK map candidates](#uk-map-candidates). Identify a distinct restoration decision and a local species list for each promising place before selecting a world. |
-| **P4 · Correctness and explanations** | Medium | Compare warnings with actual losses during succession, gap closure and blight. Explain each dependency loss in the game and debug log. Test whether feeding order should change outcomes. Compare difficulty settings on identical deals and preserve old replays. |
+| **P4 · Correctness and explanations** | Medium | Warnings now match actual losses and say why (done). Explain each dependency loss in the debug log. Test whether feeding order should change outcomes. Compare difficulty settings on identical deals and preserve old replays. |
 | **P9 · Regression monitoring** | Medium | Run larger simulations on a schedule outside ordinary PR checks. Compare balance, catalog coverage and runtime against previous releases. Flag dominant strategies and repeatedly unmet goals for review. Check that a flagged game can be replayed before diagnosing an impossible objective. |
 | **P6 · Gameplay balance** | Medium | Compare early, delayed and skipped volunteer hires. Test culling against hunting, review chapter progression by place and try [great works](#great-works-for-a-grown-patch) as a use for surplus effort. Look for multiple viable strategies with different costs now and consequences later. |
 | **P5 · Ecological depth** | Large | Test shared food limits, predator and prey cycles, habitat competition and gradual recovery. Add one interaction at a time, with a scenario showing how [seasons](seasons-plan.md), life stages, pollination, seed dispersal or habitat builders such as beavers and oysters change the outcome. |
@@ -237,6 +259,10 @@ Late in a long game effort piles up. The [proposal](late-game.md) gives a finish
 - **To watch**: the same first chapter three times over feels like work. An opened neighbor should help the next patch enough to skip some of it
 
 Each new station needs a sourced species list and a restoration problem that plays differently. Consider larger zones and stories spanning several lines as the map grows.
+
+See [World overview and reset controls](#world-overview-and-reset-controls) for how regions fit together and what survives a restart.
+
+Keep places open to new players. Each new station needs a sourced species list and a restoration problem that plays differently. Consider larger zones and stories spanning several lines as the map grows.
 
 - **Shared deer hunt**: fewer deer at the start in every connected place, as deer do not stop at a boundary
 - **Volunteer crew**: pulls out one of the first weeds in the next place
