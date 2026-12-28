@@ -1,6 +1,6 @@
 # Two reefs, one boat
 
-A design for a small trial, December 2026. Nothing is built. Evidence: [New York Harbor](knowledge/new-york-harbor.md). Building it is [task 18](tasks.md#18-oyster-trial).
+A design for a small trial, December 2026. Playable under Game (beta) in Settings. Evidence: [New York Harbor](knowledge/new-york-harbor.md). Building it is [task 18](tasks.md#18-oyster-trial).
 
 **Why not a full place yet.** Build a Patch runs on who needs whom. For the reef, no source shows an animal that leaves once the reef is gone, and nothing says how much food an oyster needs. So this trial asks the question the harbor does have evidence for, with its own few rules. It takes about 3 minutes.
 
@@ -30,16 +30,16 @@ Two crews a year:
 
 ## Does looking pay?
 
-Tested with a quick model outside the repository, 6,000 games for each way to play:
+Tested with 600 identical deals per strategy in reef.test.ts. Boat young fill space after survival and before wild arrivals. The survey strategy alternates laying shell and surveying both reefs, remembering positive counts. Blind strategies ignore counts. The final five years always use a single destination.
 
 | Way to play | Both reefs alive |
 |---|---|
-| Boat to the same reef each year | 14% |
-| Boat to each in turn | 15% |
-| Anything at random | 44% |
-| Bare shell at both, then guess | 50% |
+| Boat to the same reef each year | 39% |
+| Boat to each in turn | 42% |
+| Anything at random | 51% |
+| Bare shell at both, then guess | 51% |
 | **Shell, survey both, then act on it** | **82%** |
-| Knows the answer from the start | 83% |
+| Knows the answer from the start | 82% |
 
 The games that can't be won are those where young arrive at neither reef, one in six. The first version, scored by counting oysters, failed this test: sending the boat to each reef in turn did as well as looking. Counting which reefs are alive is what makes the question matter.
 
