@@ -11,7 +11,7 @@ export function Growing({ board, state, onRead }: { board: Board; state: GameSta
     <section aria-label="Growing" className="rounded-lg border border-stone-200 bg-white p-2">
       <h2 className="text-sm font-semibold text-stone-800"><span aria-hidden="true">🌱 </span>Growing <span className="font-normal text-stone-600">· {young.length > 0 ? 'turns until animals can live on it' : 'nothing on its way'}</span></h2>
       {young.length > 0 && (
-        <ul className="-mx-2 mt-1 flex gap-1.5 overflow-x-auto px-2">
+        <ul className="relative -mx-2 mt-1 flex gap-1.5 overflow-x-auto px-2">
           {young.map(id => {
             const turns = growsIn(state, id);
             return (
