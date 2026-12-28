@@ -36068,6 +36068,166 @@
           "quote": "larger predators such as bluefish, weakfish and striped bass"
         }
       ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "invertebrate_common-periwinkle",
+      "targets": [
+        "plant_sea-lettuce"
+      ],
+      "regions": [
+        "maryland_to_maine"
+      ],
+      "strength": "incidental",
+      "notes": "Grazes green blades on the shore.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "MarLIN — Common periwinkle",
+          "url": "https://www.marlin.ac.uk/species/detail/1328",
+          "quote": "green, brown and red algae, including Ulva lactuca"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "invertebrate_atlantic-oyster-drill",
+      "targets": [
+        "invertebrate_eastern-oyster"
+      ],
+      "regions": [
+        "maryland_to_maine"
+      ],
+      "strength": "incidental",
+      "notes": "Bores through the shell. Other shellfish can also be prey.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Chesapeake Bay Program — Atlantic Oyster Drill",
+          "url": "https://www.chesapeakebay.net/discover/field-guide/entry/atlantic-oyster-drill",
+          "quote": "Oyster drills feed mainly on oysters"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "invertebrate_black-fingered-mud-crab",
+      "targets": [
+        "invertebrate_eastern-oyster"
+      ],
+      "regions": [
+        "maryland_to_maine"
+      ],
+      "strength": "incidental",
+      "notes": "Cracks open oysters with its claws.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Chesapeake Bay Program — Black Fingered Mud Crab",
+          "url": "https://www.chesapeakebay.net/discover/field-guide/entry/black-fingered-mud-crab",
+          "quote": "crack the shells of oysters"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "invertebrate_black-fingered-mud-crab",
+      "targets": [
+        "invertebrate_marsh-periwinkle"
+      ],
+      "regions": [
+        "maryland_to_maine"
+      ],
+      "strength": "incidental",
+      "notes": "Takes snails at the marsh edge.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Chesapeake Bay Program — Black Fingered Mud Crab",
+          "url": "https://www.chesapeakebay.net/discover/field-guide/entry/black-fingered-mud-crab",
+          "quote": "oysters, barnacles and marsh periwinkles"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "invertebrate_blue-crab",
+      "targets": [
+        "invertebrate_soft-shell-clam"
+      ],
+      "regions": [
+        "maryland_to_maine"
+      ],
+      "strength": "incidental",
+      "notes": "Can prey on adult clams.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Chesapeake Bay Program — Soft Shell Clam",
+          "url": "https://www.chesapeakebay.net/discover/field-guide/entry/soft-shell-clam",
+          "quote": "including raccoons , blue crabs"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "invertebrate_horseshoe-crab",
+      "targets": [
+        "invertebrate_soft-shell-clam"
+      ],
+      "regions": [
+        "maryland_to_maine"
+      ],
+      "strength": "incidental",
+      "notes": "Can take adult clams on the bottom.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Chesapeake Bay Program — Soft Shell Clam",
+          "url": "https://www.chesapeakebay.net/discover/field-guide/entry/soft-shell-clam",
+          "quote": "blue crabs , horseshoe crabs"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "invertebrate_blue-crab",
+      "targets": [
+        "invertebrate_northern-quahog"
+      ],
+      "regions": [
+        "maryland_to_maine"
+      ],
+      "strength": "incidental",
+      "notes": "One possible predator of adult hard clams.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Chesapeake Bay Program — Hard Clam",
+          "url": "https://www.chesapeakebay.net/discover/field-guide/entry/hard-clam",
+          "quote": "cownose rays, blue crabs and oyster drills"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "invertebrate_atlantic-oyster-drill",
+      "targets": [
+        "invertebrate_northern-quahog"
+      ],
+      "regions": [
+        "maryland_to_maine"
+      ],
+      "strength": "incidental",
+      "notes": "A possible alternative to oysters.",
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Chesapeake Bay Program — Hard Clam",
+          "url": "https://www.chesapeakebay.net/discover/field-guide/entry/hard-clam",
+          "quote": "blue crabs and oyster drills"
+        }
+      ]
     }
   ]
 }
