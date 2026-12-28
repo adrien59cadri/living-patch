@@ -12,7 +12,7 @@ Eastern Pennsylvania is always available. Enable Maryland to Maine or France in 
 
 ## My Life List
 
-Log a real-world sighting from a species page. Observations across months, years and habitats earn familiarity badges. Browse your history by species, tier or calendar, or check your statistics.
+Log a real-world sighting from a species page. Observations across months and years earn familiarity badges. Browse your history by species, tier or calendar, or check your statistics.
 
 LivingPatch runs in the browser without an account. Sightings and games stay in this browser on this device. **Export your Life List in Settings before clearing site data or moving devices.** Restoring that file replaces your Life List. Game saves are separate and are outside the backup.
 
@@ -59,5 +59,6 @@ GitHub Actions checks pull requests and pushes to `main`. Successful builds on `
 
 - [Architecture and code paths](docs/implementation.md) and [save compatibility](docs/implementation.md#long-games-and-replay-versions)
 - [Adding species, interactions and decks](pack-tools/README.md)
+- [Simulation walkthrough and debug codes](docs/simulation.md) and [Life List behavior](docs/life-list.md)
 - [Game rules and design decisions](docs/game-design.md) and [restoration research](docs/knowledge/README.md)
 - [Shared instructions for Claude, Codex and Copilot](CLAUDE.md)
