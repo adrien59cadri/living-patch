@@ -8,6 +8,7 @@ Use it to check a scenario before building it. Checked December 2026.
 - **[france.md](france.md)** does the same as this page for restoration in France.
 - **[../places.md](../places.md)** lists restoration projects in the wider region, what each teaches, and which could become a game.
 - [Animal behavior](behaviors.md) checks all eleven uses of the four behavior flags against field evidence.
+- [Keeping cats close to home](cats.md) separates observed prey, voluntary changes and bird recovery.
 - [Mussel river](mussel-river.md) tests whether fish passage and clearer water could sustain a new generation of mussels in the lower Schuylkill.
 - [New York Harbor and Long Island](new-york-harbor.md) asks how to tell a stocked oyster reef from one replacing its losses.
 - [Klamath salmon map](salmon-river.md) separates upstream passage, hatching and downstream survival.
