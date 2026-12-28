@@ -16,6 +16,8 @@ interface Props {
   canBeSlow?: boolean;
   /** How hard a new patch will be, chosen in Settings */
   level?: Level;
+  /** The world was begun at this level, so it can't be changed here */
+  isWorldLevel?: boolean;
   /** Plays the same patch again from its first turn: the same land, cards and trouble */
   onRestart: () => void;
   /** Other ways a game can begin here */
@@ -28,7 +30,7 @@ interface Props {
 }
 
 /** Starts an endless game: the same one again, or a new one. Asks first, as the old one can't be brought back */
-export function NewGame({ onStart, onRestart, starts = [], offers = () => [], nameOf = id => id, brought = [], canBeSlow = false, level = 'usual' }: Props) {
+export function NewGame({ onStart, onRestart, starts = [], offers = () => [], nameOf = id => id, brought = [], canBeSlow = false, level = 'usual', isWorldLevel = false }: Props) {
   const [asking, setAsking] = useState<Help[] | null>(null);
   const [begins, setBegins] = useState<Start | null>(null);
   const [isSlow, setSlow] = useState(false);
@@ -62,7 +64,7 @@ export function NewGame({ onStart, onRestart, starts = [], offers = () => [], na
           </button>
         </div>
       )}
-      {asking && <p>Difficulty of a new patch: <strong>{LEVELS[level].icon} {LEVELS[level].name}</strong>. <Link to="/settings" className="text-emerald-700 underline">Change it</Link></p>}
+      {asking && <p>Difficulty of a new patch: <strong>{LEVELS[level].icon} {LEVELS[level].name}</strong>{isWorldLevel ? ', as in all of your world' : <>. <Link to="/settings" className="text-emerald-700 underline">Change it</Link></>}</p>}
       {asking && brought.length > 0 && <p>🐟 There is a way up the stream, so {listed(brought.map(nameOf), Infinity)} can come by {brought.length === 1 ? 'itself' : 'themselves'} in a new patch.</p>}
       {asking?.map(help => (
         <div key={help.place} className="rounded-lg border border-emerald-700 bg-white p-3 text-stone-800">

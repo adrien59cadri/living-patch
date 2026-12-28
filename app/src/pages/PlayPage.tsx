@@ -4,7 +4,7 @@ import { REGIONS } from '../../../pack-tools/lib/vocabulary';
 import { useDataset } from '../hooks/useDataset';
 import { LONG_RULES, dailySeed, isOver,  totalOf } from '../lib/game';
 import type { Board, Help } from '../lib/game';
-import { newSeed, readLong, readLongBest, restartLong, saveLong, saveMode, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed, builtLadders, madeCorridors, openedStreams } from '../lib/gameStorage';
+import { newSeed, readLong, readLongBest, restartLong, saveLong, saveMode, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed, builtLadders, madeCorridors, openedStreams, worldLevel } from '../lib/gameStorage';
 import { firstsIn, saveFirsts, savePatchRecord } from '../lib/records';
 import { longGameIn, puzzleIn, wildGameIn } from '../lib/decks';
 import type { Mode } from '../lib/gameStorage';
@@ -92,11 +92,14 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
   const [longSeed, setLongSeed] = useState<string | null>(null);
   // Each endless mode keeps its own game in each place
   const shelfId = place && (mode === 'wild' ? `${place.id}/wild` : place.id);
+  // The whole world has one level. A single patch takes the one in Settings
+  const begunAt = mode === 'wild' ? worldLevel() : null;
+  const level = begunAt ?? preferences.level;
   const longBoard = useMemo(() => {
     if (!place || !isLong) return null;
     const saved = readLong(shelfId);
     if (!saved || (longSeed && longSeed !== saved.seed)) {
-      const seed = longSeed ?? newSeed(undefined, false, preferences.level);
+      const seed = longSeed ?? newSeed(undefined, false, level);
       return mode === 'wild' ? wildGameIn(place, species, symbiosis, seed, LONG_RULES, withRiver(undefined, place.id, paths, openedStreams(), builtLadders())) : longGameIn(place, species, symbiosis, seed);
     }
     const rules = saved.rules ?? 1;
@@ -112,7 +115,7 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
     return patches.map(patch => helpFrom(patch, place, by, true)).find(help => help !== null) ?? [];
   });
   const startLong = (help?: Help, start?: string, isSlow?: boolean) => {
-    const seed = newSeed(start, isSlow, preferences.level);
+    const seed = newSeed(start, isSlow, level);
     saveLong(shelfId, { seed, moves: [], rules: LONG_RULES, ...(mode === 'wild' && { help: withRiver(help, place.id, paths, openedStreams(), builtLadders()) }) });
     setLongSeed(seed);
   };
@@ -152,7 +155,7 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
       {!isGuided && mode === 'long' && longBoard && !longBoard.standsAlone && (
         <p className="text-sm text-stone-600">You began this game when long games still counted for your world, so it goes on doing so. A new one stands alone.</p>
       )}
-      {!isGuided && longBoard && <NewGame key={shelfId} canBeSlow={preferences.betaSlow} level={preferences.level} onStart={startLong} onRestart={restart} starts={place.starts} offers={offers} brought={place && mode === 'wild' ? withRiver(undefined, place.id, paths, openedStreams(), builtLadders())?.brought : undefined} nameOf={id => getCommonName(speciesById.get(id)?.common_name) ?? id} />}
+      {!isGuided && longBoard && <NewGame key={shelfId} canBeSlow={preferences.betaSlow} level={level} isWorldLevel={begunAt !== null} onStart={startLong} onRestart={restart} starts={place.starts} offers={offers} brought={place && mode === 'wild' ? withRiver(undefined, place.id, paths, openedStreams(), builtLadders())?.brought : undefined} nameOf={id => getCommonName(speciesById.get(id)?.common_name) ?? id} />}
       {isGuided ? <Guide board={guide} onDone={endGuide} next={isLong ? 'Go to your patch' : "Play today's patch"} />
         : longBoard ? <Game key={`${mode}/${longBoard.seed}/${run}`} board={longBoard} goal={null} region={place.region} shelf={longShelf(longBoard, shelfId)} place={place.id} mode={mode} connected={connected.map(c => c.deck)} />
         : puzzle ? <Game key={puzzle.board.seed} board={puzzle.board} goal={puzzle.goal} shelf={shelfOfDay(puzzle.board, today)} place={place.id} mode={mode} /> : (

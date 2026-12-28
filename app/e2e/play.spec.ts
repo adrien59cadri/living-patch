@@ -477,5 +477,5 @@ test('a long game from before they stood alone goes on counting for the map, and
   await page.getByRole('button', { name: 'New game' }).click();
   await page.getByRole('button', { name: /New patch/ }).click();
   await expect(older).toHaveCount(0);
-  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('living-patch-game-long-v1')!).meadow.game)).toMatchObject({ rules: 21, moves: [] });
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('living-patch-game-long-v1')!).meadow.game)).toMatchObject({ rules: 22, moves: [] });
 });

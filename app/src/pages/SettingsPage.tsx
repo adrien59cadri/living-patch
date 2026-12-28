@@ -1,5 +1,6 @@
 import { ADDS_A_TURN } from '../lib/slow';
 import { LEVELS, LEVEL_IDS } from '../lib/level';
+import { worldLevel } from '../lib/gameStorage';
 import { clearRecords, hasRecords } from '../lib/recordStore';
 import { useRef, useState } from 'react';
 import { useUserPreferences } from '../hooks/useUserPreferences';
@@ -59,6 +60,7 @@ export default function SettingsPage() {
   const [pendingBackup, setPendingBackup] = useState<BackupFile | null>(null);
   const [importError, setImportError] = useState<string | null>(null);
   const [importSuccess, setImportSuccess] = useState(false);
+  const atLevel = worldLevel();
   const [clearing, setClearing] = useState<'idle' | 'asking' | 'done'>('idle');
   const [reload, setReload] = useState<'idle' | 'busy' | 'failed'>('idle');
 
@@ -241,7 +243,7 @@ export default function SettingsPage() {
       <section aria-label="Game" className="bg-white rounded-lg border border-stone-200 p-6">
         <h2 className="text-xl font-semibold text-emerald-900 mb-1">Game</h2>
         <h3 className="font-medium text-stone-800">Difficulty</h3>
-        <p id="difficulty" className="text-sm text-stone-600 mb-3">For new long games and “Let them come”. Those you are playing stay as they are.</p>
+        <p id="difficulty" className="text-sm text-stone-600 mb-3">For new long games, and for a world you have not begun yet. Games you are playing stay as they are. {atLevel && `Your world is ${LEVELS[atLevel].name}. To change that, restart the world.`}</p>
         <div className="grid gap-2 sm:grid-cols-3" role="group" aria-label="Difficulty" aria-describedby="difficulty">
           {LEVEL_IDS.map(id => (
             <button

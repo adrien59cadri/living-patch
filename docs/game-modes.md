@@ -71,7 +71,7 @@ Each can be shipped by itself.
 
 1. **The menu and addresses.** `/play` becomes the menu, each mode gets its own page, and the line at the top says where you are. No rule changes
 2. **World overview and resets**, as in the roadmap. Restarting a map clears its Let them come games. A Long game is restarted on its own page
-3. **One mode for the world.** Built, with rules 21: new Long games no longer give or take help, and their world actions are gone. One difficulty for a whole world is still to do, and comes with the change to difficulty
+3. **One mode for the world.** Built, with rules 21: new Long games no longer give or take help, and their world actions are gone. Since rules 22 a whole world also has one difficulty
 4. **Places and maps that open as you go.** Only now, when a world is one kind of game, does the order of places mean something. Test with a bot first
 5. **Story in the world.** Later: missions as a colored line on the map. Its patches stay apart from yours
 

@@ -30,8 +30,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 
 | Work, in this order | Files | State |
 |---|---|---|
-| Difficulty that no longer changes the deal | `game.ts`, `level.ts`, `decks.ts` | Next. Finished before task 14 begins |
-| Places that open as you go (step 4) | `MapPage.tsx`, `patches.ts` | After task 1 |
+| Places that open as you go (step 4) | `MapPage.tsx`, `WorldOverview.tsx`, `patches.ts` | Next |
 
 Except for task 14, a task that turns out to need a change to `game.ts` or a new `LONG_RULES` number should stop there. Say so in the pull request instead.
 
@@ -248,7 +247,7 @@ End with a ranking of the places and the reason for it.
 
 **Goal.** A place such as an oyster reef can be played without a herd. This is [P4.1](roadmap.md#generalize-ecological-mechanisms), steps 1 and 2. Read it first, as it lists the checks too.
 
-**Begin after** task 2, whose fixed games show whether anything changed, and after the change to difficulty.
+**Begin after** task 2, whose fixed games show whether anything changed.
 
 **Build, as two pull requests**
 1. `grazer` may be left out of a deck. Then there are no births, damage, warnings, actions, difficulty or chapter goals about a herd, also not in the quiet turns of chapter 4

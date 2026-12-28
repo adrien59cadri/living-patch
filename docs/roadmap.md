@@ -97,7 +97,7 @@ Year one is playable. The longer arc below is a proposal.
 | | Claude | Codex |
 |---|---|---|
 | 1 | Done: **one mode for the world**, new Long games stand alone ([step 3](game-modes.md#steps)) | [World overview and resets](tasks.md#1-world-overview-and-resets) |
-| 2 | **Difficulty** that changes the game but not the cards dealt, and one level for a whole world | [Fixed games to compare with](tasks.md#2-fixed-games-to-compare-with), then the [mussel river research](tasks.md#3-mussel-river-research) |
+| 2 | Done: **difficulty** changes the game but not the cards dealt, with one level for a whole world | [Fixed games to compare with](tasks.md#2-fixed-games-to-compare-with), then the [mussel river research](tasks.md#3-mussel-river-research) |
 | 3 | **Places that open as you go**. Needs the overview, and a bot test first | [Faster unit tests](tasks.md#8-faster-unit-tests), then [playable replays](tasks.md#4-playable-replays) |
 | 4 | Design the chapters and dangers of **the next place**: mussel river or oyster reef, whichever the research supports | [A place without deer](tasks.md#14-a-place-without-deer) ([P4.1](#generalize-ecological-mechanisms)), then [evidence for what animals do](tasks.md#5-evidence-for-what-animals-do) and [New York Harbor species](tasks.md#10-new-york-harbor-species) |
 | 5 | Review and play it | **Build the next place**: its species, sourced links and deck, from the design |
@@ -179,7 +179,7 @@ Proposed for review after the [P3 simulation audit](https://github.com/adrien59c
 |---|---|---|
 | **P3.1 · Playable replays** | Medium | Let players open a URL or paste a code, step through decisions, inspect population changes and take over in a sandbox. Keep saves and achievements untouched. Export interesting audit runs as repeatable test cases and check that each opens at the expected turn, score and species counts. |
 | **P7 · UK research** | Small | Prepare a separate, sourced research PR for the [UK map candidates](#uk-map-candidates). Identify a distinct restoration decision and a local species list for each promising place before selecting a world. |
-| **P4 · Correctness and explanations** | Medium | Warnings now match actual losses and say why (done). Explain each dependency loss in the debug log. Test whether feeding order should change outcomes. Compare difficulty settings on identical deals and preserve old replays. |
+| **P4 · Correctness and explanations** | Medium | Warnings now match actual losses and say why (done). Explain each dependency loss in the debug log. Test whether feeding order should change outcomes. Difficulty is now compared on identical deals (done). |
 | **[P4.1 · Generalize ecological mechanisms](#generalize-ecological-mechanisms)** | Large | Make roaming herbivores optional. Reproduce both existing deer herds with shared rules, then test a place without a herd and one with several simultaneous pressures. |
 | **P9 · Regression monitoring** | Medium | Run larger simulations on a schedule outside ordinary PR checks. Compare balance, catalog coverage and runtime against previous releases. Flag dominant strategies and repeatedly unmet goals for review. Check that a flagged game can be replayed before diagnosing an impossible objective. |
 | **P6 · Gameplay balance** | Medium | Compare early, delayed and skipped volunteer hires. Test culling against hunting, review chapter progression by place and try [great works](#great-works-for-a-grown-patch) as a use for surplus effort. Look for multiple viable strategies with different costs now and consequences later. |

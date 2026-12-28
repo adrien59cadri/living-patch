@@ -17,7 +17,7 @@ import { EMPTY_BREAK, MENDED_BREAK, SETBACKS, WATERED_DROUGHT } from './setbacks
 import type { Setback, SetbackId } from './setbacks';
 import type { Fit } from './water';
 import { CROWNS_CLOSE_AFTER, DAPPLED, DEEP_SHADE, GAPS, GIRDLED_FALLS_AFTER, LIGHT, TREES_CUT, isFloorPlant, isShadePlant, lightFit, wantsMoreLight } from './light';
-import { LEVELS, levelOf } from './level';
+import { LEVELS, dealOf, levelOf, troubleAt } from './level';
 import type { Level } from './level';
 import { SLOW_DEER, grownOf, growsFor, hasTimeToAdd, isSlowSeed } from './slow';
 import { CLOSES_EVERY, DAILY_CLOSES_EVERY, GROWTH, OPEN, THICKET, VOLES_HOLD, YOUNG_WOODS, atHomeInField, growthFit, isOpenLife, isWoody } from './growth';
@@ -143,8 +143,9 @@ export const MIN_CHOICES = 3;
  *  Since 18, three more birds eat the emerald ash borer, and birds only slow it in long games (`only_slowed` on the taxon).
  *  Since 19, chapter 2 by the creek, in the woods and in the meadow is about their own troubles, not about water.
  *  Since 20, deer breed slower in games at the slower pace, to keep step with them (`SLOW_DEER`)
- *  Since 21, a long game with cards stands alone: it neither helps other patches nor gets help. Only Let them come is played on the map (`standsAlone`) */
-export const LONG_RULES = 21;
+ *  Since 21, a long game with cards stands alone: it neither helps other patches nor gets help. Only Let them come is played on the map (`standsAlone`)
+ *  Since 22, every level of difficulty deals the same cards, land, invaders and wishes for the same letters of a seed (`dealOf`), and Hard can be won (`troubleAt`) */
+export const LONG_RULES = 22;
 /** The most there can be of an animal at risk */
 export const AT_RISK_ROOM = 4;
 /** An animal that is not closely tied to what it eats here needs this many kinds of food */
@@ -670,12 +671,12 @@ export function deckWeb(local: Species[], allSymbiosis: Symbiosis[], grazer: str
 
 /** Returns null when the enabled data is too small for a puzzle. */
 export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rules: DeckRules, seed: string, isLong = false, version = LONG_RULES): Board | null {
-  const level = LEVELS[levelOf(seed)];
+  const level = troubleAt(levelOf(seed), version);
   // Since rules 20 the deer keep pace with a slower game
   const deerBreedAt = level.deerBreedAt * (isSlowSeed(seed) && version >= 20 ? SLOW_DEER : 1);
   const deckSize = isLong ? LONG_DECK_SIZE : DECK_SIZE;
   const mostDiscoveries = isLong ? 2 * MOST_DISCOVERIES : MOST_DISCOVERIES;
-  const random = seededRandom(seed);
+  const random = seededRandom(version >= 22 ? dealOf(seed) : seed);
   const { region, grazer, neighbors: nextDoor = [], help, opens, roads, start: situation } = rules;
   const lands = situation?.land ? rules.lands.filter(l => l.land === situation.land) : rules.lands;
   const begins = situation ?? rules.begins_with;
@@ -1205,7 +1206,7 @@ const LONG_WISHES = ['bring', 'group', 'calm', 'hunters', 'thriving'] as const;
 
 /** The wish after this many came true: always something the patch does not have yet. */
 function nextWish(board: Board, state: GameState, granted: number): Wish {
-  const random = seededRandom(`${board.seed}/wish/${granted}`);
+  const random = seededRandom(`${(board.rules ?? 1) >= 22 ? dealOf(board.seed) : board.seed}/wish/${granted}`);
   const pick = <T,>(items: T[]): T | undefined => items[Math.floor(random() * items.length)];
   const all = [...state.patch, ...state.row, ...state.deck];
   const isHunter = (id: string) => !!board.eats.get(id)?.some(p => board.needs.has(p));
