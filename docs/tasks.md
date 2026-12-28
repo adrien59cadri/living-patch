@@ -10,6 +10,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 
 | | Task | Kind | Size | Status |
 |---|---|---|---|---|
+| 23 | [Weather and dams, a trial](#23-weather-and-dams-a-trial) | Build | Large | Open |
 | 19 | [Tidy the documents](#19-tidy-the-documents) | Repo | Medium | Open |
 | 20 | [Take the herd out of game.ts](#20-take-the-herd-out-of-gamets) | Repo | Medium | Open |
 | 21 | [Sand and floods on the Loire](#21-sand-and-floods-on-the-loire) | Research | Medium | Open |
@@ -29,7 +30,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 16 | [Keeping cats indoors](#16-keeping-cats-indoors) | Research | Small | Open |
 | 17 | [Links between documents](#17-links-between-documents) | Repo | Small | Done [#155](https://github.com/adrien59cadri/living-patch/pull/155) |
 
-**Order: 13, 7 and 6 (begun), 22, 19, 20, 21, 16, 11, 12.** 22 comes early because the player asked for it. 5 and 21 are what the next place is chosen from.
+**Order: 20, 23, 21, 16, 11, 12.** 22 comes early because the player asked for it. 5 and 21 are what the next place is chosen from.
 
 **Stop and ask** in the pull request, and go on with the next task, when: a saved game would play differently, a new place would be chosen, a rule rests on a source that does not say it, or a task turns out twice its size.
 
@@ -41,7 +42,12 @@ Self-contained work that any agent or person can take. The shared rules are in [
 |---|---|---|
 | What follows the oyster trial | A design in `docs/`, no code | After task 18 |
 
-A task that turns out to need a change to `game.ts` or a new `LONG_RULES` number should stop there. Say so in the pull request instead.
+A task that turns out to need a change to `game.ts` or a new `LONG_RULES` number should stop there. Say so in the pull request instead. **Tasks 20 and 23 may change `game.ts`**, within what they say.
+
+**Decided**
+- **Task 20** goes ahead in `game.ts`: move the herd out, keep every export and the order of a turn, change no rule
+- **Water** ([plan](water-plan.md)): prototype C, as a trial. The overflow pond waits, because in the plan's test it cost about as many ponds as it saved
+- **Ideas kept from the old plans** stay in the roadmap. None becomes a task yet
 
 ## 4. Playable replays
 
@@ -319,3 +325,24 @@ End with a ranking of the places and the reason for it.
 - Waiting for rain must leave something to do
 
 **Done when** the page recommends one set of rules, shows the picture for it, and lists what is left for the player to decide.
+
+## 23. Weather and dams, a trial
+
+**Goal.** The player asked why "Raise the water" lifts it at once. In this trial, weather moves the water, and the player and the beavers work on the dam. It answers one question: is getting ready for rain and dry spells fun, or is it waiting?
+
+**Build** prototype C of the [water plan](water-plan.md)
+- A switch in Settings under Game (beta). With it on, a **new** Long game or Let them come at the Beaver pond uses the new rules. The game remembers which rules it began with, like the [slower pace](slower-pace.md)
+- **Weather**: wet, steady and dry turns, drawn from the game's own seed in a stream of their own, so that no other deal moves. It takes the place of the dry year and the dam break there
+- **Actions**: "Mend the dam", "Build the dam higher", and an outlet that sets a lower level and can be closed again. "Raise the water" and "Let some water out" go away in the trial
+- **The picture**, in the water tile: the level, how high the dam can hold it, a leak, the weather now and in the next two turns, and where the water goes at the end of this turn. In words too
+- Codes, replay, undo, the log and the forecast all know the weather
+- One line in How to play, and a section in the game design
+
+**Watch out**
+- With the switch off, or in a game already begun, nothing changes: the [fixed games](simulation.md#fixed-games) pass without a refresh. Daily patches stay as they are
+- Every turn without rain needs something worth doing. Report what a player who plays with care can do on each of them
+- Beavers must stay worth having: they mend and build, but never above the level the player set
+- Numbers in the plan are invented. Run the audit with real food webs before choosing them, and give effort a price that lets the player do other things too
+- If it takes more than one pull request, begin with the rules and their tests, then the picture
+
+**Done when** a browser test at 360 px starts a trial game, mends the dam before a dry spell and keeps the pond, and the pull request compares losses, turns with nothing to do, and effort spent with today's rules.
