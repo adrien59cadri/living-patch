@@ -14,6 +14,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 19 | [Tidy the documents](#19-tidy-the-documents) | Repo | Medium | Open |
 | 20 | [Take the herd out of game.ts](#20-take-the-herd-out-of-gamets) | Repo | Medium | Open, after 9 |
 | 21 | [Sand and floods on the Loire](#21-sand-and-floods-on-the-loire) | Research | Medium | Open |
+| 22 | [How water moves](#22-how-water-moves) | Research and design | Medium | Open |
 | 4 | [Playable replays](#4-playable-replays) | Build | Medium | Done [#154](https://github.com/adrien59cadri/living-patch/pull/154) |
 | 5 | [Evidence for what animals do](#5-evidence-for-what-animals-do) | Research | Small | Open |
 | 6 | [Habitat in the Life List](#6-habitat-in-the-life-list) | Fix | Small | Open |
@@ -28,7 +29,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 16 | [Keeping cats indoors](#16-keeping-cats-indoors) | Research | Small | Open |
 | 17 | [Links between documents](#17-links-between-documents) | Repo | Small | Done [#155](https://github.com/adrien59cadri/living-patch/pull/155) |
 
-**Order: 18, 9, 19, 5, 20, 21, 13, 7, 6, 16, 11, 12.** 18 is the next thing to play. 9 comes before 20, so that a slower or different game is noticed. 5 and 21 are what the next place is chosen from.
+**Order: 18, 9, 22, 19, 5, 20, 21, 13, 7, 6, 16, 11, 12.** 18 is the next thing to play. 9 comes before 20, so that a slower or different game is noticed. 22 comes early because the player asked for it. 5 and 21 are what the next place is chosen from.
 
 **Stop and ask** in the pull request, and go on with the next task, when: a saved game would play differently, a new place would be chosen, a rule rests on a source that does not say it, or a task turns out twice its size.
 
@@ -292,3 +293,28 @@ End with a ranking of the places and the reason for it.
 **Watch out**: much of what we have is about the Allier, upstream. Name the river for each number. French sources count as much as English ones.
 
 **Done when** a reader can say what the player decides each spring, and which source stands behind it.
+
+## 22. How water moves
+
+**Goal.** At the Beaver pond, "Raise the water" lifts the water a step at once, and nobody sees why. The player asked for three things: weather brings and takes the water, actions shape the land, and the screen shows what the water is doing. Research and a design, no change to the game.
+
+**Start from this idea, and say where it is wrong**
+- **Weather**: rain raises the water a step and a dry spell lowers it, with a warning some turns ahead
+- **The dam** sets how high the water can stay. Without a sound one, rain runs off
+- **The player** mends the dam, builds it higher, or opens a notch in it. **Beavers** mend and build by themselves, as now
+
+**Build** `docs/water-plan.md` with:
+- how it works today, from `water.ts`, `game.ts` (`setWater`, the dry year, the dam break) and `Land.tsx`: each thing that moves the water, and what the player sees of it
+- what sources say about dams people build for beavers, how they are kept up, how water is let out of a pond without breaking the dam, and how rain, drought and leaks change the level
+- two or three sets of rules, from the smallest change to the fullest, one of them being the idea above
+- a picture of the water for a phone 360 px wide, as a sketch for each state: the level now and how high the dam can hold it, rain or dry weather now and next, a leak and how bad it is, and which way the water is going. Say it in words too, not only by color or movement
+- which other places could use it: the creek's own dam, Tinicum's marsh, and floods on the Loire (task 21)
+
+**Test** each set of rules with a throwaway model, or on a copy of the rules that is not merged. Report how many turns the player waits for water, how often the pond is lost with and without beavers, and whether planning ahead beats acting late.
+
+**Watch out**
+- Seasons are [on hold](seasons-plan.md). Wet and dry spells only
+- Any of this needs a new `LONG_RULES` number, and saved games keep their rules. Say what happens to daily patches
+- Waiting for rain must leave something to do
+
+**Done when** the page recommends one set of rules, shows the picture for it, and lists what is left for the player to decide.
