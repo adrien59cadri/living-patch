@@ -9,47 +9,32 @@ Self-contained work that any agent or person can take. The shared rules are in [
 
 | | Task | Kind | Size | Status |
 |---|---|---|---|---|
-| 1 | [World overview and resets](#1-world-overview-and-resets) | Build | Medium | Done [#145](https://github.com/adrien59cadri/living-patch/pull/145) |
-| 2 | [Fixed games to compare with](#2-fixed-games-to-compare-with) | Repo | Medium | Open |
-| 3 | [Mussel river research](#3-mussel-river-research) | Research | Medium | Done [#148](https://github.com/adrien59cadri/living-patch/pull/148) |
+| 2 | [Fixed games to compare with](#2-fixed-games-to-compare-with) | Repo | Medium | Open, **next** |
 | 4 | [Playable replays](#4-playable-replays) | Build | Medium | Open |
 | 5 | [Evidence for what animals do](#5-evidence-for-what-animals-do) | Research | Small | Open |
 | 6 | [Habitat in the Life List](#6-habitat-in-the-life-list) | Fix | Small | Open |
 | 7 | [From a species to the game](#7-from-a-species-to-the-game) | Build | Small | Open |
-| 8 | [Faster unit tests](#8-faster-unit-tests) | Repo | Medium | Done [#147](https://github.com/adrien59cadri/living-patch/pull/147) |
 | 9 | [Scheduled simulation runs](#9-scheduled-simulation-runs) | Repo | Medium | Open, better after 2 |
-| 10 | [New York Harbor species](#10-new-york-harbor-species) | Research | Medium | Open |
+| 10 | [New York Harbor species](#10-new-york-harbor-species) | Research | Medium | Open, **next**, beside 2 |
 | 11 | [Sources for the Basque Country](#11-sources-for-the-basque-country) | Research | Small | Open |
 | 12 | [UK research](#12-uk-research) | Research | Small | Open |
 | 13 | [A salmon river in the Northwest](#13-a-salmon-river-in-the-northwest) | Research | Medium | Open |
 | 14 | [A place without deer](#14-a-place-without-deer) | Build | Large | Open after 2 |
+| 15 | [Mussels and their fish in the catalog](#15-mussels-and-their-fish-in-the-catalog) | Data | Small | Open |
+| 16 | [Keeping cats indoors](#16-keeping-cats-indoors) | Research | Small | Open |
+| 17 | [Links between documents](#17-links-between-documents) | Repo | Small | Open |
 
-**Why this order.** It follows the [plan of who does what](roadmap.md#next). 1 to 5 each make room for something that comes after, and 8 saves time on every pull request that follows. Take the others as they suit.
+**Why this order.** Start with 2 and 10, side by side: 2 guards every rule change after it, and 10 settles whether the oyster reef can be the next place, now that the [mussel river](knowledge/mussel-river.md#decision) is not ready for a full deck. Then 14 and 4, also side by side. The rest can be taken as they suit. 9 is better after 2.
+
+**Done:** 1 world overview ([#145](https://github.com/adrien59cadri/living-patch/pull/145)), 3 mussel river research ([#148](https://github.com/adrien59cadri/living-patch/pull/148)), 8 faster unit tests ([#147](https://github.com/adrien59cadri/living-patch/pull/147)). Numbers are not used again.
 
 **Being worked on elsewhere, so leave these files alone where you can**
 
 | Work, in this order | Files | State |
 |---|---|---|
-| Difficulty that no longer changes the deal | `game.ts`, `level.ts`, `decks.ts` | Next. Finished before task 14 begins |
-| Places that open as you go (step 4) | `MapPage.tsx`, `patches.ts` | After task 1 |
+| Places that open as you go (step 4) | `MapPage.tsx`, `WorldOverview.tsx`, `patches.ts` | Next |
 
 Except for task 14, a task that turns out to need a change to `game.ts` or a new `LONG_RULES` number should stop there. Say so in the pull request instead.
-
-## 1. World overview and resets
-
-**Goal.** See all regions together, and start one of them over without losing the others. It is described in the [roadmap](roadmap.md#next), with its acceptance check.
-
-**Build**
-- A page at `/play/world` with one card for each region: places started, chapters done, rivers free, and what is still a future idea. A card opens `/play/world/:region`, which is the map of today
-- "Restart this map" on a map, and "Restart the world" on the overview. Each names the places it clears and what stays
-- The way back in a patch becomes *Play › World › Eastern Pennsylvania* (`Crumbs.tsx`, `playPaths.ts`)
-
-**Watch out**
-- A Long game will be a [single patch](game-modes.md), so restarting a region clears only its Let them come games. Until step 3 of that plan is built, an old Long game may still help a neighbor
-- What is opened and learned is saved for all regions together (`WORLD_KEY` in `gameStorage.ts`). It needs to be told apart by region, without losing what players have
-- "2 of 5 places started" should come from the packs, so that a new region needs no code
-
-**Done when** the acceptance check in the roadmap passes as a browser test.
 
 ## 2. Fixed games to compare with
 
@@ -69,22 +54,6 @@ Except for task 14, a task that turns out to need a change to `game.ts` or a new
 - Don't change `game.ts`
 
 **Done when** a changed number in `game.ts`, tried and taken back, fails the test and names the turn.
-
-## 3. Mussel river research
-
-**Goal.** Decide whether the lower Schuylkill can be the next place on the map of Pennsylvania. It is second in [places](places.md#worth-a-game-of-their-own), after Tinicum, which is built. Research only, no species and no pack.
-
-The idea to test: mussels clear the water, clear water lets plants grow, plants shelter fish. Mussels need the right fish to carry their young, so fish come first.
-
-**Build** `docs/knowledge/mussel-river.md`, and one line for it in the [knowledge README](knowledge/README.md):
-- a source for each step of that chain, and what is only assumed. Does the water get clear enough for plants in a river, or only in a tank?
-- the species recorded in the tidal Schuylkill or lower Delaware, with date and source, and which are missing from `taxa.json`. The eastern elliptio is one that is
-- which fish carry the young of which mussel, each with its source
-- what the player would choose between, what goes wrong, and how it differs from Tinicum next door
-
-**Start with** the [species](../.claude/skills/species-research/SKILL.md) and [project](../.claude/skills/project-research/SKILL.md) research skills, and what [places](places.md#oysters-mussels-and-clams) already has.
-
-**Done when** it ends with build, not yet, or no, with the reason and the list of species and links to add.
 
 ## 4. Playable replays
 
@@ -144,29 +113,6 @@ The idea to test: mussels clear the water, clear water lets plants grow, plants 
 - Species in no deck show nothing
 
 **Done when** a browser test goes from a species to a map, and a page of a species in no deck is unchanged.
-
-## 8. Faster unit tests
-
-**Goal.** Shorter waits on each pull request. The job with lint, type-check, unit tests and build takes longer than the browser tests, and nearly all of that is the unit tests.
-
-**Measured in CI on pull request #144**
-
-| Job | Time | Longest step |
-|---|---|---|
-| Lint, type-check, test and build | 207 s | Unit tests 151 s. Lint 12, build 10, type-check 9 |
-| Browser tests | 147 s | The tests 95 s |
-| Pack data and tools | 19 s | |
-
-The slowest files, which play many games: `casualDaily` 48 s, `nativesOnly` 31 s, `campaign` 22 s, `gameVariety` 17 s, `game` 17 s, `hedges` 11 s, `decks` 11 s, `backyardWood` 10 s, `borer` 9 s. Files run side by side, so these add up to more than the step.
-
-**Try in this order, and measure each in CI**
-1. Give tests that need no page the `node` environment. All of them load `jsdom` now (`vitest.config.ts`)
-2. Profile `casualDaily` and `nativesOnly`. If the time goes into dealing or `buildIndexes`, make that faster or share it within a file. A faster deal helps players too, but every deal must stay the same
-3. Split the unit tests over two or three jobs (`vitest --shard`), and give lint, type-check and build a job of their own. Installing takes about 25 s in each job, so more jobs help less and less
-
-**Watch out**: the same tests must run, with the same number of games. No test is skipped, shortened or run less often. `deploy.yml` and the rules of the `main` branch may depend on the names of jobs.
-
-**Done when** the number of tests is the same before and after, and the longest job takes less than 2.5 minutes in two runs in a row. The pull request lists the times before and after.
 
 ## 9. Scheduled simulation runs
 
@@ -248,7 +194,7 @@ End with a ranking of the places and the reason for it.
 
 **Goal.** A place such as an oyster reef can be played without a herd. This is [P4.1](roadmap.md#generalize-ecological-mechanisms), steps 1 and 2. Read it first, as it lists the checks too.
 
-**Begin after** task 2, whose fixed games show whether anything changed, and after the change to difficulty.
+**Begin after** task 2, whose fixed games show whether anything changed.
 
 **Build, as two pull requests**
 1. `grazer` may be left out of a deck. Then there are no births, damage, warnings, actions, difficulty or chapter goals about a herd, also not in the quiet turns of chapter 4
@@ -259,3 +205,43 @@ End with a ranking of the places and the reason for it.
 **Watch out**: no game of today may change, so this needs no new `LONG_RULES`. Compare `SAMPLES=1 npm run --silent audit:simulation` before and after: it must be the same to the byte. No new balance and no new place here. What takes the place of deer in a chapter is a decision about the game: list the options in the pull request.
 
 **Done when** the fixed games are unchanged, a test deck without a grazer plays all four chapters without a word about deer, and one with deer plays as before.
+
+## 15. Mussels and their fish in the catalog
+
+**Goal.** Someone can read that a mussel needs a fish to raise its young. The [mussel river research](knowledge/mussel-river.md) found the sources, and suggests this as a first trial.
+
+**Build** entries for eastern elliptio, yellow lampmussel, white perch and yellow perch, and the link from the American eel, which is there already. Follow the [data rules](../pack-tools/.instructions.md) and the [species research skill](../.claude/skills/species-research/SKILL.md).
+
+**Watch out**
+- Put none of them in a deck. That changes the cards dealt, and is a decision about the game
+- The eel helps young mussels to grow up. It is not food, and grown mussels live without it. If no kind of link says that, propose one in the pull request
+- Leave out the alewife floater: the research could not confirm its fish
+
+**Done when** `npm run check` and `npm run check:online -- quotes --changed main` pass, the page of the elliptio names the eel and why, and the simulation audit is the same before and after.
+
+## 16. Keeping cats indoors
+
+**Goal.** Know what a neighborhood can do about cats, before it becomes an action in the game. The idea and its tone are in the [roadmap](roadmap.md#cats-and-community-action). Research only.
+
+**Build** `docs/knowledge/cats.md`, and one line for it in the [knowledge README](knowledge/README.md):
+- what cats in gardens catch in the eastern United States, by group, with how it was counted
+- what was tried (cats kept in, collars, enclosures, talks with neighbors) and by how much the catch or the birds changed
+- where sources disagree. Fewer animals caught is not yet more birds
+- which species of our decks are hit, using only links with a source
+
+**Watch out**: no harm to a cat is ever an answer here. Leave out what a source only claims about itself.
+
+**Done when** a reader can say what one action would be, what it costs people, and what may be promised for it.
+
+## 17. Links between documents
+
+**Goal.** A moved heading or renamed file is noticed at once. Pages get tidied often, and nothing checks what points to them.
+
+**Build** a script that reads every Markdown file and reports links to a file or heading that is not there. Run it from `npm run check`. Web links are out of scope.
+
+**Watch out**
+- Make headings into anchors as GitHub does, also with accents, dots and two headings of the same name
+- Leave `docs/archive/` out, or only warn about it
+- No new package if a few lines do it
+
+**Done when** it passes on `main`, takes less than 2 seconds, and a test shows that it finds a missing file and a missing heading.

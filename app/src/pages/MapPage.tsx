@@ -11,7 +11,7 @@ import { Crumbs } from '../components/game/Crumbs';
 import type { Help } from '../lib/game';
 import { StartPicker } from '../components/game/StartPicker';
 import { ACTION_STYLE } from '../components/game/actionStyle';
-import { builtLadders, corridorOf, madeCorridors, newSeed, openedStreams, readLearned, readLong, readPlace, saveLong } from '../lib/gameStorage';
+import { builtLadders, corridorOf, madeCorridors, newSeed, openedStreams, readLearned, readLong, readPlace, saveLong, worldLevel } from '../lib/gameStorage';
 import { connectedTo, crossers, MOST_WALKING, helpFrom, patchesOf, pathsNow, withRiver } from '../lib/patches';
 import type { Patch } from '../lib/patches';
 import { listed } from '../lib/points';
@@ -239,7 +239,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
   const isEmpty = isEmptyAt(place.id);
   /** Goes to the game there. With help or a start of its own, a new one begins, so only where nothing would be lost */
   const open = (id: string, help?: Help, start?: Start | null) => {
-    if (help || start) saveLong(`${id}/wild`, { seed: newSeed(start?.id, false, preferences.level), moves: [], rules: LONG_RULES, help: withRiver(help, id, drawn, opened, ladders) });
+    if (help || start) saveLong(`${id}/wild`, { seed: newSeed(start?.id, false, worldLevel() ?? preferences.level), moves: [], rules: LONG_RULES, help: withRiver(help, id, drawn, opened, ladders) });
     navigate(patchPath(deckOf(id)));
   };
   const helpersOf = (deck: Deck) => connectedTo(deck.id, paths, decks).flatMap(({ deck: other, by }) => {

@@ -69,3 +69,29 @@ test('restart one region, then the world, without erasing other saves or achieve
   expect(await firsts()).toEqual({});
   expect(await saves()).toEqual(before);
 });
+
+test('a world has one difficulty, until it is restarted', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  const saves = () => page.evaluate(() => JSON.parse(localStorage.getItem('living-patch-game-long-v1') ?? '{}'));
+  await page.goto('/#/play/world');
+  // A reload while the species are still loading cuts that off, which counts as an error
+  await expect(page.getByRole('link', { name: /^Eastern Pennsylvania/ })).toBeVisible();
+  await page.evaluate(() => {
+    localStorage.setItem('living-patch-game-guide', '{"done":true}');
+    localStorage.setItem('living-patch-game-long-v1', JSON.stringify({ 'meadow/wild': { game: { seed: 'long-hard-abcde', rules: 22, moves: [{ type: 'end' }] } } }));
+  });
+  await page.reload();
+  await expect(page.getByText('Difficulty: Hard')).toBeVisible();
+  // Settings says Usual, but a second place joins the same world
+  await page.goto('/#/play/world/northeast_pa/tinicum');
+  await page.getByRole('button', { name: 'New game' }).click();
+  await expect(page.getByText(/Hard, as in all of your world/)).toBeVisible();
+  await page.getByRole('button', { name: /New patch/ }).click();
+  await expect.poll(async () => (await saves())['tinicum/wild']?.game.seed).toMatch(/^long-hard-/);
+  await page.goto('/#/settings');
+  await expect(page.getByText(/Your world is Hard/)).toBeVisible();
+  await page.goto('/#/play/world');
+  await page.getByRole('button', { name: 'Restart the world' }).click();
+  await page.getByRole('button', { name: 'Confirm restart' }).click();
+  await expect(page.getByText(/^\S* ?Difficulty:/)).toHaveCount(0);
+});

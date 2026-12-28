@@ -195,11 +195,25 @@ The numbers are guesses. What a bot made of them is in the [roadmap](roadmap.md)
 ## How hard a long game is
 Chosen in Settings for new long games (`lib/level.ts`), and part of the seed (`long-hard-…`), so each game keeps its own. It changes how fast trouble comes, and never the cards or what a chapter asks.
 
-| | Deer breed | Something new invades | Species a bot lost in 45 turns of "Let them come" (deer speed alone) |
-|---|---|---|---|
-| Gentle | half as fast | every 9 turns | 21 |
-| Usual | | every 6 turns | 24 |
-| Hard | twice as fast | every 4 turns | 37 |
+- **The same cards at every level** (rules 22, `dealOf`). Before, the level was part of what the cards were drawn from, so another level was also another game
+- **One level for a whole world** (`worldLevel`): that of its first patch, until the world is restarted. So scores and the order of places compare. A single patch takes the level in Settings
+
+| | Deer breed | Something new invades |
+|---|---|---|
+| Gentle | half as fast | every 9 turns |
+| Usual | | every 6 turns |
+| Hard | half again as fast | every 3 turns |
+
+**Measured** with a bot that looks after the land, on the same 18 deals at each level, 60 turns, usual pace:
+
+| | Let them come: past chapter 1 | Turn it ended | Chapters | Points | Long game: past chapter 1 | Chapters | Points |
+|---|---|---|---|---|---|---|---|
+| Gentle | 18 of 18 | 18 | 3.9 | 567 | 18 of 18 | 3.5 | 608 |
+| Usual | 18 of 18 | 19 | 3.9 | 557 | 18 of 18 | 3.3 | 619 |
+| Hard | 15 of 18 | 26 | 2.4 | 501 | 16 of 18 | 2.4 | 587 |
+
+- **Why Hard changed in rules 22**: deer bred twice as fast, and from four deer on that is more than a yearly hunt takes. In Let them come no Hard game got past chapter 1. More invaders make it hard in a way the player can answer
+- **Gentle hardly differs from Usual for a careful player.** It forgives one who forgets the deer. Whether that is enough is a question for players
 
 Setbacks come as often at every level, since chapters ask to get through them. Daily patches are the same for everyone.
 
