@@ -25226,6 +25226,81 @@
         "author": "USFWS Mountain Prairie",
         "source_url": "https://en.wikipedia.org/wiki/Perca_flavescens"
       }
+    },
+    {
+      "id": "fish_naked-goby",
+      "common_name": "Naked Goby",
+      "latin_name": "Gobiosoma bosc",
+      "form": "fish",
+      "functional_description": "A tiny fish that hides in crevices. A male can guard a nest inside an empty oyster shell.",
+      "habitat": [
+        "estuary"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Captured_naked_goby.jpg",
+        "author": "Niclan7",
+        "source_url": "https://en.wikipedia.org/wiki/Gobiosoma_bosc"
+      }
+    },
+    {
+      "id": "fish_atlantic-silverside",
+      "common_name": "Atlantic Silverside",
+      "latin_name": "Menidia menidia",
+      "form": "fish",
+      "functional_description": "A schooling fish with a bright stripe. It eats small invertebrates and algae and is prey for striped bass.",
+      "habitat": [
+        "estuary"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Menidia_menidia_RR_08-11-19_0545_%2848555459552%29.jpg",
+        "author": "Smithsonian Environmental Research Center",
+        "source_url": "https://en.wikipedia.org/wiki/Menidia_menidia"
+      }
+    },
+    {
+      "id": "fish_bay-anchovy",
+      "common_name": "Bay Anchovy",
+      "latin_name": "Anchoa mitchilli",
+      "form": "fish",
+      "functional_description": "A small schooling fish that feeds on plankton and is eaten by striped bass.",
+      "habitat": [
+        "estuary"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Anchoa_mitchilli_SERC_121520_0193.jpg",
+        "author": "Smithsonian Environmental Research Center",
+        "source_url": "https://en.wikipedia.org/wiki/Anchoa_mitchilli"
+      }
+    },
+    {
+      "id": "fish_winter-flounder",
+      "common_name": "Winter Flounder",
+      "latin_name": "Pseudopleuronectes americanus",
+      "form": "fish",
+      "functional_description": "A flatfish that feeds on small animals on the bottom.",
+      "habitat": [
+        "estuary"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Pseudopleuronectes_americanus.jpg",
+        "author": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Pseudopleuronectes_americanus"
+      }
+    },
+    {
+      "id": "invertebrate_eastern-mud-snail",
+      "common_name": "Eastern Mud Snail",
+      "latin_name": "Ilyanassa obsoleta",
+      "form": "mollusk",
+      "functional_description": "A scavenger on tidal mud. It also grazes microscopic algae at the surface.",
+      "habitat": [
+        "estuary"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Ilyanassa_obsoleta_001.jpg",
+        "author": "Naturalis Biodiversity Center",
+        "source_url": "https://en.wikipedia.org/wiki/Ilyanassa_obsoleta"
+      }
     }
   ]
 }
