@@ -66,10 +66,10 @@ export interface MissionProps {
   end: (state: GameState) => ReactNode;
 }
 
-interface Props { board: Board; goal: Goal | null; shelf: Shelf; place: string; mode: Mode; connected?: Deck[]; mission?: MissionProps }
+interface Props { region?: string; board: Board; goal: Goal | null; shelf: Shelf; place: string; mode: Mode; connected?: Deck[]; mission?: MissionProps }
 
 /** Without a goal it is a long game, which has no stars and no end. */
-export function Game({ board, goal, shelf, place, mode, connected = [], mission }: Props) {
+export function Game({ region, board, goal, shelf, place, mode, connected = [], mission }: Props) {
   const [line, setLine] = useState<Timeline>(() => timelineOf(board, shelf.read()) ?? timelineOf(board, [])!);
   // While watching, the game is played back and can't be changed. `from` is where to return to
   const [watching, setWatching] = useState<{ from: number; playing: boolean } | null>(null);
@@ -112,8 +112,8 @@ export function Game({ board, goal, shelf, place, mode, connected = [], mission 
 
   // What was learned here stays learned for the whole map. Not while watching, as that is the past
   useEffect(() => {
-    if (!watching) saveLearned(learnedIn(board, state));
-  }, [board, state, watching]);
+    if (!watching && region && mode === 'wild') saveLearned(region, learnedIn(board, state));
+  }, [board, state, watching, region, mode]);
 
   // Once play starts, give the space above the score to the web
   const started = last !== null;
@@ -212,7 +212,7 @@ export function Game({ board, goal, shelf, place, mode, connected = [], mission 
       <Growing board={board} state={state} onRead={setReading} />
       <Nearby board={board} state={state} onRead={setReading} />
       <Settling board={board} state={state} before={latest && line.moves[line.at - 1]?.type === 'end' ? line.states[line.at - 1] : undefined} onRead={setReading} />
-      {!over && <fieldset disabled={!!watching} className="min-w-0"><Land board={board} state={state} onMove={move} isConnected={connected.length > 0} world={{ opened: openedStreams(), ladders: builtLadders(), joined: connected.filter(d => madeCorridors().includes(corridorOf(place, d.id))).map(d => d.id), played: playedPlaces(), learned: readLearned() }} /></fieldset>}
+      {!over && <fieldset disabled={!!watching} className="min-w-0"><Land board={board} state={state} onMove={move} isConnected={connected.length > 0} world={{ opened: openedStreams(), ladders: builtLadders(), joined: connected.filter(d => madeCorridors().includes(corridorOf(place, d.id))).map(d => d.id), played: playedPlaces(), learned: region ? readLearned(region) : [] }} /></fieldset>}
       <div ref={web} className="scroll-mt-28">
         {view === 'web'
           ? <WebView board={board} state={state} fresh={last?.fresh ?? null} selected={shown} onSelect={setSelected} lit={litMarks} points={earned} />

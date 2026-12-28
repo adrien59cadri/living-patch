@@ -110,16 +110,14 @@ The menu is shipped: single patches, the world and the story are apart, each wit
 
 ### World overview and reset controls
 
-Prioritize this before adding another playable region. Today the map shows one region at a time, but **Start the map over** calls [clearLong](../app/src/lib/gameStorage.ts) and clears long games and map progress across every region. First, make the global scope explicit in the button and confirmation, even if regional resets ship later.
+Built in [#145](https://github.com/adrien59cadri/living-patch/pull/145). Follow **Play → World overview → regional map → patch**. At `#/play/world` each enabled map shows its started places, completed chapters, distinct species, points, rivers and future ideas. The combined current score counts Let them come patches past chapter one. Achievements keep historical bests separately.
 
-Propose a **World → regional map → patch** hierarchy. At `#/play/world`, show all regions together. Each region should open its map and show active patches, completed chapters, biodiversity, restoration score and progress on connections. Show the combined current world score, link to restoration achievements and label future regions separately. Keep historical bests distinct from current progress.
-
-| Action | Where | Intended effect |
+| Action | Where | Effect |
 |---|---|---|
 | Restart this patch | Long game → New game | Replay the same starting deal in the current mode. |
 | New patch | Long game → New game | Replace that game with a fresh deal. |
 | Restart map | Regional map | Clear the world games, connections and learning for the named region only. Preserve every other region. A Long game is a [single patch](game-modes.md), so it is restarted on its own page. |
-| Restart world | World overview | Clear the world games of every region, corridors, stream openings, ladders and map learning. |
+| Restart world | World overview | Clear the world games of every region, including disabled maps, along with corridors, stream openings, ladders and map learning. |
 | Clear achievements | Settings | Clear recorded high scores and firsts while keeping all playable progress. |
 
 Before confirming a reset, name the affected places and explain what stays. Preserve daily games, campaigns and the Life List throughout. Only Settings clears achievements.

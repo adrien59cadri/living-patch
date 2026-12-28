@@ -21,5 +21,5 @@ test('a species and the volunteers in a topic lead to the same page', async ({ p
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   // Leaving it works too
   await page.getByRole('link', { name: 'Map of places' }).click();
-  await expect(page.getByRole('heading', { name: 'Map of places' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Your world' })).toBeVisible();
 });

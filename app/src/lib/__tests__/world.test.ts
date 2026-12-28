@@ -5,7 +5,7 @@ import { shortCodeIn, shortLogOf } from '../debugLog';
 import { longGameIn, wildGameIn } from '../decks';
 import { LADDER_COST, OPEN_COST, SHARE_COST, STOCK_PLANTS, canDo, comersOf, costOf, countOf, nearbyOf, play, priceOf, startGame } from '../game';
 import type { GameState, Move } from '../game';
-import { clearLong, openedStreams, builtLadders, saveLong } from '../gameStorage';
+import { builtLadders, madeCorridors, openedStreams, playedPlaces, readLearned, readLong, restartWorld, saveLearned, saveLong } from '../gameStorage';
 import { MOST_STOCK, crossers, helpFrom, pathsNow, withRiver } from '../patches';
 
 const { species, symbiosis, decks, paths, speciesById } = buildIndexes([basePack]);
@@ -95,7 +95,7 @@ describe('opening a blocked stream', () => {
     saveLong('pennypack', { seed: 'a', moves });
     saveLong('pennypack', { seed: 'b', moves: [] });
     expect(openedStreams()).toEqual(['tinicum']);
-    clearLong();
+    restartWorld();
     expect(openedStreams()).toEqual([]);
   });
 
@@ -117,7 +117,7 @@ describe('opening a blocked stream', () => {
     expect([openedStreams(), builtLadders()]).toEqual([[], ['backyard_wood']]);
     saveLong('pennypack', { seed: 'b', moves: [] });
     expect(builtLadders()).toEqual(['backyard_wood']);
-    clearLong();
+    restartWorld();
     expect(builtLadders()).toEqual([]);
   });
 
@@ -127,5 +127,47 @@ describe('opening a blocked stream', () => {
     const code = { place: 'backyard_wood', mode: 'long' as const, seed: 'a', rules: next.rules!, help, moves: [{ type: 'end' }] as Move[] };
     const end = play(next, startGame(next), { type: 'end' });
     expect(shortCodeIn(shortLogOf(next, end, code), () => next)).toEqual(code);
+  });
+});
+
+describe('regional resets', () => {
+  beforeEach(() => localStorage.clear());
+
+  it('inherits unscoped lessons without clearing another region or its connections', () => {
+    localStorage.setItem('living-patch-game-world-v1', JSON.stringify({
+      learned: ['fish'], opened: ['tinicum', 'elorn'], ladders: ['backyard_wood', 'elorn'],
+      played: ['meadow', 'elorn'], corridors: ['meadow|pennypack', 'elorn|other'],
+    }));
+    const game = { seed: 'long-keep', moves: [{ type: 'end' } as Move] };
+    saveLong('elorn/wild', game);
+    saveLong('meadow/wild', game);
+    expect(readLearned('northeast_pa')).toEqual(['fish']);
+    saveLearned('northeast_pa', ['seed']);
+    expect(readLearned('france')).toEqual(['fish']);
+    restartWorld({ region: 'northeast_pa', places: decks.map(d => d.id) });
+    expect(readLong('elorn/wild')).toEqual(game);
+    expect(readLong('meadow/wild')).toBeNull();
+    expect(readLearned('northeast_pa')).toEqual([]);
+    expect(readLearned('france')).toEqual(['fish']);
+    expect(openedStreams()).toEqual(['elorn']);
+    expect(builtLadders()).toEqual(['elorn']);
+    expect(playedPlaces()).toEqual(['elorn']);
+    expect(madeCorridors()).toEqual(['elorn|other']);
+    restartWorld();
+    expect(readLearned('france')).toEqual([]);
+    expect(readLong('elorn/wild')).toBeNull();
+    expect(madeCorridors()).toEqual([]);
+  });
+
+  it('leaves a standalone game playable without restoring old connections on replacement', () => {
+    const game = { seed: 'long-map', moves: [{ type: 'open', id: 'tinicum' } as Move] };
+    saveLong('pennypack', game);
+    restartWorld({ region: 'northeast_pa', places: decks.map(d => d.id) });
+    expect(readLong('pennypack')).toEqual(game);
+    expect(openedStreams()).toEqual([]);
+    saveLong('pennypack', { ...game, moves: [...game.moves, { type: 'ladder', id: 'backyard_wood' }] });
+    saveLong('pennypack', { seed: 'long-another', moves: [] });
+    expect(openedStreams()).toEqual([]);
+    expect(builtLadders()).toEqual(['backyard_wood']);
   });
 });

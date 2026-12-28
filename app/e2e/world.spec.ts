@@ -1,0 +1,68 @@
+import helper from './helper-game.json' with { type: 'json' };
+import { test, expect } from './fixtures';
+
+test('restart one region, then the world, without erasing other saves or achievements', async ({ page }) => {
+  test.setTimeout(30000);
+  await page.setViewportSize({ width: 360, height: 740 });
+  const button = (name: string | RegExp) => page.getByRole('button', { name });
+  const link = (name: string | RegExp) => page.getByRole('link', { name });
+  const saves = () => page.evaluate(() => JSON.parse(localStorage.getItem('living-patch-game-long-v1') ?? '{}'));
+  const firsts = () => page.evaluate(() => JSON.parse(localStorage.getItem('living-patch-records-v1') ?? '{}').firsts);
+  await page.goto('/#/play/world');
+  await button(/Add the map of France/).click();
+  await expect(link(/^France/)).toBeVisible();
+  await page.evaluate(games => {
+    localStorage.setItem('living-patch-game-guide', '{"done":true}');
+    localStorage.setItem('living-patch-game-long-v1', JSON.stringify({
+      ...games, meadow: { game: { seed: 'long-own', rules: 20, moves: [{ type: 'end' }] } },
+    }));
+  }, helper);
+  await link(/^France/).click();
+  await button(/Élorn valley/).first().click();
+  await button('End turn').click();
+  await link('World').click();
+  await expect(link(/^France/)).toContainText('1 of 1 place started');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  await link(/^Eastern Pennsylvania/).click();
+  await button(/^Pennypack Creek valley/).first().click();
+  await button(/Take out old mill dams/i).click();
+  await link('World').click();
+  await expect(link(/^Eastern Pennsylvania/)).toContainText('1 of 2 rivers free');
+  await expect(link(/^Eastern Pennsylvania/)).toContainText('2 chapters done');
+  const before = await saves();
+  expect((await firsts()).open).toBeTruthy();
+  await link(/^Eastern Pennsylvania/).click();
+  await button('Restart this map').click();
+  await expect(page.getByRole('alert')).toContainText('Pennypack Creek valley');
+  await expect(page.getByRole('alert')).not.toContainText('Élorn');
+  await button('Keep my patches').click();
+  expect(await saves()).toEqual(before);
+  await button('Restart this map').click();
+  await button('Confirm restart').click();
+  await page.reload();
+  await expect(page.getByText(/Rivers reconnected: 0 of 2/)).toBeVisible();
+  await link('World').click();
+  await expect(link(/^Eastern Pennsylvania/)).toContainText('0 of 5 places started');
+  await link(/^France/).click();
+  await button(/Élorn valley/).first().click();
+  await expect(page.getByText(/Chapter 1 · Turn 2\b/).first()).toBeVisible();
+  expect((await saves())['elorn/wild']).toEqual(before['elorn/wild']);
+  await link('World').click();
+  await button('Restart the world').click();
+  await expect(page.getByRole('alert')).toContainText('Élorn valley');
+  await button('Confirm restart').click();
+  await page.reload();
+  await expect(link(/^France/)).toContainText('0 of 1 place started');
+  await expect(link(/^Eastern Pennsylvania/)).toContainText('0 of 5 places started');
+  expect((await saves()).meadow.game).toEqual(before.meadow.game);
+  expect((await firsts()).open).toBeTruthy();
+
+  // Clearing records alone leaves both active games intact.
+  await page.evaluate(g => localStorage.setItem('living-patch-game-long-v1', JSON.stringify(g)), before);
+  await page.goto('/#/settings');
+  await page.getByRole('region', { name: 'Game', exact: true }).getByRole('button', { name: 'Clear…' }).click();
+  await button('Clear achievements').click();
+  await expect(page.getByText('Cleared.')).toBeVisible();
+  expect(await firsts()).toEqual({});
+  expect(await saves()).toEqual(before);
+});

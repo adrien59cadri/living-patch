@@ -36,9 +36,11 @@ Browser storage holds user data. The [service worker](../app/service-worker.js) 
 | Life List | [Life List store](../app/src/stores/lifeList.ts) persists entries and sightings. [Settings](../app/src/pages/SettingsPage.tsx) exports and replaces those collections independently of games. |
 | Daily and practice | [gameStorage.ts](../app/src/lib/gameStorage.ts) scopes progress to the day and moves to the seed. Best scores are stored separately. |
 | Long games | Each place has separate slots for standard play and Let them come (`placeId/wild`). Restart keeps the deal and starting help. Starting another game replaces the slot. |
-| Map | Current moves and retained world state determine open streams and corridors. Undo can reverse an active game's work. Learned actions persist across games. |
+| Map | Current moves and retained world state determine open streams and corridors. Undo can reverse an active game's work. Lessons persist by region. |
 | Achievements | [recordStore.ts](../app/src/lib/recordStore.ts) keeps high scores and firsts. Starting a patch or the map over leaves them. Only Settings clears them. It must not import `game.ts`. What earns them is in `records.ts`. |
 | Campaign | `CampaignSave` holds its own per-place games, mission progress, choices and undo boundary. Keep step and choice IDs stable and append events to `EVENT_IDS` in [campaign-events.ts](../pack-tools/lib/campaign-events.ts). |
+
+[World resets](../app/src/lib/gameStorage.ts) remove only `/wild` games. A regional reset filters retained connections and visits by the pack’s place IDs. It overrides legacy shared lessons with an empty regional list. Other regions inherit the original lessons until they write their own. The world reset also covers disabled packs. A standalone game keeps its moves and starting help. Its slot records `countedFrom` so pre-reset moves cannot silently restore cleared connections. A regional restart advances only that region’s score history.
 
 See [Life List behavior](life-list.md) for badge calculations, viewing and backup limitations.
 

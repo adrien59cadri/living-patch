@@ -94,7 +94,7 @@ export interface LongGame {
 }
 /** Another deal of cards. `start` is one of the ways a game can begin in that place (`startOf`) */
 export const newSeed = (start?: string, isSlow = false, level: Level = 'usual') => `${isSlow ? SLOW_SEED : 'long-'}${levelMark(level)}${Math.random().toString(36).slice(2, 7)}${start ? `~${start}` : ''}`;
-const longGames = () => read(LONG_KEY) as Record<string, { game?: LongGame; best?: number }>;
+const longGames = () => read(LONG_KEY) as Record<string, { game?: LongGame; best?: number; countedFrom?: number }>;
 
 export const readLong = (place: string): LongGame | null => {
   const game = longGames()[place]?.game;
@@ -102,7 +102,7 @@ export const readLong = (place: string): LongGame | null => {
 };
 const WORLD_KEY = 'living-patch-game-world-v1';
 /** What is kept for the whole map: streams opened, ladders and corridors made by games that are gone, and what the player has learned */
-type World = 'opened' | 'ladders' | 'corridors' | 'learned' | 'played';
+type World = 'opened' | 'ladders' | 'corridors' | 'learned' | 'played' | `learned:${string}`;
 const worldNow = (what: World): string[] => { const kept = read(WORLD_KEY)[what]; return Array.isArray(kept) ? kept : []; };
 const addToWorld = (what: World, ids: string[]) => {
   const all = new Set([...worldNow(what), ...ids]);
@@ -110,23 +110,39 @@ const addToWorld = (what: World, ids: string[]) => {
 };
 /** A corridor between two places, the same from either side */
 export const corridorOf = (a: string, b: string) => [a, b].sort().join('|');
-const placeOf = (shelf: string) => shelf.replace('/wild', '');
-const madeIn = (game: LongGame | null, type: 'open' | 'ladder'): string[] => (game?.moves ?? []).flatMap(m => (m.type === type ? [m.id] : []));
-const corridorsIn = (shelf: string, game: LongGame | null): string[] => (game?.moves ?? []).flatMap(m => (m.type === 'corridor' ? [corridorOf(placeOf(shelf), m.id)] : []));
-/** The places a stream was opened to. Taken from the moves of each game, so that undoing one closes it again */
-export const openedStreams = (): string[] => [...new Set([...worldNow('opened'), ...Object.keys(longGames()).flatMap(shelf => madeIn(readLong(shelf), 'open'))])];
-/** The places a ladder leads to, whether or not the stream was opened since */
-export const builtLadders = (): string[] => [...new Set([...worldNow('ladders'), ...Object.keys(longGames()).flatMap(shelf => madeIn(readLong(shelf), 'ladder'))])];
-/** The wildlife corridors, each named by the two places it joins (`corridorOf`). Undoing takes one away too */
-export const madeCorridors = (): string[] => [...new Set([...worldNow('corridors'), ...Object.keys(longGames()).flatMap(shelf => corridorsIn(shelf, readLong(shelf)))])];
-/** The places where a long game was begun, now or before. Nothing leads to a place the player has not seen */
-export const playedPlaces = (): string[] => [...new Set([...worldNow('played'), ...Object.keys(longGames()).filter(shelf => readLong(shelf)?.moves.length).map(placeOf)])];
-/** What the player has learned by doing. It stays learned, whatever becomes of the patch */
-export const readLearned = (): LearnId[] => worldNow('learned') as LearnId[];
-export const saveLearned = (ids: LearnId[]) => addToWorld('learned', ids);
+const placeOf = (shelf: string) => shelf.replace(/\/wild$/, '');
+const madeIn = (game: LongGame, type: 'open' | 'ladder'): string[] => game.moves.flatMap(m => (m.type === type ? [m.id] : []));
+const corridorsIn = (shelf: string, game: LongGame): string[] => game.moves.flatMap(m => (m.type === 'corridor' ? [corridorOf(placeOf(shelf), m.id)] : []));
+// Older single-patch games could build connections. A reset must not replay
+// those moves into the fresh map or alter the saved game itself.
+function contributions(get: (shelf: string, game: LongGame) => string[]): string[] {
+  return Object.entries(longGames()).flatMap(([shelf, entry]) => {
+    const game = entry?.game;
+    return game && Array.isArray(game.moves) ? get(shelf, { ...game, moves: game.moves.slice(entry.countedFrom ?? 0) }) : [];
+  });
+}
+
+const combined = (key: World, current: string[]) => [...new Set([...worldNow(key), ...current])];
+export const openedStreams = () => combined('opened', contributions((_, game) => madeIn(game, 'open')));
+export const builtLadders = () => combined('ladders', contributions((_, game) => madeIn(game, 'ladder')));
+export const madeCorridors = () => combined('corridors', contributions(corridorsIn));
+export const playedPlaces = () => combined('played', contributions((shelf, game) => game.moves.length ? [placeOf(shelf)] : []));
+
+// Old lessons had no location. Each region inherits them until it saves or resets its own list.
+const lessonsKey = (region: string) => `learned:${region}` as const;
+export const readLearned = (region: string): LearnId[] => {
+  const key = lessonsKey(region);
+  return worldNow(key in read(WORLD_KEY) ? key : 'learned') as LearnId[];
+};
+export function saveLearned(region: string, ids: LearnId[]) {
+  const previous = readLearned(region);
+  const learned = new Set([...previous, ...ids]);
+  if (learned.size > previous.length) write(WORLD_KEY, { ...read(WORLD_KEY), [lessonsKey(region)]: [...learned] });
+}
 
 /** The game goes, but what it did for the whole map stays */
 function keepForWorld(place: string, game: LongGame) {
+  game = { ...game, moves: game.moves.slice(longGames()[place]?.countedFrom ?? 0) };
   if (game.moves.length > 0) addToWorld('played', [placeOf(place)]);
   addToWorld('opened', madeIn(game, 'open'));
   addToWorld('ladders', madeIn(game, 'ladder'));
@@ -143,7 +159,10 @@ export function restartLong(place: string) {
 export function saveLong(place: string, game: LongGame) {
   const last = readLong(place);
   if (last && last.seed !== game.seed) keepForWorld(place, last);
-  write(LONG_KEY, { ...longGames(), [place]: { ...longGames()[place], game } });
+  const games = longGames();
+  const previous = games[place];
+  const countedFrom = last?.seed === game.seed ? Math.min(previous?.countedFrom ?? 0, game.moves.length) : 0;
+  write(LONG_KEY, { ...games, [place]: { ...previous, game, countedFrom: countedFrom || undefined } });
 }
 /** The most wishes that came true in one long game */
 export const readLongBest = (place: string): number => Number(longGames()[place]?.best) || 0;
@@ -154,12 +173,33 @@ export function saveLongBest(place: string, wishes: number): number {
 }
 
 /** The shelves with a long game on them that was begun */
-export const startedLong = (): string[] => Object.keys(longGames()).filter(shelf => readLong(shelf)?.moves.length);
-/** Starts the whole map over: every long game goes, with all that was done for the map and learned. Records and daily games stay */
-export function clearLong() {
-  if (startedLong().length > 0) nextMap();
-  write(WORLD_KEY, {});
-  write(LONG_KEY, Object.fromEntries(Object.entries(longGames()).flatMap(([shelf, { best }]) => (best ? [[shelf, { best }]] : []))));
+export const startedLong = (): string[] => Object.entries(longGames()).flatMap(([id, entry]) => entry?.game?.moves?.length ? [id] : []);
+export const worldPlaces = () => Object.entries(longGames()).flatMap(([id, entry]) =>
+  id.endsWith('/wild') && entry?.game ? [placeOf(id)] : []);
+
+export interface MapScope { region: string; places: string[] }
+
+/** An omitted scope includes disabled packs. Standalone games and personal records survive both resets. */
+export function restartWorld(scope?: MapScope) {
+  const games = longGames();
+  const includes = (id: string) => !scope || scope.places.includes(id);
+  if (worldPlaces().some(includes)) nextMap(scope?.region);
+  for (const [shelf, entry] of Object.entries(games)) {
+    if (!entry || !includes(placeOf(shelf))) continue;
+    if (shelf.endsWith('/wild')) {
+      if (entry.best) games[shelf] = { best: entry.best };
+      else delete games[shelf];
+    } else if (entry.game?.moves?.length) entry.countedFrom = entry.game.moves.length;
+  }
+  write(LONG_KEY, games);
+  write(WORLD_KEY, scope ? {
+    ...read(WORLD_KEY),
+    [lessonsKey(scope.region)]: [],
+    played: worldNow('played').filter(id => !includes(id)),
+    opened: worldNow('opened').filter(id => !includes(id)),
+    ladders: worldNow('ladders').filter(id => !includes(id)),
+    corridors: worldNow('corridors').filter(pair => !pair.split('|').some(includes)),
+  } : {});
 }
 
 const CAMPAIGN_KEY = 'living-patch-game-campaign-v1';

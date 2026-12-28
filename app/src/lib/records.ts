@@ -60,12 +60,12 @@ export function savePatchRecord(board: Board, state: GameState, place: string, n
   save({ ...records, patches: kept });
 }
 
-/** Keeps the score of a whole map: the points of its patches, the best one of each place */
+/** Keeps the score of a whole map: the points of its patches, the current Let them come game in each place */
 export function saveMapRecord(region: string, patches: { board: Board; state: GameState }[], rules: number, now = new Date()) {
   if (patches.length === 0) return;
   const records = readRecords();
   const one: MapRecord = {
-    map: `${region}/${records.map}`, points: patches.reduce((sum, { board, state }) => sum + totalOf(board, state), 0),
+    map: `${region}/${records.regionMaps?.[region] ?? records.map}`, points: patches.reduce((sum, { board, state }) => sum + totalOf(board, state), 0),
     species: new Set(patches.flatMap(p => p.state.patch)).size, places: patches.length, rules, day: dayOf(now),
   };
   const maps = withBest(records.maps, one, other => other.map === one.map);

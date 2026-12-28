@@ -10,8 +10,8 @@ test('achievements outlive the map, and only Settings clears them', async ({ pag
   await page.evaluate(games => localStorage.setItem('living-patch-game-long-v1', games), JSON.stringify(helper));
   await page.goto('/#/play/map');
   await page.reload();
-  await page.getByRole('button', { name: 'Start the map over' }).click();
-  await page.getByRole('button', { name: 'Start the whole map over' }).click();
+  await page.getByRole('button', { name: 'Restart this map' }).click();
+  await page.getByRole('button', { name: 'Confirm restart' }).click();
   await page.getByRole('link', { name: 'Achievements' }).click();
   await expect(page.getByRole('region', { name: 'Best patches' })).toContainText('Pennypack Creek valley');
   await expect(page.getByRole('region', { name: 'Best maps' })).toContainText('1 place');

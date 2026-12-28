@@ -9,7 +9,7 @@ import { firstsIn, saveFirsts, savePatchRecord } from '../lib/records';
 import { longGameIn, puzzleIn, wildGameIn } from '../lib/decks';
 import type { Mode } from '../lib/gameStorage';
 import { connectedTo, helpFrom, patchesOf, pathsNow, withRiver } from '../lib/patches';
-import { PRACTICE, TODAY, WORLD, longPath, mapPath } from '../lib/playPaths';
+import { PRACTICE, TODAY, WORLD, longPath, worldTrail } from '../lib/playPaths';
 import { realPlace } from '../lib/realLife';
 import type { Deck } from '../types';
 import { getCommonName } from '../lib/labels';
@@ -141,7 +141,7 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
   return (
     <div className="space-y-4">
       <div>
-        <Crumbs trail={mode === 'wild' && place ? [[`Map of ${REGIONS[place.region].label}`, mapPath(place.region)]] : []} />
+        <Crumbs trail={mode === 'wild' && place ? worldTrail(place.region, REGIONS[place.region].label) : []} />
         <h1 className="text-2xl font-bold text-stone-800">{isGuided ? 'Your first patch' : mode === 'wild' && place ? place.name : isLong ? 'Long game' : isPractice ? 'Practice' : "Today's patch"}</h1>
         <p className="text-sm text-stone-600 mt-1">
           {mode === 'wild' && !isGuided ? 'Care for the land, and animals come by themselves. What you do here helps the rest of your world.' : 'Add species that depend on each other. The longer the food chain, the more points.'}
@@ -151,7 +151,7 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
       </div>
       {!isGuided && longBoard && <NewGame key={shelfId} canBeSlow={preferences.betaSlow} level={preferences.level} onStart={startLong} onRestart={restart} starts={place.starts} offers={offers} brought={place && withRiver(undefined, place.id, paths, openedStreams(), builtLadders())?.brought} nameOf={id => getCommonName(speciesById.get(id)?.common_name) ?? id} />}
       {isGuided ? <Guide board={guide} onDone={endGuide} next={isLong ? 'Go to your patch' : "Play today's patch"} />
-        : longBoard ? <Game key={`${mode}/${longBoard.seed}/${run}`} board={longBoard} goal={null} shelf={longShelf(longBoard, shelfId)} place={place.id} mode={mode} connected={connected.map(c => c.deck)} />
+        : longBoard ? <Game key={`${mode}/${longBoard.seed}/${run}`} board={longBoard} goal={null} region={place.region} shelf={longShelf(longBoard, shelfId)} place={place.id} mode={mode} connected={connected.map(c => c.deck)} />
         : puzzle ? <Game key={puzzle.board.seed} board={puzzle.board} goal={puzzle.goal} shelf={shelfOfDay(puzzle.board, today)} place={place.id} mode={mode} /> : (
         <p className="py-8 text-center text-sm text-stone-500">
           The game needs more species. Turn on the 0-base pack in Settings.

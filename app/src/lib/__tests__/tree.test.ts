@@ -5,7 +5,7 @@ import { shortCodeIn, shortLogOf } from '../debugLog';
 import { longGameIn, wildGameIn } from '../decks';
 import { CORRIDOR_COST, canDo, comersOf, play, priceOf, startGame, wayOf } from '../game';
 import type { GameState, Move } from '../game';
-import { clearLong, corridorOf, madeCorridors, openedStreams, readLearned, readLong, restartLong, saveLearned, saveLong } from '../gameStorage';
+import { restartWorld, corridorOf, madeCorridors, openedStreams, readLearned, readLong, restartLong, saveLearned, saveLong } from '../gameStorage';
 import { MOST_COMING, MOST_WALKING, connectedTo, crossers, helpFrom, pathsNow } from '../patches';
 import { TREE, learnedIn, stillToLearn } from '../tree';
 
@@ -75,7 +75,7 @@ describe('a wildlife corridor', () => {
     saveLong('meadow/wild', { seed: 'b', moves: [] });
     expect(madeCorridors()).toEqual(['meadow|pennypack']);
     expect(openedStreams()).toEqual(['tinicum']);
-    clearLong();
+    restartWorld();
     expect(madeCorridors()).toEqual([]);
   });
 
@@ -112,13 +112,13 @@ describe('the tree', () => {
   });
 
   it('keeps what was learned, also next to an opened stream, until the map is started over', () => {
-    saveLearned(['seed']);
+    saveLearned('northeast_pa', ['seed']);
     saveLong('pennypack', { seed: 'a', moves: [{ type: 'open', id: 'tinicum' }] });
     saveLong('pennypack', { seed: 'b', moves: [] });
-    saveLearned(['fish', 'seed']);
-    expect(readLearned()).toEqual(['seed', 'fish']);
+    saveLearned('northeast_pa', ['fish', 'seed']);
+    expect(readLearned('northeast_pa')).toEqual(['seed', 'fish']);
     expect(openedStreams()).toEqual(['tinicum']);
-    clearLong();
-    expect(readLearned()).toEqual([]);
+    restartWorld();
+    expect(readLearned('northeast_pa')).toEqual([]);
   });
 });
