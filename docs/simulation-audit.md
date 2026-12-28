@@ -80,3 +80,16 @@ Node 26.10.0, local milliseconds per call, median / 95th percentile of 50 ten-ca
 | 200 | 0.258 / 0.276 | 0.058 / 0.066 | 0.129 / 0.146 |
 
 No immediate reason to optimize these sparse turns. Profile dense real webs and UI work on a phone before setting a performance budget.
+
+## Weekly comparison
+
+[Weekly simulation](../.github/workflows/simulation.yml) runs on Mondays and by hand. It reads the last successful main artifact or the [initial baseline](../app/sim/audit/baseline.json). Download the new simulation artifact for all 42 means. The job never pushes. A movement alone cannot fail it.
+
+The care policy plays six daily boards per place and twelve games per long or wild level (six seeds, both paces). Comparing March 1–6 with 7–12 and suffixes 3001–3006 with 3007–3012 at 60147e1, rules 22, base and France, the largest score and species shifts were 17.5% and 11.5%. Use **over 25%** relative to the earlier mean, including any increase from zero. Losses crossed this in 15 of 42 rows, so treat them as clues. Weekly runs reuse identical seeds. Runner time includes startup and varies with load. Only compare timing across similar hosts.
+
+The input labels compare game.ts, LONG_RULES and the four source files for the two packs. They cannot attribute cause or rule out changes to helpers and bots. Reproduce from the repository root.
+
+```sh
+npm run --silent audit:simulation > /tmp/runs.json
+node app/sim/audit/weekly.mjs /tmp/runs.json /tmp/current.json app/sim/audit/baseline.json
+```
