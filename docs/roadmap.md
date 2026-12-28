@@ -80,6 +80,20 @@ Still open: effort piles up late in either pace, and "Let them come" loses more 
 
 **Cards and actions closer together** (to try as a proof of concept): today the actions are tiles above the patch and the cards a bar at the bottom. One place for everything a turn can spend effort on, say the bottom bar with two tabs or one row holding both.
 
+### Rivers as the map's natural corridors (idea from a player, December 2026)
+**Built**: the map draws the water between places, dashed where a dam or a pipe blocks it, and counts the rivers reconnected.
+
+**Next, on the places we have**:
+- A choice of how to get past a barrier: a fish ladder (cheap, lets few through) or taking the dam out (costs more, lets all through). On three East Coast rivers with fishways, less than 3% of American shad reached their spawning grounds ([Yale e360 on a 2013 study](https://e360.yale.edu/features/blocked_migration_fish_ladders_on_us_dams_are_not_effective)). The game's "nature's way first" rule fits this.
+- A real Pennypack Creek step: Philadelphia Water plans to take out the Roosevelt dam and build a rock ramp for fish; in design when read ([project page](https://water.phila.gov/projects/p40760/))
+
+**A map story later: salmon in the Northwest.** Places along one river from the sea to the headwaters; each barrier that goes lets Chinook reach the next place, and what they carry upstream feeds the places above (to be sourced before building).
+- After the last of four dams on the Klamath came out, an estimated 7,742 Chinook swam upstream in 2024 and 13,310 in 2025 ([USGS](https://www.usgs.gov/publications/rewilding-upper-klamath-river-basin-rapid-recolonization-chinook-salmon-following))
+- In 2025 some reached the Williamson and Sprague rivers, past two remaining dams ([OPB](https://www.opb.org/article/2025/10/17/salmon-clear-klamath-dams/))
+- Still to read: the Elwha River, where two dams came out and recovery is slower ([study, 2024](https://www.frontiersin.org/articles/10.3389/fevo.2024.1241028/full))
+
+The Loire and Allier salmon ([knowledge](knowledge/france.md)) would be the same story in France.
+
 ### 4. Build a Patch: shape the land (later)
 **The plan is in [land-plan.md](land-plan.md)**: light and water decide what a place is, and both can change.
 

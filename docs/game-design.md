@@ -178,6 +178,8 @@ The same rules on new land, without a last turn. It is for playing longer with s
 - **In 7 simulated Pennypack games** of 120 turns, beavers dammed the creek in the 4 that had them. In the 3 others a player who built one had 20 to 23 more species and about 250 more points, but 3 to 6 fewer thriving. Spare effort at turn 90 fell in all three, and stayed high at turn 120.
 - **Still not solved**: once the pond is full, effort piles up again (about 280 by turn 120). A large, varied patch is calm. After turn 20 almost nothing runs wild, and effort piles up from turn 80 on. True to life, but it needs new trouble or something to spend on.
 
+Rivers are drawn on the map where fish can swim between two places, or could: dashed where something blocks them.
+
 ## A slower pace (a trial)
 Players of long games said they planted a lot without knowing what. Behind a setting, a new long game can go slower (`lib/slow.ts`):
 - **Two new species a turn**, so that each is a choice
