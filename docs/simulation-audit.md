@@ -1,0 +1,80 @@
+# Simulation audit · rules 20
+
+Baseline at 30b67bb. See [how the simulation works](simulation.md) for the turn sequence. These are observations from scripted players and small controlled experiments. No balance or replay rules changed.
+
+## What to tackle first
+
+1. **Explain impending losses.** On 972 runs, comparing the set returned by `lostNext` immediately before End against new loss records on that turn gave 1,196 missed losses out of 24,278 and 406 extra predictions. Misses occurred in 138 runs. The helper accounts for direct damage, setbacks and dependencies. Habitat transitions can also evict residents. First misses included 56 gap closures, 44 meadow successions and 33 blight deaths. In Meadow Wild, `slow-p3003` without volunteers, little bluestem leaves at turn 28 as trees take over. For a separate blight case try Pennypack Long, `slow-gentle-p3002`, care, turn 13 (goldenrod). Compare the actual targets after intervening events. Add fixtures for both before expanding the warning or clarifying its scope. These counts measure the helper alone. Other UI hints may warn of the same events.
+2. **Test early income and late spending together.** Early hires improved scores in 113 of 144 paired games. Compare one hire, two hires and delayed hiring before changing cost. In the usual care runs, mean effort rose from 45.9 at turn 45 to 83.6 at 60. Across the final ten turns, 6.3 had only End and 5.6 of those ten had no legal add. Only 0.5 were both idle and without a legal add before completing chapter three. The policy deliberately steps back in chapter four. Check player logs and test optional habitat projects before interpreting this as forced inactivity.
+3. **Separate difficulty from the deal in balance experiments.** The comment in `level.ts` says cards stay the same. With suffix p3001, the tuple of setting, starting species and ordered deck differed in all 48 usual versus hard or gentle comparisons across places, modes and paces. The full seed drives generation. Compare identical generated boards with only pressure parameters varied in a future experiment. Preserve existing seed playback.
+4. **Check order sensitivity and lifecycle assumptions before adding worlds.** Use the probes below as regression cases. Any change to feeding order or dependencies needs a replay compatibility decision.
+
+## Matched deals
+
+Daily games used March 1–6, 2027 in each of six locations. Cards buys random affordable species. Random care adds maintenance to that strategy. Care keeps maintenance and ranks affordable species by (1 + links + unlocks) divided by cost. All randomness is seeded. Figures are means except counts of wishes achieved.
+
+| Daily policy | Score | Stars | Species | Losses | Wish achieved |
+|---|---:|---:|---:|---:|---:|
+| Cards | 50.5 | 0.8 | 17.7 | 12.9 | 10/36 |
+| Random care | 96.6 | 1.9 | 27.4 | 3.4 | 21/36 |
+| Care | 100.4 | 2.0 | 27.8 | 3.3 | 21/36 |
+
+Care beat random care 21 times, tied three and lost 12. Managing threats appears more valuable here than fine tuning card selection. The comparison bundles multiple actions.
+
+Long and Wild used six suffixes p3001–p3006, both paces and three difficulties for 60 turns. On usual difficulty each board also ran three alternatives. Care saves for up to two volunteers early, prioritizes hunting, culling when needed, crews and habitat work, then buys species. It can wait to afford a priority. It skips swaps and landscape expansion. Without hunting it still culls and can fence. Without volunteers it can still hire a weeding crew.
+
+| Usual policy | Score | Species | Losses | Effort left | Reached chapter 4 | Care scored higher / tied / lower |
+|---|---:|---:|---:|---:|---:|---|
+| Care | 571.1 | 91.0 | 11.3 | 83.6 | 124/144 | — |
+| Cards | 132.2 | 29.0 | 92.7 | 10.0 | 0/144 | 144 / 0 / 0 |
+| Without volunteers | 453.8 | 77.8 | 13.9 | 22.8 | 81/144 | 113 / 2 / 29 |
+| Without hunting | 562.5 | 89.9 | 10.6 | 61.2 | 123/144 | 68 / 22 / 54 |
+
+Hunting saved effort but barely moved chapter reach. Every no-hunt run used culling, compared with 72 care runs. Neither individual action was universally best. These policies change subsequent purchases too. Six seeds per configuration cannot establish optimal play.
+
+### Location differences
+
+Care across both modes, both paces and all levels. Losses count events, including repeated losses. Cascades are the subset with an `after` record.
+
+| Deck | Final species | Losses | Cascades | Reached chapter 4 |
+|---|---:|---:|---:|---:|
+| pennypack | 88.7 | 25.6 | 4.0 | 47/72 |
+| tinicum | 78.3 | 10.5 | 2.9 | 32/72 |
+| beaver_pond | 102.3 | 9.9 | 1.4 | 64/72 |
+| meadow | 86.5 | 10.0 | 2.1 | 59/72 |
+| backyard_wood | 86.6 | 28.3 | 4.5 | 64/72 |
+| elorn | 86.6 | 8.9 | 2.3 | 62/72 |
+
+Tinicum merits a review of unmet goals even with relatively few losses. Inspect the raw `blocked` lists before lowering thresholds. Backyard Wood is a useful stress case for recovery after disturbance.
+
+## Ecology checks
+
+- **Dependency depth.** In the five-species probe one grazer eats either plant, one requires plant A and a predator eats either grazer. Deer removing A dislodge just the specialist. Losing both plants removes both grazers and then the predator. Both forecasts agree with play. The engine repeats removal until every survivor has its requirements. This tests a short chain with alternatives, without cycles.
+- **Growth and limits.** In `game.ts`, ordinary animal room is bounded by habitat, risk and half the available mature food count rounded down, with a minimum of one. Growth slows near capacity. Excess counts lose half the excess rounded up. Unhunted herbivores have a distinct boom and decline rule. Multiple consumers can each count the same food toward capacity. A shared food budget would change that outcome substantially.
+- **Predation.** After simultaneous breeding, consumers feed in patch order on the most numerous available target, taking one per three consumers rounded up and sparing three prey. Starting all five at six with room six, generalist first leaves plant counts (3, 6). Specialist first leaves (4, 4). A meal can go partially unfilled. Ordinary feeding alone cannot eliminate prey. Test whether introducing species in a different order should confer this advantage.
+- **Catalog scope.** Across all 1,647 source interactions including draft content, 31 specify an actor stage (`by`) and 275 specify parts taken (`takes`). These can inform wording. The engine has no separate larval populations or egg stocks. Droppings-only links are explicitly excluded from consumption. `collectNeeds` pools foods, then critical dependencies by verb, and returns no needs without food. It does not enforce `fulfillment: all`. Current records specify only any or leave it unset. Add a validation case before authoring all-provider requirements.
+- **Future UK maps.** Test a Firth oyster reef as a home provider with alternate seagrass shelter, and wet woodland as a humidity-dependent habitat. For an English beaver and water vole scenario distinguish local wet banks from downstream flood peaks. A single patch water level cannot demonstrate downstream flood mitigation. These are design hypotheses.
+
+## Reproduce
+
+From the repository root with dependencies installed, run the following outside CI.
+
+```sh
+npm run --silent audit:simulation > /tmp/patch-audit.json
+node app/sim/audit/report.mjs < /tmp/patch-audit.json
+npm run --silent audit:probes
+```
+
+Set SAMPLES=1 for a smoke run (range 1–28). The runner checks accepted moves, unique residents, positive integer counts, identical replay and debug move round trips against the supplied board. It does not test reconstructing a board from a shared code. The report groups raw runs by policy, place and mode/pace/level.
+
+### Scaling
+
+Node 26.10.0, local milliseconds per call, median / 95th percentile of 50 ten-call batches after ten warmups. Each snapshot repeats the five-species web with one edge per species on average. The same starting state is reused. Timings exclude rendering, dealing, long-game events and mass losses.
+
+| Residents | End | Forecast | Score |
+|---:|---:|---:|---:|
+| 50 | 0.062 / 0.089 | 0.010 / 0.013 | 0.037 / 0.045 |
+| 100 | 0.112 / 0.128 | 0.021 / 0.024 | 0.067 / 0.080 |
+| 200 | 0.258 / 0.276 | 0.058 / 0.066 | 0.129 / 0.146 |
+
+No immediate reason to optimize these sparse turns. Profile dense real webs and UI work on a phone before setting a performance budget.
