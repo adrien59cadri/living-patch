@@ -52,6 +52,7 @@ describe('the story of a game', () => {
     const board = longGameIn(deck, species, symbiosis, 'a')!;
     const { beats } = historyOf(board, [{ type: 'end' }, { type: 'volunteer' }, { type: 'event', id: 'crew' }, { type: 'event', id: 'weeds_came' }, { type: 'end' }, { type: 'end' }]);
     const told = beats.map(b => `${b.title}: ${b.why}`);
+    expect(beats.find(b => b.title === 'Your volunteers at work')?.helper?.amount).toMatch(/^−1 /);
     expect(told).toContain('Invited volunteers: You now gain 5 effort a turn');
     expect(told).toContainEqual(expect.stringMatching(/^While you were away: Trained volunteers/));
     expect(told).toContainEqual(expect.stringMatching(/^Your volunteers at work: Your trained volunteers pulled out /));
