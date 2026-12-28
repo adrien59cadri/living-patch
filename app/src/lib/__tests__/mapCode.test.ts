@@ -56,3 +56,19 @@ it('rolls back if the second write fails', () => {
   finally { spy.mockRestore(); }
   expect(localStorage.getItem("living-patch-game-long-v1")).toBe(before);
 });
+
+// Saved before the rest of the region was available. Keep this literal across versions.
+const v1 = 'LPMap1 {"region":"northeast_pa","places":["meadow"],"opened":[],"ladders":[],"corridors":[],"played":[],"learned":[],"open":[],"level":"usual","games":["meadow/wild/long-abcde/17/e"]}';
+
+it('loads a smaller v1 map and clears any local patch added since, until undo', () => {
+  const { save } = inspectRegion(v1, here, data);
+  const undo = replaceRegion(scope, save);
+  expect(readLong('meadow/wild')).toEqual(game);
+  expect(readLong('tinicum/wild')).toBeNull();
+  undo();
+  expect(readLong('tinicum/wild')).toEqual(game);
+  for (const bad of [v1.replace('["meadow"]', '[]'), v1.replace('meadow/wild', 'tinicum/wild'),
+    v1.replace('"played":[]', '"played":["tinicum"]'), v1.replace('"open":[]', '"open":["tinicum"]')]) {
+    expect(() => inspectRegion(bad, here, data)).toThrow();
+  }
+});
