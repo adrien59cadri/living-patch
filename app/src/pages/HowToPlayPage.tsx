@@ -11,7 +11,7 @@ import { AT_RISK_ROOM, VARIED_DIET,
   THRIVING_BONUS, TURNS, VOLUNTEER_COST, WALL_COST, WALL_TURNS, WILD_EFFORT_PER_TURN, WISH_BONUS,
 } from '../lib/game';
 import { SETBACKS } from '../lib/setbacks';
-import { MOST_COMING, MOST_STOCK, MOST_WALKING } from '../lib/patches';
+import { MOST_COMING_WILD, MOST_STOCK, MOST_WALKING } from '../lib/patches';
 import { CLOSES_EVERY, DAILY_CLOSES_EVERY, VOLES_HOLD } from '../lib/growth';
 import { LESSONS } from '../lib/lessons';
 import type { LessonId } from '../lib/lessons';
@@ -133,16 +133,6 @@ export default function HowToPlayPage() {
             The crowns close a step after {CROWNS_CLOSE_AFTER} turns, and what needs sun goes when it is dark again. In sunny gaps weeds spread twice as fast. From chapter 2 the gaps can be kept open for good, for {GAP_PLAN_COST}.
           </p>
           <p>
-            <strong>Work for the whole map.</strong> Some places, marked 🔑 on the map, lie on a blocked stream. Past its first chapter, a patch there can take the barrier out for {OPEN_COST} effort. A fish ladder costs {LADDER_COST}, but only a few kinds climb it, and the rest still can’t pass. Fish then come by themselves in
-            every new game at the other end, for good, so it pays to play such a place first. A patch with a nursery can share it for {SHARE_COST}: a new game next to it gets up to {MOST_STOCK} kinds of its plants as free cards, with {STOCK_PLANTS} plants each.
-            A wildlife corridor for {CORRIDOR_COST} takes a road out of the way: up to {MOST_WALKING} kinds of frogs, turtles, foxes and others then walk to a new game next door. A corridor can only lead to a place you have played in. Each of these must be learned first, by doing something in a patch. The tech tree on the map says what.
-            In “Let them come” twice as many species come over from a neighbor, and you see them under “From next door”.
-          </p>
-          <p>
-            <strong>Patches help each other.</strong> Once a long game has finished its first chapter, a new long game in a place connected to it can start next to it. Up to {MOST_COMING} species that thrive there
-            come over by themselves, and seed you collected there ({SEED_COST} effort a plant, {MOST_SEEDS} kinds at most) grows from the start.
-          </p>
-          <p>
             <strong>How hard it is</strong> is up to you, in Settings, for each new long game. {LEVEL_IDS.map(id => `${LEVELS[id].name}: ${LEVELS[id].about}`).join(' ')} Your best patches and maps, and what you did for the first time, are kept under
             Achievements on the game page, also when you start over.
           </p>
@@ -159,6 +149,16 @@ export default function HowToPlayPage() {
             gain {WILD_EFFORT_PER_TURN} effort a turn, as animals cost nothing. After a turn in which nobody came, one that can't come makes way for one that can. You can also
             look for other animals yourself, for {SWAP_COST} effort. It has the same four chapters as the long game, but you can arrange a yearly hunt from the start.
             Open <Link to="/play/world" className="text-emerald-700 underline">World</Link>, choose a region, then tap a place to play. Restart this map clears only that region’s Let them come patches, connections and lessons. Restart the world clears them across all regions, including disabled maps. Both keep Long games, daily games, campaigns, achievements and your Life List.
+          </p>
+          <p>
+            <strong>Work for the whole map.</strong> Some places, marked 🔑 on the map, lie on a blocked stream. Past its first chapter, a patch there can take the barrier out for {OPEN_COST} effort. A fish ladder costs {LADDER_COST}, but only a few kinds climb it, and the rest still can’t pass. Fish then come by themselves in
+            every new game at the other end, for good, so it pays to play such a place first. A patch with a nursery can share it for {SHARE_COST}: a new game next to it gets up to {MOST_STOCK} kinds of its plants as free cards, with {STOCK_PLANTS} plants each.
+            A wildlife corridor for {CORRIDOR_COST} takes a road out of the way: up to {MOST_WALKING} kinds of frogs, turtles, foxes and others then walk to a new game next door. A corridor can only lead to a place you have played in. Each of these must be learned first, by doing something in a patch. The tech tree on the map says what.
+            You see what comes over from a neighbor under “From next door”.
+          </p>
+          <p>
+            <strong>Patches help each other.</strong> Only “Let them come” is played on the map. A long game with cards stands alone, unless you began it before that rule. Once a patch on the map has finished its first chapter, a new one in a place connected to it can start next to it. Up to {MOST_COMING_WILD} species that thrive there
+            come over by themselves, and seed you collected there ({SEED_COST} effort a plant, {MOST_SEEDS} kinds at most) grows from the start.
           </p>
         </Mode>
         <p>In <Link to="/settings" className="text-emerald-700 underline">Settings</Link> you can try two experiments.</p>

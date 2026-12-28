@@ -464,3 +464,18 @@ test('the menu tells single patches from the world, and keeps the way back to it
   await page.getByRole('link', { name: 'Go on: Tinicum Marsh, turn 2' }).click();
   await expect(page).toHaveURL(/#\/play\/world\/northeast_pa\/tinicum$/);
 });
+
+test('a long game from before they stood alone goes on counting for the map, and a new one does not', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
+  await page.goto('/#/play/long');
+  await page.evaluate(() => localStorage.setItem('living-patch-game-long-v1', JSON.stringify({ meadow: { game: { seed: 'long-abcde', rules: 20, moves: [{ type: 'end' }] } } })));
+  await page.goto('/#/play/long/meadow');
+  await page.reload();
+  const older = page.getByText(/You began this game when long games still counted for your world/);
+  await expect(older).toBeVisible();
+  await page.getByRole('button', { name: 'New game' }).click();
+  await page.getByRole('button', { name: /New patch/ }).click();
+  await expect(older).toHaveCount(0);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('living-patch-game-long-v1')!).meadow.game)).toMatchObject({ rules: 21, moves: [] });
+});

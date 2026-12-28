@@ -16,25 +16,24 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 5 | [Evidence for what animals do](#5-evidence-for-what-animals-do) | Research | Small | Open |
 | 6 | [Habitat in the Life List](#6-habitat-in-the-life-list) | Fix | Small | Open |
 | 7 | [From a species to the game](#7-from-a-species-to-the-game) | Build | Small | Open |
-| 8 | [Faster unit tests](#8-faster-unit-tests) | Repo | Small | Open |
+| 8 | [Faster unit tests](#8-faster-unit-tests) | Repo | Medium | Open, **next after 1** |
 | 9 | [Scheduled simulation runs](#9-scheduled-simulation-runs) | Repo | Medium | Open, better after 2 |
 | 10 | [New York Harbor species](#10-new-york-harbor-species) | Research | Medium | Open |
 | 11 | [Sources for the Basque Country](#11-sources-for-the-basque-country) | Research | Small | Open |
 | 12 | [UK research](#12-uk-research) | Research | Small | Open |
 | 13 | [A salmon river in the Northwest](#13-a-salmon-river-in-the-northwest) | Research | Medium | Open |
+| 14 | [A place without deer](#14-a-place-without-deer) | Build | Large | Open after 2 |
 
-**Why this order.** It follows the [plan of who does what](roadmap.md#next). 1 to 5 each make room for something that comes after. From 6 on, take what suits.
+**Why this order.** It follows the [plan of who does what](roadmap.md#next). 1 to 5 each make room for something that comes after, and 8 saves time on every pull request that follows. Take the others as they suit.
 
 **Being worked on elsewhere, so leave these files alone where you can**
 
 | Work, in this order | Files | State |
 |---|---|---|
-| One mode for the world ([game modes](game-modes.md), step 3) | `game.ts`, `decks.ts`, `patches.ts`, `PlayPage.tsx` | Next |
-| Difficulty that no longer changes the deal | `game.ts`, `level.ts`, `decks.ts` | |
+| Difficulty that no longer changes the deal | `game.ts`, `level.ts`, `decks.ts` | Next. Finished before task 14 begins |
 | Places that open as you go (step 4) | `MapPage.tsx`, `patches.ts` | After task 1 |
-| A place without deer ([P4.1](roadmap.md#generalize-ecological-mechanisms)) | `game.ts`, `chapters.ts`, `level.ts`, `schema.ts`, `Land.tsx` | After task 2 |
 
-A task that needs a change to `game.ts` or a new `LONG_RULES` number is not one for this list. Say so in the pull request instead.
+Except for task 14, a task that turns out to need a change to `game.ts` or a new `LONG_RULES` number should stop there. Say so in the pull request instead.
 
 ## 1. World overview and resets
 
@@ -148,15 +147,26 @@ The idea to test: mussels clear the water, clear water lets plants grow, plants 
 
 ## 8. Faster unit tests
 
-**Goal.** Shorter waits on each pull request. In December 2026 the unit tests took 3 of the 4 minutes of the longest job, and the browser tests 1.5.
+**Goal.** Shorter waits on each pull request. The job with lint, type-check, unit tests and build takes longer than the browser tests, and nearly all of that is the unit tests.
 
-**Build**
-- a list of the slowest test files, measured in CI, in the pull request
-- then the smallest change that helps: split the unit tests over two jobs, or share the deals that several files make again
+**Measured in CI on pull request #144**
 
-**Watch out**: the same tests must run, with the same number of games. No test is skipped, shortened or run less often. `deploy.yml` may depend on the names of jobs.
+| Job | Time | Longest step |
+|---|---|---|
+| Lint, type-check, test and build | 207 s | Unit tests 151 s. Lint 12, build 10, type-check 9 |
+| Browser tests | 147 s | The tests 95 s |
+| Pack data and tools | 19 s | |
 
-**Done when** the number of tests is the same before and after, and the longest job takes less than 3 minutes in two runs in a row.
+The slowest files, which play many games: `casualDaily` 48 s, `nativesOnly` 31 s, `campaign` 22 s, `gameVariety` 17 s, `game` 17 s, `hedges` 11 s, `decks` 11 s, `backyardWood` 10 s, `borer` 9 s. Files run side by side, so these add up to more than the step.
+
+**Try in this order, and measure each in CI**
+1. Give tests that need no page the `node` environment. All of them load `jsdom` now (`vitest.config.ts`)
+2. Profile `casualDaily` and `nativesOnly`. If the time goes into dealing or `buildIndexes`, make that faster or share it within a file. A faster deal helps players too, but every deal must stay the same
+3. Split the unit tests over two or three jobs (`vitest --shard`), and give lint, type-check and build a job of their own. Installing takes about 25 s in each job, so more jobs help less and less
+
+**Watch out**: the same tests must run, with the same number of games. No test is skipped, shortened or run less often. `deploy.yml` and the rules of the `main` branch may depend on the names of jobs.
+
+**Done when** the number of tests is the same before and after, and the longest job takes less than 2.5 minutes in two runs in a row. The pull request lists the times before and after.
 
 ## 9. Scheduled simulation runs
 
@@ -233,3 +243,19 @@ End with a ranking of the places and the reason for it.
 **Watch out**: name the tribes who led the work, with their own pages as sources. Numbers of fish are estimates, so give the method and year.
 
 **Done when** a reader can say yes or no to the map, and sees how many new species it needs.
+
+## 14. A place without deer
+
+**Goal.** A place such as an oyster reef can be played without a herd. This is [P4.1](roadmap.md#generalize-ecological-mechanisms), steps 1 and 2. Read it first, as it lists the checks too.
+
+**Begin after** task 2, whose fixed games show whether anything changed, and after the change to difficulty.
+
+**Build, as two pull requests**
+1. `grazer` may be left out of a deck. Then there are no births, damage, warnings, actions, difficulty or chapter goals about a herd, also not in the quiet turns of chapter 4
+2. What the herd does (growth, room, arrivals, browsing) becomes settings of a place, with today's numbers as defaults
+
+**Files**: `game.ts`, `chapters.ts`, `level.ts`, `Land.tsx`, `actions.ts`, `pack-tools/lib/schema.ts`.
+
+**Watch out**: no game of today may change, so this needs no new `LONG_RULES`. Compare `SAMPLES=1 npm run --silent audit:simulation` before and after: it must be the same to the byte. No new balance and no new place here. What takes the place of deer in a chapter is a decision about the game: list the options in the pull request.
+
+**Done when** the fixed games are unchanged, a test deck without a grazer plays all four chapters without a word about deer, and one with deer plays as before.

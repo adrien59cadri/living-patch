@@ -271,7 +271,9 @@ A player of the Beaver pond in "Let them come" had only plants of dry ground fro
 - **Measured** in 6 simulated games: chapter 4 ends at turn 44 in "Let them come", where the same player never finished it in 70 turns.
 
 ## Patches that help each other
-A long game can start next to another long game of the player (`lib/patches.ts`, `paths` in the pack). It gives a patch a purpose after its last chapter, and effort somewhere to go.
+A game of Let them come can start next to another patch of the player (`lib/patches.ts`, `paths` in the pack). It gives a patch a purpose after its last chapter, and effort somewhere to go.
+
+**Since rules 21 a long game with cards stands alone** (`board.standsAlone`): it takes no help, gives none, teaches nothing for the tree, does not count as having played a place, and offers no work for the map. One world is played in one mode, so a step on the map is always worth the same ([game modes](game-modes.md)). The cards dealt are the same as before. Long games begun under older rules go on as they were, also when restarted, and what they did for the map stays. What is measured below with cards is from before.
 
 - **From chapter 2 on** a patch can help. New game in a connected place then offers to start next to it, or alone. The old patch stays as it is.
 - **What comes over**: up to 6 species with 7 or more of their own that also live in the new place and have a way to get there (`wayOf`). Birds, bats, butterflies, moths, bees and dragonflies fly. Everything else needs `arrives` with a source. They work like the wild neighbors (`board.comers`): one a turn, once there is what they need, and never a card. Only those of the land that was dealt come.
@@ -293,7 +295,7 @@ A long game can start next to another long game of the player (`lib/patches.ts`,
 - **Measured** in 9 simulated Pennypack games of 40 turns, with and without help from a real player's Beaver pond: 22, 34 and 62 species at turns 10, 20 and 40 instead of 21, 33 and 60, and as many losses. A small push, as intended.
 
 ## Let them come
-A long game in which the player only plants and cares for the land, and animals come by themselves. It began as a beta switch and is one of three ways to play since December 2026. The map of places is played this way, asked for by a player: life that crosses by itself fits it best. A tap on a place opens its game. Where a new game could start with help, the map asks how first. Long games with cards still help their neighbors, also from the map.
+A long game in which the player only plants and cares for the land, and animals come by themselves. It began as a beta switch and is one of three ways to play since December 2026. The map of places is played this way, asked for by a player: life that crosses by itself fits it best. A tap on a place opens its game. Where a new game could start with help, the map asks how first. Long games with cards help their neighbors only if they began before rules 21.
 
 - Cards are only plants, and one of them always helps an animal nearby.
 - Four animals wait nearby. Each says the one thing it still lacks: an invader in the way, a species it needs, or more food.

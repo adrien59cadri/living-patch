@@ -25,7 +25,10 @@ test('restart one region, then the world, without erasing other saves or achieve
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   await link(/^Eastern Pennsylvania/).click();
   await button(/^Pennypack Creek valley/).first().click();
-  await button(/Take out old mill dams/i).click();
+  const dams = button(/Take out old mill dams/i);
+  // Scrolling only just into view can leave it under a fixed bar
+  await dams.evaluate(b => window.scrollBy(0, b.getBoundingClientRect().top - 150));
+  await dams.click();
   await link('World').click();
   await expect(link(/^Eastern Pennsylvania/)).toContainText('1 of 2 rivers free');
   await expect(link(/^Eastern Pennsylvania/)).toContainText('2 chapters done');

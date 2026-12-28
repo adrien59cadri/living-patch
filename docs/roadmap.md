@@ -92,21 +92,21 @@ Year one is playable. The longer arc below is a proposal.
 
 ## Next
 
-**Who does what, in what order**, December 2026. Claude changes the rules of the game, one change at a time, as each touches the same few files and may need a new `LONG_RULES`. Codex takes the [tasks](tasks.md), which stay clear of those files. A row can be done side by side.
+**Who does what, in what order**, December 2026. Work that takes many tokens goes to Codex by default: research, large refactors with a clear check, many records or files. Claude keeps what is small and needs a decision about the game, writes the [tasks](tasks.md) and reviews them. Rule changes go one at a time, as each touches the same few files. A row can be done side by side.
 
 | | Claude | Codex |
 |---|---|---|
-| 1 | **One mode for the world**: new Long games stand alone ([step 3](game-modes.md#steps)) | [World overview and resets](tasks.md#1-world-overview-and-resets) |
-| 2 | **Difficulty** that changes the game but not the cards dealt | [Fixed games to compare with](tasks.md#2-fixed-games-to-compare-with), then the [mussel river research](tasks.md#3-mussel-river-research) |
-| 3 | **Places that open as you go**. Needs the overview, and a bot test first | [Playable replays](tasks.md#4-playable-replays) |
-| 4 | **A place without deer** ([P4.1](#generalize-ecological-mechanisms), steps 1 and 2). Needs the fixed games | [Evidence for what animals do](tasks.md#5-evidence-for-what-animals-do), and [New York Harbor species](tasks.md#10-new-york-harbor-species) |
-| 5 | **The next place on the map**: mussel river or oyster reef, whichever the research supports | Its species and sourced links, once the place is chosen |
+| 1 | Done: **one mode for the world**, new Long games stand alone ([step 3](game-modes.md#steps)) | [World overview and resets](tasks.md#1-world-overview-and-resets) |
+| 2 | **Difficulty** that changes the game but not the cards dealt, and one level for a whole world | [Fixed games to compare with](tasks.md#2-fixed-games-to-compare-with), then the [mussel river research](tasks.md#3-mussel-river-research) |
+| 3 | **Places that open as you go**. Needs the overview, and a bot test first | [Faster unit tests](tasks.md#8-faster-unit-tests), then [playable replays](tasks.md#4-playable-replays) |
+| 4 | Design the chapters and dangers of **the next place**: mussel river or oyster reef, whichever the research supports | [A place without deer](tasks.md#14-a-place-without-deer) ([P4.1](#generalize-ecological-mechanisms)), then [evidence for what animals do](tasks.md#5-evidence-for-what-animals-do) and [New York Harbor species](tasks.md#10-new-york-harbor-species) |
+| 5 | Review and play it | **Build the next place**: its species, sourced links and deck, from the design |
 
 After each row, play it before going on. The other [tasks](tasks.md) can be taken at any time.
 
 ### Game modes and the Play menu
 
-The menu is shipped: single patches, the world and the story are apart, each with its own address. Next, new Long games stop counting for the world. See the [plan](game-modes.md) and its steps.
+The menu is shipped: single patches, the world and the story are apart, each with its own address. New Long games no longer count for the world. See the [plan](game-modes.md) and its steps.
 
 ### World overview and reset controls
 

@@ -34,7 +34,7 @@ describe('the yearly hunt on the deer tile', () => {
 });
 
 describe('a road to another place', () => {
-  const meadow = longGameIn(decks.find(d => d.id === 'meadow')!, species, symbiosis, 'a')!;
+  const meadow = wildGameIn(decks.find(d => d.id === 'meadow')!, species, symbiosis, 'a')!;
   const start = startGame(meadow);
   const state = { ...start, effort: 40, long: { ...start.long!, chapter: 2 } };
   const show = (played: string[]) => render(<Land board={meadow} state={state} onMove={() => {}} only={['roads']} isConnected world={{ opened: [], ladders: [], joined: [], played, learned: ['walkers'] }} />);
@@ -100,7 +100,7 @@ describe('the nursery on the volunteers tile', () => {
 });
 
 describe('the info on volunteers', () => {
-  const board = longGameIn(decks[0], species, symbiosis, 'a')!;
+  const board = wildGameIn(decks[0], species, symbiosis, 'a')!;
 
   it('shows what they can unlock for the whole map', () => {
     // jsdom has no modal dialogs

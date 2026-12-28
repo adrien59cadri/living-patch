@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { shortCodeIn, shortLogOf } from '../debugLog';
-import { longGameIn } from '../decks';
+import { longGameIn, wildGameIn } from '../decks';
 import { MOST_SEEDS, canDo, comersOf, countOf, play, startGame, wayOf } from '../game';
 import type { GameState, Help, Move } from '../game';
 import { restartWorld, readLong, readLongBest, saveLong, saveLongBest, startedLong } from '../gameStorage';
@@ -17,7 +17,7 @@ const FLYER = 'butterfly_monarch-butterfly';
 
 /** A patch in its second chapter in which everything of the deck thrives */
 function richPatch() {
-  const board = longGameIn(pond, species, symbiosis, 'a')!;
+  const board = wildGameIn(pond, species, symbiosis, 'a')!;
   const start = startGame(board);
   const patch = [...new Set([...start.patch, ...board.deck, ...board.comers!])];
   const state: GameState = { ...start, patch, row: [], deck: [], effort: 99, count: Object.fromEntries(patch.map(id => [id, 12])), long: { ...start.long!, chapter: 2, wentOn: true } };

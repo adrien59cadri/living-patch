@@ -82,6 +82,8 @@ export function saveMoves(day: string, seed: string, moves: Move[]) {
   write(PROGRESS_KEY, { ...progress, moves: { ...progress.moves, [seed]: moves } });
 }
 
+/** Since these rules, a long game with cards stands alone. Those begun before go on helping the map */
+export const ALONE_SINCE = 21;
 const LONG_KEY = 'living-patch-game-long-v1';
 /** The one long game going on in each place, kept until the player starts another */
 export interface LongGame {
@@ -126,7 +128,8 @@ const combined = (key: World, current: string[]) => [...new Set([...worldNow(key
 export const openedStreams = () => combined('opened', contributions((_, game) => madeIn(game, 'open')));
 export const builtLadders = () => combined('ladders', contributions((_, game) => madeIn(game, 'ladder')));
 export const madeCorridors = () => combined('corridors', contributions(corridorsIn));
-export const playedPlaces = () => combined('played', contributions((shelf, game) => game.moves.length ? [placeOf(shelf)] : []));
+const isOnMap = (shelf: string, game: LongGame) => game.moves.length > 0 && (shelf.endsWith('/wild') || (game.rules ?? 1) < ALONE_SINCE);
+export const playedPlaces = () => combined('played', contributions((shelf, game) => (isOnMap(shelf, game) ? [placeOf(shelf)] : [])));
 
 // Old lessons had no location. Each region inherits them until it saves or resets its own list.
 const lessonsKey = (region: string) => `learned:${region}` as const;
@@ -143,7 +146,7 @@ export function saveLearned(region: string, ids: LearnId[]) {
 /** The game goes, but what it did for the whole map stays */
 function keepForWorld(place: string, game: LongGame) {
   game = { ...game, moves: game.moves.slice(longGames()[place]?.countedFrom ?? 0) };
-  if (game.moves.length > 0) addToWorld('played', [placeOf(place)]);
+  if (isOnMap(place, game)) addToWorld('played', [placeOf(place)]);
   addToWorld('opened', madeIn(game, 'open'));
   addToWorld('ladders', madeIn(game, 'ladder'));
   addToWorld('corridors', corridorsIn(place, game));
