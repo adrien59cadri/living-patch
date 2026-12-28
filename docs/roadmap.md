@@ -1,6 +1,6 @@
 # LivingPatch roadmap
 
-[Next](#next) · [Coordination](#maintenance-and-coordination) · [On trial](#on-trial) · [Simulation](#simulation) · [Ideas](#ideas) · [Research](#research) · [Built](#built)
+[Next](#next) · [Trial follow-up](#what-to-try-after-tasks-24-to-27) · [Coordination](#maintenance-and-coordination) · [On trial](#on-trial) · [Simulation](#simulation) · [Ideas](#ideas) · [Research](#research) · [Built](#built)
 
 December 2026. What comes next, and what is still open. Work that is ready to pick up is in [tasks](tasks.md). How things work today is in [game design](game-design.md), the [simulation guide](simulation.md) and the [Life List](life-list.md). Nothing here has a date.
 
@@ -16,34 +16,47 @@ Work that takes many tokens goes to Codex by default: research, large refactors 
 
 Claude reviews gameplay with the player before choosing the next design. Codex can continue independent work in [queue order](tasks.md) during review. Before starting a change to shared rules, check open PRs and agree who owns the affected files.
 
+### What to try after tasks 24 to 27
+
+These are proposals for Claude to review once the linked PRs land. Choose the next place after the player has tried the current trials.
+
+1. **Play through the new entry points on a phone.** Start at the Pennsylvania map and find year one of the reefs without a hint ([#178](https://github.com/adrien59cadri/living-patch/pull/178)). Then look for both pond trials. The menu offers weather and dams, while Step back starts in Settings. Give each trial one shared description for the menu and Settings, including which games it affects and whether a new patch is needed. Check that a returning player can still resume an old patch without changing its rules.
+2. **Check understanding before tuning weather.** Show the [four pond pictures](https://github.com/adrien59cadri/living-patch/pull/180) at 360 px. Ask what the water will be at End, then what paying for a job would change. Record the first wrong prediction and its reason. The earlier weather audit recorded 134 losses against 113 in ordinary Let them come games over 720 turns per mode. If players can predict the result but still feel forced to mend, compare the cost of repairs and the frequency of leaks separately on the [same deals](https://github.com/adrien59cadri/living-patch/pull/175).
+3. **Make one late decision worth weighing.** In the [Step back audit](https://github.com/adrien59cadri/living-patch/pull/181), care earned the achievement on 11 of 12 seeds and points on 10. Yet only 4 of 480 care turns after chapter four offered two affordable actions among planting, pulling, paying, dam work and nursery construction. That count includes turns after success. It cannot tell us whether players cared about either option.
+
+   Have Codex export chapter-five replay links from the audit for seeds `long-p3001!valley1` and `long-p3004!valley1`. Claude can then try both with the player. Care won on the first and stalled on the second. Try a paper version where the next payment competes with preparing a vulnerable wet margin. Ask when the player would defer payment and why. Before adding another rule, compare turns **before success**, repeated offers, spare effort and losses against the same 12 seeds. Keep the one monitoring group and leave the trial optional during review.
+4. **Test moving a map between devices.** Use [Copy map](https://github.com/adrien59cadri/living-patch/pull/179) on one device and preview it on another with a different region already in progress. Check a disabled pack, conflicting difficulty and an older saved patch. A refusal should identify the first problem and leave both regions intact. For a valid transfer, compare the next turn, stream connections and lessons, then undo and check the original map. Keep a small, versioned example in the replay tests.
+
 ## Maintenance and coordination
 
-These priorities run alongside the table above. They are proposals until Claude adds a scoped task to the queue. Keep task 18 independent of the main simulation.
+These priorities run alongside the table above. They are proposals until Claude adds a scoped task to the queue. Keep the oyster trial independent of the main simulation.
 
 | Priority | Claude | Codex | Ready for review when |
 |---|---|---|---|
 | **P0 · Documentation** | Decide which plans still guide the game and which belong in the archive. | Move completed tasks out of the active queue, repair references and remove duplicated instructions. | A reader can find the next task, current rules and historical decisions without reconciling conflicting lists. |
-| **P1 · Simulation code** | After task 9, pick one responsibility to extract and identify behavior that must stay fixed. | Start with grazing and population growth. Move one responsibility per PR, keeping turn order and the public API stable. | The [fixed games](simulation.md#fixed-games) pass without refreshing them, the same `SAMPLES=1` audit matches byte for byte, and the PR reports runtime and save compatibility. |
+| **P1 · Simulation code** | Pick the next responsibility after the [herd extraction](https://github.com/adrien59cadri/living-patch/pull/170) and identify behavior that must stay fixed. | Move one responsibility per PR, keeping turn order and the public API stable. | The [fixed games](simulation.md#fixed-games) pass without refreshing them, the same `SAMPLES=1` audit matches byte for byte, and the PR reports runtime and save compatibility. |
 | **P2 · New ecosystems** | Use the trial and task 5 evidence to choose the first rule a real place needs. | Document life stages, habitat or resource limits, restoration actions and sources. Test a case where the action fails as well as one where it works. | The design distinguishes field evidence from game tuning and explains which observations would change the decision. |
 | **P3 · Developer tools** | Identify repeated review work and agree on the question each tool should answer. | Extend existing commands for audit comparison, replay diagnosis, affected decks and focused checks. | One command reproduces the finding, with a test for a known failure. Keep the full pre-push check. |
 
 **Where to look.** Keep priorities here and actionable work in [tasks](tasks.md). Keep rules and rationale in [game design](game-design.md), turn order and debugging in [simulation](simulation.md), compatibility in [implementation](implementation.md), measurements in the [audit](simulation-audit.md) and sources in [knowledge](knowledge/README.md). Link to the owner of each fact. Keep shared agent rules in [CLAUDE.md](../CLAUDE.md).
 
-**Reduce queue conflicts.** Until the workflow changes, follow the current claim steps. Pilot using draft PRs for ownership and generating a task index from separate task entries. Test two simultaneous claims and completions before switching. Extend the [document checker](../scripts/check-docs.mjs) to catch duplicate task numbers and orphaned plans. Review factual accuracy by hand.
+**Queue ownership.** Use the [draft PR workflow](tasks.md) for claims and completion. The [document checker](../scripts/check-docs.mjs) already catches duplicate task numbers and missing sections.
 
-**After the first extraction.** Consider dealing, dependencies and losses, actions, scoring and daily goal generation in that order. Keep turn coordination in `game.ts`. Put changes to outcomes in separate rule PRs with a replay decision.
+**After the herd extraction.** Consider dealing, dependencies and losses, actions, scoring and daily goal generation in that order. Keep turn coordination in `game.ts`. Put changes to outcomes in separate rule PRs with a replay decision.
 
 **Handoff for each place.** Claude records the player's first choice and the trial result, then opens the [guide and deck tasks](#species-packs-for-future-places). Codex returns the guide changes, evidence gaps and affected decks for review before connecting the place to the map. Claude reviews the playable result and decides whether to expand it.
 
 ## On trial
 
-Turned on in Settings. Each needs someone to play it and say what they think.
+See the [follow-up plan](#what-to-try-after-tasks-24-to-27) for playtest prompts and decisions.
 
 | Trial | What to find out |
 |---|---|
 | [Slower pace](slower-pace.md): two species a turn, and plants take time to grow | Is each species remembered? Is waiting for a tree fun? |
 | [Bring the creek back](campaign.md): year one of a story, six missions | Is it fun enough for a second year? |
 | [Two reefs, one boat](oyster-trial.md) | Is a survey worth waiting for? |
+| [Weather and dams](water-plan.md) | Can the player predict when to mend, hold water or open the outlet? |
+| [The valley without us](https://github.com/adrien59cadri/living-patch/pull/181) | When would the player delay stepping back, and what would they do instead? |
 | France: the Élorn valley near Brest ([places](places-france.md)) | Does it play differently enough from Pennsylvania? |
 
 ## Simulation
