@@ -10,21 +10,20 @@ Self-contained work that any agent or person can take. The shared rules are in [
 
 | | Task | Kind | Size | Status |
 |---|---|---|---|---|
-| 20 | [Take the herd out of game.ts](#20-take-the-herd-out-of-gamets) | Repo | Medium | Open, after 9 |
+| 20 | [Take the herd out of game.ts](#20-take-the-herd-out-of-gamets) | Repo | Medium | Open |
 | 21 | [Sand and floods on the Loire](#21-sand-and-floods-on-the-loire) | Research | Medium | Open |
 | 22 | [How water moves](#22-how-water-moves) | Research and design | Medium | Open |
 | 6 | [Habitat in the Life List](#6-habitat-in-the-life-list) | Fix | Small | Open |
 | 7 | [From a species to the game](#7-from-a-species-to-the-game) | Build | Small | Open |
 | 11 | [Sources for the Basque Country](#11-sources-for-the-basque-country) | Research | Small | Open |
 | 12 | [UK research](#12-uk-research) | Research | Small | Open |
-| 13 | [A salmon river in the Northwest](#13-a-salmon-river-in-the-northwest) | Research | Medium | Open |
 | 16 | [Keeping cats indoors](#16-keeping-cats-indoors) | Research | Small | Open |
 
-**Order** 13, 7, 6, 22, 20, 21, 16, 11, 12. Check draft pull requests for existing claims.
+**Order** 7, 6, 22, 20, 21, 16, 11, 12. Check draft pull requests for existing claims.
 
 **Stop and ask** in the pull request, and go on with the next task, when: a saved game would play differently, a new place would be chosen, a rule rests on a source that does not say it, or a task turns out twice its size.
 
-**Done:** 1 world overview ([#145](https://github.com/adrien59cadri/living-patch/pull/145)), 2 fixed games ([#150](https://github.com/adrien59cadri/living-patch/pull/150)), 3 mussel river research ([#148](https://github.com/adrien59cadri/living-patch/pull/148)), 8 faster unit tests ([#147](https://github.com/adrien59cadri/living-patch/pull/147)), 19 Tidy the documents ([#169](https://github.com/adrien59cadri/living-patch/pull/169)), 18 Oyster trial ([#160](https://github.com/adrien59cadri/living-patch/pull/160)), 4 Playable replays ([#154](https://github.com/adrien59cadri/living-patch/pull/154)), 5 Evidence for what animals do ([#162](https://github.com/adrien59cadri/living-patch/pull/162)), 9 Scheduled simulation runs ([#161](https://github.com/adrien59cadri/living-patch/pull/161)), 10 New York Harbor species ([#152](https://github.com/adrien59cadri/living-patch/pull/152)), 14 A place without deer ([#151](https://github.com/adrien59cadri/living-patch/pull/151) and [#153](https://github.com/adrien59cadri/living-patch/pull/153)), 15 Mussels and their fish in the catalog ([#157](https://github.com/adrien59cadri/living-patch/pull/157)), 17 Links between documents ([#155](https://github.com/adrien59cadri/living-patch/pull/155)). Numbers are not used again.
+**Done:** 1 world overview ([#145](https://github.com/adrien59cadri/living-patch/pull/145)), 2 fixed games ([#150](https://github.com/adrien59cadri/living-patch/pull/150)), 3 mussel river research ([#148](https://github.com/adrien59cadri/living-patch/pull/148)), 8 faster unit tests ([#147](https://github.com/adrien59cadri/living-patch/pull/147)), 19 Tidy the documents ([#169](https://github.com/adrien59cadri/living-patch/pull/169)), 18 Oyster trial ([#160](https://github.com/adrien59cadri/living-patch/pull/160)), 4 Playable replays ([#154](https://github.com/adrien59cadri/living-patch/pull/154)), 5 Evidence for what animals do ([#162](https://github.com/adrien59cadri/living-patch/pull/162)), 9 Scheduled simulation runs ([#161](https://github.com/adrien59cadri/living-patch/pull/161)), 10 New York Harbor species ([#152](https://github.com/adrien59cadri/living-patch/pull/152)), 13 A salmon river in the Northwest ([#163](https://github.com/adrien59cadri/living-patch/pull/163)), 14 A place without deer ([#151](https://github.com/adrien59cadri/living-patch/pull/151) and [#153](https://github.com/adrien59cadri/living-patch/pull/153)), 15 Mussels and their fish in the catalog ([#157](https://github.com/adrien59cadri/living-patch/pull/157)), 17 Links between documents ([#155](https://github.com/adrien59cadri/living-patch/pull/155)). Numbers are not used again.
 
 **Being worked on elsewhere, so leave these files alone where you can**
 
@@ -87,20 +86,6 @@ End with a ranking of the places and the reason for it.
 
 **Done when** a reader can choose one place from it, and every claim has its link.
 
-## 13. A salmon river in the Northwest
-
-**Goal.** Know whether a river from the sea to the headwaters can be a map of its own, with places that open as barriers go. The idea and first sources are in the [roadmap](roadmap.md#more-regions). Research only.
-
-**Build** `docs/knowledge/salmon-river.md`:
-- one river to choose, the Klamath or the Elwha, and why. What came back, how fast, and what did not
-- four to six places along it, each with a different thing to do. A place that would play like the Pennypack is not one
-- what salmon carry upstream, and who lives on it, with a source for each link
-- whether the kelp and sea otter end belongs to the same river, or is a separate story
-
-**Watch out**: name the tribes who led the work, with their own pages as sources. Numbers of fish are estimates, so give the method and year.
-
-**Done when** a reader can say yes or no to the map, and sees how many new species it needs.
-
 ## 16. Keeping cats indoors
 
 **Goal.** Know what a neighborhood can do about cats, before it becomes an action in the game. The idea and its tone are in the [roadmap](roadmap.md#cats-and-community-action). Research only.
@@ -157,9 +142,10 @@ End with a ranking of the places and the reason for it.
 - what sources say about dams people build for beavers, how they are kept up, how water is let out of a pond without breaking the dam, and how rain, drought and leaks change the level
 - two or three sets of rules, from the smallest change to the fullest, one of them being the idea above
 - a picture of the water for a phone 360 px wide, as a sketch for each state: the level now and how high the dam can hold it, rain or dry weather now and next, a leak and how bad it is, and which way the water is going. Say it in words too, not only by color or movement
+- **stored water for dry years**, an idea from the player: on some patches, the player can build an extra pond ahead of time that feeds the ground in a dry spell. Say which patches suit it and why, how much it holds, how it refills, and what it does beside today's "Dig a pond", the dams and the hedges, which already soften some droughts. Look for a natural way first (beaver ponds, vernal pools, wet ground that holds rain) and a built one second. The [seasons plan](seasons-plan.md) had a first version
 - which other places could use it: the creek's own dam, Tinicum's marsh, and floods on the Loire (task 21)
 
-**Test** each set of rules with a throwaway model, or on a copy of the rules that is not merged. Report how many turns the player waits for water, how often the pond is lost with and without beavers, and whether planning ahead beats acting late.
+**Test** each set of rules with a throwaway model, or on a copy of the rules that is not merged. Report how many turns the player waits for water, how often the pond is lost with and without beavers, and whether planning ahead beats acting late. Compare a dry year with and without stored water, and make sure that building it is not always the right choice.
 
 **Watch out**
 - Seasons are [on hold](seasons-plan.md). Wet and dry spells only

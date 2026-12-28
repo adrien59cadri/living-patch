@@ -132,6 +132,7 @@ Consider additional starts for Backyard wood and Tinicum. Preserve deals already
 - **Which organisms to show**: birds only, plants only and so on, with presets. See the [original proposal](archive/plan-organism-type-preferences.md), to be checked against today's guides first
 - **More about plants**: whether they cause allergies, and how they spread (seed, runners, pieces), on their pages and as filters
 - **[Great works](late-game.md)** for a grown patch: one lasting purpose for the effort that piles up
+- **Standing without volunteers** (idea from a player): an achievement above "stands on its own". Today the last chapter only asks for quiet turns with no work from the player, and volunteers go on helping. Here they leave too. The problem is weeds: they keep arriving, and few of them have anything here that holds them back. To find out: whether a dense, varied patch with little open ground can keep weeds low, in the game and in sources, or whether the honest answer is that a small patch always needs some care. Then it would ask for fewer volunteers, not none
 
 ## Research
 
@@ -174,7 +175,7 @@ The lists below cover the `planned` entries in the [base pack](../pack-tools/pac
 | Basque Country | Follow the [local sources task](tasks.md#11-sources-for-the-basque-country) with records of grazers and woodland regeneration. |
 | Marshes of the Adour | Verify wetland plants and animals along the freshwater and tidal gradient. |
 
-Apply the same two tasks to later proposals. For the [UK candidates](#uk-map-candidates), plan a regional guide with separate lists for firths, rainforest, river catchments, Highland woods and peatlands. For the [Northwest](tasks.md#13-a-salmon-river-in-the-northwest), choose a basin before building a guide, distinguish each river reach and assess kelp separately. Check Loire–Allier salmon records independently of the Loire and Cher deck. A brackish marsh also needs its own survey. The Florida draft needs a guide review before publication.
+Apply the same two tasks to later proposals. For the [UK candidates](#uk-map-candidates), plan a regional guide with separate lists for firths, rainforest, river catchments, Highland woods and peatlands. For the [Northwest](knowledge/salmon-river.md), choose a basin before building a guide, distinguish each river reach and assess kelp separately. Check Loire–Allier salmon records independently of the Loire and Cher deck. A brackish marsh also needs its own survey. The Florida draft needs a guide review before publication.
 
 ### Habitat data and management
 
