@@ -1,3 +1,6 @@
+import { SightingHabitat } from './SightingHabitat';
+import { useLifeListStore } from '../stores/lifeList';
+import { habitatLabel } from '../lib/labels';
 import { useSpeciesSightings } from '../hooks/useLifeList';
 import { formatDate } from '../lib/lifeListUtils';
 
@@ -21,6 +24,7 @@ const TIME_ICONS: Record<string, string> = {
 };
 
 export function RecentSightings({ speciesId, limit = 3 }: Props) {
+  const setHabitat = useLifeListStore(state => state.setHabitat);
   const allSightings = useSpeciesSightings(speciesId);
 
   if (allSightings.length === 0) return null;
@@ -52,6 +56,13 @@ export function RecentSightings({ speciesId, limit = 3 }: Props) {
                   {s.conditions.time ? TIME_ICONS[s.conditions.time] : ''}
                 </span>
               )}
+              <details className="text-xs">
+                <summary className="cursor-pointer py-2 text-emerald-800">
+                  {s.habitatType ? habitatLabel(s.habitatType) + ' · Edit habitat' : 'Add habitat'}
+                </summary>
+                <SightingHabitat speciesId={speciesId} value={s.habitatType ?? ''}
+                  onChange={value => setHabitat(s.id, value || undefined)} />
+              </details>
               {s.notes && (
                 <p className="text-stone-500 text-xs mt-0.5 truncate">{s.notes}</p>
               )}

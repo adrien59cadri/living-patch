@@ -17,7 +17,7 @@ A sighting records something a person observed. A game arrival never creates a s
 
 One through four badges give **Noticed**, **Familiar**, **Know It Well** and **Steward**. A species without observations has no tier. The stored entry starts at `noticed`. Use the [derived tier](../app/src/hooks/useLifeList.ts) for display because the entry's tier field can lag behind.
 
-**Current limitation.** The record type accepts `habitatType`, but the sighting form does not set it. Location text does not count as habitat. A list created entirely through this form can reach Know It Well. Wide-ranging and Steward need habitat data, for example from a restored file.
+Choose an optional habitat when logging a sighting. Habitats for that species appear first. Location text does not count. Under Recent sightings, expand Add habitat or Edit habitat to update an observation immediately. Choose Unspecified to clear it. Older sightings still count toward the other badges.
 
 For example, in a backup with habitats, a woodland visit in May 2025 earns Seen. Another in May 2026 adds Long-term, giving Familiar. A meadow record in June 2026 adds both Recurring and Wide-ranging, giving Steward. Repeated visits in the same month, year and habitat increase the sighting count without adding badges.
 
