@@ -20,7 +20,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 12 | [UK research](#12-uk-research) | Research | Small | Open |
 | 13 | [A salmon river in the Northwest](#13-a-salmon-river-in-the-northwest) | Research | Medium | Open |
 | 14 | [A place without deer](#14-a-place-without-deer) | Build | Large | Open after 2 |
-| 15 | [Mussels and their fish in the catalog](#15-mussels-and-their-fish-in-the-catalog) | Data | Small | Taken (`data/mussel-hosts`) |
+| 15 | [Mussels and their fish in the catalog](#15-mussels-and-their-fish-in-the-catalog) | Data | Small | Done [#157](https://github.com/adrien59cadri/living-patch/pull/157) |
 | 16 | [Keeping cats indoors](#16-keeping-cats-indoors) | Research | Small | Open |
 | 17 | [Links between documents](#17-links-between-documents) | Repo | Small | Open |
 

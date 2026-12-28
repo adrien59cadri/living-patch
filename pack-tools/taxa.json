@@ -25128,6 +25128,104 @@
         "author": "Wikimedia Commons",
         "source_url": "https://en.wikipedia.org/wiki/Maniola_jurtina"
       }
+    },
+    {
+      "id": "invertebrate_eastern-elliptio",
+      "common_name": "Eastern Elliptio",
+      "latin_name": "Elliptio complanata",
+      "form": "mollusk",
+      "functional_description": "A freshwater mussel that filters particles from the water. Its larvae attach to fish while they develop into young mussels. The American eel is one effective host. Adults live on the riverbed.",
+      "habitat": [
+        "river"
+      ],
+      "behavior": [
+        "aquatic",
+        "filter_feeder"
+      ],
+      "season": [
+        "year_round"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Elliptio_complanata.jpg",
+        "author": "Phillip Westcott",
+        "source_url": "https://en.wikipedia.org/wiki/Elliptio_complanata"
+      }
+    },
+    {
+      "id": "invertebrate_yellow-lampmussel",
+      "common_name": "Yellow Lampmussel",
+      "latin_name": "Lampsilis cariosa",
+      "form": "mollusk",
+      "functional_description": "A freshwater filter feeder. Its larvae can develop on white perch or yellow perch. Once they become young mussels they drop off the fish and settle on the bottom.",
+      "habitat": [
+        "river"
+      ],
+      "behavior": [
+        "aquatic",
+        "filter_feeder"
+      ],
+      "season": [
+        "year_round"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Yellow_Lampmussel_%28Lampsilis_cariosa%29.jpg",
+        "author": "Cassidy Best",
+        "source_url": "https://en.wikipedia.org/wiki/Lampsilis_cariosa"
+      }
+    },
+    {
+      "id": "fish_white-perch",
+      "common_name": "White Perch",
+      "latin_name": "Morone americana",
+      "form": "fish",
+      "diet": [
+        "invertivore",
+        "piscivore"
+      ],
+      "ecological_role": "carnivore",
+      "functional_description": "A silvery fish of rivers and estuaries. Adults eat small fish and insects. White perch can carry yellow lampmussel larvae until they become young mussels.",
+      "habitat": [
+        "river",
+        "estuary"
+      ],
+      "behavior": [
+        "aquatic"
+      ],
+      "season": [
+        "year_round"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Morone_americana_PAQ.jpg",
+        "author": "Cephas",
+        "source_url": "https://en.wikipedia.org/wiki/Morone_americana"
+      }
+    },
+    {
+      "id": "fish_yellow-perch",
+      "common_name": "Yellow Perch",
+      "latin_name": "Perca flavescens",
+      "form": "fish",
+      "diet": [
+        "invertivore",
+        "piscivore"
+      ],
+      "ecological_role": "carnivore",
+      "functional_description": "A yellow fish with dark vertical bars. It eats insect larvae, crustaceans and small fish. Like white perch, it can carry the young of the yellow lampmussel.",
+      "habitat": [
+        "river",
+        "estuary"
+      ],
+      "behavior": [
+        "aquatic"
+      ],
+      "season": [
+        "year_round"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Yellow_Perch_%28Perca_flavescens%29_%28cropped%29.jpg",
+        "author": "USFWS Mountain Prairie",
+        "source_url": "https://en.wikipedia.org/wiki/Perca_flavescens"
+      }
     }
   ]
 }
