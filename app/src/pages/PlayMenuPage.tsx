@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { REGIONS } from '../../../pack-tools/lib/vocabulary';
 import { Row } from '../components/Row';
-import { useDataset } from '../hooks/useDataset';
+import { usePlaces } from '../hooks/usePlaces';
 import { useUserPreferences } from '../hooks/useUserPreferences';
 import { readLong } from '../lib/gameStorage';
 import { PRACTICE, TODAY, WORLD, gamePath, mapPath } from '../lib/playPaths';
@@ -23,7 +23,7 @@ const LINK = 'inline-block py-1 font-medium text-emerald-700 underline';
 
 /** All the kinds of games, and which of them add up to a world. See docs/game-modes.md */
 export default function PlayMenuPage() {
-  const { decks, planned } = useDataset();
+  const { decks, planned } = usePlaces();
   const { preferences } = useUserPreferences();
   const [params] = useSearchParams();
   const [resume] = useState(() => resumeOf(decks, dailySeed(new Date())));
@@ -32,7 +32,7 @@ export default function PlayMenuPage() {
   // The first visit goes straight to the guided patch
   if (isNew || params.has('guide')) return <Navigate to={`${TODAY}${params.has('guide') ? '?guide=1' : ''}`} replace />;
 
-  const regions = [...new Set(decks.map(d => d.region))];
+  const regions = [...new Set([...decks, ...planned].map(d => d.region))];
   return (
     <div className="space-y-4">
       <div>
@@ -54,8 +54,9 @@ export default function PlayMenuPage() {
         {regions.map(region => {
           const places = decks.filter(d => d.region === region);
           const started = places.filter(d => readLong(`${d.id}/wild`)?.moves.length).length;
-          const isUnfinished = planned.some(p => p.region === region && p.state === 'in_progress');
-          return <Row key={region} to={mapPath(region)} name={`Map of ${REGIONS[region].label}`}>{started} of {places.length} {places.length === 1 ? 'place' : 'places'} started{isUnfinished && ' · in progress'}</Row>;
+          if (!places.length) return <Row key={region} to={mapPath(region)} name={`Map of ${REGIONS[region].label}`}>Future ideas</Row>;
+          const isUnfinished = places.some(d => d.state === 'development');
+          return <Row key={region} to={mapPath(region)} name={`Map of ${REGIONS[region].label}`}>{started} of {places.length} {places.length === 1 ? 'place' : 'places'} started{isUnfinished && ' · in development'}</Row>;
         })}
       </Group>
       <Group id="trials" title="Try new features" about="Turn trials off again in Settings. Existing games keep their rules.">

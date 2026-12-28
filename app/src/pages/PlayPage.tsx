@@ -2,7 +2,7 @@ import { trialMark } from '../lib/pondWeather';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { REGIONS } from '../../../pack-tools/lib/vocabulary';
-import { useDataset } from '../hooks/useDataset';
+import { usePlaces } from '../hooks/usePlaces';
 import { LONG_RULES, dailySeed, isOver,  totalOf } from '../lib/game';
 import type { Board, GameState, Help } from '../lib/game';
 import { begunPlaces, newSeed, readLong, readOpen, saveOpen, readLongBest, restartLong, saveLong, saveMode, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed, builtLadders, madeCorridors, openedStreams, worldLevel } from '../lib/gameStorage';
@@ -76,7 +76,7 @@ export default function PlayPage(props: Props) {
 }
 
 function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
-  const { species, symbiosis, decks, paths, speciesById } = useDataset();
+  const { species, symbiosis, decks, paths, speciesById } = usePlaces(mode === 'day' && !isPractice);
   const { preferences } = useUserPreferences();
   const [today] = useState(() => dailySeed(new Date()));
   // A practice patch is kept for the day
@@ -183,6 +183,7 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
         {place && !isGuided && (mode === 'wild' ? <p className="mt-1 text-sm text-stone-600"><span aria-hidden="true">📍</span> {place.near} · {place.species.length} species</p> : <PlacePicker places={decks} place={place} onChange={changePlace} />)}
         <p className="mt-1 text-sm"><Link to="/play/how" className="inline-block py-1 font-medium text-emerald-700 underline">How to play</Link> <span aria-hidden="true">·</span> <Link to={place ? realPlace(place.id) : '/real'} className="inline-block py-1 font-medium text-emerald-700 underline">The real place</Link></p>
       </div>
+      {!isGuided && place?.state === 'development' && <p className="rounded-lg bg-amber-50 p-3 text-sm"><strong>🚧 In development.</strong> {place.missing}</p>}
       {!isGuided && mode === 'long' && longBoard && !longBoard.standsAlone && (
         <p className="text-sm text-stone-600">You began this game when long games still counted for your world, so it goes on doing so. A new one stands alone.</p>
       )}

@@ -3,6 +3,7 @@ import { fileURLToPath } from 'url';
 import { describe, it, expect } from 'vitest';
 import { bundlePack } from '../../lib/bundle.js';
 import { checkDataset, loadDataset } from '../../lib/dataset.js';
+import { DeckSchema } from '../../lib/schema.js';
 import type { Deck, GuideSpecies, Interaction, Pack, Taxon } from '../../lib/schema.js';
 import type { Region } from '../../lib/vocabulary.js';
 
@@ -77,9 +78,17 @@ describe('guides', () => {
 });
 
 describe('decks', () => {
+  it('requires a publication state and a note for unfinished decks', () => {
+    const deck = { id: 'park', name: 'Park', near: 'town', region: 'france', about: 'a', source: 'https://example.com', checked: '2026-01-01',
+      lands: [{ land: 'woods', setbacks: ['blight'] }], species: ['bird_a'], map_spot: [0, 0] };
+    expect(DeckSchema.safeParse({ ...deck, state: 'published' }).success).toBe(true);
+    expect(DeckSchema.safeParse(deck).success).toBe(false);
+    expect(DeckSchema.safeParse({ ...deck, state: 'development' }).success).toBe(false);
+    expect(DeckSchema.safeParse({ ...deck, state: 'development', missing: 'No paths yet' }).success).toBe(true);
+  });
   const withDeck = (region: Region, species: string[], grazer = 'bird_a') => errorsOf([a, b], [pack('p', 'france', ['bird_a', 'bird_b'], [{
     id: 'park', name: 'Park', near: 'town', region, about: 'a', source: 'https://example.com', checked: '2026-01-01',
-    lands: [{ land: 'woods', setbacks: ['blight'] }], grazer, species, map_spot: [0, 0],
+    lands: [{ land: 'woods', setbacks: ['blight'] }], grazer, species, state: 'published', map_spot: [0, 0],
   }])]);
 
   it('are linked by paths that lead somewhere', () => {
@@ -91,7 +100,7 @@ describe('decks', () => {
   it('can all be opened, starting from those to begin with', () => {
     const deck = (id: string, place?: string): Deck => ({
       id, name: id, near: 'town', region: 'france', about: 'a', source: 'https://example.com', checked: '2026-01-01',
-      lands: [{ land: 'woods', setbacks: ['blight'] }], grazer: 'bird_a', species: ['bird_a'], map_spot: [id.length, 0],
+      lands: [{ land: 'woods', setbacks: ['blight'] }], grazer: 'bird_a', species: ['bird_a'], state: 'published', map_spot: [id.length, 0],
       ...(place && { waits_for: [{ place, what: 'chapter_2' as const, about: 'a' }] }),
     });
     const errors = (...decks: Deck[]) => errorsOf([a, b], [pack('p', 'france', ['bird_a', 'bird_b'], decks)]).filter(e => e.includes('nothing on its map can open it'));

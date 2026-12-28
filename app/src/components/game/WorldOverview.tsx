@@ -52,7 +52,7 @@ export function WorldOverview({ decks, patches, planned, paths, opened, addPack,
   const started = new Set(startedLong());
   const level = worldLevel();
   const { preferences } = useUserPreferences();
-  const maps = [...new Set(decks.map(d => d.region))].map(region => {
+  const maps = [...new Set([...decks, ...planned].map(d => d.region))].map(region => {
     const places = decks.filter(d => d.region === region);
     const begun = places.filter(d => started.has(`${d.id}/wild`));
     const active = begun.flatMap(d => patches.get(d.id)?.filter(p => p.board.animalsCome) ?? []);
@@ -77,17 +77,15 @@ export function WorldOverview({ decks, patches, planned, paths, opened, addPack,
         {maps.map(({ region, places, waiting, begun, active, chapters, rivers, future, points }) => (
           <Link key={region} to={mapPath(region)} className="rounded-2xl border border-stone-200 bg-white p-5 text-stone-700 no-underline hover:border-emerald-600">
             <h2 className="flex justify-between gap-2 text-lg font-bold text-emerald-800">{REGIONS[region].label}<span aria-hidden="true">→</span></h2>
+            {places.length > 0 && <>
             <p className="mt-2 font-medium">{begun.length} of {places.length} {places.length === 1 ? 'place' : 'places'} started{waiting > 0 && ` · ${waiting} not open yet`}</p>
             <progress aria-label="Places started" className="my-2 h-2 w-full accent-emerald-700" value={begun.length} max={places.length} />
             {active.length < begun.length && <p>Some saves could not be replayed. Their scores are unavailable.</p>}
             <p>{chapters} {chapters === 1 ? 'chapter' : 'chapters'} done · {new Set(active.flatMap(p => p.state.patch)).size} species · {points} points</p>
             <p>{rivers.length ? `${rivers.filter(id => opened.includes(id)).length} of ${rivers.length} rivers free` : 'No river barriers'}</p>
-            {future.length > 0 && <div className="mt-3 border-t border-stone-100 pt-3 text-stone-600">
-              {(['in_progress', 'idea'] as const).map(status => {
-                const names = future.filter(p => p.state === status).map(p => p.name);
-                return names.length > 0 && <p key={status}><strong>{status === 'idea' ? 'Future ideas' : 'In progress'}</strong> · {names.join(', ')}</p>;
-              })}
-            </div>}
+            {places.some(d => d.state === 'development') && <p>🚧 Includes places in development</p>}
+            </>}
+            {future.length > 0 && <p className="mt-3 border-t border-stone-100 pt-3 text-stone-600"><strong>Future ideas</strong> · {future.map(p => p.name).join(', ')}</p>}
           </Link>
         ))}
       </div>
