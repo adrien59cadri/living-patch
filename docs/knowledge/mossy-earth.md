@@ -30,7 +30,7 @@ In [Shropshire's pond update](https://www.mossy.earth/projects/great-crested-new
 
 ### 3. Meadow and Tinicum — what fills the gap?
 
-The [Slovak flooded-forest update](https://www.mossy.earth/projects/restoring-wetlands/monitoring-2025) reports four plots. In **one** plot invasive cover fell from nearly 100% in 2020 to 20% in 2025. In two plots another introduced aster began occupying space left by giant goldenrod. Flooding and vegetation management both changed. The report cannot separate their effects.
+The [Slovak flooded-forest update](https://www.mossy.earth/projects/restoring-wetlands/monitoring-2025) reports four plots. In **one** plot invasive cover fell from nearly 100% in 2020 to 20% in 2025, and in the other three giant goldenrod strongly declined or nearly disappeared. In two plots another introduced aster began occupying space left by giant goldenrod. Flooding and vegetation management both changed. The report cannot separate their effects.
 
 **Game proposal.** Compare pulling weeds alone with pulling and establishing suitable native cover. In a later campaign visit, check what occupies the opening. Use an invader already supported by that deck and a plausible source of arrival. Preserve the lasting benefit of volunteers. A new threat should come from a visible ecological condition.
 

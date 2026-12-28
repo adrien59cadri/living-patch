@@ -88,7 +88,7 @@ A grade is about how a claim was measured, not how well known the organisation i
 
 | Source | Why |
 |---|---|
-| [Mossy Earth](https://www.mossy.earth/) | It publishes field reports and some survival rates, but we found no study by others or with a comparison, and its projects are far from here. Good for ideas, not for facts |
+| [Mossy Earth](https://www.mossy.earth/) | It publishes field reports and some survival rates, but we found no study by others or with a comparison, and its projects are far from here. Good for ideas, not for facts. See our [field notes](mossy-earth.md) |
 | Valley Forge press release on seedlings (2015) | The park's own monitoring brief [K7] covers the same years with its method, and is more careful |
 | Pennypack Trust strategic plan | A plan, not measurements |
 | Penn State and city news pages | We cite the study they are about |

@@ -11,6 +11,7 @@ Once chapter 4 is done, a patch can take on **one** great work. It gives the lan
 
 - **It is paid for over time.** 60 to 100 effort, at most 10 a turn, so it takes at least 6 to 10 turns
 - **It needs the patch to be ready**, such as a living bank on both sides or beavers that keep the dam
+- **It counts life that stays, not life that shows up.** Good land, a first animal and young born there are three steps ([field notes](knowledge/mossy-earth.md): a restored pond had frogs and toads spawning, but no newts yet). A work is finished at the third
 - **It can stall.** Each step only counts while the patch still meets the need, so a flood or blight halfway matters again
 - **It gives something to the whole map**, not to the patch that paid
 
@@ -32,6 +33,7 @@ So the choice is not "which is best" but "which place suits which purpose". The 
 - A great work is one decision, remembered by name, and gives old patches a reason to be visited again
 
 ## What to try first
+0. Show the three steps (good land, arrived, breeding) for a few animals in today's game. It is useful by itself, and the works need it
 1. One work each in three places, with the payment over time, and nothing for the map yet. Question: is saving for it more fun than ending turns?
 2. What each path gives to the map
 3. Harmony, and its place on the map and in the achievements
