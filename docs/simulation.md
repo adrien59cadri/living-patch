@@ -159,6 +159,8 @@ At a chapter boundary `isOver` becomes true. A simulator must issue `goOn` to co
 
 ## Reading a debug log
 
+Choose **Watch a replay** under Build a Patch or share **Copy replay link** from the move log. The page at `/#/play/replay?code=…` opens at the last move. Paste a short code or a log containing a replay line. Use the turn buttons or the move slider, then **Go on from here** to branch without saving. The page accepts up to 3,000 moves. A patch code does not capture campaign goals or world history. Older plain logs without a code cannot be replayed.
+
 The [copy buttons](../app/src/components/game/CopyLog.tsx) expose three different views of the same history.
 
 | Button | Contents and use |

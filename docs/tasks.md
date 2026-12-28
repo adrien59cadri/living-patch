@@ -9,16 +9,16 @@ Self-contained work that any agent or person can take. The shared rules are in [
 
 | | Task | Kind | Size | Status |
 |---|---|---|---|---|
-| 4 | [Playable replays](#4-playable-replays) | Build | Medium | Open |
+| 4 | [Playable replays](#4-playable-replays) | Build | Medium | Done [#154](https://github.com/adrien59cadri/living-patch/pull/154) |
 | 5 | [Evidence for what animals do](#5-evidence-for-what-animals-do) | Research | Small | Open |
 | 6 | [Habitat in the Life List](#6-habitat-in-the-life-list) | Fix | Small | Open |
 | 7 | [From a species to the game](#7-from-a-species-to-the-game) | Build | Small | Open |
 | 9 | [Scheduled simulation runs](#9-scheduled-simulation-runs) | Repo | Medium | Open |
-| 10 | [New York Harbor species](#10-new-york-harbor-species) | Research | Medium | Open, **next**, beside 14 |
+| 10 | [New York Harbor species](#10-new-york-harbor-species) | Research | Medium | Done [#152](https://github.com/adrien59cadri/living-patch/pull/152) |
 | 11 | [Sources for the Basque Country](#11-sources-for-the-basque-country) | Research | Small | Open |
 | 12 | [UK research](#12-uk-research) | Research | Small | Open |
 | 13 | [A salmon river in the Northwest](#13-a-salmon-river-in-the-northwest) | Research | Medium | Open |
-| 14 | [A place without deer](#14-a-place-without-deer) | Build | Large | Open, **next** |
+| 14 | [A place without deer](#14-a-place-without-deer) | Build | Large | Taken (`game/optional-grazer`) |
 | 15 | [Mussels and their fish in the catalog](#15-mussels-and-their-fish-in-the-catalog) | Data | Small | Done [#157](https://github.com/adrien59cadri/living-patch/pull/157) |
 | 16 | [Keeping cats indoors](#16-keeping-cats-indoors) | Research | Small | Open |
 | 17 | [Links between documents](#17-links-between-documents) | Repo | Small | Open |

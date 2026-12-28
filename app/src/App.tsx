@@ -25,6 +25,7 @@ const RelationshipDiagramPage = lazy(async () => {
 
 const RealLifePage = lazy(() => import('./pages/RealLifePage'));
 const PlayMenuPage = lazy(() => import('./pages/PlayMenuPage'));
+const ReplayPage = lazy(() => import('./pages/ReplayPage'));
 const PlayPage = lazy(() => import('./pages/PlayPage'));
 const HowToPlayPage = lazy(() => import('./pages/HowToPlayPage'));
 const CampaignPage = lazy(() => import('./pages/CampaignPage'));
@@ -122,6 +123,7 @@ export default function App() {
                     <Route path="/life-list" element={<LifeListPage />} />
                     <Route path="/plant" element={<PlantPage />} />
                     <Route path="/play" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><PlayMenuPage /></Suspense>} />
+                    <Route path="/play/replay" element={<Suspense fallback={<p>Loading…</p>}><ReplayPage /></Suspense>} />
                     <Route path="/play/today" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><PlayPage mode="day" /></Suspense>} />
                     <Route path="/play/practice" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><PlayPage mode="day" isPractice /></Suspense>} />
                     <Route path="/play/long/:place?" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><PlayPage mode="long" /></Suspense>} />

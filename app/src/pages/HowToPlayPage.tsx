@@ -102,7 +102,7 @@ export default function HowToPlayPage() {
             <li><strong>Chapter 1, Take root:</strong> plants, and the first animals. Give animals a second food or home, so that losing one species does not cost you another.</li>
             <li><strong>Chapter 2</strong> is about what troubles the place. In the Pennypack Creek valley it depends on the land you were dealt: hold the banks of the creek, fill the floor of the woods that deer ate bare, or keep invaders out of the meadow. In Tinicum and at the Beaver pond it is about hunters, in the Meadow about keeping it open, in the Backyard wood about letting light in, and in the Élorn valley about joining up the hedges.</li>
             <li><strong>Chapter 3, Make it whole:</strong> hunters from the top of the food chain, many pillars, and a setback that costs no animal though you paid nothing to stop it.</li>
-            <li><strong>Chapter 4, Let it go:</strong> set up what works without you, then only end turns, {HANDS_OFF} in a row. Pulling weeds is fine once your volunteers are trained. At least {Math.round(STILL_HERE * 100)}% as many species have to be here as when the chapter began.</li>
+            <li><strong>Chapter 4, Let it go:</strong> set up what works without you, then only end turns, {HANDS_OFF} in a row. Train volunteers to handle weeds. Where there is a herd, arrange a yearly hunt or put up a deer fence too. At least {Math.round(STILL_HERE * 100)}% as many species have to be here as when the chapter began.</li>
             <li><strong>After that</strong> the land is yours to shape.</li>
           </List>
           <p>

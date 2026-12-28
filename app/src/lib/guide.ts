@@ -26,6 +26,7 @@ export function guideBoard(species: Species[], symbiosis: Symbiosis[]): Board | 
     links.push({ from: id, to: food, words: wordsOf(sym) });
   }
   return {
+    grazer: 'mammal_white-tailed-deer',
     seed: 'guide', setting: settingById('creek'), speciesById, needs, links, start: GUIDE_START, deck: GUIDE_CHAIN,
     // Nobody eats anything up while there is so much else to learn
     eats: new Map(), hunters: new Map(), invaders: [], setback: SETBACKS.blight, setbackStrikes: Infinity, wish: null,

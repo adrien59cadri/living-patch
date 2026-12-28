@@ -202,7 +202,7 @@ export function checkDataset(taxa: Taxon[], packs: Pack[], interactions: Interac
         if (lands.length !== 1) errors.push(`${what}: must be on exactly one land of the deck`);
         if (start.setback && !lands.some(l => l.setbacks.includes(start.setback!))) errors.push(`${what}: ${start.setback} is not a setback of its land`);
       }
-      if (!listed.has(deck.grazer)) errors.push(`${at}: its grazer ${deck.grazer} is not one of its species`);
+      if (deck.grazer && !listed.has(deck.grazer)) errors.push(`${at}: its grazer ${deck.grazer} is not one of its species`);
     }
   }
 
