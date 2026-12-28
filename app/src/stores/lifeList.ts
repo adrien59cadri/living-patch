@@ -9,6 +9,7 @@ interface LifeListState {
 
   // Actions
   addSighting: (sighting: Omit<Sighting, 'id' | 'createdAt'>) => void;
+  setHabitat: (id: string, habitatType?: string) => void;
   restoreFromBackup: (entries: LifeListEntry[], sightings: Sighting[]) => void;
   /** Move records from retired species IDs to the current ones. Safe to call repeatedly. */
   resolveAliases: (currentIdByAlias: Map<string, string>) => void;
@@ -61,6 +62,12 @@ export const useLifeListStore = create<LifeListState>()(
             entries: updatedEntries,
           };
         });
+      },
+
+      setHabitat(id, habitatType) {
+        set(state => ({
+          sightings: state.sightings.map(s => s.id === id ? { ...s, habitatType } : s),
+        }));
       },
 
       restoreFromBackup(entries, sightings) {

@@ -1,3 +1,4 @@
+import { SightingHabitat } from './SightingHabitat';
 import { useState } from 'react';
 import type { Sighting } from '../types';
 import { useLifeList } from '../hooks/useLifeList';
@@ -16,6 +17,7 @@ export function SightingModal({ speciesId, speciesName, onClose }: Props) {
   const { addSighting } = useLifeList();
   const [date, setDate] = useState(todayISO());
   const [location, setLocation] = useState('');
+  const [habitat, setHabitat] = useState('');
   const [notes, setNotes] = useState('');
   const [weather, setWeather] = useState<WeatherCondition | ''>('');
   const [timeOfDay, setTimeOfDay] = useState<TimeOfDay | ''>('');
@@ -30,6 +32,7 @@ export function SightingModal({ speciesId, speciesName, onClose }: Props) {
     addSighting({
       speciesId,
       date,
+      habitatType: habitat || undefined,
       location: location.trim() || undefined,
       notes: notes.trim() || undefined,
       conditions: Object.keys(conditions).length > 0 ? conditions : undefined,
@@ -41,6 +44,7 @@ export function SightingModal({ speciesId, speciesName, onClose }: Props) {
     setDate(todayISO());
     setLocation('');
     setNotes('');
+    setHabitat('');
     setWeather('');
     setTimeOfDay('');
   }
@@ -100,6 +104,8 @@ export function SightingModal({ speciesId, speciesName, onClose }: Props) {
               className="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
             />
           </div>
+
+          <SightingHabitat speciesId={speciesId} value={habitat} onChange={setHabitat} />
 
           {/* Notes */}
           <div>
