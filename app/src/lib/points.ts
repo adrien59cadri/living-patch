@@ -136,7 +136,7 @@ function openedBy(board: Board, chapter: number): string {
 }
 
 /** What a move changed besides the score. */
-function noteOn(board: Board, before: GameState, after: GameState, move: Move): string | null {
+export function noteOn(board: Board, before: GameState, after: GameState, move: Move): string | null {
   const appetite = appetiteOf(after.herd);
   switch (move.type) {
     case 'add': return board.needs.has(move.id) ? null : plantLine(board, before, move.id);
@@ -196,7 +196,7 @@ export interface MoveRecord {
   headlines?: Headline[];
 }
 
-function titleOf(board: Board, move: Move, before: GameState): string {
+export function titleOf(board: Board, move: Move, before: GameState): string {
   switch (move.type) {
     case 'add': return `Added ${nameOf(board, move.id)}`;
     case 'share': return 'Shared the nursery';

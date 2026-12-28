@@ -1,11 +1,13 @@
-import type { ReactNode } from 'react';
 import { useState } from 'react';
 import { MEADOW, POND, WATER } from '../../lib/water';
 import { GAPS, GIRDLED_FALLS_AFTER, LIGHT } from '../../lib/light';
 import { GROWTH, THICKET, VOLES_HOLD } from '../../lib/growth';
 import { closesNext, crownsCloseNext, leftInShade, treeToCut, hurtByMowing, leftShaded, seedlingEaters, MOST_SEEDS, SEED_COST, THRIVING_AT, canHelp, fromWhere, leftDry, BEAVERS_DAM, HEDGE_KINDS, hedgeOf, isHeldByPlants, BITE, damBuilders, likesDryGround, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, firstToLeave, risksOf, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, raisable, raisedNext, NURSERY_GROWS, RAISE_SCARCEST, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, isOver, pondCost, RUNAWAY_BITE, wantBox, damKeepers, comersOf, neighborOf, hasFawnHunter, isLasting, isMixed, plantKinds, MIX_KINDS } from '../../lib/game';
-import { TREE, learnText, learnedIn, stillToLearn } from '../../lib/tree';
+import { learnText, learnedIn, stillToLearn } from '../../lib/tree';
 import type { LearnId, WorldMove } from '../../lib/tree';
+import { WORLD_ACTIONS, actionsNow } from '../../lib/actions';
+import type { ActionId } from '../../lib/actions';
+import { ActionList } from './ActionList';
 import { ACTION_STYLE } from './actionStyle';
 import { lackWords } from './lackWords';
 import { LearnMore } from './LearnMore';
@@ -23,8 +25,8 @@ interface Tile {
   key: string;
   /** What there is to learn about it, and the species it is about */
   lesson: LessonId;
-  /** More to show with the lesson */
-  more?: ReactNode;
+  /** Every action that belongs to it, also those that are not open yet, for the info behind the tile */
+  about?: readonly ActionId[];
   species?: Species;
   icon: string;
   title: string;
@@ -41,17 +43,18 @@ interface Tile {
   picker?: { label: string; value: string; options: { id: string; name: string }[]; move: (id: string) => Move };
 }
 
-/** What was done for the whole map so far: streams opened, places a corridor leads to from here, and what the player has learned */
-export interface World { opened: string[]; joined: string[]; learned: LearnId[] }
-const NO_WORLD: World = { opened: [], joined: [], learned: [] };
+/** What was done for the whole map so far: streams opened, places a corridor leads to from here, places played in, and what the player has learned */
+export interface World { opened: string[]; joined: string[]; played: string[]; learned: LearnId[] }
+const NO_WORLD: World = { opened: [], joined: [], played: [], learned: [] };
 
-function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened, joined, learned }: World): Tile[] {
+function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened, joined, played, learned }: World): Tile[] {
   const inTurns = (after: number) => (after - state.turn === 1 ? 'after this turn' : `in ${after - state.turn} turns`);
   const eaten = eatenNext(board, state);
   const dies = diesNext(board, state);
   const tiles: Tile[] = [{
     key: 'deer',
     lesson: 'deer',
+    about: ['cull', 'fence', 'wall', 'hunt', 'deer_fence'],
     icon: '🦌',
     title: `${state.herd} deer`,
     note: [
@@ -144,6 +147,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       text: smothered.length > 0 ? `Will smother ${names(board, smothered)}` : 'Spreading, and costs you points',
       takes: smothered.filter(id => dies.includes(id)),
       urgent: true,
+      about: ['pull', 'crew'],
       actions: [{ label: 'Pull out', move: { type: 'pull', id: species.id } }],
     });
   }
@@ -205,6 +209,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
     tiles.push({
       key: 'setback',
       lesson: byHedges ? 'runoff' : setback.id,
+      about: setback.protect ? ['protect'] : undefined,
       icon: setback.icon,
       title: `${setback.name} ${inTurns(strikes)}`,
       note: [note, first.length > 0 && `First to leave: ${names(board, first)}`].filter(Boolean).join('. ') || undefined,
@@ -219,6 +224,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
     tiles.push({
       key: 'box',
       lesson: 'boxes',
+      about: ['box'],
       icon: '🪺',
       title: nameOf(board, bird),
       text: !state.patch.includes(bird) ? 'Can come if it has a home' : risksOf(board, state, bird).some(n => n.kind === 'home') ? 'At risk: it has none of its usual homes here' : food,
@@ -234,6 +240,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
     tiles.unshift({
       key: 'water',
       lesson: 'dam_break',
+      about: ['dam', 'drain'],
       icon: WATER[water].icon,
       title: `${WATER[water].name}${builders > 0 ? ` · ${builders} beaver${builders === 1 ? '' : 's'}` : ''}`,
       text: builders >= BEAVERS_DAM ? (water < POND ? 'Your beavers are raising the dam' : 'Your beavers keep the dam up')
@@ -257,6 +264,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
     tiles.unshift({
       key: 'growth',
       lesson: 'meadow',
+      about: ['mow_part', 'mow', 'mow_plan'],
       icon: GROWTH[woody].icon,
       title: GROWTH[woody].name,
       text: state.long?.hasMowing ? 'A third is mown each year, so it stays open'
@@ -285,6 +293,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
     tiles.unshift({
       key: 'light',
       lesson: 'light',
+      about: ['girdle', 'fell', 'gap_plan'],
       icon: LIGHT[light].icon,
       title: LIGHT[light].name,
       text: opensAt !== undefined ? `A dying tree lets light in ${inTurns(opensAt)}`
@@ -324,6 +333,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
     const lockOf = (move: WorldMove) => (toLearn(move).length > 0 ? `🔒 First: ${toLearn(move).map(learnText).join('. ')}` : null);
     tiles.push({
       key: 'seeds',
+      about: ['seed', 'share'],
       lesson: 'patches',
       icon: '🤝',
       title: 'Help your next patch',
@@ -336,26 +346,32 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
     });
     const blocked = (board.opens ?? []).filter(o => priceOf(board, state, { type: 'open', id: o.to }) !== null && !opened.includes(o.to));
     if (blocked.length > 0) {
+      const known = blocked.filter(o => played.includes(o.to));
+      const lock = lockOf('open') ?? (known.length === 0 ? `🔒 First: play in ${blocked.map(o => o.name).join(' or ')}, so you know where the stream leads` : null);
       tiles.push({
         key: 'streams',
         lesson: 'open_stream',
+        about: ['open'],
         icon: '🐟',
         title: 'Blocked streams',
         text: `Fish can't get to ${blocked.map(o => o.name).join(' or ')}`,
-        note: lockOf('open') ?? 'Opened, they come by themselves in every new game there',
-        actions: lockOf('open') ? undefined : blocked.map(o => ({ label: `Open to ${o.name}`, move: { type: 'open', id: o.to } as Move })),
+        note: lock ?? 'Opened, they come by themselves in every new game there',
+        actions: lock ? undefined : known.map(o => ({ label: `Open to ${o.name}`, move: { type: 'open', id: o.to } as Move })),
       });
     }
     const roads = (board.roads ?? []).filter(r => priceOf(board, state, { type: 'corridor', id: r.to }) !== null && !joined.includes(r.to));
     if (roads.length > 0) {
+      const known = roads.filter(r => played.includes(r.to));
+      const lock = lockOf('corridor') ?? (known.length === 0 ? `🔒 First: play in ${roads.map(r => r.name).join(' or ')}, so you know where it leads` : null);
       tiles.push({
         key: 'roads',
         lesson: 'corridor',
+        about: ['corridor'],
         icon: '🐾',
         title: 'Roads in the way',
         text: `Frogs, turtles and foxes can't walk to ${roads.map(r => r.name).join(' or ')}`,
-        note: lockOf('corridor') ?? 'A strip of trees and a passage under the road lets them, both ways, for good',
-        actions: lockOf('corridor') ? undefined : roads.map(r => ({ label: `Corridor to ${r.name}`, move: { type: 'corridor', id: r.to } as Move })),
+        note: lock ?? 'A strip of trees and a passage under the road lets them, both ways, for good',
+        actions: lock ? undefined : known.map(r => ({ label: `Corridor to ${r.name}`, move: { type: 'corridor', id: r.to } as Move })),
       });
     }
   }
@@ -366,6 +382,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
     const lose = dry > 0 ? `${dry} plant${dry === 1 ? '' : 's'} of dry ground ${until === undefined ? 'would have' : dry === 1 ? 'has' : 'have'} less room` : 'Life of wet ground feels at home';
     tiles.push({
       key: 'dam',
+      about: ['dam'],
       lesson: 'dam',
       icon: '🦫',
       title: until === undefined ? (builders > 0 ? `${builders} beaver${builders === 1 ? '' : 's'}` : 'Dam the creek') : builders > 0 ? 'Beaver dam' : isLasting(board) ? 'Your dam' : `Your dam: ${until - state.turn} turn${until - state.turn === 1 ? '' : 's'} left`,
@@ -381,6 +398,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
     tiles[canDo(board, state, { type: 'pond' }) ? 'unshift' : 'push']({
       key: 'pond',
       lesson: 'pond',
+      about: ['pond'],
       icon: '🐸',
       title: 'Room for a pond',
       text: `${board.pondLife!.length} new species could come, such as ${nameOf(board, board.pondLife!.find(id => board.needs.has(id)) ?? board.pondLife![0])}`,
@@ -398,7 +416,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       state.long?.hasCrew ? 'Trained: they pull one invasive plant a turn' : priceOf(board, state, { type: 'crew' }) !== null ? 'Training adds no effort: they then pull weeds for free' : null,
       state.long?.hasNursery ? nurseryNote(board, state) : priceOf(board, state, { type: 'nursery' }) !== null ? `A nursery would plant ${NURSERY_GROWS} of your scarcest plant each turn` : null,
     ].filter(Boolean).join('. ') || undefined,
-    more: state.long ? <UnlockTree learned={[...learned, ...learnedIn(board, state)]} /> : undefined,
+    about: ['volunteer', 'crew', 'nursery', ...WORLD_ACTIONS],
     actions: [
       { label: 'Invite', move: { type: 'volunteer' } as Move },
       { label: 'Train them', move: { type: 'crew' } as Move },
@@ -412,26 +430,6 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
     } : undefined,
   });
   return tiles;
-}
-
-/** What volunteers can be asked to do for the whole map, and what is learned first */
-function UnlockTree({ learned }: { learned: LearnId[] }) {
-  return (
-    <>
-      <h3 className="font-semibold text-stone-900">Work for the whole map</h3>
-      <p>What you do in one patch unlocks work that helps the others. It is offered in long games, from chapter 2 on.</p>
-      <ul className="space-y-2">
-        {TREE.map(({ name, icon, first, then, gives }) => (
-          <li key={name}>
-            <strong><span aria-hidden="true">{icon}</span> {then}</strong> {first.every(id => learned.includes(id)) ? '🔓' : '🔒'} {gives} First:
-            <ul className="pl-1">
-              {first.map(id => <li key={id}><span role="img" aria-label={learned.includes(id) ? 'Learned' : 'Not learned yet'}>{learned.includes(id) ? '✅' : '⬜'}</span> {learnText(id)}</li>)}
-            </ul>
-          </li>
-        ))}
-      </ul>
-    </>
-  );
 }
 
 /** What the nursery does at the end of this turn */
@@ -463,10 +461,12 @@ export function Land({ board, state, onMove, only, isConnected = false, world = 
   const keys = isStale ? byHarm : [...kept.keys, ...added];
   const tiles = found.sort((a, b) => keys.indexOf(a.key) - keys.indexOf(b.key));
   const single = tiles.length === 1;
+  const learned = [...world.learned, ...learnedIn(board, state)];
+  const isForAll = (id: ActionId) => (WORLD_ACTIONS as ActionId[]).includes(id);
   return (
     // A new turn starts the row over, so what is urgent is never swiped out of sight
     <section key={state.turn} aria-label="Look after the land" className={single ? 'grid' : '-mx-4 flex snap-x gap-1.5 overflow-x-auto px-4 pb-1'}>
-      {tiles.map(({ key, lesson, more, species, icon, title, text, note, takes = [], urgent, actions = [], picker }) => {
+      {tiles.map(({ key, lesson, about = [], species, icon, title, text, note, takes = [], urgent, actions = [], picker }) => {
         const leaving = dependOn(board, state, takes).length;
         const impact = leaving > 0 ? `${leaving} animal${leaving === 1 ? '' : 's'} would leave with ${takes.length === 1 ? 'it' : 'them'}` : null;
         const look = `${single ? '' : 'w-[10.25rem] shrink-0 snap-start scroll-ml-4 sm:w-auto sm:flex-1'} flex flex-col rounded-lg border px-2 py-1.5 text-left text-xs leading-4 ${urgent ? 'border-red-300 bg-red-50 text-red-900' : 'border-stone-200 bg-white text-stone-700'}`;
@@ -474,7 +474,10 @@ export function Land({ board, state, onMove, only, isConnected = false, world = 
           <>
             <span className="flex items-start justify-between gap-1">
               <span className="font-semibold"><span aria-hidden="true">{icon}</span> {title}</span>
-              <LearnMore lesson={lesson} species={species}>{more}</LearnMore>
+              <LearnMore lesson={lesson} species={species}>
+                <ActionList title="What you can do" actions={actionsNow(board, state, about.filter(id => !isForAll(id)), actions.map(a => a.move), learned)} />
+                <ActionList title="Work for the whole map" actions={actionsNow(board, state, about.filter(isForAll), actions.map(a => a.move), learned)} />
+              </LearnMore>
             </span>
             <span className="line-clamp-2">{text}</span>
             {note && <span className="font-semibold">{note}</span>}

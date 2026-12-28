@@ -428,7 +428,9 @@ After a move, the species and links that earned points are lit violet in the pat
 
 Cards say what links them to the patch in words, the first link in view and the rest behind a button.
 
-**Being tried out**: Settings has a beta switch that adds three tabs beside the web. *Land* draws as many shapes as there are, *Graphs* a line per species, and *Story* tells what happened and why. One of them, or a mix, may replace or join the web; the others go.
+Four tabs above the patch show it in other ways: *Web* shows the links, *Land* draws as many shapes as there are, *Graphs* a line per species, and *Story* tells what happened and why, including what the player, the volunteers and the nursery did.
+
+The info behind each tile lists every action that belongs to it, with what it does, what it costs, the chapter it opens in and what is learned first (`lib/actions.ts`). A stream or a corridor can only be made to a place where the player has begun a long game.
 
 ## Keeping it varied
 `app/src/lib/__tests__/gameVariety.test.ts` plays 120 days of real puzzles. Run it with `cd app && npx vitest run gameVariety`; it prints the numbers.

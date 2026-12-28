@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { BOX_COST, FENCE_COST, SEED_COST, canDo, chainSteps, isOver, nameOf, priceOf, totalOf } from '../../lib/game';
 import type { Board, GameState, Goal, Move } from '../../lib/game';
-import { corridorOf, madeCorridors, openedStreams, readLearned, saveLearned } from '../../lib/gameStorage';
+import { corridorOf, madeCorridors, openedStreams, playedPlaces, readLearned, saveLearned } from '../../lib/gameStorage';
 import type { Mode } from '../../lib/gameStorage';
 import { waitFrom } from '../../lib/campaign';
 import { learnedIn } from '../../lib/tree';
@@ -27,9 +27,8 @@ import type { Timeline } from '../../lib/timeline';
 import { ReplayBar } from './ReplayBar';
 import type { Speed } from './ReplayBar';
 import { WishLine } from './WishLine';
-import { BetaView, ViewTabs } from './BetaViews';
-import type { PatchView } from './BetaViews';
-import { useUserPreferences } from '../../hooks/useUserPreferences';
+import { OtherView, ViewTabs } from './Views';
+import type { PatchView } from './Views';
 import { WebView } from './WebView';
 
 /** Where a game is kept, and what counts as its best */
@@ -91,9 +90,7 @@ export function Game({ board, goal, shelf, place, mode, connected = [], mission 
   for (const { marks, points } of shownLines) {
     if (marks?.on && points) earned.set(marks.on, (earned.get(marks.on) ?? 0) + points);
   }
-  const { preferences } = useUserPreferences();
-  const [chosenView, setView] = useState<PatchView>('crowd');
-  const view = preferences.betaViews ? chosenView : 'web';
+  const [view, setView] = useState<PatchView>('web');
   const web = useRef<HTMLDivElement>(null);
   const pick = (line: number | null) => {
     setPicked(line);
@@ -180,12 +177,10 @@ export function Game({ board, goal, shelf, place, mode, connected = [], mission 
       <ScoreBar board={board} state={state} goal={goal} total={total} best={best} gain={last?.gain ?? null} />
       {over && mission?.isDone(state) && !watching && mission.end(state)}
       {over && state.long && !mission?.isDone(state) && !watching && <ChapterEnd board={board} state={state} justFinished={last !== null} onGoOn={() => move({ type: 'goOn' })} connected={connected.map(d => d.name)} />}
-      {preferences.betaViews && (
-        <ViewTabs view={view} onChange={next => {
-          setView(next);
-          web.current?.scrollIntoView();
-        }} />
-      )}
+      <ViewTabs view={view} onChange={next => {
+        setView(next);
+        web.current?.scrollIntoView();
+      }} />
       {(latest || undone) && (
         <section aria-label="Last move" aria-live="polite" className="rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm text-stone-800">
           {latest
@@ -203,11 +198,11 @@ export function Game({ board, goal, shelf, place, mode, connected = [], mission 
       {!over && <ChapterGoals board={board} state={state} />}
       <WishLine board={board} state={state} onRead={setReading} onSwap={over || watching ? undefined : () => move({ type: 'wish' })} />
       <Nearby board={board} state={state} onRead={setReading} />
-      {!over && <fieldset disabled={!!watching} className="min-w-0"><Land board={board} state={state} onMove={move} isConnected={connected.length > 0} world={{ opened: openedStreams(), joined: connected.filter(d => madeCorridors().includes(corridorOf(place, d.id))).map(d => d.id), learned: readLearned() }} /></fieldset>}
+      {!over && <fieldset disabled={!!watching} className="min-w-0"><Land board={board} state={state} onMove={move} isConnected={connected.length > 0} world={{ opened: openedStreams(), joined: connected.filter(d => madeCorridors().includes(corridorOf(place, d.id))).map(d => d.id), played: playedPlaces(), learned: readLearned() }} /></fieldset>}
       <div ref={web} className="scroll-mt-28">
         {view === 'web'
           ? <WebView board={board} state={state} fresh={last?.fresh ?? null} selected={shown} onSelect={setSelected} lit={litMarks} points={earned} />
-          : <BetaView view={view} board={board} state={state} moves={moves} selected={shown} onSelect={setSelected} />}
+          : <OtherView view={view} board={board} state={state} moves={moves} selected={shown} onSelect={setSelected} />}
       </div>
 
       {shown ? (

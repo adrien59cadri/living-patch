@@ -32,6 +32,22 @@ describe('the yearly hunt on the deer tile', () => {
   });
 });
 
+describe('a road to another place', () => {
+  const meadow = longGameIn(decks.find(d => d.id === 'meadow')!, species, symbiosis, 'a')!;
+  const start = startGame(meadow);
+  const state = { ...start, effort: 40, long: { ...start.long!, chapter: 2 } };
+  const show = (played: string[]) => render(<Land board={meadow} state={state} onMove={() => {}} only={['roads']} isConnected world={{ opened: [], joined: [], played, learned: ['walkers'] }} />);
+
+  it('takes no corridor until the player has played on the other side', () => {
+    const { unmount } = show(['meadow']);
+    expect(screen.getByText(/First: play in/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Corridor to/ })).toBeNull();
+    unmount();
+    show(['meadow', meadow.roads![0].to]);
+    expect(screen.getByRole('button', { name: new RegExp(`^Corridor to ${meadow.roads![0].name}`) })).toBeInTheDocument();
+  });
+});
+
 describe('the beaver tile', () => {
   const BEAVER = 'mammal_beaver';
   const board = longGameIn(decks.find(d => d.id === 'beaver_pond')!, species, symbiosis, 'a')!;

@@ -78,7 +78,7 @@ function Stream({ path, isBlocked, to, from, names }: { path: Path; isBlocked: b
   return (
     <div className={`rounded-lg p-3 ${isBlocked ? 'bg-amber-50' : 'bg-sky-50'}`}>
       <p>{isBlocked
-        ? <><strong>🚧 {what} {what.endsWith('s') ? 'block' : 'blocks'} the stream.</strong> Open it from a long game in {from.name}, from chapter 2 on, for {OPEN_COST} effort. What it lets through in every new game in {to.name}, without a card: {names}.</>
+        ? <><strong>🚧 {what} {what.endsWith('s') ? 'block' : 'blocks'} the stream.</strong> Once you have played in {to.name}, open it from a long game in {from.name}, from chapter 2 on, for {OPEN_COST} effort. What it lets through in every new game in {to.name}, without a card: {names}.</>
         : <><strong>🐟 You opened the stream.</strong> What it lets through in every new game in {to.name}, without a card: {names}.</>}</p>
       <p className="mt-1 text-xs text-stone-600">{about} <a href={source} target="_blank" rel="noopener noreferrer" className="underline">Source ↗</a></p>
     </div>
@@ -92,7 +92,7 @@ function Road({ what, isJoined, a, b, walkers }: { what: string; isJoined: boole
     <div className={`rounded-lg p-3 ${isJoined ? 'bg-emerald-50' : 'bg-amber-50'}`}>
       {isJoined
         ? <p><strong>🐾 You made a wildlife corridor.</strong> Up to {MOST_WALKING} kinds of animals can now walk to a new game from a patch next to it. They must live well there. These can: {names}.</p>
-        : <p><strong>🚗 {what} is in the way.</strong> Make a wildlife corridor from a long game in {a.name} or {b.name}, from chapter 2 on, for {CORRIDOR_COST} effort. Then these could walk across: {names}.</p>}
+        : <p><strong>🚗 {what} is in the way.</strong> Once you have played in both places, make a wildlife corridor from a long game in {a.name} or {b.name}, from chapter 2 on, for {CORRIDOR_COST} effort. Then these could walk across: {names}.</p>}
       <p className="mt-1 text-xs text-stone-600">The road is made up. In studies these animals used passages under roads, or fewer of them died where there was one. <a href="https://digitalcommons.usu.edu/wild_facpub/777" target="_blank" rel="noopener noreferrer" className="underline">Why corridors help ↗</a></p>
     </div>
   );

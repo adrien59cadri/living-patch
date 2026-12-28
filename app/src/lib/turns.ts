@@ -1,15 +1,20 @@
 import {
-  BITE, RUNAWAY_AT, RUNAWAY_BITE, attackedNext, countOf, eatenNext, isUnhunted, linkWords, linksOf, nameOf, play, startGame, strippedNext, unlockedBy,
+  BITE, HELPERS_DID, RUNAWAY_AT, RUNAWAY_BITE, attackedNext, countOf, eatenNext, isUnhunted, linkWords, linksOf, nameOf, play, startGame, strippedNext, unlockedBy,
 } from './game';
+import { ACTIONS } from './actions';
+import type { ActionId } from './actions';
+import { noteOn, titleOf } from './points';
 import type { Board, GameState, Move } from './game';
 
-/** How the patch stood at the end of each turn, and stands now. For the beta views */
+/** How the patch stood at the end of each turn, and stands now. For the Land, Graphs and Story views */
 export interface Snapshot { turn: number; count: Record<string, number> }
 
-/** One thing that happened to a species, and why */
+/** One thing that happened, and why: to a species, or something the player or their helpers did */
 export interface Beat {
   turn: number;
-  id: string;
+  /** The species it is about. Work on the land has an icon instead */
+  id?: string;
+  icon?: string;
   title: string;
   why: string;
   /** True when it follows from the beat above it */
@@ -18,6 +23,9 @@ export interface Beat {
 }
 
 export interface History { snapshots: Snapshot[]; beats: Beat[] }
+
+/** Who did the work, in the story */
+const HELPERS: Record<keyof typeof HELPERS_DID, string> = { nursery: 'Your nursery at work', crew: 'Your volunteers at work', mow_plan: 'The yearly mowing' };
 
 const snapshotOf = (board: Board, state: GameState): Snapshot =>
   ({ turn: state.turn, count: Object.fromEntries(state.patch.map(id => [id, countOf(board, state, id)])) });
@@ -44,6 +52,11 @@ export function historyOf(board: Board, moves: Move[]): History {
     state = play(board, before, move);
     const { turn } = before;
     if (move.type === 'add' && state.patch.includes(move.id)) beats.push({ turn, id: move.id, tone: 'good', ...arrival(board, before, move.id) });
+    if (move.type in ACTIONS) {
+      const id = 'id' in move && board.speciesById.has(move.id) ? move.id : undefined;
+      beats.push({ turn, id, icon: ACTIONS[move.type as ActionId].icon, tone: 'plain', title: titleOf(board, move, before), why: noteOn(board, before, state, move) ?? '' });
+    }
+    if (move.type === 'event') beats.push({ turn, icon: '📣', tone: 'plain', title: titleOf(board, move, before), why: state.news.join(' ') });
     if (move.type !== 'end') continue;
 
     snapshots.push(snapshotOf(board, before));
@@ -65,6 +78,10 @@ export function historyOf(board: Board, moves: Move[]): History {
         title: `${nameOf(board, id)} ${left ? 'leaves' : 'is lost'}`,
         why: left ? sentence(reason.slice('left: '.length)) : `It ${reason}`,
       });
+    }
+    for (const [id, begins] of Object.entries(HELPERS_DID) as [keyof typeof HELPERS_DID, string][]) {
+      const line = state.news.find(n => n.startsWith(begins));
+      if (line) beats.push({ turn, icon: ACTIONS[id].icon, tone: 'good', title: HELPERS[id], why: line });
     }
     // Where animals come by themselves, they do so last
     for (const id of state.patch.filter(id => !before.patch.includes(id))) {

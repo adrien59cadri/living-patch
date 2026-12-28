@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { countOf, isOver, linkSentence, linkWords, linksOf, movesFrom, nameOf, play, seededRandom, startGame } from '../game';
 import type { Move } from '../game';
 import { historyOf } from '../turns';
-import { puzzleIn } from '../decks';
+import { longGameIn, puzzleIn } from '../decks';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { wordsOf } from '../../../../pack-tools/lib/interactions';
@@ -42,10 +42,20 @@ describe('the story of a game', () => {
       followed += told.filter(b => b.follows).length;
       for (const { why, id } of beats) {
         expect(why).not.toMatch(/undefined|left: /);
-        expect(board.speciesById.has(id)).toBe(true);
+        expect(id === undefined || board.speciesById.has(id)).toBe(true);
       }
     }
     expect(followed).toBeGreaterThan(0);
+  });
+
+  it('tells what the player and the volunteers did', () => {
+    const board = longGameIn(deck, species, symbiosis, 'a')!;
+    const { beats } = historyOf(board, [{ type: 'end' }, { type: 'volunteer' }, { type: 'event', id: 'crew' }, { type: 'event', id: 'weeds_came' }, { type: 'end' }, { type: 'end' }]);
+    const told = beats.map(b => `${b.title}: ${b.why}`);
+    expect(told).toContain('Invited volunteers: You now gain 5 effort a turn');
+    expect(told).toContainEqual(expect.stringMatching(/^While you were away: Trained volunteers/));
+    expect(told).toContainEqual(expect.stringMatching(/^Your volunteers at work: Your trained volunteers pulled out /));
+    expect(beats.every(b => b.id || b.icon)).toBe(true);
   });
 
   it('words a link from either end', () => {
