@@ -22,7 +22,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 7 | [From a species to the game](#7-from-a-species-to-the-game) | Build | Small | Done [#165](https://github.com/adrien59cadri/living-patch/pull/165) |
 | 9 | [Scheduled simulation runs](#9-scheduled-simulation-runs) | Repo | Medium | Done [#161](https://github.com/adrien59cadri/living-patch/pull/161) |
 | 10 | [New York Harbor species](#10-new-york-harbor-species) | Research | Medium | Done [#152](https://github.com/adrien59cadri/living-patch/pull/152) |
-| 11 | [Sources for the Basque Country](#11-sources-for-the-basque-country) | Research | Small | Taken (`data/basque-adour`) |
+| 11 | [Sources for the Basque Country](#11-sources-for-the-basque-country) | Research | Small | Done [#174](https://github.com/adrien59cadri/living-patch/pull/174) |
 | 12 | [UK research](#12-uk-research) | Research | Small | Open |
 | 13 | [A salmon river in the Northwest](#13-a-salmon-river-in-the-northwest) | Research | Medium | Done [#163](https://github.com/adrien59cadri/living-patch/pull/163) |
 | 14 | [A place without deer](#14-a-place-without-deer) | Build | Large | Done [#151](https://github.com/adrien59cadri/living-patch/pull/151) and [#153](https://github.com/adrien59cadri/living-patch/pull/153) |

@@ -11,7 +11,7 @@ A map of France like the one around Philadelphia. **The map and the first game, 
 | 3 | **Nord and Pas-de-Calais**: old mining land, dunes, and the marshes of Saint-Omer | Start from bare spoil heaps | Not researched |
 | 4 | **Écrins**: high mountain | Live by altitude, with a short summer | Not researched |
 | 5 | **Chartreuse**: mountain forest | Old trees and dead wood | Not researched |
-| 6 | **Basque Country**: green hills, oak and beech, short rivers to the sea | Grazing: how much is right | Not researched |
+| 6 | **Basque Country**: green hills, oak and beech, short rivers to the sea | Grazing: how much is right | Pastoral use documented in the guide. Local grazing thresholds still unknown |
 
 The lines of the map would be **journeys that animals make**: storks, swallows and ospreys flying north and south, and eels, salmon and lampreys swimming up from the sea.
 
