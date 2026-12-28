@@ -187,3 +187,37 @@ test.describe('LifeListStats bar on home page', () => {
     await expect(page).toHaveURL(LIFE_LIST_URL);
   });
 });
+
+test('habitat is optional, editable and exported, and two habitats earn Wide-ranging', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto(MONARCH_URL);
+  const open = page.getByRole('button', { name: /log sighting/i });
+  const save = page.getByRole('button', { name: /save sighting/i });
+  const done = page.getByRole('button', { name: /done/i });
+  const habitat = page.getByRole('combobox', { name: /habitat/i });
+  await open.click();
+  await expect(habitat).toHaveValue('');
+  await save.click();
+  await done.click();
+  await page.reload();
+  await page.getByText('Add habitat').click();
+  await expect(habitat).toHaveValue('');
+  const first = (await habitat.selectOption({ index: 1 }))[0];
+  await page.reload();
+  await expect(page.getByTitle('Wide-ranging — not yet earned')).toBeVisible();
+  await open.click();
+  const field = page.getByRole('dialog').getByRole('combobox', { name: /habitat/i });
+  const second = (await field.selectOption({ index: 2 }))[0];
+  await save.click();
+  await expect(field).toHaveValue('');
+  await done.click();
+  await expect(page.getByTitle('Wide-ranging — earned')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  await page.goto('/#/settings');
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: /^export$/i }).click();
+  const file = await pending;
+  const { readFile } = await import('node:fs/promises');
+  const backup = JSON.parse(await readFile(await file.path(), 'utf8'));
+  expect(backup.sightings).toEqual([expect.objectContaining({ habitatType: first }), expect.objectContaining({ habitatType: second })]);
+});
