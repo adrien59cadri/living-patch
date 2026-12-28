@@ -192,4 +192,11 @@ export const readMode = (): Mode => {
   // Before there were three modes, only isLong was kept
   return mode === 'long' || mode === 'wild' ? mode : mode === undefined && isLong === true ? 'long' : 'day';
 };
-export const saveMode = (mode: Mode) => write(MODE_KEY, { mode });
+export const wasPractice = (): boolean => read(MODE_KEY).isPractice === true;
+/** The endless game played last. Kept while a daily patch is played, so that the way back to it stays */
+export const readEndless = (): { mode: Mode; place: string } | null => {
+  const { endless } = read(MODE_KEY) as { endless?: { mode: Mode; place: string } };
+  return endless && typeof endless.place === 'string' && (endless.mode === 'long' || endless.mode === 'wild') ? endless : null;
+};
+export const saveMode = (mode: Mode, place?: string, isPractice = false) =>
+  write(MODE_KEY, { mode, isPractice, endless: mode === 'day' ? readEndless() : place ? { mode, place } : null });

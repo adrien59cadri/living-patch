@@ -15,6 +15,9 @@ import { MOST_COMING, MOST_STOCK, MOST_WALKING } from '../lib/patches';
 import { CLOSES_EVERY, DAILY_CLOSES_EVERY, VOLES_HOLD } from '../lib/growth';
 import { LESSONS } from '../lib/lessons';
 import type { LessonId } from '../lib/lessons';
+import { Crumbs } from '../components/game/Crumbs';
+import { useDataset } from '../hooks/useDataset';
+import { lastPath } from '../lib/playPaths';
 import { LearnMore } from '../components/game/LearnMore';
 import { ACTION_STYLE } from '../components/game/actionStyle';
 
@@ -49,15 +52,16 @@ function Mode({ name, goal, children }: { name: ReactNode; goal: string; childre
 
 /** The rules of Build a Patch in one place. Every number comes from the rules themselves. */
 export default function HowToPlayPage() {
+  const { decks } = useDataset();
   // The address holds the page, so an ordinary #link would leave it
   const jump = (id: PartId) => document.getElementById(id)?.scrollIntoView();
   return (
     <div className="space-y-4 text-sm leading-6 text-stone-700">
       <div>
-        <Link to="/play" className="text-emerald-700 underline">← Build a Patch</Link>
+        <Crumbs />
         <h1 className="mt-1 text-2xl font-bold text-stone-800">How to play</h1>
         <p>New here? The guided game teaches the basics by doing them, in about a minute.</p>
-        <Link to="/play?guide=1" className={`${ACTION_STYLE} mt-2 inline-block px-3 py-1.5`}>Play the guided game</Link>
+        <Link to="/play/today?guide=1" className={`${ACTION_STYLE} mt-2 inline-block px-3 py-1.5`}>Play the guided game</Link>
       </div>
 
       <nav aria-label="On this page" className="flex flex-wrap gap-2">
@@ -75,6 +79,10 @@ export default function HowToPlayPage() {
       </Part>
 
       <Part id="modes">
+        <p>
+          <strong>Single patches</strong> are played for their own sake: Today's patch, Practice and the Long game. <strong>Your world</strong> is the
+          map, where patches help each other. It is played as Let them come.
+        </p>
         <Mode name="Today's patch" goal={`the most points in ${TURNS} turns.`}>
           <p>
             A new puzzle each day, the same for everyone. Stars show how close you came to the best game the computer found. A wish, such as bringing
@@ -150,7 +158,7 @@ export default function HowToPlayPage() {
             That is enough for the two that come, not for young: those take {(NEW_ANIMALS + 1) * FOOD_EACH}. “Settling in” shows who is here but raises none yet. You
             gain {WILD_EFFORT_PER_TURN} effort a turn, as animals cost nothing. After a turn in which nobody came, one that can't come makes way for one that can. You can also
             look for other animals yourself, for {SWAP_COST} effort. It has the same four chapters as the long game, but you can arrange a yearly hunt from the start.
-            The <Link to="/play/map" className="text-emerald-700 underline">map of places</Link> is played this way: tap a place to go to its patch.
+            The <Link to="/play/world" className="text-emerald-700 underline">map of places</Link> is played this way: tap a place to go to its patch.
           </p>
         </Mode>
         <p>In <Link to="/settings" className="text-emerald-700 underline">Settings</Link> you can try two experiments.</p>
@@ -291,7 +299,7 @@ export default function HowToPlayPage() {
         </ul>
       </Part>
 
-      <Link to="/play" className="sticky bottom-3 z-[5] block rounded-lg bg-emerald-700 py-2.5 text-center font-medium text-white shadow-lg hover:bg-emerald-800">Back to your patch</Link>
+      <Link to={lastPath(decks)} className="sticky bottom-3 z-[5] block rounded-lg bg-emerald-700 py-2.5 text-center font-medium text-white shadow-lg hover:bg-emerald-800">Back to your patch</Link>
     </div>
   );
 }

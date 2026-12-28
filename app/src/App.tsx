@@ -1,4 +1,4 @@
-import { HashRouter, Routes, Route } from 'react-router-dom';
+import { HashRouter, Navigate, Routes, Route } from 'react-router-dom';
 import { UpdateBanner } from './components/UpdateBanner';
 import { Link } from 'react-router-dom';
 import { Suspense, lazy, useEffect } from 'react';
@@ -24,6 +24,7 @@ const RelationshipDiagramPage = lazy(async () => {
 });
 
 const RealLifePage = lazy(() => import('./pages/RealLifePage'));
+const PlayMenuPage = lazy(() => import('./pages/PlayMenuPage'));
 const PlayPage = lazy(() => import('./pages/PlayPage'));
 const HowToPlayPage = lazy(() => import('./pages/HowToPlayPage'));
 const CampaignPage = lazy(() => import('./pages/CampaignPage'));
@@ -120,10 +121,16 @@ export default function App() {
                     <Route path="/species" element={<SpeciesPage />} />
                     <Route path="/life-list" element={<LifeListPage />} />
                     <Route path="/plant" element={<PlantPage />} />
-                    <Route path="/play" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><PlayPage /></Suspense>} />
-                    <Route path="/play/map" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><MapPage /></Suspense>} />
+                    <Route path="/play" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><PlayMenuPage /></Suspense>} />
+                    <Route path="/play/today" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><PlayPage mode="day" /></Suspense>} />
+                    <Route path="/play/practice" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><PlayPage mode="day" isPractice /></Suspense>} />
+                    <Route path="/play/long/:place?" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><PlayPage mode="long" /></Suspense>} />
+                    <Route path="/play/world/:region?" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><MapPage /></Suspense>} />
+                    <Route path="/play/world/:region/:place" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><PlayPage mode="wild" /></Suspense>} />
+                    <Route path="/play/map" element={<Navigate to="/play/world" replace />} />
                     <Route path="/play/records" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><RecordsPage /></Suspense>} />
-                    <Route path="/play/campaign" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><CampaignPage /></Suspense>} />
+                    <Route path="/play/story" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><CampaignPage /></Suspense>} />
+                    <Route path="/play/campaign" element={<Navigate to="/play/story" replace />} />
                     <Route path="/play/how" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><HowToPlayPage /></Suspense>} />
                     <Route path="/real" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><RealLifePage /></Suspense>} />
                     <Route path="/learn" element={<LearnPage />} />

@@ -11,10 +11,10 @@ import { Hand } from './Hand';
 import { Land } from './Land';
 import { WebView } from './WebView';
 
-interface Props { board: Board; onDone: () => void }
+interface Props { board: Board; onDone: () => void; /** What the button at the end says */ next: string }
 
 /** The first game: two turns that teach adding species, ending a turn, and answering the deer, by doing it. */
-export function Guide({ board, onDone }: Props) {
+export function Guide({ board, onDone, next }: Props) {
   const [state, setState] = useState(() => startGame(board));
   const [fresh, setFresh] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
@@ -67,7 +67,7 @@ export function Guide({ board, onDone }: Props) {
               <li><strong>A wish</strong>, different each day, is worth {WISH_BONUS} points</li>
             </ul>
             <button onClick={onDone} className="mt-3 w-full rounded-lg bg-emerald-700 py-2.5 font-medium text-white hover:bg-emerald-800">
-              Play today's patch
+              {next}
             </button>
           </>
         )}

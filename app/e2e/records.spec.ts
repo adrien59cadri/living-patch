@@ -35,8 +35,7 @@ test('the difficulty is chosen in Settings, for the next long game', async ({ pa
   await page.goto('/#/settings');
   await page.getByRole('group', { name: 'Difficulty' }).getByRole('button', { name: /Hard/ }).click();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
-  await page.goto('/#/play');
-  await page.getByRole('button', { name: 'Long game' }).click();
+  await page.goto('/#/play/long');
   await page.getByRole('button', { name: 'New game' }).click();
   await expect(page.getByText('Difficulty of a new patch: ⛈️ Hard')).toBeVisible();
   await page.getByRole('button', { name: /New patch/ }).click();

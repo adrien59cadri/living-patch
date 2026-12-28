@@ -9,18 +9,18 @@ test('the campaign is a trial that is turned on in Settings', async ({ page }) =
   await page.addInitScript(items => { for (const [k, v] of items) if (!localStorage.getItem(k)) localStorage.setItem(k, v); }, setUp(false));
   await page.goto('/#/play');
   await expect(page.getByRole('heading', { name: 'Build a Patch' })).toBeVisible();
-  await expect(page.getByRole('link', { name: /Campaign/ })).toBeHidden();
+  await expect(page.getByRole('link', { name: /Bring the creek back/ })).toBeHidden();
   await page.goto('/#/settings');
   await page.getByRole('button', { name: /^Campaign: bring the creek back: off/ }).click();
   await page.goto('/#/play');
-  await page.getByRole('link', { name: /Campaign/ }).click();
+  await page.getByRole('link', { name: /Bring the creek back/ }).click();
   await expect(page.getByRole('region', { name: 'Next mission' })).toContainText('The broken dam');
 });
 
 test('a mission is played, kept over a refresh, and started over', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.addInitScript(items => { for (const [k, v] of items) localStorage.setItem(k, v); }, setUp(true));
-  await page.goto('/#/play/campaign');
+  await page.goto('/#/play/story');
   await page.getByRole('button', { name: 'Begin' }).click();
   await expect(page.getByRole('heading', { name: 'The broken dam' })).toBeVisible();
   await page.getByRole('button', { name: 'Wait' }).click();
@@ -40,7 +40,7 @@ test('a decision leads to the next mission, with its news', async ({ page }) => 
   const moves = Array.from({ length: 40 }, () => ({ type: 'end' }));
   await page.addInitScript(items => { for (const [k, v] of items) if (!localStorage.getItem(k)) localStorage.setItem(k, v); }, [...setUp(true),
     ['living-patch-game-campaign-v1', JSON.stringify({ id: 'creek_year_one', done: 0, isPlaying: true, chosen: [], from: 0, seconds: 0, games: { beaver_pond: { seed: 'long-abcde~broken_dam', rules: 17, moves } } })]]);
-  await page.goto('/#/play/campaign');
+  await page.goto('/#/play/story');
   await page.getByText('Is this mission going wrong?').click();
   await page.getByRole('button', { name: 'Move on anyway' }).click();
   const end = page.getByRole('region', { name: 'End of the mission' });
@@ -51,7 +51,7 @@ test('a decision leads to the next mission, with its news', async ({ page }) => 
   await expect(page.getByRole('region', { name: 'The year' })).toContainText('You chose: To the creek');
   await page.getByRole('button', { name: 'Begin' }).click();
   await expect(page.getByRole('heading', { name: 'Bare banks' })).toBeVisible();
-  await page.goto('/#/play/campaign');
+  await page.goto('/#/play/story');
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Bare banks' })).toBeVisible();
 });

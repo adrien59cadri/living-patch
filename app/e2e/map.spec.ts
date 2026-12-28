@@ -5,7 +5,7 @@ const GAMES = { meadow: { game: { seed: 'long-abcde', rules: 15, moves: [{ type:
 
 test('the map shows what can cross between two places', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
-  await page.goto('/#/play/map');
+  await page.goto('/#/play/world');
   await page.getByRole('button', { name: 'What can cross between Pennypack Creek valley and Tinicum Marsh' }).click();
   const between = page.getByRole('region', { name: 'Between Pennypack Creek valley and Tinicum Marsh' });
   await expect(between).toContainText('Pennypack Creek valley → Tinicum Marsh');
@@ -21,7 +21,7 @@ test('the map shows what can cross between two places', async ({ page }) => {
 });
 
 test('the whole map can be started over, after asking', async ({ page }) => {
-  await page.goto('/#/play/map');
+  await page.goto('/#/play/world');
   await expect(page.getByRole('button', { name: /^Meadow/ })).toBeVisible();
   await page.evaluate(games => localStorage.setItem('living-patch-game-long-v1', JSON.stringify(games)), GAMES);
   await page.reload();
@@ -36,7 +36,7 @@ test('the whole map can be started over, after asking', async ({ page }) => {
 
 test('the backyard wood opens to the light', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
-  await page.goto('/#/play/map');
+  await page.goto('/#/play/world');
   await page.getByRole('button', { name: /^Backyard wood/ }).click();
   await expect(page.getByText('🌲 Deep shade').first()).toBeVisible();
   const cut = page.getByRole('button', { name: /Cut one down/ });
@@ -48,7 +48,7 @@ test('the backyard wood opens to the light', async ({ page }) => {
 
 test('an opened stream shows on the map, and its fish wait next door where animals come by themselves', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
-  await page.goto('/#/play/map');
+  await page.goto('/#/play/world');
   const sign = page.getByRole('button', { name: /^What can cross between Backyard wood and Pennypack/ });
   await expect(sign).toHaveAccessibleName(/stream blocked/);
   await sign.click();
@@ -69,7 +69,7 @@ test('an opened stream shows on the map, and its fish wait next door where anima
   await expect(sign).not.toHaveAccessibleName(/stream blocked/);
   await expect(page.getByText('Rivers reconnected: 1 of 2')).toBeVisible();
   await expect(page.locator('[data-river="blocked"]')).toHaveCount(1);
-  await page.goto('/#/play');
+  await page.goto('/#/play/world/northeast_pa/backyard_wood');
   const nearby = page.getByRole('region', { name: 'Nearby' });
   await expect(nearby.getByRole('button', { name: /American Eel/ })).toBeVisible();
   await expect(nearby.getByText('🐟 from the river')).toBeVisible();
@@ -77,7 +77,7 @@ test('an opened stream shows on the map, and its fish wait next door where anima
 
 test('the map says what to learn first, and a corridor takes the road out of the way', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
-  await page.goto('/#/play/map');
+  await page.goto('/#/play/world');
   const tree = page.getByRole('region', { name: 'Tech tree' });
   await expect(tree.getByRole('button', { name: /: locked$/ })).toHaveCount(3);
   await tree.getByRole('button', { name: /^Open streams/ }).click();
@@ -100,21 +100,19 @@ test('the map says what to learn first, and a corridor takes the road out of the
 test('a tap on a place opens its game, and asks first where a neighbor can help', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
-  await page.goto('/#/play/map');
+  await page.goto('/#/play/world');
   await page.getByRole('button', { name: /^Tinicum Marsh/ }).click();
-  await expect(page).toHaveURL(/#\/play$/);
-  await expect(page.getByRole('combobox').first()).toHaveValue('tinicum');
-  await expect(page.getByRole('button', { name: 'Let them come' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page).toHaveURL(/#\/play\/world\/northeast_pa\/tinicum$/);
   // A long game at Pennypack that is past its first chapter
   await page.evaluate(games => localStorage.setItem('living-patch-game-long-v1', games), JSON.stringify(helper));
-  await page.goto('/#/play/map');
+  await page.goto('/#/play/world');
   await page.reload();
   await page.getByRole('button', { name: /^Meadow/ }).click();
   const choice = page.getByRole('region', { name: 'Meadow' });
   await expect(choice.getByRole('button', { name: 'Start alone' })).toBeInViewport();
   await choice.getByRole('button', { name: /Start next to your Pennypack/ }).click();
-  await expect(page.getByRole('combobox').first()).toHaveValue('meadow');
-  await page.goto('/#/play/map');
+  await expect(page).toHaveURL(/\/meadow$/);
+  await page.goto('/#/play/world');
   await page.getByRole('button', { name: /^Pennypack/ }).click();
   await expect(page.getByText('Chapter 3').first()).toBeVisible();
 });
@@ -122,7 +120,7 @@ test('a tap on a place opens its game, and asks first where a neighbor can help'
 test('a new game can begin in a situation of its own, from the map and from New game', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
-  await page.goto('/#/play/map');
+  await page.goto('/#/play/world');
   await page.getByRole('button', { name: /^Pennypack/ }).click();
   const choice = page.getByRole('region', { name: 'Pennypack Creek valley', exact: true });
   await expect(choice.getByRole('radio', { name: 'The usual start' })).toBeChecked();

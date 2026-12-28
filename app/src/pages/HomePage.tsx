@@ -1,33 +1,18 @@
 import { Fragment, useMemo, useState } from 'react';
-import type { FormEvent, ReactNode } from 'react';
+import type { FormEvent } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
+import { Row } from '../components/Row';
 import { SmallPhoto } from '../components/SmallPhoto';
 import { useDataset } from '../hooks/useDataset';
 import { useLifeList } from '../hooks/useLifeList';
 import { chainOfDay } from '../lib/chainOfDay';
-import { saveMode } from '../lib/gameStorage';
-import type { Mode } from '../lib/gameStorage';
 import { getCommonName } from '../lib/labels';
 import { dailySeed } from '../lib/random';
-import { resumeOf } from '../lib/resume';
+import { TODAY, WORLD, gamePath } from '../lib/playPaths';
+import { DAY_WORDS, resumeOf } from '../lib/resume';
 
 const HOME_REGION = 'northeast_pa';
 const MAIN_BUTTON = 'block w-full rounded-lg bg-emerald-700 px-4 py-3 text-center text-sm font-semibold text-white no-underline hover:bg-emerald-800';
-
-/** One line of a door: where it goes, and what is there */
-function Row({ to, name, children, onClick }: { to: string; name: string; children: ReactNode; onClick?: () => void }) {
-  return (
-    <li>
-      <Link to={to} onClick={onClick} className="flex items-center justify-between gap-3 py-3 text-stone-800 no-underline hover:text-emerald-800">
-        <span>
-          <span className="block text-sm font-semibold">{name}</span>
-          <span className="block text-sm text-stone-600">{children}</span>
-        </span>
-        <span aria-hidden="true" className="text-stone-400">›</span>
-      </Link>
-    </li>
-  );
-}
 
 function Search() {
   const navigate = useNavigate();
@@ -61,9 +46,6 @@ export default function HomePage() {
 
   // The species list used to be here, so its filters may be in a link or a bookmark
   if (params.size > 0) return <Navigate to={`/species?${params}`} replace />;
-
-  const play = (mode: Mode) => () => saveMode(mode);
-  const dayWords = { new: 'A new puzzle every day, the same for everyone', started: 'You have started it', done: 'Played. Try to beat your score' }[day];
 
   return (
     <div className="space-y-6">
@@ -111,12 +93,12 @@ export default function HomePage() {
         <section aria-labelledby="play" className="rounded-2xl border border-stone-200 bg-white p-5">
           <h2 id="play" className="text-xl font-bold text-stone-900">Play</h2>
           <p className="mb-4 mt-1 text-sm text-stone-600">Build a patch of land where every species finds what it needs.</p>
-          {long ? <Link to="/play" onClick={play(long.mode)} className={MAIN_BUTTON}>Go on: {long.place}, turn {long.turn}</Link>
-            : <Link to="/play" onClick={play('day')} className={MAIN_BUTTON}>{isNew ? 'Play your first patch' : day === 'started' ? "Go on with today's patch" : "Play today's patch"}</Link>}
+          {long ? <Link to={gamePath(long.mode, decks.find(d => d.id === long.id))} className={MAIN_BUTTON}>Go on: {long.place}, turn {long.turn}</Link>
+            : <Link to={TODAY} className={MAIN_BUTTON}>{isNew ? 'Play your first patch' : day === 'started' ? "Go on with today's patch" : "Play today's patch"}</Link>}
           <ul className="mt-3 divide-y divide-stone-200">
-            {(long || isNew) && <Row to="/play" onClick={play('day')} name="Today's patch">{dayWords}</Row>}
-            {!long && <Row to="/play" onClick={play('long')} name="Long game">Look after one place for as long as you like</Row>}
-            <Row to="/play/map" name="Map of places">{decks.length} connected places, where animals come by themselves</Row>
+            {(long || isNew) && <Row to={TODAY} name="Today's patch">{DAY_WORDS[day]}</Row>}
+            {!long && <Row to="/play/long" name="Long game">One place, for as long as you like</Row>}
+            <Row to={WORLD} name="Your world">{decks.length} connected places, where animals come by themselves</Row>
             <Row to="/play/how" name="How to play">The rules, and what to do when things go wrong</Row>
           </ul>
         </section>

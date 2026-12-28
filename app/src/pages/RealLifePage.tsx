@@ -41,7 +41,7 @@ export default function RealLifePage() {
       <div>
         <h1 className="text-2xl font-bold text-stone-800">In real life</h1>
         <p className="mt-1">The real places behind the patches, what goes wrong there, and what people do about it. Each entry links to the pages it comes from.</p>
-        <p className="mt-1"><Link to="/play/map" className="inline-block py-1 font-medium text-emerald-700 underline">Map of places</Link> <span aria-hidden="true">·</span> <Link to="/species" className="inline-block py-1 font-medium text-emerald-700 underline">Species</Link> <span aria-hidden="true">·</span> <Link to="/play/how" className="inline-block py-1 font-medium text-emerald-700 underline">How to play</Link></p>
+        <p className="mt-1"><Link to="/play/world" className="inline-block py-1 font-medium text-emerald-700 underline">Map of places</Link> <span aria-hidden="true">·</span> <Link to="/species" className="inline-block py-1 font-medium text-emerald-700 underline">Species</Link> <span aria-hidden="true">·</span> <Link to="/play/how" className="inline-block py-1 font-medium text-emerald-700 underline">How to play</Link></p>
       </div>
 
       {regions.map(region => (
@@ -52,7 +52,7 @@ export default function RealLifePage() {
               <summary className={HEAD}>{name} <span className="font-normal text-stone-600">· {about}</span></summary>
               <div className={BODY}>
                 {real ? <><Facts facts={real.facts} /><Sources links={real.links} /></> : <p>We have not collected sources about this place yet.</p>}
-                {!isIdea && <Link to="/play/map" className="inline-block py-1 font-medium text-emerald-700 underline">Find it on the map</Link>}
+                {!isIdea && <Link to="/play/world" className="inline-block py-1 font-medium text-emerald-700 underline">Find it on the map</Link>}
               </div>
             </details>
           ))}

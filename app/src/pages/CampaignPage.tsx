@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ACTION_STYLE } from '../components/game/actionStyle';
 import { Game } from '../components/game/Game';
+import { Crumbs } from '../components/game/Crumbs';
 import type { Shelf } from '../components/game/Game';
 import { MissionEnd } from '../components/game/MissionEnd';
 import { useDataset } from '../hooks/useDataset';
@@ -141,7 +142,7 @@ function CampaignGame({ campaign }: { campaign: Campaign }) {
   return (
     <div className="space-y-4 text-sm text-stone-700">
       <div>
-        <Link to="/play" className="text-emerald-700 underline">← Build a Patch</Link>
+        <Crumbs />
         <h1 className="mt-1 text-2xl font-bold text-stone-800">{campaign.name}</h1>
         <p>{campaign.about}</p>
       </div>

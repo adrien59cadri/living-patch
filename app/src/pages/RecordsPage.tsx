@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
+import { Crumbs } from '../components/game/Crumbs';
 import { useDataset } from '../hooks/useDataset';
 import { LONG_RULES } from '../lib/game';
+import { lastPath } from '../lib/playPaths';
 import { LEVELS } from '../lib/level';
 import { ALL_FIRSTS, readRecords } from '../lib/recordStore';
 import type { PatchRecord } from '../lib/recordStore';
@@ -36,9 +38,10 @@ export default function RecordsPage() {
   return (
     <div className="space-y-4 text-sm text-stone-700">
       <div>
+        <Crumbs />
         <h1 className="text-2xl font-bold text-stone-800">Achievements</h1>
         <p className="mt-1">Your best patches and maps, and what you did for the first time. They stay when you start a patch or the map over. You can clear them in <Link to="/settings" className="text-emerald-700 underline">Settings</Link>.</p>
-        <p className="mt-1"><Link to="/play" className="inline-block py-1 font-medium text-emerald-700 underline">Back to the game</Link> <span aria-hidden="true">·</span> <Link to="/play/map" className="inline-block py-1 font-medium text-emerald-700 underline">Map of places</Link></p>
+        <p className="mt-1"><Link to={lastPath(decks)} className="inline-block py-1 font-medium text-emerald-700 underline">Back to the game</Link> <span aria-hidden="true">·</span> <Link to="/play/world" className="inline-block py-1 font-medium text-emerald-700 underline">Map of places</Link></p>
       </div>
 
       <section aria-label="Firsts" className={card}>
