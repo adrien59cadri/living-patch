@@ -12,7 +12,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 |---|---|---|---|---|
 | 23 | [Weather and dams, a trial](#23-weather-and-dams-a-trial) | Build | Large | Open |
 | 19 | [Tidy the documents](#19-tidy-the-documents) | Repo | Medium | Open |
-| 20 | [Take the herd out of game.ts](#20-take-the-herd-out-of-gamets) | Repo | Medium | Open |
+| 20 | [Take the herd out of game.ts](#20-take-the-herd-out-of-gamets) | Repo | Medium | Done [#170](https://github.com/adrien59cadri/living-patch/pull/170) |
 | 21 | [Sand and floods on the Loire](#21-sand-and-floods-on-the-loire) | Research | Medium | Open |
 | 22 | [How water moves](#22-how-water-moves) | Research and design | Medium | Done [#168](https://github.com/adrien59cadri/living-patch/pull/168) |
 | 18 | [Oyster trial](#18-oyster-trial) | Build | Medium | Done [#160](https://github.com/adrien59cadri/living-patch/pull/160) |
@@ -27,7 +27,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 13 | [A salmon river in the Northwest](#13-a-salmon-river-in-the-northwest) | Research | Medium | Done [#163](https://github.com/adrien59cadri/living-patch/pull/163) |
 | 14 | [A place without deer](#14-a-place-without-deer) | Build | Large | Done [#151](https://github.com/adrien59cadri/living-patch/pull/151) and [#153](https://github.com/adrien59cadri/living-patch/pull/153) |
 | 15 | [Mussels and their fish in the catalog](#15-mussels-and-their-fish-in-the-catalog) | Data | Small | Done [#157](https://github.com/adrien59cadri/living-patch/pull/157) |
-| 16 | [Keeping cats indoors](#16-keeping-cats-indoors) | Research | Small | Open |
+| 16 | [Keeping cats indoors](#16-keeping-cats-indoors) | Research | Small | Done [#173](https://github.com/adrien59cadri/living-patch/pull/173) |
 | 17 | [Links between documents](#17-links-between-documents) | Repo | Small | Done [#155](https://github.com/adrien59cadri/living-patch/pull/155) |
 
 **Order: 20, 23, 21, 16, 11, 12.** 22 comes early because the player asked for it. 5 and 21 are what the next place is chosen from.
