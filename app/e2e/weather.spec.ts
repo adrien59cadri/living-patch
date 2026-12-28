@@ -10,7 +10,7 @@ test('mend before a dry turn and retain weather after switching off', async ({ p
   await page.evaluate(() => { Math.random = () => 0.6; });
   await page.getByRole('button', { name: /New patch/ }).click();
   const land = page.getByRole('region', { name: 'Look after the land' });
-  await expect(land).toContainText('Now dry');
+  await expect(land.getByText(/☀️ Dry/).first()).toBeVisible();
   const mend = land.getByRole('button', { name: /^Mend the dam/ });
   await mend.click();
   await expect(land).toContainText('holds through first dry turn');
