@@ -1,3 +1,4 @@
+import { TrialButton } from '../components/game/TrialButton';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useDataset } from '../hooks/useDataset';
@@ -375,7 +376,10 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
       {about && (
         <section aria-label={about.name} className="space-y-1 rounded-lg border border-dashed border-stone-400 bg-white p-4">
           <h2 className="text-lg font-semibold text-stone-900">{about.icon} {about.name}</h2>
-          <p className="font-medium">{about.state === 'in_progress' ? '🚧 In progress. You can’t play here yet.' : '💡 An idea for the future. You can’t play here yet.'}</p>
+          {about.name === 'Oyster reef' && place.region === 'northeast_pa' ? <>
+            <p>The full map place is a future idea. Play a three-minute trial on two reefs now.</p>
+            <TrialButton trial="betaReef" to="/play/reef" label={preferences.betaReef ? 'Play Two reefs, one boat' : 'Turn it on and play'} />
+          </> : <p className="font-medium">{about.state === 'in_progress' ? '🚧 In progress. You can’t play here yet.' : '💡 An idea for the future. You can’t play here yet.'}</p>}
           <p>{about.about}</p>
           {about.real && <p><Link to={realPlace(about.name)} className="inline-block py-1 font-medium text-emerald-700 underline">🌍 Learn more about the real place</Link></p>}
         </section>

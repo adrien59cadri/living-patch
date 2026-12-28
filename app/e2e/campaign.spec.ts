@@ -5,15 +5,12 @@ const setUp = (isOn: boolean) => [
   ...(isOn ? [['living-patch-preferences', JSON.stringify({ showThumbnailsInList: false, ecologicalStatusMode: 'all', betaCampaign: true })]] : []),
 ];
 
-test('the campaign is a trial that is turned on in Settings', async ({ page }) => {
+test('the campaign is available from the menu without Settings', async ({ page }) => {
   await page.addInitScript(items => { for (const [k, v] of items) if (!localStorage.getItem(k)) localStorage.setItem(k, v); }, setUp(false));
   await page.goto('/#/play');
   await expect(page.getByRole('heading', { name: 'Build a Patch' })).toBeVisible();
-  await expect(page.getByRole('link', { name: /Bring the creek back/ })).toBeHidden();
-  await page.goto('/#/settings');
-  await page.getByRole('button', { name: /^Campaign: bring the creek back: off/ }).click();
-  await page.goto('/#/play');
   await page.getByRole('link', { name: /Bring the creek back/ }).click();
+  await page.getByRole('button', { name: 'Turn it on and play' }).click();
   await expect(page.getByRole('region', { name: 'Next mission' })).toContainText('The broken dam');
 });
 
