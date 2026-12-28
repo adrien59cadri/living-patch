@@ -1,4 +1,71 @@
-# Water at the Beaver pond
+# Water in every patch
+
+**Proposal for Claude’s review before task 35.** Start with **new Long and Let them come games** under a new rules number. Leave daily games alone until both modes have been played. Replay every earlier save with its original rules, including the weather trial. Retire the trial switch for new starts. The [earlier pond experiments](#water-at-the-beaver-pond) below explain the trade-offs. The separate overflow pond stays deferred.
+
+## Read the box
+
+One unit is a game counter. A turn covers a spell of weather. These are design values. The [University of Minnesota](https://extension.umn.edu/natural-resources/conservation/agricultural-soil-and-water/soil-properties) explains how soil pores and texture affect storage and drainage. [USGS](https://www.usgs.gov/water-science-school/science/evapotranspiration-and-water-cycle?page=1) combines evaporation and plants’ water use as evapotranspiration. The [pond sources](#what-the-evidence-allows) support upstream flow, leaks, repairs and managed outlets. [NOAA](https://oceanservice.noaa.gov/facts/saltmarsh.html) illustrates tidal flooding and drainage in salt marshes. Use just that exchange for Tinicum, a **freshwater** tidal marsh in the base pack. No salinity assumption. None of these sources assigns a capacity, rate or threshold to a deck.
+
+| Weather | Rain from above | Demand to air | Extra runoff from uphill on connected land |
+|---|---:|---:|---:|
+| Rain | 2 | 0 | 1 |
+| Steady | 1 | 1 | 0 |
+| Dry | 0 | 1 | 0 |
+
+| Land | Left input in addition to rain | Storage | Start / limit | Normal at end | Reserved out |
+|---|---|---|---|---|---|
+| Woods | 0 | Root zone | 2 / 3 | 1–3 | 0 |
+| Meadow | 0 | Shallow soil | 2 / 2 | 1–2 | 0 |
+| Creek | 1 + runoff | Banks | 2 / 3 | 1–3 | 1 downstream |
+| Marsh | 2 + runoff | Wet hollows | 3 / 3 | 2–3 | 2 ebb |
+| Old field | 0 | Shallow soil | 1 / 2 | 1–2 | 0 |
+| Shady woods | 0 | Deep soil | 3 / 4 | 1–4 | 0 |
+| Hedges and stream | 1 + runoff | Banks and roots | 2 / 3 | 1–3 | 1 downstream |
+| Beaver pond | Runoff | Basin behind crest | 4 / 4 | 3–4 | 0 |
+
+The marsh row is for a tidal site. Omit both tidal terms at inland sites. Show the high stage before ebb even on a dry turn. Through-flow stays in the stream even when its banks are dry. Later, replace the runoff input with upstream discharge where connected. Never count both.
+
+## Resolve once per turn
+
+1. Show wear and the next two spells using the existing independent weather stream. Preview the current spell, first with automatic builder work, then with each proposed action included before payment. Recompute after each choice. Keep the chosen outlet open through repairs.
+2. Add stored water, rain and left input. Set aside reserved out. Subtract air demand up to the water remaining. The rest is available to store.
+3. Limit = crest or soil capacity minus damage, capped by the outlet. Split excess into leakage (above damaged height up to crest), controlled release (above outlet up to damaged height) and spill (above crest). **Out = reserved + those three. Next = stored + rain + left − air − out.** Damage already lowers the limit. Never subtract it again.
+4. Apply habitat fit once, before next turn’s offers. Show losses before confirming End turn. Record the resulting water alongside the matching counts in Graphs, with the local names below. Forecast, undo and replay use the same step.
+
+![Dry woods use the last stored unit](water-woods.svg)
+![A full pond spills three](water-pond.svg)
+![A leak lowers the usable crest by one](water-leak.svg)
+![A creek passes one and spills two](water-creek.svg)
+
+## Replace the overlapping rules
+
+- **Local fit.** Keep existing land eligibility. A full soil store still means woods or grassland. At zero suppress one turn of moisture-dependent plant growth, with drought-tolerant plants exempt. Creek banks follow soil, stream residents retain flow. Tidal residents keep their habitat through ebb. Use the existing [fitAt](../app/src/lib/water.ts) matrix only for standing-water habitat. Pond storage 0, 1, 2, 3–4 means Meadow, Wet meadow, Marsh and Pond respectively. The fourth unit replaces the trial’s free first dry turn. It must refill. Keep edge and running-water exceptions.
+- **Events.** Replace drought and dry year with announced dry spells (two and six turns). Replace flood with a rain turn and two extra incoming units. Show flooded banks when spill reaches two on stream land. Apply the existing vulnerable-plant check there once, honoring living banks. Keep ordinary spill harmless elsewhere. Replace dam break with one visible point of damage before work. Weather checks still count toward chapters. Retire direct drops, forced refill, extra growth penalties and automatic beaver water gains. Keep unrelated blight and runoff checks.
+- **Work.** Remove Raise the water. On streams, dam adds one temporary bank-storage slot for the existing timer. Expiry spills excess. Dig a pond adds one empty hollow slot to soil, enabling pond cards only while that slot is filled. For that hollow alone use the pond fit, leaving the surrounding soil unchanged. Drain lowers the target by one until closed. Outlet caps storage at two. Mend removes one leak, build restores one lost crest step up to four. Wear follows the trial (leak first, then lower crest, minimum usable height one). Four builders repair every third turn as in the trial. Hedges or existing drought protection retain one unit by reducing air demand once during the spell. Display the adjusted number. Each intervention changes one term, with no second protection roll.
+
+## Matched weather test outside the game
+
+Python 3, one Random(seed) per run for seeds 0 through 999, reset for each row. Take 24 successive randrange(100) draws. Below 40 means rain, 40–81 steady, otherwise dry. Apply steps 2–3 with the table above. No jobs, events, wear or builders. The last row starts full at four with a persistent one-unit leak. Counts are **turns out of 24,000**. Empty is included in low. Spill here counts turns with any excess including leaks.
+
+| Land | Below normal | Empty | Excess |
+|---|---:|---:|---:|
+| Woods | 840 | 840 | 8,473 |
+| Meadow | 2,134 | 2,134 | 8,736 |
+| Creek | 809 | 564 | 9,247 |
+| Marsh | 2,134 | 621 | 9,321 |
+| Old field | 2,647 | 2,647 | 8,538 |
+| Shady woods | 267 | 267 | 8,407 |
+| Hedges and stream | 809 | 564 | 9,247 |
+| Beaver pond | 2,166 | 197 | 9,318 |
+| Pond with leak | 6,917 | 594 | 9,757 |
+
+The [trial comparison](tasks.md#34-water-in-every-patch-the-plan) saw losses rise from 113 to 134 in Let them come (+19%) and 43 to 91 in Long (+112%). This test measures exposure only. I expect smaller increases with a sound pond because a single dry turn from full keeps pond fit. Long still risks repeated losses, especially in a six-turn drought. A persistent leak more than triples time below normal. Mend **before** rain, close the outlet, and delay open-water species if the preview crosses below Marsh. A full pond cannot survive six dry turns intact by repairs alone. Offer shore plants and show which residents will leave. In woods and fields expect slower growth before outright losses.
+
+Before shipping, compare losses per land and mode on matched deals and equal turns with the same player policy. Include an idle run and a forecast-aware run. Stop for review above a quarter more losses in any land, or any increase from zero. Check old fixed games unchanged. Claude should first review the local fit boundaries, especially the six-turn drought and the price of losing a hollow.
+
+---
+
+## Water at the Beaver pond
 
 **Prototype C first.** Show the height of the dam and the water separately. Repair before a dry spell to hold water longer. Raising the dam cannot create rain. A player can still choose a wet meadow. This is a design experiment, with no change to the game.
 
