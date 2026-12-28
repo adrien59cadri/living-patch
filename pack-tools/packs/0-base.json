@@ -3851,7 +3851,15 @@
           "fish_american-eel"
         ],
         "about": "In 2012 and 2013 three old mill dams were taken out of Darby Creek, which runs through the marsh, to let eels, herring and other fish pass. That the dams still stand when you begin, and that they lie between these two places, is made up.",
-        "source": "https://response.restoration.noaa.gov/node/1216"
+        "source": "https://response.restoration.noaa.gov/node/1216",
+        "ladder": {
+          "name": "An eel ladder",
+          "brings": [
+            "fish_american-eel"
+          ],
+          "about": "Eel ladders are real: on the Patapsco River in Maryland 36,683 eels climbed one in 2022. Fewer than 40 a year had, until a dam further down came out. That one stands here is made up.",
+          "source": "https://news.maryland.gov/dnr/?p=42711"
+        }
       }
     },
     {
@@ -3910,7 +3918,15 @@
           "fish_creek-chub"
         ],
         "about": "The wood has a small creek. That it runs into Pennypack Creek, and that a pipe under a road hangs too high for fish to get in, is made up. Such pipes are real: in a stream in Kansas no fish got past one, and creek chubs did in each of the 3 years after it was taken out.",
-        "source": "https://pubs.usgs.gov/publication/70256633"
+        "source": "https://pubs.usgs.gov/publication/70256633",
+        "ladder": {
+          "name": "An eel ladder",
+          "brings": [
+            "fish_american-eel"
+          ],
+          "about": "An eel ladder is a tube or ramp that eels climb. The one on the Patapsco River in Maryland passed 36,683 eels in 2022. That one stands at this pipe is made up, as the pipe is.",
+          "source": "https://news.maryland.gov/dnr/?p=42711"
+        }
       },
       "road": {
         "what": "A busy road"

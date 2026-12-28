@@ -3,7 +3,8 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useDataset } from '../hooks/useDataset';
 import { LONG_RULES, dailySeed, isOver,  totalOf } from '../lib/game';
 import type { Board, Help } from '../lib/game';
-import { newSeed, readLong, readLongBest, readMode, restartLong, saveLong, saveMode, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed, madeCorridors, openedStreams } from '../lib/gameStorage';
+import { newSeed, readLong, readLongBest, readMode, restartLong, saveLong, saveMode, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed, builtLadders, madeCorridors, openedStreams } from '../lib/gameStorage';
+import { firstsIn, saveFirsts, savePatchRecord } from '../lib/records';
 import { longGameIn, puzzleIn, wildGameIn } from '../lib/decks';
 import type { Mode } from '../lib/gameStorage';
 import { connectedTo, helpFrom, patchesOf, pathsNow, withRiver } from '../lib/patches';
@@ -47,7 +48,11 @@ const longShelf = (board: Board, place: string): Shelf => ({
   read: () => readLong(place)?.moves ?? [],
   save: moves => saveLong(place, { seed: board.seed, moves, rules: board.rules, help: board.help }),
   best: () => readLongBest(place),
-  saveBest: state => saveLongBest(place, state.long!.wishes),
+  saveBest: state => {
+    savePatchRecord(board, state, place.replace('/wild', ''));
+    return saveLongBest(place, state.long!.wishes);
+  },
+  earn: state => saveFirsts(firstsIn(board, state)),
 });
 
 
@@ -77,11 +82,13 @@ export default function PlayPage() {
     if (!place || !isLong) return null;
     const saved = readLong(shelfId);
     if (!saved || (longSeed && longSeed !== saved.seed)) {
-      const [seed, help] = [longSeed ?? newSeed(), withRiver(undefined, place.id, paths, openedStreams())];
+      const [seed, help] = [longSeed ?? newSeed(undefined, false, preferences.level), withRiver(undefined, place.id, paths, openedStreams(), builtLadders())];
       return mode === 'wild' ? wildGameIn(place, species, symbiosis, seed, LONG_RULES, help) : longGameIn(place, species, symbiosis, seed, LONG_RULES, LONG_RULES, help);
     }
     const rules = saved.rules ?? 1;
     return mode === 'wild' ? wildGameIn(place, species, symbiosis, saved.seed, rules, saved.help) : longGameIn(place, species, symbiosis, saved.seed, rules, rules, saved.help);
+    // A change of level is for the next game, not for one on the screen
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [place, shelfId, species, symbiosis, paths, mode, isLong, longSeed]);
   const connected = useMemo(() => (place && mode !== 'day' ? connectedTo(place.id, pathsNow(paths, openedStreams(), madeCorridors()), decks) : []), [place, paths, decks, mode]);
   /** What the player's other patches could give a new game here. Their games are played back for it, so only when asked */
@@ -91,8 +98,8 @@ export default function PlayPage() {
     return patches.map(patch => helpFrom(patch, place, by, mode === 'wild')).find(help => help !== null) ?? [];
   });
   const startLong = (help?: Help, start?: string, isSlow?: boolean) => {
-    const seed = newSeed(start, isSlow);
-    saveLong(shelfId, { seed, moves: [], rules: LONG_RULES, help: withRiver(help, place.id, paths, openedStreams()) });
+    const seed = newSeed(start, isSlow, preferences.level);
+    saveLong(shelfId, { seed, moves: [], rules: LONG_RULES, help: withRiver(help, place.id, paths, openedStreams(), builtLadders()) });
     setLongSeed(seed);
   };
   // Counts restarts, as the game begins again on the same board
@@ -125,7 +132,7 @@ export default function PlayPage() {
           Add species that depend on each other. The longer the food chain, the more points.
         </p>
         {place && <PlacePicker places={decks} place={place} onChange={changePlace} />}
-        <p className="mt-1 text-sm">{decks.length > 1 && <><Link to="/play/map" className="inline-block py-1 font-medium text-emerald-700 underline">Map of places</Link> <span aria-hidden="true">·</span> </>}<Link to="/play/how" className="inline-block py-1 font-medium text-emerald-700 underline">How to play</Link> <span aria-hidden="true">·</span> <Link to="/settings" className="inline-block py-1 font-medium text-emerald-700 underline">Try new features</Link></p>
+        <p className="mt-1 text-sm">{decks.length > 1 && <><Link to="/play/map" className="inline-block py-1 font-medium text-emerald-700 underline">Map of places</Link> <span aria-hidden="true">·</span> </>}<Link to="/play/records" className="inline-block py-1 font-medium text-emerald-700 underline">Achievements</Link> <span aria-hidden="true">·</span> <Link to="/play/how" className="inline-block py-1 font-medium text-emerald-700 underline">How to play</Link> <span aria-hidden="true">·</span> <Link to="/settings" className="inline-block py-1 font-medium text-emerald-700 underline">Try new features</Link></p>
       </div>
       {preferences.betaCampaign && !(guided && guide) && (
         <Link to="/play/campaign" className="block rounded-lg border border-emerald-700 bg-white p-3 text-sm text-stone-700 no-underline hover:bg-emerald-50"><strong className="text-emerald-800">🏞️ Campaign: bring the creek back</strong> <span className="text-xs">(trial)</span><br />Six missions over one year, on patches that you come back to</Link>
@@ -139,7 +146,7 @@ export default function PlayPage() {
           ))}
         </div>
       )}
-      {!(guided && guide) && longBoard && <NewGame key={shelfId} canBeSlow={preferences.betaSlow} onStart={startLong} onRestart={restart} starts={place.starts} offers={offers} brought={place && withRiver(undefined, place.id, paths, openedStreams())?.brought} nameOf={id => getCommonName(speciesById.get(id)?.common_name) ?? id} />}
+      {!(guided && guide) && longBoard && <NewGame key={shelfId} canBeSlow={preferences.betaSlow} level={preferences.level} onStart={startLong} onRestart={restart} starts={place.starts} offers={offers} brought={place && withRiver(undefined, place.id, paths, openedStreams(), builtLadders())?.brought} nameOf={id => getCommonName(speciesById.get(id)?.common_name) ?? id} />}
       {guided && guide ? <Guide board={guide} onDone={endGuide} />
         : longBoard ? <Game key={`${mode}/${longBoard.seed}/${run}`} board={longBoard} goal={null} shelf={longShelf(longBoard, shelfId)} place={place.id} mode={mode} connected={connected.map(c => c.deck)} />
         : puzzle ? <Game key={puzzle.board.seed} board={puzzle.board} goal={puzzle.goal} shelf={shelfOfDay(puzzle.board, today)} place={place.id} mode={mode} /> : (

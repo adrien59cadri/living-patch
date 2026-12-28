@@ -43,11 +43,11 @@ interface Tile {
   picker?: { label: string; value: string; options: { id: string; name: string }[]; move: (id: string) => Move };
 }
 
-/** What was done for the whole map so far: streams opened, places a corridor leads to from here, places played in, and what the player has learned */
-export interface World { opened: string[]; joined: string[]; played: string[]; learned: LearnId[] }
-const NO_WORLD: World = { opened: [], joined: [], played: [], learned: [] };
+/** What was done for the whole map so far: streams opened, places a ladder leads to, places a corridor leads to from here, places played in, and what the player has learned */
+export interface World { opened: string[]; ladders: string[]; joined: string[]; played: string[]; learned: LearnId[] }
+const NO_WORLD: World = { opened: [], ladders: [], joined: [], played: [], learned: [] };
 
-function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened, joined, played, learned }: World): Tile[] {
+function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened, ladders, joined, played, learned }: World): Tile[] {
   const inTurns = (after: number) => (after - state.turn === 1 ? 'after this turn' : `in ${after - state.turn} turns`);
   const eaten = eatenNext(board, state);
   const dies = diesNext(board, state);
@@ -353,12 +353,15 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       tiles.push({
         key: 'streams',
         lesson: 'open_stream',
-        about: ['open'],
+        about: ['ladder', 'open'],
         icon: '🐟',
         title: 'Blocked streams',
-        text: `Fish can't get to ${blocked.map(o => o.name).join(' or ')}`,
-        note: lock ?? 'Opened, they come by themselves in every new game there',
-        actions: lock ? undefined : blocked.map(o => ({ label: `Open to ${o.name}`, move: { type: 'open', id: o.to } as Move })),
+        text: blocked.map(o => `${o.what} on the way to ${o.name}${ladders.includes(o.to) ? ', with a ladder' : ''}`).join('. '),
+        note: lock ?? 'A few fish climb a ladder. Take it out, and all can pass',
+        actions: lock ? undefined : blocked.flatMap(o => [
+          ...(ladders.includes(o.to) || priceOf(board, state, { type: 'ladder', id: o.to }) === null ? [] : [{ label: `Ladder: ${o.name}`, move: { type: 'ladder', id: o.to } as Move }]),
+          { label: `Take out ${o.what.toLowerCase()}`, move: { type: 'open', id: o.to } as Move },
+        ]),
       });
     }
     const roads = (board.roads ?? []).filter(r => priceOf(board, state, { type: 'corridor', id: r.to }) !== null && !joined.includes(r.to));

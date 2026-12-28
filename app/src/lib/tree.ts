@@ -46,7 +46,7 @@ export interface Branch {
 }
 export const TREE: Branch[] = [
   { name: 'Plants', icon: '🤝', first: ['seed', 'nursery'], move: 'share', then: 'Share a nursery', short: 'Shared nursery', gives: 'It raises plants for new games next to it.' },
-  { name: 'Water', icon: '🌊', first: ['fish'], move: 'open', then: 'Open a blocked stream', short: 'Open streams', gives: 'Fish then come by themselves in every new game at the other end.' },
+  { name: 'Water', icon: '🌊', first: ['fish'], move: 'open', then: 'Open a blocked stream', short: 'Open streams', gives: 'Fish then come by themselves in every new game at the other end. A ladder is cheaper, but only a few kinds climb it.' },
   { name: 'Wildlife', icon: '🐾', first: ['walkers'], move: 'corridor', then: 'Make a wildlife corridor', short: 'Corridors', gives: 'Frogs, turtles, foxes and others then walk over to new games. You must have played in both places.' },
 ];
 

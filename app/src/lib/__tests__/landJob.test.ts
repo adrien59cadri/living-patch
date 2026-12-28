@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { longGameIn } from '../decks';
-import { LONG_RULES } from '../game';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 
@@ -29,6 +28,6 @@ describe('the second chapter in the Pennypack valley', () => {
   });
 
   it('keeps its goals in games begun before', () => {
-    for (const board of boards(LONG_RULES - 1)) expect(kinds(board.chapters![1].goals)).toEqual(['water', 'water_life', 'bank']);
+    for (const board of boards(18)) expect(kinds(board.chapters![1].goals)).toEqual(['water', 'water_life', 'bank']);
   });
 });

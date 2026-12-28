@@ -36,7 +36,7 @@ describe('a road to another place', () => {
   const meadow = longGameIn(decks.find(d => d.id === 'meadow')!, species, symbiosis, 'a')!;
   const start = startGame(meadow);
   const state = { ...start, effort: 40, long: { ...start.long!, chapter: 2 } };
-  const show = (played: string[]) => render(<Land board={meadow} state={state} onMove={() => {}} only={['roads']} isConnected world={{ opened: [], joined: [], played, learned: ['walkers'] }} />);
+  const show = (played: string[]) => render(<Land board={meadow} state={state} onMove={() => {}} only={['roads']} isConnected world={{ opened: [], ladders: [], joined: [], played, learned: ['walkers'] }} />);
 
   it('takes no corridor until the player has played on the other side', () => {
     const { unmount } = show(['meadow']);

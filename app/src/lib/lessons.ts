@@ -195,12 +195,16 @@ export const LESSONS: Record<LessonId, Lesson> = {
     real: [
       'Eels grow up in fresh water and spawn in the ocean, so a dam far downstream matters. After a large dam came out of a Virginia river in 2004, eels became more common in streams far above it.',
       'In 2012 and 2013 three old mill dams were taken out of Darby Creek, which runs through Tinicum Marsh, to let eels, herring and other fish pass.',
+      'A ladder helps a few kinds past a dam that stays. On the Patapsco River in Maryland, fewer than 40 eels a year climbed one until 2018. Then the dam further down came out, and 36,683 climbed it in 2022.',
+      'It works less well for others. On three East Coast rivers with ways past their dams, fewer than 3 in 100 American shad got past them all.',
       'A pipe under a road can be as bad as a dam when it hangs above the water. In a stream in Kansas no fish got up past one. In each of the 3 years after it came out, creek chubs did.',
     ],
-    game: 'What a stream costs to open, which fish come, and that they come with each new game are game rules. That the dams at Tinicum still stand when you begin is made up, and so is the pipe at the Backyard wood.',
+    game: 'What a stream or a ladder costs, which fish come, and that they come with each new game are game rules. That the dams at Tinicum still stand when you begin is made up, and so is the pipe at the Backyard wood.',
     sources: [
       { title: 'Hitt and others, 2012: dam removal and eels', url: 'https://pubs.usgs.gov/publication/70039369' },
       { title: 'NOAA: three dams out of Darby Creek', url: 'https://response.restoration.noaa.gov/node/1216' },
+      { title: 'Maryland: the eel ladder at Daniels Dam', url: 'https://news.maryland.gov/dnr/?p=42711' },
+      { title: 'Yale e360: fish ladders and shad', url: 'https://e360.yale.edu/features/blocked_migration_fish_ladders_on_us_dams_are_not_effective' },
       { title: 'Fish and a perched culvert, 2023', url: 'https://pubs.usgs.gov/publication/70256633' },
     ],
   },

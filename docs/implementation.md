@@ -23,6 +23,7 @@ Browser storage holds user data. The [service worker](../app/service-worker.js) 
 | Daily and practice | [gameStorage.ts](../app/src/lib/gameStorage.ts) scopes progress to the day and moves to the seed. Best scores are stored separately. |
 | Long games | Each place has separate slots for standard play and Let them come (`placeId/wild`). Restart keeps the deal and starting help. Starting another game replaces the slot. |
 | Map | Current moves and retained world state determine open streams and corridors. Undo can reverse an active game's work. Learned actions persist across games. |
+| Achievements | [recordStore.ts](../app/src/lib/recordStore.ts) keeps high scores and firsts. Starting a patch or the map over leaves them. Only Settings clears them. It must not import `game.ts`. What earns them is in `records.ts`. |
 | Campaign | `CampaignSave` holds its own per-place games, mission progress, choices and undo boundary. Keep step and choice IDs stable and append events to `EVENT_IDS` in [campaign-events.ts](../pack-tools/lib/campaign-events.ts). |
 
 ### Renaming a species
@@ -33,7 +34,7 @@ Keep the old ID in the taxon's `aliases`. [useCurrentLifeListIds](../app/src/hoo
 
 A long save contains the seed, ordered moves, rules version and any starting help. The place and mode select the slot. The board and intermediate states are reconstructed.
 
-1. Read the saved rules with `saved.rules ?? 1`. New games use `LONG_RULES`. Preserve the entire seed, including the `slow-` prefix for slower games and optional start suffix such as `~flood`. Existing start IDs and their definitions must remain stable.
+1. Read the saved rules with `saved.rules ?? 1`. New games use `LONG_RULES`. Preserve the entire seed, including the `slow-` prefix for slower games, the level after it (`long-hard-…`, [level.ts](../app/src/lib/level.ts)) and optional start suffix such as `~flood`. Existing start IDs and their definitions must remain stable.
 2. Rebuild with `longGameIn` or `wildGameIn` and the original `saved.help`. The standard loader passes the saved version for both rules and link selection. The wild loader handles historical differences internally. Recomputing help from today's map can change the opening board.
 3. [timelineOf](../app/src/lib/timeline.ts) applies each move and keeps intermediate states in memory for undo, redo and replay. If a move is invalid it returns `null`. The UI then opens an empty timeline. A valid replay can also drift if a changed rule produces different populations or cards.
 
@@ -76,7 +77,7 @@ Paths below are relative to the repository root or to `app/src/` for frontend mo
 | Population | `birthsOf`, `roomFor` and `feed` govern growth and consumption. `isUnhunted` checks outbreaks. Invasive plants can be pulled. Predators only slow pests marked `only_slowed` in newer long games. |
 | Chapters | `chapters.ts` sets place-specific goals through `landJob` and `goalsNow`. `Chapter.brings` holds back species. Simulation loops must handle `isOver` at chapter boundaries and continue with `goOn`. Check every land with `chapters.test.ts`. |
 | Cards and arrivals | `answersFor` keeps solutions available. `risksOf` and `firstToLeave` handle vulnerable animals. In Let them come, `board.animalsCome` restricts cards to plants and `nearbyOf`, `lackOf` and `settle` govern arrivals. Deck neighbors use `comersOf` and sourced `arrives` data. |
-| Map | Pack `paths`, `lines` and deck `map_spot` feed `MapPage.tsx`. `patches.ts` computes starting help with `helpFrom` and `withRiver`. Opening streams, sharing nursery stock and creating corridors benefit future games. |
+| Map | Pack `paths`, `lines` and deck `map_spot` feed `MapPage.tsx`. `patches.ts` computes starting help with `helpFrom` and `withRiver`. A ladder (`ladder` on a path's `opens`) brings only the kinds listed for it, and the stream stays blocked. Opening streams, sharing nursery stock and creating corridors benefit future games. |
 | Actions and views | Add move descriptions to `actions.ts`. `tree.ts` and `Land.tsx` control visibility. `ahead.ts` orders cards for display. `Views.tsx` uses `turns.ts` for history. |
 
 For the version history, see the comment above `LONG_RULES` in [game.ts](../app/src/lib/game.ts). For player-facing rules, update [How to play](../app/src/pages/HowToPlayPage.tsx) alongside [game design](game-design.md).
