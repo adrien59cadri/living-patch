@@ -14,92 +14,164 @@
       "species": [
         {
           "id": "bird_european-robin",
-          "functional_description": "Small passerine instantly recognisable by its orange breast, common in gardens and forests across France. Feeds mainly on earthworms, insects, and berries. Often follows gardeners and wild boar that turn over the soil."
+          "functional_description": {
+            "en": "Small passerine instantly recognisable by its orange breast, common in gardens and forests across France. Feeds mainly on earthworms, insects, and berries. Often follows gardeners and wild boar that turn over the soil.",
+            "fr": "Petit passereau reconnaissable à sa poitrine orange, commun dans les jardins et les forêts de toute la France. Se nourrit surtout de vers de terre, d'insectes et de baies. Suit souvent les jardiniers et les sangliers qui retournent la terre."
+          }
         },
         {
           "id": "bird_great-tit",
-          "functional_description": "Common passerine of forests and gardens. Nests in tree cavities, particularly in old beeches. Regulates insect populations in summer and switches to seeds in winter."
+          "functional_description": {
+            "en": "Common passerine of forests and gardens. Nests in tree cavities, particularly in old beeches. Regulates insect populations in summer and switches to seeds in winter.",
+            "fr": "Passereau commun des forêts et des jardins. Niche dans les cavités d'arbres, surtout de vieux hêtres. Limite les insectes en été et passe aux graines en hiver."
+          }
         },
         {
           "id": "bird_european-green-woodpecker",
-          "functional_description": "The most recognisable European woodpecker, known for its laughing call. Feeds mainly on ants, probing lawns and ant mounds. Excavates tree cavities that are later used by many other species.",
+          "functional_description": {
+            "en": "The most recognisable European woodpecker, known for its laughing call. Feeds mainly on ants, probing lawns and ant mounds. Excavates tree cavities that are later used by many other species.",
+            "fr": "Le pic le plus reconnaissable d'Europe, connu pour son rire. Se nourrit surtout de fourmis, qu'il cherche dans les pelouses et les fourmilières. Creuse des cavités qui servent ensuite à beaucoup d'autres espèces."
+          },
           "is_keystone": true,
           "keystone_type": "ecosystem_engineer",
-          "keystone_description": "Forest ecosystem engineer. Abandoned cavities shelter great tits, owls, bats, and kingfishers."
+          "keystone_description": {
+            "en": "Forest ecosystem engineer. Abandoned cavities shelter tits, owls and bats.",
+            "fr": "Ingénieur de la forêt. Ses cavités abandonnées abritent mésanges, chouettes et chauves-souris."
+          }
         },
         {
           "id": "bird_eurasian-jay",
-          "functional_description": "Corvid renowned for its acorn-caching behaviour: a single bird buries several thousand acorns each autumn and forgets a portion, effectively planting oak trees. A key vector of forest regeneration.",
+          "functional_description": {
+            "en": "Corvid renowned for its acorn-caching behaviour: a single bird buries several thousand acorns each autumn and forgets a portion, effectively planting oak trees. A key vector of forest regeneration.",
+            "fr": "Corvidé connu pour ses réserves de glands : un seul oiseau en enterre plusieurs milliers chaque automne et en oublie une partie, plantant ainsi des chênes. Un acteur clé du renouvellement des forêts."
+          },
           "is_keystone": true,
           "keystone_type": "seed_disperser",
-          "keystone_description": "Key seed disperser of oak forests. Transports acorns hundreds of metres, enabling colonisation of new areas and forest recovery after disturbance."
+          "keystone_description": {
+            "en": "Key seed disperser of oak forests. Transports acorns hundreds of metres, enabling colonisation of new areas and forest recovery after disturbance.",
+            "fr": "Grand disperseur des graines de chêne. Transporte les glands sur des centaines de mètres, ce qui permet à la forêt de gagner du terrain et de se rétablir."
+          }
         },
         {
           "id": "bird_common-cuckoo",
-          "functional_description": "Famous brood parasite that lays its eggs in the nests of other birds. One of the few species that consumes hairy caterpillars such as the pine processionary moth, playing a role in regulating some forest pests."
+          "functional_description": {
+            "en": "Famous brood parasite that lays its eggs in the nests of other birds. One of the few species that consumes hairy caterpillars such as the pine processionary moth, playing a role in regulating some forest pests.",
+            "fr": "Célèbre parasite qui pond dans le nid d'autres oiseaux. L'une des rares espèces à manger des chenilles poilues comme la processionnaire du pin, ce qui aide à limiter certains ravageurs des forêts."
+          }
         },
         {
           "id": "bird_common-kestrel",
-          "functional_description": "Small falcon famous for its characteristic hovering flight. Feeds mainly on voles and small mammals, providing natural rodent control over farmland.",
+          "functional_description": {
+            "en": "Small falcon famous for its characteristic hovering flight. Feeds mainly on voles and small mammals, providing natural rodent control over farmland.",
+            "fr": "Petit faucon célèbre pour son vol sur place. Se nourrit surtout de campagnols et de petits mammifères, et limite ainsi les rongeurs dans les champs."
+          },
           "is_keystone": true,
           "keystone_type": "predator",
-          "keystone_description": "Apex predator of open habitats. Controls vole and rodent populations, protecting crops and maintaining grassland balance."
+          "keystone_description": {
+            "en": "Apex predator of open habitats. Controls vole and rodent populations, protecting crops and maintaining grassland balance.",
+            "fr": "Grand prédateur des milieux ouverts. Limite campagnols et autres rongeurs, protège les cultures et l'équilibre des prairies."
+          }
         },
         {
           "id": "mammal_wild-boar",
-          "functional_description": "Powerful rooter that turns over the soil in search of acorns, beech mast, and underground fungi. Soil disturbance promotes plant diversity and creates opportunities for many species.",
+          "functional_description": {
+            "en": "Powerful rooter that turns over the soil in search of acorns, beech mast, and underground fungi. Soil disturbance promotes plant diversity and creates opportunities for many species.",
+            "fr": "Puissant fouisseur qui retourne le sol à la recherche de glands, de faines et de champignons souterrains. Ce travail du sol favorise la diversité des plantes et profite à beaucoup d'espèces."
+          },
           "is_keystone": true,
           "keystone_type": "ecosystem_engineer",
-          "keystone_description": "Forest soil engineer. Rooting creates germination microsites, disperses fungal spores, and maintains a mosaic of ground vegetation."
+          "keystone_description": {
+            "en": "Forest soil engineer. Rooting creates germination microsites, disperses fungal spores, and maintains a mosaic of ground vegetation.",
+            "fr": "Ingénieur du sol forestier. En fouillant, il crée des places où germer, disperse des spores de champignons et entretient une mosaïque de végétation."
+          }
         },
         {
           "id": "mammal_roe-deer",
-          "functional_description": "Smallest native deer in France. Browses shoots, buds, and herbs, shaping the understorey vegetation. An important prey species for lynx and wolf where those predators are present."
+          "functional_description": {
+            "en": "Smallest native deer in France. Browses shoots, buds, and herbs, shaping the understorey vegetation. An important prey species for lynx and wolf where those predators are present.",
+            "fr": "Le plus petit cervidé indigène de France. Broute pousses, bourgeons et herbes, et façonne ainsi le sous-bois. Une proie importante du lynx et du loup là où ils sont présents."
+          }
         },
         {
           "id": "mammal_european-hedgehog",
-          "functional_description": "Nocturnal insectivore of gardens, hedgerows, and woodland edges. Feeds on slugs, beetles, earthworms, and caterpillars — a valuable garden ally. Hibernates from October to March."
+          "functional_description": {
+            "en": "Nocturnal insectivore of gardens, hedgerows, and woodland edges. Feeds on slugs, beetles, earthworms, and caterpillars — a valuable garden ally. Hibernates from October to March.",
+            "fr": "Insectivore nocturne des jardins, des haies et des lisières. Mange limaces, coléoptères, vers de terre et chenilles : un allié précieux du jardinier. Hiberne d'octobre à mars."
+          }
         },
         {
           "id": "mammal_european-badger",
-          "functional_description": "Powerful mustelid that digs extensive setts, aerating the soil. Its diet is roughly 80% earthworms. Abandoned setts are used by foxes, rabbits, and other species.",
+          "functional_description": {
+            "en": "Powerful mustelid that digs extensive setts, aerating the soil. Its diet is roughly 80% earthworms. Abandoned setts are used by foxes, rabbits, and other species.",
+            "fr": "Puissant mustélidé qui creuse de vastes terriers et aère ainsi le sol. Les vers de terre font environ 80 % de sa nourriture. Ses terriers abandonnés servent aux renards, aux lapins et à d'autres espèces."
+          },
           "is_keystone": true,
           "keystone_type": "ecosystem_engineer",
-          "keystone_description": "Architect of the forest subsoil. The sett networks it creates aerate the soil, improve water infiltration, and provide shelter for many species."
+          "keystone_description": {
+            "en": "Architect of the forest subsoil. The sett networks it creates aerate the soil, improve water infiltration, and provide shelter for many species.",
+            "fr": "Architecte du sous-sol. Ses réseaux de terriers aèrent la terre, aident l'eau à s'infiltrer et abritent de nombreuses espèces."
+          }
         },
         {
           "id": "mammal_eurasian-red-squirrel",
-          "functional_description": "Native squirrel of European forests. Caches seeds and nuts, a portion of which germinate and contribute to the dispersal of hazelnuts, acorns, and pine seeds. Depends on mature forest canopy."
+          "functional_description": {
+            "en": "Native squirrel of European forests. Caches seeds and nuts, a portion of which germinate and contribute to the dispersal of hazelnuts, acorns, and pine seeds. Depends on mature forest canopy.",
+            "fr": "L'écureuil indigène des forêts d'Europe. Cache graines et fruits secs, dont une partie germe et disperse ainsi noisetiers, chênes et pins. A besoin de grands arbres."
+          }
         },
         {
           "id": "tree_pedunculate-oak",
-          "functional_description": "Dominant tree of lowland French forests. Supports hundreds of insect species, nesting birds, and mammals. Acorns are a critical food resource for wild boar, deer, jays, and squirrels.",
+          "functional_description": {
+            "en": "Dominant tree of lowland French forests. Supports hundreds of insect species, nesting birds, and mammals. Acorns are a critical food resource for wild boar, deer, jays, and squirrels.",
+            "fr": "Arbre dominant des forêts françaises de plaine. Fait vivre des centaines d'espèces d'insectes, des oiseaux et des mammifères. Ses glands sont une nourriture essentielle pour sangliers, chevreuils, geais et écureuils."
+          },
           "is_keystone": true,
           "keystone_type": "foundation_species",
-          "keystone_description": "Foundation species of lowland forests. Structures the entire forest community by providing food, cavities, and habitat for hundreds of species."
+          "keystone_description": {
+            "en": "Foundation species of lowland forests. Structures the entire forest community by providing food, cavities, and habitat for hundreds of species.",
+            "fr": "Espèce fondatrice des forêts de plaine. Structure toute la communauté en offrant nourriture, cavités et habitat à des centaines d'espèces."
+          }
         },
         {
           "id": "tree_european-beech",
-          "functional_description": "Climax dominant tree of many French hillside forests. Old beeches provide cavities for tits, owls, and bats. Beech mast feeds deer, wild boar, and small mammals in autumn.",
+          "functional_description": {
+            "en": "Climax dominant tree of many French hillside forests. Old beeches provide cavities for tits, owls, and bats. Beech mast feeds deer, wild boar, and small mammals in autumn.",
+            "fr": "Arbre dominant de nombreuses forêts de coteaux en France. Les vieux hêtres offrent des cavités aux mésanges, chouettes et chauves-souris. Ses faines nourrissent chevreuils, sangliers et petits mammifères en automne."
+          },
           "is_keystone": true,
           "keystone_type": "foundation_species",
-          "keystone_description": "Foundation species of the beech forest. Old beech cavities are a rare and essential resource for cavity-nesting species such as tits, treecreepers, and bats."
+          "keystone_description": {
+            "en": "Foundation species of the beech forest. Old beech cavities are a rare and essential resource for cavity-nesting species such as tits, treecreepers, and bats.",
+            "fr": "Espèce fondatrice de la hêtraie. Les cavités des vieux hêtres sont une ressource rare et essentielle pour les mésanges, les grimpereaux et les chauves-souris."
+          }
         },
         {
           "id": "tree_sweet-chestnut",
-          "functional_description": "Long cultivated and now naturalised across many French forests. Chestnuts provide an abundant autumn food resource for wild boar, deer, jays, and dormice."
+          "functional_description": {
+            "en": "Long cultivated and now naturalised across many French forests. Chestnuts provide an abundant autumn food resource for wild boar, deer, jays, and dormice.",
+            "fr": "Cultivé depuis longtemps et aujourd'hui naturalisé dans de nombreuses forêts françaises. Les châtaignes sont une nourriture abondante en automne pour sangliers, chevreuils, geais et loirs."
+          }
         },
         {
           "id": "plant_elderberry",
-          "functional_description": "Fast-growing shrub of forest edges and disturbed ground. Flowers attract pollinators; black berries feed blackbirds, thrushes, and small mammals in late summer."
+          "functional_description": {
+            "en": "Fast-growing shrub of forest edges and disturbed ground. Flowers attract pollinators; black berries feed blackbirds, thrushes, and small mammals in late summer.",
+            "fr": "Arbuste à croissance rapide des lisières et des sols remués. Ses fleurs attirent les pollinisateurs ; ses baies noires nourrissent merles, grives et petits mammifères en fin d'été."
+          }
         },
         {
           "id": "plant_common-ivy",
-          "functional_description": "Evergreen climber that flowers in autumn when few other plants are in bloom, offering late-season nectar to bees, hoverflies, and wasps. Winter berries feed pigeons and thrushes."
+          "functional_description": {
+            "en": "Evergreen climber that flowers in autumn when few other plants are in bloom, offering late-season nectar to bees, hoverflies, and wasps. Winter berries feed pigeons and thrushes.",
+            "fr": "Liane toujours verte qui fleurit en automne, quand peu d'autres plantes sont en fleurs, et offre alors son nectar aux abeilles, aux syrphes et aux guêpes. Ses baies d'hiver nourrissent pigeons et grives."
+          }
         },
         {
           "id": "butterfly_european-peacock",
-          "functional_description": "Butterfly with distinctive eye-spot wings. Caterpillars feed exclusively on stinging nettles. Adults are important pollinators of wild and cultivated flowering plants."
+          "functional_description": {
+            "en": "Butterfly with distinctive eye-spot wings. Caterpillars feed exclusively on stinging nettles. Adults are important pollinators of wild and cultivated flowering plants.",
+            "fr": "Papillon aux ailes ornées de grands yeux. Ses chenilles ne mangent que des orties. Les adultes pollinisent de nombreuses fleurs sauvages et cultivées."
+          }
         },
         {
           "id": "insect_red-admiral",
@@ -111,26 +183,44 @@
           "behavior": [
             "migratory"
           ],
-          "functional_description": "Migratory butterfly that breeds on stinging nettles. Adults visit flowers and fermenting fruit. A regular garden visitor and generalist pollinator."
+          "functional_description": {
+            "en": "Migratory butterfly that breeds on stinging nettles. Adults visit flowers and fermenting fruit. A regular garden visitor and generalist pollinator.",
+            "fr": "Papillon migrateur qui se reproduit sur les orties. Les adultes visitent les fleurs et les fruits trop mûrs. Un habitué des jardins."
+          }
         },
         {
           "id": "butterfly_brimstone",
-          "functional_description": "Long-lived butterfly that overwinters as an adult. One of the first to appear in spring. Caterpillars feed on buckthorn and alder buckthorn; adults pollinate from the first spring flowers."
+          "functional_description": {
+            "en": "Long-lived butterfly that overwinters as an adult. One of the first to appear in spring. Caterpillars feed on buckthorn and alder buckthorn; adults pollinate from the first spring flowers.",
+            "fr": "Papillon à longue vie qui passe l'hiver à l'état adulte. L'un des premiers à voler au printemps. Ses chenilles mangent le nerprun et la bourdaine ; les adultes pollinisent dès les premières fleurs."
+          }
         },
         {
           "id": "butterfly_old-world-swallowtail",
-          "functional_description": "France's largest butterfly, with yellow wings marked with black. Caterpillars feed on plants in the carrot family (Apiaceae), especially wild carrot. An important pollinator of flower-rich meadows."
+          "functional_description": {
+            "en": "One of France's largest butterflies, with yellow wings marked with black. Caterpillars feed on plants in the carrot family (Apiaceae), especially wild carrot. An important pollinator of flower-rich meadows.",
+            "fr": "L'un des plus grands papillons de France, aux ailes jaunes marquées de noir. Ses chenilles mangent des plantes de la famille de la carotte (Apiacées), surtout la carotte sauvage. Un pollinisateur important des prairies fleuries."
+          }
         },
         {
           "id": "invertebrate_common-earthworm",
-          "functional_description": "Fundamental soil engineer that aerates, drains, and fertilises the ground by transforming organic matter. Primary food source for the European Robin, badger, hedgehog, woodcock, and many birds.",
+          "functional_description": {
+            "en": "Fundamental soil engineer that aerates, drains, and fertilises the ground by transforming organic matter. Primary food source for the European Robin, badger, hedgehog, woodcock, and many birds.",
+            "fr": "Ingénieur du sol : il aère, draine et fertilise la terre en transformant la matière organique. Nourriture de base du rougegorge, du blaireau, du hérisson, de la bécasse et de bien d'autres."
+          },
           "is_keystone": true,
           "keystone_type": "ecosystem_engineer",
-          "keystone_description": "Essential soil engineer. Burrows improve soil structure, water infiltration, and nutrient availability for plants."
+          "keystone_description": {
+            "en": "Essential soil engineer. Burrows improve soil structure, water infiltration, and nutrient availability for plants.",
+            "fr": "Ingénieur essentiel du sol. Ses galeries améliorent la structure du sol, l'infiltration de l'eau et la nourriture des plantes."
+          }
         },
         {
           "id": "plant_wild-carrot",
-          "functional_description": "Common wildflower of meadows and roadsides. Larval host plant of the Old World Swallowtail. The white umbel flowers attract a wide diversity of pollinators and hoverflies."
+          "functional_description": {
+            "en": "Common wildflower of meadows and roadsides. Larval host plant of the Old World Swallowtail. The white umbel flowers attract a wide diversity of pollinators and hoverflies.",
+            "fr": "Fleur sauvage commune des prairies et des bords de route. Plante hôte du machaon. Ses ombelles blanches attirent une grande diversité de pollinisateurs."
+          }
         },
         {
           "id": "plant_stinging-nettle",
@@ -143,7 +233,544 @@
             "spring",
             "summer"
           ],
-          "functional_description": "Tall perennial with stinging hairs, common on nitrogen-rich ground near hedges, farms and woodland edges. The larval host plant of the European Peacock and Red Admiral."
+          "functional_description": {
+            "en": "Tall perennial with stinging hairs, common on nitrogen-rich ground near hedges, farms and woodland edges. The larval host plant of the European Peacock and Red Admiral.",
+            "fr": "Grande plante vivace aux poils urticants, commune sur les sols riches en azote près des haies, des fermes et des lisières. La plante hôte du paon du jour et du vulcain."
+          }
+        },
+        {
+          "id": "plant_hazel"
+        },
+        {
+          "id": "plant_common-hawthorn"
+        },
+        {
+          "id": "plant_blackthorn"
+        },
+        {
+          "id": "tree_european-holly"
+        },
+        {
+          "id": "tree_common-alder"
+        },
+        {
+          "id": "tree_european-ash"
+        },
+        {
+          "id": "plant_gorse"
+        },
+        {
+          "id": "plant_common-broom"
+        },
+        {
+          "id": "plant_bramble"
+        },
+        {
+          "id": "plant_common-honeysuckle"
+        },
+        {
+          "id": "plant_heather"
+        },
+        {
+          "id": "plant_bracken"
+        },
+        {
+          "id": "plant_common-bluebell"
+        },
+        {
+          "id": "plant_devils-bit-scabious"
+        },
+        {
+          "id": "plant_meadowsweet"
+        },
+        {
+          "id": "plant_red-campion"
+        },
+        {
+          "id": "plant_red-clover"
+        },
+        {
+          "id": "plant_dog-rose"
+        },
+        {
+          "id": "plant_alder-buckthorn"
+        },
+        {
+          "id": "plant_cuckooflower"
+        },
+        {
+          "id": "plant_ribwort-plantain"
+        },
+        {
+          "id": "plant_birds-foot-trefoil"
+        },
+        {
+          "id": "tree_black-poplar"
+        },
+        {
+          "id": "tree_white-willow"
+        },
+        {
+          "id": "plant_european-mistletoe"
+        },
+        {
+          "id": "plant_yellow-water-lily"
+        },
+        {
+          "id": "mammal_eurasian-otter"
+        },
+        {
+          "id": "mammal_eurasian-beaver"
+        },
+        {
+          "id": "mammal_greater-horseshoe-bat"
+        },
+        {
+          "id": "mammal_european-rabbit"
+        },
+        {
+          "id": "mammal_field-vole"
+        },
+        {
+          "id": "mammal_common-vole"
+        },
+        {
+          "id": "mammal_wood-mouse"
+        },
+        {
+          "id": "mammal_european-mole"
+        },
+        {
+          "id": "mammal_least-weasel"
+        },
+        {
+          "id": "mammal_european-polecat"
+        },
+        {
+          "id": "mammal_common-pipistrelle"
+        },
+        {
+          "id": "bird_eurasian-wren"
+        },
+        {
+          "id": "bird_dunnock"
+        },
+        {
+          "id": "bird_common-blackbird"
+        },
+        {
+          "id": "bird_song-thrush"
+        },
+        {
+          "id": "bird_eurasian-bullfinch"
+        },
+        {
+          "id": "bird_yellowhammer"
+        },
+        {
+          "id": "bird_common-linnet"
+        },
+        {
+          "id": "bird_western-barn-owl"
+        },
+        {
+          "id": "bird_tawny-owl"
+        },
+        {
+          "id": "bird_common-buzzard"
+        },
+        {
+          "id": "bird_eurasian-sparrowhawk"
+        },
+        {
+          "id": "bird_common-kingfisher"
+        },
+        {
+          "id": "bird_grey-wagtail"
+        },
+        {
+          "id": "bird_eurasian-blue-tit"
+        },
+        {
+          "id": "bird_great-spotted-woodpecker"
+        },
+        {
+          "id": "bird_meadow-pipit"
+        },
+        {
+          "id": "bird_eurasian-woodcock"
+        },
+        {
+          "id": "bird_grey-heron"
+        },
+        {
+          "id": "bird_dartford-warbler"
+        },
+        {
+          "id": "bird_little-tern"
+        },
+        {
+          "id": "bird_little-ringed-plover"
+        },
+        {
+          "id": "bird_sand-martin"
+        },
+        {
+          "id": "bird_european-bee-eater"
+        },
+        {
+          "id": "bird_white-tailed-eagle"
+        },
+        {
+          "id": "bird_white-stork"
+        },
+        {
+          "id": "bird_eurasian-stone-curlew"
+        },
+        {
+          "id": "bird_great-cormorant"
+        },
+        {
+          "id": "bird_eurasian-golden-oriole"
+        },
+        {
+          "id": "bird_common-reed-warbler"
+        },
+        {
+          "id": "bird_red-backed-shrike"
+        },
+        {
+          "id": "bird_eurasian-coot"
+        },
+        {
+          "id": "bird_common-moorhen"
+        },
+        {
+          "id": "bird_black-headed-gull"
+        },
+        {
+          "id": "fish_brown-trout"
+        },
+        {
+          "id": "fish_european-eel"
+        },
+        {
+          "id": "fish_common-minnow"
+        },
+        {
+          "id": "fish_brook-lamprey"
+        },
+        {
+          "id": "fish_sea-lamprey"
+        },
+        {
+          "id": "fish_common-barbel"
+        },
+        {
+          "id": "fish_northern-pike"
+        },
+        {
+          "id": "fish_common-bleak"
+        },
+        {
+          "id": "fish_chub"
+        },
+        {
+          "id": "fish_european-perch"
+        },
+        {
+          "id": "fish_common-roach"
+        },
+        {
+          "id": "fish_gudgeon"
+        },
+        {
+          "id": "fish_european-bitterling"
+        },
+        {
+          "id": "fish_wels-catfish"
+        },
+        {
+          "id": "invertebrate_freshwater-pearl-mussel"
+        },
+        {
+          "id": "invertebrate_duck-mussel"
+        },
+        {
+          "id": "amphibian_fire-salamander"
+        },
+        {
+          "id": "amphibian_common-frog"
+        },
+        {
+          "id": "amphibian_spiny-toad"
+        },
+        {
+          "id": "amphibian_palmate-newt"
+        },
+        {
+          "id": "amphibian_natterjack-toad"
+        },
+        {
+          "id": "amphibian_great-crested-newt"
+        },
+        {
+          "id": "amphibian_agile-frog"
+        },
+        {
+          "id": "reptile_common-adder"
+        },
+        {
+          "id": "reptile_viviparous-lizard"
+        },
+        {
+          "id": "reptile_common-slow-worm"
+        },
+        {
+          "id": "reptile_barred-grass-snake"
+        },
+        {
+          "id": "butterfly_marsh-fritillary"
+        },
+        {
+          "id": "insect_buff-tailed-bumblebee"
+        },
+        {
+          "id": "insect_common-carder-bee"
+        },
+        {
+          "id": "insect_european-stag-beetle"
+        },
+        {
+          "id": "insect_beautiful-demoiselle"
+        },
+        {
+          "id": "insect_golden-ringed-dragonfly"
+        },
+        {
+          "id": "invertebrate_quimper-snail"
+        },
+        {
+          "id": "invertebrate_freshwater-shrimp"
+        },
+        {
+          "id": "insect_green-drake-mayfly"
+        },
+        {
+          "id": "insect_winter-moth"
+        },
+        {
+          "id": "butterfly_orange-tip"
+        },
+        {
+          "id": "invertebrate_garden-snail"
+        },
+        {
+          "id": "insect_great-green-bush-cricket"
+        },
+        {
+          "id": "insect_black-garden-ant"
+        },
+        {
+          "id": "insect_dor-beetle"
+        },
+        {
+          "id": "butterfly_lesser-purple-emperor"
+        },
+        {
+          "id": "insect_great-capricorn-beetle"
+        },
+        {
+          "id": "insect_musk-beetle"
+        },
+        {
+          "id": "fungus_penny-bun"
+        },
+        {
+          "id": "plant_himalayan-balsam",
+          "status": "i"
+        },
+        {
+          "id": "plant_cherry-laurel",
+          "status": "i"
+        },
+        {
+          "id": "mammal_coypu",
+          "status": "i"
+        },
+        {
+          "id": "invertebrate_red-swamp-crayfish",
+          "status": "i"
+        },
+        {
+          "id": "insect_yellow-legged-hornet",
+          "status": "i"
+        },
+        {
+          "id": "mammal_red-fox",
+          "functional_description": {
+            "en": "Common in fields, woods and towns. Voles and rabbits are its main food, with fruit in autumn.",
+            "fr": "Commun dans les champs, les bois et les villes. Il vit surtout de campagnols et de lapins, et de fruits en automne."
+          },
+          "habitat": [
+            "woodland",
+            "farmland",
+            "shrubland"
+          ]
+        },
+        {
+          "id": "bird_barn-swallow",
+          "functional_description": {
+            "en": "Arrives from Africa in spring and nests inside barns and stables. Insects over meadows and water feed its young.",
+            "fr": "Arrive d'Afrique au printemps et niche dans les granges et les étables. Les insectes des prairies et des eaux nourrissent ses jeunes."
+          },
+          "habitat": [
+            "farmland",
+            "town",
+            "pond"
+          ],
+          "season": [
+            "spring",
+            "summer"
+          ]
+        },
+        {
+          "id": "fish_atlantic-salmon",
+          "functional_description": {
+            "en": "Born in clean gravel, it grows up at sea and swims back to its own river to spawn. The Élorn, near Brest, keeps many spawning beds. On the Loire its long journey is broken up by dams.",
+            "fr": "Né dans des graviers propres, il grandit en mer et remonte frayer dans sa rivière. L'Élorn, près de Brest, garde de nombreuses frayères. Sur la Loire, son long voyage est coupé de barrages."
+          },
+          "habitat": [
+            "river",
+            "stream",
+            "ocean"
+          ]
+        },
+        {
+          "id": "plant_common-foxglove",
+          "functional_description": {
+            "en": "Tall purple flower of banks and clearings on acid soil, very common in Brittany. All of it is poisonous.",
+            "fr": "Grande fleur pourpre des talus et des clairières sur sol acide, très commune en Bretagne. Toute la plante est toxique."
+          },
+          "habitat": [
+            "forest_edge",
+            "woodland",
+            "shrubland"
+          ],
+          "season": [
+            "spring",
+            "summer"
+          ]
+        },
+        {
+          "id": "plant_japanese-knotweed",
+          "status": "i",
+          "functional_description": {
+            "en": "Forms tall, dense stands on banks and roadsides where little else grows. A piece of root carried by a flood is enough to start a new one.",
+            "fr": "Forme des peuplements hauts et denses sur les berges et les bords de route, où presque rien d'autre ne pousse. Un morceau de racine porté par une crue suffit à en créer un nouveau."
+          }
+        },
+        {
+          "id": "mammal_mink",
+          "status": "i",
+          "functional_description": {
+            "en": "Escaped from fur farms, and now settled in Brittany. It hunts water birds, frogs and fish along streams.",
+            "fr": "Échappé d'élevages pour la fourrure, et désormais installé en Bretagne. Il chasse oiseaux d'eau, grenouilles et poissons le long des ruisseaux."
+          },
+          "habitat": [
+            "river",
+            "stream",
+            "marsh"
+          ]
+        },
+        {
+          "id": "plant_common-reed",
+          "functional_description": {
+            "en": "Here it is a native plant, and its reed beds are precious: warblers nest in them, and swallows roost there by the thousand.",
+            "fr": "Ici c'est une plante indigène, et ses roselières sont précieuses : les rousserolles y nichent, et les hirondelles y dorment par milliers."
+          },
+          "habitat": [
+            "marsh",
+            "wetland",
+            "estuary"
+          ],
+          "season": [
+            "summer",
+            "fall"
+          ]
+        },
+        {
+          "id": "plant_common-cattail",
+          "functional_description": {
+            "en": "Tall plant of still, shallow water, with brown, cigar-shaped heads.",
+            "fr": "Grande plante des eaux calmes et peu profondes, aux épis bruns en forme de cigare."
+          },
+          "habitat": [
+            "marsh",
+            "pond"
+          ],
+          "season": [
+            "summer"
+          ]
+        },
+        {
+          "id": "bird_common-tern",
+          "functional_description": {
+            "en": "Nests in colonies on the Loire's islands and sandbanks, and on islets off Brittany. It dives for small fish.",
+            "fr": "Niche en colonies sur les îles et les bancs de sable de la Loire, et sur les îlots bretons. Elle plonge pour de petits poissons."
+          },
+          "habitat": [
+            "river",
+            "estuary",
+            "beach"
+          ],
+          "season": [
+            "spring",
+            "summer"
+          ]
+        },
+        {
+          "id": "bird_osprey",
+          "functional_description": {
+            "en": "Came back by itself to breed in the forest of Orléans in the 1980s, after more than 50 years away. It fishes the Loire.",
+            "fr": "Revenu de lui-même nicher en forêt d'Orléans dans les années 1980, après plus de 50 ans d'absence. Il pêche dans la Loire."
+          },
+          "habitat": [
+            "river",
+            "lake",
+            "forest"
+          ],
+          "season": [
+            "spring",
+            "summer"
+          ]
+        },
+        {
+          "id": "bird_great-egret",
+          "functional_description": {
+            "en": "Once a rare visitor, now common in winter along the Loire. It hunts fish and frogs in shallow water, and voles in fields.",
+            "fr": "Autrefois rare, elle est devenue commune en hiver sur la Loire. Elle chasse poissons et grenouilles en eau peu profonde, et campagnols dans les champs."
+          },
+          "habitat": [
+            "river",
+            "wetland",
+            "wet_meadow"
+          ],
+          "season": [
+            "year_round"
+          ]
+        },
+        {
+          "id": "bird_mallard",
+          "functional_description": {
+            "en": "The most common duck, on any kind of water.",
+            "fr": "Le canard le plus commun, sur toutes les eaux."
+          },
+          "habitat": [
+            "pond",
+            "river",
+            "marsh"
+          ]
         }
       ],
       "taxonomic_groups": [],
@@ -155,7 +782,10 @@
             "tree_european-beech",
             "tree_sweet-chestnut"
           ],
-          "notes": "The three principal forest trees of the French temperate zone, together forming the structure of deciduous woodland."
+          "notes": {
+            "en": "The three principal forest trees of the French temperate zone, together forming the structure of deciduous woodland.",
+            "fr": "Les trois principaux arbres des forêts tempérées françaises, qui forment ensemble la structure des bois de feuillus."
+          }
         },
         {
           "type": "related",
@@ -165,7 +795,10 @@
             "butterfly_brimstone",
             "butterfly_old-world-swallowtail"
           ],
-          "notes": "Four butterfly species representative of temperate French meadows and woodland edges."
+          "notes": {
+            "en": "Four butterfly species representative of temperate French meadows and woodland edges.",
+            "fr": "Quatre papillons représentatifs des prairies et des lisières de la France tempérée."
+          }
         },
         {
           "type": "related",
@@ -174,7 +807,10 @@
             "butterfly_european-peacock",
             "insect_red-admiral"
           ],
-          "notes": "Nettle-butterfly complex: stinging nettle is the essential larval host plant for both nymphalid species."
+          "notes": {
+            "en": "Nettle-butterfly complex: stinging nettle is the essential larval host plant for both nymphalid species.",
+            "fr": "L'ortie et ses papillons : l'ortie dioïque est la plante hôte indispensable des deux espèces."
+          }
         }
       ]
     }
