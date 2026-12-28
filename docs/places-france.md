@@ -25,6 +25,7 @@ Ideas from December 2026. Nothing here is approved or built. What studies say ab
 - **Marshes of the Basque Country and the southern Landes**: bring a drained marsh back. Possible theme: let the water in again, then keep the right level for wet meadows, reeds and birds. It could link Les Landes to the Basque Country on the map. Places to look into: the barthes (flood meadows) of the Adour, the Marais d'Orx, and Txingudi bay at Hendaye. The water levels of the beaver pond and the marsh life of Tinicum could be a base; Txingudi would need tides.
 - **Bassin d'Arcachon**: a tidal bay with seagrass, mudflats, oysters and migrating birds. It would need tides and salt water, like the brackish marsh idea for Pennsylvania.
 - **Écrins** and **Chartreuse** are already in the table above.
+- **Dauphiné Alps** (Vercors and Baronnies, between Grenoble, Gap and Montélimar): possible theme: animals coming back one after another. [Rewilding France](https://rewilding-france.com/en/the-dauphine-alps/) and [Rewilding Europe](https://rewildingeurope.com/landscapes/dauphine-alps/) tell of red deer, ibex, marmots and vultures brought back, wolves returning on their own in the 1990s, old forest left to grow, rivers to be freed and grazing by horses and cattle planned. These are their own accounts: each date needs a second source first.
 
 **More places around the Loire and Cher**
 

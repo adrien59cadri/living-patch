@@ -87,4 +87,5 @@ Same method, grades and limits as the [main page](README.md). Every [K] number i
 | News that eels, lampreys and young salmon are back above the Sélune dams (2023) | A magazine quoting the project. The fish reports we found only describe the time before |
 | LIFE project pages on pearl mussels | The project's own account. K52 gives figures |
 | English study of birds and bats in hedges of different ages | We could not get at its summary to check it |
+| [Rewilding Europe](https://rewildingeurope.com/landscapes/dauphine-alps/) and [Rewilding France](https://rewilding-france.com/en/the-dauphine-alps/) on the Dauphiné Alps | The organisations' own account. No study or method is given for any figure, and much of the work is still planned. Good for ideas, see [places-france.md](../places-france.md) |
 | Marais d'Orx slides, Loire tern thesis, Loire salmon model | The files could not be downloaded |
