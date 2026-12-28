@@ -92,17 +92,17 @@ Year one is playable. The longer arc below is a proposal.
 
 ## Next
 
-**In this order**, December 2026:
+**Who does what, in what order**, December 2026. Claude changes the rules of the game, one change at a time, as each touches the same few files and may need a new `LONG_RULES`. Codex takes the [tasks](tasks.md), which stay clear of those files. A row can be done side by side.
 
-| | What | Who |
+| | Claude | Codex |
 |---|---|---|
-| 1 | One mode for the world: new Long games stand alone ([step 3](game-modes.md#steps)) | Claude |
-| 2 | World overview and separate resets ([task 1](tasks.md#1-world-overview-and-resets)) | Open, side by side with 1 |
-| 3 | Playable replays, then the [mussel river research](tasks.md#3-mussel-river-research) for the next place on the map | Open |
-| 4 | Difficulty that changes the game but not the cards dealt | Claude |
-| 5 | Places that open as you go. Needs 1 and 2, and a bot test first | Claude |
+| 1 | **One mode for the world**: new Long games stand alone ([step 3](game-modes.md#steps)) | [World overview and resets](tasks.md#1-world-overview-and-resets) |
+| 2 | **Difficulty** that changes the game but not the cards dealt | [Fixed games to compare with](tasks.md#2-fixed-games-to-compare-with), then the [mussel river research](tasks.md#3-mussel-river-research) |
+| 3 | **Places that open as you go**. Needs the overview, and a bot test first | [Playable replays](tasks.md#4-playable-replays) |
+| 4 | **A place without deer** ([P4.1](#generalize-ecological-mechanisms), steps 1 and 2). Needs the fixed games | [Evidence for what animals do](tasks.md#5-evidence-for-what-animals-do), and [New York Harbor species](tasks.md#10-new-york-harbor-species) |
+| 5 | **The next place on the map**: mussel river or oyster reef, whichever the research supports | Its species and sourced links, once the place is chosen |
 
-The other [tasks](tasks.md) can be taken at any time.
+After each row, play it before going on. The other [tasks](tasks.md) can be taken at any time.
 
 ### Game modes and the Play menu
 
@@ -128,11 +128,11 @@ Before confirming a reset, name the affected places and explain what stays. Pres
 
 ### Connect Explore and Play
 
-Ready to pick up as a [task](tasks.md#5-from-a-species-to-the-game). Show where a species can appear in the game on its detail page. Distinguish membership in a deck from presence in the current deal.
+Ready to pick up as a [task](tasks.md#7-from-a-species-to-the-game). Show where a species can appear in the game on its detail page. Distinguish membership in a deck from presence in the current deal.
 
 ### Life List habitat recording
 
-The [sighting form](../app/src/components/SightingModal.tsx) currently saves location but omits habitat, so "Wide-ranging" can't be earned with new sightings ([task](tasks.md#4-habitat-in-the-life-list)). Consider a habitat selector using the existing vocabulary. Check that old records with no habitat still work and that recording two habitats can earn Wide-ranging.
+The [sighting form](../app/src/components/SightingModal.tsx) currently saves location but omits habitat, so "Wide-ranging" can't be earned with new sightings ([task](tasks.md#6-habitat-in-the-life-list)). Consider a habitat selector using the existing vocabulary. Check that old records with no habitat still work and that recording two habitats can earn Wide-ranging.
 
 ### Plant traits and reproduction
 
