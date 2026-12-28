@@ -1,6 +1,6 @@
 # Game modes, and how Play is laid out
 
-A plan from December 2026. Steps 1 to 3 are built. A world patch links back to Play, World and its region. It answers two questions: which games belong together, and how the screens show it. Resets and the world overview are in the [roadmap](roadmap.md#next).
+A plan from December 2026. Steps 1 to 3 are built. A world patch links back to Play, World and its region. It answers two questions: which games belong together, and how the screens show it. The [roadmap](roadmap.md#next) says what comes next.
 
 ## What was unclear
 
@@ -65,12 +65,24 @@ Old addresses lead to the new ones, so links keep working.
 - Streams already opened, corridors made and steps learned stay, whichever mode did it
 - Achievements stay, and say which mode a score comes from
 
+## Restarting
+
+| Action | Where | Effect |
+|---|---|---|
+| Restart this patch | Long game → New game | Replay the same starting deal in the current mode. |
+| New patch | Long game → New game | Replace that game with a fresh deal. |
+| Restart map | Regional map | Clear the world games, connections and learning for the named region only. Preserve every other region. A Long game is a [single patch](game-modes.md), so it is restarted on its own page. |
+| Restart world | World overview | Clear the world games of every region, including disabled maps, along with corridors, stream openings, ladders and map learning. |
+| Clear achievements | Settings | Clear recorded high scores and firsts while keeping all playable progress. |
+
+Before confirming a reset, name the affected places and explain what stays. Preserve daily games, campaigns and the Life List throughout. Only Settings clears achievements.
+
 ## Steps
 
 Each can be shipped by itself.
 
 1. **The menu and addresses.** `/play` becomes the menu, each mode gets its own page, and the line at the top says where you are. No rule changes
-2. **World overview and resets**, as in the roadmap. Restarting a map clears its Let them come games. A Long game is restarted on its own page
+2. **World overview and resets.** Built, see [restarting](#restarting). Restarting a map clears its Let them come games. A Long game is restarted on its own page
 3. **One mode for the world.** Built, with rules 21: new Long games no longer give or take help, and their world actions are gone. Since rules 22 a whole world also has one difficulty
 4. **Places and maps that open as you go.** Only now, when a world is one kind of game, does the order of places mean something. Test with a bot first
 5. **Story in the world.** Later: missions as a colored line on the map. Its patches stay apart from yours
