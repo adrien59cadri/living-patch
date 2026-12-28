@@ -15,6 +15,8 @@ export const ADDS_A_TURN = 2;
 export const GROWS_TREE = 5;
 export const GROWS_SHRUB = 3;
 export const GROWS_OTHER = 2;
+/** Less is planted in a turn, so deer take longer to breed too, or they eat most of it. At 3 a bot lost as many species as at the usual pace */
+export const SLOW_DEER = 3;
 export const growsFor = ({ form }: Species): number => (form === 'tree' ? GROWS_TREE : form === 'shrub' || form === 'vine' ? GROWS_SHRUB : GROWS_OTHER);
 
 export const addsLeft = (board: Pick<Board, 'isSlow'>, state: Pick<GameState, 'long'>): number => (board.isSlow ? Math.max(0, ADDS_A_TURN - (state.long?.added ?? 0)) : Infinity);

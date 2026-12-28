@@ -53,6 +53,10 @@ A grade is about how a claim was measured, not how well known the organisation i
 - Water insects are mostly midges and net-spinning caddisflies. Kinds that need clean water are nearly absent [K22].
 - Streams lined with trees are wider and hold more life per length than those without, in 16 eastern streams [K23].
 
+### Fish and barriers
+- **Agree**: taking a dam out helps more than a way past it. Eels rose far above a dam once it was gone [K41]. On another river fewer than 40 a year climbed a ladder until the dam below came out, then 36,683 did in 2022 [K83].
+- **Gravel and mud**: nests rose from 0 to between 700 and 1,100 a year after gravel was added [K84]. Mud in it can harm trout eggs [K85]. So clean banks come before new gravel.
+
 ## Does the game agree?
 
 | In the game or data | Verdict |
@@ -84,7 +88,7 @@ A grade is about how a claim was measured, not how well known the organisation i
 
 | Source | Why |
 |---|---|
-| [Mossy Earth](https://www.mossy.earth/) | It publishes field reports and some survival rates, but we found no study by others or with a comparison, and its projects are far from here. Good for ideas, not for facts |
+| [Mossy Earth](https://www.mossy.earth/) | It publishes field reports and some survival rates, but we found no study by others or with a comparison, and its projects are far from here. Good for ideas, not for facts. See our [field notes](mossy-earth.md) |
 | Valley Forge press release on seedlings (2015) | The park's own monitoring brief [K7] covers the same years with its method, and is more careful |
 | Pennypack Trust strategic plan | A plan, not measurements |
 | Penn State and city news pages | We cite the study they are about |

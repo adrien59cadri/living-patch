@@ -365,7 +365,14 @@ export const PathSchema = z
      * The stream between them is blocked until the player opens it from the other place. Then what travels by stream
      * can cross, and `brings` come by themselves in every new game at `to`, also those not in its deck
      */
-    opens: z.object({ to: z.string().min(1), what: z.string().min(1), brings: z.array(TaxonId).min(1), about: z.string().min(1), source: z.string().url() }).strict().optional(),
+    opens: z
+      .object({
+        to: z.string().min(1), what: z.string().min(1), brings: z.array(TaxonId).min(1), about: z.string().min(1), source: z.string().url(),
+        /** The cheaper way past, which leaves the barrier where it is. Only some of what `brings` lists gets up it */
+        ladder: z.object({ name: z.string().min(1), brings: z.array(TaxonId).min(1), about: z.string().min(1), source: z.string().url() }).strict().optional(),
+      })
+      .strict()
+      .optional(),
     /** What keeps animals from walking across, until the player makes a wildlife corridor. Left out where the places are too far apart. It is always made up */
     road: z.object({ what: z.string().min(1) }).strict().optional(),
   })

@@ -17,7 +17,9 @@ import { EMPTY_BREAK, MENDED_BREAK, SETBACKS, WATERED_DROUGHT } from './setbacks
 import type { Setback, SetbackId } from './setbacks';
 import type { Fit } from './water';
 import { CROWNS_CLOSE_AFTER, DAPPLED, DEEP_SHADE, GAPS, GIRDLED_FALLS_AFTER, LIGHT, TREES_CUT, isFloorPlant, isShadePlant, lightFit, wantsMoreLight } from './light';
-import { grownOf, growsFor, hasTimeToAdd, isSlowSeed } from './slow';
+import { LEVELS, levelOf } from './level';
+import type { Level } from './level';
+import { SLOW_DEER, grownOf, growsFor, hasTimeToAdd, isSlowSeed } from './slow';
 import { CLOSES_EVERY, DAILY_CLOSES_EVERY, GROWTH, OPEN, THICKET, VOLES_HOLD, YOUNG_WOODS, atHomeInField, growthFit, isOpenLife, isWoody } from './growth';
 import { MARSH, MEADOW, POND, WATER, WET_HABITATS, afterBreak, atHomeAt, fitAt } from './water';
 import { WISH_KINDS, isInGroup, wishProgress, wishText } from './wishes';
@@ -35,7 +37,7 @@ import type { GroupId, Wish, WishKind } from './wishes';
 export const TURNS = 16;
 export const ROW_SIZE = 5;
 /** In a long game: turns from one invader to the next, and from one setback to the next */
-export const LONG_INVADER_EVERY = 6;
+export const LONG_INVADER_EVERY = LEVELS.usual.invaderEvery;
 export const LONG_SETBACK_EVERY = 12;
 /** Effort for a wish that came true in a long game, which brings the next one */
 export const LONG_WISH_EFFORT = 5;
@@ -52,7 +54,7 @@ export const HERD_EATS = [3, 5] as const;
 export const HERD_BREEDS_AT = 4;
 /** A daily patch is meant to be casual: its deer breed slower, so there is time to notice them */
 export const DAILY_HERD_BREEDS_AT = 12;
-export const breedsAt = ({ isCalm }: Pick<Board, 'isCalm'>) => (isCalm ? DAILY_HERD_BREEDS_AT : HERD_BREEDS_AT);
+export const breedsAt = ({ isCalm, deerBreedAt = 1 }: Pick<Board, 'isCalm' | 'deerBreedAt'>) => (isCalm ? DAILY_HERD_BREEDS_AT : HERD_BREEDS_AT) * deerBreedAt;
 
 /** How many there are when a plant or an animal is added, and in the starting stands */
 export const NEW_PLANTS = 4;
@@ -139,8 +141,9 @@ export const MIN_CHOICES = 3;
  *  Since 16, Tinicum Marsh has midges and algae, so that fish find food there (`added` in the deck)
  *  Since 17, there are more hawks, owls and snakes, and raccoons and others raid the nests of all turtles
  *  Since 18, three more birds eat the emerald ash borer, and birds only slow it in long games (`only_slowed` on the taxon).
- *  Since 19, chapter 2 by the creek, in the woods and in the meadow is about their own troubles, not about water */
-export const LONG_RULES = 19;
+ *  Since 19, chapter 2 by the creek, in the woods and in the meadow is about their own troubles, not about water.
+ *  Since 20, deer breed slower in games at the slower pace, to keep step with them (`SLOW_DEER`) */
+export const LONG_RULES = 20;
 /** The most there can be of an animal at risk */
 export const AT_RISK_ROOM = 4;
 /** An animal that is not closely tied to what it eats here needs this many kinds of food */
@@ -320,6 +323,10 @@ export interface Board {
   isLong?: boolean;
   /** A daily patch: deer breed slower and a field closes in slower, so it can be played casually */
   isCalm?: boolean;
+  /** How hard it is, when that is not the usual */
+  level?: Level;
+  /** How many times as many births it takes for one more deer: 2 is half as fast. Left out when it is the usual */
+  deerBreedAt?: number;
   /** Which rules a long game started with. A saved game is played again from its moves, so it keeps them */
   rules?: number;
   /** The species it takes to end the first chapter. Left out in long games from before there were chapters */
@@ -470,6 +477,8 @@ export interface GameState {
     isShared?: boolean;
     /** The places a blocked stream was opened to from here */
     opened?: string[];
+    /** The places a ladder was built to from here */
+    ladders?: string[];
     /** The places a wildlife corridor was made to from here */
     joined?: string[];
     /** The species that have boxes. They stay up when the species is lost */
@@ -483,7 +492,7 @@ export { dailySeed, seededRandom } from './random';
 
 export type Move =
   // `open` names the place at the other end of a blocked stream, the others a species
-  | { type: 'add' | 'pull' | 'fence' | 'box' | 'seed' | 'raise' | 'open' | 'corridor' | 'event'; id: string }
+  | { type: 'add' | 'pull' | 'fence' | 'box' | 'seed' | 'raise' | 'open' | 'ladder' | 'corridor' | 'event'; id: string }
   | { type: 'swap' | 'cull' | 'wall' | 'hunt' | 'volunteer' | 'protect' | 'dam' | 'drain' | 'pond' | 'crew' | 'deer_fence' | 'nursery' | 'wish' | 'goOn' | 'end' | 'mow' | 'mow_part' | 'mow_plan' | 'girdle' | 'fell' | 'gap_plan' | 'share' };
 
 export interface Loss {
@@ -603,7 +612,7 @@ export interface Help {
   seeds: string[];
   /** Plants its shared nursery raises */
   stock?: string[];
-  /** Fish that a stream the player opened brings */
+  /** Fish that a stream the player opened brings, or a ladder */
   brought?: string[];
 }
 /** How a species gets to a place nearby by itself, or null when we know of no way */
@@ -616,11 +625,16 @@ export const SHARE_COST = 10;
 export const STOCK_PLANTS = 7;
 /** Takes a dam or a pipe out of the stream to another place, for all games to come */
 export const OPEN_COST = 25;
+/** Helps a few fish past what blocks a stream, for all games to come. It can still be taken out later, at the full price */
+export const LADDER_COST = 10;
 /** Plants a strip of trees and shrubs to another place, with a passage under the road, for all games to come */
 export const CORRIDOR_COST = 25;
 
 /** Returns null when the enabled data is too small for a puzzle. */
 export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rules: DeckRules, seed: string, isLong = false, version = LONG_RULES): Board | null {
+  const level = LEVELS[levelOf(seed)];
+  // Since rules 20 the deer keep pace with a slower game
+  const deerBreedAt = level.deerBreedAt * (isSlowSeed(seed) && version >= 20 ? SLOW_DEER : 1);
   const deckSize = isLong ? LONG_DECK_SIZE : DECK_SIZE;
   const mostDiscoveries = isLong ? 2 * MOST_DISCOVERIES : MOST_DISCOVERIES;
   const random = seededRandom(seed);
@@ -961,6 +975,8 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     ...(comers.length > 0 && { comers, neighbors }),
     ...(help && { help, seeds, stock: stock.filter(id => !start.includes(id)) }),
     ...(isLong && isSlowSeed(seed) && { isSlow: true }),
+    ...(isLong && levelOf(seed) !== 'usual' && { level: levelOf(seed) }),
+    ...(isLong && deerBreedAt !== 1 && { deerBreedAt }),
     ...(isLong && opens && { opens }),
     ...(isLong && roads && { roads }),
     eats,
@@ -983,7 +999,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     invaders: coming.map((i, n) => ({
       ...i,
       targets: i.targets.filter(t => chosen.has(t)),
-      ...(isLong ? { arrives: arrivals[0] + n * LONG_INVADER_EVERY, every: coming.length * LONG_INVADER_EVERY } : { arrives: weeds.includes(i.species.id) ? 0 : arrivals[n] ?? arrivals[1] }),
+      ...(isLong ? { arrives: arrivals[0] + n * level.invaderEvery, every: coming.length * level.invaderEvery } : { arrives: weeds.includes(i.species.id) ? 0 : arrivals[n] ?? arrivals[1] }),
       ...(i.pest && { pest: { eatenBy: i.pest.eatenBy.filter(id => chosen.has(id)), ...(isLong && version >= 18 && i.species.only_slowed && { onlySlowed: true }) } }),
     })),
     setback,
@@ -1701,6 +1717,7 @@ export function priceOf(board: Board, state: GameState, move: Move): number | nu
     case 'seed': return canGiveSeed(board, state, move.id) ? SEED_COST : null;
     case 'share': return canHelp(state) && state.long!.hasNursery && !state.long!.isShared ? SHARE_COST : null;
     case 'open': return canHelp(state) && board.opens?.some(o => o.to === move.id) && !state.long!.opened?.includes(move.id) ? OPEN_COST : null;
+    case 'ladder': return canHelp(state) && board.opens?.some(o => o.to === move.id && o.ladder) && ![...(state.long!.opened ?? []), ...(state.long!.ladders ?? [])].includes(move.id) ? LADDER_COST : null;
     case 'corridor': return canHelp(state) && board.roads?.some(r => r.to === move.id) && !state.long!.joined?.includes(move.id) ? CORRIDOR_COST : null;
     case 'cull': return state.herd > 0 ? CULL_COST : null;
     case 'wall': return !isLasting(board) && state.herd > 0 && !isWalled(state) && !state.long?.hasDeerFence ? WALL_COST : null;
@@ -1946,7 +1963,7 @@ export function play(board: Board, state: GameState, move: Move): GameState {
   const next = playMove(board, state, move);
   if (next === state || !hasAllFour(board) || move.type === 'end' || move.type === 'goOn' || move.type === 'event') return next;
   // This helps other places, not this one
-  if (move.type === 'share' || move.type === 'open' || move.type === 'corridor') return next;
+  if (move.type === 'share' || move.type === 'open' || move.type === 'ladder' || move.type === 'corridor') return next;
   // Trained volunteers would have pulled it out themselves
   if (move.type === 'pull' && state.long!.hasCrew && isSince14(board)) return next;
   return { ...next, long: { ...next.long!, lastHelp: state.turn + 1 } };
@@ -2018,6 +2035,7 @@ function playMove(board: Board, state: GameState, move: Move): GameState {
     case 'deer_fence': next.long = { ...state.long!, hasDeerFence: true }; break;
     case 'share': next.long = { ...state.long!, isShared: true }; break;
     case 'open': next.long = { ...state.long!, opened: [...(state.long!.opened ?? []), move.id] }; break;
+    case 'ladder': next.long = { ...state.long!, ladders: [...(state.long!.ladders ?? []), move.id] }; break;
     case 'corridor': next.long = { ...state.long!, joined: [...(state.long!.joined ?? []), move.id] }; break;
     case 'nursery': next.long = { ...state.long!, hasNursery: true }; break;
     case 'raise': next.long = { ...state.long!, raises: move.id === RAISE_SCARCEST ? undefined : move.id }; break;

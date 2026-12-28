@@ -1,5 +1,5 @@
 import {
-  BOX_COST, CORRIDOR_COST, CREW_COST, CULL_COST, CULL_SIZE, DAM_COST, DEER_FENCE_COST, FELL_COST, FENCE_COST, GAP_PLAN_COST, GIRDLE_COST, HOLES_HOLD, HUNT_COST, HUNT_KEEPS,
+  BOX_COST, CORRIDOR_COST, CREW_COST, CULL_COST, CULL_SIZE, DAM_COST, DEER_FENCE_COST, FELL_COST, LADDER_COST, FENCE_COST, GAP_PLAN_COST, GIRDLE_COST, HOLES_HOLD, HUNT_COST, HUNT_KEEPS,
   LASTING_COST, MOST_SEEDS, MOST_VOLUNTEERS, MOW_COST, MOW_PART_COST, MOW_PLAN_COST, NURSERY_COST, NURSERY_GROWS, OPEN_COST, PROTECT_COST, SEED_COST, SHARE_COST, THRIVING_AT, VOLUNTEER_COST,
   WALL_COST, WALL_TURNS, DRAIN_COST, RAISE_COST, isLasting, pondCost, priceOf, pullCost,
 } from './game';
@@ -63,12 +63,14 @@ export const ACTIONS: Record<ActionId, Action> = {
   seed: { icon: '🌱', name: 'Collect seed', does: `That plant can then grow from the start in a new game next to this patch. Up to ${MOST_SEEDS} kinds.`, cost: SEED_COST, from: 2, how: `Tap a plant with ${THRIVING_AT} or more` },
   share: { icon: branch('share').icon, name: branch('share').then, does: branch('share').gives, cost: SHARE_COST, from: 2, isDone: s => !!s.long?.isShared },
   open: { icon: branch('open').icon, name: branch('open').then, does: board => (board.opens ? `Fish then come by themselves in every new game in ${listed(board.opens.map(o => o.name), Infinity)}.` : branch('open').gives), cost: OPEN_COST, from: 2 },
+  ladder: { icon: '🪜', name: 'Build a fish ladder', does: 'Cheaper, but only a few kinds of fish can climb it. What blocks the stream stays, and can still be taken out later.', cost: LADDER_COST, from: 2 },
   corridor: { icon: branch('corridor').icon, name: branch('corridor').then, does: branch('corridor').gives, cost: CORRIDOR_COST, from: 2 },
 };
 
 /** The branches of the tree: they help every game, so they are listed apart */
-export const WORLD_ACTIONS = TREE.map(b => b.move);
-const isWorld = (id: ActionId): id is (typeof WORLD_ACTIONS)[number] => (WORLD_ACTIONS as ActionId[]).includes(id);
+export const WORLD_ACTIONS: ActionId[] = TREE.flatMap((b): ActionId[] => (b.move === 'open' ? ['ladder', b.move] : [b.move]));
+/** The branch an action belongs to. A ladder is learned like opening a stream */
+const worldMoveOf = (id: ActionId) => TREE.find(b => b.move === (id === 'ladder' ? 'open' : id))?.move;
 
 export interface ActionNow {
   id: ActionId;
@@ -94,12 +96,13 @@ export function actionsNow(board: Board, state: GameState, ids: readonly ActionI
     const price = button ? priceOf(board, state, button) : null;
     const isDoneNow = !!isDone?.(state);
     // Only some places have a stream or a road to open
-    if ((id === 'open' && !board.opens) || (id === 'corridor' && !board.roads)) return [];
+    if (((id === 'open' || id === 'ladder') && !board.opens) || (id === 'corridor' && !board.roads)) return [];
     // Daily patches and games from before there were chapters have fewer things to do
     if (price === null && !isDoneNow && ((from !== undefined && !board.chapters) || (id === 'wall' && isLasting(board)))) return [];
-    const first = isWorld(id) ? branch(id).first.map(l => ({ id: l, isLearned: learned.includes(l) })) : undefined;
+    const world = worldMoveOf(id);
+    const first = world ? branch(world).first.map(l => ({ id: l, isLearned: learned.includes(l) })) : undefined;
     const isEarly = from !== undefined && chapterOf(state) < from;
-    const isLocked = isEarly || (isWorld(id) && stillToLearn(id, learned).length > 0);
+    const isLocked = isEarly || (!!world && stillToLearn(world, learned).length > 0);
     return [{
       id, icon, does: typeof does === 'function' ? does(board) : does, name: typeof name === 'function' ? name(board) : name,
       cost: price ?? (typeof cost === 'function' ? cost(board, state) : cost),

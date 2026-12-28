@@ -3,9 +3,9 @@ import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { shortCodeIn, shortLogOf } from '../debugLog';
 import { longGameIn, wildGameIn } from '../decks';
-import { OPEN_COST, SHARE_COST, STOCK_PLANTS, canDo, comersOf, costOf, countOf, nearbyOf, play, priceOf, startGame } from '../game';
+import { LADDER_COST, OPEN_COST, SHARE_COST, STOCK_PLANTS, canDo, comersOf, costOf, countOf, nearbyOf, play, priceOf, startGame } from '../game';
 import type { GameState, Move } from '../game';
-import { clearLong, openedStreams, saveLong } from '../gameStorage';
+import { clearLong, openedStreams, builtLadders, saveLong } from '../gameStorage';
 import { MOST_STOCK, crossers, helpFrom, pathsNow, withRiver } from '../patches';
 
 const { species, symbiosis, decks, paths, speciesById } = buildIndexes([basePack]);
@@ -97,6 +97,28 @@ describe('opening a blocked stream', () => {
     expect(openedStreams()).toEqual(['tinicum']);
     clearLong();
     expect(openedStreams()).toEqual([]);
+  });
+
+  it('can have a ladder first: cheaper, for a few kinds, and the way stays blocked for the rest', () => {
+    const ladder: Move = { type: 'ladder', id: 'backyard_wood' };
+    expect(priceOf(board, startGame(board), ladder)).toBeNull();
+    const built = play(board, grown(), ladder);
+    expect(built.effort).toBe(200 - LADDER_COST);
+    expect(canDo(board, built, ladder)).toBe(false);
+    // Taking the pipe out later costs what it always did, and leaves nothing to build a ladder for
+    const open = play(board, built, { type: 'open', id: 'backyard_wood' });
+    expect(open.effort).toBe(200 - LADDER_COST - OPEN_COST);
+    expect(canDo(board, play(board, grown(), { type: 'open', id: 'backyard_wood' }), ladder)).toBe(false);
+    const broughtWith = (opened: string[], ladders: string[]) => withRiver(undefined, 'backyard_wood', paths, opened, ladders)?.brought;
+    expect(broughtWith([], [])).toBeUndefined();
+    expect(broughtWith([], ['backyard_wood'])).toEqual(['fish_american-eel']);
+    expect(broughtWith(['backyard_wood'], ['backyard_wood'])).toEqual(river!.brought);
+    saveLong('pennypack', { seed: 'a', moves: [ladder] });
+    expect([openedStreams(), builtLadders()]).toEqual([[], ['backyard_wood']]);
+    saveLong('pennypack', { seed: 'b', moves: [] });
+    expect(builtLadders()).toEqual(['backyard_wood']);
+    clearLong();
+    expect(builtLadders()).toEqual([]);
   });
 
   it('is kept in the short code', () => {

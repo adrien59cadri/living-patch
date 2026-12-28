@@ -224,6 +224,7 @@ export function checkDataset(taxa: Taxon[], packs: Pack[], interactions: Interac
       if (!between.includes(opens.to)) errors.push(`${at}: opens to ${opens.to}, which is not one of its places`);
       if (paths.filter(p => p.opens?.to === opens.to).length > 1) errors.push(`${at}: more than one path opens to ${opens.to}`);
       for (const id of opens.brings) if (taxa.find(t => t.id === id)?.arrives?.by !== 'stream') errors.push(`${at}: ${id} has no source for traveling by stream`);
+      for (const id of opens.ladder?.brings ?? []) if (!opens.brings.includes(id)) errors.push(`${at}: ${id} gets up the ladder, but does not come once the stream is open`);
     }
   }
 

@@ -1,5 +1,6 @@
 import { createContext, useContext } from 'react';
 import type { Language } from '../../../pack-tools/lib/vocabulary';
+import type { Level } from '../lib/level';
 import type { EcologicalStatusMode } from '../types';
 
 export interface UserPreferences {
@@ -11,6 +12,8 @@ export interface UserPreferences {
   betaCampaign: boolean;
   /** Offer a slower pace for new long games, which is a trial */
   betaSlow: boolean;
+  /** How hard new long games are */
+  level: Level;
 }
 
 export const defaultPreferences: UserPreferences = {
@@ -19,6 +22,7 @@ export const defaultPreferences: UserPreferences = {
   speciesLanguage: 'en',
   betaCampaign: false,
   betaSlow: false,
+  level: 'usual',
 };
 
 export const STORAGE_KEY = 'living-patch-preferences';

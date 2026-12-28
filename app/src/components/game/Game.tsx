@@ -2,10 +2,13 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { BOX_COST, FENCE_COST, SEED_COST, canDo, chainSteps, isOver, nameOf, priceOf, totalOf } from '../../lib/game';
 import type { Board, GameState, Goal, Move } from '../../lib/game';
-import { corridorOf, madeCorridors, openedStreams, playedPlaces, readLearned, saveLearned } from '../../lib/gameStorage';
+import { Link } from 'react-router-dom';
+import { builtLadders, corridorOf, madeCorridors, openedStreams, playedPlaces, readLearned, saveLearned } from '../../lib/gameStorage';
 import type { Mode } from '../../lib/gameStorage';
 import { waitFrom } from '../../lib/campaign';
 import { learnedIn } from '../../lib/tree';
+import { ALL_FIRSTS } from '../../lib/recordStore';
+import type { FirstId } from '../../lib/recordStore';
 import type { Deck } from '../../types';
 import { ACTION_STYLE } from './actionStyle';
 import { AboutSheet } from './AboutSheet';
@@ -33,7 +36,7 @@ import type { PatchView } from './Views';
 import { WebView } from './WebView';
 
 /** Where a game is kept, and what counts as its best */
-export interface Shelf { read: () => Move[]; save: (moves: Move[]) => void; best: () => number; saveBest: (state: GameState) => number }
+export interface Shelf { read: () => Move[]; save: (moves: Move[]) => void; best: () => number; saveBest: (state: GameState) => number; /** Keeps what this game did for the first time, and says what is new */ earn?: (state: GameState) => FirstId[] }
 
 /** A long game goes on for hundreds of moves, so its log only has the latest */
 const LONG_LOG = 40;
@@ -73,6 +76,7 @@ export function Game({ board, goal, shelf, place, mode, connected = [], mission 
   // Only what was just played animates, not a game restored after a refresh
   const [last, setLast] = useState<{ fresh: string | null; gain: Gain } | null>(null);
   const [undone, setUndone] = useState(false);
+  const [firsts, setFirsts] = useState<FirstId[]>([]);
   const [selected, setSelected] = useState<string | null>(null);
   const [reading, setReading] = useState<string | null>(null);
   const [best, setBest] = useState(shelf.best);
@@ -139,6 +143,7 @@ export function Game({ board, goal, shelf, place, mode, connected = [], mission 
     show(next);
     shelf.save(movesTo(next));
     setBest(shelf.saveBest(stateAt(next)));
+    setFirsts(shelf.earn?.(stateAt(next)) ?? []);
   };
 
   /** Several turns at once, up to the one in which something happened. Only that one is shown */
@@ -178,6 +183,11 @@ export function Game({ board, goal, shelf, place, mode, connected = [], mission 
       <ScoreBar board={board} state={state} goal={goal} total={total} best={best} gain={last?.gain ?? null} />
       {over && mission?.isDone(state) && !watching && mission.end(state)}
       {over && state.long && !mission?.isDone(state) && !watching && <ChapterEnd board={board} state={state} justFinished={last !== null} onGoOn={() => move({ type: 'goOn' })} connected={connected.map(d => d.name)} />}
+      {firsts.length > 0 && (
+        <p role="status" className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-stone-800">
+          🏆 {ALL_FIRSTS.filter(f => firsts.includes(f.id)).map(f => <span key={f.id}><strong>{f.icon} {f.name}.</strong> </span>)}A first for you. <Link to="/play/records" className="text-emerald-700 underline">See all</Link>
+        </p>
+      )}
       <ViewTabs view={view} onChange={next => {
         setView(next);
         web.current?.scrollIntoView();
@@ -200,7 +210,7 @@ export function Game({ board, goal, shelf, place, mode, connected = [], mission 
       <WishLine board={board} state={state} onRead={setReading} onSwap={over || watching ? undefined : () => move({ type: 'wish' })} />
       <Growing board={board} state={state} onRead={setReading} />
       <Nearby board={board} state={state} onRead={setReading} />
-      {!over && <fieldset disabled={!!watching} className="min-w-0"><Land board={board} state={state} onMove={move} isConnected={connected.length > 0} world={{ opened: openedStreams(), joined: connected.filter(d => madeCorridors().includes(corridorOf(place, d.id))).map(d => d.id), played: playedPlaces(), learned: readLearned() }} /></fieldset>}
+      {!over && <fieldset disabled={!!watching} className="min-w-0"><Land board={board} state={state} onMove={move} isConnected={connected.length > 0} world={{ opened: openedStreams(), ladders: builtLadders(), joined: connected.filter(d => madeCorridors().includes(corridorOf(place, d.id))).map(d => d.id), played: playedPlaces(), learned: readLearned() }} /></fieldset>}
       <div ref={web} className="scroll-mt-28">
         {view === 'web'
           ? <WebView board={board} state={state} fresh={last?.fresh ?? null} selected={shown} onSelect={setSelected} lit={litMarks} points={earned} />

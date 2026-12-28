@@ -1,11 +1,12 @@
 import { ADDS_A_TURN, GROWS_OTHER, GROWS_SHRUB, GROWS_TREE } from '../lib/slow';
 import { CROWNS_CLOSE_AFTER, GIRDLED_FALLS_AFTER, TREES_CUT } from '../lib/light';
+import { LEVELS, LEVEL_IDS } from '../lib/level';
 import type { ReactNode } from 'react';
 import { HANDS_OFF, STILL_HERE } from '../lib/chapters';
 import { Link } from 'react-router-dom';
 import { AT_RISK_ROOM, VARIED_DIET,
   AWAY_COST, BITE, COMES_AT, COMES_AT_AWAY, COME_AT_ONCE, COST_PER_STEP, COVER_POINTS, CULL_COST, CULL_SIZE, DECK_SIZE, DRIVES_PEST_OUT, EATERS_PER_MEAL, EFFORT_PER_TURN, FENCE_COST, FOOD_EACH,
-  HEDGE_KINDS, HELD_BONUS, HERD_EATS, HUNT_COST, HUNT_KEEPS, KEYSTONE_LINKS, LASTING_COST, LIVING_BANK, MIX_KINDS, LONG_DECK_SIZE, LONG_INVADER_EVERY, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, BOX_COST, BEAVERS_DAM, DRY_LASTS, MOST_SEEDS, MOW_COST, MOW_PART_COST, MOW_PLAN_COST, GIRDLE_COST, FELL_COST, GAP_PLAN_COST, OPEN_COST, CORRIDOR_COST, SHARE_COST, STOCK_PLANTS, SEED_COST, RAISE_COST, DRAIN_COST, DAM_COST, ROOM_TOO_WET, HOLES_HOLD, CHAPTER_POND_COST, CREW_COST, DEER_FENCE_COST, NURSERY_COST, NURSERY_GROWS, NEW_WISH_COST, STANDS_AFTER, STANDS_WITH, MIN_CHOICES, MOST_COVER, NEARBY, NEW_ANIMALS, NEW_PLANTS,
+  HEDGE_KINDS, HELD_BONUS, HERD_EATS, HUNT_COST, HUNT_KEEPS, KEYSTONE_LINKS, LADDER_COST, LASTING_COST, LIVING_BANK, MIX_KINDS, LONG_DECK_SIZE, LONG_INVADER_EVERY, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, BOX_COST, BEAVERS_DAM, DRY_LASTS, MOST_SEEDS, MOW_COST, MOW_PART_COST, MOW_PLAN_COST, GIRDLE_COST, FELL_COST, GAP_PLAN_COST, OPEN_COST, CORRIDOR_COST, SHARE_COST, STOCK_PLANTS, SEED_COST, RAISE_COST, DRAIN_COST, DAM_COST, ROOM_TOO_WET, HOLES_HOLD, CHAPTER_POND_COST, CREW_COST, DEER_FENCE_COST, NURSERY_COST, NURSERY_GROWS, NEW_WISH_COST, STANDS_AFTER, STANDS_WITH, MIN_CHOICES, MOST_COVER, NEARBY, NEW_ANIMALS, NEW_PLANTS,
   PILLAR_BONUS, PILLAR_LINKS, PROTECT_COST, REGROWS_AFTER, ROOM, ROOM_AWAY, ROW_SIZE, RUNAWAY_AT, RUNAWAY_BITE, STARTING_EFFORT, STEP_POINTS, SWAP_COST, THREATENED_BONUS, THRIVING_AT,
   THRIVING_BONUS, TURNS, VOLUNTEER_COST, WALL_COST, WALL_TURNS, WILD_EFFORT_PER_TURN, WISH_BONUS,
 } from '../lib/game';
@@ -124,7 +125,7 @@ export default function HowToPlayPage() {
             The crowns close a step after {CROWNS_CLOSE_AFTER} turns, and what needs sun goes when it is dark again. In sunny gaps weeds spread twice as fast. From chapter 2 the gaps can be kept open for good, for {GAP_PLAN_COST}.
           </p>
           <p>
-            <strong>Work for the whole map.</strong> Some places, marked 🔑 on the map, lie on a blocked stream. Past its first chapter, a patch there can open it for {OPEN_COST} effort. Fish then come by themselves in
+            <strong>Work for the whole map.</strong> Some places, marked 🔑 on the map, lie on a blocked stream. Past its first chapter, a patch there can take the barrier out for {OPEN_COST} effort. A fish ladder costs {LADDER_COST}, but only a few kinds climb it, and the rest still can’t pass. Fish then come by themselves in
             every new game at the other end, for good, so it pays to play such a place first. A patch with a nursery can share it for {SHARE_COST}: a new game next to it gets up to {MOST_STOCK} kinds of its plants as free cards, with {STOCK_PLANTS} plants each.
             A wildlife corridor for {CORRIDOR_COST} takes a road out of the way: up to {MOST_WALKING} kinds of frogs, turtles, foxes and others then walk to a new game next door. A corridor can only lead to a place you have played in. Each of these must be learned first, by doing something in a patch. The tech tree on the map says what.
             In “Let them come” twice as many species come over from a neighbor, and you see them under “From next door”.
@@ -132,6 +133,10 @@ export default function HowToPlayPage() {
           <p>
             <strong>Patches help each other.</strong> Once a long game has finished its first chapter, a new long game in a place connected to it can start next to it. Up to {MOST_COMING} species that thrive there
             come over by themselves, and seed you collected there ({SEED_COST} effort a plant, {MOST_SEEDS} kinds at most) grows from the start.
+          </p>
+          <p>
+            <strong>How hard it is</strong> is up to you, in Settings, for each new long game. {LEVEL_IDS.map(id => `${LEVELS[id].name}: ${LEVELS[id].about}`).join(' ')} Your best patches and maps, and what you did for the first time, are kept under
+            Achievements on the game page, also when you start over.
           </p>
           <p>
             <strong>Next door</strong> to the Beaver pond are a creek and other ponds. In a long game algae, water insects, snails and small fish come over from there by themselves: one a turn, free and

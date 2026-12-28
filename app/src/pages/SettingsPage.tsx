@@ -1,4 +1,6 @@
 import { ADDS_A_TURN } from '../lib/slow';
+import { LEVELS, LEVEL_IDS } from '../lib/level';
+import { clearRecords, hasRecords } from '../lib/recordStore';
 import { useRef, useState } from 'react';
 import { useUserPreferences } from '../hooks/useUserPreferences';
 import { usePacksStore } from '../stores/packs';
@@ -57,6 +59,7 @@ export default function SettingsPage() {
   const [pendingBackup, setPendingBackup] = useState<BackupFile | null>(null);
   const [importError, setImportError] = useState<string | null>(null);
   const [importSuccess, setImportSuccess] = useState(false);
+  const [clearing, setClearing] = useState<'idle' | 'asking' | 'done'>('idle');
   const [reload, setReload] = useState<'idle' | 'busy' | 'failed'>('idle');
 
   function handleReload() {
@@ -232,6 +235,41 @@ export default function SettingsPage() {
             </button>
           </div>
         </div>
+      </section>
+
+      {/* How hard new long games are, and what stays of them */}
+      <section aria-label="Game" className="bg-white rounded-lg border border-stone-200 p-6">
+        <h2 className="text-xl font-semibold text-emerald-900 mb-1">Game</h2>
+        <h3 className="font-medium text-stone-800">Difficulty</h3>
+        <p id="difficulty" className="text-sm text-stone-600 mb-3">For new long games and “Let them come”. Those you are playing stay as they are.</p>
+        <div className="grid gap-2 sm:grid-cols-3" role="group" aria-label="Difficulty" aria-describedby="difficulty">
+          {LEVEL_IDS.map(id => (
+            <button
+              key={id}
+              onClick={() => setPreferences({ ...preferences, level: id })}
+              aria-pressed={preferences.level === id}
+              className={`rounded-lg border px-4 py-3 text-left text-sm transition-colors ${preferences.level === id ? 'border-emerald-700 bg-emerald-700 text-white' : 'border-stone-300 bg-white text-stone-700 hover:bg-emerald-50'}`}
+            >
+              <span className="block font-medium">{LEVELS[id].icon} {LEVELS[id].name}</span>
+              <span className="mt-0.5 block text-xs">{LEVELS[id].about}</span>
+            </button>
+          ))}
+        </div>
+        <h3 className="mt-6 font-medium text-stone-800">Achievements</h3>
+        {clearing === 'asking' ? (
+          <div className="mt-2 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm">
+            <p role="status"><strong>Clear every high score and first?</strong> They can’t be brought back. Your patches and life list stay.</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button onClick={() => setClearing('idle')} className="rounded-lg bg-stone-200 px-4 py-2 font-medium text-stone-700 hover:bg-stone-300">Keep them</button>
+              <button onClick={() => { clearRecords(); setClearing('done'); }} className="rounded-lg bg-red-700 px-4 py-2 font-medium text-white hover:bg-red-800">Clear achievements</button>
+            </div>
+          </div>
+        ) : (
+          <div className="flex items-center justify-between gap-4">
+            <p role="status" className="text-sm text-stone-600">{clearing === 'done' ? 'Cleared.' : hasRecords() ? 'High scores and firsts stay when you start a patch or the map over. This is the only way to clear them.' : 'You have none yet. They come from long games.'}</p>
+            <button onClick={() => setClearing('asking')} disabled={!hasRecords()} className="shrink-0 rounded-lg bg-stone-200 px-4 py-2 text-sm font-medium text-stone-700 hover:bg-stone-300 disabled:text-stone-500">Clear…</button>
+          </div>
+        )}
       </section>
 
       {/* Trying things out */}

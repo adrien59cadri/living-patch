@@ -9,9 +9,9 @@ December 2026. This page tracks status and open questions. For current behavior 
 | Area | Available today |
 |---|---|
 | Explore | Home with a daily food chain and game resume, regional species guides, relationship and loss views, planting recommendations and personal sightings. Data validation rejects unsourced interactions. |
-| Play | Guided game, calmer daily puzzles, practice, long games with four chapters and Let them come. Several places offer alternate starts. |
+| Play | Guided game, calmer daily puzzles, practice, long games with four chapters and Let them come. Several places offer alternate starts. Three levels of difficulty, and achievements that outlast the map. |
 | Land | Ponds and dams, water levels at Beaver pond, succession in Meadow, light in Backyard wood, marsh at Tinicum and hedges in the Élorn valley. |
-| Map | Neighbor arrivals, saved starting help, seeds, shared nurseries, stream openings and wildlife corridors. The map shows river barriers, reconnection progress and three branches of work. |
+| Map | Neighbor arrivals, saved starting help, seeds, shared nurseries, stream openings and wildlife corridors. The map shows river barriers, reconnection progress and three branches of work. A blocked stream can get a fish ladder or be opened. |
 
 ## Experiments
 
@@ -38,7 +38,17 @@ Enable these in Settings. The questions and follow-up ideas below remain open.
 | Long game | 67 | 7 | 7 | 10 |
 | Long game, slower | 63 | 0 | 8 | 15 |
 
-Still open: effort piles up late in either pace, and "Let them come" loses more at the slower one. What to ask players: is each species remembered, and is waiting for a tree fun?
+**Why the slower pace lost more**: not nature, but two clocks. Planting was halved while deer bred as before, so the herd grew before there was effort for a hunt. Same deals, 60 games each:
+
+| Let them come | Species at turn 45 | Lost | Of these to deer |
+|---|---|---|---|
+| Usual pace | 70 | 24 | 15 |
+| Slower, deer as before | 60 | 35 | 24 |
+| Slower, deer 3 times slower (since rules 20) | 67 | 22 | 12 |
+
+Deer eating young plants is real, and players who want more of it can now pick the Hard level.
+
+Still open: effort piles up late in either pace. See [a use for a grown patch](late-game.md). What to ask players: is each species remembered, and is waiting for a tree fun?
 
 **Proposals to test**, smallest first. Each is a guess:
 1. **Fewer, weightier choices**: one or two plantings a turn, so that each is remembered
@@ -118,7 +128,15 @@ Review the [existing plan](plan-organism-type-preferences.md) against current re
 ### River restoration choices
 
 **Next, on the places we have**:
-- A choice of how to get past a barrier: a fish ladder (cheap, lets few through) or taking the dam out (costs more, lets all through). On three East Coast rivers with fishways, less than 3% of American shad reached their spawning grounds ([Yale e360 on a 2013 study](https://e360.yale.edu/features/blocked_migration_fish_ladders_on_us_dams_are_not_effective)). The game's "nature's way first" rule fits this.
+- **Barriers also keep invaders out.** The other fish ladder at Daniels Dam in Maryland was closed when northern snakeheads were found below it ([DNR](https://news.maryland.gov/dnr/?p=42711)). Opening a stream could one day let a pest in too, which would make the ladder a real choice
+- **Gravel beds for fish to spawn in** (idea from a player). An action for places with a stream, for fish that bury their eggs or build nests of pebbles:
+  - *What is known*: after about 14,000 cubic yards of washed gravel went into one site of the American River in California, nests went from 0 to between 700 and 1,100 in a year ([Fish and Wildlife Service](https://www.fws.gov/project/restoration-native-salmonid-conservation)). Mud undoes it: brook trout eggs survived less with more fine sediment, though not at every stage ([Forest Service](https://research.fs.usda.gov/treesearch/1514))
+  - *What Mossy Earth does*, on two brooks of the River Chew in England: mostly stop the mud, with drains across farm tracks, a wetland to catch it and planned fences for cattle. The page has no results yet ([project](https://www.mossy.earth/projects/spawning-tributary-restoration))
+  - *In the game*: gravel only lasts on a stream whose banks hold. Without that the next flood or muddy year covers it. So banks and hedges come first, which is what the Élorn already teaches
+  - *Two things can be wrong, and the player has to see which*: fish can't get there, or they can and mud covers the gravel. From the [Mossy Earth field notes](knowledge/mossy-earth.md)
+  - *Test before building*: the same patch and moves with the way open or blocked, and the gravel clean or muddy. Count young born there apart from fish that arrive. If opening the way helps just as much on muddy gravel, the choice about the land means nothing
+  - *Where*: Élorn first (salmon, trout and brook lamprey already need `clean_gravel`), then the Pennypack for creek chubs, which pile pebbles over their eggs
+  - *Read first*: a study of gravel added to rivers in Norway and followed for up to 18 years ([Pulg and others 2021](https://doi.org/10.1007/s10750-021-04646-2)) and a [review of many](https://doi.org/10.1186/s13750-019-0162-6). Both sites were down when we tried, and we have only seen search summaries
 - A real Pennypack Creek step: Philadelphia Water plans to take out the Roosevelt dam and build a rock ramp for fish; in design when read ([project page](https://water.phila.gov/projects/p40760/))
 
 ## Research
@@ -166,6 +184,10 @@ Consider additional starts for Backyard wood and Tinicum. Preserve deals already
 - Short goals and few cards, with a plain line on what happens in nature and a link to the source
 - It builds on the guided first game, can be skipped, and locks no place
 
+### Great works, for a grown patch
+
+Late in a long game effort piles up. The [proposal](late-game.md) gives a finished patch one lasting purpose: wild, shared with people, or shelter for them. Not built.
+
 ### Map progression
 
 Keep places open to new players. Each new station needs a sourced species list and a restoration problem that plays differently. Consider larger zones and stories spanning several lines as the map grows.
@@ -184,7 +206,11 @@ The Pennypack Creek valley is the focus for now. Each further region needs its o
 
 **A map story later: salmon in the Northwest.** Places along one river from the sea to the headwaters; each barrier that goes lets Chinook reach the next place, and what they carry upstream feeds the places above (to be sourced before building).
 - After the last of four dams on the Klamath came out, an estimated 7,742 Chinook swam upstream in 2024 and 13,310 in 2025 ([USGS](https://www.usgs.gov/publications/rewilding-upper-klamath-river-basin-rapid-recolonization-chinook-salmon-following))
-- In 2025 some reached the Williamson and Sprague rivers, past two remaining dams ([OPB](https://www.opb.org/article/2025/10/17/salmon-clear-klamath-dams/))
+- In 2025 some reached the Williamson and Sprague rivers, past the dams that remain ([OPB](https://www.opb.org/article/2025/10/17/salmon-clear-klamath-dams/))
+- **Down to the sea: kelp and otters** (idea from a player). The line could end in a kelp forest, where young salmon stop on their way out:
+  - Off Washington there were more young salmon, small fish and plankton in kelp than in open water next to it ([Shaffer and others 2020](https://academic.oup.com/mcf/article/12/1/4/7819935))
+  - Off Vancouver Island sea otters came back, urchins went down and kelp recovered. Off San Nicolas Island the effect was weak ([USGS 2025](https://www.usgs.gov/publications/dynamic-and-context-dependent-keystone-species-effects-kelp-forests)). So it should not be a sure thing in the game either
+  - In the game: urchins would be a species that runs wild when nothing hunts it, which the rules already know (`outbreaks`). It needs a new kind of land, under the sea
 - Still to read: the Elwha River, where two dams came out and recovery is slower ([study, 2024](https://www.frontiersin.org/articles/10.3389/fevo.2024.1241028/full))
 
 The Loire and Allier salmon ([knowledge](knowledge/france.md)) would be the same story in France.

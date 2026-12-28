@@ -94,8 +94,9 @@ export const pathsNow = (paths: Path[], opened: string[], corridors: string[] = 
     return isOpen || isJoined ? { ...p, by: [...(isOpen ? ['stream' as const] : []), ...p.by, ...(isJoined ? ['land' as const] : [])] } : p;
   });
 
-/** Adds what the opened streams bring to every new game in a place, whether or not a patch helps it too */
-export function withRiver(help: Help | undefined, place: string, paths: Path[], opened: string[]): Help | undefined {
-  const brought = opened.includes(place) ? paths.find(p => p.opens?.to === place)?.opens!.brings : undefined;
+/** Adds what the opened streams and ladders bring to every new game in a place, whether or not a patch helps it too */
+export function withRiver(help: Help | undefined, place: string, paths: Path[], opened: string[], ladders: string[] = []): Help | undefined {
+  const stream = paths.find(p => p.opens?.to === place)?.opens;
+  const brought = opened.includes(place) ? stream?.brings : ladders.includes(place) ? stream?.ladder?.brings : undefined;
   return brought ? { ...(help ?? { place: '', name: '', species: [], seeds: [] }), brought } : help;
 }

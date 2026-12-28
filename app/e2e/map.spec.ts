@@ -53,6 +53,13 @@ test('an opened stream shows on the map, and its fish wait next door where anima
   await expect(sign).toHaveAccessibleName(/stream blocked/);
   await sign.click();
   await expect(page.getByText(/A road pipe blocks the stream/)).toBeVisible();
+  await expect(page.getByText(/Or build an eel ladder for 10/)).toBeVisible();
+  await page.evaluate(() => localStorage.setItem('living-patch-game-world-v1', '{"ladders":["backyard_wood"]}'));
+  await page.reload();
+  await expect(page.getByText('Rivers reconnected: 0 of 2, and 1 with a ladder')).toBeVisible();
+  await expect(sign).toHaveAccessibleName(/stream blocked/);
+  await sign.click();
+  await expect(page.getByText(/You built an eel ladder/)).toBeVisible();
   await page.evaluate(() => {
     localStorage.setItem('living-patch-game-world-v1', '{"opened":["backyard_wood"]}');
     localStorage.setItem('living-patch-game-mode', '{"mode":"wild"}');

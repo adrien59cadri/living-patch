@@ -4,7 +4,7 @@ A patch is a list of species and a count for each. A link can make a species pos
 
 [Deal](#dealing-a-place) · [Interactions](#one-record-several-effects) · [Turn order](#one-turn-in-order) · [Population math](#how-many-can-live-here) · [Losses](#how-losses-propagate) · [Landscape](#how-the-land-changes) · [Arrivals](#how-species-travel) · [Score](#why-the-score-changes) · [Replay](#reading-a-debug-log)
 
-This describes new games under long rules 19 and the current daily puzzle. Counts, effort, timings and point values are game design choices. A turn has no fixed real-world duration. The [player guide](../app/src/pages/HowToPlayPage.tsx) explains choices, [design notes](game-design.md) explain their rationale and the [implementation guide](implementation.md#long-games-and-replay-versions) covers compatibility.
+This describes new games under long rules 20 and the current daily puzzle. Counts, effort, timings and point values are game design choices. A turn has no fixed real-world duration. The [player guide](../app/src/pages/HowToPlayPage.tsx) explains choices, [design notes](game-design.md) explain their rationale and the [implementation guide](implementation.md#long-games-and-replay-versions) covers compatibility.
 
 ## A patch in miniature
 
@@ -109,10 +109,10 @@ The preview `lostNext` estimates immediate bites, exposed setback losses and dep
 
 | Pressure | How it propagates | What interrupts it |
 |---|---|---|
-| Deer | At three deer one plant is browsed, at five two are browsed. Each loses five. Preferred plants come first, newest first within a preference. | Individual fences protect selected plants. A deer fence protects the patch. Fawn hunters halve the breeding contribution. An empty herd can receive newcomers. |
+| Deer | At three deer one plant is browsed, at five two are browsed. Each loses five. Preferred plants come first, newest first within a preference. | Individual fences protect selected plants. A deer fence protects the patch. Fawn hunters halve the breeding contribution. An empty herd can receive newcomers. Deer breed half as fast on Gentle, twice as fast on Hard and three times slower at the slower pace. |
 | Invasive plants | Each cover step attacks another susceptible species for five. Cover tops out at three and grows twice as fast in sunny gaps. | Pull and fill the gap within four turns. Usually one planting suffices, or two under browsing pressure. Current lasting rules also handle an exhausted supply of plantable cards. |
 | Animal pests | Every susceptible host loses three times the cover. Ordinary pest cover changes by one minus the number of eater species while hosts remain. | For a pest marked `only_slowed`, two eater species allow growth only every third turn. The ash borer persists while hosts remain. Without hosts cover declines. |
-| Setbacks | Long games schedule trouble every 12 turns and invasions every six. An exposed setback can first displace at-risk animals, then remove plants and their dependents. | Three bank-holding species resist floods, seven hedge species can stop runoff and hedgerow drought, and a mix of 20 plant kinds turns a blight into a partial loss. Purchased protection and natural resilience have different rewards. |
+| Setbacks | Long games schedule trouble every 12 turns and invasions every six (nine on Gentle, four on Hard). An exposed setback can first displace at-risk animals, then remove plants and their dependents. | Three bank-holding species resist floods, seven hedge species can stop runoff and hedgerow drought, and a mix of 20 plant kinds turns a blight into a partial loss. Purchased protection and natural resilience have different rewards. |
 
 ## How the land changes
 
@@ -130,7 +130,7 @@ The preview `lostNext` estimates immediate bites, exposed setback losses and dep
 
 **From next door.** A separate list of neighbors supplies at most one ready arrival per turn. Newcomers have priority over returning losses. Returning neighbors are eligible every fifth turn. These species never need a card. A neighbor can arrive before the nearby animals are evaluated.
 
-**Across the map.** [patches.ts](../app/src/lib/patches.ts) filters a contributing patch by destination list, travel route, regional status and count of at least seven. Better-connected species come first. Up to six ordinary travelers (twelve in wild mode) and four walkers can be selected. Seeds, nursery stock and opened waterways have their own effects. The receiving game snapshots help at creation. Replaying it later does not resample the donor.
+**Across the map.** [patches.ts](../app/src/lib/patches.ts) filters a contributing patch by destination list, travel route, regional status and count of at least seven. Better-connected species come first. Up to six ordinary travelers (twelve in wild mode) and four walkers can be selected. Seeds, nursery stock and opened waterways have their own effects. A ladder brings only the kinds listed for it, and the waterway stays closed to the rest. The receiving game snapshots help at creation. Replaying it later does not resample the donor.
 
 [Map learning](../app/src/lib/tree.ts) controls when the player sees an action. Replay uses the legal move rules. Opening a stream, sharing a nursery or creating a corridor spends local effort for future games elsewhere.
 

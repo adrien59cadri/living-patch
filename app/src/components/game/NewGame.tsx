@@ -1,7 +1,10 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { STOCK_PLANTS } from '../../lib/game';
 import type { Help } from '../../lib/game';
 import { ADDS_A_TURN } from '../../lib/slow';
+import { LEVELS } from '../../lib/level';
+import type { Level } from '../../lib/level';
 import { listed } from '../../lib/points';
 import type { Start } from '../../types';
 import { StartPicker } from './StartPicker';
@@ -11,6 +14,8 @@ interface Props {
   onStart: (help?: Help, start?: string, isSlow?: boolean) => void;
   /** Offer the slower pace, which is a trial */
   canBeSlow?: boolean;
+  /** How hard a new patch will be, chosen in Settings */
+  level?: Level;
   /** Plays the same patch again from its first turn: the same land, cards and trouble */
   onRestart: () => void;
   /** Other ways a game can begin here */
@@ -23,7 +28,7 @@ interface Props {
 }
 
 /** Starts an endless game: the same one again, or a new one. Asks first, as the old one can't be brought back */
-export function NewGame({ onStart, onRestart, starts = [], offers = () => [], nameOf = id => id, brought = [], canBeSlow = false }: Props) {
+export function NewGame({ onStart, onRestart, starts = [], offers = () => [], nameOf = id => id, brought = [], canBeSlow = false, level = 'usual' }: Props) {
   const [asking, setAsking] = useState<Help[] | null>(null);
   const [begins, setBegins] = useState<Start | null>(null);
   const [isSlow, setSlow] = useState(false);
@@ -57,7 +62,8 @@ export function NewGame({ onStart, onRestart, starts = [], offers = () => [], na
           </button>
         </div>
       )}
-      {asking && brought.length > 0 && <p>🐟 The stream is open, so {listed(brought.map(nameOf), Infinity)} can come by {brought.length === 1 ? 'itself' : 'themselves'} in a new patch.</p>}
+      {asking && <p>Difficulty of a new patch: <strong>{LEVELS[level].icon} {LEVELS[level].name}</strong>. <Link to="/settings" className="text-emerald-700 underline">Change it</Link></p>}
+      {asking && brought.length > 0 && <p>🐟 There is a way up the stream, so {listed(brought.map(nameOf), Infinity)} can come by {brought.length === 1 ? 'itself' : 'themselves'} in a new patch.</p>}
       {asking?.map(help => (
         <div key={help.place} className="rounded-lg border border-emerald-700 bg-white p-3 text-stone-800">
           <p><strong>🤝 Your {help.name} can help.</strong>{' '}
