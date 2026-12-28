@@ -1,4 +1,3 @@
-import { MapTransfer } from '../components/game/MapTransfer';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useDataset } from '../hooks/useDataset';
@@ -8,6 +7,7 @@ import { CORRIDOR_COST, LONG_RULES, MOST_SEEDS, LADDER_COST, OPEN_COST, canHelp,
 import { WORLD, mapPath, patchPath } from '../lib/playPaths';
 import { realPlace } from '../lib/realLife';
 import { Restart, WorldOverview } from '../components/game/WorldOverview';
+import { MapTransfer } from '../components/game/MapTransfer';
 import { Crumbs } from '../components/game/Crumbs';
 import type { Help } from '../lib/game';
 import { StartPicker } from '../components/game/StartPicker';
