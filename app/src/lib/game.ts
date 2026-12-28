@@ -142,8 +142,9 @@ export const MIN_CHOICES = 3;
  *  Since 17, there are more hawks, owls and snakes, and raccoons and others raid the nests of all turtles
  *  Since 18, three more birds eat the emerald ash borer, and birds only slow it in long games (`only_slowed` on the taxon).
  *  Since 19, chapter 2 by the creek, in the woods and in the meadow is about their own troubles, not about water.
- *  Since 20, deer breed slower in games at the slower pace, to keep step with them (`SLOW_DEER`) */
-export const LONG_RULES = 20;
+ *  Since 20, deer breed slower in games at the slower pace, to keep step with them (`SLOW_DEER`)
+ *  Since 21, a long game with cards stands alone: it neither helps other patches nor gets help. Only Let them come is played on the map (`standsAlone`) */
+export const LONG_RULES = 21;
 /** The most there can be of an animal at risk */
 export const AT_RISK_ROOM = 4;
 /** An animal that is not closely tied to what it eats here needs this many kinds of food */
@@ -362,6 +363,8 @@ export interface Board {
   opens?: Deck['opens'];
   /** The roads a wildlife corridor can cross from here. Only in long games */
   roads?: Deck['roads'];
+  /** A single patch, apart from the map: it can do nothing for other places. See docs/game-modes.md */
+  standsAlone?: boolean;
   /** Being tried out: few cards a turn, and plants take time to grow. See slow.ts */
   isSlow?: boolean;
   /** The player only plants. Animals come by themselves when the patch suits them */
@@ -1711,7 +1714,7 @@ const hasAllFour = (board: Board) => !!board.chapters && (board.rules ?? 1) >= 8
 export const canHelp = (state: Pick<GameState, 'long'>) => (state.long?.chapter ?? 1) > 1;
 /** Seed is only taken where there is plenty of a plant */
 const canGiveSeed = (board: Board, state: GameState, id: string) =>
-  canHelp(state) && state.patch.includes(id) && isPlant(board.speciesById.get(id)!) && countOf(board, state, id) >= THRIVING_AT
+  !board.standsAlone && canHelp(state) && state.patch.includes(id) && isPlant(board.speciesById.get(id)!) && countOf(board, state, id) >= THRIVING_AT
   && (state.long!.seeds ?? []).length < MOST_SEEDS && !state.long!.seeds?.includes(id);
 
 /** What a move costs now, or null when there is nothing for it to do. */
@@ -1722,7 +1725,7 @@ export function priceOf(board: Board, state: GameState, move: Move): number | nu
     case 'fence': return state.patch.includes(move.id) && board.browsed.has(move.id) && !state.fenced.includes(move.id) ? FENCE_COST : null;
     case 'box': return lacksBox(board, state, move.id) && [...state.patch, ...state.row, ...nearbyOf(board, state)].includes(move.id) ? BOX_COST : null;
     case 'seed': return canGiveSeed(board, state, move.id) ? SEED_COST : null;
-    case 'share': return canHelp(state) && state.long!.hasNursery && !state.long!.isShared ? SHARE_COST : null;
+    case 'share': return !board.standsAlone && canHelp(state) && state.long!.hasNursery && !state.long!.isShared ? SHARE_COST : null;
     case 'open': return canHelp(state) && board.opens?.some(o => o.to === move.id) && !state.long!.opened?.includes(move.id) ? OPEN_COST : null;
     case 'ladder': return canHelp(state) && board.opens?.some(o => o.to === move.id && o.ladder) && ![...(state.long!.opened ?? []), ...(state.long!.ladders ?? [])].includes(move.id) ? LADDER_COST : null;
     case 'corridor': return canHelp(state) && board.roads?.some(r => r.to === move.id) && !state.long!.joined?.includes(move.id) ? CORRIDOR_COST : null;

@@ -2,6 +2,7 @@ import type { Deck, Species, Start, Symbiosis } from '../types';
 import { INTERACTION_VERBS } from '../../../pack-tools/lib/interactions';
 import { LONG_RULES, buildBoard, buildPuzzle } from './game';
 import type { Board, Help, Puzzle } from './game';
+import { ALONE_SINCE } from './gameStorage';
 import { regionsOf, viewInRegion } from './occurrences';
 
 /*
@@ -50,8 +51,13 @@ function linksIn(deck: Deck, symbiosis: Symbiosis[]): Symbiosis[] {
  */
 export const startOf = (deck: Deck, seed: string): Start | undefined => deck.starts?.find(s => seed.endsWith(`~${s.id}`));
 
-/** A game without an end, played with more of the deck. */
+/** A game without an end, played with more of the deck. Since rules 21 it stands alone, so no stream or road leads out of it */
 export function longGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string, rules = LONG_RULES, linksOf = rules, help?: Help): Board | null {
+  const board = endlessGameIn(deck, species, symbiosis, seed, rules, linksOf, help);
+  return board && (rules >= ALONE_SINCE ? { ...board, opens: undefined, roads: undefined, standsAlone: true } : board);
+}
+
+function endlessGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string, rules: number, linksOf: number, help?: Help): Board | null {
   const board = buildBoard(speciesAt(help?.brought ? { ...deck, species: [...new Set([...deck.species, ...help.brought])] } : deck, species, linksOf), linksIn(deck, linksAt(deck, symbiosis, linksOf)), { ...deck, help, start: startOf(deck, seed) }, seed, true, rules);
   return board && { ...board, rules };
 }
@@ -59,7 +65,7 @@ export function longGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[
 /** A long game in which the player only plants, and animals come by themselves. Being tried out */
 export function wildGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string, rules = LONG_RULES, help?: Help): Board | null {
   // Games begun before rules 8 have no chapters here
-  const board = longGameIn(deck, species, symbiosis, seed, rules < 8 ? Math.min(rules, 2) : rules, rules, help);
+  const board = endlessGameIn(deck, species, symbiosis, seed, rules < 8 ? Math.min(rules, 2) : rules, rules, help);
   return board && { ...board, rules, animalsCome: true };
 }
 

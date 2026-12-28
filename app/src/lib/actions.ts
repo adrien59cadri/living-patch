@@ -95,6 +95,7 @@ export function actionsNow(board: Board, state: GameState, ids: readonly ActionI
     const button = buttons.find(m => m.type === id);
     const price = button ? priceOf(board, state, button) : null;
     const isDoneNow = !!isDone?.(state);
+    if (board.standsAlone && worldMoveOf(id)) return [];
     // Only some places have a stream or a road to open
     if (((id === 'open' || id === 'ladder') && !board.opens) || (id === 'corridor' && !board.roads)) return [];
     // Daily patches and games from before there were chapters have fewer things to do

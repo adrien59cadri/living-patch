@@ -11,7 +11,7 @@ import { MOST_STOCK, crossers, helpFrom, pathsNow, withRiver } from '../patches'
 const { species, symbiosis, decks, paths, speciesById } = buildIndexes([basePack]);
 const deckOf = (id: string) => decks.find(d => d.id === id)!;
 const [pennypack, wood, tinicum] = ['pennypack', 'backyard_wood', 'tinicum'].map(deckOf);
-const board = longGameIn(pennypack, species, symbiosis, 'a')!;
+const board = wildGameIn(pennypack, species, symbiosis, 'a')!;
 /** The Pennypack patch in chapter 3, with a nursery and much of every plant */
 const grown = (): GameState => {
   const start = startGame(board);
@@ -50,7 +50,7 @@ describe('opening a blocked stream', () => {
 
   it('can be done from the place at its other end, once for each place', () => {
     expect(board.opens!.map(o => o.to).sort()).toEqual(['backyard_wood', 'tinicum']);
-    expect(longGameIn(tinicum, species, symbiosis, 'a')!.opens).toBeUndefined();
+    expect(wildGameIn(tinicum, species, symbiosis, 'a')!.opens).toBeUndefined();
     expect(priceOf(board, startGame(board), { type: 'open', id: 'tinicum' })).toBeNull();
     const open = play(board, grown(), { type: 'open', id: 'tinicum' });
     expect(open.effort).toBe(200 - OPEN_COST);

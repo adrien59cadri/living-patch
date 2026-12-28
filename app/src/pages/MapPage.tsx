@@ -86,7 +86,7 @@ function Stream({ path, isBlocked, hasLadder, to, from, names }: { path: Path; i
   return (
     <div className={`rounded-lg p-3 ${isBlocked ? 'bg-amber-50' : 'bg-sky-50'}`}>
       <p>{isBlocked
-        ? <><strong>🚧 {what} {what.endsWith('s') ? 'block' : 'blocks'} the stream.</strong> From a long game in {from.name}, from chapter 2 on, you can take {what.endsWith('s') ? 'them' : 'it'} out for {OPEN_COST} effort. Then {names(brings)} can come to every new game in {to.name} without a card, and all life of the stream can cross from your patch.</>
+        ? <><strong>🚧 {what} {what.endsWith('s') ? 'block' : 'blocks'} the stream.</strong> From your patch in {from.name}, from chapter 2 on, you can take {what.endsWith('s') ? 'them' : 'it'} out for {OPEN_COST} effort. Then {names(brings)} can come to every new game in {to.name} without a card, and all life of the stream can cross from your patch.</>
         : <><strong>🐟 You opened the stream.</strong> What it lets through in every new game in {to.name}, without a card: {names(brings)}.</>}</p>
       {ladder && isBlocked && <p className="mt-2"><strong>🪜 {hasLadder ? `You built ${ladder.name.toLowerCase()}.` : `Or build ${ladder.name.toLowerCase()} for ${LADDER_COST}.`}</strong> {hasLadder ? 'It lets' : 'It would let'} {names(ladder.brings)} up, and nothing else.</p>}
       <p className="mt-1 text-xs text-stone-600">{about} <a href={source} target="_blank" rel="noopener noreferrer" className="underline">Source ↗</a></p>
@@ -102,7 +102,7 @@ function Road({ what, isJoined, a, b, walkers }: { what: string; isJoined: boole
     <div className={`rounded-lg p-3 ${isJoined ? 'bg-emerald-50' : 'bg-amber-50'}`}>
       {isJoined
         ? <p><strong>🐾 You made a wildlife corridor.</strong> Up to {MOST_WALKING} kinds of animals can now walk to a new game from a patch next to it. They must live well there. These can: {names}.</p>
-        : <p><strong>🚗 {what} is in the way.</strong> Once you have played in both places, make a wildlife corridor from a long game in {a.name} or {b.name}, from chapter 2 on, for {CORRIDOR_COST} effort. Then these could walk across: {names}.</p>}
+        : <p><strong>🚗 {what} is in the way.</strong> Once you have played in both places, make a wildlife corridor from your patch in {a.name} or {b.name}, from chapter 2 on, for {CORRIDOR_COST} effort. Then these could walk across: {names}.</p>}
       <p className="mt-1 text-xs text-stone-600">The road is made up. In studies these animals used passages under roads, or fewer of them died where there was one. <a href="https://digitalcommons.usu.edu/wild_facpub/777" target="_blank" rel="noopener noreferrer" className="underline">Why corridors help ↗</a></p>
     </div>
   );
@@ -240,9 +240,9 @@ export default function MapPage() {
   const streams = tracks.filter(p => p.opens);
   const openers = [...new Set(streams.map(p => otherEnd(p, p.opens!.to).name))];
   const where: Record<WorldMove, string> = {
-    share: 'In any long game with a nursery, so from chapter 3 on. It helps the places on the lines next to it.',
-    open: streams.length === 0 ? 'No place on this map has a blocked stream.' : `Only from ${listed(openers, Infinity)}, in a long game from chapter 2 on. 🔑 It leads to ${listed(streams.map(p => deckOf(p.opens!.to).name), Infinity)}, so it pays to open it before you play there.`,
-    corridor: `Only where a road is in the way: ${listed(tracks.filter(p => p.road).map(p => p.between.map(id => deckOf(id).name).join(' ↔ ')), Infinity)}. In a long game, from chapter 2 on.`,
+    share: 'In any patch of this map with a nursery, so from chapter 3 on. It helps the places on the lines next to it.',
+    open: streams.length === 0 ? 'No place on this map has a blocked stream.' : `Only from ${listed(openers, Infinity)}, from chapter 2 on. 🔑 It leads to ${listed(streams.map(p => deckOf(p.opens!.to).name), Infinity)}, so it pays to open it before you play there.`,
+    corridor: `Only where a road is in the way: ${listed(tracks.filter(p => p.road).map(p => p.between.map(id => deckOf(id).name).join(' ↔ ')), Infinity)}. From chapter 2 on.`,
   };
   const isEmptyAt = (id: string) => !readLong(`${id}/wild`)?.moves.length;
   const isEmpty = isEmptyAt(place.id);

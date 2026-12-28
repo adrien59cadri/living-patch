@@ -96,24 +96,24 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
     if (!place || !isLong) return null;
     const saved = readLong(shelfId);
     if (!saved || (longSeed && longSeed !== saved.seed)) {
-      const [seed, help] = [longSeed ?? newSeed(undefined, false, preferences.level), withRiver(undefined, place.id, paths, openedStreams(), builtLadders())];
-      return mode === 'wild' ? wildGameIn(place, species, symbiosis, seed, LONG_RULES, help) : longGameIn(place, species, symbiosis, seed, LONG_RULES, LONG_RULES, help);
+      const seed = longSeed ?? newSeed(undefined, false, preferences.level);
+      return mode === 'wild' ? wildGameIn(place, species, symbiosis, seed, LONG_RULES, withRiver(undefined, place.id, paths, openedStreams(), builtLadders())) : longGameIn(place, species, symbiosis, seed);
     }
     const rules = saved.rules ?? 1;
     return mode === 'wild' ? wildGameIn(place, species, symbiosis, saved.seed, rules, saved.help) : longGameIn(place, species, symbiosis, saved.seed, rules, rules, saved.help);
     // A change of level is for the next game, not for one on the screen
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [place, shelfId, species, symbiosis, paths, mode, isLong, longSeed]);
-  const connected = useMemo(() => (place && mode !== 'day' ? connectedTo(place.id, pathsNow(paths, openedStreams(), madeCorridors()), decks) : []), [place, paths, decks, mode]);
+  const connected = useMemo(() => (place && longBoard && !longBoard.standsAlone ? connectedTo(place.id, pathsNow(paths, openedStreams(), madeCorridors()), decks) : []), [place, paths, decks, longBoard]);
   /** What the player's other patches could give a new game here. Their games are played back for it, so only when asked */
-  const offers = () => connected.flatMap(({ deck, by }) => {
-    // The patch that was played in the same way comes first. Only one of the two is offered
-    const patches = patchesOf(deck, { species, symbiosis }, readLong, mode === 'wild');
-    return patches.map(patch => helpFrom(patch, place, by, mode === 'wild')).find(help => help !== null) ?? [];
+  const offers = () => (mode !== 'wild' ? [] : connected).flatMap(({ deck, by }) => {
+    // A place may hold an older long game too. Only one of the two is offered
+    const patches = patchesOf(deck, { species, symbiosis }, readLong, true);
+    return patches.map(patch => helpFrom(patch, place, by, true)).find(help => help !== null) ?? [];
   });
   const startLong = (help?: Help, start?: string, isSlow?: boolean) => {
     const seed = newSeed(start, isSlow, preferences.level);
-    saveLong(shelfId, { seed, moves: [], rules: LONG_RULES, help: withRiver(help, place.id, paths, openedStreams(), builtLadders()) });
+    saveLong(shelfId, { seed, moves: [], rules: LONG_RULES, ...(mode === 'wild' && { help: withRiver(help, place.id, paths, openedStreams(), builtLadders()) }) });
     setLongSeed(seed);
   };
   // Counts restarts, as the game begins again on the same board
@@ -149,7 +149,10 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
         {place && !isGuided && (mode === 'wild' ? <p className="mt-1 text-sm text-stone-600"><span aria-hidden="true">📍</span> {place.near} · {place.species.length} species</p> : <PlacePicker places={decks} place={place} onChange={changePlace} />)}
         <p className="mt-1 text-sm"><Link to="/play/how" className="inline-block py-1 font-medium text-emerald-700 underline">How to play</Link> <span aria-hidden="true">·</span> <Link to={place ? realPlace(place.id) : '/real'} className="inline-block py-1 font-medium text-emerald-700 underline">The real place</Link></p>
       </div>
-      {!isGuided && longBoard && <NewGame key={shelfId} canBeSlow={preferences.betaSlow} level={preferences.level} onStart={startLong} onRestart={restart} starts={place.starts} offers={offers} brought={place && withRiver(undefined, place.id, paths, openedStreams(), builtLadders())?.brought} nameOf={id => getCommonName(speciesById.get(id)?.common_name) ?? id} />}
+      {!isGuided && mode === 'long' && longBoard && !longBoard.standsAlone && (
+        <p className="text-sm text-stone-600">You began this game when long games still counted for your world, so it goes on doing so. A new one stands alone.</p>
+      )}
+      {!isGuided && longBoard && <NewGame key={shelfId} canBeSlow={preferences.betaSlow} level={preferences.level} onStart={startLong} onRestart={restart} starts={place.starts} offers={offers} brought={place && mode === 'wild' ? withRiver(undefined, place.id, paths, openedStreams(), builtLadders())?.brought : undefined} nameOf={id => getCommonName(speciesById.get(id)?.common_name) ?? id} />}
       {isGuided ? <Guide board={guide} onDone={endGuide} next={isLong ? 'Go to your patch' : "Play today's patch"} />
         : longBoard ? <Game key={`${mode}/${longBoard.seed}/${run}`} board={longBoard} goal={null} shelf={longShelf(longBoard, shelfId)} place={place.id} mode={mode} connected={connected.map(c => c.deck)} />
         : puzzle ? <Game key={puzzle.board.seed} board={puzzle.board} goal={puzzle.goal} shelf={shelfOfDay(puzzle.board, today)} place={place.id} mode={mode} /> : (

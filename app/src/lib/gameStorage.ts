@@ -82,6 +82,8 @@ export function saveMoves(day: string, seed: string, moves: Move[]) {
   write(PROGRESS_KEY, { ...progress, moves: { ...progress.moves, [seed]: moves } });
 }
 
+/** Since these rules, a long game with cards stands alone. Those begun before go on helping the map */
+export const ALONE_SINCE = 21;
 const LONG_KEY = 'living-patch-game-long-v1';
 /** The one long game going on in each place, kept until the player starts another */
 export interface LongGame {
@@ -120,14 +122,15 @@ export const builtLadders = (): string[] => [...new Set([...worldNow('ladders'),
 /** The wildlife corridors, each named by the two places it joins (`corridorOf`). Undoing takes one away too */
 export const madeCorridors = (): string[] => [...new Set([...worldNow('corridors'), ...Object.keys(longGames()).flatMap(shelf => corridorsIn(shelf, readLong(shelf)))])];
 /** The places where a long game was begun, now or before. Nothing leads to a place the player has not seen */
-export const playedPlaces = (): string[] => [...new Set([...worldNow('played'), ...Object.keys(longGames()).filter(shelf => readLong(shelf)?.moves.length).map(placeOf)])];
+const isOnMap = (shelf: string, game: LongGame | null) => !!game && game.moves.length > 0 && (shelf.endsWith('/wild') || (game.rules ?? 1) < ALONE_SINCE);
+export const playedPlaces = (): string[] => [...new Set([...worldNow('played'), ...Object.keys(longGames()).filter(shelf => isOnMap(shelf, readLong(shelf))).map(placeOf)])];
 /** What the player has learned by doing. It stays learned, whatever becomes of the patch */
 export const readLearned = (): LearnId[] => worldNow('learned') as LearnId[];
 export const saveLearned = (ids: LearnId[]) => addToWorld('learned', ids);
 
 /** The game goes, but what it did for the whole map stays */
 function keepForWorld(place: string, game: LongGame) {
-  if (game.moves.length > 0) addToWorld('played', [placeOf(place)]);
+  if (isOnMap(place, game)) addToWorld('played', [placeOf(place)]);
   addToWorld('opened', madeIn(game, 'open'));
   addToWorld('ladders', madeIn(game, 'ladder'));
   addToWorld('corridors', corridorsIn(place, game));
