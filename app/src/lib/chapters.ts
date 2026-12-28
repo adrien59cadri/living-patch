@@ -140,6 +140,8 @@ interface Dealt {
   handsOff: number;
   /** Games begun with rules 7 end with chapter 2 */
   hasAllFour: boolean;
+  /** Since rules 19 the second chapter is about what troubles this kind of land */
+  isAboutLand: boolean;
   isRare: (id: string) => boolean;
   /** How many pillars a patch of all these would have */
   pillarsAmong: (ids: string[]) => number;
@@ -240,6 +242,28 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
   };
   const waterLife = [...inWater.filter(isWater), ...pondLife, ...wetLife];
   const hunterGoal: ChapterGoal & { count: number } = { kind: 'top_hunters', count: upTo(TOP_HUNTERS, atTheTop.length) };
+  /** By the creek and on the land beside it nothing is short of water, so each has its own trouble to mend */
+  const landJob = (): Pick<Chapter, 'name' | 'icon' | 'job' | 'goals'> => {
+    const calm: ChapterGoal = { kind: 'calm', turns: SECOND_CALM };
+    const clear: ChapterGoal = { kind: 'clear', turns: CLEAR_TURNS };
+    const planted = [...reach, ...heldPlants];
+    if (setting.id === 'woods') return {
+      name: 'Fill the forest floor', icon: '🌿',
+      job: 'Deer eat what grows under the trees. Bring the herd down, and plant the floor again.',
+      goals: [orElse({ kind: 'few_deer', most: FEW_DEER }, clear), { kind: 'floor', count: upTo(FIRST_FLOOR, planted.filter(isFloor).length) }, calm],
+    };
+    if (setting.id === 'meadow') return {
+      name: 'Fill the meadow', icon: '🌼',
+      job: 'Invasive plants take open ground. Keep them out, and fill it with grasses and wildflowers.',
+      goals: [{ kind: 'grassland', count: upTo(GRASSLAND, planted.filter(isGrassland).length) }, clear, calm],
+    };
+    return {
+      name: 'Heal the creek', icon: '🌊',
+      job: 'Floods tear at the banks. Hold them with trees and shrubs, and bring back the life of the water.',
+      // Without a pond or a dam, which this chapter does not ask for
+      goals: [orElse({ kind: 'bank' }, clear), { kind: 'water_life', count: upTo(WATER_SPECIES, inWater.filter(isWater).length) }, calm],
+    };
+  };
   const second: Chapter = isWood
     ? {
       name: 'Let the light in', icon: '🌤️',
@@ -268,8 +292,10 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
       goals: [hunterGoal, setting.id === 'beaver_pond' ? orElse({ kind: 'settle_water' }, { kind: 'clear', turns: CLEAR_TURNS }) : { kind: 'clear', turns: CLEAR_TURNS }, { kind: 'calm', turns: SECOND_CALM }],
       brings: [...atTheTop, ...heldPlants], opens: ['a yearly hunt', 'trained volunteers'],
     }
+    : dealt.isAboutLand
+    ? { ...landJob(), brings: [...inWater, ...dealt.spareBank, ...heldPlants], opens: ['a pond', 'a dam', 'a yearly hunt', 'trained volunteers'] }
     : {
-      name: 'Bring back the water', icon: '💧',
+      name: 'A home for water life', icon: '💧',
       job: 'Dig a pond or dam the creek, and make it a home for water life.',
       goals: [{ kind: 'water' }, { kind: 'water_life', count: upTo(WATER_SPECIES, waterLife.length) }, orElse({ kind: 'bank' }, { kind: 'calm', turns: SECOND_CALM })],
       brings: [...inWater, ...dealt.spareBank, ...heldPlants], opens: ['a pond', 'a dam', 'a yearly hunt', 'trained volunteers'],

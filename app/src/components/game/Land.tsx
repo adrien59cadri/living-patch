@@ -349,8 +349,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
     });
     const blocked = (board.opens ?? []).filter(o => priceOf(board, state, { type: 'open', id: o.to }) !== null && !opened.includes(o.to));
     if (blocked.length > 0) {
-      const known = blocked.filter(o => played.includes(o.to));
-      const lock = lockOf('open') ?? (known.length === 0 ? `🔒 First: play in ${blocked.map(o => o.name).join(' or ')}, so you know where the stream leads` : null);
+      const lock = lockOf('open');
       tiles.push({
         key: 'streams',
         lesson: 'open_stream',
@@ -359,7 +358,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
         title: 'Blocked streams',
         text: `Fish can't get to ${blocked.map(o => o.name).join(' or ')}`,
         note: lock ?? 'Opened, they come by themselves in every new game there',
-        actions: lock ? undefined : known.map(o => ({ label: `Open to ${o.name}`, move: { type: 'open', id: o.to } as Move })),
+        actions: lock ? undefined : blocked.map(o => ({ label: `Open to ${o.name}`, move: { type: 'open', id: o.to } as Move })),
       });
     }
     const roads = (board.roads ?? []).filter(r => priceOf(board, state, { type: 'corridor', id: r.to }) !== null && !joined.includes(r.to));

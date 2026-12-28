@@ -130,11 +130,14 @@ The same rules on new land, without a last turn. It is for playing longer with s
   | Chapter | Goals | Opens |
   |---|---|---|
   | 1. Take root | 15 kinds of animals, 10 of them with a second food or home, 3 turns without a loss | |
-  | 2. Bring back the water | A pond or a dam, 12 kinds of water life, 3 trees or shrubs that hold the bank | Water life, pond (25 effort), dam, yearly hunt, trained volunteers |
+  | 2. Heal the creek (`LONG_RULES` 19) | 3 trees or shrubs that hold the bank, 12 kinds of water life, 5 turns without a loss | Water life, pond (25 effort), dam, yearly hunt, trained volunteers |
+  | 2. Fill the forest floor, in the woods (`LONG_RULES` 19) | At most 2 deer, 8 kinds of plants under the trees, 5 turns without a loss | The same |
+  | 2. Fill the meadow, on open ground (`LONG_RULES` 19) | 10 kinds of grasses and wildflowers, 3 turns without an invader, 5 turns without a loss | The same |
   | 2. Bring back the hunters, on land that is wet from the start | 4 hunters that nothing here hunts, 5 turns without a loss, and 3 turns without an invader (marsh) or the water settled (Beaver pond) | Those hunters, yearly hunt, trained volunteers |
   | 3. Make it whole (`LONG_RULES` 8) | 4 hunters that nothing here hunts (on wet land: 3 threatened species, or 8 animals thriving), 25 pillars, and a setback that costs no animal though nothing was paid to stop it | The top hunters, where they did not come in chapter 2, a deer fence (25), a plant nursery (15) |
   | 4. Let it go (`LONG_RULES` 8) | Deer and weeds looked after (a hunt or fence, and trained volunteers), 10 turns of only ending the turn, and 90% as many species as when it began | A portrait of all that lives there, then open play |
 
+  - **A chapter is about what is wrong with the place** (`LONG_RULES` 19). Chapter 2 of the Pennypack valley was "Bring back the water" on every land, though a creek runs there and nothing is dry. A player asked for stories, goals and names that fit the place. Its goals now come from what troubles each land in our [notes](knowledge/README.md): floods, deer and invasive plants. A pond or a dam can still be built, but is no longer asked for. Games begun before keep their goals, with the chapter called "A home for water life". A story about bringing water back belongs only where water is missing, such as the Beaver pond after its dam broke.
   - **No chapter can get stuck**: a goal never asks for more than 60% of what was dealt, and a test plays every land through. "3 in 4 animals with a second food" could not be met: even with every card played, only about two thirds have one.
   - **Held back** are species that would have no place yet. An animal waits too if all it can live on waits. Whatever runs wild, and every pest, keeps something that eats it from the start.
   - **Trained volunteers** (20 effort) pull out one invasive plant a turn, after it has done a turn of harm.
@@ -174,6 +177,14 @@ The same rules on new land, without a last turn. It is for playing longer with s
   - **In 12 simulated long games** of 100 turns (run before the dam break was made the first setback of every long game), chapter 1 ended at turn 40 to 53 on either land. With beavers all 90 species lived there and it scored 705 to 781; mending without them gave 472 to 552, and the meadow 395 to 468. So the pond with beavers is the richer patch, and the meadow is a valid place to end up, not the best score.
 - **In 7 simulated Pennypack games** of 120 turns, beavers dammed the creek in the 4 that had them. In the 3 others a player who built one had 20 to 23 more species and about 250 more points, but 3 to 6 fewer thriving. Spare effort at turn 90 fell in all three, and stayed high at turn 120.
 - **Still not solved**: once the pond is full, effort piles up again (about 280 by turn 120). A large, varied patch is calm. After turn 20 almost nothing runs wild, and effort piles up from turn 80 on. True to life, but it needs new trouble or something to spend on.
+
+## A slower pace (a trial)
+Players of long games said they planted a lot without knowing what. Behind a setting, a new long game can go slower (`lib/slow.ts`):
+- **Two new species a turn**, so that each is a choice
+- **Plants grow first**: 2 turns, 3 for shrubs and vines, 5 for trees. Until then they don't spread, and no animal comes for them. An animal that is already here can live on them, so a loss is never caused by waiting
+- They count for points and goals at once, and hold a bank or make a hedge at once. That is simpler than the truth
+
+The numbers are guesses. What a bot made of them is in the [roadmap](roadmap.md).
 
 ## The campaign (a trial)
 Year 1 of "Bring the creek back" (`campaigns` in the pack, `lib/campaign.ts`, `CampaignPage.tsx`), turned on by `preferences.betaCampaign`.
@@ -245,7 +256,7 @@ A long game can start next to another long game of the player (`lib/patches.ts`,
 - **It is copied when the game starts** (`board.help`, saved with the game and in both replay codes), so playing on in the first patch changes nothing in the second. Games without help are dealt as before, so it needed no new `LONG_RULES`.
 - **Why it is true to life**: patches linked by strips of habitat gained 24 more kinds of plants in 18 years than patches without ([Damschen and others 2019](https://news.wisc.edu/?p=64037)). That is plants in South Carolina. Which places are linked here, and the numbers, are game rules. Each path says in `about` what is real.
 - **The map** (`/play/map`, `MapPage.tsx`) draws it like a metro map: places are stops, stories are lines (`lines` in the pack), and `map_spot` on a deck says where. No place is locked. A stop turns green once its patch can help. The signs between two stops say what could come, and why the two are linked.
-- **Work for the whole map** (`share` and `open` moves). A patch from chapter 2 on can open a blocked stream for 25. The paths in the pack say which (`opens`): old dams on the way to Tinicum, a road pipe at the Backyard wood. Fish then come by themselves in every new game there, also kinds not in its deck, and what they eat is dealt early, or it would show too late. It holds for good: it is read from the moves of saved games, so undoing closes it again, and kept apart once that game is replaced (`openedStreams`).
+- **Work for the whole map** (`share` and `open` moves). A patch from chapter 2 on can open a blocked stream for 25. The paths in the pack say which (`opens`): old dams on the way to Tinicum, a road pipe at the Backyard wood. Fish then come by themselves in every new game there, also kinds not in its deck, and what they eat is dealt early, or it would show too late. Only places next to such a stream can open it (🔑 on the map), and it can be opened before the other end was ever played: that makes the order in which places are played a choice. It holds for good: it is read from the moves of saved games, so undoing closes it again, and kept apart once that game is replaced (`openedStreams`).
 - **A shared nursery** costs 10 on top of the nursery. A new game next to it gets up to 6 kinds of plants that thrive there as free cards, 7 plants each, one on offer at a time. It goes when that patch is started over. Neither counts as help for the patch itself, so chapter 4 goes on.
 - **Why these are true to life**: eels rose in headwater streams far above a dam once it was gone, dams did come out of Darby Creek, and fish got past a road once its hanging pipe was taken out (K41 to K43 in [sources](knowledge/sources.md)).
 - **"Let them come" shows it most**, as asked: up to 12 species come over instead of 6, and they stand under "From next door" with where they come from. Measured in 5 games each, next to a Pennypack patch in which everything thrives: 67 species at turn 40 in the Backyard wood instead of 43, and 74 at Tinicum instead of 47. With cards 29 instead of 21, and 24 instead of 15.

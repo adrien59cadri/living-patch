@@ -69,8 +69,10 @@ test('an opened stream shows on the map, and its fish wait next door where anima
 test('the map says what to learn first, and a corridor takes the road out of the way', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto('/#/play/map');
-  const tree = page.getByRole('region', { name: 'Work for the whole map' });
-  await expect(tree.getByRole('img', { name: 'Locked' })).toHaveCount(3);
+  const tree = page.getByRole('region', { name: 'Tech tree' });
+  await expect(tree.getByRole('button', { name: /: locked$/ })).toHaveCount(3);
+  await tree.getByRole('button', { name: /^Open streams/ }).click();
+  await expect(tree.getByText(/Only from Pennypack Creek valley/)).toBeVisible();
   const sign = page.getByRole('button', { name: /^What can cross between Meadow and Pennypack/ });
   await expect(sign).toHaveAccessibleName(/road in the way/);
   await sign.click();
@@ -80,8 +82,9 @@ test('the map says what to learn first, and a corridor takes the road out of the
   await expect(sign).not.toHaveAccessibleName(/road in the way/);
   await sign.click();
   await expect(page.getByText('You made a wildlife corridor.')).toBeVisible();
-  await expect(tree.getByRole('img', { name: 'Locked' })).toHaveCount(1);
-  await expect(tree.getByRole('img', { name: 'Done', exact: true })).toHaveCount(1);
+  await expect(tree.getByRole('button', { name: /: locked$/ })).toHaveCount(1);
+  await expect(tree.getByRole('button', { name: 'Corridors: done' })).toBeVisible();
+  await expect(tree.getByRole('button', { name: 'Open streams: you can do this' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
 });
 

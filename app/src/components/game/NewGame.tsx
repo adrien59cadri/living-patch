@@ -1,13 +1,16 @@
 import { useState } from 'react';
 import { STOCK_PLANTS } from '../../lib/game';
 import type { Help } from '../../lib/game';
+import { ADDS_A_TURN } from '../../lib/slow';
 import { listed } from '../../lib/points';
 import type { Start } from '../../types';
 import { StartPicker } from './StartPicker';
 import { ACTION_STYLE } from './actionStyle';
 
 interface Props {
-  onStart: (help?: Help, start?: string) => void;
+  onStart: (help?: Help, start?: string, isSlow?: boolean) => void;
+  /** Offer the slower pace, which is a trial */
+  canBeSlow?: boolean;
   /** Plays the same patch again from its first turn: the same land, cards and trouble */
   onRestart: () => void;
   /** Other ways a game can begin here */
@@ -20,13 +23,14 @@ interface Props {
 }
 
 /** Starts an endless game: the same one again, or a new one. Asks first, as the old one can't be brought back */
-export function NewGame({ onStart, onRestart, starts = [], offers = () => [], nameOf = id => id, brought = [] }: Props) {
+export function NewGame({ onStart, onRestart, starts = [], offers = () => [], nameOf = id => id, brought = [], canBeSlow = false }: Props) {
   const [asking, setAsking] = useState<Help[] | null>(null);
   const [begins, setBegins] = useState<Start | null>(null);
+  const [isSlow, setSlow] = useState(false);
   const button = `${ACTION_STYLE} px-3 py-1.5`;
   const start = (help?: Help) => {
     setAsking(null);
-    onStart(help, begins?.id);
+    onStart(help, begins?.id, canBeSlow && isSlow);
   };
   return (
     <div className="space-y-2 text-sm text-stone-600">
@@ -35,6 +39,12 @@ export function NewGame({ onStart, onRestart, starts = [], offers = () => [], na
         {asking ? <button onClick={() => setAsking(null)} className={button}>Keep playing</button> : <button onClick={() => setAsking(offers())} className={button}>New game</button>}
       </div>
       {asking && starts.length > 0 && <StartPicker starts={starts} picked={begins} onPick={setBegins} />}
+      {asking && canBeSlow && (
+        <label className="flex items-start gap-2 rounded-lg border border-stone-300 bg-white p-3 text-stone-800">
+          <input type="checkbox" checked={isSlow} onChange={e => setSlow(e.target.checked)} className="mt-0.5 h-5 w-5 accent-emerald-700" />
+          <span><strong>🐢 Slower pace for a new patch</strong> <span className="text-xs">(trial)</span><br />{ADDS_A_TURN} new species a turn, and plants take time to grow</span>
+        </label>
+      )}
       {asking && (
         <div className="grid grid-cols-2 gap-2">
           <button onClick={() => { setAsking(null); onRestart(); }} className={`${ACTION_STYLE} p-3 text-left`}>
