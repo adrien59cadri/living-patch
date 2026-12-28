@@ -10,7 +10,7 @@ Work that takes many tokens goes to Codex by default: research, large refactors 
 
 | | Claude | Codex |
 |---|---|---|
-| **Now** | Review the [plan for water in every patch](tasks.md#34-water-in-every-patch-the-plan) | Follow the [queue](tasks.md) and check the [weekly comparison](simulation-audit.md#weekly-comparison) |
+| **Now** | Review [water in every patch](tasks.md#35-water-in-every-patch) as it is built | Follow the [queue](tasks.md) and check the [weekly comparison](simulation-audit.md#weekly-comparison) |
 | **Then** | Play the oyster reef as a patch, in development | Check [animal behavior](knowledge/behaviors.md) before proposing a mechanism |
 | **After** | Review and play it | **Build the next place** using the [guide and deck tasks](#species-packs-for-future-places) |
 
@@ -18,7 +18,7 @@ Claude reviews gameplay with the player before choosing the next design. Codex c
 
 ### What to try after tasks 24 to 27
 
-These are proposals for Claude to review once the linked PRs land. The player has since decided that new places go straight on the map as [in development](tasks.md#33-in-development-or-published), without a trial first, and that the oyster game becomes an [ordinary patch](tasks.md#37-the-oyster-reef-as-a-patch).
+These are proposals for Claude to review once the linked PRs land. The player has since decided that new places go straight on the map as [in development](places.md), without a trial first, and that the oyster game becomes an [ordinary patch](tasks.md#37-the-oyster-reef-as-a-patch).
 
 1. **Play through the new entry points on a phone.** Start at the Pennsylvania map and find year one of the reefs without a hint ([#178](https://github.com/adrien59cadri/living-patch/pull/178)). Then look for both pond trials. The menu offers weather and dams, while Step back starts in Settings. Give each trial one shared description for the menu and Settings, including which games it affects and whether a new patch is needed. Check that a returning player can still resume an old patch without changing its rules.
 2. **Check understanding before tuning weather.** Show the [four pond pictures](https://github.com/adrien59cadri/living-patch/pull/180) at 360 px. Ask what the water will be at End, then what paying for a job would change. Record the first wrong prediction and its reason. The earlier weather audit recorded 134 losses against 113 in ordinary Let them come games over 720 turns per mode. If players can predict the result but still feel forced to mend, compare the cost of repairs and the frequency of leaks separately on the [same deals](https://github.com/adrien59cadri/living-patch/pull/175).
@@ -171,7 +171,7 @@ The lists below cover the `planned` entries in the [base pack](../pack-tools/pac
 |---|---|
 | Mussel river | The Pennsylvania guide now has both mussels and their fish hosts. Check local recruitment and plant evidence before a river deck. |
 | Mountain brook | Check Poconos records for trout, shade trees and aquatic prey before choosing a stream. |
-| Oyster reef | [Task 36](tasks.md#36-species-of-the-oyster-reef). Check the Maryland-to-Maine guide against Head of Bay and Soundview separately. Resolve food and shelter gaps before building either deck. |
+| Oyster reef | [Task 38](tasks.md#38-enough-life-for-the-reef) widens the first list to the whole harbor. Resolve food and shelter gaps before building either deck. |
 | Pine Barrens | Check New Jersey records for fire-dependent plants and their consumers. Decide the regional guide boundary first. |
 
 | Place on the [France map](places-france.md) | Work in the French guide |
