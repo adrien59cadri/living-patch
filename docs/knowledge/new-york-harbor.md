@@ -58,6 +58,8 @@ The first five rows follow [BOP's regional site inventory](https://www.billionoy
 
 ## First playable experiment
 
+Worked out as [Two reefs, one boat](../oyster-trial.md), which goes before the steps below.
+
 Use the same starting conditions and event sequence for three replays. Keep the nursery as a shared action in this trial. A turn represents a decision window with no fixed real-world duration.
 
 1. **Choose a site.** Spend limited effort on stocking, preparing bare settlement surface or surveying. A survey reveals uncertainty about the next generation. It cannot create oysters.

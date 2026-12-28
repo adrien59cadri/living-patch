@@ -10,9 +10,9 @@ Work that takes many tokens goes to Codex by default: research, large refactors 
 
 | | Claude | Codex |
 |---|---|---|
-| **Now** | Choose and design **the next place**: oyster reef, or a small mussel trial. The shape of its chapters without deer first | [A place without deer](tasks.md#14-a-place-without-deer), and beside it [New York Harbor species](tasks.md#10-new-york-harbor-species) |
-| **Then** | Review both, and finish the design | [Playable replays](tasks.md#4-playable-replays), then the small ones: [links between documents](tasks.md#17-links-between-documents), [mussels and their fish](tasks.md#15-mussels-and-their-fish-in-the-catalog) |
-| **After** | Review and play it | **Build the next place**: its species, sourced links and deck, from the design |
+| **Now** | Review it, and play it with the player | [Oyster trial](tasks.md#18-oyster-trial), from the [design](oyster-trial.md) |
+| **Then** | Choose what follows: more reefs, a small mussel trial, or a river | [Scheduled simulation runs](tasks.md#9-scheduled-simulation-runs), then [evidence for what animals do](tasks.md#5-evidence-for-what-animals-do) |
+| **After** | Review and play it | **Build the next place**: its species, sourced links and deck, from a design |
 
 After each row, play it before going on. The other [tasks](tasks.md) can be taken at any time.
 
