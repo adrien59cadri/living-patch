@@ -78,6 +78,7 @@ test('a world has one difficulty, until it is restarted', async ({ page }) => {
   await expect(page.getByRole('link', { name: /^Eastern Pennsylvania/ })).toBeVisible();
   await page.evaluate(() => {
     localStorage.setItem('living-patch-game-guide', '{"done":true}');
+    localStorage.setItem('living-patch-preferences', '{"allPlaces":true}');
     localStorage.setItem('living-patch-game-long-v1', JSON.stringify({ 'meadow/wild': { game: { seed: 'long-hard-abcde', rules: 22, moves: [{ type: 'end' }] } } }));
   });
   await page.reload();

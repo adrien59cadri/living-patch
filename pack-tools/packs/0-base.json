@@ -3036,7 +3036,19 @@
             "url": "https://www.fws.gov/refuge/john-heinz-tinicum"
           }
         ]
-      }
+      },
+      "waits_for": [
+        {
+          "place": "pennypack",
+          "what": "living_bank",
+          "about": "Roots hold the soil of the banks, so less mud washes down. That this opens the marsh is a rule of the game."
+        },
+        {
+          "place": "beaver_pond",
+          "what": "chapter_2",
+          "about": "A pond holds water back when it storms. That this opens the marsh is a rule of the game."
+        }
+      ]
     },
     {
       "id": "beaver_pond",
@@ -3891,7 +3903,19 @@
             "url": "https://extension.psu.edu/dead-wood-for-wildlife"
           }
         ]
-      }
+      },
+      "waits_for": [
+        {
+          "place": "meadow",
+          "what": "forest_birds",
+          "about": "Birds of the woods drop seeds of trees and shrubs as they cross open ground. That this opens the wood is a rule of the game."
+        },
+        {
+          "place": "pennypack",
+          "what": "shared_nursery",
+          "about": "Young plants raised by the creek can go into the shade of the wood. That this opens it is a rule of the game."
+        }
+      ]
     }
   ],
   "paths": [

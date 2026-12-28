@@ -3,13 +3,14 @@ import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-r
 import { REGIONS } from '../../../pack-tools/lib/vocabulary';
 import { useDataset } from '../hooks/useDataset';
 import { LONG_RULES, dailySeed, isOver,  totalOf } from '../lib/game';
-import type { Board, Help } from '../lib/game';
-import { newSeed, readLong, readLongBest, restartLong, saveLong, saveMode, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed, builtLadders, madeCorridors, openedStreams, worldLevel } from '../lib/gameStorage';
+import type { Board, GameState, Help } from '../lib/game';
+import { begunPlaces, newSeed, readLong, readOpen, saveOpen, readLongBest, restartLong, saveLong, saveMode, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed, builtLadders, madeCorridors, openedStreams, worldLevel } from '../lib/gameStorage';
 import { firstsIn, saveFirsts, savePatchRecord } from '../lib/records';
 import { longGameIn, puzzleIn, wildGameIn } from '../lib/decks';
 import type { Mode } from '../lib/gameStorage';
 import { connectedTo, helpFrom, patchesOf, pathsNow, withRiver } from '../lib/patches';
-import { PRACTICE, TODAY, WORLD, longPath, worldTrail } from '../lib/playPaths';
+import { openPlaces, opensNow } from '../lib/opening';
+import { PRACTICE, TODAY, WORLD, longPath, mapPath, worldTrail } from '../lib/playPaths';
 import { realPlace } from '../lib/realLife';
 import type { Deck } from '../types';
 import { getCommonName } from '../lib/labels';
@@ -19,6 +20,7 @@ import { Crumbs } from '../components/game/Crumbs';
 import { Guide } from '../components/game/Guide';
 import { NewGame } from '../components/game/NewGame';
 import { useUserPreferences } from '../hooks/useUserPreferences';
+import { Opens } from '../components/game/Opens';
 import { Game } from '../components/game/Game';
 import type { Shelf } from '../components/game/Game';
 
@@ -48,7 +50,7 @@ const shelfOfDay = (board: Board, day: string): Shelf => ({
   best: () => readBest(board.seed),
   saveBest: state => (isOver(state) ? saveBest(board.seed, totalOf(board, state)) : readBest(board.seed)),
 });
-const longShelf = (board: Board, place: string): Shelf => ({
+const longShelf = (board: Board, place: string, onState?: (state: GameState) => void): Shelf => ({
   read: () => readLong(place)?.moves ?? [],
   save: moves => saveLong(place, { seed: board.seed, moves, rules: board.rules, help: board.help }),
   best: () => readLongBest(place),
@@ -56,7 +58,10 @@ const longShelf = (board: Board, place: string): Shelf => ({
     savePatchRecord(board, state, place.replace('/wild', ''));
     return saveLongBest(place, state.long!.wishes);
   },
-  earn: state => saveFirsts(firstsIn(board, state)),
+  earn: state => {
+    onState?.(state);
+    return saveFirsts(firstsIn(board, state));
+  },
 });
 
 
@@ -82,12 +87,25 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
   const known = decks.find(d => d.id === placeId);
   const place = known ?? decks[0];
   const isLong = mode !== 'day';
+  // The map this patch is on, and which of its places were still closed as this page was opened
+  const map = useMemo(() => {
+    if (!place || mode !== 'wild') return null;
+    const all = decks.filter(d => d.region === place.region);
+    const scope = { region: place.region, places: all.map(d => d.id) };
+    const openWith = (begun: string[]) => (preferences.allPlaces ? scope.places : openPlaces(all, readOpen(scope), begun));
+    const begun = begunPlaces(scope.places);
+    const later = openWith([...begun, place.id]);
+    // The first patch of a map closes the other places to begin with
+    return { all, scope, isClosed: !openWith(begun).includes(place.id), closed: all.filter(d => !later.includes(d.id)) };
+  }, [place, decks, mode, preferences.allPlaces]);
+  const isClosed = !!map?.isClosed;
   // For the way back, and for "Go on"
   useEffect(() => {
     if (!place) return;
     savePlace(place.id);
-    saveMode(mode, place.id, isPractice);
-  }, [mode, place, isPractice]);
+    if (map) saveOpen(map.scope);
+    if (!isClosed) saveMode(mode, place.id, isPractice);
+  }, [mode, place, isPractice, map, isClosed]);
   const puzzle = useMemo(() => (place && !isLong ? puzzleIn(place, species, symbiosis, seed) : null), [place, species, symbiosis, seed, isLong]);
   const [longSeed, setLongSeed] = useState<string | null>(null);
   // Each endless mode keeps its own game in each place
@@ -140,6 +158,8 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
   const changePlace = (id: string) => (isLong ? navigate(longPath(id)) : setPlaceId(id));
   // A place of a pack that is turned off
   if (mode === 'wild' && decks.length > 0 && !known) return <Navigate to={WORLD} replace />;
+  // The map says what opens it
+  if (isClosed) return <Navigate to={mapPath(place.region)} replace />;
 
   return (
     <div className="space-y-4">
@@ -157,7 +177,7 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
       )}
       {!isGuided && longBoard && <NewGame key={shelfId} canBeSlow={preferences.betaSlow} level={level} isWorldLevel={begunAt !== null} onStart={startLong} onRestart={restart} starts={place.starts} offers={offers} brought={place && mode === 'wild' ? withRiver(undefined, place.id, paths, openedStreams(), builtLadders())?.brought : undefined} nameOf={id => getCommonName(speciesById.get(id)?.common_name) ?? id} />}
       {isGuided ? <Guide board={guide} onDone={endGuide} next={isLong ? 'Go to your patch' : "Play today's patch"} />
-        : longBoard ? <Game key={`${mode}/${longBoard.seed}/${run}`} board={longBoard} goal={null} region={place.region} shelf={longShelf(longBoard, shelfId)} place={place.id} mode={mode} connected={connected.map(c => c.deck)} />
+        : longBoard ? <Game key={`${mode}/${longBoard.seed}/${run}`} board={longBoard} goal={null} region={place.region} shelf={longShelf(longBoard, shelfId, map ? state => saveOpen(map.scope, opensNow(place.id, { board: longBoard, state }, map.all)) : undefined)} place={place.id} mode={mode} connected={connected.map(c => c.deck)} opens={map ? state => <Opens place={place.id} closed={map.closed} kept={readOpen(map.scope)} board={longBoard} state={state} /> : undefined} />
         : puzzle ? <Game key={puzzle.board.seed} board={puzzle.board} goal={puzzle.goal} shelf={shelfOfDay(puzzle.board, today)} place={place.id} mode={mode} /> : (
         <p className="py-8 text-center text-sm text-stone-500">
           The game needs more species. Turn on the 0-base pack in Settings.

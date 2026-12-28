@@ -66,10 +66,10 @@ export interface MissionProps {
   end: (state: GameState) => ReactNode;
 }
 
-interface Props { replay?: Timeline; region?: string; board: Board; goal: Goal | null; shelf: Shelf; place: string; mode: Mode; connected?: Deck[]; mission?: MissionProps }
+interface Props { replay?: Timeline; region?: string; board: Board; goal: Goal | null; shelf: Shelf; place: string; mode: Mode; connected?: Deck[]; mission?: MissionProps; /** What this patch opens on the map */ opens?: (state: GameState) => ReactNode }
 
 /** Without a goal it is a long game, which has no stars and no end. */
-export function Game({ replay, region, board, goal, shelf, place, mode, connected = [], mission }: Props) {
+export function Game({ replay, region, board, goal, shelf, place, mode, connected = [], mission, opens }: Props) {
   const [line, setLine] = useState<Timeline>(() => replay ?? timelineOf(board, shelf.read()) ?? timelineOf(board, [])!);
   // While watching, the game is played back and can't be changed. `from` is where to return to
   const [watching, setWatching] = useState<{ from: number; playing: boolean } | null>(replay ? { from: replay.at, playing: false } : null);
@@ -208,6 +208,7 @@ export function Game({ replay, region, board, goal, shelf, place, mode, connecte
         </div>
       )}
       {!over && <ChapterGoals board={board} state={state} />}
+      {opens?.(state)}
       <WishLine board={board} state={state} onRead={setReading} onSwap={over || watching ? undefined : () => move({ type: 'wish' })} />
       <Growing board={board} state={state} onRead={setReading} />
       <Nearby board={board} state={state} onRead={setReading} />

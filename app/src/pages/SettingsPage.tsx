@@ -257,6 +257,17 @@ export default function SettingsPage() {
             </button>
           ))}
         </div>
+        <h3 className="mt-6 font-medium text-stone-800">All places open</h3>
+        <div className="flex items-center justify-between gap-4">
+          <p id="all-places" className="text-sm text-stone-600">In your world, what grows in one patch opens other places. Turn this on to play any place from the start. Single patches always have every place.</p>
+          <button
+            onClick={() => setPreferences({ ...preferences, allPlaces: !preferences.allPlaces })}
+            aria-pressed={preferences.allPlaces}
+            aria-label={`All places open: ${preferences.allPlaces ? 'on' : 'off'}`}
+            aria-describedby="all-places"
+            className={`shrink-0 rounded-lg px-4 py-2 text-sm font-medium ${preferences.allPlaces ? 'bg-emerald-700 text-white hover:bg-emerald-800' : 'bg-stone-200 text-stone-700 hover:bg-stone-300'}`}
+          >{preferences.allPlaces ? 'On' : 'Off'}</button>
+        </div>
         <h3 className="mt-6 font-medium text-stone-800">Achievements</h3>
         {clearing === 'asking' ? (
           <div className="mt-2 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm">
