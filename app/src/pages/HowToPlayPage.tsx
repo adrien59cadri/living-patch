@@ -79,6 +79,7 @@ export default function HowToPlayPage() {
       </Part>
 
       <Part id="modes">
+        <p>In the optional Valley without us trial, start a new Let them come game at the Beaver pond. After chapter four, Step back over six turns or longer. Leave one group for follow-up. Thriving plants, variety and a planted wet margin resist weeds. After the last payment, keep weeds out for ten turns without pulling any or losing a species. A setback restarts the count.</p>
         <p>In the Weather and dams trial, mend before a dry spell, build to hold rain or open the outlet to keep a marsh. Water moves at End.</p>
         <p>In the optional oyster trial, survey before choosing which reef keeps the boat. Both need 16 oysters after year 11. Only the switch in Settings is saved.</p>
         <p>

@@ -1,3 +1,4 @@
+import { CLEAN_TURNS } from './stepBack';
 import { canHelp, totalOf } from './game';
 import type { Board, GameState } from './game';
 import { MOST_KEPT, readRecords, save } from './recordStore';
@@ -21,6 +22,7 @@ export function firstsIn(board: Board, state: GameState): FirstId[] {
   if (!long) return [];
   const isRooted = canHelp(state);
   const met: Partial<Record<FirstId, boolean>> = {
+    valley: long.retreat?.clean === CLEAN_TURNS,
     rooted: isRooted,
     // After the four with goals comes one that is open. Games from before rules 8 have fewer
     stands: (board.chapters?.length ?? 0) > CHAPTERS && (chapterOf(state) > CHAPTERS || (chapterOf(state) === CHAPTERS && !!long.isDone)),

@@ -15,6 +15,7 @@ import { begunPlaces, builtLadders, corridorOf, madeCorridors, newSeed, openedSt
 import { connectedTo, crossers, MOST_WALKING, helpFrom, patchesOf, pathsNow, withRiver } from '../lib/patches';
 import type { Patch } from '../lib/patches';
 import { openPlaces, opensNow } from '../lib/opening';
+import { trialMark } from '../lib/pondWeather';
 import { WaitsFor } from '../components/game/Opens';
 import { listed } from '../lib/points';
 import { learnedIn } from '../lib/tree';
@@ -249,7 +250,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
   const isEmpty = isEmptyAt(place.id);
   /** Goes to the game there. With help or a start of its own, a new one begins, so only where nothing would be lost */
   const open = (id: string, help?: Help, start?: Start | null) => {
-    if (help || start) saveLong(`${id}/wild`, { seed: newSeed(start?.id, false, worldLevel() ?? preferences.level), moves: [], rules: LONG_RULES, help: withRiver(help, id, drawn, opened, ladders) });
+    if (help || start) saveLong(`${id}/wild`, { seed: newSeed(start?.id, false, worldLevel() ?? preferences.level) + trialMark(id, true, preferences), moves: [], rules: LONG_RULES, help: withRiver(help, id, drawn, opened, ladders) });
     navigate(patchPath(deckOf(id)));
   };
   const helpersOf = (deck: Deck) => connectedTo(deck.id, paths, decks).flatMap(({ deck: other, by }) => {

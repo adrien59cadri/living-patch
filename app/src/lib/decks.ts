@@ -1,4 +1,5 @@
-import { plainSeed } from './pondWeather';
+import { VALLEY } from './stepBack';
+import { plainSeed, WEATHER } from './pondWeather';
 import type { Deck, Species, Start, Symbiosis } from '../types';
 import { INTERACTION_VERBS } from '../../../pack-tools/lib/interactions';
 import { LONG_RULES, buildBoard, buildPuzzle, deckWeb } from './game';
@@ -61,14 +62,14 @@ export function longGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[
 function endlessGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string, rules: number, linksOf: number, help?: Help): Board | null {
   const dealSeed = deck.id === 'beaver_pond' && rules >= 22 ? plainSeed(seed) : seed;
   const board = buildBoard(speciesAt(help?.brought ? { ...deck, species: [...new Set([...deck.species, ...help.brought])] } : deck, species, linksOf), linksIn(deck, linksAt(deck, symbiosis, linksOf)), { ...deck, help, start: startOf(deck, dealSeed) }, dealSeed, true, rules);
-  return board && { ...board, seed, rules, ...(dealSeed !== seed && { weatherTrial: true }) };
+  return board && { ...board, seed, rules, ...(dealSeed !== seed && seed.includes(WEATHER) && { weatherTrial: true }) };
 }
 
 /** A long game in which the player only plants, and animals come by themselves. Being tried out */
 export function wildGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string, rules = LONG_RULES, help?: Help): Board | null {
   // Games begun before rules 8 have no chapters here
   const board = endlessGameIn(deck, species, symbiosis, seed, rules < 8 ? Math.min(rules, 2) : rules, rules, help);
-  return board && { ...board, rules, animalsCome: true };
+  return board && { ...board, rules, animalsCome: true, ...(deck.id === 'beaver_pond' && rules >= 22 && seed.endsWith(VALLEY) && { valleyTrial: true }) };
 }
 
 export function puzzleIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string): Puzzle | null {

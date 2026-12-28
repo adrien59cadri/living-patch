@@ -39,6 +39,7 @@ const FIRSTS = {
   ladder: { icon: '🪜', name: 'A way up', how: 'Build a fish ladder' },
   open: { icon: '🌊', name: 'Barrier out', how: 'Take away what blocks a stream' },
   corridor: { icon: '🐾', name: 'Safe crossing', how: 'Make a wildlife corridor' },
+  valley: { icon: '🌿', name: 'A lighter touch', how: 'Step back at the Beaver pond and hold for ten turns with one group' },
   all_rivers: { icon: '🏅', name: 'Every river runs free', how: 'Open every blocked stream of a map' },
   all_places: { icon: '🗺️', name: 'Life in every place', how: 'Get past the first chapter in every place of a map, with all patches there at once' },
 } as const;

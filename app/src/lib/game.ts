@@ -1,3 +1,4 @@
+import { afterCare, holdsWeeds, payment, PAYMENT, PAYMENTS, WEED_INTERVAL, type Retreat } from './stepBack';
 import { plainSeed, pondTurn, workOn, workPrices } from './pondWeather';
 import type { Dam } from './pondWeather';
 import { STARTING_HERD, MOST_DEER, BITE, CULL_SIZE, appetiteOf, biteOf, eatenNext, growHerd, isWalled } from './herd';
@@ -335,6 +336,7 @@ export interface Board {
   /** Set where the game starts behind an old dam: how much water there is. See water.ts */
   startWater?: number;
   weatherTrial?: boolean;
+  valleyTrial?: boolean;
   /** Set in shady woods: how much light there is at first. See light.ts */
   startLight?: number;
   /** Invasive plants that are here from the start, and how far each has spread */
@@ -440,6 +442,8 @@ export interface GameState {
     lastInvader?: number;
     /** Trained volunteers pull out invasive plants */
     hasCrew?: boolean;
+    retreat?: Retreat;
+    lastRaised?: string;
     hasDeerFence?: boolean;
     hasNursery?: boolean;
     /** The plant the player told the nursery to raise. Left out, it takes the scarcest */
@@ -491,7 +495,7 @@ export { dailySeed, seededRandom } from './random';
 export type Move =
   // `open` names the place at the other end of a blocked stream, the others a species
   | { type: 'add' | 'pull' | 'fence' | 'box' | 'seed' | 'raise' | 'open' | 'ladder' | 'corridor' | 'event'; id: string }
-  | { type: 'swap' | 'cull' | 'wall' | 'hunt' | 'volunteer' | 'protect' | 'dam' | 'drain' | 'build' | 'mend' | 'outlet' | 'close' | 'pond' | 'crew' | 'deer_fence' | 'nursery' | 'wish' | 'goOn' | 'end' | 'mow' | 'mow_part' | 'mow_plan' | 'girdle' | 'fell' | 'gap_plan' | 'share' };
+  | { type: 'stepBack' | 'swap' | 'cull' | 'wall' | 'hunt' | 'volunteer' | 'protect' | 'dam' | 'drain' | 'build' | 'mend' | 'outlet' | 'close' | 'pond' | 'crew' | 'deer_fence' | 'nursery' | 'wish' | 'goOn' | 'end' | 'mow' | 'mow_part' | 'mow_plan' | 'girdle' | 'fell' | 'gap_plan' | 'share' };
 
 export interface Loss {
   id: string;
@@ -1211,7 +1215,7 @@ const LONG_WISHES = ['bring', 'group', 'calm', 'hunters', 'thriving'] as const;
 
 /** The wish after this many came true: always something the patch does not have yet. */
 function nextWish(board: Board, state: GameState, granted: number): Wish {
-  const random = seededRandom(`${(board.rules ?? 1) >= 22 ? dealOf(board.weatherTrial ? plainSeed(board.seed) : board.seed) : board.seed}/wish/${granted}`);
+  const random = seededRandom(`${(board.rules ?? 1) >= 22 ? dealOf(board.weatherTrial || board.valleyTrial ? plainSeed(board.seed) : board.seed) : board.seed}/wish/${granted}`);
   const pick = <T,>(items: T[]): T | undefined => items[Math.floor(random() * items.length)];
   const all = [...state.patch, ...state.row, ...state.deck];
   const isHunter = (id: string) => !!board.eats.get(id)?.some(p => board.needs.has(p));
@@ -1365,7 +1369,11 @@ export function raisedNext(board: Board, state: GameState): string | undefined {
   if (!state.long?.hasNursery) return undefined;
   const withRoom = raisable(board, state).filter(id => countOf(board, state, id) < roomFor(board, state, id));
   const { raises } = state.long;
-  return raises && withRoom.includes(raises) ? raises : withRoom.sort((a, b) => countOf(board, state, a) - countOf(board, state, b))[0];
+  if (raises && withRoom.includes(raises)) return raises;
+  const scarce = withRoom.sort((a, b) => countOf(board, state, a) - countOf(board, state, b));
+  if (!board.valleyTrial || scarce.length < 2) return scarce[0];
+  const pool = scarce.slice(0, 3).filter(id => id !== state.long!.lastRaised);
+  return pool[state.turn % pool.length];
 }
 
 /** How the news of work that others do for the player begins. The story of a game is told from it */
@@ -1375,6 +1383,7 @@ export const HELPERS_DID = { nursery: 'Your nursery planted out', crew: 'Your tr
 function raise(board: Board, state: GameState): GameState {
   const id = raisedNext(board, state);
   if (!id) return state;
+  if (board.valleyTrial) state = { ...state, long: { ...state.long!, lastRaised: id } };
   const count = Math.min(roomFor(board, state, id), countOf(board, state, id) + NURSERY_GROWS);
   return { ...state, count: { ...state.count, [id]: count }, news: [...state.news, `${HELPERS_DID.nursery} ${count - countOf(board, state, id)} ${nameOf(board, id)}.`] };
 }
@@ -1708,6 +1717,20 @@ export function wouldBeHit(board: Board, state: GameState, id: string): boolean 
   return isExposed(board, state) && (isPlant(species) || !!setback.hitsAnimals) && !!setback.hits?.(species);
 }
 
+export function resistance(board: Board, state: GameState) {
+  const plants = state.patch.filter(id => isPlant(board.speciesById.get(id)!));
+  const thriving = plants.filter(id => countOf(board, state, id) >= THRIVING_AT);
+  const wet = thriving.filter(id => likesWetGround(board.speciesById.get(id)!)).length;
+  const strength = Number(thriving.length >= 10) + Number(plants.length >= MIX_KINDS) + Number(wet >= 2 && (state.water ?? 0) >= MARSH);
+  return { thriving: thriving.length, kinds: plants.length, wet, strength };
+}
+
+export function weedDue(board: Board, state: GameState, turn = state.turn) {
+  const weeds = board.invaders.filter(i => !i.pest);
+  const elapsed = turn + 1 - state.long!.retreat!.started;
+  return elapsed % WEED_INTERVAL === 0 ? weeds[(elapsed / WEED_INTERVAL - 1) % weeds.length] : undefined;
+}
+
 export const incomeOf = (board: Board, state: GameState) => (board.animalsCome ? WILD_EFFORT_PER_TURN : EFFORT_PER_TURN) + state.volunteers;
 
 export const pondCost = (board: Board) => (board.chapters ? CHAPTER_POND_COST : POND_COST);
@@ -1741,12 +1764,14 @@ export function priceOf(board: Board, state: GameState, move: Move): number | nu
     case 'wall': return !isLasting(board) && state.herd > 0 && !isWalled(state) && !state.long?.hasDeerFence ? WALL_COST : null;
     // Where animals come by themselves there is half the effort, and the deer cost as much
     case 'hunt': return !state.isHunted && (state.long?.chapter !== 1 || board.animalsCome) ? HUNT_COST : null;
-    case 'crew': return (state.long?.chapter ?? 1) > 1 && !state.long!.hasCrew ? CREW_COST : null;
+    case 'stepBack': return board.valleyTrial && (state.long?.chapter ?? 0) > 4 && state.volunteers > 0
+      && (state.long?.retreat?.paid ?? 0) < PAYMENTS && state.long?.retreat?.paidAt !== state.turn ? PAYMENT : null;
+    case 'crew': return !state.long?.retreat && (state.long?.chapter ?? 1) > 1 && !state.long!.hasCrew ? CREW_COST : null;
     case 'deer_fence': return hasAllFour(board) && state.long!.chapter! > 2 && !state.long!.hasDeerFence ? DEER_FENCE_COST : null;
     case 'nursery': return hasAllFour(board) && state.long!.chapter! > 2 && !state.long!.hasNursery ? NURSERY_COST : null;
     case 'raise': return state.long?.hasNursery && (move.id === RAISE_SCARCEST ? state.long.raises !== undefined : move.id !== state.long.raises && raisable(board, state).includes(move.id)) ? 0 : null;
     case 'wish': return state.long && (board.rules ?? 1) >= 7 ? NEW_WISH_COST : null;
-    case 'volunteer': return state.volunteers < MOST_VOLUNTEERS ? VOLUNTEER_COST + state.volunteers * VOLUNTEER_COST_RISES : null;
+    case 'volunteer': return !state.long?.retreat && state.volunteers < MOST_VOLUNTEERS ? VOLUNTEER_COST + state.volunteers * VOLUNTEER_COST_RISES : null;
     case 'protect': {
       const { id, protect } = setbackOf(board, state).setback;
       const isDone = isHeldByPlants(board, state.patch, id);
@@ -2014,7 +2039,14 @@ function playMove(board: Board, state: GameState, move: Move): GameState {
       next.deck = pile.filter(id => !next.row.includes(id));
       return keepWishNear(board, gather(board, next, []));
     }
+    case 'stepBack': {
+      const retreat = payment(state.long?.retreat, state.turn);
+      next.long = { ...state.long!, retreat, hasCrew: false };
+      if (retreat.paid % 3 === 0 && state.volunteers > 1) next.volunteers--;
+      break;
+    }
     case 'pull':
+      if (state.long?.retreat) next.long = { ...state.long, retreat: { ...state.long.retreat, pulledAt: state.turn } };
       next.cover = Object.fromEntries(Object.entries(state.cover).filter(([id]) => id !== move.id));
       next.regrowing = { ...state.regrowing, [move.id]: { back: state.turn + REGROWS_AFTER, planted: 0 } };
       break;
@@ -2279,7 +2311,14 @@ function endTurn(board: Board, state: GameState): GameState {
   }
   for (const invader of board.invaders) {
     const { species, pest, targets } = invader;
-    if (nextArrival(invader, state.turn) !== next.turn || next.cover[species.id] > 0) continue;
+    if (next.cover[species.id] > 0) continue;
+    if (state.long?.retreat && !pest) {
+      if (weedDue(board, state) !== invader) continue;
+      if (holdsWeeds(board.seed, state.turn, resistance(board, state).strength)) {
+        next.news = [...next.news, 'Plant cover kept out ' + nameOf(board, species.id) + '.'];
+        continue;
+      }
+    } else if (nextArrival(invader, state.turn) !== next.turn) continue;
     if (pest && !next.patch.some(id => targets.includes(id))) {
       next.news = [...next.news, `${nameOf(board, species.id)} came by, and found no tree to live on.`];
       continue;
@@ -2369,6 +2408,10 @@ function longTurn(board: Board, before: GameState, after: GameState): GameState 
   // What the turn itself changed, such as a dry year
   const long = { ...after.long! };
   const next: GameState = { ...after, held: false, long };
+  if (long.retreat) {
+    const weeds = board.invaders.some(i => !i.pest && after.cover[i.species.id] > 0);
+    long.retreat = afterCare(long.retreat, before.turn, weeds || after.lost.length > before.lost.length);
+  }
   if (after.lost.length > before.lost.length) long.lastLoss = after.turn;
   if (after.turn === long.strikes) {
     if (after.held) {

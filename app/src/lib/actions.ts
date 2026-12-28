@@ -1,3 +1,4 @@
+import { PAYMENT } from './stepBack';
 import { workPrices } from './pondWeather';
 import {
   herdAction, BOX_COST, CORRIDOR_COST, CREW_COST, CULL_COST, CULL_SIZE, DAM_COST, DEER_FENCE_COST, FELL_COST, LADDER_COST, FENCE_COST, GAP_PLAN_COST, GIRDLE_COST, HOLES_HOLD, HUNT_COST, HUNT_KEEPS,
@@ -33,6 +34,7 @@ const branch = (move: 'share' | 'open' | 'corridor') => TREE.find(b => b.move ==
 const changesWater = (board: Board) => !board.wetLife;
 
 export const ACTIONS: Record<ActionId, Action> = {
+  stepBack: { icon: '🌿', name: 'Step back', does: 'Pay once per turn to leave one monitoring group.', cost: PAYMENT, from: 5 },
   volunteer: { icon: '🙋', name: 'Invite volunteers', does: `Each group adds 1 effort a turn, up to ${MOST_VOLUNTEERS} groups. The next one costs more.`, cost: VOLUNTEER_COST, isDone: s => s.volunteers >= MOST_VOLUNTEERS },
   crew: { icon: '🎓', name: 'Train them', does: 'They pull out one invasive plant a turn, for free, once it has been here for a turn. It adds no effort.', cost: CREW_COST, from: 2, isDone: s => !!s.long?.hasCrew },
   nursery: { icon: '🪴', name: 'Plant nursery', does: `Plants out ${NURSERY_GROWS} a turn of your scarcest plant, or of one you pick.`, cost: NURSERY_COST, from: 3, isDone: s => !!s.long?.hasNursery },
@@ -96,6 +98,7 @@ const chapterOf = (state: GameState) => state.long?.chapter ?? 1;
 export function actionsNow(board: Board, state: GameState, ids: readonly ActionId[], buttons: readonly Move[] = [], learned: LearnId[] = []): ActionNow[] {
   return ids.flatMap(id => {
     if ((!state.dam && id in workPrices) || (state.dam && (id === 'dam' || id === 'drain'))) return [];
+    if ((id === 'stepBack' && !board.valleyTrial) || (state.long?.retreat && (id === 'volunteer' || id === 'crew'))) return [];
     if (!board.grazer && herdAction(id)) return [];
     const { icon, name, does, cost, from: opens, isDone, how } = ACTIONS[id];
     const from = typeof opens === 'function' ? opens(board) : opens;

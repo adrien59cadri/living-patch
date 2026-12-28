@@ -1,3 +1,4 @@
+import { useUserPreferences } from '../hooks/useUserPreferences';
 import { Link } from 'react-router-dom';
 import { Crumbs } from '../components/game/Crumbs';
 import { useDataset } from '../hooks/useDataset';
@@ -32,6 +33,8 @@ const aboutPatch = ({ isWild, isSlow, level, species, turn, chapter, rules, day 
 export default function RecordsPage() {
   const { decks } = useDataset();
   const { patches, maps, firsts } = readRecords();
+  const { preferences } = useUserPreferences();
+  const visible = ALL_FIRSTS.filter(f => f.id !== 'valley' || preferences.betaValley || firsts.valley);
   const placeOf = (id: string) => decks.find(d => d.id === id)?.name ?? id.replaceAll('_', ' ');
   const places = [...new Set(patches.map(p => p.place))];
   const card = 'rounded-lg border border-stone-200 bg-white p-4';
@@ -45,9 +48,9 @@ export default function RecordsPage() {
       </div>
 
       <section aria-label="Firsts" className={card}>
-        <h2 className="text-lg font-semibold text-stone-900">Firsts: {Object.keys(firsts).length} of {ALL_FIRSTS.length}</h2>
+        <h2 className="text-lg font-semibold text-stone-900">Firsts: {Object.keys(firsts).length} of {visible.length}</h2>
         <ul className="mt-2 grid gap-2 sm:grid-cols-2">
-          {ALL_FIRSTS.map(({ id, icon, name, how }) => (
+          {visible.map(({ id, icon, name, how }) => (
             <li key={id} className={`flex items-center gap-3 rounded-lg border p-2 ${firsts[id] ? 'border-emerald-700 bg-emerald-50' : 'border-dashed border-stone-400'}`}>
               <span aria-hidden="true" className={`text-2xl ${firsts[id] ? '' : 'opacity-50 grayscale'}`}>{icon}</span>
               <span><strong className="block text-stone-900">{name}</strong><span className="block text-xs">{how}{firsts[id] ? ` · ${firsts[id]}` : ''}</span></span>
