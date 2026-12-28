@@ -45,7 +45,7 @@ export function pondTurn(seed: string, turn: number, water: number, dam: Dam, bu
     water + inflow > cap ? 'spills' : buffered ? 'holds through first dry turn' : 'holds';
   return {
     level, dam: next.wear ? worn(held) : held,
-    now: sky, later: [next.sky, weather(seed, turn + 2).sky],
+    direction, repaired: !!repaired, now: sky, later: [next.sky, weather(seed, turn + 2).sky],
     result: (repaired ? 'Beavers repair. ' : '') + 'Water ' + direction + ' → ' + WATER[level].name,
   };
 }

@@ -1,5 +1,4 @@
-import { limitOf, pondTurn } from '../../lib/pondWeather';
-import { ACTIONS } from '../../lib/actions';
+import { PondView } from './PondView';
 import { useState } from 'react';
 import { MEADOW, POND, WATER } from '../../lib/water';
 import { GAPS, GIRDLED_FALLS_AFTER, LIGHT } from '../../lib/light';
@@ -35,7 +34,6 @@ interface Tile {
   text: string;
   /** What else to know about it */
   note?: string;
-  gauge?: number;
   /** The plants it would take, whose loss may reach further */
   takes?: string[];
   /** Doing harm at the end of this turn */
@@ -239,22 +237,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
     });
   }
   const builders = damBuilders(board, state);
-  if (state.dam && state.water !== undefined) {
-    const { water, dam } = state;
-    const forecast = pondTurn(board.seed, state.turn, water, dam, builders >= BEAVERS_DAM);
-    const jobs = ['mend', 'build', 'outlet', 'close'] as const;
-    const leak = dam.leak ? 'Leak −1' : 'No leak';
-    tiles.push({
-      key: 'weather', gauge: forecast.level, icon: '🌦️', lesson: 'dam', about: jobs,
-      title: WATER[water].name + ' · ' + water + '/3',
-      text: 'Now ' + forecast.now + ' · next ' + forecast.later.join(', '),
-      note: 'Dam ' + dam.height + ' · ' + leak + (dam.outlet ? ' · outlet open' : '') +
-        ' · holds ' + limitOf(dam) + '. ' + forecast.result + '. Beavers ' + builders + '/' + BEAVERS_DAM,
-      urgent: forecast.level < water,
-      actions: jobs.flatMap(type => priceOf(board, state, { type }) === null ? [] :
-        [{ label: String(ACTIONS[type].name), move: { type } }]),
-    });
-  } else if (state.water !== undefined) {
+  if (!state.dam && state.water !== undefined) {
     const { water } = state;
     const dry = priceOf(board, state, { type: 'drain' }) === null ? [] : leftDry(board, state, water - 1);
     // What this place is about, so it comes before the rest
@@ -488,8 +471,10 @@ export function Land({ board, state, onMove, only, isConnected = false, world = 
   const isForAll = (id: ActionId) => (WORLD_ACTIONS as ActionId[]).includes(id);
   return (
     // A new turn starts the row over, so what is urgent is never swiped out of sight
-    <section key={state.turn} aria-label="Look after the land" className={single ? 'grid' : '-mx-4 flex snap-x gap-1.5 overflow-x-auto px-4 pb-1'}>
-      {tiles.map(({ key, lesson, about = [], species, icon, title, text, note, gauge, takes = [], urgent, actions = [], picker }) => {
+    <section key={state.turn} aria-label="Look after the land">
+      {state.dam && (!only || only.includes('weather')) && <PondView {...{ board, state, onMove }} />}
+      <div className={single ? 'grid' : '-mx-4 flex snap-x gap-1.5 overflow-x-auto px-4 pb-1'}>
+      {tiles.map(({ key, lesson, about = [], species, icon, title, text, note, takes = [], urgent, actions = [], picker }) => {
         const leaving = dependOn(board, state, takes).length;
         const impact = leaving > 0 ? `${leaving} animal${leaving === 1 ? '' : 's'} would leave with ${takes.length === 1 ? 'it' : 'them'}` : null;
         const look = `${single ? '' : 'w-[10.25rem] shrink-0 snap-start scroll-ml-4 sm:w-auto sm:flex-1'} flex flex-col rounded-lg border px-2 py-1.5 text-left text-xs leading-4 ${urgent ? 'border-red-300 bg-red-50 text-red-900' : 'border-stone-200 bg-white text-stone-700'}`;
@@ -502,12 +487,7 @@ export function Land({ board, state, onMove, only, isConnected = false, world = 
                 <ActionList title="Work for the whole map" actions={actionsNow(board, state, about.filter(isForAll), actions.map(a => a.move), learned)} />
               </LearnMore>
             </span>
-            <span className={key === 'weather' ? undefined : 'line-clamp-2'}>{text}</span>
-            {gauge !== undefined && <span aria-hidden="true" className="my-1 flex gap-1">
-              {[1, 2, 3].map(step => <span key={step} className={`flex-1 rounded text-center ${step <= state.water! ? 'bg-sky-700 text-white' : 'bg-stone-200 text-stone-800'}`}>
-                {step <= state.water! ? '≈' : '·'}{step === limitOf(state.dam!) ? '│' : ''}{step === gauge ? '◀' : ''}
-              </span>)}
-            </span>}
+            <span className="line-clamp-2">{text}</span>
             {note && <span className="font-semibold">{note}</span>}
             {impact && <span className="font-semibold text-red-800">{impact}</span>}
           </>
@@ -549,6 +529,7 @@ export function Land({ board, state, onMove, only, isConnected = false, world = 
           </div>
         );
       })}
+      </div>
     </section>
   );
 }
