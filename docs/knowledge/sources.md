@@ -91,6 +91,7 @@ Grades are explained in the [README](README.md). **Read** says what we based it 
 | K85 | Argent and Flebbe 1999, [mud and brook trout eggs](https://research.fs.usda.gov/treesearch/1514) | Laboratory streams with different amounts of fine sediment. Survival varied so much that some differences are not certain | A | Abstract |
 | K86 | Shaffer, Munsch and Cordell 2020, [kelp, small fish and young salmon](https://academic.oup.com/mcf/article/12/1/4/7819935), Washington | Snorkel surveys in kelp and in open water next to it | A | Abstract |
 | K87 | Langendorf and others 2025, [sea otters, urchins and kelp](https://www.usgs.gov/publications/dynamic-and-context-dependent-keystone-species-effects-kelp-forests), Vancouver Island and San Nicolas Island | Long records from two places. The otters' effect was strong in one and weak in the other | A | Abstract |
+| K88 | McFarland and Hare 2018, [eastern oysters near New York City](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0207368), [funding correction](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0218535) | Two years of caged oysters at seven sites plus monitoring of wild settlement. Survival and recruitment varied by site | A | Abstract, methods and survival results |
 
 Wetland ratings of plants (`wetland_rating`) are the National Wetland Plant List's for the Eastern Mountains and Piedmont, read from [USDA PLANTS](https://plants.usda.gov/) in December 2026. 11 plants of the Eastern Pennsylvania guide have none.
 
