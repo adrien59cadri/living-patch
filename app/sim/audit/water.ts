@@ -1,21 +1,25 @@
-/** npx tsx app/sim/audit/water.ts — identical deals, 12 per land and mode. */
+/** npx tsx app/sim/audit/water.ts — identical deals, 48 per land and mode. */
 import assert from 'node:assert/strict';
 import { buildIndexes } from '../../src/data';
 import { basePack, francePack } from '../../src/test/realData';
 import { longGameIn, wildGameIn } from '../../src/lib/decks';
-import { canDo, forecastWater, isOver, play, seededRandom, startGame, type Move } from '../../src/lib/game';
+import { canDo, forecastWater, setbackOf, isOver, play, seededRandom, startGame, type Move } from '../../src/lib/game';
 import { choose, end } from './bot';
 
 const { decks, species, symbiosis } = buildIndexes([basePack, francePack]);
 for (const deck of decks.sort((a, b) => Number(b.id === 'beaver_pond') - Number(a.id === 'beaver_pond'))) {
   for (const deal of [longGameIn, wildGameIn]) {
-    const rows = new Map<string, { runs: number; old: number; now: number; full: number; changed: number; direct: number }>();
-    for (let i = 1; i <= 200; i++) {
+    const blank = () => ({
+      runs: 0, old: 0, now: 0, full: 0, changed: 0, direct: 0,
+      oldFloods: 0, floods: 0, lowSpill: 0, oldWashed: 0, washed: 0, oldDriven: 0, driven: 0,
+    });
+    const rows = new Map<string, ReturnType<typeof blank>>();
+    for (let i = 100; i <= 600; i++) {
       const seed = 'long-p3' + String(i).padStart(3, '0');
       const old = deal(deck, species, symbiosis, seed, 22)!;
       const land = old.setting.id;
-      const row = rows.get(land) ?? { runs: 0, old: 0, now: 0, full: 0, changed: 0, direct: 0 };
-      if (row.runs >= 12) continue;
+      const row = rows.get(land) ?? blank();
+      if (row.runs >= 48) continue;
       const now = deal(deck, species, symbiosis, seed, 23)!;
       assert.deepEqual(now.deck, old.deck);
       assert.deepEqual(now.start, old.start);
@@ -44,16 +48,27 @@ for (const deck of decks.sort((a, b) => Number(b.id === 'beaver_pond') - Number(
             const flow = forecastWater(b, s)!;
             if (flow.next.stored === flow.limit) row.full++;
           }
+          const { setback, strikes } = setbackOf(b, s);
+          if (setback.id === 'flood' && strikes === s.turn + 1) {
+            row[b === old ? 'oldFloods' : 'floods']++;
+            if (b === now && forecastWater(b, s)!.spill < 2) row.lowSpill++;
+          }
           s = play(b, s, end);
           if (isOver(s)) s = play(b, s, { type: 'goOn' });
         }
         assert.equal(s.turn, 60);
+        row[b === old ? 'oldWashed' : 'washed'] += s.lost.filter(l => l.reason === 'was washed away by the flood').length;
+        row[b === old ? 'oldDriven' : 'driven'] += s.lost.filter(l => l.reason.startsWith('left first when Flood came')).length;
         row[b === old ? 'old' : 'now'] += s.lost.length;
       }
       row.runs++;
       rows.set(land, row);
-      if (rows.size === deck.lands.length && [...rows.values()].every(r => r.runs === 12)) break;
+      if (rows.size === deck.lands.length && [...rows.values()].every(r => r.runs === 48)) break;
     }
-    for (const [land, r] of rows) console.log(land, deal.name, JSON.stringify(r), r.now * 4 > r.old * 5 ? 'STOP' : 'ok');
+    assert.equal(rows.size, deck.lands.length);
+    for (const [land, r] of rows) {
+      assert.equal(r.runs, 48);
+      console.log(land, deal.name, JSON.stringify(r), r.now * 4 > r.old * 5 || r.now * 5 < r.old * 3 ? 'STOP' : 'ok');
+    }
   }
 }

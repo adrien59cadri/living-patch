@@ -2281,7 +2281,7 @@ export function forecastWater(board: Board, state: GameState) {
   const offset = state.turn + 1 - due;
   const event = due < board.setbackStrikes ? '' :
     board.setbacks![(due - board.setbackStrikes) / LONG_SETBACK_EVERY % board.setbacks!.length].id;
-  const sky = skyAt(board.seed, state.turn, event, offset);
+  const sky = skyAt(board.seed, state.turn, event, offset, p.capacity);
   const sheltered = event === 'drought' && (state.isProtected && !offset || state.long?.protected?.includes('drought')
     || isWet(state) || isHeldByPlants(board, state.patch, 'drought'));
   return waterStep(p, state.store, {

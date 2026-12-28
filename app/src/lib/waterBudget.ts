@@ -7,10 +7,10 @@ interface Profile {
 }
 export const profiles: Record<SettingId, Profile> = {
   woods: { start: 2, capacity: 3, normal: 1 },
-  meadow: { start: 2, capacity: 2, normal: 1 },
+  meadow: { start: 2, capacity: 3, normal: 1 },
   creek: { start: 2, capacity: 3, normal: 1, stream: true },
   marsh: { start: 3, capacity: 3, normal: 2, tide: true },
-  old_field: { start: 1, capacity: 2, normal: 1 },
+  old_field: { start: 1, capacity: 3, normal: 1 },
   shady_woods: { start: 3, capacity: 4, normal: 1 },
   hedgerows: { start: 2, capacity: 3, normal: 1, stream: true },
   beaver_pond: { start: 4, capacity: 4, normal: 3, basin: true },
@@ -54,10 +54,10 @@ export function prepareDam(store: Store, turn: number, damage: boolean, builders
   return builders && (turn + 1) % 3 === 0 ? work(next, 'mend') ?? work(next, 'build') ?? next : next;
 }
 
-export function skyAt(seed: string, turn: number, event: string, offset: number) {
+export function skyAt(seed: string, turn: number, event: string, offset: number, capacity: number) {
   if (offset >= 0) {
     if (event === 'dry_year' && offset < 6) return offset % 2 ? 'steady' : 'dry';
-    if (event === 'drought' && offset < 2) return 'dry';
+    if (event === 'drought' && offset < capacity) return 'dry';
     if (event === 'flood' && !offset) return 'wet';
   }
   return weather(seed, turn).sky;
