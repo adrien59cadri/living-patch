@@ -96,10 +96,10 @@ Year one is playable. The longer arc below is a proposal.
 
 | | Claude | Codex |
 |---|---|---|
-| 1 | Done: **one mode for the world**, new Long games stand alone ([step 3](game-modes.md#steps)) | [World overview and resets](tasks.md#1-world-overview-and-resets) |
-| 2 | Done: **difficulty** changes the game but not the cards dealt, with one level for a whole world | [Fixed games to compare with](tasks.md#2-fixed-games-to-compare-with), then the [mussel river research](tasks.md#3-mussel-river-research) |
-| 3 | **Places that open as you go**. Needs the overview, and a bot test first | [Faster unit tests](tasks.md#8-faster-unit-tests), then [playable replays](tasks.md#4-playable-replays) |
-| 4 | Design the chapters and dangers of **the next place**: mussel river or oyster reef, whichever the research supports | [A place without deer](tasks.md#14-a-place-without-deer) ([P4.1](#generalize-ecological-mechanisms)), then [evidence for what animals do](tasks.md#5-evidence-for-what-animals-do) and [New York Harbor species](tasks.md#10-new-york-harbor-species) |
+| 1 | Done: **one mode for the world**, new Long games stand alone ([step 3](game-modes.md#steps)) | Done: [world overview and resets](tasks.md#1-world-overview-and-resets) |
+| 2 | Done: **difficulty** changes the game but not the cards dealt, with one level for a whole world | Done: [mussel river research](knowledge/mussel-river.md) and [faster unit tests](tasks.md#8-faster-unit-tests) |
+| 3 | **Places that open as you go**. Needs the overview, and a bot test first | **Next:** [fixed games to compare with](tasks.md#2-fixed-games-to-compare-with), and side by side [New York Harbor species](tasks.md#10-new-york-harbor-species) |
+| 4 | Choose and design **the next place**. The mussel river is [not ready for a full deck](knowledge/mussel-river.md#decision), so compare it with the oyster reef once its species are known | [A place without deer](tasks.md#14-a-place-without-deer) ([P4.1](#generalize-ecological-mechanisms)), then [playable replays](tasks.md#4-playable-replays) and [evidence for what animals do](tasks.md#5-evidence-for-what-animals-do) |
 | 5 | Review and play it | **Build the next place**: its species, sourced links and deck, from the design |
 
 After each row, play it before going on. The other [tasks](tasks.md) can be taken at any time.

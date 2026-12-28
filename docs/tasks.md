@@ -10,21 +10,21 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | | Task | Kind | Size | Status |
 |---|---|---|---|---|
 | 1 | [World overview and resets](#1-world-overview-and-resets) | Build | Medium | Done [#145](https://github.com/adrien59cadri/living-patch/pull/145) |
-| 2 | [Fixed games to compare with](#2-fixed-games-to-compare-with) | Repo | Medium | Open |
+| 2 | [Fixed games to compare with](#2-fixed-games-to-compare-with) | Repo | Medium | Open, **next** |
 | 3 | [Mussel river research](#3-mussel-river-research) | Research | Medium | Done [#148](https://github.com/adrien59cadri/living-patch/pull/148) |
 | 4 | [Playable replays](#4-playable-replays) | Build | Medium | Open |
 | 5 | [Evidence for what animals do](#5-evidence-for-what-animals-do) | Research | Small | Open |
 | 6 | [Habitat in the Life List](#6-habitat-in-the-life-list) | Fix | Small | Open |
 | 7 | [From a species to the game](#7-from-a-species-to-the-game) | Build | Small | Open |
-| 8 | [Faster unit tests](#8-faster-unit-tests) | Repo | Medium | Open, **next after 1** |
+| 8 | [Faster unit tests](#8-faster-unit-tests) | Repo | Medium | Done [#147](https://github.com/adrien59cadri/living-patch/pull/147) |
 | 9 | [Scheduled simulation runs](#9-scheduled-simulation-runs) | Repo | Medium | Open, better after 2 |
-| 10 | [New York Harbor species](#10-new-york-harbor-species) | Research | Medium | Open |
+| 10 | [New York Harbor species](#10-new-york-harbor-species) | Research | Medium | Open, **next**, beside 2 |
 | 11 | [Sources for the Basque Country](#11-sources-for-the-basque-country) | Research | Small | Open |
 | 12 | [UK research](#12-uk-research) | Research | Small | Open |
 | 13 | [A salmon river in the Northwest](#13-a-salmon-river-in-the-northwest) | Research | Medium | Open |
 | 14 | [A place without deer](#14-a-place-without-deer) | Build | Large | Open after 2 |
 
-**Why this order.** It follows the [plan of who does what](roadmap.md#next). 1 to 5 each make room for something that comes after, and 8 saves time on every pull request that follows. Take the others as they suit.
+**Why this order.** It follows the [plan of who does what](roadmap.md#next). Next are 2 and 10, which touch different files and can run side by side, then 14, 4 and 5. 2 guards every rule change after it, and 10 settles whether the oyster reef can be the next place, now that the [mussel river](knowledge/mussel-river.md#decision) is not ready for a full deck. Take the others as they suit.
 
 **Being worked on elsewhere, so leave these files alone where you can**
 
