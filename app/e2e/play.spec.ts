@@ -469,6 +469,8 @@ test('a long game from before they stood alone goes on counting for the map, and
   await page.setViewportSize({ width: 360, height: 740 });
   await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
   await page.goto('/#/play/long');
+  // Let the initial pack request finish before seeding the save and reloading.
+  await expect(page.getByRole('region', { name: 'Goals of this chapter' })).toBeVisible();
   await page.evaluate(() => localStorage.setItem('living-patch-game-long-v1', JSON.stringify({ meadow: { game: { seed: 'long-abcde', rules: 20, moves: [{ type: 'end' }] } } })));
   await page.goto('/#/play/long/meadow');
   await page.reload();
