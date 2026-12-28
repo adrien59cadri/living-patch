@@ -1,6 +1,6 @@
 import { EVENT_IDS } from '../../../pack-tools/lib/campaign-events';
 import type { EventId } from '../../../pack-tools/lib/campaign-events';
-import { MOST_DEER, countOf, isPlant, mostOf, nameOf, setbackOf } from './game';
+import { capacityOf, countOf, isPlant, mostOf, nameOf, setbackOf } from './game';
 import type { Board, GameState } from './game';
 
 /*
@@ -44,7 +44,7 @@ export function playEvent(board: Board, state: GameState, id: EventId): GameStat
     }
     case 'slow_water': return { ...state, long: { ...long, strikes: long.strikes + WATER_WAITS }, news: [`${setbackOf(board, state).setback.name} will come later.`] };
     case 'crew': return { ...state, long: { ...long, hasCrew: true }, news: ['Trained volunteers look after the weeds here now.'] };
-    case 'deer_came': return { ...state, herd: Math.min(MOST_DEER, state.herd + DEER_COME), news: ['Deer moved in from next door.'] };
+    case 'deer_came': return { ...state, herd: Math.min(capacityOf(board), state.herd + DEER_COME), news: ['Deer moved in from next door.'] };
     case 'weeds_came': {
       const weed = weeds.find(i => !state.cover[i.species.id]);
       return weed ? { ...state, cover: { ...state.cover, [weed.species.id]: 1 }, news: [`${nameOf(board, weed.species.id)} moved in.`] } : state;

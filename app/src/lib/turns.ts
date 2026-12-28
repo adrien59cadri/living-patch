@@ -1,5 +1,5 @@
 import {
-  BITE, HELPERS_DID, RUNAWAY_AT, RUNAWAY_BITE, attackedNext, countOf, eatenNext, isUnhunted, linkWords, linksOf, nameOf, play, startGame, strippedNext, unlockedBy,
+  biteOf, HELPERS_DID, RUNAWAY_AT, RUNAWAY_BITE, attackedNext, countOf, eatenNext, isUnhunted, linkWords, linksOf, nameOf, play, startGame, strippedNext, unlockedBy,
 } from './game';
 import { ACTIONS } from './actions';
 import type { ActionId } from './actions';
@@ -63,7 +63,7 @@ export function historyOf(board: Board, moves: Move[]): History {
     snapshots.push(snapshotOf(board, before));
     // Several things can take from one plant in a turn, so each says how much it took
     const bites = [
-      ...eatenNext(board, before).map(id => ({ id, why: `Deer ate ${BITE}` })),
+      ...eatenNext(board, before).map(id => ({ id, why: `Deer ate ${biteOf(board)}` })),
       ...strippedNext(board, before).map(({ id, by }) => ({ id, why: `${nameOf(board, by)} stripped ${RUNAWAY_BITE}, as nothing here hunts it` })),
       ...attackedNext(board, before).map(({ id, by, takes }) => ({ id, why: `${nameOf(board, by.species.id)} ${by.pest ? 'killed' : 'smothered'} ${takes}` })),
     ];

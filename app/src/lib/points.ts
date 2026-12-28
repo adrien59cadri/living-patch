@@ -137,7 +137,7 @@ function openedBy(board: Board, chapter: number): string {
 
 /** What a move changed besides the score. */
 export function noteOn(board: Board, before: GameState, after: GameState, move: Move): string | null {
-  const appetite = appetiteOf(after.herd);
+  const appetite = appetiteOf(after.herd, board);
   switch (move.type) {
     case 'add': return board.needs.has(move.id) ? null : plantLine(board, before, move.id);
     case 'pull': case 'event': return null;
