@@ -10,15 +10,15 @@ Work that takes many tokens goes to Codex by default: research, large refactors 
 
 | | Claude | Codex |
 |---|---|---|
-| **Now** | Play the [oyster trial](oyster-trial.md) with the player | Follow the [queue](tasks.md) and check the [weekly comparison](simulation-audit.md#weekly-comparison) |
-| **Then** | Choose a trial or river after reviewing the evidence | Check [animal behavior](knowledge/behaviors.md) before proposing a mechanism |
+| **Now** | Review the [plan for water in every patch](tasks.md#34-water-in-every-patch-the-plan) | Follow the [queue](tasks.md) and check the [weekly comparison](simulation-audit.md#weekly-comparison) |
+| **Then** | Play the oyster reef as a patch, in development | Check [animal behavior](knowledge/behaviors.md) before proposing a mechanism |
 | **After** | Review and play it | **Build the next place** using the [guide and deck tasks](#species-packs-for-future-places) |
 
 Claude reviews gameplay with the player before choosing the next design. Codex can continue independent work in [queue order](tasks.md) during review. Before starting a change to shared rules, check open PRs and agree who owns the affected files.
 
 ### What to try after tasks 24 to 27
 
-These are proposals for Claude to review once the linked PRs land. Choose the next place after the player has tried the current trials.
+These are proposals for Claude to review once the linked PRs land. The player has since decided that new places go straight on the map as [in development](tasks.md#33-in-development-or-published), without a trial first, and that the oyster game becomes an [ordinary patch](tasks.md#37-the-oyster-reef-as-a-patch).
 
 1. **Play through the new entry points on a phone.** Start at the Pennsylvania map and find year one of the reefs without a hint ([#178](https://github.com/adrien59cadri/living-patch/pull/178)). Then look for both pond trials. The menu offers weather and dams, while Step back starts in Settings. Give each trial one shared description for the menu and Settings, including which games it affects and whether a new patch is needed. Check that a returning player can still resume an old patch without changing its rules.
 2. **Check understanding before tuning weather.** Show the [four pond pictures](https://github.com/adrien59cadri/living-patch/pull/180) at 360 px. Ask what the water will be at End, then what paying for a job would change. Record the first wrong prediction and its reason. The earlier weather audit recorded 134 losses against 113 in ordinary Let them come games over 720 turns per mode. If players can predict the result but still feel forced to mend, compare the cost of repairs and the frequency of leaks separately on the [same deals](https://github.com/adrien59cadri/living-patch/pull/175).
@@ -29,13 +29,13 @@ These are proposals for Claude to review once the linked PRs land. Choose the ne
 
 ## Maintenance and coordination
 
-These priorities run alongside the table above. They are proposals until Claude adds a scoped task to the queue. Keep the oyster trial independent of the main simulation.
+These priorities run alongside the table above. They are proposals until Claude adds a scoped task to the queue.
 
 | Priority | Claude | Codex | Ready for review when |
 |---|---|---|---|
 | **P0 · Documentation** | Decide which plans still guide the game and which belong in the archive. | Move completed tasks out of the active queue, repair references and remove duplicated instructions. | A reader can find the next task, current rules and historical decisions without reconciling conflicting lists. |
 | **P1 · Simulation code** | Pick the next responsibility after the [herd extraction](https://github.com/adrien59cadri/living-patch/pull/170) and identify behavior that must stay fixed. | Move one responsibility per PR, keeping turn order and the public API stable. | The [fixed games](simulation.md#fixed-games) pass without refreshing them, the same `SAMPLES=1` audit matches byte for byte, and the PR reports runtime and save compatibility. |
-| **P2 · New ecosystems** | Use the trial and task 5 evidence to choose the first rule a real place needs. | Document life stages, habitat or resource limits, restoration actions and sources. Test a case where the action fails as well as one where it works. | The design distinguishes field evidence from game tuning and explains which observations would change the decision. |
+| **P2 · New ecosystems** | Use the evidence for the place to choose the first rule a real place needs. | Document life stages, habitat or resource limits, restoration actions and sources. Test a case where the action fails as well as one where it works. | The design distinguishes field evidence from game tuning and explains which observations would change the decision. |
 | **P3 · Developer tools** | Identify repeated review work and agree on the question each tool should answer. | Extend existing commands for audit comparison, replay diagnosis, affected decks and focused checks. | One command reproduces the finding, with a test for a known failure. Keep the full pre-push check. |
 
 **Where to look.** Keep priorities here and actionable work in [tasks](tasks.md). Keep rules and rationale in [game design](game-design.md), turn order and debugging in [simulation](simulation.md), compatibility in [implementation](implementation.md), measurements in the [audit](simulation-audit.md) and sources in [knowledge](knowledge/README.md). Link to the owner of each fact. Keep shared agent rules in [CLAUDE.md](../CLAUDE.md).
@@ -44,7 +44,7 @@ These priorities run alongside the table above. They are proposals until Claude 
 
 **After the herd extraction.** Consider dealing, dependencies and losses, actions, scoring and daily goal generation in that order. Keep turn coordination in `game.ts`. Put changes to outcomes in separate rule PRs with a replay decision.
 
-**Handoff for each place.** Claude records the player's first choice and the trial result, then opens the [guide and deck tasks](#species-packs-for-future-places). Codex returns the guide changes, evidence gaps and affected decks for review before connecting the place to the map. Claude reviews the playable result and decides whether to expand it.
+**Handoff for each place.** Claude opens the [guide and deck tasks](#species-packs-for-future-places). Codex returns the guide changes, evidence gaps and affected decks for review before connecting the place to the map. Claude reviews the playable result and decides whether to expand it.
 
 ## On trial
 
@@ -54,7 +54,6 @@ See the [follow-up plan](#what-to-try-after-tasks-24-to-27) for playtest prompts
 |---|---|
 | [Slower pace](slower-pace.md): two species a turn, and plants take time to grow | Is each species remembered? Is waiting for a tree fun? |
 | [Bring the creek back](campaign.md): year one of a story, six missions | Is it fun enough for a second year? |
-| [Two reefs, one boat](oyster-trial.md) | Is a survey worth waiting for? |
 | [Weather and dams](water-plan.md) | Can the player predict when to mend, hold water or open the outlet? |
 | [The valley without us](https://github.com/adrien59cadri/living-patch/pull/181) | When would the player delay stepping back, and what would they do instead? |
 | France: the Élorn valley near Brest ([places](places-france.md)) | Does it play differently enough from Pennsylvania? |
@@ -172,7 +171,7 @@ The lists below cover the `planned` entries in the [base pack](../pack-tools/pac
 |---|---|
 | Mussel river | The Pennsylvania guide now has both mussels and their fish hosts. Check local recruitment and plant evidence before a river deck. |
 | Mountain brook | Check Poconos records for trout, shade trees and aquatic prey before choosing a stream. |
-| Oyster reef | [The trial](oyster-trial.md) uses invented reefs and changes no packs. For real reefs, check the Maryland-to-Maine guide against Head of Bay and Soundview separately. Resolve food and shelter gaps before building either deck. |
+| Oyster reef | [Task 36](tasks.md#36-species-of-the-oyster-reef). Check the Maryland-to-Maine guide against Head of Bay and Soundview separately. Resolve food and shelter gaps before building either deck. |
 | Pine Barrens | Check New Jersey records for fire-dependent plants and their consumers. Decide the regional guide boundary first. |
 
 | Place on the [France map](places-france.md) | Work in the French guide |
