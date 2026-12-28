@@ -1,9 +1,10 @@
+import type { ReactNode } from 'react';
 import { useState } from 'react';
 import { MEADOW, POND, WATER } from '../../lib/water';
 import { GAPS, GIRDLED_FALLS_AFTER, LIGHT } from '../../lib/light';
 import { GROWTH, THICKET, VOLES_HOLD } from '../../lib/growth';
 import { closesNext, crownsCloseNext, leftInShade, treeToCut, hurtByMowing, leftShaded, seedlingEaters, MOST_SEEDS, SEED_COST, THRIVING_AT, canHelp, fromWhere, leftDry, BEAVERS_DAM, HEDGE_KINDS, hedgeOf, isHeldByPlants, BITE, damBuilders, likesDryGround, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, firstToLeave, risksOf, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, raisable, raisedNext, NURSERY_GROWS, RAISE_SCARCEST, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, isOver, pondCost, RUNAWAY_BITE, wantBox, damKeepers, comersOf, neighborOf, hasFawnHunter, isLasting, isMixed, plantKinds, MIX_KINDS } from '../../lib/game';
-import { learnText, learnedIn, stillToLearn } from '../../lib/tree';
+import { TREE, learnText, learnedIn, stillToLearn } from '../../lib/tree';
 import type { LearnId, WorldMove } from '../../lib/tree';
 import { ACTION_STYLE } from './actionStyle';
 import { lackWords } from './lackWords';
@@ -22,6 +23,8 @@ interface Tile {
   key: string;
   /** What there is to learn about it, and the species it is about */
   lesson: LessonId;
+  /** More to show with the lesson */
+  more?: ReactNode;
   species?: Species;
   icon: string;
   title: string;
@@ -392,9 +395,10 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
     title: state.volunteers === 0 ? 'No volunteers yet' : `${state.volunteers} volunteer group${state.volunteers === 1 ? '' : 's'}`,
     text: `You gain ${incomeOf(board, state)} effort a turn`,
     note: [
-      state.long?.hasCrew ? 'Trained: they pull one invasive plant a turn' : priceOf(board, state, { type: 'crew' }) !== null ? 'Trained, they pull invasive plants themselves' : null,
+      state.long?.hasCrew ? 'Trained: they pull one invasive plant a turn' : priceOf(board, state, { type: 'crew' }) !== null ? 'Training adds no effort: they then pull weeds for free' : null,
       state.long?.hasNursery ? nurseryNote(board, state) : priceOf(board, state, { type: 'nursery' }) !== null ? `A nursery would plant ${NURSERY_GROWS} of your scarcest plant each turn` : null,
     ].filter(Boolean).join('. ') || undefined,
+    more: state.long ? <UnlockTree learned={[...learned, ...learnedIn(board, state)]} /> : undefined,
     actions: [
       { label: 'Invite', move: { type: 'volunteer' } as Move },
       { label: 'Train them', move: { type: 'crew' } as Move },
@@ -408,6 +412,26 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
     } : undefined,
   });
   return tiles;
+}
+
+/** What volunteers can be asked to do for the whole map, and what is learned first */
+function UnlockTree({ learned }: { learned: LearnId[] }) {
+  return (
+    <>
+      <h3 className="font-semibold text-stone-900">Work for the whole map</h3>
+      <p>What you do in one patch unlocks work that helps the others. It is offered in long games, from chapter 2 on.</p>
+      <ul className="space-y-2">
+        {TREE.map(({ name, icon, first, then, gives }) => (
+          <li key={name}>
+            <strong><span aria-hidden="true">{icon}</span> {then}</strong> {first.every(id => learned.includes(id)) ? '🔓' : '🔒'} {gives} First:
+            <ul className="pl-1">
+              {first.map(id => <li key={id}><span role="img" aria-label={learned.includes(id) ? 'Learned' : 'Not learned yet'}>{learned.includes(id) ? '✅' : '⬜'}</span> {learnText(id)}</li>)}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
 }
 
 /** What the nursery does at the end of this turn */
@@ -442,7 +466,7 @@ export function Land({ board, state, onMove, only, isConnected = false, world = 
   return (
     // A new turn starts the row over, so what is urgent is never swiped out of sight
     <section key={state.turn} aria-label="Look after the land" className={single ? 'grid' : '-mx-4 flex snap-x gap-1.5 overflow-x-auto px-4 pb-1'}>
-      {tiles.map(({ key, lesson, species, icon, title, text, note, takes = [], urgent, actions = [], picker }) => {
+      {tiles.map(({ key, lesson, more, species, icon, title, text, note, takes = [], urgent, actions = [], picker }) => {
         const leaving = dependOn(board, state, takes).length;
         const impact = leaving > 0 ? `${leaving} animal${leaving === 1 ? '' : 's'} would leave with ${takes.length === 1 ? 'it' : 'them'}` : null;
         const look = `${single ? '' : 'w-[10.25rem] shrink-0 snap-start scroll-ml-4 sm:w-auto sm:flex-1'} flex flex-col rounded-lg border px-2 py-1.5 text-left text-xs leading-4 ${urgent ? 'border-red-300 bg-red-50 text-red-900' : 'border-stone-200 bg-white text-stone-700'}`;
@@ -450,7 +474,7 @@ export function Land({ board, state, onMove, only, isConnected = false, world = 
           <>
             <span className="flex items-start justify-between gap-1">
               <span className="font-semibold"><span aria-hidden="true">{icon}</span> {title}</span>
-              <LearnMore lesson={lesson} species={species} />
+              <LearnMore lesson={lesson} species={species}>{more}</LearnMore>
             </span>
             <span className="line-clamp-2">{text}</span>
             {note && <span className="font-semibold">{note}</span>}
