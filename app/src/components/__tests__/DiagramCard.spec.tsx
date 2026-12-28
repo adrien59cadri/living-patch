@@ -127,6 +127,7 @@ describe('DiagramCard - Direct Relationships Display', () => {
       decks: [],
       paths: [],
       lines: [],
+      planned: [],
       campaigns: [],
     });
   });
@@ -298,6 +299,7 @@ describe('DiagramCard - Direct Relationships Display', () => {
       decks: [],
       paths: [],
       lines: [],
+      planned: [],
       campaigns: [],
     });
 

@@ -28152,7 +28152,8 @@
         "plant_green-algae"
       ],
       "regions": [
-        "northeast_pa"
+        "northeast_pa",
+        "france"
       ],
       "by": "larva",
       "strength": "important",
@@ -34831,6 +34832,1012 @@
           "title": "Héron cendré",
           "url": "https://fr.wikipedia.org/wiki/H%C3%A9ron_cendr%C3%A9",
           "quote": "Le Héron cendré se nourrit le plus souvent de poissons, mais il n'est pas exclusivement ichtyophage."
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "mammal_field-vole",
+      "targets": [
+        "plant_cocks-foot",
+        "plant_yorkshire-fog"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": {
+        "en": "Lives mostly on grass. The source names no species, so these two stand for the grasses of a meadow.",
+        "fr": "Vit surtout d'herbe. La source ne nomme pas d'espèce : ces deux-là représentent les graminées d'un pré."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Short-tailed field vole",
+          "url": "https://en.wikipedia.org/wiki/Short-tailed_field_vole",
+          "quote": "The short-tailed field vole is a herbivore and feeds on grasses, herbs, root tubers, moss and other vegetation"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "mammal_common-vole",
+      "targets": [
+        "plant_cocks-foot",
+        "plant_yorkshire-fog"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": {
+        "en": "Lives mostly on grass. These two stand for the grasses of a meadow.",
+        "fr": "Vit surtout d'herbe. Ces deux-là représentent les graminées d'un pré."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Common vole",
+          "url": "https://en.wikipedia.org/wiki/Common_vole",
+          "quote": "The natural food of the common vole is grass"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "mammal_european-rabbit",
+      "targets": [
+        "plant_cocks-foot",
+        "plant_yorkshire-fog"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": {
+        "en": "Mainly grazes grass.",
+        "fr": "Broute surtout de l'herbe."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "European rabbit",
+          "url": "https://en.wikipedia.org/wiki/European_rabbit",
+          "quote": "mainly feeding on grasses and leaves"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "mammal_roe-deer",
+      "targets": [
+        "plant_cocks-foot",
+        "plant_yorkshire-fog"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": {
+        "en": "Likes young, tender grass.",
+        "fr": "Aime l'herbe jeune et tendre."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Roe deer",
+          "url": "https://en.wikipedia.org/wiki/Roe_deer",
+          "quote": "It feeds mainly on grass, leaves, berries, and young shoots."
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "mammal_roe-deer",
+      "targets": [
+        "plant_common-ivy",
+        "plant_heather"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "incidental",
+      "notes": {
+        "en": "Winter food: ivy on the trunks, and heather.",
+        "fr": "Nourriture d'hiver : le lierre sur les troncs, et la callune."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Chevreuil d'Europe (Wikipédia)",
+          "url": "https://fr.wikipedia.org/wiki/Chevreuil_d%27Europe",
+          "quote": "En hiver, il consomme les ronces, la bruyère callune, le lierre sur les troncs"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "mammal_roe-deer",
+      "targets": [
+        "tree_pedunculate-oak"
+      ],
+      "regions": [
+        "france"
+      ],
+      "takes": [
+        "leaves"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "Browses the leaves of oaks in spring and summer.",
+        "fr": "Broute les feuilles des chênes au printemps et en été."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Chevreuil d'Europe (Wikipédia)",
+          "url": "https://fr.wikipedia.org/wiki/Chevreuil_d%27Europe",
+          "quote": "les feuilles de nombreux arbres feuillus (chêne, charme, érable, cornouiller...)"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "invertebrate_common-earthworm",
+      "targets": [
+        "tree_european-ash",
+        "plant_hazel",
+        "tree_common-alder",
+        "tree_pedunculate-oak"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "takes": [
+        "fallen_leaves"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Pulls dead leaves into its burrow. It likes oak least, and the source does not name the other trees.",
+        "fr": "Tire les feuilles mortes dans sa galerie. Le chêne est ce qu'il aime le moins ; la source ne nomme pas les autres arbres."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Lumbricus terrestris",
+          "url": "https://en.wikipedia.org/wiki/Lumbricus_terrestris",
+          "quote": "eats mainly dead leaves on the soil floor"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "invertebrate_garden-snail",
+      "targets": [
+        "plant_stinging-nettle"
+      ],
+      "regions": [
+        "france"
+      ],
+      "takes": [
+        "leaves"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Nettle leaves are its favorite food in the wild.",
+        "fr": "Dans la nature, il mange surtout des feuilles d'ortie."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Helix aspersa aspersa (Wikipédia)",
+          "url": "https://fr.wikipedia.org/wiki/Helix_aspersa_aspersa",
+          "quote": "le petit-gris se nourrit tout particulièrement de feuilles d'ortie"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "invertebrate_quimper-snail",
+      "targets": [
+        "tree_pedunculate-oak",
+        "tree_european-beech",
+        "tree_sweet-chestnut"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "takes": [
+        "fallen_leaves"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Eats dead leaves, and fungi on dead wood. The source names no trees.",
+        "fr": "Mange des feuilles mortes, et des champignons du bois mort. La source ne nomme pas les arbres."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Escargot de Quimper (Wikipédia)",
+          "url": "https://fr.wikipedia.org/wiki/Escargot_de_Quimper",
+          "quote": "consommateur de feuilles mortes et de champignons"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "invertebrate_freshwater-shrimp",
+      "targets": [
+        "tree_common-alder",
+        "tree_european-ash",
+        "plant_hazel"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "takes": [
+        "fallen_leaves"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Shreds the leaves that fall into the stream. The source names no trees.",
+        "fr": "Déchiquette les feuilles tombées dans le ruisseau. La source ne nomme pas les arbres."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Gammarus pulex",
+          "url": "https://en.wikipedia.org/wiki/Gammarus_pulex",
+          "quote": "it primarily feeds on decomposing leaves"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "insect_green-drake-mayfly",
+      "targets": [
+        "tree_common-alder",
+        "plant_green-algae"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "by": "nymph",
+      "strength": "important",
+      "notes": {
+        "en": "Its young filter fine leftovers of leaves and algae from the water. The source says organic detritus, and names no plants.",
+        "fr": "Ses larves filtrent dans l'eau de fins débris de feuilles et d'algues. La source parle de débris organiques, sans nommer de plantes."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Ephemera danica",
+          "url": "https://en.wikipedia.org/wiki/Ephemera_danica",
+          "quote": "feed by filtering organic detritus"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "fish_brook-lamprey",
+      "targets": [
+        "plant_green-algae"
+      ],
+      "regions": [
+        "france"
+      ],
+      "by": "larva",
+      "strength": "important",
+      "notes": {
+        "en": "Its blind young live buried for years, and filter tiny algae and leftovers. The algae are diatoms, which are not green algae but live in the same water.",
+        "fr": "Ses larves aveugles vivent enfouies pendant des années et filtrent des algues minuscules et des débris. Ce sont des diatomées, pas des algues vertes, mais elles vivent dans la même eau."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Lampetra planeri (Wikipédia)",
+          "url": "https://fr.wikipedia.org/wiki/Lampetra_planeri",
+          "quote": "Les diatomées (algues unicellulaires) et les détritus organiques constituent la principale nourriture des larves"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "fish_common-minnow",
+      "targets": [
+        "plant_green-algae"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "The young feed on algae.",
+        "fr": "Les jeunes se nourrissent d'algues."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Common minnow",
+          "url": "https://en.wikipedia.org/wiki/Common_minnow",
+          "quote": "The baby fry feed on small organisms called infusoria and algae."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "insect_beautiful-demoiselle",
+      "targets": [
+        "insect_green-drake-mayfly",
+        "insect_midge",
+        "invertebrate_freshwater-shrimp"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "by": "nymph",
+      "strength": "important",
+      "notes": {
+        "en": "Under water its young hunt the young of mayflies and midges, and small shrimps.",
+        "fr": "Sous l'eau, ses larves chassent celles d'éphémères et de chironomes, et de petits gammares."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Beautiful demoiselle",
+          "url": "https://en.wikipedia.org/wiki/Beautiful_demoiselle",
+          "quote": "This includes the larvae of black flies, midges, stoneflies, and mayflies, and they may also feed on amphipods."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "insect_dor-beetle",
+      "targets": [
+        "mammal_european-rabbit"
+      ],
+      "regions": [
+        "france"
+      ],
+      "takes": [
+        "droppings"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Lives on the droppings of animals that eat plants, and harms none of them. The source does not name rabbits.",
+        "fr": "Vit des crottes des herbivores, sans leur nuire. La source ne nomme pas le lapin."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Geotrupes stercorarius",
+          "url": "https://en.wikipedia.org/wiki/Geotrupes_stercorarius",
+          "quote": "feeding on the droppings of herbivorous animals"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "insect_great-green-bush-cricket",
+      "targets": [
+        "insect_winter-moth"
+      ],
+      "regions": [
+        "france"
+      ],
+      "takes": [
+        "caterpillars"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Hunts caterpillars. The source does not name the species.",
+        "fr": "Chasse des chenilles. La source ne nomme pas l'espèce."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Tettigonia viridissima",
+          "url": "https://en.wikipedia.org/wiki/Tettigonia_viridissima",
+          "quote": "Its diet is mostly composed of flies, caterpillars and larvae."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "reptile_viviparous-lizard",
+      "targets": [
+        "insect_winter-moth",
+        "insect_great-green-bush-cricket"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": {
+        "en": "Hunts insects and spiders. The source does not name these species.",
+        "fr": "Chasse insectes et araignées. La source ne nomme pas ces espèces."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Viviparous lizard",
+          "url": "https://en.wikipedia.org/wiki/Viviparous_lizard",
+          "quote": "Their diet consists of flies, spiders, and various other insects"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "amphibian_agile-frog",
+      "targets": [
+        "insect_winter-moth"
+      ],
+      "regions": [
+        "france"
+      ],
+      "takes": [
+        "caterpillars"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Hunts caterpillars and other small animals.",
+        "fr": "Chasse des chenilles et d'autres petits animaux."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Agile frog",
+          "url": "https://en.wikipedia.org/wiki/Agile_frog",
+          "quote": "eat arthropods like caterpillars, spiders, millipedes, flies, beetles"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_dartford-warbler",
+      "targets": [
+        "insect_winter-moth",
+        "insect_great-green-bush-cricket"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": {
+        "en": "Hunts caterpillars and other insects inside the bushes.",
+        "fr": "Chasse chenilles et autres insectes à l'intérieur des buissons."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Dartford warbler",
+          "url": "https://en.wikipedia.org/wiki/Dartford_warbler",
+          "quote": "These warblers are mostly insectivorous, eating caterpillars, butterflies, beetles and spiders."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_eurasian-wren",
+      "targets": [
+        "insect_winter-moth"
+      ],
+      "regions": [
+        "france"
+      ],
+      "takes": [
+        "caterpillars"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Its food is mostly caterpillars, such as those of the family of the winter moth.",
+        "fr": "Mange surtout des chenilles, dont celles de la famille de la phalène brumeuse."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Eurasian wren",
+          "url": "https://en.wikipedia.org/wiki/Eurasian_wren",
+          "quote": "these are chiefly the larvae of butterflies and moths, such as geometer moths"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_common-pipistrelle",
+      "targets": [
+        "insect_midge"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "critical",
+      "notes": {
+        "en": "Midges are the largest part of its food in many places.",
+        "fr": "Les chironomes dominent son régime en bien des endroits."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Pipistrellus pipistrellus (Wikipédia)",
+          "url": "https://fr.wikipedia.org/wiki/Pipistrellus_pipistrellus",
+          "quote": "les chironomes ou mouches dominent son régime"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_mallard",
+      "targets": [
+        "invertebrate_freshwater-shrimp"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "Takes small crustaceans among much else.",
+        "fr": "Prend entre autres de petits crustacés."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Mallard",
+          "url": "https://en.wikipedia.org/wiki/Mallard",
+          "quote": "crustaceans, other arthropods, worms"
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_mallard",
+      "targets": [
+        "plant_cocks-foot",
+        "plant_yorkshire-fog"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "incidental",
+      "notes": {
+        "en": "Eats many kinds of seeds and plants. The source names no species.",
+        "fr": "Mange toutes sortes de graines et de plantes. La source ne nomme pas d'espèce."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Mallard",
+          "url": "https://en.wikipedia.org/wiki/Mallard",
+          "quote": "many varieties of seeds and plant matter"
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_common-linnet",
+      "targets": [
+        "plant_ribwort-plantain",
+        "plant_stinging-nettle"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": {
+        "en": "Lives on small seeds, and feeds them to its young. The source names no plants.",
+        "fr": "Vit de petites graines, et en nourrit ses petits. La source ne nomme pas de plantes."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Common linnet",
+          "url": "https://en.wikipedia.org/wiki/Common_linnet",
+          "quote": "its food mainly consisting of seeds, which it also feeds to its chicks"
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_yellowhammer",
+      "targets": [
+        "plant_cocks-foot",
+        "plant_yorkshire-fog"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": {
+        "en": "Eats seeds, mostly on the ground. The source names no species here.",
+        "fr": "Mange des graines, surtout au sol. La source ne nomme pas d'espèce ici."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Yellowhammer",
+          "url": "https://en.wikipedia.org/wiki/Yellowhammer",
+          "quote": "Their diet is mainly seeds, supplemented by invertebrates in the breeding season."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_grey-heron",
+      "targets": [
+        "fish_brown-trout",
+        "fish_european-eel",
+        "fish_common-minnow"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": {
+        "en": "Lives mostly on fish. The source names no species.",
+        "fr": "Vit surtout de poissons. La source ne nomme pas d'espèce."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Héron cendré (Wikipédia)",
+          "url": "https://fr.wikipedia.org/wiki/Héron_cendré",
+          "quote": "Le Héron cendré se nourrit le plus souvent de poissons"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_grey-heron",
+      "targets": [
+        "amphibian_common-frog"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "Takes frogs too. The source says amphibians.",
+        "fr": "Prend aussi des grenouilles. La source parle d'amphibiens."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Héron cendré (Wikipédia)",
+          "url": "https://fr.wikipedia.org/wiki/Héron_cendré",
+          "quote": "son régime alimentaire est également composé d'amphibiens, de reptiles, de crustacés"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_european-eel",
+      "targets": [
+        "invertebrate_freshwater-shrimp",
+        "fish_common-minnow"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": {
+        "en": "Hunts small animals and fish at night. The source names no species.",
+        "fr": "Chasse la nuit de petits animaux et des poissons. La source ne nomme pas d'espèce."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "European eel",
+          "url": "https://en.wikipedia.org/wiki/European_eel",
+          "quote": "with prey consisting of worms, fish"
+        }
+      ]
+    },
+    {
+      "verb": "raises_young_on",
+      "source": "butterfly_speckled-wood",
+      "targets": [
+        "plant_cocks-foot"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Its caterpillars eat this grass, among others.",
+        "fr": "Ses chenilles mangent cette graminée, entre autres."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Speckled wood (butterfly)",
+          "url": "https://en.wikipedia.org/wiki/Speckled_wood_(butterfly)",
+          "quote": "The speckled wood feeds on a variety of grass species."
+        }
+      ]
+    },
+    {
+      "verb": "raises_young_on",
+      "source": "butterfly_speckled-wood",
+      "targets": [
+        "plant_yorkshire-fog"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Its caterpillars eat this grass too.",
+        "fr": "Ses chenilles mangent aussi cette graminée."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Holcus lanatus",
+          "url": "https://en.wikipedia.org/wiki/Holcus_lanatus",
+          "quote": "a food source for butterflies such as the speckled wood"
+        }
+      ]
+    },
+    {
+      "verb": "raises_young_on",
+      "source": "butterfly_meadow-brown",
+      "targets": [
+        "plant_yorkshire-fog"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "One of the grasses its caterpillars live on.",
+        "fr": "Une des graminées dont vivent ses chenilles."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Myrtil (Wikipédia)",
+          "url": "https://fr.wikipedia.org/wiki/Myrtil",
+          "quote": "Ses plantes hôtes sont diverses poacées (graminées)"
+        }
+      ]
+    },
+    {
+      "verb": "raises_young_on",
+      "source": "butterfly_meadow-brown",
+      "targets": [
+        "plant_cocks-foot"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "One of the grasses its caterpillars live on.",
+        "fr": "Une des graminées dont vivent ses chenilles."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Meadow brown",
+          "url": "https://en.wikipedia.org/wiki/Meadow_brown",
+          "quote": "cock's-foot (Dactylis glomerata)"
+        }
+      ]
+    },
+    {
+      "verb": "sips_nectar",
+      "source": "butterfly_meadow-brown",
+      "targets": [
+        "plant_bramble",
+        "plant_heather"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "incidental",
+      "notes": {
+        "en": "Drinks at bramble and at heathers.",
+        "fr": "Butine la ronce et les bruyères."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Meadow brown",
+          "url": "https://en.wikipedia.org/wiki/Meadow_brown",
+          "quote": "Adults feed on nectar from a wide spectrum of plants"
+        }
+      ]
+    },
+    {
+      "verb": "pollinates",
+      "source": "insect_buff-tailed-bumblebee",
+      "targets": [
+        "plant_common-hawthorn",
+        "plant_blackthorn"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "incidental",
+      "notes": {
+        "en": "Bees and other insects pollinate the hedge in spring. The source does not name this bumblebee.",
+        "fr": "Abeilles et autres insectes pollinisent la haie au printemps. La source ne nomme pas ce bourdon."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Crataegus monogyna",
+          "url": "https://en.wikipedia.org/wiki/Crataegus_monogyna",
+          "quote": "They are pollinated by midges, bees, and other insects"
+        }
+      ]
+    },
+    {
+      "verb": "shelters_in",
+      "source": "mammal_greater-horseshoe-bat",
+      "targets": [
+        "plant_hazel",
+        "plant_common-hawthorn",
+        "tree_pedunculate-oak"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": {
+        "en": "Follows hedges on its way out, and hunts from perches in them. The source names no trees.",
+        "fr": "Suit les haies pour se déplacer et y chasse à l'affût. La source ne nomme pas les arbres."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Rhinolophus ferrumequinum (Wikipédia)",
+          "url": "https://fr.wikipedia.org/wiki/Rhinolophus_ferrumequinum",
+          "quote": "les haies jouent un rôle important dans ses déplacements et son alimentation"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_greater-horseshoe-bat",
+      "targets": [
+        "insect_winter-moth"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "Moths are a large part of its food. The source does not name this one.",
+        "fr": "Les papillons de nuit sont une grande part de sa nourriture. La source ne nomme pas celui-ci."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Greater horseshoe bat",
+          "url": "https://en.wikipedia.org/wiki/Greater_horseshoe_bat",
+          "quote": "The species feeds preferentially on lepidopterans (moths)"
+        }
+      ]
+    },
+    {
+      "verb": "suppresses",
+      "source": "plant_japanese-knotweed",
+      "targets": [
+        "plant_stinging-nettle",
+        "plant_soft-rush",
+        "plant_red-campion"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": {
+        "en": "Its shade leaves little room for other plants of the bank. The source names none.",
+        "fr": "Son ombre laisse peu de place aux autres plantes de la berge. La source n'en nomme pas."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Reynoutria japonica",
+          "url": "https://en.wikipedia.org/wiki/Reynoutria_japonica",
+          "quote": "Japanese knotweed shades out other vegetation"
+        }
+      ]
+    },
+    {
+      "verb": "suppresses",
+      "source": "plant_himalayan-balsam",
+      "targets": [
+        "plant_stinging-nettle",
+        "plant_cuckooflower",
+        "plant_soft-rush"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": {
+        "en": "Grows fast and tall, and crowds out what else grows on the bank. The source names no plants.",
+        "fr": "Pousse vite et haut, et évince les autres plantes de la berge. La source ne nomme pas de plantes."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Impatiens glandulifera",
+          "url": "https://en.wikipedia.org/wiki/Impatiens_glandulifera",
+          "quote": "often allows it to out-compete native plants"
+        }
+      ]
+    },
+    {
+      "verb": "suppresses",
+      "source": "plant_cherry-laurel",
+      "targets": [
+        "plant_common-foxglove",
+        "plant_common-honeysuckle",
+        "plant_red-campion"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": {
+        "en": "Its thickets are dark all year, and little grows under them. The source does not name these plants.",
+        "fr": "Ses fourrés sont sombres toute l'année, et peu de plantes poussent dessous. La source ne nomme pas celles-ci."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Laurier-cerise (Wikipédia)",
+          "url": "https://fr.wikipedia.org/wiki/Laurier-cerise",
+          "quote": "il forme des peuplements denses et ombragés, hostiles à la végétation indigène"
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "invertebrate_freshwater-pearl-mussel",
+      "targets": [
+        "plant_green-algae"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It filters tiny bits out of the water: mostly dead matter, with many kinds of single-celled algae. Those of this study were mainly diatoms, and it was done in a river in Russia.",
+        "fr": "Elle filtre de minuscules particules dans l'eau : surtout de la matière morte, avec beaucoup d'algues unicellulaires. Dans cette étude, menée dans une rivière de Russie, c'étaient surtout des diatomées."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Komulaynen, 2021: diet of freshwater pearl mussels in a small river",
+          "url": "https://www.zin.ru/journals/trudyzin/doc/vol_325_4/TZ_325_4_Komulaynen.pdf",
+          "quote": "The most abundant and constant in the contents of the intestines are unicellular algae."
         }
       ]
     }

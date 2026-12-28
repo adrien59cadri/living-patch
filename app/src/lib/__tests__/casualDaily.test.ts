@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { buildIndexes } from '../../data';
-import { basePack } from '../../test/realData';
+import { basePack, francePack } from '../../test/realData';
 import { longGameIn, puzzleIn } from '../decks';
 import { breedsAt, canDo, costOf, isOver, lostNext, play, startGame, starsFor, totalOf } from '../game';
 import type { Board, GameState } from '../game';
 
-const { species, symbiosis, decks } = buildIndexes([basePack]);
+const { species, symbiosis, decks } = buildIndexes([basePack, francePack]);
 const DAYS = ['2027-03-02', '2027-03-05', '2027-03-08', '2027-03-11', '2027-03-14', '2027-03-17'];
 
 /** Someone who adds what fits, looks at what is about to be lost, and pulls a weed, but never deals with the deer */

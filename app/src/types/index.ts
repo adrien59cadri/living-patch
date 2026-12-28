@@ -10,7 +10,8 @@ import type {
   LifeStage as PackLifeStage,
   Months,
   Occurrence as PackOccurrence,
-  Deck as PackDeck,
+  Deck as BundledDeck,
+  PlannedPlace,
   Path,
   Line,
   Relation as PackRelation,
@@ -21,6 +22,9 @@ import type { InteractionCategory } from '../../../pack-tools/lib/interactions';
 
 export type { Campaign, CommonName, ConservationStatus, EcologicalStatus, Months, Path, Line };
 /** A deck, with the blocked streams that can be opened from there */
+export type PackDeck = Omit<BundledDeck, 'name' | 'near' | 'about'> & { name: string; near: string; about: string };
+/** A place that is not a game yet */
+export type Planned = Omit<PlannedPlace, 'name'> & { name: string };
 export type Start = NonNullable<PackDeck['starts']>[number];
 export type Deck = PackDeck & { opens?: { to: string; name: string }[]; roads?: { to: string; name: string; what: string }[] };
 export type CampaignStep = Campaign['steps'][number];

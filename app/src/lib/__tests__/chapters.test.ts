@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildIndexes } from '../../data';
-import { basePack } from '../../test/realData';
+import { basePack, francePack } from '../../test/realData';
 import { HANDS_OFF, goalsNow } from '../chapters';
 import { OPEN } from '../growth';
 import { GAPS } from '../light';
@@ -9,7 +9,7 @@ import { CREW_COST, NEW_WISH_COST, NURSERY_GROWS, canDo, countOf, eatenNext, has
 import type { Board, GameState, Move } from '../game';
 import type { Deck } from '../../types';
 
-const { species, symbiosis, decks } = buildIndexes([basePack]);
+const { species, symbiosis, decks } = buildIndexes([basePack, francePack]);
 const seedsOf = (deck: Deck, seeds: string[]) => [...seeds, ...(deck.starts ?? []).flatMap(s => seeds.slice(0, 2).map(seed => `${seed}~${s.id}`))];
 const boards = decks.flatMap(d => seedsOf(d, ['a', 'b', 'c', 'd']).map(seed => longGameIn(d, species, symbiosis, seed)!));
 const wild = decks.flatMap(d => seedsOf(d, ['a', 'b']).map(seed => wildGameIn(d, species, symbiosis, seed)!));

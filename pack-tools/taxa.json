@@ -7342,7 +7342,12 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Great_tit_%28Parus_major%29%2C_Parc_du_Rouge-Cloitre%2C_For%C3%AAt_de_Soignes%2C_Brussels_%2826194636951%29.jpg/960px-Great_tit_%28Parus_major%29%2C_Parc_du_Rouge-Cloitre%2C_For%C3%AAt_de_Soignes%2C_Brussels_%2826194636951%29.jpg",
         "author": "Frank Vassen from Brussels, Belgium"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "nest_boxes": {
+        "title": "Great tit",
+        "url": "https://en.wikipedia.org/wiki/Great_tit",
+        "quote": "they will readily take to nest boxes"
+      }
     },
     {
       "id": "bird_european-green-woodpecker",
@@ -7453,7 +7458,12 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Common_kestrel_falco_tinnunculus.jpg/500px-Common_kestrel_falco_tinnunculus.jpg",
         "author": "Andreas Trepte"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "nest_boxes": {
+        "title": "Faucon crécerelle (Wikipédia)",
+        "url": "https://fr.wikipedia.org/wiki/Faucon_crécerelle",
+        "quote": "Il adopte aussi volontiers les nichoirs."
+      }
     },
     {
       "id": "mammal_wild-boar",
@@ -7606,6 +7616,7 @@
         "en": "Pedunculate Oak",
         "fr": "Chêne pédonculé"
       },
+      "makes_hedge": true,
       "latin_name": "Quercus robur",
       "form": "tree",
       "habitat": [
@@ -7627,6 +7638,7 @@
         "en": "European Beech",
         "fr": "Hêtre commun"
       },
+      "makes_hedge": true,
       "latin_name": "Fagus sylvatica",
       "form": "tree",
       "habitat": [
@@ -7648,6 +7660,7 @@
         "en": "Sweet Chestnut",
         "fr": "Châtaignier"
       },
+      "makes_hedge": true,
       "latin_name": "Castanea sativa",
       "form": "tree",
       "habitat": [
@@ -7669,6 +7682,7 @@
         "en": "Elderberry",
         "fr": "Sureau noir"
       },
+      "makes_hedge": true,
       "latin_name": "Sambucus nigra",
       "form": "shrub",
       "habitat": [
@@ -15825,6 +15839,11 @@
         "en": "Atlantic Salmon",
         "fr": "Saumon atlantique"
       },
+      "clean_gravel": {
+        "title": "Salmo salar (Wikipédia)",
+        "url": "https://fr.wikipedia.org/wiki/Salmo_salar",
+        "quote": "Les œufs pondus à l'automne passent tout l'hiver enfouis dans le gravier, oxygénés par l'eau rapide de la rivière."
+      },
       "latin_name": "Salmo salar",
       "form": "fish",
       "diet": [
@@ -20724,6 +20743,7 @@
         "en": "Hazel",
         "fr": "Noisetier"
       },
+      "makes_hedge": true,
       "latin_name": "Corylus avellana",
       "form": "shrub",
       "ecological_role": "producer",
@@ -20757,6 +20777,7 @@
         "en": "Common Hawthorn",
         "fr": "Aubépine monogyne"
       },
+      "makes_hedge": true,
       "latin_name": "Crataegus monogyna",
       "form": "shrub",
       "ecological_role": "producer",
@@ -20791,6 +20812,7 @@
         "en": "Blackthorn",
         "fr": "Prunellier"
       },
+      "makes_hedge": true,
       "latin_name": "Prunus spinosa",
       "form": "shrub",
       "ecological_role": "producer",
@@ -20825,6 +20847,7 @@
         "en": "European Holly",
         "fr": "Houx"
       },
+      "makes_hedge": true,
       "latin_name": "Ilex aquifolium",
       "form": "tree",
       "ecological_role": "producer",
@@ -20859,6 +20882,7 @@
         "en": "Common Alder",
         "fr": "Aulne glutineux"
       },
+      "holds_banks": true,
       "latin_name": "Alnus glutinosa",
       "form": "tree",
       "ecological_role": "producer",
@@ -20892,6 +20916,7 @@
         "en": "European Ash",
         "fr": "Frêne élevé"
       },
+      "makes_hedge": true,
       "latin_name": "Fraxinus excelsior",
       "form": "tree",
       "ecological_role": "producer",
@@ -20924,6 +20949,7 @@
         "en": "Common Gorse",
         "fr": "Ajonc d'Europe"
       },
+      "makes_hedge": true,
       "latin_name": "Ulex europaeus",
       "form": "shrub",
       "ecological_role": "producer",
@@ -20957,6 +20983,7 @@
         "en": "Common Broom",
         "fr": "Genêt à balais"
       },
+      "makes_hedge": true,
       "latin_name": "Cytisus scoparius",
       "form": "shrub",
       "ecological_role": "producer",
@@ -21279,6 +21306,7 @@
         "en": "Dog Rose",
         "fr": "Églantier"
       },
+      "makes_hedge": true,
       "latin_name": "Rosa canina",
       "form": "shrub",
       "ecological_role": "producer",
@@ -22287,7 +22315,12 @@
         "author": "Martin Mecnarowski (http://www.photomecan.eu/)",
         "source_url": "https://en.wikipedia.org/wiki/Strix_aluco"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "nest_boxes": {
+        "title": "Tawny owl",
+        "url": "https://en.wikipedia.org/wiki/Tawny_owl",
+        "quote": "readily takes to nest boxes"
+      }
     },
     {
       "id": "bird_common-buzzard",
@@ -22464,7 +22497,12 @@
         "author": "Francis Franklin",
         "source_url": "https://en.wikipedia.org/wiki/Cyanistes_caeruleus"
       },
-      "conservation_status": "LC"
+      "conservation_status": "LC",
+      "nest_boxes": {
+        "title": "Eurasian blue tit",
+        "url": "https://en.wikipedia.org/wiki/Eurasian_blue_tit",
+        "quote": "They typically nest in tree holes but readily adapt to using nest boxes when necessary."
+      }
     },
     {
       "id": "bird_great-spotted-woodpecker",
@@ -23165,6 +23203,11 @@
         "en": "Brown Trout",
         "fr": "Truite commune"
       },
+      "clean_gravel": {
+        "title": "Salmo trutta (Wikipédia)",
+        "url": "https://fr.wikipedia.org/wiki/Salmo_trutta",
+        "quote": "la femelle recouvre les œufs de gravier pour les protéger"
+      },
       "latin_name": "Salmo trutta",
       "form": "fish",
       "diet": [
@@ -23271,6 +23314,11 @@
       "common_name": {
         "en": "European Brook Lamprey",
         "fr": "Lamproie de Planer"
+      },
+      "clean_gravel": {
+        "title": "Brook lamprey",
+        "url": "https://en.wikipedia.org/wiki/Brook_lamprey",
+        "quote": "Brook lampreys spawn in spring and summer in shallow areas of streams and sometimes lakes in gravel"
       },
       "latin_name": "Lampetra planeri",
       "form": "fish",
@@ -23651,6 +23699,11 @@
       "common_name": {
         "en": "Freshwater Pearl Mussel",
         "fr": "Mulette perlière"
+      },
+      "clean_gravel": {
+        "title": "Freshwater pearl mussel",
+        "url": "https://en.wikipedia.org/wiki/Freshwater_pearl_mussel",
+        "quote": "if the stream or river bottom becomes clogged with silt, they cannot obtain oxygen and will die"
       },
       "latin_name": "Margaritifera margaritifera",
       "form": "mollusk",
@@ -24466,6 +24519,11 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Operophtera_brumata01.jpg",
         "author": "Wikimedia Commons",
         "source_url": "https://en.wikipedia.org/wiki/Operophtera_brumata"
+      },
+      "outbreaks": {
+        "title": "Phalène brumeuse (Wikipédia)",
+        "url": "https://fr.wikipedia.org/wiki/Phalène_brumeuse",
+        "quote": "la cheimatobie qui peut entièrement défolier certains rameaux"
       }
     },
     {
@@ -24947,6 +25005,123 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Asian_hornet_%28Vespa_velutina%29.jpg",
         "author": "Wikimedia Commons",
         "source_url": "https://en.wikipedia.org/wiki/Vespa_velutina"
+      }
+    },
+    {
+      "id": "plant_cocks-foot",
+      "common_name": {
+        "en": "Cock's-foot",
+        "fr": "Dactyle aggloméré"
+      },
+      "latin_name": "Dactylis glomerata",
+      "form": "grass",
+      "ecological_role": "producer",
+      "functional_description": {
+        "en": "A tall grass in tufts, common in hay meadows and along hedges. Voles and rabbits eat it, and many butterflies raise their caterpillars on it.",
+        "fr": "Grande graminée en touffes, commune dans les prés de fauche et au pied des haies. Campagnols et lapins la mangent, et les chenilles de nombreux papillons en vivent."
+      },
+      "habitat": [
+        "meadow",
+        "grassland",
+        "roadside",
+        "forest_edge"
+      ],
+      "season": [
+        "year_round"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/DactylisGlomerataIreland.JPG",
+        "author": "Notafly2",
+        "source_url": "https://en.wikipedia.org/wiki/Dactylis_glomerata"
+      }
+    },
+    {
+      "id": "plant_yorkshire-fog",
+      "common_name": {
+        "en": "Yorkshire Fog",
+        "fr": "Houlque laineuse"
+      },
+      "latin_name": "Holcus lanatus",
+      "form": "grass",
+      "ecological_role": "producer",
+      "functional_description": {
+        "en": "A soft, grey-green grass, covered in fine hair. It is typical of the damp meadows of the Atlantic coast.",
+        "fr": "Graminée douce, vert-gris, couverte de poils fins. Typique des prairies humides de la façade atlantique."
+      },
+      "habitat": [
+        "wet_meadow",
+        "meadow",
+        "grassland"
+      ],
+      "season": [
+        "year_round"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Holcus_lanatus_Gestreepte_witbol_%282%29.jpg",
+        "author": "Rasbak",
+        "source_url": "https://en.wikipedia.org/wiki/Holcus_lanatus"
+      }
+    },
+    {
+      "id": "butterfly_speckled-wood",
+      "common_name": {
+        "en": "Speckled Wood",
+        "fr": "Tircis"
+      },
+      "latin_name": "Pararge aegeria",
+      "form": "butterfly",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "functional_description": {
+        "en": "A brown butterfly with cream spots that likes half shade, along hedges and wood edges. Its caterpillars eat grasses.",
+        "fr": "Papillon brun taché de crème qui aime la mi-ombre, le long des haies et des lisières. Ses chenilles mangent des graminées."
+      },
+      "habitat": [
+        "woodland",
+        "forest_edge",
+        "garden"
+      ],
+      "season": [
+        "spring",
+        "summer",
+        "fall"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Speckled_wood_butterfly_%28Pararge_aegeria_tircis%29_male_2.jpg",
+        "author": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Pararge_aegeria"
+      }
+    },
+    {
+      "id": "butterfly_meadow-brown",
+      "common_name": {
+        "en": "Meadow Brown",
+        "fr": "Myrtil"
+      },
+      "latin_name": "Maniola jurtina",
+      "form": "butterfly",
+      "diet": [
+        "herbivore"
+      ],
+      "ecological_role": "herbivore",
+      "functional_description": {
+        "en": "One of the most common butterflies of hay meadows in summer. Its caterpillars live on grasses and spend the winter near the ground.",
+        "fr": "L'un des papillons les plus communs des prés en été. Ses chenilles vivent de graminées et passent l'hiver au ras du sol."
+      },
+      "habitat": [
+        "meadow",
+        "grassland",
+        "forest_edge"
+      ],
+      "season": [
+        "summer"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Meadow_brown_butterfly_%28Maniola_jurtina%29_female.jpg",
+        "author": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Maniola_jurtina"
       }
     }
   ]

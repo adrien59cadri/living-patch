@@ -2,7 +2,7 @@
  * What is real behind each part of the game, for those who want to know. Every fact has a source that was
  * checked, and every lesson says what the game makes up. Shown only when asked for.
  */
-export type LessonId = 'deer' | 'invasive' | 'pest' | 'runaway' | 'flood' | 'drought' | 'dam_break' | 'dry_year' | 'blight' | 'volunteers' | 'neighbors' | 'patches' | 'open_stream' | 'corridor' | 'meadow' | 'light' | 'pond' | 'dam' | 'boxes' | 'keystone' | 'foodweb';
+export type LessonId = 'deer' | 'invasive' | 'pest' | 'runaway' | 'flood' | 'drought' | 'dam_break' | 'dry_year' | 'runoff' | 'blight' | 'volunteers' | 'neighbors' | 'patches' | 'open_stream' | 'corridor' | 'meadow' | 'light' | 'pond' | 'dam' | 'boxes' | 'keystone' | 'foodweb';
 
 export interface Lesson {
   icon: string;
@@ -99,10 +99,29 @@ export const LESSONS: Record<LessonId, Lesson> = {
       { title: 'Pennsylvania DCNR: streamside buffers', url: 'https://www.dcnr.pa.gov/GoodNatured/Pages/Article.aspx?post=79' },
     ],
   },
+  runoff: {
+    icon: '🟤',
+    title: 'Hedges and clear rivers',
+    real: [
+      'Hedges in Brittany often stand on banks of earth. They slow the rain that runs off the fields and catch the soil it carries.',
+      'More than 40,000 km of them were torn out in Brittany when fields were made bigger after the war.',
+      'Soil that reaches a stream settles between the stones. Young pearl mussels then get no oxygen and die. Salmon and trout bury their eggs in the same clean gravel.',
+      'Hedges also keep water in the land. One guide for farmers says a metre of hedge can hold 7,000 litres of rain.',
+      'Bats such as the greater horseshoe bat follow hedges on their way to feed.',
+    ],
+    game: 'How many kinds of trees and shrubs join up the hedges is a game rule. A real hedge works by where it stands: across the slope, and without gaps. It does little against very big floods, and on granite its effect may be smaller. Mud also comes from other places than fields.',
+    sources: [
+      { title: 'Eau & Rivières de Bretagne: Le bocage (in French)', url: 'https://bretagne-environnement.fr/sites/default/files/imports/Brochure/bocage.pdf' },
+      { title: 'Le bocage en Bretagne, 2018 (in French)', url: 'https://bretagne-environnement.fr/sites/default/files/imports/dossier_le_bocage_en_bretagne_2018_web.pdf' },
+      { title: 'Merot, 1999: hedges and water in Brittany', url: 'https://hal.science/hal-00885959' },
+      { title: 'Eau & Rivières de Bretagne: hedges for farmers (in French)', url: 'https://eau-et-rivieres.org/sites/erb.fr/files/pdf/22/Livret%20bocage%20OFB%20agriculteurs%20A4.pdf' },
+      { title: 'Wikipedia: freshwater pearl mussel', url: 'https://en.wikipedia.org/wiki/Freshwater_pearl_mussel' },
+    ],
+  },
   drought: {
     icon: '☀️',
-    title: 'Drought near Philadelphia',
-    real: ['It happens here: southeastern Pennsylvania was under a drought watch in autumn 2024.', 'Plants that only grow on wet ground have the most to lose.'],
+    title: 'Drought',
+    real: ['It happens near Philadelphia too: southeastern Pennsylvania was under a drought watch in autumn 2024.', 'Plants that only grow on wet ground have the most to lose.'],
     game: 'A real drought harms more than wetland plants, and not all of them. Here it goes by where each plant grows.',
     sources: [{ title: 'National Weather Service: drought statement, November 2024', url: 'https://www.weather.gov/media/phi/DGT/DGT_PHI_11012024.pdf' }],
   },

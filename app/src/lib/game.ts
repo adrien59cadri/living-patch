@@ -88,6 +88,8 @@ export const CULL_SIZE = 2;
 export const PROTECT_COST = 3;
 /** This many kinds of bank-holding trees and shrubs make a living bank, which stops any flood */
 export const LIVING_BANK = 3;
+/** This many kinds of hedge trees and shrubs join up the hedges, which stops any muddy runoff */
+export const HEDGE_KINDS = 7;
 /** A wall of piled brush keeps deer off every plant for this many turns, then rots */
 export const WALL_COST = 4;
 export const WALL_TURNS = 4;
@@ -650,9 +652,10 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   const isBehindDam = land === 'beaver_pond';
   const isField = land === 'old_field';
   const isShady = land === 'shady_woods';
+  const isHedged = land === 'hedgerows';
   const setting = settingById(land);
   // A long game behind a dam begins with what sets it apart
-  const setback = situation?.setback ? SETBACKS[situation.setback] : isBehindDam && isLong ? SETBACKS.dam_break : SETBACKS[possible[day === null ? Math.floor(random() * possible.length) : Math.floor(day / lands.length) % possible.length]];
+  const setback = situation?.setback ? SETBACKS[situation.setback] : isBehindDam && isLong ? SETBACKS.dam_break : isHedged && isLong ? SETBACKS.runoff : SETBACKS[possible[day === null ? Math.floor(random() * possible.length) : Math.floor(day / lands.length) % possible.length]];
   const between = ([first, last]: readonly [number, number]) => first + Math.floor(random() * (last - first + 1));
   const arrivals = INVADERS_ARRIVE.map(between);
   const setbackStrikes = between(SETBACK_STRIKES);
@@ -773,6 +776,15 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   }
   // The first chapter asks for these, so there are enough to choose from
   if (situation?.goal === 'bank') knownFirst([...plants].filter(id => byId.get(id)!.holds_banks)).slice(0, LIVING_BANK + 2).forEach(choose);
+  // Enough to choose from to join up the hedges, and all there is of what needs clean gravel, with what it lives on
+  if (isHedged) {
+    knownFirst([...plants].filter(id => byId.get(id)!.makes_hedge)).slice(0, HEDGE_KINDS + 2).forEach(choose);
+    if (isLong) [...needs.keys()].filter(id => depth.has(id) && byId.get(id)!.clean_gravel).forEach(choose);
+    // More than one grass, as so much lives on it, and something to hunt what would run wild
+    knownFirst([...plants].filter(id => byId.get(id)!.form === 'grass' && byId.get(id)!.habitat?.includes('meadow'))).slice(0, 2).forEach(choose);
+    const wild = new Set(available.filter(x => x.outbreaks && depth.has(x.id)).map(x => x.id));
+    knownFirst([...new Set(symbiosis.filter(x => x.verb === 'eats' && x.strength !== 'incidental' && x.targets.some(t => wild.has(t)) && depth.has(x.source)).map(x => x.source))]).slice(0, 3).forEach(choose);
+  }
   const isHit = (id: string) => !!setback.hits?.(byId.get(id)!);
   knownFirst([...plants].filter(isHit)).slice(0, 3).forEach(choose);
   knownFirst([...plants].filter(id => damagedByDeer(id))).slice(0, 4).forEach(choose);
@@ -881,9 +893,9 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     }
     return coming;
   };
-  const pondLife = isLong && version >= 3 && !isBehindDam && !isField && !isShady ? waitingFor(livesInPond) : [];
+  const pondLife = isLong && version >= 3 && !isBehindDam && !isField && !isShady && !isHedged ? waitingFor(livesInPond) : [];
   // A tidal marsh has no creek to dam
-  const canDam = isLong && version >= 5 && land !== 'marsh' && !isBehindDam && !isField && !isShady;
+  const canDam = isLong && version >= 5 && land !== 'marsh' && !isBehindDam && !isField && !isShady && !isHedged;
   const wetLife = canDam ? waitingFor(likesWetGround) : [];
   // Enough to choose from for a living bank, which the second chapter asks for
   const holdsBank = (id: string) => !!byId.get(id)!.holds_banks;
@@ -909,8 +921,9 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   }
 
   const eats = new Map<string, string[]>();
-  for (const { source, targets, verb } of symbiosis) {
-    if (!WEARING_VERBS.has(verb) || !needs.has(source) || !chosen.has(source)) continue;
+  for (const { source, targets, verb, takes } of symbiosis) {
+    // Droppings are not a bite out of whoever left them
+    if (takes?.every(part => part === 'droppings') || !WEARING_VERBS.has(verb) || !needs.has(source) || !chosen.has(source)) continue;
     eats.set(source, [...new Set([...(eats.get(source) ?? []), ...targets.filter(t => chosen.has(t))])]);
   }
 
@@ -920,7 +933,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   // Every link is worked out by now, so what waits for a later chapter is only a matter of when it is dealt
   const split = isLong && version >= 7 ? chaptersOf({
     setting, speciesById: byId, needs, eats, hunters, start, comers, hasNeighbors: nextDoor.length > 0 && comers.length > 0, deck, pondLife, wetLife, spareBank,
-    pestEaters: coming.flatMap(i => (i.pest ? [i.pest.eatenBy] : [])), skipsWater: isBehindDam || isField || isShady || land === 'marsh',
+    pestEaters: coming.flatMap(i => (i.pest ? [i.pest.eatenBy] : [])), skipsWater: isBehindDam || isField || isShady || isHedged || land === 'marsh',
     hasAllFour: version >= 8,
     situation, laterPlants, holdsPlants: version >= 14, handsOff: version >= 14 ? HANDS_OFF : HANDS_OFF_BEFORE,
     isBest: id => (isBehindDam ? atHomeAt(byId.get(id)!, POND, true) : atHome(id)),
@@ -945,9 +958,8 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     ...(canDam && { wetLife }),
     ...(isLong && version >= 4 && { takesBox: [...chosen].filter(id => byId.get(id)!.nest_boxes) }),
     ...(isLong && { isLong, setbacks: [
-      ...possible.map(id => SETBACKS[id]).sort((a, b) => Number(b === setback) - Number(a === setback)),
-      ...(longOnly && version >= longOnly.rules ? longOnly.setbacks.map(id => SETBACKS[id]) : []),
-    ] }),
+      ...possible, ...(longOnly && version >= longOnly.rules ? longOnly.setbacks : []),
+    ].map(id => SETBACKS[id]).sort((a, b) => Number(b === setback) - Number(a === setback)) }),
     speciesById: byId,
     needs: new Map([...needs].filter(([id]) => chosen.has(id)).map(([id, own]) => [
       // Pond life goes last, as the first is what a card names
@@ -1350,7 +1362,7 @@ export const settledBy = (board: Board, state: GameState, id: string): string[] 
 
 /** The animals that leave first when the coming setback strikes. None where the land itself holds it off */
 export function firstToLeave(board: Board, state: Pick<GameState, 'patch' | 'long'>, { id }: Setback): string[] {
-  if (id === 'flood' && hasLivingBank(board, state.patch) || id === 'blight' && isMixed(board, state.patch)) return [];
+  if (isHeldByPlants(board, state.patch, id) || id === 'blight' && isMixed(board, state.patch)) return [];
   return state.patch.filter(a => risksOf(board, state, a).length > 0);
 }
 
@@ -1619,11 +1631,17 @@ function mostUsedPlant(board: Board, patch: string[]): string | null {
 export const bankOf = (board: Board, patch: string[]) => patch.filter(id => board.speciesById.get(id)!.holds_banks);
 /** True when enough of them stand together to stop a flood */
 export const hasLivingBank = (board: Board, patch: string[]) => bankOf(board, patch).length >= LIVING_BANK;
+/** The trees and shrubs of country hedges here */
+export const hedgeOf = (board: Board, patch: string[]) => patch.filter(id => board.speciesById.get(id)!.makes_hedge);
+export const hasHedges = (board: Board, patch: string[]) => hedgeOf(board, patch).length >= HEDGE_KINDS;
+/** What grows here stops this setback by itself, with nothing built */
+export const isHeldByPlants = (board: Board, patch: string[], id: SetbackId) =>
+  (id === 'flood' && hasLivingBank(board, patch)) || ((id === 'runoff' || (id === 'drought' && board.setting.id === 'hedgerows')) && hasHedges(board, patch));
 export const isWalled = (state: GameState) => state.turn < state.wallUntil;
 
 /** The plants the setback would take from this patch, if nothing is done to stop it. */
 export function plantsAtRisk(board: Board, patch: string[], { id, hits, hitsAnimals } = board.setback): string[] {
-  if (id === 'flood' && hasLivingBank(board, patch)) return [];
+  if (isHeldByPlants(board, patch, id)) return [];
   if (id === 'blight' && isMixed(board, patch)) return [];
   if (hits) return patch.filter(id => (hitsAnimals || isPlant(board.speciesById.get(id)!)) && hits(board.speciesById.get(id)!));
   const plant = mostUsedPlant(board, patch);
@@ -1637,7 +1655,7 @@ export const isExposed = (board: Board, state: GameState) => state.turn < setbac
 export function wouldBeHit(board: Board, state: GameState, id: string): boolean {
   const species = board.speciesById.get(id)!;
   const { setback } = setbackOf(board, state);
-  if (setback.id === 'flood' && hasLivingBank(board, state.patch)) return false;
+  if (isHeldByPlants(board, state.patch, setback.id)) return false;
   return isExposed(board, state) && (isPlant(species) || !!setback.hitsAnimals) && !!setback.hits?.(species);
 }
 
@@ -1678,7 +1696,7 @@ export function priceOf(board: Board, state: GameState, move: Move): number | nu
     case 'volunteer': return state.volunteers < MOST_VOLUNTEERS ? VOLUNTEER_COST + state.volunteers * VOLUNTEER_COST_RISES : null;
     case 'protect': {
       const { id, protect } = setbackOf(board, state).setback;
-      const isDone = id === 'flood' && hasLivingBank(board, state.patch);
+      const isDone = isHeldByPlants(board, state.patch, id);
       return protect && !isDone && isExposed(board, state) ? (isLasting(board) ? LASTING_COST : PROTECT_COST) : null;
     }
     case 'pond': return state.long?.wentOn && !state.long.hasPond && board.pondLife!.length > 0 ? pondCost(board) : null;
@@ -2242,6 +2260,9 @@ function endTurn(board: Board, state: GameState): GameState {
   const { setback, strikes } = setbackOf(board, state);
   if (next.turn === strikes && setback.id === 'flood' && !next.isProtected && hasLivingBank(board, next.patch)) {
     next.news = [...next.news, 'The roots of your living bank held, so the flood washed nothing away.'];
+  }
+  if (next.turn === strikes && setback.id !== 'flood' && !next.isProtected && isHeldByPlants(board, next.patch, setback.id)) {
+    next.news = [...next.news, setback.id === 'drought' ? 'Your hedges kept rain in the soil, so the drought did no harm.' : 'Your hedges held back the soil, so the stream stayed clear.'];
   }
   if (next.turn === strikes && setback.id === 'dry_year') {
     next = driveOut(board, next, setback);

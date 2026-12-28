@@ -72,4 +72,11 @@ export const SETBACKS: Record<SetbackId, Setback> = {
     // What it takes depends on how many beavers there are: see setbackOf
     hits: () => false, hitsAnimals: true,
   },
+  runoff: {
+    id: 'runoff', name: 'Muddy runoff', icon: '🟤',
+    does: 'washes soil off the fields into the stream, and buries clean gravel',
+    risk: 'Mud in the stream would drive it out', took: 'left when mud buried the gravel it needs',
+    hits: s => !!s.clean_gravel, hitsAnimals: true,
+    protect: { label: 'Sow a grass strip by the stream', done: 'A strip of grass catches the mud, so the runoff will do no harm.' },
+  },
 };

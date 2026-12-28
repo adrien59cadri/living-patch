@@ -1,12 +1,12 @@
 # Places in France
 
-A map of France like the one around Philadelphia. **For review: the data for the first two places is in the app, and no game or map is built yet.** Checked December 2026.
+A map of France like the one around Philadelphia. **The map and the first game, the Élorn valley near Brest, are built. "Add the map of France" on the map of places shows them. The Loire has its data, and the other four are not researched.** Checked December 2026.
 
 ## The places
 
 | | Place | What the player would do that is new | State |
 |---|---|---|---|
-| 1 | **Brest countryside**: hedge banks, heath, and the Élorn down to the bay | **Join up the hedges.** Animals only cross where a hedge leads, and the river needs clean gravel for salmon and pearl mussels | Species and links ready to review |
+| 1 | **Brest countryside**: hedge banks, heath, and the Élorn down to the bay | **Join up the hedges.** Animals only cross where a hedge leads, and the river needs clean gravel for salmon and pearl mussels | **Game built** (deck `elorn`) |
 | 2 | **Loire and Cher**: a wide, wild river with bare sandbanks | **Leave the river room.** Floods wipe the sand clean for terns, and without them willows close it in | Species and links ready to review |
 | 3 | **Nord and Pas-de-Calais**: old mining land, dunes, and the marshes of Saint-Omer | Start from bare spoil heaps | Not researched |
 | 4 | **Écrins**: high mountain | Live by altitude, with a short summer | Not researched |
@@ -15,7 +15,21 @@ A map of France like the one around Philadelphia. **For review: the data for the
 
 The lines of the map would be **journeys that animals make**: storks, swallows and ospreys flying north and south, and eels, salmon and lampreys swimming up from the sea.
 
-## Species: 156 in the French guide
+## How the Élorn valley plays
+
+- The land is fields between hedges, with a stream. It has no pond and no dam.
+- **Muddy runoff** is its own danger, in long games only: rain washes soil into the stream and drives out salmon, trout, brook lampreys and pearl mussels.
+- **Seven kinds of hedge trees and shrubs** join up the hedges. That stops the mud, and a drought too. A grass strip can be bought instead.
+- Chapters: Take root, Join up the hedges, A clean river, Let it go. Pearl mussels come last, as their young ride on salmon and trout.
+- "Animals only cross where a hedge leads" is not built: it needs a map inside the patch.
+- Left out: the beaver (its willows and poplars are only on the Loire list), and the coypu, crayfish, mink and hornet, which the game has no part for yet.
+- Seven kinds is a game rule. The sources say hedges slow water and catch soil, less so in big floods, but give no such number.
+
+Sources: [Eau & Rivières de Bretagne and OFB, hedges for farmers](https://eau-et-rivieres.org/sites/erb.fr/files/pdf/22/Livret%20bocage%20OFB%20agriculteurs%20A4.pdf), [Le bocage en Bretagne, 2018](https://bretagne-environnement.fr/sites/default/files/imports/dossier_le_bocage_en_bretagne_2018_web.pdf), [Eau & Rivières de Bretagne, Le bocage](https://bretagne-environnement.fr/sites/default/files/imports/Brochure/bocage.pdf), [OFB on hedge banks](https://ofb.gouv.fr/node/373).
+
+## Species: 163 in the French guide
+
+Added for the game, so that hunters have prey that can live here: cock's-foot, Yorkshire fog, soft rush, green algae, midges, speckled wood and meadow brown, with 40 links. They are not in the lists below, which were made for the first review with 156 species.
 
 129 for Brest and 147 for the Loire, most of them shared. It was 23 species before. Names and descriptions are in both languages.
 

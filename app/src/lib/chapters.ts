@@ -2,7 +2,7 @@ import { VOLES_HOLD, isOpenLife } from './growth';
 import { isFloorPlant } from './light';
 import type { Species, Start } from '../types';
 import {
-  BEAVERS_DAM, KEYSTONE_LINKS, LIVING_BANK, PILLAR_LINKS, THRIVING_AT, bankOf, damBuilders, floorPlants, isThreatened, isThriving, isWet, likesWetGround, pillarsOf, setbackOf,
+  BEAVERS_DAM, HEDGE_KINDS, KEYSTONE_LINKS, LIVING_BANK, PILLAR_LINKS, THRIVING_AT, bankOf, damBuilders, floorPlants, hedgeOf, isThreatened, isThriving, isWet, likesWetGround, pillarsOf, setbackOf,
 } from './game';
 import type { Board, GameState, Need } from './game';
 import { belongsIn, onlyIn, settingById } from './settings';
@@ -22,6 +22,10 @@ export type ChapterGoal =
   | { kind: 'water' }
   | { kind: 'water_life'; count: number }
   | { kind: 'bank' }
+  /** Enough kinds of hedge trees and shrubs to join up the hedges */
+  | { kind: 'hedges' }
+  /** Kinds that need clean gravel in the stream */
+  | { kind: 'gravel'; count: number }
   | { kind: 'top_hunters'; count: number }
   /** Turns without an invader */
   | { kind: 'clear'; turns: number }
@@ -82,6 +86,7 @@ const FIRST_FLOOR = 8;
 const SECOND_FLOOR = 16;
 const PILLARS = 25;
 const RARE = 3;
+const GRAVEL = 3;
 const THRIVING = 8;
 export const HANDS_OFF = 5;
 /** In games begun before rules 14 */
@@ -173,9 +178,12 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
     const some = answer.filter(id => early.includes(id));
     if (some.length > 0 && some.every(id => top.has(id))) top.delete(some[0]);
   }
-  const later = withThoseRelying(new Set([...water, ...top]));
+  // Between hedges, one of those that need clean gravel can come early, to show what mud does. The others wait for the river chapter
+  const feeding = (id: string) => (eats.get(id) ?? []).length;
+  const river = setting.id === 'hedgerows' ? withThoseRelying(new Set(early.filter(id => speciesById.get(id)!.clean_gravel).sort((a, b) => feeding(b) - feeding(a) || (a < b ? -1 : 1)).slice(1))) : new Set<string>();
+  const later = withThoseRelying(new Set([...water, ...top, ...river]));
   const inWater = deck.filter(id => water.has(id));
-  const atTheTop = deck.filter(id => later.has(id) && !water.has(id));
+  const atTheTop = deck.filter(id => later.has(id) && !water.has(id) && !river.has(id));
   const dealtFirst = deck.filter(id => !later.has(id));
   const held = new Set<string>();
   if (dealt.holdsPlants) {
@@ -198,6 +206,8 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
   const withBackup = animals.filter(id => hasBackup(needs.get(id)!, reach)).length;
   const upTo = (most: number, supply: number) => Math.min(most, Math.floor(supply * REACHABLE));
   const isWood = setting.id === 'shady_woods';
+  const isHedged = setting.id === 'hedgerows';
+  const gravel = all.filter(id => speciesById.get(id)!.clean_gravel).length;
   const isFloor = (id: string) => isFloorPlant(speciesById.get(id)!);
   const isGrassland = (id: string) => !needs.has(id) && isOpenLife(speciesById.get(id)!);
   /** What only this start asks for, in place of animals with a second food */
@@ -244,6 +254,13 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
       goals: [hunterGoal, { kind: 'open', turns: OPEN_TURNS }, { kind: 'calm', turns: SECOND_CALM }],
       brings: [...atTheTop, ...heldPlants], opens: ['mowing a third each year', 'a yearly hunt', 'trained volunteers'],
     }
+    : isHedged
+    ? {
+      name: 'Join up the hedges', icon: '🌳',
+      job: 'Rain washes soil off bare fields into the stream. Plant hedges to hold it back, and hunters will follow their prey along them.',
+      goals: [{ kind: 'hedges' }, hunterGoal, { kind: 'calm', turns: SECOND_CALM }],
+      brings: [...atTheTop, ...heldPlants], opens: ['a yearly hunt', 'trained volunteers'],
+    }
     : skipsWater
     ? {
       name: 'Bring back the hunters', icon: '🦉',
@@ -260,13 +277,13 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
   const open: Chapter = { name: 'Your own way', icon: '🌳', job: '', goals: [], brings: skipsWater || dealt.hasAllFour ? [] : atTheTop, opens: [] };
   const rare = upTo(RARE, all.filter(dealt.isRare).length);
   const whole: Chapter = {
-    name: 'Make it whole', icon: '🦅',
-    job: skipsWater ? 'Tie the patch together, so that a bad turn costs no animal.' : 'Bring back the hunters at the top, and tie the patch together, so that a bad turn costs no animal.',
+    name: isHedged ? 'A clean river' : 'Make it whole', icon: isHedged ? '🐟' : '🦅',
+    job: isHedged ? 'Bring back what needs clean gravel. Pearl mussels are last: their young ride on salmon and trout.' : skipsWater ? 'Tie the patch together, so that a bad turn costs no animal.' : 'Bring back the hunters at the top, and tie the patch together, so that a bad turn costs no animal.',
     goals: [
-      !skipsWater && hunterGoal.count > 0 ? hunterGoal : rare > 1 ? { kind: 'rare', count: rare } : { kind: 'thriving', count: upTo(THRIVING, animals.length) },
+      isHedged && gravel > 1 ? { kind: 'gravel', count: Math.min(GRAVEL, gravel - 1) } : !skipsWater && hunterGoal.count > 0 ? hunterGoal : rare > 1 ? { kind: 'rare', count: rare } : { kind: 'thriving', count: upTo(THRIVING, animals.length) },
       { kind: 'pillars', count: upTo(PILLARS, dealt.pillarsAmong(all)) }, { kind: 'storm' },
     ],
-    brings: [...(skipsWater ? [] : atTheTop), ...dealt.laterPlants], opens: ['a deer fence', 'a plant nursery'],
+    brings: [...(skipsWater ? [] : atTheTop), ...river, ...dealt.laterPlants], opens: ['a deer fence', 'a plant nursery'],
   };
   const letGo: Chapter = {
     name: 'Let it go', icon: '🍃',
@@ -325,7 +342,9 @@ export function goalsNow(board: Board, state: GameState): Progress[] {
       case 'water': return { met: !!long.hasPond || isWet(state), text: 'Water on the land', progress: long.hasPond || isWet(state) ? 'Done' : 'Not yet', help: `Dig a pond, or dam the creek. ${BEAVERS_DAM} beavers dam it by themselves.` };
       case 'water_life': return count(`${goal.count} kinds of water life`, here(board.waterLife!), goal.count, 'Fish, frogs, water plants, and whatever else lives in water or on wet ground.');
       case 'bank': return count(`${LIVING_BANK} trees or shrubs that hold the bank`, bankOf(board, state.patch).length, LIVING_BANK, 'Their roots hold the soil when it floods. Their cards say so.');
-      case 'top_hunters': return count(`${goal.count} hunters that nothing here hunts`, here(board.topHunters!), goal.count, 'Such as hawks, owls and coyotes. Each needs prey to live on.');
+      case 'hedges': return count(`${HEDGE_KINDS} kinds of hedge trees and shrubs`, hedgeOf(board, state.patch).length, HEDGE_KINDS, 'Such as oak, hazel, hawthorn and gorse. Their cards say so. Together they stop muddy runoff.');
+      case 'gravel': return count(`${goal.count} kinds that need clean gravel`, state.patch.filter(id => board.speciesById.get(id)!.clean_gravel).length, goal.count, 'Salmon, trout, brook lampreys and pearl mussels. Mud in the stream drives them out.');
+      case 'top_hunters': return count(`${goal.count} hunters that nothing here hunts`, here(board.topHunters!), goal.count, 'Such as hawks, owls and foxes. Each needs prey to live on.');
       case 'clear': return count(`${goal.turns} turns without an invader`, state.turn - Math.max(long.lastInvader ?? 0, long.began ?? 0), goal.turns, 'Pull invaders out as soon as they come, and plant natives in their place.');
       case 'pillars': return count(`${goal.count} pillars`, pillarsOf(board, state.patch).size, goal.count, `Species with ${PILLAR_LINKS} links or more in your patch, or ${KEYSTONE_LINKS} for a keystone. They have a green 🔗.`);
       case 'storm': {
@@ -372,6 +391,8 @@ export function helpsGoal(board: Board, state: GameState, id: string): boolean {
       case 'top_hunters': return board.topHunters!.includes(id);
       case 'water_life': return board.waterLife!.includes(id);
       case 'bank': return !!species.holds_banks;
+      case 'hedges': return !!species.makes_hedge;
+      case 'gravel': return !!species.clean_gravel;
       case 'rare': return isThreatened(species);
       case 'settle_water': return !!species.builds_dams;
       case 'open': return !!species.eats_seedlings;

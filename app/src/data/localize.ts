@@ -4,11 +4,13 @@
  */
 import type { BundledPack, CommonName, Interaction, Text } from '../../../pack-tools/lib/schema';
 import type { Language } from '../../../pack-tools/lib/vocabulary';
-import type { Occurrence, Relation, Taxon } from '../types';
+import type { Occurrence, PackDeck, Planned, Relation, Taxon } from '../types';
 
 export interface LocalPack {
   taxa: Taxon[];
-  data: Omit<BundledPack['data'], 'occurrences' | 'taxonomic_groups' | 'interactions' | 'relations'> & {
+  data: Omit<BundledPack['data'], 'occurrences' | 'taxonomic_groups' | 'interactions' | 'relations' | 'decks' | 'planned'> & {
+    decks: PackDeck[];
+    planned: Planned[];
     occurrences: Occurrence[];
     taxonomic_groups: { id: string; label: string; common_traits: string; region: string }[];
     interactions: (Omit<Interaction, 'notes'> & { notes: string })[];
@@ -50,6 +52,8 @@ export function localizePack({ taxa, data }: BundledPack, language: Language): L
       })),
       taxonomic_groups: data.taxonomic_groups.map(g => ({ id: g.id, region: g.region, label: say(g.label), common_traits: say(g.common_traits) })),
       interactions: data.interactions.map(i => ({ ...i, notes: say(i.notes) })),
+      decks: data.decks.map(d => ({ ...d, name: say(d.name), near: say(d.near), about: say(d.about) })),
+      planned: (data.planned ?? []).map(p => ({ ...p, name: say(p.name) })),
       relations: data.relations.map(r => ({ ...r, notes: say(r.notes) })),
     },
   };

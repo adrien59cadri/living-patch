@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDataset } from '../hooks/useDataset';
+import { usePacksStore } from '../stores/packs';
 import { getCommonName } from '../lib/labels';
 import { CORRIDOR_COST, LONG_RULES, MOST_SEEDS, OPEN_COST, SHARE_COST, canHelp, isOver } from '../lib/game';
 import type { Help } from '../lib/game';
@@ -13,11 +14,14 @@ import { listed } from '../lib/points';
 import { TREE, learnText, learnedIn } from '../lib/tree';
 import type { LearnId, WorldMove } from '../lib/tree';
 import { settingById } from '../lib/settings';
+import { REGIONS } from '../../../pack-tools/lib/vocabulary';
 import type { Way } from '../../../pack-tools/lib/vocabulary';
 import type { Deck, Line, Path, Species, Start } from '../types';
 
 /** One for each line, in the order of the pack. The name of a line is always next to its color */
 const COLORS = ['#0f766e', '#b45309', '#6d28d9', '#be185d'];
+/** The pack that holds the places in France */
+const FRANCE = 'france-base';
 const COLUMN = 110;
 const ROW = 105;
 const EDGE = { x: 52, y: 26, below: 72 };
@@ -27,7 +31,7 @@ const BY: Record<Way, string> = { stream: 'up and down the stream', air: 'throug
 
 const WAY_ICON: Record<Way, string> = { stream: '🐟', air: '🐦', birds: '🦆', water: '💧', land: '🐾' };
 
-const at = ({ map_spot: [column, row] }: Deck) => ({ x: EDGE.x + column * COLUMN, y: EDGE.y + row * ROW });
+const at = ({ map_spot: [column, row] }: Pick<Deck, 'map_spot'>) => ({ x: EDGE.x + column * COLUMN, y: EDGE.y + row * ROW });
 
 /** Halfway along the track, on its longest straight piece, clear of the names under the stops */
 function middleOf(from: { x: number; y: number }, to: { x: number; y: number }) {
@@ -148,7 +152,8 @@ function StartOver({ names, hasOpened, onClear }: { names: string[]; hasOpened: 
 
 /** Every place to play, drawn like a metro map. Any stop can be played, in any order */
 export default function MapPage() {
-  const { species, symbiosis, decks, paths: drawn, lines, speciesById } = useDataset();
+  const { species, symbiosis, decks, paths: drawn, lines: allLines, planned: allPlanned, speciesById } = useDataset();
+  const { togglePack, loadingPackIds } = usePacksStore();
   const navigate = useNavigate();
   const [picked, setPicked] = useState(readPlace);
   const [cleared, setCleared] = useState(0);
@@ -180,13 +185,19 @@ export default function MapPage() {
   const place = decks.find(d => d.id === picked) ?? decks[0];
   if (!place) return <p className="py-8 text-center text-sm text-stone-500">There is no place to play yet. Turn on the 0-base pack in Settings.</p>;
 
-  const width = EDGE.x * 2 + Math.max(...decks.map(d => d.map_spot[0])) * COLUMN;
-  const height = EDGE.y + EDGE.below + Math.max(...decks.map(d => d.map_spot[1])) * ROW;
+  // One map for each region. The place that is picked says which is open
+  const regions = [...new Set(decks.map(d => d.region))];
+  const here = decks.filter(d => d.region === place.region);
+  const planned = allPlanned.filter(p => p.region === place.region);
+  const lines = allLines.filter(l => l.stops.every(id => here.some(d => d.id === id)));
+  const spots = [...here, ...planned].map(d => d.map_spot);
+  const width = EDGE.x * 2 + Math.max(...spots.map(([column]) => column)) * COLUMN;
+  const height = EDGE.y + EDGE.below + Math.max(...spots.map(([, row]) => row)) * ROW;
   const deckOf = (id: string) => decks.find(d => d.id === id)!;
   const color = (line: Line) => COLORS[lines.indexOf(line) % COLORS.length];
   const iconOf = (deck: Deck) => (deck.lands.length > 1 ? '🌳' : settingById(deck.lands[0].land).icon);
   const names = (ids: string[]) => listed(ids.map(id => getCommonName(speciesById.get(id)?.common_name) || id), Infinity);
-  const tracks = paths.filter(p => p.between.every(id => decks.some(d => d.id === id)));
+  const tracks = paths.filter(p => p.between.every(id => here.some(d => d.id === id)));
   const started = [...new Set(startedLong().map(shelf => shelf.replace('/wild', '')))].flatMap(id => decks.find(d => d.id === id)?.name ?? []);
   /** Both directions of one way: what could cross, and what the player's patches would send now */
   const between = (path: Path, [a, b]: Deck[]) => (
@@ -234,7 +245,23 @@ export default function MapPage() {
     <div className="space-y-4 text-sm text-stone-700">
       <div>
         <h1 className="text-2xl font-bold text-stone-800">Map of places</h1>
-        <p className="mt-1">Tap a place to play there, in any order. You care for the land and animals come by themselves, also from your other patches along the lines. It is drawn like a metro map, so distances are not real.</p>
+        <p className="mt-1">Tap a place to play there, in any order. You care for the land and animals come by themselves{lines.length > 0 && ', also from your other patches along the lines'}. It is drawn like a metro map, so distances are not real.</p>
+        {regions.length > 1 ? (
+          <div role="group" aria-label="Which map" className="mt-3 flex flex-wrap gap-2">
+            {regions.map(region => (
+              <button
+                key={region}
+                aria-pressed={region === place.region}
+                onClick={() => { setPicked(decks.find(d => d.region === region)!.id); setBegins(null); setWay(null); }}
+                className={`rounded-full border px-3 py-1.5 font-medium ${region === place.region ? 'border-emerald-700 bg-emerald-700 text-white' : 'border-stone-400 bg-white text-stone-800'}`}
+              >{REGIONS[region].label}</button>
+            ))}
+          </div>
+        ) : (
+          <button onClick={() => { void togglePack(FRANCE); }} disabled={loadingPackIds.includes(FRANCE)} className={`${ACTION_STYLE} mt-3 px-3 py-2`}>
+            {loadingPackIds.includes(FRANCE) ? 'Adding France…' : 'Add the map of France'}
+          </button>
+        )}
       </div>
 
       <div className="rounded-lg border border-stone-200 bg-white p-2">
@@ -253,7 +280,17 @@ export default function MapPage() {
               );
             })}
           </svg>
-          {decks.map(deck => {
+          {planned.map(({ name, icon, ...spot }) => {
+            const { x, y } = at(spot);
+            return (
+              <div key={name} className="absolute flex w-[6.5rem] -translate-x-1/2 flex-col items-center text-center" style={{ left: `${(100 * x) / width}%`, top: `${(100 * (y - 19)) / height}%` }}>
+                <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-dashed border-stone-400 bg-stone-50 text-lg opacity-60">{icon}</span>
+                <span className="mt-0.5 whitespace-nowrap px-1 text-xs leading-tight text-stone-600">{name}</span>
+                <span className="px-1 text-[0.6875rem] leading-tight text-stone-600">Planned</span>
+              </div>
+            );
+          })}
+          {here.map(deck => {
             const { x, y } = at(deck);
             const isPicked = way ? way.between.includes(deck.id) : deck.id === place.id;
             const helps = patches.get(deck.id)!.some(p => canHelp(p.state));
@@ -288,8 +325,8 @@ export default function MapPage() {
             );
           })}
         </div>
-        <p className="px-1 pt-1 text-xs text-stone-600">Tap the signs on the lines to see what can cross: {listed([...new Set(tracks.flatMap(p => p.by))].map(by => `${WAY_ICON[by]} ${BY[by]}`), Infinity)}.{tracks.some(isBlocked) && ' 🚧 A blocked stream you can open.'}{tracks.some(p => p.road && !p.by.includes('land')) && ' 🚗 A road in the way of those on foot.'}</p>
-        <p className="px-1 pt-1 text-xs text-stone-600"><span aria-hidden="true" className="mr-1 inline-block h-3 w-3 rounded-full border-2 border-stone-500 bg-emerald-200 align-[-2px]" />Green: this patch can help its neighbors.</p>
+        {tracks.length > 0 && <p className="px-1 pt-1 text-xs text-stone-600">Tap the signs on the lines to see what can cross: {listed([...new Set(tracks.flatMap(p => p.by))].map(by => `${WAY_ICON[by]} ${BY[by]}`), Infinity)}.{tracks.some(isBlocked) && ' 🚧 A blocked stream you can open.'}{tracks.some(p => p.road && !p.by.includes('land')) && ' 🚗 A road in the way of those on foot.'}</p>}
+        {tracks.length > 0 && <p className="px-1 pt-1 text-xs text-stone-600"><span aria-hidden="true" className="mr-1 inline-block h-3 w-3 rounded-full border-2 border-stone-500 bg-emerald-200 align-[-2px]" />Green: this patch can help its neighbors.</p>}
       </div>
 
       {way && between(way, way.between.map(deckOf))}
@@ -301,7 +338,7 @@ export default function MapPage() {
         </div>
         {isEmpty && place.starts && <StartPicker starts={place.starts} picked={begins} onPick={setBegins} />}
         <button onClick={() => open(place.id, undefined, isEmpty ? begins : null)} className="w-full rounded-lg bg-emerald-700 px-3 py-2 font-medium text-white hover:bg-emerald-800">{!isEmpty ? 'Go on here' : helpersOf(place).length > 0 ? 'Start alone' : 'Play here'}</button>
-        <h3 className="font-semibold text-stone-900">What can come here from its neighbors</h3>
+        {connectedTo(place.id, paths, decks).length > 0 && <h3 className="font-semibold text-stone-900">What can come here from its neighbors</h3>}
         <ul className="space-y-2">
           {connectedTo(place.id, paths, decks).map(({ deck, by, about }) => {
             const theirs = patches.get(deck.id)!;
@@ -327,7 +364,7 @@ export default function MapPage() {
         </ul>
       </section>}
 
-      <Tree learned={learned} done={done} />
+      {tracks.length > 0 && <Tree learned={learned} done={done} />}
 
       <section aria-label="Lines" className="space-y-2">
         {lines.map(line => (

@@ -36,6 +36,7 @@ export function bundlePack(pack: Pack, taxa: Taxon[], interactions: Interaction[
       decks: pack.decks ?? [],
       paths: pack.paths ?? [],
       lines: pack.lines ?? [],
+      planned: pack.planned ?? [],
       campaigns: pack.campaigns ?? [],
     },
   };

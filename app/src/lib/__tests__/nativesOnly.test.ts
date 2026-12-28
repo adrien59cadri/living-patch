@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { buildIndexes } from '../../data';
-import { basePack } from '../../test/realData';
+import { basePack, francePack } from '../../test/realData';
 import { longGameIn, puzzleIn, wildGameIn } from '../decks';
 import { nearbyOf, startGame } from '../game';
 import type { Board } from '../game';
 import { rankPlants } from '../planting';
 
-const { species, symbiosis, decks } = buildIndexes([basePack]);
+const { species, symbiosis, decks } = buildIndexes([basePack, francePack]);
 
 /** Every species the game suggests: as a card, at the start, as what an animal needs, from next door, or nearby */
 const suggestedBy = (board: Board): string[] => [

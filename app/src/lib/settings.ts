@@ -17,6 +17,8 @@ export const SETTINGS: Setting[] = [setting('woods', 'Woods', '🌳'), setting('
   setting('beaver_pond', 'Beaver pond', '🦫', ['creek', 'meadow']),
   // Starts as a meadow, and woods grow into it
   setting('old_field', 'Old field', '🌾', ['meadow']),
+  // Fields between hedges, with a stream below them
+  setting('hedgerows', 'Hedges and stream', '🌿', ['woods', 'meadow', 'creek']),
   // Woods on a slope down to a creek
   withStreamside(setting('shady_woods', 'Shady woods', '🌲', ['woods']))];
 
