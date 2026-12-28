@@ -11,7 +11,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | | Task | Kind | Size | Status |
 |---|---|---|---|---|
 | 19 | [Tidy the documents](#19-tidy-the-documents) | Repo | Medium | Open |
-| 20 | [Take the herd out of game.ts](#20-take-the-herd-out-of-gamets) | Repo | Medium | Open, after 9 |
+| 20 | [Take the herd out of game.ts](#20-take-the-herd-out-of-gamets) | Repo | Medium | Open |
 | 21 | [Sand and floods on the Loire](#21-sand-and-floods-on-the-loire) | Research | Medium | Open |
 | 22 | [How water moves](#22-how-water-moves) | Research and design | Medium | Open |
 | 18 | [Oyster trial](#18-oyster-trial) | Build | Medium | Done [#160](https://github.com/adrien59cadri/living-patch/pull/160) |
@@ -29,7 +29,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 16 | [Keeping cats indoors](#16-keeping-cats-indoors) | Research | Small | Open |
 | 17 | [Links between documents](#17-links-between-documents) | Repo | Small | Done [#155](https://github.com/adrien59cadri/living-patch/pull/155) |
 
-**Order: 9 and 5 (both begun), 22, 19, 20, 21, 13, 7, 6, 16, 11, 12.** 9 comes before 20, so that a slower or different game is noticed. 22 comes early because the player asked for it. 5 and 21 are what the next place is chosen from.
+**Order: 13, 7 and 6 (begun), 22, 19, 20, 21, 16, 11, 12.** 22 comes early because the player asked for it. 5 and 21 are what the next place is chosen from.
 
 **Stop and ask** in the pull request, and go on with the next task, when: a saved game would play differently, a new place would be chosen, a rule rests on a source that does not say it, or a task turns out twice its size.
 
