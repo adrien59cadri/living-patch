@@ -2,6 +2,20 @@
 
 [Data flow](#from-catalog-to-screen) · [Storage](#what-survives-a-reload) · [Replay compatibility](#long-games-and-replay-versions) · [Code reference](#data-and-explore)
 
+## Inspect source packs
+
+From the root, query one name, deck or region. Add `--json` for compact JSON or `--verbose` for full results including evidence, dependencies or shared IDs. Default lists of matches, interactions and gaps show the first ten.
+
+```sh
+npm run --silent species:inspect -- "Eastern Oyster"
+npm run --silent deck:inspect -- pennypack --json
+npm run --silent map:inspect -- northeast_pa
+```
+
+Species lookup includes drafts and matches IDs, aliases, common and scientific names. Group links appear under the original target. Maps and decks use published packs. A region with no decks returns an empty list. Paths describe possible connections, independent of a player's save.
+
+Deck inspection counts local interaction records after expanding group targets. Isolated species have no local link in either direction. Reachable species include plants and consumers whose needs can be met starting from plants. Blocked candidates lack a food path or critical provider. The grazer and species with a special status are outside these two counts. Habitat, random selection and individual saves can further limit a deal.
+
 ## From catalog to screen
 
 1. **Source data.** The global catalog contains taxa and interactions. A guide describes regional occurrences. A deck selects recorded species and starting conditions for a playable place within a guide. A region can have a guide without a game. See the [data guide](../pack-tools/README.md) for formats and evidence requirements.

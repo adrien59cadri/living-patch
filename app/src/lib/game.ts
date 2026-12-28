@@ -630,6 +630,41 @@ export const LADDER_COST = 10;
 /** Plants a strip of trees and shrubs to another place, with a passage under the road, for all games to come */
 export const CORRIDOR_COST = 25;
 
+/** The full local web before habitat and random card selection. Shared with deck inspection. */
+export function deckWeb(local: Species[], allSymbiosis: Symbiosis[], grazer: string) {
+  const byId = new Map(local.map(s => [s.id, s]));
+  // A link to a group ("Milkweeds") is a link to each member.
+  const symbiosis = allSymbiosis.map(sym => ({
+    ...sym,
+    targets: sym.targets
+      .flatMap(t => (byId.has(t) ? [t] : local.filter(s => s.taxonomic_group === t).map(s => s.id)))
+      .filter(t => t !== sym.source),
+  }));
+
+  // The deer are already here, as the herd
+  const available = local.filter(s => !s.status && s.id !== grazer);
+  const plants = new Set(available.filter(s => PLANT_FORMS.has(s.form)).map(s => s.id));
+  const needs = new Map<string, Need[]>();
+  for (const s of available) {
+    if (PLANT_FORMS.has(s.form)) continue;
+    const own = collectNeeds(s.id, symbiosis);
+    if (own.length > 0) needs.set(s.id, own);
+  }
+
+  // How many steps above the plants each animal sits. Animals that can never be fed get no depth.
+  const depth = new Map<string, number>([...plants].map(id => [id, 0]));
+  for (let level = 1, grew = true; grew; level++) {
+    grew = false;
+    const ready = [...needs].filter(([id, own]) => !depth.has(id) && own.every(n => n.providers.some(p => depth.has(p))));
+    for (const [id] of ready) {
+      depth.set(id, level);
+      grew = true;
+    }
+  }
+
+  return { byId, symbiosis, available, plants, needs, depth };
+}
+
 /** Returns null when the enabled data is too small for a puzzle. */
 export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rules: DeckRules, seed: string, isLong = false, version = LONG_RULES): Board | null {
   const level = LEVELS[levelOf(seed)];
@@ -644,17 +679,10 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   const local = allSpecies
     .filter(s => (s.occurrences ?? []).some(o => o.region === region) || s.region === region)
     .sort((a, b) => (a.id < b.id ? -1 : 1));
-  const byId = new Map(local.map(s => [s.id, s]));
+  const { byId, symbiosis, available, plants, needs, depth } = deckWeb(local, allSymbiosis, grazer);
   const isFamiliar = (id: string) => byId.get(id)?.familiarity === 'familiar';
   const isDiscovery = (id: string) => byId.get(id)?.familiarity === 'discovery';
   const damagedByDeer = (id: string) => !!byId.get(id)?.deer_damage;
-  // A link to a group ("Milkweeds") is a link to each member.
-  const symbiosis = allSymbiosis.map(sym => ({
-    ...sym,
-    targets: sym.targets
-      .flatMap(t => (byId.has(t) ? [t] : local.filter(s => s.taxonomic_group === t).map(s => s.id)))
-      .filter(t => t !== sym.source),
-  }));
 
   // A different invader each day, so the same one never comes two days running
   const invaders = local
@@ -710,27 +738,6 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     coming.splice(0, coming.length, ...weeds.map(id => invadersByDay.find(i => i.species.id === id)!), ...(isLong ? rest : rest.filter(i => i.pest)));
   }
   const attacked = new Set(coming.flatMap(i => i.targets));
-
-  // The deer are already here, as the herd
-  const available = local.filter(s => !s.status && s.id !== grazer);
-  const plants = new Set(available.filter(s => PLANT_FORMS.has(s.form)).map(s => s.id));
-  const needs = new Map<string, Need[]>();
-  for (const s of available) {
-    if (PLANT_FORMS.has(s.form)) continue;
-    const own = collectNeeds(s.id, symbiosis);
-    if (own.length > 0) needs.set(s.id, own);
-  }
-
-  // How many steps above the plants each animal sits. Animals that can never be fed get no depth.
-  const depth = new Map<string, number>([...plants].map(id => [id, 0]));
-  for (let level = 1, grew = true; grew; level++) {
-    grew = false;
-    const ready = [...needs].filter(([id, own]) => !depth.has(id) && own.every(n => n.providers.some(p => depth.has(p))));
-    for (const [id] of ready) {
-      depth.set(id, level);
-      grew = true;
-    }
-  }
 
   const shuffle = <T,>(items: T[]) =>
     items.map(item => ({ item, at: random() })).sort((a, b) => a.at - b.at).map(({ item }) => item);
