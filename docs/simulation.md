@@ -1,5 +1,7 @@
 # How Build a Patch simulates a living place
 
+See the [rules 20 audit](simulation-audit.md) for measured outcomes, limitations and reproducible checks.
+
 A patch is a list of species and a count for each. A link can make a species possible, feed it, put it at risk or add points. Those effects use different parts of the same record. The order in which the engine applies them explains most surprises.
 
 [Deal](#dealing-a-place) · [Interactions](#one-record-several-effects) · [Turn order](#one-turn-in-order) · [Population math](#how-many-can-live-here) · [Losses](#how-losses-propagate) · [Landscape](#how-the-land-changes) · [Arrivals](#how-species-travel) · [Score](#why-the-score-changes) · [Replay](#reading-a-debug-log)
