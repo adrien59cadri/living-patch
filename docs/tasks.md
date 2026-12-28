@@ -10,7 +10,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | | Task | Kind | Size | Status |
 |---|---|---|---|---|
 | 1 | [World overview and resets](#1-world-overview-and-resets) | Build | Medium | Done [#145](https://github.com/adrien59cadri/living-patch/pull/145) |
-| 2 | [Fixed games to compare with](#2-fixed-games-to-compare-with) | Repo | Medium | Taken (`test/fixed-games`) |
+| 2 | [Fixed games to compare with](#2-fixed-games-to-compare-with) | Repo | Medium | Done [#150](https://github.com/adrien59cadri/living-patch/pull/150) |
 | 3 | [Mussel river research](#3-mussel-river-research) | Research | Medium | Done [#148](https://github.com/adrien59cadri/living-patch/pull/148) |
 | 4 | [Playable replays](#4-playable-replays) | Build | Medium | Open |
 | 5 | [Evidence for what animals do](#5-evidence-for-what-animals-do) | Research | Small | Open |

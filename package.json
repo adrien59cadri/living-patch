@@ -10,6 +10,7 @@
     "deck:inspect": "tsx scripts/inspect.mjs deck",
     "map:inspect": "tsx scripts/inspect.mjs map",
     "skills:check": "node scripts/check-skills.mjs",
+    "audit:refresh": "UPDATE_FIXED_GAMES=1 npm --prefix app test -- fixedGames.test.ts",
     "audit:simulation": "tsx app/sim/audit/run.ts",
     "audit:probes": "tsx app/sim/audit/probes.ts",
     "build:dataset": "node build-dataset.js",
