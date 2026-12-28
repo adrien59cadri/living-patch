@@ -1,0 +1,86 @@
+# Places in France
+
+A map of France like the one around Philadelphia. **For review: the data for the first two places is in the app, and no game or map is built yet.** Checked December 2026.
+
+## The places
+
+| | Place | What the player would do that is new | State |
+|---|---|---|---|
+| 1 | **Brest countryside**: hedge banks, heath, and the Élorn down to the bay | **Join up the hedges.** Animals only cross where a hedge leads, and the river needs clean gravel for salmon and pearl mussels | Species and links ready to review |
+| 2 | **Loire and Cher**: a wide, wild river with bare sandbanks | **Leave the river room.** Floods wipe the sand clean for terns, and without them willows close it in | Species and links ready to review |
+| 3 | **Nord and Pas-de-Calais**: old mining land, dunes, and the marshes of Saint-Omer | Start from bare spoil heaps | Not researched |
+| 4 | **Écrins**: high mountain | Live by altitude, with a short summer | Not researched |
+| 5 | **Chartreuse**: mountain forest | Old trees and dead wood | Not researched |
+| 6 | **Basque Country**: green hills, oak and beech, short rivers to the sea | Grazing: how much is right | Not researched |
+
+The lines of the map would be **journeys that animals make**: storks, swallows and ospreys flying north and south, and eels, salmon and lampreys swimming up from the sea.
+
+## Species: 156 in the French guide
+
+129 for Brest and 147 for the Loire, most of them shared. It was 23 species before. Names and descriptions are in both languages.
+
+### Trees, shrubs and climbers: 22
+
+- **Both (20)**: Ajonc d'Europe (Common Gorse); Aubépine monogyne (Common Hawthorn); Aulne glutineux (Common Alder); Bourdaine (Alder Buckthorn); Callune (Heather); Châtaignier (Sweet Chestnut); Chèvrefeuille des bois (Common Honeysuckle); Chêne pédonculé (Pedunculate Oak); Églantier (Dog Rose); Frêne élevé (European Ash); Genêt à balais (Common Broom); Gui (European Mistletoe); Houx (European Holly); Hêtre commun (European Beech); Laurier-cerise (Cherry Laurel, invasive); Lierre grimpant (Common Ivy); Noisetier (Hazel); Prunellier (Blackthorn); Ronce commune (Bramble); Sureau noir (Elderberry)
+- **Loire only (2)**: Peuplier noir (Black Poplar); Saule blanc (White Willow)
+
+### Flowers, grasses, ferns and fungi: 18
+
+- **Both (16)**: Balsamine de l'Himalaya (Himalayan Balsam, invasive); Cardamine des prés (Cuckooflower); Carotte sauvage (Wild Carrot); Compagnon rouge (Red Campion); Cèpe de Bordeaux (Penny Bun); Digitale pourpre (Common Foxglove); Fougère aigle (Bracken, no link yet); Grande Ortie (Stinging Nettle); Jacinthe des bois (Bluebell); Lotier corniculé (Common Bird's-foot Trefoil); Plantain lancéolé (Ribwort Plantain); Reine-des-prés (Meadowsweet); Renouée du Japon (Japanese Knotweed, invasive); Roseau commun (Common Reed); Succise des prés (Devil's-bit Scabious); Trèfle des prés (Red Clover)
+- **Loire only (2)**: Massette à larges feuilles (Common Cattail); Nénuphar jaune (Yellow Water-lily)
+
+### Birds: 44
+
+- **Both (33)**: Accenteur mouchet (Dunnock); Bécasse des bois (Eurasian Woodcock); Bergeronnette des ruisseaux (Grey Wagtail); Bruant jaune (Yellowhammer); Buse variable (Common Buzzard); Canard colvert (Mallard); Chouette hulotte (Tawny Owl); Coucou gris (Common Cuckoo); Effraie des clochers (Western Barn Owl); Épervier d'Europe (Eurasian Sparrowhawk); Faucon crécerelle (Common Kestrel); Foulque macroule (Eurasian Coot); Gallinule poule-d'eau (Common Moorhen); Geai des chênes (Eurasian Jay); Grand Cormoran (Great Cormorant); Grande Aigrette (Great Egret); Grive musicienne (Song Thrush); Héron cendré (Grey Heron); Hirondelle de rivage (Sand Martin, no link yet); Hirondelle rustique (Barn Swallow); Linotte mélodieuse (Common Linnet); Martin-pêcheur d'Europe (Common Kingfisher); Merle noir (Common Blackbird); Mésange bleue (Eurasian Blue Tit); Mésange charbonnière (Great Tit); Mouette rieuse (Black-headed Gull); Pic épeiche (Great Spotted Woodpecker); Pic vert (European Green Woodpecker); Pipit farlouse (Meadow Pipit); Rougegorge familier (European Robin); Rousserolle effarvatte (Common Reed Warbler); Sterne pierregarin (Common Tern); Troglodyte mignon (Eurasian Wren)
+- **Brest only (2)**: Bouvreuil pivoine (Eurasian Bullfinch); Fauvette pitchou (Dartford Warbler)
+- **Loire only (9)**: Balbuzard pêcheur (Osprey); Cigogne blanche (White Stork); Guêpier d'Europe (European Bee-eater); Loriot d'Europe (Eurasian Golden Oriole); Petit Gravelot (Little Ringed Plover, no link yet); Pie-grièche écorcheur (Red-backed Shrike); Pygargue à queue blanche (White-tailed Eagle); Sterne naine (Little Tern); Œdicnème criard (Eurasian Stone-curlew, no link yet)
+
+### Mammals: 19
+
+- **Both (17)**: Belette d'Europe (Least Weasel); Blaireau européen (European Badger); Campagnol des champs (Common Vole); Castor d'Europe (Eurasian Beaver); Chevreuil (Roe Deer); Écureuil roux (Eurasian Red Squirrel); Grand rhinolophe (Greater Horseshoe Bat); Hérisson d'Europe (European Hedgehog); Lapin de garenne (European Rabbit); Loutre d'Europe (Eurasian Otter); Mulot sylvestre (Wood Mouse); Pipistrelle commune (Common Pipistrelle); Putois d'Europe (European Polecat); Ragondin (Coypu, invasive); Renard roux (Red Fox); Sanglier (Wild Boar); Taupe d'Europe (European Mole)
+- **Brest only (2)**: Campagnol agreste (Field Vole); Vison d'Amérique (American Mink, invasive)
+
+### Fish: 15
+
+- **Both (6)**: Anguille d'Europe (European Eel); Goujon (Gudgeon); Lamproie marine (Sea Lamprey); Saumon atlantique (Atlantic Salmon); Truite commune (Brown Trout); Vairon (Common Minnow)
+- **Brest only (1)**: Lamproie de Planer (European Brook Lamprey)
+- **Loire only (8)**: Ablette (Common Bleak); Barbeau commun (Common Barbel); Bouvière (European Bitterling); Chevesne (Chub); Gardon (Common Roach); Grand Brochet (Northern Pike); Perche commune (European Perch); Silure glane (Wels Catfish)
+
+### Amphibians and reptiles: 11
+
+- **Both (8)**: Couleuvre helvétique (Barred Grass Snake); Crapaud calamite (Natterjack Toad); Crapaud épineux (Spiny Toad); Grenouille agile (Agile Frog); Grenouille rousse (Common Frog); Orvet fragile (Common Slow Worm); Salamandre tachetée (Fire Salamander); Triton palmé (Palmate Newt)
+- **Brest only (2)**: Lézard vivipare (Viviparous Lizard); Vipère péliade (Common Adder)
+- **Loire only (1)**: Triton crêté (Great Crested Newt)
+
+### Insects and other small animals: 27
+
+- **Both (20)**: Aurore (Orange-tip); Bourdon des champs (Common Carder Bee); Bourdon terrestre (Buff-tailed Bumblebee); Caloptéryx vierge (Beautiful Demoiselle, no link yet); Citron (Brimstone); Cordulégastre annelé (Golden-ringed Dragonfly); Damier de la succise (Marsh Fritillary); Fourmi noire des jardins (Black Garden Ant); Frelon asiatique (Yellow-legged Hornet, invasive); Gammare (Freshwater Shrimp); Géotrupe du fumier (Dor Beetle); Grande éphémère (Green Drake Mayfly); Grande Sauterelle verte (Great Green Bush-cricket, no link yet); Lucane cerf-volant (European Stag Beetle); Machaon (Old World Swallowtail); Paon du jour (European Peacock); Petit-gris (Garden Snail); Phalène brumeuse (Winter Moth); Ver de terre commun (Common Earthworm); Vulcain (Red Admiral)
+- **Brest only (2)**: Escargot de Quimper (Quimper Snail); Mulette perlière (Freshwater Pearl Mussel)
+- **Loire only (5)**: Anodonte des rivières (Duck Mussel); Aromie musquée (Musk Beetle); Écrevisse de Louisiane (Red Swamp Crayfish, invasive); Grand Capricorne (Great Capricorn Beetle); Petit Mars changeant (Lesser Purple Emperor)
+
+## Links: 196
+
+It was 15 before. Each cites a sentence that was looked up again on its page. 132 are about these very species, and 64 are *inferred*: the source speaks of a wider group, such as "bumblebees" or "small fish". Most sources are Wikipedia in French or English, two are French reports ([beavers on the Loire](https://valdeloire.org/sites/mvl/files/2026-02/synthese_colloque_castor_decembre_2024.pdf), [pearl mussels on the Élorn](https://bretagne-environnement.fr/sites/default/files/imports/2009_Elorn-rapport-mulette.pdf)).
+
+The ones that could carry a game:
+
+- **The hedge (Brest)**: blackbirds and thrushes plant the hedge they feed from; voles and mice feed owls, foxes and weasels; a cherry laurel hedge spreads into the woods and shades out bluebells.
+- **The river (Brest)**: no salmon or trout, no pearl mussels, because their young ride on the fish. Alder roots shelter the trout.
+- **The wet meadow (both)**: devil's-bit scabious is the only home of the marsh fritillary's caterpillars.
+- **The river (Loire)**: beavers live on willow and poplar. Catfish wait where dams hold up salmon and lampreys. Bitterlings lay their eggs in mussels, and mussels ride on fish.
+
+## Gaps
+
+- **Terns, plovers and sand martins** need bare sand or fresh cliffs, not another species, so links alone do not show it. A Loire game needs a rule for sand and floods, like the water of the beaver pond. The reports we read about floods and nests are from the Allier, upstream.
+- **Gulls and terns**: gulls are said to take the terns' places. We found no page we could read that says so, so it is left out.
+- **Presence**: checked on iNaturalist for Finistère and for Centre-Val de Loire. These have fewer than five confirmed records there, so please say if one is wrong for you. Brest: field vole, common vole, pipistrelle, polecat, beaver, minnow, gudgeon, brook lamprey, sea lamprey, pearl mussel (known from the Élorn report). Loire: otter, sea lamprey, barbel, salmon.
+- **The common minnow** has been split into several species. The one in the Loire basin may be *Phoxinus fayollarum*.
+- **Not in yet**: water primrose (*Ludwigia*), Asian clam, tree frog, shad, banded demoiselle, pond turtle and hen harrier. The first two matter most on the Loire.
+- **What invasive plants push out** is only inferred: the sources say "native plants", without naming them.
+- **Wels catfish** is marked as neither native nor invasive: it was brought into the Loire basin by people, and its harm is argued over.
+- **Farming** is missing: hedges cut out, ploughed meadows, nitrates. For Brest that is most of the story.
+
+## To decide
+
+1. Is a species wrong for a place, or missing? People who live there know best.
+2. Is Brest first, with hedges and the river in one game, or the Loire, with its sand and floods?

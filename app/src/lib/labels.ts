@@ -1,5 +1,5 @@
-import { LIGHTS } from '../../../pack-tools/lib/vocabulary';
-import type { Light } from '../../../pack-tools/lib/vocabulary';
+import { LANGUAGES, LIGHTS, keysOf } from '../../../pack-tools/lib/vocabulary';
+import type { Language, Light } from '../../../pack-tools/lib/vocabulary';
 import {
   getFormIcon,
   getKeystoneLabel,
@@ -111,24 +111,30 @@ export { ECOLOGICAL_STATUS_LABELS, ECOLOGICAL_STATUS_DESCRIPTIONS };
 import type { CommonName } from '../types';
 
 /**
- * Returns the English display name for a species common_name field.
+ * Returns the name to show for a species: English, unless data/localize.ts marked another language.
  * Returns empty string for undefined/null (e.g. taxonomic groups).
  */
 export function getCommonName(name: CommonName | undefined | null): string {
   if (name == null) return '';
   if (typeof name === 'string') return name;
-  return name.en;
+  return name[name.shown ?? 'en'] ?? name.en;
 }
 
 /**
  * Returns alternative language names for display in the species detail.
  * Returns an empty array for plain-string common_name values.
  */
-export function getAltNames(name: CommonName | undefined | null): { lang: string; name: string }[] {
+export function getAltNames(name: CommonName | undefined | null): { lang: Language; name: string }[] {
   if (name == null || typeof name === 'string') return [];
-  return Object.entries(name)
-    .filter(([lang, val]) => lang !== 'en' && typeof val === 'string' && val.length > 0)
-    .map(([lang, val]) => ({ lang, name: val as string }));
+  return keysOf(LANGUAGES).flatMap(lang => {
+    const other = name[lang];
+    return lang !== (name.shown ?? 'en') && other ? [{ lang, name: other }] : [];
+  });
+}
+
+/** Every name in every language, for search */
+export function allNames(name: CommonName | undefined | null): string[] {
+  return [getCommonName(name), ...getAltNames(name).map(n => n.name)];
 }
 
 export function areaLabel(region: string): string {

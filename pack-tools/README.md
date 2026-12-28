@@ -81,6 +81,16 @@ Shared cloud servers are refused more often than a home connection.
 
 `npm run build` runs the same validation and stops if anything is wrong. The app never sees bad data.
 
+## Two languages
+
+Any text people read (`common_name`, `short_name`, `functional_description`, `keystone_description`, life stages, `notes` of links, relations and groups) can be plain English, or both languages:
+
+```json
+"functional_description": { "en": "Small songbird of hedges.", "fr": "Petit passereau des haies." }
+```
+
+Write new texts for France in both. The reader picks one in Settings; a text without French is shown in English. The languages are in `LANGUAGES` (`lib/vocabulary.ts`). `app/src/data/localize.ts` picks the text once, when packs are joined, so the rest of the app only ever sees plain strings. Quotes stay in the language of their source.
+
 ## Adding a species
 
 1. Look for it in `taxa.json`. If it is missing, add it, with how it usually lives:

@@ -3530,7 +3530,10 @@
         "maryland_to_maine"
       ],
       "strength": "critical",
-      "notes": "Red Admiral caterpillars are obligate on the nettle family (Urticaceae). Stinging Nettle (Urtica dioica) and False Nettle (Boehmeria cylindrica) are primary hosts. Larvae build individual silk-rolled leaf shelters. The butterfly's reproductive success depends on the presence of nettle patches in riparian and disturbed habitats.",
+      "notes": {
+        "en": "Red Admiral caterpillars are obligate on the nettle family (Urticaceae). Stinging Nettle (Urtica dioica) and False Nettle (Boehmeria cylindrica) are primary hosts. Larvae build individual silk-rolled leaf shelters. The butterfly's reproductive success depends on the presence of nettle patches in riparian and disturbed habitats.",
+        "fr": "Les chenilles du vulcain dépendent de la famille des orties. L'ortie dioïque (Urtica dioica) et la fausse ortie (Boehmeria cylindrica) sont ses principales plantes hôtes. Chaque chenille se fait un abri d'une feuille roulée avec de la soie."
+      },
       "confidence": "documented",
       "evidence": [
         {
@@ -21498,7 +21501,10 @@
         "france"
       ],
       "strength": "critical",
-      "notes": "The jay caches thousands of acorns each autumn to consume over winter. A portion is forgotten and germinates, making it the primary agent of oak forest regeneration and range expansion.",
+      "notes": {
+        "en": "The jay caches thousands of acorns each autumn to consume over winter. A portion is forgotten and germinates, making it the primary agent of oak forest regeneration and range expansion.",
+        "fr": "Le geai cache des milliers de glands chaque automne pour l'hiver. Il en oublie une partie, qui germe : c'est le premier artisan du renouvellement des chênaies."
+      },
       "confidence": "documented",
       "evidence": [
         {
@@ -21518,7 +21524,10 @@
         "france"
       ],
       "strength": "critical",
-      "notes": "Earthworms are the robin's primary protein source, especially in autumn and winter. It regularly follows diggers — gardeners and wild boar — to pick up exposed worms.",
+      "notes": {
+        "en": "Earthworms are the robin's primary protein source, especially in autumn and winter. It regularly follows diggers — gardeners and wild boar — to pick up exposed worms.",
+        "fr": "Les vers de terre sont sa première source de protéines, surtout en automne et en hiver. Il suit ceux qui retournent la terre, jardiniers ou sangliers, pour les attraper."
+      },
       "confidence": "documented",
       "evidence": [
         {
@@ -21538,7 +21547,10 @@
         "france"
       ],
       "strength": "important",
-      "notes": "Old World Swallowtail caterpillars feed on wild carrot leaves (and other Apiaceae). Adults pollinate the flowers when nectaring, providing cross-pollination for the plant.",
+      "notes": {
+        "en": "Old World Swallowtail caterpillars feed on wild carrot leaves (and other Apiaceae). Adults pollinate the flowers when nectaring, providing cross-pollination for the plant.",
+        "fr": "Les chenilles du machaon mangent les feuilles de la carotte sauvage et d'autres Apiacées. Les adultes pollinisent les fleurs en buvant leur nectar."
+      },
       "confidence": "documented",
       "evidence": [
         {
@@ -21560,7 +21572,10 @@
       ],
       "fulfillment": "any",
       "strength": "important",
-      "notes": "Wild boar consume large quantities of acorns and chestnuts during the mast season (autumn). By rooting through the soil for buried fruit, they redistribute seeds and fungal spores.",
+      "notes": {
+        "en": "Wild boar consume large quantities of acorns and chestnuts during the mast season (autumn). By rooting through the soil for buried fruit, they redistribute seeds and fungal spores.",
+        "fr": "Le sanglier mange beaucoup de glands et de châtaignes en automne. En fouillant le sol, il déplace des graines et des spores de champignons."
+      },
       "confidence": "inferred",
       "evidence": [
         {
@@ -21580,7 +21595,10 @@
         "france"
       ],
       "strength": "important",
-      "notes": "The badger derives more than 80% of its food from earthworms. Its digging activity turns over the soil, creating favourable conditions for earthworm proliferation.",
+      "notes": {
+        "en": "The badger derives more than 80% of its food from earthworms. Its digging activity turns over the soil, creating favourable conditions for earthworm proliferation.",
+        "fr": "Le blaireau tire plus de 80 % de sa nourriture des vers de terre."
+      },
       "confidence": "documented",
       "evidence": [
         {
@@ -21600,7 +21618,10 @@
         "france"
       ],
       "strength": "important",
-      "notes": "The great tit preferentially nests in old beech cavities. It benefits from the tree as a nesting site without causing any notable damage.",
+      "notes": {
+        "en": "The great tit preferentially nests in old beech cavities. It benefits from the tree as a nesting site without causing any notable damage.",
+        "fr": "La mésange charbonnière niche volontiers dans les cavités des vieux hêtres, sans abîmer l'arbre."
+      },
       "confidence": "inferred",
       "evidence": [
         {
@@ -21620,7 +21641,10 @@
         "france"
       ],
       "strength": "critical",
-      "notes": "European Peacock caterpillars feed mainly on stinging nettle, and sometimes on hop or small nettle. The relationship is critical for the butterfly; the plant benefits indirectly through pollination by the adults.",
+      "notes": {
+        "en": "European Peacock caterpillars feed mainly on stinging nettle, and sometimes on hop or small nettle. The relationship is critical for the butterfly; the plant benefits indirectly through pollination by the adults.",
+        "fr": "Les chenilles du paon du jour mangent surtout l'ortie dioïque, parfois le houblon ou la petite ortie. Sans elles, pas de papillon."
+      },
       "confidence": "documented",
       "evidence": [
         {
@@ -21640,7 +21664,10 @@
         "france"
       ],
       "strength": "important",
-      "notes": "The squirrel caches acorns for later consumption. A significant percentage is never retrieved and germinates, contributing alongside the jay to oak dispersal and forest regeneration.",
+      "notes": {
+        "en": "The squirrel caches acorns for later consumption. A significant percentage is never retrieved and germinates, contributing alongside the jay to oak dispersal and forest regeneration.",
+        "fr": "L'écureuil cache des glands pour plus tard. Une bonne part n'est jamais reprise et germe."
+      },
       "confidence": "inferred",
       "evidence": [
         {
@@ -21660,7 +21687,10 @@
         "france"
       ],
       "strength": "important",
-      "notes": "The green woodpecker excavates its nesting cavities in weakened or dead old beeches. Abandoned holes are subsequently colonised by tits, bats, and other cavity-nesting species.",
+      "notes": {
+        "en": "The green woodpecker excavates its nesting cavities in weakened or dead old beeches. Abandoned holes are subsequently colonised by tits, bats, and other cavity-nesting species.",
+        "fr": "Le pic vert creuse ses loges dans de vieux hêtres affaiblis ou morts. Elles servent ensuite aux mésanges, aux chauves-souris et à d'autres."
+      },
       "confidence": "documented",
       "evidence": [
         {
@@ -21680,7 +21710,10 @@
         "france"
       ],
       "strength": "important",
-      "notes": "The cuckoo lays its egg in the nest of another bird, which raises the chick. The robin is one of its regular hosts in central Europe.",
+      "notes": {
+        "en": "The cuckoo lays its egg in the nest of another bird, which raises the chick. The robin is one of its regular hosts in central Europe.",
+        "fr": "Le coucou pond dans le nid d'un autre oiseau, qui élève le jeune. Le rougegorge est l'un de ses hôtes réguliers en Europe centrale."
+      },
       "confidence": "documented",
       "evidence": [
         {
@@ -21700,7 +21733,10 @@
         "france"
       ],
       "strength": "important",
-      "notes": "Earthworms are a large part of the hedgehog's diet.",
+      "notes": {
+        "en": "Earthworms are a large part of the hedgehog's diet.",
+        "fr": "Les vers de terre sont une grande part de la nourriture du hérisson."
+      },
       "confidence": "documented",
       "evidence": [
         {
@@ -21720,7 +21756,10 @@
         "france"
       ],
       "strength": "incidental",
-      "notes": "Badgers prey on hedgehogs, which are scarce where badgers are numerous.",
+      "notes": {
+        "en": "Badgers prey on hedgehogs, which are scarce where badgers are numerous.",
+        "fr": "Le blaireau chasse le hérisson, qui est rare là où les blaireaux sont nombreux."
+      },
       "confidence": "documented",
       "evidence": [
         {
@@ -21740,7 +21779,10 @@
         "france"
       ],
       "strength": "incidental",
-      "notes": "Robins eat elderberries and drop the seeds elsewhere.",
+      "notes": {
+        "en": "Robins eat elderberries and drop the seeds elsewhere.",
+        "fr": "Le rougegorge mange les baies de sureau et dépose les graines ailleurs."
+      },
       "confidence": "documented",
       "evidence": [
         {
@@ -21760,7 +21802,10 @@
         "france"
       ],
       "strength": "incidental",
-      "notes": "Ivy berries ripen in late winter, when other food is scarce.",
+      "notes": {
+        "en": "Ivy berries ripen in late winter, when other food is scarce.",
+        "fr": "Les baies de lierre mûrissent en fin d'hiver, quand le reste manque."
+      },
       "confidence": "inferred",
       "evidence": [
         {
@@ -30376,6 +30421,4416 @@
           "title": "Pantherophis obsoletus, Animal Diversity Web",
           "url": "https://animaldiversity.org/accounts/Pantherophis_obsoletus/",
           "quote": "Adult western rat snakes feed upon mammals including prairie voles"
+        }
+      ]
+    },
+    {
+      "verb": "raises_young_on",
+      "source": "butterfly_brimstone",
+      "targets": [
+        "plant_alder-buckthorn"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "critical",
+      "notes": {
+        "en": "Its caterpillars eat almost nothing but buckthorns; on acid soil that means alder buckthorn.",
+        "fr": "Ses chenilles ne mangent presque que des nerpruns ; sur sol acide, c'est la bourdaine."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Citron (papillon)",
+          "url": "https://fr.wikipedia.org/wiki/Citron_(papillon)",
+          "quote": "Les plantes hôtes de la chenille sont des Rhamnus, dont le Nerprun purgatif sur calcaire et l'Alaterne en région méditerranéenne, et des Frangula, dont la bourdaine sur terrain acide."
+        }
+      ]
+    },
+    {
+      "verb": "sips_nectar",
+      "source": "butterfly_brimstone",
+      "targets": [
+        "plant_devils-bit-scabious"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Late flowers feed the adults before they sleep through winter.",
+        "fr": "Les fleurs tardives nourrissent les adultes avant leur sommeil d'hiver."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Gonepteryx rhamni",
+          "url": "https://en.wikipedia.org/wiki/Gonepteryx_rhamni",
+          "quote": "The common brimstone heavily feeds on the nectar of several flowering species including knapweed (Centaurea jacea) and scabious (Knautia arvensis and Succisa pratensis)."
+        }
+      ]
+    },
+    {
+      "verb": "shelters_in",
+      "source": "butterfly_brimstone",
+      "targets": [
+        "tree_european-holly",
+        "plant_common-ivy"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": {
+        "en": "The adults spend winter hidden among evergreen leaves.",
+        "fr": "Les adultes passent l'hiver cachés dans un feuillage toujours vert."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Gonepteryx rhamni",
+          "url": "https://en.wikipedia.org/wiki/Gonepteryx_rhamni",
+          "quote": "During the winter, adult brimstones travel to woodlands to hibernate, as they provide ideal overwintering sites with shelters such as evergreen foliage and holly."
+        }
+      ]
+    },
+    {
+      "verb": "raises_young_on",
+      "source": "butterfly_marsh-fritillary",
+      "targets": [
+        "plant_devils-bit-scabious"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "critical",
+      "notes": {
+        "en": "Its caterpillars live on devil's-bit scabious; when the plant goes, so does the butterfly.",
+        "fr": "Ses chenilles vivent sur la succise des prés ; quand la plante disparaît, le papillon aussi."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Marsh fritillary",
+          "url": "https://en.wikipedia.org/wiki/Marsh_fritillary",
+          "quote": "The larvae are dependent on the host food plant Succisa pratensis not only for feeding but also for hibernation, because silken webs are formed on the host plant as the gregarious larvae enter hibernation."
+        }
+      ]
+    },
+    {
+      "verb": "sips_nectar",
+      "source": "butterfly_european-peacock",
+      "targets": [
+        "plant_red-clover"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "Clover is one of many flowers the adults drink from.",
+        "fr": "Le trèfle est l'une des nombreuses fleurs où boivent les adultes."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Aglais io",
+          "url": "https://en.wikipedia.org/wiki/Aglais_io",
+          "quote": "Following their re-emergence in early spring, the adult butterflies drink nectar from a wide variety of flowering plants, including buddleia, willows, dandelions, wild marjoram, danewort, hemp agrimony, and clover;"
+        }
+      ]
+    },
+    {
+      "verb": "sips_nectar",
+      "source": "insect_red-admiral",
+      "targets": [
+        "plant_common-ivy"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Ivy flowers in autumn, when little else does.",
+        "fr": "Le lierre fleurit en automne, quand il ne reste presque rien d'autre."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Vanessa atalanta",
+          "url": "https://en.wikipedia.org/wiki/Vanessa_atalanta",
+          "quote": "In northern Europe, it is one of the last butterflies to be seen before winter sets in, often feeding on the flowers of ivy on sunny days."
+        }
+      ]
+    },
+    {
+      "verb": "raises_young_on",
+      "source": "butterfly_orange-tip",
+      "targets": [
+        "plant_cuckooflower"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "critical",
+      "notes": {
+        "en": "The caterpillars eat its flowers and pods.",
+        "fr": "Les chenilles mangent ses fleurs et ses fruits."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Aurore (papillon)",
+          "url": "https://fr.wikipedia.org/wiki/Aurore_(papillon)",
+          "quote": "Les plantes hôtes de la chenille sont des brassicacées (crucifères) comme des Cardamines : Cardamine des prés (Cardamine pratensis), Cardamine hirsute (Cardamine hirsuta) ainsi que l'Alliaire officinale (Alliaria petiolata), le Sisymbre officinal (Sisymbrium officinale), la Moutarde sauvage (Sinapis arvensis), la Lunaire annuelle (Lunaria annua), la Barbarée commune (Barbarea vulgaris) et diverses plantes voisines."
+        }
+      ]
+    },
+    {
+      "verb": "pollinates",
+      "source": "insect_buff-tailed-bumblebee",
+      "targets": [
+        "plant_common-broom"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Its flowers offer pollen but no nectar, and it takes a heavy bumblebee to open them.",
+        "fr": "Ses fleurs offrent du pollen mais pas de nectar, et il faut un bourdon lourd pour les ouvrir."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Genêt à balais",
+          "url": "https://fr.wikipedia.org/wiki/Gen%C3%AAt_%C3%A0_balais",
+          "quote": "La fleur de structure complexe et dépourvue de nectar est pollinisée par les bourdons."
+        }
+      ]
+    },
+    {
+      "verb": "pollinates",
+      "source": "insect_common-carder-bee",
+      "targets": [
+        "plant_red-clover"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Its long tongue reaches the nectar deep in clover flowers.",
+        "fr": "Sa longue langue atteint le nectar au fond des fleurs de trèfle."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Bombus pascuorum",
+          "url": "https://en.wikipedia.org/wiki/Bombus_pascuorum",
+          "quote": "The common carder bee is polylectic, feeding on a variety of wild flowers, including nettles (Urticaceae), genuine motherwort (Lamiaceae), Himalayan balsam (Balsaminaceae), cabbage thistle, knapweed (Asteraceae), vetches, red and white clover (Fabaceae), monkshood (Ranunculaceae), fruit trees, etc."
+        }
+      ]
+    },
+    {
+      "verb": "pollinates",
+      "source": "insect_common-carder-bee",
+      "targets": [
+        "plant_birds-foot-trefoil"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "Bumblebees are among its visitors.",
+        "fr": "Les bourdons font partie de ses visiteurs."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Lotus corniculatus",
+          "url": "https://en.wikipedia.org/wiki/Lotus_corniculatus",
+          "quote": "The flowers are mostly visited by bumblebees."
+        }
+      ]
+    },
+    {
+      "verb": "pollinates",
+      "source": "insect_common-carder-bee",
+      "targets": [
+        "plant_common-foxglove"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Bumblebees climb inside the flowers and carry pollen from one plant to the next.",
+        "fr": "Les bourdons entrent dans les fleurs et portent le pollen d'une plante à l'autre."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Digitalis purpurea",
+          "url": "https://fr.wikipedia.org/wiki/Digitalis_purpurea",
+          "quote": "La corolle présente un rétrécissement autour de l'ovaire, ce qui rend le nectar difficilement accessible à moins que le butineur puisse étirer une langue d'au moins 7 mm de longueur, principalement les bourdons."
+        }
+      ]
+    },
+    {
+      "verb": "pollinates",
+      "source": "insect_buff-tailed-bumblebee",
+      "targets": [
+        "plant_common-bluebell"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "Bumblebees visit it in spring woods.",
+        "fr": "Les bourdons la visitent dans les bois au printemps."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Hyacinthoides non-scripta",
+          "url": "https://en.wikipedia.org/wiki/Hyacinthoides_non-scripta",
+          "quote": "Bluebell flowers are rich in pollen and nectar, and are chiefly pollinated by bumblebees, although they are also visited by various other insects."
+        }
+      ]
+    },
+    {
+      "verb": "sips_nectar",
+      "source": "insect_buff-tailed-bumblebee",
+      "targets": [
+        "plant_heather"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Heather nectar feeds bumblebees in late summer.",
+        "fr": "Le nectar de la callune nourrit les bourdons en fin d'été."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Calluna",
+          "url": "https://en.wikipedia.org/wiki/Calluna",
+          "quote": "The nectar of Calluna vulgaris contains a megastigmane, callunene, that is inhibitory at naturally occurring concentrations to a common trypanosome parasite of bumble bees, Crithidia bombi."
+        }
+      ]
+    },
+    {
+      "verb": "sips_nectar",
+      "source": "insect_common-carder-bee",
+      "targets": [
+        "plant_red-campion"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "Bumblebees drink its nectar.",
+        "fr": "Les bourdons boivent son nectar."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Silene dioica",
+          "url": "https://en.wikipedia.org/wiki/Silene_dioica",
+          "quote": "The nectar of the flowers is utilised by bumblebees and butterflies, and several species of moth feed on the foliage."
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "insect_winter-moth",
+      "targets": [
+        "tree_pedunculate-oak"
+      ],
+      "regions": [
+        "france"
+      ],
+      "takes": [
+        "leaves"
+      ],
+      "by": "caterpillar",
+      "strength": "important",
+      "notes": {
+        "en": "Its caterpillars can strip oaks in a big year, but the trees grow new leaves in summer.",
+        "fr": "Ses chenilles peuvent dépouiller les chênes les grandes années, mais les arbres refont des feuilles en été."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Winter moth",
+          "url": "https://en.wikipedia.org/wiki/Winter_moth",
+          "quote": "Larvae prefer oak and apple, but also feed on maple, birch, hornbeam, chestnut, hazel, quince, beech, larch, poplar, cherry, pear, rose, raspberry, blueberry, willow, elm, and other leafy trees and shrubs."
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "insect_winter-moth",
+      "targets": [
+        "tree_european-beech",
+        "tree_sweet-chestnut",
+        "plant_hazel"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "takes": [
+        "leaves"
+      ],
+      "by": "caterpillar",
+      "strength": "incidental",
+      "notes": {
+        "en": "It feeds on most broadleaved trees and shrubs.",
+        "fr": "Elle se nourrit de la plupart des arbres et arbustes à feuilles."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Winter moth",
+          "url": "https://en.wikipedia.org/wiki/Winter_moth",
+          "quote": "Larvae prefer oak and apple, but also feed on maple, birch, hornbeam, chestnut, hazel, quince, beech, larch, poplar, cherry, pear, rose, raspberry, blueberry, willow, elm, and other leafy trees and shrubs."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_great-tit",
+      "targets": [
+        "insect_winter-moth"
+      ],
+      "regions": [
+        "france"
+      ],
+      "takes": [
+        "caterpillars"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Both tits time their hatching to the caterpillars of spring oaks.",
+        "fr": "Les deux mésanges font coïncider leurs éclosions avec les chenilles des chênes au printemps."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Quercus robur",
+          "url": "https://en.wikipedia.org/wiki/Quercus_robur",
+          "quote": "The quantity of caterpillar species on an oak tree increases with the age of the tree, with blue tits and great tits timing their egg hatching to the leaves opening."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_eurasian-blue-tit",
+      "targets": [
+        "insect_winter-moth"
+      ],
+      "regions": [
+        "france"
+      ],
+      "takes": [
+        "caterpillars"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Both tits time their hatching to the caterpillars of spring oaks.",
+        "fr": "Les deux mésanges font coïncider leurs éclosions avec les chenilles des chênes au printemps."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Quercus robur",
+          "url": "https://en.wikipedia.org/wiki/Quercus_robur",
+          "quote": "The quantity of caterpillar species on an oak tree increases with the age of the tree, with blue tits and great tits timing their egg hatching to the leaves opening."
+        }
+      ]
+    },
+    {
+      "verb": "decomposes",
+      "source": "insect_european-stag-beetle",
+      "targets": [
+        "tree_pedunculate-oak",
+        "tree_european-beech"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "critical",
+      "notes": {
+        "en": "Its grubs spend years in dead wood below ground.",
+        "fr": "Ses larves passent des années dans le bois mort sous terre."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Lucanus cervus",
+          "url": "https://fr.wikipedia.org/wiki/Lucanus_cervus",
+          "quote": "La femelle pond dans la terre, au pied d'une source nourricière pour ses futures larves : un arbre mort ou malade (chêne, hêtre, pommier, etc.)."
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "insect_great-capricorn-beetle",
+      "targets": [
+        "tree_pedunculate-oak"
+      ],
+      "regions": [
+        "france"
+      ],
+      "takes": [
+        "wood"
+      ],
+      "by": "larva",
+      "strength": "critical",
+      "notes": {
+        "en": "Its grubs bore in large, old oaks for several years.",
+        "fr": "Ses larves creusent les grands vieux chênes pendant plusieurs années."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Cerambyx cerdo",
+          "url": "https://fr.wikipedia.org/wiki/Cerambyx_cerdo",
+          "quote": "Cette espèce est protégée au niveau européen, la larve se développe dans les vieux chênes."
+        }
+      ]
+    },
+    {
+      "verb": "raises_young_on",
+      "source": "butterfly_lesser-purple-emperor",
+      "targets": [
+        "tree_black-poplar",
+        "tree_white-willow"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "critical",
+      "notes": {
+        "en": "Its caterpillars live on poplars and willows by the river.",
+        "fr": "Ses chenilles vivent sur les peupliers et les saules des rives."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Apatura ilia",
+          "url": "https://en.wikipedia.org/wiki/Apatura_ilia",
+          "quote": "The caterpillar host plants are willows and poplars, in particular Populus tremula and Populus nigra."
+        }
+      ]
+    },
+    {
+      "verb": "raises_young_on",
+      "source": "insect_musk-beetle",
+      "targets": [
+        "tree_white-willow"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "critical",
+      "notes": {
+        "en": "Its grubs grow in the wood of willows.",
+        "fr": "Ses larves grandissent dans le bois des saules."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Musk beetle",
+          "url": "https://en.wikipedia.org/wiki/Musk_beetle",
+          "quote": "The adults are usually found on leaves, especially those of the willow trees, where the larva of this species lives."
+        }
+      ]
+    },
+    {
+      "verb": "forages_on",
+      "source": "invertebrate_quimper-snail",
+      "targets": [
+        "tree_pedunculate-oak"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It grazes the fine threads of fungi on rotten oak stumps.",
+        "fr": "Il broute les fins filaments de champignons sur les souches de chêne pourries."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Escargot de Quimper",
+          "url": "https://en.wikipedia.org/wiki/Escargot_de_Quimper",
+          "quote": "This species of snail feeds on mycelia found on rotten, dead stumps (principally oak)."
+        }
+      ]
+    },
+    {
+      "verb": "trades_nutrients_with",
+      "source": "fungus_penny-bun",
+      "targets": [
+        "tree_pedunculate-oak",
+        "tree_european-beech",
+        "tree_sweet-chestnut"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "critical",
+      "notes": {
+        "en": "The fungus brings the tree water and minerals and gets sugar in return.",
+        "fr": "Le champignon apporte à l'arbre de l'eau et des sels minéraux et reçoit du sucre en retour."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Boletus edulis",
+          "url": "https://fr.wikipedia.org/wiki/Boletus_edulis",
+          "quote": "Le cèpe de Bordeaux est un champignon mycorhizien, c'est-à-dire qu'il vit en symbiose avec certains arbres hôtes comme le chêne, le châtaignier, le hêtre, l'épicéa et le sapin pectiné (mais pas avec le sapin de douglas, dont les plantations en masse constituent une menace pour le cèpe)."
+        }
+      ]
+    },
+    {
+      "verb": "parasitizes",
+      "source": "plant_european-mistletoe",
+      "targets": [
+        "plant_common-hawthorn"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "It roots in the branches and takes water and minerals from the shrub.",
+        "fr": "Il s'enracine dans les branches et prend de l'eau et des sels minéraux à l'arbuste."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Crataegus monogyna",
+          "url": "https://fr.wikipedia.org/wiki/Crataegus_monogyna",
+          "quote": "L'Aubépine monogyne peut être parasitée par le Gui, qui prélève ses nutriments et une partie de sa matière organique sur la plante hôte."
+        }
+      ]
+    },
+    {
+      "verb": "parasitizes",
+      "source": "plant_european-mistletoe",
+      "targets": [
+        "tree_black-poplar"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Poplars often carry many balls of mistletoe.",
+        "fr": "Les peupliers portent souvent de nombreuses boules de gui."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Peuplier noir",
+          "url": "https://fr.wikipedia.org/wiki/Peuplier_noir",
+          "quote": "Comme d'autres peupliers, il est parfois parasité par le gui."
+        }
+      ]
+    },
+    {
+      "verb": "eats_fruit",
+      "source": "bird_common-blackbird",
+      "targets": [
+        "plant_european-mistletoe",
+        "tree_european-holly",
+        "plant_common-ivy",
+        "plant_common-hawthorn",
+        "plant_bramble"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": {
+        "en": "From autumn to late winter it lives largely on the berries of hedges.",
+        "fr": "De l'automne à la fin de l'hiver, il vit surtout des baies des haies."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Merle noir",
+          "url": "https://fr.wikipedia.org/wiki/Merle_noir",
+          "quote": "En Europe tempérée, ils se nourrissent de baies de troène, de sureau noir, d'argouses, de cornouilles, de cerises, de mûres de roncier… En hiver, ils trouvent, encore accrochés aux rameaux, des fruits d'aubépine, de lierre grimpant, des sorbes, des boules de houx, du gui, des cynorhodons."
+        }
+      ]
+    },
+    {
+      "verb": "spreads_seeds_of",
+      "source": "bird_common-blackbird",
+      "targets": [
+        "plant_elderberry"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It swallows the berries and drops the seeds elsewhere.",
+        "fr": "Il avale les baies et dépose les graines plus loin."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Sambucus nigra",
+          "url": "https://en.wikipedia.org/wiki/Sambucus_nigra",
+          "quote": "A total of 22 species were observed eating elderberries, with the most important for dispersing the seeds being blackbird, song thrush, European robin, blackcap, and common starling, while blue tit and common woodpigeon were significant as seed predators."
+        }
+      ]
+    },
+    {
+      "verb": "spreads_seeds_of",
+      "source": "bird_common-blackbird",
+      "targets": [
+        "plant_bramble"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "It carries bramble seeds into new places.",
+        "fr": "Il porte les graines de ronce vers de nouveaux endroits."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Merle noir",
+          "url": "https://fr.wikipedia.org/wiki/Merle_noir",
+          "quote": "L'oiseau est aussi accusé de répandre des « mauvaises herbes », telles que les ronces, et d'entrer en compétition avec le reste de l'avifaune locale en ce qui concerne la nourriture et les sites de nidification."
+        }
+      ]
+    },
+    {
+      "verb": "spreads_seeds_of",
+      "source": "bird_common-blackbird",
+      "targets": [
+        "plant_cherry-laurel"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It carries the seeds of garden hedges into the woods.",
+        "fr": "Il porte les graines des haies de jardin jusque dans les bois."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Laurier-cerise",
+          "url": "https://fr.wikipedia.org/wiki/Laurier-cerise",
+          "quote": "La dissémination se fait essentiellement par endozoochorie : les fruits sont consommés occasionnellement par les merles et les étourneaux."
+        }
+      ]
+    },
+    {
+      "verb": "spreads_seeds_of",
+      "source": "bird_song-thrush",
+      "targets": [
+        "plant_elderberry"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It swallows the berries and drops the seeds elsewhere.",
+        "fr": "Elle avale les baies et dépose les graines plus loin."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Sambucus nigra",
+          "url": "https://en.wikipedia.org/wiki/Sambucus_nigra",
+          "quote": "A total of 22 species were observed eating elderberries, with the most important for dispersing the seeds being blackbird, song thrush, European robin, blackcap, and common starling, while blue tit and common woodpigeon were significant as seed predators."
+        }
+      ]
+    },
+    {
+      "verb": "nests_in",
+      "source": "bird_common-blackbird",
+      "targets": [
+        "plant_common-ivy",
+        "tree_european-holly",
+        "plant_common-hawthorn",
+        "plant_common-honeysuckle"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": {
+        "en": "It likes evergreen or thorny shrubs, where the nest is hard to reach.",
+        "fr": "Il aime les arbustes toujours verts ou épineux, où le nid est difficile à atteindre."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Common blackbird",
+          "url": "https://en.wikipedia.org/wiki/Common_blackbird",
+          "quote": "The breeding pair look for a suitable nest site in a creeper or bush, favouring evergreen or thorny species such as ivy, holly, hawthorn, honeysuckle or pyracantha."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_common-blackbird",
+      "targets": [
+        "invertebrate_common-earthworm"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It listens and looks for worms on short grass.",
+        "fr": "Il cherche les vers à la vue et à l'ouïe sur l'herbe rase."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Common blackbird",
+          "url": "https://en.wikipedia.org/wiki/Common_blackbird",
+          "quote": "It is omnivorous, eating a wide range of insects, earthworms, berries, and fruits."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_song-thrush",
+      "targets": [
+        "invertebrate_garden-snail"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It breaks the shells on a stone, which bird watchers call its anvil.",
+        "fr": "Elle casse les coquilles sur une pierre, qu'on appelle son enclume."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Song thrush",
+          "url": "https://en.wikipedia.org/wiki/Song_thrush",
+          "quote": "The song thrush is omnivorous, eating a wide range of invertebrates, especially earthworms and snails, as well as soft fruit and berries."
+        },
+        {
+          "title": "Song thrush",
+          "url": "https://en.wikipedia.org/wiki/Song_thrush",
+          "quote": "The thrush often uses a favorite stone as an \"anvil\" on which to break the shell of the snail before extracting the soft body and invariably wiping it on the ground before consumption."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_song-thrush",
+      "targets": [
+        "invertebrate_common-earthworm"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Earthworms and snails are its main animal food.",
+        "fr": "Vers de terre et escargots sont l'essentiel de sa nourriture animale."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Song thrush",
+          "url": "https://en.wikipedia.org/wiki/Song_thrush",
+          "quote": "The song thrush is omnivorous, eating a wide range of invertebrates, especially earthworms and snails, as well as soft fruit and berries."
+        }
+      ]
+    },
+    {
+      "verb": "nests_in",
+      "source": "bird_eurasian-wren",
+      "targets": [
+        "plant_common-ivy",
+        "plant_bramble"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": {
+        "en": "The male builds several round nests, and the female chooses one.",
+        "fr": "Le mâle bâtit plusieurs nids ronds, et la femelle en choisit un."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Eurasian wren",
+          "url": "https://en.wikipedia.org/wiki/Eurasian_wren",
+          "quote": "It is often tucked into a hole in a wall or tree trunk or a crack in a rock, but it can also be built in brambles, a bush or a hedge, among ivy on a bank, in thatch, or in abandoned bird's nests such as those of the house sparrow, swallow, house martin and dipper."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_dunnock",
+      "targets": [
+        "invertebrate_common-earthworm"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "It picks small animals from the ground under hedges.",
+        "fr": "Il ramasse de petits animaux au sol sous les haies."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Accenteur mouchet",
+          "url": "https://fr.wikipedia.org/wiki/Accenteur_mouchet",
+          "quote": "Les Accenteurs mouchets ont une alimentation composée principalement de petits insectes, d'araignées et de vers de terre qu'ils cherchent sur le sol, dans l'humus, ou près du sol."
+        }
+      ]
+    },
+    {
+      "verb": "eats_fruit",
+      "source": "bird_eurasian-bullfinch",
+      "targets": [
+        "plant_dog-rose",
+        "plant_elderberry"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "incidental",
+      "notes": {
+        "en": "In winter it eats the fruits of elder and wild rose.",
+        "fr": "En hiver, il mange les fruits du sureau et de l'églantier."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Bouvreuil pivoine",
+          "url": "https://fr.wikipedia.org/wiki/Bouvreuil_pivoine",
+          "quote": "En hiver, il mange les fruits secs et charnus des sureaux, églantiers, sorbiers et autres plantes ligneuses qui l'attirent dans les parcs."
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_eurasian-bullfinch",
+      "targets": [
+        "plant_stinging-nettle"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Seeds of wild plants feed it for much of the year.",
+        "fr": "Les graines de plantes sauvages le nourrissent une bonne partie de l'année."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Bouvreuil pivoine",
+          "url": "https://fr.wikipedia.org/wiki/Bouvreuil_pivoine",
+          "quote": "Mais lorsque la tige des plantes herbacées est trop faible pour supporter son poids (souvent sur les orties), il exécute un vol sur place, pendant quelques secondes mais répété, tout en cueillant les graines du bec."
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_yellowhammer",
+      "targets": [
+        "plant_stinging-nettle"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "It feeds on the ground on the seeds of grasses and wild plants.",
+        "fr": "Il se nourrit au sol de graines de graminées et de plantes sauvages."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Yellowhammer",
+          "url": "https://en.wikipedia.org/wiki/Yellowhammer",
+          "quote": "Typical food plants include common nettle, docks, common knotgrass, fat hen, common chickweed, and yarrow."
+        }
+      ]
+    },
+    {
+      "verb": "nests_in",
+      "source": "bird_common-linnet",
+      "targets": [
+        "plant_gorse",
+        "plant_common-hawthorn",
+        "plant_blackthorn"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": {
+        "en": "It needs short, thick, thorny shrubs for its nest.",
+        "fr": "Il lui faut des arbustes bas, denses et épineux pour son nid."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Common linnet",
+          "url": "https://en.wikipedia.org/wiki/Common_linnet",
+          "quote": "Short, thick, thorny hedgerows and scrub for nesting habitat"
+        }
+      ]
+    },
+    {
+      "verb": "nests_in",
+      "source": "bird_dartford-warbler",
+      "targets": [
+        "plant_gorse",
+        "plant_heather"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "critical",
+      "notes": {
+        "en": "It lives in low heath all year and nests inside the shrubs.",
+        "fr": "Elle vit dans la lande basse toute l'année et niche au cœur des arbustes."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Dartford warbler",
+          "url": "https://en.wikipedia.org/wiki/Dartford_warbler",
+          "quote": "In southern England the birds breed on heathlands, sometimes near the coast, and nest in either common gorse (Ulex europaeus) or common heather (Calluna vulgaris)."
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_meadow-pipit",
+      "targets": [
+        "plant_heather"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "In winter it adds small seeds to its insects.",
+        "fr": "En hiver, il ajoute de petites graines aux insectes."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Meadow pipit",
+          "url": "https://en.wikipedia.org/wiki/Meadow_pipit",
+          "quote": "It also eats the seeds of grasses, sedges, rushes, and heather, and crowberry berries, especially in winter."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_eurasian-woodcock",
+      "targets": [
+        "invertebrate_common-earthworm"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "critical",
+      "notes": {
+        "en": "It probes soft ground with its long bill at night.",
+        "fr": "Elle sonde la nuit les sols meubles de son long bec."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Eurasian woodcock",
+          "url": "https://en.wikipedia.org/wiki/Eurasian_woodcock",
+          "quote": "They mainly eat earthworms, but also insects and their larvae, freshwater molluscs and some plant seeds."
+        }
+      ]
+    },
+    {
+      "verb": "parasitizes",
+      "source": "bird_common-cuckoo",
+      "targets": [
+        "bird_dunnock",
+        "bird_meadow-pipit",
+        "bird_common-reed-warbler"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "critical",
+      "notes": {
+        "en": "It lays its egg in their nests, and they raise its chick.",
+        "fr": "Il pond dans leurs nids, et ils élèvent son jeune."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Common cuckoo",
+          "url": "https://en.wikipedia.org/wiki/Common_cuckoo",
+          "quote": "It is a brood parasite, which means it lays eggs in the nests of other bird species, particularly of dunnocks, meadow pipits, and reed warblers."
+        }
+      ]
+    },
+    {
+      "verb": "nests_in",
+      "source": "bird_common-reed-warbler",
+      "targets": [
+        "plant_common-reed"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "critical",
+      "notes": {
+        "en": "It weaves its nest between reed stems.",
+        "fr": "Elle tisse son nid entre les tiges de roseaux."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Common reed warbler",
+          "url": "https://en.wikipedia.org/wiki/Common_reed_warbler",
+          "quote": "The nest is usually placed in vegetation over water, especially in reeds of the genus Phragmites."
+        }
+      ]
+    },
+    {
+      "verb": "shelters_in",
+      "source": "bird_barn-swallow",
+      "targets": [
+        "plant_common-reed"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "On its travels and in winter, large flocks sleep in reed beds.",
+        "fr": "En voyage et en hiver, de grandes bandes dorment dans les roselières."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Barn swallow",
+          "url": "https://en.wikipedia.org/wiki/Barn_swallow",
+          "quote": "Individual birds tend to return to the same wintering locality each year and congregate from a large area to roost in reed beds."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_barn-swallow",
+      "targets": [
+        "insect_green-drake-mayfly"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "It catches mayflies as they rise from the water.",
+        "fr": "Elle attrape les éphémères quand elles sortent de l'eau."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Ephemera danica",
+          "url": "https://en.wikipedia.org/wiki/Ephemera_danica",
+          "quote": "These insects are aeroplankton and usually are food for swallows, trout and various species of amphibians and spiders."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_western-barn-owl",
+      "targets": [
+        "mammal_field-vole",
+        "mammal_wood-mouse"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "critical",
+      "notes": {
+        "en": "Small mammals are nearly all it eats, and voles come first.",
+        "fr": "Les petits mammifères sont presque toute sa nourriture, campagnols en tête."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Short-tailed field vole",
+          "url": "https://en.wikipedia.org/wiki/Short-tailed_field_vole",
+          "quote": "Field voles are an important part of the diet of barn owls and they are also preyed on by kestrels, other owls, weasels, stoats, foxes and snakes."
+        },
+        {
+          "title": "Effraie des clochers",
+          "url": "https://fr.wikipedia.org/wiki/Effraie_des_clochers",
+          "quote": "Son régime alimentaire se compose essentiellement de petits rongeurs (campagnols, mulots, souris) et musaraignes."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_western-barn-owl",
+      "targets": [
+        "mammal_common-vole"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "critical",
+      "notes": {
+        "en": "In fields its young depend on common voles.",
+        "fr": "Dans les champs, ses jeunes dépendent du campagnol des champs."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Common vole",
+          "url": "https://en.wikipedia.org/wiki/Common_vole",
+          "quote": "Buzzard, kestrel, long-eared owl, tawny owl, and barn owl are some of the birds that feed on the common vole and so delimit population sizes."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_tawny-owl",
+      "targets": [
+        "mammal_common-vole"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It hunts voles and mice from a perch at night.",
+        "fr": "Elle chasse la nuit campagnols et mulots depuis un perchoir."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Common vole",
+          "url": "https://en.wikipedia.org/wiki/Common_vole",
+          "quote": "Buzzard, kestrel, long-eared owl, tawny owl, and barn owl are some of the birds that feed on the common vole and so delimit population sizes."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_tawny-owl",
+      "targets": [
+        "mammal_wood-mouse"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "critical",
+      "notes": {
+        "en": "Wood mice are a staple in woodland.",
+        "fr": "Les mulots sont sa base dans les bois."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Tawny owl",
+          "url": "https://en.wikipedia.org/wiki/Tawny_owl",
+          "quote": "This species takes a wide range of prey, mainly woodland rodents, but also other mammals up to the size of a young rabbit, and birds, earthworms and beetles."
+        },
+        {
+          "title": "Wood mouse",
+          "url": "https://en.wikipedia.org/wiki/Wood_mouse",
+          "quote": "Predators of wood mice include foxes, snakes, weasels, cats, dogs, and birds of prey such as owls."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_common-buzzard",
+      "targets": [
+        "mammal_common-vole"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "critical",
+      "notes": {
+        "en": "Voles decide how many chicks it raises.",
+        "fr": "Les campagnols décident du nombre de jeunes qu'elle élève."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Common vole",
+          "url": "https://en.wikipedia.org/wiki/Common_vole",
+          "quote": "Buzzard, kestrel, long-eared owl, tawny owl, and barn owl are some of the birds that feed on the common vole and so delimit population sizes."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_common-buzzard",
+      "targets": [
+        "mammal_european-rabbit"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It takes rabbits wherever there are many.",
+        "fr": "Elle prend des lapins partout où ils sont nombreux."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Common buzzard",
+          "url": "https://en.wikipedia.org/wiki/Common_buzzard",
+          "quote": "One of these main prey types of import in the diets of common buzzards are leporids or lagomorphs, especially the European rabbit (Oryctolagus cuniculus) where it is found in numbers in a wild or feral state."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_common-buzzard",
+      "targets": [
+        "mammal_european-mole"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "It waits beside molehills.",
+        "fr": "Elle guette près des taupinières."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Common buzzard",
+          "url": "https://en.wikipedia.org/wiki/Common_buzzard",
+          "quote": "European mole (Talpa europaea) and this is one of the more important non-rodent prey items for the species."
+        }
+      ]
+    },
+    {
+      "verb": "nests_in",
+      "source": "bird_common-buzzard",
+      "targets": [
+        "tree_pedunculate-oak",
+        "tree_european-beech"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": {
+        "en": "It builds a large nest of branches in a big tree.",
+        "fr": "Elle construit un grand nid de branches dans un gros arbre."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Common buzzard",
+          "url": "https://en.wikipedia.org/wiki/Common_buzzard",
+          "quote": "In Germany, trees used for nesting consisted mostly of red beeches (Fagus sylvatica) (in 337 cases), whereas a further 84 were in assorted oaks."
+        },
+        {
+          "title": "Buse variable",
+          "url": "https://fr.wikipedia.org/wiki/Buse_variable",
+          "quote": "Les nids se trouvent à 50 % dans des chênes dans le Limousin et à 78 % en Côte-d'Or, mais en Finlande, ils sont à 66 % dans des épicéas et dans le Jura souabe, à 70 % dans des hêtres."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_common-kestrel",
+      "targets": [
+        "mammal_common-vole"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "critical",
+      "notes": {
+        "en": "It hovers over fields to spot voles.",
+        "fr": "Il vole sur place au-dessus des champs pour repérer les campagnols."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Common vole",
+          "url": "https://en.wikipedia.org/wiki/Common_vole",
+          "quote": "Buzzard, kestrel, long-eared owl, tawny owl, and barn owl are some of the birds that feed on the common vole and so delimit population sizes."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_common-kestrel",
+      "targets": [
+        "mammal_field-vole"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It hunts voles over rough grass.",
+        "fr": "Il chasse les campagnols au-dessus des herbes hautes."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Short-tailed field vole",
+          "url": "https://en.wikipedia.org/wiki/Short-tailed_field_vole",
+          "quote": "Field voles are an important part of the diet of barn owls and they are also preyed on by kestrels, other owls, weasels, stoats, foxes and snakes."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_eurasian-sparrowhawk",
+      "targets": [
+        "bird_great-tit",
+        "bird_eurasian-blue-tit",
+        "bird_common-blackbird"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "critical",
+      "notes": {
+        "en": "Small birds are nearly all it eats.",
+        "fr": "Les petits oiseaux sont presque toute sa nourriture."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Great tit",
+          "url": "https://en.wikipedia.org/wiki/Great_tit",
+          "quote": "The Eurasian sparrowhawk is a predator of great tits, with the young from second broods being at higher risk partly because of the hawk's greater need for food for its own developing young."
+        },
+        {
+          "title": "Eurasian blue tit",
+          "url": "https://en.wikipedia.org/wiki/Eurasian_blue_tit",
+          "quote": "The most important predators are probably the Eurasian sparrowhawk, and the domestic cat."
+        },
+        {
+          "title": "Épervier d'Europe",
+          "url": "https://fr.wikipedia.org/wiki/%C3%89pervier_d%27Europe",
+          "quote": "En un an, un couple d'Éperviers d'Europe pourrait tuer … 600 Merles noirs (Turdus merula) ou 110 Pigeons ramiers (Columba palumbus)."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_eurasian-sparrowhawk",
+      "targets": [
+        "bird_yellowhammer"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "It surprises birds that feed along hedges.",
+        "fr": "Il surprend les oiseaux qui se nourrissent le long des haies."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Yellowhammer",
+          "url": "https://en.wikipedia.org/wiki/Yellowhammer",
+          "quote": "Predators of the yellowhammer include the sparrowhawk, Eurasian goshawk, lesser spotted eagle, and Eurasian hobby."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_eurasian-sparrowhawk",
+      "targets": [
+        "bird_eurasian-bullfinch"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "It hunts bullfinches in hedges and woods.",
+        "fr": "Il chasse les bouvreuils dans les haies et les bois."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Bouvreuil pivoine",
+          "url": "https://fr.wikipedia.org/wiki/Bouvreuil_pivoine",
+          "quote": "L'Épervier d'Europe est le principal prédateur du Bouvreuil pivoine."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_eurasian-jay",
+      "targets": [
+        "bird_eurasian-bullfinch"
+      ],
+      "regions": [
+        "france"
+      ],
+      "takes": [
+        "eggs",
+        "chicks"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "It robs nests in spring.",
+        "fr": "Il pille les nids au printemps."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Bouvreuil pivoine",
+          "url": "https://fr.wikipedia.org/wiki/Bouvreuil_pivoine",
+          "quote": "Les œufs et les oisillons sont, eux, convoités principalement par le Geai des chênes, la Corneille noire, la belette, l'hermine et d'autres petits rongeurs."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_great-spotted-woodpecker",
+      "targets": [
+        "bird_great-tit"
+      ],
+      "regions": [
+        "france"
+      ],
+      "takes": [
+        "eggs",
+        "chicks"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "It opens tree holes and nest boxes to reach the young.",
+        "fr": "Il ouvre les cavités et les nichoirs pour prendre les jeunes."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Great tit",
+          "url": "https://en.wikipedia.org/wiki/Great_tit",
+          "quote": "The nests of great tits are raided by great spotted woodpeckers, particularly when nesting in certain types of nest boxes."
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_great-spotted-woodpecker",
+      "targets": [
+        "plant_hazel"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It wedges nuts in a crack in the bark to open them.",
+        "fr": "Il coince les noisettes dans une fente de l'écorce pour les ouvrir."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Pic épeiche",
+          "url": "https://fr.wikipedia.org/wiki/Pic_%C3%A9peiche",
+          "quote": "En dehors de cette période, il ajoute à son régime toutes sortes de végétaux, tels que des graines ligneuses de conifères, des baies (notamment des noisettes, noix, glands et noyaux de fruits dont il extrait l'amande), des pousses (bourgeons), voire la résine et la sève sucrée des arbres."
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "mammal_eurasian-red-squirrel",
+      "targets": [
+        "plant_hazel"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "critical",
+      "notes": {
+        "en": "Hazelnuts are among its richest food, and it buries many.",
+        "fr": "Les noisettes sont parmi ses aliments les plus riches, et il en enterre beaucoup."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Écureuil roux",
+          "url": "https://fr.wikipedia.org/wiki/%C3%89cureuil_roux",
+          "quote": "Il consomme aussi des noix, des noisettes, des faines, des châtaignes, mais aussi, en période de moindre abondance, des bourgeons, des fleurs d'arbres, des graines d'arbres précoces ou encore vertes (ormes, frênes, érables, tilleuls, charme, etc), quelques baies et fruits à pulpe et de l'écorce."
+        },
+        {
+          "title": "Écureuil roux",
+          "url": "https://fr.wikipedia.org/wiki/%C3%89cureuil_roux",
+          "quote": "Il est possible qu'on puisse ainsi expliquer la bonne germination des glands ou noisettes qu'il enterre et oublie, ces espèces vivant en symbiose avec de tels champignons."
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "bird_great-tit",
+      "targets": [
+        "tree_european-beech",
+        "plant_hazel"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "incidental",
+      "notes": {
+        "en": "Seeds and nuts carry it through winter.",
+        "fr": "Graines et noisettes lui font passer l'hiver."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Great tit",
+          "url": "https://en.wikipedia.org/wiki/Great_tit",
+          "quote": "Seeds and fruit usually come from deciduous trees and shrubs, like for instance the seeds of beech and hazel."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_common-kingfisher",
+      "targets": [
+        "fish_common-minnow",
+        "fish_brown-trout",
+        "fish_common-roach"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "critical",
+      "notes": {
+        "en": "It dives for fish a few centimeters long.",
+        "fr": "Il plonge pour des poissons de quelques centimètres."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Common kingfisher",
+          "url": "https://en.wikipedia.org/wiki/Common_kingfisher",
+          "quote": "Minnows, sticklebacks, small roach and trout are typical prey."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_common-kingfisher",
+      "targets": [
+        "fish_gudgeon"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Gudgeon are often on its menu.",
+        "fr": "Le goujon est souvent à son menu."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Gobio gobio",
+          "url": "https://en.wikipedia.org/wiki/Gobio_gobio",
+          "quote": "The gudgeon is a common prey of many fish-eating predators like the Eurasian otter or common kingfisher."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_common-kingfisher",
+      "targets": [
+        "invertebrate_freshwater-shrimp"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "In winter it also takes freshwater shrimps.",
+        "fr": "En hiver, il prend aussi des gammares."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Common kingfisher",
+          "url": "https://en.wikipedia.org/wiki/Common_kingfisher",
+          "quote": "About 60% of food items are fish, but this kingfisher also catches aquatic insects such as dragonfly larvae and water beetles, and, in winter, crustaceans including freshwater shrimps."
+        },
+        {
+          "title": "Martin-pêcheur d'Europe",
+          "url": "https://fr.wikipedia.org/wiki/Martin-p%C3%AAcheur_d%27Europe",
+          "quote": "Cet oiseau se nourrit de petits poissons (quatre à sept cm) et de petits animaux aquatiques (insectes notonectes, crustacés gammares et batraciens)."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_grey-wagtail",
+      "targets": [
+        "insect_green-drake-mayfly"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Mayflies are one of its main foods along streams.",
+        "fr": "Les éphémères sont l'une de ses principales nourritures au bord des ruisseaux."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Grey wagtail",
+          "url": "https://en.wikipedia.org/wiki/Grey_wagtail",
+          "quote": "These birds feed on a variety of aquatic invertebrates including adult flies, mayflies, beetles, crustacea and molluscs."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_red-fox",
+      "targets": [
+        "mammal_european-rabbit"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Rabbits and voles are the core of its diet.",
+        "fr": "Lapins et campagnols sont la base de son régime."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Red fox",
+          "url": "https://en.wikipedia.org/wiki/Red_fox",
+          "quote": "The red fox primarily feeds on small rodents, though it also hunts rabbits, squirrels, game birds, reptiles, invertebrates and young ungulates."
+        },
+        {
+          "title": "Renard roux",
+          "url": "https://fr.wikipedia.org/wiki/Renard_roux",
+          "quote": "L'espèce est classée dans l'ordre des Carnivora, mais il a un régime alimentaire omnivore à prédominance carnivore, et se nourrit surtout de rongeurs et de lapins, mais aussi d'insectes, de poissons ou de fruits."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_red-fox",
+      "targets": [
+        "mammal_field-vole"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It pounces on voles in long grass.",
+        "fr": "Il saute sur les campagnols dans l'herbe haute."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Short-tailed field vole",
+          "url": "https://en.wikipedia.org/wiki/Short-tailed_field_vole",
+          "quote": "Field voles are an important part of the diet of barn owls and they are also preyed on by kestrels, other owls, weasels, stoats, foxes and snakes."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_red-fox",
+      "targets": [
+        "mammal_roe-deer"
+      ],
+      "regions": [
+        "france"
+      ],
+      "takes": [
+        "fawns"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "It can take fawns hidden in the grass.",
+        "fr": "Il peut prendre des faons cachés dans l'herbe."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Chevreuil d'Europe",
+          "url": "https://fr.wikipedia.org/wiki/Chevreuil_d%27Europe",
+          "quote": "À l'heure actuelle, hormis dans les régions où le lynx est présent, seuls le renard roux ou des chiens errants exercent une pression sélective par la prédation, sur les très jeunes individus."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_red-fox",
+      "targets": [
+        "mammal_european-hedgehog"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "Few hunters get past its spines, but foxes sometimes do.",
+        "fr": "Peu de chasseurs passent ses piquants, mais le renard y arrive parfois."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Erinaceus europaeus",
+          "url": "https://fr.wikipedia.org/wiki/Erinaceus_europaeus",
+          "quote": "Les principaux prédateurs naturels du hérisson d'Europe sont le blaireau européen, le hibou grand-duc, la chouette hulotte, le renard, le sanglier, la buse variable, le chien et la fouine."
+        }
+      ]
+    },
+    {
+      "verb": "shelters_in",
+      "source": "mammal_red-fox",
+      "targets": [
+        "plant_bramble"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "Bramble thickets hide it by day.",
+        "fr": "Les ronciers le cachent le jour."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Ronce commune",
+          "url": "https://fr.wikipedia.org/wiki/Ronce_commune",
+          "quote": "De plus, les ronciers abritent certains grands mammifères, tels que les sangliers et les renards."
+        }
+      ]
+    },
+    {
+      "verb": "uses_home_made_by",
+      "source": "mammal_red-fox",
+      "targets": [
+        "mammal_european-badger"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Foxes move into parts of badger setts.",
+        "fr": "Le renard s'installe dans une partie des terriers de blaireau."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "European badger",
+          "url": "https://en.wikipedia.org/wiki/European_badger",
+          "quote": "European badgers have been known to share their burrows with other species, such as rabbits, red foxes, and raccoon dogs."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_european-badger",
+      "targets": [
+        "mammal_european-rabbit"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "It takes rabbits all year, above all the young.",
+        "fr": "Il prend des lapins toute l'année, surtout des jeunes."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "European badger",
+          "url": "https://en.wikipedia.org/wiki/European_badger",
+          "quote": "Badgers prey on rabbits all year round, particularly when their young are available."
+        }
+      ]
+    },
+    {
+      "verb": "eats_fruit",
+      "source": "mammal_european-badger",
+      "targets": [
+        "plant_bramble"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "Fruit fattens it up for winter.",
+        "fr": "Les fruits l'engraissent pour l'hiver."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "European badger",
+          "url": "https://en.wikipedia.org/wiki/European_badger",
+          "quote": "Fruits taken include windfall apples, pears, plums, blackberries, bilberries, raspberries, cherries, strawberries, acorns, beechmast, pignuts and wild arum corms."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_european-hedgehog",
+      "targets": [
+        "invertebrate_garden-snail"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Snails and slugs are a large part of its nightly round.",
+        "fr": "Escargots et limaces sont une grande part de sa tournée nocturne."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "European hedgehog",
+          "url": "https://en.wikipedia.org/wiki/European_hedgehog",
+          "quote": "Its diet consists largely of earthworms, as well as snails and slugs, beetles, ants, bees and wasps, earwigs, cockroaches, crickets and grasshoppers, butterflies and moths, and caterpillars and other insect larvae."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_greater-horseshoe-bat",
+      "targets": [
+        "insect_dor-beetle"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Dung beetles from grazed meadows feed it in late summer.",
+        "fr": "Les bousiers des prairies pâturées la nourrissent en fin d'été."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Greater horseshoe bat",
+          "url": "https://en.wikipedia.org/wiki/Greater_horseshoe_bat",
+          "quote": "Coleopterans (beetles) constitute around 33% of the diet, of which dung beetles and cockchafers are often taken."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_western-barn-owl",
+      "targets": [
+        "mammal_greater-horseshoe-bat"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "Owls sometimes catch bats as they leave their roost.",
+        "fr": "Les chouettes prennent parfois des chauves-souris à la sortie du gîte."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Rhinolophus ferrumequinum",
+          "url": "https://fr.wikipedia.org/wiki/Rhinolophus_ferrumequinum",
+          "quote": "Il est l’objet de la prédation du faucon crécerelle (Falco tinnunculus), de l’épervier d’Europe (Accipiter nisus), de l’effraie des clochers (Tyto alba), de la chouette hulotte (Strix aluco) et du hibou moyen-duc (Asio otus)."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_tawny-owl",
+      "targets": [
+        "mammal_greater-horseshoe-bat"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "Owls sometimes catch bats as they leave their roost.",
+        "fr": "Les chouettes prennent parfois des chauves-souris à la sortie du gîte."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Rhinolophus ferrumequinum",
+          "url": "https://fr.wikipedia.org/wiki/Rhinolophus_ferrumequinum",
+          "quote": "Il est l’objet de la prédation du faucon crécerelle (Falco tinnunculus), de l’épervier d’Europe (Accipiter nisus), de l’effraie des clochers (Tyto alba), de la chouette hulotte (Strix aluco) et du hibou moyen-duc (Asio otus)."
+        }
+      ]
+    },
+    {
+      "verb": "eats_seeds",
+      "source": "mammal_wood-mouse",
+      "targets": [
+        "tree_pedunculate-oak",
+        "tree_european-beech",
+        "tree_european-ash",
+        "plant_common-hawthorn"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": {
+        "en": "It stores tree seeds for winter, and those it forgets may grow.",
+        "fr": "Il met en réserve des graines d'arbres pour l'hiver, et celles qu'il oublie peuvent germer."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Wood mouse",
+          "url": "https://en.wikipedia.org/wiki/Wood_mouse",
+          "quote": "Wood mice are primarily seed eaters, particularly seeds of trees such as oak, beech, ash, lime, hawthorn and sycamore."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_european-mole",
+      "targets": [
+        "invertebrate_common-earthworm"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "critical",
+      "notes": {
+        "en": "It keeps hundreds of live worms in a larder.",
+        "fr": "Elle garde des centaines de vers vivants en réserve."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Taupe d'Europe",
+          "url": "https://fr.wikipedia.org/wiki/Taupe_d%27Europe",
+          "quote": "Le régime alimentaire de la Taupe d'Europe est principalement constitué de vers de terre."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_least-weasel",
+      "targets": [
+        "mammal_field-vole"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "critical",
+      "notes": {
+        "en": "It follows voles into their runs, and its numbers follow theirs.",
+        "fr": "Elle suit les campagnols dans leurs galeries, et ses effectifs suivent les leurs."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Least weasel",
+          "url": "https://en.wikipedia.org/wiki/Least_weasel",
+          "quote": "In England, a favoured prey item is the field vole (Microtus agrestis)."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_european-polecat",
+      "targets": [
+        "amphibian_common-frog"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Frogs become important food in late winter and spring.",
+        "fr": "Les grenouilles deviennent une nourriture importante en fin d'hiver et au printemps."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "European polecat",
+          "url": "https://en.wikipedia.org/wiki/European_polecat",
+          "quote": "In spring and winter, amphibians (especially grass frogs and green toads) become important food items."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_european-polecat",
+      "targets": [
+        "mammal_european-rabbit"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It often hunts rabbits, and is thin enough to enter burrows.",
+        "fr": "Il chasse souvent des lapins, et il est assez fin pour entrer dans les terriers."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "European polecat",
+          "url": "https://en.wikipedia.org/wiki/European_polecat",
+          "quote": "In Britain, it commonly kills brown rats and European rabbits, and is capable of killing larger prey, such as geese and hares."
+        }
+      ]
+    },
+    {
+      "verb": "uses_home_made_by",
+      "source": "mammal_european-polecat",
+      "targets": [
+        "mammal_european-badger"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "It moves into old badger setts.",
+        "fr": "Il s'installe dans d'anciens terriers de blaireau."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Mustela putorius",
+          "url": "https://fr.wikipedia.org/wiki/Mustela_putorius",
+          "quote": "À l'occasion, ils occupent des terriers abandonnés de blaireau européen ou de Renard roux."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_common-pipistrelle",
+      "targets": [
+        "insect_green-drake-mayfly"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "It hunts insects that hatch from the water.",
+        "fr": "Elle chasse les insectes qui sortent de l'eau."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Common pipistrelle",
+          "url": "https://en.wikipedia.org/wiki/Common_pipistrelle",
+          "quote": "It is insectivorous, preying on flies, caddisflies, lacewings, mayflies, and moths."
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "mammal_roe-deer",
+      "targets": [
+        "plant_bramble"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "In winter, bramble leaves are one of the green things left to eat.",
+        "fr": "En hiver, les feuilles de ronce sont l'une des dernières verdures à manger."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Chevreuil d'Europe",
+          "url": "https://fr.wikipedia.org/wiki/Chevreuil_d%27Europe",
+          "quote": "En hiver, il consomme les ronces, la bruyère callune, le lierre sur les troncs et quelques autres végétaux ou champignons."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_eurasian-otter",
+      "targets": [
+        "fish_european-eel"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Eels and trout are among the fish it eats most, depending on place and season.",
+        "fr": "Anguilles et truites sont parmi les poissons qu'elle mange le plus, selon le lieu et la saison."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Lutra lutra",
+          "url": "https://fr.wikipedia.org/wiki/Lutra_lutra",
+          "quote": "Elle se nourrit d'espèces de poissons différentes (anguilles, truites, épinochettes et épinoches) en fonction du milieu et de la saison."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_eurasian-otter",
+      "targets": [
+        "fish_brown-trout"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "In streams it lives largely on trout and other small fish.",
+        "fr": "Dans les ruisseaux, elle vit surtout de truites et d'autres petits poissons."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Lutra lutra",
+          "url": "https://fr.wikipedia.org/wiki/Lutra_lutra",
+          "quote": "Elle se nourrit d'espèces de poissons différentes (anguilles, truites, épinochettes et épinoches) en fonction du milieu et de la saison."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_eurasian-otter",
+      "targets": [
+        "fish_european-perch"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "It hunts perch in lakes and slow water.",
+        "fr": "Elle chasse la perche dans les lacs et les eaux calmes."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "European perch",
+          "url": "https://en.wikipedia.org/wiki/European_perch",
+          "quote": "Other non-avian predators include the northern pike (Esox lucius) and the Eurasian otter (Lutra lutra)."
+        }
+      ]
+    },
+    {
+      "verb": "shelters_in",
+      "source": "mammal_eurasian-otter",
+      "targets": [
+        "tree_common-alder",
+        "tree_european-ash"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": {
+        "en": "Its den, called a holt, is often under the roots of trees on the bank.",
+        "fr": "Sa tanière, la catiche, est souvent sous les racines des arbres de la berge."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Lutra lutra",
+          "url": "https://fr.wikipedia.org/wiki/Lutra_lutra",
+          "quote": "Elle fait sa tanière (qu'on appelle « catiche ») entre les racines des arbres des berges des cours d'eau ou dans d'autres cavités (cavité rocheuse, tronc creux, terrier d'une autre espèce)."
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "mammal_eurasian-beaver",
+      "targets": [
+        "tree_white-willow",
+        "tree_black-poplar"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "takes": [
+        "bark",
+        "twigs"
+      ],
+      "strength": "critical",
+      "notes": {
+        "en": "Willows and poplars are its main food, and they sprout again after it cuts them.",
+        "fr": "Saules et peupliers sont sa nourriture principale, et ils repoussent après la coupe."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "La Loire et le castor : synthèse du colloque de décembre 2024",
+          "url": "https://valdeloire.org/sites/mvl/files/2026-02/synthese_colloque_castor_decembre_2024.pdf",
+          "quote": "a un régime strictement herbivore, avec un goût prononcé pour l'écorce des saules et des peupliers."
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "mammal_eurasian-beaver",
+      "targets": [
+        "plant_yellow-water-lily",
+        "plant_common-cattail"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "takes": [
+        "rootstocks"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "In summer it adds water plants.",
+        "fr": "En été, il ajoute des plantes d'eau."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Eurasian beaver",
+          "url": "https://en.wikipedia.org/wiki/Eurasian_beaver",
+          "quote": "European beavers are herbivorous, eating \"water and river bank plants\", including tubers, shoots, twigs, leaves, buds, \"rootstocks of myrtles, cattails, water lilies\", and also trees (such as willow, aspen, and birch), including softwood tree bark."
+        }
+      ]
+    },
+    {
+      "verb": "uses_habitat_made_by",
+      "source": "fish_brown-trout",
+      "targets": [
+        "mammal_eurasian-beaver"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "Its ponds give trout depth and calm water.",
+        "fr": "Ses retenues offrent aux truites de la profondeur et du calme."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Eurasian beaver",
+          "url": "https://en.wikipedia.org/wiki/Eurasian_beaver",
+          "quote": "Beavers build dams that trap sediment, improve water quality, recharge groundwater tables and increase cover and forage for trout and salmon."
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "mammal_coypu",
+      "targets": [
+        "plant_yellow-water-lily"
+      ],
+      "regions": [
+        "france"
+      ],
+      "takes": [
+        "rootstocks"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It can clear whole beds of water-lilies.",
+        "fr": "Il peut faire disparaître des herbiers entiers de nénuphars."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Nuphar lutea",
+          "url": "https://fr.wikipedia.org/wiki/Nuphar_lutea",
+          "quote": "Cette plante est soumise à une prédation ou diverses dégradations par divers animaux herbivores (dont élan, rat musqué, ragondin, carpes...)."
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "mammal_coypu",
+      "targets": [
+        "plant_common-reed"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "In summer it grazes reeds in the water.",
+        "fr": "En été, il broute les roseaux dans l'eau."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Ragondin",
+          "url": "https://fr.wikipedia.org/wiki/Ragondin",
+          "quote": "En été, il mange également des pousses de carex, des roseaux, des potamots, des rubaniers ou des sagittaires."
+        }
+      ]
+    },
+    {
+      "verb": "shelters_in",
+      "source": "invertebrate_freshwater-pearl-mussel",
+      "targets": [
+        "fish_atlantic-salmon",
+        "fish_brown-trout"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "by": "larva",
+      "strength": "critical",
+      "notes": {
+        "en": "Its larvae ride on the gills of young salmon and trout and do them no harm. No fish, no mussels.",
+        "fr": "Ses larves voyagent sur les branchies de jeunes saumons et truites, sans leur nuire. Sans poissons, pas de moules."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Bretagne Vivante, La mulette perlière sur l'Élorn (2009)",
+          "url": "https://bretagne-environnement.fr/sites/default/files/imports/2009_Elorn-rapport-mulette.pdf",
+          "quote": "Ces dernières sont inhalées par de jeunes saumons atlantiques, truites de mer ou truites fario et se fixent sur leurs branchies."
+        },
+        {
+          "title": "Freshwater pearl mussel",
+          "url": "https://en.wikipedia.org/wiki/Freshwater_pearl_mussel",
+          "quote": "The host of freshwater pearl mussel larvae are juvenile fish from the salmonid family, which includes the Atlantic salmon and sea trout."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_atlantic-salmon",
+      "targets": [
+        "insect_green-drake-mayfly"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Young salmon live on insects of the stream before they leave for the sea.",
+        "fr": "Les jeunes saumons vivent des insectes du ruisseau avant de partir en mer."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Atlantic salmon",
+          "url": "https://en.wikipedia.org/wiki/Atlantic_salmon",
+          "quote": "The most commonly eaten foods include caddisflies, blackflies, mayflies, stoneflies, and chironomids, as well as terrestrial insects."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_brown-trout",
+      "targets": [
+        "fish_common-minnow"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Larger trout eat small fish.",
+        "fr": "Les plus grosses truites mangent de petits poissons."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Salmo trutta",
+          "url": "https://fr.wikipedia.org/wiki/Salmo_trutta",
+          "quote": "L'alimentation de la truite est variée selon son âge et évolue en fonction du type d'habitat, les jeunes truitelles se nourrissent exclusivement d'insectes et d'invertébrés tandis qu'à partir d'une certaine taille, la truite se nourrit aussi de jeunes poissons (vairons, goujons…)."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_brown-trout",
+      "targets": [
+        "fish_atlantic-salmon"
+      ],
+      "regions": [
+        "france"
+      ],
+      "takes": [
+        "young"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "Trout take young salmon in the same streams.",
+        "fr": "La truite prend de jeunes saumons dans les mêmes ruisseaux."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Atlantic salmon",
+          "url": "https://en.wikipedia.org/wiki/Atlantic_salmon",
+          "quote": "During these times, the Atlantic salmon are very susceptible to predation. Nearly 40% are eaten by trout alone."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_brown-trout",
+      "targets": [
+        "insect_green-drake-mayfly"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "In May and June trout rise to take mayflies.",
+        "fr": "En mai et juin, les truites montent gober les éphémères."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Ephemera danica",
+          "url": "https://en.wikipedia.org/wiki/Ephemera_danica",
+          "quote": "These insects are aeroplankton and usually are food for swallows, trout and various species of amphibians and spiders."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_brown-trout",
+      "targets": [
+        "fish_brook-lamprey"
+      ],
+      "regions": [
+        "france"
+      ],
+      "takes": [
+        "larvae"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "Trout eat many young larvae in the weeks after they hatch.",
+        "fr": "Les truites mangent beaucoup de jeunes larves dans les semaines qui suivent leur naissance."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Lampetra planeri",
+          "url": "https://fr.wikipedia.org/wiki/Lampetra_planeri",
+          "quote": "En effet, beaucoup de jeunes larves sont retrouvées dans les contenus stomacaux des truites farios, quelques semaines après le frai (Tronche, 2000)."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_brown-trout",
+      "targets": [
+        "amphibian_palmate-newt"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "Newts do best in ponds without fish.",
+        "fr": "Les tritons réussissent mieux dans les mares sans poissons."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Triton palmé",
+          "url": "https://fr.wikipedia.org/wiki/Triton_palm%C3%A9",
+          "quote": "Comme ses congénères, le triton palmé est la proie de nombreux animaux, que ce soit durant sa vie larvaire grand dytique, dytique bordé, larves de libellules, mais aussi des poissons comme la truite, la perche et l'épinoche ou à l'état adulte rapaces diurnes ou nocturnes, mammifères comme le blaireau, ou le renard, etc."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "amphibian_fire-salamander",
+      "targets": [
+        "insect_green-drake-mayfly"
+      ],
+      "regions": [
+        "france"
+      ],
+      "by": "larva",
+      "strength": "important",
+      "notes": {
+        "en": "Its larvae grow up in small streams, eating insect larvae.",
+        "fr": "Ses larves grandissent dans de petits ruisseaux en mangeant des larves d'insectes."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Salamandra salamandra",
+          "url": "https://fr.wikipedia.org/wiki/Salamandra_salamandra",
+          "quote": "La nourriture des larves de salamandre tachetée consiste essentiellement en des larves d'insectes comme des plécoptères (par exemple Protonemura auberti), des éphémères (spécialement Ephemera danica), des chironomes (spécialement Prodiamesa olivacea), des simulies, des trichoptères (surtout des espèces sans fourreaux, comme Rhyacophila dorsalis), ainsi que de petits amphipodes comme Gammarus fossarum."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "insect_golden-ringed-dragonfly",
+      "targets": [
+        "amphibian_fire-salamander"
+      ],
+      "regions": [
+        "france"
+      ],
+      "takes": [
+        "larvae"
+      ],
+      "by": "larva",
+      "strength": "incidental",
+      "notes": {
+        "en": "Both young live hidden in the same small streams.",
+        "fr": "Les jeunes des deux vivent cachés dans les mêmes petits ruisseaux."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Salamandra salamandra",
+          "url": "https://fr.wikipedia.org/wiki/Salamandra_salamandra",
+          "quote": "Parmi leurs prédateurs on trouve les larves d'odonates (notamment Cordulegaster boltonii et Cordulegaster bidentata)."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "amphibian_fire-salamander",
+      "targets": [
+        "invertebrate_common-earthworm"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It walks out on wet nights to hunt slow animals.",
+        "fr": "Elle sort les nuits humides chasser des animaux lents."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Salamandra salamandra",
+          "url": "https://fr.wikipedia.org/wiki/Salamandra_salamandra",
+          "quote": "Les vers de terre (Lumbricidae) sont également des proies très appréciées, ainsi que les araignées et les insectes qui sont fréquemment approchés « à la manière du caméléon » et ensuite, selon leur taille, attrapés soit avec la langue soit par un saut suivi d'un coup de mâchoire."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "amphibian_common-frog",
+      "targets": [
+        "invertebrate_common-earthworm"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Worms, slugs and insects on damp ground are its food.",
+        "fr": "Vers, limaces et insectes des sols humides sont sa nourriture."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Grenouille rousse",
+          "url": "https://fr.wikipedia.org/wiki/Grenouille_rousse",
+          "quote": "Elle se nourrit d'arthropodes, comme des petits insectes ou crustacés, d'arachnides, mais aussi de mollusques (limaces), de vers de terre et de larves d'amphibiens."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "amphibian_spiny-toad",
+      "targets": [
+        "invertebrate_common-earthworm"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It hunts by night in gardens and woods.",
+        "fr": "Il chasse la nuit dans les jardins et les bois."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Spiny toad",
+          "url": "https://en.wikipedia.org/wiki/Spiny_toad",
+          "quote": "These toads feed on a number of invertebrates from earthworms to insects and woodlice."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "amphibian_palmate-newt",
+      "targets": [
+        "amphibian_common-frog"
+      ],
+      "regions": [
+        "france"
+      ],
+      "takes": [
+        "tadpoles"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "In spring ponds, tadpoles are easy prey.",
+        "fr": "Au printemps, les têtards des mares sont des proies faciles."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Triton palmé",
+          "url": "https://fr.wikipedia.org/wiki/Triton_palm%C3%A9",
+          "quote": "Ils se nourrissent d'invertébrés (par exemple de petits insectes), de petits crustacés, de zooplancton, de daphnies et également de têtards de grenouille et des crevettes d'eau douce."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "amphibian_palmate-newt",
+      "targets": [
+        "invertebrate_freshwater-shrimp"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "It eats small crustaceans in the water.",
+        "fr": "Il mange de petits crustacés dans l'eau."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Triton palmé",
+          "url": "https://fr.wikipedia.org/wiki/Triton_palm%C3%A9",
+          "quote": "Ils se nourrissent d'invertébrés (par exemple de petits insectes), de petits crustacés, de zooplancton, de daphnies et également de têtards de grenouille et des crevettes d'eau douce."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "amphibian_natterjack-toad",
+      "targets": [
+        "insect_black-garden-ant"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It runs down ants and beetles on open ground.",
+        "fr": "Il attrape à la course fourmis et coléoptères sur les sols nus."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Crapaud calamite",
+          "url": "https://fr.wikipedia.org/wiki/Crapaud_calamite",
+          "quote": "Ses proies préférées sont des invertébrés : fourmis, lombrics, mollusques, cloportes, coléoptères et autres insectes."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "amphibian_great-crested-newt",
+      "targets": [
+        "invertebrate_common-earthworm"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "On land it hunts at night under logs and in grass.",
+        "fr": "À terre, il chasse la nuit sous les bûches et dans l'herbe."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Northern crested newt",
+          "url": "https://en.wikipedia.org/wiki/Northern_crested_newt",
+          "quote": "During the land phase, their prey include earthworms and other annelids, different insects and their larvae, woodlice, and snails and slugs."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "amphibian_great-crested-newt",
+      "targets": [
+        "amphibian_common-frog"
+      ],
+      "regions": [
+        "france"
+      ],
+      "takes": [
+        "tadpoles"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "In the breeding pond it eats the tadpoles of other amphibians.",
+        "fr": "Dans la mare de reproduction, il mange les têtards d'autres amphibiens."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Northern crested newt",
+          "url": "https://en.wikipedia.org/wiki/Northern_crested_newt",
+          "quote": "During the breeding season, they prey on various aquatic invertebrates (such as molluscs [particularly small bivalves], microcrustaceans, and insects), and also tadpoles and juveniles of other amphibians such as the common frog or common toad, and smaller newts (including conspecifics)."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_european-polecat",
+      "targets": [
+        "amphibian_agile-frog"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "It hunts frogs in woods and at ponds.",
+        "fr": "Il chasse les grenouilles dans les bois et près des mares."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Rana dalmatina",
+          "url": "https://fr.wikipedia.org/wiki/Rana_dalmatina",
+          "quote": "Ils payent alors souvent un fort tribut à la prédation du Putois d'Europe (Mustela putorius)."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "reptile_common-adder",
+      "targets": [
+        "mammal_field-vole"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "critical",
+      "notes": {
+        "en": "Voles are the main food of adults.",
+        "fr": "Les campagnols sont la nourriture principale des adultes."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Vipère péliade",
+          "url": "https://fr.wikipedia.org/wiki/Vip%C3%A8re_p%C3%A9liade",
+          "quote": "La vipère péliade se nourrit principalement de micromammifères comme des campagnols, des mulots, des souris et des musaraignes, ainsi que, dans une moindre mesure, des lézards."
+        },
+        {
+          "title": "Adder",
+          "url": "https://en.wikipedia.org/wiki/Adder",
+          "quote": "Their diet mainly consists of small mammals, such as mice, rats, voles, and shrews, as well as lizards."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "reptile_common-adder",
+      "targets": [
+        "reptile_viviparous-lizard"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Young adders live on small lizards.",
+        "fr": "Les jeunes vipères vivent de petits lézards."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Adder",
+          "url": "https://en.wikipedia.org/wiki/Adder",
+          "quote": "Juveniles will eat nestling mammals, small lizards and frogs as well as worms and spiders."
+        },
+        {
+          "title": "Vipère péliade",
+          "url": "https://fr.wikipedia.org/wiki/Vip%C3%A8re_p%C3%A9liade",
+          "quote": "La vipère péliade se nourrit principalement de micromammifères comme des campagnols, des mulots, des souris et des musaraignes, ainsi que, dans une moindre mesure, des lézards."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "reptile_common-adder",
+      "targets": [
+        "reptile_common-slow-worm"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "It is one of many animals that hunt slow worms.",
+        "fr": "Elle est l'un des nombreux animaux qui chassent l'orvet."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Common slow worm",
+          "url": "https://en.wikipedia.org/wiki/Common_slow_worm",
+          "quote": "Predators include adders, badgers, birds of prey, crows, domestic cats, foxes, hedgehogs, pheasants, and smooth snakes."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "reptile_common-slow-worm",
+      "targets": [
+        "invertebrate_garden-snail"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It hunts slugs, snails and worms at dusk.",
+        "fr": "Il chasse limaces, escargots et vers au crépuscule."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Common slow worm",
+          "url": "https://en.wikipedia.org/wiki/Common_slow_worm",
+          "quote": "The diet of a slow worm consists mainly of invertebrates, such as slugs, snails, and earthworms."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "reptile_barred-grass-snake",
+      "targets": [
+        "amphibian_common-frog"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "critical",
+      "notes": {
+        "en": "Frogs and toads are nearly all it eats.",
+        "fr": "Grenouilles et crapauds sont presque toute sa nourriture."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Barred grass snake",
+          "url": "https://en.wikipedia.org/wiki/Barred_grass_snake",
+          "quote": "Barred grass snakes are semi-aquatic and prey mainly on amphibians, especially common toads and common frogs;"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_little-tern",
+      "targets": [
+        "fish_common-bleak"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "critical",
+      "notes": {
+        "en": "It hovers, then dives for small fish near the surface.",
+        "fr": "Elle vole sur place, puis plonge sur les petits poissons de surface."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Little tern",
+          "url": "https://en.wikipedia.org/wiki/Little_tern",
+          "quote": "Like most other white terns, the little tern feeds by plunge-diving for fish, either in coastal saline environments, or inland, along larger rivers."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_common-tern",
+      "targets": [
+        "fish_common-bleak"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "critical",
+      "notes": {
+        "en": "It dives for small fish, and carries them whole to its chicks.",
+        "fr": "Elle plonge pour de petits poissons, qu'elle porte entiers à ses jeunes."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Sterne pierregarin",
+          "url": "https://fr.wikipedia.org/wiki/Sterne_pierregarin",
+          "quote": "Pour se nourrir, la sterne pierregarin repère les bancs de poissons et se positionne au-dessus en faisant un vol stationnaire de quelques secondes puis plonge en piqué pour saisir sa proie."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_osprey",
+      "targets": [
+        "fish_european-perch"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It dives feet first and carries the fish head forward.",
+        "fr": "Il plonge pattes en avant et porte le poisson tête devant."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "European perch",
+          "url": "https://en.wikipedia.org/wiki/European_perch",
+          "quote": "The European perch is a frequent prey of many fish-eating predators such as the Western osprey (Pandion haliaetus), great cormorant (Phalacrocorax carbo) and common kingfisher (Alcedo atthis), and it is an important item in the diet of the globally threatened Dalmatian pelican (Pelecanus crispus)."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_osprey",
+      "targets": [
+        "fish_chub",
+        "fish_common-barbel"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": {
+        "en": "Over the Loire it takes the fish that swim near the surface.",
+        "fr": "Sur la Loire, il prend les poissons qui nagent près de la surface."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Balbuzard pêcheur",
+          "url": "https://fr.wikipedia.org/wiki/Balbuzard_p%C3%AAcheur",
+          "quote": "Le Balbuzard pêcheur est un piscivore presque strict, puisque les poissons représentent 99 % de son régime alimentaire."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_great-cormorant",
+      "targets": [
+        "fish_european-perch"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It chases perch under water.",
+        "fr": "Il poursuit la perche sous l'eau."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "European perch",
+          "url": "https://en.wikipedia.org/wiki/European_perch",
+          "quote": "The European perch is a frequent prey of many fish-eating predators such as the Western osprey (Pandion haliaetus), great cormorant (Phalacrocorax carbo) and common kingfisher (Alcedo atthis), and it is an important item in the diet of the globally threatened Dalmatian pelican (Pelecanus crispus)."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_white-tailed-eagle",
+      "targets": [
+        "fish_northern-pike"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It snatches large fish near the surface.",
+        "fr": "Il saisit de gros poissons près de la surface."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "White-tailed eagle",
+          "url": "https://en.wikipedia.org/wiki/White-tailed_eagle",
+          "quote": "The most frequently recorded prey species in 18 food studies from across the range is the northern pike (Esox lucius), present in at least 16 of those studies."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_white-tailed-eagle",
+      "targets": [
+        "bird_eurasian-coot",
+        "bird_mallard"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": {
+        "en": "In winter it hunts water birds.",
+        "fr": "En hiver, il chasse les oiseaux d'eau."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "White-tailed eagle",
+          "url": "https://en.wikipedia.org/wiki/White-tailed_eagle",
+          "quote": "In inland regions, an avian prey species preferred by white-tailed eagles is the … Eurasian coot (Fulica atra)."
+        },
+        {
+          "title": "White-tailed eagle",
+          "url": "https://en.wikipedia.org/wiki/White-tailed_eagle",
+          "quote": "The most widely recorded avian prey species and, second most widely recorded prey species behind the pike, is the … mallard, due to its circumpolar range and commonality in many wetlands areas."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_white-tailed-eagle",
+      "targets": [
+        "bird_great-cormorant"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "It takes cormorants at their colonies.",
+        "fr": "Il prend des cormorans dans leurs colonies."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "White-tailed eagle",
+          "url": "https://en.wikipedia.org/wiki/White-tailed_eagle",
+          "quote": "They are reported to have attacked and eaten the largest seabirds they encounter, such as great cormorants (Phalacrocorax carbo), and in some cases, such as in the Baltic Sea, have nearly destroyed whole colonies, from the eggs to the adults which average about 2.57 kg."
+        }
+      ]
+    },
+    {
+      "verb": "competes_with",
+      "source": "bird_white-tailed-eagle",
+      "targets": [
+        "bird_osprey"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "It chases ospreys until they drop their fish.",
+        "fr": "Il poursuit les balbuzards jusqu'à ce qu'ils lâchent leur poisson."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "White-tailed eagle",
+          "url": "https://en.wikipedia.org/wiki/White-tailed_eagle",
+          "quote": "Besides competitive effects, white-tailed eagles may adversely effect ospreys by habitually robbing them of their catches."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_white-stork",
+      "targets": [
+        "invertebrate_common-earthworm"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It follows mowers and cattle through wet meadows.",
+        "fr": "Elle suit les faucheuses et les vaches dans les prairies humides."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "White stork",
+          "url": "https://en.wikipedia.org/wiki/White_stork",
+          "quote": "Common food items include insects (primarily beetles, grasshoppers, locusts and crickets), earthworms, reptiles, amphibians, particularly frog species such as the edible frog (Pelophylax kl."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_white-stork",
+      "targets": [
+        "invertebrate_red-swamp-crayfish"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "This newcomer is now eaten so often that in parts of Spain it colors the storks' beaks.",
+        "fr": "Cette nouvelle venue est si souvent mangée que, dans certaines régions d'Espagne, elle colore le bec des cigognes."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "White stork",
+          "url": "https://en.wikipedia.org/wiki/White_stork",
+          "quote": "In parts of Spain, studies have shown that the pigment is based on astaxanthin obtained from an introduced species of crayfish (Procambarus clarkii) and the bright red beak colours show up even in nestlings, in contrast to the duller beaks of young white storks elsewhere."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_great-egret",
+      "targets": [
+        "amphibian_agile-frog"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "It stalks frogs in shallow water.",
+        "fr": "Elle guette les grenouilles en eau peu profonde."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Great egret",
+          "url": "https://en.wikipedia.org/wiki/Great_egret",
+          "quote": "The great egret forages in shallow water or in drier habitats, feeding mainly on fish, frogs, other amphibians, mice, snakes, crayfish, aquatic insects, grasshoppers, and other insects"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_great-egret",
+      "targets": [
+        "invertebrate_red-swamp-crayfish"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Crayfish are an easy catch in summer pools.",
+        "fr": "Les écrevisses sont faciles à prendre dans les mares d'été."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Great egret",
+          "url": "https://en.wikipedia.org/wiki/Great_egret",
+          "quote": "The great egret forages in shallow water or in drier habitats, feeding mainly on fish, frogs, other amphibians, mice, snakes, crayfish, aquatic insects, grasshoppers, and other insects"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_grey-heron",
+      "targets": [
+        "bird_mallard"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "It can swallow ducklings and small ducks.",
+        "fr": "Il peut avaler des canetons et de petits canards."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Mallard",
+          "url": "https://en.wikipedia.org/wiki/Mallard",
+          "quote": "Mallards are also preyed upon by other waterside apex predators, such as grey herons (Ardea cinerea), great blue herons (Ardea herodias) and black-crowned night herons (Nycticorax nycticorax), the European herring gull (Larus argentatus), the wels catfish (Silurus glanis), and the northern pike (Esox lucius)."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_grey-heron",
+      "targets": [
+        "mammal_field-vole",
+        "mammal_wood-mouse"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "incidental",
+      "notes": {
+        "en": "On land it stalks voles and mice.",
+        "fr": "À terre, il guette campagnols et mulots."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Héron cendré",
+          "url": "https://fr.wikipedia.org/wiki/H%C3%A9ron_cendr%C3%A9",
+          "quote": "En effet, son régime alimentaire est également composé d'amphibiens, de reptiles, de crustacés, de petits mammifères (musaraignes d'eau, campagnols, mulots et rats), d'oiseaux et même de végétaux (bourgeons)."
+        }
+      ]
+    },
+    {
+      "verb": "eats_fruit",
+      "source": "bird_eurasian-golden-oriole",
+      "targets": [
+        "plant_bramble"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "In summer it eats soft fruit as well as caterpillars.",
+        "fr": "En été, il mange des fruits tendres en plus des chenilles."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Loriot d'Europe",
+          "url": "https://fr.wikipedia.org/wiki/Loriot_d%27Europe",
+          "quote": "Le loriot se délecte bien sûr de la chair de beaucoup d'autres fruits, tels que mûres, framboises, figues, baies de sorbier et dattes."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_red-backed-shrike",
+      "targets": [
+        "insect_dor-beetle"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Large beetles and crickets are its main prey.",
+        "fr": "Gros coléoptères et sauterelles sont ses proies principales."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Geotrupes stercorarius",
+          "url": "https://fr.wikipedia.org/wiki/Geotrupes_stercorarius",
+          "quote": "Le Bousier est la proie favorite de  nombreux oiseaux comme la Pie-grièche écorcheur, si un oiseau consomme un individu affecté par les traitements pesticides, il peut en mourir."
+        },
+        {
+          "title": "Pie-grièche écorcheur",
+          "url": "https://fr.wikipedia.org/wiki/Pie-gri%C3%A8che_%C3%A9corcheur",
+          "quote": "Son alimentation est constituée principalement d'insectes (93%), mais elle capture aussi des micromammifères (3%)(campagnols, musaraignes), de jeunes passereaux (1%) et d'autres animaux (des grenouilles, des lézards …(3%))."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_european-bee-eater",
+      "targets": [
+        "insect_yellow-legged-hornet"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "Bee-eaters eat hornets of any kind. How many of this one they take is not known here.",
+        "fr": "Le guêpier mange toutes sortes de frelons. On ignore combien de celui-ci il prend."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "European bee-eater",
+          "url": "https://en.wikipedia.org/wiki/European_bee-eater",
+          "quote": "As the name suggests, bee-eaters predominantly eat insects, especially bees, wasps, and  hornets."
+        }
+      ]
+    },
+    {
+      "verb": "shelters_in",
+      "source": "bird_common-moorhen",
+      "targets": [
+        "plant_common-reed"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Reeds hide its nest and its chicks.",
+        "fr": "Les roseaux cachent son nid et ses jeunes."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Gallinule poule-d'eau",
+          "url": "https://fr.wikipedia.org/wiki/Gallinule_poule-d%27eau",
+          "quote": "Cet oiseau construit un nid en forme de bol avec des roseaux et des tiges dans les feuillages au bord de l'eau et défend jalousement son territoire, surtout en période de reproduction."
+        }
+      ]
+    },
+    {
+      "verb": "shelters_in",
+      "source": "bird_eurasian-coot",
+      "targets": [
+        "plant_common-reed"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It nests in reed beds and other plants of the water's edge.",
+        "fr": "Elle niche dans les roselières et parmi les plantes du bord de l'eau."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Foulque macroule",
+          "url": "https://fr.wikipedia.org/wiki/Foulque_macroule",
+          "quote": "Migratrice partielle, au vol d'apparence laborieuse, elle niche dans les roselières ou parmi les plantes palustres."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_mink",
+      "targets": [
+        "fish_european-eel",
+        "amphibian_common-frog"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": {
+        "en": "It hunts in and out of the water, and native frogs have little defense against it.",
+        "fr": "Il chasse dans l'eau comme à terre, et les grenouilles d'ici se défendent mal contre lui."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "American mink",
+          "url": "https://en.wikipedia.org/wiki/American_mink",
+          "quote": "Marine species preyed upon in Britain include European eels, rock-pool fish such as blenny, shore crabs and crayfish."
+        },
+        {
+          "title": "Vison d'Amérique",
+          "url": "https://fr.wikipedia.org/wiki/Vison_d%27Am%C3%A9rique",
+          "quote": "L'espèce exerce une forte pression de prédation opportuniste sur les espèces locales fragilisées (amphibiens, oiseaux nichant au sol, ainsi que des micromammifères comme le campagnol amphibie ou le Desman des Pyrénées)."
+        },
+        {
+          "title": "American mink",
+          "url": "https://en.wikipedia.org/wiki/American_mink",
+          "quote": "The American mink is a carnivore that feeds on rodents, fish, crustaceans, frogs, and birds."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_mink",
+      "targets": [
+        "mammal_field-vole"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Voles are a large part of its food.",
+        "fr": "Les campagnols sont une grande part de sa nourriture."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "American mink",
+          "url": "https://en.wikipedia.org/wiki/American_mink",
+          "quote": "In Tartaria, the American mink's most important food items are voles, fish, crustaceans, frogs, and aquatic insects."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_mink",
+      "targets": [
+        "bird_common-moorhen"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It takes water birds from their nests, and swims well enough to reach them.",
+        "fr": "Il prend les oiseaux d'eau sur leur nid, et nage assez bien pour les atteindre."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "American mink",
+          "url": "https://en.wikipedia.org/wiki/American_mink",
+          "quote": "Minks in Britain prey on several bird species, with ducks, moorhens, and coots being most frequently targeted on lakes and rivers, while gulls are taken in coastal habitats."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_common-barbel",
+      "targets": [
+        "invertebrate_red-swamp-crayfish"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "Crayfish and other bottom animals are most of its food.",
+        "fr": "Écrevisses et autres animaux du fond sont l'essentiel de sa nourriture."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Barbus barbus",
+          "url": "https://fr.wikipedia.org/wiki/Barbus_barbus",
+          "quote": "Leurs repas se composent principalement d'écrevisses et de nombreuses autres espèces d'invertébrés gammares, aselles, larves de trichoptères, de plécoptères, de mollusques, ainsi que de jeunes poissons ou œufs…"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_common-barbel",
+      "targets": [
+        "invertebrate_freshwater-shrimp"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It feels for shrimps among the stones.",
+        "fr": "Il cherche les gammares entre les pierres."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Barbus barbus",
+          "url": "https://fr.wikipedia.org/wiki/Barbus_barbus",
+          "quote": "Leurs repas se composent principalement d'écrevisses et de nombreuses autres espèces d'invertébrés gammares, aselles, larves de trichoptères, de plécoptères, de mollusques, ainsi que de jeunes poissons ou œufs…"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_northern-pike",
+      "targets": [
+        "fish_common-roach"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "critical",
+      "notes": {
+        "en": "Pike follow roach to the deep water where they spend winter.",
+        "fr": "Le brochet suit les gardons jusqu'aux eaux profondes où ils passent l'hiver."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Northern pike",
+          "url": "https://en.wikipedia.org/wiki/Northern_pike",
+          "quote": "It migrates during a spawning season, and it follows prey fish like common roaches to their deeper winter quarters."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_northern-pike",
+      "targets": [
+        "fish_european-perch"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It ambushes perch among water plants.",
+        "fr": "Il guette la perche parmi les plantes d'eau."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "European perch",
+          "url": "https://en.wikipedia.org/wiki/European_perch",
+          "quote": "Other non-avian predators include the northern pike (Esox lucius) and the Eurasian otter (Lutra lutra)."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_northern-pike",
+      "targets": [
+        "bird_mallard"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "A large pike can take a duck from below.",
+        "fr": "Un gros brochet peut prendre un canard par en dessous."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Mallard",
+          "url": "https://en.wikipedia.org/wiki/Mallard",
+          "quote": "Mallards are also preyed upon by other waterside apex predators, such as grey herons (Ardea cinerea), great blue herons (Ardea herodias) and black-crowned night herons (Nycticorax nycticorax), the European herring gull (Larus argentatus), the wels catfish (Silurus glanis), and the northern pike (Esox lucius)."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_european-perch",
+      "targets": [
+        "fish_common-bleak",
+        "fish_common-roach"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "critical",
+      "notes": {
+        "en": "Adults hunt small fish in groups.",
+        "fr": "Les adultes chassent de petits poissons en groupe."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Perca fluviatilis",
+          "url": "https://fr.wikipedia.org/wiki/Perca_fluviatilis",
+          "quote": "La perche est un poisson carnassier vorace qui se nourrit de vers, de larves, d'insectes, de crustacés, d'écrevisses, d'alevins et de petits poissons comme les ablettes, les gardons et même des petites perches..."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_chub",
+      "targets": [
+        "fish_common-roach",
+        "fish_gudgeon",
+        "fish_common-minnow"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": {
+        "en": "Large chub eat many small fish.",
+        "fr": "Les gros chevesnes mangent beaucoup de petits poissons."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Squalius cephalus",
+          "url": "https://en.wikipedia.org/wiki/Squalius_cephalus",
+          "quote": "In the United Kingdom, chub have been recorded feeding on worms, molluscs, crustaceans, and various insect larvae while large chub eat considerable numbers of small fish, such as chub, eels, common dace, common roach, gudgeon and minnows as well as frogs, crayfish, voles and young water birds."
+        }
+      ]
+    },
+    {
+      "verb": "nests_in",
+      "source": "fish_european-bitterling",
+      "targets": [
+        "invertebrate_duck-mussel"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "critical",
+      "notes": {
+        "en": "The female lays her eggs inside the living mussel, where they are safe.",
+        "fr": "La femelle pond dans la moule vivante, où les œufs sont à l'abri."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "European bitterling",
+          "url": "https://en.wikipedia.org/wiki/European_bitterling",
+          "quote": "The female deposits her eggs inside freshwater mussels."
+        }
+      ]
+    },
+    {
+      "verb": "shelters_in",
+      "source": "invertebrate_duck-mussel",
+      "targets": [
+        "fish_european-perch",
+        "fish_common-roach",
+        "fish_chub"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "by": "larva",
+      "strength": "critical",
+      "notes": {
+        "en": "Its larvae ride on fish for a few weeks and so travel upstream.",
+        "fr": "Ses larves voyagent quelques semaines sur des poissons et remontent ainsi la rivière."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Anodonte des rivières",
+          "url": "https://fr.wikipedia.org/wiki/Anodonte_des_rivi%C3%A8res",
+          "quote": "L'espèce a divers poissons-hôtes comme la perche, le gardon, le chevesne, etc."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_gudgeon",
+      "targets": [
+        "invertebrate_freshwater-shrimp"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It sifts the sandy bottom for small animals.",
+        "fr": "Il fouille le fond de sable pour y trouver de petits animaux."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Gobio gobio",
+          "url": "https://fr.wikipedia.org/wiki/Gobio_gobio",
+          "quote": "C'est une espèce relativement opportuniste, qui se nourrit de petits mollusques, de larves d'insectes, vers, zooplanctons, crustacés (gammares, aselles) ainsi que de débris végétaux."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_wels-catfish",
+      "targets": [
+        "fish_sea-lamprey"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "A study of catfish at a fish pass on the Loire found more sea lamprey than any other prey.",
+        "fr": "Une étude de silures à une passe à poissons de la Loire a trouvé plus de lamproie marine que toute autre proie."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Silure glane",
+          "url": "https://fr.wikipedia.org/wiki/Silure_glane",
+          "quote": "Toujours en Val de Loire en termes de biomasse ingérée, c'est encore la lamproie marine qui domine parmi les proies, mais le saumon atlantique représente ensuite 19 % de la biomasse ingérée par le silure (en raison de son poids, malgré seulement deux spécimens retrouvés)."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_wels-catfish",
+      "targets": [
+        "fish_atlantic-salmon"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Salmon crowd together at dams and fish passes, where catfish wait.",
+        "fr": "Les saumons se pressent aux barrages et aux passes, où les silures attendent."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Silure glane",
+          "url": "https://fr.wikipedia.org/wiki/Silure_glane",
+          "quote": "Dans la Loire et la Garonne, où les poissons migrateurs comme la lamproie marine et le saumon atlantique sont présents et faciles à attraper au niveau des obstacles avec passes à poissons où ils se concentrent, ceux-ci peuvent constituer une part importante de son alimentation."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_wels-catfish",
+      "targets": [
+        "fish_european-eel",
+        "fish_common-barbel"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": {
+        "en": "It hunts by smell and touch in the dark.",
+        "fr": "Il chasse dans le noir à l'odorat et au toucher."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Silure glane",
+          "url": "https://fr.wikipedia.org/wiki/Silure_glane",
+          "quote": "ce sont là ses principales proies, avec l'anguille et les crustacés, devant le Barbeau et de nombreuses autres espèces)."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_wels-catfish",
+      "targets": [
+        "bird_mallard"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "Large ones take water birds from the surface.",
+        "fr": "Les plus gros prennent des oiseaux d'eau en surface."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Mallard",
+          "url": "https://en.wikipedia.org/wiki/Mallard",
+          "quote": "Mallards are also preyed upon by other waterside apex predators, such as grey herons (Ardea cinerea), great blue herons (Ardea herodias) and black-crowned night herons (Nycticorax nycticorax), the European herring gull (Larus argentatus), the wels catfish (Silurus glanis), and the northern pike (Esox lucius)."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_european-eel",
+      "targets": [
+        "invertebrate_red-swamp-crayfish"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It hunts crayfish at night.",
+        "fr": "Elle chasse les écrevisses la nuit."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Écrevisse de Louisiane",
+          "url": "https://fr.wikipedia.org/wiki/%C3%89crevisse_de_Louisiane",
+          "quote": "Outre les méthodes chimiques, on peut tenter une éradication par la lutte biologique en introduisant dans le milieu des poissons prédateurs comme les anguilles, la lotte, la perche et le brochet, mais surtout l'achigan à grande bouche."
+        },
+        {
+          "title": "European eel",
+          "url": "https://en.wikipedia.org/wiki/European_eel",
+          "quote": "Feeding occurs mainly at night via scent, with prey consisting of worms, fish (including ones too big to eat without biting off chunks), mollusks such as slugs, crustaceans such as crayfish, and occasionally plankton, when available in large quantities."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "fish_european-perch",
+      "targets": [
+        "invertebrate_red-swamp-crayfish"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "Perch eat small crayfish.",
+        "fr": "La perche mange de petites écrevisses."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Écrevisse de Louisiane",
+          "url": "https://fr.wikipedia.org/wiki/%C3%89crevisse_de_Louisiane",
+          "quote": "Outre les méthodes chimiques, on peut tenter une éradication par la lutte biologique en introduisant dans le milieu des poissons prédateurs comme les anguilles, la lotte, la perche et le brochet, mais surtout l'achigan à grande bouche."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "invertebrate_red-swamp-crayfish",
+      "targets": [
+        "amphibian_agile-frog"
+      ],
+      "regions": [
+        "france"
+      ],
+      "takes": [
+        "tadpoles"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It catches slow prey such as tadpoles, so frogs do badly in ponds it invades.",
+        "fr": "Elle attrape des proies lentes comme les têtards : les grenouilles réussissent mal dans les mares qu'elle envahit."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Écrevisse de Louisiane",
+          "url": "https://fr.wikipedia.org/wiki/%C3%89crevisse_de_Louisiane",
+          "quote": "Elle s'attaque principalement aux espèces à réactions lentes comme les têtards de grenouilles, insectes (Odonates, Éphéméroptères) et escargots, et moins aux espèces à réactions rapides, tels que les poissons à moustiques (Gambusia affinis)."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_great-tit",
+      "targets": [
+        "insect_yellow-legged-hornet"
+      ],
+      "regions": [
+        "france"
+      ],
+      "takes": [
+        "larvae"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "In autumn, tits open old hornet nests to eat what is left of the brood.",
+        "fr": "En automne, les mésanges ouvrent les vieux nids de frelons pour manger le reste du couvain."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Vespa velutina",
+          "url": "https://fr.wikipedia.org/wiki/Vespa_velutina",
+          "quote": "Durant cette période, il a été observé en France que certains oiseaux ravageaient le nid, par exemple la Mésange charbonnière qui se nourrit des restes du couvain."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "insect_yellow-legged-hornet",
+      "targets": [
+        "insect_buff-tailed-bumblebee"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "It hunts many kinds of insects, not only honeybees.",
+        "fr": "Il chasse bien d'autres insectes que l'abeille domestique."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Asian hornet",
+          "url": "https://en.wikipedia.org/wiki/Asian_hornet",
+          "quote": "V.velutina opportunistically hunts a very wide range of insects, including flies, dragonflies, and Orthoptera, typically capturing them by pursuit."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_great-spotted-woodpecker",
+      "targets": [
+        "insect_winter-moth"
+      ],
+      "regions": [
+        "france"
+      ],
+      "takes": [
+        "caterpillars"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "In spring it adds caterpillars to the grubs it digs from wood.",
+        "fr": "Au printemps, il ajoute des chenilles aux larves qu'il tire du bois."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Great spotted woodpecker",
+          "url": "https://en.wikipedia.org/wiki/Great_spotted_woodpecker",
+          "quote": "The bird also digs for Lepidoptera larvae like Acronicta rumicis."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_european-green-woodpecker",
+      "targets": [
+        "insect_black-garden-ant"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "critical",
+      "notes": {
+        "en": "Ants are most of its food, and it reaches them with a very long tongue.",
+        "fr": "Les fourmis sont l'essentiel de sa nourriture, et il les atteint avec une très longue langue."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Pic vert",
+          "url": "https://fr.wikipedia.org/wiki/Pic_vert",
+          "quote": "Dans le Brabant-Septentrional, aux Pays-Bas, l'analyse des fientes de jeunes au nid et d'adultes montre une prédominance de Lasius niger, la fourmi noire des jardins, chez les Pics verts vivant dans les milieux semi-ouverts, tandis que les oiseaux vivant dans la forêt consommaient plutôt Lasius platythorax et avaient un régime plus diversifié."
+        },
+        {
+          "title": "Eurasian green woodpecker",
+          "url": "https://en.wikipedia.org/wiki/Eurasian_green_woodpecker",
+          "quote": "The main food of the Eurasian green woodpecker is ants of the genera Lasius and Formica for which it spends much of its time foraging on the ground, though other insects and small reptiles are also taken occasionally."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_wild-boar",
+      "targets": [
+        "invertebrate_common-earthworm"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It turns over the soil with its snout to find worms and roots.",
+        "fr": "Il retourne le sol du groin pour trouver vers et racines."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Wild boar",
+          "url": "https://en.wikipedia.org/wiki/Wild_boar",
+          "quote": "In warm periods, it eats earthworms, insects, mollusks, fish, rodents, insectivores, bird eggs, lizards, snakes, frogs and carrion."
+        }
+      ]
+    },
+    {
+      "verb": "uses_home_made_by",
+      "source": "insect_buff-tailed-bumblebee",
+      "targets": [
+        "mammal_wood-mouse",
+        "mammal_field-vole"
+      ],
+      "regions": [
+        "france"
+      ],
+      "fulfillment": "any",
+      "strength": "important",
+      "notes": {
+        "en": "Queens start their nests in old burrows of small mammals.",
+        "fr": "Les reines commencent leur nid dans d'anciens terriers de petits mammifères."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Bombus terrestris",
+          "url": "https://en.wikipedia.org/wiki/Bombus_terrestris",
+          "quote": "Nests are usually found underground, such as in abandoned rodent dens."
+        }
+      ]
+    },
+    {
+      "verb": "eats_fruit",
+      "source": "bird_eurasian-bullfinch",
+      "targets": [
+        "plant_common-honeysuckle"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "It eats the red berries in autumn.",
+        "fr": "Les baies rouges sont mangées en automne."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Lonicera periclymenum",
+          "url": "https://en.wikipedia.org/wiki/Lonicera_periclymenum",
+          "quote": "The clusters of red berries are eaten in the autumn by birds such as thrushes, bullfinches and warblers."
+        }
+      ]
+    },
+    {
+      "verb": "eats_fruit",
+      "source": "bird_song-thrush",
+      "targets": [
+        "plant_common-honeysuckle"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "It eats the red berries in autumn.",
+        "fr": "Les baies rouges sont mangées en automne."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Lonicera periclymenum",
+          "url": "https://en.wikipedia.org/wiki/Lonicera_periclymenum",
+          "quote": "The clusters of red berries are eaten in the autumn by birds such as thrushes, bullfinches and warblers."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "mammal_european-badger",
+      "targets": [
+        "insect_european-stag-beetle"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "Badgers dig up the grubs and catch the adults.",
+        "fr": "Le blaireau déterre les larves et attrape les adultes."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Lucanus cervus",
+          "url": "https://en.wikipedia.org/wiki/Lucanus_cervus",
+          "quote": "cervus in Britain include cats, foxes, badgers, carrion crows, magpies, woodpeckers, kestrels, and false black widows;"
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_eurasian-jay",
+      "targets": [
+        "insect_european-stag-beetle"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "Jays catch the slow, heavy adults.",
+        "fr": "Le geai attrape les adultes, lents et lourds."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Lucanus cervus",
+          "url": "https://fr.wikipedia.org/wiki/Lucanus_cervus",
+          "quote": "Les lucanes cerfs-volants sont la proie des pies, des geais et ."
+        }
+      ]
+    },
+    {
+      "verb": "spreads_seeds_of",
+      "source": "bird_common-blackbird",
+      "targets": [
+        "plant_blackthorn"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Birds that eat sloes start new thickets elsewhere.",
+        "fr": "Les oiseaux qui mangent les prunelles font naître de nouveaux fourrés ailleurs."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Prunellier",
+          "url": "https://fr.wikipedia.org/wiki/Prunellier",
+          "quote": "Ses fruits attirent de nombreux oiseaux frugivores, tels que les grives et merles mais plaisent aussi au muscardin et autres micromammifères du bocage."
+        },
+        {
+          "title": "Prunellier",
+          "url": "https://fr.wikipedia.org/wiki/Prunellier",
+          "quote": "Apprécié des oiseaux qui disséminent ses graines, c'est un buisson qui peut vite envahir les friches et certaines pâtures délaissées."
+        }
+      ]
+    },
+    {
+      "verb": "spreads_seeds_of",
+      "source": "bird_song-thrush",
+      "targets": [
+        "plant_blackthorn"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Birds that eat sloes start new thickets elsewhere.",
+        "fr": "Les oiseaux qui mangent les prunelles font naître de nouveaux fourrés ailleurs."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Prunellier",
+          "url": "https://fr.wikipedia.org/wiki/Prunellier",
+          "quote": "Ses fruits attirent de nombreux oiseaux frugivores, tels que les grives et merles mais plaisent aussi au muscardin et autres micromammifères du bocage."
+        },
+        {
+          "title": "Prunellier",
+          "url": "https://fr.wikipedia.org/wiki/Prunellier",
+          "quote": "Apprécié des oiseaux qui disséminent ses graines, c'est un buisson qui peut vite envahir les friches et certaines pâtures délaissées."
+        }
+      ]
+    },
+    {
+      "verb": "eats_plant",
+      "source": "mammal_european-rabbit",
+      "targets": [
+        "plant_ribwort-plantain"
+      ],
+      "regions": [
+        "france"
+      ],
+      "takes": [
+        "leaves"
+      ],
+      "strength": "incidental",
+      "notes": {
+        "en": "Its leaves are part of the short grass rabbits graze.",
+        "fr": "Ses feuilles font partie de l'herbe rase que broute le lapin."
+      },
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "Plantago lanceolata",
+          "url": "https://en.wikipedia.org/wiki/Plantago_lanceolata",
+          "quote": "Songbirds eat the seeds, and the leaves are eaten by rabbits."
+        }
+      ]
+    },
+    {
+      "verb": "shelters_in",
+      "source": "fish_brown-trout",
+      "targets": [
+        "tree_common-alder"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Fish find cover among its roots, and its shade keeps the water cool.",
+        "fr": "Les poissons s'abritent dans ses racines, et son ombre garde l'eau fraîche."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Alnus glutinosa",
+          "url": "https://en.wikipedia.org/wiki/Alnus_glutinosa",
+          "quote": "It shades the water of rivers and streams, moderating the water temperature, and this benefits fish which also find safety among its exposed roots in times of flood."
+        }
+      ]
+    },
+    {
+      "verb": "suppresses",
+      "source": "plant_japanese-knotweed",
+      "targets": [
+        "plant_meadowsweet"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Under its dense stands, plants of the bank disappear.",
+        "fr": "Sous ses peuplements denses, les plantes des berges disparaissent."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Reynoutria japonica",
+          "url": "https://en.wikipedia.org/wiki/Reynoutria_japonica",
+          "quote": "Dense monospecific stands can reduce native plant assemblages and modify ecosystem functioning, including nutrient cycling."
+        }
+      ]
+    },
+    {
+      "verb": "suppresses",
+      "source": "plant_himalayan-balsam",
+      "targets": [
+        "plant_meadowsweet"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It grows faster and taller than native plants of the bank.",
+        "fr": "Elle pousse plus vite et plus haut que les plantes indigènes des berges."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Impatiens glandulifera",
+          "url": "https://en.wikipedia.org/wiki/Impatiens_glandulifera",
+          "quote": "Its aggressive seed dispersal, coupled with high nectar production which attracts pollinators, often allows it to out-compete native plants."
+        }
+      ]
+    },
+    {
+      "verb": "suppresses",
+      "source": "plant_cherry-laurel",
+      "targets": [
+        "plant_common-bluebell"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "Its evergreen shade leaves no spring light on the woodland floor.",
+        "fr": "Son ombre permanente ne laisse pas de lumière de printemps au sol des bois."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Prunus laurocerasus",
+          "url": "https://en.wikipedia.org/wiki/Prunus_laurocerasus",
+          "quote": "Its rapid growth, coupled with its evergreen habit and its tolerance of drought and shade, often allow it to out-compete and kill off native plant species."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_black-headed-gull",
+      "targets": [
+        "invertebrate_common-earthworm"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It follows tractors to pick worms from fresh furrows.",
+        "fr": "Elle suit les tracteurs pour prendre les vers des sillons frais."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Mouette rieuse",
+          "url": "https://fr.wikipedia.org/wiki/Mouette_rieuse",
+          "quote": "Principalement elle se nourrit d'animaux, insectes et vers de terre, mais également de végétaux et de déchets ménagers ou industriels."
+        }
+      ]
+    },
+    {
+      "verb": "eats",
+      "source": "bird_grey-heron",
+      "targets": [
+        "fish_common-roach"
+      ],
+      "regions": [
+        "france"
+      ],
+      "strength": "important",
+      "notes": {
+        "en": "It stands still in the shallows until a fish comes close.",
+        "fr": "Il reste immobile en eau peu profonde jusqu'à ce qu'un poisson approche."
+      },
+      "confidence": "inferred",
+      "evidence": [
+        {
+          "title": "Héron cendré",
+          "url": "https://fr.wikipedia.org/wiki/H%C3%A9ron_cendr%C3%A9",
+          "quote": "Le Héron cendré se nourrit le plus souvent de poissons, mais il n'est pas exclusivement ichtyophage."
         }
       ]
     }

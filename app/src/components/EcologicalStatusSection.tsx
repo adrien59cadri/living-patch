@@ -1,3 +1,4 @@
+import { getCommonName } from '../lib/labels';
 import type { Species } from '../types';
 import { ECOLOGICAL_STATUS_DESCRIPTIONS } from '../lib/designTokens';
 import { EcologicalStatusBadge } from './EcologicalStatusBadge';
@@ -23,9 +24,7 @@ function getSpeciesWithCode(code: EcologicalCode, speciesById: Map<string, Speci
   const result: Species[] = [];
   speciesById.forEach(s => { if (s.status === code) result.push(s); });
   return result.sort((a, b) => {
-    const na = typeof a.common_name === 'string' ? a.common_name : a.common_name.en;
-    const nb = typeof b.common_name === 'string' ? b.common_name : b.common_name.en;
-    return na.localeCompare(nb);
+    return getCommonName(a.common_name).localeCompare(getCommonName(b.common_name));
   });
 }
 
