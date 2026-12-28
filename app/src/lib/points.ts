@@ -159,6 +159,7 @@ export function noteOn(board: Board, before: GameState, after: GameState, move: 
     case 'fell': return `${TREES_CUT} of your ${nameOf(board, treeToCut(board, before)!)} are down. ${LIGHT[after.light!].name} now`;
     case 'gap_plan': return 'Whenever a gap closes over, a tree next to it comes out';
     case 'mow_plan': return 'A third is mown each year in late summer, after the nesting season';
+    case 'mend': case 'build': case 'outlet': case 'close': return 'The water moves at the end of the turn';
     case 'drain': return `This is now a ${WATER[after.water!].name.toLowerCase()}`;
     case 'dam': return after.water !== undefined ? `This is now a ${WATER[after.water].name.toLowerCase()}` : isWet(before) ? `The dam holds for ${DAM_HOLDS} more turns` : `The ground gets wet. Plants of dry ground have less room, and life of wet ground feels at home`;
     case 'pond': return `Pond life feels at home now${board.pondLife!.length > 0 ? `, and ${board.pondLife!.length} new species are among your cards` : ''}`;
@@ -220,6 +221,10 @@ export function titleOf(board: Board, move: Move, before: GameState): string {
     case 'fell': return 'Cut down a tree';
     case 'gap_plan': return 'Planned to keep the gaps open';
     case 'mow_plan': return 'Planned mowing by thirds';
+    case 'mend': return 'Mended the dam';
+    case 'build': return 'Built the dam higher';
+    case 'outlet': return 'Opened the outlet';
+    case 'close': return 'Closed the outlet';
     case 'drain': return 'Let some water out';
     case 'dam': return before.water !== undefined ? 'Raised the water' : isWet(before) ? 'Mended the dam' : 'Dammed the creek';
     case 'pond': return 'Dug a pond';

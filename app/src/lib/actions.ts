@@ -1,3 +1,4 @@
+import { workPrices } from './pondWeather';
 import {
   herdAction, BOX_COST, CORRIDOR_COST, CREW_COST, CULL_COST, CULL_SIZE, DAM_COST, DEER_FENCE_COST, FELL_COST, LADDER_COST, FENCE_COST, GAP_PLAN_COST, GIRDLE_COST, HOLES_HOLD, HUNT_COST, HUNT_KEEPS,
   LASTING_COST, MOST_SEEDS, MOST_VOLUNTEERS, MOW_COST, MOW_PART_COST, MOW_PLAN_COST, NURSERY_COST, NURSERY_GROWS, OPEN_COST, PROTECT_COST, SEED_COST, SHARE_COST, THRIVING_AT, VOLUNTEER_COST,
@@ -48,6 +49,10 @@ export const ACTIONS: Record<ActionId, Action> = {
   },
   box: { icon: '🪺', name: 'Nest boxes', does: `A species that nests in holes stops at ${HOLES_HOLD} here without them.`, cost: BOX_COST },
   pond: { icon: '🐸', name: 'Dig a pond', does: 'Brings the life of ponds among your cards.', cost: pondCost, from: 2 },
+  mend: { icon: '🪵', name: 'Mend the dam', does: 'Seal a leak before weather changes the level.', cost: workPrices.mend },
+  build: { icon: '🪵', name: 'Build the dam higher', does: 'Make room to hold another step of rain.', cost: workPrices.build },
+  outlet: { icon: '💧', name: 'Open outlet', does: 'Keep water at marsh height or lower.', cost: workPrices.outlet },
+  close: { icon: '💧', name: 'Close outlet', does: 'Let the pond fill again when it rains.', cost: workPrices.close },
   dam: {
     icon: '🦫', name: board => (changesWater(board) ? 'Raise the water' : 'Dam the creek'),
     does: board => (changesWater(board) ? 'One step wetter: from meadow to marsh to pond.' : 'Wets the ground. Life of wet ground feels at home, and plants of dry ground have less room.'),
@@ -90,6 +95,7 @@ const chapterOf = (state: GameState) => state.long?.chapter ?? 1;
 /** How these actions stand in this game. Those that this game never offers are left out. `buttons` are on the tile now */
 export function actionsNow(board: Board, state: GameState, ids: readonly ActionId[], buttons: readonly Move[] = [], learned: LearnId[] = []): ActionNow[] {
   return ids.flatMap(id => {
+    if ((!state.dam && id in workPrices) || (state.dam && (id === 'dam' || id === 'drain'))) return [];
     if (!board.grazer && herdAction(id)) return [];
     const { icon, name, does, cost, from: opens, isDone, how } = ACTIONS[id];
     const from = typeof opens === 'function' ? opens(board) : opens;

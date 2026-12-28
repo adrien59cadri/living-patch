@@ -567,3 +567,14 @@ The first place outside Pennsylvania. It is a new land (`hedgerows`), so no olde
 - Daily patches there have only blight and drought, and stay calm.
 
 The independent [oyster trial](oyster-trial.md) runs in `lib/reef.ts` and saves only the Settings switch.
+
+## Weather and dams trial
+
+Turn it on in Settings for new long or Let them come games at the Beaver pond. A saved seed ending in `!pond1` opts into this version of [prototype C](water-plan.md). The marker is stripped before dealing cards or drawing wishes. Old games, other places and daily patches keep their rules. Weather uses a separate random stream per base seed and turn. Keep this version playable if future trials change.
+
+- The tile gives the current level, crest, leak, usable height, outlet and two turns of forecast. Each filled wave is a step of water, the bar is the limit and the pointer shows the expected level after End. Words repeat the forecast.
+- The dam starts at height three with a one-step leak. Mend for one effort, build one step for two or open or close the marsh-height outlet for one. Work changes capacity immediately. Only End changes water. Four builders automatically mend or build every third turn up to the chosen limit.
+- Wet adds one (40%), dry takes one (18%) and steady holds. Full capacity buffers the first dry turn. Excess spills. After resolution, 18% wear can open a leak or erode an already leaking crest, never below one usable step. Next turn shows the damage before any work.
+- Weather replaces dam breaks and dry years. At their former checkpoints the chapter counts a turn with animals and no animal losses. Blight keeps its schedule. While waiting, check the next spells, plant, swap cards, address browsing or decide whether to keep shallows. No extra storage pond.
+
+These are playtest values. Run `npx tsx app/sim/audit/pond.ts` for paired care games. Idle means the policy chose End without another move. The audit also checks whether idle dry or steady turns still offered dam work, a swap or a new wish.

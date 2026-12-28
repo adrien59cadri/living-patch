@@ -290,6 +290,7 @@ export default function SettingsPage() {
         <h2 className="text-xl font-semibold text-emerald-900 mb-4">Game (beta)</h2>
         <div className="space-y-4">
           {([
+            ['betaWeather', 'Weather and dams', 'New long and Let them come games at the Beaver pond use rain and dry spells. Existing games keep their rules.'],
             ['betaReef', 'Two reefs, one boat', 'Try a three-minute oyster game from the play menu. Only this switch is saved.'],
             ['betaCampaign', 'Campaign: bring the creek back', 'Adds a story to Build a Patch: six missions over one year, in two places that you come back to. Your other games stay as they are.'],
             ['betaSlow', 'Slower pace', `Adds a choice when you start a new long game or “Let them come”: at most ${ADDS_A_TURN} new species a turn, and plants need some turns to grow before animals can live on them.`],

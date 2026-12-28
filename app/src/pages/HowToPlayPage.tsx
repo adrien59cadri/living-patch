@@ -79,6 +79,7 @@ export default function HowToPlayPage() {
       </Part>
 
       <Part id="modes">
+        <p>In the Weather and dams trial, mend before a dry spell, build to hold rain or open the outlet to keep a marsh. Water moves at End.</p>
         <p>In the optional oyster trial, survey before choosing which reef keeps the boat. Both need 16 oysters after year 11. Only the switch in Settings is saved.</p>
         <p>
           <strong>Single patches</strong> are played for their own sake: Today's patch, Practice and the Long game. <strong>Your world</strong> is the

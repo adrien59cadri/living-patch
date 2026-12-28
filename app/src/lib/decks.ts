@@ -1,3 +1,4 @@
+import { plainSeed } from './pondWeather';
 import type { Deck, Species, Start, Symbiosis } from '../types';
 import { INTERACTION_VERBS } from '../../../pack-tools/lib/interactions';
 import { LONG_RULES, buildBoard, buildPuzzle, deckWeb } from './game';
@@ -58,8 +59,9 @@ export function longGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[
 }
 
 function endlessGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string, rules: number, linksOf: number, help?: Help): Board | null {
-  const board = buildBoard(speciesAt(help?.brought ? { ...deck, species: [...new Set([...deck.species, ...help.brought])] } : deck, species, linksOf), linksIn(deck, linksAt(deck, symbiosis, linksOf)), { ...deck, help, start: startOf(deck, seed) }, seed, true, rules);
-  return board && { ...board, rules };
+  const dealSeed = deck.id === 'beaver_pond' && rules >= 22 ? plainSeed(seed) : seed;
+  const board = buildBoard(speciesAt(help?.brought ? { ...deck, species: [...new Set([...deck.species, ...help.brought])] } : deck, species, linksOf), linksIn(deck, linksAt(deck, symbiosis, linksOf)), { ...deck, help, start: startOf(deck, dealSeed) }, dealSeed, true, rules);
+  return board && { ...board, seed, rules, ...(dealSeed !== seed && { weatherTrial: true }) };
 }
 
 /** A long game in which the player only plants, and animals come by themselves. Being tried out */
