@@ -1823,17 +1823,13 @@ export function dependOn(board: Board, { patch, long }: Pick<GameState, 'patch' 
 /** How many plants keep an invasive one out. Where deer are eating, some of the young ones don't make it. */
 export const nativesNeeded = (herd: number) => (appetiteOf(herd) > 0 ? 2 : 1);
 
-/** Everything that goes when this turn ends, if nothing more is done about it. */
-export function lostNext(board: Board, state: GameState): string[] {
-  const now = new Set(diesNext(board, state));
-  const { setback, strikes } = setbackOf(board, state);
-  const struck = state.turn + 1 === strikes && isExposed(board, state)
-    ? plantsAtRisk(board, state.patch.filter(id => !now.has(id)), setback) : [];
-  const left = state.patch.filter(id => !now.has(id) && !struck.includes(id));
-  const first = state.turn + 1 === strikes && isExposed(board, state) ? firstToLeave(board, { ...state, patch: left }, setback) : [];
-  const gone = [...now, ...struck, ...first];
-  return [...gone, ...dependOn(board, state, gone)];
-}
+/**
+ * Everything that goes when this turn ends, if nothing more is done about it, and why. It plays the turn, so that it
+ * can't miss anything: deer and weeds, a setback, trees that close a meadow or a gap, and the animals that depend on them.
+ */
+export const lossesNext = (board: Board, state: GameState): GameState['lost'] =>
+  play(board, state, { type: 'end' }).lost.slice(state.lost.length);
+export const lostNext = (board: Board, state: GameState): string[] => lossesNext(board, state).map(l => l.id);
 
 /** Remove species, then every animal left without something it needs, and so on. */
 function removeFrom(board: Board, state: GameState, hit: { id: string; reason: string }[]): GameState {

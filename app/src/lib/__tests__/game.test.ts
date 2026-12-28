@@ -10,7 +10,7 @@ import type { Species } from '../../types';
 import type { Board, GameState, Move } from '../game';
 import type { Wish } from '../wishes';
 import { SETTINGS } from '../settings';
-import { longGameIn, puzzleIn } from '../decks';
+import { longGameIn, puzzleIn, wildGameIn } from '../decks';
 import { SETBACKS } from '../setbacks';
 import { GUIDE_CHAIN, GUIDE_START, GUIDE_STEPS, guideBoard, guideStep } from '../guide';
 import { shapeFor, shapes } from '../silhouettes';
@@ -19,7 +19,8 @@ import { buildIndexes } from '../../data';
 import { makeSpecies, makeSymbiosis } from '../../test/fixtures';
 import { basePack } from '../../test/realData';
 
-const { species, symbiosis, decks: [deck] } = buildIndexes([basePack]);
+const { species, symbiosis, decks } = buildIndexes([basePack]);
+const [deck] = decks;
 const boardFor = (seed: string) => buildBoard(species, symbiosis, deck, seed)!;
 const SEEDS = Array.from({ length: 40 }, (_, i) => `2026-01-${i}`);
 
@@ -640,6 +641,29 @@ describe('the warning before the end of a turn', () => {
       }
     }
     expect(losses).toBeGreaterThan(50);
+  });
+
+  // Found by the simulation audit: the forecast once knew nothing of closing gaps, a closing meadow or a mixed blight
+  it.each([['meadow', 'trees took over the meadow'], ['backyard_wood', 'when the gap closed'], ['pennypack', 'by the blight']])('names them in long games in %s too', (place, reason) => {
+    const deck = decks.find(d => d.id === place)!;
+    const reasons: string[] = [];
+    for (const deal of [longGameIn, wildGameIn]) for (const seed of ['long-p3001', 'slow-p3003', 'slow-gentle-p3002']) {
+      const board = deal(deck, species, symbiosis, seed)!;
+      let state = startGame(board);
+      while (state.turn < 40) {
+        if (isOver(state)) state = play(board, state, { type: 'goOn' });
+        // Light that will not last, for the gap to close later
+        if (canDo(board, state, { type: 'fell' })) state = play(board, state, { type: 'fell' });
+        for (const id of state.row) if (canAdd(board, state, id)) state = play(board, state, { type: 'add', id });
+        const warned = lostNext(board, state);
+        const after = play(board, state, end);
+        const lost = after.lost.slice(state.lost.length);
+        expect(warned).toEqual(lost.map(l => l.id));
+        reasons.push(...lost.map(l => l.reason));
+        state = after;
+      }
+    }
+    expect(reasons.join()).toContain(reason);
   });
 });
 
