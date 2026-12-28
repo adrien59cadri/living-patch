@@ -6,9 +6,11 @@ Self-contained work that any agent or person can take. The shared rules are in [
 1. Pull `main`, and take the first task that is **Open**, or the one you were asked for
 2. Make a branch, set the status here to **Taken** with the branch name, and open a draft pull request early, so that nobody does it twice
 3. One task per pull request. Set the status to **Done** with its number in the same pull request
+4. Bring in `main` when it moved, and fix your own conflicts and red checks. Say in the pull request what you checked and what is left to decide. Then take the next task without waiting for the review
 
 | | Task | Kind | Size | Status |
 |---|---|---|---|---|
+| 18 | [Oyster trial](#18-oyster-trial) | Build | Medium | Open, **next** |
 | 4 | [Playable replays](#4-playable-replays) | Build | Medium | Done [#154](https://github.com/adrien59cadri/living-patch/pull/154) |
 | 5 | [Evidence for what animals do](#5-evidence-for-what-animals-do) | Research | Small | Open |
 | 6 | [Habitat in the Life List](#6-habitat-in-the-life-list) | Fix | Small | Open |
@@ -23,7 +25,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 16 | [Keeping cats indoors](#16-keeping-cats-indoors) | Research | Small | Open |
 | 17 | [Links between documents](#17-links-between-documents) | Repo | Small | Done [#155](https://github.com/adrien59cadri/living-patch/pull/155) |
 
-**Why this order.** Start with 14 and 10, side by side. An oyster reef needs both: 14 lets a place do without a herd, and 10 finds what lives there. Then 4, and 17 and 15 when something small suits. The rest can be taken at any time.
+**Why this order.** 18 is the next thing to play. Then 9, 5, 13, 7, 6, 16, 11, 12.
 
 **Done:** 1 world overview ([#145](https://github.com/adrien59cadri/living-patch/pull/145)), 2 fixed games ([#150](https://github.com/adrien59cadri/living-patch/pull/150)), 3 mussel river research ([#148](https://github.com/adrien59cadri/living-patch/pull/148)), 8 faster unit tests ([#147](https://github.com/adrien59cadri/living-patch/pull/147)). Numbers are not used again.
 
@@ -31,7 +33,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 
 | Work, in this order | Files | State |
 |---|---|---|
-| The next place, its chapters and dangers | A design in `docs/`, no code | Next |
+| What follows the oyster trial | A design in `docs/`, no code | After task 18 |
 
 Except for task 14, a task that turns out to need a change to `game.ts` or a new `LONG_RULES` number should stop there. Say so in the pull request instead.
 
@@ -225,3 +227,21 @@ End with a ranking of the places and the reason for it.
 - No new package if a few lines do it
 
 **Done when** it passes on `main`, takes less than 2 seconds, and a test shows that it finds a missing file and a missing heading.
+
+## 18. Oyster trial
+
+**Goal.** [Two reefs, one boat](oyster-trial.md) can be played, as a switch under trials in Settings, off by default. Read the design first: it has the rules and their numbers.
+
+**Build**
+- The rules in one file of their own, `app/src/lib/reef.ts`: a deal from a seed, a move, a year. No screen code in it
+- A test that plays the six ways of the table, a few hundred games each. Looking first must win at least 25 points more often than the best way that doesn't look
+- A page at `/play/reef`, linked from the play menu while the switch is on. Two reefs side by side at 360 px, and the end with what was hidden
+- A link to the real reefs, and one line that says the reefs and numbers are invented
+
+**Watch out**
+- Leave `game.ts`, saves, `LONG_RULES`, packs and the map alone. This game keeps nothing but the switch
+- Color is never the only sign of where an oyster came from
+- Never call a reef restored, and give no reef the name of a real place
+- If a rule has to change to make it fun, change it, run the test and say so in the pull request
+
+**Done when** a new player can finish it in about 3 minutes without the How to play page, and the test guards the table.
