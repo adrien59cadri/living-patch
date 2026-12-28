@@ -104,7 +104,7 @@ export const readLong = (place: string): LongGame | null => {
 };
 const WORLD_KEY = 'living-patch-game-world-v1';
 /** What is kept for the whole map: streams opened, ladders and corridors made by games that are gone, and what the player has learned */
-type World = 'opened' | 'ladders' | 'corridors' | 'learned' | 'played' | `learned:${string}`;
+type World = 'opened' | 'ladders' | 'corridors' | 'learned' | 'played' | `learned:${string}` | `open:${string}`;
 const worldNow = (what: World): string[] => { const kept = read(WORLD_KEY)[what]; return Array.isArray(kept) ? kept : []; };
 const addToWorld = (what: World, ids: string[]) => {
   const all = new Set([...worldNow(what), ...ids]);
@@ -141,6 +141,24 @@ export function saveLearned(region: string, ids: LearnId[]) {
   const previous = readLearned(region);
   const learned = new Set([...previous, ...ids]);
   if (learned.size > previous.length) write(WORLD_KEY, { ...read(WORLD_KEY), [lessonsKey(region)]: [...learned] });
+}
+
+const openKey = (region: string) => `open:${region}` as const;
+/** The places of a map with a game on it, now or before */
+export const begunPlaces = (places: string[]): string[] => {
+  const begun = new Set([...playedPlaces(), ...startedLong().filter(shelf => shelf.endsWith('/wild')).map(placeOf)]);
+  return places.filter(id => begun.has(id));
+};
+/** The places the player has opened on a map. One begun before places had to be opened keeps all it had */
+export const readOpen = ({ region, places }: MapScope): string[] => {
+  const key = openKey(region);
+  return key in read(WORLD_KEY) ? worldNow(key) : begunPlaces(places).length > 0 ? places : [];
+};
+/** Keeps what was opened. Called without any as a map is first seen, so that it counts as begun after places had to be opened */
+export function saveOpen(map: MapScope, ids: string[] = []) {
+  const kept = readOpen(map);
+  const all = [...new Set([...kept, ...ids])];
+  if (all.length > kept.length || !(openKey(map.region) in read(WORLD_KEY))) write(WORLD_KEY, { ...read(WORLD_KEY), [openKey(map.region)]: all });
 }
 
 /** The game goes, but what it did for the whole map stays */
@@ -208,6 +226,7 @@ export function restartWorld(scope?: MapScope) {
   write(WORLD_KEY, scope ? {
     ...read(WORLD_KEY),
     [lessonsKey(scope.region)]: [],
+    [openKey(scope.region)]: [],
     played: worldNow('played').filter(id => !includes(id)),
     opened: worldNow('opened').filter(id => !includes(id)),
     ladders: worldNow('ladders').filter(id => !includes(id)),

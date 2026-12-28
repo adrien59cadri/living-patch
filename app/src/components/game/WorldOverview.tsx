@@ -4,9 +4,11 @@ import { Link } from 'react-router-dom';
 import { REGIONS } from '../../../../pack-tools/lib/vocabulary';
 import type { Deck, Path, Planned } from '../../types';
 import { canHelp, isOver, totalOf } from '../../lib/game';
-import { restartWorld, startedLong, worldLevel, worldPlaces } from '../../lib/gameStorage';
+import { restartWorld, begunPlaces, readOpen, startedLong, worldLevel, worldPlaces } from '../../lib/gameStorage';
 import { LEVELS } from '../../lib/level';
 import type { Patch } from '../../lib/patches';
+import { useUserPreferences } from '../../hooks/useUserPreferences';
+import { openPlaces } from '../../lib/opening';
 import { mapPath } from '../../lib/playPaths';
 import { listed } from '../../lib/points';
 import { Crumbs } from './Crumbs';
@@ -49,6 +51,7 @@ interface Props {
 export function WorldOverview({ decks, patches, planned, paths, opened, addPack, onReset }: Props) {
   const started = new Set(startedLong());
   const level = worldLevel();
+  const { preferences } = useUserPreferences();
   const maps = [...new Set(decks.map(d => d.region))].map(region => {
     const places = decks.filter(d => d.region === region);
     const begun = places.filter(d => started.has(`${d.id}/wild`));
@@ -57,7 +60,9 @@ export function WorldOverview({ decks, patches, planned, paths, opened, addPack,
     const rivers = paths.flatMap(p => p.opens && places.some(d => d.id === p.opens!.to) ? [p.opens.to] : []);
     const future = planned.filter(p => p.region === region);
     const points = active.filter(p => canHelp(p.state)).reduce((n, p) => n + totalOf(p.board, p.state), 0);
-    return { region, places, begun, active, chapters, rivers, future, points };
+    const ids = places.map(d => d.id);
+    const waiting = preferences.allPlaces ? 0 : ids.length - openPlaces(places, readOpen({ region, places: ids }), begunPlaces(ids)).length;
+    return { region, places, waiting, begun, active, chapters, rivers, future, points };
   });
   return (
     <div className="space-y-4 text-sm text-stone-700">
@@ -69,10 +74,10 @@ export function WorldOverview({ decks, patches, planned, paths, opened, addPack,
         {level && <p className="mt-1 text-emerald-50">{LEVELS[level].icon} Difficulty: {LEVELS[level].name}</p>}
       </header>
       <div className="grid gap-4 md:grid-cols-2">
-        {maps.map(({ region, places, begun, active, chapters, rivers, future, points }) => (
+        {maps.map(({ region, places, waiting, begun, active, chapters, rivers, future, points }) => (
           <Link key={region} to={mapPath(region)} className="rounded-2xl border border-stone-200 bg-white p-5 text-stone-700 no-underline hover:border-emerald-600">
             <h2 className="flex justify-between gap-2 text-lg font-bold text-emerald-800">{REGIONS[region].label}<span aria-hidden="true">→</span></h2>
-            <p className="mt-2 font-medium">{begun.length} of {places.length} {places.length === 1 ? 'place' : 'places'} started</p>
+            <p className="mt-2 font-medium">{begun.length} of {places.length} {places.length === 1 ? 'place' : 'places'} started{waiting > 0 && ` · ${waiting} not open yet`}</p>
             <progress aria-label="Places started" className="my-2 h-2 w-full accent-emerald-700" value={begun.length} max={places.length} />
             {active.length < begun.length && <p>Some saves could not be replayed. Their scores are unavailable.</p>}
             <p>{chapters} {chapters === 1 ? 'chapter' : 'chapters'} done · {new Set(active.flatMap(p => p.state.patch)).size} species · {points} points</p>
