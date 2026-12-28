@@ -1,4 +1,19 @@
-# LivingPatch – Claude Memory Context
+# LivingPatch – shared repository instructions
+
+Claude is the primary agent. Codex, Copilot and other assistants should use this file and the existing project docs. Keep shared rules here once. Do not create parallel agent instruction files or copy guidance between tools.
+
+## Minimize tokens and model calls
+
+- Start with the diff and a targeted search. Read only the relevant sections. Query large JSON files with a tool and return just the matching records or counts.
+- Use existing commands for validation, formatting, data extraction and tests. Batch independent lookups and summarize results. Inspect detailed logs only where needed.
+- Automate repetitive, deterministic work in scripts. Extend an existing script when possible. Keep one-off helpers temporary and commit reusable automation with the tools it serves.
+- Reserve model calls for judgment, such as deciding whether a source supports a claim. Reuse verified findings across a batch. Never skip source review or required checks to save tokens.
+
+## Before changing the project
+
+- For data work, follow [pack instructions](pack-tools/.instructions.md). Preserve species IDs and aliases so links and saved sightings survive renames.
+- For game rules, read [game design](docs/game-design.md). Saved games replay moves. Check whether a data or rule change alters old deals or outcomes and preserve prior behavior using the versioning guidance below. Update the design and [How to play](app/src/pages/HowToPlayPage.tsx) with rule changes.
+- Run focused checks while working and `npm run check` from the root before pushing. Browser tests run separately with `npm run test:e2e` after a build.
 
 ## Project Overview
 
@@ -38,7 +53,6 @@ Full guide: `pack-tools/README.md`.
 - The slower pace (`lib/slow.ts`, `board.isSlow`) is a trial behind `preferences.betaSlow`, for new long games. It is part of the seed (`slow-…`, not `long-…`), so it needs no rules number until players have saved games worth keeping. What animals live on is `grownOf(state)`, not `state.patch`; whether they stay goes by the whole patch.
 - The campaign (`campaigns` in a pack, `lib/campaign.ts`, `/play/campaign`) is a trial behind `preferences.betaCampaign`. Its missions go on with the same patches, kept in `CampaignSave` and not with the long games. `events` (`lib/events.ts`, `EVENT_IDS`) are what happened between visits, played as `event` moves. Never rename the ID of a step or choice, and add events only at the end. `components/game/Game.tsx` is the game itself, used by `PlayPage` and `CampaignPage`.
 - `docs/knowledge/` holds graded studies and official reports on restoration, where they disagree, and what they mean for the game. Check it before adding a scenario, and add new sources there as links.
-- `npm run pack:validate` must pass; the build stops otherwise. Run `npm run check` before pushing.
 
 ---
 
