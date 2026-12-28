@@ -35900,6 +35900,50 @@
           "quote": "The most abundant and constant in the contents of the intestines are unicellular algae."
         }
       ]
+    },
+    {
+      "verb": "shelters_in",
+      "source": "invertebrate_eastern-elliptio",
+      "targets": [
+        "fish_american-eel"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "by": "larva",
+      "strength": "important",
+      "notes": "Eastern elliptio larvae attach to the American eel and develop into young mussels before dropping off. Other fish can host them too. The eel carries the larvae and is not prey. Adult mussels live independently.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "USGS, 2013. Newly documented host fishes for the eastern elliptio mussel",
+          "url": "https://www.usgs.gov/publications/newly-documented-host-fishes-eastern-elliptio-mussel-elliptio-complanata",
+          "quote": "American eel was the most effective host"
+        }
+      ]
+    },
+    {
+      "verb": "shelters_in",
+      "source": "invertebrate_yellow-lampmussel",
+      "targets": [
+        "fish_white-perch",
+        "fish_yellow-perch"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "fulfillment": "any",
+      "by": "larva",
+      "strength": "important",
+      "notes": "Yellow lampmussel larvae attach to a fish and develop into young mussels. In Maine trials either white perch or yellow perch could carry them through this stage. Adult mussels no longer need a host.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "COSEWIC. Yellow lampmussel biology, host trials in Maine",
+          "url": "https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/yellow-lampmussel/chapter-6.html",
+          "quote": "Juveniles of L. cariosa transformed on P. flavescens and M. americana."
+        }
+      ]
     }
   ]
 }

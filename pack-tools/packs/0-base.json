@@ -1980,6 +1980,18 @@
           "id": "mammal_house-mouse",
           "familiarity": "familiar",
           "status": "nnna"
+        },
+        {
+          "id": "invertebrate_eastern-elliptio"
+        },
+        {
+          "id": "invertebrate_yellow-lampmussel"
+        },
+        {
+          "id": "fish_white-perch"
+        },
+        {
+          "id": "fish_yellow-perch"
         }
       ],
       "taxonomic_groups": [
