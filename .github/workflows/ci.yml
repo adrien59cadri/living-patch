@@ -52,7 +52,7 @@ jobs:
             app/package-lock.json
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --no-fund --no-audit
 
       - name: Install root dependencies
         run: npm install --no-fund --no-audit --ignore-scripts
@@ -86,14 +86,14 @@ jobs:
 
   e2e:
     name: E2E tests
-    needs: [ci, pack-tools-tests]
+    # Preview uses its own root-relative build. Deployment still waits for all jobs.
     # Playwright 1.60 does not support Ubuntu 26.04, which ubuntu-latest now is
     runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: app
     env:
-      PLAYWRIGHT_BROWSERS_PATH: app/.pw-browsers
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/app/.pw-browsers
 
     steps:
       - uses: actions/checkout@v4
@@ -107,7 +107,7 @@ jobs:
             app/package-lock.json
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --no-fund --no-audit
 
       - name: Install root dependencies
         run: npm install --no-fund --no-audit --ignore-scripts
@@ -117,9 +117,8 @@ jobs:
         uses: actions/cache@v4
         id: playwright-cache
         with:
-          path: app/.pw-browsers
-          key: playwright-chromium-${{ hashFiles('app/package-lock.json') }}
-          restore-keys: playwright-chromium-
+          path: ${{ env.PLAYWRIGHT_BROWSERS_PATH }}
+          key: playwright-chromium-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('app/package-lock.json') }}
 
       - name: Install Playwright browsers
         if: steps.playwright-cache.outputs.cache-hit != 'true'
@@ -128,13 +127,6 @@ jobs:
       - name: Install Playwright system deps (from cache)
         if: steps.playwright-cache.outputs.cache-hit == 'true'
         run: npx playwright install-deps chromium
-
-      - name: Cache build
-        uses: actions/cache@v4
-        with:
-          path: app/dist
-          key: build-${{ github.sha }}
-          restore-keys: build-
 
       - name: Build for preview
         run: npm run build
