@@ -1481,6 +1481,23 @@
       "about": {
         "en": "Green hills, oak and beech, and short rivers to the sea. How much grazing is right?",
         "fr": "Des collines vertes, des chênes et des hêtres, et de courtes rivières vers la mer. Combien de pâturage faut-il ?"
+      },
+      "real": {
+        "facts": [
+          {
+            "en": "In the Basque mountains, herds feed on grass in meadows and roam freely on summer pastures. Some marked trails cross grazing land.",
+            "fr": "En montagne basque, les troupeaux se nourrissent d’herbe dans les prairies et pâturent en liberté dans les estives. Des sentiers balisés traversent ces pâturages."
+          }
+        ],
+        "links": [
+          {
+            "title": {
+              "en": "Basque Country Community — mountain guide, page 2 (in French)",
+              "fr": "Communauté Pays Basque — Guide des bonnes pratiques en montagne basque, page 2"
+            },
+            "url": "https://www.communaute-paysbasque.fr/fileadmin/user_upload/import/Guide_des_bonnes_pratiques_en_montagne_basque_VF.pdf#page=2"
+          }
+        ]
       }
     },
     {
@@ -1502,17 +1519,17 @@
       "real": {
         "facts": [
           {
-            "en": "The Marais d'Orx, north of Bayonne, is one of these marshes. It has been a national nature reserve since 1995.",
-            "fr": "Le marais d'Orx, au nord de Bayonne, est l'un de ces marais. C'est une réserve naturelle nationale depuis 1995."
+            "en": "At the Marais d’Orx, a former agricultural polder, migrating birds stop to rest and feed. In 1995, 774 hectares became a national nature reserve.",
+            "fr": "Au marais d’Orx, ancien polder agricole, les oiseaux migrateurs font halte pour se reposer et se nourrir. En 1995, 774 hectares ont été classés en réserve naturelle nationale."
           }
         ],
         "links": [
           {
             "title": {
-              "en": "Wikipedia: Marais d'Orx (in French)",
-              "fr": "Wikipédia : marais d'Orx"
+              "en": "French nature reserves — Marais d’Orx (in French)",
+              "fr": "Réserves naturelles de France — Marais d’Orx"
             },
-            "url": "https://fr.wikipedia.org/wiki/Marais_d%27Orx"
+            "url": "https://reserves-naturelles.org/reserves/marais-dorx/"
           }
         ]
       }
