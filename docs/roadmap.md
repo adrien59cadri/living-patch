@@ -92,6 +92,24 @@ Year one is playable. The longer arc below is a proposal.
 
 ## Next
 
+### World overview and reset controls
+
+Prioritize this before adding another playable region. Today the map shows one region at a time, but **Start the map over** calls [clearLong](../app/src/lib/gameStorage.ts) and clears long games and map progress across every region. First, make the global scope explicit in the button and confirmation, even if regional resets ship later.
+
+Propose a **World → regional map → patch** hierarchy. At `#/play/world`, show all regions together. Each region should open its map and show active patches, completed chapters, biodiversity, restoration score and progress on connections. Show the combined current world score, link to restoration achievements and label future regions separately. Keep historical bests distinct from current progress.
+
+| Action | Where | Intended effect |
+|---|---|---|
+| Restart this patch | Long game → New game | Replay the same starting deal in the current mode. |
+| New patch | Long game → New game | Replace that game with a fresh deal. |
+| Restart map | Regional map | Clear both long-game modes, connections and learning for the named region only. Preserve every other region. |
+| Restart world | World overview | Clear all regional long games, corridors, stream openings, ladders and map learning. |
+| Clear achievements | Settings | Clear recorded high scores and firsts while keeping all playable progress. |
+
+Before confirming a reset, name the affected places and explain what stays. Preserve daily games, campaigns and the Life List throughout. Only Settings clears achievements.
+
+**Acceptance check.** Start games in Pennsylvania and France, build a connection and earn an achievement. Cancel a reset and verify nothing changes. Restart one region, reload and verify the other region still plays from its saved moves. Restart the world and verify both regions are empty and achievements remain. Test clearing achievements separately with active games in both regions.
+
 ### Connect Explore and Play
 
 Show where a species can appear in the game on its detail page. Distinguish membership in a deck from presence in the current deal.
@@ -217,6 +235,8 @@ Consider additional starts for Backyard wood and Tinicum. Preserve deals already
 Late in a long game effort piles up. The [proposal](late-game.md) gives a finished patch one lasting purpose: wild, shared with people, or shelter for them. Not built.
 
 ### Map progression
+
+See [World overview and reset controls](#world-overview-and-reset-controls) for how regions fit together and what survives a restart.
 
 Keep places open to new players. Each new station needs a sourced species list and a restoration problem that plays differently. Consider larger zones and stories spanning several lines as the map grows.
 
