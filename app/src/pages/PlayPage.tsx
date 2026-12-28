@@ -8,6 +8,7 @@ import { firstsIn, saveFirsts, savePatchRecord } from '../lib/records';
 import { longGameIn, puzzleIn, wildGameIn } from '../lib/decks';
 import type { Mode } from '../lib/gameStorage';
 import { connectedTo, helpFrom, patchesOf, pathsNow, withRiver } from '../lib/patches';
+import { realPlace } from '../lib/realLife';
 import type { Deck } from '../types';
 import { getCommonName } from '../lib/labels';
 import { guideBoard } from '../lib/guide';
@@ -132,7 +133,7 @@ export default function PlayPage() {
           Add species that depend on each other. The longer the food chain, the more points.
         </p>
         {place && <PlacePicker places={decks} place={place} onChange={changePlace} />}
-        <p className="mt-1 text-sm">{decks.length > 1 && <><Link to="/play/map" className="inline-block py-1 font-medium text-emerald-700 underline">Map of places</Link> <span aria-hidden="true">·</span> </>}<Link to="/play/records" className="inline-block py-1 font-medium text-emerald-700 underline">Achievements</Link> <span aria-hidden="true">·</span> <Link to="/play/how" className="inline-block py-1 font-medium text-emerald-700 underline">How to play</Link> <span aria-hidden="true">·</span> <Link to="/settings" className="inline-block py-1 font-medium text-emerald-700 underline">Try new features</Link></p>
+        <p className="mt-1 text-sm">{decks.length > 1 && <><Link to="/play/map" className="inline-block py-1 font-medium text-emerald-700 underline">Map of places</Link> <span aria-hidden="true">·</span> </>}<Link to="/play/records" className="inline-block py-1 font-medium text-emerald-700 underline">Achievements</Link> <span aria-hidden="true">·</span> <Link to="/play/how" className="inline-block py-1 font-medium text-emerald-700 underline">How to play</Link> <span aria-hidden="true">·</span> <Link to={place ? realPlace(place.id) : '/real'} className="inline-block py-1 font-medium text-emerald-700 underline">The real place</Link> <span aria-hidden="true">·</span> <Link to="/settings" className="inline-block py-1 font-medium text-emerald-700 underline">Try new features</Link></p>
       </div>
       {preferences.betaCampaign && !(guided && guide) && (
         <Link to="/play/campaign" className="block rounded-lg border border-emerald-700 bg-white p-3 text-sm text-stone-700 no-underline hover:bg-emerald-50"><strong className="text-emerald-800">🏞️ Campaign: bring the creek back</strong> <span className="text-xs">(trial)</span><br />Six missions over one year, on patches that you come back to</Link>

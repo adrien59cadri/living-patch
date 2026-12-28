@@ -1,3 +1,4 @@
+import helper from './helper-game.json' with { type: 'json' };
 import { test, expect } from './fixtures';
 
 test.describe('for someone new', () => {
@@ -343,11 +344,31 @@ test('animals come by themselves, in the third way to play', async ({ page }) =>
   await page.getByRole('button', { name: 'Let them come' }).click();
   const nearby = page.getByRole('region', { name: 'Nearby' });
   await expect(nearby.getByRole('listitem')).toHaveCount(4);
+  await nearby.getByRole('button').first().click();
+  await expect(page.getByRole('dialog').getByRole('list', { name: 'Steps' }).getByRole('listitem')).toHaveCount(3);
+  await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'End turn' }).click();
   await expect(page.getByText('Turn 2', { exact: false }).first()).toBeVisible();
   await page.reload();
   await expect(page.getByText('Turn 2', { exact: false }).first()).toBeVisible();
   await expect(nearby).toBeVisible();
+});
+
+test('a grown patch shows which animals are here and which breed', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.addInitScript(game => {
+    localStorage.setItem('living-patch-game-guide', '{"done":true}');
+    localStorage.setItem('living-patch-game-long-v1', game);
+  }, JSON.stringify(helper));
+  await page.goto('/#/play');
+  await page.getByRole('button', { name: 'Let them come' }).click();
+  const settling = page.getByRole('region', { name: 'Settling in' });
+  await expect(settling.getByText('breeding')).toBeVisible();
+  const first = settling.getByRole('list', { name: 'Here, no young' }).getByRole('button').first();
+  await first.scrollIntoViewIfNeeded();
+  await first.click();
+  await expect(page.getByRole('dialog').getByRole('list', { name: 'Steps' })).toContainText('Raising young');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
 });
 
 test('a wish explains itself when tapped', async ({ page }) => {

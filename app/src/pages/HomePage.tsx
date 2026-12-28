@@ -104,6 +104,7 @@ export default function HomePage() {
             <Row to="/life-list" name="Your life list">{entries.length > 0 ? `${entries.length} species seen so far` : 'Keep track of what you have seen'}</Row>
             <Row to="/plant" name="What to plant">Native plants that feed the most animals</Row>
             <Row to="/learn" name="Learn">Keystones, habitats and invasive species explained</Row>
+            <Row to="/real" name="In real life">The real places, what goes wrong there, and who looks after them</Row>
           </ul>
         </section>
 

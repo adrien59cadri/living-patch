@@ -1,4 +1,4 @@
-import { comersOf, fromWhere, neighborOf, COMES_AT, COMES_AT_AWAY, COME_AT_ONCE, nameOf, nearbyOf } from '../../lib/game';
+import { comersOf, fromWhere, neighborOf, COMES_AT, COMES_AT_AWAY, COME_AT_ONCE, FOOD_EACH, NEW_ANIMALS, nameOf, nearbyOf } from '../../lib/game';
 import type { Board, GameState } from '../../lib/game';
 import { lackWords } from './lackWords';
 import { Photo } from './Photo';
@@ -66,7 +66,7 @@ export function Nearby({ board, state, onRead }: { board: Board; state: GameStat
       )}
       <details className="mt-1 text-xs text-stone-600">
         <summary className="cursor-pointer">How animals come</summary>
-        <p className="mt-1">Up to {COME_AT_ONCE} come at the end of a turn, when what they need is here and there are {COMES_AT} or more of all they can eat, or {COMES_AT_AWAY} for an animal of other land. Swapping all cards also brings other animals near.</p>
+        <p className="mt-1">Up to {COME_AT_ONCE} come at the end of a turn, when what they need is here and there are {COMES_AT} or more of all they can eat, or {COMES_AT_AWAY} for an animal of other land. They need food for {(NEW_ANIMALS + 1) * FOOD_EACH} to raise young. Swapping all cards also brings other animals near.</p>
       </details>
     </section>
   );

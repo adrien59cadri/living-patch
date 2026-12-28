@@ -126,7 +126,7 @@ The preview `lostNext` estimates immediate bites, exposed setback losses and dep
 
 ## How species travel
 
-**Within a patch.** In Let them come, plants are cards and four animals wait nearby. `lackOf` checks blocking invaders, ground, required providers and food abundance, in that order. An animal normally needs four food individuals at home or six away. Up to two ready animals enter together. If none comes, a blocked candidate can make way for a ready one. The deal tries to offer a plant that helps.
+**Within a patch.** In Let them come, plants are cards and four animals wait nearby. `lackOf` checks blocking invaders, ground, required providers and food abundance, in that order. An animal normally needs four food individuals at home or six away. Up to two ready animals enter together. If none comes, a blocked candidate can make way for a ready one. The deal tries to offer a plant that helps. Two individuals come, and four food individuals leave room for just those two, so young need six. [settling.ts](../app/src/lib/settling.ts) names the steps for the player (home ready, here, raising young) and changes no rule.
 
 **From next door.** A separate list of neighbors supplies at most one ready arrival per turn. Newcomers have priority over returning losses. Returning neighbors are eligible every fifth turn. These species never need a card. A neighbor can arrive before the nearby animals are evaluated.
 

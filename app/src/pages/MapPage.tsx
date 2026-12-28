@@ -4,6 +4,7 @@ import { useDataset } from '../hooks/useDataset';
 import { usePacksStore } from '../stores/packs';
 import { getCommonName } from '../lib/labels';
 import { CORRIDOR_COST, LONG_RULES, MOST_SEEDS, LADDER_COST, OPEN_COST, canHelp, isOver, totalOf } from '../lib/game';
+import { realPlace } from '../lib/realLife';
 import type { Help } from '../lib/game';
 import { StartPicker } from '../components/game/StartPicker';
 import { ACTION_STYLE } from '../components/game/actionStyle';
@@ -25,6 +26,8 @@ import type { Deck, Line, Path, Species, Start } from '../types';
 const COLORS = ['#0f766e', '#b45309', '#6d28d9', '#be185d'];
 /** The pack that holds the places in France */
 const FRANCE = 'france-base';
+/** How far a place is that can't be played yet */
+const STATES = { in_progress: 'In progress', idea: 'Future idea' };
 const COLUMN = 110;
 const ROW = 105;
 const EDGE = { x: 52, y: 26, below: 72 };
@@ -137,6 +140,8 @@ export default function MapPage() {
   const [cleared, setCleared] = useState(0);
   // Counts the taps on a place where there is something to choose, to bring that choice into view
   const [asked, setAsked] = useState(0);
+  // A place that can't be played yet, to read about
+  const [idea, setIdea] = useState<string | null>(null);
   // How a new game begins there. Another place starts with the usual one again
   const [begins, setBegins] = useState<Start | null>(null);
   const choice = useRef<HTMLElement>(null);
@@ -187,6 +192,9 @@ export default function MapPage() {
   const regions = [...new Set(decks.map(d => d.region))];
   const here = decks.filter(d => d.region === place.region);
   const planned = allPlanned.filter(p => p.region === place.region);
+  const about = planned.find(p => p.name === idea);
+  const isUnfinished = (region: string) => allPlanned.some(p => p.region === region && p.state === 'in_progress');
+  const making = planned.filter(p => p.state === 'in_progress').map(p => p.name);
   const lines = allLines.filter(l => l.stops.every(id => here.some(d => d.id === id)));
   const spots = [...here, ...planned].map(d => d.map_spot);
   const width = EDGE.x * 2 + Math.max(...spots.map(([column]) => column)) * COLUMN;
@@ -248,6 +256,7 @@ export default function MapPage() {
   });
   /** A tap plays there. Only where there is more than one way to start a new game, the player chooses first */
   const tap = (deck: Deck) => {
+    setIdea(null);
     if (!isEmptyAt(deck.id) || (helpersOf(deck).length === 0 && !deck.starts)) return open(deck.id);
     setPicked(deck.id);
     setBegins(null);
@@ -260,24 +269,30 @@ export default function MapPage() {
       <div>
         <h1 className="text-2xl font-bold text-stone-800">Map of places</h1>
         <p className="mt-1">Tap a place to play there. The order is up to you, and some places open the way to others. You care for the land and animals come by themselves{lines.length > 0 && ', also from your other patches along the lines'}. It is drawn like a metro map, so distances are not real.</p>
-        <p className="mt-1"><Link to="/play/records" className="inline-block py-1 font-medium text-emerald-700 underline">🏆 Achievements</Link></p>
+        <p className="mt-1"><Link to="/play/records" className="inline-block py-1 font-medium text-emerald-700 underline">🏆 Achievements</Link> <span aria-hidden="true">·</span> <Link to="/real" className="inline-block py-1 font-medium text-emerald-700 underline">🌍 In real life</Link></p>
         {regions.length > 1 ? (
           <div role="group" aria-label="Which map" className="mt-3 flex flex-wrap gap-2">
             {regions.map(region => (
               <button
                 key={region}
                 aria-pressed={region === place.region}
-                onClick={() => { setPicked(decks.find(d => d.region === region)!.id); setBegins(null); setWay(null); }}
+                onClick={() => { setPicked(decks.find(d => d.region === region)!.id); setBegins(null); setWay(null); setIdea(null); }}
                 className={`rounded-full border px-3 py-1.5 font-medium ${region === place.region ? 'border-emerald-700 bg-emerald-700 text-white' : 'border-stone-400 bg-white text-stone-800'}`}
-              >{REGIONS[region].label}</button>
+              >{REGIONS[region].label}{isUnfinished(region) && <span className="font-normal"> · in progress</span>}</button>
             ))}
           </div>
         ) : (
           <button onClick={() => { void togglePack(FRANCE); }} disabled={loadingPackIds.includes(FRANCE)} className={`${ACTION_STYLE} mt-3 px-3 py-2`}>
-            {loadingPackIds.includes(FRANCE) ? 'Adding France…' : 'Add the map of France'}
+            {loadingPackIds.includes(FRANCE) ? 'Adding France…' : 'Add the map of France (in progress)'}
           </button>
         )}
       </div>
+
+      {making.length > 0 && (
+        <p role="note" className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2">
+          🚧 <strong>This map is in progress.</strong> So far you can play here: {listed(here.map(d => d.name), Infinity)}. {listed(making, Infinity)} {making.length === 1 ? 'is' : 'are'} being made, and the rest are ideas for the future.
+        </p>
+      )}
 
       <div className="rounded-lg border border-stone-200 bg-white p-2">
         {blockedRivers.length > 0 && (
@@ -303,14 +318,14 @@ export default function MapPage() {
               );
             })}
           </svg>
-          {planned.map(({ name, icon, ...spot }) => {
+          {planned.map(({ name, icon, state, ...spot }) => {
             const { x, y } = at(spot);
             return (
-              <div key={name} className="absolute flex w-[6.5rem] -translate-x-1/2 flex-col items-center text-center" style={{ left: `${(100 * x) / width}%`, top: `${(100 * (y - 19)) / height}%` }}>
-                <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-dashed border-stone-400 bg-stone-50 text-lg opacity-60">{icon}</span>
-                <span className="mt-0.5 whitespace-nowrap px-1 text-xs leading-tight text-stone-600">{name}</span>
-                <span className="px-1 text-[0.6875rem] leading-tight text-stone-600">Planned</span>
-              </div>
+              <button key={name} onClick={() => { setIdea(name); setWay(null); }} aria-pressed={idea === name} className="absolute flex w-[6.5rem] -translate-x-1/2 flex-col items-center text-center" style={{ left: `${(100 * x) / width}%`, top: `${(100 * (y - 19)) / height}%` }}>
+                <span aria-hidden="true" className={`flex h-10 w-10 items-center justify-center rounded-full border-2 border-dashed text-lg ${idea === name ? 'border-stone-900' : state === 'in_progress' ? 'border-amber-600' : 'border-stone-400'} ${state === 'in_progress' ? 'bg-amber-50' : 'bg-stone-50'}`}><span className={state === 'idea' ? 'opacity-50 grayscale' : ''}>{icon}</span></span>
+                <span className="mt-0.5 max-w-[5rem] px-0.5 text-xs leading-tight text-stone-600">{name}</span>
+                <span className={`px-1 text-[0.6875rem] leading-tight ${state === 'in_progress' ? 'font-medium text-amber-800' : 'text-stone-600'}`}>{STATES[state]}</span>
+              </button>
             );
           })}
           {here.map(deck => {
@@ -341,7 +356,7 @@ export default function MapPage() {
             return (
               <button
                 key={path.between.join()}
-                onClick={() => setWay(path.between.join())}
+                onClick={() => { setWay(path.between.join()); setIdea(null); }}
                 aria-pressed={way === path}
                 aria-label={`What can cross between ${a.name} and ${b.name}${isBlocked(path) ? ', stream blocked' : ''}${path.road && !path.by.includes('land') ? ', road in the way' : ''}`}
                 className={`absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border-2 px-1.5 py-1 text-xs leading-none ${way === path ? 'border-stone-900 bg-emerald-100' : 'border-stone-400 bg-white'}`}
@@ -358,11 +373,20 @@ export default function MapPage() {
 
       {tracks.length > 0 && <TechTree learned={learned} done={done} where={where} />}
 
+      {about && (
+        <section aria-label={about.name} className="space-y-1 rounded-lg border border-dashed border-stone-400 bg-white p-4">
+          <h2 className="text-lg font-semibold text-stone-900">{about.icon} {about.name}</h2>
+          <p className="font-medium">{about.state === 'in_progress' ? '🚧 In progress. You can’t play here yet.' : '💡 An idea for the future. You can’t play here yet.'}</p>
+          <p>{about.about}</p>
+          {about.real && <p><Link to={realPlace(about.name)} className="inline-block py-1 font-medium text-emerald-700 underline">🌍 Learn more about the real place</Link></p>}
+        </section>
+      )}
       {way && between(way, way.between.map(deckOf))}
-      {!way && <section ref={choice} aria-label={place.name} className="scroll-mt-16 space-y-3 rounded-lg border border-stone-200 bg-white p-4">
+      {!way && !about && <section ref={choice} aria-label={place.name} className="scroll-mt-16 space-y-3 rounded-lg border border-stone-200 bg-white p-4">
         <div>
           <h2 className="text-lg font-semibold text-stone-900">{iconOf(place)} {place.name}</h2>
           <p>{place.near} · {statusOf(wildOf(patches.get(place.id)!))}</p>
+          {place.real && <p><Link to={realPlace(place.id)} className="inline-block py-1 font-medium text-emerald-700 underline">🌍 Learn more about the real place</Link></p>}
           {isEmpty && helpersOf(place).length > 0 && <p className="mt-1 font-medium text-emerald-800">A patch of yours next door can help. Start next to it below, or alone.</p>}
         </div>
         {isEmpty && place.starts && <StartPicker starts={place.starts} picked={begins} onPick={setBegins} />}

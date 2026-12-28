@@ -2,6 +2,7 @@ import { AT_RISK_ROOM, risksOf, HOLES_HOLD, ROOM_TOO_WET, groundNote, hasGround,
 import { LearnMore } from './LearnMore';
 import { RISK_MEANS, riskWords } from './riskWords';
 import { growsIn } from '../../lib/slow';
+import { feedsOnOffer, stepOf, youngWords } from '../../lib/settling';
 import type { Board, GameState } from '../../lib/game';
 
 /** How many there are, and where that is heading */
@@ -22,6 +23,25 @@ function Numbers({ board, state, id }: { board: Board; state: GameState; id: str
   );
 }
 
+/** Where animals come by themselves: how far this one is, and what would help it on */
+function Steps({ board, state, id }: { board: Board; state: GameState; id: string }) {
+  const step = stepOf(board, state, id);
+  const done = { waiting: 0, ready: 1, here: 2, breeding: 3 }[step];
+  const feeds = step === 'here' && birthsOf(board, state, id) <= 0 ? feedsOnOffer(board, state, id) : [];
+  return (
+    <div>
+      <ol aria-label="Steps" className="flex flex-wrap gap-x-3">
+        {['Home ready', 'Here', 'Raising young'].map((name, i) => (
+          <li key={name} className={i < done ? 'font-medium text-emerald-800' : 'text-stone-600'}>
+            <span role="img" aria-label={i < done ? 'Done:' : 'Not yet:'}>{i < done ? '☑' : '☐'}</span> {name}
+          </li>
+        ))}
+      </ol>
+      {step === 'here' && <p>{youngWords(board, state, id)}.{feeds.length > 0 && ` On offer now, and food for it: ${feeds.map(f => nameOf(board, f)).join(', ')}.`}</p>}
+    </div>
+  );
+}
+
 /** Everything about the selected species, whether it is in the patch or on offer. */
 export function Details({ board, state, id }: { board: Board; state: GameState; id: string }) {
   const links = linksOf(board, state.patch, id);
@@ -35,6 +55,7 @@ export function Details({ board, state, id }: { board: Board; state: GameState; 
   const missing = offered ? missingFor(board, state, id) : [];
   return (
     <div className="space-y-1">
+      {board.animalsCome && board.needs.has(id) && <Steps board={board} state={state} id={id} />}
       {!offered && <Numbers board={board} state={state} id={id} />}
       {offered && blocker && <p>{blocker.pest ? `${nameOf(board, blocker.species.id)} is here, and would kill it.` : `Pull out ${nameOf(board, blocker.species.id)} first.`}</p>}
       {missing.map(need => (

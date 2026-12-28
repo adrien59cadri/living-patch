@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useDataset } from '../hooks/useDataset';
 import FormHierarchySection from '../components/FormHierarchySection';
 import HabitatHierarchySection from '../components/HabitatHierarchySection';
@@ -24,6 +25,7 @@ export default function LearnPage() {
           <p className="text-stone-600 mt-2">
             Understand the ecological relationships in our region and how species interact.
           </p>
+          <p className="mt-2"><Link to="/real" className="inline-block py-1 font-medium text-emerald-700 underline">🌍 In real life: the places, and what people do there</Link></p>
         </div>
 
         <div className="space-y-8">

@@ -4,11 +4,12 @@ import { useDataset } from '../hooks/useDataset';
 import { getRelatedEntries, getSymbiotes, getHabitatNeighbors } from '../lib/relationships';
 import { regionsOf, viewInRegion } from '../lib/occurrences';
 import { areaLabel } from '../lib/labels';
+import { RealLinks } from '../components/RealLinks';
 import { SpeciesCard } from '../components/SpeciesCard';
 
 export default function DetailPage() {
   const { id } = useParams<{ id: string }>();
-  const { species, speciesById, symbiosisBySpeciesId, relationsBySpeciesId, taxonomicGroupIds, symbiosis, connections, currentIdByAlias } = useDataset();
+  const { species, speciesById, symbiosisBySpeciesId, relationsBySpeciesId, taxonomicGroupIds, symbiosis, connections, currentIdByAlias, decks } = useDataset();
   const [region, setRegion] = useState<string | null>(null);
 
   const currentSpecies = id ? speciesById.get(id) : undefined;
@@ -86,6 +87,7 @@ export default function DetailPage() {
         speciesById={speciesById}
         taxonomicGroupIds={taxonomicGroupIds}
       />
+      <RealLinks species={currentSpecies} decks={decks} />
     </div>
   );
 }

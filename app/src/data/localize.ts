@@ -30,6 +30,8 @@ function nameIn(name: CommonName, language: Language): CommonName {
 
 export function localizePack({ taxa, data }: BundledPack, language: Language): LocalPack {
   const say = (text: Text) => textIn(text, language);
+  const realIn = (real: BundledPack['data']['decks'][number]['real']) =>
+    real && { facts: real.facts.map(say), links: real.links.map(l => ({ title: say(l.title), url: l.url })) };
   return {
     taxa: taxa.map(({ short_name, ...taxon }) => {
       // An English short name says less to a French reader than the full French one
@@ -52,8 +54,8 @@ export function localizePack({ taxa, data }: BundledPack, language: Language): L
       })),
       taxonomic_groups: data.taxonomic_groups.map(g => ({ id: g.id, region: g.region, label: say(g.label), common_traits: say(g.common_traits) })),
       interactions: data.interactions.map(i => ({ ...i, notes: say(i.notes) })),
-      decks: data.decks.map(d => ({ ...d, name: say(d.name), near: say(d.near), about: say(d.about) })),
-      planned: (data.planned ?? []).map(p => ({ ...p, name: say(p.name) })),
+      decks: data.decks.map(d => ({ ...d, name: say(d.name), near: say(d.near), about: say(d.about), real: realIn(d.real) })),
+      planned: (data.planned ?? []).map(p => ({ ...p, name: say(p.name), about: say(p.about), real: realIn(p.real) })),
       relations: data.relations.map(r => ({ ...r, notes: say(r.notes) })),
     },
   };

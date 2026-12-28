@@ -6,7 +6,7 @@ Most will never be a game. A place becomes one only if it asks the player for so
 Grades are those of the [knowledge base](knowledge/README.md). **Read** says how far we got: *page* means we read the source's page or abstract; *search* means we only saw a search summary, so read it before using it for a rule or a fact.
 
 ## Worth a game of their own
-In this order. Each brings one new idea the others do not have.
+In this order. Each brings one new idea the others do not have. The ones not built are shown as future ideas on the map (`planned` in the pack).
 
 | | Place | What the player would do that is new | Evidence so far |
 |---|---|---|---|

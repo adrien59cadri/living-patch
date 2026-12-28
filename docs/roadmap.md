@@ -190,7 +190,25 @@ Late in a long game effort piles up. The [proposal](late-game.md) gives a finish
 
 ### Map progression
 
-Keep places open to new players. Each new station needs a sourced species list and a restoration problem that plays differently. Consider larger zones and stories spanning several lines as the map grows.
+**Places that open as you go** (idea from a player, December 2026; a proposal, not built). The order in which you do the map becomes a strategy. Until now no place was ever locked, so this needs care:
+
+- **Pick where to begin**: the Pennypack, the Beaver pond or the Meadow. Each is good at something for the rest of the map: water, seeds of field flowers, or trees and birds
+- **What opens the others is something nature needs too**, and each has two ways, so there is always a choice:
+
+| Place | Opens when | Or when |
+|---|---|---|
+| The two you did not pick | One patch has finished chapter 1 | |
+| Backyard wood | The Pennypack raises 3 kinds of forest bird | A shared nursery is learned |
+| Tinicum Marsh | The Pennypack has a living bank, so that less mud flows down | The Beaver pond is full, so that it holds floods back |
+
+- **A locked place shows what it waits for**, on the map and in the patch that can open it, like the tech tree does
+- **One long goal that rewards the order**: for example eels all the way to the Backyard wood in the fewest turns, kept in the achievements
+- **Nobody loses anything**: a place that was ever played stays open, and "All places open" is a setting. Daily patches and the Play page keep every place
+- **Whole maps can wait too** (same player): finishing something on one map opens the next. France could open once one patch in Pennsylvania stands on its own, a salmon river in the Northwest once every river of a map runs free, and a coast with an oyster reef once Tinicum is healthy. The map then says what it waits for. It starts when France is more than a first version, since a reward has to be worth it. Anyone who already added France keeps it
+- **To test first**: with a bot, that each of the three beginnings can open all five places, and that none is clearly the fastest. If one is, there is no strategy
+- **To watch**: the same first chapter three times over feels like work. An opened neighbor should help the next patch enough to skip some of it
+
+Each new station needs a sourced species list and a restoration problem that plays differently. Consider larger zones and stories spanning several lines as the map grows.
 
 - **Shared deer hunt**: fewer deer at the start in every connected place, as deer do not stop at a boundary
 - **Volunteer crew**: pulls out one of the first weeds in the next place

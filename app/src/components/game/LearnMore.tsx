@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { LESSONS } from '../../lib/lessons';
 import type { LessonId } from '../../lib/lessons';
+import { realTopic } from '../../lib/realLife';
 import type { Species } from '../../types';
 import { getCommonName } from '../../lib/labels';
 
@@ -83,6 +84,7 @@ function LessonSheet({ lesson, species, onClose, children }: { lesson: LessonId;
             ))}
           </p>
         )}
+        <p><Link to={realTopic(lesson)} className="inline-block py-1 text-emerald-700 underline">🌍 More about the real world</Link></p>
         <button onClick={() => dialog.current?.close()} className="w-full rounded-lg border border-stone-300 py-2.5 font-medium hover:bg-stone-50">
           Back to the game
         </button>

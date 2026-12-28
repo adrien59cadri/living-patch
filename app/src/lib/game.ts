@@ -1283,7 +1283,7 @@ export function roomFor(board: Board, state: Pick<GameState, 'patch' | 'count' |
 }
 
 /** How many there are of all that an animal can eat here */
-function foodFor(board: Board, state: Pick<GameState, 'patch' | 'count' | 'growing'>, id: string): number {
+export function foodFor(board: Board, state: Pick<GameState, 'patch' | 'count' | 'growing'>, id: string): number {
   const here = grownOf(state);
   const foods = new Set(board.needs.get(id)!.filter(n => n.kind === 'food').flatMap(n => n.providers).filter(p => p !== id && here.includes(p)));
   return [...foods].reduce((sum, p) => sum + countOf(board, state, p), 0);
