@@ -127,7 +127,7 @@ export default function App() {
                     <Route path="/play/long/:place?" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><PlayPage mode="long" /></Suspense>} />
                     <Route path="/play/world/:region?" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><MapPage /></Suspense>} />
                     <Route path="/play/world/:region/:place" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><PlayPage mode="wild" /></Suspense>} />
-                    <Route path="/play/map" element={<Navigate to="/play/world" replace />} />
+                    <Route path="/play/map" element={<Suspense fallback={null}><MapPage legacy /></Suspense>} />
                     <Route path="/play/records" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><RecordsPage /></Suspense>} />
                     <Route path="/play/story" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><CampaignPage /></Suspense>} />
                     <Route path="/play/campaign" element={<Navigate to="/play/story" replace />} />

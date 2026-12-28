@@ -5,7 +5,7 @@ import { shortCodeIn, shortLogOf } from '../debugLog';
 import { longGameIn, wildGameIn } from '../decks';
 import { MOST_SEEDS, canDo, comersOf, countOf, play, startGame, wayOf } from '../game';
 import type { GameState, Help, Move } from '../game';
-import { clearLong, readLong, readLongBest, saveLong, saveLongBest, startedLong } from '../gameStorage';
+import { restartWorld, readLong, readLongBest, saveLong, saveLongBest, startedLong } from '../gameStorage';
 import { MOST_COMING, connectedTo, crossers, helpFrom, patchOf } from '../patches';
 
 const { species, symbiosis, decks, paths, speciesById } = buildIndexes([basePack]);
@@ -125,16 +125,16 @@ describe('what could cross between two places', () => {
 });
 
 describe('starting the map over', () => {
-  it('drops every long game and keeps the records', () => {
+  it('drops world games and keeps standalone games and records', () => {
     localStorage.clear();
     saveLong('meadow', { seed: 'a', moves: [{ type: 'end' }] });
     saveLong('pennypack/wild', { seed: 'b', moves: [{ type: 'end' }] });
     saveLong('tinicum', { seed: 'c', moves: [] });
     saveLongBest('meadow', 7);
     expect(startedLong()).toEqual(['meadow', 'pennypack/wild']);
-    clearLong();
-    expect(startedLong()).toEqual([]);
-    expect(readLong('meadow')).toBeNull();
+    restartWorld();
+    expect(startedLong()).toEqual(['meadow']);
+    expect(readLong('meadow')?.seed).toBe('a');
     expect(readLongBest('meadow')).toBe(7);
   });
 });

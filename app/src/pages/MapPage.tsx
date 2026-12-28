@@ -1,16 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useDataset } from '../hooks/useDataset';
 import { usePacksStore } from '../stores/packs';
 import { getCommonName } from '../lib/labels';
-import { CORRIDOR_COST, LONG_RULES, MOST_SEEDS, LADDER_COST, OPEN_COST, canHelp, isOver, totalOf } from '../lib/game';
-import { mapPath, patchPath } from '../lib/playPaths';
+import { CORRIDOR_COST, LONG_RULES, MOST_SEEDS, LADDER_COST, OPEN_COST, canHelp, isOver } from '../lib/game';
+import { WORLD, mapPath, patchPath } from '../lib/playPaths';
 import { realPlace } from '../lib/realLife';
+import { Restart, WorldOverview } from '../components/game/WorldOverview';
 import { Crumbs } from '../components/game/Crumbs';
 import type { Help } from '../lib/game';
 import { StartPicker } from '../components/game/StartPicker';
 import { ACTION_STYLE } from '../components/game/actionStyle';
-import { builtLadders, clearLong, madeCorridors, newSeed, openedStreams, readLearned, readLong, readPlace, saveLong, startedLong } from '../lib/gameStorage';
+import { builtLadders, corridorOf, madeCorridors, newSeed, openedStreams, readLearned, readLong, readPlace, saveLong } from '../lib/gameStorage';
 import { connectedTo, crossers, MOST_WALKING, helpFrom, patchesOf, pathsNow, withRiver } from '../lib/patches';
 import type { Patch } from '../lib/patches';
 import { listed } from '../lib/points';
@@ -108,33 +109,8 @@ function Road({ what, isJoined, a, b, walkers }: { what: string; isJoined: boole
   );
 }
 
-/** Starts every long game over. Says what goes, and asks first */
-function StartOver({ names, hasOpened, onClear }: { names: string[]; hasOpened: boolean; onClear: () => void }) {
-  const [asking, setAsking] = useState(false);
-  if (names.length === 0) return null;
-  const button = `${ACTION_STYLE} px-3 py-2`;
-  return (
-    <section aria-label="Start the map over" className="rounded-lg border border-stone-200 bg-white p-4">
-      {asking ? (
-        <>
-          <p role="status"><strong>Give up your long game{names.length === 1 ? '' : 's'} in {listed(names, Infinity)}?</strong> {names.length === 1 ? 'It' : 'They'} can’t be brought back. {hasOpened && 'The streams you opened are blocked again, ladders and corridors go, and what you learned for the map is forgotten. '}Your achievements, today’s patch and your life list stay.</p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <button onClick={() => setAsking(false)} className={button}>Keep my patches</button>
-            <button onClick={() => { onClear(); setAsking(false); }} className="rounded-lg bg-red-700 px-3 py-2 font-medium text-white hover:bg-red-800">Start the whole map over</button>
-          </div>
-        </>
-      ) : (
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <p>Want a fresh map, with every place empty?</p>
-          <button onClick={() => setAsking(true)} className={button}>Start the map over</button>
-        </div>
-      )}
-    </section>
-  );
-}
-
 /** Every place to play, drawn like a metro map. Any stop can be played, in any order */
-export default function MapPage() {
+export default function MapPage({ legacy = false }: { legacy?: boolean }) {
   const { species, symbiosis, decks, paths: drawn, lines: allLines, planned: allPlanned, speciesById } = useDataset();
   const { togglePack, loadingPackIds } = usePacksStore();
   const navigate = useNavigate();
@@ -173,7 +149,7 @@ export default function MapPage() {
     }
     for (const region of new Set(decks.map(d => d.region))) {
       const there = decks.filter(d => d.region === region);
-      const rooted = there.flatMap(d => patches.get(d.id)!.filter(p => canHelp(p.state)).sort((a, b) => totalOf(b.board, b.state) - totalOf(a.board, a.state)).slice(0, 1));
+      const rooted = there.flatMap(d => patches.get(d.id)!.filter(p => p.board.animalsCome && canHelp(p.state)));
       saveMapRecord(region, rooted, LONG_RULES);
       const streams = drawn.filter(p => p.opens && there.some(d => d.id === p.opens!.to));
       const open = openedStreams();
@@ -183,11 +159,6 @@ export default function MapPage() {
       ]);
     }
   }, [patches, decks, drawn]);
-  // Games from before there was a tree have taught their player something too
-  const learned = [...new Set([...readLearned(), ...[...patches.values()].flat().flatMap(p => learnedIn(p.board, p.state))])];
-  const done: Record<WorldMove, boolean> = {
-    share: [...patches.values()].flat().some(p => p.state.long?.isShared), open: opened.length > 0, corridor: corridors.length > 0,
-  };
   const place = decks.find(d => d.id === picked && (!shown || d.region === shown)) ?? decks.find(d => d.region === shown) ?? decks[0];
   if (!place) return <p className="py-8 text-center text-sm text-stone-500">There is no place to play yet. Turn on the 0-base pack in Settings.</p>;
 
@@ -212,7 +183,27 @@ export default function MapPage() {
   const blockedRivers = rivers.filter(p => p.opens);
   const reconnected = blockedRivers.filter(p => !isBlocked(p)).length;
   const laddersOnly = blockedRivers.filter(p => isBlocked(p) && ladders.includes(p.opens!.to)).length;
-  const started = [...new Set(startedLong().map(shelf => shelf.replace('/wild', '')))].flatMap(id => decks.find(d => d.id === id)?.name ?? []);
+  const members = here.flatMap(d => patches.get(d.id)!.filter(p => p.board.animalsCome));
+  const learned = [...new Set([...readLearned(place.region), ...members.flatMap(p => learnedIn(p.board, p.state))])];
+  const done: Record<WorldMove, boolean> = {
+    share: members.some(p => p.state.long?.isShared), open: reconnected > 0,
+    corridor: tracks.some(p => corridors.includes(corridorOf(p.between[0], p.between[1]))),
+  };
+  const onReset = () => {
+    setCleared(n => n + 1);
+    setAsked(0);
+    setWay(null);
+    setIdea(null);
+    setBegins(null);
+  };
+  const addPack = !regions.includes('france') && (
+    <button onClick={() => { void togglePack(FRANCE); }} disabled={loadingPackIds.includes(FRANCE)} className={`${ACTION_STYLE} px-3 py-2`}>
+      {loadingPackIds.includes(FRANCE) ? 'Adding France…' : 'Add the map of France (in progress)'}
+    </button>
+  );
+  if (legacy) return <Navigate to={mapPath(place.region)} replace />;
+  if (!shown) return <WorldOverview {...{ decks, patches, planned: allPlanned, paths: drawn, opened, onReset, addPack }} />;
+  if (shown !== place.region) return <Navigate to={WORLD} replace />;
   /** Both directions of one way: what could cross, and what the player's patches would send now */
   const between = (path: Path, [a, b]: Deck[]) => (
     <section aria-label={`Between ${a.name} and ${b.name}`} className="space-y-2 rounded-lg border border-stone-200 bg-white p-4">
@@ -268,7 +259,7 @@ export default function MapPage() {
   return (
     <div className="space-y-4 text-sm text-stone-700">
       <div>
-        <Crumbs />
+        <Crumbs trail={[['World', WORLD]]} />
         <h1 className="text-2xl font-bold text-stone-800">Map of places</h1>
         <p className="mt-1">Tap a place to play there. The order is up to you, and some places open the way to others. You care for the land and animals come by themselves{lines.length > 0 && ', also from your other patches along the lines'}. It is drawn like a metro map, so distances are not real.</p>
         <p className="mt-1"><Link to="/play/records" className="inline-block py-1 font-medium text-emerald-700 underline">🏆 Achievements</Link> <span aria-hidden="true">·</span> <Link to="/real" className="inline-block py-1 font-medium text-emerald-700 underline">🌍 In real life</Link></p>
@@ -283,11 +274,7 @@ export default function MapPage() {
               >{REGIONS[region].label}{isUnfinished(region) && <span className="font-normal"> · in progress</span>}</button>
             ))}
           </div>
-        ) : (
-          <button onClick={() => { void togglePack(FRANCE); }} disabled={loadingPackIds.includes(FRANCE)} className={`${ACTION_STYLE} mt-3 px-3 py-2`}>
-            {loadingPackIds.includes(FRANCE) ? 'Adding France…' : 'Add the map of France (in progress)'}
-          </button>
-        )}
+        ) : addPack}
       </div>
 
       {making.length > 0 && (
@@ -438,7 +425,7 @@ export default function MapPage() {
           </div>
         ))}
       </section>
-      <StartOver names={started} hasOpened={opened.length + ladders.length + corridors.length + learned.length > 0} onClear={() => { clearLong(); setCleared(n => n + 1); }} />
+      <Restart key={place.region} decks={here} region={place.region} onReset={onReset} />
     </div>
   );
 }

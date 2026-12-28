@@ -9,6 +9,7 @@ export const PRACTICE = '/play/practice';
 export const WORLD = '/play/world';
 export const longPath = (id: string) => `/play/long/${id}`;
 export const mapPath = (region: string) => `${WORLD}/${region}`;
+export const worldTrail = (region: string, label: string): [string, string][] => [['World', WORLD], [label, mapPath(region)]];
 export const patchPath = ({ region, id }: Place) => `${mapPath(region)}/${id}`;
 export const gamePath = (mode: Mode, place: Place | undefined) => (mode === 'day' || !place ? TODAY : mode === 'long' ? longPath(place.id) : patchPath(place));
 

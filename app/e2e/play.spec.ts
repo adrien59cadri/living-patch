@@ -454,7 +454,7 @@ test('the menu tells single patches from the world, and keeps the way back to it
   await expect(page.getByRole('heading', { name: 'Tinicum Marsh', level: 1 })).toBeVisible();
   await page.getByRole('button', { name: 'End turn' }).click();
   const up = page.getByRole('navigation', { name: 'Where you are' });
-  await up.getByRole('link', { name: 'Map of Eastern Pennsylvania' }).click();
+  await up.getByRole('link', { name: 'Eastern Pennsylvania' }).click();
   await expect(page.getByRole('heading', { name: 'Map of places' })).toBeVisible();
   await up.getByRole('link', { name: 'Play' }).click();
   await expect(page.getByRole('region', { name: 'Your world' })).toContainText(/1 of \d+ places started/);

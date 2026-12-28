@@ -1,6 +1,6 @@
 # Game modes, and how Play is laid out
 
-A plan from December 2026. Steps 1 and 3 are built; until step 2, the way back in a patch goes to the map of its region. It answers two questions: which games belong together, and how the screens show it. Resets and the world overview are in the [roadmap](roadmap.md#next).
+A plan from December 2026. Steps 1 to 3 are built. A world patch links back to Play, World and its region. It answers two questions: which games belong together, and how the screens show it. Resets and the world overview are in the [roadmap](roadmap.md#next).
 
 ## What was unclear
 

@@ -4,7 +4,7 @@ import { basePack } from '../../test/realData';
 import { longGameIn, wildGameIn } from '../decks';
 import { startGame } from '../game';
 import type { GameState } from '../game';
-import { clearLong, saveLong } from '../gameStorage';
+import { restartWorld, saveLong } from '../gameStorage';
 import { MOST_KEPT, clearRecords, hasRecords, readRecords } from '../recordStore';
 import { firstsIn, saveFirsts, saveMapRecord, savePatchRecord } from '../records';
 
@@ -52,15 +52,26 @@ describe('achievements', () => {
     expect(readRecords().firsts.rooted).toBe('2026-12-28');
   });
 
+  it('starts a new score history only in the region restarted', () => {
+    const score = (region: string) => saveMapRecord(region, [{ board, state: grown(25) }], 20, day);
+    score('france');
+    score('northeast_pa');
+    saveLong('pennypack/wild', { seed: 'long-map', moves: [{ type: 'end' }] });
+    restartWorld({ region: 'northeast_pa', places: ['pennypack'] });
+    score('france');
+    score('northeast_pa');
+    expect(readRecords().maps.map(m => m.map).sort()).toEqual(['france/1', 'northeast_pa/1', 'northeast_pa/2']);
+  });
+
   it('outlives the map, which then counts as another one, and goes only when asked', () => {
     const score = (n: number) => saveMapRecord('northeast_pa', [{ board, state: grown(n) }], 20, day);
     score(20);
     score(30);
     savePatchRecord(board, grown(30), 'pennypack', day);
-    saveLong('pennypack', { seed: 'long-abcde', moves: [{ type: 'end' }] });
-    clearLong();
+    saveLong('pennypack/wild', { seed: 'long-abcde', moves: [{ type: 'end' }] });
+    restartWorld();
     // Nothing was left to start over, so this is still the same new map
-    clearLong();
+    restartWorld();
     expect(readRecords().patches).toHaveLength(1);
     score(25);
     expect(readRecords().maps.map(m => [m.map, m.species])).toEqual([['northeast_pa/1', 30], ['northeast_pa/2', 25]]);

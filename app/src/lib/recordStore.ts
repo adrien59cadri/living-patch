@@ -45,7 +45,7 @@ const FIRSTS = {
 export type FirstId = keyof typeof FIRSTS;
 export const ALL_FIRSTS = (Object.keys(FIRSTS) as FirstId[]).map(id => ({ id, ...FIRSTS[id] }));
 
-export interface Records { patches: PatchRecord[]; maps: MapRecord[]; firsts: Partial<Record<FirstId, string>>; /** Which map this is, counted up each time it is started over */ map: number }
+export interface Records { patches: PatchRecord[]; maps: MapRecord[]; firsts: Partial<Record<FirstId, string>>; /** Which map this is, counted up each time it is started over */ map: number; regionMaps?: Record<string, number> }
 const NONE: Records = { patches: [], maps: [], firsts: {}, map: 1 };
 
 export function readRecords(): Records {
@@ -53,7 +53,7 @@ export function readRecords(): Records {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Records> | null;
     return {
       patches: Array.isArray(saved?.patches) ? saved.patches : [], maps: Array.isArray(saved?.maps) ? saved.maps : [],
-      firsts: saved?.firsts && typeof saved.firsts === 'object' ? saved.firsts : {}, map: Number(saved?.map) || NONE.map,
+      firsts: saved?.firsts && typeof saved.firsts === 'object' ? saved.firsts : {}, regionMaps: saved?.regionMaps, map: Number(saved?.map) || NONE.map,
     };
   } catch {
     return NONE;
@@ -68,7 +68,15 @@ export function save(records: Records) {
 }
 
 /** The map was started over, so what comes next is another map */
-export const nextMap = () => { const records = readRecords(); save({ ...records, map: records.map + 1 }); };
+export function nextMap(region?: string) {
+  const records = readRecords();
+  const map = Math.max(records.map, ...Object.values(records.regionMaps ?? {})) + 1;
+  if (region) save({ ...records, regionMaps: { ...records.regionMaps, [region]: map } });
+  else save({ ...records, map, regionMaps: undefined });
+}
 /** Only from Settings. The map counter goes on, or the map being played would look like a new one */
-export const clearRecords = () => save({ ...NONE, map: readRecords().map });
+export function clearRecords() {
+  const { map, regionMaps } = readRecords();
+  save({ ...NONE, map, regionMaps });
+}
 export const hasRecords = () => { const { patches, maps, firsts } = readRecords(); return patches.length + maps.length + Object.keys(firsts).length > 0; };

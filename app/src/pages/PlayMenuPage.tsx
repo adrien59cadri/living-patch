@@ -6,7 +6,7 @@ import { Row } from '../components/Row';
 import { useDataset } from '../hooks/useDataset';
 import { useUserPreferences } from '../hooks/useUserPreferences';
 import { readLong } from '../lib/gameStorage';
-import { PRACTICE, TODAY, gamePath, mapPath } from '../lib/playPaths';
+import { PRACTICE, TODAY, WORLD, gamePath, mapPath } from '../lib/playPaths';
 import { dailySeed } from '../lib/random';
 import { DAY_WORDS, resumeOf } from '../lib/resume';
 
@@ -48,6 +48,7 @@ export default function PlayMenuPage() {
         <Row to={PRACTICE} name="Practice">A random patch, as short as today's</Row>
       </Group>
       <Group id="world" title="Your world" about="Many patches that help each other. You care for the land, and animals come by themselves.">
+        <Row to={WORLD} name="World overview">All regions and their progress</Row>
         {regions.map(region => {
           const places = decks.filter(d => d.region === region);
           const started = places.filter(d => readLong(`${d.id}/wild`)?.moves.length).length;
