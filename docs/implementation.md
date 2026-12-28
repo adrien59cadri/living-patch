@@ -1,55 +1,102 @@
 # LivingPatch implementation notes
 
-Paths are relative to the repository root.
+[Data flow](#from-catalog-to-screen) · [Storage](#what-survives-a-reload) · [Replay compatibility](#long-games-and-replay-versions) · [Code reference](#data-and-explore)
 
-## Data and Explore
+## From catalog to screen
 
-- **`pack-tools/lib/schema.ts` is the only definition of the data.** Types are inferred from it; the app imports them. Never redeclare them.
-- **`pack-tools/lib/vocabulary.ts` holds every word the data may use** (regions, habitats, forms, diets, seasons, behaviors, keystone types), once, with its label and the old words it replaces. App labels, filters and game lands come from it. Read its rules before adding a word.
-- **Catalogue**, written once: species in `pack-tools/taxa.json` (with how they usually live), links in `pack-tools/interactions.json` (with the `regions` they hold in). Renamed IDs go in `aliases`, so links and life lists keep working.
-- **Guide** (`guides` in a pack): the species of one region, by ID, with only what differs there (status, keystone role, familiarity, a different description). One guide per region. Regions are plain names: no nesting or overlap logic.
-- **Deck** (`decks` in a pack): the species, lands, setbacks and grazer of one game, chosen from one guide in the same pack.
-- `pack-tools/lib/bundle.ts` joins these into what the app downloads, where a guide entry becomes a full **Occurrence**. Tests use the same code through `app/src/test/realData.ts`.
-- **Two languages**: a text people read is plain English or `{ en, fr }` (`TextSchema`). `localize.ts` picks one when `buildIndexes` joins the packs (`preferences.speciesLanguage`), so components get plain strings: never read `.en` or `.fr` in one. Write texts for France in both. The app's own words are still English only. `docs/places-france.md` has the plan for the French places.
-- **All species data belongs in the catalogue or a pack**, never in `app/src`. The app holds only rules, descriptions of words, and drawings.
-- Regions: `northeast_pa` (shown as "Eastern Pennsylvania", always on), `maryland_to_maine` and `france` (turned on in Settings), `florida` (draft).
-- **Interaction**: `source` *verb* `targets`. Verbs live in `pack-tools/lib/interactions.ts`; the category (mutualism, herbivory, …) is derived, never stored. `takes` says what is eaten when it is not the whole (eggs, bark), and `by` that only the young do it. Always put a link in words with `wordsOf`, so a crow "eats eggs and goslings of" a goose, not "eats" it.
-- **Evidence**: `confidence` (`documented` | `inferred`) and `evidence` go together. Every link needs a source, or the build stops: leave the link out if there is none. Never invent a citation or a quote. After adding links, run `npm run check:online -- quotes --changed main`: it looks for each quote on its page. The other parts (`names`, `ranges`, `status`) are in `pack-tools/README.md`.
-- `buildIndexes` (`app/src/data/index.ts`) joins packs: a species in two regions is one `Species` with several `occurrences`. Use `occurrencesOf` / `viewInRegion` (`app/src/lib/occurrences.ts`) for anything regional.
-- `/` is the home page (`HomePage.tsx`): a food chain of the day (`lib/chainOfDay.ts`, from the links), then Explore and Play, picking up the player's last game (`lib/resume.ts`). It must not import `game.ts`, which only loads with the game. The species list is at `/species` (`SpeciesPage.tsx`); old `/?habitat=…` links are sent there.
-- `app/src/lib/filterSections.ts` drives both the chip bar and the filter panel. Add filters there once.
-- `impact.ts` and `planting.ts` depend on verb direction, `strength` and `fulfillment`.
+1. **Source data.** The global catalog contains taxa and interactions. A guide describes regional occurrences. A deck selects recorded species and starting conditions for a playable place within a guide. A region can have a guide without a game. See the [data guide](../pack-tools/README.md) for formats and evidence requirements.
+2. **Build.** [build-dataset.js](../build-dataset.js) validates the source and uses [bundle.ts](../pack-tools/lib/bundle.ts) to join it into regional packs. The manifest and JSON under `app/public/packs/` are generated. Edit source files in `pack-tools/` and regenerate them. The [real-data test helper](../app/src/test/realData.ts) uses the same bundling logic.
+3. **Load.** The [pack store](../app/src/stores/packs.ts) fetches the manifest and enabled packs, starting with `0-base`. [useDataset](../app/src/hooks/useDataset.ts) calls [buildIndexes](../app/src/data/index.ts) with loaded packs and the preferred species language. A shared taxon has one identity and several occurrences. Use the regional view for ecological status and deck selection.
+4. **Render.** [App.tsx](../app/src/App.tsx) uses hash routing. Explore reads the indexes directly. The home page can show a chain and resume link without loading the game engine. Play routes load on demand.
+5. **Simulate.** [PlayPage](../app/src/pages/PlayPage.tsx) chooses the place, mode and save. [decks.ts](../app/src/lib/decks.ts) selects regional species and orders links consistently across pack combinations. [game.ts](../app/src/lib/game.ts) deals a board, creates the initial state and applies moves without React. [Game.tsx](../app/src/components/game/Game.tsx) renders the result and uses a `Shelf` supplied by the page to read and save moves. Campaigns reuse this component.
 
-## Build a Patch
+If a species appears in Explore but is missing from Play, check the deck's species list, region, saved rules and chapter restrictions before changing the catalog.
 
-`app/src/lib/game.ts` (rules, no React), `PlayPage.tsx` and `components/game/` are the Build a Patch game. `buildPuzzle` deals again when a puzzle is too thin or too easy; if you change points, check that planning still beats random play. Its puzzles are generated from the interactions, so data changes change the daily patch. Species with many links in a patch are its "pillars"; `is_keystone` lowers how many they need. Every species has a number (`count`) and breeds each turn (`birthsOf`, `roomFor`). Invaders come from `suppresses` links: an invasive plant smothers and is pulled out; an invasive animal is a pest (`Invader.pest`), held back only by what eats it. Animals use up what they eat (`feed`); a species with `outbreaks` runs wild when nothing here hunts it (`isUnhunted`). `state.long` / `board.isLong` is the long game: no last turn, wishes that follow each other, `setbackOf` and `nextArrival` instead of `board.setback` and `arrives`. `lib/ahead.ts` is view only: the order the cards are shown in, and what the "What could come" panel lists. A nursery raises the scarcest plant unless a `raise` move picked one (`long.raises`, `raisedNext`). `Views.tsx` holds the other ways to see the patch (land, graphs, story); `lib/turns.ts` replays the game for them. "Copy full details" in the game log ends in a replay code: `codeIn` (`lib/debugLog.ts`) reads it from a pasted log, to play a reported game again; `shortCodeIn` reads the one-line "Short code", which needs the board dealt again. `board.rules` is the version of the rules a long game began with: saved games are replayed from their moves, so give any change to dealing or prices in a long game a new `LONG_RULES` number and keep the old behaviour for older games.
+## What survives a reload
 
-### Long games and replay versions
+Browser storage holds user data. The [service worker](../app/service-worker.js) caches resources for offline use. Rebuilding the packs cannot restore a player's records.
 
-Since rules 3 a long game has chapters: `isOver` is true at the end of the first (`long.stood`) until a `goOn` move, so a loop that plays a long game must handle that. The pond (`pond` move, `board.pondLife`) comes after it. Since rules 4 species with `nest_boxes` stop at `HOLES_HOLD` until the player puts up a `box` (`board.takesBox`, `long.boxes`). Since rules 5 a dam (`dam` move, `isWet`, `board.wetLife`) wets the ground: `builds_dams` marks the beaver, and `wetland_rating` in a guide says which plants gain (OBL, FACW) or lose room (FACU, UPL). **Changing a Northeast PA link** (adding, dropping, or its verb, targets, strength or fulfillment) changes how games are dealt, and would wipe saved long games: raise `LONG_RULES` and record the old links in the deck's `old_links` (rules 6 did this). Since rules 7 chapters have goals (`lib/chapters.ts`: `board.chapters`, `goalsNow`, `state.long.chapter`, `isDone`): `isOver` is true at the end of each until `goOn`, `Chapter.brings` holds species back until then, and `standsAt` is only for older games. Since rules 8 there are four, also in "Let them come" (`hands_off` counts from `long.lastHelp`, which every move but `end` and `goOn` sets). Since rules 9 (`isLasting`) long games offer nature's way first and what is bought lasts: no brush wall, `protect` stays (`long.protected`), the player's dam holds, one beaver mends, `hunts_fawns` species halve deer breeding, and `MIX_KINDS` plant kinds halve a blight. Keep new actions to that principle (`docs/game-design.md`). **Adding a species to a deck** changes dealing too: since rules 10 list it in the deck's `added` with a new `LONG_RULES` number, and older games are dealt without it. No goal may ask for more than was dealt; `chapters.test.ts` plays every land through.
+| State | Owner and lifetime |
+|---|---|
+| Settings and enabled regions | [Preferences](../app/src/stores/userPreferences.tsx) and the pack store persist choices. Pack contents load from the build. |
+| Life List | [Life List store](../app/src/stores/lifeList.ts) persists entries and sightings. [Settings](../app/src/pages/SettingsPage.tsx) exports and replaces those collections independently of games. |
+| Daily and practice | [gameStorage.ts](../app/src/lib/gameStorage.ts) scopes progress to the day and moves to the seed. Best scores are stored separately. |
+| Long games | Each place has separate slots for standard play and Let them come (`placeId/wild`). Restart keeps the deal and starting help. Starting another game replaces the slot. |
+| Map | Current moves and retained world state determine open streams and corridors. Undo can reverse an active game's work. Learned actions persist across games. |
+| Campaign | `CampaignSave` holds its own per-place games, mission progress, choices and undo boundary. Keep step and choice IDs stable and append events to `EVENT_IDS` in [campaign-events.ts](../pack-tools/lib/campaign-events.ts). |
 
-### Neighbors and arrivals
+### Renaming a species
 
-Since rules 11 a deck can have `neighbors`: their species (`board.comers`) come over by themselves in long games (`comersOf`), are never cards, and each needs `arrives` with a source in `taxa.json`. Since rules 12 `answersFor` keeps an answer to each problem among the next cards (a hunter of what runs wild, a beaver, beaver food). Since rules 13 a `dry_year` can come (`long_setbacks` on a deck's land, long games only): `dryTurn` lowers and refills the water, and only plants standing in water grow. A long game can start with help from another patch of the player (`board.help`, `lib/patches.ts`, `paths` in the pack; `MapPage.tsx` draws them from `lines` and each deck's `map_spot`): always pass a saved game's `help` to `longGameIn`, or its replay differs. The `meadow` deck is on land `old_field`: `state.woody` (0 open to 3 young woods) and `growth.ts` decide what can live there, and voles (`eats_seedlings`) and mowing hold the trees back. Since rules 14 some plants wait for chapters 2 and 3 (`laterPlants`, `holdsPlants`), plants of damp ground are at home on a pond's edge (`hasEdge`), and chapter 4 is 5 quiet turns.
+Keep the old ID in the taxon's `aliases`. [useCurrentLifeListIds](../app/src/hooks/useCurrentLifeListIds.ts) applies the alias index to entries and sightings, including after a restore. [lifeListUtils.ts](../app/src/lib/lifeListUtils.ts) resolves collisions and derives familiarity from sighting history. Test a backup containing both IDs and verify repeated resolution preserves the sightings. Check saved game moves separately. Life List migration only updates Life List records.
 
-### Animal needs and later versions
+## Long games and replay versions
 
-Since rules 15 an animal can come without its usual food or home, but is at risk (`board.soft`, `risksOf`, `firstToLeave`; not in "Let them come"), a plant is always on offer while any are left, and a field deals `FIELD_PLANTS` grasses and wildflowers. `old_links` is a list: add an entry for each change of links. Since rules 17 there are more hawks, owls and snakes. Since rules 18 a pest with `only_slowed` (the ash borer) is slowed by what eats it and never driven out, in long games. Since rules 19 chapter 2 in the Pennypack valley is about the trouble of its land (`landJob` in `chapters.ts`: creek banks, bare forest floor, invaders in the meadow). Name chapters, goals and stories after what is wrong in that place: water comes back only where it is missing. Daily patches are calm (`board.isCalm`, `breedsAt`, `DAILY_CLOSES_EVERY`): keep them casual, `casualDaily.test.ts` checks it.
+A long save contains the seed, ordered moves, rules version and any starting help. The place and mode select the slot. The board and intermediate states are reconstructed.
 
-### Map actions
+1. Read the saved rules with `saved.rules ?? 1`. New games use `LONG_RULES`. Preserve the entire seed, including the `slow-` prefix for slower games and optional start suffix such as `~flood`. Existing start IDs and their definitions must remain stable.
+2. Rebuild with `longGameIn` or `wildGameIn` and the original `saved.help`. The standard loader passes the saved version for both rules and link selection. The wild loader handles historical differences internally. Recomputing help from today's map can change the opening board.
+3. [timelineOf](../app/src/lib/timeline.ts) applies each move and keeps intermediate states in memory for undo, redo and replay. If a move is invalid it returns `null`. The UI then opens an empty timeline. A valid replay can also drift if a changed rule produces different populations or cards.
 
-World actions: `open` (a blocked stream, `opens` on a path; `openedStreams` in `gameStorage.ts`) and `share` (the nursery) help later games elsewhere, through `board.help.brought` and `.stock` (`withRiver`, `helpFrom` in `patches.ts`). They change nothing in the patch that pays. `corridor` (a `road` on a path, `madeCorridors`, way `land`) lets those with `arrives` by `land` walk over. `lib/actions.ts` describes every action once, for the info behind the tiles (the rules stay in `priceOf`); add a new move there. Streams and corridors are only offered to places in `playedPlaces()`. `lib/tree.ts` says what must be learned in a patch before each is offered: it only hides buttons (`Land.tsx`), never touches `priceOf`, so replays stay the same.
+### Changing a deal or rule
 
-### Places and starts
+| Change | Preserve earlier games |
+|---|---|
+| Prices, dealing or simulation outcomes | Increment `LONG_RULES` when behavior changes. Branch on the saved board version and retain the previous behavior. Storage key suffixes are independent of rules versions. |
+| Species added to a deck | Record the new version and species IDs in that deck's `added` list. `speciesAt` excludes them for older versions. |
+| Interaction added, removed or changed | Review all affected decks. Append an `old_links` entry with `until_rules` set to the last affected old version. `not_yet` hides new links and `links` restores previous definitions. Keep earlier entries. |
+| Display or action discovery | Keep presentation separate from move legality. For example, the map tree hides buttons while `priceOf` still accepts historical moves. |
 
-Since rules 16 Tinicum has midges, so fish can live there. The `backyard_wood` deck is on land `shady_woods`: `state.light` (0 deep shade to 2 sunny gaps) and `light.ts` decide what can live there from each plant's `light`; `girdle`, `fell` and `gap_plan` open it, the crowns close it, and `begins_with` in the deck says what is there at the start. `board.animalsCome` is "Let them come" (`wildGameIn`), the way the map is played: cards are only plants, and `nearbyOf` / `lackOf` / `settle` bring animals in. A deck's `starts` are other ways a long game can begin (a flood, too many deer): the start is part of the seed (`~flood`, `startOf` in `decks.ts`), gives chapter 1 a goal of its own, and must not change once players have it. `HowToPlayPage.tsx` (`/play/how`) explains the rules with numbers taken from `game.ts`; update it with any rule change. Read `docs/game-design.md` before changing a rule, and update it in the same commit.
+For example, if a link changes strength in version N, hide the current link for versions through N−1 and restore its earlier strength. Match the key constructed by `linksAt` exactly, including target order (`source verb target1,target2`). A version bump alone cannot reconstruct old data.
+
+### Verify compatibility
+
+- Before editing, capture a representative old seed, rules, help and moves. Record opening cards and the resulting state. [decks.test.ts](../app/src/lib/__tests__/decks.test.ts) pins an old Pennypack deal and checks independence from other enabled packs.
+- Rebuild from those inputs after the change. Assert the same deal, a non-null timeline and matching outcomes. Test a fresh game for the new behavior. Cover both modes when shared logic changes.
+- Run `npm --prefix app test -- decks.test.ts patches.test.ts chapters.test.ts campaign.test.ts` for focused coverage, then `npm run check` from the root. For UI changes run `npm run e2e:local` as well.
+- For a player report, [debugLog.ts](../app/src/lib/debugLog.ts) parses full details with `codeIn`. A short code parsed by `shortCodeIn` requires dealing the board again.
+
+## Code reference
+
+Paths below are relative to the repository root or to `app/src/` for frontend modules. See [game design](game-design.md) for the reasoning behind the rules.
+
+### Data and Explore
+
+| Task | Where to work |
+|---|---|
+| Add a data field or vocabulary term | Start with `pack-tools/lib/schema.ts` or `pack-tools/lib/vocabulary.ts`. The app imports inferred types. Keep species content in the catalog or a pack. |
+| Display a region or language | Use `occurrencesOf` and `viewInRegion` in `lib/occurrences.ts`. Write French content in English and French. `localize.ts` resolves `TextSchema` during indexing. Components receive strings. |
+| Describe a dependency | `pack-tools/lib/interactions.ts` defines verbs and categories. Use `wordsOf` to include life stages and what is eaten. Review `impact.ts` and `planting.ts` when changing direction, strength or fulfillment. |
+| Change home or search | `HomePage.tsx` uses `lib/chainOfDay.ts` and `lib/resume.ts`. Keep `game.ts` out of this route. `SpeciesPage.tsx` owns search URL state. `lib/filterSections.ts` drives both filter interfaces. |
+
+### Build a Patch
+
+| Concern | Implementation and regression checks |
+|---|---|
+| Daily difficulty | `buildPuzzle` retries thin or easy deals. Preserve casual play with `board.isCalm`, `breedsAt` and `DAILY_CLOSES_EVERY`. Check `casualDaily.test.ts` and `gameVariety.test.ts` after changing scores or the interaction graph. |
+| Population | `birthsOf`, `roomFor` and `feed` govern growth and consumption. `isUnhunted` checks outbreaks. Invasive plants can be pulled. Predators only slow pests marked `only_slowed` in newer long games. |
+| Chapters | `chapters.ts` sets place-specific goals through `landJob` and `goalsNow`. `Chapter.brings` holds back species. Simulation loops must handle `isOver` at chapter boundaries and continue with `goOn`. Check every land with `chapters.test.ts`. |
+| Cards and arrivals | `answersFor` keeps solutions available. `risksOf` and `firstToLeave` handle vulnerable animals. In Let them come, `board.animalsCome` restricts cards to plants and `nearbyOf`, `lackOf` and `settle` govern arrivals. Deck neighbors use `comersOf` and sourced `arrives` data. |
+| Map | Pack `paths`, `lines` and deck `map_spot` feed `MapPage.tsx`. `patches.ts` computes starting help with `helpFrom` and `withRiver`. Opening streams, sharing nursery stock and creating corridors benefit future games. |
+| Actions and views | Add move descriptions to `actions.ts`. `tree.ts` and `Land.tsx` control visibility. `ahead.ts` orders cards for display. `Views.tsx` uses `turns.ts` for history. |
+
+For the version history, see the comment above `LONG_RULES` in [game.ts](../app/src/lib/game.ts). For player-facing rules, update [How to play](../app/src/pages/HowToPlayPage.tsx) alongside [game design](game-design.md).
 
 ### Decks and regional data
 
-The game is set in the Pennypack Creek valley: the `pennypack` deck in `0-base.json` lists which species it may use. The `tinicum` deck is a marsh in the same region (land `marsh`). The `beaver_pond` deck starts behind a dam: `state.water` (0 meadow to 3 pond) and `water.ts` decide what can live there, and the `dam_break` setback, beavers and the `dam` / `drain` moves change it. The `elorn` deck in `1-france.json` is on land `hedgerows` (Brittany): `makes_hedge` plants (`HEDGE_KINDS`, `isHeldByPlants`) stop the `runoff` setback, which drives out species with `clean_gravel`, and a drought there. The map shows one region at a time, and `planned` in a pack lists places that are not a game yet. A deck's `name`, `near` and `about` can be in two languages. `docs/places.md` lists other places, and what would make one worth a game. `familiarity` in a guide says which species players know, so a deck is mostly familiar; mark little-known new species `discovery`. `short_name` on a taxon is its everyday name in the game, and `deer_damage` marks plants deer damage badly. `holds_banks` marks trees and shrubs that make a living bank against floods. `gameVariety.test.ts` plays four months of puzzles to check they stay varied.
+Pennsylvania decks live in `pack-tools/packs/0-base.json`. The Élorn deck lives in `1-france.json`. The pack's `planned` entries are map previews. Only decks are playable.
 
-## Experiments
+| Deck | Distinctive rules |
+|---|---|
+| `pennypack` | Chapter two depends on creek banks, the forest floor or meadow invaders. |
+| `tinicum` | Marsh habitat with midges supporting fish. |
+| `beaver_pond` | `water.ts` tracks water from meadow to pond. Dam breaks, beavers, building and draining alter the level. |
+| `meadow` | `growth.ts` tracks woody succession. Voles and mowing slow it. |
+| `backyard_wood` | `light.ts` tracks canopy gaps. `begins_with` supplies the opening community. |
+| `elorn` | `makes_hedge` plants protect species needing `clean_gravel` from runoff. |
 
-- The slower pace (`lib/slow.ts`, `board.isSlow`) is a trial behind `preferences.betaSlow`, for new long games. It is part of the seed (`slow-…`, not `long-…`), so it needs no rules number until players have saved games worth keeping. What animals live on is `grownOf(state)`, not `state.patch`; whether they stay goes by the whole patch.
-- The campaign (`campaigns` in a pack, `lib/campaign.ts`, `/play/campaign`) is a trial behind `preferences.betaCampaign`. Its missions go on with the same patches, kept in `CampaignSave` and not with the long games. `events` (`lib/events.ts`, `EVENT_IDS`) are what happened between visits, played as `event` moves. Never rename the ID of a step or choice, and add events only at the end. `components/game/Game.tsx` is the game itself, used by `PlayPage` and `CampaignPage`.
-- `docs/knowledge/` holds graded studies and official reports on restoration, where they disagree, and what they mean for the game. Check it before adding a scenario, and add new sources there as links.
+Check [restoration research](knowledge/README.md) and [place proposals](places.md) before adding scenarios. A guide's `familiarity` describes how recognizable species are to players. It is independent of a player's Life List tier.
+
+### Experiments
+
+- `preferences.betaSlow` offers slower new long games. [slow.ts](../app/src/lib/slow.ts) limits additions and delays plant maturity. Use `grownOf(state)` for available food and habitat, and the whole patch when deciding whether existing animals stay.
+- `preferences.betaCampaign` enables `/play/campaign`. Pack `campaigns` supply missions, `lib/campaign.ts` handles progression and `lib/events.ts` applies effects between visits as moves.

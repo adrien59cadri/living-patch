@@ -1,63 +1,63 @@
-# 🌿 LivingPatch
+# LivingPatch
 
-Explore local species and how they depend on each other. LivingPatch covers eastern Pennsylvania and temperate
-France, runs entirely in the browser, and keeps your sightings on your own device. No accounts, no server.
+Explore the relationships between local species, record what you see outdoors, and try restoring a habitat in **Build a Patch**. The field guide and the game use the same ecological data.
 
-**Live site**: https://adrien59cadri.github.io/living-patch/
+[Open LivingPatch](https://adrien59cadri.github.io/living-patch/) · [How to play](https://adrien59cadri.github.io/living-patch/#/play/how) · [Roadmap](docs/roadmap.md)
 
-## Run it
+## Explore
 
-```bash
-npm install     # installs everything, from the repo root
-npm run dev     # then open the address it prints
-```
+Follow the food chain of the day or [browse the catalog](https://adrien59cadri.github.io/living-patch/#/species). Filter by habitat, form, area, keystone role or conservation status. Open a species to see what it depends on, what could disappear with it and which sources support the relationships. The planting guide ranks native plants by the animals they support.
 
-## What it does
+Eastern Pennsylvania is always available. Enable Maryland to Maine or France in Settings to expand the catalog. A species can occur in several regions and have a different ecological status in each.
 
-- **Species and relationships**: who eats, pollinates, shelters in or competes with whom, in plain words, with a source where one is recorded
-- **What if it disappeared?**: follows the relationships outward to show what else could be lost
-- **What should I plant?**: native plants ranked by how many animals rely on them
-- **Search and filters**: form, habitat, area, keystone role, conservation and ecological status
-- **Life list**: log sightings and track how well you know each species; export and restore from Settings
-- **Offline**: after one visit the app works without a connection. Photos are kept once you have seen them
+## My Life List
 
-For shared instructions for Claude, Codex, Copilot and other assistants, see [CLAUDE.md](CLAUDE.md).
+Log a real-world sighting from a species page. Observations across months, years and habitats earn familiarity badges. Browse your history by species, tier or calendar, or check your statistics.
 
-## Commands
+LivingPatch runs in the browser without an account. Sightings and games stay in this browser on this device. **Export your Life List in Settings before clearing site data or moving devices.** Restoring that file replaces your Life List. Game saves are separate and are outside the backup.
 
-| Command | What it does |
+## Play
+
+Start with the guided game. Spend effort to add species and care for the land, then end the turn to see what survives. A second food source can keep a whole chain alive when the first one disappears.
+
+| Mode | What to try |
 |---|---|
-| `npm run dev` | Development server |
-| `npm run build` | Validate the data and build into `app/dist/` |
-| `npm run preview` | Serve the build on http://localhost:4173/ |
-| `npm run check` | Everything below except the browser tests, plus a build |
-| `npm run lint` · `npm run test` · `npm run test:data` | Lint, app tests, data tool tests |
-| `npm run test:e2e` | Browser tests, against the build |
-| `npm run pack:validate` | Check all species and relationship data |
+| Daily patch | Solve a shared puzzle for the day, earn stars or practice on a random deal. |
+| Long game | Work through four chapters, then keep tending the patch. |
+| Let them come | Plant and manage habitat so animals can arrive on their own. The [map](https://adrien59cadri.github.io/living-patch/#/play/map) uses this mode. |
 
-Offline support is only active in a build, so test it with `npm run build && npm run preview`.
-Set `INCLUDE_DRAFTS=true` on `build` or `dev` to include draft packs, such as Florida.
+Play Pennypack, Tinicum, Beaver pond, Meadow and Backyard wood in Pennsylvania, or enable France for the Élorn valley. Opening streams, sharing nursery plants and building wildlife corridors can help new games nearby.
 
-## How it fits together
+Settings also offers two experiments. **Slower pace** limits new species per turn and gives plants time to mature. **Bring the creek back** is a six-mission campaign with its own saves.
 
-```
-pack-tools/
-  taxa.json            every species, once
-  interactions.json    every link between them, once
-  packs/               guides (the species of one region) and decks (a place to play)
-  lib/schema.ts        the data format (types are inferred from it)
-  lib/interactions.ts  the relationship verbs
-build-dataset.js       validates everything and writes app/public/packs/
-app/
-  src/data/            joins the enabled packs into one dataset
-  src/lib/impact.ts    "What if it disappeared?"
-  src/lib/planting.ts  "What should I plant?"
-  service-worker.js    offline support
+## Run locally
+
+Use Node.js 22 (the CI version) and npm. From the repository root run
+
+```sh
+npm install
+npm run dev
 ```
 
-To add species or relationships, see [pack-tools/README.md](pack-tools/README.md).
+Open the address printed by Vite. The root install also installs dependencies in `app/` and `pack-tools/`. Development startup and builds generate the data packs. After editing data, run `npm run bundle:packs` and reload. Use `INCLUDE_DRAFTS=true npm run dev` or `INCLUDE_DRAFTS=true npm run build` to include drafts such as Florida.
 
-## Deployment
+## Verify changes
 
-Pull requests and pushes run CI (data checks, lint, types, tests, build, browser tests). When it passes on `main`,
-the site is deployed to GitHub Pages.
+| Root command | What it checks |
+|---|---|
+| `npm run check` | Instruction size, data validation, lint, app and data tests, type checking and production build |
+| `npm run pack:validate` | Local data consistency and required evidence |
+| `npm run lint`, `npm test`, `npm run test:data` | Individual checks for faster feedback |
+| `npm run build && npm run preview` | Serve the production build from `app/dist/` at http://localhost:4173/ |
+| `npm run e2e:local` | Build and run Playwright browser tests against preview |
+
+Before the first browser test, run `(cd app && npx playwright install chromium)`. To check offline support, visit the production preview online first, then disconnect and reload. Photos are cached as you view them.
+
+GitHub Actions checks pull requests and pushes to `main`. Successful builds on `main` deploy to GitHub Pages.
+
+## Developer guides
+
+- [Architecture and code paths](docs/implementation.md) and [save compatibility](docs/implementation.md#long-games-and-replay-versions)
+- [Adding species, interactions and decks](pack-tools/README.md)
+- [Game rules and design decisions](docs/game-design.md) and [restoration research](docs/knowledge/README.md)
+- [Shared instructions for Claude, Codex and Copilot](CLAUDE.md)
