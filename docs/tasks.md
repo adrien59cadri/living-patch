@@ -12,7 +12,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 |---|---|---|---|---|
 | 18 | [Oyster trial](#18-oyster-trial) | Build | Medium | Open, **next** |
 | 4 | [Playable replays](#4-playable-replays) | Build | Medium | Done [#154](https://github.com/adrien59cadri/living-patch/pull/154) |
-| 5 | [Evidence for what animals do](#5-evidence-for-what-animals-do) | Research | Small | Open |
+| 5 | [Evidence for what animals do](#5-evidence-for-what-animals-do) | Research | Small | Taken (`research/behavior-flags`) |
 | 6 | [Habitat in the Life List](#6-habitat-in-the-life-list) | Fix | Small | Open |
 | 7 | [From a species to the game](#7-from-a-species-to-the-game) | Build | Small | Open |
 | 9 | [Scheduled simulation runs](#9-scheduled-simulation-runs) | Repo | Medium | Open |
