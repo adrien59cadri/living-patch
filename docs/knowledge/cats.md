@@ -1,0 +1,21 @@
+# Keeping cats close to home
+
+**Try a voluntary neighborhood action.** A crew invites households to plan enriched indoor time or secure outdoor access and checks back later. People spend time on play, adjustments to routines and conversations. A screened run also takes space, materials and maintenance. Participation can lapse. Show fewer opportunities for participating pets to hunt outside. Never promise more birds, remove cats or penalize owners. No fixed percentage for the simulation is supported here.
+
+## What was caught
+
+- [Loyd et al., suburban Athens, Georgia](https://www.sciencedirect.com/science/article/abs/pii/S0006320713000189) and [capture table](https://www.jagersvereniging.nl/content/uploads/2015/10/2013-usa-kat-predatie-Loyd-et-al-2013.pdf#page=5) (B, indexed abstract and table excerpts). Video collars show catches missed by doorstep surveys. Of prey captured, 49% stayed on site, 28% were eaten and 23% came home. Sixteen successful hunters took reptiles (including eight Carolina anoles), amphibians (two southern leopard frogs), mammals (including four woodland voles), birds (including unidentified nestlings) and invertebrates (including worms and dragonflies). These suburban outings extended beyond individual gardens.
+- [Balogh et al., suburban Maryland](https://repository.si.edu/bitstream/handle/10088/16752/nzp_Balogh_JORNITH_2011.pdf#page=6) (A, abstract and field methods). Radio tracking across three sites attributed 79% of recorded gray catbird fledgling deaths to predation. Of **known predation events**, 47% were assigned to cats. Site differences matter. This cannot tell how many additional adults a neighborhood intervention would produce.
+
+**Deck matches only.** The Maryland study supports cat → fledgling gray catbird in principle, a species in Pennypack, Tinicum, Meadow and Backyard wood. The Georgia table supports captures of American robin, eastern phoebe, eastern chipmunk, eastern gray squirrel, northern short-tailed shrew and woodland vole. All six occur in the [Backyard wood deck](../../pack-tools/packs/0-base.json). Do not transfer the woodland vole observation to meadow voles, or identify unknown nestlings. These are regional examples, without Pennsylvania rates or evidence that any one prey is necessary.
+
+## What people tried
+
+| Approach | Evidence and outcome | Limit |
+|---|---|---|
+| Indoors or secure outdoor space | [UK containment survey](https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2020.599284/full) B, survey methods and results. Owners who bought fencing, enclosures or catios reported on 444 cats, with missing answers. [Welfare review](https://pmc.ncbi.nlm.nih.gov/articles/PMC12554810/) discusses the need for stimulation and choices. | Retrospective buyers, no independent bird census. Full indoor time prevents outdoor hunting during those hours. No catch reduction estimate for a part-time schedule or enclosure here. |
+| Bright collar cover | [Northern New York crossover](https://www.sciencedirect.com/science/article/pii/S2351989415000050) A, methods and results. Alternating periods over 12 weeks each, 54 cats in autumn and 19 in spring. Bird returns without covers were 3.4 times and 19 times those with covers respectively. | Small spring sample, recovered prey only. A comparison for discussion, never a guarantee or a requirement. |
+| Independent comparison | [British household experiment](https://pubmed.ncbi.nlm.nih.gov/33577746/) A, indexed abstract. Covers cut bird returns 42% with no detectable mammal effect. | Different effect size and groups. Returning prey and killing prey differ. Neither study tested bird population recovery. |
+| Conversations | [Australian randomized messages](https://pubmed.ncbi.nlm.nih.gov/28992918/) A, abstract. 512 owners received wildlife, cat benefit or neutral videos. Motivation and belief in the action predicted reported containment at four weeks. | A video is only an analogy for a neighbor visit. No measured bird gain, catch count or lasting participation rate. |
+
+For a trial, track participating households separately from cats outside their care. Ask whether to spend effort on another visit or on cover for fledglings. Keep a field check of nesting success separate from reports of prey brought home.
