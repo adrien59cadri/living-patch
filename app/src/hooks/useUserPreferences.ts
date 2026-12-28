@@ -12,6 +12,8 @@ export interface UserPreferences {
   betaCampaign: boolean;
   /** Offer a slower pace for new long games, which is a trial */
   betaSlow: boolean;
+  /** Play any place of a map from the start, instead of opening one with another */
+  allPlaces: boolean;
   /** How hard new long games are */
   level: Level;
 }
@@ -22,6 +24,7 @@ export const defaultPreferences: UserPreferences = {
   speciesLanguage: 'en',
   betaCampaign: false,
   betaSlow: false,
+  allPlaces: false,
   level: 'usual',
 };
 

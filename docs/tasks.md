@@ -9,51 +9,31 @@ Self-contained work that any agent or person can take. The shared rules are in [
 
 | | Task | Kind | Size | Status |
 |---|---|---|---|---|
-| 2 | [Fixed games to compare with](#2-fixed-games-to-compare-with) | Repo | Medium | Done [#150](https://github.com/adrien59cadri/living-patch/pull/150) |
 | 4 | [Playable replays](#4-playable-replays) | Build | Medium | Open |
 | 5 | [Evidence for what animals do](#5-evidence-for-what-animals-do) | Research | Small | Open |
 | 6 | [Habitat in the Life List](#6-habitat-in-the-life-list) | Fix | Small | Open |
 | 7 | [From a species to the game](#7-from-a-species-to-the-game) | Build | Small | Open |
-| 9 | [Scheduled simulation runs](#9-scheduled-simulation-runs) | Repo | Medium | Open, better after 2 |
+| 9 | [Scheduled simulation runs](#9-scheduled-simulation-runs) | Repo | Medium | Open |
 | 10 | [New York Harbor species](#10-new-york-harbor-species) | Research | Medium | Done [#152](https://github.com/adrien59cadri/living-patch/pull/152) |
 | 11 | [Sources for the Basque Country](#11-sources-for-the-basque-country) | Research | Small | Open |
 | 12 | [UK research](#12-uk-research) | Research | Small | Open |
 | 13 | [A salmon river in the Northwest](#13-a-salmon-river-in-the-northwest) | Research | Medium | Open |
-| 14 | [A place without deer](#14-a-place-without-deer) | Build | Large | Open after 2 |
+| 14 | [A place without deer](#14-a-place-without-deer) | Build | Large | Open, **next** |
 | 15 | [Mussels and their fish in the catalog](#15-mussels-and-their-fish-in-the-catalog) | Data | Small | Open |
 | 16 | [Keeping cats indoors](#16-keeping-cats-indoors) | Research | Small | Open |
 | 17 | [Links between documents](#17-links-between-documents) | Repo | Small | Open |
 
-**Why this order.** Start with 2 and 10, side by side: 2 guards every rule change after it, and 10 settles whether the oyster reef can be the next place, now that the [mussel river](knowledge/mussel-river.md#decision) is not ready for a full deck. Then 14 and 4, also side by side. The rest can be taken as they suit. 9 is better after 2.
+**Why this order.** Start with 14 and 10, side by side. An oyster reef needs both: 14 lets a place do without a herd, and 10 finds what lives there. Then 4, and 17 and 15 when something small suits. The rest can be taken at any time.
 
-**Done:** 1 world overview ([#145](https://github.com/adrien59cadri/living-patch/pull/145)), 3 mussel river research ([#148](https://github.com/adrien59cadri/living-patch/pull/148)), 8 faster unit tests ([#147](https://github.com/adrien59cadri/living-patch/pull/147)). Numbers are not used again.
+**Done:** 1 world overview ([#145](https://github.com/adrien59cadri/living-patch/pull/145)), 2 fixed games ([#150](https://github.com/adrien59cadri/living-patch/pull/150)), 3 mussel river research ([#148](https://github.com/adrien59cadri/living-patch/pull/148)), 8 faster unit tests ([#147](https://github.com/adrien59cadri/living-patch/pull/147)). Numbers are not used again.
 
 **Being worked on elsewhere, so leave these files alone where you can**
 
 | Work, in this order | Files | State |
 |---|---|---|
-| Places that open as you go (step 4) | `MapPage.tsx`, `WorldOverview.tsx`, `patches.ts` | Next |
+| The next place, its chapters and dangers | A design in `docs/`, no code | Next |
 
 Except for task 14, a task that turns out to need a change to `game.ts` or a new `LONG_RULES` number should stop there. Say so in the pull request instead.
-
-## 2. Fixed games to compare with
-
-**Goal.** Know at once when a change to the rules alters a game that it should not. The [plan for places without deer](roadmap.md#generalize-ecological-mechanisms) rebuilds how the herd works, and must leave every game of today as it is.
-
-**Build**
-- a file of short codes: a daily, a long and a Let them come game in each place of Pennsylvania and France, at each level at least once, and some with older `rules`
-- a test that plays each code and compares it turn by turn: cards dealt, moves allowed, herd, numbers of each species, losses with their reason, goals and score. Keep the file small, for example with one short checksum a turn
-- a message that names the first game, turn and value that differ
-- a command that writes the file again, for changes made on purpose
-
-**Start with** `shortCodeIn` in `lib/debugLog.ts`, the bots in `app/sim/audit/`, and the [simulation audit skill](../.claude/skills/simulation-audit/SKILL.md).
-
-**Watch out**
-- A new species changes deals too. Say in the message when the data changed, so that nobody looks for a mistake in the rules
-- Unit tests are slow already. Aim for less than 10 seconds
-- Don't change `game.ts`
-
-**Done when** a changed number in `game.ts`, tried and taken back, fails the test and names the turn.
 
 ## 4. Playable replays
 
@@ -194,7 +174,7 @@ End with a ranking of the places and the reason for it.
 
 **Goal.** A place such as an oyster reef can be played without a herd. This is [P4.1](roadmap.md#generalize-ecological-mechanisms), steps 1 and 2. Read it first, as it lists the checks too.
 
-**Begin after** task 2, whose fixed games show whether anything changed.
+**Check with** the [fixed games](simulation.md#fixed-games), after each step. They must pass without `npm run audit:refresh`.
 
 **Build, as two pull requests**
 1. `grazer` may be left out of a deck. Then there are no births, damage, warnings, actions, difficulty or chapter goals about a herd, also not in the quiet turns of chapter 4
