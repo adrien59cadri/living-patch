@@ -27,7 +27,8 @@ export default function RealLifePage() {
   const place = params.get('place');
   const topic = params.get('topic');
   const asked = useRef<HTMLDetailsElement>(null);
-  useEffect(() => asked.current?.scrollIntoView(), [place, topic]);
+  // Some browsers return a promise from scrollIntoView, which React must not get as a cleanup
+  useEffect(() => { void asked.current?.scrollIntoView(); }, [place, topic]);
 
   const places = [
     ...decks.map(d => ({ id: d.id, name: d.name, region: d.region, real: d.real, about: d.near, isIdea: false })),

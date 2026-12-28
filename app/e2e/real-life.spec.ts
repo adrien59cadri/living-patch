@@ -19,4 +19,7 @@ test('a species and the volunteers in a topic lead to the same page', async ({ p
   await page.goto('/#/real?topic=volunteers');
   await expect(page.getByRole('link', { name: /6abc: volunteers/ })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  // Leaving it works too
+  await page.getByRole('link', { name: 'Map of places' }).click();
+  await expect(page.getByRole('heading', { name: 'Map of places' })).toBeVisible();
 });
