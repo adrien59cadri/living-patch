@@ -10,7 +10,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 
 | | Task | Kind | Size | Status |
 |---|---|---|---|---|
-| 18 | [Oyster trial](#18-oyster-trial) | Build | Medium | Open, **next** |
+| 18 | [Oyster trial](#18-oyster-trial) | Build | Medium | Taken (`trial/reef`) |
 | 4 | [Playable replays](#4-playable-replays) | Build | Medium | Done [#154](https://github.com/adrien59cadri/living-patch/pull/154) |
 | 5 | [Evidence for what animals do](#5-evidence-for-what-animals-do) | Research | Small | Open |
 | 6 | [Habitat in the Life List](#6-habitat-in-the-life-list) | Fix | Small | Open |
