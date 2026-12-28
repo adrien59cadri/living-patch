@@ -1,5 +1,5 @@
+import { TrialButton } from '../components/game/TrialButton';
 import { useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { ACTION_STYLE } from '../components/game/actionStyle';
 import { Game } from '../components/game/Game';
 import { Crumbs } from '../components/game/Crumbs';
@@ -207,7 +207,7 @@ export default function CampaignPage() {
   const campaign = campaigns.find(c => c.steps.every(s => decks.some(d => d.id === s.place)));
   if (!campaign) return <p className="py-8 text-center text-sm text-stone-500">There is no campaign to play yet. Turn on the 0-base pack in Settings.</p>;
   if (!preferences.betaCampaign) {
-    return <p className="py-8 text-center text-sm text-stone-600">The campaign is a trial. You can turn it on in <Link to="/settings" className="text-emerald-700 underline">Settings</Link>, under Game (beta).</p>;
+    return <p className="py-8 text-center text-sm text-stone-600">Bring the creek back is a campaign trial.<br /><TrialButton trial="betaCampaign" /></p>
   }
   return <CampaignGame key={campaign.id} campaign={campaign} />;
 }

@@ -1,3 +1,4 @@
+import { TrialButton } from '../components/game/TrialButton';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useUserPreferences } from '../hooks/useUserPreferences';
@@ -11,7 +12,7 @@ const fresh = () => deal(String(Math.random()));
 export default function ReefPage() {
   const { preferences } = useUserPreferences();
   const [t, set] = useState(fresh);
-  if (!preferences.betaReef) return <p>Turn on Two reefs, one boat in <Link className="underline" to="/settings">Settings</Link> under Game (beta).</p>;
+  if (!preferences.betaReef) return <p>Two reefs, one boat is a three-minute trial.<br /><TrialButton trial="betaReef" /></p>;
   const i = t.history.length - 1;
   const end = i === 11;
   const reefs = t.history[i];

@@ -1,3 +1,4 @@
+import { TrialButton } from '../components/game/TrialButton';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
@@ -56,13 +57,19 @@ export default function PlayMenuPage() {
           return <Row key={region} to={mapPath(region)} name={`Map of ${REGIONS[region].label}`}>{started} of {places.length} {places.length === 1 ? 'place' : 'places'} started{isUnfinished && ' · in progress'}</Row>;
         })}
       </Group>
-      {preferences.betaReef && <ul><Row to="/play/reef" name="Two reefs, one boat">A three-minute oyster trial</Row></ul>}
-      {preferences.betaCampaign && (
-        <Group id="story" title="Story" about="The same kind of game, told in missions. A trial.">
-          <Row to="/play/story" name="Bring the creek back">Six missions over one year, on patches that you come back to</Row>
-        </Group>
-      )}
-      <p className="text-sm"><Link to="/play/replay" className={LINK}>Watch a replay</Link> · <Link to="/play/records" className={LINK}>Achievements</Link> <span aria-hidden="true">·</span> <Link to="/play/how" className={LINK}>How to play</Link> <span aria-hidden="true">·</span> <Link to="/real" className={LINK}>In real life</Link> <span aria-hidden="true">·</span> <Link to="/settings" className={LINK}>Try new features</Link></p>
+      <Group id="trials" title="Try new features" about="Turn trials off again in Settings. Existing games keep their rules.">
+        <Row to="/play/reef" name="Two reefs, one boat">A three-minute oyster trial</Row>
+        <Row to="/play/story" name="Bring the creek back">A campaign of six missions over one year</Row>
+        <li className="py-2 text-sm">
+          <p>Rain and leaks change water levels in new Beaver pond games.</p>
+          <TrialButton trial="betaWeather" to="/play/long/beaver_pond" label={preferences.betaWeather ? 'Weather and dams' : 'Turn on Weather and dams'} />
+        </li>
+        <li className="py-2 text-sm">
+          <p>Choose a slower pace when starting a new long game. Plants take time to grow.</p>
+          <TrialButton trial="betaSlow" to="/play/long" label={preferences.betaSlow ? 'Slower pace' : 'Turn on Slower pace'} />
+        </li>
+      </Group>
+      <p className="text-sm"><Link to="/play/replay" className={LINK}>Watch a replay</Link> · <Link to="/play/records" className={LINK}>Achievements</Link> <span aria-hidden="true">·</span> <Link to="/play/how" className={LINK}>How to play</Link> <span aria-hidden="true">·</span> <Link to="/real" className={LINK}>In real life</Link> <span aria-hidden="true">·</span> <Link to="/settings" className={LINK}>Settings</Link></p>
     </div>
   );
 }
