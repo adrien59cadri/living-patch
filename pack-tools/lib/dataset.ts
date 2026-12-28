@@ -214,6 +214,13 @@ export function checkDataset(taxa: Taxon[], packs: Pack[], interactions: Interac
         if (!linked.has(`${stops[i]} ${stop}`)) errors.push(`${metadata.id}: line ${name}: no path links ${stops[i]} and ${stop}`);
       });
     }
+    // Every place has to open at some point, from those to begin with
+    const reached = new Set(decks.filter(d => !d.waits_for).map(d => d.id));
+    for (let before = -1; before < reached.size;) {
+      before = reached.size;
+      for (const d of decks) if (d.waits_for?.some(w => reached.has(w.place) && decks.find(o => o.id === w.place)!.region === d.region)) reached.add(d.id);
+    }
+    for (const { id } of decks) if (!reached.has(id)) errors.push(`${metadata.id}: deck ${id}: nothing on its map can open it`);
     const spots = [...decks, ...planned].map(d => d.map_spot.join());
     if (new Set(spots).size < spots.length) errors.push(`${metadata.id}: two places have the same map_spot`);
     for (const { between, by, opens } of paths) {
