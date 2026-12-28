@@ -365,7 +365,8 @@ test('a grown patch shows which animals are here and which breed', async ({ page
   const settling = page.getByRole('region', { name: 'Settling in' });
   await expect(settling.getByText('breeding')).toBeVisible();
   const first = settling.getByRole('list', { name: 'Here, no young' }).getByRole('button').first();
-  await first.scrollIntoViewIfNeeded();
+  // Scrolling only just into view can leave it under a fixed bar
+  await first.evaluate(button => window.scrollBy(0, button.getBoundingClientRect().top - 150));
   await first.click();
   await expect(page.getByRole('dialog').getByRole('list', { name: 'Steps' })).toContainText('Raising young');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
