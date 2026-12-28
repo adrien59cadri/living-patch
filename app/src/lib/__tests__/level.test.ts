@@ -3,7 +3,7 @@ import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { codeIn, debugLogOf } from '../debugLog';
 import { longGameIn, wildGameIn } from '../decks';
-import { HERD_BREEDS_AT, breedsAt, play, startGame } from '../game';
+import { HERD_BREEDS_AT, appetiteOf, biteOf, breedsAt, play, startGame } from '../game';
 import { newSeed, restartWorld, saveLong, worldLevel } from '../gameStorage';
 import { LEVELS, LEVEL_IDS, levelOf } from '../level';
 import { SLOW_DEER, isSlowSeed } from '../slow';
@@ -95,4 +95,17 @@ describe('the difficulty of the world', () => {
     saveLong('meadow/wild', { seed: 'long-fghij', moves: [...moves, ...moves] });
     expect(worldLevel()).toBe('usual');
   });
+});
+
+it('takes growth, capacity, arrivals and browsing pressure from the place', () => {
+  const grazing = { start: 0, capacity: 3, births: 2, daily_births: 8, immigration: 2, thresholds: [1, 2], bite: 3 };
+  const board = longGameIn({ ...decks[0], grazing }, species, symbiosis, 'long-p3001')!;
+  expect(breedsAt({ ...board, isCalm: true })).toBe(8);
+  expect(biteOf(board)).toBe(3);
+  expect(appetiteOf(2, board)).toBe(2);
+  const start = startGame(board);
+  const end = (herd: number) => play(board, { ...start, herd }, { type: 'end' }).herd;
+  expect([start.herd, end(0), end(2), end(3)]).toEqual([0, 1, 3, 3]);
+  const closed = { ...board, grazing: { ...grazing, immigration: 0 } };
+  expect(play(closed, start, { type: 'end' }).herd).toBe(0);
 });

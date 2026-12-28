@@ -210,3 +210,17 @@ From the root, run `npm --prefix app test -- fixedGames.test.ts`. The [fixture](
 The [test](../app/src/lib/__tests__/fixedGames.test.ts) checks the opening deal and each position after End. Turn 1 is the opening. Each line keeps effort, herd, births and total score as numbers and checksums the larger fields separately. The first failure gives the code, turn, field and whether the bundled data changed. A changed pack is a clue. Check the actual species behind the card indices before blaming a rule.
 
 For an intentional change, review [replay compatibility](implementation.md#changing-a-deal-or-rule) first. Run `npm run audit:refresh` to rewrite expectations for the same codes, review the fixture diff and rerun the test. The command refuses an illegal move. Keep older codes when adding coverage for a new rules version.
+
+## Roaming grazers
+
+Omit `grazer` to turn off the herd. A deck with a grazer can override any of these `grazing` fields. The defaults preserve existing games.
+
+| Field | Default | Meaning |
+|---|---:|---|
+| start, capacity | 2, 6 | Initial visitors and landscape limit. A named start can override the first number. |
+| births, daily_births | 4, 12 | Accumulated growth per new animal, before level and pace adjustments. Each visitor contributes one per turn. |
+| immigration | 1 | Growth added instead when the herd is empty. Zero stops returns. Fawn hunters halve growth, including this contribution. |
+| thresholds | [3, 5] | Each threshold reached adds one plant to browse. |
+| bite | 5 | Individuals taken from each selected plant. |
+
+The roaming herd can feed outside the patch. Local food determines what gets bitten, without limiting the herd itself. Resident animals still need local providers. Changing settings on a released deck requires a replay compatibility review.

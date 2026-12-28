@@ -344,6 +344,16 @@ export const DeckSchema = z
       long_setbacks: z.object({ rules: z.number().int().positive(), setbacks: listOf(word(SETBACK_IDS)) }).strict().optional() }).strict()),
     /** The animal that multiplies and eats the plants. It is not a card. */
     grazer: TaxonId.optional(),
+    /** Overrides for roaming grazers. One plant per threshold reached. */
+    grazing: z.object({
+      start: z.number().int().nonnegative().optional(),
+      capacity: z.number().int().positive().optional(),
+      births: z.number().positive().optional(),
+      daily_births: z.number().positive().optional(),
+      immigration: z.number().nonnegative().optional(),
+      thresholds: z.array(z.number().int().positive()).optional(),
+      bite: z.number().int().positive().optional(),
+    }).strict().optional(),
     species: z.array(TaxonId).min(1),
     /** What is here before the player does anything, instead of a few plants. Animals only stay if their needs are met */
     begins_with: z.object({ species: z.array(TaxonId).min(1), weeds: z.array(TaxonId).min(1) }).strict().optional(),
