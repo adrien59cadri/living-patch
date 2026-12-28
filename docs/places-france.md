@@ -22,6 +22,7 @@ Ideas from December 2026. Nothing here is researched, approved or built, and the
 **New regions**
 
 - **Les Landes**: pine forest on sand, with heath and wet hollows. Possible theme: one kind of tree everywhere, and what a mix would change (fire, storms, pests).
+- **Marshes of the Basque Country and the southern Landes**: bring a drained marsh back. Possible theme: let the water in again, then keep the right level for wet meadows, reeds and birds. It could link Les Landes to the Basque Country on the map. Places to look into: the barthes (flood meadows) of the Adour, the Marais d'Orx, and Txingudi bay at Hendaye. The water levels of the beaver pond and the marsh life of Tinicum could be a base; Txingudi would need tides.
 - **Bassin d'Arcachon**: a tidal bay with seagrass, mudflats, oysters and migrating birds. It would need tides and salt water, like the brackish marsh idea for Pennsylvania.
 - **Écrins** and **Chartreuse** are already in the table above.
 
