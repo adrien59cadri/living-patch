@@ -130,7 +130,10 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
         icon: '🐛',
         title: nameOf(board, species.id),
         text: kills,
-        note: eaters.length >= DRIVES_PEST_OUT ? `${names(board, eaters)} are driving it out`
+        note: pest.onlySlowed
+          ? eaters.length > 0 ? `${names(board, eaters)} ${eaters.length > 1 ? 'slow' : 'slows'} it: it spreads every ${eaters.length + 1} turns. It can't be driven out`
+            : pest.eatenBy.length > 0 ? 'Spreads every turn until something here eats it' : 'No card here eats it'
+          : eaters.length >= DRIVES_PEST_OUT ? `${names(board, eaters)} are driving it out`
           : eaters.length > 0 ? `${names(board, eaters)} keeps it from spreading`
           : pest.eatenBy.length > 0 ? 'Spreads until something here eats it' : 'No card here eats it',
         takes: smothered.filter(id => dies.includes(id)),

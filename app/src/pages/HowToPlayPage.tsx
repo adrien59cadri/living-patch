@@ -225,7 +225,7 @@ export default function HowToPlayPage() {
           </li>
           <li>
             🐛 <strong>Pests</strong> are insects that kill certain trees. They can't be pulled out. They spread each turn unless an animal here eats them: one holds
-            them, {DRIVES_PEST_OUT} drive them out. Without their tree they never settle.
+            them, {DRIVES_PEST_OUT} drive them out. The emerald ash borer is harder: each kind of bird only makes it spread less often, and it stays while an ash is left. Without their tree they never settle.
           </li>
           <li>
             <strong>Setbacks</strong> are announced from the start. You can get ready for a flood, a drought or a dam break for {PROTECT_COST}, one time. In a long game it costs {LASTING_COST} and lasts for good.

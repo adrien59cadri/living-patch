@@ -291,11 +291,12 @@ On about a third of the days, one of the two invaders is an insect that kills tr
 
 | Pest | Kills | Eaten here by |
 |---|---|---|
-| Emerald ash borer | white ash | red-bellied woodpecker |
+| Emerald ash borer | white ash | red-bellied, downy and hairy woodpecker, white-breasted nuthatch |
 | Spongy moth | white oak, northern red oak | many birds, such as blue jay and chickadee |
 | Hemlock woolly adelgid | eastern hemlock | nothing in our data |
 
 - **It spreads one step each turn, up to 3, less one for every kind of animal here that eats it.** So one holds it, and two drive it out.
+- **The ash borer is only slowed, in long games** (since rules 18). With one kind of bird here that eats it, it spreads every second turn, with two every third, and so on. It never goes while an ash is left, so ash keeps dying. Birds eat many borers, but [predation alone may not control them](https://pmc.ncbi.nlm.nih.gov/articles/PMC3857315/). Daily patches keep the simpler rule, to stay casual.
 - **It needs its tree.** Without one it never settles, and once its trees are dead it dies back a step a turn. While it is here, its trees can't be planted.
 - **An answer is dealt in time**: up to three animals that eat it are in the deck, one of them among the first 12 cards. Against the adelgid the only answer is to give animals something else to live on.
 - **When**: every second day at most, and only one with a tree of that day's land. Where there is just one such pest, as by the creek, every fourth.

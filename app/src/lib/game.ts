@@ -136,8 +136,9 @@ export const MIN_CHOICES = 3;
  *  Plants of damp ground are at home on the edge of a pond, some plants wait for later chapters, and the last chapter is shorter.
  *  Since 15, an animal without its usual food or home can come, but is at risk (`board.soft`)
  *  Since 16, Tinicum Marsh has midges and algae, so that fish find food there (`added` in the deck)
- *  Since 17, there are more hawks, owls and snakes, and raccoons and others raid the nests of all turtles */
-export const LONG_RULES = 17;
+ *  Since 17, there are more hawks, owls and snakes, and raccoons and others raid the nests of all turtles
+ *  Since 18, three more birds eat the emerald ash borer, and birds only slow it in long games (`only_slowed` on the taxon) */
+export const LONG_RULES = 18;
 /** The most there can be of an animal at risk */
 export const AT_RISK_ROOM = 4;
 /** An animal that is not closely tied to what it eats here needs this many kinds of food */
@@ -368,7 +369,7 @@ export interface Invader {
   /** In a long game it comes again after this many turns */
   every?: number;
   /** Set for an insect that kills trees. It can't be pulled out: only what eats it keeps it down */
-  pest?: { eatenBy: string[] };
+  pest?: { eatenBy: string[]; onlySlowed?: boolean };
 }
 
 export interface GameState {
@@ -973,7 +974,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
       ...i,
       targets: i.targets.filter(t => chosen.has(t)),
       ...(isLong ? { arrives: arrivals[0] + n * LONG_INVADER_EVERY, every: coming.length * LONG_INVADER_EVERY } : { arrives: weeds.includes(i.species.id) ? 0 : arrivals[n] ?? arrivals[1] }),
-      ...(i.pest && { pest: { eatenBy: i.pest.eatenBy.filter(id => chosen.has(id)) } }),
+      ...(i.pest && { pest: { eatenBy: i.pest.eatenBy.filter(id => chosen.has(id)), ...(isLong && version >= 18 && i.species.only_slowed && { onlySlowed: true }) } }),
     })),
     setback,
     setbackStrikes,
@@ -2210,7 +2211,10 @@ function endTurn(board: Board, state: GameState): GameState {
     const { species, targets } = invader;
     const eaters = eatersOf(state.patch, invader);
     const isStarving = !next.patch.some(id => targets.includes(id));
-    const spread = Math.min(MOST_COVER, state.cover[species.id] + (isStarving ? -1 : 1) - eaters.length);
+    // What eats some pests only holds them back: they wait a turn longer for each kind, and never leave while a tree is left
+    const change = isStarving ? -1 - (invader.pest!.onlySlowed ? 0 : eaters.length)
+      : invader.pest!.onlySlowed ? Number(next.turn % (eaters.length + 1) === 0) : 1 - eaters.length;
+    const spread = Math.min(MOST_COVER, state.cover[species.id] + change);
     if (spread > 0) {
       next.cover[species.id] = spread;
       continue;

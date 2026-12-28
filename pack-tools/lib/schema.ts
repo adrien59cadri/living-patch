@@ -143,6 +143,8 @@ export const TaxonSchema = z
     conservation_status: ConservationStatusSchema.optional(),
     /** The source that says it sometimes multiplies until it strips plants. In the game it runs wild without a hunter */
     outbreaks: EvidenceSchema.optional(),
+    /** Only for pests: the source that says what eats it can't stop it alone. In long games birds slow it, and never drive it out */
+    only_slowed: EvidenceSchema.optional(),
     /** How it travels to a pond by itself, and the source that says so. A deck's `neighbors` say where from */
     arrives: EvidenceSchema.extend({ by: z.enum(WAYS) }).strict().optional(),
     /** The source that says it takes nest boxes. For those that nest in holes they don't make, so not for woodpeckers */

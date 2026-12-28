@@ -56,7 +56,7 @@ export function Details({ board, state, id }: { board: Board; state: GameState; 
         <p>🍽️ Nothing here hunts it, so it multiplies until it has stripped its plants. {board.hunters.get(id)!.slice(0, 4).map(h => nameOf(board, h)).join(' or ')} would keep it in check. <LearnMore lesson="runaway" labelled /></p>
       )}
       {threat && !blocker && <p>🐛 {nameOf(board, threat.species.id)} is on its way, and kills this tree.</p>}
-      {eats && <p>🐛 Eats {nameOf(board, eats.species.id)}. One animal that does keeps it from spreading, and {DRIVES_PEST_OUT} drive it out.</p>}
+      {eats && <p>🐛 Eats {nameOf(board, eats.species.id)}. {eats.pest!.onlySlowed ? 'Each kind that does slows it, but they can’t drive it out.' : `One animal that does keeps it from spreading, and ${DRIVES_PEST_OUT} drive it out.`}</p>}
       {board.browsed.has(id) && !state.fenced.includes(id) && <p>🦌 Deer {board.browsed.get(id) ? 'like this plant best' : 'eat this plant'}.</p>}
       {state.fenced.includes(id) && <p>🛡️ Fenced, so deer can't reach it.</p>}
       {lets.length > 0 && <p>Lets in {lets.map(other => nameOf(board, other)).join(', ')}.</p>}

@@ -317,7 +317,7 @@ export function tipFor(board: Board, state: GameState, goal: Goal): string {
   if (pest) {
     const name = nameOf(board, pest.species.id);
     return pest.pest!.eatenBy.length > 0
-      ? `${name} killed your trees. Bring in ${listed(pest.pest!.eatenBy.map(id => nameOf(board, id)))} before it spreads: they eat it.`
+      ? `${name} killed your trees. Bring in ${listed(pest.pest!.eatenBy.map(id => nameOf(board, id)))} before it spreads: they eat it${pest.pest!.onlySlowed ? ', which slows it' : ''}.`
       : `${name} killed your trees, and nothing here eats it. Give the animals that rely on them something else before it comes.`;
   }
   if (state.volunteers === 0 && goal.end.volunteers > 0) return 'Invite volunteers early. They pay for themselves within five turns.';

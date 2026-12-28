@@ -59,7 +59,7 @@ export const LESSONS: Record<LessonId, Lesson> = {
       'Birds and small mammals help keep spongy moth numbers low. Once an outbreak begins, they no longer make much difference.',
       'Pennsylvania releases beetles from abroad that eat only woolly adelgids.',
     ],
-    game: 'One kind of animal that eats a pest keeps it from spreading, and two drive it out. Real outbreaks are harder to stop, and real trees take years to die.',
+    game: 'One kind of animal that eats a pest keeps it from spreading, and two drive it out. The emerald ash borer is only slowed: it spreads less often with each kind of bird, and stays while an ash is left. Real outbreaks are harder to stop, and real trees take years to die.',
     sources: [
       { title: 'Penn State Extension: spongy moth and oaks', url: 'https://extension.psu.edu/spongy-moth-impacts-to-oak-forests-in-pennsylvania' },
       { title: 'Pennsylvania DCNR: hemlock woolly adelgid', url: 'https://www.pa.gov/agencies/dcnr/conservation/forests-and-tree/insects-and-diseases/hemlock-woolly-adelgid.html' },
