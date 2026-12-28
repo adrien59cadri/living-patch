@@ -202,3 +202,11 @@ One threatened species contributes two points. There are no scoring pairs or foo
 5. Use [debugLog.test.ts](../app/src/lib/__tests__/debugLog.test.ts) as a working example. From the root run `npm --prefix app test -- debugLog.test.ts timeline.test.ts arrivals.test.ts patches.test.ts`. A durable regression test checks the resulting state as well as decoding.
 
 For a long code that no longer reproduces, first check historical links, deck additions and starting help in the [compatibility guide](implementation.md#changing-a-deal-or-rule). A changed deal can assign a different species to the same short index.
+
+## Fixed games
+
+From the root, run `npm --prefix app test -- fixedGames.test.ts`. The [fixture](../app/src/lib/__tests__/fixedGames.json) holds 21 short codes (six daily games, twelve games on rules 22 and three on rules 19–21) from the [audit bots](../app/sim/audit/run.ts). Daily games used the cards policy for 16 turns. Long games and Let them come used care for 24 turns. The codes freeze those moves, so changing a bot cannot move the baseline.
+
+The [test](../app/src/lib/__tests__/fixedGames.test.ts) checks the opening deal and each position after End. Turn 1 is the opening. Each line keeps effort, herd, births and total score as numbers and checksums the larger fields separately. The first failure gives the code, turn, field and whether the bundled data changed. A changed pack is a clue. Check the actual species behind the card indices before blaming a rule.
+
+For an intentional change, review [replay compatibility](implementation.md#changing-a-deal-or-rule) first. Run `npm run audit:refresh` to rewrite expectations for the same codes, review the fixture diff and rerun the test. The command refuses an illegal move. Keep older codes when adding coverage for a new rules version.
