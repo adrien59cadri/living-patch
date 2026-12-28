@@ -182,6 +182,7 @@ Proposed for review after the [P3 simulation audit](https://github.com/adrien59c
 | **P3.1 · Playable replays** | Medium | Let players open a URL or paste a code, step through decisions, inspect population changes and take over in a sandbox. Keep saves and achievements untouched. Export interesting audit runs as repeatable test cases and check that each opens at the expected turn, score and species counts. |
 | **P7 · UK research** | Small | Prepare a separate, sourced research PR for the [UK map candidates](#uk-map-candidates). Identify a distinct restoration decision and a local species list for each promising place before selecting a world. |
 | **P4 · Correctness and explanations** | Medium | Warnings now match actual losses and say why (done). Explain each dependency loss in the debug log. Test whether feeding order should change outcomes. Compare difficulty settings on identical deals and preserve old replays. |
+| **[P4.1 · Generalize ecological mechanisms](#generalize-ecological-mechanisms)** | Large | Make roaming herbivores optional. Reproduce both existing deer herds with shared rules, then test a place without a herd and one with several simultaneous pressures. |
 | **P9 · Regression monitoring** | Medium | Run larger simulations on a schedule outside ordinary PR checks. Compare balance, catalog coverage and runtime against previous releases. Flag dominant strategies and repeatedly unmet goals for review. Check that a flagged game can be replayed before diagnosing an impossible objective. |
 | **P6 · Gameplay balance** | Medium | Compare early, delayed and skipped volunteer hires. Test culling against hunting, review chapter progression by place and try [great works](#great-works-for-a-grown-patch) as a use for surplus effort. Look for multiple viable strategies with different costs now and consequences later. |
 | **P5 · Ecological depth** | Large | Test shared food limits, predator and prey cycles, habitat competition and gradual recovery. Add one interaction at a time, with a scenario showing how [seasons](seasons-plan.md), life stages, pollination, seed dispersal or habitat builders such as beavers and oysters change the outcome. |
@@ -190,6 +191,25 @@ Proposed for review after the [P3 simulation audit](https://github.com/adrien59c
 Start the replay library with paired examples of cascading extinction and recovery, deer pressure with and without intervention, meadow succession, invasive takeover, predator imbalance, early volunteers, blight and a thriving 60-turn patch. The [simulation guide](simulation.md#a-real-replay-move-by-move) gives a worked example for checking a replay by hand.
 
 **Review question.** Which outcomes should stay stable across releases, and which should deliberately change when a new ecological rule lands? Agree on those expectations before using the P9 reports to judge P6 and P5.
+
+### Generalize ecological mechanisms
+
+**P4.1 · Proposed before expanding to new ecosystems.** A player restoring a New York oyster reef should be able to finish a chapter without hiring a deer hunter. Today each [deck](../pack-tools/lib/schema.ts) must name a `grazer`. Pennsylvania chooses white-tailed deer and the Élorn valley chooses roe deer. The catalog supplies their diets, while [the simulation](simulation.md) gives a single herd its own growth, browsing, controls and goals.
+
+Keep the distinction between residents that depend on local food and roaming animals that can feed elsewhere and return. A herd can still visit after stripping a patch. Represent seasonal migrants separately when a scenario needs timed arrivals and departures.
+
+#### Suggested sequence
+
+1. **Make the herd optional.** Preserve the existing deer settings as defaults for current decks. With no herd, omit its births, damage, warnings, actions, difficulty modifiers and chapter requirements. Check the final quiet turns in particular.
+2. **Share population rules.** Let a place configure reproduction, capacity, immigration and browsing pressure. Identify which limits come from local food, habitat, predation or the wider landscape. Keep the current growth and feeding order for the first comparison. Test new population dynamics separately under P5.
+3. **Use evidence for behavior.** Audit `hunts_fawns`, `eats_seedlings`, `builds_dams` and `outbreaks`. Prefer a sourced predator, prey and life stage over a general fawn-hunter flag. Evidence that a predator takes young does not establish how much it slows population growth. Keep that tuning explicit. Let a species combine behaviors such as browsing and seed dispersal. Add distinct processes such as dam building or filtration only when their effects can be tested.
+4. **Match actions and goals to local pressures.** Offer fencing, population control, predator recovery, habitat repair or reconnection where appropriate. Describe the cause and available response in the UI, forecast and debug log. Allow simultaneous pressures and apply combined damage once before resolving dependent losses.
+
+#### Checks before adoption
+
+- **Existing games.** Capture fixed daily, long and Let them come runs in Pennsylvania and France before refactoring. Compare deals, legal moves, counts, losses, chapter progress and scores turn by turn. Replay historical saves under their [original rules](implementation.md#long-games-and-replay-versions). Version intentional outcome changes.
+- **No herd.** In the [New York Harbor proposal](knowledge/new-york-harbor.md), test a chapter about wild oyster settlement and survival without any deer prompts or hidden hunting requirement.
+- **Overlapping pressures.** Have a roaming browser and an insect outbreak hit the same plant. Verify both causes are visible, the plant is lost only once and dependents with alternative food survive. Protecting against one threat should leave the other active.
 
 ## Research
 
