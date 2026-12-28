@@ -10,8 +10,8 @@ Work that takes many tokens goes to Codex by default: research, large refactors 
 
 | | Claude | Codex |
 |---|---|---|
-| **Now** | Review it, and play it with the player | [Oyster trial](tasks.md#18-oyster-trial), from the [design](oyster-trial.md) |
-| **Then** | Choose what follows: more reefs, a small mussel trial, or a river | [Scheduled simulation runs](tasks.md#9-scheduled-simulation-runs), then [evidence for what animals do](tasks.md#5-evidence-for-what-animals-do) |
+| **Now** | Play the [oyster trial](oyster-trial.md) with the player | Follow the [queue](tasks.md) and check the [weekly comparison](simulation-audit.md#weekly-comparison) |
+| **Then** | Choose a trial or river after reviewing the evidence | Check [animal behavior](knowledge/behaviors.md) before proposing a mechanism |
 | **After** | Review and play it | **Build the next place** using the [guide and deck tasks](#species-packs-for-future-places) |
 
 Claude reviews gameplay with the player before choosing the next design. Codex can continue independent work in [queue order](tasks.md) during review. Before starting a change to shared rules, check open PRs and agree who owns the affected files.
@@ -43,6 +43,7 @@ Turned on in Settings. Each needs someone to play it and say what they think.
 |---|---|
 | [Slower pace](slower-pace.md): two species a turn, and plants take time to grow | Is each species remembered? Is waiting for a tree fun? |
 | [Bring the creek back](campaign.md): year one of a story, six missions | Is it fun enough for a second year? |
+| [Two reefs, one boat](oyster-trial.md) | Is a survey worth waiting for? |
 | France: the Élorn valley near Brest ([places](places-france.md)) | Does it play differently enough from Pennsylvania? |
 
 ## Simulation
@@ -52,7 +53,6 @@ From the [audit](simulation-audit.md), in the suggested order.
 | Proposal | Size | What to try |
 |---|---|---|
 | **P4 · Explanations** | Small | Say in the debug log which need was lost. Test whether the order of feeding should matter |
-| **P9 · Regression monitoring** | Medium | [Task 9](tasks.md#9-scheduled-simulation-runs). Compare balance and speed with earlier versions on a schedule |
 | **P6 · Balance** | Medium | Hiring volunteers early, late or never. Culling against hunting. A use for spare effort late in a game ([great works](late-game.md)) |
 | **P5 · Ecological depth** | Large | Shared food, cycles of predator and prey, slow recovery, [seasons](seasons-plan.md). One at a time, each with a scenario that shows the difference |
 | **P8 · Connected landscapes** | Large | Effects downstream, refuges and return through corridors. A change in one patch can be traced to an action in another |
@@ -77,6 +77,15 @@ Keep the distinction between residents that depend on local food and roaming ani
 - **Overlapping pressures.** Have a roaming browser and an insect outbreak hit the same plant. Verify both causes are visible, the plant is lost only once and dependents with alternative food survive. Protecting against one threat should leave the other active.
 
 ## Ideas
+
+### Questions retained from earlier plans
+
+- Could a game journal track discoveries and streaks separately from personal sightings? For friendly challenges, score alternative responses to the same replay position.
+- Test local stops within a valley and persistent changes between visits. Include an explicit pause for time away.
+- Compare paired treatments after a storm, such as stabilizing soil or leaving openings. Test competition from grass and resprouting after cutting.
+- Research a drained marsh start and ditch closure, stopping mowing, mulch or shade for drought, and adelgid control. Verify local evidence before making any action available.
+- For organism filters, preserve hidden sightings, explain filtered counts and provide a reset. For game actions, test fewer simultaneous choices before changing prices.
+
 
 ### Map progression
 
@@ -120,7 +129,7 @@ Consider additional starts for Backyard wood and Tinicum. Preserve deals already
 ### Smaller ideas
 
 - **[Rivers](river-ideas.md)**: gravel beds for fish to spawn in, barriers that also keep invaders out, and a real dam removal on the Pennypack
-- **Which organisms to show**: birds only, plants only and so on, with presets. See the [plan](plan-organism-type-preferences.md), to be checked against today's guides first
+- **Which organisms to show**: birds only, plants only and so on, with presets. See the [original proposal](archive/plan-organism-type-preferences.md), to be checked against today's guides first
 - **More about plants**: whether they cause allergies, and how they spread (seed, runners, pieces), on their pages and as filters
 - **[Great works](late-game.md)** for a grown patch: one lasting purpose for the effort that piles up
 
@@ -131,7 +140,7 @@ Consider additional starts for Backyard wood and Tinicum. Preserve deals already
 Keep new interactions sourced and check existing records before adding species. The [coverage review](knowledge/coverage.md) and [data guide](../pack-tools/README.md) describe the remaining work and validation.
 
 - **Native bullies** (`status: 'nb'`) and **harmless non-natives** (`status: 'nnna'`)
-- **More keystone plants**: see `keystone-plants-ecoregion5.md` for the genera still missing
+- **More keystone plants**: recheck the [historical list](archive/keystone-plants-ecoregion5.md) against current packs, separating larval hosts from specialist bee plants
 - **Fungi**: see `plan-fungi-support.md`
 
 ### Species packs for future places
@@ -149,7 +158,7 @@ The lists below cover the `planned` entries in the [base pack](../pack-tools/pac
 |---|---|
 | Mussel river | The Pennsylvania guide now has both mussels and their fish hosts. Check local recruitment and plant evidence before a river deck. |
 | Mountain brook | Check Poconos records for trout, shade trees and aquatic prey before choosing a stream. |
-| Oyster reef | [Task 18](tasks.md#18-oyster-trial) uses invented reefs and changes no packs. For real reefs, check the Maryland-to-Maine guide against Head of Bay and Soundview separately. Resolve food and shelter gaps before building either deck. |
+| Oyster reef | [The trial](oyster-trial.md) uses invented reefs and changes no packs. For real reefs, check the Maryland-to-Maine guide against Head of Bay and Soundview separately. Resolve food and shelter gaps before building either deck. |
 | Pine Barrens | Check New Jersey records for fire-dependent plants and their consumers. Decide the regional guide boundary first. |
 
 | Place on the [France map](places-france.md) | Work in the French guide |
@@ -215,4 +224,4 @@ The Loire and Allier salmon ([knowledge](knowledge/france.md)) would be the same
 | **Play** | [Shared replays and sandbox play](simulation.md#reading-a-debug-log). A menu that tells single patches, the world and the story apart. Today's patch, practice, Long game with four chapters, Let them come. Three levels of difficulty on the same cards, and achievements that outlast the map |
 | **Places** | Ponds and dams, water at the Beaver pond, succession in the Meadow, light in the Backyard wood, marsh at Tinicum, hedges in the Élorn valley |
 | **World** | An overview of all regions, neighbors that arrive, seed, a shared nursery, streams, fish ladders, corridors, a tech tree, and [restarts](game-modes.md#restarting) by patch, map or world |
-| **Behind it** | [Markdown link checks](../scripts/check-docs.mjs), fixed replay tests, simulation audit, pack inspectors, shared skills, and unit and browser tests split over several jobs |
+| **Behind it** | [Weekly comparisons](simulation-audit.md#weekly-comparison), [Markdown link checks](../scripts/check-docs.mjs), fixed replay tests, simulation audit, pack inspectors, shared skills, and unit and browser tests split over several jobs |

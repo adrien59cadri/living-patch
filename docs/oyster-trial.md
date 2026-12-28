@@ -1,6 +1,6 @@
 # Two reefs, one boat
 
-A design for a small trial, December 2026. Playable under Game (beta) in Settings. Evidence: [New York Harbor](knowledge/new-york-harbor.md). Building it is [task 18](tasks.md#18-oyster-trial).
+A design for a small trial, December 2026. Playable under Game (beta) in Settings. Evidence: [New York Harbor](knowledge/new-york-harbor.md). Built in [#160](https://github.com/adrien59cadri/living-patch/pull/160).
 
 **Why not a full place yet.** Build a Patch runs on who needs whom. For the reef, no source shows an animal that leaves once the reef is gone, and nothing says how much food an oyster needs. So this trial asks the question the harbor does have evidence for, with its own few rules. It takes about 3 minutes.
 

@@ -554,7 +554,7 @@ The `pennypack` deck in `pack-tools/packs/0-base.json` lists the species and exp
 - **Brown rat and house mouse are in the guide but never cards**, like all species that people brought here. They feed hawks, owls and snakes in the food web of the app. In the game they could come as pests that raid nests: see the cat in `roadmap.md`.
 - Bluegill is in the data but never a card: it was stocked here and is not native to streams that flow to the Atlantic ([USGS](https://nas.er.usgs.gov/queries/FactSheet.aspx?SpeciesID=385)). The native redbreast sunfish plays that part.
 - Some well recorded species are still missing, such as the Huron skipper. Sensitive fern is in the guide but not a card, because hardly anything here is known to need it.
-- Shaping the land by actions, and more regions: see `game-plan.md`.
+- Shaping the land by actions, and more regions: see [roadmap](roadmap.md).
 
 ## Hedges and stream (Élorn valley, France)
 
