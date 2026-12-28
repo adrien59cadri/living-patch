@@ -2,7 +2,33 @@
 
 Future map proposal, December 2026. **Start with Head of Bay and Soundview Park.** Give the player one delivery of young eastern oysters and two sites asking for help. Head of Bay has large survivors. At Soundview, young oysters have also appeared without planting. Where would another delivery do the most good? Revisit both reefs after a season without stocking.
 
-The [Billion Oyster Project (BOP) monitoring summary](https://www.billionoysterproject.org/restoration) gives this choice a real constraint. In 2025 the team recorded wild settlement at Soundview, Brooklyn Bridge Park and Living Breakwaters, but none at Head of Bay. Across the restored reefs, new arrivals still fell short of deaths. Finding a new generation is progress. It does not establish that the population can persist. The [2025 monitoring report](https://www.billionoysterproject.org/media/reports/nyc-oyster-monitoring-report-2025) is the source to read next; [places](../places.md) lists it.
+The [Billion Oyster Project (BOP) monitoring summary](https://www.billionoysterproject.org/restoration) gives this choice a real constraint. In 2025 the team recorded wild settlement at Soundview, Brooklyn Bridge Park and Living Breakwaters, but none in the spring samples at Head of Bay. Across the restored reefs, new arrivals still fell short of deaths. Finding a new generation is progress. It does not establish that the population can persist. The [2025 monitoring report](https://www.billionoysterproject.org/media/reports/nyc-oyster-monitoring-report-2025) provides the site tables below and [places](../places.md) lists it.
+
+## What the two reefs actually held in 2025
+
+Use the [2025 monitoring report](https://www.billionoysterproject.org/media/reports/nyc-oyster-monitoring-report-2025), pp. 16–18, 66–72 and 79–88. These are BOP field observations (C, methods and site sections read). The method counts paired empty shells among live and paired dead oysters. A high live fraction in a sample does **not** tell us what fraction of the original planting survived. Dispersed shells can disappear from the count.
+
+| Site and survey | Installed | Alive and dead | Evidence for new young |
+|---|---|---|---|
+| Head of Bay, spring 2025, reefs 2 and 3 (Table 35) | Older 2016–17 and 2023 groups sampled separately before June stocking | On reef 2, mean live shell height in the oldest group was 147.7 mm. Mortality was 17.9% (28 examined) against 59.1% for the 2023 group (127 examined). Reef 3 gave 20.8% (48) and 55.6% (117). | All four spring samples recorded 0% recruitment. |
+| Head of Bay, fall 2025 (Tables 34–35) | June added 5 million juveniles on shell across reefs 2 and 3 and 10 million across 1 and 4. Table 34 and p. 66 disagree on shell volume for 2 and 3. | Mortality on 1 and 4 was 13.8% and 13.1%. Mixed groups on 2 and 3 gave 41.4% and 35.7%. | Too soon to classify the new group on 1 and 4. Wild and planted young on 2 and 3 could not be separated. Leave fall unknown. |
+| Soundview, shell mounds, 2025 (pp. 81–82, Table 43) | Last reseeded in 2022. Mound J added unseeded in June 2024. | 58.43% mortality among 178 examined, up from 39.62% among 53 in 2024. | The table reports 0% recruitment. One 37 mm oyster on J indicates earlier settlement, outside the under-25 mm count. |
+| Soundview, concrete bay balls, 2025 (pp. 80, 83–86, Tables 44 and 46) | 80 of 240 structures seeded in 2024, no restocking in 2025. | Six seeded structures gave 7.6% mortality in spring (763 oysters) and 51.7% in fall (91). | Nine unseeded structures yielded 31 live oysters in spring and five in fall. Divers found the five outside the quadrats. The visits used different methods. Do not subtract the counts to infer deaths. |
+
+At Head of Bay, divers sampled sixteen 0.0929 m² quadrats per reef and supplemented patchy coverage with clumps. At Soundview, spring wading left much of the surface hidden. Fall dives had poor visibility. Table 44 gives a spring total of 793 while its rows and the text give 794. Use the separate rows. A useful player choice is to leave some surfaces unseeded so the next survey can distinguish newcomers from deliveries.
+
+### Dated species records and candidate links
+
+These are the organisms named at each site, not complete inventories. Keep names at the resolution of the observations.
+
+- **Head of Bay, fall 2025** (p. 68). Eastern oyster (*Crassostrea virginica*) and oyster toadfish (*Opsanus tau*). The account mentions additional invertebrates without naming them. The [Chesapeake Bay Program toadfish account](https://www.chesapeakebay.net/discover/field-guide/entry/oyster-toadfish) describes secluded nests and use of reefs and other shallows. Losing cavities could reduce nesting space. It does not prove the fish leaves when live oysters die.
+- **Soundview, 2025** (p. 80). Eastern oyster, lion’s mane jellyfish (*Cyanea capillata*) and mud snail (reported as *Nassarius obsoletus*). Summer shell monitoring found a goby (family Gobiidae only). Divers also saw blue crabs. The [blue crab account](https://www.chesapeakebay.net/discover/field-guide/entry/blue-crab) supports feeding on oysters, with other prey and nursery habitats available. The [oyster account](https://www.chesapeakebay.net/discover/field-guide/entry/eastern-oyster) illustrates goby eggs on shell elsewhere. Keep that as a hypothesis until the local goby is identified. No dependency established for the snail or jellyfish.
+
+### First deck decision
+
+**Prototype the survey first.** Reuse the catalog oyster and blue crab. The [Chesapeake feeding account](https://www.chesapeakebay.net/discover/field-guide/entry/eastern-oyster) supports plankton filtration. [NOAA Fisheries](https://www.fisheries.noaa.gov/species/eastern-oyster/resources) describes removal of algae and organic matter. Use one renewing suspended microalgae pool as a simplification. Neither site survey resolves algal prey by species or provides a food threshold for survival. Keep chlorophyll as an observation, without assigning the Soundview losses to food scarcity.
+
+Keep standing shell habitat separate from living oyster counts. [NOAA](https://www.fisheries.noaa.gov/species/eastern-oyster) supports habitat use by fishes and crabs. No named resident here has evidence for automatic departure when the reef is lost. Before a full food-web deck, verify alternative shelters, local prey and life stages, identify the goby and obtain comparable repeated counts on unseeded surfaces.
 
 ## What varies across the water
 
@@ -43,8 +69,8 @@ Use the same starting conditions and event sequence for three replays. Keep the 
 
 - Reuse the [coastal guide](../../pack-tools/packs/3-maryland-to-maine.json) and `invertebrate_eastern-oyster` (*Crassostrea virginica*). The pack currently has no playable decks. Its [interaction records](../../pack-tools/interactions.json) include predation by blue crab, European green crab and American oystercatcher. Verify each predator at the chosen site and life stage before including it. None of those links supplies oyster food.
 - Reuse effort, volunteers, chapter goals and [replay history](../simulation.md). Prototype separate planted and wild counts plus settlement surface first. The existing food model needs a defensible way to represent suspended food before an oyster can function as an ordinary consumer. Do not equate a freshwater pond level with tides or salinity.
-- Before building a deck, obtain dated site lists, survey effort and detection limits, inspect the underlying monitoring tables and verify local food and shelter links. Add currents, shoreline change or water quality only with independent evidence. Keep infrastructure, biodiversity and school participation visible as separate outcomes.
+- Before building a deck, extend the partial site lists and verify local food and shelter links. Add currents, shoreline change or water quality only with independent evidence. Keep infrastructure, biodiversity and school participation visible as separate outcomes.
 
 ## Evidence limits
 
-The multi-site comparison is graded A under the [knowledge criteria](README.md#grades). Treat project-reported counts and activities as C, and plans as leads. The 2025 findings above come from BOP's online summary. No raw monitoring tables were reanalyzed. The supplied [video](https://www.youtube.com/watch?v=lgBswUGiG58) was inaccessible. The municipal and SOAR accounts replace the duplicate search-viewer link. No claims rely on the video or viewer.
+The multi-site comparison is graded A under the [knowledge criteria](README.md#grades). Treat project-reported counts and activities as C, and plans as leads. The 2025 comparison uses published tables. Individual field records were unavailable. The supplied [video](https://www.youtube.com/watch?v=lgBswUGiG58) was inaccessible. The municipal and SOAR accounts replace the duplicate search-viewer link. No claims rely on the video or viewer.
