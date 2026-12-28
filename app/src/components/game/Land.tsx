@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { MEADOW, POND, WATER } from '../../lib/water';
 import { GAPS, GIRDLED_FALLS_AFTER, LIGHT } from '../../lib/light';
 import { GROWTH, THICKET, VOLES_HOLD } from '../../lib/growth';
-import { closesNext, crownsCloseNext, leftInShade, treeToCut, hurtByMowing, leftShaded, seedlingEaters, MOST_SEEDS, SEED_COST, THRIVING_AT, canHelp, fromWhere, leftDry, BEAVERS_DAM, HEDGE_KINDS, hedgeOf, isHeldByPlants, BITE, damBuilders, likesDryGround, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, firstToLeave, risksOf, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, raisable, raisedNext, NURSERY_GROWS, RAISE_SCARCEST, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, isOver, pondCost, RUNAWAY_BITE, wantBox, damKeepers, comersOf, neighborOf, hasFawnHunter, isLasting, isMixed, plantKinds, MIX_KINDS } from '../../lib/game';
+import { closesNext, crownsCloseNext, leftInShade, treeToCut, hurtByMowing, leftShaded, seedlingEaters, MOST_SEEDS, SEED_COST, THRIVING_AT, canHelp, fromWhere, leftDry, BEAVERS_DAM, HEDGE_KINDS, hedgeOf, isHeldByPlants, biteOf, damBuilders, likesDryGround, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, firstToLeave, risksOf, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, raisable, raisedNext, NURSERY_GROWS, RAISE_SCARCEST, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, isOver, pondCost, RUNAWAY_BITE, wantBox, damKeepers, comersOf, neighborOf, hasFawnHunter, isLasting, isMixed, plantKinds, MIX_KINDS } from '../../lib/game';
 import { learnText, learnedIn, stillToLearn } from '../../lib/tree';
 import type { LearnId, WorldMove } from '../../lib/tree';
 import { WORLD_ACTIONS, actionsNow } from '../../lib/actions';
@@ -65,8 +65,8 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       // Say what is coming, or its absence looks like a fault
       board.chapters && !state.isHunted && priceOf(board, state, { type: 'hunt' }) === null ? 'You can arrange a yearly hunt from chapter 2' : null,
     ].filter(Boolean).join('. ') || undefined,
-    text: isWalled(state) || state.long?.hasDeerFence ? 'They can\'t get through' : eaten.length > 0 ? `Will eat ${BITE} ${eaten.length > 1 ? 'each ' : ''}of ${names(board, eaten)}`
-      : appetiteOf(state.herd) > 0 ? 'Nothing here they can reach' : 'Too few to do harm yet',
+    text: isWalled(state) || state.long?.hasDeerFence ? 'They can\'t get through' : eaten.length > 0 ? `Will eat ${biteOf(board)} ${eaten.length > 1 ? 'each ' : ''}of ${names(board, eaten)}`
+      : appetiteOf(state.herd, board) > 0 ? 'Nothing here they can reach' : 'Too few to do harm yet',
     takes: eaten.filter(id => dies.includes(id)),
     urgent: eaten.length > 0,
     actions: [
@@ -155,7 +155,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
     });
   }
   for (const [id, { back, planted }] of Object.entries(state.regrowing)) {
-    const more = nativesNeeded(state.herd) - planted;
+    const more = nativesNeeded(state.herd, board) - planted;
     tiles.push({
       key: id,
       lesson: 'invasive',

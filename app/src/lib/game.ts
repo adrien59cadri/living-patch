@@ -54,7 +54,10 @@ export const HERD_EATS = [3, 5] as const;
 export const HERD_BREEDS_AT = 4;
 /** A daily patch is meant to be casual: its deer breed slower, so there is time to notice them */
 export const DAILY_HERD_BREEDS_AT = 12;
-export const breedsAt = ({ isCalm, deerBreedAt = 1 }: Pick<Board, 'isCalm' | 'deerBreedAt'>) => (isCalm ? DAILY_HERD_BREEDS_AT : HERD_BREEDS_AT) * deerBreedAt;
+export const breedsAt = ({ isCalm, deerBreedAt = 1, grazing }: Pick<Board, 'isCalm' | 'deerBreedAt' | 'grazing'>) =>
+  (isCalm ? grazing?.daily_births ?? DAILY_HERD_BREEDS_AT : grazing?.births ?? HERD_BREEDS_AT) * deerBreedAt;
+export const capacityOf = (board: Board) => board.grazing?.capacity ?? MOST_DEER;
+export const biteOf = (board: Board) => board.grazing?.bite ?? BITE;
 
 /** How many there are when a plant or an animal is added, and in the starting stands */
 export const NEW_PLANTS = 4;
@@ -316,6 +319,7 @@ export interface Board {
   /** The setback comes after this many turns */
   setbackStrikes: number;
   grazer: string | undefined;
+  grazing?: Deck['grazing'];
   /** Deer at the start */
   herd: number;
   /** Plants deer eat, and whether deer damage them badly enough to pick them first */
@@ -608,7 +612,7 @@ function wishFor(day: number | null, random: () => number, deck: string[], depth
 
 /** What a deck decides about its games. Everything else is the same for all. */
 export type Neighbor = NonNullable<Deck['neighbors']>[number];
-export type DeckRules = Pick<Deck, 'region' | 'lands' | 'grazer' | 'neighbors' | 'begins_with' | 'opens' | 'roads'> & { help?: Help; start?: Start };
+export type DeckRules = Pick<Deck, 'region' | 'lands' | 'grazer' | 'grazing' | 'neighbors' | 'begins_with' | 'opens' | 'roads'> & { help?: Help; start?: Start };
 /** What another patch of the player and the opened streams give a new game. Without a patch, `place` and `name` are empty. Kept with that game, so changing the other patch later can't change it */
 export interface Help {
   /** The deck it was played with, and its name */
@@ -1020,7 +1024,8 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     setback,
     setbackStrikes,
     grazer,
-    herd: grazer ? situation?.herd ?? STARTING_HERD : 0,
+    grazing: rules.grazing,
+    herd: grazer ? Math.min(rules.grazing?.capacity ?? MOST_DEER, situation?.herd ?? rules.grazing?.start ?? STARTING_HERD) : 0,
     ...(!isLong && { isCalm: true }),
     browsed: new Map([...chosen].filter(id => plants.has(id) && (damagedByDeer(id) || eatenByDeer.has(id)))
       .map(id => [id, damagedByDeer(id)])),
@@ -1786,7 +1791,7 @@ export function canDo(board: Board, state: GameState, move: Move): boolean {
 }
 
 /** How many plants a herd of this size eats each turn. */
-export const appetiteOf = (herd: number) => HERD_EATS.filter(size => herd >= size).length;
+export const appetiteOf = (herd: number, board?: Board) => (board?.grazing?.thresholds ?? HERD_EATS).filter(size => herd >= size).length;
 
 /** The plants deer eat at the end of this turn: those they like best first, then the most recently planted. */
 export function eatenNext(board: Board, state: GameState): string[] {
@@ -1795,7 +1800,7 @@ export function eatenNext(board: Board, state: GameState): string[] {
     .filter(id => board.browsed.has(id) && !state.fenced.includes(id))
     .reverse()
     .sort((a, b) => Number(board.browsed.get(b)) - Number(board.browsed.get(a)))
-    .slice(0, appetiteOf(state.herd));
+    .slice(0, appetiteOf(state.herd, board));
 }
 
 /**
@@ -1824,7 +1829,7 @@ export const pestEatenBy = (board: Board, state: GameState, id: string) => activ
 export function diesNext(board: Board, state: GameState): string[] {
   const taken = new Map<string, number>();
   for (const { id, takes } of attackedNext(board, state)) taken.set(id, (taken.get(id) ?? 0) + takes);
-  for (const id of eatenNext(board, state)) taken.set(id, (taken.get(id) ?? 0) + BITE);
+  for (const id of eatenNext(board, state)) taken.set(id, (taken.get(id) ?? 0) + biteOf(board));
   for (const { id } of strippedNext(board, state)) taken.set(id, (taken.get(id) ?? 0) + RUNAWAY_BITE);
   return [...taken].filter(([id, n]) => n >= countOf(board, state, id)).map(([id]) => id);
 }
@@ -1840,7 +1845,7 @@ export function dependOn(board: Board, { patch, long }: Pick<GameState, 'patch' 
 }
 
 /** How many plants keep an invasive one out. Where deer are eating, some of the young ones don't make it. */
-export const nativesNeeded = (herd: number) => (appetiteOf(herd) > 0 ? 2 : 1);
+export const nativesNeeded = (herd: number, board?: Board) => (appetiteOf(herd, board) > 0 ? 2 : 1);
 
 /**
  * Everything that goes when this turn ends, if nothing more is done about it, and why. It plays the turn, so that it
@@ -2246,7 +2251,7 @@ function endTurn(board: Board, state: GameState): GameState {
       const verb = by.pest ? 'killed' : 'smothered';
       return { id, takes, verb: `${nameOf(board, by.species.id)} ${verb}`, gone: `was ${verb} by ${nameOf(board, by.species.id)}` };
     }),
-    ...eaten.map(id => ({ id, takes: BITE, verb: 'Deer ate', gone: 'was eaten by deer' })),
+    ...eaten.map(id => ({ id, takes: biteOf(board), verb: 'Deer ate', gone: 'was eaten by deer' })),
     ...strippedNext(board, state).map(({ id, by }) => ({ id, takes: RUNAWAY_BITE, verb: `${nameOf(board, by)}, with nothing to hunt it, stripped`, gone: `was stripped by ${nameOf(board, by)}, which nothing here hunts` })),
   ];
   const count = { ...state.count };
@@ -2300,7 +2305,7 @@ function endTurn(board: Board, state: GameState): GameState {
   // Since rules 9: with every plant already in, those there fill the gap, or a pulled one would return for good
   const nothingToPlant = isLasting(board) && ![...state.row, ...state.deck].some(id => isPlant(board.speciesById.get(id)!) && canLive(board, state, id));
   for (const [id, growth] of Object.entries(state.regrowing)) {
-    if (growth.planted >= nativesNeeded(state.herd) || nothingToPlant) {
+    if (growth.planted >= nativesNeeded(state.herd, board) || nothingToPlant) {
       next.news = [...next.news, `Native plants took the place of ${nameOf(board, id)}, so it won't be back.`];
     } else if (next.turn >= growth.back) {
       next.cover[id] = 1;
@@ -2310,10 +2315,12 @@ function endTurn(board: Board, state: GameState): GameState {
     }
   }
   // Deer breed in proportion to their number. With none left, some still wander in
-  if (board.grazer && next.herd < MOST_DEER) {
-    const births = state.herdBirths + Math.max(1, state.herd) * (hasFawnHunter(board, next.patch) ? 0.5 : 1);
+  if (board.grazer && next.herd < capacityOf(board)) {
+    // When the herd is absent, immigration fills the same accumulator as births.
+    const growth = state.herd || (board.grazing?.immigration ?? 1);
+    const births = state.herdBirths + growth * (hasFawnHunter(board, next.patch) ? 0.5 : 1);
     next.herd += Math.floor(births / breedsAt(board));
-    next.herd = Math.min(MOST_DEER, next.herd);
+    next.herd = Math.min(capacityOf(board), next.herd);
     next.herdBirths = births % breedsAt(board);
   }
 
