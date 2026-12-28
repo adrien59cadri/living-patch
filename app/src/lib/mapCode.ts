@@ -38,12 +38,14 @@ export function inspectRegion(input: string, here: Deck[], data: Data) {
   let raw: ReturnType<typeof JSON.parse>;
   try { raw = JSON.parse(lines[0].slice(prefix.length)); } catch { throw new Error(invalid); }
   if (!raw || typeof raw.region !== 'string') throw new Error(invalid);
-  const { region, places } = scopeOf(here);
+  const { region, places: available } = scopeOf(here);
   if (raw.region !== region) throw new Error(data.decks.some(d => d.region === raw.region)
     ? 'Open the matching region before loading this map.' : 'Unknown region or disabled pack. Enable its pack in Settings.');
-  const paths = data.paths.filter(p => p.between.every(id => places.includes(id)));
   const list = (value: unknown, valid: string[]) => Array.isArray(value) && new Set(value).size === value.length && value.every(id => valid.includes(id));
-  if (!list(raw.places, places) || raw.places.length !== places.length) throw new Error('Unknown or missing places. Check the enabled packs.');
+  // Older codes predate some decks. Validate every reference against the original scope.
+  if (!list(raw.places, available) || !raw.places.length) throw new Error('Unknown or missing places. Check the enabled packs.');
+  const places: string[] = raw.places;
+  const paths = data.paths.filter(p => p.between.every(id => places.includes(id)));
   if (!list(raw.open, places) || !list(raw.played, places) || !list(raw.learned, Object.keys(LEARN_SHORT))
     || !list(raw.opened, paths.flatMap(p => p.opens ? [p.opens.to] : []))
     || !list(raw.ladders, paths.flatMap(p => p.opens?.ladder ? [p.opens.to] : []))
@@ -71,6 +73,7 @@ export function inspectRegion(input: string, here: Deck[], data: Data) {
     active.learned.push(...learnedIn(board, end));
     if (moves.length) active.played.push(id);
     for (const move of moves) {
+      if ((move.type === 'open' || move.type === 'ladder' || move.type === 'corridor') && !places.includes(move.id)) throw new Error(invalid);
       if (move.type === 'open') active.opened.push(move.id);
       if (move.type === 'ladder') active.ladders.push(move.id);
       if (move.type === 'corridor') active.corridors.push(corridorOf(id, move.id));
