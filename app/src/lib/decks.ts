@@ -1,6 +1,6 @@
 import type { Deck, Species, Start, Symbiosis } from '../types';
 import { INTERACTION_VERBS } from '../../../pack-tools/lib/interactions';
-import { LONG_RULES, buildBoard, buildPuzzle } from './game';
+import { LONG_RULES, buildBoard, buildPuzzle, deckWeb } from './game';
 import type { Board, Help, Puzzle } from './game';
 import { ALONE_SINCE } from './gameStorage';
 import { regionsOf, viewInRegion } from './occurrences';
@@ -72,4 +72,9 @@ export function wildGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[
 export function puzzleIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string): Puzzle | null {
   // Each deck keeps its own games and best scores for the same day
   return buildPuzzle(speciesIn(deck, species), linksIn(deck, symbiosis), deck, deck.id === FIRST_DECK ? seed : `${seed}@${deck.id}`);
+}
+
+/** All possible providers in this place, before a particular game deals its cards. */
+export function webIn(deck: Deck, species: Species[], links: Symbiosis[]) {
+  return deckWeb(speciesIn(deck, species), linksIn(deck, links), deck.grazer);
 }
