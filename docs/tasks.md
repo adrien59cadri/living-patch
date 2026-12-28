@@ -10,7 +10,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 
 | | Task | Kind | Size | Status |
 |---|---|---|---|---|
-| 19 | [Tidy the documents](#19-tidy-the-documents) | Repo | Medium | Open |
+| 19 | [Tidy the documents](#19-tidy-the-documents) | Repo | Medium | Taken (`docs/tidy-queue`) |
 | 20 | [Take the herd out of game.ts](#20-take-the-herd-out-of-gamets) | Repo | Medium | Open, after 9 |
 | 21 | [Sand and floods on the Loire](#21-sand-and-floods-on-the-loire) | Research | Medium | Open |
 | 22 | [How water moves](#22-how-water-moves) | Research and design | Medium | Open |
