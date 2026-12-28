@@ -1,6 +1,7 @@
 import {
-  biteOf, HELPERS_DID, RUNAWAY_AT, RUNAWAY_BITE, attackedNext, countOf, eatenNext, isUnhunted, linkWords, linksOf, nameOf, play, startGame, strippedNext, unlockedBy,
+  biteOf, HELPERS_DID, RUNAWAY_AT, RUNAWAY_BITE, attackedNext, countOf, eatenNext, isUnhunted, linkWords, linksOf, nameOf, play, setbackOf, startGame, strippedNext, unlockedBy,
 } from './game';
+import { limitOf, weather } from './pondWeather';
 import { ACTIONS } from './actions';
 import type { ActionId } from './actions';
 import { youngSince } from './settling';
@@ -8,7 +9,8 @@ import { noteOn, titleOf } from './points';
 import type { Board, GameState, Move } from './game';
 
 /** How the patch stood at the end of each turn, and stands now. For the Land, Graphs and Story views */
-export interface Snapshot { turn: number; count: Record<string, number> }
+export interface Snapshot { turn: number; count: Record<string, number>; water?: WaterReading }
+export interface WaterReading { level: number; events: string[]; limit?: number; sky?: string }
 
 /** One thing that happened, and why: to a species, or something the player or their helpers did */
 export interface Beat {
@@ -29,8 +31,14 @@ export interface History { snapshots: Snapshot[]; beats: Beat[] }
 /** Who did the work, in the story */
 const HELPERS: Record<keyof typeof HELPERS_DID, string> = { nursery: 'Your nursery at work', crew: 'Your volunteers at work', mow_plan: 'The yearly mowing' };
 
-const snapshotOf = (board: Board, state: GameState): Snapshot =>
-  ({ turn: state.turn, count: Object.fromEntries(state.patch.map(id => [id, countOf(board, state, id)])) });
+const snapshotOf = (board: Board, state: GameState, events: string[]): Snapshot =>
+  ({
+    turn: state.turn,
+    water: state.water === undefined ? undefined : {
+      level: state.water, events,
+      ...(state.dam && { limit: limitOf(state.dam), sky: weather(board.seed, state.turn).sky }),
+    },
+    count: Object.fromEntries(state.patch.map(id => [id, countOf(board, state, id)])) });
 
 const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
@@ -47,6 +55,7 @@ function arrival(board: Board, before: GameState, id: string): Pick<Beat, 'title
 /** Replays a game and keeps what each turn looked like, and what happened between species. */
 export function historyOf(board: Board, moves: Move[]): History {
   let state = startGame(board);
+  let events: string[] = [];
   const snapshots: Snapshot[] = [];
   const beats: Beat[] = [];
   for (const move of moves) {
@@ -59,9 +68,20 @@ export function historyOf(board: Board, moves: Move[]): History {
       beats.push({ turn, id, icon: ACTIONS[move.type as ActionId].icon, tone: 'plain', title: titleOf(board, move, before), why: noteOn(board, before, state, move) ?? '' });
     }
     if (move.type === 'event') beats.push({ turn, icon: '📣', tone: 'plain', title: titleOf(board, move, before), why: state.news.join(' ') });
-    if (move.type !== 'end') continue;
+    if (move.type !== 'end') {
+      if (before.water !== state.water) events.push('You changed the water');
+      else if (before.dam && before.dam !== state.dam) events.push('You worked on the dam');
+      continue;
+    }
 
-    snapshots.push(snapshotOf(board, before));
+    snapshots.push(snapshotOf(board, before, events));
+    // End-of-turn effects first appear alongside the next species counts.
+    events = [];
+    if (before.water !== undefined) {
+      const { strikes, setback } = setbackOf(board, before);
+      if (state.turn === strikes && setback.id === 'dry_year') events.push('Dry year began');
+      if (state.turn === strikes && setback.id === 'dam_break' && setback.protect && !before.isProtected && !before.dam) events.push('Dam broke');
+    }
     // Several things can take from one plant in a turn, so each says how much it took
     const bites = [
       ...eatenNext(board, before).map(id => ({ id, why: `Deer ate ${biteOf(board)}` })),
@@ -105,6 +125,6 @@ export function historyOf(board: Board, moves: Move[]): History {
       beats.push({ turn, id, tone: 'bad', title: `${nameOf(board, id)} runs wild`, why: `${countOf(board, state, id)} of them, and nothing here hunts them` });
     }
   }
-  snapshots.push(snapshotOf(board, state));
+  snapshots.push(snapshotOf(board, state, events));
   return { snapshots, beats };
 }

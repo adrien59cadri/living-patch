@@ -4,6 +4,7 @@ import { POND } from '../../lib/water';
 import { isWet, RUNAWAY_AT, countOf, isUnhunted, linksOf, nameOf } from '../../lib/game';
 import type { Board, GameState, Move } from '../../lib/game';
 import { BIRD_FORMS, INSECT_FORMS } from '../../lib/designTokens';
+import { WaterGraph } from './WaterGraph';
 import { historyOf } from '../../lib/turns';
 import type { Beat, History } from '../../lib/turns';
 import { shapeFor, shapes } from '../../lib/silhouettes';
@@ -152,7 +153,8 @@ function Lines({ board, state, selected, onSelect, history }: Props & { history:
   const y = (n: number) => GRAPH_H - 3 - (n * (GRAPH_H - 6)) / top;
   return (
     <section aria-label="Graphs of your patch" className={`bg-white ${FRAME}`}>
-      <p className="px-3 pt-2 text-xs text-stone-600">How many there were each turn, from turn {shown[0].turn + 1} to now. All on the same scale.</p>
+      <p className="px-3 pt-2 text-xs text-stone-600">How many there were each turn, from turn {shown[0].turn + 1} to now. Species share one scale.</p>
+      <WaterGraph shown={shown} x={x} />
       <ul>
         {rows.map(id => {
           const v = values(id);
