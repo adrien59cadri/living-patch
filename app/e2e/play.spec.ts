@@ -216,7 +216,7 @@ test('a refresh keeps the game in progress, in practice too', async ({ page }) =
 test('a page explains the goal, the ways to play and the rules', async ({ page }) => {
   await page.goto('/#/play');
   await page.getByRole('link', { name: 'How to play' }).click();
-  for (const title of ['The goal', 'Ways to play', 'A turn', 'How the land lives', 'Trouble and answers', 'Points']) {
+  for (const title of ['The goal', 'Ways to play', 'Slower pace', 'Bring the creek back', 'A turn', 'How the land lives', 'Trouble and answers', 'Points']) {
     await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible();
   }
   await page.getByRole('button', { name: 'Points', exact: true }).click();

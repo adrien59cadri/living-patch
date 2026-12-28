@@ -25,11 +25,15 @@ Browser storage holds user data. The [service worker](../app/service-worker.js) 
 | Map | Current moves and retained world state determine open streams and corridors. Undo can reverse an active game's work. Learned actions persist across games. |
 | Campaign | `CampaignSave` holds its own per-place games, mission progress, choices and undo boundary. Keep step and choice IDs stable and append events to `EVENT_IDS` in [campaign-events.ts](../pack-tools/lib/campaign-events.ts). |
 
+See [Life List behavior](life-list.md) for badge calculations, viewing and backup limitations.
+
 ### Renaming a species
 
 Keep the old ID in the taxon's `aliases`. [useCurrentLifeListIds](../app/src/hooks/useCurrentLifeListIds.ts) applies the alias index to entries and sightings, including after a restore. [lifeListUtils.ts](../app/src/lib/lifeListUtils.ts) resolves collisions and derives familiarity from sighting history. Test a backup containing both IDs and verify repeated resolution preserves the sightings. Check saved game moves separately. Life List migration only updates Life List records.
 
 ## Long games and replay versions
+
+For the turn sequence and a worked short code, see the [simulation walkthrough](simulation.md).
 
 A long save contains the seed, ordered moves, rules version and any starting help. The place and mode select the slot. The board and intermediate states are reconstructed.
 

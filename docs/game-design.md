@@ -1,5 +1,7 @@
 # Build a Patch: how the game works and why
 
+For a worked example, turn order and replay codes, read [How Build a Patch simulates a living place](simulation.md).
+
 The rules are in `app/src/lib/game.ts`, the kinds of land in `app/src/lib/settings.ts`, the setbacks in `app/src/lib/setbacks.ts`, and the words that explain points in `app/src/lib/points.ts`. Change this file whenever a rule changes.
 
 ## Hard and soft needs (`LONG_RULES` 15)

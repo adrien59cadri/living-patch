@@ -1,52 +1,23 @@
-# Living Patch Roadmap
+# LivingPatch roadmap
 
-## Planned Features (Next Priority)
+[Shipped](#shipped) · [Experiments](#experiments) · [Next](#next) · [Research](#research) · [Later](#later)
 
-### After the home page
-The app now opens on a home page with both sides, Explore and Play. Still to do: a species' page could say where in the game it lives.
+December 2026. This page tracks status and open questions. For current behavior see the [simulation guide](simulation.md), [Life List](life-list.md) and [game design](game-design.md). The proposals below carry no delivery dates.
 
-### 1. Plant Trait Expansion: Allergen & Reproduction Info
-Extend plant species data with human health and reproduction information:
-- Add allergen classification (highly allergenic, mildly allergenic, non-allergenic)
-- Document mode of reproduction (seed, vegetative, fragmentation, etc.)
-- Display on species cards to help users identify allergenic plants and understand plant strategies
-- Support filtering by allergen status and reproduction type
-- Cross-reference with related plants using same reproduction strategy
+## Shipped
 
-**Impact**: Provides practical information for users with allergies; enhances understanding of plant ecology and life strategies.
+| Area | Available today |
+|---|---|
+| Explore | Home with a daily food chain and game resume, regional species guides, relationship and loss views, planting recommendations and personal sightings. Data validation rejects unsourced interactions. |
+| Play | Guided game, calmer daily puzzles, practice, long games with four chapters and Let them come. Several places offer alternate starts. |
+| Land | Ponds and dams, water levels at Beaver pond, succession in Meadow, light in Backyard wood, marsh at Tinicum and hedges in the Élorn valley. |
+| Map | Neighbor arrivals, saved starting help, seeds, shared nurseries, stream openings and wildlife corridors. The map shows river barriers, reconnection progress and three branches of work. |
 
-### 2. Organism Type Preferences & Settings Page
-Allow users to customize which organism types to track and display:
-- **Settings Page**: Add organism type toggles (Mammals, Birds, Reptiles, Amphibians, Insects, Plants, Fungi)
-- **Quick Presets**: Provide preset configurations ("Birds Only", "Botanist", "Zoologist", "All Except Fungi", etc.)
-- **Dynamic Filtering**: Filter species lists, forms, learn page, and life list based on enabled types
-- **Smart Defaults**: Remember preferences across sessions; default to all types enabled
-- **Data Preservation**: Keep sightings for disabled types; reappear when re-enabled
-- **UX Guidance**: Show count of hidden sightings and helpful messages when type disabled
+## Experiments
 
-**Status**: Full implementation plan in `plan-organism-type-preferences.md`; ready for development (5.5d estimated effort)
+Enable these in Settings. The questions and follow-up ideas below remain open.
 
-**Use Cases**: Bird watchers (birds only), botanists (plants + fungi + insects), zoologists (all animals), pollinators (plants + insects + birds)
-
-### 3. Data still to fill in
-- **Relationships without a source**: `npm run pack:validate` prints how many are left
-- **Native bullies** (`status: 'nb'`) and **harmless non-natives** (`status: 'nnna'`)
-- **More keystone plants**: see `keystone-plants-ecoregion5.md` for the genera still missing
-- **Fungi**: see `plan-fungi-support.md`
-
-### Build a Patch: a more fun daily patch (later)
-
-**Done, December 2026**: daily patches are calmer (slower deer, slower woods in the Meadow, an easier first star). See "Principles" in `game-design.md`. What follows builds on that, and has to keep it casual.
-
-Asked for by a player: more varied starting situations, and a specific goal to reach.
-
-- **Start from more situations**, not only a few healthy plants: after a flood, overrun by an invader, heavily browsed by deer, a mown field, a pond that dried out, or a patch that is half built and missing something
-- **A goal for the day** that fits the situation, such as bring the frogs back, clear an invader and keep it out, get an owl to stay, or keep every species through a dry year
-- Today's patch already has a setback, invaders and a wish. The goal would replace the wish as the point of the day, with the score as how well it was done
-- To check for each: it can be reached from that start, more than one way of playing reaches it, and it is not reached by ending turns. `gameVariety.test.ts` is the place
-- Changes how daily patches are dealt. A day already under way needs to stay as it was
-
-### A slower game, with more depth (idea from a player, December 2026; to think through)
+### Slower pace
 
 **What was felt**: a long game got easy and busy. With so much in the patch, the player no longer knew well what they were placing, could not remember it all, and played a bit carelessly. That suits a relaxed idle game, which can stay. A second, deeper way to play is wanted.
 
@@ -80,74 +51,10 @@ Still open: effort piles up late in either pace, and "Let them come" loses more 
 
 **Cards and actions closer together** (to try as a proof of concept): today the actions are tiles above the patch and the cards a bar at the bottom. One place for everything a turn can spend effort on, say the bottom bar with two tabs or one row holding both.
 
-### Rivers as the map's natural corridors (idea from a player, December 2026)
-**Built**: the map draws the water between places, dashed where a dam or a pipe blocks it, and counts the rivers reconnected.
+### Bring the creek back
 
-**Next, on the places we have**:
-- A choice of how to get past a barrier: a fish ladder (cheap, lets few through) or taking the dam out (costs more, lets all through). On three East Coast rivers with fishways, less than 3% of American shad reached their spawning grounds ([Yale e360 on a 2013 study](https://e360.yale.edu/features/blocked_migration_fish_ladders_on_us_dams_are_not_effective)). The game's "nature's way first" rule fits this.
-- A real Pennypack Creek step: Philadelphia Water plans to take out the Roosevelt dam and build a rock ramp for fish; in design when read ([project page](https://water.phila.gov/projects/p40760/))
+Year one is playable. The longer arc below is a proposal.
 
-**A map story later: salmon in the Northwest.** Places along one river from the sea to the headwaters; each barrier that goes lets Chinook reach the next place, and what they carry upstream feeds the places above (to be sourced before building).
-- After the last of four dams on the Klamath came out, an estimated 7,742 Chinook swam upstream in 2024 and 13,310 in 2025 ([USGS](https://www.usgs.gov/publications/rewilding-upper-klamath-river-basin-rapid-recolonization-chinook-salmon-following))
-- In 2025 some reached the Williamson and Sprague rivers, past two remaining dams ([OPB](https://www.opb.org/article/2025/10/17/salmon-clear-klamath-dams/))
-- Still to read: the Elwha River, where two dams came out and recovery is slower ([study, 2024](https://www.frontiersin.org/articles/10.3389/fevo.2024.1241028/full))
-
-The Loire and Allier salmon ([knowledge](knowledge/france.md)) would be the same story in France.
-
-### 4. Build a Patch: shape the land (later)
-**The plan is in [land-plan.md](land-plan.md)**: light and water decide what a place is, and both can change.
-
-See `game-plan.md` for how this fits the short, mid and long term.
-
-Let players change the soil and land itself, so that species which could not live there before can move in.
-- **Already there**: each puzzle is set in woods, meadow or by the creek, and species from elsewhere cost more (see `game-design.md`)
-- **Land that changes**: let one patch hold more than one kind of land, so shaping it makes new species cheaper
-- **Actions that cost a turn**: for example dig a pond, leave dead wood, let leaves lie, or stop mowing
-- **New species open up**: a pond lets in frogs, dragonflies and duckweed; dead wood lets in woodpeckers and carpenter ants
-- **Species change the land too**: beavers make ponds, and trees bring shade
-- **Data**: `pack-tools/lib/vocabulary.ts` groups `habitat` into three kinds of land. Soil needs are not recorded yet and would need sources
-
-**Letting in light** (built as the Backyard wood, December 2026; see `game-design.md`). What was noted then:
-- Take out a tree because it is invasive, or because its shade keeps the undergrowth down. Shade would be a state of the land, in steps, like water at the Beaver pond and trees in the Meadow
-- **Needs data on light first**: each place should say its light (full sun, part shade, shade), moisture and ground (such as a rocky slope), and each plant the light it takes. Today moisture is covered in part by `wetland_rating` (101 of 113 Northeast PA plants), and light only by the `shade_tolerant` word (7 of them). One source for all plants, such as the USDA or a native plant database, would keep it consistent
-- With that, the Plant page could also match plants to a real garden's light and moisture
-- Leaving it as dead wood, standing or lying, fits "nature's way first" better than hauling it off
-- Light helps weeds as well, so a gap has to be planted or watched
-- First use: a shaded backyard wood with a creek, see `places.md`
-
-**Impact**: Teaches that habitat comes first, and gives players something to plan beyond which card to add. Check by simulation that planning still beats random play.
-
-### 5. Patches that are neighbors (later)
-In the Beaver pond, life comes over from the creek and from other ponds. Those neighbors are written in the deck (`neighbors`). Later, the player's own patches could be neighbors too.
-
-**Start with patches played one after another** (a map of patches comes later, if at all)
-- What thrived in a finished patch is a reservoir for the next one, say further down the same creek
-- Only what can travel comes by itself (`arrives`): fish with the stream, insects through the air, duckweed on water birds
-- **Transplanting**: what travels poorly could be moved from an earlier patch at a lower cost, if it has many there. Real projects do this with care, so check sources first on which plants, how many and where from
-- Why: a patch keeps mattering after its last chapter, and it shows that one healthy place helps restore the next
-
-**To decide**
-- What counts as thriving, for example a number of individuals, so that a lucky arrival does not spread
-- How much it helps: each place keeps modest neighbors of its own, and the player's patch adds a few species, one at a time
-- A new game copies the list when it starts and saves it, so that changing the earlier patch cannot break its replay
-- A map with patches helping each other both ways is richer, but much more work to build and to balance
-
-**First trial**: two places along the same creek, the first feeding the second. Play the Beaver pond's neighbors first, to see whether free arrivals feel good.
-
-**Related ideas**
-- **A way in**: a blocked stream keeps fish out, and opening it lets them come
-- **Seeds in the soil**: a short list per place, shown beforehand and at most two at a time, that comes up after a dam break or draining. Needs sources on which seeds last
-
-**A map of places, drawn like a metro map** (first version built, `/play/map`: four places on a water line and a meadow line)
-- **Zones** are big areas (the Delaware valley, the Pine Barrens, the coast), **lines** are stories with a color, **stations** are places to play, and **links** say what can travel between two places. A place on two lines gets species from both
-- Schematic, so it needs no real geography, but only link places that something can plausibly get between. Check each connection before drawing it
-- No locked stations: a finished neighbor only gives extra help
-- Next: zones and a world level, once there are more places
-- Each station needs its own researched species list and a problem that plays differently, so grow it one place at a time
-
-**Starting situations** (built, December 2026): six other ways to begin a long game. See `game-design.md`. Next: for the backyard wood and Tinicum, and as goals for the daily patch
-
-**A campaign** (idea from a player, December 2026; year 1 is built as a trial)
 - **What it is**: the map played as one long story, "Bring the creek back". It should last for **hours, over many visits**, not one evening. The free map stays next to it, and no place is ever locked there
 - **How long**: a player reported 3 to 15 seconds a turn. So 300 to 400 turns are between 15 minutes and 1 hour 40, and hours of play can't come from turns alone. It takes many short missions, each with a problem of its own, and decisions that need thought
 - **Shape**: a valley over several years. Each year has about 6 missions on patches that stay, and one decision for the valley after each
@@ -173,24 +80,59 @@ In the Beaver pond, life comes over from the creek and from other ponds. Those n
 - **To watch**: the same chapters five times over would feel like work. An act may skip a chapter that teaches nothing new
 - It could take the place of the learning run below, which it does better
 
-**A learning run** (idea)
-- A short guided path along the map that teaches one thing at each stop, say food chains in the valley, water at the Beaver pond, then keeping the Meadow open
-- Short goals and few cards, with a plain line on what happens in nature and a link to the source
-- It builds on the guided first game, can be skipped, and locks no place
+## Next
 
-**World actions** (idea from a player; the first two are built, December 2026)
-- What a patch does for the whole map, so that spare effort late in a long game has a use. Bought in one patch, felt in new games elsewhere. The rule: help is fixed when a new game starts, and an empty map stays fair
-- Built: **share the nursery** and **open a blocked stream**. See `game-design.md`
-- **Shared deer hunt**: fewer deer at the start in every connected place, as deer do not stop at a boundary
-- **Volunteer crew**: pulls out one of the first weeds in the next place
-- **Effects nobody pays for**: beavers upstream soften droughts and floods downstream, and hunting birds of one patch thin out pests next door. The other way round, a patch full of ivy could send seeds. Try the good ones first, as the bad ones may feel like a punishment
+### Connect Explore and Play
 
-**A tech tree for the whole map** (idea from a player, December 2026). **First version built**: three branches on the map page, each with something to learn first in a patch. See [game design](game-design.md)
-- **Later, a fourth branch, People**: invite volunteers, train them, then crews that work across patches, and cats kept indoors
-- **Later, steps within a patch** (dams, boxes, deer) in the tree. Basic actions are never locked, so one patch on an empty map still plays well. Not in daily patches, which stay casual
-- **To watch**: whether learning feels like a chore, and whether someone who plays one place ever sees the last steps
+Show where a species can appear in the game on its detail page. Distinguish membership in a deck from presence in the current deal.
 
-**Cats, a problem people can solve** (planned)
+### Life List habitat recording
+
+The [sighting form](../app/src/components/SightingModal.tsx) currently saves location but omits habitat. Consider a habitat selector using the existing vocabulary. Check that old records with no habitat still work and that recording two habitats can earn Wide-ranging.
+
+### Plant traits and reproduction
+
+Extend plant species data with human health and reproduction information:
+- Add allergen classification (highly allergenic, mildly allergenic, non-allergenic)
+- Document mode of reproduction (seed, vegetative, fragmentation, etc.)
+- Display on species cards to help users identify allergenic plants and understand plant strategies
+- Support filtering by allergen status and reproduction type
+- Cross-reference with related plants using same reproduction strategy
+
+**Impact**: Provides practical information for users with allergies; enhances understanding of plant ecology and life strategies.
+
+### Organism type preferences
+
+Allow users to customize which organism types to track and display:
+- **Settings Page**: Add organism type toggles (Mammals, Birds, Reptiles, Amphibians, Insects, Plants, Fungi)
+- **Quick Presets**: Provide preset configurations ("Birds Only", "Botanist", "Zoologist", "All Except Fungi", etc.)
+- **Dynamic Filtering**: Filter species lists, forms, learn page, and life list based on enabled types
+- **Smart Defaults**: Remember preferences across sessions; default to all types enabled
+- **Data Preservation**: Keep sightings for disabled types; reappear when re-enabled
+- **UX Guidance**: Show count of hidden sightings and helpful messages when type disabled
+
+Review the [existing plan](plan-organism-type-preferences.md) against current regional guides and saved sightings before implementation.
+
+**Use Cases**: Bird watchers (birds only), botanists (plants + fungi + insects), zoologists (all animals), pollinators (plants + insects + birds)
+
+### River restoration choices
+
+**Next, on the places we have**:
+- A choice of how to get past a barrier: a fish ladder (cheap, lets few through) or taking the dam out (costs more, lets all through). On three East Coast rivers with fishways, less than 3% of American shad reached their spawning grounds ([Yale e360 on a 2013 study](https://e360.yale.edu/features/blocked_migration_fish_ladders_on_us_dams_are_not_effective)). The game's "nature's way first" rule fits this.
+- A real Pennypack Creek step: Philadelphia Water plans to take out the Roosevelt dam and build a rock ramp for fish; in design when read ([project page](https://water.phila.gov/projects/p40760/))
+
+## Research
+
+### Catalog coverage
+
+Keep new interactions sourced and check existing records before adding species. The [coverage review](knowledge/coverage.md) and [data guide](../pack-tools/README.md) describe the remaining work and validation.
+
+- **Native bullies** (`status: 'nb'`) and **harmless non-natives** (`status: 'nnna'`)
+- **More keystone plants**: see `keystone-plants-ecoregion5.md` for the genera still missing
+- **Fungi**: see `plan-fungi-support.md`
+
+### Cats and community action
+
 - The domestic cat is recorded in both real places (18 times at Pennypack, 7 at Tinicum), and only a feral cat of Florida is in the data. It needs its own entry for eastern Pennsylvania, with links to the birds and small mammals it kills
 - [Loss, Will and Marra 2013](https://doi.org/10.1038/ncomms2380) estimate that cats kill billions of birds and mammals a year in the United States, and that cats without an owner do most of it. So keeping pets in is only part of the answer. The size of the number is disputed: say "many"
 - **In the game** a cat comes from the houses next door, never as a card. It thins out small birds, chipmunks and mice a little each turn, and nothing here holds it back. The rat could work the same way, but owls, hawks and snakes do hold it back
@@ -198,5 +140,51 @@ In the Beaver pond, life comes over from the creek and from other ponds. Those n
 - **Tone**: cats are loved. It is about keeping them in, for the birds and for the cat. No harm to a cat is ever an action or a picture
 - Long games only, from chapter 2, with a new `LONG_RULES` number. To research first: what kinds of keeping cats in work, and by how much
 
-### 6. More regions for the game
+### Habitat data and management
+
+Compare sourced light, soil and moisture requirements before extending the planting guide to gardens. Evaluate how standing dead wood, leaf litter and competing land uses could change establishment. The [land plan](land-plan.md) records the earlier proposals. Check for an effect on planning relative to random play.
+
+Before allowing direct transplants between patches, research viable source populations and collection limits. Investigate seed banks after drainage or dam failure, including which seeds remain viable. Test whether receiving patches benefit too much from existing neighbors before expanding bidirectional help.
+
+## Later
+
+### Daily goals and starting situations
+
+Asked for by a player: more varied starting situations, and a specific goal to reach.
+
+- **Start from more situations**, not only a few healthy plants: after a flood, overrun by an invader, heavily browsed by deer, a mown field, a pond that dried out, or a patch that is half built and missing something
+- **A goal for the day** that fits the situation, such as bring the frogs back, clear an invader and keep it out, get an owl to stay, or keep every species through a dry year
+- Today's patch already has a setback, invaders and a wish. The goal would replace the wish as the point of the day, with the score as how well it was done
+- To check for each: it can be reached from that start, more than one way of playing reaches it, and it is not reached by ending turns. `gameVariety.test.ts` is the place
+- Changes how daily patches are dealt. A day already under way needs to stay as it was
+
+Consider additional starts for Backyard wood and Tinicum. Preserve deals already in progress.
+
+### Learning run
+
+- A short guided path along the map that teaches one thing at each stop, say food chains in the valley, water at the Beaver pond, then keeping the Meadow open
+- Short goals and few cards, with a plain line on what happens in nature and a link to the source
+- It builds on the guided first game, can be skipped, and locks no place
+
+### Map progression
+
+Keep places open to new players. Each new station needs a sourced species list and a restoration problem that plays differently. Consider larger zones and stories spanning several lines as the map grows.
+
+- **Shared deer hunt**: fewer deer at the start in every connected place, as deer do not stop at a boundary
+- **Volunteer crew**: pulls out one of the first weeds in the next place
+- **Effects nobody pays for**: beavers upstream soften droughts and floods downstream, and hunting birds of one patch thin out pests next door. The other way round, a patch full of ivy could send seeds. Try the good ones first, as the bad ones may feel like a punishment
+
+- **Later, a fourth branch, People**: invite volunteers, train them, then crews that work across patches, and cats kept indoors
+- **Later, steps within a patch** (dams, boxes, deer) in the tree. Basic actions are never locked, so one patch on an empty map still plays well. Not in daily patches, which stay casual
+- **To watch**: whether learning feels like a chore, and whether someone who plays one place ever sees the last steps
+
+### More regions
+
 The Pennypack Creek valley is the focus for now. Each further region needs its own list of recorded species, like the `pennypack` deck in `pack-tools/packs/0-base.json`.
+
+**A map story later: salmon in the Northwest.** Places along one river from the sea to the headwaters; each barrier that goes lets Chinook reach the next place, and what they carry upstream feeds the places above (to be sourced before building).
+- After the last of four dams on the Klamath came out, an estimated 7,742 Chinook swam upstream in 2024 and 13,310 in 2025 ([USGS](https://www.usgs.gov/publications/rewilding-upper-klamath-river-basin-rapid-recolonization-chinook-salmon-following))
+- In 2025 some reached the Williamson and Sprague rivers, past two remaining dams ([OPB](https://www.opb.org/article/2025/10/17/salmon-clear-klamath-dams/))
+- Still to read: the Elwha River, where two dams came out and recovery is slower ([study, 2024](https://www.frontiersin.org/articles/10.3389/fevo.2024.1241028/full))
+
+The Loire and Allier salmon ([knowledge](knowledge/france.md)) would be the same story in France.

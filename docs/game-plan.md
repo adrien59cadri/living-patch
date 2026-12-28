@@ -1,8 +1,9 @@
 # Build a Patch: where it could go
 
-A proposal, not a commitment. `game-design.md` describes the game as it is now.
+This is an earlier design proposal. Several places and land mechanics have since shipped. See the [roadmap](roadmap.md) for status and [game design](game-design.md) for current rules.
 
-## The focus now
+## Original focus
+
 **One biome that feels like the Pennypack valley, played with cards, fun on a phone.** Decided so far:
 - Shaping the land is a later feature, not the next step
 - Real places as levels are a long-term extra, like an expansion
