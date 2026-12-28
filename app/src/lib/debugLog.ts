@@ -40,10 +40,11 @@ const helpIn = (text: string): Help => {
 };
 
 /** Reads a game back from a short code. The board is dealt again from its seed, to know which species each number stands for */
-export function shortCodeIn(log: string, boardFor: (code: Omit<GameCode, 'moves'>) => Board | null): GameCode | null {
+export function shortCodeIn(log: string, boardFor: (code: Omit<GameCode, 'moves'>) => Board | null, limit = Infinity): GameCode | null {
   const line = log.split('\n').find(l => l.startsWith(SHORT_MARK));
   if (!line) return null;
-  const [place, mode, seed, rules, words, from] = line.slice(SHORT_MARK.length).trim().split('/');
+  const [place, mode, seed, rules, words, from, extra] = line.slice(SHORT_MARK.length).trim().split('/');
+  if (extra !== undefined || words === undefined || (words && !/^[a-zA-Z][a-zA-Z0-9]*$/.test(words))) return null;
   const code = { place, mode: mode as Mode, seed, rules: Number(rules), ...(from && { help: helpIn(from) }) };
   const board = boardFor(code);
   if (!board) return null;
@@ -53,8 +54,11 @@ export function shortCodeIn(log: string, boardFor: (code: Omit<GameCode, 'moves'
     const type = (Object.keys(LETTERS) as Move['type'][]).find(t => LETTERS[t] === letter);
     if (!type) return null;
     const isAbout = ['add', 'pull', 'fence', 'box', 'seed', 'raise', 'open', 'ladder', 'corridor', 'event'].includes(type);
-    for (let i = 0; i < (isAbout ? 1 : Number(digits || 1)); i++) {
+    const repeat = isAbout ? 1 : Number(digits || 1);
+    if ((isAbout && !digits) || !Number.isSafeInteger(repeat) || repeat < 1 || repeat > limit - moves.length) return null;
+    for (let i = 0; i < repeat; i++) {
       const move = (isAbout ? { type, id: choicesFor(board, state, type)[Number(digits)] } : { type }) as Move;
+      if ('id' in move && !move.id) return null;
       moves.push(move);
       state = play(board, state, move);
     }
