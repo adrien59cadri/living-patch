@@ -482,7 +482,7 @@ export function Land({ board, state, onMove, only, isConnected = false, world = 
           </>
         );
         const choice = picker && (
-          <label className="mt-1 block">
+          <label className="relative mt-1 block">
             <span className="sr-only">{picker.label}</span>
             <select
               value={picker.value}
