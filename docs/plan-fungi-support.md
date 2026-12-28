@@ -216,6 +216,6 @@ Current fungi species structure already includes:
 
 ## References
 
-- [Florida Fungi Dataset](../pack-tools/packs/4-florida-fungi-invertebrates-complete.json)
+- [Florida draft pack](../pack-tools/packs/2-florida.json)
 - [Living Patch Data Schema](../pack-tools/lib/schema.ts)
 - [Existing Roadmap](roadmap.md)

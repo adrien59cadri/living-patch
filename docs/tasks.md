@@ -21,7 +21,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 14 | [A place without deer](#14-a-place-without-deer) | Build | Large | Done [#151](https://github.com/adrien59cadri/living-patch/pull/151) and [#153](https://github.com/adrien59cadri/living-patch/pull/153) |
 | 15 | [Mussels and their fish in the catalog](#15-mussels-and-their-fish-in-the-catalog) | Data | Small | Open |
 | 16 | [Keeping cats indoors](#16-keeping-cats-indoors) | Research | Small | Open |
-| 17 | [Links between documents](#17-links-between-documents) | Repo | Small | Open |
+| 17 | [Links between documents](#17-links-between-documents) | Repo | Small | Done [#155](https://github.com/adrien59cadri/living-patch/pull/155) |
 
 **Why this order.** Start with 14 and 10, side by side. An oyster reef needs both: 14 lets a place do without a herd, and 10 finds what lives there. Then 4, and 17 and 15 when something small suits. The rest can be taken at any time.
 
