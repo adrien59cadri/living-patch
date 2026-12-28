@@ -11,6 +11,9 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | | Task | Kind | Size | Status |
 |---|---|---|---|---|
 | 18 | [Oyster trial](#18-oyster-trial) | Build | Medium | Open, **next** |
+| 19 | [Tidy the documents](#19-tidy-the-documents) | Repo | Medium | Open |
+| 20 | [Take the herd out of game.ts](#20-take-the-herd-out-of-gamets) | Repo | Medium | Open, after 9 |
+| 21 | [Sand and floods on the Loire](#21-sand-and-floods-on-the-loire) | Research | Medium | Open |
 | 4 | [Playable replays](#4-playable-replays) | Build | Medium | Done [#154](https://github.com/adrien59cadri/living-patch/pull/154) |
 | 5 | [Evidence for what animals do](#5-evidence-for-what-animals-do) | Research | Small | Open |
 | 6 | [Habitat in the Life List](#6-habitat-in-the-life-list) | Fix | Small | Open |
@@ -25,7 +28,9 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 16 | [Keeping cats indoors](#16-keeping-cats-indoors) | Research | Small | Open |
 | 17 | [Links between documents](#17-links-between-documents) | Repo | Small | Done [#155](https://github.com/adrien59cadri/living-patch/pull/155) |
 
-**Why this order.** 18 is the next thing to play. Then 9, 5, 13, 7, 6, 16, 11, 12.
+**Order: 18, 9, 19, 5, 20, 21, 13, 7, 6, 16, 11, 12.** 18 is the next thing to play. 9 comes before 20, so that a slower or different game is noticed. 5 and 21 are what the next place is chosen from.
+
+**Stop and ask** in the pull request, and go on with the next task, when: a saved game would play differently, a new place would be chosen, a rule rests on a source that does not say it, or a task turns out twice its size.
 
 **Done:** 1 world overview ([#145](https://github.com/adrien59cadri/living-patch/pull/145)), 2 fixed games ([#150](https://github.com/adrien59cadri/living-patch/pull/150)), 3 mussel river research ([#148](https://github.com/adrien59cadri/living-patch/pull/148)), 8 faster unit tests ([#147](https://github.com/adrien59cadri/living-patch/pull/147)). Numbers are not used again.
 
@@ -35,7 +40,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 |---|---|---|
 | What follows the oyster trial | A design in `docs/`, no code | After task 18 |
 
-Except for task 14, a task that turns out to need a change to `game.ts` or a new `LONG_RULES` number should stop there. Say so in the pull request instead.
+A task that turns out to need a change to `game.ts` or a new `LONG_RULES` number should stop there. Say so in the pull request instead.
 
 ## 4. Playable replays
 
@@ -245,3 +250,45 @@ End with a ranking of the places and the reason for it.
 - If a rule has to change to make it fun, change it, run the test and say so in the pull request
 
 **Done when** a new player can finish it in about 3 minutes without the How to play page, and the test guards the table.
+
+## 19. Tidy the documents
+
+**Goal.** A reader finds the next task, the rules of today and old decisions without comparing lists.
+
+**Build**
+- Move to `docs/archive/`: `game-plan.md`, `interventions.md`, `plan-organism-type-preferences.md` and `keystone-plants-ecoregion5.md`. First list in the pull request what in each is not built and not in the roadmap, one line for each idea, and add those that are still worth it to the roadmap
+- Keep: `seasons-plan.md` and `land-plan.md` (on hold, but still the plan), `late-game.md`, `research-notes.md`, `plan-fungi-support.md`
+- Move the text of finished tasks out of this page. The line under "Done" with its pull request is enough
+- Let `check:docs` also fail on a task number used twice, and on a row of this table without its section
+
+**Watch out**: no rule or number changes. When two pages disagree, look in the code which one is right.
+
+**Done when** `npm run check` passes and no page outside the archive describes something built as a plan.
+
+## 20. Take the herd out of game.ts
+
+**Goal.** `game.ts` has more than 2,500 lines, and every rule change touches it. Move one part out and see if that helps.
+
+**Build** `app/src/lib/herd.ts` with growth, room, returns, appetite and what gets eaten. `game.ts` keeps the order of a turn and goes on exporting the same names, so that nothing else changes.
+
+**Watch out**
+- One part only. No renaming, no tidying on the way, no new `LONG_RULES`
+- No circle of imports between the two files
+- Do not refresh the fixed games
+
+**Done when** the [fixed games](simulation.md#fixed-games) pass as they are, `SAMPLES=1 npm run --silent audit:simulation` is the same to the byte, and the pull request says how long the audit took before and after, and which part it would move next, or why none.
+
+## 21. Sand and floods on the Loire
+
+**Goal.** The Loire and Cher is the likely next place. Its [species and links](places-france.md) are there. What is missing is the river itself: floods clean the sand, terns nest on it, willows close it. Research only.
+
+**Build**, as a section in `docs/knowledge/france.md`, for the middle Loire and the lower Cher:
+- how a flood or low water changes a sandbank, how long one stays open, and what clearing it by hand does instead
+- when little tern, common tern and little ringed plover nest, what loses them their nests (floods, people, predators), with counts over the years
+- what people did there: clearing, fencing off nests, giving the river room, and one case that did not work
+- the first two missing species of the list, water primrose and Asian clam: where they are, and what they do there
+- a table of what is measured, what is only said, and what a game would have to invent
+
+**Watch out**: much of what we have is about the Allier, upstream. Name the river for each number. French sources count as much as English ones.
+
+**Done when** a reader can say what the player decides each spring, and which source stands behind it.
