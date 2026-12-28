@@ -114,7 +114,11 @@ jobs:
           retention-days: 1
 
   e2e:
-    name: E2E tests
+    name: E2E tests (${{ matrix.shard }}/2)
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
     # Preview uses its own root-relative build. Deployment still waits for all jobs.
     # Playwright 1.60 does not support Ubuntu 26.04, which ubuntu-latest now is
     runs-on: ubuntu-24.04
@@ -161,7 +165,7 @@ jobs:
         run: npm run build
 
       - name: Run E2E tests
-        run: npm run test:e2e
+        run: npm run test:e2e -- --shard=${{ matrix.shard }}/2
         env:
           CI: true
 
@@ -170,6 +174,6 @@ jobs:
         if: failure()
         continue-on-error: true
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.shard }}
           path: app/playwright-report/
           retention-days: 7
