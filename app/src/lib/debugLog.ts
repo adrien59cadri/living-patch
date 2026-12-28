@@ -1,4 +1,5 @@
 import { RAISE_SCARCEST, canLive, costOf, countOf, incomeOf, nameOf, play, setbackOf, startGame, totalOf, wishOf } from './game';
+import { EVENT_IDS } from '../../../pack-tools/lib/campaign-events';
 import type { Board, GameState, Help, Move } from './game';
 import type { Mode } from './gameStorage';
 import { logOf, movesOf } from './points';
@@ -13,12 +14,12 @@ const encode = ({ moves, ...rest }: GameCode) => JSON.stringify({ ...rest, moves
 
 /** One letter for each move. A species follows as its place among those it could be, so two letters are enough */
 const LETTERS: Record<Move['type'], string> = {
-  add: 'a', pull: 'p', fence: 'f', box: 'b', swap: 's', cull: 'c', wall: 'w', hunt: 'h', volunteer: 'v', protect: 'r', dam: 'd', drain: 'n', pond: 'o', crew: 't', deer_fence: 'x', nursery: 'y', raise: 'q', wish: 'i', goOn: 'g', end: 'e', seed: 'j', mow: 'm', mow_part: 'l', mow_plan: 'k', girdle: 'u', fell: 'z', gap_plan: 'G', share: 'S', open: 'O', corridor: 'C',
+  add: 'a', pull: 'p', fence: 'f', box: 'b', swap: 's', cull: 'c', wall: 'w', hunt: 'h', volunteer: 'v', protect: 'r', dam: 'd', drain: 'n', pond: 'o', crew: 't', deer_fence: 'x', nursery: 'y', raise: 'q', wish: 'i', goOn: 'g', end: 'e', seed: 'j', mow: 'm', mow_part: 'l', mow_plan: 'k', girdle: 'u', fell: 'z', gap_plan: 'G', share: 'S', open: 'O', corridor: 'C', event: 'E',
 };
 const SHORT_MARK = 'Short code: ';
 /** The species a move can be about, always in the same order at that point of the game */
 const choicesFor = (board: Board, state: GameState, type: Move['type']): string[] =>
-  type === 'add' ? state.row : type === 'pull' ? board.invaders.map(i => i.species.id) : type === 'open' ? (board.opens ?? []).map(o => o.to) : type === 'corridor' ? (board.roads ?? []).map(r => r.to)
+  type === 'add' ? state.row : type === 'pull' ? board.invaders.map(i => i.species.id) : type === 'open' ? (board.opens ?? []).map(o => o.to) : type === 'corridor' ? (board.roads ?? []).map(r => r.to) : type === 'event' ? [...EVENT_IDS]
     : [...(type === 'raise' ? [RAISE_SCARCEST] : []), ...[...board.speciesById.keys()].sort()];
 
 /** The game as one short line. Turns in a row in which nothing was done become a number: "e3" */
@@ -51,7 +52,7 @@ export function shortCodeIn(log: string, boardFor: (code: Omit<GameCode, 'moves'
   for (const [, letter, digits] of (words ?? '').matchAll(/([a-zA-Z])(\d*)/g)) {
     const type = (Object.keys(LETTERS) as Move['type'][]).find(t => LETTERS[t] === letter);
     if (!type) return null;
-    const isAbout = ['add', 'pull', 'fence', 'box', 'seed', 'raise', 'open', 'corridor'].includes(type);
+    const isAbout = ['add', 'pull', 'fence', 'box', 'seed', 'raise', 'open', 'corridor', 'event'].includes(type);
     for (let i = 0; i < (isAbout ? 1 : Number(digits || 1)); i++) {
       const move = (isAbout ? { type, id: choicesFor(board, state, type)[Number(digits)] } : { type }) as Move;
       moves.push(move);

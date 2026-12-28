@@ -6,12 +6,15 @@ export interface UserPreferences {
   ecologicalStatusMode: EcologicalStatusMode;
   /** Try other ways to see the patch in the game */
   betaViews: boolean;
+  /** Offer the campaign, which is a trial */
+  betaCampaign: boolean;
 }
 
 export const defaultPreferences: UserPreferences = {
   showThumbnailsInList: false,
   ecologicalStatusMode: 'all',
   betaViews: false,
+  betaCampaign: false,
 };
 
 export const STORAGE_KEY = 'living-patch-preferences';

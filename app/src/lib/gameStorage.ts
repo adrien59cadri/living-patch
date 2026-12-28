@@ -151,6 +151,28 @@ export function clearLong() {
   write(LONG_KEY, Object.fromEntries(Object.entries(longGames()).flatMap(([shelf, { best }]) => (best ? [[shelf, { best }]] : []))));
 }
 
+const CAMPAIGN_KEY = 'living-patch-game-campaign-v1';
+/** A campaign being played. Its patches are apart from the long games of the map */
+export interface CampaignSave {
+  id: string;
+  /** Missions behind the player */
+  done: number;
+  isPlaying: boolean;
+  /** What was chosen after each mission, and how some ended */
+  chosen: string[];
+  /** The moves with which the current mission began. They can't be undone */
+  from: number;
+  /** One for each place */
+  games: Record<string, LongGame>;
+  /** Time spent on moves, to learn how long a mission takes. It never leaves the device */
+  seconds: number;
+}
+export const readCampaign = (id: string): CampaignSave | null => {
+  const save = read(CAMPAIGN_KEY) as Partial<CampaignSave>;
+  return save.id === id && typeof save.done === 'number' && Array.isArray(save.chosen) && save.games ? (save as CampaignSave) : null;
+};
+export const saveCampaign = (save: CampaignSave | null) => write(CAMPAIGN_KEY, save ?? {});
+
 const MODE_KEY = 'living-patch-game-mode';
 /** Today's patch, the long game, or the one where animals come by themselves */
 export type Mode = 'day' | 'long' | 'wild';

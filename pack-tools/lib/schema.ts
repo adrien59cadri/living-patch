@@ -16,6 +16,7 @@
  */
 
 import { z } from 'zod';
+import { EVENT_IDS } from './campaign-events.js';
 import { INTERACTION_VERB_KEYS } from './interactions.js';
 import {
   ANIMAL_PARTS, BEHAVIORS, DIETS, EARLY_STAGES, FORMS, FORM_GROUPS, HABITATS, KEYSTONE_TYPES, LANDS, LIGHTS, PLANT_PARTS, REGIONS, ROLES, SEASONS, SETBACK_IDS, WAYS, keysOf, replacements,
@@ -365,6 +366,42 @@ export const LineSchema = z
   .object({ name: z.string().min(1), about: z.string().min(1), stops: z.array(z.string().min(1)).min(2) })
   .strict();
 
+/**
+ * One mission of a campaign: a place, played until a chapter ends. A place that comes again goes on with the same patch.
+ * IDs of steps and choices are kept in saved campaigns, so never rename one
+ */
+export const CampaignStepSchema = z
+  .object({
+    id: z.string().regex(/^[a-z]+(_[a-z]+)*$/),
+    season: z.string().min(1),
+    name: z.string().min(1),
+    icon: z.string().min(1),
+    /** A deck, and on the first visit one of its starts */
+    place: z.string().min(1),
+    start: z.string().min(1).optional(),
+    /** The chapter of the long game that it plays. On each visit the next one */
+    chapter: z.number().int().positive(),
+    /** Goals besides those of the chapter, or in place of its own of the same kind. The app asks for less where fewer are dealt */
+    goals: z.array(z.discriminatedUnion('kind', [
+      z.object({ kind: z.enum(['animals', 'backup', 'thriving', 'pillars', 'top_hunters', 'water_life']), count: z.number().int().positive() }).strict(),
+      z.object({ kind: z.enum(['clear', 'calm']), turns: z.number().int().positive() }).strict(),
+      z.object({ kind: z.literal('few_deer'), most: z.number().int().positive() }).strict(),
+      z.object({ kind: z.enum(['storm', 'bank', 'looked_after']) }).strict(),
+    ])).optional(),
+    before: z.string().min(1),
+    after: z.string().min(1),
+    /** What happened there since, if (or unless) that was chosen before, or is how an earlier mission ended */
+    events: z.array(z.object({ event: z.enum(EVENT_IDS), if: z.string().optional(), unless: z.string().optional(), about: z.string().min(1), source: z.string().url().optional() }).strict()).optional(),
+    /** One decision for the whole valley, before the next mission */
+    choice: z.object({ ask: z.string().min(1), options: z.array(z.object({ id: z.string().regex(/^[a-z]+(_[a-z]+)*$/), name: z.string().min(1), icon: z.string().min(1), about: z.string().min(1) }).strict()).min(2) }).strict().optional(),
+  })
+  .strict();
+
+/** A story of missions in several places, played in order */
+export const CampaignSchema = z
+  .object({ id: z.string().regex(PACK_ID_PATTERN), name: z.string().min(1), about: z.string().min(1), steps: z.array(CampaignStepSchema).min(1), end: z.string().min(1) })
+  .strict();
+
 export const PackMetadataSchema = z
   .object({
     id: z.string().regex(PACK_ID_PATTERN, 'Pack ID must contain only lowercase letters, numbers, hyphens, and underscores'),
@@ -385,6 +422,7 @@ export const PackSchema = z
     decks: z.array(DeckSchema).default([]),
     paths: z.array(PathSchema).default([]),
     lines: z.array(LineSchema).default([]),
+    campaigns: z.array(CampaignSchema).default([]),
   })
   .strict();
 
@@ -405,6 +443,7 @@ export type TaxonomicGroup = z.infer<typeof TaxonomicGroupSchema>;
 export type Relation = z.infer<typeof RelationSchema>;
 export type Deck = z.infer<typeof DeckSchema>;
 export type Path = z.infer<typeof PathSchema>;
+export type Campaign = z.infer<typeof CampaignSchema>;
 export type Line = z.infer<typeof LineSchema>;
 export type PackMetadata = z.infer<typeof PackMetadataSchema>;
 export type Pack = z.infer<typeof PackSchema>;
@@ -428,5 +467,6 @@ export interface BundledPack {
     decks: Deck[];
     paths: Path[];
     lines: Line[];
+    campaigns: Campaign[];
   };
 }

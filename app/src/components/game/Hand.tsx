@@ -66,12 +66,14 @@ interface Props {
   /** Left out in the guided game when it is not time for them */
   onSwap?: () => void;
   onEnd?: () => void;
+  /** Ends quiet turns in a row, until something happens. Only in a campaign so far */
+  onWait?: () => void;
   /** Shows what could still come, and keeps a card that can't be added yet in view. Not in the guided game */
   planAhead?: boolean;
 }
 
 /** The species on offer. Stays at the bottom of the screen, and scrolls sideways. */
-export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, planAhead = false }: Props) {
+export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, onWait, planAhead = false }: Props) {
   const [isAhead, setAhead] = useState(false);
   const [step, setStep] = useState<OneStep | null>(null);
   const ahead = planAhead ? couldCome(board, state) : null;
@@ -94,12 +96,12 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, planAhead = f
       aria-label="Choose one"
       className="-mx-4 border-t border-stone-300 bg-white px-4 py-2 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] [@media(min-height:600px)]:sticky [@media(min-height:600px)]:bottom-0 z-[8]"
     >
-      <div className="mb-2 flex items-center justify-between gap-3">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <h2 className="text-sm font-semibold text-stone-800">
           Effort <span className="text-lg leading-none text-emerald-800">{state.effort}</span>{' '}
           <span className="whitespace-nowrap font-normal text-stone-600">+{incomeOf(board, state)} a turn</span>
         </h2>
-        <div className="flex items-center gap-2">
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
           {onSwap && <button
             onClick={onSwap}
             aria-label={`${state.row.length > 0 ? 'Swap all cards' : 'Look for other animals'} for ${SWAP_COST} effort`}
@@ -108,6 +110,7 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, planAhead = f
           >
             {state.row.length === 0 && board.animalsCome ? 'Other animals' : 'Swap all'} · {SWAP_COST}
           </button>}
+          {onWait && <button onClick={onWait} disabled={losing > 0} title="Ends up to 5 turns, until something happens" className={`${ACTION_STYLE} whitespace-nowrap px-3 py-1.5 text-sm`}>Wait ⏩</button>}
           {onEnd && <button onClick={onEnd} className="whitespace-nowrap rounded-lg bg-stone-800 px-3 py-1.5 text-sm font-medium text-white hover:bg-stone-900">End turn</button>}
         </div>
       </div>

@@ -277,6 +277,29 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
   return { chapters: [takeRoot, second, ...(dealt.hasAllFour ? [whole, letGo] : []), open], deck: first, waterLife, topHunters: atTheTop };
 }
 
+/** The same board with more asked of one chapter, for a mission of a campaign. Goals change nothing else, so a game plays the same */
+export function withGoals(board: Board, number: number, more: ChapterGoal[]): Board {
+  const { chapters } = board;
+  if (!chapters || more.length === 0) return board;
+  const here = [...new Set([...board.start, ...(board.comers ?? []), ...board.deck, ...chapters.slice(0, number).flatMap(c => c.brings)])];
+  const animals = here.filter(id => board.needs.has(id));
+  const reach = (kind: ChapterGoal['kind']): number => {
+    switch (kind) {
+      case 'animals': case 'thriving': return animals.length;
+      case 'backup': return animals.filter(id => hasBackup(board.needs.get(id)!, here)).length;
+      case 'pillars': return pillarsOf(board, here).size;
+      case 'top_hunters': return board.topHunters!.filter(id => here.includes(id)).length;
+      case 'water_life': return board.waterLife!.filter(id => here.includes(id)).length;
+      default: return Infinity;
+    }
+  };
+  const asked = more.map(goal => ('count' in goal ? { ...goal, count: Math.min(goal.count, Math.floor(reach(goal.kind) * REACHABLE)) } : goal));
+  return {
+    ...board,
+    chapters: chapters.map((c, i) => (i !== number - 1 ? c : { ...c, goals: [...c.goals.filter(g => !asked.some(a => a.kind === g.kind)), ...asked] })),
+  };
+}
+
 /** True when at least two of these species can meet each need */
 const hasBackup = (needs: Need[], here: string[], hasBox = false) =>
   needs.every(n => (n.isHome && hasBox) || n.providers.filter(p => here.includes(p)).length > 1);

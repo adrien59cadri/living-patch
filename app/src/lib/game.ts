@@ -7,6 +7,8 @@ import { FUNGI_FORMS, PLANT_FORMS } from './designTokens';
 import { getCommonName } from './labels';
 import { HANDS_OFF, HANDS_OFF_BEFORE, chaptersOf, goalsNow } from './chapters';
 import type { Chapter } from './chapters';
+import { isEvent, playEvent } from './events';
+import type { EventId } from '../../../pack-tools/lib/campaign-events';
 import { belongsIn, settingById } from './settings';
 import type { Setting } from './settings';
 import { FLYING_FORMS } from '../../../pack-tools/lib/vocabulary';
@@ -470,7 +472,7 @@ export { dailySeed, seededRandom } from './random';
 
 export type Move =
   // `open` names the place at the other end of a blocked stream, the others a species
-  | { type: 'add' | 'pull' | 'fence' | 'box' | 'seed' | 'raise' | 'open' | 'corridor'; id: string }
+  | { type: 'add' | 'pull' | 'fence' | 'box' | 'seed' | 'raise' | 'open' | 'corridor' | 'event'; id: string }
   | { type: 'swap' | 'cull' | 'wall' | 'hunt' | 'volunteer' | 'protect' | 'dam' | 'drain' | 'pond' | 'crew' | 'deer_fence' | 'nursery' | 'wish' | 'goOn' | 'end' | 'mow' | 'mow_part' | 'mow_plan' | 'girdle' | 'fell' | 'gap_plan' | 'share' };
 
 export interface Loss {
@@ -1697,6 +1699,8 @@ export function priceOf(board: Board, state: GameState, move: Move): number | nu
     case 'fell': return canOpen(board, state) ? FELL_COST : null;
     case 'gap_plan': return !!state.light && (state.long?.chapter ?? 1) > 1 && !state.long!.keepsGaps ? GAP_PLAN_COST : null;
     case 'goOn': return state.long && isOver(state) ? 0 : null;
+    // What happened between two visits of a campaign. Never offered as a button
+    case 'event': return state.long && isEvent(move.id) ? 0 : null;
     // Where animals come by themselves, others can be looked for even when every plant is used
     case 'swap': return state.row.length > 0 || hasMoreNearby(board, state) ? SWAP_COST : null;
     case 'end': return 0;
@@ -1903,7 +1907,7 @@ function refillRow(board: Board, state: GameState): GameState {
 
 export function play(board: Board, state: GameState, move: Move): GameState {
   const next = playMove(board, state, move);
-  if (next === state || !hasAllFour(board) || move.type === 'end' || move.type === 'goOn') return next;
+  if (next === state || !hasAllFour(board) || move.type === 'end' || move.type === 'goOn' || move.type === 'event') return next;
   // This helps other places, not this one
   if (move.type === 'share' || move.type === 'open' || move.type === 'corridor') return next;
   // Trained volunteers would have pulled it out themselves
@@ -1920,6 +1924,7 @@ function playMove(board: Board, state: GameState, move: Move): GameState {
     next.long = { ...next.long!, chapter, began: state.turn, isDone: false, weatheredBefore: state.long!.weathered, speciesBefore: state.patch.length };
     return keepWishNear(board, dealAtOnce(board, next, board.chapters[chapter - 1].brings));
   }
+  if (move.type === 'event') return playEvent(board, state, move.id as EventId);
   if (move.type === 'end') {
     const next = refillRow(board, moveOn(board, state, endTurn(board, state)));
     return keepWishNear(board, next.long?.hasAdded ? { ...next, long: { ...next.long, hasAdded: false } } : next);

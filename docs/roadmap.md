@@ -99,9 +99,12 @@ In the Beaver pond, life comes over from the creek and from other ponds. Those n
 
 **Starting situations** (built, December 2026): six other ways to begin a long game. See `game-design.md`. Next: for the backyard wood and Tinicum, and as goals for the daily patch
 
-**A campaign** (idea from a player, December 2026; a plan, not built)
+**A campaign** (idea from a player, December 2026; year 1 is built as a trial)
 - **What it is**: the map played as one long story, "Bring the creek back". It should last for **hours, over many visits**, not one evening. The free map stays next to it, and no place is ever locked there
-- **How long**: five places, each played through its four chapters and visited again later. At 60 to 80 turns a place that is 300 to 400 turns, plus the returns. If a turn takes about half a minute, that is 3 to 4 hours. Both numbers are guesses: measure them with players first
+- **How long**: a player reported 3 to 15 seconds a turn. So 300 to 400 turns are between 15 minutes and 1 hour 40, and hours of play can't come from turns alone. It takes many short missions, each with a problem of its own, and decisions that need thought
+- **Shape**: a valley over several years. Each year has about 6 missions on patches that stay, and one decision for the valley after each
+- **Built as a trial** (Settings, Game (beta)): year 1, with 6 missions in the Beaver pond and the Pennypack, 4 decisions with later effects, and a "Wait" button for quiet turns. See `docs/game-design.md`. In simulations a year takes about 100 turns. It counts the player's real time, to plan the next years by
+- **Next, if the trial is fun**: a year for the Meadow and the woods, one for the marsh, goals that need several patches, and the tree of work for the whole map as the long arc
 - **Length must come from new problems, not more turns.** Five things carry it:
   1. **Patches stay.** You look after one valley, not a row of levels. A patch that stands by itself goes on living while you work elsewhere
   2. **You come back.** Something happens in an old patch (a dry year, a new weed, deer from next door), and what you built there decides how bad it is
@@ -118,11 +121,6 @@ In the Beaver pond, life comes over from the creek and from other ponds. Those n
 
 - **Short visits**: each act is made of steps of 15 to 25 turns with a goal, a small ending and a line of story, so that a few minutes always get somewhere
 - **Losing**: a step can be tried again from its beginning. Nothing earlier is lost
-- **To build, in this order**
-  1. **Act 1 alone**, as a trial: a list of steps in the pack (`campaigns`: place, start, chapter that ends it, a line before and after), a "next step" band on the map, and its own saved games, so that a free game is never overwritten. This is where we learn how long a turn takes, and whether the story pulls
-  2. **Coming back**: events in a patch that was finished. Needs a rule for what happened there meanwhile: it stays as it was left, and the event is what is new
-  3. **Goals for the valley**, counted over all saved patches
-  4. Acts 2 to 4, one at a time. New places such as the mountain brook could become later acts
 - **To decide**: whether earlier choices can make a later step harder. A first version only helps
 - **To watch**: the same chapters five times over would feel like work. An act may skip a chapter that teaches nothing new
 - It could take the place of the learning run below, which it does better

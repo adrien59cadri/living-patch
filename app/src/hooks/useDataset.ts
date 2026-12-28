@@ -22,6 +22,7 @@ export function useDataset() {
       decks: indexes.decks,
       paths: indexes.paths,
       lines: indexes.lines,
+      campaigns: indexes.campaigns,
     };
   }, [loadedPacks]);
 }
