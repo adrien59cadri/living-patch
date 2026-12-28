@@ -1,6 +1,6 @@
 # LivingPatch roadmap
 
-[Next](#next) · [On trial](#on-trial) · [Simulation](#simulation) · [Ideas](#ideas) · [Research](#research) · [Built](#built)
+[Next](#next) · [Coordination](#maintenance-and-coordination) · [On trial](#on-trial) · [Simulation](#simulation) · [Ideas](#ideas) · [Research](#research) · [Built](#built)
 
 December 2026. What comes next, and what is still open. Work that is ready to pick up is in [tasks](tasks.md). How things work today is in [game design](game-design.md), the [simulation guide](simulation.md) and the [Life List](life-list.md). Nothing here has a date.
 
@@ -14,7 +14,26 @@ Work that takes many tokens goes to Codex by default: research, large refactors 
 | **Then** | Choose what follows: more reefs, a small mussel trial, or a river | [Scheduled simulation runs](tasks.md#9-scheduled-simulation-runs), then [evidence for what animals do](tasks.md#5-evidence-for-what-animals-do) |
 | **After** | Review and play it | **Build the next place** using the [guide and deck tasks](#species-packs-for-future-places) |
 
-After each row, play it before going on. The other [tasks](tasks.md) can be taken at any time.
+Claude reviews gameplay with the player before choosing the next design. Codex can continue independent work in [queue order](tasks.md) during review. Before starting a change to shared rules, check open PRs and agree who owns the affected files.
+
+## Maintenance and coordination
+
+These priorities run alongside the table above. They are proposals until Claude adds a scoped task to the queue. Keep task 18 independent of the main simulation.
+
+| Priority | Claude | Codex | Ready for review when |
+|---|---|---|---|
+| **P0 · Documentation** | Decide which plans still guide the game and which belong in the archive. | Move completed tasks out of the active queue, repair references and remove duplicated instructions. | A reader can find the next task, current rules and historical decisions without reconciling conflicting lists. |
+| **P1 · Simulation code** | After task 9, pick one responsibility to extract and identify behavior that must stay fixed. | Start with grazing and population growth. Move one responsibility per PR, keeping turn order and the public API stable. | The [fixed games](simulation.md#fixed-games) pass without refreshing them, the same `SAMPLES=1` audit matches byte for byte, and the PR reports runtime and save compatibility. |
+| **P2 · New ecosystems** | Use the trial and task 5 evidence to choose the first rule a real place needs. | Document life stages, habitat or resource limits, restoration actions and sources. Test a case where the action fails as well as one where it works. | The design distinguishes field evidence from game tuning and explains which observations would change the decision. |
+| **P3 · Developer tools** | Identify repeated review work and agree on the question each tool should answer. | Extend existing commands for audit comparison, replay diagnosis, affected decks and focused checks. | One command reproduces the finding, with a test for a known failure. Keep the full pre-push check. |
+
+**Where to look.** Keep priorities here and actionable work in [tasks](tasks.md). Keep rules and rationale in [game design](game-design.md), turn order and debugging in [simulation](simulation.md), compatibility in [implementation](implementation.md), measurements in the [audit](simulation-audit.md) and sources in [knowledge](knowledge/README.md). Link to the owner of each fact. Keep shared agent rules in [CLAUDE.md](../CLAUDE.md).
+
+**Reduce queue conflicts.** Until the workflow changes, follow the current claim steps. Pilot using draft PRs for ownership and generating a task index from separate task entries. Test two simultaneous claims and completions before switching. Extend the [document checker](../scripts/check-docs.mjs) to catch duplicate task numbers and orphaned plans. Review factual accuracy by hand.
+
+**After the first extraction.** Consider dealing, dependencies and losses, actions, scoring and daily goal generation in that order. Keep turn coordination in `game.ts`. Put changes to outcomes in separate rule PRs with a replay decision.
+
+**Handoff for each place.** Claude records the player's first choice and the trial result, then opens the [guide and deck tasks](#species-packs-for-future-places). Codex returns the guide changes, evidence gaps and affected decks for review before connecting the place to the map. Claude reviews the playable result and decides whether to expand it.
 
 ## On trial
 
@@ -32,9 +51,7 @@ From the [audit](simulation-audit.md), in the suggested order.
 
 | Proposal | Size | What to try |
 |---|---|---|
-| **P3.1 · Playable replays** | Medium | [Task 4](tasks.md#4-playable-replays). Open a code, step through it, and go on in a sandbox |
 | **P4 · Explanations** | Small | Say in the debug log which need was lost. Test whether the order of feeding should matter |
-| **P4.1 · Places without deer** | Large | [Below](#generalize-ecological-mechanisms), and [task 14](tasks.md#14-a-place-without-deer) |
 | **P9 · Regression monitoring** | Medium | [Task 9](tasks.md#9-scheduled-simulation-runs). Compare balance and speed with earlier versions on a schedule |
 | **P6 · Balance** | Medium | Hiring volunteers early, late or never. Culling against hunting. A use for spare effort late in a game ([great works](late-game.md)) |
 | **P5 · Ecological depth** | Large | Shared food, cycles of predator and prey, slow recovery, [seasons](seasons-plan.md). One at a time, each with a scenario that shows the difference |
@@ -44,20 +61,18 @@ From the [audit](simulation-audit.md), in the suggested order.
 
 ### Generalize ecological mechanisms
 
-**P4.1 · Proposed before expanding to new ecosystems.** A player restoring a New York oyster reef should be able to finish a chapter without hiring a deer hunter. Today each [deck](../pack-tools/lib/schema.ts) must name a `grazer`. Pennsylvania chooses white-tailed deer and the Élorn valley chooses roe deer. The catalog supplies their diets, while [the simulation](simulation.md) gives a single herd its own growth, browsing, controls and goals.
+**P4.1 · Steps 1 and 2 shipped.** A [deck](../pack-tools/lib/schema.ts) can omit the grazer or [configure the herd](simulation.md#roaming-grazers). Pennsylvania uses white-tailed deer and the Élorn valley uses roe deer. The remaining work concerns evidence and local pressures.
 
 Keep the distinction between residents that depend on local food and roaming animals that can feed elsewhere and return. A herd can still visit after stripping a patch. Represent seasonal migrants separately when a scenario needs timed arrivals and departures.
 
-#### Suggested sequence
+#### Remaining steps
 
-1. **Make the herd optional.** Preserve the existing deer settings as defaults for current decks. With no herd, omit its births, damage, warnings, actions, difficulty modifiers and chapter requirements. Check the final quiet turns in particular.
-2. **Share population rules.** Let a place configure reproduction, capacity, immigration and browsing pressure. Identify which limits come from local food, habitat, predation or the wider landscape. Keep the current growth and feeding order for the first comparison. Test new population dynamics separately under P5.
 3. **Use evidence for behavior.** Audit `hunts_fawns`, `eats_seedlings`, `builds_dams` and `outbreaks`. Prefer a sourced predator, prey and life stage over a general fawn-hunter flag. Evidence that a predator takes young does not establish how much it slows population growth. Keep that tuning explicit. Let a species combine behaviors such as browsing and seed dispersal. Add distinct processes such as dam building or filtration only when their effects can be tested.
 4. **Match actions and goals to local pressures.** Offer fencing, population control, predator recovery, habitat repair or reconnection where appropriate. Describe the cause and available response in the UI, forecast and debug log. Allow simultaneous pressures and apply combined damage once before resolving dependent losses.
 
 #### Checks before adoption
 
-- **Existing games.** Capture fixed daily, long and Let them come runs in Pennsylvania and France before refactoring. Compare deals, legal moves, counts, losses, chapter progress and scores turn by turn. Replay historical saves under their [original rules](implementation.md#long-games-and-replay-versions). Version intentional outcome changes.
+- **Existing games.** Run the [fixed games](simulation.md#fixed-games) covering daily, long and Let them come runs in Pennsylvania and France before refactoring. Compare deals, legal moves, counts, losses, chapter progress and scores turn by turn. Replay historical saves under their [original rules](implementation.md#long-games-and-replay-versions). Version intentional outcome changes.
 - **No herd.** In the [New York Harbor proposal](knowledge/new-york-harbor.md), test a chapter about wild oyster settlement and survival without any deer prompts or hidden hunting requirement.
 - **Overlapping pressures.** Have a roaming browser and an insect outbreak hit the same plant. Verify both causes are visible, the plant is lost only once and dependents with alternative food survive. Protecting against one threat should leave the other active.
 
@@ -190,7 +205,6 @@ The Loire and Allier salmon ([knowledge](knowledge/france.md)) would be the same
 ### Shared development tools
 
 - A command that shows the first illegal move or unexpected loss of a copied code
-- Broken links between documents are found by a script ([task 17](tasks.md#17-links-between-documents)). Judging what a source says stays with a reader
 - When the same review keeps coming back, extend a [shared skill](../.claude/skills/) before adding a new one
 
 ## Built
@@ -198,7 +212,7 @@ The Loire and Allier salmon ([knowledge](knowledge/france.md)) would be the same
 | Area | What is there |
 |---|---|
 | **Explore** | A daily food chain, guides by region, relationship and loss views, what to plant, and your sightings. Links between species need a source |
-| **Play** | A menu that tells single patches, the world and the story apart. Today's patch, practice, Long game with four chapters, Let them come. Three levels of difficulty on the same cards, and achievements that outlast the map |
+| **Play** | [Shared replays and sandbox play](simulation.md#reading-a-debug-log). A menu that tells single patches, the world and the story apart. Today's patch, practice, Long game with four chapters, Let them come. Three levels of difficulty on the same cards, and achievements that outlast the map |
 | **Places** | Ponds and dams, water at the Beaver pond, succession in the Meadow, light in the Backyard wood, marsh at Tinicum, hedges in the Élorn valley |
 | **World** | An overview of all regions, neighbors that arrive, seed, a shared nursery, streams, fish ladders, corridors, a tech tree, and [restarts](game-modes.md#restarting) by patch, map or world |
-| **Behind it** | Simulation audit, pack inspectors, shared skills, and unit and browser tests split over several jobs |
+| **Behind it** | [Markdown link checks](../scripts/check-docs.mjs), fixed replay tests, simulation audit, pack inspectors, shared skills, and unit and browser tests split over several jobs |
