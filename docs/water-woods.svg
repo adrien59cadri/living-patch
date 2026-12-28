@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="220" viewBox="0 0 360 220" role="img" aria-label="Dry woods. Soil dries out. Watch the next spell.">
+ <rect width="360" height="220" rx="16" fill="#eff6f4"/>
+ <g fill="#173e37" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">
+ <text x="180" y="27" font-weight="bold" font-size="18">Dry woods</text>
+ <text x="114" y="58">↓ Rain +0</text><text x="240" y="58">↑ Air −1</text>
+ <rect x="78" y="73" width="204" height="70" rx="10" fill="white" stroke="#167666"/>
+ <text x="180" y="96">Stored 1 · Limit 3</text>
+ <text x="180" y="127" font-weight="bold" font-size="21" fill="#055f79">Next 0 / 3</text>
+ <text x="39" y="102">In</text><text x="39" y="124">+0 →</text>
+ <text x="321" y="102">Out</text><text x="321" y="124">→ −0</text>
+ <text x="180" y="170" font-size="16">1 + 0 + 0 − 1 − 0 = 0</text>
+ <text x="180" y="199">Soil dries out. Watch the next spell.</text></g>
+</svg>
