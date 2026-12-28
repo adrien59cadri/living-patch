@@ -20,6 +20,7 @@ import { EVENT_IDS } from './campaign-events.js';
 import { INTERACTION_VERB_KEYS } from './interactions.js';
 import {
   ANIMAL_PARTS, BEHAVIORS, DIETS, EARLY_STAGES, FORMS, FORM_GROUPS, HABITATS, KEYSTONE_TYPES, LANDS, LIGHTS, PLANT_PARTS, REGIONS, ROLES, SEASONS, SETBACK_IDS, WAYS, keysOf, replacements,
+  type Language,
 } from './vocabulary.js';
 
 export const SCHEMA_VERSION = '3.0.0';
@@ -57,10 +58,13 @@ export const ConservationStatusSchema = z.enum(['EX', 'EW', 'CR', 'EN', 'VU', 'N
 export const EcologicalStatusSchema = z.enum(['n', 'nb', 'nnna', 'i']);
 
 /** A plain English name, or `en` plus other language keys (e.g. `fr`). */
-export const CommonNameSchema = z.union([
+/** A text people read: English, or English and French. Use it for every new one. */
+export const TextSchema = z.union([
   z.string().min(1),
-  z.object({ en: z.string().min(1) }).catchall(z.string()),
+  z.object({ en: z.string().min(1), fr: z.string().min(1).optional() } satisfies Record<Language, z.ZodTypeAny>).strict(),
 ]);
+
+export const CommonNameSchema = TextSchema;
 
 export const ImageSchema = z
   .object({
@@ -80,15 +84,15 @@ export const MonthsSchema = listOf(z.object({ from: Month, to: Month }).strict()
 export const LifeStageSchema = z
   .object({
     icon: z.string().optional(),
-    name: z.string().min(1),
-    description: z.string().min(1),
+    name: TextSchema,
+    description: TextSchema,
     months: MonthsSchema.optional(),
   })
   .strict();
 
 /** Written on the taxon as it usually is, and again in a guide only where it differs. */
 const livingFields = {
-  functional_description: z.string().min(1).optional(),
+  functional_description: TextSchema.optional(),
   habitat: listOf(word(keysOf(HABITATS), replacements(HABITATS))).optional(),
   behavior: listOf(word(BEHAVIORS)).optional(),
   season: listOf(word(keysOf(SEASONS), replacements(SEASONS))).optional(),
@@ -116,7 +120,7 @@ export const TaxonSchema = z
     aliases: z.array(TaxonId).min(1).optional(),
     common_name: CommonNameSchema,
     /** An everyday name for the game, where the full one says little to most people */
-    short_name: z.string().min(1).optional(),
+    short_name: TextSchema.optional(),
     /** A tree or shrub whose roots hold a stream bank. In the game, a few kinds together stop a flood */
     holds_banks: z.boolean().optional(),
     /** An animal that dams streams. In the game, enough of them wet the ground */
@@ -162,7 +166,7 @@ export const GuideSpeciesSchema = z
     /** Only stored when true — absence means non-keystone */
     is_keystone: z.literal(true).optional(),
     keystone_type: word(keysOf(KEYSTONE_TYPES)).optional(),
-    keystone_description: z.string().min(1).optional(),
+    keystone_description: TextSchema.optional(),
     /**
      * How well people here are likely to know it. A judgement, not a finding. Leave it out when the name
      * alone says what it is, as for most species. The game deals mostly familiar ones and few discoveries.
@@ -207,7 +211,7 @@ export const InteractionSchema = z
     /** Only when the young do it and the adults don't: a tadpole eats algae. */
     by: z.enum(keysOf(EARLY_STAGES)).optional(),
     strength: StrengthSchema,
-    notes: z.string().min(1),
+    notes: TextSchema,
     confidence: ConfidenceSchema.optional(),
     evidence: z.array(EvidenceSchema).min(1).optional(),
   })
@@ -237,8 +241,8 @@ export const InteractionsFileSchema = z
 export const TaxonomicGroupSchema = z
   .object({
     id: TaxonId,
-    label: z.string().min(1),
-    common_traits: z.string().min(1),
+    label: TextSchema,
+    common_traits: TextSchema,
     notes: z.string().optional(),
   })
   .strict();
@@ -247,7 +251,7 @@ export const RelationSchema = z
   .object({
     type: z.string().min(1),
     members: z.array(TaxonId).min(2, 'Relation must have at least 2 members'),
-    notes: z.string().min(1),
+    notes: TextSchema,
   })
   .strict();
 
@@ -426,7 +430,8 @@ export const PackSchema = z
   })
   .strict();
 
-export type CommonName = z.infer<typeof CommonNameSchema>;
+/** `shown` is set by the app, never in the data: the language to show the name in */
+export type CommonName = string | ({ en: string } & Partial<Record<Language, string>> & { shown?: Language });
 export type ConservationStatus = z.infer<typeof ConservationStatusSchema>;
 export type EcologicalStatus = z.infer<typeof EcologicalStatusSchema>;
 export type LifeStage = z.infer<typeof LifeStageSchema>;
@@ -437,6 +442,7 @@ export type GuideSpecies = z.infer<typeof GuideSpeciesSchema>;
 export type Guide = z.infer<typeof GuideSchema>;
 export type Evidence = z.infer<typeof EvidenceSchema>;
 export type Confidence = z.infer<typeof ConfidenceSchema>;
+export type Text = z.infer<typeof TextSchema>;
 export type Strength = z.infer<typeof StrengthSchema>;
 export type Interaction = z.infer<typeof InteractionSchema>;
 export type TaxonomicGroup = z.infer<typeof TaxonomicGroupSchema>;
@@ -452,7 +458,7 @@ export type Pack = z.infer<typeof PackSchema>;
 export interface Occurrence extends Omit<GuideSpecies, 'id' | 'functional_description'> {
   taxon_id: string;
   region: string;
-  functional_description: string;
+  functional_description: Text;
 }
 
 /** What the app downloads: the guides and decks of a pack, with everything they need from the catalogue. */

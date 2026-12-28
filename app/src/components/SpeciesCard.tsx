@@ -3,6 +3,7 @@ import type { Species, Symbiosis } from '../types';
 import type { RelatedEntry } from '../lib/relationships';
 import { getHabitatNeighborsByCategory } from '../lib/relationships';
 import { getCommonName, getAltNames, lightWords } from '../lib/labels';
+import { LANGUAGES } from '../../../pack-tools/lib/vocabulary';
 import { getFormIcon } from '../lib/designTokens';
 import { LifeStageRow } from './LifeStageRow';
 import { KeyRelationshipsSection } from './KeyRelationshipsSection';
@@ -94,8 +95,8 @@ export function SpeciesCard({ species, symbiotes, habitatNeighbors, related, spe
           </button>
         )}
         {getAltNames(species.common_name).map(({ lang, name }) => (
-          <p key={lang} className="text-sm text-stone-400 italic mt-1">
-            {lang.toUpperCase()}: {name}
+          <p key={lang} lang={lang} className="text-sm text-stone-500 italic mt-1">
+            {LANGUAGES[lang].label}: {name}
           </p>
         ))}
       </div>

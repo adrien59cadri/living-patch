@@ -3,6 +3,7 @@ import { useUserPreferences } from '../hooks/useUserPreferences';
 import { usePacksStore } from '../stores/packs';
 import { useLifeListStore } from '../stores/lifeList';
 import { formatBytes } from '../lib/labels';
+import { LANGUAGES, keysOf } from '../../../pack-tools/lib/vocabulary';
 import { reloadLatest } from '../lib/reloadLatest';
 import type { LifeListEntry, Sighting, EcologicalStatusMode } from '../types';
 
@@ -178,6 +179,29 @@ export default function SettingsPage() {
               </button>
             );
           })}
+        </div>
+      </section>
+
+      {/* Language of the species texts */}
+      <section className="bg-white rounded-lg border border-stone-200 p-6">
+        <h2 className="text-xl font-semibold text-emerald-900 mb-1">Species names and texts</h2>
+        <p id="species-language" className="text-sm text-stone-600 mb-4">
+          French is used where we have it, and English everywhere else. Menus and game messages are in English for now.
+        </p>
+        <div className="flex gap-2" role="group" aria-label="Language of species names and texts" aria-describedby="species-language">
+          {keysOf(LANGUAGES).map(lang => (
+            <button
+              key={lang}
+              lang={lang}
+              onClick={() => setPreferences({ ...preferences, speciesLanguage: lang })}
+              aria-pressed={preferences.speciesLanguage === lang}
+              className={`px-4 py-2 rounded-lg font-medium text-sm transition-colors ${
+                preferences.speciesLanguage === lang ? 'bg-emerald-700 text-white' : 'bg-stone-200 text-stone-700 hover:bg-stone-300'
+              }`}
+            >
+              {LANGUAGES[lang].label}
+            </button>
+          ))}
         </div>
       </section>
 

@@ -7,25 +7,37 @@ import type {
   ConservationStatus,
   EcologicalStatus,
   Interaction,
-  LifeStage,
+  LifeStage as PackLifeStage,
   Months,
-  Occurrence,
+  Occurrence as PackOccurrence,
   Deck as PackDeck,
   Path,
   Line,
-  Relation,
+  Relation as PackRelation,
   Strength,
-  Taxon,
+  Taxon as PackTaxon,
 } from '../../../pack-tools/lib/schema';
 import type { InteractionCategory } from '../../../pack-tools/lib/interactions';
 
-export type { Campaign, CommonName, ConservationStatus, EcologicalStatus, LifeStage, Months, Occurrence, Path, Line, Relation, Taxon };
+export type { Campaign, CommonName, ConservationStatus, EcologicalStatus, Months, Path, Line };
 /** A deck, with the blocked streams that can be opened from there */
 export type Start = NonNullable<PackDeck['starts']>[number];
 export type Deck = PackDeck & { opens?: { to: string; name: string }[]; roads?: { to: string; name: string; what: string }[] };
 export type CampaignStep = Campaign['steps'][number];
 export type { Confidence, Evidence } from '../../../pack-tools/lib/schema';
 export type { InteractionCategory, InteractionVerb } from '../../../pack-tools/lib/interactions';
+
+// ── Texts in one language ────────────────────────────────────────────────────
+// In a pack a text can be in English and French. data/localize.ts picks one, so here they are plain strings.
+
+export type LifeStage = Omit<PackLifeStage, 'name' | 'description'> & { name: string; description: string };
+export type Relation = Omit<PackRelation, 'notes'> & { notes: string };
+export type Taxon = Omit<PackTaxon, 'short_name' | 'common_name' | 'functional_description' | 'life_stages'> & { common_name: CommonName; short_name?: string };
+export type Occurrence = Omit<PackOccurrence, 'functional_description' | 'keystone_description' | 'life_stages'> & {
+  functional_description: string;
+  keystone_description?: string;
+  life_stages?: LifeStage[];
+};
 
 export type EcologicalStatusMode = 'all' | 'native_only' | 'non_native_invasive';
 
@@ -44,7 +56,8 @@ export interface Species extends Omit<Taxon, 'latin_name' | 'form' | keyof Occur
 export type SymbiosisStrength = Strength;
 
 /** An interaction with its academic category, and the regions it was recorded in. */
-export interface Symbiosis extends Omit<Interaction, 'regions'> {
+export interface Symbiosis extends Omit<Interaction, 'regions' | 'notes'> {
+  notes: string;
   type: InteractionCategory;
   regions?: string[];
 }

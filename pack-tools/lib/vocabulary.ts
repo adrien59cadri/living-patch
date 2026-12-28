@@ -6,6 +6,13 @@
  * changes a filter or the game. Lowercase and singular, with underscores. Never say the same thing in two fields.
  */
 
+/** The languages species texts can be written in. English is always there; the app falls back to it. */
+export const LANGUAGES = {
+  en: { label: 'English' },
+  fr: { label: 'Français' },
+} as const;
+export type Language = keyof typeof LANGUAGES;
+
 /** The areas we have a guide for. A plain list: no area is inside another, and the app never assumes so. */
 export const REGIONS = {
   northeast_pa: { label: 'Eastern Pennsylvania' },

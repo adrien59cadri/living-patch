@@ -1,5 +1,7 @@
-import type { BundledPack, PackMetadata, TaxonomicGroup } from '../../../pack-tools/lib/schema';
+import type { BundledPack, PackMetadata } from '../../../pack-tools/lib/schema';
 import { categoryOf } from '../../../pack-tools/lib/interactions';
+import type { Language } from '../../../pack-tools/lib/vocabulary';
+import { localizePack, type LocalPack } from './localize';
 import type { Campaign, Deck, Line, Path, Occurrence, Relation, Species, Symbiosis, Taxon } from '../types';
 
 /** Entry in manifest.json — metadata + counts, no species data. */
@@ -42,7 +44,7 @@ export function joinSpecies(taxon: Taxon, occurrences: Occurrence[]): Species {
 }
 
 /** Groups ("Oaks") are shown alongside species, so give them the same shape. */
-function groupAsSpecies(group: TaxonomicGroup, members: Species[], region: string): Species {
+function groupAsSpecies(group: LocalPack['data']['taxonomic_groups'][number], members: Species[], region: string): Species {
   const forms = members.map(m => m.form);
   const commonest = [...new Set(forms)].sort(
     (a, b) => forms.filter(f => f === b).length - forms.filter(f => f === a).length,
@@ -65,8 +67,10 @@ function pushTo<T>(map: Map<string, T[]>, key: string, value: T) {
 /**
  * Join the enabled packs into one dataset. A species found in several packs becomes a single
  * entry with several occurrences, and an interaction recorded in several regions appears once.
+ * Species texts come in `language`, and in English where there is no translation.
  */
-export function buildIndexes(packs: LoadedPack[]): DatasetIndexes {
+export function buildIndexes(loaded: LoadedPack[], language: Language = 'en'): DatasetIndexes {
+  const packs = loaded.map(pack => localizePack(pack, language));
   const taxa = new Map<string, Taxon>();
   const occurrences = new Map<string, Occurrence[]>();
   for (const pack of packs) {

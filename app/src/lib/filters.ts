@@ -1,6 +1,6 @@
 import type { Species, EcologicalStatusMode } from '../types';
 import { FORMS, HABITATS, SEASONS, replacements } from '../../../pack-tools/lib/vocabulary';
-import { getCommonName } from './labels';
+import { allNames } from './labels';
 import { occurrencesOf, regionsOf } from './occurrences';
 import {
   getTopLevelForms,
@@ -67,7 +67,7 @@ export function filterSpecies(species: Species[], filters: FilterState): Species
       if (ecological_statuses.length > 0 && !ecological_statuses.includes(o.status ?? 'n')) return false;
       if (!q) return true;
       return [
-        getCommonName(s.common_name),
+        ...allNames(s.common_name),
         s.latin_name ?? '',
         o.functional_description,
         s.form,

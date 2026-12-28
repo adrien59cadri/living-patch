@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { getCommonName } from '../../lib/labels';
+import { getAltNames, getCommonName } from '../../lib/labels';
+import { LANGUAGES } from '../../../../pack-tools/lib/vocabulary';
 import type { ReactNode } from 'react';
 import { COST_PER_STEP, canAdd, canLive, costOf, nameOf } from '../../lib/game';
 import type { Board, GameState } from '../../lib/game';
@@ -56,6 +57,7 @@ export function AboutSheet({ board, state, id, over, onClose, onAdd, children }:
             <div>
               <h2 className="text-xl font-bold text-stone-900">{name}</h2>
               {getCommonName(species.common_name) !== name && <p className="text-sm text-stone-700">Full name: {getCommonName(species.common_name)}</p>}
+              {getAltNames(species.common_name).map(({ lang, name }) => <p key={lang} lang={lang} className="text-sm text-stone-700">{LANGUAGES[lang].label}: {name}</p>)}
               {species.latin_name && <p className="text-sm italic text-stone-600">{species.latin_name}</p>}
               {species.conservation_status && <p className="mt-1"><ConservationBadge status={species.conservation_status} /></p>}
             </div>

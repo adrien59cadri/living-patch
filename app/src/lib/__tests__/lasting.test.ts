@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { longGameIn } from '../decks';
+import { getCommonName } from '../labels';
 import { startGame, play, priceOf, countOf, plantsAtRisk, setbackOf, LASTING_COST, MIX_KINDS, PROTECT_COST, type Board, type GameState } from '../game';
 
 const { species, symbiosis, decks } = buildIndexes([basePack]);
@@ -64,7 +65,7 @@ describe('since rules 9', () => {
     expect(after.news.join(' ')).toContain('slowed the blight');
     // The same turn without the blight, as the plant grows again at once
     const calm = play(board, { ...state, turn: state.turn - 1, herd: 0 }, end);
-    const sick = many.find(id => after.news[0].includes(String(board.speciesById.get(id)!.common_name)))!;
+    const sick = many.find(id => after.news[0].includes(getCommonName(board.speciesById.get(id)!.common_name)))!;
     expect(countOf(board, after, sick)).toBeLessThan(countOf(board, calm, sick));
     expect(many.every(id => after.patch.includes(id))).toBe(true);
     // One kind fewer, and it takes the whole plant

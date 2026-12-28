@@ -1,9 +1,12 @@
 import { createContext, useContext } from 'react';
+import type { Language } from '../../../pack-tools/lib/vocabulary';
 import type { EcologicalStatusMode } from '../types';
 
 export interface UserPreferences {
   showThumbnailsInList: boolean;
   ecologicalStatusMode: EcologicalStatusMode;
+  /** What species names and texts are shown in. The rest of the app is in English */
+  speciesLanguage: Language;
   /** Try other ways to see the patch in the game */
   betaViews: boolean;
   /** Offer the campaign, which is a trial */
@@ -13,6 +16,7 @@ export interface UserPreferences {
 export const defaultPreferences: UserPreferences = {
   showThumbnailsInList: false,
   ecologicalStatusMode: 'all',
+  speciesLanguage: 'en',
   betaViews: false,
   betaCampaign: false,
 };

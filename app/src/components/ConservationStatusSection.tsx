@@ -1,3 +1,4 @@
+import { getCommonName } from '../lib/labels';
 import type { Species } from '../types';
 import { CONSERVATION_DEFINITIONS, CONSERVATION_ORDERED } from '../lib/taxonomies';
 import { CONSERVATION_STATUS_ICONS } from '../lib/designTokens';
@@ -15,9 +16,7 @@ function getSpeciesWithStatus(status: string, speciesById: Map<string, Species>)
     if (s.conservation_status === status) result.push(s);
   });
   return result.sort((a, b) => {
-    const na = typeof a.common_name === 'string' ? a.common_name : a.common_name.en;
-    const nb = typeof b.common_name === 'string' ? b.common_name : b.common_name.en;
-    return na.localeCompare(nb);
+    return getCommonName(a.common_name).localeCompare(getCommonName(b.common_name));
   });
 }
 

@@ -1,13 +1,15 @@
-import { useMemo } from 'react';
+import { useContext, useMemo } from 'react';
 import { buildIndexes } from '../data';
 import { countConnections } from '../lib/connections';
 import { usePacksStore } from '../stores/packs';
+import { UserPreferencesContext, defaultPreferences } from './useUserPreferences';
 
 export function useDataset() {
   const loadedPacks = usePacksStore(s => s.loadedPacks);
+  const { speciesLanguage } = useContext(UserPreferencesContext)?.preferences ?? defaultPreferences;
 
   return useMemo(() => {
-    const indexes = buildIndexes(loadedPacks);
+    const indexes = buildIndexes(loadedPacks, speciesLanguage);
 
     return {
       species: indexes.species,
@@ -24,5 +26,5 @@ export function useDataset() {
       lines: indexes.lines,
       campaigns: indexes.campaigns,
     };
-  }, [loadedPacks]);
+  }, [loadedPacks, speciesLanguage]);
 }
