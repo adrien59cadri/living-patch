@@ -58,6 +58,10 @@ jobs:
         run: npm install --no-fund --no-audit --ignore-scripts
         working-directory: .
 
+      - name: Check instruction size
+        working-directory: .
+        run: npm run check:instructions
+
       - name: Lint
         run: npm run lint
 

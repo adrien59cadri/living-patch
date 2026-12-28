@@ -21,6 +21,8 @@ npm run dev     # then open the address it prints
 - **Life list**: log sightings and track how well you know each species; export and restore from Settings
 - **Offline**: after one visit the app works without a connection. Photos are kept once you have seen them
 
+For shared instructions for Claude, Codex, Copilot and other assistants, see [CLAUDE.md](CLAUDE.md).
+
 ## Commands
 
 | Command | What it does |
