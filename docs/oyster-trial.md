@@ -2,7 +2,9 @@
 
 A design for a small trial, December 2026. Playable under Game (beta) in Settings. Evidence: [New York Harbor](knowledge/new-york-harbor.md). Built in [#160](https://github.com/adrien59cadri/living-patch/pull/160).
 
-**Why not a full place yet.** Build a Patch runs on who needs whom. For the reef, no source shows an animal that leaves once the reef is gone, and nothing says how much food an oyster needs. So this trial asks the question the harbor does have evidence for, with its own few rules. It takes about 3 minutes.
+**To be replaced.** The player prefers the reef as an ordinary patch on the map ([task 37](tasks.md#37-the-oyster-reef-as-a-patch)). What follows explains the trial.
+
+**Why it was not a full place.** Build a Patch runs on who needs whom. For the reef, no source shows an animal that leaves once the reef is gone, and nothing says how much food an oyster needs. So this trial asks the question the harbor does have evidence for, with its own few rules. It takes about 3 minutes.
 
 **The question.** Two reefs ask for your one boat of young oysters. At one, young may arrive by themselves. Which reef can live without you?
 
