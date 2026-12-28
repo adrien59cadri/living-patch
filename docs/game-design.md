@@ -565,3 +565,5 @@ The first place outside Pennsylvania. It is a new land (`hedgerows`), so no olde
 - Only one clean-gravel animal is dealt before chapter 3, to show what mud does. The others come once the hedges can hold.
 - Eating dead leaves or droppings: droppings do not wear down the animal that left them. Dead leaves still count as a small bite, as for the caddisflies in Pennsylvania.
 - Daily patches there have only blight and drought, and stay calm.
+
+The independent [oyster trial](oyster-trial.md) runs in `lib/reef.ts` and saves only the Settings switch.
