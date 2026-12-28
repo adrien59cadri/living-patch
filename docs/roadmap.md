@@ -12,7 +12,7 @@ Work that takes many tokens goes to Codex by default: research, large refactors 
 |---|---|---|
 | **Now** | Review it, and play it with the player | [Oyster trial](tasks.md#18-oyster-trial), from the [design](oyster-trial.md) |
 | **Then** | Choose what follows: more reefs, a small mussel trial, or a river | [Scheduled simulation runs](tasks.md#9-scheduled-simulation-runs), then [evidence for what animals do](tasks.md#5-evidence-for-what-animals-do) |
-| **After** | Review and play it | **Build the next place**: its species, sourced links and deck, from a design |
+| **After** | Review and play it | **Build the next place** using the [guide and deck tasks](#species-packs-for-future-places) |
 
 After each row, play it before going on. The other [tasks](tasks.md) can be taken at any time.
 
@@ -119,6 +119,39 @@ Keep new interactions sourced and check existing records before adding species. 
 - **More keystone plants**: see `keystone-plants-ecoregion5.md` for the genera still missing
 - **Fungi**: see `plan-fungi-support.md`
 
+### Species packs for future places
+
+Every proposed place needs a local species list before it becomes a full game. Reuse catalog IDs across regions. Extend a regional guide where it fits, add a guide for a new area, and create a separate downloadable pack only when players should be able to enable it independently. Each playable place gets its own deck. A guide can ship before the game.
+
+When a place is selected, add two linked tasks to the [queue](tasks.md), in order.
+
+1. **Guide and food web.** Start with [local records](../.claude/skills/species-research/SKILL.md) and the [pack inspectors](implementation.md#inspect-source-packs). Record the site, dates, sources, existing IDs and gaps. Add missing taxa, regional occurrences and sourced interactions. Check which life stage needs which provider and whether alternatives exist. Verify the catalog pages, quotes and pack validation. Keep existing deals unchanged.
+2. **Deck and map.** Select locally recorded species from that guide. Specify the first decision, habitats, pressures, starting conditions, chapter goals and any movement between places. Check isolated species and missing providers, play contrasting strategies on the same seed and verify [replay compatibility](implementation.md#changing-a-deal-or-rule). Replace the map placeholder when the deck ships.
+
+The lists below cover the `planned` entries in the [base pack](../pack-tools/packs/0-base.json) and [France pack](../pack-tools/packs/1-france.json). Each row gives the first data question to answer. These are candidates for research, not confirmed species records.
+
+| Place on the [Northeast map](places.md) | Guide and deck work |
+|---|---|
+| Mussel river | The Pennsylvania guide now has both mussels and their fish hosts. Check local recruitment and plant evidence before a river deck. |
+| Mountain brook | Check Poconos records for trout, shade trees and aquatic prey before choosing a stream. |
+| Oyster reef | [Task 18](tasks.md#18-oyster-trial) uses invented reefs and changes no packs. For real reefs, check the Maryland-to-Maine guide against Head of Bay and Soundview separately. Resolve food and shelter gaps before building either deck. |
+| Pine Barrens | Check New Jersey records for fire-dependent plants and their consumers. Decide the regional guide boundary first. |
+
+| Place on the [France map](places-france.md) | Work in the French guide |
+|---|---|
+| Loire and Cher | Review the existing species and links for sandbanks, terns and encroaching vegetation before adding records. |
+| Nord–Pas-de-Calais | Choose spoil heaps, dunes or marsh first. Inventory that habitat. |
+| Sologne and Tronçais | Separate pond and heath records from old oak forest records. |
+| Chartreuse | Check old trees, dead wood and the species that use them. |
+| Bay of Arcachon | Check seagrass, shellfish and seasonal bird feeding links. |
+| Les Landes | Compare pine stands with heath and wet hollows. |
+| Vercors | Choose a site and elevation before selecting mountain species. |
+| Écrins | Check altitude ranges and seasonal overlap between plants and consumers. |
+| Basque Country | Follow the [local sources task](tasks.md#11-sources-for-the-basque-country) with records of grazers and woodland regeneration. |
+| Marshes of the Adour | Verify wetland plants and animals along the freshwater and tidal gradient. |
+
+Apply the same two tasks to later proposals. For the [UK candidates](#uk-map-candidates), plan a regional guide with separate lists for firths, rainforest, river catchments, Highland woods and peatlands. For the [Northwest](tasks.md#13-a-salmon-river-in-the-northwest), choose a basin before building a guide, distinguish each river reach and assess kelp separately. Check Loire–Allier salmon records independently of the Loire and Cher deck. A brackish marsh also needs its own survey. The Florida draft needs a guide review before publication.
+
 ### Habitat data and management
 
 Compare sourced light, soil and moisture requirements before extending the planting guide to gardens. Evaluate how standing dead wood, leaf litter and competing land uses could change establishment. The [land plan](land-plan.md) records the earlier proposals. Check for an effect on planning relative to random play.
@@ -139,7 +172,7 @@ Before allowing direct transplants between patches, research viable source popul
 
 The Pennypack Creek valley is the focus for now. Each further region needs its own list of recorded species, like the `pennypack` deck in `pack-tools/packs/0-base.json`.
 
-**A mussel river, the lower Schuylkill.** The [research](knowledge/mussel-river.md#decision) says not yet for a full deck. A small trial could come first: eastern elliptio, whose young depend on the American eel.
+**A mussel river, the lower Schuylkill.** The [research](knowledge/mussel-river.md#decision) says not yet for a full deck. A small trial could come first: eastern elliptio, whose young can develop on American eels.
 
 **[New York Harbor and Long Island](knowledge/new-york-harbor.md).** Try two reefs first. Can the player tell which one depends on repeated oyster deliveries? Compare wild settlement and survival at Head of Bay and Soundview before expanding to island nurseries and living breakwaters.
 
