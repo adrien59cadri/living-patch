@@ -49,6 +49,8 @@ Players rebuild a patch of the Pennypack Creek valley, near Philadelphia. They s
 - **Dangers are announced, answers are not.** Players see what is about to be harmed. They see who would leave, and points only after they act. What was possible is shown at the end, so a patch is worth playing again.
 
 ## The loop
+
+A deck without a `grazer` has no roaming herd. In woods, keeping weeds out replaces reducing the herd. In the final quiet turns, trained volunteers suffice for ongoing care.
 A daily game is 16 turns and about 40 decisions. For the one without an end, see The long game.
 
 1. **Look** at the land, the starting plants, the deer, what is on its way, and five cards.

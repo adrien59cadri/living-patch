@@ -84,7 +84,7 @@ export function debugLogOf(board: Board, state: GameState, code: GameCode): stri
   return [
     logOf(board, movesOf(board, code.moves)),
     '',
-    `Now: turn ${state.turn + 1}, effort ${state.effort} (+${incomeOf(board, state)} a turn), ${state.herd} deer, ${state.patch.length} species, ${state.deck.length} cards in the pile${state.water === undefined ? '' : `, water ${state.water} of 3`}${state.woody === undefined ? '' : `, trees ${state.woody} of 3`}${state.light === undefined ? '' : `, light ${state.light} of 2`}`,
+    `Now: turn ${state.turn + 1}, effort ${state.effort} (+${incomeOf(board, state)} a turn)${board.grazer ? `, ${state.herd} deer` : ''}, ${state.patch.length} species, ${state.deck.length} cards in the pile${state.water === undefined ? '' : `, water ${state.water} of 3`}${state.woody === undefined ? '' : `, trees ${state.woody} of 3`}${state.light === undefined ? '' : `, light ${state.light} of 2`}`,
     `Next setback: ${setback.name}, turn ${strikes}${state.isProtected ? ', protected' : ''}`,
     `Invaders: ${list(Object.entries(state.cover).map(([id, n]) => `${nameOf(board, id)} ${n}`))}`,
     ...(wish ? [`Wish: ${wish.text}, ${wish.progress}`] : []),

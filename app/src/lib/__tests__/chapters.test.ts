@@ -185,3 +185,24 @@ describe('the wish of a long game', () => {
     expect(priceOf(old, startGame(old), { type: 'wish' })).toBeNull();
   });
 });
+
+it('can leave a place without a grazer in the care of volunteers alone', () => {
+  const deck = { ...decks[0], grazer: undefined };
+  const board = longGameIn(deck, species, symbiosis, 'long-hard-p3001')!;
+  expect(board.deerBreedAt).toBeUndefined();
+  expect(board.browsed.size).toBe(0);
+  expect(JSON.stringify(board.chapters)).not.toMatch(/deer|herd|yearly hunt/i);
+  let state = startGame(board);
+  for (const chapter of [1, 2, 3, 4]) {
+    expect(state.long!.chapter).toBe(chapter);
+    let full = { ...everythingIn(board, state), isHunted: false };
+    if (canDo(board, full, { type: 'pond' })) full = { ...everythingIn(board, play(board, full, { type: 'pond' })), isHunted: false };
+    for (const type of ['hunt', 'cull', 'wall', 'deer_fence'] as const) expect(priceOf(board, full, { type })).toBeNull();
+    for (const id of ['hunters', 'deer_came']) expect(play(board, full, { type: 'event', id })).toBe(full);
+    const done = play(board, full, end);
+    expect(done).toMatchObject({ herd: 0, herdBirths: 0, isHunted: false });
+    expect(JSON.stringify(goalsNow(board, done))).not.toMatch(/deer|herd|yearly hunt/i);
+    expect(isOver(done)).toBe(true);
+    state = play(board, done, { type: 'goOn' });
+  }
+});

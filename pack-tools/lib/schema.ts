@@ -343,7 +343,7 @@ export const DeckSchema = z
       /** Only in long games, and only in those begun with these rules or later. They come after the first setback */
       long_setbacks: z.object({ rules: z.number().int().positive(), setbacks: listOf(word(SETBACK_IDS)) }).strict().optional() }).strict()),
     /** The animal that multiplies and eats the plants. It is not a card. */
-    grazer: TaxonId,
+    grazer: TaxonId.optional(),
     species: z.array(TaxonId).min(1),
     /** What is here before the player does anything, instead of a few plants. Animals only stay if their needs are met */
     begins_with: z.object({ species: z.array(TaxonId).min(1), weeds: z.array(TaxonId).min(1) }).strict().optional(),

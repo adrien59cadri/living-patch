@@ -44,6 +44,7 @@ const small: Board = {
   eats: new Map(),
   hunters: new Map(),
   herd: 0,
+  grazer: 'mammal_white-tailed-deer',
   browsed: new Map([['oak', true], ['aster', false]]),
   setback: SETBACKS.blight,
   setbackStrikes: 8,

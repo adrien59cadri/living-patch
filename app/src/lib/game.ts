@@ -315,6 +315,7 @@ export interface Board {
   setback: Setback;
   /** The setback comes after this many turns */
   setbackStrikes: number;
+  grazer: string | undefined;
   /** Deer at the start */
   herd: number;
   /** Plants deer eat, and whether deer damage them badly enough to pick them first */
@@ -576,7 +577,7 @@ const WISH_WITHIN = 24;
 const WORTH_WISHING_FOR = /^(bird|mammal|reptile|amphibian|fish)_/;
 
 /** The wish for a patch. Kinds take turns; one that this deck is too thin for makes way for another. */
-function wishFor(day: number | null, random: () => number, deck: string[], depth: Map<string, number>, atHome: (id: string) => boolean): Wish {
+function wishFor(day: number | null, random: () => number, deck: string[], depth: Map<string, number>, atHome: (id: string) => boolean, hasGrazer: boolean): Wish | null {
   const first = day ?? Math.floor(random() * WISH_KINDS.length);
   const pick = <T,>(items: T[]): T | undefined => items[Math.floor(random() * items.length)];
   const make = (kind: WishKind): Wish | null => {
@@ -596,10 +597,13 @@ function wishFor(day: number | null, random: () => number, deck: string[], depth
     }
   };
   // By twos, so that the stand-in is not what tomorrow brings
-  for (let i = 0; ; i++) {
-    const wish = make(WISH_KINDS[(first + 2 * i) % WISH_KINDS.length]);
+  for (let i = 0; i < WISH_KINDS.length; i++) {
+    const kind = WISH_KINDS[(first + 2 * i) % WISH_KINDS.length];
+    if (!hasGrazer && (kind === 'few_deer' || kind === 'no_cull')) continue;
+    const wish = make(kind);
     if (wish) return wish;
   }
+  return null;
 }
 
 /** What a deck decides about its games. Everything else is the same for all. */
@@ -635,7 +639,7 @@ export const LADDER_COST = 10;
 export const CORRIDOR_COST = 25;
 
 /** The full local web before habitat and random card selection. Shared with deck inspection. */
-export function deckWeb(local: Species[], allSymbiosis: Symbiosis[], grazer: string) {
+export function deckWeb(local: Species[], allSymbiosis: Symbiosis[], grazer?: string) {
   const byId = new Map(local.map(s => [s.id, s]));
   // A link to a group ("Milkweeds") is a link to each member.
   const symbiosis = allSymbiosis.map(sym => ({
@@ -686,7 +690,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   const { byId, symbiosis, available, plants, needs, depth } = deckWeb(local, allSymbiosis, grazer);
   const isFamiliar = (id: string) => byId.get(id)?.familiarity === 'familiar';
   const isDiscovery = (id: string) => byId.get(id)?.familiarity === 'discovery';
-  const damagedByDeer = (id: string) => !!byId.get(id)?.deer_damage;
+  const damagedByDeer = (id: string) => !!grazer && !!byId.get(id)?.deer_damage;
 
   // A different invader each day, so the same one never comes two days running
   const invaders = local
@@ -968,7 +972,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   const split = isLong && version >= 7 ? chaptersOf({
     setting, speciesById: byId, needs, eats, hunters, start, comers, hasNeighbors: nextDoor.length > 0 && comers.length > 0, deck, pondLife, wetLife, spareBank,
     pestEaters: coming.flatMap(i => (i.pest ? [i.pest.eatenBy] : [])), skipsWater: isBehindDam || isField || isShady || isHedged || land === 'marsh',
-    hasAllFour: version >= 8,
+    hasGrazer: !!grazer, hasAllFour: version >= 8,
     isAboutLand: version >= 19,
     situation, laterPlants, holdsPlants: version >= 14, handsOff: version >= 14 ? HANDS_OFF : HANDS_OFF_BEFORE,
     isBest: id => (isBehindDam ? atHomeAt(byId.get(id)!, POND, true) : atHome(id)),
@@ -987,7 +991,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     ...(help && { help, seeds, stock: stock.filter(id => !start.includes(id)) }),
     ...(isLong && isSlowSeed(seed) && { isSlow: true }),
     ...(isLong && levelOf(seed) !== 'usual' && { level: levelOf(seed) }),
-    ...(isLong && deerBreedAt !== 1 && { deerBreedAt }),
+    ...(grazer && isLong && deerBreedAt !== 1 && { deerBreedAt }),
     ...(isLong && opens && { opens }),
     ...(isLong && roads && { roads }),
     eats,
@@ -1015,11 +1019,12 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     })),
     setback,
     setbackStrikes,
-    herd: situation?.herd ?? STARTING_HERD,
+    grazer,
+    herd: grazer ? situation?.herd ?? STARTING_HERD : 0,
     ...(!isLong && { isCalm: true }),
     browsed: new Map([...chosen].filter(id => plants.has(id) && (damagedByDeer(id) || eatenByDeer.has(id)))
       .map(id => [id, damagedByDeer(id)])),
-    wish: isLong ? null : wishFor(day, random, deck, depth, atHome),
+    wish: isLong ? null : wishFor(day, random, deck, depth, atHome, !!grazer),
   };
 }
 
@@ -1718,8 +1723,11 @@ const canGiveSeed = (board: Board, state: GameState, id: string) =>
   !board.standsAlone && canHelp(state) && state.patch.includes(id) && isPlant(board.speciesById.get(id)!) && countOf(board, state, id) >= THRIVING_AT
   && (state.long!.seeds ?? []).length < MOST_SEEDS && !state.long!.seeds?.includes(id);
 
+export const herdAction = (type: string) => ['cull', 'wall', 'hunt', 'fence', 'deer_fence'].includes(type);
+
 /** What a move costs now, or null when there is nothing for it to do. */
 export function priceOf(board: Board, state: GameState, move: Move): number | null {
+  if (!board.grazer && (herdAction(move.type) || (move.type === 'event' && ['hunters', 'deer_came'].includes(move.id)))) return null;
   switch (move.type) {
     case 'add': return state.row.includes(move.id) && canLive(board, state, move.id) ? costOf(board, state, move.id).total : null;
     case 'pull': return state.cover[move.id] > 0 && !board.invaders.find(i => i.species.id === move.id)?.pest ? pullCost(state.cover[move.id]) : null;
@@ -2302,7 +2310,7 @@ function endTurn(board: Board, state: GameState): GameState {
     }
   }
   // Deer breed in proportion to their number. With none left, some still wander in
-  if (next.herd < MOST_DEER) {
+  if (board.grazer && next.herd < MOST_DEER) {
     const births = state.herdBirths + Math.max(1, state.herd) * (hasFawnHunter(board, next.patch) ? 0.5 : 1);
     next.herd += Math.floor(births / breedsAt(board));
     next.herd = Math.min(MOST_DEER, next.herd);
