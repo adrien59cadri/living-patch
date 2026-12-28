@@ -123,9 +123,9 @@ export default function HowToPlayPage() {
             The crowns close a step after {CROWNS_CLOSE_AFTER} turns, and what needs sun goes when it is dark again. In sunny gaps weeds spread twice as fast. From chapter 2 the gaps can be kept open for good, for {GAP_PLAN_COST}.
           </p>
           <p>
-            <strong>Work for the whole map.</strong> A patch past its first chapter can take a dam or a pipe out of the stream to another place, for {OPEN_COST} effort. Fish then come by themselves in
-            every new game there, for good. A patch with a nursery can share it for {SHARE_COST}: a new game next to it gets up to {MOST_STOCK} kinds of its plants as free cards, with {STOCK_PLANTS} plants each.
-            A wildlife corridor for {CORRIDOR_COST} takes a road out of the way: up to {MOST_WALKING} kinds of frogs, turtles, foxes and others then walk to a new game next door. A stream or a corridor can only lead to a place you have played in. Each of these must be learned first, by doing something in a patch. The map says what.
+            <strong>Work for the whole map.</strong> Some places, marked 🔑 on the map, lie on a blocked stream. Past its first chapter, a patch there can open it for {OPEN_COST} effort. Fish then come by themselves in
+            every new game at the other end, for good, so it pays to play such a place first. A patch with a nursery can share it for {SHARE_COST}: a new game next to it gets up to {MOST_STOCK} kinds of its plants as free cards, with {STOCK_PLANTS} plants each.
+            A wildlife corridor for {CORRIDOR_COST} takes a road out of the way: up to {MOST_WALKING} kinds of frogs, turtles, foxes and others then walk to a new game next door. A corridor can only lead to a place you have played in. Each of these must be learned first, by doing something in a patch. The tech tree on the map says what.
             In “Let them come” twice as many species come over from a neighbor, and you see them under “From next door”.
           </p>
           <p>

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useDataset } from '../hooks/useDataset';
 import { usePacksStore } from '../stores/packs';
 import { getCommonName } from '../lib/labels';
-import { CORRIDOR_COST, LONG_RULES, MOST_SEEDS, OPEN_COST, SHARE_COST, canHelp, isOver } from '../lib/game';
+import { CORRIDOR_COST, LONG_RULES, MOST_SEEDS, OPEN_COST, canHelp, isOver } from '../lib/game';
 import type { Help } from '../lib/game';
 import { StartPicker } from '../components/game/StartPicker';
 import { ACTION_STYLE } from '../components/game/actionStyle';
@@ -11,8 +11,9 @@ import { clearLong, madeCorridors, newSeed, openedStreams, readLearned, readLong
 import { connectedTo, crossers, MOST_WALKING, helpFrom, patchesOf, pathsNow, withRiver } from '../lib/patches';
 import type { Patch } from '../lib/patches';
 import { listed } from '../lib/points';
-import { TREE, learnText, learnedIn } from '../lib/tree';
-import type { LearnId, WorldMove } from '../lib/tree';
+import { learnedIn } from '../lib/tree';
+import type { WorldMove } from '../lib/tree';
+import { TechTree } from '../components/game/TechTree';
 import { settingById } from '../lib/settings';
 import { REGIONS } from '../../../pack-tools/lib/vocabulary';
 import type { Way } from '../../../pack-tools/lib/vocabulary';
@@ -78,7 +79,7 @@ function Stream({ path, isBlocked, to, from, names }: { path: Path; isBlocked: b
   return (
     <div className={`rounded-lg p-3 ${isBlocked ? 'bg-amber-50' : 'bg-sky-50'}`}>
       <p>{isBlocked
-        ? <><strong>🚧 {what} {what.endsWith('s') ? 'block' : 'blocks'} the stream.</strong> Once you have played in {to.name}, open it from a long game in {from.name}, from chapter 2 on, for {OPEN_COST} effort. What it lets through in every new game in {to.name}, without a card: {names}.</>
+        ? <><strong>🚧 {what} {what.endsWith('s') ? 'block' : 'blocks'} the stream.</strong> Open it from a long game in {from.name}, from chapter 2 on, for {OPEN_COST} effort. What it lets through in every new game in {to.name}, without a card: {names}.</>
         : <><strong>🐟 You opened the stream.</strong> What it lets through in every new game in {to.name}, without a card: {names}.</>}</p>
       <p className="mt-1 text-xs text-stone-600">{about} <a href={source} target="_blank" rel="noopener noreferrer" className="underline">Source ↗</a></p>
     </div>
@@ -95,33 +96,6 @@ function Road({ what, isJoined, a, b, walkers }: { what: string; isJoined: boole
         : <p><strong>🚗 {what} is in the way.</strong> Once you have played in both places, make a wildlife corridor from a long game in {a.name} or {b.name}, from chapter 2 on, for {CORRIDOR_COST} effort. Then these could walk across: {names}.</p>}
       <p className="mt-1 text-xs text-stone-600">The road is made up. In studies these animals used passages under roads, or fewer of them died where there was one. <a href="https://digitalcommons.usu.edu/wild_facpub/777" target="_blank" rel="noopener noreferrer" className="underline">Why corridors help ↗</a></p>
     </div>
-  );
-}
-
-const PRICE: Record<WorldMove, number> = { share: SHARE_COST, open: OPEN_COST, corridor: CORRIDOR_COST };
-/** What the player can do for the whole map, and what to learn first by doing it in a patch */
-function Tree({ learned, done }: { learned: LearnId[]; done: Record<WorldMove, boolean> }) {
-  return (
-    <section aria-label="Work for the whole map" className="rounded-lg border border-stone-200 bg-white p-4">
-      <h2 className="text-lg font-semibold text-stone-900">Work for the whole map</h2>
-      <p className="mt-1">What you do in one patch teaches you something for all of them. Once learned, it stays learned.</p>
-      <ul className="mt-3 grid gap-3 sm:grid-cols-3">
-        {TREE.map(({ name, icon, first, move, then, gives }) => {
-          const isOpen = first.every(id => learned.includes(id));
-          return (
-            <li key={name} className={`rounded-lg border p-3 ${done[move] ? 'border-emerald-700 bg-emerald-50' : 'border-stone-200'}`}>
-              <h3 className="font-semibold text-stone-900"><span aria-hidden="true">{icon}</span> {name}</h3>
-              <ol className="mt-1 space-y-1">
-                {first.map(id => (
-                  <li key={id} className="flex gap-1.5"><span role="img" aria-label={learned.includes(id) ? 'Learned' : 'Not learned yet'}>{learned.includes(id) ? '✅' : '⬜'}</span><span>{learnText(id)}</span></li>
-                ))}
-                <li className="flex gap-1.5 border-t border-stone-200 pt-1"><span role="img" aria-label={done[move] ? 'Done' : isOpen ? 'You can do this' : 'Locked'}>{done[move] ? '✅' : isOpen ? '🔓' : '🔒'}</span><span><strong>{then}</strong> · {PRICE[move]} effort. {gives}{isOpen && !done[move] && ' Do it from a long game, from chapter 2 on.'}</span></li>
-              </ol>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
   );
 }
 
@@ -219,6 +193,17 @@ export default function MapPage() {
       <p className="text-xs text-stone-600">{path.about}</p>
     </section>
   );
+  /** The blocked streams a place can open for others, and the one that keeps fish out of it */
+  const opensFrom = (id: string) => tracks.filter(p => isBlocked(p) && p.between.includes(id) && p.opens!.to !== id);
+  const blockedTo = (id: string) => tracks.find(p => isBlocked(p) && p.opens!.to === id);
+  const otherEnd = (path: Path, id: string) => deckOf(path.between.find(other => other !== id)!);
+  const streams = tracks.filter(p => p.opens);
+  const openers = [...new Set(streams.map(p => otherEnd(p, p.opens!.to).name))];
+  const where: Record<WorldMove, string> = {
+    share: 'In any long game with a nursery, so from chapter 3 on. It helps the places on the lines next to it.',
+    open: streams.length === 0 ? 'No place on this map has a blocked stream.' : `Only from ${listed(openers, Infinity)}, in a long game from chapter 2 on. 🔑 It leads to ${listed(streams.map(p => deckOf(p.opens!.to).name), Infinity)}, so it pays to open it before you play there.`,
+    corridor: `Only where a road is in the way: ${listed(tracks.filter(p => p.road).map(p => p.between.map(id => deckOf(id).name).join(' ↔ ')), Infinity)}. In a long game, from chapter 2 on.`,
+  };
   const isEmptyAt = (id: string) => !readLong(`${id}/wild`)?.moves.length;
   const isEmpty = isEmptyAt(place.id);
   /** Goes to the game there. With help or a start of its own, a new one begins, so only where nothing would be lost */
@@ -245,7 +230,7 @@ export default function MapPage() {
     <div className="space-y-4 text-sm text-stone-700">
       <div>
         <h1 className="text-2xl font-bold text-stone-800">Map of places</h1>
-        <p className="mt-1">Tap a place to play there, in any order. You care for the land and animals come by themselves{lines.length > 0 && ', also from your other patches along the lines'}. It is drawn like a metro map, so distances are not real.</p>
+        <p className="mt-1">Tap a place to play there. The order is up to you, and some places open the way to others. You care for the land and animals come by themselves{lines.length > 0 && ', also from your other patches along the lines'}. It is drawn like a metro map, so distances are not real.</p>
         {regions.length > 1 ? (
           <div role="group" aria-label="Which map" className="mt-3 flex flex-wrap gap-2">
             {regions.map(region => (
@@ -302,9 +287,13 @@ export default function MapPage() {
                 className="absolute flex w-[6.5rem] -translate-x-1/2 flex-col items-center text-center"
                 style={{ left: `${(100 * x) / width}%`, top: `${(100 * (y - 19)) / height}%` }}
               >
-                <span aria-hidden="true" className={`flex h-10 w-10 items-center justify-center rounded-full border-4 text-lg ${isPicked ? 'border-stone-900' : 'border-stone-500'} ${helps ? 'bg-emerald-200' : 'bg-white'}`}>{iconOf(deck)}</span>
+                <span aria-hidden="true" className={`flex h-10 w-10 items-center justify-center rounded-full border-4 text-lg ${isPicked ? 'border-stone-900' : 'border-stone-500'} ${helps ? 'bg-emerald-200' : 'bg-white'} relative`}>
+                  {iconOf(deck)}
+                  {opensFrom(deck.id).length > 0 && <span className="absolute -right-3 -top-2 rounded-full border border-stone-400 bg-white px-0.5 text-xs">🔑</span>}
+                </span>
                 <span className={`mt-0.5 rounded bg-white px-1 leading-tight ${isPicked ? 'font-bold text-stone-900' : 'font-medium text-stone-800'}`}>{deck.name}</span>
                 <span className="rounded bg-white px-1 text-[0.6875rem] leading-tight text-stone-600">{statusOf(wildOf(patches.get(deck.id)!)).replace(/ · .*/, '')}</span>
+                {opensFrom(deck.id).length > 0 && <span className="sr-only">Can open a blocked stream</span>}
               </button>
             );
           })}
@@ -325,9 +314,11 @@ export default function MapPage() {
             );
           })}
         </div>
-        {tracks.length > 0 && <p className="px-1 pt-1 text-xs text-stone-600">Tap the signs on the lines to see what can cross: {listed([...new Set(tracks.flatMap(p => p.by))].map(by => `${WAY_ICON[by]} ${BY[by]}`), Infinity)}.{tracks.some(isBlocked) && ' 🚧 A blocked stream you can open.'}{tracks.some(p => p.road && !p.by.includes('land')) && ' 🚗 A road in the way of those on foot.'}</p>}
+        {tracks.length > 0 && <p className="px-1 pt-1 text-xs text-stone-600">Tap the signs on the lines to see what can cross: {listed([...new Set(tracks.flatMap(p => p.by))].map(by => `${WAY_ICON[by]} ${BY[by]}`), Infinity)}.{tracks.some(isBlocked) && ' 🚧 A blocked stream. 🔑 The place it can be opened from.'}{tracks.some(p => p.road && !p.by.includes('land')) && ' 🚗 A road in the way of those on foot.'}</p>}
         {tracks.length > 0 && <p className="px-1 pt-1 text-xs text-stone-600"><span aria-hidden="true" className="mr-1 inline-block h-3 w-3 rounded-full border-2 border-stone-500 bg-emerald-200 align-[-2px]" />Green: this patch can help its neighbors.</p>}
       </div>
+
+      {tracks.length > 0 && <TechTree learned={learned} done={done} where={where} />}
 
       {way && between(way, way.between.map(deckOf))}
       {!way && <section ref={choice} aria-label={place.name} className="scroll-mt-16 space-y-3 rounded-lg border border-stone-200 bg-white p-4">
@@ -338,6 +329,16 @@ export default function MapPage() {
         </div>
         {isEmpty && place.starts && <StartPicker starts={place.starts} picked={begins} onPick={setBegins} />}
         <button onClick={() => open(place.id, undefined, isEmpty ? begins : null)} className="w-full rounded-lg bg-emerald-700 px-3 py-2 font-medium text-white hover:bg-emerald-800">{!isEmpty ? 'Go on here' : helpersOf(place).length > 0 ? 'Start alone' : 'Play here'}</button>
+        {(opensFrom(place.id).length > 0 || blockedTo(place.id)) && (
+          <ul aria-label="Streams" className="space-y-2">
+            {opensFrom(place.id).map(p => (
+              <li key={p.opens!.to} className="rounded-lg bg-sky-50 p-3"><strong>🔑 Opens the way to {deckOf(p.opens!.to).name}.</strong> From here you can take away what blocks the stream ({OPEN_COST} effort, from chapter 2). {names(p.opens!.brings)} can then come to every new game there.</li>
+            ))}
+            {[blockedTo(place.id)].flatMap(p => (p ? [p] : [])).map(p => (
+              <li key={p.between.join()} className="rounded-lg bg-amber-50 p-3"><strong>🚧 {p.opens!.what} keep{p.opens!.what.endsWith('s') ? '' : 's'} out {names(p.opens!.brings)}.</strong> Play {otherEnd(p, place.id).name} first and open the stream there, and a new game here starts with more life.</li>
+            ))}
+          </ul>
+        )}
         {connectedTo(place.id, paths, decks).length > 0 && <h3 className="font-semibold text-stone-900">What can come here from its neighbors</h3>}
         <ul className="space-y-2">
           {connectedTo(place.id, paths, decks).map(({ deck, by, about }) => {
@@ -363,8 +364,6 @@ export default function MapPage() {
           })}
         </ul>
       </section>}
-
-      {tracks.length > 0 && <Tree learned={learned} done={done} />}
 
       <section aria-label="Lines" className="space-y-2">
         {lines.map(line => (

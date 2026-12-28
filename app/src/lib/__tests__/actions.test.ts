@@ -28,6 +28,12 @@ describe('what the info says a player can do', () => {
     expect(actionsNow(long, chapter2, ['open'], [], ['fish'])[0]).toMatchObject({ status: 'open', first: [{ id: 'fish', isLearned: true }] });
   });
 
+  it('offers a stream only where one is blocked, and says where it leads', () => {
+    expect(actionsNow(long, start, ['open'])[0].does).toMatch(/Tinicum Marsh and Backyard wood|Backyard wood and Tinicum Marsh/);
+    const marsh = longGameIn(deck('tinicum'), species, symbiosis, 'a')!;
+    expect(actionsNow(marsh, startGame(marsh), WORLD_ACTIONS).map(a => a.id)).toEqual(['share']);
+  });
+
   it('leaves out what a daily patch never offers', () => {
     const { board } = puzzleIn(deck('pennypack'), species, symbiosis, '2027-05-01')!;
     const ids = actionsNow(board, startGame(board), all).map(a => a.id);
