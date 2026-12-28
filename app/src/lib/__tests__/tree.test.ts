@@ -12,7 +12,7 @@ import { TREE, learnedIn, stillToLearn } from '../tree';
 const { species, symbiosis, decks, paths, speciesById } = buildIndexes([basePack]);
 const deckOf = (id: string) => decks.find(d => d.id === id)!;
 const [pennypack, meadow, wood, tinicum] = ['pennypack', 'meadow', 'backyard_wood', 'tinicum'].map(deckOf);
-const board = longGameIn(pennypack, species, symbiosis, 'a')!;
+const board = wildGameIn(pennypack, species, symbiosis, 'a')!;
 const walks = (id: string) => wayOf(speciesById.get(id)!) === 'land';
 /** The Pennypack patch in chapter 2, in which everything of the deck that is dealt thrives */
 const rich = (): GameState => {
@@ -28,8 +28,8 @@ describe('a wildlife corridor', () => {
   it('can be made from either side, once, from chapter 2 on, and is not help for this patch', () => {
     const move: Move = { type: 'corridor', id: 'meadow' };
     expect(board.roads!.map(r => r.to)).not.toContain('tinicum');
-    expect(longGameIn(tinicum, species, symbiosis, 'a')!.roads).toBeUndefined();
-    expect(longGameIn(meadow, species, symbiosis, 'a')!.roads!.map(r => r.to)).toContain('pennypack');
+    expect(wildGameIn(tinicum, species, symbiosis, 'a')!.roads).toBeUndefined();
+    expect(wildGameIn(meadow, species, symbiosis, 'a')!.roads!.map(r => r.to)).toContain('pennypack');
     expect(priceOf(board, startGame(board), move)).toBeNull();
     const joined = play(board, rich(), move);
     expect(joined.effort).toBe(200 - CORRIDOR_COST);
@@ -88,7 +88,7 @@ describe('a wildlife corridor', () => {
   });
 
   it('is kept in the short code', () => {
-    const code = { place: 'pennypack', mode: 'long' as const, seed: 'a', rules: board.rules!, moves: [{ type: 'corridor', id: 'backyard_wood' }] as Move[] };
+    const code = { place: 'pennypack', mode: 'wild' as const, seed: 'a', rules: board.rules!, moves: [{ type: 'corridor', id: 'backyard_wood' }] as Move[] };
     expect(shortCodeIn(shortLogOf(board, startGame(board), code), () => board)).toEqual(code);
   });
 });

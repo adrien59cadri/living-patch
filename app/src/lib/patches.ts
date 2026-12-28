@@ -3,7 +3,7 @@ import type { Way } from '../../../pack-tools/lib/vocabulary';
 import { longGameIn, wildGameIn } from './decks';
 import { MOST_SEEDS, THRIVING_AT, canHelp, countOf, isPlant, linksOf, wayOf } from './game';
 import type { Board, GameState, Help } from './game';
-import { corridorOf } from './gameStorage';
+import { ALONE_SINCE, corridorOf } from './gameStorage';
 import type { LongGame } from './gameStorage';
 import { stateAt, timelineOf } from './timeline';
 
@@ -34,9 +34,12 @@ export function patchOf(deck: Deck, { species, symbiosis }: Data, saved: LongGam
   return line ? { deck, board, state: stateAt(line) } : null;
 }
 
-/** The long games kept in a place: the one with cards, and the one where animals come by themselves */
+/** The games in a place that count for the map: the one where animals come by themselves, and one with cards if it began before those stood alone */
 export const patchesOf = (deck: Deck, data: Data, read: (shelf: string) => LongGame | null, wildFirst = false): Patch[] =>
-  [wildFirst, !wildFirst].flatMap(isWild => patchOf(deck, data, read(isWild ? `${deck.id}/wild` : deck.id), isWild) ?? []);
+  [wildFirst, !wildFirst].flatMap(isWild => {
+    const saved = read(isWild ? `${deck.id}/wild` : deck.id);
+    return (isWild || (saved?.rules ?? 1) < ALONE_SINCE ? patchOf(deck, data, saved, isWild) : null) ?? [];
+  });
 
 /** The places this one is connected to, and how life gets there */
 export const connectedTo = (id: string, paths: Path[], decks: Deck[]): { deck: Deck; by: readonly Way[]; about: string }[] =>

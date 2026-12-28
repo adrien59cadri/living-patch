@@ -53,6 +53,6 @@ export const TREE: Branch[] = [
 export const learnText = (id: LearnId) => LESSONS_LEARNED[id].text;
 /** What this patch shows the player has learned by now */
 export const learnedIn = (board: Board, state: GameState): LearnId[] =>
-  state.long ? (Object.keys(LESSONS_LEARNED) as LearnId[]).filter(id => LESSONS_LEARNED[id].isMet({ board, state })) : [];
+  state.long && !board.standsAlone ? (Object.keys(LESSONS_LEARNED) as LearnId[]).filter(id => LESSONS_LEARNED[id].isMet({ board, state })) : [];
 /** What is still to learn before this can be done for the map */
 export const stillToLearn = (move: WorldMove, learned: LearnId[]): LearnId[] => TREE.find(b => b.move === move)!.first.filter(id => !learned.includes(id));

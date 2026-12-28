@@ -95,7 +95,7 @@ export function ChapterEnd({ board, state, justFinished, onGoOn, connected = [] 
       </div>
       {connected.length > 0 && !!board.chapters && (
         <p className="mx-auto max-w-sm rounded-lg bg-stone-100 p-3">
-          🤝 <strong>This patch can help another now.</strong> What thrives here can come over to a new long game in {connected.join(' or ')}. Go on here first, and you can also collect seed for it. This patch stays as it is.
+          🤝 <strong>This patch can help another now.</strong> What thrives here can come over to a new game in {connected.join(' or ')}. Go on here first, and you can also collect seed for it. This patch stays as it is.
         </p>
       )}
       <p className="text-center text-xs text-stone-600">To play this patch again or get another one, use New game at the top.</p>
