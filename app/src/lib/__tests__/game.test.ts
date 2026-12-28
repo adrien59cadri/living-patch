@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  LONG_RULES,
   AWAY_COST, BITE, COST_PER_STEP, FOOD_EACH, MOST_DEER, NEW_ANIMALS, NEW_PLANTS, ROOM, THRIVING_AT, THRIVING_BONUS, COVER_POINTS, CULL_COST, CULL_SIZE, EFFORT_PER_TURN, FENCE_COST, HELD_BONUS, HERD_BREEDS_AT, INVADERS_ARRIVE, MOST_COVER, PROTECT_COST,
   DRIVES_PEST_OUT, KEYSTONE_LINKS, PEST_BITE, PILLAR_BONUS, PILLAR_LINKS, REGROWS_AFTER, RUNAWAY_AT, SPARED, SETBACK_STRIKES, STARTING_EFFORT, SWAP_COST, TURNS, VOLUNTEER_COST,
   birthsOf, buildBoard, canAdd, countOf, diesNext, roomFor, canDo, chainSteps, costOf, dailySeed, dependOn, eatenNext, isOver, isPlant, isThriving, isUnhunted, strippedNext, lostNext, movesOnNext, nameOf, pestEatenBy, pestOf, pillarsOf, play, plantsAtRisk, priceOf, replay, scoreOf, starsFor, startGame,
@@ -647,8 +648,9 @@ describe('the warning before the end of a turn', () => {
   it.each([['meadow', 'trees took over the meadow'], ['backyard_wood', 'when the gap closed'], ['pennypack', 'by the blight']])('names them in long games in %s too', (place, reason) => {
     const deck = decks.find(d => d.id === place)!;
     const reasons: string[] = [];
-    for (const deal of [longGameIn, wildGameIn]) for (const seed of ['long-p3001', 'slow-p3003', 'slow-gentle-p3002']) {
-      const board = deal(deck, species, symbiosis, seed)!;
+    for (const deal of [longGameIn, wildGameIn]) for (const [seed, rules] of [['long-p3001', LONG_RULES], ['slow-p3003', LONG_RULES], ['slow-gentle-p3002', LONG_RULES], ['slow-gentle-p3002', 21]] as const) {
+      // The audit found it in a gentle game that was dealt differently before rules 22
+      const board = deal(deck, species, symbiosis, seed, rules)!;
       let state = startGame(board);
       while (state.turn < 40) {
         if (isOver(state)) state = play(board, state, { type: 'goOn' });

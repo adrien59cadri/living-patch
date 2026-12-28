@@ -1,5 +1,5 @@
 import { nextMap } from './recordStore';
-import { levelMark } from './level';
+import { LEVEL_IDS, levelMark, levelOf } from './level';
 import type { Level } from './level';
 import { SLOW_SEED } from './slow';
 import type { Help, Move } from './game';
@@ -161,11 +161,21 @@ export function restartLong(place: string) {
 
 export function saveLong(place: string, game: LongGame) {
   const last = readLong(place);
+  if (place.endsWith('/wild') && game.moves.length + (last?.moves.length ?? 0) > 0 && !keptLevel()) write(WORLD_KEY, { ...read(WORLD_KEY), level: worldLevel() ?? levelOf(game.seed) });
   if (last && last.seed !== game.seed) keepForWorld(place, last);
   const games = longGames();
   const previous = games[place];
   const countedFrom = last?.seed === game.seed ? Math.min(previous?.countedFrom ?? 0, game.moves.length) : 0;
   write(LONG_KEY, { ...games, [place]: { ...previous, game, countedFrom: countedFrom || undefined } });
+}
+const keptLevel = () => LEVEL_IDS.find(id => id === read(WORLD_KEY).level);
+/** The one difficulty of the whole world, or null while nothing was begun. Its first patch sets it, and restarting the world clears it */
+export function worldLevel(): Level | null {
+  const kept = keptLevel();
+  if (kept) return kept;
+  // A world from before it was kept has the level all its patches share. When they differ, the next one decides
+  const begun = new Set(startedLong().filter(shelf => shelf.endsWith('/wild')).map(shelf => levelOf(readLong(shelf)!.seed)));
+  return begun.size === 1 ? [...begun][0] : null;
 }
 /** The most wishes that came true in one long game */
 export const readLongBest = (place: string): number => Number(longGames()[place]?.best) || 0;

@@ -4,7 +4,8 @@ import { Link } from 'react-router-dom';
 import { REGIONS } from '../../../../pack-tools/lib/vocabulary';
 import type { Deck, Path, Planned } from '../../types';
 import { canHelp, isOver, totalOf } from '../../lib/game';
-import { restartWorld, startedLong, worldPlaces } from '../../lib/gameStorage';
+import { restartWorld, startedLong, worldLevel, worldPlaces } from '../../lib/gameStorage';
+import { LEVELS } from '../../lib/level';
 import type { Patch } from '../../lib/patches';
 import { mapPath } from '../../lib/playPaths';
 import { listed } from '../../lib/points';
@@ -47,6 +48,7 @@ interface Props {
 
 export function WorldOverview({ decks, patches, planned, paths, opened, addPack, onReset }: Props) {
   const started = new Set(startedLong());
+  const level = worldLevel();
   const maps = [...new Set(decks.map(d => d.region))].map(region => {
     const places = decks.filter(d => d.region === region);
     const begun = places.filter(d => started.has(`${d.id}/wild`));
@@ -64,6 +66,7 @@ export function WorldOverview({ decks, patches, planned, paths, opened, addPack,
         <h1 className="text-2xl font-bold">Your world</h1>
         <p className="mt-1 text-emerald-50">Choose a region to tend a patch or see what connects its neighbors.</p>
         <p className="mt-4"><strong className="text-xl">{maps.reduce((sum, m) => sum + m.points, 0)} points</strong> · from Let them come patches past chapter one</p>
+        {level && <p className="mt-1 text-emerald-50">{LEVELS[level].icon} Difficulty: {LEVELS[level].name}</p>}
       </header>
       <div className="grid gap-4 md:grid-cols-2">
         {maps.map(({ region, places, begun, active, chapters, rivers, future, points }) => (
