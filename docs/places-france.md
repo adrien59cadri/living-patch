@@ -15,6 +15,28 @@ A map of France like the one around Philadelphia. **The map and the first game, 
 
 The lines of the map would be **journeys that animals make**: storks, swallows and ospreys flying north and south, and eels, salmon and lampreys swimming up from the sea.
 
+## Ideas for later
+
+Ideas from December 2026. Nothing here is researched, approved or built, and the facts still need sources.
+
+**New regions**
+
+- **Les Landes**: pine forest on sand, with heath and wet hollows. Possible theme: one kind of tree everywhere, and what a mix would change (fire, storms, pests).
+- **Bassin d'Arcachon**: a tidal bay with seagrass, mudflats, oysters and migrating birds. It would need tides and salt water, like the brackish marsh idea for Pennsylvania.
+- **Écrins** and **Chartreuse** are already in the table above.
+
+**More places around the Loire and Cher**
+
+- **Tronçais**: old oak forest and its ponds. Possible theme: old trees, dead wood and the life at a pond's edge.
+- **Sologne**: ponds, heath, woods and slow rivers. Possible theme: ponds and heath that close in when nobody looks after them.
+
+**Scenarios**, which could be other ways to start a game in a place, or missions in a campaign
+
+- **Bring a farm field back to life**: start from bare or worn-out soil, with hedges, flower strips and grass to win back worms, insects and birds.
+- **The Loire runs low**: too little water in summer. The dry year rule of the beaver pond could be a base.
+- **Damaged river banks**: start with bare, eroding banks. The living bank rule could be a base.
+- **Little life left**: start with very few species, and the goal is variety rather than points.
+
 ## How the Élorn valley plays
 
 - The land is fields between hedges, with a stream. It has no pond and no dam.
