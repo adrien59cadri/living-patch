@@ -1,3 +1,4 @@
+import { SLOW_SEED } from './slow';
 import type { Help, Move } from './game';
 import type { LearnId } from './tree';
 
@@ -89,7 +90,7 @@ export interface LongGame {
   help?: Help;
 }
 /** Another deal of cards. `start` is one of the ways a game can begin in that place (`startOf`) */
-export const newSeed = (start?: string) => `long-${Math.random().toString(36).slice(2, 7)}${start ? `~${start}` : ''}`;
+export const newSeed = (start?: string, isSlow = false) => `${isSlow ? SLOW_SEED : 'long-'}${Math.random().toString(36).slice(2, 7)}${start ? `~${start}` : ''}`;
 const longGames = () => read(LONG_KEY) as Record<string, { game?: LongGame; best?: number }>;
 
 export const readLong = (place: string): LongGame | null => {

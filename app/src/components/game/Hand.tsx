@@ -5,6 +5,7 @@ import type { Board, GameState } from '../../lib/game';
 import { couldCome, handOrder } from '../../lib/ahead';
 import type { OneStep } from '../../lib/ahead';
 import { ACTION_STYLE } from './actionStyle';
+import { ADDS_A_TURN, addsLeft, growsFor, growsIn, waitsFor } from '../../lib/slow';
 import { AheadPanel } from './Ahead';
 import { Photo } from './Photo';
 import { riskWords } from './riskWords';
@@ -16,6 +17,8 @@ function shortReason(board: Board, state: GameState, id: string): string | null 
   if (blocker) return `Pull out ${nameOf(board, blocker.species.id)} first`;
   const [need] = missingFor(board, state, id);
   if (need) {
+    const young = waitsFor(state, need.providers);
+    if (young) return `In ${growsIn(state, young)} turn${growsIn(state, young) === 1 ? '' : 's'}, once ${nameOf(board, young)} is grown`;
     const [first, ...more] = need.providers;
     if (need.isHome && lacksBox(board, state, id)) return `Needs ${nameOf(board, first)} or a nest box`;
     return `Needs ${nameOf(board, first)}${more.length > 0 ? ` or ${more.length} other${more.length === 1 ? '' : 's'}` : ''}`;
@@ -114,6 +117,7 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, onWait, planA
           {onEnd && <button onClick={onEnd} className="whitespace-nowrap rounded-lg bg-stone-800 px-3 py-1.5 text-sm font-medium text-white hover:bg-stone-900">End turn</button>}
         </div>
       </div>
+      {board.isSlow && <p className="mb-1 text-xs text-stone-600"><span aria-hidden="true">🐢 </span>{addsLeft(board, state) > 0 ? <>You can add <strong>{addsLeft(board, state)}</strong> more this turn</> : `You added ${ADDS_A_TURN} this turn. End the turn to add more`}</p>}
       {onEnd && losing > 0 && (
         <p className="text-xs font-semibold text-red-800">
           <span aria-hidden="true">⚠️</span> If you end the turn now, {losing === 1 ? '1 species goes' : `${losing} species go`}
@@ -138,7 +142,8 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, onWait, planA
         {cards.map(id => {
           const playable = canAdd(board, state, id);
           const cost = costOf(board, state, id).total;
-          const tooDear = !playable && canLive(board, state, id);
+          const isFull = !playable && addsLeft(board, state) === 0 && canLive(board, state, id);
+          const tooDear = !playable && !isFull && canLive(board, state, id);
           const name = nameOf(board, id);
           return (
             <li
@@ -155,6 +160,7 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, onWait, planA
                 <span className={`mt-1 text-xs leading-4 text-stone-600 ${riskWords(board, state, id) ? 'line-clamp-5' : 'line-clamp-3'}`}>
                   {wish?.kind === 'bring' && wish.id === id && <span className="font-medium text-amber-800">✨ Your wish. </span>}
                   {board.stock?.includes(id) && <span className="font-medium text-emerald-800">🪴 From your nursery. </span>}
+                  {board.isSlow && !board.needs.has(id) && <span className="font-medium text-emerald-800">🌱 Grown in {growsFor(board.speciesById.get(id)!)} turns. </span>}
                   {helpsGoal(board, state, id) && <span className="font-medium text-emerald-800">🎯 Counts for a goal. </span>}
                   {!!state.water && board.speciesById.get(id)!.builds_dams && damBuilders(board, state) === 0 && <span className="font-medium text-emerald-800">Looks after the dam. </span>}
                   {isKeystone(board, id) && <span className="font-medium text-emerald-800">Keystone. </span>}
@@ -172,10 +178,10 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, onWait, planA
               <button
                 onClick={() => onAdd(id)}
                 disabled={!playable}
-                aria-label={playable ? `Add ${name} for ${cost} effort` : tooDear ? `${name} costs ${cost} effort, you have ${state.effort}` : `${name} can't be added yet`}
+                aria-label={playable ? `Add ${name} for ${cost} effort` : isFull ? `${name} can be added next turn` : tooDear ? `${name} costs ${cost} effort, you have ${state.effort}` : `${name} can't be added yet`}
                 className="mt-1.5 rounded-lg bg-emerald-700 py-2 text-sm font-medium text-white hover:bg-emerald-800 disabled:bg-stone-200 disabled:text-stone-600"
               >
-                {playable ? `Add · ${cost}` : tooDear ? `Costs ${cost}` : 'Not yet'}
+                {playable ? `Add · ${cost}` : isFull ? 'Next turn' : tooDear ? `Costs ${cost}` : 'Not yet'}
               </button>
             </li>
           );

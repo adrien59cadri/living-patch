@@ -1,3 +1,4 @@
+import { ADDS_A_TURN } from '../lib/slow';
 import { useRef, useState } from 'react';
 import { useUserPreferences } from '../hooks/useUserPreferences';
 import { usePacksStore } from '../stores/packs';
@@ -239,6 +240,7 @@ export default function SettingsPage() {
         <div className="space-y-4">
           {([
             ['betaCampaign', 'Campaign: bring the creek back', 'Adds a story to Build a Patch: six missions over one year, in two places that you come back to. Your other games stay as they are.'],
+            ['betaSlow', 'Slower pace', `Adds a choice when you start a new long game or “Let them come”: at most ${ADDS_A_TURN} new species a turn, and plants need some turns to grow before animals can live on them.`],
           ] as const).map(([key, name, about]) => (
             <div key={key} className="flex items-center justify-between gap-4">
               <div className="flex-1">

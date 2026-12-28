@@ -1,6 +1,7 @@
 import { AT_RISK_ROOM, risksOf, HOLES_HOLD, ROOM_TOO_WET, groundNote, hasGround, lacksBox, huntersOf, isUnhunted, setbackOf, DRIVES_PEST_OUT, THRIVING_AT, birthsOf, blockerOf, countOf, dependOn, roomFor, isKeystone, linkSentence, linksOf, linksToBePillar, missingFor, nameOf, pestEatenBy, pestOf, settledBy, unlockedBy, wouldBeHit } from '../../lib/game';
 import { LearnMore } from './LearnMore';
 import { RISK_MEANS, riskWords } from './riskWords';
+import { growsIn } from '../../lib/slow';
 import type { Board, GameState } from '../../lib/game';
 
 /** How many there are, and where that is heading */
@@ -8,6 +9,8 @@ function Numbers({ board, state, id }: { board: Board; state: GameState; id: str
   const births = birthsOf(board, state, id);
   const room = roomFor(board, state, id);
   const isAtRisk = risksOf(board, state, id).length > 0 && room === AT_RISK_ROOM;
+  const young = growsIn(state, id);
+  if (young > 0) return <p>🌱 {countOf(board, state, id)} here, still young. Grown in {young} turn{young === 1 ? '' : 's'}. Until then it doesn’t spread, and no animal comes for it.</p>;
   const isShortOfHoles = !isAtRisk && lacksBox(board, state, id) && room === HOLES_HOLD;
   return (
     <p>

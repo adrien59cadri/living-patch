@@ -14,6 +14,7 @@ import { CopyLog } from './CopyLog';
 import { ChapterGoals } from './ChapterGoals';
 import { ChapterEnd } from './ChapterEnd';
 import { Details } from './Details';
+import { Growing } from './Growing';
 import { Hand } from './Hand';
 import { Nearby } from './Nearby';
 import { Land } from './Land';
@@ -197,6 +198,7 @@ export function Game({ board, goal, shelf, place, mode, connected = [], mission 
       )}
       {!over && <ChapterGoals board={board} state={state} />}
       <WishLine board={board} state={state} onRead={setReading} onSwap={over || watching ? undefined : () => move({ type: 'wish' })} />
+      <Growing board={board} state={state} onRead={setReading} />
       <Nearby board={board} state={state} onRead={setReading} />
       {!over && <fieldset disabled={!!watching} className="min-w-0"><Land board={board} state={state} onMove={move} isConnected={connected.length > 0} world={{ opened: openedStreams(), joined: connected.filter(d => madeCorridors().includes(corridorOf(place, d.id))).map(d => d.id), played: playedPlaces(), learned: readLearned() }} /></fieldset>}
       <div ref={web} className="scroll-mt-28">

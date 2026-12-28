@@ -17,6 +17,7 @@ import { EMPTY_BREAK, MENDED_BREAK, SETBACKS, WATERED_DROUGHT } from './setbacks
 import type { Setback, SetbackId } from './setbacks';
 import type { Fit } from './water';
 import { CROWNS_CLOSE_AFTER, DAPPLED, DEEP_SHADE, GAPS, GIRDLED_FALLS_AFTER, LIGHT, TREES_CUT, isFloorPlant, isShadePlant, lightFit, wantsMoreLight } from './light';
+import { grownOf, growsFor, hasTimeToAdd, isSlowSeed } from './slow';
 import { CLOSES_EVERY, DAILY_CLOSES_EVERY, GROWTH, OPEN, THICKET, VOLES_HOLD, YOUNG_WOODS, atHomeInField, growthFit, isOpenLife, isWoody } from './growth';
 import { MARSH, MEADOW, POND, WATER, WET_HABITATS, afterBreak, atHomeAt, fitAt } from './water';
 import { WISH_KINDS, isInGroup, wishProgress, wishText } from './wishes';
@@ -354,6 +355,8 @@ export interface Board {
   opens?: Deck['opens'];
   /** The roads a wildlife corridor can cross from here. Only in long games */
   roads?: Deck['roads'];
+  /** Being tried out: few cards a turn, and plants take time to grow. See slow.ts */
+  isSlow?: boolean;
   /** The player only plants. Animals come by themselves when the patch suits them */
   animalsCome?: boolean;
   /** The setbacks of a long game, in turn */
@@ -413,6 +416,8 @@ export interface GameState {
   opened?: number;
   /** The turn a tree that was killed standing lets light in */
   opensAt?: number;
+  /** Only at a slower pace: young plants, each with the turn at which it is grown */
+  growing?: Record<string, number>;
   lost: Loss[];
   /** The player has paid to stop the setback */
   isProtected: boolean;
@@ -422,6 +427,8 @@ export interface GameState {
   wished: boolean;
   /** Only in a long game: what is wished for now, and what has been achieved */
   long?: { wish: Wish; wishes: number; weathered: number; strikes: number; lastLoss: number; hasAdded?: boolean;
+    /** Only at a slower pace: cards added this turn */
+    added?: number;
     /** With goals: the chapter being played, the turn it began, and whether its goals are met and the player has not gone on yet */
     chapter?: number; began?: number; isDone?: boolean;
     /** The last turn that ended with an invader here */
@@ -953,6 +960,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     ...(weeds.length > 0 && { startCover: Object.fromEntries(weeds.map(id => [id, 1])) }),
     ...(comers.length > 0 && { comers, neighbors }),
     ...(help && { help, seeds, stock: stock.filter(id => !start.includes(id)) }),
+    ...(isLong && isSlowSeed(seed) && { isSlow: true }),
     ...(isLong && opens && { opens }),
     ...(isLong && roads && { roads }),
     eats,
@@ -1206,6 +1214,8 @@ function nextWish(board: Board, state: GameState, granted: number): Wish {
   }
 }
 
+const listNames = (board: Board, ids: string[]) => ids.map(id => nameOf(board, id)).join(', ').replace(/, ([^,]*)$/, ' and $1');
+
 export function nameOf(board: Board, id: string): string {
   const species = board.speciesById.get(id);
   return species?.short_name ?? getCommonName(species?.common_name ?? id);
@@ -1249,7 +1259,7 @@ export const isUnhunted = (board: Board, patch: string[], id: string): boolean =
   !!board.speciesById.get(id)?.outbreaks && board.hunters.has(id) && !!board.eats.get(id)?.some(p => !board.needs.has(p) && patch.includes(p)) && huntersOf(board, patch, id).length === 0;
 
 /** How many the patch can feed or hold: space for a plant, and food for an animal */
-export function roomFor(board: Board, state: Pick<GameState, 'patch' | 'count' | 'long' | 'water' | 'woody' | 'light'>, id: string): number {
+export function roomFor(board: Board, state: Pick<GameState, 'patch' | 'count' | 'long' | 'water' | 'woody' | 'light' | 'growing'>, id: string): number {
   const most = mostOf(board, state, id);
   const needs = board.needs.get(id);
   if (!needs) return most;
@@ -1257,8 +1267,9 @@ export function roomFor(board: Board, state: Pick<GameState, 'patch' | 'count' |
 }
 
 /** How many there are of all that an animal can eat here */
-function foodFor(board: Board, state: Pick<GameState, 'patch' | 'count'>, id: string): number {
-  const foods = new Set(board.needs.get(id)!.filter(n => n.kind === 'food').flatMap(n => n.providers).filter(p => p !== id && state.patch.includes(p)));
+function foodFor(board: Board, state: Pick<GameState, 'patch' | 'count' | 'growing'>, id: string): number {
+  const here = grownOf(state);
+  const foods = new Set(board.needs.get(id)!.filter(n => n.kind === 'food').flatMap(n => n.providers).filter(p => p !== id && here.includes(p)));
   return [...foods].reduce((sum, p) => sum + countOf(board, state, p), 0);
 }
 
@@ -1266,7 +1277,8 @@ function foodFor(board: Board, state: Pick<GameState, 'patch' | 'count'>, id: st
  * Births this turn, or deaths when negative. Births rise with the number there already, and fall as the
  * room fills up. With more than there is room for, half of those too many are lost.
  */
-export function birthsOf(board: Board, state: Pick<GameState, 'patch' | 'count' | 'long' | 'water' | 'woody' | 'light'>, id: string): number {
+export function birthsOf(board: Board, state: Pick<GameState, 'patch' | 'count' | 'long' | 'water' | 'woody' | 'light' | 'growing'>, id: string): number {
+  if (state.growing?.[id]) return 0;
   const have = countOf(board, state, id);
   if (isUnhunted(board, state.patch, id)) {
     const isBare = !board.eats.get(id)!.some(p => !board.needs.has(p) && state.patch.includes(p) && countOf(board, state, p) > SPARED);
@@ -1341,7 +1353,7 @@ export function unmetNeeds(board: Board, patch: string[], id: string, boxes: str
 
 /** "Can't live without milkweed" says it all; listing other foods as well would mislead */
 export function missingFor(board: Board, state: GameState, id: string): Need[] {
-  const unmet = unmetNeeds(board, state.patch, id, state.long?.boxes);
+  const unmet = unmetNeeds(board, grownOf(state), id, state.long?.boxes);
   const critical = unmet.filter(need => need.kind === 'critical');
   return critical.length > 0 ? critical : unmet;
 }
@@ -1379,7 +1391,7 @@ export function blockerOf(board: Board, state: GameState, id: string): Invader |
 
 /** The patch has what this species needs, whatever it costs. */
 export function canLive(board: Board, state: GameState, id: string): boolean {
-  return !blockerOf(board, state, id) && hasGround(board, state, id) && unmetNeeds(board, state.patch, id, state.long?.boxes).length === 0;
+  return !blockerOf(board, state, id) && hasGround(board, state, id) && unmetNeeds(board, grownOf(state), id, state.long?.boxes).length === 0;
 }
 
 /** The animals waiting nearby: the first in the pile. Only where animals come by themselves */
@@ -1732,6 +1744,7 @@ export function priceOf(board: Board, state: GameState, move: Move): number | nu
 }
 
 export function canDo(board: Board, state: GameState, move: Move): boolean {
+  if (move.type === 'add' && !hasTimeToAdd(board, state)) return false;
   const price = isOver(state) && move.type !== 'goOn' ? null : priceOf(board, state, move);
   return price !== null && price <= state.effort;
 }
@@ -1951,13 +1964,16 @@ function playMove(board: Board, state: GameState, move: Move): GameState {
   if (move.type === 'event') return playEvent(board, state, move.id as EventId);
   if (move.type === 'end') {
     const next = refillRow(board, moveOn(board, state, endTurn(board, state)));
+    if (board.isSlow) next.long = { ...next.long!, added: 0 };
     return keepWishNear(board, next.long?.hasAdded ? { ...next, long: { ...next.long, hasAdded: false } } : next);
   }
   const next: GameState = { ...state, news: [], effort: state.effort - priceOf(board, state, move)! };
   switch (move.type) {
     case 'add': {
       next.patch = [...state.patch, move.id];
-      if (state.long) next.long = { ...state.long, hasAdded: true };
+      if (state.long) next.long = { ...state.long, hasAdded: true, ...(board.isSlow && { added: (state.long.added ?? 0) + 1 }) };
+      // Set before the next card is drawn, as that looks for one that can live on what is grown
+      if (board.isSlow && isPlant(board.speciesById.get(move.id)!)) next.growing = { ...state.growing, [move.id]: state.turn + growsFor(board.speciesById.get(move.id)!) };
       next.count = { ...state.count, [move.id]: Math.min(board.stock?.includes(move.id) ? STOCK_PLANTS : board.needs.has(move.id) ? NEW_ANIMALS : NEW_PLANTS, mostOf(board, state, move.id)) };
       if (isPlant(board.speciesById.get(move.id)!)) {
         next.regrowing = Object.fromEntries(Object.entries(state.regrowing).map(([id, r]) => [id, { ...r, planted: r.planted + 1 }]));
@@ -2184,6 +2200,11 @@ function driveOut(board: Board, state: GameState, setback: Setback): GameState {
 
 function endTurn(board: Board, state: GameState): GameState {
   let next: GameState = { ...state, news: [], turn: state.turn + 1, effort: state.effort + incomeOf(board, state) };
+  if (state.growing) {
+    const [grown, growing] = [true, false].map(isGrown => Object.entries(state.growing!).filter(([id, at]) => at <= next.turn === isGrown && state.patch.includes(id)));
+    next.growing = Object.fromEntries(growing);
+    if (grown.length > 0) next.news = [`${listNames(board, grown.map(([id]) => id))} ${grown.length === 1 ? 'is' : 'are'} grown, and can feed others now.`];
+  }
   const attacked = attackedNext(board, state);
   const eaten = eatenNext(board, state);
   const dies = diesNext(board, state);

@@ -58,6 +58,17 @@ Asked for by a player: more varied starting situations, and a specific goal to r
 
 **The idea**: time passes slower, and what you do takes time to have an effect, perhaps by seasons ([plan](seasons-plan.md), on hold until now).
 
+**Being tried out** (December 2026, "Slower pace" in Settings): 1 and 2 below. Two species a turn; plants take 2 turns to grow, shrubs and vines 3, trees 5, before animals can live on them. The rules are in `app/src/lib/slow.ts`. A simple bot over 45 turns, 25 games each:
+
+| | Species at turn 45 | Turns with more than 2 added | Lost | Effort left at turn 45 |
+|---|---|---|---|---|
+| Let them come | 68 | 3 | 28 | 43 |
+| Let them come, slower | 55 | 0 | 41 | 31 |
+| Long game | 67 | 7 | 7 | 10 |
+| Long game, slower | 63 | 0 | 8 | 15 |
+
+Still open: effort piles up late in either pace, and "Let them come" loses more at the slower one. What to ask players: is each species remembered, and is waiting for a tree fun?
+
 **Proposals to test**, smallest first. Each is a guess:
 1. **Fewer, weightier choices**: one or two plantings a turn, so that each is remembered
 2. **Time to take effect**: a plant is young for some turns before it feeds anything; a tree takes much longer. What is on its way is shown

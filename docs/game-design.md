@@ -178,6 +178,14 @@ The same rules on new land, without a last turn. It is for playing longer with s
 - **In 7 simulated Pennypack games** of 120 turns, beavers dammed the creek in the 4 that had them. In the 3 others a player who built one had 20 to 23 more species and about 250 more points, but 3 to 6 fewer thriving. Spare effort at turn 90 fell in all three, and stayed high at turn 120.
 - **Still not solved**: once the pond is full, effort piles up again (about 280 by turn 120). A large, varied patch is calm. After turn 20 almost nothing runs wild, and effort piles up from turn 80 on. True to life, but it needs new trouble or something to spend on.
 
+## A slower pace (a trial)
+Players of long games said they planted a lot without knowing what. Behind a setting, a new long game can go slower (`lib/slow.ts`):
+- **Two new species a turn**, so that each is a choice
+- **Plants grow first**: 2 turns, 3 for shrubs and vines, 5 for trees. Until then they don't spread, and no animal comes for them. An animal that is already here can live on them, so a loss is never caused by waiting
+- They count for points and goals at once, and hold a bank or make a hedge at once. That is simpler than the truth
+
+The numbers are guesses. What a bot made of them is in the [roadmap](roadmap.md).
+
 ## The campaign (a trial)
 Year 1 of "Bring the creek back" (`campaigns` in the pack, `lib/campaign.ts`, `CampaignPage.tsx`), turned on by `preferences.betaCampaign`.
 
