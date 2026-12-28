@@ -6,9 +6,11 @@ Self-contained work that any agent or person can take. The shared rules are in [
 1. Pull `main`, and take the first task that is **Open**, or the one you were asked for
 2. Make a branch, set the status here to **Taken** with the branch name, and open a draft pull request early, so that nobody does it twice
 3. One task per pull request. Set the status to **Done** with its number in the same pull request
+4. Bring in `main` when it moved, and fix your own conflicts and red checks. Say in the pull request what you checked and what is left to decide. Then take the next task without waiting for the review
 
 | | Task | Kind | Size | Status |
 |---|---|---|---|---|
+| 18 | [Oyster trial](#18-oyster-trial) | Build | Medium | Open, **next** |
 | 4 | [Playable replays](#4-playable-replays) | Build | Medium | Done [#154](https://github.com/adrien59cadri/living-patch/pull/154) |
 | 5 | [Evidence for what animals do](#5-evidence-for-what-animals-do) | Research | Small | Open |
 | 6 | [Habitat in the Life List](#6-habitat-in-the-life-list) | Fix | Small | Open |
@@ -21,10 +23,9 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 14 | [A place without deer](#14-a-place-without-deer) | Build | Large | Done [#151](https://github.com/adrien59cadri/living-patch/pull/151) and [#153](https://github.com/adrien59cadri/living-patch/pull/153) |
 | 15 | [Mussels and their fish in the catalog](#15-mussels-and-their-fish-in-the-catalog) | Data | Small | Open |
 | 16 | [Keeping cats indoors](#16-keeping-cats-indoors) | Research | Small | Open |
-| 17 | [Links between documents](#17-links-between-documents) | Repo | Small | Open |
-| 18 | [Oyster trial](#18-oyster-trial) | Build | Medium | Open, **next** |
+| 17 | [Links between documents](#17-links-between-documents) | Repo | Small | Done [#155](https://github.com/adrien59cadri/living-patch/pull/155) |
 
-**Why this order.** 18 is the next thing to play. The rest can be taken at any time: 9 now that there are fixed games, 5 and 13 before a place with a river.
+**Why this order.** 18 is the next thing to play. Then 9, 5, 13, 7, 6, 16, 11, 12.
 
 **Done:** 1 world overview ([#145](https://github.com/adrien59cadri/living-patch/pull/145)), 2 fixed games ([#150](https://github.com/adrien59cadri/living-patch/pull/150)), 3 mussel river research ([#148](https://github.com/adrien59cadri/living-patch/pull/148)), 8 faster unit tests ([#147](https://github.com/adrien59cadri/living-patch/pull/147)). Numbers are not used again.
 

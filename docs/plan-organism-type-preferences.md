@@ -384,6 +384,6 @@ function getOrganismTypesFromSpecies(species: Species[]): OrganismType[]
 
 ## References
 
-- [Living Patch Settings Architecture](../app/src/store) (if exists)
+- [User preferences](../app/src/stores/userPreferences.tsx)
 - [Species Data Structure](../pack-tools/lib/schema.ts)
 - [Roadmap](roadmap.md)
