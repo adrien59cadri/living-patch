@@ -7,6 +7,7 @@ Use it to check a scenario before building it. Checked December 2026.
 - **[coverage.md](coverage.md)** reviews which Northeast species and links are still missing.
 - **[france.md](france.md)** does the same as this page for restoration in France.
 - **[../places.md](../places.md)** lists restoration projects in the wider region, what each teaches, and which could become a game.
+- [Mussel river](mussel-river.md) tests whether fish passage and clearer water could sustain a new generation of mussels in the lower Schuylkill.
 - [New York Harbor and Long Island](new-york-harbor.md) asks how to tell a stocked oyster reef from one replacing its losses.
 - [Rewilding projects and nature channels](rewilding-europe.md) compares French and European field projects with selected PBS and Planet Wild stories. Use it for scenario ideas and research questions.
 - We keep links, not copies. Prefer a DOI, or the page of a government or university library.
