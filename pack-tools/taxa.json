@@ -14967,6 +14967,11 @@
     },
     {
       "id": "insect_emerald-ash-borer",
+      "only_slowed": {
+        "title": "Jennings and others, 2013: woodpeckers and ash borers",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3857315/",
+        "quote": "suggesting that predation alone may not be a substantial factor in controlling EAB."
+      },
       "common_name": {
         "en": "Emerald Ash Borer",
         "fr": "Agrile du frêne"

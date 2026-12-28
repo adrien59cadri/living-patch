@@ -2679,6 +2679,15 @@
             "mammal_virginia-opossum eats reptile_pond-slider",
             "reptile_rat-snake eats mammal_white-footed-mouse,mammal_meadow-vole"
           ]
+        },
+        {
+          "until_rules": 17,
+          "links": [],
+          "not_yet": [
+            "bird_downy-woodpecker eats insect_emerald-ash-borer",
+            "bird_hairy-woodpecker eats insect_emerald-ash-borer",
+            "bird_white-breasted-nuthatch eats insect_emerald-ash-borer"
+          ]
         }
       ],
       "added": [
@@ -3786,6 +3795,15 @@
             "bird_american-crow eats reptile_northern-map-turtle",
             "reptile_rat-snake eats mammal_white-footed-mouse,mammal_meadow-vole",
             "reptile_black-racer eats mammal_white-footed-mouse,mammal_meadow-vole"
+          ]
+        },
+        {
+          "until_rules": 17,
+          "links": [],
+          "not_yet": [
+            "bird_downy-woodpecker eats insect_emerald-ash-borer",
+            "bird_hairy-woodpecker eats insect_emerald-ash-borer",
+            "bird_white-breasted-nuthatch eats insect_emerald-ash-borer"
           ]
         }
       ],

@@ -62,14 +62,14 @@ A grade is about how a claim was measured, not how well known the organisation i
 | Deer browse some plants first | Supported. Black cherry is in dispute, see above |
 | Brook trout in the valley's deck | **Wrong, fixed**: taken out of the deck. It stays in the regional guide, since it lives in clean streams elsewhere |
 | Only four fish, and few streamside plants | **Fixed**: 18 streamside species added, chosen from the city's surveys [K22] and local iNaturalist records. The net-spinning caddisfly feeds most of the creek |
+| Only the red-bellied woodpecker eats the ash borer | **Fixed**: [downy and hairy woodpecker and white-breasted nuthatch added](https://www.audubon.org/news/birds-have-role-play-confronting-notorious-tree-killing-beetle). In long games birds slow it and can't stop it [K14] |
 | Only birds eat spongy moths | **Wrong, fixed**: white-footed mouse added |
 
 ### Proposed, not done
 1. **Beech leaf disease** as a setback for beech, next to the blight. It is happening in the preserve now.
-2. **More birds on the ash borer** (downy and hairy woodpecker, white-breasted nuthatch) [K13, K24], but birds alone should slow it, not stop it.
-3. **Recovery that lags**: after the herd shrinks, plants lost long ago stay away until someone plants them [K2, K6]. This suits the long game.
-4. **A clean creek as a goal**: brook trout as something to win back at the end of a long creek game, not a card on day one.
-5. **Release beetles** against the hemlock adelgid, as the state does [K16].
+2. **Recovery that lags**: after the herd shrinks, plants lost long ago stay away until someone plants them [K2, K6]. This suits the long game.
+3. **A clean creek as a goal**: brook trout as something to win back at the end of a long creek game, not a card on day one.
+4. **Release beetles** against the hemlock adelgid, as the state does [K16].
 
 ## How far to trust this
 
