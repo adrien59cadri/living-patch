@@ -183,6 +183,8 @@ Add it to `interactions.json`, or add your region to `regions` if the link is al
 
 A deck is a place to play. Add it to `decks` in the pack that has its guide, following `pennypack` in `0-base.json`:
 
+- Set `state` to `development` and give a one-line `missing` description until the player approves `published`. Unplayable ideas go in `planned` with `state: "idea"`.
+
 - `species`: those recorded at that place, with how the list was made (`about`), its `source`, and when it was `checked`.
 - `lands`: the kinds of land, which take turns by day, and the `setbacks` that take turns on each.
 - `grazer`: the animal that multiplies and eats the plants, such as the white-tailed deer.

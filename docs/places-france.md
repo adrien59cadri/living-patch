@@ -1,6 +1,6 @@
 # Places in France
 
-A map of France like the one around Philadelphia. **The map and the first game, the Élorn valley near Brest, are built. "Add the map of France" on the map of places shows them, marked as in progress. Each place on it says "In progress" or "Future idea", and what it would be about. The Loire has its data, and the other four are not researched.** Checked December 2026.
+Add France from the world overview. In Settings, turn on **Show places in development on the map** to try the Élorn valley. A saved patch stays visible. Loire and Cher is an idea until it has a deck.
 
 ## The places
 
