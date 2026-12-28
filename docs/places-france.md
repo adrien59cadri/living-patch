@@ -17,7 +17,7 @@ The lines of the map would be **journeys that animals make**: storks, swallows a
 
 ## Ideas for later
 
-Ideas from December 2026. Nothing here is researched, approved or built, and the facts still need sources.
+Ideas from December 2026. Nothing here is approved or built. What studies say about some of them is in [knowledge/france.md](knowledge/france.md), which also says where we found little.
 
 **New regions**
 
