@@ -1,5 +1,7 @@
 # Fungi Support Implementation Plan
 
+This proposal predates the current catalog. Check [the vocabulary](../pack-tools/lib/vocabulary.ts) and [display tokens](../app/src/lib/designTokens.ts) for existing fungus support before using the remaining ideas.
+
 ## Overview
 
 Add comprehensive fungi support to Living Patch, including UI forms, filters, learn page integration, and hierarchical taxonomy display for the newly added Florida fungi dataset.

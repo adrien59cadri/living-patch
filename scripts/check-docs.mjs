@@ -31,11 +31,36 @@ function headings(lines) {
   return seen;
 }
 
+export function checkTasks(lines) {
+  const rows = new Set();
+  const sections = new Set();
+  const errors = [];
+  for (const line of lines) {
+    const row = /^\|\s*(\d+)\s*\|/.exec(line);
+    const section = /^## (\d+)\. /.exec(line);
+    const seen = section ? sections : rows;
+    const ids = line.startsWith('**Done:**')
+      ? [...line.matchAll(/(?:^|,\s*|\*\*Done:\*\*\s+)(\d+)\s/g)].map(match => match[1])
+      : [row?.[1] ?? section?.[1]];
+    for (const id of ids) {
+      if (!id) continue;
+      if (seen.has(id)) errors.push('Duplicate task ' + id);
+      seen.add(id);
+    }
+  }
+  for (const line of lines) {
+    const id = /^\|\s*(\d+)\s*\|/.exec(line)?.[1];
+    if (id && !sections.has(id)) errors.push('Missing section for task ' + id);
+  }
+  return errors;
+}
+
 export function checkLinks(files) {
   const cache = new Map();
   const errors = [];
   for (const file of files) {
     const lines = linesOf(file);
+    if (resolve(file) === resolve('docs/tasks.md')) errors.push(...checkTasks(lines));
     for (const [index, line] of lines.entries()) {
       const prose = line.replace(/`[^`]*`/g, '');
       for (const [, link] of prose.matchAll(/(?:\]\(\s*|^ {0,3}\[[^\]]+\]:\s*)<?([^\s)>]+)/g)) {
