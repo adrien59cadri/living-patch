@@ -2,7 +2,7 @@ import { test, expect } from './fixtures';
 
 const setUp = (isOn: boolean) => [
   ['living-patch-game-guide', '{"done":true}'],
-  ...(isOn ? [['living-patch-preferences', JSON.stringify({ showThumbnailsInList: false, ecologicalStatusMode: 'all', betaViews: false, betaCampaign: true })]] : []),
+  ...(isOn ? [['living-patch-preferences', JSON.stringify({ showThumbnailsInList: false, ecologicalStatusMode: 'all', betaCampaign: true })]] : []),
 ];
 
 test('the campaign is a trial that is turned on in Settings', async ({ page }) => {

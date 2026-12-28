@@ -125,7 +125,7 @@ export default function HowToPlayPage() {
           <p>
             <strong>Work for the whole map.</strong> A patch past its first chapter can take a dam or a pipe out of the stream to another place, for {OPEN_COST} effort. Fish then come by themselves in
             every new game there, for good. A patch with a nursery can share it for {SHARE_COST}: a new game next to it gets up to {MOST_STOCK} kinds of its plants as free cards, with {STOCK_PLANTS} plants each.
-            A wildlife corridor for {CORRIDOR_COST} takes a road out of the way: up to {MOST_WALKING} kinds of frogs, turtles, foxes and others then walk to a new game next door. Each of these must be learned first, by doing something in a patch. The map says what.
+            A wildlife corridor for {CORRIDOR_COST} takes a road out of the way: up to {MOST_WALKING} kinds of frogs, turtles, foxes and others then walk to a new game next door. A stream or a corridor can only lead to a place you have played in. Each of these must be learned first, by doing something in a patch. The map says what.
             In “Let them come” twice as many species come over from a neighbor, and you see them under “From next door”.
           </p>
           <p>

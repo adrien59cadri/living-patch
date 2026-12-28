@@ -326,15 +326,10 @@ test('a score line can be shown alone in the patch', async ({ page }) => {
   await expect(chain).toHaveAttribute('aria-pressed', 'true');
 });
 
-test('other ways to see the patch are a beta, off until turned on in settings', async ({ page }) => {
+test('the patch can be seen in four ways', async ({ page }) => {
   await page.goto('/#/play');
   await page.getByRole('button', { name: 'Skip' }).click();
   const tabs = page.getByRole('group', { name: 'How to see your patch' });
-  await expect(tabs).toHaveCount(0);
-
-  await page.goto('/#/settings');
-  await page.getByRole('button', { name: 'New ways to see your patch: off' }).click();
-  await page.goto('/#/play');
   await page.getByRole('button', { name: /^Add .* for \d+ effort/ }).first().click();
   for (const [tab, region] of [['Land', 'Your patch as a landscape'], ['Graphs', 'Graphs of your patch'], ['Story', 'Story of your patch'], ['Web', 'Your patch']]) {
     await tabs.getByRole('button', { name: tab }).click();

@@ -9,14 +9,14 @@ import type { Beat, History } from '../../lib/turns';
 import { shapeFor, shapes } from '../../lib/silhouettes';
 import { Photo } from './Photo';
 
-/** Other ways to see a patch, being tried out. Turned on in Settings */
+/** Other ways to see a patch than the web of links */
 export type PatchView = 'web' | 'crowd' | 'lines' | 'story';
 const VIEWS: Record<PatchView, string> = { web: 'Web', crowd: 'Land', lines: 'Graphs', story: 'Story' };
 
 export function ViewTabs({ view, onChange }: { view: PatchView; onChange: (view: PatchView) => void }) {
   return (
     <div>
-    <p className="mb-1 text-xs text-stone-600">See your patch as (beta)</p>
+    <p className="mb-1 text-xs text-stone-600">See your patch as</p>
     <div role="group" aria-label="How to see your patch" className="grid grid-cols-4 gap-1 rounded-lg bg-stone-200 p-1 text-sm">
       {(Object.keys(VIEWS) as PatchView[]).map(id => (
         <button key={id} onClick={() => onChange(id)} aria-pressed={view === id} className={`rounded-md py-1.5 font-medium ${view === id ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-700'}`}>
@@ -208,7 +208,9 @@ function Story({ board, history }: { board: Board; history: History }) {
           <ol className="space-y-2">
             {history.beats.filter(b => b.turn === turn).map((beat, i) => (
               <li key={i} className={`flex items-center gap-3 ${beat.follows ? 'ml-5 border-l-2 border-red-200 pl-3' : ''}`}>
-                <Photo board={board} id={beat.id} className={`rounded-full ring-2 ${TONES[beat.tone]} ${beat.follows ? 'h-9 w-9' : 'h-11 w-11'}`} />
+                {beat.id
+                  ? <Photo board={board} id={beat.id} className={`rounded-full ring-2 ${TONES[beat.tone]} ${beat.follows ? 'h-9 w-9' : 'h-11 w-11'}`} />
+                  : <span aria-hidden="true" className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-stone-100 text-xl ring-2 ${TONES[beat.tone]}`}>{beat.icon}</span>}
                 <p className="text-sm leading-5 text-stone-700"><strong className="block font-semibold text-stone-900">{beat.title}</strong>{beat.why}</p>
               </li>
             ))}
@@ -219,7 +221,7 @@ function Story({ board, history }: { board: Board; history: History }) {
   );
 }
 
-export function BetaView({ view, moves, ...props }: Props & { view: PatchView; moves: Move[] }) {
+export function OtherView({ view, moves, ...props }: Props & { view: PatchView; moves: Move[] }) {
   const { board } = props;
   const history = useMemo(() => historyOf(board, moves), [board, moves]);
   if (view === 'lines') return <Lines {...props} history={history} />;

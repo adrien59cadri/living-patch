@@ -100,7 +100,7 @@ export const HUNT_KEEPS = 2;
 export const VOLUNTEER_COST = 6;
 export const VOLUNTEER_COST_RISES = 3;
 export const MOST_VOLUNTEERS = 3;
-const pullCost = (cover: number) => 1 + cover;
+export const pullCost = (cover: number) => 1 + cover;
 
 const STARTING_PLANTS = 4;
 export const DECK_SIZE = 48;
@@ -1321,12 +1321,15 @@ export function raisedNext(board: Board, state: GameState): string | undefined {
   return raises && withRoom.includes(raises) ? raises : withRoom.sort((a, b) => countOf(board, state, a) - countOf(board, state, b))[0];
 }
 
+/** How the news of work that others do for the player begins. The story of a game is told from it */
+export const HELPERS_DID = { nursery: 'Your nursery planted out', crew: 'Your trained volunteers pulled out', mow_plan: 'A third of the field was mown' } as const;
+
 /** The nursery plants out young ones */
 function raise(board: Board, state: GameState): GameState {
   const id = raisedNext(board, state);
   if (!id) return state;
   const count = Math.min(roomFor(board, state, id), countOf(board, state, id) + NURSERY_GROWS);
-  return { ...state, count: { ...state.count, [id]: count }, news: [...state.news, `Your nursery planted out ${count - countOf(board, state, id)} ${nameOf(board, id)}.`] };
+  return { ...state, count: { ...state.count, [id]: count }, news: [...state.news, `${HELPERS_DID.nursery} ${count - countOf(board, state, id)} ${nameOf(board, id)}.`] };
 }
 
 export function unmetNeeds(board: Board, patch: string[], id: string, boxes: string[] = []): Need[] {
@@ -2070,7 +2073,7 @@ export const isHeldByVoles = (board: Board, state: GameState) => state.woody !==
 function closeIn(board: Board, before: GameState, state: GameState): GameState {
   if (before.long?.hasMowing && before.woody! > 1 && state.turn % CLOSES_EVERY === 0) {
     const woody = before.woody! - 1;
-    return { ...setWoody(board, state, woody), news: [...state.news, `A third of the field was mown. This is now a ${GROWTH[woody].name.toLowerCase()}.`] };
+    return { ...setWoody(board, state, woody), news: [...state.news, `${HELPERS_DID.mow_plan}. This is now a ${GROWTH[woody].name.toLowerCase()}.`] };
   }
   if (closesNext(board, before) === state.turn) {
     const woody = before.woody! + 1;
@@ -2221,7 +2224,7 @@ function endTurn(board: Board, state: GameState): GameState {
   const pulled = state.long?.hasCrew ? board.invaders.find(i => !i.pest && state.cover[i.species.id] > 0)?.species.id : undefined;
   if (pulled) {
     delete next.cover[pulled];
-    next.news = [...next.news, `Your trained volunteers pulled out ${nameOf(board, pulled)}.`];
+    next.news = [...next.news, `${HELPERS_DID.crew} ${nameOf(board, pulled)}.`];
   }
   for (const invader of board.invaders) {
     const { species, pest, targets } = invader;

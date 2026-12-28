@@ -98,7 +98,7 @@ export const readLong = (place: string): LongGame | null => {
 };
 const WORLD_KEY = 'living-patch-game-world-v1';
 /** What is kept for the whole map: streams opened and corridors made by games that are gone, and what the player has learned */
-type World = 'opened' | 'corridors' | 'learned';
+type World = 'opened' | 'corridors' | 'learned' | 'played';
 const worldNow = (what: World): string[] => { const kept = read(WORLD_KEY)[what]; return Array.isArray(kept) ? kept : []; };
 const addToWorld = (what: World, ids: string[]) => {
   const all = new Set([...worldNow(what), ...ids]);
@@ -113,12 +113,15 @@ const corridorsIn = (shelf: string, game: LongGame | null): string[] => (game?.m
 export const openedStreams = (): string[] => [...new Set([...worldNow('opened'), ...Object.keys(longGames()).flatMap(shelf => openedIn(readLong(shelf)))])];
 /** The wildlife corridors, each named by the two places it joins (`corridorOf`). Undoing takes one away too */
 export const madeCorridors = (): string[] => [...new Set([...worldNow('corridors'), ...Object.keys(longGames()).flatMap(shelf => corridorsIn(shelf, readLong(shelf)))])];
+/** The places where a long game was begun, now or before. Nothing leads to a place the player has not seen */
+export const playedPlaces = (): string[] => [...new Set([...worldNow('played'), ...Object.keys(longGames()).filter(shelf => readLong(shelf)?.moves.length).map(placeOf)])];
 /** What the player has learned by doing. It stays learned, whatever becomes of the patch */
 export const readLearned = (): LearnId[] => worldNow('learned') as LearnId[];
 export const saveLearned = (ids: LearnId[]) => addToWorld('learned', ids);
 
 /** The game goes, but what it did for the whole map stays */
 function keepForWorld(place: string, game: LongGame) {
+  if (game.moves.length > 0) addToWorld('played', [placeOf(place)]);
   addToWorld('opened', openedIn(game));
   addToWorld('corridors', corridorsIn(place, game));
 }

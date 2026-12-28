@@ -7,8 +7,6 @@ export interface UserPreferences {
   ecologicalStatusMode: EcologicalStatusMode;
   /** What species names and texts are shown in. The rest of the app is in English */
   speciesLanguage: Language;
-  /** Try other ways to see the patch in the game */
-  betaViews: boolean;
   /** Offer the campaign, which is a trial */
   betaCampaign: boolean;
 }
@@ -17,7 +15,6 @@ export const defaultPreferences: UserPreferences = {
   showThumbnailsInList: false,
   ecologicalStatusMode: 'all',
   speciesLanguage: 'en',
-  betaViews: false,
   betaCampaign: false,
 };
 

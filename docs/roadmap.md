@@ -46,6 +46,29 @@ Asked for by a player: more varied starting situations, and a specific goal to r
 - To check for each: it can be reached from that start, more than one way of playing reaches it, and it is not reached by ending turns. `gameVariety.test.ts` is the place
 - Changes how daily patches are dealt. A day already under way needs to stay as it was
 
+### A slower game, with more depth (idea from a player, December 2026; to think through)
+
+**What was felt**: a long game got easy and busy. With so much in the patch, the player no longer knew well what they were placing, could not remember it all, and played a bit carelessly. That suits a relaxed idle game, which can stay. A second, deeper way to play is wanted.
+
+**What one reported game shows** (Pennypack, let them come, 45 turns):
+- 100 species and 610 points, with 3 species lost and the herd held at 2 for the whole game by a hunt arranged on turn 2
+- From turn 36 to 39 it planted 5 or 6 plants a turn, one point or none for most
+- In the last 10 turns it only ended turns while effort piled up to 39: nothing was left worth buying
+- An invasive plant was pulled once and was no longer a worry
+
+**The idea**: time passes slower, and what you do takes time to have an effect, perhaps by seasons ([plan](seasons-plan.md), on hold until now).
+
+**Proposals to test**, smallest first. Each is a guess:
+1. **Fewer, weightier choices**: one or two plantings a turn, so that each is remembered
+2. **Time to take effect**: a plant is young for some turns before it feeds anything; a tree takes much longer. What is on its way is shown
+3. **A field journal**: what you placed, why, and what it has done since
+4. **Seasons**: the rules already tried in a simulation, rule set 8 of the plan
+5. **Problems that keep coming** late in a game, so that stored effort has a use and care is needed
+
+**What to look at first in the screen**: how much there is to read on one screen, and whether the patch still shows each species once there are 100.
+
+**Cards and actions closer together** (to try as a proof of concept): today the actions are tiles above the patch and the cards a bar at the bottom. One place for everything a turn can spend effort on, say the bottom bar with two tabs or one row holding both.
+
 ### 4. Build a Patch: shape the land (later)
 **The plan is in [land-plan.md](land-plan.md)**: light and water decide what a place is, and both can change.
 
