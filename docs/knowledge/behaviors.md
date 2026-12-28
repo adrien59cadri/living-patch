@@ -1,0 +1,21 @@
+# Evidence for animal behavior
+
+December 2026. The four fields in [taxa](../../pack-tools/taxa.json) cover ten species and eleven decisions. [Grades](README.md#grades) apply to the observation. Keep means retain that capability. Narrow means restrict its targets, circumstances or consequence. None of these sources sets a turn rate or proves a universal effect of adding a predator.
+
+| Field and species | Evidence and limits | Decision |
+|---|---|---|
+| hunts_fawns · eastern coyote | [PA fawn study][pa] A, abstract and Table 2. Coyotes accounted for 36.7% of 49 attributed and unidentified predation events on radio-marked white-tailed fawns across two landscapes. | Narrow to risk to fawns. A share of kills cannot predict herd growth. |
+| hunts_fawns · black bear | [PA][pa] A, same cohort. Bears accounted for 32.7% of those events, with different shares between areas. | Narrow to fawns in season. No fixed subtraction from births. |
+| hunts_fawns · bobcat | [PA][pa] A, discussion. Three fawn deaths within 34 weeks, all in one study area. | Narrow. Evidence of occasional kills, especially weak grounds for treating hunters as interchangeable. |
+| builds_dams · American beaver | [USGS Missouri account](https://pubs.usgs.gov/rp/0133/report.pdf#page=108) C, habitat excerpt. “Dams may be built across small streams.” Deep, fast streams can have bank dens. No builder age or population effect given. | Narrow to suitable channels. Presence alone cannot guarantee pond formation. |
+| eats_seedlings · meadow vole | [USFS proceedings](https://research.fs.usda.gov/treesearch/50741) B, abstract. Of 1,440 oaks planted in northwest Mississippi, 83.7% survived to year seven. Voles accounted for about 79% of **deaths**, including saplings. Nuttall, Shumard and swamp chestnut oak were planted. | Narrow to vulnerable woody recruits. Survival changed here. No Pennsylvania succession rate follows. |
+| outbreaks · meadow vole | [Penn State](https://extension.psu.edu/voles) C, population section. “Extremely high vole densities” reported for voles collectively. No species-specific local count or host loss in that account. | Drop as a calibrated meadow vole trigger pending local counts. Retain the separate feeding evidence. |
+| outbreaks · muskrat | [Forest Service](https://research.fs.usda.gov/feis/species-reviews/onzi) C, Gulf coast “eat-outs” in Olney bulrush. Booms can remove stands. Consumer age unspecified. | Narrow to documented marsh vegetation. Transfer to a northern wetland needs local evidence. |
+| outbreaks · eastern tent caterpillar | [Penn State](https://extension.psu.edu/eastern-tent-caterpillar) C, summary and damage. Spring larvae can strip cherry and apple of new leaves in North America. Healthy trees can recover. | Keep episodic leaf loss. No automatic tree death. |
+| outbreaks · fall cankerworm | [Penn State](https://extension.psu.edu/fall-cankerworm) C, history and hosts. Four major Pennsylvania episodes reported since 1932. Larvae strip leaves of maples and oaks among others. | Keep periodic defoliation. No measured tree population effect here. |
+| outbreaks · redlegged grasshopper | [Wyoming field guide](https://www.uwyo.edu/entomology/grasshoppers/field-guide/mefe.html) C, economic importance. US crop outbreaks damage clover and alfalfa. Damage by age not separated there. | Narrow to supported hosts. No wild meadow loss estimate. |
+| outbreaks · winter moth | [INRAE](https://ephytia.inrae.fr/fr/Contents/view/11737/Hypp-encyclopedie-en-protection-des-plantes-Operophtera-brumata) C, damage and life cycle. Young larvae eat buds, later flowers and leaves, including on apple and cherry. French account, no Élorn site count. | Narrow to spring damage on known hosts. No local frequency or tree mortality estimate. |
+
+[pa]: https://www.pa.gov/content/dam/copapwp-pagov/en/pgc/documents/wildlife/mammals/white-taileddeer/documents/fawn_survival.pdf
+
+The PA comparison measures individual mortality, without a predator removal treatment. To model fewer adult deer, first measure recruitment with and without the pressure, controlling for other causes of death. For outbreaks, separate a population surge from plant damage and subsequent recovery. These are research decisions only. Existing play and saves are unchanged.
