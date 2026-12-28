@@ -1,6 +1,8 @@
 import helper from './helper-game.json' with { type: 'json' };
 import { test, expect } from './fixtures';
 
+/** Every place can be played, without opening it first */
+const ALL_PLACES = () => localStorage.setItem('living-patch-preferences', '{"allPlaces":true}');
 const GAMES = { 'meadow/wild': { game: { seed: 'long-abcde', rules: 15, moves: [{ type: 'end' }] }, best: 3 }, 'tinicum/wild': { game: { seed: 'long-bcdef', rules: 15, moves: [{ type: 'end' }] } } };
 
 test('the map shows what can cross between two places', async ({ page }) => {
@@ -35,6 +37,7 @@ test('the whole map can be started over, after asking', async ({ page }) => {
 });
 
 test('the backyard wood opens to the light', async ({ page }) => {
+  await page.addInitScript(ALL_PLACES);
   await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
   await page.goto('/#/play/world/northeast_pa');
   await page.getByRole('button', { name: /^Backyard wood/ }).click();
@@ -47,6 +50,7 @@ test('the backyard wood opens to the light', async ({ page }) => {
 });
 
 test('an opened stream shows on the map, and its fish wait next door where animals come by themselves', async ({ page }) => {
+  await page.addInitScript(ALL_PLACES);
   await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
   await page.goto('/#/play/world/northeast_pa');
   const sign = page.getByRole('button', { name: /^What can cross between Backyard wood and Pennypack/ });
@@ -98,6 +102,7 @@ test('the map says what to learn first, and a corridor takes the road out of the
 });
 
 test('a tap on a place opens its game, and asks first where a neighbor can help', async ({ page }) => {
+  await page.addInitScript(ALL_PLACES);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
   await page.goto('/#/play/world/northeast_pa');
@@ -136,4 +141,40 @@ test('a new game can begin in a situation of its own, from the map and from New 
   await page.getByRole('radio', { name: 'After a flood' }).check();
   await page.getByRole('button', { name: /New patch/ }).click();
   await expect(page.getByText('Chapter 1: After a flood')).toBeVisible();
+});
+
+test('a map begins with a few places, and what is done in one opens others', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
+  await page.goto('/#/play/world/northeast_pa');
+  await expect(page.getByText(/Pick where to begin: Pennypack Creek valley, Beaver pond or Meadow/)).toBeVisible();
+  await page.getByRole('button', { name: /^Tinicum Marsh/ }).click();
+  const marsh = page.getByRole('region', { name: 'Tinicum Marsh', exact: true });
+  await expect(marsh).toBeInViewport();
+  await expect(marsh.getByText('0 of 3')).toBeVisible();
+  await expect(marsh.getByRole('button', { name: /Play here|Start/ })).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  // Its address leads back to the map
+  await page.goto('/#/play/world/northeast_pa/tinicum');
+  await expect(page).toHaveURL(/northeast_pa$/);
+  // The first move closes the other beginnings, until chapter 1 is done
+  await page.goto('/#/play/world/northeast_pa/pennypack');
+  await expect(page.getByRole('region', { name: 'Places this patch opens' })).toContainText('Meadow: Finish chapter 1');
+  await page.getByRole('button', { name: 'End turn' }).click();
+  await page.goto('/#/play/world/northeast_pa');
+  await expect(page.getByRole('button', { name: /^Meadow/ })).toContainText('Not open yet');
+  await page.goto('/#/play/world');
+  await expect(page.getByText('1 of 5 places started · 4 not open yet')).toBeVisible();
+  // A game past its first chapter, in a world begun under this rule
+  await page.evaluate(games => localStorage.setItem('living-patch-game-long-v1', games), JSON.stringify(helper));
+  await page.goto('/#/play/world/northeast_pa');
+  await page.reload();
+  await expect(page.getByRole('button', { name: /^Meadow/ })).toContainText('Not started yet');
+  await page.getByRole('button', { name: /^Pennypack/ }).click();
+  await expect(page.getByRole('region', { name: 'Places this patch opens' })).toContainText(/Backyard wood: Share a plant nursery/);
+  await page.goto('/#/settings');
+  await page.getByRole('button', { name: 'All places open: off' }).click();
+  await page.goto('/#/play/world/northeast_pa');
+  await expect(page.getByText(/in any order/)).toBeVisible();
+  await expect(page.getByText('Not open yet')).toHaveCount(0);
 });

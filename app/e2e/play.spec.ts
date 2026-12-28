@@ -450,8 +450,9 @@ test('the menu tells single patches from the world, and keeps the way back to it
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   // The old address of the map still works
   await page.goto('/#/play/map');
-  await page.getByRole('button', { name: /^Tinicum Marsh/ }).click();
-  await expect(page.getByRole('heading', { name: 'Tinicum Marsh', level: 1 })).toBeVisible();
+  await page.getByRole('button', { name: /^Pennypack/ }).click();
+  await page.getByRole('button', { name: 'Play here' }).click();
+  await expect(page.getByRole('heading', { name: 'Pennypack Creek valley', level: 1 })).toBeVisible();
   await page.getByRole('button', { name: 'End turn' }).click();
   const up = page.getByRole('navigation', { name: 'Where you are' });
   await up.getByRole('link', { name: 'Eastern Pennsylvania' }).click();
@@ -461,8 +462,8 @@ test('the menu tells single patches from the world, and keeps the way back to it
   await page.getByRole('link', { name: /^Today's patch/ }).click();
   await expect(page.getByText('Turn 1 of 16')).toBeVisible();
   await up.getByRole('link', { name: 'Play' }).click();
-  await page.getByRole('link', { name: 'Go on: Tinicum Marsh, turn 2' }).click();
-  await expect(page).toHaveURL(/#\/play\/world\/northeast_pa\/tinicum$/);
+  await page.getByRole('link', { name: 'Go on: Pennypack Creek valley, turn 2' }).click();
+  await expect(page).toHaveURL(/#\/play\/world\/northeast_pa\/pennypack$/);
 });
 
 test('a long game from before they stood alone goes on counting for the map, and a new one does not', async ({ page }) => {

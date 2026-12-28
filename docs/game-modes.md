@@ -1,6 +1,6 @@
 # Game modes, and how Play is laid out
 
-A plan from December 2026. Steps 1 to 3 are built. A world patch links back to Play, World and its region. It answers two questions: which games belong together, and how the screens show it. The [roadmap](roadmap.md#next) says what comes next.
+A plan from December 2026. Steps 1 to 4 are built. A world patch links back to Play, World and its region. It answers two questions: which games belong together, and how the screens show it. The [roadmap](roadmap.md#next) says what comes next.
 
 ## What was unclear
 
@@ -84,7 +84,7 @@ Each can be shipped by itself.
 1. **The menu and addresses.** `/play` becomes the menu, each mode gets its own page, and the line at the top says where you are. No rule changes
 2. **World overview and resets.** Built, see [restarting](#restarting). Restarting a map clears its Let them come games. A Long game is restarted on its own page
 3. **One mode for the world.** Built, with rules 21: new Long games no longer give or take help, and their world actions are gone. Since rules 22 a whole world also has one difficulty
-4. **Places and maps that open as you go.** Only now, when a world is one kind of game, does the order of places mean something. Test with a bot first
+4. **Places that open as you go.** Built, and tested with a bot ([how](game-design.md)). Whole maps that open are [later](roadmap.md#map-progression)
 5. **Story in the world.** Later: missions as a colored line on the map. Its patches stay apart from yours
 
 **How to judge step 1**: someone new finds Today's patch in one tap, and someone with a world is back in their patch in one tap. That is no more than today.

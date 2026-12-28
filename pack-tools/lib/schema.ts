@@ -19,7 +19,7 @@ import { z } from 'zod';
 import { EVENT_IDS } from './campaign-events.js';
 import { INTERACTION_VERB_KEYS } from './interactions.js';
 import {
-  ANIMAL_PARTS, BEHAVIORS, DIETS, EARLY_STAGES, FORMS, FORM_GROUPS, HABITATS, KEYSTONE_TYPES, LANDS, LIGHTS, PLANT_PARTS, REGIONS, ROLES, SEASONS, SETBACK_IDS, WAYS, keysOf, replacements,
+  ANIMAL_PARTS, BEHAVIORS, DIETS, EARLY_STAGES, FORMS, FORM_GROUPS, HABITATS, KEYSTONE_TYPES, LANDS, LIGHTS, PLANT_PARTS, REGIONS, ROLES, SEASONS, SETBACK_IDS, OPENERS, WAYS, keysOf, replacements,
   type Language,
 } from './vocabulary.js';
 
@@ -351,6 +351,8 @@ export const DeckSchema = z
     starts: z.array(StartSchema).min(1).optional(),
     /** Column and row on the map of places. A drawing like a metro map, so not where it really is */
     map_spot: z.tuple([z.number().int().nonnegative(), z.number().int().nonnegative()]),
+    /** Any one of these opens the place, in the player's patch at `place`. `about` says why, and what is made up. A place without it is one to begin with */
+    waits_for: z.array(z.object({ place: z.string().min(1), what: z.enum(OPENERS), about: z.string().min(1) }).strict()).min(1).optional(),
     /** One entry for each time links changed */
     old_links: z.array(OldLinksSchema).min(1).optional(),
     /** Places next to this one, and the species that come over from them by themselves, without a card. Each needs `arrives` */

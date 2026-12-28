@@ -6,47 +6,15 @@ import { longGameIn, puzzleIn, wildGameIn } from '../../src/lib/decks';
 import { goalsNow } from '../../src/lib/chapters';
 import { levelMark, LEVEL_IDS } from '../../src/lib/level';
 import { shortCodeIn, shortLogOf } from '../../src/lib/debugLog';
-import { canAdd, costOf, isOver, linksOf, LONG_RULES, lostNext, play, priceOf, replay,
-  seededRandom, starsFor, startGame, totalOf, TURNS, unlockedBy } from '../../src/lib/game';
-import type { Board, GameState, Goal, Move } from '../../src/lib/game';
+import { canAdd, isOver, LONG_RULES, lostNext, play, replay, seededRandom, starsFor, startGame, totalOf, TURNS } from '../../src/lib/game';
+import type { Board, Goal, Move } from '../../src/lib/game';
+import { choose, end } from './bot';
+import type { Policy } from './bot';
 
 const { species, symbiosis, decks } = buildIndexes([basePack, francePack]);
 const turns = 60;
 const samples = Number(process.env.SAMPLES ?? 6);
 assert(Number.isInteger(samples) && samples >= 1 && samples <= 28, 'Set SAMPLES to 1–28');
-const end: Move = { type: 'end' };
-type Policy = 'cards' | 'care' | 'noVolunteers' | 'noHunt' | 'randomCare';
-
-// Save for the next priority instead of spending the last effort on a cheap card.
-function choose(b: Board, s: GameState, policy: Policy, random: () => number): Move {
-  const chapter = s.long?.chapter;
-  if (policy !== 'cards') {
-    const priorities: Move[] = [];
-    if (s.volunteers < 2 && s.turn < 8 && policy !== 'noVolunteers') priorities.push({ type: 'volunteer' });
-    if (policy !== 'noHunt') priorities.push({ type: 'hunt' });
-    if (!s.isHunted && s.herd >= 3) priorities.push({ type: 'cull' });
-    priorities.push({ type: 'crew' });
-    if (!s.long?.hasCrew) for (const id of Object.keys(s.cover)) priorities.push({ type: 'pull', id });
-    if (chapter === 4) priorities.push({ type: 'deer_fence' });
-    if (chapter === 4 && s.long?.hasCrew && (s.isHunted || s.long.hasDeerFence)) return end;
-    if (s.light === 0) priorities.push({ type: 'fell' });
-    priorities.push({ type: 'mow_plan' }, { type: 'gap_plan' }, { type: 'mow_part' });
-    if (s.water !== undefined && s.water < 2) priorities.push({ type: 'dam' });
-    priorities.push({ type: 'pond' }, { type: 'nursery' });
-    for (const move of priorities) {
-      const price = priceOf(b, s, move);
-      if (price !== null) return price <= s.effort ? move : end;
-    }
-  }
-  const cards = s.row.filter(id => canAdd(b, s, id));
-  if (!cards.length) return end;
-  const value = (id: string) => (1 + linksOf(b, s.patch, id).length + unlockedBy(b, s, id).length) / Math.max(1, costOf(b, s, id).total);
-  const id = policy === 'cards' || policy === 'randomCare'
-    ? cards[Math.floor(random() * cards.length)]
-    : cards.reduce((a, c) => value(c) > value(a) ? c : a);
-  return { type: 'add', id };
-}
-
 function run(place: string, b: Board, policy: Policy, goal?: Goal) {
   const mode = b.animalsCome ? 'wild' : b.isLong ? 'long' : 'day';
   const random = seededRandom(place + '/' + b.seed);

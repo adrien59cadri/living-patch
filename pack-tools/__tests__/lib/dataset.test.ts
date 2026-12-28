@@ -88,6 +88,17 @@ describe('decks', () => {
     expect(path(['park', 'wood']).join()).toContain('there is no deck wood');
   });
 
+  it('can all be opened, starting from those to begin with', () => {
+    const deck = (id: string, place?: string): Deck => ({
+      id, name: id, near: 'town', region: 'france', about: 'a', source: 'https://example.com', checked: '2026-01-01',
+      lands: [{ land: 'woods', setbacks: ['blight'] }], grazer: 'bird_a', species: ['bird_a'], map_spot: [id.length, 0],
+      ...(place && { waits_for: [{ place, what: 'chapter_2' as const, about: 'a' }] }),
+    });
+    const errors = (...decks: Deck[]) => errorsOf([a, b], [pack('p', 'france', ['bird_a', 'bird_b'], decks)]).filter(e => e.includes('nothing on its map can open it'));
+    expect(errors(deck('park'), deck('woods', 'park'), deck('meadow', 'woods'))).toEqual([]);
+    expect(errors(deck('park'), deck('woods', 'meadow'), deck('meadow', 'woods'))).toHaveLength(2);
+  });
+
   it('are on a line only where a path links each two stops', () => {
     const lines = [{ name: 'L', about: 'a', stops: ['park', 'wood'] }];
     expect(errorsOf([a, b], [{ ...pack('p', 'france', ['bird_a', 'bird_b']), lines }]).join()).toContain('no path links park and wood');
