@@ -1,6 +1,6 @@
 # LivingPatch roadmap
 
-[Shipped](#shipped) · [Experiments](#experiments) · [Next](#next) · [Research](#research) · [Later](#later)
+[Shipped](#shipped) · [Experiments](#experiments) · [Next](#next) · [Simulation priorities](#simulation-priorities) · [Research](#research) · [Later](#later)
 
 December 2026. This page tracks status and open questions. For current behavior see the [simulation guide](simulation.md), [Life List](life-list.md) and [game design](game-design.md). The proposals below carry no delivery dates.
 
@@ -139,6 +139,24 @@ Review the [existing plan](plan-organism-type-preferences.md) against current re
   - *Read first*: a study of gravel added to rivers in Norway and followed for up to 18 years ([Pulg and others 2021](https://doi.org/10.1007/s10750-021-04646-2)) and a [review of many](https://doi.org/10.1186/s13750-019-0162-6). Both sites were down when we tried, and we have only seen search summaries
 - A real Pennypack Creek step: Philadelphia Water plans to take out the Roosevelt dam and build a rock ramp for fish; in design when read ([project page](https://water.phila.gov/projects/p40760/))
 
+## Simulation priorities
+
+Proposed for review after the [P3 simulation audit](https://github.com/adrien59cadri/living-patch/pull/133). The IDs identify proposals. The rows give the suggested order within simulation work, leaving the existing [Next](#next) list in place. Effort estimates are relative. UK research can start alongside replay tools.
+
+| Proposal | Effort | What to try and how to judge it |
+|---|---|---|
+| **P3.1 · Playable replays** | Medium | Let players open a URL or paste a code, step through decisions, inspect population changes and take over in a sandbox. Keep saves and achievements untouched. Export interesting audit runs as repeatable test cases and check that each opens at the expected turn, score and species counts. |
+| **P7 · UK research** | Small | Prepare a separate, sourced research PR for the [UK map candidates](#uk-map-candidates). Identify a distinct restoration decision and a local species list for each promising place before selecting a world. |
+| **P4 · Correctness and explanations** | Medium | Compare warnings with actual losses during succession, gap closure and blight. Explain each dependency loss in the game and debug log. Test whether feeding order should change outcomes. Compare difficulty settings on identical deals and preserve old replays. |
+| **P9 · Regression monitoring** | Medium | Run larger simulations on a schedule outside ordinary PR checks. Compare balance, catalog coverage and runtime against previous releases. Flag dominant strategies and repeatedly unmet goals for review. Check that a flagged game can be replayed before diagnosing an impossible objective. |
+| **P6 · Gameplay balance** | Medium | Compare early, delayed and skipped volunteer hires. Test culling against hunting, review chapter progression by place and try [great works](#great-works-for-a-grown-patch) as a use for surplus effort. Look for multiple viable strategies with different costs now and consequences later. |
+| **P5 · Ecological depth** | Large | Test shared food limits, predator and prey cycles, habitat competition and gradual recovery. Add one interaction at a time, with a scenario showing how [seasons](seasons-plan.md), life stages, pollination, seed dispersal or habitat builders such as beavers and oysters change the outcome. |
+| **P8 · Connected landscapes** | Large | Extend [map progression](#map-progression) and [river restoration](#river-restoration-choices) with downstream effects, refuges, source populations and recolonization through corridors. Try a regional objective where a player can trace a change in one patch back to an action in another. |
+
+Start the replay library with paired examples of cascading extinction and recovery, deer pressure with and without intervention, meadow succession, invasive takeover, predator imbalance, early volunteers, blight and a thriving 60-turn patch. The [simulation guide](simulation.md#a-real-replay-move-by-move) gives a worked example for checking a replay by hand.
+
+**Review question.** Which outcomes should stay stable across releases, and which should deliberately change when a new ecological rule lands? Agree on those expectations before using the P9 reports to judge P6 and P5.
+
 ## Research
 
 ### Catalog coverage
@@ -163,6 +181,16 @@ Keep new interactions sourced and check existing records before adding species. 
 Compare sourced light, soil and moisture requirements before extending the planting guide to gardens. Evaluate how standing dead wood, leaf litter and competing land uses could change establishment. The [land plan](land-plan.md) records the earlier proposals. Check for an effect on planning relative to random play.
 
 Before allowing direct transplants between patches, research viable source populations and collection limits. Investigate seed banks after drainage or dam failure, including which seeds remain viable. Test whether receiving patches benefit too much from existing neighbors before expanding bidirectional help.
+
+### UK map candidates
+
+For P7, build on the [Mossy Earth notes](knowledge/mossy-earth.md) and [European rewilding research](knowledge/rewilding-europe.md). These are questions to investigate. Pennypack remains the current focus.
+
+- **Scottish firths.** Where could native oyster reefs and seagrass beds provide complementary nursery habitat?
+- **Atlantic temperate rainforest.** How does woodland regeneration affect the humid conditions lichens need?
+- **English river catchments.** Where has beaver restoration changed downstream flood peaks? What separate evidence links changes in bank habitat to water vole recovery?
+- **Scottish Highlands.** When does reducing deer pressure allow woodland to reconnect naturally?
+- **Peatlands.** How quickly do water levels, carbon storage and biodiversity respond to rewetting?
 
 ## Later
 

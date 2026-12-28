@@ -6,6 +6,8 @@
   "description": "Ecological literacy tool for NE Pennsylvania species",
   "scripts": {
     "dev": "cd app && npm run dev",
+    "audit:simulation": "tsx app/sim/audit/run.ts",
+    "audit:probes": "tsx app/sim/audit/probes.ts",
     "build:dataset": "node build-dataset.js",
     "build": "npm run build:dataset && cd app && npm run build",
     "preview": "cd app && npm run preview",
