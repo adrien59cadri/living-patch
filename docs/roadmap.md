@@ -123,6 +123,7 @@ Consider additional starts for Backyard wood and Tinicum. Preserve deals already
 - **Which organisms to show**: birds only, plants only and so on, with presets. See the [plan](plan-organism-type-preferences.md), to be checked against today's guides first
 - **More about plants**: whether they cause allergies, and how they spread (seed, runners, pieces), on their pages and as filters
 - **[Great works](late-game.md)** for a grown patch: one lasting purpose for the effort that piles up
+- **Standing without volunteers** (idea from a player): an achievement above "stands on its own". Today the last chapter only asks for quiet turns with no work from the player, and volunteers go on helping. Here they leave too. The problem is weeds: they keep arriving, and few of them have anything here that holds them back. To find out: whether a dense, varied patch with little open ground can keep weeds low, in the game and in sources, or whether the honest answer is that a small patch always needs some care. Then it would ask for fewer volunteers, not none
 
 ## Research
 

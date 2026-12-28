@@ -11,7 +11,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | | Task | Kind | Size | Status |
 |---|---|---|---|---|
 | 19 | [Tidy the documents](#19-tidy-the-documents) | Repo | Medium | Open |
-| 20 | [Take the herd out of game.ts](#20-take-the-herd-out-of-gamets) | Repo | Medium | Open, after 9 |
+| 20 | [Take the herd out of game.ts](#20-take-the-herd-out-of-gamets) | Repo | Medium | Open |
 | 21 | [Sand and floods on the Loire](#21-sand-and-floods-on-the-loire) | Research | Medium | Open |
 | 22 | [How water moves](#22-how-water-moves) | Research and design | Medium | Open |
 | 18 | [Oyster trial](#18-oyster-trial) | Build | Medium | Done [#160](https://github.com/adrien59cadri/living-patch/pull/160) |
@@ -29,7 +29,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 16 | [Keeping cats indoors](#16-keeping-cats-indoors) | Research | Small | Open |
 | 17 | [Links between documents](#17-links-between-documents) | Repo | Small | Done [#155](https://github.com/adrien59cadri/living-patch/pull/155) |
 
-**Order: 9 and 5 (both begun), 22, 19, 20, 21, 13, 7, 6, 16, 11, 12.** 9 comes before 20, so that a slower or different game is noticed. 22 comes early because the player asked for it. 5 and 21 are what the next place is chosen from.
+**Order: 13, 7 and 6 (begun), 22, 19, 20, 21, 16, 11, 12.** 22 comes early because the player asked for it. 5 and 21 are what the next place is chosen from.
 
 **Stop and ask** in the pull request, and go on with the next task, when: a saved game would play differently, a new place would be chosen, a rule rests on a source that does not say it, or a task turns out twice its size.
 
@@ -308,9 +308,10 @@ End with a ranking of the places and the reason for it.
 - what sources say about dams people build for beavers, how they are kept up, how water is let out of a pond without breaking the dam, and how rain, drought and leaks change the level
 - two or three sets of rules, from the smallest change to the fullest, one of them being the idea above
 - a picture of the water for a phone 360 px wide, as a sketch for each state: the level now and how high the dam can hold it, rain or dry weather now and next, a leak and how bad it is, and which way the water is going. Say it in words too, not only by color or movement
+- **stored water for dry years**, an idea from the player: on some patches, the player can build an extra pond ahead of time that feeds the ground in a dry spell. Say which patches suit it and why, how much it holds, how it refills, and what it does beside today's "Dig a pond", the dams and the hedges, which already soften some droughts. Look for a natural way first (beaver ponds, vernal pools, wet ground that holds rain) and a built one second. The [seasons plan](seasons-plan.md) had a first version
 - which other places could use it: the creek's own dam, Tinicum's marsh, and floods on the Loire (task 21)
 
-**Test** each set of rules with a throwaway model, or on a copy of the rules that is not merged. Report how many turns the player waits for water, how often the pond is lost with and without beavers, and whether planning ahead beats acting late.
+**Test** each set of rules with a throwaway model, or on a copy of the rules that is not merged. Report how many turns the player waits for water, how often the pond is lost with and without beavers, and whether planning ahead beats acting late. Compare a dry year with and without stored water, and make sure that building it is not always the right choice.
 
 **Watch out**
 - Seasons are [on hold](seasons-plan.md). Wet and dry spells only
