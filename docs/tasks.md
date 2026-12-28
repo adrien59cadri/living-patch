@@ -22,7 +22,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 14 | [A place without deer](#14-a-place-without-deer) | Build | Large | Open after 2 |
 | 15 | [Mussels and their fish in the catalog](#15-mussels-and-their-fish-in-the-catalog) | Data | Small | Open |
 | 16 | [Keeping cats indoors](#16-keeping-cats-indoors) | Research | Small | Open |
-| 17 | [Links between documents](#17-links-between-documents) | Repo | Small | Open |
+| 17 | [Links between documents](#17-links-between-documents) | Repo | Small | Taken (`repo/document-links`) |
 
 **Why this order.** Start with 2 and 10, side by side: 2 guards every rule change after it, and 10 settles whether the oyster reef can be the next place, now that the [mussel river](knowledge/mussel-river.md#decision) is not ready for a full deck. Then 14 and 4, also side by side. The rest can be taken as they suit. 9 is better after 2.
 
