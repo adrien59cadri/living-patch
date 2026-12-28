@@ -11,17 +11,15 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | | Task | Kind | Size | Status |
 |---|---|---|---|---|
 | 23 | [Weather and dams, a trial](#23-weather-and-dams-a-trial) | Build | Large | Open |
-| 20 | [Take the herd out of game.ts](#20-take-the-herd-out-of-gamets) | Repo | Medium | Open |
 | 21 | [Sand and floods on the Loire](#21-sand-and-floods-on-the-loire) | Research | Medium | Open |
 | 11 | [Sources for the Basque Country](#11-sources-for-the-basque-country) | Research | Small | Open |
 | 12 | [UK research](#12-uk-research) | Research | Small | Open |
-| 16 | [Keeping cats indoors](#16-keeping-cats-indoors) | Research | Small | Open |
 
-**Order** 20, 23, 21, 16, 11, 12. Check draft pull requests for existing claims.
+**Order** 23, 21, 11, 12. Check draft pull requests for existing claims.
 
 **Stop and ask** in the pull request, and go on with the next task, when: a saved game would play differently, a new place would be chosen, a rule rests on a source that does not say it, or a task turns out twice its size.
 
-**Done:** 1 world overview ([#145](https://github.com/adrien59cadri/living-patch/pull/145)), 2 fixed games ([#150](https://github.com/adrien59cadri/living-patch/pull/150)), 3 mussel river research ([#148](https://github.com/adrien59cadri/living-patch/pull/148)), 8 faster unit tests ([#147](https://github.com/adrien59cadri/living-patch/pull/147)), 19 Tidy the documents ([#169](https://github.com/adrien59cadri/living-patch/pull/169)), 22 How water moves ([#168](https://github.com/adrien59cadri/living-patch/pull/168)), 18 Oyster trial ([#160](https://github.com/adrien59cadri/living-patch/pull/160)), 4 Playable replays ([#154](https://github.com/adrien59cadri/living-patch/pull/154)), 5 Evidence for what animals do ([#162](https://github.com/adrien59cadri/living-patch/pull/162)), 6 Habitat in the Life List ([#166](https://github.com/adrien59cadri/living-patch/pull/166)), 7 From a species to the game ([#165](https://github.com/adrien59cadri/living-patch/pull/165)), 9 Scheduled simulation runs ([#161](https://github.com/adrien59cadri/living-patch/pull/161)), 10 New York Harbor species ([#152](https://github.com/adrien59cadri/living-patch/pull/152)), 13 A salmon river in the Northwest ([#163](https://github.com/adrien59cadri/living-patch/pull/163)), 14 A place without deer ([#151](https://github.com/adrien59cadri/living-patch/pull/151) and [#153](https://github.com/adrien59cadri/living-patch/pull/153)), 15 Mussels and their fish in the catalog ([#157](https://github.com/adrien59cadri/living-patch/pull/157)), 17 Links between documents ([#155](https://github.com/adrien59cadri/living-patch/pull/155)). Numbers are not used again.
+**Done:** 1 world overview ([#145](https://github.com/adrien59cadri/living-patch/pull/145)), 2 fixed games ([#150](https://github.com/adrien59cadri/living-patch/pull/150)), 3 mussel river research ([#148](https://github.com/adrien59cadri/living-patch/pull/148)), 8 faster unit tests ([#147](https://github.com/adrien59cadri/living-patch/pull/147)), 19 Tidy the documents ([#169](https://github.com/adrien59cadri/living-patch/pull/169)), 20 Take the herd out of game.ts ([#170](https://github.com/adrien59cadri/living-patch/pull/170)), 22 How water moves ([#168](https://github.com/adrien59cadri/living-patch/pull/168)), 18 Oyster trial ([#160](https://github.com/adrien59cadri/living-patch/pull/160)), 4 Playable replays ([#154](https://github.com/adrien59cadri/living-patch/pull/154)), 5 Evidence for what animals do ([#162](https://github.com/adrien59cadri/living-patch/pull/162)), 6 Habitat in the Life List ([#166](https://github.com/adrien59cadri/living-patch/pull/166)), 7 From a species to the game ([#165](https://github.com/adrien59cadri/living-patch/pull/165)), 9 Scheduled simulation runs ([#161](https://github.com/adrien59cadri/living-patch/pull/161)), 10 New York Harbor species ([#152](https://github.com/adrien59cadri/living-patch/pull/152)), 13 A salmon river in the Northwest ([#163](https://github.com/adrien59cadri/living-patch/pull/163)), 14 A place without deer ([#151](https://github.com/adrien59cadri/living-patch/pull/151) and [#153](https://github.com/adrien59cadri/living-patch/pull/153)), 15 Mussels and their fish in the catalog ([#157](https://github.com/adrien59cadri/living-patch/pull/157)), 16 Keeping cats indoors ([#173](https://github.com/adrien59cadri/living-patch/pull/173)), 17 Links between documents ([#155](https://github.com/adrien59cadri/living-patch/pull/155)). Numbers are not used again.
 
 **Being worked on elsewhere, so leave these files alone where you can**
 
@@ -65,33 +63,6 @@ End with a ranking of the places and the reason for it.
 - An organisation's page about its own project is grade C, however good it sounds
 
 **Done when** a reader can choose one place from it, and every claim has its link.
-
-## 16. Keeping cats indoors
-
-**Goal.** Know what a neighborhood can do about cats, before it becomes an action in the game. The idea and its tone are in the [roadmap](roadmap.md#cats-and-community-action). Research only.
-
-**Build** `docs/knowledge/cats.md`, and one line for it in the [knowledge README](knowledge/README.md):
-- what cats in gardens catch in the eastern United States, by group, with how it was counted
-- what was tried (cats kept in, collars, enclosures, talks with neighbors) and by how much the catch or the birds changed
-- where sources disagree. Fewer animals caught is not yet more birds
-- which species of our decks are hit, using only links with a source
-
-**Watch out**: no harm to a cat is ever an answer here. Leave out what a source only claims about itself.
-
-**Done when** a reader can say what one action would be, what it costs people, and what may be promised for it.
-
-## 20. Take the herd out of game.ts
-
-**Goal.** `game.ts` has more than 2,500 lines, and every rule change touches it. Move one part out and see if that helps.
-
-**Build** `app/src/lib/herd.ts` with growth, room, returns, appetite and what gets eaten. `game.ts` keeps the order of a turn and goes on exporting the same names, so that nothing else changes.
-
-**Watch out**
-- One part only. No renaming, no tidying on the way, no new `LONG_RULES`
-- No circle of imports between the two files
-- Do not refresh the fixed games
-
-**Done when** the [fixed games](simulation.md#fixed-games) pass as they are, `SAMPLES=1 npm run --silent audit:simulation` is the same to the byte, and the pull request says how long the audit took before and after, and which part it would move next, or why none.
 
 ## 21. Sand and floods on the Loire
 

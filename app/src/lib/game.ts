@@ -1,3 +1,6 @@
+import { STARTING_HERD, MOST_DEER, BITE, CULL_SIZE, appetiteOf, biteOf, eatenNext, growHerd, isWalled } from './herd';
+export { STARTING_HERD, MOST_DEER, HERD_EATS, HERD_BREEDS_AT, DAILY_HERD_BREEDS_AT, BITE, CULL_SIZE,
+  HUNT_KEEPS, breedsAt, capacityOf, biteOf, isWalled, appetiteOf, eatenNext } from './herd';
 import { seededRandom } from './random';
 import { INTERACTION_VERBS, wordsOf } from '../../../pack-tools/lib/interactions';
 import type { LinkWords } from '../../../pack-tools/lib/interactions';
@@ -45,20 +48,6 @@ export const LONG_WISH_EFFORT = 5;
 export const INVADERS_ARRIVE = [[2, 4], [7, 9]] as const;
 export const SETBACK_STRIKES = [11, 13] as const;
 
-/** Deer at the start, how often there is one more, and the most the land can hold */
-export const STARTING_HERD = 2;
-export const MOST_DEER = 6;
-/** A herd this big eats from one plant a turn, then two */
-export const HERD_EATS = [3, 5] as const;
-/** Deer breed in proportion to their number: there is one more each time the births add up to this */
-export const HERD_BREEDS_AT = 4;
-/** A daily patch is meant to be casual: its deer breed slower, so there is time to notice them */
-export const DAILY_HERD_BREEDS_AT = 12;
-export const breedsAt = ({ isCalm, deerBreedAt = 1, grazing }: Pick<Board, 'isCalm' | 'deerBreedAt' | 'grazing'>) =>
-  (isCalm ? grazing?.daily_births ?? DAILY_HERD_BREEDS_AT : grazing?.births ?? HERD_BREEDS_AT) * deerBreedAt;
-export const capacityOf = (board: Board) => board.grazing?.capacity ?? MOST_DEER;
-export const biteOf = (board: Board) => board.grazing?.bite ?? BITE;
-
 /** How many there are when a plant or an animal is added, and in the starting stands */
 export const NEW_PLANTS = 4;
 export const NEW_ANIMALS = 2;
@@ -72,8 +61,6 @@ export const ROOM = 12;
 export const ROOM_AWAY = 6;
 /** An animal needs this many of its food to support each one of its own */
 export const FOOD_EACH = 2;
-/** How many the deer, or an invasive plant, take from a plant in one turn */
-export const BITE = 5;
 /** An animal with this many is thriving. More than one full plant can feed, so it takes a varied diet */
 export const THRIVING_AT = 7;
 export const THRIVING_BONUS = 2;
@@ -90,7 +77,6 @@ export const COVER_POINTS = 2;
 export const SWAP_COST = 1;
 export const FENCE_COST = 1;
 export const CULL_COST = 3;
-export const CULL_SIZE = 2;
 export const PROTECT_COST = 3;
 /** This many kinds of bank-holding trees and shrubs make a living bank, which stops any flood */
 export const LIVING_BANK = 3;
@@ -101,7 +87,6 @@ export const WALL_COST = 4;
 export const WALL_TURNS = 4;
 /** A yearly hunt is arranged once. Each turn it takes up to CULL_SIZE deer, until this many are left */
 export const HUNT_COST = 7;
-export const HUNT_KEEPS = 2;
 /** The first group of volunteers, and how much more each next one takes to organise */
 export const VOLUNTEER_COST = 6;
 export const VOLUNTEER_COST_RISES = 3;
@@ -1692,7 +1677,6 @@ export const hasHedges = (board: Board, patch: string[]) => hedgeOf(board, patch
 /** What grows here stops this setback by itself, with nothing built */
 export const isHeldByPlants = (board: Board, patch: string[], id: SetbackId) =>
   (id === 'flood' && hasLivingBank(board, patch)) || ((id === 'runoff' || (id === 'drought' && board.setting.id === 'hedgerows')) && hasHedges(board, patch));
-export const isWalled = (state: GameState) => state.turn < state.wallUntil;
 
 /** The plants the setback would take from this patch, if nothing is done to stop it. */
 export function plantsAtRisk(board: Board, patch: string[], { id, hits, hitsAnimals } = board.setback): string[] {
@@ -1788,19 +1772,6 @@ export function canDo(board: Board, state: GameState, move: Move): boolean {
   if (move.type === 'add' && !hasTimeToAdd(board, state)) return false;
   const price = isOver(state) && move.type !== 'goOn' ? null : priceOf(board, state, move);
   return price !== null && price <= state.effort;
-}
-
-/** How many plants a herd of this size eats each turn. */
-export const appetiteOf = (herd: number, board?: Board) => (board?.grazing?.thresholds ?? HERD_EATS).filter(size => herd >= size).length;
-
-/** The plants deer eat at the end of this turn: those they like best first, then the most recently planted. */
-export function eatenNext(board: Board, state: GameState): string[] {
-  if (isWalled(state) || state.long?.hasDeerFence) return [];
-  return state.patch
-    .filter(id => board.browsed.has(id) && !state.fenced.includes(id))
-    .reverse()
-    .sort((a, b) => Number(board.browsed.get(b)) - Number(board.browsed.get(a)))
-    .slice(0, appetiteOf(state.herd, board));
 }
 
 /**
@@ -2314,17 +2285,7 @@ function endTurn(board: Board, state: GameState): GameState {
       next.regrowing[id] = growth;
     }
   }
-  // Deer breed in proportion to their number. With none left, some still wander in
-  if (board.grazer && next.herd < capacityOf(board)) {
-    // When the herd is absent, immigration fills the same accumulator as births.
-    const growth = state.herd || (board.grazing?.immigration ?? 1);
-    const births = state.herdBirths + growth * (hasFawnHunter(board, next.patch) ? 0.5 : 1);
-    next.herd += Math.floor(births / breedsAt(board));
-    next.herd = Math.min(capacityOf(board), next.herd);
-    next.herdBirths = births % breedsAt(board);
-  }
-
-  if (state.isHunted) next.herd = Math.max(Math.min(next.herd, HUNT_KEEPS), next.herd - CULL_SIZE);
+  growHerd(board, state, next, () => hasFawnHunter(board, next.patch));
   if (isWalled(state) && !isWalled(next)) next.news = [...next.news, 'The brush wall has rotted away.'];
 
   const { setback, strikes } = setbackOf(board, state);
