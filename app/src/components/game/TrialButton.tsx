@@ -1,8 +1,9 @@
+import type { TrialKey } from '../../lib/trials';
 import { useNavigate } from 'react-router-dom';
 import { useUserPreferences } from '../../hooks/useUserPreferences';
 
 export function TrialButton({ trial, to, label = 'Turn it on and play' }: {
-  trial: 'betaReef' | 'betaCampaign' | 'betaWeather' | 'betaSlow';
+  trial: 'betaReef' | TrialKey;
   to?: string;
   label?: string;
 }) {
