@@ -3,23 +3,24 @@
 Self-contained work that any agent or person can take. The shared rules are in [CLAUDE.md](../CLAUDE.md); this page only says what to do. The wider plan is the [roadmap](roadmap.md).
 
 **How to take one**
-1. Pull `main`, and take the first task that is **Open**, or the one you were asked for
-2. Make a branch, set the status here to **Taken** with the branch name, and open a draft pull request early, so that nobody does it twice
-3. One task per pull request. Set the status to **Done** with its number in the same pull request
-4. Bring in `main` when it moved, and fix your own conflicts and red checks. Say in the pull request what you checked and what is left to decide. Then take the next task without waiting for the review
+1. Pull `main`. Check open pull requests, including drafts, and take the first unclaimed **Open** task in order, or the one requested.
+2. Open one draft pull request per task with the task number in its title (for example, `Task 12 — UK research`). That draft is the claim and stays claimed through review.
+3. Leave the task table unchanged in the task pull request. Claude marks the task **Done** with the pull request number after merging.
+4. Bring in changes from `main`, fix conflicts and failing checks, and say what you checked and what remains to decide. Mark the pull request ready and continue without waiting for review.
 
 | | Task | Kind | Size | Status |
 |---|---|---|---|---|
 | 23 | [Weather and dams, a trial](#23-weather-and-dams-a-trial) | Build | Large | Open |
+| 19 | [Tidy the documents](#19-tidy-the-documents) | Repo | Medium | Open |
 | 21 | [Sand and floods on the Loire](#21-sand-and-floods-on-the-loire) | Research | Medium | Open |
 | 11 | [Sources for the Basque Country](#11-sources-for-the-basque-country) | Research | Small | Open |
 | 12 | [UK research](#12-uk-research) | Research | Small | Open |
 
-**Order** 23, 21, 11, 12. Check draft pull requests for existing claims.
+**Order** 23, 19, 21, 11, 12.
 
 **Stop and ask** in the pull request, and go on with the next task, when: a saved game would play differently, a new place would be chosen, a rule rests on a source that does not say it, or a task turns out twice its size.
 
-**Done:** 1 world overview ([#145](https://github.com/adrien59cadri/living-patch/pull/145)), 2 fixed games ([#150](https://github.com/adrien59cadri/living-patch/pull/150)), 3 mussel river research ([#148](https://github.com/adrien59cadri/living-patch/pull/148)), 8 faster unit tests ([#147](https://github.com/adrien59cadri/living-patch/pull/147)), 19 Tidy the documents ([#169](https://github.com/adrien59cadri/living-patch/pull/169)), 20 Take the herd out of game.ts ([#170](https://github.com/adrien59cadri/living-patch/pull/170)), 22 How water moves ([#168](https://github.com/adrien59cadri/living-patch/pull/168)), 18 Oyster trial ([#160](https://github.com/adrien59cadri/living-patch/pull/160)), 4 Playable replays ([#154](https://github.com/adrien59cadri/living-patch/pull/154)), 5 Evidence for what animals do ([#162](https://github.com/adrien59cadri/living-patch/pull/162)), 6 Habitat in the Life List ([#166](https://github.com/adrien59cadri/living-patch/pull/166)), 7 From a species to the game ([#165](https://github.com/adrien59cadri/living-patch/pull/165)), 9 Scheduled simulation runs ([#161](https://github.com/adrien59cadri/living-patch/pull/161)), 10 New York Harbor species ([#152](https://github.com/adrien59cadri/living-patch/pull/152)), 13 A salmon river in the Northwest ([#163](https://github.com/adrien59cadri/living-patch/pull/163)), 14 A place without deer ([#151](https://github.com/adrien59cadri/living-patch/pull/151) and [#153](https://github.com/adrien59cadri/living-patch/pull/153)), 15 Mussels and their fish in the catalog ([#157](https://github.com/adrien59cadri/living-patch/pull/157)), 16 Keeping cats indoors ([#173](https://github.com/adrien59cadri/living-patch/pull/173)), 17 Links between documents ([#155](https://github.com/adrien59cadri/living-patch/pull/155)). Numbers are not used again.
+**Done:** 1 world overview ([#145](https://github.com/adrien59cadri/living-patch/pull/145)), 2 fixed games ([#150](https://github.com/adrien59cadri/living-patch/pull/150)), 3 mussel river research ([#148](https://github.com/adrien59cadri/living-patch/pull/148)), 8 faster unit tests ([#147](https://github.com/adrien59cadri/living-patch/pull/147)), 20 Take the herd out of game.ts ([#170](https://github.com/adrien59cadri/living-patch/pull/170)), 22 How water moves ([#168](https://github.com/adrien59cadri/living-patch/pull/168)), 18 Oyster trial ([#160](https://github.com/adrien59cadri/living-patch/pull/160)), 4 Playable replays ([#154](https://github.com/adrien59cadri/living-patch/pull/154)), 5 Evidence for what animals do ([#162](https://github.com/adrien59cadri/living-patch/pull/162)), 6 Habitat in the Life List ([#166](https://github.com/adrien59cadri/living-patch/pull/166)), 7 From a species to the game ([#165](https://github.com/adrien59cadri/living-patch/pull/165)), 9 Scheduled simulation runs ([#161](https://github.com/adrien59cadri/living-patch/pull/161)), 10 New York Harbor species ([#152](https://github.com/adrien59cadri/living-patch/pull/152)), 13 A salmon river in the Northwest ([#163](https://github.com/adrien59cadri/living-patch/pull/163)), 14 A place without deer ([#151](https://github.com/adrien59cadri/living-patch/pull/151) and [#153](https://github.com/adrien59cadri/living-patch/pull/153)), 15 Mussels and their fish in the catalog ([#157](https://github.com/adrien59cadri/living-patch/pull/157)), 16 Keeping cats indoors ([#173](https://github.com/adrien59cadri/living-patch/pull/173)), 17 Links between documents ([#155](https://github.com/adrien59cadri/living-patch/pull/155)). Numbers are not used again.
 
 **Being worked on elsewhere, so leave these files alone where you can**
 
@@ -63,6 +64,20 @@ End with a ranking of the places and the reason for it.
 - An organisation's page about its own project is grade C, however good it sounds
 
 **Done when** a reader can choose one place from it, and every claim has its link.
+
+## 19. Tidy the documents
+
+**Goal.** A reader finds the next task, the rules of today and old decisions without comparing lists.
+
+**Build**
+- Move to `docs/archive/`: `game-plan.md`, `interventions.md`, `plan-organism-type-preferences.md` and `keystone-plants-ecoregion5.md`. First list in the pull request what in each is not built and not in the roadmap, one line for each idea, and add those that are still worth it to the roadmap
+- Keep: `seasons-plan.md` and `land-plan.md` (on hold, but still the plan), `late-game.md`, `research-notes.md`, `plan-fungi-support.md`
+- Move the text of finished tasks out of this page. The line under "Done" with its pull request is enough
+- Let `check:docs` also fail on a task number used twice, and on a row of this table without its section
+
+**Watch out**: no rule or number changes. When two pages disagree, look in the code which one is right.
+
+**Done when** `npm run check` passes and no page outside the archive describes something built as a plan.
 
 ## 21. Sand and floods on the Loire
 
