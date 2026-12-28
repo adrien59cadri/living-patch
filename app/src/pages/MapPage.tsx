@@ -172,6 +172,10 @@ export default function MapPage() {
   const iconOf = (deck: Deck) => (deck.lands.length > 1 ? '🌳' : settingById(deck.lands[0].land).icon);
   const names = (ids: string[]) => listed(ids.map(id => getCommonName(speciesById.get(id)?.common_name) || id), Infinity);
   const tracks = paths.filter(p => p.between.every(id => here.some(d => d.id === id)));
+  // A river runs where fish can swim across, or could once a dam or pipe is out of the way
+  const rivers = tracks.filter(p => p.opens || p.by.includes('stream'));
+  const blockedRivers = rivers.filter(p => p.opens);
+  const reconnected = blockedRivers.filter(p => !isBlocked(p)).length;
   const started = [...new Set(startedLong().map(shelf => shelf.replace('/wild', '')))].flatMap(id => decks.find(d => d.id === id)?.name ?? []);
   /** Both directions of one way: what could cross, and what the player's patches would send now */
   const between = (path: Path, [a, b]: Deck[]) => (
@@ -250,8 +254,16 @@ export default function MapPage() {
       </div>
 
       <div className="rounded-lg border border-stone-200 bg-white p-2">
+        {blockedRivers.length > 0 && (
+          <p className="px-1 pb-1 text-xs font-medium text-sky-900"><span aria-hidden="true">{reconnected === blockedRivers.length ? '🏅' : '🌊'} </span>{reconnected === blockedRivers.length ? 'Every river runs free' : `Rivers reconnected: ${reconnected} of ${blockedRivers.length}`}</p>
+        )}
         <div className="relative mx-auto" style={{ maxWidth: width * 1.5, aspectRatio: `${width} / ${height}` }}>
           <svg viewBox={`0 0 ${width} ${height}`} aria-hidden="true" className="absolute inset-0 h-full w-full">
+            {/* The water, under the lines. Broken where something blocks it */}
+            {rivers.map(path => {
+              const [from, to] = path.between.map(id => at(deckOf(id)));
+              return <path key={path.between.join()} data-river={isBlocked(path) ? 'blocked' : 'open'} d={`M${from.x} ${from.y} ${trackOf(from, to)}`} fill="none" stroke="#7dd3fc" strokeWidth={22} strokeOpacity={isBlocked(path) ? 0.75 : 0.6} strokeLinejoin="round" strokeLinecap={isBlocked(path) ? 'butt' : 'round'} strokeDasharray={isBlocked(path) ? '7 9' : undefined} />;
+            })}
             {lines.map(line => {
               const beside = (lines.indexOf(line) - (lines.length - 1) / 2) * BESIDE;
               const stops = line.stops.map(id => at(deckOf(id)));
@@ -314,7 +326,7 @@ export default function MapPage() {
             );
           })}
         </div>
-        {tracks.length > 0 && <p className="px-1 pt-1 text-xs text-stone-600">Tap the signs on the lines to see what can cross: {listed([...new Set(tracks.flatMap(p => p.by))].map(by => `${WAY_ICON[by]} ${BY[by]}`), Infinity)}.{tracks.some(isBlocked) && ' 🚧 A blocked stream. 🔑 The place it can be opened from.'}{tracks.some(p => p.road && !p.by.includes('land')) && ' 🚗 A road in the way of those on foot.'}</p>}
+        {tracks.length > 0 && <p className="px-1 pt-1 text-xs text-stone-600">Tap the signs on the lines to see what can cross: {listed([...new Set(tracks.flatMap(p => p.by))].map(by => `${WAY_ICON[by]} ${BY[by]}`), Infinity)}.{tracks.some(isBlocked) && ' 🚧 A blocked stream. 🔑 The place it can be opened from.'}{rivers.length > 0 && ' Blue: water, dashed where something blocks it.'}{tracks.some(p => p.road && !p.by.includes('land')) && ' 🚗 A road in the way of those on foot.'}</p>}
         {tracks.length > 0 && <p className="px-1 pt-1 text-xs text-stone-600"><span aria-hidden="true" className="mr-1 inline-block h-3 w-3 rounded-full border-2 border-stone-500 bg-emerald-200 align-[-2px]" />Green: this patch can help its neighbors.</p>}
       </div>
 

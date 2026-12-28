@@ -60,6 +60,8 @@ test('an opened stream shows on the map, and its fish wait next door where anima
   });
   await page.reload();
   await expect(sign).not.toHaveAccessibleName(/stream blocked/);
+  await expect(page.getByText('Rivers reconnected: 1 of 2')).toBeVisible();
+  await expect(page.locator('[data-river="blocked"]')).toHaveCount(1);
   await page.goto('/#/play');
   const nearby = page.getByRole('region', { name: 'Nearby' });
   await expect(nearby.getByRole('button', { name: /American Eel/ })).toBeVisible();
