@@ -429,7 +429,7 @@ Players should always know why they did well or badly, but only after the fact. 
 - **After every move**: a box under the score lists each gain and loss with its reason, such as "Food chain: Cattail → Muskrat → Mink" or "White Oak was eaten by deer". The lines always add up to the change in score, which `points.test.ts` checks.
 - **A move without points says what it was good for**, such as the animals a plant lets in.
 - **When species are lost**: the box says how many and sums up what caused what, such as "Little Bluestem was eaten by deer → Grasshopper and House Wren left". Below that, and each animal names what it depended on: "Vole left: Oak was its last food here". A player once blamed pulling out a plant for a chain of losses that ending the turn had caused.
-- **Before a loss**: each danger says how many animals would leave with the plants it takes, a line above the cards says how many species go if the turn ends now, and tapping a species says who depends on it. Losses are announced in full. What a move would earn is not.
+- **Before a loss**: each danger says how many animals would leave with the plants it takes, a line above the cards says how many species go if the turn ends now and opens to say why, and tapping a species says who depends on it. Losses are announced in full. What a move would earn is not.
 - **At any time**: the game log, with the score by source and every turn so far. It can be copied.
 - **At the end**: the same table next to the best game found, what that game reached, and one tip about what cost the most. Not how it was done, so there is a reason to try again.
 

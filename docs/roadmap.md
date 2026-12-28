@@ -92,6 +92,10 @@ Year one is playable. The longer arc below is a proposal.
 
 ## Next
 
+### Game modes and the Play menu
+
+Make the world one mode (Let them come), and Today's patch, Practice and Long games single patches that stand alone. `/play` becomes a menu that shows it. See the [proposal](game-modes.md), with steps and open questions.
+
 ### Connect Explore and Play
 
 Show where a species can appear in the game on its detail page. Distinguish membership in a deck from presence in the current deal.
@@ -147,7 +151,7 @@ Proposed for review after the [P3 simulation audit](https://github.com/adrien59c
 |---|---|---|
 | **P3.1 · Playable replays** | Medium | Let players open a URL or paste a code, step through decisions, inspect population changes and take over in a sandbox. Keep saves and achievements untouched. Export interesting audit runs as repeatable test cases and check that each opens at the expected turn, score and species counts. |
 | **P7 · UK research** | Small | Prepare a separate, sourced research PR for the [UK map candidates](#uk-map-candidates). Identify a distinct restoration decision and a local species list for each promising place before selecting a world. |
-| **P4 · Correctness and explanations** | Medium | Compare warnings with actual losses during succession, gap closure and blight. Explain each dependency loss in the game and debug log. Test whether feeding order should change outcomes. Compare difficulty settings on identical deals and preserve old replays. |
+| **P4 · Correctness and explanations** | Medium | Warnings now match actual losses and say why (done). Explain each dependency loss in the debug log. Test whether feeding order should change outcomes. Compare difficulty settings on identical deals and preserve old replays. |
 | **P9 · Regression monitoring** | Medium | Run larger simulations on a schedule outside ordinary PR checks. Compare balance, catalog coverage and runtime against previous releases. Flag dominant strategies and repeatedly unmet goals for review. Check that a flagged game can be replayed before diagnosing an impossible objective. |
 | **P6 · Gameplay balance** | Medium | Compare early, delayed and skipped volunteer hires. Test culling against hunting, review chapter progression by place and try [great works](#great-works-for-a-grown-patch) as a use for surplus effort. Look for multiple viable strategies with different costs now and consequences later. |
 | **P5 · Ecological depth** | Large | Test shared food limits, predator and prey cycles, habitat competition and gradual recovery. Add one interaction at a time, with a scenario showing how [seasons](seasons-plan.md), life stages, pollination, seed dispersal or habitat builders such as beavers and oysters change the outcome. |
