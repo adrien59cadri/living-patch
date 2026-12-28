@@ -24,6 +24,7 @@ export function useDataset() {
       decks: indexes.decks,
       paths: indexes.paths,
       lines: indexes.lines,
+      planned: indexes.planned,
       campaigns: indexes.campaigns,
     };
   }, [loadedPacks, speciesLanguage]);

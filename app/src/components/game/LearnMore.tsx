@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { LESSONS } from '../../lib/lessons';
 import type { LessonId } from '../../lib/lessons';
@@ -11,10 +12,12 @@ interface Props {
   species?: Species;
   /** Shows the title instead of only the icon */
   labelled?: boolean;
+  /** Shown under the game's rule */
+  children?: ReactNode;
 }
 
 /** A quiet icon that opens what is real behind this part of the game, and what is made up. */
-export function LearnMore({ lesson, species, labelled = false }: Props) {
+export function LearnMore({ lesson, species, labelled = false, children }: Props) {
   const [open, setOpen] = useState(false);
   const { title } = LESSONS[lesson];
   const name = species && getCommonName(species.common_name);
@@ -35,12 +38,12 @@ export function LearnMore({ lesson, species, labelled = false }: Props) {
           </svg>
         )}
       </button>
-      {open && <LessonSheet lesson={lesson} species={species} onClose={() => setOpen(false)} />}
+      {open && <LessonSheet lesson={lesson} species={species} onClose={() => setOpen(false)}>{children}</LessonSheet>}
     </>
   );
 }
 
-function LessonSheet({ lesson, species, onClose }: { lesson: LessonId; species?: Species; onClose: () => void }) {
+function LessonSheet({ lesson, species, onClose, children }: { lesson: LessonId; species?: Species; onClose: () => void; children?: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const { icon, title, real, game, sources } = LESSONS[lesson];
 
@@ -72,6 +75,7 @@ function LessonSheet({ lesson, species, onClose }: { lesson: LessonId; species?:
         <ul className="list-disc space-y-1.5 pl-5">{real.map(fact => <li key={fact}>{fact}</li>)}</ul>
         <h3 className="font-semibold text-stone-900">In the game</h3>
         <p>{game}</p>
+        {children}
         {sources.length > 0 && (
           <p className="text-xs leading-5 text-stone-600">
             Sources: {sources.map(({ title: name, url }, i) => (

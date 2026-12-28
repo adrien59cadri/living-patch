@@ -2,7 +2,7 @@ import type { BundledPack, PackMetadata } from '../../../pack-tools/lib/schema';
 import { categoryOf } from '../../../pack-tools/lib/interactions';
 import type { Language } from '../../../pack-tools/lib/vocabulary';
 import { localizePack, type LocalPack } from './localize';
-import type { Campaign, Deck, Line, Path, Occurrence, Relation, Species, Symbiosis, Taxon } from '../types';
+import type { Campaign, Deck, Line, Path, Occurrence, Planned, Relation, Species, Symbiosis, Taxon } from '../types';
 
 /** Entry in manifest.json — metadata + counts, no species data. */
 export interface PackManifestEntry extends PackMetadata {
@@ -32,6 +32,8 @@ export interface DatasetIndexes {
   paths: Path[];
   /** Stories told by places one after another */
   lines: Line[];
+  /** Places that are not a game yet */
+  planned: Planned[];
   /** Missions one after another, in several places */
   campaigns: Campaign[];
 }
@@ -146,6 +148,7 @@ export function buildIndexes(loaded: LoadedPack[], language: Language = 'en'): D
     decks: decks.map(d => ({ ...d, ...(opensFrom(d.id).length > 0 && { opens: opensFrom(d.id) }), ...(roadsFrom(d.id).length > 0 && { roads: roadsFrom(d.id) }) })),
     paths,
     lines: packs.flatMap(p => p.data.lines ?? []),
+    planned: packs.flatMap(p => p.data.planned),
     campaigns: packs.flatMap(p => p.data.campaigns ?? []),
   };
 }

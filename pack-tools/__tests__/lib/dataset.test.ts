@@ -17,7 +17,7 @@ const pack = (id: string, region: Region, species: (string | GuideSpecies)[], de
     schemaVersion: '3.0.0', description: 'd', status: 'published',
   },
   guides: [{ region, species: species.map(s => (typeof s === 'string' ? { id: s } : s)), taxonomic_groups: [], relations: [] }],
-  decks, paths: [], lines: [], campaigns: [],
+  decks, paths: [], lines: [], planned: [], campaigns: [],
 });
 const eats = (source: string, target: string, regions: Region[] = ['france']): Interaction => ({
   verb: 'eats', source, targets: [target], regions, strength: 'important', notes: 'n',

@@ -21,7 +21,7 @@ function pack(id: string, region: Interaction['regions'][number], status: 'i' | 
       ],
       taxonomic_groups: [],
       interactions: [{ verb: 'raises_young_on', source: 'insect_moth', targets: ['plant_vine'], regions: [region], strength: 'critical', notes: 'n' }],
-      relations: [], decks: [], paths: [], lines: [], campaigns: [],
+      relations: [], decks: [], paths: [], lines: [], planned: [], campaigns: [],
     },
   };
 }

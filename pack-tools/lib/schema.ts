@@ -123,6 +123,10 @@ export const TaxonSchema = z
     short_name: TextSchema.optional(),
     /** A tree or shrub whose roots hold a stream bank. In the game, a few kinds together stop a flood */
     holds_banks: z.boolean().optional(),
+    /** A tree or shrub of country hedges. In the game, enough kinds join up the hedges, which stops muddy runoff. From the lists in "Le bocage" (Eau & Rivières de Bretagne) and "Le bocage en Bretagne" (2018), plus holly, gorse and broom from the sheet on hedge species, all on bretagne-environnement.fr */
+    makes_hedge: z.literal(true).optional(),
+    /** The source that says it lives or lays its eggs in clean gravel. In the game, mud washed into the stream drives it out */
+    clean_gravel: EvidenceSchema.optional(),
     /** An animal that dams streams. In the game, enough of them wet the ground */
     builds_dams: z.literal(true).optional(),
     /** Eats deer fawns: with one here the game's herd grows more slowly */
@@ -317,13 +321,13 @@ export const StartSchema = z
 export const DeckSchema = z
   .object({
     id: z.string().regex(PACK_ID_PATTERN),
-    name: z.string().min(1),
+    name: TextSchema,
     /** Where that is, for people who don't know it: "near Philadelphia" */
-    near: z.string().min(1),
+    near: TextSchema,
     /** The guide it is chosen from */
     region: RegionSchema,
     /** How the list was made, where from, and when */
-    about: z.string().min(1),
+    about: TextSchema,
     source: z.string().url(),
     checked: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     /** The kinds of land, which take turns by day, and the setbacks that take turns on each */
@@ -406,6 +410,11 @@ export const CampaignSchema = z
   .object({ id: z.string().regex(PACK_ID_PATTERN), name: z.string().min(1), about: z.string().min(1), steps: z.array(CampaignStepSchema).min(1), end: z.string().min(1) })
   .strict();
 
+/** A place that is not a game yet, so the map can show what is planned */
+export const PlannedPlaceSchema = z
+  .object({ name: TextSchema, icon: z.string().min(1), region: RegionSchema, map_spot: z.tuple([z.number().int().nonnegative(), z.number().int().nonnegative()]) })
+  .strict();
+
 export const PackMetadataSchema = z
   .object({
     id: z.string().regex(PACK_ID_PATTERN, 'Pack ID must contain only lowercase letters, numbers, hyphens, and underscores'),
@@ -426,6 +435,7 @@ export const PackSchema = z
     decks: z.array(DeckSchema).default([]),
     paths: z.array(PathSchema).default([]),
     lines: z.array(LineSchema).default([]),
+    planned: z.array(PlannedPlaceSchema).default([]),
     campaigns: z.array(CampaignSchema).default([]),
   })
   .strict();
@@ -450,6 +460,7 @@ export type Relation = z.infer<typeof RelationSchema>;
 export type Deck = z.infer<typeof DeckSchema>;
 export type Path = z.infer<typeof PathSchema>;
 export type Campaign = z.infer<typeof CampaignSchema>;
+export type PlannedPlace = z.infer<typeof PlannedPlaceSchema>;
 export type Line = z.infer<typeof LineSchema>;
 export type PackMetadata = z.infer<typeof PackMetadataSchema>;
 export type Pack = z.infer<typeof PackSchema>;
@@ -473,6 +484,7 @@ export interface BundledPack {
     decks: Deck[];
     paths: Path[];
     lines: Line[];
+    planned: PlannedPlace[];
     campaigns: Campaign[];
   };
 }

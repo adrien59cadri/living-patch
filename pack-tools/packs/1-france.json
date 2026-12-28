@@ -17,14 +17,16 @@
           "functional_description": {
             "en": "Small passerine instantly recognisable by its orange breast, common in gardens and forests across France. Feeds mainly on earthworms, insects, and berries. Often follows gardeners and wild boar that turn over the soil.",
             "fr": "Petit passereau reconnaissable à sa poitrine orange, commun dans les jardins et les forêts de toute la France. Se nourrit surtout de vers de terre, d'insectes et de baies. Suit souvent les jardiniers et les sangliers qui retournent la terre."
-          }
+          },
+          "familiarity": "familiar"
         },
         {
           "id": "bird_great-tit",
           "functional_description": {
             "en": "Common passerine of forests and gardens. Nests in tree cavities, particularly in old beeches. Regulates insect populations in summer and switches to seeds in winter.",
             "fr": "Passereau commun des forêts et des jardins. Niche dans les cavités d'arbres, surtout de vieux hêtres. Limite les insectes en été et passe aux graines en hiver."
-          }
+          },
+          "familiarity": "familiar"
         },
         {
           "id": "bird_european-green-woodpecker",
@@ -37,7 +39,8 @@
           "keystone_description": {
             "en": "Forest ecosystem engineer. Abandoned cavities shelter tits, owls and bats.",
             "fr": "Ingénieur de la forêt. Ses cavités abandonnées abritent mésanges, chouettes et chauves-souris."
-          }
+          },
+          "familiarity": "familiar"
         },
         {
           "id": "bird_eurasian-jay",
@@ -57,7 +60,8 @@
           "functional_description": {
             "en": "Famous brood parasite that lays its eggs in the nests of other birds. One of the few species that consumes hairy caterpillars such as the pine processionary moth, playing a role in regulating some forest pests.",
             "fr": "Célèbre parasite qui pond dans le nid d'autres oiseaux. L'une des rares espèces à manger des chenilles poilues comme la processionnaire du pin, ce qui aide à limiter certains ravageurs des forêts."
-          }
+          },
+          "familiarity": "familiar"
         },
         {
           "id": "bird_common-kestrel",
@@ -70,7 +74,8 @@
           "keystone_description": {
             "en": "Apex predator of open habitats. Controls vole and rodent populations, protecting crops and maintaining grassland balance.",
             "fr": "Grand prédateur des milieux ouverts. Limite campagnols et autres rongeurs, protège les cultures et l'équilibre des prairies."
-          }
+          },
+          "familiarity": "familiar"
         },
         {
           "id": "mammal_wild-boar",
@@ -83,21 +88,24 @@
           "keystone_description": {
             "en": "Forest soil engineer. Rooting creates germination microsites, disperses fungal spores, and maintains a mosaic of ground vegetation.",
             "fr": "Ingénieur du sol forestier. En fouillant, il crée des places où germer, disperse des spores de champignons et entretient une mosaïque de végétation."
-          }
+          },
+          "familiarity": "familiar"
         },
         {
           "id": "mammal_roe-deer",
           "functional_description": {
             "en": "Smallest native deer in France. Browses shoots, buds, and herbs, shaping the understorey vegetation. An important prey species for lynx and wolf where those predators are present.",
             "fr": "Le plus petit cervidé indigène de France. Broute pousses, bourgeons et herbes, et façonne ainsi le sous-bois. Une proie importante du lynx et du loup là où ils sont présents."
-          }
+          },
+          "familiarity": "familiar"
         },
         {
           "id": "mammal_european-hedgehog",
           "functional_description": {
             "en": "Nocturnal insectivore of gardens, hedgerows, and woodland edges. Feeds on slugs, beetles, earthworms, and caterpillars — a valuable garden ally. Hibernates from October to March.",
             "fr": "Insectivore nocturne des jardins, des haies et des lisières. Mange limaces, coléoptères, vers de terre et chenilles : un allié précieux du jardinier. Hiberne d'octobre à mars."
-          }
+          },
+          "familiarity": "familiar"
         },
         {
           "id": "mammal_european-badger",
@@ -110,14 +118,16 @@
           "keystone_description": {
             "en": "Architect of the forest subsoil. The sett networks it creates aerate the soil, improve water infiltration, and provide shelter for many species.",
             "fr": "Architecte du sous-sol. Ses réseaux de terriers aèrent la terre, aident l'eau à s'infiltrer et abritent de nombreuses espèces."
-          }
+          },
+          "familiarity": "familiar"
         },
         {
           "id": "mammal_eurasian-red-squirrel",
           "functional_description": {
             "en": "Native squirrel of European forests. Caches seeds and nuts, a portion of which germinate and contribute to the dispersal of hazelnuts, acorns, and pine seeds. Depends on mature forest canopy.",
             "fr": "L'écureuil indigène des forêts d'Europe. Cache graines et fruits secs, dont une partie germe et disperse ainsi noisetiers, chênes et pins. A besoin de grands arbres."
-          }
+          },
+          "familiarity": "familiar"
         },
         {
           "id": "tree_pedunculate-oak",
@@ -130,7 +140,8 @@
           "keystone_description": {
             "en": "Foundation species of lowland forests. Structures the entire forest community by providing food, cavities, and habitat for hundreds of species.",
             "fr": "Espèce fondatrice des forêts de plaine. Structure toute la communauté en offrant nourriture, cavités et habitat à des centaines d'espèces."
-          }
+          },
+          "familiarity": "familiar"
         },
         {
           "id": "tree_european-beech",
@@ -143,35 +154,40 @@
           "keystone_description": {
             "en": "Foundation species of the beech forest. Old beech cavities are a rare and essential resource for cavity-nesting species such as tits, treecreepers, and bats.",
             "fr": "Espèce fondatrice de la hêtraie. Les cavités des vieux hêtres sont une ressource rare et essentielle pour les mésanges, les grimpereaux et les chauves-souris."
-          }
+          },
+          "familiarity": "familiar"
         },
         {
           "id": "tree_sweet-chestnut",
           "functional_description": {
             "en": "Long cultivated and now naturalised across many French forests. Chestnuts provide an abundant autumn food resource for wild boar, deer, jays, and dormice.",
             "fr": "Cultivé depuis longtemps et aujourd'hui naturalisé dans de nombreuses forêts françaises. Les châtaignes sont une nourriture abondante en automne pour sangliers, chevreuils, geais et loirs."
-          }
+          },
+          "familiarity": "familiar"
         },
         {
           "id": "plant_elderberry",
           "functional_description": {
             "en": "Fast-growing shrub of forest edges and disturbed ground. Flowers attract pollinators; black berries feed blackbirds, thrushes, and small mammals in late summer.",
             "fr": "Arbuste à croissance rapide des lisières et des sols remués. Ses fleurs attirent les pollinisateurs ; ses baies noires nourrissent merles, grives et petits mammifères en fin d'été."
-          }
+          },
+          "familiarity": "familiar"
         },
         {
           "id": "plant_common-ivy",
           "functional_description": {
             "en": "Evergreen climber that flowers in autumn when few other plants are in bloom, offering late-season nectar to bees, hoverflies, and wasps. Winter berries feed pigeons and thrushes.",
             "fr": "Liane toujours verte qui fleurit en automne, quand peu d'autres plantes sont en fleurs, et offre alors son nectar aux abeilles, aux syrphes et aux guêpes. Ses baies d'hiver nourrissent pigeons et grives."
-          }
+          },
+          "familiarity": "familiar"
         },
         {
           "id": "butterfly_european-peacock",
           "functional_description": {
             "en": "Butterfly with distinctive eye-spot wings. Caterpillars feed exclusively on stinging nettles. Adults are important pollinators of wild and cultivated flowering plants.",
             "fr": "Papillon aux ailes ornées de grands yeux. Ses chenilles ne mangent que des orties. Les adultes pollinisent de nombreuses fleurs sauvages et cultivées."
-          }
+          },
+          "familiarity": "familiar"
         },
         {
           "id": "insect_red-admiral",
@@ -186,7 +202,8 @@
           "functional_description": {
             "en": "Migratory butterfly that breeds on stinging nettles. Adults visit flowers and fermenting fruit. A regular garden visitor and generalist pollinator.",
             "fr": "Papillon migrateur qui se reproduit sur les orties. Les adultes visitent les fleurs et les fruits trop mûrs. Un habitué des jardins."
-          }
+          },
+          "familiarity": "familiar"
         },
         {
           "id": "butterfly_brimstone",
@@ -213,7 +230,8 @@
           "keystone_description": {
             "en": "Essential soil engineer. Burrows improve soil structure, water infiltration, and nutrient availability for plants.",
             "fr": "Ingénieur essentiel du sol. Ses galeries améliorent la structure du sol, l'infiltration de l'eau et la nourriture des plantes."
-          }
+          },
+          "familiarity": "familiar"
         },
         {
           "id": "plant_wild-carrot",
@@ -236,49 +254,63 @@
           "functional_description": {
             "en": "Tall perennial with stinging hairs, common on nitrogen-rich ground near hedges, farms and woodland edges. The larval host plant of the European Peacock and Red Admiral.",
             "fr": "Grande plante vivace aux poils urticants, commune sur les sols riches en azote près des haies, des fermes et des lisières. La plante hôte du paon du jour et du vulcain."
-          }
+          },
+          "familiarity": "familiar"
         },
         {
-          "id": "plant_hazel"
+          "id": "plant_hazel",
+          "familiarity": "familiar"
         },
         {
-          "id": "plant_common-hawthorn"
+          "id": "plant_common-hawthorn",
+          "familiarity": "familiar"
         },
         {
           "id": "plant_blackthorn"
         },
         {
-          "id": "tree_european-holly"
+          "id": "tree_european-holly",
+          "familiarity": "familiar"
         },
         {
-          "id": "tree_common-alder"
+          "id": "tree_common-alder",
+          "familiarity": "familiar"
         },
         {
-          "id": "tree_european-ash"
+          "id": "tree_european-ash",
+          "familiarity": "familiar"
         },
         {
-          "id": "plant_gorse"
+          "id": "plant_gorse",
+          "familiarity": "familiar"
         },
         {
-          "id": "plant_common-broom"
+          "id": "plant_common-broom",
+          "familiarity": "familiar"
         },
         {
-          "id": "plant_bramble"
+          "id": "plant_bramble",
+          "familiarity": "familiar"
         },
         {
-          "id": "plant_common-honeysuckle"
+          "id": "plant_common-honeysuckle",
+          "familiarity": "familiar"
         },
         {
-          "id": "plant_heather"
+          "id": "plant_heather",
+          "familiarity": "familiar"
         },
         {
-          "id": "plant_bracken"
+          "id": "plant_bracken",
+          "familiarity": "familiar"
         },
         {
-          "id": "plant_common-bluebell"
+          "id": "plant_common-bluebell",
+          "familiarity": "familiar"
         },
         {
-          "id": "plant_devils-bit-scabious"
+          "id": "plant_devils-bit-scabious",
+          "familiarity": "discovery"
         },
         {
           "id": "plant_meadowsweet"
@@ -287,10 +319,12 @@
           "id": "plant_red-campion"
         },
         {
-          "id": "plant_red-clover"
+          "id": "plant_red-clover",
+          "familiarity": "familiar"
         },
         {
-          "id": "plant_dog-rose"
+          "id": "plant_dog-rose",
+          "familiarity": "familiar"
         },
         {
           "id": "plant_alder-buckthorn"
@@ -317,16 +351,19 @@
           "id": "plant_yellow-water-lily"
         },
         {
-          "id": "mammal_eurasian-otter"
+          "id": "mammal_eurasian-otter",
+          "familiarity": "familiar"
         },
         {
           "id": "mammal_eurasian-beaver"
         },
         {
-          "id": "mammal_greater-horseshoe-bat"
+          "id": "mammal_greater-horseshoe-bat",
+          "familiarity": "discovery"
         },
         {
-          "id": "mammal_european-rabbit"
+          "id": "mammal_european-rabbit",
+          "familiarity": "familiar"
         },
         {
           "id": "mammal_field-vole"
@@ -335,13 +372,16 @@
           "id": "mammal_common-vole"
         },
         {
-          "id": "mammal_wood-mouse"
+          "id": "mammal_wood-mouse",
+          "familiarity": "familiar"
         },
         {
-          "id": "mammal_european-mole"
+          "id": "mammal_european-mole",
+          "familiarity": "familiar"
         },
         {
-          "id": "mammal_least-weasel"
+          "id": "mammal_least-weasel",
+          "familiarity": "familiar"
         },
         {
           "id": "mammal_european-polecat"
@@ -356,7 +396,8 @@
           "id": "bird_dunnock"
         },
         {
-          "id": "bird_common-blackbird"
+          "id": "bird_common-blackbird",
+          "familiarity": "familiar"
         },
         {
           "id": "bird_song-thrush"
@@ -371,25 +412,30 @@
           "id": "bird_common-linnet"
         },
         {
-          "id": "bird_western-barn-owl"
+          "id": "bird_western-barn-owl",
+          "familiarity": "familiar"
         },
         {
-          "id": "bird_tawny-owl"
+          "id": "bird_tawny-owl",
+          "familiarity": "familiar"
         },
         {
-          "id": "bird_common-buzzard"
+          "id": "bird_common-buzzard",
+          "familiarity": "familiar"
         },
         {
           "id": "bird_eurasian-sparrowhawk"
         },
         {
-          "id": "bird_common-kingfisher"
+          "id": "bird_common-kingfisher",
+          "familiarity": "familiar"
         },
         {
           "id": "bird_grey-wagtail"
         },
         {
-          "id": "bird_eurasian-blue-tit"
+          "id": "bird_eurasian-blue-tit",
+          "familiarity": "familiar"
         },
         {
           "id": "bird_great-spotted-woodpecker"
@@ -401,10 +447,12 @@
           "id": "bird_eurasian-woodcock"
         },
         {
-          "id": "bird_grey-heron"
+          "id": "bird_grey-heron",
+          "familiarity": "familiar"
         },
         {
-          "id": "bird_dartford-warbler"
+          "id": "bird_dartford-warbler",
+          "familiarity": "discovery"
         },
         {
           "id": "bird_little-tern"
@@ -449,19 +497,23 @@
           "id": "bird_black-headed-gull"
         },
         {
-          "id": "fish_brown-trout"
+          "id": "fish_brown-trout",
+          "familiarity": "familiar"
         },
         {
-          "id": "fish_european-eel"
+          "id": "fish_european-eel",
+          "familiarity": "familiar"
         },
         {
           "id": "fish_common-minnow"
         },
         {
-          "id": "fish_brook-lamprey"
+          "id": "fish_brook-lamprey",
+          "familiarity": "discovery"
         },
         {
-          "id": "fish_sea-lamprey"
+          "id": "fish_sea-lamprey",
+          "familiarity": "discovery"
         },
         {
           "id": "fish_common-barbel"
@@ -491,7 +543,8 @@
           "id": "fish_wels-catfish"
         },
         {
-          "id": "invertebrate_freshwater-pearl-mussel"
+          "id": "invertebrate_freshwater-pearl-mussel",
+          "familiarity": "discovery"
         },
         {
           "id": "invertebrate_duck-mussel"
@@ -500,22 +553,26 @@
           "id": "amphibian_fire-salamander"
         },
         {
-          "id": "amphibian_common-frog"
+          "id": "amphibian_common-frog",
+          "familiarity": "familiar"
         },
         {
           "id": "amphibian_spiny-toad"
         },
         {
-          "id": "amphibian_palmate-newt"
+          "id": "amphibian_palmate-newt",
+          "familiarity": "discovery"
         },
         {
-          "id": "amphibian_natterjack-toad"
+          "id": "amphibian_natterjack-toad",
+          "familiarity": "discovery"
         },
         {
           "id": "amphibian_great-crested-newt"
         },
         {
-          "id": "amphibian_agile-frog"
+          "id": "amphibian_agile-frog",
+          "familiarity": "discovery"
         },
         {
           "id": "reptile_common-adder"
@@ -530,10 +587,12 @@
           "id": "reptile_barred-grass-snake"
         },
         {
-          "id": "butterfly_marsh-fritillary"
+          "id": "butterfly_marsh-fritillary",
+          "familiarity": "discovery"
         },
         {
-          "id": "insect_buff-tailed-bumblebee"
+          "id": "insect_buff-tailed-bumblebee",
+          "familiarity": "familiar"
         },
         {
           "id": "insect_common-carder-bee"
@@ -542,19 +601,24 @@
           "id": "insect_european-stag-beetle"
         },
         {
-          "id": "insect_beautiful-demoiselle"
+          "id": "insect_beautiful-demoiselle",
+          "familiarity": "discovery"
         },
         {
-          "id": "insect_golden-ringed-dragonfly"
+          "id": "insect_golden-ringed-dragonfly",
+          "familiarity": "discovery"
         },
         {
-          "id": "invertebrate_quimper-snail"
+          "id": "invertebrate_quimper-snail",
+          "familiarity": "discovery"
         },
         {
-          "id": "invertebrate_freshwater-shrimp"
+          "id": "invertebrate_freshwater-shrimp",
+          "familiarity": "discovery"
         },
         {
-          "id": "insect_green-drake-mayfly"
+          "id": "insect_green-drake-mayfly",
+          "familiarity": "discovery"
         },
         {
           "id": "insect_winter-moth"
@@ -563,16 +627,19 @@
           "id": "butterfly_orange-tip"
         },
         {
-          "id": "invertebrate_garden-snail"
+          "id": "invertebrate_garden-snail",
+          "familiarity": "familiar"
         },
         {
           "id": "insect_great-green-bush-cricket"
         },
         {
-          "id": "insect_black-garden-ant"
+          "id": "insect_black-garden-ant",
+          "familiarity": "familiar"
         },
         {
-          "id": "insect_dor-beetle"
+          "id": "insect_dor-beetle",
+          "familiarity": "discovery"
         },
         {
           "id": "butterfly_lesser-purple-emperor"
@@ -616,7 +683,8 @@
             "woodland",
             "farmland",
             "shrubland"
-          ]
+          ],
+          "familiarity": "familiar"
         },
         {
           "id": "bird_barn-swallow",
@@ -632,7 +700,8 @@
           "season": [
             "spring",
             "summer"
-          ]
+          ],
+          "familiarity": "familiar"
         },
         {
           "id": "fish_atlantic-salmon",
@@ -644,7 +713,8 @@
             "river",
             "stream",
             "ocean"
-          ]
+          ],
+          "familiarity": "familiar"
         },
         {
           "id": "plant_common-foxglove",
@@ -660,7 +730,8 @@
           "season": [
             "spring",
             "summer"
-          ]
+          ],
+          "familiarity": "familiar"
         },
         {
           "id": "plant_japanese-knotweed",
@@ -697,7 +768,8 @@
           "season": [
             "summer",
             "fall"
-          ]
+          ],
+          "familiarity": "familiar"
         },
         {
           "id": "plant_common-cattail",
@@ -770,6 +842,55 @@
             "pond",
             "river",
             "marsh"
+          ],
+          "familiarity": "familiar"
+        },
+        {
+          "id": "plant_cocks-foot"
+        },
+        {
+          "id": "plant_yorkshire-fog"
+        },
+        {
+          "id": "butterfly_speckled-wood"
+        },
+        {
+          "id": "butterfly_meadow-brown"
+        },
+        {
+          "id": "insect_midge",
+          "functional_description": {
+            "en": "Small flies that do not bite. Their larvae live in the mud of ponds and slow streams, and feed fish, frogs and bats.",
+            "fr": "Petits moucherons qui ne piquent pas. Leurs larves vivent dans la vase des mares et des ruisseaux calmes, et nourrissent poissons, grenouilles et chauves-souris."
+          },
+          "habitat": [
+            "pond",
+            "lake",
+            "stream"
+          ]
+        },
+        {
+          "id": "plant_green-algae",
+          "functional_description": {
+            "en": "Simple green life without roots or leaves, from single cells to soft threads on stones. Many small water animals live on it.",
+            "fr": "Vie verte toute simple, sans racines ni feuilles : cellules isolées ou filaments sur les pierres. Beaucoup de petits animaux de l'eau en vivent."
+          },
+          "habitat": [
+            "pond",
+            "lake",
+            "stream"
+          ]
+        },
+        {
+          "id": "plant_soft-rush",
+          "functional_description": {
+            "en": "Clumps of smooth green stems that show where a meadow is wet.",
+            "fr": "Touffes de tiges vertes et lisses, qui montrent où une prairie est humide."
+          },
+          "habitat": [
+            "wet_meadow",
+            "wetland",
+            "streamside"
           ]
         }
       ],
@@ -815,5 +936,239 @@
       ]
     }
   ],
-  "decks": []
+  "decks": [
+    {
+      "id": "elorn",
+      "name": {
+        "en": "Élorn valley",
+        "fr": "Vallée de l'Élorn"
+      },
+      "near": {
+        "en": "near Brest, in Brittany",
+        "fr": "près de Brest, en Bretagne"
+      },
+      "region": "france",
+      "about": {
+        "en": "Not one exact spot, but the fields, hedges and river between Brest and Landerneau. Species of the French guide that are recorded in Finistère on iNaturalist, or in a report on the Élorn, and that the guide has a link for. A few have fewer than five confirmed records there: field vole, common vole, common pipistrelle, polecat, minnow, gudgeon, brook lamprey, sea lamprey. The Élorn has pearl mussels. Left out: beavers, as their willows and poplars are not in yet, and the coypu, crayfish, mink and hornet, which the game has no part for.",
+        "fr": "Pas un lieu précis, mais les champs, les haies et la rivière entre Brest et Landerneau. Ce sont des espèces du guide de la France notées dans le Finistère sur iNaturalist, ou dans un rapport sur l'Élorn, et pour lesquelles le guide a un lien. Quelques-unes y ont moins de cinq observations confirmées : campagnol agreste, campagnol des champs, pipistrelle commune, putois, vairon, goujon, lamproie de Planer, lamproie marine. L'Élorn abrite des moules perlières. Absents : le castor, car ses saules et peupliers n'y sont pas encore, et le ragondin, l'écrevisse, le vison et le frelon, qui n'ont pas de rôle dans le jeu."
+      },
+      "source": "https://bretagne-environnement.fr/sites/default/files/imports/2009_Elorn-rapport-mulette.pdf",
+      "checked": "2026-12-28",
+      "lands": [
+        {
+          "land": "hedgerows",
+          "setbacks": [
+            "blight",
+            "drought"
+          ],
+          "long_setbacks": {
+            "rules": 17,
+            "setbacks": [
+              "runoff"
+            ]
+          }
+        }
+      ],
+      "grazer": "mammal_roe-deer",
+      "species": [
+        "bird_european-robin",
+        "bird_great-tit",
+        "bird_european-green-woodpecker",
+        "bird_eurasian-jay",
+        "bird_common-cuckoo",
+        "bird_common-kestrel",
+        "mammal_wild-boar",
+        "mammal_roe-deer",
+        "mammal_european-hedgehog",
+        "mammal_european-badger",
+        "mammal_eurasian-red-squirrel",
+        "tree_pedunculate-oak",
+        "tree_european-beech",
+        "tree_sweet-chestnut",
+        "plant_elderberry",
+        "plant_common-ivy",
+        "butterfly_european-peacock",
+        "insect_red-admiral",
+        "butterfly_brimstone",
+        "butterfly_old-world-swallowtail",
+        "invertebrate_common-earthworm",
+        "plant_wild-carrot",
+        "plant_stinging-nettle",
+        "plant_hazel",
+        "plant_common-hawthorn",
+        "plant_blackthorn",
+        "tree_european-holly",
+        "tree_common-alder",
+        "tree_european-ash",
+        "plant_gorse",
+        "plant_common-broom",
+        "plant_bramble",
+        "plant_common-honeysuckle",
+        "plant_heather",
+        "plant_bracken",
+        "plant_common-bluebell",
+        "plant_devils-bit-scabious",
+        "plant_meadowsweet",
+        "plant_red-campion",
+        "plant_red-clover",
+        "plant_dog-rose",
+        "plant_alder-buckthorn",
+        "plant_cuckooflower",
+        "plant_ribwort-plantain",
+        "plant_birds-foot-trefoil",
+        "mammal_eurasian-otter",
+        "mammal_greater-horseshoe-bat",
+        "mammal_european-rabbit",
+        "mammal_field-vole",
+        "mammal_common-vole",
+        "mammal_wood-mouse",
+        "mammal_european-mole",
+        "mammal_least-weasel",
+        "mammal_european-polecat",
+        "mammal_common-pipistrelle",
+        "bird_eurasian-wren",
+        "bird_dunnock",
+        "bird_common-blackbird",
+        "bird_song-thrush",
+        "bird_eurasian-bullfinch",
+        "bird_yellowhammer",
+        "bird_common-linnet",
+        "bird_western-barn-owl",
+        "bird_tawny-owl",
+        "bird_common-buzzard",
+        "bird_eurasian-sparrowhawk",
+        "bird_common-kingfisher",
+        "bird_grey-wagtail",
+        "bird_eurasian-blue-tit",
+        "bird_great-spotted-woodpecker",
+        "bird_meadow-pipit",
+        "bird_eurasian-woodcock",
+        "bird_grey-heron",
+        "bird_dartford-warbler",
+        "bird_sand-martin",
+        "bird_great-cormorant",
+        "bird_common-reed-warbler",
+        "bird_eurasian-coot",
+        "bird_common-moorhen",
+        "bird_black-headed-gull",
+        "fish_brown-trout",
+        "fish_european-eel",
+        "fish_common-minnow",
+        "fish_brook-lamprey",
+        "fish_sea-lamprey",
+        "fish_gudgeon",
+        "invertebrate_freshwater-pearl-mussel",
+        "amphibian_fire-salamander",
+        "amphibian_common-frog",
+        "amphibian_spiny-toad",
+        "amphibian_palmate-newt",
+        "amphibian_natterjack-toad",
+        "amphibian_agile-frog",
+        "reptile_common-adder",
+        "reptile_viviparous-lizard",
+        "reptile_common-slow-worm",
+        "reptile_barred-grass-snake",
+        "butterfly_marsh-fritillary",
+        "insect_buff-tailed-bumblebee",
+        "insect_common-carder-bee",
+        "insect_european-stag-beetle",
+        "insect_beautiful-demoiselle",
+        "insect_golden-ringed-dragonfly",
+        "invertebrate_quimper-snail",
+        "invertebrate_freshwater-shrimp",
+        "insect_green-drake-mayfly",
+        "insect_winter-moth",
+        "butterfly_orange-tip",
+        "invertebrate_garden-snail",
+        "insect_great-green-bush-cricket",
+        "insect_black-garden-ant",
+        "insect_dor-beetle",
+        "fungus_penny-bun",
+        "plant_himalayan-balsam",
+        "plant_cherry-laurel",
+        "mammal_red-fox",
+        "bird_barn-swallow",
+        "fish_atlantic-salmon",
+        "plant_common-foxglove",
+        "plant_japanese-knotweed",
+        "plant_common-reed",
+        "bird_common-tern",
+        "bird_great-egret",
+        "bird_mallard",
+        "plant_cocks-foot",
+        "plant_yorkshire-fog",
+        "butterfly_speckled-wood",
+        "butterfly_meadow-brown",
+        "insect_midge",
+        "plant_green-algae",
+        "plant_soft-rush"
+      ],
+      "map_spot": [
+        0,
+        1
+      ]
+    }
+  ],
+  "planned": [
+    {
+      "name": {
+        "en": "Nord–Pas-de-Calais",
+        "fr": "Nord–Pas-de-Calais"
+      },
+      "icon": "⛰️",
+      "region": "france",
+      "map_spot": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": {
+        "en": "Loire and Cher",
+        "fr": "Loire et Cher"
+      },
+      "icon": "🏞️",
+      "region": "france",
+      "map_spot": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": {
+        "en": "Chartreuse",
+        "fr": "Chartreuse"
+      },
+      "icon": "🌲",
+      "region": "france",
+      "map_spot": [
+        3,
+        1
+      ]
+    },
+    {
+      "name": {
+        "en": "Écrins",
+        "fr": "Écrins"
+      },
+      "icon": "🏔️",
+      "region": "france",
+      "map_spot": [
+        3,
+        2
+      ]
+    },
+    {
+      "name": {
+        "en": "Basque Country",
+        "fr": "Pays basque"
+      },
+      "icon": "🐑",
+      "region": "france",
+      "map_spot": [
+        1,
+        2
+      ]
+    }
+  ]
 }

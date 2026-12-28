@@ -81,3 +81,17 @@ describe('the nursery on the volunteers tile', () => {
     expect(screen.getByText(/The nursery plants 3 a turn/)).toBeInTheDocument();
   });
 });
+
+describe('the info on volunteers', () => {
+  const board = longGameIn(decks[0], species, symbiosis, 'a')!;
+
+  it('shows what they can unlock for the whole map', () => {
+    // jsdom has no modal dialogs
+    HTMLDialogElement.prototype.showModal ??= function () { this.open = true; };
+    HTMLDialogElement.prototype.close ??= function () { this.open = false; };
+    render(<Land board={board} state={startGame(board)} onMove={() => {}} only={['volunteers']} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Learn more: Volunteers in the valley' }));
+    expect(screen.getByText('Work for the whole map')).toBeInTheDocument();
+    expect(screen.getByText('Open a blocked stream')).toBeInTheDocument();
+  });
+});
