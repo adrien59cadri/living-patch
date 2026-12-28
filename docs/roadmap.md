@@ -9,7 +9,7 @@ December 2026. This page tracks status and open questions. Work that is ready to
 | Area | Available today |
 |---|---|
 | Explore | Home with a daily food chain and game resume, regional species guides, relationship and loss views, planting recommendations and personal sightings. Data validation rejects unsourced interactions. |
-| Play | Guided game, calmer daily puzzles, practice, long games with four chapters and Let them come. Several places offer alternate starts. Three levels of difficulty, and achievements that outlast the map. |
+| Play | A Play menu that tells single patches from the world. Guided game, calmer daily puzzles, practice, long games with four chapters and Let them come. Several places offer alternate starts. Three levels of difficulty, and achievements that outlast the map. |
 | Land | Ponds and dams, water levels at Beaver pond, succession in Meadow, light in Backyard wood, marsh at Tinicum and hedges in the Élorn valley. |
 | Map | Neighbor arrivals, saved starting help, seeds, shared nurseries, stream openings and wildlife corridors. The map shows river barriers, reconnection progress and three branches of work. A blocked stream can get a fish ladder or be opened. |
 
@@ -92,9 +92,21 @@ Year one is playable. The longer arc below is a proposal.
 
 ## Next
 
+**In this order**, December 2026:
+
+| | What | Who |
+|---|---|---|
+| 1 | One mode for the world: new Long games stand alone ([step 3](game-modes.md#steps)) | Claude |
+| 2 | World overview and separate resets ([task 1](tasks.md#1-world-overview-and-resets)) | Open, side by side with 1 |
+| 3 | Playable replays, then the [mussel river research](tasks.md#3-mussel-river-research) for the next place on the map | Open |
+| 4 | Difficulty that changes the game but not the cards dealt | Claude |
+| 5 | Places that open as you go. Needs 1 and 2, and a bot test first | Claude |
+
+The other [tasks](tasks.md) can be taken at any time.
+
 ### Game modes and the Play menu
 
-Make the world one mode (Let them come), and Today's patch, Practice and Long games single patches that stand alone. `/play` becomes a menu that shows it. See the [proposal](game-modes.md), with steps and open questions.
+The menu is shipped: single patches, the world and the story are apart, each with its own address. Next, new Long games stop counting for the world. See the [plan](game-modes.md) and its steps.
 
 ### World overview and reset controls
 
@@ -116,11 +128,11 @@ Before confirming a reset, name the affected places and explain what stays. Pres
 
 ### Connect Explore and Play
 
-Show where a species can appear in the game on its detail page. Distinguish membership in a deck from presence in the current deal.
+Ready to pick up as a [task](tasks.md#5-from-a-species-to-the-game). Show where a species can appear in the game on its detail page. Distinguish membership in a deck from presence in the current deal.
 
 ### Life List habitat recording
 
-The [sighting form](../app/src/components/SightingModal.tsx) currently saves location but omits habitat. Consider a habitat selector using the existing vocabulary. Check that old records with no habitat still work and that recording two habitats can earn Wide-ranging.
+The [sighting form](../app/src/components/SightingModal.tsx) currently saves location but omits habitat, so "Wide-ranging" can't be earned with new sightings ([task](tasks.md#4-habitat-in-the-life-list)). Consider a habitat selector using the existing vocabulary. Check that old records with no habitat still work and that recording two habitats can earn Wide-ranging.
 
 ### Plant traits and reproduction
 
