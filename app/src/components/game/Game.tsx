@@ -66,13 +66,13 @@ export interface MissionProps {
   end: (state: GameState) => ReactNode;
 }
 
-interface Props { region?: string; board: Board; goal: Goal | null; shelf: Shelf; place: string; mode: Mode; connected?: Deck[]; mission?: MissionProps; /** What this patch opens on the map */ opens?: (state: GameState) => ReactNode }
+interface Props { replay?: Timeline; region?: string; board: Board; goal: Goal | null; shelf: Shelf; place: string; mode: Mode; connected?: Deck[]; mission?: MissionProps; /** What this patch opens on the map */ opens?: (state: GameState) => ReactNode }
 
 /** Without a goal it is a long game, which has no stars and no end. */
-export function Game({ region, board, goal, shelf, place, mode, connected = [], mission, opens }: Props) {
-  const [line, setLine] = useState<Timeline>(() => timelineOf(board, shelf.read()) ?? timelineOf(board, [])!);
+export function Game({ replay, region, board, goal, shelf, place, mode, connected = [], mission, opens }: Props) {
+  const [line, setLine] = useState<Timeline>(() => replay ?? timelineOf(board, shelf.read()) ?? timelineOf(board, [])!);
   // While watching, the game is played back and can't be changed. `from` is where to return to
-  const [watching, setWatching] = useState<{ from: number; playing: boolean } | null>(null);
+  const [watching, setWatching] = useState<{ from: number; playing: boolean } | null>(replay ? { from: replay.at, playing: false } : null);
   const [speed, setSpeed] = useState<Speed>(1);
   // Only what was just played animates, not a game restored after a refresh
   const [last, setLast] = useState<{ fresh: string | null; gain: Gain } | null>(null);
@@ -112,8 +112,8 @@ export function Game({ region, board, goal, shelf, place, mode, connected = [], 
 
   // What was learned here stays learned for the whole map. Not while watching, as that is the past
   useEffect(() => {
-    if (!watching && region && mode === 'wild') saveLearned(region, learnedIn(board, state));
-  }, [board, state, watching, region, mode]);
+    if (!replay && !watching && region && mode === 'wild') saveLearned(region, learnedIn(board, state));
+  }, [board, state, watching, region, mode, replay]);
 
   // Once play starts, give the space above the score to the web
   const started = last !== null;
@@ -272,6 +272,7 @@ export function Game({ region, board, goal, shelf, place, mode, connected = [], 
       {watching
         ? (
           <ReplayBar
+            sandbox={!!replay}
             line={line}
             playing={watching.playing}
             speed={speed}

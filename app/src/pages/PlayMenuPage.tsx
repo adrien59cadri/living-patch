@@ -61,7 +61,7 @@ export default function PlayMenuPage() {
           <Row to="/play/story" name="Bring the creek back">Six missions over one year, on patches that you come back to</Row>
         </Group>
       )}
-      <p className="text-sm"><Link to="/play/records" className={LINK}>Achievements</Link> <span aria-hidden="true">·</span> <Link to="/play/how" className={LINK}>How to play</Link> <span aria-hidden="true">·</span> <Link to="/real" className={LINK}>In real life</Link> <span aria-hidden="true">·</span> <Link to="/settings" className={LINK}>Try new features</Link></p>
+      <p className="text-sm"><Link to="/play/replay" className={LINK}>Watch a replay</Link> · <Link to="/play/records" className={LINK}>Achievements</Link> <span aria-hidden="true">·</span> <Link to="/play/how" className={LINK}>How to play</Link> <span aria-hidden="true">·</span> <Link to="/real" className={LINK}>In real life</Link> <span aria-hidden="true">·</span> <Link to="/settings" className={LINK}>Try new features</Link></p>
     </div>
   );
 }

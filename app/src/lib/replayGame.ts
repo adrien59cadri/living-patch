@@ -1,0 +1,58 @@
+import type { Deck, Species, Symbiosis } from '../types';
+import { codeIn, shortCodeIn } from './debugLog';
+import type { GameCode } from './debugLog';
+import { longGameIn, puzzleIn, wildGameIn } from './decks';
+import { LONG_RULES, totalOf } from './game';
+import type { Board, Goal } from './game';
+import { stateAt, timelineOf } from './timeline';
+
+interface Data { decks: Deck[]; species: Species[]; symbiosis: Symbiosis[] }
+const invalid = 'This game could not be replayed. Check the code and the enabled packs.';
+
+export function replayGame(input: string, { decks, species, symbiosis }: Data) {
+  let error = invalid;
+  try {
+    const text = input.trim();
+    const log = /^(Short|Replay) code: /m.test(text) ? text : 'Short code: ' + text;
+    let board: Board | null = null;
+    let goal: Goal | null = null;
+    const deal = ({ place, mode, seed, rules = 1, help }: Omit<GameCode, 'moves'>) => {
+      if (!seed || typeof seed !== 'string' || !['day', 'long', 'wild'].includes(mode)
+        || !Number.isInteger(rules) || rules < 1 || rules > LONG_RULES) return null;
+      const deck = decks.find(d => d.id === place);
+      if (!deck) {
+        if (place === 'elorn') error = 'Enable the France pack in Settings to replay this game.';
+        return null;
+      }
+      if (help && (typeof help.name !== 'string' || typeof help.place !== 'string'
+        || ![help.species, help.seeds, help.stock ?? [], help.brought ?? []].every(list =>
+          Array.isArray(list) && list.every(id => typeof id === 'string')))) return null;
+      if (mode === 'day') {
+        // Game logs use the board seed. The daily loader adds its own place suffix.
+        const date = seed.endsWith('@' + place) ? seed.slice(0, -place.length - 1) : seed;
+        const puzzle = puzzleIn(deck, species, symbiosis, date);
+        goal = puzzle?.goal ?? null;
+        board = puzzle?.board ?? null;
+      } else {
+        board = mode === 'wild' ? wildGameIn(deck, species, symbiosis, seed, rules, help)
+          : longGameIn(deck, species, symbiosis, seed, rules, rules, help);
+      }
+      return board;
+    };
+
+    const full = codeIn(log);
+    if (full && !deal(full)) return { error };
+    const code = full ?? shortCodeIn(log, deal, 3000);
+    if (!code || !board || code.moves.length > 3000) return { error };
+    const line = timelineOf(board, code.moves);
+    if (!line) return { error };
+    const end = stateAt(line);
+    const summary = /^Build a Patch .+: turn (\d+), (\d+) species, (-?\d+) points\r?$/m.exec(text);
+    if (summary && (+summary[1] !== end.turn + 1 || +summary[2] !== end.patch.length || +summary[3] !== totalOf(board, end))) {
+      return { error: 'This replay no longer matches its original turn, species or score.' };
+    }
+    return { code, board: board as Board, goal: goal as Goal | null, line };
+  } catch {
+    return { error };
+  }
+}

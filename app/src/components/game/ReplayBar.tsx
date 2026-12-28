@@ -8,6 +8,7 @@ const STEP = { 1: 1100, 3: 350 } as const;
 export type Speed = keyof typeof STEP;
 
 interface Props {
+  sandbox?: boolean;
   line: Timeline;
   playing: boolean;
   speed: Speed;
@@ -20,7 +21,7 @@ interface Props {
 }
 
 /** Takes the place of the cards while a game is played back. */
-export function ReplayBar({ line, playing, speed, onPlaying, onSpeed, onGo, onPlayFrom, onClose }: Props) {
+export function ReplayBar({ sandbox, line, playing, speed, onPlaying, onSpeed, onGo, onPlayFrom, onClose }: Props) {
   const { at, moves } = line;
   const isEnd = at === moves.length;
 
@@ -40,6 +41,19 @@ export function ReplayBar({ line, playing, speed, onPlaying, onSpeed, onGo, onPl
         <span className="font-semibold text-stone-900">Replay · turn {stateAt(line).turn + 1}</span>
         <span>{at} of {moves.length} moves</span>
       </p>
+      {sandbox && <p>{stateAt(line).patch.length} species</p>}
+      {sandbox && <div className="flex justify-between gap-2">
+        <button className={icon} disabled={!at} onClick={() => {
+          onPlaying(false);
+          const turn = stateAt(line).turn;
+          onGo(Math.max(0, line.states.findIndex(s => s.turn === turn - 1)));
+        }}>Previous turn</button>
+        <button className={icon} disabled={isEnd} onClick={() => {
+          onPlaying(false);
+          const next = line.states.findIndex(s => s.turn > stateAt(line).turn);
+          onGo(next < 0 ? moves.length : next);
+        }}>Next turn</button>
+      </div>}
       <input
         type="range"
         aria-label="Move"
@@ -64,8 +78,8 @@ export function ReplayBar({ line, playing, speed, onPlaying, onSpeed, onGo, onPl
         <button aria-label="Fast" aria-pressed={speed === 3} onClick={() => onSpeed(speed === 3 ? 1 : 3)} className={`${icon} ${speed === 3 ? 'ring-2 ring-emerald-700' : ''}`}>3×</button>
       </div>
       <div className="flex gap-2">
-        {onPlayFrom && <button onClick={onPlayFrom} disabled={isEnd} className={`${ACTION_STYLE} flex-1 px-2 py-2`}>Play on from here</button>}
-        <button onClick={onClose} className={`${ACTION_STYLE} flex-1 px-2 py-2`}>Back to my game</button>
+        {onPlayFrom && <button onClick={onPlayFrom} disabled={!sandbox && isEnd} className={`${ACTION_STYLE} flex-1 px-2 py-2`}>{sandbox ? 'Go on from here' : 'Play on from here'}</button>}
+        <button onClick={sandbox ? () => { onPlaying(false); onGo(moves.length); } : onClose} className={`${ACTION_STYLE} flex-1 px-2 py-2`}>{sandbox ? 'Go to last move' : 'Back to my game'}</button>
       </div>
     </section>
   );

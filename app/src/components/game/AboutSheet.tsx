@@ -69,7 +69,7 @@ export function AboutSheet({ board, state, id, over, onClose, onAdd, children }:
             </div>
             <p className="text-xs text-stone-600">
               {species.image?.author && <>Photo: {species.image.author}. </>}
-              <Link to={`/species/${id}`} className="text-emerald-700 underline">Open the full page</Link>. Your game is saved.
+              <Link to={`/species/${id}`} className="text-emerald-700 underline">Open the full page</Link>
             </p>
           </div>
         </div>
