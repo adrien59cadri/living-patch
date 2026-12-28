@@ -16,6 +16,7 @@ export interface Beat {
   /** The species it is about. Work on the land has an icon instead */
   id?: string;
   icon?: string;
+  helper?: { amount: string; plant?: string };
   title: string;
   why: string;
   /** True when it follows from the beat above it */
@@ -82,7 +83,14 @@ export function historyOf(board: Board, moves: Move[]): History {
     }
     for (const [id, begins] of Object.entries(HELPERS_DID) as [keyof typeof HELPERS_DID, string][]) {
       const line = state.news.find(n => n.startsWith(begins));
-      if (line) beats.push({ turn, icon: ACTIONS[id].icon, tone: 'good', title: HELPERS[id], why: line });
+      if (!line) continue;
+      const text = line.slice(begins.length + 1);
+      const raised = id === 'nursery' && /^(\d+) (.+)\.$/.exec(text);
+      const plant = raised && before.patch.find(key => nameOf(board, key) === raised[2]);
+      const helper = raised && plant ? { amount: '+' + raised[1], plant }
+        : id === 'crew' ? { amount: '−1 ' + text.replace(/\.$/, '') }
+        : id === 'mow_plan' ? { amount: '⅓ mown' } : undefined;
+      beats.push({ turn, icon: ACTIONS[id].icon, tone: 'good', title: HELPERS[id], why: line, helper });
     }
     // Where animals come by themselves, they do so last
     for (const id of state.patch.filter(id => !before.patch.includes(id))) {

@@ -218,7 +218,7 @@ export function Game({ replay, region, board, goal, shelf, place, mode, connecte
       <div ref={web} className="scroll-mt-28">
         {view === 'web'
           ? <WebView board={board} state={state} fresh={last?.fresh ?? null} selected={shown} onSelect={setSelected} lit={litMarks} points={earned} />
-          : <OtherView view={view} board={board} state={state} moves={moves} selected={shown} onSelect={setSelected} />}
+          : <OtherView onRead={setReading} view={view} board={board} state={state} moves={moves} selected={shown} onSelect={setSelected} />}
       </div>
 
       {shown ? (

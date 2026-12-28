@@ -197,7 +197,21 @@ function Lines({ board, state, selected, onSelect, history }: Props & { history:
 
 const TONES: Record<Beat['tone'], string> = { good: 'ring-emerald-600', bad: 'ring-red-700', plain: 'ring-stone-400' };
 
-function Story({ board, history }: { board: Board; history: History }) {
+type ReadPlant = (id: string) => void;
+
+function HelperLine({ board, beat, onRead }: { board: Board; beat: Beat; onRead: ReadPlant }) {
+  const { plant, amount } = beat.helper!;
+  return <li className="flex items-center gap-2 text-sm font-medium text-emerald-900">
+    <span className="sr-only">{beat.why}</span>
+    <span aria-hidden="true">{beat.icon}</span>
+    {plant && <button className="p-1 flex" onClick={() => onRead(plant)} aria-haspopup="dialog" aria-label={'Inspect nursery plant ' + nameOf(board, plant)}>
+      <Photo board={board} id={plant} className="h-9 w-9 rounded-full ring-1 ring-emerald-600" />
+    </button>}
+    <span aria-hidden="true">{amount}</span>
+  </li>;
+}
+
+function Story({ board, history, onRead }: { board: Board; history: History; onRead: ReadPlant }) {
   const turns = [...new Set(history.beats.map(b => b.turn))].reverse().slice(0, TURNS_SHOWN);
   return (
     <section aria-label="Story of your patch" className={`space-y-3 bg-white p-3 ${FRAME}`}>
@@ -206,7 +220,7 @@ function Story({ board, history }: { board: Board; history: History }) {
         <div key={turn}>
           <h2 className="mb-1.5 border-b border-stone-200 text-xs font-semibold text-stone-600">Turn {turn + 1}</h2>
           <ol className="space-y-2">
-            {history.beats.filter(b => b.turn === turn).map((beat, i) => (
+            {history.beats.filter(b => b.turn === turn).map((beat, i) => beat.helper ? <HelperLine key={i} board={board} beat={beat} onRead={onRead} /> : (
               <li key={i} className={`flex items-center gap-3 ${beat.follows ? 'ml-5 border-l-2 border-red-200 pl-3' : ''}`}>
                 {beat.id
                   ? <Photo board={board} id={beat.id} className={`rounded-full ring-2 ${TONES[beat.tone]} ${beat.follows ? 'h-9 w-9' : 'h-11 w-11'}`} />
@@ -221,10 +235,10 @@ function Story({ board, history }: { board: Board; history: History }) {
   );
 }
 
-export function OtherView({ view, moves, ...props }: Props & { view: PatchView; moves: Move[] }) {
+export function OtherView({ view, moves, onRead, ...props }: Props & { onRead: ReadPlant; view: PatchView; moves: Move[] }) {
   const { board } = props;
   const history = useMemo(() => historyOf(board, moves), [board, moves]);
   if (view === 'lines') return <Lines {...props} history={history} />;
-  if (view === 'story') return <Story board={board} history={history} />;
+  if (view === 'story') return <Story onRead={onRead} board={board} history={history} />;
   return <Crowd {...props} />;
 }
