@@ -146,7 +146,8 @@ export default function HowToPlayPage() {
         <Mode name="Let them come" goal="make a place animals choose. Wishes count here too.">
           <p>
             A long game in which you only plant and care for the land. {NEARBY} animals wait nearby, each saying what it still lacks. Up to {COME_AT_ONCE} come at the end of a
-            turn, once what they need is here and there are {COMES_AT} or more of all they can eat, or {COMES_AT_AWAY} for an animal of other land. You
+            turn, once what they need is here and there are {COMES_AT} or more of all they can eat, or {COMES_AT_AWAY} for an animal of other land.
+            That is enough for the two that come, not for young: those take {(NEW_ANIMALS + 1) * FOOD_EACH}. “Settling in” shows who is here but raises none yet. You
             gain {WILD_EFFORT_PER_TURN} effort a turn, as animals cost nothing. After a turn in which nobody came, one that can't come makes way for one that can. You can also
             look for other animals yourself, for {SWAP_COST} effort. It has the same four chapters as the long game, but you can arrange a yearly hunt from the start.
             The <Link to="/play/map" className="text-emerald-700 underline">map of places</Link> is played this way: tap a place to go to its patch.
@@ -284,7 +285,7 @@ export default function HowToPlayPage() {
       </Part>
 
       <Part id="real">
-        <p>Who eats, shelters in or pollinates whom comes from this app's data. Numbers, speeds and prices are game rules. More on each part:</p>
+        <p>Who eats, shelters in or pollinates whom comes from this app's data. Numbers, speeds and prices are game rules. <Link to="/real" className="inline-block py-1 font-medium text-emerald-700 underline">Read about the real places</Link>, or more on each part:</p>
         <ul>
           {(Object.keys(LESSONS) as LessonId[]).map(id => <li key={id}><LearnMore lesson={id} labelled /></li>)}
         </ul>

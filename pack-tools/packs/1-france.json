@@ -1106,22 +1106,45 @@
       "map_spot": [
         0,
         1
-      ]
+      ],
+      "real": {
+        "facts": [
+          {
+            "en": "The Élorn is a short river that runs into the bay of Brest. It was one of the last rivers in France where salmon could be fished, until that was stopped in 2025.",
+            "fr": "L'Élorn est un petit fleuve qui se jette dans la rade de Brest. C'était l'un des derniers cours d'eau français où l'on pouvait pêcher le saumon, jusqu'à l'interdiction de 2025."
+          },
+          {
+            "en": "The public body that looks after the river also trains farmers and local councils in caring for hedges.",
+            "fr": "Le syndicat qui s'occupe du fleuve forme aussi les agriculteurs et les élus à l'entretien du bocage."
+          }
+        ],
+        "links": [
+          {
+            "title": {
+              "en": "Syndicat de Bassin de l'Elorn (in French)",
+              "fr": "Syndicat de Bassin de l'Elorn"
+            },
+            "url": "https://www.bassin-elorn.fr/"
+          },
+          {
+            "title": {
+              "en": "Report on the pearl mussels of the Élorn, 2009 (in French)",
+              "fr": "Rapport sur la mulette perlière de l'Élorn, 2009"
+            },
+            "url": "https://bretagne-environnement.fr/sites/default/files/imports/2009_Elorn-rapport-mulette.pdf"
+          },
+          {
+            "title": {
+              "en": "Wikipedia (in French)",
+              "fr": "Wikipédia"
+            },
+            "url": "https://fr.wikipedia.org/wiki/%C3%89lorn"
+          }
+        ]
+      }
     }
   ],
   "planned": [
-    {
-      "name": {
-        "en": "Nord–Pas-de-Calais",
-        "fr": "Nord–Pas-de-Calais"
-      },
-      "icon": "⛰️",
-      "region": "france",
-      "map_spot": [
-        2,
-        0
-      ]
-    },
     {
       "name": {
         "en": "Loire and Cher",
@@ -1132,7 +1155,125 @@
       "map_spot": [
         1,
         1
-      ]
+      ],
+      "state": "in_progress",
+      "about": {
+        "en": "Leave the river room. Floods wipe the sandbanks clean for terns, and without them willows close the banks in. The species are listed. The rules for sand and floods are still to build.",
+        "fr": "Laisser de la place au fleuve. Les crues nettoient les bancs de sable pour les sternes, et sans elles les saules les referment. Les espèces sont listées. Les règles du sable et des crues restent à construire."
+      },
+      "real": {
+        "facts": [
+          {
+            "en": "The Loire valley has been a World Heritage landscape since 2000.",
+            "fr": "Le Val de Loire est un paysage du patrimoine mondial depuis 2000."
+          }
+        ],
+        "links": [
+          {
+            "title": {
+              "en": "Val de Loire World Heritage (in French)",
+              "fr": "Val de Loire patrimoine mondial"
+            },
+            "url": "https://www.valdeloire.org/"
+          },
+          {
+            "title": {
+              "en": "Beavers on the Loire, 2024 (in French)",
+              "fr": "Le castor sur la Loire, 2024"
+            },
+            "url": "https://valdeloire.org/sites/mvl/files/2026-02/synthese_colloque_castor_decembre_2024.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "name": {
+        "en": "Nord–Pas-de-Calais",
+        "fr": "Nord–Pas-de-Calais"
+      },
+      "icon": "⛰️",
+      "region": "france",
+      "map_spot": [
+        2,
+        0
+      ],
+      "state": "idea",
+      "about": {
+        "en": "Old mining land, dunes and marshes. Start from a bare spoil heap.",
+        "fr": "D'anciennes terres minières, des dunes et des marais. Partir d'un terril nu."
+      },
+      "real": {
+        "facts": [
+          {
+            "en": "Close to 340 spoil heaps were counted here in the 1970s. The marsh of Saint-Omer, 37 km², is the largest wetland of the region.",
+            "fr": "Près de 340 terrils ont été recensés ici dans les années 1970. Le marais audomarois, 37 km², est la plus vaste zone humide de la région."
+          }
+        ],
+        "links": [
+          {
+            "title": {
+              "en": "Regional park of the Caps et Marais d'Opale (in French)",
+              "fr": "Parc naturel régional des Caps et Marais d'Opale"
+            },
+            "url": "https://www.parc-opale.fr/"
+          },
+          {
+            "title": {
+              "en": "Wikipedia: the marsh (in French)",
+              "fr": "Wikipédia : marais audomarois"
+            },
+            "url": "https://fr.wikipedia.org/wiki/Marais_audomarois"
+          },
+          {
+            "title": {
+              "en": "Wikipedia: spoil heaps (in French)",
+              "fr": "Wikipédia : terril"
+            },
+            "url": "https://fr.wikipedia.org/wiki/Terril"
+          }
+        ]
+      }
+    },
+    {
+      "name": {
+        "en": "Sologne and Tronçais",
+        "fr": "Sologne et Tronçais"
+      },
+      "icon": "🦆",
+      "region": "france",
+      "map_spot": [
+        2,
+        1
+      ],
+      "state": "idea",
+      "about": {
+        "en": "Ponds, heath and old oak woods. Ponds and heath close in when nobody looks after them.",
+        "fr": "Des étangs, des landes et de vieilles chênaies. Étangs et landes se referment quand personne ne les entretient."
+      },
+      "real": {
+        "facts": [
+          {
+            "en": "Sologne is wooded country between the Loire and the Cher. The oak forest of Tronçais covers nearly 10,600 hectares, with about 130 of ponds.",
+            "fr": "La Sologne est une région boisée entre la Loire et le Cher. La chênaie de Tronçais couvre près de 10 600 hectares, dont environ 130 d'étangs."
+          }
+        ],
+        "links": [
+          {
+            "title": {
+              "en": "Wikipedia: Sologne (in French)",
+              "fr": "Wikipédia : Sologne"
+            },
+            "url": "https://fr.wikipedia.org/wiki/Sologne"
+          },
+          {
+            "title": {
+              "en": "Wikipedia: forest of Tronçais (in French)",
+              "fr": "Wikipédia : forêt de Tronçais"
+            },
+            "url": "https://fr.wikipedia.org/wiki/For%C3%AAt_de_Tron%C3%A7ais"
+          }
+        ]
+      }
     },
     {
       "name": {
@@ -1142,9 +1283,154 @@
       "icon": "🌲",
       "region": "france",
       "map_spot": [
-        3,
-        1
-      ]
+        2,
+        2
+      ],
+      "state": "idea",
+      "about": {
+        "en": "A mountain forest, and the life of old trees and dead wood.",
+        "fr": "Une forêt de montagne, et la vie des vieux arbres et du bois mort."
+      },
+      "real": {
+        "facts": [
+          {
+            "en": "The Chartreuse is a regional nature park in the foothills of the Alps, between 200 and 2,082 meters high.",
+            "fr": "La Chartreuse est un parc naturel régional des Préalpes, entre 200 et 2 082 mètres d'altitude."
+          }
+        ],
+        "links": [
+          {
+            "title": {
+              "en": "Regional park of the Chartreuse (in French)",
+              "fr": "Parc naturel régional de Chartreuse"
+            },
+            "url": "https://www.parc-chartreuse.net/"
+          }
+        ]
+      }
+    },
+    {
+      "name": {
+        "en": "Bay of Arcachon",
+        "fr": "Bassin d’Arcachon"
+      },
+      "icon": "🦪",
+      "region": "france",
+      "map_spot": [
+        0,
+        2
+      ],
+      "state": "idea",
+      "about": {
+        "en": "A tidal bay with seagrass, mudflats, oysters and birds on their way. It needs rules for tides and salt water.",
+        "fr": "Une baie à marées avec des herbiers, des vasières, des huîtres et des oiseaux de passage. Il faut des règles pour les marées et l'eau salée."
+      },
+      "real": {
+        "facts": [
+          {
+            "en": "At high tide the bay covers 174 km², at low tide 60. It has been a marine nature park since 2014, and matters worldwide for birds that spend the winter.",
+            "fr": "À marée haute, le bassin couvre 174 km², à marée basse 60. C'est un parc naturel marin depuis 2014, et un site d'importance internationale pour les oiseaux hivernants."
+          }
+        ],
+        "links": [
+          {
+            "title": {
+              "en": "Marine park of the bay (in French)",
+              "fr": "Parc naturel marin du bassin d'Arcachon"
+            },
+            "url": "https://parc-marin-bassin-arcachon.fr/"
+          },
+          {
+            "title": {
+              "en": "Wikipedia (in French)",
+              "fr": "Wikipédia"
+            },
+            "url": "https://fr.wikipedia.org/wiki/Bassin_d%27Arcachon"
+          }
+        ]
+      }
+    },
+    {
+      "name": {
+        "en": "Les Landes",
+        "fr": "Les Landes"
+      },
+      "icon": "🌾",
+      "region": "france",
+      "map_spot": [
+        1,
+        2
+      ],
+      "state": "idea",
+      "about": {
+        "en": "Pine forest on sand. What would a mix of trees change?",
+        "fr": "Une forêt de pins sur le sable. Que changerait un mélange d'arbres ?"
+      },
+      "real": {
+        "facts": [
+          {
+            "en": "People planted this forest in the 1800s, on poor sandy ground. In 2010 more than 80% of it was one kind of tree, the maritime pine.",
+            "fr": "Cette forêt a été plantée au XIXe siècle, sur des terrains sableux assez pauvres. En 2010, le pin maritime en couvrait plus de 80 %."
+          }
+        ],
+        "links": [
+          {
+            "title": {
+              "en": "Regional park of the Landes de Gascogne (in French)",
+              "fr": "Parc naturel régional des Landes de Gascogne"
+            },
+            "url": "https://www.parc-landes-de-gascogne.fr/"
+          },
+          {
+            "title": {
+              "en": "Wikipedia (in French)",
+              "fr": "Wikipédia"
+            },
+            "url": "https://fr.wikipedia.org/wiki/For%C3%AAt_des_Landes"
+          }
+        ]
+      }
+    },
+    {
+      "name": {
+        "en": "Vercors",
+        "fr": "Vercors"
+      },
+      "icon": "🐺",
+      "region": "france",
+      "map_spot": [
+        1,
+        3
+      ],
+      "state": "idea",
+      "about": {
+        "en": "A young forest that grows well and has few holes to nest in. Which trees can you afford to lose?",
+        "fr": "Une forêt jeune qui pousse bien, avec peu de cavités pour nicher. Quels arbres peut-on se permettre de perdre ?"
+      },
+      "real": {
+        "facts": [
+          {
+            "en": "On the Vercors plateau, the town of Die agreed in 2026 to leave about 80 hectares of its forest alone, and 10 more in small pieces. Volunteers count its trees, dead wood and nesting holes.",
+            "fr": "Sur le plateau du Vercors, la commune de Die s'est engagée en 2026 à laisser environ 80 hectares de sa forêt en libre évolution, et 10 autres par petits îlots. Des bénévoles y relèvent les arbres, le bois mort et les cavités."
+          }
+        ],
+        "links": [
+          {
+            "title": {
+              "en": "Rewilding France: the forest of Die (in French)",
+              "fr": "Rewilding France : la forêt communale de Die"
+            },
+            "url": "https://rewilding-france.com/foret-communale-de-die/"
+          },
+          {
+            "title": {
+              "en": "Rewilding France: counting with volunteers",
+              "fr": "Rewilding France : le suivi participatif (en anglais)"
+            },
+            "url": "https://rewilding-france.com/en/news/participatory-forest-monitoring/"
+          }
+        ]
+      }
     },
     {
       "name": {
@@ -1154,9 +1440,31 @@
       "icon": "🏔️",
       "region": "france",
       "map_spot": [
-        3,
-        2
-      ]
+        2,
+        3
+      ],
+      "state": "idea",
+      "about": {
+        "en": "High mountain: living by altitude, with a short summer.",
+        "fr": "La haute montagne : vivre selon l'altitude, avec un été court."
+      },
+      "real": {
+        "facts": [
+          {
+            "en": "The Écrins have been a national park since 1973. Their highest peak is 4,102 meters.",
+            "fr": "Les Écrins sont un parc national depuis 1973. Leur plus haut sommet atteint 4 102 mètres."
+          }
+        ],
+        "links": [
+          {
+            "title": {
+              "en": "Écrins National Park (in French)",
+              "fr": "Parc national des Écrins"
+            },
+            "url": "https://www.ecrins-parcnational.fr/"
+          }
+        ]
+      }
     },
     {
       "name": {
@@ -1166,9 +1474,48 @@
       "icon": "🐑",
       "region": "france",
       "map_spot": [
-        1,
-        2
-      ]
+        0,
+        4
+      ],
+      "state": "idea",
+      "about": {
+        "en": "Green hills, oak and beech, and short rivers to the sea. How much grazing is right?",
+        "fr": "Des collines vertes, des chênes et des hêtres, et de courtes rivières vers la mer. Combien de pâturage faut-il ?"
+      }
+    },
+    {
+      "name": {
+        "en": "Marshes of the Adour",
+        "fr": "Barthes de l’Adour"
+      },
+      "icon": "💧",
+      "region": "france",
+      "map_spot": [
+        0,
+        3
+      ],
+      "state": "idea",
+      "about": {
+        "en": "Let the water back into a drained marsh, then keep the right level for wet meadows, reeds and birds.",
+        "fr": "Laisser l'eau revenir dans un marais asséché, puis garder le bon niveau pour les prairies humides, les roseaux et les oiseaux."
+      },
+      "real": {
+        "facts": [
+          {
+            "en": "The Marais d'Orx, north of Bayonne, is one of these marshes. It has been a national nature reserve since 1995.",
+            "fr": "Le marais d'Orx, au nord de Bayonne, est l'un de ces marais. C'est une réserve naturelle nationale depuis 1995."
+          }
+        ],
+        "links": [
+          {
+            "title": {
+              "en": "Wikipedia: Marais d'Orx (in French)",
+              "fr": "Wikipédia : marais d'Orx"
+            },
+            "url": "https://fr.wikipedia.org/wiki/Marais_d%27Orx"
+          }
+        ]
+      }
     }
   ]
 }

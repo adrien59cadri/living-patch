@@ -2755,7 +2755,31 @@
           ],
           "herd": 6
         }
-      ]
+      ],
+      "real": {
+        "facts": [
+          "The Pennypack Creek runs through Philadelphia and the towns north of it. The Pennypack Trust looks after nearly a thousand acres along it, open to walkers from dawn to dusk.",
+          "Volunteers clear invasive plants and look after trees there."
+        ],
+        "links": [
+          {
+            "title": "Pennypack Ecological Restoration Trust",
+            "url": "https://pennypacktrust.org/"
+          },
+          {
+            "title": "Pennypack Trust: story map of the valley",
+            "url": "https://storymaps.arcgis.com/stories/93717060116148d58b0f277366603ce2"
+          },
+          {
+            "title": "6abc: volunteers on the Pennypack",
+            "url": "https://6abc.com/post/earth-day-trees-nature-forest/10495848/"
+          },
+          {
+            "title": "Temple University: study of Pennypack Creek",
+            "url": "https://tyler.temple.edu/sites/tyler/files/p/PPCreek_ExecSum.pdf"
+          }
+        ]
+      }
     },
     {
       "id": "tinicum",
@@ -3001,7 +3025,18 @@
       "map_spot": [
         2,
         2
-      ]
+      ],
+      "real": {
+        "facts": [
+          "Tinicum Marsh is the largest freshwater tidal marsh left in Pennsylvania. It is part of the John Heinz refuge, America's first urban wildlife refuge, set up in 1972."
+        ],
+        "links": [
+          {
+            "title": "John Heinz National Wildlife Refuge at Tinicum",
+            "url": "https://www.fws.gov/refuge/john-heinz-tinicum"
+          }
+        ]
+      }
     },
     {
       "id": "beaver_pond",
@@ -3300,7 +3335,22 @@
             "plant_purple-loosestrife"
           ]
         }
-      ]
+      ],
+      "real": {
+        "facts": [
+          "This patch is made up, but such ponds are real. By the end of the 1800s trapping had emptied Pennsylvania of beavers. They are back in most of the places where they used to live."
+        ],
+        "links": [
+          {
+            "title": "Pennsylvania Game Commission: beaver",
+            "url": "https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/beaver"
+          },
+          {
+            "title": "Maryland DNR: Leave it to beavers",
+            "url": "https://news.maryland.gov/dnr/2021/01/01/leave-it-to-beavers-keystone-species-provides-nature-based-restoration"
+          }
+        ]
+      }
     },
     {
       "id": "meadow",
@@ -3513,7 +3563,18 @@
           ],
           "woody": 2
         }
-      ]
+      ],
+      "real": {
+        "facts": [
+          "This patch is made up, but the choice of when to mow is real. Pennsylvania's Game Commission advises mowing outside the nesting season, which runs from about April to August."
+        ],
+        "links": [
+          {
+            "title": "Pennsylvania Game Commission: mowing and wildlife",
+            "url": "https://www.pa.gov/agencies/pgc/habitat-management/landowner-assistance/improving-habitat-for-wildlife/mowing-and-wildlife"
+          }
+        ]
+      }
     },
     {
       "id": "backyard_wood",
@@ -3815,7 +3876,22 @@
             "reptile_eastern-milksnake"
           ]
         }
-      ]
+      ],
+      "real": {
+        "facts": [
+          "This patch is modeled on a shaded wood behind a real house, where garden plants had gone wild. Several of the weeds in the game are on the state's list of invasive plants."
+        ],
+        "links": [
+          {
+            "title": "Pennsylvania DCNR: invasive plant fact sheets",
+            "url": "https://www.pa.gov/agencies/dcnr/conservation/wild-plants/invasive-plants/invasive-plant-fact-sheets"
+          },
+          {
+            "title": "Penn State Extension: dead wood for wildlife",
+            "url": "https://extension.psu.edu/dead-wood-for-wildlife"
+          }
+        ]
+      }
     }
   ],
   "paths": [
@@ -4234,6 +4310,100 @@
         }
       ],
       "end": "Two patches that were in ruins have come through a whole year, and what happens in one is felt in the other. The next years could bring in the meadow, the woods and the marsh."
+    }
+  ],
+  "planned": [
+    {
+      "name": "Mussel river",
+      "icon": "🐚",
+      "region": "northeast_pa",
+      "map_spot": [
+        0,
+        2
+      ],
+      "state": "idea",
+      "about": "The lower Schuylkill. Mussels clear the water, clear water lets plants grow, and plants shelter fish. Mussels need the right fish to carry their young, so fish come first.",
+      "real": {
+        "facts": [
+          "Philadelphia raises freshwater mussels in a hatchery of its own. The city says one adult can filter 10 to 15 gallons of water a day."
+        ],
+        "links": [
+          {
+            "title": "Philadelphia Water Department: the mussel hatchery",
+            "url": "https://water.phila.gov/blog/mussel-hatchery-returns-to-fairmount-water-works/"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Mountain brook",
+      "icon": "🎣",
+      "region": "northeast_pa",
+      "map_spot": [
+        0,
+        3
+      ],
+      "state": "idea",
+      "about": "The Poconos. Brook trout, the shade of hemlocks, and old dams to take out.",
+      "real": {
+        "facts": [
+          "In August 2024 a dam was taken out of Dilldown Creek in Monroe County, to give the stream back its natural course."
+        ],
+        "links": [
+          {
+            "title": "Pennsylvania Fish and Boat Commission: reconnecting Dilldown Creek",
+            "url": "https://www.pa.gov/agencies/fishandboat/conservation/conservation-at-work/reconnecting-dilldown-creek-dec-2024.html"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Oyster reef",
+      "icon": "🦪",
+      "region": "northeast_pa",
+      "map_spot": [
+        1,
+        3
+      ],
+      "state": "idea",
+      "about": "New York Harbor. Build the ground itself, then keep it alive while few young oysters settle.",
+      "real": {
+        "facts": [
+          "The Billion Oyster Project has been rebuilding oyster reefs in New York Harbor since 2014. Its own monitoring says that few young oysters settle by themselves so far."
+        ],
+        "links": [
+          {
+            "title": "Billion Oyster Project",
+            "url": "https://www.billionoysterproject.org/"
+          },
+          {
+            "title": "Oyster monitoring report, 2025",
+            "url": "https://www.billionoysterproject.org/media/reports/nyc-oyster-monitoring-report-2025"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Pine Barrens",
+      "icon": "🔥",
+      "region": "northeast_pa",
+      "map_spot": [
+        2,
+        3
+      ],
+      "state": "idea",
+      "about": "New Jersey. Use fire on purpose: with too little the oaks close in, with too much the young are lost.",
+      "real": {
+        "facts": [
+          "The Pinelands National Reserve covers over a million acres, 22% of New Jersey, and is home to dozens of rare plants and animals."
+        ],
+        "links": [
+          {
+            "title": "New Jersey Pinelands Commission: the reserve",
+            "url": "https://www.nj.gov/pinelands/reserve/"
+          }
+        ]
+      }
     }
   ]
 }

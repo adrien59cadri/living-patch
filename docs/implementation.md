@@ -80,7 +80,7 @@ Paths below are relative to the repository root or to `app/src/` for frontend mo
 | Daily difficulty | `buildPuzzle` retries thin or easy deals. Preserve casual play with `board.isCalm`, `breedsAt` and `DAILY_CLOSES_EVERY`. Check `casualDaily.test.ts` and `gameVariety.test.ts` after changing scores or the interaction graph. |
 | Population | `birthsOf`, `roomFor` and `feed` govern growth and consumption. `isUnhunted` checks outbreaks. Invasive plants can be pulled. Predators only slow pests marked `only_slowed` in newer long games. |
 | Chapters | `chapters.ts` sets place-specific goals through `landJob` and `goalsNow`. `Chapter.brings` holds back species. Simulation loops must handle `isOver` at chapter boundaries and continue with `goOn`. Check every land with `chapters.test.ts`. |
-| Cards and arrivals | `answersFor` keeps solutions available. `risksOf` and `firstToLeave` handle vulnerable animals. In Let them come, `board.animalsCome` restricts cards to plants and `nearbyOf`, `lackOf` and `settle` govern arrivals. Deck neighbors use `comersOf` and sourced `arrives` data. |
+| Cards and arrivals | `answersFor` keeps solutions available. `risksOf` and `firstToLeave` handle vulnerable animals. In Let them come, `board.animalsCome` restricts cards to plants and `nearbyOf`, `lackOf` and `settle` govern arrivals. `settling.ts` is view only: which animals are ready, here or raising young. Deck neighbors use `comersOf` and sourced `arrives` data. |
 | Map | Pack `paths`, `lines` and deck `map_spot` feed `MapPage.tsx`. `patches.ts` computes starting help with `helpFrom` and `withRiver`. A ladder (`ladder` on a path's `opens`) brings only the kinds listed for it, and the stream stays blocked. Opening streams, sharing nursery stock and creating corridors benefit future games. |
 | Actions and views | Add move descriptions to `actions.ts`. `tree.ts` and `Land.tsx` control visibility. `ahead.ts` orders cards for display. `Views.tsx` uses `turns.ts` for history. |
 
@@ -88,7 +88,9 @@ For the version history, see the comment above `LONG_RULES` in [game.ts](../app/
 
 ### Decks and regional data
 
-Pennsylvania decks live in `pack-tools/packs/0-base.json`. The Élorn deck lives in `1-france.json`. The pack's `planned` entries are map previews. Only decks are playable.
+Pennsylvania decks live in `pack-tools/packs/0-base.json`. The Élorn deck lives in `1-france.json`. The pack's `planned` entries are map previews, `in_progress` or an `idea`. Only decks are playable.
+
+**In real life** (`/real`, `RealLifePage`) gathers what is true: `real` on a deck or planned place (facts and links, each fact found on a linked page) and every topic of `lessons.ts`. Link to it with `realPlace` and `realTopic` from `realLife.ts` wherever a player may want to know more. Put new sources there, not in the text of a screen. `topicsOf` picks a species' topics from its traits.
 
 | Deck | Distinctive rules |
 |---|---|

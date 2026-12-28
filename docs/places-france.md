@@ -1,6 +1,6 @@
 # Places in France
 
-A map of France like the one around Philadelphia. **The map and the first game, the Élorn valley near Brest, are built. "Add the map of France" on the map of places shows them. The Loire has its data, and the other four are not researched.** Checked December 2026.
+A map of France like the one around Philadelphia. **The map and the first game, the Élorn valley near Brest, are built. "Add the map of France" on the map of places shows them, marked as in progress. Each place on it says "In progress" or "Future idea", and what it would be about. The Loire has its data, and the other four are not researched.** Checked December 2026.
 
 ## The places
 

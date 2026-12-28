@@ -319,6 +319,11 @@ export const StartSchema = z
   })
   .strict();
 
+/** The real place behind a patch: what is true about it, each fact found on one of the pages linked, and where to read on */
+export const RealPlaceSchema = z
+  .object({ facts: listOf(TextSchema), links: listOf(z.object({ title: TextSchema, url: z.string().url() }).strict()) })
+  .strict();
+
 /** A place to play: which species of a guide take part, and what can go wrong. The rules themselves are in the app. */
 export const DeckSchema = z
   .object({
@@ -332,6 +337,7 @@ export const DeckSchema = z
     about: TextSchema,
     source: z.string().url(),
     checked: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    real: RealPlaceSchema.optional(),
     /** The kinds of land, which take turns by day, and the setbacks that take turns on each */
     lands: listOf(z.object({ land: word(LANDS), setbacks: listOf(word(SETBACK_IDS)),
       /** Only in long games, and only in those begun with these rules or later. They come after the first setback */
@@ -419,9 +425,9 @@ export const CampaignSchema = z
   .object({ id: z.string().regex(PACK_ID_PATTERN), name: z.string().min(1), about: z.string().min(1), steps: z.array(CampaignStepSchema).min(1), end: z.string().min(1) })
   .strict();
 
-/** A place that is not a game yet, so the map can show what is planned */
+/** A place that is not a game yet: being made, or only an idea. `about` says what the player would do there */
 export const PlannedPlaceSchema = z
-  .object({ name: TextSchema, icon: z.string().min(1), region: RegionSchema, map_spot: z.tuple([z.number().int().nonnegative(), z.number().int().nonnegative()]) })
+  .object({ name: TextSchema, icon: z.string().min(1), region: RegionSchema, map_spot: z.tuple([z.number().int().nonnegative(), z.number().int().nonnegative()]), state: z.enum(['in_progress', 'idea']), about: TextSchema, real: RealPlaceSchema.optional() })
   .strict();
 
 export const PackMetadataSchema = z

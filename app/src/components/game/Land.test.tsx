@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { longGameIn, wildGameIn } from '../../lib/decks';
@@ -105,9 +106,10 @@ describe('the info on volunteers', () => {
     // jsdom has no modal dialogs
     HTMLDialogElement.prototype.showModal ??= function () { this.open = true; };
     HTMLDialogElement.prototype.close ??= function () { this.open = false; };
-    render(<Land board={board} state={startGame(board)} onMove={() => {}} only={['volunteers']} />);
+    render(<MemoryRouter><Land board={board} state={startGame(board)} onMove={() => {}} only={['volunteers']} /></MemoryRouter>);
     fireEvent.click(screen.getByRole('button', { name: 'Learn more: Volunteers in the valley' }));
     expect(screen.getByText('Work for the whole map')).toBeInTheDocument();
     expect(screen.getByText('Open a blocked stream')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /More about the real world/ })).toHaveAttribute('href', '/real?topic=volunteers');
   });
 });

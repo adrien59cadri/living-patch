@@ -3,6 +3,7 @@ import {
 } from './game';
 import { ACTIONS } from './actions';
 import type { ActionId } from './actions';
+import { youngSince } from './settling';
 import { noteOn, titleOf } from './points';
 import type { Board, GameState, Move } from './game';
 
@@ -86,6 +87,9 @@ export function historyOf(board: Board, moves: Move[]): History {
     // Where animals come by themselves, they do so last
     for (const id of state.patch.filter(id => !before.patch.includes(id))) {
       beats.push({ turn, id, tone: 'good', ...arrival(board, { ...state, patch: state.patch.filter(p => p !== id) }, id) });
+    }
+    if (board.animalsCome) for (const id of youngSince(board, before, state)) {
+      beats.push({ turn, id, tone: 'good', title: `${nameOf(board, id)} has young`, why: `There is enough here to raise them. Now ${countOf(board, state, id)}` });
     }
     for (const id of state.patch) {
       if (!isUnhunted(board, state.patch, id) || countOf(board, state, id) < RUNAWAY_AT) continue;

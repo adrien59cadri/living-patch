@@ -33,7 +33,7 @@ So the choice is not "which is best" but "which place suits which purpose". The 
 - A great work is one decision, remembered by name, and gives old patches a reason to be visited again
 
 ## What to try first
-0. Show the three steps (good land, arrived, breeding) for a few animals in today's game. It is useful by itself, and the works need it
+0. Built: the three steps (home ready, here, raising young) are shown in "Let them come". Question: do players use them?
 1. One work each in three places, with the payment over time, and nothing for the map yet. Question: is saving for it more fun than ending turns?
 2. What each path gives to the map
 3. Harmony, and its place on the map and in the achievements
