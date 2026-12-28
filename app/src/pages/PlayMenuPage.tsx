@@ -56,6 +56,7 @@ export default function PlayMenuPage() {
           return <Row key={region} to={mapPath(region)} name={`Map of ${REGIONS[region].label}`}>{started} of {places.length} {places.length === 1 ? 'place' : 'places'} started{isUnfinished && ' · in progress'}</Row>;
         })}
       </Group>
+      {preferences.betaReef && <ul><Row to="/play/reef" name="Two reefs, one boat">A three-minute oyster trial</Row></ul>}
       {preferences.betaCampaign && (
         <Group id="story" title="Story" about="The same kind of game, told in missions. A trial.">
           <Row to="/play/story" name="Bring the creek back">Six missions over one year, on patches that you come back to</Row>
