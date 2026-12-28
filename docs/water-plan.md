@@ -1,6 +1,20 @@
 # Water in every patch
 
-**Proposal for Claude’s review before task 35.** Start with **new Long and Let them come games** under a new rules number. Leave daily games alone until both modes have been played. Replay every earlier save with its original rules, including the weather trial. Retire the trial switch for new starts. The [earlier pond experiments](#water-at-the-beaver-pond) below explain the trade-offs. The separate overflow pond stays deferred.
+**Approved for [task 35](tasks.md#35-water-in-every-patch), with the [changes below](#changes-from-the-review).** Start with **new Long and Let them come games** under a new rules number. Leave daily games alone until both modes have been played. Replay every earlier save with its original rules, including the weather trial. Retire the trial switch for new starts. The [earlier pond experiments](#water-at-the-beaver-pond) below explain the trade-offs. The separate overflow pond stays deferred.
+
+## Changes from the review
+
+These win over the text that follows.
+
+1. **A dry year is not six dry turns.** With the table below, six in a row empty every land, and even a full pond with beavers ends as a meadow. Today a dry year leaves a wet meadow, and four beavers hold the pond. So a dry year is dry, steady, dry, steady, dry, steady. A full pond then ends at 1 without beavers
+2. **Beavers slow the loss.** With four builders, the pond skips the air demand of the first dry turn and of every second one after it. In a dry year a full pond then stays at 3. In a rare run of six dry turns it falls to 1, so they do not hold back everything
+3. **A tidal marsh does not dry out.** The tide returns whatever the weather is, so Tinicum never falls below 2. Its trouble stays the flood
+4. **An empty soil gives a warning first.** The first turn at zero stops growth, as planned. The second turn in a row does what a drought does today to the same plants, and what protects them now still does. Otherwise dry woods would have nothing to fear
+5. **A dug hollow holds 2 units and empties last**, after the soil around it. With one unit, a single dry turn would take every pond species
+6. **One picture.** Draw the box with the look of today's pond picture: water in blue, arrows with numbers, and the sentence. The sum in digits goes under "How this works"
+7. **Check two rows of the table.** For the creek and the hedges, normal starts at 1, so "below normal" and "empty" must be equal. They say 809 and 564. A second count gave 796 for the creek, both times
+
+Also report how often the box **changes what a good player does** in each land. If the woods are nearly always full, say so. Then their numbers need work, not the picture.
 
 ## Read the box
 
@@ -59,7 +73,7 @@ Python 3, one Random(seed) per run for seeds 0 through 999, reset for each row. 
 | Beaver pond | 2,166 | 197 | 9,318 |
 | Pond with leak | 6,917 | 594 | 9,757 |
 
-The [trial comparison](tasks.md#34-water-in-every-patch-the-plan) saw losses rise from 113 to 134 in Let them come (+19%) and 43 to 91 in Long (+112%). This test measures exposure only. I expect smaller increases with a sound pond because a single dry turn from full keeps pond fit. Long still risks repeated losses, especially in a six-turn drought. A persistent leak more than triples time below normal. Mend **before** rain, close the outlet, and delay open-water species if the preview crosses below Marsh. A full pond cannot survive six dry turns intact by repairs alone. Offer shore plants and show which residents will leave. In woods and fields expect slower growth before outright losses.
+The [trial comparison](https://github.com/adrien59cadri/living-patch/pull/175) saw losses rise from 113 to 134 in Let them come (+19%) and 43 to 91 in Long (+112%). This test measures exposure only. I expect smaller increases with a sound pond because a single dry turn from full keeps pond fit. Long still risks repeated losses, especially in a six-turn drought. A persistent leak more than triples time below normal. Mend **before** rain, close the outlet, and delay open-water species if the preview crosses below Marsh. A full pond cannot survive six dry turns intact by repairs alone. Offer shore plants and show which residents will leave. In woods and fields expect slower growth before outright losses.
 
 Before shipping, compare losses per land and mode on matched deals and equal turns with the same player policy. Include an idle run and a forecast-aware run. Stop for review above a quarter more losses in any land, or any increase from zero. Check old fixed games unchanged. Claude should first review the local fit boundaries, especially the six-turn drought and the price of losing a hollow.
 
