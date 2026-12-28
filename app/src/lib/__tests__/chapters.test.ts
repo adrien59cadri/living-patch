@@ -79,11 +79,16 @@ describe('chapters with goals', () => {
     expect(big.map(m => priceOf(board, start, m))).toEqual([null, null, null, null]);
     const second = { ...start, long: { ...start.long!, chapter: 2, wentOn: true } };
     expect(big.every(m => canDo(board, second, m))).toBe(true);
+    expect(isWet(play(board, second, { type: 'dam' }))).toBe(true);
+  });
+
+  it('ask for water on the land in games from before rules 19', () => {
+    const board = longGameIn(decks[0], species, symbiosis, 'a', 18)!;
+    const start = startGame(board);
+    const second = { ...start, effort: 100, long: { ...start.long!, chapter: 2, wentOn: true } };
     const water = (state: GameState) => goalsNow(board, state).find(g => g.text === 'Water on the land')!.met;
     expect(water(second)).toBe(false);
-    const dammed = play(board, second, { type: 'dam' });
-    expect(isWet(dammed)).toBe(true);
-    expect(water(dammed)).toBe(true);
+    expect(water(play(board, second, { type: 'dam' }))).toBe(true);
   });
 
   it('do not count pulling weeds as help once trained volunteers would do it, from rules 14', () => {

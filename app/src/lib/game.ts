@@ -137,8 +137,9 @@ export const MIN_CHOICES = 3;
  *  Since 15, an animal without its usual food or home can come, but is at risk (`board.soft`)
  *  Since 16, Tinicum Marsh has midges and algae, so that fish find food there (`added` in the deck)
  *  Since 17, there are more hawks, owls and snakes, and raccoons and others raid the nests of all turtles
- *  Since 18, three more birds eat the emerald ash borer, and birds only slow it in long games (`only_slowed` on the taxon) */
-export const LONG_RULES = 18;
+ *  Since 18, three more birds eat the emerald ash borer, and birds only slow it in long games (`only_slowed` on the taxon).
+ *  Since 19, chapter 2 by the creek, in the woods and in the meadow is about their own troubles, not about water */
+export const LONG_RULES = 19;
 /** The most there can be of an animal at risk */
 export const AT_RISK_ROOM = 4;
 /** An animal that is not closely tied to what it eats here needs this many kinds of food */
@@ -936,6 +937,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     setting, speciesById: byId, needs, eats, hunters, start, comers, hasNeighbors: nextDoor.length > 0 && comers.length > 0, deck, pondLife, wetLife, spareBank,
     pestEaters: coming.flatMap(i => (i.pest ? [i.pest.eatenBy] : [])), skipsWater: isBehindDam || isField || isShady || isHedged || land === 'marsh',
     hasAllFour: version >= 8,
+    isAboutLand: version >= 19,
     situation, laterPlants, holdsPlants: version >= 14, handsOff: version >= 14 ? HANDS_OFF : HANDS_OFF_BEFORE,
     isBest: id => (isBehindDam ? atHomeAt(byId.get(id)!, POND, true) : atHome(id)),
     isRare: id => isThreatened(byId.get(id)!),

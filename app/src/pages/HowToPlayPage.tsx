@@ -90,13 +90,13 @@ export default function HowToPlayPage() {
           </p>
           <List>
             <li><strong>Chapter 1, Take root:</strong> plants, and the first animals. Give animals a second food or home, so that losing one species does not cost you another.</li>
-            <li><strong>Chapter 2, Bring back the water:</strong> dig a pond for {CHAPTER_POND_COST} effort or dam the creek, and make a home for water life. The marsh and the Beaver pond are wet already, so there it is about the hunters, in the Meadow about keeping it open, and in the Backyard wood about letting light in.</li>
+            <li><strong>Chapter 2</strong> is about what troubles the place. In the Pennypack Creek valley it depends on the land you were dealt: hold the banks of the creek, fill the floor of the woods that deer ate bare, or keep invaders out of the meadow. In Tinicum and at the Beaver pond it is about hunters, in the Meadow about keeping it open, in the Backyard wood about letting light in, and in the Élorn valley about joining up the hedges.</li>
             <li><strong>Chapter 3, Make it whole:</strong> hunters from the top of the food chain, many pillars, and a setback that costs no animal though you paid nothing to stop it.</li>
             <li><strong>Chapter 4, Let it go:</strong> set up what works without you, then only end turns, {HANDS_OFF} in a row. Pulling weeds is fine once your volunteers are trained. At least {Math.round(STILL_HERE * 100)}% as many species have to be here as when the chapter began.</li>
             <li><strong>After that</strong> the land is yours to shape.</li>
           </List>
           <p>
-            From chapter 2 on you can arrange a yearly hunt, and train your volunteers for {CREW_COST} effort: they then pull out one invasive plant a turn, once it has been here for a turn.
+            From chapter 2 on you can dig a pond for {CHAPTER_POND_COST} effort where the ground allows it, arrange a yearly hunt, and train your volunteers for {CREW_COST} effort: they then pull out one invasive plant a turn, once it has been here for a turn.
             From chapter 3 on a deer fence ({DEER_FENCE_COST}) keeps deer out for good, and a plant nursery ({NURSERY_COST}) adds {NURSERY_GROWS} a turn to the plant you have the fewest of, or to one you pick on the volunteers tile. Picking costs nothing, but it counts as doing something, so quiet turns start again.
             If a wish does not suit you, ask for another for {NEW_WISH_COST} effort.
           </p>

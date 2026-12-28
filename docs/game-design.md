@@ -130,11 +130,14 @@ The same rules on new land, without a last turn. It is for playing longer with s
   | Chapter | Goals | Opens |
   |---|---|---|
   | 1. Take root | 15 kinds of animals, 10 of them with a second food or home, 3 turns without a loss | |
-  | 2. Bring back the water | A pond or a dam, 12 kinds of water life, 3 trees or shrubs that hold the bank | Water life, pond (25 effort), dam, yearly hunt, trained volunteers |
+  | 2. Heal the creek (`LONG_RULES` 19) | 3 trees or shrubs that hold the bank, 12 kinds of water life, 5 turns without a loss | Water life, pond (25 effort), dam, yearly hunt, trained volunteers |
+  | 2. Fill the forest floor, in the woods (`LONG_RULES` 19) | At most 2 deer, 8 kinds of plants under the trees, 5 turns without a loss | The same |
+  | 2. Fill the meadow, on open ground (`LONG_RULES` 19) | 10 kinds of grasses and wildflowers, 3 turns without an invader, 5 turns without a loss | The same |
   | 2. Bring back the hunters, on land that is wet from the start | 4 hunters that nothing here hunts, 5 turns without a loss, and 3 turns without an invader (marsh) or the water settled (Beaver pond) | Those hunters, yearly hunt, trained volunteers |
   | 3. Make it whole (`LONG_RULES` 8) | 4 hunters that nothing here hunts (on wet land: 3 threatened species, or 8 animals thriving), 25 pillars, and a setback that costs no animal though nothing was paid to stop it | The top hunters, where they did not come in chapter 2, a deer fence (25), a plant nursery (15) |
   | 4. Let it go (`LONG_RULES` 8) | Deer and weeds looked after (a hunt or fence, and trained volunteers), 10 turns of only ending the turn, and 90% as many species as when it began | A portrait of all that lives there, then open play |
 
+  - **A chapter is about what is wrong with the place** (`LONG_RULES` 19). Chapter 2 of the Pennypack valley was "Bring back the water" on every land, though a creek runs there and nothing is dry. A player asked for stories, goals and names that fit the place. Its goals now come from what troubles each land in our [notes](knowledge/README.md): floods, deer and invasive plants. A pond or a dam can still be built, but is no longer asked for. Games begun before keep their goals, with the chapter called "A home for water life". A story about bringing water back belongs only where water is missing, such as the Beaver pond after its dam broke.
   - **No chapter can get stuck**: a goal never asks for more than 60% of what was dealt, and a test plays every land through. "3 in 4 animals with a second food" could not be met: even with every card played, only about two thirds have one.
   - **Held back** are species that would have no place yet. An animal waits too if all it can live on waits. Whatever runs wild, and every pest, keeps something that eats it from the start.
   - **Trained volunteers** (20 effort) pull out one invasive plant a turn, after it has done a turn of harm.

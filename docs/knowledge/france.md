@@ -64,14 +64,13 @@ Same method, grades and limits as the [main page](README.md). Every [K] number i
 | Nothing makes otters a danger to mussels | Right [K53] |
 
 ### Proposed, not done
-1. **Drought in the Élorn**: let joined hedges soften it (a shorter drought) instead of stopping it. It needs a new rules number, so that saved games stay the same.
-2. **Loire, islands**: clearing an island costs plants first and pays off later, above all in low water [K58].
-3. **Loire, damaged banks**: rock holds at once and stays poor; willows take time and grow richer [K59]. This fits "nature's way first".
-4. **Loire, low water**: summer heat is the danger for salmon, and cool water upstream the refuge [K56].
-5. **Farm field**: late mowing and long fallows as actions, with ground-nesting birds as the goal [K60, K63].
-6. **Les Landes**: processionary moths as the pest, and birch, a tall hedge and great tits as answers that weaken as pines grow [K65, K66, K68].
-7. **Ponds**: a dry year the player chooses, good for plants in the next year [K79].
-8. **Arcachon**: planting that looks good at first and then fails where the current is strong [K70, K71].
+1. **Loire, islands**: clearing an island costs plants first and pays off later, above all in low water [K58].
+2. **Loire, damaged banks**: rock holds at once and stays poor; willows take time and grow richer [K59]. This fits "nature's way first".
+3. **Loire, low water**: summer heat is the danger for salmon, and cool water upstream the refuge [K56].
+4. **Farm field**: late mowing and long fallows as actions, with ground-nesting birds as the goal [K60, K63].
+5. **Les Landes**: processionary moths as the pest, and birch, a tall hedge and great tits as answers that weaken as pines grow [K65, K66, K68].
+6. **Ponds**: a dry year the player chooses, good for plants in the next year [K79].
+7. **Arcachon**: planting that looks good at first and then fails where the current is strong [K70, K71].
 
 ## How far to trust this
 - **Mostly summaries.** For nearly all studies we read only the authors' summary. The search was not systematic.
