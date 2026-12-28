@@ -69,7 +69,7 @@ In the marsh example this is the first dry turn. Announce both height and limit 
 ## Boundaries and decisions
 
 - Keep daily patches and existing saves on current behavior. Future long and wild starts need a new LONG_RULES version, deterministic weather from a separate seed stream, recorded work and matching forecast, replay and undo tests. Replace overlapping dry and break events in the new model.
-- The creek could reuse wear and maintenance while keeping through-flow. Tinicum needs tidal exchange before assuming a rain-fed limit. For the Loire, show a flood pulse exposing or drowning sandbars, without a player-built height limit. Check [task 21](tasks.md#21-sand-and-floods-on-the-loire).
+- The creek could reuse wear and maintenance while keeping through-flow. Tinicum needs tidal exchange before assuming a rain-fed limit. For the Loire, show a flood pulse exposing or drowning sandbars, without a player-built height limit. Check [the Loire research](knowledge/france.md#spring-on-the-middle-loire-and-lower-cher).
 - Decide whether the reserve is understandable, whether a lower target should persist, and whether waiting about three turns across 24 feels active. Test these with players before committing to C.
 
 ## Stored water for a dry year
