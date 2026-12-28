@@ -1,3 +1,4 @@
+import { TRIALS } from '../lib/trials';
 import { TrialButton } from '../components/game/TrialButton';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
@@ -58,16 +59,12 @@ export default function PlayMenuPage() {
         })}
       </Group>
       <Group id="trials" title="Try new features" about="Turn trials off again in Settings. Existing games keep their rules.">
-        <Row to="/play/reef" name="Two reefs, one boat">A three-minute oyster trial</Row>
-        <Row to="/play/story" name="Bring the creek back">A campaign of six missions over one year</Row>
-        <li className="py-2 text-sm">
-          <p>Rain and leaks change water levels in new Beaver pond games.</p>
-          <TrialButton trial="betaWeather" to="/play/long/beaver_pond" label={preferences.betaWeather ? 'Weather and dams' : 'Turn on Weather and dams'} />
-        </li>
-        <li className="py-2 text-sm">
-          <p>Choose a slower pace when starting a new long game. Plants take time to grow.</p>
-          <TrialButton trial="betaSlow" to="/play/long" label={preferences.betaSlow ? 'Slower pace' : 'Turn on Slower pace'} />
-        </li>
+        {TRIALS.map(({ key, name, about, to }) => key === 'betaCampaign'
+          ? <Row key={key} to={to} name={name}>{about}</Row>
+          : <li key={key} className="py-2 text-sm">
+            <TrialButton trial={key} to={to + '?trial=' + key} label={preferences[key] ? name : 'Turn on ' + name} />
+            <p>{about}</p>
+          </li>)}
       </Group>
       <p className="text-sm"><Link to="/play/replay" className={LINK}>Watch a replay</Link> · <Link to="/play/records" className={LINK}>Achievements</Link> <span aria-hidden="true">·</span> <Link to="/play/how" className={LINK}>How to play</Link> <span aria-hidden="true">·</span> <Link to="/real" className={LINK}>In real life</Link> <span aria-hidden="true">·</span> <Link to="/settings" className={LINK}>Settings</Link></p>
     </div>

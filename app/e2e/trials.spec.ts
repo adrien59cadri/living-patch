@@ -1,0 +1,36 @@
+import { test, expect } from './fixtures';
+
+test('start all trials from the menu and keep old pond rules until confirmation', async ({ page }) => {
+  test.setTimeout(30000);
+  await page.setViewportSize({ width: 360, height: 780 });
+  const menu = () => page.goto('/#/play');
+  const button = (name: RegExp) => page.getByRole('button', { name });
+  const game = (id: string) => page.evaluate(key => JSON.parse(localStorage.getItem('living-patch-game-long-v1') ?? '{}')[key]?.game, id);
+  await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
+  await page.goto('/#/play/world/northeast_pa/beaver_pond');
+  await button(/^End turn$/).click();
+  const saved = await game('beaver_pond/wild');
+  await menu();
+  await expect(page.getByText('Two reefs, one boat')).toHaveCount(0);
+  await button(/Turn on The valley/).click();
+  await button(/Continue saved game/).click();
+  await button(/^End turn$/).click();
+  expect(await game('beaver_pond/wild')).toMatchObject({ seed: saved.seed, rules: saved.rules, moves: [...saved.moves, { type: 'end' }] });
+  await menu();
+  await button(/^The valley/).click();
+  await button(/New patch/).click();
+  expect((await game('beaver_pond/wild')).seed).toMatch(/!valley1$/);
+  await menu();
+  await button(/Turn on Weather/).click();
+  await button(/^End turn$/).click();
+  expect((await game('beaver_pond')).seed).toMatch(/!pond1$/);
+  await menu();
+  await button(/Turn on Slower/).click();
+  await expect(page.getByRole('checkbox', { name: /Slower pace/ })).toBeChecked();
+  await button(/New patch/).click();
+  expect((await game('beaver_pond')).seed).toMatch(/^slow-/);
+  await menu();
+  await page.getByRole('link', { name: /Bring the creek back/ }).click();
+  await button(/Turn it on and play/).click();
+  await expect(page.getByRole('region', { name: 'Next mission' })).toBeVisible();
+});
