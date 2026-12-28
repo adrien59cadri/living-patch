@@ -308,9 +308,10 @@ End with a ranking of the places and the reason for it.
 - what sources say about dams people build for beavers, how they are kept up, how water is let out of a pond without breaking the dam, and how rain, drought and leaks change the level
 - two or three sets of rules, from the smallest change to the fullest, one of them being the idea above
 - a picture of the water for a phone 360 px wide, as a sketch for each state: the level now and how high the dam can hold it, rain or dry weather now and next, a leak and how bad it is, and which way the water is going. Say it in words too, not only by color or movement
+- **stored water for dry years**, an idea from the player: on some patches, the player can build an extra pond ahead of time that feeds the ground in a dry spell. Say which patches suit it and why, how much it holds, how it refills, and what it does beside today's "Dig a pond", the dams and the hedges, which already soften some droughts. Look for a natural way first (beaver ponds, vernal pools, wet ground that holds rain) and a built one second. The [seasons plan](seasons-plan.md) had a first version
 - which other places could use it: the creek's own dam, Tinicum's marsh, and floods on the Loire (task 21)
 
-**Test** each set of rules with a throwaway model, or on a copy of the rules that is not merged. Report how many turns the player waits for water, how often the pond is lost with and without beavers, and whether planning ahead beats acting late.
+**Test** each set of rules with a throwaway model, or on a copy of the rules that is not merged. Report how many turns the player waits for water, how often the pond is lost with and without beavers, and whether planning ahead beats acting late. Compare a dry year with and without stored water, and make sure that building it is not always the right choice.
 
 **Watch out**
 - Seasons are [on hold](seasons-plan.md). Wet and dry spells only
