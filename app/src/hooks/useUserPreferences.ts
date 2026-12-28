@@ -11,6 +11,7 @@ export interface UserPreferences {
   /** Offer the campaign, which is a trial */
   betaCampaign: boolean;
   betaReef: boolean;
+  betaWeather: boolean;
   /** Offer a slower pace for new long games, which is a trial */
   betaSlow: boolean;
   /** Play any place of a map from the start, instead of opening one with another */
@@ -25,6 +26,7 @@ export const defaultPreferences: UserPreferences = {
   speciesLanguage: 'en',
   betaCampaign: false,
   betaReef: false,
+  betaWeather: false,
   betaSlow: false,
   allPlaces: false,
   level: 'usual',
