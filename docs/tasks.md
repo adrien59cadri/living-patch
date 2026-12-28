@@ -12,7 +12,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 |---|---|---|---|---|
 | 23 | [Weather and dams, a trial](#23-weather-and-dams-a-trial) | Build | Large | Open |
 | 19 | [Tidy the documents](#19-tidy-the-documents) | Repo | Medium | Open |
-| 20 | [Take the herd out of game.ts](#20-take-the-herd-out-of-gamets) | Repo | Medium | Open |
+| 20 | [Take the herd out of game.ts](#20-take-the-herd-out-of-gamets) | Repo | Medium | Done [#170](https://github.com/adrien59cadri/living-patch/pull/170) |
 | 21 | [Sand and floods on the Loire](#21-sand-and-floods-on-the-loire) | Research | Medium | Open |
 | 22 | [How water moves](#22-how-water-moves) | Research and design | Medium | Done [#168](https://github.com/adrien59cadri/living-patch/pull/168) |
 | 18 | [Oyster trial](#18-oyster-trial) | Build | Medium | Done [#160](https://github.com/adrien59cadri/living-patch/pull/160) |
