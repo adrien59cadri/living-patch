@@ -14,7 +14,7 @@ test('the map leads to what is true about a place, with sources', async ({ page 
 
 test('a species and the volunteers in a topic lead to the same page', async ({ page }) => {
   await page.goto('/#/species/mammal_muskrat');
-  await page.getByRole('link', { name: /Tinicum Marsh/ }).click();
+  await page.getByRole('link', { name: /^Tinicum Marsh$/ }).click();
   await expect(page.getByRole('link', { name: /John Heinz/ })).toBeVisible();
   await page.goto('/#/real?topic=volunteers');
   await expect(page.getByRole('link', { name: /6abc: volunteers/ })).toBeVisible();
@@ -22,4 +22,17 @@ test('a species and the volunteers in a topic lead to the same page', async ({ p
   // Leaving it works too
   await page.getByRole('link', { name: 'Map of places' }).click();
   await expect(page.getByRole('heading', { name: 'Your world' })).toBeVisible();
+});
+
+test('a deck offers a map and a local need, a catalog-only species does not', async ({ page }) => {
+  await page.goto('/#/species/mammal_muskrat');
+  const game = page.getByRole('region', { name: 'In the game' });
+  await expect(game).toContainText('Can appear at');
+  await expect(game).toContainText('finds food in');
+  await game.getByRole('link', { name: 'Play on the map for Tinicum Marsh' }).click();
+  await expect(page).toHaveURL(/play\/world\/northeast_pa$/);
+  await expect(page.getByRole('button', { name: /^Tinicum Marsh/ }).first()).toBeVisible();
+  await page.goto('/#/species/invertebrate_eastern-elliptio');
+  await expect(page.getByRole('region', { name: 'Learn more' })).toBeVisible();
+  await expect(game).toHaveCount(0);
 });
