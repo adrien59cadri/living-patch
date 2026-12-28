@@ -172,7 +172,7 @@ The lists below cover the `planned` entries in the [base pack](../pack-tools/pac
 | Les Landes | Compare pine stands with heath and wet hollows. |
 | Vercors | Choose a site and elevation before selecting mountain species. |
 | Écrins | Check altitude ranges and seasonal overlap between plants and consumers. |
-| Basque Country | Follow the [local sources task](tasks.md#11-sources-for-the-basque-country) with records of grazers and woodland regeneration. |
+| Basque Country | The [map page](places-france.md) has a first sourced fact. Follow it with records of grazers and woodland regeneration. |
 | Marshes of the Adour | Verify wetland plants and animals along the freshwater and tidal gradient. |
 
 Apply the same two tasks to later proposals. For the [UK candidates](#uk-map-candidates), plan a regional guide with separate lists for firths, rainforest, river catchments, Highland woods and peatlands. For the [Northwest](knowledge/salmon-river.md), choose a basin before building a guide, distinguish each river reach and assess kelp separately. Check Loire–Allier salmon records independently of the Loire and Cher deck. A brackish marsh also needs its own survey. The Florida draft needs a guide review before publication.
@@ -185,7 +185,7 @@ Before allowing direct transplants between patches, research viable source popul
 
 ### UK map candidates
 
-[Task 12](tasks.md#12-uk-research). For P7, build on the [Mossy Earth notes](knowledge/mossy-earth.md) and [European rewilding research](knowledge/rewilding-europe.md). These are questions to investigate. Pennypack remains the current focus.
+[Task 12](knowledge/uk.md). For P7, build on the [Mossy Earth notes](knowledge/mossy-earth.md) and [European rewilding research](knowledge/rewilding-europe.md). These are questions to investigate. Pennypack remains the current focus.
 
 - **Scottish firths.** Where could native oyster reefs and seagrass beds provide complementary nursery habitat?
 - **Atlantic temperate rainforest.** How does woodland regeneration affect the humid conditions lichens need?
