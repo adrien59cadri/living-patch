@@ -73,7 +73,7 @@ The player's decision (December 2026): **each map is one river that a person can
 | Map | Places we have, from the springs down | To look for | State |
 |---|---|---|---|
 | **Pennypack Creek** | Meadow, Worn-out farm field, Beaver pond, Upper Pennypack, Lower Pennypack. Backyard wood (invented) | **The mouth on the Delaware**: a bank there held an old dump that leaked trash into the river. 175 feet of it were made firm with rock and native plants [[K168](knowledge/sources.md)] | **Ready to be a map**: five to play |
-| **The Delaware** | Mountain brook, Pine woods on Rancocas Creek, Mussel river (Schuylkill), Tinicum Marsh (Darby Creek), Second reef, Brackish marsh | Nothing. It has six | One to play |
+| **The Delaware at Philadelphia** | Mussel river (Schuylkill), Tinicum Marsh (Darby Creek); possible riverfront sites | Check the riverfront and the boundaries with Rancocas and Delaware Bay | [Draft below](#the-delaware-at-philadelphia); one to play |
 | **New York Harbor** | Oyster reef, and Clam bay on Long Island if bays may be neighbors | A tidal marsh of the Hudson, a street that drains to the harbor | One to play. The best home for pollution |
 | **Wading and Mullica** | Cedar swamp, Pine Barrens on the coast side | The bay at the mouth | Two researched |
 | **Élorn and the bay of Brest** | Élorn valley, and the hedge farm on the Mignonne | The dam and its lake, the salmon's spawning beds, the river mouth, the bay | One to play |
@@ -147,7 +147,22 @@ Arrows follow water, not observed fish journeys. The Lehigh and Delaware join th
 
 The broken dam and the overgrown field are no places of their own, as the player wants fewer near copies: they are 89% the pond and 96% the Meadow ([world plan](world-plan.md#1-places)).
 
-**Goals that pull apart**: the most kinds of species, a way for eels from the marsh to the brook, or the fewest turns.
+**Goals that pull apart**: the most kinds of species, a way for eels from the marsh to the brook, or the fewest turns. The eel route is an old proposal, not a recorded journey; the brook and marsh may belong to separate maps.
+
+### The Delaware at Philadelphia
+
+The original six-place draft spans tributaries from the Lehigh to Delaware Bay. That is a basin, not one walkable river map: the Philadelphia Water Department describes the Delaware basin as extending more than 330 miles [[K172](knowledge/sources.md)]. **Propose a smaller tidal-river map around Philadelphia**, with side streams entering the river; the boundaries and whether each choice is distinct still need the player's review. Rows are grouped by tributary and riverfront, not a claim that one patch drains through the next.
+
+| Place | Land | What it asks that the others do not | What runs down to the next place | State |
+|---|---|---|---|---|
+| Mussel river, lower Schuylkill | Freshwater tidal river | Protect a bed from sediment or open a route for host fish | Schuylkill water enters the Delaware; tide also moves water upstream | Idea; wild local hosts and recruitment remain missing in the [mussel research](knowledge/mussel-river.md) |
+| Tinicum Marsh, Darby Creek | Freshwater tidal marsh | Keep room for marsh and water birds while controlling reed | Darby Creek joins the Delaware; tides affect the marsh | Built; [dike and channel work](https://www.fws.gov/locations/john-heinz-national-wildlife-refuge-tinicum/projects-and-research) is ongoing or planned, not a measured recovery |
+| Cramer Hill waterfront, Camden | Former landfill and tidal shoreline | Clean up or contain old waste while restoring the bank | Water at the waterfront meets the Delaware; tides move both ways | Real candidate, not built; [project engineer](https://www.cdmsmith.com/en/projects/breathing-new-life-into-the-delaware-river-shoreline) reports waste redistribution, a cap and stabilized shoreline, not a measured ecological comparison |
+| Washington Avenue Pier, Philadelphia | Former industrial pier and tidal edge | Make room for wetland and public access on a working waterfront | The pier meets the Delaware; tides move both ways | Real candidate, not built; the waterfront organization reports intertidal plantings, not a monitored outcome [[K173](knowledge/sources.md)] |
+
+Water connects these places through the Delaware, not necessarily through the other rows in table order. A fish or bird tracked between two of these particular sites: **not found** in the [Pennsylvania sheets](sheets/pennsylvania.md), the two riverfront project accounts or the [mussel research](knowledge/mussel-river.md). Neither shared tide nor a species recorded in the region proves a journey.
+
+**What to do with the other four:** keep the [Mountain brook](sheets/pennsylvania.md#mountain-brook) with the Lehigh headwaters, and investigate a Rancocas map for [Pine woods](sheets/coast.md#pine-barrens) instead of assuming its headwaters fit on this urban reach. Put [Second reef](sheets/coast.md#second-reef) and [Brackish marsh](sheets/coast.md#brackish-marsh) in a Delaware Bay candidate, not beside the mountain brook on one small map. These are research groupings, not changes to games or saved places. A real riverfront has been found, so no additional invented place is proposed. Four candidates are not four playable games: only Tinicum is built, and the two new sites need species, outcomes and a comparison with Pennypack's trash-bearing mouth.
 
 ## 2. The coast
 

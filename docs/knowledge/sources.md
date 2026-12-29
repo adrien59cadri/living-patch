@@ -156,6 +156,8 @@ Grades are explained in the [README](README.md). **Read** says what we based it 
 | K166 | St. John White and others 2017, [dwarf wedgemussel host trials](https://pubs.usgs.gov/publication/70192270) | Laboratory metamorphosis of Delaware-basin larvae on eight fish species; not evidence of use at Bartram's Garden | B | Abstract |
 | K167 | Fairmount Water Works, 2024 [hatchery propagation](https://fairmountwaterworks.org/blog/2024/05/propagation-innovations-at-the-fwwic-mussel-hatchery/) | Reports transformation of several mussel species on named hosts in a hatchery; not wild host use | C | Full page |
 | K168 | Pennsylvania DEP, [Pennypack Creek streambank stabilization](https://files.dep.state.pa.us/water/BWRNSM/NonpointSource/WatershedSupport/gg/201912193092_Pennypack%20Creek%20Streambank%20Stabilization.pdf) | 175 feet of bank and three rock jetties near the Delaware confluence; annual sediment reduction is a projection, not a measured result | C | One-page final report, visually read |
+| K172 | Philadelphia Water Department, [Delaware watershed](https://water.phila.gov/watersheds/delaware/) | Basin and city waterfront overview; no site-scale animal movement | C | Full page |
+| K173 | Delaware River Waterfront Corporation 2014, [Washington Avenue Pier](https://www.delawareriverwaterfront.com/what-we-build/project-updates/2014/08/15/washington-avenue-pier-now-open-on-the-waterfront) | Opening account describes tidal planting and public access, not ecological monitoring | C | Full page |
 
 Wetland ratings of plants (`wetland_rating`) are the National Wetland Plant List's for the Eastern Mountains and Piedmont, read from [USDA PLANTS](https://plants.usda.gov/) in December 2026. 11 plants of the Eastern Pennsylvania guide have none.
 
