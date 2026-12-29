@@ -63,8 +63,8 @@ From the [audit](simulation-audit.md), in the suggested order.
 
 | Proposal | Size | What to try |
 |---|---|---|
-| **P4 · Explanations** | Small | Say in the debug log which need was lost. Test whether the order of feeding should matter |
-| **P6 · Balance** | Medium | Hiring volunteers early, late or never. Culling against hunting. A use for spare effort late in a game ([great works](late-game.md)) |
+| **P4 · Explanations** | Small | Say in the debug log which need was lost ([task 76](tasks.md#76-two-tools-for-a-copied-game)). Test whether the order of feeding should matter |
+| **P6 · Balance** | Medium | [Task 77](tasks.md#77-is-there-one-best-way-to-play). Hiring volunteers early, late or never. Culling against hunting. A use for spare effort late in a game ([great works](late-game.md)) |
 | **P5 · Ecological depth** | Large | Shared food, cycles of predator and prey, slow recovery, [seasons](archive/seasons-plan.md). One at a time, each with a scenario that shows the difference |
 | **P8 · Connected landscapes** | Large | Effects downstream, refuges and return through corridors. A change in one patch can be traced to an action in another |
 
@@ -145,7 +145,7 @@ Consider additional starts for Backyard wood and Tinicum. Preserve deals already
 
 ### Smaller ideas
 
-- **[Rivers](river-ideas.md)**: gravel beds for fish to spawn in, barriers that also keep invaders out, and a real dam removal on the Pennypack
+- **[Rivers](river-ideas.md)**: gravel beds for fish to spawn in ([task 78](tasks.md#78-gravel-beds-for-spawning-fish)), barriers that also keep invaders out, and a real dam removal on the Pennypack
 - **Which organisms to show**: birds only, plants only and so on, with presets. See the [original proposal](archive/plan-organism-type-preferences.md), to be checked against today's guides first
 - **More about plants**: whether they cause allergies, and how they spread (seed, runners, pieces), on their pages and as filters
 - **[Great works](late-game.md)** for a grown patch: one lasting purpose for the effort that piles up
@@ -231,5 +231,4 @@ The Loire and Allier salmon ([knowledge](knowledge/france.md)) would be the same
 
 ### Shared development tools
 
-- A command that shows the first illegal move or unexpected loss of a copied code
 - When the same review keeps coming back, extend a [shared skill](../.claude/skills/) before adding a new one
