@@ -111,12 +111,11 @@ test('several things can be done in a turn, and each says what it did', async ({
   await expect(page.getByText('Turn 2 of 16')).toBeVisible();
 
   await page.getByText(/^Game log: every turn/).click();
-  await page.getByRole('button', { name: 'Copy full details' }).click();
-  await expect(page.getByText(/Copied\. Paste it anywhere|Replay code: /)).toBeVisible();
-  await page.getByRole('button', { name: 'Copy short code' }).click();
-  await expect(page.getByText(/Copied\. Paste it anywhere|Replay code: /)).toBeVisible();
-  await page.getByRole('button', { name: 'Copy log' }).click();
-  await expect(page.getByText(/Copied\. Paste it anywhere|Build a Patch \d{4}/)).toBeVisible();
+  for (const [button, text] of [['Copy full details', /Replay code: /], ['Copy short code', /Short code: pennypack\/day\//], ['Copy log', /^Build a Patch \d{4}/]] as const) {
+    await page.getByRole('button', { name: button }).click();
+    await expect(page.getByText('Copied. Paste it anywhere.')).toBeVisible();
+    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toMatch(text);
+  }
   await expect(page.getByRole('rowheader', { name: 'Food chains' })).toBeVisible();
   await page.reload();
   await expect(move.getByText('Turn 1: End of the turn')).toBeVisible();

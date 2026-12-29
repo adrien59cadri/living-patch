@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 
 test('species names and texts can be read in French', async ({ page }) => {
   await page.goto('/#/settings');

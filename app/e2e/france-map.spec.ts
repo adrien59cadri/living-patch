@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { test, expect } from './fixtures';
 
 test('the map of France can be added, and leads to the Élorn valley', async ({ page }) => {
   await page.setViewportSize({width: 360, height: 800});

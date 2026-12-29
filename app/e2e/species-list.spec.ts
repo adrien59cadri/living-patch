@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 
 test.describe('Species list page basic functionality', () => {
   test('app mounts and renders without errors', async ({ page }) => {
