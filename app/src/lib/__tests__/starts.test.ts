@@ -4,8 +4,11 @@ import { basePack } from '../../test/realData';
 import { goalsNow } from '../chapters';
 import { shortCodeIn, shortLogOf } from '../debugLog';
 import { longGameIn, startOf, wildGameIn } from '../decks';
-import { canDo, hasGround, isOver, play, startGame, unmetNeeds } from '../game';
-import type { Move } from '../game';
+import { play, startGame } from '../game';
+import { hasGround, isOver } from '../ground';
+import { unmetNeeds } from '../needs';
+import { canDo } from '../prices';
+import type { Move } from '../board';
 import { newSeed } from '../gameStorage';
 
 const { species, symbiosis, decks } = buildIndexes([basePack]);

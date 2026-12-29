@@ -2,8 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { buildIndexes } from '../../data';
 import { basePack, francePack } from '../../test/realData';
 import { longGameIn, puzzleIn, wildGameIn } from '../decks';
-import { nearbyOf, startGame } from '../game';
-import type { Board } from '../game';
+import { startGame } from '../game';
+import { nearbyOf } from '../needs';
+import type { Board } from '../board';
 import { rankPlants } from '../planting';
 
 const { species, symbiosis, decks } = buildIndexes([basePack, francePack]);

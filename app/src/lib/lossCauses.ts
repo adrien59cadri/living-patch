@@ -1,5 +1,5 @@
-import { nameOf } from './game';
-import type { Board, Loss } from './game';
+import { nameOf } from './ground';
+import type { Board, Loss } from './board';
 import type { Timeline } from './timeline';
 
 type Missing = 'food' | 'home' | 'water' | 'another species';

@@ -2,8 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { longGameIn, wildGameIn } from '../decks';
-import { COMES_AT, NEW_ANIMALS, countOf, foodFor, play, startGame } from '../game';
-import type { GameState, Move } from '../game';
+import { play, startGame } from '../game';
+import { countOf } from '../ground';
+import { COMES_AT, NEW_ANIMALS } from '../numbers';
+import { foodFor } from '../population';
+import type { GameState, Move } from '../board';
 import { feedsOnOffer, settlingOf, stepOf, youngSince, youngWords } from '../settling';
 import { historyOf } from '../turns';
 

@@ -1,5 +1,5 @@
 import type { Species } from '../types';
-import type { Board, GameState } from './game';
+import type { Board, GameState } from './board';
 
 /*
  * A slower pace for long games, being tried out (Settings, betaSlow). Few species are added each turn, so that each

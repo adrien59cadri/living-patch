@@ -1,6 +1,9 @@
 /** What a copied game does when it is played again. For finding out what went wrong: see docs/simulation.md */
-import { canDo, nameOf, play, priceOf, startGame, totalOf } from '../src/lib/game';
-import type { Board, GameState, Move } from '../src/lib/game';
+import { play, startGame } from '../src/lib/game';
+import { nameOf } from '../src/lib/ground';
+import { canDo, priceOf } from '../src/lib/prices';
+import { totalOf } from '../src/lib/score';
+import type { Board, GameState, Move } from '../src/lib/board';
 import { shortCodeIn } from '../src/lib/debugLog';
 import { causesOf } from '../src/lib/lossCauses';
 import { replayGame } from '../src/lib/replayGame';

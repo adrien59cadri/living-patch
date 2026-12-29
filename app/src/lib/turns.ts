@@ -1,11 +1,18 @@
-import {
-  forecastWater, biteOf, HELPERS_DID, RUNAWAY_AT, RUNAWAY_BITE, attackedNext, countOf, eatenNext, isUnhunted, linkWords, linksOf, nameOf, play, setbackOf, startGame, strippedNext, unlockedBy,
-} from './game';
+import { play, startGame } from './game';
+import { countOf, nameOf } from './ground';
+import { biteOf, eatenNext } from './herd';
+import { attackedNext } from './invaders';
+import { unlockedBy } from './needs';
+import { RUNAWAY_AT, RUNAWAY_BITE } from './numbers';
+import { HELPERS_DID } from './nursery';
+import { isUnhunted, strippedNext } from './population';
+import { linkWords, linksOf } from './score';
+import { forecastWater, setbackOf } from './trouble';
 import { ACTIONS } from './actions';
 import type { ActionId } from './actions';
 import { youngSince } from './settling';
 import { noteOn, titleOf } from './points';
-import type { Board, GameState, Move } from './game';
+import type { Board, GameState, Move } from './board';
 
 /** How the patch stood at the end of each turn, and stands now. For the Land, Graphs and Story views */
 export interface Snapshot { settlement?: GameState['settlement']; turn: number; count: Record<string, number>; water?: WaterReading }

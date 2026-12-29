@@ -1,6 +1,10 @@
 import { describe, it } from 'vitest';
-import { buildPuzzle, costOf, dailySeed, isPlant, scoreOf, seededRandom } from '../src/lib/game';
-import type { Board } from '../src/lib/game';
+import { isPlant } from '../src/lib/ground';
+import { costOf } from '../src/lib/prices';
+import { buildPuzzle } from '../src/lib/puzzle';
+import { dailySeed, seededRandom } from '../src/lib/random';
+import { scoreOf } from '../src/lib/score';
+import type { Board } from '../src/lib/board';
 import { buildIndexes } from '../src/data';
 import type { Species, Symbiosis } from '../src/types';
 import { basePack } from '../src/test/realData';

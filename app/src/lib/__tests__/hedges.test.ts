@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { buildIndexes } from '../../data';
 import { basePack, francePack } from '../../test/realData';
 import { longGameIn, puzzleIn, wildGameIn } from '../decks';
-import { HEDGE_KINDS, hasHedges, hedgeOf, isHeldByPlants, play, plantsAtRisk, startGame } from '../game';
-import type { GameState } from '../game';
+import { play, startGame } from '../game';
+import { HEDGE_KINDS } from '../numbers';
+import { hasHedges, hedgeOf, isHeldByPlants, plantsAtRisk } from '../trouble';
+import type { GameState } from '../board';
 
 const { species, symbiosis, decks } = buildIndexes([basePack, francePack]);
 const elorn = decks.find(d => d.id === 'elorn')!;

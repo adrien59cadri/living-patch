@@ -1,5 +1,5 @@
 import { play, startGame } from './game';
-import type { Board, GameState, Move } from './game';
+import type { Board, GameState, Move } from './board';
 
 /**
  * A game as the list of its moves, and a place in that list. Undo, redo, watching a replay and playing

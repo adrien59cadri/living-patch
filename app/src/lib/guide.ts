@@ -1,7 +1,8 @@
 import type { Species, Symbiosis } from '../types';
 import { wordsOf } from '../../../pack-tools/lib/interactions';
-import { HERD_BREEDS_AT, HERD_EATS, NEW_PLANTS, eatenNext } from './game';
-import type { Board, GameState, Link, Need } from './game';
+import { HERD_BREEDS_AT, HERD_EATS, eatenNext } from './herd';
+import { NEW_PLANTS } from './numbers';
+import type { Board, GameState, Link, Need } from './board';
 import { SETBACKS } from './setbacks';
 import { settingById } from './settings';
 

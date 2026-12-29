@@ -1,5 +1,5 @@
-import { nameOf } from '../../lib/game';
-import type { Board } from '../../lib/game';
+import { nameOf } from '../../lib/ground';
+import type { Board } from '../../lib/board';
 import type { Ahead, OneStep } from '../../lib/ahead';
 import { Photo } from './Photo';
 

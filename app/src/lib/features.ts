@@ -1,7 +1,7 @@
 import type { Deck } from '../types';
 import type { Language, SetbackId } from '../../../pack-tools/lib/vocabulary';
-import { HEDGE_KINDS, LIVING_BANK } from './game';
-import type { Board } from './game';
+import { HEDGE_KINDS, LIVING_BANK } from './numbers';
+import type { Board } from './board';
 import type { SettingId } from './settings';
 import { profiles } from './waterBudget';
 

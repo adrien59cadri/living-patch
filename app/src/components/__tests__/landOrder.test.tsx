@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { buildIndexes } from '../../data';
 import { longGameIn } from '../../lib/decks';
 import { play, startGame } from '../../lib/game';
-import type { Move } from '../../lib/game';
+import type { Move } from '../../lib/board';
 import { basePack } from '../../test/realData';
 import { Land } from '../game/Land';
 

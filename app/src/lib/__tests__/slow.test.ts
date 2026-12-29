@@ -3,8 +3,13 @@ import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { codeIn, debugLogOf, shortCodeIn, shortLogOf } from '../debugLog';
 import { longGameIn, wildGameIn } from '../decks';
-import { birthsOf, canAdd, canLive, countOf, isPlant, lackOf, play, replay, startGame, unmetNeeds } from '../game';
-import type { GameState, Move } from '../game';
+import { lackOf } from '../arrivals';
+import { play, replay, startGame } from '../game';
+import { countOf, isPlant } from '../ground';
+import { canLive, unmetNeeds } from '../needs';
+import { birthsOf } from '../population';
+import { canAdd } from '../prices';
+import type { GameState, Move } from '../board';
 import { ADDS_A_TURN, addsLeft, growsFor, growsIn, grownOf } from '../slow';
 
 const { species, symbiosis, decks } = buildIndexes([basePack]);

@@ -2,8 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { longGameIn, puzzleIn, wildGameIn } from '../decks';
-import { MOW_PLAN_COST, canDo, closesNext, countOf, hurtByMowing, isPlant, leftShaded, play, startGame } from '../game';
-import type { Board, GameState, Move } from '../game';
+import { play, startGame } from '../game';
+import { countOf, isPlant } from '../ground';
+import { closesNext, hurtByMowing, leftShaded } from '../landSteps';
+import { MOW_PLAN_COST } from '../numbers';
+import { canDo } from '../prices';
+import type { Board, GameState, Move } from '../board';
 import { CLOSES_EVERY, OPEN, THICKET, VOLES_HOLD, YOUNG_WOODS, growthFit } from '../growth';
 
 const { species, symbiosis, decks, speciesById } = buildIndexes([basePack]);

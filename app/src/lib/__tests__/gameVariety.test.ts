@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { EFFORT_PER_TURN, MOST_DISCOVERIES, PILLAR_BONUS, bestGame, canAdd, canDo, canLive, chainSteps, costOf, dailySeed, eatenNext, isOver, linksOf, movesFrom, pillarsOf, play, scoreOf, startGame, totalOf, unlockedBy } from '../game';
-import type { Board, GameState, Move } from '../game';
+import { play, startGame } from '../game';
+import { isOver } from '../ground';
+import { eatenNext } from '../herd';
+import { canLive, unlockedBy } from '../needs';
+import { EFFORT_PER_TURN, MOST_DISCOVERIES, PILLAR_BONUS } from '../numbers';
+import { canAdd, canDo, costOf } from '../prices';
+import { bestGame, movesFrom } from '../puzzle';
+import { dailySeed } from '../random';
+import { chainSteps, linksOf, pillarsOf, scoreOf, totalOf } from '../score';
+import type { Board, GameState, Move } from '../board';
 import { SETTINGS } from '../settings';
 import { WISH_KINDS } from '../wishes';
 import { puzzleIn, speciesIn } from '../decks';

@@ -4,7 +4,9 @@ import { MemoryRouter } from 'react-router-dom';
 import { buildIndexes } from '../../data';
 import { basePack, coastPack } from '../../test/realData';
 import { longGameIn, wildGameIn } from '../../lib/decks';
-import { play, raisable, startGame, type Board, type GameState } from '../../lib/game';
+import type { Board, GameState } from '../../lib/board';
+import { play, startGame } from '../../lib/game';
+import { raisable } from '../../lib/nursery';
 import { Land } from './Land';
 
 const { species, symbiosis, decks } = buildIndexes([basePack]);

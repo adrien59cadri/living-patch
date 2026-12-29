@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { canAdd, replay, startGame } from '../game';
-import type { Move } from '../game';
+import { replay, startGame } from '../game';
+import { canAdd } from '../prices';
+import type { Move } from '../board';
 import { movesOf } from '../points';
 import { canRedo, canUndo, goTo, makeMove, movesTo, stateAt, timelineOf } from '../timeline';
 import { longGameIn } from '../decks';

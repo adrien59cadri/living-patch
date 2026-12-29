@@ -1,7 +1,12 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { FENCE_COST, HERD_EATS, TURNS, WISH_BONUS, canDo, costOf, linksOf, nameOf, play, priceOf, startGame, totalOf } from '../../lib/game';
-import type { Board, Move } from '../../lib/game';
+import { play, startGame } from '../../lib/game';
+import { nameOf } from '../../lib/ground';
+import { HERD_EATS } from '../../lib/herd';
+import { FENCE_COST, TURNS, WISH_BONUS } from '../../lib/numbers';
+import { canDo, costOf, priceOf } from '../../lib/prices';
+import { linksOf, totalOf } from '../../lib/score';
+import type { Board, Move } from '../../lib/board';
 import { GUIDE_CHAIN, GUIDE_START, GUIDE_STEPS, guideStep } from '../../lib/guide';
 import type { GuideStep } from '../../lib/guide';
 import { AboutSheet } from './AboutSheet';

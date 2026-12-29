@@ -3,7 +3,12 @@ import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { longGameIn } from '../decks';
 import { getCommonName } from '../labels';
-import { startGame, play, priceOf, countOf, plantsAtRisk, setbackOf, LASTING_COST, MIX_KINDS, type Board, type GameState } from '../game';
+import type { Board, GameState } from '../board';
+import { startGame, play } from '../game';
+import { countOf } from '../ground';
+import { LASTING_COST, MIX_KINDS } from '../numbers';
+import { priceOf } from '../prices';
+import { plantsAtRisk, setbackOf } from '../trouble';
 
 const { species, symbiosis, decks } = buildIndexes([basePack]);
 const board = longGameIn(decks.find(d => d.id === 'pennypack')!, species, symbiosis, 'a')!;

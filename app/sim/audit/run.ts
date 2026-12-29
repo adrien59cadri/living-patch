@@ -6,8 +6,15 @@ import { longGameIn, puzzleIn, wildGameIn } from '../../src/lib/decks';
 import { goalsNow } from '../../src/lib/chapters';
 import { levelMark, LEVEL_IDS } from '../../src/lib/level';
 import { shortCodeIn, shortLogOf } from '../../src/lib/debugLog';
-import { canAdd, isOver, LONG_RULES, lostNext, play, replay, seededRandom, starsFor, startGame, totalOf, TURNS } from '../../src/lib/game';
-import type { Board, Goal, Move } from '../../src/lib/game';
+import { lostNext, play, replay, startGame } from '../../src/lib/game';
+import { isOver } from '../../src/lib/ground';
+import { TURNS } from '../../src/lib/numbers';
+import { canAdd } from '../../src/lib/prices';
+import { starsFor } from '../../src/lib/puzzle';
+import { seededRandom } from '../../src/lib/random';
+import { LONG_RULES } from '../../src/lib/rules';
+import { totalOf } from '../../src/lib/score';
+import type { Board, Goal, Move } from '../../src/lib/board';
 import { choose, end } from './bot';
 import type { Policy } from './bot';
 

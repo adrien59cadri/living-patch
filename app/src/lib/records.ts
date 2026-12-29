@@ -1,6 +1,7 @@
 import { CLEAN_TURNS } from './stepBack';
-import { canHelp, totalOf } from './game';
-import type { Board, GameState } from './game';
+import { canHelp } from './nursery';
+import { totalOf } from './score';
+import type { Board, GameState } from './board';
 import { MOST_KEPT, readRecords, save } from './recordStore';
 import type { FirstId, MapRecord, PatchRecord } from './recordStore';
 

@@ -1,5 +1,8 @@
-import { comersOf, fromWhere, neighborOf, COMES_AT, COMES_AT_AWAY, COME_AT_ONCE, FOOD_EACH, NEW_ANIMALS, nameOf, nearbyOf } from '../../lib/game';
-import type { Board, GameState } from '../../lib/game';
+import { comersOf, fromWhere, neighborOf } from '../../lib/arrivals';
+import { nameOf } from '../../lib/ground';
+import { nearbyOf } from '../../lib/needs';
+import { COMES_AT, COMES_AT_AWAY, COME_AT_ONCE, FOOD_EACH, NEW_ANIMALS } from '../../lib/numbers';
+import type { Board, GameState } from '../../lib/board';
 import { lackWords } from './lackWords';
 import { Photo } from './Photo';
 import { TightName } from './TightName';

@@ -4,7 +4,7 @@ import { basePack, francePack } from '../../test/realData';
 import { debugLogOf, shortLogOf } from '../debugLog';
 import { replayGame } from '../replayGame';
 import { stateAt } from '../timeline';
-import { totalOf } from '../game';
+import { totalOf } from '../score';
 import fixed from './fixedGames.json';
 
 const data = buildIndexes([basePack, francePack]);

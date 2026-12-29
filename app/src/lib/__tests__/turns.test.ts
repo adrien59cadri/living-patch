@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { countOf, isOver, linkSentence, linkWords, linksOf, movesFrom, nameOf, play, seededRandom, startGame } from '../game';
-import type { Move } from '../game';
+import { play, startGame } from '../game';
+import { countOf, isOver, nameOf } from '../ground';
+import { movesFrom } from '../puzzle';
+import { seededRandom } from '../random';
+import { linkSentence, linkWords, linksOf } from '../score';
+import type { Move } from '../board';
 import { historyOf } from '../turns';
 import { longGameIn, puzzleIn } from '../decks';
 import { buildIndexes } from '../../data';

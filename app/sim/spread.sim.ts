@@ -1,5 +1,5 @@
 import { describe, it } from 'vitest';
-import { seededRandom } from '../src/lib/game';
+import { seededRandom } from '../src/lib/random';
 
 /*
  * How fast should plants spread on a small map? One seeding a year, in fall, on 16 tiles.
