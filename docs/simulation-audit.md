@@ -124,7 +124,7 @@ An idea of the player: bring in volunteers, but wait for the next chapter to lev
 2. **The first group should not wait.** With none before chapter 2, the Meadow loses 37 species instead of 9, and the Backyard wood and Meadow finish less often
 3. **Groups two and three hardly matter.** A player who stops at one group does as well in species, points and chapters nearly everywhere. The Meadow is the exception, with 29 losses against 9. The others mostly add effort that is never used
 
-So the order of the levels is right, but **a new level has to do something new**, and not only give 1 more effort. For example: level 1 helps with the work, level 2 keeps weeds out, level 3 looks after deer or water by itself. That is part of the [learning tree](tasks.md#136-a-learning-tree-by-chapter-then-by-map).
+So the order of the levels is right, but **a new level has to do something new**, and not only give 1 more effort. For example: level 1 helps with the work, level 2 keeps weeds out, level 3 looks after deer or water by itself. That is part of the [learning tree](learning-tree.md).
 
 **Limits.** Simple players, who save for a group before anything else when they "hire at once". Training is still bought apart, as today.
 

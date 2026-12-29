@@ -47,8 +47,10 @@ The reviewer sets the priority. When a map is finished, the tasks of the next on
 | 126 | [Smaller screens: Game](#126-smaller-screens-game) | Repo | Small | 2 | Open |
 | 61 | [Tidy the documents](#61-tidy-the-documents) | Docs | Small | 2 | Open |
 | 133 | [River maps for France and the coast](#133-river-maps-for-france-and-the-coast) | App | Medium | 2 | After 132 |
-| 136 | [A learning tree by chapter, then by map](#136-a-learning-tree-by-chapter-then-by-map) | Design | Medium | 2 | With the reviewer |
 | 137 | [What a small team and a funded team can do](#137-what-a-small-team-and-a-funded-team-can-do) | Research | Small | 2 | Open |
+| 138 | [Show the tree by chapter](#138-show-the-tree-by-chapter) | App | Small | 2 | Open |
+| 139 | [Bring one thing you know](#139-bring-one-thing-you-know) | Rules | Small | 2 | Waits for the player |
+| 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Trial, rules | Medium | 2 | Waits for the player |
 | 127 | [Build the goals for daily patches](#127-build-the-goals-for-daily-patches) | Game | Small | 2 | Open |
 | 66 | [Place sheets: the salmon river](#66-place-sheets-the-salmon-river) | Research | Medium | 3 | Open |
 | 118 | [Place sheets: one UK map](#118-place-sheets-one-uk-map) | Research | Medium | 3 | Open |
@@ -630,27 +632,9 @@ Build the three starts and goals that passed in the [measurement](simulation-aud
 
 **Done when** no place of today is lost, each future place stands on its own river, and all checks pass. Klamath and a UK map wait for their research.
 
-## 136. A learning tree by chapter, then by map
-
-**Goal.** An idea of the player (December 2026). The tree shows what each chapter opens. Later parts belong to a map. A player who has unlocked a yearly hunt or a nursery can then replay a place with more ease.
-
-**Today** the [tree](../app/src/lib/tree.ts) has three branches for the whole map: shared nursery, open streams and corridors. A chapter opens a yearly hunt, training and more, but the tree does not show it, and every new game starts without them.
-
-**Plan, no code**
-- **Each family of actions has its own branch** (idea of the player): banks, water, plants, weeds, deer, wildlife, people, and finding out who lives here. Each goes from **basic**, what a small team with little money does, to what a **better funded team** can do. For example live stakes, then a rebuilt bank, or walking and counting, then DNA from water. [Task 137](#137-what-a-small-team-and-a-funded-team-can-do) finds the real steps
-- **Dearer is not simply better**: each step gains something and gives something up, such as cost, upkeep, speed or harm while building. A small team must be able to finish a place in its own way
-- **What funding is in the game**: try effort first, as today. A second kind of money only if effort cannot show the difference
-- **By chapter**: one column for each of the four chapters. Volunteers level up with each chapter, the first group from the start, and each level does something new, as [measured](simulation-audit.md#volunteers-that-level-up-with-each-chapter-rules-24-december-2026). How it looks at 360 px
-- **By map**: which jobs only one map teaches, such as tides on the Delaware or hedges on the Élorn, from [the campaign](campaign-map.md#what-each-map-teaches)
-- **What carries over**: the [campaign](campaign-map.md#learning-and-story) says knowledge does, and what was built does not. The reviewer suggests that a job you know opens from chapter 1 at its usual price. Weigh that against a lower price, and against starting with it built
-- **Keep it a choice**: measure how much easier a second game gets with each. A first game must work without any of it, and a place must not become finished by itself
-- **Saved games**: what a player knew when a game began is stored with that game, so that it plays back the same. Daily patches stay equal for everyone
-
-**Done when** the plan has a picture of the tree, a list of what each chapter and map opens, the measured effect of carrying it over, and small tasks for building it. The player decides before anything is built.
-
 ## 137. What a small team and a funded team can do
 
-**Goal.** Sources for the steps of the [learning tree](#136-a-learning-tree-by-chapter-then-by-map). Research only, one page in the [knowledge folder](knowledge/README.md).
+**Goal.** Sources for the steps of the [learning tree](learning-tree.md). Research only, one page in the [knowledge folder](knowledge/README.md).
 
 For banks, weeds, deer, fish passage and surveys, about three steps each, from cheap to costly. For each step: who does it, what it needs, its cost if a source gives one, upkeep, what it does better, and when it fails or harms. Use what we have first, in [sources](knowledge/sources.md).
 
@@ -659,3 +643,33 @@ For banks, weeds, deer, fish passage and surveys, about three steps each, from c
 - Leave a step out if no source supports it. One family without good sources becomes a task of its own
 
 **Done when** each step has a source that was read, and the page says which steps a group of volunteers can do without a contractor or permit, where a source says so.
+
+## 138. Show the tree by chapter
+
+Show the actions of today as a tree by chapter, as in the [plan](learning-tree.md#branches-and-chapters). Only what is in the game: no ideas, no rule changes.
+
+- Take names, icons and chapters from [`actions.ts`](../app/src/lib/actions.ts). Add only the branch to each action, so that a new action shows up by itself
+- On the map page above today's three branches, and from the actions of a patch, with only the branches that have work there
+- 360 px wide, by keyboard and with a screen reader. Not by color alone
+
+**Done when** a test shows that each action is in one branch, and a picture at 360 px is in the pull request.
+
+## 139. Bring one thing you know
+
+**Wait for the player's yes.** In a new long game on the map, the player may pick one job they have used before, and it is ready at the start ([why one](learning-tree.md#bring-one-thing-you-know)).
+
+- First measure the yearly hunt, mowing plan and kept gaps alone, as in the plan
+- Save it with the game, next to the help from neighbors. Undo, share codes and map codes keep it. Older games stay as they are
+- Not in daily patches. Say in one sentence what each one does here
+
+**Done when** a game with and without it plays back the same after a reload, and the design and How to play say it.
+
+## 140. Volunteer levels that do something new
+
+**Wait for the player's yes.** One group from the start, and one more level in each chapter ([measured](simulation-audit.md#volunteers-that-level-up-with-each-chapter-rules-24-december-2026)). Each level does a job of its own, not only 1 more effort.
+
+- Try two or three jobs outside the game's code, such as weeds, deer or water. Each place may want another one ([task 88](#88-each-place-is-fixed-its-own-way))
+- A level counts as good if taking it is not always the best move, and the Meadow does not lose more than today
+- Then build it behind a new rules version. Older games keep their rules
+
+**Done when** the trial names the jobs that passed, and new games use them.
