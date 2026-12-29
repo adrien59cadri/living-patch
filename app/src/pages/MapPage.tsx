@@ -14,6 +14,7 @@ import { MapTransfer } from '../components/game/MapTransfer';
 import { Crumbs } from '../components/game/Crumbs';
 import { Research, ResearchCounts } from '../components/game/Research';
 import { researchLabel } from '../lib/research';
+import { ideasOn, placesOn, riverMap, RIVER_MAPS } from '../lib/riverMaps';
 import { HelpNote } from '../components/game/HelpNote';
 import { Special } from '../components/game/Special';
 import { asPlace, mapLand } from '../lib/mapPlaces';
@@ -128,6 +129,8 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
   const { region: shown } = useParams();
   const [query] = useSearchParams();
   const requested = query.get('place');
+  const river = riverMap(query.get('map'));
+  const selectedRiver = river?.region === shown ? river : undefined;
   const [picked, setPicked] = useState(() => requested ?? readPlace());
   const transferred = useRef(false);
   const [cleared, setCleared] = useState(0);
@@ -174,19 +177,26 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
       ]);
     }
   }, [patches, decks, drawn]);
-  const chosen = decks.find(d => d.id === picked && (!shown || d.region === shown)) ?? decks.find(d => d.region === shown) ?? decks[0];
+  const candidates = selectedRiver ? placesOn(selectedRiver, decks) : decks.filter(d => !shown || d.region === shown);
+  const chosen = candidates.find(d => d.id === picked) ?? candidates[0] ?? decks[0];
   if (!chosen) return <p className="py-8 text-center text-sm text-stone-500">There is no place to play yet. Turn on the 0-base pack in Settings.</p>;
 
   // One map for each region. The place that is picked says which is open
   const regions = [...new Set([...decks, ...allPlanned].map(d => d.region))];
-  const here = decks.filter(d => d.region === chosen.region);
+  const regional = decks.filter(d => d.region === chosen.region);
+  const here = (selectedRiver ? placesOn(selectedRiver, regional) : regional).map(d =>
+    selectedRiver?.spots[d.id] ? { ...d, map_spot: selectedRiver.spots[d.id] } : d);
   const ids = here.map(d => d.id);
+  const regionalIds = regional.map(d => d.id);
   const begun = begunPlaces(ids);
-  const openIds = preferences.allPlaces ? ids : openPlaces(here, [...readOpen({ region: chosen.region, places: ids }), ...openedNow(here, patches)], begun);
+  const openIds = preferences.allPlaces ? ids : openPlaces(regional,
+    [...readOpen({ region: chosen.region, places: regionalIds }), ...openedNow(regional, patches)], begunPlaces(regionalIds)).filter(id => ids.includes(id));
   const isOpen = (id: string) => openIds.includes(id);
   // Without a tap, a map shows a place that can be played
-  const place = asked > 0 || requested || isOpen(chosen.id) ? chosen : here.find(d => isOpen(d.id)) ?? chosen;
-  const planned = allPlanned.filter(p => p.region === place.region);
+  const selected = here.find(d => d.id === chosen.id) ?? chosen;
+  const place = asked > 0 || requested || isOpen(selected.id) ? selected : here.find(d => isOpen(d.id)) ?? selected;
+  const planned = (selectedRiver ? ideasOn(selectedRiver, allPlanned) : allPlanned.filter(p => p.region === place.region)).map(p =>
+    selectedRiver?.spots[p.name] ? { ...p, map_spot: selectedRiver.spots[p.name] } : p);
   // Met in a place the player has begun, on any map
   const met = featuresOfMap(decks.filter(d => begunPlaces([d.id]).length > 0));
   const special = featuresOfMap(here);
@@ -197,21 +207,24 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
   const spots = [...here, ...planned].map(d => d.map_spot);
   const width = EDGE.x * 2 + Math.max(...spots.map(([column]) => column)) * COLUMN;
   const height = EDGE.y + EDGE.below + Math.max(...spots.map(([, row]) => row)) * ROW;
-  const deckOf = (id: string) => decks.find(d => d.id === id)!;
+  const deckOf = (id: string) => here.find(d => d.id === id) ?? decks.find(d => d.id === id)!;
   const color = (line: Line) => COLORS[lines.indexOf(line) % COLORS.length];
   const iconOf = (deck: Deck) => patches.get(deck.id)![0]?.board.setting.icon ?? settingById(mapLand(deck) ?? 'woods').icon;
   const names = (ids: string[]) => listed(ids.map(id => getCommonName(speciesById.get(id)?.common_name) || id), Infinity);
   const tracks = paths.filter(p => p.between.every(id => here.some(d => d.id === id)));
+  const exits = selectedRiver ? paths.filter(p => p.between.filter(id => ids.includes(id)).length === 1
+    && RIVER_MAPS.some(map => map.id !== selectedRiver.id && map.places.includes(p.between.find(id => !ids.includes(id))!))) : [];
+  const nearbyTracks = [...tracks, ...exits];
   // A river runs where fish can swim across, or could once a dam or pipe is out of the way
   const rivers = tracks.filter(p => p.opens || p.by.includes('stream'));
-  const blockedRivers = rivers.filter(p => p.opens);
+  const blockedRivers = nearbyTracks.filter(p => p.opens);
   const reconnected = blockedRivers.filter(p => !isBlocked(p)).length;
   const laddersOnly = blockedRivers.filter(p => isBlocked(p) && ladders.includes(p.opens!.to)).length;
-  const members = here.flatMap(d => patches.get(d.id)!.filter(p => p.board.animalsCome));
+  const members = regional.flatMap(d => patches.get(d.id)!.filter(p => p.board.animalsCome));
   const learned = [...new Set([...readLearned(place.region), ...members.flatMap(p => learnedIn(p.board, p.state))])];
   const done: Record<WorldMove, boolean> = {
     share: members.some(p => p.state.long?.isShared), open: reconnected > 0,
-    corridor: tracks.some(p => corridors.includes(corridorOf(p.between[0], p.between[1]))),
+    corridor: paths.some(p => p.between.every(id => regionalIds.includes(id)) && corridors.includes(corridorOf(p.between[0], p.between[1]))),
   };
   const onReset = () => {
     setCleared(n => n + 1);
@@ -258,11 +271,11 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
     </section>
   );
   /** The blocked streams a place can open for others, and the one that keeps fish out of it */
-  const opensFrom = (id: string) => tracks.filter(p => isBlocked(p) && p.between.includes(id) && p.opens!.to !== id);
+  const opensFrom = (id: string) => nearbyTracks.filter(p => isBlocked(p) && p.between.includes(id) && p.opens!.to !== id);
   const roadsAt = (id: string) => tracks.filter(p => p.road && !p.by.includes('land') && p.between.includes(id));
-  const blockedTo = (id: string) => tracks.find(p => isBlocked(p) && p.opens!.to === id);
+  const blockedTo = (id: string) => nearbyTracks.find(p => isBlocked(p) && p.opens!.to === id);
   const otherEnd = (path: Path, id: string) => deckOf(path.between.find(other => other !== id)!);
-  const streams = tracks.filter(p => p.opens);
+  const streams = nearbyTracks.filter(p => p.opens);
   const openers = [...new Set(streams.map(p => otherEnd(p, p.opens!.to).name))];
   const where: Record<WorldMove, string> = {
     share: 'In any patch of this map with a nursery, so from chapter 3 on. It helps the places on the lines next to it.',
@@ -274,7 +287,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
   // Places to choose between. With everything open there is no choice to point out
   const next = openIds.length === ids.length && begun.length === 0 ? [] : here.filter(d => d.in_short && isOpen(d.id) && isEmptyAt(d.id));
   /** Goes to the game there. A new one takes help from the patches next door by itself */
-  const open = (id: string) => navigate(patchPath(deckOf(id)));
+  const open = (id: string) => navigate(patchPath(deckOf(id)) + (selectedRiver ? `?map=${selectedRiver.id}` : ''));
   const helpFor = (deck: Deck) => helpFromAll(connectedTo(deck.id, paths, decks).flatMap(({ deck: other, by }) => patches.get(other.id)!.map(patch => ({ patch, by }))), deck);
   const help = isOpen(place.id) ? helpFor(place) : null;
   /** A tap plays there, or shows what a closed place waits for */
@@ -290,8 +303,8 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
     <div className="space-y-4 text-sm text-stone-700">
       <div>
         <Crumbs trail={[['World', WORLD]]} />
-        <h1 className="text-2xl font-bold text-stone-800">Map of places</h1>
-        <p className="mt-1">{openIds.length === ids.length ? 'Tap a place to play there, in any order.' : begun.length === 0 ? 'Begin in one of the places below. What you do there opens the others.' : 'Tap a place to play there. What you do in one opens others, so the order matters. Tap a 🔒 to see what it waits for.'} You care for the land and animals come by themselves{lines.length > 0 && ', also from your other patches along the lines'}. It is drawn like a metro map, so distances are not real.</p>
+        <h1 className="text-2xl font-bold text-stone-800">{selectedRiver ? `${selectedRiver.name} map` : 'Map of places'}</h1>
+        <p className="mt-1">{openIds.length === 0 ? 'No place on this map is open yet. Tap a 🔒 to see what it waits for.' : openIds.length === ids.length ? 'Tap a place to play there, in any order.' : begun.length === 0 ? 'Begin in one of the places below. What you do there opens the others.' : 'Tap a place to play there. What you do in one opens others, so the order matters. Tap a 🔒 to see what it waits for.'} You care for the land and animals come by themselves{lines.length > 0 && ', also from your other patches along the lines'}. It is drawn like a metro map, so distances are not real.</p>
         {next.length > 0 && (
           <section aria-label={begun.length === 0 ? 'Where to begin' : 'Where next'} className="mt-3">
             <h2 className="font-semibold text-stone-900">{begun.length === 0 ? 'Where do you begin?' : 'New places are open'}</h2>
@@ -307,6 +320,13 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
           </section>
         )}
         <p className="mt-1"><Link to="/play/records" className="inline-block py-1 font-medium text-emerald-700 underline">🏆 Achievements</Link> <span aria-hidden="true">·</span> <Link to="/real" className="inline-block py-1 font-medium text-emerald-700 underline">🌍 In real life</Link></p>
+        {place.region === 'northeast_pa' && <nav aria-label="River maps" className="mt-3 flex flex-wrap gap-3">
+          {RIVER_MAPS.filter(map => map.region === place.region).map(map =>
+            <Link key={map.id} to={`${mapPath(map.region)}?map=${map.id}`} aria-current={selectedRiver?.id === map.id ? 'page' : undefined}
+              onClick={() => { setPicked(null); setAsked(0); setWay(null); setIdea(null); }}
+              className="font-medium text-emerald-800 underline">{map.name}</Link>)}
+          <Link to={mapPath(place.region)} className="font-medium text-emerald-800 underline">All regional places</Link>
+        </nav>}
         {regions.length > 1 ? (
           <div role="group" aria-label="Which map" className="mt-3 flex flex-wrap gap-2">
             {regions.map(region => (
@@ -321,16 +341,31 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
         ) : addPack}
       </div>
 
+      {exits.map(path => {
+        const other = path.between.find(id => !ids.includes(id))!;
+        const destination = RIVER_MAPS.find(map => map.id !== selectedRiver?.id && map.places.includes(other))!;
+        const [a, b] = path.between.map(deckOf);
+        return <section key={path.between.join()} aria-label={`Way to ${destination.name}`} className="space-y-2 rounded-lg border border-sky-200 bg-sky-50 p-4">
+          <h2 className="font-semibold text-stone-900">Way to {destination.name}</h2>
+          <p>{a.name} ↔ {b.name}. {path.about}</p>
+          <button className="mr-3 font-medium text-emerald-800 underline" onClick={() => { setWay(path.between.join()); setIdea(null); }}>What can cross</button>
+          <Link className="font-medium text-emerald-800 underline" to={`${mapPath(destination.region)}?map=${destination.id}`}
+            onClick={() => { setPicked(null); setAsked(0); setWay(null); setIdea(null); }}>Open {destination.name}</Link>
+        </section>;
+      })}
+
       {making.map(deck => <p key={deck.id} role="note" className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2">
         🚧 <strong>{deck.name} · In development.</strong> {deck.missing}
       </p>)}
 
       <div className="rounded-lg border border-stone-200 bg-white p-2">
+        {selectedRiver && <p className="px-1 pb-1 text-xs text-sky-900">💧 {selectedRiver.river}: the pale line shows the river, not a new animal route.</p>}
         {blockedRivers.length > 0 && (
           <p className="px-1 pb-1 text-xs font-medium text-sky-900"><span aria-hidden="true">{reconnected === blockedRivers.length ? '🏅' : '🌊'} </span>{reconnected === blockedRivers.length ? 'Every river runs free' : `Rivers reconnected: ${reconnected} of ${blockedRivers.length}${laddersOnly > 0 ? `, and ${laddersOnly} with a ladder` : ''}`}</p>
         )}
         <div className="relative mx-auto" style={{ maxWidth: width * 1.5, aspectRatio: `${width} / ${height}` }}>
           <svg viewBox={`0 0 ${width} ${height}`} aria-hidden="true" className="absolute inset-0 h-full w-full">
+            {selectedRiver && <path d={`M${EDGE.x + COLUMN} 0 V${height - EDGE.below}`} fill="none" stroke="#bae6fd" strokeWidth={20} strokeOpacity={0.45} />}
             {/* The water, under the lines. Broken where something blocks it */}
             {rivers.map(path => {
               const [from, to] = path.between.map(id => at(deckOf(id)));
@@ -406,7 +441,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
         {tracks.length > 0 && <p className="px-1 pt-1 text-xs text-stone-600"><span aria-hidden="true" className="mr-1 inline-block h-3 w-3 rounded-full border-2 border-stone-500 bg-emerald-200 align-[-2px]" />Green: this patch can help its neighbors. ✓ Finished: all four chapters are done.</p>}
       </div>
 
-      {tracks.length > 0 && <TechTree learned={learned} done={done} where={where} />}
+      {nearbyTracks.length > 0 && <TechTree learned={learned} done={done} where={where} />}
 
       {about && (
         <section aria-label={about.name} className="space-y-1 rounded-lg border border-dashed border-stone-400 bg-white p-4">
@@ -432,7 +467,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
           <p>{place.near} · {isOpen(place.id) ? statusOf(wildOf(patches.get(place.id)!)) : '🔒 Not open yet'}</p>
           {place.real && <p><Link to={realPlace(place.id)} className="inline-block py-1 font-medium text-emerald-700 underline">🌍 Learn more about the real place</Link></p>}
         </div>
-        {!isOpen(place.id) && <WaitsFor deck={place} map={here} patchOf={id => wildOf(patches.get(id)!)} />}
+        {!isOpen(place.id) && <WaitsFor deck={place} map={regional} patchOf={id => wildOf(patches.get(id)!)} />}
         {!isOpen(place.id) && <p className="text-xs text-stone-600">You can also open every place in <Link to="/settings" className="text-emerald-700 underline">Settings</Link>.</p>}
         {isOpen(place.id) && <button onClick={() => open(place.id)} className="w-full rounded-lg bg-emerald-700 px-3 py-2 font-medium text-white hover:bg-emerald-800">{!isEmpty ? 'Go on here' : 'Play here'}</button>}
         {help && <HelpNote help={help} nameOf={id => names([id])} title={isEmpty ? 'Your patches next door help here' : 'A new game here would get help'} />}
@@ -480,8 +515,8 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
           </div>
         ))}
       </section>
-      <MapTransfer key={"transfer-" + place.region} here={here} refresh={() => { transferred.current = true; onReset(); }} />
-      <Restart key={place.region} decks={here} region={place.region} onReset={onReset} />
+      <MapTransfer key={"transfer-" + place.region} here={regional} refresh={() => { transferred.current = true; onReset(); }} />
+      <Restart key={place.region} decks={regional} region={place.region} regional={!!selectedRiver} onReset={onReset} />
     </div>
   );
 }

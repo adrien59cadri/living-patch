@@ -17,6 +17,7 @@ import { connectedTo, helpNow, nextDoor, pathsNow, withRiver } from '../lib/patc
 import { asPlace } from '../lib/mapPlaces';
 import { openPlaces, opensNow } from '../lib/opening';
 import { PRACTICE, TODAY, WORLD, longPath, mapPath, worldTrail } from '../lib/playPaths';
+import { riverMap } from '../lib/riverMaps';
 import { realPlace } from '../lib/realLife';
 import type { Deck } from '../types';
 import { getCommonName } from '../lib/labels';
@@ -148,6 +149,9 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
   };
   const guide = useMemo(() => guideBoard(species, symbiosis), [species, symbiosis]);
   const [params, setParams] = useSearchParams();
+  const selectedRiver = riverMap(params.get('map'));
+  const river = selectedRiver && selectedRiver.region === place?.region && selectedRiver.places.includes(place.id) ? selectedRiver : undefined;
+  const backToMap = place ? mapPath(place.region) + (river ? `?map=${river.id}` : '') : WORLD;
   const [isNew, setIsNew] = useState(isNewPlayer);
   // Only offer the new-game choice on arrival from the menu, never again on reload.
   const [trial] = useState(() => params.get('trial') ?? undefined);
@@ -163,7 +167,7 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
   const endGuide = () => {
     saveGuideDone();
     setIsNew(false);
-    setParams({}, { replace: true });
+    setParams(river ? { map: river.id } : {}, { replace: true });
     window.scrollTo(0, 0);
   };
   const navigate = useNavigate();
@@ -171,13 +175,13 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
   // A place of a pack that is turned off
   if (mode === 'wild' && decks.length > 0 && !known) return <Navigate to={WORLD} replace />;
   // The map says what opens it
-  if (isClosed) return <Navigate to={mapPath(place.region)} replace />;
+  if (isClosed) return <Navigate to={backToMap} replace />;
   // A direct link to an unstarted place must not bypass available help.
 
   return (
     <div className="space-y-4">
       <div>
-        <Crumbs trail={mode === 'wild' && place ? worldTrail(place.region, REGIONS[place.region].label) : []} />
+        <Crumbs trail={mode === 'wild' && place ? river ? [['World', WORLD], [river.name, backToMap]] : worldTrail(place.region, REGIONS[place.region].label) : []} />
         <h1 className="text-2xl font-bold text-stone-800">{isGuided ? 'Your first patch' : mode === 'wild' && place ? asPlace(place, longBoard?.setting.id).name : isLong ? 'Long game' : isPractice ? 'Practice' : "Today's patch"}</h1>
         <p className="text-sm text-stone-600 mt-1">
           {mode === 'wild' && !isGuided ? 'Care for the land, and animals come.' : 'Add species that depend on each other. The longer the food chain, the more points.'}
@@ -192,7 +196,7 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
       {!isGuided && longBoard && <NewGame key={shelfId} trial={trial} hasSave={!!readLong(shelfId)} canBeSlow={preferences.betaSlow} level={level} isWorldLevel={begunAt !== null} isWorld={mode === 'wild'} onStart={startLong} onRestart={restart} starts={place.starts} helpNow={() => (place && mode === 'wild' ? helpNow(place, paths, decks, { species, symbiosis }) : null)} brought={place && mode === 'wild' ? withRiver(undefined, place.id, paths, openedStreams(), builtLadders())?.brought : undefined} nameOf={id => getCommonName(speciesById.get(id)?.common_name) ?? id} />}
       {isGuided ? <Guide board={guide} onDone={endGuide} next={isLong ? 'Go to your patch' : "Play today's patch"} />
         : longBoard ? <Game key={`${mode}/${longBoard.seed}/${run}`} board={longBoard} goal={null} region={place.region} shelf={longShelf(longBoard, shelfId, map ? state => saveOpen(map.scope, opensNow(place.id, { board: longBoard, state }, map.all)) : undefined)} place={place.id} mode={mode} connected={connected.map(c => asPlace(c.deck))} mapOf={mode === 'wild' ? state => ({
-          path: mapPath(place.region), name: asPlace(place, longBoard.setting.id).name,
+          path: backToMap, name: asPlace(place, longBoard.setting.id).name,
           nextDoor: nextDoor({ deck: place, board: longBoard, state }, pathsNow(paths, openedStreams(), madeCorridors()), decks, id => begunPlaces([id]).length > 0,
             id => !map?.closed.some(d => d.id === id) || readOpen(map.scope).includes(id) || opensNow(place.id, { board: longBoard, state }, map.all).includes(id)),
         }) : undefined} opens={map && place.state !== 'development' ? state => <Opens place={place.id} closed={map.closed.map(d => asPlace(d))} kept={readOpen(map.scope)} board={longBoard} state={state} /> : undefined} />
