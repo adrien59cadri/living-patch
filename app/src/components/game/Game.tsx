@@ -22,6 +22,8 @@ import { Hand } from './Hand';
 import { Nearby } from './Nearby';
 import { Settling } from './Settling';
 import { Valley } from './Valley';
+import { outlook } from '../../lib/waterView';
+import { WaterBox } from './WaterBox';
 import { Land } from './Land';
 import { Result } from './Result';
 import { ScoreBar } from './ScoreBar';
@@ -108,6 +110,8 @@ export function Game({ replay, region, board, goal, shelf, place, mode, connecte
   };
   const top = useRef<HTMLDivElement>(null);
   const over = isOver(state);
+  const reveal = useRef<(() => void) | null>(null);
+  const water = useMemo(() => state.store ? { forecast: outlook(board, state), reveal } : undefined, [board, state]);
   const total = totalOf(board, state);
   const shown = selected && state.patch.includes(selected) ? selected : null;
 
@@ -182,7 +186,7 @@ export function Game({ replay, region, board, goal, shelf, place, mode, connecte
 
   return (
     <div ref={top} className={`scroll-mt-[49px] space-y-3 ${started ? 'min-h-[calc(100dvh-49px)]' : ''}`}>
-      <ScoreBar board={board} state={state} goal={goal} total={total} best={best} gain={last?.gain ?? null} />
+      <ScoreBar water={water} board={board} state={state} goal={goal} total={total} best={best} gain={last?.gain ?? null} />
       {over && mission?.isDone(state) && !watching && mission.end(state)}
       {over && state.long && !mission?.isDone(state) && !watching && <ChapterEnd board={board} state={state} justFinished={last !== null} onGoOn={() => move({ type: 'goOn' })} connected={connected.map(d => d.name)} />}
       {firsts.length > 0 && (
@@ -214,7 +218,8 @@ export function Game({ replay, region, board, goal, shelf, place, mode, connecte
       <Growing board={board} state={state} onRead={setReading} />
       <Nearby board={board} state={state} onRead={setReading} />
       <Settling board={board} state={state} before={latest && line.moves[line.at - 1]?.type === 'end' ? line.states[line.at - 1] : undefined} onRead={setReading} />
-      {!over && <fieldset disabled={!!watching} className="min-w-0"><Valley board={board} state={state} onMove={move} /><Land board={board} state={state} onMove={move} isConnected={connected.length > 0} world={{ opened: openedStreams(), ladders: builtLadders(), joined: connected.filter(d => madeCorridors().includes(corridorOf(place, d.id))).map(d => d.id), played: playedPlaces(), learned: region ? readLearned(region) : [] }} /></fieldset>}
+      {!over && <fieldset disabled={!!watching} className="min-w-0"><Valley board={board} state={state} onMove={move} /><Land water={water} board={board} state={state} onMove={move} isConnected={connected.length > 0} world={{ opened: openedStreams(), ladders: builtLadders(), joined: connected.filter(d => madeCorridors().includes(corridorOf(place, d.id))).map(d => d.id), played: playedPlaces(), learned: region ? readLearned(region) : [] }} /></fieldset>}
+      {over && water && <WaterBox board={board} state={state} water={water} onMove={move} />}
       <div ref={web} className="scroll-mt-28">
         {view === 'web'
           ? <WebView board={board} state={state} fresh={last?.fresh ?? null} selected={shown} onSelect={setSelected} lit={litMarks} points={earned} />

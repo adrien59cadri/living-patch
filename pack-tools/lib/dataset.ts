@@ -144,14 +144,15 @@ export function checkDataset(taxa: Taxon[], packs: Pack[], interactions: Interac
   }
 
   const seenInteractions = new Set<string>();
-  for (const { verb, source, targets, regions, evidence } of interactions) {
+  for (const { verb, source, targets, regions, evidence, by } of interactions) {
     const what = `interactions: ${source} ${verb}`;
     if (!evidence) errors.push(`${what} ${targets.join(', ')}: has no source. Add evidence, or leave the link out`);
     if (EATS.has(verb)) {
       const eater = taxonById.get(source);
       if (eater?.ecological_role === 'producer') errors.push(`${what}: a plant does not eat`);
       const diet = eater?.diet ?? [];
-      if (EATS_PLANTS.has(verb) && diet.length > 0 && diet.every(d => MEAT_ONLY.has(d))) {
+      // 'by' explicitly describes a young stage whose food differs from the adult diet.
+      if (!by && EATS_PLANTS.has(verb) && diet.length > 0 && diet.every(d => MEAT_ONLY.has(d))) {
         warnings.push(`${what} ${targets.join(', ')}: but its diet in taxa.json is only ${diet.join(', ')}`);
       }
     }
