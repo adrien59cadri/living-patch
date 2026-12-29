@@ -25521,6 +25521,28 @@
         "sun",
         "part_shade"
       ]
+    },
+    {
+      "id": "plant_red-mulberry",
+      "common_name": "Red Mulberry",
+      "latin_name": "Morus rubra",
+      "form": "tree",
+      "ecological_role": "producer",
+      "functional_description": "A native tree of woods and river banks whose fruit feeds birds and mammals.",
+      "habitat": [
+        "forest",
+        "woodland",
+        "streamside"
+      ],
+      "behavior": [
+        "deciduous",
+        "fruit_producer"
+      ],
+      "light": [
+        "sun",
+        "part_shade",
+        "shade"
+      ]
     }
   ]
 }

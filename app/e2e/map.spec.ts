@@ -6,15 +6,28 @@ import { test, expect } from './fixtures';
 const ALL_PLACES = () => localStorage.setItem('living-patch-preferences', '{"allPlaces":true}');
 const GAMES = { 'meadow/wild': { game: { seed: 'long-abcde', rules: 24, moves: [{ type: 'end' }] }, best: 3 }, 'tinicum/wild': { game: { seed: 'long-bcdef', rules: 24, moves: [{ type: 'end' }] } } };
 
-test('the Pennypack mouth shows its research without starting a game', async ({ page }) => {
+test('the Pennypack mouth opens from the map with its bank start', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('living-patch-preferences', '{"showDevelopment":true,"allPlaces":true}');
+    localStorage.setItem('living-patch-game-guide', '{"done":true}');
+  });
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto('/#/play/world/northeast_pa');
-  await page.getByRole('button', { name: /^Pennypack mouth/ }).click();
-  const place = page.getByRole('region', { name: 'Pennypack mouth', exact: true });
-  await expect(place).toContainText('You can’t play here yet.');
-  await expect(place).toContainText('whether removing the waste is safe and feasible');
-  await expect(place.getByRole('link', { name: 'Read the place sheet' })).toHaveAttribute('href', /pennsylvania\.md#pennypack-mouth$/);
+  await expect(page.getByRole('note').filter({ hasText: 'Pennypack mouth' })).toContainText('In development');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  await page.getByRole('button', { name: /^🚧 Pennypack mouth/ }).click();
+  await expect(page).toHaveURL(/\/pennypack_mouth$/);
+  await expect(page.getByText('The bank that washes away').first()).toBeVisible();
+  await expect(page.getByText(/Waste leakage and the rock vanes are not simulated/)).toBeVisible();
+  await page.getByRole('button', { name: 'New game' }).click();
+  await expect(page.getByRole('radio', { name: /Under dying mulberries/ })).toHaveCount(0);
+  await page.goto('/#/play/long/pennypack_mouth');
+  await page.getByRole('button', { name: 'New game' }).click();
+  await page.getByRole('radio', { name: 'Under dying mulberries' }).check();
+  await page.getByRole('button', { name: /New patch/ }).click();
+  await expect(page.getByText('Chapter 1: Under dying mulberries')).toBeVisible();
+  await page.reload();
+  await expect(page.getByText('Chapter 1: Under dying mulberries')).toBeVisible();
 });
 
 test('the map shows what can cross between two places', async ({ page }) => {
