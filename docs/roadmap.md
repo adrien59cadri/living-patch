@@ -1,6 +1,6 @@
 # LivingPatch roadmap
 
-[Next](#next) · [Trial follow-up](#what-to-try-after-tasks-24-to-27) · [Coordination](#maintenance-and-coordination) · [On trial](#on-trial) · [Simulation](#simulation) · [Ideas](#ideas) · [Research](#research) · [Built](#built)
+[Next](#next) · [Trial follow-up](#playtest-questions) · [Coordination](#maintenance-and-coordination) · [On trial](#on-trial) · [Simulation](#simulation) · [Ideas](#ideas) · [Research](#research)
 
 December 2026. What comes next, and what is still open. Work that is ready to pick up is in [tasks](tasks.md). How things work today is in [game design](game-design.md), the [simulation guide](simulation.md) and the [Life List](life-list.md). Nothing here has a date.
 
@@ -10,18 +10,18 @@ Work that takes many tokens goes to Codex by default: research, large refactors 
 
 | | Claude | Codex |
 |---|---|---|
-| **Now** | Review the water box ([#199](https://github.com/adrien59cadri/living-patch/pull/199)) | Follow the [queue](tasks.md) and check the [weekly comparison](simulation-audit.md#weekly-comparison) |
+| **Now** | Review the reef design and the water level in the top bar | Follow the [queue](tasks.md) and check the [weekly comparison](simulation-audit.md#weekly-comparison) |
 | **Then** | Play the oyster reef as a patch, in development | Check [animal behavior](knowledge/behaviors.md) before proposing a mechanism |
 | **After** | Review and play it | **Build the next place** using the [guide and deck tasks](#species-packs-for-future-places) |
 
 Claude reviews gameplay with the player before choosing the next design. Codex can continue independent work in [queue order](tasks.md) during review. Before starting a change to shared rules, check open PRs and agree who owns the affected files.
 
-### What to try after tasks 24 to 27
+### Playtest questions
 
-These are proposals for Claude to review once the linked PRs land. The player has since decided that new places go straight on the map as [in development](places.md), without a trial first, and that the oyster game becomes an [ordinary patch](tasks.md#37-the-oyster-reef-as-a-patch).
+New places go straight on the map as [in development](places.md). Keep the existing oyster trial until [the reef patch](tasks.md#37-the-oyster-reef-as-a-patch) replaces it.
 
-1. **Play through the new entry points on a phone.** Start at the Pennsylvania map and find year one of the reefs without a hint ([#178](https://github.com/adrien59cadri/living-patch/pull/178)). Then look for both pond trials. The menu offers weather and dams, while Step back starts in Settings. Give each trial one shared description for the menu and Settings, including which games it affects and whether a new patch is needed. Check that a returning player can still resume an old patch without changing its rules.
-2. **Check understanding before tuning weather.** Show the [four pond pictures](https://github.com/adrien59cadri/living-patch/pull/180) at 360 px. Ask what the water will be at End, then what paying for a job would change. Record the first wrong prediction and its reason. The earlier weather audit recorded 134 losses against 113 in ordinary Let them come games over 720 turns per mode. If players can predict the result but still feel forced to mend, compare the cost of repairs and the frequency of leaks separately on the [same deals](https://github.com/adrien59cadri/living-patch/pull/175).
+1. Can a new player find Today's patch in one tap and a returning player resume a world patch as quickly? Try finding the reef on the map and Step back in Settings at 360 px.
+2. Can a pond player predict the habitat after End, name what will leave and tell when they can repair a dam? Check the top bar with the box closed before tuning any rules.
 3. **Make one late decision worth weighing.** In the [Step back audit](https://github.com/adrien59cadri/living-patch/pull/181), care earned the achievement on 11 of 12 seeds and points on 10. Yet only 4 of 480 care turns after chapter four offered two affordable actions among planting, pulling, paying, dam work and nursery construction. That count includes turns after success. It cannot tell us whether players cared about either option.
 
    Have Codex export chapter-five replay links from the audit for seeds `long-p3001!valley1` and `long-p3004!valley1`. Claude can then try both with the player. Care won on the first and stalled on the second. Try a paper version where the next payment competes with preparing a vulnerable wet margin. Ask when the player would defer payment and why. Before adding another rule, compare turns **before success**, repeated offers, spare effort and losses against the same 12 seeds. Keep the one monitoring group and leave the trial optional during review.
@@ -42,19 +42,18 @@ These priorities run alongside the table above. They are proposals until Claude 
 
 **Queue ownership.** Use the [draft PR workflow](tasks.md) for claims and completion. The [document checker](../scripts/check-docs.mjs) already catches duplicate task numbers and missing sections.
 
-**After the herd extraction.** Consider dealing, dependencies and losses, actions, scoring and daily goal generation in that order. Keep turn coordination in `game.ts`. Put changes to outcomes in separate rule PRs with a replay decision.
+**After the [game split](tasks.md#45-split-gamets).** Consider dealing, dependencies and losses, scoring and daily goal generation in that order. Keep turn coordination in `game.ts`. Put changes to outcomes in separate rule PRs with a replay decision.
 
 **Handoff for each place.** Claude opens the [guide and deck tasks](#species-packs-for-future-places). Codex returns the guide changes, evidence gaps and affected decks for review before connecting the place to the map. Claude reviews the playable result and decides whether to expand it.
 
 ## On trial
 
-See the [follow-up plan](#what-to-try-after-tasks-24-to-27) for playtest prompts and decisions.
+See the [follow-up plan](#playtest-questions) for playtest prompts and decisions.
 
 | Trial | What to find out |
 |---|---|
-| [Slower pace](slower-pace.md): two species a turn, and plants take time to grow | Is each species remembered? Is waiting for a tree fun? |
+| [Slower pace](archive/slower-pace.md): two species a turn, and plants take time to grow | Is each species remembered? Is waiting for a tree fun? |
 | [Bring the creek back](campaign.md): year one of a story, six missions | Is it fun enough for a second year? |
-| [Weather and dams](water-plan.md) | Can the player predict when to mend, hold water or open the outlet? |
 | [The valley without us](https://github.com/adrien59cadri/living-patch/pull/181) | When would the player delay stepping back, and what would they do instead? |
 | France: the Élorn valley near Brest ([places](places-france.md)) | Does it play differently enough from Pennsylvania? |
 
@@ -66,10 +65,10 @@ From the [audit](simulation-audit.md), in the suggested order.
 |---|---|---|
 | **P4 · Explanations** | Small | Say in the debug log which need was lost. Test whether the order of feeding should matter |
 | **P6 · Balance** | Medium | Hiring volunteers early, late or never. Culling against hunting. A use for spare effort late in a game ([great works](late-game.md)) |
-| **P5 · Ecological depth** | Large | Shared food, cycles of predator and prey, slow recovery, [seasons](seasons-plan.md). One at a time, each with a scenario that shows the difference |
+| **P5 · Ecological depth** | Large | Shared food, cycles of predator and prey, slow recovery, [seasons](archive/seasons-plan.md). One at a time, each with a scenario that shows the difference |
 | **P8 · Connected landscapes** | Large | Effects downstream, refuges and return through corridors. A change in one patch can be traced to an action in another |
 
-**To agree on before P5 and P6**: which outcomes should stay the same between versions, and which may change when a new rule lands.
+Before P5 and P6, agree on targets for new deals. Existing saves keep their rules, moves and results.
 
 ### Generalize ecological mechanisms
 
@@ -92,6 +91,14 @@ Keep the distinction between residents that depend on local food and roaming ani
 
 ### Questions retained from earlier plans
 
+- [Game modes](archive/game-modes.md). Try missions as a colored route on the world map. Keep campaign saves separate. Keep Single patch independent and one difficulty across each world.
+- [Slower pace](archive/slower-pace.md). Test a combined card and action area, readability at 100 residents and recurring late work. Ask what players remember placing and whether they can tell why a plant still needs time.
+- [Seasons](archive/seasons-plan.md) stay on hold. Check winter food, bloom and fruit dates first. Try simulation variant 8 with one winter turn. Check four months of puzzles, careless success below 50% and whether players can explain departures. Test establishment and water together before seasonal drought, seed banks and multi-year dispersal.
+- Before multi-year play, test a local profile, a full progress backup and persistent browser storage. Defer accounts and sync until requested. Keep personal sightings separate from the game journal.
+- [Changing land](archive/land-plan.md). Consider a shared land description and pond to meadow to woods transitions. Compare shade, gaps and sun. Show at most two changing conditions at once. Check evidence for litter and earthworms before adding another.
+- [Fungi](archive/plan-fungi-support.md). Check guide coverage, taxonomy filters, sighting counts and the initial five-species target. Research host and substrate links, seasonal guides and regional gaps. Decide whether spore tools or cultivation and foraging guides belong here.
+- Test land shapes behind the web, simple icons for setbacks, a watch-only mode, good and bad years and the gap between creek and woodland daily scores. Review the Huron skipper and missing local prey before expanding decks.
+
 - Could a game journal track discoveries and streaks separately from personal sightings? For friendly challenges, score alternative responses to the same replay position.
 - Test local stops within a valley and persistent changes between visits. Include an explicit pause for time away.
 - Compare paired treatments after a storm, such as stabilizing soil or leaving openings. Test competition from grass and resprouting after cutting.
@@ -100,8 +107,6 @@ Keep the distinction between residents that depend on local food and roaming ani
 
 
 ### Map progression
-
-**Places open as you go** since December 2026 ([how](game-design.md)). What is left of the idea:
 
 - **To watch**: the same first chapter three times over feels like work. An opened neighbor should help the next patch enough to skip some of it
 - **One long goal that rewards the order**: for example eels all the way to the Backyard wood in the fewest turns, kept in the achievements
@@ -144,7 +149,7 @@ Consider additional starts for Backyard wood and Tinicum. Preserve deals already
 - **Which organisms to show**: birds only, plants only and so on, with presets. See the [original proposal](archive/plan-organism-type-preferences.md), to be checked against today's guides first
 - **More about plants**: whether they cause allergies, and how they spread (seed, runners, pieces), on their pages and as filters
 - **[Great works](late-game.md)** for a grown patch: one lasting purpose for the effort that piles up
-- **Standing without volunteers** (idea from a player): an achievement above "stands on its own". Today the last chapter only asks for quiet turns with no work from the player, and volunteers go on helping. Here they leave too. The problem is weeds: they keep arriving, and few of them have anything here that holds them back. To find out: whether a dense, varied patch with little open ground can keep weeds low, in the game and in sources, or whether the honest answer is that a small patch always needs some care. Then it would ask for fewer volunteers, not none
+- **Standing without volunteers** was the player’s original goal. Test whether a dense patch can keep weeds low with less intervention. Keep one monitoring group in the present [Step back trial](game-design.md#the-valley-without-us-trial). Require evidence before testing complete withdrawal.
 
 ## Research
 
@@ -154,7 +159,7 @@ Keep new interactions sourced and check existing records before adding species. 
 
 - **Native bullies** (`status: 'nb'`) and **harmless non-natives** (`status: 'nnna'`)
 - **More keystone plants**: recheck the [historical list](archive/keystone-plants-ecoregion5.md) against current packs, separating larval hosts from specialist bee plants
-- **Fungi**: see `plan-fungi-support.md`
+- For fungi, prioritize [unresolved catalog questions](#questions-retained-from-earlier-plans).
 
 ### Species packs for future places
 
@@ -191,7 +196,7 @@ Apply the same two tasks to later proposals. For the [UK candidates](#uk-map-can
 
 ### Habitat data and management
 
-Compare sourced light, soil and moisture requirements before extending the planting guide to gardens. Evaluate how standing dead wood, leaf litter and competing land uses could change establishment. The [land plan](land-plan.md) records the earlier proposals. Check for an effect on planning relative to random play.
+Compare sourced light, soil and moisture requirements before extending the planting guide to gardens. Evaluate how standing dead wood, leaf litter and competing land uses could change establishment. The [land plan](archive/land-plan.md) records the earlier proposals. Check for an effect on planning relative to random play.
 
 Before allowing direct transplants between patches, research viable source populations and collection limits. Investigate seed banks after drainage or dam failure, including which seeds remain viable. Test whether receiving patches benefit too much from existing neighbors before expanding bidirectional help.
 
@@ -228,13 +233,3 @@ The Loire and Allier salmon ([knowledge](knowledge/france.md)) would be the same
 
 - A command that shows the first illegal move or unexpected loss of a copied code
 - When the same review keeps coming back, extend a [shared skill](../.claude/skills/) before adding a new one
-
-## Built
-
-| Area | What is there |
-|---|---|
-| **Explore** | A daily food chain, guides by region, relationship and loss views, what to plant, and your sightings. Links between species need a source |
-| **Play** | [Shared replays and sandbox play](simulation.md#reading-a-debug-log). A menu that tells single patches, the world and the story apart. Today's patch, practice, Long game with four chapters, Let them come. Three levels of difficulty on the same cards, and achievements that outlast the map |
-| **Places** | Ponds and dams, water at the Beaver pond, succession in the Meadow, light in the Backyard wood, marsh at Tinicum, hedges in the Élorn valley |
-| **World** | An overview of all regions, neighbors that arrive, seed, a shared nursery, streams, fish ladders, corridors, a tech tree, and [restarts](game-modes.md#restarting) by patch, map or world |
-| **Behind it** | [Weekly comparisons](simulation-audit.md#weekly-comparison), [Markdown link checks](../scripts/check-docs.mjs), fixed replay tests, simulation audit, pack inspectors, shared skills, and unit and browser tests split over several jobs |
