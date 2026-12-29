@@ -6,7 +6,7 @@ One page for all map ideas, so that each region gets a whole map with real choic
 
 ## What makes a good map
 
-1. **One place, one land, one start.** Another condition is another place ([task 48](tasks.md#48-one-place-one-starting-point))
+1. **One place, one land, one start.** Another condition is another place, if it plays differently enough ([plan](world-plan.md#1-places))
 2. **Each place asks one thing that no other place asks**
 3. **More places than you need.** About ten on a map, with its goal reached after about six. So the player chooses
 4. **Helping one neighbor means not helping another yet** ([task 55](tasks.md#55-a-map-with-real-choices))
@@ -81,7 +81,7 @@ Arrows follow water, not observed fish journeys. The Lehigh and Delaware join th
 | Mussel river | River | Clearer water with plants | Fish first, as they carry the young mussels | [Researched](knowledge/mussel-river.md): not yet for a deck |
 | Tinicum Marsh | Freshwater tidal marsh | Open water, or reed | Reed out, or room for water birds | Built |
 
-A mown lawn, a pond choked with reeds and the Pennypack meadow may be too close to others. Task 48 decides.
+The [world plan](world-plan.md#1-places) proposes to drop the broken dam and the overgrown field as places of their own: they are 89% the pond and 96% the Meadow. It waits for the player.
 
 **Goals that pull apart**: the most kinds of species, a way for eels from the marsh to the brook, or the fewest turns.
 

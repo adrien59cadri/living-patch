@@ -1,0 +1,175 @@
+# Plan: one place, one starting point
+
+December 2026. A plan for task 48, not built. It answers where each spot on the map gets its one land and one start, how all neighbors help, and what happens to games in progress. Draft of the maps: [maps](maps.md).
+
+## In short
+
+- **Pennypack becomes two places**: the creek after a flood, and the woods with too many deer. Nothing else needs splitting
+- **The other starts stay in single patches.** On the map they would be the Meadow or the pond a second time
+- **All neighbors help, and share one limit.** Today's rules can already do it
+- **The first three steps need no new rules number**, and no saved game changes
+
+## What was measured
+
+Let them come on rules 24, played by the careful simple player of the [audit](simulation-audit.md): 24 deals each, 60 turns, no help.
+
+| Start | Chapter 1 ends | Chapter 4 ends | Species, turn 60 | Life shared with its sibling |
+|---|---:|---:|---:|---|
+| Pennypack creek | 21.5 | 44.8 | 105 | |
+| Creek after a flood | 20.3 | 43.2 | 105 | 84% with the creek |
+| Pennypack woods | 16.5 | 40.7 | 100 | 64% with the creek |
+| Woods with too many deer | 14.6 | 41.2 | 103 | 83% with the woods, 52% with the Backyard wood |
+| Pennypack meadow | 16.1 | 41.3 | 98 | 71% with the woods, 27% with the Meadow |
+| Beaver pond | 14.2 | 43.9 | 95 | |
+| After the dam broke | 21.8 | 44.7 | 93 | 89% with the pond |
+| Choked with reeds | 24.3 | 47.8 | 93 | 87% with the pond |
+| Meadow | 18.0 | 49.6 | 85 | |
+| Mown lawn | 20.0 | 53.1 | 80 | 93% with the Meadow |
+| Overgrown field | 17.8 | 50.6 | 85 | 96% with the Meadow |
+| Backyard wood | 16.6 | 44.4 | 94 | 52% with the Pennypack woods |
+| Tinicum Marsh | 24.1 | 49.1 | 77 | 44% with the pond |
+
+"Life shared" counts how often each species is there at turn 60 in both. Averages for chapter 4 leave out games that did not get there: 7 of 24 after the dam broke, 3 or fewer elsewhere.
+
+## 1. Places
+
+| Land or start | On the map | Why |
+|---|---|---|
+| Creek after a flood | **Own place**, keeps the name and ID of Pennypack | Its question is its own: hold the bank before the next flood. Streams on the map lead here |
+| Woods with too many deer | **Own place**, new | Half its life differs from the Backyard wood, and so does the work: deer there, light and weeds here |
+| Creek, usual start | Single patches | Less to decide |
+| Woods, usual start | Single patches | Without its question |
+| Pennypack meadow | Single patches | It has no steps like the Meadow |
+| After the dam broke | Single patches | 89% the pond. The [sheet](sheets/pennsylvania.md#after-the-dam-broke) found no second real site. The pond can already drain on the map |
+| Choked with reeds | Single patches | Pulling weeds is work in every place |
+| Overgrown field | Single patches | 96% the Meadow, which turns into this when nobody mows |
+| Mown lawn | Single patches for now | 93% the Meadow. It may come back as a turf place, once poor soil is a rule ([task 84](tasks.md#84-sources-for-kinds-of-wood-soil-and-turf)) |
+
+This corrects the draft, which had the broken dam and the overgrown field as places. **A new place needs its own question and its own life.** As a rule of thumb, at most two thirds shared with any other place.
+
+## 2. Shared life
+
+The woods and the creek both use the 271 species of Pennypack. A deck gets one new field:
+
+- `life_of: "pennypack"` in place of `species`: the build fills in the list from that deck
+- The new deck keeps only what is its own: name, land, start, spot, what opens it, special features and facts
+
+The app sees a normal deck, so no rule changes. The build refuses to borrow from a borrower or another region. A species added to Pennypack reaches both places, and could change old deals in both: take the [same care as today](implementation.md#changing-a-deal-or-rule).
+
+**One field for the start too:** `map_start: "flood"` on a deck. A new game on the map takes that start. The seed already holds it (`long-abc12~flood`), so saves and codes need nothing new. **Do not remove the other lands from Pennypack**: old seeds pick their land from that list.
+
+## 3. Help from all neighbors
+
+Today a new game takes help from one neighbor, and asks which. The same test, with neighbors that had played 45 turns:
+
+| New game at | Neighbors | Species that come: one / shared limit / all | Chapter 1 ends: none / one / shared / all | Species at turn 60: none / one / shared / all |
+|---|---:|---|---|---|
+| Beaver pond | 2 | 9 / 12 / 13 | 16.4 / 13.2 / 13.6 / 12.9 | 95 / 98 / 105 / 105 |
+| Pennypack | 4 | 12 / 12 / 28 | 17.6 / 13.5 / 14.1 / 13.6 | 99 / 106 / 102 / 111 |
+| Meadow | 3 | 8 / 12 / 15 | 17.8 / 15.8 / 15.1 / 14.9 | 85 / 90 / 93 / 94 |
+| Backyard wood | 2 | 11 / 12 / 17 | 17.5 / 16.0 / 17.5 / 15.1 | 94 / 104 / 104 / 107 |
+| Tinicum Marsh | 1 | 6 / 6 / 6 | 23.6 / 20.4 / 20.4 / 20.4 | 77 / 79 / 79 / 79 |
+
+- **Share one limit of 12.** The neighbors take turns, each giving its best-linked species first. Seeds and nursery plants keep today's limits, for all neighbors together
+- That is about as strong as one neighbor today. Without a limit, Pennypack would get 28 species for free
+- **The game asks nothing.** It says: "Wood thrush from your Backyard wood, painted turtle from your pond"
+- Saved help holds one place and name. It needs a list of who gave what. Old saves still read, as the deal only looks at the species
+
+**Help while playing** comes second. Copied help replays exactly, because it is saved with the game. Life that arrives later can do the same as a **move**, like the events of the [trial campaign](campaign.md): it names the species and where it came from, whatever happens to that neighbor later. It comes at the start of a chapter. [Task 83](tasks.md#83-species-that-move-to-a-neighbor-with-a-limit) first tests how much is fair.
+
+## 4. The map
+
+Three columns fit a phone today, and rows can grow. Nine places need three or four rows.
+
+```mermaid
+flowchart TD
+  pond[Beaver pond, first] ---|stream| creek[Pennypack creek]
+  pond --- meadow[Meadow]
+  meadow --- wood[Backyard wood]
+  meadow --- creek
+  farm[Worn-out farm field, late] --- meadow
+  wood --- deer[Pennypack woods]
+  deer --- creek
+  creek ---|mill dams| tinicum[Tinicum Marsh]
+  creek -.- mussel[Mussel river, later]
+  brook[Mountain brook, later]
+```
+
+The woods now lie between the Backyard wood and the creek. The old line between those two stays in the data, for games that opened its road pipe. The brook has no line until a source gives one.
+
+| Place | Opens when | Its part |
+|---|---|---|
+| Beaver pond | From the start, **shown as the first** | Quickest first chapter of all |
+| Meadow | From the start | Mow or let grow |
+| Pennypack creek | From the start | Hold the bank |
+| Backyard wood | As today: forest birds in the Meadow, or a shared nursery at the creek | Light and weeds |
+| Pennypack woods | Chapter 2 finished in the Backyard wood or at the creek | Deer |
+| Tinicum Marsh | As today: a living bank, or chapter 2 at the pond | Tides |
+| Farm field | After two finished places | The hardest here |
+| Mountain brook | Chapter 2 finished in the Pennypack woods | Shade and fish |
+
+As today, you pick one of the first three, and its first chapter opens the other two. These openings are rules of the game, not facts.
+
+## 5. Length
+
+The careful player finishes chapter 1 after 14 to 24 turns and chapter 4 after 41 to 50. Plants to add [run out](late-game.md) at about the same time as chapter 4.
+
+- **A place counts as finished after chapter 4.** Playing on stays possible
+- Six finished places are then about 270 turns, and nine about 400. No place needs more chapters
+- Offer the summary of the late game there
+- Task 60 checks whether the order changes any of this
+
+## 6. Restart
+
+Both stay, without other questions:
+- **Restart this patch**: the same land, cards and help, from turn 1
+- **New cards**: the same place and start, dealt again, with the help its neighbors can give now
+
+What the old game did for the map stays, as today: opened streams, ladders, roads and what you learned.
+
+## 7. Saves
+
+| What someone has | What happens |
+|---|---|
+| Pennypack on the map, begun as woods or meadow | Plays on unchanged, under its name with its land behind it: "Pennypack (woods)". Only *New cards* makes it the creek |
+| A Pennypack woods game, now that the woods are a place | It stays at the creek's spot, and the new place starts empty. Moving it would break its codes and best score |
+| A pond begun after the dam broke | Plays on. The seed knows its start |
+| A single patch | No change |
+| Achievements and best scores | Kept by place ID. The creek keeps those of Pennypack |
+| Replay codes and copied maps | Still work. In a copied map, new places are simply not begun |
+| Places already open | Stay open |
+
+**Before step 2 is merged**, a test reads a saved world from before, with all of the above.
+
+## 8. Adding a place
+
+| | Today | After |
+|---|---|---|
+| Same life, another condition | A start, which the map cannot show | About 20 lines: `life_of`, land, start, spot, what opens it, special features |
+| New life | A deck with its own list, paths and links | The same |
+| A new rule | Code, a rules number, tests | The same |
+
+- **Mussel river** has too few linked species to be a deck, so it stays planned. Its question is fish first, then mussels
+- **Mountain brook** has its own life and one new rule, shade that keeps the water cold ([task 75](tasks.md#75-build-the-mountain-brook))
+- **Pine Barrens** goes to the coast map, if the player agrees. Fire has no source yet
+- **France**: the Élorn valley already is one place with one land and one start. New ones follow the [sheets](places-france.md)
+
+## Steps, each merged alone
+
+No step but the last needs a new rules number.
+
+| | Step | Size | Saves | Touches |
+|---|---|---|---|---|
+| 1 | New map games at Pennypack begin at the creek after a flood. Old ones show their land in the name | Small | Safe, the seed holds the start | `schema.ts`, base pack, `decks.ts`, `PlayPage.tsx`, map box |
+| 2 | The Pennypack woods as a place, with lines and what opens it. The two dropped spots leave the planned list | Medium | Safe, new ID | `bundle.ts`, dataset checks, base pack, map tests |
+| 3 | All neighbors help, one limit, no question | Medium | Safe, help is saved with the game | `patches.ts`, `board.ts`, `debugLog.ts`, new game, How to play |
+| 4 | Finished after chapter 4: a mark on the map, and the summary | Medium | Only read | `opening.ts`, map, end of chapter 4 |
+| 5 | Life that arrives at a new chapter, after task 83 | Large | A new move, in new games only. **New number** | `game.ts`, `arrivals.ts`, `debugLog.ts`, chapter screen |
+
+## Questions for the player
+
+1. **Drop the broken dam and the overgrown field as places of their own?** You said that another condition is another patch on the map. These two came out nearly the same as the pond and the Meadow, which can turn into them. Recommended: yes, drop
+2. **Pennypack on the map is always the creek after a flood, and the woods with too many deer are a new place?** Recommended: yes
+3. **All neighbors help together, with one limit of 12 species and no question?** Recommended: yes
+4. **Is a place finished after chapter 4?** Recommended: yes. You can still play on
+5. **Show the Beaver pond as the best place to begin?** Recommended: yes, as a hint. Any of the three can be first
