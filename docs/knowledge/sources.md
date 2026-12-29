@@ -190,6 +190,7 @@ Grades are explained in the [README](README.md). **Read** says what we based it 
 | K201 | Smith and others 2026, Conservation Biology, [funders and tests](https://doi.org/10.1111/cobi.70309) | An essay by 25 funders and members of Conservation Evidence: eleven ways to support tests. No field result | C | Abstract |
 | K217 | Riverfront North Partnership, [Pennypack forest restoration](https://riverfrontnorth.org/forestrestoration/) | 2019 plantings and park wildlife; describes park-wide work, not an inventory of the creek bank | C | Project account |
 | K218 | Riverfront North Partnership, [2021 restoration award](https://riverfrontnorth.org/winner-of-the-2021-governors-award-for-environmental-excellence/) | Reports more than 1,000 trees and shrubs planted since 2017 at a former dump; survival not given | C | Project account |
+| K219 | Philadelphia Water Department, [Pennypack watershed](https://water.phila.gov/watersheds/pennypack/) | Describes the creek's course and mudflat at the Delaware; not a mouth species inventory | C | Watershed overview |
 
 Wetland ratings of plants (`wetland_rating`) are the National Wetland Plant List's for the Eastern Mountains and Piedmont, read from [USDA PLANTS](https://plants.usda.gov/) in December 2026. 11 plants of the Eastern Pennsylvania guide have none.
 

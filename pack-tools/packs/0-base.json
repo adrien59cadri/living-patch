@@ -4069,6 +4069,33 @@
   ],
   "planned": [
     {
+      "name": "Pennypack mouth",
+      "icon": "🌊",
+      "region": "northeast_pa",
+      "map_spot": [
+        2,
+        4
+      ],
+      "state": "idea",
+      "about": "At the Delaware, an eroding bank holds old waste. Stabilize it, or investigate removing the waste before rebuilding.",
+      "real": {
+        "facts": [
+          "A project near the mouth stabilized 175 feet of bank with rock jetties and native planting."
+        ],
+        "links": [
+          {
+            "title": "Pennsylvania DEP: Pennypack Creek streambank stabilization",
+            "url": "https://files.dep.state.pa.us/water/BWRNSM/NonpointSource/WatershedSupport/gg/201912193092_Pennypack%20Creek%20Streambank%20Stabilization.pdf"
+          }
+        ]
+      },
+      "research": {
+        "step": "done",
+        "says": "The bank and its repair are real. Still to find: the species at the bank and whether removing the waste is safe and feasible.",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#pennypack-mouth"
+      }
+    },
+    {
       "name": "Mussel river",
       "icon": "🐚",
       "region": "northeast_pa",
