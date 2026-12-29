@@ -8,11 +8,16 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 
 /** What the app finds saved, so that it opens where we want */
-export const savedFor = place => ({ 'living-patch-game-guide': { done: true }, ...(place && { 'living-patch-game-place': { id: place } }) });
+export const savedFor = (place, development = false) => ({
+  'living-patch-game-guide': { done: true },
+  ...(place && { 'living-patch-game-place': { id: place } }),
+  ...(development && { 'living-patch-preferences': { showDevelopment: true, allPlaces: true } }),
+});
 
 async function main() {
   const { values, positionals: [address, file] } = parseArgs({ allowPositionals: true, options: {
     place: { type: 'string' }, width: { type: 'string', default: '390' }, full: { type: 'boolean', default: false },
+    development: { type: 'boolean', default: false },
   } });
   if (!address?.startsWith('/') || !file) throw new Error('Say which page and where to put the picture: npm run picture -- /play/today today.png');
   if (!existsSync('app/dist/index.html')) throw new Error('Build the app first: npm run build');
@@ -28,7 +33,7 @@ async function main() {
     });
     browser = await chromium.launch(existsSync(path) ? { executablePath: path } : {});
     const page = await browser.newPage({ viewport: { width: Number(values.width), height: 844 }, deviceScaleFactor: 2 });
-    await page.addInitScript(saved => Object.entries(saved).forEach(([key, value]) => localStorage.setItem(key, JSON.stringify(value))), savedFor(values.place));
+    await page.addInitScript(saved => Object.entries(saved).forEach(([key, value]) => localStorage.setItem(key, JSON.stringify(value))), savedFor(values.place, values.development));
     await page.goto(`http://localhost:${port}/#${address}`);
     await page.getByRole('heading', { level: 1 }).first().waitFor();
     await page.getByText(/^(Loading|Preparing)/).first().waitFor({ state: 'detached', timeout: 60000 });
