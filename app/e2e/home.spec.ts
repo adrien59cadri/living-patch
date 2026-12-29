@@ -22,7 +22,7 @@ test('someone who has played goes on with their long game', async ({ page }) => 
   await page.addInitScript(() => {
     localStorage.setItem('living-patch-game-guide', '{"done":true}');
     localStorage.setItem('living-patch-game-place', '{"id":"meadow"}');
-    localStorage.setItem('living-patch-game-long-v1', JSON.stringify({ meadow: { game: { seed: 'long-abcde', rules: 15, moves: [{ type: 'end' }, { type: 'end' }] } } }));
+    localStorage.setItem('living-patch-game-long-v1', JSON.stringify({ meadow: { game: { seed: 'long-abcde', rules: 24, moves: [{ type: 'end' }, { type: 'end' }] } } }));
   });
   await page.goto('/');
   await page.getByRole('link', { name: /^Go on: .*, turn 3$/ }).click();

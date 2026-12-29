@@ -1,3 +1,4 @@
+import { LONG_RULES } from './rules';
 import { RAISE_SCARCEST, canLive, costOf, countOf, incomeOf, nameOf, play, setbackOf, startGame, totalOf, wishOf } from './game';
 import { EVENT_IDS } from '../../../pack-tools/lib/campaign-events';
 import type { Board, GameState, Help, Move } from './game';
@@ -10,7 +11,7 @@ export interface GameCode { place: string; mode: Mode; seed: string; rules?: num
 const MARK = 'Replay code: ';
 
 /** Moves as short words, such as "add plant_white-oak" */
-const encode = ({ moves, ...rest }: GameCode) => JSON.stringify({ ...rest, moves: moves.map(m => ('id' in m ? `${m.type} ${m.id}` : m.type)) });
+const encode = ({ moves, ...rest }: GameCode) => JSON.stringify({ ...rest, rules: rest.rules ?? LONG_RULES, moves: moves.map(m => ('id' in m ? `${m.type} ${m.id}` : m.type)) });
 
 /** One letter for each move. A species follows as its place among those it could be, so two letters are enough */
 const LETTERS: Record<Move['type'], string> = {
@@ -30,7 +31,7 @@ export function shorten(board: Board, { moves, ...code }: GameCode): string {
     state = play(board, state, move);
     return LETTERS[move.type] + at;
   }).join('').replace(/e{2,}/g, ends => `e${ends.length}`);
-  return `${SHORT_MARK}${code.place}/${code.mode}/${code.seed}/${code.rules ?? 1}/${words}${code.help ? `/${[code.help.place, code.help.name, code.help.species.join(','), code.help.seeds.join(','), code.help.stock?.join(',') ?? '', code.help.brought?.join(',') ?? ''].join('+').replace(/\+{1,2}$/, '')}` : ''}`;
+  return `${SHORT_MARK}${code.place}/${code.mode}/${code.seed}/${code.rules ?? LONG_RULES}/${words}${code.help ? `/${[code.help.place, code.help.name, code.help.species.join(','), code.help.seeds.join(','), code.help.stock?.join(',') ?? '', code.help.brought?.join(',') ?? ''].join('+').replace(/\+{1,2}$/, '')}` : ''}`;
 }
 
 const helpIn = (text: string): Help => {
@@ -89,7 +90,6 @@ export function debugLogOf(board: Board, state: GameState, code: GameCode): stri
     logOf(board, movesOf(board, code.moves)),
     ...(state.long?.retreat ? ['Step back v1 · ' + JSON.stringify(state.long.retreat)] : []),
     ...(state.store ? ['Water budget · ' + JSON.stringify(state.store)] : []),
-    ...(state.dam ? ['Pond weather v1 · water ' + state.water + ' · dam ' + JSON.stringify(state.dam)] : []),
     '',
     `Now: turn ${state.turn + 1}, effort ${state.effort} (+${incomeOf(board, state)} a turn)${board.grazer ? `, ${state.herd} deer` : ''}, ${state.patch.length} species, ${state.deck.length} cards in the pile${state.water === undefined ? '' : `, water ${state.water} of 3`}${state.woody === undefined ? '' : `, trees ${state.woody} of 3`}${state.light === undefined ? '' : `, light ${state.light} of 2`}`,
     `Next setback: ${setback.name}, turn ${strikes}${state.isProtected ? ', protected' : ''}`,

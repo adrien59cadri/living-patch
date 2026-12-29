@@ -57,7 +57,6 @@ describe('soft needs', () => {
   });
 
   it('are only in long games begun since, where the player chooses who comes', () => {
-    expect(longGameIn(decks[0], species, symbiosis, 'a', 14)!.soft).toBeUndefined();
     expect(puzzleIn(decks[0], species, symbiosis, '2027-01-05')!.board.soft).toBeUndefined();
     const wild = wildGameIn(decks[0], species, symbiosis, 'a')!;
     const patch = [...wild.needs.keys()];

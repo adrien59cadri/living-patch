@@ -89,8 +89,6 @@ const RARE = 3;
 const GRAVEL = 3;
 const THRIVING = 8;
 export const HANDS_OFF = 5;
-/** In games begun before rules 14 */
-export const HANDS_OFF_BEFORE = 10;
 /** The share of the plants that waits for the second chapter. More of those that do well here, as players add them first */
 const HELD_BEST = 1 / 2;
 const HELD_OTHERS = 1 / 4;
@@ -134,15 +132,8 @@ interface Dealt {
   situation?: Start;
   /** Plants on top of the cards, for the third chapter */
   laterPlants: string[];
-  /** Some of the plants wait for the second chapter */
-  holdsPlants: boolean;
   /** Has all the room it wants on this land as it is at the start */
   isBest: (id: string) => boolean;
-  handsOff: number;
-  /** Games begun with rules 7 end with chapter 2 */
-  hasAllFour: boolean;
-  /** Since rules 19 the second chapter is about what troubles this kind of land */
-  isAboutLand: boolean;
   isRare: (id: string) => boolean;
   /** How many pillars a patch of all these would have */
   pillarsAmong: (ids: string[]) => number;
@@ -189,7 +180,7 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
   const atTheTop = deck.filter(id => later.has(id) && !water.has(id) && !river.has(id));
   const dealtFirst = deck.filter(id => !later.has(id));
   const held = new Set<string>();
-  if (dealt.holdsPlants) {
+  {
     // As many of those that do well here as of the others, and never the only food or home of an animal dealt before
     const eaters = dealtFirst.filter(id => needs.has(id));
     const isAskedFor = (id: string) => situation?.goal === 'bank' && !!speciesById.get(id)!.holds_banks;
@@ -293,15 +284,8 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
       goals: [hunterGoal, setting.id === 'beaver_pond' ? orElse({ kind: 'settle_water' }, { kind: 'clear', turns: CLEAR_TURNS }) : { kind: 'clear', turns: CLEAR_TURNS }, { kind: 'calm', turns: SECOND_CALM }],
       brings: [...atTheTop, ...heldPlants], opens: ['a yearly hunt', 'trained volunteers'],
     }
-    : dealt.isAboutLand
-    ? { ...landJob(), brings: [...inWater, ...dealt.spareBank, ...heldPlants], opens: ['a pond', 'a dam', 'a yearly hunt', 'trained volunteers'] }
-    : {
-      name: 'A home for water life', icon: '💧',
-      job: 'Dig a pond or dam the creek, and make it a home for water life.',
-      goals: [{ kind: 'water' }, { kind: 'water_life', count: upTo(WATER_SPECIES, waterLife.length) }, orElse({ kind: 'bank' }, { kind: 'calm', turns: SECOND_CALM })],
-      brings: [...inWater, ...dealt.spareBank, ...heldPlants], opens: ['a pond', 'a dam', 'a yearly hunt', 'trained volunteers'],
-    };
-  const open: Chapter = { name: 'Your own way', icon: '🌳', job: '', goals: [], brings: skipsWater || dealt.hasAllFour ? [] : atTheTop, opens: [] };
+    : { ...landJob(), brings: [...inWater, ...dealt.spareBank, ...heldPlants], opens: ['a pond', 'a dam', 'a yearly hunt', 'trained volunteers'] };
+  const open: Chapter = { name: 'Your own way', icon: '🌳', job: '', goals: [], brings: [], opens: [] };
   const rare = upTo(RARE, all.filter(dealt.isRare).length);
   const whole: Chapter = {
     name: isHedged ? 'A clean river' : 'Make it whole', icon: isHedged ? '🐟' : '🦅',
@@ -314,11 +298,11 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
   };
   const letGo: Chapter = {
     name: 'Let it go', icon: '🍃',
-    job: `Set up what works without you. Then only end turns, ${dealt.handsOff} in a row, and see if it stands.`,
-    goals: [{ kind: 'looked_after' }, { kind: 'hands_off', turns: dealt.handsOff }, { kind: 'still_here' }],
+    job: `Set up what works without you. Then only end turns, ${HANDS_OFF} in a row, and see if it stands.`,
+    goals: [{ kind: 'looked_after' }, { kind: 'hands_off', turns: HANDS_OFF }, { kind: 'still_here' }],
     brings: [], opens: [],
   };
-  const chapters = [takeRoot, second, ...(dealt.hasAllFour ? [whole, letGo] : []), open];
+  const chapters = [takeRoot, second, whole, letGo, open];
   if (!dealt.hasGrazer) for (const chapter of chapters) {
     chapter.opens = chapter.opens.filter(action => action !== 'a yearly hunt' && action !== 'a deer fence');
   }

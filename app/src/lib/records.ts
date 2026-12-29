@@ -24,8 +24,7 @@ export function firstsIn(board: Board, state: GameState): FirstId[] {
   const met: Partial<Record<FirstId, boolean>> = {
     valley: long.retreat?.clean === CLEAN_TURNS,
     rooted: isRooted,
-    // After the four with goals comes one that is open. Games from before rules 8 have fewer
-    stands: (board.chapters?.length ?? 0) > CHAPTERS && (chapterOf(state) > CHAPTERS || (chapterOf(state) === CHAPTERS && !!long.isDone)),
+    stands: (chapterOf(state) > CHAPTERS || (chapterOf(state) === CHAPTERS && !!long.isDone)),
     species_50: state.patch.length >= 50,
     species_100: state.patch.length >= 100,
     hard: isRooted && board.level === 'hard',

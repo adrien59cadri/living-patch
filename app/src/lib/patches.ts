@@ -3,7 +3,7 @@ import type { Way } from '../../../pack-tools/lib/vocabulary';
 import { longGameIn, wildGameIn } from './decks';
 import { MOST_SEEDS, THRIVING_AT, canHelp, countOf, isPlant, linksOf, wayOf } from './game';
 import type { Board, GameState, Help } from './game';
-import { ALONE_SINCE, corridorOf } from './gameStorage';
+import { corridorOf } from './gameStorage';
 import type { LongGame } from './gameStorage';
 import { stateAt, timelineOf } from './timeline';
 
@@ -29,17 +29,16 @@ export function patchOf(deck: Deck, { species, symbiosis }: Data, saved: LongGam
   if (!saved) return null;
   const rules = saved.rules ?? 1;
   const board = isWild ? wildGameIn(deck, species, symbiosis, saved.seed, rules, saved.help)
-    : longGameIn(deck, species, symbiosis, saved.seed, rules, rules, saved.help);
+    : longGameIn(deck, species, symbiosis, saved.seed, rules, saved.help);
   const line = board && timelineOf(board, saved.moves);
   return line ? { deck, board, state: stateAt(line) } : null;
 }
 
-/** The games in a place that count for the map: the one where animals come by themselves, and one with cards if it began before those stood alone */
-export const patchesOf = (deck: Deck, data: Data, read: (shelf: string) => LongGame | null, wildFirst = false): Patch[] =>
-  [wildFirst, !wildFirst].flatMap(isWild => {
-    const saved = read(isWild ? `${deck.id}/wild` : deck.id);
-    return (isWild || (saved?.rules ?? 1) < ALONE_SINCE ? patchOf(deck, data, saved, isWild) : null) ?? [];
-  });
+/** Only Let them come contributes to the map. */
+export function patchesOf(deck: Deck, data: Data, read: (shelf: string) => LongGame | null): Patch[] {
+  const patch = patchOf(deck, data, read(deck.id + '/wild'), true);
+  return patch ? [patch] : [];
+}
 
 /** The places this one is connected to, and how life gets there */
 export const connectedTo = (id: string, paths: Path[], decks: Deck[]): { deck: Deck; by: readonly Way[]; about: string }[] =>

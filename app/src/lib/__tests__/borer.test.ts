@@ -30,11 +30,4 @@ describe('the emerald ash borer', () => {
     expect(spreads(boardWith(), 2, 6)).toEqual([1, 1, 2, 2, 2, 3]);
   });
 
-  it('is still driven out by birds in games begun before', () => {
-    const board = boardWith(17, 1);
-    const { pest } = board.invaders.find(i => i.species.id === BORER)!;
-    expect(pest).toEqual({ eatenBy: ['bird_red-bellied-woodpecker'] });
-    // One kind holds it where it is
-    expect(spreads(board, 1, 3)).toEqual([1, 1, 1]);
-  });
 });

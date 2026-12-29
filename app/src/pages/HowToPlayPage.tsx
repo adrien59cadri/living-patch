@@ -6,7 +6,7 @@ import { HANDS_OFF, STILL_HERE } from '../lib/chapters';
 import { Link } from 'react-router-dom';
 import { AT_RISK_ROOM, VARIED_DIET,
   AWAY_COST, BITE, COMES_AT, COMES_AT_AWAY, COME_AT_ONCE, COST_PER_STEP, COVER_POINTS, CULL_COST, CULL_SIZE, DECK_SIZE, DRIVES_PEST_OUT, EATERS_PER_MEAL, EFFORT_PER_TURN, FENCE_COST, FOOD_EACH,
-  HEDGE_KINDS, HELD_BONUS, HERD_EATS, HUNT_COST, HUNT_KEEPS, KEYSTONE_LINKS, LADDER_COST, LASTING_COST, LIVING_BANK, MIX_KINDS, LONG_DECK_SIZE, LONG_INVADER_EVERY, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, BOX_COST, BEAVERS_DAM, DRY_LASTS, MOST_SEEDS, MOW_COST, MOW_PART_COST, MOW_PLAN_COST, GIRDLE_COST, FELL_COST, GAP_PLAN_COST, OPEN_COST, CORRIDOR_COST, SHARE_COST, STOCK_PLANTS, SEED_COST, RAISE_COST, DRAIN_COST, DAM_COST, ROOM_TOO_WET, HOLES_HOLD, CHAPTER_POND_COST, CREW_COST, DEER_FENCE_COST, NURSERY_COST, NURSERY_GROWS, NEW_WISH_COST, STANDS_AFTER, STANDS_WITH, MIN_CHOICES, MOST_COVER, NEARBY, NEW_ANIMALS, NEW_PLANTS,
+  HEDGE_KINDS, HELD_BONUS, HERD_EATS, HUNT_COST, HUNT_KEEPS, KEYSTONE_LINKS, LADDER_COST, LASTING_COST, LIVING_BANK, MIX_KINDS, LONG_DECK_SIZE, LONG_INVADER_EVERY, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, BOX_COST, BEAVERS_DAM, MOST_SEEDS, MOW_COST, MOW_PART_COST, MOW_PLAN_COST, GIRDLE_COST, FELL_COST, GAP_PLAN_COST, OPEN_COST, CORRIDOR_COST, SHARE_COST, STOCK_PLANTS, SEED_COST, DAM_COST, ROOM_TOO_WET, HOLES_HOLD, CHAPTER_POND_COST, CREW_COST, DEER_FENCE_COST, NURSERY_COST, NURSERY_GROWS, NEW_WISH_COST, MIN_CHOICES, MOST_COVER, NEARBY, NEW_ANIMALS, NEW_PLANTS,
   PILLAR_BONUS, PILLAR_LINKS, PROTECT_COST, REGROWS_AFTER, ROOM, ROOM_AWAY, ROW_SIZE, RUNAWAY_AT, RUNAWAY_BITE, STARTING_EFFORT, STEP_POINTS, SWAP_COST, THREATENED_BONUS, THRIVING_AT,
   THRIVING_BONUS, TURNS, VOLUNTEER_COST, WALL_COST, WALL_TURNS, WILD_EFFORT_PER_TURN, WISH_BONUS,
 } from '../lib/game';
@@ -113,17 +113,13 @@ export default function HowToPlayPage() {
             From chapter 3 on a deer fence ({DEER_FENCE_COST}) keeps deer out for good, and a plant nursery ({NURSERY_COST}) adds {NURSERY_GROWS} a turn to the plant you have the fewest of, or to one you pick on the volunteers tile. Picking costs nothing, but it counts as doing something, so quiet turns start again.
             If a wish does not suit you, ask for another for {NEW_WISH_COST} effort.
           </p>
-          <p className="text-stone-600">
-            Older games go on with the rules they began with. Before there were goals, chapter 1 ended with {Math.round(STANDS_WITH * 100)}% of the species of the land and {STANDS_AFTER} turns without a loss.
-          </p>
+          <p className="text-stone-600">Saved games keep the rules they started with.</p>
           <p>
             <strong>Dams</strong> make the ground wet. Life of wet ground then feels at home and a drought does no harm, but plants of dry ground have room for only {ROOM_TOO_WET}. {BEAVERS_DAM} beavers
-            build a dam by themselves and keep it up. In chapter 2 you can build one for {DAM_COST} effort. It holds for good. There is no dam in the marsh.
+            build a dam by themselves and keep it up. In chapter 2 you can build one for {DAM_COST} effort. Mend it before it washes out, or let beavers maintain it.
           </p>
           <p>
-            <strong>The Beaver pond</strong> is a place of its own. You start behind an old dam, and the land can go from pond to marsh, wet meadow and meadow. If the dam breaks, most of the
-            water leaves at once, and pond life with it. In a long game one beaver mends it, and {BEAVERS_DAM} raise the water again, so keep them fed. Without them you can mend it, raise the water a step for {RAISE_COST}, or
-            let it out a step at a time for {DRAIN_COST} and grow a meadow instead.
+            <strong>The Beaver pond</strong> starts behind an old dam. In long games, repair the dam or adjust the outlet. The water changes when the turn ends.
           </p>
           <p>
             <strong>The Meadow</strong> starts open, and shrubs and trees close in a step every {CLOSES_EVERY} turns, or {DAILY_CLOSES_EVERY} in a daily patch. In a thicket the plants of open land have less room, and in young woods they go. {VOLES_HOLD} meadow voles
@@ -257,7 +253,6 @@ export default function HowToPlayPage() {
           </li>
           <li>
             <strong>Setbacks</strong> are announced from the start. You can get ready for a flood, a drought or a dam break for {PROTECT_COST}, one time. In a long game it costs {LASTING_COST} and lasts for good.
-            There, the Beaver pond also has dry years: plants out of the water stop growing for {DRY_LASTS} turns, and the water falls unless {BEAVERS_DAM} beavers hold it.
             There, {MIX_KINDS} kinds of plants or more also halve what a blight takes. Against a flood you can instead plant a living
             bank: {LIVING_BANK} kinds of streamside trees or shrubs, such as black willow or buttonbush.
             In the Élorn valley in France, {HEDGE_KINDS} kinds of hedge trees and shrubs keep mud out of the stream and stop a drought.

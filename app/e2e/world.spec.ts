@@ -16,7 +16,7 @@ test('restart one region, then the world, without erasing other saves or achieve
   await page.evaluate(games => {
     localStorage.setItem('living-patch-game-guide', '{"done":true}');
     localStorage.setItem('living-patch-game-long-v1', JSON.stringify({
-      ...games, meadow: { game: { seed: 'long-own', rules: 20, moves: [{ type: 'end' }] } },
+      ...games, meadow: { game: { seed: 'long-own', rules: 24, moves: [{ type: 'end' }] } },
     }));
   }, helper);
   await link(/^France/).click();
@@ -81,7 +81,8 @@ test('a world has one difficulty, until it is restarted', async ({ page }) => {
   await page.evaluate(() => {
     localStorage.setItem('living-patch-game-guide', '{"done":true}');
     localStorage.setItem('living-patch-preferences', '{"allPlaces":true}');
-    localStorage.setItem('living-patch-game-long-v1', JSON.stringify({ 'meadow/wild': { game: { seed: 'long-hard-abcde', rules: 22, moves: [{ type: 'end' }] } } }));
+    localStorage.setItem('living-patch-game-world-v1', '{"freshStart":true,"level":"hard"}');
+    localStorage.setItem('living-patch-game-long-v1', JSON.stringify({ 'meadow/wild': { game: { seed: 'long-hard-abcde', rules: 24, moves: [{ type: 'end' }] } } }));
   });
   await page.reload();
   await expect(page.getByText('Difficulty: Hard')).toBeVisible();

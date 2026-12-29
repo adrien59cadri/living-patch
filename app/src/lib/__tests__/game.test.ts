@@ -503,11 +503,6 @@ describe('a long game', () => {
     expect(movesOnNext(long, wished)).toBe(state.row[1]);
   });
 
-  it('keeps the cards still in games that began before that rule', () => {
-    const old = longGameIn(deck, species, symbiosis, 'long-test', 1)!;
-    const start = startGame(old);
-    expect(play(old, start, end).row).toEqual(start.row);
-  });
 
   it('follows each wish with another that has not come true yet', () => {
     const games = [{ long, state, wishes }, ...['a', 'b', 'c'].map(seed => {
@@ -649,8 +644,7 @@ describe('the warning before the end of a turn', () => {
   it.each([['meadow', 'trees took over the meadow'], ['backyard_wood', 'when the gap closed'], ['pennypack', 'by the blight']])('names them in long games in %s too', (place, reason) => {
     const deck = decks.find(d => d.id === place)!;
     const reasons: string[] = [];
-    for (const deal of [longGameIn, wildGameIn]) for (const [seed, rules] of [['long-p3001', LONG_RULES], ['slow-p3003', LONG_RULES], ['slow-gentle-p3002', LONG_RULES], ['slow-gentle-p3002', 21]] as const) {
-      // The audit found it in a gentle game that was dealt differently before rules 22
+    for (const deal of [longGameIn, wildGameIn]) for (const [seed, rules] of [['long-p3001', LONG_RULES], ['slow-p3003', LONG_RULES], ['slow-gentle-p3002', LONG_RULES], ['long-p3004', LONG_RULES], ['long-p3005', LONG_RULES]] as const) {
       const board = deal(deck, species, symbiosis, seed, rules)!;
       let state = startGame(board);
       while (state.turn < 40) {

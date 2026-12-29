@@ -82,16 +82,11 @@ describe('the story of a game', () => {
   });
 });
 
-it('replays water with the corresponding counts and distinguishes weather checks from breaks', () => {
+it('replays water with the corresponding counts and records the dry year', () => {
   const pond = buildIndexes([basePack]).decks.find(d => d.id === 'beaver_pond')!;
   const ends: Move[] = Array(38).fill({ type: 'end' });
-  const old = longGameIn(pond, species, symbiosis, 'long-77777', 17)!;
-  const past = historyOf(old, ends).snapshots;
-  expect(past[0].water).toEqual({ level: old.startWater, events: [] });
+  const board = longGameIn(pond, species, symbiosis, 'long-77777')!;
+  const past = historyOf(board, ends).snapshots;
+  expect(past[0].water).toEqual({ level: board.startWater, events: [] });
   expect(past.some(s => s.water?.events.includes('Dry year began'))).toBe(true);
-  expect(past.some(s => s.water?.events.includes('Dam broke'))).toBe(true);
-  const trial = longGameIn(pond, species, symbiosis, 'long-77777!pond1', 22)!;
-  const current = historyOf(trial, [{ type: 'mend' }, ...ends]).snapshots;
-  expect(current[0].water?.events).toEqual(['You worked on the dam']);
-  expect(current.every(s => s.water?.sky && s.water.limit !== undefined && !s.water.events.includes('Dam broke'))).toBe(true);
 });

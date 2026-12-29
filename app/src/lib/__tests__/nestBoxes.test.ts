@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
-import { longGameIn, puzzleIn, wildGameIn } from '../decks';
+import { longGameIn, puzzleIn } from '../decks';
 import { BOX_COST, HOLES_HOLD, ROOM, canDo, canLive, countOf, dependOn, missingFor, mostOf, play, priceOf, startGame, unmetNeeds, wantBox } from '../game';
 import type { Board, GameState } from '../game';
 
@@ -62,7 +62,7 @@ describe('nest boxes', () => {
   });
 
   it('are not in other games, nor in long games begun before them', () => {
-    for (const b of [longGameIn(deck, species, symbiosis, 'a', 3)!, wildGameIn(deck, species, symbiosis, 'a', 7)!, puzzleIn(deck, species, symbiosis, '2026-12-26')!.board]) {
+    for (const b of [puzzleIn(deck, species, symbiosis, '2026-12-26')!.board]) {
       expect(b.takesBox).toBeUndefined();
       for (const id of b.deck.filter(id => b.needs.has(id))) expect(mostOf(b, startGame(b), id)).toBe(ROOM);
     }

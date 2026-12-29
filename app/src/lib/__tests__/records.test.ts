@@ -56,7 +56,7 @@ describe('achievements', () => {
     const score = (region: string) => saveMapRecord(region, [{ board, state: grown(25) }], 20, day);
     score('france');
     score('northeast_pa');
-    saveLong('pennypack/wild', { seed: 'long-map', moves: [{ type: 'end' }] });
+    saveLong('pennypack/wild', { rules: 24, seed: 'long-map', moves: [{ type: 'end' }] });
     restartWorld({ region: 'northeast_pa', places: ['pennypack'] });
     score('france');
     score('northeast_pa');
@@ -68,7 +68,7 @@ describe('achievements', () => {
     score(20);
     score(30);
     savePatchRecord(board, grown(30), 'pennypack', day);
-    saveLong('pennypack/wild', { seed: 'long-abcde', moves: [{ type: 'end' }] });
+    saveLong('pennypack/wild', { rules: 24, seed: 'long-abcde', moves: [{ type: 'end' }] });
     restartWorld();
     // Nothing was left to start over, so this is still the same new map
     restartWorld();

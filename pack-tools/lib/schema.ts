@@ -272,25 +272,6 @@ export const GuideSchema = z
   .strict();
 
 /**
- * Links as they were, for long games already begun. A saved game is a list of moves, played again when it is
- * opened, so it needs the links it was dealt from. These may be wrong: that is why they were changed. Only
- * games with older rules see them, never the guide.
- */
-const OldLinksSchema = z
-  .object({
-    /** The last LONG_RULES they are for */
-    until_rules: z.number().int().positive(),
-    /** Links since dropped or changed */
-    links: z.array(z.object({
-      verb: z.enum(INTERACTION_VERB_KEYS), source: TaxonId, targets: z.array(TaxonId).min(1),
-      fulfillment: z.enum(['any', 'all']).optional(), strength: StrengthSchema,
-    }).strict()),
-    /** Links added or changed since: "source verb target,target" */
-    not_yet: z.array(z.string()),
-  })
-  .strict();
-
-/**
  * Another way a long game in a place can begin: what is there on the first turn, and a job of its own in the first
  * chapter. Its ID becomes part of the seed of a saved game, so never rename one or change what it begins with
  */
@@ -342,8 +323,8 @@ export const DeckSchema = z
     real: RealPlaceSchema.optional(),
     /** The kinds of land, which take turns by day, and the setbacks that take turns on each */
     lands: listOf(z.object({ land: word(LANDS), setbacks: listOf(word(SETBACK_IDS)),
-      /** Only in long games, and only in those begun with these rules or later. They come after the first setback */
-      long_setbacks: z.object({ rules: z.number().int().positive(), setbacks: listOf(word(SETBACK_IDS)) }).strict().optional() }).strict()),
+      /** Only in long games, after the opening deal. They come after the first setback */
+      long_setbacks: listOf(word(SETBACK_IDS)).optional() }).strict()),
     /** The animal that multiplies and eats the plants. It is not a card. */
     grazer: TaxonId.optional(),
     /** Overrides for roaming grazers. One plant per threshold reached. */
@@ -365,12 +346,8 @@ export const DeckSchema = z
     map_spot: z.tuple([z.number().int().nonnegative(), z.number().int().nonnegative()]),
     /** Any one of these opens the place, in the player's patch at `place`. `about` says why, and what is made up. A place without it is one to begin with */
     waits_for: z.array(z.object({ place: z.string().min(1), what: z.enum(OPENERS), about: z.string().min(1) }).strict()).min(1).optional(),
-    /** One entry for each time links changed */
-    old_links: z.array(OldLinksSchema).min(1).optional(),
     /** Places next to this one, and the species that come over from them by themselves, without a card. Each needs `arrives` */
     neighbors: z.array(z.object({ name: z.string().min(1), icon: z.string().min(1), species: z.array(TaxonId).min(1) }).strict()).min(1).optional(),
-    /** Species added since long games began. A game saved with rules before `rules` is dealt without them */
-    added: z.array(z.object({ rules: z.number().int().positive(), species: z.array(TaxonId).min(1) }).strict()).optional(),
   })
   .strict()
   .refine(d => d.state !== 'development' || !!d.missing, { message: 'Describe what is missing in this development deck', path: ['missing'] });

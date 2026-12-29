@@ -46,7 +46,7 @@ describe('a wildlife corridor', () => {
     expect(after.species.filter(id => !walks(id))).toEqual(before.species);
     expect(before.species.length).toBeLessThanOrEqual(MOST_COMING);
     for (const seed of ['a', 'b', 'c']) {
-      for (const next of [longGameIn(wood, species, symbiosis, seed, undefined, undefined, after)!, wildGameIn(wood, species, symbiosis, seed, undefined, after)!]) {
+      for (const next of [longGameIn(wood, species, symbiosis, seed, undefined, after)!, wildGameIn(wood, species, symbiosis, seed, undefined, after)!]) {
         const { ready, waiting } = comersOf(next, startGame(next));
         // Those that live there from the start need not come
         for (const id of after.species.filter(walks)) if (next.speciesById.has(id) && !next.start.includes(id) && next.comers!.includes(id)) expect([...ready, ...waiting]).toContain(id);
@@ -67,12 +67,12 @@ describe('a wildlife corridor', () => {
 
   it('stays when the game is replaced, goes when undone, and is gone on a fresh map', () => {
     const moves: Move[] = [{ type: 'corridor', id: 'pennypack' }];
-    saveLong('meadow/wild', { seed: 'a', moves });
+    saveLong('meadow/wild', { rules: 24, seed: 'a', moves });
     expect(madeCorridors()).toEqual(['meadow|pennypack']);
-    saveLong('meadow/wild', { seed: 'a', moves: [] });
+    saveLong('meadow/wild', { rules: 24, seed: 'a', moves: [] });
     expect(madeCorridors()).toEqual([]);
-    saveLong('meadow/wild', { seed: 'a', moves: [...moves, { type: 'open', id: 'tinicum' }] });
-    saveLong('meadow/wild', { seed: 'b', moves: [] });
+    saveLong('meadow/wild', { rules: 24, seed: 'a', moves: [...moves, { type: 'open', id: 'tinicum' }] });
+    saveLong('meadow/wild', { rules: 24, seed: 'b', moves: [] });
     expect(madeCorridors()).toEqual(['meadow|pennypack']);
     expect(openedStreams()).toEqual(['tinicum']);
     restartWorld();
@@ -80,10 +80,10 @@ describe('a wildlife corridor', () => {
   });
 
   it('stays when the game is restarted, which keeps the deal, the rules and the help', () => {
-    const game = { seed: 'a', rules: 15, help: { place: 'meadow', name: 'Meadow', species: [], seeds: ['plant_white-oak'] } };
-    saveLong('pennypack', { ...game, moves: [{ type: 'corridor', id: 'meadow' }, { type: 'end' }] });
-    restartLong('pennypack');
-    expect(readLong('pennypack')).toEqual({ ...game, moves: [] });
+    const game = { seed: 'a', rules: 24, help: { place: 'meadow', name: 'Meadow', species: [], seeds: ['plant_white-oak'] } };
+    saveLong('pennypack/wild', { ...game, moves: [{ type: 'corridor', id: 'meadow' }, { type: 'end' }] });
+    restartLong('pennypack/wild');
+    expect(readLong('pennypack/wild')).toEqual({ ...game, moves: [] });
     expect(madeCorridors()).toEqual(['meadow|pennypack']);
   });
 
@@ -113,8 +113,8 @@ describe('the tree', () => {
 
   it('keeps what was learned, also next to an opened stream, until the map is started over', () => {
     saveLearned('northeast_pa', ['seed']);
-    saveLong('pennypack', { seed: 'a', moves: [{ type: 'open', id: 'tinicum' }] });
-    saveLong('pennypack', { seed: 'b', moves: [] });
+    saveLong('pennypack/wild', { rules: 24, seed: 'a', moves: [{ type: 'open', id: 'tinicum' }] });
+    saveLong('pennypack/wild', { rules: 24, seed: 'b', moves: [] });
     saveLearned('northeast_pa', ['fish', 'seed']);
     expect(readLearned('northeast_pa')).toEqual(['seed', 'fish']);
     expect(openedStreams()).toEqual(['tinicum']);

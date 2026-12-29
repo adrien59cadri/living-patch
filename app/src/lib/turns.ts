@@ -1,7 +1,6 @@
 import {
   biteOf, HELPERS_DID, RUNAWAY_AT, RUNAWAY_BITE, attackedNext, countOf, eatenNext, isUnhunted, linkWords, linksOf, nameOf, play, setbackOf, startGame, strippedNext, unlockedBy,
 } from './game';
-import { limitOf, weather } from './pondWeather';
 import { ACTIONS } from './actions';
 import type { ActionId } from './actions';
 import { youngSince } from './settling';
@@ -36,7 +35,6 @@ const snapshotOf = (board: Board, state: GameState, events: string[]): Snapshot 
     turn: state.turn,
     water: state.water === undefined ? undefined : {
       level: state.water, events,
-      ...(state.dam && { limit: limitOf(state.dam), sky: weather(board.seed, state.turn).sky }),
     },
     count: Object.fromEntries(state.patch.map(id => [id, countOf(board, state, id)])) });
 
@@ -70,7 +68,6 @@ export function historyOf(board: Board, moves: Move[]): History {
     if (move.type === 'event') beats.push({ turn, icon: '📣', tone: 'plain', title: titleOf(board, move, before), why: state.news.join(' ') });
     if (move.type !== 'end') {
       if (before.water !== state.water) events.push('You changed the water');
-      else if (before.dam && before.dam !== state.dam) events.push('You worked on the dam');
       continue;
     }
 
@@ -80,7 +77,7 @@ export function historyOf(board: Board, moves: Move[]): History {
     if (before.water !== undefined) {
       const { strikes, setback } = setbackOf(board, before);
       if (state.turn === strikes && setback.id === 'dry_year') events.push('Dry year began');
-      if (state.turn === strikes && setback.id === 'dam_break' && setback.protect && !before.isProtected && !before.dam) events.push('Dam broke');
+      if (state.turn === strikes && setback.id === 'dam_break' && setback.protect && !before.isProtected) events.push('Dam broke');
     }
     // Several things can take from one plant in a turn, so each says how much it took
     const bites = [

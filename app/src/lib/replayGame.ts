@@ -2,7 +2,8 @@ import type { Deck, Species, Symbiosis } from '../types';
 import { codeIn, shortCodeIn } from './debugLog';
 import type { GameCode } from './debugLog';
 import { longGameIn, puzzleIn, wildGameIn } from './decks';
-import { LONG_RULES, totalOf } from './game';
+import { playable, OLDEST_RULES } from './rules';
+import { totalOf } from './game';
 import type { Board, Goal } from './game';
 import { stateAt, timelineOf } from './timeline';
 
@@ -17,8 +18,12 @@ export function replayGame(input: string, { decks, species, symbiosis }: Data) {
     let board: Board | null = null;
     let goal: Goal | null = null;
     const deal = ({ place, mode, seed, rules = 1, help }: Omit<GameCode, 'moves'>) => {
+      if (rules < OLDEST_RULES || String(seed).includes('!pond1')) {
+        error = 'This code is from an older version of the game. Start a new patch.';
+        return null;
+      }
       if (!seed || typeof seed !== 'string' || !['day', 'long', 'wild'].includes(mode)
-        || !Number.isInteger(rules) || rules < 1 || rules > LONG_RULES) return null;
+        || !playable(rules)) return null;
       const deck = decks.find(d => d.id === place);
       if (!deck) {
         if (place === 'elorn') error = 'Enable the France pack in Settings to replay this game.';
@@ -35,7 +40,7 @@ export function replayGame(input: string, { decks, species, symbiosis }: Data) {
         board = puzzle?.board ?? null;
       } else {
         board = mode === 'wild' ? wildGameIn(deck, species, symbiosis, seed, rules, help)
-          : longGameIn(deck, species, symbiosis, seed, rules, rules, help);
+          : longGameIn(deck, species, symbiosis, seed, rules, help);
       }
       return board;
     };

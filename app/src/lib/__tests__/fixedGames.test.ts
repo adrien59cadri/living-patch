@@ -19,7 +19,7 @@ const { decks, species, symbiosis } = buildIndexes(packs);
 
 // Player choices only. Campaign events are injected between visits.
 function allowed(board: Board, s: GameState) {
-  const moves: Move[] = (['swap', 'cull', 'wall', 'hunt', 'volunteer', 'protect', 'dam', 'drain',
+  const moves: Move[] = (['stepBack', 'build', 'mend', 'outlet', 'close', 'swap', 'cull', 'wall', 'hunt', 'volunteer', 'protect', 'dam', 'drain',
     'pond', 'crew', 'deer_fence', 'nursery', 'wish', 'goOn', 'end', 'mow', 'mow_part', 'mow_plan',
     'girdle', 'fell', 'gap_plan', 'share'] as const).map(type => ({ type }));
   const targets = {
@@ -56,7 +56,7 @@ function decode(log: string) {
       board = puzzle?.board ?? null;
     } else {
       board = mode === 'wild' ? wildGameIn(deck, species, symbiosis, seed, rules, help)
-        : longGameIn(deck, species, symbiosis, seed, rules, rules, help);
+        : longGameIn(deck, species, symbiosis, seed, rules, help);
     }
     return board;
   });
@@ -69,11 +69,19 @@ const packStatus = data === fixed.data ? 'unchanged' : 'changed';
 it('replays fixed games one turn at a time', () => {
   const update = process.env.UPDATE_FIXED_GAMES === '1';
   const covered = new Set<string>();
+  const lands = new Set<string>();
+  let slow = false;
+  let steppedBack = false;
   const levels = new Set<string>();
   for (const game of fixed.games) {
     const { code, board: b, goal } = decode(game.code);
     covered.add(code.place + '/' + code.mode);
-    if (b.isLong) levels.add(b.level ?? 'usual');
+    if (b.isLong) {
+      levels.add(b.level ?? 'usual');
+      lands.add(b.setting.id + '/' + code.mode);
+      slow ||= !!b.isSlow;
+      steppedBack ||= code.moves.some(m => m.type === 'stepBack');
+    }
     let state = startGame(b);
     const turns: string[] = [];
     const fail = (message: string) => {
@@ -98,6 +106,8 @@ it('replays fixed games one turn at a time', () => {
     else if (turns.length !== game.turns.length) fail('turn count changed');
   }
   for (const deck of decks) for (const mode of ['day', 'long', 'wild']) expect(covered).toContain(deck.id + '/' + mode);
+  for (const deck of decks) for (const { land } of deck.lands) for (const mode of ['long', 'wild']) expect(lands).toContain(land + '/' + mode);
+  expect(slow && steppedBack).toBe(true);
   expect(levels).toEqual(new Set(LEVEL_IDS));
   if (update) {
     fixed.data = data;

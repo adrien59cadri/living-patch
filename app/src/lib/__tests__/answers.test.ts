@@ -20,7 +20,6 @@ describe('answers to a problem', () => {
       expect(start.row).toContain(BEAVER);
       return play(board, start, { type: 'swap' });
     };
-    expect(near(swapped(11))).not.toContain(BEAVER);
     expect(near(swapped())).toContain(BEAVER);
   });
 

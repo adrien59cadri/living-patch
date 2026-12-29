@@ -54,8 +54,10 @@ For the turn sequence and a worked short code, see the [simulation walkthrough](
 
 A long save contains the seed, ordered moves, rules version and any starting help. The place and mode select the slot. The board and intermediate states are reconstructed.
 
-1. Read the saved rules with `saved.rules ?? 1`. New games use `LONG_RULES`. Preserve the entire seed, including the `slow-` prefix for slower games, the level after it (`long-hard-…`, [level.ts](../app/src/lib/level.ts)) and optional start suffix such as `~flood`. Existing start IDs and their definitions must remain stable.
-2. Rebuild with `longGameIn` or `wildGameIn` and the original `saved.help`. The standard loader passes the saved version for both rules and link selection. The wild loader handles historical differences internally. Recomputing help from today's map can change the opening board.
+The one-time transition to rules 24 retired older games, map progress and codes. [rules.ts](../app/src/lib/rules.ts) keeps `OLDEST_RULES` fixed at 24. Only increase `LONG_RULES`. Never repeat the reset. The daily patch keeps its own storage and simulation. Its exported codes carry the current version too.
+
+1. Check the saved version with `playable`. New games use `LONG_RULES`. Preserve the entire seed, including the `slow-` prefix for slower games, the level after it (`long-hard-…`, [level.ts](../app/src/lib/level.ts)) and optional start suffix such as `~flood`. Existing start IDs and their definitions must remain stable.
+2. Rebuild with `longGameIn` or `wildGameIn` and the original `saved.help`. Pass the saved rules to the dealer in either mode. Recomputing help from today's map can change the opening board.
 3. [timelineOf](../app/src/lib/timeline.ts) applies each move and keeps intermediate states in memory for undo, redo and replay. If a move is invalid it returns `null`. The UI then opens an empty timeline. A valid replay can also drift if a changed rule produces different populations or cards.
 
 ### Changing a deal or rule
@@ -63,15 +65,17 @@ A long save contains the seed, ordered moves, rules version and any starting hel
 | Change | Preserve earlier games |
 |---|---|
 | Prices, dealing or simulation outcomes | Increment `LONG_RULES` when behavior changes. Branch on the saved board version and retain the previous behavior. Storage key suffixes are independent of rules versions. |
-| Species added to a deck | Record the new version and species IDs in that deck's `added` list. `speciesAt` excludes them for older versions. |
-| Interaction added, removed or changed | Review all affected decks. Append an `old_links` entry with `until_rules` set to the last affected old version. `not_yet` hides new links and `links` restores previous definitions. Keep earlier entries. |
+| Species added to a deck | Version the deal and filter new species out of earlier deals before selecting cards. |
+| Interaction added, removed or changed | Review all affected decks. Preserve previous link definitions and order for saved versions in the dealer. Add a tested versioned data path when first needed. |
 | Display or action discovery | Keep presentation separate from move legality. For example, the map tree hides buttons while `priceOf` still accepts historical moves. |
 
-For example, if a link changes strength in version N, hide the current link for versions through N−1 and restore its earlier strength. Match the key constructed by `linksAt` exactly, including target order (`source verb target1,target2`). A version bump alone cannot reconstruct old data.
+For example, if a link changes strength in version N, hide the current link for versions through N−1 and restore its earlier strength. A version bump alone cannot reconstruct old data.
 
 ### Verify compatibility
 
-- Before editing, capture a representative old seed, rules, help and moves. Record opening cards and the resulting state. [decks.test.ts](../app/src/lib/__tests__/decks.test.ts) pins an old Pennypack deal and checks independence from other enabled packs.
+For the one-time rules 23 to 24 comparison, give `npx tsx app/sim/audit/parity.ts` the path to a separate checkout of `316f545` with dependencies installed. It uses each revision’s own packs. The old care bot supplies the same moves to both. Compare the deal, starting state, every turn and points for 48 games per land and mode, then compare daily puzzles across 30 dates.
+
+- Before editing, capture a representative old seed, rules, help and moves. Record opening cards and the resulting state. [decks.test.ts](../app/src/lib/__tests__/decks.test.ts) checks independence from other enabled packs.
 - Rebuild from those inputs after the change. Assert the same deal, a non-null timeline and matching outcomes. Test a fresh game for the new behavior. Cover both modes when shared logic changes.
 - Run `npm --prefix app test -- decks.test.ts patches.test.ts chapters.test.ts campaign.test.ts` for focused coverage, then `npm run check` from the root. For UI changes run `npm run e2e:local` as well.
 - For a player report, [debugLog.ts](../app/src/lib/debugLog.ts) parses full details with `codeIn`. A short code parsed by `shortCodeIn` requires dealing the board again.
@@ -100,7 +104,7 @@ Paths below are relative to the repository root or to `app/src/` for frontend mo
 | Map | Pack `paths`, `lines` and deck `map_spot` feed `MapPage.tsx`. Deck `waits_for` says what opens a place, and `opening.ts` checks it. `patches.ts` computes starting help with `helpFrom` and `withRiver`. A ladder (`ladder` on a path's `opens`) brings only the kinds listed for it, and the stream stays blocked. Opening streams, sharing nursery stock and creating corridors benefit future games. Only Let them come does this. Long games since rules 21 stand alone (`ALONE_SINCE` in `gameStorage.ts`, `board.standsAlone`), while older ones still count. |
 | Actions and views | Add move descriptions to `actions.ts`. `tree.ts` and `Land.tsx` control visibility. `ahead.ts` orders cards for display. `Views.tsx` uses `turns.ts` for history. |
 
-For the version history, see the comment above `LONG_RULES` in [game.ts](../app/src/lib/game.ts). For player-facing rules, update [How to play](../app/src/pages/HowToPlayPage.tsx) alongside [game design](game-design.md).
+For player-facing rules, update [How to play](../app/src/pages/HowToPlayPage.tsx) alongside [game design](game-design.md).
 
 ### Decks and regional data
 
@@ -126,4 +130,4 @@ Check [restoration research](knowledge/README.md) and [place proposals](places.m
 
 ## Regional map codes
 
-[Map transfer](../app/src/lib/mapCode.ts) stores one LPMap1 JSON line after a readable summary. It keeps regional history separately from current wild games so undoing a stream move still works. Each game uses the short replay format including original help and rules. Preview validates the region and replays every patch before confirmation. The limits are 100,000 characters and 3,000 moves per patch. A new format needs a new prefix. Other regions share the world difficulty, so a conflicting import is refused. Undo lasts until leaving the map.
+[Map transfer](../app/src/lib/mapCode.ts) stores one LPMap2 JSON line after a readable summary. It keeps regional history separately from current wild games so undoing a stream move still works. Each game uses the short replay format including original help and rules. Preview validates the region and replays every patch before confirmation. The limits are 100,000 characters and 3,000 moves per patch. A new format needs a new prefix. Other regions share the world difficulty, so a conflicting import is refused. Undo lasts until leaving the map.

@@ -77,7 +77,7 @@ describe('chapters with goals', () => {
   });
 
   it('keep the bigger actions for the second chapter', () => {
-    const board = longGameIn(decks.find(d => d.id === 'pennypack')!, species, symbiosis, 'a', 22)!;
+    const board = longGameIn(decks.find(d => d.id === 'pennypack')!, species, symbiosis, 'a~flood')!;
     const start = { ...startGame(board), effort: 100, herd: 4 };
     const big: Move[] = [{ type: 'hunt' }, { type: 'crew' }, { type: 'pond' }, { type: 'dam' }];
     expect(big.map(m => priceOf(board, start, m))).toEqual([null, null, null, null]);
@@ -86,25 +86,14 @@ describe('chapters with goals', () => {
     expect(isWet(play(board, second, { type: 'dam' }))).toBe(true);
   });
 
-  it('ask for water on the land in games from before rules 19', () => {
-    const board = longGameIn(decks[0], species, symbiosis, 'a', 18)!;
-    const start = startGame(board);
-    const second = { ...start, effort: 100, long: { ...start.long!, chapter: 2, wentOn: true } };
-    const water = (state: GameState) => goalsNow(board, state).find(g => g.text === 'Water on the land')!.met;
-    expect(water(second)).toBe(false);
-    expect(water(play(board, second, { type: 'dam' }))).toBe(true);
-  });
-
   it('do not count pulling weeds as help once trained volunteers would do it, from rules 14', () => {
-    for (const [rules, turns] of [[14, 2], [13, 0]] as const) {
-      const board = longGameIn(decks[0], species, symbiosis, 'a', rules)!;
+      const board = longGameIn(decks[0], species, symbiosis, 'a')!;
       const start = startGame(board);
       const weed = board.invaders[0].species.id;
       const last: GameState = { ...start, effort: 50, herd: 0, long: { ...start.long!, chapter: 4, wentOn: true, began: 0, speciesBefore: 4, hasCrew: true } };
       const waited = play(board, last, end);
       const pulled = play(board, { ...waited, cover: { [weed]: 1 } }, { type: 'pull', id: weed });
-      expect(goalsNow(board, play(board, pulled, end))[1].progress).toBe(`${turns} of ${rules === 14 ? HANDS_OFF : 10}`);
-    }
+      expect(goalsNow(board, play(board, pulled, end))[1].progress).toBe(`2 of ${HANDS_OFF}`);
   });
 
   it('count the turns without help from the last thing the player did', () => {
@@ -131,24 +120,6 @@ describe('chapters with goals', () => {
     expect(grown(play(board, few, { type: 'nursery' }))).toBe(grown(few) + NURSERY_GROWS);
   });
 
-  it('end after the second in games begun with rules 7', () => {
-    for (const d of decks) {
-      const board = longGameIn(d, species, symbiosis, 'a', 7)!;
-      expect(board.chapters!.map(c => c.goals.length)).toEqual([3, 3, 0]);
-      expect(priceOf(board, { ...startGame(board), long: { ...startGame(board).long!, chapter: 3 } }, { type: 'nursery' })).toBeNull();
-    }
-  });
-
-  it('are not in games begun before them', () => {
-    for (const board of [longGameIn(decks[0], species, symbiosis, 'a', 6)!, wildGameIn(decks[0], species, symbiosis, 'a', 7)!]) {
-      const state = startGame(board);
-      expect(board.chapters).toBeUndefined();
-      expect(state.long!.chapter).toBeUndefined();
-      expect(goalsNow(board, state)).toEqual([]);
-      expect(priceOf(board, state, { type: 'hunt' })).not.toBeNull();
-      expect(priceOf(board, state, { type: 'crew' })).toBeNull();
-    }
-  });
 });
 
 describe('trained volunteers', () => {
@@ -185,8 +156,6 @@ describe('the wish of a long game', () => {
     expect(other.long!.wish).not.toEqual(start.long!.wish);
     expect(other.long!.wishes).toBe(0);
     expect(replay(board, [{ type: 'wish' }])).toEqual(other);
-    const old = longGameIn(decks[0], species, symbiosis, 'a', 6)!;
-    expect(priceOf(old, startGame(old), { type: 'wish' })).toBeNull();
   });
 });
 

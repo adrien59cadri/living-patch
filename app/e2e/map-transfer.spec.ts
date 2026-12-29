@@ -14,17 +14,17 @@ async function prepare(p: Page, isSender: boolean) {
   await p.addInitScript(sender => {
     if (sessionStorage.getItem('prepared')) return;
     sessionStorage.setItem('prepared', '1');
-    const patch = (seed: string, rules = 22) => ({ game: { seed, rules, moves: [{ type: 'end' }] } });
+    const patch = (seed: string, rules = 24) => ({ game: { seed, rules, moves: [{ type: 'end' }] } });
     localStorage.setItem('living-patch-game-guide', '{"done":true}');
     localStorage.setItem('living-patch-preferences', '{"showDevelopment":true,"allPlaces":true}');
     if (sender) localStorage.setItem('living-patch-packs-v2', JSON.stringify({ state: { enabledPackIds: ['0-base', 'france-base'] }, version: 0 }));
     localStorage.setItem('living-patch-game-long-v1', JSON.stringify({
       'elorn/wild': patch(sender ? 'long-paris' : 'long-brest'),
-      'meadow/wild': sender ? patch('long-abcde', 17) : patch('long-other'),
+      'meadow/wild': sender ? patch('long-abcde', 24) : patch('long-other'),
     }));
     localStorage.setItem('living-patch-game-world-v1', JSON.stringify(sender
-      ? { opened: ['backyard_wood'], 'learned:northeast_pa': ['fish'], level: 'usual' }
-      : { level: 'usual', played: ['elorn'] }));
+      ? { freshStart: true, opened: ['backyard_wood'], 'learned:northeast_pa': ['fish'], level: 'usual' }
+      : { freshStart: true, level: 'usual', played: ['elorn'] }));
   }, isSender);
   await p.goto(pa);
   await expect(button(p, 'Copy map')).toBeVisible();
@@ -33,7 +33,7 @@ async function prepare(p: Page, isSender: boolean) {
 async function copy(p: Page) {
   await p.evaluate(() => sessionStorage.removeItem('copy'));
   await button(p, 'Copy map').click();
-  await expect.poll(() => p.evaluate(() => sessionStorage.getItem('copy'))).toContain('LPMap1');
+  await expect.poll(() => p.evaluate(() => sessionStorage.getItem('copy'))).toContain('LPMap2');
   return p.evaluate(() => sessionStorage.getItem('copy')!);
 }
 
@@ -43,7 +43,7 @@ async function preview(p: Page, code: string) {
   await button(p, 'Preview map').click();
 }
 
-test('two devices refuse incompatible maps intact, undo a transfer and continue older rules identically', async ({ browser, page }) => {
+test('two devices refuse incompatible maps intact, undo a transfer and continue the same save identically', async ({ browser, page }) => {
   test.setTimeout(40000);
   const other = await browser.newPage({ viewport: { width: 360, height: 740 } });
   try {
@@ -51,7 +51,7 @@ test('two devices refuse incompatible maps intact, undo a transfer and continue 
     await prepare(other, false);
     const before = await saved(other);
     const code = await copy(page);
-    expect(code).toContain('meadow/wild/long-abcde/17/e');
+    expect(code).toContain('meadow/wild/long-abcde/24/e');
     const lessons = await tree(page);
     await page.goto('/#/play/world/france');
     await preview(other, await copy(page));
@@ -59,7 +59,7 @@ test('two devices refuse incompatible maps intact, undo a transfer and continue 
     expect(await saved(other)).toEqual(before);
 
     await page.goto(pa);
-    const hard = code.replace('"level":"usual"', '"level":"hard"').replace('long-abcde/17', 'long-hard-abcde/22');
+    const hard = code.replace('"level":"usual"', '"level":"hard"').replace('long-abcde/24', 'long-hard-abcde/24');
     await preview(other, hard);
     await button(other, 'Replace this map').click();
     await expect(other.getByText(/Hard difficulty.*matching map/)).toBeVisible();

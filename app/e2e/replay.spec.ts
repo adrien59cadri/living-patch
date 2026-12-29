@@ -24,9 +24,9 @@ test('a shared world game can branch at 360px without changing storage', async (
 test('pasting codes handles missing packs, damaged moves and full logs', async ({ page }) => {
   await page.goto('/#/play/replay');
   for (const [input, expected] of [
-    ['elorn/wild/long-demo/22/e', 'France'],
-    ['pennypack/long/long-demo/22/a999', 'could not'],
-    ['Build a Patch\nReplay code: {"mode":"long","place":"pennypack","seed":"long-demo","rules":22,"moves":["end"]}', 'Replay · turn 2'],
+    ['elorn/wild/long-demo/24/e', 'France'],
+    ['pennypack/long/long-demo/24/a999', 'could not'],
+    ['Build a Patch\nReplay code: {"mode":"long","place":"pennypack","seed":"long-demo","rules":24,"moves":["end"]}', 'Replay · turn 2'],
   ]) {
     await page.getByRole('textbox', { name: /Paste/ }).fill(input);
     await page.getByText('Open replay', { exact: true }).click();

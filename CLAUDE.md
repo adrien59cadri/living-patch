@@ -20,5 +20,5 @@ Use the relevant [on-demand workflow](.claude/skills/) for data, catalog, simula
 - For data work, follow [pack instructions](pack-tools/.instructions.md). Preserve species IDs and aliases so links and saved sightings survive renames.
 - Omit interactions without a verified source. After adding links, run `npm run check:online -- quotes --changed main` and check that each source supports the claim.
 - For game rules, read [game design](docs/game-design.md). Saved games replay moves. Check whether a data or rule change alters old deals or outcomes and preserve prior behavior using the [implementation notes](docs/implementation.md#long-games-and-replay-versions). Update the design and [How to play](app/src/pages/HowToPlayPage.tsx) with rule changes.
-- Check [research](docs/knowledge/README.md) before adding scenarios. Changes to deck species and interactions can affect replay too. Check `LONG_RULES`, `old_links` and `added`.
+- Check [research](docs/knowledge/README.md) before adding scenarios. Changes to deck species and interactions can affect replay too. Preserve all saves from rules 24 onward.
 - Run focused checks while working and `npm run check` from the root before pushing. Browser tests run separately with `npm run test:e2e` after a build.

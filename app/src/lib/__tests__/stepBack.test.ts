@@ -4,7 +4,7 @@ import { basePack } from '../../test/realData';
 import { wildGameIn, longGameIn } from '../decks';
 import { canDo, play, priceOf, raisedNext, startGame, type GameState, type Move } from '../game';
 import { afterCare, CLEAN_TURNS, PAYMENT, VALLEY } from '../stepBack';
-import { trialMark, WEATHER } from '../pondWeather';
+import { trialMark } from '../pondWeather';
 import { firstsIn } from '../records';
 import { debugLogOf, shortLogOf } from '../debugLog';
 import { replayGame } from '../replayGame';
@@ -21,16 +21,11 @@ const end = { type: 'end' } as const;
 const first = startGame(board);
 const mature: GameState = { ...first, effort: 100, volunteers: 3, long: { ...first.long!, chapter: 5, hasCrew: true } };
 
-it('isolates new wild pond seeds, including a combined weather trial', () => {
-  const flags = { betaWeather: true, betaValley: true };
+it('isolates new wild pond seeds', () => {
+  const flags = { betaValley: true };
   expect(trialMark('meadow', true, flags)).toBe('');
   expect(trialMark('beaver_pond', false, flags)).toBe('');
   expect(trialMark('beaver_pond', true, flags)).toBe(VALLEY);
-  const both = wildGameIn(pond, data.species, data.symbiosis, seed + WEATHER + VALLEY, 22)!;
-  expect(startGame(both).dam).toBeDefined();
-  expect(both).toMatchObject({ valleyTrial: true, weatherTrial: true });
-  expect(both.deck).toEqual(wild('').deck);
-  expect(board.weatherTrial).toBeUndefined();
   expect(priceOf(wild(''), mature, pay)).toBeNull();
   expect(priceOf(longGameIn(pond, data.species, data.symbiosis, seed)!, mature, pay)).toBeNull();
   expect(priceOf(board, first, pay)).toBeNull();

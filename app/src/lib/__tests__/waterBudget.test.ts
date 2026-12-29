@@ -13,16 +13,13 @@ const deck = (id: string) => data.decks.find(d => d.id === id)!;
 const pond = deck('beaver_pond');
 const end = { type: 'end' } as const;
 
-it('keeps water out of daily and earlier rules and budgets every new land', () => {
+it('keeps water out of daily and budgets every new land', () => {
   const seen = new Set<string>();
   for (const d of data.decks) {
     if (d === pond) expect(startGame(puzzleIn(d, species, symbiosis, '2026-12-26')!.board).store).toBeUndefined();
     for (const seed of d.id === 'pennypack' ? ['a', 'b', 'a~flood'] : ['a']) {
-      const old = longGameIn(d, species, symbiosis, seed, 22)!;
-      const board = longGameIn(d, species, symbiosis, seed, 23)!;
+      const board = longGameIn(d, species, symbiosis, seed)!;
       seen.add(board.setting.id);
-      expect(board.deck).toEqual(old.deck);
-      expect(startGame(old).store).toBeUndefined();
       const s = startGame(board);
       expect(s.store!.stored).toBe(profiles[board.setting.id].start);
       const f = forecastWater(board, s)!;
@@ -37,7 +34,7 @@ for (const mode of ['long', 'wild'] as const) {
   const deal = mode === 'long' ? longGameIn : wildGameIn;
   it('sets the announced drought by capacity in ' + mode, () => {
     for (const id of ['meadow', 'backyard_wood', 'elorn']) {
-      const board = deal(deck(id), species, symbiosis, 'a', 23)!;
+      const board = deal(deck(id), species, symbiosis, 'a')!;
       const p = profiles[board.setting.id];
       const count = (id === 'backyard_wood' ? 4 : 3) - Number(mode === 'wild');
       const drought = board.setbacks!.find(s => s.id === 'drought')!;
@@ -59,7 +56,7 @@ for (const mode of ['long', 'wild'] as const) {
 
   it('keeps the pond deal, outlet work, undo and both replay formats in ' + mode, () => {
     const seed = 'long-77777';
-    const b = deal(pond, species, symbiosis, seed, 23)!;
+    const b = deal(pond, species, symbiosis, seed)!;
     const s = startGame(b);
     expect(priceOf(b, s, { type: 'dam' })).toBeNull();
     const moves: Move[] = [{ type: 'outlet' }, end, { type: 'close' }];
@@ -71,7 +68,7 @@ for (const mode of ['long', 'wild'] as const) {
     const after = replay(b, moves)!;
     expect(after.water).toBe(2);
     expect(after.store!.target).toBeUndefined();
-    const code = { place: pond.id, mode, seed, rules: 23, moves };
+    const code = { place: pond.id, mode, seed, rules: b.rules, moves };
     for (const log of [shortLogOf(b, after, code), debugLogOf(b, after, code)]) {
       const result = replayGame(log, data);
       expect(result.code).toEqual(code);
@@ -80,7 +77,7 @@ for (const mode of ['long', 'wild'] as const) {
   });
 
   it('lets fish arrive without a card while the pond holds in ' + mode, () => {
-    const b = deal(pond, species, symbiosis, 'a', 23)!;
+    const b = deal(pond, species, symbiosis, 'a')!;
     let s = startGame(b);
     const visited = new Set<string>();
     for (let n = 0; n < 20; n++) {
@@ -111,7 +108,7 @@ it('reserves downstream flow, keeps the tide and fills the hollow only from new 
 
 it('offers temporary bank storage in chapter two on a creek, not in woods', () => {
   for (const seed of ['a', 'a~flood']) {
-    const b = longGameIn(deck('pennypack'), species, symbiosis, seed, 23)!;
+    const b = longGameIn(deck('pennypack'), species, symbiosis, seed)!;
     const s = startGame(b);
     const second = { ...s, effort: 100, long: { ...s.long!, chapter: 2, wentOn: true } };
     expect(priceOf(b, s, { type: 'dam' })).toBeNull();
@@ -144,7 +141,7 @@ it('alternates dry and steady in a dry year and buffers alternate dry turns with
 });
 
 it('warns before a second empty turn harms wet plants even without an announced drought', () => {
-  const b = longGameIn(deck('pennypack'), species, symbiosis, 'a', 23)!;
+  const b = longGameIn(deck('pennypack'), species, symbiosis, 'a')!;
   const s = startGame(b);
   const id = 'plant_common-cattail';
   let turn = 0;

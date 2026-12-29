@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { shortCodeIn } from '../debugLog';
 import { COME_AT_ONCE, NEARBY, canDo, canMoreCome, WILD_EFFORT_PER_TURN, canAdd, incomeOf, lackOf, nearbyOf, play, replay, startGame } from '../game';
 import type { GameState, Move } from '../game';
 import { wildGameIn } from '../decks';
@@ -65,14 +64,13 @@ describe.each(decks.map(deck => [deck.id, deck] as const))('where animals come b
 });
 
 describe('when nobody nearby can come', () => {
-  // A player's game: every plant was used by turn 22, and from turn 29 the same four animals waited for what could not come
-  const code = 'Short code: pennypack/wild/long-aeuwd/6/a4a3a3a3e3hep0e3verep0ep1a0ea2a2ea2a4ea2a4a4a4a0a0erea0a4ea4a3ea3a3ea3a4ea4a4ea4a3ea3ea0a2a0a0p3e3vep3e2p4evep3e2p4e2p5p3e2p4erep5p3e2p6p4e2p5p3e2p6p4';
-  const boardOf = (c: { place: string; seed: string; rules?: number }) => wildGameIn(decks.find(d => d.id === c.place)!, species, symbiosis, c.seed, c.rules);
-
   it('lets the player look for others, even without a card left', () => {
-    const game = shortCodeIn(code, boardOf)!;
-    const board = boardOf(game)!;
-    const stuck = replay(board, game.moves)!;
+    const board = wildGameIn(decks[0], species, symbiosis, 'arrivals')!;
+    const start = startGame(board);
+    const animals = start.deck.filter(id => board.needs.has(id));
+    const waits = animals.filter(id => lackOf(board, start, id) !== null);
+    const ready = animals.filter(id => !waits.includes(id));
+    const stuck: GameState = { ...start, effort: 50, row: [], deck: [...waits.slice(0, NEARBY), ...ready, ...waits.slice(NEARBY)] };
     expect(stuck.row).toEqual([]);
     expect(nearbyOf(board, stuck).filter(id => lackOf(board, stuck, id) === null)).toEqual([]);
     expect(canMoreCome(board, stuck)).toBe(true);

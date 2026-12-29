@@ -64,7 +64,7 @@ describe('a game next to another patch', () => {
     let grown = 0;
     let coming = 0;
     for (const seed of seeds) {
-      const board = longGameIn(creek, species, symbiosis, seed, undefined, undefined, help)!;
+      const board = longGameIn(creek, species, symbiosis, seed, undefined, help)!;
       const cards = [...board.deck, ...board.chapters!.flatMap(c => c.brings)];
       const start = startGame(board);
       for (const id of board.seeds!) {
@@ -82,7 +82,7 @@ describe('a game next to another patch', () => {
   });
 
   it('says where they came from', () => {
-    const board = longGameIn(creek, species, symbiosis, seeds.find(s => longGameIn(creek, species, symbiosis, s, undefined, undefined, help)!.comers)!, undefined, undefined, help)!;
+    const board = longGameIn(creek, species, symbiosis, seeds.find(s => longGameIn(creek, species, symbiosis, s, undefined, help)!.comers)!, undefined, help)!;
     const start = startGame(board);
     const [id] = board.comers!;
     const foods = [...new Set(board.needs.get(id)!.flatMap(n => n.providers))];
@@ -101,12 +101,12 @@ describe('a game next to another patch', () => {
   });
 
   it('can be played again from what is saved, and from its short code', () => {
-    const board = longGameIn(creek, species, symbiosis, 'b', undefined, undefined, help)!;
+    const board = longGameIn(creek, species, symbiosis, 'b', undefined, help)!;
     const moves: Move[] = [{ type: 'end' }, { type: 'swap' }, { type: 'end' }];
     const state = moves.reduce((s, m) => play(board, s, m), startGame(board));
     expect(patchOf(creek, { species, symbiosis }, { seed: 'b', moves, rules: board.rules, help })!.state).toEqual(state);
     const log = shortLogOf(board, state, { place: 'pennypack', mode: 'long', seed: 'b', rules: board.rules, help, moves });
-    const code = shortCodeIn(log, c => longGameIn(creek, species, symbiosis, c.seed, c.rules, c.rules, c.help))!;
+    const code = shortCodeIn(log, c => longGameIn(creek, species, symbiosis, c.seed, c.rules, c.help))!;
     expect(code.help).toEqual(help);
     expect(code.moves).toEqual(moves);
   });
@@ -127,9 +127,9 @@ describe('what could cross between two places', () => {
 describe('starting the map over', () => {
   it('drops world games and keeps standalone games and records', () => {
     localStorage.clear();
-    saveLong('meadow', { seed: 'a', moves: [{ type: 'end' }] });
-    saveLong('pennypack/wild', { seed: 'b', moves: [{ type: 'end' }] });
-    saveLong('tinicum', { seed: 'c', moves: [] });
+    saveLong('meadow', { rules: 24, seed: 'a', moves: [{ type: 'end' }] });
+    saveLong('pennypack/wild', { rules: 24, seed: 'b', moves: [{ type: 'end' }] });
+    saveLong('tinicum', { rules: 24, seed: 'c', moves: [] });
     saveLongBest('meadow', 7);
     expect(startedLong()).toEqual(['meadow', 'pennypack/wild']);
     restartWorld();
