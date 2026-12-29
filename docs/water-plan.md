@@ -169,7 +169,7 @@ Repeat C with planning and no builders. In 2,000 paired runs, forcing turns 13â€
 
 ### What might change near Philadelphia?
 
-[Penn State on native meadows](https://extension.psu.edu/roadside-guide-to-clean-water-native-meadows) describes grass and flower habitat for butterflies. Established [bluestems](https://extension.psu.edu/add-grasses-to-your-landscape-with-big-bluestem-and-little-bluestem) tolerate drought with deep roots. [New plantings need water while establishing](https://extension.psu.edu/native-groundcovers-can-solve-tough-challenges-in-the-landscape). In a [rain exclusion experiment](https://pubmed.ncbi.nlm.nih.gov/29652102/), drought reduced nectar availability in some flowers and flower number in another. That grassland experiment supports a possible food shortage. It does not measure Philadelphia bee mortality. The quantities below are design probes only.
+[Penn State on native meadows](https://extension.psu.edu/roadside-guide-to-clean-water-native-meadows) describes grass and flower habitat for butterflies. Established [bluestems](https://extension.psu.edu/add-grasses-to-your-landscape-with-big-bluestem-and-little-bluestem) tolerate drought with deep roots. Even with native plants, "a new planting must be watered until it is established" ([Penn State](https://extension.psu.edu/native-groundcovers-can-solve-tough-challenges-in-the-landscape)). In a [rain exclusion experiment](https://pubmed.ncbi.nlm.nih.gov/29652102/) (abstract read), two of three flowers held nectar less often, the third had fewer flowers, and every plant mix flowered less. That grassland experiment supports a possible food shortage. It does not measure Philadelphia bee mortality. The quantities below are design probes only.
 
 ### Matched trials
 
