@@ -1,4 +1,4 @@
-import { fieldJob } from '../../lib/setbacks';
+import { fieldJob, SETBACKS } from '../../lib/setbacks';
 import { settlementJobs } from '../../lib/settlement';
 import { LandProfile } from './HabitatSteps';
 import { workPreview } from '../../lib/habitatSteps';
@@ -25,6 +25,29 @@ import type { Board, GameState, Move } from '../../lib/game';
 
 const names = (board: Board, ids: string[]) =>
   (ids.length > 2 ? `${ids.slice(0, 2).map(id => nameOf(board, id)).join(', ')} and ${ids.length - 2} more` : ids.map(id => nameOf(board, id)).join(' and '));
+
+/** Check potential victims individually. A hedge can shelter the patch as a whole. */
+function droughtNotice(board: Board, state: GameState, risk: string[]) {
+  if (!state.store || setbackOf(board, state).setback.id !== 'drought') return;
+  const exposed = [...board.speciesById.keys()].some(id => plantsAtRisk(board, [id], SETBACKS.drought).length);
+  if (!exposed && !risk.length) {
+    const price = priceOf(board, state, { type: 'protect' });
+    return {
+      text: 'No plant here can dry out.',
+      effect: 'No evaporation on the first turn of every drought.',
+      note: 'Growth slows while the soil is empty. ' + (price === null
+        ? 'No evaporation on the first turn of each drought.'
+        : `Optional · ${price} effort stops evaporation on the first turn of each drought.`),
+    };
+  }
+  if (risk.length) return {
+    text: 'After two empty turns, these can dry out',
+    note: risk.map(id => nameOf(board, id)).join(', '),
+  };
+  if (!state.isProtected && !isHeldByPlants(board, state.patch, 'drought') && setbackOf(board, state).setback.protect) {
+    return { text: 'No wet plants at risk here yet.', note: 'Wet plants you add could dry out after two empty turns.' };
+  }
+}
 
 /** A plant eater without a hunter is worth a warning from this many */
 const WATCH_FROM = 4;
@@ -210,6 +233,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
     const isHeld = isHeldByPlants(board, state.patch, setback.id);
     const canHold = (setback.id === 'flood' || byHedges) && holders(board, [...state.patch, ...state.row, ...state.deck]).length >= enough;
     const first = isExposed(board, state) && !(state.store && ['dam_break', 'dry_year', 'drought'].includes(setback.id)) ? firstToLeave(board, state, setback) : [];
+    const drought = droughtNotice(board, state, risk);
     const job = fieldJob(setback, board.setting.id, isLasting(board));
     const wear = state.store && setback.id === 'dam_break';
     const note = wear ? repairNews(board, state) : state.isProtected && isLasting(board) ? 'What you built lasts for good'
@@ -222,10 +246,10 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       about: setback.protect ? ['protect'] : undefined,
       icon: setback.icon,
       title: `${setback.name} ${inTurns(strikes)}`,
-      note: [note, first.length > 0 && `First to leave: ${names(board, first)}`].filter(Boolean).join('. ') || undefined,
-      text: wear ? 'The dam may start leaking or get lower.' : state.isProtected || isHeld ? 'You are ready for it' : setback.id === 'blight' && isMixed(board, state.patch) ? 'It will take only half of one plant' : risk.length > 0 ? `At risk: ${names(board, risk)}` : `It ${setback.does}`,
+      note: drought?.note ?? ([note, first.length > 0 && `First to leave: ${names(board, first)}`].filter(Boolean).join('. ') || undefined),
+      text: drought?.text ?? (wear ? 'The dam may start leaking or get lower.' : state.isProtected || isHeld ? 'You are ready for it' : setback.id === 'blight' && isMixed(board, state.patch) ? 'It will take only half of one plant' : risk.length > 0 ? `At risk: ${names(board, risk)}` : `It ${setback.does}`),
       takes: risk,
-      actions: job && priceOf(board, state, { type: 'protect' }) !== null ? [{ label: job.label, effect: job.done, move: { type: 'protect' } }] : undefined,
+      actions: job && priceOf(board, state, { type: 'protect' }) !== null ? [{ label: job.label, effect: drought?.effect ?? job.done, move: { type: 'protect' } }] : undefined,
     });
   }
   const [bird, ...others] = wantBox(board, state);
