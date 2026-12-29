@@ -161,6 +161,9 @@ Grades are explained in the [README](README.md). **Read** says what we based it 
 | K171 | US EPA, [Housatonic upper half-mile cleanup](https://www.epa.gov/ge-housatonic/housatonic-river-12-mile-removal-ge-pittsfieldhousatonic-river-site) | Contaminated sediment and bank soil excavated, riverbed rebuilt and monitoring required; different contamination from Pennypack | C | Overview |
 | K172 | Philadelphia Water Department, [Delaware watershed](https://water.phila.gov/watersheds/delaware/) | Basin and city waterfront overview; no site-scale animal movement | C | Full page |
 | K173 | Delaware River Waterfront Corporation 2014, [Washington Avenue Pier](https://www.delawareriverwaterfront.com/what-we-build/project-updates/2014/08/15/washington-avenue-pier-now-open-on-the-waterfront) | Opening account describes tidal planting and public access, not ecological monitoring | C | Full page |
+| K192 | Laüt, [geography of Tronçais](https://books.openedition.org/feracf/2497) | Marmande and Sologne river network in the Cher basin; Petits Jardins slopes toward the Marmande valley, not proof of a particular reserve's drainage | B | Section 1.1 |
+| K193 | Fédération de pêche de l'Allier, [Pirot pond](https://www.federation-peche-allier.fr/project/plan-deau-de-pirot/) | Fishing federation describes a pond built on the Marmande and stocking; no ecological treatment comparison | C | Full page |
+| K194 | Fédération de pêche de l'Allier, [Tronçais pond](https://www.federation-peche-allier.fr/project/etang-de-troncais/) | Fishing federation describes a pond built by damming the Sologne; no ecological treatment comparison | C | Full page |
 
 Wetland ratings of plants (`wetland_rating`) are the National Wetland Plant List's for the Eastern Mountains and Piedmont, read from [USDA PLANTS](https://plants.usda.gov/) in December 2026. 11 plants of the Eastern Pennsylvania guide have none.
 
