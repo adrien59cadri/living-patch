@@ -4061,6 +4061,32 @@
       }
     },
     {
+      "name": "Worn-out farm field",
+      "icon": "🚜",
+      "region": "northeast_pa",
+      "map_spot": [
+        1,
+        2
+      ],
+      "state": "idea",
+      "about": "Bare soil after the last crop. Cover the ground first, then bring life back step by step: a meadow, a thicket or a wood.",
+      "real": {
+        "facts": [
+          "In Minnesota, fields that had not been ploughed for 91 years still had only three quarters of the plant variety of land that never was."
+        ],
+        "links": [
+          {
+            "title": "Plant variety and growth after ploughing stops, 2019",
+            "url": "https://www.nature.com/articles/s41559-019-1012-1"
+          }
+        ]
+      },
+      "research": {
+        "step": "started",
+        "says": "Three studies and a guide read. Still to find: a real field near Philadelphia, and what grows there in the first years."
+      }
+    },
+    {
       "name": "Woods of the Pennypack",
       "icon": "🦌",
       "region": "northeast_pa",
