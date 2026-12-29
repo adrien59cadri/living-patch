@@ -123,7 +123,7 @@ test('two Pennsylvania patches, stream and tree survive a world restart by map c
   await dam.evaluate(b => window.scrollBy(0, b.getBoundingClientRect().top - 150));
   await dam.click();
   await page.goto(map + '/meadow');
-  await button('Start next to your Pennypack Creek valley').click();
+  await expect(page.getByRole('region', { name: 'Your patches next door help', exact: true })).toBeVisible();
   await button('End turn').click();
   await page.goto(map);
   const before = await games();

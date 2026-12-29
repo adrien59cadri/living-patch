@@ -7,7 +7,7 @@ import { MOST_SEEDS, THRIVING_AT } from './numbers';
 import { canHelp } from './nursery';
 import { linksOf } from './score';
 import type { Board, GameState, Help } from './board';
-import { corridorOf } from './gameStorage';
+import { corridorOf, madeCorridors, openedStreams, readLong } from './gameStorage';
 import type { LongGame } from './gameStorage';
 import { stateAt, timelineOf } from './timeline';
 
@@ -74,17 +74,52 @@ function travelers({ board, state }: Patch, to: Deck, by: readonly Way[]): strin
     .sort((a, b) => linksOf(board, state.patch, b).length - linksOf(board, state.patch, a).length || (a < b ? -1 : 1));
 }
 
-/** What a patch gives a new game elsewhere, or null when it can't help yet or has nothing to give */
-export function helpFrom(patch: Patch, to: Deck, by: readonly Way[], isWild = false): Help | null {
-  if (!canHelp(patch.state)) return null;
-  const seeds = (patch.state.long!.seeds ?? []).filter(id => to.species.includes(id)).slice(0, MOST_SEEDS);
-  const wild = new Set((to.neighbors ?? []).flatMap(n => n.species));
-  const coming = travelers(patch, to, by).filter(id => !seeds.includes(id) && !wild.has(id));
-  const walks = (id: string) => wayOf(patch.board.speciesById.get(id)!) === 'land';
-  const species = [...coming.filter(id => !walks(id)).slice(0, isWild ? MOST_COMING_WILD : MOST_COMING), ...coming.filter(walks).slice(0, MOST_WALKING)];
-  const stock = patch.state.long!.isShared ? stockFor(patch, to).filter(id => !seeds.includes(id) && !species.includes(id)).slice(0, MOST_STOCK) : [];
-  return species.length + seeds.length + stock.length > 0 ? { place: patch.deck.id, name: patch.deck.name, species, seeds, ...(stock.length > 0 && { stock }) } : null;
+/** A patch next door that could help, and how life gets from there */
+export interface Helper { patch: Patch; by: readonly Way[] }
+
+/** Takes one from each list in turn, up to `most` in all. A list keeps its order, and nothing is taken twice */
+function takeTurns(lists: string[][], most: number, taken: Set<string>): string[][] {
+  const given = lists.map((): string[] => []);
+  const left = lists.map(list => [...list]);
+  for (let room = most; room > 0 && left.some(list => list.length > 0);) {
+    left.forEach((list, i) => {
+      while (list.length > 0 && taken.has(list[0])) list.shift();
+      const id = list.shift();
+      if (!id || room === 0) return;
+      given[i].push(id);
+      taken.add(id);
+      room--;
+    });
+  }
+  return given;
 }
+
+/** What the patches next door give a new game together, or null when none can help yet or has anything to give. They share each limit */
+export function helpFromAll(helpers: Helper[], to: Deck, isWild = true): Help | null {
+  const able = helpers.filter(h => canHelp(h.patch.state));
+  const wild = new Set((to.neighbors ?? []).flatMap(n => n.species));
+  const taken = new Set<string>();
+  const seeds = takeTurns(able.map(h => (h.patch.state.long!.seeds ?? []).filter(id => to.species.includes(id))), MOST_SEEDS, taken);
+  const coming = able.map(h => travelers(h.patch, to, h.by).filter(id => !wild.has(id)));
+  const walks = (id: string, i: number) => wayOf(able[i].patch.board.speciesById.get(id)!) === 'land';
+  const others = takeTurns(coming.map((ids, i) => ids.filter(id => !walks(id, i))), isWild ? MOST_COMING_WILD : MOST_COMING, taken);
+  const walking = takeTurns(coming.map((ids, i) => ids.filter(id => walks(id, i))), MOST_WALKING, taken);
+  const stock = takeTurns(able.map(h => (h.patch.state.long!.isShared ? stockFor(h.patch, to) : [])), MOST_STOCK, taken);
+  const from = able.map(({ patch: { deck } }, i) => ({ place: deck.id, name: deck.name, gives: [...others[i], ...walking[i], ...seeds[i], ...stock[i]] })).filter(giver => giver.gives.length > 0);
+  if (from.length === 0) return null;
+  return {
+    place: from[0].place, name: from[0].name, species: [...others.flat(), ...walking.flat()], seeds: seeds.flat(),
+    ...(stock.flat().length > 0 && { stock: stock.flat() }), ...(from.length > 1 && { from }),
+  };
+}
+
+/** What one patch could give a new game elsewhere */
+export const helpFrom = (patch: Patch, to: Deck, by: readonly Way[], isWild = false): Help | null => helpFromAll([{ patch, by }], to, isWild);
+
+/** What the player's patches give a new game in a place on the map now. Their games are played back for it */
+export const helpNow = (to: Deck, paths: Path[], decks: Deck[], data: Data): Help | null =>
+  helpFromAll(connectedTo(to.id, pathsNow(paths, openedStreams(), madeCorridors()), decks)
+    .flatMap(({ deck, by }) => patchesOf(deck, data, readLong).map(patch => ({ patch, by }))), to);
 
 /** The plants that thrive here and can live there, those with the most links first. People carry them, so any plant will do */
 const stockFor = ({ board, state }: Patch, to: Deck): string[] =>
