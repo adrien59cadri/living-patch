@@ -25480,6 +25480,47 @@
         "author": "Gall L (2019). Invertebrate Zoology Division, Yale Peabody Museum. Yale University Peabody Museum. O",
         "source_url": "https://en.wikipedia.org/wiki/Panopeus_herbstii"
       }
+    },
+    {
+      "id": "plant_american-hazelnut",
+      "common_name": "American Hazelnut",
+      "latin_name": "Corylus americana",
+      "form": "shrub",
+      "ecological_role": "producer",
+      "functional_description": "A native shrub of woods and thickets that spreads from its roots and bears nuts in autumn.",
+      "habitat": [
+        "woodland",
+        "forest_edge",
+        "shrubland"
+      ],
+      "behavior": [
+        "deciduous",
+        "mast_producer"
+      ],
+      "light": [
+        "sun",
+        "part_shade"
+      ]
+    },
+    {
+      "id": "plant_white-mulberry",
+      "common_name": "White Mulberry",
+      "latin_name": "Morus alba",
+      "form": "tree",
+      "ecological_role": "producer",
+      "functional_description": "A tree introduced from China that grows in disturbed ground and along streams.",
+      "habitat": [
+        "forest",
+        "forest_edge",
+        "streamside"
+      ],
+      "behavior": [
+        "deciduous"
+      ],
+      "light": [
+        "sun",
+        "part_shade"
+      ]
     }
   ]
 }

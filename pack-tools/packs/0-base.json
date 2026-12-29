@@ -1992,6 +1992,13 @@
         },
         {
           "id": "fish_yellow-perch"
+        },
+        {
+          "id": "plant_american-hazelnut"
+        },
+        {
+          "id": "plant_white-mulberry",
+          "status": "i"
         }
       ],
       "taxonomic_groups": [
@@ -4077,7 +4084,7 @@
         4
       ],
       "state": "idea",
-      "about": "At the Delaware, an eroding bank holds old waste. Stabilize the bank, or replace dying invasive trees with native ones. The species suggested here are regional, not a survey of this bank.",
+      "about": "At the Delaware, an eroding bank holds old waste. Stabilize the bank, or replace dying invasive trees with native ones; whether removing the waste is safe and feasible is not known. The species suggested here are regional, not a survey of this bank.",
       "real": {
         "facts": [
           "A project near the mouth stabilized 175 feet of bank with rock jetties and native planting."
