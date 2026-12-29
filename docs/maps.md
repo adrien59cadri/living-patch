@@ -77,7 +77,7 @@ The player's decision (December 2026): **each map is one river that a person can
 | **New York Harbor** | Oyster reef, and Clam bay on Long Island if bays may be neighbors | A tidal marsh of the Hudson, a street that drains to the harbor | One to play. The best home for pollution |
 | **Wading and Mullica** | Cedar swamp, Pine Barrens on the coast side | The bay at the mouth | Two researched |
 | **Élorn and the bay of Brest** | Élorn valley, and the hedge farm on the Mignonne | The dam and its lake, the salmon's spawning beds, the river mouth, the bay | One to play |
-| **Leyre and Arcachon Bay** | Sore, then Graveyron | The wooded river between them, the delta, the bay | Two researched, **really joined by water** |
+| **Leyre and Arcachon Bay** | Sore and the river delta; Graveyron on the bay | Confirm the plantation's drainage and distinct tidal choices | [Draft below](#leyre-and-arcachon-bay); connected by the bay, not one straight sequence |
 | **Bay of Mont-Saint-Michel** | None yet | The Sélune above its two former dams, the Sée and the Couesnon, the salt meadows, the sandbanks with the seals. [First facts](#three-french-coasts-to-look-at) | Idea of the player, **and the best evidence so far** |
 | **Marais poitevin** | None yet | The Sèvre niortaise, wet meadows, the mudflats of the bay | Idea of the player |
 | **Rance** | None yet | The river, the basin behind the tidal power station, the mouth | Idea of the player |
@@ -222,6 +222,23 @@ Ideas of the player (December 2026), with what a first search found. No sheets y
 - **Rance.** A tidal power station has closed the mouth since the 1960s, and mud gathers behind it ([Tethys](https://tethys.pnnl.gov/project-sites/la-rance-tidal-barrage)). The dam stays, so the choice is how to let the tide through. It lies close to Mont-Saint-Michel, but it is a river of its own
 
 Nord–Pas-de-Calais stands alone. Its bare spoil heaps are the best place to show **bare ground becoming a meadow**, which no other place does.
+
+### Leyre and Arcachon Bay
+
+The [Petite Leyre runs through Sore](https://www.sore.fr/le-village/bienvenue-a-sore); it joins the Grande Leyre at Moustey [[K174](knowledge/sources.md)]. Below that confluence the Leyre reaches its delta and Arcachon Bay [[K175](knowledge/sources.md)]. Graveyron is on the bay, not established here as a downstream reach of the Leyre itself. The two upper branches are alternatives above their confluence, not a row-by-row river journey.
+
+| Place | Land | What it asks that the others do not | What runs down to the next place | State |
+|---|---|---|---|---|
+| Sore mixed plantation | Pine and birch on sand | Mix trees or retain a single crop | The village is on the Petite Leyre; drainage of the experimental plots to it is **not found** in the [INRAE site description](knowledge/sources.md) [K122] | Researched; the experiment measures seed damage, not recovery of a river [[K125](knowledge/sources.md)] |
+| Plata marsh, Sore | Wet meadow, peat and riverside wood | Protect wet ground and its water supply rather than convert it | Petite Leyre flows past the site toward the confluence | Real candidate; the [municipality](knowledge/sources.md) [K176] describes protection and land management, not a measured treatment comparison |
+| Pissos, Grande Leyre | Wooded river with a former threshold | Open a barrier or protect habitat along the reach | Grande Leyre joins the Petite Leyre at Moustey | Real candidate; a threshold was removed, making upstream passage possible, but a counted post-removal fish journey was not found [[K174](knowledge/sources.md)] |
+| Leyre wooded corridor below Moustey | Shaded river with fallen wood | Clear obstacles for safe travel or leave wood and disturbance habitat | Leyre flows downstream toward the delta | Real reach, candidate choice; 2026 maintenance is documented, but its ecological trade-off was not measured [[K177](knowledge/sources.md)] |
+| Île de Malprat, Biganos | Former enclosed fishponds and wet grassland | Repair water controls or make room for the returning tide | Delta channels connect the Leyre with the bay; tides move both ways | Real candidate; a second dike and gradual reconnection are described as a project, not a measured result [[K175](knowledge/sources.md)] |
+| Graveyron, Arcachon Bay | Tidal marsh and managed pools | Keep a barrier, or leave an existing breach open | The estate exchanges water with the bay; the Lanton is a separate freshwater input | Researched; salt marsh is reforming at the breach, but a quantified outcome remains missing [[K120](knowledge/sources.md)] |
+
+Water connects the Leyre and its delta to the bay; a tidal site does not necessarily drain through the next one. The park reports that removing the Pissos threshold made more upstream river accessible to sea lamprey [K174]; it does **not** document a tagged fish moving between these particular places. A fish or bird tracked between any two selected sites: **not found** in the park, municipal, Conservatoire or [French Atlantic sheet](sheets/france-atlantic.md) accounts checked. Keep the existing separate-basin qualification for Graveyron.
+
+No invented place is needed to fill this draft: the marsh, river reach and delta project are real candidates, not approved games. Several overlap in management and need local species, outcomes and distinct choices. **Provisional comparison:** Leyre offers several real river and tidal candidates alongside the measured Sore plantation experiment; Élorn already has a playable place but its [sheet](sheets/france-atlantic.md#élorn-valley-hedges) still lacks a local measured hedge result. Compare both after the Élorn reaches have been researched before choosing which map to build.
 
 ## 4. A salmon river in the Northwest
 

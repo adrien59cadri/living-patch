@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { buildIndexes } from '../../data';
 import { basePack, francePack } from '../../test/realData';
-import { longGameIn, puzzleIn, wildGameIn } from '../decks';
+import { buildBoard } from '../deal';
+import { linksIn, longGameIn, speciesIn, wildGameIn } from '../decks';
 import { startGame } from '../game';
 import { nearbyOf } from '../needs';
 import type { Board } from '../board';
@@ -19,8 +20,10 @@ const suggestedBy = (board: Board): string[] => [
 
 describe('species people brought here, and invasive ones', () => {
   it.each(decks.map(d => [d.name, d] as const))('are never suggested in %s', (_, deck) => {
+    // A daily patch is one of these deals. Its star scores take long to find and add no species
+    const daily = (seed: string) => buildBoard(speciesIn(deck, species), linksIn(deck, symbiosis), deck, seed)!;
     for (const seed of ['a', 'b', 'c']) {
-      const boards = [puzzleIn(deck, species, symbiosis, `2027-04-0${seed.charCodeAt(0) - 96}`)!.board, longGameIn(deck, species, symbiosis, seed)!, wildGameIn(deck, species, symbiosis, seed)!];
+      const boards = [daily(seed), longGameIn(deck, species, symbiosis, seed)!, wildGameIn(deck, species, symbiosis, seed)!];
       for (const board of boards) expect(suggestedBy(board).filter(id => board.speciesById.get(id)?.status)).toEqual([]);
     }
   }, 60000);

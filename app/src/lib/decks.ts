@@ -21,7 +21,7 @@ export const speciesIn = (deck: Deck, species: Species[]): Species[] => {
 };
 
 /** Links recorded in the deck's region, in an order that does not depend on which packs are loaded. */
-function linksIn(deck: Deck, symbiosis: Symbiosis[]): Symbiosis[] {
+export function linksIn(deck: Deck, symbiosis: Symbiosis[]): Symbiosis[] {
   const key = (s: Symbiosis) => [s.source, s.verb, ...[...s.targets].sort()].join('|');
   return symbiosis
     .filter(s => !s.regions || s.regions.includes(deck.guide ?? deck.region))
