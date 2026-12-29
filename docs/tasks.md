@@ -48,6 +48,7 @@ The reviewer sets the priority. When a map is finished, the tasks of the next on
 | 61 | [Tidy the documents](#61-tidy-the-documents) | Docs | Small | 2 | Open |
 | 133 | [River maps for France and the coast](#133-river-maps-for-france-and-the-coast) | App | Medium | 2 | After 132 |
 | 135 | [Volunteers level up with each chapter](#135-volunteers-level-up-with-each-chapter) | Trial | Small | 2 | With the reviewer |
+| 136 | [A learning tree by chapter, then by map](#136-a-learning-tree-by-chapter-then-by-map) | Design | Medium | 2 | With the reviewer |
 | 127 | [Build the goals for daily patches](#127-build-the-goals-for-daily-patches) | Game | Small | 2 | Open |
 | 66 | [Place sheets: the salmon river](#66-place-sheets-the-salmon-river) | Research | Medium | 3 | Open |
 | 118 | [Place sheets: one UK map](#118-place-sheets-one-uk-map) | Research | Medium | 3 | Open |
@@ -651,3 +652,18 @@ Each level still costs effort, so a new chapter brings a choice: level up now, o
 - **Watch out**: the Meadow needs early help. There, no groups means 40 losses against 10
 
 **Done when** the report says whether it makes a better choice and which places need another first level. Building it needs the player's yes and a new rules version. Older saved games keep their rules.
+
+## 136. A learning tree by chapter, then by map
+
+**Goal.** An idea of the player (December 2026). The tree shows what each chapter opens. Later parts belong to a map. A player who has unlocked a yearly hunt or a nursery can then replay a place with more ease.
+
+**Today** the [tree](../app/src/lib/tree.ts) has three branches for the whole map: shared nursery, open streams and corridors. A chapter opens a yearly hunt, training and more, but the tree does not show it, and every new game starts without them.
+
+**Plan, no code**
+- **By chapter**: one column for each of the four chapters, with branches for plants, deer, water, wildlife and people. Volunteers follow [task 135](#135-volunteers-level-up-with-each-chapter). How it looks at 360 px
+- **By map**: which jobs only one map teaches, such as tides on the Delaware or hedges on the Élorn, from [the campaign](campaign-map.md#what-each-map-teaches)
+- **What carries over**: the [campaign](campaign-map.md#learning-and-story) says knowledge does, and what was built does not. The reviewer suggests that a job you know opens from chapter 1 at its usual price. Weigh that against a lower price, and against starting with it built
+- **Keep it a choice**: measure how much easier a second game gets with each. A first game must work without any of it, and a place must not become finished by itself
+- **Saved games**: what a player knew when a game began is stored with that game, so that it plays back the same. Daily patches stay equal for everyone
+
+**Done when** the plan has a picture of the tree, a list of what each chapter and map opens, the measured effect of carrying it over, and small tasks for building it. The player decides before anything is built.
