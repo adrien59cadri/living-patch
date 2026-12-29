@@ -41,7 +41,12 @@ export function outlook(board: Board, state: GameState) {
     }
     cursor = after;
   }
-  return { flows, losses };
+  const { stored, leak } = state.store!;
+  const [flow] = flows;
+  const empty = flows.findIndex(f => f.next.empty > 0);
+  const warn = empty === 0 || losses.length > 0 || !!leak || (!!profiles[board.setting.id].stream && flow.spill >= 2);
+  const level = stored + (stored > flow.limit ? ' · max ' : '/') + flow.limit;
+  return { flows, losses, empty, warn, level, delta: flow.next.stored - stored, label: waterName(board, stored) };
 }
 
 export function repairNews(board: Board, state: GameState) {
