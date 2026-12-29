@@ -76,7 +76,7 @@ export default function PlayPage(props: Props) {
 }
 
 function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
-  const { species, symbiosis, decks, paths, speciesById } = usePlaces(mode === 'day' && !isPractice);
+  const { species, symbiosis, decks: places, paths, speciesById } = usePlaces(mode === 'day' && !isPractice);
   const { preferences } = useUserPreferences();
   const [today] = useState(() => dailySeed(new Date()));
   // A practice patch is kept for the day
@@ -85,6 +85,7 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
     if (isPractice) saveSeed(today, seed);
   }, [isPractice, today, seed]);
   const [placeId, setPlaceId] = useState(() => asked ?? readPlace());
+  const decks = useMemo(() => mode === 'day' ? places.filter(d => !d.settlement) : places, [places, mode]);
   const known = decks.find(d => d.id === placeId);
   const place = known ?? decks[0];
   const isLong = mode !== 'day';

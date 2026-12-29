@@ -16,14 +16,14 @@ const FIRST_DECK = 'pennypack';
 
 export const speciesIn = (deck: Deck, species: Species[]): Species[] => {
   const recorded = new Set(deck.species);
-  return species.filter(s => recorded.has(s.id) && regionsOf(s).includes(deck.region)).map(s => viewInRegion(s, deck.region));
+  return species.filter(s => recorded.has(s.id) && regionsOf(s).includes(deck.guide ?? deck.region)).map(s => viewInRegion(s, deck.guide ?? deck.region));
 };
 
 /** Links recorded in the deck's region, in an order that does not depend on which packs are loaded. */
 function linksIn(deck: Deck, symbiosis: Symbiosis[]): Symbiosis[] {
   const key = (s: Symbiosis) => [s.source, s.verb, ...[...s.targets].sort()].join('|');
   return symbiosis
-    .filter(s => !s.regions || s.regions.includes(deck.region))
+    .filter(s => !s.regions || s.regions.includes(deck.guide ?? deck.region))
     .map(s => ({ s, key: key(s) }))
     .sort((a, b) => (a.key < b.key ? -1 : 1))
     .map(({ s }) => s);
@@ -44,7 +44,7 @@ export function longGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[
 function endlessGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string, rules: number, help?: Help): Board | null {
   if (!playable(rules) || seed.includes('!pond1')) return null;
   const dealSeed = deck.id === 'beaver_pond' ? plainSeed(seed) : seed;
-  const board = buildBoard(speciesIn(help?.brought ? { ...deck, species: [...new Set([...deck.species, ...help.brought])] } : deck, species), linksIn(deck, symbiosis), { ...deck, help, start: startOf(deck, dealSeed) }, dealSeed, true, rules);
+  const board = buildBoard(speciesIn(help?.brought ? { ...deck, species: [...new Set([...deck.species, ...help.brought])] } : deck, species), linksIn(deck, symbiosis), { ...deck, region: deck.guide ?? deck.region, help, start: startOf(deck, dealSeed) }, dealSeed, true, rules);
   return board && { ...board, seed, rules };
 }
 
@@ -56,10 +56,11 @@ export function wildGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[
 
 export function puzzleIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string): Puzzle | null {
   // Each deck keeps its own games and best scores for the same day
+  if (deck.settlement) return null;
   return buildPuzzle(speciesIn(deck, species), linksIn(deck, symbiosis), deck, deck.id === FIRST_DECK ? seed : `${seed}@${deck.id}`);
 }
 
 /** All possible providers in this place, before a particular game deals its cards. */
 export function webIn(deck: Deck, species: Species[], links: Symbiosis[]) {
-  return deckWeb(speciesIn(deck, species), linksIn(deck, links), deck.grazer);
+  return deckWeb(speciesIn(deck, species), linksIn(deck, links), deck.grazer, deck.settlement);
 }

@@ -19,6 +19,7 @@ export function usePlaces(daily = false) {
       const waits = d.waits_for.filter(w => visible.has(w.place));
       return { ...d, waits_for: waits.length ? waits : undefined };
     });
-    return { ...data, decks, paths: data.paths.filter(p => p.between.every(id => visible.has(id))) };
+    const planned = data.planned.filter(idea => !decks.some(d => d.region === idea.region && d.name === idea.name));
+    return { ...data, decks, planned, paths: data.paths.filter(p => p.between.every(id => visible.has(id))) };
   }, [data, ids]);
 }

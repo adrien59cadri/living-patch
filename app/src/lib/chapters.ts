@@ -14,6 +14,7 @@ import { MEADOW, WET_HABITATS } from './water';
  * actions. The reasons are in docs/game-design.md. After the last one the game goes on without goals.
  */
 export type ChapterGoal =
+  | { kind: 'shell' | 'survey' | 'settlers' | 'independent' }
   | { kind: 'animals'; count: number }
   /** Animals that would stay if any one species went */
   | { kind: 'backup'; count: number }
@@ -352,6 +353,15 @@ export function goalsNow(board: Board, state: GameState): Progress[] {
   const animals = state.patch.filter(id => board.needs.has(id));
   return board.chapters[long.chapter - 1].goals.map(goal => {
     switch (goal.kind) {
+      case 'shell': return count('Lay shell', state.settlement!.shell, 1, 'Bare shell catches drifting young. Some turns bring none.');
+      case 'survey': return count('Survey the reef', state.settlement!.visits, 1, 'Record what is here. A survey adds no oysters.');
+      case 'settlers': return count('Record wild young', state.settlement!.evidence, 1, 'Survey when wild young are present and no delivery has arrived.');
+      case 'independent': return {
+        met: state.settlement!.independent >= 3 && state.settlement!.evidence >= 2,
+        text: 'Three turns without the boat and two surveys of new settlers',
+        progress: state.settlement!.independent + ' turns · ' + state.settlement!.evidence + ' surveys',
+        help: 'Survey on two different turns with wild young. Another delivery resets both counts.',
+      };
       case 'animals': return count(`${goal.count} kinds of animals`, animals.length, goal.count, 'Counts the kinds, not how many there are of each.');
       case 'backup': return count(`${goal.count} animals with a second food or home`, backedUp(board, state).length, goal.count, 'An animal that lives on a single species leaves when that one goes. Give it something else as well.');
       case 'calm': return count(`${goal.turns} turns without losing a species`, state.turn - Math.max(long.lastLoss, long.began ?? 0), goal.turns, 'Starts again each time a species is lost.');

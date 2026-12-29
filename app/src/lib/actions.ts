@@ -33,7 +33,10 @@ interface Action {
 
 const branch = (move: 'share' | 'open' | 'corridor') => TREE.find(b => b.move === move)!;
 
+import { settlementJobs } from './settlement';
+
 export const ACTIONS: Record<ActionId, Action> = {
+  ...settlementJobs,
   stepBack: { icon: '🌿', name: 'Step back', does: 'Pay once per turn to leave one monitoring group.', cost: PAYMENT, from: 5 },
   volunteer: { icon: '🙋', name: 'Invite volunteers', does: `Each group adds 1 effort a turn, up to ${MOST_VOLUNTEERS} groups. The next one costs more.`, cost: VOLUNTEER_COST, isDone: s => s.volunteers >= MOST_VOLUNTEERS },
   crew: { icon: '🎓', name: 'Train them', does: 'They pull out one invasive plant a turn, for free, once it has been here for a turn. It adds no effort.', cost: CREW_COST, from: 2, isDone: s => !!s.long?.hasCrew },
@@ -97,6 +100,8 @@ const chapterOf = (state: GameState) => state.long?.chapter ?? 1;
 /** How these actions stand in this game. Those that this game never offers are left out. `buttons` are on the tile now */
 export function actionsNow(board: Board, state: GameState, ids: readonly ActionId[], buttons: readonly Move[] = [], learned: LearnId[] = []): ActionNow[] {
   return ids.flatMap(id => {
+    if (id in settlementJobs && !board.settlement) return [];
+    if (board.settlement && ['crew', 'pond', 'protect'].includes(id)) return [];
     const controls = state.store && state.water !== undefined;
     if (!controls && (id in workPrices || id === 'drain')) return [];
     if (id === 'dam' && !(board.wetLife && profiles[board.setting.id].stream)) return [];

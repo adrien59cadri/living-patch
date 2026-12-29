@@ -122,7 +122,8 @@ export function buildIndexes(loaded: LoadedPack[], language: Language = 'en'): D
     for (const id of relation.members) pushTo(relationsBySpeciesId, id, relation);
   }
 
-  const decks: Deck[] = packs.flatMap(p => p.data.decks);
+  const decks: Deck[] = packs.flatMap(p => p.data.decks.map(d =>
+    d.map_region ? { ...d, guide: d.region, region: d.map_region } : d));
   const paths = packs.flatMap(p => p.data.paths ?? []);
   /** The blocked streams that can be opened from a place: those that lead from it to another */
   const opensFrom = (id: string) => paths.flatMap(({ between, opens }) => {

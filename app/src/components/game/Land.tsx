@@ -1,3 +1,4 @@
+import { settlementJobs } from '../../lib/settlement';
 import { WaterBox } from './WaterBox';
 import { repairNews, waterPreview } from '../../lib/waterView';
 import { profiles } from '../../lib/waterBudget';
@@ -184,6 +185,17 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
     });
   }
 
+  if (state.settlement) {
+    const s = state.settlement;
+    const jobs = ['shell', 'stock', 'survey'] as const;
+    tiles.unshift({
+      key: 'settlement', lesson: 'poor_settlement', icon: '🦪', title: 'Oyster reef',
+      about: [...jobs],
+      text: s.grown + ' older · ' + s.brought + ' brought · ' + s.wild + ' wild young',
+      note: 'Shell ' + s.shell + '/3 · ' + s.independent + ' turns without a boat · ' + s.evidence + ' wild finds',
+      actions: jobs.flatMap(type => priceOf(board, state, { type }) === null ? [] : [{ label: settlementJobs[type].name, move: { type } }]),
+    });
+  }
   const { setback, strikes } = setbackOf(board, state);
   if (state.turn < strikes) {
     const risk = isExposed(board, state) ? plantsAtRisk(board, state.patch, setback) : [];
