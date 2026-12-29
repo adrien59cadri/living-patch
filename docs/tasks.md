@@ -13,6 +13,8 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 51 | [A drought that matters in the meadow](#51-a-drought-that-matters-in-the-meadow) | Design | Small | Open |
 | 52 | [One land that changes: field, meadow, thicket, wood](#52-one-land-that-changes) | Design | Medium | Open |
 | 53 | [Fish passages where they make sense](#53-fish-passages-where-they-make-sense) | Design, data | Medium | Open |
+| 54 | [Effort that can't be hoarded](#54-effort-that-cant-be-hoarded) | Rules | Medium | Waits for the player |
+| 55 | [A map with real choices](#55-a-map-with-real-choices) | Design | Medium | Waits for the player |
 | 48 | [One place, one starting point](#48-one-place-one-starting-point) | Design | Medium | After 52 |
 | 45 | [Split game.ts](#45-split-gamets) | Repo | Large | After 51 |
 
@@ -177,3 +179,55 @@ The player asked why a fish would climb a ladder to the Backyard wood. Nothing w
 - How saved games keep what they opened. `once_opened` on a path already does this for the wood
 
 **Done when** the plan has a source for each barrier and fish, and no code has changed.
+
+## 54. Effort that can't be hoarded
+
+The player saves for a big job, and once it is paid for plays "a ton of cards" in one turn. Work can't be stored for later either. **Wait for the player's yes before building.**
+
+**Measured in the player's five runs** (codes in [late game](late-game.md)): the three busiest turns hold 42% to 96% of all cards. A card costs 1.0 to 1.3 effort on average, a big job 15 to 25. The marsh ended with 81 effort unused.
+
+**The proposal, for new long games**
+1. **Keep at most 15 effort** from one turn to the next. Say so before End, when some would be lost
+2. **Jobs of 10 or more are paid over turns**, 5 a turn, one at a time. The work shows as under way
+3. **Planting a lot at once costs more**: two cards at their price, the third 1 more, the fourth 2 more, and so on
+
+**Trial, December 2026.** A simple player, "Let them come", 24 deals in each of five places, 60 turns. Outside the game's code, and jobs took effect when begun, which is kinder than the proposal.
+
+| | Species at the end, by place | Most cards in one turn, average |
+|---|---|---|
+| Today | 77 to 100 | 5 to 9 |
+| Rule 3 alone | 77 to 99 | 3 to 4 |
+| Keep 15, big jobs over turns | 77 to 101 | 5 to 10 |
+| Keep 10, big jobs over turns | 42 to 101. The meadow falls from 83 to 42 | 4 to 9 |
+| Keep 10, big jobs paid at once | 12 to 80. No big job is ever paid for | 4 to 5 |
+
+So a limit alone does not stop the big planting turns, and it only works if big jobs are paid over time. Rule 3 stops them. All three were not tried together.
+
+**Do**
+- Try all three together, with jobs that take effect only once paid for. Try real strategies too, such as planting first
+- Review every price: which jobs are big, and which would now be too cheap or too dear
+- Check daily games. They are short, so leave them as they are unless a trial says otherwise
+- Put it behind a new rules version. Games from rules 24 on keep theirs. Update the design and How to play
+
+**Done when** the trial shows no place losing more than three species on average, and no turn above five cards for the simple player.
+
+## 55. A map with real choices
+
+The player finished all five places and was "pretty much forced on the order", with no strategy. **A plan first**, then the player chooses.
+
+**Why there is no choice today**
+- Three places are open from the start, and each of the other two waits for one of two things. Most players do both on the way
+- Every place gets finished in the end, and nothing is lost by waiting
+- Helping a neighbor is only good. One patch can do all of it, for all its neighbors
+
+**Ideas to weigh.** The player has ruled out one work budget shared by all places.
+1. **One gift per finished chapter**: seed, a shared nursery, a corridor or an open stream, to one neighbor. The others wait for the next chapter. So the order and the aim matter
+2. **Places change while they wait**, one step for each place finished elsewhere, shown on the map in advance: the field grows shrubs, reed spreads in the marsh, the dam wears. A later start is different, not simply worse: a thicket has birds that a meadow lacks. Fit this with [one place, one starting point](#48-one-place-one-starting-point)
+3. **Upstream or downstream first**: what is done above changes the water and mud below, for good or bad. Needs [task 53](#53-fish-passages-where-they-make-sense)
+4. **Goals that pull apart** for the whole map: most species, fewest turns, or one traveler that reaches every place
+
+Claude suggests 1 first, then 2.
+
+**Plan** what each choice gains and gives up, two orders of play that both make sense and end differently, how it looks on a phone, and how started maps keep their rules.
+
+**Done when** the plan shows for one map at least three moments with a real choice, and no code has changed.
