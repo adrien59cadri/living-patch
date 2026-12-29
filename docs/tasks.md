@@ -23,8 +23,8 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 61 | [Tidy the documents](#61-tidy-the-documents) | Docs | Medium | Open |
 | 62 | [Smaller screens](#62-smaller-screens) | Repo | Medium | Open |
 | 64 | [Place sheets: the coast](#64-place-sheets-the-coast) | Research | Medium | Open |
-| 65 | [Place sheets: the Loire, the mountains and the north](#65-place-sheets-the-loire-the-mountains-and-the-north) | Research | Large | After 59 |
-| 66 | [Place sheets: the salmon river and one UK map](#66-place-sheets-the-salmon-river-and-one-uk-map) | Research | Medium | After 64 |
+| 65 | [Place sheets: the Loire, the mountains and the north](#65-place-sheets-the-loire-the-mountains-and-the-north) | Research | Large | Open |
+| 66 | [Place sheets: the salmon river and one UK map](#66-place-sheets-the-salmon-river-and-one-uk-map) | Research | Medium | Open |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | Later |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | Open |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | After 70 |
@@ -44,6 +44,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 93 | [Chapter 5, for the whole map](#93-chapter-5-for-the-whole-map) | Design | Medium | After 87 and 90 |
 | 94 | [Animals that need a large range](#94-animals-that-need-a-large-range) | Research | Medium | Open |
 | 95 | [Place sheets: Tybee Island and the Camargue](#95-place-sheets-tybee-island-and-the-camargue) | Research | Medium | Open |
+| 96 | [Close the gaps in Pennsylvania](#96-close-the-gaps-in-pennsylvania) | Research | Medium | Open |
 | 67 | [Bird facts from Cornell's guide](#67-bird-facts-from-cornells-guide) | Script, skill | Medium | Needs Cornell's terms |
 | 54 | [Effort that can't be hoarded](#54-effort-that-cant-be-hoarded) | Rules | Medium | Waits for the player |
 | 55 | [A map with real choices](#55-a-map-with-real-choices) | Design | Medium | Waits for the player |
@@ -217,6 +218,7 @@ The reviewer suggests 1 first, with more places than one needs to finish. See [m
 - **Fire first**: how often the Pine Barrens burned and are burned now, what returns, what is lost with too much or too little. It is our largest gap
 - Salt in the Delaware's marshes, and what a rising sea does there
 - Whether these places belong on one map: which fish, birds or water really join them
+- For the Pine Barrens, compare a site on Rancocas Creek, which runs into the Delaware, with one on the coast side. The first could join the Pennsylvania map
 - Reuse [New York Harbor](knowledge/new-york-harbor.md) and [places](places.md)
 
 **Then** put each place on its map in the app with its status ([how](maps.md#place-sheet)).
@@ -234,6 +236,8 @@ The reviewer suggests 1 first, with more places than one needs to finish. See [m
 - North: a spoil heap that goes from bare ground to meadow and wood, with years
 
 **Then** put each place on its map in the app with its status ([how](maps.md#place-sheet)).
+
+**Rivers**: name the river that drains each place, with a source, for the [watershed table](maps.md#one-map-one-watershed). Tronçais, Chartreuse and Écrins are the open ones.
 
 **Done when** six sheets are there with verdicts, and the one to build first.
 
@@ -537,8 +541,22 @@ So few species stand out, and they are the right ones. Only about a third of the
 
 **Goal.** Two ideas of the player, each filled in as a [place sheet](maps.md#place-sheet).
 
-**Tybee Island**, Georgia. Start with [NOAA](https://coast.noaa.gov/states/stories/tybee-island.html) and [Georgia Southern on sand and plants](https://digitalcommons.georgiasouthern.edu/etd/2990). Find how much sand planted dunes caught, what storms took, and what turtles need from a dune. Say what a list of species for Georgia would take.
+**Tybee Island**, Georgia. Start with [NOAA](https://coast.noaa.gov/states/stories/tybee-island.html) and [Georgia Southern on sand and plants](https://digitalcommons.georgiasouthern.edu/etd/2990). Find how much sand planted dunes caught, what storms took, and what turtles need from a dune. Say what a list of species for Georgia would take, and name one or two places up the Savannah that could share a map with it.
 
 **The Camargue.** Start with [Climate-ADAPT](https://climate-adapt.eea.europa.eu/en/metadata/case-studies/adaptive-restoration-of-the-former-saltworks-in-camargue-southern-france) and the [French Biodiversity Agency](https://www.ofb.gouv.fr/sites/default/files/2024-04/14_RESTAURATION_OF_THE_LAGOONS_AND_MARSHES_OF_CAMARGUE_SALTWORKS_OFB_ENG.pdf). Find what came back and how fast, what flamingos did, and what was lost when the sea came in. It is already on the map of France as an idea: add its state there.
 
 **Done when** both sheets are in `docs/sheets/`, and each verdict says whether the place asks a question that no other place asks.
+
+## 96. Close the gaps in Pennsylvania
+
+**Goal.** The first map is the one that everyone plays, and its [sheets](sheets/pennsylvania.md) still say what is missing. Look for it once more, with a browser where a page refused an automatic reader. **Research only.**
+
+**Find**
+- **Upper Pennypack**: a list of species for the woods of the Pennypack Trust, and how many deer there were before and after hunting began
+- **Mussel river**: which fish of the Delaware carry the young mussels, counts of young mussels, and a second bed to compare. Without them it stays an idea
+- **Mountain brook**: counts of fish after the dam was taken out. Task 75 builds on this
+- **Lower Pennypack and Meadow**: any measured result of the bank work and of the mowing comparison
+
+**Deliver** the changed sheets, new rows in `docs/knowledge/sources.md`, and the line shown on the map (`research.says`) for each place whose verdict changes. List pages that only a person can open under "For the player".
+
+**Done when** each gap has a source that was read, or says "not found" with where it was looked for.
