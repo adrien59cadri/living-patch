@@ -76,7 +76,7 @@ The player's decision (December 2026): **each map is one river that a person can
 | **The Delaware** | Mountain brook, Pine woods on Rancocas Creek, Mussel river (Schuylkill), Tinicum Marsh (Darby Creek), Second reef, Brackish marsh | Nothing. It has six | One to play |
 | **New York Harbor** | Oyster reef, and Clam bay on Long Island if bays may be neighbors | A tidal marsh of the Hudson, a street that drains to the harbor | One to play. The best home for pollution |
 | **Wading and Mullica** | Cedar swamp, Pine Barrens on the coast side | The bay at the mouth | Two researched |
-| **Élorn and the bay of Brest** | Élorn valley, and the hedge farm on the Mignonne | The dam and its lake, the salmon's spawning beds, the river mouth, the bay | One to play |
+| **Élorn and the bay of Brest** | Élorn valley, Drennec, Kérigeant and the estuary | A locally measured hedge result and distinct estuary choice | [Draft below](#élorn-and-the-bay-of-brest); Mignonne is a separate river |
 | **Leyre and Arcachon Bay** | Sore, then Graveyron | The wooded river between them, the delta, the bay | Two researched, **really joined by water** |
 | **Bay of Mont-Saint-Michel** | None yet | The Sélune above its two former dams, the Sée and the Couesnon, the salt meadows, the sandbanks with the seals. [First facts](#three-french-coasts-to-look-at) | Idea of the player, **and the best evidence so far** |
 | **Marais poitevin** | None yet | The Sèvre niortaise, wet meadows, the mudflats of the bay | Idea of the player |
@@ -197,6 +197,23 @@ Eleven places in [places in France](places-france.md), and the Camargue below. T
 | **The mountains** | Chartreuse, Vercors, Écrins | Animals that move up and down, and vultures | Dead wood, a young forest without holes, a short summer |
 
 **The Camargue** (idea of the player) would end the Rhône. Since 2011 the old salt ponds of Salin-de-Giraud are no longer pumped full of seawater, and the wall along the sea is left to give way. Salt marsh and water plants came back, while some neighbors struggled to accept it ([Climate-ADAPT](https://climate-adapt.eea.europa.eu/en/metadata/case-studies/adaptive-restoration-of-the-former-saltworks-in-camargue-southern-france)). The question it asks: hold the line, or let the sea in?
+
+### Élorn and the bay of Brest
+
+The Élorn rises in the Monts d'Arrée and reaches Landerneau [[K178](knowledge/sources.md)]. The Drennec reservoir receives the Élorn and Mougau [[K179](knowledge/sources.md)]; the Élorn estuary opens to the bay [[K182](knowledge/sources.md)]. The Mignonne joins the separate Daoulas estuary [K178], so its hedge farm is not an upstream Élorn site. The table follows the river broadly; side-land sites are not necessarily in a proven sequence.
+
+| Place | Land | What it asks that the others do not | What runs down to the next place | State |
+|---|---|---|---|---|
+| Drennec at Sizun | Reservoir and upper river | Balance stored drinking water and summer flow against a barrier to fish | Élorn water leaves the reservoir for the river below | Real dam, not a proposed removal: it supports summer flow [K179], while salmon cannot reach the upper river and Mougau [[K129](knowledge/sources.md)] |
+| Élorn valley hedges | Farm fields and hedges | Where to protect or reconnect field boundaries | Runoff within the basin can reach the Élorn; a route from a particular game field is not mapped | Playable; 37.5 km of banks and hedges were created across priority sectors, but a local biological comparison is missing [[K118](knowledge/sources.md)] |
+| Cleusdrein, Ploudiry | Wet heath and peatland | Reopen encroached ground while retaining some cover | The site is in the Élorn Natura 2000 area; its specific drainage route to another selected site is **not found** | Real candidate: 4.76 ha were reopened in 2026; no measured biological response reported [K183] |
+| Kérigeant, La Roche-Maurice | River and former mill weir | Restore passage and banks at a disused barrier | Élorn continues downstream toward Landerneau | Real candidate: a weir was removed in 2025 [K180]; post-work fish counts and measured recovery were not found |
+| Kerhamon, Plouédern | River and counting station | Monitor the fish crossing a pass rather than assume passage | The station is just upstream of Landerneau at the tidal limit [K181] | Real monitoring site, not yet a distinct playable choice; counting does not establish a journey between selected places |
+| Élorn estuary and mouth | Salt marsh, mud and eelgrass | Protect tidal habitat while dealing with pressures from land and water | Élorn estuary opens into the bay; tides move water in both directions | Real habitat inventory [K182]; a site-specific restoration comparison is **not found** |
+
+Salmon migrate up the Élorn, but the Drennec blocks access to headwaters [K129]. Kerhamon records fish passing one station [[K130](knowledge/sources.md), K181]; it does not track the same fish between these proposed patches. The map can show water connections without inventing a fish journey or assuming all farm runoff passes through a selected patch.
+
+**Recommendation:** finish Élorn before Leyre. It already has a playable patch, a documented real weir removal, an operating fish counter and an upper-river water trade-off. The Leyre draft has a real delta project and the Sore experiment, but the latter's drainage to the Petite Leyre is unconfirmed and its delta reconnection is a proposal rather than a measured result ([#284](https://github.com/adrien59cadri/living-patch/pull/284)). Neither map yet has a locally measured outcome for every choice; compare again after the missing site evidence is found.
 
 ### Three French coasts to look at
 
