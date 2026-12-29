@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { assessCommonsPhoto, commonsFileLink, commonsPhoto, fetchCommonsPhoto } from '../../lib/commons.js';
+import { assessCommonsPhoto, commonsFileLink, commonsPhoto, fetchCommonsPhoto, fetchCommonsPhotos } from '../../lib/commons.js';
 import { RequestClient } from '../../lib/request.js';
 
 const answer = {
@@ -59,5 +59,35 @@ describe('Commons photo metadata', () => {
     expect(assessCommonsPhoto({ ...photo, author: null, license: 'GFDL 1.2', license_url: null }))
       .toMatchObject({ status: 'review', reasons: ['author not supplied', expect.stringContaining('GFDL'), 'license link not supplied'] });
     expect(assessCommonsPhoto({ ...photo, license: 'CC BY-NC 4.0' }).status).toBe('review');
+  });
+
+  it('accepts public-domain and CC0 photos without a license link', () => {
+    const photo = commonsPhoto(answer)!;
+    for (const license of ['Public domain', 'CC0', 'CC0 1.0']) {
+      expect(assessCommonsPhoto({ ...photo, license, license_url: null }))
+        .toMatchObject({ status: 'ready', image: { license } });
+      expect(assessCommonsPhoto({ ...photo, license, license_url: null }))
+        .not.toHaveProperty('image.license_url');
+    }
+    expect(assessCommonsPhoto({ ...photo, license_url: null }).status).toBe('review');
+  });
+
+  it('matches batch responses through normalization and redirects, including missing and duplicate titles', async () => {
+    const client = new RequestClient();
+    const page = answer.query.pages[0];
+    const fetch = vi.spyOn(client, 'fetch').mockResolvedValue(new Response(JSON.stringify({
+      query: {
+        normalized: [{ from: 'File:old name.jpg', to: 'File:Old name.jpg' }],
+        redirects: [{ from: 'File:Old name.jpg', to: 'File:Example.jpg' }],
+        pages: [{ title: 'File:Missing.jpg', missing: true }, page],
+      },
+    })));
+    const results = await fetchCommonsPhotos([
+      '/wiki/File:old_name.jpg', '/wiki/File:Missing.jpg', '/wiki/File:Example.jpg',
+    ], client);
+    expect(results).toEqual([commonsPhoto(answer), null, commonsPhoto(answer)]);
+    const url = new URL(String(fetch.mock.calls[0][0]));
+    expect(url.searchParams.get('titles')).toBe('File:old name.jpg|File:Missing.jpg|File:Example.jpg');
+    expect(fetch).toHaveBeenCalledOnce();
   });
 });

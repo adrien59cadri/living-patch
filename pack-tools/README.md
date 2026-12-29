@@ -142,7 +142,8 @@ or an address first: `WIKIMEDIA_CONTACT=https://… npm run fetch-images -- --on
 are refused more often than a home connection.
 
 Photo authors, licenses, file pages and any explicit attribution come from the Commons API. `--credits` checks
-the current files without selecting replacement photos; `--fix-authors` limits that to missing or placeholder
+the current files in batches of up to 50 without selecting replacement photos; it reports rate-limit waits.
+Public-domain and CC0 photos do not need a license link. `--fix-authors` limits checks to missing or placeholder
 authors. Incomplete credits, unknown licenses and GFDL-only images are listed for a person, not filled by guessing.
 `fix-broken-images` remains separate: it tests existing URLs and only proposes a replacement after a confirmed
 404 or 410, whereas finding photos and checking credits are different operations.
@@ -151,7 +152,8 @@ On the current 740 taxa, all 740 have an image, 51 have a missing or placeholder
 and none has a recorded license. Conservation status is missing for 234 and French names for 241. These are counts
 of fields to review, not promises that Wikipedia or Commons has an answer for each.
 
-`npm run build` runs the same validation and stops if anything is wrong. The app never sees bad data.
+`npm run build` runs the same validation and stops if anything is wrong. The app never sees bad data. It also
+prints each pack's gzip size and warns, without failing, above 400 KB.
 
 ## Two languages
 

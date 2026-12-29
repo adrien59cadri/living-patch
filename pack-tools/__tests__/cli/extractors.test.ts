@@ -173,3 +173,73 @@ it('reviews credits in check mode without changing the saved taxon', async () =>
     fetch.mockRestore();
   }
 });
+
+it('checks 60 existing photos in batches of 50 and 10 without saving', async () => {
+  const data = { taxa: taxa(60).taxa.map((taxon, i) => ({
+    ...taxon, image: { url: `https://upload.wikimedia.org/wikipedia/commons/a/ab/Photo${i}.jpg`, author: 'Old' },
+  })) };
+  mocks.loadTaxa.mockReturnValue(data);
+  const fetch = vi.spyOn(RequestClient.prototype, 'fetch').mockImplementation(async (url) => {
+    const titles = new URL(String(url)).searchParams.get('titles')!.split('|');
+    return new Response(JSON.stringify({ query: { pages: titles.map(title => ({
+      title, imageinfo: [{
+        url: `https://upload.wikimedia.org/${title.slice(5)}`,
+        descriptionurl: `https://commons.wikimedia.org/wiki/${title}`,
+        extmetadata: { Artist: { value: 'Author' }, LicenseShortName: { value: 'Public domain' } },
+      }],
+    })).reverse() } }));
+  });
+  try {
+    expect(await images(['--credits', '--check', '--delay', '0'])).toBe(0);
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(fetch.mock.calls.map(([url]) => new URL(String(url)).searchParams.get('titles')!.split('|').length)).toEqual([50, 10]);
+    expect(mocks.saveTaxa).not.toHaveBeenCalled();
+    expect(vi.mocked(console.log).mock.calls.flat().join('\n')).toMatch(/found:\s*60/i);
+  } finally {
+    fetch.mockRestore();
+  }
+});
+
+it('distinguishes a missing Commons file from invalid and unavailable requests in a batch', async () => {
+  const data = { taxa: taxa(3).taxa.map((taxon, i) => ({
+    ...taxon, image: { url: i === 1 ? 'https://example.org/photo.jpg'
+      : `https://upload.wikimedia.org/wikipedia/commons/a/ab/Photo${i}.jpg`, author: 'Old' },
+  })) };
+  mocks.loadTaxa.mockReturnValue(data);
+  const fetch = vi.spyOn(RequestClient.prototype, 'fetch').mockResolvedValue(new Response(JSON.stringify({
+    query: { pages: [{ title: 'File:Photo0.jpg', missing: true }, {
+      title: 'File:Photo2.jpg', imageinfo: [{
+        url: 'https://upload.wikimedia.org/Photo2.jpg',
+        descriptionurl: 'https://commons.wikimedia.org/wiki/File:Photo2.jpg',
+        extmetadata: { Artist: { value: 'Author' }, LicenseShortName: { value: 'CC0' } },
+      }],
+    }] },
+  })));
+  try {
+    expect(await images(['--credits', '--check', '--delay', '0'])).toBe(1);
+    const output = vi.mocked(console.log).mock.calls.flat().join('\n');
+    expect(output).toMatch(/found:\s*1/i);
+    expect(output).toMatch(/not found:\s*1/i);
+    expect(output).toMatch(/could not ask:\s*1/i);
+    expect(mocks.saveTaxa).not.toHaveBeenCalled();
+  } finally {
+    fetch.mockRestore();
+  }
+});
+
+it('reports every file in an unavailable Commons batch without changing photos', async () => {
+  const data = { taxa: taxa(2).taxa.map((taxon, i) => ({
+    ...taxon, image: { url: `https://upload.wikimedia.org/wikipedia/commons/a/ab/Photo${i}.jpg`, author: 'Old' },
+  })) };
+  const before = structuredClone(data);
+  mocks.loadTaxa.mockReturnValue(data);
+  const fetch = vi.spyOn(RequestClient.prototype, 'fetch').mockRejectedValue(new Error('refused'));
+  try {
+    expect(await images(['--credits', '--delay', '0'])).toBe(1);
+    expect(data).toEqual(before);
+    expect(mocks.saveTaxa).not.toHaveBeenCalled();
+    expect(vi.mocked(console.log).mock.calls.flat().join('\n')).toMatch(/could not ask:\s*2/i);
+  } finally {
+    fetch.mockRestore();
+  }
+});

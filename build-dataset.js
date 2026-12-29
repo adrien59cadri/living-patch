@@ -18,6 +18,7 @@ import { register } from 'tsx/esm/api';
 register();
 const { loadDataset } = await import('./pack-tools/lib/dataset.ts');
 const { bundlePack } = await import('./pack-tools/lib/bundle.ts');
+const { measurePackSize } = await import('./pack-tools/lib/pack-size.ts');
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const outputDir = path.join(root, 'app', 'public', 'packs');
@@ -43,6 +44,7 @@ for (const { pack } of packs) {
   const bundle = bundlePack(pack, taxa, interactions);
   const json = JSON.stringify(bundle);
   fs.writeFileSync(path.join(outputDir, `${pack.metadata.id}.json`), json);
+  const size = measurePackSize(pack.metadata.id, json);
 
   const { data } = bundle;
   manifest.push({
@@ -53,7 +55,8 @@ for (const { pack } of packs) {
     interactionCount: data.interactions.length,
     relationsCount: data.relations.length,
   });
-  console.log(`✓ ${pack.metadata.id}: ${data.occurrences.length} species, ${data.interactions.length} interactions, ${data.decks.length} deck(s)`);
+  console.log(`✓ ${pack.metadata.id}: ${data.occurrences.length} species, ${data.interactions.length} interactions, ${data.decks.length} deck(s), ${(size.bytes / 1000).toFixed(1)} KB gzip`);
+  if (size.warning) console.warn(`⚠ ${size.warning}`);
 }
 fs.writeFileSync(path.join(outputDir, 'manifest.json'), JSON.stringify(manifest, null, 2));
 

@@ -16,7 +16,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import chalk from 'chalk';
 import { scrapeCommonsImage } from '../lib/wikipedia-scraper.js';
-import { assessCommonsPhoto, commonsFileLink, fetchCommonsPhoto } from '../lib/commons.js';
+import { assessCommonsPhoto, commonsFileLink, fetchCommonsPhoto, fetchCommonsPhotos, type CommonsPhoto } from '../lib/commons.js';
 import { RateLimiter } from '../lib/rate-limiter.js';
 import { RequestClient, sitePause } from '../lib/request.js';
 import { createCheckpoint } from '../lib/checkpoint.js';
@@ -138,7 +138,10 @@ export async function main(cliArgs = args): Promise<number> {
 
   // Initialize rate limiter
   const rateLimiter = new RateLimiter(requestDelay);
-  const client = new RequestClient({ readCache: true, writeCache: !checkMode, fresh, pause: sitePause, retryNetwork: true });
+  const client = new RequestClient({
+    readCache: true, writeCache: !checkMode, fresh, pause: sitePause, retryNetwork: true,
+    onRetry: (host, status, waitMs) => console.log(`\n${host} answered ${status}; waiting ${waitMs / 1000}s before retrying.`),
+  });
 
   // Track results
   let successfulImages = 0;
@@ -148,9 +151,36 @@ export async function main(cliArgs = args): Promise<number> {
   const skippedSpecies: string[] = [];
   let alreadyHadImages = 0;
   const checkpoint = createCheckpoint(() => saveTaxa(taxaFile));
+  const creditResults = new Map<number, CommonsPhoto | null | Error>();
 
   // Process each species
   for (let i = 0; i < speciesToProcess.length; i++) {
+    if (credits && i % 50 === 0) {
+      creditResults.clear();
+      const links: string[] = [];
+      const indexes: number[] = [];
+      for (let j = i; j < Math.min(i + 50, speciesToProcess.length); j++) {
+        const candidate = speciesToProcess[j];
+        if (!candidate.image?.url || (!candidate.latin_name && !candidate.common_name)
+          || (fixAuthors && !hasBadAuthor(candidate.image.author))) continue;
+        try {
+          links.push(commonsFileLink(candidate.image.url));
+          indexes.push(j);
+        } catch (error) {
+          creditResults.set(j, error instanceof Error ? error : new Error(String(error)));
+        }
+      }
+      if (links.length) {
+        console.log(`Checking Commons credits for ${links.length} files...`);
+        try {
+          const photos = await rateLimiter.execute(() => fetchCommonsPhotos(links, client));
+          indexes.forEach((index, offset) => creditResults.set(index, photos[offset]));
+        } catch (error) {
+          const failure = error instanceof Error ? error : new Error(String(error));
+          indexes.forEach(index => creditResults.set(index, failure));
+        }
+      }
+    }
     const species = speciesToProcess[i];
     const progress = `[${i + 1}/${speciesToProcess.length}]`;
 
@@ -185,9 +215,17 @@ export async function main(cliArgs = args): Promise<number> {
       const action = checkMode ? 'Checking' : 'Searching';
       process.stdout.write(`${chalk.cyan(progress)} ${action} for ${resolveCommonName(species.common_name)}... `);
 
-      const imageData = await rateLimiter.execute(() => (credits || fixAuthors) && species.image?.url
-        ? fetchCommonsPhoto(commonsFileLink(species.image.url), client)
-        : scrapeCommonsImage(species.latin_name, resolveCommonName(species.common_name), client));
+      let imageData: CommonsPhoto | null;
+      if (credits) {
+        const result = creditResults.get(i);
+        if (result === undefined) throw new Error(`No Commons result for ${species.id}`);
+        if (result instanceof Error) throw result;
+        imageData = result;
+      } else {
+        imageData = await rateLimiter.execute(() => fixAuthors && species.image?.url
+          ? fetchCommonsPhoto(commonsFileLink(species.image.url), client)
+          : scrapeCommonsImage(species.latin_name, resolveCommonName(species.common_name), client));
+      }
 
       if (imageData) {
         const assessment = assessCommonsPhoto(imageData);

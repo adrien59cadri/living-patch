@@ -20,6 +20,7 @@ type Options = {
   pause?: (hostname: string) => number;
   attempts?: number;
   retryNetwork?: boolean;
+  onRetry?: (hostname: string, status: number, waitMs: number) => void;
 };
 
 type CachedResponse = { time: number; status: number; headers: [string, string][]; body: string };
@@ -38,6 +39,7 @@ export class RequestClient {
       pause: options.pause ?? (() => 0),
       attempts: options.attempts ?? 5,
       retryNetwork: options.retryNetwork ?? false,
+      onRetry: options.onRetry ?? (() => {}),
     };
   }
 
@@ -98,6 +100,7 @@ export class RequestClient {
             : retryAfter ? Date.parse(retryAfter) - Date.now() : 0;
           const waitMs = asked > 0 ? asked : 5000 * attempt;
           if (waitMs > 120_000) throw new Error(`${host} asked to retry after ${waitMs / 1000} seconds; run again later`);
+          this.options.onRetry(host, response.status, waitMs);
           await delay(waitMs);
           continue;
         }

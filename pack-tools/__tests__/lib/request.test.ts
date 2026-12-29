@@ -59,13 +59,15 @@ describe('shared requests', () => {
 
   it('waits for retry-after and distinguishes an exhausted rate limit', async () => {
     vi.useFakeTimers();
+    const onRetry = vi.fn();
     const fetch = vi.fn()
       .mockResolvedValueOnce(new Response('', { status: 429, headers: { 'retry-after': '3' } }))
       .mockResolvedValueOnce(new Response('ok'));
     vi.stubGlobal('fetch', fetch);
-    const result = new RequestClient().fetch('https://example.test/a');
+    const result = new RequestClient({ onRetry }).fetch('https://example.test/a');
     await vi.advanceTimersByTimeAsync(2999);
     expect(fetch).toHaveBeenCalledTimes(1);
+    expect(onRetry).toHaveBeenCalledWith('example.test', 429, 3000);
     await vi.advanceTimersByTimeAsync(1);
     expect((await result).status).toBe(200);
   });
