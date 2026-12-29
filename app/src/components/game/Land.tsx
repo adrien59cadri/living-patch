@@ -1,12 +1,14 @@
+import { WaterBox } from './WaterBox';
+import { repairNews, waterPreview } from '../../lib/waterView';
 import { profiles } from '../../lib/waterBudget';
 import { useState } from 'react';
 import { MEADOW, POND, WATER } from '../../lib/water';
 import { GAPS, GIRDLED_FALLS_AFTER, LIGHT } from '../../lib/light';
 import { GROWTH, THICKET, VOLES_HOLD } from '../../lib/growth';
-import { forecastWater, closesNext, crownsCloseNext, leftInShade, treeToCut, hurtByMowing, leftShaded, seedlingEaters, MOST_SEEDS, SEED_COST, THRIVING_AT, canHelp, fromWhere, BEAVERS_DAM, HEDGE_KINDS, hedgeOf, isHeldByPlants, biteOf, damBuilders, likesDryGround, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, firstToLeave, risksOf, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, raisable, raisedNext, NURSERY_GROWS, RAISE_SCARCEST, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, isOver, CHAPTER_POND_COST, RUNAWAY_BITE, wantBox, damKeepers, comersOf, neighborOf, hasFawnHunter, isLasting, isMixed, plantKinds, MIX_KINDS } from '../../lib/game';
+import { closesNext, crownsCloseNext, leftInShade, treeToCut, hurtByMowing, leftShaded, seedlingEaters, MOST_SEEDS, SEED_COST, THRIVING_AT, canHelp, fromWhere, BEAVERS_DAM, HEDGE_KINDS, hedgeOf, isHeldByPlants, biteOf, damBuilders, likesDryGround, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, firstToLeave, risksOf, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, raisable, raisedNext, NURSERY_GROWS, RAISE_SCARCEST, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, isOver, CHAPTER_POND_COST, RUNAWAY_BITE, wantBox, damKeepers, comersOf, neighborOf, hasFawnHunter, isLasting, isMixed, plantKinds, MIX_KINDS } from '../../lib/game';
 import { learnText, learnedIn, stillToLearn } from '../../lib/tree';
 import type { LearnId, WorldMove } from '../../lib/tree';
-import { ACTIONS, WORLD_ACTIONS, actionsNow } from '../../lib/actions';
+import { WORLD_ACTIONS, actionsNow } from '../../lib/actions';
 import type { ActionId } from '../../lib/actions';
 import { ActionList } from './ActionList';
 import { ACTION_STYLE } from './actionStyle';
@@ -192,7 +194,8 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
     const isHeld = isHeldByPlants(board, state.patch, setback.id);
     const canHold = (setback.id === 'flood' || byHedges) && holders(board, [...state.patch, ...state.row, ...state.deck]).length >= enough;
     const first = isExposed(board, state) && !(state.store && ['dam_break', 'dry_year', 'drought'].includes(setback.id)) ? firstToLeave(board, state, setback) : [];
-    const note = state.isProtected && isLasting(board) ? 'What you built lasts for good'
+    const wear = state.store && setback.id === 'dam_break';
+    const note = wear ? repairNews(board, state) : state.isProtected && isLasting(board) ? 'What you built lasts for good'
       : setback.id === 'blight' && risk.length > 0 ? `${blightNote(board, state, risk)}${isLasting(board) ? `. Plant mix: ${plantKinds(board, state.patch)} of ${MIX_KINDS} kinds` : ''}`
       : setback.id === 'blight' && isMixed(board, state.patch) ? 'Your mix of plants slows it'
       : !canHold ? undefined : isHeld ? (byHedges ? `Your hedges will hold the ${setback.id === 'drought' ? 'water' : 'soil'}` : 'Your living bank will hold') : `${living}: ${holding} of ${enough} ${kinds}`;
@@ -203,7 +206,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       icon: setback.icon,
       title: `${setback.name} ${inTurns(strikes)}`,
       note: [note, first.length > 0 && `First to leave: ${names(board, first)}`].filter(Boolean).join('. ') || undefined,
-      text: state.isProtected || isHeld ? 'You are ready for it' : setback.id === 'blight' && isMixed(board, state.patch) ? 'It will take only half of one plant' : risk.length > 0 ? `At risk: ${names(board, risk)}` : `It ${setback.does}`,
+      text: wear ? 'The dam may start leaking or get lower.' : state.isProtected || isHeld ? 'You are ready for it' : setback.id === 'blight' && isMixed(board, state.patch) ? 'It will take only half of one plant' : risk.length > 0 ? `At risk: ${names(board, risk)}` : `It ${setback.does}`,
       takes: risk,
       actions: setback.protect && priceOf(board, state, { type: 'protect' }) !== null ? [{ label: isLasting(board) ? `${setback.protect.label}, for good` : setback.protect.label, move: { type: 'protect' } }] : undefined,
     });
@@ -223,24 +226,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
     });
   }
   const builders = damBuilders(board, state);
-  const flow = forecastWater(board, state);
-  if (state.store && flow) {
-    const jobs = ['mend', 'build', 'drain', 'outlet', 'close'] as const;
-    const sky = flow.sky === 'wet' ? 'Rain' : flow.sky === 'dry' ? 'Dry' : 'Steady';
-    tiles.unshift({
-      key: 'water', lesson: state.water !== undefined ? 'dam' : 'drought', icon: '💧',
-      title: `Water · ${state.store.stored} stored`,
-      text: `${sky} · Next ${flow.next.stored} of ${flow.limit}`,
-      note: flow.next.empty === 1 ? 'Soil empty. One more empty turn can cost wet plants.'
-        : flow.next.empty === 2 ? 'Second empty turn. Wet plants need protection.'
-        : state.store.leak ? 'The dam leaks' : undefined,
-      urgent: flow.next.empty === 2 || !!state.store.leak,
-      actions: jobs.flatMap(type => {
-        const { name } = ACTIONS[type];
-        return priceOf(board, state, { type }) === null ? [] : [{ label: typeof name === 'string' ? name : name(board), move: { type } }];
-      }),
-    });
-  } else if (state.water !== undefined) {
+  if (!state.store && state.water !== undefined) {
     const { water } = state;
     // What this place is about, so it comes before the rest
     tiles.unshift({
@@ -467,8 +453,9 @@ export function Land({ board, state, onMove, only, isConnected = false, world = 
   const isForAll = (id: ActionId) => (WORLD_ACTIONS as ActionId[]).includes(id);
   return (
     // A new turn starts the row over, so what is urgent is never swiped out of sight
-    <section key={state.turn} aria-label="Look after the land">
-      <div className={single ? 'grid' : '-mx-4 flex snap-x gap-1.5 overflow-x-auto px-4 pb-1'}>
+    <section aria-label="Look after the land">
+      {state.store && (!only || only.includes('water')) && <WaterBox key={board.seed} {...{ board, state, onMove }} />}
+      <div key={state.turn} className={single ? 'grid' : '-mx-4 flex snap-x gap-1.5 overflow-x-auto px-4 pb-1'}>
       {tiles.map(({ key, lesson, about = [], species, icon, title, text, note, takes = [], urgent, actions = [], picker }) => {
         const leaving = dependOn(board, state, takes).length;
         const impact = leaving > 0 ? `${leaving} animal${leaving === 1 ? '' : 's'} would leave with ${takes.length === 1 ? 'it' : 'them'}` : null;
@@ -508,14 +495,16 @@ export function Land({ board, state, onMove, only, isConnected = false, world = 
             <div className="mt-auto flex flex-col gap-1 pt-1.5">
               {actions.map(action => {
                 const price = priceOf(board, state, action.move) ?? 0;
+                const preview = waterPreview(board, state, action.move);
                 return (
                   <button
                     key={action.label}
                     onClick={() => onMove(action.move)}
                     disabled={!canDo(board, state, action.move)}
-                    aria-label={`${action.label} for ${price} effort. ${title}. ${text}${impact ? `. ${impact}` : ''}`}
+                    aria-label={`${preview ? preview.result + '. ' + preview.numbers + '. ' : ''}${action.label} for ${price} effort. ${title}. ${text}${impact ? `. ${impact}` : ''}`}
                     className={`${ACTION_STYLE} w-full py-2`}
                   >
+                    {preview && <>{preview.result}<span className="block text-xs font-normal">{preview.numbers}</span></>}
                     {action.label} · {price}
                   </button>
                 );

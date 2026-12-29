@@ -23,7 +23,7 @@ import { ACTION_STYLE } from '../components/game/actionStyle';
 
 const PARTS = [
   ['goal', 'The goal'], ['modes', 'Ways to play'], ['turn', 'A turn'], ['species', 'Bringing species in'], ['cards', 'Your cards'], ['wishes', 'Wishes'],
-  ['numbers', 'How the land lives'], ['trouble', 'Trouble and answers'], ['points', 'Points'], ['real', 'What is real'],
+  ['numbers', 'How the land lives'], ['water', 'Water'], ['trouble', 'Trouble and answers'], ['points', 'Points'], ['real', 'What is real'],
 ] as const;
 type PartId = (typeof PARTS)[number][0];
 
@@ -80,7 +80,6 @@ export default function HowToPlayPage() {
 
       <Part id="modes">
         <p>In the optional Valley without us trial, start a new Let them come game at the Beaver pond. After chapter four, Step back over six turns or longer. Leave one group for follow-up. Thriving plants, variety and a planted wet margin resist weeds. After the last payment, keep weeds out for ten turns without pulling any or losing a species. A setback restarts the count.</p>
-        <p>In the Weather and dams trial, mend before a dry spell, build to hold rain or open the outlet to keep a marsh. Water moves at End.</p>
         <p>In the optional oyster trial, survey before choosing which reef keeps the boat. Both need 16 oysters after year 11. Only the switch in Settings is saved.</p>
         <p>
           <strong>Single patches</strong> are played for their own sake: Today's patch, Practice and the Long game. <strong>Your world</strong> is the
@@ -234,6 +233,12 @@ export default function HowToPlayPage() {
           <li><strong>Without hunters, some run wild.</strong> A few plant eaters multiply when nothing here hunts them. From {RUNAWAY_AT} on they strip {RUNAWAY_BITE} of a plant a turn, down to the last, and then starve. One hunter is enough.</li>
           <li><strong>Losses spread.</strong> When a species goes, whatever had nothing else to live on goes with it.</li>
         </List>
+      </Part>
+
+      <Part id="water">
+        <p>In Long and Let them come, tap the weather row for this turn and the next two. The blue box shows what the land holds now. Rain and incoming water fill it. Evaporation and water running out empty it. Tap How this works for the sum.</p>
+        <p>Water moves at End turn. Check each job’s forecast before paying. A hollow fills from new water and empties last. A creek dam gives the banks extra room. The tide keeps the marsh wet.</p>
+        <p>Empty soil slows growth. A second empty turn can cost wet plants. Look for their names in the warning. Graphs shows the water level and the limit by turn.</p>
       </Part>
 
       <Part id="trouble">

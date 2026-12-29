@@ -87,6 +87,6 @@ it('replays water with the corresponding counts and records the dry year', () =>
   const ends: Move[] = Array(38).fill({ type: 'end' });
   const board = longGameIn(pond, species, symbiosis, 'long-77777')!;
   const past = historyOf(board, ends).snapshots;
-  expect(past[0].water).toEqual({ level: board.startWater, events: [] });
+  expect(past[0].water).toMatchObject({ level: 4, limit: 4, events: [] });
   expect(past.some(s => s.water?.events.includes('Dry year began'))).toBe(true);
 });
