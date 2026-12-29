@@ -35,7 +35,7 @@ async function main(number) {
   api('-X', 'PUT', `${REPO}/pulls/${number}/merge`, '-f', 'merge_method=merge', '-f', `sha=${sha}`);
   console.log(`Merged #${number} at ${sha.slice(0, 7)}`);
   read('git', ['fetch', '-q', 'origin', 'main']);
-  read('git', ['merge', '-q', '--ff-only', 'origin/main']);
+  read('git', ['merge', '-q', '--no-edit', 'origin/main']);
   if (read('git', ['branch', '--show-current']) !== 'main') read('git', ['push', '-q']);
 }
 
