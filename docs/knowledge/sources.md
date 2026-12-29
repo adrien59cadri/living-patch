@@ -159,6 +159,8 @@ Grades are explained in the [README](README.md). **Read** says what we based it 
 | K169 | Riverfront North Partnership 2024, [Pennypack bank project](https://riverfrontnorth.org/trail-closures-at-pennypack-on-the-delaware/) | Project partner describes waste-containing bank, planned jetties and planting; not post-work monitoring | C | Full page |
 | K170 | CDM Smith, [Cramer Hill Waterfront Park](https://www.cdmsmith.com/en/projects/breathing-new-life-into-the-delaware-river-shoreline) | Project engineer describes waste redistribution, capping and shoreline stabilization, not a comparative ecological outcome | C | Full page |
 | K171 | US EPA, [Housatonic upper half-mile cleanup](https://www.epa.gov/ge-housatonic/housatonic-river-12-mile-removal-ge-pittsfieldhousatonic-river-site) | Contaminated sediment and bank soil excavated, riverbed rebuilt and monitoring required; different contamination from Pennypack | C | Overview |
+| K172 | Philadelphia Water Department, [Delaware watershed](https://water.phila.gov/watersheds/delaware/) | Basin and city waterfront overview; no site-scale animal movement | C | Full page |
+| K173 | Delaware River Waterfront Corporation 2014, [Washington Avenue Pier](https://www.delawareriverwaterfront.com/what-we-build/project-updates/2014/08/15/washington-avenue-pier-now-open-on-the-waterfront) | Opening account describes tidal planting and public access, not ecological monitoring | C | Full page |
 
 Wetland ratings of plants (`wetland_rating`) are the National Wetland Plant List's for the Eastern Mountains and Piedmont, read from [USDA PLANTS](https://plants.usda.gov/) in December 2026. 11 plants of the Eastern Pennsylvania guide have none.
 

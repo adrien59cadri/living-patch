@@ -527,7 +527,7 @@ So few species stand out, and they are the right ones. Only about a third of the
 **Goal.** The player's decision: [one map for each river](maps.md#one-map-one-watershed), as big as Pennypack Creek or a bay. Find out which river drains each place, and what each map still lacks. **Research only.**
 
 **Do, one map after another, each in its own pull request**
-1. **The Delaware**: check the draft, as for [Pennypack](maps.md#pennypack-creek-from-the-preserve-to-the-mouth), which is done
+1. **Done**: [Pennypack Creek](maps.md#pennypack-creek-from-the-preserve-to-the-mouth) and [the Delaware at Philadelphia](maps.md#the-delaware-at-philadelphia)
 2. **Leyre and Arcachon Bay**, then **Élorn and the bay of Brest**: list the places from the springs to the sea. Look for real sites where someone restored something. Say which of the two makes the better map
 3. **New York Harbor**: a tidal marsh of the Hudson, and a street that drains to the harbor
 4. **The rest of France**: which river drains Tronçais, Étang de Beaumont, the forest of the Grande Chartreuse, Lac Labarre, Die's forest and Pinchonvalles? Which one valley is the best start in the mountains?
