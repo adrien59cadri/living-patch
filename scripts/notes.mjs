@@ -1,20 +1,30 @@
-// Wait for notes from Claude in the comments of our pull requests, so that nobody has to copy them by hand.
+// Wait for the reviewer's notes in the comments of our pull requests, so that nobody has to copy them by hand.
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 
 const REPO = 'adrien59cadri/living-patch';
-const MARK = '**For Copilot**';
+/** Notes begin with "**For the laptop**". Any other name counts too, as in older notes, but not what goes the other way */
+const MARK = /^\*\*For (?!the (?:player|reviewer)\b)[^*\n]+\*\*/;
 const EVERY_MINUTES = 3;
 const DAY = 24 * 60 * 60 * 1000;
 
 /** Anyone can comment on a public repository, so only marked comments by its owner count. */
 export function notesIn(comments, since) {
   return comments
-    .filter(c => c.user?.login === REPO.split('/')[0] && c.body.startsWith(MARK) && c.created_at > since)
+    .filter(c => c.user?.login === REPO.split('/')[0] && MARK.test(c.body) && c.created_at > since)
     .sort((a, b) => a.created_at.localeCompare(b.created_at))
     .map(c => ({ at: c.created_at, url: c.html_url, text: c.body }));
+}
+
+/** The time of the newest note read so far. Its file had another name before, and must not be forgotten */
+function lastSeen(file) {
+  if (existsSync(file)) return readFileSync(file, 'utf8').trim();
+  const older = readdirSync(dirname(file)).find(name => name.endsWith('notes-seen'));
+  if (older) return readFileSync(join(dirname(file), older), 'utf8').trim();
+  return new Date(Date.now() - DAY).toISOString().replace(/\.\d+/, '');
 }
 
 async function fetchNotes(since) {
@@ -34,8 +44,8 @@ async function main() {
   const { values } = parseArgs({ options: { wait: { type: 'string', default: '0' } } });
   const minutes = Number(values.wait);
   if (!(minutes >= 0)) throw new Error('--wait needs a number of minutes');
-  const seenFile = execFileSync('git', ['rev-parse', '--git-path', 'claude-notes-seen'], { encoding: 'utf8' }).trim();
-  const since = existsSync(seenFile) ? readFileSync(seenFile, 'utf8').trim() : new Date(Date.now() - DAY).toISOString().replace(/\.\d+/, '');
+  const seenFile = execFileSync('git', ['rev-parse', '--git-path', 'laptop-notes-seen'], { encoding: 'utf8' }).trim();
+  const since = lastSeen(seenFile);
   const end = Date.now() + minutes * 60_000;
   for (;;) {
     let problem;

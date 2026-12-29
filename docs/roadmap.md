@@ -6,15 +6,15 @@ December 2026. What comes next, and what is still open. All maps are on [one pag
 
 ## Next
 
-Work that takes many tokens goes to Codex by default: research, large refactors with a clear check, many records or files. Claude keeps what is small and needs a decision about the game, writes the tasks and reviews them. Rule changes go one at a time, as each touches the same few files. A row can be done side by side.
+Work that takes many tokens goes to the laptop by default: research, large refactors with a clear check, many records or files. The reviewer keeps what is small and needs a decision about the game, writes the tasks and reviews them. Rule changes go one at a time, as each touches the same few files. A row can be done side by side.
 
-| | Claude | Codex |
+| | Reviewer | Laptop |
 |---|---|---|
 | **Now** | Review the open plans, and ask the player the [map questions](maps.md#decisions-for-the-player) | Finish tasks 51 and 52, then the place sheets in the [queue](tasks.md) |
 | **Then** | Bring the [maps](maps.md) up to date from the sheets | Test whether the order matters (60), then the cleanup (61, 45, 62) |
 | **After** | Choose the next place with the player | Build it with the [guide and deck tasks](#species-packs-for-future-places) |
 
-Claude reviews gameplay with the player before choosing the next design. Codex can continue independent work in [queue order](tasks.md) during review. Before starting a change to shared rules, check open PRs and agree who owns the affected files.
+The reviewer reviews gameplay with the player before choosing the next design. The laptop can continue independent work in [queue order](tasks.md) during review. Before starting a change to shared rules, check open PRs and agree who owns the affected files.
 
 ### Playtest questions
 
@@ -24,14 +24,14 @@ New places go straight on the map as [in development](places.md). The oyster ree
 2. Can a pond player predict the habitat after End, name what will leave and tell when they can repair a dam? Check the top bar with the box closed before tuning any rules.
 3. **Make one late decision worth weighing.** In the [Step back audit](https://github.com/adrien59cadri/living-patch/pull/181), care earned the achievement on 11 of 12 seeds and points on 10. Yet only 4 of 480 care turns after chapter four offered two affordable actions among planting, pulling, paying, dam work and nursery construction. That count includes turns after success. It cannot tell us whether players cared about either option.
 
-   Have Codex export chapter-five replay links from the audit for seeds `long-p3001!valley1` and `long-p3004!valley1`. Claude can then try both with the player. Care won on the first and stalled on the second. Try a paper version where the next payment competes with preparing a vulnerable wet margin. Ask when the player would defer payment and why. Before adding another rule, compare turns **before success**, repeated offers, spare effort and losses against the same 12 seeds. Keep the one monitoring group and leave the trial optional during review.
+   Have the laptop export chapter-five replay links from the audit for seeds `long-p3001!valley1` and `long-p3004!valley1`. The reviewer can then try both with the player. Care won on the first and stalled on the second. Try a paper version where the next payment competes with preparing a vulnerable wet margin. Ask when the player would defer payment and why. Before adding another rule, compare turns **before success**, repeated offers, spare effort and losses against the same 12 seeds. Keep the one monitoring group and leave the trial optional during review.
 4. **Test moving a map between devices.** Use [Copy map](https://github.com/adrien59cadri/living-patch/pull/179) on one device and preview it on another with a different region already in progress. Check a disabled pack, conflicting difficulty and an older saved patch. A refusal should identify the first problem and leave both regions intact. For a valid transfer, compare the next turn, stream connections and lessons, then undo and check the original map. Keep a small, versioned example in the replay tests.
 
 ## Maintenance and coordination
 
-These priorities run alongside the table above. They are proposals until Claude adds a scoped task to the queue.
+These priorities run alongside the table above. They are proposals until the reviewer adds a scoped task to the queue.
 
-| Priority | Claude | Codex | Ready for review when |
+| Priority | Reviewer | Laptop | Ready for review when |
 |---|---|---|---|
 | **P0 · Documentation** | Decide which plans still guide the game and which belong in the archive. | Move completed tasks out of the active queue, repair references and remove duplicated instructions. | A reader can find the next task, current rules and historical decisions without reconciling conflicting lists. |
 | **P1 · Simulation code** | Pick the next responsibility after the [herd extraction](https://github.com/adrien59cadri/living-patch/pull/170) and identify behavior that must stay fixed. | Move one responsibility per PR, keeping turn order and the public API stable. | The [fixed games](simulation.md#fixed-games) pass without refreshing them, the same `SAMPLES=1` audit matches byte for byte, and the PR reports runtime and save compatibility. |
@@ -44,7 +44,7 @@ These priorities run alongside the table above. They are proposals until Claude 
 
 **After the [game split](tasks.md#45-split-gamets).** Consider dealing, dependencies and losses, scoring and daily goal generation in that order. Keep turn coordination in `game.ts`. Put changes to outcomes in separate rule PRs with a replay decision.
 
-**Handoff for each place.** Claude opens the [guide and deck tasks](#species-packs-for-future-places). Codex returns the guide changes, evidence gaps and affected decks for review before connecting the place to the map. Claude reviews the playable result and decides whether to expand it.
+**Handoff for each place.** The reviewer opens the [guide and deck tasks](#species-packs-for-future-places). The laptop returns the guide changes, evidence gaps and affected decks for review before connecting the place to the map. The reviewer reviews the playable result and decides whether to expand it.
 
 ## On trial
 

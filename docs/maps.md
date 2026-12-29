@@ -128,7 +128,7 @@ Fill this in for each place, in one page per region: `docs/sheets/<region>.md`. 
 
 Nobody builds on these before an answer.
 
-| | Question | Claude recommends |
+| | Question | Recommended |
 |---|---|---|
 | 1 | Finish a map after about six of ten places, or only after all? | Six. Then the order is a choice, and the rest is a bonus |
 | 2 | One gift per finished chapter, to one neighbor? | Yes |

@@ -75,7 +75,7 @@ Python 3, one Random(seed) per run for seeds 0 through 999, reset for each row. 
 
 The [trial comparison](https://github.com/adrien59cadri/living-patch/pull/175) saw losses rise from 113 to 134 in Let them come (+19%) and 43 to 91 in Long (+112%). This test measures exposure only. I expect smaller increases with a sound pond because a single dry turn from full keeps pond fit. Long still risks repeated losses, especially in a six-turn drought. A persistent leak more than triples time below normal. Mend **before** rain, close the outlet, and delay open-water species if the preview crosses below Marsh. A full pond cannot survive six dry turns intact by repairs alone. Offer shore plants and show which residents will leave. In woods and fields expect slower growth before outright losses.
 
-Before shipping, compare losses per land and mode on matched deals and equal turns with the same player policy. Include an idle run and a forecast-aware run. Stop for review above a quarter more losses in any land, or any increase from zero. Check old fixed games unchanged. Claude should first review the local fit boundaries, especially the six-turn drought and the price of losing a hollow.
+Before shipping, compare losses per land and mode on matched deals and equal turns with the same player policy. Include an idle run and a forecast-aware run. Stop for review above a quarter more losses in any land, or any increase from zero. Check old fixed games unchanged. The reviewer should first check the local fit boundaries, especially the six-turn drought and the price of losing a hollow.
 
 ---
 
