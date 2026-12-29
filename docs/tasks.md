@@ -26,7 +26,8 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 66 | [Place sheets: the salmon river and one UK map](#66-place-sheets-the-salmon-river-and-one-uk-map) | Research | Medium | After 64 |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | Later |
 | 70 | [Photo licenses and one shared way to ask](#70-photo-licenses-and-one-shared-way-to-ask) | Script, data | Medium | Open |
-| 67 | [Bird facts from Cornell's guide](#67-bird-facts-from-cornells-guide) | Script, skill | Medium | After 70, needs Cornell's terms |
+| 71 | [Species facts from open datasets](#71-species-facts-from-open-datasets) | Script, data | Medium | Open |
+| 67 | [Bird facts from Cornell's guide](#67-bird-facts-from-cornells-guide) | Script, skill | Medium | After 71, needs Cornell's terms |
 | 54 | [Effort that can't be hoarded](#54-effort-that-cant-be-hoarded) | Rules | Medium | Waits for the player |
 | 55 | [A map with real choices](#55-a-map-with-real-choices) | Design | Medium | Waits for the player |
 
@@ -380,7 +381,7 @@ Claude suggests 1 first, with more places than one needs to finish. See [maps](m
 - "Eats ants" is a group, not a species. Mark such links as inferred, as in the guides today
 - Add the steps to the [species research skill](../.claude/skills/species-research/SKILL.md), not as a second skill
 
-**Also compare an open source.** [Global Biotic Interactions](https://www.globalbioticinteractions.org/) collects who eats whom, and is made to be read by scripts. Check its license, and what it knows about ten of our birds. If it covers most of them, build that first.
+**First see what [open datasets](#71-species-facts-from-open-datasets) already give.** This task may then be needed only for nest places and behavior.
 
 **Watch out**: `check:online` cannot open Cornell's pages to check a quote. Plan how a person confirms it.
 
@@ -441,3 +442,40 @@ So few species stand out, and they are the right ones. Only about a third of the
 **Then build** the one that the player picks, in the web and the Land view. The cards stay as they are, and the mark uses their words. Points and pillars keep their rules. If the mark counts something else than a pillar does, make the difference clear or propose one meaning for both. A change of points needs a new rules number and the player's yes.
 
 **Done when** the pictures are in the pull request with a recommendation, and the player has chosen. Building is a second pull request.
+
+## 71. Species facts from open datasets
+
+**Goal.** From the player: use public datasets as another source, with scripts wherever possible. They suggest what our data lacks, and a person or an agent decides.
+
+**Tried in December 2026**
+
+| Dataset | What it gives | License | Tried on our species | Verdict |
+|---|---|---|---|---|
+| [EltonTraits 1.0](https://doi.org/10.6084/m9.figshare.3559887.v1) | Share of each food in the diet of birds and mammals, and where birds feed: ground, bushes, canopy, water | CC0 | 204 of 232 found. Most of the rest have a newer scientific name. 3 MB | **First.** Checks `diet`, and shows gaps in food links |
+| [HOSTS](https://data.nhm.ac.uk/dataset/hosts), Natural History Museum | Which plants caterpillars eat, 140,485 records | CC0 | 18 of 22 butterflies and moths found. It agrees with 39 of our links and has 115 more | **First.** Has an API |
+| [Global Biotic Interactions](https://www.globalbioticinteractions.org/data) | Who eats, pollinates or lives on whom, collected from many datasets | CC0 for the [collected files](https://zenodo.org/records/14640564). Credit each original dataset | 58 of 60 animals found. It agrees with 193 of our 411 links and has 913 more, some of them odd | **Second.** API for a few species, or a file of 3 GB |
+| [Avian Diet Database](https://pmc.ncbi.nlm.nih.gov/articles/PMC8490446/) | Amounts of each food by study, season and place, mostly North American birds | To check | Not tried | **Second** |
+| [AVONET](https://doi.org/10.6084/m9.figshare.16586228) | Habitat, food group and body size of all birds | None given on the download page | Not tried. 22 MB | To check |
+| [eBird state summaries](https://www.birds.cornell.edu/home/us-state-level-conservation-data-summaries/), Cornell | How much of a bird's population a state holds, by season | [Own terms](https://ebird.org/about/products-access-terms-of-use): limits on number of species and on passing the data on | The page refuses scripts. The player can download the file | Ask Cornell first, as our repository is public |
+| [Kaggle bird dataset](https://www.kaggle.com/datasets/samuelayman/bird-dataset) | 950 photos with boxes around the birds, to train a computer | Apache 2.0 | Looked at its file list | **No.** No facts about species |
+| [Virginia Tech's list](https://guides.lib.vt.edu/BIOL4404/Datasets) | Links to eBird, BirdLife, Avibase and re3data | | Read | Use re3data to look for more |
+
+**Look for more** where our data is thin, one good dataset for each: pollinators and their flowers, fish, amphibians and reptiles, seeds that animals spread, and French species. Add a row for each, also for those that are no use.
+
+**Build**
+- One command, `npm run data:suggest -- <dataset> [--deck <id>]`, with a small reader for each dataset. EltonTraits and HOSTS first
+- It downloads politely, or reads a file that the player has downloaded: `--file <path>`. Large files stay in `pack-tools/.cache` and never go into git. Keep the version, date, license and a checksum of each
+- Match by scientific name, with a short list of old and new names. Say which species were not found
+- Its answer is a list to review, never a change to the data: **agrees**, **new link**, **says otherwise** and **missing here**. Each with the dataset, its version and the original study
+- Sort by use: first animals with no food in their place, then those with only one
+- Steps for the review go into the [species research skill](../.claude/skills/species-research/SKILL.md). No new skill
+
+**Rules**
+- **A record is a lead, not yet a link.** A dataset may say that a hawk eats a mouse because of one stomach a century ago, in another country. Check that it is usual, and true in our region
+- A new link still needs a source that says it. Prefer the original study with a quote. If only the dataset has it, propose how to record that, and wait for an answer
+- No access around a login or a refusal. A person may download a file that the terms allow
+- **New links can change old deals and saved games.** They come in later pull requests of their own, by place, with the replay check
+
+**Large files.** The player offers to download them and to let an agent on their computer read them. The 3 GB file is the only one that needs this. Everything above can be done without it.
+
+**Done when** both first datasets run from one command, the pull request shows the 30 most useful suggestions for the five places with a verdict on each, and no pack or `taxa.json` has changed.
