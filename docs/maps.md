@@ -84,7 +84,7 @@ The player's decision (December 2026): **each map is one river that a person can
 | **Adour** | Marsh of Saint-Vincent-de-Paul | Upstream, and the mouth | One researched |
 | **Small Basque rivers** | Rhune–Choldocogagna | A river valley, the mouth | One researched |
 | **Loire at Beaugency** | Sandbanks | Side arms, wet woods | One researched |
-| **Cher or Sologne** | Tronçais, Étang de Beaumont | Which river drains each | Two researched |
+| **Marmande and Sologne, Tronçais** | Tronçais forest and ponds | Confirm forest patch drainage; Beaumont's outlet remains unverified | [Draft below](#marmande-and-sologne-at-tronçais); one forest candidate researched |
 | **Drôme, Isère or Guiers** | Vercors, Écrins, Chartreuse | Confirm drainage of each forest and lake | [Guiers Mort draft below](#guiers-mort-a-first-mountain-valley); separate basins |
 | **Camargue** | The old salt ponds | Upstream on the lower Rhône | Idea |
 | **Savannah** | Tybee Island | Upstream. We have no species list for Georgia | Idea |
@@ -259,6 +259,19 @@ The Guiers Mort rises at Saint-Pierre-de-Chartreuse, passes Saint-Laurent-du-Pon
 Water flows down the named river. The park reports improved passage after barrier removal, but the account gives no tracked fish moving among these proposed sites; do not infer one. Local species, distinct choices and outcomes need checking before any place is built.
 
 **Recommendation for the first mountain valley:** start with the Guiers Mort. It has a named headwater-to-confluence river and several documented actions alongside the Chartreuse forest choice, even though the forest's own drainage is still unverified. The [Die forest](sheets/france-inland.md#vercors) has an explicit management agreement and baseline, but the drainage of its Vassieux site is not established; [Lac Labarre](sheets/france-inland.md#écrins) has a grazed-wetland intervention but its outlet is also unconfirmed. Keep all three as separate candidates, not connected mountain places.
+
+### Marmande and Sologne at Tronçais
+
+The Marmande crosses the Tronçais area and joins the Cher; the Sologne is a tributary of the Marmande [[K192](knowledge/sources.md)]. This Sologne is a river at Tronçais, **not** evidence that Étang de Beaumont in the Sologne region drains to it. The forest includes more than one valley, so the water route of the selected old-oak reserve still needs verification. The pond rows are different branches, not a proven upstream order.
+
+| Place | Land | What it asks that the others do not | What runs down to the next place | State |
+|---|---|---|---|---|
+| Tronçais oak forest | Old managed woodland and reserves | Retain old and dead trees or harvest timber | The wider area drains through the Marmande and Sologne toward the Cher; the selected reserve's route is **not found** [K192] | Researched analogue; the [forest manager](https://www.onf.fr/foret-exception/troncais-foret-dexception/+/8c6::troncais-foret-dexception-une-chenaie-prestigieuse-au-coeur-du-territoire.html) describes old stands, not a treatment comparison |
+| Étang de Pirot | Dammed pond on the Marmande | Manage a retained fishing pond while considering its river connection | Marmande continues toward the Cher [K192]; the pond was built on it [[K193](knowledge/sources.md)] | Real candidate and stocked fishery, not a documented restoration comparison |
+| Étang de Tronçais | Dammed pond on the Sologne | Another pond-versus-running-water choice; may duplicate Pirot | Sologne joins the Marmande [K192]; the pond was created by damming it [[K194](knowledge/sources.md)] | Real candidate, not yet a distinct playable place; fish use and restoration results need checking |
+| Marmande–Cher confluence | River confluence | Protect the joining reach rather than work only in the forest | Marmande enters the Cher [K192] | Real river connection, but a specific local restoration and distinct choice were **not found** |
+
+Water connects these branches to the Cher; neither pond is evidence that fish or birds traveled between the proposed patches. A tracked journey was **not found** in the geography or fishing accounts checked. Keep the two ponds as alternatives until a distinct choice and local outcomes are found. Beaumont's receiving river remains **not found** in the [site manager's account](https://www.cen-centrevaldeloire.org/les-actions-du-conservatoire/le-reseau-de-sites-preserves/les-sites-du-loir-et-cher/letang-de-beaumont/) and [inland sheet](sheets/france-inland.md#sologne-and-tronçais).
 
 ### Three French coasts to look at
 
