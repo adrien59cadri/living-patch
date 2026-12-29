@@ -165,6 +165,12 @@ Grades are explained in the [README](README.md). **Read** says what we based it 
 | K175 | Conservatoire du littoral, [Malprat delta project](https://www.conservatoire-du-littoral.fr/186-restauration-hydraulique-et-recomposition-littorale-dans-le-delta-de-la-leyre.htm) | Project proposal for water controls and gradual reconnection; no measured outcome | C | Full page |
 | K176 | Commune de Sore, [Plata marsh](https://www.sore.fr/le-village/histoire-et-patrimoine/marais-du-plata) | Municipal site account of marsh, river corridor and management; no treatment comparison | C | Full page |
 | K177 | Parc naturel régional des Landes de Gascogne, [Leyre 2026 maintenance](https://www.parc-landes-de-gascogne.fr/comprendre/nos-actualites/leyre-etat-du-cours-d-eau-saison-2026) | Park account of storm-fallen trees and maintenance works; not a biological comparison | C | Full page |
+| K178 | Syndicat de bassin de l'Élorn, [watersheds](https://bassin-elorn.fr/le-syndicat/territoire-de-competences/) | Names the Élorn headwaters and distinguishes the Mignonne basin | C | Full page |
+| K179 | Syndicat de bassin de l'Élorn, [Drennec dam](https://bassin-elorn.fr/nos-missions/lac-du-drennec/barrage-du-drennec/) | Dam history, reservoir inputs and summer releases; no comparison of dam alternatives | C | Full page |
+| K180 | Syndicat de bassin de l'Élorn, [Kérigeant works](https://bassin-elorn.fr/la-continuite-ecologique-de-lelorn-restauree-a-kerigeant/) | Reports removal of a former mill weir; no post-work fish counts | C | Full page |
+| K181 | AAPPMA de l'Élorn, [Kerhamon station](https://www.elorn-aappma.fr/laappma/station-de-comptage-kerhamon/) | Location, counting method and monitoring purpose; not individual tracking between sites | C | Full page |
+| K182 | AgriMap, [Élorn estuary inventory](https://agri-map.fr/zone-protegee/estuaire-de-l-39-elorn-znieff-i/) | Reproduces an INPN habitat inventory, including salt marsh and eelgrass; not a restoration outcome | C | Inventory description |
+| K183 | Syndicat de bassin de l'Élorn, [Cleusdrein reopening](https://bassin-elorn.fr/natura-2000-reouverture-de-5ha-de-landes-et-tourbieres/) | Reports clearing wet heath and peatland in 2026; no measured biological response | C | Full page |
 
 Wetland ratings of plants (`wetland_rating`) are the National Wetland Plant List's for the Eastern Mountains and Piedmont, read from [USDA PLANTS](https://plants.usda.gov/) in December 2026. 11 plants of the Eastern Pennsylvania guide have none.
 
