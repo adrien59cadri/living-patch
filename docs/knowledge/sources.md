@@ -171,6 +171,12 @@ Grades are explained in the [README](README.md). **Read** says what we based it 
 | K181 | AAPPMA de l'Élorn, [Kerhamon station](https://www.elorn-aappma.fr/laappma/station-de-comptage-kerhamon/) | Location, counting method and monitoring purpose; not individual tracking between sites | C | Full page |
 | K182 | AgriMap, [Élorn estuary inventory](https://agri-map.fr/zone-protegee/estuaire-de-l-39-elorn-znieff-i/) | Reproduces an INPN habitat inventory, including salt marsh and eelgrass; not a restoration outcome | C | Inventory description |
 | K183 | Syndicat de bassin de l'Élorn, [Cleusdrein reopening](https://bassin-elorn.fr/natura-2000-reouverture-de-5ha-de-landes-et-tourbieres/) | Reports clearing wet heath and peatland in 2026; no measured biological response | C | Full page |
+| K184 | Hudson River National Estuarine Research Reserve, [Piermont shoreline pilot](https://hrnerr.org/conserving-restoring-tidal-hudson/) | Reports past erosion and a 2022 stabilization pilot; not a post-treatment comparison | C | Piermont section |
+| K185 | Hudson River Park Trust, [Gansevoort habitat](https://hudsonriverpark.org/the-park/parks-river-project/science/habitat-restoration/gansevoort-habitat-enhancement-project/) | Reports a planted marsh and habitat structures with monitoring; no results compared on this page | C | Full page |
+| K186 | Gowanus Canal Conservancy, [Sponge Park](https://gowanuscanalconservancy.org/spongepark/) | Local organization describes the completed street-end rain garden and its purpose; no measured runoff comparison | C | Full page |
+| K187 | Gowanus Remediation Team, [canal cleanup](https://gowanussuperfund.com/) | Project status and canal-to-Gowanus Bay connection; cleanup is not ecological recovery | C | Project overview |
+| K188 | Billion Oyster Project, [2025 monitoring overview](https://www.billionoysterproject.org/media/reports/nyc-oyster-monitoring-report-2025) | Site estimates and harbor-wide monitoring; wild recruitment does not yet outweigh mortality | C | Overview and abstract |
+| K189 | University of Idaho, [Gowanus Canal case study](https://www.uidaho.online/sustainability/casestudies/case_study-brooklyn%27s_gowanus_canal.html) | Reprints a 2011 EPA fact sheet describing the canal's connection to Upper New York Bay | C | Site description |
 
 Wetland ratings of plants (`wetland_rating`) are the National Wetland Plant List's for the Eastern Mountains and Piedmont, read from [USDA PLANTS](https://plants.usda.gov/) in December 2026. 11 plants of the Eastern Pennsylvania guide have none.
 
