@@ -35,8 +35,10 @@ export class RateLimiter {
    * @returns Result of the function
    */
   async execute<T>(fn: () => Promise<T>): Promise<T> {
-    const result = await fn();
-    await this.waitForNextRequest();
-    return result;
+    try {
+      return await fn();
+    } finally {
+      await this.waitForNextRequest();
+    }
   }
 }

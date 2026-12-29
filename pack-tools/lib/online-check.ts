@@ -32,8 +32,9 @@ export function wordsOf(html: string): string {
 }
 
 /** Some sites answer a script with a line such as "Request unsuccessful" instead of the page, and call it a success */
-export const isBlocked = (text: string) =>
-  normalise(text).length < 150 || (text.length < 3000 && /incapsula|captcha|access denied|are you a robot|enable javascript/i.test(text));
+export const isBlockMessage = (text: string) =>
+  text.length < 3000 && /incapsula|captcha|access denied|are you a robot|enable javascript/i.test(text);
+export const isBlocked = (text: string) => normalise(text).length < 150 || isBlockMessage(text);
 
 /** Is the quote there, word for word? An ellipsis stands for words left out. */
 export function hasQuote(page: string, quote: string): boolean {
@@ -78,7 +79,15 @@ export const NAMES_LOOKED_AT: Record<string, string> = {
   ...Object.fromEntries(['Acris gryllus dorsalis', 'Puma concolor cougar'].map(name => [name, 'a subspecies'])),
 };
 
-export interface Finding { level: 'error' | 'warning'; text: string }
+export interface Finding { level: 'error' | 'warning' | 'unavailable'; text: string }
+
+export function summarizeFindings(findings: Finding[]) {
+  return {
+    wrong: findings.filter(f => f.level === 'error').length,
+    review: findings.filter(f => f.level === 'warning').length,
+    unavailable: findings.filter(f => f.level === 'unavailable').length,
+  };
+}
 
 export function judgeName(taxon: Pick<Taxon, 'id' | 'latin_name'> & Partial<Pick<Taxon, 'form'>>, match: GbifMatch): Finding | null {
   const at = `${taxon.id} "${taxon.latin_name}"`;

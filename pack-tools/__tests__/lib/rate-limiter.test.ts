@@ -88,5 +88,18 @@ describe('Rate Limiter', () => {
 
       expect(result).toEqual(testValue);
     });
+
+    it('waits after a failed request and preserves the error', async () => {
+      const limiter = new RateLimiter(100);
+      const finished = vi.fn();
+      const promise = limiter.execute(async () => { throw new Error('refused'); }).catch(error => {
+        finished(error.message);
+      });
+      await vi.advanceTimersByTimeAsync(99);
+      expect(finished).not.toHaveBeenCalled();
+      await vi.advanceTimersByTimeAsync(1);
+      await promise;
+      expect(finished).toHaveBeenCalledWith('refused');
+    });
   });
 });

@@ -7,6 +7,7 @@
 
 import { load } from 'cheerio';
 import { delay } from './rate-limiter.js';
+import { isBlockMessage, wordsOf } from './online-check.js';
 
 interface ScrapedImage {
   url: string;
@@ -51,7 +52,7 @@ const MAX_TRIES = 5;
  * Fetches a page, and waits as long as Wikipedia asks when it wants fewer requests.
  * Without this, a refusal would look the same as a species without a page.
  */
-async function fetchPolitely(url: string): Promise<Response> {
+export async function fetchPolitely(url: string): Promise<Response> {
   for (let attempt = 1; ; attempt++) {
     const response = await fetch(url, {
       headers: { 'User-Agent': userAgent() },
@@ -110,21 +111,14 @@ export function pageNames(latinName: string | null | undefined, commonName: stri
  * @returns HTML content or null if page not found
  */
 export async function fetchWikipediaPage(speciesName: string): Promise<string | null> {
-  try {
-    const title = speciesNameToWikiTitle(speciesName);
-    const url = `https://en.wikipedia.org/wiki/${encodeURIComponent(title)}`;
-    
-    const response = await fetchPolitely(url);
-
-    if (!response.ok) {
-      return null;
-    }
-
-    return await response.text();
-  } catch (error) {
-    console.error(`Error fetching Wikipedia page for "${speciesName}":`, error);
-    return null;
-  }
+  const title = speciesNameToWikiTitle(speciesName);
+  const url = `https://en.wikipedia.org/wiki/${encodeURIComponent(title)}`;
+  const response = await fetchPolitely(url);
+  if (response.status === 404 || response.status === 410) return null;
+  if (!response.ok) throw new Error(`Wikipedia answered ${response.status} for "${speciesName}"`);
+  const html = await response.text();
+  if (isBlockMessage(wordsOf(html))) throw new Error(`Wikipedia blocked the request for "${speciesName}"`);
+  return html;
 }
 
 /**
@@ -156,8 +150,7 @@ export function extractImageLink(html: string): string | null {
     
     return link || null;
   } catch (error) {
-    console.error('Error extracting image link from HTML:', error);
-    return null;
+    throw new Error(`Error extracting image link: ${error instanceof Error ? error.message : String(error)}`);
   }
 }
 
@@ -173,11 +166,11 @@ export async function fetchFilePageAndExtractData(fileLink: string): Promise<Scr
     
     const response = await fetchPolitely(fileUrl);
 
-    if (!response.ok) {
-      return null;
-    }
+    if (response.status === 404 || response.status === 410) return null;
+    if (!response.ok) throw new Error(`Wikipedia answered ${response.status} for "${fileLink}"`);
 
     const html = await response.text();
+    if (isBlockMessage(wordsOf(html))) throw new Error('Wikipedia blocked the file page request');
     const $ = load(html);
 
     // Extract image URL from the file page
@@ -305,8 +298,7 @@ export async function fetchFilePageAndExtractData(fileLink: string): Promise<Scr
       author,
     };
   } catch (error) {
-    console.error(`Error fetching file page "${fileLink}":`, error);
-    return null;
+    throw new Error(`Error fetching file page "${fileLink}": ${error instanceof Error ? error.message : String(error)}`);
   }
 }
 
@@ -367,8 +359,7 @@ export function extractConservationStatus(html: string): ConservationStatus | nu
 
     return null;
   } catch (error) {
-    console.error('Error extracting conservation status:', error);
-    return null;
+    throw new Error(`Error extracting conservation status: ${error instanceof Error ? error.message : String(error)}`);
   }
 }
 
@@ -383,14 +374,10 @@ export async function scrapeConservationStatus(
   const namesToTry = pageNames(latinName, commonName);
 
   for (const name of namesToTry) {
-    try {
-      const pageHtml = await fetchWikipediaPage(name);
-      if (!pageHtml) continue;
-      const status = extractConservationStatus(pageHtml);
-      if (status) return status;
-    } catch (error) {
-      console.error(`Error scraping conservation status for "${name}":`, error);
-    }
+    const pageHtml = await fetchWikipediaPage(name);
+    if (!pageHtml) continue;
+    const status = extractConservationStatus(pageHtml);
+    if (status) return status;
   }
   return null;
 }
@@ -409,29 +396,15 @@ export async function scrapeSpeciesImage(
   const namesToTry = pageNames(latinName, commonName);
 
   for (const name of namesToTry) {
-    try {
-      const pageHtml = await fetchWikipediaPage(name);
-
-      if (!pageHtml) {
-        continue;
-      }
-
-      const fileLink = extractImageLink(pageHtml);
-
-      if (!fileLink) {
-        continue;
-      }
-
-      const imageData = await fetchFilePageAndExtractData(fileLink);
-
-      if (imageData) {
-        const title = speciesNameToWikiTitle(name);
-        imageData.source_url = `https://en.wikipedia.org/wiki/${encodeURIComponent(title)}`;
-        return imageData;
-      }
-    } catch (error) {
-      console.error(`Error scraping image for "${name}":`, error);
-      continue;
+    const pageHtml = await fetchWikipediaPage(name);
+    if (!pageHtml) continue;
+    const fileLink = extractImageLink(pageHtml);
+    if (!fileLink) continue;
+    const imageData = await fetchFilePageAndExtractData(fileLink);
+    if (imageData) {
+      const title = speciesNameToWikiTitle(name);
+      imageData.source_url = `https://en.wikipedia.org/wiki/${encodeURIComponent(title)}`;
+      return imageData;
     }
   }
 

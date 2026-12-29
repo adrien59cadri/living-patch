@@ -13,9 +13,11 @@
  */
 
 import path from 'path';
+import { fileURLToPath } from 'url';
 import chalk from 'chalk';
 import { scrapeSpeciesImage } from '../lib/wikipedia-scraper.js';
 import { RateLimiter } from '../lib/rate-limiter.js';
+import { createCheckpoint } from '../lib/checkpoint.js';
 import { TAXA_PATH, loadTaxa, resolveCommonName, saveTaxa } from '../lib/taxa-file.js';
 
 const args = process.argv.slice(2);
@@ -86,11 +88,11 @@ function parseArgs(cliArgs: string[]): {
 /**
  * Main function
  */
-async function main() {
-  const parsed = parseArgs(args);
+export async function main(cliArgs = args): Promise<number> {
+  const parsed = parseArgs(cliArgs);
 
   if (!parsed) {
-    process.exit(1);
+    return 1;
   }
 
   const { delay: requestDelay, maxSpecies, onlyMissing, fixAuthors, checkMode } = parsed;
@@ -122,9 +124,11 @@ async function main() {
 
   // Track results
   let successfulImages = 0;
-  let failedSpecies: string[] = [];
-  let skippedSpecies: string[] = [];
+  const missingSpecies: string[] = [];
+  const unavailableSpecies: string[] = [];
+  const skippedSpecies: string[] = [];
   let alreadyHadImages = 0;
+  const checkpoint = createCheckpoint(() => saveTaxa(taxaFile));
 
   // Process each species
   for (let i = 0; i < speciesToProcess.length; i++) {
@@ -144,13 +148,6 @@ async function main() {
       continue;
     }
 
-    // In check mode, skip species without images (they're already present)
-    if (checkMode && species.image?.url) {
-      console.log(`${chalk.gray(progress)} ${chalk.gray('✓')} Has image: ${resolveCommonName(species.common_name)}`);
-      alreadyHadImages++;
-      continue;
-    }
-
     // Skip if no names to search with
     if (!species.latin_name && !species.common_name) {
       console.log(`${chalk.yellow(progress)} ${chalk.gray('⊘')} Skipped: ${species.id} (no names)`);
@@ -158,6 +155,7 @@ async function main() {
       continue;
     }
 
+    let changed = false;
     try {
       const action = checkMode ? 'Checking' : 'Searching';
       process.stdout.write(`${chalk.cyan(progress)} ${action} for ${resolveCommonName(species.common_name)}... `);
@@ -175,45 +173,47 @@ async function main() {
             author: imageData.author,
             ...(imageData.source_url ? { source_url: imageData.source_url } : {}),
           };
+          changed = true;
         }
         successfulImages++;
       } else {
         console.log(chalk.yellow('✗ Not found'));
-        failedSpecies.push(species.id);
+        missingSpecies.push(species.id);
       }
     } catch (error) {
       console.log(chalk.red('✗ Error'));
       console.error(chalk.red(`  Error: ${error instanceof Error ? error.message : String(error)}`));
-      failedSpecies.push(species.id);
+      unavailableSpecies.push(species.id);
     }
+    if (changed) checkpoint.changed();
   }
 
+  checkpoint.flush();
   console.log();
   console.log(chalk.bold('Summary:'));
-  console.log(`${chalk.green('✓ Newly fetched:')} ${successfulImages}/${speciesToProcess.length - alreadyHadImages}`);
+  console.log(`${chalk.green('✓ Found:')} ${successfulImages}`);
   if (alreadyHadImages > 0) {
     console.log(`${chalk.blue('→ Already had images:')} ${alreadyHadImages}/${speciesToProcess.length}`);
   }
-  console.log(`${chalk.yellow('✗ Failed:')} ${failedSpecies.length}/${speciesToProcess.length - alreadyHadImages}`);
+  console.log(`${chalk.yellow('✗ Not found:')} ${missingSpecies.length}`);
+  console.log(`${chalk.red('? Could not ask:')} ${unavailableSpecies.length}`);
   console.log(`${chalk.gray('⊘ Skipped:')} ${skippedSpecies.length}/${speciesToProcess.length}`);
 
   // In check mode, don't write back to file
   if (checkMode) {
     console.log();
     console.log(chalk.green('✓ Check complete (no modifications):'));
-    console.log(`  ${chalk.cyan(successfulImages)} images verified`);
+    console.log(`  ${chalk.cyan(successfulImages)} images found`);
     if (alreadyHadImages > 0) {
       console.log(`  ${chalk.blue(alreadyHadImages)} species with images skipped (already complete)`);
     }
-    if (failedSpecies.length > 0) {
-      console.log(`  ${chalk.yellow(failedSpecies.length)} species missing images`);
+    if (missingSpecies.length > 0) {
+      console.log(`  ${chalk.yellow(missingSpecies.length)} species missing images`);
     }
-    process.exit(0);
+    return unavailableSpecies.length > 0 ? 1 : 0;
   }
 
-  // Write modified pack back to original file
-  try {
-    saveTaxa(taxaFile);
+  if (successfulImages > 0) {
     console.log();
     console.log(chalk.green('✓ Pack updated with images:'));
     console.log(`  ${path.relative(process.cwd(), TAXA_PATH)}`);
@@ -221,17 +221,15 @@ async function main() {
     if (onlyMissing && alreadyHadImages > 0) {
       console.log(`  ${chalk.blue(alreadyHadImages)} species already had images (skipped)`);
     }
-    process.exit(0);
-  } catch (error) {
-    console.error(chalk.red('❌ Error writing pack file:'));
-    console.error(chalk.gray(error instanceof Error ? error.message : String(error)));
-    process.exit(1);
   }
+  return unavailableSpecies.length > 0 ? 1 : 0;
 }
 
 // Run main
-main().catch(error => {
-  console.error(chalk.red('❌ Unexpected error:'));
-  console.error(chalk.gray(error instanceof Error ? error.message : String(error)));
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().then(code => { process.exitCode = code; }).catch(error => {
+    console.error(chalk.red('❌ Unexpected error:'));
+    console.error(chalk.gray(error instanceof Error ? error.message : String(error)));
+    process.exitCode = 1;
+  });
+}

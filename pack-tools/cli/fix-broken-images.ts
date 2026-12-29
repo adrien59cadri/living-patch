@@ -12,9 +12,11 @@
  */
 
 import path from 'path';
+import { fileURLToPath } from 'url';
 import chalk from 'chalk';
 import { scrapeSpeciesImage } from '../lib/wikipedia-scraper.js';
 import { RateLimiter } from '../lib/rate-limiter.js';
+import { createCheckpoint } from '../lib/checkpoint.js';
 import { TAXA_PATH, loadTaxa, resolveCommonName, saveTaxa } from '../lib/taxa-file.js';
 
 const args = process.argv.slice(2);
@@ -48,29 +50,35 @@ function parseArgs(cliArgs: string[]): {
   return { delay, checkMode };
 }
 
-async function checkUrl(url: string): Promise<boolean> {
+export async function checkUrl(url: string): Promise<{ status: 'found' } | { status: 'missing' } | { status: 'unavailable'; reason: string }> {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
   try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 10000);
-
     const res = await fetch(url, {
       method: 'HEAD',
       redirect: 'follow',
       signal: controller.signal,
     });
 
+    if (res.status >= 200 && res.status < 400) return { status: 'found' };
+    if (res.status === 404 || res.status === 410) return { status: 'missing' };
+    return { status: 'unavailable', reason: `HTTP ${res.status}` };
+  } catch (error) {
+    return { status: 'unavailable', reason: error instanceof Error ? error.message : String(error) };
+  } finally {
     clearTimeout(timeout);
-    return res.status >= 200 && res.status < 400;
-  } catch {
-    return false;
   }
 }
 
-async function main() {
-  const parsed = parseArgs(args);
+export function imageToSave(image: { url: string; author: string; source_url?: string }) {
+  return { url: image.url, author: image.author, ...(image.source_url ? { source_url: image.source_url } : {}) };
+}
+
+export async function main(cliArgs = args): Promise<number> {
+  const parsed = parseArgs(cliArgs);
 
   if (!parsed) {
-    process.exit(1);
+    return 1;
   }
 
   const { delay: requestDelay, checkMode } = parsed;
@@ -90,6 +98,7 @@ async function main() {
   const brokenSpecies: typeof allSpecies = [];
   const missingSpecies: typeof allSpecies = [];
   const validSpecies: typeof allSpecies = [];
+  const unavailableSpecies: typeof allSpecies = [];
 
   for (let i = 0; i < allSpecies.length; i++) {
     const species = allSpecies[i];
@@ -102,17 +111,20 @@ async function main() {
     }
 
     process.stdout.write(`${chalk.cyan(progress)} Checking: ${resolveCommonName(species.common_name)}... `);
-    const isValid = await checkUrl(species.image.url);
+    const result = await checkUrl(species.image.url);
 
-    if (isValid) {
+    if (result.status === 'found') {
       console.log(chalk.green('✓ OK'));
       validSpecies.push(species);
-    } else {
+    } else if (result.status === 'missing') {
       console.log(chalk.red('✗ Broken'));
       brokenSpecies.push(species);
+    } else {
+      console.log(chalk.yellow(`? Could not check: ${result.reason}`));
+      unavailableSpecies.push(species);
     }
 
-    await new Promise(resolve => setTimeout(resolve, 100));
+    await new Promise(resolve => setTimeout(resolve, requestDelay));
   }
 
   console.log();
@@ -120,13 +132,18 @@ async function main() {
   console.log(`${chalk.green('✓ Valid:')} ${validSpecies.length}/${allSpecies.length}`);
   console.log(`${chalk.red('✗ Broken:')} ${brokenSpecies.length}/${allSpecies.length}`);
   console.log(`${chalk.yellow('⊘ Missing:')} ${missingSpecies.length}/${allSpecies.length}`);
+  console.log(`${chalk.yellow('? Could not check:')} ${unavailableSpecies.length}/${allSpecies.length}`);
 
   const toFix = [...brokenSpecies, ...missingSpecies];
 
   if (toFix.length === 0) {
     console.log();
+    if (unavailableSpecies.length > 0) {
+      console.error(chalk.yellow('Some images could not be checked. Run again later.'));
+      return 1;
+    }
     console.log(chalk.green('✓ All images are valid!'));
-    process.exit(0);
+    return 0;
   }
 
   console.log();
@@ -142,7 +159,9 @@ async function main() {
   const rateLimiter = new RateLimiter(requestDelay);
 
   let fixedCount = 0;
-  let failedCount = 0;
+  let missingCount = 0;
+  let unavailableCount = 0;
+  const checkpoint = createCheckpoint(() => saveTaxa(taxaFile));
 
   for (let i = 0; i < toFix.length; i++) {
     const species = toFix[i];
@@ -153,6 +172,7 @@ async function main() {
       continue;
     }
 
+    let changed = false;
     try {
       process.stdout.write(`${chalk.cyan(progress)} Fetching for ${resolveCommonName(species.common_name)}... `);
 
@@ -163,54 +183,51 @@ async function main() {
       if (imageData) {
         console.log(chalk.green('✓ Found'));
         if (!checkMode) {
-          species.image = {
-            url: imageData.url,
-            author: imageData.author,
-          };
+          species.image = imageToSave(imageData);
+          changed = true;
         }
         fixedCount++;
       } else {
         console.log(chalk.yellow('✗ Not found on Wikipedia'));
-        failedCount++;
+        missingCount++;
       }
     } catch (error) {
       console.log(chalk.red('✗ Error'));
       console.error(chalk.red(`  Error: ${error instanceof Error ? error.message : String(error)}`));
-      failedCount++;
+      unavailableCount++;
     }
+    if (changed) checkpoint.changed();
   }
 
+  checkpoint.flush();
   console.log();
   console.log(chalk.bold('Fix Summary:'));
-  console.log(`${chalk.green('✓ Fixed:')} ${fixedCount}/${toFix.length}`);
-  console.log(`${chalk.red('✗ Unable to fix:')} ${failedCount}/${toFix.length}`);
+  console.log(`${chalk.green('✓ Found:')} ${fixedCount}`);
+  console.log(`${chalk.yellow('✗ Not found:')} ${missingCount}`);
+  console.log(`${chalk.red('? Could not ask:')} ${unavailableCount + unavailableSpecies.length}`);
 
   if (checkMode) {
     console.log();
     console.log(chalk.yellow('ℹ Check complete (no modifications made)'));
-    process.exit(0);
+    return unavailableSpecies.length + unavailableCount > 0 ? 1 : 0;
   }
 
-  // Write modified pack back
-  try {
-    saveTaxa(taxaFile);
+  if (fixedCount > 0) {
     console.log();
     console.log(chalk.green('✓ Pack updated with fresh images:'));
     console.log(`  ${path.relative(process.cwd(), TAXA_PATH)}`);
     console.log(`  ${chalk.green(fixedCount)} broken/missing images replaced`);
-    if (failedCount > 0) {
-      console.log(`  ${chalk.yellow(failedCount)} species still need manual images`);
+    if (missingCount > 0) {
+      console.log(`  ${chalk.yellow(missingCount)} species still need manual images`);
     }
-    process.exit(0);
-  } catch (error) {
-    console.error(chalk.red('❌ Error writing pack file:'));
-    console.error(chalk.gray(error instanceof Error ? error.message : String(error)));
-    process.exit(1);
   }
+  return unavailableSpecies.length + unavailableCount > 0 ? 1 : 0;
 }
 
-main().catch(error => {
-  console.error(chalk.red('❌ Unexpected error:'));
-  console.error(chalk.gray(error instanceof Error ? error.message : String(error)));
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().then(code => { process.exitCode = code; }).catch(error => {
+    console.error(chalk.red('❌ Unexpected error:'));
+    console.error(chalk.gray(error instanceof Error ? error.message : String(error)));
+    process.exitCode = 1;
+  });
+}
