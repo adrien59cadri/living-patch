@@ -14,7 +14,7 @@ Under the [knowledge base grades](README.md#grades), treat first-hand field obse
 
 ### 1. Élorn valley — fish passage and spawning habitat
 
-The [River Chew project](https://www.mossy.earth/projects/spawning-tributary-restoration) in England describes two separate obstacles. Weirs can prevent access to spawning reaches. Sediment from the banks can cover the gravel even where fish can swim through. The team reports a March 2026 survey of spawning nests, invertebrates and river condition. The [management plan, p. 4](https://mossyearth.cdn.prismic.io/mossyearth/7ec9d377-06f6-400f-abfd-f26e014f9893_River+Chew+Spawning+Tributary+Restoration+Management+Plan.docx.pdf#page=4) calls for repeated corridor surveys and volunteer monitoring. A survey date alone tells us nothing about an increase in spawning.
+The [River Chew project](https://www.mossy.earth/projects/spawning-tributary-restoration) in England describes two separate obstacles. Weirs can prevent access to spawning reaches. Sediment from the banks can cover the gravel even where fish can swim through. The team reports a March 2026 survey of spawning nests, invertebrates and river condition. The [management plan, p. 4](https://mossyearth.cdn.prismic.io/mossyearth/7ec9d377-06f6-400f-abfd-f26e014f9893_River+Chew+Spawning+Tributary+Restoration+Management+Plan.docx.pdf#page=4) calls for repeated corridor surveys and volunteer monitoring. The [final report](#what-they-published) has numbers for insects and mud, not for spawning.
 
 **Game proposal.** Let fish pass an opened barrier. In a reach vulnerable to runoff, use the existing hedge and clean-gravel rules to decide whether the next generation can establish. Show the player which condition is missing. Test four cases by crossing open or blocked passage with clean or silted gravel. Count locally produced young separately from arrivals. Keep this a scenario test until there is local evidence for the species and river.
 
@@ -49,6 +49,20 @@ The [Slovak flooded-forest update](https://www.mossy.earth/projects/restoring-we
 ### A missing sighting can change the story
 
 In the [Cromarty seagrass trial, PDF p. 25](https://mossyearth.cdn.prismic.io/mossyearth/aSCPT2GnmrmGqH_H_CromartySeascape_SeagrassRestorationTrialsFinalReport.pdf#page=25), observers could see no unsupported transplants at either site two weeks after planting. A later visit found two shoots at Clachnaharry West. Most plants may still have been lost. For the Life List, show **last observed** and preserve older records when a species goes unseen. For a monitoring mission, let players revisit a site before declaring a loss.
+
+## What they published
+
+From their [list of publications](https://www.mossy.earth/science/open-rewilding), read in December 2026 in the copies on their own site.
+
+| Paper | Who | What it found | Use for us |
+|---|---|---|---|
+| Final report on two brooks of the River Chew, England, 2026 [[K197](sources.md)] | Bristol Avon Rivers Trust, paid by Mossy Earth | Brushwood banks and wood in the water. Families of insects and other small animals that count for the score went from 13 to 22 in one brook and from 17 to 21 in the other, in two years. One sample a year in each, and no brook left alone to compare. Two fish nests in winter 2024–25, and floods stopped the next count | **The best one for the Élorn and the Pennypack.** Mud and insects answer in a year or two. Nothing yet on fish |
+| Tree seedlings on hard crusted soil, Benin, 2026, not yet reviewed by peers [[K198](sources.md)] | University in Kétou, with Tiago de Zoeten | 180 round pits against 180 half-moon banks, 18 months. More seedlings lived in the half-moons, and one kind died in both | How a hollow that holds rain helps a planting, for the worn-out field |
+| Seeds of five trees from the same land, 2026 [[K199](sources.md)] | The same team | Soaking for three days raised sprouting of three kinds, for example from 25% to 45%. Two kinds needed none | Little |
+| Giant land snails of São Tomé and Príncipe, 2026 [[K200](sources.md)] | University of Lisbon and others. Mossy Earth helped to pay | 65 snails: the smaller island holds 20 of the 22 genetic types | An example of a species that is safe only if several places are |
+| How funders can ask for tests, 2026 [[K201](sources.md)] | 25 funders and researchers with Cambridge, with Tiago de Zoeten | Eleven ways to build a test into a project | None in the game |
+
+**Their biologists.** The [team page](https://www.mossy.earth/about-us) names Tiago de Zoeten (head of rewilding strategy, author of three of these papers), João Rodrigues, Chloë Strevens and Matt Fynes among others. João Rodrigues took the pictures for a student's thesis on counting cliff plants with a drone. We found no paper with the others as authors, and did not search each name.
 
 ## How to test the ideas
 
