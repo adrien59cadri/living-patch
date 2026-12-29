@@ -9,6 +9,7 @@ Same method, grades and limits as the [main page](README.md). Every [K] number i
 - **Hedges hold soil.** A review of work in Brittany calls their part in erosion and runoff "well known" [K50].
 - **The network counts, not only the hedge.** In 40 Breton hedges, those in a dense network did more for plants, insects and spiders. The authors warn that losing wide, varied hedges may be hard to make good by replanting [K51].
 - **Hedges also use water.** They change evaporation and how groundwater fills up [K50]. We found no study showing that hedges save a valley from drought.
+- **Young hedges can support insects, but are not the same study as the Élorn works.** At four Côtes-d'Armor sites, researchers compared hedges planted in the 2000s with older hedges and grassy field margins. They reported the same numbers of plant and animal species; the project names plants, butterflies and ground beetles and describes the new hedges as about 15 years old [K215, K216]. This is a comparison between sites, not a before-and-after measurement, nor evidence that the same species returned. Farmers reported less runoff and erosion, but this summary does not give a measured comparison of either [K215].
 
 ### Pearl mussels (built: Élorn valley)
 - **The river decides.** Young mussels raised in a hatchery survived at about 72% in two Breton rivers and 2% in a third [K52].
