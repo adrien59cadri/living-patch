@@ -91,7 +91,7 @@ The player's decision (December 2026): **each map is one river that a person can
 | **Klamath** | Five reaches | | Researched |
 
 - The spoil heaps of Nord–Pas-de-Calais join the map of the river that drains them, or stay a single patch
-- Some maps will stay small ideas. **Finish a few rivers** rather than start all of them: Pennypack Creek, the Delaware at Philadelphia, then the [Élorn](#élorn-and-the-bay-of-brest), which has a playable place, a removed weir and a fish counter
+- Some maps will stay small ideas. **Finish one map before the next**, research and building (the player, December 2026): Pennypack Creek, the Delaware at Philadelphia, then the [Élorn](#élorn-and-the-bay-of-brest), which has a playable place, a removed weir and a fish counter
 - A saved game belongs to its place, not to its map, so places can move to another map without losing a game. [Task 74](tasks.md#74-the-world-map-as-the-campaign) checks this
 - What each map still lacks is a small task of its own: [107](tasks.md#107-place-sheet-the-mouth-of-the-pennypack) to [114](tasks.md#114-the-guiers-mort-before-and-after)
 
@@ -290,7 +290,7 @@ For unresolved sites, a site-scale drainage or karst study would be needed befor
 
 ### Three French coasts to look at
 
-Ideas of the player (December 2026), with what a first search found. No sheets yet: [task 102](tasks.md#102-place-sheets-mont-saint-michel).
+Ideas of the player (December 2026), with what a first search found. Sheets: [Mont-Saint-Michel](sheets/france-coasts.md). The others are tasks 115 and 116.
 
 - **Bay of Mont-Saint-Michel, and the Sélune.** Two dams came out, in 2019–2020 and 2022–2023. Before, 200 to 700 adult salmon a year were counted below them. In 2023 a few young salmon, born there, were found above ([press file of the science program](https://u3e.rennes.hub.inrae.fr/Media/dossier-de-presse-selune), p. 12). **Seals: yes.** 118 harbor seals and 15 gray seals were told apart in 2025, with 23 births, and they rest along the channels of the Couesnon, the Sée and the Sélune ([count of 2025](https://montsaintmichel.gouv.fr/medias/2025-synthese-phoques-epmsm-8053.pdf)). Three rivers, one bay, a dam removal with results: **a map that explains itself**
 - **Marais poitevin.** A drained marsh and wet meadows, with the bay of Aiguillon at its end. Many birds rest there on their way, so it suits the world map. The choice could be how long to keep water on the meadows. Numbers still to be checked

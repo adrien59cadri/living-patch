@@ -23,6 +23,16 @@ One line for each place. The link opens its full sheet. This page is written by 
 | [Adour marshes: Saint-Vincent-de-Paul](france-atlantic.md#adour-marshes-saint-vincent-de-paul) | Build this one first of the five. It is better documented than Tercis; a site-specific species inventory and measured post-restoration fish outcomes remain needed. Tercis's buffalo experiment was stopped as ineffective, but that is a different site and cannot be used as Saint-Vincent's result. |
 | [Basque Country: Rhune–Choldocogagna](france-atlantic.md#basque-country-rhunecholdocogagna) | A rare thing, a treatment that did more harm than good because it was not needed. Missing: animals, and the land type heath. |
 
+## French coast place sheets
+
+| Place | Verdict |
+|---|---|
+| [Sélune: upper river](france-coasts.md#sélune-upper-river) | Missing something: choose and survey an actual headwater site before building; the basin-wide results are not a site inventory. |
+| [Sélune: former Vezins lake](france-coasts.md#sélune-former-vezins-lake) | Missing something: an unusually well-observed change, but local species counts and the choice's effects on people's access need checking. |
+| [Sélune: La Roche-Qui-Boit](france-coasts.md#sélune-la-roche-qui-boit) | Missing something: a clear passage-and-sediment trade-off, but the selected patch's inventory and measured local costs need checking. |
+| [Mont-Saint-Michel: salt meadow](france-coasts.md#mont-saint-michel-salt-meadow) | Missing something: strong grazing comparison, but identify a particular meadow and its species before building. |
+| [Mont-Saint-Michel: seal sandbanks](france-coasts.md#mont-saint-michel-seal-sandbanks) | Missing something: the human-disturbance choice is distinct; check a site inventory and measured management outcome. |
+
 ## Inland France place sheets
 
 | Place | Verdict |
