@@ -28,6 +28,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 70 | [Photo licenses and one shared way to ask](#70-photo-licenses-and-one-shared-way-to-ask) | Script, data | Medium | Open |
 | 71 | [Species facts from open datasets](#71-species-facts-from-open-datasets) | Script, data | Medium | Open |
 | 72 | [Warn when a pack gets too big](#72-warn-when-a-pack-gets-too-big) | Script | Small | Open |
+| 73 | [A page for credits](#73-a-page-for-credits) | App | Small | After 70, 71 |
 | 67 | [Bird facts from Cornell's guide](#67-bird-facts-from-cornells-guide) | Script, skill | Medium | After 71, needs Cornell's terms |
 | 54 | [Effort that can't be hoarded](#54-effort-that-cant-be-hoarded) | Rules | Medium | Waits for the player |
 | 55 | [A map with real choices](#55-a-map-with-real-choices) | Design | Medium | Waits for the player |
@@ -398,6 +399,8 @@ Claude suggests 1 first, with more places than one needs to finish. See [maps](m
 - Decide whether `fix-broken-images` should be a part of `fetch-images`
 - Say what each command could fill in now: for example 234 of 740 species have no conservation status, and many plants and groups never will
 
+**Check each license** against [our list](licenses.md). A first look by the Commons API, 50 files a request, found an accepted license for all 738 photos. Record for each: license name and link, author, source page, and the author's own credit line if there is one (46 have it). Seven are under GFDL alone, among them the monarch and the sweet chestnut: look for another photo. Wait between requests, as Commons answers 429 when asked twice in a row.
+
 **Then the data**, in its own pull request: licenses, the 50 missing authors and the 21 missing `source_url`. The app shows author and license with a photo. A person looks at every photo that changes.
 
 **Watch out**: tests use saved answers, never the network. Long runs respect the limits of each site.
@@ -457,12 +460,12 @@ So few species stand out, and they are the right ones. Only about a third of the
 | [Global Biotic Interactions](https://www.globalbioticinteractions.org/data) | Who eats, pollinates or lives on whom, collected from many datasets | CC0 for the [collected files](https://zenodo.org/records/14640564). Credit each original dataset | 58 of 60 animals found. It agrees with 193 of our 411 links and has 913 more, some of them odd | **Second.** API for a few species, or a file of 3 GB |
 | [Avian Diet Database](https://pmc.ncbi.nlm.nih.gov/articles/PMC8490446/) | Amounts of each food by study, season and place, mostly North American birds | To check | Not tried | **Second** |
 | [AVONET](https://doi.org/10.6084/m9.figshare.16586228) | Habitat, food group and body size of all birds | None given on the download page | Not tried. 22 MB | To check |
-| [eBird state summaries](https://www.birds.cornell.edu/home/us-state-level-conservation-data-summaries/), Cornell | How much of a bird's population a state holds, by season | [Own terms](https://ebird.org/about/products-access-terms-of-use): limits on number of species and on passing the data on | The page refuses scripts. The player can download the file | Ask Cornell first, as our repository is public |
+| [eBird state summaries](https://www.birds.cornell.edu/home/us-state-level-conservation-data-summaries/), Cornell | How much of a bird's population a state holds, by season | [Own terms](https://ebird.org/about/products-access-terms-of-use): limits on number of species and on passing the data on | The page refuses scripts. The player can download the file | **Not used** without Cornell's written yes |
 | [Kaggle bird dataset](https://www.kaggle.com/datasets/samuelayman/bird-dataset) | 950 photos with boxes around the birds, to train a computer | Apache 2.0 | Looked at its file list | **No.** No facts about species |
 | [Virginia Tech's list](https://guides.lib.vt.edu/BIOL4404/Datasets) | Links to eBird, BirdLife, Avibase and re3data | | Read | Use re3data to look for more |
-| [Pennsylvania plant list](https://www.naturalheritage.state.pa.us/PlantChecklist.html), Pennsylvania Natural Heritage Program | Native or introduced, newest scientific name and family for all 3,586 wild plants of the state | None stated. Check before copying the list | 129 of the 132 plants in our Pennsylvania guide found. The other three are a group of goldenrods, green algae and a garden forsythia. Two leads: stinging nettle and flowering dogwood | **First**, for Pennsylvania. One [file](https://www.naturalheritage.state.pa.us/docs/PlantChecklist.txt), open to scripts |
+| [Pennsylvania plant list](https://www.naturalheritage.state.pa.us/PlantChecklist.html), Pennsylvania Natural Heritage Program | Native or introduced, newest scientific name and family for all 3,586 wild plants of the state | None stated, so not used yet. Ask the program | 129 of the 132 plants in our Pennsylvania guide found. The other three are a group of goldenrods, green algae and a garden forsythia. Two leads: stinging nettle and flowering dogwood | **Waits for a yes.** Then the first choice for Pennsylvania. One [file](https://www.naturalheritage.state.pa.us/docs/PlantChecklist.txt), open to scripts |
 | [Pennsylvania plant fact sheets](https://www.naturalheritage.state.pa.us/factsheets.aspx), same program | Habitat, threats and care of about 170 plants, most of them rare | None stated | Only 3 are ours: American holly, southern red oak, wild rice | As a source to cite, and for choosing rare plants. No reader needed |
-| [Pennsylvania plant communities](https://www.naturalheritage.state.pa.us/Communities.aspx), same program | Which plants grow together, on which soil, for over 100 types of land | None stated | Not tried | **For the maps**: compare each place's plants with its real community |
+| [Pennsylvania plant communities](https://www.naturalheritage.state.pa.us/Communities.aspx), same program | Which plants grow together, on which soil, for over 100 types of land | None stated | Not tried | **For the maps**: read and cite it to compare each place with its real community. Do not copy its lists |
 
 **Look for more** where our data is thin, one good dataset for each: pollinators and their flowers, fish, amphibians and reptiles, seeds that animals spread, and French species. Add a row for each, also for those that are no use.
 
@@ -471,13 +474,14 @@ So few species stand out, and they are the right ones. Only about a third of the
 - It downloads politely, or reads a file that the player has downloaded: `--file <path>`. Large files stay in `pack-tools/.cache` and never go into git. Keep the version, date, license and a checksum of each
 - Match by scientific name, with a short list of old and new names. Say which species were not found
 - Its answer is a list to review, never a change to the data: **agrees**, **new link**, **says otherwise** and **missing here**. Each with the dataset, its version and the original study
-- The Pennsylvania plant list comes third. It compares whether a plant is native, and its name. The list says "native" for the whole state, so keep its warning that a plant may be native in the northwest only. Look at the two leads: it calls *Urtica dioica* introduced where we do not, and *Cornus florida* is now *Benthamidia florida* there. Keep our IDs
+- The Pennsylvania plant list comes third, **once the program allows it**. It compares whether a plant is native, and its name. The list says "native" for the whole state, so keep its warning that a plant may be native in the northwest only. Look at the two leads: it calls *Urtica dioica* introduced where we do not, and *Cornus florida* is now *Benthamidia florida* there. Keep our IDs
 - Sort by use: first animals with no food in their place, then those with only one
 - Steps for the review go into the [species research skill](../.claude/skills/species-research/SKILL.md). No new skill
 
 **Rules**
 - **A record is a lead, not yet a link.** A dataset may say that a hawk eats a mouse because of one stomach a century ago, in another country. Check that it is usual, and true in our region
 - A new link still needs a source that says it. Prefer the original study with a quote. If only the dataset has it, propose how to record that, and wait for an answer
+- **License first**, by [our rules](licenses.md). Open: use and credit. Private or none stated: not used. So the Pennsylvania plant list waits until the program says yes, and AVONET and the Avian Diet Database until their license is found. `data:suggest` refuses a dataset without a recorded license on the accepted list
 - No access around a login or a refusal. A person may download a file that the terms allow
 - **New links can change old deals and saved games.** They come in later pull requests of their own, by place, with the replay check
 
@@ -498,3 +502,16 @@ So few species stand out, and they are the right ones. Only about a third of the
 **Not in this task.** What is saved for use without internet, splitting `taxa.json` or `interactions.json`, and moving the quotes.
 
 **Done when** `npm run build` shows the three sizes without a warning, and the test shows the warning.
+
+## 73. A page for credits
+
+**Goal.** From the player: data and photos under an open license need a credit somewhere in the app, and under a photo when we show it. The rules are in [licenses](licenses.md).
+
+**Build**
+- One page, "Credits", linked from Settings and from Learn more. For each dataset: name, authors, what we took from it, version, license with a link, and whether we changed it
+- It reads one list, kept with the pack tools. `npm run check` fails when a dataset is used without an entry or with a license that we do not accept
+- Photos: author, license and a link to the photo's page wherever a photo is shown large: the species page and the details in a game. Small round photos on the map and in the web need none beside them, as a tap opens the details
+- Sites we only cite stay where they are, next to each link between species
+- Works without internet, at 360 px, and with a screen reader
+
+**Done when** each dataset in use is on the page, and each large photo shows its author and license or is on the list of those that need a person.
