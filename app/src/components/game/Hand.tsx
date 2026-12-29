@@ -1,3 +1,4 @@
+import { fitWords } from '../../lib/habitatSteps';
 import { useEffect, useRef, useState } from 'react';
 import { groundNote, lacksBox, lossesNext, linkWords, isUnhunted, setbackOf, SWAP_COST, THREATENED_BONUS, blockerOf, canAdd, canMoreCome, canDo, canLive, costOf, damBuilders, incomeOf, isKeystone, isThreatened, linksOf, missingFor, movesOnNext, nameOf, pestEatenBy, settledBy, unlockedBy, wouldBeHit } from '../../lib/game';
 import { helpsGoal } from '../../lib/chapters';
@@ -150,6 +151,7 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, onWait, planA
           const isFull = !playable && addsLeft(board, state) === 0 && canLive(board, state, id);
           const tooDear = !playable && !isFull && canLive(board, state, id);
           const name = nameOf(board, id);
+          const fit = groundNote(board, state, id) && fitWords(board, state, id);
           return (
             <li
               key={id}
@@ -162,6 +164,7 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, onWait, planA
                   <Photo board={board} id={id} className={`h-10 w-10 rounded-md text-xl ${playable ? '' : 'grayscale'}`} />
                   <span className="line-clamp-3 text-xs font-medium leading-4 text-stone-900">{name}</span>
                 </span>
+                {fit && <span className="mt-1 text-xs font-medium leading-4 text-amber-900">{fit.note} <u>See steps</u></span>}
                 <span className={`mt-1 text-xs leading-4 text-stone-600 ${riskWords(board, state, id) ? 'line-clamp-5' : 'line-clamp-3'}`}>
                   {wish?.kind === 'bring' && wish.id === id && <span className="font-medium text-amber-800">✨ Your wish. </span>}
                   {board.stock?.includes(id) && <span className="font-medium text-emerald-800">🪴 From your nursery. </span>}
@@ -170,7 +173,7 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, onWait, planA
                   {!!state.water && board.speciesById.get(id)!.builds_dams && damBuilders(board, state) === 0 && <span className="font-medium text-emerald-800">Looks after the dam. </span>}
                   {isKeystone(board, id) && <span className="font-medium text-emerald-800">Keystone. </span>}
                   {isThreatened(board.speciesById.get(id)!) && <span className="font-medium text-amber-800">Threatened +{THREATENED_BONUS}. </span>}
-                  {groundNote(board, state, id) && <span className="font-medium text-amber-800">{state.light !== undefined ? '☀️' : state.woody === undefined ? '💧' : '🌾'} {groundNote(board, state, id)}. </span>}
+                  {!fit && groundNote(board, state, id) && <span className="font-medium text-amber-800">{state.light !== undefined ? '☀️' : state.woody === undefined ? '💧' : '🌾'} {groundNote(board, state, id)}. </span>}
                   {riskWords(board, state, id) && <span className="font-medium text-amber-800">⚠️ {riskWords(board, state, id)}. </span>}
                   {wouldBeHit(board, state, id) && <span className="font-medium text-amber-800">{setback.icon} {setback.risk}. </span>}
                   {board.browsed.get(id) && <span className="font-medium text-amber-800">🦌 Deer like it. </span>}

@@ -1,3 +1,4 @@
+import { fitWords } from '../../lib/habitatSteps';
 import { groundNote, lackOf, nameOf } from '../../lib/game';
 import { growsIn, waitsFor } from '../../lib/slow';
 import type { Board, GameState } from '../../lib/game';
@@ -7,7 +8,7 @@ export function lackWords(board: Board, state: GameState, id: string): string | 
   const lack = lackOf(board, state, id);
   if (!lack) return null;
   if (lack.kind === 'invader') return `Kept out by ${nameOf(board, lack.id)}`;
-  if (lack.kind === 'ground') return groundNote(board, state, id);
+  if (lack.kind === 'ground') return fitWords(board, state, id)?.note ?? groundNote(board, state, id);
   if (lack.kind === 'food') return `More food: ${lack.have} of ${lack.takes}`;
   const young = waitsFor(state, lack.need.providers);
   if (young) return `In ${growsIn(state, young)} turn${growsIn(state, young) === 1 ? '' : 's'}, once ${nameOf(board, young)} is grown`;

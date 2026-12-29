@@ -1,5 +1,8 @@
 import { fieldJob } from '../../lib/setbacks';
 import { settlementJobs } from '../../lib/settlement';
+import { LandProfile } from './HabitatSteps';
+import { workPreview } from '../../lib/habitatSteps';
+import { Fragment } from 'react';
 import { WaterBox, type WaterLink } from './WaterBox';
 import { repairNews, waterPreview } from '../../lib/waterView';
 import { profiles } from '../../lib/waterBudget';
@@ -474,7 +477,8 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
       {tiles.map(({ key, lesson, about = [], species, icon, title, text, note, takes = [], urgent, actions = [], picker }) => {
         const leaving = dependOn(board, state, takes).length;
         const impact = leaving > 0 ? `${leaving} animal${leaving === 1 ? '' : 's'} would leave with ${takes.length === 1 ? 'it' : 'them'}` : null;
-        const look = `${single ? '' : 'w-[10.25rem] shrink-0 snap-start scroll-ml-4 sm:w-auto sm:flex-1'} flex flex-col rounded-lg border px-2 py-1.5 text-left text-xs leading-4 ${urgent ? 'border-red-300 bg-red-50 text-red-900' : 'border-stone-200 bg-white text-stone-700'}`;
+        const profile = key === 'growth' || key === 'light';
+        const look = `${single ? '' : (profile ? 'w-[13rem]' : 'w-[10.25rem]') + ' shrink-0 snap-start scroll-ml-4 sm:w-auto sm:flex-1'} flex flex-col rounded-lg border px-2 py-1.5 text-left text-xs leading-4 ${urgent ? 'border-red-300 bg-red-50 text-red-900' : 'border-stone-200 bg-white text-stone-700'}`;
         const local = actionsNow(board, state, about.filter(id => !isForAll(id)), actions.map(a => a.move), learned);
         const words = (
           <>
@@ -488,6 +492,7 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
                 <ActionList title="Work for the whole map" actions={actionsNow(board, state, about.filter(isForAll), actions.map(a => a.move), learned)} />
               </LearnMore>
             </span>
+            {profile && <LandProfile board={board} state={state} />}
             <span className="line-clamp-2">{text}</span>
             {note && <span className="font-semibold">{note}</span>}
             {local.filter(a => a.status === 'locked' && a.when && a.id !== 'hunt' && (a.id !== 'crew' || key === 'volunteers')).map(a => (
@@ -519,10 +524,15 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
             <div className="mt-auto flex flex-col gap-1 pt-1.5">
               {actions.map(action => {
                 const price = priceOf(board, state, action.move) ?? 0;
+                const work = profile && workPreview(board, state, action.move);
                 const preview = action.effect ? undefined : waterPreview(board, state, action.move);
                 return (
+                  <Fragment key={action.label}>
+                  {work && <details className="rounded bg-stone-100 p-1">
+                    <summary className="cursor-pointer font-semibold">{action.label} → {work.result}</summary>
+                    {work.detail}.
+                  </details>}
                   <button
-                    key={action.label}
                     onClick={() => onMove(action.move)}
                     disabled={!canDo(board, state, action.move)}
                     aria-label={action.effect ? undefined : `${preview ? preview.result + '. ' + preview.numbers + '. ' : ''}${action.label} for ${price} effort. ${title}. ${text}${impact ? `. ${impact}` : ''}`}
@@ -532,6 +542,7 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
                     {preview && <>{preview.result}<span className="block text-xs font-normal">{preview.numbers}</span></>}
                     {!action.effect && <>{action.label} · {price}</>}
                   </button>
+                  </Fragment>
                 );
               })}
             </div>

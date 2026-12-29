@@ -1,3 +1,4 @@
+import { stepsOf } from '../../lib/habitatSteps';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { getAltNames, getCommonName } from '../../lib/labels';
@@ -42,6 +43,8 @@ export function AboutSheet({ board, state, id, over, onClose, onAdd, children }:
     return () => el?.close();
   }, []);
 
+  const description = <p className="text-sm leading-6">{species.functional_description}</p>;
+  const showFitFirst = !!stepsOf(state);
   return (
     <dialog
       ref={dialog}
@@ -61,12 +64,13 @@ export function AboutSheet({ board, state, id, over, onClose, onAdd, children }:
               {species.latin_name && <p className="text-sm italic text-stone-600">{species.latin_name}</p>}
               {species.conservation_status && <p className="mt-1"><ConservationBadge status={species.conservation_status} /></p>}
             </div>
-            <p className="text-sm leading-6">{species.functional_description}</p>
+            {!showFitFirst && description}
             <div className="rounded-lg bg-stone-100 p-3 text-sm">
               <h3 className="mb-1 font-semibold text-stone-900">In your patch</h3>
               {children}
               {(playable || tooDear) && <p className="mt-2"><strong>Costs {cost.total} effort</strong>: {why}. You have {state.effort}.</p>}
             </div>
+            {showFitFirst && description}
             <p className="text-xs text-stone-600">
               {species.image?.author && <>Photo: {species.image.author}. </>}
               <Link to={`/species/${id}`} className="text-emerald-700 underline">Open the full page</Link>

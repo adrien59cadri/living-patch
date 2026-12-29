@@ -80,7 +80,7 @@ describe('the tile for what comes from next door', () => {
     expect(screen.getByText(/can come from (ponds nearby|the creek)/)).toBeInTheDocument();
     unmount();
     show({ ...start, patch: [], water: 0 });
-    expect(screen.getByText(/waits\. (Needs|More food)/)).toBeInTheDocument();
+    expect(screen.getByText(/waits\. Best in pond\. Now meadow/)).toBeInTheDocument();
   });
 });
 
