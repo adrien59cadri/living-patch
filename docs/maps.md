@@ -72,7 +72,7 @@ The player's decision (December 2026): **each map is one river that a person can
 
 | Map | Places we have, from the springs down | To look for | State |
 |---|---|---|---|
-| **Pennypack Creek** | Meadow, Worn-out farm field, Beaver pond, Upper Pennypack, Lower Pennypack. Backyard wood (invented) | **The mouth on the Delaware**: a bank there held an old dump that leaked trash into the river. 175 feet of it were made firm with rock and native plants [[K168](knowledge/sources.md)] | **Ready to be a map**: five to play |
+| **Pennypack Creek** | Meadow, Worn-out farm field, Beaver pond, Upper Pennypack, Lower Pennypack. Backyard wood (invented) | The mouth: an old dump and a stabilized bank [[K168](knowledge/sources.md)]; check distinct field and pond locations | [Draft below](#pennypack-creek-from-the-preserve-to-the-mouth); not all locations are established |
 | **The Delaware** | Mountain brook, Pine woods on Rancocas Creek, Mussel river (Schuylkill), Tinicum Marsh (Darby Creek), Second reef, Brackish marsh | Nothing. It has six | One to play |
 | **New York Harbor** | Oyster reef, and Clam bay on Long Island if bays may be neighbors | A tidal marsh of the Hudson, a street that drains to the harbor | One to play. The best home for pollution |
 | **Wading and Mullica** | Cedar swamp, Pine Barrens on the coast side | The bay at the mouth | Two researched |
@@ -94,6 +94,26 @@ The player's decision (December 2026): **each map is one river that a person can
 - Some maps will stay small ideas. **Finish a few rivers** rather than start all of them: after Pennypack, the Delaware, then one of the Élorn and the Leyre
 - A saved game belongs to its place, not to its map, so places can move to another map without losing a game. [Task 74](tasks.md#74-the-world-map-as-the-campaign) checks this
 - [Task 100](tasks.md#100-fill-the-river-maps) checks which river drains each place and fills the maps
+
+### Pennypack Creek: from the preserve to the mouth
+
+The [Philadelphia Water Department](https://water.phila.gov/watersheds/pennypack/) describes headwater springs and wetlands, the middle creek through the Pennypack Preserve area, and a broad mudflat where the creek meets the Delaware. The table groups places by drainage, **not by a proven order along one stream**. It is a proposal for the player, not a change to the playable map.
+
+| Place | Land | What it asks that the others do not | What runs down to the next place | State |
+|---|---|---|---|---|
+| Meadow, Raytharn analogue | Former farm grassland | When to mow while retaining cover | Watershed runoff toward Pennypack Creek; a direct route to another selected patch is not established | Built; the [Trust's mowing comparison](https://pennypacktrust.org/about/land-protection/current-projects/) is ongoing, not a measured result |
+| Worn-out farm field | Bare ground, proposed earlier field condition | Sow now or let the ground recover | Watershed runoff; a separate location and route to the meadow are not established | Idea; Raytharn is also the meadow's analogue, not proof of two sites |
+| Beaver pond | Pond and wooded bank | Keep water in or accept a wet margin | Pond-to-creek route and ordering: not found in the [local beaver abstract](https://geoapps.geosociety.org/abstracts/paper/374471) | Built; an active lodge was observed, but the game pond's exact location is provisional |
+| Backyard wood | Shady garden woodland | Open a gap without giving weeds the light | A creek connection is imagined, not traced | Built; **invented place**, not a second documented Preserve site |
+| Upper Pennypack, the woods | Forest with browsing pressure | Control deer or plant first | Creek water flows downstream through the watershed; drainage from this particular game patch is not mapped | Built; Preserve restoration is an analogue, not a measured outcome for this patch |
+| Lower Pennypack, the creek | Eroded creek bank | Repair the bank quickly or plant for lasting cover | Pennypack Creek continues toward its Delaware mouth | Built; the exact flood-start reach is hypothetical |
+| Pennypack mouth | Mudflat and bank near the Delaware | Stabilize a bank containing old trash first, or excavate the waste before rebuilding it | Pennypack water enters the Delaware; tides also affect the lower creek | Real location, new idea only; a nearby bank was stabilized [[K168](knowledge/sources.md)], but no separate place sheet or species inventory yet |
+
+Water connects the watershed to the Delaware, but runoff from a field is not proof that it passes through another selected patch. The [Montgomery County inventory](https://docslib.org/doc/8804480/pennypack-creek-conservation-landscape) describes tidal influence near the mouth. A fish or bird tracked between any two of these selected places: **not found** in the watershed overview, local beaver abstract or [Pennsylvania sheets](sheets/pennsylvania.md). Do not treat water flow as proof of animal movement.
+
+The mouth is a real candidate rather than an invented gap. Near the confluence, the state report [K168] records 175 feet of bank stabilized with rock jetties and native planting at an old dump; the project partner says the waste constrained ordinary regrading [K169]. Sediment reductions are projected, not measured. As a different approach, at Camden's Cramer Hill landfill, the project engineer reports redistributing waste and soil, adding a clean cap and stabilizing the shoreline [K170]. That is not removal of all waste. On the Housatonic, contaminated sediment and bank soil were excavated and the channel rebuilt [K171]; it was an industrial contamination site, not a Pennypack dump. These are completed works, not a controlled comparison, and no comparable measured ecological outcome for the two choices was found in the reports checked. Whether excavation is safe and feasible at Pennypack is not established.
+
+Local species and overlap with the existing creek and Tinicum need checking before making the mouth another place. A [city stream project](https://water.phila.gov/projects/p50225/) on Sandy Run is under construction, not evidence that the mouth has already recovered. Keep the farm field as a provisional place alongside the meadow, and the broken dam and overgrown field as alternative starts; the field, pond and backyard connections remain provisional.
 
 ### What joins places, on three levels
 
