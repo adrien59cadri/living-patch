@@ -398,7 +398,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
         ],
       });
     }
-    const roads = (board.roads ?? []).filter(r => priceOf(board, state, { type: 'corridor', id: r.to }) !== null && !joined.includes(r.to));
+    const roads = (board.roads ?? []).filter(r => !r.isRetired && priceOf(board, state, { type: 'corridor', id: r.to }) !== null && !joined.includes(r.to));
     if (roads.length > 0) {
       const known = roads.filter(r => played.includes(r.to));
       const lock = lockOf('corridor') ?? (known.length === 0 ? `🔒 First: play in ${roads.map(r => r.name).join(' or ')}, so you know where it leads` : null);

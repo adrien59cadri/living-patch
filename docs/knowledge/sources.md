@@ -125,6 +125,7 @@ Grades are explained in the [README](README.md). **Read** says what we based it 
 | K151 | McLauchlan, Hobbie and Post 2006, [soil after farming](https://www.osti.gov/biblio/931359), Midwest | Former fields up to 40 years after perennial grass was sown; the 55 to 75 years to match prairie are the authors' projection | A | Abstract |
 | K152 | Penn State Extension, [meadows and prairies instead of lawn](https://extension.psu.edu/meadows-and-prairies-wildlife-friendly-alternatives-to-lawn) | Advice for growers: buckwheat before sowing, mowing against weeds, three years to a full meadow. No measurements | C | Page |
 | K153 | Meiners, Pickett and Cadenasso 2002, [plants from elsewhere in old fields](https://doi.org/10.1034/j.1600-0587.2002.250209.x), New Jersey | 40 years of yearly records in fields left by farming | A | Abstract |
+| K154 | Pennypack Trust, [history of the preserve](https://pennypacktrust.org/about/land-protection/history/) | From 1988 on, a commitment to put more into deer management, with invasive plant control and replanting. No numbers or results | C | Full page |
 
 Wetland ratings of plants (`wetland_rating`) are the National Wetland Plant List's for the Eastern Mountains and Piedmont, read from [USDA PLANTS](https://plants.usda.gov/) in December 2026. 11 plants of the Eastern Pennsylvania guide have none.
 

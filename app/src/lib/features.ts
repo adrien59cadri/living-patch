@@ -1,5 +1,6 @@
 import type { Deck } from '../types';
 import type { Language, SetbackId } from '../../../pack-tools/lib/vocabulary';
+import { STARTING_HERD } from './herd';
 import { HEDGE_KINDS, LIVING_BANK } from './numbers';
 import type { Board } from './board';
 import type { SettingId } from './settings';
@@ -10,7 +11,7 @@ import { profiles } from './waterBudget';
  * What makes a place special: something to do, or something about the land, that most places lack.
  * Worked out from the rules a place already has, so the list can't promise what a game doesn't do.
  */
-interface Ground { land: SettingId; setbacks: readonly SetbackId[]; opens: boolean }
+interface Ground { land: SettingId; setbacks: readonly SetbackId[]; opens: boolean; herd: number }
 
 export interface Feature {
   id: string;
@@ -62,6 +63,11 @@ export const FEATURES: Feature[] = [
       en: `High water washes plants away. ${LIVING_BANK} kinds of plants with strong roots hold the bank.`,
       fr: `Les hautes eaux emportent des plantes. ${LIVING_BANK} espèces aux racines solides tiennent la berge.`,
     } },
+  { id: 'deer', icon: '🦌', name: { en: 'Too many deer', fr: 'Trop de cerfs' }, isAt: g => g.herd > STARTING_HERD,
+    about: {
+      en: 'The herd is large when you begin and eats what you plant. Bring it down, or plant behind a fence.',
+      fr: 'La harde est grande dès le début et mange ce que vous plantez. Réduisez-la, ou plantez derrière une clôture.',
+    } },
   { id: 'stream', icon: '🐟', name: { en: 'Blocked stream', fr: 'Cours d’eau barré' }, isAt: g => g.opens,
     about: {
       en: 'From chapter 2 on you can open the way for fish to another place.',
@@ -70,15 +76,16 @@ export const FEATURES: Feature[] = [
 ];
 
 const opensOne = (opens: Deck['opens']) => !!opens?.some(o => !o.isRetired);
+const herdAt = ({ starts, on_map, grazing }: Deck) => starts?.find(s => s.id === on_map?.start)?.herd ?? grazing?.start ?? 0;
 const featuresAt = (grounds: Ground[]) => FEATURES.filter(f => grounds.some(f.isAt));
 
 /** What this game has. Not every new game in a place is dealt on the same land */
 export const featuresOfBoard = (board: Board): Feature[] =>
-  featuresAt([{ land: board.setting.id, setbacks: (board.setbacks ?? [board.setback]).map(s => s.id), opens: opensOne(board.opens) }]);
+  featuresAt([{ land: board.setting.id, setbacks: (board.setbacks ?? [board.setback]).map(s => s.id), opens: opensOne(board.opens), herd: board.herd }]);
 
 /** What a place on the map can have, over all the kinds of land it is dealt on there */
 export const featuresOfPlace = (deck: Deck): Feature[] =>
-  featuresAt(deck.lands.filter(l => l.land === (mapLand(deck) ?? l.land)).map(({ land, setbacks, long_setbacks = [] }) => ({ land, setbacks: [...setbacks, ...long_setbacks], opens: opensOne(deck.opens) })));
+  featuresAt(deck.lands.filter(l => l.land === (mapLand(deck) ?? l.land)).map(({ land, setbacks, long_setbacks = [] }) => ({ land, setbacks: [...setbacks, ...long_setbacks], opens: opensOne(deck.opens), herd: herdAt(deck) })));
 
 /** Every feature of some places together, each once */
 export const featuresOfMap = (decks: Deck[]): Feature[] => {

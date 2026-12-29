@@ -355,7 +355,10 @@ export const DeckSchema = z
       thresholds: z.array(z.number().int().positive()).optional(),
       bite: z.number().int().positive().optional(),
     }).strict().optional(),
-    species: z.array(TaxonId).min(1),
+    /** Which species live here. Left out where they are those of another deck */
+    species: z.array(TaxonId).default([]),
+    /** Another place with the same life, in the same pack and guide. Such a place is only on the map, since single patches have the other */
+    life_of: z.string().min(1).optional(),
     /** What is here before the player does anything, instead of a few plants. Animals only stay if their needs are met */
     begins_with: z.object({ species: z.array(TaxonId).min(1), weeds: z.array(TaxonId) }).strict().optional(),
     /** Other ways a long game can begin here, besides the usual one */
@@ -370,7 +373,8 @@ export const DeckSchema = z
     neighbors: z.array(z.object({ name: z.string().min(1), icon: z.string().min(1), species: z.array(TaxonId).min(1) }).strict()).min(1).optional(),
   })
   .strict()
-  .refine(d => d.state !== 'development' || !!d.missing, { message: 'Describe what is missing in this development deck', path: ['missing'] });
+  .refine(d => d.state !== 'development' || !!d.missing, { message: 'Describe what is missing in this development deck', path: ['missing'] })
+  .refine(d => d.species.length > 0 || !!d.life_of, { message: 'List the species, or name the deck they are those of', path: ['species'] });
 
 /** Two decks that a player's patches can connect, in both directions, and how life gets between them */
 export const PathSchema = z
@@ -395,6 +399,8 @@ export const PathSchema = z
     once_opened: z.object({ to: z.string().min(1), what: z.string().min(1) }).strict().optional(),
     /** What keeps animals from walking across, until the player makes a wildlife corridor. Left out where the places are too far apart. It is always made up */
     road: z.object({ what: z.string().min(1) }).strict().optional(),
+    /** Another place now lies between the two. Kept so that older games replay, but the map doesn't show or use it */
+    is_past: z.literal(true).optional(),
   })
   .strict();
 

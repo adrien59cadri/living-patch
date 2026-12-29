@@ -7,7 +7,7 @@ import fs from 'fs';
 import path from 'path';
 import type { ZodError, ZodTypeAny, infer as ZodInfer } from 'zod';
 import { OUTCOMES } from './campaign-events.js';
-import { LIVING, occurrenceOf } from './bundle.js';
+import { LIVING, fillDecks, occurrenceOf } from './bundle.js';
 import { InteractionsFileSchema, PackSchema, TaxaFileSchema } from './schema.js';
 import type { Interaction, Occurrence, Pack, Taxon } from './schema.js';
 import { LAND_CHANGES, LAND_TYPES, reachableTypes } from './vocabulary.js';
@@ -55,7 +55,7 @@ export function loadDataset(packToolsDir: string): Dataset {
   const packs: LoadedPackFile[] = [];
   for (const file of fs.readdirSync(packsDir).filter(f => f.endsWith('.json')).sort()) {
     const pack = readValidated(path.join(packsDir, file), PackSchema, errors);
-    if (pack) packs.push({ file, pack });
+    if (pack) packs.push({ file, pack: { ...pack, decks: fillDecks(pack.decks) } });
   }
 
   const checks = checkDataset(taxa, packs.map(p => p.pack), interactions);
@@ -182,6 +182,10 @@ export function checkDataset(taxa: Taxon[], packs: Pack[], interactions: Interac
       const known = guides.get(deck.region);
       // The app loads one pack at a time, and a deck is no use without its guide
       if (!own.some(g => g.region === deck.region)) errors.push(`${at}: must be in the same pack as its guide (${deck.region})`);
+      if (deck.life_of) {
+        const other = decks.find(o => o.id === deck.life_of);
+        if (!other || other.life_of || other.region !== deck.region) errors.push(`${at}: can't have the life of ${deck.life_of}. That must be a deck of the same pack and guide, with a list of its own`);
+      }
       const listed = new Set<string>();
       for (const id of deck.species) {
         if (known && !known.get(id)) errors.push(`${at}: ${id} is not in the ${deck.region} guide`);
@@ -227,7 +231,7 @@ export function checkDataset(taxa: Taxon[], packs: Pack[], interactions: Interac
   }
 
   for (const { metadata, paths, lines, decks, planned } of packs) {
-    const linked = new Set(paths.flatMap(({ between: [a, b] }) => [`${a} ${b}`, `${b} ${a}`]));
+    const linked = new Set(paths.filter(p => !p.is_past).flatMap(({ between: [a, b] }) => [`${a} ${b}`, `${b} ${a}`]));
     for (const { name, stops } of lines) {
       stops.slice(1).forEach((stop, i) => {
         if (!linked.has(`${stops[i]} ${stop}`)) errors.push(`${metadata.id}: line ${name}: no path links ${stops[i]} and ${stop}`);

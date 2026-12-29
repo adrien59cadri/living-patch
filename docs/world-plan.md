@@ -50,7 +50,7 @@ This corrects the draft, which had the broken dam and the overgrown field as pla
 
 **Why these two halves.** The creek rises in Horsham, Montgomery County ([trail guide](https://greatruns.com/wp-content/uploads/2018/08/Pennypack-Trail.pdf)). It passes the Pennypack Preserve in Huntingdon Valley, where woods were planted and deer managed for two decades [K12]. Then it runs through the city's Pennypack Park [K109] to the Delaware. The lower half gets the water of everything above, so the flood belongs there. Later, what is done above can change what comes down: water runs one way.
 
-The deer start quotes numbers from the city park, so Upper Pennypack needs its own source before it is built.
+The deer start of single patches quotes numbers from the city park. Upper Pennypack has its own source: the trust put more into managing deer from 1988 on [K154]. How many deer there were, we did not find.
 
 ## 2. Shared life
 
@@ -59,9 +59,11 @@ The woods and the creek both use the 271 species of Pennypack. A deck gets one n
 - `life_of: "pennypack"` in place of `species`: the build fills in the list from that deck
 - The new deck keeps only what is its own: name, land, start, spot, what opens it, special features and facts
 
-The app sees a normal deck, so no rule changes. The build refuses to borrow from a borrower or another region. A species added to Pennypack reaches both places, and could change old deals in both: take the [same care as today](implementation.md#changing-a-deal-or-rule).
+**Built.** The app sees a normal deck, so no rule changes. It is only on the map, as single patches have the same woods in the Pennypack Creek valley. The build refuses to borrow from a borrower or another region. A species added to Pennypack reaches both places, and could change old deals in both: take the [same care as today](implementation.md#changing-a-deal-or-rule).
 
 **One field for the start too, built:** `on_map` on a deck holds the name and the start on the map: Lower Pennypack, after a flood. The seed already holds the start (`long-abc12~flood`), so saves and codes need nothing new. **Do not remove the other lands from Pennypack**: old seeds pick their land from that list.
+
+**Measured in Upper Pennypack**: 24 games by the careful player, without help. All finish chapter 1, after 15 turns (median, 11 to 19), and chapter 2 after 24. 22 finish chapter 4 within 60 turns, after 40.
 
 ## 3. Help from all neighbors
 
@@ -100,7 +102,7 @@ flowchart TD
   brook[Mountain brook, later]
 ```
 
-The woods now lie between the Backyard wood and the creek. The old line between those two stays in the data, for games that opened its road pipe. The brook has no line until a source gives one.
+The woods now lie between the Backyard wood and the creek. The old way between those two stays in the data (`is_past`), for games that opened its road pipe or made a corridor. The brook has no line until a source gives one.
 
 **Always a choice of two** (decided by the player). A new map offers two places that play differently, and each step on the way opens two more. There is no fixed order, and the game never counts how often you played.
 
@@ -189,7 +191,7 @@ Steps 1 to 4 need no new rules number.
 | | Step | Size | Saves | Touches |
 |---|---|---|---|---|
 | 1, built | Pennypack on the map becomes Lower Pennypack: new games begin at the creek after a flood. Old ones show their land in the name | Small | Safe, the seed holds the start | `schema.ts`, base pack, `decks.ts`, `PlayPage.tsx`, map box |
-| 2 | Upper Pennypack as a place, with lines and what opens it. The two dropped spots leave the planned list | Medium | Safe, new ID | `bundle.ts`, dataset checks, base pack, map tests |
+| 2, built | Upper Pennypack as a place, with lines and what opens it. The two dropped spots leave the planned list | Medium | Safe, new ID | `bundle.ts`, dataset checks, base pack, map tests |
 | 3 | All neighbors help, one limit, no question | Medium | Safe, help is saved with the game | `patches.ts`, `board.ts`, `debugLog.ts`, new game, How to play |
 | 4 | Finished after chapter 4: a mark on the map, and the summary | Medium | Only read | `opening.ts`, map, end of chapter 4 |
 | 5 | Each place its own help, then places that wait. Tasks 88 and 89 | Large | New games only. **New number** | `prices.ts`, `game.ts`, deck data, How to play |

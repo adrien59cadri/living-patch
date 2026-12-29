@@ -1,5 +1,5 @@
 /** Joins a pack with the catalogue. No file access, so the build and the app's tests share it. */
-import type { BundledPack, Guide, GuideSpecies, Interaction, Occurrence, Pack, Taxon } from './schema.js';
+import type { BundledPack, Deck, Guide, GuideSpecies, Interaction, Occurrence, Pack, Taxon } from './schema.js';
 
 /** Written on the taxon when usual, and on the guide entry where it differs */
 export const LIVING = ['functional_description', 'habitat', 'behavior', 'season', 'active_months', 'life_stages'] as const;
@@ -10,6 +10,10 @@ export function occurrenceOf(entry: GuideSpecies, taxon: Taxon | undefined, regi
   const usual = Object.fromEntries(LIVING.filter(k => taxon?.[k] !== undefined).map(k => [k, taxon![k]]));
   return { taxon_id: id, region, ...usual, ...local } as Occurrence;
 }
+
+/** Fills in the species of places that have the life of another. Those that can't be filled in stay empty, for the checks to find */
+export const fillDecks = (decks: Deck[]): Deck[] =>
+  decks.map(d => (d.life_of ? { ...d, species: decks.find(o => o.id === d.life_of && !o.life_of)?.species ?? [] } : d));
 
 /** The self-contained file the app downloads. */
 export function bundlePack(pack: Pack, taxa: Taxon[], interactions: Interaction[]): BundledPack {
@@ -33,7 +37,7 @@ export function bundlePack(pack: Pack, taxa: Taxon[], interactions: Interaction[
         .map(i => ({ ...i, regions: i.regions.filter(r => here.has(r)) as Interaction['regions'] }))
         .filter(i => i.regions.length > 0),
       relations: guides.flatMap(g => g.relations ?? []),
-      decks: pack.decks ?? [],
+      decks: fillDecks(pack.decks ?? []),
       paths: pack.paths ?? [],
       lines: pack.lines ?? [],
       planned: pack.planned ?? [],
