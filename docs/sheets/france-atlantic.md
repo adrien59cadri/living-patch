@@ -33,7 +33,7 @@ From task 59, reviewed in December 2026. These are real-site candidates, not sta
 - **Cost and setbacks:** Water works cost €8,132 in 2010 and €4,188 in 2011; primrose work cost €5,262 in 2012 and €7,500 in 2013 [K128]. The CPIE reports herbicide treatments in Saint-Vincent in 2003–2009 and later thermal treatment, abandoned in 2013 because suitable equipment was hard to find [K123]. Its treatment monitoring was at Tercis and Rivière, not Saint-Vincent.
 - **Changes and rule:** Wet meadow with seasonal shallow water [K128]. A measured transition to marsh or another land type and its duration: not found. The water box offers a starting point; seasonal spawning and gate timing are not established rules.
 - **Life and links:** The project aims to improve pike spawning habitat; `fish_northern-pike` is already in the French guide [K128]. The report describes the site as an Adour floodplain and names the Ouzente, but does not establish travel from this meadow to any other selected place.
-- **Verdict:** Better documented water-management candidate than Tercis; a site-specific species inventory and measured post-restoration fish outcomes remain needed. Tercis's buffalo experiment was stopped as ineffective [K123], but that is a different site and cannot be used as Saint-Vincent's result.
+- **Verdict:** **Build this one first** of the five. It is better documented than Tercis; a site-specific species inventory and measured post-restoration fish outcomes remain needed. Tercis's buffalo experiment was stopped as ineffective [K123], but that is a different site and cannot be used as Saint-Vincent's result.
 
 ## Basque Country: Rhune–Choldocogagna
 

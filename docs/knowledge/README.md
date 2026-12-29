@@ -3,6 +3,7 @@
 What studies and official reports say about restoring land like the Pennypack Creek valley, and what that means for our data and the game.
 Use it to check a scenario before building it. Checked December 2026.
 
+- **[All places we researched](../sheets/README.md)** gives the verdict for each place in one line, with a link to its sheet.
 - **[sources.md](sources.md)** lists every source with a link, how the work was done, a grade, and how much of it we read.
 - **[coverage.md](coverage.md)** reviews which Northeast species and links are still missing.
 - **[france.md](france.md)** does the same as this page for restoration in France.
