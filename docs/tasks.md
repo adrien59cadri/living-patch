@@ -47,7 +47,6 @@ The reviewer sets the priority. When a map is finished, the tasks of the next on
 | 126 | [Smaller screens: Game](#126-smaller-screens-game) | Repo | Small | 2 | Open |
 | 61 | [Tidy the documents](#61-tidy-the-documents) | Docs | Small | 2 | Open |
 | 133 | [River maps for France and the coast](#133-river-maps-for-france-and-the-coast) | App | Medium | 2 | After 132 |
-| 135 | [Volunteers level up with each chapter](#135-volunteers-level-up-with-each-chapter) | Trial | Small | 2 | With the reviewer |
 | 136 | [A learning tree by chapter, then by map](#136-a-learning-tree-by-chapter-then-by-map) | Design | Medium | 2 | With the reviewer |
 | 137 | [What a small team and a funded team can do](#137-what-a-small-team-and-a-funded-team-can-do) | Research | Small | 2 | Open |
 | 127 | [Build the goals for daily patches](#127-build-the-goals-for-daily-patches) | Game | Small | 2 | Open |
@@ -186,7 +185,7 @@ The reviewer suggests 1 first, with more places than one needs to finish. See [m
 **Do**
 - **Water**: move what the game does now from `water-plan.md` to the game design. Keep open questions in a short plan and archive the rest
 - **Late game**: keep the proposals and the player's codes. Archive trials that were settled
-- The roadmap, places and archive are done ([#310](https://github.com/adrien59cadri/living-patch/pull/310))
+- The roadmap, places and archive are done ([#309](https://github.com/adrien59cadri/living-patch/pull/309))
 
 **Watch out**: the player's decisions and quotes stay word for word. Every rule on a page is checked against the code. Run `check:docs`.
 
@@ -631,29 +630,6 @@ Build the three starts and goals that passed in the [measurement](simulation-aud
 
 **Done when** no place of today is lost, each future place stands on its own river, and all checks pass. Klamath and a UK map wait for their research.
 
-## 135. Volunteers level up with each chapter
-
-**Goal.** An idea of the player (December 2026), like the ages of Age of Empires: volunteers can be brought in, but the next level has to wait for the next chapter.
-
-**Today** three groups can be hired at any time, for 6, 9 and 12 effort, each giving 1 effort a turn. Only the training to pull weeds waits, for chapter 2.
-
-**A first proposal to measure**
-
-| When | Level that opens |
-|---|---|
-| Chapter 1 | One group |
-| Chapter 2 | A second group, or training |
-| Chapter 3 | A third group |
-| Chapter 4 | A level of its own for the place ([task 88](#88-each-place-is-fixed-its-own-way)) |
-
-Each level still costs effort, so a new chapter brings a choice: level up now, or plant first.
-
-- Compare with today on 24 deals in each place, outside the game's code, with `npm run audit:ways` as the start
-- Look at the turn of each chapter, losses, effort left over, and whether leveling up at once is always best
-- **Watch out**: the Meadow needs early help. There, no groups means 40 losses against 10
-
-**Done when** the report says whether it makes a better choice and which places need another first level. Building it needs the player's yes and a new rules version. Older saved games keep their rules.
-
 ## 136. A learning tree by chapter, then by map
 
 **Goal.** An idea of the player (December 2026). The tree shows what each chapter opens. Later parts belong to a map. A player who has unlocked a yearly hunt or a nursery can then replay a place with more ease.
@@ -664,7 +640,7 @@ Each level still costs effort, so a new chapter brings a choice: level up now, o
 - **Each family of actions has its own branch** (idea of the player): banks, water, plants, weeds, deer, wildlife, people, and finding out who lives here. Each goes from **basic**, what a small team with little money does, to what a **better funded team** can do. For example live stakes, then a rebuilt bank, or walking and counting, then DNA from water. [Task 137](#137-what-a-small-team-and-a-funded-team-can-do) finds the real steps
 - **Dearer is not simply better**: each step gains something and gives something up, such as cost, upkeep, speed or harm while building. A small team must be able to finish a place in its own way
 - **What funding is in the game**: try effort first, as today. A second kind of money only if effort cannot show the difference
-- **By chapter**: one column for each of the four chapters. Volunteers follow [task 135](#135-volunteers-level-up-with-each-chapter). How it looks at 360 px
+- **By chapter**: one column for each of the four chapters. Volunteers level up with each chapter, the first group from the start, and each level does something new, as [measured](simulation-audit.md#volunteers-that-level-up-with-each-chapter-rules-24-december-2026). How it looks at 360 px
 - **By map**: which jobs only one map teaches, such as tides on the Delaware or hedges on the Élorn, from [the campaign](campaign-map.md#what-each-map-teaches)
 - **What carries over**: the [campaign](campaign-map.md#learning-and-story) says knowledge does, and what was built does not. The reviewer suggests that a job you know opens from chapter 1 at its usual price. Weigh that against a lower price, and against starting with it built
 - **Keep it a choice**: measure how much easier a second game gets with each. A first game must work without any of it, and a place must not become finished by itself

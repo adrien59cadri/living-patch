@@ -2,7 +2,8 @@
 
 Newest first, each with its pull request. Open ones are in [tasks](tasks.md). Numbers are not used again. `npm run task -- done` adds a line.
 
-- 129 Tidy the roadmap and the places ([#310](https://github.com/adrien59cadri/living-patch/pull/310))
+- 135 Volunteers that level up with each chapter, a trial ([#309](https://github.com/adrien59cadri/living-patch/pull/309))
+- 129 Tidy the roadmap and the places ([#309](https://github.com/adrien59cadri/living-patch/pull/309))
 - 105 Daily patches with a goal, a plan ([#309](https://github.com/adrien59cadri/living-patch/pull/309))
 - 60 Does the order of places matter? ([#308](https://github.com/adrien59cadri/living-patch/pull/308))
 - 134 Does the choice of species matter? ([#308](https://github.com/adrien59cadri/living-patch/pull/308))

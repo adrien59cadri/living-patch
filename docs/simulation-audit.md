@@ -104,6 +104,30 @@ Over 16 deals, planting at random without any care reaches 59% of the best score
 
 **Limits.** These players are simple, so a person may find the goals easier. Whether they are fun is for the player to say.
 
+## Volunteers that level up with each chapter (rules 24, December 2026)
+
+An idea of the player: bring in volunteers, but wait for the next chapter to level up. Tried outside the game's code: 24 deals in each of seven places, 60 turns, with players who hire at once, plant first, hire only one group, or never hire. Numbers are the middle of 24 deals.
+
+**Hiring at once: today, and with one more group allowed in each chapter**
+
+| Place | Turn of chapter 1 | Losses |
+|---|---|---|
+| Lower Pennypack | 23 → 16 | 11 → 6 |
+| Tinicum Marsh | 24 → 18 | 6 → 3 |
+| Beaver pond | 16 → 11 | 22 → 15 |
+| Meadow | 19 → 14 | 8 → 9 |
+| Backyard wood | 15 → 15 | 27 → 17 |
+| Upper Pennypack | 18 → 13 | 11 → 7 |
+| Élorn | 20 → 16 | 9 → 4 |
+
+1. **It removes a trap.** Three groups cost 27 effort. Whoever hires them first plants late, and finishes chapter 1 four to seven turns later in six of seven places
+2. **The first group should not wait.** With none before chapter 2, the Meadow loses 37 species instead of 9, and the Backyard wood and Meadow finish less often
+3. **Groups two and three hardly matter.** A player who stops at one group does as well in species, points and chapters nearly everywhere. The Meadow is the exception, with 29 losses against 9. The others mostly add effort that is never used
+
+So the order of the levels is right, but **a new level has to do something new**, and not only give 1 more effort. For example: level 1 helps with the work, level 2 keeps weeds out, level 3 looks after deer or water by itself. That is part of the [learning tree](tasks.md#136-a-learning-tree-by-chapter-then-by-map).
+
+**Limits.** Simple players, who save for a group before anything else when they "hire at once". Training is still bought apart, as today.
+
 ## Matched deals
 
 Daily games used March 1–6, 2027 in each of six locations. Cards buys random affordable species. Random care adds maintenance to that strategy. Care keeps maintenance and ranks affordable species by (1 + links + unlocks) divided by cost. All randomness is seeded. Figures are means except counts of wishes achieved.
