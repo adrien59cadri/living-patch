@@ -35,7 +35,8 @@ const now = buildIndexes([basePack, francePack, coastPack]);
 console.log('Comparing', previousRules, 'to', LONG_RULES);
 
 // Functions are exercised by playing. Compare all serializable deal fields except the version.
-const dealData = (board: Board) => JSON.parse(JSON.stringify({ ...board, rules: undefined },
+// A road to a new place comes after the others and changes no turn. Those of before keep their order, which short codes count on
+const dealData = (board: Board, most = Infinity) => JSON.parse(JSON.stringify({ ...board, rules: undefined, roads: board.roads?.slice(0, most).map(({ to, what }) => ({ to, what })) },
   (_, v) => v instanceof Map || v instanceof Set ? [...v] : v));
 
 if (!place || place === 'daily') {
@@ -85,7 +86,7 @@ for (const deck of old.decks) for (const method of ['longGameIn', 'wildGameIn'] 
     const land = a.setting.id;
     if (counts.get(land) === 48) continue;
     const b = deals[method](target, now.species, now.symbiosis, seed, undefined, help)!;
-    assert.deepEqual(dealData(a), dealData(b));
+    assert.deepEqual(dealData(a), dealData(b, a.roads?.length));
     let left = previous.startGame(a);
     let right = game.startGame(b);
     assert.deepEqual(left, right);

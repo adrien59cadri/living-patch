@@ -238,6 +238,27 @@ test('a new game on the map begins at the creek, and an older one keeps its land
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
 });
 
+test('the woods up the creek open after chapter 2 next door, and begin with too many deer', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
+  await page.goto('/#/play/world/northeast_pa');
+  await page.getByRole('button', { name: /^Upper Pennypack/ }).click();
+  const woods = page.getByRole('region', { name: 'Upper Pennypack', exact: true });
+  await expect(woods.getByText('In Lower Pennypack:')).toBeVisible();
+  await expect(woods.getByRole('button', { name: /Play here|Start/ })).toHaveCount(0);
+  // A patch by the creek past its second chapter opens it, and can help
+  await page.evaluate(games => localStorage.setItem('living-patch-game-long-v1', games), JSON.stringify(helper));
+  await page.reload();
+  await page.getByRole('button', { name: /^Upper Pennypack/ }).click();
+  await woods.getByRole('button', { name: /Start next to your Pennypack/ }).click();
+  await expect(page.getByRole('heading', { name: 'Upper Pennypack', level: 1 })).toBeVisible();
+  await expect(page.getByText('Chapter 1: Too many deer')).toBeVisible();
+  // It has the life of the valley, so single patches don't list it again
+  await page.goto('/#/play/long');
+  await expect(page.getByLabel('Place').getByRole('option', { name: 'Pennypack Creek valley' })).toHaveCount(1);
+  await expect(page.getByLabel('Place').getByRole('option', { name: 'Upper Pennypack' })).toHaveCount(0);
+});
+
 test('a map begins with a few places, and what is done in one opens others', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
@@ -259,7 +280,7 @@ test('a map begins with a few places, and what is done in one opens others', asy
   await page.goto('/#/play/world/northeast_pa');
   await expect(page.getByRole('button', { name: /^Meadow/ })).toContainText('Not open yet');
   await page.goto('/#/play/world');
-  await expect(page.getByText('1 of 5 places started · 4 not open yet')).toBeVisible();
+  await expect(page.getByText('1 of 6 places started · 5 not open yet')).toBeVisible();
   // A game past its first chapter, in a world begun under this rule
   await page.evaluate(games => localStorage.setItem('living-patch-game-long-v1', games), JSON.stringify(helper));
   await page.goto('/#/play/world/northeast_pa');

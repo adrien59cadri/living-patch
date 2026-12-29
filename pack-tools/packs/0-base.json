@@ -3001,7 +3001,8 @@
       ],
       "real": {
         "facts": [
-          "This patch is made up, but such ponds are real. By the end of the 1800s trapping had emptied Pennsylvania of beavers. They are back in most of the places where they used to live."
+          "This patch is made up, but such ponds are real. By the end of the 1800s trapping had emptied Pennsylvania of beavers. They are back in most of the places where they used to live.",
+          "In Colorado, willow and aspen seedlings came up on the bare mud after a beaver dam broke."
         ],
         "links": [
           {
@@ -3011,6 +3012,10 @@
           {
             "title": "Maryland DNR: Leave it to beavers",
             "url": "https://news.maryland.gov/dnr/2021/01/01/leave-it-to-beavers-keystone-species-provides-nature-based-restoration"
+          },
+          {
+            "title": "USGS: beavers and the valley floor",
+            "url": "https://pubs.usgs.gov/publication/70036703"
           }
         ]
       },
@@ -3524,6 +3529,90 @@
         "says": "Works as it is, as a made-up place. We found no record of animals that travel between it and Pennypack.",
         "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#backyard-wood"
       }
+    },
+    {
+      "id": "upper_pennypack",
+      "name": "Upper Pennypack",
+      "near": "in Montgomery County, north of Philadelphia",
+      "region": "northeast_pa",
+      "about": "The same species as the Pennypack Creek valley, further up the creek. We have no list for these woods alone. The kinds of trees at the start, and the size of the herd, are a choice for the game.",
+      "source": "https://www.inaturalist.org/observations?place_id=137671&quality_grade=research&view=species",
+      "checked": "2026-12-26",
+      "real": {
+        "facts": [
+          "The Pennypack Preserve lies along the upper and middle creek. From 1988 on, the group that owns it put more work into managing deer, holding back invasive plants and planting trees.",
+          "Trees planted there needed at least 25 years of care."
+        ],
+        "links": [
+          {
+            "title": "Pennypack Trust: history of the preserve",
+            "url": "https://pennypacktrust.org/about/land-protection/history/"
+          },
+          {
+            "title": "Two decades of planting in the Pennypack Preserve",
+            "url": "https://er.uwpress.org/content/30/1/59"
+          }
+        ]
+      },
+      "lands": [
+        {
+          "land": "woods",
+          "begins_as": "shady_woods",
+          "wood": "mixed",
+          "setbacks": [
+            "blight",
+            "drought"
+          ]
+        }
+      ],
+      "grazer": "mammal_white-tailed-deer",
+      "state": "published",
+      "life_of": "pennypack",
+      "on_map": {
+        "name": "Upper Pennypack",
+        "start": "deer"
+      },
+      "map_spot": [
+        2,
+        1
+      ],
+      "waits_for": [
+        {
+          "place": "backyard_wood",
+          "what": "chapter_2",
+          "about": "The same trees grow in both woods. That this opens the woods up the creek is a rule of the game."
+        },
+        {
+          "place": "pennypack",
+          "what": "chapter_2",
+          "about": "What runs off the land up the creek comes down to your banks. That this opens the woods up there is a rule of the game."
+        }
+      ],
+      "starts": [
+        {
+          "id": "deer",
+          "name": "Too many deer",
+          "icon": "🦌",
+          "about": "The old trees still stand, but deer ate nearly all that grew under them. The group that looks after the Pennypack Preserve has put more work into managing deer since 1988.",
+          "source": "https://pennypacktrust.org/about/land-protection/history/",
+          "job": "The herd is as big as it gets, and eats what you plant. Bring it down, then fill the empty floor.",
+          "goal": "few_deer",
+          "land": "woods",
+          "species": [
+            "plant_white-oak",
+            "plant_tulip-poplar",
+            "plant_american-beech",
+            "plant_black-cherry",
+            "mammal_eastern-gray-squirrel"
+          ],
+          "herd": 6
+        }
+      ],
+      "research": {
+        "step": "done",
+        "says": "A good contrast to the shaded Backyard wood. Still to find: a species list for these woods, and how many deer there were.",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#pennypack-the-woods"
+      }
     }
   ],
   "paths": [
@@ -3624,6 +3713,35 @@
       },
       "road": {
         "what": "A busy road"
+      },
+      "is_past": true
+    },
+    {
+      "between": [
+        "backyard_wood",
+        "upper_pennypack"
+      ],
+      "by": [
+        "air"
+      ],
+      "about": "The Backyard wood is not one real place. Here it lies close to the woods along the upper creek, near enough for birds and strong-flying insects.",
+      "road": {
+        "what": "A busy road"
+      }
+    },
+    {
+      "between": [
+        "upper_pennypack",
+        "pennypack"
+      ],
+      "by": [
+        "stream",
+        "air",
+        "birds"
+      ],
+      "about": "Two places on one creek. It runs through the Pennypack Preserve first and through Pennypack Park in the city after that. That fish can swim freely between the two is made up.",
+      "road": {
+        "what": "A road across the creek"
       }
     }
   ],
@@ -3648,10 +3766,11 @@
     },
     {
       "name": "Woods line",
-      "about": "From open ground into the trees: a meadow, a shaded wood behind a garden, and the old woods along the creek.",
+      "about": "From open ground into the trees: a meadow, a shaded wood behind a garden, the old woods up the creek, and down to its banks.",
       "stops": [
         "meadow",
         "backyard_wood",
+        "upper_pennypack",
         "pennypack"
       ]
     }
@@ -4034,66 +4153,12 @@
       }
     },
     {
-      "name": "After the dam broke",
-      "icon": "🌾",
-      "region": "northeast_pa",
-      "map_spot": [
-        0,
-        4
-      ],
-      "state": "idea",
-      "about": "Wet ground where a beaver pond drained. Bring the water back, or let it grow up? Today this is one of the ways the Beaver pond can begin.",
-      "real": {
-        "facts": [
-          "In Colorado, willow and aspen seedlings came up on the bare mud after a beaver dam broke."
-        ],
-        "links": [
-          {
-            "title": "USGS: beavers and the valley floor",
-            "url": "https://pubs.usgs.gov/publication/70036703"
-          }
-        ]
-      },
-      "research": {
-        "step": "done",
-        "says": "Weak as a place of its own: we found no second real site, and no wildlife that only lives there. It may stay a way to begin the Beaver pond.",
-        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#after-the-dam-broke"
-      }
-    },
-    {
-      "name": "Overgrown field",
-      "icon": "🌿",
-      "region": "northeast_pa",
-      "map_spot": [
-        1,
-        4
-      ],
-      "state": "idea",
-      "about": "Shrubs have moved into a field. Open it again, or help the wood along? Today this is one of the ways the Meadow can begin.",
-      "real": {
-        "facts": [
-          "In the Pennypack Preserve, planted trees needed at least 25 years of care."
-        ],
-        "links": [
-          {
-            "title": "Two decades of planting in the Pennypack Preserve",
-            "url": "https://er.uwpress.org/content/30/1/59"
-          }
-        ]
-      },
-      "research": {
-        "step": "done",
-        "says": "Weak as a place of its own: the choice differs from the Meadow, but we lack a list of what lives in such a thicket and a second real site.",
-        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#overgrown-field"
-      }
-    },
-    {
       "name": "Worn-out farm field",
       "icon": "🚜",
       "region": "northeast_pa",
       "map_spot": [
         1,
-        5
+        4
       ],
       "state": "idea",
       "about": "Bare soil after the last crop. Cover the ground first, then bring life back step by step: a meadow, a thicket or a wood.",
@@ -4111,33 +4176,6 @@
       "research": {
         "step": "started",
         "says": "Three studies and a guide read. Still to find: a real field near Philadelphia, and what grows there in the first years."
-      }
-    },
-    {
-      "name": "Woods of the Pennypack",
-      "icon": "🦌",
-      "region": "northeast_pa",
-      "map_spot": [
-        2,
-        4
-      ],
-      "state": "idea",
-      "about": "Old woods with too many deer. Deal with the deer first, or plant first? Today this is one of the ways a long game in the Pennypack Creek valley can begin.",
-      "real": {
-        "facts": [
-          "In the Pennypack Preserve, planted trees needed at least 25 years of care."
-        ],
-        "links": [
-          {
-            "title": "Two decades of planting in the Pennypack Preserve",
-            "url": "https://er.uwpress.org/content/30/1/59"
-          }
-        ]
-      },
-      "research": {
-        "step": "done",
-        "says": "A good contrast to the shaded Backyard wood. Still to find: a species list for these woods.",
-        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#pennypack-the-woods"
       }
     }
   ]

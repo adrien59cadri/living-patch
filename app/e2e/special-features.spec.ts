@@ -4,7 +4,7 @@ test('a game begins with what is special there, and the map counts what was met'
   await page.setViewportSize({ width: 360, height: 740 });
   await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
   await page.goto('/#/play/world/northeast_pa');
-  await expect(page.getByText(/Special features met: 0 of 6/)).toBeVisible();
+  await expect(page.getByText(/Special features met: 0 of 7/)).toBeVisible();
   await expect(page.getByRole('button', { name: /Floods · New/ })).toBeVisible();
   await page.goto('/#/play/world/northeast_pa/meadow');
   const special = page.getByRole('region', { name: 'Special here' });
@@ -17,6 +17,6 @@ test('a game begins with what is special there, and the map counts what was met'
   await page.getByRole('button', { name: /^End/ }).first().click();
   await expect(special).toBeVisible();
   await page.goto('/#/play/world/northeast_pa');
-  await expect(page.getByText(/Special features met: 1 of 6/)).toBeVisible();
+  await expect(page.getByText(/Special features met: 1 of 7/)).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
 });

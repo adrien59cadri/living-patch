@@ -26,7 +26,7 @@ Start with the guided game. Spend effort to add species and care for the land, t
 | Long game | Work through four chapters, then keep tending the patch. |
 | Let them come | Plant and manage habitat so animals can arrive on their own. The [map](https://adrien59cadri.github.io/living-patch/#/play/world) uses this mode. |
 
-Play Pennypack, Tinicum, Beaver pond, Meadow and Backyard wood in Pennsylvania, or enable France for the Élorn valley. Opening streams, sharing nursery plants and building wildlife corridors can help new games nearby.
+Play Lower and Upper Pennypack, Tinicum, Beaver pond, Meadow and Backyard wood in Pennsylvania, or enable France for the Élorn valley. Opening streams, sharing nursery plants and building wildlife corridors can help new games nearby.
 
 Settings also offers two experiments. **Slower pace** limits new species per turn and gives plants time to mature. **Bring the creek back** is a six-mission campaign with its own saves.
 

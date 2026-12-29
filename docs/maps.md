@@ -21,7 +21,7 @@ The player's decision (December 2026): **the world map is the campaign.** Maps o
 
 | | Map | New for the player | Playable now |
 |---|---|---|---|
-| 1 | Pennsylvania | The basics: planting, weeds, deer, water, light | Five places |
+| 1 | Pennsylvania | The basics: planting, weeds, deer, water, light | Six places |
 | 2 | French Atlantic | Hedges, tides, holding water at the right time, grazing | One, in development |
 | 3 | The coast | Building the ground itself, salt, fire | One, in development |
 | 4 | The rest of France | Floods that help, old forests, a short summer | None |
@@ -35,19 +35,20 @@ The player's decision (December 2026): **the world map is the campaign.** Maps o
   | Pennsylvania | Meadow | 🌾 Growing field | It can become a wood |
   | | Beaver pond | 🦫 Beaver dam | |
   | | Backyard wood | 🌤️ Light in the wood | |
-  | | Pennypack | 🐟 Blocked stream, and 🌊 Floods when the land is the creek | Gravel beds |
+  | | Lower Pennypack | 🐟 Blocked stream, 🌊 Floods | Gravel beds |
+  | | Upper Pennypack | 🦌 Too many deer | |
   | | Tinicum Marsh | 🌙 Tides, 🌊 Floods | |
   | | Worn-out farm field | | Bare soil to cover |
   | French Atlantic | Élorn valley | 🌿 Hedges, 🟤 Clean gravel | Gravel beds |
   | The coast | Oyster reef | 🦪 Oyster reef, 🌙 Tides | |
 
-  So Pennsylvania has six, one or two a place. **Not growing yet**: the later places also have two. Each later place needs a third, or it brings nothing more than the first map
+  So Pennsylvania has seven, one or two a place. **Not growing yet**: the later places also have two. Each later place needs a third, or it brings nothing more than the first map
 - **Always open**: single patches, daily patches and Practice, in every region. A place that someone began stays open
 - **A map is locked only when it is worth the wait**: three or four finished places. Until then, nothing locks
 
 ## 1. From the mountains to the marsh
 
-The Delaware basin in eastern Pennsylvania. Five places are built. Details in [places](places.md).
+The Delaware basin in eastern Pennsylvania. Six places are built. Details in [places](places.md).
 
 ```mermaid
 flowchart TD
@@ -73,8 +74,8 @@ Arrows follow water, not observed fish journeys. The Lehigh and Delaware join th
 | Overgrown field | Thicket | Meadow, or young woods | Open it again, or help the wood along | Stays in single patches |
 | Worn-out farm field | Bare soil | Meadow, thicket or a wood | Cover the soil, sow at once, or let it come | [In research](land-plan.md#5-bare-ground-the-worn-out-farm-field), the hardest here |
 | Backyard wood | Shady woods | Sunny gaps | Where to let light in before the weeds | Built |
-| Upper Pennypack, the woods | Shady woods with too many deer | Woods with young trees, or bare ground | Deer first, or planting first | A start today |
-| Lower Pennypack, the creek | Creek after a flood | Living banks | Hold the bank quickly, or plant what lasts | A start today |
+| Upper Pennypack, the woods | Shady woods with too many deer | Woods with young trees, or bare ground | Deer first, or planting first | Built |
+| Lower Pennypack, the creek | Creek after a flood | Living banks | Hold the bank quickly, or plant what lasts | Built |
 | Mountain brook | Shady wood with a cold stream | Warmer and more open if the hemlocks die | Shade first, or the way for fish first | Idea |
 | Mussel river | River | Clearer water with plants | Fish first, as they carry the young mussels | [Researched](knowledge/mussel-river.md): not yet for a deck |
 | Tinicum Marsh | Freshwater tidal marsh | Open water, or reed | Reed out, or room for water birds | Built |

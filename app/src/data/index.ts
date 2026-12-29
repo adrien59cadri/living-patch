@@ -133,9 +133,9 @@ export function buildIndexes(loaded: LoadedPack[], language: Language = 'en'): D
   });
 
   /** The roads a corridor can cross from a place. It can be made from either side */
-  const roadsFrom = (id: string) => paths.flatMap(({ between, road }) => {
+  const roadsFrom = (id: string) => paths.flatMap(({ between, road, is_past }) => {
     const to = road && between.includes(id) ? decks.find(d => d.id === between.find(other => other !== id)) : undefined;
-    return to ? [{ to: to.id, name: to.name, what: road!.what }] : [];
+    return to ? [{ to: to.id, name: to.name, what: road!.what, ...(is_past && { isRetired: true }) }] : [];
   });
 
   return {

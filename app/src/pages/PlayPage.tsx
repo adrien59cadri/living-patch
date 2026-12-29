@@ -88,7 +88,7 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
     if (isPractice) saveSeed(today, seed);
   }, [isPractice, today, seed]);
   const [placeId, setPlaceId] = useState(() => asked ?? readPlace());
-  const decks = useMemo(() => mode === 'day' ? places.filter(d => !d.settlement) : places, [places, mode]);
+  const decks = useMemo(() => mode === 'wild' ? places : places.filter(d => !d.life_of && !(mode === 'day' && d.settlement)), [places, mode]);
   const known = decks.find(d => d.id === placeId);
   const place = known ?? decks[0];
   const isLong = mode !== 'day';

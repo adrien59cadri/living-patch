@@ -117,7 +117,7 @@ export function actionsNow(board: Board, state: GameState, ids: readonly ActionI
     const isDoneNow = id === 'protect' ? state.isProtected : !!isDone?.(state);
     if (board.standsAlone && worldMoveOf(id)) return [];
     // Only some places have a stream or a road to open
-    if (((id === 'open' || id === 'ladder') && !board.opens?.some(o => !o.isRetired)) || (id === 'corridor' && !board.roads)) return [];
+    if (((id === 'open' || id === 'ladder') && !board.opens?.some(o => !o.isRetired)) || (id === 'corridor' && !board.roads?.some(r => !r.isRetired))) return [];
     // Daily patches have fewer things to do
     if (price === null && !isDoneNow && ((from !== undefined && !board.chapters) || (id === 'wall' && isLasting(board)))) return [];
     const world = worldMoveOf(id);

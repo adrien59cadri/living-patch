@@ -41,7 +41,7 @@ const COLORS = ['#0f766e', '#b45309', '#6d28d9', '#be185d'];
 /** The pack that holds the places in France */
 const FRANCE = 'france-base';
 const COLUMN = 110;
-const ROW = 105;
+const ROW = 124;
 const EDGE = { x: 52, y: 26, below: 72 };
 /** How far apart lines run that share a piece of the way */
 const BESIDE = 7;
@@ -51,9 +51,9 @@ const WAY_ICON: Record<Way, string> = { stream: '🐟', air: '🐦', birds: '�
 
 const at = ({ map_spot: [column, row] }: Pick<Deck, 'map_spot'>) => ({ x: EDGE.x + column * COLUMN, y: EDGE.y + row * ROW });
 
-/** Halfway along the track, on its longest straight piece, clear of the names under the stops */
+/** On the longest straight piece of the track, clear of the names under the stops, which can take two lines */
 function middleOf(from: { x: number; y: number }, to: { x: number; y: number }) {
-  return from.x === to.x ? { x: from.x, y: (from.y + to.y) / 2 + 18 } : { x: (from.x + to.x) / 2, y: to.y };
+  return from.x === to.x ? { x: from.x, y: Math.max(from.y, to.y) - 34 } : { x: (from.x + to.x) / 2, y: to.y };
 }
 
 /** From one stop to the next: straight, or down first and then across, with a slanted corner */
