@@ -154,6 +154,14 @@ function Lines({ board, state, selected, onSelect, history }: Props & { history:
   return (
     <section aria-label="Graphs of your patch" className={`bg-white ${FRAME}`}>
       <p className="px-3 pt-2 text-xs text-stone-600">How many there were each turn, from turn {shown[0].turn + 1} to now. Species share one scale.</p>
+      {board.settlement && <details>
+        <summary>Young oysters by origin</summary>
+        <table className="w-full text-sm"><thead><tr><th>Turn</th><th>Older</th><th>Brought</th><th>Wild</th><th>Survey</th></tr></thead>
+          <tbody className="text-center">{shown.map(({ turn, settlement: s }) => s && <tr key={turn}>
+            <td>{turn + 1}</td><td>{s.grown}</td><td>{s.brought}</td><td>{s.wild}</td><td>{s.surveyed ? 'Yes' : '—'}</td>
+          </tr>)}</tbody>
+        </table>
+      </details>}
       <WaterGraph board={board} shown={shown} x={x} />
       <ul>
         {rows.map(id => {

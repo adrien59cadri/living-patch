@@ -1242,5 +1242,115 @@
       "relations": []
     }
   ],
-  "decks": []
+  "decks": [
+    {
+      "state": "development",
+      "missing": "A harbor-wide model. Currents, salinity and individual survey sites are still missing.",
+      "id": "oyster_reef",
+      "name": "Oyster reef",
+      "near": "New York Harbor",
+      "region": "maryland_to_maine",
+      "map_region": "northeast_pa",
+      "about": "Harbor records from the regional guide and 2025 monitoring at Soundview. Includes the neighboring marsh. See the New York Harbor field notes for records and inferred links.",
+      "source": "https://www.billionoysterproject.org/media/reports/nyc-oyster-monitoring-report-2025",
+      "checked": "2026-12-28",
+      "real": {
+        "facts": [
+          "The Billion Oyster Project has been rebuilding oyster reefs in New York Harbor since 2014. Its own monitoring says that few young oysters settle by themselves so far."
+        ],
+        "links": [
+          {
+            "title": "Billion Oyster Project",
+            "url": "https://www.billionoysterproject.org/"
+          },
+          {
+            "title": "Oyster monitoring report, 2025",
+            "url": "https://www.billionoysterproject.org/media/reports/nyc-oyster-monitoring-report-2025"
+          }
+        ]
+      },
+      "lands": [
+        {
+          "land": "intertidal",
+          "setbacks": [
+            "poor_settlement"
+          ]
+        }
+      ],
+      "species": [
+        "plant_smooth-cordgrass",
+        "plant_saltmeadow-cordgrass",
+        "plant_sea-lettuce",
+        "plant_bladder-wrack",
+        "plant_knotted-wrack",
+        "plant_irish-moss",
+        "plant_saltgrass",
+        "invertebrate_eastern-oyster",
+        "invertebrate_blue-mussel",
+        "invertebrate_ribbed-mussel",
+        "invertebrate_marsh-periwinkle",
+        "invertebrate_blue-crab",
+        "invertebrate_soft-shell-clam",
+        "invertebrate_bay-scallop",
+        "invertebrate_atlantic-oyster-drill",
+        "invertebrate_black-fingered-mud-crab",
+        "invertebrate_horseshoe-crab",
+        "fish_atlantic-menhaden",
+        "fish_striped-bass",
+        "bird_american-oystercatcher",
+        "bird_clapper-rail",
+        "bird_common-eider",
+        "bird_herring-gull",
+        "bird_american-black-duck",
+        "bird_osprey",
+        "bird_bald-eagle"
+      ],
+      "begins_with": {
+        "weeds": [],
+        "species": [
+          "plant_smooth-cordgrass",
+          "invertebrate_eastern-oyster"
+        ]
+      },
+      "settlement": {
+        "species": "invertebrate_eastern-oyster",
+        "plankton": {
+          "invertebrate_eastern-oyster": {
+            "title": "Chesapeake Bay Program, eastern oyster",
+            "url": "https://www.chesapeakebay.net/discover/field-guide/entry/eastern-oyster",
+            "quote": "oysters feed on plankton"
+          },
+          "invertebrate_blue-mussel": {
+            "title": "Animal Diversity Web, blue mussel",
+            "url": "https://animaldiversity.org/accounts/Mytilus_edulis/",
+            "quote": "consists of phytoplankton"
+          },
+          "invertebrate_ribbed-mussel": {
+            "title": "Chesapeake Bay Program, atlantic ribbed mussel",
+            "url": "https://www.chesapeakebay.net/discover/field-guide/entry/atlantic-ribbed-mussel",
+            "quote": "filtering out algae and other particles"
+          },
+          "invertebrate_soft-shell-clam": {
+            "title": "Chesapeake Bay Program, soft shell clam",
+            "url": "https://www.chesapeakebay.net/discover/field-guide/entry/soft-shell-clam",
+            "quote": "filter out plankton from the water"
+          },
+          "invertebrate_bay-scallop": {
+            "title": "Chesapeake Bay Program, bay scallop",
+            "url": "https://www.chesapeakebay.net/discover/field-guide/entry/bay-scallop",
+            "quote": "filtering out plankton"
+          },
+          "fish_atlantic-menhaden": {
+            "title": "Chesapeake Bay Program, atlantic menhaden",
+            "url": "https://www.chesapeakebay.net/discover/field-guide/entry/atlantic-menhaden",
+            "quote": "filters plankton from the water to eat"
+          }
+        }
+      },
+      "map_spot": [
+        1,
+        3
+      ]
+    }
+  ]
 }

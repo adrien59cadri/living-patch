@@ -8,7 +8,7 @@ import { noteOn, titleOf } from './points';
 import type { Board, GameState, Move } from './game';
 
 /** How the patch stood at the end of each turn, and stands now. For the Land, Graphs and Story views */
-export interface Snapshot { turn: number; count: Record<string, number>; water?: WaterReading }
+export interface Snapshot { settlement?: GameState['settlement']; turn: number; count: Record<string, number>; water?: WaterReading }
 export interface WaterReading { level: number; events: string[]; limit?: number; sky?: string }
 
 /** One thing that happened, and why: to a species, or something the player or their helpers did */
@@ -34,6 +34,7 @@ function snapshotOf(board: Board, state: GameState, events: string[]): Snapshot 
   const flow = forecastWater(board, state);
   return {
     turn: state.turn,
+    ...(state.settlement && { settlement: state.settlement }),
     water: flow && state.store ? { level: state.store.stored, limit: flow.limit, sky: flow.sky, events }
       : state.water === undefined ? undefined : { level: state.water, events },
     count: Object.fromEntries(state.patch.map(id => [id, countOf(board, state, id)])),

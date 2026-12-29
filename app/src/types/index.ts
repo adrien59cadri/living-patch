@@ -27,7 +27,7 @@ export type PackDeck = Omit<BundledDeck, 'missing' | 'name' | 'near' | 'about' |
 /** A place that is not a game yet */
 export type Planned = Omit<PlannedPlace, 'name' | 'about' | 'real'> & { name: string; about: string; real?: RealPlace };
 export type Start = NonNullable<PackDeck['starts']>[number];
-export type Deck = PackDeck & { opens?: { to: string; name: string; what: string; ladder: boolean }[]; roads?: { to: string; name: string; what: string }[] };
+export type Deck = PackDeck & { guide?: PackDeck['region']; opens?: { to: string; name: string; what: string; ladder: boolean }[]; roads?: { to: string; name: string; what: string }[] };
 export type CampaignStep = Campaign['steps'][number];
 export type { InteractionCategory } from '../../../pack-tools/lib/interactions';
 

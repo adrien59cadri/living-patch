@@ -6,6 +6,7 @@ import { ROW_HEIGHT, layoutWeb } from '../../lib/webLayout';
 import { Photo } from './Photo';
 import type { Marks } from '../../lib/points';
 
+const REEF_STEPS = ['Plants, algae and filter feeders', 'First consumers', 'Hunters', 'Top hunters'];
 const STEP_NAMES = ['Plants and fungi', 'Eat plants', 'Hunters', 'Top hunters'];
 const BAND_COLORS = ['bg-emerald-100', 'bg-lime-50', 'bg-sky-50', 'bg-indigo-50'];
 
@@ -89,7 +90,7 @@ export function WebView({ board, state, fresh, selected, onSelect, lit = [], poi
       {bands.map(band => (
         <div key={band.step} className={`absolute inset-x-0 ${BAND_COLORS[band.step]}`} style={{ top: band.top, height: band.height }}>
           <h2 className="absolute left-2 top-1 text-[11px] font-medium text-stone-600">
-            {STEP_NAMES[band.step]}{STEP_POINTS[band.step] > 0 && ` +${STEP_POINTS[band.step]}`}
+            {(board.settlement ? REEF_STEPS : STEP_NAMES)[band.step]}{STEP_POINTS[band.step] > 0 && ` +${STEP_POINTS[band.step]}`}
           </h2>
         </div>
       ))}
