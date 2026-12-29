@@ -10,6 +10,11 @@ test('the old address opens the map and the reef plays in both long modes', asyn
   await expect(page.getByRole('heading', { name: /Oyster reef/ })).toBeVisible();
   await button(/^Play here$/).click();
   await expect(page).toHaveURL(/world\/northeast_pa\/oyster_reef/);
+  const tide = button(/^Show water/);
+  await expect(tide).toContainText('Reef tide 2/2 · 0');
+  await button(/^Water ·/).click();
+  await tide.click();
+  await expect(button(/^Water ·/)).toHaveAttribute('aria-expanded', 'true');
   await expect(page.getByText(/Tide in/).first()).toBeVisible();
   await expect(page.getByText(/Tide out/).first()).toBeVisible();
   await button(/Lay shell/).click();
