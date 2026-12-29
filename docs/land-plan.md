@@ -146,8 +146,8 @@ The player's idea. A field after its last crop: bare soil, weed seeds in it, few
 ## 7. Steps, each merged alone
 
 1. **Join the code.** One `land.ts` for `growth.ts` and `light.ts`, with the steps from the list of [task 63](tasks.md#63-types-of-land-in-the-data). No game changes: `parity.ts` against `main`, fixed games untouched
-2. **The Meadow goes on to a wood**, for new games: steps 4 and 5, one rule for who fits, forest life from the thicket on, goals for each choice
-3. **Moving instead of losing**, between places of one map, with the limit of part 4
+2. **The Meadow goes on to a wood** ([task 82](tasks.md#82-the-meadow-grows-into-a-wood)), for new games: steps 4 and 5, one rule for who fits, forest life from the thicket on, goals for each choice
+3. **Moving instead of losing** ([task 83](tasks.md#83-species-that-move-to-a-neighbor-with-a-limit)), between places of one map, with the limit of part 4
 4. **Deer hold the wood back**
 5. **The farm field**: species first, then a paper trial of the three ways to begin, then soil, then soil in the other places that people have changed
 6. **The drained pond grows up**, with wet names
@@ -156,8 +156,10 @@ Stop after step 2 and let the player try it.
 
 ## 8. Questions for the player
 
-**Answered**: the Meadow can become a wood, if the map shows both its name and its state (part 6). Species may move to a neighbor, with a limit (part 4). Soil counts in every place that people have changed (part 5).
+All answered (December 2026):
 
-**Open**
-1. **How fast?** A step every 4 turns up to the thicket, then every 8. So a game of 60 turns sees it all, and the wood gets time
-2. **The farm field as a place of its own?** Yes, late in the first map, as the hardest there
+1. **The Meadow can become a wood.** The map shows its name and its state (part 6)
+2. **Speed**: a step every 4 turns up to the thicket, then every 8. A game of 60 turns sees it all, and the wood gets time
+3. **Species may move to a neighbor, with a limit** (part 4)
+4. **The worn-out farm field is a place of its own**, late in the first map and the hardest there
+5. **Soil counts in every place that people have changed** (part 5)
