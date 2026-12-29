@@ -52,7 +52,27 @@ npm run fix-broken-images -- --check      # report missing and broken photos
 npm run fetch-conservation-status -- --only-missing
 npm run fetch-names -- --lang fr          # fill in French names
 npm run check:online                     # does the data still agree with its sources?
+npm run data:suggest -- eltontraits --deck meadow  # review diet leads; never edits data
 ```
+
+`data:suggest` currently reads EltonTraits 1.0 bird and mammal tables. It downloads the two data files and their
+reference lists to the ignored `pack-tools/.cache/data-suggest/eltontraits/` directory, or accepts `--file <path>`
+for one local bird or mammal table with its original `BirdFuncDatSources.txt` or `MamFuncDatSources.txt` alongside.
+Omit `--deck` to consider all decks. JSON output records file checksums and modification dates, dataset version and
+license, matches and unmatched names. With a single file, the other animal class is reported as unavailable, not
+absent. Redirect output to a file outside git for review; `npm run --silent data:suggest -- ...` omits npm's banner.
+The short synonym list is limited to names checked against GBIF. Original references are dataset citations, not
+verified quotations. Missing or interpolated source information and certainty remain visible.
+
+Food percentages are broad, global estimates, not measured local diets or species-to-species interactions. "Agrees"
+means an explicit local diet label matches the category; "missing here" means that exact label is not explicit, not
+that the animal cannot eat it. For example, "insectivore" alone does not establish a general invertebrate diet.
+Counts are distinct food species in the deck, including members of targeted groups, and
+sort animals with fewer recorded foods first. No new links are inferred. An absent diet record is not evidence that
+the animal does not eat that food. Review every lead independently before any data change.
+
+The HOSTS reader is not implemented: the museum website returned HTTP 403. Do not retry around the refusal. A
+user-supplied download is needed to inspect its fields and complete the reader.
 
 ### Checking the data
 
