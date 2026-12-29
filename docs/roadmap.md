@@ -18,7 +18,7 @@ Claude reviews gameplay with the player before choosing the next design. Codex c
 
 ### Playtest questions
 
-New places go straight on the map as [in development](places.md). Keep the existing oyster trial until [the reef patch](tasks.md#37-the-oyster-reef-as-a-patch) replaces it.
+New places go straight on the map as [in development](places.md). The oyster reef is one since [#206](https://github.com/adrien59cadri/living-patch/pull/206).
 
 1. Can a new player find Today's patch in one tap and a returning player resume a world patch as quickly? Try finding the reef on the map and Step back in Settings at 360 px.
 2. Can a pond player predict the habitat after End, name what will leave and tell when they can repair a dam? Check the top bar with the box closed before tuning any rules.
@@ -176,7 +176,7 @@ The lists below cover the `planned` entries in the [base pack](../pack-tools/pac
 |---|---|
 | Mussel river | The Pennsylvania guide now has both mussels and their fish hosts. Check local recruitment and plant evidence before a river deck. |
 | Mountain brook | Check Poconos records for trout, shade trees and aquatic prey before choosing a stream. |
-| Oyster reef | The [list](knowledge/new-york-harbor.md) has 42 candidates from the whole harbor. The patch is [task 37](tasks.md#37-the-oyster-reef-as-a-patch). Resolve food and shelter gaps before building either deck. |
+| Oyster reef | The [list](knowledge/new-york-harbor.md) has 42 candidates from the whole harbor. The patch is in development since [#206](https://github.com/adrien59cadri/living-patch/pull/206). Resolve food and shelter gaps before building either deck. |
 | Pine Barrens | Check New Jersey records for fire-dependent plants and their consumers. Decide the regional guide boundary first. |
 
 | Place on the [France map](places-france.md) | Work in the French guide |
