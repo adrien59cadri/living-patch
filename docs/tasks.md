@@ -604,7 +604,7 @@ Build the three starts and goals that passed in the [measurement](simulation-aud
 
 ## 131. Build the worn-out field
 
-**Goal.** An invented place where two things must recover, what grows and the soil, so it is harder than the Meadow. From its [sheet](sheets/pennsylvania.md). Rules as in [task 130](#130-build-the-mouth-of-the-pennypack), compared with the Meadow.
+**Goal.** An invented place where two things must recover, what grows and the soil, so it is harder than the Meadow. From its [sheet](sheets/pennsylvania.md). Rules as in [task 130](sheets/pennsylvania.md#pennypack-mouth), compared with the Meadow.
 
 ## 132. What is finished on each map
 
