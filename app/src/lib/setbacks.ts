@@ -40,7 +40,7 @@ const creek = settingById('creek');
 export const SETBACKS: Record<SetbackId, Setback> = {
   poor_settlement: {
     id: 'poor_settlement', name: 'Poor settlement', icon: '🌊',
-    does: 'brings no wild young this turn', hits: () => false,
+    does: 'stops wild arrivals for one turn', hits: () => false,
     risk: 'No new settlers', took: 'did not settle',
   },
   blight: {

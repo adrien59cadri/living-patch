@@ -48,7 +48,7 @@ function Section({ board, state, flow }: Omit<Props, 'onMove'> & { flow: Flow })
       <Arrow x={129} y={18} angle={90} label="Rain" value={flow.rain} />
       <Arrow x={189} y={18} angle={-90} label="Air" value={flow.air} color="#86500b" />
       <Arrow x={47} y={78} angle={0} label={p.tide ? 'Tide in' : 'In'} value={flow.left} color="white" />
-      <Arrow x={278} y={78} angle={0} label="Out" value={flow.out} color="white" />
+      <Arrow x={278} y={78} angle={0} label={p.tide ? "Tide out" : "Out"} value={flow.out} color="white" />
     </svg>
   );
 }

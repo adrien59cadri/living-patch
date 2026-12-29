@@ -1,3 +1,4 @@
+import { initialSettlement, advanceColony, settlementBonus, settlementChapters, settlementPrice, tend, type Settlement } from './settlement';
 import { playable, LONG_RULES } from './rules';
 export { LONG_RULES, OLDEST_RULES } from './rules';
 import { initialStore, profiles, waterStep, skyAt, prepareDam, work, type Store } from './waterBudget';
@@ -252,7 +253,6 @@ export interface Link {
 }
 
 /** Everything about one puzzle that does not change during play. */
-import { initialSettlement, advanceColony, settlementBonus, settlementChapters, settlementPrice, tend, type Settlement } from './settlement';
 
 export interface Board {
   settlement?: Deck['settlement'];
