@@ -18,10 +18,13 @@ export const test = base.extend<{ ownClipboard: void; noErrors: void }>({
   /** A test fails when its page reports an error, whatever it was looking at */
   noErrors: [async ({ page }, use) => {
     const errors: string[] = [];
+    // A page that is left or reloaded while it loads cancels its downloads. That is no fault of the app
+    let isCancelled = false;
+    page.on('requestfailed', request => { isCancelled ||= request.failure()?.errorText === 'net::ERR_ABORTED'; });
     page.on('console', msg => { if (msg.type() === 'error') errors.push(`[console.error] ${msg.text()}`); });
     page.on('pageerror', error => errors.push(`[uncaught exception] ${error.message || String(error)}`));
     await use();
-    expect(errors, 'No errors in the console').toEqual([]);
+    expect(errors.filter(e => !(isCancelled && e.includes('TypeError: Failed to fetch'))), 'No errors in the console').toEqual([]);
   }, { auto: true }],
 });
 
