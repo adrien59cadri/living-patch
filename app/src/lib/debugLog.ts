@@ -10,6 +10,7 @@ import { EVENT_IDS } from '../../../pack-tools/lib/campaign-events';
 import type { Board, GameState, Help, Move } from './board';
 import type { Mode } from './gameStorage';
 import { causesOf } from './lossCauses';
+import { readGivers, writeGivers } from './givers';
 import { logOf, movesOf } from './points';
 import { timelineOf } from './timeline';
 
@@ -39,13 +40,14 @@ export function shorten(board: Board, { moves, ...code }: GameCode): string {
     state = play(board, state, move);
     return LETTERS[move.type] + at;
   }).join('').replace(/e{2,}/g, ends => `e${ends.length}`);
-  return `${SHORT_MARK}${code.place}/${code.mode}/${code.seed}/${code.rules ?? LONG_RULES}/${words}${code.help ? `/${[code.help.place, code.help.name, code.help.species.join(','), code.help.seeds.join(','), code.help.stock?.join(',') ?? '', code.help.brought?.join(',') ?? ''].join('+').replace(/\+{1,2}$/, '')}` : ''}`;
+  return `${SHORT_MARK}${code.place}/${code.mode}/${code.seed}/${code.rules ?? LONG_RULES}/${words}${code.help ? `/${[code.help.place, code.help.name, code.help.species.join(','), code.help.seeds.join(','), code.help.stock?.join(',') ?? '', code.help.brought?.join(',') ?? '', writeGivers(code.help)].join('+').replace(/\+{1,3}$/, '')}` : ''}`;
 }
 
 const helpIn = (text: string): Help => {
-  const [place, name, species, seeds, stock, brought] = text.split('+');
+  const [place, name, species, seeds, stock, brought, from] = text.split('+');
   const list = (ids = '') => ids.split(',').filter(Boolean);
-  return { place, name, species: list(species), seeds: list(seeds), ...(stock && { stock: list(stock) }), ...(brought && { brought: list(brought) }) };
+  const help = { place, name, species: list(species), seeds: list(seeds), ...(stock && { stock: list(stock) }), ...(brought && { brought: list(brought) }) };
+  return from ? { ...help, from: readGivers(from, help) } : help;
 };
 
 /** Reads a game back from a short code. The board is dealt again from its seed, to know which species each number stands for */

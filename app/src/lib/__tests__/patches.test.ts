@@ -3,14 +3,16 @@ import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { shortCodeIn, shortLogOf } from '../debugLog';
 import { longGameIn, wildGameIn } from '../decks';
-import { comersOf } from '../arrivals';
+import { comersOf, fromWhere } from '../arrivals';
 import { play, startGame } from '../game';
-import { countOf, wayOf } from '../ground';
+import { countOf, isFinished, wayOf } from '../ground';
 import { MOST_SEEDS } from '../numbers';
 import { canDo } from '../prices';
 import type { GameState, Help, Move } from '../board';
 import { restartWorld, readLong, readLongBest, saveLong, saveLongBest, startedLong } from '../gameStorage';
-import { MOST_COMING, connectedTo, crossers, helpFrom, patchOf } from '../patches';
+import { MOST_COMING, MOST_COMING_WILD, MOST_STOCK, connectedTo, crossers, helpFrom, helpFromAll, nextDoor, patchOf } from '../patches';
+import { giversOf } from '../givers';
+import finished from '../../../e2e/finished-game.json';
 
 const { species, symbiosis, decks, paths, speciesById } = buildIndexes([basePack]);
 const deckOf = (id: string) => decks.find(d => d.id === id)!;
@@ -20,12 +22,12 @@ const WAYS_THERE = connectedTo('beaver_pond', paths, decks).find(c => c.deck.id 
 const FLYER = 'butterfly_monarch-butterfly';
 
 /** A patch in its second chapter in which everything of the deck thrives */
-function richPatch() {
-  const board = wildGameIn(pond, species, symbiosis, 'a')!;
+function richPatch(deck = pond) {
+  const board = wildGameIn(deck, species, symbiosis, 'a')!;
   const start = startGame(board);
-  const patch = [...new Set([...start.patch, ...board.deck, ...board.comers!])];
+  const patch = [...new Set([...start.patch, ...board.deck, ...(board.comers ?? [])])];
   const state: GameState = { ...start, patch, row: [], deck: [], effort: 99, count: Object.fromEntries(patch.map(id => [id, 12])), long: { ...start.long!, chapter: 2, wentOn: true } };
-  return { deck: pond, board, state };
+  return { deck, board, state };
 }
 
 describe('patches that help each other', () => {
@@ -116,6 +118,45 @@ describe('a game next to another patch', () => {
   });
 });
 
+describe('several patches that help together', () => {
+  const helpers = ['beaver_pond', 'meadow', 'upper_pennypack'].map(id => {
+    const patch = richPatch(deckOf(id));
+    const plants = patch.state.patch.filter(p => !patch.board.needs.has(p) && creek.species.includes(p));
+    return { patch: { ...patch, state: { ...patch.state, long: { ...patch.state.long!, seeds: plants.slice(0, MOST_SEEDS), isShared: true } } }, by: ['air'] as const };
+  });
+  const help = helpFromAll(helpers, creek)!;
+
+  it('share each limit, take turns and give nothing twice', () => {
+    expect(help.species).toHaveLength(MOST_COMING_WILD);
+    expect(help.seeds).toHaveLength(MOST_SEEDS);
+    expect(help.stock).toHaveLength(MOST_STOCK);
+    const given = giversOf(help).flatMap(g => g.gives);
+    expect(new Set(given).size).toBe(given.length);
+    expect([...given].sort()).toEqual([...help.species, ...help.seeds, ...help.stock!].sort());
+    const each = giversOf(help).map(g => g.gives.length);
+    expect(each).toHaveLength(3);
+    expect(Math.max(...each) - Math.min(...each)).toBeLessThanOrEqual(3);
+  });
+
+  it('are as strong as one when only one can help', () => {
+    const [first, second] = helpers;
+    const early = { ...second, patch: { ...second.patch, state: { ...second.patch.state, long: { ...second.patch.state.long!, chapter: 1 } } } };
+    const alone = helpFromAll([first, early], creek)!;
+    expect(alone).toEqual(helpFrom(first.patch, creek, first.by, true));
+    expect(alone.from).toBeUndefined();
+    expect(helpFromAll([early], creek)).toBeNull();
+  });
+
+  it('are each named by what comes from there, also after a short code', () => {
+    const board = wildGameIn(creek, species, symbiosis, 'b', undefined, help)!;
+    const names = new Set(board.comers!.filter(id => help.species.includes(id)).map(id => fromWhere(board, id)));
+    expect(names.size).toBeGreaterThan(1);
+    expect([...names].every(name => /^your (Beaver pond|Meadow|Upper Pennypack)$/i.test(name)), [...names].join()).toBe(true);
+    const log = shortLogOf(board, startGame(board), { place: 'pennypack', mode: 'wild', seed: 'b', rules: board.rules, help, moves: [] });
+    expect(shortCodeIn(log, c => wildGameIn(creek, species, symbiosis, c.seed, c.rules, c.help))!.help).toEqual(help);
+  });
+});
+
 describe('what could cross between two places', () => {
   it('is the same both ways, lives in both, and has a way to get there', () => {
     for (const { between, by } of paths) {
@@ -140,5 +181,31 @@ describe('starting the map over', () => {
     expect(startedLong()).toEqual(['meadow']);
     expect(readLong('meadow')?.seed).toBe('a');
     expect(readLongBest('meadow')).toBe(7);
+  });
+});
+
+describe('a finished place', () => {
+  const meadow = decks.find(d => d.id === 'meadow')!;
+  const { game } = finished['meadow/wild'];
+  const patchAfter = (moves: number) => patchOf(meadow, { species, symbiosis }, { ...game, moves: game.moves.slice(0, moves) as Move[] }, true)!;
+  const all = patchAfter(game.moves.length);
+
+  it('is one where chapter 4 was completed, not one move before', () => {
+    expect(isFinished(all.state)).toBe(true);
+    expect(isFinished(patchAfter(game.moves.length - 1).state)).toBe(false);
+    expect(isFinished(startGame(all.board))).toBe(false);
+  });
+
+  it('stays finished when life is lost later', () => {
+    const later = play(all.board, all.state, { type: 'goOn' });
+    expect(isFinished({ ...later, patch: [], long: { ...later.long!, lastLoss: later.turn } })).toBe(true);
+  });
+
+  it('names the places next door it could help, those not begun first', () => {
+    const near = nextDoor(all, paths, decks, id => id === 'beaver_pond');
+    expect(near.length).toBeGreaterThan(1);
+    expect(near.at(-1)).toMatchObject({ isBegun: true });
+    expect(near[0].isBegun).toBe(false);
+    expect(near.every(d => d.kinds > 0)).toBe(true);
   });
 });

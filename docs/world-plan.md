@@ -67,7 +67,7 @@ The woods and the creek both use the 271 species of Pennypack. A deck gets one n
 
 ## 3. Help from all neighbors
 
-Today a new game takes help from one neighbor, and asks which. The same test, with neighbors that had played 45 turns:
+Before task 87 a new game took help from one neighbor, and asked which. The same test, with neighbors that had played 45 turns:
 
 | New game at | Neighbors | Species that come: one / shared limit / all | Chapter 1 ends: none / one / shared / all | Species at turn 60: none / one / shared / all |
 |---|---:|---|---|---|
@@ -81,6 +81,19 @@ Today a new game takes help from one neighbor, and asks which. The same test, wi
 - That is about as strong as one neighbor today. Without a limit, Pennypack would get 28 species for free
 - **The game asks nothing.** It says: "Wood thrush from your Backyard wood, painted turtle from your pond"
 - Saved help holds one place and name. It needs a list of who gave what. Old saves still read, as the deal only looks at the species
+
+**Built.** The table again on the real code, with [neighbors.ts](../app/sim/audit/neighbors.ts): 24 deals a place, neighbors played for 45 turns.
+
+| New game at | Neighbors | Species that come: one / all | Chapter 1 ends: none / one / all | Species at turn 60: none / one / all |
+|---|---:|---|---|---|
+| Beaver pond | 2 | 8.6 / 11.1 | 14.4 / 14.0 / 11.9 | 97 / 102 / 102 |
+| Lower Pennypack | 5 | 12.0 / 12.0 | 19.7 / 18.0 / 16.7 | 107 / 109 / 110 |
+| Meadow | 3 | 7.5 / 11.2 | 18.0 / 15.0 / 15.7 | 85 / 90 / 92 |
+| Backyard wood | 3 | 10.8 / 12.0 | 16.2 / 13.5 / 15.0 | 93 / 103 / 104 |
+| Upper Pennypack | 2 | 11.8 / 12.0 | 15.9 / 12.3 / 11.8 | 101 / 107 / 106 |
+| Tinicum Marsh | 1 | 5.0 / 5.0 | 21.9 / 19.0 / 19.0 | 79 / 76 / 76 |
+
+All together are about as strong as the best one, as planned. "One" is the neighbor that sends the most. Up to four more can walk over corridors, as before, from all neighbors together.
 
 **Help while playing** comes second. Copied help replays exactly, because it is saved with the game. Life that arrives later can do the same as a **move**, like the events of the [trial campaign](campaign.md): it names the species and where it came from, whatever happens to that neighbor later. It comes at the start of a chapter. [Task 83](tasks.md#83-species-that-move-to-a-neighbor-with-a-limit) first tests how much is fair.
 
@@ -194,7 +207,7 @@ Steps 1 to 4 need no new rules number.
 | 1, built | Pennypack on the map becomes Lower Pennypack: new games begin at the creek after a flood. Old ones show their land in the name | Small | Safe, the seed holds the start | `schema.ts`, base pack, `decks.ts`, `PlayPage.tsx`, map box |
 | 2, built | Upper Pennypack as a place, with lines and what opens it. The two dropped spots leave the planned list | Medium | Safe, new ID | `bundle.ts`, dataset checks, base pack, map tests |
 | 3 | All neighbors help, one limit, no question | Medium | Safe, help is saved with the game | `patches.ts`, `board.ts`, `debugLog.ts`, new game, How to play |
-| 4 | Finished after chapter 4: a mark on the map, and the summary | Medium | Only read | `opening.ts`, map, end of chapter 4 |
+| 4 | **Built.** Finished after chapter 4: a mark on the map, and the summary | Medium | Only read | `opening.ts`, map, end of chapter 4 |
 | 5 | Each place its own help, then places that wait. Tasks 88 and 89 | Large | New games only. **New number** | `prices.ts`, `game.ts`, deck data, How to play |
 | 6 | Life that arrives at a new chapter, after task 83 | Large | A new move, in new games only. **New number** | `game.ts`, `arrivals.ts`, `debugLog.ts`, chapter screen |
 

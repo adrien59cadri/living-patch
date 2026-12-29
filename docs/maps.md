@@ -46,6 +46,19 @@ The player's decision (December 2026): **the world map is the campaign.** Maps o
 - **Always open**: single patches, daily patches and Practice, in every region. A place that someone began stays open
 - **A map is locked only when it is worth the wait**: three or four finished places. Until then, nothing locks
 
+### Four stages
+
+An idea of the player (December 2026): the campaign asks for a new kind of care at each stage.
+
+| Stage | What the player learns | What we have | Where it fits |
+|---|---|---|---|
+| 1. **More life** | Plants first, then the animals that need them | Chapters 1 and 2 everywhere | The first places of Pennsylvania |
+| 2. **Stand up to bad events** | Flood, drought, pests and disease, and life that softens them | Setbacks, living banks, beaver ponds | The later places of Pennsylvania |
+| 3. **Mend what people broke** | Dams, drained marshes, worn-out fields, a lost reef | Blocked streams, corridors, the reef, the farm field to come | France, and the coast |
+| 4. **Fight pollution** | Stop it, catch it, clean the water | Muddy runoff only. [Research](knowledge/pollution.md) | A late map, with a harbor |
+
+A stage adds to the ones before and takes nothing away. **To settle**: today the first map already has a blocked stream and too many deer, which belong to stage 3. They can stay as a first taste, or wait. [Task 74](tasks.md#74-the-world-map-as-the-campaign) works that out.
+
 ### One map, one watershed
 
 An idea of the player (December 2026): **draw each map around one river**, from its springs to the sea. Water, fish and mud then join the places by themselves, and what you do upstream shows downstream. How today's ideas would fall:

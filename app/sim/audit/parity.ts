@@ -21,6 +21,7 @@ import { totalOf } from '../../src/lib/score';
 
 const [, , root, place, mode, player] = process.argv;
 assert(root, 'Pass a separate baseline checkout with dependencies installed');
+assert(!mode || ['longGameIn', 'wildGameIn'].includes(mode), 'The mode is longGameIn or wildGameIn');
 const load = createRequire(resolve(root, 'app/package.json'));
 // A baseline from before the game was split has all of it in one file
 const part = (name: string) => load(existsSync(resolve(root, 'app/src/lib', name + '.ts')) ? `./src/lib/${name}.ts` : './src/lib/game.ts');
@@ -72,6 +73,7 @@ function anyMove(a: Board, left: GameState, b: Board, right: GameState, random: 
   return same[Math.floor(random() * same.length)];
 }
 
+assert(!place || place === 'daily' || old.decks.some(d => d.id === place), 'The baseline has no place ' + place);
 for (const deck of old.decks) for (const method of ['longGameIn', 'wildGameIn'] as const) {
   if ((place && place !== deck.id) || (mode && mode !== method)) continue;
   const target = now.decks.find(d => d.id === deck.id)!;

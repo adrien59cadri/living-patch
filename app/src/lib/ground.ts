@@ -34,6 +34,10 @@ const groundFit = (board: Board, state: Ground, id: string): Fit => {
 export const isPlant = (species: Species) => PLANT_FORMS.has(species.form);
 export const isThreatened = (species: Species) => THREATENED.has(species.conservation_status ?? '');
 /** A daily game ends after its last turn. A long one stops at the end of its first chapter, until the player goes on */
+/** The last chapter with goals */
+export const LAST_CHAPTER = 4;
+/** The last chapter was completed once. It stays so, whatever is lost later */
+export const isFinished = ({ long }: GameState) => (long?.chapter ?? 1) > LAST_CHAPTER || (long?.chapter === LAST_CHAPTER && !!long.isDone);
 export const isOver = (state: GameState) => (state.long ? !!state.long.isDone : state.turn >= TURNS);
 
 export const livesOnlyInPond = (species: Species) => !!species.habitat?.length && species.habitat.every(h => h === 'pond' || h === 'lake');

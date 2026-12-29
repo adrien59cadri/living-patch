@@ -1,3 +1,4 @@
+import finished from './finished-game.json' with { type: 'json' };
 import helper from './helper-game.json' with { type: 'json' };
 import { test, expect } from './fixtures';
 
@@ -123,7 +124,7 @@ test('two Pennsylvania patches, stream and tree survive a world restart by map c
   await dam.evaluate(b => window.scrollBy(0, b.getBoundingClientRect().top - 150));
   await dam.click();
   await page.goto(map + '/meadow');
-  await button('Start next to your Pennypack Creek valley').click();
+  await expect(page.getByRole('region', { name: 'Your patches next door help', exact: true })).toBeVisible();
   await button('End turn').click();
   await page.goto(map);
   const before = await games();
@@ -148,4 +149,32 @@ test('two Pennsylvania patches, stream and tree survive a world restart by map c
   await button('Restore previous map').click();
   expect(await games()).toEqual(empty);
   await expect(page.getByText(/Rivers reconnected: 0 of 1/)).toBeVisible();
+});
+
+test('a place is finished after chapter 4, and not once it is started over', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const meadow = page.getByRole('button', { name: /^Meadow/ }).first();
+  await page.goto('/#/play/world');
+  await page.evaluate(games => {
+    localStorage.setItem('living-patch-game-guide', '{"done":true}');
+    localStorage.setItem('living-patch-game-long-v1', JSON.stringify(games));
+  }, finished);
+  await page.reload();
+  await expect(page.getByRole('link', { name: /^Eastern Pennsylvania/ })).toContainText('1 finished');
+  await page.getByRole('link', { name: /^Eastern Pennsylvania/ }).click();
+  await expect(meadow).toContainText('Finished');
+  await meadow.click();
+  const end = page.getByRole('region', { name: 'End of the chapter' });
+  await expect(end).toContainText('Meadow is finished');
+  await expect(end).toContainText('What came back:');
+  await expect(end.getByRole('region', { name: 'Where next' })).toContainText(/You have not begun here yet:.*Backyard wood.*Lower Pennypack: \d+ kinds could come over, once the place is open/);
+  await end.getByRole('link', { name: 'Back to the map' }).click();
+  await meadow.click();
+  await end.getByRole('button', { name: 'Go on with this patch' }).click();
+  await expect(end).toBeHidden();
+  await page.getByRole('link', { name: 'Eastern Pennsylvania' }).click();
+  await expect(meadow).toContainText('Finished');
+  await page.getByRole('button', { name: 'Restart this map' }).click();
+  await page.getByRole('button', { name: 'Confirm restart' }).click();
+  await expect(page.getByText('Finished', { exact: true })).toHaveCount(0);
 });

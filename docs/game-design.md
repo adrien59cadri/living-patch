@@ -92,7 +92,7 @@ Hard uses a 1.5 times breeding rate. Doubling it can overwhelm the yearly hunt o
 | Take root or meet the starting situation | Establish food and residents. A flood, a heavy herd, a lawn, a thicket or a damaged pond can change the opening. |
 | Address the land | Heal banks, open the canopy, hold back scrub, fill the forest floor, rebuild hedges or bring back hunters. |
 | Make it whole | Support more of the food web and make lasting investments. |
-| Let it go | Keep the patch functioning through five quiet turns. Routine work by helpers makes that possible. |
+| Let it go | Keep the patch functioning through five quiet turns. Routine work by helpers makes that possible. The place then counts as finished on the map, for good, until a new game begins there. The mark is worked out from the saved game. |
 | Your own way | Continue the patch, help neighbors where connected or try stepping back if eligible. |
 
 Long games rotate setbacks at twelve-turn intervals. Each wish fulfilled pays 5 effort and brings another wish. Replacing one costs 2. Goals should create reasons to act after the first few turns, even when the player has effort to spare.
@@ -144,9 +144,9 @@ A creek dam costs 15 and holds for twelve turns unless renewed. Repair near expi
 
 ## The world
 
-[Connections](../app/src/lib/patches.ts) filter arrivals by destination, route and recorded travel ability. Up to twelve species can come from a neighboring patch in Let them come. Help is copied when a patch starts so playing upstream tomorrow cannot rewrite yesterday’s downstream game. A shared nursery costs 10 beyond the nursery and can offer up to six plants. A corridor across a road costs 25 and works both ways. Removing a stream barrier and building a fish ladder differ in who can pass.
+[Connections](../app/src/lib/patches.ts) filter arrivals by destination, route and recorded travel ability. Up to twelve species can come by air, water or birds in Let them come, from all neighboring patches together. Up to four more walk over corridors. The neighbors take turns, each giving its best-linked species first, and also share the limits of three kinds of seed and six nursery plants. Help is copied when a patch starts so playing upstream tomorrow cannot rewrite yesterday’s downstream game. A shared nursery costs 10 beyond the nursery and can offer up to six plants. A corridor across a road costs 25 and works both ways. Removing a stream barrier and building a fish ladder differ in who can pass.
 
-On the map, a new patch takes help if a neighbor can give it; if several can, the player picks one. With no available help it starts without a choice. Map starts use the usual situation, while single patches retain their start choices. Restarting the same patch keeps its original deal and help.
+On the map, a new patch takes help from every neighbor that can give it, without a question, and says at its start who gives what. The saved help and its short code name each giver (`from`). Older games had help from one neighbor and still read the same. Map starts use the usual situation, while single patches retain their start choices. Restarting the same patch keeps its original deal and help.
 
 - **Seed**: 8 effort for one plant with 7 or more, up to 3 kinds. It grows from the start in the new game. The federal [Seeds of Success](https://www.blm.gov/sites/default/files/docs/2026-03/SOS_Protocol_Quick_Guide_And_Glossary_2026.pdf) rule is at most 20% of the ripe seed in a day, so the patch loses nothing.
 - **Why it is true to life**: patches linked by strips of habitat gained 24 more kinds of plants in 18 years than patches without ([Damschen and others 2019](https://news.wisc.edu/?p=64037)). That is plants in South Carolina. Which places are linked here, and the numbers, are game rules. Each path says in `about` what is real.

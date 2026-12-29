@@ -1,5 +1,6 @@
+import { takenHelp } from '../../lib/givers';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { isOver, nameOf } from '../../lib/ground';
 import { BOX_COST, FENCE_COST, SEED_COST } from '../../lib/numbers';
 import { canDo, priceOf } from '../../lib/prices';
@@ -24,6 +25,7 @@ import { ChapterEnd } from './ChapterEnd';
 import { Details } from './Details';
 import { Growing } from './Growing';
 import { Hand } from './Hand';
+import { HelpNote } from './HelpNote';
 import { Nearby } from './Nearby';
 import { Settling } from './Settling';
 import { Valley } from './Valley';
@@ -74,10 +76,10 @@ interface MissionProps {
   end: (state: GameState) => ReactNode;
 }
 
-interface Props { replay?: Timeline; region?: string; board: Board; goal: Goal | null; shelf: Shelf; place: string; mode: Mode; connected?: Deck[]; mission?: MissionProps; /** What this patch opens on the map */ opens?: (state: GameState) => ReactNode }
+interface Props { replay?: Timeline; region?: string; board: Board; goal: Goal | null; shelf: Shelf; place: string; mode: Mode; connected?: Deck[]; mission?: MissionProps; /** What this patch opens on the map */ opens?: (state: GameState) => ReactNode; /** Where the map is, and what this patch could give next door */ mapOf?: (state: GameState) => ComponentProps<typeof ChapterEnd>['map'] }
 
 /** Without a goal it is a long game, which has no stars and no end. */
-export function Game({ replay, region, board, goal, shelf, place, mode, connected = [], mission, opens }: Props) {
+export function Game({ replay, region, board, goal, shelf, place, mode, connected = [], mission, opens, mapOf }: Props) {
   const [line, setLine] = useState<Timeline>(() => replay ?? timelineOf(board, shelf.read()) ?? timelineOf(board, [])!);
   // While watching, the game is played back and can't be changed. `from` is where to return to
   const [watching, setWatching] = useState<{ from: number; playing: boolean } | null>(replay ? { from: replay.at, playing: false } : null);
@@ -191,14 +193,16 @@ export function Game({ replay, region, board, goal, shelf, place, mode, connecte
 
   // What makes this land special comes first. Once the game is under way it makes room, and stays further down
   const isFresh = line.moves.length === 0;
+  const taken = takenHelp(board);
   const special = board.isLong && <Special title="Special here" features={featuresOfBoard(board)} />;
 
   return (
     <div ref={top} className={`scroll-mt-[49px] space-y-3 ${started ? 'min-h-[calc(100dvh-49px)]' : ''}`}>
       {isFresh && special}
+      {isFresh && taken && <HelpNote help={taken} nameOf={id => nameOf(board, id)} title="Your patches next door help" most={4} />}
       <ScoreBar water={water} board={board} state={state} goal={goal} total={total} best={best} gain={last?.gain ?? null} />
       {over && mission?.isDone(state) && !watching && mission.end(state)}
-      {over && state.long && !mission?.isDone(state) && !watching && <ChapterEnd board={board} state={state} justFinished={last !== null} onGoOn={() => move({ type: 'goOn' })} connected={connected.map(d => d.name)} />}
+      {over && state.long && !mission?.isDone(state) && !watching && <ChapterEnd board={board} state={state} justFinished={last !== null} onGoOn={() => move({ type: 'goOn' })} connected={connected.map(d => d.name)} map={mapOf?.(state)} />}
       {firsts.length > 0 && (
         <p role="status" className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-stone-800">
           🏆 {ALL_FIRSTS.filter(f => firsts.includes(f.id)).map(f => <span key={f.id}><strong>{f.icon} {f.name}.</strong> </span>)}A first for you. <Link to="/play/records" className="text-emerald-700 underline">See all</Link>
