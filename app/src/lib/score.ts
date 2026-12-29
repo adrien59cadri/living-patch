@@ -49,7 +49,35 @@ export function foodChains(board: Board, patch: string[]): Map<string, string[]>
 
 /** Each species' step in its food chain: 0 for plants and fungi, 1 for an animal that feeds on them, and so on. */
 export function chainSteps(board: Board, patch: string[]): Map<string, number> {
-  return new Map([...foodChains(board, patch)].map(([id, chain]) => [id, chain.length - 1]));
+  const step = stepsIn(board, patch);
+  return new Map(patch.map(id => [id, step(id)]));
+}
+
+/** The step of a single species. The others are not worked out. */
+export const stepOf = (board: Board, patch: string[], id: string): number => stepsIn(board, patch)(id);
+
+/** What each species feeds on, once for each board: the search for a goal asks thousands of times. */
+const foods = new WeakMap<Board['needs'], Map<string, string[]>>();
+
+/** The same walk as `foodChains`, which only counts. */
+function stepsIn(board: Board, patch: string[]): (id: string) => number {
+  const here = new Set(patch);
+  let foodOf = foods.get(board.needs);
+  if (!foodOf) foods.set(board.needs, foodOf = new Map([...board.needs].map(([id, needs]) => [id, needs.filter(n => n.kind === 'food').flatMap(n => n.providers)])));
+  const top = STEP_POINTS.length - 1;
+  const above: string[] = [];
+  const climb = (id: string): number => {
+    let longest = 0;
+    for (const p of foodOf.get(id) ?? []) {
+      if (longest >= top || above.length > top) break;
+      if (!here.has(p) || p === id || above.includes(p)) continue;
+      above.push(id);
+      longest = Math.max(longest, climb(p) + 1);
+      above.pop();
+    }
+    return Math.min(longest, top);
+  };
+  return climb;
 }
 
 export const isKeystone = (board: Pick<Board, 'speciesById'>, id: string) => board.speciesById.get(id)!.is_keystone === true;
@@ -62,16 +90,35 @@ export const pillarsOf = (board: Linked, patch: string[]): Set<string> =>
 export const isThriving = (board: Board, state: Pick<GameState, 'patch' | 'count'>, id: string) =>
   board.needs.has(id) && countOf(board, state, id) >= THRIVING_AT && !isUnhunted(board, state.patch, id);
 
+/** The other end of each link, by where it starts. Most links of a board lead to species that are not in the patch. */
+const targetsByLinks = new WeakMap<Board['links'], Map<string, string[]>>();
+
+function targetsOf(links: Board['links']): Map<string, string[]> {
+  let targets = targetsByLinks.get(links);
+  if (!targets) {
+    targetsByLinks.set(links, targets = new Map());
+    for (const { from, to } of links) {
+      const known = targets.get(from);
+      if (known) known.push(to);
+      else targets.set(from, [to]);
+    }
+  }
+  return targets;
+}
+
 /** The score of a patch by itself, or of a whole game with what else counts. */
 export function scoreOf(board: Board, patch: string[], { settlement, held = false, wished = false, cover = {}, count = {} }: Partial<Pick<GameState, 'settlement' | 'held' | 'wished' | 'cover' | 'count'>> = {}): Score {
   const here = new Set(patch);
   let links = 0;
   const linksEach = new Map<string, number>();
-  for (const { from, to } of board.links) {
-    if (!here.has(from) || !here.has(to)) continue;
-    links += 1;
-    linksEach.set(from, (linksEach.get(from) ?? 0) + 1);
-    linksEach.set(to, (linksEach.get(to) ?? 0) + 1);
+  const targets = targetsOf(board.links);
+  for (const from of here) {
+    for (const to of targets.get(from) ?? []) {
+      if (!here.has(to)) continue;
+      links += 1;
+      linksEach.set(from, (linksEach.get(from) ?? 0) + 1);
+      linksEach.set(to, (linksEach.get(to) ?? 0) + 1);
+    }
   }
   let pillars = 0;
   for (const [id, count] of linksEach) if (count >= linksToBePillar(board, id)) pillars += 1;
