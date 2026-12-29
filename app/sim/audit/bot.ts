@@ -7,14 +7,18 @@ import type { Board, GameState, Move } from '../../src/lib/board';
 export const end: Move = { type: 'end' };
 export type Policy = 'cards' | 'care' | 'noVolunteers' | 'noHunt' | 'randomCare';
 
+/** What a player decides once, for a whole game: the turn from which groups are invited, and what is done about deer */
+export interface Way { volunteersFrom: number; hunt: boolean; cull: 'never' | 'unhunted' | 'always' }
+const wayOf = (policy: Policy): Way => ({ volunteersFrom: policy === 'noVolunteers' ? Infinity : 0, hunt: policy !== 'noHunt', cull: 'unhunted' });
+
 // Save for the next priority instead of spending the last effort on a cheap card.
-export function choose(b: Board, s: GameState, policy: Policy, random: () => number): Move {
+export function choose(b: Board, s: GameState, policy: Policy, random: () => number, way = wayOf(policy)): Move {
   const chapter = s.long?.chapter;
   if (policy !== 'cards') {
     const priorities: Move[] = [];
-    if (s.volunteers < 2 && s.turn < 8 && policy !== 'noVolunteers') priorities.push({ type: 'volunteer' });
-    if (policy !== 'noHunt') priorities.push({ type: 'hunt' });
-    if (!s.isHunted && s.herd >= 3) priorities.push({ type: 'cull' });
+    if (s.volunteers < 2 && s.turn >= way.volunteersFrom && s.turn < way.volunteersFrom + 8) priorities.push({ type: 'volunteer' });
+    if (way.hunt) priorities.push({ type: 'hunt' });
+    if (s.herd >= 3 && (way.cull === 'always' || (way.cull === 'unhunted' && !s.isHunted))) priorities.push({ type: 'cull' });
     priorities.push({ type: 'crew' });
     if (!s.long?.hasCrew) for (const id of Object.keys(s.cover)) priorities.push({ type: 'pull', id });
     if (chapter === 4) priorities.push({ type: 'deer_fence' });
