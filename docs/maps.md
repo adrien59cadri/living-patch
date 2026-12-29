@@ -74,7 +74,7 @@ The player's decision (December 2026): **each map is one river that a person can
 |---|---|---|---|
 | **Pennypack Creek** | Meadow, Worn-out farm field, Beaver pond, Upper Pennypack, Lower Pennypack. Backyard wood (invented) | The mouth: an old dump and a stabilized bank [[K168](knowledge/sources.md)]; check distinct field and pond locations | [Draft below](#pennypack-creek-from-the-preserve-to-the-mouth); not all locations are established |
 | **The Delaware at Philadelphia** | Mussel river (Schuylkill), Tinicum Marsh (Darby Creek); possible riverfront sites | Check the riverfront and the boundaries with Rancocas and Delaware Bay | [Draft below](#the-delaware-at-philadelphia); one to play |
-| **New York Harbor** | Oyster reef, and Clam bay on Long Island if bays may be neighbors | A tidal marsh of the Hudson, a street that drains to the harbor | One to play. The best home for pollution |
+| **New York Harbor** | Oyster reef, Hudson marshes, Gowanus street and canal | Check distinct choices and site-level pollution effects | [Draft below](#new-york-harbor); Shinnecock is a separate bay |
 | **Wading and Mullica** | Cedar swamp, Pine Barrens on the coast side | The bay at the mouth | Two researched |
 | **Élorn and the bay of Brest** | Élorn valley, and the hedge farm on the Mignonne | The dam and its lake, the salmon's spawning beds, the river mouth, the bay | One to play |
 | **Leyre and Arcachon Bay** | Sore, then Graveyron | The wooded river between them, the delta, the bay | Two researched, **really joined by water** |
@@ -185,6 +185,20 @@ Water connects these places through the Delaware, not necessarily through the ot
 **What to do with the other four:** keep the [Mountain brook](sheets/pennsylvania.md#mountain-brook) with the Lehigh headwaters, and investigate a Rancocas map for [Pine woods](sheets/coast.md#pine-barrens) instead of assuming its headwaters fit on this urban reach. Put [Second reef](sheets/coast.md#second-reef) and [Brackish marsh](sheets/coast.md#brackish-marsh) in a Delaware Bay candidate, not beside the mountain brook on one small map. These are research groupings, not changes to games or saved places. A real riverfront has been found, so no additional invented place is proposed. Four candidates are not four playable games: only Tinicum is built, and the two new sites need species, outcomes and a comparison with Pennypack's trash-bearing mouth.
 
 ## 2. The coast
+
+### New York Harbor
+
+This draft keeps a lower Hudson estuary, harbor and Gowanus branch, **not** a single sequence of patches. The tidal Hudson reaches the harbor, while street runoff in Gowanus enters a different drainage branch; both exchange water with the harbor. Piermont is an upstream Hudson candidate, and the Gowanus Canal connects to Upper New York Bay through Gowanus Bay [[K189](knowledge/sources.md)]. A direct journey of pollution from this street to the Brooklyn reef was **not found**. Shinnecock's clam bay is a separate lagoon, not a harbor neighbor established by the [coast sheet](sheets/coast.md#clam-bay).
+
+| Place | Land | What it asks that the others do not | What runs down to the next place | State |
+|---|---|---|---|---|
+| Piermont Marsh | Brackish tidal marsh | Protect an eroding marsh edge or leave it to change | Hudson estuary water moves toward the harbor; tides move both ways | Real candidate: a 2022 pilot tested shoreline structures; results of a treatment comparison were not found [[K184](knowledge/sources.md)] |
+| Gansevoort Peninsula | Planted Hudson salt marsh and submerged structures | Protect an urban marsh edge while providing submerged habitat | Hudson estuary exchanges water with the harbor | Real candidate: the park installed a marsh and habitat structures in 2022; biological monitoring is under way [[K185](knowledge/sources.md)] |
+| Second Street, Gowanus | Paved street and rain garden | Capture runoff before it reaches the sewer or canal | Runoff is intercepted at the canal-side Sponge Park; overflow routes vary with the system | Real candidate: the local conservancy describes a completed rain garden, not a measured pollution reduction [[K186](knowledge/sources.md)] |
+| Gowanus Canal | Industrial canal with contaminated sediment | Remove or isolate old contamination while controlling new inputs | Canal connects to Gowanus Bay [K187]; tidal water also moves upstream | Real cleanup: upper-section construction completed in 2024; later work continues [K187]. No ecological recovery comparison found |
+| Brooklyn Bridge Park oyster reef | Harbor bottom with restored oysters | Add oysters now or reserve effort for another place | Harbor water is tidal; a direct route from the canal to this reef is not established | Playable analogue: repeated additions sustain the site; wild recruitment remains below mortality across monitored sites [[K188](knowledge/sources.md)] |
+
+Water joins these places at estuary scale, not necessarily through each row in order. A fish, bird or oyster larva tracked between any two selected sites: **not found** in the Piermont, Gowanus and oyster-monitoring accounts checked. Gansevoort and the Brooklyn reef both use oyster habitat; keep them separate only if future work establishes different decisions. Piermont is upriver, so check whether that extent fits the player's harbor-sized map before treating it as a place on it.
 
 New York Harbor and the Pine Barrens are not in the Delaware creeks above, so they would get a map of their own. The reef would then move there from the first map.
 
