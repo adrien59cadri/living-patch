@@ -5,7 +5,7 @@ description: Use to review LivingPatch place sheets in docs/sheets, before marki
 
 # Review place sheets
 
-The writer does this before marking the pull request ready, the reviewer again before merging. Read only the sheets that changed.
+The writer does this first, the reviewer again before merging. Read only the sheets that changed.
 
 ## 1. Let the script look first
 
@@ -19,7 +19,7 @@ Run `npm run check:docs`. It finds missing [fields](../../../docs/maps.md#place-
 - A result from elsewhere is an example, never proof for this site.
 - Links between places need a recorded journey, or water that really runs there.
 - "Not found" is a good answer when it says where one looked.
-- No quotes are needed. Say what the source found in your own words, with the link and the page or section. A short quote is fine, in its own language and word for word. Follow the [licenses](../../../docs/licenses.md). Never give the exact place of a rare species.
+- Quotes are not needed. A summary in one's own words, with link and page, is enough. Follow the [licenses](../../../docs/licenses.md). Never give the exact place of a rare species.
 
 ## 3. Ask what the place adds
 
