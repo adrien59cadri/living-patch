@@ -27,6 +27,38 @@ export type CommonsPhoto = {
   attribution: string | null;
 };
 
+export function commonsFileLink(imageUrl: string): string {
+  const url = new URL(imageUrl);
+  const parts = url.pathname.split('/');
+  const index = parts.indexOf('commons');
+  if (!['upload.wikimedia.org', 'thumb.wikimedia.org'].includes(url.hostname)
+    || !url.pathname.startsWith('/wikipedia/commons/') || index < 0) throw new Error(`Not a Commons upload: ${imageUrl}`);
+  const name = parts[index + (parts[index + 1] === 'thumb' ? 4 : 3)];
+  if (!name) throw new Error(`No Commons filename in ${imageUrl}`);
+  return `/wiki/${encodeURIComponent(`File:${decodeURIComponent(name)}`)}`;
+}
+
+export function assessCommonsPhoto(photo: CommonsPhoto) {
+  const reasons: string[] = [];
+  if (!photo.author) reasons.push('author not supplied');
+  if (!photo.license) reasons.push('license not supplied');
+  else if (/^GFDL/i.test(photo.license)) reasons.push('GFDL needs a human to look for a replacement');
+  else if (!/^(?:CC BY(?:-SA)?\s+\d+(?:\.\d+)*(?:\s+(?:[a-z]{2}|unported|international))?|CC0(?:\s+1\.0)?|Public domain|Attribution|MIT|BSD|Apache(?:\s+\d+(?:\.\d+)*)?)$/i.test(photo.license)) {
+    reasons.push(`license not on the accepted list: ${photo.license}`);
+  }
+  if (/^Attribution$/i.test(photo.license ?? '') && !photo.attribution) reasons.push('required attribution not supplied');
+  if (!photo.license_url || !/^https?:\/\//i.test(photo.license_url)) reasons.push('license link not supplied');
+  if (reasons.length || !photo.author || !photo.license || !photo.license_url) return { status: 'review' as const, reasons };
+  return {
+    status: 'ready' as const,
+    image: {
+      url: photo.url, source_url: photo.source_url, author: photo.author,
+      license: photo.license, license_url: photo.license_url,
+      ...(photo.attribution ? { attribution: photo.attribution } : {}),
+    },
+  };
+}
+
 function text(value: string | number | undefined): string | null {
   if (value === undefined) return null;
   return load(String(value)).text().replace(/\s+/g, ' ').trim() || null;

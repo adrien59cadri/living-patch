@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { commonsPhoto, fetchCommonsPhoto } from '../../lib/commons.js';
+import { assessCommonsPhoto, commonsFileLink, commonsPhoto, fetchCommonsPhoto } from '../../lib/commons.js';
 import { RequestClient } from '../../lib/request.js';
 
 const answer = {
@@ -46,5 +46,18 @@ describe('Commons photo metadata', () => {
     await expect(fetchCommonsPhoto('/wiki/File:Oak%20tree.jpg', client)).rejects.toThrow('403');
     expect(String(fetch.mock.calls[0][0])).toContain('Oak+tree.jpg');
     await expect(fetchCommonsPhoto('/wiki/Oak', client)).rejects.toThrow('Not a Wikimedia file page');
+  });
+
+  it('resolves a thumbnail to its original file and flags incomplete or restricted credits', () => {
+    expect(commonsFileLink('https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Oak%20tree.jpg/960px-Oak.jpg'))
+      .toBe('/wiki/File%3AOak%20tree.jpg');
+    expect(commonsFileLink('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Oak%20tree.jpg/960px-Oak.jpg'))
+      .toBe('/wiki/File%3AOak%20tree.jpg');
+    expect(() => commonsFileLink('https://example.org/photo.jpg')).toThrow('Not a Commons upload');
+    const photo = commonsPhoto(answer)!;
+    expect(assessCommonsPhoto(photo)).toMatchObject({ status: 'ready', image: { author: 'A & B' } });
+    expect(assessCommonsPhoto({ ...photo, author: null, license: 'GFDL 1.2', license_url: null }))
+      .toMatchObject({ status: 'review', reasons: ['author not supplied', expect.stringContaining('GFDL'), 'license link not supplied'] });
+    expect(assessCommonsPhoto({ ...photo, license: 'CC BY-NC 4.0' }).status).toBe('review');
   });
 });

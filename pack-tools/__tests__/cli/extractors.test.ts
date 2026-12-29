@@ -15,7 +15,7 @@ vi.mock('../../lib/taxa-file.js', () => ({
   resolveCommonName: (name: string | { en: string }) => typeof name === 'string' ? name : name.en,
 }));
 vi.mock('../../lib/wikipedia-scraper.js', () => ({
-  scrapeSpeciesImage: mocks.image,
+  scrapeCommonsImage: mocks.image,
   scrapeConservationStatus: mocks.status,
 }));
 vi.mock('../../lib/wikipedia-names.js', () => ({ fetchLangName: mocks.name }));
@@ -24,13 +24,18 @@ import { main as images } from '../../cli/fetch-images.js';
 import { main as repair } from '../../cli/fix-broken-images.js';
 import { main as names } from '../../cli/fetch-names.js';
 import { main as status } from '../../cli/fetch-conservation-status.js';
+import { RequestClient } from '../../lib/request.js';
 
-const image = { url: 'https://example.org/a.jpg', author: 'A', source_url: 'https://example.org/a' };
+const image = {
+  url: 'https://example.org/a.jpg', author: 'A', source_url: 'https://example.org/a',
+  license: 'CC BY 4.0', license_url: 'https://creativecommons.org/licenses/by/4.0/',
+};
+const commonsImage = { ...image, attribution: null };
 const commands = [
-  { name: 'images', run: images, lookup: mocks.image, result: image, args: [] },
+  { name: 'images', run: images, lookup: mocks.image, result: commonsImage, args: [] },
   { name: 'names', run: names, lookup: mocks.name, result: 'Chêne', args: ['--lang', 'fr'] },
   { name: 'status', run: status, lookup: mocks.status, result: 'LC', args: [] },
-  { name: 'repair', run: repair, lookup: mocks.image, result: image, args: [] },
+  { name: 'repair', run: repair, lookup: mocks.image, result: commonsImage, args: [] },
 ];
 
 function taxa(count: number) {
@@ -89,22 +94,82 @@ describe.each(commands)('$name command', ({ run, lookup, result, args }) => {
 });
 
 it('repairs confirmed missing images but leaves an unavailable image intact', async () => {
+  vi.useFakeTimers();
   const data = { taxa: [
     { ...taxa(1).taxa[0], image: { url: 'https://example.org/missing.jpg', author: 'Old' } },
     { ...taxa(1).taxa[0], image: { url: 'https://example.org/busy.jpg', author: 'Old' } },
   ] };
   mocks.loadTaxa.mockReturnValue(data);
-  mocks.image.mockResolvedValue(image);
+  mocks.image.mockResolvedValue(commonsImage);
   const fetchMock = vi.fn()
     .mockResolvedValueOnce(new Response(null, { status: 404 }))
-    .mockResolvedValueOnce(new Response(null, { status: 429 }));
+    .mockImplementation(async () => new Response(null, { status: 429 }));
   vi.stubGlobal('fetch', fetchMock);
   try {
-    expect(await repair(['--delay', '0'])).toBe(1);
+    const result = repair(['--delay', '0']);
+    await vi.runAllTimersAsync();
+    expect(await result).toBe(1);
     expect(data.taxa[0].image).toEqual(image);
     expect(data.taxa[1].image.url).toBe('https://example.org/busy.jpg');
     expect(mocks.image).toHaveBeenCalledTimes(1);
   } finally {
     vi.unstubAllGlobals();
+    vi.useRealTimers();
+  }
+});
+
+it('does not save a photo with incomplete Commons credits', async () => {
+  const data = taxa(1);
+  mocks.loadTaxa.mockReturnValue(data);
+  mocks.image.mockResolvedValue({ ...commonsImage, author: null });
+  expect(await images(['--delay', '0'])).toBe(0);
+  expect(data.taxa[0]).not.toHaveProperty('image');
+  expect(mocks.saveTaxa).not.toHaveBeenCalled();
+  expect(vi.mocked(console.log).mock.calls.flat().join('\n')).toMatch(/needs a person/i);
+});
+
+it('updates credits for the existing file without replacing its photo', async () => {
+  const url = 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Oak.jpg/960px-Oak.jpg';
+  const data = { taxa: [{ ...taxa(1).taxa[0], image: { url, author: 'Old' } }] };
+  mocks.loadTaxa.mockReturnValue(data);
+  const fetch = vi.spyOn(RequestClient.prototype, 'fetch').mockResolvedValue(new Response(JSON.stringify({
+    query: { pages: [{ title: 'File:Oak.jpg', imageinfo: [{
+      url: 'https://upload.wikimedia.org/original.jpg',
+      descriptionurl: 'https://commons.wikimedia.org/wiki/File:Oak.jpg',
+      extmetadata: {
+        Artist: { value: 'New author' },
+        LicenseShortName: { value: 'CC BY 4.0' },
+        LicenseUrl: { value: 'https://creativecommons.org/licenses/by/4.0/' },
+      },
+    }] }] },
+  })));
+  try {
+    expect(await images(['--credits', '--delay', '0'])).toBe(0);
+    expect(data.taxa[0].image).toMatchObject({
+      url, author: 'New author', license: 'CC BY 4.0', source_url: 'https://commons.wikimedia.org/wiki/File:Oak.jpg',
+    });
+    expect(mocks.saveTaxa).toHaveBeenCalled();
+    expect(mocks.image).not.toHaveBeenCalled();
+  } finally {
+    fetch.mockRestore();
+  }
+});
+
+it('reviews credits in check mode without changing the saved taxon', async () => {
+  const image = { url: 'https://upload.wikimedia.org/wikipedia/commons/a/ab/Oak.jpg', author: 'Old' };
+  const data = { taxa: [{ ...taxa(1).taxa[0], image: { ...image } }] };
+  mocks.loadTaxa.mockReturnValue(data);
+  const fetch = vi.spyOn(RequestClient.prototype, 'fetch').mockResolvedValue(new Response(JSON.stringify({
+    query: { pages: [{ title: 'File:Oak.jpg', imageinfo: [{
+      url: image.url, descriptionurl: 'https://commons.wikimedia.org/wiki/File:Oak.jpg',
+      extmetadata: { Artist: { value: 'New' }, LicenseShortName: { value: 'CC BY 4.0' }, LicenseUrl: { value: 'https://creativecommons.org/licenses/by/4.0/' } },
+    }] }] },
+  })));
+  try {
+    expect(await images(['--credits', '--check', '--delay', '0'])).toBe(0);
+    expect(data.taxa[0].image).toEqual(image);
+    expect(mocks.saveTaxa).not.toHaveBeenCalled();
+  } finally {
+    fetch.mockRestore();
   }
 });

@@ -7,6 +7,7 @@
  */
 
 import { fetchPolitely } from './wikipedia-scraper.js';
+import { RequestClient } from './request.js';
 
 const API_BASE = 'https://en.wikipedia.org/w/api.php';
 
@@ -15,7 +16,7 @@ const API_BASE = 'https://en.wikipedia.org/w/api.php';
  * Follows redirects via `&redirects=1`. Returns null if the page does not exist
  * or resolves to a disambiguation page.
  */
-export async function resolveWikipediaTitle(name: string): Promise<string | null> {
+export async function resolveWikipediaTitle(name: string, client?: RequestClient): Promise<string | null> {
   const params = new URLSearchParams({
     action: 'query',
     titles: name,
@@ -27,7 +28,7 @@ export async function resolveWikipediaTitle(name: string): Promise<string | null
 
   const url = `${API_BASE}?${params}`;
 
-  const response = await fetchPolitely(url);
+  const response = await fetchPolitely(url, client);
   if (!response.ok) throw new Error(`Wikipedia answered ${response.status} for "${name}"`);
   const json = (await response.json()) as WikiQueryResponse;
   const pages = json?.query?.pages;
@@ -44,7 +45,7 @@ export async function resolveWikipediaTitle(name: string): Promise<string | null
  * the title of the corresponding article in that language (the vernacular name),
  * or null if no interlanguage link exists.
  */
-export async function fetchLangLink(pageTitle: string, lang: string): Promise<string | null> {
+export async function fetchLangLink(pageTitle: string, lang: string, client?: RequestClient): Promise<string | null> {
   const params = new URLSearchParams({
     action: 'query',
     titles: pageTitle,
@@ -55,7 +56,7 @@ export async function fetchLangLink(pageTitle: string, lang: string): Promise<st
 
   const url = `${API_BASE}?${params}`;
 
-  const response = await fetchPolitely(url);
+  const response = await fetchPolitely(url, client);
   if (!response.ok) throw new Error(`Wikipedia answered ${response.status} for "${pageTitle}"`);
   const json = (await response.json()) as WikiLangLinksResponse;
   const pages = json?.query?.pages;
@@ -75,14 +76,15 @@ export async function fetchLangName(
   latinName: string | null | undefined,
   enName: string,
   lang: string,
+  client?: RequestClient,
 ): Promise<string | null> {
   const candidates = [latinName, enName].filter((c): c is string => Boolean(c));
 
   for (const candidate of candidates) {
-    const pageTitle = await resolveWikipediaTitle(candidate);
+    const pageTitle = await resolveWikipediaTitle(candidate, client);
     if (!pageTitle) continue;
 
-    const name = await fetchLangLink(pageTitle, lang);
+    const name = await fetchLangLink(pageTitle, lang, client);
     if (name) return name;
   }
 

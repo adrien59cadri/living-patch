@@ -23,13 +23,25 @@ describe('shared requests', () => {
     const fetch = vi.fn().mockImplementation(async () => new Response('answer', { headers: { 'content-type': 'text/plain' } }));
     vi.stubGlobal('fetch', fetch);
     const writer = new RequestClient({ cacheDir: dir, readCache: true, writeCache: true });
+    const reader = new RequestClient({ cacheDir: dir, readCache: true, writeCache: false });
     expect(await (await writer.fetch('https://example.test/a')).text()).toBe('answer');
-    expect(await (await writer.fetch('https://example.test/a')).text()).toBe('answer');
+    expect(await (await reader.fetch('https://example.test/a')).text()).toBe('answer');
     expect(fetch).toHaveBeenCalledTimes(1);
     const before = await fs.readdir(dir);
     const check = new RequestClient({ cacheDir: dir, readCache: true, writeCache: false });
     expect(await (await check.fetch('https://example.test/b')).text()).toBe('answer');
     expect(await fs.readdir(dir)).toEqual(before);
+  });
+
+  it('does not cache authenticated or private responses', async () => {
+    const dir = await cacheDir();
+    vi.stubGlobal('fetch', vi.fn()
+      .mockResolvedValueOnce(new Response('secret'))
+      .mockResolvedValueOnce(new Response('private', { headers: { 'cache-control': 'private' } })));
+    const client = new RequestClient({ cacheDir: dir, writeCache: true });
+    await client.fetch('https://example.test/a', { headers: { authorization: 'Bearer test' } });
+    await client.fetch('https://example.test/b');
+    expect(await fs.readdir(dir)).toEqual([]);
   });
 
   it('does not cache refusals or block pages', async () => {
@@ -55,6 +67,19 @@ describe('shared requests', () => {
     await vi.advanceTimersByTimeAsync(2999);
     expect(fetch).toHaveBeenCalledTimes(1);
     await vi.advanceTimersByTimeAsync(1);
+    expect((await result).status).toBe(200);
+  });
+
+  it('respects a retry-after date rather than retrying too soon', async () => {
+    vi.useFakeTimers();
+    const fetch = vi.fn()
+      .mockResolvedValueOnce(new Response('', { status: 503, headers: { 'retry-after': new Date(Date.now() + 3000).toUTCString() } }))
+      .mockResolvedValueOnce(new Response('ok'));
+    vi.stubGlobal('fetch', fetch);
+    const result = new RequestClient().fetch('https://example.test/a');
+    await vi.advanceTimersByTimeAsync(1999);
+    expect(fetch).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(1001);
     expect((await result).status).toBe(200);
   });
 

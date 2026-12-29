@@ -6,8 +6,11 @@
  */
 
 import { load } from 'cheerio';
-import { delay } from './rate-limiter.js';
 import { isBlockMessage, wordsOf } from './online-check.js';
+import { fetchCommonsPhoto, type CommonsPhoto } from './commons.js';
+import { RequestClient } from './request.js';
+
+export { userAgent } from './request.js';
 
 interface ScrapedImage {
   url: string;
@@ -36,33 +39,8 @@ const IUCN_TEXT_MAP: Record<string, ConservationStatus> = {
   'dd': 'DD',
 };
 
-/**
- * Who is asking. Wikimedia wants scripts to say how to reach their owner, and may refuse those that do not.
- * Set WIKIMEDIA_CONTACT to a web page or an address before a long run.
- */
-export function userAgent(contact = process.env.WIKIMEDIA_CONTACT?.trim()): string {
-  return contact ? `LivingPatchBot/1.0 (${contact})` : 'Mozilla/5.0 (compatible; LivingPatchBot/1.0)';
-}
-
-/** Too many requests, or busy: ask again later. Anything else is an answer */
-const ASK_AGAIN = [429, 503];
-const MAX_TRIES = 5;
-
-/**
- * Fetches a page, and waits as long as Wikipedia asks when it wants fewer requests.
- * Without this, a refusal would look the same as a species without a page.
- */
-export async function fetchPolitely(url: string): Promise<Response> {
-  for (let attempt = 1; ; attempt++) {
-    const response = await fetch(url, {
-      headers: { 'User-Agent': userAgent() },
-    });
-    if (!ASK_AGAIN.includes(response.status)) return response;
-    if (attempt === MAX_TRIES) throw new Error(`Wikipedia still answers ${response.status} after ${MAX_TRIES} tries. Run again later`);
-    const asked = Number(response.headers?.get('retry-after')) * 1000;
-    await delay(Math.min(asked > 0 ? asked : 5000 * attempt, 120000));
-  }
-}
+const defaultClient = new RequestClient();
+export const fetchPolitely = (url: string, client = defaultClient): Promise<Response> => client.fetch(url);
 
 /**
  * Converts a species name to a Wikipedia page title
@@ -110,10 +88,10 @@ export function pageNames(latinName: string | null | undefined, commonName: stri
  * @param speciesName Common name or latin name
  * @returns HTML content or null if page not found
  */
-export async function fetchWikipediaPage(speciesName: string): Promise<string | null> {
+export async function fetchWikipediaPage(speciesName: string, client = defaultClient): Promise<string | null> {
   const title = speciesNameToWikiTitle(speciesName);
   const url = `https://en.wikipedia.org/wiki/${encodeURIComponent(title)}`;
-  const response = await fetchPolitely(url);
+  const response = await fetchPolitely(url, client);
   if (response.status === 404 || response.status === 410) return null;
   if (!response.ok) throw new Error(`Wikipedia answered ${response.status} for "${speciesName}"`);
   const html = await response.text();
@@ -159,12 +137,12 @@ export function extractImageLink(html: string): string | null {
  * @param fileLink File page link (e.g., "/wiki/File:Bubo_virginianus.jpg")
  * @returns Object with url and author, or null if unable to extract
  */
-export async function fetchFilePageAndExtractData(fileLink: string): Promise<ScrapedImage | null> {
+export async function fetchFilePageAndExtractData(fileLink: string, client = defaultClient): Promise<ScrapedImage | null> {
   try {
     // Wikipedia links file pages as relative, protocol-relative or absolute addresses
     const fileUrl = new URL(fileLink, 'https://en.wikipedia.org').toString();
     
-    const response = await fetchPolitely(fileUrl);
+    const response = await fetchPolitely(fileUrl, client);
 
     if (response.status === 404 || response.status === 410) return null;
     if (!response.ok) throw new Error(`Wikipedia answered ${response.status} for "${fileLink}"`);
@@ -370,11 +348,12 @@ export function extractConservationStatus(html: string): ConservationStatus | nu
 export async function scrapeConservationStatus(
   latinName: string | null | undefined,
   commonName: string,
+  client = defaultClient,
 ): Promise<ConservationStatus | null> {
   const namesToTry = pageNames(latinName, commonName);
 
   for (const name of namesToTry) {
-    const pageHtml = await fetchWikipediaPage(name);
+    const pageHtml = await fetchWikipediaPage(name, client);
     if (!pageHtml) continue;
     const status = extractConservationStatus(pageHtml);
     if (status) return status;
@@ -392,15 +371,16 @@ export async function scrapeConservationStatus(
 export async function scrapeSpeciesImage(
   latinName: string | null | undefined,
   commonName: string,
+  client = defaultClient,
 ): Promise<ScrapedImage | null> {
   const namesToTry = pageNames(latinName, commonName);
 
   for (const name of namesToTry) {
-    const pageHtml = await fetchWikipediaPage(name);
+    const pageHtml = await fetchWikipediaPage(name, client);
     if (!pageHtml) continue;
     const fileLink = extractImageLink(pageHtml);
     if (!fileLink) continue;
-    const imageData = await fetchFilePageAndExtractData(fileLink);
+    const imageData = await fetchFilePageAndExtractData(fileLink, client);
     if (imageData) {
       const title = speciesNameToWikiTitle(name);
       imageData.source_url = `https://en.wikipedia.org/wiki/${encodeURIComponent(title)}`;
@@ -408,5 +388,21 @@ export async function scrapeSpeciesImage(
     }
   }
 
+  return null;
+}
+
+export async function scrapeCommonsImage(
+  latinName: string | null | undefined,
+  commonName: string,
+  client: RequestClient,
+): Promise<CommonsPhoto | null> {
+  for (const name of pageNames(latinName, commonName)) {
+    const page = await fetchWikipediaPage(name, client);
+    if (!page) continue;
+    const link = extractImageLink(page);
+    if (!link) continue;
+    const image = await fetchCommonsPhoto(link, client);
+    if (image) return image;
+  }
   return null;
 }

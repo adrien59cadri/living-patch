@@ -19,6 +19,7 @@ type Options = {
   fresh?: boolean;
   pause?: (hostname: string) => number;
   attempts?: number;
+  retryNetwork?: boolean;
 };
 
 type CachedResponse = { time: number; status: number; headers: [string, string][]; body: string };
@@ -36,14 +37,20 @@ export class RequestClient {
       fresh: options.fresh ?? false,
       pause: options.pause ?? (() => 0),
       attempts: options.attempts ?? 5,
+      retryNetwork: options.retryNetwork ?? false,
     };
   }
 
-  async fetch(url: string, init: RequestInit = {}, cache = true): Promise<Response> {
+  async fetch(url: string, init: RequestInit = {}, { cache = true } = {}): Promise<Response> {
     const method = (init.method ?? 'GET').toUpperCase();
     const requestHeaders = new Headers(init.headers);
-    const cacheable = cache && method === 'GET' && !requestHeaders.has('Authorization') && !requestHeaders.has('Cookie');
-    const key = createHash('sha256').update(url).digest('hex');
+    const parsedUrl = new URL(url);
+    const privateQuery = [...parsedUrl.searchParams.keys()].some(key => /token|secret|password|signature|api.?key/i.test(key));
+    const cacheable = cache && method === 'GET' && !parsedUrl.username && !parsedUrl.password && !privateQuery
+      && !requestHeaders.has('Authorization') && !requestHeaders.has('Cookie') && !requestHeaders.has('Range');
+    const key = createHash('sha256').update(JSON.stringify([
+      url, requestHeaders.get('accept'), requestHeaders.get('accept-language'),
+    ])).digest('hex');
     const file = path.join(this.options.cacheDir, `${key}.json`);
     if (cacheable && this.options.readCache && !this.options.fresh) {
       try {
@@ -56,14 +63,14 @@ export class RequestClient {
       }
     }
 
-    const host = new URL(url).hostname;
+    const host = parsedUrl.hostname;
     const previous = this.queues.get(host) ?? Promise.resolve();
     let release!: () => void;
     const current = new Promise<void>(resolve => { release = resolve; });
     this.queues.set(host, current);
     await previous;
     try {
-      const wait = (this.next.get(host) ?? 0) - Date.now();
+      const wait = Math.min(this.options.pause(host), (this.next.get(host) ?? 0) - Date.now());
       if (wait > 0) await delay(wait);
       for (let attempt = 1; ; attempt++) {
         let response: Response;
@@ -76,7 +83,7 @@ export class RequestClient {
             signal: init.signal ?? AbortSignal.timeout(30_000),
           });
         } catch (error) {
-          if (attempt === this.options.attempts) throw error;
+          if (init.signal?.aborted || !this.options.retryNetwork || attempt === this.options.attempts) throw error;
           await delay(3000 * attempt);
           continue;
         }
@@ -84,7 +91,11 @@ export class RequestClient {
           if (attempt === this.options.attempts) {
             throw new Error(`${host} answered ${response.status} after ${attempt} tries`);
           }
-          const asked = Number(response.headers?.get('retry-after')) * 1000;
+          const retryAfter = response.headers?.get('retry-after');
+          const seconds = Number(retryAfter);
+          const asked = retryAfter && Number.isFinite(seconds)
+            ? seconds * 1000
+            : retryAfter ? Date.parse(retryAfter) - Date.now() : 0;
           const waitMs = asked > 0 ? asked : 5000 * attempt;
           if (waitMs > 120_000) throw new Error(`${host} asked to retry after ${waitMs / 1000} seconds; run again later`);
           await delay(waitMs);
@@ -92,7 +103,8 @@ export class RequestClient {
         }
         const cacheControl = response.headers?.get('cache-control') ?? '';
         if (cacheable && this.options.writeCache && response.status === 200
-          && !response.headers.has('set-cookie') && !/\b(?:private|no-store)\b/i.test(cacheControl)) {
+          && !response.headers.has('set-cookie') && response.headers.get('vary') !== '*'
+          && !/\b(?:private|no-store)\b/i.test(cacheControl)) {
           const bytes = Buffer.from(await response.clone().arrayBuffer());
           const type = response.headers.get('content-type') ?? '';
           const text = bytes.toString('utf8');
@@ -108,9 +120,16 @@ export class RequestClient {
             }
           }
           if (!blocked && !apiError) {
-            const entry: CachedResponse = { time: Date.now(), status: response.status, headers: [...response.headers], body: bytes.toString('base64') };
+            const headers = [...response.headers].filter(([name]) => name !== 'content-length' && name !== 'content-encoding');
+            const entry: CachedResponse = { time: Date.now(), status: response.status, headers, body: bytes.toString('base64') };
             await fs.mkdir(this.options.cacheDir, { recursive: true });
-            await fs.writeFile(file, JSON.stringify(entry));
+            const temporary = `${file}.${process.pid}.tmp`;
+            try {
+              await fs.writeFile(temporary, JSON.stringify(entry));
+              await fs.rename(temporary, file);
+            } finally {
+              await fs.rm(temporary, { force: true });
+            }
           }
         }
         return response;

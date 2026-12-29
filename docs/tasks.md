@@ -24,7 +24,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 65 | [Place sheets: the Loire, the mountains and the north](#65-place-sheets-the-loire-the-mountains-and-the-north) | Research | Large | After 59 |
 | 66 | [Place sheets: the salmon river and one UK map](#66-place-sheets-the-salmon-river-and-one-uk-map) | Research | Medium | After 64 |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | Later |
-| 70 | [Photo licenses and one shared way to ask](#70-photo-licenses-and-one-shared-way-to-ask) | Script, data | Medium | Open |
+| 70 | [Photo licenses and one shared way to ask](#70-photo-licenses-and-one-shared-way-to-ask) | Script, data | Medium | Started, [#245](https://github.com/adrien59cadri/living-patch/pull/245) |
 | 72 | [Warn when a pack gets too big](#72-warn-when-a-pack-gets-too-big) | Script | Small | Started, [#243](https://github.com/adrien59cadri/living-patch/pull/243) |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | After 70 |
 | 67 | [Bird facts from Cornell's guide](#67-bird-facts-from-cornells-guide) | Script, skill | Medium | Needs Cornell's terms |
