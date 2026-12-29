@@ -145,7 +145,7 @@ The player's idea. A field after its last crop: bare soil, weed seeds in it, few
 
 ## 7. Steps, each merged alone
 
-1. **Join the code.** One `land.ts` for `growth.ts` and `light.ts`, with the steps from the list of [task 63](tasks.md#63-types-of-land-in-the-data). No game changes: `parity.ts` against `main`, fixed games untouched
+1. **Join the code.** One `land.ts` for `growth.ts` and `light.ts`, with the steps from the [shared list](land-types.md#where-it-lives). No game changes: `parity.ts` against `main`, fixed games untouched
 2. **The Meadow goes on to a wood** ([task 82](tasks.md#82-the-meadow-grows-into-a-wood)), for new games: steps 4 and 5, one rule for who fits, forest life from the thicket on, goals for each choice
 3. **Moving instead of losing** ([task 83](tasks.md#83-species-that-move-to-a-neighbor-with-a-limit)), between places of one map, with the limit of part 4
 4. **Deer hold the wood back**
