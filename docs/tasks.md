@@ -27,6 +27,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | Later |
 | 70 | [Photo licenses and one shared way to ask](#70-photo-licenses-and-one-shared-way-to-ask) | Script, data | Medium | Open |
 | 71 | [Species facts from open datasets](#71-species-facts-from-open-datasets) | Script, data | Medium | Open |
+| 72 | [Warn when a pack gets too big](#72-warn-when-a-pack-gets-too-big) | Script | Small | Open |
 | 67 | [Bird facts from Cornell's guide](#67-bird-facts-from-cornells-guide) | Script, skill | Medium | After 71, needs Cornell's terms |
 | 54 | [Effort that can't be hoarded](#54-effort-that-cant-be-hoarded) | Rules | Medium | Waits for the player |
 | 55 | [A map with real choices](#55-a-map-with-real-choices) | Design | Medium | Waits for the player |
@@ -479,3 +480,17 @@ So few species stand out, and they are the right ones. Only about a third of the
 **Large files.** The player offers to download them and to let an agent on their computer read them. The 3 GB file is the only one that needs this. Everything above can be done without it.
 
 **Done when** both first datasets run from one command, the pull request shows the 30 most useful suggestions for the five places with a verdict on each, and no pack or `taxa.json` has changed.
+
+## 72. Warn when a pack gets too big
+
+**Goal.** Players download packs, so we want to know before one gets heavy. In December 2026, compressed as the website sends them: Northeast Pennsylvania 200 KB, Maryland to Maine 128 KB, France 75 KB.
+
+**Build**
+- `build-dataset.js` prints the compressed size (gzip) of each pack, and warns above **400 KB**. The limit is one named constant
+- It is a warning. The build does not fail
+- The warning says what to do first: move the source quotes out of the pack. They are about a quarter of it, but the game reads some of them, so that is a task of its own
+- A test for a pack below and one above the limit, and a line in the [pack tools guide](../pack-tools/README.md)
+
+**Not in this task.** What is saved for use without internet, splitting `taxa.json` or `interactions.json`, and moving the quotes.
+
+**Done when** `npm run build` shows the three sizes without a warning, and the test shows the warning.
