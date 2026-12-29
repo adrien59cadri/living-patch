@@ -3,7 +3,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { extractConservationStatus, extractImageLink, fetchFilePageAndExtractData, fetchWikipediaPage, pageNames, scrapeSpeciesImage, userAgent } from '../../lib/wikipedia-scraper.js';
+import { extractConservationStatus, extractImageLink, fetchFilePageAndExtractData, fetchWikipediaPage, pageNames, scrapeConservationStatus, scrapeSpeciesImage, userAgent } from '../../lib/wikipedia-scraper.js';
 
 // The scraper uses globalThis.fetch (Node 20+ built-in). Stub it per-test to
 // avoid ESM mock-hoisting issues with node-fetch.
@@ -170,12 +170,10 @@ describe('Wikipedia Scraper', () => {
       });
     });
 
-    it('should return null when fetch fails', async () => {
+    it('reports a fetch failure rather than treating it as a missing file', async () => {
       fetchMock.mockRejectedValue(new Error('Network error'));
 
-      const result = await fetchFilePageAndExtractData('/wiki/File:Test.jpg');
-
-      expect(result).toBeNull();
+      await expect(fetchFilePageAndExtractData('/wiki/File:Test.jpg')).rejects.toThrow('Network error');
     });
 
     it('should return null when response is not ok', async () => {
@@ -397,7 +395,7 @@ describe('Wikipedia Scraper', () => {
             text: async () => mockGenusPageWithImage,
           };
         }
-        return { ok: false };
+        return { ok: false, status: 404 };
       });
 
       const result = await scrapeSpeciesImage('Solidago spp.', 'Goldenrod');
@@ -451,7 +449,7 @@ describe('Wikipedia Scraper', () => {
             text: async () => mockPageWithImage,
           };
         }
-        return { ok: false };
+        return { ok: false, status: 404 };
       });
 
       const result = await scrapeSpeciesImage('Nonexistent scientificname', 'Common Name');
@@ -562,6 +560,19 @@ describe('Wikipedia Scraper', () => {
 describe('asking Wikipedia', () => {
   beforeEach(() => fetchMock.mockReset());
 
+  it('distinguishes a refused page from a missing page', async () => {
+    fetchMock.mockResolvedValueOnce(new Response('', { status: 403 }));
+    await expect(fetchWikipediaPage('Quercus alba')).rejects.toThrow('403');
+    fetchMock.mockResolvedValueOnce(new Response('', { status: 404 }));
+    await expect(fetchWikipediaPage('Quercus alba')).resolves.toBeNull();
+  });
+
+  it('does not turn a refused page into a missing image or status', async () => {
+    fetchMock.mockResolvedValue(new Response('', { status: 403 }));
+    await expect(scrapeSpeciesImage('Quercus alba', 'White oak')).rejects.toThrow('403');
+    await expect(scrapeConservationStatus('Quercus alba', 'White oak')).rejects.toThrow('403');
+  });
+
   it('waits and asks again when it wants fewer requests', async () => {
     vi.useFakeTimers();
     fetchMock
@@ -572,6 +583,16 @@ describe('asking Wikipedia', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
     await vi.advanceTimersByTimeAsync(200);
     expect(await page).toBe('page');
+    vi.useRealTimers();
+  });
+
+  it('reports an exhausted rate limit rather than a missing page', async () => {
+    vi.useFakeTimers();
+    fetchMock.mockResolvedValue(new Response('', { status: 429 }));
+    const result = expect(fetchWikipediaPage('Quercus alba')).rejects.toThrow('429 after 5 tries');
+    await vi.runAllTimersAsync();
+    await result;
+    expect(fetchMock).toHaveBeenCalledTimes(5);
     vi.useRealTimers();
   });
 

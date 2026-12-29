@@ -6,8 +6,7 @@
  * English common name.
  */
 
-import fetch from 'node-fetch';
-import { userAgent } from './wikipedia-scraper.js';
+import { fetchPolitely } from './wikipedia-scraper.js';
 
 const API_BASE = 'https://en.wikipedia.org/w/api.php';
 
@@ -21,32 +20,21 @@ export async function resolveWikipediaTitle(name: string): Promise<string | null
     action: 'query',
     titles: name,
     redirects: '1',
+    prop: 'pageprops',
+    ppprop: 'disambiguation',
     format: 'json',
   });
 
   const url = `${API_BASE}?${params}`;
 
-  try {
-    const response = await fetch(url, {
-      headers: { 'User-Agent': userAgent() },
-    });
-
-    if (!response.ok) return null;
-
-    const json = (await response.json()) as WikiQueryResponse;
-    const pages = json?.query?.pages;
-    if (!pages) return null;
-
-    const page = Object.values(pages)[0];
-
-    // Missing page or disambiguation
-    if (!page || page.missing !== undefined) return null;
-    if (page.categories?.some(c => c.title.includes('disambiguation'))) return null;
-
-    return page.title ?? null;
-  } catch {
-    return null;
-  }
+  const response = await fetchPolitely(url);
+  if (!response.ok) throw new Error(`Wikipedia answered ${response.status} for "${name}"`);
+  const json = (await response.json()) as WikiQueryResponse;
+  const pages = json?.query?.pages;
+  if (!pages) throw new Error(`Wikipedia returned no pages for "${name}"`);
+  const page = Object.values(pages)[0];
+  if (!page || page.missing !== undefined || page.pageprops?.disambiguation !== undefined) return null;
+  return page.title ?? null;
 }
 
 /**
@@ -65,28 +53,14 @@ export async function fetchLangLink(pageTitle: string, lang: string): Promise<st
 
   const url = `${API_BASE}?${params}`;
 
-  try {
-    const response = await fetch(url, {
-      headers: { 'User-Agent': userAgent() },
-    });
-
-    if (!response.ok) return null;
-
-    const json = (await response.json()) as WikiLangLinksResponse;
-    const pages = json?.query?.pages;
-    if (!pages) return null;
-
-    const page = Object.values(pages)[0];
-    const langlinks = page?.langlinks;
-    if (!langlinks || langlinks.length === 0) return null;
-
-    const raw = langlinks[0]['*'];
-    if (!raw) return null;
-
-    return normaliseName(raw);
-  } catch {
-    return null;
-  }
+  const response = await fetchPolitely(url);
+  if (!response.ok) throw new Error(`Wikipedia answered ${response.status} for "${pageTitle}"`);
+  const json = (await response.json()) as WikiLangLinksResponse;
+  const pages = json?.query?.pages;
+  if (!pages) throw new Error(`Wikipedia returned no pages for "${pageTitle}"`);
+  const page = Object.values(pages)[0];
+  const raw = page?.langlinks?.[0]?.['*'];
+  return raw ? normaliseName(raw) : null;
 }
 
 /**
@@ -138,7 +112,7 @@ function normaliseName(raw: string): string {
 interface WikiPage {
   title?: string;
   missing?: '';
-  categories?: Array<{ title: string }>;
+  pageprops?: { disambiguation?: string };
   langlinks?: Array<{ lang: string; '*': string }>;
 }
 
