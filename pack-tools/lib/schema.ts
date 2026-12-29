@@ -322,6 +322,8 @@ export const DeckSchema = z
     research: ResearchSchema.optional(),
     id: z.string().regex(PACK_ID_PATTERN),
     name: TextSchema,
+    /** What is different here, in one line, for a player who chooses between places */
+    in_short: TextSchema.optional(),
     /** Where that is, for people who don't know it: "near Philadelphia" */
     near: TextSchema,
     /** The guide it is chosen from */

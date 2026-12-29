@@ -22,26 +22,47 @@ const inChapter = (chapter: number) => (s: GameState) => ({ long: { ...s.long!, 
 const game = { seed: 'long-abcde', rules: 24, moves: [{ type: 'end' as const }] };
 
 describe('places that open as you go', () => {
-  it('begin with three places, then with the one that was picked', () => {
-    expect(BEGIN).toEqual(['beaver_pond', 'meadow', 'pennypack']);
+  it('begin with a choice of two places, then with the one that was picked', () => {
+    expect(BEGIN).toEqual(['backyard_wood', 'beaver_pond']);
     saveOpen(scope);
     expect(open()).toEqual(BEGIN);
-    saveLong('meadow/wild', game);
-    expect(open()).toEqual(['meadow']);
+    saveLong('beaver_pond/wild', game);
+    expect(open()).toEqual(['beaver_pond']);
   });
 
   it('open the other beginnings after chapter 1, and those that wait only for what they wait for', () => {
-    expect(opensNow('meadow', patchAt('meadow', inChapter(1)), map)).toEqual([]);
-    expect(opensNow('meadow', patchAt('meadow', inChapter(2)), map).sort()).toEqual(['beaver_pond', 'pennypack']);
-    expect(opensNow('beaver_pond', patchAt('beaver_pond', inChapter(2)), map)).not.toContain('tinicum');
-    expect(opensNow('beaver_pond', patchAt('beaver_pond', inChapter(3)), map)).toContain('tinicum');
+    expect(opensNow('beaver_pond', patchAt('beaver_pond', inChapter(1)), map)).toEqual([]);
+    expect(opensNow('beaver_pond', patchAt('beaver_pond', inChapter(2)), map)).toEqual(['backyard_wood']);
+    expect(opensNow('beaver_pond', patchAt('beaver_pond', inChapter(3)), map).sort()).toEqual(['backyard_wood', 'meadow', 'pennypack']);
+    expect(opensNow('backyard_wood', patchAt('backyard_wood', inChapter(3)), map).sort()).toEqual(['beaver_pond', 'meadow', 'upper_pennypack']);
     const banks = map.find(d => d.id === 'pennypack')!.species.filter(id => species.find(s => s.id === id)?.holds_banks);
     const bank = (n: number) => patchAt('pennypack', s => ({ patch: [...s.patch.filter(id => !banks.includes(id)), ...banks.slice(0, n)] }));
     expect(progressOf('living_bank', bank(2))).toEqual({ now: 2, needed: 3 });
     expect(opensNow('pennypack', bank(2), map)).toEqual([]);
-    expect(opensNow('pennypack', bank(3), map)).toEqual(['tinicum']);
-    const shared = patchAt('pennypack', s => ({ long: { ...s.long!, isShared: true } }));
-    expect(opensNow('pennypack', shared, map)).toEqual(['backyard_wood']);
+    expect(opensNow('pennypack', bank(3), map).sort()).toEqual(['tinicum', 'upper_pennypack']);
+  });
+
+  it('open one after another until all are open, whatever the order', () => {
+    // A place that is done does all that others wait for
+    const opens = (done: string[]) => map.filter(d => BEGIN.includes(d.id) || d.waits_for!.some(w => done.includes(w.place))).map(d => d.id);
+    let orders = 0;
+    const play = (done: string[]) => {
+      if (done.length === map.length) { orders++; return; }
+      const next = (done.length === 0 ? BEGIN : opens(done)).filter(id => !done.includes(id));
+      expect(next.length, done.join(', ')).toBeGreaterThan(0);
+      // Early on there is always a choice
+      if (done.length < 3) expect(next.length, done.join(', ')).toBeGreaterThan(1);
+      for (const id of next) play([...done, id]);
+    };
+    play([]);
+    expect(orders).toBeGreaterThan(20);
+  });
+
+  it('keep what was open in a world from before', () => {
+    // Begun at the creek, when the meadow opened after its first chapter
+    saveLong('pennypack/wild', game);
+    saveOpen(scope, ['meadow', 'beaver_pond']);
+    expect(open()).toEqual(['beaver_pond', 'meadow', 'pennypack']);
   });
 
   it('stay open, also once what opened them is gone, until the map is restarted', () => {

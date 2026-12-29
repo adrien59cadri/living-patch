@@ -349,6 +349,8 @@ test('the patch can be seen in four ways', async ({ page }) => {
 
 test('animals come by themselves, in the third way to play', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
+  // Every place can be played, without opening it first
+  await page.addInitScript(() => localStorage.setItem('living-patch-preferences', '{"allPlaces":true}'));
   await page.goto('/#/play/world/northeast_pa/pennypack');
   const nearby = page.getByRole('region', { name: 'Nearby' });
   await expect(nearby.getByRole('listitem')).toHaveCount(4);
@@ -399,6 +401,8 @@ test('the marsh can be chosen as a place', async ({ page }) => {
 
 test('a place can be picked on the map, and the meadow is mown', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
+  // Every place can be played, without opening it first
+  await page.addInitScript(() => localStorage.setItem('living-patch-preferences', '{"allPlaces":true}'));
   await page.goto('#/play');
   await page.getByRole('link', { name: /^Map of/ }).first().click();
   await page.getByRole('button', { name: /^Meadow/ }).click();
@@ -433,6 +437,8 @@ test('what is still in the pile can be looked at from the cards', async ({ page 
 test('the menu tells single patches from the world, and keeps the way back to it', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
+  // Every place can be played, without opening it first
+  await page.addInitScript(() => localStorage.setItem('living-patch-preferences', '{"allPlaces":true}'));
   await page.goto('/#/play');
   await expect(page.getByRole('link', { name: /^Go on/ })).toHaveCount(0);
   await expect(page.getByRole('region', { name: 'Your world' })).toContainText(/0 of \d+ places started/);

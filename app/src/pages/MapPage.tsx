@@ -175,16 +175,18 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
       ]);
     }
   }, [patches, decks, drawn]);
-  const place = decks.find(d => d.id === picked && (!shown || d.region === shown)) ?? decks.find(d => d.region === shown) ?? decks[0];
-  if (!place) return <p className="py-8 text-center text-sm text-stone-500">There is no place to play yet. Turn on the 0-base pack in Settings.</p>;
+  const chosen = decks.find(d => d.id === picked && (!shown || d.region === shown)) ?? decks.find(d => d.region === shown) ?? decks[0];
+  if (!chosen) return <p className="py-8 text-center text-sm text-stone-500">There is no place to play yet. Turn on the 0-base pack in Settings.</p>;
 
   // One map for each region. The place that is picked says which is open
   const regions = [...new Set([...decks, ...allPlanned].map(d => d.region))];
-  const here = decks.filter(d => d.region === place.region);
+  const here = decks.filter(d => d.region === chosen.region);
   const ids = here.map(d => d.id);
   const begun = begunPlaces(ids);
-  const openIds = preferences.allPlaces ? ids : openPlaces(here, [...readOpen({ region: place.region, places: ids }), ...openedNow(here, patches)], begun);
+  const openIds = preferences.allPlaces ? ids : openPlaces(here, [...readOpen({ region: chosen.region, places: ids }), ...openedNow(here, patches)], begun);
   const isOpen = (id: string) => openIds.includes(id);
+  // Without a tap, a map shows a place that can be played
+  const place = asked > 0 || requested || isOpen(chosen.id) ? chosen : here.find(d => isOpen(d.id)) ?? chosen;
   const planned = allPlanned.filter(p => p.region === place.region);
   // Met in a place the player has begun, on any map
   const met = featuresOfMap(decks.filter(d => begunPlaces([d.id]).length > 0));
@@ -270,6 +272,8 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
   };
   const isEmptyAt = (id: string) => !readLong(`${id}/wild`);
   const isEmpty = isEmptyAt(place.id);
+  // Places to choose between. With everything open there is no choice to point out
+  const next = openIds.length === ids.length && begun.length === 0 ? [] : here.filter(d => d.in_short && isOpen(d.id) && isEmptyAt(d.id));
   /** Goes to the game there, keeping selected help with the new game. */
   const open = (id: string, help?: Help) => {
     if (help) saveLong(`${id}/wild`, { seed: newSeed(deckOf(id).on_map?.start, false, worldLevel() ?? preferences.level) + trialMark(id, true, preferences), moves: [], rules: LONG_RULES, help: withRiver(help, id, drawn, opened, ladders) });
@@ -293,7 +297,20 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
       <div>
         <Crumbs trail={[['World', WORLD]]} />
         <h1 className="text-2xl font-bold text-stone-800">Map of places</h1>
-        <p className="mt-1">{openIds.length === ids.length ? 'Tap a place to play there, in any order.' : begun.length === 0 ? `Pick where to begin: ${listed(here.filter(d => isOpen(d.id)).map(d => d.name), Infinity, 'or')}. What you do there opens the others.` : 'Tap a place to play there. What you do in one opens others, so the order matters. Tap a 🔒 to see what it waits for.'} You care for the land and animals come by themselves{lines.length > 0 && ', also from your other patches along the lines'}. It is drawn like a metro map, so distances are not real.</p>
+        <p className="mt-1">{openIds.length === ids.length ? 'Tap a place to play there, in any order.' : begun.length === 0 ? 'Begin in one of the places below. What you do there opens the others.' : 'Tap a place to play there. What you do in one opens others, so the order matters. Tap a 🔒 to see what it waits for.'} You care for the land and animals come by themselves{lines.length > 0 && ', also from your other patches along the lines'}. It is drawn like a metro map, so distances are not real.</p>
+        {next.length > 0 && (
+          <section aria-label={begun.length === 0 ? 'Where to begin' : 'Where next'} className="mt-3">
+            <h2 className="font-semibold text-stone-900">{begun.length === 0 ? 'Where do you begin?' : 'New places are open'}</h2>
+            <div className="mt-2 grid grid-cols-2 gap-2">
+              {next.map(deck => (
+                <button key={deck.id} onClick={() => tap(deck)} aria-label={`Go to ${deck.name}. ${deck.in_short}`} className="rounded-lg border border-emerald-700 bg-white p-3 text-left hover:bg-emerald-50">
+                  <span className="block font-semibold text-stone-900"><span aria-hidden="true">{iconOf(deck)}</span> {deck.name}</span>
+                  <span className="mt-1 block text-stone-600">{deck.in_short}</span>
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
         <p className="mt-1"><Link to="/play/records" className="inline-block py-1 font-medium text-emerald-700 underline">🏆 Achievements</Link> <span aria-hidden="true">·</span> <Link to="/real" className="inline-block py-1 font-medium text-emerald-700 underline">🌍 In real life</Link></p>
         {regions.length > 1 ? (
           <div role="group" aria-label="Which map" className="mt-3 flex flex-wrap gap-2">

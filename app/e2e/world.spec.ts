@@ -113,6 +113,7 @@ test('two Pennsylvania patches, stream and tree survive a world restart by map c
   await expect(tree).toBeVisible();
   await page.evaluate(g => {
     localStorage.setItem('living-patch-game-guide', '{"done":true}');
+    localStorage.setItem('living-patch-preferences', '{"allPlaces":true}');
     localStorage.setItem('living-patch-game-long-v1', JSON.stringify(g));
   }, helper);
   await page.reload();
