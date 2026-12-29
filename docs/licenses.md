@@ -30,7 +30,7 @@ With a choice of licenses, take the first one that this table accepts, and recor
 
 | Case | What we do instead |
 |---|---|
-| No license stated | Ask the owner. Until then read, cite and link only |
+| No license stated | Use its facts with a source, never its words or photos. For more, ask the owner |
 | Own terms, such as Cornell's | The same, unless the terms or a written yes allow our use in a public repository |
 | "All rights reserved", "for education only", "fair use" | Look for another source or photo |
 | A license we do not know | Treat it as declined, and propose a row for it here |
@@ -47,8 +47,18 @@ With a choice of licenses, take the first one that this table accepts, and recor
 
 - **Collected data** can hold many licenses. The strictest one counts for each record, and the original study is credited too
 - **Reading and citing is something else.** We can read a public page, say in our own words what it found, link to it and quote a sentence. Copying a list, a table or whole texts is using the data
+- **Facts from a public page are fine,** such as "native in Pennsylvania" or "grows in wet woods", for species we have and for new ones. Cite the page. Write them in our own words: the text, the photos and a ready-made list as a whole are not ours to copy
+- **Never publish the exact place of a rare species,** even when a source gives it. A region or a type of land is enough
 - **A file for checking** that stays on one computer still has to be allowed by its terms. It never goes into git
 - **In doubt, leave it out**, and write down what we would have used it for
+
+## Sites with their own rules
+
+| Site | Facts | Text | Photos | Exact places |
+|---|---|---|---|---|
+| Pennsylvania Natural Heritage Program | Yes, all of them, with a credit and a link | Never word for word, not even as a quote. Say it in our own words | No, unless the person named there agrees | Never |
+
+For this program the player decided the first three columns in December 2026. Its website states no license: only "© 2019 PA Department of Conservation and Natural Resources". It does say that sensitive data needs a [signed agreement](https://www.naturalheritage.state.pa.us/Data.aspx), given for a specific use. Credit it as "Pennsylvania Natural Heritage Program", with the page and the day we looked.
 
 ## Our photos today
 
