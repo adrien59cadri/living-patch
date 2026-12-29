@@ -27,7 +27,7 @@ The ten names in each linked roster are **regional story candidates**, not ten v
 ## Meadow
 
 - **Where and land:** Pennypack Trust manages the Raytharn grasslands, former farm fields, and planted warm-season grasses beginning in the early 2000s [K108]. Meadow can become meadow with shrubs, thicket, then young woods.
-- **Change and work:** The Trust describes rotational mowing and plans bird and pollinator monitoring [K108]; results and a failed treatment were not reported there. A New Jersey comparison followed ten old fields for over 50 years [K98]; it does not date each transition.
+- **Change and work:** The Trust reports rotational mowing since 2024 and ongoing bird comparisons [K172]; its grassland project also plans pollinator monitoring [K108]. Measured mown-versus-unmown results and a failed treatment were not found in either Trust page. A New Jersey comparison followed ten old fields for over 50 years [K98]; it does not date each transition.
 - **Choice:** Mow part to retain open flowers, or leave cover and woody growth; mowing can disturb nesting wildlife [K116].
 - **Links:** The proposed connection to backyard wood is conceptual. Named animals observed traveling between these two places: not found.
 - **Life:** [Meadow roster](#candidate-rosters), 10/10 in the 119-species meadow deck. Of six named Raytharn plants and birds checked in K108, four are in the guide and two are missing: big bluestem and Pennsylvania blackberry. Bees need flowers; milkweed beetles need milkweed; birds need cover.
@@ -57,17 +57,17 @@ The ten names in each linked roster are **regional story candidates**, not ten v
 ## Pennypack, the woods
 
 - **Where and land:** Pennypack Preserve's two forest restoration plantings [K12], an analogue for shady woods with browsing pressure. Gaps may close, but heavy browsing can keep regeneration low.
-- **Change and work:** The author reports decades of deer and invasive-plant management and plantings moving toward woodland [K12]. The Trust describes controlled seasonal hunting but gives no before-and-after deer counts [K170]. No controlled failed treatment or individual gap-closure time is given. Central Pennsylvania unfenced clearcut plots remained shrub-covered after 45 growing seasons [K101], not a Pennypack result.
+- **Change and work:** The author reports decades of deer and invasive-plant management and plantings moving toward woodland [K12]. The Trust describes controlled seasonal hunting but gives no before-and-after deer counts [K170]. Counts before and after hunting began: **not found** in the Trust's deer and history pages [K170, K154] or the accessible abstract [K12]. No controlled failed treatment or individual gap-closure time is given. Central Pennsylvania unfenced clearcut plots remained shrub-covered after 45 growing seasons [K101], not a Pennypack result.
 - **Choice:** Reduce browsing pressure first, or plant and protect trees; both require work, and planting alone risks losses.
 - **Links:** At Pennypack, short sections of beaver and deer trails coincided near the creek [K107]. That is shared trail evidence, not a tracked journey from this wood to the creek or backyard.
-- **Life:** [Wood roster](#candidate-rosters), 10/10 in the backyard deck. K12 names white-tailed deer, 1 in the guide and 0 missing among explicitly named taxa; a full planting inventory: not found. Trees need regeneration space; deer need forage; woodland birds need cover.
+- **Life:** [Wood roster](#candidate-rosters), 10/10 in the backyard deck. The Trust names American trout lily and sessile bellwort as forest plants [K171]; trout lily is in the guide and sessile bellwort is not in the catalog. This is not a full inventory of either restoration planting, which was **not found** in the Trust's plant ecology and plant communities pages [K171, K172]. K12 also names white-tailed deer. Trees need regeneration space; deer need forage; woodland birds need cover.
 - **New rule:** None for the current start.
-- **Verdict:** Useful contrasting pressure, but a site-specific species list and tracked neighbor movement are missing.
+- **Verdict:** Useful contrasting pressure; two woodland plants are named, but a planting inventory, before-and-after deer counts and tracked neighbor movement are missing.
 
 ## Pennypack, the creek
 
 - **Where and land:** Pennypack Creek, a Delaware tributary, flows through wooded and restored banks. A pond and bank cutting were documented at the Preserve [K107]; the flood-start reach is hypothetical.
-- **Change and work:** Philadelphia describes Benton Brook and Sandy Run restoration work starting in 2025 [K109]. Completed ecological results, failure and time to stable vegetation at the proposed reach: not found.
+- **Change and work:** Philadelphia describes Benton Brook and Sandy Run restoration work starting in 2025 [K109]. A separate project near Pennypack's Delaware confluence reports 175 feet of bank stabilized with three rock jetties and native planting [K176]. It projects 34 tons of sediment avoided per year, not a measured reduction. Measured post-work sediment, ecological results, failure and time to stable vegetation: **not found** in the project overview or final report.
 - **Choice:** Stabilize an eroding bank promptly, or invest in vegetation that takes time; hard works can leave less natural bank.
 - **Links:** Water carries downstream to the Delaware. Beaver cutting occurred within 3–10 m of a Pennypack streambank [K107], but a journey from the named pond or woods to this reach was not tracked.
 - **Life:** [Creek roster](#candidate-rosters), 10/10 in the 271-species Pennypack deck. K107 names beaver and white-tailed deer, 2 in the guide and 0 missing among the named animals; a reach inventory: not found. Fish need water and passage; caddisflies need stream habitat; willow needs moist banks.
@@ -77,7 +77,7 @@ The ten names in each linked roster are **regional story candidates**, not ten v
 ## Mountain brook
 
 - **Where and land:** Dilldown Creek, Monroe County, supports wild brook trout; a dam was removed in August 2024 [K110]. On a separate property traversed by Dilldown, hemlock and white pine shade forest streams [K111]. Shady woods may open if hemlocks die.
-- **Change and work:** Pennsylvania reports adelgid in all counties by the end of 2023 [K16], not necessarily at Dilldown. In eight Connecticut stands adelgid damage increased light and black birch established; hemlock seedlings were scarce [K100]. K110 reports dam removal, not measured trout passage or a failed treatment.
+- **Change and work:** Pennsylvania reports adelgid in all counties by the end of 2023 [K16], not necessarily at Dilldown. In eight Connecticut stands adelgid damage increased light and black birch established; hemlock seedlings were scarce [K100]. K110 reports dam removal, not measured trout passage or a failed treatment. Post-removal fish counts: **not found** in the agency's Dilldown account or searches for Dilldown monitoring and electrofishing.
 - **Choice:** Protect stream shade, or open fish passage first; both require resources. The dam removal is a physical result, not evidence that trout subsequently crossed.
 - **Links:** Dilldown and Mud Run flow toward the Lehigh [K111] and Delaware. Trout travel from this brook to another mapped site: not found; downstream water is not proof of a fish journey.
 - **Life:** [Brook roster](#candidate-rosters), 10/10 in the guide, no brook deck. Of ten named plants and mammals checked in K111, nine are in the guide: hemlock, white pine, red maple, beech, black cherry, fisher, mink, porcupine and river otter. Steeplebush is missing; broader plant names are uncertain. K110 separately reports brook trout. Trout need cold water; hemlock shades; adelgid feeds on hemlock.
@@ -87,12 +87,12 @@ The ten names in each linked roster are **regional story candidates**, not ten v
 ## Mussel river
 
 - **Where and land:** A proposed freshwater tidal Schuylkill reach near Bartram's Garden; see the [mussel research](../knowledge/mussel-river.md). The river runs through tidal land; it is not a land step.
-- **Change and work:** Philadelphia reports hatchery propagation and student releases into the Schuylkill [K112]; survival and recruitment at this proposed reach were not reported there. In two Susquehanna streams, juvenile elliptio counts increased after eel stocking [K117]; this is not a Schuylkill result.
+- **Change and work:** Philadelphia reports hatchery propagation and student releases into the Schuylkill [K112]; survival and recruitment at this proposed reach were not reported there. In two Susquehanna streams, juvenile elliptio counts increased after eel stocking [K117]; this is not a Schuylkill result. A separate regional trial stocked 200 hatchery-reared alewife floater juveniles in each of Tacony, Ridley and Skippack creeks [K173, pp. 26, 42]. Of 15 tagged at each site, five were recovered at Tacony and seven at Skippack; detection was incomplete, so these are not survival rates. These trial beds are comparators, not evidence of naturally recruited juveniles at Bartram's Garden. A wild juvenile count at the proposed reach: **not found** in K112, K173 or searches for Schuylkill juvenile surveys.
 - **Choice:** Open a route for host fish, or protect mussel beds from sediment; either alone may leave the other condition limiting.
-- **Links:** Schuylkill water reaches the Delaware. In Chesapeake-stock laboratory trials, American eels carried elliptio larvae to juvenile transformation [K113]; host use and transport between these mapped places: not found.
+- **Links:** Schuylkill water reaches the Delaware. In Chesapeake-stock laboratory trials, American eels carried elliptio larvae to juvenile transformation [K113]. Delaware-basin dwarf wedgemussel larvae transformed on several fish in laboratory trials, including tessellated darter, banded killifish and striped bass [K174]; the hatchery also reports alewife floater transformation on alewife and hybrid striped bass [K175]. These are species-specific trials, not proof of wild host use at this reach or transport between mapped places.
 - **Life:** [Mussel roster](#candidate-rosters), nine of ten in the guide, alewife in the catalog only; no dedicated deck. The prior regional mussel survey named seven species, two now in the guide and five missing; that is not a Bartram's Garden site count. Mussels need suitable substrate and hosts for reproduction; fish need passage.
 - **New rule:** Juvenile recruitment and host relationships would require design; adult survival must not depend solely on eel.
-- **Verdict:** Not ready for a full place: find local hosts, juvenile surveys and a comparable bed.
+- **Verdict:** Not ready for a full place: regional host trials and stocked comparison beds are useful leads, but local wild hosts and juvenile recruitment remain missing.
 
 ## Tinicum Marsh
 
