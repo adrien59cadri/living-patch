@@ -14,12 +14,13 @@ interface Props {
   /** Shows the title instead of only the icon */
   labelled?: boolean;
   gameFirst?: boolean;
+  gameText?: string;
   /** Shown under the game's rule */
   children?: ReactNode;
 }
 
 /** A quiet icon that opens what is real behind this part of the game, and what is made up. */
-export function LearnMore({ lesson, species, labelled = false, gameFirst, children }: Props) {
+export function LearnMore({ lesson, species, labelled = false, gameFirst, gameText, children }: Props) {
   const [open, setOpen] = useState(false);
   const { title } = LESSONS[lesson];
   const name = species && getCommonName(species.common_name);
@@ -40,12 +41,12 @@ export function LearnMore({ lesson, species, labelled = false, gameFirst, childr
           </svg>
         )}
       </button>
-      {open && <LessonSheet gameFirst={gameFirst} lesson={lesson} species={species} onClose={() => setOpen(false)}>{children}</LessonSheet>}
+      {open && <LessonSheet gameText={gameText} gameFirst={gameFirst} lesson={lesson} species={species} onClose={() => setOpen(false)}>{children}</LessonSheet>}
     </>
   );
 }
 
-function LessonSheet({ lesson, species, onClose, children, gameFirst }: { gameFirst?: boolean; lesson: LessonId; species?: Species; onClose: () => void; children?: ReactNode }) {
+function LessonSheet({ lesson, species, onClose, children, gameFirst, gameText }: { gameText?: string; gameFirst?: boolean; lesson: LessonId; species?: Species; onClose: () => void; children?: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const { icon, title, real, game, sources } = LESSONS[lesson];
 
@@ -59,7 +60,7 @@ function LessonSheet({ lesson, species, onClose, children, gameFirst }: { gameFi
 
   const rules = <>
     <h3 className="font-semibold text-stone-900">In the game</h3>
-    <p>{game}</p>
+    <p>{gameText ?? game}</p>
     {children}
   </>;
   return (

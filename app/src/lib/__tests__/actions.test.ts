@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { ACTIONS, WORLD_ACTIONS, actionsNow } from '../actions';
 import type { ActionId } from '../actions';
 import { longGameIn, puzzleIn, wildGameIn } from '../decks';
-import { CREW_COST, startGame } from '../game';
+import { titleOf, noteOn } from '../points';
+import { CREW_COST, play, startGame } from '../game';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 
@@ -53,4 +54,21 @@ describe('what the info says a player can do', () => {
     expect(actionsNow(long, start, ['dam'])).toEqual([]);
   });
 
+});
+
+it('names the same drought job on the tile, info page and in the Story', () => {
+  for (const deal of [longGameIn, wildGameIn]) {
+    for (const [seed, material] of [['long-p3101', 'leaves'], ['long-p3105', 'straw'], ['long-p3100', 'Mulch']]) {
+      const board = deal(deck('pennypack'), species, symbiosis, seed)!;
+      const before = { ...startGame(board), effort: 8 };
+      const move = { type: 'protect' } as const;
+      const [job] = actionsNow(board, before, ['protect'], [move]);
+      expect(job.name).toContain(material);
+      expect(job.name).toBe(titleOf(board, move, before));
+      expect(job.does).toContain('every drought');
+      const after = play(board, before, move);
+      expect(after.effort).toBe(0);
+      expect(job.does).toContain(noteOn(board, before, after, move));
+    }
+  }
 });

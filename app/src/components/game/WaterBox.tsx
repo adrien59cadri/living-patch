@@ -99,7 +99,7 @@ export function WaterBox({ board, state, onMove, water }: Props & { water?: Wate
           <li>Close outlet lets rain refill the pond up to the dam’s limit.</li>
           <li>Mend the dam seals a leak. A leak lowers the limit by one step. Build the dam higher restores one step of lost height, up to four. Neither adds water by itself.</li>
           <li>On the creek, build or renew a dam to hold more water in the banks.</li>
-          <li>Dig a pond for a hollow that fills from incoming water. Store water to reduce evaporation when a drought starts.</li>
+          <li>Dig a pond for a hollow that fills from incoming water. Mulch around plants to stop evaporation on the first turn of every drought.</li>
         </ul>
       </LearnMore>
     </div>

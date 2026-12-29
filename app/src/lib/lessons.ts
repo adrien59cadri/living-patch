@@ -93,6 +93,7 @@ export const LESSONS: Record<LessonId, Lesson> = {
     ],
     game: 'A real flood spares some dry-land plants and harms some creekside ones. Here it goes by where each plant grows. Three kinds of bank-holding trees or shrubs stop any flood at once; real roots take years, and the list of which plants count is the game\'s own.',
     sources: [
+      { title: 'Missouri Department of Conservation · Tree revetments', url: 'https://mdc.mo.gov/your-property/improve-your-property/habitat-management/pond-stream-management/streams-tree' },
       { title: 'Pennypack Creek study, Temple University', url: 'https://tyler.temple.edu/sites/tyler/files/p/PPCreek_ExecSum.pdf' },
       { title: 'Penn State Extension: live staking', url: 'https://extension.psu.edu/live-staking-a-how-to-guide' },
       { title: 'Penn State Extension: streambank stabilization', url: 'https://extension.psu.edu/streambank-stabilization' },
@@ -113,6 +114,7 @@ export const LESSONS: Record<LessonId, Lesson> = {
     sources: [
       { title: 'Eau & Rivières de Bretagne: Le bocage (in French)', url: 'https://bretagne-environnement.fr/sites/default/files/imports/Brochure/bocage.pdf' },
       { title: 'Le bocage en Bretagne, 2018 (in French)', url: 'https://bretagne-environnement.fr/sites/default/files/imports/dossier_le_bocage_en_bretagne_2018_web.pdf' },
+      { title: 'USDA · Filter strips', url: 'https://www.nrcs.usda.gov/conservation-basics/land/forests/agroforestry-systems/filter-strip' },
       { title: 'Merot, 1999: hedges and water in Brittany', url: 'https://hal.science/hal-00885959' },
       { title: 'Eau & Rivières de Bretagne: hedges for farmers (in French)', url: 'https://eau-et-rivieres.org/sites/erb.fr/files/pdf/22/Livret%20bocage%20OFB%20agriculteurs%20A4.pdf' },
       { title: 'Wikipedia: freshwater pearl mussel', url: 'https://en.wikipedia.org/wiki/Freshwater_pearl_mussel' },
@@ -121,9 +123,9 @@ export const LESSONS: Record<LessonId, Lesson> = {
   drought: {
     icon: '☀️',
     title: 'Drought',
-    real: ['It happens near Philadelphia too: southeastern Pennsylvania was under a drought watch in autumn 2024.', 'Plants that only grow on wet ground have the most to lose.'],
-    game: 'In Long a drought lasts as many turns as the land can hold steps of water. In Let them come it lasts one turn less. Storing water prevents evaporation as drought starts. Empty soil slows growth. A second empty turn in a row can cost wet plants unless protected.',
-    sources: [{ title: 'National Weather Service: drought statement, November 2024', url: 'https://www.weather.gov/media/phi/DGT/DGT_PHI_11012024.pdf' }],
+    real: ['Covering bare soil around plants with leaves or straw reduces evaporation. Real mulch breaks down and needs replacing.', 'It happens near Philadelphia too: southeastern Pennsylvania was under a drought watch in autumn 2024.', 'Plants that only grow on wet ground have the most to lose.'],
+    game: 'In long games, a second turn with empty soil can kill wet plants. Mulching prevents that loss and stops evaporation on the first turn of every drought. Empty soil still slows growth. The exact timing and lasting protection are game choices.',
+    sources: [{ title: 'University of Minnesota Extension · Mulching for soil and garden health', url: 'https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/mulching-for-soil-and-garden-health' }, { title: 'National Weather Service: drought statement, November 2024', url: 'https://www.weather.gov/media/phi/DGT/DGT_PHI_11012024.pdf' }],
   },
   dam_break: {
     icon: '🌧️',

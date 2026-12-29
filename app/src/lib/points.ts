@@ -1,3 +1,4 @@
+import { fieldJob } from './setbacks';
 import { GROWTH } from './growth';
 import { GIRDLED_FALLS_AFTER, LIGHT, TREES_CUT } from './light';
 import {
@@ -156,7 +157,7 @@ export function noteOn(board: Board, before: GameState, after: GameState, move: 
     case 'hunt': return `The hunt takes deer every turn until ${HUNT_KEEPS} are left`;
     case 'stepBack': return `Payment ${after.long!.retreat!.paid} of 6 · ${after.volunteers} groups left`;
     case 'volunteer': return `You now gain ${incomeOf(board, after)} effort a turn`;
-    case 'protect': return setbackOf(board, before).setback.protect!.done.replace(/\.$/, '');
+    case 'protect': return fieldJob(setbackOf(board, before).setback, board.setting.id, !!board.isLong)!.done.replace(/\.$/, '');
     case 'mow_part': return `A third of the field was cut. ${GROWTH[after.woody!].name} now`;
     case 'mow': return `The whole field was cut at once. ${listed(hurtByMowing(board, before).map(id => nameOf(board, id))) ?? 'Nothing'} lost half`;
     case 'girdle': return `${TREES_CUT} of your ${nameOf(board, treeToCut(board, before)!)} are dying where they stand. In ${GIRDLED_FALLS_AFTER} turns they let the light in`;
@@ -222,7 +223,7 @@ export function titleOf(board: Board, move: Move, before: GameState): string {
     case 'hunt': return 'Arranged a yearly hunt';
     case 'stepBack': return 'Step back';
     case 'volunteer': return 'Invited volunteers';
-    case 'protect': return setbackOf(board, before).setback.protect!.label;
+    case 'protect': return fieldJob(setbackOf(board, before).setback, board.setting.id, !!board.isLong)!.label;
     case 'mow_part': return 'Mowed a third of the field';
     case 'mow': return 'Mowed the whole field';
     case 'girdle': return 'Killed a tree and left it standing';
@@ -239,7 +240,7 @@ export function titleOf(board: Board, move: Move, before: GameState): string {
     case 'drain': return 'Let some water out';
     case 'dam': return isWet(before) ? 'Mended the dam' : 'Dammed the creek';
     case 'pond': return 'Dug a pond';
-    case 'crew': return 'Trained the volunteers';
+    case 'crew': return 'Trained volunteers to pull weeds';
     case 'deer_fence': return 'Fenced the whole patch';
     case 'nursery': return 'Started a plant nursery';
     case 'raise': return move.id === RAISE_SCARCEST ? 'Set the nursery back to the scarcest plant' : `Set the nursery to raise ${nameOf(board, move.id)}`;
