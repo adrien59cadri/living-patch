@@ -97,7 +97,7 @@ The player's decision (December 2026): **each map is one river that a person can
 
 ### Pennypack Creek: from the preserve to the mouth
 
-The [Philadelphia Water Department](https://water.phila.gov/watersheds/pennypack/) describes headwater springs and wetlands, the middle creek through the Pennypack Preserve area, and a broad mudflat where the creek meets the Delaware. The table groups places by drainage, **not by a proven order along one stream**. It is a proposal for the player, not a change to the playable map.
+The [Philadelphia Water Department](https://water.phila.gov/watersheds/pennypack/) describes headwater springs and wetlands, a middle stretch through towns, then Pennypack Park, and a broad mudflat where the creek meets the Delaware. The table groups places by drainage, **not by a proven order along one stream**. It is a proposal for the player, not a change to the playable map.
 
 | Place | Land | What it asks that the others do not | What runs down to the next place | State |
 |---|---|---|---|---|

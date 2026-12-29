@@ -90,16 +90,35 @@ export const pillarsOf = (board: Linked, patch: string[]): Set<string> =>
 export const isThriving = (board: Board, state: Pick<GameState, 'patch' | 'count'>, id: string) =>
   board.needs.has(id) && countOf(board, state, id) >= THRIVING_AT && !isUnhunted(board, state.patch, id);
 
+/** The other end of each link, by where it starts. Most links of a board lead to species that are not in the patch. */
+const targetsByLinks = new WeakMap<Board['links'], Map<string, string[]>>();
+
+function targetsOf(links: Board['links']): Map<string, string[]> {
+  let targets = targetsByLinks.get(links);
+  if (!targets) {
+    targetsByLinks.set(links, targets = new Map());
+    for (const { from, to } of links) {
+      const known = targets.get(from);
+      if (known) known.push(to);
+      else targets.set(from, [to]);
+    }
+  }
+  return targets;
+}
+
 /** The score of a patch by itself, or of a whole game with what else counts. */
 export function scoreOf(board: Board, patch: string[], { settlement, held = false, wished = false, cover = {}, count = {} }: Partial<Pick<GameState, 'settlement' | 'held' | 'wished' | 'cover' | 'count'>> = {}): Score {
   const here = new Set(patch);
   let links = 0;
   const linksEach = new Map<string, number>();
-  for (const { from, to } of board.links) {
-    if (!here.has(from) || !here.has(to)) continue;
-    links += 1;
-    linksEach.set(from, (linksEach.get(from) ?? 0) + 1);
-    linksEach.set(to, (linksEach.get(to) ?? 0) + 1);
+  const targets = targetsOf(board.links);
+  for (const from of here) {
+    for (const to of targets.get(from) ?? []) {
+      if (!here.has(to)) continue;
+      links += 1;
+      linksEach.set(from, (linksEach.get(from) ?? 0) + 1);
+      linksEach.set(to, (linksEach.get(to) ?? 0) + 1);
+    }
   }
   let pillars = 0;
   for (const [id, count] of linksEach) if (count >= linksToBePillar(board, id)) pillars += 1;
