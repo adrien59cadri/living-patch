@@ -19,7 +19,7 @@ Run `npm run check:docs`. It finds missing [fields](../../../docs/maps.md#place-
 - A result from elsewhere is an example, never proof for this site.
 - Links between places need a recorded journey, or water that really runs there.
 - "Not found" is a good answer when it says where one looked.
-- Quotes stay in their language, word for word. Follow the [licenses](../../../docs/licenses.md). Never give the exact place of a rare species.
+- No quotes are needed. Say what the source found in your own words, with the link and the page or section. A short quote is fine, in its own language and word for word. Follow the [licenses](../../../docs/licenses.md). Never give the exact place of a rare species.
 
 ## 3. Ask what the place adds
 
