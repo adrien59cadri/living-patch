@@ -34,7 +34,7 @@
     "data:suggest": "tsx pack-tools/cli/data-suggest.ts",
     "test:data": "cd pack-tools && npm run test:run",
     "check:instructions": "node scripts/check-instructions.mjs && npm run skills:check",
-    "check:docs": "node --test scripts/*.test.mjs && node scripts/check-docs.mjs",
+    "check:docs": "node --test scripts/*.test.mjs && node scripts/check-docs.mjs && node scripts/check-sheets.mjs",
     "check": "npm run check:instructions && npm run check:docs && npm run pack:validate && npm run lint && npm run test && npm run test:data && npm run build",
     "fetch-images": "npm --prefix pack-tools run fetch-images --",
     "fix-broken-images": "npm --prefix pack-tools run fix-broken-images --",

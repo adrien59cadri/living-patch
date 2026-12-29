@@ -148,7 +148,7 @@ One river from the sea to its springs. See [the Klamath research](knowledge/salm
 
 ## Place sheet
 
-Fill this in for each place, in one page per region: `docs/sheets/<region>.md`. Short words, a source for each fact, and "not found" where there is none.
+Fill this in for each place, in one page per region: `docs/sheets/<region>.md`. Short words, a source for each fact, and "not found" where there is none. Before it is ready, go through the [sheet review](../.claude/skills/sheet-review/SKILL.md).
 
 **Show it in the app too.** The same pull request puts the place on the map of its region, in `planned` of the pack, or on its deck: `research` with `step` (`started`, or `done` with a link to the sheet) and `says`, the verdict in one or two plain sentences. In French as well for France. A region without a map yet waits for [task 74](tasks.md#74-the-world-map-as-the-campaign).
 

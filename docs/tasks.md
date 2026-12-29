@@ -45,6 +45,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 94 | [Animals that need a large range](#94-animals-that-need-a-large-range) | Research | Medium | Open |
 | 95 | [Place sheets: Tybee Island and the Camargue](#95-place-sheets-tybee-island-and-the-camargue) | Research | Medium | Open |
 | 96 | [Close the gaps in Pennsylvania](#96-close-the-gaps-in-pennsylvania) | Research | Medium | Open |
+| 97 | [Automate what we repeat](#97-automate-what-we-repeat) | Script, skill | Medium | Open |
 | 67 | [Bird facts from Cornell's guide](#67-bird-facts-from-cornells-guide) | Script, skill | Medium | Needs Cornell's terms |
 | 54 | [Effort that can't be hoarded](#54-effort-that-cant-be-hoarded) | Rules | Medium | Waits for the player |
 | 55 | [A map with real choices](#55-a-map-with-real-choices) | Design | Medium | Waits for the player |
@@ -560,3 +561,20 @@ So few species stand out, and they are the right ones. Only about a third of the
 **Deliver** the changed sheets, new rows in `docs/knowledge/sources.md`, and the line shown on the map (`research.says`) for each place whose verdict changes. List pages that only a person can open under "For the player".
 
 **Done when** each gap has a source that was read, or says "not found" with where it was looked for.
+
+## 97. Automate what we repeat
+
+**Goal.** From the player: what we do often becomes a script when it is the same each time, or a skill when it takes judgment. The [sheet review](../.claude/skills/sheet-review/SKILL.md) came first. In this order, one pull request each:
+
+| | What we repeat | Becomes |
+|---|---|---|
+| a | All checks before a pull request, one after another, with long output | `npm run check` runs what it can side by side, and prints one line for each part. Only a failed part shows its output |
+| b | Compare every saved game with `main` after a change to the rules | `npm run parity`: makes the copy of `main`, plays the deals of every place with [parity.ts](../app/sim/audit/parity.ts), and cleans up |
+| c | A picture of a page on a phone | `npm run picture -- <address> <file>`, with places open or a game loaded |
+| d | Mark a task done: its row, its section, the Done line, tasks that waited for it | `npm run task -- done <number> <pull request>`, and `task -- next` for the next free number |
+| e | Add a place to the map: deck, start, features, what opens it, links, story, tests, pages | A skill `new-place`, written from the pull requests of Upper Pennypack and the reef. The [map design](../.claude/skills/map-design/SKILL.md) skill keeps the research side |
+| f | Wait for the checks of a pull request, merge that exact commit, bring the branch up to date | `npm run ship -- <pull request>`. For the reviewer only |
+
+**Watch out**: every check still runs, and a failure still fails. Do not add a second way to do what a command already does. Skills stay within the limits of `check:instructions`.
+
+**Done when** each has a small test or was used once in its own pull request, and [implementation notes](implementation.md) name the new commands.
