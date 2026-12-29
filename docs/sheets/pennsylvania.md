@@ -34,6 +34,35 @@ The ten names in each linked roster are **regional story candidates**, not ten v
 - **New rule:** None proposed.
 - **Verdict:** Built; the local mowing comparison needs results before predicting effects.
 
+## Worn-out farm field
+
+- **Where and land:** The Pennypack Trust's Raytharn grasslands were farm fields and pasture before grass plantings began in the early 2000s [K108]. They are in the Pennypack watershed, which drains to the Delaware. A bare field immediately after its last crop is a proposed earlier condition, not a documented Raytharn starting survey.
+- **Change and work:** Raytharn staff planted warm-season grasses and now compare mowing schedules; the project page gives no cost, failed intervention or results of that comparison [K108]. In eight New Jersey fields, first-year plants varied with cultivation history [K155, PDF pp. 1–3]. In a separate New York trial on former cornfields, some seeded plots were overrun by crabgrass in year one; the planted meadows required about 11 person-hours per acre in the first year and 9 and 3 in years two and three [K157, PDF pp. 3, 37–38]. These are not Raytharn costs.
+- **Choice:** Sow a native meadow after preparing the ground, or allow plants already present to establish. Planting costs seed and maintenance; leaving it alone gives less control over what establishes. A cover crop first is another proposed option, but delays meadow sowing.
+- **Cover and soil:** In a Wisconsin vegetable experiment, common buckwheat suppressed weeds more than Tartary buckwheat, whose weed biomass did not differ from fallow. No-till treatments had more weeds and compaction and less available nitrate than conventional tillage [K156, abstract]. The treatments combine cover and tillage, so this is not an isolated effect on soil and neither treatment was followed by a native meadow. A measured cover-crop comparison immediately before sowing a native meadow, and a local comparison: not found in the Wisconsin study or the Hudson Valley meadow report. In Midwestern former fields, soil carbon increased over the 40-year comparison; the longer recovery time is a projection [K151], not a Pennypack timetable.
+- **First three years:** New Jersey's first-year fields included common ragweed, large crabgrass and lambsquarters [K155, PDF p. 2]. In New York's separately managed fallow controls, crabgrass and galinsoga dominated in the first season, and horseweed in the second and third [K157, PDF p. 21]. The New York plots were mowed in the first year; neither result is a Raytharn species history. Year-by-year local records after Raytharn's last crop: not found on the Trust's page.
+- **Links:** Water in the Pennypack watershed reaches the Delaware; movement of a named animal between this field and the Meadow was not found in the Trust project account. The same farm is an analogue for both, not evidence of two independent sites.
+- **Life:** The [ten candidates](#farm-field-candidates) are seven plants observed in New Jersey's first-year study and three grasses planted at Raytharn. Four are already in the Pennsylvania guide; six have no inspector match. No complete Raytharn early-field inventory or local missing-species total was found. Penn State describes the agricultural nightcrawler *Lumbricus terrestris* [K158]; it is introduced from Europe [K159], not automatically a native restoration goal. A Delmarva study compared ground beetles in ditches and adjacent crop fields [K160], but does not measure them after farming stops. Local post-farming earthworm and beetle counts: not found in these sources.
+- **New rule:** A soil condition or cover-crop action is a proposal, not supported as a turn-by-turn rule by these studies. Existing meadow succession does not model the first bare-ground decision.
+- **Verdict:** **Missing something:** the first-year decision could distinguish it from the established Meadow, but Raytharn's former-field costs, early residents and soil trajectory are unknown. Treat it as a provisional separate place, not a proven second site.
+
+### Farm field candidates
+
+These are research candidates, not starting residents or proposed interactions. Names follow the cited studies; current accepted names and local occurrence still need checking before data changes.
+
+| Candidate | Evidence | Pennsylvania guide |
+|---|---|---|
+| Common ragweed (*Ambrosia artemisiifolia*) | First year [K155] | No inspector match |
+| Large crabgrass (*Digitaria sanguinalis*) | First year [K155] | No inspector match |
+| Rugel's plantain (*Plantago rugelii*) | First year [K155] | No inspector match |
+| Lambsquarters (*Chenopodium album*) | First year [K155] | No inspector match |
+| Yellow woodsorrel (*Oxalis stricta*) | First year [K155] | No inspector match |
+| Carolina horsenettle (*Solanum carolinense*) | First year [K155] | No inspector match |
+| Common evening primrose (*Oenothera biennis*) | First year in some fields [K155] | `plant_common-evening-primrose` |
+| Switchgrass (*Panicum virgatum*) | Planted at Raytharn [K108] | `plant_switchgrass` |
+| Little bluestem (*Schizachyrium scoparium*) | Planted at Raytharn [K108] | `plant_little-bluestem` |
+| Indiangrass (*Sorghastrum nutans*) | Planted at Raytharn [K108] | `plant_indiangrass` |
+
 ## Overgrown field
 
 - **Where and land:** Pennypack Preserve has old-field restoration plantings [K12]. This thicket start is a proposed condition, not a documented individual field at a dated stage. Thicket can be opened to meadow or grow toward young woods.
