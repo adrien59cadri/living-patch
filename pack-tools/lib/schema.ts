@@ -316,6 +316,12 @@ export const DeckSchema = z
     near: TextSchema,
     /** The guide it is chosen from */
     region: RegionSchema,
+    /** A patch can use a coastal guide while appearing on an adjoining map. */
+    map_region: RegionSchema.optional(),
+    settlement: z.object({
+      species: TaxonId,
+      plankton: z.record(TaxonId, EvidenceSchema),
+    }).strict().optional(),
     /** How the list was made, where from, and when */
     about: TextSchema,
     source: z.string().url(),
@@ -339,7 +345,7 @@ export const DeckSchema = z
     }).strict().optional(),
     species: z.array(TaxonId).min(1),
     /** What is here before the player does anything, instead of a few plants. Animals only stay if their needs are met */
-    begins_with: z.object({ species: z.array(TaxonId).min(1), weeds: z.array(TaxonId).min(1) }).strict().optional(),
+    begins_with: z.object({ species: z.array(TaxonId).min(1), weeds: z.array(TaxonId) }).strict().optional(),
     /** Other ways a long game can begin here, besides the usual one */
     starts: z.array(StartSchema).min(1).optional(),
     /** Column and row on the map of places. A drawing like a metro map, so not where it really is */

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useUserPreferences } from '../../hooks/useUserPreferences';
 
 export function TrialButton({ trial, to, label = 'Turn it on and play' }: {
-  trial: 'betaReef' | TrialKey;
+  trial: TrialKey;
   to?: string;
   label?: string;
 }) {

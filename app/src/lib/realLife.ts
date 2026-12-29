@@ -9,7 +9,7 @@ export const realTopic = (id: LessonId) => `/real?topic=${id}`;
 /** The topics, sorted for people who come to read rather than to play */
 export const TOPICS: { title: string; ids: LessonId[] }[] = [
   { title: 'How nature holds together', ids: ['foodweb', 'keystone', 'neighbors', 'patches'] },
-  { title: 'What goes wrong', ids: ['deer', 'invasive', 'pest', 'runaway', 'blight', 'flood', 'drought', 'dry_year', 'dam_break', 'runoff'] },
+  { title: 'What goes wrong', ids: ['deer', 'invasive', 'pest', 'runaway', 'blight', 'flood', 'drought', 'dry_year', 'dam_break', 'poor_settlement', 'runoff'] },
   { title: 'What people do about it', ids: ['volunteers', 'boxes', 'light', 'meadow', 'pond', 'dam', 'open_stream', 'corridor'] },
 ];
 

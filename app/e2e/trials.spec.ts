@@ -11,7 +11,6 @@ test('start all trials from the menu and keep old pond rules until confirmation'
   await button(/^End turn$/).click();
   const saved = await game('beaver_pond/wild');
   await menu();
-  await expect(page.getByText('Two reefs, one boat')).toHaveCount(0);
   await button(/Turn on The valley/).click();
   await button(/Continue saved game/).click();
   await button(/^End turn$/).click();

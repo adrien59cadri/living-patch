@@ -1,8 +1,8 @@
 # Two reefs, one boat
 
-A design for a small trial, December 2026. Playable under Game (beta) in Settings. Evidence: [New York Harbor](knowledge/new-york-harbor.md). Built in [#160](https://github.com/adrien59cadri/living-patch/pull/160).
+A design for a small trial, December 2026. Retired when the reef joined the map. Evidence: [New York Harbor](../knowledge/new-york-harbor.md). Built in [#160](https://github.com/adrien59cadri/living-patch/pull/160).
 
-**To be replaced.** The player prefers the reef as an ordinary patch on the map ([task 37](tasks.md#37-the-oyster-reef-as-a-patch)). What follows explains the trial.
+**Archived.** The player prefers the reef as an ordinary patch on the map ([task 37](../tasks.md#37-the-oyster-reef-as-a-patch)). What follows explains the trial.
 
 **Why it was not a full place.** Build a Patch runs on who needs whom. For the reef, no source shows an animal that leaves once the reef is gone, and nothing says how much food an oyster needs. So this trial asks the question the harbor does have evidence for, with its own few rules. It takes about 3 minutes.
 
@@ -28,7 +28,7 @@ Two crews a year:
 
 **On the screen**: two reefs side by side, each a row of shell with oysters on it. Three colors with a mark each: brought by boat, arrived by itself, not known. At the end, both reefs year by year, with what was hidden.
 
-**What it must not say**: the reefs are invented, and carry no names of real places. The real ones are one tap away, on [In real life](places.md). A win means "alive for five years here", never "restored".
+**What it must not say**: the reefs are invented, and carry no names of real places. The real ones are one tap away, on [In real life](../places.md). A win means "alive for five years here", never "restored".
 
 ## Does looking pay?
 

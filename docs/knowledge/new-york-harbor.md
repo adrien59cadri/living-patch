@@ -1,6 +1,6 @@
 # New York Harbor and Long Island · Can the reef replace itself?
 
-**Proposed patch — New York Harbor.** See the 42 candidates below. Soundview is the field example.
+**Patch in development · New York Harbor.** The [deck](../../pack-tools/packs/3-maryland-to-maine.json) uses 26 of the 42 candidates below. Soundview is the field example.
 
 Earlier two-site comparison, December 2026. Give the player one delivery of young eastern oysters and two sites asking for help. Head of Bay has large survivors. At Soundview, young oysters have also appeared without planting. Where would another delivery do the most good? Revisit both reefs after a season without stocking.
 
@@ -147,7 +147,7 @@ The first five rows follow [BOP's regional site inventory](https://www.billionoy
 
 ## First playable experiment
 
-Worked out as [Two reefs, one boat](../oyster-trial.md), which goes before the steps below.
+The [archived trial](../archive/oyster-trial.md) led to the [map patch](../simulation.md#oyster-reef). The following notes record the original proposals.
 
 Use the same starting conditions and event sequence for three replays. Keep the nursery as a shared action in this trial. A turn represents a decision window with no fixed real-world duration.
 
@@ -158,9 +158,9 @@ Use the same starting conditions and event sequence for three replays. Keep the 
 
 ### Fit with LivingPatch
 
-- Reuse the [coastal guide](../../pack-tools/packs/3-maryland-to-maine.json) and `invertebrate_eastern-oyster` (*Crassostrea virginica*). The pack currently has no playable decks. Its [interaction records](../../pack-tools/interactions.json) include predation by blue crab, European green crab and American oystercatcher. Verify each predator at the chosen site and life stage before including it. None of those links supplies oyster food.
+- Reuse the [coastal guide](../../pack-tools/packs/3-maryland-to-maine.json) and `invertebrate_eastern-oyster` (*Crassostrea virginica*). Its [interaction records](../../pack-tools/interactions.json) include predation by blue crab, European green crab and American oystercatcher. Verify each predator at the chosen site and life stage before including it. None of those links supplies oyster food.
 - Reuse effort, volunteers, chapter goals and [replay history](../simulation.md). Prototype separate planted and wild counts plus settlement surface first. The existing food model needs a defensible way to represent suspended food before an oyster can function as an ordinary consumer. Do not equate a freshwater pond level with tides or salinity.
-- Before building a deck, extend the partial site lists and verify local food and shelter links. Add currents, shoreline change or water quality only with independent evidence. Keep infrastructure, biodiversity and school participation visible as separate outcomes.
+- Before narrowing the patch to one site, extend the partial site lists and verify local food and shelter links. Add currents, shoreline change or water quality only with independent evidence. Keep infrastructure, biodiversity and school participation visible as separate outcomes.
 
 ## Evidence limits
 
