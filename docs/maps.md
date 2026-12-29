@@ -74,9 +74,9 @@ The player's decision (December 2026): **each map is one river that a person can
 |---|---|---|---|
 | **Pennypack Creek** | Meadow, Worn-out farm field, Beaver pond, Upper Pennypack, Lower Pennypack. Backyard wood (invented) | The mouth: an old dump and a stabilized bank [[K168](knowledge/sources.md)]; check distinct field and pond locations | [Draft below](#pennypack-creek-from-the-preserve-to-the-mouth); not all locations are established |
 | **The Delaware at Philadelphia** | Mussel river (Schuylkill), Tinicum Marsh (Darby Creek); possible riverfront sites | Check the riverfront and the boundaries with Rancocas and Delaware Bay | [Draft below](#the-delaware-at-philadelphia); one to play |
-| **New York Harbor** | Oyster reef, and Clam bay on Long Island if bays may be neighbors | A tidal marsh of the Hudson, a street that drains to the harbor | One to play. The best home for pollution |
+| **New York Harbor** | Oyster reef, Hudson marshes, Gowanus street and canal | Check distinct choices and site-level pollution effects | [Draft below](#new-york-harbor); Shinnecock is a separate bay |
 | **Wading and Mullica** | Cedar swamp, Pine Barrens on the coast side | The bay at the mouth | Two researched |
-| **Élorn and the bay of Brest** | Élorn valley, and the hedge farm on the Mignonne | The dam and its lake, the salmon's spawning beds, the river mouth, the bay | One to play |
+| **Élorn and the bay of Brest** | Élorn valley, Drennec, Kérigeant and the estuary | A locally measured hedge result and distinct estuary choice | [Draft below](#élorn-and-the-bay-of-brest); Mignonne is a separate river |
 | **Leyre and Arcachon Bay** | Sore and the river delta; Graveyron on the bay | Confirm the plantation's drainage and distinct tidal choices | [Draft below](#leyre-and-arcachon-bay); connected by the bay, not one straight sequence |
 | **Bay of Mont-Saint-Michel** | None yet | The Sélune above its two former dams, the Sée and the Couesnon, the salt meadows, the sandbanks with the seals. [First facts](#three-french-coasts-to-look-at) | Idea of the player, **and the best evidence so far** |
 | **Marais poitevin** | None yet | The Sèvre niortaise, wet meadows, the mudflats of the bay | Idea of the player |
@@ -84,16 +84,16 @@ The player's decision (December 2026): **each map is one river that a person can
 | **Adour** | Marsh of Saint-Vincent-de-Paul | Upstream, and the mouth | One researched |
 | **Small Basque rivers** | Rhune–Choldocogagna | A river valley, the mouth | One researched |
 | **Loire at Beaugency** | Sandbanks | Side arms, wet woods | One researched |
-| **Cher or Sologne** | Tronçais, Étang de Beaumont | Which river drains each | Two researched |
-| **Drôme, Isère or Guiers** | Vercors, Écrins, Chartreuse | One valley of the three to begin with | Three researched, in different valleys |
+| **Marmande and Sologne, Tronçais** | Tronçais forest and ponds | Confirm forest patch drainage; Beaumont's outlet remains unverified | [Draft below](#marmande-and-sologne-at-tronçais); one forest candidate researched |
+| **Drôme, Isère or Guiers** | Vercors, Écrins, Chartreuse | Confirm drainage of each forest and lake | [Guiers Mort draft below](#guiers-mort-a-first-mountain-valley); separate basins |
 | **Camargue** | The old salt ponds | Upstream on the lower Rhône | Idea |
 | **Savannah** | Tybee Island | Upstream. We have no species list for Georgia | Idea |
 | **Klamath** | Five reaches | | Researched |
 
 - The spoil heaps of Nord–Pas-de-Calais join the map of the river that drains them, or stay a single patch
-- Some maps will stay small ideas. **Finish a few rivers** rather than start all of them: after Pennypack, the Delaware, then one of the Élorn and the Leyre
+- Some maps will stay small ideas. **Finish a few rivers** rather than start all of them: Pennypack Creek, the Delaware at Philadelphia, then the [Élorn](#élorn-and-the-bay-of-brest), which has a playable place, a removed weir and a fish counter
 - A saved game belongs to its place, not to its map, so places can move to another map without losing a game. [Task 74](tasks.md#74-the-world-map-as-the-campaign) checks this
-- [Task 100](tasks.md#100-fill-the-river-maps) checks which river drains each place and fills the maps
+- What each map still lacks is a small task of its own: [107](tasks.md#107-place-sheet-the-mouth-of-the-pennypack) to [114](tasks.md#114-the-guiers-mort-before-and-after)
 
 ### Pennypack Creek: from the preserve to the mouth
 
@@ -186,6 +186,20 @@ Water connects these places through the Delaware, not necessarily through the ot
 
 ## 2. The coast
 
+### New York Harbor
+
+This draft keeps a lower Hudson estuary, harbor and Gowanus branch, **not** a single sequence of patches. The tidal Hudson reaches the harbor, while street runoff in Gowanus enters a different drainage branch; both exchange water with the harbor. Piermont is an upstream Hudson candidate, and the Gowanus Canal connects to Upper New York Bay through Gowanus Bay [[K189](knowledge/sources.md)]. A direct journey of pollution from this street to the Brooklyn reef was **not found**. Shinnecock's clam bay is a separate lagoon, not a harbor neighbor established by the [coast sheet](sheets/coast.md#clam-bay).
+
+| Place | Land | What it asks that the others do not | What runs down to the next place | State |
+|---|---|---|---|---|
+| Piermont Marsh | Brackish tidal marsh | Protect an eroding marsh edge or leave it to change | Hudson estuary water moves toward the harbor; tides move both ways | Real candidate: a 2022 pilot tested shoreline structures; results of a treatment comparison were not found [[K184](knowledge/sources.md)] |
+| Gansevoort Peninsula | Planted Hudson salt marsh and submerged structures | Protect an urban marsh edge while providing submerged habitat | Hudson estuary exchanges water with the harbor | Real candidate: the park installed a marsh and habitat structures in 2022; biological monitoring is under way [[K185](knowledge/sources.md)] |
+| Second Street, Gowanus | Paved street and rain garden | Capture runoff before it reaches the sewer or canal | Runoff is intercepted at the canal-side Sponge Park; overflow routes vary with the system | Real candidate: the local conservancy describes a completed rain garden, not a measured pollution reduction [[K186](knowledge/sources.md)] |
+| Gowanus Canal | Industrial canal with contaminated sediment | Remove or isolate old contamination while controlling new inputs | Canal connects to Gowanus Bay [K187]; tidal water also moves upstream | Real cleanup: upper-section construction completed in 2024; later work continues [K187]. No ecological recovery comparison found |
+| Brooklyn Bridge Park oyster reef | Harbor bottom with restored oysters | Add oysters now or reserve effort for another place | Harbor water is tidal; a direct route from the canal to this reef is not established | Playable analogue: repeated additions sustain the site; wild recruitment remains below mortality across monitored sites [[K188](knowledge/sources.md)] |
+
+Water joins these places at estuary scale, not necessarily through each row in order. A fish, bird or oyster larva tracked between any two selected sites: **not found** in the Piermont, Gowanus and oyster-monitoring accounts checked. Gansevoort and the Brooklyn reef both use oyster habitat; keep them separate only if future work establishes different decisions. Piermont is upriver, so check whether that extent fits the player's harbor-sized map before treating it as a place on it.
+
 New York Harbor and the Pine Barrens are not in the Delaware creeks above, so they would get a map of their own. The reef would then move there from the first map.
 
 The [coast sheets](sheets/coast.md) compare real sites and recommend separate watershed candidates, not an assumed biological connection along the whole coast: the Delaware with Rancocas Creek, New York Harbor with Long Island, and the Wading and Mullica rivers by themselves.
@@ -213,9 +227,70 @@ Eleven places in [places in France](places-france.md), and the Camargue below. T
 
 **The Camargue** (idea of the player) would end the Rhône. Since 2011 the old salt ponds of Salin-de-Giraud are no longer pumped full of seawater, and the wall along the sea is left to give way. Salt marsh and water plants came back, while some neighbors struggled to accept it ([Climate-ADAPT](https://climate-adapt.eea.europa.eu/en/metadata/case-studies/adaptive-restoration-of-the-former-saltworks-in-camargue-southern-france)). The question it asks: hold the line, or let the sea in?
 
+### Élorn and the bay of Brest
+
+The Élorn rises in the Monts d'Arrée and reaches Landerneau [[K178](knowledge/sources.md)]. The Drennec reservoir receives the Élorn and Mougau [[K179](knowledge/sources.md)]; the Élorn estuary opens to the bay [[K182](knowledge/sources.md)]. The Mignonne joins the separate Daoulas estuary [K178], so its hedge farm is not an upstream Élorn site. The table follows the river broadly; side-land sites are not necessarily in a proven sequence.
+
+| Place | Land | What it asks that the others do not | What runs down to the next place | State |
+|---|---|---|---|---|
+| Drennec at Sizun | Reservoir and upper river | Balance stored drinking water and summer flow against a barrier to fish | Élorn water leaves the reservoir for the river below | Real dam, not a proposed removal: it supports summer flow [K179], while salmon cannot reach the upper river and Mougau [[K129](knowledge/sources.md)] |
+| Élorn valley hedges | Farm fields and hedges | Where to protect or reconnect field boundaries | Runoff within the basin can reach the Élorn; a route from a particular game field is not mapped | Playable; 37.5 km of banks and hedges were created across priority sectors, but a local biological comparison is missing [[K118](knowledge/sources.md)] |
+| Cleusdrein, Ploudiry | Wet heath and peatland | Reopen encroached ground while retaining some cover | The site is in the Élorn Natura 2000 area; its specific drainage route to another selected site is **not found** | Real candidate: 4.76 ha were reopened in 2026; no measured biological response reported [K183] |
+| Kérigeant, La Roche-Maurice | River and former mill weir | Restore passage and banks at a disused barrier | Élorn continues downstream toward Landerneau | Real candidate: a weir was removed in 2025 [K180]; post-work fish counts and measured recovery were not found |
+| Kerhamon, Plouédern | River and counting station | Monitor the fish crossing a pass rather than assume passage | The station is just upstream of Landerneau at the tidal limit [K181] | Real monitoring site, not yet a distinct playable choice; counting does not establish a journey between selected places |
+| Élorn estuary and mouth | Salt marsh, mud and eelgrass | Protect tidal habitat while dealing with pressures from land and water | Élorn estuary opens into the bay; tides move water in both directions | Real habitat inventory [K182]; a site-specific restoration comparison is **not found** |
+
+Salmon migrate up the Élorn, but the Drennec blocks access to headwaters [K129]. Kerhamon records fish passing one station [[K130](knowledge/sources.md), K181]; it does not track the same fish between these proposed patches. The map can show water connections without inventing a fish journey or assuming all farm runoff passes through a selected patch.
+
+**Recommendation:** finish Élorn before Leyre. It already has a playable patch, a documented real weir removal, an operating fish counter and an upper-river water trade-off. The Leyre draft has a real delta project and the Sore experiment, but the latter's drainage to the Petite Leyre is unconfirmed and its delta reconnection is a proposal rather than a measured result ([#284](https://github.com/adrien59cadri/living-patch/pull/284)). Neither map yet has a locally measured outcome for every choice; compare again after the missing site evidence is found.
+
+### Guiers Mort: a first mountain valley
+
+The Guiers Mort rises at Saint-Pierre-de-Chartreuse, passes Saint-Laurent-du-Pont and meets the Guiers Vif at Entre-deux-Guiers [[K190](knowledge/sources.md)]. It is a candidate mountain map, not evidence that every forest in Chartreuse drains to this reach. The rows group the river and neighboring land; the precise order of the side sites is not established.
+
+| Place | Land | What it asks that the others do not | What runs down to the next place | State |
+|---|---|---|---|---|
+| Guiers Mort source | Karst spring and upper river | Protect cold headwaters before downstream work | The Guiers Mort flows toward Saint-Laurent-du-Pont [K190] | Real river reach; a distinct intervention and local measurements still needed |
+| Grande Chartreuse monastery forest | Fir woodland and a public edge | Remove dangerous trees near people while retaining deadwood away from them | Drainage of the selected forest patch to the Guiers Mort is **not found** in ONF or park accounts | Real forest work [[K191](knowledge/sources.md)]; a map connection is provisional, not proven |
+| Saint-Pierre old dump | Former dump near the river | Stop rubbish reaching water during floods | The park reports rehabilitation within the Guiers Mort project [K190]; the exact route to another selected patch is not mapped | Real cleanup candidate; amount removed and measured ecological response not found in the park account |
+| Antonins and Laiterie weirs | Former river barriers | Open a barrier to sediment and fish rather than retain it | Guiers Mort carries water downstream; the two former sites are grouped, not two proven separate games | The park reports both weirs removed [K190]; a tracked fish journey between selected places was not found |
+| Entre-deux-Guiers | River confluence | Protect the joining reach rather than work only upstream | Guiers Mort meets Guiers Vif [K190] | Real confluence, candidate only; a distinct local restoration and intervention not found |
+
+Water flows down the named river. The park reports improved passage after barrier removal, but the account gives no tracked fish moving among these proposed sites; do not infer one. Local species, distinct choices and outcomes need checking before any place is built.
+
+**Recommendation for the first mountain valley:** start with the Guiers Mort. It has a named headwater-to-confluence river and several documented actions alongside the Chartreuse forest choice, even though the forest's own drainage is still unverified. The [Die forest](sheets/france-inland.md#vercors) has an explicit management agreement and baseline, but the drainage of its Vassieux site is not established; [Lac Labarre](sheets/france-inland.md#écrins) has a grazed-wetland intervention but its outlet is also unconfirmed. Keep all three as separate candidates, not connected mountain places.
+
+### Marmande and Sologne at Tronçais
+
+The Marmande crosses the Tronçais area and joins the Cher; the Sologne is a tributary of the Marmande [[K192](knowledge/sources.md)]. This Sologne is a river at Tronçais, **not** evidence that Étang de Beaumont in the Sologne region drains to it. The forest includes more than one valley, so the water route of the selected old-oak reserve still needs verification. The pond rows are different branches, not a proven upstream order.
+
+| Place | Land | What it asks that the others do not | What runs down to the next place | State |
+|---|---|---|---|---|
+| Tronçais oak forest | Old managed woodland and reserves | Retain old and dead trees or harvest timber | The wider area drains through the Marmande and Sologne toward the Cher; the selected reserve's route is **not found** [K192] | Researched analogue; the [forest manager](https://www.onf.fr/foret-exception/troncais-foret-dexception/+/8c6::troncais-foret-dexception-une-chenaie-prestigieuse-au-coeur-du-territoire.html) describes old stands, not a treatment comparison |
+| Étang de Pirot | Dammed pond on the Marmande | Manage a retained fishing pond while considering its river connection | Marmande continues toward the Cher [K192]; the pond was built on it [[K193](knowledge/sources.md)] | Real candidate and stocked fishery, not a documented restoration comparison |
+| Étang de Tronçais | Dammed pond on the Sologne | Another pond-versus-running-water choice; may duplicate Pirot | Sologne joins the Marmande [K192]; the pond was created by damming it [[K194](knowledge/sources.md)] | Real candidate, not yet a distinct playable place; fish use and restoration results need checking |
+| Marmande–Cher confluence | River confluence | Protect the joining reach rather than work only in the forest | Marmande enters the Cher [K192] | Real river connection, but a specific local restoration and distinct choice were **not found** |
+
+Water connects these branches to the Cher; neither pond is evidence that fish or birds traveled between the proposed patches. A tracked journey was **not found** in the geography or fishing accounts checked. Keep the two ponds as alternatives until a distinct choice and local outcomes are found. Beaumont's receiving river remains **not found** in the [site manager's account](https://www.cen-centrevaldeloire.org/les-actions-du-conservatoire/le-reseau-de-sites-preserves/les-sites-du-loir-et-cher/letang-de-beaumont/) and [inland sheet](sheets/france-inland.md#sologne-and-tronçais).
+
+### Remaining French drainage checks
+
+These are checks of existing place candidates, **not** a new shared map. A place name or nearby river does not establish a water connection, especially on karst or where a pond's plumbing has changed.
+
+| Place | What the sources establish | Receiving river or remaining gap |
+|---|---|---|
+| Tronçais | The Marmande and its tributary the Sologne cross the forest area and drain to the Cher ([geography account](https://books.openedition.org/feracf/2497), section 1.1) | The particular old-oak reserve's route is **not found** in that account or [forest sheet](sheets/france-inland.md#sologne-and-tronçais). Other forest sectors may drain differently |
+| Étang de Beaumont | The [manager](https://www.cen-centrevaldeloire.org/les-actions-du-conservatoire/le-reseau-de-sites-preserves/les-sites-du-loir-et-cher/letang-de-beaumont/) describes the pond; a 2025 scientific opinion mentions a decided disconnection from an unnamed watercourse and asks for a study of future water supply [[K196](knowledge/sources.md)] | Receiving river and whether the disconnection was completed: **not found** in those accounts. The regional name Sologne does not prove a connection to the separate Tronçais river of that name |
+| Grande Chartreuse forest | ONF reports work by the monastery; the park describes the Guiers Mort in Chartreuse ([sheet](sheets/france-inland.md#chartreuse)) | Drainage of the actual forest patch: **not found** in those two accounts |
+| Lac Labarre | The [park](https://www.ecrins-parcnational.fr/nos-actions/collaborer-entre-espaces-proteges/des-initiatives-pour-preserver-les-zones-humides-des) identifies a wetland at the outlet; its [route](https://destination.ecrins-parcnational.fr/trek/903970-Lac-Labarre) crosses the Fayolle torrent | The park pages do not name the lake's receiving river. A [walking account](https://www.fred-38.fr/pages/topos/ecrins/lac-labarre-rando-1114-m-l-4-8-km-ign-3336-et.html) mentions an outlet torrent but does not clearly name it; **not found** |
+| Die communal forest | The [project](https://rewilding-france.com/foret-communale-de-die/) places the agreement site at Vassieux-en-Vercors | River draining its specific plots: **not found** in the project or [sheet](sheets/france-inland.md#vercors). Do not assign it to the Drôme by the owning town's name |
+| Pinchonvalles | The [manager](https://eden62.fr/espaces-naturels-a-decouvrir/les-espaces-naturels-sensibles-2/terril-du-pinchonvalles/) describes the spoil heap across three communes | Receiving river: **not found** in that account or the [sheet](sheets/france-inland.md#nordpas-de-calais); nearby Souchez is not proof of drainage |
+
+For unresolved sites, a site-scale drainage or karst study would be needed before drawing an edge. None of these searches proves that no connection exists.
+
 ### Three French coasts to look at
 
-Ideas of the player (December 2026), with what a first search found. No sheets yet: [task 102](tasks.md#102-place-sheets-three-french-coasts).
+Ideas of the player (December 2026), with what a first search found. No sheets yet: [task 102](tasks.md#102-place-sheets-mont-saint-michel).
 
 - **Bay of Mont-Saint-Michel, and the Sélune.** Two dams came out, in 2019–2020 and 2022–2023. Before, 200 to 700 adult salmon a year were counted below them. In 2023 a few young salmon, born there, were found above ([press file of the science program](https://u3e.rennes.hub.inrae.fr/Media/dossier-de-presse-selune), p. 12). **Seals: yes.** 118 harbor seals and 15 gray seals were told apart in 2025, with 23 births, and they rest along the channels of the Couesnon, the Sée and the Sélune ([count of 2025](https://montsaintmichel.gouv.fr/medias/2025-synthese-phoques-epmsm-8053.pdf)). Three rivers, one bay, a dam removal with results: **a map that explains itself**
 - **Marais poitevin.** A drained marsh and wet meadows, with the bay of Aiguillon at its end. Many birds rest there on their way, so it suits the world map. The choice could be how long to keep water on the meadows. Numbers still to be checked

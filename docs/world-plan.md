@@ -44,7 +44,7 @@ Let them come on rules 24, played by the careful simple player of the [audit](si
 | After the dam broke | Single patches | 89% the pond. The [sheet](sheets/pennsylvania.md#after-the-dam-broke) found no second real site. The pond can already drain on the map |
 | Choked with reeds | Single patches | Pulling weeds is work in every place |
 | Overgrown field | Single patches | 96% the Meadow, which turns into this when nobody mows |
-| Mown lawn | Single patches for now | 93% the Meadow. It may come back as a turf place, once poor soil is a rule ([task 84](tasks.md#84-sources-for-kinds-of-wood-soil-and-turf)) |
+| Mown lawn | Single patches for now | 93% the Meadow. It may come back as a turf place, once poor soil is a rule ([task 84](tasks.md#84-sources-for-kinds-of-wood)) |
 
 This corrects the draft, which had the broken dam and the overgrown field as places. **A new place needs its own question and its own life.** As a rule of thumb, at most two thirds shared with any other place.
 
