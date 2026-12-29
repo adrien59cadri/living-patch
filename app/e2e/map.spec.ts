@@ -6,6 +6,17 @@ import { test, expect } from './fixtures';
 const ALL_PLACES = () => localStorage.setItem('living-patch-preferences', '{"allPlaces":true}');
 const GAMES = { 'meadow/wild': { game: { seed: 'long-abcde', rules: 24, moves: [{ type: 'end' }] }, best: 3 }, 'tinicum/wild': { game: { seed: 'long-bcdef', rules: 24, moves: [{ type: 'end' }] } } };
 
+test('the Pennypack mouth shows its research without starting a game', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('/#/play/world/northeast_pa');
+  await page.getByRole('button', { name: /^Pennypack mouth/ }).click();
+  const place = page.getByRole('region', { name: 'Pennypack mouth', exact: true });
+  await expect(place).toContainText('You can’t play here yet.');
+  await expect(place).toContainText('whether removing the waste is safe and feasible');
+  await expect(place.getByRole('link', { name: 'Read the place sheet' })).toHaveAttribute('href', /pennsylvania\.md#pennypack-mouth$/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+});
+
 test('the map shows what can cross between two places', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto('/#/play/world/northeast_pa');
@@ -138,7 +149,7 @@ test('a map patch starts without a question, with the help of a neighbor if ther
   await page.getByRole('button', { name: /New patch/ }).click();
   expect((await helpOf()).place).toBe('pennypack');
   await page.goto('/#/play/world/northeast_pa');
-  await page.getByRole('button', { name: /^Pennypack/ }).click();
+  await page.getByRole('button', { name: /^Pennypack Creek valley \(woods\)/ }).click();
   await expect(page.getByText('Chapter 3').first()).toBeVisible();
 });
 
@@ -213,7 +224,7 @@ test('single patches retain their starts, and an existing map start continues', 
     'pennypack/wild': { game: { seed: 'long-p3100~deer', rules: 24, moves: [{ type: 'end' }] } },
   })));
   await page.goto('/#/play/world/northeast_pa');
-  await page.getByRole('button', { name: /^Pennypack/ }).click();
+  await page.getByRole('button', { name: /^Pennypack Creek valley \(woods\)/ }).click();
   await expect(page.getByText('Chapter 1: Too many deer')).toBeVisible();
   await page.reload();
   await expect(page.getByText('Chapter 1: Too many deer')).toBeVisible();
@@ -290,7 +301,7 @@ test('a map begins with a few places, and what is done in one opens others', asy
   await page.goto('/#/play/world/northeast_pa');
   await page.reload();
   await expect(page.getByRole('region', { name: 'Where next' }).getByRole('button', { name: /^Go to Backyard wood/ })).toBeVisible();
-  await page.getByRole('button', { name: /^Pennypack/ }).click();
+  await page.getByRole('button', { name: /^Pennypack Creek valley \(woods\)/ }).click();
   await expect(page.getByRole('region', { name: 'Places this patch opens' })).toContainText(/Tinicum Marsh/);
   await page.goto('/#/settings');
   await page.getByRole('button', { name: 'All places open: off' }).click();
