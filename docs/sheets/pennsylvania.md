@@ -165,3 +165,8 @@ K numbers refer to the [source register](../knowledge/sources.md); the land-chan
 - **K42** [NOAA, Darby Creek](https://response.restoration.noaa.gov/node/1216): three dam removals and 2014 observations in the lower tidal creek; migratory fish had not been observed at the former dams.
 - **K116** [Pennsylvania Game Commission, mowing and wildlife](https://www.pa.gov/agencies/pgc/habitat-management/landowner-assistance/improving-habitat-for-wildlife/mowing-and-wildlife): management guidance, not a local field experiment.
 - **K117** [USGS, eel stocking and elliptio recruitment](https://www.usgs.gov/publications/reestablishing-a-host-affiliate-relationship-migratory-fish-reintroduction-increases): results from two Susquehanna sites, not the Schuylkill.
+
+## For the player
+
+- [Robertson's full Pennypack restoration article](https://www.jstor.org/stable/44743633): JSTOR presented a browser challenge; the [publisher's abstract](https://er.uwpress.org/content/30/1/59) was read, but the full article requires a subscription. It may contain deer counts not in the abstract.
+- [National Park Service mussel overview](https://home.nps.gov/dewa/learn/nature/mollusks.htm): the automatic reader received HTTP 403. It was not used as evidence; a person may be able to check it for a Delaware comparison.
