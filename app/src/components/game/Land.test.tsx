@@ -113,3 +113,16 @@ describe('the info on volunteers', () => {
     expect(screen.getByRole('link', { name: /More about the real world/ })).toHaveAttribute('href', '/real?topic=volunteers');
   });
 });
+
+it('explains locked training on the Backyard wood volunteers tile until chapter two', () => {
+  const board = wildGameIn(decks.find(d => d.id === 'backyard_wood')!, species, symbiosis, 'long-p3100')!;
+  const state = { ...startGame(board), turn: 3, effort: 25 };
+  const tile = (chapter: number) => <Land board={board} state={{ ...state, long: { ...state.long!, chapter } }} onMove={() => {}} only={['volunteers']} />;
+  const { rerender } = render(tile(1));
+  const lock = /Train them to pull weeds · 20 effort, from chapter 2/;
+  expect(screen.getByText(lock)).toBeVisible();
+  expect(screen.queryByRole('button', { name: /pull weeds/ })).toBeNull();
+  rerender(tile(2));
+  expect(screen.queryByText(lock)).toBeNull();
+  expect(screen.getByRole('button', { name: /Train volunteers to pull weeds/ })).toBeEnabled();
+});

@@ -367,7 +367,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
   }
   const damPrice = priceOf(board, state, { type: 'dam' });
   const until = state.long?.damUntil;
-  if (board.wetLife && profiles[board.setting.id].stream && (until !== undefined || damPrice !== null || builders > 0)) {
+  if (board.wetLife && profiles[board.setting.id].stream && (until !== undefined || damPrice !== null || builders > 0 || state.long?.chapter === 1)) {
     const dry = state.patch.filter(id => likesDryGround(board.speciesById.get(id)!)).length;
     const lose = dry > 0 ? `${dry} plant${dry === 1 ? '' : 's'} of dry ground ${until === undefined ? 'would have' : dry === 1 ? 'has' : 'have'} less room` : 'Life of wet ground feels at home';
     tiles.push({
@@ -383,7 +383,8 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       actions: damPrice === null ? undefined : [{ label: until === undefined ? 'Build a dam' : 'Mend the dam', move: { type: 'dam' } }],
     });
   }
-  if (priceOf(board, state, { type: 'pond' }) !== null) {
+  const pondAvailable = priceOf(board, state, { type: 'pond' }) !== null;
+  if (pondAvailable || (state.long?.chapter === 1 && board.pondLife?.length && !profiles[board.setting.id].tide)) {
     // First in the row once there is enough saved for it
     tiles[canDo(board, state, { type: 'pond' }) ? 'unshift' : 'push']({
       key: 'pond',
@@ -392,8 +393,8 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       icon: '🐸',
       title: 'Room for a pond',
       text: `${board.pondLife!.length} new species could come, such as ${nameOf(board, board.pondLife!.find(id => board.needs.has(id)) ?? board.pondLife![0])}`,
-      note: state.effort < CHAPTER_POND_COST ? `You have ${state.effort} of ${CHAPTER_POND_COST} effort` : undefined,
-      actions: [{ label: 'Dig a pond', move: { type: 'pond' } }],
+      note: pondAvailable && state.effort < CHAPTER_POND_COST ? `You have ${state.effort} of ${CHAPTER_POND_COST} effort` : undefined,
+      actions: pondAvailable ? [{ label: 'Dig a pond', move: { type: 'pond' } }] : undefined,
     });
   }
   tiles.push({
@@ -462,6 +463,7 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
         const leaving = dependOn(board, state, takes).length;
         const impact = leaving > 0 ? `${leaving} animal${leaving === 1 ? '' : 's'} would leave with ${takes.length === 1 ? 'it' : 'them'}` : null;
         const look = `${single ? '' : 'w-[10.25rem] shrink-0 snap-start scroll-ml-4 sm:w-auto sm:flex-1'} flex flex-col rounded-lg border px-2 py-1.5 text-left text-xs leading-4 ${urgent ? 'border-red-300 bg-red-50 text-red-900' : 'border-stone-200 bg-white text-stone-700'}`;
+        const local = actionsNow(board, state, about.filter(id => !isForAll(id)), actions.map(a => a.move), learned);
         const words = (
           <>
             <span className="flex items-start justify-between gap-1">
@@ -470,12 +472,17 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
                 gameText={lesson !== 'drought' ? undefined : state.store
                   ? `Here a drought lasts ${profiles[board.setting.id].capacity - Number(!!board.animalsCome)} dry turns. Empty soil slows growth. Two empty turns in a row can kill wet plants unless protected.`
                   : 'A drought can kill wet plants. Protection lasts for this drought only.'}>
-                <ActionList title="What you can do" actions={actionsNow(board, state, about.filter(id => !isForAll(id)), actions.map(a => a.move), learned)} />
+                <ActionList title="What you can do" actions={local} />
                 <ActionList title="Work for the whole map" actions={actionsNow(board, state, about.filter(isForAll), actions.map(a => a.move), learned)} />
               </LearnMore>
             </span>
             <span className="line-clamp-2">{text}</span>
             {note && <span className="font-semibold">{note}</span>}
+            {local.filter(a => a.status === 'locked' && a.when && a.id !== 'hunt' && (a.id !== 'crew' || key === 'volunteers')).map(a => (
+              <span key={a.id} className="mt-1 block border-t border-stone-200 pt-1 text-stone-600">
+                🔒 {a.id === 'crew' ? 'Train them to pull weeds' : a.name} · {a.cost} effort, {a.when!.toLowerCase()}
+              </span>
+            ))}
             {impact && <span className="font-semibold text-red-800">{impact}</span>}
           </>
         );
