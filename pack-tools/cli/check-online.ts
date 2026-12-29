@@ -22,7 +22,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import chalk from 'chalk';
 import { loadDataset } from '../lib/dataset.js';
-import { PLACES, claimsOf, hasQuote, isBlocked, isSpeciesName, iucnIn, judgeName, summarizeFindings, wordsOf } from '../lib/online-check.js';
+import { PLACES, claimsOf, hasFailed, hasQuote, isBlocked, isSpeciesName, iucnIn, judgeName, summarizeFindings, wordsOf } from '../lib/online-check.js';
 import type { Finding, GbifMatch } from '../lib/online-check.js';
 import { delay } from '../lib/rate-limiter.js';
 import { userAgent } from '../lib/wikipedia-scraper.js';
@@ -234,6 +234,7 @@ export async function main(): Promise<number> {
   }
   const wanted = words.length > 0 ? (words as Check[]) : CHECKS;
   const all: Finding[] = [];
+  let isUnfinished = false;
   for (const check of wanted) {
     console.log(chalk.bold(check));
     let found: Finding[];
@@ -241,6 +242,7 @@ export async function main(): Promise<number> {
       found = await run[check]();
     } catch (error) {
       // One service being down says nothing about the data, but it must not look like a pass
+      isUnfinished = true;
       found = [{ level: 'unavailable', text: `could not finish: ${error instanceof Error ? error.message : String(error)}` }];
     }
     for (const { level, text } of [...found].sort((a, b) => a.level.localeCompare(b.level) || a.text.localeCompare(b.text))) {
@@ -248,9 +250,10 @@ export async function main(): Promise<number> {
     }
     all.push(...found);
   }
-  const { wrong, review, unavailable } = summarizeFindings(all);
+  const summary = summarizeFindings(all);
+  const { wrong, review, unavailable } = summary;
   console.log(`\n${wrong} wrong, ${review} to look at, ${unavailable} could not ask`);
-  return wrong > 0 || unavailable > 0 || (args.includes('--strict') && review > 0) ? 1 : 0;
+  return hasFailed(summary, { isUnfinished, isStrict: args.includes('--strict') }) ? 1 : 0;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

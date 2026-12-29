@@ -85,7 +85,9 @@ also avoids writing its page cache. `--fresh` makes the latter ask again instead
 `fetch-conservation-status --overwrite` includes existing statuses. `fetch-images --fix-authors` targets missing
 or placeholder authors.
 
-Summaries distinguish found, not found and could not ask; an unavailable request gives a nonzero exit status.
+Summaries distinguish found, not found and could not ask; for the fetch and repair commands an
+unavailable request gives a nonzero exit status. `check:online` only reports a page that refuses scripts, and fails
+when something is wrong or a check could not finish. `--strict` makes it fail on either.
 `fix-broken-images` replaces an existing image only after its address answers 404 or 410, never after a refusal
 or timeout. In write mode, completed changes are saved after every ten updates and at the end, using an atomic
 file replacement; an interrupted run may lose up to nine updates. `--check` writes no checkpoints.

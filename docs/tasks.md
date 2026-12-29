@@ -13,32 +13,30 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 51 | [A drought that matters in the meadow](#51-a-drought-that-matters-in-the-meadow) | Design | Small | Started, [#218](https://github.com/adrien59cadri/living-patch/pull/218) |
 | 52 | [One land that changes: field, meadow, thicket, wood](#52-one-land-that-changes) | Design | Medium | Started, [#219](https://github.com/adrien59cadri/living-patch/pull/219) |
 | 48 | [One place, one starting point](#48-one-place-one-starting-point) | Design | Medium | After 52 |
-| 57 | [Sources for how land changes](#57-sources-for-how-land-changes) | Research | Medium | Started, [#232](https://github.com/adrien59cadri/living-patch/pull/232) |
-| 58 | [Place sheets: Pennsylvania](#58-place-sheets-pennsylvania) | Research | Medium | After 57 |
+| 58 | [Place sheets: Pennsylvania](#58-place-sheets-pennsylvania) | Research | Medium | Open |
 | 53 | [Fish passages where they make sense](#53-fish-passages-where-they-make-sense) | Design, data | Medium | Open |
 | 59 | [Place sheets: the French Atlantic](#59-place-sheets-the-french-atlantic) | Research | Large | Open |
 | 60 | [Does the order matter? A trial of the map](#60-does-the-order-matter-a-trial-of-the-map) | Script | Medium | After 48 |
 | 61 | [Tidy the documents](#61-tidy-the-documents) | Docs | Medium | After 52 |
 | 45 | [Split game.ts](#45-split-gamets) | Repo | Large | Open |
 | 62 | [Smaller screens](#62-smaller-screens) | Repo | Medium | After 45 |
-| 63 | [Types of land in the data](#63-types-of-land-in-the-data) | Data | Medium | After 52, 57 |
+| 63 | [Types of land in the data](#63-types-of-land-in-the-data) | Data | Medium | After 52 |
 | 64 | [Place sheets: the coast](#64-place-sheets-the-coast) | Research | Medium | Open |
 | 65 | [Place sheets: the Loire, the mountains and the north](#65-place-sheets-the-loire-the-mountains-and-the-north) | Research | Large | After 59 |
 | 66 | [Place sheets: the salmon river and one UK map](#66-place-sheets-the-salmon-river-and-one-uk-map) | Research | Medium | After 64 |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | Later |
-| 68 | [Review the extractors](#68-review-the-extractors) | Script, data | Medium | Started, [#230](https://github.com/adrien59cadri/living-patch/pull/230) |
-| 70 | [Photo licenses and one shared way to ask](#70-photo-licenses-and-one-shared-way-to-ask) | Script, data | Medium | After 68 |
+| 70 | [Photo licenses and one shared way to ask](#70-photo-licenses-and-one-shared-way-to-ask) | Script, data | Medium | Open |
 | 67 | [Bird facts from Cornell's guide](#67-bird-facts-from-cornells-guide) | Script, skill | Medium | After 70, needs Cornell's terms |
 | 54 | [Effort that can't be hoarded](#54-effort-that-cant-be-hoarded) | Rules | Medium | Waits for the player |
 | 55 | [A map with real choices](#55-a-map-with-real-choices) | Design | Medium | Waits for the player |
 
 **Order** as in the table. Finish 51 and 52 first: bring in `main`, get the checks green, and build no new drought rule. Research can go side by side with the rest. Only one open pull request at a time touches `game.ts`.
 
-**Where this leads.** The player wants whole maps with all our ideas and a good strategy, and land that can become something else. The [maps page](maps.md) holds the draft and the [player's decisions to come](maps.md#decisions-for-the-player). The sheets fill it in, 48 and 60 test its strategy, 57 and 63 carry the land.
+**Where this leads.** The player wants whole maps with all our ideas and a good strategy, and land that can become something else. The [maps page](maps.md) holds the draft and the [player's decisions to come](maps.md#decisions-for-the-player). The sheets fill it in, 48 and 60 test its strategy, 63 carries the land.
 
 **Stop and ask** in the pull request, and go on with the next task, when: a saved game would play differently, a place that no task names would be added, a rule rests on a source that does not say it, or a task turns out twice its size.
 
-**Done:** 56 No more "alone" on the map ([#228](https://github.com/adrien59cadri/living-patch/pull/228)), 47 When Let them come runs out of choices ([#210](https://github.com/adrien59cadri/living-patch/pull/210)), 49 What the work really is ([#212](https://github.com/adrien59cadri/living-patch/pull/212)), 50 What "more open" means ([#215](https://github.com/adrien59cadri/living-patch/pull/215)), 37 The oyster reef as a patch ([#206](https://github.com/adrien59cadri/living-patch/pull/206)), 1 world overview ([#145](https://github.com/adrien59cadri/living-patch/pull/145)), 2 fixed games ([#150](https://github.com/adrien59cadri/living-patch/pull/150)), 3 mussel river research ([#148](https://github.com/adrien59cadri/living-patch/pull/148)), 8 faster unit tests ([#147](https://github.com/adrien59cadri/living-patch/pull/147)), 20 Take the herd out of game.ts ([#170](https://github.com/adrien59cadri/living-patch/pull/170)), 22 How water moves ([#168](https://github.com/adrien59cadri/living-patch/pull/168)), 18 Oyster trial ([#160](https://github.com/adrien59cadri/living-patch/pull/160)), 4 Playable replays ([#154](https://github.com/adrien59cadri/living-patch/pull/154)), 5 Evidence for what animals do ([#162](https://github.com/adrien59cadri/living-patch/pull/162)), 6 Habitat in the Life List ([#166](https://github.com/adrien59cadri/living-patch/pull/166)), 7 From a species to the game ([#165](https://github.com/adrien59cadri/living-patch/pull/165)), 9 Scheduled simulation runs ([#161](https://github.com/adrien59cadri/living-patch/pull/161)), 10 New York Harbor species ([#152](https://github.com/adrien59cadri/living-patch/pull/152)), 13 A salmon river in the Northwest ([#163](https://github.com/adrien59cadri/living-patch/pull/163)), 14 A place without deer ([#151](https://github.com/adrien59cadri/living-patch/pull/151) and [#153](https://github.com/adrien59cadri/living-patch/pull/153)), 15 Mussels and their fish in the catalog ([#157](https://github.com/adrien59cadri/living-patch/pull/157)), 16 Keeping cats indoors ([#173](https://github.com/adrien59cadri/living-patch/pull/173)), 17 Links between documents ([#155](https://github.com/adrien59cadri/living-patch/pull/155)), 11 Sources for the Basque Country ([#174](https://github.com/adrien59cadri/living-patch/pull/174)), 12 UK research ([#176](https://github.com/adrien59cadri/living-patch/pull/176)), 19 Tidy the documents ([#169](https://github.com/adrien59cadri/living-patch/pull/169)), 21 Sand and floods on the Loire ([#171](https://github.com/adrien59cadri/living-patch/pull/171)), 23 Weather and dams, a trial ([#175](https://github.com/adrien59cadri/living-patch/pull/175)), 24 Find the trials ([#178](https://github.com/adrien59cadri/living-patch/pull/178)), 25 Copy the world map ([#179](https://github.com/adrien59cadri/living-patch/pull/179)), 26 The valley without us, a trial ([#181](https://github.com/adrien59cadri/living-patch/pull/181)), 27 Weather and dams, easier to read ([#180](https://github.com/adrien59cadri/living-patch/pull/180)), 28 One list of trials ([#185](https://github.com/adrien59cadri/living-patch/pull/185)), 29 Maps between devices ([#191](https://github.com/adrien59cadri/living-patch/pull/191)), 31 The nursery in pictures ([#186](https://github.com/adrien59cadri/living-patch/pull/186)), 32 Water and weather in the graphs ([#188](https://github.com/adrien59cadri/living-patch/pull/188)), 33 In development or published ([#187](https://github.com/adrien59cadri/living-patch/pull/187)), 34 Water in every patch, the plan ([#189](https://github.com/adrien59cadri/living-patch/pull/189)), 36 Species of the oyster reef ([#190](https://github.com/adrien59cadri/living-patch/pull/190)), 30 A late choice worth weighing ([#192](https://github.com/adrien59cadri/living-patch/pull/192)), 35 Water in every patch, the rules ([#194](https://github.com/adrien59cadri/living-patch/pull/194)), 38 Enough life for the reef ([#195](https://github.com/adrien59cadri/living-patch/pull/195)), 39 A fresh start for saved games ([#197](https://github.com/adrien59cadri/living-patch/pull/197)), 40 The water box ([#199](https://github.com/adrien59cadri/living-patch/pull/199)), 41 Safe updates ([#202](https://github.com/adrien59cadri/living-patch/pull/202)), 43 Unused code ([#203](https://github.com/adrien59cadri/living-patch/pull/203)), 44 Shorter game documents ([#205](https://github.com/adrien59cadri/living-patch/pull/205)), 42 First run of the monthly checks ([#201](https://github.com/adrien59cadri/living-patch/pull/201)), 46 The water level in the top bar ([#208](https://github.com/adrien59cadri/living-patch/pull/208)). Numbers are not used again.
+**Done:** 57 Sources for how land changes ([#232](https://github.com/adrien59cadri/living-patch/pull/232)), 68 Safer extractors ([#230](https://github.com/adrien59cadri/living-patch/pull/230)), 56 No more "alone" on the map ([#228](https://github.com/adrien59cadri/living-patch/pull/228)), 47 When Let them come runs out of choices ([#210](https://github.com/adrien59cadri/living-patch/pull/210)), 49 What the work really is ([#212](https://github.com/adrien59cadri/living-patch/pull/212)), 50 What "more open" means ([#215](https://github.com/adrien59cadri/living-patch/pull/215)), 37 The oyster reef as a patch ([#206](https://github.com/adrien59cadri/living-patch/pull/206)), 1 world overview ([#145](https://github.com/adrien59cadri/living-patch/pull/145)), 2 fixed games ([#150](https://github.com/adrien59cadri/living-patch/pull/150)), 3 mussel river research ([#148](https://github.com/adrien59cadri/living-patch/pull/148)), 8 faster unit tests ([#147](https://github.com/adrien59cadri/living-patch/pull/147)), 20 Take the herd out of game.ts ([#170](https://github.com/adrien59cadri/living-patch/pull/170)), 22 How water moves ([#168](https://github.com/adrien59cadri/living-patch/pull/168)), 18 Oyster trial ([#160](https://github.com/adrien59cadri/living-patch/pull/160)), 4 Playable replays ([#154](https://github.com/adrien59cadri/living-patch/pull/154)), 5 Evidence for what animals do ([#162](https://github.com/adrien59cadri/living-patch/pull/162)), 6 Habitat in the Life List ([#166](https://github.com/adrien59cadri/living-patch/pull/166)), 7 From a species to the game ([#165](https://github.com/adrien59cadri/living-patch/pull/165)), 9 Scheduled simulation runs ([#161](https://github.com/adrien59cadri/living-patch/pull/161)), 10 New York Harbor species ([#152](https://github.com/adrien59cadri/living-patch/pull/152)), 13 A salmon river in the Northwest ([#163](https://github.com/adrien59cadri/living-patch/pull/163)), 14 A place without deer ([#151](https://github.com/adrien59cadri/living-patch/pull/151) and [#153](https://github.com/adrien59cadri/living-patch/pull/153)), 15 Mussels and their fish in the catalog ([#157](https://github.com/adrien59cadri/living-patch/pull/157)), 16 Keeping cats indoors ([#173](https://github.com/adrien59cadri/living-patch/pull/173)), 17 Links between documents ([#155](https://github.com/adrien59cadri/living-patch/pull/155)), 11 Sources for the Basque Country ([#174](https://github.com/adrien59cadri/living-patch/pull/174)), 12 UK research ([#176](https://github.com/adrien59cadri/living-patch/pull/176)), 19 Tidy the documents ([#169](https://github.com/adrien59cadri/living-patch/pull/169)), 21 Sand and floods on the Loire ([#171](https://github.com/adrien59cadri/living-patch/pull/171)), 23 Weather and dams, a trial ([#175](https://github.com/adrien59cadri/living-patch/pull/175)), 24 Find the trials ([#178](https://github.com/adrien59cadri/living-patch/pull/178)), 25 Copy the world map ([#179](https://github.com/adrien59cadri/living-patch/pull/179)), 26 The valley without us, a trial ([#181](https://github.com/adrien59cadri/living-patch/pull/181)), 27 Weather and dams, easier to read ([#180](https://github.com/adrien59cadri/living-patch/pull/180)), 28 One list of trials ([#185](https://github.com/adrien59cadri/living-patch/pull/185)), 29 Maps between devices ([#191](https://github.com/adrien59cadri/living-patch/pull/191)), 31 The nursery in pictures ([#186](https://github.com/adrien59cadri/living-patch/pull/186)), 32 Water and weather in the graphs ([#188](https://github.com/adrien59cadri/living-patch/pull/188)), 33 In development or published ([#187](https://github.com/adrien59cadri/living-patch/pull/187)), 34 Water in every patch, the plan ([#189](https://github.com/adrien59cadri/living-patch/pull/189)), 36 Species of the oyster reef ([#190](https://github.com/adrien59cadri/living-patch/pull/190)), 30 A late choice worth weighing ([#192](https://github.com/adrien59cadri/living-patch/pull/192)), 35 Water in every patch, the rules ([#194](https://github.com/adrien59cadri/living-patch/pull/194)), 38 Enough life for the reef ([#195](https://github.com/adrien59cadri/living-patch/pull/195)), 39 A fresh start for saved games ([#197](https://github.com/adrien59cadri/living-patch/pull/197)), 40 The water box ([#199](https://github.com/adrien59cadri/living-patch/pull/199)), 41 Safe updates ([#202](https://github.com/adrien59cadri/living-patch/pull/202)), 43 Unused code ([#203](https://github.com/adrien59cadri/living-patch/pull/203)), 44 Shorter game documents ([#205](https://github.com/adrien59cadri/living-patch/pull/205)), 42 First run of the monthly checks ([#201](https://github.com/adrien59cadri/living-patch/pull/201)), 46 The water level in the top bar ([#208](https://github.com/adrien59cadri/living-patch/pull/208)). Numbers are not used again.
 
 A task that turns out to need a change to `game.ts` or a new `LONG_RULES` number should stop there. Say so in the pull request instead.
 
@@ -242,21 +240,6 @@ Claude suggests 1 first, with more places than one needs to finish. See [maps](m
 
 **Done when** the plan shows for one map at least three moments with a real choice, and no code has changed.
 
-## 57. Sources for how land changes
-
-**Goal.** [Types of land](land-types.md) marks many changes as "Needed". Find out how each one really happens, so that the game can offer it.
-
-**Do**
-- For each "Needed": what causes it, how many years it takes, what speeds it up or holds it back, and one place where it did not go as planned
-- Start with those that the first map needs: bare ground to meadow, thicket to young and then shady woods, drained pond to wet thicket and wet woods, flooded woods to swamp, a pond that fills in, clearing woods back to open land, reed over a marsh, and a marsh that turns into open water
-- Then drained ground to bog, dunes, and burned pine woods
-- Studies from the Northeast first, then elsewhere, and say which. "Not found" is an answer
-- Which living things gain and which leave at each step, where a source says so
-
-**Deliver** the updated tables in `docs/land-types.md`, with sources in the [knowledge base](knowledge/README.md). Years in nature stay apart from turns in the game.
-
-**Done when** each "Needed" has a source or "not found", and quotes were checked on their pages.
-
 ## 58. Place sheets: Pennsylvania
 
 **Goal.** Fill in the [place sheet](maps.md#place-sheet) for the ten places of the [first map](maps.md#1-from-the-mountains-to-the-marsh), in `docs/sheets/pennsylvania.md`.
@@ -403,34 +386,9 @@ Claude suggests 1 first, with more places than one needs to finish. See [maps](m
 
 **Done when** the terms are recorded, ten birds from Pennsylvania have been tried, and the pull request compares what was found with what the packs hold.
 
-## 68. Review the extractors
-
-**Goal.** The commands that fill in data from other sites tell the truth when something fails, credit photos properly, and share one base that a [new source](#67-bird-facts-from-cornells-guide) can use.
-
-The commands are `fetch-images`, `fix-broken-images`, `fetch-names` and `fetch-conservation-status`. `check:online` reads the same sites.
-
-**Found on a first reading** (December 2026). Confirm each with a failing test, then fix it.
-- **A refusal looks like "not found".** `fetchPolitely` gives up with an error after five tries, but `fetchWikipediaPage` catches it and answers that there is no page. `fetch-names` does not wait or try again at all
-- **`fix-broken-images` can replace a good photo.** Any failure counts as broken, even a slow answer or "too many requests". It also drops `source_url` when it writes. 21 photos have none, perhaps for this reason
-- **No photo has its license.** We keep the address, the author and the page, and nothing in the app names a license. Many Wikimedia photos ask for one
-- **50 of 740 photos name only "Wikimedia Commons"** as the author
-- **Pages of several meanings pass as species.** `fetch-names` looks for that category in the answer, but never asks for it
-- **Photos and authors are cut out of web pages** with many special cases. The Wikimedia API gives the author and license as data. Try it on 30 photos first, and compare
-- **Work is saved only at the end.** A long run that stops loses everything
-
-**This task is the safety part.** Copilot found that the whole is too large for one, so the rest is [task 70](#70-photo-licenses-and-one-shared-way-to-ask).
-- Three answers, kept apart in every command and its summary: found, not there, could not ask. Only "not there" may lead to a change
-- `--check` changes nothing in every command, and the options have the same names
-- Save every so often, so that a run that stops keeps its work
-- The guide in [pack tools](../pack-tools/README.md) says what the commands do now
-
-**Watch out**: tests use saved answers, never the network. `taxa.json` stays as it is.
-
-**Done when** the refusal, repair, page and saving points above are fixed with tests. License, author and the API are for task 70.
-
 ## 70. Photo licenses and one shared way to ask
 
-**Goal.** Credit every photo properly, and give new sources one base to build on. Comes after [task 68](#68-review-the-extractors), which describes the problems.
+**Goal.** Credit every photo properly, and give new sources one base to build on. The safety fixes came in [#230](https://github.com/adrien59cadri/living-patch/pull/230). Left: no photo has its license, 50 of 740 name only "Wikimedia Commons", and both are cut out of web pages.
 
 **Build**
 - One place that asks politely, waits, tries again and keeps a local copy. All commands and `check:online` use it
