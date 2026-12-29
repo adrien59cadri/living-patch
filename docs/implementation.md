@@ -151,6 +151,7 @@ Check [restoration research](knowledge/README.md) and [place proposals](places.m
 - `npm run sheets` renews the [list of places](sheets/README.md)
 - `npm run parity` plays the same deals and moves on `main` and here, in every place, in about a minute and a half. `-- <place>` or `-- daily` for a part, `--from <commit>` for another start, `--any` for random moves. Run it after a change to rules, places or links
 - `npm run audit:ways` compares eight ways to play on the same deals in every place, in under a minute. `-- <place>` for one
+- `npm run audit:trails` plays a whole map in eight orders, to see whether the order matters
 - `npm run picture -- <address> <file>` takes a picture of a page of the built app as a phone shows it. `--place <place>` chooses the place of the daily patch (one of the pack that is on from the start), `--full` takes the whole page, `--width 360` a narrower phone
 - `npm run ship -- <pull request>`, for the reviewer, waits for the checks and merges the commit that passed
 
