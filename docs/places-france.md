@@ -118,6 +118,25 @@ The ones that could carry a game:
 - **Wels catfish** is marked as neither native nor invasive: it was brought into the Loire basin by people, and its harm is argued over.
 - **Farming** is missing: hedges cut out, ploughed meadows, nitrates. For Brest that is most of the story.
 
+## What to find out first about species
+
+Questions for the French guide before a place gets a game, not confirmed records.
+
+| Place | First question |
+|---|---|
+| Loire and Cher | Review the existing species and links for sandbanks, terns and encroaching vegetation before adding records. |
+| Nord–Pas-de-Calais | Choose spoil heaps, dunes or marsh first. Inventory that habitat. |
+| Sologne and Tronçais | Separate pond and heath records from old oak forest records. |
+| Chartreuse | Check old trees, dead wood and the species that use them. |
+| Bay of Arcachon | Check seagrass, shellfish and seasonal bird feeding links. |
+| Les Landes | Compare pine stands with heath and wet hollows. |
+| Vercors | Choose a site and elevation before selecting mountain species. |
+| Écrins | Check altitude ranges and seasonal overlap between plants and consumers. |
+| Basque Country | There is a first sourced fact above. Follow it with records of grazers and woodland regeneration. |
+| Marshes of the Adour | Verify wetland plants and animals along the freshwater and tidal gradient. |
+
+Check records of Loire and Allier salmon apart from the Loire and Cher deck.
+
 ## To decide
 
 1. Is a species wrong for a place, or missing? People who live there know best.

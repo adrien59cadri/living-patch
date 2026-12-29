@@ -3,7 +3,7 @@ import { seededRandom } from '../src/lib/random';
 
 /*
  * How fast should plants spread on a small map? One seeding a year, in fall, on 16 tiles.
- * Made-up distances stand for the ways seeds travel. Results are in docs/seasons-plan.md.
+ * Made-up distances stand for the ways seeds travel. Results are in docs/archive/seasons-plan.md.
  */
 const SIDE = 4;
 const TILES = SIDE * SIDE;

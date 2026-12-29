@@ -11,7 +11,7 @@ import { basePack } from '../src/test/realData';
 
 /*
  * Would seasons make a better game? Tries sets of rules on the same real decks and measures how they
- * play. The results and what they led to are in docs/seasons-plan.md. Nothing here is in the game.
+ * play. The results and what they led to are in docs/archive/seasons-plan.md. Nothing here is in the game.
  */
 const { species, symbiosis, decks: [deck] } = buildIndexes([basePack]);
 const place = new Set(deck.species);

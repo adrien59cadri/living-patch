@@ -31,6 +31,7 @@ export function headings(lines) {
   return seen;
 }
 
+/** The queue, together with the list of tasks that are done */
 export function checkTasks(lines) {
   const rows = new Set();
   const sections = new Set();
@@ -39,14 +40,10 @@ export function checkTasks(lines) {
     const row = /^\|\s*(\d+)\s*\|/.exec(line);
     const section = /^## (\d+)\. /.exec(line);
     const seen = section ? sections : rows;
-    const ids = line.startsWith('**Done:**')
-      ? [...line.matchAll(/(?:^|,\s*|\*\*Done:\*\*\s+)(\d+)\s/g)].map(match => match[1])
-      : [row?.[1] ?? section?.[1]];
-    for (const id of ids) {
-      if (!id) continue;
-      if (seen.has(id)) errors.push('Duplicate task ' + id);
-      seen.add(id);
-    }
+    const id = row?.[1] ?? section?.[1] ?? /^- (\d+) /.exec(line)?.[1];
+    if (!id) continue;
+    if (seen.has(id)) errors.push('Duplicate task ' + id);
+    seen.add(id);
   }
   for (const line of lines) {
     const id = /^\|\s*(\d+)\s*\|/.exec(line)?.[1];
@@ -60,7 +57,7 @@ export function checkLinks(files) {
   const errors = [];
   for (const file of files) {
     const lines = linesOf(file);
-    if (resolve(file) === resolve('docs/tasks.md')) errors.push(...checkTasks(lines));
+    if (resolve(file) === resolve('docs/tasks.md')) errors.push(...checkTasks([...lines, ...linesOf('docs/tasks-done.md')]));
     for (const [index, line] of lines.entries()) {
       const prose = line.replace(/`[^`]*`/g, '');
       for (const [, link] of prose.matchAll(/(?:\]\(\s*|^ {0,3}\[[^\]]+\]:\s*)<?([^\s)>]+)/g)) {

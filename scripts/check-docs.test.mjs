@@ -23,9 +23,9 @@ test('reports a missing file and heading while accepting repeated accented headi
 });
 
 test('queue numbers are unique across open and completed tasks and rows need sections', () => {
-  const done = '**Done:** 1 First ([#50](url)), 5 Fifth ([#55](url)).';
-  assert.deepEqual(checkTasks([done, '| 2 | example |', '## 2. Example']), []);
-  assert.deepEqual(checkTasks([done, '| 5 | reused |', '| 3 | third |', '## 5. Again', '## 5. Duplicate']),
+  const done = ['- 1 First ([#50](url))', '- 5 Fifth ([#55](url))'];
+  assert.deepEqual(checkTasks([...done, '| 2 | example |', '## 2. Example']), []);
+  assert.deepEqual(checkTasks([...done, '| 5 | reused |', '| 3 | third |', '## 5. Again', '## 5. Duplicate']),
     ['Duplicate task 5', 'Duplicate task 5', 'Missing section for task 3']);
   assert.deepEqual(checkTasks(['| 4 | A |', '| 4 | B |', '## 4. Both']), ['Duplicate task 4']);
 });
