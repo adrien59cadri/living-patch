@@ -15,8 +15,10 @@
 import path from 'path';
 import { fileURLToPath } from 'url';
 import chalk from 'chalk';
-import { scrapeSpeciesImage } from '../lib/wikipedia-scraper.js';
+import { scrapeCommonsImage } from '../lib/wikipedia-scraper.js';
+import { assessCommonsPhoto, commonsFileLink, fetchCommonsPhoto, fetchCommonsPhotos, type CommonsPhoto } from '../lib/commons.js';
 import { RateLimiter } from '../lib/rate-limiter.js';
+import { RequestClient, sitePause } from '../lib/request.js';
 import { createCheckpoint } from '../lib/checkpoint.js';
 import { TAXA_PATH, loadTaxa, resolveCommonName, saveTaxa } from '../lib/taxa-file.js';
 
@@ -46,6 +48,8 @@ function printUsage() {
   console.error(`  --check             Verify images for correctness without modifying pack`);
   console.error(`  --only-missing      Skip species that already have images (update mode)`);
   console.error(`  --fix-authors       Re-fetch only species with missing or placeholder authors`);
+  console.error(`  --credits           Check credits of the existing photos without changing the photo`);
+  console.error(`  --fresh             Ask again instead of using cached answers`);
   console.error(`  --delay <ms>        Delay between requests in milliseconds (default: 1000)`);
   console.error(`  --max <count>       Maximum number of species to process (for testing)`);
 }
@@ -58,12 +62,16 @@ function parseArgs(cliArgs: string[]): {
   maxSpecies?: number;
   onlyMissing: boolean;
   fixAuthors: boolean;
+  credits: boolean;
+  fresh: boolean;
   checkMode: boolean;
 } | null {
   let delay = 1000;
   let maxSpecies: number | undefined;
   let onlyMissing = false;
   let fixAuthors = false;
+  let credits = false;
+  let fresh = false;
   let checkMode = false;
 
   for (let i = 0; i < cliArgs.length; i++) {
@@ -77,12 +85,20 @@ function parseArgs(cliArgs: string[]): {
       onlyMissing = true;
     } else if (cliArgs[i] === '--fix-authors') {
       fixAuthors = true;
+    } else if (cliArgs[i] === '--credits') {
+      credits = true;
+    } else if (cliArgs[i] === '--fresh') {
+      fresh = true;
     } else if (cliArgs[i] === '--check') {
       checkMode = true;
     }
   }
 
-  return { delay, maxSpecies, onlyMissing, fixAuthors, checkMode };
+  if (credits && onlyMissing) {
+    console.error(chalk.red('--credits cannot be combined with --only-missing'));
+    return null;
+  }
+  return { delay, maxSpecies, onlyMissing, fixAuthors, credits, fresh, checkMode };
 }
 
 /**
@@ -95,7 +111,7 @@ export async function main(cliArgs = args): Promise<number> {
     return 1;
   }
 
-  const { delay: requestDelay, maxSpecies, onlyMissing, fixAuthors, checkMode } = parsed;
+  const { delay: requestDelay, maxSpecies, onlyMissing, fixAuthors, credits, fresh, checkMode } = parsed;
   const taxaFile = loadTaxa();
 
   console.log(chalk.blue('🔍 Checking Wikipedia images...'));
@@ -109,6 +125,7 @@ export async function main(cliArgs = args): Promise<number> {
   if (fixAuthors) {
     console.log(`${chalk.gray('Mode:')} Fix placeholder authors (--fix-authors)`);
   }
+  if (credits) console.log(`${chalk.gray('Mode:')} Check credits for existing photos (--credits)`);
   console.log();
 
   // Collect all species
@@ -121,17 +138,49 @@ export async function main(cliArgs = args): Promise<number> {
 
   // Initialize rate limiter
   const rateLimiter = new RateLimiter(requestDelay);
+  const client = new RequestClient({
+    readCache: true, writeCache: !checkMode, fresh, pause: sitePause, retryNetwork: true,
+    onRetry: (host, status, waitMs) => console.log(`\n${host} answered ${status}; waiting ${waitMs / 1000}s before retrying.`),
+  });
 
   // Track results
   let successfulImages = 0;
   const missingSpecies: string[] = [];
   const unavailableSpecies: string[] = [];
+  const reviewSpecies: string[] = [];
   const skippedSpecies: string[] = [];
   let alreadyHadImages = 0;
   const checkpoint = createCheckpoint(() => saveTaxa(taxaFile));
+  const creditResults = new Map<number, CommonsPhoto | null | Error>();
 
   // Process each species
   for (let i = 0; i < speciesToProcess.length; i++) {
+    if (credits && i % 50 === 0) {
+      creditResults.clear();
+      const links: string[] = [];
+      const indexes: number[] = [];
+      for (let j = i; j < Math.min(i + 50, speciesToProcess.length); j++) {
+        const candidate = speciesToProcess[j];
+        if (!candidate.image?.url || (!candidate.latin_name && !candidate.common_name)
+          || (fixAuthors && !hasBadAuthor(candidate.image.author))) continue;
+        try {
+          links.push(commonsFileLink(candidate.image.url));
+          indexes.push(j);
+        } catch (error) {
+          creditResults.set(j, error instanceof Error ? error : new Error(String(error)));
+        }
+      }
+      if (links.length) {
+        console.log(`Checking Commons credits for ${links.length} files...`);
+        try {
+          const photos = await rateLimiter.execute(() => fetchCommonsPhotos(links, client));
+          indexes.forEach((index, offset) => creditResults.set(index, photos[offset]));
+        } catch (error) {
+          const failure = error instanceof Error ? error : new Error(String(error));
+          indexes.forEach(index => creditResults.set(index, failure));
+        }
+      }
+    }
     const species = speciesToProcess[i];
     const progress = `[${i + 1}/${speciesToProcess.length}]`;
 
@@ -148,6 +197,12 @@ export async function main(cliArgs = args): Promise<number> {
       continue;
     }
 
+    if (credits && !species.image?.url) {
+      console.log(`${chalk.yellow(progress)} ${chalk.gray('⊘')} No existing photo: ${species.id}`);
+      missingSpecies.push(species.id);
+      continue;
+    }
+
     // Skip if no names to search with
     if (!species.latin_name && !species.common_name) {
       console.log(`${chalk.yellow(progress)} ${chalk.gray('⊘')} Skipped: ${species.id} (no names)`);
@@ -160,19 +215,29 @@ export async function main(cliArgs = args): Promise<number> {
       const action = checkMode ? 'Checking' : 'Searching';
       process.stdout.write(`${chalk.cyan(progress)} ${action} for ${resolveCommonName(species.common_name)}... `);
 
-      const imageData = await rateLimiter.execute(() =>
-        scrapeSpeciesImage(species.latin_name, resolveCommonName(species.common_name))
-      );
+      let imageData: CommonsPhoto | null;
+      if (credits) {
+        const result = creditResults.get(i);
+        if (result === undefined) throw new Error(`No Commons result for ${species.id}`);
+        if (result instanceof Error) throw result;
+        imageData = result;
+      } else {
+        imageData = await rateLimiter.execute(() => fixAuthors && species.image?.url
+          ? fetchCommonsPhoto(commonsFileLink(species.image.url), client)
+          : scrapeCommonsImage(species.latin_name, resolveCommonName(species.common_name), client));
+      }
 
       if (imageData) {
+        const assessment = assessCommonsPhoto(imageData);
+        if (assessment.status === 'review') {
+          console.log(chalk.yellow(`? Needs a person: ${assessment.reasons.join(', ')}`));
+          reviewSpecies.push(`${species.id}: ${assessment.reasons.join(', ')}`);
+          continue;
+        }
         console.log(chalk.green('✓ Found'));
         // Only write to species object if NOT in check mode
         if (!checkMode) {
-          species.image = {
-            url: imageData.url,
-            author: imageData.author,
-            ...(imageData.source_url ? { source_url: imageData.source_url } : {}),
-          };
+          species.image = { ...assessment.image, ...((credits || fixAuthors) && species.image?.url ? { url: species.image.url } : {}) };
           changed = true;
         }
         successfulImages++;
@@ -197,6 +262,8 @@ export async function main(cliArgs = args): Promise<number> {
   }
   console.log(`${chalk.yellow('✗ Not found:')} ${missingSpecies.length}`);
   console.log(`${chalk.red('? Could not ask:')} ${unavailableSpecies.length}`);
+  console.log(`${chalk.yellow('? Needs a person:')} ${reviewSpecies.length}`);
+  for (const item of reviewSpecies) console.log(`  ${item}`);
   console.log(`${chalk.gray('⊘ Skipped:')} ${skippedSpecies.length}/${speciesToProcess.length}`);
 
   // In check mode, don't write back to file
@@ -215,9 +282,9 @@ export async function main(cliArgs = args): Promise<number> {
 
   if (successfulImages > 0) {
     console.log();
-    console.log(chalk.green('✓ Pack updated with images:'));
+    console.log(chalk.green(credits || fixAuthors ? '✓ Pack updated with photo credits:' : '✓ Pack updated with images:'));
     console.log(`  ${path.relative(process.cwd(), TAXA_PATH)}`);
-    console.log(`  ${chalk.cyan(successfulImages)} new images added to species.image property`);
+    console.log(`  ${chalk.cyan(successfulImages)} ${credits || fixAuthors ? 'photo credits updated' : 'images added'}`);
     if (onlyMissing && alreadyHadImages > 0) {
       console.log(`  ${chalk.blue(alreadyHadImages)} species already had images (skipped)`);
     }

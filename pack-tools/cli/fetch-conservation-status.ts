@@ -17,6 +17,7 @@ import { fileURLToPath } from 'url';
 import chalk from 'chalk';
 import { scrapeConservationStatus } from '../lib/wikipedia-scraper.js';
 import { RateLimiter } from '../lib/rate-limiter.js';
+import { RequestClient, sitePause } from '../lib/request.js';
 import { createCheckpoint } from '../lib/checkpoint.js';
 import { TAXA_PATH, loadTaxa, resolveCommonName, saveTaxa } from '../lib/taxa-file.js';
 
@@ -31,6 +32,7 @@ function printUsage() {
   console.error(`  --only-missing      Skip species that already have a status (update mode)`);
   console.error(`  --overwrite         Re-fetch even if a status already exists`);
   console.error(`  --check             Report results without writing`);
+  console.error(`  --fresh             Ask again instead of using cached answers`);
   console.error(`  --delay <ms>        Delay between requests in milliseconds (default: 1000)`);
   console.error(`  --max <count>       Maximum number of species to process (for testing)`);
 }
@@ -41,12 +43,14 @@ function parseArgs(cliArgs: string[]): {
   onlyMissing: boolean;
   overwrite: boolean;
   checkMode: boolean;
+  fresh: boolean;
 } | null {
   let delay = 1000;
   let maxSpecies: number | undefined;
   let onlyMissing = false;
   let overwrite = false;
   let checkMode = false;
+  let fresh = false;
 
   for (let i = 0; i < cliArgs.length; i++) {
     if (cliArgs[i] === '--delay' && cliArgs[i + 1]) {
@@ -61,10 +65,12 @@ function parseArgs(cliArgs: string[]): {
       overwrite = true;
     } else if (cliArgs[i] === '--check') {
       checkMode = true;
+    } else if (cliArgs[i] === '--fresh') {
+      fresh = true;
     }
   }
 
-  return { delay, maxSpecies, onlyMissing, overwrite, checkMode };
+  return { delay, maxSpecies, onlyMissing, overwrite, checkMode, fresh };
 }
 
 export async function main(cliArgs = args): Promise<number> {
@@ -74,7 +80,7 @@ export async function main(cliArgs = args): Promise<number> {
     return 1;
   }
 
-  const { delay: requestDelay, maxSpecies, onlyMissing, overwrite, checkMode } = parsed;
+  const { delay: requestDelay, maxSpecies, onlyMissing, overwrite, checkMode, fresh } = parsed;
   const taxaFile = loadTaxa();
 
   console.log(chalk.blue('🔍 Fetching IUCN conservation status from Wikipedia...'));
@@ -91,6 +97,7 @@ export async function main(cliArgs = args): Promise<number> {
   console.log();
 
   const rateLimiter = new RateLimiter(requestDelay);
+  const client = new RequestClient({ readCache: true, writeCache: !checkMode, fresh, pause: sitePause, retryNetwork: true });
 
   let successful = 0;
   const missing: string[] = [];
@@ -125,7 +132,7 @@ export async function main(cliArgs = args): Promise<number> {
       process.stdout.write(`${chalk.cyan(progress)} ${resolveCommonName(species.common_name)}... `);
 
       const status = await rateLimiter.execute(() =>
-        scrapeConservationStatus(species.latin_name, resolveCommonName(species.common_name))
+        scrapeConservationStatus(species.latin_name, resolveCommonName(species.common_name), client)
       );
 
       if (status) {

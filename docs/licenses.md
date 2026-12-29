@@ -62,7 +62,7 @@ For this program the player decided the first three columns in December 2026. It
 
 ## Our photos today
 
-Looked up on Commons in December 2026, by its API. All 738 are under a license that we accept, but `taxa.json` does not record it yet ([task 70](tasks.md#70-photo-licenses-and-one-shared-way-to-ask)).
+Looked up on Commons in December 2026, by its API. All 738 are under a license that we accept, but `taxa.json` does not record it yet ([task 70](tasks.md#70-licenses-for-all-photos)).
 
 | License | Photos |
 |---|---|

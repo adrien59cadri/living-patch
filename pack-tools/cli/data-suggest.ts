@@ -5,9 +5,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadDataset } from '../lib/dataset.js';
 import { checksum, ELTON_LICENSE, ELTON_VERSION, suggestElton, suggestHosts, suggestPennsylvania } from '../lib/data-suggest.js';
+import { RequestClient, sitePause } from '../lib/request.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE = path.join(ROOT, '.cache', 'data-suggest', 'eltontraits');
+const client = new RequestClient({ pause: sitePause, retryNetwork: true });
 const FILES = [
   { name: 'BirdFuncDat.txt', id: 5631081 },
   { name: 'BirdFuncDatSources.txt', id: 5631087 },
@@ -21,9 +23,7 @@ async function ensureFile(url: string, destination: string) {
   catch (error) {
     if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
   }
-  const response = await fetch(url, {
-    headers: { 'User-Agent': 'LivingPatch data-suggest (research; https://github.com/adrien59cadri/living-patch)' },
-  });
+  const response = await client.fetch(url, {}, { cache: false });
   if (!response.ok) throw new Error(`Download ${url}: HTTP ${response.status}`);
   const bytes = new Uint8Array(await response.arrayBuffer());
   if (!bytes.length) throw new Error(`Download ${url} was empty`);

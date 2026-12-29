@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { checkUrl, imageToSave } from '../../cli/fix-broken-images.js';
+import { RequestClient } from '../../lib/request.js';
 
 const fetchMock = vi.fn();
 vi.stubGlobal('fetch', fetchMock);
@@ -10,7 +11,8 @@ describe('checking an existing image', () => {
     fetchMock.mockResolvedValueOnce(new Response(null, { status: 404 }));
     await expect(checkUrl('https://example.org/photo.jpg')).resolves.toEqual({ status: 'missing' });
     fetchMock.mockResolvedValueOnce(new Response(null, { status: 429 }));
-    await expect(checkUrl('https://example.org/photo.jpg')).resolves.toEqual({ status: 'unavailable', reason: 'HTTP 429' });
+    await expect(checkUrl('https://example.org/photo.jpg', new RequestClient({ attempts: 1 })))
+      .resolves.toEqual({ status: 'unavailable', reason: 'example.org answered 429 after 1 tries' });
     fetchMock.mockRejectedValueOnce(new Error('timeout'));
     await expect(checkUrl('https://example.org/photo.jpg')).resolves.toEqual({ status: 'unavailable', reason: 'timeout' });
     fetchMock.mockResolvedValueOnce(new Response(null, { status: 200 }));

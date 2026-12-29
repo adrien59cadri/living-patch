@@ -31,7 +31,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 65 | [Place sheets: the Loire, the mountains and the north](#65-place-sheets-the-loire-the-mountains-and-the-north) | Research | Large | After 59 |
 | 66 | [Place sheets: the salmon river and one UK map](#66-place-sheets-the-salmon-river-and-one-uk-map) | Research | Medium | After 64 |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | Later |
-| 70 | [Photo licenses and one shared way to ask](#70-photo-licenses-and-one-shared-way-to-ask) | Script, data | Medium | Open |
+| 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | Open |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | After 70 |
 | 67 | [Bird facts from Cornell's guide](#67-bird-facts-from-cornells-guide) | Script, skill | Medium | Needs Cornell's terms |
 | 54 | [Effort that can't be hoarded](#54-effort-that-cant-be-hoarded) | Rules | Medium | Waits for the player |
@@ -380,23 +380,19 @@ Claude suggests 1 first, with more places than one needs to finish. See [maps](m
 
 **Done when** the terms are recorded, ten birds from Pennsylvania have been tried, and the pull request compares what was found with what the packs hold.
 
-## 70. Photo licenses and one shared way to ask
+## 70. Licenses for all photos
 
-**Goal.** Credit every photo properly, and give new sources one base to build on. The safety fixes came in [#230](https://github.com/adrien59cadri/living-patch/pull/230). Left: no photo has its license, 50 of 740 name only "Wikimedia Commons", and both are cut out of web pages.
+**Goal.** Credit every photo properly. The tools came in [#245](https://github.com/adrien59cadri/living-patch/pull/245): one polite way to ask, and author and license from the Wikimedia API. No photo has its license recorded yet.
 
-**Build**
-- One place that asks politely, waits, tries again and keeps a local copy. All commands and `check:online` use it
-- Author and license from the Wikimedia API instead of cut out of pages. Compare the two on 30 photos first, and put the table in the pull request
-- Decide whether `fix-broken-images` should be a part of `fetch-images`
-- Say what each command could fill in now: for example 234 of 740 species have no conservation status, and many plants and groups never will
+**Build**, in one pull request that changes data only (task 73 shows it in the app)
+- Run `npm run fetch-images -- --credits` and record what Commons says: license, its link, author, file page, and the author's own credit line if there is one. Do not guess what it leaves out
+- Keep the address of each photo as it is, unless the photo is replaced
+- Seven photos are under GFDL alone, among them the monarch and the sweet chestnut. Propose another for each, with a license from [our list](licenses.md) and showing the same species for sure. Put old and new side by side in the pull request, and replace none before Claude or the player says yes
+- List under "For the player" the photos that still lack an author or a license, with a link to each file page. Read that page first: the author often stands there in plain text, and then you may record it
 
-**Check each license** against [our list](licenses.md). A first look by the Commons API, 50 files a request, found an accepted license for all 738 photos. Record for each: license name and link, author, source page, and the author's own credit line if there is one (46 have it). Seven are under GFDL alone, among them the monarch and the sweet chestnut: look for another photo. Wait between requests, as Commons answers 429 when asked twice in a row.
+**Watch out**: Commons answers 429 when asked too often. The command waits by itself; let it.
 
-**Then the data**, in its own pull request: licenses, the 50 missing authors and the 21 missing `source_url`. The app shows author and license with a photo. A person looks at every photo that changes.
-
-**Watch out**: tests use saved answers, never the network. Long runs respect the limits of each site.
-
-**Done when** each photo has an author, a page and a license, or is on a list of those that need a person.
+**Done when** each photo has an author, a page and an accepted license, or is on the list of those that need a person.
 
 ## 69. See which species hold up the others
 
