@@ -26,6 +26,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 64 | [Place sheets: the coast](#64-place-sheets-the-coast) | Research | Medium | Open |
 | 65 | [Place sheets: the Loire, the mountains and the north](#65-place-sheets-the-loire-the-mountains-and-the-north) | Research | Large | After 59 |
 | 66 | [Place sheets: the salmon river and one UK map](#66-place-sheets-the-salmon-river-and-one-uk-map) | Research | Medium | After 64 |
+| 67 | [Bird facts from Cornell's guide](#67-bird-facts-from-cornells-guide) | Script, skill | Medium | Later, needs Cornell's terms |
 | 54 | [Effort that can't be hoarded](#54-effort-that-cant-be-hoarded) | Rules | Medium | Waits for the player |
 | 55 | [A map with real choices](#55-a-map-with-real-choices) | Design | Medium | Waits for the player |
 
@@ -392,3 +393,23 @@ Claude suggests 1 first, with more places than one needs to finish. See [maps](m
 - UK: compare the five on evidence, new play and species that we have. Choose one, name four to six places on it, and fill in their sheets
 
 **Done when** both pages have verdicts, and one clear reason to build or to wait.
+
+## 67. Bird facts from Cornell's guide
+
+**Goal.** A script and a skill that help to add bird facts from Cornell Lab's All About Birds, such as the [Pileated Woodpecker](https://www.allaboutbirds.org/guide/Pileated_Woodpecker). Today our scripts read photos, names and conservation status from Wikipedia. Food, nest place and habitat are looked up by hand.
+
+**First, before any code.** The site refuses automated readers. In December 2026 the guide, its `robots.txt` and the terms of use all answered 403 to us, so we have not read the terms. The player opens the terms in a browser, or asks Cornell Lab, and records the answer here. **Never get around the block**: no disguised browser, proxy or copy from another site.
+
+**Build, as far as the terms allow**
+- If Cornell offers or allows access: use that way, slowly, and keep a local copy so that no page is asked for twice
+- If not, but pages may be saved by hand: a command that reads a page which a person saved. It never goes online
+- It proposes food, nest place, habitat and behavior for a bird. Each has a link to its page and one short quote. It writes to a file for review, never into a pack
+- Facts only. No photos, sounds, maps or whole paragraphs
+- "Eats ants" is a group, not a species. Mark such links as inferred, as in the guides today
+- Add the steps to the [species research skill](../.claude/skills/species-research/SKILL.md), not as a second skill
+
+**Also compare an open source.** [Global Biotic Interactions](https://www.globalbioticinteractions.org/) collects who eats whom, and is made to be read by scripts. Check its license, and what it knows about ten of our birds. If it covers most of them, build that first.
+
+**Watch out**: `check:online` cannot open Cornell's pages to check a quote. Plan how a person confirms it.
+
+**Done when** the terms are recorded, ten birds from Pennsylvania have been tried, and the pull request compares what was found with what the packs hold.
