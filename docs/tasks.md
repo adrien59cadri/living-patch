@@ -13,7 +13,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 51 | [A drought that matters in the meadow](#51-a-drought-that-matters-in-the-meadow) | Design | Small | Started, [#218](https://github.com/adrien59cadri/living-patch/pull/218) |
 | 52 | [One land that changes: field, meadow, thicket, wood](#52-one-land-that-changes) | Design | Medium | Started, [#219](https://github.com/adrien59cadri/living-patch/pull/219) |
 | 48 | [One place, one starting point](#48-one-place-one-starting-point) | Design | Medium | After 52 |
-| 57 | [Sources for how land changes](#57-sources-for-how-land-changes) | Research | Medium | Open |
+| 57 | [Sources for how land changes](#57-sources-for-how-land-changes) | Research | Medium | Started, [#232](https://github.com/adrien59cadri/living-patch/pull/232) |
 | 58 | [Place sheets: Pennsylvania](#58-place-sheets-pennsylvania) | Research | Medium | After 57 |
 | 53 | [Fish passages where they make sense](#53-fish-passages-where-they-make-sense) | Design, data | Medium | Open |
 | 59 | [Place sheets: the French Atlantic](#59-place-sheets-the-french-atlantic) | Research | Large | Open |
@@ -27,7 +27,8 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 66 | [Place sheets: the salmon river and one UK map](#66-place-sheets-the-salmon-river-and-one-uk-map) | Research | Medium | After 64 |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | Later |
 | 68 | [Review the extractors](#68-review-the-extractors) | Script, data | Medium | Started, [#230](https://github.com/adrien59cadri/living-patch/pull/230) |
-| 67 | [Bird facts from Cornell's guide](#67-bird-facts-from-cornells-guide) | Script, skill | Medium | After 68, needs Cornell's terms |
+| 70 | [Photo licenses and one shared way to ask](#70-photo-licenses-and-one-shared-way-to-ask) | Script, data | Medium | After 68 |
+| 67 | [Bird facts from Cornell's guide](#67-bird-facts-from-cornells-guide) | Script, skill | Medium | After 70, needs Cornell's terms |
 | 54 | [Effort that can't be hoarded](#54-effort-that-cant-be-hoarded) | Rules | Medium | Waits for the player |
 | 55 | [A map with real choices](#55-a-map-with-real-choices) | Design | Medium | Waits for the player |
 
@@ -417,18 +418,31 @@ The commands are `fetch-images`, `fix-broken-images`, `fetch-names` and `fetch-c
 - **Photos and authors are cut out of web pages** with many special cases. The Wikimedia API gives the author and license as data. Try it on 30 photos first, and compare
 - **Work is saved only at the end.** A long run that stops loses everything
 
-**Then**
-- One place that asks politely, waits, tries again and keeps a local copy. All commands and `check:online` use it
-- Three answers, kept apart: found, not there, could not ask. Only "not there" may lead to a change
+**This task is the safety part.** Copilot found that the whole is too large for one, so the rest is [task 70](#70-photo-licenses-and-one-shared-way-to-ask).
+- Three answers, kept apart in every command and its summary: found, not there, could not ask. Only "not there" may lead to a change
 - `--check` changes nothing in every command, and the options have the same names
-- Say what each command could fill in now: for example 234 of 740 species have no conservation status, and many plants and groups never will
-- Decide whether `fix-broken-images` should be a part of `fetch-images`
+- Save every so often, so that a run that stops keeps its work
+- The guide in [pack tools](../pack-tools/README.md) says what the commands do now
 
-**Then the data**, in its own pull request: licenses, missing authors and `source_url`. The app shows author and license with a photo. A person looks at every photo that changes.
+**Watch out**: tests use saved answers, never the network. `taxa.json` stays as it is.
+
+**Done when** the refusal, repair, page and saving points above are fixed with tests. License, author and the API are for task 70.
+
+## 70. Photo licenses and one shared way to ask
+
+**Goal.** Credit every photo properly, and give new sources one base to build on. Comes after [task 68](#68-review-the-extractors), which describes the problems.
+
+**Build**
+- One place that asks politely, waits, tries again and keeps a local copy. All commands and `check:online` use it
+- Author and license from the Wikimedia API instead of cut out of pages. Compare the two on 30 photos first, and put the table in the pull request
+- Decide whether `fix-broken-images` should be a part of `fetch-images`
+- Say what each command could fill in now: for example 234 of 740 species have no conservation status, and many plants and groups never will
+
+**Then the data**, in its own pull request: licenses, the 50 missing authors and the 21 missing `source_url`. The app shows author and license with a photo. A person looks at every photo that changes.
 
 **Watch out**: tests use saved answers, never the network. Long runs respect the limits of each site.
 
-**Done when** each point above is fixed or explained, and the guide in [pack tools](../pack-tools/README.md) matches the commands.
+**Done when** each photo has an author, a page and a license, or is on a list of those that need a person.
 
 ## 69. See which species hold up the others
 

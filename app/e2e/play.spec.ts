@@ -440,7 +440,6 @@ test('the menu tells single patches from the world, and keeps the way back to it
   // The old address of the map still works
   await page.goto('/#/play/map');
   await page.getByRole('button', { name: /^Pennypack/ }).click();
-  await page.getByRole('button', { name: 'Play here' }).click();
   await expect(page.getByRole('heading', { name: 'Pennypack Creek valley', level: 1 })).toBeVisible();
   await page.getByRole('button', { name: 'End turn' }).click();
   const up = page.getByRole('navigation', { name: 'Where you are' });
