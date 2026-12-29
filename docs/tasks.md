@@ -10,19 +10,25 @@ Self-contained work that any agent or person can take. The shared rules are in [
 
 | | Task | Kind | Size | Status |
 |---|---|---|---|---|
-| 49 | [What the work really is](#49-what-the-work-really-is) | Build | Small | Open |
-| 50 | [What "more open" means](#50-what-more-open-means) | Build | Medium | After 49 |
-| 51 | [A drought that matters in the meadow](#51-a-drought-that-matters-in-the-meadow) | Design | Small | After 49 |
-| 47 | [When Let them come runs out of choices](#47-when-let-them-come-runs-out-of-choices) | Design | Medium | Open |
+| 51 | [A drought that matters in the meadow](#51-a-drought-that-matters-in-the-meadow) | Design | Small | Open |
 | 52 | [One land that changes: field, meadow, thicket, wood](#52-one-land-that-changes) | Design | Medium | Open |
 | 48 | [One place, one starting point](#48-one-place-one-starting-point) | Design | Medium | After 52 |
-| 45 | [Split game.ts](#45-split-gamets) | Repo | Large | After 49 and 50 |
+| 45 | [Split game.ts](#45-split-gamets) | Repo | Large | After 51 |
 
-**Order** 49, 50, 51, then 47, 52 and 48, which are design work that changes no rules on `main` and can go beside the others. 45 comes when no other open pull request touches `game.ts`.
+**Order** 51, 52, 48, then 45 when no other open pull request touches `game.ts`.
+
+**Without the player, until the morning of 29 December 2026.** The player can't send prompts to Codex. If you are running, go on without waiting for an answer:
+1. Finish [#218](https://github.com/adrien59cadri/living-patch/pull/218) (51): bring in `main`, get the six checks green, mark it ready. Keep the words and the proposal, build no new drought rule
+2. Finish [#219](https://github.com/adrien59cadri/living-patch/pull/219) (52): the plan only, then mark it ready
+3. Then 48, also a plan only. Then 45, if nothing else that touches `game.ts` is open
+4. If you have to stop halfway, push what works, leave the pull request a draft, and write in it what is done and what comes next. Claude goes on from there
+5. Put questions for the player in the pull request, with your recommendation. Build nothing that rests on an answer
+
+Claude reviews and merges meanwhile.
 
 **Stop and ask** in the pull request, and go on with the next task, when: a saved game would play differently, a place that no task names would be added, a rule rests on a source that does not say it, or a task turns out twice its size.
 
-**Done:** 37 The oyster reef as a patch ([#206](https://github.com/adrien59cadri/living-patch/pull/206)), 1 world overview ([#145](https://github.com/adrien59cadri/living-patch/pull/145)), 2 fixed games ([#150](https://github.com/adrien59cadri/living-patch/pull/150)), 3 mussel river research ([#148](https://github.com/adrien59cadri/living-patch/pull/148)), 8 faster unit tests ([#147](https://github.com/adrien59cadri/living-patch/pull/147)), 20 Take the herd out of game.ts ([#170](https://github.com/adrien59cadri/living-patch/pull/170)), 22 How water moves ([#168](https://github.com/adrien59cadri/living-patch/pull/168)), 18 Oyster trial ([#160](https://github.com/adrien59cadri/living-patch/pull/160)), 4 Playable replays ([#154](https://github.com/adrien59cadri/living-patch/pull/154)), 5 Evidence for what animals do ([#162](https://github.com/adrien59cadri/living-patch/pull/162)), 6 Habitat in the Life List ([#166](https://github.com/adrien59cadri/living-patch/pull/166)), 7 From a species to the game ([#165](https://github.com/adrien59cadri/living-patch/pull/165)), 9 Scheduled simulation runs ([#161](https://github.com/adrien59cadri/living-patch/pull/161)), 10 New York Harbor species ([#152](https://github.com/adrien59cadri/living-patch/pull/152)), 13 A salmon river in the Northwest ([#163](https://github.com/adrien59cadri/living-patch/pull/163)), 14 A place without deer ([#151](https://github.com/adrien59cadri/living-patch/pull/151) and [#153](https://github.com/adrien59cadri/living-patch/pull/153)), 15 Mussels and their fish in the catalog ([#157](https://github.com/adrien59cadri/living-patch/pull/157)), 16 Keeping cats indoors ([#173](https://github.com/adrien59cadri/living-patch/pull/173)), 17 Links between documents ([#155](https://github.com/adrien59cadri/living-patch/pull/155)), 11 Sources for the Basque Country ([#174](https://github.com/adrien59cadri/living-patch/pull/174)), 12 UK research ([#176](https://github.com/adrien59cadri/living-patch/pull/176)), 19 Tidy the documents ([#169](https://github.com/adrien59cadri/living-patch/pull/169)), 21 Sand and floods on the Loire ([#171](https://github.com/adrien59cadri/living-patch/pull/171)), 23 Weather and dams, a trial ([#175](https://github.com/adrien59cadri/living-patch/pull/175)), 24 Find the trials ([#178](https://github.com/adrien59cadri/living-patch/pull/178)), 25 Copy the world map ([#179](https://github.com/adrien59cadri/living-patch/pull/179)), 26 The valley without us, a trial ([#181](https://github.com/adrien59cadri/living-patch/pull/181)), 27 Weather and dams, easier to read ([#180](https://github.com/adrien59cadri/living-patch/pull/180)), 28 One list of trials ([#185](https://github.com/adrien59cadri/living-patch/pull/185)), 29 Maps between devices ([#191](https://github.com/adrien59cadri/living-patch/pull/191)), 31 The nursery in pictures ([#186](https://github.com/adrien59cadri/living-patch/pull/186)), 32 Water and weather in the graphs ([#188](https://github.com/adrien59cadri/living-patch/pull/188)), 33 In development or published ([#187](https://github.com/adrien59cadri/living-patch/pull/187)), 34 Water in every patch, the plan ([#189](https://github.com/adrien59cadri/living-patch/pull/189)), 36 Species of the oyster reef ([#190](https://github.com/adrien59cadri/living-patch/pull/190)), 30 A late choice worth weighing ([#192](https://github.com/adrien59cadri/living-patch/pull/192)), 35 Water in every patch, the rules ([#194](https://github.com/adrien59cadri/living-patch/pull/194)), 38 Enough life for the reef ([#195](https://github.com/adrien59cadri/living-patch/pull/195)), 39 A fresh start for saved games ([#197](https://github.com/adrien59cadri/living-patch/pull/197)), 40 The water box ([#199](https://github.com/adrien59cadri/living-patch/pull/199)), 41 Safe updates ([#202](https://github.com/adrien59cadri/living-patch/pull/202)), 43 Unused code ([#203](https://github.com/adrien59cadri/living-patch/pull/203)), 44 Shorter game documents ([#205](https://github.com/adrien59cadri/living-patch/pull/205)), 42 First run of the monthly checks ([#201](https://github.com/adrien59cadri/living-patch/pull/201)), 46 The water level in the top bar ([#208](https://github.com/adrien59cadri/living-patch/pull/208)). Numbers are not used again.
+**Done:** 47 When Let them come runs out of choices ([#210](https://github.com/adrien59cadri/living-patch/pull/210)), 49 What the work really is ([#212](https://github.com/adrien59cadri/living-patch/pull/212)), 50 What "more open" means ([#215](https://github.com/adrien59cadri/living-patch/pull/215)), 37 The oyster reef as a patch ([#206](https://github.com/adrien59cadri/living-patch/pull/206)), 1 world overview ([#145](https://github.com/adrien59cadri/living-patch/pull/145)), 2 fixed games ([#150](https://github.com/adrien59cadri/living-patch/pull/150)), 3 mussel river research ([#148](https://github.com/adrien59cadri/living-patch/pull/148)), 8 faster unit tests ([#147](https://github.com/adrien59cadri/living-patch/pull/147)), 20 Take the herd out of game.ts ([#170](https://github.com/adrien59cadri/living-patch/pull/170)), 22 How water moves ([#168](https://github.com/adrien59cadri/living-patch/pull/168)), 18 Oyster trial ([#160](https://github.com/adrien59cadri/living-patch/pull/160)), 4 Playable replays ([#154](https://github.com/adrien59cadri/living-patch/pull/154)), 5 Evidence for what animals do ([#162](https://github.com/adrien59cadri/living-patch/pull/162)), 6 Habitat in the Life List ([#166](https://github.com/adrien59cadri/living-patch/pull/166)), 7 From a species to the game ([#165](https://github.com/adrien59cadri/living-patch/pull/165)), 9 Scheduled simulation runs ([#161](https://github.com/adrien59cadri/living-patch/pull/161)), 10 New York Harbor species ([#152](https://github.com/adrien59cadri/living-patch/pull/152)), 13 A salmon river in the Northwest ([#163](https://github.com/adrien59cadri/living-patch/pull/163)), 14 A place without deer ([#151](https://github.com/adrien59cadri/living-patch/pull/151) and [#153](https://github.com/adrien59cadri/living-patch/pull/153)), 15 Mussels and their fish in the catalog ([#157](https://github.com/adrien59cadri/living-patch/pull/157)), 16 Keeping cats indoors ([#173](https://github.com/adrien59cadri/living-patch/pull/173)), 17 Links between documents ([#155](https://github.com/adrien59cadri/living-patch/pull/155)), 11 Sources for the Basque Country ([#174](https://github.com/adrien59cadri/living-patch/pull/174)), 12 UK research ([#176](https://github.com/adrien59cadri/living-patch/pull/176)), 19 Tidy the documents ([#169](https://github.com/adrien59cadri/living-patch/pull/169)), 21 Sand and floods on the Loire ([#171](https://github.com/adrien59cadri/living-patch/pull/171)), 23 Weather and dams, a trial ([#175](https://github.com/adrien59cadri/living-patch/pull/175)), 24 Find the trials ([#178](https://github.com/adrien59cadri/living-patch/pull/178)), 25 Copy the world map ([#179](https://github.com/adrien59cadri/living-patch/pull/179)), 26 The valley without us, a trial ([#181](https://github.com/adrien59cadri/living-patch/pull/181)), 27 Weather and dams, easier to read ([#180](https://github.com/adrien59cadri/living-patch/pull/180)), 28 One list of trials ([#185](https://github.com/adrien59cadri/living-patch/pull/185)), 29 Maps between devices ([#191](https://github.com/adrien59cadri/living-patch/pull/191)), 31 The nursery in pictures ([#186](https://github.com/adrien59cadri/living-patch/pull/186)), 32 Water and weather in the graphs ([#188](https://github.com/adrien59cadri/living-patch/pull/188)), 33 In development or published ([#187](https://github.com/adrien59cadri/living-patch/pull/187)), 34 Water in every patch, the plan ([#189](https://github.com/adrien59cadri/living-patch/pull/189)), 36 Species of the oyster reef ([#190](https://github.com/adrien59cadri/living-patch/pull/190)), 30 A late choice worth weighing ([#192](https://github.com/adrien59cadri/living-patch/pull/192)), 35 Water in every patch, the rules ([#194](https://github.com/adrien59cadri/living-patch/pull/194)), 38 Enough life for the reef ([#195](https://github.com/adrien59cadri/living-patch/pull/195)), 39 A fresh start for saved games ([#197](https://github.com/adrien59cadri/living-patch/pull/197)), 40 The water box ([#199](https://github.com/adrien59cadri/living-patch/pull/199)), 41 Safe updates ([#202](https://github.com/adrien59cadri/living-patch/pull/202)), 43 Unused code ([#203](https://github.com/adrien59cadri/living-patch/pull/203)), 44 Shorter game documents ([#205](https://github.com/adrien59cadri/living-patch/pull/205)), 42 First run of the monthly checks ([#201](https://github.com/adrien59cadri/living-patch/pull/201)), 46 The water level in the top bar ([#208](https://github.com/adrien59cadri/living-patch/pull/208)). Numbers are not used again.
 
 A task that turns out to need a change to `game.ts` or a new `LONG_RULES` number should stop there. Say so in the pull request instead.
 
@@ -35,6 +41,7 @@ A task that turns out to need a change to `game.ts` or a new `LONG_RULES` number
 - **One system.** A new place is a patch on the map, with its own species, land and actions, played like every other patch. No more separate small games
 - **New places go straight on the map**, marked as in development until the player says that they are ready. They need no trial first. The Élorn valley stays in development until the player has played it
 - **The oyster reef waits for the player's verdict.** In the review the first chapter took 15 turns (median), and its only goal is to survey ten times. Whether that is fun is for the player to say. Its goals changed before anyone could save a game, but from now on a change needs a new rules number
+- **Late in a game, a summary first?** #210 recommends an optional summary when no cards are left. The player has not decided yet, so nobody builds it
 - **Water belongs to every patch** and to every turn. The rules are in since number 23, the picture since #199
 
 ## 45. Split game.ts
@@ -49,46 +56,6 @@ A task that turns out to need a change to `game.ts` or a new `LONG_RULES` number
 **Watch out**: no rule changes, and the same `LONG_RULES`. Prove it with `app/sim/audit/parity.ts` against `main`.
 
 **Done when** `game.ts` is under 1,200 lines, the proof is in the pull request, and the fixed games are untouched.
-
-## 47. When Let them come runs out of choices
-
-**Goal.** In Let them come the cards are plants only, and they run out early. After that the player just ends turns. A real game shows it: at the Beaver pond the last card went on turn 25. By turn 40 there were 105 species, no species had ever been lost, 35 effort was saved, and not one action could be paid for or used. Ending 40 more turns loses nothing.
-
-`beaver_pond/wild/long-e8bkg/24/evea1cecep0eha4a3ea0a1ea1a2a4ea3a3a3ea0ep1ega0a1a2a2a3a3a4ea0ea0eve2gp2eve3p2eya0a2ep0a4a4a3ea0a1a1a1ea0a3a4ega3a3a0a0a0e2b26ep1ete4xep2e5`
-
-A second real game, in the Meadow, went the same way: the last card on turn 45, no species lost in 54 turns, 93 species, 76 effort saved and nothing to spend it on. It planted nothing for 19 turns, and between turns 28 and 41 it saved up for three big works (65 effort) without planting. It never lost anything by waiting.
-
-`meadow/wild/long-t72il/24/ehe3vep0e2le2p0ep1ere2p0ep1elep2ep0evp1ea0a1a1e3lp3a1a1a1a1a4a3a3a4a4a4a4ega1ela2a1a2e2va2e2p4e3kep4e2te5C0ep1ega4a4a4a4a4ea3ea2a2a2ea0a0a0a0e5ge5/beaver_pond+Beaver pond+insect_common-eastern-bumble-bee,insect_monarch-butterfly,bird_red-tailed-hawk,bird_eastern-bluebird,bird_eastern-kingbird,bird_american-goldfinch,insect_american-bumble-bee,insect_hummingbird-clearwing+`
-
-A third, in the Backyard wood: the last card on turn 46, 107 species, 43 effort saved on turn 53 and no card left. It planted one card in the first 21 turns, then 18 on turn 22. The same player did much the same in the Meadow, and no species was lost by waiting. That shows a habit, not that it is the best plan. Measure it: is waiting too safe, and does an early plant give too little?
-
-`backyard_wood/wild/long-7y2s0/24/p0p1a0ehe2p0e2ve2p0ezzep1e2p0evep1e2p0p2evep1ze2p2p0e2p1p3a0a0a0a0a0a0a0a0a0a0a1a0a2a1a0a2a1a0e3ga0a1a0a1a4a4a4a3re3Gea0a0e3tea4a4a4a4ea4a1a1a0a0a0e4b64b17ea0b24ep6eC0ege2ya2a2a2ea2a2a2a2a2ea1a0e2ge5/meadow+Meadow+bird_eastern-kingbird,bird_northern-cardinal,bird_red-tailed-hawk,bird_white-throated-sparrow,bird_american-crow,bird_dark-eyed-junco,insect_eastern-tiger-swallowtail,insect_yellow-bumble-bee,insect_eastern-carpenter-bee,bird_mourning-dove,insect_american-bumble-bee,insect_hummingbird-clearwing+`
-
-A first look with the care bot (8 deals per place, 60 turns) says that it is so everywhere, on Hard too:
-
-| Let them come | Cards gone from turn, Normal / Hard | Effort left at turn 60 |
-|---|---|---|
-| Pennypack | 13 / 16 | 84 / 100 |
-| Tinicum | 11 / 12 | 154 / 178 |
-| Beaver pond | 17 / 30 | 121 / 132 |
-| Meadow | 27 / 33 | 106 / 92 |
-| Backyard wood | 18 / 17 | 94 / 107 |
-| Élorn valley | 11 / 11 | 158 / 148 |
-
-Long games keep their cards until turn 56 or later, and end with 7 to 54 effort.
-
-**Investigate**
-- Measure with 48 deals per place and difficulty: when the cards run out, turns with nothing to pay for, effort left, and losses after that. Also at the slower pace
-- Why the row stays empty: do seedlings, raising, the nursery and wishes offer anything then?
-- Try these on a branch and compare them. Each uses what the game has already
-  - **A real ending.** When the cards are gone and the patch has been calm for some turns, say so, show what stands, and lead to the next place on the map. The player can always go on
-  - **Effort for the neighbors.** What is left over helps another place of the same world: young plants, a stream or a corridor
-  - **Plants that need renewal.** Old or crowded plants thin out and come back as cards, as in succession. Look for sources first
-  - **Fewer cards at a time**, so that they last longer
-
-**Watch out**: no rule changes on `main` in this task. Easy games are fine, the player said so. The point is having a choice each turn, or an ending, not more losses. The Beaver pond game above must keep playing as it did.
-
-**Done when** `late-game.md` has the measurements, a comparison of the four, one recommendation, and what it would cost to build. The player chooses.
 
 ## 48. One place, one starting point
 
@@ -111,7 +78,7 @@ Long games keep their cards until turn 56 or later, and end with 7 to 54 effort.
 2. **Shared life.** Similar patches use much of the same species list. How can several patches share one list, without copying it in the packs? Look at `species`, `lands`, `starts` and `begins_with` of a deck
 3. **Help from all neighbors.** What if several help at once: limits, balance, and which species come. Compare help that is copied at the start with help that arrives while playing. The second must still replay exactly from its moves, whatever happens to the neighbor later
 4. **The map.** Room for more spots on a phone, streams and corridors between them, names, and what opens what. An order in which the first places are easy and quick
-5. **Length.** With more patches, how long is each? See [task 47](#47-when-let-them-come-runs-out-of-choices): a real ending fits a map of many patches
+5. **Length.** With more patches, how long is each? See [the late game](late-game.md): a real ending fits a map of many patches
 6. **Restart.** Without a choice of start, what is left of "New game" on the map: restart with the same cards, or with new ones?
 7. **Saves.** A world in progress keeps working, with its rules. No reset. What happens to a Pennypack that was begun as woods, or to a pond that began after the dam broke? How do achievements, best scores, replay codes and copied maps go on?
 8. **New places.** What someone has to write to add a scenario to a map, before and after. Include the planned mussel river, mountain brook and Pine Barrens, and France
@@ -122,46 +89,6 @@ Long games keep their cards until turn 56 or later, and end with 7 to 54 effort.
 - The questions that only the player can answer, with a recommendation for each. At most five
 
 **Done when** the pull request holds the plan, and no file outside `docs/` has changed.
-
-## 49. What the work really is
-
-**Goal.** The player paid attention to "Store water", "Keeps water in the soil when drought starts" and "Get ready for what is coming · 8 effort", and could not tell what one actually does out there. Each paid job should name something that a volunteer does with their hands, and then what it changes in the game.
-
-**Build**
-- **Drought first.** Replace "Store water" with a real job that fits the land, that lasts, and that a source supports. To check: shallow basins or swales that catch rain (meadow, old field), leaves and logs left on the ground (woods), log steps that slow a stream (creek), compost under new plants. If no source fits a land, use one general job
-- Say three things on the button and the info page: **what you do**, **what it changes**, **how long it lasts**. For the drought that is: no water evaporates on the first dry turn, and wet plants stay alive even when the soil is empty, in every later drought too
-- On an info page opened from a danger, "What you can do" shows the job for that danger under its own name. Today it says "Get ready for what is coming" and "some dangers can't be stopped"
-- The drought page starts with the game, as the page on dams does, and gives this land's own number of turns in place of "as many turns as the land can hold steps of water"
-- A job that opens later is shown where the player looks for it, with the reason. In the Backyard wood a player on turn 4 could not find how to train volunteers to pull weeds, and thought that this place does not have it. The volunteers tile says "🔒 Train them to pull weeds · 20 effort, from chapter 2"
-- Go through all other jobs in `actions.ts` and `setbacks.ts` with the same three questions. Fix the unclear ones, leave the rest
-
-**Watch out**: words and sources only. No rules, prices, effects or replay codes change. Never invent a quote. The Story uses the new names too. The text "so the drought will do no harm" is not true since rules 23, as growth still slows: correct it.
-
-**Done when** a table in the pull request shows each job before and after with its source, and there is a 360 px screenshot of the drought tile and its page in the meadow and the woods.
-
-## 50. What "more open" means
-
-**Goal.** Cards say "Likes it more open", "Wants taller cover", "Likes more light", "Likes it wetter" or "Grows higher up the bank". The player could not tell what "more open" is, and took it for a question of water. At the pond the steps have names (pond, marsh, wet meadow, meadow) and a picture. The meadow and the shady wood have steps too, but no picture and no explanation at the card.
-
-**The steps that exist** (`growth.ts`, `light.ts`, `water.ts`)
-
-| Land | Steps | What moves them |
-|---|---|---|
-| Meadow | Open meadow, meadow with shrubs, thicket, young woods | Shrubs and trees close in, mowing opens. Voles slow it |
-| Shady wood | Deep shade, dappled shade, sunny gaps | Taking a tree out opens, crowns close |
-| Beaver pond | Meadow, wet meadow, marsh, pond | Rain, the dam and the outlet |
-
-**Build**
-- One small strip of steps, the same for all three: the step now is marked, and the steps where this species does well are filled. It stands on the page of a species and opens from the note on a card. Not colour alone
-- The note says what is right for it, in the names of the steps: "Does best in an open meadow. Now: thicket" in place of "Likes it more open"
-- Then what that costs, from the rules: room for 6 at most in place of 12, one more effort for a plant, or it can't live here at all. And what helps: "Mow a third · 4 effort"
-- The tile of the meadow and of the shady wood gets a side view in the look of the water box: grass, shrubs, thicket, young trees, or crowns and gaps. With the number of turns until the next step, who gains and who would go
-- In the meadow and the wood, keep water apart: the water box is about soil and dry spells, this is about shrubs and light. Say so once in How to play
-- Before mowing or taking a tree out, show the step after it, and which species gain or lose, as the water jobs do
-
-**Watch out**: no rules or numbers change. Read the fit from `growthFit`, `lightFit` and `fitAt`, do not copy the tables. The strip fits on a card at 360 px, or opens on tap. Other lands have no steps and show nothing. The daily patch may use the strip, since it has the same steps.
-
-**Done when** 360 px screenshots show a card, a species page and the tile in the meadow, the shady wood and the pond, and a test checks the words against the fit for every species of the three decks.
 
 ## 51. A drought that matters in the meadow
 
@@ -212,9 +139,9 @@ The earlier [land plan](archive/land-plan.md) had this idea: name the land from 
 3. **Speed.** Real change takes 10 to 100 years. How many turns for each step, so that a player lives through more than one, and still has time to enjoy each?
 4. **A choice, not a slide.** The player decides what this land should be: hold the meadow, let it go, or keep a mix. Each must be worth it. Check that no single step has the most species or points
 5. **Species.** Who comes and goes at each step? Do the Meadow and Backyard wood lists cover the way between, and what is missing? What is lost has to be told ahead, and how many losses are fun?
-6. **Late in a game.** New steps bring new plants as cards, when they now run out. Would this do more for [task 47](#47-when-let-them-come-runs-out-of-choices) than its other ideas? Measure on a branch, with the care bot
+6. **Late in a game.** New steps bring new plants as cards, when they now run out. Would this do more for [the late game](late-game.md) than its other ideas? Measure on a branch, with the care bot
 7. **The map.** [Task 48](#48-one-place-one-starting-point) gives each place one starting point. This says what it can become. Is a place that changed still the same place for its neighbors, for what opens it, and for the goals?
-8. **On the screen.** The strip of steps from [task 50](#50-what-more-open-means) and the water box, together, without more on a phone than now
+8. **On the screen.** The strip of steps from #215 and the water box, together, without more on a phone than now
 9. **Saves.** A new number for new games. Older ones keep their two separate ladders
 
 **Deliver**
