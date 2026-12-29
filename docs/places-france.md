@@ -1,6 +1,6 @@
 # Places in France
 
-Add France from the world overview. In Settings, turn on **Show places in development on the map** to try the Élorn valley. A saved patch stays visible. Loire and Cher is an idea until it has a deck.
+Add France from the world overview. In Settings, turn on **Show places in development on the map** to try the Élorn valley. A saved patch stays visible. Loire and Cher is an idea until it has a deck. How they fit on a map: [maps](maps.md#3-france).
 
 ## The places
 

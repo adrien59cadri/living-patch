@@ -1,0 +1,126 @@
+# The maps we want to draw
+
+One page for all map ideas, so that each region gets a whole map with real choices, and not a list of places. A **draft** from December 2026: nothing here is approved unless it says built. Facts and sources are on the linked pages. What a place asks of the player is a design idea.
+
+[What makes a good map](#what-makes-a-good-map) · [Delaware](#1-from-the-mountains-to-the-marsh) · [Coast](#2-the-coast) · [France](#3-france) · [Northwest](#4-a-salmon-river-in-the-northwest) · [United Kingdom](#5-the-united-kingdom) · [Place sheet](#place-sheet) · [Decisions](#decisions-for-the-player)
+
+## What makes a good map
+
+1. **One place, one land, one start.** Another condition is another place ([task 48](tasks.md#48-one-place-one-starting-point))
+2. **Each place asks one thing that no other place asks**
+3. **More places than you need.** About ten on a map, with its goal reached after about six. So the player chooses
+4. **Helping one neighbor means not helping another yet** ([task 55](tasks.md#55-a-map-with-real-choices))
+5. **The land can become something else**, and more than one end is good. Each place lists its possible changes from the [types of land](land-types.md)
+6. **Links are real**: water runs one way, birds fly, others walk. A place offers only the work that exists there
+7. **The first place is short.** Later ones start with more life, thanks to their neighbors
+8. **A place without a source for its main rule stays an idea**
+
+## 1. From the mountains to the marsh
+
+The Delaware basin in eastern Pennsylvania. Five places are built. Details in [places](places.md).
+
+```mermaid
+flowchart TD
+  dam[After the dam broke] --> pond[Beaver pond]
+  pond --> creek[Pennypack, the creek]
+  brook[Mountain brook] --> delaware((Delaware))
+  creek --> delaware
+  mussel[Mussel river] --> delaware
+  delaware <-->|tide| tinicum[Tinicum Marsh]
+  field[Overgrown field] --- meadow[Meadow]
+  meadow --- wood[Backyard wood]
+  wood --- deer[Pennypack, the woods]
+  deer --- creek
+```
+
+Arrows follow the water. The other lines are for animals that fly or walk. The Delaware joins the creeks, and is not a place to play. Our Beaver pond is a made-up spot in this valley.
+
+| Place | Land at the start | What it can become | The choice it asks | State |
+|---|---|---|---|---|
+| Beaver pond | Pond | Marsh, wet meadow | Feed the beavers, or mend the dam yourself | Built |
+| After the dam broke | Wet meadow | Pond again, or thicket and wet woods | Bring the water back, or let it grow up | A start today |
+| Meadow | Meadow | Thicket, young woods | How much to mow, and when | Built |
+| Overgrown field | Thicket | Meadow, or young woods | Open it again, or help the wood along | A start today |
+| Backyard wood | Shady woods | Sunny gaps | Where to let light in before the weeds | Built |
+| Pennypack, the woods | Shady woods with too many deer | Woods with young trees, or bare ground | Deer first, or planting first | A start today |
+| Pennypack, the creek | Creek after a flood | Living banks | Hold the bank quickly, or plant what lasts | A start today |
+| Mountain brook | Shady wood with a cold stream | Warmer and more open if the hemlocks die | Shade first, or the way for fish first | Idea |
+| Mussel river | River | Clearer water with plants | Fish first, as they carry the young mussels | [Researched](knowledge/mussel-river.md): not yet for a deck |
+| Tinicum Marsh | Freshwater tidal marsh | Open water, or reed | Reed out, or room for water birds | Built |
+
+A mown lawn, a pond choked with reeds and the Pennypack meadow may be too close to others. Task 48 decides.
+
+**Goals that pull apart**: the most kinds of species, a way for eels from the marsh to the brook, or the fewest turns.
+
+## 2. The coast
+
+New York Harbor and the Pine Barrens are not in the Delaware creeks above, so they would get a map of their own. The reef would then move there from the first map.
+
+| Place | Land at the start | What it can become | The choice it asks | State |
+|---|---|---|---|---|
+| Oyster reef | Bare bottom with shell | Reef that renews itself | Bring young oysters, or wait for wild ones | [In development](knowledge/new-york-harbor.md) |
+| A second reef | Bare bottom | The same, or it fails | Which reef gets the next boat | Researched |
+| Clam bay | Bare sand | Seagrass | Close it to fishing, or keep it open | [One good study](places.md#oysters-mussels-and-clams) |
+| Brackish marsh | Reed and cordgrass | Open water, or cordgrass | Reed out over years, while the sea rises | Too few species yet |
+| Pine Barrens | Pine woods on sand | Oak woods, or open pine | How often to burn | Fire not researched yet |
+| Cedar swamp | Wet woods | Marsh, if salt comes in | To be found | Idea |
+
+## 3. France
+
+Eleven places in [places in France](places-france.md). They lie too far apart for one map with real links. The draft makes three lines, each with a journey that joins it.
+
+| Line | Places | What joins them | What is new |
+|---|---|---|---|
+| **The Atlantic** | Élorn valley (in development), Arcachon, Les Landes, marshes of the Adour, Basque Country | Eels and salmon from the sea, and birds along the coast | Hedges, tides, one kind of tree everywhere, water let back in, grazing |
+| **The Loire** | Loire and Cher, Sologne, Tronçais | The river, then beavers and otters | Sandbanks that need floods, ponds that close in, old oaks |
+| **The mountains** | Chartreuse, Vercors, Écrins | Animals that move up and down, and vultures | Dead wood, a young forest without holes, a short summer |
+
+Nord–Pas-de-Calais stands alone. Its bare spoil heaps are the best place to show **bare ground becoming a meadow**, which no other place does.
+
+## 4. A salmon river in the Northwest
+
+One river from the sea to its springs. See [the Klamath research](knowledge/salmon-river.md), with five reaches, and [rivers](river-ideas.md).
+
+- **The choice**: open the next reach upstream, or make the open ones better, so that the young survive the trip back
+- **A ladder is only for a dam that stays**, and salmon need water that is deep enough ([task 53](tasks.md#53-fish-passages-where-they-make-sense))
+- **At the sea**: a kelp forest with otters and urchins, where the effect is not a sure thing
+- The Tribes lead this work. Their review comes before any public story
+
+## 5. The United Kingdom
+
+[Five candidates](knowledge/uk.md), each a map of its own and not one. The river catchments and the Highlands are closest to rules that we have: beavers, water, deer and young woods. The peatland would add **drained ground becoming a bog**.
+
+## Place sheet
+
+Fill this in for each place, in one page per region: `docs/sheets/<region>.md`. Short words, a source for each fact, and "not found" where there is none.
+
+| | |
+|---|---|
+| **Where** | A real site, who works there, and since when |
+| **Land** | Its type at the start and what it can become, in the words of [types of land](land-types.md) |
+| **What changes it** | Each cause, with how fast. A study, or "not found" |
+| **What people do** | The work, how long it lasts, one result that worked and one that failed |
+| **The choice** | Two sensible ways to begin, and what each gives up |
+| **Links** | Water, air or on foot, to which place, and which species use it |
+| **Life** | How many recorded species we have and lack, ten that carry the story, and what they need |
+| **New rule** | None, or the smallest one it needs |
+| **Verdict** | Ready, missing something (say what), or drop it |
+
+## Decisions for the player
+
+Nobody builds on these before an answer.
+
+| | Question | Claude recommends |
+|---|---|---|
+| 1 | Finish a map after about six of ten places, or only after all? | Six. Then the order is a choice, and the rest is a bonus |
+| 2 | One gift per finished chapter, to one neighbor? | Yes |
+| 3 | May the player choose what the land becomes, with two good endings? For example a field that stays open, or grows into a wood | Yes. This is the heart of changing the land |
+| 4 | Only the changes listed for a place, or any land into any other? | Only the listed ones, so it stays true |
+| 5 | Give the harbor and the Pine Barrens a map of their own? | Yes, the coast |
+| 6 | Which map comes after Pennsylvania? | The Atlantic line in France, as the Élorn valley is already playable |
+| 7 | Three lines in France, or one big map? | Three lines on one screen |
+| 8 | [Effort that can't be hoarded](tasks.md#54-effort-that-cant-be-hoarded): keep at most 15, big jobs over turns, more for many cards at once? | Yes, all three, after a trial together |
+| 9 | A drought that hurts new plants in the meadow? | Not yet, only clearer words |
+| 10 | An optional summary when the plants run out? | Yes |
+| 11 | Is the reef's first chapter calm or boring? | Only the player can say |
+| 12 | The Florida draft has 206 species and no links. Keep it? | Leave it out of the work until a map needs it |

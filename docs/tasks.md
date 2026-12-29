@@ -10,24 +10,28 @@ Self-contained work that any agent or person can take. The shared rules are in [
 
 | | Task | Kind | Size | Status |
 |---|---|---|---|---|
-| 51 | [A drought that matters in the meadow](#51-a-drought-that-matters-in-the-meadow) | Design | Small | Open |
-| 52 | [One land that changes: field, meadow, thicket, wood](#52-one-land-that-changes) | Design | Medium | Open |
+| 51 | [A drought that matters in the meadow](#51-a-drought-that-matters-in-the-meadow) | Design | Small | Started, [#218](https://github.com/adrien59cadri/living-patch/pull/218) |
+| 52 | [One land that changes: field, meadow, thicket, wood](#52-one-land-that-changes) | Design | Medium | Started, [#219](https://github.com/adrien59cadri/living-patch/pull/219) |
+| 56 | [No more "alone" on the map](#56-no-more-alone-on-the-map) | Game | Small | Open |
+| 48 | [One place, one starting point](#48-one-place-one-starting-point) | Design | Medium | After 52 |
+| 57 | [Sources for how land changes](#57-sources-for-how-land-changes) | Research | Medium | Open |
+| 58 | [Place sheets: Pennsylvania](#58-place-sheets-pennsylvania) | Research | Medium | After 57 |
 | 53 | [Fish passages where they make sense](#53-fish-passages-where-they-make-sense) | Design, data | Medium | Open |
+| 59 | [Place sheets: the French Atlantic](#59-place-sheets-the-french-atlantic) | Research | Large | Open |
+| 60 | [Does the order matter? A trial of the map](#60-does-the-order-matter-a-trial-of-the-map) | Script | Medium | After 48 |
+| 61 | [Tidy the documents](#61-tidy-the-documents) | Docs | Medium | After 52 |
+| 45 | [Split game.ts](#45-split-gamets) | Repo | Large | After 56 |
+| 62 | [Smaller screens](#62-smaller-screens) | Repo | Medium | After 45 |
+| 63 | [Types of land in the data](#63-types-of-land-in-the-data) | Data | Medium | After 52, 57 |
+| 64 | [Place sheets: the coast](#64-place-sheets-the-coast) | Research | Medium | Open |
+| 65 | [Place sheets: the Loire, the mountains and the north](#65-place-sheets-the-loire-the-mountains-and-the-north) | Research | Large | After 59 |
+| 66 | [Place sheets: the salmon river and one UK map](#66-place-sheets-the-salmon-river-and-one-uk-map) | Research | Medium | After 64 |
 | 54 | [Effort that can't be hoarded](#54-effort-that-cant-be-hoarded) | Rules | Medium | Waits for the player |
 | 55 | [A map with real choices](#55-a-map-with-real-choices) | Design | Medium | Waits for the player |
-| 48 | [One place, one starting point](#48-one-place-one-starting-point) | Design | Medium | After 52 |
-| 45 | [Split game.ts](#45-split-gamets) | Repo | Large | After 51 |
 
-**Order** 51, 52, 48, then 45 when no other open pull request touches `game.ts`.
+**Order** as in the table. Finish 51 and 52 first: bring in `main`, get the checks green, and build no new drought rule. Research can go side by side with the rest. Only one open pull request at a time touches `game.ts`.
 
-**Without the player, until the morning of 29 December 2026.** The player can't send prompts to Codex. If you are running, go on without waiting for an answer:
-1. Finish [#218](https://github.com/adrien59cadri/living-patch/pull/218) (51): bring in `main`, get the six checks green, mark it ready. Keep the words and the proposal, build no new drought rule
-2. Finish [#219](https://github.com/adrien59cadri/living-patch/pull/219) (52): the plan only, then mark it ready
-3. Then 48, also a plan only. Then 45, if nothing else that touches `game.ts` is open
-4. If you have to stop halfway, push what works, leave the pull request a draft, and write in it what is done and what comes next. Claude goes on from there
-5. Put questions for the player in the pull request, with your recommendation. Build nothing that rests on an answer
-
-Claude reviews and merges meanwhile.
+**Where this leads.** The player wants whole maps with all our ideas and a good strategy, and land that can become something else. The [maps page](maps.md) holds the draft and the [player's decisions to come](maps.md#decisions-for-the-player). The sheets fill it in, 48 and 60 test its strategy, 57 and 63 carry the land.
 
 **Stop and ask** in the pull request, and go on with the next task, when: a saved game would play differently, a place that no task names would be added, a rule rests on a source that does not say it, or a task turns out twice its size.
 
@@ -49,12 +53,13 @@ A task that turns out to need a change to `game.ts` or a new `LONG_RULES` number
 
 ## 45. Split game.ts
 
-**Goal.** `game.ts` has 2,530 lines. Each change to the game means reading most of it. The herd, water and rules already have their own files.
+**Goal.** `game.ts` has about 2,570 lines. Each change to the game means reading most of it. The herd, water and rules already have their own files.
 
 **Build**
 - Move whole subjects to their own files, one commit each: invaders and pests, hunting and predators, mowing and trees, nursery and seeds, and prices with `canDo`. `play` and the end of a turn stay
 - No circular imports, no new layers and no renamed functions
 - Drop exports that nothing uses
+- Break up the longest functions as they move: `buildBoard` (354 lines), `endTurn` (165) and `playMove` (121). `priceOf` is one long chain of cases: give each subject its own prices, so that [task 54](#54-effort-that-cant-be-hoarded) can change them in one place
 
 **Watch out**: no rule changes, and the same `LONG_RULES`. Prove it with `app/sim/audit/parity.ts` against `main`.
 
@@ -77,6 +82,8 @@ A task that turns out to need a change to `game.ts` or a new `LONG_RULES` number
 - A similar biome in another condition is another patch on the map
 
 **Work out**
+Start from the draft of the first map in [maps](maps.md#1-from-the-mountains-to-the-marsh), and correct it.
+
 1. **Places.** For each of the 3 lands of Pennypack and the 6 starts: own patch on the map, only for single patches, or dropped? Say why, with the restoration evidence that we have. Which have enough species of their own to feel different, and which would feel like the same patch twice?
 2. **Shared life.** Similar patches use much of the same species list. How can several patches share one list, without copying it in the packs? Look at `species`, `lands`, `starts` and `begins_with` of a deck
 3. **Help from all neighbors.** What if several help at once: limits, balance, and which species come. Compare help that is copied at the start with help that arrives while playing. The second must still replay exactly from its moves, whatever happens to the neighbor later
@@ -222,12 +229,166 @@ The player finished all five places and was "pretty much forced on the order", w
 
 **Ideas to weigh.** The player has ruled out one work budget shared by all places.
 1. **One gift per finished chapter**: seed, a shared nursery, a corridor or an open stream, to one neighbor. The others wait for the next chapter. So the order and the aim matter
-2. **Places change while they wait**, one step for each place finished elsewhere, shown on the map in advance: the field grows shrubs, reed spreads in the marsh, the dam wears. A later start is different, not simply worse: a thicket has birds that a meadow lacks. Fit this with [one place, one starting point](#48-one-place-one-starting-point)
+2. **Places change while they wait** (Claude would drop this one, as it goes against one start for each place), one step for each place finished elsewhere, shown on the map in advance: the field grows shrubs, reed spreads in the marsh, the dam wears. A later start is different, not simply worse: a thicket has birds that a meadow lacks. Fit this with [one place, one starting point](#48-one-place-one-starting-point)
 3. **Upstream or downstream first**: what is done above changes the water and mud below, for good or bad. Needs [task 53](#53-fish-passages-where-they-make-sense)
 4. **Goals that pull apart** for the whole map: most species, fewest turns, or one traveler that reaches every place
 
-Claude suggests 1 first, then 2.
+Claude suggests 1 first, with more places than one needs to finish. See [maps](maps.md).
 
 **Plan** what each choice gains and gives up, two orders of play that both make sense and end differently, how it looks on a phone, and how started maps keep their rules.
 
 **Done when** the plan shows for one map at least three moments with a real choice, and no code has changed.
+
+## 56. No more "alone" on the map
+
+**Goal.** The player said that starting a patch alone in a map makes little sense. On the map, a new game always has help when a connected place has something to give.
+
+**Build**
+- On the map, "New game" no longer offers "New patch, without help". One neighbor that can help: it helps, and the screen says who and with what. Several: the player picks which one
+- No neighbor can help yet: start without a question
+- On the map, no list of other starts. Single patches and Practice keep the list, and keep starting alone
+- A game already begun goes on as it is, whichever start it had. Replay codes of all kinds still load
+- Update How to play and the design
+
+**Watch out**: no rule changes, and the same `LONG_RULES`. The campaign uses two of the starts and must not change. That all neighbors help at once is for task 48.
+
+**Done when** browser tests at 360 px cover none, one and several neighbors, and a single patch.
+
+## 57. Sources for how land changes
+
+**Goal.** [Types of land](land-types.md) marks many changes as "Needed". Find out how each one really happens, so that the game can offer it.
+
+**Do**
+- For each "Needed": what causes it, how many years it takes, what speeds it up or holds it back, and one place where it did not go as planned
+- Start with those that the first map needs: bare ground to meadow, thicket to young and then shady woods, drained pond to wet thicket and wet woods, flooded woods to swamp, a pond that fills in, clearing woods back to open land, reed over a marsh, and a marsh that turns into open water
+- Then drained ground to bog, dunes, and burned pine woods
+- Studies from the Northeast first, then elsewhere, and say which. "Not found" is an answer
+- Which living things gain and which leave at each step, where a source says so
+
+**Deliver** the updated tables in `docs/land-types.md`, with sources in the [knowledge base](knowledge/README.md). Years in nature stay apart from turns in the game.
+
+**Done when** each "Needed" has a source or "not found", and quotes were checked on their pages.
+
+## 58. Place sheets: Pennsylvania
+
+**Goal.** Fill in the [place sheet](maps.md#place-sheet) for the ten places of the [first map](maps.md#1-from-the-mountains-to-the-marsh), in `docs/sheets/pennsylvania.md`.
+
+**Do**
+- Reuse [places](places.md), the packs and the [mussel research](knowledge/mussel-river.md). Look up only what is missing
+- The mountain brook needs most: hemlocks, adelgids, brook trout, and one real stream with results
+- For the two that are starts today, "After the dam broke" and "Overgrown field", say whether they have enough life of their own to be places
+- For each pair of neighbors: which species really travel between them, and how
+- Correct the draft map where the facts say otherwise
+
+**Done when** ten sheets are filled in, each at most 250 words, with a verdict. No pack or game changes.
+
+## 59. Place sheets: the French Atlantic
+
+**Goal.** The same for five places: Élorn valley, Bay of Arcachon, Les Landes, marshes of the Adour, and Basque Country. In `docs/sheets/france-atlantic.md`.
+
+**Do**
+- Start from [places in France](places-france.md) and [the French research](knowledge/france.md). Prefer French public bodies, parks and studies
+- Choose one real site for each place, with restoration work that has a result
+- What joins them: test the idea that eels, salmon and birds link them. Name the rivers. Drop a link that no source supports
+- One new thing for each place: hedges, tides, one kind of tree everywhere, water let back in, grazing. Say if two feel alike
+- Compare with the species in the French guide: how many we have, and which ten to add first
+
+**Done when** five sheets and a corrected line of the map are there, with the best next place to build and why. Quotes stay in their language, with a short English summary.
+
+## 60. Does the order matter? A trial of the map
+
+**Goal.** Before anyone builds a [map with choices](#55-a-map-with-real-choices), see whether the rules would make the order matter.
+
+**Build** a script under `app/sim/` that plays a whole map with simple players, outside the game's code:
+- Today's rules as the baseline, on today's five places
+- Then one gift per finished chapter to one neighbor, and a map that is done after six of about ten places. Use stand-ins for places that do not exist yet, and say so
+- At least four ways to go: from the springs down, the easy places first, the best helper first, and by chance
+
+**Report** in `docs/simulation-audit.md`: turns and species for each way, how far the best and worst lie apart, whether one way always wins, and how often a gift changed a result. If one way always wins, there is no real choice. Say what would fix that.
+
+**Done when** the script runs in under five minutes, gives the same result twice, and the report has a clear answer. No game changes.
+
+## 61. Tidy the documents
+
+**Goal.** A reader finds today's rules, the plans and the history without comparing pages.
+
+**Do**
+- **Water**: move what the game does now from `water-plan.md` to the game design. Keep open questions in a short plan and archive the rest
+- **Late game**: keep the proposals and the player's codes. Archive trials that were settled
+- **Roadmap**: refresh "Next", drop what shipped, and send ideas for places to [maps](maps.md). One home for each idea
+- **Places**: `places.md`, `places-france.md` and `river-ideas.md` keep evidence. The maps page keeps the plan
+- **Stubs**: remove `seasons-plan.md` once nothing links to it. Move `research-notes.md` into the knowledge folder
+- **Archive**: list what each old file was, and which are safe to delete. Delete none
+- **Tasks**: one line for each task done, with its pull request, on a page of its own
+
+**Watch out**: the player's decisions and quotes stay word for word. Every rule on a page is checked against the code. Run `check:docs`.
+
+**Done when** the pull request has a table of what went where, and the docs outside knowledge and archive have fewer words than before.
+
+## 62. Smaller screens
+
+**Goal.** Four screens each do too much in one function. Changes to them collide, and mistakes hide.
+
+| File | Function | Lines |
+|---|---|---|
+| `components/game/Land.tsx` | `tilesFor` | 384 |
+| `pages/SettingsPage.tsx` | `SettingsPage` | 464 |
+| `pages/MapPage.tsx` | `MapPage` | 351 |
+| `components/game/Game.tsx` | `Game` | 257 |
+
+**Build**
+- One pull request for each file, `Land.tsx` first: a small function for each group of tiles (water, light, animals, people, other places)
+- Settings: one component for each section. Map: the map, the place details and the new game apart
+- Move code, do not redesign. Same words, same order, same keyboard steps
+
+**Done when** no function in these files is over 120 lines, unit and browser tests pass unchanged, and pictures at 360 px before and after are the same.
+
+## 63. Types of land in the data
+
+**Goal.** One list of land types and changes that the game, the map and the species data can share. The base for land that changes.
+
+**Build**, following the plan of [task 52](#52-one-land-that-changes)
+- In `pack-tools/lib/vocabulary.ts`: the types with their two answers (how grown, how wet), and the changes with from, to, cause and source
+- A place in a pack may name its first type and the changes that can happen there. The validator refuses an unknown type, a change without a source, and a change that does not begin at a type that the place can reach
+- Fill it in for the five places on the map, only with changes that the game does today
+- A test that today's steps of the pond, the meadow and the wood each match one type
+- The map inspector shows what each place can become
+
+**Watch out**: no rule uses this yet. Fixed games and replays stay the same.
+
+**Done when** the data passes, and [types of land](land-types.md) points to the list as the one source of names.
+
+## 64. Place sheets: the coast
+
+**Goal.** Sheets for the [coast map](maps.md#2-the-coast), in `docs/sheets/coast.md`: oyster reef, a second reef, clam bay, brackish marsh, Pine Barrens and cedar swamp.
+
+**Do**
+- **Fire first**: how often the Pine Barrens burned and are burned now, what returns, what is lost with too much or too little. It is our largest gap
+- Salt in the Delaware's marshes, and what a rising sea does there
+- Whether these places belong on one map: which fish, birds or water really join them
+- Reuse [New York Harbor](knowledge/new-york-harbor.md) and [places](places.md)
+
+**Done when** six sheets are filled in with verdicts, and the page says whether this is one map, two or none.
+
+## 65. Place sheets: the Loire, the mountains and the north
+
+**Goal.** Sheets for Loire and Cher, Sologne and Tronçais, Chartreuse, Vercors, Écrins, and Nord–Pas-de-Calais, in `docs/sheets/france-inland.md`. As in [task 59](#59-place-sheets-the-french-atlantic).
+
+**Look for**
+- Loire: sandbanks, floods and terns, and the willows that close them in
+- Sologne and Tronçais: are they one place or two?
+- Mountains: is living by altitude a rule of its own, or a type of land with a short summer? Do three mountain places ask three different things?
+- North: a spoil heap that goes from bare ground to meadow and wood, with years
+
+**Done when** six sheets are there with verdicts, and the one to build first.
+
+## 66. Place sheets: the salmon river and one UK map
+
+**Goal.** Sheets for five reaches of the [Klamath](knowledge/salmon-river.md) and for the best of the [five UK candidates](knowledge/uk.md), in `docs/sheets/salmon-river.md` and `docs/sheets/uk.md`.
+
+**Do**
+- Klamath: each reach with its barrier, its depth and its water, following the player's rules for fish ladders in [task 53](#53-fish-passages-where-they-make-sense). Is the kelp at the sea part of the same story?
+- Collect what the Tribes say themselves, and list what needs their review
+- UK: compare the five on evidence, new play and species that we have. Choose one, name four to six places on it, and fill in their sheets
+
+**Done when** both pages have verdicts, and one clear reason to build or to wait.

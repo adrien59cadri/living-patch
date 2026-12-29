@@ -5,7 +5,7 @@ description: Use when turning LivingPatch field research into a proposed region,
 
 # Propose a map
 
-Start with the player's first consequential choice. Check the [roadmap](../../../docs/roadmap.md), [field notes](../../../docs/knowledge/README.md) and existing [game modes](../../../docs/game-design.md#ways-to-play). Reuse [project research](../project-research/SKILL.md) for evidence gaps.
+Start with the player's first consequential choice. Use the [maps page and its place sheet](../../../docs/maps.md). Check the [roadmap](../../../docs/roadmap.md), [field notes](../../../docs/knowledge/README.md) and existing [game modes](../../../docs/game-design.md#ways-to-play). Reuse [project research](../project-research/SKILL.md) for evidence gaps.
 
 Run the [inspectors](../../../docs/implementation.md#inspect-source-packs) for related guides and decks. Use [species research](../species-research/SKILL.md) for missing residents. A guide can exist without a playable place.
 

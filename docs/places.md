@@ -1,6 +1,6 @@
 # Places to learn from, and places to play
 
-Restoration projects **from the Susquehanna to the Hudson, and from the Appalachians to the Atlantic**. Checked December 2026.
+Restoration projects **from the Susquehanna to the Hudson, and from the Appalachians to the Atlantic**. Checked December 2026. How they fit on a map: [maps](maps.md).
 Most will never be a game. A place becomes one only if it asks the player for something new. The rest teach us what is true.
 
 Grades are those of the [knowledge base](knowledge/README.md). **Read** says how far we got: *page* means we read the source's page or abstract; *search* means we only saw a search summary, so read it before using it for a rule or a fact.
