@@ -44,8 +44,8 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 95 | [Place sheets: Tybee Island and the Camargue](#95-place-sheets-tybee-island-and-the-camargue) | Research | Medium | Open |
 | 96 | [Close the gaps in Pennsylvania](#96-close-the-gaps-in-pennsylvania) | Research | Medium | Open |
 | 97 | [Automate what we repeat](#97-automate-what-we-repeat) | Script, skill | Medium | Open |
-| 98 | [Pollution, from the street to the sea](#98-pollution-from-the-street-to-the-sea) | Research, design | Large | Later |
-| 99 | [A score for endangered species](#99-a-score-for-endangered-species) | Data, design | Medium | Later |
+| 98 | [Pollution, from the street to the sea](#98-pollution-from-the-street-to-the-sea) | Research, design | Large | Open |
+| 99 | [A score for endangered species](#99-a-score-for-endangered-species) | Data, design | Medium | Open |
 | 67 | [Bird facts from Cornell's guide](#67-bird-facts-from-cornells-guide) | Script, skill | Medium | Needs Cornell's terms |
 | 54 | [Effort that can't be hoarded](#54-effort-that-cant-be-hoarded) | Rules | Medium | Waits for the player |
 | 55 | [A map with real choices](#55-a-map-with-real-choices) | Design | Medium | Waits for the player |
