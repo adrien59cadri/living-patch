@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { buildIndexes } from '../../data';
-import { basePack } from '../../test/realData';
+import { basePack, coastPack } from '../../test/realData';
 import { longGameIn, wildGameIn } from '../../lib/decks';
 import { play, raisable, startGame, type Board, type GameState } from '../../lib/game';
 import { Land } from './Land';
@@ -125,4 +125,21 @@ it('explains locked training on the Backyard wood volunteers tile until chapter 
   rerender(tile(2));
   expect(screen.queryByText(lock)).toBeNull();
   expect(screen.getByRole('button', { name: /Train volunteers to pull weeds/ })).toBeEnabled();
+});
+
+it('shows only jobs the reef will offer', () => {
+  const data = buildIndexes([basePack, coastPack]);
+  const reef = data.decks.find(d => d.id === 'oyster_reef')!;
+  for (const create of [longGameIn, wildGameIn]) {
+    const board = create(reef, data.species, data.symbiosis, 'long-p3100')!;
+    const start = startGame(board);
+    for (const chapter of [1, 2, 3, 4]) {
+      const state = { ...start, effort: 99, long: { ...start.long!, chapter } };
+      const view = render(<MemoryRouter><Land board={board} state={state} onMove={() => {}} /></MemoryRouter>);
+      const locks = screen.queryAllByText(/🔒/).map(e => e.textContent);
+      expect(locks).toEqual(chapter < 3 ? [expect.stringMatching(/Set up a plant nursery .*from chapter 3/)] : []);
+      if (chapter >= 3) expect(screen.getByRole('button', { name: /Set up a plant nursery/ })).toBeEnabled();
+      view.unmount();
+    }
+  }
 });
