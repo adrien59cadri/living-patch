@@ -1,30 +1,30 @@
-# French Atlantic place sheets — research in progress
+# French Atlantic place sheets
 
-For [task 59](../tasks.md#59-place-sheets-the-french-atlantic). These are real-site candidates, not starting decks. No cross-site animal journey is assumed.
+From task 59, reviewed in December 2026. These are real-site candidates, not starting decks. No cross-site animal journey is assumed.
 
-## Élorn valley: Tréflévénez hedges
+## Élorn valley: hedges
 
-- **Where and work:** Near Tréflévénez, a dairy farm has preserved 21 km of hedges and planned new planting with a hedgerow adviser [K133]. Across the basin, the syndicate reports 37.5 km of banks and hedges created in two priority sectors since the programme began in 2009 [K118]. These are reported work and preservation, not measured improvements in river life; the basin total is not the farm's total.
+- **Where and work:** The river is the Élorn. Across its basin, the syndicate reports 37.5 km of banks and hedges created in two priority sectors since the programme began in 2009 [K118]. This is reported work, not a measured improvement in river life. A dairy farm at Tréflévénez keeps 21 km of hedges and plans more with a hedgerow adviser [K133]. It is an example from next door: that commune drains to the **Mignonne**, a small river south of the Élorn that reaches the bay of Brest by itself [K155].
 - **Land and choice:** Farm fields and hedges, with the Élorn running through the valley. Choose where to reconnect hedges or protect existing ones first. A specific measured before-and-after biological result and a failed intervention: not found in K118.
 - **Changes and rule:** Hedges between fields are managed land in [the land list](../land-types.md), not a natural succession step. Timing of a local change after planting or hedge loss: not found. The existing Élorn game has hedges; choosing their location would need a new spatial mechanism.
-- **Life and links:** The current Élorn deck has 131 species; this is not a site inventory. The basin syndicate describes salmon in the Élorn and says stocking is used to compensate for upstream habitat blocked by a dam [K129]. Monitoring also reports eels in the Élorn [K130]. No journey to another proposed place has been established.
-- **Verdict:** Built as a game; its geographic links and a site-specific species comparison still need checking.
+- **Life and links:** The current Élorn deck has 131 species; this is not a site inventory. The basin syndicate says that a dam closes the upper river to salmon, and that 10,000 young salmon are released each spring to make up for it. 100 to 200 adults a year came back lately, against 500 to 1,400 between 2007 and 2020 [K129]. Monitoring also reports eels in the Élorn [K130]. No journey to another proposed place has been established.
+- **Verdict:** Already playable. What it lacks is a measured result of hedges for the river, and a site for them on the Élorn itself.
 
 ## Arcachon Bay: Graveyron
 
-- **Where and work:** The Conservatoire du littoral bought Graveyron in 1998; the Gironde department has managed the wider Certes–Graveyron estate since 1991. An existing breach was left open, and the agency reports salt marsh reforming [K120]. A separate 2025 paper describes 10 hectares of accidental depoldering, but only its abstract was available [K121].
+- **Where and work:** The marsh lies on Arcachon Bay, where the Leyre ends. The Conservatoire du littoral bought Graveyron in 1998; the Gironde department has managed the wider Certes–Graveyron estate since 1991. An existing breach was left open, and the agency reports salt marsh reforming [K120]. A separate 2025 paper describes 10 hectares of accidental depoldering, but only its abstract was available [K121].
 - **Land and choice:** Tidal marsh and managed pools. Keep a barrier maintained, or leave space for tidal exchange; these are design alternatives, not an experiment comparing outcomes. Timing, a quantified local ecological recovery and a failed treatment: not found in the two sources.
 - **Changes and rule:** Former enclosed ground is becoming salt marsh at the breach [K120]. A rate for that change: not found. Salt and tidal exchange would need representation beyond the existing freshwater water box.
-- **Life and links:** The agency names spoonbills and a breeding bluethroat, and says juvenile eels enter managed pools [K120]. It reports a restored connection between the Lanton stream and Arcachon Bay, not a journey from another proposed place.
-- **Verdict:** A promising tidal place, but the guide comparison and local species needs remain to be checked.
+- **Life and links:** The agency names spoonbills in winter and a breeding bluethroat, and says juvenile eels enter managed pools through the sluices [K120]. It reports a restored connection between the Lanton stream and Arcachon Bay, not a journey from another proposed place.
+- **Verdict:** A promising tidal place. Missing: measured results, and most of its species.
 
 ## Les Landes: Sore pine and birch trial
 
-- **Where and work:** INRAE describes a 2013 mixed plantation at Sore: 32 half-hectare plots, eight mixtures and four repetitions, with maritime pine and silver birch [K122]. In 2020, researchers sampled cones at Sore and a second trial. The proportion of seeds damaged by an invasive seed bug was lower in mixed plots than in pure pine plots at both sites [K125]. This is an experiment, not evidence that an entire production forest has been restored.
+- **Where and work:** Sore lies on the Petite Leyre, a branch of the Leyre. INRAE describes a 2013 mixed plantation at Sore: 32 half-hectare plots, eight mixtures and four repetitions, with maritime pine and silver birch [K122]. In 2020, researchers sampled cones at Sore and a second trial. The proportion of seeds damaged by an invasive seed bug was lower in mixed plots than in pure pine plots at both sites [K125]. This is an experiment, not evidence that an entire production forest has been restored.
 - **Land and choice:** Pine woods on sand; compare retaining pine with adding broadleaves. In the mixtures, aggregated pines suffered more damage than dispersed pines [K125]. A failed treatment at Sore: not found in the study.
 - **Changes and rule:** Planted woodland on sandy soil; whether it fits young or shady woods is not established by the sources. The trial was planted in 2013 and cone damage sampled in 2020, not a measured transition time between land types. A game representation of tree mixture and the seed bug would need design.
-- **Life and links:** The two named trees need checking against the French guide. Movement from this inland site to another proposed place: not found.
-- **Verdict:** Candidate with a measured treatment comparison; the local wildlife inventory remains to be checked.
+- **Life and links:** The two named trees need checking against the French guide. The official list of the protected Leyre valleys names brook lamprey, which is in the French guide, and the European pond turtle (search summary only: the page refused us). So the river joins Sore and Arcachon, but a recorded journey of an animal between them: not found.
+- **Verdict:** The best measured comparison of the five. Missing: the local wildlife, and a rule for mixed trees.
 
 ## Adour marshes: Saint-Vincent-de-Paul
 
@@ -37,11 +37,12 @@ For [task 59](../tasks.md#59-place-sheets-the-french-atlantic). These are real-s
 
 ## Basque Country: Rhune–Choldocogagna
 
-- **Where and work:** A 2022 Conservatoire d'espaces naturels Nouvelle-Aquitaine report follows managed heath plots in the French Basque mountains from 2017 to 2021 [K124]. On one plot at Rhune–Choldocogagna, gorse cover decreased after cutting and an accidental fire, but *Lithodora prostrata* was no longer detected and bare soil increased. The combined disturbances cannot be separated; this is a short-term observation, not proof of a permanent loss.
-- **Land and choice:** Heath under pastoral use. Cut gorse to reopen grazing, or retain more cover and protect sensitive plants. The report cautions that vegetation results alone do not measure effects on animals.
+- **Where and work:** Small rivers drain this massif to the sea or to the Bidassoa. One, the Untxin, rises on the north side of the Xoldokogaina hill ([Wikipedia](https://fr.wikipedia.org/wiki/Untxin)); which one drains the plots: not found. A 2022 report of the Conservatoire d'espaces naturels follows managed heath from 2017 to 2021 [K124]. On three plots gorse was cut in 2019, to give the animals more grass. An accidental fire came too.
+- **What happened:** Over the three plots, the report finds less gorse, but also more bare soil, fewer species, and *Lithodora prostrata*, a plant of note, reduced or gone. On the first plot the number of species fell from 17 to 11. There the two ways of measuring disagree: the cover of gorse went down, its share along the lines went up a little, and both were small. The authors conclude that **there was too little gorse here to need cutting** [K124, PDF pp. 107–108 and the summary of the three plots]. Fire and cutting cannot be told apart, and two years are short.
+- **Land and choice:** Heath under pastoral use. Cut gorse to reopen grazing, or first look whether there is enough of it to be worth the harm. The report cautions that vegetation results alone do not measure effects on animals.
 - **Changes and rule:** Heath is not a named land type in the current list. Surveys were in 2018 and 2020; cutting in 2019 and an accidental fire both affected the plots [K124]. The survey interval is not a recovery time. A grazing-and-heath response would need design and stronger animal evidence.
 - **Life and links:** The report names bracken, heather, grasses and *Lithodora prostrata* on the plot [K124]. It identifies the gorse only as *Ulex* sp.; the guide's *Ulex europaeus* cannot automatically be treated as the same species. A recorded animal journey to Tercis or another proposed site: not found.
-- **Verdict:** A useful real management trade-off, subject to a local species comparison and a checked river or bird connection.
+- **Verdict:** A rare thing, a treatment that did more harm than good because it was not needed. Missing: animals, and the land type heath.
 
 ## Connections and outstanding work
 
@@ -86,7 +87,7 @@ These are candidates for research, not approved additions or starting residents.
 
 **Saint-Vincent-de-Paul**, provisionally: it has a documented water-management choice and a fish already in the guide. It may reuse ideas from the freshwater water box, but needs a local inventory, measured fish outcomes and a design for seasonal gate management before it can be built. It resembles Graveyron in managing water; the distinction is a freshwater flood meadow and pike rather than a tidal salt marsh. Sore has a stronger controlled comparison, but its tree mixture and pest response would require more new data and design.
 
-Still needed: verify local fish and bird movements or remove unsupported map links; compare named local taxa against the French guide, including ten prioritized additions; complete all place-sheet fields, the corrected map and the next-place recommendation. Search results and inaccessible pages are leads, not evidence.
+**Gaps for later**: full species lists for each site, measured fish results at Saint-Vincent, and a recorded journey between any two of the places. K121 and K125 were read as summaries only.
 
 ## Passages checked
 

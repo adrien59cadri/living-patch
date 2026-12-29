@@ -142,6 +142,7 @@ Grades are explained in the [README](README.md). **Read** says what we based it 
 | K152 | Penn State Extension, [meadows and prairies instead of lawn](https://extension.psu.edu/meadows-and-prairies-wildlife-friendly-alternatives-to-lawn) | Advice for growers: buckwheat before sowing, mowing against weeds, three years to a full meadow. No measurements | C | Page |
 | K153 | Meiners, Pickett and Cadenasso 2002, [plants from elsewhere in old fields](https://doi.org/10.1034/j.1600-0587.2002.250209.x), New Jersey | 40 years of yearly records in fields left by farming | A | Abstract |
 | K154 | Pennypack Trust, [history of the preserve](https://pennypacktrust.org/about/land-protection/history/) | From 1988 on, a commitment to put more into deer management, with invasive plant control and replanting. No numbers or results | C | Full page |
+| K155 | Fish habitats of the [Mignonne, Camfrout and Faou rivers](https://bretagne-environnement.fr/sites/default/files/imports/documentation/biblio/volet_poisson_migrateur_bassin_mignonne_camfrout_faou.pdf), Brittany | Survey report. Lists the nine communes of the Mignonne basin | C | Sections on the basin |
 
 Wetland ratings of plants (`wetland_rating`) are the National Wetland Plant List's for the Eastern Mountains and Piedmont, read from [USDA PLANTS](https://plants.usda.gov/) in December 2026. 11 plants of the Eastern Pennsylvania guide have none.
 
