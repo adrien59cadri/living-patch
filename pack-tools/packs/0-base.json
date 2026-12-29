@@ -2484,6 +2484,10 @@
         "reptile_eastern-milksnake"
       ],
       "state": "published",
+      "on_map": {
+        "name": "Lower Pennypack",
+        "start": "flood"
+      },
       "map_spot": [
         1,
         1
@@ -4118,7 +4122,7 @@
         4
       ],
       "state": "idea",
-      "about": "Old woods with too many deer. Deal with the deer first, or plant first? Today this is one of the ways Pennypack can begin.",
+      "about": "Old woods with too many deer. Deal with the deer first, or plant first? Today this is one of the ways a long game in the Pennypack Creek valley can begin.",
       "real": {
         "facts": [
           "In the Pennypack Preserve, planted trees needed at least 25 years of care."

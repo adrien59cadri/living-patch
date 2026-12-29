@@ -1,6 +1,7 @@
 import type { Deck, Path, Species, Symbiosis } from '../types';
 import type { Way } from '../../../pack-tools/lib/vocabulary';
 import { longGameIn, wildGameIn } from './decks';
+import { asPlace } from './mapPlaces';
 import { countOf, isPlant, wayOf } from './ground';
 import { MOST_SEEDS, THRIVING_AT } from './numbers';
 import { canHelp } from './nursery';
@@ -37,10 +38,10 @@ export function patchOf(deck: Deck, { species, symbiosis }: Data, saved: LongGam
   return line ? { deck, board, state: stateAt(line) } : null;
 }
 
-/** Only Let them come contributes to the map. */
+/** Only Let them come contributes to the map. The place goes by its name there */
 export function patchesOf(deck: Deck, data: Data, read: (shelf: string) => LongGame | null): Patch[] {
   const patch = patchOf(deck, data, read(deck.id + '/wild'), true);
-  return patch ? [patch] : [];
+  return patch ? [{ ...patch, deck: asPlace(deck, patch.board.setting.id) }] : [];
 }
 
 /** The places this one is connected to, and how life gets there */

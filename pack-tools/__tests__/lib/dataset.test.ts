@@ -101,6 +101,15 @@ describe('decks', () => {
     expect(errors({ changes: ['mown'] })).toContain('not what it begins as');
     expect(errors({ begins_as: 'pond', wood: 'mixed' })).toContain('never becomes one');
   });
+  it('have one start on one land on the map, where they say so', () => {
+    const deck = (start: object, on_map: string) => DeckSchema.parse({ id: 'park', name: 'Park', near: 'town', region: 'france', about: 'a', source: 'https://example.com', checked: '2026-01-01',
+      lands: [{ land: 'woods', setbacks: ['blight'] }, { land: 'creek', setbacks: ['flood'] }], species: ['bird_a'], map_spot: [0, 0], state: 'published',
+      starts: [{ id: 'flood', name: 'F', icon: 'f', about: 'a', source: 'https://example.com', job: 'j', goal: 'bank', species: ['bird_a'], ...start }], on_map: { name: 'Lower park', start: on_map } });
+    const errors = (...of: Parameters<typeof deck>) => errorsOf([a, b], [pack('p', 'france', ['bird_a', 'bird_b'], [deck(...of)])]).filter(e => e.includes('on the map')).join();
+    expect(errors({ land: 'creek' }, 'flood')).toBe('');
+    expect(errors({ land: 'creek' }, 'deer')).toContain('not one of its starts');
+    expect(errors({}, 'flood')).toContain('must name one land');
+  });
   it('requires a publication state and a note for unfinished decks', () => {
     const deck = { id: 'park', name: 'Park', near: 'town', region: 'france', about: 'a', source: 'https://example.com', checked: '2026-01-01',
       lands: [{ land: 'woods', setbacks: ['blight'] }], species: ['bird_a'], map_spot: [0, 0] };

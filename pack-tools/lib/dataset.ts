@@ -211,6 +211,11 @@ export function checkDataset(taxa: Taxon[], packs: Pack[], interactions: Interac
         if (lands.length !== 1) errors.push(`${what}: must be on exactly one land of the deck`);
         if (start.setback && !lands.some(l => l.setbacks.includes(start.setback!))) errors.push(`${what}: ${start.setback} is not a setback of its land`);
       }
+      if (deck.on_map) {
+        const start = deck.starts?.find(s => s.id === deck.on_map!.start);
+        if (!start) errors.push(`${at}: on the map it begins with ${deck.on_map.start}, which is not one of its starts`);
+        else if (!start.land && deck.lands.length > 1) errors.push(`${at}: its start on the map must name one land`);
+      }
       if (deck.settlement) {
         const { species, plankton } = deck.settlement;
         if (!deck.begins_with?.species.includes(species) || !plankton[species]) errors.push(`${at}: settlement species needs a starting population and plankton evidence`);

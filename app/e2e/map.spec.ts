@@ -9,9 +9,9 @@ const GAMES = { 'meadow/wild': { game: { seed: 'long-abcde', rules: 24, moves: [
 test('the map shows what can cross between two places', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto('/#/play/world/northeast_pa');
-  await page.getByRole('button', { name: 'What can cross between Pennypack Creek valley and Tinicum Marsh' }).click();
-  const between = page.getByRole('region', { name: 'Between Pennypack Creek valley and Tinicum Marsh' });
-  await expect(between).toContainText('Pennypack Creek valley → Tinicum Marsh');
+  await page.getByRole('button', { name: 'What can cross between Lower Pennypack and Tinicum Marsh' }).click();
+  const between = page.getByRole('region', { name: 'Between Lower Pennypack and Tinicum Marsh' });
+  await expect(between).toContainText('Lower Pennypack → Tinicum Marsh');
   await between.getByText(/\d+ species could cross/).click();
   await expect(between.getByRole('paragraph').filter({ hasText: /^Birds:/ })).toContainText('Red-winged Blackbird');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
@@ -86,8 +86,8 @@ test('the map says what to learn first, and a corridor takes the road out of the
   const tree = page.getByRole('region', { name: 'Tech tree' });
   await expect(tree.getByRole('button', { name: /: locked$/ })).toHaveCount(3);
   await tree.getByRole('button', { name: /^Open streams/ }).click();
-  await expect(tree.getByText(/Only from Pennypack Creek valley/)).toBeVisible();
-  const sign = page.getByRole('button', { name: /^What can cross between Meadow and Pennypack/ });
+  await expect(tree.getByText(/Only from Lower Pennypack/)).toBeVisible();
+  const sign = page.getByRole('button', { name: /^What can cross between Meadow and Lower Pennypack/ });
   await expect(sign).toHaveAccessibleName(/road in the way/);
   await sign.click();
   await expect(page.getByText('A road is in the way.')).toBeVisible();
@@ -135,7 +135,7 @@ test('a map patch starts without a question when no neighbor can help, or with t
   await page.getByRole('button', { name: 'New game' }).click();
   await expect(page.getByRole('button', { name: /New patch/ })).toHaveCount(0);
   await expect(page.getByRole('radio', { name: 'The usual start' })).toHaveCount(0);
-  await expect(page.getByText(/Your Pennypack Creek valley can help/)).toBeVisible();
+  await expect(page.getByText(/Your Pennypack Creek valley \(woods\) can help/)).toBeVisible();
   await page.getByRole('button', { name: /Start next to your Pennypack/ }).click();
   expect((await page.evaluate(() => JSON.parse(localStorage.getItem('living-patch-game-long-v1')!)['meadow/wild'].game)).help.place).toBe('pennypack');
   await page.goto('/#/play/world/northeast_pa');
@@ -220,11 +220,29 @@ test('single patches retain their starts, and an existing map start continues', 
   await expect(page.getByText('Chapter 1: Too many deer')).toBeVisible();
 });
 
+test('a new game on the map begins at the creek, and an older one keeps its land', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
+  await page.goto('/#/play/world/northeast_pa');
+  await page.getByRole('button', { name: /^Lower Pennypack/ }).click();
+  await expect(page.getByRole('heading', { name: 'Lower Pennypack', level: 1 })).toBeVisible();
+  await expect(page.getByText('Chapter 1: After a flood')).toBeVisible();
+  await page.getByRole('button', { name: 'New game' }).click();
+  await page.getByRole('button', { name: /New patch/ }).click();
+  await expect(page.getByText('Chapter 1: After a flood')).toBeVisible();
+  await page.evaluate(games => localStorage.setItem('living-patch-game-long-v1', games), JSON.stringify(helper));
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Pennypack Creek valley (woods)', level: 1 })).toBeVisible();
+  await page.goto('/#/play/world/northeast_pa');
+  await expect(page.getByRole('button', { name: /^Pennypack Creek valley \(woods\)/ })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+});
+
 test('a map begins with a few places, and what is done in one opens others', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
   await page.goto('/#/play/world/northeast_pa');
-  await expect(page.getByText(/Pick where to begin: Pennypack Creek valley, Beaver pond or Meadow/)).toBeVisible();
+  await expect(page.getByText(/Pick where to begin: Lower Pennypack, Beaver pond or Meadow/)).toBeVisible();
   await page.getByRole('button', { name: /^Tinicum Marsh/ }).click();
   const marsh = page.getByRole('region', { name: 'Tinicum Marsh', exact: true });
   await expect(marsh).toBeInViewport();
