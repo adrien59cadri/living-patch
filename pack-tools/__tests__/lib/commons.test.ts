@@ -1,0 +1,50 @@
+import { describe, expect, it, vi } from 'vitest';
+import { commonsPhoto, fetchCommonsPhoto } from '../../lib/commons.js';
+import { RequestClient } from '../../lib/request.js';
+
+const answer = {
+  query: { pages: [{
+    title: 'File:Example.jpg',
+    imageinfo: [{
+      url: 'https://upload.wikimedia.org/original.jpg?tracking=1',
+      thumburl: 'https://upload.wikimedia.org/thumb.jpg?tracking=1',
+      descriptionurl: 'https://commons.wikimedia.org/wiki/File:Example.jpg',
+      extmetadata: {
+        Artist: { value: '<a href="/wiki/User:Example">A &amp; B</a>' },
+        LicenseShortName: { value: 'CC BY-SA 4.0' },
+        LicenseUrl: { value: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+        Attribution: { value: 'Credit <b>A &amp; B</b>' },
+      },
+    }],
+  }] },
+};
+
+describe('Commons photo metadata', () => {
+  it('uses the API author, license, source page and explicit attribution', () => {
+    expect(commonsPhoto(answer)).toEqual({
+      url: 'https://upload.wikimedia.org/thumb.jpg',
+      source_url: 'https://commons.wikimedia.org/wiki/File:Example.jpg',
+      author: 'A & B',
+      license: 'CC BY-SA 4.0',
+      license_url: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      attribution: 'Credit A & B',
+    });
+  });
+
+  it('keeps absent authors and license links visible instead of guessing', () => {
+    const data = structuredClone(answer);
+    data.query.pages[0].imageinfo[0].extmetadata.Artist.value = 'Unknown';
+    data.query.pages[0].imageinfo[0].extmetadata.LicenseUrl.value = '';
+    expect(commonsPhoto(data)).toMatchObject({ author: null, license_url: null });
+    expect(commonsPhoto({ query: { pages: [{ title: 'File:Missing.jpg', missing: true }] } })).toBeNull();
+    expect(() => commonsPhoto({ error: { code: 'blocked' } })).toThrow();
+  });
+
+  it('asks Commons for the selected file and surfaces a refusal', async () => {
+    const client = new RequestClient();
+    const fetch = vi.spyOn(client, 'fetch').mockResolvedValue(new Response('', { status: 403 }));
+    await expect(fetchCommonsPhoto('/wiki/File:Oak%20tree.jpg', client)).rejects.toThrow('403');
+    expect(String(fetch.mock.calls[0][0])).toContain('Oak+tree.jpg');
+    await expect(fetchCommonsPhoto('/wiki/Oak', client)).rejects.toThrow('Not a Wikimedia file page');
+  });
+});

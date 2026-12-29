@@ -1,0 +1,66 @@
+import { load } from 'cheerio';
+import { z } from 'zod';
+import { RequestClient } from './request.js';
+
+const Field = z.object({ value: z.union([z.string(), z.number()]) });
+const ResponseSchema = z.object({
+  query: z.object({
+    pages: z.array(z.object({
+      title: z.string(),
+      missing: z.boolean().optional(),
+      imageinfo: z.array(z.object({
+        url: z.string().url(),
+        thumburl: z.string().url().optional(),
+        descriptionurl: z.string().url(),
+        extmetadata: z.record(Field).optional(),
+      })).optional(),
+    })),
+  }),
+});
+
+export type CommonsPhoto = {
+  url: string;
+  source_url: string;
+  author: string | null;
+  license: string | null;
+  license_url: string | null;
+  attribution: string | null;
+};
+
+function text(value: string | number | undefined): string | null {
+  if (value === undefined) return null;
+  return load(String(value)).text().replace(/\s+/g, ' ').trim() || null;
+}
+
+export function commonsPhoto(answer: unknown): CommonsPhoto | null {
+  const parsed = ResponseSchema.parse(answer);
+  if (parsed.query.pages.length !== 1) throw new Error('Commons returned an unexpected number of file pages');
+  const page = parsed.query.pages[0];
+  if (page.missing) return null;
+  const image = page.imageinfo?.[0];
+  if (!image) throw new Error(`Commons returned no image information for ${page.title}`);
+  const data = image.extmetadata ?? {};
+  const artist = text(data.Artist?.value);
+  const author = artist && !/^(?:unknown|anonymous|photographer|no machine-readable author)/i.test(artist) ? artist : null;
+  return {
+    url: (image.thumburl ?? image.url).split('?')[0],
+    source_url: image.descriptionurl,
+    author,
+    license: text(data.LicenseShortName?.value),
+    license_url: text(data.LicenseUrl?.value),
+    attribution: text(data.Attribution?.value),
+  };
+}
+
+export async function fetchCommonsPhoto(fileLink: string, client: RequestClient): Promise<CommonsPhoto | null> {
+  const file = new URL(fileLink, 'https://en.wikipedia.org');
+  const title = decodeURIComponent(file.pathname.split('/').pop() ?? '').replace(/_/g, ' ');
+  if (!/^File:.+/i.test(title)) throw new Error(`Not a Wikimedia file page: ${fileLink}`);
+  const query = new URLSearchParams({
+    action: 'query', format: 'json', formatversion: '2', redirects: '1', prop: 'imageinfo',
+    iiprop: 'url|extmetadata', iiurlwidth: '960', titles: title,
+  });
+  const response = await client.fetch(`https://commons.wikimedia.org/w/api.php?${query}`);
+  if (!response.ok) throw new Error(`Commons answered ${response.status} for ${title}`);
+  return commonsPhoto(await response.json());
+}
