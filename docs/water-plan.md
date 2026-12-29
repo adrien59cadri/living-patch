@@ -1,6 +1,6 @@
 # Water in every patch
 
-**Approved for [task 35](tasks.md#35-water-in-every-patch), with the [changes below](#changes-from-the-review).** Start with **new Long and Let them come games** under a new rules number. Leave daily games alone until both modes have been played. Replay every earlier save with its original rules, including the weather trial. Retire the trial switch for new starts. The [earlier pond experiments](#water-at-the-beaver-pond) below explain the trade-offs. The separate overflow pond stays deferred.
+**Built in [#194](https://github.com/adrien59cadri/living-patch/pull/194), with the [changes below](#changes-from-the-review).** Start with **new Long and Let them come games** under a new rules number. Leave daily games alone until both modes have been played. Replay every earlier save with its original rules, including the weather trial. Retire the trial switch for new starts. The [earlier pond experiments](#water-at-the-beaver-pond) below explain the trade-offs. The separate overflow pond stays deferred.
 
 ## Changes from the review
 
