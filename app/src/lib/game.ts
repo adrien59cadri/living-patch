@@ -1,3 +1,4 @@
+import { initialSettlement, advanceColony, settlementBonus, settlementChapters, settlementPrice, tend, type Settlement } from './settlement';
 import { playable, LONG_RULES } from './rules';
 export { LONG_RULES, OLDEST_RULES } from './rules';
 import { initialStore, profiles, waterStep, skyAt, prepareDam, work, type Store } from './waterBudget';
@@ -252,7 +253,9 @@ export interface Link {
 }
 
 /** Everything about one puzzle that does not change during play. */
+
 export interface Board {
+  settlement?: Deck['settlement'];
   seed: string;
   /** The kind of land the patch is on */
   setting: Setting;
@@ -347,6 +350,7 @@ export interface Invader {
 }
 
 export interface GameState {
+  settlement?: Settlement;
   /** Turns already played */
   turn: number;
   /** What there is to spend on new species */
@@ -457,6 +461,7 @@ export { dailySeed, seededRandom } from './random';
 export type Move =
   // `open` names the place at the other end of a blocked stream, the others a species
   | { type: 'add' | 'pull' | 'fence' | 'box' | 'seed' | 'raise' | 'open' | 'ladder' | 'corridor' | 'event'; id: string }
+  | { type: 'shell' | 'stock' | 'survey' }
   | { type: 'stepBack' | 'swap' | 'cull' | 'wall' | 'hunt' | 'volunteer' | 'protect' | 'dam' | 'drain' | 'build' | 'mend' | 'outlet' | 'close' | 'pond' | 'crew' | 'deer_fence' | 'nursery' | 'wish' | 'goOn' | 'end' | 'mow' | 'mow_part' | 'mow_plan' | 'girdle' | 'fell' | 'gap_plan' | 'share' };
 
 export interface Loss {
@@ -467,6 +472,7 @@ export interface Loss {
 }
 
 export interface Score {
+  settlement?: number;
   total: number;
   species: number;
   /** Points for each species' step in its food chain */
@@ -567,7 +573,7 @@ function wishFor(day: number | null, random: () => number, deck: string[], depth
 
 /** What a deck decides about its games. Everything else is the same for all. */
 export type Neighbor = NonNullable<Deck['neighbors']>[number];
-export type DeckRules = Pick<Deck, 'region' | 'lands' | 'grazer' | 'grazing' | 'neighbors' | 'begins_with' | 'opens' | 'roads'> & { help?: Help; start?: Start };
+export type DeckRules = Pick<Deck, 'settlement' | 'region' | 'lands' | 'grazer' | 'grazing' | 'neighbors' | 'begins_with' | 'opens' | 'roads'> & { help?: Help; start?: Start };
 /** What another patch of the player and the opened streams give a new game. Without a patch, `place` and `name` are empty. Kept with that game, so changing the other patch later can't change it */
 export interface Help {
   /** The deck it was played with, and its name */
@@ -598,7 +604,7 @@ export const LADDER_COST = 10;
 export const CORRIDOR_COST = 25;
 
 /** The full local web before habitat and random card selection. Shared with deck inspection. */
-export function deckWeb(local: Species[], allSymbiosis: Symbiosis[], grazer?: string) {
+export function deckWeb(local: Species[], allSymbiosis: Symbiosis[], grazer?: string, settlement?: Deck['settlement']) {
   const byId = new Map(local.map(s => [s.id, s]));
   // A link to a group ("Milkweeds") is a link to each member.
   const symbiosis = allSymbiosis.map(sym => ({
@@ -615,7 +621,9 @@ export function deckWeb(local: Species[], allSymbiosis: Symbiosis[], grazer?: st
   for (const s of available) {
     if (PLANT_FORMS.has(s.form)) continue;
     const own = collectNeeds(s.id, symbiosis);
-    if (own.length > 0) needs.set(s.id, own);
+    // Plankton renews with the tide. It is not a card or a counted species.
+    if (settlement?.plankton[s.id]) needs.set(s.id, own.filter(n => n.kind !== 'food'));
+    else if (own.length > 0) needs.set(s.id, own);
   }
 
   // How many steps above the plants each animal sits. Animals that can never be fed get no depth.
@@ -647,7 +655,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   const local = allSpecies
     .filter(s => (s.occurrences ?? []).some(o => o.region === region) || s.region === region)
     .sort((a, b) => (a.id < b.id ? -1 : 1));
-  const { byId, symbiosis, available, plants, needs, depth } = deckWeb(local, allSymbiosis, grazer);
+  const { byId, symbiosis, available, plants, needs, depth } = deckWeb(local, allSymbiosis, grazer, rules.settlement);
   const isFamiliar = (id: string) => byId.get(id)?.familiarity === 'familiar';
   const isDiscovery = (id: string) => byId.get(id)?.familiarity === 'discovery';
   const damagedByDeer = (id: string) => !!grazer && !!byId.get(id)?.deer_damage;
@@ -890,9 +898,9 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     }
     return coming;
   };
-  const pondLife = isLong && !isBehindDam && !isField && !isShady && !isHedged ? waitingFor(livesInPond) : [];
+  const pondLife = isLong && !rules.settlement && !isBehindDam && !isField && !isShady && !isHedged ? waitingFor(livesInPond) : [];
   // A tidal marsh has no creek to dam
-  const canDam = isLong && land !== 'marsh' && !isBehindDam && !isField && !isShady && !isHedged;
+  const canDam = isLong && !rules.settlement && land !== 'marsh' && !isBehindDam && !isField && !isShady && !isHedged;
   const wetLife = canDam ? waitingFor(likesWetGround) : [];
   // Enough to choose from for a living bank, which the second chapter asks for
   const holdsBank = (id: string) => !!byId.get(id)!.holds_banks;
@@ -928,7 +936,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   for (const [hunter, prey] of eats) for (const p of prey) if (needs.has(p)) hunters.set(p, [...(hunters.get(p) ?? []), hunter]);
 
   // Every link is worked out by now, so what waits for a later chapter is only a matter of when it is dealt
-  const split = isLong ? chaptersOf({
+  const split = rules.settlement ? { deck, chapters: settlementChapters(), waterLife: [], topHunters: [] } : isLong ? chaptersOf({
     setting, speciesById: byId, needs, eats, hunters, start, comers, hasNeighbors: nextDoor.length > 0 && comers.length > 0, deck, pondLife, wetLife, spareBank,
     pestEaters: coming.flatMap(i => (i.pest ? [i.pest.eatenBy] : [])), skipsWater: isBehindDam || isField || isShady || isHedged || land === 'marsh',
     hasGrazer: !!grazer,
@@ -941,6 +949,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   return {
     seed,
     setting,
+    ...(rules.settlement && { settlement: rules.settlement }),
     ...(isBehindDam && { startWater: water }),
     ...(isField && { startWoody: woody }),
     ...(isShady && { startLight: DEEP_SHADE }),
@@ -990,6 +999,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
 export function startGame(board: Board): GameState {
   const empty: GameState = {
     turn: 0,
+    ...(board.settlement && { settlement: initialSettlement() }),
     ...(board.isLong && { store: initialStore(profiles[board.setting.id], board.startWater) }),
     ...(board.startWater !== undefined && { water: board.startWater }),
     ...(board.startWoody !== undefined && { woody: board.startWoody }),
@@ -1252,6 +1262,7 @@ export function roomFor(board: Board, state: Pick<GameState, 'patch' | 'count' |
 
 /** How many there are of all that an animal can eat here */
 export function foodFor(board: Board, state: Pick<GameState, 'patch' | 'count' | 'growing'>, id: string): number {
+  if (board.settlement?.plankton[id]) return ROOM * FOOD_EACH;
   const here = grownOf(state);
   const foods = new Set(board.needs.get(id)!.filter(n => n.kind === 'food').flatMap(n => n.providers).filter(p => p !== id && here.includes(p)));
   return [...foods].reduce((sum, p) => sum + countOf(board, state, p), 0);
@@ -1262,6 +1273,7 @@ export function foodFor(board: Board, state: Pick<GameState, 'patch' | 'count' |
  * room fills up. With more than there is room for, half of those too many are lost.
  */
 export function birthsOf(board: Board, state: Pick<GameState, 'patch' | 'count' | 'long' | 'water' | 'woody' | 'light' | 'growing'>, id: string): number {
+  if (board.settlement?.species === id) return 0;
   if (state.growing?.[id]) return 0;
   const have = countOf(board, state, id);
   if (isUnhunted(board, state.patch, id)) {
@@ -1578,7 +1590,7 @@ export const isThriving = (board: Board, state: Pick<GameState, 'patch' | 'count
   board.needs.has(id) && countOf(board, state, id) >= THRIVING_AT && !isUnhunted(board, state.patch, id);
 
 /** The score of a patch by itself, or of a whole game with what else counts. */
-export function scoreOf(board: Board, patch: string[], { held = false, wished = false, cover = {}, count = {} }: Partial<Pick<GameState, 'held' | 'wished' | 'cover' | 'count'>> = {}): Score {
+export function scoreOf(board: Board, patch: string[], { settlement, held = false, wished = false, cover = {}, count = {} }: Partial<Pick<GameState, 'settlement' | 'held' | 'wished' | 'cover' | 'count'>> = {}): Score {
   const here = new Set(patch);
   let links = 0;
   const linksEach = new Map<string, number>();
@@ -1594,8 +1606,8 @@ export function scoreOf(board: Board, patch: string[], { held = false, wished = 
   const chain = [...chainSteps(board, patch).values()].reduce((sum, step) => sum + STEP_POINTS[step], 0);
   const thriving = patch.filter(id => isThriving(board, { patch, count }, id)).length;
   const spread = Object.values(cover).reduce((sum, c) => sum + c, 0);
-  const total = chain + links + pillars * PILLAR_BONUS + threatened * THREATENED_BONUS + thriving * THRIVING_BONUS + (held ? HELD_BONUS : 0) + (wished ? WISH_BONUS : 0) - spread * COVER_POINTS;
-  return { species: patch.length, chain, links, pillars, threatened, thriving, held, wished, cover: spread, total };
+  const total = settlementBonus(settlement) + chain + links + pillars * PILLAR_BONUS + threatened * THREATENED_BONUS + thriving * THRIVING_BONUS + (held ? HELD_BONUS : 0) + (wished ? WISH_BONUS : 0) - spread * COVER_POINTS;
+  return { ...(settlement && { settlement: settlementBonus(settlement) }), species: patch.length, chain, links, pillars, threatened, thriving, held, wished, cover: spread, total };
 }
 
 /** The wish of this patch in words, and how it is going. */
@@ -1696,6 +1708,7 @@ export const herdAction = (type: string) => ['cull', 'wall', 'hunt', 'fence', 'd
 export function priceOf(board: Board, state: GameState, move: Move): number | null {
   if (!board.grazer && (herdAction(move.type) || (move.type === 'event' && ['hunters', 'deer_came'].includes(move.id)))) return null;
   switch (move.type) {
+    case 'shell': case 'stock': case 'survey': return settlementPrice(state.settlement, move.type);
     case 'add': return state.row.includes(move.id) && canLive(board, state, move.id) ? costOf(board, state, move.id).total : null;
     case 'pull': return state.cover[move.id] > 0 && !board.invaders.find(i => i.species.id === move.id)?.pest ? pullCost(state.cover[move.id]) : null;
     case 'fence': return state.patch.includes(move.id) && board.browsed.has(move.id) && !state.fenced.includes(move.id) ? FENCE_COST : null;
@@ -1711,7 +1724,7 @@ export function priceOf(board: Board, state: GameState, move: Move): number | nu
     case 'hunt': return !state.isHunted && (state.long?.chapter !== 1 || board.animalsCome) ? HUNT_COST : null;
     case 'stepBack': return board.valleyTrial && (state.long?.chapter ?? 0) > 4 && state.volunteers > 0
       && (state.long?.retreat?.paid ?? 0) < PAYMENTS && state.long?.retreat?.paidAt !== state.turn ? PAYMENT : null;
-    case 'crew': return !state.long?.retreat && (state.long?.chapter ?? 1) > 1 && !state.long!.hasCrew ? CREW_COST : null;
+    case 'crew': return !board.settlement && !state.long?.retreat && (state.long?.chapter ?? 1) > 1 && !state.long!.hasCrew ? CREW_COST : null;
     case 'deer_fence': return board.chapters && state.long!.chapter! > 2 && !state.long!.hasDeerFence ? DEER_FENCE_COST : null;
     case 'nursery': return board.chapters && state.long!.chapter! > 2 && !state.long!.hasNursery ? NURSERY_COST : null;
     case 'raise': return state.long?.hasNursery && (move.id === RAISE_SCARCEST ? state.long.raises !== undefined : move.id !== state.long.raises && raisable(board, state).includes(move.id)) ? 0 : null;
@@ -1832,7 +1845,10 @@ function removeFrom(board: Board, state: GameState, hit: { id: string; reason: s
   }
   const count = Object.fromEntries(Object.entries(state.count).filter(([id]) => patch.includes(id)));
   // In a long game they may come back one day. What comes by itself never turns into a card
-  const deck = state.long ? [...state.deck, ...state.patch.filter(id => !patch.includes(id) && !board.comers?.includes(id))] : state.deck;
+  const deck = state.long ? [...state.deck, ...state.patch.filter(id => !patch.includes(id) && id !== board.settlement?.species && !board.comers?.includes(id))] : state.deck;
+  if (state.settlement && board.settlement && !patch.includes(board.settlement.species)) {
+    state = { ...state, settlement: { ...state.settlement, grown: 0, wild: 0, brought: 0, independent: 0, evidence: 0 } };
+  }
   return { ...state, patch, lost, count, deck, fenced: state.fenced.filter(id => patch.includes(id)) };
 }
 
@@ -1956,6 +1972,13 @@ function playMove(board: Board, state: GameState, move: Move): GameState {
   }
   const next: GameState = { ...state, news: [], effort: state.effort - priceOf(board, state, move)! };
   switch (move.type) {
+    case 'shell': case 'stock': case 'survey': {
+      const settlement = tend(state.settlement!, move.type);
+      const id = board.settlement!.species;
+      const count = { ...state.count, [id]: settlement.grown + settlement.brought + settlement.wild };
+      const patch = count[id] && !state.patch.includes(id) ? [...state.patch, id] : state.patch;
+      return { ...next, patch, settlement, count };
+    }
     case 'add': {
       next.patch = [...state.patch, move.id];
       if (state.long) next.long = { ...state.long, hasAdded: true, ...(board.isSlow && { added: (state.long.added ?? 0) + 1 }) };
@@ -2222,6 +2245,20 @@ function endTurn(board: Board, state: GameState): GameState {
   const flow = forecastWater(board, state);
   if (flow) next.store = flow.next;
   next = raise(board, feed(board, breed(board, next)));
+  if (board.settlement && state.settlement) {
+    const id = board.settlement.species;
+    const poor = state.long!.strikes === next.turn && setbackOf(board, state).setback.id === 'poor_settlement';
+    const colony = advanceColony(state.settlement, next.count[id] ?? 0, board.seed, next.turn, poor);
+    next.settlement = colony;
+    const total = colony.grown + colony.wild;
+    if (total) {
+      next.count[id] = total;
+      if (!next.patch.includes(id)) next.patch = [...next.patch, id];
+    } else if (next.patch.includes(id)) {
+      next = removeFrom(board, next, [{ id, reason: 'the last survivors died before new young settled' }]);
+    }
+    next.news.push(colony.wild ? colony.wild + ' wild young settled on shell.' : 'No new wild settlers.');
+  }
 
   // Light helps weeds too. Pests are counted below
   const spreads = state.light === GAPS ? 2 : 1;
@@ -2290,7 +2327,9 @@ function endTurn(board: Board, state: GameState): GameState {
     next.news = [...next.news, setback.id === 'drought' ? 'Your hedges kept water in the soil on the first dry turn.' : 'Your hedges held back the soil, so the stream stayed clear.'];
   }
   const waterEvent = flow && ['dam_break', 'dry_year', 'drought', 'flood'].includes(setback.id);
-  if (next.turn === strikes && waterEvent) {
+  if (next.turn === strikes && setback.id === 'poor_settlement') {
+    next.news = [...next.news, 'No wild young settled this turn.'];
+  } else if (next.turn === strikes && waterEvent) {
     if (setback.id === 'flood' && flow.spill >= 2 && !next.isProtected && !hasLivingBank(board, next.patch)) {
       next = driveOut(board, next, setback);
       next = removeFrom(board, next, plantsAtRisk(board, next.patch, setback).map(id => ({ id, reason: setback.took })));

@@ -77,6 +77,7 @@ export function ScoreTable({ board, state, goal }: { board: Board; state: GameSt
     links: 'Links',
     pillars: 'Pillars of the patch',
     threatened: 'Threatened species',
+    settlement: 'Repeated settlement without deliveries',
     thriving: 'Thriving animals',
     cover: 'Invasive species',
     wish: isOver(state) ? 'Wish' : 'Wish, at the end',

@@ -8,7 +8,7 @@ export const skies: Record<string, [string, string, string]> = {
   wet: ['Rain', '#0369a1', '🌧️'], steady: ['Steady', '#57534e', '🌤️'], dry: ['Dry', '#92400e', '☀️'],
 };
 export const stores = {
-  woods: 'Root zone', shady_woods: 'Deep soil', meadow: 'Shallow soil', old_field: 'Shallow soil',
+  intertidal: 'Reef tide', woods: 'Root zone', shady_woods: 'Deep soil', meadow: 'Shallow soil', old_field: 'Shallow soil',
   creek: 'Banks', hedgerows: 'Banks and roots', marsh: 'Tidal marsh', beaver_pond: 'Basin',
 } satisfies Record<Board['setting']['id'], string>;
 

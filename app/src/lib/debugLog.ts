@@ -15,7 +15,7 @@ const encode = ({ moves, ...rest }: GameCode) => JSON.stringify({ ...rest, rules
 
 /** One letter for each move. A species follows as its place among those it could be, so two letters are enough */
 const LETTERS: Record<Move['type'], string> = {
-  stepBack: 'V', add: 'a', pull: 'p', fence: 'f', box: 'b', swap: 's', cull: 'c', wall: 'w', hunt: 'h', volunteer: 'v', protect: 'r', dam: 'd', mend: 'M', build: 'B', outlet: 'U', close: 'F', drain: 'n', pond: 'o', crew: 't', deer_fence: 'x', nursery: 'y', raise: 'q', wish: 'i', goOn: 'g', end: 'e', seed: 'j', mow: 'm', mow_part: 'l', mow_plan: 'k', girdle: 'u', fell: 'z', gap_plan: 'G', share: 'S', open: 'O', ladder: 'L', corridor: 'C', event: 'E',
+  shell: 'H', stock: 'T', survey: 'R', stepBack: 'V', add: 'a', pull: 'p', fence: 'f', box: 'b', swap: 's', cull: 'c', wall: 'w', hunt: 'h', volunteer: 'v', protect: 'r', dam: 'd', mend: 'M', build: 'B', outlet: 'U', close: 'F', drain: 'n', pond: 'o', crew: 't', deer_fence: 'x', nursery: 'y', raise: 'q', wish: 'i', goOn: 'g', end: 'e', seed: 'j', mow: 'm', mow_part: 'l', mow_plan: 'k', girdle: 'u', fell: 'z', gap_plan: 'G', share: 'S', open: 'O', ladder: 'L', corridor: 'C', event: 'E',
 };
 const SHORT_MARK = 'Short code: ';
 /** The species a move can be about, always in the same order at that point of the game */

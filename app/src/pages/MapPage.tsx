@@ -1,6 +1,5 @@
-import { TrialButton } from '../components/game/TrialButton';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { usePlaces } from '../hooks/usePlaces';
 import { usePacksStore } from '../stores/packs';
 import { getCommonName } from '../lib/labels';
@@ -118,16 +117,18 @@ function Road({ what, isJoined, a, b, walkers }: { what: string; isJoined: boole
 /** Every place to play, drawn like a metro map. What is done in one opens others (opening.ts) */
 export default function MapPage({ legacy = false }: { legacy?: boolean }) {
   const { species, symbiosis, decks, paths: drawn, lines: allLines, planned: allPlanned, speciesById } = usePlaces();
-  const { togglePack, loadingPackIds } = usePacksStore();
+  const { togglePack, loadingPackIds, enabledPackIds } = usePacksStore();
   const navigate = useNavigate();
   const { region: shown } = useParams();
-  const [picked, setPicked] = useState(readPlace);
+  const [query] = useSearchParams();
+  const requested = query.get('place');
+  const [picked, setPicked] = useState(() => requested ?? readPlace());
   const transferred = useRef(false);
   const [cleared, setCleared] = useState(0);
   // Counts the taps on a place where there is something to choose, to bring that choice into view
   const [asked, setAsked] = useState(0);
   // A place that can't be played yet, to read about
-  const [idea, setIdea] = useState<string | null>(null);
+  const [idea, setIdea] = useState<string | null>(requested === 'oyster_reef' ? 'Oyster reef' : null);
   // How a new game begins there. Another place starts with the usual one again
   const [begins, setBegins] = useState<Start | null>(null);
   const choice = useRef<HTMLElement>(null);
@@ -137,7 +138,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
   const opened = openedStreams();
   const ladders = builtLadders();
   const corridors = madeCorridors();
-  const { preferences } = useUserPreferences();
+  const { preferences, setPreferences } = useUserPreferences();
   const paths = pathsNow(drawn, opened, corridors);
   // The way between two places that was tapped, to see what can cross
   const [tapped, setWay] = useState<string | null>(null);
@@ -387,8 +388,13 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
         <section aria-label={about.name} className="space-y-1 rounded-lg border border-dashed border-stone-400 bg-white p-4">
           <h2 className="text-lg font-semibold text-stone-900">{about.icon} {about.name}</h2>
           {about.name === 'Oyster reef' && place.region === 'northeast_pa' ? <>
-            <p>The full map place is a future idea. Play a three-minute trial on two reefs now.</p>
-            <TrialButton trial="betaReef" to="/play/reef" label={preferences.betaReef ? 'Play Two reefs, one boat' : 'Turn it on and play'} />
+            <p>This patch uses the Maryland to Maine guide. Adding it also shows places in development.</p>
+            <button className={ACTION_STYLE} disabled={loadingPackIds.includes('maryland-to-maine')} onClick={async () => {
+              setPreferences({ ...preferences, showDevelopment: true });
+              if (!enabledPackIds.includes('maryland-to-maine')) await togglePack('maryland-to-maine');
+              setPicked('oyster_reef');
+              setAsked(n => n + 1);
+            }}>Show Oyster reef on the map</button>
           </> : <p className="font-medium">💡 An idea for the future. You can’t play here yet.</p>}
           <p>{about.about}</p>
           {about.real && <p><Link to={realPlace(about.name)} className="inline-block py-1 font-medium text-emerald-700 underline">🌍 Learn more about the real place</Link></p>}

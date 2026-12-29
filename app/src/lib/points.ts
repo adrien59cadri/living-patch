@@ -30,7 +30,9 @@ export interface Marks {
 
 const mark = (on: string, species: string[] = [on], links: [string, string][] = []): Marks => ({ on, species, links });
 
-type Patch = Pick<GameState, 'patch' | 'held' | 'wished' | 'cover'> & Partial<Pick<GameState, 'regrowing' | 'count'>>;
+import { settlementBonus } from './settlement';
+
+type Patch = Pick<GameState, 'settlement' | 'patch' | 'held' | 'wished' | 'cover'> & Partial<Pick<GameState, 'regrowing' | 'count'>>;
 
 /** "Cattail, Muskrat and 2 more" */
 export function listed(names: string[], most = 3, last = 'and'): string {
@@ -48,6 +50,8 @@ const linksIn = (board: Board, patch: string[]) => {
 /** Every point gained or lost between two patches. `why` says what happened to species that are gone. */
 export function pointLines(board: Board, before: Patch, after: Patch, why = new Map<string, string>()): PointLine[] {
   const lines: PointLine[] = [];
+  const bonus = settlementBonus(after.settlement) - settlementBonus(before.settlement);
+  if (bonus) lines.push({ points: bonus, text: bonus > 0 ? 'Repeated settlement without deliveries' : 'The run without deliveries has ended' });
   const name = (id: string) => nameOf(board, id);
   const [was, is] = [foodChains(board, before.patch), foodChains(board, after.patch)];
   const worth = (chain: string[] | undefined) => STEP_POINTS[(chain?.length ?? 1) - 1];
@@ -161,6 +165,9 @@ export function noteOn(board: Board, before: GameState, after: GameState, move: 
     case 'gap_plan': return 'Whenever a gap closes over, a tree next to it comes out';
     case 'mow_plan': return 'A third is mown each year in late summer, after the nesting season';
     case 'mend': case 'build': case 'outlet': case 'close': return 'The water moves at the end of the turn';
+    case 'shell': return 'Wild young can settle on the new shell from this turn.';
+    case 'stock': return 'Three young arrived by boat. The count without deliveries restarts.';
+    case 'survey': return before.settlement!.wild + ' wild young and ' + before.settlement!.brought + ' brought young recorded.';
     case 'drain': return 'The lower outlet takes effect at the end of the turn';
     case 'dam': return isWet(before) ? `The dam holds for ${DAM_HOLDS} more turns` : `The ground gets wet. Plants of dry ground have less room, and life of wet ground feels at home`;
     case 'pond': return after.store ? 'The hollow will fill when water comes in' : `Pond life feels at home now${board.pondLife!.length > 0 ? `, and ${board.pondLife!.length} new species are among your cards` : ''}`;
@@ -227,6 +234,9 @@ export function titleOf(board: Board, move: Move, before: GameState): string {
     case 'build': return 'Built the dam higher';
     case 'outlet': return 'Opened the outlet';
     case 'close': return 'Closed the outlet';
+    case 'shell': return 'Lay shell';
+    case 'stock': return 'Bring young oysters';
+    case 'survey': return 'Survey the reef';
     case 'drain': return 'Let some water out';
     case 'dam': return isWet(before) ? 'Mended the dam' : 'Dammed the creek';
     case 'pond': return 'Dug a pond';
@@ -291,8 +301,9 @@ export function logOf(board: Board, records: MoveRecord[]): string {
 }
 
 /** The parts of a score. The same everywhere, so they can be learned. */
-export function partsOf(score: Score): { id: 'chain' | 'links' | 'pillars' | 'threatened' | 'thriving' | 'held' | 'wish' | 'cover'; points: number }[] {
+export function partsOf(score: Score): { id: 'chain' | 'links' | 'pillars' | 'threatened' | 'thriving' | 'held' | 'wish' | 'cover' | 'settlement'; points: number }[] {
   return [
+    ...(score.settlement === undefined ? [] : [{ id: 'settlement' as const, points: score.settlement }]),
     { id: 'chain', points: score.chain },
     { id: 'links', points: score.links },
     { id: 'pillars', points: score.pillars * PILLAR_BONUS },
@@ -333,6 +344,7 @@ export function tipFor(board: Board, state: GameState, goal: Goal): string {
   const best = partsOf(scoreOf(board, goal.end.patch, goal.end));
   const [gap] = partsOf(scoreOf(board, state.patch, state)).map(({ id, points }, i) => ({ id, missing: best[i].points - points })).sort((a, b) => b.missing - a.missing);
   switch (gap.id) {
+    case 'settlement': return 'Lay shell and survey wild young on separate turns without a delivery.';
     case 'chain':
       return `Build upward: a plant, an animal that eats it, then a hunter. Hunters earn ${STEP_POINTS[2]} and top hunters ${STEP_POINTS[3]}, against ${STEP_POINTS[1]} for a plant eater.`;
     case 'links':

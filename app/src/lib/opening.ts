@@ -32,11 +32,12 @@ export const progressOf = (what: Opener, patch?: Patch): { now: number; needed: 
 const isMet = (what: Opener, patch: Patch) => progressOf(what, patch).now >= WAITS[what].needed;
 
 /** What this patch opens as it is now. Past its first chapter, it opens the other places to begin with */
-export const opensNow = (place: string, patch: Patch, map: Deck[]): string[] => map
+export const opensNow = (place: string, patch: Patch, map: Deck[]): string[] =>
+  map.some(d => d.id === place && d.state === 'development') ? [] : map
   .filter(d => d.id !== place && (d.waits_for ? d.waits_for.some(w => w.place === place && isMet(w.what, patch)) : canHelp(patch.state)))
   .map(d => d.id);
 
 /** The places that can be played. `kept` were opened before, `begun` have a game or had one. A map not begun offers every place to begin with */
 export const openPlaces = (map: Deck[], kept: string[], begun: string[]): string[] => map
-  .filter(d => kept.includes(d.id) || begun.includes(d.id) || (!d.waits_for && !map.some(o => begun.includes(o.id))))
+  .filter(d => kept.includes(d.id) || begun.includes(d.id) || (!d.waits_for && !map.some(o => o.state !== 'development' && begun.includes(o.id))))
   .map(d => d.id);

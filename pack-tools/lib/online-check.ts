@@ -13,6 +13,8 @@ export interface Claim { what: string; evidence: Evidence }
 export function claimsOf({ taxa, interactions, packs }: Pick<Dataset, 'taxa' | 'interactions' | 'packs'>): Claim[] {
   const one = (what: string, evidence?: Evidence): Claim[] => (evidence ? [{ what, evidence }] : []);
   return [
+    ...packs.flatMap(({ pack }) => pack.decks.flatMap(d => Object.entries(d.settlement?.plankton ?? {})
+      .map(([id, evidence]) => ({ what: id + ' filters plankton', evidence })))),
     ...interactions.flatMap(i => (i.evidence ?? []).map(evidence => ({ what: `${i.source} ${i.verb} ${i.targets.join(', ')}`, evidence }))),
     ...taxa.flatMap(t => [...one(`${t.id} nest_boxes`, t.nest_boxes), ...one(`${t.id} outbreaks`, t.outbreaks), ...one(`${t.id} only_slowed`, t.only_slowed), ...one(`${t.id} eats_seedlings`, t.eats_seedlings)]),
     ...packs.flatMap(({ pack }) => pack.guides.flatMap(g => g.species.flatMap(s => one(`${s.id} deer_damage`, s.deer_damage)))),

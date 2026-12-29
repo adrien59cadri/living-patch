@@ -2,7 +2,7 @@
  * What is real behind each part of the game, for those who want to know. Every fact has a source that was
  * checked, and every lesson says what the game makes up. Shown only when asked for.
  */
-export type LessonId = 'deer' | 'invasive' | 'pest' | 'runaway' | 'flood' | 'drought' | 'dam_break' | 'dry_year' | 'runoff' | 'blight' | 'volunteers' | 'neighbors' | 'patches' | 'open_stream' | 'corridor' | 'meadow' | 'light' | 'pond' | 'dam' | 'boxes' | 'keystone' | 'foodweb';
+export type LessonId = 'poor_settlement' | 'deer' | 'invasive' | 'pest' | 'runaway' | 'flood' | 'drought' | 'dam_break' | 'dry_year' | 'runoff' | 'blight' | 'volunteers' | 'neighbors' | 'patches' | 'open_stream' | 'corridor' | 'meadow' | 'light' | 'pond' | 'dam' | 'boxes' | 'keystone' | 'foodweb';
 
 export interface Lesson {
   icon: string;
@@ -157,6 +157,12 @@ export const LESSONS: Record<LessonId, Lesson> = {
       { title: 'Hood and Bayley, 2008: beaver and open water', url: 'https://doi.org/10.1016/j.biocon.2007.12.003' },
       { title: 'National Weather Service: drought statement, November 2024', url: 'https://www.weather.gov/media/phi/DGT/DGT_PHI_11012024.pdf' },
     ],
+  },
+  poor_settlement: {
+    icon: '🦪', title: 'Young oysters on shell',
+    real: ['At Soundview, surveyors found oysters on structures left unseeded. Larvae may have drifted in from elsewhere. Poor visibility can hide them.'],
+    game: 'Lay shell to give drifting young a place to settle. Deliveries add young immediately. Survey after turns without a delivery to document settlement. A survey never adds oysters. The rates, prices and exact counts are game choices. Plankton renews with the tide and counts as no species.',
+    sources: [{ title: 'Billion Oyster Project, 2025, pp. 79–86', url: 'https://www.billionoysterproject.org/media/reports/nyc-oyster-monitoring-report-2025' }],
   },
   blight: {
     icon: '🍂',

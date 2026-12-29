@@ -14,6 +14,9 @@ import { MEADOW, WET_HABITATS } from './water';
  * actions. The reasons are in docs/game-design.md. After the last one the game goes on without goals.
  */
 export type ChapterGoal =
+  | { kind: 'wild_finds' | 'settlers' | 'feeding'; count: number }
+  | { kind: 'independent'; turns: number }
+  | { kind: 'ages' }
   | { kind: 'animals'; count: number }
   /** Animals that would stay if any one species went */
   | { kind: 'backup'; count: number }
@@ -352,6 +355,11 @@ export function goalsNow(board: Board, state: GameState): Progress[] {
   const animals = state.patch.filter(id => board.needs.has(id));
   return board.chapters[long.chapter - 1].goals.map(goal => {
     switch (goal.kind) {
+      case 'wild_finds': return count('Survey wild young on different turns', state.settlement!.finds, goal.count, 'Lay shell, then survey on turns with wild young. Earlier records stay in your field notes even if the colony dies.');
+      case 'ages': return count('Older oysters and wild young together', Number(state.settlement!.grown > 0) + Number(state.settlement!.wild > 0), 2, 'Young become older after one turn if they survive. Lay more shell to help replace losses.');
+      case 'settlers': return count('Surveys with wild young in this run', state.settlement!.evidence, goal.count, 'Survey before ending the turn. Deliveries and total losses clear this run.');
+      case 'independent': return count('Turns alive without deliveries', state.settlement!.independent, goal.turns, 'The run carries across chapters. A delivery or losing all oysters starts it over.');
+      case 'feeding': return count('Hunters with prey here', animals.filter(id => board.eats.get(id)?.some(prey => prey !== id && animals.includes(prey))).length, goal.count, 'Each kind of hunter needs at least one other animal here that it eats.');
       case 'animals': return count(`${goal.count} kinds of animals`, animals.length, goal.count, 'Counts the kinds, not how many there are of each.');
       case 'backup': return count(`${goal.count} animals with a second food or home`, backedUp(board, state).length, goal.count, 'An animal that lives on a single species leaves when that one goes. Give it something else as well.');
       case 'calm': return count(`${goal.turns} turns without losing a species`, state.turn - Math.max(long.lastLoss, long.began ?? 0), goal.turns, 'Starts again each time a species is lost.');

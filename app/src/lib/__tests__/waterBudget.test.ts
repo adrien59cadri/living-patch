@@ -1,13 +1,13 @@
 import { expect, it } from 'vitest';
 import { buildIndexes } from '../../data';
-import { basePack, francePack } from '../../test/realData';
+import { basePack, francePack, coastPack } from '../../test/realData';
 import { longGameIn, puzzleIn, wildGameIn } from '../decks';
 import { debugLogOf, shortLogOf } from '../debugLog';
 import { canDo, forecastWater, play, priceOf, replay, startGame, type Move } from '../game';
 import { replayGame } from '../replayGame';
 import { initialStore, prepareDam, profiles, skyAt, waterStep, work } from '../waterBudget';
 
-const data = buildIndexes([basePack, francePack]);
+const data = buildIndexes([basePack, francePack, coastPack]);
 const { species, symbiosis } = data;
 const deck = (id: string) => data.decks.find(d => d.id === id)!;
 const pond = deck('beaver_pond');
