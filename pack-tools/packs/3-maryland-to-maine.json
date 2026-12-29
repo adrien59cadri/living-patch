@@ -1199,6 +1199,43 @@
         },
         {
           "id": "invertebrate_eastern-mud-snail"
+        },
+        {
+          "id": "plant_sea-lettuce"
+        },
+        {
+          "id": "plant_bladder-wrack"
+        },
+        {
+          "id": "plant_knotted-wrack"
+        },
+        {
+          "id": "plant_irish-moss"
+        },
+        {
+          "id": "plant_saltgrass"
+        },
+        {
+          "id": "invertebrate_northern-quahog"
+        },
+        {
+          "id": "invertebrate_soft-shell-clam"
+        },
+        {
+          "id": "invertebrate_common-slipper-shell"
+        },
+        {
+          "id": "invertebrate_bay-scallop"
+        },
+        {
+          "id": "invertebrate_atlantic-oyster-drill"
+        },
+        {
+          "id": "invertebrate_common-periwinkle",
+          "status": "nnna"
+        },
+        {
+          "id": "invertebrate_black-fingered-mud-crab"
         }
       ],
       "taxonomic_groups": [],

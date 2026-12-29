@@ -25301,6 +25301,186 @@
         "author": "Naturalis Biodiversity Center",
         "source_url": "https://en.wikipedia.org/wiki/Ilyanassa_obsoleta"
       }
+    },
+    {
+      "id": "plant_sea-lettuce",
+      "common_name": "Sea Lettuce",
+      "latin_name": "Ulva lactuca",
+      "form": "algae",
+      "functional_description": "Thin green sheets on shores. Common periwinkles graze the blades.",
+      "habitat": [
+        "rocky_shore"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Sea_lettuce_in_Brofjorden_1_-_cropped.jpg",
+        "author": "W.carter",
+        "source_url": "https://en.wikipedia.org/wiki/Ulva_lactuca"
+      }
+    },
+    {
+      "id": "plant_bladder-wrack",
+      "common_name": "Bladder Wrack",
+      "latin_name": "Fucus vesiculosus",
+      "form": "algae",
+      "functional_description": "Brown seaweed with paired air bladders on many of its branching blades.",
+      "habitat": [
+        "rocky_shore"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Bladder_wrack_in_S%C3%A4mstad_harbor_1.jpg",
+        "author": "W.carter",
+        "source_url": "https://en.wikipedia.org/wiki/Fucus_vesiculosus"
+      }
+    },
+    {
+      "id": "plant_knotted-wrack",
+      "common_name": "Knotted Wrack",
+      "latin_name": "Ascophyllum nodosum",
+      "form": "algae",
+      "functional_description": "Brown seaweed with long straps and large single air bladders.",
+      "habitat": [
+        "rocky_shore"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Ascophyllum_nodosum.jpg",
+        "author": "Dozens at en.wikipedia",
+        "source_url": "https://en.wikipedia.org/wiki/Ascophyllum_nodosum"
+      }
+    },
+    {
+      "id": "plant_irish-moss",
+      "common_name": "Irish Moss",
+      "latin_name": "Chondrus crispus",
+      "form": "algae",
+      "functional_description": "A low red seaweed with forked, fan-shaped blades.",
+      "habitat": [
+        "rocky_shore"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Chondrus_crispus_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-034.jpg",
+        "author": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
+        "source_url": "https://en.wikipedia.org/wiki/Chondrus_crispus"
+      }
+    },
+    {
+      "id": "plant_saltgrass",
+      "common_name": "Saltgrass",
+      "latin_name": "Distichlis spicata",
+      "form": "grass",
+      "functional_description": "A creeping grass that grows in the high salt marsh.",
+      "habitat": [
+        "salt_marsh"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Distichlis_spicata_spicata_-_Turner_Brockman_-_678017329.jpeg",
+        "author": "Turner Brockman",
+        "source_url": "https://en.wikipedia.org/wiki/Distichlis_spicata"
+      }
+    },
+    {
+      "id": "invertebrate_northern-quahog",
+      "common_name": "Northern Quahog",
+      "latin_name": "Mercenaria mercenaria",
+      "form": "mollusk",
+      "functional_description": "A hard clam buried in sand or mud. Filters plankton through siphons.",
+      "habitat": [
+        "estuary"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/LittleNeck_clams_USDA96c1862.jpg",
+        "author": "Ken Hammond",
+        "source_url": "https://en.wikipedia.org/wiki/Mercenaria_mercenaria"
+      }
+    },
+    {
+      "id": "invertebrate_soft-shell-clam",
+      "common_name": "Soft-shell Clam",
+      "latin_name": "Mya arenaria",
+      "form": "mollusk",
+      "functional_description": "A burrowing filter feeder. Blue crabs and horseshoe crabs take adults.",
+      "habitat": [
+        "estuary"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Mya_arenaria.jpg",
+        "author": "Wikimedia Commons",
+        "source_url": "https://en.wikipedia.org/wiki/Mya_arenaria"
+      }
+    },
+    {
+      "id": "invertebrate_common-slipper-shell",
+      "common_name": "Common Slipper Shell",
+      "latin_name": "Crepidula fornicata",
+      "form": "mollusk",
+      "functional_description": "A filter-feeding snail that often forms stacks on shells.",
+      "habitat": [
+        "estuary"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Crepidula_fornicata_01.JPG",
+        "author": "H. Zell",
+        "source_url": "https://en.wikipedia.org/wiki/Crepidula_fornicata"
+      }
+    },
+    {
+      "id": "invertebrate_bay-scallop",
+      "common_name": "Bay Scallop",
+      "latin_name": "Argopecten irradians",
+      "form": "mollusk",
+      "functional_description": "A filter feeder with blue eyes along its mantle. Can swim by clapping its shells.",
+      "habitat": [
+        "estuary"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Argopecten_irradians.jpg",
+        "author": "Rachael Norris and Marina Freudzon / Mayscallop at en.wikipedia",
+        "source_url": "https://en.wikipedia.org/wiki/Argopecten_irradians"
+      }
+    },
+    {
+      "id": "invertebrate_atlantic-oyster-drill",
+      "common_name": "Atlantic Oyster Drill",
+      "latin_name": "Urosalpinx cinerea",
+      "form": "mollusk",
+      "functional_description": "A predatory snail that bores through the shells of oysters.",
+      "habitat": [
+        "estuary"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Bill_Franks_Atlantic_Oyster_Drill.jpg",
+        "author": "Bill Frank",
+        "source_url": "https://en.wikipedia.org/wiki/Urosalpinx_cinerea"
+      }
+    },
+    {
+      "id": "invertebrate_common-periwinkle",
+      "common_name": "Common Periwinkle",
+      "latin_name": "Littorina littorea",
+      "form": "mollusk",
+      "functional_description": "A shore snail that grazes fine algae, including sea lettuce.",
+      "habitat": [
+        "rocky_shore"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Sea_snail%2C_underneath%2C_full_view.jpg",
+        "author": "Photographed by Guttorm Flatabø (user:dittaeva).",
+        "source_url": "https://en.wikipedia.org/wiki/Littorina_littorea"
+      }
+    },
+    {
+      "id": "invertebrate_black-fingered-mud-crab",
+      "common_name": "Black-fingered Mud Crab",
+      "latin_name": "Panopeus herbstii",
+      "form": "crustacean",
+      "functional_description": "A crab with strong claws that can break into small shellfish.",
+      "habitat": [
+        "estuary"
+      ],
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Panopeus_herbstii_%28YPM_IZ_076974%29_01.jpeg",
+        "author": "Gall L (2019). Invertebrate Zoology Division, Yale Peabody Museum. Yale University Peabody Museum. O",
+        "source_url": "https://en.wikipedia.org/wiki/Panopeus_herbstii"
+      }
     }
   ]
 }
