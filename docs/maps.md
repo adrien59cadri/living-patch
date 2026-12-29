@@ -27,6 +27,7 @@ The player's decision (December 2026): **the world map is the campaign.** Maps o
 | 4 | The rest of France | Floods that help, old forests, a short summer | None |
 | 5 | A salmon river | Reaches that open one by one, and the sea | None |
 
+- **More special features as you go** (decided by the player). A special feature is something most places lack, such as a dam, a reef or a spawning bed. A game begins by showing those of its place, and a map shows all of its own. Early places have one or two, later ones more ([task 79](tasks.md#79-what-is-special-about-this-place))
 - **Always open**: single patches, daily patches and Practice, in every region. A place that someone began stays open
 - **A map is locked only when it is worth the wait**: three or four finished places. Until then, nothing locks
 
