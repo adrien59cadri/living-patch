@@ -1,5 +1,5 @@
 import { WaterBox } from './WaterBox';
-import { waterPreview } from '../../lib/waterView';
+import { repairNews, waterPreview } from '../../lib/waterView';
 import { profiles } from '../../lib/waterBudget';
 import { useState } from 'react';
 import { MEADOW, POND, WATER } from '../../lib/water';
@@ -194,7 +194,8 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
     const isHeld = isHeldByPlants(board, state.patch, setback.id);
     const canHold = (setback.id === 'flood' || byHedges) && holders(board, [...state.patch, ...state.row, ...state.deck]).length >= enough;
     const first = isExposed(board, state) && !(state.store && ['dam_break', 'dry_year', 'drought'].includes(setback.id)) ? firstToLeave(board, state, setback) : [];
-    const note = state.isProtected && isLasting(board) ? 'What you built lasts for good'
+    const wear = state.store && setback.id === 'dam_break';
+    const note = wear ? repairNews(board, state) : state.isProtected && isLasting(board) ? 'What you built lasts for good'
       : setback.id === 'blight' && risk.length > 0 ? `${blightNote(board, state, risk)}${isLasting(board) ? `. Plant mix: ${plantKinds(board, state.patch)} of ${MIX_KINDS} kinds` : ''}`
       : setback.id === 'blight' && isMixed(board, state.patch) ? 'Your mix of plants slows it'
       : !canHold ? undefined : isHeld ? (byHedges ? `Your hedges will hold the ${setback.id === 'drought' ? 'water' : 'soil'}` : 'Your living bank will hold') : `${living}: ${holding} of ${enough} ${kinds}`;
@@ -205,7 +206,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       icon: setback.icon,
       title: `${setback.name} ${inTurns(strikes)}`,
       note: [note, first.length > 0 && `First to leave: ${names(board, first)}`].filter(Boolean).join('. ') || undefined,
-      text: state.isProtected || isHeld ? 'You are ready for it' : setback.id === 'blight' && isMixed(board, state.patch) ? 'It will take only half of one plant' : risk.length > 0 ? `At risk: ${names(board, risk)}` : `It ${setback.does}`,
+      text: wear ? 'The dam may start leaking or get lower.' : state.isProtected || isHeld ? 'You are ready for it' : setback.id === 'blight' && isMixed(board, state.patch) ? 'It will take only half of one plant' : risk.length > 0 ? `At risk: ${names(board, risk)}` : `It ${setback.does}`,
       takes: risk,
       actions: setback.protect && priceOf(board, state, { type: 'protect' }) !== null ? [{ label: isLasting(board) ? `${setback.protect.label}, for good` : setback.protect.label, move: { type: 'protect' } }] : undefined,
     });
@@ -500,11 +501,11 @@ export function Land({ board, state, onMove, only, isConnected = false, world = 
                     key={action.label}
                     onClick={() => onMove(action.move)}
                     disabled={!canDo(board, state, action.move)}
-                    aria-label={`${action.label} for ${price} effort. ${preview ? preview + '. ' : ''}${title}. ${text}${impact ? `. ${impact}` : ''}`}
+                    aria-label={`${preview ? preview.result + '. ' + preview.numbers + '. ' : ''}${action.label} for ${price} effort. ${title}. ${text}${impact ? `. ${impact}` : ''}`}
                     className={`${ACTION_STYLE} w-full py-2`}
                   >
+                    {preview && <>{preview.result}<span className="block text-xs font-normal">{preview.numbers}</span></>}
                     {action.label} · {price}
-                    {preview && <span className="block text-xs font-normal">{preview}</span>}
                   </button>
                 );
               })}

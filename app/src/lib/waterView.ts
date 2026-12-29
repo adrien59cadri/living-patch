@@ -1,4 +1,4 @@
-import { forecastWater, isOver, isPlant, nameOf, play, priceOf, setbackOf, type Board, type GameState, type Move } from './game';
+import { BEAVERS_DAM, damBuilders, forecastWater, isOver, isPlant, nameOf, play, priceOf, setbackOf, type Board, type GameState, type Move } from './game';
 import { SETBACKS } from './setbacks';
 import { WATER, POND } from './water';
 import { profiles } from './waterBudget';
@@ -16,6 +16,15 @@ export function waterName(board: Board, level: number) {
   return profiles[board.setting.id].basin ? WATER[Math.min(level, POND)].name : stores[board.setting.id];
 }
 
+function waterLosses(before: GameState, after: GameState) {
+  const lost = new Set<string>();
+  for (const { id, reason, after: providers } of after.lost.slice(before.lost.length)) {
+    if ([SETBACKS.dam_break.took, SETBACKS.drought.took, SETBACKS.flood.took, 'the hollow dried out'].includes(reason)
+      || providers?.some(provider => lost.has(provider))) lost.add(id);
+  }
+  return [...lost];
+}
+
 // Run the ordinary End move on copies. This includes chapter boundaries, dam wear,
 // the setback clock and natural protection, without advancing the player's log.
 export function outlook(board: Board, state: GameState) {
@@ -27,13 +36,33 @@ export function outlook(board: Board, state: GameState) {
     const flow = forecastWater(board, cursor)!;
     flows.push(flow);
     const after = play(board, cursor, { type: 'end' });
-    for (const { id, reason } of after.lost.slice(cursor.lost.length)) {
-      if ([SETBACKS.drought.took, SETBACKS.flood.took, 'the hollow dried out', 'could not stay when the water went'].includes(reason)
-        && isPlant(board.speciesById.get(id)!)) losses.push({ turn: after.turn, name: nameOf(board, id) });
+    for (const id of waterLosses(cursor, after)) {
+      if (isPlant(board.speciesById.get(id)!)) losses.push({ turn: after.turn, name: nameOf(board, id) });
     }
     cursor = after;
   }
   return { flows, losses };
+}
+
+export function repairNews(board: Board, state: GameState) {
+  const count = damBuilders(board, state);
+  if (count < BEAVERS_DAM) return count + ' of ' + BEAVERS_DAM + ' beavers needed for repairs.';
+  const next = (Math.floor((state.turn + 1) / 3) + 1) * 3;
+  return count + ' beavers will mend it on turn ' + next + ' if they stay and it leaks.';
+}
+
+function consequence(board: Board, state: GameState, move: Move, f: Flow) {
+  if (move.type === 'protect') return 'Keeps water in the soil when drought starts';
+  if (move.type === 'pond') return f.next.hollow ? 'The hollow starts filling' : 'The hollow waits for water';
+  if (move.type === 'dam') return 'The banks can hold more water';
+  if (move.type === 'close' && f.limit > state.store!.stored) return 'Fills again when it rains';
+  const from = waterName(board, state.store!.stored);
+  const to = waterName(board, f.next.stored).toLowerCase();
+  if (from.toLowerCase() !== to) return from + ' becomes a ' + to;
+  if (move.type === 'mend') return 'Stops the leak';
+  if (move.type === 'build') return 'Raises the dam to catch more rain';
+  const change = f.next.stored - state.store!.stored;
+  return 'Stays a ' + to + (change < 0 ? ', one step lower' : change > 0 ? ', one step higher' : '');
 }
 
 export function waterPreview(board: Board, state: GameState, move: Move) {
@@ -44,11 +73,9 @@ export function waterPreview(board: Board, state: GameState, move: Move) {
   // Even a job that still needs effort can be compared.
   const after = play(board, { ...state, effort: Math.max(state.effort, price) }, move);
   const f = forecastWater(board, after)!;
-  const effect = move.type === 'protect' ? 'Store for drought'
-    : move.type === 'pond' ? 'Hollow ' + f.next.hollow + '/2'
-    : move.type === 'dam' ? 'Bank storage'
-    : move.type === 'mend' ? 'Leak sealed'
-    : move.type === 'build' ? 'Higher crest'
-    : move.type === 'close' ? 'Outlet shut' : 'Outlet at ' + f.next.target;
-  return `${effect} · ends at ${f.next.stored}/${f.limit} · ${f.out} out`;
+  const end = play(board, after, { type: 'end' });
+  const risk = waterLosses(after, end).map(id => nameOf(board, id));
+  const result = consequence(board, state, move, f);
+  const warning = risk.length ? '. At risk · ' + risk.join(', ') : '';
+  return { result: result + warning, numbers: `Ends at ${f.next.stored}/${f.limit} · ${f.out} out` };
 }

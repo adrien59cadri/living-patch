@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import { ACTIONS } from '../../lib/actions';
 import { canDo, priceOf, type Board, type GameState, type Move } from '../../lib/game';
 import { profiles } from '../../lib/waterBudget';
-import { outlook, skies, stores, waterName, waterPreview, type Flow } from '../../lib/waterView';
+import { LearnMore } from './LearnMore';
+import { outlook, repairNews, skies, stores, waterName, waterPreview, type Flow } from '../../lib/waterView';
 
 type Props = { board: Board; state: GameState; onMove: (move: Move) => void };
 
@@ -79,11 +80,24 @@ export function WaterBox({ board, state, onMove }: Props) {
     return [{ move, preview, name: typeof name === 'string' ? name : name(board), price: priceOf(board, state, move) }];
   });
   return <div className={`mb-1.5 overflow-hidden rounded-xl border text-xs text-sky-950 ${warn ? 'border-amber-400 bg-amber-50' : 'border-sky-200 bg-sky-50'}`}>
-    <button type="button" aria-expanded={open} onClick={() => setChoice({ turn: state.turn, warned: !!warn, open: !open })}
-      className="flex min-h-10 w-full items-center justify-between px-3 font-semibold">
-      <span><span className="sr-only">Water · </span><span aria-hidden="true">{skies[flow.sky][2]} </span>{skies[flow.sky][0]} · {label}</span>
-      <span className="tabular-nums">{warn && '⚠ '}{stored}{stored > flow.limit ? ' · max ' : '/'}{flow.limit} · {delta > 0 ? '+' : ''}{delta || 'No change'} <span aria-hidden="true">{open ? '▴' : '▾'}</span></span>
-    </button>
+    <div className="flex items-center pr-3">
+      <button type="button" aria-expanded={open} onClick={() => setChoice({ turn: state.turn, warned: !!warn, open: !open })}
+        className="flex min-h-10 flex-1 items-center justify-between pl-3 pr-1 font-semibold">
+        <span><span className="sr-only">Water · </span><span aria-hidden="true">{skies[flow.sky][2]} </span>{skies[flow.sky][0]} · {label}</span>
+        <span className="tabular-nums">{warn && '⚠ '}{stored}{stored > flow.limit ? ' · max ' : '/'}{flow.limit} · {delta > 0 ? '+' : ''}{delta || 'No change'} <span aria-hidden="true">{open ? '▴' : '▾'}</span></span>
+      </button>
+      <LearnMore lesson="dam" gameFirst>
+        <p>Read the level as water stored out of what fits. At End, rain and incoming water add to it. Evaporation and water running out take away from it.</p>
+        <p>At the beaver pond, 4 or 3 means pond, 2 marsh, 1 wet meadow and 0 meadow. Species that need deeper water may leave as it falls.</p>
+        <ul className="list-disc pl-5">
+          <li>Open outlet lets water above marsh level run out at End. Let some water out sets the outlet one step lower than the water or its current limit, whichever is lower.</li>
+          <li>Close outlet lets rain refill the pond up to the dam’s limit.</li>
+          <li>Mend the dam seals a leak. A leak lowers the limit by one step. Build the dam higher restores one step of lost height, up to four. Neither adds water by itself.</li>
+          <li>On the creek, build or renew a dam to hold more water in the banks.</li>
+          <li>Dig a pond for a hollow that fills from incoming water. Store water to reduce evaporation when a drought starts.</li>
+        </ul>
+      </LearnMore>
+    </div>
     {open && <>
       <div className="grid grid-cols-3 border-t border-sky-100 bg-white/80 py-1 text-center">
         {flows.map((f, i) => <span key={i}>{i ? '+' + i : 'Now'} {skies[f.sky][2]} {skies[f.sky][0]}</span>)}
@@ -91,7 +105,10 @@ export function WaterBox({ board, state, onMove }: Props) {
       <Section board={board} state={state} flow={flow} />
       <div className="space-y-1 px-3 py-2">
         <p className="font-medium">{result(flow, stored)}</p>
-        {basin && <p>Dam height {crest} · {leak ? 'Leak lowers limit by ' + leak : 'No leak'} · Outlet {target ?? 'closed'}</p>}
+        {basin && <>
+          <p>{leak ? 'The dam leaks. Mend it to hold more water.' : 'Dam is sound. You can mend it once it leaks.'} {repairNews(board, state)}</p>
+          <p>Dam height {crest} · Outlet {target ?? 'closed'}</p>
+        </>}
         {state.long?.damUntil !== undefined && <p>Creek dam · {state.long.damUntil - state.turn} turns left</p>}
         {state.long?.hasPond && <p>Hollow {hollow}/2 → {flow.next.hollow}/2 · Soil {stored - hollow} → {flow.next.stored - flow.next.hollow}</p>}
         {empty >= 0 && <p className="font-semibold text-amber-900">Soil empty {empty === 0 ? 'at the end of this turn' : 'after turn ' + (state.turn + empty + 1)}. Growth slows.</p>}
@@ -106,7 +123,7 @@ export function WaterBox({ board, state, onMove }: Props) {
         {jobs.map(({ move, price, name, preview }) => <button key={move.type} disabled={!canDo(board, state, move)}
           className="block w-full rounded-lg border border-sky-200 bg-white px-2 py-1 text-left enabled:hover:bg-sky-100 disabled:text-stone-500"
           onClick={() => onMove(move)}>
-          <strong>{name} · {price} effort</strong><br />{preview}
+          <strong>{preview.result}</strong><br />{name} · {price} effort · {preview.numbers}
         </button>)}
       </div>
     </>}

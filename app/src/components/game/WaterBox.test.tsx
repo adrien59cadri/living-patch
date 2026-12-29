@@ -69,9 +69,19 @@ it('previews each water job using a copy of the position', () => {
       if (!preview && type === 'protect') continue;
       expect(JSON.stringify(before)).toBe(saved);
       const f = forecastWater(board, play(board, before, move))!;
-      expect(preview).toContain(`ends at ${f.next.stored}/${f.limit}`);
+      expect(preview?.numbers).toContain(`Ends at ${f.next.stored}/${f.limit}`);
       seen.add(type);
     }
   }
   expect(seen.size).toBe(8);
+});
+
+it('offers repairs on a leak and names the residents a lower outlet would cost', () => {
+  const leak = replayGame('beaver_pond/long/long-p3100/24/eve2', data);
+  const state = stateAt(leak.line!);
+  expect(state.store?.leak).toBe(1);
+  expect(waterPreview(leak.board!, state, { type: 'mend' })?.result).toBe('Stops the leak');
+  const marsh = replayGame('beaver_pond/long/long-p3100/24/eve2vca1ep0a0a4ea0a0a4a4a2eca2a2a2ea2a2a2a2ea2a4ea1a2a4ep1a4a2ea2a2eca2ea2ea2ea3ep2a2ea2eghe3', data);
+  const preview = waterPreview(marsh.board!, stateAt(marsh.line!), { type: 'drain' });
+  expect(preview?.result).toMatch(/^Marsh becomes a wet meadow.*Yellow Pond Lily.*Algae.*Common Duckweed/);
 });
