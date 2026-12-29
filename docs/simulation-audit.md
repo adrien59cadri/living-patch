@@ -1,6 +1,6 @@
-# Simulation audit · rules 20
+# Simulation audit
 
-Baseline at 30b67bb. See [how the simulation works](simulation.md) for the turn sequence. These are observations from scripted players and small controlled experiments. No balance or replay rules changed.
+The newest part is [Is there one best way to play?](#is-there-one-best-way-to-play-rules-24-december-2026). The rest was measured with rules 20. Baseline at 30b67bb. See [how the simulation works](simulation.md) for the turn sequence. These are observations from scripted players and small controlled experiments. No balance or replay rules changed.
 
 ## What to tackle first
 
@@ -10,6 +10,36 @@ Baseline at 30b67bb. See [how the simulation works](simulation.md) for the turn 
 3. **Separate difficulty from the deal in balance experiments.** The comment in `level.ts` says cards stay the same. With suffix p3001, the tuple of setting, starting species and ordered deck differed in all 48 usual versus hard or gentle comparisons across places, modes and paces. The full seed drives generation. Compare identical generated boards with only pressure parameters varied in a future experiment. Preserve existing seed playback.
    *Fixed after this audit*, in rules 22. Compared on the same cards, no Hard game of Let them come at the usual pace got past chapter 1, so Hard was changed too. See [game design](game-design.md#how-hard-a-long-game-is).
 4. **Check order sensitivity and lifecycle assumptions before adding worlds.** Use the probes below as regression cases. Any change to feeding order or dependencies needs a replay compatibility decision.
+
+## Is there one best way to play? (rules 24, December 2026)
+
+`npm run audit:ways` plays 24 deals in each of the seven places of the map (Let them come, usual pace and difficulty, 60 turns, the start that the map uses), and every way of playing gets the same deals. It takes 40 seconds and gives the same result twice. The Oyster reef is left out, as its work is different. Numbers are the middle of 24 deals.
+
+**Species at turn 60**
+
+| Place | Groups early | From turn 20 | No groups | Cull only | Hunters and cull | Deer left alone | Early, any card | Any card, no care |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Lower Pennypack | 107 | 108 | 97 | 111 | 107 | 51 | 106 | 24 |
+| Tinicum Marsh | 77 | 80 | 80 | 79 | 77 | 57 | 78 | 36 |
+| Beaver pond | 93 | 98 | 98 | 99 | 92 | 67 | 94 | 48 |
+| Meadow | 87 | 79 | 76 | 87 | 88 | 61 | 87 | 8 |
+| Backyard wood | 95 | 95 | 85 | 94 | 95 | 58 | 95 | 30 |
+| Upper Pennypack | 103 | 101 | 101 | 103 | 103 | 46 | 103 | 31 |
+| Élorn | 81 | 83 | 83 | 81 | 82 | 50 | 83 | 40 |
+
+The first five ways choose cards by links and price. "Groups early" also brings hunters back. The run prints the spread, losses, chapters and wins too.
+
+1. **Volunteers: a real choice, and it depends on the place.** Early groups are clearly better in the Meadow (more species than none in 21 of 24 deals, and 10 losses against 40). None is clearly worse in the Backyard wood and Lower Pennypack. At Tinicum, the Beaver pond and the Élorn, waiting or never inviting ends with more species in 13 to 15 of 24 deals. Keep it, and let a place hint at it
+2. **Deer: you must act, but how hardly matters.** Leaving them alone finishes no place, with more than 100 losses. Hunters, culling or both end within 7 species of each other everywhere. They differ in effort: with hunters, 25 to 47 more lies unspent each turn late in the game. *Smallest change*: give each its own side effect that a player can see, such as neighbors who object or shrubs that come back sooner
+3. **Late effort: there is too much of it.** With early groups, 54 to 134 effort lies unspent each turn from 45 to 60. What could still be bought is mostly another cull, another group, a fence or a nest box. Without groups it is 2 to 55. *Smallest change*: something large to save for, which is [task 54](tasks.md#54-effort-that-cant-be-hoarded)
+
+**Which species you plant hardly matters.** With the same care, any card that fits does as well as the card with the most links for its price: within 2 species in every place, with chapters at most 4 turns apart. Care decides the game, the cards do not. That is the largest gap for a game about who depends on whom.
+
+**What these players cannot do.** They look one card ahead, never swap, never plan a food chain, and do not try the big works. A person may do better with good cards than this measure of "best card" does. By turn 60 most of the pile has been offered, so early differences can fade; the turns of the chapters say the same, though.
+
+### Why the Backyard wood is easy as a daily patch
+
+Over 16 deals, planting at random without any care reaches 59% of the best score there, against 34% in Lower Pennypack. Few of its species depend on one another alone: after 11 losses, 28 species still stand, and 57 of the 67 points for food chains with them. Damage costs little, so 199 of 238 deals are thrown away. The Élorn (52%) and the Meadow (50%) come close behind.
 
 ## Matched deals
 

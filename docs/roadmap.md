@@ -64,7 +64,7 @@ From the [audit](simulation-audit.md), in the suggested order.
 | Proposal | Size | What to try |
 |---|---|---|
 | **P4 · Explanations** | Small | The debug log says which need was lost ([how](simulation.md#reproduce-a-report)). Left: test whether the order of feeding should matter |
-| **P6 · Balance** | Medium | [Task 77](tasks.md#77-is-there-one-best-way-to-play). Hiring volunteers early, late or never. Culling against hunting. A use for spare effort late in a game ([great works](late-game.md)) |
+| **P6 · Balance** | Medium | [Task 77](simulation-audit.md#is-there-one-best-way-to-play-rules-24-december-2026). Hiring volunteers early, late or never. Culling against hunting. A use for spare effort late in a game ([great works](late-game.md)) |
 | **P5 · Ecological depth** | Large | Shared food, cycles of predator and prey, slow recovery, [seasons](archive/seasons-plan.md). One at a time, each with a scenario that shows the difference |
 | **P8 · Connected landscapes** | Large | Effects downstream, refuges and return through corridors. A change in one patch can be traced to an action in another |
 
