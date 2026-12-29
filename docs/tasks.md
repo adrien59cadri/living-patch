@@ -27,6 +27,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | Later |
 | 70 | [Photo licenses and one shared way to ask](#70-photo-licenses-and-one-shared-way-to-ask) | Script, data | Medium | Open |
 | 71 | [Species facts from open datasets](#71-species-facts-from-open-datasets) | Script, data | Medium | Open |
+| 72 | [Warn when a pack gets too big](#72-warn-when-a-pack-gets-too-big) | Script | Small | Open |
 | 67 | [Bird facts from Cornell's guide](#67-bird-facts-from-cornells-guide) | Script, skill | Medium | After 71, needs Cornell's terms |
 | 54 | [Effort that can't be hoarded](#54-effort-that-cant-be-hoarded) | Rules | Medium | Waits for the player |
 | 55 | [A map with real choices](#55-a-map-with-real-choices) | Design | Medium | Waits for the player |
@@ -459,6 +460,9 @@ So few species stand out, and they are the right ones. Only about a third of the
 | [eBird state summaries](https://www.birds.cornell.edu/home/us-state-level-conservation-data-summaries/), Cornell | How much of a bird's population a state holds, by season | [Own terms](https://ebird.org/about/products-access-terms-of-use): limits on number of species and on passing the data on | The page refuses scripts. The player can download the file | Ask Cornell first, as our repository is public |
 | [Kaggle bird dataset](https://www.kaggle.com/datasets/samuelayman/bird-dataset) | 950 photos with boxes around the birds, to train a computer | Apache 2.0 | Looked at its file list | **No.** No facts about species |
 | [Virginia Tech's list](https://guides.lib.vt.edu/BIOL4404/Datasets) | Links to eBird, BirdLife, Avibase and re3data | | Read | Use re3data to look for more |
+| [Pennsylvania plant list](https://www.naturalheritage.state.pa.us/PlantChecklist.html), Pennsylvania Natural Heritage Program | Native or introduced, newest scientific name and family for all 3,586 wild plants of the state | None stated. Check before copying the list | 129 of the 132 plants in our Pennsylvania guide found. The other three are a group of goldenrods, green algae and a garden forsythia. Two leads: stinging nettle and flowering dogwood | **First**, for Pennsylvania. One [file](https://www.naturalheritage.state.pa.us/docs/PlantChecklist.txt), open to scripts |
+| [Pennsylvania plant fact sheets](https://www.naturalheritage.state.pa.us/factsheets.aspx), same program | Habitat, threats and care of about 170 plants, most of them rare | None stated | Only 3 are ours: American holly, southern red oak, wild rice | As a source to cite, and for choosing rare plants. No reader needed |
+| [Pennsylvania plant communities](https://www.naturalheritage.state.pa.us/Communities.aspx), same program | Which plants grow together, on which soil, for over 100 types of land | None stated | Not tried | **For the maps**: compare each place's plants with its real community |
 
 **Look for more** where our data is thin, one good dataset for each: pollinators and their flowers, fish, amphibians and reptiles, seeds that animals spread, and French species. Add a row for each, also for those that are no use.
 
@@ -467,6 +471,7 @@ So few species stand out, and they are the right ones. Only about a third of the
 - It downloads politely, or reads a file that the player has downloaded: `--file <path>`. Large files stay in `pack-tools/.cache` and never go into git. Keep the version, date, license and a checksum of each
 - Match by scientific name, with a short list of old and new names. Say which species were not found
 - Its answer is a list to review, never a change to the data: **agrees**, **new link**, **says otherwise** and **missing here**. Each with the dataset, its version and the original study
+- The Pennsylvania plant list comes third. It compares whether a plant is native, and its name. The list says "native" for the whole state, so keep its warning that a plant may be native in the northwest only. Look at the two leads: it calls *Urtica dioica* introduced where we do not, and *Cornus florida* is now *Benthamidia florida* there. Keep our IDs
 - Sort by use: first animals with no food in their place, then those with only one
 - Steps for the review go into the [species research skill](../.claude/skills/species-research/SKILL.md). No new skill
 
@@ -479,3 +484,17 @@ So few species stand out, and they are the right ones. Only about a third of the
 **Large files.** The player offers to download them and to let an agent on their computer read them. The 3 GB file is the only one that needs this. Everything above can be done without it.
 
 **Done when** both first datasets run from one command, the pull request shows the 30 most useful suggestions for the five places with a verdict on each, and no pack or `taxa.json` has changed.
+
+## 72. Warn when a pack gets too big
+
+**Goal.** Players download packs, so we want to know before one gets heavy. In December 2026, compressed as the website sends them: Northeast Pennsylvania 200 KB, Maryland to Maine 128 KB, France 75 KB.
+
+**Build**
+- `build-dataset.js` prints the compressed size (gzip) of each pack, and warns above **400 KB**. The limit is one named constant
+- It is a warning. The build does not fail
+- The warning says what to do first: move the source quotes out of the pack. They are about a quarter of it, but the game reads some of them, so that is a task of its own
+- A test for a pack below and one above the limit, and a line in the [pack tools guide](../pack-tools/README.md)
+
+**Not in this task.** What is saved for use without internet, splitting `taxa.json` or `interactions.json`, and moving the quotes.
+
+**Done when** `npm run build` shows the three sizes without a warning, and the test shows the warning.
