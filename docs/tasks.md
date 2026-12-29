@@ -35,6 +35,9 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | After 70 |
 | 74 | [The world map as the campaign](#74-the-world-map-as-the-campaign) | Design | Medium | After 48 |
 | 75 | [Build the Mountain brook](#75-build-the-mountain-brook) | Data, then game | Large | After 48 and 53 |
+| 76 | [Two tools for a copied game](#76-two-tools-for-a-copied-game) | Script | Small | Open |
+| 77 | [Is there one best way to play?](#77-is-there-one-best-way-to-play) | Script | Medium | After 76 |
+| 78 | [Gravel beds for spawning fish](#78-gravel-beds-for-spawning-fish) | Research, trial | Medium | After 53 |
 | 67 | [Bird facts from Cornell's guide](#67-bird-facts-from-cornells-guide) | Script, skill | Medium | Needs Cornell's terms |
 | 54 | [Effort that can't be hoarded](#54-effort-that-cant-be-hoarded) | Rules | Medium | Waits for the player |
 | 55 | [A map with real choices](#55-a-map-with-real-choices) | Design | Medium | Waits for the player |
@@ -485,3 +488,48 @@ So few species stand out, and they are the right ones. Only about a third of the
 **Watch out**: hemlocks that die from adelgids may need a new rule. If so, stop, describe the smallest one and ask. Fixed games and saved games stay the same.
 
 **Done when** the place can be played from the map with "in development", both ways to begin can win, and `npm run check` and the browser tests pass.
+
+## 76. Two tools for a copied game
+
+**Goal.** The player sends the code of a game when something looks wrong. Finding the cause takes many steps by hand ([how it is done today](simulation.md#reproduce-a-report)).
+
+**Build**
+1. `npm run replay -- "<code or log>"`, for short and full codes. It replays the game and says where the check line and the result differ. If a move is illegal, it names the first one, with its turn, price, effort and what was on offer
+2. For each species lost, the turn and **which need was lost**: the food, home or water that was missing, and which provider left first. The same line goes into **Copy full details**. Use the reasons the game already records, and say "unknown" where it has none
+
+**Watch out**: [debugLog.ts](../app/src/lib/debugLog.ts) reads codes that players saved, so its format stays the same. The tool changes no rule and saves nothing.
+
+**Done when** the two example codes in [simulation](simulation.md#a-real-replay-move-by-move) give the table there, a test covers an illegal move and a loss with a known cause, and the steps in the document use the command.
+
+## 77. Is there one best way to play?
+
+**Goal.** A strategy game needs more than one good way. Measure whether ours has one, before new rules are chosen. No game changes.
+
+**Compare**, with the same deals for every way
+- Volunteers: as early as possible, around turn 20, or never
+- Deer: bring hunters back, cull now and then, both, or neither
+- Late in the game: spare effort left over each turn, and what it could have bought
+
+**Build** on `app/sim/audit/run.ts` and `bot.ts`. The [last audit](simulation-audit.md) had six deals for each setting, too few to tell. Use at least 24 for each place, every place in the game, on usual difficulty. Skip deer where there are none.
+
+**Report** in `docs/simulation-audit.md`, at most one page: species at turn 60, losses, turn of each chapter and unused effort for each way, with the spread and not only the average. Then say for each choice whether one way always wins, where it depends on the place, and the smallest change that would make it a real choice.
+
+**Watch out**: the bots are simple players. Say what they cannot do. Leave the big jobs to [task 54](#54-effort-that-cant-be-hoarded).
+
+**Done when** it runs in under ten minutes, gives the same result twice, and each of the three questions has a clear answer or says why not.
+
+## 78. Gravel beds for spawning fish
+
+**Goal.** An idea from the player: put gravel in a stream so that fish can spawn. Find out whether it would be a real choice, before building it. What we know so far is under [ideas for rivers](river-ideas.md).
+
+**First, read**
+- The two studies named there that nobody could open: how long added gravel lasts, and whether more young fish survive
+- Which fish of the Élorn and the Pennypack need clean gravel, each with a source
+
+**Then, a trial** on a branch of its own, for the Élorn. The same deals and moves in four cases: the way for fish open or blocked, the gravel clean or muddy. Count the young born there apart from fish that arrive. Then add the gravel bed: it lasts only where the banks hold, and mud covers it otherwise.
+
+**Deliver** in the pull request the sources and a short section in `docs/river-ideas.md`: the numbers, the price, what covers the gravel again, and a yes or no. Only documents go to `main`.
+
+**Watch out**: follow [task 53](#53-fish-passages-where-they-make-sense) on where fish can go. If the gravel helps as much under mud, the answer is no.
+
+**Done when** the four cases are measured, each claim about real rivers has a source that was read, and the player has one question to answer with a recommendation.
