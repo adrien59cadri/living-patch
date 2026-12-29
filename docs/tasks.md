@@ -14,7 +14,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 52 | [One land that changes: field, meadow, thicket, wood](#52-one-land-that-changes) | Design | Medium | Started, [#219](https://github.com/adrien59cadri/living-patch/pull/219) |
 | 48 | [One place, one starting point](#48-one-place-one-starting-point) | Design | Medium | After 52 |
 | 53 | [Fish passages where they make sense](#53-fish-passages-where-they-make-sense) | Design, data | Medium | Open |
-| 59 | [Place sheets: the French Atlantic](#59-place-sheets-the-french-atlantic) | Research | Large | Open |
+| 59 | [Place sheets: the French Atlantic](#59-place-sheets-the-french-atlantic) | Research | Large | Started, [#246](https://github.com/adrien59cadri/living-patch/pull/246) |
 | 60 | [Does the order matter? A trial of the map](#60-does-the-order-matter-a-trial-of-the-map) | Script | Medium | After 48 |
 | 61 | [Tidy the documents](#61-tidy-the-documents) | Docs | Medium | After 52 |
 | 45 | [Split game.ts](#45-split-gamets) | Repo | Large | Open |

@@ -32,7 +32,7 @@ For [task 59](../tasks.md#59-place-sheets-the-french-atlantic). These are real-s
 
 ## Basque Country: Rhune–Choldocogagna
 
-- **Where and work:** A 2022 Conservatoire d'espaces naturels Nouvelle-Aquitaine report follows managed heath plots in the French Basque mountains from 2017 to 2021 [K124]. On one plot at Rhune–Choldocogagna, gorse cover decreased after cutting, but *Lithodora prostrata* was no longer detected and bare soil increased. This is a short-term observation, not proof of a permanent loss.
+- **Where and work:** A 2022 Conservatoire d'espaces naturels Nouvelle-Aquitaine report follows managed heath plots in the French Basque mountains from 2017 to 2021 [K124]. On one plot at Rhune–Choldocogagna, gorse cover decreased after cutting and an accidental fire, but *Lithodora prostrata* was no longer detected and bare soil increased. The combined disturbances cannot be separated; this is a short-term observation, not proof of a permanent loss.
 - **Land and choice:** Heath under pastoral use. Cut gorse to reopen grazing, or retain more cover and protect sensitive plants. The report cautions that vegetation results alone do not measure effects on animals.
 - **Life and links:** The report names bracken, gorse and *Lithodora prostrata* on the plot [K124]; compare exact taxa with the French guide. A recorded animal journey to Tercis or another proposed site: not found.
 - **Verdict:** A useful real management trade-off, subject to a local species comparison and a checked river or bird connection.
@@ -42,3 +42,17 @@ For [task 59](../tasks.md#59-place-sheets-the-french-atlantic). These are real-s
 The Élorn and Adour are different river basins. The [Adour–Garonne agency](https://www.data.gouv.fr/datasets/aeag-sdage-2022-2027-axes-a-grands-migrateurs-amphihalins) lists eel and Atlantic salmon among its basin's migratory fish, but its designated axes include waterways that are only *potentially* suitable. This does not establish movement among these five sites. Birds using Graveyron during migration [K120] do not establish a tracked journey to Tercis or Élorn.
 
 Still needed: verify local fish and bird movements or remove unsupported map links; compare named local taxa against the French guide, including ten prioritized additions; complete all place-sheet fields, the corrected map and the next-place recommendation. Search results and inaccessible pages are leads, not evidence.
+
+## Passages checked
+
+Short passages from the opened sources, with English summaries:
+
+- [K118](https://bassin-elorn.fr/nos-missions/agriculture-bocage/bocage/travaux-bocagers/): “37,5 km de talus et de haies qui ont été créés.” The programme reports 37.5 km created.
+- [K119](https://www.observatoire-poissons-migrateurs-bretagne.fr/etudes-et-suivis-sur-les-poissons-migrateurs-en-bretagne/237-volet-poissons-migrateurs-2024-29/1809-controle-du-fonctionnement-de-la-passe-a-poissons-de-kerhamon-sur-lelorn-suivi-de-lactivite-ichtyologique-en-2024): “suivi de l'activité ichtyologique en 2024”. The entry lists fish monitoring; its results were not read.
+- [K120](https://www.conservatoire-du-littoral.fr/siteLittoral/136/UTB_RESET/1/5-domaine-de-certes-et-de-graveyron-33_gironde.htm): “la brèche présente dans la digue de la pointe avant l’acquisition, n’a pas été refermée.” The existing breach was not closed.
+- [K121](https://hal.science/hal-05299720v1): “La dépoldérisation accidentelle de la pointe du domaine de Graveyron (10ha)”. The abstract describes 10 hectares accidentally returned to tidal influence.
+- [K122](https://biogeco.hub.inrae.fr/ressources/in-situ-dispositifs-de-terrain-observation-experimentation/ecologie-forestiere/plantations-mixtes-sore): “8 modalités de mélanges avec 4 répétitions.” Eight mixture treatments have four replicates.
+- [K123](https://especes-exotiques-envahissantes.fr/wp-content/uploads/2023/07/jussies_r2.pdf#page=2): “Arrêt en raison de l’inefficacité”. The 2006 buffalo trial was stopped because it did not work.
+- [K124](https://cen-nouvelle-aquitaine.org/wp-content/uploads/2026/03/D7_Suivi-des-effets-de-gestion-sur-les-milieux-agropastoraux_LIFE-Oreka-Mendian_CENNA_r.pdf#page=108): “n’est plus contactée en 2020.” The plant was not detected in the plot in 2020.
+- [K125](https://hal.inrae.fr/hal-04792767v1): “significantly lower in mixed plots than in pure pine plots at both experimental sites.” Fewer seeds were damaged in the mixtures.
+- [Adour–Garonne](https://www.data.gouv.fr/datasets/aeag-sdage-2022-2027-axes-a-grands-migrateurs-amphihalins): “accueillant ou susceptible d’accueillir”. The designated rivers may host fish now or have potential to do so.
