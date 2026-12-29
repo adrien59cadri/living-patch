@@ -2,6 +2,8 @@
 
 Research for [task 102](../tasks.md#102-place-sheets-three-french-coasts). These are proposed places, not playable patches. The Sélune, the Lay and the Rance are separate watersheds; sharing a bay is not evidence that an animal travelled between rivers.
 
+**Which first?** Keep the already-playable Élorn first. For the next map to investigate, recommend the Sélune: its fish sampling and changing former reservoirs provide a documented contrast between passage and a lost lake. The [Élorn's hedge work](https://bassin-elorn.fr/nos-missions/agriculture-bocage/bocage/travaux-bocagers/) is reported without a measured biological comparison; on the Leyre the park reports a [removed weir](https://www.parc-landes-de-gascogne.fr/comprendre/nos-actions/eau/la-leyre/le-label-site-riviere-sauvage), while the [Graveyron account](https://www.conservatoire-du-littoral.fr/siteLittoral/136/UTB_RESET/1/5-domaine-de-certes-et-de-graveyron-33_gironde.htm) describes tidal marsh returning without a quantified comparison. None of these facts settles which game is more fun. The spring, local inventories and tidal mechanics remain open; the separate Marais poitevin and Rance comparisons are left for their own tasks.
+
 ## Sélune: upper river
 
 - **Where and land:** The upper Sélune and its tributaries are running fresh water beyond the former dams, not a particular surveyed spring. INRAE has followed fish throughout the basin since before the removals ([2025 observatory report, pp. 19–20](https://archimer.ifremer.fr/doc/01071/118311/132312.pdf#page=19)). No source for an intervention at the spring itself was found in that report or the [programme's salmon account](https://programme-selune.com/resultats/le-retour-du-saumon-atlantique).
