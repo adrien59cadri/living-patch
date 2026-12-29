@@ -236,3 +236,13 @@ A new wild pond seed can end in `!valley1`. The deal omits this marker. The nurs
 In chapter five the first Step back payment (short code `V`) stops training, recruitment and automatic pulls. The weed schedule changes to one attempt every third turn, cycling through plant invaders. Pests keep their own schedule. At the start of that turn ten thriving plant kinds, twenty plant kinds and two thriving wetland plants at marsh level or higher each add 25 percentage points of resistance. The seed and turn determine the draw. This is a trial calibration. [Evidence and limitations](game-design.md#the-valley-without-us-trial).
 
 Payments three and six release one group each, keeping at least one. Starting the turn after payment six, a manual pull, remaining weed or loss breaks the ten-turn streak. Once earned, the achievement stays. Run `npx tsx app/sim/audit/valley.ts` for the paired comparison.
+
+## Oyster reef
+
+The [harbor records](knowledge/new-york-harbor.md) show wild settlement on unseeded surfaces. A survey records arrivals. It cannot cause them or tell us which adults produced them. This development patch covers New York Harbor, with Soundview as the field example. The following counts, costs and time steps are game assumptions.
+
+- Select Oyster reef on the Pennsylvania map and enable the coastal guide and development places. Both long modes start with four older oysters and smooth cordgrass. Tides exchange water each turn. The reef stays wet. For the six filter feeders with sources in the deck, suspended food renews without adding a species or a scored link.
+- In [settlement.ts](../app/src/lib/settlement.ts), two effort buys one shell surface, up to three. Three effort delivers three young, once per turn. A survey costs one, once per turn. Graphs and Story preserve the counts before the turn ends.
+- After feeding, the colony loses a quarter rounded down, at least one if present. Up to nine survivors enter the older group. On ordinary turns a seeded draw below 0.25 brings no new oysters. Otherwise the draw selects one to three wild young, capped by shell surfaces. Poor settlement prevents arrivals for that turn. Shell persists through losses.
+- Keep the colony alive for three turns without a delivery and survey wild young on two distinct turns in that run for 12 points. A delivery or a total loss clears that evidence. The bonus measures what was observed in play. It does not certify restoration.
+- Replay letters are `H` for shell, `T` for delivery and `R` for survey. With the guide loaded, try `oyster_reef/wild/long-p3100/24/HeTR`. The old trial address opens this place on the map.

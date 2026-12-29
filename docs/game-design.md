@@ -210,7 +210,7 @@ The `pennypack` deck in `pack-tools/packs/0-base.json` lists the species and exp
 
 - Bluegill is in the data but never a card: it was stocked here and is not native to streams that flow to the Atlantic ([USGS](https://nas.er.usgs.gov/queries/FactSheet.aspx?SpeciesID=385)). The native redbreast sunfish plays that part.
 
-See [places](places.md), [water in every patch](#water-in-every-patch) and the [original mode decisions](archive/game-modes.md). Find place proposals in [the roadmap](roadmap.md). The independent [oyster trial](oyster-trial.md) saves only its Settings switch.
+See [places](places.md), [water in every patch](#water-in-every-patch) and the [original mode decisions](archive/game-modes.md). Find place proposals in [the roadmap](roadmap.md). Oyster reef is a place in development on the Pennsylvania map. Lay shell, bring young or survey the reef. [Repeated wild settlement](simulation.md#oyster-reef) earns more than relying on deliveries.
 
 ## Water in every patch
 
