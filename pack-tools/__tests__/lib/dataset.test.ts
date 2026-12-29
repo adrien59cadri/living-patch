@@ -57,6 +57,16 @@ describe('the catalogue', () => {
     expect(errorsOf([a, b], packs, [{ ...eats('bird_a', 'bird_b'), confidence: undefined, evidence: undefined }])[0]).toContain('has no source');
   });
 
+  it('checks the usual diet separately from food eaten only as a tadpole', () => {
+    const packs = [pack('p', 'france', ['amphibian_a', 'plant_b'])];
+    const frog = taxon('amphibian_a', 'A a', { diet: ['carnivore'] });
+    const link = { ...eats(frog.id, 'plant_b'), verb: 'eats_plant' as const };
+    const warnings = (young: boolean) => checkDataset([frog, { ...b, id: 'plant_b' }], packs,
+      [young ? { ...link, by: 'tadpole' } : link]).warnings.filter(w => w.includes('only carnivore'));
+    expect(warnings(false)).toHaveLength(1);
+    expect(warnings(true)).toHaveLength(0);
+  });
+
   it('points out what does not go together', () => {
     const packs = [pack('p', 'france', ['bird_a', 'bird_b'])];
     expect(errorsOf([{ ...a, ecological_role: 'producer' }, b], packs, [eats('bird_a', 'bird_b')])[0]).toContain('a plant does not eat');

@@ -27,6 +27,14 @@ describe('a page that is not the page', () => {
 });
 
 describe('judging a name', () => {
+  it('accepts brown algae in Chromista without loosening ordinary plant checks', () => {
+    const wrack = { id: 'plant_bladder-wrack', latin_name: 'Fucus vesiculosus' };
+    const match = { matchType: 'EXACT', kingdom: 'Chromista', class: 'Phaeophyceae' };
+    expect(judgeName({ ...wrack, form: 'algae' }, match)).toBeNull();
+    expect(judgeName({ ...wrack, form: 'tree' }, match)?.level).toBe('error');
+    expect(judgeName({ ...wrack, form: 'algae' }, { ...match, status: 'SYNONYM' })?.level).toBe('warning');
+  });
+
   const frog = { id: 'amphibian_pig-frog', latin_name: 'Lithobates grylio' };
 
   it('accepts one that is known and of the right kind', () => {
