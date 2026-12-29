@@ -448,11 +448,11 @@ The commands are `fetch-images`, `fix-broken-images`, `fetch-names` and `fetch-c
 
 ## 69. See which species hold up the others
 
-**Goal.** From the player: not every link can be drawn at once, as that is unreadable. A hint on the symbol itself could show that a species supports more of the local life, or could do so.
+**Goal.** From the player: not every link can be drawn at once, as that is unreadable. A hint on the symbol itself could show that a species supports more of the local life, or could do so. **The cards already say it** ("Keystone", and who it links to). This task is only for the symbols in the pictures: the web and the Land view.
 
 **Today**
 - In the web, a **pillar** has a small 🔗 with its number of links: 5, or 3 for a keystone species. Links count both ways, so a hunter that eats a lot can be a pillar without supporting anyone
-- "Keystone" is only a word on the card and in the details. The Land view shows neither
+- The symbols never show "keystone". The Land view shows neither that nor links
 - A photo in the web can already carry a count, 🔗, points, a danger sign, a star and a fence, and its ring already shows what is selected, linked, scored or in danger. There is no room for one more sign on top
 
 **What the data says** (December 2026, all recorded links among the species of a place)
@@ -471,8 +471,8 @@ So few species stand out, and they are the right ones. Only about a third of the
 1. **A wider pale frame** the more others depend on it here, in three steps. Claude's first choice, as it needs no new sign and replaces 🔗
 2. **A slightly larger photo**, in two or three sizes
 3. **Small roots or dots** under the photo
-4. For what a species **could** support: the same mark as an outline, filled in as those species arrive. Shown on cards too, where it helps to choose
-5. For keystone species: one small shape of its own, the same in the web, on cards and in the catalog
+4. For what a species **could** support: the same mark as an outline, filled in as those species arrive
+5. For keystone species: one small shape of its own, the same in the web and the Land view
 
 **Rules for the mark**
 - Never color alone: shape, width or size too. It must work with colors that some people cannot tell apart
@@ -482,6 +482,6 @@ So few species stand out, and they are the right ones. Only about a third of the
 - Show the links only for the species that is tapped, as now
 - Few recorded links can also mean that little was written down. Say "that we know of"
 
-**Then build** the one that the player picks, in the web, the Land view and the cards. Points and pillars keep their rules. If the mark counts something else than a pillar does, make the difference clear or propose one meaning for both. A change of points needs a new rules number and the player's yes.
+**Then build** the one that the player picks, in the web and the Land view. The cards stay as they are, and the mark uses their words. Points and pillars keep their rules. If the mark counts something else than a pillar does, make the difference clear or propose one meaning for both. A change of points needs a new rules number and the player's yes.
 
 **Done when** the pictures are in the pull request with a recommendation, and the player has chosen. Building is a second pull request.
