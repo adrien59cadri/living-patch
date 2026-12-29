@@ -97,7 +97,7 @@ Paths below are relative to the repository root or to `app/src/` for frontend mo
 
 | Concern | Implementation and regression checks |
 |---|---|
-| Daily difficulty | `buildPuzzle` retries thin or easy deals. Preserve casual play with `board.isCalm`, `breedsAt` and `DAILY_CLOSES_EVERY`. Check `casualDaily.test.ts` and `gameVariety.test.ts` after changing scores or the interaction graph. |
+| Daily difficulty | `buildPuzzle` retries thin or easy deals. Preserve casual play with `board.isCalm`, `breedsAt` and `DAILY_CLOSES_EVERY`. Check `casualDaily.balance.test.ts` and `gameVariety.test.ts` after changing scores or the interaction graph. |
 | Population | `birthsOf`, `roomFor` and `feed` govern growth and consumption. `isUnhunted` checks outbreaks. Invasive plants can be pulled. Predators only slow pests marked `only_slowed` in newer long games. |
 | Chapters | `chapters.ts` sets place-specific goals through `landJob` and `goalsNow`. `Chapter.brings` holds back species. Simulation loops must handle `isOver` at chapter boundaries and continue with `goOn`. Check every land with `chapters.test.ts`. |
 | Cards and arrivals | `answersFor` keeps solutions available. `risksOf` and `firstToLeave` handle vulnerable animals. In Let them come, `board.animalsCome` restricts cards to plants and `nearbyOf`, `lackOf` and `settle` govern arrivals. `settling.ts` is view only: which animals are ready, here or raising young. Deck neighbors use `comersOf` and sourced `arrives` data. |
@@ -146,7 +146,7 @@ Check [restoration research](knowledge/README.md) and [place proposals](places.m
 
 ## Commands for daily work
 
-- `npm run check` runs the checks side by side and shows the output only of what failed. When nothing but documents changed since `main`, it leaves the app and data to GitHub. `-- --all` runs everything
+- `npm run check` runs the checks side by side and shows the output only of what failed. When nothing but documents changed since `main`, it leaves the app and data to GitHub. Tests that judge how hard daily patches are (`*.balance.test.ts`) also run there. `-- --all` runs everything
 - `npm run task -- done <number> <pull request> "<short name>"` moves a finished task, and `task -- next` gives the next free number
 - `npm run sheets` renews the [list of places](sheets/README.md)
 - `npm run ship -- <pull request>`, for the reviewer, waits for the checks and merges the commit that passed

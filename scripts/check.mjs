@@ -6,6 +6,9 @@ import { pathToFileURL } from 'node:url';
 /** Files that only the checks of documents and instructions read */
 const isProse = file => /^(docs|\.claude)\//.test(file) || /^[^/]+\.md$/.test(file) || file.endsWith('.instructions.md');
 
+/** Tests that play many games to judge how hard they are. They say little about whether a change works */
+const BALANCE_LATER = ['--', '--', '--exclude', '**/*.balance.test.ts'];
+
 /** The checks for these files, in groups that run one after another. Within a group they run together. */
 export function checksFor(files) {
   const always = ['check:instructions', 'check:docs'];
@@ -25,10 +28,10 @@ function changedFiles() {
   }
 }
 
-function run(name) {
+function run(name, more = []) {
   const start = Date.now();
   return new Promise(resolve => {
-    const child = spawn('npm', ['run', '--silent', name], { shell: process.platform === 'win32' });
+    const child = spawn('npm', ['run', '--silent', name, ...more], { shell: process.platform === 'win32' });
     let output = '';
     child.stdout.on('data', data => { output += data; });
     child.stderr.on('data', data => { output += data; });
@@ -42,10 +45,12 @@ function run(name) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const groups = checksFor(process.argv.includes('--all') ? undefined : changedFiles());
+  const isAll = process.argv.includes('--all');
+  const groups = checksFor(isAll ? undefined : changedFiles());
   if (groups.length === 1) console.log('Only documents changed, so the app and data checks are left to GitHub.');
+  else if (!isAll) console.log('How hard the daily patches are (*.balance.test.ts) is left to GitHub.');
   const passed = [];
-  for (const group of groups) passed.push(...await Promise.all(group.map(run)));
+  for (const group of groups) passed.push(...await Promise.all(group.map(name => run(name, name === 'test' && !isAll ? BALANCE_LATER : []))));
   if (passed.includes(false)) process.exitCode = 1;
   else console.log('All checks passed');
 }
