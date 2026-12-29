@@ -82,7 +82,7 @@ export function WorldOverview({ decks, patches, planned, paths, opened, addPack,
             <progress aria-label="Places started" className="my-2 h-2 w-full accent-emerald-700" value={begun.length} max={places.length} />
             {active.length < begun.length && <p>Some saves could not be replayed. Their scores are unavailable.</p>}
             <p>{chapters} {chapters === 1 ? 'chapter' : 'chapters'} done · {new Set(active.flatMap(p => p.state.patch)).size} species · {points} points</p>
-            <p>{rivers.length ? `${rivers.filter(id => opened.includes(id)).length} of ${rivers.length} rivers free` : 'No river barriers'}</p>
+            <p>{rivers.length ? `${rivers.filter(id => opened.includes(id)).length} of ${rivers.length} river${rivers.length === 1 ? '' : 's'} free` : 'No river barriers'}</p>
             {places.some(d => d.state === 'development') && <p>🚧 Includes places in development</p>}
             </>}
             {future.length > 0 && <p className="mt-3 border-t border-stone-100 pt-3 text-stone-600"><strong>Future ideas</strong> · {future.map(p => p.name).join(', ')}</p>}

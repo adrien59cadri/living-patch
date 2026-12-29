@@ -32,7 +32,7 @@ describe('what the info says a player can do', () => {
   });
 
   it('offers a stream only where one is blocked, and says where it leads', () => {
-    expect(actionsNow(wild, startGame(wild), ['open'])[0].does).toMatch(/Tinicum Marsh and Backyard wood|Backyard wood and Tinicum Marsh/);
+    expect(actionsNow(wild, startGame(wild), ['open'])[0].does).toMatch(/in Tinicum Marsh\.$/);
     const marsh = wildGameIn(deck('tinicum'), species, symbiosis, 'a')!;
     expect(actionsNow(marsh, startGame(marsh), WORLD_ACTIONS).map(a => a.id)).toEqual(['share']);
   });

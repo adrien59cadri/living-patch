@@ -27,12 +27,13 @@ test('restart one region, then the world, without erasing other saves or achieve
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   await link(/^Eastern Pennsylvania/).click();
   await button(/^Pennypack Creek valley/).first().click();
-  const dams = button(/Take out old mill dams/i);
+  await page.getByText(/Work for other places/).click();
+  const dams = button(/^Take them out for/);
   // Scrolling only just into view can leave it under a fixed bar
   await dams.evaluate(b => window.scrollBy(0, b.getBoundingClientRect().top - 150));
   await dams.click();
   await link('World').click();
-  await expect(link(/^Eastern Pennsylvania/)).toContainText('1 of 2 rivers free');
+  await expect(link(/^Eastern Pennsylvania/)).toContainText('1 of 1 river free');
   await expect(link(/^Eastern Pennsylvania/)).toContainText('2 chapters done');
   const before = await saves();
   expect((await firsts()).open).toBeTruthy();
@@ -45,7 +46,7 @@ test('restart one region, then the world, without erasing other saves or achieve
   await button('Restart this map').click();
   await button('Confirm restart').click();
   await page.reload();
-  await expect(page.getByText(/Rivers reconnected: 0 of 2/)).toBeVisible();
+  await expect(page.getByText(/Rivers reconnected: 0 of 1/)).toBeVisible();
   await link('World').click();
   await expect(link(/^Eastern Pennsylvania/)).toContainText('0 of 5 places started');
   await link(/^France/).click();
@@ -116,7 +117,8 @@ test('two Pennsylvania patches, stream and tree survive a world restart by map c
   }, helper);
   await page.reload();
   await button(/^Pennypack Creek valley/).first().click();
-  const dam = button(/Take out old mill dams/i);
+  await page.getByText(/Work for other places/).click();
+  const dam = button(/^Take them out for/);
   await dam.evaluate(b => window.scrollBy(0, b.getBoundingClientRect().top - 150));
   await dam.click();
   await page.goto(map + '/meadow');
@@ -138,10 +140,10 @@ test('two Pennsylvania patches, stream and tree survive a world restart by map c
   await button('Preview map').click();
   expect(await games()).toEqual(empty);
   await button('Replace this map').click();
-  await expect(page.getByText(/Rivers reconnected: 1 of 2/)).toBeVisible();
+  await expect(page.getByText('Every river runs free')).toBeVisible();
   expect(await tree.innerText()).toBe(lessons);
   for (const id of ['pennypack/wild', 'meadow/wild']) expect((await games())[id].game).toEqual(before[id].game);
   await button('Restore previous map').click();
   expect(await games()).toEqual(empty);
-  await expect(page.getByText(/Rivers reconnected: 0 of 2/)).toBeVisible();
+  await expect(page.getByText(/Rivers reconnected: 0 of 1/)).toBeVisible();
 });

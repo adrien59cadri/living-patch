@@ -11,7 +11,7 @@ test('the old address opens the map and the reef plays in both long modes', asyn
   await button(/^Play here$/).click();
   await expect(page).toHaveURL(/world\/northeast_pa\/oyster_reef/);
   const tide = button(/^Show water/);
-  await expect(tide).toContainText('Reef tide 2/2 · 0');
+  await expect(tide).toContainText('Oyster reef 2/2 · 0');
   await button(/^Water ·/).click();
   await tide.click();
   await expect(button(/^Water ·/)).toHaveAttribute('aria-expanded', 'true');

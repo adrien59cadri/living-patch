@@ -67,7 +67,7 @@ test('two devices refuse incompatible maps intact, undo a transfer and continue 
 
     await preview(other, code);
     await button(other, 'Replace this map').click();
-    await expect(other.getByText(/Rivers reconnected: 1 of 2/)).toBeVisible();
+    await expect(other.getByText(/Rivers reconnected: 0 of 1/)).toBeVisible();
     expect(await tree(other)).toBe(lessons);
     await button(other, 'Restore previous map').click();
     expect(await saved(other)).toEqual(before);

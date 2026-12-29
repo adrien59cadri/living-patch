@@ -28,13 +28,13 @@ One unit is a game counter. A turn covers a spell of weather. These are design v
 
 | Land | Left input in addition to rain | Storage | Start / limit | Normal at end | Reserved out |
 |---|---|---|---|---|---|
-| Woods | 0 | Root zone | 2 / 3 | 1–3 | 0 |
-| Meadow | 0 | Shallow soil | 2 / 2 | 1–2 | 0 |
-| Creek | 1 + runoff | Banks | 2 / 3 | 1–3 | 1 downstream |
+| Woods | 0 | Wood soil | 2 / 3 | 1–3 | 0 |
+| Meadow | 0 | Meadow soil | 2 / 2 | 1–2 | 0 |
+| Creek | 1 + runoff | Creek | 2 / 3 | 1–3 | 1 downstream |
 | Marsh | 2 + runoff | Wet hollows | 3 / 3 | 2–3 | 2 ebb |
-| Old field | 0 | Shallow soil | 1 / 2 | 1–2 | 0 |
+| Old field | 0 | Meadow soil | 1 / 2 | 1–2 | 0 |
 | Shady woods | 0 | Deep soil | 3 / 4 | 1–4 | 0 |
-| Hedges and stream | 1 + runoff | Banks and roots | 2 / 3 | 1–3 | 1 downstream |
+| Hedges and stream | 1 + runoff | Stream | 2 / 3 | 1–3 | 1 downstream |
 | Beaver pond | Runoff | Basin behind crest | 4 / 4 | 3–4 | 0 |
 
 The marsh row is for a tidal site. Omit both tidal terms at inland sites. Show the high stage before ebb even on a dry turn. Through-flow stays in the stream even when its banks are dry. Later, replace the runoff input with upstream discharge where connected. Never count both.

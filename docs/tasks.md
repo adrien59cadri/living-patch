@@ -12,6 +12,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 |---|---|---|---|---|
 | 51 | [A drought that matters in the meadow](#51-a-drought-that-matters-in-the-meadow) | Design | Small | Open |
 | 52 | [One land that changes: field, meadow, thicket, wood](#52-one-land-that-changes) | Design | Medium | Open |
+| 53 | [Fish passages where they make sense](#53-fish-passages-where-they-make-sense) | Design, data | Medium | Open |
 | 48 | [One place, one starting point](#48-one-place-one-starting-point) | Design | Medium | After 52 |
 | 45 | [Split game.ts](#45-split-gamets) | Repo | Large | After 51 |
 
@@ -152,3 +153,27 @@ The earlier [land plan](archive/land-plan.md) had this idea: name the land from 
 - At most five questions for the player, each with a recommendation
 
 **Done when** the pull request holds the plan, and no file outside `docs/` has changed.
+
+## 53. Fish passages where they make sense
+
+The player asked why a fish would climb a ladder to the Backyard wood. Nothing would, so new games no longer offer it. The rest of the idea needs the same check. **A plan first**, in the pull request.
+
+**The player's rules**
+1. A ladder is only for a dam that stays and is too high to pass. A natural stream needs none, as salmon climb it by themselves
+2. Beaver dams need no ladder
+3. Fish go only where the water is deep enough for them. Salmon do not go up a creek that is too shallow
+4. A place offers only the barriers that are really there
+
+**What we have read**
+- In a creek of the Klamath basin, 91% of young coho salmon and 54% of young steelhead moved below small dams like a beaver's were found above them within 21 days ([2022 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC9129030/), abstract). It was one place, at low water
+- Dams stop fish, and so do pipes under roads that are "too small or steep" or hang too high ([NOAA](https://www.fisheries.noaa.gov/insight/barriers-fish-migration))
+- **Our stream to Tinicum runs the wrong way.** Three dams on Darby Creek came out. That joined 2.6 miles of upper stream to the lower 9.7 miles, which link to the Delaware ([NOAA](https://response.restoration.noaa.gov/node/1216)). The tidal part at the refuge is on the lower side, so the dams kept fish out of the creek above, not out of the marsh
+- We found no checked number for how deep a creek a salmon needs. Look for one before a salmon place is built
+
+**What to plan**
+- Turn the stream around: which place lies above the barrier, and gains fish? Check whether Pennypack Creek had such dams
+- What a path must say: the barrier, how high it is, which side is upstream, how deep the stream is, and which fish travel that far
+- When a ladder is offered, and which fish can use it, each with a source
+- How saved games keep what they opened. `once_opened` on a path already does this for the wood
+
+**Done when** the plan has a source for each barrier and fish, and no code has changed.

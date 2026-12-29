@@ -18,7 +18,8 @@ const grown = (): GameState => {
   const plants = [...board.speciesById.keys()].filter(id => id.startsWith('plant_') && !board.speciesById.get(id)!.status).slice(0, 40);
   return { ...start, effort: 200, patch: plants, count: Object.fromEntries(plants.map(id => [id, 8])), long: { ...start.long!, chapter: 3, wentOn: true, hasNursery: true, lastHelp: 0 } };
 };
-const river = withRiver(undefined, 'backyard_wood', paths, ['backyard_wood']);
+/** What games saved before December 2026 kept, from when a stream to the wood could be opened */
+const river = { place: '', name: '', species: [], seeds: [], brought: ['fish_american-eel', 'fish_creek-chub'] };
 
 describe('a shared nursery', () => {
   it('needs a nursery, costs effort once, and does not count as help for this patch', () => {
@@ -58,18 +59,22 @@ describe('opening a blocked stream', () => {
     expect(canDo(board, open, { type: 'open', id: 'backyard_wood' })).toBe(true);
   });
 
+  it('brings no fish to the wood in new games, and still replays old ones that opened its stream', () => {
+    expect(board.opens!.filter(o => !o.isRetired).map(o => o.to)).toEqual(['tinicum']);
+    expect(withRiver(undefined, 'backyard_wood', paths, ['backyard_wood'], ['backyard_wood'])).toBeUndefined();
+  });
+
   it('brings fish that no card would, in both kinds of long game', () => {
-    expect(withRiver(undefined, 'backyard_wood', paths, [])).toBeUndefined();
-    for (const id of river!.brought!) expect(wood.species).not.toContain(id);
+    for (const id of river.brought!) expect(wood.species).not.toContain(id);
     for (const seed of ['a', 'b', 'c', 'd']) {
       for (const next of [longGameIn(wood, species, symbiosis, seed, undefined, river)!, wildGameIn(wood, species, symbiosis, seed, undefined, river)!]) {
-        expect([...next.comers!].sort()).toEqual([...river!.brought!].sort());
-        expect(next.deck.filter(id => river!.brought!.includes(id))).toEqual([]);
+        expect([...next.comers!].sort()).toEqual([...river.brought!].sort());
+        expect(next.deck.filter(id => river.brought!.includes(id))).toEqual([]);
         // Something each of them eats was dealt, so they can come one day
         for (const id of next.comers!) for (const need of next.needs.get(id)!) expect(need.providers.length, id).toBeGreaterThan(0);
         const start = startGame(next);
-        expect(comersOf(next, start).ready.length + comersOf(next, start).waiting.length).toBe(river!.brought!.length);
-        expect(nearbyOf(next, start).some(id => river!.brought!.includes(id))).toBe(false);
+        expect(comersOf(next, start).ready.length + comersOf(next, start).waiting.length).toBe(river.brought!.length);
+        expect(nearbyOf(next, start).some(id => river.brought!.includes(id))).toBe(false);
       }
     }
   });
@@ -100,23 +105,23 @@ describe('opening a blocked stream', () => {
   });
 
   it('can have a ladder first: cheaper, for a few kinds, and the way stays blocked for the rest', () => {
-    const ladder: Move = { type: 'ladder', id: 'backyard_wood' };
+    const ladder: Move = { type: 'ladder', id: 'tinicum' };
     expect(priceOf(board, startGame(board), ladder)).toBeNull();
     const built = play(board, grown(), ladder);
     expect(built.effort).toBe(200 - LADDER_COST);
     expect(canDo(board, built, ladder)).toBe(false);
-    // Taking the pipe out later costs what it always did, and leaves nothing to build a ladder for
-    const open = play(board, built, { type: 'open', id: 'backyard_wood' });
+    // Taking the dams out later costs what it always did, and leaves nothing to build a ladder for
+    const open = play(board, built, { type: 'open', id: 'tinicum' });
     expect(open.effort).toBe(200 - LADDER_COST - OPEN_COST);
-    expect(canDo(board, play(board, grown(), { type: 'open', id: 'backyard_wood' }), ladder)).toBe(false);
-    const broughtWith = (opened: string[], ladders: string[]) => withRiver(undefined, 'backyard_wood', paths, opened, ladders)?.brought;
+    expect(canDo(board, play(board, grown(), { type: 'open', id: 'tinicum' }), ladder)).toBe(false);
+    const broughtWith = (opened: string[], ladders: string[]) => withRiver(undefined, 'tinicum', paths, opened, ladders)?.brought;
     expect(broughtWith([], [])).toBeUndefined();
-    expect(broughtWith([], ['backyard_wood'])).toEqual(['fish_american-eel']);
-    expect(broughtWith(['backyard_wood'], ['backyard_wood'])).toEqual(river!.brought);
+    expect(broughtWith([], ['tinicum'])).toEqual(['fish_american-eel']);
+    expect(broughtWith(['tinicum'], ['tinicum'])).toEqual(['fish_american-eel']);
     saveLong('pennypack/wild', { rules: 24, seed: 'a', moves: [ladder] });
-    expect([openedStreams(), builtLadders()]).toEqual([[], ['backyard_wood']]);
+    expect([openedStreams(), builtLadders()]).toEqual([[], ['tinicum']]);
     saveLong('pennypack/wild', { rules: 24, seed: 'b', moves: [] });
-    expect(builtLadders()).toEqual(['backyard_wood']);
+    expect(builtLadders()).toEqual(['tinicum']);
     restartWorld();
     expect(builtLadders()).toEqual([]);
   });

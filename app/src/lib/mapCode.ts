@@ -48,8 +48,8 @@ export function inspectRegion(input: string, here: Deck[], data: Data) {
   const places: string[] = raw.places;
   const paths = data.paths.filter(p => p.between.every(id => places.includes(id)));
   if (!list(raw.open, places) || !list(raw.played, places) || !list(raw.learned, Object.keys(LEARN_SHORT))
-    || !list(raw.opened, paths.flatMap(p => p.opens ? [p.opens.to] : []))
-    || !list(raw.ladders, paths.flatMap(p => p.opens?.ladder ? [p.opens.to] : []))
+    || !list(raw.opened, paths.flatMap(p => [p.opens, p.once_opened].flatMap(o => o ? [o.to] : [])))
+    || !list(raw.ladders, paths.flatMap(p => [p.opens?.ladder && p.opens, p.once_opened].flatMap(o => o ? [o.to] : [])))
     || !list(raw.corridors, paths.flatMap(p => p.road ? [corridorOf(p.between[0], p.between[1])] : []))
     || !(raw.level === null || LEVEL_IDS.includes(raw.level)) || !Array.isArray(raw.games) || raw.games.length > places.length) throw new Error(invalid);
   const { opened, ladders, corridors, played, learned, open, level } = raw;
