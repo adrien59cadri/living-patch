@@ -1,5 +1,4 @@
-import { VOLES_HOLD, isOpenLife } from './growth';
-import { isFloorPlant } from './light';
+import { VOLES_HOLD, isFloorPlant, isOpenLife } from './land';
 import type { Species, Start } from '../types';
 import { damBuilders, isThreatened, isWet, likesWetGround } from './ground';
 import { floorPlants } from './landSteps';

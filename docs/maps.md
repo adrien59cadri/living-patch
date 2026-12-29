@@ -7,7 +7,7 @@ One page for all map ideas, so that each region gets a whole map with real choic
 ## What makes a good map
 
 1. **One place, one land, one start.** Another condition is another place, if it plays differently enough ([plan](world-plan.md#1-places))
-2. **Each place asks one thing that no other place asks**
+2. **Each place asks one thing that no other place asks, and is fixed its own way** (decided by the player). The same volunteers must not solve every place ([ideas](world-plan.md#9-different-ways-to-fix-a-place))
 3. **More places than you need.** About ten on a map, with its goal reached after about six. So the player chooses
 4. **Helping one neighbor means not helping another yet** ([task 55](tasks.md#55-a-map-with-real-choices))
 5. **The land can become something else**, and more than one end is good. Each place lists its possible changes from the [types of land](land-types.md)
@@ -51,18 +51,16 @@ The Delaware basin in eastern Pennsylvania. Five places are built. Details in [p
 
 ```mermaid
 flowchart TD
-  dam[After the dam broke] -.-|alternative start| pond[Beaver pond]
-  pond -.-|unverified| creek[Pennypack, the creek]
+  pond[Beaver pond] -.-|unverified| creek[Lower Pennypack, the creek]
   brook[Mountain brook] --> lehigh((Lehigh))
   lehigh --> delaware((Delaware))
   creek --> delaware
   mussel[Mussel river] --> delaware
   delaware <-->|Darby Creek and tide| tinicum[Tinicum Marsh]
-  field[Overgrown field] -.-|alternative condition| meadow[Meadow]
-  farm[Worn-out farm field] -.-|can become| meadow
+  farm[Worn-out farm field] -.-|can become| meadow[Meadow]
   meadow -.-|unverified| wood[Backyard wood]
-  wood -.-|unverified| deer[Pennypack, the woods]
-  deer -.-|unverified| creek
+  wood -.-|unverified| deer[Upper Pennypack, the woods]
+  deer -->|Pennypack Creek| creek
 ```
 
 Arrows follow water, not observed fish journeys. The Lehigh and Delaware join the creeks and are not places to play. Dotted lines are alternative conditions or proposed connections, **not evidenced animal travel**. Our Beaver pond is a made-up spot. See the [place sheets](sheets/pennsylvania.md) for what was observed and what was not found.
@@ -70,18 +68,18 @@ Arrows follow water, not observed fish journeys. The Lehigh and Delaware join th
 | Place | Land at the start | What it can become | The choice it asks | State |
 |---|---|---|---|---|
 | Beaver pond | Pond | Marsh, wet meadow | Feed the beavers, or mend the dam yourself | Built |
-| After the dam broke | Wet meadow | Pond again, or thicket and wet woods | Bring the water back, or let it grow up | A start today |
+| After the dam broke | Wet meadow | Pond again, or thicket and wet woods | Bring the water back, or let it grow up | Stays in single patches |
 | Meadow | Meadow | Thicket, young woods | How much to mow, and when | Built |
-| Overgrown field | Thicket | Meadow, or young woods | Open it again, or help the wood along | A start today |
+| Overgrown field | Thicket | Meadow, or young woods | Open it again, or help the wood along | Stays in single patches |
 | Worn-out farm field | Bare soil | Meadow, thicket or a wood | Cover the soil, sow at once, or let it come | [In research](land-plan.md#5-bare-ground-the-worn-out-farm-field), the hardest here |
 | Backyard wood | Shady woods | Sunny gaps | Where to let light in before the weeds | Built |
-| Pennypack, the woods | Shady woods with too many deer | Woods with young trees, or bare ground | Deer first, or planting first | A start today |
-| Pennypack, the creek | Creek after a flood | Living banks | Hold the bank quickly, or plant what lasts | A start today |
+| Upper Pennypack, the woods | Shady woods with too many deer | Woods with young trees, or bare ground | Deer first, or planting first | A start today |
+| Lower Pennypack, the creek | Creek after a flood | Living banks | Hold the bank quickly, or plant what lasts | A start today |
 | Mountain brook | Shady wood with a cold stream | Warmer and more open if the hemlocks die | Shade first, or the way for fish first | Idea |
 | Mussel river | River | Clearer water with plants | Fish first, as they carry the young mussels | [Researched](knowledge/mussel-river.md): not yet for a deck |
 | Tinicum Marsh | Freshwater tidal marsh | Open water, or reed | Reed out, or room for water birds | Built |
 
-The [world plan](world-plan.md#1-places) proposes to drop the broken dam and the overgrown field as places of their own: they are 89% the pond and 96% the Meadow. It waits for the player.
+The broken dam and the overgrown field are no places of their own, as the player wants fewer near copies: they are 89% the pond and 96% the Meadow ([world plan](world-plan.md#1-places)).
 
 **Goals that pull apart**: the most kinds of species, a way for eels from the marsh to the brook, or the fewest turns.
 

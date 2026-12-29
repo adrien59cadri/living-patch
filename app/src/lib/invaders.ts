@@ -1,7 +1,7 @@
 /** Invasive plants and pests: when they come, what they take and what holds them back. */
 import { HELPERS_DID } from './nursery';
 import { canLive } from './needs';
-import { GAPS } from './light';
+import { GAPS } from './land';
 import type { Board, GameState, Invader } from './board';
 import { countOf, isLasting, isOver, isPlant, likesWetGround, nameOf } from './ground';
 import { BITE, appetiteOf, biteOf, eatenNext } from './herd';

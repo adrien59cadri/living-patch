@@ -7,13 +7,12 @@ import { WaterBox, type WaterLink } from './WaterBox';
 import { repairNews, waterPreview } from '../../lib/waterView';
 import { profiles } from '../../lib/waterBudget';
 import { MEADOW, POND, WATER } from '../../lib/water';
-import { GAPS, GIRDLED_FALLS_AFTER, LIGHT } from '../../lib/light';
-import { GROWTH, THICKET, VOLES_HOLD } from '../../lib/growth';
+import { GAPS, GIRDLED_FALLS_AFTER, GROWTH, LIGHT, THICKET, VOLES_HOLD } from '../../lib/land';
 import { fromWhere, comersOf, neighborOf } from '../../lib/arrivals';
 import { damBuilders, likesDryGround, nameOf, countOf, isOver, damKeepers, isLasting, isMixed, plantKinds } from '../../lib/ground';
 import { biteOf, appetiteOf, eatenNext, isWalled } from '../../lib/herd';
 import { diesNext, nativesNeeded, attackedNext, eatersOf, nextArrival } from '../../lib/invaders';
-import { closesNext, crownsCloseNext, leftInShade, treeToCut, hurtByMowing, leftShaded, seedlingEaters } from '../../lib/landSteps';
+import { closesNext, leftAt, treeToCut, hurtByMowing, seedlingEaters } from '../../lib/landSteps';
 import { dependOn, risksOf } from '../../lib/needs';
 import { MOST_SEEDS, SEED_COST, THRIVING_AT, BEAVERS_DAM, HEDGE_KINDS, DRIVES_PEST_OUT, LIVING_BANK, NURSERY_GROWS, RAISE_SCARCEST, LONG_INVADER_EVERY, CHAPTER_POND_COST, RUNAWAY_BITE, MIX_KINDS } from '../../lib/numbers';
 import { canHelp, raisable, raisedNext, wantBox } from '../../lib/nursery';
@@ -293,7 +292,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
   if (state.woody !== undefined) {
     const { woody } = state;
     const closes = closesNext(board, state);
-    const gone = closes !== null ? leftShaded(board, state, woody + 1).length : 0;
+    const gone = closes !== null ? leftAt(board, state, woody + 1).length : 0;
     const voles = seedlingEaters(board, state);
     const hurt = hurtByMowing(board, state).length;
     // What this place is about, so it comes before the rest
@@ -320,8 +319,8 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
   }
   if (state.light !== undefined) {
     const { light, opensAt } = state;
-    const closes = crownsCloseNext(state);
-    const gone = closes !== null ? leftInShade(board, state, light - 1).length : 0;
+    const closes = closesNext(board, state);
+    const gone = closes !== null ? leftAt(board, state, light - 1).length : 0;
     const tree = treeToCut(board, state);
     const canCut = priceOf(board, state, { type: 'fell' }) !== null;
     const weeds = board.invaders.filter(i => !i.pest && state.cover[i.species.id] > 0).length;

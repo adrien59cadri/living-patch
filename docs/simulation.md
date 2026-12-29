@@ -124,8 +124,8 @@ The preview `lossesNext` plays the coming turn and returns its loss records, so 
 | [Water box](../app/src/lib/waterView.ts) | The forecast plays three End moves on copies to identify plant losses if you do nothing. Job previews apply one move to a copy before forecasting. The history graph uses the stored amount and usable limit at each recorded turn. |
 | [Beaver pond](../app/src/lib/water.ts) in daily games | Water ranges from meadow through wet meadow and marsh to pond. Losing a dam drops the level. Plants feed beavers, beavers raise water and the new level changes which plants can stay. Dry years interrupt recovery. |
 | Pond and wet ground | Digging a pond releases reserved aquatic species. A dam can wet the surrounding ground. Wetland ratings change room for plants. These effects are distinct from the Beaver pond's water gauge. |
-| [Meadow](../app/src/lib/growth.ts) | Woody growth moves open land toward young woods. Voles slow succession. Mowing restores open ground but can reduce grass dwellers and insects. A management plan can keep part open. |
-| [Backyard wood](../app/src/lib/light.ts) | Felling opens a gap immediately. Girdling delays the opening and leaves standing wood. Crowns close over time. Light helps both the understory and weeds. |
+| [Meadow](../app/src/lib/land.ts) | Woody growth moves open land toward young woods. Voles slow succession. Mowing restores open ground but can reduce grass dwellers and insects. A management plan can keep part open. |
+| [Backyard wood](../app/src/lib/land.ts) | Felling opens a gap immediately. Girdling delays the opening and leaves standing wood. Crowns close over time. Light helps both the understory and weeds. |
 | Élorn valley | Hedge-forming plants hold soil back. Runoff can drive out species that require clean gravel. Habitat engineering can therefore protect a fish without feeding it. |
 
 ## How species travel

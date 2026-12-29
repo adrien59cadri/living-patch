@@ -6,8 +6,7 @@ import { play, startGame } from '../game';
 import { mostOf } from '../ground';
 import { ROOM } from '../numbers';
 import { costOf } from '../prices';
-import { GROWTH, growthFit } from '../growth';
-import { LIGHT, lightFit } from '../light';
+import { GROWTH, LIGHT, growthFit, lightFit } from '../land';
 import { WATER, fitAt } from '../water';
 import { fitWords, nextStep, stepsOf, workPreview } from '../habitatSteps';
 

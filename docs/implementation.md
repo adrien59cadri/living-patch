@@ -117,7 +117,7 @@ All in `app/src/lib`. `game.ts` holds `startGame`, `play`, `endTurn` and the car
 | `ground.ts`, `needs.ts`, `population.ts` | What suits the ground, what leaves with what, food, room, hunters and births |
 | `arrivals.ts`, `nextWish.ts` | Who comes by itself, the next wish and the cards that answer it |
 | `invaders.ts`, `herd.ts`, `trouble.ts` | Invaders and pests, deer, and floods, blights and the like |
-| `landSteps.ts`, `waterBudget.ts` | Mowing, trees, shade and ponds, and how water moves |
+| `land.ts`, `landSteps.ts`, `waterBudget.ts` | Mowing, trees, shade and ponds, and how water moves |
 | `nursery.ts`, `prices.ts`, `score.ts` | Nursery and seeds, what a move costs, links and points |
 
 Import from the file that has the function. `game.ts` passes nothing on, and only `import type` may go in a circle.
@@ -133,8 +133,8 @@ Pennsylvania decks live in `pack-tools/packs/0-base.json`. The Élorn deck lives
 | `pennypack` | Chapter two depends on creek banks, the forest floor or meadow invaders. |
 | `tinicum` | Marsh habitat with midges supporting fish. |
 | `beaver_pond` | `water.ts` tracks water from meadow to pond. Dam breaks, beavers, building and draining alter the level. |
-| `meadow` | `growth.ts` tracks woody succession. Voles and mowing slow it. See [types of land](land-types.md). |
-| `backyard_wood` | `light.ts` tracks canopy gaps. `begins_with` supplies the opening community. |
+| `meadow` | `land.ts` tracks woody succession. Voles and mowing slow it. See [types of land](land-types.md). |
+| `backyard_wood` | `land.ts` tracks canopy gaps. `begins_with` supplies the opening community. |
 | `elorn` | `makes_hedge` plants protect species needing `clean_gravel` from runoff. |
 
 Check [restoration research](knowledge/README.md) and [place proposals](places.md) before adding scenarios. A guide's `familiarity` describes how recognizable species are to players. It is independent of a player's Life List tier.
