@@ -23,12 +23,12 @@ For [task 59](../tasks.md#59-place-sheets-the-french-atlantic). These are real-s
 - **Life and links:** The two named trees need checking against the French guide. Movement from this inland site to another proposed place: not found.
 - **Verdict:** Candidate with a measured treatment comparison; the local wildlife inventory remains to be checked.
 
-## Adour marshes: Tercis-les-Bains
+## Adour marshes: Saint-Vincent-de-Paul
 
-- **Where and work:** The CPIE Seignanx et Adour reports trials against water primrose in communal flood meadows including Tercis [K123]. Its 2013 follow-up describes an exceptional flood, and says mowing and ensiling results were difficult to interpret. A 2006 buffalo trial was abandoned as ineffective.
-- **Land and choice:** Floodable wet meadow and channels. Manage water levels and invasive plants, or leave more flooding and grazing room; effects depend on the site and season. A confirmed successful local water-level intervention and its duration: not found in K123.
-- **Life and links:** The report identifies *Ludwigia grandiflora*; compare the named plants with the guide before proposing additions. The barthes are in the Adour and Luy floodplains [K123]; travel between this meadow and another proposed site: not found.
-- **Verdict:** Strong documented setback; a site-specific inventory and successful intervention are still needed.
+- **Where and work:** At Barthe du Pouy, the Landes fishing federation and partners improved a water-control threshold in autumn 2010–2011 and report about four hectares restored [K128]. The site was too dry during pike spawning; the municipality now manages boards and two gates to inundate the meadow at the right time. The report describes electrical fishing as monitoring, but gives no post-work recruitment numbers.
+- **Land and choice:** Floodable wet meadow and channels. Hold water for pike spawning or draw it down, with timing and fish passage to be checked. Cattle and horses keep the meadow open according to the project sheet; water primrose continued to spread despite control [K128]. A directly measured treatment comparison: not found.
+- **Life and links:** The project aims to improve pike spawning habitat; `fish_northern-pike` is already in the French guide [K128]. The report describes the site as an Adour floodplain and names the Ouzente, but does not establish travel from this meadow to any other selected place.
+- **Verdict:** Better documented water-management candidate than Tercis; a site-specific species inventory and measured post-restoration fish outcomes remain needed. Tercis's buffalo experiment was stopped as ineffective [K123], but that is a different site and cannot be used as Saint-Vincent's result.
 
 ## Basque Country: Rhune–Choldocogagna
 
@@ -41,7 +41,7 @@ For [task 59](../tasks.md#59-place-sheets-the-french-atlantic). These are real-s
 
 The Élorn and Adour are different river basins. The [Adour–Garonne agency](https://www.data.gouv.fr/datasets/aeag-sdage-2022-2027-axes-a-grands-migrateurs-amphihalins) lists eel and Atlantic salmon among its basin's migratory fish, but its designated axes include waterways that are only *potentially* suitable. This does not establish movement among these five sites. Birds using Graveyron during migration [K120] do not establish a tracked journey to Tercis or Élorn.
 
-The Teich reserve reports tracked spoonbills passing through Arcachon Bay [K126]; the Orx reserve reports individually identified spoonbills stopping there [K127]. Neither page establishes that the same bird travelled between Graveyron and Tercis, the selected sites. Orx and Teich are evidence for further research, not substitutes for those sites.
+The Teich reserve reports tracked spoonbills passing through Arcachon Bay [K126]; the Orx reserve reports individually identified spoonbills stopping there [K127]. Neither page establishes that the same bird travelled between Graveyron and Saint-Vincent, the selected sites. Orx and Teich are evidence for further research, not substitutes for those sites.
 
 ## First guide comparison
 
@@ -52,7 +52,8 @@ Exact scientific names checked against the catalog and the 163-species French gu
 | Sore | *Pinus pinaster* | Not found | Main planted tree in the mixed-stand experiment [K122] |
 | Sore | *Betula pendula* | Not found | Its experimental mixture with pine is the comparison [K122] |
 | Sore | *Leptoglossus occidentalis* | Not found | Invasive seed bug measured on pine cones [K125]; assess whether it belongs in a future deck |
-| Tercis | *Ludwigia grandiflora* | Not found | Water primrose targeted in the flood-meadow trials [K123]; check taxonomic identity and site-specific management |
+| Saint-Vincent | Northern pike | Present: `fish_northern-pike` | Spawning habitat is the target of the meadow restoration [K128] |
+| Adour barthes | *Ludwigia grandiflora* | Not found | Water primrose targeted in flood-meadow trials including Tercis [K123]; the Saint-Vincent sheet calls it jussie but does not identify it to species [K128] |
 | Rhune | *Lithodora prostrata* | Not found | Sensitive heath plant not detected on the monitored plot in 2020 [K124] |
 | Rhune | *Agrostis curtisii* | Not found | Dominant grass on the monitored plot [K124, PDF p. 107] |
 | Rhune | *Danthonia decumbens* | Not found | Grass reported on the monitored plot [K124, PDF p. 107]; check accepted name |
@@ -79,3 +80,4 @@ Short passages from the opened sources, with English summaries:
 - [Adour–Garonne](https://www.data.gouv.fr/datasets/aeag-sdage-2022-2027-axes-a-grands-migrateurs-amphihalins): “accueillant ou susceptible d’accueillir”. The designated rivers may host fish now or have potential to do so.
 - [K126](https://www.reserve-ornithologique-du-teich.com/migration-post-nuptiale-chez-la-spatule-blanche/): “sont de passage sur le Bassin d’Arcachon”. The reserve reports tracked spoonbills passing through the bay, not the selected sites.
 - [K127](https://www.reserve-naturelle-marais-orx.fr/proteger/les-etudes-scientifiques/la-spatule-blanche2/le-suivi-scientifique): “plus de 1400 spatules ont été individualisées”. The reserve reports individually identifying over 1,400 spoonbills; it does not identify a journey between the selected sites.
+- [K128, PDF p. 1](https://www.eau-adour-garonne.fr/_resources/commun/Documentation%2520Agence/Documentation%2520th%25C3%25A9matique/Agriculture%2520-%2520Pesticide/Guide%2520technique%2520fray%25C3%25A8res%2520%25C3%25A0%2520brochet/FICHE%25209%2520St%2520Vincent%2520de%2520Paul%2520FD40.pdf?download=true): “la fermeture de deux vannes permettant la mise en eau de la prairie pendant la période de reproduction du brochet.” Two gates are closed to flood the meadow during pike spawning.
