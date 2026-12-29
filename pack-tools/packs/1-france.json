@@ -1145,11 +1145,12 @@
         ]
       },
       "research": {
-        "step": "started",
+        "step": "done",
         "says": {
-          "en": "We are checking hedge work along the river, and how the valley links to other places.",
-          "fr": "Nous vérifions les travaux sur les haies le long de la rivière, et les liens de la vallée avec d’autres sites."
-        }
+          "en": "Works as it is. We found no measured result of hedges for the river.",
+          "fr": "Le jeu tient tel quel. Nous n’avons trouvé aucun effet mesuré des haies sur la rivière."
+        },
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/france-atlantic.md#élorn-valley-hedges"
       }
     }
   ],
@@ -1359,11 +1360,12 @@
         ]
       },
       "research": {
-        "step": "started",
+        "step": "done",
         "says": {
-          "en": "Candidate site: the Graveyron marshes, where the sea came back in.",
-          "fr": "Site candidat : les marais de Graveyron, où la mer est revenue."
-        }
+          "en": "Promising: a marsh at Graveyron where the sea came back in. Results and most species are missing.",
+          "fr": "Prometteur : un marais à Graveyron où la mer est revenue. Il manque des résultats et la plupart des espèces."
+        },
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/france-atlantic.md#arcachon-bay-graveyron"
       }
     },
     {
@@ -1407,11 +1409,12 @@
         ]
       },
       "research": {
-        "step": "started",
+        "step": "done",
         "says": {
-          "en": "Candidate site: a trial at Sore, with pine and birch planted together.",
-          "fr": "Site candidat : un essai à Sore, où pins et bouleaux sont plantés ensemble."
-        }
+          "en": "Promising: at Sore, pines mixed with birch lost fewer seeds to an invasive bug. The local wildlife is missing.",
+          "fr": "Prometteur : à Sore, les pins mêlés aux bouleaux perdent moins de graines à cause d’une punaise invasive. Il manque la faune locale."
+        },
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/france-atlantic.md#les-landes-sore-pine-and-birch-trial"
       }
     },
     {
@@ -1523,11 +1526,12 @@
         ]
       },
       "research": {
-        "step": "started",
+        "step": "done",
         "says": {
-          "en": "Candidate site: heath near the Rhune, where gorse is cut to keep it open.",
-          "fr": "Site candidat : une lande près de la Rhune, où l’on coupe les ajoncs pour la garder ouverte."
-        }
+          "en": "A good lesson: cutting gorse where there was little of it harmed a rare plant. Animals are missing.",
+          "fr": "Une bonne leçon : couper des ajoncs là où il y en avait peu a nui à une plante rare. Il manque les animaux."
+        },
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/france-atlantic.md#basque-country-rhunecholdocogagna"
       }
     },
     {
@@ -1564,11 +1568,12 @@
         ]
       },
       "research": {
-        "step": "started",
+        "step": "done",
         "says": {
-          "en": "Chosen site: a flood meadow at Saint-Vincent-de-Paul, where water is held for spawning pike.",
-          "fr": "Site retenu : une prairie inondable à Saint-Vincent-de-Paul, où l’eau est retenue pour la reproduction du brochet."
-        }
+          "en": "The best next place to build here: a flood meadow where water is held for spawning pike. Fish numbers are missing.",
+          "fr": "Le meilleur prochain lieu à construire ici : une prairie inondable où l’eau est retenue pour la reproduction du brochet. Il manque des chiffres sur les poissons."
+        },
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/france-atlantic.md#adour-marshes-saint-vincent-de-paul"
       }
     },
     {

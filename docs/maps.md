@@ -134,11 +134,11 @@ New York Harbor and the Pine Barrens are not in the Delaware creeks above, so th
 
 ## 3. France
 
-Eleven places in [places in France](places-france.md), and the Camargue below. They lie too far apart for one map with real links. The draft makes three lines, each with a journey that joins it.
+Eleven places in [places in France](places-france.md), and the Camargue below. They lie too far apart for one map with real links. The draft groups them into three lines; the journeys still need evidence.
 
 | Line | Places | What joins them | What is new |
 |---|---|---|---|
-| **The Atlantic** | Élorn valley (in development), Arcachon, Les Landes, marshes of the Adour, Basque Country | Eels and salmon from the sea, and birds along the coast | Hedges, tides, one kind of tree everywhere, water let back in, grazing |
+| **The Atlantic** | Élorn valley (in development), Arcachon, Les Landes, marshes of the Adour, Basque Country | Eels use the Élorn and the wider Certes–Graveyron estate, not a proven journey between them. Élorn and Adour are separate basins; the Lanton reaches Arcachon Bay. See the [research](sheets/france-atlantic.md#connections-and-outstanding-work) | Hedges, tides, one kind of tree everywhere, water let back in, grazing |
 | **The Loire** | Loire and Cher, Sologne, Tronçais | The river, then beavers and otters | Sandbanks that need floods, ponds that close in, old oaks |
 | **The mountains** | Chartreuse, Vercors, Écrins | Animals that move up and down, and vultures | Dead wood, a young forest without holes, a short summer |
 
