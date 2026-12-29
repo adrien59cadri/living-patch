@@ -134,6 +134,7 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
     const patches = patchesOf(deck, { species, symbiosis }, readLong);
     return patches.map(patch => helpFrom(patch, place, by, true)).find(help => help !== null) ?? [];
   });
+  const needsHelp = mode === 'wild' && !readLong(shelfId) && offers().length > 0;
   const startLong = (help?: Help, start?: string, isSlow?: boolean) => {
     const seed = newSeed(start, isSlow, level) + trialSuffix;
     saveLong(shelfId, { seed, moves: [], rules: LONG_RULES, ...(mode === 'wild' && { help: withRiver(help, place.id, paths, openedStreams(), builtLadders()) }) });
@@ -151,12 +152,12 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
   // Only offer the new-game choice on arrival from the menu, never again on reload.
   const [trial] = useState(() => params.get('trial') ?? undefined);
   useEffect(() => {
-    if (params.has('trial')) {
+    if (params.has('trial') && !needsHelp) {
       const rest = new URLSearchParams(params);
       rest.delete('trial');
       setParams(rest, { replace: true });
     }
-  }, [params, setParams]);
+  }, [params, setParams, needsHelp]);
   const guided = isNew || params.has('guide');
   const isGuided = guided && guide !== null;
   const endGuide = () => {
@@ -171,6 +172,8 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
   if (mode === 'wild' && decks.length > 0 && !known) return <Navigate to={WORLD} replace />;
   // The map says what opens it
   if (isClosed) return <Navigate to={mapPath(place.region)} replace />;
+  // A direct link to an unstarted place must not bypass available help.
+  if (needsHelp) return <Navigate to={`${mapPath(place.region)}?place=${place.id}${trial === 'betaSlow' ? '&trial=betaSlow' : ''}`} replace />;
 
   return (
     <div className="space-y-4">
@@ -187,7 +190,7 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
       {!isGuided && mode === 'long' && longBoard && !longBoard.standsAlone && (
         <p className="text-sm text-stone-600">You began this game when long games still counted for your world, so it goes on doing so. A new one stands alone.</p>
       )}
-      {!isGuided && longBoard && <NewGame key={shelfId} trial={trial} hasSave={!!readLong(shelfId)} canBeSlow={preferences.betaSlow} level={level} isWorldLevel={begunAt !== null} onStart={startLong} onRestart={restart} starts={place.starts} offers={offers} brought={place && mode === 'wild' ? withRiver(undefined, place.id, paths, openedStreams(), builtLadders())?.brought : undefined} nameOf={id => getCommonName(speciesById.get(id)?.common_name) ?? id} />}
+      {!isGuided && longBoard && <NewGame key={shelfId} trial={trial} hasSave={!!readLong(shelfId)} canBeSlow={preferences.betaSlow} level={level} isWorldLevel={begunAt !== null} isWorld={mode === 'wild'} onStart={startLong} onRestart={restart} starts={place.starts} offers={offers} brought={place && mode === 'wild' ? withRiver(undefined, place.id, paths, openedStreams(), builtLadders())?.brought : undefined} nameOf={id => getCommonName(speciesById.get(id)?.common_name) ?? id} />}
       {isGuided ? <Guide board={guide} onDone={endGuide} next={isLong ? 'Go to your patch' : "Play today's patch"} />
         : longBoard ? <Game key={`${mode}/${longBoard.seed}/${run}`} board={longBoard} goal={null} region={place.region} shelf={longShelf(longBoard, shelfId, map ? state => saveOpen(map.scope, opensNow(place.id, { board: longBoard, state }, map.all)) : undefined)} place={place.id} mode={mode} connected={connected.map(c => c.deck)} opens={map && place.state !== 'development' ? state => <Opens place={place.id} closed={map.closed} kept={readOpen(map.scope)} board={longBoard} state={state} /> : undefined} />
         : puzzle ? <Game key={puzzle.board.seed} board={puzzle.board} goal={puzzle.goal} shelf={shelfOfDay(puzzle.board, today)} place={place.id} mode={mode} /> : (

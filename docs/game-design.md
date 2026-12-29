@@ -146,6 +146,8 @@ A creek dam costs 15 and holds for twelve turns unless renewed. Repair near expi
 
 [Connections](../app/src/lib/patches.ts) filter arrivals by destination, route and recorded travel ability. Up to twelve species can come from a neighboring patch in Let them come. Help is copied when a patch starts so playing upstream tomorrow cannot rewrite yesterday’s downstream game. A shared nursery costs 10 beyond the nursery and can offer up to six plants. A corridor across a road costs 25 and works both ways. Removing a stream barrier and building a fish ladder differ in who can pass.
 
+On the map, a new patch takes help if a neighbor can give it; if several can, the player picks one. With no available help it starts without a choice. Map starts use the usual situation, while single patches retain their start choices. Restarting the same patch keeps its original deal and help.
+
 - **Seed**: 8 effort for one plant with 7 or more, up to 3 kinds. It grows from the start in the new game. The federal [Seeds of Success](https://www.blm.gov/sites/default/files/docs/2026-03/SOS_Protocol_Quick_Guide_And_Glossary_2026.pdf) rule is at most 20% of the ripe seed in a day, so the patch loses nothing.
 - **Why it is true to life**: patches linked by strips of habitat gained 24 more kinds of plants in 18 years than patches without ([Damschen and others 2019](https://news.wisc.edu/?p=64037)). That is plants in South Carolina. Which places are linked here, and the numbers, are game rules. Each path says in `about` what is real.
 

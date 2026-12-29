@@ -122,6 +122,7 @@ test('two Pennsylvania patches, stream and tree survive a world restart by map c
   await dam.evaluate(b => window.scrollBy(0, b.getBoundingClientRect().top - 150));
   await dam.click();
   await page.goto(map + '/meadow');
+  await button('Start next to your Pennypack Creek valley').click();
   await button('End turn').click();
   await page.goto(map);
   const before = await games();
