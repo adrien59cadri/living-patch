@@ -123,7 +123,7 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
       return mode === 'wild' ? wildGameIn(place, species, symbiosis, seed, LONG_RULES, withRiver(undefined, place.id, paths, openedStreams(), builtLadders())) : longGameIn(place, species, symbiosis, seed);
     }
     const rules = saved.rules ?? 1;
-    return mode === 'wild' ? wildGameIn(place, species, symbiosis, saved.seed, rules, saved.help) : longGameIn(place, species, symbiosis, saved.seed, rules, rules, saved.help);
+    return mode === 'wild' ? wildGameIn(place, species, symbiosis, saved.seed, rules, saved.help) : longGameIn(place, species, symbiosis, saved.seed, rules, saved.help);
     // A change of level is for the next game, not for one on the screen
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [place, shelfId, species, symbiosis, paths, mode, isLong, longSeed]);
@@ -131,7 +131,7 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
   /** What the player's other patches could give a new game here. Their games are played back for it, so only when asked */
   const offers = () => (mode !== 'wild' ? [] : connected).flatMap(({ deck, by }) => {
     // A place may hold an older long game too. Only one of the two is offered
-    const patches = patchesOf(deck, { species, symbiosis }, readLong, true);
+    const patches = patchesOf(deck, { species, symbiosis }, readLong);
     return patches.map(patch => helpFrom(patch, place, by, true)).find(help => help !== null) ?? [];
   });
   const startLong = (help?: Help, start?: string, isSlow?: boolean) => {

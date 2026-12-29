@@ -49,7 +49,7 @@ So the choice is not "which is best" but "which place suits which purpose". The 
 
 ### Twelve matched ponds
 
-Run `npx tsx app/sim/audit/valley.ts --codes` from the root. The audit plays Let them come with Step back on, rules 22, seeds long-p3001 through long-p3012. One care opening per seed takes each policy into chapter five on the same patch. Sample the start of each turn **until the award or 40 turns**, including the decision that earns it. Finish the full 40 for replay only.
+The historical audit in this section played Let them come with Step back on, rules 22, seeds long-p3001 through long-p3012. One care opening per seed takes each policy into chapter five on the same patch. Sample the start of each turn **until the award or 40 turns**, including the decision that earns it. Finish the full 40 for replay only.
 
 | Policy after chapter 4 | Awards / 12 | Turns | No job | One | Two or more | Repeat only | Effort left | Losses |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -75,28 +75,28 @@ Run `npx tsx app/sim/audit/valley.ts --codes` from the root. The audit plays Let
 
 ### Replay the two care runs
 
-Paste one Short code into Replay. The end is always 40 turns after the opening, including play after success. The audit reads each code back through the app and checks the moves, turn, species count and score.
+Run `npx tsx app/sim/audit/valley.ts --codes` for current codes. These rules 24 replays use the original seeds. The figures above describe the earlier rules 22 experiment.
 
-**Chapter 5** · long-p3001!valley1, beaver_pond: turn 49, 94 species, 594 points
+**Chapter 5** · long-p3001!valley1, beaver_pond: turn 43, 87 species, 537 points
 
 ```text
-Short code: beaver_pond/wild/long-p3001!valley1/22/eveve2hep0a4a1ea0a0ea3a3a0a1a1a1a1a1ea1a1a2ea1a2ep1a0ege4te3da1a2ea1a1a0a0ea0a0a1a2a3a0ea0a0e8a0e5gya2a2a2a2a0a0a0a0a0a0ea0e8ge5g
+Short code: beaver_pond/wild/long-p3001!valley1/24/eveve2hep0a4a1ea1a1a1a1a1a1a1a1ea1a1ea1a1ea4a1a2ep1a1a1ea0a0e5p2e6p0e4gta0a0a1a1a1a2a0a2a0e7gya2a3a3a3a4a0a1a2a2a2e4ge5g
 ```
 
-**After 40 turns** · long-p3001!valley1, beaver_pond: turn 89, 98 species, 624 points
+**After 40 turns** · long-p3001!valley1, beaver_pond: turn 83, 98 species, 632 points
 
 ```text
-Short code: beaver_pond/wild/long-p3001!valley1/22/eveve2hep0a4a1ea0a0ea3a3a0a1a1a1a1a1ea1a1a2ea1a2ep1a0ege4te3da1a2ea1a1a0a0ea0a0a1a2a3a0ea0a0e8a0e5gya2a2a2a2a0a0a0a0a0a0ea0e8ge5gVeVeVeVeVeVe25p0e9p0e
+Short code: beaver_pond/wild/long-p3001!valley1/24/eveve2hep0a4a1ea1a1a1a1a1a1a1a1ea1a1ea1a1ea4a1a2ep1a1a1ea0a0e5p2e6p0e4gta0a0a1a1a1a2a0a2a0e7gya2a3a3a3a4a0a1a2a2a2e4ge5gVeVa0a0eVeVeVeVep1e30p2e4
 ```
 
-**Chapter 5** · long-p3004!valley1, beaver_pond: turn 51, 79 species, 391 points
+**Chapter 5** · long-p3004!valley1, beaver_pond: turn 53, 85 species, 479 points
 
 ```text
-Short code: beaver_pond/wild/long-p3004!valley1/22/eve3ve2hep0a3a2ep1a2ea2a0a0a0a0a0a0a1ea2a2a3e3da0ep2a1ea2a0ea0e4p0e6p1e2gta1a0a4a1a1a1a2a2a2a0a0e6gya3a0a0a1a2a3a3a0a0a0e11ge5g
+Short code: beaver_pond/wild/long-p3004!valley1/24/eve3ve2hep0a3a1ep1a2a0ea0a0a0a1ea2a3a4ea0a0a0a2a0ea0e2p2e6p0e3a0e3gta0a2a2a0a1a1a1a2a2ea0e8gya2a0a0a2a2a4a0a1a1a1e12ge5g
 ```
 
-**After 40 turns** · long-p3004!valley1, beaver_pond: turn 91, 98 species, 606 points
+**After 40 turns** · long-p3004!valley1, beaver_pond: turn 93, 98 species, 604 points
 
 ```text
-Short code: beaver_pond/wild/long-p3004!valley1/22/eve3ve2hep0a3a2ep1a2ea2a0a0a0a0a0a0a1ea2a2a3e3da0ep2a1ea2a0ea0e4p0e6p1e2gta1a0a4a1a1a1a2a2a2a0a0e6gya3a0a0a1a2a3a3a0a0a0e11ge5gp2VeVeVeVeVeVe4p2e3p0e9p0e6p2e3p0e10
+Short code: beaver_pond/wild/long-p3004!valley1/24/eve3ve2hep0a3a1ep1a2a0ea0a0a0a1ea2a3a4ea0a0a0a2a0ea0e2p2e6p0e3a0e3gta0a2a2a0a1a1a1a2a2ea0e8gya2a0a0a2a2a4a0a1a1a1e12ge5gVa0a0eVeVep0VeVeVe4p2e18p2e9p2e4
 ```

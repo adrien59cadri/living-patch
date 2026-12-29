@@ -42,10 +42,10 @@ describe('the detailed log', () => {
   });
 });
 
-it('reproduces the rules 19 example in docs/simulation.md', () => {
+it('reproduces the rules 24 example in docs/simulation.md', () => {
   const deck = decks.find(d => d.id === 'pennypack')!;
-  const board = longGameIn(deck, species, symbiosis, 'long-guide', 19)!;
-  const code = shortCodeIn('Short code: pennypack/long/long-guide/19/a0e3', () => board)!;
+  const board = longGameIn(deck, species, symbiosis, 'long-guide', 24)!;
+  const code = shortCodeIn('Short code: pennypack/long/long-guide/24/a0e3', () => board)!;
   expect(code.moves[0]).toEqual({ type: 'add', id: 'plant_yellow-trout-lily' });
   let state = startGame(board);
   const trace = code.moves.map(move => {

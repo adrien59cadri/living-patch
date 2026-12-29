@@ -9,7 +9,7 @@ import { stateAt } from './timeline';
 import { LEARN_SHORT, learnedIn } from './tree';
 
 type Data = { decks: Deck[]; paths: Path[]; species: Species[]; symbiosis: Symbiosis[] };
-const prefix = 'LPMap1 ';
+const prefix = 'LPMap2 ';
 const invalid = 'This map is incomplete or invalid. Paste the whole code.';
 const tooLong = 'This map is too long. The limit is 100,000 characters and 3,000 moves per patch.';
 export const scopeOf = (here: Deck[]) => ({ region: here[0].region, places: here.map(d => d.id) });
@@ -34,6 +34,7 @@ export function inspectRegion(input: string, here: Deck[], data: Data) {
   if (input.length > 100000) throw new Error(tooLong);
   const lines = input.trim().split(/\r?\n/).filter(s => s.startsWith('LPMap'));
   if (lines.length !== 1) throw new Error(invalid);
+  if (lines[0].startsWith('LPMap1 ')) throw new Error('This map is from an older version of the game.');
   if (!lines[0].startsWith(prefix)) throw new Error('Unsupported map version. Copy it again with the current app.');
   let raw: ReturnType<typeof JSON.parse>;
   try { raw = JSON.parse(lines[0].slice(prefix.length)); } catch { throw new Error(invalid); }
@@ -61,6 +62,7 @@ export function inspectRegion(input: string, here: Deck[], data: Data) {
     const [id, mode, seed] = word.split('/');
     if (!places.includes(id) || save.games[id] || mode !== 'wild' || !/^[\w!~-]{1,150}$/.test(seed ?? '')) throw new Error(invalid);
     const result = replayGame(word, data);
+    if (!result.code && result.error?.includes('older version')) throw new Error(result.error);
     if (!result.code) throw new Error('A patch cannot be replayed. Check the rules version, packs and 3,000 move limit.');
     const { code, line, board } = result;
     const { help, moves, rules } = code;

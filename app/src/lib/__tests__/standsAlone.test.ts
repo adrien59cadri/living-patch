@@ -4,7 +4,7 @@ import { basePack } from '../../test/realData';
 import { longGameIn, wildGameIn } from '../decks';
 import { LONG_RULES, isPlant, priceOf, startGame } from '../game';
 import type { Board, GameState, Move } from '../game';
-import { ALONE_SINCE, playedPlaces, saveLong } from '../gameStorage';
+import { playedPlaces, saveLong } from '../gameStorage';
 import { patchesOf } from '../patches';
 import { learnedIn } from '../tree';
 
@@ -35,26 +35,17 @@ describe('a long game with cards', () => {
     expect(learnedIn(board, grown(board))).toEqual([]);
   });
 
-  it('goes on as it was when it began before, and so does Let them come', () => {
-    const before = longGameIn(creek, species, symbiosis, 'a', ALONE_SINCE - 1)!;
+  it('keeps Let them come connected', () => {
     const wild = wildGameIn(creek, species, symbiosis, 'a')!;
-    for (const board of [before, wild]) {
+    for (const board of [wild]) {
       expect(forTheMap(board)).toEqual(ALL);
       expect(learnedIn(board, grown(board)).length).toBeGreaterThan(0);
     }
   });
 
-  it('is dealt the same cards as before', () => {
-    for (const build of [longGameIn, wildGameIn]) for (const seed of ['a', 'b', 'c']) {
-      const [old, now] = [ALONE_SINCE - 1, ALONE_SINCE].map(rules => build(creek, species, symbiosis, seed, rules)!);
-      expect(now.deck).toEqual(old.deck);
-      expect(startGame(now)).toEqual(startGame(old));
-    }
-  });
-
-  it('is no neighbor on the map, unless it began before', () => {
-    const at = (rules: number) => patchesOf(creek, { species, symbiosis }, read({ pennypack: { seed: 'a', moves: [], rules } }), true).length;
-    expect([at(ALONE_SINCE), at(ALONE_SINCE - 1)]).toEqual([0, 1]);
+  it('is no neighbor on the map', () => {
+    const at = (rules: number) => patchesOf(creek, { species, symbiosis }, read({ pennypack: { seed: 'a', moves: [], rules } })).length;
+    expect(at(LONG_RULES)).toBe(0);
     expect(patchesOf(creek, { species, symbiosis }, read({ 'pennypack/wild': { seed: 'a', moves: [], rules: LONG_RULES } }))).toHaveLength(1);
   });
 
@@ -63,8 +54,7 @@ describe('a long game with cards', () => {
     saveLong('pennypack', { seed: 'a', moves, rules: LONG_RULES });
     saveLong('pennypack', { seed: 'b', moves: [], rules: LONG_RULES });
     expect(playedPlaces()).toEqual([]);
-    saveLong('meadow', { seed: 'a', moves, rules: ALONE_SINCE - 1 });
     saveLong('tinicum/wild', { seed: 'a', moves, rules: LONG_RULES });
-    expect(playedPlaces().sort()).toEqual(['meadow', 'tinicum']);
+    expect(playedPlaces().sort()).toEqual(['tinicum']);
   });
 });

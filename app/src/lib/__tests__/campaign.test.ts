@@ -74,7 +74,7 @@ describe('the first year of the campaign', () => {
 
   it('asks for nothing that can never be met', () => {
     for (const { place, start, chapter, goals = [] } of campaign.steps) {
-      const board = campaignBoard(campaign, place, { seed: `a~${start}`, moves: [] , rules: 17 }, data)!;
+      const board = campaignBoard(campaign, place, { seed: `a~${start}`, moves: [] , rules: 24 }, data)!;
       const kinds = board.chapters![chapter - 1].goals.map(g => g.kind);
       for (const { kind } of goals) expect(kinds.filter(k => k === kind)).toHaveLength(1);
       const all = [...board.start, ...board.deck, ...(board.comers ?? []), ...board.chapters!.flatMap(c => c.brings)];

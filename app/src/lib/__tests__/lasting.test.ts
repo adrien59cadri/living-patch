@@ -3,11 +3,10 @@ import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { longGameIn } from '../decks';
 import { getCommonName } from '../labels';
-import { startGame, play, priceOf, countOf, plantsAtRisk, setbackOf, LASTING_COST, MIX_KINDS, PROTECT_COST, type Board, type GameState } from '../game';
+import { startGame, play, priceOf, countOf, plantsAtRisk, setbackOf, LASTING_COST, MIX_KINDS, type Board, type GameState } from '../game';
 
 const { species, symbiosis, decks } = buildIndexes([basePack]);
 const board = longGameIn(decks.find(d => d.id === 'pennypack')!, species, symbiosis, 'a')!;
-const older = longGameIn(decks.find(d => d.id === 'pennypack')!, species, symbiosis, 'a', 8)!;
 const end = { type: 'end' } as const;
 const PLANTS = board.deck.concat(board.start, board.chapters!.flatMap(c => c.brings)).filter(id => board.speciesById.get(id)!.form !== undefined && !board.needs.has(id));
 
@@ -22,7 +21,7 @@ const before = (b: Board, state: GameState, id: string): GameState => {
   return { ...state, turn: strikes - 1, long: { ...state.long!, strikes } };
 };
 
-describe('since rules 9', () => {
+describe('long games', () => {
   it('keeps what was built against a setback', () => {
     const id = board.setbacks!.find(s => s.protect)!.id;
     const ready = before(board, rich(board), id);
@@ -33,12 +32,10 @@ describe('since rules 9', () => {
     while (state.turn < built.long!.strikes + 12 * (board.setbacks!.length - 1)) state = play(board, { ...state, herd: 0, cover: {} }, end);
     expect(setbackOf(board, state).setback.id).toBe(id);
     expect([state.isProtected, priceOf(board, state, { type: 'protect' })]).toEqual([true, null]);
-    expect(priceOf(older, before(older, rich(older), id), { type: 'protect' })).toBe(PROTECT_COST);
   });
 
   it('has no brush wall', () => {
     expect(priceOf(board, rich(board), { type: 'wall' })).toBeNull();
-    expect(priceOf(older, rich(older), { type: 'wall' })).not.toBeNull();
   });
 
   it('breeds deer half as fast where something eats fawns', () => {
@@ -52,7 +49,6 @@ describe('since rules 9', () => {
       return state.herd;
     };
     expect(herd(board, [...board.start, coyote])).toBeLessThan(herd(board, board.start));
-    expect(herd(older, [...older.start, coyote])).toBe(herd(older, older.start));
   });
 
   it('takes only half of one plant from a mix hit by blight', () => {
@@ -76,6 +72,5 @@ describe('since rules 9', () => {
     const invader = board.invaders.find(i => !i.pest)!.species.id;
     const pulled = (b: Board, deck: string[]) => ({ ...rich(b), deck, row: [], cover: {}, regrowing: { [invader]: { back: 3, planted: 0 } } });
     expect(play(board, pulled(board, []), end).regrowing).toEqual({});
-    expect(play(older, pulled(older, []), end).regrowing).toHaveProperty(invader);
   });
 });

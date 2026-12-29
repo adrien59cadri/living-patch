@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Photo } from './Photo';
 import { goalsNow } from '../../lib/chapters';
-import { POND_COST, STANDS_AFTER, STANDS_WITH, standsAtNow, chainSteps, linksOf, nameOf, scoreOf } from '../../lib/game';
+import { chainSteps, linksOf, nameOf, scoreOf } from '../../lib/game';
 import type { Board, GameState } from '../../lib/game';
 import { listed } from '../../lib/points';
 
@@ -37,31 +37,25 @@ export function ChapterEnd({ board, state, justFinished, onGoOn, connected = [] 
     ['Setbacks it withstood by itself', long!.weathered],
     ['Losses along the way', state.lost.length],
   ];
-  const newLife = board.pondLife!.length;
   const number = long!.chapter ?? 1;
-  const chapter = board.chapters?.[number - 1];
-  const next = board.chapters?.[number];
+  const chapter = board.chapters![number - 1];
+  const next = board.chapters![number];
   // The last chapter with goals ends with a portrait of all that lives here
-  const isLast = !!board.chapters && next?.goals.length === 0 && number > 2;
+  const isLast = next.goals.length === 0 && number > 2;
   const portrait = isLast ? [...patch].sort((a, b) => Number(board.needs.has(b)) - Number(board.needs.has(a))) : [];
   return (
     <section aria-label="End of the chapter" className="space-y-3 rounded-xl border border-emerald-700 bg-white p-4 text-sm text-stone-800">
       <div className="text-center">
-        <p aria-hidden="true" className="text-4xl">{chapter?.icon ?? '🌳'}</p>
-        <h2 ref={heading} tabIndex={-1} className="mt-1 text-2xl font-bold text-stone-900 outline-none">{chapter ? `Chapter ${number} complete: ${chapter.name}` : 'Your patch stands on its own'}</h2>
-        <p>{state.turn} turns ago there were {board.start.length} plants here. Now {patch.length} species live together{chapter ? '' : `, and none has been lost for ${STANDS_AFTER} turns`}.</p>
+        <p aria-hidden="true" className="text-4xl">{chapter.icon}</p>
+        <h2 ref={heading} tabIndex={-1} className="mt-1 text-2xl font-bold text-stone-900 outline-none">{`Chapter ${number} complete: ${chapter.name}`}</h2>
+        <p>{state.turn} turns ago there were {board.start.length} plants here. Now {patch.length} species live together.</p>
       </div>
-      {chapter ? (
-        <div className="mx-auto max-w-sm">
-          <p><strong>Why now?</strong> {isLast ? 'You stopped helping, and it went on without you. That is what restoring land is for.' : 'You met every goal of this chapter. Your game is not over.'}</p>
-          <ul className="mt-1">
-            {goalsNow(board, state).map(goal => <li key={goal.text}><span aria-hidden="true" className="text-emerald-700">☑</span> {goal.text}</li>)}
-          </ul>
-        </div>
-      ) : <p className="mx-auto max-w-sm">
-        <strong>Why now?</strong> That was the goal of chapter 1: {standsAtNow(board, state)} species, which is {Math.round(STANDS_WITH * 100)}% of those that can live on this land, and {STANDS_AFTER} turns
-        in a row without losing one. Your game is not over, and nothing went wrong.
-      </p>}
+      <div className="mx-auto max-w-sm">
+        <p><strong>Why now?</strong> {isLast ? 'You stopped helping, and it went on without you. That is what restoring land is for.' : 'You met every goal of this chapter. Your game is not over.'}</p>
+        <ul className="mt-1">
+          {goalsNow(board, state).map(goal => <li key={goal.text}><span aria-hidden="true" className="text-emerald-700">☑</span> {goal.text}</li>)}
+        </ul>
+      </div>
       {isLast && (
         <div>
           <h3 className="mb-2 text-center font-semibold text-stone-900">All that lives here now</h3>
@@ -86,14 +80,14 @@ export function ChapterEnd({ board, state, justFinished, onGoOn, connected = [] 
       <div className="mx-auto max-w-sm space-y-2 rounded-lg bg-emerald-50 p-3">
         <p>
           <strong>You can stop here, proud of it.</strong> Or go on with the same patch.{' '}
-          {next ? (next.goals.length > 0 ? `Chapter ${number + 1} is called ${next.name}. ${next.job}` : `${isLast ? 'That was the last chapter' : 'This game has no more chapters'}. The land is yours to shape, and wishes, invaders and setbacks keep coming.`) : newLife > 0 ? `In chapter 2 you can dig a pond for ${POND_COST} effort, which brings ${newLife} species that had no place here before.` : 'Wishes, invaders and setbacks keep coming.'}
+          {next.goals.length > 0 ? `Chapter ${number + 1} is called ${next.name}. ${next.job}` : 'That was the last chapter. The land is yours to shape, and wishes, invaders and setbacks keep coming.'}
         </p>
-        {next && (next.brings.length > 0 || next.opens.length > 0) && (
+        {(next.brings.length > 0 || next.opens.length > 0) && (
           <p><strong>It opens up</strong> {listed([...(next.brings.length > 0 ? [`${next.brings.length} new species, such as ${nameOf(board, next.brings.find(id => board.needs.has(id)) ?? next.brings[0])}`] : []), ...next.opens], Infinity)}.</p>
         )}
-        <button onClick={onGoOn} className="w-full rounded-lg bg-emerald-700 px-3 py-2.5 font-medium text-white hover:bg-emerald-800">{next && next.goals.length === 0 ? 'Go on with this patch' : `Go on to chapter ${number + 1}`}</button>
+        <button onClick={onGoOn} className="w-full rounded-lg bg-emerald-700 px-3 py-2.5 font-medium text-white hover:bg-emerald-800">{next.goals.length === 0 ? 'Go on with this patch' : `Go on to chapter ${number + 1}`}</button>
       </div>
-      {connected.length > 0 && !!board.chapters && (
+      {connected.length > 0 && (
         <p className="mx-auto max-w-sm rounded-lg bg-stone-100 p-3">
           🤝 <strong>This patch can help another now.</strong> What thrives here can come over to a new game in {connected.join(' or ')}. Go on here first, and you can also collect seed for it. This patch stays as it is.
         </p>

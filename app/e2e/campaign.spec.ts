@@ -36,7 +36,7 @@ test('a mission is played, kept over a refresh, and started over', async ({ page
 test('a decision leads to the next mission, with its news', async ({ page }) => {
   const moves = Array.from({ length: 40 }, () => ({ type: 'end' }));
   await page.addInitScript(items => { for (const [k, v] of items) if (!localStorage.getItem(k)) localStorage.setItem(k, v); }, [...setUp(true),
-    ['living-patch-game-campaign-v1', JSON.stringify({ id: 'creek_year_one', done: 0, isPlaying: true, chosen: [], from: 0, seconds: 0, games: { beaver_pond: { seed: 'long-abcde~broken_dam', rules: 17, moves } } })]]);
+    ['living-patch-game-campaign-v1', JSON.stringify({ id: 'creek_year_one', done: 0, isPlaying: true, chosen: [], from: 0, seconds: 0, games: { beaver_pond: { seed: 'long-abcde~broken_dam', rules: 24, moves } } })]]);
   await page.goto('/#/play/story');
   await page.getByText('Is this mission going wrong?').click();
   await page.getByRole('button', { name: 'Move on anyway' }).click();

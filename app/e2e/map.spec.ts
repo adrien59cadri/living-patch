@@ -3,7 +3,7 @@ import { test, expect } from './fixtures';
 
 /** Every place can be played, without opening it first */
 const ALL_PLACES = () => localStorage.setItem('living-patch-preferences', '{"allPlaces":true}');
-const GAMES = { 'meadow/wild': { game: { seed: 'long-abcde', rules: 15, moves: [{ type: 'end' }] }, best: 3 }, 'tinicum/wild': { game: { seed: 'long-bcdef', rules: 15, moves: [{ type: 'end' }] } } };
+const GAMES = { 'meadow/wild': { game: { seed: 'long-abcde', rules: 24, moves: [{ type: 'end' }] }, best: 3 }, 'tinicum/wild': { game: { seed: 'long-bcdef', rules: 24, moves: [{ type: 'end' }] } } };
 
 test('the map shows what can cross between two places', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
@@ -58,14 +58,14 @@ test('an opened stream shows on the map, and its fish wait next door where anima
   await sign.click();
   await expect(page.getByText(/A road pipe blocks the stream/)).toBeVisible();
   await expect(page.getByText(/Or build an eel ladder for 10/)).toBeVisible();
-  await page.evaluate(() => localStorage.setItem('living-patch-game-world-v1', '{"ladders":["backyard_wood"]}'));
+  await page.evaluate(() => localStorage.setItem('living-patch-game-world-v1', '{"freshStart":true,"ladders":["backyard_wood"]}'));
   await page.reload();
   await expect(page.getByText('Rivers reconnected: 0 of 2, and 1 with a ladder')).toBeVisible();
   await expect(sign).toHaveAccessibleName(/stream blocked/);
   await sign.click();
   await expect(page.getByText(/You built an eel ladder/)).toBeVisible();
   await page.evaluate(() => {
-    localStorage.setItem('living-patch-game-world-v1', '{"opened":["backyard_wood"]}');
+    localStorage.setItem('living-patch-game-world-v1', '{"freshStart":true,"opened":["backyard_wood"]}');
     localStorage.setItem('living-patch-game-mode', '{"mode":"wild"}');
     localStorage.setItem('living-patch-game-place', '{"id":"backyard_wood"}');
   });
@@ -90,7 +90,7 @@ test('the map says what to learn first, and a corridor takes the road out of the
   await expect(sign).toHaveAccessibleName(/road in the way/);
   await sign.click();
   await expect(page.getByText('A road is in the way.')).toBeVisible();
-  await page.evaluate(() => localStorage.setItem('living-patch-game-world-v1', '{"corridors":["meadow|pennypack"],"learned":["walkers","fish"]}'));
+  await page.evaluate(() => localStorage.setItem('living-patch-game-world-v1', '{"freshStart":true,"corridors":["meadow|pennypack"],"learned:northeast_pa":["walkers","fish"]}'));
   await page.reload();
   await expect(sign).not.toHaveAccessibleName(/road in the way/);
   await sign.click();

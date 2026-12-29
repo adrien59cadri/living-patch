@@ -8,14 +8,14 @@ const data = buildIndexes([basePack]);
 const here = data.decks;
 const scope = scopeOf(here);
 const world = 'living-patch-game-world-v1';
-const game = { seed: 'long-abcde', rules: 17, moves: [{ type: 'end' as const }] };
+const game = { seed: 'long-abcde', rules: 24, moves: [{ type: 'end' as const }] };
 beforeEach(() => {
   localStorage.clear();
   saveLong('meadow/wild', game);
   saveLong('tinicum/wild', game);
 });
 
-it('keeps only this region, preserving old rules, history, records and other saves', () => {
+it('keeps only this region, preserving rules, history, records and other saves', () => {
   saveLong('elorn/wild', game);
   saveLong('meadow', game);
   localStorage.setItem(world, JSON.stringify({ played: ['elorn', 'tinicum'], opened: ['backyard_wood'], 'learned:northeast_pa': ['fish'], 'open:france': ['elorn'] }));
@@ -37,9 +37,9 @@ it('keeps only this region, preserving old rules, history, records and other sav
 it('rejects bad history, a bad second game, wrong pack, version and excessive input without writing', () => {
   const code = copyRegion(here, data);
   const before = localStorage.getItem("living-patch-game-long-v1");
-  for (const broken of [code.replace('LPMap1', 'LPMap0'), code.replace('"region":"northeast_pa"', '"region":"france"'),
+  for (const broken of [code.replace('LPMap2', 'LPMap0'), code.replace('"region":"northeast_pa"', '"region":"france"'),
     code.replace('"open":[]', '"open":["bogus"]').replace('"meadow"', '"bogus"'), code.replace('tinicum/wild', 'tinicum/long'),
-    code.replace('/17/e', '/17/e3001'), code.slice(0, -1), 'x'.repeat(100001)]) {
+    code.replace('/24/e', '/24/e3001'), code.slice(0, -1), 'x'.repeat(100001)]) {
     expect(() => inspectRegion(broken, here, data)).toThrow();
     expect(localStorage.getItem("living-patch-game-long-v1")).toBe(before);
   }
@@ -58,17 +58,17 @@ it('rolls back if the second write fails', () => {
 });
 
 // Saved before the rest of the region was available. Keep this literal across versions.
-const v1 = 'LPMap1 {"region":"northeast_pa","places":["meadow"],"opened":[],"ladders":[],"corridors":[],"played":[],"learned":[],"open":[],"level":"usual","games":["meadow/wild/long-abcde/17/e"]}';
+const v2 = 'LPMap2 {"region":"northeast_pa","places":["meadow"],"opened":[],"ladders":[],"corridors":[],"played":[],"learned":[],"open":[],"level":"usual","games":["meadow/wild/long-abcde/24/e"]}';
 
-it('loads a smaller v1 map and clears any local patch added since, until undo', () => {
-  const { save } = inspectRegion(v1, here, data);
+it('loads a smaller v2 map and clears any local patch added since, until undo', () => {
+  const { save } = inspectRegion(v2, here, data);
   const undo = replaceRegion(scope, save);
   expect(readLong('meadow/wild')).toEqual(game);
   expect(readLong('tinicum/wild')).toBeNull();
   undo();
   expect(readLong('tinicum/wild')).toEqual(game);
-  for (const bad of [v1.replace('["meadow"]', '[]'), v1.replace('meadow/wild', 'tinicum/wild'),
-    v1.replace('"played":[]', '"played":["tinicum"]'), v1.replace('"open":[]', '"open":["tinicum"]')]) {
+  for (const bad of [v2.replace('["meadow"]', '[]'), v2.replace('meadow/wild', 'tinicum/wild'),
+    v2.replace('"played":[]', '"played":["tinicum"]'), v2.replace('"open":[]', '"open":["tinicum"]')]) {
     expect(() => inspectRegion(bad, here, data)).toThrow();
   }
 });

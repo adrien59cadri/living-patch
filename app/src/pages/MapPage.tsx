@@ -144,7 +144,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
   const way = paths.find(p => p.between.join() === tapped) ?? null;
   const isBlocked = (path: Path) => !!path.opens && !opened.includes(path.opens.to);
   const patches = useMemo(() => {
-    return new Map(decks.map(deck => [deck.id, patchesOf(deck, { species, symbiosis }, readLong, true)]));
+    return new Map(decks.map(deck => [deck.id, patchesOf(deck, { species, symbiosis }, readLong)]));
     // `cleared` is there to look again once the map is started over
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [decks, species, symbiosis, cleared]);

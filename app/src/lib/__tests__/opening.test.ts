@@ -19,7 +19,7 @@ const patchAt = (place: string, change: (state: GameState) => Partial<GameState>
   return { board, state: { ...state, ...change(state) } };
 };
 const inChapter = (chapter: number) => (s: GameState) => ({ long: { ...s.long!, chapter } });
-const game = { seed: 'long-abcde', rules: 22, moves: [{ type: 'end' as const }] };
+const game = { seed: 'long-abcde', rules: 24, moves: [{ type: 'end' as const }] };
 
 describe('places that open as you go', () => {
   it('begin with three places, then with the one that was picked', () => {
@@ -55,13 +55,4 @@ describe('places that open as you go', () => {
     expect(open()).toEqual(BEGIN);
   });
 
-  it('are all open in a world from before places had to be opened', () => {
-    saveLong('tinicum/wild', game);
-    expect(open()).toEqual([...scope.places].sort());
-    saveOpen(scope);
-    saveLong('tinicum/wild', { ...game, moves: [] });
-    expect(open()).toEqual([...scope.places].sort());
-    restartWorld();
-    expect(open()).toEqual(BEGIN);
-  });
 });

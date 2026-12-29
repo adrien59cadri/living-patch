@@ -34,7 +34,7 @@ describe('a shared nursery', () => {
     expect(helpFrom(patch(grown()), wood, ['air'])?.stock).toBeUndefined();
     const help = helpFrom(patch(play(board, grown(), { type: 'share' })), wood, ['air'])!;
     expect(help.stock).toHaveLength(MOST_STOCK);
-    for (const build of [longGameIn(wood, species, symbiosis, 'c', undefined, undefined, help)!, wildGameIn(wood, species, symbiosis, 'c', undefined, help)!]) {
+    for (const build of [longGameIn(wood, species, symbiosis, 'c', undefined, help)!, wildGameIn(wood, species, symbiosis, 'c', undefined, help)!]) {
       expect(build.stock!.length).toBeGreaterThan(0);
       const start = startGame(build);
       const id = start.row.find(i => build.stock!.includes(i))!;
@@ -62,7 +62,7 @@ describe('opening a blocked stream', () => {
     expect(withRiver(undefined, 'backyard_wood', paths, [])).toBeUndefined();
     for (const id of river!.brought!) expect(wood.species).not.toContain(id);
     for (const seed of ['a', 'b', 'c', 'd']) {
-      for (const next of [longGameIn(wood, species, symbiosis, seed, undefined, undefined, river)!, wildGameIn(wood, species, symbiosis, seed, undefined, river)!]) {
+      for (const next of [longGameIn(wood, species, symbiosis, seed, undefined, river)!, wildGameIn(wood, species, symbiosis, seed, undefined, river)!]) {
         expect([...next.comers!].sort()).toEqual([...river!.brought!].sort());
         expect(next.deck.filter(id => river!.brought!.includes(id))).toEqual([]);
         // Something each of them eats was dealt, so they can come one day
@@ -88,12 +88,12 @@ describe('opening a blocked stream', () => {
 
   it('stays open when the game is replaced, closes when undone, and is blocked again on a fresh map', () => {
     const moves: Move[] = [{ type: 'open', id: 'tinicum' }];
-    saveLong('pennypack', { seed: 'a', moves });
+    saveLong('pennypack/wild', { rules: 24, seed: 'a', moves });
     expect(openedStreams()).toEqual(['tinicum']);
-    saveLong('pennypack', { seed: 'a', moves: [] });
+    saveLong('pennypack/wild', { rules: 24, seed: 'a', moves: [] });
     expect(openedStreams()).toEqual([]);
-    saveLong('pennypack', { seed: 'a', moves });
-    saveLong('pennypack', { seed: 'b', moves: [] });
+    saveLong('pennypack/wild', { rules: 24, seed: 'a', moves });
+    saveLong('pennypack/wild', { rules: 24, seed: 'b', moves: [] });
     expect(openedStreams()).toEqual(['tinicum']);
     restartWorld();
     expect(openedStreams()).toEqual([]);
@@ -113,9 +113,9 @@ describe('opening a blocked stream', () => {
     expect(broughtWith([], [])).toBeUndefined();
     expect(broughtWith([], ['backyard_wood'])).toEqual(['fish_american-eel']);
     expect(broughtWith(['backyard_wood'], ['backyard_wood'])).toEqual(river!.brought);
-    saveLong('pennypack', { seed: 'a', moves: [ladder] });
+    saveLong('pennypack/wild', { rules: 24, seed: 'a', moves: [ladder] });
     expect([openedStreams(), builtLadders()]).toEqual([[], ['backyard_wood']]);
-    saveLong('pennypack', { seed: 'b', moves: [] });
+    saveLong('pennypack/wild', { rules: 24, seed: 'b', moves: [] });
     expect(builtLadders()).toEqual(['backyard_wood']);
     restartWorld();
     expect(builtLadders()).toEqual([]);
@@ -123,7 +123,7 @@ describe('opening a blocked stream', () => {
 
   it('is kept in the short code', () => {
     const help = { ...river!, stock: ['plant_white-oak'] };
-    const next = longGameIn(wood, species, symbiosis, 'a', undefined, undefined, help)!;
+    const next = longGameIn(wood, species, symbiosis, 'a', undefined, help)!;
     const code = { place: 'backyard_wood', mode: 'long' as const, seed: 'a', rules: next.rules!, help, moves: [{ type: 'end' }] as Move[] };
     const end = play(next, startGame(next), { type: 'end' });
     expect(shortCodeIn(shortLogOf(next, end, code), () => next)).toEqual(code);
@@ -133,12 +133,12 @@ describe('opening a blocked stream', () => {
 describe('regional resets', () => {
   beforeEach(() => localStorage.clear());
 
-  it('inherits unscoped lessons without clearing another region or its connections', () => {
+  it('resets local lessons without clearing another region or its connections', () => {
     localStorage.setItem('living-patch-game-world-v1', JSON.stringify({
-      learned: ['fish'], opened: ['tinicum', 'elorn'], ladders: ['backyard_wood', 'elorn'],
+      'learned:northeast_pa': ['fish'], 'learned:france': ['fish'], opened: ['tinicum', 'elorn'], ladders: ['backyard_wood', 'elorn'],
       played: ['meadow', 'elorn'], corridors: ['meadow|pennypack', 'elorn|other'],
     }));
-    const game = { seed: 'long-keep', moves: [{ type: 'end' } as Move] };
+    const game = { rules: 24, seed: 'long-keep', moves: [{ type: 'end' } as Move] };
     saveLong('elorn/wild', game);
     saveLong('meadow/wild', game);
     expect(readLearned('northeast_pa')).toEqual(['fish']);
@@ -160,14 +160,14 @@ describe('regional resets', () => {
   });
 
   it('leaves a standalone game playable without restoring old connections on replacement', () => {
-    const game = { seed: 'long-map', moves: [{ type: 'open', id: 'tinicum' } as Move] };
+    const game = { rules: 24, seed: 'long-map', moves: [{ type: 'open', id: 'tinicum' } as Move] };
     saveLong('pennypack', game);
     restartWorld({ region: 'northeast_pa', places: decks.map(d => d.id) });
     expect(readLong('pennypack')).toEqual(game);
     expect(openedStreams()).toEqual([]);
     saveLong('pennypack', { ...game, moves: [...game.moves, { type: 'ladder', id: 'backyard_wood' }] });
-    saveLong('pennypack', { seed: 'long-another', moves: [] });
+    saveLong('pennypack', { rules: 24, seed: 'long-another', moves: [] });
     expect(openedStreams()).toEqual([]);
-    expect(builtLadders()).toEqual(['backyard_wood']);
+    expect(builtLadders()).toEqual([]);
   });
 });

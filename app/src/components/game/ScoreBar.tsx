@@ -2,7 +2,7 @@ import { goalsNow } from '../../lib/chapters';
 import { WATER } from '../../lib/water';
 import { GROWTH } from '../../lib/growth';
 import { LIGHT } from '../../lib/light';
-import { standsAtNow, STANDS_AFTER, weedDue, nextArrival, setbackOf, TURNS, isOver, starsFor } from '../../lib/game';
+import { weedDue, nextArrival, setbackOf, TURNS, isOver, starsFor } from '../../lib/game';
 import type { Board, GameState, Goal } from '../../lib/game';
 
 export interface Gain { points: number; label: string | null; key: number }
@@ -33,7 +33,6 @@ export function ScoreBar({ board, state, goal, total, best, gain }: Props) {
   // A long game shows the turns just played and those ahead
   const from = state.long ? Math.max(0, state.turn - 3) : 0;
   const { setback, strikes } = setbackOf(board, state);
-  const standsAt = standsAtNow(board, state);
   const goals = isOver(state) ? [] : goalsNow(board, state);
   const land = state.water !== undefined ? WATER[state.water] : state.woody !== undefined ? GROWTH[state.woody] : state.light !== undefined ? LIGHT[state.light] : board.setting;
   return (
@@ -77,18 +76,6 @@ export function ScoreBar({ board, state, goal, total, best, gain }: Props) {
         <div className="h-full rounded-full bg-amber-500 motion-safe:transition-[width] duration-500" style={{ width: `${Math.min(100, (total / full) * 100)}%` }} />
       </div>}
       {goals.length > 0 && <p className="mt-0.5 text-xs text-stone-600">Goals met: {goals.filter(g => g.met).length} of {goals.length}</p>}
-      {standsAt !== undefined && !state.long?.stood && (
-        <div className="mt-1.5">
-          <div aria-hidden="true" className="h-1.5 overflow-hidden rounded-full bg-stone-200">
-            <div className="h-full rounded-full bg-emerald-600 motion-safe:transition-[width] duration-500" style={{ width: `${Math.min(100, (state.patch.length / standsAt) * 100)}%` }} />
-          </div>
-          <p className="mt-0.5 text-xs text-stone-600">
-            {state.patch.length < standsAt
-              ? `Chapter 1: ${state.patch.length} of ${standsAt} species`
-              : `Chapter 1: ${Math.min(STANDS_AFTER, state.turn - state.long!.lastLoss)} of ${STANDS_AFTER} turns without a loss`}
-          </p>
-        </div>
-      )}
     </div>
   );
 }

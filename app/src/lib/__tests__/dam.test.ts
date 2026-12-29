@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
-import { longGameIn, puzzleIn, wildGameIn } from '../decks';
+import { longGameIn, puzzleIn } from '../decks';
 import { BEAVERS_DAM, DAM_COST, DAM_HOLDS, MEND_COST, MEND_WITHIN, NEW_ANIMALS, ROOM, ROOM_AWAY, ROOM_TOO_WET, canDo, isAtHome, isTooWet, isWet, likesDryGround, likesWetGround, plantsAtRisk, play, priceOf, roomFor, setbackOf, startGame } from '../game';
 import type { Board, GameState } from '../game';
 
 const { species, symbiosis, decks, speciesById } = buildIndexes([basePack]);
 const deck = decks.find(d => d.id === 'pennypack')!;
 const BEAVER = 'mammal_beaver';
-const boards = ['a', 'b', 'c', 'd', 'e', 'f'].map(seed => longGameIn(deck, species, symbiosis, seed, 22)!);
-const board = boards.find(b => b.setting.id === 'woods')!;
+const boards = Array.from({ length: 30 }, (_, i) => 'long-p3' + (100 + i)).map(seed => longGameIn(deck, species, symbiosis, seed)!);
+const board = boards.find(b => b.setting.id === 'creek')!;
 
 /** Chapter 2, without deer, and with these species besides the starting ones */
 function later(board: Board, more: string[] = [], beavers = 0): GameState {
@@ -49,15 +49,7 @@ describe('a dam', () => {
     expect(wet.count[dry]).toBeGreaterThanOrEqual(ROOM_TOO_WET);
   });
 
-  it('holds for good once built', () => {
-    let wet = dam(board, later(board));
-    for (let i = 0; i < 2 * DAM_HOLDS; i++) wet = end(board, { ...wet, herd: 0, cover: {} });
-    expect(isWet(wet)).toBe(true);
-    expect(priceOf(board, { ...wet, effort: 60 }, { type: 'dam' })).toBeNull();
-  });
-
-  it('washed out unless mended, in games begun before rules 9', () => {
-    const board = longGameIn(deck, species, symbiosis, boards.find(b => b.setting.id === 'woods')!.seed, 8)!;
+  it('washed out unless mended', () => {
     const state = later(board);
     let wet = dam(board, state);
     expect(priceOf(board, wet, { type: 'dam' })).toBeNull();
@@ -85,7 +77,7 @@ describe('a dam', () => {
   });
 
   it('keeps a drought from doing harm', () => {
-    const drought = boards.find(b => b.setbacks!.some(s => s.id === 'drought'))!;
+    const drought = boards.find(b => b.setting.id === 'creek' && b.setbacks!.some(s => s.id === 'drought'))!;
     const dry = later(drought, ['plant_spotted-jewelweed', 'plant_common-cattail']);
     const at = { ...dry, long: { ...dry.long!, strikes: drought.setbackStrikes + 12 * drought.setbacks!.findIndex(s => s.id === 'drought') } };
     expect(setbackOf(drought, at).setback.id).toBe('drought');
@@ -95,10 +87,10 @@ describe('a dam', () => {
     expect(priceOf(drought, wet, { type: 'protect' })).toBeNull();
   });
 
-  it('is not for the marsh, daily puzzles, or games begun before, also where animals come', () => {
+  it('is not for the marsh, daily puzzles', () => {
     const others = [
-      longGameIn(decks.find(d => d.id === 'tinicum')!, species, symbiosis, 'a')!, wildGameIn(deck, species, symbiosis, 'a', 7)!,
-      longGameIn(deck, species, symbiosis, 'a', 4)!, puzzleIn(deck, species, symbiosis, '2026-12-26')!.board,
+      longGameIn(decks.find(d => d.id === 'tinicum')!, species, symbiosis, 'a')!,
+      puzzleIn(deck, species, symbiosis, '2026-12-26')!.board,
     ];
     for (const other of others) expect(other.wetLife).toBeUndefined();
   });

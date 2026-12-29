@@ -16,7 +16,6 @@ describe('a long game behind a dam', () => {
   it('holds places for pond plants, from rules 10', () => {
     for (const seed of ['a', 'b', 'c', 'd']) {
       expect(pondPlants(seed)).toBeGreaterThanOrEqual(POND_PLANTS);
-      expect(pondPlants(seed, 9)).toBeLessThan(POND_PLANTS);
     }
   });
 

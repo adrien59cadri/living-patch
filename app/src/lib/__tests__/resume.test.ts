@@ -18,28 +18,28 @@ describe('what the home page picks up', () => {
 
   it('knows the long game of the place played last, and its turn', () => {
     savePlace('meadow');
-    saveLong('meadow', { seed: 'long-a', moves: [{ type: 'end' }, { type: 'end' }] });
-    saveLong('pennypack', { seed: 'long-b', moves: [{ type: 'end' }] });
+    saveLong('meadow', { rules: 24, seed: 'long-a', moves: [{ type: 'end' }, { type: 'end' }] });
+    saveLong('pennypack', { rules: 24, seed: 'long-b', moves: [{ type: 'end' }] });
     expect(now().long).toEqual({ id: 'meadow', place: decks.find(d => d.id === 'meadow')!.name, turn: 3, mode: 'long' });
   });
 
   it('leaves out a long game in which nothing was done', () => {
-    saveLong('pennypack', { seed: 'long-a', moves: [] });
+    saveLong('pennypack', { rules: 24, seed: 'long-a', moves: [] });
     expect(now().long).toBeNull();
   });
 
   it('offers the game played last, also where animals come by themselves', () => {
     saveMode('wild');
-    saveLong('pennypack/wild', { seed: 'long-a', moves: [{ type: 'end' }] });
-    saveLong('pennypack', { seed: 'long-b', moves: [{ type: 'end' }] });
+    saveLong('pennypack/wild', { rules: 24, seed: 'long-a', moves: [{ type: 'end' }] });
+    saveLong('pennypack', { rules: 24, seed: 'long-b', moves: [{ type: 'end' }] });
     expect(now().long?.mode).toBe('wild');
     saveMode('long');
     expect(now().long?.mode).toBe('long');
   });
 
   it('keeps the way back to a patch of the world while single patches are played elsewhere', () => {
-    saveLong('tinicum/wild', { seed: 'long-a', moves: [{ type: 'end' }] });
-    saveLong('meadow', { seed: 'long-b', moves: [{ type: 'end' }] });
+    saveLong('tinicum/wild', { rules: 24, seed: 'long-a', moves: [{ type: 'end' }] });
+    saveLong('meadow', { rules: 24, seed: 'long-b', moves: [{ type: 'end' }] });
     saveMode('wild', 'tinicum');
     savePlace('meadow');
     saveMode('day', 'meadow');

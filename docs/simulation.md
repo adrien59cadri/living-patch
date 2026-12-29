@@ -6,7 +6,7 @@ A patch is a list of species and a count for each. A link can make a species pos
 
 [Deal](#dealing-a-place) · [Interactions](#one-record-several-effects) · [Turn order](#one-turn-in-order) · [Population math](#how-many-can-live-here) · [Losses](#how-losses-propagate) · [Landscape](#how-the-land-changes) · [Arrivals](#how-species-travel) · [Score](#why-the-score-changes) · [Replay](#reading-a-debug-log)
 
-This describes new games under long rules 20 and the current daily puzzle. Counts, effort, timings and point values are game design choices. A turn has no fixed real-world duration. The [player guide](../app/src/pages/HowToPlayPage.tsx) explains choices, [design notes](game-design.md) explain their rationale and the [implementation guide](implementation.md#long-games-and-replay-versions) covers compatibility.
+This describes new games under long rules 24 and the current daily puzzle. Counts, effort, timings and point values are game design choices. A turn has no fixed real-world duration. The [player guide](../app/src/pages/HowToPlayPage.tsx) explains choices, [design notes](game-design.md) explain their rationale and the [implementation guide](implementation.md#long-games-and-replay-versions) covers compatibility.
 
 ## A patch in miniature
 
@@ -114,14 +114,14 @@ The preview `lossesNext` plays the coming turn and returns its loss records, so 
 | Deer | At three deer one plant is browsed, at five two are browsed. Each loses five. Preferred plants come first, newest first within a preference. | Individual fences protect selected plants. A deer fence protects the patch. Fawn hunters halve the breeding contribution. An empty herd can receive newcomers. Deer breed half as fast on Gentle, twice as fast on Hard and three times slower at the slower pace. |
 | Invasive plants | Each cover step attacks another susceptible species for five. Cover tops out at three and grows twice as fast in sunny gaps. | Pull and fill the gap within four turns. Usually one planting suffices, or two under browsing pressure. Current lasting rules also handle an exhausted supply of plantable cards. |
 | Animal pests | Every susceptible host loses three times the cover. Ordinary pest cover changes by one minus the number of eater species while hosts remain. | For a pest marked `only_slowed`, two eater species allow growth only every third turn. The ash borer persists while hosts remain. Without hosts cover declines. |
-| Setbacks | Long games schedule trouble every 12 turns and invasions every six (nine on Gentle, four on Hard). An exposed setback can first displace at-risk animals, then remove plants and their dependents. | Three bank-holding species resist floods, seven hedge species can stop runoff and hedgerow drought, and a mix of 20 plant kinds turns a blight into a partial loss. Purchased protection and natural resilience have different rewards. |
+| Setbacks | Long games schedule trouble every 12 turns and invasions every six (nine on Gentle, three on Hard). An exposed setback can first displace at-risk animals, then remove plants and their dependents. | Three bank-holding species resist floods, seven hedge species can stop runoff and hedgerow drought, and a mix of 20 plant kinds turns a blight into a partial loss. Purchased protection and natural resilience have different rewards. |
 
 ## How the land changes
 
 | Place or feature | Feedback loop |
 |---|---|
 | [Water budget](../app/src/lib/waterBudget.ts) (rules 23) | `forecastWater` computes the same balance the turn uses. The store includes soil, any hollow, crest damage and the outlet target. Before breeding, empty soil limits growth. During setbacks, apply losses and habitat changes. Prepare wear and repairs for the next turn. See [game design](game-design.md#water-in-every-patch). |
-| [Beaver pond](../app/src/lib/water.ts) through rules 22 | Water ranges from meadow through wet meadow and marsh to pond. Losing a dam drops the level. Plants feed beavers, beavers raise water and the new level changes which plants can stay. Dry years interrupt recovery. |
+| [Beaver pond](../app/src/lib/water.ts) in daily games | Water ranges from meadow through wet meadow and marsh to pond. Losing a dam drops the level. Plants feed beavers, beavers raise water and the new level changes which plants can stay. Dry years interrupt recovery. |
 | Pond and wet ground | Digging a pond releases reserved aquatic species. A dam can wet the surrounding ground. Wetland ratings change room for plants. These effects are distinct from the Beaver pond's water gauge. |
 | [Meadow](../app/src/lib/growth.ts) | Woody growth moves open land toward young woods. Voles slow succession. Mowing restores open ground but can reduce grass dwellers and insects. A management plan can keep part open. |
 | [Backyard wood](../app/src/lib/light.ts) | Felling opens a gap immediately. Girdling delays the opening and leaves standing wood. Crowns close over time. Light helps both the understory and weeds. |
@@ -179,8 +179,8 @@ The [copy buttons](../app/src/components/game/CopyLog.tsx) expose three differen
 These two lines describe the same Pennypack game. The full code names the plant. The short code relies on the first card in this particular deal.
 
 ```text
-Short code: pennypack/long/long-guide/19/a0e3
-Replay code: {"place":"pennypack","mode":"long","seed":"long-guide","rules":19,"moves":["add plant_yellow-trout-lily","end","end","end"]}
+Short code: pennypack/long/long-guide/24/a0e3
+Replay code: {"place":"pennypack","mode":"long","seed":"long-guide","rules":24,"moves":["add plant_yellow-trout-lily","end","end","end"]}
 ```
 
 | After move | Displayed turn | Effort | Species | Japanese knotweed cover | Score |
@@ -208,7 +208,7 @@ For a long code that no longer reproduces, first check historical links, deck ad
 
 ## Fixed games
 
-From the root, run `npm --prefix app test -- fixedGames.test.ts`. The [fixture](../app/src/lib/__tests__/fixedGames.json) holds 21 short codes (six daily games, twelve games on rules 22 and three on rules 19–21) from the [audit bots](../app/sim/audit/run.ts). Daily games used the cards policy for 16 turns. Long games and Let them come used care for 24 turns. The codes freeze those moves, so changing a bot cannot move the baseline.
+From the root, run `npm --prefix app test -- fixedGames.test.ts`. The [fixture](../app/src/lib/__tests__/fixedGames.json) holds 23 rules 24 codes (six daily games, both modes for each of eight lands and a Step back game) from the [audit bots](../app/sim/audit/run.ts). Daily games used the cards policy for 16 turns. Long games and Let them come used care for 24 turns, with a longer run to reach Step back. The codes freeze those moves, so changing a bot cannot move the baseline.
 
 The [test](../app/src/lib/__tests__/fixedGames.test.ts) checks the opening deal and each position after End. Turn 1 is the opening. Each line keeps effort, herd, births and total score as numbers and checksums the larger fields separately. The first failure gives the code, turn, field and whether the bundled data changed. A changed pack is a clue. Check the actual species behind the card indices before blaming a rule.
 
@@ -230,7 +230,7 @@ The roaming herd can feed outside the patch. Local food determines what gets bit
 
 ### Stepping back at the Beaver pond
 
-A new wild pond seed can end in `!valley1`. Rules 22 saves may have the weather marker before it. The deal omits both markers. The nursery rotates among the three scarcest eligible plants, avoiding the last when possible. An explicit nursery target still wins.
+A new wild pond seed can end in `!valley1`. The deal omits this marker. The nursery rotates among the three scarcest eligible plants, avoiding the last when possible. An explicit nursery target still wins.
 
 In chapter five the first Step back payment (short code `V`) stops training, recruitment and automatic pulls. The weed schedule changes to one attempt every third turn, cycling through plant invaders. Pests keep their own schedule. At the start of that turn ten thriving plant kinds, twenty plant kinds and two thriving wetland plants at marsh level or higher each add 25 percentage points of resistance. The seed and turn determine the draw. This is a trial calibration. [Evidence and limitations](game-design.md#the-valley-without-us-trial).
 

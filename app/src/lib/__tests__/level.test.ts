@@ -27,12 +27,6 @@ describe('the difficulty of a long game', () => {
     expect(breedsAt(of('long-abcde'))).toBe(HERD_BREEDS_AT);
     expect(breedsAt(of('long-gentle-abcde'))).toBe(2 * HERD_BREEDS_AT);
     expect(breedsAt(of('long-hard-abcde'))).toBeCloseTo(HERD_BREEDS_AT / 1.5);
-    // A hard game from before rules 22 keeps its deer and invaders
-    const before = of('long-hard-abcde', 21);
-    expect(breedsAt(before)).toBe(HERD_BREEDS_AT / 2);
-    expect(before.invaders[1].arrives - before.invaders[0].arrives).toBe(4);
-    // A slower game that was begun before rules 20 keeps its fast deer, or it would not play back
-    expect(breedsAt(of('slow-abcde', 19))).toBe(HERD_BREEDS_AT);
     expect(breedsAt(of('slow-abcde'))).toBe(SLOW_DEER * HERD_BREEDS_AT);
     for (const level of LEVEL_IDS) {
       const { invaders } = of(newSeed(undefined, false, level));
@@ -52,12 +46,6 @@ describe('the difficulty of a long game', () => {
     }
   });
 
-  it('keeps the deal of a game begun before rules 22, and of every usual game', () => {
-    const cards = (seed: string, rules: number) => longGameIn(decks[0], species, symbiosis, seed, rules)!.deck;
-    expect(cards('long-abcde', 22)).toEqual(cards('long-abcde', 21));
-    expect(cards('long-hard-abcde', 21)).not.toEqual(cards('long-abcde', 21));
-  });
-
   it('is kept in the log', () => {
     const board = longGameIn(decks[0], species, symbiosis, 'long-hard-abcde')!;
     const code = { place: 'pennypack', mode: 'long' as const, seed: board.seed, rules: board.rules, moves: [{ type: 'end' as const }] };
@@ -71,11 +59,11 @@ describe('the difficulty of the world', () => {
 
   it('is that of its first patch, until the world is restarted', () => {
     expect(worldLevel()).toBeNull();
-    saveLong('pennypack/wild', { seed: 'long-hard-abcde', moves: [] });
+    saveLong('pennypack/wild', { rules: 24, seed: 'long-hard-abcde', moves: [] });
     expect(worldLevel()).toBeNull();
-    saveLong('pennypack/wild', { seed: 'long-hard-abcde', moves });
+    saveLong('pennypack/wild', { rules: 24, seed: 'long-hard-abcde', moves });
     expect(worldLevel()).toBe('hard');
-    saveLong('pennypack/wild', { seed: 'long-abcde', moves });
+    saveLong('pennypack/wild', { rules: 24, seed: 'long-abcde', moves });
     expect(worldLevel()).toBe('hard');
     restartWorld({ region: 'northeast_pa', places: ['pennypack'] });
     expect(worldLevel()).toBe('hard');
@@ -83,18 +71,6 @@ describe('the difficulty of the world', () => {
     expect(worldLevel()).toBeNull();
   });
 
-  it('comes from the patches of a world from before it was kept, and not from long games', () => {
-    const old = (games: Record<string, string>) => localStorage.setItem('living-patch-game-long-v1', JSON.stringify(Object.fromEntries(Object.entries(games).map(([shelf, seed]) => [shelf, { game: { seed, moves } }]))));
-    old({ pennypack: 'long-hard-abcde' });
-    expect(worldLevel()).toBeNull();
-    old({ 'pennypack/wild': 'long-gentle-abcde', 'meadow/wild': 'long-gentle-fghij' });
-    expect(worldLevel()).toBe('gentle');
-    old({ 'pennypack/wild': 'long-gentle-abcde', 'meadow/wild': 'long-fghij' });
-    expect(worldLevel()).toBeNull();
-    // The next one played decides
-    saveLong('meadow/wild', { seed: 'long-fghij', moves: [...moves, ...moves] });
-    expect(worldLevel()).toBe('usual');
-  });
 });
 
 it('takes growth, capacity, arrivals and browsing pressure from the place', () => {

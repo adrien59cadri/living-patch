@@ -2480,251 +2480,6 @@
         "bird_merlin",
         "reptile_eastern-milksnake"
       ],
-      "old_links": [
-        {
-          "until_rules": 5,
-          "links": [
-            {
-              "verb": "pollinates",
-              "source": "insect_native-bumble-bees",
-              "targets": [
-                "plant_spicebush"
-              ],
-              "strength": "critical"
-            },
-            {
-              "verb": "eats_fruit",
-              "source": "bird_cedar-waxwing",
-              "targets": [
-                "plant_spicebush"
-              ],
-              "strength": "incidental"
-            },
-            {
-              "verb": "associates_with",
-              "source": "bird_tree-swallow",
-              "targets": [
-                "bird_barn-swallow"
-              ],
-              "strength": "important"
-            },
-            {
-              "verb": "eats",
-              "source": "bird_red-tailed-hawk",
-              "targets": [
-                "bird_northern-cardinal"
-              ],
-              "strength": "incidental"
-            },
-            {
-              "verb": "eats",
-              "source": "bird_eastern-kingbird",
-              "targets": [
-                "insect_waved-sphinx-moth"
-              ],
-              "strength": "incidental"
-            },
-            {
-              "verb": "competes_with",
-              "source": "mammal_raccoon",
-              "targets": [
-                "mammal_virginia-opossum"
-              ],
-              "strength": "incidental"
-            },
-            {
-              "verb": "forages_on",
-              "source": "bird_pileated-woodpecker",
-              "targets": [
-                "plant_eastern-hemlock"
-              ],
-              "strength": "incidental"
-            },
-            {
-              "verb": "nests_in",
-              "source": "bird_red-tailed-hawk",
-              "targets": [
-                "plant_eastern-hemlock"
-              ],
-              "strength": "incidental"
-            },
-            {
-              "verb": "pollinates",
-              "source": "bird_baltimore-oriole",
-              "targets": [
-                "plant_eastern-columbine"
-              ],
-              "strength": "important"
-            },
-            {
-              "verb": "pollinates",
-              "source": "bird_orchard-oriole",
-              "targets": [
-                "plant_eastern-columbine"
-              ],
-              "strength": "important"
-            },
-            {
-              "verb": "eats_fruit",
-              "source": "mammal_virginia-opossum",
-              "targets": [
-                "plant_black-cherry"
-              ],
-              "strength": "important"
-            },
-            {
-              "verb": "forages_on",
-              "source": "bird_pileated-woodpecker",
-              "targets": [
-                "plant_american-basswood"
-              ],
-              "strength": "important"
-            },
-            {
-              "verb": "shelters_in",
-              "source": "insect_eastern-pondhawk",
-              "targets": [
-                "plant_common-cattail"
-              ],
-              "strength": "important"
-            },
-            {
-              "verb": "shelters_in",
-              "source": "insect_common-whitetail",
-              "targets": [
-                "plant_common-cattail"
-              ],
-              "strength": "important"
-            },
-            {
-              "verb": "eats_seeds",
-              "source": "bird_indigo-bunting",
-              "targets": [
-                "plant_goldenrod"
-              ],
-              "strength": "important"
-            },
-            {
-              "verb": "eats_seeds",
-              "source": "bird_indigo-bunting",
-              "targets": [
-                "plant_new-england-aster"
-              ],
-              "strength": "incidental"
-            },
-            {
-              "verb": "pollinates",
-              "source": "insect_zabulon-skipper",
-              "targets": [
-                "plant_goldenrod"
-              ],
-              "strength": "incidental"
-            },
-            {
-              "verb": "pollinates",
-              "source": "insect_eastern-carpenter-bee",
-              "targets": [
-                "plant_american-basswood"
-              ],
-              "strength": "important"
-            },
-            {
-              "verb": "pollinates",
-              "source": "insect_eastern-carpenter-bee",
-              "targets": [
-                "plant_black-willow"
-              ],
-              "strength": "important"
-            },
-            {
-              "verb": "pollinates",
-              "source": "insect_american-bumble-bee",
-              "targets": [
-                "plant_goldenrod"
-              ],
-              "strength": "critical"
-            },
-            {
-              "verb": "pollinates",
-              "source": "insect_yellow-bumble-bee",
-              "targets": [
-                "plant_foxglove-beardtongue"
-              ],
-              "strength": "important"
-            }
-          ],
-          "not_yet": [
-            "bird_pileated-woodpecker nests_in plant_eastern-hemlock",
-            "insect_eastern-pondhawk shelters_in plant_common-cattail",
-            "insect_common-whitetail shelters_in plant_common-cattail",
-            "insect_american-bumble-bee pollinates plant_goldenrod",
-            "insect_eastern-carpenter-bee pollinates plant_goldenrod",
-            "insect_eastern-carpenter-bee pollinates plant_new-england-aster",
-            "insect_yellow-bumble-bee pollinates plant_new-england-aster"
-          ]
-        },
-        {
-          "until_rules": 13,
-          "links": [],
-          "not_yet": [
-            "mammal_meadow-vole eats_plant plant_little-bluestem,plant_goldenrod,plant_common-violet"
-          ]
-        },
-        {
-          "until_rules": 16,
-          "links": [],
-          "not_yet": [
-            "mammal_raccoon eats reptile_common-snapping-turtle",
-            "mammal_striped-skunk eats reptile_common-snapping-turtle",
-            "mammal_red-fox eats reptile_common-snapping-turtle",
-            "bird_american-crow eats reptile_common-snapping-turtle",
-            "bird_great-blue-heron eats reptile_common-snapping-turtle",
-            "amphibian_american-bullfrog eats reptile_common-snapping-turtle",
-            "mammal_raccoon eats reptile_eastern-box-turtle",
-            "mammal_striped-skunk eats reptile_eastern-box-turtle",
-            "bird_american-crow eats reptile_eastern-box-turtle",
-            "mammal_raccoon eats reptile_northern-map-turtle",
-            "mammal_striped-skunk eats reptile_northern-map-turtle",
-            "mammal_red-fox eats reptile_northern-map-turtle",
-            "bird_american-crow eats reptile_northern-map-turtle",
-            "mammal_raccoon eats reptile_pond-slider",
-            "mammal_virginia-opossum eats reptile_pond-slider",
-            "reptile_rat-snake eats mammal_white-footed-mouse,mammal_meadow-vole"
-          ]
-        },
-        {
-          "until_rules": 17,
-          "links": [],
-          "not_yet": [
-            "bird_downy-woodpecker eats insect_emerald-ash-borer",
-            "bird_hairy-woodpecker eats insect_emerald-ash-borer",
-            "bird_white-breasted-nuthatch eats insect_emerald-ash-borer"
-          ]
-        }
-      ],
-      "added": [
-        {
-          "rules": 10,
-          "species": [
-            "plant_tussock-sedge",
-            "plant_great-bulrush",
-            "plant_soft-rush",
-            "plant_northern-blue-flag",
-            "amphibian_pickerel-frog",
-            "amphibian_fowlers-toad",
-            "reptile_pond-slider",
-            "reptile_northern-map-turtle"
-          ]
-        },
-        {
-          "rules": 17,
-          "species": [
-            "bird_sharp-shinned-hawk",
-            "bird_merlin",
-            "reptile_eastern-milksnake"
-          ]
-        }
-      ],
       "state": "published",
       "map_spot": [
         1,
@@ -2944,97 +2699,6 @@
         "reptile_rat-snake",
         "reptile_black-racer"
       ],
-      "old_links": [
-        {
-          "until_rules": 5,
-          "links": [
-            {
-              "verb": "associates_with",
-              "source": "bird_tree-swallow",
-              "targets": [
-                "bird_barn-swallow"
-              ],
-              "strength": "important"
-            },
-            {
-              "verb": "competes_with",
-              "source": "mammal_raccoon",
-              "targets": [
-                "mammal_virginia-opossum"
-              ],
-              "strength": "incidental"
-            },
-            {
-              "verb": "shelters_in",
-              "source": "insect_eastern-pondhawk",
-              "targets": [
-                "plant_common-cattail"
-              ],
-              "strength": "important"
-            },
-            {
-              "verb": "shelters_in",
-              "source": "insect_common-whitetail",
-              "targets": [
-                "plant_common-cattail"
-              ],
-              "strength": "important"
-            }
-          ],
-          "not_yet": [
-            "insect_eastern-pondhawk shelters_in plant_common-cattail",
-            "insect_common-whitetail shelters_in plant_common-cattail"
-          ]
-        },
-        {
-          "until_rules": 13,
-          "links": [],
-          "not_yet": [
-            "mammal_meadow-vole eats_plant plant_little-bluestem,plant_goldenrod,plant_common-violet"
-          ]
-        },
-        {
-          "until_rules": 16,
-          "links": [],
-          "not_yet": [
-            "mammal_raccoon eats reptile_common-snapping-turtle",
-            "mammal_striped-skunk eats reptile_common-snapping-turtle",
-            "mammal_red-fox eats reptile_common-snapping-turtle",
-            "bird_american-crow eats reptile_common-snapping-turtle",
-            "bird_great-blue-heron eats reptile_common-snapping-turtle",
-            "amphibian_american-bullfrog eats reptile_common-snapping-turtle",
-            "mammal_raccoon eats reptile_pond-slider",
-            "mammal_virginia-opossum eats reptile_pond-slider"
-          ]
-        }
-      ],
-      "added": [
-        {
-          "rules": 16,
-          "species": [
-            "insect_midge",
-            "plant_green-algae"
-          ]
-        },
-        {
-          "rules": 10,
-          "species": [
-            "plant_soft-rush",
-            "plant_northern-blue-flag",
-            "reptile_pond-slider"
-          ]
-        },
-        {
-          "rules": 17,
-          "species": [
-            "bird_sharp-shinned-hawk",
-            "bird_merlin",
-            "bird_northern-saw-whet-owl",
-            "reptile_rat-snake",
-            "reptile_black-racer"
-          ]
-        }
-      ],
       "state": "published",
       "map_spot": [
         2,
@@ -3079,12 +2743,9 @@
             "dam_break",
             "blight"
           ],
-          "long_setbacks": {
-            "rules": 13,
-            "setbacks": [
-              "dry_year"
-            ]
-          }
+          "long_setbacks": [
+            "dry_year"
+          ]
         }
       ],
       "grazer": "mammal_white-tailed-deer",
@@ -3248,29 +2909,6 @@
         "insect_mayfly",
         "invertebrate_pond-snail"
       ],
-      "added": [
-        {
-          "rules": 10,
-          "species": [
-            "plant_tussock-sedge",
-            "plant_great-bulrush",
-            "plant_soft-rush",
-            "plant_northern-blue-flag",
-            "amphibian_pickerel-frog",
-            "reptile_pond-slider"
-          ]
-        },
-        {
-          "rules": 11,
-          "species": [
-            "plant_green-algae",
-            "invertebrate_water-flea",
-            "insect_midge",
-            "insect_mayfly",
-            "invertebrate_pond-snail"
-          ]
-        }
-      ],
       "neighbors": [
         {
           "name": "The creek",
@@ -3293,32 +2931,6 @@
             "insect_mayfly",
             "insect_common-whitetail",
             "insect_eastern-pondhawk"
-          ]
-        }
-      ],
-      "old_links": [
-        {
-          "until_rules": 13,
-          "links": [],
-          "not_yet": [
-            "mammal_meadow-vole eats_plant plant_little-bluestem,plant_goldenrod,plant_common-violet"
-          ]
-        },
-        {
-          "until_rules": 16,
-          "links": [],
-          "not_yet": [
-            "mammal_raccoon eats reptile_common-snapping-turtle",
-            "mammal_striped-skunk eats reptile_common-snapping-turtle",
-            "mammal_red-fox eats reptile_common-snapping-turtle",
-            "bird_american-crow eats reptile_common-snapping-turtle",
-            "bird_great-blue-heron eats reptile_common-snapping-turtle",
-            "amphibian_american-bullfrog eats reptile_common-snapping-turtle",
-            "mammal_raccoon eats reptile_eastern-box-turtle",
-            "mammal_striped-skunk eats reptile_eastern-box-turtle",
-            "bird_american-crow eats reptile_eastern-box-turtle",
-            "mammal_raccoon eats reptile_pond-slider",
-            "mammal_virginia-opossum eats reptile_pond-slider"
           ]
         }
       ],
@@ -3522,40 +3134,6 @@
       "map_spot": [
         1,
         0
-      ],
-      "added": [
-        {
-          "rules": 15,
-          "species": [
-            "plant_indiangrass",
-            "plant_switchgrass",
-            "plant_purpletop",
-            "plant_black-eyed-susan",
-            "plant_narrowleaf-mountain-mint",
-            "plant_new-york-ironweed",
-            "plant_partridge-pea",
-            "plant_common-evening-primrose",
-            "plant_oxeye-sunflower"
-          ]
-        },
-        {
-          "rules": 17,
-          "species": [
-            "bird_merlin",
-            "reptile_eastern-milksnake"
-          ]
-        }
-      ],
-      "old_links": [
-        {
-          "until_rules": 16,
-          "links": [],
-          "not_yet": [
-            "mammal_striped-skunk eats reptile_eastern-box-turtle",
-            "bird_american-crow eats reptile_eastern-box-turtle",
-            "reptile_black-racer eats mammal_white-footed-mouse,mammal_meadow-vole"
-          ]
-        }
       ],
       "starts": [
         {
@@ -3866,45 +3444,6 @@
       "map_spot": [
         2,
         0
-      ],
-      "old_links": [
-        {
-          "until_rules": 16,
-          "links": [],
-          "not_yet": [
-            "mammal_raccoon eats reptile_common-snapping-turtle",
-            "mammal_striped-skunk eats reptile_common-snapping-turtle",
-            "mammal_red-fox eats reptile_common-snapping-turtle",
-            "bird_american-crow eats reptile_common-snapping-turtle",
-            "mammal_raccoon eats reptile_eastern-box-turtle",
-            "mammal_striped-skunk eats reptile_eastern-box-turtle",
-            "bird_american-crow eats reptile_eastern-box-turtle",
-            "mammal_raccoon eats reptile_northern-map-turtle",
-            "mammal_striped-skunk eats reptile_northern-map-turtle",
-            "mammal_red-fox eats reptile_northern-map-turtle",
-            "bird_american-crow eats reptile_northern-map-turtle",
-            "reptile_rat-snake eats mammal_white-footed-mouse,mammal_meadow-vole",
-            "reptile_black-racer eats mammal_white-footed-mouse,mammal_meadow-vole"
-          ]
-        },
-        {
-          "until_rules": 17,
-          "links": [],
-          "not_yet": [
-            "bird_downy-woodpecker eats insect_emerald-ash-borer",
-            "bird_hairy-woodpecker eats insect_emerald-ash-borer",
-            "bird_white-breasted-nuthatch eats insect_emerald-ash-borer"
-          ]
-        }
-      ],
-      "added": [
-        {
-          "rules": 17,
-          "species": [
-            "bird_sharp-shinned-hawk",
-            "reptile_eastern-milksnake"
-          ]
-        }
       ],
       "real": {
         "facts": [

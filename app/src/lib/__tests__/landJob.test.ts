@@ -27,7 +27,4 @@ describe('the second chapter in the Pennypack valley', () => {
     }
   });
 
-  it('keeps its goals in games begun before', () => {
-    for (const board of boards(18)) expect(kinds(board.chapters![1].goals)).toEqual(['water', 'water_life', 'bank']);
-  });
 });

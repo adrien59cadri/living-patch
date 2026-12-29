@@ -961,12 +961,9 @@
             "blight",
             "drought"
           ],
-          "long_setbacks": {
-            "rules": 17,
-            "setbacks": [
-              "runoff"
-            ]
-          }
+          "long_setbacks": [
+            "runoff"
+          ]
         }
       ],
       "grazer": "mammal_roe-deer",

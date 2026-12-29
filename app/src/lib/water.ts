@@ -57,7 +57,7 @@ function kindOf({ form, habitat, wetland_rating: rating }: Species): keyof typeo
   return places.length > 0 && places.every(h => STILL_WET.has(h)) ? 'wet' : 'any';
 }
 
-/** Plants of damp ground grow well on the edge of a pond. Games begun before rules 14 did not count that (`hasEdge`) */
+/** Plants of damp ground grow well on the edge of a pond. */
 export const fitAt = (species: Species, water: number, hasEdge = false): Fit => {
   const kind = kindOf(species);
   return hasEdge && kind === 'damp' ? 'full' : FITS[kind][water];

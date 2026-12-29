@@ -8,9 +8,7 @@ export const LEVELS = {
   hard: { icon: '⛈️', name: 'Hard', about: 'Deer breed half again as fast, and something new invades every 3 turns.', deerBreedAt: 2 / 3, invaderEvery: 3 },
 } as const;
 export type Level = keyof typeof LEVELS;
-/** Before rules 22 deer bred twice as fast here. From four on, a yearly hunt could not keep up with them, whatever the player did */
-const HARD_BEFORE = { deerBreedAt: 0.5, invaderEvery: 4 };
-export const troubleAt = (level: Level, rules: number): { deerBreedAt: number; invaderEvery: number } => (level === 'hard' && rules < 22 ? HARD_BEFORE : LEVELS[level]);
+export const troubleAt = (level: Level): { deerBreedAt: number; invaderEvery: number } => LEVELS[level];
 export const LEVEL_IDS = Object.keys(LEVELS) as Level[];
 
 const OTHERS = LEVEL_IDS.filter(id => id !== 'usual');

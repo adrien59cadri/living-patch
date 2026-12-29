@@ -29,6 +29,6 @@ it.each(['day', 'long', 'wild'])('opens a %s short link and full log at the same
 
 it('rejects invalid and oversized move sequences before expanding them', () => {
   for (const moves of ['e0', 'e9999999999', 'e!', 'a', 'a99', 'e/extra/extra']) {
-    expect(replayGame('pennypack/long/long-abc/22/' + moves, data).error).toBeTruthy();
+    expect(replayGame('pennypack/long/long-abc/24/' + moves, data).error).toBeTruthy();
   }
 });

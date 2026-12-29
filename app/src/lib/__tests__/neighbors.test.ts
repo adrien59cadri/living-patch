@@ -21,12 +21,17 @@ describe('what comes over from the neighbors', () => {
   for (const [name, make] of [['a long game', longGameIn], ['let them come', wildGameIn]] as const) {
     it(`takes no card, and brings fish without a move: ${name}`, () => {
       for (const seed of ['a', 'b', 'c']) {
-        const board = calm(make(pond, species, symbiosis, seed, 22)!);
+        const board = calm(make(pond, species, symbiosis, seed)!);
         expect(board.comers!.length).toBeGreaterThan(8);
         expect(dealt(board).filter(id => board.comers!.includes(id))).toEqual([ALGAE]);
-        const before = dealt(make(pond, species, symbiosis, seed, 10)!).length;
-        expect(dealt(board).length).toBeGreaterThanOrEqual(before);
-        expect(wait(board, 20).patch.some(id => id.startsWith('fish_'))).toBe(true);
+        let state = startGame(board);
+        const visitors = new Set<string>();
+        for (let i = 0; i < 20; i++) {
+          const repaired = play(board, state, { type: state.store!.leak ? 'mend' : 'build' });
+          state = wait(board, 1, repaired);
+          for (const id of state.patch) if (id.startsWith('fish_')) visitors.add(id);
+        }
+        expect(visitors.size, seed).toBeGreaterThan(0);
       }
     });
   }
@@ -78,8 +83,7 @@ describe('what comes over from the neighbors', () => {
     expect(came[0]).toBeGreaterThan(0);
   });
 
-  it('is left out of older games, and of places without neighbors', () => {
-    expect(longGameIn(pond, species, symbiosis, 'a', 10)!.comers).toBeUndefined();
+  it('is left out of places without neighbors', () => {
     for (const deck of decks.filter(d => d !== pond)) expect(longGameIn(deck, species, symbiosis, 'a')!.comers).toBeUndefined();
     for (const id of pond.neighbors!.flatMap(n => n.species)) expect(speciesById.get(id)!.arrives, id).toBeDefined();
   });

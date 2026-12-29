@@ -1,23 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { longGameIn, puzzleIn, speciesIn } from '../decks';
-import { LONG_RULES } from '../game';
+import { puzzleIn, speciesIn } from '../decks';
 import { belongsIn } from '../settings';
 import { buildIndexes } from '../../data';
 import { basePack, coastPack } from '../../test/realData';
 
 const [pennypack, tinicum, beaverPond, meadow, wood] = buildIndexes([basePack]).decks;
 const coast = { ...pennypack, id: 'coast', region: 'maryland_to_maine' as const };
-
-const FIRST_CARDS = [
-  'plant_poison-ivy',
-  'plant_white-ash',
-  'plant_swamp-milkweed',
-  'plant_shagbark-hickory',
-  'bird_red-bellied-woodpecker',
-  'plant_american-beech',
-  'bird_black-capped-chickadee',
-  'plant_jack-in-the-pulpit',
-];
 
 describe('decks', () => {
   it('come with their pack', () => {
@@ -44,13 +32,6 @@ describe('decks', () => {
   });
 
   // Saved games are lists of moves. If this fails, a data change spoils those already begun: see `old_links` in a deck
-  it('deal an old long game the way it was dealt when it began', () => {
-    const { species, symbiosis } = buildIndexes([basePack]);
-    const dealt = (rules: number) => longGameIn(pennypack, species, symbiosis, 'a', rules)!.deck.slice(0, 8);
-    expect(dealt(5)).toEqual(FIRST_CARDS);
-    expect(dealt(LONG_RULES)).not.toEqual(FIRST_CARDS);
-  });
-
   it('have their own games on the same day', () => {
     const d = buildIndexes([basePack, coastPack]);
     expect(puzzleIn(coast, d.species, d.symbiosis, '2027-03-01')!.board.seed).not.toBe(puzzleIn(pennypack, d.species, d.symbiosis, '2027-03-01')!.board.seed);

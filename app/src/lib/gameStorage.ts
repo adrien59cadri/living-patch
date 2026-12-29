@@ -1,3 +1,4 @@
+import { OLDEST_RULES, playable } from './rules';
 import { nextMap } from './recordStore';
 import { LEVELS, LEVEL_IDS, levelMark, levelOf } from './level';
 import type { Level } from './level';
@@ -26,9 +27,9 @@ function read(key: string): Record<string, unknown> {
   }
 }
 
-function write(key: string, value: unknown) {
+function write(key: string, value: object) {
   try {
-    localStorage.setItem(key, JSON.stringify(value));
+    localStorage.setItem(key, JSON.stringify(key === WORLD_KEY ? { ...value, freshStart: true } : value));
   } catch {
     // Private browsing: the game still works, it is just not kept
   }
@@ -82,29 +83,27 @@ export function saveMoves(day: string, seed: string, moves: Move[]) {
   write(PROGRESS_KEY, { ...progress, moves: { ...progress.moves, [seed]: moves } });
 }
 
-/** Since these rules, a long game with cards stands alone. Those begun before go on helping the map */
-export const ALONE_SINCE = 21;
 const LONG_KEY = 'living-patch-game-long-v1';
 /** The one long game going on in each place, kept until the player starts another */
 export interface LongGame {
   seed: string;
   moves: Move[];
-  /** The rules it started with. Left out in games from before there was more than one set */
+  /** Missing only in storage from before the one-time reset. */
   rules?: number;
   /** What another patch gave it at the start */
   help?: Help;
 }
 /** Another deal of cards. `start` is one of the ways a game can begin in that place (`startOf`) */
 export const newSeed = (start?: string, isSlow = false, level: Level = 'usual') => `${isSlow ? SLOW_SEED : 'long-'}${levelMark(level)}${Math.random().toString(36).slice(2, 7)}${start ? `~${start}` : ''}`;
-const longGames = () => read(LONG_KEY) as Record<string, { game?: LongGame; best?: number; countedFrom?: number }>;
+const longGames = () => read(LONG_KEY) as Record<string, { game?: LongGame; best?: number }>;
 
 export const readLong = (place: string): LongGame | null => {
   const game = longGames()[place]?.game;
-  return game && typeof game.seed === 'string' && Array.isArray(game.moves) ? game : null;
+  return game && playable(game.rules) && typeof game.seed === 'string' && Array.isArray(game.moves) ? game : null;
 };
 const WORLD_KEY = 'living-patch-game-world-v1';
 /** What is kept for the whole map: streams opened, ladders and corridors made by games that are gone, and what the player has learned */
-type World = 'opened' | 'ladders' | 'corridors' | 'learned' | 'played' | `learned:${string}` | `open:${string}`;
+type World = 'opened' | 'ladders' | 'corridors' | 'played' | `learned:${string}` | `open:${string}`;
 const worldNow = (what: World): string[] => { const kept = read(WORLD_KEY)[what]; return Array.isArray(kept) ? kept : []; };
 const addToWorld = (what: World, ids: string[]) => {
   const all = new Set([...worldNow(what), ...ids]);
@@ -115,12 +114,10 @@ export const corridorOf = (a: string, b: string) => [a, b].sort().join('|');
 const placeOf = (shelf: string) => shelf.replace(/\/wild$/, '');
 const madeIn = (game: LongGame, type: 'open' | 'ladder'): string[] => game.moves.flatMap(m => (m.type === type ? [m.id] : []));
 const corridorsIn = (shelf: string, game: LongGame): string[] => game.moves.flatMap(m => (m.type === 'corridor' ? [corridorOf(placeOf(shelf), m.id)] : []));
-// Older single-patch games could build connections. A reset must not replay
-// those moves into the fresh map or alter the saved game itself.
 function contributions(get: (shelf: string, game: LongGame) => string[]): string[] {
   return Object.entries(longGames()).flatMap(([shelf, entry]) => {
     const game = entry?.game;
-    return game && Array.isArray(game.moves) ? get(shelf, { ...game, moves: game.moves.slice(entry.countedFrom ?? 0) }) : [];
+    return shelf.endsWith('/wild') && game && playable(game.rules) && Array.isArray(game.moves) ? get(shelf, game) : [];
   });
 }
 
@@ -128,14 +125,12 @@ const combined = (key: World, current: string[]) => [...new Set([...worldNow(key
 export const openedStreams = () => combined('opened', contributions((_, game) => madeIn(game, 'open')));
 export const builtLadders = () => combined('ladders', contributions((_, game) => madeIn(game, 'ladder')));
 export const madeCorridors = () => combined('corridors', contributions(corridorsIn));
-const isOnMap = (shelf: string, game: LongGame) => game.moves.length > 0 && (shelf.endsWith('/wild') || (game.rules ?? 1) < ALONE_SINCE);
+const isOnMap = (shelf: string, game: LongGame) => game.moves.length > 0 && shelf.endsWith('/wild');
 export const playedPlaces = () => combined('played', contributions((shelf, game) => (isOnMap(shelf, game) ? [placeOf(shelf)] : [])));
 
-// Old lessons had no location. Each region inherits them until it saves or resets its own list.
 const lessonsKey = (region: string) => `learned:${region}` as const;
 export const readLearned = (region: string): LearnId[] => {
-  const key = lessonsKey(region);
-  return worldNow(key in read(WORLD_KEY) ? key : 'learned') as LearnId[];
+  return worldNow(lessonsKey(region)) as LearnId[];
 };
 export function saveLearned(region: string, ids: LearnId[]) {
   const previous = readLearned(region);
@@ -149,12 +144,7 @@ export const begunPlaces = (places: string[]): string[] => {
   const begun = new Set([...playedPlaces(), ...startedLong().filter(shelf => shelf.endsWith('/wild')).map(placeOf)]);
   return places.filter(id => begun.has(id));
 };
-/** The places the player has opened on a map. One begun before places had to be opened keeps all it had */
-export const readOpen = ({ region, places }: MapScope): string[] => {
-  const key = openKey(region);
-  return key in read(WORLD_KEY) ? worldNow(key) : begunPlaces(places).length > 0 ? places : [];
-};
-/** Keeps what was opened. Called without any as a map is first seen, so that it counts as begun after places had to be opened */
+export const readOpen = ({ region }: MapScope): string[] => worldNow(openKey(region));
 export function saveOpen(map: MapScope, ids: string[] = []) {
   const kept = readOpen(map);
   const all = [...new Set([...kept, ...ids])];
@@ -163,7 +153,7 @@ export function saveOpen(map: MapScope, ids: string[] = []) {
 
 /** The game goes, but what it did for the whole map stays */
 function keepForWorld(place: string, game: LongGame) {
-  game = { ...game, moves: game.moves.slice(longGames()[place]?.countedFrom ?? 0) };
+  if (!place.endsWith('/wild')) return;
   if (isOnMap(place, game)) addToWorld('played', [placeOf(place)]);
   addToWorld('opened', madeIn(game, 'open'));
   addToWorld('ladders', madeIn(game, 'ladder'));
@@ -179,21 +169,16 @@ export function restartLong(place: string) {
 
 export function saveLong(place: string, game: LongGame) {
   const last = readLong(place);
-  if (place.endsWith('/wild') && game.moves.length + (last?.moves.length ?? 0) > 0 && !keptLevel()) write(WORLD_KEY, { ...read(WORLD_KEY), level: worldLevel() ?? levelOf(game.seed) });
+  if (place.endsWith('/wild') && game.moves.length + (last?.moves.length ?? 0) > 0 && !keptLevel()) write(WORLD_KEY, { ...read(WORLD_KEY), level: levelOf(game.seed) });
   if (last && last.seed !== game.seed) keepForWorld(place, last);
   const games = longGames();
   const previous = games[place];
-  const countedFrom = last?.seed === game.seed ? Math.min(previous?.countedFrom ?? 0, game.moves.length) : 0;
-  write(LONG_KEY, { ...games, [place]: { ...previous, game, countedFrom: countedFrom || undefined } });
+  write(LONG_KEY, { ...games, [place]: { ...previous, game } });
 }
 const keptLevel = () => LEVEL_IDS.find(id => id === read(WORLD_KEY).level);
 /** The one difficulty of the whole world, or null while nothing was begun. Its first patch sets it, and restarting the world clears it */
 export function worldLevel(): Level | null {
-  const kept = keptLevel();
-  if (kept) return kept;
-  // A world from before it was kept has the level all its patches share. When they differ, the next one decides
-  const begun = new Set(startedLong().filter(shelf => shelf.endsWith('/wild')).map(shelf => levelOf(readLong(shelf)!.seed)));
-  return begun.size === 1 ? [...begun][0] : null;
+  return keptLevel() ?? null;
 }
 /** The most wishes that came true in one long game */
 export const readLongBest = (place: string): number => Number(longGames()[place]?.best) || 0;
@@ -204,9 +189,9 @@ export function saveLongBest(place: string, wishes: number): number {
 }
 
 /** The shelves with a long game on them that was begun */
-export const startedLong = (): string[] => Object.entries(longGames()).flatMap(([id, entry]) => entry?.game?.moves?.length ? [id] : []);
+export const startedLong = (): string[] => Object.entries(longGames()).flatMap(([id, entry]) => entry?.game?.moves?.length && playable(entry.game.rules) ? [id] : []);
 export const worldPlaces = () => Object.entries(longGames()).flatMap(([id, entry]) =>
-  id.endsWith('/wild') && entry?.game ? [placeOf(id)] : []);
+  id.endsWith('/wild') && playable(entry?.game?.rules) ? [placeOf(id)] : []);
 
 export interface MapScope { region: string; places: string[] }
 
@@ -220,7 +205,7 @@ export function restartWorld(scope?: MapScope) {
     if (shelf.endsWith('/wild')) {
       if (entry.best) games[shelf] = { best: entry.best };
       else delete games[shelf];
-    } else if (entry.game?.moves?.length) entry.countedFrom = entry.game.moves.length;
+    }
   }
   write(LONG_KEY, games);
   write(WORLD_KEY, scope ? {
@@ -250,9 +235,59 @@ export interface CampaignSave {
   /** Time spent on moves, to learn how long a mission takes. It never leaves the device */
   seconds: number;
 }
+// This marker belongs to the world, independent of future LONG_RULES increments.
+// Snapshot every affected key before changing anything. Never use read() here:
+// it deliberately treats a failed read as an empty slot.
+export function freshStart(): boolean {
+  const changes: { key: string; before: string | null; after: string }[] = [];
+  try {
+    const load = (key: string) => {
+      const before = localStorage.getItem(key);
+      const data = JSON.parse(before ?? '{}');
+      if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Unreadable game');
+      return { before, data };
+    };
+    const world = load(WORLD_KEY);
+    if (world.data.freshStart === true) return false;
+    const games = load(LONG_KEY);
+    const campaign = load(CAMPAIGN_KEY);
+    const old = (g: LongGame) => (g.rules ?? 0) < OLDEST_RULES;
+    let removed = false;
+    for (const [id, entry] of Object.entries(games.data as ReturnType<typeof longGames>)) {
+      if (!entry.game || !old(entry.game)) continue;
+      if (entry.best === undefined) delete games.data[id];
+      else games.data[id] = { best: entry.best };
+      removed = true;
+    }
+    if (removed) changes.push({ key: LONG_KEY, before: games.before, after: JSON.stringify(games.data) });
+    if (campaign.data.id && (!Object.keys(campaign.data.games).length || Object.values<LongGame>(campaign.data.games).some(old))) {
+      changes.push({ key: CAMPAIGN_KEY, before: campaign.before, after: '{}' });
+    }
+    if (Object.keys(world.data).length || changes.length) {
+      changes.push({ key: WORLD_KEY, before: world.before, after: JSON.stringify({ freshStart: true }) });
+    }
+    let written = 0;
+    try {
+      for (const change of changes) {
+        localStorage.setItem(change.key, change.after);
+        written++;
+      }
+    } catch {
+      for (const { key, before } of changes.slice(0, written).reverse()) {
+        if (before === null) localStorage.removeItem(key);
+        else localStorage.setItem(key, before);
+      }
+      return false;
+    }
+    return changes.length > 0;
+  } catch {
+    return false;
+  }
+}
+
 export const readCampaign = (id: string): CampaignSave | null => {
   const save = read(CAMPAIGN_KEY) as Partial<CampaignSave>;
-  return save.id === id && typeof save.done === 'number' && Array.isArray(save.chosen) && save.games ? (save as CampaignSave) : null;
+  return save.id === id && typeof save.done === 'number' && Array.isArray(save.chosen) && save.games && Object.values(save.games).every(g => playable(g.rules)) ? (save as CampaignSave) : null;
 };
 export const saveCampaign = (save: CampaignSave | null) => write(CAMPAIGN_KEY, save ?? {});
 
@@ -276,20 +311,18 @@ export const saveMode = (mode: Mode, place?: string, isPractice = false) =>
 /** Only persisted map history. Current games contribute their own connections on replay. */
 export function mapHistory(scope: MapScope) {
   const here = (id: string) => scope.places.includes(id);
-  const old = (get: Parameters<typeof contributions>[0]) =>
-    contributions((key, game) => key.endsWith('/wild') ? [] : get(key, game));
   return {
-    opened: combined('opened', old((_, g) => madeIn(g, 'open'))).filter(here),
-    ladders: combined('ladders', old((_, g) => madeIn(g, 'ladder'))).filter(here),
-    corridors: combined('corridors', old(corridorsIn)).filter(pair => pair.split('|').every(here)),
-    played: combined('played', old((key, g) => isOnMap(key, g) ? [key] : [])).filter(here),
+    opened: worldNow('opened').filter(here),
+    ladders: worldNow('ladders').filter(here),
+    corridors: worldNow('corridors').filter(pair => pair.split('|').every(here)),
+    played: worldNow('played').filter(here),
     learned: readLearned(scope.region), open: readOpen(scope).filter(here), level: worldLevel(),
   };
 }
 
 export type RegionSave = ReturnType<typeof mapHistory> & { games: Record<string, LongGame> };
 
-/** Replace just this region. Keep the original strings for rollback, including legacy accounting. */
+/** Replace just this region. Keep the original strings for rollback, including best scores. */
 export function replaceRegion({ places, region }: MapScope, next: RegionSave) {
   const before = [LONG_KEY, WORLD_KEY].map(key => localStorage.getItem(key));
   const games = longGames();
@@ -302,11 +335,9 @@ export function replaceRegion({ places, region }: MapScope, next: RegionSave) {
     const best = games[key]?.best;
     delete games[key];
     if (next.games[id] || best !== undefined) games[key] = { best, game: next.games[id] };
-    const single = games[id];
-    if (single?.game && (single.game.rules ?? 1) < ALONE_SINCE) single.countedFrom = single.game.moves.length;
   }
   const world: Record<string, unknown> = {
-    ...read(WORLD_KEY), [lessonsKey(region)]: next.learned, [openKey(region)]: next.open,
+    ...read(WORLD_KEY), freshStart: true, [lessonsKey(region)]: next.learned, [openKey(region)]: next.open,
     level: outside ? worldLevel() : next.level,
   };
   for (const key of ['opened', 'ladders', 'played', 'corridors'] as const) {

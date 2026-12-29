@@ -1,4 +1,3 @@
-import { WATER } from './water';
 import { GROWTH } from './growth';
 import { GIRDLED_FALLS_AFTER, LIGHT, TREES_CUT } from './light';
 import {
@@ -161,8 +160,8 @@ export function noteOn(board: Board, before: GameState, after: GameState, move: 
     case 'gap_plan': return 'Whenever a gap closes over, a tree next to it comes out';
     case 'mow_plan': return 'A third is mown each year in late summer, after the nesting season';
     case 'mend': case 'build': case 'outlet': case 'close': return 'The water moves at the end of the turn';
-    case 'drain': return after.store ? 'The lower outlet takes effect at the end of the turn' : `This is now a ${WATER[after.water!].name.toLowerCase()}`;
-    case 'dam': return after.water !== undefined ? `This is now a ${WATER[after.water].name.toLowerCase()}` : isWet(before) ? `The dam holds for ${DAM_HOLDS} more turns` : `The ground gets wet. Plants of dry ground have less room, and life of wet ground feels at home`;
+    case 'drain': return 'The lower outlet takes effect at the end of the turn';
+    case 'dam': return isWet(before) ? `The dam holds for ${DAM_HOLDS} more turns` : `The ground gets wet. Plants of dry ground have less room, and life of wet ground feels at home`;
     case 'pond': return after.store ? 'The hollow will fill when water comes in' : `Pond life feels at home now${board.pondLife!.length > 0 ? `, and ${board.pondLife!.length} new species are among your cards` : ''}`;
     case 'crew': return 'They pull out one invasive plant a turn, once it has been here for a turn';
     case 'deer_fence': return 'Deer can\'t reach any of your plants from now on';
@@ -228,7 +227,7 @@ export function titleOf(board: Board, move: Move, before: GameState): string {
     case 'outlet': return 'Opened the outlet';
     case 'close': return 'Closed the outlet';
     case 'drain': return 'Let some water out';
-    case 'dam': return before.water !== undefined ? 'Raised the water' : isWet(before) ? 'Mended the dam' : 'Dammed the creek';
+    case 'dam': return isWet(before) ? 'Mended the dam' : 'Dammed the creek';
     case 'pond': return 'Dug a pond';
     case 'crew': return 'Trained the volunteers';
     case 'deer_fence': return 'Fenced the whole patch';
