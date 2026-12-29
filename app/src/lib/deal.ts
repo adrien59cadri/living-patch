@@ -1,4 +1,5 @@
 /** Deals a board from a seed: the species, their links, the invaders and what goes wrong. */
+import { giversOf } from './givers';
 import { INTERACTION_VERBS, wordsOf } from '../../../pack-tools/lib/interactions';
 import type { InteractionVerb } from '../../../pack-tools/lib/interactions';
 import type { Deck, Species, Symbiosis } from '../types';
@@ -376,7 +377,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   const known = new Set(nextDoor.flatMap(n => n.species));
   const brought = (help?.brought ?? []).filter(id => !known.has(id) && fits(id));
   const fromPatch = (help?.species ?? []).filter(id => !known.has(id) && fits(id) && !brought.includes(id));
-  const neighbors: Neighbor[] = [...nextDoor, ...(fromPatch.length > 0 ? [{ name: `Your ${help!.name}`, icon: '🤝', species: fromPatch }] : []),
+  const neighbors: Neighbor[] = [...nextDoor, ...giversOf(help).map(({ name, gives }) => ({ name: `Your ${name}`, icon: '🤝', species: fromPatch.filter(id => gives.includes(id)) })).filter(n => n.species.length > 0),
     ...(brought.length > 0 ? [{ name: 'The river', icon: '🐟', species: brought }] : [])];
   const seeds = (help?.seeds ?? []).filter(id => plants.has(id) && fits(id) && !known.has(id));
   const comers = isLong && neighbors.length > 0

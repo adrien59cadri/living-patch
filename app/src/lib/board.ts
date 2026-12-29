@@ -273,9 +273,11 @@ export interface Score {
 /** What a deck decides about its games. Everything else is the same for all. */
 export type Neighbor = NonNullable<Deck['neighbors']>[number];
 export type DeckRules = Pick<Deck, 'settlement' | 'region' | 'lands' | 'grazer' | 'grazing' | 'neighbors' | 'begins_with' | 'opens' | 'roads'> & { help?: Help; start?: Start };
-/** What another patch of the player and the opened streams give a new game. Without a patch, `place` and `name` are empty. Kept with that game, so changing the other patch later can't change it */
+/** One of several patches that help together, and which species it gave */
+export interface Giver { place: string; name: string; gives: string[] }
+/** What the player's other patches and the opened streams give a new game. Without a patch, `place` and `name` are empty. Kept with that game, so changing the other patch later can't change it */
 export interface Help {
-  /** The deck it was played with, and its name */
+  /** The deck it was played with, and its name. The first of them if several help */
   place: string;
   name: string;
   /** What thrived there and can get here by itself */
@@ -286,6 +288,8 @@ export interface Help {
   stock?: string[];
   /** Fish that a stream the player opened brings, or a ladder */
   brought?: string[];
+  /** Who gave what, if several patches help. Older games have help from one */
+  from?: Giver[];
 }
 
 /** What decides how wet the ground is */

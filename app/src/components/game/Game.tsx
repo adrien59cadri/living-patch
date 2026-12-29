@@ -1,3 +1,4 @@
+import { takenHelp } from '../../lib/givers';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { isOver, nameOf } from '../../lib/ground';
@@ -24,6 +25,7 @@ import { ChapterEnd } from './ChapterEnd';
 import { Details } from './Details';
 import { Growing } from './Growing';
 import { Hand } from './Hand';
+import { HelpNote } from './HelpNote';
 import { Nearby } from './Nearby';
 import { Settling } from './Settling';
 import { Valley } from './Valley';
@@ -191,11 +193,13 @@ export function Game({ replay, region, board, goal, shelf, place, mode, connecte
 
   // What makes this land special comes first. Once the game is under way it makes room, and stays further down
   const isFresh = line.moves.length === 0;
+  const taken = takenHelp(board);
   const special = board.isLong && <Special title="Special here" features={featuresOfBoard(board)} />;
 
   return (
     <div ref={top} className={`scroll-mt-[49px] space-y-3 ${started ? 'min-h-[calc(100dvh-49px)]' : ''}`}>
       {isFresh && special}
+      {isFresh && taken && <HelpNote help={taken} nameOf={id => nameOf(board, id)} title="Your patches next door help" most={4} />}
       <ScoreBar water={water} board={board} state={state} goal={goal} total={total} best={best} gain={last?.gain ?? null} />
       {over && mission?.isDone(state) && !watching && mission.end(state)}
       {over && state.long && !mission?.isDone(state) && !watching && <ChapterEnd board={board} state={state} justFinished={last !== null} onGoOn={() => move({ type: 'goOn' })} connected={connected.map(d => d.name)} />}

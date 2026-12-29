@@ -1,3 +1,4 @@
+import { giversOf } from './givers';
 import type { Deck, Path, Species, Symbiosis } from '../types';
 import { shorten } from './debugLog';
 import { corridorOf, mapHistory, readLong, type RegionSave } from './gameStorage';
@@ -67,7 +68,7 @@ export function inspectRegion(input: string, here: Deck[], data: Data) {
     const { code, line, board } = result;
     const { help, moves, rules } = code;
     if (code.place !== id || code.mode !== mode || shorten(board, code) !== 'Short code: ' + word) throw new Error(invalid);
-    if (help && ((help.place && !places.includes(help.place))
+    if (help && (giversOf(help).some(giver => !places.includes(giver.place))
       || [...help.seeds, ...help.species, ...help.stock ?? [], ...help.brought ?? []].some(s => !board.speciesById.has(s)))) throw new Error(invalid);
     save.games[id] = { seed, moves, rules, help };
     const end = stateAt(line);

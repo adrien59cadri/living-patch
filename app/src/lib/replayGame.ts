@@ -32,7 +32,9 @@ export function replayGame(input: string, { decks, species, symbiosis }: Data) {
       }
       if (help && (typeof help.name !== 'string' || typeof help.place !== 'string'
         || ![help.species, help.seeds, help.stock ?? [], help.brought ?? []].every(list =>
-          Array.isArray(list) && list.every(id => typeof id === 'string')))) return null;
+          Array.isArray(list) && list.every(id => typeof id === 'string'))
+        || !(help.from === undefined || (Array.isArray(help.from) && help.from.every(giver =>
+          typeof giver?.name === 'string' && Array.isArray(giver.gives)))))) return null;
       if (mode === 'day') {
         // Game logs use the board seed. The daily loader adds its own place suffix.
         const date = seed.endsWith('@' + place) ? seed.slice(0, -place.length - 1) : seed;

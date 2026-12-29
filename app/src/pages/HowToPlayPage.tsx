@@ -151,8 +151,8 @@ export default function HowToPlayPage() {
             You see what comes over from a neighbor under “From next door”.
           </p>
           <p>
-            <strong>Patches help each other.</strong> Only “Let them come” is played on the map. A long game with cards stands alone, unless you began it before that rule. Once a patch on the map has finished its first chapter, a new one in a place connected to it can start next to it. Up to {MOST_COMING_WILD} species that thrive there
-            come over by themselves, and seed you collected there ({SEED_COST} effort a plant, {MOST_SEEDS} kinds at most) grows from the start. A new map patch takes available help; if several neighbors can help, choose one. With no help available, it starts straight away.
+            <strong>Patches help each other.</strong> Only “Let them come” is played on the map. A long game with cards stands alone, unless you began it before that rule. Once a patch on the map has finished its first chapter, a new one in a place connected to it gets help from it. If several can help, they all do, and take turns. Together they send up to {MOST_COMING_WILD} species that thrive there
+            and can fly, swim or drift over by themselves, and seed you collected there ({SEED_COST} effort a plant, {MOST_SEEDS} kinds at most) grows from the start. The game asks nothing: a new patch says at its start who gives what.
           </p>
         </Mode>
         <p>In <Link to="/settings" className="text-emerald-700 underline">Settings</Link> you can try two experiments.</p>
