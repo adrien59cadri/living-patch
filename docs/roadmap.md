@@ -143,6 +143,16 @@ Consider additional starts for Backyard wood and Tinicum. Preserve deals already
 - **Tone**: cats are loved. It is about keeping them in, for the birds and for the cat. No harm to a cat is ever an action or a picture
 - Long games only, from chapter 2, with a new `LONG_RULES` number. To research first: what kinds of keeping cats in work, and by how much
 
+### Finding out who lives here
+
+An idea of the player (December 2026), above all for a place that nobody knows yet: the first job is to find out which species are there. Not researched.
+
+- **Ways to look**, each good at different things: walking and counting, traps with cameras, sound recorders, nets, and DNA left in water or soil (eDNA)
+- **A possible choice**: spend effort on looking first, or start work with an incomplete picture. A survey could show hidden species, what is about to be lost, or what may come by itself
+- **Honest limits**: not found does not mean absent, and each way misses some species. That is a lesson worth showing
+- **Beyond the game**: the Life List could tell which way suits a species that the player looks for
+- **Before a trial**: sources for what each way finds and misses, its cost, and a real first survey of a restoration site. Then test whether hidden species make a better choice or only an extra step
+
 ### Smaller ideas
 
 - **[Rivers](river-ideas.md)**: gravel beds for fish to spawn in ([task 78](tasks.md#78-gravel-beds-for-spawning-fish)), barriers that also keep invaders out, and a real dam removal on the Pennypack

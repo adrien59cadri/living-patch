@@ -5,10 +5,10 @@ From task 59, reviewed in December 2026. These are real-site candidates, not sta
 ## Élorn valley: hedges
 
 - **Where and work:** The river is the Élorn. Across its basin, the syndicate reports 37.5 km of banks and hedges created in two priority sectors since the programme began in 2009 [K118]. This is reported work, not a measured improvement in river life. A dairy farm at Tréflévénez keeps 21 km of hedges and plans more with a hedgerow adviser [K133]. It is an example from next door: that commune drains to the **Mignonne**, a small river south of the Élorn that reaches the bay of Brest by itself [K155].
-- **Land and choice:** Farm fields and hedges, with the Élorn running through the valley. Choose where to reconnect hedges or protect existing ones first. A specific measured before-and-after biological result and a failed intervention: not found in K118.
+- **Land and choice:** Farm fields and hedges, with the Élorn running through the valley. Choose where to reconnect hedges or protect existing ones first. A specific measured before-and-after biological result and a failed intervention: not found in K118. Elsewhere in Brittany, four Côtes-d'Armor sites compared new hedges with old hedges and grassy margins; the project reported similar numbers of plant, butterfly and ground-beetle species about 15 years after planting [K215, K216]. This is not a measurement on the Élorn or proof of the same species returning.
 - **Changes and rule:** Hedges between fields are managed land in [the land list](../land-types.md), not a natural succession step. Timing of a local change after planting or hedge loss: not found. The existing Élorn game has hedges; choosing their location would need a new spatial mechanism.
 - **Life and links:** The current Élorn deck has 131 species; this is not a site inventory. The basin syndicate says that a dam closes the upper river to salmon, and that 10,000 young salmon are released each spring to make up for it. 100 to 200 adults a year came back lately, against 500 to 1,400 between 2007 and 2020 [K129]. Monitoring also reports eels in the Élorn [K130]. No journey to another proposed place has been established.
-- **Verdict:** Already playable. What it lacks is a measured result of hedges for the river, and a site for them on the Élorn itself.
+- **Verdict:** Already playable. What it lacks is a measured result of hedges for the river, and a site for them on the Élorn itself. The Côtes-d'Armor comparison is a useful outside example, not a local result.
 
 ## Arcachon Bay: Graveyron
 
