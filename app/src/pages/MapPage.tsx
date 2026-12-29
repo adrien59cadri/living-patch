@@ -10,7 +10,6 @@ import { Restart, WorldOverview } from '../components/game/WorldOverview';
 import { MapTransfer } from '../components/game/MapTransfer';
 import { Crumbs } from '../components/game/Crumbs';
 import type { Help } from '../lib/game';
-import { StartPicker } from '../components/game/StartPicker';
 import { ACTION_STYLE } from '../components/game/actionStyle';
 import { begunPlaces, builtLadders, corridorOf, madeCorridors, newSeed, openedStreams, readLearned, readLong, readOpen, readPlace, saveLong, saveOpen, worldLevel } from '../lib/gameStorage';
 import { connectedTo, crossers, MOST_WALKING, helpFrom, patchesOf, pathsNow, withRiver } from '../lib/patches';
@@ -27,7 +26,7 @@ import { TechTree } from '../components/game/TechTree';
 import { settingById } from '../lib/settings';
 import { REGIONS } from '../../../pack-tools/lib/vocabulary';
 import type { Way } from '../../../pack-tools/lib/vocabulary';
-import type { Deck, Line, Path, Species, Start } from '../types';
+import type { Deck, Line, Path, Species } from '../types';
 
 /** One for each line, in the order of the pack. The name of a line is always next to its color */
 const COLORS = ['#0f766e', '#b45309', '#6d28d9', '#be185d'];
@@ -129,8 +128,6 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
   const [asked, setAsked] = useState(0);
   // A place that can't be played yet, to read about
   const [idea, setIdea] = useState<string | null>(requested === 'oyster_reef' ? 'Oyster reef' : null);
-  // How a new game begins there. Another place starts with the usual one again
-  const [begins, setBegins] = useState<Start | null>(null);
   const choice = useRef<HTMLElement>(null);
   useEffect(() => {
     if (asked > 0) choice.current?.scrollIntoView();
@@ -208,7 +205,6 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
     setAsked(0);
     setWay(null);
     setIdea(null);
-    setBegins(null);
   };
   const addPack = !regions.includes('france') && (
     <button onClick={() => { void togglePack(FRANCE); }} disabled={loadingPackIds.includes(FRANCE)} className={`${ACTION_STYLE} px-3 py-2`}>
@@ -260,12 +256,12 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
     open: streams.length === 0 ? 'No place on this map has a blocked stream.' : `Only from ${listed(openers, Infinity)}, from chapter 2 on. 🔑 It leads to ${listed(streams.map(p => deckOf(p.opens!.to).name), Infinity)}, so it pays to open it before you play there.`,
     corridor: `Only where a road is in the way: ${listed(tracks.filter(p => p.road).map(p => p.between.map(id => deckOf(id).name).join(' ↔ ')), Infinity)}. From chapter 2 on.`,
   };
-  const isEmptyAt = (id: string) => !readLong(`${id}/wild`)?.moves.length;
+  const isEmptyAt = (id: string) => !readLong(`${id}/wild`);
   const isEmpty = isEmptyAt(place.id);
-  /** Goes to the game there. With help or a start of its own, a new one begins, so only where nothing would be lost */
-  const open = (id: string, help?: Help, start?: Start | null) => {
-    if (help || start) saveLong(`${id}/wild`, { seed: newSeed(start?.id, false, worldLevel() ?? preferences.level) + trialMark(id, true, preferences), moves: [], rules: LONG_RULES, help: withRiver(help, id, drawn, opened, ladders) });
-    navigate(patchPath(deckOf(id)));
+  /** Goes to the game there, keeping selected help with the new game. */
+  const open = (id: string, help?: Help) => {
+    if (help) saveLong(`${id}/wild`, { seed: newSeed(undefined, false, worldLevel() ?? preferences.level) + trialMark(id, true, preferences), moves: [], rules: LONG_RULES, help: withRiver(help, id, drawn, opened, ladders) });
+    navigate(`${patchPath(deckOf(id))}${query.get('trial') === 'betaSlow' ? '?trial=betaSlow' : ''}`);
   };
   const helpersOf = (deck: Deck) => connectedTo(deck.id, paths, decks).flatMap(({ deck: other, by }) => {
     const help = patches.get(other.id)!.map(p => helpFrom(p, deck, by, true)).find(h => h !== null);
@@ -274,9 +270,8 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
   /** A tap plays there. Only where there is more than one way to start a new game, the player chooses first */
   const tap = (deck: Deck) => {
     setIdea(null);
-    if (isOpen(deck.id) && (!isEmptyAt(deck.id) || (helpersOf(deck).length === 0 && !deck.starts))) return open(deck.id);
+    if (isOpen(deck.id) && (!isEmptyAt(deck.id) || helpersOf(deck).length === 0)) return open(deck.id);
     setPicked(deck.id);
-    setBegins(null);
     setWay(null);
     setAsked(n => n + 1);
   };
@@ -294,7 +289,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
               <button
                 key={region}
                 aria-pressed={region === place.region}
-                onClick={() => { setPicked(decks.find(d => d.region === region)?.id ?? null); setBegins(null); setWay(null); setIdea(null); navigate(mapPath(region), { replace: true }); }}
+                onClick={() => { setPicked(decks.find(d => d.region === region)?.id ?? null); setWay(null); setIdea(null); navigate(mapPath(region), { replace: true }); }}
                 className={`rounded-full border px-3 py-1.5 font-medium ${region === place.region ? 'border-emerald-700 bg-emerald-700 text-white' : 'border-stone-400 bg-white text-stone-800'}`}
               >{REGIONS[region].label}{isUnfinished(region) && <span className="font-normal"> · in development</span>}</button>
             ))}
@@ -407,12 +402,11 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
           <h2 className="text-lg font-semibold text-stone-900">{iconOf(place)} {place.name}</h2>
           <p>{place.near} · {isOpen(place.id) ? statusOf(wildOf(patches.get(place.id)!)) : '🔒 Not open yet'}</p>
           {place.real && <p><Link to={realPlace(place.id)} className="inline-block py-1 font-medium text-emerald-700 underline">🌍 Learn more about the real place</Link></p>}
-          {isOpen(place.id) && isEmpty && helpersOf(place).length > 0 && <p className="mt-1 font-medium text-emerald-800">A patch of yours next door can help. Start next to it below, or alone.</p>}
+          {isOpen(place.id) && isEmpty && helpersOf(place).length > 0 && <p className="mt-1 font-medium text-emerald-800">{helpersOf(place).length === 1 ? 'A patch of yours next door can help.' : 'Several patches of yours next door can help. Choose one below.'}</p>}
         </div>
         {!isOpen(place.id) && <WaitsFor deck={place} map={here} patchOf={id => wildOf(patches.get(id)!)} />}
         {!isOpen(place.id) && <p className="text-xs text-stone-600">You can also open every place in <Link to="/settings" className="text-emerald-700 underline">Settings</Link>.</p>}
-        {isOpen(place.id) && isEmpty && place.starts && <StartPicker starts={place.starts} picked={begins} onPick={setBegins} />}
-        {isOpen(place.id) && <button onClick={() => open(place.id, undefined, isEmpty ? begins : null)} className="w-full rounded-lg bg-emerald-700 px-3 py-2 font-medium text-white hover:bg-emerald-800">{!isEmpty ? 'Go on here' : helpersOf(place).length > 0 ? 'Start alone' : 'Play here'}</button>}
+        {isOpen(place.id) && (!isEmpty || helpersOf(place).length === 0) && <button onClick={() => open(place.id)} className="w-full rounded-lg bg-emerald-700 px-3 py-2 font-medium text-white hover:bg-emerald-800">{!isEmpty ? 'Go on here' : 'Play here'}</button>}
         {(opensFrom(place.id).length > 0 || blockedTo(place.id)) && (
           <ul aria-label="Streams" className="space-y-2">
             {opensFrom(place.id).map(p => (
@@ -443,7 +437,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
                   </> : theirs.length === 0 ? 'You have not played there yet.'
                     : theirs.some(p => canHelp(p.state)) ? 'Nothing thrives there yet that can live here too.' : 'It can help once its first chapter is complete.'}
                 </p>
-                {help && isEmpty && isOpen(place.id) && <button onClick={() => open(place.id, help, begins)} className={`${ACTION_STYLE} mt-2 w-full px-3 py-2`}>Start next to your {deck.name}</button>}
+                {help && isEmpty && isOpen(place.id) && <button onClick={() => open(place.id, help)} className={`${ACTION_STYLE} mt-2 w-full px-3 py-2`}>Start next to your {deck.name}</button>}
                 <Crossers species={crossers(deck, place, by, species)} />
                 <p className="mt-1 text-xs text-stone-600">{about}</p>
               </li>

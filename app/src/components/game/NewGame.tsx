@@ -20,6 +20,8 @@ interface Props {
   level?: Level;
   /** The world was begun at this level, so it can't be changed here */
   isWorldLevel?: boolean;
+  /** World games take help when a neighbor can provide it. */
+  isWorld?: boolean;
   /** Plays the same patch again from its first turn: the same land, cards and trouble */
   onRestart: () => void;
   /** Other ways a game can begin here */
@@ -32,7 +34,7 @@ interface Props {
 }
 
 /** Starts an endless game: the same one again, or a new one. Asks first, as the old one can't be brought back */
-export function NewGame({ trial, hasSave, onStart, onRestart, starts = [], offers = () => [], nameOf = id => id, brought = [], canBeSlow = false, level = 'usual', isWorldLevel = false }: Props) {
+export function NewGame({ trial, hasSave, onStart, onRestart, starts = [], offers = () => [], nameOf = id => id, brought = [], canBeSlow = false, level = 'usual', isWorldLevel = false, isWorld = false }: Props) {
   const [asking, setAsking] = useState<Help[] | null>(() => trial && (hasSave || trial === 'betaSlow') ? offers() : null);
   const [begins, setBegins] = useState<Start | null>(null);
   const [isSlow, setSlow] = useState(trial === 'betaSlow');
@@ -47,7 +49,7 @@ export function NewGame({ trial, hasSave, onStart, onRestart, starts = [], offer
         <p role="status">{asking ? trial && !hasSave ? 'Choose a new patch to start the trial.' : 'Your saved patch keeps its rules. Starting a new patch replaces it permanently.' : 'Your patch is kept between visits.'}</p>
         {asking ? <button onClick={() => setAsking(null)} className={button}>{trial && hasSave ? 'Continue saved game' : 'Keep playing'}</button> : <button onClick={() => setAsking(offers())} className={button}>New game</button>}
       </div>
-      {asking && starts.length > 0 && <StartPicker starts={starts} picked={begins} onPick={setBegins} />}
+      {asking && !isWorld && starts.length > 0 && <StartPicker starts={starts} picked={begins} onPick={setBegins} />}
       {asking && canBeSlow && (
         <label className="flex items-start gap-2 rounded-lg border border-stone-300 bg-white p-3 text-stone-800">
           <input type="checkbox" checked={isSlow} onChange={e => setSlow(e.target.checked)} className="mt-0.5 h-5 w-5 accent-emerald-700" />
@@ -60,10 +62,10 @@ export function NewGame({ trial, hasSave, onStart, onRestart, starts = [], offer
             <span className="block font-semibold">↺ Restart this patch</span>
             <span className="block text-xs font-normal text-stone-600">Same land, same cards, from turn 1</span>
           </button>
-          <button onClick={() => start()} className={`${ACTION_STYLE} p-3 text-left`}>
+          {(!isWorld || asking.length === 0) && <button onClick={() => start()} className={`${ACTION_STYLE} p-3 text-left`}>
             <span className="block font-semibold">{begins?.icon ?? '🎲'} New patch</span>
             <span className="block text-xs font-normal text-stone-600">{begins ? begins.name : 'Another deal of cards'}{asking.length > 0 && ', without help'}</span>
-          </button>
+          </button>}
         </div>
       )}
       {asking && <p>Difficulty of a new patch: <strong>{LEVELS[level].icon} {LEVELS[level].name}</strong>{isWorldLevel ? ', as in all of your world' : <>. <Link to="/settings" className="text-emerald-700 underline">Change it</Link></>}</p>}
