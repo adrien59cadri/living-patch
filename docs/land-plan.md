@@ -102,7 +102,7 @@ The trial compares a map with one strong place in the middle against the same ma
 
 ## 5. Bare ground: the worn-out farm field
 
-The player's idea. A field after its last crop: bare soil, weed seeds in it, few worms and insects. Harder than the Meadow, as two things must recover: **what grows, and the soil**.
+The player's idea. A field after its last crop: a proposed bare-soil start with weed seeds in it. The numbers of worms and insects at the local field are not known. Harder than the Meadow, as two things must recover: **what grows, and the soil**.
 
 **What we have read**
 - After ploughing stops, plants come back slowly. In Minnesota, 91 years later, fields "still had only three quarters of the plant diversity and half of the plant productivity" of land never ploughed. The authors call for active help [K150]
@@ -135,7 +135,7 @@ The player's idea. A field after its last crop: bare soil, weed seeds in it, few
 
 **Turf** is a scenario of its own: a lawn or playing field, packed hard, mown short, one or two kinds of grass. What to weigh: mow less, dig up, or sow into it.
 
-**Missing**: buckwheat, oats, ragweed, foxtail and earthworms are not in the Pennsylvania guide. The study of a New Jersey field's first year (Small and others 1971) is named by Rutgers, but its file was not there. Worms need care: many in the north are not native.
+**Missing**: buckwheat, oats, ragweed, foxtail and earthworms are not in the Pennsylvania guide. Small and others' first-year New Jersey study is now available [K156]; see the [farm-field sheet](sheets/pennsylvania.md#worn-out-farm-field) for the plants and the limits of applying them locally. Worms need care: many in the north are not native.
 
 ## 6. On the map, the screen and in saves
 
