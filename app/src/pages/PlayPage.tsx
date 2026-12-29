@@ -10,7 +10,8 @@ import { totalOf } from '../lib/score';
 import type { Board, GameState } from '../lib/board';
 import { begunPlaces, newSeed, readLong, readOpen, saveOpen, readLongBest, restartLong, saveLong, saveMode, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed, builtLadders, madeCorridors, openedStreams, worldLevel } from '../lib/gameStorage';
 import { firstsIn, saveFirsts, savePatchRecord } from '../lib/records';
-import { longGameIn, puzzleIn, wildGameIn } from '../lib/decks';
+import { usePuzzle } from '../hooks/usePuzzle';
+import { longGameIn, wildGameIn } from '../lib/decks';
 import type { Mode } from '../lib/gameStorage';
 import { connectedTo, helpNow, nextDoor, pathsNow, withRiver } from '../lib/patches';
 import { asPlace } from '../lib/mapPlaces';
@@ -111,7 +112,7 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
     if (map) saveOpen(map.scope);
     if (!isClosed) saveMode(mode, place.id, isPractice);
   }, [mode, place, isPractice, map, isClosed]);
-  const puzzle = useMemo(() => (place && !isLong ? puzzleIn(place, species, symbiosis, seed) : null), [place, species, symbiosis, seed, isLong]);
+  const puzzle = usePuzzle(place && !isLong ? place : null, species, symbiosis, seed);
   const [longSeed, setLongSeed] = useState<string | null>(null);
   // Each endless mode keeps its own game in each place
   const shelfId = place && (mode === 'wild' ? `${place.id}/wild` : place.id);
@@ -195,7 +196,8 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
           nextDoor: nextDoor({ deck: place, board: longBoard, state }, pathsNow(paths, openedStreams(), madeCorridors()), decks, id => begunPlaces([id]).length > 0,
             id => !map?.closed.some(d => d.id === id) || readOpen(map.scope).includes(id) || opensNow(place.id, { board: longBoard, state }, map.all).includes(id)),
         }) : undefined} opens={map && place.state !== 'development' ? state => <Opens place={place.id} closed={map.closed.map(d => asPlace(d))} kept={readOpen(map.scope)} board={longBoard} state={state} /> : undefined} />
-        : puzzle ? <Game key={puzzle.board.seed} board={puzzle.board} goal={puzzle.goal} shelf={shelfOfDay(puzzle.board, today)} place={place.id} mode={mode} /> : (
+        : puzzle ? <Game key={puzzle.board.seed} board={puzzle.board} goal={puzzle.goal} shelf={shelfOfDay(puzzle.board, today)} place={place.id} mode={mode} />
+        : puzzle === undefined ? <p role="status" className="py-8 text-center text-sm text-stone-600">Preparing {isPractice ? 'your' : "today's"} patch…</p> : (
         <p className="py-8 text-center text-sm text-stone-500">
           The game needs more species. Turn on the 0-base pack in Settings.
         </p>
