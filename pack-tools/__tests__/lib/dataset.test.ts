@@ -88,6 +88,19 @@ describe('guides', () => {
 });
 
 describe('decks', () => {
+  it('refuses a type of land that is unknown, and a change that cannot begin there', () => {
+    const deck = (land: object) => ({ id: 'park', name: 'Park', near: 'town', region: 'france', about: 'a', source: 'https://example.com', checked: '2026-01-01',
+      state: 'published', lands: [{ land: 'meadow', setbacks: ['blight'], ...land }], species: ['bird_a'], map_spot: [0, 0] });
+    expect(DeckSchema.safeParse(deck({ begins_as: 'meadow', changes: ['grows_up', 'mown'] })).error?.issues).toBeUndefined();
+    expect(DeckSchema.safeParse(deck({ begins_as: 'moor' })).success).toBe(false);
+    expect(DeckSchema.safeParse(deck({ begins_as: 'meadow', changes: ['burns'] })).success).toBe(false);
+    const errors = (land: object) => errorsOf([a, b], [pack('p', 'france', ['bird_a', 'bird_b'], [DeckSchema.parse(deck(land))])]).join();
+    // Mowing back begins from what grew up, so it counts once growing up is there
+    expect(errors({ begins_as: 'meadow', changes: ['mown', 'grows_up'] })).not.toContain('can never be');
+    expect(errors({ begins_as: 'meadow', changes: ['mown'] })).toContain('meadow can never be a type that "mown" begins from');
+    expect(errors({ changes: ['mown'] })).toContain('not what it begins as');
+    expect(errors({ begins_as: 'pond', wood: 'mixed' })).toContain('never becomes one');
+  });
   it('requires a publication state and a note for unfinished decks', () => {
     const deck = { id: 'park', name: 'Park', near: 'town', region: 'france', about: 'a', source: 'https://example.com', checked: '2026-01-01',
       lands: [{ land: 'woods', setbacks: ['blight'] }], species: ['bird_a'], map_spot: [0, 0] };

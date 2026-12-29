@@ -10,6 +10,7 @@ import { OUTCOMES } from './campaign-events.js';
 import { LIVING, occurrenceOf } from './bundle.js';
 import { InteractionsFileSchema, PackSchema, TaxaFileSchema } from './schema.js';
 import type { Interaction, Occurrence, Pack, Taxon } from './schema.js';
+import { LAND_CHANGES, LAND_TYPES, reachableTypes } from './vocabulary.js';
 
 export interface LoadedPackFile {
   file: string;
@@ -193,6 +194,13 @@ export function checkDataset(taxa: Taxon[], packs: Pack[], interactions: Interac
       }
       for (const id of [...(deck.begins_with?.species ?? []), ...(deck.begins_with?.weeds ?? [])]) {
         if (!listed.has(id)) errors.push(`${at}: begins with ${id}, which is not one of its species`);
+      }
+      for (const { land, begins_as, wood, changes } of deck.lands) {
+        if (changes && !begins_as) errors.push(`${at}: ${land} lists changes, but not what it begins as`);
+        if (!begins_as) continue;
+        const types = [...reachableTypes(begins_as, changes ?? [])];
+        for (const id of changes ?? []) if (!LAND_CHANGES[id].steps.some(([from]) => types.includes(from))) errors.push(`${at}: ${land} can never be a type that "${id}" begins from`);
+        if (wood && !types.some(t => /_?trees$/.test(LAND_TYPES[t].grown))) errors.push(`${at}: ${land} names a kind of wood, but never becomes one`);
       }
       for (const start of deck.starts ?? []) {
         const what = `${at}: start ${start.id}`;

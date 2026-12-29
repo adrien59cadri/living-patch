@@ -2186,6 +2186,8 @@
       "lands": [
         {
           "land": "woods",
+          "begins_as": "shady_woods",
+          "wood": "mixed",
           "setbacks": [
             "blight",
             "drought"
@@ -2193,6 +2195,7 @@
         },
         {
           "land": "meadow",
+          "begins_as": "meadow",
           "setbacks": [
             "drought",
             "blight"
@@ -2565,6 +2568,7 @@
       "lands": [
         {
           "land": "marsh",
+          "begins_as": "tidal_marsh",
           "setbacks": [
             "flood",
             "blight"
@@ -2749,6 +2753,12 @@
       "lands": [
         {
           "land": "beaver_pond",
+          "begins_as": "pond",
+          "changes": [
+            "water_falls",
+            "dam_breaks",
+            "water_rises"
+          ],
           "setbacks": [
             "dam_break",
             "blight"
@@ -3017,6 +3027,13 @@
       "lands": [
         {
           "land": "old_field",
+          "begins_as": "meadow",
+          "wood": "mixed",
+          "changes": [
+            "grows_up",
+            "mown_in_part",
+            "mown"
+          ],
           "setbacks": [
             "blight",
             "drought"
@@ -3213,6 +3230,12 @@
       "lands": [
         {
           "land": "shady_woods",
+          "begins_as": "shady_woods",
+          "wood": "mixed",
+          "changes": [
+            "tree_taken_out",
+            "crowns_close"
+          ],
           "setbacks": [
             "blight",
             "drought"

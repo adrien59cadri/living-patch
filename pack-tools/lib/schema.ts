@@ -19,7 +19,7 @@ import { z } from 'zod';
 import { EVENT_IDS } from './campaign-events.js';
 import { INTERACTION_VERB_KEYS } from './interactions.js';
 import {
-  ANIMAL_PARTS, BEHAVIORS, DIETS, EARLY_STAGES, FORMS, FORM_GROUPS, HABITATS, KEYSTONE_TYPES, LANDS, LIGHTS, PLANT_PARTS, REGIONS, ROLES, SEASONS, SETBACK_IDS, OPENERS, WAYS, keysOf, replacements,
+  ANIMAL_PARTS, BEHAVIORS, DIETS, EARLY_STAGES, FORMS, FORM_GROUPS, HABITATS, KEYSTONE_TYPES, LANDS, LAND_CHANGES, LAND_TYPES, LIGHTS, PLANT_PARTS, REGIONS, ROLES, SEASONS, SETBACK_IDS, OPENERS, WAYS, WOOD_KINDS, keysOf, replacements,
   type Language,
 } from './vocabulary.js';
 
@@ -340,7 +340,9 @@ export const DeckSchema = z
     /** The kinds of land, which take turns by day, and the setbacks that take turns on each */
     lands: listOf(z.object({ land: word(LANDS), setbacks: listOf(word(SETBACK_IDS)),
       /** Only in long games, after the opening deal. They come after the first setback */
-      long_setbacks: listOf(word(SETBACK_IDS)).optional() }).strict()),
+      long_setbacks: listOf(word(SETBACK_IDS)).optional(),
+      /** What this land is at the usual start, what kind of wood where it is one, and what can change it. No rule reads these yet */
+      begins_as: word(keysOf(LAND_TYPES)).optional(), wood: word(keysOf(WOOD_KINDS)).optional(), changes: listOf(word(keysOf(LAND_CHANGES))).optional() }).strict()),
     /** The animal that multiplies and eats the plants. It is not a card. */
     grazer: TaxonId.optional(),
     /** Overrides for roaming grazers. One plant per threshold reached. */
