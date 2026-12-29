@@ -2570,7 +2570,7 @@
       },
       "research": {
         "step": "done",
-        "says": "The creek works as it is. Work on its banks is planned in real life, but nobody has measured a result yet.",
+        "says": "The creek works as it is. A bank near its mouth has been stabilized, but a measured sediment result was not found.",
         "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#pennypack-the-creek"
       }
     },
@@ -3628,7 +3628,7 @@
       ],
       "research": {
         "step": "done",
-        "says": "A good contrast to the shaded Backyard wood. Still to find: a species list for these woods, and how many deer there were.",
+        "says": "A good contrast to the shaded Backyard wood. Two woodland plants are named, but a full local list and deer counts are still missing.",
         "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#pennypack-the-woods"
       }
     }
