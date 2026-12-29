@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import { buildIndexes } from '../../data';
-import { basePack, francePack } from '../../test/realData';
+import { basePack, francePack, coastPack } from '../../test/realData';
 import { longGameIn, wildGameIn } from '../../lib/decks';
 import { forecastWater, play, priceOf, startGame } from '../../lib/game';
 import { replayGame } from '../../lib/replayGame';
@@ -11,7 +11,7 @@ import { outlook, stores, waterPreview } from '../../lib/waterView';
 import { WaterBox } from './WaterBox';
 import { WaterGraph } from './WaterGraph';
 
-const data = buildIndexes([basePack, francePack]);
+const data = buildIndexes([basePack, francePack, coastPack]);
 const { decks, species, symbiosis } = data;
 const end = { type: 'end' } as const;
 

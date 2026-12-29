@@ -38,6 +38,11 @@ export const EMPTY_BREAK = { does: 'finds no water left to let out', hits: () =>
 const creek = settingById('creek');
 
 export const SETBACKS: Record<SetbackId, Setback> = {
+  poor_settlement: {
+    id: 'poor_settlement', name: 'Poor settlement', icon: '🌊',
+    does: 'stops wild arrivals for one turn', hits: () => false,
+    risk: 'No new settlers', took: 'did not settle',
+  },
   blight: {
     id: 'blight', name: 'Blight', icon: '🍂',
     does: 'kills the plant most of your animals rely on',

@@ -10,7 +10,6 @@ export interface UserPreferences {
   speciesLanguage: Language;
   /** Offer the campaign, which is a trial */
   betaCampaign: boolean;
-  betaReef: boolean;
   betaValley?: boolean;
   /** Offer a slower pace for new long games, which is a trial */
   betaSlow: boolean;
@@ -26,7 +25,6 @@ export const defaultPreferences: UserPreferences = {
   ecologicalStatusMode: 'all',
   speciesLanguage: 'en',
   betaCampaign: false,
-  betaReef: false,
   betaValley: false,
   betaSlow: false,
   showDevelopment: false,

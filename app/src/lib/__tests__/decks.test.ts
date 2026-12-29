@@ -10,8 +10,9 @@ const coast = { ...pennypack, id: 'coast', region: 'maryland_to_maine' as const 
 describe('decks', () => {
   it('come with their pack', () => {
     expect(buildIndexes([basePack]).decks.map(p => p.id)).toEqual(['pennypack', 'tinicum', 'beaver_pond', 'meadow', 'backyard_wood']);
-    expect(buildIndexes([coastPack]).decks).toEqual([]);
-    expect(buildIndexes([coastPack, basePack]).decks).toEqual([pennypack, tinicum, beaverPond, meadow, wood]);
+    const [reef] = buildIndexes([coastPack]).decks;
+    expect(reef).toMatchObject({ id: 'oyster_reef', state: 'development', region: 'northeast_pa' });
+    expect(buildIndexes([coastPack, basePack]).decks).toEqual([reef, pennypack, tinicum, beaverPond, meadow, wood]);
   });
 
   it('use a subset of the loaded species', () => {

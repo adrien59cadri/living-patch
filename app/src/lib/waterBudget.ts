@@ -9,6 +9,7 @@ export const profiles: Record<SettingId, Profile> = {
   woods: { start: 2, capacity: 3, normal: 1 },
   meadow: { start: 2, capacity: 3, normal: 1 },
   creek: { start: 2, capacity: 3, normal: 1, stream: true },
+  intertidal: { start: 2, capacity: 2, normal: 2, tide: true },
   marsh: { start: 3, capacity: 3, normal: 2, tide: true },
   old_field: { start: 1, capacity: 3, normal: 1 },
   shady_woods: { start: 3, capacity: 4, normal: 1 },
