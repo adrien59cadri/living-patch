@@ -161,6 +161,7 @@ Grades are explained in the [README](README.md). **Read** says what we based it 
 | K171 | US EPA, [Housatonic upper half-mile cleanup](https://www.epa.gov/ge-housatonic/housatonic-river-12-mile-removal-ge-pittsfieldhousatonic-river-site) | Contaminated sediment and bank soil excavated, riverbed rebuilt and monitoring required; different contamination from Pennypack | C | Overview |
 | K172 | Philadelphia Water Department, [Delaware watershed](https://water.phila.gov/watersheds/delaware/) | Basin and city waterfront overview; no site-scale animal movement | C | Full page |
 | K173 | Delaware River Waterfront Corporation 2014, [Washington Avenue Pier](https://www.delawareriverwaterfront.com/what-we-build/project-updates/2014/08/15/washington-avenue-pier-now-open-on-the-waterfront) | Opening account describes tidal planting and public access, not ecological monitoring | C | Full page |
+| K196 | Centre-Val de Loire regional scientific council, [Beaumont opinion](https://www.centre-val-de-loire.developpement-durable.gouv.fr/IMG/pdf/2025-78_avis_apb_beaumont_41.pdf) | 2025 opinion mentions a decided disconnection from an unnamed watercourse and concern about future water supply; does not establish completion or the receiving river | C | Full one-page opinion |
 
 Wetland ratings of plants (`wetland_rating`) are the National Wetland Plant List's for the Eastern Mountains and Piedmont, read from [USDA PLANTS](https://plants.usda.gov/) in December 2026. 11 plants of the Eastern Pennsylvania guide have none.
 

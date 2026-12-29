@@ -213,6 +213,21 @@ Eleven places in [places in France](places-france.md), and the Camargue below. T
 
 **The Camargue** (idea of the player) would end the Rhône. Since 2011 the old salt ponds of Salin-de-Giraud are no longer pumped full of seawater, and the wall along the sea is left to give way. Salt marsh and water plants came back, while some neighbors struggled to accept it ([Climate-ADAPT](https://climate-adapt.eea.europa.eu/en/metadata/case-studies/adaptive-restoration-of-the-former-saltworks-in-camargue-southern-france)). The question it asks: hold the line, or let the sea in?
 
+### Remaining French drainage checks
+
+These are checks of existing place candidates, **not** a new shared map. A place name or nearby river does not establish a water connection, especially on karst or where a pond's plumbing has changed.
+
+| Place | What the sources establish | Receiving river or remaining gap |
+|---|---|---|
+| Tronçais | The Marmande and its tributary the Sologne cross the forest area and drain to the Cher ([geography account](https://books.openedition.org/feracf/2497), section 1.1) | The particular old-oak reserve's route is **not found** in that account or [forest sheet](sheets/france-inland.md#sologne-and-tronçais). Other forest sectors may drain differently |
+| Étang de Beaumont | The [manager](https://www.cen-centrevaldeloire.org/les-actions-du-conservatoire/le-reseau-de-sites-preserves/les-sites-du-loir-et-cher/letang-de-beaumont/) describes the pond; a 2025 scientific opinion mentions a decided disconnection from an unnamed watercourse and asks for a study of future water supply [[K196](knowledge/sources.md)] | Receiving river and whether the disconnection was completed: **not found** in those accounts. The regional name Sologne does not prove a connection to the separate Tronçais river of that name |
+| Grande Chartreuse forest | ONF reports work by the monastery; the park describes the Guiers Mort in Chartreuse ([sheet](sheets/france-inland.md#chartreuse)) | Drainage of the actual forest patch: **not found** in those two accounts |
+| Lac Labarre | The [park](https://www.ecrins-parcnational.fr/nos-actions/collaborer-entre-espaces-proteges/des-initiatives-pour-preserver-les-zones-humides-des) identifies a wetland at the outlet; its [route](https://destination.ecrins-parcnational.fr/trek/903970-Lac-Labarre) crosses the Fayolle torrent | The park pages do not name the lake's receiving river. A [walking account](https://www.fred-38.fr/pages/topos/ecrins/lac-labarre-rando-1114-m-l-4-8-km-ign-3336-et.html) mentions an outlet torrent but does not clearly name it; **not found** |
+| Die communal forest | The [project](https://rewilding-france.com/foret-communale-de-die/) places the agreement site at Vassieux-en-Vercors | River draining its specific plots: **not found** in the project or [sheet](sheets/france-inland.md#vercors). Do not assign it to the Drôme by the owning town's name |
+| Pinchonvalles | The [manager](https://eden62.fr/espaces-naturels-a-decouvrir/les-espaces-naturels-sensibles-2/terril-du-pinchonvalles/) describes the spoil heap across three communes | Receiving river: **not found** in that account or the [sheet](sheets/france-inland.md#nordpas-de-calais); nearby Souchez is not proof of drainage |
+
+For unresolved sites, a site-scale drainage or karst study would be needed before drawing an edge. None of these searches proves that no connection exists.
+
 ### Three French coasts to look at
 
 Ideas of the player (December 2026), with what a first search found. No sheets yet: [task 102](tasks.md#102-place-sheets-three-french-coasts).
