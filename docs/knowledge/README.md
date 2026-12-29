@@ -68,6 +68,7 @@ A grade is about how a claim was measured, not how well known the organisation i
 
 These are observations, not game-turn lengths. The [land types table](../land-types.md) identifies what remains unmeasured.
 
+- A [50-year New Jersey old-field study](https://archive.sebs.rutgers.edu/wp-content/uploads/li-2016-1.pdf#page=3) [K98] records “annual and perennial herbaceous species” before shrubs and young woods. Its 480 plots diverged in composition within fields, so no single path or timing fits every patch.
 - Pennsylvania's [beaver account](https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/beaver) [K89] says flooding “kills the trees within a few years.” It gives no pond-specific count or comparison.
 - In [Colorado](https://pubs.usgs.gov/publication/70036703) [K90], after a dam broke, “Many willow and some aspen seedlings established in the more heavily disturbed areas”. The proposed later willow carr is a hypothesis, not an observed mature thicket.
 - A [Cape Cod study](https://pubs.usgs.gov/publication/70231823) [K91] says impoundment and freshening “cause vegetation shifts like invasion by Phragmites”. It does not measure invasion speed. USGS [distinguishes the native and introduced strains](https://www.usgs.gov/programs/biological-threats-and-invasive-species-research-program/science/invasive-plants-we-study) [K97]: the latter “aggressively displaces the native strain”.

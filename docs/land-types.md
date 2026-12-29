@@ -47,8 +47,8 @@ Two overlaps to settle: `Meadow` is a step in two ladders, and `Young woods` com
 
 | From → to | What does it | Rule | Source |
 |---|---|---|---|
-| Bare → meadow | Seeds in the soil, sowing | No | Needed |
-| Meadow → shrubs → thicket → young woods | Time, when nobody mows. Voles and deer slow it | Yes, deer left out | [Game Commission](https://www.pa.gov/agencies/pgc/habitat-management/landowner-assistance/improving-habitat-for-wildlife/mowing-and-wildlife), [voles](https://doi.org/10.2307/1939937), [deer](https://doi.org/10.1371/journal.pone.0091155) |
+| Bare → meadow | Seeds in the soil, sowing | No | In ten abandoned New Jersey fields, annual and perennial herbs preceded shrubs and young forest [K98]. Time to a meadow and a failed establishment: not found |
+| Meadow → shrubs → thicket → young woods | Time, when nobody mows. Voles and deer slow it | Yes, deer left out | [Game Commission](https://www.pa.gov/agencies/pgc/habitat-management/landowner-assistance/improving-habitat-for-wildlife/mowing-and-wildlife), [voles](https://doi.org/10.2307/1939937), [deer](https://doi.org/10.1371/journal.pone.0091155). Ten fields became young woods over a 50-year study [K98], but it gives no separate duration for each step |
 | Young woods → shady woods | Crowns close | **Missing link** | Needed, with years |
 | Sunny gaps → dappled → deep shade | Crowns close over a gap | Yes | Needed for the speed |
 | Wet meadow → wet thicket → wet woods | Time, after a pond has drained | No | [Alabama pond](https://twe.as.ua.edu/?p=15): rushes, then alder. [Nature, 1999](https://ideas.repec.org/a/nat/nature/v400y1999i6745d10.1038_23151.html), abstract: a forest "can take up to 70 years" |

@@ -101,6 +101,7 @@ Grades are explained in the [README](README.md). **Read** says what we based it 
 | K95 | Clark and others 2015, [fire in pine barrens](https://research.fs.usda.gov/treesearch/48396), New Jersey | Prescribed-burn stands; forest floor, understory and carbon exchange | B | Abstract |
 | K96 | Doyle and others 2025, [sediment in beaver ponds](https://pubs.usgs.gov/publication/sir20255039C/full), Oregon | Two urban stream reaches, 2016–17; upstream/downstream sediment and one pond volume | B | Preface and significant findings |
 | K97 | US Geological Survey, [invasive Phragmites](https://www.usgs.gov/programs/biological-threats-and-invasive-species-research-program/science/invasive-plants-we-study) | General account distinguishing native and introduced strains; no site-specific rates | C | Overview |
+| K98 | Li and others 2016, [old-field succession](https://archive.sebs.rutgers.edu/wp-content/uploads/li-2016-1.pdf#page=3), New Jersey | 480 permanent plots in ten fields, sampled for over 50 years; two spatial scales | A | Abstract and study site/methods, PDF pages 2–3 |
 
 Wetland ratings of plants (`wetland_rating`) are the National Wetland Plant List's for the Eastern Mountains and Piedmont, read from [USDA PLANTS](https://plants.usda.gov/) in December 2026. 11 plants of the Eastern Pennsylvania guide have none.
 
