@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import type { Deck } from '../../types';
-import type { Board, GameState } from '../../lib/game';
+import type { Board, GameState } from '../../lib/board';
 import { opensNow, progressOf, waitText } from '../../lib/opening';
 import { mapPath } from '../../lib/playPaths';
 

@@ -2,8 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { longGameIn, puzzleIn, wildGameIn } from '../decks';
-import { AT_RISK_ROOM, LEFT_FIRST, canLive, firstToLeave, lostNext, play, risksOf, roomFor, settledBy, settlersOf, setbackOf, startGame } from '../game';
-import type { Board, GameState } from '../game';
+import { lostNext, play, startGame } from '../game';
+import { canLive, risksOf, settledBy, settlersOf } from '../needs';
+import { AT_RISK_ROOM } from '../numbers';
+import { roomFor } from '../population';
+import { LEFT_FIRST, firstToLeave, setbackOf } from '../trouble';
+import type { Board, GameState } from '../board';
 
 const { species, symbiosis, decks } = buildIndexes([basePack]);
 const boards = decks.flatMap(d => ['a', 'b', 'c'].map(seed => longGameIn(d, species, symbiosis, seed)!));

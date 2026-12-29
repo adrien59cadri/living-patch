@@ -6,8 +6,10 @@ import { MOST_WAIT, beginStep, campaignBoard, effectsOf, eventsOf, finishStep, i
 import { goalsNow } from '../chapters';
 import { shortCodeIn, shortLogOf } from '../debugLog';
 import { wildGameIn } from '../decks';
-import { canDo, costOf, countOf, isPlant, play, startGame } from '../game';
-import type { Board, GameState, Move } from '../game';
+import { play, startGame } from '../game';
+import { countOf, isPlant } from '../ground';
+import { canDo, costOf } from '../prices';
+import type { Board, GameState, Move } from '../board';
 import { openedStreams, readCampaign, readLong, saveCampaign, startedLong } from '../gameStorage';
 import type { CampaignSave } from '../gameStorage';
 import { makeMove, stateAt, timelineOf } from '../timeline';

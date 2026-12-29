@@ -1,4 +1,9 @@
-import { BEAVERS_DAM, damBuilders, forecastWater, isOver, isPlant, nameOf, play, priceOf, setbackOf, type Board, type GameState, type Move } from './game';
+import type { Board, GameState, Move } from './board';
+import { play } from './game';
+import { damBuilders, isOver, isPlant, nameOf } from './ground';
+import { BEAVERS_DAM } from './numbers';
+import { priceOf } from './prices';
+import { forecastWater, setbackOf } from './trouble';
 import { SETBACKS } from './setbacks';
 import { MARSH, POND, WATER } from './water';
 import { profiles } from './waterBudget';

@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { codeIn, debugLogOf, shortCodeIn, shortLogOf } from '../debugLog';
 import { longGameIn } from '../decks';
-import { canAdd, play, replay, startGame, totalOf } from '../game';
-import type { Move } from '../game';
+import { play, replay, startGame } from '../game';
+import { canAdd } from '../prices';
+import { totalOf } from '../score';
+import type { Move } from '../board';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 

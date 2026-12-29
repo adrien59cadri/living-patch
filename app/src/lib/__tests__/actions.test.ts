@@ -3,7 +3,8 @@ import { ACTIONS, WORLD_ACTIONS, actionsNow } from '../actions';
 import type { ActionId } from '../actions';
 import { longGameIn, puzzleIn, wildGameIn } from '../decks';
 import { titleOf, noteOn } from '../points';
-import { CREW_COST, play, startGame } from '../game';
+import { play, startGame } from '../game';
+import { CREW_COST } from '../numbers';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 

@@ -2,7 +2,7 @@ import type { Snapshot } from '../../lib/turns';
 import { WATER } from '../../lib/water';
 
 import { skies, stores, waterName } from '../../lib/waterView';
-import type { Board } from '../../lib/game';
+import type { Board } from '../../lib/board';
 
 export function WaterGraph({ board, shown, x }: { board: Board; shown: Snapshot[]; x: (i: number) => number }) {
   const rows = shown.flatMap(s => s.water ? [{ ...s.water, turn: s.turn + 1 }] : []);

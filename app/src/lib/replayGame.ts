@@ -3,8 +3,8 @@ import { codeIn, shortCodeIn } from './debugLog';
 import type { GameCode } from './debugLog';
 import { longGameIn, puzzleIn, wildGameIn } from './decks';
 import { playable, OLDEST_RULES } from './rules';
-import { totalOf } from './game';
-import type { Board, Goal } from './game';
+import { totalOf } from './score';
+import type { Board, Goal } from './board';
 import { stateAt, timelineOf } from './timeline';
 
 interface Data { decks: Deck[]; species: Species[]; symbiosis: Symbiosis[] }

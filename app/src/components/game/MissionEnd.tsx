@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { effectsOf } from '../../lib/campaign';
 import { goalsNow } from '../../lib/chapters';
 import { eventEffect } from '../../lib/events';
-import type { Board, GameState } from '../../lib/game';
+import type { Board, GameState } from '../../lib/board';
 import type { Campaign, CampaignStep } from '../../types';
 
 interface Props {

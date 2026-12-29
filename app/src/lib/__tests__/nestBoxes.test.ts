@@ -2,8 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { longGameIn, puzzleIn } from '../decks';
-import { BOX_COST, HOLES_HOLD, ROOM, canDo, canLive, countOf, dependOn, missingFor, mostOf, play, priceOf, startGame, unmetNeeds, wantBox } from '../game';
-import type { Board, GameState } from '../game';
+import { play, startGame } from '../game';
+import { countOf, mostOf } from '../ground';
+import { canLive, dependOn, missingFor, unmetNeeds } from '../needs';
+import { BOX_COST, HOLES_HOLD, ROOM } from '../numbers';
+import { wantBox } from '../nursery';
+import { canDo, priceOf } from '../prices';
+import type { Board, GameState } from '../board';
 
 const { species, symbiosis, decks } = buildIndexes([basePack]);
 const deck = decks.find(d => d.id === 'pennypack')!;

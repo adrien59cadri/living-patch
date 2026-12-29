@@ -1,5 +1,9 @@
-import { closesNext, costOf, crownsCloseNext, hurtByMowing, isOver, mostOf, nameOf, play, priceOf, ROOM, treeToCut } from './game';
-import type { Board, GameState, Move } from './game';
+import { play } from './game';
+import { isOver, mostOf, nameOf } from './ground';
+import { closesNext, crownsCloseNext, hurtByMowing, treeToCut } from './landSteps';
+import { ROOM } from './numbers';
+import { costOf, priceOf } from './prices';
+import type { Board, GameState, Move } from './board';
 import { GROWTH, growthFit, CLOSES_EVERY } from './growth';
 import { LIGHT, lightFit, GAPS, GIRDLED_FALLS_AFTER, TREES_CUT } from './light';
 import { fitAt, WATER, type Fit } from './water';

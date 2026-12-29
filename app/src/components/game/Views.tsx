@@ -1,8 +1,11 @@
 import { splitName } from '../../lib/tightName';
 import { useMemo } from 'react';
 import { POND } from '../../lib/water';
-import { isWet, RUNAWAY_AT, countOf, isUnhunted, linksOf, nameOf } from '../../lib/game';
-import type { Board, GameState, Move } from '../../lib/game';
+import { isWet, countOf, nameOf } from '../../lib/ground';
+import { RUNAWAY_AT } from '../../lib/numbers';
+import { isUnhunted } from '../../lib/population';
+import { linksOf } from '../../lib/score';
+import type { Board, GameState, Move } from '../../lib/board';
 import { BIRD_FORMS, INSECT_FORMS } from '../../lib/designTokens';
 import { WaterGraph } from './WaterGraph';
 import { historyOf } from '../../lib/turns';

@@ -3,7 +3,9 @@ import { render, screen } from '@testing-library/react';
 import { buildIndexes } from '../../data';
 import { basePack, coastPack, francePack } from '../../test/realData';
 import { longGameIn, wildGameIn } from '../../lib/decks';
-import { nameOf, plantsAtRisk, startGame } from '../../lib/game';
+import { startGame } from '../../lib/game';
+import { nameOf } from '../../lib/ground';
+import { plantsAtRisk } from '../../lib/trouble';
 import { SETBACKS } from '../../lib/setbacks';
 import { Land } from './Land';
 

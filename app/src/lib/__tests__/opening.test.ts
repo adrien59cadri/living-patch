@@ -3,7 +3,7 @@ import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { wildGameIn } from '../decks';
 import { startGame } from '../game';
-import type { GameState } from '../game';
+import type { GameState } from '../board';
 import { begunPlaces, readOpen, restartWorld, saveLong, saveOpen } from '../gameStorage';
 import { openPlaces, opensNow, progressOf } from '../opening';
 

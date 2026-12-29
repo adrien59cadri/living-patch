@@ -1,11 +1,17 @@
 import { HabitatSteps } from './HabitatSteps';
 import { stepsOf } from '../../lib/habitatSteps';
-import { AT_RISK_ROOM, risksOf, HOLES_HOLD, ROOM_TOO_WET, groundNote, hasGround, lacksBox, huntersOf, isUnhunted, setbackOf, DRIVES_PEST_OUT, THRIVING_AT, birthsOf, blockerOf, countOf, dependOn, roomFor, isKeystone, linkSentence, linksOf, linksToBePillar, missingFor, nameOf, pestEatenBy, pestOf, settledBy, unlockedBy, wouldBeHit } from '../../lib/game';
+import { groundNote, hasGround, lacksBox, countOf, nameOf } from '../../lib/ground';
+import { pestEatenBy, pestOf } from '../../lib/invaders';
+import { risksOf, blockerOf, dependOn, missingFor, settledBy, unlockedBy } from '../../lib/needs';
+import { AT_RISK_ROOM, HOLES_HOLD, ROOM_TOO_WET, DRIVES_PEST_OUT, THRIVING_AT } from '../../lib/numbers';
+import { huntersOf, isUnhunted, birthsOf, roomFor } from '../../lib/population';
+import { isKeystone, linkSentence, linksOf, linksToBePillar } from '../../lib/score';
+import { setbackOf, wouldBeHit } from '../../lib/trouble';
 import { LearnMore } from './LearnMore';
 import { RISK_MEANS, riskWords } from './riskWords';
 import { growsIn } from '../../lib/slow';
 import { feedsOnOffer, stepOf, youngWords } from '../../lib/settling';
-import type { Board, GameState } from '../../lib/game';
+import type { Board, GameState } from '../../lib/board';
 
 /** How many there are, and where that is heading */
 function Numbers({ board, state, id }: { board: Board; state: GameState; id: string }) {

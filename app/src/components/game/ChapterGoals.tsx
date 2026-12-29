@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { goalsNow } from '../../lib/chapters';
-import type { Board, GameState } from '../../lib/game';
+import type { Board, GameState } from '../../lib/board';
 
 /** What the chapter asks for, always in view, and what each goal means once tapped */
 export function ChapterGoals({ board, state }: { board: Board; state: GameState }) {

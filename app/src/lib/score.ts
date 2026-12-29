@@ -1,0 +1,109 @@
+/** Links, food chains, and what they are worth. */
+import type { Board, GameState, Link, Linked, Score } from './board';
+import { countOf, isThreatened, nameOf } from './ground';
+import { COVER_POINTS, HELD_BONUS, KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, STEP_POINTS, THREATENED_BONUS, THRIVING_AT, THRIVING_BONUS, WISH_BONUS } from './numbers';
+import { isUnhunted } from './population';
+import { settlementBonus } from './settlement';
+import { wishProgress, wishText } from './wishes';
+
+export function linksOf(board: Pick<Board, 'links'>, patch: string[], id: string): Link[] {
+  return board.links.filter(l =>
+    (l.from === id && patch.includes(l.to)) || (l.to === id && patch.includes(l.from)));
+}
+
+/** A link in few words, told of the species at one end: "Eats fruit of Elderberry", "Eaten by Red Fox" */
+export function linkWords(board: Board, link: Link, id: string): string {
+  const { label, inverse, whileYoung, many } = link.words;
+  const [words, other, end] = link.from === id ? [label, link.to, whileYoung] : [inverse, link.from, many];
+  const short = words.replace(/^is (an? )?/, '');
+  return `${short.charAt(0).toUpperCase()}${short.slice(1)} ${nameOf(board, other)}${end ? ` ${end}` : ''}`;
+}
+
+/** The same as a sentence with both names: "American Crow eats eggs and goslings of Canada Goose" */
+export const linkSentence = (board: Board, { from, to, words }: Link): string =>
+  [nameOf(board, from), words.label, nameOf(board, to), words.whileYoung].filter(Boolean).join(' ');
+
+/**
+ * The longest food chain below each species, from what is at the bottom up to the species itself.
+ * A new arrival can lengthen a chain but never shorten one.
+ */
+export function foodChains(board: Board, patch: string[]): Map<string, string[]> {
+  const here = new Set(patch);
+  const food = new Map(patch.map(id => [
+    id, (board.needs.get(id) ?? []).filter(n => n.kind === 'food').flatMap(n => n.providers).filter(p => here.has(p)),
+  ]));
+  const top = STEP_POINTS.length - 1;
+  // Hunters can eat each other, so a chain may not pass the same species twice
+  const climb = (id: string, above: string[]): string[] => {
+    let longest: string[] = [];
+    for (const p of food.get(id)!) {
+      if (longest.length >= top || above.length > top) break;
+      if (p === id || above.includes(p)) continue;
+      const chain = climb(p, [...above, id]);
+      if (chain.length > longest.length) longest = chain;
+    }
+    return [...longest.slice(-top), id];
+  };
+  return new Map(patch.map(id => [id, climb(id, [])]));
+}
+
+/** Each species' step in its food chain: 0 for plants and fungi, 1 for an animal that feeds on them, and so on. */
+export function chainSteps(board: Board, patch: string[]): Map<string, number> {
+  return new Map([...foodChains(board, patch)].map(([id, chain]) => [id, chain.length - 1]));
+}
+
+export const isKeystone = (board: Pick<Board, 'speciesById'>, id: string) => board.speciesById.get(id)!.is_keystone === true;
+export const linksToBePillar = (board: Pick<Board, 'speciesById'>, id: string) => (isKeystone(board, id) ? KEYSTONE_LINKS : PILLAR_LINKS);
+
+/** The species of a patch that many others are linked to. */
+export const pillarsOf = (board: Linked, patch: string[]): Set<string> =>
+  new Set(patch.filter(id => linksOf(board, patch, id).length >= linksToBePillar(board, id)));
+
+export const isThriving = (board: Board, state: Pick<GameState, 'patch' | 'count'>, id: string) =>
+  board.needs.has(id) && countOf(board, state, id) >= THRIVING_AT && !isUnhunted(board, state.patch, id);
+
+/** The score of a patch by itself, or of a whole game with what else counts. */
+export function scoreOf(board: Board, patch: string[], { settlement, held = false, wished = false, cover = {}, count = {} }: Partial<Pick<GameState, 'settlement' | 'held' | 'wished' | 'cover' | 'count'>> = {}): Score {
+  const here = new Set(patch);
+  let links = 0;
+  const linksEach = new Map<string, number>();
+  for (const { from, to } of board.links) {
+    if (!here.has(from) || !here.has(to)) continue;
+    links += 1;
+    linksEach.set(from, (linksEach.get(from) ?? 0) + 1);
+    linksEach.set(to, (linksEach.get(to) ?? 0) + 1);
+  }
+  let pillars = 0;
+  for (const [id, count] of linksEach) if (count >= linksToBePillar(board, id)) pillars += 1;
+  const threatened = patch.filter(id => isThreatened(board.speciesById.get(id)!)).length;
+  const chain = [...chainSteps(board, patch).values()].reduce((sum, step) => sum + STEP_POINTS[step], 0);
+  const thriving = patch.filter(id => isThriving(board, { patch, count }, id)).length;
+  const spread = Object.values(cover).reduce((sum, c) => sum + c, 0);
+  const total = settlementBonus(settlement) + chain + links + pillars * PILLAR_BONUS + threatened * THREATENED_BONUS + thriving * THRIVING_BONUS + (held ? HELD_BONUS : 0) + (wished ? WISH_BONUS : 0) - spread * COVER_POINTS;
+  return { ...(settlement && { settlement: settlementBonus(settlement) }), species: patch.length, chain, links, pillars, threatened, thriving, held, wished, cover: spread, total };
+}
+
+/** The wish of this patch in words, and how it is going. */
+export function wishOf(board: Board, state: GameState): { text: string; progress: string; met: boolean } | null {
+  const wish = state.long?.wish ?? board.wish;
+  if (!wish) return null;
+  const { met, text } = wishProgress(wish, {
+    patch: state.patch,
+    herd: state.herd,
+    mostDeer: state.mostDeer,
+    culls: state.culls,
+    turn: state.turn,
+    lastLoss: state.long?.lastLoss ?? 0,
+    get thriving() {
+      return state.patch.filter(id => isThriving(board, state, id)).length;
+    },
+    animals: state.patch.filter(id => board.needs.has(id)),
+    // Worked out only when asked for: the search below looks at thousands of patches
+    get hunters() {
+      return [...chainSteps(board, state.patch).values()].filter(step => step >= 2).length;
+    },
+  });
+  return { text: wishText(wish, id => nameOf(board, id), !!state.long), progress: text, met };
+}
+
+export const totalOf = (board: Board, state: GameState) => scoreOf(board, state.patch, state).total;

@@ -1,6 +1,8 @@
 import { useId, useImperativeHandle, useMemo, useRef, useState, type RefObject } from 'react';
 import { ACTIONS } from '../../lib/actions';
-import { canDo, isOver, priceOf, type Board, type GameState, type Move } from '../../lib/game';
+import type { Board, GameState, Move } from '../../lib/board';
+import { isOver } from '../../lib/ground';
+import { canDo, priceOf } from '../../lib/prices';
 import { profiles } from '../../lib/waterBudget';
 import { LearnMore } from './LearnMore';
 import { outlook, repairNews, skies, stores, waterName, waterPreview, waterShape, type Flow } from '../../lib/waterView';

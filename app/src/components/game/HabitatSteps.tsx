@@ -1,4 +1,4 @@
-import type { Board, GameState } from '../../lib/game';
+import type { Board, GameState } from '../../lib/board';
 import { fitWords, helpFor, nextStep, stepsOf } from '../../lib/habitatSteps';
 
 type Props = { board: Board; state: GameState };

@@ -5,7 +5,7 @@ import { bundlePack } from '../pack-tools/lib/bundle.ts';
 import { reachableTypes } from '../pack-tools/lib/vocabulary.ts';
 import { buildIndexes } from '../app/src/data/index.ts';
 import { speciesIn } from '../app/src/lib/decks.ts';
-import { deckWeb } from '../app/src/lib/game.ts';
+import { deckWeb } from '../app/src/lib/deal.ts';
 
 const read = file => JSON.parse(readFileSync('pack-tools/' + file, 'utf8'));
 const { taxa } = read('taxa.json');

@@ -3,7 +3,7 @@ import { nextMap } from './recordStore';
 import { LEVELS, LEVEL_IDS, levelMark, levelOf } from './level';
 import type { Level } from './level';
 import { SLOW_SEED } from './slow';
-import type { Help, Move } from './game';
+import type { Help, Move } from './board';
 import type { LearnId } from './tree';
 
 // v14: daily patches are calmer, so older scores can't be compared

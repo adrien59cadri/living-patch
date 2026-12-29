@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { longGameIn } from '../decks';
-import { canAdd, nameOf, play, startGame } from '../game';
-import type { GameState, Move } from '../game';
+import { play, startGame } from '../game';
+import { nameOf } from '../ground';
+import { canAdd } from '../prices';
+import type { GameState, Move } from '../board';
 import { headlinesOf } from '../headlines';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';

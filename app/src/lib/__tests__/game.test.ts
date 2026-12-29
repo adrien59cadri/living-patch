@@ -1,14 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import {
-  LONG_RULES,
-  AWAY_COST, BITE, COST_PER_STEP, FOOD_EACH, MOST_DEER, NEW_ANIMALS, NEW_PLANTS, ROOM, THRIVING_AT, THRIVING_BONUS, COVER_POINTS, CULL_COST, CULL_SIZE, EFFORT_PER_TURN, FENCE_COST, HELD_BONUS, HERD_BREEDS_AT, INVADERS_ARRIVE, MOST_COVER, PROTECT_COST,
-  DRIVES_PEST_OUT, KEYSTONE_LINKS, PEST_BITE, PILLAR_BONUS, PILLAR_LINKS, REGROWS_AFTER, RUNAWAY_AT, SPARED, SETBACK_STRIKES, STARTING_EFFORT, SWAP_COST, TURNS, VOLUNTEER_COST,
-  birthsOf, buildBoard, canAdd, countOf, diesNext, roomFor, canDo, chainSteps, costOf, dailySeed, dependOn, eatenNext, isOver, isPlant, isThriving, isUnhunted, strippedNext, lostNext, movesOnNext, nameOf, pestEatenBy, pestOf, pillarsOf, play, plantsAtRisk, priceOf, replay, scoreOf, starsFor, startGame,
-  HUNT_COST, HUNT_KEEPS, LIVING_BANK, WALL_COST, WALL_TURNS,
-  WISH_BONUS, totalOf, unlockedBy, unmetNeeds, wishOf, wouldBeHit,
-} from '../game';
+import { buildBoard } from '../deal';
+import { lostNext, movesOnNext, play, replay, startGame } from '../game';
+import { countOf, isOver, isPlant, nameOf } from '../ground';
+import { BITE, MOST_DEER, CULL_SIZE, HERD_BREEDS_AT, eatenNext, HUNT_KEEPS } from '../herd';
+import { diesNext, pestEatenBy, pestOf } from '../invaders';
+import { dependOn, unlockedBy, unmetNeeds } from '../needs';
+import { AWAY_COST, COST_PER_STEP, FOOD_EACH, NEW_ANIMALS, NEW_PLANTS, ROOM, THRIVING_AT, THRIVING_BONUS, COVER_POINTS, CULL_COST, EFFORT_PER_TURN, FENCE_COST, HELD_BONUS, INVADERS_ARRIVE, MOST_COVER, PROTECT_COST, DRIVES_PEST_OUT, KEYSTONE_LINKS, PEST_BITE, PILLAR_BONUS, PILLAR_LINKS, REGROWS_AFTER, RUNAWAY_AT, SPARED, SETBACK_STRIKES, STARTING_EFFORT, SWAP_COST, TURNS, VOLUNTEER_COST, HUNT_COST, LIVING_BANK, WALL_COST, WALL_TURNS, WISH_BONUS } from '../numbers';
+import { birthsOf, roomFor, isUnhunted, strippedNext } from '../population';
+import { canAdd, canDo, costOf, priceOf } from '../prices';
+import { starsFor } from '../puzzle';
+import { dailySeed } from '../random';
+import { LONG_RULES } from '../rules';
+import { chainSteps, isThriving, pillarsOf, scoreOf, totalOf, wishOf } from '../score';
+import { plantsAtRisk, wouldBeHit } from '../trouble';
 import type { Species } from '../../types';
-import type { Board, GameState, Move } from '../game';
+import type { Board, GameState, Move } from '../board';
 import type { Wish } from '../wishes';
 import { SETTINGS } from '../settings';
 import { longGameIn, puzzleIn, wildGameIn } from '../decks';

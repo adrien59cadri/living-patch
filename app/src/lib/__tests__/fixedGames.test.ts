@@ -7,8 +7,12 @@ import { basePack, francePack } from '../../test/realData';
 import { shortCodeIn } from '../debugLog';
 import { longGameIn, puzzleIn, wildGameIn } from '../decks';
 import { goalsNow } from '../chapters';
-import { canDo, nearbyOf, play, priceOf, RAISE_SCARCEST, scoreOf, startGame } from '../game';
-import type { Board, GameState, Goal, Move } from '../game';
+import { play, startGame } from '../game';
+import { nearbyOf } from '../needs';
+import { RAISE_SCARCEST } from '../numbers';
+import { canDo, priceOf } from '../prices';
+import { scoreOf } from '../score';
+import type { Board, GameState, Goal, Move } from '../board';
 import { LEVEL_IDS } from '../level';
 import fixed from './fixedGames.json';
 

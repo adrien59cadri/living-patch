@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { BOX_COST, FENCE_COST, SEED_COST, canDo, chainSteps, isOver, nameOf, priceOf, totalOf } from '../../lib/game';
-import type { Board, GameState, Goal, Move } from '../../lib/game';
+import { isOver, nameOf } from '../../lib/ground';
+import { BOX_COST, FENCE_COST, SEED_COST } from '../../lib/numbers';
+import { canDo, priceOf } from '../../lib/prices';
+import { chainSteps, totalOf } from '../../lib/score';
+import type { Board, GameState, Goal, Move } from '../../lib/board';
 import { Link } from 'react-router-dom';
 import { builtLadders, corridorOf, madeCorridors, openedStreams, playedPlaces, readLearned, saveLearned } from '../../lib/gameStorage';
 import type { Mode } from '../../lib/gameStorage';

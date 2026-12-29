@@ -1,4 +1,4 @@
-import type { Board } from '../../lib/game';
+import type { Board } from '../../lib/board';
 import { SmallPhoto } from '../SmallPhoto';
 import { Silhouette } from './Silhouette';
 

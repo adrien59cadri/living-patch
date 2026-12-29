@@ -3,8 +3,13 @@ import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { debugLogOf, shortCodeIn, shortLogOf } from '../debugLog';
 import { longGameIn, puzzleIn } from '../decks';
-import { GAP_PLAN_COST, canDo, countOf, crownsCloseNext, leftInShade, linksOf, play, priceOf, startGame, treeToCut } from '../game';
-import type { Board, GameState, Move } from '../game';
+import { play, startGame } from '../game';
+import { countOf } from '../ground';
+import { crownsCloseNext, leftInShade, treeToCut } from '../landSteps';
+import { GAP_PLAN_COST } from '../numbers';
+import { canDo, priceOf } from '../prices';
+import { linksOf } from '../score';
+import type { Board, GameState, Move } from '../board';
 import { goalsNow } from '../chapters';
 import { CROWNS_CLOSE_AFTER, DAPPLED, DEEP_SHADE, GAPS, GIRDLED_FALLS_AFTER, TREES_CUT, lightFit, wantsMoreLight } from '../light';
 

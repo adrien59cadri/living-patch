@@ -1,7 +1,13 @@
 import { LONG_RULES } from './rules';
-import { RAISE_SCARCEST, canLive, costOf, countOf, incomeOf, nameOf, play, setbackOf, startGame, totalOf, wishOf } from './game';
+import { play, startGame } from './game';
+import { countOf, nameOf } from './ground';
+import { canLive } from './needs';
+import { RAISE_SCARCEST } from './numbers';
+import { costOf, incomeOf } from './prices';
+import { totalOf, wishOf } from './score';
+import { setbackOf } from './trouble';
 import { EVENT_IDS } from '../../../pack-tools/lib/campaign-events';
-import type { Board, GameState, Help, Move } from './game';
+import type { Board, GameState, Help, Move } from './board';
 import type { Mode } from './gameStorage';
 import { causesOf } from './lossCauses';
 import { logOf, movesOf } from './points';

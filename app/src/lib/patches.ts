@@ -1,8 +1,11 @@
 import type { Deck, Path, Species, Symbiosis } from '../types';
 import type { Way } from '../../../pack-tools/lib/vocabulary';
 import { longGameIn, wildGameIn } from './decks';
-import { MOST_SEEDS, THRIVING_AT, canHelp, countOf, isPlant, linksOf, wayOf } from './game';
-import type { Board, GameState, Help } from './game';
+import { countOf, isPlant, wayOf } from './ground';
+import { MOST_SEEDS, THRIVING_AT } from './numbers';
+import { canHelp } from './nursery';
+import { linksOf } from './score';
+import type { Board, GameState, Help } from './board';
 import { corridorOf } from './gameStorage';
 import type { LongGame } from './gameStorage';
 import { stateAt, timelineOf } from './timeline';

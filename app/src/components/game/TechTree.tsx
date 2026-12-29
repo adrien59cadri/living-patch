@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CORRIDOR_COST, OPEN_COST, SHARE_COST } from '../../lib/game';
+import { CORRIDOR_COST, OPEN_COST, SHARE_COST } from '../../lib/numbers';
 import { LEARN_SHORT, TREE, learnText } from '../../lib/tree';
 import type { LearnId, WorldMove } from '../../lib/tree';
 

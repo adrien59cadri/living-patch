@@ -1,5 +1,9 @@
-import { FOOD_EACH, NEW_ANIMALS, birthsOf, countOf, foodFor, lackOf, nearbyOf, roomFor } from './game';
-import type { Board, GameState } from './game';
+import { lackOf } from './arrivals';
+import { countOf } from './ground';
+import { nearbyOf } from './needs';
+import { FOOD_EACH, NEW_ANIMALS } from './numbers';
+import { birthsOf, foodFor, roomFor } from './population';
+import type { Board, GameState } from './board';
 
 /**
  * The three steps of an animal that comes by itself: its home is ready, it is here, it raises young.

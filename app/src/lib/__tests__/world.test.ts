@@ -3,8 +3,13 @@ import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { shortCodeIn, shortLogOf } from '../debugLog';
 import { longGameIn, wildGameIn } from '../decks';
-import { LADDER_COST, OPEN_COST, SHARE_COST, STOCK_PLANTS, canDo, comersOf, costOf, countOf, nearbyOf, play, priceOf, startGame } from '../game';
-import type { GameState, Move } from '../game';
+import { comersOf } from '../arrivals';
+import { play, startGame } from '../game';
+import { countOf } from '../ground';
+import { nearbyOf } from '../needs';
+import { LADDER_COST, OPEN_COST, SHARE_COST, STOCK_PLANTS } from '../numbers';
+import { canDo, costOf, priceOf } from '../prices';
+import type { GameState, Move } from '../board';
 import { builtLadders, madeCorridors, openedStreams, playedPlaces, readLearned, readLong, restartWorld, saveLearned, saveLong } from '../gameStorage';
 import { MOST_STOCK, crossers, helpFrom, pathsNow, withRiver } from '../patches';
 

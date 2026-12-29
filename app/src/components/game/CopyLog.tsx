@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Board } from '../../lib/game';
+import type { Board } from '../../lib/board';
 import { logOf } from '../../lib/points';
 import type { MoveRecord } from '../../lib/points';
 import { ACTION_STYLE } from './actionStyle';

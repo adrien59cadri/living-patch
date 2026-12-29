@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { buildIndexes } from '../../data';
 import { longGameIn } from '../../lib/decks';
 import { startGame } from '../../lib/game';
-import type { GameState } from '../../lib/game';
+import type { GameState } from '../../lib/board';
 
 import { basePack } from '../../test/realData';
 import { ChapterEnd } from './ChapterEnd';

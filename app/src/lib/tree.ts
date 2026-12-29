@@ -1,5 +1,5 @@
-import { wayOf } from './game';
-import type { Board, GameState, Move } from './game';
+import { wayOf } from './ground';
+import type { Board, GameState, Move } from './board';
 
 /*
  * What a player can do for the whole map, and what they learn first by doing it in a patch.

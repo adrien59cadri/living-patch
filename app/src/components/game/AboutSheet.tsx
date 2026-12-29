@@ -4,8 +4,11 @@ import { Link } from 'react-router-dom';
 import { getAltNames, getCommonName } from '../../lib/labels';
 import { LANGUAGES } from '../../../../pack-tools/lib/vocabulary';
 import type { ReactNode } from 'react';
-import { COST_PER_STEP, canAdd, canLive, costOf, nameOf } from '../../lib/game';
-import type { Board, GameState } from '../../lib/game';
+import { nameOf } from '../../lib/ground';
+import { canLive } from '../../lib/needs';
+import { COST_PER_STEP } from '../../lib/numbers';
+import { canAdd, costOf } from '../../lib/prices';
+import type { Board, GameState } from '../../lib/board';
 import { ConservationBadge } from '../ConservationBadge';
 import { Photo } from './Photo';
 

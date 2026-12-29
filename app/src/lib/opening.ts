@@ -1,7 +1,10 @@
 import type { Deck } from '../types';
 import type { Opener } from '../../../pack-tools/lib/vocabulary';
-import { LIVING_BANK, THRIVING_AT, bankOf, canHelp, countOf } from './game';
-import type { Board, GameState } from './game';
+import { countOf } from './ground';
+import { LIVING_BANK, THRIVING_AT } from './numbers';
+import { canHelp } from './nursery';
+import { bankOf } from './trouble';
+import type { Board, GameState } from './board';
 
 /*
  * Which places of a map can be played. It begins with one of a few, and what grows there opens the others.

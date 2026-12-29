@@ -2,8 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { longGameIn, puzzleIn } from '../decks';
-import { BEAVERS_DAM, DAM_COST, DAM_HOLDS, MEND_COST, MEND_WITHIN, NEW_ANIMALS, ROOM, ROOM_AWAY, ROOM_TOO_WET, canDo, isAtHome, isTooWet, isWet, likesDryGround, likesWetGround, plantsAtRisk, play, priceOf, roomFor, setbackOf, startGame } from '../game';
-import type { Board, GameState } from '../game';
+import { play, startGame } from '../game';
+import { isAtHome, isTooWet, isWet, likesDryGround, likesWetGround } from '../ground';
+import { BEAVERS_DAM, DAM_COST, DAM_HOLDS, MEND_COST, MEND_WITHIN, NEW_ANIMALS, ROOM, ROOM_AWAY, ROOM_TOO_WET } from '../numbers';
+import { roomFor } from '../population';
+import { canDo, priceOf } from '../prices';
+import { plantsAtRisk, setbackOf } from '../trouble';
+import type { Board, GameState } from '../board';
 
 const { species, symbiosis, decks, speciesById } = buildIndexes([basePack]);
 const deck = decks.find(d => d.id === 'pennypack')!;

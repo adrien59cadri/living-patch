@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { STOCK_PLANTS } from '../../lib/game';
-import type { Help } from '../../lib/game';
+import { STOCK_PLANTS } from '../../lib/numbers';
+import type { Help } from '../../lib/board';
 import { ADDS_A_TURN } from '../../lib/slow';
 import { LEVELS } from '../../lib/level';
 import type { Level } from '../../lib/level';

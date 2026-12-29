@@ -2,7 +2,7 @@ import { useUserPreferences } from '../hooks/useUserPreferences';
 import { Link } from 'react-router-dom';
 import { Crumbs } from '../components/game/Crumbs';
 import { useDataset } from '../hooks/useDataset';
-import { LONG_RULES } from '../lib/game';
+import { LONG_RULES } from '../lib/rules';
 import { lastPath } from '../lib/playPaths';
 import { LEVELS } from '../lib/level';
 import { ALL_FIRSTS, readRecords } from '../lib/recordStore';

@@ -33,7 +33,7 @@ flowchart TD
 
 [decks.ts](../app/src/lib/decks.ts) selects a place and its regional occurrences. A deck is the pool of recorded candidates. The **board** is one deal from that pool. **State** is the changing patch, counts, effort, cards, threats and progress. A **move** is one decision. Playing three cards and ending the turn makes four moves.
 
-[buildBoard in game.ts](../app/src/lib/game.ts) orders candidates by ID, expands group targets to local members when needed and discards self-targets. The grazer becomes a separate herd. Invasive species with suitable suppression links become threats. The ordinary pool uses species with no regional status flag.
+[buildBoard in deal.ts](../app/src/lib/deal.ts) orders candidates by ID, expands group targets to local members when needed and discards self-targets. The grazer becomes a separate herd. Invasive species with suitable suppression links become threats. The ordinary pool uses species with no regional status flag.
 
 Starting with plants, the engine repeatedly admits candidates for which each required need has a reachable provider. A closed circle of predators with no route to food cannot get started. This initial depth answers whether a species can be supported. Its eventual score uses the chains actually present.
 
@@ -41,7 +41,7 @@ A seed selects the land, starting community, threats, wish and pile within the d
 
 ### Why a daily puzzle has stars
 
-The date identifies the daily deal. Outside Pennypack, `puzzleIn` appends the deck ID. [buildPuzzle](../app/src/lib/game.ts) tries up to 24 deals. For each, `bestGame` explores possible moves, merges similar states and keeps a limited number of promising paths (normally eight). It can see the pile. Its best score is a benchmark, with no guarantee of optimal play.
+The date identifies the daily deal. Outside Pennypack, `puzzleIn` appends the deck ID. [buildPuzzle](../app/src/lib/puzzle.ts) tries up to 24 deals. For each, `bestGame` explores possible moves, merges similar states and keeps a limited number of promising paths (normally eight). It can see the pile. Its best score is a benchmark, with no guarantee of optimal play.
 
 The preferred deal lets the search meet the wish and score at least 60, with the casual strategy at most 45% of that score. Otherwise the best fallback favors a fulfilled wish. Star cutoffs are 25%, 55% and 85% of the benchmark, rounded to whole points with a minimum of one. For a benchmark of 120 that means 30, 66 and 102.
 
