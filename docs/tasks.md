@@ -49,6 +49,7 @@ The reviewer sets the priority. When a map is finished, the tasks of the next on
 | 133 | [River maps for France and the coast](#133-river-maps-for-france-and-the-coast) | App | Medium | 2 | After 132 |
 | 135 | [Volunteers level up with each chapter](#135-volunteers-level-up-with-each-chapter) | Trial | Small | 2 | With the reviewer |
 | 136 | [A learning tree by chapter, then by map](#136-a-learning-tree-by-chapter-then-by-map) | Design | Medium | 2 | With the reviewer |
+| 137 | [What a small team and a funded team can do](#137-what-a-small-team-and-a-funded-team-can-do) | Research | Small | 2 | Open |
 | 127 | [Build the goals for daily patches](#127-build-the-goals-for-daily-patches) | Game | Small | 2 | Open |
 | 66 | [Place sheets: the salmon river](#66-place-sheets-the-salmon-river) | Research | Medium | 3 | Open |
 | 118 | [Place sheets: one UK map](#118-place-sheets-one-uk-map) | Research | Medium | 3 | Open |
@@ -660,10 +661,25 @@ Each level still costs effort, so a new chapter brings a choice: level up now, o
 **Today** the [tree](../app/src/lib/tree.ts) has three branches for the whole map: shared nursery, open streams and corridors. A chapter opens a yearly hunt, training and more, but the tree does not show it, and every new game starts without them.
 
 **Plan, no code**
-- **By chapter**: one column for each of the four chapters, with branches for plants, deer, water, wildlife and people. Volunteers follow [task 135](#135-volunteers-level-up-with-each-chapter). How it looks at 360 px
+- **Each family of actions has its own branch** (idea of the player): banks, water, plants, weeds, deer, wildlife, people, and finding out who lives here. Each goes from **basic**, what a small team with little money does, to what a **better funded team** can do. For example live stakes, then a rebuilt bank, or walking and counting, then DNA from water. [Task 137](#137-what-a-small-team-and-a-funded-team-can-do) finds the real steps
+- **Dearer is not simply better**: each step gains something and gives something up, such as cost, upkeep, speed or harm while building. A small team must be able to finish a place in its own way
+- **What funding is in the game**: try effort first, as today. A second kind of money only if effort cannot show the difference
+- **By chapter**: one column for each of the four chapters. Volunteers follow [task 135](#135-volunteers-level-up-with-each-chapter). How it looks at 360 px
 - **By map**: which jobs only one map teaches, such as tides on the Delaware or hedges on the Élorn, from [the campaign](campaign-map.md#what-each-map-teaches)
 - **What carries over**: the [campaign](campaign-map.md#learning-and-story) says knowledge does, and what was built does not. The reviewer suggests that a job you know opens from chapter 1 at its usual price. Weigh that against a lower price, and against starting with it built
 - **Keep it a choice**: measure how much easier a second game gets with each. A first game must work without any of it, and a place must not become finished by itself
 - **Saved games**: what a player knew when a game began is stored with that game, so that it plays back the same. Daily patches stay equal for everyone
 
 **Done when** the plan has a picture of the tree, a list of what each chapter and map opens, the measured effect of carrying it over, and small tasks for building it. The player decides before anything is built.
+
+## 137. What a small team and a funded team can do
+
+**Goal.** Sources for the steps of the [learning tree](#136-a-learning-tree-by-chapter-then-by-map). Research only, one page in the [knowledge folder](knowledge/README.md).
+
+For banks, weeds, deer, fish passage and surveys, about three steps each, from cheap to costly. For each step: who does it, what it needs, its cost if a source gives one, upkeep, what it does better, and when it fails or harms. Use what we have first, in [sources](knowledge/sources.md).
+
+- **Surveys**: counting, traps with cameras, sound recorders and DNA from water. Say what each one misses
+- Real projects near Pennypack Creek come first. Costs differ by place and year, so give both
+- Leave a step out if no source supports it. One family without good sources becomes a task of its own
+
+**Done when** each step has a source that was read, and the page says which steps a group of volunteers can do without a contractor or permit, where a source says so.
