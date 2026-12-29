@@ -11,7 +11,7 @@ Work that takes many tokens goes to the laptop by default: research, large refac
 | | Reviewer | Laptop |
 |---|---|---|
 | **Now** | Review the open plans, and ask the player about the [map](maps.md#decisions-for-the-player) | The place sheets in the [queue](tasks.md) |
-| **Then** | Bring the [maps](maps.md) up to date from the sheets | Test whether the order matters (60), then the cleanup (61, 45, 62) |
+| **Then** | Bring the [maps](maps.md) up to date from the sheets | Test whether the order matters (60), then the cleanup (61, 62) |
 | **After** | Choose the next place with the player | Build it with the [guide and deck tasks](#species-packs-for-future-places) |
 
 The reviewer reviews gameplay with the player before choosing the next design. The laptop can continue independent work in [queue order](tasks.md) during review. Before starting a change to shared rules, check open PRs and agree who owns the affected files.
@@ -42,7 +42,7 @@ These priorities run alongside the table above. They are proposals until the rev
 
 **Queue ownership.** Use the [draft PR workflow](tasks.md) for claims and completion. The [document checker](../scripts/check-docs.mjs) already catches duplicate task numbers and missing sections.
 
-**After the [game split](tasks.md#45-split-gamets).** Consider dealing, dependencies and losses, scoring and daily goal generation in that order. Keep turn coordination in `game.ts`. Put changes to outcomes in separate rule PRs with a replay decision.
+**Game code.** Each subject has [its own file](implementation.md#where-the-rules-are). Keep turn coordination in `game.ts`. Put changes to outcomes in separate rule PRs with a replay decision.
 
 **Handoff for each place.** The reviewer opens the [guide and deck tasks](#species-packs-for-future-places). The laptop returns the guide changes, evidence gaps and affected decks for review before connecting the place to the map. The reviewer reviews the playable result and decides whether to expand it.
 

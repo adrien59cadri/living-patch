@@ -52,6 +52,52 @@ export const incomeOf = (board: Board, state: GameState) => (board.animalsCome ?
 
 export const herdAction = (type: string) => ['cull', 'wall', 'hunt', 'fence', 'deer_fence'].includes(type);
 
+type MapWork = 'seed' | 'share' | 'open' | 'ladder' | 'corridor';
+type WaterWork = 'pond' | 'build' | 'mend' | 'outlet' | 'close' | 'drain' | 'dam';
+type LandWork = 'mow_part' | 'mow' | 'mow_plan' | 'girdle' | 'fell' | 'gap_plan';
+
+/** What helps other places */
+function mapPrice(board: Board, state: GameState, type: MapWork, id: string): number | null {
+  switch (type) {
+    case 'seed': return canGiveSeed(board, state, id) ? SEED_COST : null;
+    case 'share': return !board.standsAlone && canHelp(state) && state.long!.hasNursery && !state.long!.isShared ? SHARE_COST : null;
+    case 'open': return canHelp(state) && board.opens?.some(o => o.to === id) && !state.long!.opened?.includes(id) ? OPEN_COST : null;
+    case 'ladder': return canHelp(state) && board.opens?.some(o => o.to === id && o.ladder) && ![...(state.long!.opened ?? []), ...(state.long!.ladders ?? [])].includes(id) ? LADDER_COST : null;
+    case 'corridor': return canHelp(state) && board.roads?.some(r => r.to === id) && !state.long!.joined?.includes(id) ? CORRIDOR_COST : null;
+  }
+}
+
+/** Ponds, dams and outlets */
+function waterPrice(board: Board, state: GameState, type: WaterWork): number | null {
+  switch (type) {
+    case 'pond': return !(state.store && profiles[board.setting.id].tide) && state.long?.wentOn && !state.long.hasPond && board.pondLife!.length > 0 ? CHAPTER_POND_COST : null;
+    case 'build': case 'mend': case 'outlet': case 'close':
+      return state.store && state.water !== undefined && work(state.store, type) ? workPrices[type] : null;
+    case 'drain':
+      return state.store && state.water !== undefined && work(state.store, 'drain') ? DRAIN_COST : null;
+    case 'dam': {
+      if (!state.store || !profiles[board.setting.id].stream) return null;
+      if (!board.wetLife || !state.long) return null;
+      const { damUntil, wentOn } = state.long;
+      if (damUntil === undefined) return wentOn ? DAM_COST : null;
+      // Beavers mend it themselves
+      return damBuilders(board, state) === 0 && damUntil - state.turn <= MEND_WITHIN ? MEND_COST : null;
+    }
+  }
+}
+
+/** Mowing a field, and letting light into a wood */
+function landPrice(board: Board, state: GameState, type: LandWork): number | null {
+  switch (type) {
+    case 'mow_part': return state.woody && !state.long?.hasMowing ? MOW_PART_COST : null;
+    case 'mow': return state.woody && state.woody >= THICKET && !state.long?.hasMowing ? MOW_COST : null;
+    case 'mow_plan': return state.woody !== undefined && (state.long?.chapter ?? 1) > 1 && !state.long!.hasMowing ? MOW_PLAN_COST : null;
+    case 'girdle': return canOpen(board, state) && state.opensAt === undefined ? GIRDLE_COST : null;
+    case 'fell': return canOpen(board, state) ? FELL_COST : null;
+    case 'gap_plan': return !!state.light && (state.long?.chapter ?? 1) > 1 && !state.long!.keepsGaps ? GAP_PLAN_COST : null;
+  }
+}
+
 /** What a move costs now, or null when there is nothing for it to do. */
 export function priceOf(board: Board, state: GameState, move: Move): number | null {
   if (!board.grazer && (herdAction(move.type) || (move.type === 'event' && ['hunters', 'deer_came'].includes(move.id)))) return null;
@@ -61,11 +107,7 @@ export function priceOf(board: Board, state: GameState, move: Move): number | nu
     case 'pull': return state.cover[move.id] > 0 && !board.invaders.find(i => i.species.id === move.id)?.pest ? pullCost(state.cover[move.id]) : null;
     case 'fence': return state.patch.includes(move.id) && board.browsed.has(move.id) && !state.fenced.includes(move.id) ? FENCE_COST : null;
     case 'box': return lacksBox(board, state, move.id) && [...state.patch, ...state.row, ...nearbyOf(board, state)].includes(move.id) ? BOX_COST : null;
-    case 'seed': return canGiveSeed(board, state, move.id) ? SEED_COST : null;
-    case 'share': return !board.standsAlone && canHelp(state) && state.long!.hasNursery && !state.long!.isShared ? SHARE_COST : null;
-    case 'open': return canHelp(state) && board.opens?.some(o => o.to === move.id) && !state.long!.opened?.includes(move.id) ? OPEN_COST : null;
-    case 'ladder': return canHelp(state) && board.opens?.some(o => o.to === move.id && o.ladder) && ![...(state.long!.opened ?? []), ...(state.long!.ladders ?? [])].includes(move.id) ? LADDER_COST : null;
-    case 'corridor': return canHelp(state) && board.roads?.some(r => r.to === move.id) && !state.long!.joined?.includes(move.id) ? CORRIDOR_COST : null;
+    case 'seed': case 'share': case 'open': case 'ladder': case 'corridor': return mapPrice(board, state, move.type, 'id' in move ? move.id : '');
     case 'cull': return state.herd > 0 ? CULL_COST : null;
     case 'wall': return !isLasting(board) && state.herd > 0 && !isWalled(state) && !state.long?.hasDeerFence ? WALL_COST : null;
     // Where animals come by themselves there is half the effort, and the deer cost as much
@@ -83,25 +125,8 @@ export function priceOf(board: Board, state: GameState, move: Move): number | nu
       const isDone = isHeldByPlants(board, state.patch, id);
       return protect && !isDone && isExposed(board, state) ? (isLasting(board) ? LASTING_COST : PROTECT_COST) : null;
     }
-    case 'pond': return !(state.store && profiles[board.setting.id].tide) && state.long?.wentOn && !state.long.hasPond && board.pondLife!.length > 0 ? CHAPTER_POND_COST : null;
-    case 'build': case 'mend': case 'outlet': case 'close':
-      return state.store && state.water !== undefined && work(state.store, move.type) ? workPrices[move.type] : null;
-    case 'drain':
-      return state.store && state.water !== undefined && work(state.store, 'drain') ? DRAIN_COST : null;
-    case 'dam': {
-      if (!state.store || !profiles[board.setting.id].stream) return null;
-      if (!board.wetLife || !state.long) return null;
-      const { damUntil, wentOn } = state.long;
-      if (damUntil === undefined) return wentOn ? DAM_COST : null;
-      // Beavers mend it themselves
-      return damBuilders(board, state) === 0 && damUntil - state.turn <= MEND_WITHIN ? MEND_COST : null;
-    }
-    case 'mow_part': return state.woody && !state.long?.hasMowing ? MOW_PART_COST : null;
-    case 'mow': return state.woody && state.woody >= THICKET && !state.long?.hasMowing ? MOW_COST : null;
-    case 'mow_plan': return state.woody !== undefined && (state.long?.chapter ?? 1) > 1 && !state.long!.hasMowing ? MOW_PLAN_COST : null;
-    case 'girdle': return canOpen(board, state) && state.opensAt === undefined ? GIRDLE_COST : null;
-    case 'fell': return canOpen(board, state) ? FELL_COST : null;
-    case 'gap_plan': return !!state.light && (state.long?.chapter ?? 1) > 1 && !state.long!.keepsGaps ? GAP_PLAN_COST : null;
+    case 'pond': case 'build': case 'mend': case 'outlet': case 'close': case 'drain': case 'dam': return waterPrice(board, state, move.type);
+    case 'mow_part': case 'mow': case 'mow_plan': case 'girdle': case 'fell': case 'gap_plan': return landPrice(board, state, move.type);
     case 'goOn': return state.long && isOver(state) ? 0 : null;
     // What happened between two visits of a campaign. Never offered as a button
     case 'event': return state.long && isEvent(move.id) ? 0 : null;

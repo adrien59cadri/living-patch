@@ -6,6 +6,8 @@
  * The numbers were tuned by simulation: someone who only adds species does much worse than someone
  * who also looks after the land.
  */
+import type { Store } from './waterBudget';
+import type { Setback } from './setbacks';
 import type { EventId } from '../../../pack-tools/lib/campaign-events';
 import { arrive, gather, settle } from './arrivals';
 import type { Board, GameState, Move } from './board';
@@ -14,17 +16,17 @@ import { playEvent } from './events';
 import { countOf, damBuilders, groundNote, isLasting, isMixed, isOver, isPlant, isWet, listNames, mostOf, nameOf } from './ground';
 import { OPEN, THICKET, isWoody } from './growth';
 import { CULL_SIZE, biteOf, eatenNext, growHerd, isWalled } from './herd';
-import { attackedNext, diesNext, eatersOf, nativesNeeded, nextArrival, resistance, weedDue } from './invaders';
+import { attackedNext, diesNext, spreadInvaders } from './invaders';
 import { closeIn, hurtByMowing, lightTurn, setLight, setWater, setWoody, treeToCut, waterNews } from './landSteps';
-import { DAPPLED, GAPS, GIRDLED_FALLS_AFTER, TREES_CUT } from './light';
+import { DAPPLED, GIRDLED_FALLS_AFTER, TREES_CUT } from './light';
 import { canLive, nearbyOf, removeFrom, risksOf, unmetNeeds } from './needs';
 import { answersFor, keepWishNear, nextWish } from './nextWish';
 import {
-  BEAVERS_DAM, BEAVERS_RAISE_EVERY, DAM_HOLDS, HELD_BONUS, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, MIN_CHOICES, MOST_COVER,
+  BEAVERS_DAM, BEAVERS_RAISE_EVERY, DAM_HOLDS, HELD_BONUS, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, MIN_CHOICES, 
   NEW_ANIMALS, NEW_PLANTS, RAISE_SCARCEST, REGROWS_AFTER, ROW_SIZE, RUNAWAY_BITE, STARTING_ANIMALS, STARTING_EFFORT, STARTING_STAND,
   STOCK_PLANTS, WALL_TURNS,
 } from './numbers';
-import { HELPERS_DID, raise } from './nursery';
+import { raise } from './nursery';
 import { weather } from './pondWeather';
 import { breed, feed, hasFawnHunter, strippedNext } from './population';
 import { canDo, incomeOf, priceOf } from './prices';
@@ -32,7 +34,7 @@ import { wishOf } from './score';
 import { SETBACKS } from './setbacks';
 import { advanceColony, initialSettlement, tend } from './settlement';
 import { growsFor } from './slow';
-import { afterCare, holdsWeeds, payment } from './stepBack';
+import { afterCare, payment } from './stepBack';
 import { driveOut, forecastWater, hasLivingBank, isExposed, isHeldByPlants, mostUsedPlant, plantsAtRisk, setbackOf } from './trouble';
 import { POND, afterBreak } from './water';
 import { initialStore, prepareDam, profiles, work } from './waterBudget';
@@ -186,6 +188,40 @@ export function play(board: Board, state: GameState, move: Move): GameState {
   return { ...next, long: { ...next.long!, lastHelp: state.turn + 1 } };
 }
 
+/** Plants the card, or lets the animal in, and draws another */
+function playCard(board: Board, state: GameState, next: GameState, id: string) {
+  next.patch = [...state.patch, id];
+  if (state.long) next.long = { ...state.long, hasAdded: true, ...(board.isSlow && { added: (state.long.added ?? 0) + 1 }) };
+  // Set before the next card is drawn, as that looks for one that can live on what is grown
+  if (board.isSlow && isPlant(board.speciesById.get(id)!)) next.growing = { ...state.growing, [id]: state.turn + growsFor(board.speciesById.get(id)!) };
+  next.count = { ...state.count, [id]: Math.min(board.stock?.includes(id) ? STOCK_PLANTS : board.needs.has(id) ? NEW_ANIMALS : NEW_PLANTS, mostOf(board, state, id)) };
+  if (isPlant(board.speciesById.get(id)!)) {
+    next.regrowing = Object.fromEntries(Object.entries(state.regrowing).map(([weed, r]) => [weed, { ...r, planted: r.planted + 1 }]));
+  }
+  // The new card takes the place of the old one, so the rest of the row stays put.
+  const kept = state.row.filter(other => other !== id);
+  const [card] = drawCards(board, next, kept, state.deck, 1);
+  next.row = state.row.flatMap(other => (other !== id ? [other] : card ? [card] : []));
+  next.deck = state.deck.filter(other => other !== card);
+}
+
+function swapRow(board: Board, state: GameState, next: GameState): GameState {
+  // Where animals come by themselves, others come near as well
+  const near = nearbyOf(board, state);
+  const pile = [...state.deck.filter(id => !near.includes(id)), ...state.row, ...near];
+  next.row = drawCards(board, { ...next, deck: pile }, [], pile, ROW_SIZE);
+  next.deck = pile.filter(id => !next.row.includes(id));
+  return keepWishNear(board, gather(board, next, []));
+}
+
+function workOnReef(board: Board, state: GameState, next: GameState, job: 'shell' | 'stock' | 'survey'): GameState {
+  const settlement = tend(state.settlement!, job);
+  const id = board.settlement!.species;
+  const count = { ...state.count, [id]: settlement.grown + settlement.brought + settlement.wild };
+  const patch = count[id] && !state.patch.includes(id) ? [...state.patch, id] : state.patch;
+  return { ...next, patch, settlement, count };
+}
+
 function playMove(board: Board, state: GameState, move: Move): GameState {
   if (!canDo(board, state, move)) return state;
   if (move.type === 'goOn') {
@@ -202,37 +238,9 @@ function playMove(board: Board, state: GameState, move: Move): GameState {
   }
   const next: GameState = { ...state, news: [], effort: state.effort - priceOf(board, state, move)! };
   switch (move.type) {
-    case 'shell': case 'stock': case 'survey': {
-      const settlement = tend(state.settlement!, move.type);
-      const id = board.settlement!.species;
-      const count = { ...state.count, [id]: settlement.grown + settlement.brought + settlement.wild };
-      const patch = count[id] && !state.patch.includes(id) ? [...state.patch, id] : state.patch;
-      return { ...next, patch, settlement, count };
-    }
-    case 'add': {
-      next.patch = [...state.patch, move.id];
-      if (state.long) next.long = { ...state.long, hasAdded: true, ...(board.isSlow && { added: (state.long.added ?? 0) + 1 }) };
-      // Set before the next card is drawn, as that looks for one that can live on what is grown
-      if (board.isSlow && isPlant(board.speciesById.get(move.id)!)) next.growing = { ...state.growing, [move.id]: state.turn + growsFor(board.speciesById.get(move.id)!) };
-      next.count = { ...state.count, [move.id]: Math.min(board.stock?.includes(move.id) ? STOCK_PLANTS : board.needs.has(move.id) ? NEW_ANIMALS : NEW_PLANTS, mostOf(board, state, move.id)) };
-      if (isPlant(board.speciesById.get(move.id)!)) {
-        next.regrowing = Object.fromEntries(Object.entries(state.regrowing).map(([id, r]) => [id, { ...r, planted: r.planted + 1 }]));
-      }
-      // The new card takes the place of the old one, so the rest of the row stays put.
-      const kept = state.row.filter(id => id !== move.id);
-      const [card] = drawCards(board, next, kept, state.deck, 1);
-      next.row = state.row.flatMap(id => (id !== move.id ? [id] : card ? [card] : []));
-      next.deck = state.deck.filter(id => id !== card);
-      break;
-    }
-    case 'swap': {
-      // Where animals come by themselves, others come near as well
-      const near = nearbyOf(board, state);
-      const pile = [...state.deck.filter(id => !near.includes(id)), ...state.row, ...near];
-      next.row = drawCards(board, { ...next, deck: pile }, [], pile, ROW_SIZE);
-      next.deck = pile.filter(id => !next.row.includes(id));
-      return keepWishNear(board, gather(board, next, []));
-    }
+    case 'shell': case 'stock': case 'survey': return workOnReef(board, state, next, move.type);
+    case 'add': playCard(board, state, next, move.id); break;
+    case 'swap': return swapRow(board, state, next);
     case 'stepBack': {
       const retreat = payment(state.long?.retreat, state.turn);
       next.long = { ...state.long!, retreat, hasCrew: false };
@@ -308,13 +316,16 @@ function playMove(board: Board, state: GameState, move: Move): GameState {
   return keepWishNear(board, next);
 }
 
-export function endTurn(board: Board, state: GameState): GameState {
-  let next: GameState = { ...state, news: [], turn: state.turn + 1, effort: state.effort + incomeOf(board, state) };
-  if (state.growing) {
-    const [grown, growing] = [true, false].map(isGrown => Object.entries(state.growing!).filter(([id, at]) => at <= next.turn === isGrown && state.patch.includes(id)));
-    next.growing = Object.fromEntries(growing);
-    if (grown.length > 0) next.news = [`${listNames(board, grown.map(([id]) => id))} ${grown.length === 1 ? 'is' : 'are'} grown, and can feed others now.`];
-  }
+/** On a slower game, plants that have grown can feed others from now on */
+function growUp(board: Board, state: GameState, next: GameState) {
+  if (!state.growing) return;
+  const [grown, growing] = [true, false].map(isGrown => Object.entries(state.growing!).filter(([id, at]) => at <= next.turn === isGrown && state.patch.includes(id)));
+  next.growing = Object.fromEntries(growing);
+  if (grown.length > 0) next.news = [`${listNames(board, grown.map(([id]) => id))} ${grown.length === 1 ? 'is' : 'are'} grown, and can feed others now.`];
+}
+
+/** What the invaders, the deer and the animals that nothing hunts take from the plants */
+function takeBites(board: Board, state: GameState, next: GameState): GameState {
   const attacked = attackedNext(board, state);
   const eaten = eatenNext(board, state);
   const dies = diesNext(board, state);
@@ -333,103 +344,44 @@ export function endTurn(board: Board, state: GameState): GameState {
     if (!dies.includes(id)) next.news = [...next.news, `${verb} ${takes} of your ${nameOf(board, id)}, ${left} left.`];
   }
   next.count = count;
-  next = removeFrom(board, next, dies.map(id => ({ id, reason: bites.find(b => b.id === id)!.gone })));
+  return removeFrom(board, next, dies.map(id => ({ id, reason: bites.find(b => b.id === id)!.gone })));
+}
 
-  const flow = forecastWater(board, state);
-  if (flow) next.store = flow.next;
-  next = raise(board, feed(board, breed(board, next)));
-  if (board.settlement && state.settlement) {
-    const id = board.settlement.species;
-    const poor = state.long!.strikes === next.turn && setbackOf(board, state).setback.id === 'poor_settlement';
-    const colony = advanceColony(state.settlement, next.count[id] ?? 0, board.seed, next.turn, poor);
-    next.settlement = colony;
-    const total = colony.grown + colony.wild;
-    if (total) {
-      next.count[id] = total;
-      if (!next.patch.includes(id)) next.patch = [...next.patch, id];
-    } else if (next.patch.includes(id)) {
-      next = removeFrom(board, next, [{ id, reason: 'the last survivors died before new young settled' }]);
-    }
-    next.news.push(colony.wild ? colony.wild + ' wild young settled on shell.' : 'No new wild settlers.');
+/** Young oysters settle, grow and die */
+function settleReef(board: Board, state: GameState, next: GameState): GameState {
+  const id = board.settlement!.species;
+  const poor = state.long!.strikes === next.turn && setbackOf(board, state).setback.id === 'poor_settlement';
+  const colony = advanceColony(state.settlement!, next.count[id] ?? 0, board.seed, next.turn, poor);
+  next.settlement = colony;
+  const total = colony.grown + colony.wild;
+  if (total) {
+    next.count[id] = total;
+    if (!next.patch.includes(id)) next.patch = [...next.patch, id];
+  } else if (next.patch.includes(id)) {
+    next = removeFrom(board, next, [{ id, reason: 'the last survivors died before new young settled' }]);
   }
+  next.news.push(colony.wild ? colony.wild + ' wild young settled on shell.' : 'No new wild settlers.');
+  return next;
+}
 
-  // Light helps weeds too. Pests are counted below
-  const spreads = state.light === GAPS ? 2 : 1;
-  next.cover = Object.fromEntries(Object.entries(state.cover).map(([id, c]) => [id, Math.min(MOST_COVER, c + spreads)]));
-  for (const invader of board.invaders.filter(i => i.pest && state.cover[i.species.id] > 0)) {
-    const { species, targets } = invader;
-    const eaters = eatersOf(state.patch, invader);
-    const isStarving = !next.patch.some(id => targets.includes(id));
-    // What eats some pests only holds them back: they wait a turn longer for each kind, and never leave while a tree is left
-    const change = isStarving ? -1 - (invader.pest!.onlySlowed ? 0 : eaters.length)
-      : invader.pest!.onlySlowed ? Number(next.turn % (eaters.length + 1) === 0) : 1 - eaters.length;
-    const spread = Math.min(MOST_COVER, state.cover[species.id] + change);
-    if (spread > 0) {
-      next.cover[species.id] = spread;
-      continue;
-    }
-    delete next.cover[species.id];
-    next.news = [...next.news, isStarving
-      ? `${nameOf(board, species.id)} died out, with no tree left to live on.`
-      : `${eaters.map(id => nameOf(board, id)).join(' and ')} ate the last of ${nameOf(board, species.id)}.`];
-  }
-  // They go once it has been here for a turn, so a new one still does some harm
-  const pulled = state.long?.hasCrew ? board.invaders.find(i => !i.pest && state.cover[i.species.id] > 0)?.species.id : undefined;
-  if (pulled) {
-    delete next.cover[pulled];
-    next.news = [...next.news, `${HELPERS_DID.crew} ${nameOf(board, pulled)}.`];
-  }
-  for (const invader of board.invaders) {
-    const { species, pest, targets } = invader;
-    if (next.cover[species.id] > 0) continue;
-    if (state.long?.retreat && !pest) {
-      if (weedDue(board, state) !== invader) continue;
-      if (holdsWeeds(board.seed, state.turn, resistance(board, state).strength)) {
-        next.news = [...next.news, 'Plant cover kept out ' + nameOf(board, species.id) + '.'];
-        continue;
-      }
-    } else if (nextArrival(invader, state.turn) !== next.turn) continue;
-    if (pest && !next.patch.some(id => targets.includes(id))) {
-      next.news = [...next.news, `${nameOf(board, species.id)} came by, and found no tree to live on.`];
-      continue;
-    }
-    next.cover[species.id] = 1;
-    next.news = [...next.news, `${nameOf(board, species.id)} has invaded your patch.`];
-  }
-  next.regrowing = pulled ? { [pulled]: { back: next.turn + REGROWS_AFTER, planted: 0 } } : {};
-  // With every plant already in, those there fill the gap, or a pulled one would return for good
-  const nothingToPlant = isLasting(board) && ![...state.row, ...state.deck].some(id => isPlant(board.speciesById.get(id)!) && canLive(board, state, id));
-  for (const [id, growth] of Object.entries(state.regrowing)) {
-    if (growth.planted >= nativesNeeded(state.herd, board) || nothingToPlant) {
-      next.news = [...next.news, `Native plants took the place of ${nameOf(board, id)}, so it won't be back.`];
-    } else if (next.turn >= growth.back) {
-      next.cover[id] = 1;
-      next.news = [...next.news, `${nameOf(board, id)} grew back, because too little was planted in its place.`];
-    } else {
-      next.regrowing[id] = growth;
-    }
-  }
-  growHerd(board, state, next, () => hasFawnHunter(board, next.patch));
-  if (isWalled(state) && !isWalled(next)) next.news = [...next.news, 'The brush wall has rotted away.'];
-
-  const { setback, strikes } = setbackOf(board, state);
-  if (next.turn === strikes && setback.id === 'flood' && !next.isProtected && hasLivingBank(board, next.patch)) {
+/** The setback comes, and takes what nothing protects */
+function strike(board: Board, state: GameState, next: GameState, setback: Setback, isWaterEvent: boolean, spill: number): GameState {
+  if (setback.id === 'flood' && !next.isProtected && hasLivingBank(board, next.patch)) {
     next.news = [...next.news, 'The roots of your living bank held, so the flood washed nothing away.'];
   }
-  if (next.turn === strikes && setback.id !== 'flood' && !next.isProtected && isHeldByPlants(board, next.patch, setback.id)) {
+  if (setback.id !== 'flood' && !next.isProtected && isHeldByPlants(board, next.patch, setback.id)) {
     next.news = [...next.news, setback.id === 'drought' ? 'Your hedges kept water in the soil on the first dry turn.' : 'Your hedges held back the soil, so the stream stayed clear.'];
   }
-  const waterEvent = flow && ['dam_break', 'dry_year', 'drought', 'flood'].includes(setback.id);
-  if (next.turn === strikes && setback.id === 'poor_settlement') {
+  if (setback.id === 'poor_settlement') {
     next.news = [...next.news, 'No wild young settled this turn.'];
-  } else if (next.turn === strikes && waterEvent) {
-    if (setback.id === 'flood' && flow.spill >= 2 && !next.isProtected && !hasLivingBank(board, next.patch)) {
+  } else if (isWaterEvent) {
+    if (setback.id === 'flood' && spill >= 2 && !next.isProtected && !hasLivingBank(board, next.patch)) {
       next = driveOut(board, next, setback);
       next = removeFrom(board, next, plantsAtRisk(board, next.patch, setback).map(id => ({ id, reason: setback.took })));
     }
-  } else if (next.turn === strikes && next.isProtected) {
+  } else if (next.isProtected) {
     next.news = [...next.news, `${setback.name} came, and did no harm.`];
-  } else if (next.turn === strikes) {
+  } else {
     const animals = (patch: string[]) => patch.filter(id => board.needs.has(id)).length;
     // Animals at risk go first and are not held against the patch, or taking a chance on one could stall a chapter
     next = driveOut(board, next, setback);
@@ -449,20 +401,44 @@ export function endTurn(board: Board, state: GameState): GameState {
       next = { ...setWater(board, next, water), news: [...next.news, `The dam gave way. ${waterNews(state.water!, water)}`] };
     }
   }
-  if (flow) {
-    const { stored, empty, hollow } = flow.next;
-    if (state.water !== undefined && state.water !== Math.min(POND, stored)) next = setWater(board, next, Math.min(POND, stored));
-    if (!hollow && state.store!.hollow) {
-      next = removeFrom(board, next, next.patch.filter(id => board.pondLife?.includes(id)).map(id => ({ id, reason: 'the hollow dried out' })));
-    }
-    if (empty === 1) next.news.push('Soil empty. Growth slows. Another empty turn threatens wet plants.');
-    if (empty === 2 && !isWet(state) && !state.long?.protected?.includes('drought') && !(state.isProtected && setback.id === 'drought')) {
-      next = removeFrom(board, next, plantsAtRisk(board, next.patch, SETBACKS.drought)
-        .filter(id => !hollow || !board.pondLife?.includes(id)).map(id => ({ id, reason: SETBACKS.drought.took })));
-    }
-    if (waterEvent && next.turn === strikes) next.held = state.patch.some(id => board.needs.has(id)) &&
-      !next.lost.slice(state.lost.length).some(loss => board.needs.has(loss.id));
-  } else if (!state.long && next.water !== undefined && next.water < POND && next.turn % BEAVERS_RAISE_EVERY === 0 && damBuilders(board, next) >= BEAVERS_DAM) {
+  return next;
+}
+
+/** Water moves as far as was forecast, and what it leaves dry goes */
+function moveWater(board: Board, state: GameState, next: GameState, store: Store, setback: Setback, isStruck: boolean): GameState {
+  const { stored, empty, hollow } = store;
+  if (state.water !== undefined && state.water !== Math.min(POND, stored)) next = setWater(board, next, Math.min(POND, stored));
+  if (!hollow && state.store!.hollow) {
+    next = removeFrom(board, next, next.patch.filter(id => board.pondLife?.includes(id)).map(id => ({ id, reason: 'the hollow dried out' })));
+  }
+  if (empty === 1) next.news.push('Soil empty. Growth slows. Another empty turn threatens wet plants.');
+  if (empty === 2 && !isWet(state) && !state.long?.protected?.includes('drought') && !(state.isProtected && setback.id === 'drought')) {
+    next = removeFrom(board, next, plantsAtRisk(board, next.patch, SETBACKS.drought)
+      .filter(id => !hollow || !board.pondLife?.includes(id)).map(id => ({ id, reason: SETBACKS.drought.took })));
+  }
+  if (isStruck) next.held = state.patch.some(id => board.needs.has(id)) &&
+    !next.lost.slice(state.lost.length).some(loss => board.needs.has(loss.id));
+  return next;
+}
+
+export function endTurn(board: Board, state: GameState): GameState {
+  let next: GameState = { ...state, news: [], turn: state.turn + 1, effort: state.effort + incomeOf(board, state) };
+  growUp(board, state, next);
+  next = takeBites(board, state, next);
+
+  const flow = forecastWater(board, state);
+  if (flow) next.store = flow.next;
+  next = raise(board, feed(board, breed(board, next)));
+  if (board.settlement && state.settlement) next = settleReef(board, state, next);
+  spreadInvaders(board, state, next);
+  growHerd(board, state, next, () => hasFawnHunter(board, next.patch));
+  if (isWalled(state) && !isWalled(next)) next.news = [...next.news, 'The brush wall has rotted away.'];
+
+  const { setback, strikes } = setbackOf(board, state);
+  const isWaterEvent = !!flow && ['dam_break', 'dry_year', 'drought', 'flood'].includes(setback.id);
+  if (next.turn === strikes) next = strike(board, state, next, setback, isWaterEvent, flow?.spill ?? 0);
+  if (flow) next = moveWater(board, state, next, flow.next, setback, isWaterEvent && next.turn === strikes);
+  else if (!state.long && next.water !== undefined && next.water < POND && next.turn % BEAVERS_RAISE_EVERY === 0 && damBuilders(board, next) >= BEAVERS_DAM) {
     next = { ...setWater(board, next, next.water + 1), news: [...next.news, `Your beavers raised their dam. ${waterNews(next.water, next.water + 1)}`] };
   }
   if (state.woody !== undefined) next = closeIn(board, state, next);

@@ -165,6 +165,137 @@ export function deckWeb(local: Species[], allSymbiosis: Symbiosis[], grazer?: st
   return { byId, symbiosis, available, plants, needs, depth };
 }
 
+/** One link for each pair: the first that the data has */
+function linksAmong(symbiosis: Symbiosis[], chosen: Set<string>): Link[] {
+  const links = new Map<string, Link>();
+  for (const sym of symbiosis) {
+    const { source, targets, verb } = sym;
+    if (verb === 'suppresses' || !chosen.has(source)) continue;
+    for (const target of targets) {
+      const key = [source, target].sort().join('|');
+      if (chosen.has(target) && !links.has(key)) {
+        links.set(key, { from: source, to: target, words: wordsOf(sym) });
+      }
+    }
+  }
+  return [...links.values()];
+}
+
+/** What each animal eats up */
+function eatsAmong(symbiosis: Symbiosis[], needs: Map<string, Need[]>, chosen: Set<string>): Map<string, string[]> {
+  const eats = new Map<string, string[]>();
+  for (const { source, targets, verb, takes } of symbiosis) {
+    // Droppings are not a bite out of whoever left them
+    if (takes?.every(part => part === 'droppings') || !WEARING_VERBS.has(verb) || !needs.has(source) || !chosen.has(source)) continue;
+    eats.set(source, [...new Set([...(eats.get(source) ?? []), ...targets.filter(t => chosen.has(t))])]);
+  }
+  return eats;
+}
+
+/** The cards that feed these animals, and what those need themselves, in the order they are needed. Adds them to what is here */
+function foodOf(brought: string[], deck: string[], isHere: Set<string>, needs: Map<string, Need[]>, depth: Map<string, number>): string[] {
+  const first: string[] = [];
+  const bringFood = (id: string) => (needs.get(id) ?? []).forEach(({ providers }) => {
+    if (providers.some(p => isHere.has(p))) return;
+    const [food] = providers.filter(p => deck.includes(p) && depth.get(p)! < depth.get(id)!).sort((a, b) => depth.get(a)! - depth.get(b)!);
+    if (!food) return;
+    isHere.add(food);
+    bringFood(food);
+    first.push(food);
+  });
+  brought.forEach(bringFood);
+  return first;
+}
+
+interface ToCome {
+  invaders: Omit<Invader, 'arrives'>[];
+  invadersByDay: Omit<Invader, 'arrives'>[];
+  firstInvader: number;
+  /** Those that grow here already */
+  weeds: string[];
+  symbiosis: Symbiosis[];
+  atHome: (id: string) => boolean;
+  day: number | null;
+  landCount: number;
+  isLong: boolean;
+  random: () => number;
+}
+
+/** The invaders of this deal, in the order they come */
+function invadersToCome({ invaders, invadersByDay, firstInvader, weeds, symbiosis, atHome, day, landCount, isLong, random }: ToCome): Omit<Invader, 'arrives'>[] {
+  // Half the list apart, so today's second is not tomorrow's first
+  const coming: Omit<Invader, 'arrives'>[] = [...new Set([0, Math.floor(invadersByDay.length / 2)])]
+    .flatMap(apart => invadersByDay[(firstInvader + apart) % invadersByDay.length] ?? []);
+
+  // On some days a pest of the trees of this land takes the place of one invasive plant. Never two days
+  // running, and not each time where there is only one, or it would soon be dull
+  const pests = invaders.filter(i => !PLANT_FORMS.has(i.species.form) && i.targets.some(atHome));
+  const eatersOfPest = (id: string) => [...new Set(symbiosis.filter(x => FOOD_VERBS.has(x.verb) && x.targets.includes(id)).map(x => x.source))];
+  const turns = Math.max(2, pests.length);
+  const pest = (day ?? Math.floor(random() * 2)) % 2 === 1
+    ? pests[(day === null ? Math.floor(random() * turns) : Math.floor(day / (2 * landCount))) % turns] : undefined;
+  if (pest && coming.length > 1 && !isLong) {
+    const { species, targets } = pest;
+    coming[1] = { species, targets, pest: { eatenBy: eatersOfPest(species.id) } };
+    if (random() < 0.5) coming.reverse();
+  }
+  if (isLong) {
+    // All of them come, one after another, with a pest after every two plants
+    const plantsFirst = invadersByDay.map((_, i) => invadersByDay[(firstInvader + i) % invadersByDay.length]);
+    const pestsToo = pests.map(({ species, targets }) => ({ species, targets, pest: { eatenBy: eatersOfPest(species.id) } }));
+    coming.splice(0, coming.length, ...plantsFirst.flatMap((p, i) => (i % 2 === 1 && pestsToo[(i - 1) / 2] ? [p, pestsToo[(i - 1) / 2]] : [p])));
+  }
+  // What grows here already comes first, so a daily game has those and no others
+  if (weeds.length > 0) {
+    const rest = coming.filter(i => !weeds.includes(i.species.id));
+    coming.splice(0, coming.length, ...weeds.map(id => invadersByDay.find(i => i.species.id === id)!), ...(isLong ? rest : rest.filter(i => i.pest)));
+  }
+  return coming;
+}
+
+interface ToOrder {
+  cards: string[];
+  isHere: string[];
+  coming: Omit<Invader, 'arrives'>[];
+  builders: string[];
+  brought: string[];
+  /** Whether it can live on the ground as it is now, where that changes */
+  isReady: ((id: string) => boolean) | null;
+  isDiscovery: (id: string) => boolean;
+  needs: Map<string, Need[]>;
+  depth: Map<string, number>;
+  random: () => number;
+}
+
+/** The order in which the cards are dealt */
+function inOrder({ cards, isHere, coming, builders, brought, isReady, isDiscovery, needs, depth, random }: ToOrder): string[] {
+  // Plants and plant eaters tend to turn up first, hunters later. Little-known species wait until the game is under way.
+  const deck = cards
+    .map(id => ({ id, at: (isDiscovery(id) ? 0.25 + random() * 0.75 : random()) + depth.get(id)! * 0.08 }))
+    .sort((a, b) => a.at - b.at)
+    .map(({ id }) => id);
+  // Something that eats a pest is among the first cards, or it would come too late to matter
+  for (const { pest } of coming) {
+    const first = deck.findIndex(id => pest?.eatenBy.includes(id));
+    if (first >= EATER_WITHIN) deck.splice(Math.floor(random() * EATER_WITHIN), 0, ...deck.splice(first, 1));
+  }
+
+  for (const id of builders) {
+    const at = deck.indexOf(id);
+    if (at >= EATER_WITHIN) deck.splice(Math.floor(random() * EATER_WITHIN), 0, ...deck.splice(at, 1));
+  }
+
+  // What can live on the ground as it is now comes before what has to wait for it to change
+  if (isReady) {
+    deck.splice(0, deck.length, ...deck.filter(isReady), ...deck.filter(id => !isReady(id)));
+  }
+
+  // What the fish of an opened stream eat comes early, with what that needs itself, or opening it would show too late
+  const first = foodOf(brought, deck, new Set(isHere), needs, depth);
+  if (first.length > 0) deck.splice(0, deck.length, ...first, ...deck.filter(id => !first.includes(id)));
+  return deck;
+}
+
 /** Returns null when the enabled data is too small for a puzzle. */
 export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rules: DeckRules, seed: string, isLong = false, version = LONG_RULES): Board | null {
   if (isLong && !playable(version)) return null;
@@ -196,9 +327,6 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     .filter(i => i.targets.length > 0);
   const invadersByDay = invaders.filter(i => PLANT_FORMS.has(i.species.form));
   const firstInvader = dayNumber(seed) ?? Math.floor(random() * invadersByDay.length);
-  // Half the list apart, so today's second is not tomorrow's first
-  const coming: Omit<Invader, 'arrives'>[] = [...new Set([0, Math.floor(invadersByDay.length / 2)])]
-    .flatMap(apart => invadersByDay[(firstInvader + apart) % invadersByDay.length] ?? []);
   const day = dayNumber(seed);
   const { land, setbacks: possible, long_setbacks: longOnly } = lands[(day ?? Math.floor(random() * lands.length)) % lands.length];
   const isBehindDam = land === 'beaver_pond';
@@ -214,30 +342,8 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   // A field is dealt as the meadow it is at first. What it becomes is up to the player
   const atHome = (id: string) => (isField ? atHomeInField(byId.get(id)!, OPEN) : belongsIn(byId.get(id)!.habitat, setting));
 
-  // On some days a pest of the trees of this land takes the place of one invasive plant. Never two days
-  // running, and not each time where there is only one, or it would soon be dull
-  const pests = invaders.filter(i => !PLANT_FORMS.has(i.species.form) && i.targets.some(atHome));
-  const eatersOfPest = (id: string) => [...new Set(symbiosis.filter(x => FOOD_VERBS.has(x.verb) && x.targets.includes(id)).map(x => x.source))];
-  const turns = Math.max(2, pests.length);
-  const pest = (day ?? Math.floor(random() * 2)) % 2 === 1
-    ? pests[(day === null ? Math.floor(random() * turns) : Math.floor(day / (2 * lands.length))) % turns] : undefined;
-  if (pest && coming.length > 1 && !isLong) {
-    const { species, targets } = pest;
-    coming[1] = { species, targets, pest: { eatenBy: eatersOfPest(species.id) } };
-    if (random() < 0.5) coming.reverse();
-  }
-  if (isLong) {
-    // All of them come, one after another, with a pest after every two plants
-    const plantsFirst = invadersByDay.map((_, i) => invadersByDay[(firstInvader + i) % invadersByDay.length]);
-    const pestsToo = pests.map(({ species, targets }) => ({ species, targets, pest: { eatenBy: eatersOfPest(species.id) } }));
-    coming.splice(0, coming.length, ...plantsFirst.flatMap((p, i) => (i % 2 === 1 && pestsToo[(i - 1) / 2] ? [p, pestsToo[(i - 1) / 2]] : [p])));
-  }
-  // What grows here already comes first, so a daily game has those and no others
   const weeds = (begins?.weeds ?? []).filter(id => invadersByDay.some(i => i.species.id === id));
-  if (weeds.length > 0) {
-    const rest = coming.filter(i => !weeds.includes(i.species.id));
-    coming.splice(0, coming.length, ...weeds.map(id => invadersByDay.find(i => i.species.id === id)!), ...(isLong ? rest : rest.filter(i => i.pest)));
-  }
+  const coming = invadersToCome({ invaders, invadersByDay, firstInvader, weeds, symbiosis, atHome, day, landCount: lands.length, isLong, random });
   const attacked = new Set(coming.flatMap(i => i.targets));
 
   const shuffle = <T,>(items: T[]) =>
@@ -364,44 +470,11 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   start.push(...seeds.filter(id => !start.includes(id)));
   // A pond is never without algae, unless it drained before the game began
   start.push(...comers.filter(id => byId.get(id)!.form === 'algae' && fitAt(byId.get(id)!, situation?.water ?? POND) !== 'none'));
-  // Plants and plant eaters tend to turn up first, hunters later. Little-known species wait until the game is under way.
-  const deck = [...chosen]
-    .filter(id => !start.includes(id) && !comers.includes(id))
-    .map(id => ({ id, at: (isDiscovery(id) ? 0.25 + random() * 0.75 : random()) + depth.get(id)! * 0.08 }))
-    .sort((a, b) => a.at - b.at)
-    .map(({ id }) => id);
-  // Something that eats a pest is among the first cards, or it would come too late to matter
-  for (const { pest } of coming) {
-    const first = deck.findIndex(id => pest?.eatenBy.includes(id));
-    if (first >= EATER_WITHIN) deck.splice(Math.floor(random() * EATER_WITHIN), 0, ...deck.splice(first, 1));
-  }
-
-  for (const id of builders) {
-    const at = deck.indexOf(id);
-    if (at >= EATER_WITHIN) deck.splice(Math.floor(random() * EATER_WITHIN), 0, ...deck.splice(at, 1));
-  }
-
-  // What can live on the ground as it is now comes before what has to wait for it to change
   const water = situation?.water ?? POND;
   const woody = situation?.woody ?? OPEN;
-  if (situation && (isBehindDam || isField)) {
-    const isReady = (id: string) => (isBehindDam ? fitAt(byId.get(id)!, water, true) : growthFit(byId.get(id)!, woody)) !== 'none';
-    deck.splice(0, deck.length, ...deck.filter(isReady), ...deck.filter(id => !isReady(id)));
-  }
-
-  // What the fish of an opened stream eat comes early, with what that needs itself, or opening it would show too late
-  const isHere = new Set([...start, ...comers]);
-  const first: string[] = [];
-  const bringFood = (id: string) => (needs.get(id) ?? []).forEach(({ providers }) => {
-    if (providers.some(p => isHere.has(p))) return;
-    const [food] = providers.filter(p => deck.includes(p) && depth.get(p)! < depth.get(id)!).sort((a, b) => depth.get(a)! - depth.get(b)!);
-    if (!food) return;
-    isHere.add(food);
-    bringFood(food);
-    first.push(food);
-  });
-  brought.forEach(bringFood);
-  if (first.length > 0) deck.splice(0, deck.length, ...first, ...deck.filter(id => !first.includes(id)));
+  const isReady = situation && (isBehindDam || isField)
+    ? (id: string) => (isBehindDam ? fitAt(byId.get(id)!, water, true) : growthFit(byId.get(id)!, woody)) !== 'none' : null;
+  const deck = inOrder({ cards: [...chosen].filter(id => !start.includes(id) && !comers.includes(id)), isHere: [...start, ...comers], coming, builders, brought, isReady, isDiscovery, needs, depth, random });
 
   // Every pond species of the place that was not dealt, as long as it can find food here. No fish: a pond
   // for frogs does best without them
@@ -438,25 +511,8 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   laterPlants.forEach(id => chosen.add(id));
 
   const eatenByDeer = new Set(symbiosis.filter(x => x.source === grazer && FOOD_VERBS.has(x.verb)).flatMap(x => x.targets));
-  const links = new Map<string, Link>();
-  for (const sym of symbiosis) {
-    const { source, targets, verb } = sym;
-    if (verb === 'suppresses' || !chosen.has(source)) continue;
-    for (const target of targets) {
-      const key = [source, target].sort().join('|');
-      if (chosen.has(target) && !links.has(key)) {
-        links.set(key, { from: source, to: target, words: wordsOf(sym) });
-      }
-    }
-  }
-
-  const eats = new Map<string, string[]>();
-  for (const { source, targets, verb, takes } of symbiosis) {
-    // Droppings are not a bite out of whoever left them
-    if (takes?.every(part => part === 'droppings') || !WEARING_VERBS.has(verb) || !needs.has(source) || !chosen.has(source)) continue;
-    eats.set(source, [...new Set([...(eats.get(source) ?? []), ...targets.filter(t => chosen.has(t))])]);
-  }
-
+  const links = linksAmong(symbiosis, chosen);
+  const eats = eatsAmong(symbiosis, needs, chosen);
   const hunters = new Map<string, string[]>();
   for (const [hunter, prey] of eats) for (const p of prey) if (needs.has(p)) hunters.set(p, [...(hunters.get(p) ?? []), hunter]);
 
@@ -468,7 +524,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     situation, laterPlants,
     isBest: id => (isBehindDam ? atHomeAt(byId.get(id)!, POND, true) : atHome(id)),
     isRare: id => isThreatened(byId.get(id)!),
-    pillarsAmong: ids => pillarsOf({ links: [...links.values()], speciesById: byId }, ids).size,
+    pillarsAmong: ids => pillarsOf({ links, speciesById: byId }, ids).size,
   }) : null;
 
   return {
@@ -500,7 +556,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
       id, own.map(n => ({ ...n, providers: n.providers.filter(p => chosen.has(p)).sort((a, b) => Number(pondLife.includes(a)) - Number(pondLife.includes(b))) })),
     ])),
     ...(isLong && { soft: new Map([...needs.keys()].filter(id => chosen.has(id) && !comers.includes(id)).map(id => [id, collectSoft(id, symbiosis, p => chosen.has(p))])) }),
-    links: [...links.values()],
+    links,
     start,
     deck: split?.deck ?? deck,
     invaders: coming.map((i, n) => ({
