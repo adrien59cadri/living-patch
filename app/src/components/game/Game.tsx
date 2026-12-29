@@ -58,7 +58,7 @@ function effectOf(board: Board, before: GameState, move: Move, after: GameState,
 }
 
 /** What a campaign changes in a long game */
-export interface MissionProps {
+interface MissionProps {
   /** The moves the mission began with, which can't be undone */
   from: number;
   /** The mission is over, though the game could go on */

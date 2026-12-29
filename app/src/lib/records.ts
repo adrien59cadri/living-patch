@@ -50,7 +50,7 @@ export function savePatchRecord(board: Board, state: GameState, place: string, n
   if (!canHelp(state)) return;
   const records = readRecords();
   const isWild = !!board.animalsCome;
-  const rules = board.rules ?? 1;
+  const rules = board.rules!;
   const one: PatchRecord = {
     game: [place, isWild ? 'wild' : 'long', board.seed, rules].join('/'), place, isWild, isSlow: !!board.isSlow, level: board.level ?? 'usual',
     points: totalOf(board, state), species: state.patch.length, turn: state.turn + 1, chapter: chapterOf(state), rules, day: dayOf(now),

@@ -9,7 +9,7 @@ import type { FormGroup } from '../../../pack-tools/lib/vocabulary';
 // FORM COLORS - Map species form to hex color
 // ============================================================================
 
-export const FORM_COLORS: Record<string, string> = {
+const FORM_COLORS: Record<string, string> = {
   bird: '#FFB366',           // pastel orange
   plant: '#C8E6A0',          // pastel chartreuse (yellow-green)
   insect: '#FF9999',         // pastel red/coral
@@ -24,7 +24,7 @@ export const FORM_COLORS: Record<string, string> = {
 // RELATIONSHIP COLORS - Map symbiosis type to hex color
 // ============================================================================
 
-export const RELATIONSHIP_COLORS: Record<string, string> = {
+const RELATIONSHIP_COLORS: Record<string, string> = {
   mutualism: '#C8E6A0',      // pastel chartreuse (cooperation/plants)
   herbivory: '#F2D479',    // pastel gold
   predation: '#FF9999',      // pastel red
@@ -121,7 +121,7 @@ export const FORM_ICONS: Record<string, string> = {
 // SYMBIOSIS ICONS - Emoji representation for relationship types
 // ============================================================================
 
-export const SYMBIOSIS_ICONS: Record<string, string> = {
+const SYMBIOSIS_ICONS: Record<string, string> = {
   mutualism: '🤝',
   parasitism: '🪱',
   predation: '🦅',
@@ -135,7 +135,7 @@ export const SYMBIOSIS_ICONS: Record<string, string> = {
 // KEYSTONE ICONS - Emoji representation for keystone types
 // ============================================================================
 
-export const KEYSTONE_ICONS: Record<string, string> = {
+const KEYSTONE_ICONS: Record<string, string> = {
   // Top-level categories
   predator: '🦅',
   ecosystem_engineer: '⚙️',
@@ -161,7 +161,7 @@ export const KEYSTONE_ICONS: Record<string, string> = {
 // KEYSTONE LABELS - Full label + icon for keystone badges
 // ============================================================================
 
-export const KEYSTONE_LABELS: Record<string, string> = {
+const KEYSTONE_LABELS: Record<string, string> = {
   // Top-level categories
   predator: '🦅 Predator',
   ecosystem_engineer: '⚙️ Ecosystem Engineer',
@@ -186,17 +186,6 @@ export const KEYSTONE_LABELS: Record<string, string> = {
 // ============================================================================
 // CONSERVATION STATUS - IUCN Red List tier tokens
 // ============================================================================
-
-export const CONSERVATION_STATUS_COLORS: Record<string, string> = {
-  EX: '#1a1a1a',
-  EW: '#542344',
-  CR: '#CC0000',
-  EN: '#CC6600',
-  VU: '#997700',
-  NT: '#006666',
-  LC: '#006600',
-  DD: '#888888',
-};
 
 export const CONSERVATION_STATUS_ICONS: Record<string, string> = {
   EX: '💀',
@@ -297,34 +286,12 @@ export const SYMBIOSIS_LABELS: Record<string, string> = {
   related: 'Related Species',
 };
 
-export const KEYSTONE_TYPE_LABELS: Record<string, string> = {
-  // Top-level categories
-  predator: 'Predator',
-  ecosystem_engineer: 'Ecosystem Engineer',
-  foundation_species: 'Foundation Species',
-  mutualist: 'Mutualist',
-  trophic_anchor: 'Trophic Anchor',
-  // Subtypes: predator
-  apex_predator: 'Apex Predator',
-  insectivore: 'Insectivore',
-  // Subtypes: ecosystem_engineer
-  cavity_creator: 'Cavity Creator',
-  habitat_modifier: 'Habitat Modifier',
-  // Subtypes: mutualist
-  pollinator: 'Pollinator',
-  seed_disperser: 'Seed Disperser',
-  // Subtypes: trophic_anchor
-  host_plant: 'Host Plant',
-  mast_producer: 'Mast Producer',
-  forage_species: 'Forage Species',
-};
-
 // ============================================================================
 // HELPER FUNCTIONS
 // ============================================================================
 
 /** The wide kind of a form: "woodpecker" → "bird" */
-export function getFormBase(form: string): string {
+function getFormBase(form: string): string {
   return groupOf.get(form) ?? form;
 }
 

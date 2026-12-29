@@ -1,6 +1,6 @@
 # A slower pace
 
-On trial: turn on "Slower pace" in Settings. The open questions are below. Status is in the [roadmap](roadmap.md#on-trial).
+On trial: turn on "Slower pace" in Settings. The open questions are below. Status is in the [roadmap](../roadmap.md#on-trial).
 
 **What was felt**: a long game got easy and busy. With so much in the patch, the player no longer knew well what they were placing, could not remember it all, and played a bit carelessly. That suits a relaxed idle game, which can stay. A second, deeper way to play is wanted.
 
@@ -31,7 +31,7 @@ On trial: turn on "Slower pace" in Settings. The open questions are below. Statu
 
 Deer eating young plants is real, and players who want more of it can now pick the Hard level.
 
-Still open: effort piles up late in either pace. See [a use for a grown patch](late-game.md). What to ask players: is each species remembered, and is waiting for a tree fun?
+Still open: effort piles up late in either pace. See [a use for a grown patch](../late-game.md). What to ask players: is each species remembered, and is waiting for a tree fun?
 
 **Proposals to test**, smallest first. Each is a guess:
 1. **Fewer, weightier choices**: one or two plantings a turn, so that each is remembered

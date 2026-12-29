@@ -54,7 +54,7 @@ export function beginStep(campaign: Campaign, save: CampaignSave, data: Data): C
 export const isStepDone = (step: CampaignStep, state: GameState) => isOver(state) && (state.long!.chapter ?? 0) >= step.chapter;
 
 /** What an ending means for later missions, besides what the player chooses */
-export const outcomesOf = (board: Board, state: GameState): Outcome[] =>
+const outcomesOf = (board: Board, state: GameState): Outcome[] =>
   (state.water !== undefined && state.water > 0 && damBuilders(board, state) >= BEAVERS_DAM ? ['dam_holds'] : []);
 
 /** Closes a mission. A dam can be lost again later, so its outcome is that of the last visit */

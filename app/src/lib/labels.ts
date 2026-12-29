@@ -5,15 +5,12 @@ import {
   getKeystoneLabel,
   getConservationStatusLabel,
   getEcologicalStatusLabel,
-  ECOLOGICAL_STATUS_LABELS,
-  ECOLOGICAL_STATUS_DESCRIPTIONS,
   FORM_LABELS,
   SEASON_LABELS,
   HABITAT_LABELS,
   HABITAT_ICONS,
   DIET_LABELS,
   SYMBIOSIS_LABELS,
-  KEYSTONE_TYPE_LABELS,
 } from './designTokens';
 import { REGIONS } from '../../../pack-tools/lib/vocabulary';
 import type { EcologicalStatus, Months } from '../types';
@@ -22,15 +19,8 @@ import type { EcologicalStatus, Months } from '../types';
  * Format a slug string to a human-readable label.
  * Replaces underscores with spaces and title-cases.
  */
-export function formatSlugToLabel(slug: string): string {
+function formatSlugToLabel(slug: string): string {
   return slug.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-}
-
-/**
- * Convert snake_case to space-separated words (no title case).
- */
-export function snakeToSpaceCase(slug: string): string {
-  return slug.replace(/_/g, ' ');
 }
 
 /**
@@ -45,7 +35,6 @@ const formLabelImpl = createLabelMap(FORM_LABELS);
 const seasonLabelImpl = createLabelMap(SEASON_LABELS);
 const habitatLabelImpl = createLabelMap(HABITAT_LABELS);
 const dietLabelImpl = createLabelMap(DIET_LABELS);
-const keystoneTypeLabelImpl = createLabelMap(KEYSTONE_TYPE_LABELS);
 
 export function formLabel(form: string): string {
   return formLabelImpl(form);
@@ -79,10 +68,6 @@ export function habitatIcon(habitat: string): string {
   return HABITAT_ICONS[habitat] ?? '📍';
 }
 
-export function keystoneTypeLabel(type: string): string {
-  return keystoneTypeLabelImpl(type);
-}
-
 // Re-export designTokens for convenience
 export function keystoneLabel(type: string): string {
   return getKeystoneLabel(type);
@@ -96,17 +81,11 @@ export function ecologicalStatusLabel(status: EcologicalStatus | string): string
   return getEcologicalStatusLabel(status);
 }
 
-export function ecologicalStatusDescription(status: EcologicalStatus | string): string {
-  return ECOLOGICAL_STATUS_DESCRIPTIONS[status] ?? status;
-}
-
 export function formatBytes(bytes: number): string {
   if (bytes >= 1_000_000) return (bytes / 1_000_000).toFixed(1) + ' MB';
   if (bytes >= 1_000) return (bytes / 1_000).toFixed(1) + ' KB';
   return bytes + ' B';
 }
-
-export { ECOLOGICAL_STATUS_LABELS, ECOLOGICAL_STATUS_DESCRIPTIONS };
 
 import type { CommonName } from '../types';
 

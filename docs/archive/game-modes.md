@@ -1,6 +1,6 @@
 # Game modes, and how Play is laid out
 
-A plan from December 2026. Steps 1 to 4 are built. A world patch links back to Play, World and its region. It answers two questions: which games belong together, and how the screens show it. The [roadmap](roadmap.md#next) says what comes next.
+A plan from December 2026. Steps 1 to 4 are built. A world patch links back to Play, World and its region. It answers two questions: which games belong together, and how the screens show it. The [roadmap](../roadmap.md#next) says what comes next.
 
 ## What was unclear
 
@@ -19,7 +19,7 @@ A plan from December 2026. Steps 1 to 4 are built. A world patch links back to P
 | **How life comes** | You pick cards | You care for the land, animals come by themselves | As in the world |
 | **How long** | 5 to 10 minutes, or as long as you like (Long game) | Weeks, a few turns at a time | Six missions a year |
 | **Carries over** | Nothing but scores | Streams, corridors, seed, nursery, tech tree, places that open | Only within the story |
-| **The order of places** | Any | A strategy: see [map progression](roadmap.md#map-progression) | Set by the story, with a choice after each mission |
+| **The order of places** | Any | A strategy: see [map progression](../roadmap.md#map-progression) | Set by the story, with a choice after each mission |
 | **Difficulty and pace** | Chosen for each game | Chosen once, when the world begins | Set by the story |
 
 - **Why Let them come for the world**: what crosses between patches is animals that come by themselves. That is the subject of this mode, while in a Long game a neighbor's animals compete with the cards
@@ -84,7 +84,7 @@ Each can be shipped by itself.
 1. **The menu and addresses.** `/play` becomes the menu, each mode gets its own page, and the line at the top says where you are. No rule changes
 2. **World overview and resets.** Built, see [restarting](#restarting). Restarting a map clears its Let them come games. A Long game is restarted on its own page
 3. **One mode for the world.** Built, with rules 21: new Long games no longer give or take help, and their world actions are gone. Since rules 22 a whole world also has one difficulty
-4. **Places that open as you go.** Built, and tested with a bot ([how](game-design.md)). Whole maps that open are [later](roadmap.md#map-progression)
+4. **Places that open as you go.** Built, and tested with a bot ([how](../game-design.md)). Whole maps that open are [later](../roadmap.md#map-progression)
 5. **Story in the world.** Later: missions as a colored line on the map. Its patches stay apart from yours
 
 **How to judge step 1**: someone new finds Today's patch in one tap, and someone with a world is back in their patch in one tap. That is no more than today.

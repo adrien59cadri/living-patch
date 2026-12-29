@@ -114,7 +114,7 @@ For 77 of those 102, a food link exists but is marked only for Pennsylvania. Eac
 1. **Maryland to Maine links**: check the 77 and extend those that hold.
 2. **Common city animals**: house sparrow, starling, pigeon, house finch, brown rat, outdoor cat. The cat also matters for the game, as a hunter.
 3. **Creek**: tessellated darter, banded killifish, common shiner, eastern elliptio mussel, a few spiders, and leaf litter or algae as food.
-4. **Fungi**: a handful of well-known ones. See `docs/plan-fungi-support.md`.
+4. **Fungi**: a handful of well-known ones. See `docs/archive/plan-fungi-support.md`.
 5. **Vernal pools and swamps**, if they become places in the game.
 
 Not every gap should be filled: the game needs species people can tell apart and links with a source.

@@ -7,7 +7,7 @@ import type { Board, GameState, Move } from './game';
  */
 
 /** This many kinds of animals that go on foot, before a corridor is of use. Those there from the start teach nothing */
-export const WALKERS = 2;
+const WALKERS = 2;
 
 type Learner = { board: Board; state: GameState };
 const LESSONS_LEARNED = {

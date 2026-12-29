@@ -101,7 +101,7 @@ const VERTEBRATE = /^(bird|mammal|reptile|amphibian|fish)_/;
 const CAN_BE_TOP = /^(bird|mammal|reptile)_/;
 
 /** Fish, what lives only in and by the water, and what likes wet ground on land that has none */
-export function isWaterLife(species: Species, setting: Setting, isPlant: boolean): boolean {
+function isWaterLife(species: Species, setting: Setting, isPlant: boolean): boolean {
   if (species.form === 'fish') return true;
   if (!belongsIn(species.habitat, setting)) return likesWetGround(species);
   return !isPlant && likesWetGround(species) && onlyIn(species.habitat, wetPlaces);
@@ -338,7 +338,7 @@ const hasBackup = (needs: Need[], here: string[], hasBox = false) =>
   needs.every(n => (n.isHome && hasBox) || n.providers.filter(p => here.includes(p)).length > 1);
 
 /** Animals that would stay if any one species went */
-export const backedUp = (board: Board, state: Pick<GameState, 'patch' | 'long'>): string[] =>
+const backedUp = (board: Board, state: Pick<GameState, 'patch' | 'long'>): string[] =>
   state.patch.filter(id => board.needs.has(id) && hasBackup(board.needs.get(id)!, state.patch, state.long?.boxes?.includes(id)));
 
 export interface Progress { met: boolean; text: string; progress: string; help: string }

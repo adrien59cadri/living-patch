@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { Link } from 'react-router-dom';
 import { getCommonName } from '../lib/labels';
 import type { Species } from '../types';
 

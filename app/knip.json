@@ -1,0 +1,4 @@
+{
+  "entry": ["service-worker.js", "sim/**/*.{ts,mjs}", "!sim/audit/bot.ts", "src/lib/game.ts"],
+  "ignoreIssues": { "src/lib/turns.ts": ["types"] }
+}
