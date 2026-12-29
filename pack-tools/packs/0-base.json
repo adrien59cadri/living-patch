@@ -4179,21 +4179,10 @@
         4
       ],
       "state": "idea",
-      "about": "Bare soil after the last crop. Cover the ground first, then bring life back step by step: a meadow, a thicket or a wood.",
-      "real": {
-        "facts": [
-          "In Minnesota, fields that had not been ploughed for 91 years still had only three quarters of the plant variety of land that never was."
-        ],
-        "links": [
-          {
-            "title": "Plant variety and growth after ploughing stops, 2019",
-            "url": "https://www.nature.com/articles/s41559-019-1012-1"
-          }
-        ]
-      },
+      "about": "An invented field with bare soil after the last crop. Cover the ground first, then bring life back step by step: a meadow, a thicket or a wood.",
       "research": {
         "step": "done",
-        "says": "The first bare-ground choice could make this different from the Meadow. Still to find: what happened in the local field's first years and what restoration cost.",
+        "says": "This invented field offers a different choice from the Meadow. Local evidence for early-field residents and soil recovery is still missing.",
         "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#worn-out-farm-field"
       }
     }
