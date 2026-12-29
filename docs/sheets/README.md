@@ -44,8 +44,8 @@ One line for each place. The link opens its full sheet. This page is written by 
 | [Worn-out farm field](pennsylvania.md#worn-out-farm-field) | Missing something: the first-year decision could distinguish it from the established Meadow, but Raytharn's former-field costs, early residents and soil trajectory are unknown. Treat it as a provisional separate place, not a proven second site. |
 | [Overgrown field](pennsylvania.md#overgrown-field) | Not demonstrated as a separate place. Its decision differs from a meadow's, but distinct local starting species and a second site need evidence. |
 | [Backyard wood](pennsylvania.md#backyard-wood) | Built; its location and corridor remain fictional. |
-| [Pennypack, the woods](pennsylvania.md#pennypack-the-woods) | Useful contrasting pressure, but a site-specific species list and tracked neighbor movement are missing. |
+| [Pennypack, the woods](pennsylvania.md#pennypack-the-woods) | Useful contrasting pressure; two woodland plants are named, but a planting inventory, before-and-after deer counts and tracked neighbor movement are missing. |
 | [Pennypack, the creek](pennsylvania.md#pennypack-the-creek) | Existing start; distinguish planned bank work from measured outcomes. |
 | [Mountain brook](pennsylvania.md#mountain-brook) | Strong real-stream analogue; local infestation and post-removal fish monitoring remain missing. |
-| [Mussel river](pennsylvania.md#mussel-river) | Not ready for a full place: find local hosts, juvenile surveys and a comparable bed. |
+| [Mussel river](pennsylvania.md#mussel-river) | Not ready for a full place: regional host trials and stocked comparison beds are useful leads, but local wild hosts and juvenile recruitment remain missing. |
 | [Tinicum Marsh](pennsylvania.md#tinicum-marsh) | Built; do not treat planned works or regional marsh loss as local measured success. |
