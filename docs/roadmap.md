@@ -10,7 +10,7 @@ Work that takes many tokens goes to Codex by default: research, large refactors 
 
 | | Claude | Codex |
 |---|---|---|
-| **Now** | Review the open plans, and ask the player the [map questions](maps.md#decisions-for-the-player) | Finish tasks 51 and 52, then 56 and the place sheets in the [queue](tasks.md) |
+| **Now** | Review the open plans, and ask the player the [map questions](maps.md#decisions-for-the-player) | Finish tasks 51 and 52, then the place sheets in the [queue](tasks.md) |
 | **Then** | Bring the [maps](maps.md) up to date from the sheets | Test whether the order matters (60), then the cleanup (61, 45, 62) |
 | **After** | Choose the next place with the player | Build it with the [guide and deck tasks](#species-packs-for-future-places) |
 
