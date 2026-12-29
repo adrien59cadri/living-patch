@@ -149,6 +149,7 @@ Check [restoration research](knowledge/README.md) and [place proposals](places.m
 - `npm run check` runs the checks side by side and shows the output only of what failed. When nothing but documents changed since `main`, it leaves the app and data to GitHub. Tests that judge how hard daily patches are (`*.balance.test.ts`) also run there. `-- --all` runs everything
 - `npm run task -- done <number> <pull request> "<short name>"` moves a finished task, and `task -- next` gives the next free number
 - `npm run sheets` renews the [list of places](sheets/README.md)
+- `npm run parity` plays the same deals and moves on `main` and here, in every place, in about a minute and a half. `-- <place>` or `-- daily` for a part, `--from <commit>` for another start, `--any` for random moves. Run it after a change to rules, places or links
 - `npm run ship -- <pull request>`, for the reviewer, waits for the checks and merges the commit that passed
 
 ## Regional map codes
