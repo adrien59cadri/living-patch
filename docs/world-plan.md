@@ -207,7 +207,7 @@ Steps 1 to 4 need no new rules number.
 | 1, built | Pennypack on the map becomes Lower Pennypack: new games begin at the creek after a flood. Old ones show their land in the name | Small | Safe, the seed holds the start | `schema.ts`, base pack, `decks.ts`, `PlayPage.tsx`, map box |
 | 2, built | Upper Pennypack as a place, with lines and what opens it. The two dropped spots leave the planned list | Medium | Safe, new ID | `bundle.ts`, dataset checks, base pack, map tests |
 | 3 | All neighbors help, one limit, no question | Medium | Safe, help is saved with the game | `patches.ts`, `board.ts`, `debugLog.ts`, new game, How to play |
-| 4 | Finished after chapter 4: a mark on the map, and the summary | Medium | Only read | `opening.ts`, map, end of chapter 4 |
+| 4 | **Built.** Finished after chapter 4: a mark on the map, and the summary | Medium | Only read | `opening.ts`, map, end of chapter 4 |
 | 5 | Each place its own help, then places that wait. Tasks 88 and 89 | Large | New games only. **New number** | `prices.ts`, `game.ts`, deck data, How to play |
 | 6 | Life that arrives at a new chapter, after task 83 | Large | A new move, in new games only. **New number** | `game.ts`, `arrivals.ts`, `debugLog.ts`, chapter screen |
 

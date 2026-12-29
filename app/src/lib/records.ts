@@ -1,4 +1,5 @@
 import { CLEAN_TURNS } from './stepBack';
+import { isFinished } from './ground';
 import { canHelp } from './nursery';
 import { totalOf } from './score';
 import type { Board, GameState } from './board';
@@ -15,7 +16,6 @@ function withBest<T extends { points: number }>(all: T[], one: T, isSame: (other
   return before && before.points >= one.points ? null : ranked([...all.filter(other => !isSame(other)), one]);
 }
 
-const CHAPTERS = 4;
 const chapterOf = (state: GameState) => state.long?.chapter ?? 1;
 /** What one long game shows the player has done. Those about the whole map are found on the map */
 export function firstsIn(board: Board, state: GameState): FirstId[] {
@@ -25,7 +25,7 @@ export function firstsIn(board: Board, state: GameState): FirstId[] {
   const met: Partial<Record<FirstId, boolean>> = {
     valley: long.retreat?.clean === CLEAN_TURNS,
     rooted: isRooted,
-    stands: (chapterOf(state) > CHAPTERS || (chapterOf(state) === CHAPTERS && !!long.isDone)),
+    stands: isFinished(state),
     species_50: state.patch.length >= 50,
     species_100: state.patch.length >= 100,
     hard: isRooted && board.level === 'hard',

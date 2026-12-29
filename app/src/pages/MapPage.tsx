@@ -3,7 +3,7 @@ import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-r
 import { usePlaces } from '../hooks/usePlaces';
 import { usePacksStore } from '../stores/packs';
 import { getCommonName } from '../lib/labels';
-import { isOver } from '../lib/ground';
+import { isFinished } from '../lib/ground';
 import { CORRIDOR_COST, MOST_SEEDS, LADDER_COST, OPEN_COST } from '../lib/numbers';
 import { canHelp } from '../lib/nursery';
 import { LONG_RULES } from '../lib/rules';
@@ -75,7 +75,7 @@ function statusOf(patch: Patch | undefined): string {
   const { state } = patch;
   const chapter = state.long?.chapter;
   if (!chapter) return `${state.patch.length} species`;
-  if (chapter > 4 || (chapter === 4 && isOver(state))) return `Stands by itself · ${state.patch.length} species`;
+  if (isFinished(state)) return `Finished · ${state.patch.length} species`;
   return `Chapter ${chapter} · ${state.patch.length} species`;
 }
 
@@ -363,6 +363,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
             const { x, y } = at(deck);
             const isPicked = way ? way.between.includes(deck.id) : deck.id === place.id;
             const helps = patches.get(deck.id)!.some(p => canHelp(p.state));
+            const isDone = patches.get(deck.id)!.some(p => isFinished(p.state));
             return (
               <button
                 key={deck.id}
@@ -373,6 +374,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
               >
                 <span aria-hidden="true" className={`flex h-10 w-10 items-center justify-center rounded-full border-4 text-lg ${isPicked ? 'border-stone-900' : 'border-stone-500'} ${helps ? 'bg-emerald-200' : isOpen(deck.id) ? 'bg-white' : 'bg-stone-200'} relative`}>
                   {isOpen(deck.id) ? iconOf(deck) : '🔒'}
+                  {isDone && <span data-finished className="absolute -bottom-1 -right-3 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-800 text-xs font-bold text-white">✓</span>}
                   {opensFrom(deck.id).length > 0 && <span className="absolute -right-3 -top-2 rounded-full border border-stone-400 bg-white px-0.5 text-xs">🔑</span>}
                 </span>
                 <span className={`mt-0.5 rounded bg-white px-1 leading-tight ${isPicked ? 'font-bold text-stone-900' : 'font-medium text-stone-800'}`}>{deck.state === 'development' && '🚧 '}{deck.name}</span>
@@ -401,7 +403,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
         {special.length > 0 && <p className="px-1 pt-1 text-xs text-stone-600">✨ Special features met: {special.filter(f => met.includes(f)).length} of {special.length} · {special.map(f => <span key={f.id}><span aria-hidden="true">{f.icon}</span><span className="sr-only">{f.name[preferences.speciesLanguage]}, </span> </span>)}</p>}
         {planned.length > 0 && <ResearchCounts playable={here.length} planned={planned} />}
         {tracks.length > 0 && <p className="px-1 pt-1 text-xs text-stone-600">Tap the signs on the lines to see what can cross: {listed([...new Set(tracks.flatMap(p => p.by))].map(by => `${WAY_ICON[by]} ${BY[by]}`), Infinity)}.{tracks.some(isBlocked) && ' 🚧 A blocked stream. 🔑 The place it can be opened from.'}{laddersOnly > 0 && ' 🪜 Blocked, but a few kinds climb the ladder.'}{rivers.length > 0 && ' Blue: water, dashed where something blocks it.'}{tracks.some(p => p.road && !p.by.includes('land')) && ' 🚗 A road in the way of those on foot.'}</p>}
-        {tracks.length > 0 && <p className="px-1 pt-1 text-xs text-stone-600"><span aria-hidden="true" className="mr-1 inline-block h-3 w-3 rounded-full border-2 border-stone-500 bg-emerald-200 align-[-2px]" />Green: this patch can help its neighbors.</p>}
+        {tracks.length > 0 && <p className="px-1 pt-1 text-xs text-stone-600"><span aria-hidden="true" className="mr-1 inline-block h-3 w-3 rounded-full border-2 border-stone-500 bg-emerald-200 align-[-2px]" />Green: this patch can help its neighbors. ✓ Finished: all four chapters are done.</p>}
       </div>
 
       {tracks.length > 0 && <TechTree learned={learned} done={done} where={where} />}

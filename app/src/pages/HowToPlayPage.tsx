@@ -101,7 +101,7 @@ export default function HowToPlayPage() {
             <li><strong>Chapter 2</strong> is about what troubles the place. In Lower Pennypack you hold the banks of the creek, and in Upper Pennypack you fill the floor that deer ate bare. A long game in the Pennypack Creek valley can also be about woods that deer ate bare, or about keeping invaders out of a meadow. In Tinicum and at the Beaver pond it is about hunters, in the Meadow about keeping it open, in the Backyard wood about letting light in, and in the Élorn valley about joining up the hedges.</li>
             <li><strong>Chapter 3, Make it whole:</strong> hunters from the top of the food chain, many pillars, and a setback that costs no animal though you paid nothing to stop it.</li>
             <li><strong>Chapter 4, Let it go:</strong> set up what works without you, then only end turns, {HANDS_OFF} in a row. Train volunteers to handle weeds. Where there is a herd, arrange a yearly hunt or put up a deer fence too. At least {Math.round(STILL_HERE * 100)}% as many species have to be here as when the chapter began.</li>
-            <li><strong>After that</strong> the land is yours to shape.</li>
+            <li><strong>After that</strong> the place is finished: it gets a ✓ on the map and keeps it, whatever is lost later. The land is yours to shape.</li>
           </List>
           <p>
             From chapter 2 on you can dig a pond for {CHAPTER_POND_COST} effort where the ground allows it, arrange a yearly hunt, and train your volunteers for {CREW_COST} effort: they then pull out one invasive plant a turn, once it has been here for a turn.

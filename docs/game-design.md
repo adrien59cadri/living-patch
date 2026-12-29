@@ -92,7 +92,7 @@ Hard uses a 1.5 times breeding rate. Doubling it can overwhelm the yearly hunt o
 | Take root or meet the starting situation | Establish food and residents. A flood, a heavy herd, a lawn, a thicket or a damaged pond can change the opening. |
 | Address the land | Heal banks, open the canopy, hold back scrub, fill the forest floor, rebuild hedges or bring back hunters. |
 | Make it whole | Support more of the food web and make lasting investments. |
-| Let it go | Keep the patch functioning through five quiet turns. Routine work by helpers makes that possible. |
+| Let it go | Keep the patch functioning through five quiet turns. Routine work by helpers makes that possible. The place then counts as finished on the map, for good, until a new game begins there. The mark is worked out from the saved game. |
 | Your own way | Continue the patch, help neighbors where connected or try stepping back if eligible. |
 
 Long games rotate setbacks at twelve-turn intervals. Each wish fulfilled pays 5 effort and brings another wish. Replacing one costs 2. Goals should create reasons to act after the first few turns, even when the player has effort to spare.

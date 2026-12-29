@@ -121,6 +121,16 @@ export const helpNow = (to: Deck, paths: Path[], decks: Deck[], data: Data): Hel
   helpFromAll(connectedTo(to.id, pathsNow(paths, openedStreams(), madeCorridors()), decks)
     .flatMap(({ deck, by }) => patchesOf(deck, data, readLong).map(patch => ({ patch, by }))), to);
 
+/** A place next door, how many kinds a new game there could get from this patch, if one has begun there, and if it can be played yet */
+export interface NextDoor { name: string; kinds: number; isBegun: boolean; isOpen: boolean }
+
+/** The places next door that could use help from this patch. Those not begun come first, as help only reaches a new game. Open ones come before closed ones */
+export const nextDoor = (patch: Patch, paths: Path[], decks: Deck[], isBegun: (id: string) => boolean, isOpen: (id: string) => boolean = () => true): NextDoor[] =>
+  connectedTo(patch.deck.id, paths, decks).flatMap(({ deck, by }) => {
+    const help = helpFrom(patch, deck, by, true);
+    return help ? [{ name: asPlace(deck).name, kinds: new Set([...help.species, ...help.seeds, ...(help.stock ?? [])]).size, isBegun: isBegun(deck.id), isOpen: isOpen(deck.id) }] : [];
+  }).sort((a, b) => Number(a.isBegun) - Number(b.isBegun) || Number(b.isOpen) - Number(a.isOpen) || b.kinds - a.kinds);
+
 /** The plants that thrive here and can live there, those with the most links first. People carry them, so any plant will do */
 const stockFor = ({ board, state }: Patch, to: Deck): string[] =>
   state.patch
