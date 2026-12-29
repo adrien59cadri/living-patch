@@ -45,6 +45,7 @@ flowchart TD
   mussel[Mussel river] --> delaware
   delaware <-->|Darby Creek and tide| tinicum[Tinicum Marsh]
   field[Overgrown field] -.-|alternative condition| meadow[Meadow]
+  farm[Worn-out farm field] -.-|can become| meadow
   meadow -.-|unverified| wood[Backyard wood]
   wood -.-|unverified| deer[Pennypack, the woods]
   deer -.-|unverified| creek
@@ -58,6 +59,7 @@ Arrows follow water, not observed fish journeys. The Lehigh and Delaware join th
 | After the dam broke | Wet meadow | Pond again, or thicket and wet woods | Bring the water back, or let it grow up | A start today |
 | Meadow | Meadow | Thicket, young woods | How much to mow, and when | Built |
 | Overgrown field | Thicket | Meadow, or young woods | Open it again, or help the wood along | A start today |
+| Worn-out farm field | Bare soil | Meadow, thicket or a wood | Cover the soil, sow at once, or let it come | [In research](land-plan.md#5-bare-ground-the-worn-out-farm-field), the hardest here |
 | Backyard wood | Shady woods | Sunny gaps | Where to let light in before the weeds | Built |
 | Pennypack, the woods | Shady woods with too many deer | Woods with young trees, or bare ground | Deer first, or planting first | A start today |
 | Pennypack, the creek | Creek after a flood | Living banks | Hold the bank quickly, or plant what lasts | A start today |

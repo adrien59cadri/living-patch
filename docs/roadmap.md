@@ -10,7 +10,7 @@ Work that takes many tokens goes to the laptop by default: research, large refac
 
 | | Reviewer | Laptop |
 |---|---|---|
-| **Now** | Plan [land that changes](tasks.md#52-one-land-that-changes), review the open plans, and ask the player the [map questions](maps.md#decisions-for-the-player) | The place sheets in the [queue](tasks.md) |
+| **Now** | Review the open plans, and ask the player about the [map](maps.md#decisions-for-the-player) and [land that changes](land-plan.md#8-questions-for-the-player) | The place sheets in the [queue](tasks.md) |
 | **Then** | Bring the [maps](maps.md) up to date from the sheets | Test whether the order matters (60), then the cleanup (61, 45, 62) |
 | **After** | Choose the next place with the player | Build it with the [guide and deck tasks](#species-packs-for-future-places) |
 
@@ -95,7 +95,7 @@ Keep the distinction between residents that depend on local food and roaming ani
 - [Slower pace](archive/slower-pace.md). Test a combined card and action area, readability at 100 residents and recurring late work. Ask what players remember placing and whether they can tell why a plant still needs time.
 - [Seasons](archive/seasons-plan.md) stay on hold. Check winter food, bloom and fruit dates first. Try simulation variant 8 with one winter turn. Check four months of puzzles, careless success below 50% and whether players can explain departures. Test establishment and water together before seasonal drought, seed banks and multi-year dispersal.
 - Before multi-year play, test a local profile, a full progress backup and persistent browser storage. Defer accounts and sync until requested. Keep personal sightings separate from the game journal.
-- [Changing land](archive/land-plan.md). Consider a shared land description and pond to meadow to woods transitions. Compare shade, gaps and sun. Show at most two changing conditions at once. Check evidence for litter and earthworms before adding another.
+- [Changing land](land-plan.md) has a plan. Leaf litter and earthworms wait for evidence.
 - [Fungi](archive/plan-fungi-support.md). Check guide coverage, taxonomy filters, sighting counts and the initial five-species target. Research host and substrate links, seasonal guides and regional gaps. Decide whether spore tools or cultivation and foraging guides belong here.
 - Test land shapes behind the web, simple icons for setbacks, a watch-only mode, good and bad years and the gap between creek and woodland daily scores. Review the Huron skipper and missing local prey before expanding decks.
 

@@ -1,6 +1,6 @@
 # Types of land, and how one becomes another
 
-One shared list, for the game, the map and the species data. The player asked for it in December 2026. It is a **proposal**: the game still has three separate sets of steps. [Task 52](tasks.md#52-one-land-that-changes) plans how to join them.
+One shared list, for the game, the map and the species data. The player asked for it in December 2026. It is a **proposal**: the game still has three separate sets of steps. The [land plan](land-plan.md) says how to join them.
 
 ## Two questions name most land
 
