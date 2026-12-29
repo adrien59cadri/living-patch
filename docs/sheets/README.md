@@ -23,6 +23,17 @@ One line for each place. The link opens its full sheet. This page is written by 
 | [Adour marshes: Saint-Vincent-de-Paul](france-atlantic.md#adour-marshes-saint-vincent-de-paul) | Build this one first of the five. It is better documented than Tercis; a site-specific species inventory and measured post-restoration fish outcomes remain needed. Tercis's buffalo experiment was stopped as ineffective, but that is a different site and cannot be used as Saint-Vincent's result. |
 | [Basque Country: Rhune–Choldocogagna](france-atlantic.md#basque-country-rhunecholdocogagna) | A rare thing, a treatment that did more harm than good because it was not needed. Missing: animals, and the land type heath. |
 
+## Inland France place sheets
+
+| Place | Verdict |
+|---|---|
+| [Loire and Cher](france-inland.md#loire-and-cher) | Missing something: the distinct choice has a source, but nesting outcomes and a local inventory remain missing. Best first inland place to investigate: the sand-versus-cover decision is specific and has named guide species. |
+| [Sologne and Tronçais](france-inland.md#sologne-and-tronçais) | Missing something: split pond and oak forest; check their site inventories, watersheds and measured outcomes. |
+| [Chartreuse](france-inland.md#chartreuse) | Missing something: distinct safety-versus-deadwood choice; confirm the local species, drainage and response. |
+| [Vercors](france-inland.md#vercors) | Missing something: baseline and agreement are promising, not recovery results; check local life and the river. It differs from Chartreuse's immediate safety choice. |
+| [Écrins](france-inland.md#écrins) | Missing something: a specific pastoral trade-off exists, but local species, drainage and measured response need checking. |
+| [Nord–Pas-de-Calais](france-inland.md#nordpas-de-calais) | Missing something: an appealing post-industrial start, but the required dated meadow-to-wood sequence and local management evidence are missing. |
+
 ## Pennsylvania place sheets
 
 | Place | Verdict |
