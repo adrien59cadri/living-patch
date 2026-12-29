@@ -162,3 +162,33 @@ In C, offer a side pond or reconnected hollow for three of six jobs before play.
 In the [current rules](../app/src/lib/game.ts), Dig a pond adds habitat, temporary wet ground softens ordinary drought, and hedges can prevent drought in hedgerows. Preserve those effects. Offer storage as a separate use of overflow, with no charge when an existing protection already prevented loss. Unlike the [earlier proposal](seasons-plan.md), never cancel the whole drought.
 
 Repeat C with planning and no builders. In 2,000 paired runs, forcing turns 13–16 dry gave 2,000 losses without storage and 960 with it. Four consecutive dry turns exhaust even a full unassisted pond by construction. Under the original weather, losses were 207 versus 195. Storage saved 115 runs but **cost 103** that otherwise survived because fewer repairs were affordable. Test price and overflow visibility before offering it. The model assumes a hydraulic connection and does not establish how many real ponds have one.
+
+## Meadow drought decision (task 51)
+
+**Keep the clearer warning. Test a short establishment period with players before changing any rule.** Rules 24 check habitat, not wetland rating, for deaths. A second consecutive empty turn can remove wet-ground specialists. None of the Meadow's 43 plants qualifies. Empty soil still suppresses positive growth for plants other than dry-ground and pond plants. Protection saves the first evaporation of each announced drought.
+
+### What might change near Philadelphia?
+
+[Penn State on native meadows](https://extension.psu.edu/roadside-guide-to-clean-water-native-meadows) describes grass and flower habitat for butterflies. Established [bluestems](https://extension.psu.edu/add-grasses-to-your-landscape-with-big-bluestem-and-little-bluestem) tolerate drought with deep roots. [New plantings need water while establishing](https://extension.psu.edu/native-groundcovers-can-solve-tough-challenges-in-the-landscape). In a [rain exclusion experiment](https://pubmed.ncbi.nlm.nih.gov/29652102/), drought reduced nectar availability in some flowers and flower number in another. That grassland experiment supports a possible food shortage. It does not measure Philadelphia bee mortality. The quantities below are design probes only.
+
+### Matched trials
+
+Care, usual pace, long-p3100 through long-p3147 per mode, 50 turns through chapter breaks. Buy the named protection before other work as soon as legal and affordable in purchase runs. In separate temporary trials on the first empty turn of each spell, reduce by one individual, never below one, after normal play. Count a grass or wildflower planted this turn or the preceding two for **young**. For **flowers**, use bees with a resident wildflower food link as a coarse proxy for reduced recruitment. No purchase in those trials. Means in each cell are Long / Let them come.
+
+| Meadow | Empty turns | Individuals removed by probe | Total species losses | Species at 50 |
+|---|---|---|---|---|
+| Current | 7.44 / 4.40 | — | 4.02 / 11.92 | 81.96 / 78.83 |
+| Buy protection | 4.38 / 2.81 | — | 4.98 / 14.75 | 76.90 / 74.40 |
+| Young | 7.44 / 4.40 | 1.00 / 2.15 | 3.88 / 11.92 | 82.15 / 78.81 |
+| Flowers | 7.44 / 4.40 | 5.15 / 3.23 | 4.02 / 11.92 | 81.96 / 78.92 |
+
+Spending early also changes which cards care can afford. The flower probe touches more individuals but a food link cannot tell us when flowers bloom. Prefer a visible rooting period and a choice to delay planting or mulch. Neither experiment yet justifies a lasting change. If approved, use a new rules number for new games only and test existing codes unchanged.
+
+### Other warnings
+
+Same 48 deals per place and mode, Pennypack split by land (21 woods, 14 meadow, 13 creek). Count direct loss reasons separately from unrelated losses. A zero in these runs cannot establish impossibility.
+
+- **Élorn.** All 96 baseline droughts had hedges. They stop first evaporation and exclude victims through plantsAtRisk. Earlier dry spells still matter. All 22 turns with drought deaths preceded the first announced drought. Even trying to buy protection, all 21 such turns preceded purchase. Only 16 Long and 10 Let them come games bought it. Mean drought losses changed from 0.42 to 0.42 and 0.33 to 0.29. Four gravel species can suffer runoff. Buying the strip reduced direct runoff losses from 0.08 / 0.06 to zero.
+- **Flood.** Creek losses fell from 11.31 / 5.08 to zero with bank work. Tinicum also spilled at all 192 baseline floods, but had a living bank at 187 and no susceptible plant present at any before ending. Three deck plants meet the flood test. Payment showed no direct benefit in this sample. Show actual exposure before recommending work.
+- **Blight** removed plants on every scheduled land in at least one mode. A mixed patch can lose numbers without losing a species. No paid shield.
+- **Beaver pond.** A break wears the dam before work. A dry year changes six weather turns. Neither has a direct protect purchase or a reliable matching loss label. Inspect crest, leaks, level and habitat departures instead. **Reef** poor settlement blocks wild recruitment for a turn, meaningful only when recruits could otherwise come. Shell and surveys do not cancel it.
