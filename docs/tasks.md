@@ -25,7 +25,7 @@ A task that turns out to need a change to `game.ts` or a new `LONG_RULES` number
 **Decided**
 - **Water** ([plan](water-plan.md)): the overflow pond waits, because in the plan's test it cost about as many ponds as it saved
 - **Ideas kept from the old plans** stay in the roadmap. None becomes a task yet
-- **One fresh start.** Games begun under older rules are dropped once, in task 39. After that, rules have numbers again and saved games keep theirs
+- **One fresh start, only once.** Games begun under older rules are dropped in task 39. From then on every rule that a saved game began with stays supported, as before. Only the player can ask for another reset. No agent proposes one as part of a task
 - **Late in a game**: no shared work budget. It would have mattered in 4 of 268 turns. Measure again once the water box is in, then look at one [great work](late-game.md)
 - **One system.** A new place is a patch on the map, with its own species, land and actions, played like every other patch. No more separate small games
 - **New places go straight on the map**, marked as in development until the player says that they are ready. They need no trial first. The Élorn valley stays in development until the player has played it
