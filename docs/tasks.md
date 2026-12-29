@@ -33,6 +33,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | Later |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | Open |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | After 70 |
+| 79 | [What is special about this place](#79-what-is-special-about-this-place) | App | Medium | Open |
 | 74 | [The world map as the campaign](#74-the-world-map-as-the-campaign) | Design | Medium | After 48 |
 | 75 | [Build the Mountain brook](#75-build-the-mountain-brook) | Data, then game | Large | After 48 and 53 |
 | 76 | [Two tools for a copied game](#76-two-tools-for-a-copied-game) | Script | Small | Open |
@@ -464,7 +465,7 @@ So few species stand out, and they are the right ones. Only about a third of the
 
 **Work out**
 1. **What opens a map.** For example six finished places on the one before. What the locked map shows, and what it says to a player who is close
-2. **What is new on each map.** A table of all actions, pressures and kinds of land: on which map each first appears, and in which place. At most three new things a map. The basics come in Pennsylvania, one or two a place, the easiest place first
+2. **What is new on each map.** A table of all actions, pressures and kinds of land: on which map each first appears, and in which place. At most three new things a map. The basics come in Pennsylvania, one or two a place, the easiest place first. **The number of special features in a place grows along the campaign** (decided by the player): use the list of [task 79](#79-what-is-special-about-this-place), and give the number for each place in the order you propose. If a later place has fewer, say what to move or add
 3. **How hard.** Compare the places that we have with the [simulation](simulation.md): turns to each chapter, losses, wins. Is Pennsylvania the easiest today? Which place should be first?
 4. **The learning tree.** It controls which work a player sees, for each map. What carries over to the next map, so that nobody starts from zero or learns the same twice?
 5. **The story.** [Bring the creek back](campaign.md) is a trial with six missions and its own saves. What of it moves to the map: seasons, choices between two places, "while you were away"? What goes?
@@ -533,3 +534,22 @@ So few species stand out, and they are the right ones. Only about a third of the
 **Watch out**: follow [task 53](#53-fish-passages-where-they-make-sense) on where fish can go. If the gravel helps as much under mud, the answer is no.
 
 **Done when** the four cases are measured, each claim about real rivers has a source that was read, and the player has one question to answer with a recommendation.
+
+## 79. What is special about this place
+
+**Goal.** From the player: a game should begin by showing what is special about this patch. An oyster reef or a spawning bed is not found everywhere. The same for a map, and in the campaign the number of special features grows as the player moves on.
+
+**A special feature** is something to do, or something about the land, that **most places lack**: the dam and the pond, mowing the field, letting light into the wood, the hedges, the reef. Planting, weeds, deer and volunteers are everywhere, so they are not special.
+
+**Build**
+1. **One list** of features: icon, short name, one sentence on what the player does with it, in English and French. Each names the places that have it. Work it out from the rules that a place already has where possible. Otherwise name it in the deck, and let the validator refuse an unknown one
+2. **At the start of a game**, before the first card: "Special here", with one to four icons and names. A tap shows the sentence. It stays easy to find later in the game, and never covers the first move
+3. **On the map**, the same icons in the box of each place, and "New here" on those that the player has not met in a place they began
+4. **For a whole map**, all its features in one line, with how many the player has met, such as "3 of 5"
+5. **In the documents**, a table in `docs/maps.md`: features for each place and each map, in campaign order. The sheets say what a future place would add
+
+**Show only what the game does.** A place in development may list a feature that is not built, marked "planned". Gravel beds wait for [task 78](#78-gravel-beds-for-spawning-fish). A place with nothing special says so in the table, and shows no empty box: that is a finding for the player, not a reason to invent one.
+
+**Watch out**: no rule changes, and nothing new in saves. "Met" comes from the places the player has begun. Icon and name always go together. Use the same icon as the action in the game.
+
+**Done when** a test compares the list with what each place really offers, a new game shows it at 360 px without moving the first cards off the screen, and pictures of a start, a place and a map are in the pull request.
