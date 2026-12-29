@@ -48,7 +48,7 @@ test('restart one region, then the world, without erasing other saves or achieve
   await page.reload();
   await expect(page.getByText(/Rivers reconnected: 0 of 1/)).toBeVisible();
   await link('World').click();
-  await expect(link(/^Eastern Pennsylvania/)).toContainText('0 of 5 places started');
+  await expect(link(/^Eastern Pennsylvania/)).toContainText('0 of 6 places started');
   await link(/^France/).click();
   await button(/Élorn valley/).first().click();
   await expect(page.getByText(/Chapter 1 · Turn 2\b/).first()).toBeVisible();
@@ -59,7 +59,7 @@ test('restart one region, then the world, without erasing other saves or achieve
   await button('Confirm restart').click();
   await page.reload();
   await expect(link(/^France/)).toContainText('0 of 1 place started');
-  await expect(link(/^Eastern Pennsylvania/)).toContainText('0 of 5 places started');
+  await expect(link(/^Eastern Pennsylvania/)).toContainText('0 of 6 places started');
   expect((await saves()).meadow.game).toEqual(before.meadow.game);
   expect((await firsts()).open).toBeTruthy();
 
@@ -113,6 +113,7 @@ test('two Pennsylvania patches, stream and tree survive a world restart by map c
   await expect(tree).toBeVisible();
   await page.evaluate(g => {
     localStorage.setItem('living-patch-game-guide', '{"done":true}');
+    localStorage.setItem('living-patch-preferences', '{"allPlaces":true}');
     localStorage.setItem('living-patch-game-long-v1', JSON.stringify(g));
   }, helper);
   await page.reload();

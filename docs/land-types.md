@@ -1,6 +1,6 @@
 # Types of land, and how one becomes another
 
-One shared list, for the game, the map and the species data. The player asked for it in December 2026. It is a **proposal**: the game still has three separate sets of steps. [Task 52](tasks.md#52-one-land-that-changes) plans how to join them.
+One shared list, for the game, the map and the species data. The player asked for it in December 2026. **The names that places use are in [`vocabulary.ts`](../pack-tools/lib/vocabulary.ts), the one source of names**: `LAND_TYPES`, `WOOD_KINDS` and `LAND_CHANGES`. This page explains them, and holds what has been read about types that no place uses yet. The game still has three separate sets of steps. The [land plan](land-plan.md) says how to join them.
 
 ## Two questions name most land
 
@@ -102,5 +102,17 @@ These are not new game steps. Their evidence is not interchangeable with Pennsyl
 6. **Species keep their own words** (`habitat`, light, wetland rating). The type is worked out from them, never stored with a species
 7. **A place starts as one type** and lists the changes that can happen there. So a tidal marsh never turns into a dry wood
 
-## Where it should live
-In [`vocabulary.ts`](../pack-tools/lib/vocabulary.ts), beside `HABITATS` and `LANDS`: a list of types, each with its two answers, and a list of changes, each with from, to, cause and source. A place in a pack then names its first type and the changes it allows. `growth.ts`, `light.ts` and `water.ts` read from it. This first step must not change any game. Until it is built, this page is the list.
+## Where it lives
+In [`vocabulary.ts`](../pack-tools/lib/vocabulary.ts), beside `HABITATS` and `LANDS`: each type with its answers, and each change with its steps, cause and source. In a pack, each land of a place may say:
+
+| Field | Says | Example, the Meadow |
+|---|---|---|
+| `begins_as` | The type at the usual start | `meadow` |
+| `wood` | What kind of wood it is or becomes | `mixed` |
+| `changes` | What can change it | `grows_up`, `mown_in_part`, `mown` |
+
+`npm run pack:validate` refuses an unknown word, and a change that can never begin there. `npm run map:inspect -- northeast_pa` lists what each place can be. Creek land has no type, as running water is not a step.
+
+**Adding a type or a change**: only when a place uses it and a source supports it. A [test](../app/src/lib/__tests__/landTypes.test.ts) plays games and compares what happens with the list.
+
+[`land.ts`](../app/src/lib/land.ts) names each step of a field and a wood after its type. Water keeps its own steps in `water.ts`. No rule reads the changes yet.

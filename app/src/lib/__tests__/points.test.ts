@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { STEP_POINTS, foodChains, isOver, movesFrom, nameOf, play, scoreOf, seededRandom, startGame, totalOf } from '../game';
-import type { GameState, Move } from '../game';
+import { play, startGame } from '../game';
+import { isOver, nameOf } from '../ground';
+import { STEP_POINTS } from '../numbers';
+import { movesFrom } from '../puzzle';
+import { seededRandom } from '../random';
+import { foodChains, scoreOf, totalOf } from '../score';
+import type { GameState, Move } from '../board';
 import { GUIDE_CHAIN, guideBoard } from '../guide';
 import { chainsOfLoss, couldHaveBeen, explainMove, movesOf, partsOf, pointLines, tipFor } from '../points';
 import { puzzleIn } from '../decks';

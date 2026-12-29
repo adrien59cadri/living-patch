@@ -1,7 +1,10 @@
 import type { Deck } from '../types';
 import type { Opener } from '../../../pack-tools/lib/vocabulary';
-import { LIVING_BANK, THRIVING_AT, bankOf, canHelp, countOf } from './game';
-import type { Board, GameState } from './game';
+import { countOf } from './ground';
+import { LIVING_BANK, THRIVING_AT } from './numbers';
+import { canHelp } from './nursery';
+import { bankOf } from './trouble';
+import type { Board, GameState } from './board';
 
 /*
  * Which places of a map can be played. It begins with one of a few, and what grows there opens the others.
@@ -21,7 +24,6 @@ const WAITS: Record<Opener, { text: string; needed: number; now: (patch: Patch) 
   chapter_2: { text: 'Finish chapter 2', needed: 2, now: patch => (patch.state.long?.chapter ?? 1) - 1 },
   living_bank: { text: `Grow ${LIVING_BANK} kinds of trees or shrubs that hold the bank`, needed: LIVING_BANK, now: ({ board, state }) => bankOf(board, state.patch).length },
   forest_birds: { text: `Have ${FOREST_BIRDS} kinds of forest birds do well, at least ${THRIVING_AT} of each`, needed: FOREST_BIRDS, now: forestBirds },
-  shared_nursery: { text: 'Share a plant nursery with the places next to it', needed: 1, now: ({ state }) => (state.long?.isShared ? 1 : 0) },
 };
 export const waitText = (what: Opener) => WAITS[what].text;
 /** How far a patch is with it. Without a patch, not begun */

@@ -3,7 +3,10 @@ import { buildIndexes } from '../../data';
 import { basePack, francePack, coastPack } from '../../test/realData';
 import { longGameIn, puzzleIn, wildGameIn } from '../decks';
 import { debugLogOf, shortLogOf } from '../debugLog';
-import { canDo, forecastWater, play, priceOf, replay, startGame, type Move } from '../game';
+import type { Move } from '../board';
+import { play, replay, startGame } from '../game';
+import { canDo, priceOf } from '../prices';
+import { forecastWater } from '../trouble';
 import { replayGame } from '../replayGame';
 import { initialStore, prepareDam, profiles, skyAt, waterStep, work } from '../waterBudget';
 

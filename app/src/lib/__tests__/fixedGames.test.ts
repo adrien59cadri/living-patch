@@ -7,8 +7,12 @@ import { basePack, francePack } from '../../test/realData';
 import { shortCodeIn } from '../debugLog';
 import { longGameIn, puzzleIn, wildGameIn } from '../decks';
 import { goalsNow } from '../chapters';
-import { canDo, nearbyOf, play, priceOf, RAISE_SCARCEST, scoreOf, startGame } from '../game';
-import type { Board, GameState, Goal, Move } from '../game';
+import { play, startGame } from '../game';
+import { nearbyOf } from '../needs';
+import { RAISE_SCARCEST } from '../numbers';
+import { canDo, priceOf } from '../prices';
+import { scoreOf } from '../score';
+import type { Board, GameState, Goal, Move } from '../board';
 import { LEVEL_IDS } from '../level';
 import fixed from './fixedGames.json';
 
@@ -105,7 +109,8 @@ it('replays fixed games one turn at a time', () => {
     if (update) game.turns = turns;
     else if (turns.length !== game.turns.length) fail('turn count changed');
   }
-  for (const deck of decks) for (const mode of ['day', 'long', 'wild']) expect(covered).toContain(deck.id + '/' + mode);
+  // A place with the life of another is only on the map
+  for (const deck of decks) for (const mode of deck.life_of ? ['wild'] : ['day', 'long', 'wild']) expect(covered).toContain(deck.id + '/' + mode);
   for (const deck of decks) for (const { land } of deck.lands) for (const mode of ['long', 'wild']) expect(lands).toContain(land + '/' + mode);
   expect(slow && steppedBack).toBe(true);
   expect(levels).toEqual(new Set(LEVEL_IDS));

@@ -1,13 +1,17 @@
 import { fieldJob } from './setbacks';
-import { GROWTH } from './growth';
-import { GIRDLED_FALLS_AFTER, LIGHT, TREES_CUT } from './light';
-import {
-  DAM_HOLDS, HOLES_HOLD, hurtByMowing, treeToCut, isWet,
-  COVER_POINTS, HELD_BONUS, HUNT_KEEPS, NURSERY_GROWS, RAISE_SCARCEST, WALL_TURNS, KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, STEP_POINTS, THREATENED_BONUS, THRIVING_AT, THRIVING_BONUS, WISH_BONUS,
-  appetiteOf, countOf, foodChains, incomeOf, isOver, isThreatened, isThriving, linksOf, nameOf, pillarsOf, play, scoreOf, setbackOf, startGame, unlockedBy, wishOf, STOCK_PLANTS } from './game';
+import { GIRDLED_FALLS_AFTER, GROWTH, LIGHT, TREES_CUT } from './land';
+import { play, startGame } from './game';
+import { isWet, countOf, isOver, isThreatened, nameOf } from './ground';
+import { HUNT_KEEPS, appetiteOf } from './herd';
+import { hurtByMowing, treeToCut } from './landSteps';
+import { unlockedBy } from './needs';
+import { DAM_HOLDS, HOLES_HOLD, COVER_POINTS, HELD_BONUS, NURSERY_GROWS, RAISE_SCARCEST, WALL_TURNS, KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, STEP_POINTS, THREATENED_BONUS, THRIVING_AT, THRIVING_BONUS, WISH_BONUS, STOCK_PLANTS } from './numbers';
+import { incomeOf } from './prices';
+import { foodChains, isThriving, linksOf, pillarsOf, scoreOf, wishOf } from './score';
+import { setbackOf } from './trouble';
 import { headlinesOf } from './headlines';
 import type { Headline } from './headlines';
-import type { Board, GameState, Goal, Link, Loss, Move, Score } from './game';
+import type { Board, GameState, Goal, Link, Loss, Move, Score } from './board';
 
 /**
  * Says where points come from. The lines of a turn always add up to the change in the score.

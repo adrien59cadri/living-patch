@@ -17,8 +17,8 @@ npm run dev  # http://localhost:5173
 - **`PLAN.md`**: Architecture and implementation plan
 - **`TODO.md`**: Task checklist (current progress)
 - **`MEMORY.md`**: Dev notes and conventions
-- **`.copilot-instructions.md`**: GitHub Copilot context
-- **`.claude.md`**: Claude-specific guidance
+- **`app-instructions.md`**: context for the app
+- **`assistant-instructions.md`**: guidance for assistants
 - **`app/src/`**: React application code
 - **`livingpatch-mvp-dataset.json`**: Original dataset file (also copied to `app/src/data/dataset.json`)
 - **`livingpatch-product-definition.md`**: Full product spec

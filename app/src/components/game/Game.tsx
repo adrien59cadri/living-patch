@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { BOX_COST, FENCE_COST, SEED_COST, canDo, chainSteps, isOver, nameOf, priceOf, totalOf } from '../../lib/game';
-import type { Board, GameState, Goal, Move } from '../../lib/game';
+import { isOver, nameOf } from '../../lib/ground';
+import { BOX_COST, FENCE_COST, SEED_COST } from '../../lib/numbers';
+import { canDo, priceOf } from '../../lib/prices';
+import { chainSteps, totalOf } from '../../lib/score';
+import type { Board, GameState, Goal, Move } from '../../lib/board';
 import { Link } from 'react-router-dom';
 import { builtLadders, corridorOf, madeCorridors, openedStreams, playedPlaces, readLearned, saveLearned } from '../../lib/gameStorage';
 import type { Mode } from '../../lib/gameStorage';
@@ -12,6 +15,8 @@ import type { FirstId } from '../../lib/recordStore';
 import type { Deck } from '../../types';
 import { ACTION_STYLE } from './actionStyle';
 import { AboutSheet } from './AboutSheet';
+import { Special } from './Special';
+import { featuresOfBoard } from '../../lib/features';
 import { debugLogOf, shortLogOf } from '../../lib/debugLog';
 import { CopyLog } from './CopyLog';
 import { ChapterGoals } from './ChapterGoals';
@@ -184,8 +189,13 @@ export function Game({ replay, region, board, goal, shelf, place, mode, connecte
     shelf.save([]);
   };
 
+  // What makes this land special comes first. Once the game is under way it makes room, and stays further down
+  const isFresh = line.moves.length === 0;
+  const special = board.isLong && <Special title="Special here" features={featuresOfBoard(board)} />;
+
   return (
     <div ref={top} className={`scroll-mt-[49px] space-y-3 ${started ? 'min-h-[calc(100dvh-49px)]' : ''}`}>
+      {isFresh && special}
       <ScoreBar water={water} board={board} state={state} goal={goal} total={total} best={best} gain={last?.gain ?? null} />
       {over && mission?.isDone(state) && !watching && mission.end(state)}
       {over && state.long && !mission?.isDone(state) && !watching && <ChapterEnd board={board} state={state} justFinished={last !== null} onGoOn={() => move({ type: 'goOn' })} connected={connected.map(d => d.name)} />}
@@ -262,6 +272,8 @@ export function Game({ replay, region, board, goal, shelf, place, mode, connecte
           )}
         </div>
       ) : <p className="text-sm text-stone-600">Tap a species to see its links{!over && !watching && ', or to fence a plant'}.</p>}
+
+      {!isFresh && special}
 
       {/* A finished daily game has its log in the result. A long game has nowhere else to find it */}
       {!(over && goal) && !watching && records.length > 0 && (

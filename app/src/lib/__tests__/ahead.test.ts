@@ -4,8 +4,13 @@ import { basePack } from '../../test/realData';
 import { couldCome, handOrder } from '../ahead';
 import { codeIn, debugLogOf, shortCodeIn, shortLogOf } from '../debugLog';
 import { longGameIn } from '../decks';
-import { RAISE_SCARCEST, canDo, canLive, countOf, play, raisable, raisedNext, startGame } from '../game';
-import type { Move } from '../game';
+import { play, startGame } from '../game';
+import { countOf } from '../ground';
+import { canLive } from '../needs';
+import { RAISE_SCARCEST } from '../numbers';
+import { raisable, raisedNext } from '../nursery';
+import { canDo } from '../prices';
+import type { Move } from '../board';
 
 const { species, symbiosis, decks } = buildIndexes([basePack]);
 const boards = decks.map(deck => longGameIn(deck, species, symbiosis, 'ahead')!);

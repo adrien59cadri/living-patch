@@ -4,7 +4,7 @@ import { dirname, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 // Only inspect prose. Keep inline code in headings because GitHub includes its text.
-function linesOf(file) {
+export function linesOf(file) {
   let fence;
   return readFileSync(file, 'utf8').split(/\r?\n/).map(line => {
     const mark = /^ {0,3}(`{3,}|~{3,})/.exec(line)?.[1];
@@ -17,7 +17,7 @@ function linesOf(file) {
   });
 }
 
-function headings(lines) {
+export function headings(lines) {
   const seen = new Set();
   for (const line of lines) {
     const title = /^ {0,3}#{1,6}\s+(.+)$/.exec(line)?.[1];

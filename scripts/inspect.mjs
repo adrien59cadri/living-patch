@@ -2,9 +2,10 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { bundlePack } from '../pack-tools/lib/bundle.ts';
+import { reachableTypes } from '../pack-tools/lib/vocabulary.ts';
 import { buildIndexes } from '../app/src/data/index.ts';
 import { speciesIn } from '../app/src/lib/decks.ts';
-import { deckWeb } from '../app/src/lib/game.ts';
+import { deckWeb } from '../app/src/lib/deal.ts';
 
 const read = file => JSON.parse(readFileSync('pack-tools/' + file, 'utf8'));
 const { taxa } = read('taxa.json');
@@ -57,7 +58,7 @@ function deckReport() {
 function mapReport() {
   const local = decks.filter(d => d.region === query);
   if (!published.some(p => p.guides.some(g => g.region === query))) return null;
-  const places = local.map(d => ({ id: d.id, species: d.species.length, lands: d.lands, starts: d.starts?.map(s => s.id) }));
+  const places = local.map(d => ({ id: d.id, species: d.species.length, lands: d.lands.map(l => ({ ...l, ...(l.begins_as && { can_be: [...reachableTypes(l.begins_as, l.changes ?? [])] }) })), starts: d.starts?.map(s => s.id) }));
   const overlap = local.flatMap((d, i) => local.slice(i + 1).map(other => {
     const shared = d.species.filter(id => other.species.includes(id));
     return { between: [d.id, other.id], shared: shared.length, ...(verbose && { ids: shared }) };

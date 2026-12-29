@@ -2,8 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { buildIndexes } from '../../data';
 import { basePack, francePack } from '../../test/realData';
 import { longGameIn, puzzleIn } from '../decks';
-import { breedsAt, canDo, costOf, isOver, lostNext, play, startGame, starsFor, totalOf } from '../game';
-import type { Board, GameState } from '../game';
+import { lostNext, play, startGame } from '../game';
+import { isOver } from '../ground';
+import { breedsAt } from '../herd';
+import { canDo, costOf } from '../prices';
+import { starsFor } from '../puzzle';
+import { totalOf } from '../score';
+import type { Board, GameState } from '../board';
 
 const { species, symbiosis, decks } = buildIndexes([basePack, francePack]);
 const DAYS = ['2027-03-02', '2027-03-05', '2027-03-08', '2027-03-11', '2027-03-14', '2027-03-17'];

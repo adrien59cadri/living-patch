@@ -1,5 +1,6 @@
-import type { Board, GameState, Goal } from '../../lib/game';
-import { isOver, scoreOf } from '../../lib/game';
+import type { Board, GameState, Goal } from '../../lib/board';
+import { isOver } from '../../lib/ground';
+import { scoreOf } from '../../lib/score';
 import { partsOf } from '../../lib/points';
 import type { MoveRecord, PointLine } from '../../lib/points';
 

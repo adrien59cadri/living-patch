@@ -1,6 +1,8 @@
 /** The simple players of the audits. They look only at what the screen shows */
-import { canAdd, costOf, linksOf, priceOf, unlockedBy } from '../../src/lib/game';
-import type { Board, GameState, Move } from '../../src/lib/game';
+import { unlockedBy } from '../../src/lib/needs';
+import { canAdd, costOf, priceOf } from '../../src/lib/prices';
+import { linksOf } from '../../src/lib/score';
+import type { Board, GameState, Move } from '../../src/lib/board';
 
 export const end: Move = { type: 'end' };
 export type Policy = 'cards' | 'care' | 'noVolunteers' | 'noHunt' | 'randomCare';

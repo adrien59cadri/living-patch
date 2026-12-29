@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { Photo } from './Photo';
 import { goalsNow } from '../../lib/chapters';
-import { chainSteps, linksOf, nameOf, scoreOf } from '../../lib/game';
-import type { Board, GameState } from '../../lib/game';
+import { nameOf } from '../../lib/ground';
+import { chainSteps, linksOf, scoreOf } from '../../lib/score';
+import type { Board, GameState } from '../../lib/board';
 import { listed } from '../../lib/points';
 
 interface Props {

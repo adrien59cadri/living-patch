@@ -6,8 +6,8 @@ One page for all map ideas, so that each region gets a whole map with real choic
 
 ## What makes a good map
 
-1. **One place, one land, one start.** Another condition is another place ([task 48](tasks.md#48-one-place-one-starting-point))
-2. **Each place asks one thing that no other place asks**
+1. **One place, one land, one start.** Another condition is another place, if it plays differently enough ([plan](world-plan.md#1-places))
+2. **Each place asks one thing that no other place asks, and is fixed its own way** (decided by the player). The same volunteers must not solve every place ([ideas](world-plan.md#9-different-ways-to-fix-a-place))
 3. **More places than you need.** About ten on a map, with its goal reached after about six. So the player chooses
 4. **Helping one neighbor means not helping another yet** ([task 55](tasks.md#55-a-map-with-real-choices))
 5. **The land can become something else**, and more than one end is good. Each place lists its possible changes from the [types of land](land-types.md)
@@ -15,23 +15,73 @@ One page for all map ideas, so that each region gets a whole map with real choic
 7. **The first place is short.** Later ones start with more life, thanks to their neighbors
 8. **A place without a source for its main rule stays an idea**
 
+## One map after another
+
+The player's decision (December 2026): **the world map is the campaign.** Maps open one after another. The first is the easiest, and each later one adds new actions and new kinds of places. [Task 74](tasks.md#74-the-world-map-as-the-campaign) works it out. A draft of the order:
+
+| | Map | New for the player | Playable now |
+|---|---|---|---|
+| 1 | Pennsylvania | The basics: planting, weeds, deer, water, light | Six places |
+| 2 | French Atlantic | Hedges, tides, holding water at the right time, grazing | One, in development |
+| 3 | The coast | Building the ground itself, salt, fire | One, in development |
+| 4 | The rest of France | Floods that help, old forests, a short summer | None |
+| 5 | A salmon river | Reaches that open one by one, and the sea | None |
+
+- **More special features as you go** (decided by the player). A special feature is something most places lack, such as a dam, a reef or a spawning bed. A game begins by showing those of its place, and a map shows all of its own. Early places have one or two, later ones more (table below)
+- **Special features today** ([features.ts](../app/src/lib/features.ts) works them out from the rules of each place)
+
+  | Map | Place | In the game | Planned |
+  |---|---|---|---|
+  | Pennsylvania | Meadow | 🌾 Growing field | It can become a wood |
+  | | Beaver pond | 🦫 Beaver dam | |
+  | | Backyard wood | 🌤️ Light in the wood | |
+  | | Lower Pennypack | 🐟 Blocked stream, 🌊 Floods | Gravel beds |
+  | | Upper Pennypack | 🦌 Too many deer | |
+  | | Tinicum Marsh | 🌙 Tides, 🌊 Floods | |
+  | | Worn-out farm field | | Bare soil to cover |
+  | French Atlantic | Élorn valley | 🌿 Hedges, 🟤 Clean gravel | Gravel beds |
+  | The coast | Oyster reef | 🦪 Oyster reef, 🌙 Tides | |
+
+  So Pennsylvania has seven, one or two a place. **Not growing yet**: the later places also have two. Each later place needs a third, or it brings nothing more than the first map
+- **Always open**: single patches, daily patches and Practice, in every region. A place that someone began stays open
+- **A map is locked only when it is worth the wait**: three or four finished places. Until then, nothing locks
+
+### One map, one watershed
+
+An idea of the player (December 2026): **draw each map around one river**, from its springs to the sea. Water, fish and mud then join the places by themselves, and what you do upstream shows downstream. How today's ideas would fall:
+
+| Watershed | Places, from the springs down | What changes |
+|---|---|---|
+| Delaware | Mountain brook, Beaver pond, Upper and Lower Pennypack, Mussel river, Tinicum Marsh, with the Meadow and the woods beside them | Nothing. This is the first map |
+| Hudson and New York Harbor | Oyster reef, clam bay, brackish marsh | The Pine Barrens leave this map |
+| Pine Barrens | A site on Rancocas Creek, or one on the coast side | The creek is the only large watershed there that [runs west into the Delaware](https://pinelandsalliance.org/?p=93). A site on it could join the first map |
+| Élorn | Élorn valley | One place so far. It needs more reaches |
+| Loire | Loire and Cher, Sologne, Tronçais | Same as the draft below |
+| Rhône | Écrins, Vercors, Chartreuse, then the **Camargue** | The mountains get a river and a sea |
+| Leyre | Les Landes (Sore), then Arcachon | Sore lies on the Petite Leyre, and the Leyre [ends in the bay](https://en.wikipedia.org/wiki/Eyre_(river)). Two places that are really joined |
+| Adour | Marshes of the Adour | One place so far |
+| Small Basque rivers | Basque Country | Its rivers [reach the sea by themselves](https://www.gesteau.fr/sites/default/files/gesteau/content_files/document/pagd-sage-cotiers_basques_v8.pdf), between the Adour and the Bidassoa |
+| Savannah | To be found upstream, then **Tybee Island** at its mouth | A new region, with no species list yet |
+| Klamath | Five reaches | As in the draft below |
+
+Rows without a link are common geography, not checked against a source yet. For Tronçais, Chartreuse and Écrins a first search found no clear answer. A place that no river joins, such as spoil heaps, can lie beside the map or stay out.
+
 ## 1. From the mountains to the marsh
 
-The Delaware basin in eastern Pennsylvania. Five places are built. Details in [places](places.md).
+The Delaware basin in eastern Pennsylvania. Six places are built. Details in [places](places.md).
 
 ```mermaid
 flowchart TD
-  dam[After the dam broke] -.-|alternative start| pond[Beaver pond]
-  pond -.-|unverified| creek[Pennypack, the creek]
+  pond[Beaver pond] -.-|unverified| creek[Lower Pennypack, the creek]
   brook[Mountain brook] --> lehigh((Lehigh))
   lehigh --> delaware((Delaware))
   creek --> delaware
   mussel[Mussel river] --> delaware
   delaware <-->|Darby Creek and tide| tinicum[Tinicum Marsh]
-  field[Overgrown field] -.-|alternative condition| meadow[Meadow]
+  farm[Worn-out farm field] -.-|can become| meadow[Meadow]
   meadow -.-|unverified| wood[Backyard wood]
-  wood -.-|unverified| deer[Pennypack, the woods]
-  deer -.-|unverified| creek
+  wood -.-|unverified| deer[Upper Pennypack, the woods]
+  deer -->|Pennypack Creek| creek
 ```
 
 Arrows follow water, not observed fish journeys. The Lehigh and Delaware join the creeks and are not places to play. Dotted lines are alternative conditions or proposed connections, **not evidenced animal travel**. Our Beaver pond is a made-up spot. See the [place sheets](sheets/pennsylvania.md) for what was observed and what was not found.
@@ -39,17 +89,18 @@ Arrows follow water, not observed fish journeys. The Lehigh and Delaware join th
 | Place | Land at the start | What it can become | The choice it asks | State |
 |---|---|---|---|---|
 | Beaver pond | Pond | Marsh, wet meadow | Feed the beavers, or mend the dam yourself | Built |
-| After the dam broke | Wet meadow | Pond again, or thicket and wet woods | Bring the water back, or let it grow up | A start today |
+| After the dam broke | Wet meadow | Pond again, or thicket and wet woods | Bring the water back, or let it grow up | Stays in single patches |
 | Meadow | Meadow | Thicket, young woods | How much to mow, and when | Built |
-| Overgrown field | Thicket | Meadow, or young woods | Open it again, or help the wood along | A start today |
+| Overgrown field | Thicket | Meadow, or young woods | Open it again, or help the wood along | Stays in single patches |
+| Worn-out farm field | Bare soil | Meadow, thicket or a wood | Cover the soil, sow at once, or let it come | [In research](land-plan.md#5-bare-ground-the-worn-out-farm-field), the hardest here |
 | Backyard wood | Shady woods | Sunny gaps | Where to let light in before the weeds | Built |
-| Pennypack, the woods | Shady woods with too many deer | Woods with young trees, or bare ground | Deer first, or planting first | A start today |
-| Pennypack, the creek | Creek after a flood | Living banks | Hold the bank quickly, or plant what lasts | A start today |
+| Upper Pennypack, the woods | Shady woods with too many deer | Woods with young trees, or bare ground | Deer first, or planting first | Built |
+| Lower Pennypack, the creek | Creek after a flood | Living banks | Hold the bank quickly, or plant what lasts | Built |
 | Mountain brook | Shady wood with a cold stream | Warmer and more open if the hemlocks die | Shade first, or the way for fish first | Idea |
 | Mussel river | River | Clearer water with plants | Fish first, as they carry the young mussels | [Researched](knowledge/mussel-river.md): not yet for a deck |
 | Tinicum Marsh | Freshwater tidal marsh | Open water, or reed | Reed out, or room for water birds | Built |
 
-A mown lawn, a pond choked with reeds and the Pennypack meadow may be too close to others. Task 48 decides.
+The broken dam and the overgrown field are no places of their own, as the player wants fewer near copies: they are 89% the pond and 96% the Meadow ([world plan](world-plan.md#1-places)).
 
 **Goals that pull apart**: the most kinds of species, a way for eels from the marsh to the brook, or the fewest turns.
 
@@ -66,15 +117,19 @@ New York Harbor and the Pine Barrens are not in the Delaware creeks above, so th
 | Pine Barrens | Pine woods on sand | Oak woods, or open pine | How often to burn | Fire not researched yet |
 | Cedar swamp | Wet woods | Marsh, if salt comes in | To be found | Idea |
 
+**Tybee Island, Georgia** (idea of the player). A beach and its dunes, at the mouth of the Savannah. About 93,000 native plants went in there, 77,000 of them sea oats ([NOAA](https://coast.noaa.gov/states/stories/tybee-island.html)). The question could be how to catch sand before the next storm. We have no list of species for Georgia.
+
 ## 3. France
 
-Eleven places in [places in France](places-france.md). They lie too far apart for one map with real links. The draft groups them into three lines; the journeys still need evidence.
+Eleven places in [places in France](places-france.md), and the Camargue below. They lie too far apart for one map with real links. The draft groups them into three lines; the journeys still need evidence.
 
 | Line | Places | What joins them | What is new |
 |---|---|---|---|
 | **The Atlantic** | Élorn valley (in development), Arcachon, Les Landes, marshes of the Adour, Basque Country | Eels use the Élorn and the wider Certes–Graveyron estate, not a proven journey between them. Élorn and Adour are separate basins; the Lanton reaches Arcachon Bay. See the [research](sheets/france-atlantic.md#connections-and-outstanding-work) | Hedges, tides, one kind of tree everywhere, water let back in, grazing |
 | **The Loire** | Loire and Cher, Sologne, Tronçais | The river, then beavers and otters | Sandbanks that need floods, ponds that close in, old oaks |
 | **The mountains** | Chartreuse, Vercors, Écrins | Animals that move up and down, and vultures | Dead wood, a young forest without holes, a short summer |
+
+**The Camargue** (idea of the player) would end the Rhône. Since 2011 the old salt ponds of Salin-de-Giraud are no longer pumped full of seawater, and the wall along the sea is left to give way. Salt marsh and water plants came back, while some neighbors struggled to accept it ([Climate-ADAPT](https://climate-adapt.eea.europa.eu/en/metadata/case-studies/adaptive-restoration-of-the-former-saltworks-in-camargue-southern-france)). The question it asks: hold the line, or let the sea in?
 
 Nord–Pas-de-Calais stands alone. Its bare spoil heaps are the best place to show **bare ground becoming a meadow**, which no other place does.
 
@@ -93,7 +148,9 @@ One river from the sea to its springs. See [the Klamath research](knowledge/salm
 
 ## Place sheet
 
-Fill this in for each place, in one page per region: `docs/sheets/<region>.md`. Short words, a source for each fact, and "not found" where there is none.
+Fill this in for each place, in one page per region: `docs/sheets/<region>.md`. Short words, a source for each fact, and "not found" where there is none. Before it is ready, go through the [sheet review](../.claude/skills/sheet-review/SKILL.md).
+
+**Show it in the app too.** The same pull request puts the place on the map of its region, in `planned` of the pack, or on its deck: `research` with `step` (`started`, or `done` with a link to the sheet) and `says`, the verdict in one or two plain sentences. In French as well for France. A region without a map yet waits for [task 74](tasks.md#74-the-world-map-as-the-campaign).
 
 | | |
 |---|---|
@@ -111,7 +168,7 @@ Fill this in for each place, in one page per region: `docs/sheets/<region>.md`. 
 
 Nobody builds on these before an answer.
 
-| | Question | Claude recommends |
+| | Question | Recommended |
 |---|---|---|
 | 1 | Finish a map after about six of ten places, or only after all? | Six. Then the order is a choice, and the rest is a bonus |
 | 2 | One gift per finished chapter, to one neighbor? | Yes |
@@ -125,3 +182,4 @@ Nobody builds on these before an answer.
 | 10 | An optional summary when the plants run out? | Yes |
 | 11 | Is the reef's first chapter calm or boring? | Only the player can say |
 | 12 | The Florida draft has 206 species and no links. Keep it? | Leave it out of the work until a map needs it |
+| 13 | One map for each watershed? Then the three lines of France become the Loire, the Rhône and the Atlantic coast | Yes, for new maps. Pennsylvania already is one |

@@ -2,8 +2,9 @@ import { VALLEY } from './stepBack';
 import { plainSeed } from './pondWeather';
 import type { Deck, Species, Start, Symbiosis } from '../types';
 import { LONG_RULES, playable } from './rules';
-import { buildBoard, buildPuzzle, deckWeb } from './game';
-import type { Board, Help, Puzzle } from './game';
+import { buildBoard, deckWeb } from './deal';
+import { buildPuzzle } from './puzzle';
+import type { Board, Help, Puzzle } from './board';
 import { regionsOf, viewInRegion } from './occurrences';
 
 /*

@@ -1,10 +1,10 @@
-# LivingPatch — Claude Instructions
+# LivingPatch — Assistant instructions
 
 **Start here**: Read `context.md` first (2 min quick reference). Then use this file for detailed task guidance.
 
 Also see:
 - `.instructions.md` — Full dev guide with "How To..." section
-- `.copilot-instructions.md` — Tech stack, data model, project structure
+- `app-instructions.md` — Tech stack, data model, project structure
 - `MEMORY.md` — Conventions, past decisions, key facts
 - `PLAN.md` — Architecture and phases
 

@@ -1,18 +1,13 @@
 import { ADDS_A_TURN, GROWS_OTHER, GROWS_SHRUB, GROWS_TREE } from '../lib/slow';
-import { CROWNS_CLOSE_AFTER, GIRDLED_FALLS_AFTER, TREES_CUT } from '../lib/light';
+import { CLOSES_EVERY, CROWNS_CLOSE_AFTER, DAILY_CLOSES_EVERY, GIRDLED_FALLS_AFTER, TREES_CUT, VOLES_HOLD } from '../lib/land';
 import { LEVELS, LEVEL_IDS } from '../lib/level';
 import type { ReactNode } from 'react';
 import { HANDS_OFF, STILL_HERE } from '../lib/chapters';
 import { Link } from 'react-router-dom';
-import { AT_RISK_ROOM, VARIED_DIET,
-  AWAY_COST, BITE, COMES_AT, COMES_AT_AWAY, COME_AT_ONCE, COST_PER_STEP, COVER_POINTS, CULL_COST, CULL_SIZE, DECK_SIZE, DRIVES_PEST_OUT, EATERS_PER_MEAL, EFFORT_PER_TURN, FENCE_COST, FOOD_EACH,
-  HEDGE_KINDS, HELD_BONUS, HERD_EATS, HUNT_COST, HUNT_KEEPS, KEYSTONE_LINKS, LADDER_COST, LASTING_COST, LIVING_BANK, MIX_KINDS, LONG_DECK_SIZE, LONG_INVADER_EVERY, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, BOX_COST, BEAVERS_DAM, MOST_SEEDS, MOW_COST, MOW_PART_COST, MOW_PLAN_COST, GIRDLE_COST, FELL_COST, GAP_PLAN_COST, OPEN_COST, CORRIDOR_COST, SHARE_COST, STOCK_PLANTS, SEED_COST, DAM_COST, ROOM_TOO_WET, HOLES_HOLD, CHAPTER_POND_COST, CREW_COST, DEER_FENCE_COST, NURSERY_COST, NURSERY_GROWS, NEW_WISH_COST, MIN_CHOICES, MOST_COVER, NEARBY, NEW_ANIMALS, NEW_PLANTS,
-  PILLAR_BONUS, PILLAR_LINKS, PROTECT_COST, REGROWS_AFTER, ROOM, ROOM_AWAY, ROW_SIZE, RUNAWAY_AT, RUNAWAY_BITE, STARTING_EFFORT, STEP_POINTS, SWAP_COST, THREATENED_BONUS, THRIVING_AT,
-  THRIVING_BONUS, TURNS, VOLUNTEER_COST, WALL_COST, WALL_TURNS, WILD_EFFORT_PER_TURN, WISH_BONUS,
-} from '../lib/game';
+import { BITE, CULL_SIZE, HERD_EATS, HUNT_KEEPS } from '../lib/herd';
+import { AT_RISK_ROOM, VARIED_DIET, AWAY_COST, COMES_AT, COMES_AT_AWAY, COME_AT_ONCE, COST_PER_STEP, COVER_POINTS, CULL_COST, DECK_SIZE, DRIVES_PEST_OUT, EATERS_PER_MEAL, EFFORT_PER_TURN, FENCE_COST, FOOD_EACH, HEDGE_KINDS, HELD_BONUS, HUNT_COST, KEYSTONE_LINKS, LADDER_COST, LASTING_COST, LIVING_BANK, MIX_KINDS, LONG_DECK_SIZE, LONG_INVADER_EVERY, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, BOX_COST, BEAVERS_DAM, MOST_SEEDS, MOW_COST, MOW_PART_COST, MOW_PLAN_COST, GIRDLE_COST, FELL_COST, GAP_PLAN_COST, OPEN_COST, CORRIDOR_COST, SHARE_COST, STOCK_PLANTS, SEED_COST, DAM_COST, ROOM_TOO_WET, HOLES_HOLD, CHAPTER_POND_COST, CREW_COST, DEER_FENCE_COST, NURSERY_COST, NURSERY_GROWS, NEW_WISH_COST, MIN_CHOICES, MOST_COVER, NEARBY, NEW_ANIMALS, NEW_PLANTS, PILLAR_BONUS, PILLAR_LINKS, PROTECT_COST, REGROWS_AFTER, ROOM, ROOM_AWAY, ROW_SIZE, RUNAWAY_AT, RUNAWAY_BITE, STARTING_EFFORT, STEP_POINTS, SWAP_COST, THREATENED_BONUS, THRIVING_AT, THRIVING_BONUS, TURNS, VOLUNTEER_COST, WALL_COST, WALL_TURNS, WILD_EFFORT_PER_TURN, WISH_BONUS } from '../lib/numbers';
 import { SETBACKS } from '../lib/setbacks';
 import { MOST_COMING_WILD, MOST_STOCK, MOST_WALKING } from '../lib/patches';
-import { CLOSES_EVERY, DAILY_CLOSES_EVERY, VOLES_HOLD } from '../lib/growth';
 import { LESSONS } from '../lib/lessons';
 import type { LessonId } from '../lib/lessons';
 import { Crumbs } from '../components/game/Crumbs';
@@ -103,7 +98,7 @@ export default function HowToPlayPage() {
           </p>
           <List>
             <li><strong>Chapter 1, Take root:</strong> plants, and the first animals. Give animals a second food or home, so that losing one species does not cost you another.</li>
-            <li><strong>Chapter 2</strong> is about what troubles the place. In the Pennypack Creek valley it depends on the land you were dealt: hold the banks of the creek, fill the floor of the woods that deer ate bare, or keep invaders out of the meadow. In Tinicum and at the Beaver pond it is about hunters, in the Meadow about keeping it open, in the Backyard wood about letting light in, and in the Élorn valley about joining up the hedges.</li>
+            <li><strong>Chapter 2</strong> is about what troubles the place. In Lower Pennypack you hold the banks of the creek, and in Upper Pennypack you fill the floor that deer ate bare. A long game in the Pennypack Creek valley can also be about woods that deer ate bare, or about keeping invaders out of a meadow. In Tinicum and at the Beaver pond it is about hunters, in the Meadow about keeping it open, in the Backyard wood about letting light in, and in the Élorn valley about joining up the hedges.</li>
             <li><strong>Chapter 3, Make it whole:</strong> hunters from the top of the food chain, many pillars, and a setback that costs no animal though you paid nothing to stop it.</li>
             <li><strong>Chapter 4, Let it go:</strong> set up what works without you, then only end turns, {HANDS_OFF} in a row. Train volunteers to handle weeds. Where there is a herd, arrange a yearly hunt or put up a deer fence too. At least {Math.round(STILL_HERE * 100)}% as many species have to be here as when the chapter began.</li>
             <li><strong>After that</strong> the land is yours to shape.</li>
@@ -147,7 +142,7 @@ export default function HowToPlayPage() {
             That is enough for the two that come, not for young: those take {(NEW_ANIMALS + 1) * FOOD_EACH}. “Settling in” shows who is here but raises none yet. You
             gain {WILD_EFFORT_PER_TURN} effort a turn, as animals cost nothing. After a turn in which nobody came, one that can't come makes way for one that can. You can also
             look for other animals yourself, for {SWAP_COST} effort. It has the same four chapters as the long game, but you can arrange a yearly hunt from the start.
-            Open <Link to="/play/world" className="text-emerald-700 underline">World</Link>, choose a region, then tap a place to play. A map begins with one of a few places. Finish chapter 1 there, and the other places to begin with open. Places marked 🔒 wait for something that grows elsewhere, such as trees that hold the bank: tap one to see what. An opened place stays open until you restart the map, and Settings can open them all. Restart this map clears only that region’s Let them come patches, connections and lessons. Restart the world clears them across all regions, including disabled maps. Both keep Long games, daily games, campaigns, achievements and your Life List.
+            Open <Link to="/play/world" className="text-emerald-700 underline">World</Link>, choose a region, then tap a place to play. A map begins with a choice, in Pennsylvania between the Beaver pond and the Backyard wood. Finish chapter 1 in one, and the other opens. What you do next opens more. Places marked 🔒 wait for something that grows elsewhere, such as trees that hold the bank: tap one to see what. An opened place stays open until you restart the map, and Settings can open them all. Restart this map clears only that region’s Let them come patches, connections and lessons. Restart the world clears them across all regions, including disabled maps. Both keep Long games, daily games, campaigns, achievements and your Life List.
           </p>
           <p>
             <strong>Work for the whole map.</strong> Some places, marked 🔑 on the map, lie on a blocked stream. Past its first chapter, a patch there can take the barrier out for {OPEN_COST} effort. A fish ladder costs {LADDER_COST}, but only a few kinds climb it, and the rest still can’t pass. Fish then come by themselves in

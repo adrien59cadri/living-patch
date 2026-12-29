@@ -12,7 +12,7 @@ export const HERD_EATS = [3, 5] as const;
 /** Deer breed in proportion to their number: there is one more each time the births add up to this */
 export const HERD_BREEDS_AT = 4;
 /** A daily patch is meant to be casual: its deer breed slower, so there is time to notice them */
-export const DAILY_HERD_BREEDS_AT = 12;
+const DAILY_HERD_BREEDS_AT = 12;
 export const breedsAt = ({ isCalm, deerBreedAt = 1, grazing }: Growth) =>
   (isCalm ? grazing?.daily_births ?? DAILY_HERD_BREEDS_AT : grazing?.births ?? HERD_BREEDS_AT) * deerBreedAt;
 export const capacityOf = (board: Grazing) => board.grazing?.capacity ?? MOST_DEER;

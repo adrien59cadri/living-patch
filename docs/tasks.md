@@ -5,50 +5,65 @@ Self-contained work that any agent or person can take. The shared rules are in [
 **How to take one**
 1. Pull `main`. Check open pull requests, including drafts, and take the first unclaimed **Open** task in order, or the one requested.
 2. Open one draft pull request per task with the task number in its title (for example, `Task 12 — UK research`). That draft is the claim and stays claimed through review.
-3. Leave the task table unchanged in the task pull request. Claude marks the task **Done** with the pull request number after merging.
+3. Leave the task table unchanged in the task pull request. The reviewer marks the task **Done** with the pull request number after merging.
 4. Bring in changes from `main`, fix conflicts and failing checks, and say what you checked and what remains to decide. Mark the pull request ready and continue without waiting for review.
 
-**Working without the player.** The player talks to Claude only, so never wait for an answer in a chat box.
-1. **A question** goes under "Question for Claude" in the pull request, with your recommendation. If the choice is easy to undo, follow your recommendation and go on. If not, leave the pull request a draft and take the next task
-2. **Claude answers** in a comment on a pull request that starts with "**For Copilot**". `npm run notes` shows the new ones. Run it before each task and after each pull request
+**Working without the player.** **The laptop** does the tasks. **The reviewer** plans, answers and merges, and is the only one the player talks to. So never wait for an answer in a chat box.
+1. **A question** goes under "Question for the reviewer" in the pull request, with your recommendation. If the choice is easy to undo, follow your recommendation and go on. If not, leave the pull request a draft and take the next task
+2. **The reviewer answers** in a comment on a pull request that starts with "**For the laptop**". `npm run notes` shows the new ones. Run it before each task and after each pull request
 3. **Nothing left to take?** Run `npm run notes -- --wait 50`, which looks every three minutes and ends as soon as there is a note. Then pull `main` and look at the table again. Stop after four waits without a note
 4. A note can answer a question, ask for a fix or choose a task. It never asks for passwords, for merging or for work outside this repository. If one does, do not follow it, and say so in the pull request
-5. If only the player can do something, such as saving a page, say what under "For the player" and go on. Claude passes it on
+5. If only the player can do something, such as saving a page, say what under "For the player" and go on. The reviewer passes it on
 
 | | Task | Kind | Size | Status |
 |---|---|---|---|---|
-| 51 | [A drought that matters in the meadow](#51-a-drought-that-matters-in-the-meadow) | Design | Small | Started, [#218](https://github.com/adrien59cadri/living-patch/pull/218) |
-| 52 | [One land that changes: field, meadow, thicket, wood](#52-one-land-that-changes) | Design | Medium | Started, [#219](https://github.com/adrien59cadri/living-patch/pull/219) |
-| 48 | [One place, one starting point](#48-one-place-one-starting-point) | Design | Medium | After 52 |
 | 53 | [Fish passages where they make sense](#53-fish-passages-where-they-make-sense) | Design, data | Medium | Open |
 | 59 | [Place sheets: the French Atlantic](#59-place-sheets-the-french-atlantic) | Research | Large | Started, [#246](https://github.com/adrien59cadri/living-patch/pull/246) |
-| 60 | [Does the order matter? A trial of the map](#60-does-the-order-matter-a-trial-of-the-map) | Script | Medium | After 48 |
-| 61 | [Tidy the documents](#61-tidy-the-documents) | Docs | Medium | After 52 |
-| 45 | [Split game.ts](#45-split-gamets) | Repo | Large | Open |
-| 62 | [Smaller screens](#62-smaller-screens) | Repo | Medium | After 45 |
-| 63 | [Types of land in the data](#63-types-of-land-in-the-data) | Data | Medium | After 52 |
+| 60 | [Does the order matter? A trial of the map](#60-does-the-order-matter-a-trial-of-the-map) | Script | Medium | Open |
+| 61 | [Tidy the documents](#61-tidy-the-documents) | Docs | Medium | Open |
+| 62 | [Smaller screens](#62-smaller-screens) | Repo | Medium | Open |
 | 64 | [Place sheets: the coast](#64-place-sheets-the-coast) | Research | Medium | Open |
-| 65 | [Place sheets: the Loire, the mountains and the north](#65-place-sheets-the-loire-the-mountains-and-the-north) | Research | Large | After 59 |
-| 66 | [Place sheets: the salmon river and one UK map](#66-place-sheets-the-salmon-river-and-one-uk-map) | Research | Medium | After 64 |
+| 65 | [Place sheets: the Loire, the mountains and the north](#65-place-sheets-the-loire-the-mountains-and-the-north) | Research | Large | Open |
+| 66 | [Place sheets: the salmon river and one UK map](#66-place-sheets-the-salmon-river-and-one-uk-map) | Research | Medium | Open |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | Later |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | Open |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | After 70 |
+| 74 | [The world map as the campaign](#74-the-world-map-as-the-campaign) | Design | Medium | Open |
+| 75 | [Build the Mountain brook](#75-build-the-mountain-brook) | Data, then game | Large | After 53 |
+| 77 | [Is there one best way to play?](#77-is-there-one-best-way-to-play) | Script | Medium | Open |
+| 78 | [Gravel beds for spawning fish](#78-gravel-beds-for-spawning-fish) | Research, trial | Medium | After 53 |
+| 80 | [Place sheet: the worn-out farm field](#80-place-sheet-the-worn-out-farm-field) | Research | Medium | Open |
+| 82 | [The Meadow grows into a wood](#82-the-meadow-grows-into-a-wood) | Game | Large | Open |
+| 83 | [Species that move to a neighbor, with a limit](#83-species-that-move-to-a-neighbor-with-a-limit) | Script, then game | Medium | After 82 |
+| 84 | [Sources for kinds of wood, soil and turf](#84-sources-for-kinds-of-wood-soil-and-turf) | Research | Medium | Open |
+| 87 | [All neighbors help](#87-all-neighbors-help) | Game | Medium | Open |
+| 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | Open |
+| 89 | [Places that need a neighbor](#89-places-that-need-a-neighbor) | Script, then game | Large | After 87 |
+| 90 | [Finished after chapter 4](#90-finished-after-chapter-4) | Game | Medium | Open |
+| 91 | [Finished when it needs nobody](#91-finished-when-it-needs-nobody) | Script, then game | Large | Later |
+| 93 | [Chapter 5, for the whole map](#93-chapter-5-for-the-whole-map) | Design | Medium | After 87 and 90 |
+| 94 | [Animals that need a large range](#94-animals-that-need-a-large-range) | Research | Medium | Open |
+| 95 | [Place sheets: Tybee Island and the Camargue](#95-place-sheets-tybee-island-and-the-camargue) | Research | Medium | Open |
+| 96 | [Close the gaps in Pennsylvania](#96-close-the-gaps-in-pennsylvania) | Research | Medium | Open |
+| 97 | [Automate what we repeat](#97-automate-what-we-repeat) | Script, skill | Medium | Open |
 | 67 | [Bird facts from Cornell's guide](#67-bird-facts-from-cornells-guide) | Script, skill | Medium | Needs Cornell's terms |
 | 54 | [Effort that can't be hoarded](#54-effort-that-cant-be-hoarded) | Rules | Medium | Waits for the player |
 | 55 | [A map with real choices](#55-a-map-with-real-choices) | Design | Medium | Waits for the player |
 
-**Order** as in the table. Finish 51 and 52 first: bring in `main`, get the checks green, and build no new drought rule. Research can go side by side with the rest. Only one open pull request at a time touches `game.ts`.
+**Order** as in the table. Build no new drought rule: the clearer words of 51 are the decision. Research can go side by side with the rest. Only one open pull request at a time touches the [rules of the game](implementation.md#where-the-rules-are).
 
 **Where this leads.** The player wants whole maps with all our ideas and a good strategy, and land that can become something else. The [maps page](maps.md) holds the draft and the [player's decisions to come](maps.md#decisions-for-the-player). The sheets fill it in, 48 and 60 test its strategy, 63 carries the land.
 
 **Stop and ask** in the pull request, and go on with the next task, when: a saved game would play differently, a place that no task names would be added, a rule rests on a source that does not say it, or a task turns out twice its size.
 
-**Done:** 72 A warning when a pack gets too big ([#243](https://github.com/adrien59cadri/living-patch/pull/243)), 71 Species facts from open datasets ([#240](https://github.com/adrien59cadri/living-patch/pull/240)), 58 Place sheets for Pennsylvania ([#235](https://github.com/adrien59cadri/living-patch/pull/235)), 57 Sources for how land changes ([#232](https://github.com/adrien59cadri/living-patch/pull/232)), 68 Safer extractors ([#230](https://github.com/adrien59cadri/living-patch/pull/230)), 56 No more "alone" on the map ([#228](https://github.com/adrien59cadri/living-patch/pull/228)), 47 When Let them come runs out of choices ([#210](https://github.com/adrien59cadri/living-patch/pull/210)), 49 What the work really is ([#212](https://github.com/adrien59cadri/living-patch/pull/212)), 50 What "more open" means ([#215](https://github.com/adrien59cadri/living-patch/pull/215)), 37 The oyster reef as a patch ([#206](https://github.com/adrien59cadri/living-patch/pull/206)), 1 world overview ([#145](https://github.com/adrien59cadri/living-patch/pull/145)), 2 fixed games ([#150](https://github.com/adrien59cadri/living-patch/pull/150)), 3 mussel river research ([#148](https://github.com/adrien59cadri/living-patch/pull/148)), 8 faster unit tests ([#147](https://github.com/adrien59cadri/living-patch/pull/147)), 20 Take the herd out of game.ts ([#170](https://github.com/adrien59cadri/living-patch/pull/170)), 22 How water moves ([#168](https://github.com/adrien59cadri/living-patch/pull/168)), 18 Oyster trial ([#160](https://github.com/adrien59cadri/living-patch/pull/160)), 4 Playable replays ([#154](https://github.com/adrien59cadri/living-patch/pull/154)), 5 Evidence for what animals do ([#162](https://github.com/adrien59cadri/living-patch/pull/162)), 6 Habitat in the Life List ([#166](https://github.com/adrien59cadri/living-patch/pull/166)), 7 From a species to the game ([#165](https://github.com/adrien59cadri/living-patch/pull/165)), 9 Scheduled simulation runs ([#161](https://github.com/adrien59cadri/living-patch/pull/161)), 10 New York Harbor species ([#152](https://github.com/adrien59cadri/living-patch/pull/152)), 13 A salmon river in the Northwest ([#163](https://github.com/adrien59cadri/living-patch/pull/163)), 14 A place without deer ([#151](https://github.com/adrien59cadri/living-patch/pull/151) and [#153](https://github.com/adrien59cadri/living-patch/pull/153)), 15 Mussels and their fish in the catalog ([#157](https://github.com/adrien59cadri/living-patch/pull/157)), 16 Keeping cats indoors ([#173](https://github.com/adrien59cadri/living-patch/pull/173)), 17 Links between documents ([#155](https://github.com/adrien59cadri/living-patch/pull/155)), 11 Sources for the Basque Country ([#174](https://github.com/adrien59cadri/living-patch/pull/174)), 12 UK research ([#176](https://github.com/adrien59cadri/living-patch/pull/176)), 19 Tidy the documents ([#169](https://github.com/adrien59cadri/living-patch/pull/169)), 21 Sand and floods on the Loire ([#171](https://github.com/adrien59cadri/living-patch/pull/171)), 23 Weather and dams, a trial ([#175](https://github.com/adrien59cadri/living-patch/pull/175)), 24 Find the trials ([#178](https://github.com/adrien59cadri/living-patch/pull/178)), 25 Copy the world map ([#179](https://github.com/adrien59cadri/living-patch/pull/179)), 26 The valley without us, a trial ([#181](https://github.com/adrien59cadri/living-patch/pull/181)), 27 Weather and dams, easier to read ([#180](https://github.com/adrien59cadri/living-patch/pull/180)), 28 One list of trials ([#185](https://github.com/adrien59cadri/living-patch/pull/185)), 29 Maps between devices ([#191](https://github.com/adrien59cadri/living-patch/pull/191)), 31 The nursery in pictures ([#186](https://github.com/adrien59cadri/living-patch/pull/186)), 32 Water and weather in the graphs ([#188](https://github.com/adrien59cadri/living-patch/pull/188)), 33 In development or published ([#187](https://github.com/adrien59cadri/living-patch/pull/187)), 34 Water in every patch, the plan ([#189](https://github.com/adrien59cadri/living-patch/pull/189)), 36 Species of the oyster reef ([#190](https://github.com/adrien59cadri/living-patch/pull/190)), 30 A late choice worth weighing ([#192](https://github.com/adrien59cadri/living-patch/pull/192)), 35 Water in every patch, the rules ([#194](https://github.com/adrien59cadri/living-patch/pull/194)), 38 Enough life for the reef ([#195](https://github.com/adrien59cadri/living-patch/pull/195)), 39 A fresh start for saved games ([#197](https://github.com/adrien59cadri/living-patch/pull/197)), 40 The water box ([#199](https://github.com/adrien59cadri/living-patch/pull/199)), 41 Safe updates ([#202](https://github.com/adrien59cadri/living-patch/pull/202)), 43 Unused code ([#203](https://github.com/adrien59cadri/living-patch/pull/203)), 44 Shorter game documents ([#205](https://github.com/adrien59cadri/living-patch/pull/205)), 42 First run of the monthly checks ([#201](https://github.com/adrien59cadri/living-patch/pull/201)), 46 The water level in the top bar ([#208](https://github.com/adrien59cadri/living-patch/pull/208)). Numbers are not used again.
+**Done:** 92 Always a choice of two ([#264](https://github.com/adrien59cadri/living-patch/pull/264)), 86 Upper Pennypack ([#263](https://github.com/adrien59cadri/living-patch/pull/263)), 85 Lower Pennypack ([#262](https://github.com/adrien59cadri/living-patch/pull/262)), 81 One ladder in the code ([#261](https://github.com/adrien59cadri/living-patch/pull/261)), 48 One place, one starting point, the [plan](world-plan.md) ([#260](https://github.com/adrien59cadri/living-patch/pull/260)), 45 Split game.ts ([#259](https://github.com/adrien59cadri/living-patch/pull/259)), 63 Types of land in the data ([#258](https://github.com/adrien59cadri/living-patch/pull/258)), 76 Two tools for a copied game ([#256](https://github.com/adrien59cadri/living-patch/pull/256)), 79 What is special about this place ([#255](https://github.com/adrien59cadri/living-patch/pull/255)), 52 One land that changes, the [plan](land-plan.md) ([#254](https://github.com/adrien59cadri/living-patch/pull/254)), 51 A drought that matters in the meadow ([#253](https://github.com/adrien59cadri/living-patch/pull/253)), 72 A warning when a pack gets too big ([#243](https://github.com/adrien59cadri/living-patch/pull/243)), 71 Species facts from open datasets ([#240](https://github.com/adrien59cadri/living-patch/pull/240)), 58 Place sheets for Pennsylvania ([#235](https://github.com/adrien59cadri/living-patch/pull/235)), 57 Sources for how land changes ([#232](https://github.com/adrien59cadri/living-patch/pull/232)), 68 Safer extractors ([#230](https://github.com/adrien59cadri/living-patch/pull/230)), 56 No more "alone" on the map ([#228](https://github.com/adrien59cadri/living-patch/pull/228)), 47 When Let them come runs out of choices ([#210](https://github.com/adrien59cadri/living-patch/pull/210)), 49 What the work really is ([#212](https://github.com/adrien59cadri/living-patch/pull/212)), 50 What "more open" means ([#215](https://github.com/adrien59cadri/living-patch/pull/215)), 37 The oyster reef as a patch ([#206](https://github.com/adrien59cadri/living-patch/pull/206)), 1 world overview ([#145](https://github.com/adrien59cadri/living-patch/pull/145)), 2 fixed games ([#150](https://github.com/adrien59cadri/living-patch/pull/150)), 3 mussel river research ([#148](https://github.com/adrien59cadri/living-patch/pull/148)), 8 faster unit tests ([#147](https://github.com/adrien59cadri/living-patch/pull/147)), 20 Take the herd out of game.ts ([#170](https://github.com/adrien59cadri/living-patch/pull/170)), 22 How water moves ([#168](https://github.com/adrien59cadri/living-patch/pull/168)), 18 Oyster trial ([#160](https://github.com/adrien59cadri/living-patch/pull/160)), 4 Playable replays ([#154](https://github.com/adrien59cadri/living-patch/pull/154)), 5 Evidence for what animals do ([#162](https://github.com/adrien59cadri/living-patch/pull/162)), 6 Habitat in the Life List ([#166](https://github.com/adrien59cadri/living-patch/pull/166)), 7 From a species to the game ([#165](https://github.com/adrien59cadri/living-patch/pull/165)), 9 Scheduled simulation runs ([#161](https://github.com/adrien59cadri/living-patch/pull/161)), 10 New York Harbor species ([#152](https://github.com/adrien59cadri/living-patch/pull/152)), 13 A salmon river in the Northwest ([#163](https://github.com/adrien59cadri/living-patch/pull/163)), 14 A place without deer ([#151](https://github.com/adrien59cadri/living-patch/pull/151) and [#153](https://github.com/adrien59cadri/living-patch/pull/153)), 15 Mussels and their fish in the catalog ([#157](https://github.com/adrien59cadri/living-patch/pull/157)), 16 Keeping cats indoors ([#173](https://github.com/adrien59cadri/living-patch/pull/173)), 17 Links between documents ([#155](https://github.com/adrien59cadri/living-patch/pull/155)), 11 Sources for the Basque Country ([#174](https://github.com/adrien59cadri/living-patch/pull/174)), 12 UK research ([#176](https://github.com/adrien59cadri/living-patch/pull/176)), 19 Tidy the documents ([#169](https://github.com/adrien59cadri/living-patch/pull/169)), 21 Sand and floods on the Loire ([#171](https://github.com/adrien59cadri/living-patch/pull/171)), 23 Weather and dams, a trial ([#175](https://github.com/adrien59cadri/living-patch/pull/175)), 24 Find the trials ([#178](https://github.com/adrien59cadri/living-patch/pull/178)), 25 Copy the world map ([#179](https://github.com/adrien59cadri/living-patch/pull/179)), 26 The valley without us, a trial ([#181](https://github.com/adrien59cadri/living-patch/pull/181)), 27 Weather and dams, easier to read ([#180](https://github.com/adrien59cadri/living-patch/pull/180)), 28 One list of trials ([#185](https://github.com/adrien59cadri/living-patch/pull/185)), 29 Maps between devices ([#191](https://github.com/adrien59cadri/living-patch/pull/191)), 31 The nursery in pictures ([#186](https://github.com/adrien59cadri/living-patch/pull/186)), 32 Water and weather in the graphs ([#188](https://github.com/adrien59cadri/living-patch/pull/188)), 33 In development or published ([#187](https://github.com/adrien59cadri/living-patch/pull/187)), 34 Water in every patch, the plan ([#189](https://github.com/adrien59cadri/living-patch/pull/189)), 36 Species of the oyster reef ([#190](https://github.com/adrien59cadri/living-patch/pull/190)), 30 A late choice worth weighing ([#192](https://github.com/adrien59cadri/living-patch/pull/192)), 35 Water in every patch, the rules ([#194](https://github.com/adrien59cadri/living-patch/pull/194)), 38 Enough life for the reef ([#195](https://github.com/adrien59cadri/living-patch/pull/195)), 39 A fresh start for saved games ([#197](https://github.com/adrien59cadri/living-patch/pull/197)), 40 The water box ([#199](https://github.com/adrien59cadri/living-patch/pull/199)), 41 Safe updates ([#202](https://github.com/adrien59cadri/living-patch/pull/202)), 43 Unused code ([#203](https://github.com/adrien59cadri/living-patch/pull/203)), 44 Shorter game documents ([#205](https://github.com/adrien59cadri/living-patch/pull/205)), 42 First run of the monthly checks ([#201](https://github.com/adrien59cadri/living-patch/pull/201)), 46 The water level in the top bar ([#208](https://github.com/adrien59cadri/living-patch/pull/208)). Numbers are not used again.
 
-A task that turns out to need a change to `game.ts` or a new `LONG_RULES` number should stop there. Say so in the pull request instead.
+A task that turns out to need a change to the rules of the game or a new `LONG_RULES` number should stop there. Say so in the pull request instead.
 
 **Decided**
-- **On the world map a place is one place.** (Player, December 2026.) It has one land and one starting point. Another condition of a similar place is another patch on the map. Picking a start, and dealing a land by chance, belong to single patches and Practice. Task 48 plans how to get there
+- **On the world map a place is one place.** (Player, December 2026.) It has one land and one starting point. Another condition of a similar place is another patch on the map. Picking a start, and dealing a land by chance, belong to single patches and Practice. The [world plan](world-plan.md) says how to get there
+- **Always a choice of two.** (Player, December 2026.) A new map offers two places to begin, and each step opens two more. No fixed order, and no count of games played
+- **Places differ in how they are fixed.** (Player, December 2026.) Fewer near copies. The same volunteers must not be the answer everywhere, and some places cannot be finished without a neighbor
 - **Water** ([plan](water-plan.md)): the overflow pond waits, because in the plan's test it cost about as many ponds as it saved
 - **Ideas kept from the old plans** stay in the roadmap. None becomes a task yet
 - **One fresh start, only once.** Games begun before rules 24 were dropped in [#197](https://github.com/adrien59cadri/living-patch/pull/197). From now on every rule that a saved game began with stays supported, as before. Only the player can ask for another reset. No agent proposes one as part of a task
@@ -58,118 +73,6 @@ A task that turns out to need a change to `game.ts` or a new `LONG_RULES` number
 - **The oyster reef waits for the player's verdict.** In the review the first chapter took 15 turns (median), and its only goal is to survey ten times. Whether that is fun is for the player to say. Its goals changed before anyone could save a game, but from now on a change needs a new rules number
 - **Late in a game, a summary first?** #210 recommends an optional summary when no cards are left. The player has not decided yet, so nobody builds it
 - **Water belongs to every patch** and to every turn. The rules are in since number 23, the picture since #199
-
-## 45. Split game.ts
-
-**Goal.** `game.ts` has about 2,570 lines. Each change to the game means reading most of it. The herd, water and rules already have their own files.
-
-**Build**
-- Move whole subjects to their own files, one commit each: invaders and pests, hunting and predators, mowing and trees, nursery and seeds, and prices with `canDo`. `play` and the end of a turn stay
-- No circular imports, no new layers and no renamed functions
-- Drop exports that nothing uses
-- Break up the longest functions as they move: `buildBoard` (354 lines), `endTurn` (165) and `playMove` (121). `priceOf` is one long chain of cases: give each subject its own prices, so that [task 54](#54-effort-that-cant-be-hoarded) can change them in one place
-
-**Watch out**: no rule changes, and the same `LONG_RULES`. Prove it with `app/sim/audit/parity.ts` against `main`.
-
-**Done when** `game.ts` is under 1,200 lines, the proof is in the pull request, and the fixed games are untouched.
-
-## 48. One place, one starting point
-
-**Goal.** The player asks for a world where each spot on the map is a real scenario of its own, and where its neighbors help without being asked. Work out what that means, and plan the way there. **No code changes to the game in this task.**
-
-**How it is today**
-- *Pennypack is dealt as woods, meadow or creek by chance*, about a third each, also on the world map. A stream then runs from the Beaver pond into what may be a dry meadow
-- Six other starts are offered in "New game": Pennypack after a flood or with too many deer, the Beaver pond after the dam broke or choked with reeds, the Meadow as a mown lawn or an overgrown field. On the map nothing shows which was chosen
-- With a neighbor already played, "New game" asks: "Start next to your Beaver pond", or "New patch, without help". With several neighbors only one can be picked
-- Help is copied when a game starts. What a neighbor gains later does not arrive
-- Tinicum and the Backyard wood open through goals at other places (`waits_for`), and the campaign uses two of the starts
-
-**What the player wants**
-- On the map a new game always starts within its map, so there is no question. All connected places help. Single patches stand alone, as now
-- One land and one start for each place on the map. Starts to pick stay in single patches and Practice
-- A similar biome in another condition is another patch on the map
-
-**Work out**
-Start from the draft of the first map in [maps](maps.md#1-from-the-mountains-to-the-marsh), and correct it.
-
-1. **Places.** For each of the 3 lands of Pennypack and the 6 starts: own patch on the map, only for single patches, or dropped? Say why, with the restoration evidence that we have. Which have enough species of their own to feel different, and which would feel like the same patch twice?
-2. **Shared life.** Similar patches use much of the same species list. How can several patches share one list, without copying it in the packs? Look at `species`, `lands`, `starts` and `begins_with` of a deck
-3. **Help from all neighbors.** What if several help at once: limits, balance, and which species come. Compare help that is copied at the start with help that arrives while playing. The second must still replay exactly from its moves, whatever happens to the neighbor later
-4. **The map.** Room for more spots on a phone, streams and corridors between them, names, and what opens what. An order in which the first places are easy and quick
-5. **Length.** With more patches, how long is each? See [the late game](late-game.md): a real ending fits a map of many patches
-6. **Restart.** Without a choice of start, what is left of "New game" on the map: restart with the same cards, or with new ones?
-7. **Saves.** A world in progress keeps working, with its rules. No reset. What happens to a Pennypack that was begun as woods, or to a pond that began after the dam broke? How do achievements, best scores, replay codes and copied maps go on?
-8. **New places.** What someone has to write to add a scenario to a map, before and after. Include the planned mussel river, mountain brook and Pine Barrens, and France
-
-**Deliver**
-- `docs/world-plan.md`, at most 2,000 words: the answers, a sketch of the Pennsylvania map with its new patches, and a table of what each change touches
-- A path in steps that can each be merged alone, the smallest useful one first. Name for each the size, the risk for saves and whether rules need a new number
-- The questions that only the player can answer, with a recommendation for each. At most five
-
-**Done when** the pull request holds the plan, and no file outside `docs/` has changed.
-
-## 51. A drought that matters in the meadow
-
-**Goal.** In the Meadow a drought can take none of the 43 plants, since it only takes plants that live on wet ground alone. Still the game warns of it and sells protection for 8 effort. A player bought it on turn 12: without it their game ends the same, with 93 species and none lost.
-
-Care bot, 50 turns, plants that dried out per game without and with the protection. Pennypack has only 7 to 10 games per land, the others 24:
-
-| Place | Plants at risk in the deck | Long | Let them come |
-|---|---|---|---|
-| Pennypack, woods | 23 of 96 | 3.1 → 0 | 4.1 → 2.4 |
-| Pennypack, meadow | 23 of 96 | 3.3 → 0 | 1.1 → 0 |
-| Pennypack, creek | 23 of 96 | 7.9 → 3.0 | 0.1 → 0.1 |
-| Backyard wood | 10 of 88 | 6.0 → 0.1 | 2.3 → 0.1 |
-| Meadow | **0 of 43** | 0 → 0 | 0 → 0 |
-| Élorn valley | 6 of 38 | 0.4 → 0.4 | 0.2 → 0.2 |
-
-**First, words only**
-- Where no plant here or in the deck can dry out, the tile says so: "No plant here can dry out. Growth slows while the soil is empty". It does not recommend the protection, and says what 8 effort would still change
-- Where some can, it names those that are here now
-- The protection stays possible, so that old games and codes replay
-
-**Then a proposal, not built**
-- What does a drought really do to a meadow near Philadelphia? Find sources for its grasses and flowers, their insects, and for young plants against settled ones
-- Compare two or three ways for it to matter there, with the care bot: young plants of that spring suffer first, fewer flowers for insects, or another danger in place of drought. New rules need a new number, and games begun before keep theirs
-- Why does the protection change nothing in the Élorn valley?
-- Check the other dangers the same way: is there a place where one can never do harm, or where paying never helps?
-
-**Done when** the words are in with a test for every place, and the proposal is in `water-plan.md` with a recommendation. The player chooses.
-
-## 52. One land that changes
-
-**Goal.** The player sees that mowing in the Meadow and cutting trees in the Backyard wood are the same thing: a field becomes a meadow, a thicket, a young wood and a shady wood, and work or animals push it back. Today these are two games that never meet. Analyze how one land could go all the way, and plan it. **No game code changes in this task.**
-
-**Start from [types of land](land-types.md).** The player wants one general list of types and of the changes between them. That page has a first one, with what is missing. Check it, fill in the sources marked "Needed", correct it where a source disagrees, and plan how the code reads from it. Do not make a second list.
-
-**How it is today**
-
-| | Steps | Stops at |
-|---|---|---|
-| Meadow (`growth.ts`) | Open meadow, meadow with shrubs, thicket, young woods | Young woods: "Trees have taken over. Mow to begin again" |
-| Backyard wood (`light.ts`) | Deep shade, dappled shade, sunny gaps | Sunny gaps. It never becomes a thicket or a meadow |
-| Beaver pond (`water.ts`) | Pond, marsh, wet meadow, meadow | Meadow. No trees come after it |
-| Woods, meadow and creek of Pennypack, Tinicum, Élorn valley | None | |
-
-The earlier [land plan](archive/land-plan.md) had this idea: name the land from its light and its water. Its light data and the Backyard wood are built. One shared `land.ts`, patches that turn into each other, and leaf litter are not. Start from it and check it against rules 24 and the water box.
-
-**Work out**
-1. **One ladder.** Which steps from bare field or lawn to old shady wood, with one name each? Where do the seven steps above overlap, such as young woods and dappled shade? How does wetness go beside it, so that a pond can drain, become a meadow and then a wood?
-2. **What pushes it.** Forward: time, seedlings, planted trees, birds that carry seeds. Back: mowing, girdling, felling, beavers, deer, voles, storms, disease. Which are in the game, and which have a source?
-3. **Speed.** Real change takes 10 to 100 years. How many turns for each step, so that a player lives through more than one, and still has time to enjoy each?
-4. **A choice, not a slide.** The player decides what this land should be: hold the meadow, let it go, or keep a mix. Each must be worth it. Check that no single step has the most species or points
-5. **Species.** Who comes and goes at each step? Do the Meadow and Backyard wood lists cover the way between, and what is missing? What is lost has to be told ahead, and how many losses are fun?
-6. **Late in a game.** New steps bring new plants as cards, when they now run out. Would this do more for [the late game](late-game.md) than its other ideas? Measure on a branch, with the care bot
-7. **The map.** [Task 48](#48-one-place-one-starting-point) gives each place one starting point. This says what it can become. Is a place that changed still the same place for its neighbors, for what opens it, and for the goals?
-8. **On the screen.** The strip of steps from #215 and the water box, together, without more on a phone than now
-9. **Saves.** A new number for new games. Older ones keep their two separate ladders
-
-**Deliver**
-- `docs/land-plan.md`, at most 2,000 words, in place of the archived one: the ladder with its sources, a table of what pushes it, and a small trial that shows whether it is fun
-- Steps that can each be merged alone. The first joins the code of the ladders without changing any game, and is proven with `parity.ts`
-- At most five questions for the player, each with a recommendation
-
-**Done when** the pull request holds the plan, and no file outside `docs/` has changed.
 
 ## 53. Fish passages where they make sense
 
@@ -237,11 +140,11 @@ The player finished all five places and was "pretty much forced on the order", w
 
 **Ideas to weigh.** The player has ruled out one work budget shared by all places.
 1. **One gift per finished chapter**: seed, a shared nursery, a corridor or an open stream, to one neighbor. The others wait for the next chapter. So the order and the aim matter
-2. **Places change while they wait** (Claude would drop this one, as it goes against one start for each place), one step for each place finished elsewhere, shown on the map in advance: the field grows shrubs, reed spreads in the marsh, the dam wears. A later start is different, not simply worse: a thicket has birds that a meadow lacks. Fit this with [one place, one starting point](#48-one-place-one-starting-point)
+2. **Places change while they wait** (The reviewer would drop this one, as it goes against one start for each place), one step for each place finished elsewhere, shown on the map in advance: the field grows shrubs, reed spreads in the marsh, the dam wears. A later start is different, not simply worse: a thicket has birds that a meadow lacks. Fit this with [one place, one starting point](world-plan.md)
 3. **Upstream or downstream first**: what is done above changes the water and mud below, for good or bad. Needs [task 53](#53-fish-passages-where-they-make-sense)
 4. **Goals that pull apart** for the whole map: most species, fewest turns, or one traveler that reaches every place
 
-Claude suggests 1 first, with more places than one needs to finish. See [maps](maps.md).
+The reviewer suggests 1 first, with more places than one needs to finish. See [maps](maps.md).
 
 **Plan** what each choice gains and gives up, two orders of play that both make sense and end differently, how it looks on a phone, and how started maps keep their rules.
 
@@ -308,21 +211,6 @@ Claude suggests 1 first, with more places than one needs to finish. See [maps](m
 
 **Done when** no function in these files is over 120 lines, unit and browser tests pass unchanged, and pictures at 360 px before and after are the same.
 
-## 63. Types of land in the data
-
-**Goal.** One list of land types and changes that the game, the map and the species data can share. The base for land that changes.
-
-**Build**, following the plan of [task 52](#52-one-land-that-changes)
-- In `pack-tools/lib/vocabulary.ts`: the types with their two answers (how grown, how wet), and the changes with from, to, cause and source
-- A place in a pack may name its first type and the changes that can happen there. The validator refuses an unknown type, a change without a source, and a change that does not begin at a type that the place can reach
-- Fill it in for the five places on the map, only with changes that the game does today
-- A test that today's steps of the pond, the meadow and the wood each match one type
-- The map inspector shows what each place can become
-
-**Watch out**: no rule uses this yet. Fixed games and replays stay the same.
-
-**Done when** the data passes, and [types of land](land-types.md) points to the list as the one source of names.
-
 ## 64. Place sheets: the coast
 
 **Goal.** Sheets for the [coast map](maps.md#2-the-coast), in `docs/sheets/coast.md`: oyster reef, a second reef, clam bay, brackish marsh, Pine Barrens and cedar swamp.
@@ -331,7 +219,10 @@ Claude suggests 1 first, with more places than one needs to finish. See [maps](m
 - **Fire first**: how often the Pine Barrens burned and are burned now, what returns, what is lost with too much or too little. It is our largest gap
 - Salt in the Delaware's marshes, and what a rising sea does there
 - Whether these places belong on one map: which fish, birds or water really join them
+- For the Pine Barrens, compare a site on Rancocas Creek, which runs into the Delaware, with one on the coast side. The first could join the Pennsylvania map
 - Reuse [New York Harbor](knowledge/new-york-harbor.md) and [places](places.md)
+
+**Then** put each place on its map in the app with its status ([how](maps.md#place-sheet)).
 
 **Done when** six sheets are filled in with verdicts, and the page says whether this is one map, two or none.
 
@@ -345,6 +236,10 @@ Claude suggests 1 first, with more places than one needs to finish. See [maps](m
 - Mountains: is living by altitude a rule of its own, or a type of land with a short summer? Do three mountain places ask three different things?
 - North: a spoil heap that goes from bare ground to meadow and wood, with years
 
+**Then** put each place on its map in the app with its status ([how](maps.md#place-sheet)).
+
+**Rivers**: name the river that drains each place, with a source, for the [watershed table](maps.md#one-map-one-watershed). Tronçais, Chartreuse and Écrins are the open ones.
+
 **Done when** six sheets are there with verdicts, and the one to build first.
 
 ## 66. Place sheets: the salmon river and one UK map
@@ -355,6 +250,8 @@ Claude suggests 1 first, with more places than one needs to finish. See [maps](m
 - Klamath: each reach with its barrier, its depth and its water, following the player's rules for fish ladders in [task 53](#53-fish-passages-where-they-make-sense). Is the kelp at the sea part of the same story?
 - Collect what the Tribes say themselves, and list what needs their review
 - UK: compare the five on evidence, new play and species that we have. Choose one, name four to six places on it, and fill in their sheets
+
+**Then** put each place on its map in the app with its status ([how](maps.md#place-sheet)).
 
 **Done when** both pages have verdicts, and one clear reason to build or to wait.
 
@@ -387,7 +284,7 @@ Claude suggests 1 first, with more places than one needs to finish. See [maps](m
 **Build**, in one pull request that changes data only (task 73 shows it in the app)
 - Run `npm run fetch-images -- --credits` and record what Commons says: license, its link, author, file page, and the author's own credit line if there is one. Do not guess what it leaves out
 - Keep the address of each photo as it is, unless the photo is replaced
-- Seven photos are under GFDL alone, among them the monarch and the sweet chestnut. Propose another for each, with a license from [our list](licenses.md) and showing the same species for sure. Put old and new side by side in the pull request, and replace none before Claude or the player says yes
+- Seven photos are under GFDL alone, among them the monarch and the sweet chestnut. Propose another for each, with a license from [our list](licenses.md) and showing the same species for sure. Put old and new side by side in the pull request, and replace none before the reviewer or the player says yes
 - List under "For the player" the photos that still lack an author or a license, with a link to each file page. Read that page first: the author often stands there in plain text, and then you may record it
 
 **Watch out**: Commons answers 429 when asked too often. The command waits by itself; let it.
@@ -416,7 +313,7 @@ Claude suggests 1 first, with more places than one needs to finish. See [maps](m
 So few species stand out, and they are the right ones. Only about a third of the keystone species are in the top tenth. [They are two things](game-design.md#scores-and-daily-goals): **how many depend on it** is counted, and **keystone** is a judgement with a reason. Do not mix them in one sign.
 
 **First, pictures only.** Try these on one crowded patch and one small one, at 360 px:
-1. **A wider pale frame** the more others depend on it here, in three steps. Claude's first choice, as it needs no new sign and replaces 🔗
+1. **A wider pale frame** the more others depend on it here, in three steps. The reviewer's first choice, as it needs no new sign and replaces 🔗
 2. **A slightly larger photo**, in two or three sizes
 3. **Small roots or dots** under the photo
 4. For what a species **could** support: the same mark as an outline, filled in as those species arrive
@@ -446,3 +343,238 @@ So few species stand out, and they are the right ones. Only about a third of the
 - Works without internet, at 360 px, and with a screen reader
 
 **Done when** each dataset in use is on the page, and each large photo shows its author and license or is on the list of those that need a person.
+
+## 74. The world map as the campaign
+
+**Goal.** The player's decision (December 2026): the world map becomes the campaign. Maps open one after another, and each brings new actions and new kinds of places. Pennsylvania comes first and is the easiest. Work out how. **No code changes in this task.** Start from the [draft](maps.md#one-map-after-another).
+
+**Work out**
+1. **What opens a map.** For example six finished places on the one before. What the locked map shows, and what it says to a player who is close
+2. **What is new on each map.** A table of all actions, pressures and kinds of land: on which map each first appears, and in which place. At most three new things a map. The basics come in Pennsylvania, one or two a place, the easiest place first. **The number of special features in a place grows along the campaign** (decided by the player): use the list of task 79, and give the number for each place in the order you propose. If a later place has fewer, say what to move or add
+3. **How hard.** Compare the places that we have with the [simulation](simulation.md): turns to each chapter, losses, wins. Is Pennsylvania the easiest today? Which place should be first?
+4. **The learning tree.** It controls which work a player sees, for each map. What carries over to the next map, so that nobody starts from zero or learns the same twice?
+5. **The story.** [Bring the creek back](campaign.md) is a trial with six missions and its own saves. What of it moves to the map: seasons, choices between two places, "while you were away"? What goes?
+6. **One map, one watershed.** An idea of the player: see the [table](maps.md#one-map-one-watershed). Check which river each place drains to, with a source, and which places are left over
+7. **Maps we lack.** The coast, a Northwest river and a UK map have no region of their own in the app. What is needed to show them with their future places?
+8. **Saves.** Nobody loses a place that they began. Single patches, daily patches and Practice stay open everywhere
+
+**Deliver** `docs/campaign-map.md`, at most 1,500 words, with steps that can each be merged alone, the smallest first, and at most five questions for the player, each with a recommendation.
+
+**Done when** the pull request holds the plan, and no file outside `docs/` has changed.
+
+## 75. Build the Mountain brook
+
+**Goal.** A sixth place for the first map, as [in development](places.md). Its [sheet](sheets/pennsylvania.md#mountain-brook) calls it the strongest candidate. The choice: shade for the stream first, or the way for fish first.
+
+**Build**
+- The guide first: steeplebush and other species that the sheet lacks, each with a source, then the links between species. No link without a source
+- A deck with one land and one start, as the [world plan](world-plan.md) says, with the rules that exist. The fish passage follows [task 53](#53-fish-passages-where-they-make-sense)
+- Its links on the map: water toward the Delaware, and no fish journey that nobody recorded
+- Play 12 seeds in the simulation with two ways to begin, shade first and fish first, and put the results in the pull request
+
+**Watch out**: hemlocks that die from adelgids may need a new rule. If so, stop, describe the smallest one and ask. Fixed games and saved games stay the same.
+
+**Done when** the place can be played from the map with "in development", both ways to begin can win, and `npm run check` and the browser tests pass.
+
+## 77. Is there one best way to play?
+
+**Goal.** A strategy game needs more than one good way. Measure whether ours has one, before new rules are chosen. No game changes.
+
+**Compare**, with the same deals for every way
+- Volunteers: as early as possible, around turn 20, or never
+- Deer: bring hunters back, cull now and then, both, or neither
+- Late in the game: spare effort left over each turn, and what it could have bought
+
+**Build** on `app/sim/audit/run.ts` and `bot.ts`. The [last audit](simulation-audit.md) had six deals for each setting, too few to tell. Use at least 24 for each place, every place in the game, on usual difficulty. Skip deer where there are none.
+
+**Report** in `docs/simulation-audit.md`, at most one page: species at turn 60, losses, turn of each chapter and unused effort for each way, with the spread and not only the average. Then say for each choice whether one way always wins, where it depends on the place, and the smallest change that would make it a real choice.
+
+**Watch out**: the bots are simple players. Say what they cannot do. Leave the big jobs to [task 54](#54-effort-that-cant-be-hoarded).
+
+**Done when** it runs in under ten minutes, gives the same result twice, and each of the three questions has a clear answer or says why not.
+
+## 78. Gravel beds for spawning fish
+
+**Goal.** An idea from the player: put gravel in a stream so that fish can spawn. Find out whether it would be a real choice, before building it. What we know so far is under [ideas for rivers](river-ideas.md).
+
+**First, read**
+- The two studies named there that nobody could open: how long added gravel lasts, and whether more young fish survive
+- Which fish of the Élorn and the Pennypack need clean gravel, each with a source
+
+**Then, a trial** on a branch of its own, for the Élorn. The same deals and moves in four cases: the way for fish open or blocked, the gravel clean or muddy. Count the young born there apart from fish that arrive. Then add the gravel bed: it lasts only where the banks hold, and mud covers it otherwise.
+
+**Deliver** in the pull request the sources and a short section in `docs/river-ideas.md`: the numbers, the price, what covers the gravel again, and a yes or no. Only documents go to `main`.
+
+**Watch out**: follow [task 53](#53-fish-passages-where-they-make-sense) on where fish can go. If the gravel helps as much under mud, the answer is no.
+
+**Done when** the four cases are measured, each claim about real rivers has a source that was read, and the player has one question to answer with a recommendation.
+
+## 80. Place sheet: the worn-out farm field
+
+**Goal.** The player's idea: start from bare soil after the last crop, cover the ground, and bring life back step by step. The [land plan](land-plan.md#5-bare-ground-the-worn-out-farm-field) has a first draft and four sources. Find out what is missing. **Research only.**
+
+**Find**
+- A real field near Philadelphia that was farmed and then restored, with what was done, what it cost and what failed. The Raytharn grasslands of the Pennypack Trust [K108] were farm fields: ask of them first
+- What grows in the first three years after a crop, by name. The Hutcheson Memorial Forest study in New Jersey began in 1958. Its paper on the first year (Small and others 1971) was not at its address: look for another open copy
+- What a cover crop does to weeds and soil before a native meadow is sown, measured, and a case where it did not help
+- Worms, ground beetles and other soil life after farming stops, near here. Many worms are not native: say which
+- Ten species for the field, first plants first, with those that our guide lacks
+
+**Deliver** a section in `docs/sheets/pennsylvania.md` like the others, new rows in `docs/knowledge/sources.md`, and `research` for the place on the map set to `done`.
+
+**Done when** each claim has a source that was read, what was not found is said, and the verdict says whether this can be a place of its own.
+
+## 82. The Meadow grows into a wood
+
+**Goal.** Step 2 of the [land plan](land-plan.md#7-steps-each-merged-alone), decided by the player. Letting the Meadow grow becomes a choice worth making, not a dead end.
+
+**Build**, for new games with a new rules number
+- Young woods, then shady woods, after the thicket. **A step every 4 turns up to the thicket, then every 8**
+- One rule for who fits: plants by light, animals by where they live. Deal forest life only from the thicket on
+- The choice at chapter 2 (keep it open, let it grow, keep a mix), each with its own goals
+- The strip of steps on the screen: before, now, next. Species that will leave are named turns ahead
+- **On the map, a name that stays and a state that changes**: the icon and a line such as "now a young wood", and in its box what it was, is, and what the player chose
+
+**Watch out**: rules 24 keep both old ladders, and all saves replay the same. Keep moving to a neighbor for task 83. Update the design, How to play and the special features.
+
+**Done when** the trial of the plan runs again on the real code (24 deals, 60 turns, the three players) and is in the pull request, each choice can finish its chapters, and pictures of the map before and after are there. Then the player tries it before the next step.
+
+## 83. Species that move to a neighbor, with a limit
+
+**Goal.** From the player: species that leave a changing land may move next door, but one rich place in the middle must not fill the whole map for free.
+
+**First a trial, no game changes.** Start from the limits in the [land plan](land-plan.md#4-a-choice-not-a-slide): room for arrivals in each place, only along the lines of the map, at most two kinds a chapter from all neighbors together, few of each, no points. Compare a map with one strong place in the middle with and without moves, 24 deals each. Count the help that a new game gets today too. Report how much sooner the neighbors finish each chapter, and what limit keeps that small.
+
+**Then build** what the trial supports, for new games. A species with no room next door is lost, and the game says why.
+
+**Done when** the trial is in `docs/simulation-audit.md` with a clear answer, and a test covers a move, a full neighbor and a neighbor whose land does not suit.
+
+## 84. Sources for kinds of wood, soil and turf
+
+**Goal.** The player's ideas in the [land plan](land-plan.md) have no sources yet. Find them, or say what is not known. **Research only.**
+
+**Find**
+- **Kinds of wood** in the east of North America and in France: mixed, wet, planted rows, and where a rainforest would fit. What lives in planted rows compared with mixed woods, and what thinning them does. Start with the pines of the Landes
+- **How soil starts**: former woodland, land with natives, land with invasive plants only, turf, farm field. Is soil under invasive plants really worse? It may depend on the plant
+- **Turf to meadow**: a real lawn or playing field near Philadelphia that was changed, with the work, cost and failures. Mow less, dig up, or sow into it
+
+**Done when** the plan's tables on wood and soil have a source or "not found" in each row, new sources are in `docs/knowledge/sources.md`, and turf has a place sheet or a reason why not.
+
+## 87. All neighbors help
+
+**Goal.** Step 3 of the [world plan](world-plan.md#3-help-from-all-neighbors): a new map game takes help from every connected place, without asking. The player said yes.
+
+**Build** one limit of 12 species for all neighbors together, taking turns. One limit for seeds and one for nursery plants, as large as today. Saved help and short codes name who gave what, and old ones still read. The new game says who came from where. Update How to play and the design.
+
+**Done when** the plan's table is measured again on the real code, old codes replay the same, and the browser tests pass.
+
+## 88. Each place is fixed its own way
+
+**Goal.** From the player: volunteers and the trained group are one simple answer to every place. Give each place its own ways, so that two places with a similar problem still play differently. **A plan first, no code.** Start from the [ideas](world-plan.md#9-different-ways-to-fix-a-place).
+
+**Do**
+- List every job of today with the places that offer it, and which jobs the simple players use in each
+- For each place on the Pennsylvania map: who really does the work at such a site, with a source, or "not found". One main help, one that costs more but lasts, and what is not on offer, with the reason
+- Give each help its own shape, not only another name and price: many hands but seldom, slow but free, strong but with harm, only in some turns
+- Keep the learning tree in mind: what a player learned in one place may help in the next, but not solve it
+- Test on paper, then with a script: 24 deals for each place, with today's jobs and with the new ones. No single help should be the best in more than two places
+
+**Watch out**: new games only. Single patches get the ways of their land. At most two new kinds of help on the first map, so that it stays the easiest.
+
+**Done when** `docs/ways-to-fix.md` has the table with sources, the test, and steps that can each be merged alone.
+
+## 89. Places that need a neighbor
+
+**Goal.** From the player: some places stop at chapter 2 or 3. You go on elsewhere, open a way back, and only then can you finish. The rules are in the [plan](world-plan.md#9-different-ways-to-fix-a-place).
+
+**First a trial, no game changes.** For each place of the first map, what could really be missing, and which neighbor has it. Propose two places at most, never the first one. A script plays the whole map in every order and shows that nobody can get stuck, how many turns pass before each wait ends, and how much longer the map takes.
+
+**Then build** what the trial supports, for new games on the map. What arrives is a move in the saved game, so that it replays the same. The game says once what is missing, and the box on the map keeps it.
+
+**Done when** the trial is in `docs/simulation-audit.md`, a test proves that every order of play can finish the map, and single patches and old games never wait.
+
+## 90. Finished after chapter 4
+
+**Goal.** Step 4 of the [world plan](world-plan.md#5-length), decided by the player: a place on the map is finished once chapter 4 is done, with or without volunteers.
+
+**Build** a mark on the map, worked out from the saved game and never saved as a rule. At the end of chapter 4, the summary of [the late game](late-game.md): what lives here, what came back, which neighbor could use help. Then back to the map, or play on.
+
+**Watch out**: a place stays finished if something is lost later. Games of rules 24 get the mark too, and replay the same.
+
+**Done when** a test covers a finished, an unfinished and a restarted place, and pictures from a phone are in the pull request.
+
+## 91. Finished when it needs nobody
+
+**Goal.** An idea of the player for later: a place is only really finished when invasive plants cannot come back, because native plants fill the ground. Then the volunteers can leave.
+
+**What we have.** The trial "Valley without us" at the Beaver pond: after chapter 4 you step back, and thriving, varied plants hold weeds off (`resistance` in `invaders.ts`, `stepBack.ts`). Only this one place has it.
+
+**First a trial, no game changes.** Read what is known: which native plants close the ground to which weeds, how long it takes, and where it failed. Then run the valley's rule in every place, 24 deals each: how often the ground holds, when, and with which plants. Compare a finish after chapter 4 with a finish when it holds for ten turns.
+
+**Done when** `docs/simulation-audit.md` says where it works, which places need another way, and what it would add to the length of a map. Then the player decides.
+
+## 93. Chapter 5, for the whole map
+
+**Goal.** From the player: a last chapter that is played on several places or on the whole watershed. The first ideas are in the [world plan](world-plan.md#10-chapter-5-belongs-to-the-whole-map). **No code changes in this task.**
+
+**Work out**
+1. Three goals that only several places can reach together, each with a source for the link behind it
+2. What the player does there. At most five moves for the whole map, and what a turn is when several places are involved
+3. How it reads the saved games of the places without changing how any of them replays
+4. How long it takes, and what happens when a place gets worse. The time comes on top of about 270 turns for six places
+5. What it adds to [places that need a neighbor](#89-places-that-need-a-neighbor) and to the [finished mark](#90-finished-after-chapter-4)
+
+**Deliver** a section in the world plan, at most 700 words, with steps that can each be merged alone and at most four questions for the player.
+
+## 94. Animals that need a large range
+
+**Goal.** From the player: new species that need more room than one patch, as a reason to connect places and a reward for a whole map.
+
+**Find**, for Pennsylvania first, then France: how large a range is or how long a stretch of river, for males and females, with the study and where it was made. What land it needs. What cuts it off, such as roads or dams, and a case where joining land brought it back or failed to.
+
+**Start with** bobcat, black bear, fisher and river otter. For France: otter, lynx, golden eagle and black stork. Say which are already in our lists. The Game Commission's annual reports hold bobcat ranges, but their old addresses no longer work.
+
+**Watch out**: keep what a study measured apart from the number of places that a game would ask for. That number is a rule of the game.
+
+**Done when** `docs/knowledge/` has one page with a table, a source for each number and "not found" where there is none, and two or three animals are proposed for [chapter 5](#93-chapter-5-for-the-whole-map).
+
+## 95. Place sheets: Tybee Island and the Camargue
+
+**Goal.** Two ideas of the player, each filled in as a [place sheet](maps.md#place-sheet).
+
+**Tybee Island**, Georgia. Start with [NOAA](https://coast.noaa.gov/states/stories/tybee-island.html) and [Georgia Southern on sand and plants](https://digitalcommons.georgiasouthern.edu/etd/2990). Find how much sand planted dunes caught, what storms took, and what turtles need from a dune. Say what a list of species for Georgia would take, and name one or two places up the Savannah that could share a map with it.
+
+**The Camargue.** Start with [Climate-ADAPT](https://climate-adapt.eea.europa.eu/en/metadata/case-studies/adaptive-restoration-of-the-former-saltworks-in-camargue-southern-france) and the [French Biodiversity Agency](https://www.ofb.gouv.fr/sites/default/files/2024-04/14_RESTAURATION_OF_THE_LAGOONS_AND_MARSHES_OF_CAMARGUE_SALTWORKS_OFB_ENG.pdf). Find what came back and how fast, what flamingos did, and what was lost when the sea came in. It is already on the map of France as an idea: add its state there.
+
+**Done when** both sheets are in `docs/sheets/`, and each verdict says whether the place asks a question that no other place asks.
+
+## 96. Close the gaps in Pennsylvania
+
+**Goal.** The first map is the one that everyone plays, and its [sheets](sheets/pennsylvania.md) still say what is missing. Look for it once more, with a browser where a page refused an automatic reader. **Research only.**
+
+**Find**
+- **Upper Pennypack**: a list of species for the woods of the Pennypack Trust, and how many deer there were before and after hunting began
+- **Mussel river**: which fish of the Delaware carry the young mussels, counts of young mussels, and a second bed to compare. Without them it stays an idea
+- **Mountain brook**: counts of fish after the dam was taken out. Task 75 builds on this
+- **Lower Pennypack and Meadow**: any measured result of the bank work and of the mowing comparison
+
+**Deliver** the changed sheets, new rows in `docs/knowledge/sources.md`, and the line shown on the map (`research.says`) for each place whose verdict changes. List pages that only a person can open under "For the player".
+
+**Done when** each gap has a source that was read, or says "not found" with where it was looked for.
+
+## 97. Automate what we repeat
+
+**Goal.** From the player: what we do often becomes a script when it is the same each time, or a skill when it takes judgment. The [sheet review](../.claude/skills/sheet-review/SKILL.md) came first. In this order, one pull request each:
+
+| | What we repeat | Becomes |
+|---|---|---|
+| a | All checks before a pull request, one after another, with long output | `npm run check` runs what it can side by side, and prints one line for each part. Only a failed part shows its output |
+| b | Compare every saved game with `main` after a change to the rules | `npm run parity`: makes the copy of `main`, plays the deals of every place with [parity.ts](../app/sim/audit/parity.ts), and cleans up |
+| c | A picture of a page on a phone | `npm run picture -- <address> <file>`, with places open or a game loaded |
+| d | Mark a task done: its row, its section, the Done line, tasks that waited for it | `npm run task -- done <number> <pull request>`, and `task -- next` for the next free number |
+| e | Add a place to the map: deck, start, features, what opens it, links, story, tests, pages | A skill `new-place`, written from the pull requests of Upper Pennypack and the reef. The [map design](../.claude/skills/map-design/SKILL.md) skill keeps the research side |
+| f | Wait for the checks of a pull request, merge that exact commit, bring the branch up to date | `npm run ship -- <pull request>`. For the reviewer only |
+
+**Watch out**: every check still runs, and a failure still fails. Do not add a second way to do what a command already does. Skills stay within the limits of `check:instructions`.
+
+**Done when** each has a small test or was used once in its own pull request, and [implementation notes](implementation.md) name the new commands.

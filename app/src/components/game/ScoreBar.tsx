@@ -1,10 +1,13 @@
 import type { WaterLink } from './WaterBox';
 import { goalsNow } from '../../lib/chapters';
 import { WATER } from '../../lib/water';
-import { GROWTH } from '../../lib/growth';
-import { LIGHT } from '../../lib/light';
-import { weedDue, nextArrival, setbackOf, TURNS, isOver, starsFor } from '../../lib/game';
-import type { Board, GameState, Goal } from '../../lib/game';
+import { GROWTH, LIGHT } from '../../lib/land';
+import { isOver } from '../../lib/ground';
+import { weedDue, nextArrival } from '../../lib/invaders';
+import { TURNS } from '../../lib/numbers';
+import { starsFor } from '../../lib/puzzle';
+import { setbackOf } from '../../lib/trouble';
+import type { Board, GameState, Goal } from '../../lib/board';
 
 export interface Gain { points: number; label: string | null; key: number }
 

@@ -1,8 +1,9 @@
 import { WATER } from './water';
-import { GROWTH } from './growth';
-import { LIGHT } from './light';
-import { LEFT_FIRST, countOf, dangersOf, isPlant, isOver, isWet, nameOf, setbackOf } from './game';
-import type { Board, GameState } from './game';
+import { GROWTH, LIGHT } from './land';
+import { dangersOf } from './game';
+import { countOf, isPlant, isOver, isWet, nameOf } from './ground';
+import { LEFT_FIRST, setbackOf } from './trouble';
+import type { Board, GameState } from './board';
 import { chainGroups, listed } from './points';
 
 /** What mattered most in a turn. The full list of a turn can be a dozen lines long. */

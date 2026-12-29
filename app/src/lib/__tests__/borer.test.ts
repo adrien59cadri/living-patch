@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { longGameIn } from '../decks';
-import { play, startGame, type Board, type GameState } from '../game';
+import type { Board, GameState } from '../board';
+import { play, startGame } from '../game';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 

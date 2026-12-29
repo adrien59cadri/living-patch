@@ -1,4 +1,8 @@
-import { BEAVERS_DAM, MIX_KINDS, canDo, damBuilders, resistance, type Board, type GameState, type Move } from '../../lib/game';
+import type { Board, GameState, Move } from '../../lib/board';
+import { damBuilders } from '../../lib/ground';
+import { resistance } from '../../lib/invaders';
+import { BEAVERS_DAM, MIX_KINDS } from '../../lib/numbers';
+import { canDo } from '../../lib/prices';
 import { CLEAN_TURNS, PAYMENT, PAYMENTS, WEED_INTERVAL } from '../../lib/stepBack';
 import { ACTION_STYLE } from './actionStyle';
 

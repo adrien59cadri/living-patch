@@ -19,7 +19,7 @@ import { z } from 'zod';
 import { EVENT_IDS } from './campaign-events.js';
 import { INTERACTION_VERB_KEYS } from './interactions.js';
 import {
-  ANIMAL_PARTS, BEHAVIORS, DIETS, EARLY_STAGES, FORMS, FORM_GROUPS, HABITATS, KEYSTONE_TYPES, LANDS, LIGHTS, PLANT_PARTS, REGIONS, ROLES, SEASONS, SETBACK_IDS, OPENERS, WAYS, keysOf, replacements,
+  ANIMAL_PARTS, BEHAVIORS, DIETS, EARLY_STAGES, FORMS, FORM_GROUPS, HABITATS, KEYSTONE_TYPES, LANDS, LAND_CHANGES, LAND_TYPES, LIGHTS, PLANT_PARTS, REGIONS, ROLES, SEASONS, SETBACK_IDS, OPENERS, WAYS, WOOD_KINDS, keysOf, replacements,
   type Language,
 } from './vocabulary.js';
 
@@ -308,13 +308,22 @@ export const RealPlaceSchema = z
   .object({ facts: listOf(TextSchema), links: listOf(z.object({ title: TextSchema, url: z.string().url() }).strict()) })
   .strict();
 
+/** How far the place sheet in docs/sheets is, and in a sentence or two what it found or still looks for */
+export const ResearchSchema = z
+  .object({ step: z.enum(['started', 'done']), says: TextSchema, sheet: z.string().url().optional() })
+  .strict()
+  .refine(r => r.step !== 'done' || !!r.sheet, { message: 'Link the finished place sheet', path: ['sheet'] });
+
 /** A place to play: which species of a guide take part, and what can go wrong. The rules themselves are in the app. */
 export const DeckSchema = z
   .object({
     state: z.enum(['published', 'development']),
     missing: TextSchema.optional(),
+    research: ResearchSchema.optional(),
     id: z.string().regex(PACK_ID_PATTERN),
     name: TextSchema,
+    /** What is different here, in one line, for a player who chooses between places */
+    in_short: TextSchema.optional(),
     /** Where that is, for people who don't know it: "near Philadelphia" */
     near: TextSchema,
     /** The guide it is chosen from */
@@ -333,7 +342,9 @@ export const DeckSchema = z
     /** The kinds of land, which take turns by day, and the setbacks that take turns on each */
     lands: listOf(z.object({ land: word(LANDS), setbacks: listOf(word(SETBACK_IDS)),
       /** Only in long games, after the opening deal. They come after the first setback */
-      long_setbacks: listOf(word(SETBACK_IDS)).optional() }).strict()),
+      long_setbacks: listOf(word(SETBACK_IDS)).optional(),
+      /** What this land is at the usual start, what kind of wood where it is one, and what can change it. No rule reads these yet */
+      begins_as: word(keysOf(LAND_TYPES)).optional(), wood: word(keysOf(WOOD_KINDS)).optional(), changes: listOf(word(keysOf(LAND_CHANGES))).optional() }).strict()),
     /** The animal that multiplies and eats the plants. It is not a card. */
     grazer: TaxonId.optional(),
     /** Overrides for roaming grazers. One plant per threshold reached. */
@@ -346,11 +357,16 @@ export const DeckSchema = z
       thresholds: z.array(z.number().int().positive()).optional(),
       bite: z.number().int().positive().optional(),
     }).strict().optional(),
-    species: z.array(TaxonId).min(1),
+    /** Which species live here. Left out where they are those of another deck */
+    species: z.array(TaxonId).default([]),
+    /** Another place with the same life, in the same pack and guide. Such a place is only on the map, since single patches have the other */
+    life_of: z.string().min(1).optional(),
     /** What is here before the player does anything, instead of a few plants. Animals only stay if their needs are met */
     begins_with: z.object({ species: z.array(TaxonId).min(1), weeds: z.array(TaxonId) }).strict().optional(),
     /** Other ways a long game can begin here, besides the usual one */
     starts: z.array(StartSchema).min(1).optional(),
+    /** On the map a place has one land and one start. A new game there takes this start, and goes by this name. Single patches keep them all */
+    on_map: z.object({ name: z.string().min(1), start: z.string().min(1) }).strict().optional(),
     /** Column and row on the map of places. A drawing like a metro map, so not where it really is */
     map_spot: z.tuple([z.number().int().nonnegative(), z.number().int().nonnegative()]),
     /** Any one of these opens the place, in the player's patch at `place`. `about` says why, and what is made up. A place without it is one to begin with */
@@ -359,7 +375,8 @@ export const DeckSchema = z
     neighbors: z.array(z.object({ name: z.string().min(1), icon: z.string().min(1), species: z.array(TaxonId).min(1) }).strict()).min(1).optional(),
   })
   .strict()
-  .refine(d => d.state !== 'development' || !!d.missing, { message: 'Describe what is missing in this development deck', path: ['missing'] });
+  .refine(d => d.state !== 'development' || !!d.missing, { message: 'Describe what is missing in this development deck', path: ['missing'] })
+  .refine(d => d.species.length > 0 || !!d.life_of, { message: 'List the species, or name the deck they are those of', path: ['species'] });
 
 /** Two decks that a player's patches can connect, in both directions, and how life gets between them */
 export const PathSchema = z
@@ -384,6 +401,8 @@ export const PathSchema = z
     once_opened: z.object({ to: z.string().min(1), what: z.string().min(1) }).strict().optional(),
     /** What keeps animals from walking across, until the player makes a wildlife corridor. Left out where the places are too far apart. It is always made up */
     road: z.object({ what: z.string().min(1) }).strict().optional(),
+    /** Another place now lies between the two. Kept so that older games replay, but the map doesn't show or use it */
+    is_past: z.literal(true).optional(),
   })
   .strict();
 
@@ -430,7 +449,7 @@ export const CampaignSchema = z
 
 /** A place that is not a game yet: being made, or only an idea. `about` says what the player would do there */
 export const PlannedPlaceSchema = z
-  .object({ name: TextSchema, icon: z.string().min(1), region: RegionSchema, map_spot: z.tuple([z.number().int().nonnegative(), z.number().int().nonnegative()]), state: z.literal('idea'), about: TextSchema, real: RealPlaceSchema.optional() })
+  .object({ name: TextSchema, icon: z.string().min(1), region: RegionSchema, map_spot: z.tuple([z.number().int().nonnegative(), z.number().int().nonnegative()]), state: z.literal('idea'), about: TextSchema, real: RealPlaceSchema.optional(), research: ResearchSchema.optional() })
   .strict();
 
 export const PackMetadataSchema = z
@@ -479,6 +498,7 @@ export type Deck = z.infer<typeof DeckSchema>;
 export type Path = z.infer<typeof PathSchema>;
 export type Campaign = z.infer<typeof CampaignSchema>;
 export type PlannedPlace = z.infer<typeof PlannedPlaceSchema>;
+export type Research = z.infer<typeof ResearchSchema>;
 export type Line = z.infer<typeof LineSchema>;
 export type PackMetadata = z.infer<typeof PackMetadataSchema>;
 export type Pack = z.infer<typeof PackSchema>;

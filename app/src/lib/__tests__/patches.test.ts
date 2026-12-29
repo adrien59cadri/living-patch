@@ -3,8 +3,12 @@ import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { shortCodeIn, shortLogOf } from '../debugLog';
 import { longGameIn, wildGameIn } from '../decks';
-import { MOST_SEEDS, canDo, comersOf, countOf, play, startGame, wayOf } from '../game';
-import type { GameState, Help, Move } from '../game';
+import { comersOf } from '../arrivals';
+import { play, startGame } from '../game';
+import { countOf, wayOf } from '../ground';
+import { MOST_SEEDS } from '../numbers';
+import { canDo } from '../prices';
+import type { GameState, Help, Move } from '../board';
 import { restartWorld, readLong, readLongBest, saveLong, saveLongBest, startedLong } from '../gameStorage';
 import { MOST_COMING, connectedTo, crossers, helpFrom, patchOf } from '../patches';
 

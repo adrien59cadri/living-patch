@@ -3,7 +3,10 @@ import catalog from '../../../pack-tools/interactions.json';
 import { buildIndexes } from '../../src/data';
 import { basePack, francePack } from '../../src/test/realData';
 import { puzzleIn, longGameIn, wildGameIn } from '../../src/lib/decks';
-import { isPlant, play, startGame, lostNext, totalOf, type Board } from '../../src/lib/game';
+import type { Board } from '../../src/lib/board';
+import { play, startGame, lostNext } from '../../src/lib/game';
+import { isPlant } from '../../src/lib/ground';
+import { totalOf } from '../../src/lib/score';
 
 const { species, symbiosis, decks } = buildIndexes([basePack, francePack]);
 const sample = puzzleIn(decks[0], species, symbiosis, '2027-03-01')!.board;

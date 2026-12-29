@@ -1,6 +1,6 @@
 // Run from repository root. The job keeps one compact artifact per run.
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
@@ -16,7 +16,8 @@ for (const [key, group] of Object.entries(groups)) {
 }
 const current = {
   commit: git('rev-parse', 'HEAD'), rules, samples,
-  game: git('hash-object', 'app/src/lib/game.ts'),
+  // The rules are spread over many files there, so a change to any of them counts
+  game: createHash('sha256').update(git('hash-object', ...readdirSync('app/src/lib').filter(f => f.endsWith('.ts')).map(f => 'app/src/lib/' + f))).digest('hex'),
   data: createHash('sha256').update(git('ls-tree', 'HEAD', '--', 'pack-tools/taxa.json', 'pack-tools/interactions.json', 'pack-tools/packs/0-base.json', 'pack-tools/packs/1-france.json')).digest('hex'),
   seconds: Number(process.env.AUDIT_SECONDS) || undefined,
   rows,
@@ -28,9 +29,9 @@ if (!previous) {
 } else {
   const prior = read(previous);
   const changes = [];
-  if (prior.rules !== rules || prior.game !== current.game) changes.push('game.ts or rules version ' + prior.rules + ' → ' + rules);
+  if (prior.rules !== rules || prior.game !== current.game) changes.push('game code or rules version ' + prior.rules + ' → ' + rules);
   if (prior.data !== current.data) changes.push('data');
-  console.log('Compared with', prior.commit, '· changed inputs —', changes.join(' and ') || 'neither game.ts, rules version nor data');
+  console.log('Compared with', prior.commit, '· changed inputs —', changes.join(' and ') || 'neither game code, rules version nor data');
   if (prior.samples !== samples) console.log('Sample size changed from', prior.samples);
   console.log('\nChanges over 25%. Loss counts vary widely across seed sets. Treat runner time as approximate.');
   const lines = [];

@@ -2179,6 +2179,7 @@
       "id": "pennypack",
       "name": "Pennypack Creek valley",
       "near": "near Philadelphia",
+      "in_short": "Bare banks to hold before the next flood.",
       "region": "northeast_pa",
       "about": "Northeast PA species with research-grade iNaturalist records in the Pennypack Creek watershed (place 137671), or at least two within 40.03 to 40.17 N, 75.13 to 75.00 W, since iNaturalist blurs where sensitive species were seen. Renamed species were matched by their current name. The two fungus entries are whole groups found wherever their host plants grow. No record does not prove a species is absent. Fish follow the Philadelphia Water Department's 2002 and 2007 surveys: American eel and net-spinning caddisflies were counted there, and brook trout is gone from the creek.",
       "source": "https://www.inaturalist.org/observations?place_id=137671&quality_grade=research&view=species",
@@ -2186,6 +2187,8 @@
       "lands": [
         {
           "land": "woods",
+          "begins_as": "shady_woods",
+          "wood": "mixed",
           "setbacks": [
             "blight",
             "drought"
@@ -2193,6 +2196,7 @@
         },
         {
           "land": "meadow",
+          "begins_as": "meadow",
           "setbacks": [
             "drought",
             "blight"
@@ -2481,9 +2485,25 @@
         "reptile_eastern-milksnake"
       ],
       "state": "published",
+      "on_map": {
+        "name": "Lower Pennypack",
+        "start": "flood"
+      },
       "map_spot": [
         1,
         1
+      ],
+      "waits_for": [
+        {
+          "place": "beaver_pond",
+          "what": "chapter_2",
+          "about": "A pond holds water back when it storms, and its stream runs into the creek. That this opens the creek is a rule of the game."
+        },
+        {
+          "place": "upper_pennypack",
+          "what": "chapter_2",
+          "about": "The same creek runs on from there. That this opens the lower creek is a rule of the game."
+        }
       ],
       "starts": [
         {
@@ -2547,12 +2567,18 @@
             "url": "https://tyler.temple.edu/sites/tyler/files/p/PPCreek_ExecSum.pdf"
           }
         ]
+      },
+      "research": {
+        "step": "done",
+        "says": "The creek works as it is. Work on its banks is planned in real life, but nobody has measured a result yet.",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#pennypack-the-creek"
       }
     },
     {
       "id": "tinicum",
       "name": "Tinicum Marsh",
       "near": "in Philadelphia",
+      "in_short": "A marsh that the tide fills every turn.",
       "region": "northeast_pa",
       "about": "Northeast PA species with research-grade iNaturalist records at the John Heinz National Wildlife Refuge at Tinicum (place 119370), which protects the largest freshwater tidal marsh left in Pennsylvania. To keep it a marsh, plants are those of wetlands, plus two floodplain trees and the invasive plants recorded there, and animals of other land are in only if they have at least two links with wetland species. No record does not prove a species is absent.",
       "source": "https://www.inaturalist.org/observations?place_id=119370&quality_grade=research&view=species",
@@ -2560,6 +2586,7 @@
       "lands": [
         {
           "land": "marsh",
+          "begins_as": "tidal_marsh",
           "setbacks": [
             "flood",
             "blight"
@@ -2704,6 +2731,13 @@
         2,
         2
       ],
+      "waits_for": [
+        {
+          "place": "pennypack",
+          "what": "living_bank",
+          "about": "Roots hold the soil of the banks, so less mud washes down. That this opens the marsh is a rule of the game."
+        }
+      ],
       "real": {
         "facts": [
           "Tinicum Marsh is the largest freshwater tidal marsh left in Pennsylvania. It is part of the John Heinz refuge, America's first urban wildlife refuge, set up in 1972."
@@ -2715,23 +2749,17 @@
           }
         ]
       },
-      "waits_for": [
-        {
-          "place": "pennypack",
-          "what": "living_bank",
-          "about": "Roots hold the soil of the banks, so less mud washes down. That this opens the marsh is a rule of the game."
-        },
-        {
-          "place": "beaver_pond",
-          "what": "chapter_2",
-          "about": "A pond holds water back when it storms. That this opens the marsh is a rule of the game."
-        }
-      ]
+      "research": {
+        "step": "done",
+        "says": "Works as it is. Planned work there is not a proven success yet.",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#tinicum-marsh"
+      }
     },
     {
       "id": "beaver_pond",
       "name": "Beaver pond",
       "near": "in eastern Pennsylvania",
+      "in_short": "Water, and beavers that do the work.",
       "region": "northeast_pa",
       "about": "Not one real pond, but species that live near Philadelphia: those of the Pennypack and Tinicum decks that belong in still water, marsh or meadow. Plants are those of wetlands (OBL or FACW) and of open ground, and animals those known from either. So both a pond and the meadow that follows it have their own life. Algae, midges, mayflies, water fleas and the bladder snail were added as the base of a pond's food chain: all are recorded in Pennsylvania on iNaturalist, though water fleas not in either place.",
       "source": "https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/beaver",
@@ -2739,6 +2767,12 @@
       "lands": [
         {
           "land": "beaver_pond",
+          "begins_as": "pond",
+          "changes": [
+            "water_falls",
+            "dam_breaks",
+            "water_rises"
+          ],
           "setbacks": [
             "dam_break",
             "blight"
@@ -2977,7 +3011,8 @@
       ],
       "real": {
         "facts": [
-          "This patch is made up, but such ponds are real. By the end of the 1800s trapping had emptied Pennsylvania of beavers. They are back in most of the places where they used to live."
+          "This patch is made up, but such ponds are real. By the end of the 1800s trapping had emptied Pennsylvania of beavers. They are back in most of the places where they used to live.",
+          "In Colorado, willow and aspen seedlings came up on the bare mud after a beaver dam broke."
         ],
         "links": [
           {
@@ -2987,14 +3022,24 @@
           {
             "title": "Maryland DNR: Leave it to beavers",
             "url": "https://news.maryland.gov/dnr/2021/01/01/leave-it-to-beavers-keystone-species-provides-nature-based-restoration"
+          },
+          {
+            "title": "USGS: beavers and the valley floor",
+            "url": "https://pubs.usgs.gov/publication/70036703"
           }
         ]
+      },
+      "research": {
+        "step": "done",
+        "says": "Works as it is. We found no record of animals that travel between this pond and the creek.",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#beaver-pond"
       }
     },
     {
       "id": "meadow",
       "name": "Meadow",
       "near": "in eastern Pennsylvania",
+      "in_short": "Shrubs move in, and you choose when to mow.",
       "region": "northeast_pa",
       "about": "Not one real meadow, but species that live near Philadelphia: those of the Pennypack and Beaver pond decks that are known from fields, meadows or grassland, birds and insects of shrubs and gardens, and the shrubs, trees and invasive plants that move into a field when nobody mows it. A few more from the guide of eastern Pennsylvania were added.",
       "source": "https://www.pa.gov/agencies/pgc/habitat-management/landowner-assistance/improving-habitat-for-wildlife/mowing-and-wildlife",
@@ -3002,6 +3047,13 @@
       "lands": [
         {
           "land": "old_field",
+          "begins_as": "meadow",
+          "wood": "mixed",
+          "changes": [
+            "grows_up",
+            "mown_in_part",
+            "mown"
+          ],
           "setbacks": [
             "blight",
             "drought"
@@ -3135,6 +3187,18 @@
         1,
         0
       ],
+      "waits_for": [
+        {
+          "place": "beaver_pond",
+          "what": "chapter_2",
+          "about": "When a beaver pond drains, grass grows on its floor first. That this opens the meadow is a rule of the game."
+        },
+        {
+          "place": "backyard_wood",
+          "what": "chapter_2",
+          "about": "You learned what light does to the ground. That this opens the meadow is a rule of the game."
+        }
+      ],
       "starts": [
         {
           "id": "lawn",
@@ -3180,12 +3244,18 @@
             "url": "https://www.pa.gov/agencies/pgc/habitat-management/landowner-assistance/improving-habitat-for-wildlife/mowing-and-wildlife"
           }
         ]
+      },
+      "research": {
+        "step": "done",
+        "says": "Works as it is. A real comparison of mowing nearby has no results yet.",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#meadow"
       }
     },
     {
       "id": "backyard_wood",
       "name": "Backyard wood",
       "near": "in eastern Pennsylvania",
+      "in_short": "Old trees, little light and garden weeds.",
       "region": "northeast_pa",
       "about": "Not one real place, but modeled on a shaded garden in woods above a creek, as told by the person who looks after it. The plants and animals they named are in, with those of the Pennypack deck that are known from forest, woodland, forest edge or streams, without fish and grasses. Of the garden plants gone wild, those on the state's invasive list are weeds here.",
       "source": "https://www.pa.gov/agencies/dcnr/conservation/wild-plants/invasive-plants/invasive-plant-fact-sheets",
@@ -3193,6 +3263,12 @@
       "lands": [
         {
           "land": "shady_woods",
+          "begins_as": "shady_woods",
+          "wood": "mixed",
+          "changes": [
+            "tree_taken_out",
+            "crowns_close"
+          ],
           "setbacks": [
             "blight",
             "drought"
@@ -3460,18 +3536,101 @@
           }
         ]
       },
+      "research": {
+        "step": "done",
+        "says": "Works as it is, as a made-up place. We found no record of animals that travel between it and Pennypack.",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#backyard-wood"
+      }
+    },
+    {
+      "id": "upper_pennypack",
+      "name": "Upper Pennypack",
+      "near": "in Montgomery County, north of Philadelphia",
+      "in_short": "Old trees, bare ground and too many deer.",
+      "region": "northeast_pa",
+      "about": "The same species as the Pennypack Creek valley, further up the creek. We have no list for these woods alone. The kinds of trees at the start, and the size of the herd, are a choice for the game.",
+      "source": "https://www.inaturalist.org/observations?place_id=137671&quality_grade=research&view=species",
+      "checked": "2026-12-26",
+      "real": {
+        "facts": [
+          "The Pennypack Preserve lies along the upper and middle creek. From 1988 on, the group that owns it put more work into managing deer, holding back invasive plants and planting trees.",
+          "Trees planted there needed at least 25 years of care."
+        ],
+        "links": [
+          {
+            "title": "Pennypack Trust: history of the preserve",
+            "url": "https://pennypacktrust.org/about/land-protection/history/"
+          },
+          {
+            "title": "Two decades of planting in the Pennypack Preserve",
+            "url": "https://er.uwpress.org/content/30/1/59"
+          }
+        ]
+      },
+      "lands": [
+        {
+          "land": "woods",
+          "begins_as": "shady_woods",
+          "wood": "mixed",
+          "setbacks": [
+            "blight",
+            "drought"
+          ]
+        }
+      ],
+      "grazer": "mammal_white-tailed-deer",
+      "state": "published",
+      "life_of": "pennypack",
+      "on_map": {
+        "name": "Upper Pennypack",
+        "start": "deer"
+      },
+      "map_spot": [
+        2,
+        1
+      ],
       "waits_for": [
         {
-          "place": "meadow",
-          "what": "forest_birds",
-          "about": "Birds of the woods drop seeds of trees and shrubs as they cross open ground. That this opens the wood is a rule of the game."
+          "place": "backyard_wood",
+          "what": "chapter_2",
+          "about": "The same trees grow in both woods. That this opens the woods up the creek is a rule of the game."
         },
         {
           "place": "pennypack",
-          "what": "shared_nursery",
-          "about": "Young plants raised by the creek can go into the shade of the wood. That this opens it is a rule of the game."
+          "what": "living_bank",
+          "about": "What runs off the land up the creek comes down to your banks. That this opens the woods up there is a rule of the game."
+        },
+        {
+          "place": "meadow",
+          "what": "forest_birds",
+          "about": "Birds of the woods drop seeds of trees and shrubs as they cross open ground. That this opens the woods is a rule of the game."
         }
-      ]
+      ],
+      "starts": [
+        {
+          "id": "deer",
+          "name": "Too many deer",
+          "icon": "🦌",
+          "about": "The old trees still stand, but deer ate nearly all that grew under them. The group that looks after the Pennypack Preserve has put more work into managing deer since 1988.",
+          "source": "https://pennypacktrust.org/about/land-protection/history/",
+          "job": "The herd is as big as it gets, and eats what you plant. Bring it down, then fill the empty floor.",
+          "goal": "few_deer",
+          "land": "woods",
+          "species": [
+            "plant_white-oak",
+            "plant_tulip-poplar",
+            "plant_american-beech",
+            "plant_black-cherry",
+            "mammal_eastern-gray-squirrel"
+          ],
+          "herd": 6
+        }
+      ],
+      "research": {
+        "step": "done",
+        "says": "A good contrast to the shaded Backyard wood. Still to find: a species list for these woods, and how many deer there were.",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#pennypack-the-woods"
+      }
     }
   ],
   "paths": [
@@ -3572,6 +3731,35 @@
       },
       "road": {
         "what": "A busy road"
+      },
+      "is_past": true
+    },
+    {
+      "between": [
+        "backyard_wood",
+        "upper_pennypack"
+      ],
+      "by": [
+        "air"
+      ],
+      "about": "The Backyard wood is not one real place. Here it lies close to the woods along the upper creek, near enough for birds and strong-flying insects.",
+      "road": {
+        "what": "A busy road"
+      }
+    },
+    {
+      "between": [
+        "upper_pennypack",
+        "pennypack"
+      ],
+      "by": [
+        "stream",
+        "air",
+        "birds"
+      ],
+      "about": "Two places on one creek. It runs through the Pennypack Preserve first and through Pennypack Park in the city after that. That fish can swim freely between the two is made up.",
+      "road": {
+        "what": "A road across the creek"
       }
     }
   ],
@@ -3596,10 +3784,11 @@
     },
     {
       "name": "Woods line",
-      "about": "From open ground into the trees: a meadow, a shaded wood behind a garden, and the old woods along the creek.",
+      "about": "From open ground into the trees: a meadow, a shaded wood behind a garden, the old woods up the creek, and down to its banks.",
       "stops": [
         "meadow",
         "backyard_wood",
+        "upper_pennypack",
         "pennypack"
       ]
     }
@@ -3899,6 +4088,11 @@
             "url": "https://water.phila.gov/blog/mussel-hatchery-returns-to-fairmount-water-works/"
           }
         ]
+      },
+      "research": {
+        "step": "done",
+        "says": "Not ready. Still to find: which local fish carry the young mussels, and counts of young mussels.",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#mussel-river"
       }
     },
     {
@@ -3921,6 +4115,11 @@
             "url": "https://www.pa.gov/agencies/fishandboat/conservation/conservation-at-work/reconnecting-dilldown-creek-dec-2024.html"
           }
         ]
+      },
+      "research": {
+        "step": "done",
+        "says": "A strong candidate, with a real stream and a dam that was taken out. Still to find: counts of fish after that work.",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#mountain-brook"
       }
     },
     {
@@ -3969,6 +4168,32 @@
             "url": "https://www.nj.gov/pinelands/reserve/"
           }
         ]
+      }
+    },
+    {
+      "name": "Worn-out farm field",
+      "icon": "🚜",
+      "region": "northeast_pa",
+      "map_spot": [
+        1,
+        4
+      ],
+      "state": "idea",
+      "about": "Bare soil after the last crop. Cover the ground first, then bring life back step by step: a meadow, a thicket or a wood.",
+      "real": {
+        "facts": [
+          "In Minnesota, fields that had not been ploughed for 91 years still had only three quarters of the plant variety of land that never was."
+        ],
+        "links": [
+          {
+            "title": "Plant variety and growth after ploughing stops, 2019",
+            "url": "https://www.nature.com/articles/s41559-019-1012-1"
+          }
+        ]
+      },
+      "research": {
+        "step": "started",
+        "says": "Three studies and a guide read. Still to find: a real field near Philadelphia, and what grows there in the first years."
       }
     }
   ]

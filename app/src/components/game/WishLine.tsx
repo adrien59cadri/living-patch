@@ -1,6 +1,9 @@
 import { useState } from 'react';
-import { LONG_WISH_EFFORT, NEW_WISH_COST, THRIVING_AT, WISH_BONUS, canDo, isOver, nameOf, priceOf, wishOf } from '../../lib/game';
-import type { Board, GameState } from '../../lib/game';
+import { isOver, nameOf } from '../../lib/ground';
+import { LONG_WISH_EFFORT, NEW_WISH_COST, THRIVING_AT, WISH_BONUS } from '../../lib/numbers';
+import { canDo, priceOf } from '../../lib/prices';
+import { wishOf } from '../../lib/score';
+import type { Board, GameState } from '../../lib/board';
 import { ACTION_STYLE } from './actionStyle';
 import { wishHelp } from '../../lib/wishes';
 

@@ -1,6 +1,6 @@
 # LivingPatch — Custom Prompt Template
 
-Use this template when asking Claude or Copilot for help with specific features or bugs.
+Use this template when asking an assistant for help with specific features or bugs.
 
 ---
 
@@ -73,7 +73,7 @@ RelationshipTile component should render a Link to `/species/${species.id}`. Whe
 ## Common Patterns to Reference
 
 ### Adding a component
-Ask Claude/Copilot to create a new component in `src/components/` following the pattern of existing ones (e.g., RelationshipTile). Include Props interface, Tailwind styling, and clear exports.
+Ask an assistant to create a new component in `src/components/` following the pattern of existing ones (e.g., RelationshipTile). Include Props interface, Tailwind styling, and clear exports.
 
 ### Modifying filters
 Changes usually go in `src/lib/filters.ts` (filterSpecies function, getFilterOptions) and `src/components/FilterPanel.tsx` (UI). Update label helpers in `src/lib/labels.ts` if adding new tag types.

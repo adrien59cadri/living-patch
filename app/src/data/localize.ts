@@ -32,6 +32,7 @@ export function localizePack({ taxa, data }: BundledPack, language: Language): L
   const say = (text: Text) => textIn(text, language);
   const realIn = (real: BundledPack['data']['decks'][number]['real']) =>
     real && { facts: real.facts.map(say), links: real.links.map(l => ({ title: say(l.title), url: l.url })) };
+  const researchIn = (research: BundledPack['data']['decks'][number]['research']) => research && { ...research, says: say(research.says) };
   return {
     taxa: taxa.map(({ short_name, ...taxon }) => {
       // An English short name says less to a French reader than the full French one
@@ -54,8 +55,8 @@ export function localizePack({ taxa, data }: BundledPack, language: Language): L
       })),
       taxonomic_groups: data.taxonomic_groups.map(g => ({ id: g.id, region: g.region, label: say(g.label), common_traits: say(g.common_traits) })),
       interactions: data.interactions.map(i => ({ ...i, notes: say(i.notes) })),
-      decks: data.decks.map(d => ({ ...d, name: say(d.name), near: say(d.near), missing: d.missing && say(d.missing), about: say(d.about), real: realIn(d.real) })),
-      planned: (data.planned ?? []).map(p => ({ ...p, name: say(p.name), about: say(p.about), real: realIn(p.real) })),
+      decks: data.decks.map(d => ({ ...d, name: say(d.name), near: say(d.near), missing: d.missing && say(d.missing), in_short: d.in_short && say(d.in_short), about: say(d.about), real: realIn(d.real), research: researchIn(d.research) })),
+      planned: (data.planned ?? []).map(p => ({ ...p, name: say(p.name), about: say(p.about), real: realIn(p.real), research: researchIn(p.research) })),
       relations: data.relations.map(r => ({ ...r, notes: say(r.notes) })),
     },
   };

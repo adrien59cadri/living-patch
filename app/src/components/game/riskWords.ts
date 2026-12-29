@@ -1,5 +1,7 @@
-import { AT_RISK_ROOM, canLive, lacksBox, nameOf, risksOf, settlersOf } from '../../lib/game';
-import type { Board, GameState } from '../../lib/game';
+import { lacksBox, nameOf } from '../../lib/ground';
+import { canLive, risksOf, settlersOf } from '../../lib/needs';
+import { AT_RISK_ROOM } from '../../lib/numbers';
+import type { Board, GameState } from '../../lib/board';
 
 const listed = (names: string[]) => (names.length > 2 ? `${names.slice(0, 2).join(', ')} or ${names.length - 2} more` : names.join(' or '));
 

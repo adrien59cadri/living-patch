@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { nameOf, scoreOf, starsFor } from '../../lib/game';
-import type { Board, GameState, Goal } from '../../lib/game';
+import { nameOf } from '../../lib/ground';
+import { starsFor } from '../../lib/puzzle';
+import { scoreOf } from '../../lib/score';
+import type { Board, GameState, Goal } from '../../lib/board';
 import { couldHaveBeen, tipFor } from '../../lib/points';
 import type { MoveRecord } from '../../lib/points';
 import { CopyLog } from './CopyLog';

@@ -3,13 +3,21 @@ import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-r
 import { usePlaces } from '../hooks/usePlaces';
 import { usePacksStore } from '../stores/packs';
 import { getCommonName } from '../lib/labels';
-import { CORRIDOR_COST, LONG_RULES, MOST_SEEDS, LADDER_COST, OPEN_COST, canHelp, isOver } from '../lib/game';
+import { isOver } from '../lib/ground';
+import { CORRIDOR_COST, MOST_SEEDS, LADDER_COST, OPEN_COST } from '../lib/numbers';
+import { canHelp } from '../lib/nursery';
+import { LONG_RULES } from '../lib/rules';
 import { WORLD, mapPath, patchPath } from '../lib/playPaths';
 import { realPlace } from '../lib/realLife';
 import { Restart, WorldOverview } from '../components/game/WorldOverview';
 import { MapTransfer } from '../components/game/MapTransfer';
 import { Crumbs } from '../components/game/Crumbs';
-import type { Help } from '../lib/game';
+import { Research, ResearchCounts } from '../components/game/Research';
+import { researchLabel } from '../lib/research';
+import { Special } from '../components/game/Special';
+import { asPlace, mapLand } from '../lib/mapPlaces';
+import { featuresOfMap, featuresOfPlace } from '../lib/features';
+import type { Help } from '../lib/board';
 import { ACTION_STYLE } from '../components/game/actionStyle';
 import { begunPlaces, builtLadders, corridorOf, madeCorridors, newSeed, openedStreams, readLearned, readLong, readOpen, readPlace, saveLong, saveOpen, worldLevel } from '../lib/gameStorage';
 import { connectedTo, crossers, MOST_WALKING, helpFrom, patchesOf, pathsNow, withRiver } from '../lib/patches';
@@ -33,7 +41,7 @@ const COLORS = ['#0f766e', '#b45309', '#6d28d9', '#be185d'];
 /** The pack that holds the places in France */
 const FRANCE = 'france-base';
 const COLUMN = 110;
-const ROW = 105;
+const ROW = 124;
 const EDGE = { x: 52, y: 26, below: 72 };
 /** How far apart lines run that share a piece of the way */
 const BESIDE = 7;
@@ -43,9 +51,9 @@ const WAY_ICON: Record<Way, string> = { stream: '🐟', air: '🐦', birds: '�
 
 const at = ({ map_spot: [column, row] }: Pick<Deck, 'map_spot'>) => ({ x: EDGE.x + column * COLUMN, y: EDGE.y + row * ROW });
 
-/** Halfway along the track, on its longest straight piece, clear of the names under the stops */
+/** On the longest straight piece of the track, clear of the names under the stops, which can take two lines */
 function middleOf(from: { x: number; y: number }, to: { x: number; y: number }) {
-  return from.x === to.x ? { x: from.x, y: (from.y + to.y) / 2 + 18 } : { x: (from.x + to.x) / 2, y: to.y };
+  return from.x === to.x ? { x: from.x, y: Math.max(from.y, to.y) - 34 } : { x: (from.x + to.x) / 2, y: to.y };
 }
 
 /** From one stop to the next: straight, or down first and then across, with a slanted corner */
@@ -115,7 +123,7 @@ function Road({ what, isJoined, a, b, walkers }: { what: string; isJoined: boole
 
 /** Every place to play, drawn like a metro map. What is done in one opens others (opening.ts) */
 export default function MapPage({ legacy = false }: { legacy?: boolean }) {
-  const { species, symbiosis, decks, paths: drawn, lines: allLines, planned: allPlanned, speciesById } = usePlaces();
+  const { species, symbiosis, decks: dealt, paths: drawn, lines: allLines, planned: allPlanned, speciesById } = usePlaces();
   const { togglePack, loadingPackIds, enabledPackIds } = usePacksStore();
   const navigate = useNavigate();
   const { region: shown } = useParams();
@@ -142,10 +150,11 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
   const way = paths.find(p => p.between.join() === tapped) ?? null;
   const isBlocked = (path: Path) => !!path.opens && !opened.includes(path.opens.to);
   const patches = useMemo(() => {
-    return new Map(decks.map(deck => [deck.id, patchesOf(deck, { species, symbiosis }, readLong)]));
+    return new Map(dealt.map(deck => [deck.id, patchesOf(deck, { species, symbiosis }, readLong)]));
     // `cleared` is there to look again once the map is started over
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [decks, species, symbiosis, cleared]);
+  }, [dealt, species, symbiosis, cleared]);
+  const decks = useMemo(() => dealt.map(deck => patches.get(deck.id)![0]?.deck ?? asPlace(deck)), [dealt, patches]);
   // Keep the scores, also of patches from before there were achievements, and what only the whole map shows
   useEffect(() => {
     if (transferred.current) { transferred.current = false; return; }
@@ -166,17 +175,22 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
       ]);
     }
   }, [patches, decks, drawn]);
-  const place = decks.find(d => d.id === picked && (!shown || d.region === shown)) ?? decks.find(d => d.region === shown) ?? decks[0];
-  if (!place) return <p className="py-8 text-center text-sm text-stone-500">There is no place to play yet. Turn on the 0-base pack in Settings.</p>;
+  const chosen = decks.find(d => d.id === picked && (!shown || d.region === shown)) ?? decks.find(d => d.region === shown) ?? decks[0];
+  if (!chosen) return <p className="py-8 text-center text-sm text-stone-500">There is no place to play yet. Turn on the 0-base pack in Settings.</p>;
 
   // One map for each region. The place that is picked says which is open
   const regions = [...new Set([...decks, ...allPlanned].map(d => d.region))];
-  const here = decks.filter(d => d.region === place.region);
+  const here = decks.filter(d => d.region === chosen.region);
   const ids = here.map(d => d.id);
   const begun = begunPlaces(ids);
-  const openIds = preferences.allPlaces ? ids : openPlaces(here, [...readOpen({ region: place.region, places: ids }), ...openedNow(here, patches)], begun);
+  const openIds = preferences.allPlaces ? ids : openPlaces(here, [...readOpen({ region: chosen.region, places: ids }), ...openedNow(here, patches)], begun);
   const isOpen = (id: string) => openIds.includes(id);
+  // Without a tap, a map shows a place that can be played
+  const place = asked > 0 || requested || isOpen(chosen.id) ? chosen : here.find(d => isOpen(d.id)) ?? chosen;
   const planned = allPlanned.filter(p => p.region === place.region);
+  // Met in a place the player has begun, on any map
+  const met = featuresOfMap(decks.filter(d => begunPlaces([d.id]).length > 0));
+  const special = featuresOfMap(here);
   const about = planned.find(p => p.name === idea);
   const isUnfinished = (region: string) => decks.some(p => p.region === region && p.state === 'development');
   const making = here.filter(p => p.state === 'development');
@@ -186,7 +200,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
   const height = EDGE.y + EDGE.below + Math.max(...spots.map(([, row]) => row)) * ROW;
   const deckOf = (id: string) => decks.find(d => d.id === id)!;
   const color = (line: Line) => COLORS[lines.indexOf(line) % COLORS.length];
-  const iconOf = (deck: Deck) => (deck.lands.length > 1 ? '🌳' : settingById(deck.lands[0].land).icon);
+  const iconOf = (deck: Deck) => patches.get(deck.id)![0]?.board.setting.icon ?? settingById(mapLand(deck) ?? 'woods').icon;
   const names = (ids: string[]) => listed(ids.map(id => getCommonName(speciesById.get(id)?.common_name) || id), Infinity);
   const tracks = paths.filter(p => p.between.every(id => here.some(d => d.id === id)));
   // A river runs where fish can swim across, or could once a dam or pipe is out of the way
@@ -219,7 +233,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
     <h1 className="text-2xl font-bold">{REGIONS[ideas[0].region].label}</h1>
     <p>Only ideas are visible. To play unfinished places, turn on “Show places in development on the map” in <Link to="/settings" className="underline">Settings</Link>.</p>
     {ideas.map(p => <details key={p.name} className="rounded-lg border bg-white p-3">
-      <summary>{p.icon} {p.name} · Future idea</summary><p>{p.about}</p>
+      <summary>{p.icon} {p.name} · {researchLabel(p.research)}</summary><p>{p.about}</p><Research research={p.research} />
       {p.real && <Link className="underline" to={realPlace(p.name)}>Learn more about the real place</Link>}
     </details>)}
   </section>;
@@ -258,9 +272,11 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
   };
   const isEmptyAt = (id: string) => !readLong(`${id}/wild`);
   const isEmpty = isEmptyAt(place.id);
+  // Places to choose between. With everything open there is no choice to point out
+  const next = openIds.length === ids.length && begun.length === 0 ? [] : here.filter(d => d.in_short && isOpen(d.id) && isEmptyAt(d.id));
   /** Goes to the game there, keeping selected help with the new game. */
   const open = (id: string, help?: Help) => {
-    if (help) saveLong(`${id}/wild`, { seed: newSeed(undefined, false, worldLevel() ?? preferences.level) + trialMark(id, true, preferences), moves: [], rules: LONG_RULES, help: withRiver(help, id, drawn, opened, ladders) });
+    if (help) saveLong(`${id}/wild`, { seed: newSeed(deckOf(id).on_map?.start, false, worldLevel() ?? preferences.level) + trialMark(id, true, preferences), moves: [], rules: LONG_RULES, help: withRiver(help, id, drawn, opened, ladders) });
     navigate(`${patchPath(deckOf(id))}${query.get('trial') === 'betaSlow' ? '?trial=betaSlow' : ''}`);
   };
   const helpersOf = (deck: Deck) => connectedTo(deck.id, paths, decks).flatMap(({ deck: other, by }) => {
@@ -281,7 +297,20 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
       <div>
         <Crumbs trail={[['World', WORLD]]} />
         <h1 className="text-2xl font-bold text-stone-800">Map of places</h1>
-        <p className="mt-1">{openIds.length === ids.length ? 'Tap a place to play there, in any order.' : begun.length === 0 ? `Pick where to begin: ${listed(here.filter(d => isOpen(d.id)).map(d => d.name), Infinity, 'or')}. What you do there opens the others.` : 'Tap a place to play there. What you do in one opens others, so the order matters. Tap a 🔒 to see what it waits for.'} You care for the land and animals come by themselves{lines.length > 0 && ', also from your other patches along the lines'}. It is drawn like a metro map, so distances are not real.</p>
+        <p className="mt-1">{openIds.length === ids.length ? 'Tap a place to play there, in any order.' : begun.length === 0 ? 'Begin in one of the places below. What you do there opens the others.' : 'Tap a place to play there. What you do in one opens others, so the order matters. Tap a 🔒 to see what it waits for.'} You care for the land and animals come by themselves{lines.length > 0 && ', also from your other patches along the lines'}. It is drawn like a metro map, so distances are not real.</p>
+        {next.length > 0 && (
+          <section aria-label={begun.length === 0 ? 'Where to begin' : 'Where next'} className="mt-3">
+            <h2 className="font-semibold text-stone-900">{begun.length === 0 ? 'Where do you begin?' : 'New places are open'}</h2>
+            <div className="mt-2 grid grid-cols-2 gap-2">
+              {next.map(deck => (
+                <button key={deck.id} onClick={() => tap(deck)} aria-label={`Go to ${deck.name}. ${deck.in_short}`} className="rounded-lg border border-emerald-700 bg-white p-3 text-left hover:bg-emerald-50">
+                  <span className="block font-semibold text-stone-900"><span aria-hidden="true">{iconOf(deck)}</span> {deck.name}</span>
+                  <span className="mt-1 block text-stone-600">{deck.in_short}</span>
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
         <p className="mt-1"><Link to="/play/records" className="inline-block py-1 font-medium text-emerald-700 underline">🏆 Achievements</Link> <span aria-hidden="true">·</span> <Link to="/real" className="inline-block py-1 font-medium text-emerald-700 underline">🌍 In real life</Link></p>
         {regions.length > 1 ? (
           <div role="group" aria-label="Which map" className="mt-3 flex flex-wrap gap-2">
@@ -325,13 +354,13 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
               );
             })}
           </svg>
-          {planned.map(({ name, icon, ...spot }) => {
+          {planned.map(({ name, icon, research, ...spot }) => {
             const { x, y } = at(spot);
             return (
               <button key={name} onClick={() => { setIdea(name); setWay(null); }} aria-pressed={idea === name} className="absolute flex w-[6.5rem] -translate-x-1/2 flex-col items-center text-center" style={{ left: `${(100 * x) / width}%`, top: `${(100 * (y - 19)) / height}%` }}>
                 <span aria-hidden="true" className={`flex h-10 w-10 items-center justify-center rounded-full border-2 border-dashed text-lg ${idea === name ? 'border-stone-900' : 'border-stone-400'} bg-stone-50`}><span className="opacity-50 grayscale">{icon}</span></span>
                 <span className="mt-0.5 max-w-[5rem] px-0.5 text-xs leading-tight text-stone-600">{name}</span>
-                <span className="px-1 text-[0.6875rem] leading-tight text-stone-600">Future idea</span>
+                <span className="px-1 text-[0.6875rem] leading-tight text-stone-600">{researchLabel(research)}</span>
               </button>
             );
           })}
@@ -374,6 +403,8 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
             );
           })}
         </div>
+        {special.length > 0 && <p className="px-1 pt-1 text-xs text-stone-600">✨ Special features met: {special.filter(f => met.includes(f)).length} of {special.length} · {special.map(f => <span key={f.id}><span aria-hidden="true">{f.icon}</span><span className="sr-only">{f.name[preferences.speciesLanguage]}, </span> </span>)}</p>}
+        {planned.length > 0 && <ResearchCounts playable={here.length} planned={planned} />}
         {tracks.length > 0 && <p className="px-1 pt-1 text-xs text-stone-600">Tap the signs on the lines to see what can cross: {listed([...new Set(tracks.flatMap(p => p.by))].map(by => `${WAY_ICON[by]} ${BY[by]}`), Infinity)}.{tracks.some(isBlocked) && ' 🚧 A blocked stream. 🔑 The place it can be opened from.'}{laddersOnly > 0 && ' 🪜 Blocked, but a few kinds climb the ladder.'}{rivers.length > 0 && ' Blue: water, dashed where something blocks it.'}{tracks.some(p => p.road && !p.by.includes('land')) && ' 🚗 A road in the way of those on foot.'}</p>}
         {tracks.length > 0 && <p className="px-1 pt-1 text-xs text-stone-600"><span aria-hidden="true" className="mr-1 inline-block h-3 w-3 rounded-full border-2 border-stone-500 bg-emerald-200 align-[-2px]" />Green: this patch can help its neighbors.</p>}
       </div>
@@ -391,8 +422,9 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
               setPicked('oyster_reef');
               setAsked(n => n + 1);
             }}>Show Oyster reef on the map</button>
-          </> : <p className="font-medium">💡 An idea for the future. You can’t play here yet.</p>}
+          </> : <p className="font-medium">You can’t play here yet.</p>}
           <p>{about.about}</p>
+          <Research research={about.research} />
           {about.real && <p><Link to={realPlace(about.name)} className="inline-block py-1 font-medium text-emerald-700 underline">🌍 Learn more about the real place</Link></p>}
         </section>
       )}
@@ -444,6 +476,8 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
             );
           })}
         </ul>
+        <Special key={place.id} title="Special here" features={featuresOfPlace(place)} fresh={featuresOfPlace(place).filter(f => !met.includes(f))} />
+        <Research research={place.research} />
       </section>}
 
       <section aria-label="Lines" className="space-y-2">

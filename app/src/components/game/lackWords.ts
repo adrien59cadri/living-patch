@@ -1,7 +1,8 @@
 import { fitWords } from '../../lib/habitatSteps';
-import { groundNote, lackOf, nameOf } from '../../lib/game';
+import { lackOf } from '../../lib/arrivals';
+import { groundNote, nameOf } from '../../lib/ground';
 import { growsIn, waitsFor } from '../../lib/slow';
-import type { Board, GameState } from '../../lib/game';
+import type { Board, GameState } from '../../lib/board';
 
 /** What an animal is still waiting for, in a few words */
 export function lackWords(board: Board, state: GameState, id: string): string | null {

@@ -6,15 +6,15 @@ December 2026. What comes next, and what is still open. All maps are on [one pag
 
 ## Next
 
-Work that takes many tokens goes to Codex by default: research, large refactors with a clear check, many records or files. Claude keeps what is small and needs a decision about the game, writes the tasks and reviews them. Rule changes go one at a time, as each touches the same few files. A row can be done side by side.
+Work that takes many tokens goes to the laptop by default: research, large refactors with a clear check, many records or files. The reviewer keeps what is small and needs a decision about the game, writes the tasks and reviews them. Rule changes go one at a time, as each touches the same few files. A row can be done side by side.
 
-| | Claude | Codex |
+| | Reviewer | Laptop |
 |---|---|---|
-| **Now** | Review the open plans, and ask the player the [map questions](maps.md#decisions-for-the-player) | Finish tasks 51 and 52, then the place sheets in the [queue](tasks.md) |
-| **Then** | Bring the [maps](maps.md) up to date from the sheets | Test whether the order matters (60), then the cleanup (61, 45, 62) |
+| **Now** | Review the open plans, and ask the player about the [map](maps.md#decisions-for-the-player) | The place sheets in the [queue](tasks.md) |
+| **Then** | Bring the [maps](maps.md) up to date from the sheets | Test whether the order matters (60), then the cleanup (61, 62) |
 | **After** | Choose the next place with the player | Build it with the [guide and deck tasks](#species-packs-for-future-places) |
 
-Claude reviews gameplay with the player before choosing the next design. Codex can continue independent work in [queue order](tasks.md) during review. Before starting a change to shared rules, check open PRs and agree who owns the affected files.
+The reviewer reviews gameplay with the player before choosing the next design. The laptop can continue independent work in [queue order](tasks.md) during review. Before starting a change to shared rules, check open PRs and agree who owns the affected files.
 
 ### Playtest questions
 
@@ -24,14 +24,14 @@ New places go straight on the map as [in development](places.md). The oyster ree
 2. Can a pond player predict the habitat after End, name what will leave and tell when they can repair a dam? Check the top bar with the box closed before tuning any rules.
 3. **Make one late decision worth weighing.** In the [Step back audit](https://github.com/adrien59cadri/living-patch/pull/181), care earned the achievement on 11 of 12 seeds and points on 10. Yet only 4 of 480 care turns after chapter four offered two affordable actions among planting, pulling, paying, dam work and nursery construction. That count includes turns after success. It cannot tell us whether players cared about either option.
 
-   Have Codex export chapter-five replay links from the audit for seeds `long-p3001!valley1` and `long-p3004!valley1`. Claude can then try both with the player. Care won on the first and stalled on the second. Try a paper version where the next payment competes with preparing a vulnerable wet margin. Ask when the player would defer payment and why. Before adding another rule, compare turns **before success**, repeated offers, spare effort and losses against the same 12 seeds. Keep the one monitoring group and leave the trial optional during review.
+   Have the laptop export chapter-five replay links from the audit for seeds `long-p3001!valley1` and `long-p3004!valley1`. The reviewer can then try both with the player. Care won on the first and stalled on the second. Try a paper version where the next payment competes with preparing a vulnerable wet margin. Ask when the player would defer payment and why. Before adding another rule, compare turns **before success**, repeated offers, spare effort and losses against the same 12 seeds. Keep the one monitoring group and leave the trial optional during review.
 4. **Test moving a map between devices.** Use [Copy map](https://github.com/adrien59cadri/living-patch/pull/179) on one device and preview it on another with a different region already in progress. Check a disabled pack, conflicting difficulty and an older saved patch. A refusal should identify the first problem and leave both regions intact. For a valid transfer, compare the next turn, stream connections and lessons, then undo and check the original map. Keep a small, versioned example in the replay tests.
 
 ## Maintenance and coordination
 
-These priorities run alongside the table above. They are proposals until Claude adds a scoped task to the queue.
+These priorities run alongside the table above. They are proposals until the reviewer adds a scoped task to the queue.
 
-| Priority | Claude | Codex | Ready for review when |
+| Priority | Reviewer | Laptop | Ready for review when |
 |---|---|---|---|
 | **P0 · Documentation** | Decide which plans still guide the game and which belong in the archive. | Move completed tasks out of the active queue, repair references and remove duplicated instructions. | A reader can find the next task, current rules and historical decisions without reconciling conflicting lists. |
 | **P1 · Simulation code** | Pick the next responsibility after the [herd extraction](https://github.com/adrien59cadri/living-patch/pull/170) and identify behavior that must stay fixed. | Move one responsibility per PR, keeping turn order and the public API stable. | The [fixed games](simulation.md#fixed-games) pass without refreshing them, the same `SAMPLES=1` audit matches byte for byte, and the PR reports runtime and save compatibility. |
@@ -42,9 +42,9 @@ These priorities run alongside the table above. They are proposals until Claude 
 
 **Queue ownership.** Use the [draft PR workflow](tasks.md) for claims and completion. The [document checker](../scripts/check-docs.mjs) already catches duplicate task numbers and missing sections.
 
-**After the [game split](tasks.md#45-split-gamets).** Consider dealing, dependencies and losses, scoring and daily goal generation in that order. Keep turn coordination in `game.ts`. Put changes to outcomes in separate rule PRs with a replay decision.
+**Game code.** Each subject has [its own file](implementation.md#where-the-rules-are). Keep turn coordination in `game.ts`. Put changes to outcomes in separate rule PRs with a replay decision.
 
-**Handoff for each place.** Claude opens the [guide and deck tasks](#species-packs-for-future-places). Codex returns the guide changes, evidence gaps and affected decks for review before connecting the place to the map. Claude reviews the playable result and decides whether to expand it.
+**Handoff for each place.** The reviewer opens the [guide and deck tasks](#species-packs-for-future-places). The laptop returns the guide changes, evidence gaps and affected decks for review before connecting the place to the map. The reviewer reviews the playable result and decides whether to expand it.
 
 ## On trial
 
@@ -63,8 +63,8 @@ From the [audit](simulation-audit.md), in the suggested order.
 
 | Proposal | Size | What to try |
 |---|---|---|
-| **P4 · Explanations** | Small | Say in the debug log which need was lost. Test whether the order of feeding should matter |
-| **P6 · Balance** | Medium | Hiring volunteers early, late or never. Culling against hunting. A use for spare effort late in a game ([great works](late-game.md)) |
+| **P4 · Explanations** | Small | The debug log says which need was lost ([how](simulation.md#reproduce-a-report)). Left: test whether the order of feeding should matter |
+| **P6 · Balance** | Medium | [Task 77](tasks.md#77-is-there-one-best-way-to-play). Hiring volunteers early, late or never. Culling against hunting. A use for spare effort late in a game ([great works](late-game.md)) |
 | **P5 · Ecological depth** | Large | Shared food, cycles of predator and prey, slow recovery, [seasons](archive/seasons-plan.md). One at a time, each with a scenario that shows the difference |
 | **P8 · Connected landscapes** | Large | Effects downstream, refuges and return through corridors. A change in one patch can be traced to an action in another |
 
@@ -95,7 +95,7 @@ Keep the distinction between residents that depend on local food and roaming ani
 - [Slower pace](archive/slower-pace.md). Test a combined card and action area, readability at 100 residents and recurring late work. Ask what players remember placing and whether they can tell why a plant still needs time.
 - [Seasons](archive/seasons-plan.md) stay on hold. Check winter food, bloom and fruit dates first. Try simulation variant 8 with one winter turn. Check four months of puzzles, careless success below 50% and whether players can explain departures. Test establishment and water together before seasonal drought, seed banks and multi-year dispersal.
 - Before multi-year play, test a local profile, a full progress backup and persistent browser storage. Defer accounts and sync until requested. Keep personal sightings separate from the game journal.
-- [Changing land](archive/land-plan.md). Consider a shared land description and pond to meadow to woods transitions. Compare shade, gaps and sun. Show at most two changing conditions at once. Check evidence for litter and earthworms before adding another.
+- [Changing land](land-plan.md) has a plan, and the player answered its questions. Tasks 81 to 84 follow it. Leaf litter and earthworms wait for evidence.
 - [Fungi](archive/plan-fungi-support.md). Check guide coverage, taxonomy filters, sighting counts and the initial five-species target. Research host and substrate links, seasonal guides and regional gaps. Decide whether spore tools or cultivation and foraging guides belong here.
 - Test land shapes behind the web, simple icons for setbacks, a watch-only mode, good and bad years and the gap between creek and woodland daily scores. Review the Huron skipper and missing local prey before expanding decks.
 
@@ -110,7 +110,7 @@ Keep the distinction between residents that depend on local food and roaming ani
 
 - **To watch**: the same first chapter three times over feels like work. An opened neighbor should help the next patch enough to skip some of it
 - **One long goal that rewards the order**: for example eels all the way to the Backyard wood in the fewest turns, kept in the achievements
-- **Whole maps can wait too** (idea from a player): finishing something on one map opens the next. France could open once one patch in Pennsylvania stands on its own, a salmon river in the Northwest once every river of a map runs free, and a coast with an oyster reef once Tinicum is healthy. The map then says what it waits for. It starts when France is more than a first version, since a reward has to be worth it. Anyone who already added France keeps it
+- **The world map becomes the campaign** (decided by the player, December 2026): maps open one after another, the first is the easiest, and each new one brings new work and new kinds of places. See [maps](maps.md#one-map-after-another) and [task 74](tasks.md#74-the-world-map-as-the-campaign)
 
 **Help between patches, later**
 
@@ -145,7 +145,7 @@ Consider additional starts for Backyard wood and Tinicum. Preserve deals already
 
 ### Smaller ideas
 
-- **[Rivers](river-ideas.md)**: gravel beds for fish to spawn in, barriers that also keep invaders out, and a real dam removal on the Pennypack
+- **[Rivers](river-ideas.md)**: gravel beds for fish to spawn in ([task 78](tasks.md#78-gravel-beds-for-spawning-fish)), barriers that also keep invaders out, and a real dam removal on the Pennypack
 - **Which organisms to show**: birds only, plants only and so on, with presets. See the [original proposal](archive/plan-organism-type-preferences.md), to be checked against today's guides first
 - **More about plants**: whether they cause allergies, and how they spread (seed, runners, pieces), on their pages and as filters
 - **[Great works](late-game.md)** for a grown patch: one lasting purpose for the effort that piles up
@@ -231,5 +231,4 @@ The Loire and Allier salmon ([knowledge](knowledge/france.md)) would be the same
 
 ### Shared development tools
 
-- A command that shows the first illegal move or unexpected loss of a copied code
 - When the same review keeps coming back, extend a [shared skill](../.claude/skills/) before adding a new one

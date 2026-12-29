@@ -33,7 +33,7 @@ flowchart TD
 
 [decks.ts](../app/src/lib/decks.ts) selects a place and its regional occurrences. A deck is the pool of recorded candidates. The **board** is one deal from that pool. **State** is the changing patch, counts, effort, cards, threats and progress. A **move** is one decision. Playing three cards and ending the turn makes four moves.
 
-[buildBoard in game.ts](../app/src/lib/game.ts) orders candidates by ID, expands group targets to local members when needed and discards self-targets. The grazer becomes a separate herd. Invasive species with suitable suppression links become threats. The ordinary pool uses species with no regional status flag.
+[buildBoard in deal.ts](../app/src/lib/deal.ts) orders candidates by ID, expands group targets to local members when needed and discards self-targets. The grazer becomes a separate herd. Invasive species with suitable suppression links become threats. The ordinary pool uses species with no regional status flag.
 
 Starting with plants, the engine repeatedly admits candidates for which each required need has a reachable provider. A closed circle of predators with no route to food cannot get started. This initial depth answers whether a species can be supported. Its eventual score uses the chains actually present.
 
@@ -41,7 +41,7 @@ A seed selects the land, starting community, threats, wish and pile within the d
 
 ### Why a daily puzzle has stars
 
-The date identifies the daily deal. Outside Pennypack, `puzzleIn` appends the deck ID. [buildPuzzle](../app/src/lib/game.ts) tries up to 24 deals. For each, `bestGame` explores possible moves, merges similar states and keeps a limited number of promising paths (normally eight). It can see the pile. Its best score is a benchmark, with no guarantee of optimal play.
+The date identifies the daily deal. Outside Pennypack, `puzzleIn` appends the deck ID. [buildPuzzle](../app/src/lib/puzzle.ts) tries up to 24 deals. For each, `bestGame` explores possible moves, merges similar states and keeps a limited number of promising paths (normally eight). It can see the pile. Its best score is a benchmark, with no guarantee of optimal play.
 
 The preferred deal lets the search meet the wish and score at least 60, with the casual strategy at most 45% of that score. Otherwise the best fallback favors a fulfilled wish. Star cutoffs are 25%, 55% and 85% of the benchmark, rounded to whole points with a minimum of one. For a benchmark of 120 that means 30, 66 and 102.
 
@@ -124,8 +124,8 @@ The preview `lossesNext` plays the coming turn and returns its loss records, so 
 | [Water box](../app/src/lib/waterView.ts) | The forecast plays three End moves on copies to identify plant losses if you do nothing. Job previews apply one move to a copy before forecasting. The history graph uses the stored amount and usable limit at each recorded turn. |
 | [Beaver pond](../app/src/lib/water.ts) in daily games | Water ranges from meadow through wet meadow and marsh to pond. Losing a dam drops the level. Plants feed beavers, beavers raise water and the new level changes which plants can stay. Dry years interrupt recovery. |
 | Pond and wet ground | Digging a pond releases reserved aquatic species. A dam can wet the surrounding ground. Wetland ratings change room for plants. These effects are distinct from the Beaver pond's water gauge. |
-| [Meadow](../app/src/lib/growth.ts) | Woody growth moves open land toward young woods. Voles slow succession. Mowing restores open ground but can reduce grass dwellers and insects. A management plan can keep part open. |
-| [Backyard wood](../app/src/lib/light.ts) | Felling opens a gap immediately. Girdling delays the opening and leaves standing wood. Crowns close over time. Light helps both the understory and weeds. |
+| [Meadow](../app/src/lib/land.ts) | Woody growth moves open land toward young woods. Voles slow succession. Mowing restores open ground but can reduce grass dwellers and insects. A management plan can keep part open. |
+| [Backyard wood](../app/src/lib/land.ts) | Felling opens a gap immediately. Girdling delays the opening and leaves standing wood. Crowns close over time. Light helps both the understory and weeds. |
 | Élorn valley | Hedge-forming plants hold soil back. Runoff can drive out species that require clean gravel. Habitat engineering can therefore protect a fish without feeding it. |
 
 ## How species travel
@@ -168,7 +168,7 @@ The [copy buttons](../app/src/components/game/CopyLog.tsx) expose three differen
 | Button | Contents and use |
 |---|---|
 | Copy log | Human-readable changes and points. Use it to explain a turn. |
-| Copy full details | The move history, current effort, herd, land, invaders, wish, offers, losses and counts, then a line beginning `Replay code: `. Use this when a card or loss looks wrong. |
+| Copy full details | The move history, current effort, herd, land, invaders, wish, offers, losses with their causes and counts, then a line beginning `Replay code: `. Use this when a card or loss looks wrong. |
 | Copy short code | A check line with seed, setting, displayed turn, species count and score, then `Short code: ` and a compact record. Use it for a quick reproduction. |
 
 [debugLog.ts](../app/src/lib/debugLog.ts) stores the place, mode, seed, rules, optional help and ordered moves. The full form is JSON with moves such as `add plant_white-oak` or `end`. The short form is `place/mode/seed/rules/moves[/help]`. The help fields are donor ID, name, travelers, seeds, stock and waterway arrivals, separated by plus signs. Lists use commas.
@@ -199,11 +199,13 @@ One threatened species contributes two points. There are no scoring pairs or foo
 
 ### Reproduce a report
 
-1. Keep the original text and check line. [codeIn](../app/src/lib/debugLog.ts) looks for a full replay line. Missing markers give null and malformed JSON can throw. For a short code, `shortCodeIn` needs a board-building callback because each move changes the choices for the next one. These are developer helpers. There is no need to overwrite a player's save.
-2. Load the same pack and deck. Use `longGameIn` or `wildGameIn` with the original seed, version and help. For a daily board, resolve the place suffix once and use the daily puzzle selection path. For campaign goals use `campaignBoard` with the matching campaign. A patch code does not contain the entire campaign history.
-3. Run `replay(board, moves)` or [timelineOf](../app/src/lib/timeline.ts). Decoding alone does not prove the moves are legal. If replay returns null, step through `play` until a move returns the previous state. Inspect that move's price, row, blockers, chapter and effort.
-4. Compare `state.turn + 1`, `state.patch.length` and `totalOf(board, state)` with the check line. A matching score can hide different counts. Compare full details where available. In a timeline, state zero is the deal and state i follows i moves. Find the first difference before tracing later losses.
-5. Use [debugLog.test.ts](../app/src/lib/__tests__/debugLog.test.ts) as a working example. From the root run `npm --prefix app test -- debugLog.test.ts timeline.test.ts arrivals.test.ts patches.test.ts`. A durable regression test checks the resulting state as well as decoding.
+1. Keep the original text with its check line, and run `npm run replay -- "<code or log>"`. A file or piped text works too. It accepts short and full codes for daily, Long and Let them come games, and saves nothing.
+2. Read the first lines. They say whether the check line matches, or name the first move that is not possible, with its turn, price, effort and what was on offer.
+3. Read the table: every move with turn, effort, species, invaders and score. It shows the last 20 moves, or all with `--all`. A matching score can hide different counts, so compare full details where available.
+4. Read the losses. Each has its turn, its reason, the need that was lost (food, home, water or another species) and the chain back to what began it. Losses without a lost need were taken directly, by deer or a flood for example. [lossCauses.ts](../app/src/lib/lossCauses.ts) only reads the reasons that the game recorded. The same lines are in **Copy full details**.
+5. Write a regression test that checks the resulting state, not only decoding. [reproduce.test.ts](../app/src/lib/__tests__/reproduce.test.ts) and [debugLog.test.ts](../app/src/lib/__tests__/debugLog.test.ts) are examples.
+
+A patch code does not hold campaign goals or history. For those use `campaignBoard` with the matching campaign.
 
 For a long code that no longer reproduces, first check historical links, deck additions and starting help in the [compatibility guide](implementation.md#changing-a-deal-or-rule). A changed deal can assign a different species to the same short index.
 

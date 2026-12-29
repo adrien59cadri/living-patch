@@ -1,5 +1,5 @@
-import { nameOf } from '../../lib/game';
-import type { Board, GameState } from '../../lib/game';
+import { nameOf } from '../../lib/ground';
+import type { Board, GameState } from '../../lib/board';
 import { ADDS_A_TURN, GROWS_OTHER, GROWS_SHRUB, GROWS_TREE, growsIn, youngOf } from '../../lib/slow';
 import { Photo } from './Photo';
 

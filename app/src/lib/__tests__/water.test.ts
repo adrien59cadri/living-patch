@@ -2,8 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { longGameIn, puzzleIn } from '../decks';
-import { ROOM_TOO_WET, canLive, groundNote, priceOf, unmetNeeds, play, replay, roomFor, startGame } from '../game';
-import type { GameState, Move } from '../game';
+import { play, replay, startGame } from '../game';
+import { groundNote } from '../ground';
+import { canLive, unmetNeeds } from '../needs';
+import { ROOM_TOO_WET } from '../numbers';
+import { roomFor } from '../population';
+import { priceOf } from '../prices';
+import type { GameState, Move } from '../board';
 import { MARSH, MEADOW, POND, WET_MEADOW, fitAt } from '../water';
 
 const { species, symbiosis, decks, speciesById } = buildIndexes([basePack]);

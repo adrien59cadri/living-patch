@@ -3,7 +3,7 @@ import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { longGameIn, wildGameIn } from '../decks';
 import { startGame } from '../game';
-import type { GameState } from '../game';
+import type { GameState } from '../board';
 import { restartWorld, saveLong } from '../gameStorage';
 import { MOST_KEPT, clearRecords, hasRecords, readRecords } from '../recordStore';
 import { firstsIn, saveFirsts, saveMapRecord, savePatchRecord } from '../records';

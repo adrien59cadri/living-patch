@@ -1,7 +1,10 @@
 import { useState } from 'react';
-import { STEP_POINTS, chainSteps, countOf, dangersOf, isThreatened, isThriving, linksOf, nameOf, pillarsOf } from '../../lib/game';
+import { dangersOf } from '../../lib/game';
+import { countOf, isThreatened, nameOf } from '../../lib/ground';
+import { STEP_POINTS } from '../../lib/numbers';
+import { chainSteps, isThriving, linksOf, pillarsOf } from '../../lib/score';
 import { TightName } from './TightName';
-import type { Board, GameState } from '../../lib/game';
+import type { Board, GameState } from '../../lib/board';
 import { ROW_HEIGHT, layoutWeb } from '../../lib/webLayout';
 import { Photo } from './Photo';
 import type { Marks } from '../../lib/points';

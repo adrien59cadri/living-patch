@@ -1,7 +1,9 @@
 import { EVENT_IDS } from '../../../pack-tools/lib/campaign-events';
 import type { EventId } from '../../../pack-tools/lib/campaign-events';
-import { capacityOf, countOf, isPlant, mostOf, nameOf, setbackOf } from './game';
-import type { Board, GameState } from './game';
+import { countOf, isPlant, mostOf, nameOf } from './ground';
+import { capacityOf } from './herd';
+import { setbackOf } from './trouble';
+import type { Board, GameState } from './board';
 
 /*
  * What happened in a patch while the player was elsewhere, in a campaign. The patch stays as it was left, and

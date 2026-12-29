@@ -2,9 +2,11 @@ import { expect, it } from 'vitest';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { longGameIn } from '../decks';
-import { costOf, mostOf, play, ROOM, startGame } from '../game';
-import { GROWTH, growthFit } from '../growth';
-import { LIGHT, lightFit } from '../light';
+import { play, startGame } from '../game';
+import { mostOf } from '../ground';
+import { ROOM } from '../numbers';
+import { costOf } from '../prices';
+import { GROWTH, LIGHT, growthFit, lightFit } from '../land';
 import { WATER, fitAt } from '../water';
 import { fitWords, nextStep, stepsOf, workPreview } from '../habitatSteps';
 

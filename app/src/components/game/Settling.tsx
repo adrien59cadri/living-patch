@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { nameOf } from '../../lib/game';
-import type { Board, GameState } from '../../lib/game';
+import { nameOf } from '../../lib/ground';
+import type { Board, GameState } from '../../lib/board';
 import { settlingOf, youngSince, youngWords } from '../../lib/settling';
 import { Photo } from './Photo';
 import { TightName } from './TightName';

@@ -1,10 +1,11 @@
-import { VOLES_HOLD, isOpenLife } from './growth';
-import { isFloorPlant } from './light';
+import { VOLES_HOLD, isFloorPlant, isOpenLife } from './land';
 import type { Species, Start } from '../types';
-import {
-  BEAVERS_DAM, HEDGE_KINDS, KEYSTONE_LINKS, LIVING_BANK, PILLAR_LINKS, THRIVING_AT, bankOf, damBuilders, floorPlants, hedgeOf, isThreatened, isThriving, isWet, likesWetGround, pillarsOf, setbackOf,
-} from './game';
-import type { Board, GameState, Need } from './game';
+import { damBuilders, isThreatened, isWet, likesWetGround } from './ground';
+import { floorPlants } from './landSteps';
+import { BEAVERS_DAM, HEDGE_KINDS, KEYSTONE_LINKS, LIVING_BANK, PILLAR_LINKS, THRIVING_AT } from './numbers';
+import { isThriving, pillarsOf } from './score';
+import { bankOf, hedgeOf, setbackOf } from './trouble';
+import type { Board, GameState, Need } from './board';
 import { belongsIn, onlyIn, settingById } from './settings';
 import type { Setting } from './settings';
 import { MEADOW, WET_HABITATS } from './water';

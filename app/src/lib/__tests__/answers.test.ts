@@ -3,8 +3,10 @@ import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { goalsNow, helpsGoal } from '../chapters';
 import { longGameIn } from '../decks';
-import { canLive, isUnhunted, movesOnNext, play, startGame } from '../game';
-import type { GameState } from '../game';
+import { movesOnNext, play, startGame } from '../game';
+import { canLive } from '../needs';
+import { isUnhunted } from '../population';
+import type { GameState } from '../board';
 
 const { species, symbiosis, decks } = buildIndexes([basePack]);
 const pond = decks.find(d => d.id === 'beaver_pond')!;

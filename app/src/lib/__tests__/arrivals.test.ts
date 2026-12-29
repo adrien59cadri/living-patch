@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { COME_AT_ONCE, NEARBY, canDo, canMoreCome, WILD_EFFORT_PER_TURN, canAdd, incomeOf, lackOf, nearbyOf, play, replay, startGame } from '../game';
-import type { GameState, Move } from '../game';
+import { canMoreCome, lackOf } from '../arrivals';
+import { play, replay, startGame } from '../game';
+import { nearbyOf } from '../needs';
+import { COME_AT_ONCE, NEARBY, WILD_EFFORT_PER_TURN } from '../numbers';
+import { canDo, canAdd, incomeOf } from '../prices';
+import type { GameState, Move } from '../board';
 import { wildGameIn } from '../decks';
 import { historyOf } from '../turns';
 import { buildIndexes } from '../../data';

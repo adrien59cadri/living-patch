@@ -3,6 +3,7 @@ import { fileURLToPath } from 'url';
 import { describe, it, expect } from 'vitest';
 import { bundlePack } from '../../lib/bundle.js';
 import { checkDataset, loadDataset } from '../../lib/dataset.js';
+import { fillDecks } from '../../lib/bundle.js';
 import { DeckSchema } from '../../lib/schema.js';
 import type { Deck, GuideSpecies, Interaction, Pack, Taxon } from '../../lib/schema.js';
 import type { Region } from '../../lib/vocabulary.js';
@@ -88,6 +89,40 @@ describe('guides', () => {
 });
 
 describe('decks', () => {
+  it('refuses a type of land that is unknown, and a change that cannot begin there', () => {
+    const deck = (land: object) => ({ id: 'park', name: 'Park', near: 'town', region: 'france', about: 'a', source: 'https://example.com', checked: '2026-01-01',
+      state: 'published', lands: [{ land: 'meadow', setbacks: ['blight'], ...land }], species: ['bird_a'], map_spot: [0, 0] });
+    expect(DeckSchema.safeParse(deck({ begins_as: 'meadow', changes: ['grows_up', 'mown'] })).error?.issues).toBeUndefined();
+    expect(DeckSchema.safeParse(deck({ begins_as: 'moor' })).success).toBe(false);
+    expect(DeckSchema.safeParse(deck({ begins_as: 'meadow', changes: ['burns'] })).success).toBe(false);
+    const errors = (land: object) => errorsOf([a, b], [pack('p', 'france', ['bird_a', 'bird_b'], [DeckSchema.parse(deck(land))])]).join();
+    // Mowing back begins from what grew up, so it counts once growing up is there
+    expect(errors({ begins_as: 'meadow', changes: ['mown', 'grows_up'] })).not.toContain('can never be');
+    expect(errors({ begins_as: 'meadow', changes: ['mown'] })).toContain('meadow can never be a type that "mown" begins from');
+    expect(errors({ changes: ['mown'] })).toContain('not what it begins as');
+    expect(errors({ begins_as: 'pond', wood: 'mixed' })).toContain('never becomes one');
+  });
+  it('can have the life of another deck, but not of one that borrows itself or is elsewhere', () => {
+    const deck = (id: string, more: object) => DeckSchema.parse({ id, name: id, near: 'town', region: 'france', about: 'a', source: 'https://example.com', checked: '2026-01-01',
+      lands: [{ land: 'woods', setbacks: ['blight'] }], map_spot: [id.length, 0], state: 'published', ...more });
+    const park = deck('park', { species: ['bird_a', 'bird_b'] });
+    const errors = (...decks: Deck[]) => errorsOf([a, b], [pack('p', 'france', ['bird_a', 'bird_b'], fillDecks(decks))]).filter(e => e.includes('the life of'));
+    expect(fillDecks([deck('woods', { life_of: 'park' }), park])[0].species).toEqual(park.species);
+    expect(errors(park, deck('woods', { life_of: 'park' }))).toEqual([]);
+    expect(errors(park, deck('woods', { life_of: 'park' }), deck('meadow', { life_of: 'woods' }))).toHaveLength(1);
+    expect(errors(park, deck('woods', { life_of: 'park', region: 'florida' }))).toHaveLength(1);
+    expect(errors(park, deck('woods', { life_of: 'nowhere' }))).toHaveLength(1);
+    expect(() => deck('woods', {})).toThrow(/List the species/);
+  });
+  it('have one start on one land on the map, where they say so', () => {
+    const deck = (start: object, on_map: string) => DeckSchema.parse({ id: 'park', name: 'Park', near: 'town', region: 'france', about: 'a', source: 'https://example.com', checked: '2026-01-01',
+      lands: [{ land: 'woods', setbacks: ['blight'] }, { land: 'creek', setbacks: ['flood'] }], species: ['bird_a'], map_spot: [0, 0], state: 'published',
+      starts: [{ id: 'flood', name: 'F', icon: 'f', about: 'a', source: 'https://example.com', job: 'j', goal: 'bank', species: ['bird_a'], ...start }], on_map: { name: 'Lower park', start: on_map } });
+    const errors = (...of: Parameters<typeof deck>) => errorsOf([a, b], [pack('p', 'france', ['bird_a', 'bird_b'], [deck(...of)])]).filter(e => e.includes('on the map')).join();
+    expect(errors({ land: 'creek' }, 'flood')).toBe('');
+    expect(errors({ land: 'creek' }, 'deer')).toContain('not one of its starts');
+    expect(errors({}, 'flood')).toContain('must name one land');
+  });
   it('requires a publication state and a note for unfinished decks', () => {
     const deck = { id: 'park', name: 'Park', near: 'town', region: 'france', about: 'a', source: 'https://example.com', checked: '2026-01-01',
       lands: [{ land: 'woods', setbacks: ['blight'] }], species: ['bird_a'], map_spot: [0, 0] };

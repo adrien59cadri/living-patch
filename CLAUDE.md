@@ -1,6 +1,6 @@
 # LivingPatch – shared repository instructions
 
-Claude is the primary agent. Codex, Copilot and other assistants should use this file and the existing project docs. Keep shared rules here once. Do not create parallel agent instruction files or copy guidance between tools.
+All assistants use this file and the existing project docs. Keep shared rules here once. Do not create parallel agent instruction files or copy guidance between tools.
 
 Keep always-loaded instructions (`CLAUDE.md` and `pack-tools/.instructions.md`) within **500 words and 60 lines combined**. Write short, direct rules. Link to details and examples instead of embedding them. Run `npm run check:instructions` after edits.
 

@@ -1,16 +1,24 @@
-import { fieldJob } from '../../lib/setbacks';
+import { fieldJob, SETBACKS } from '../../lib/setbacks';
 import { settlementJobs } from '../../lib/settlement';
 import { LandProfile } from './HabitatSteps';
 import { workPreview } from '../../lib/habitatSteps';
-import { Fragment } from 'react';
+import { Fragment, useState } from 'react';
 import { WaterBox, type WaterLink } from './WaterBox';
 import { repairNews, waterPreview } from '../../lib/waterView';
 import { profiles } from '../../lib/waterBudget';
-import { useState } from 'react';
 import { MEADOW, POND, WATER } from '../../lib/water';
-import { GAPS, GIRDLED_FALLS_AFTER, LIGHT } from '../../lib/light';
-import { GROWTH, THICKET, VOLES_HOLD } from '../../lib/growth';
-import { closesNext, crownsCloseNext, leftInShade, treeToCut, hurtByMowing, leftShaded, seedlingEaters, MOST_SEEDS, SEED_COST, THRIVING_AT, canHelp, fromWhere, BEAVERS_DAM, HEDGE_KINDS, hedgeOf, isHeldByPlants, biteOf, damBuilders, likesDryGround, DRIVES_PEST_OUT, appetiteOf, canDo, dependOn, diesNext, firstToLeave, risksOf, eatenNext, incomeOf, isExposed, nameOf, nativesNeeded, plantsAtRisk, priceOf, attackedNext, bankOf, isWalled, LIVING_BANK, eatersOf, countOf, raisable, raisedNext, NURSERY_GROWS, RAISE_SCARCEST, isUnhunted, nextArrival, setbackOf, strippedNext, LONG_INVADER_EVERY, isOver, CHAPTER_POND_COST, RUNAWAY_BITE, wantBox, damKeepers, comersOf, neighborOf, hasFawnHunter, isLasting, isMixed, plantKinds, MIX_KINDS } from '../../lib/game';
+import { GAPS, GIRDLED_FALLS_AFTER, GROWTH, LIGHT, THICKET, VOLES_HOLD } from '../../lib/land';
+import { fromWhere, comersOf, neighborOf } from '../../lib/arrivals';
+import { damBuilders, likesDryGround, nameOf, countOf, isOver, damKeepers, isLasting, isMixed, plantKinds } from '../../lib/ground';
+import { biteOf, appetiteOf, eatenNext, isWalled } from '../../lib/herd';
+import { diesNext, nativesNeeded, attackedNext, eatersOf, nextArrival } from '../../lib/invaders';
+import { closesNext, leftAt, treeToCut, hurtByMowing, seedlingEaters } from '../../lib/landSteps';
+import { dependOn, risksOf } from '../../lib/needs';
+import { MOST_SEEDS, SEED_COST, THRIVING_AT, BEAVERS_DAM, HEDGE_KINDS, DRIVES_PEST_OUT, LIVING_BANK, NURSERY_GROWS, RAISE_SCARCEST, LONG_INVADER_EVERY, CHAPTER_POND_COST, RUNAWAY_BITE, MIX_KINDS } from '../../lib/numbers';
+import { canHelp, raisable, raisedNext, wantBox } from '../../lib/nursery';
+import { isUnhunted, strippedNext, hasFawnHunter } from '../../lib/population';
+import { canDo, incomeOf, priceOf } from '../../lib/prices';
+import { hedgeOf, isHeldByPlants, firstToLeave, isExposed, plantsAtRisk, bankOf, setbackOf } from '../../lib/trouble';
 import { learnText, learnedIn, stillToLearn } from '../../lib/tree';
 import type { LearnId, WorldMove } from '../../lib/tree';
 import { WORLD_ACTIONS, actionsNow } from '../../lib/actions';
@@ -21,10 +29,33 @@ import { lackWords } from './lackWords';
 import { LearnMore } from './LearnMore';
 import type { LessonId } from '../../lib/lessons';
 import type { Species } from '../../types';
-import type { Board, GameState, Move } from '../../lib/game';
+import type { Board, GameState, Move } from '../../lib/board';
 
 const names = (board: Board, ids: string[]) =>
   (ids.length > 2 ? `${ids.slice(0, 2).map(id => nameOf(board, id)).join(', ')} and ${ids.length - 2} more` : ids.map(id => nameOf(board, id)).join(' and '));
+
+/** Check potential victims individually. A hedge can shelter the patch as a whole. */
+function droughtNotice(board: Board, state: GameState, risk: string[]) {
+  if (!state.store || setbackOf(board, state).setback.id !== 'drought') return;
+  const exposed = [...board.speciesById.keys()].some(id => plantsAtRisk(board, [id], SETBACKS.drought).length);
+  if (!exposed && !risk.length) {
+    const price = priceOf(board, state, { type: 'protect' });
+    return {
+      text: 'No plant here can dry out.',
+      effect: 'No evaporation on the first turn of every drought.',
+      note: 'Growth slows while the soil is empty. ' + (price === null
+        ? 'No evaporation on the first turn of each drought.'
+        : `Optional · ${price} effort stops evaporation on the first turn of each drought.`),
+    };
+  }
+  if (risk.length) return {
+    text: 'After two empty turns, these can dry out',
+    note: risk.map(id => nameOf(board, id)).join(', '),
+  };
+  if (!state.isProtected && !isHeldByPlants(board, state.patch, 'drought') && setbackOf(board, state).setback.protect) {
+    return { text: 'No wet plants at risk here yet.', note: 'Wet plants you add could dry out after two empty turns.' };
+  }
+}
 
 /** A plant eater without a hunter is worth a warning from this many */
 const WATCH_FROM = 4;
@@ -210,6 +241,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
     const isHeld = isHeldByPlants(board, state.patch, setback.id);
     const canHold = (setback.id === 'flood' || byHedges) && holders(board, [...state.patch, ...state.row, ...state.deck]).length >= enough;
     const first = isExposed(board, state) && !(state.store && ['dam_break', 'dry_year', 'drought'].includes(setback.id)) ? firstToLeave(board, state, setback) : [];
+    const drought = droughtNotice(board, state, risk);
     const job = fieldJob(setback, board.setting.id, isLasting(board));
     const wear = state.store && setback.id === 'dam_break';
     const note = wear ? repairNews(board, state) : state.isProtected && isLasting(board) ? 'What you built lasts for good'
@@ -222,10 +254,10 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       about: setback.protect ? ['protect'] : undefined,
       icon: setback.icon,
       title: `${setback.name} ${inTurns(strikes)}`,
-      note: [note, first.length > 0 && `First to leave: ${names(board, first)}`].filter(Boolean).join('. ') || undefined,
-      text: wear ? 'The dam may start leaking or get lower.' : state.isProtected || isHeld ? 'You are ready for it' : setback.id === 'blight' && isMixed(board, state.patch) ? 'It will take only half of one plant' : risk.length > 0 ? `At risk: ${names(board, risk)}` : `It ${setback.does}`,
+      note: drought?.note ?? ([note, first.length > 0 && `First to leave: ${names(board, first)}`].filter(Boolean).join('. ') || undefined),
+      text: drought?.text ?? (wear ? 'The dam may start leaking or get lower.' : state.isProtected || isHeld ? 'You are ready for it' : setback.id === 'blight' && isMixed(board, state.patch) ? 'It will take only half of one plant' : risk.length > 0 ? `At risk: ${names(board, risk)}` : `It ${setback.does}`),
       takes: risk,
-      actions: job && priceOf(board, state, { type: 'protect' }) !== null ? [{ label: job.label, effect: job.done, move: { type: 'protect' } }] : undefined,
+      actions: job && priceOf(board, state, { type: 'protect' }) !== null ? [{ label: job.label, effect: drought?.effect ?? job.done, move: { type: 'protect' } }] : undefined,
     });
   }
   const [bird, ...others] = wantBox(board, state);
@@ -260,7 +292,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
   if (state.woody !== undefined) {
     const { woody } = state;
     const closes = closesNext(board, state);
-    const gone = closes !== null ? leftShaded(board, state, woody + 1).length : 0;
+    const gone = closes !== null ? leftAt(board, state, woody + 1).length : 0;
     const voles = seedlingEaters(board, state);
     const hurt = hurtByMowing(board, state).length;
     // What this place is about, so it comes before the rest
@@ -287,8 +319,8 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
   }
   if (state.light !== undefined) {
     const { light, opensAt } = state;
-    const closes = crownsCloseNext(state);
-    const gone = closes !== null ? leftInShade(board, state, light - 1).length : 0;
+    const closes = closesNext(board, state);
+    const gone = closes !== null ? leftAt(board, state, light - 1).length : 0;
     const tree = treeToCut(board, state);
     const canCut = priceOf(board, state, { type: 'fell' }) !== null;
     const weeds = board.invaders.filter(i => !i.pest && state.cover[i.species.id] > 0).length;
@@ -366,7 +398,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
         ],
       });
     }
-    const roads = (board.roads ?? []).filter(r => priceOf(board, state, { type: 'corridor', id: r.to }) !== null && !joined.includes(r.to));
+    const roads = (board.roads ?? []).filter(r => !r.isRetired && priceOf(board, state, { type: 'corridor', id: r.to }) !== null && !joined.includes(r.to));
     if (roads.length > 0) {
       const known = roads.filter(r => played.includes(r.to));
       const lock = lockOf('corridor') ?? (known.length === 0 ? `🔒 First: play in ${roads.map(r => r.name).join(' or ')}, so you know where it leads` : null);

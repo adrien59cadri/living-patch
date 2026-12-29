@@ -26,6 +26,65 @@ export const REGIONS = {
 export const LANDS = ['woods', 'meadow', 'creek', 'marsh', 'beaver_pond', 'old_field', 'shady_woods', 'hedgerows', 'intertidal'] as const;
 export type Land = (typeof LANDS)[number];
 
+/**
+ * What a piece of land is now, by two questions: how much has grown up, and how wet it is. A closed wood has a third,
+ * how much light gets in, and tide has a row of its own. Only types that a place uses are here. The full list, with
+ * what we know of each, is in docs/land-types.md. A species never names a type: its habitats and light say where it fits.
+ */
+export const LAND_TYPES = {
+  meadow: { label: 'Meadow', grown: 'open', wet: 'dry' },
+  meadow_with_shrubs: { label: 'Meadow with shrubs', grown: 'some_shrubs', wet: 'dry' },
+  thicket: { label: 'Thicket', grown: 'shrubs', wet: 'dry' },
+  young_woods: { label: 'Young woods', grown: 'young_trees', wet: 'dry' },
+  shady_woods: { label: 'Shady woods', grown: 'trees', wet: 'dry', light: 'deep_shade' },
+  dappled_woods: { label: 'Woods in dappled shade', grown: 'trees', wet: 'dry', light: 'dappled' },
+  woods_with_gaps: { label: 'Woods with sunny gaps', grown: 'trees', wet: 'dry', light: 'gaps' },
+  wet_meadow: { label: 'Wet meadow', grown: 'open', wet: 'wet_ground' },
+  marsh: { label: 'Marsh', grown: 'open', wet: 'shallow_water' },
+  pond: { label: 'Pond', grown: 'open', wet: 'deep_water' },
+  tidal_marsh: { label: 'Tidal marsh', grown: 'open', wet: 'tide' },
+} as const satisfies Record<string, { label: string; grown: 'open' | 'some_shrubs' | 'shrubs' | 'young_trees' | 'trees'; wet: 'dry' | 'wet_ground' | 'shallow_water' | 'deep_water' | 'tide'; light?: 'deep_shade' | 'dappled' | 'gaps' }>;
+export type LandType = keyof typeof LAND_TYPES;
+
+/** What sort of wood it is, beside how far it has grown. Others wait until a place uses them and a source says what they are */
+export const WOOD_KINDS = {
+  mixed: { label: 'Mixed woodland' },
+} as const;
+
+const MOWING = 'https://www.pa.gov/agencies/pgc/habitat-management/landowner-assistance/improving-habitat-for-wildlife/mowing-and-wildlife';
+const BEAVERS = 'https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/beaver';
+/**
+ * How one type becomes another: each step from and to, what does it, and where that comes from. How many turns it takes
+ * is a game rule, never in the source. A place in a pack names the changes that can happen there.
+ */
+export const LAND_CHANGES = {
+  grows_up: { label: 'Shrubs and trees move in', cause: 'Time, when nobody mows', source: 'https://archive.sebs.rutgers.edu/wp-content/uploads/li-2016-1.pdf#page=3',
+    steps: [['meadow', 'meadow_with_shrubs'], ['meadow_with_shrubs', 'thicket'], ['thicket', 'young_woods']] },
+  mown_in_part: { label: 'A third is mown', cause: 'Mowing in turn', source: MOWING,
+    steps: [['young_woods', 'thicket'], ['thicket', 'meadow_with_shrubs'], ['meadow_with_shrubs', 'meadow']] },
+  mown: { label: 'All is mown', cause: 'Mowing', source: MOWING,
+    steps: [['young_woods', 'meadow'], ['thicket', 'meadow']] },
+  tree_taken_out: { label: 'A tree is taken out', cause: 'Felling or girdling', source: 'https://research.fs.usda.gov/treesearch/12758',
+    steps: [['shady_woods', 'dappled_woods'], ['dappled_woods', 'woods_with_gaps']] },
+  crowns_close: { label: 'Crowns close over the gap', cause: 'Time', source: 'https://agris.fao.org/search/en/records/65df4287b766d82b1800ebac',
+    steps: [['woods_with_gaps', 'dappled_woods'], ['dappled_woods', 'shady_woods']] },
+  water_rises: { label: 'Water rises', cause: 'Beavers, a dam or rain', source: 'https://news.maryland.gov/dnr/2021/01/01/leave-it-to-beavers-keystone-species-provides-nature-based-restoration',
+    steps: [['meadow', 'wet_meadow'], ['wet_meadow', 'marsh'], ['marsh', 'pond']] },
+  water_falls: { label: 'Water falls', cause: 'A dry spell, a leak or an open outlet', source: 'https://doi.org/10.1016/j.biocon.2007.12.003',
+    steps: [['pond', 'marsh'], ['marsh', 'wet_meadow'], ['wet_meadow', 'meadow']] },
+  dam_breaks: { label: 'The dam breaks', cause: 'Heavy rain on a dam that nobody mends', source: BEAVERS,
+    steps: [['pond', 'wet_meadow'], ['marsh', 'meadow'], ['wet_meadow', 'meadow']] },
+} as const satisfies Record<string, { label: string; cause: string; source: string; steps: readonly (readonly [LandType, LandType])[] }>;
+export type LandChange = keyof typeof LAND_CHANGES;
+
+/** Every type a place can be at some time, from the one it begins as */
+export function reachableTypes(begins: LandType, changes: readonly LandChange[]): Set<LandType> {
+  const reached = new Set([begins]);
+  // A set also visits what is added while it is walked
+  for (const type of reached) for (const id of changes) for (const [from, to] of LAND_CHANGES[id].steps) if (from === type) reached.add(to);
+  return reached;
+}
+
 /** What can go wrong late in a game. The rules are in the app (setbacks.ts); a deck says which it has. */
 export const SETBACK_IDS = ['blight', 'flood', 'drought', 'dam_break', 'dry_year', 'runoff', 'poor_settlement'] as const;
 
@@ -34,7 +93,7 @@ export const WAYS = ['water', 'air', 'birds', 'stream', 'land'] as const;
 export type Way = (typeof WAYS)[number];
 
 /** What has to happen in one patch before another place opens */
-export const OPENERS = ['chapter_2', 'living_bank', 'forest_birds', 'shared_nursery'] as const;
+export const OPENERS = ['chapter_2', 'living_bank', 'forest_birds'] as const;
 export type Opener = (typeof OPENERS)[number];
 
 /** The light a plant grows well in. The hours are those of the NC State plant database */

@@ -4,8 +4,11 @@ import { basePack } from '../../test/realData';
 import { goalsNow } from '../chapters';
 import { shortCodeIn, shortLogOf } from '../debugLog';
 import { longGameIn, startOf, wildGameIn } from '../decks';
-import { canDo, hasGround, isOver, play, startGame, unmetNeeds } from '../game';
-import type { Move } from '../game';
+import { play, startGame } from '../game';
+import { hasGround, isOver } from '../ground';
+import { unmetNeeds } from '../needs';
+import { canDo } from '../prices';
+import type { Move } from '../board';
 import { newSeed } from '../gameStorage';
 
 const { species, symbiosis, decks } = buildIndexes([basePack]);
@@ -14,7 +17,7 @@ const starts = decks.flatMap(deck => (deck.starts ?? []).map(start => [`${deck.i
 
 describe('other ways a long game can begin', () => {
   it('are there for the valley, the meadow and the pond', () => {
-    expect(starts.map(([name]) => name)).toEqual(['pennypack flood', 'pennypack deer', 'beaver_pond broken_dam', 'beaver_pond reeds', 'meadow lawn', 'meadow overgrown']);
+    expect(starts.map(([name]) => name)).toEqual(['pennypack flood', 'pennypack deer', 'beaver_pond broken_dam', 'beaver_pond reeds', 'meadow lawn', 'meadow overgrown', 'upper_pennypack deer']);
   });
 
   it.each(starts)('begin with what the pack says, and nothing that has to leave at once: %s', (_, deck, start) => {

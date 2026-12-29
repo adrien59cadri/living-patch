@@ -1,6 +1,7 @@
 /** What a player can plan for: the order of the cards on offer, and what waits further down the pile */
-import { blockerOf, canLive, groundNote, nameOf, risksOf, unmetNeeds } from './game';
-import type { Board, GameState } from './game';
+import { groundNote, nameOf } from './ground';
+import { blockerOf, canLive, risksOf, unmetNeeds } from './needs';
+import type { Board, GameState } from './board';
 
 /**
  * The cards as they are shown. A phone shows only the first two or three, so one that can't be added yet is

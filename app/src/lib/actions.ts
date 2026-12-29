@@ -2,20 +2,20 @@ import { fieldJob } from './setbacks';
 import { PAYMENT } from './stepBack';
 import { profiles } from './waterBudget';
 import { workPrices } from './pondWeather';
-import {
-  herdAction, BOX_COST, CORRIDOR_COST, CREW_COST, CULL_COST, CULL_SIZE, DAM_COST, DEER_FENCE_COST, FELL_COST, LADDER_COST, FENCE_COST, GAP_PLAN_COST, GIRDLE_COST, HOLES_HOLD, HUNT_COST, HUNT_KEEPS,
-  LASTING_COST, MOST_SEEDS, MOST_VOLUNTEERS, MOW_COST, MOW_PART_COST, MOW_PLAN_COST, NURSERY_COST, NURSERY_GROWS, OPEN_COST, PROTECT_COST, SEED_COST, SHARE_COST, THRIVING_AT, VOLUNTEER_COST,
-  DAM_HOLDS, setbackOf, WALL_COST, WALL_TURNS, DRAIN_COST, isLasting, CHAPTER_POND_COST, priceOf, pullCost,
-} from './game';
-import { GIRDLED_FALLS_AFTER } from './light';
+import { isLasting } from './ground';
+import { CULL_SIZE, HUNT_KEEPS } from './herd';
+import { BOX_COST, CORRIDOR_COST, CREW_COST, CULL_COST, DAM_COST, DEER_FENCE_COST, FELL_COST, LADDER_COST, FENCE_COST, GAP_PLAN_COST, GIRDLE_COST, HOLES_HOLD, HUNT_COST, LASTING_COST, MOST_SEEDS, MOST_VOLUNTEERS, MOW_COST, MOW_PART_COST, MOW_PLAN_COST, NURSERY_COST, NURSERY_GROWS, OPEN_COST, PROTECT_COST, SEED_COST, SHARE_COST, THRIVING_AT, VOLUNTEER_COST, DAM_HOLDS, WALL_COST, WALL_TURNS, DRAIN_COST, CHAPTER_POND_COST, pullCost } from './numbers';
+import { herdAction, priceOf } from './prices';
+import { setbackOf } from './trouble';
+import { GIRDLED_FALLS_AFTER } from './land';
 import { listed } from './points';
 import { TREE, stillToLearn } from './tree';
-import type { Board, GameState, Move } from './game';
+import type { Board, GameState, Move } from './board';
 import type { LearnId } from './tree';
 
 /*
  * Everything a player can do besides adding cards, described once: what it does, what it costs and when it opens.
- * The info behind each tile lists the actions that belong to it. The rules themselves are `priceOf` in game.ts.
+ * The info behind each tile lists the actions that belong to it. The rules themselves are `priceOf` in prices.ts.
  */
 export type ActionId = Exclude<Move['type'], 'add' | 'swap' | 'end' | 'goOn' | 'wish' | 'raise' | 'event'>;
 
@@ -117,7 +117,7 @@ export function actionsNow(board: Board, state: GameState, ids: readonly ActionI
     const isDoneNow = id === 'protect' ? state.isProtected : !!isDone?.(state);
     if (board.standsAlone && worldMoveOf(id)) return [];
     // Only some places have a stream or a road to open
-    if (((id === 'open' || id === 'ladder') && !board.opens?.some(o => !o.isRetired)) || (id === 'corridor' && !board.roads)) return [];
+    if (((id === 'open' || id === 'ladder') && !board.opens?.some(o => !o.isRetired)) || (id === 'corridor' && !board.roads?.some(r => !r.isRetired))) return [];
     // Daily patches have fewer things to do
     if (price === null && !isDoneNow && ((from !== undefined && !board.chapters) || (id === 'wall' && isLasting(board)))) return [];
     const world = worldMoveOf(id);

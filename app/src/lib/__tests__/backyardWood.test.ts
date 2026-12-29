@@ -3,10 +3,15 @@ import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { debugLogOf, shortCodeIn, shortLogOf } from '../debugLog';
 import { longGameIn, puzzleIn } from '../decks';
-import { GAP_PLAN_COST, canDo, countOf, crownsCloseNext, leftInShade, linksOf, play, priceOf, startGame, treeToCut } from '../game';
-import type { Board, GameState, Move } from '../game';
+import { play, startGame } from '../game';
+import { countOf } from '../ground';
+import { closesNext, leftAt, treeToCut } from '../landSteps';
+import { GAP_PLAN_COST } from '../numbers';
+import { canDo, priceOf } from '../prices';
+import { linksOf } from '../score';
+import type { Board, GameState, Move } from '../board';
 import { goalsNow } from '../chapters';
-import { CROWNS_CLOSE_AFTER, DAPPLED, DEEP_SHADE, GAPS, GIRDLED_FALLS_AFTER, TREES_CUT, lightFit, wantsMoreLight } from '../light';
+import { CROWNS_CLOSE_AFTER, DAPPLED, DEEP_SHADE, GAPS, GIRDLED_FALLS_AFTER, TREES_CUT, lightFit, wantsMoreLight } from '../land';
 
 const { species, symbiosis, decks, speciesById } = buildIndexes([basePack]);
 const deck = decks.find(d => d.id === 'backyard_wood')!;
@@ -63,14 +68,14 @@ describe('the backyard wood', () => {
   it('closes again a step at a time, and what needs sun goes', () => {
     const open = { ...play(board, play(board, start, { type: 'fell' }), { type: 'fell' }), effort: 100 };
     const sown = { ...open, patch: [...open.patch, 'plant_goldenrod'], count: { ...open.count, plant_goldenrod: 8 } };
-    expect(crownsCloseNext(sown)).toBe(CROWNS_CLOSE_AFTER);
+    expect(closesNext(board, sown)).toBe(CROWNS_CLOSE_AFTER);
     const dappled = wait(sown, CROWNS_CLOSE_AFTER);
     expect(dappled.light).toBe(DAPPLED);
-    expect(leftInShade(board, dappled, DEEP_SHADE)).toContain('plant_goldenrod');
+    expect(leftAt(board, dappled, DEEP_SHADE)).toContain('plant_goldenrod');
     const dark = wait(dappled, CROWNS_CLOSE_AFTER);
     expect(dark.light).toBe(DEEP_SHADE);
     expect(dark.patch).not.toContain('plant_goldenrod');
-    expect(crownsCloseNext(dark)).toBeNull();
+    expect(closesNext(board, dark)).toBeNull();
   });
 
   it('stays open for good with a plan, from chapter 2 on', () => {

@@ -1,9 +1,17 @@
 import { LONG_RULES } from './rules';
-import { RAISE_SCARCEST, canLive, costOf, countOf, incomeOf, nameOf, play, setbackOf, startGame, totalOf, wishOf } from './game';
+import { play, startGame } from './game';
+import { countOf, nameOf } from './ground';
+import { canLive } from './needs';
+import { RAISE_SCARCEST } from './numbers';
+import { costOf, incomeOf } from './prices';
+import { totalOf, wishOf } from './score';
+import { setbackOf } from './trouble';
 import { EVENT_IDS } from '../../../pack-tools/lib/campaign-events';
-import type { Board, GameState, Help, Move } from './game';
+import type { Board, GameState, Help, Move } from './board';
 import type { Mode } from './gameStorage';
+import { causesOf } from './lossCauses';
 import { logOf, movesOf } from './points';
+import { timelineOf } from './timeline';
 
 /** All it takes to play a game again exactly: a game has no luck beyond its seed. */
 export interface GameCode { place: string; mode: Mode; seed: string; rules?: number; help?: Help; moves: Move[] }
@@ -86,6 +94,8 @@ export function debugLogOf(board: Board, state: GameState, code: GameCode): stri
   const list = (ids: string[]) => ids.join(', ') || 'none';
   const lost = [...new Set(state.lost.map(l => l.id))].filter(id => !state.patch.includes(id));
   const where = (id: string) => (state.row.includes(id) ? 'on offer' : state.deck.includes(id) ? `${state.deck.indexOf(id) + 1} in the pile` : 'gone for good');
+  const line = timelineOf(board, code.moves);
+  const causes = line ? causesOf(board, line) : [];
   return [
     logOf(board, movesOf(board, code.moves)),
     ...(state.long?.retreat ? ['Step back v1 · ' + JSON.stringify(state.long.retreat)] : []),
@@ -97,6 +107,7 @@ export function debugLogOf(board: Board, state: GameState, code: GameCode): stri
     ...(wish ? [`Wish: ${wish.text}, ${wish.progress}`] : []),
     `On offer: ${list(state.row.map(id => `${nameOf(board, id)} (${canLive(board, state, id) ? `costs ${costOf(board, state, id).total}` : 'cannot live here yet'})`))}`,
     `Lost and not back: ${list(lost.map(id => `${nameOf(board, id)} (${where(id)})`))}`,
+    ...(causes.length > 0 ? ['Why each was lost:', ...causes.map(c => `  ${c}`)] : []),
     `Patch: ${list(state.patch.map(id => `${nameOf(board, id)} ${countOf(board, state, id)}`))}`,
     '',
     MARK + encode(code),
