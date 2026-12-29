@@ -12,8 +12,13 @@ Self-contained work that any agent or person can take. The shared rules are in [
 |---|---|---|---|---|
 | 40 | [The water box](#40-the-water-box) | Build | Medium | Open |
 | 37 | [The oyster reef as a patch](#37-the-oyster-reef-as-a-patch) | Build | Large | After 40 |
+| 41 | [Safe updates](#41-safe-updates) | Repo | Small | Open |
+| 42 | [First run of the monthly checks](#42-first-run-of-the-monthly-checks) | Data | Medium | Open |
+| 43 | [Unused code](#43-unused-code) | Repo | Small | Open |
+| 44 | [Shorter game documents](#44-shorter-game-documents) | Repo | Medium | Open |
+| 45 | [Split game.ts](#45-split-gamets) | Repo | Large | After 37 |
 
-**Order** 40, then 37. One after the other, as each touches the same files.
+**Order** 40, then 37, then 45, one after the other, as each touches the same files. **41 to 44 change nothing in the game** and can be done at any time, next to 40 and 37, each in its own pull request. They leave `game.ts`, `Land.tsx`, `turns.ts` and `HowToPlayPage.tsx` alone.
 
 **Stop and ask** in the pull request, and go on with the next task, when: a saved game would play differently, a place that no task names would be added, a rule rests on a source that does not say it, or a task turns out twice its size.
 
@@ -66,3 +71,70 @@ A task that turns out to need a change to `game.ts` or a new `LONG_RULES` number
 - No rule and no number changes. Everything in the picture is also said in words
 
 **Done when** screenshots at 360 px of the woods, meadow, creek, marsh and pond are in the pull request, closed and open, and one of a dry spell in the woods with plants at risk.
+
+## 41. Safe updates
+
+**Goal.** `npm audit` reports known problems: `react-router` in the app (high), and 15 in `pack-tools`, 3 of them critical. The app is a static site and `pack-tools` runs only on our side, so the risk is low, but the noise hides a real one.
+
+**Build**
+- `react-router-dom` to the newest 7.x, and `react-router` listed as a dependency or its one import changed (`ExampleSpeciesLink.tsx`)
+- `vitest` in `pack-tools` to the version that the app uses, and what else the audit names there
+- Other packages to their newest minor version. No other major versions: list those in the pull request, with what each would bring and cost
+
+**Watch out**: Playwright stays as it is, since it must match the installed browser. Links, the back button and reload behave as before.
+
+**Done when** both audits are clean or each remaining line is explained, and all unit and browser tests pass.
+
+## 42. First run of the monthly checks
+
+**Goal.** The workflows "Check data online" and the scheduled simulation have never run. Find out whether they work before we rely on them.
+
+**Build**
+- Start both by hand from the Actions tab. If that is not possible, run the same commands locally and say so
+- Fix the workflows where they fail. A site that refuses robots is not a failure: count it apart
+- Go through what the data check reports: dead links, quotes that are gone, changed names and statuses. Replace a source only with one that says the same. Never write a quote from memory
+- The three standing warnings of `pack:validate`: two frogs that eat algae but are listed as carnivores, and a toad in a group without a guide. Find out what the sources say about tadpoles before choosing
+
+**Watch out**: a changed diet, link or status can change the game. The fixed games must stay the same. If a correction would change them, leave it out and list it for the player.
+
+**Done when** both workflows have a finished run linked in the pull request, with a short table: found, fixed, left and why.
+
+## 43. Unused code
+
+**Goal.** `npx knip` lists one component that nothing uses (`NeighborCategoryTile.tsx`), about 50 exports and 40 types that nothing imports.
+
+**Build**
+- Remove what is not used at all, with tests that only test it. Where the file itself still uses it, only drop the `export`
+- `rules ?? 1` in `records.ts`, `patches.ts` and `PlayPage.tsx` is left from before rules 24: every save has a number now
+- A small `knip` settings file that knows the scripts in `app/sim` and the service worker, and `npm run check:unused`. Not part of `check` yet
+
+**Watch out**: `service-worker.js` and the scripts in `app/sim` are used, although knip says no. Leave exports of `game.ts` for task 45.
+
+**Done when** the command is clean apart from `game.ts`, and the pull request says how many lines went.
+
+## 44. Shorter game documents
+
+**Goal.** `game-design.md` has 13,700 words, and much of it tells how rules worked before 24. Every agent pays for reading that.
+
+**Build**
+- Describe the game as it is now, in the present. Remove what only old saves needed. Keep the reason for a choice where somebody might undo it, and every source
+- Move finished plans to `docs/archive/`, after moving what is still open to the roadmap: check `oyster-trial.md` (stays until 37 is done), `game-modes.md`, `slower-pace.md`, `seasons-plan.md`, `land-plan.md` and `plan-fungi-support.md`
+- The roadmap lists what is ahead, not what is done
+- Check each statement about a rule against the code. Where they differ, the code is right: list the differences
+
+**Watch out**: leave "Water in every patch" and `water-plan.md` alone, since task 40 works there. Player decisions are never removed.
+
+**Done when** `game-design.md` is under 8,000 words, `check:docs` passes, and the pull request lists what was moved and which statements were wrong.
+
+## 45. Split game.ts
+
+**Goal.** `game.ts` has 2,530 lines. Each change to the game means reading most of it. The herd, water and rules already have their own files.
+
+**Build**
+- Move whole subjects to their own files, one commit each: invaders and pests, hunting and predators, mowing and trees, nursery and seeds, and prices with `canDo`. `play` and the end of a turn stay
+- No circular imports, no new layers and no renamed functions
+- Drop exports that nothing uses
+
+**Watch out**: no rule changes, and the same `LONG_RULES`. Prove it with `app/sim/audit/parity.ts` against `main`.
+
+**Done when** `game.ts` is under 1,200 lines, the proof is in the pull request, and the fixed games are untouched.
