@@ -27,7 +27,6 @@ The reviewer sets the priority. When a map is finished, the tasks of the next on
 
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
-| 130 | [Build the mouth of the Pennypack](#130-build-the-mouth-of-the-pennypack) | Data, then game | Medium | 1 | Open |
 | 131 | [Build the worn-out field](#131-build-the-worn-out-field) | Data, then game | Medium | 1 | Open |
 | 103 | [Show the river maps in the app](#103-show-the-river-maps-in-the-app) | App | Medium | 1 | Open |
 | 132 | [What is finished on each map](#132-what-is-finished-on-each-map) | App | Small | 1 | After 103 |
@@ -602,19 +601,6 @@ In `docs/sheets/france-coasts.md`, as the sheets of [Mont-Saint-Michel](sheets/f
 Build the three starts and goals that passed in the [measurement](simulation-audit.md#daily-patches-with-a-goal-rules-24-december-2026), as it says under "To build". A day already under way stays as it was.
 
 **Done when** `gameVariety.test.ts` covers each start and goal, and [How to play](../app/src/pages/HowToPlayPage.tsx) explains it in one or two sentences.
-
-## 130. Build the mouth of the Pennypack
-
-**Goal.** The fifth real place on the Pennypack map, from the [place sheet](sheets/pennsylvania.md#pennypack-mouth): an old dump in a river bank, and the tide.
-
-- The steps are in the skill [new-place](../.claude/skills/new-place/SKILL.md)
-- One new thing to learn at most: trash that leaks until the bank holds or the dump is gone. It uses the rules for banks and the [water box](water-plan.md). No new system
-- Two ways to begin, both from work that was done there: **the bank that washes away** (hold it and the old waste with rock and native plants) and **the old dump under dying mulberry trees** (take them out, plant native ones). Digging out the waste is not shown to be safe or possible, so it waits for [task 98](#98-pollution-from-the-street-to-the-sea)
-- The species of the sheet's roster are regional, and the place says so. Add white mulberry and American hazelnut to the catalog, with sources
-- A story of the real place, what opens it, and a spot on the map next to its creek: today it stands at the bottom, far from Lower Pennypack
-- In the app as "in development". New games only, and all saves replay the same: run `npm run parity`
-
-**Done when** the place can be played from the map, both ways to begin can win in 24 deals, a trial compares it with Lower Pennypack so that it does not play the same, and all checks pass.
 
 ## 131. Build the worn-out field
 
