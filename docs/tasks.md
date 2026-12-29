@@ -13,8 +13,10 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 37 | [The oyster reef as a patch](#37-the-oyster-reef-as-a-patch) | Build | Large | Open |
 | 49 | [What the work really is](#49-what-the-work-really-is) | Build | Small | Open |
 | 50 | [What "more open" means](#50-what-more-open-means) | Build | Medium | After 49 |
+| 51 | [A drought that matters in the meadow](#51-a-drought-that-matters-in-the-meadow) | Design | Small | After 49 |
 | 47 | [When Let them come runs out of choices](#47-when-let-them-come-runs-out-of-choices) | Design | Medium | Open |
-| 48 | [One place, one starting point](#48-one-place-one-starting-point) | Design | Medium | Open |
+| 52 | [One land that changes: field, meadow, thicket, wood](#52-one-land-that-changes) | Design | Medium | Open |
+| 48 | [One place, one starting point](#48-one-place-one-starting-point) | Design | Medium | After 52 |
 | 45 | [Split game.ts](#45-split-gamets) | Repo | Large | After 37 |
 
 **Order** 37 goes on. 49 is small, take it when the reef waits. 47 and 48 are design work that changes no rules on `main`, so they can go beside it. 45 after 37.
@@ -71,6 +73,10 @@ A task that turns out to need a change to `game.ts` or a new `LONG_RULES` number
 **Goal.** In Let them come the cards are plants only, and they run out early. After that the player just ends turns. A real game shows it: at the Beaver pond the last card went on turn 25. By turn 40 there were 105 species, no species had ever been lost, 35 effort was saved, and not one action could be paid for or used. Ending 40 more turns loses nothing.
 
 `beaver_pond/wild/long-e8bkg/24/evea1cecep0eha4a3ea0a1ea1a2a4ea3a3a3ea0ep1ega0a1a2a2a3a3a4ea0ea0eve2gp2eve3p2eya0a2ep0a4a4a3ea0a1a1a1ea0a3a4ega3a3a0a0a0e2b26ep1ete4xep2e5`
+
+A second real game, in the Meadow, went the same way: the last card on turn 45, no species lost in 54 turns, 93 species, 76 effort saved and nothing to spend it on. It planted nothing for 19 turns, and between turns 28 and 41 it saved up for three big works (65 effort) without planting. It never lost anything by waiting.
+
+`meadow/wild/long-t72il/24/ehe3vep0e2le2p0ep1ere2p0ep1elep2ep0evp1ea0a1a1e3lp3a1a1a1a1a4a3a3a4a4a4a4ega1ela2a1a2e2va2e2p4e3kep4e2te5C0ep1ega4a4a4a4a4ea3ea2a2a2ea0a0a0a0e5ge5/beaver_pond+Beaver pond+insect_common-eastern-bumble-bee,insect_monarch-butterfly,bird_red-tailed-hawk,bird_eastern-bluebird,bird_eastern-kingbird,bird_american-goldfinch,insect_american-bumble-bee,insect_hummingbird-clearwing+`
 
 A first look with the care bot (8 deals per place, 60 turns) says that it is so everywhere, on Hard too:
 
@@ -140,6 +146,7 @@ Long games keep their cards until turn 56 or later, and end with 7 to 54 effort.
 - Say three things on the button and the info page: **what you do**, **what it changes**, **how long it lasts**. For the drought that is: no water evaporates on the first dry turn, and wet plants stay alive even when the soil is empty, in every later drought too
 - On an info page opened from a danger, "What you can do" shows the job for that danger under its own name. Today it says "Get ready for what is coming" and "some dangers can't be stopped"
 - The drought page starts with the game, as the page on dams does, and gives this land's own number of turns in place of "as many turns as the land can hold steps of water"
+- A job that opens later is shown where the player looks for it, with the reason. In the Backyard wood a player on turn 4 could not find how to train volunteers to pull weeds, and thought that this place does not have it. The volunteers tile says "🔒 Train them to pull weeds · 20 effort, from chapter 2"
 - Go through all other jobs in `actions.ts` and `setbacks.ts` with the same three questions. Fix the unclear ones, leave the rest
 
 **Watch out**: words and sources only. No rules, prices, effects or replay codes change. Never invent a quote. The Story uses the new names too. The text "so the drought will do no harm" is not true since rules 23, as growth still slows: correct it.
@@ -169,3 +176,64 @@ Long games keep their cards until turn 56 or later, and end with 7 to 54 effort.
 **Watch out**: no rules or numbers change. Read the fit from `growthFit`, `lightFit` and `fitAt`, do not copy the tables. The strip fits on a card at 360 px, or opens on tap. Other lands have no steps and show nothing. The daily patch may use the strip, since it has the same steps.
 
 **Done when** 360 px screenshots show a card, a species page and the tile in the meadow, the shady wood and the pond, and a test checks the words against the fit for every species of the three decks.
+
+## 51. A drought that matters in the meadow
+
+**Goal.** In the Meadow a drought can take none of the 43 plants, since it only takes plants that live on wet ground alone. Still the game warns of it and sells protection for 8 effort. A player bought it on turn 12: without it their game ends the same, with 93 species and none lost.
+
+Care bot, 50 turns, plants that dried out per game without and with the protection. Pennypack has only 7 to 10 games per land, the others 24:
+
+| Place | Plants at risk in the deck | Long | Let them come |
+|---|---|---|---|
+| Pennypack, woods | 23 of 96 | 3.1 → 0 | 4.1 → 2.4 |
+| Pennypack, meadow | 23 of 96 | 3.3 → 0 | 1.1 → 0 |
+| Pennypack, creek | 23 of 96 | 7.9 → 3.0 | 0.1 → 0.1 |
+| Backyard wood | 10 of 88 | 6.0 → 0.1 | 2.3 → 0.1 |
+| Meadow | **0 of 43** | 0 → 0 | 0 → 0 |
+| Élorn valley | 6 of 38 | 0.4 → 0.4 | 0.2 → 0.2 |
+
+**First, words only**
+- Where no plant here or in the deck can dry out, the tile says so: "No plant here can dry out. Growth slows while the soil is empty". It does not recommend the protection, and says what 8 effort would still change
+- Where some can, it names those that are here now
+- The protection stays possible, so that old games and codes replay
+
+**Then a proposal, not built**
+- What does a drought really do to a meadow near Philadelphia? Find sources for its grasses and flowers, their insects, and for young plants against settled ones
+- Compare two or three ways for it to matter there, with the care bot: young plants of that spring suffer first, fewer flowers for insects, or another danger in place of drought. New rules need a new number, and games begun before keep theirs
+- Why does the protection change nothing in the Élorn valley?
+- Check the other dangers the same way: is there a place where one can never do harm, or where paying never helps?
+
+**Done when** the words are in with a test for every place, and the proposal is in `water-plan.md` with a recommendation. The player chooses.
+
+## 52. One land that changes
+
+**Goal.** The player sees that mowing in the Meadow and cutting trees in the Backyard wood are the same thing: a field becomes a meadow, a thicket, a young wood and a shady wood, and work or animals push it back. Today these are two games that never meet. Analyze how one land could go all the way, and plan it. **No game code changes in this task.**
+
+**How it is today**
+
+| | Steps | Stops at |
+|---|---|---|
+| Meadow (`growth.ts`) | Open meadow, meadow with shrubs, thicket, young woods | Young woods: "Trees have taken over. Mow to begin again" |
+| Backyard wood (`light.ts`) | Deep shade, dappled shade, sunny gaps | Sunny gaps. It never becomes a thicket or a meadow |
+| Beaver pond (`water.ts`) | Pond, marsh, wet meadow, meadow | Meadow. No trees come after it |
+| Woods, meadow and creek of Pennypack, Tinicum, Élorn valley | None | |
+
+The earlier [land plan](archive/land-plan.md) had this idea: name the land from its light and its water. Its light data and the Backyard wood are built. One shared `land.ts`, patches that turn into each other, and leaf litter are not. Start from it and check it against rules 24 and the water box.
+
+**Work out**
+1. **One ladder.** Which steps from bare field or lawn to old shady wood, with one name each? Where do the seven steps above overlap, such as young woods and dappled shade? How does wetness go beside it, so that a pond can drain, become a meadow and then a wood?
+2. **What pushes it.** Forward: time, seedlings, planted trees, birds that carry seeds. Back: mowing, girdling, felling, beavers, deer, voles, storms, disease. Which are in the game, and which have a source?
+3. **Speed.** Real change takes 10 to 100 years. How many turns for each step, so that a player lives through more than one, and still has time to enjoy each?
+4. **A choice, not a slide.** The player decides what this land should be: hold the meadow, let it go, or keep a mix. Each must be worth it. Check that no single step has the most species or points
+5. **Species.** Who comes and goes at each step? Do the Meadow and Backyard wood lists cover the way between, and what is missing? What is lost has to be told ahead, and how many losses are fun?
+6. **Late in a game.** New steps bring new plants as cards, when they now run out. Would this do more for [task 47](#47-when-let-them-come-runs-out-of-choices) than its other ideas? Measure on a branch, with the care bot
+7. **The map.** [Task 48](#48-one-place-one-starting-point) gives each place one starting point. This says what it can become. Is a place that changed still the same place for its neighbors, for what opens it, and for the goals?
+8. **On the screen.** The strip of steps from [task 50](#50-what-more-open-means) and the water box, together, without more on a phone than now
+9. **Saves.** A new number for new games. Older ones keep their two separate ladders
+
+**Deliver**
+- `docs/land-plan.md`, at most 2,000 words, in place of the archived one: the ladder with its sources, a table of what pushes it, and a small trial that shows whether it is fun
+- Steps that can each be merged alone. The first joins the code of the ladders without changing any game, and is proven with `parity.ts`
+- At most five questions for the player, each with a recommendation
+
+**Done when** the pull request holds the plan, and no file outside `docs/` has changed.
