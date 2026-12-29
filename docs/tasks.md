@@ -12,6 +12,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 |---|---|---|---|---|
 | 37 | [The oyster reef as a patch](#37-the-oyster-reef-as-a-patch) | Build | Large | Open |
 | 49 | [What the work really is](#49-what-the-work-really-is) | Build | Small | Open |
+| 50 | [What "more open" means](#50-what-more-open-means) | Build | Medium | After 49 |
 | 47 | [When Let them come runs out of choices](#47-when-let-them-come-runs-out-of-choices) | Design | Medium | Open |
 | 48 | [One place, one starting point](#48-one-place-one-starting-point) | Design | Medium | Open |
 | 45 | [Split game.ts](#45-split-gamets) | Repo | Large | After 37 |
@@ -144,3 +145,27 @@ Long games keep their cards until turn 56 or later, and end with 7 to 54 effort.
 **Watch out**: words and sources only. No rules, prices, effects or replay codes change. Never invent a quote. The Story uses the new names too. The text "so the drought will do no harm" is not true since rules 23, as growth still slows: correct it.
 
 **Done when** a table in the pull request shows each job before and after with its source, and there is a 360 px screenshot of the drought tile and its page in the meadow and the woods.
+
+## 50. What "more open" means
+
+**Goal.** Cards say "Likes it more open", "Wants taller cover", "Likes more light", "Likes it wetter" or "Grows higher up the bank". The player could not tell what "more open" is, and took it for a question of water. At the pond the steps have names (pond, marsh, wet meadow, meadow) and a picture. The meadow and the shady wood have steps too, but no picture and no explanation at the card.
+
+**The steps that exist** (`growth.ts`, `light.ts`, `water.ts`)
+
+| Land | Steps | What moves them |
+|---|---|---|
+| Meadow | Open meadow, meadow with shrubs, thicket, young woods | Shrubs and trees close in, mowing opens. Voles slow it |
+| Shady wood | Deep shade, dappled shade, sunny gaps | Taking a tree out opens, crowns close |
+| Beaver pond | Meadow, wet meadow, marsh, pond | Rain, the dam and the outlet |
+
+**Build**
+- One small strip of steps, the same for all three: the step now is marked, and the steps where this species does well are filled. It stands on the page of a species and opens from the note on a card. Not colour alone
+- The note says what is right for it, in the names of the steps: "Does best in an open meadow. Now: thicket" in place of "Likes it more open"
+- Then what that costs, from the rules: room for 6 at most in place of 12, one more effort for a plant, or it can't live here at all. And what helps: "Mow a third · 4 effort"
+- The tile of the meadow and of the shady wood gets a side view in the look of the water box: grass, shrubs, thicket, young trees, or crowns and gaps. With the number of turns until the next step, who gains and who would go
+- In the meadow and the wood, keep water apart: the water box is about soil and dry spells, this is about shrubs and light. Say so once in How to play
+- Before mowing or taking a tree out, show the step after it, and which species gain or lose, as the water jobs do
+
+**Watch out**: no rules or numbers change. Read the fit from `growthFit`, `lightFit` and `fitAt`, do not copy the tables. The strip fits on a card at 360 px, or opens on tap. Other lands have no steps and show nothing. The daily patch may use the strip, since it has the same steps.
+
+**Done when** 360 px screenshots show a card, a species page and the tile in the meadow, the shady wood and the pond, and a test checks the words against the fit for every species of the three decks.
