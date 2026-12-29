@@ -85,7 +85,7 @@ The player's decision (December 2026): **each map is one river that a person can
 | **Small Basque rivers** | Rhune–Choldocogagna | A river valley, the mouth | One researched |
 | **Loire at Beaugency** | Sandbanks | Side arms, wet woods | One researched |
 | **Cher or Sologne** | Tronçais, Étang de Beaumont | Which river drains each | Two researched |
-| **Drôme, Isère or Guiers** | Vercors, Écrins, Chartreuse | One valley of the three to begin with | Three researched, in different valleys |
+| **Drôme, Isère or Guiers** | Vercors, Écrins, Chartreuse | Confirm drainage of each forest and lake | [Guiers Mort draft below](#guiers-mort-a-first-mountain-valley); separate basins |
 | **Camargue** | The old salt ponds | Upstream on the lower Rhône | Idea |
 | **Savannah** | Tybee Island | Upstream. We have no species list for Georgia | Idea |
 | **Klamath** | Five reaches | | Researched |
@@ -243,6 +243,22 @@ The Élorn rises in the Monts d'Arrée and reaches Landerneau [[K178](knowledge/
 Salmon migrate up the Élorn, but the Drennec blocks access to headwaters [K129]. Kerhamon records fish passing one station [[K130](knowledge/sources.md), K181]; it does not track the same fish between these proposed patches. The map can show water connections without inventing a fish journey or assuming all farm runoff passes through a selected patch.
 
 **Recommendation:** finish Élorn before Leyre. It already has a playable patch, a documented real weir removal, an operating fish counter and an upper-river water trade-off. The Leyre draft has a real delta project and the Sore experiment, but the latter's drainage to the Petite Leyre is unconfirmed and its delta reconnection is a proposal rather than a measured result ([#284](https://github.com/adrien59cadri/living-patch/pull/284)). Neither map yet has a locally measured outcome for every choice; compare again after the missing site evidence is found.
+
+### Guiers Mort: a first mountain valley
+
+The Guiers Mort rises at Saint-Pierre-de-Chartreuse, passes Saint-Laurent-du-Pont and meets the Guiers Vif at Entre-deux-Guiers [[K190](knowledge/sources.md)]. It is a candidate mountain map, not evidence that every forest in Chartreuse drains to this reach. The rows group the river and neighboring land; the precise order of the side sites is not established.
+
+| Place | Land | What it asks that the others do not | What runs down to the next place | State |
+|---|---|---|---|---|
+| Guiers Mort source | Karst spring and upper river | Protect cold headwaters before downstream work | The Guiers Mort flows toward Saint-Laurent-du-Pont [K190] | Real river reach; a distinct intervention and local measurements still needed |
+| Grande Chartreuse monastery forest | Fir woodland and a public edge | Remove dangerous trees near people while retaining deadwood away from them | Drainage of the selected forest patch to the Guiers Mort is **not found** in ONF or park accounts | Real forest work [[K191](knowledge/sources.md)]; a map connection is provisional, not proven |
+| Saint-Pierre old dump | Former dump near the river | Stop rubbish reaching water during floods | The park reports rehabilitation within the Guiers Mort project [K190]; the exact route to another selected patch is not mapped | Real cleanup candidate; amount removed and measured ecological response not found in the park account |
+| Antonins and Laiterie weirs | Former river barriers | Open a barrier to sediment and fish rather than retain it | Guiers Mort carries water downstream; the two former sites are grouped, not two proven separate games | The park reports both weirs removed [K190]; a tracked fish journey between selected places was not found |
+| Entre-deux-Guiers | River confluence | Protect the joining reach rather than work only upstream | Guiers Mort meets Guiers Vif [K190] | Real confluence, candidate only; a distinct local restoration and intervention not found |
+
+Water flows down the named river. The park reports improved passage after barrier removal, but the account gives no tracked fish moving among these proposed sites; do not infer one. Local species, distinct choices and outcomes need checking before any place is built.
+
+**Recommendation for the first mountain valley:** start with the Guiers Mort. It has a named headwater-to-confluence river and several documented actions alongside the Chartreuse forest choice, even though the forest's own drainage is still unverified. The [Die forest](sheets/france-inland.md#vercors) has an explicit management agreement and baseline, but the drainage of its Vassieux site is not established; [Lac Labarre](sheets/france-inland.md#écrins) has a grazed-wetland intervention but its outlet is also unconfirmed. Keep all three as separate candidates, not connected mountain places.
 
 ### Three French coasts to look at
 

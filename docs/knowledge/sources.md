@@ -177,6 +177,8 @@ Grades are explained in the [README](README.md). **Read** says what we based it 
 | K187 | Gowanus Remediation Team, [canal cleanup](https://gowanussuperfund.com/) | Project status and canal-to-Gowanus Bay connection; cleanup is not ecological recovery | C | Project overview |
 | K188 | Billion Oyster Project, [2025 monitoring overview](https://www.billionoysterproject.org/media/reports/nyc-oyster-monitoring-report-2025) | Site estimates and harbor-wide monitoring; wild recruitment does not yet outweigh mortality | C | Overview and abstract |
 | K189 | University of Idaho, [Gowanus Canal case study](https://www.uidaho.online/sustainability/casestudies/case_study-brooklyn%27s_gowanus_canal.html) | Reprints a 2011 EPA fact sheet describing the canal's connection to Upper New York Bay | C | Site description |
+| K190 | Parc naturel régional de Chartreuse, [Guiers Mort](https://www.parc-chartreuse.net/agir/biodiversite-amenagement-et-paysages-2/rivieres-sauvages-en-chartreuse-le-guiers-mort/) | River course and reported actions at former weirs and a dump; no individual animal tracking | C | River description and actions |
+| K191 | Office national des forêts, [Grande Chartreuse safety work](https://www.onf.fr/vivre-la-foret/enjeux-foret/changement-climatique-foret/%2B/290d::lonf-securise-le-site-du-monastere-de-grande-chartreuse-en-isere.html) | Reports removal of dangerous firs and retention of dead trees away from visitors; forest patch drainage not specified | C | Full page |
 
 Wetland ratings of plants (`wetland_rating`) are the National Wetland Plant List's for the Eastern Mountains and Piedmont, read from [USDA PLANTS](https://plants.usda.gov/) in December 2026. 11 plants of the Eastern Pennsylvania guide have none.
 
