@@ -4,6 +4,8 @@ The story mode, on trial: turn it on in Settings. Status is in the [roadmap](roa
 
 Year one is playable. The longer arc below is a proposal.
 
+**Decided since** (the player, December 2026): the world map itself becomes the campaign, and maps open one after another. [Task 74](tasks.md#74-the-world-map-as-the-campaign) works out what moves there. Where the text below says otherwise, that decision counts.
+
 - **What it is**: the map played as one long story, "Bring the creek back". It should last for **hours, over many visits**, not one evening. The free map stays next to it, and no place is ever locked there
 - **How long**: a player reported 3 to 15 seconds a turn. So 300 to 400 turns are between 15 minutes and 1 hour 40, and hours of play can't come from turns alone. It takes many short missions, each with a problem of its own, and decisions that need thought
 - **Shape**: a valley over several years. Each year has about 6 missions on patches that stay, and one decision for the valley after each

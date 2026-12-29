@@ -110,7 +110,7 @@ Keep the distinction between residents that depend on local food and roaming ani
 
 - **To watch**: the same first chapter three times over feels like work. An opened neighbor should help the next patch enough to skip some of it
 - **One long goal that rewards the order**: for example eels all the way to the Backyard wood in the fewest turns, kept in the achievements
-- **Whole maps can wait too** (idea from a player): finishing something on one map opens the next. France could open once one patch in Pennsylvania stands on its own, a salmon river in the Northwest once every river of a map runs free, and a coast with an oyster reef once Tinicum is healthy. The map then says what it waits for. It starts when France is more than a first version, since a reward has to be worth it. Anyone who already added France keeps it
+- **The world map becomes the campaign** (decided by the player, December 2026): maps open one after another, the first is the easiest, and each new one brings new work and new kinds of places. See [maps](maps.md#one-map-after-another) and [task 74](tasks.md#74-the-world-map-as-the-campaign)
 
 **Help between patches, later**
 

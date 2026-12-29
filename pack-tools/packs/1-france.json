@@ -1143,6 +1143,13 @@
             "url": "https://fr.wikipedia.org/wiki/%C3%89lorn"
           }
         ]
+      },
+      "research": {
+        "step": "started",
+        "says": {
+          "en": "We are checking hedge work along the river, and how the valley links to other places.",
+          "fr": "Nous vérifions les travaux sur les haies le long de la rivière, et les liens de la vallée avec d’autres sites."
+        }
       }
     }
   ],
@@ -1350,6 +1357,13 @@
             "url": "https://fr.wikipedia.org/wiki/Bassin_d%27Arcachon"
           }
         ]
+      },
+      "research": {
+        "step": "started",
+        "says": {
+          "en": "Candidate site: the Graveyron marshes, where the sea came back in.",
+          "fr": "Site candidat : les marais de Graveyron, où la mer est revenue."
+        }
       }
     },
     {
@@ -1391,6 +1405,13 @@
             "url": "https://fr.wikipedia.org/wiki/For%C3%AAt_des_Landes"
           }
         ]
+      },
+      "research": {
+        "step": "started",
+        "says": {
+          "en": "Candidate site: a trial at Sore, with pine and birch planted together.",
+          "fr": "Site candidat : un essai à Sore, où pins et bouleaux sont plantés ensemble."
+        }
       }
     },
     {
@@ -1500,6 +1521,13 @@
             "url": "https://www.communaute-paysbasque.fr/fileadmin/user_upload/import/Guide_des_bonnes_pratiques_en_montagne_basque_VF.pdf#page=2"
           }
         ]
+      },
+      "research": {
+        "step": "started",
+        "says": {
+          "en": "Candidate site: heath near the Rhune, where gorse is cut to keep it open.",
+          "fr": "Site candidat : une lande près de la Rhune, où l’on coupe les ajoncs pour la garder ouverte."
+        }
       }
     },
     {
@@ -1534,6 +1562,13 @@
             "url": "https://reserves-naturelles.org/reserves/marais-dorx/"
           }
         ]
+      },
+      "research": {
+        "step": "started",
+        "says": {
+          "en": "Chosen site: a flood meadow at Saint-Vincent-de-Paul, where water is held for spawning pike.",
+          "fr": "Site retenu : une prairie inondable à Saint-Vincent-de-Paul, où l’eau est retenue pour la reproduction du brochet."
+        }
       }
     }
   ]

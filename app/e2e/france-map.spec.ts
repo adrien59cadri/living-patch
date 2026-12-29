@@ -14,7 +14,8 @@ test('the map of France can be added, and leads to the Élorn valley', async ({ 
   await toggle.check();
   await page.goto('/#/play/world/france');
   await expect(page.getByRole('note')).toContainText('In development');
-  await expect(page.getByRole('button', { name: /Future idea/ })).toHaveCount(10);
+  await expect(page.getByRole('button', { name: /Idea|In research/ })).toHaveCount(10);
+  await expect(page.getByText('🎮 To play: 1 · 🔎 In research: 4 · 💡 Idea: 6')).toBeVisible();
   // A place that is not made yet says so, and what it would be about
   await page.getByRole('button', { name: /Loire and Cher/ }).click();
   await expect(page.getByRole('region', { name: 'Loire and Cher' })).toContainText('You can’t play here yet');

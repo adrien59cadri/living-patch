@@ -15,6 +15,21 @@ One page for all map ideas, so that each region gets a whole map with real choic
 7. **The first place is short.** Later ones start with more life, thanks to their neighbors
 8. **A place without a source for its main rule stays an idea**
 
+## One map after another
+
+The player's decision (December 2026): **the world map is the campaign.** Maps open one after another. The first is the easiest, and each later one adds new actions and new kinds of places. [Task 74](tasks.md#74-the-world-map-as-the-campaign) works it out. A draft of the order:
+
+| | Map | New for the player | Playable now |
+|---|---|---|---|
+| 1 | Pennsylvania | The basics: planting, weeds, deer, water, light | Five places |
+| 2 | French Atlantic | Hedges, tides, holding water at the right time, grazing | One, in development |
+| 3 | The coast | Building the ground itself, salt, fire | One, in development |
+| 4 | The rest of France | Floods that help, old forests, a short summer | None |
+| 5 | A salmon river | Reaches that open one by one, and the sea | None |
+
+- **Always open**: single patches, daily patches and Practice, in every region. A place that someone began stays open
+- **A map is locked only when it is worth the wait**: three or four finished places. Until then, nothing locks
+
 ## 1. From the mountains to the marsh
 
 The Delaware basin in eastern Pennsylvania. Five places are built. Details in [places](places.md).
@@ -94,6 +109,8 @@ One river from the sea to its springs. See [the Klamath research](knowledge/salm
 ## Place sheet
 
 Fill this in for each place, in one page per region: `docs/sheets/<region>.md`. Short words, a source for each fact, and "not found" where there is none.
+
+**Show it in the app too.** The same pull request puts the place on the map of its region, in `planned` of the pack, or on its deck: `research` with `step` (`started`, or `done` with a link to the sheet) and `says`, the verdict in one or two plain sentences. In French as well for France. A region without a map yet waits for [task 74](tasks.md#74-the-world-map-as-the-campaign).
 
 | | |
 |---|---|

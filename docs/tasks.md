@@ -33,6 +33,8 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | Later |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | Open |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | After 70 |
+| 74 | [The world map as the campaign](#74-the-world-map-as-the-campaign) | Design | Medium | After 48 |
+| 75 | [Build the Mountain brook](#75-build-the-mountain-brook) | Data, then game | Large | After 48 and 53 |
 | 67 | [Bird facts from Cornell's guide](#67-bird-facts-from-cornells-guide) | Script, skill | Medium | Needs Cornell's terms |
 | 54 | [Effort that can't be hoarded](#54-effort-that-cant-be-hoarded) | Rules | Medium | Waits for the player |
 | 55 | [A map with real choices](#55-a-map-with-real-choices) | Design | Medium | Waits for the player |
@@ -333,6 +335,8 @@ Claude suggests 1 first, with more places than one needs to finish. See [maps](m
 - Whether these places belong on one map: which fish, birds or water really join them
 - Reuse [New York Harbor](knowledge/new-york-harbor.md) and [places](places.md)
 
+**Then** put each place on its map in the app with its status ([how](maps.md#place-sheet)).
+
 **Done when** six sheets are filled in with verdicts, and the page says whether this is one map, two or none.
 
 ## 65. Place sheets: the Loire, the mountains and the north
@@ -345,6 +349,8 @@ Claude suggests 1 first, with more places than one needs to finish. See [maps](m
 - Mountains: is living by altitude a rule of its own, or a type of land with a short summer? Do three mountain places ask three different things?
 - North: a spoil heap that goes from bare ground to meadow and wood, with years
 
+**Then** put each place on its map in the app with its status ([how](maps.md#place-sheet)).
+
 **Done when** six sheets are there with verdicts, and the one to build first.
 
 ## 66. Place sheets: the salmon river and one UK map
@@ -355,6 +361,8 @@ Claude suggests 1 first, with more places than one needs to finish. See [maps](m
 - Klamath: each reach with its barrier, its depth and its water, following the player's rules for fish ladders in [task 53](#53-fish-passages-where-they-make-sense). Is the kelp at the sea part of the same story?
 - Collect what the Tribes say themselves, and list what needs their review
 - UK: compare the five on evidence, new play and species that we have. Choose one, name four to six places on it, and fill in their sheets
+
+**Then** put each place on its map in the app with its status ([how](maps.md#place-sheet)).
 
 **Done when** both pages have verdicts, and one clear reason to build or to wait.
 
@@ -446,3 +454,34 @@ So few species stand out, and they are the right ones. Only about a third of the
 - Works without internet, at 360 px, and with a screen reader
 
 **Done when** each dataset in use is on the page, and each large photo shows its author and license or is on the list of those that need a person.
+
+## 74. The world map as the campaign
+
+**Goal.** The player's decision (December 2026): the world map becomes the campaign. Maps open one after another, and each brings new actions and new kinds of places. Pennsylvania comes first and is the easiest. Work out how. **No code changes in this task.** Start from the [draft](maps.md#one-map-after-another).
+
+**Work out**
+1. **What opens a map.** For example six finished places on the one before. What the locked map shows, and what it says to a player who is close
+2. **What is new on each map.** A table of all actions, pressures and kinds of land: on which map each first appears, and in which place. At most three new things a map. The basics come in Pennsylvania, one or two a place, the easiest place first
+3. **How hard.** Compare the places that we have with the [simulation](simulation.md): turns to each chapter, losses, wins. Is Pennsylvania the easiest today? Which place should be first?
+4. **The learning tree.** It controls which work a player sees, for each map. What carries over to the next map, so that nobody starts from zero or learns the same twice?
+5. **The story.** [Bring the creek back](campaign.md) is a trial with six missions and its own saves. What of it moves to the map: seasons, choices between two places, "while you were away"? What goes?
+6. **Maps we lack.** The coast, a Northwest river and a UK map have no region of their own in the app. What is needed to show them with their future places?
+7. **Saves.** Nobody loses a place that they began. Single patches, daily patches and Practice stay open everywhere
+
+**Deliver** `docs/campaign-map.md`, at most 1,500 words, with steps that can each be merged alone, the smallest first, and at most five questions for the player, each with a recommendation.
+
+**Done when** the pull request holds the plan, and no file outside `docs/` has changed.
+
+## 75. Build the Mountain brook
+
+**Goal.** A sixth place for the first map, as [in development](places.md). Its [sheet](sheets/pennsylvania.md#mountain-brook) calls it the strongest candidate. The choice: shade for the stream first, or the way for fish first.
+
+**Build**
+- The guide first: steeplebush and other species that the sheet lacks, each with a source, then the links between species. No link without a source
+- A deck with one land and one start, as [task 48](#48-one-place-one-starting-point) decides, with the rules that exist. The fish passage follows [task 53](#53-fish-passages-where-they-make-sense)
+- Its links on the map: water toward the Delaware, and no fish journey that nobody recorded
+- Play 12 seeds in the simulation with two ways to begin, shade first and fish first, and put the results in the pull request
+
+**Watch out**: hemlocks that die from adelgids may need a new rule. If so, stop, describe the smallest one and ask. Fixed games and saved games stay the same.
+
+**Done when** the place can be played from the map with "in development", both ways to begin can win, and `npm run check` and the browser tests pass.

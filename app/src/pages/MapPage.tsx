@@ -9,6 +9,8 @@ import { realPlace } from '../lib/realLife';
 import { Restart, WorldOverview } from '../components/game/WorldOverview';
 import { MapTransfer } from '../components/game/MapTransfer';
 import { Crumbs } from '../components/game/Crumbs';
+import { Research, ResearchCounts } from '../components/game/Research';
+import { researchLabel } from '../lib/research';
 import type { Help } from '../lib/game';
 import { ACTION_STYLE } from '../components/game/actionStyle';
 import { begunPlaces, builtLadders, corridorOf, madeCorridors, newSeed, openedStreams, readLearned, readLong, readOpen, readPlace, saveLong, saveOpen, worldLevel } from '../lib/gameStorage';
@@ -219,7 +221,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
     <h1 className="text-2xl font-bold">{REGIONS[ideas[0].region].label}</h1>
     <p>Only ideas are visible. To play unfinished places, turn on “Show places in development on the map” in <Link to="/settings" className="underline">Settings</Link>.</p>
     {ideas.map(p => <details key={p.name} className="rounded-lg border bg-white p-3">
-      <summary>{p.icon} {p.name} · Future idea</summary><p>{p.about}</p>
+      <summary>{p.icon} {p.name} · {researchLabel(p.research)}</summary><p>{p.about}</p><Research research={p.research} />
       {p.real && <Link className="underline" to={realPlace(p.name)}>Learn more about the real place</Link>}
     </details>)}
   </section>;
@@ -325,13 +327,13 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
               );
             })}
           </svg>
-          {planned.map(({ name, icon, ...spot }) => {
+          {planned.map(({ name, icon, research, ...spot }) => {
             const { x, y } = at(spot);
             return (
               <button key={name} onClick={() => { setIdea(name); setWay(null); }} aria-pressed={idea === name} className="absolute flex w-[6.5rem] -translate-x-1/2 flex-col items-center text-center" style={{ left: `${(100 * x) / width}%`, top: `${(100 * (y - 19)) / height}%` }}>
                 <span aria-hidden="true" className={`flex h-10 w-10 items-center justify-center rounded-full border-2 border-dashed text-lg ${idea === name ? 'border-stone-900' : 'border-stone-400'} bg-stone-50`}><span className="opacity-50 grayscale">{icon}</span></span>
                 <span className="mt-0.5 max-w-[5rem] px-0.5 text-xs leading-tight text-stone-600">{name}</span>
-                <span className="px-1 text-[0.6875rem] leading-tight text-stone-600">Future idea</span>
+                <span className="px-1 text-[0.6875rem] leading-tight text-stone-600">{researchLabel(research)}</span>
               </button>
             );
           })}
@@ -374,6 +376,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
             );
           })}
         </div>
+        {planned.length > 0 && <ResearchCounts playable={here.length} planned={planned} />}
         {tracks.length > 0 && <p className="px-1 pt-1 text-xs text-stone-600">Tap the signs on the lines to see what can cross: {listed([...new Set(tracks.flatMap(p => p.by))].map(by => `${WAY_ICON[by]} ${BY[by]}`), Infinity)}.{tracks.some(isBlocked) && ' 🚧 A blocked stream. 🔑 The place it can be opened from.'}{laddersOnly > 0 && ' 🪜 Blocked, but a few kinds climb the ladder.'}{rivers.length > 0 && ' Blue: water, dashed where something blocks it.'}{tracks.some(p => p.road && !p.by.includes('land')) && ' 🚗 A road in the way of those on foot.'}</p>}
         {tracks.length > 0 && <p className="px-1 pt-1 text-xs text-stone-600"><span aria-hidden="true" className="mr-1 inline-block h-3 w-3 rounded-full border-2 border-stone-500 bg-emerald-200 align-[-2px]" />Green: this patch can help its neighbors.</p>}
       </div>
@@ -391,8 +394,9 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
               setPicked('oyster_reef');
               setAsked(n => n + 1);
             }}>Show Oyster reef on the map</button>
-          </> : <p className="font-medium">💡 An idea for the future. You can’t play here yet.</p>}
+          </> : <p className="font-medium">You can’t play here yet.</p>}
           <p>{about.about}</p>
+          <Research research={about.research} />
           {about.real && <p><Link to={realPlace(about.name)} className="inline-block py-1 font-medium text-emerald-700 underline">🌍 Learn more about the real place</Link></p>}
         </section>
       )}
@@ -444,6 +448,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
             );
           })}
         </ul>
+        <Research research={place.research} />
       </section>}
 
       <section aria-label="Lines" className="space-y-2">
