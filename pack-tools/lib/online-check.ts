@@ -89,6 +89,14 @@ export function summarizeFindings(findings: Finding[]) {
   };
 }
 
+/**
+ * Does the run fail? Some sites always shut out scripts, so one refused page is only reported.
+ * A check that broke off has looked at too little to pass.
+ */
+export function hasFailed({ wrong, review, unavailable }: ReturnType<typeof summarizeFindings>, { isUnfinished = false, isStrict = false } = {}): boolean {
+  return wrong > 0 || isUnfinished || (isStrict && review + unavailable > 0);
+}
+
 export function judgeName(taxon: Pick<Taxon, 'id' | 'latin_name'> & Partial<Pick<Taxon, 'form'>>, match: GbifMatch): Finding | null {
   const at = `${taxon.id} "${taxon.latin_name}"`;
   if (taxon.latin_name in NAMES_LOOKED_AT) return null;

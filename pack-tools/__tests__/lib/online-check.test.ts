@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { hasQuote, isBlocked, isSpeciesName, iucnIn, judgeName, summarizeFindings, wordsOf } from '../../lib/online-check.js';
+import { hasFailed, hasQuote, isBlocked, isSpeciesName, iucnIn, judgeName, summarizeFindings, wordsOf } from '../../lib/online-check.js';
 
 it('does not count an inaccessible source as wrong or missing', () => {
   expect(summarizeFindings([
@@ -7,6 +7,14 @@ it('does not count an inaccessible source as wrong or missing', () => {
     { level: 'warning', text: 'name needs review' },
     { level: 'unavailable', text: 'refused' },
   ])).toEqual({ wrong: 1, review: 1, unavailable: 1 });
+});
+
+it('passes when a site shuts out scripts, but not when a check broke off', () => {
+  const refused = summarizeFindings([{ level: 'unavailable', text: 'answered 403' }]);
+  expect(hasFailed(refused)).toBe(false);
+  expect(hasFailed(refused, { isStrict: true })).toBe(true);
+  expect(hasFailed(refused, { isUnfinished: true })).toBe(true);
+  expect(hasFailed(summarizeFindings([{ level: 'error', text: 'page gone' }]))).toBe(true);
 });
 
 describe('finding a quote', () => {
