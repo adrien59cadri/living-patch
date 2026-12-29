@@ -102,10 +102,9 @@ test('a world has one difficulty, until it is restarted', async ({ page }) => {
   await expect(page.getByText(/^\S* ?Difficulty:/)).toHaveCount(0);
 });
 
-test('two Pennsylvania patches, stream and tree survive a world restart by map code', async ({ page, context }) => {
+test('two Pennsylvania patches, stream and tree survive a world restart by map code', async ({ page }) => {
   test.setTimeout(30000);
   await page.setViewportSize({ width: 360, height: 740 });
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   const button = (name: string | RegExp) => page.getByRole('button', { name });
   const map = '/#/play/world/northeast_pa';
   const tree = page.getByRole('region', { name: 'Tech tree' });

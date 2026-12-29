@@ -1,77 +1,31 @@
 import { test as base, expect } from '@playwright/test';
 
-interface CapturedError {
-  type: string;
-  message: string;
-}
-
-// Store errors per test using a WeakMap to avoid memory leaks
-const testErrorsMap = new WeakMap<{ id: string }, CapturedError[]>();
-const skipErrorCheckMap = new WeakMap<{ id: string }, boolean>();
-
 /**
- * Custom test fixture that automatically captures and fails tests on console errors
+ * What every test gets. These are automatic fixtures, as hooks in a shared file run only for the first test file
+ * that a worker loads.
  */
-export const test = base.extend({});
-
-/**
- * Helper to allow specific tests to have errors without failing
- */
-function allowErrors(title: string, fn: (args: { page: unknown; context?: unknown }) => Promise<void>) {
-  return test(title, async ({ page }, testInfo) => {
-    skipErrorCheckMap.set(testInfo, true);
-    return fn({ page });
-  });
-}
-
-// Assign helper to test object
-(test as { allowErrors: (title: string, fn: (args: { page: unknown; context?: unknown }) => Promise<void>) => void }).allowErrors = allowErrors;
-
-// Hook into each test to capture console errors
-test.beforeEach(async ({ page }, testInfo) => {
-  const capturedErrors: Array<{ type: string; message: string }> = [];
-  testErrorsMap.set(testInfo, capturedErrors);
-
-  // Capture console error messages
-  page.on('console', (msg) => {
-    if (msg.type() === 'error') {
-      capturedErrors.push({
-        type: 'console.error',
-        message: msg.text(),
-      });
-    }
-  });
-
-  // Capture uncaught page exceptions
-  page.on('pageerror', (error) => {
-    capturedErrors.push({
-      type: 'uncaught exception',
-      message: error.message || String(error),
+export const test = base.extend<{ ownClipboard: void; noErrors: void }>({
+  /** The real clipboard is shared by all tests at once and by the person at the computer, and can refuse */
+  ownClipboard: [async ({ context }, use) => {
+    await context.addInitScript(() => {
+      let kept = '';
+      const clipboard = { writeText: async (text: string) => { kept = text; }, readText: async () => kept };
+      Object.defineProperty(navigator, 'clipboard', { value: clipboard, configurable: true });
     });
-  });
-});
+    await use();
+  }, { auto: true }],
 
-// Playwright requires a destructured first argument even when no fixture is used
-// eslint-disable-next-line no-empty-pattern
-test.afterEach(async ({}, testInfo) => {
-  const skipErrorCheck = skipErrorCheckMap.get(testInfo) || false;
-  const capturedErrors = testErrorsMap.get(testInfo) || [];
-
-  // Skip error check if explicitly allowed
-  if (skipErrorCheck) {
-    return;
-  }
-
-  // Fail test if any errors were captured
-  if (capturedErrors.length > 0) {
-    const errorMessages = capturedErrors
-      .map((err) => `[${err.type}] ${err.message}`)
-      .join('\n');
-
-    throw new Error(
-      `Expected no console errors during test, but found:\n${errorMessages}`
-    );
-  }
+  /** A test fails when its page reports an error, whatever it was looking at */
+  noErrors: [async ({ page }, use) => {
+    const errors: string[] = [];
+    // A page that is left or reloaded while it loads cancels its downloads. That is no fault of the app
+    let isCancelled = false;
+    page.on('requestfailed', request => { isCancelled ||= request.failure()?.errorText === 'net::ERR_ABORTED'; });
+    page.on('console', msg => { if (msg.type() === 'error') errors.push(`[console.error] ${msg.text()}`); });
+    page.on('pageerror', error => errors.push(`[uncaught exception] ${error.message || String(error)}`));
+    await use();
+    expect(errors.filter(e => !(isCancelled && e.includes('TypeError: Failed to fetch'))), 'No errors in the console').toEqual([]);
+  }, { auto: true }],
 });
 
 export { expect };

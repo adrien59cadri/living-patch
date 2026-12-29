@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 
 const PILEATED_URL = '/#/species/bird_pileated-woodpecker';
 const PILEATED_BIRDS_URL = '/#/species/bird_pileated-woodpecker/neighbors/birds';

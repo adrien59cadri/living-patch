@@ -1,4 +1,5 @@
-import { test, expect, Page } from '@playwright/test';
+import { test, expect } from './fixtures';
+import type { Page } from '@playwright/test';
 
 // Helper to enable the France pack via the UI toggle (reliable: uses togglePack in-memory, no hydration race)
 async function enableFrancePack(page: Page) {
