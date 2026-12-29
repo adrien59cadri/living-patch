@@ -1,6 +1,6 @@
 # Ideas for rivers
 
-Proposals for the places we have, not built. Fish ladders and opened streams are. Status is in the [roadmap](roadmap.md#ideas).
+Proposals for the places we have, not built. Fish ladders and opened streams are. Gravel is [task 78](tasks.md#78-gravel-beds-for-spawning-fish).
 
 - **Barriers also keep invaders out.** The other fish ladder at Daniels Dam in Maryland was closed when northern snakeheads were found below it ([DNR](https://news.maryland.gov/dnr/?p=42711)). Opening a stream could one day let a pest in too, which would make the ladder a real choice
 - **Gravel beds for fish to spawn in** (idea from a player). An action for places with a stream, for fish that bury their eggs or build nests of pebbles:

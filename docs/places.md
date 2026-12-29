@@ -99,6 +99,18 @@ From a player who looks after such a place: steep woods with a creek, very tall 
 - Hudson River marshes, and Jamaica Bay's rebuilt marsh islands
 - Bog turtle meadows in Pennsylvania and Maryland
 
+## What to find out first about species
+Each place needs a list of the species recorded there before it becomes a game ([how](../.claude/skills/new-place/SKILL.md)). These are questions, not confirmed records.
+
+| Place | First question for the guide and the deck |
+|---|---|
+| Mussel river | The Pennsylvania guide now has both mussels and their fish hosts. Check local recruitment and plant evidence before a river deck. |
+| Mountain brook | Check Poconos records for trout, shade trees and aquatic prey before choosing a stream. |
+| Oyster reef | The [list](knowledge/new-york-harbor.md) has 42 candidates from the whole harbor. The patch is in development since [#206](https://github.com/adrien59cadri/living-patch/pull/206). Resolve food and shelter gaps before building either deck. |
+| Pine Barrens | Check New Jersey records for fire-dependent plants and their consumers. Decide the regional guide boundary first. |
+
+A brackish marsh needs its own survey. The Florida draft needs a review of its guide before it is published.
+
 ## Before any of these becomes a game
 1. **One new thing to do**, that today's places do not ask for
 2. **At least one A or B source** we have read ourselves, for the rule it rests on

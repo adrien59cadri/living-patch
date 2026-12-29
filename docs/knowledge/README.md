@@ -10,6 +10,7 @@ Use it to check a scenario before building it. Checked December 2026.
 - **[../places.md](../places.md)** lists restoration projects in the wider region, what each teaches, and which could become a game.
 - [Licenses](../licenses.md) says which data and photos we may use, and how to credit them.
 - [Animal behavior](behaviors.md) checks all eleven uses of the four behavior flags against field evidence.
+- [Research notes](research-notes.md) say what was looked up about winter food and more, and what was set aside.
 - [Keeping cats close to home](cats.md) separates observed prey, voluntary changes and bird recovery.
 - [Pollution](pollution.md) lists ways to stop, catch and clean up trash, from bins to trash wheels, with what failed. First notes, not graded yet.
 - [Mussel river](mussel-river.md) tests whether fish passage and clearer water could sustain a new generation of mussels in the lower Schuylkill.
