@@ -2,6 +2,8 @@
 
 Self-contained work that any agent or person can take. The shared rules are in [CLAUDE.md](../CLAUDE.md); this page only says what to do. The wider plan is the [roadmap](roadmap.md).
 
+**One map at a time** (the player, December 2026). We finish a map, research and building, before the next one: **Pennypack Creek now**, then the Delaware, then the Élorn. Tasks of the map in work stand first. Research on places where nothing can be played yet is not the top priority: take "Next map" when no Open task is left, then "Later" from the top.
+
 **How to take one**
 1. Pull `main`. Check open pull requests, including drafts, and take the first unclaimed **Open** task in order, or the one requested.
 2. Open one draft pull request per task with the task number in its title (for example, `Task 12 — UK research`). That draft is the claim and stays claimed through review.
@@ -20,59 +22,60 @@ Self-contained work that any agent or person can take. The shared rules are in [
 
 | | Task | Kind | Size | Status |
 |---|---|---|---|---|
-| 53 | [Fish passages where they make sense](#53-fish-passages-where-they-make-sense) | Design, data | Medium | Open |
-| 60 | [Does the order matter? A trial of the map](#60-does-the-order-matter-a-trial-of-the-map) | Script | Medium | Open |
-| 61 | [Tidy the documents](#61-tidy-the-documents) | Docs | Small | Open |
-| 129 | [Tidy the roadmap and the places](#129-tidy-the-roadmap-and-the-places) | Docs | Small | Open |
+| 107 | [Place sheet: the mouth of the Pennypack](#107-place-sheet-the-mouth-of-the-pennypack) | Research | Small | Open |
+| 108 | [A place of its own for the worn-out field](#108-a-place-of-its-own-for-the-worn-out-field) | Research | Small | Open |
+| 130 | [Build the mouth of the Pennypack](#130-build-the-mouth-of-the-pennypack) | Data, then game | Medium | After 107 |
+| 131 | [Build the worn-out field](#131-build-the-worn-out-field) | Data, then game | Medium | After 108 |
+| 74 | [The world map as the campaign](#74-the-world-map-as-the-campaign) | Design | Medium | Open |
+| 103 | [Show the river maps in the app](#103-show-the-river-maps-in-the-app) | App | Large | After 74 |
+| 82 | [The Meadow grows into a wood](#82-the-meadow-grows-into-a-wood) | Game | Large | Open |
+| 83 | [Species that move to a neighbor, with a limit](#83-species-that-move-to-a-neighbor-with-a-limit) | Script, then game | Medium | After 82 |
+| 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | Open |
+| 89 | [Places that need a neighbor](#89-places-that-need-a-neighbor) | Script, then game | Medium | Open |
+| 128 | [Build places that need a neighbor](#128-build-places-that-need-a-neighbor) | Game | Medium | After 89 |
+| 109 | [One waterfront for the Delaware](#109-one-waterfront-for-the-delaware) | Research | Small | Next map |
+| 53 | [Fish passages where they make sense](#53-fish-passages-where-they-make-sense) | Design, data | Medium | Next map |
+| 110 | [The Élorn after its works](#110-the-élorn-after-its-works) | Research | Small | Next map, after the Delaware |
+| 111 | [The mouth of the Élorn](#111-the-mouth-of-the-élorn) | Research | Small | Next map, after the Delaware |
+| 97 | [Automate what we repeat](#97-automate-what-we-repeat) | Script, skill | Medium | With the reviewer |
+| 106 | [Open a daily patch at once](#106-open-a-daily-patch-at-once) | App | Medium | With the reviewer |
+| 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | Open |
+| 73 | [A page for credits](#73-a-page-for-credits) | App | Small | After 70 |
 | 62 | [Smaller screens](#62-smaller-screens) | Repo | Small | Open |
 | 124 | [Smaller screens: Settings](#124-smaller-screens-settings) | Repo | Small | Open |
 | 125 | [Smaller screens: Map](#125-smaller-screens-map) | Repo | Small | Open |
 | 126 | [Smaller screens: Game](#126-smaller-screens-game) | Repo | Small | Open |
-| 66 | [Place sheets: the salmon river](#66-place-sheets-the-salmon-river) | Research | Medium | Open |
-| 118 | [Place sheets: one UK map](#118-place-sheets-one-uk-map) | Research | Medium | Open |
-| 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | Later |
-| 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | Open |
-| 73 | [A page for credits](#73-a-page-for-credits) | App | Small | After 70 |
-| 74 | [The world map as the campaign](#74-the-world-map-as-the-campaign) | Design | Medium | Open |
-| 75 | [Build the Mountain brook](#75-build-the-mountain-brook) | Data, then game | Large | After 53 |
+| 61 | [Tidy the documents](#61-tidy-the-documents) | Docs | Small | Open |
+| 129 | [Tidy the roadmap and the places](#129-tidy-the-roadmap-and-the-places) | Docs | Small | Open |
+| 60 | [Does the order matter? A trial of the map](#60-does-the-order-matter-a-trial-of-the-map) | Script | Medium | Open |
 | 77 | [Is there one best way to play?](#77-is-there-one-best-way-to-play) | Script | Medium | Open |
-| 78 | [Gravel beds for spawning fish](#78-gravel-beds-for-spawning-fish) | Research, trial | Medium | After 53 |
-| 82 | [The Meadow grows into a wood](#82-the-meadow-grows-into-a-wood) | Game | Large | Open |
-| 83 | [Species that move to a neighbor, with a limit](#83-species-that-move-to-a-neighbor-with-a-limit) | Script, then game | Medium | After 82 |
-| 84 | [Sources for kinds of wood](#84-sources-for-kinds-of-wood) | Research | Small | Open |
-| 119 | [Sources for how soil starts](#119-sources-for-how-soil-starts) | Research | Small | Open |
-| 120 | [From turf to meadow](#120-from-turf-to-meadow) | Research | Small | Open |
-| 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | Open |
-| 89 | [Places that need a neighbor](#89-places-that-need-a-neighbor) | Script, then game | Medium | Open |
-| 128 | [Build places that need a neighbor](#128-build-places-that-need-a-neighbor) | Game | Medium | After 89 |
-| 91 | [Finished when it needs nobody](#91-finished-when-it-needs-nobody) | Script, then game | Large | Later |
-| 93 | [Chapter 5, for the whole map](#93-chapter-5-for-the-whole-map) | Design | Medium | Open |
-| 94 | [Animals that need a large range](#94-animals-that-need-a-large-range) | Research | Small | Open |
-| 121 | [French animals that need a large range](#121-french-animals-that-need-a-large-range) | Research | Small | After 94 |
-| 95 | [Place sheet: Tybee Island](#95-place-sheet-tybee-island) | Research | Small | Open |
-| 117 | [Place sheet: the Camargue](#117-place-sheet-the-camargue) | Research | Small | Open |
-| 97 | [Automate what we repeat](#97-automate-what-we-repeat) | Script, skill | Medium | With the reviewer |
-| 98 | [Pollution, from the street to the sea](#98-pollution-from-the-street-to-the-sea) | Research, design | Medium | Open |
-| 122 | [What pollution does to life](#122-what-pollution-does-to-life) | Research | Small | Open |
-| 123 | [A rule for pollution](#123-a-rule-for-pollution) | Design | Small | After 98 and 122 |
-| 99 | [A score for endangered species](#99-a-score-for-endangered-species) | Data, design | Medium | Open |
-| 107 | [Place sheet: the mouth of the Pennypack](#107-place-sheet-the-mouth-of-the-pennypack) | Research | Small | Open |
-| 108 | [A place of its own for the worn-out field](#108-a-place-of-its-own-for-the-worn-out-field) | Research | Small | Open |
-| 109 | [One waterfront for the Delaware](#109-one-waterfront-for-the-delaware) | Research | Small | Open |
-| 110 | [The Élorn after its works](#110-the-élorn-after-its-works) | Research | Small | Open |
-| 111 | [The mouth of the Élorn](#111-the-mouth-of-the-élorn) | Research | Small | Open |
-| 112 | [How far the New York map reaches](#112-how-far-the-new-york-map-reaches) | Research | Small | Open |
-| 113 | [The Leyre delta and Sore](#113-the-leyre-delta-and-sore) | Research | Small | Open |
-| 114 | [The Guiers Mort before and after](#114-the-guiers-mort-before-and-after) | Research | Small | Open |
-| 101 | [Species that need several places](#101-species-that-need-several-places) | Research, design | Medium | After 94 |
-| 102 | [Place sheets: Mont-Saint-Michel](#102-place-sheets-mont-saint-michel) | Research | Medium | Open |
-| 115 | [Place sheets: the Marais poitevin](#115-place-sheets-the-marais-poitevin) | Research | Small | Open |
-| 116 | [Place sheets: the Rance](#116-place-sheets-the-rance) | Research | Small | Open |
-| 103 | [Show the river maps in the app](#103-show-the-river-maps-in-the-app) | App | Large | After 74 |
-| 104 | [Under the sea: kelp, urchins and otters](#104-under-the-sea-kelp-urchins-and-otters) | Research | Medium | After 66 |
 | 105 | [Daily patches with a goal](#105-daily-patches-with-a-goal) | Design, then game | Small | Open |
 | 127 | [Build the goals for daily patches](#127-build-the-goals-for-daily-patches) | Game | Small | After 105 |
-| 106 | [Open a daily patch at once](#106-open-a-daily-patch-at-once) | App | Medium | With the reviewer |
+| 66 | [Place sheets: the salmon river](#66-place-sheets-the-salmon-river) | Research | Medium | Later |
+| 118 | [Place sheets: one UK map](#118-place-sheets-one-uk-map) | Research | Medium | Later |
+| 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | Later |
+| 75 | [Build the Mountain brook](#75-build-the-mountain-brook) | Data, then game | Large | Later |
+| 78 | [Gravel beds for spawning fish](#78-gravel-beds-for-spawning-fish) | Research, trial | Medium | Later |
+| 84 | [Sources for kinds of wood](#84-sources-for-kinds-of-wood) | Research | Small | Later |
+| 119 | [Sources for how soil starts](#119-sources-for-how-soil-starts) | Research | Small | Later |
+| 120 | [From turf to meadow](#120-from-turf-to-meadow) | Research | Small | Later |
+| 91 | [Finished when it needs nobody](#91-finished-when-it-needs-nobody) | Script, then game | Large | Later |
+| 93 | [Chapter 5, for the whole map](#93-chapter-5-for-the-whole-map) | Design | Medium | Later |
+| 94 | [Animals that need a large range](#94-animals-that-need-a-large-range) | Research | Small | Later |
+| 121 | [French animals that need a large range](#121-french-animals-that-need-a-large-range) | Research | Small | Later |
+| 95 | [Place sheet: Tybee Island](#95-place-sheet-tybee-island) | Research | Small | Later |
+| 117 | [Place sheet: the Camargue](#117-place-sheet-the-camargue) | Research | Small | Later |
+| 98 | [Pollution, from the street to the sea](#98-pollution-from-the-street-to-the-sea) | Research, design | Medium | Later |
+| 122 | [What pollution does to life](#122-what-pollution-does-to-life) | Research | Small | Later |
+| 123 | [A rule for pollution](#123-a-rule-for-pollution) | Design | Small | Later |
+| 99 | [A score for endangered species](#99-a-score-for-endangered-species) | Data, design | Medium | Later |
+| 112 | [How far the New York map reaches](#112-how-far-the-new-york-map-reaches) | Research | Small | Later |
+| 113 | [The Leyre delta and Sore](#113-the-leyre-delta-and-sore) | Research | Small | Later |
+| 114 | [The Guiers Mort before and after](#114-the-guiers-mort-before-and-after) | Research | Small | Later |
+| 101 | [Species that need several places](#101-species-that-need-several-places) | Research, design | Medium | Later |
+| 115 | [Place sheets: the Marais poitevin](#115-place-sheets-the-marais-poitevin) | Research | Small | Later |
+| 116 | [Place sheets: the Rance](#116-place-sheets-the-rance) | Research | Small | Later |
+| 104 | [Under the sea: kelp, urchins and otters](#104-under-the-sea-kelp-urchins-and-otters) | Research | Medium | Later |
 | 67 | [Bird facts from Cornell's guide](#67-bird-facts-from-cornells-guide) | Script, skill | Medium | Needs Cornell's terms |
 | 54 | [Effort that can't be hoarded](#54-effort-that-cant-be-hoarded) | Rules | Medium | Waits for the player |
 | 55 | [A map with real choices](#55-a-map-with-real-choices) | Design | Medium | Waits for the player |
@@ -83,7 +86,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 
 **Stop and ask** in the pull request, and go on with the next task, when: a saved game would play differently, a place that no task names would be added, a rule rests on a source that does not say it, or a task turns out twice its size.
 
-**Done:** 100 River maps, first drafts ([#291](https://github.com/adrien59cadri/living-patch/pull/291)), 96 Pennsylvania gaps ([#276](https://github.com/adrien59cadri/living-patch/pull/276)), 65 Inland France sheets ([#275](https://github.com/adrien59cadri/living-patch/pull/275)), 64 Coast sheets ([#272](https://github.com/adrien59cadri/living-patch/pull/272)), 80 Farm field sheet ([#273](https://github.com/adrien59cadri/living-patch/pull/273)), 59 French Atlantic sheets ([#246](https://github.com/adrien59cadri/living-patch/pull/246)), 90 Finished after chapter 4 ([#270](https://github.com/adrien59cadri/living-patch/pull/270)), 87 All neighbors help ([#268](https://github.com/adrien59cadri/living-patch/pull/268)), 92 Always a choice of two ([#264](https://github.com/adrien59cadri/living-patch/pull/264)), 86 Upper Pennypack ([#263](https://github.com/adrien59cadri/living-patch/pull/263)), 85 Lower Pennypack ([#262](https://github.com/adrien59cadri/living-patch/pull/262)), 81 One ladder in the code ([#261](https://github.com/adrien59cadri/living-patch/pull/261)), 48 One place, one starting point, the [plan](world-plan.md) ([#260](https://github.com/adrien59cadri/living-patch/pull/260)), 45 Split game.ts ([#259](https://github.com/adrien59cadri/living-patch/pull/259)), 63 Types of land in the data ([#258](https://github.com/adrien59cadri/living-patch/pull/258)), 76 Two tools for a copied game ([#256](https://github.com/adrien59cadri/living-patch/pull/256)), 79 What is special about this place ([#255](https://github.com/adrien59cadri/living-patch/pull/255)), 52 One land that changes, the [plan](land-plan.md) ([#254](https://github.com/adrien59cadri/living-patch/pull/254)), 51 A drought that matters in the meadow ([#253](https://github.com/adrien59cadri/living-patch/pull/253)), 72 A warning when a pack gets too big ([#243](https://github.com/adrien59cadri/living-patch/pull/243)), 71 Species facts from open datasets ([#240](https://github.com/adrien59cadri/living-patch/pull/240)), 58 Place sheets for Pennsylvania ([#235](https://github.com/adrien59cadri/living-patch/pull/235)), 57 Sources for how land changes ([#232](https://github.com/adrien59cadri/living-patch/pull/232)), 68 Safer extractors ([#230](https://github.com/adrien59cadri/living-patch/pull/230)), 56 No more "alone" on the map ([#228](https://github.com/adrien59cadri/living-patch/pull/228)), 47 When Let them come runs out of choices ([#210](https://github.com/adrien59cadri/living-patch/pull/210)), 49 What the work really is ([#212](https://github.com/adrien59cadri/living-patch/pull/212)), 50 What "more open" means ([#215](https://github.com/adrien59cadri/living-patch/pull/215)), 37 The oyster reef as a patch ([#206](https://github.com/adrien59cadri/living-patch/pull/206)), 1 world overview ([#145](https://github.com/adrien59cadri/living-patch/pull/145)), 2 fixed games ([#150](https://github.com/adrien59cadri/living-patch/pull/150)), 3 mussel river research ([#148](https://github.com/adrien59cadri/living-patch/pull/148)), 8 faster unit tests ([#147](https://github.com/adrien59cadri/living-patch/pull/147)), 20 Take the herd out of game.ts ([#170](https://github.com/adrien59cadri/living-patch/pull/170)), 22 How water moves ([#168](https://github.com/adrien59cadri/living-patch/pull/168)), 18 Oyster trial ([#160](https://github.com/adrien59cadri/living-patch/pull/160)), 4 Playable replays ([#154](https://github.com/adrien59cadri/living-patch/pull/154)), 5 Evidence for what animals do ([#162](https://github.com/adrien59cadri/living-patch/pull/162)), 6 Habitat in the Life List ([#166](https://github.com/adrien59cadri/living-patch/pull/166)), 7 From a species to the game ([#165](https://github.com/adrien59cadri/living-patch/pull/165)), 9 Scheduled simulation runs ([#161](https://github.com/adrien59cadri/living-patch/pull/161)), 10 New York Harbor species ([#152](https://github.com/adrien59cadri/living-patch/pull/152)), 13 A salmon river in the Northwest ([#163](https://github.com/adrien59cadri/living-patch/pull/163)), 14 A place without deer ([#151](https://github.com/adrien59cadri/living-patch/pull/151) and [#153](https://github.com/adrien59cadri/living-patch/pull/153)), 15 Mussels and their fish in the catalog ([#157](https://github.com/adrien59cadri/living-patch/pull/157)), 16 Keeping cats indoors ([#173](https://github.com/adrien59cadri/living-patch/pull/173)), 17 Links between documents ([#155](https://github.com/adrien59cadri/living-patch/pull/155)), 11 Sources for the Basque Country ([#174](https://github.com/adrien59cadri/living-patch/pull/174)), 12 UK research ([#176](https://github.com/adrien59cadri/living-patch/pull/176)), 19 Tidy the documents ([#169](https://github.com/adrien59cadri/living-patch/pull/169)), 21 Sand and floods on the Loire ([#171](https://github.com/adrien59cadri/living-patch/pull/171)), 23 Weather and dams, a trial ([#175](https://github.com/adrien59cadri/living-patch/pull/175)), 24 Find the trials ([#178](https://github.com/adrien59cadri/living-patch/pull/178)), 25 Copy the world map ([#179](https://github.com/adrien59cadri/living-patch/pull/179)), 26 The valley without us, a trial ([#181](https://github.com/adrien59cadri/living-patch/pull/181)), 27 Weather and dams, easier to read ([#180](https://github.com/adrien59cadri/living-patch/pull/180)), 28 One list of trials ([#185](https://github.com/adrien59cadri/living-patch/pull/185)), 29 Maps between devices ([#191](https://github.com/adrien59cadri/living-patch/pull/191)), 31 The nursery in pictures ([#186](https://github.com/adrien59cadri/living-patch/pull/186)), 32 Water and weather in the graphs ([#188](https://github.com/adrien59cadri/living-patch/pull/188)), 33 In development or published ([#187](https://github.com/adrien59cadri/living-patch/pull/187)), 34 Water in every patch, the plan ([#189](https://github.com/adrien59cadri/living-patch/pull/189)), 36 Species of the oyster reef ([#190](https://github.com/adrien59cadri/living-patch/pull/190)), 30 A late choice worth weighing ([#192](https://github.com/adrien59cadri/living-patch/pull/192)), 35 Water in every patch, the rules ([#194](https://github.com/adrien59cadri/living-patch/pull/194)), 38 Enough life for the reef ([#195](https://github.com/adrien59cadri/living-patch/pull/195)), 39 A fresh start for saved games ([#197](https://github.com/adrien59cadri/living-patch/pull/197)), 40 The water box ([#199](https://github.com/adrien59cadri/living-patch/pull/199)), 41 Safe updates ([#202](https://github.com/adrien59cadri/living-patch/pull/202)), 43 Unused code ([#203](https://github.com/adrien59cadri/living-patch/pull/203)), 44 Shorter game documents ([#205](https://github.com/adrien59cadri/living-patch/pull/205)), 42 First run of the monthly checks ([#201](https://github.com/adrien59cadri/living-patch/pull/201)), 46 The water level in the top bar ([#208](https://github.com/adrien59cadri/living-patch/pull/208)). Numbers are not used again.
+**Done:** 102 Mont-Saint-Michel sheets ([#293](https://github.com/adrien59cadri/living-patch/pull/293)), 100 River maps, first drafts ([#291](https://github.com/adrien59cadri/living-patch/pull/291)), 96 Pennsylvania gaps ([#276](https://github.com/adrien59cadri/living-patch/pull/276)), 65 Inland France sheets ([#275](https://github.com/adrien59cadri/living-patch/pull/275)), 64 Coast sheets ([#272](https://github.com/adrien59cadri/living-patch/pull/272)), 80 Farm field sheet ([#273](https://github.com/adrien59cadri/living-patch/pull/273)), 59 French Atlantic sheets ([#246](https://github.com/adrien59cadri/living-patch/pull/246)), 90 Finished after chapter 4 ([#270](https://github.com/adrien59cadri/living-patch/pull/270)), 87 All neighbors help ([#268](https://github.com/adrien59cadri/living-patch/pull/268)), 92 Always a choice of two ([#264](https://github.com/adrien59cadri/living-patch/pull/264)), 86 Upper Pennypack ([#263](https://github.com/adrien59cadri/living-patch/pull/263)), 85 Lower Pennypack ([#262](https://github.com/adrien59cadri/living-patch/pull/262)), 81 One ladder in the code ([#261](https://github.com/adrien59cadri/living-patch/pull/261)), 48 One place, one starting point, the [plan](world-plan.md) ([#260](https://github.com/adrien59cadri/living-patch/pull/260)), 45 Split game.ts ([#259](https://github.com/adrien59cadri/living-patch/pull/259)), 63 Types of land in the data ([#258](https://github.com/adrien59cadri/living-patch/pull/258)), 76 Two tools for a copied game ([#256](https://github.com/adrien59cadri/living-patch/pull/256)), 79 What is special about this place ([#255](https://github.com/adrien59cadri/living-patch/pull/255)), 52 One land that changes, the [plan](land-plan.md) ([#254](https://github.com/adrien59cadri/living-patch/pull/254)), 51 A drought that matters in the meadow ([#253](https://github.com/adrien59cadri/living-patch/pull/253)), 72 A warning when a pack gets too big ([#243](https://github.com/adrien59cadri/living-patch/pull/243)), 71 Species facts from open datasets ([#240](https://github.com/adrien59cadri/living-patch/pull/240)), 58 Place sheets for Pennsylvania ([#235](https://github.com/adrien59cadri/living-patch/pull/235)), 57 Sources for how land changes ([#232](https://github.com/adrien59cadri/living-patch/pull/232)), 68 Safer extractors ([#230](https://github.com/adrien59cadri/living-patch/pull/230)), 56 No more "alone" on the map ([#228](https://github.com/adrien59cadri/living-patch/pull/228)), 47 When Let them come runs out of choices ([#210](https://github.com/adrien59cadri/living-patch/pull/210)), 49 What the work really is ([#212](https://github.com/adrien59cadri/living-patch/pull/212)), 50 What "more open" means ([#215](https://github.com/adrien59cadri/living-patch/pull/215)), 37 The oyster reef as a patch ([#206](https://github.com/adrien59cadri/living-patch/pull/206)), 1 world overview ([#145](https://github.com/adrien59cadri/living-patch/pull/145)), 2 fixed games ([#150](https://github.com/adrien59cadri/living-patch/pull/150)), 3 mussel river research ([#148](https://github.com/adrien59cadri/living-patch/pull/148)), 8 faster unit tests ([#147](https://github.com/adrien59cadri/living-patch/pull/147)), 20 Take the herd out of game.ts ([#170](https://github.com/adrien59cadri/living-patch/pull/170)), 22 How water moves ([#168](https://github.com/adrien59cadri/living-patch/pull/168)), 18 Oyster trial ([#160](https://github.com/adrien59cadri/living-patch/pull/160)), 4 Playable replays ([#154](https://github.com/adrien59cadri/living-patch/pull/154)), 5 Evidence for what animals do ([#162](https://github.com/adrien59cadri/living-patch/pull/162)), 6 Habitat in the Life List ([#166](https://github.com/adrien59cadri/living-patch/pull/166)), 7 From a species to the game ([#165](https://github.com/adrien59cadri/living-patch/pull/165)), 9 Scheduled simulation runs ([#161](https://github.com/adrien59cadri/living-patch/pull/161)), 10 New York Harbor species ([#152](https://github.com/adrien59cadri/living-patch/pull/152)), 13 A salmon river in the Northwest ([#163](https://github.com/adrien59cadri/living-patch/pull/163)), 14 A place without deer ([#151](https://github.com/adrien59cadri/living-patch/pull/151) and [#153](https://github.com/adrien59cadri/living-patch/pull/153)), 15 Mussels and their fish in the catalog ([#157](https://github.com/adrien59cadri/living-patch/pull/157)), 16 Keeping cats indoors ([#173](https://github.com/adrien59cadri/living-patch/pull/173)), 17 Links between documents ([#155](https://github.com/adrien59cadri/living-patch/pull/155)), 11 Sources for the Basque Country ([#174](https://github.com/adrien59cadri/living-patch/pull/174)), 12 UK research ([#176](https://github.com/adrien59cadri/living-patch/pull/176)), 19 Tidy the documents ([#169](https://github.com/adrien59cadri/living-patch/pull/169)), 21 Sand and floods on the Loire ([#171](https://github.com/adrien59cadri/living-patch/pull/171)), 23 Weather and dams, a trial ([#175](https://github.com/adrien59cadri/living-patch/pull/175)), 24 Find the trials ([#178](https://github.com/adrien59cadri/living-patch/pull/178)), 25 Copy the world map ([#179](https://github.com/adrien59cadri/living-patch/pull/179)), 26 The valley without us, a trial ([#181](https://github.com/adrien59cadri/living-patch/pull/181)), 27 Weather and dams, easier to read ([#180](https://github.com/adrien59cadri/living-patch/pull/180)), 28 One list of trials ([#185](https://github.com/adrien59cadri/living-patch/pull/185)), 29 Maps between devices ([#191](https://github.com/adrien59cadri/living-patch/pull/191)), 31 The nursery in pictures ([#186](https://github.com/adrien59cadri/living-patch/pull/186)), 32 Water and weather in the graphs ([#188](https://github.com/adrien59cadri/living-patch/pull/188)), 33 In development or published ([#187](https://github.com/adrien59cadri/living-patch/pull/187)), 34 Water in every patch, the plan ([#189](https://github.com/adrien59cadri/living-patch/pull/189)), 36 Species of the oyster reef ([#190](https://github.com/adrien59cadri/living-patch/pull/190)), 30 A late choice worth weighing ([#192](https://github.com/adrien59cadri/living-patch/pull/192)), 35 Water in every patch, the rules ([#194](https://github.com/adrien59cadri/living-patch/pull/194)), 38 Enough life for the reef ([#195](https://github.com/adrien59cadri/living-patch/pull/195)), 39 A fresh start for saved games ([#197](https://github.com/adrien59cadri/living-patch/pull/197)), 40 The water box ([#199](https://github.com/adrien59cadri/living-patch/pull/199)), 41 Safe updates ([#202](https://github.com/adrien59cadri/living-patch/pull/202)), 43 Unused code ([#203](https://github.com/adrien59cadri/living-patch/pull/203)), 44 Shorter game documents ([#205](https://github.com/adrien59cadri/living-patch/pull/205)), 42 First run of the monthly checks ([#201](https://github.com/adrien59cadri/living-patch/pull/201)), 46 The water level in the top bar ([#208](https://github.com/adrien59cadri/living-patch/pull/208)). Numbers are not used again.
 
 A task that turns out to need a change to the rules of the game or a new `LONG_RULES` number should stop there. Say so in the pull request instead.
 
@@ -549,7 +552,6 @@ Start with [Climate-ADAPT](https://climate-adapt.eea.europa.eu/en/metadata/case-
 
 | | What we repeat | Becomes |
 |---|---|---|
-| b | Compare every saved game with `main` after a change to the rules | `npm run parity`: makes the copy of `main`, plays the deals of every place with [parity.ts](../app/sim/audit/parity.ts), and cleans up |
 | c | A picture of a page on a phone | `npm run picture -- <address> <file>`, with places open or a game loaded |
 | e | Add a place to the map: deck, start, features, what opens it, links, story, tests, pages | A skill `new-place`, written from the pull requests of Upper Pennypack and the reef. The [map design](../.claude/skills/map-design/SKILL.md) skill keeps the research side |
 
@@ -664,23 +666,13 @@ Found nothing after an honest look? Write "not found" with where you looked. Tha
 
 **Deliver** a section in the world plan, at most 700 words, with steps that can each be merged alone and at most three questions for the player.
 
-## 102. Place sheets: Mont-Saint-Michel
-
-**Goal.** Sheets for an idea of the player, in `docs/sheets/france-coasts.md`. The [first facts](maps.md#three-french-coasts-to-look-at) are on the maps page.
-
-- **Mont-Saint-Michel**: four or five places from the Sélune's springs to the sandbanks. What the removal of the dams did to fish, mud, plants on the bare ground and people who had lost a lake. Salmon, eel and lamprey after 2023, with numbers. Seals: what disturbs them. Salt meadows and grazing sheep
-
-Each river is a map of its own ([rule](maps.md#one-map-one-watershed)). Do not take the exact place where a rare species nests.
-
-**Done when** the sheets pass the [review](../.claude/skills/sheet-review/SKILL.md), and the page compares the bay with the Élorn and the Leyre.
-
 ## 115. Place sheets: the Marais poitevin
 
-In `docs/sheets/france-coasts.md`, as [task 102](#102-place-sheets-mont-saint-michel): water held on meadows, with a result for birds. Who wants it lower, and why.
+In `docs/sheets/france-coasts.md`, as the sheets of [Mont-Saint-Michel](sheets/france-coasts.md): water held on meadows, with a result for birds. Who wants it lower, and why.
 
 ## 116. Place sheets: the Rance
 
-In `docs/sheets/france-coasts.md`, as [task 102](#102-place-sheets-mont-saint-michel): how the mud is handled, what came back and what did not. Seals or not.
+In `docs/sheets/france-coasts.md`, as the sheets of [Mont-Saint-Michel](sheets/france-coasts.md): how the mud is handled, what came back and what did not. Seals or not.
 
 ## 103. Show the river maps in the app
 
@@ -725,3 +717,17 @@ Build the starts and goals that passed in [task 105](#105-daily-patches-with-a-g
 **Watch out**: every date must give the same deal, goal and stars as today. Prove it for 30 dates in each place.
 
 **Done when** the page answers within 0.2 seconds while it prepares, and the pull request shows both measurements.
+
+## 130. Build the mouth of the Pennypack
+
+**Goal.** The sixth real place on the Pennypack map, from the [sheet of task 107](#107-place-sheet-the-mouth-of-the-pennypack): an old dump in a river bank, and the tide.
+
+- One new thing to learn at most: trash that leaks until the bank holds or the dump is gone. It uses the rules for banks and the [water box](water-plan.md). No new system
+- Two ways to begin, a story of the real place, its species with sources, and what opens it on the map
+- In the app as "in development". New games only, and all saves replay the same: run `npm run parity`
+
+**Done when** the place can be played from the map, both ways to begin can win in 24 deals, a trial compares it with Lower Pennypack so that it does not play the same, and all checks pass.
+
+## 131. Build the worn-out field
+
+**Goal.** The first and easiest place of the Pennypack map, from its [sheet](sheets/pennsylvania.md) and [task 108](#108-a-place-of-its-own-for-the-worn-out-field). Rules as in [task 130](#130-build-the-mouth-of-the-pennypack), compared with the Meadow.
