@@ -2,7 +2,7 @@
 
 [Next](#next) · [Trial follow-up](#playtest-questions) · [Coordination](#maintenance-and-coordination) · [On trial](#on-trial) · [Simulation](#simulation) · [Ideas](#ideas) · [Research](#research)
 
-December 2026. What comes next, and what is still open. Work that is ready to pick up is in [tasks](tasks.md). How things work today is in [game design](game-design.md), the [simulation guide](simulation.md) and the [Life List](life-list.md). Nothing here has a date.
+December 2026. What comes next, and what is still open. All maps are on [one page](maps.md). Work that is ready to pick up is in [tasks](tasks.md). How things work today is in [game design](game-design.md), the [simulation guide](simulation.md) and the [Life List](life-list.md). Nothing here has a date.
 
 ## Next
 
@@ -10,9 +10,9 @@ Work that takes many tokens goes to Codex by default: research, large refactors 
 
 | | Claude | Codex |
 |---|---|---|
-| **Now** | Review the reef design and the water level in the top bar | Follow the [queue](tasks.md) and check the [weekly comparison](simulation-audit.md#weekly-comparison) |
-| **Then** | Play the oyster reef as a patch, in development | Check [animal behavior](knowledge/behaviors.md) before proposing a mechanism |
-| **After** | Review and play it | **Build the next place** using the [guide and deck tasks](#species-packs-for-future-places) |
+| **Now** | Review the open plans, and ask the player the [map questions](maps.md#decisions-for-the-player) | Finish tasks 51 and 52, then 56 and the place sheets in the [queue](tasks.md) |
+| **Then** | Bring the [maps](maps.md) up to date from the sheets | Test whether the order matters (60), then the cleanup (61, 45, 62) |
+| **After** | Choose the next place with the player | Build it with the [guide and deck tasks](#species-packs-for-future-places) |
 
 Claude reviews gameplay with the player before choosing the next design. Codex can continue independent work in [queue order](tasks.md) during review. Before starting a change to shared rules, check open PRs and agree who owns the affected files.
 
