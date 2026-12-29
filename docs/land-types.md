@@ -71,8 +71,8 @@ Two overlaps to settle: `Meadow` is a step in two ladders, and `Young woods` com
 |---|---|---|---|
 | Meadow → wet meadow → marsh → pond | Beavers, a dam, rain | At the Beaver pond | [Maryland](https://news.maryland.gov/dnr/2021/01/01/leave-it-to-beavers-keystone-species-provides-nature-based-restoration): dams make wetland |
 | Pond → marsh → wet meadow → meadow | A dam that breaks, an outlet, dry years | At the Beaver pond | [Game Commission](https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/beaver), [Alberta](https://doi.org/10.1016/j.biocon.2007.12.003) |
-| Woods → swamp → pond with dead trees | A dam floods a wood | No | Needed |
-| Pond → marsh | Mud and plants fill it over time | No | Needed |
+| Woods → swamp → pond with dead trees | A dam floods a wood | No | Pennsylvania's account says trees die within a few years and snags house cavity nesters [K89]. A Colorado flood drowned vegetation, then willow and aspen seedlings colonized after the dam broke [K90]. Timing and a counterexample for each step: not found |
+| Pond → marsh | Mud and plants fill it over time | No | An Oregon pond trapped sediment [K96], but this does not establish when or whether it became marsh. Pond-to-marsh timing and a counterexample: not found |
 
 ### Tide and salt
 
@@ -81,6 +81,17 @@ Two overlaps to settle: `Meadow` is a step in two ladders, and `Young woods` com
 | Tidal marsh → open water | The sea rises faster than the marsh | No | [Delaware](https://dnrec.delaware.gov/watershed-stewardship/wetlands/marsh-migration/): ground that wetlands leave "becomes open water" |
 | Low dry land → tidal marsh | The marsh moves inland | No | The same page |
 | Bare bottom → oyster reef | Shell, then young oysters | Counts of oysters, no steps | [New York Harbor](knowledge/new-york-harbor.md) |
+| Marsh → reed-dominated marsh | Freshening after tidal exchange is restricted can favor *Phragmites* | No | Massachusetts [K91]. The native and introduced reeds are different [K97]. Time to spread, a counterexample and changes in other species: not found |
+
+### Other places to investigate
+
+These are not new game steps. Their evidence is not interchangeable with Pennsylvania's first map.
+
+| Change | Evidence and limits |
+|---|---|
+| Drained bog → rewetted bog | In a UK blanket bog, ditch blocking did not measurably change most vegetation measures after 1, 4 or 5 years [K94]. This is a setback, not a time to recover. Species gains and losses and a successful recovery: not found |
+| Beach → dunes; dunes → thicket or beach | On two Virginia barrier islands in 2020–22, sand accumulation differed by site and dune grass; some dunes on Metompkin became beach [K92]. At Island Beach, New Jersey, heath decreased and woody thicket increased between 1957 and 2020 [K93]. Neither comparison gives a universal transition time |
+| Pine woods → burned pine woods | In New Jersey, prescribed burns removed litter and understory; canopy and understory foliage averaged 85% of preburn levels the following growing season [K95]. This is not a recovery time for individual species. Gains, losses and a fire that did not go as planned: not found |
 
 ## Rules for the list
 1. **One name for one type**, on the map, in a game and in the text

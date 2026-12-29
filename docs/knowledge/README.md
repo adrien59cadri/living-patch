@@ -64,6 +64,18 @@ A grade is about how a claim was measured, not how well known the organisation i
 - **Agree**: taking a dam out helps more than a way past it. Eels rose far above a dam once it was gone [K41]. On another river fewer than 40 a year climbed a ladder until the dam below came out, then 36,683 did in 2022 [K83].
 - **Gravel and mud**: nests rose from 0 to between 700 and 1,100 a year after gravel was added [K84]. Mud in it can harm trout eggs [K85]. So clean banks come before new gravel.
 
+### Changing land: checked passages
+
+These are observations, not game-turn lengths. The [land types table](../land-types.md) identifies what remains unmeasured.
+
+- Pennsylvania's [beaver account](https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/beaver) [K89] says flooding “kills the trees within a few years.” It gives no pond-specific count or comparison.
+- In [Colorado](https://pubs.usgs.gov/publication/70036703) [K90], after a dam broke, “Many willow and some aspen seedlings established in the more heavily disturbed areas”. The proposed later willow carr is a hypothesis, not an observed mature thicket.
+- A [Cape Cod study](https://pubs.usgs.gov/publication/70231823) [K91] says impoundment and freshening “cause vegetation shifts like invasion by Phragmites”. It does not measure invasion speed. USGS [distinguishes the native and introduced strains](https://www.usgs.gov/programs/biological-threats-and-invasive-species-research-program/science/invasive-plants-we-study) [K97]: the latter “aggressively displaces the native strain”.
+- On [Virginia barrier islands](https://pmc.ncbi.nlm.nih.gov/articles/PMC11102538/) [K92], “Additional dune plots on Metompkin remained above high tide but transitioned to open beach.” At [Island Beach, New Jersey](https://www.osti.gov/biblio/2425820) [K93], “Habitat persistence and conversion varied in the 63 years.” The two snapshots do not date the individual conversions.
+- At a [UK blanket bog](https://nora.nerc.ac.uk/id/eprint/515666/) [K94], “No changes in aeration depth or vegetation parameters were detected” with one stated bryophyte exception. The 1-, 4- and 5-year comparisons do not establish longer-term recovery.
+- After [prescribed fire in New Jersey](https://research.fs.usda.gov/treesearch/48396) [K95], “Canopy and understory foliage averaged 85% of preburn periods” in the following growing season. Combined foliage is not a measure of each species.
+- In [Oregon](https://pubs.usgs.gov/publication/sir20255039C/full) [K96], “The volume and mass of sediment deposited in a large pond along the Fanno Creek study reach were also estimated.” Sediment storage is not evidence that the pond filled into a marsh.
+
 ## Does the game agree?
 
 | In the game or data | Verdict |
