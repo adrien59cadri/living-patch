@@ -46,6 +46,23 @@ The player's decision (December 2026): **the world map is the campaign.** Maps o
 - **Always open**: single patches, daily patches and Practice, in every region. A place that someone began stays open
 - **A map is locked only when it is worth the wait**: three or four finished places. Until then, nothing locks
 
+### One map, one watershed
+
+An idea of the player (December 2026): **draw each map around one river**, from its springs to the sea. Water, fish and mud then join the places by themselves, and what you do upstream shows downstream. How today's ideas would fall:
+
+| Watershed | Places, from the springs down | What changes |
+|---|---|---|
+| Delaware | Mountain brook, Beaver pond, Upper and Lower Pennypack, Mussel river, Tinicum Marsh, with the Meadow and the woods beside them | Nothing. This is the first map |
+| Hudson and New York Harbor | Oyster reef, clam bay, brackish marsh | The Pine Barrens drain to the coast of New Jersey, so they need another home |
+| Élorn | Élorn valley | One place so far. It needs more reaches |
+| Loire | Loire and Cher, Sologne, Tronçais | Same as the draft below |
+| Rhône | Écrins, Vercors, Chartreuse, then the **Camargue** | The mountains get a river and a sea |
+| Adour and the Atlantic coast | Basque Country, marshes of the Adour, Les Landes, Arcachon | Two rivers, or one coast. To be decided |
+| Savannah | To be found upstream, then **Tybee Island** at its mouth | A new region, with no species list yet |
+| Klamath | Five reaches | As in the draft below |
+
+Which rivers really drain which places is common geography, not checked against a source yet. A place that no river joins, such as spoil heaps, can lie beside the map or stay out.
+
 ## 1. From the mountains to the marsh
 
 The Delaware basin in eastern Pennsylvania. Six places are built. Details in [places](places.md).
@@ -97,15 +114,19 @@ New York Harbor and the Pine Barrens are not in the Delaware creeks above, so th
 | Pine Barrens | Pine woods on sand | Oak woods, or open pine | How often to burn | Fire not researched yet |
 | Cedar swamp | Wet woods | Marsh, if salt comes in | To be found | Idea |
 
+**Tybee Island, Georgia** (idea of the player). A beach and its dunes, at the mouth of the Savannah. About 93,000 native plants went in there, 77,000 of them sea oats ([NOAA](https://coast.noaa.gov/states/stories/tybee-island.html)). The question could be how to catch sand before the next storm. We have no list of species for Georgia.
+
 ## 3. France
 
-Eleven places in [places in France](places-france.md). They lie too far apart for one map with real links. The draft makes three lines, each with a journey that joins it.
+Eleven places in [places in France](places-france.md), and the Camargue below. They lie too far apart for one map with real links. The draft makes three lines, each with a journey that joins it.
 
 | Line | Places | What joins them | What is new |
 |---|---|---|---|
 | **The Atlantic** | Élorn valley (in development), Arcachon, Les Landes, marshes of the Adour, Basque Country | Eels and salmon from the sea, and birds along the coast | Hedges, tides, one kind of tree everywhere, water let back in, grazing |
 | **The Loire** | Loire and Cher, Sologne, Tronçais | The river, then beavers and otters | Sandbanks that need floods, ponds that close in, old oaks |
 | **The mountains** | Chartreuse, Vercors, Écrins | Animals that move up and down, and vultures | Dead wood, a young forest without holes, a short summer |
+
+**The Camargue** (idea of the player) would end the Rhône. Since 2011 the old salt ponds of Salin-de-Giraud are no longer pumped full of seawater, and the wall along the sea is left to give way. Salt marsh and water plants came back, while some neighbors struggled to accept it ([Climate-ADAPT](https://climate-adapt.eea.europa.eu/en/metadata/case-studies/adaptive-restoration-of-the-former-saltworks-in-camargue-southern-france)). The question it asks: hold the line, or let the sea in?
 
 Nord–Pas-de-Calais stands alone. Its bare spoil heaps are the best place to show **bare ground becoming a meadow**, which no other place does.
 
@@ -158,3 +179,4 @@ Nobody builds on these before an answer.
 | 10 | An optional summary when the plants run out? | Yes |
 | 11 | Is the reef's first chapter calm or boring? | Only the player can say |
 | 12 | The Florida draft has 206 species and no links. Keep it? | Leave it out of the work until a map needs it |
+| 13 | One map for each watershed? Then the three lines of France become the Loire, the Rhône and the Atlantic coast | Yes, for new maps. Pennsylvania already is one |
