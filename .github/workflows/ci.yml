@@ -92,7 +92,7 @@ jobs:
 
       - name: Check instruction size
         working-directory: .
-        run: npm run check:instructions
+        run: npm run check:instructions && npm run check:docs
 
       - name: Lint
         run: npm run lint
