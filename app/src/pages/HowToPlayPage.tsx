@@ -237,6 +237,7 @@ export default function HowToPlayPage() {
       </Part>
 
       <Part id="water">
+        <p>In the meadow, open means few shrubs or trees. In the shady wood, gaps let sunlight reach the ground. Tap a card to see which steps suit it. The water box here shows moisture in the soil and dry spells.</p>
         <p>In Long and Let them come, tap the weather row for this turn and the next two. The blue box shows what the land holds now. Rain and incoming water fill it. Evaporation and water running out empty it. Tap How this works for the sum.</p>
         <p>Water moves at End turn. Check each job’s forecast before paying. A hollow fills from new water and empties last. A creek dam gives the banks extra room. The tide keeps the marsh wet.</p>
         <p>Empty soil slows growth. A second empty turn can cost wet plants. Look for their names in the warning. Graphs shows the water level and the limit by turn.</p>
