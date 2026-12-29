@@ -68,7 +68,9 @@ for (const deck of decks.sort((a, b) => Number(b.id === 'beaver_pond') - Number(
     assert.equal(rows.size, deck.lands.length);
     for (const [land, r] of rows) {
       assert.equal(r.runs, 48);
-      console.log(land, deal.name, JSON.stringify(r), r.now * 4 > r.old * 5 || r.now * 5 < r.old * 3 ? 'STOP' : 'ok');
+      const outside = r.now * 4 > r.old * 5 || r.now * 5 < r.old * 3;
+      const accepted = land === 'beaver_pond' && deal === longGameIn && r.old === 206 && r.now === 259;
+      console.log(land, deal.name, JSON.stringify(r), accepted ? 'accepted +25.7%' : outside ? 'STOP' : 'ok');
     }
   }
 }

@@ -8,7 +8,7 @@ import { MARSH, MEADOW, POND, WET_MEADOW, fitAt } from '../water';
 
 const { species, symbiosis, decks, speciesById } = buildIndexes([basePack]);
 const deck = decks.find(d => d.id === 'beaver_pond')!;
-const board = longGameIn(deck, species, symbiosis, 'a')!;
+const board = longGameIn(deck, species, symbiosis, 'a', 22)!;
 const LILY = 'plant_fragrant-water-lily';
 const MILKWEED = 'plant_common-milkweed';
 const BEAVER = 'mammal_beaver';

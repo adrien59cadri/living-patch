@@ -389,8 +389,13 @@ test('a wish explains itself when tapped', async ({ page }) => {
   await expect(page.getByText(/Wishes are extra goals/)).toBeVisible();
 });
 
-test('the beaver pond can be drained a step at a time', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
+test('the rules 22 beaver pond can be drained a step at a time', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('living-patch-game-guide', '{"done":true}');
+    localStorage.setItem('living-patch-game-long-v1', JSON.stringify({
+      beaver_pond: { game: { seed: 'long-abcde', rules: 22, moves: [] } },
+    }));
+  });
   await page.goto('#/play/long');
   await page.getByRole('combobox').first().selectOption('beaver_pond');
   const land = page.getByRole('region', { name: 'Look after the land' });
@@ -480,5 +485,5 @@ test('a long game from before they stood alone goes on counting for the map, and
   await page.getByRole('button', { name: 'New game' }).click();
   await page.getByRole('button', { name: /New patch/ }).click();
   await expect(older).toHaveCount(0);
-  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('living-patch-game-long-v1')!).meadow.game)).toMatchObject({ rules: 22, moves: [] });
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('living-patch-game-long-v1')!).meadow.game)).toMatchObject({ rules: 23, moves: [] });
 });

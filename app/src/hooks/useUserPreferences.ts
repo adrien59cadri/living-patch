@@ -12,7 +12,6 @@ export interface UserPreferences {
   betaCampaign: boolean;
   betaReef: boolean;
   betaValley?: boolean;
-  betaWeather: boolean;
   /** Offer a slower pace for new long games, which is a trial */
   betaSlow: boolean;
   /** Play any place of a map from the start, instead of opening one with another */
@@ -29,7 +28,6 @@ export const defaultPreferences: UserPreferences = {
   betaCampaign: false,
   betaReef: false,
   betaValley: false,
-  betaWeather: false,
   betaSlow: false,
   showDevelopment: false,
   allPlaces: false,

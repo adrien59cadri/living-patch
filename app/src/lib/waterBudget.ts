@@ -54,10 +54,10 @@ export function prepareDam(store: Store, turn: number, damage: boolean, builders
   return builders && (turn + 1) % 3 === 0 ? work(next, 'mend') ?? work(next, 'build') ?? next : next;
 }
 
-export function skyAt(seed: string, turn: number, event: string, offset: number, capacity: number) {
+export function skyAt(seed: string, turn: number, event: string, offset: number, droughtTurns: number) {
   if (offset >= 0) {
     if (event === 'dry_year' && offset < 6) return offset % 2 ? 'steady' : 'dry';
-    if (event === 'drought' && offset < capacity) return 'dry';
+    if (event === 'drought' && offset < droughtTurns) return 'dry';
     if (event === 'flood' && !offset) return 'wet';
   }
   return weather(seed, turn).sky;

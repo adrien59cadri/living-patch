@@ -1,4 +1,5 @@
 import { PAYMENT } from './stepBack';
+import { profiles } from './waterBudget';
 import { workPrices } from './pondWeather';
 import {
   herdAction, BOX_COST, CORRIDOR_COST, CREW_COST, CULL_COST, CULL_SIZE, DAM_COST, DEER_FENCE_COST, FELL_COST, LADDER_COST, FENCE_COST, GAP_PLAN_COST, GIRDLE_COST, HOLES_HOLD, HUNT_COST, HUNT_KEEPS,
@@ -60,7 +61,7 @@ export const ACTIONS: Record<ActionId, Action> = {
     does: board => (changesWater(board) ? 'One step wetter: from meadow to marsh to pond.' : 'Wets the ground. Life of wet ground feels at home, and plants of dry ground have less room.'),
     cost: board => (changesWater(board) ? RAISE_COST : DAM_COST), from: board => (changesWater(board) ? undefined : 2),
   },
-  drain: { icon: '💧', name: 'Let some water out', does: 'One step drier: from pond to marsh to meadow.', cost: DRAIN_COST },
+  drain: { icon: '💧', name: 'Let some water out', does: b => (b.rules ?? 1) >= 23 ? 'Lower the outlet by one step until closed.' : 'One step drier: from pond to marsh to meadow.', cost: DRAIN_COST },
   mow_part: { icon: '🌾', name: 'Mow a third', does: 'Holds trees back, and leaves insects a place to hide.', cost: MOW_PART_COST },
   mow: { icon: '🚜', name: 'Mow all of it', does: 'Opens the whole field again, but insects and what nests in the grass lose half.', cost: MOW_COST },
   mow_plan: { icon: '📅', name: 'A third each year', does: 'The field stays open from now on.', cost: MOW_PLAN_COST, from: 2, isDone: s => !!s.long?.hasMowing },
@@ -97,7 +98,10 @@ const chapterOf = (state: GameState) => state.long?.chapter ?? 1;
 /** How these actions stand in this game. Those that this game never offers are left out. `buttons` are on the tile now */
 export function actionsNow(board: Board, state: GameState, ids: readonly ActionId[], buttons: readonly Move[] = [], learned: LearnId[] = []): ActionNow[] {
   return ids.flatMap(id => {
-    if ((!state.dam && id in workPrices) || (state.dam && (id === 'dam' || id === 'drain'))) return [];
+    const controls = !!state.dam || (state.store && state.water !== undefined);
+    if (!controls && id in workPrices) return [];
+    if (state.dam && id === 'drain') return [];
+    if (id === 'dam' && (state.dam || (state.store && !(board.wetLife && profiles[board.setting.id].stream)))) return [];
     if ((id === 'stepBack' && !board.valleyTrial) || (state.long?.retreat && (id === 'volunteer' || id === 'crew'))) return [];
     if (!board.grazer && herdAction(id)) return [];
     const { icon, name, does, cost, from: opens, isDone, how } = ACTIONS[id];

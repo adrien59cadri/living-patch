@@ -9,7 +9,7 @@ import { POND } from '../water';
 const { species, symbiosis, decks } = buildIndexes([basePack]);
 const pond = decks.find(d => d.id === 'beaver_pond')!;
 const BEAVER = 'mammal_beaver';
-const board = longGameIn(pond, species, symbiosis, 'a')!;
+const board = longGameIn(pond, species, symbiosis, 'a', 22)!;
 
 /** A pond the turn before a dry year begins, with this many beavers */
 function before(beavers: number, b: Board = board): GameState {

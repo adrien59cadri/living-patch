@@ -4,7 +4,7 @@
 
 ## Changes from the review
 
-These win over the text that follows.
+These win over the text that follows. [Balance decision for rules 23](https://github.com/adrien59cadri/living-patch/pull/194) — meadow and old field now hold three. An announced drought lasts the base storage limit in Long and one fewer turn in Let them come. The dry year keeps the alternating pattern below. The original test table uses the earlier capacities.
 
 1. **A dry year is not six dry turns.** With the table below, six in a row empty every land, and even a full pond with beavers ends as a meadow. Today a dry year leaves a wet meadow, and four beavers hold the pond. So a dry year is dry, steady, dry, steady, dry, steady. A full pond then ends at 1 without beavers
 2. **Beavers slow the loss.** With four builders, the pond skips the air demand of the first dry turn and of every second one after it. In a dry year a full pond then stays at 3. In a rare run of six dry turns it falls to 1, so they do not hold back everything
@@ -65,11 +65,11 @@ Python 3, one Random(seed) per run for seeds 0 through 999, reset for each row. 
 |---|---:|---:|---:|
 | Woods | 840 | 840 | 8,473 |
 | Meadow | 2,134 | 2,134 | 8,736 |
-| Creek | 809 | 564 | 9,247 |
+| Creek | 796 | 796 | 9,253 |
 | Marsh | 2,134 | 621 | 9,321 |
 | Old field | 2,647 | 2,647 | 8,538 |
 | Shady woods | 267 | 267 | 8,407 |
-| Hedges and stream | 809 | 564 | 9,247 |
+| Hedges and stream | 796 | 796 | 9,253 |
 | Beaver pond | 2,166 | 197 | 9,318 |
 | Pond with leak | 6,917 | 594 | 9,757 |
 

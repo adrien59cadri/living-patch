@@ -15,7 +15,7 @@ for (const deal of [longGameIn, wildGameIn]) for (const mark of ['', WEATHER]) {
   const choices: Record<string, number> = {};
   for (let i = 1; i <= 12; i++) {
     const seed = 'long-p3' + String(i).padStart(3, '0');
-    const b = deal(pond, species, symbiosis, seed + mark)!;
+    const b = deal(pond, species, symbiosis, seed + mark, 22)!;
     const random = seededRandom(pond.id + '/' + seed);
     let s = startGame(b);
     for (let turn = 0; turn < 60; turn++) {

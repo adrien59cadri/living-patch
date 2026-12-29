@@ -137,7 +137,8 @@ export const MIN_CHOICES = 3;
  *  Since 19, chapter 2 by the creek, in the woods and in the meadow is about their own troubles, not about water.
  *  Since 20, deer breed slower in games at the slower pace, to keep step with them (`SLOW_DEER`)
  *  Since 21, a long game with cards stands alone: it neither helps other patches nor gets help. Only Let them come is played on the map (`standsAlone`)
- *  Since 22, every level of difficulty deals the same cards, land, invaders and wishes for the same letters of a seed (`dealOf`), and Hard can be won (`troubleAt`) */
+ *  Since 22, every level of difficulty deals the same cards, land, invaders and wishes for the same letters of a seed (`dealOf`), and Hard can be won (`troubleAt`)
+ *  Since 23, every long patch has a weather-driven water budget. Earlier saves keep their original pond and soil rules. */
 export const LONG_RULES = 23;
 /** The most there can be of an animal at risk */
 export const AT_RISK_ROOM = 4;
@@ -1137,11 +1138,15 @@ const growsInDryYear = (board: Board, state: Pick<GameState, 'water'>, id: strin
   return state.water! >= MARSH && (species.form === 'algae' || species.wetland_rating === 'OBL');
 };
 
+function scheduledSetback(board: Board, strikes: number) {
+  const index = Math.round((strikes - board.setbackStrikes) / LONG_SETBACK_EVERY);
+  return board.setbacks?.[index % board.setbacks.length] ?? board.setback;
+}
+
 /** The setback that is on its way, or was the last one, and the turn it strikes after */
 export function setbackOf(board: Board, state: GameState): { setback: Setback; strikes: number } {
   const strikes = state.long?.strikes ?? board.setbackStrikes;
-  const setback = !state.long || !board.setbacks ? board.setback
-    : board.setbacks[Math.round((strikes - board.setbackStrikes) / LONG_SETBACK_EVERY) % board.setbacks.length];
+  const setback = state.long ? scheduledSetback(board, strikes) : board.setback;
   if (state.store && (setback.id === 'dam_break' || setback.id === 'dry_year')) {
     return { strikes, setback: { ...setback, hits: () => false, protect: undefined,
       does: setback.id === 'dam_break' ? 'damages the crest before work' : 'alternates dry and steady weather for six turns' } };
@@ -2279,9 +2284,9 @@ export function forecastWater(board: Board, state: GameState) {
   const strikes = state.long!.strikes;
   const due = strikes === state.turn + 1 ? strikes : strikes - LONG_SETBACK_EVERY;
   const offset = state.turn + 1 - due;
-  const event = due < board.setbackStrikes ? '' :
-    board.setbacks![(due - board.setbackStrikes) / LONG_SETBACK_EVERY % board.setbacks!.length].id;
-  const sky = skyAt(board.seed, state.turn, event, offset, p.capacity);
+  const event = due < board.setbackStrikes || offset < 0 ? '' : scheduledSetback(board, due).id;
+  const droughtTurns = p.capacity - (board.animalsCome ? 1 : 0);
+  const sky = skyAt(board.seed, state.turn, event, offset, droughtTurns);
   const sheltered = event === 'drought' && (state.isProtected && !offset || state.long?.protected?.includes('drought')
     || isWet(state) || isHeldByPlants(board, state.patch, 'drought'));
   return waterStep(p, state.store, {

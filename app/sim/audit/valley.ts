@@ -18,7 +18,7 @@ const fromStart = process.argv.includes('--from-start');
 const policies = ['care', 'points', 'end', 'payOnly'];
 for (let i = 1; i <= 12; i++) {
   const seed = 'long-p3' + String(i).padStart(3, '0');
-  const b = wildGameIn(pond, species, symbiosis, seed + VALLEY)!;
+  const b = wildGameIn(pond, species, symbiosis, seed + VALLEY, 22)!;
   for (const policy of policies) {
     const random = seededRandom(pond.id + '/' + seed);
     let start = startGame(b);

@@ -24,8 +24,10 @@ const mature: GameState = { ...first, effort: 100, volunteers: 3, long: { ...fir
 it('isolates new wild pond seeds, including a combined weather trial', () => {
   const flags = { betaWeather: true, betaValley: true };
   expect(trialMark('meadow', true, flags)).toBe('');
-  expect(trialMark('beaver_pond', false, flags)).toBe(WEATHER);
-  const both = wild(trialMark('beaver_pond', true, flags));
+  expect(trialMark('beaver_pond', false, flags)).toBe('');
+  expect(trialMark('beaver_pond', true, flags)).toBe(VALLEY);
+  const both = wildGameIn(pond, data.species, data.symbiosis, seed + WEATHER + VALLEY, 22)!;
+  expect(startGame(both).dam).toBeDefined();
   expect(both).toMatchObject({ valleyTrial: true, weatherTrial: true });
   expect(both.deck).toEqual(wild('').deck);
   expect(board.weatherTrial).toBeUndefined();
