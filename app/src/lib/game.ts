@@ -1,3 +1,5 @@
+import { initialStore, profiles, waterStep, skyAt, prepareDam, work, type Store } from './waterBudget';
+import { weather } from './pondWeather';
 import { afterCare, holdsWeeds, payment, PAYMENT, PAYMENTS, WEED_INTERVAL, type Retreat } from './stepBack';
 import { plainSeed, pondTurn, workOn, workPrices } from './pondWeather';
 import type { Dam } from './pondWeather';
@@ -135,8 +137,9 @@ export const MIN_CHOICES = 3;
  *  Since 19, chapter 2 by the creek, in the woods and in the meadow is about their own troubles, not about water.
  *  Since 20, deer breed slower in games at the slower pace, to keep step with them (`SLOW_DEER`)
  *  Since 21, a long game with cards stands alone: it neither helps other patches nor gets help. Only Let them come is played on the map (`standsAlone`)
- *  Since 22, every level of difficulty deals the same cards, land, invaders and wishes for the same letters of a seed (`dealOf`), and Hard can be won (`troubleAt`) */
-export const LONG_RULES = 22;
+ *  Since 22, every level of difficulty deals the same cards, land, invaders and wishes for the same letters of a seed (`dealOf`), and Hard can be won (`troubleAt`)
+ *  Since 23, every long patch has a weather-driven water budget. Earlier saves keep their original pond and soil rules. */
+export const LONG_RULES = 23;
 /** The most there can be of an animal at risk */
 export const AT_RISK_ROOM = 4;
 /** An animal that is not closely tied to what it eats here needs this many kinds of food */
@@ -415,6 +418,7 @@ export interface GameState {
   /** Only where the game starts behind a dam: from 0, a meadow, to 3, a pond */
   water?: number;
   dam?: Dam;
+  store?: Store;
   /** Only on an old field: how far shrubs and trees have closed in, from 0, open, to 3, young woods */
   woody?: number;
   /** Only in shady woods: how much light reaches the floor. See light.ts */
@@ -1029,7 +1033,8 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
 export function startGame(board: Board): GameState {
   const empty: GameState = {
     turn: 0,
-    ...(board.weatherTrial && { dam: { height: POND, leak: 1, outlet: false } }),
+    ...(board.isLong && (board.rules ?? 1) >= 23 && { store: initialStore(profiles[board.setting.id], board.startWater) }),
+    ...(board.weatherTrial && (board.rules ?? 1) < 23 && { dam: { height: POND, leak: 1, outlet: false } }),
     ...(board.startWater !== undefined && { water: board.startWater }),
     ...(board.startWoody !== undefined && { woody: board.startWoody }),
     ...(board.startLight !== undefined && { light: board.startLight, opened: 0 }),
@@ -1060,14 +1065,17 @@ export function startGame(board: Board): GameState {
 }
 
 /** What decides how wet the ground is */
-type Ground = Pick<GameState, 'long' | 'water' | 'woody' | 'light'>;
+type Ground = Pick<GameState, 'store' | 'long' | 'water' | 'woody' | 'light'>;
 /** Daily games have no rules of their own, and always follow the newest */
 const isSince14 = (board: Board) => (board.rules ?? LONG_RULES) >= 14;
 /** Whether plants of damp ground are at home on the edge of a pond */
 const hasEdge = isSince14;
 /** How well the ground suits a species. Always right where neither water nor woods come and go */
-const groundFit = (board: Board, state: Pick<GameState, 'water' | 'woody' | 'light'>, id: string): Fit => {
+const groundFit = (board: Board, state: Ground, id: string): Fit => {
   const species = board.speciesById.get(id)!;
+  if (state.store && board.pondLife?.includes(id)) {
+    return state.store.hollow ? fitAt(species, POND, true) : 'none';
+  }
   return state.water !== undefined ? fitAt(species, state.water, hasEdge(board)) : state.woody !== undefined ? growthFit(species, state.woody)
     : state.light !== undefined ? lightFit(species, state.light) : 'full';
 };
@@ -1130,11 +1138,19 @@ const growsInDryYear = (board: Board, state: Pick<GameState, 'water'>, id: strin
   return state.water! >= MARSH && (species.form === 'algae' || species.wetland_rating === 'OBL');
 };
 
+function scheduledSetback(board: Board, strikes: number) {
+  const index = Math.round((strikes - board.setbackStrikes) / LONG_SETBACK_EVERY);
+  return board.setbacks?.[index % board.setbacks.length] ?? board.setback;
+}
+
 /** The setback that is on its way, or was the last one, and the turn it strikes after */
 export function setbackOf(board: Board, state: GameState): { setback: Setback; strikes: number } {
   const strikes = state.long?.strikes ?? board.setbackStrikes;
-  const setback = !state.long || !board.setbacks ? board.setback
-    : board.setbacks[Math.round((strikes - board.setbackStrikes) / LONG_SETBACK_EVERY) % board.setbacks.length];
+  const setback = state.long ? scheduledSetback(board, strikes) : board.setback;
+  if (state.store && (setback.id === 'dam_break' || setback.id === 'dry_year')) {
+    return { strikes, setback: { ...setback, hits: () => false, protect: undefined,
+      does: setback.id === 'dam_break' ? 'damages the crest before work' : 'alternates dry and steady weather for six turns' } };
+  }
   if (state.dam && (setback.id === 'dry_year' || setback.id === 'dam_break')) {
     // Retain the chapter checkpoint and the original blight schedule.
     return { strikes, setback: { ...setback, id: 'dam_break', name: 'Weather check', icon: '🌦️',
@@ -1356,7 +1372,8 @@ function feed(board: Board, state: GameState): GameState {
 
 /** Every species breeds at once, each from how things stood before */
 function breed(board: Board, state: GameState): GameState {
-  const isStunted = (id: string) => isDry(state) && !board.needs.has(id) && !growsInDryYear(board, state, id);
+  const isStunted = (id: string) => state.store ? !!state.store.empty && isPlant(board.speciesById.get(id)!)
+    && !likesDryGround(board.speciesById.get(id)!) && !board.pondLife?.includes(id) : isDry(state) && !board.needs.has(id) && !growsInDryYear(board, state, id);
   return { ...state, count: Object.fromEntries(state.patch.map(id => [id, countOf(board, state, id) + (isStunted(id) ? Math.min(0, birthsOf(board, state, id)) : birthsOf(board, state, id))])) };
 }
 
@@ -1777,13 +1794,16 @@ export function priceOf(board: Board, state: GameState, move: Move): number | nu
       const isDone = isHeldByPlants(board, state.patch, id);
       return protect && !isDone && isExposed(board, state) ? (isLasting(board) ? LASTING_COST : PROTECT_COST) : null;
     }
-    case 'pond': return state.long?.wentOn && !state.long.hasPond && board.pondLife!.length > 0 ? pondCost(board) : null;
+    case 'pond': return !(state.store && profiles[board.setting.id].tide) && state.long?.wentOn && !state.long.hasPond && board.pondLife!.length > 0 ? pondCost(board) : null;
     // Where enough beavers live, they decide
     case 'build': case 'mend': case 'outlet': case 'close':
+      if (state.store) return state.water !== undefined && work(state.store, move.type) ? workPrices[move.type] : null;
       return state.dam && workOn(state.dam, move.type) ? workPrices[move.type] : null;
-    case 'drain': return !state.dam && state.long && !!state.water && !state.long.dry && damBuilders(board, state) < BEAVERS_DAM ? DRAIN_COST : null;
+    case 'drain':
+      if (state.store) return state.water !== undefined && work(state.store, 'drain') ? DRAIN_COST : null;
+      return !state.dam && state.long && !!state.water && !state.long.dry && damBuilders(board, state) < BEAVERS_DAM ? DRAIN_COST : null;
     case 'dam': {
-      if (state.dam) return null;
+      if (state.dam || (state.store && !profiles[board.setting.id].stream)) return null;
       if (state.water !== undefined) return state.long && state.water < POND && !state.long.dry && damBuilders(board, state) < BEAVERS_DAM ? RAISE_COST : null;
       if (!board.wetLife || !state.long) return null;
       const { damUntil, wentOn } = state.long;
@@ -2100,8 +2120,11 @@ function playMove(board: Board, state: GameState, move: Move): GameState {
     }
     case 'gap_plan': next.long = { ...state.long!, keepsGaps: true }; break;
     case 'build': case 'mend': case 'outlet': case 'close':
+      if (state.store) return { ...next, store: work(state.store, move.type)! };
       return { ...next, dam: workOn(state.dam!, move.type)! };
-    case 'drain': return keepWishNear(board, setWater(board, next, state.water! - 1));
+    case 'drain':
+      if (state.store) return { ...next, store: work(state.store, 'drain')! };
+      return keepWishNear(board, setWater(board, next, state.water! - 1));
     case 'dam': {
       if (state.water !== undefined) return keepWishNear(board, setWater(board, next, state.water + 1));
       const isNew = !state.long!.wetDealt;
@@ -2254,6 +2277,26 @@ function driveOut(board: Board, state: GameState, setback: Setback): GameState {
   }));
 }
 
+// The chapter clock advances when a spell begins. Look back one interval while it runs.
+export function forecastWater(board: Board, state: GameState) {
+  if (!state.store) return;
+  const p = profiles[board.setting.id];
+  const strikes = state.long!.strikes;
+  const due = strikes === state.turn + 1 ? strikes : strikes - LONG_SETBACK_EVERY;
+  const offset = state.turn + 1 - due;
+  const event = due < board.setbackStrikes || offset < 0 ? '' : scheduledSetback(board, due).id;
+  const droughtTurns = p.capacity - (board.animalsCome ? 1 : 0);
+  const sky = skyAt(board.seed, state.turn, event, offset, droughtTurns);
+  const sheltered = event === 'drought' && (state.isProtected && !offset || state.long?.protected?.includes('drought')
+    || isWet(state) || isHeldByPlants(board, state.patch, 'drought'));
+  return waterStep(p, state.store, {
+    sky, flood: event === 'flood' && !offset, sheltered: !!sheltered && !offset,
+    builders: damBuilders(board, state) >= BEAVERS_DAM,
+    bankDam: !!p.stream && (state.long?.damUntil ?? 0) > state.turn + 1,
+    dug: state.long?.hasPond,
+  });
+}
+
 function endTurn(board: Board, state: GameState): GameState {
   let next: GameState = { ...state, news: [], turn: state.turn + 1, effort: state.effort + incomeOf(board, state) };
   if (state.growing) {
@@ -2281,6 +2324,8 @@ function endTurn(board: Board, state: GameState): GameState {
   next.count = count;
   next = removeFrom(board, next, dies.map(id => ({ id, reason: bites.find(b => b.id === id)!.gone })));
 
+  const flow = forecastWater(board, state);
+  if (flow) next.store = flow.next;
   next = raise(board, feed(board, breed(board, next)));
 
   // Light helps weeds too. Pests are counted below
@@ -2350,7 +2395,13 @@ function endTurn(board: Board, state: GameState): GameState {
     next.news = [...next.news, setback.id === 'drought' ? 'Your hedges kept rain in the soil, so the drought did no harm.' : 'Your hedges held back the soil, so the stream stayed clear.'];
   }
   const weatherCheck = next.turn === strikes && state.dam && setback.id === 'dam_break';
-  if (next.turn === strikes && setback.id === 'dry_year') {
+  const waterEvent = flow && ['dam_break', 'dry_year', 'drought', 'flood'].includes(setback.id);
+  if (next.turn === strikes && waterEvent) {
+    if (setback.id === 'flood' && flow.spill >= 2 && !next.isProtected && !hasLivingBank(board, next.patch)) {
+      next = driveOut(board, next, setback);
+      next = removeFrom(board, next, plantsAtRisk(board, next.patch, setback).map(id => ({ id, reason: setback.took })));
+    }
+  } else if (next.turn === strikes && setback.id === 'dry_year') {
     next = driveOut(board, next, setback);
     const dry = { until: next.turn + DRY_LASTS, water: next.water!, lost: next.lost.length };
     next = { ...next, long: { ...next.long!, dry }, news: [...next.news, `A dry year begins. For ${DRY_LASTS} turns only plants that stand in water grow.`] };
@@ -2377,7 +2428,20 @@ function endTurn(board: Board, state: GameState): GameState {
     }
   }
   if (state.long?.dry) next = dryTurn(board, next);
-  if (state.dam) {
+  if (flow) {
+    const { stored, empty, hollow } = flow.next;
+    if (state.water !== undefined && state.water !== Math.min(POND, stored)) next = setWater(board, next, Math.min(POND, stored));
+    if (!hollow && state.store!.hollow) {
+      next = removeFrom(board, next, next.patch.filter(id => board.pondLife?.includes(id)).map(id => ({ id, reason: 'the hollow dried out' })));
+    }
+    if (empty === 1) next.news.push('Soil empty. Growth slows. Another empty turn threatens wet plants.');
+    if (empty === 2 && !isWet(state) && !state.long?.protected?.includes('drought') && !(state.isProtected && setback.id === 'drought')) {
+      next = removeFrom(board, next, plantsAtRisk(board, next.patch, SETBACKS.drought)
+        .filter(id => !hollow || !board.pondLife?.includes(id)).map(id => ({ id, reason: SETBACKS.drought.took })));
+    }
+    if (waterEvent && next.turn === strikes) next.held = state.patch.some(id => board.needs.has(id)) &&
+      !next.lost.slice(state.lost.length).some(loss => board.needs.has(loss.id));
+  } else if (state.dam) {
     const forecast = pondTurn(board.seed, state.turn, state.water!, state.dam, damBuilders(board, state) >= BEAVERS_DAM);
     if (forecast.level !== next.water) next = setWater(board, next, forecast.level);
     next.dam = forecast.dam;
@@ -2429,7 +2493,11 @@ function longTurn(board: Board, before: GameState, after: GameState): GameState 
     long.wishes += 1;
     long.wish = nextWish(board, next, long.wishes + (long.skipped ?? 0));
   }
-  if (board.wetLife) {
+  if (next.store && next.water !== undefined) {
+    const damage = (long.strikes === next.turn + 1 && setbackOf(board, next).setback.id === 'dam_break') || weather(board.seed, next.turn).wear;
+    next.store = prepareDam(next.store, next.turn, damage, damBuilders(board, next) >= BEAVERS_DAM);
+  }
+  if (board.wetLife && (!next.store || profiles[board.setting.id].stream)) {
     const beavers = damBuilders(board, next);
     if (beavers > 0 && (long.damUntil !== undefined || beavers >= BEAVERS_DAM)) {
       if (long.damUntil === undefined) next.news = [...next.news, 'Beavers dammed the creek, and the ground is getting wet.'];
@@ -2440,7 +2508,7 @@ function longTurn(board: Board, before: GameState, after: GameState): GameState 
         next.deck = [...near, ...board.wetLife, ...next.deck.filter(id => !near.includes(id))];
       }
       long.wetDealt = true;
-    } else if (long.damUntil !== undefined && isLasting(board)) {
+    } else if (long.damUntil !== undefined && isLasting(board) && !next.store) {
       long.damUntil = next.turn + DAM_HOLDS;
     } else if (long.damUntil !== undefined && next.turn >= long.damUntil) {
       delete long.damUntil;

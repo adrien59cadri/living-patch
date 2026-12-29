@@ -47,8 +47,16 @@ describe('what the info says a player can do', () => {
     expect(ids).toContain('volunteer');
   });
 
+  it('offers outlet work instead of direct raising in rules 23', () => {
+    const pond = longGameIn(deck('beaver_pond'), species, symbiosis, 'a', 23)!;
+    expect(actionsNow(pond, startGame(pond), ['dam', 'outlet']).map(a => a.id)).toEqual(['outlet']);
+    expect(actionsNow(long, start, ['dam'])).toEqual([]);
+  });
+
   it('names the water work for the place', () => {
-    const pond = longGameIn(deck('beaver_pond'), species, symbiosis, 'a')!;
+    const pond = longGameIn(deck('beaver_pond'), species, symbiosis, 'a', 22)!;
+    const long = longGameIn(deck('pennypack'), species, symbiosis, 'a', 22)!;
+    const start = startGame(long);
     expect(actionsNow(pond, startGame(pond), ['dam'])[0].name).toBe('Raise the water');
     expect(actionsNow(long, start, ['dam'])[0].name).toBe('Dam the creek');
   });

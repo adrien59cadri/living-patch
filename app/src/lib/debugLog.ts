@@ -88,6 +88,7 @@ export function debugLogOf(board: Board, state: GameState, code: GameCode): stri
   return [
     logOf(board, movesOf(board, code.moves)),
     ...(state.long?.retreat ? ['Step back v1 · ' + JSON.stringify(state.long.retreat)] : []),
+    ...(state.store ? ['Water budget · ' + JSON.stringify(state.store)] : []),
     ...(state.dam ? ['Pond weather v1 · water ' + state.water + ' · dam ' + JSON.stringify(state.dam)] : []),
     '',
     `Now: turn ${state.turn + 1}, effort ${state.effort} (+${incomeOf(board, state)} a turn)${board.grazer ? `, ${state.herd} deer` : ''}, ${state.patch.length} species, ${state.deck.length} cards in the pile${state.water === undefined ? '' : `, water ${state.water} of 3`}${state.woody === undefined ? '' : `, trees ${state.woody} of 3`}${state.light === undefined ? '' : `, light ${state.light} of 2`}`,

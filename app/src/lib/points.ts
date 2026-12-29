@@ -161,9 +161,9 @@ export function noteOn(board: Board, before: GameState, after: GameState, move: 
     case 'gap_plan': return 'Whenever a gap closes over, a tree next to it comes out';
     case 'mow_plan': return 'A third is mown each year in late summer, after the nesting season';
     case 'mend': case 'build': case 'outlet': case 'close': return 'The water moves at the end of the turn';
-    case 'drain': return `This is now a ${WATER[after.water!].name.toLowerCase()}`;
+    case 'drain': return after.store ? 'The lower outlet takes effect at the end of the turn' : `This is now a ${WATER[after.water!].name.toLowerCase()}`;
     case 'dam': return after.water !== undefined ? `This is now a ${WATER[after.water].name.toLowerCase()}` : isWet(before) ? `The dam holds for ${DAM_HOLDS} more turns` : `The ground gets wet. Plants of dry ground have less room, and life of wet ground feels at home`;
-    case 'pond': return `Pond life feels at home now${board.pondLife!.length > 0 ? `, and ${board.pondLife!.length} new species are among your cards` : ''}`;
+    case 'pond': return after.store ? 'The hollow will fill when water comes in' : `Pond life feels at home now${board.pondLife!.length > 0 ? `, and ${board.pondLife!.length} new species are among your cards` : ''}`;
     case 'crew': return 'They pull out one invasive plant a turn, once it has been here for a turn';
     case 'deer_fence': return 'Deer can\'t reach any of your plants from now on';
     case 'nursery': return `Each turn it plants out ${NURSERY_GROWS} of your scarcest plant, or of one you choose`;

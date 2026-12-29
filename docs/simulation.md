@@ -120,7 +120,8 @@ The preview `lossesNext` plays the coming turn and returns its loss records, so 
 
 | Place or feature | Feedback loop |
 |---|---|
-| [Beaver pond](../app/src/lib/water.ts) | Water ranges from meadow through wet meadow and marsh to pond. Losing a dam drops the level. Plants feed beavers, beavers raise water and the new level changes which plants can stay. Dry years interrupt recovery. |
+| [Water budget](../app/src/lib/waterBudget.ts) (rules 23) | `forecastWater` computes the same balance the turn uses. The store includes soil, any hollow, crest damage and the outlet target. Before breeding, empty soil limits growth. During setbacks, apply losses and habitat changes. Prepare wear and repairs for the next turn. See [game design](game-design.md#water-in-every-patch). |
+| [Beaver pond](../app/src/lib/water.ts) through rules 22 | Water ranges from meadow through wet meadow and marsh to pond. Losing a dam drops the level. Plants feed beavers, beavers raise water and the new level changes which plants can stay. Dry years interrupt recovery. |
 | Pond and wet ground | Digging a pond releases reserved aquatic species. A dam can wet the surrounding ground. Wetland ratings change room for plants. These effects are distinct from the Beaver pond's water gauge. |
 | [Meadow](../app/src/lib/growth.ts) | Woody growth moves open land toward young woods. Voles slow succession. Mowing restores open ground but can reduce grass dwellers and insects. A management plan can keep part open. |
 | [Backyard wood](../app/src/lib/light.ts) | Felling opens a gap immediately. Girdling delays the opening and leaves standing wood. Crowns close over time. Light helps both the understory and weeds. |
@@ -229,7 +230,7 @@ The roaming herd can feed outside the patch. Local food determines what gets bit
 
 ### Stepping back at the Beaver pond
 
-A new wild pond seed can end in `!valley1`, after the optional weather marker. The deal omits both markers. The nursery rotates among the three scarcest eligible plants, avoiding the last when possible. An explicit nursery target still wins.
+A new wild pond seed can end in `!valley1`. Rules 22 saves may have the weather marker before it. The deal omits both markers. The nursery rotates among the three scarcest eligible plants, avoiding the last when possible. An explicit nursery target still wins.
 
 In chapter five the first Step back payment (short code `V`) stops training, recruitment and automatic pulls. The weed schedule changes to one attempt every third turn, cycling through plant invaders. Pests keep their own schedule. At the start of that turn ten thriving plant kinds, twenty plant kinds and two thriving wetland plants at marsh level or higher each add 25 percentage points of resistance. The seed and turn determine the draw. This is a trial calibration. [Evidence and limitations](game-design.md#the-valley-without-us-trial).
 

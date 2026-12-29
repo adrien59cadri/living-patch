@@ -21,7 +21,7 @@ describe('what comes over from the neighbors', () => {
   for (const [name, make] of [['a long game', longGameIn], ['let them come', wildGameIn]] as const) {
     it(`takes no card, and brings fish without a move: ${name}`, () => {
       for (const seed of ['a', 'b', 'c']) {
-        const board = calm(make(pond, species, symbiosis, seed)!);
+        const board = calm(make(pond, species, symbiosis, seed, 22)!);
         expect(board.comers!.length).toBeGreaterThan(8);
         expect(dealt(board).filter(id => board.comers!.includes(id))).toEqual([ALGAE]);
         const before = dealt(make(pond, species, symbiosis, seed, 10)!).length;

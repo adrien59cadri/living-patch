@@ -3,7 +3,7 @@ import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { debugLogOf, shortLogOf } from '../debugLog';
 import { longGameIn, wildGameIn } from '../decks';
-import { LONG_RULES, lossesNext, play, priceOf, replay, startGame } from '../game';
+import { lossesNext, play, priceOf, replay, startGame } from '../game';
 import type { Move } from '../game';
 import { WEATHER, limitOf, pondTurn, weather, workOn } from '../pondWeather';
 import { replayGame } from '../replayGame';
@@ -14,8 +14,8 @@ const seed = 'long-77777';
 
 for (const mode of ['long', 'wild'] as const) it('keeps the deal, undo and both logs in ' + mode, () => {
   const deal = mode === 'long' ? longGameIn : wildGameIn;
-  const original = deal(deck, data.species, data.symbiosis, seed)!;
-  const b = deal(deck, data.species, data.symbiosis, seed + WEATHER)!;
+  const original = deal(deck, data.species, data.symbiosis, seed, 22)!;
+  const b = deal(deck, data.species, data.symbiosis, seed + WEATHER, 22)!;
   expect(b.deck).toEqual(original.deck);
   expect(b.start).toEqual(original.start);
   expect(startGame(original).dam).toBeUndefined();
@@ -34,7 +34,7 @@ for (const mode of ['long', 'wild'] as const) it('keeps the deal, undo and both 
   expect(play(b, first, moves[1]).water).toBeLessThan(3);
   const state = replay(b, moves)!;
   expect(state.water).toBeLessThanOrEqual(2);
-  const code = { place: deck.id, mode, seed: b.seed, rules: LONG_RULES, moves };
+  const code = { place: deck.id, mode, seed: b.seed, rules: 22, moves };
   for (const log of [debugLogOf(b, state, code), shortLogOf(b, state, code)]) {
     const result = replayGame(log, data);
     expect(result.code).toEqual(code);

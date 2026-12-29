@@ -8,7 +8,7 @@ import type { Board, GameState } from '../game';
 const { species, symbiosis, decks, speciesById } = buildIndexes([basePack]);
 const deck = decks.find(d => d.id === 'pennypack')!;
 const BEAVER = 'mammal_beaver';
-const boards = ['a', 'b', 'c', 'd', 'e', 'f'].map(seed => longGameIn(deck, species, symbiosis, seed)!);
+const boards = ['a', 'b', 'c', 'd', 'e', 'f'].map(seed => longGameIn(deck, species, symbiosis, seed, 22)!);
 const board = boards.find(b => b.setting.id === 'woods')!;
 
 /** Chapter 2, without deer, and with these species besides the starting ones */

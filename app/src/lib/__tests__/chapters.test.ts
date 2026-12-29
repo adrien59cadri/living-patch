@@ -17,6 +17,10 @@ const end: Move = { type: 'end' };
 
 /** Everything dealt by this chapter, all of it living here, with calm turns, a setback withstood and helpers behind it */
 function everythingIn(board: Board, state: GameState): GameState {
+  // Let a damaged pond refill before asking whether the whole deal can live together.
+  if (state.store && state.water !== undefined) {
+    state = { ...state, water: 3, store: { ...state.store, stored: 4, crest: 4, leak: 0 } };
+  }
   // In the wood, trees were taken out to let light in
   if (state.light !== undefined) state = { ...state, light: GAPS, opened: state.turn + 10 };
   // And in an overgrown field the shrubs were mown
@@ -73,7 +77,7 @@ describe('chapters with goals', () => {
   });
 
   it('keep the bigger actions for the second chapter', () => {
-    const board = boards.find(b => b.setting.id === 'woods' || b.setting.id === 'creek')!;
+    const board = longGameIn(decks.find(d => d.id === 'pennypack')!, species, symbiosis, 'a', 22)!;
     const start = { ...startGame(board), effort: 100, herd: 4 };
     const big: Move[] = [{ type: 'hunt' }, { type: 'crew' }, { type: 'pond' }, { type: 'dam' }];
     expect(big.map(m => priceOf(board, start, m))).toEqual([null, null, null, null]);
