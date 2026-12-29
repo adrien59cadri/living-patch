@@ -42,4 +42,4 @@ The sentence on the map (`research.says`) gives the same verdict in plain words,
 
 ## 5. Report
 
-In the pull request, one table: place, verdict, sources opened, what was corrected, what is still missing. Say which place to build first.
+In the pull request, one table: place, verdict, sources opened, what was corrected, what is still missing. Say which to build first. After merging, run `npm run sheets` to renew the index.

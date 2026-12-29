@@ -1,0 +1,40 @@
+# All places we researched
+
+One line for each place. The link opens its full sheet. This page is written by `npm run sheets`: edit the sheets, not this page. What the studies say by topic is in the [knowledge base](../knowledge/README.md), and the maps are in [maps](../maps.md).
+
+## Coast place sheets
+
+| Place | Verdict |
+|---|---|
+| [Oyster reef](coast.md#oyster-reef) | Built as a game; whether it can replenish itself remains the interesting gap. |
+| [Second reef](coast.md#second-reef) | Missing monitored animal outcomes and costs; distinct from the harbor reef if shoreline protection is tested. |
+| [Clam bay](coast.md#clam-bay) | Strong measured candidate, but compare its play with the oyster reef before building. |
+| [Brackish marsh](coast.md#brackish-marsh) | Missing measured local outcomes and a site species comparison. |
+| [Pine Barrens](coast.md#pine-barrens) | Missing a site-specific burn history and paired ecological results. Rancocas is the stronger candidate for the Delaware map; Franklin Parker is the better separate coastal analogue. |
+| [Cedar swamp](coast.md#cedar-swamp) | Missing survival and a comparative outcome; potentially distinct from fire management. |
+
+## French Atlantic place sheets
+
+| Place | Verdict |
+|---|---|
+| [Élorn valley: hedges](france-atlantic.md#élorn-valley-hedges) | Already playable. What it lacks is a measured result of hedges for the river, and a site for them on the Élorn itself. |
+| [Arcachon Bay: Graveyron](france-atlantic.md#arcachon-bay-graveyron) | A promising tidal place. Missing: measured results, and most of its species. |
+| [Les Landes: Sore pine and birch trial](france-atlantic.md#les-landes-sore-pine-and-birch-trial) | The best measured comparison of the five. Missing: the local wildlife, and a rule for mixed trees. |
+| [Adour marshes: Saint-Vincent-de-Paul](france-atlantic.md#adour-marshes-saint-vincent-de-paul) | Build this one first of the five. It is better documented than Tercis; a site-specific species inventory and measured post-restoration fish outcomes remain needed. Tercis's buffalo experiment was stopped as ineffective, but that is a different site and cannot be used as Saint-Vincent's result. |
+| [Basque Country: Rhune–Choldocogagna](france-atlantic.md#basque-country-rhunecholdocogagna) | A rare thing, a treatment that did more harm than good because it was not needed. Missing: animals, and the land type heath. |
+
+## Pennsylvania place sheets
+
+| Place | Verdict |
+|---|---|
+| [Beaver pond](pennsylvania.md#beaver-pond) | Built, but keep the precise site and neighbor link provisional. |
+| [After the dam broke](pennsylvania.md#after-the-dam-broke) | Not demonstrated as a separate place. A breach can change habitat, but distinct local life and a second real site were not found. Keep as an alternative start pending a survey. |
+| [Meadow](pennsylvania.md#meadow) | Built; the local mowing comparison needs results before predicting effects. |
+| [Worn-out farm field](pennsylvania.md#worn-out-farm-field) | Missing something: the first-year decision could distinguish it from the established Meadow, but Raytharn's former-field costs, early residents and soil trajectory are unknown. Treat it as a provisional separate place, not a proven second site. |
+| [Overgrown field](pennsylvania.md#overgrown-field) | Not demonstrated as a separate place. Its decision differs from a meadow's, but distinct local starting species and a second site need evidence. |
+| [Backyard wood](pennsylvania.md#backyard-wood) | Built; its location and corridor remain fictional. |
+| [Pennypack, the woods](pennsylvania.md#pennypack-the-woods) | Useful contrasting pressure, but a site-specific species list and tracked neighbor movement are missing. |
+| [Pennypack, the creek](pennsylvania.md#pennypack-the-creek) | Existing start; distinguish planned bank work from measured outcomes. |
+| [Mountain brook](pennsylvania.md#mountain-brook) | Strong real-stream analogue; local infestation and post-removal fish monitoring remain missing. |
+| [Mussel river](pennsylvania.md#mussel-river) | Not ready for a full place: find local hosts, juvenile surveys and a comparable bed. |
+| [Tinicum Marsh](pennsylvania.md#tinicum-marsh) | Built; do not treat planned works or regional marsh loss as local measured success. |
