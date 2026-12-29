@@ -19,7 +19,7 @@ export interface LocalPack {
 }
 
 /** The text in the reader's language, or in English where it isn't translated yet */
-export function textIn(text: Text, language: Language): string {
+function textIn(text: Text, language: Language): string {
   return typeof text === 'string' ? text : text[language] ?? text.en;
 }
 

@@ -36,9 +36,11 @@
     "fetch-images": "npm --prefix pack-tools run fetch-images --",
     "fix-broken-images": "npm --prefix pack-tools run fix-broken-images --",
     "fetch-names": "npm --prefix pack-tools run fetch-names --",
-    "fetch-conservation-status": "npm --prefix pack-tools run fetch-conservation-status --"
+    "fetch-conservation-status": "npm --prefix pack-tools run fetch-conservation-status --",
+    "check:unused": "cd app && knip --include files,exports,types,duplicates"
   },
   "devDependencies": {
+    "knip": "^6.59.0",
     "tsx": "^4.23.16",
     "zod": "^3.25.76"
   }

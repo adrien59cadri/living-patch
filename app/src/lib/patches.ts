@@ -27,7 +27,7 @@ export interface Patch { deck: Deck; board: Board; state: GameState }
 /** A saved long game as it stands now, or null when it no longer plays */
 export function patchOf(deck: Deck, { species, symbiosis }: Data, saved: LongGame | null, isWild = false): Patch | null {
   if (!saved) return null;
-  const rules = saved.rules ?? 1;
+  const rules = saved.rules;
   const board = isWild ? wildGameIn(deck, species, symbiosis, saved.seed, rules, saved.help)
     : longGameIn(deck, species, symbiosis, saved.seed, rules, saved.help);
   const line = board && timelineOf(board, saved.moves);
@@ -59,7 +59,7 @@ export function crossers(a: Deck, b: Deck, by: readonly Way[], species: Species[
 }
 
 /** What thrives here and can get to that place by itself. Those with the most links first */
-export function travelers({ board, state }: Patch, to: Deck, by: readonly Way[]): string[] {
+function travelers({ board, state }: Patch, to: Deck, by: readonly Way[]): string[] {
   const lives = new Set(to.species);
   return state.patch
     .filter(id => {

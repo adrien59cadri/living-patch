@@ -65,7 +65,6 @@ const longShelf = (board: Board, place: string, onState?: (state: GameState) => 
   },
 });
 
-
 interface Props { mode: Mode; isPractice?: boolean }
 const newPractice = () => `practice-${Math.random().toString(36).slice(2, 7)}`;
 
@@ -123,7 +122,7 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
       const seed = longSeed ?? newSeed(undefined, false, level) + trialSuffix;
       return mode === 'wild' ? wildGameIn(place, species, symbiosis, seed, LONG_RULES, withRiver(undefined, place.id, paths, openedStreams(), builtLadders())) : longGameIn(place, species, symbiosis, seed);
     }
-    const rules = saved.rules ?? 1;
+    const rules = saved.rules;
     return mode === 'wild' ? wildGameIn(place, species, symbiosis, saved.seed, rules, saved.help) : longGameIn(place, species, symbiosis, saved.seed, rules, saved.help);
     // A change of level is for the next game, not for one on the screen
     // eslint-disable-next-line react-hooks/exhaustive-deps

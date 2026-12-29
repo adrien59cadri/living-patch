@@ -13,7 +13,7 @@ interface Props {
 }
 
 /** The relationship diagram for a plain list of species and relationships. */
-export function SpeciesBubbleTree({ data: { species, symbiosis }, ...rest }: Props) {
+function SpeciesBubbleTree({ data: { species, symbiosis }, ...rest }: Props) {
   const speciesById = useMemo(() => new Map(species.map(s => [s.id, s])), [species]);
   const symbiosisBySpeciesId = useMemo(() => {
     const index = new Map<string, Symbiosis[]>();

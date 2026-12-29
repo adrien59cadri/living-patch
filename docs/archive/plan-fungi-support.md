@@ -1,6 +1,6 @@
 # Fungi Support Implementation Plan
 
-This proposal predates the current catalog. Check [the vocabulary](../pack-tools/lib/vocabulary.ts) and [display tokens](../app/src/lib/designTokens.ts) for existing fungus support before using the remaining ideas.
+This proposal predates the current catalog. Check [the vocabulary](../../pack-tools/lib/vocabulary.ts) and [display tokens](../../app/src/lib/designTokens.ts) for existing fungus support before using the remaining ideas.
 
 ## Overview
 
@@ -218,6 +218,6 @@ Current fungi species structure already includes:
 
 ## References
 
-- [Florida draft pack](../pack-tools/packs/2-florida.json)
-- [Living Patch Data Schema](../pack-tools/lib/schema.ts)
-- [Existing Roadmap](roadmap.md)
+- [Florida draft pack](../../pack-tools/packs/2-florida.json)
+- [Living Patch Data Schema](../../pack-tools/lib/schema.ts)
+- [Existing Roadmap](../roadmap.md)

@@ -39,7 +39,7 @@ export interface DatasetIndexes {
 }
 
 /** One species from a taxon and every place it occurs. The first occurrence is the default view. */
-export function joinSpecies(taxon: Taxon, occurrences: Occurrence[]): Species {
+function joinSpecies(taxon: Taxon, occurrences: Occurrence[]): Species {
   const local: Partial<Occurrence> = { ...occurrences[0] };
   delete local.taxon_id;
   return { ...taxon, ...(local as Omit<Occurrence, 'taxon_id'>), occurrences };
