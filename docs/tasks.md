@@ -122,6 +122,8 @@ Care bot, 50 turns, plants that dried out per game without and with the protecti
 
 **Goal.** The player sees that mowing in the Meadow and cutting trees in the Backyard wood are the same thing: a field becomes a meadow, a thicket, a young wood and a shady wood, and work or animals push it back. Today these are two games that never meet. Analyze how one land could go all the way, and plan it. **No game code changes in this task.**
 
+**Start from [types of land](land-types.md).** The player wants one general list of types and of the changes between them. That page has a first one, with what is missing. Check it, fill in the sources marked "Needed", correct it where a source disagrees, and plan how the code reads from it. Do not make a second list.
+
 **How it is today**
 
 | | Steps | Stops at |
