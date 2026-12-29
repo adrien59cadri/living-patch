@@ -57,7 +57,7 @@ export function repairNews(board: Board, state: GameState) {
 }
 
 function consequence(board: Board, state: GameState, move: Move, f: Flow) {
-  if (move.type === 'protect') return 'Keeps water in the soil when drought starts';
+  if (move.type === 'protect') return 'Water at the end of this turn';
   if (move.type === 'pond') return f.next.hollow ? 'The hollow starts filling' : 'The hollow waits for water';
   if (move.type === 'dam') return 'The banks can hold more water';
   if (move.type === 'close' && f.limit > state.store!.stored) return 'Fills again when it rains';
