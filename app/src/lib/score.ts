@@ -49,7 +49,35 @@ export function foodChains(board: Board, patch: string[]): Map<string, string[]>
 
 /** Each species' step in its food chain: 0 for plants and fungi, 1 for an animal that feeds on them, and so on. */
 export function chainSteps(board: Board, patch: string[]): Map<string, number> {
-  return new Map([...foodChains(board, patch)].map(([id, chain]) => [id, chain.length - 1]));
+  const step = stepsIn(board, patch);
+  return new Map(patch.map(id => [id, step(id)]));
+}
+
+/** The step of a single species. The others are not worked out. */
+export const stepOf = (board: Board, patch: string[], id: string): number => stepsIn(board, patch)(id);
+
+/** What each species feeds on, once for each board: the search for a goal asks thousands of times. */
+const foods = new WeakMap<Board['needs'], Map<string, string[]>>();
+
+/** The same walk as `foodChains`, which only counts. */
+function stepsIn(board: Board, patch: string[]): (id: string) => number {
+  const here = new Set(patch);
+  let foodOf = foods.get(board.needs);
+  if (!foodOf) foods.set(board.needs, foodOf = new Map([...board.needs].map(([id, needs]) => [id, needs.filter(n => n.kind === 'food').flatMap(n => n.providers)])));
+  const top = STEP_POINTS.length - 1;
+  const above: string[] = [];
+  const climb = (id: string): number => {
+    let longest = 0;
+    for (const p of foodOf.get(id) ?? []) {
+      if (longest >= top || above.length > top) break;
+      if (!here.has(p) || p === id || above.includes(p)) continue;
+      above.push(id);
+      longest = Math.max(longest, climb(p) + 1);
+      above.pop();
+    }
+    return Math.min(longest, top);
+  };
+  return climb;
 }
 
 export const isKeystone = (board: Pick<Board, 'speciesById'>, id: string) => board.speciesById.get(id)!.is_keystone === true;

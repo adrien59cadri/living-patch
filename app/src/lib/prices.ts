@@ -15,7 +15,7 @@ import {
 } from './numbers';
 import { canGiveSeed, canHelp, raisable } from './nursery';
 import { workPrices } from './pondWeather';
-import { chainSteps } from './score';
+import { stepOf } from './score';
 import { settlementPrice } from './settlement';
 import { hasTimeToAdd } from './slow';
 import { PAYMENT, PAYMENTS } from './stepBack';
@@ -41,7 +41,7 @@ export function costOf(board: Board, state: Pick<GameState, 'patch' | 'long' | '
     return { total: (board.stock?.includes(id) ? 0 : 1) + away, step: 0, extraFood: 0, threatened: false, away };
   }
   const away = isAway ? AWAY_COST.animal : 0;
-  const step = Math.max(1, chainSteps(board, [...patch, id]).get(id)!);
+  const step = Math.max(1, stepOf(board, [...patch, id], id));
   const foods = new Set(board.needs.get(id)!.filter(n => n.kind === 'food').flatMap(n => n.providers).filter(p => patch.includes(p)));
   const extraFood = Math.max(0, foods.size - 1);
   const threatened = isThreatened(board.speciesById.get(id)!);

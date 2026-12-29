@@ -476,18 +476,15 @@ So few species stand out, and they are the right ones. Only about a third of the
 
 ## 97. Automate what we repeat
 
-**Goal.** From the player: what we do often becomes a script when it is the same each time, or a skill when it takes judgment. The [sheet review](../.claude/skills/sheet-review/SKILL.md) came first. In this order, one pull request each:
+**Goal.** From the player: what we do often becomes a script when it is the same each time, or a skill when it takes judgment. The [sheet review](../.claude/skills/sheet-review/SKILL.md) came first. The faster `npm run check`, `npm run task` and `npm run ship` are done. Left, one pull request each:
 
 | | What we repeat | Becomes |
 |---|---|---|
-| a | All checks before a pull request, one after another, with long output | `npm run check` runs what it can side by side, and prints one line for each part. Only a failed part shows its output |
 | b | Compare every saved game with `main` after a change to the rules | `npm run parity`: makes the copy of `main`, plays the deals of every place with [parity.ts](../app/sim/audit/parity.ts), and cleans up |
 | c | A picture of a page on a phone | `npm run picture -- <address> <file>`, with places open or a game loaded |
-| d | Mark a task done: its row, its section, the Done line, tasks that waited for it | `npm run task -- done <number> <pull request>`, and `task -- next` for the next free number |
 | e | Add a place to the map: deck, start, features, what opens it, links, story, tests, pages | A skill `new-place`, written from the pull requests of Upper Pennypack and the reef. The [map design](../.claude/skills/map-design/SKILL.md) skill keeps the research side |
-| f | Wait for the checks of a pull request, merge that exact commit, bring the branch up to date | `npm run ship -- <pull request>`. For the reviewer only |
 
-**Watch out**: every check still runs, and a failure still fails. Do not add a second way to do what a command already does. Skills stay within the limits of `check:instructions`.
+**Watch out**: a failure still fails. Do not add a second way to do what a command already does. Skills stay within the limits of `check:instructions`.
 
 **Done when** each has a small test or was used once in its own pull request, and [implementation notes](implementation.md) name the new commands.
 
