@@ -7,32 +7,27 @@ import { longGameIn, wildGameIn } from '../decks';
 import { play, startGame } from '../game';
 import { seededRandom } from '../random';
 import type { GameState } from '../board';
-import { GROWTH } from '../growth';
-import { LIGHT } from '../light';
+import { GROWTH, ladderOf } from '../land';
 import { WATER } from '../water';
 import { choose } from '../../../sim/audit/bot';
 
 const { decks, species, symbiosis } = buildIndexes([basePack, francePack, coastPack]);
-/** The steps of the three ladders of today, each as one type */
-const TYPES = {
-  woody: ['meadow', 'meadow_with_shrubs', 'thicket', 'young_woods'],
-  light: ['shady_woods', 'dappled_woods', 'woods_with_gaps'],
-  water: ['meadow', 'wet_meadow', 'marsh', 'pond'],
-} as const satisfies Record<string, readonly LandType[]>;
-const typeOf = (s: GameState): LandType | null =>
-  s.woody !== undefined ? TYPES.woody[s.woody] : s.light !== undefined ? TYPES.light[s.light] : s.water !== undefined ? TYPES.water[s.water] : null;
+/** What a field and a wood call each step is in land.ts. The water has its own steps */
+const WET = ['meadow', 'wet_meadow', 'marsh', 'pond'] as const satisfies readonly LandType[];
+const typeOf = (s: GameState): LandType | null => {
+  const ladder = ladderOf(s);
+  return ladder ? ladder.steps[ladder.now].type : s.water !== undefined ? WET[s.water] : null;
+};
 
 describe('the shared list of land types', () => {
   it('has one type for each step of today', () => {
-    expect(TYPES.woody).toHaveLength(GROWTH.length);
-    expect(TYPES.light).toHaveLength(LIGHT.length);
-    expect(TYPES.water).toHaveLength(WATER.length);
+    expect(WET).toHaveLength(WATER.length);
     // The same answers would mean the same land
     const answers = Object.values(LAND_TYPES).map(({ label, ...rest }) => { void label; return JSON.stringify(rest); });
     expect(new Set(answers).size).toBe(answers.length);
     // An open meadow is a meadow. The other names of the field and the pond are the same words
-    for (const [i, { name }] of GROWTH.entries()) if (i > 0) expect(LAND_TYPES[TYPES.woody[i]].label).toBe(name);
-    for (const [i, { name }] of WATER.entries()) expect(LAND_TYPES[TYPES.water[i]].label).toBe(name);
+    for (const [i, { name, type }] of GROWTH.entries()) if (i > 0) expect(LAND_TYPES[type].label).toBe(name);
+    for (const [i, { name }] of WATER.entries()) expect(LAND_TYPES[WET[i]].label).toBe(name);
   });
   it('has a source for every change, and no type or change that no place uses', () => {
     for (const { source } of Object.values(LAND_CHANGES)) expect(source).toMatch(/^https:\/\//);

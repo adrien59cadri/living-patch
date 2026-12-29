@@ -6,10 +6,9 @@ import type { Board, DeckRules, Invader, Link, Need, Neighbor, SoftNeed } from '
 import { chaptersOf } from './chapters';
 import { PLANT_FORMS } from './designTokens';
 import { isThreatened, likesWetGround, livesInPond, livesOnlyInPond, wayOf } from './ground';
-import { OPEN, atHomeInField, growthFit, isOpenLife } from './growth';
+import { DEEP_SHADE, OPEN, atHomeInField, growthFit, isFloorPlant, isOpenLife, isShadePlant } from './land';
 import { MOST_DEER, STARTING_HERD } from './herd';
 import { dealOf, levelOf, troubleAt } from './level';
-import { DEEP_SHADE, isFloorPlant, isShadePlant } from './light';
 import { DECK_SIZE, DRIVES_PEST_OUT, HEDGE_KINDS, INVADERS_ARRIVE, LIVING_BANK, LONG_DECK_SIZE, MOST_DISCOVERIES, POND_PLANTS, SETBACK_STRIKES } from './numbers';
 import { seededRandom } from './random';
 import { LONG_RULES, playable } from './rules';

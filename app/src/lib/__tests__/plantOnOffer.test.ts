@@ -5,7 +5,7 @@ import { longGameIn } from '../decks';
 import { movesOnNext, play, startGame } from '../game';
 import { canDo } from '../prices';
 import type { Board, GameState } from '../board';
-import { isOpenLife, isWoody } from '../growth';
+import { isOpenLife, isWoody } from '../land';
 
 const { species, symbiosis, decks } = buildIndexes([basePack]);
 

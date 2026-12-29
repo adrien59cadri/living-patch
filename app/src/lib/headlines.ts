@@ -1,6 +1,5 @@
 import { WATER } from './water';
-import { GROWTH } from './growth';
-import { LIGHT } from './light';
+import { GROWTH, LIGHT } from './land';
 import { dangersOf } from './game';
 import { countOf, isPlant, isOver, isWet, nameOf } from './ground';
 import { LEFT_FIRST, setbackOf } from './trouble';

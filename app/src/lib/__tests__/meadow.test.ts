@@ -4,11 +4,11 @@ import { basePack } from '../../test/realData';
 import { longGameIn, puzzleIn, wildGameIn } from '../decks';
 import { play, startGame } from '../game';
 import { countOf, isPlant } from '../ground';
-import { closesNext, hurtByMowing, leftShaded } from '../landSteps';
+import { closesNext, hurtByMowing, leftAt } from '../landSteps';
 import { MOW_PLAN_COST } from '../numbers';
 import { canDo } from '../prices';
 import type { Board, GameState, Move } from '../board';
-import { CLOSES_EVERY, OPEN, THICKET, VOLES_HOLD, YOUNG_WOODS, growthFit } from '../growth';
+import { CLOSES_EVERY, OPEN, THICKET, VOLES_HOLD, YOUNG_WOODS, growthFit } from '../land';
 
 const { species, symbiosis, decks, speciesById } = buildIndexes([basePack]);
 const deck = decks.find(d => d.id === 'meadow')!;
@@ -37,7 +37,7 @@ describe('the meadow', () => {
 
   it('loses life of open land to the trees, and says which', () => {
     const state = { ...withThese(start, { [BLUESTEM]: 9 }), woody: THICKET, turn: CLOSES_EVERY - 1 };
-    expect(leftShaded(board, state, YOUNG_WOODS)).toContain(BLUESTEM);
+    expect(leftAt(board, state, YOUNG_WOODS)).toContain(BLUESTEM);
     const after = wait(state, 1);
     expect(after.patch).not.toContain(BLUESTEM);
     expect(after.lost.find(l => l.id === BLUESTEM)!.reason).toContain('trees took over');

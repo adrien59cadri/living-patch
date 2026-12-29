@@ -3,7 +3,7 @@ import { hasMoreNearby } from './arrivals';
 import type { Board, Cost, GameState, Move } from './board';
 import { isEvent } from './events';
 import { damBuilders, isAtHome, isLasting, isOver, isThreatened, lacksBox } from './ground';
-import { THICKET } from './growth';
+import { THICKET } from './land';
 import { isWalled } from './herd';
 import { canOpen } from './landSteps';
 import { canLive, nearbyOf } from './needs';

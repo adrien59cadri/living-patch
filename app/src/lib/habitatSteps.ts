@@ -1,17 +1,16 @@
 import { play } from './game';
 import { isOver, mostOf, nameOf } from './ground';
-import { closesNext, crownsCloseNext, hurtByMowing, treeToCut } from './landSteps';
+import { closesNext, hurtByMowing, treeToCut } from './landSteps';
 import { ROOM } from './numbers';
 import { costOf, priceOf } from './prices';
 import type { Board, GameState, Move } from './board';
-import { GROWTH, growthFit, CLOSES_EVERY } from './growth';
-import { LIGHT, lightFit, GAPS, GIRDLED_FALLS_AFTER, TREES_CUT } from './light';
+import { CLOSES_EVERY, GAPS, GIRDLED_FALLS_AFTER, TREES_CUT, ladderOf } from './land';
 import { fitAt, WATER, type Fit } from './water';
 import type { Species } from '../types';
 
 export function stepsOf(s: GameState) {
-  if (s.woody !== undefined) return { title: 'Shrubs and trees', now: s.woody, steps: GROWTH, fit: growthFit };
-  if (s.light !== undefined) return { title: 'Light at ground level', now: s.light, steps: LIGHT, fit: lightFit };
+  const ladder = ladderOf(s);
+  if (ladder) return ladder;
   if (s.water !== undefined) return { title: 'Water and banks', now: s.water, steps: WATER, fit: (sp: Species, n: number) => fitAt(sp, n, true) };
 }
 
@@ -65,7 +64,7 @@ export function nextStep(b: Board, s: GameState) {
   const land = stepsOf(s);
   if (!land || s.water !== undefined) return;
   const mowing = s.long?.hasMowing && (s.woody ?? 0) > 1;
-  const close = s.light !== undefined ? crownsCloseNext(s) : closesNext(b, s);
+  const close = closesNext(b, s);
   const opening = s.opensAt !== undefined && (close === null || s.opensAt <= close);
   const at = mowing ? s.turn + CLOSES_EVERY - s.turn % CLOSES_EVERY : opening ? s.opensAt : close;
   if (at == null) return;
@@ -82,7 +81,7 @@ export function workPreview(b: Board, s: GameState, move: Move) {
   let to = land.now;
   const cut = move.type === 'girdle' || move.type === 'fell';
   if (move.type === 'girdle') {
-    const close = crownsCloseNext(after);
+    const close = closesNext(b, after);
     to = Math.min(GAPS, to + 1 - Number(close !== null && close < after.opensAt!));
   }
   const hurt = move.type === 'mow' ? hurtByMowing(b, s).map(id => nameOf(b, id)) : [];

@@ -25,7 +25,7 @@ Two questions name the land: how much has grown up, and how wet it is. This plan
 
 **A gap is not a step.** It is an opening in steps 4 and 5, as in the Backyard wood: dappled, then sunny, then closed again. Only when most trees go does a wood fall back to thicket.
 
-**One rule for who fits.** The two ladders disagree today. `growth.ts` sorts by habitat, `light.ts` by the light a plant needs. Of 67 plants under the trees in both lists, 19 cannot live in young woods by the first rule and are at home in dappled shade by the second, among them bee balm, black-eyed Susan and cardinal flower. Proposal: **plants go by their light, animals by where they live.** Trees and shrubs keep today's rule.
+**One rule for who fits.** The two ladders disagree today. A field sorts by habitat, a wood by the light a plant needs (both in `land.ts`). Of 67 plants under the trees in both lists, 19 cannot live in young woods by the first rule and are at home in dappled shade by the second, among them bee balm, black-eyed Susan and cardinal flower. Proposal: **plants go by their light, animals by where they live.** Trees and shrubs keep today's rule.
 
 **One step is too good.** "Meadow with shrubs" suits every species of both lists: 105 plants, 151 animals and fungi. So the best plan is to stop there. Life of deep woods should find less room at that step: 14 plants that never grow in sun, and up to 41 animals and fungi known only from woods or water, such as wood thrush and flying squirrel.
 
@@ -145,7 +145,7 @@ The player's idea. A field after its last crop: bare soil, weed seeds in it, few
 
 ## 7. Steps, each merged alone
 
-1. **Join the code.** One `land.ts` for `growth.ts` and `light.ts`, with the steps from the [shared list](land-types.md#where-it-lives). No game changes: `parity.ts` against `main`, fixed games untouched
+1. **Join the code** (done). One `land.ts` for both ladders, with the steps from the [shared list](land-types.md#where-it-lives). No game changes: `parity.ts` against `main`, fixed games untouched
 2. **The Meadow goes on to a wood** ([task 82](tasks.md#82-the-meadow-grows-into-a-wood)), for new games: steps 4 and 5, one rule for who fits, forest life from the thicket on, goals for each choice
 3. **Moving instead of losing** ([task 83](tasks.md#83-species-that-move-to-a-neighbor-with-a-limit)), between places of one map, with the limit of part 4
 4. **Deer hold the wood back**

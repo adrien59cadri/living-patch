@@ -1,8 +1,7 @@
 import type { WaterLink } from './WaterBox';
 import { goalsNow } from '../../lib/chapters';
 import { WATER } from '../../lib/water';
-import { GROWTH } from '../../lib/growth';
-import { LIGHT } from '../../lib/light';
+import { GROWTH, LIGHT } from '../../lib/land';
 import { isOver } from '../../lib/ground';
 import { weedDue, nextArrival } from '../../lib/invaders';
 import { TURNS } from '../../lib/numbers';

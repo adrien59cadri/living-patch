@@ -14,11 +14,10 @@ import type { Board, GameState, Move } from './board';
 import { goalsNow } from './chapters';
 import { playEvent } from './events';
 import { countOf, damBuilders, groundNote, isLasting, isMixed, isOver, isPlant, isWet, listNames, mostOf, nameOf } from './ground';
-import { OPEN, THICKET, isWoody } from './growth';
+import { DAPPLED, GIRDLED_FALLS_AFTER, OPEN, THICKET, TREES_CUT, isWoody } from './land';
 import { CULL_SIZE, biteOf, eatenNext, growHerd, isWalled } from './herd';
 import { attackedNext, diesNext, spreadInvaders } from './invaders';
-import { closeIn, hurtByMowing, lightTurn, setLight, setWater, setWoody, treeToCut, waterNews } from './landSteps';
-import { DAPPLED, GIRDLED_FALLS_AFTER, TREES_CUT } from './light';
+import { hurtByMowing, landTurn, setStep, setWater, treeToCut, waterNews } from './landSteps';
 import { canLive, nearbyOf, removeFrom, risksOf, unmetNeeds } from './needs';
 import { answersFor, keepWishNear, nextWish } from './nextWish';
 import {
@@ -282,11 +281,11 @@ function playMove(board: Board, state: GameState, move: Move): GameState {
       next.long = { ...state.long!, skipped, wish: nextWish(board, state, state.long!.wishes + skipped) };
       break;
     }
-    case 'mow_part': return keepWishNear(board, setWoody(board, next, state.woody! - 1));
+    case 'mow_part': return keepWishNear(board, setStep(board, next, state.woody! - 1));
     case 'mow': {
       const count = { ...state.count };
       for (const id of hurtByMowing(board, state)) count[id] = Math.ceil(countOf(board, state, id) / 2);
-      return keepWishNear(board, setWoody(board, { ...next, count }, OPEN));
+      return keepWishNear(board, setStep(board, { ...next, count }, OPEN));
     }
     case 'mow_plan': next.long = { ...state.long!, hasMowing: true }; break;
     case 'girdle': {
@@ -298,7 +297,7 @@ function playMove(board: Board, state: GameState, move: Move): GameState {
     case 'fell': {
       const tree = treeToCut(board, state)!;
       const count = { ...state.count, [tree]: countOf(board, state, tree) - TREES_CUT };
-      return keepWishNear(board, setLight(board, { ...next, count, opened: state.turn }, state.light! + 1));
+      return keepWishNear(board, setStep(board, { ...next, count, opened: state.turn }, state.light! + 1));
     }
     case 'gap_plan': next.long = { ...state.long!, keepsGaps: true }; break;
     case 'build': case 'mend': case 'outlet': case 'close': case 'drain':
@@ -441,8 +440,7 @@ export function endTurn(board: Board, state: GameState): GameState {
   else if (!state.long && next.water !== undefined && next.water < POND && next.turn % BEAVERS_RAISE_EVERY === 0 && damBuilders(board, next) >= BEAVERS_DAM) {
     next = { ...setWater(board, next, next.water + 1), news: [...next.news, `Your beavers raised their dam. ${waterNews(next.water, next.water + 1)}`] };
   }
-  if (state.woody !== undefined) next = closeIn(board, state, next);
-  if (state.light !== undefined) next = lightTurn(board, state, next);
+  next = landTurn(board, state, next);
   if (board.comers) next = arrive(board, next);
   if (board.animalsCome) next = settle(board, next);
   next.mostDeer = Math.max(state.mostDeer, next.herd);

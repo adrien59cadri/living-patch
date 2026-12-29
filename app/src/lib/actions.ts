@@ -7,7 +7,7 @@ import { CULL_SIZE, HUNT_KEEPS } from './herd';
 import { BOX_COST, CORRIDOR_COST, CREW_COST, CULL_COST, DAM_COST, DEER_FENCE_COST, FELL_COST, LADDER_COST, FENCE_COST, GAP_PLAN_COST, GIRDLE_COST, HOLES_HOLD, HUNT_COST, LASTING_COST, MOST_SEEDS, MOST_VOLUNTEERS, MOW_COST, MOW_PART_COST, MOW_PLAN_COST, NURSERY_COST, NURSERY_GROWS, OPEN_COST, PROTECT_COST, SEED_COST, SHARE_COST, THRIVING_AT, VOLUNTEER_COST, DAM_HOLDS, WALL_COST, WALL_TURNS, DRAIN_COST, CHAPTER_POND_COST, pullCost } from './numbers';
 import { herdAction, priceOf } from './prices';
 import { setbackOf } from './trouble';
-import { GIRDLED_FALLS_AFTER } from './light';
+import { GIRDLED_FALLS_AFTER } from './land';
 import { listed } from './points';
 import { TREE, stillToLearn } from './tree';
 import type { Board, GameState, Move } from './board';

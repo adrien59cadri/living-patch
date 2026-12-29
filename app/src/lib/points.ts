@@ -1,6 +1,5 @@
 import { fieldJob } from './setbacks';
-import { GROWTH } from './growth';
-import { GIRDLED_FALLS_AFTER, LIGHT, TREES_CUT } from './light';
+import { GIRDLED_FALLS_AFTER, GROWTH, LIGHT, TREES_CUT } from './land';
 import { play, startGame } from './game';
 import { isWet, countOf, isOver, isThreatened, nameOf } from './ground';
 import { HUNT_KEEPS, appetiteOf } from './herd';

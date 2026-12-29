@@ -115,4 +115,4 @@ In [`vocabulary.ts`](../pack-tools/lib/vocabulary.ts), beside `HABITATS` and `LA
 
 **Adding a type or a change**: only when a place uses it and a source supports it. A [test](../app/src/lib/__tests__/landTypes.test.ts) plays games and compares what happens with the list.
 
-No rule reads the list yet. [Task 81](tasks.md#81-one-ladder-in-the-code) makes `growth.ts`, `light.ts` and `water.ts` use it.
+[`land.ts`](../app/src/lib/land.ts) names each step of a field and a wood after its type. Water keeps its own steps in `water.ts`. No rule reads the changes yet.

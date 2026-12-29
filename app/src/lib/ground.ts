@@ -4,9 +4,8 @@ import type { Way } from '../../../pack-tools/lib/vocabulary';
 import type { Species } from '../types';
 import type { Board, GameState, Ground } from './board';
 import { PLANT_FORMS } from './designTokens';
-import { OPEN, atHomeInField, growthFit } from './growth';
+import { OPEN, atHomeInField, ladderOf, lightFit, wantsMoreLight } from './land';
 import { getCommonName } from './labels';
-import { lightFit, wantsMoreLight } from './light';
 import { BEAVERS_DAM, HOLES_HOLD, MIX_KINDS, NEW_ANIMALS, NEW_PLANTS, ROOM, ROOM_AWAY, ROOM_TOO_WET, TURNS } from './numbers';
 import { belongsIn } from './settings';
 import { MARSH, POND, WATER, WET_HABITATS, atHomeAt, fitAt } from './water';
@@ -27,8 +26,9 @@ const groundFit = (board: Board, state: Ground, id: string): Fit => {
   if (state.store && board.pondLife?.includes(id)) {
     return state.store.hollow ? fitAt(species, POND, true) : 'none';
   }
-  return state.water !== undefined ? fitAt(species, state.water, true) : state.woody !== undefined ? growthFit(species, state.woody)
-    : state.light !== undefined ? lightFit(species, state.light) : 'full';
+  if (state.water !== undefined) return fitAt(species, state.water, true);
+  const ladder = ladderOf(state);
+  return ladder ? ladder.fit(species, ladder.now) : 'full';
 };
 
 export const isPlant = (species: Species) => PLANT_FORMS.has(species.form);
