@@ -17,7 +17,7 @@ One page for all map ideas, so that each region gets a whole map with real choic
 
 ## One map after another
 
-The player's decision (December 2026): **the world map is the campaign.** Maps open one after another. The first is the easiest, and each later one adds new actions and new kinds of places. [Task 74](tasks.md#74-the-world-map-as-the-campaign) works it out. A draft of the order:
+The player's decision (December 2026): **the world map is the campaign.** Maps open one after another. The first is the easiest, and each later one adds new actions and new kinds of places. [The plan](campaign-map.md) works it out. A draft of the order:
 
 | | Map | New for the player | Playable now |
 |---|---|---|---|
@@ -57,7 +57,7 @@ An idea of the player (December 2026): the campaign asks for a new kind of care 
 | 3. **Mend what people broke** | Dams, drained marshes, worn-out fields, a lost reef | Blocked streams, corridors, the reef, the farm field to come | France, and the coast |
 | 4. **Fight pollution** | Stop it, catch it, clean the water | Muddy runoff only. [Research](knowledge/pollution.md) | A late map, with a harbor |
 
-A stage adds to the ones before and takes nothing away. **To settle**: today the first map already has a blocked stream and too many deer, which belong to stage 3. They can stay as a first taste, or wait. [Task 74](tasks.md#74-the-world-map-as-the-campaign) works that out.
+A stage adds to the ones before and takes nothing away. **To settle**: today the first map already has a blocked stream and too many deer, which belong to stage 3. They can stay as a first taste, or wait. [The plan](campaign-map.md) works that out.
 
 ### One map, one watershed
 
@@ -92,7 +92,7 @@ The player's decision (December 2026): **each map is one river that a person can
 
 - The spoil heaps of Nord–Pas-de-Calais join the map of the river that drains them, or stay a single patch
 - Some maps will stay small ideas. **Finish one map before the next**, research and building (the player, December 2026): Pennypack Creek, the Delaware at Philadelphia, then the [Élorn](#élorn-and-the-bay-of-brest), which has a playable place, a removed weir and a fish counter
-- A saved game belongs to its place, not to its map, so places can move to another map without losing a game. [Task 74](tasks.md#74-the-world-map-as-the-campaign) checks this
+- A saved game belongs to its place, not to its map, so places can move to another map without losing a game. [The plan](campaign-map.md) checks this
 - What each map still lacks is a small task of its own, from [109](tasks.md#109-one-waterfront-for-the-delaware) to [114](tasks.md#114-the-guiers-mort-before-and-after)
 
 ### Pennypack Creek: from the preserve to the mouth
@@ -337,7 +337,7 @@ One river from the sea to its springs. See [the Klamath research](knowledge/salm
 
 Fill this in for each place, in one page per region: `docs/sheets/<region>.md`. Short words, a source for each fact, and "not found" where there is none. Before it is ready, go through the [sheet review](../.claude/skills/sheet-review/SKILL.md).
 
-**Show it in the app too.** The same pull request puts the place on the map of its region, in `planned` of the pack, or on its deck: `research` with `step` (`started`, or `done` with a link to the sheet) and `says`, the verdict in one or two plain sentences. In French as well for France. A region without a map yet waits for [task 74](tasks.md#74-the-world-map-as-the-campaign).
+**Show it in the app too.** The same pull request puts the place on the map of its region, in `planned` of the pack, or on its deck: `research` with `step` (`started`, or `done` with a link to the sheet) and `says`, the verdict in one or two plain sentences. In French as well for France. A region without a map yet waits for [The plan](campaign-map.md).
 
 | | |
 |---|---|
