@@ -10,7 +10,7 @@ Work that takes many tokens goes to Codex by default: research, large refactors 
 
 | | Claude | Codex |
 |---|---|---|
-| **Now** | Review the [water box](tasks.md#40-the-water-box) as it is built | Follow the [queue](tasks.md) and check the [weekly comparison](simulation-audit.md#weekly-comparison) |
+| **Now** | Review the water box ([#199](https://github.com/adrien59cadri/living-patch/pull/199)) | Follow the [queue](tasks.md) and check the [weekly comparison](simulation-audit.md#weekly-comparison) |
 | **Then** | Play the oyster reef as a patch, in development | Check [animal behavior](knowledge/behaviors.md) before proposing a mechanism |
 | **After** | Review and play it | **Build the next place** using the [guide and deck tasks](#species-packs-for-future-places) |
 
