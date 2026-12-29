@@ -61,4 +61,4 @@ GitHub Actions checks pull requests and pushes to `main`. Successful builds on `
 - [Adding species, interactions and decks](pack-tools/README.md)
 - [Simulation walkthrough and debug codes](docs/simulation.md) and [Life List behavior](docs/life-list.md)
 - [Game rules and design decisions](docs/game-design.md) and [restoration research](docs/knowledge/README.md)
-- [Shared instructions for Claude, Codex and Copilot](CLAUDE.md)
+- [Shared instructions for assistants](CLAUDE.md)

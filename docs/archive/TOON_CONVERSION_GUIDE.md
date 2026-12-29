@@ -8,7 +8,7 @@ This guide covers converting the **0-base pack** from JSON to TOON format.
 
 **Why TOON?**
 - **26.3% smaller by bytes** (360KB → 285KB for 0-base pack)
-- **37.1% fewer tokens** for Claude and other AI models (~102K → ~74K tokens)
+- **37.1% fewer tokens** for AI models (~102K → ~74K tokens)
 - Maintains 100% data fidelity (verified round-trip conversion)
 
 ---
@@ -203,7 +203,7 @@ The verification script checks:
 | **Tokens** (estimated) | ~102,553 | ~74,812 | 37.1% fewer tokens |
 | **Ratio** | — | **1.26×** smaller | — |
 
-**Token estimation:** Based on Claude's typical tokenization (~3.5 chars/token for JSON, ~3.8 for TOON). Actual values depend on the specific tokenizer, but the ~37% reduction is a conservative estimate.
+**Token estimation:** Based on typical tokenization (~3.5 chars/token for JSON, ~3.8 for TOON). Actual values depend on the specific tokenizer, but the ~37% reduction is a conservative estimate.
 
 ---
 

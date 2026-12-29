@@ -1,4 +1,4 @@
-# LivingPatch MVP — Copilot Instructions
+# LivingPatch MVP — App instructions
 
 **Quick start for agents**: Read `context.md` first (2 min quick reference). Then use this file for detailed tech stack and data model guidance.
 
