@@ -121,6 +121,8 @@ The broken dam and the overgrown field are no places of their own, as the player
 
 New York Harbor and the Pine Barrens are not in the Delaware creeks above, so they would get a map of their own. The reef would then move there from the first map.
 
+The [coast sheets](sheets/coast.md) compare real sites and recommend separate watershed candidates, not an assumed biological connection along the whole coast.
+
 | Place | Land at the start | What it can become | The choice it asks | State |
 |---|---|---|---|---|
 | Oyster reef | Bare bottom with shell | Reef that renews itself | Bring young oysters, or wait for wild ones | [In development](knowledge/new-york-harbor.md) |
