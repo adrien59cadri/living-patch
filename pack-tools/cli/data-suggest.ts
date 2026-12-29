@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadDataset } from '../lib/dataset.js';
-import { checksum, ELTON_LICENSE, ELTON_VERSION, suggestElton } from '../lib/data-suggest.js';
+import { checksum, ELTON_LICENSE, ELTON_VERSION, suggestElton, suggestHosts, suggestPennsylvania } from '../lib/data-suggest.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE = path.join(ROOT, '.cache', 'data-suggest', 'eltontraits');
@@ -15,28 +15,29 @@ const FILES = [
   { name: 'MamFuncDatSources.txt', id: 5631090 },
 ];
 
-async function downloadMissing() {
-  await fs.mkdir(CACHE, { recursive: true });
-  for (const file of FILES) {
-    const destination = path.join(CACHE, file.name);
-    try { await fs.access(destination); continue; }
-    catch (error) {
-      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
-    }
-    const response = await fetch(`https://ndownloader.figshare.com/files/${file.id}`, {
-      headers: { 'User-Agent': 'LivingPatch data-suggest (research; https://github.com/adrien59cadri/living-patch)' },
-    });
-    if (!response.ok) throw new Error(`EltonTraits download ${file.name}: HTTP ${response.status}`);
-    const bytes = new Uint8Array(await response.arrayBuffer());
-    if (!bytes.length) throw new Error(`EltonTraits download ${file.name} was empty`);
-    await fs.writeFile(destination, bytes, { flag: 'wx' });
+async function ensureFile(url: string, destination: string) {
+  await fs.mkdir(path.dirname(destination), { recursive: true });
+  try { await fs.access(destination); return; }
+  catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
   }
+  const response = await fetch(url, {
+    headers: { 'User-Agent': 'LivingPatch data-suggest (research; https://github.com/adrien59cadri/living-patch)' },
+  });
+  if (!response.ok) throw new Error(`Download ${url}: HTTP ${response.status}`);
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  if (!bytes.length) throw new Error(`Download ${url} was empty`);
+  await fs.writeFile(destination, bytes, { flag: 'wx' });
+}
+
+async function downloadMissing() {
+  for (const file of FILES) await ensureFile(`https://ndownloader.figshare.com/files/${file.id}`, path.join(CACHE, file.name));
 }
 
 export async function main(args = process.argv.slice(2)): Promise<number> {
   const [dataset, ...options] = args;
-  if (dataset !== 'eltontraits' && dataset !== 'hosts') {
-    throw new Error('Usage: npm run data:suggest -- eltontraits|hosts [--deck <id>] [--file <path>]');
+  if (dataset !== 'eltontraits' && dataset !== 'hosts' && dataset !== 'pennsylvania') {
+    throw new Error('Usage: npm run data:suggest -- eltontraits|hosts|pennsylvania [--deck <id>] [--file <path>]');
   }
   let deck: string | undefined;
   let file: string | undefined;
@@ -46,8 +47,45 @@ export async function main(args = process.argv.slice(2)): Promise<number> {
     else if (option === '--file' && options[i + 1] && !file) file = options[++i];
     else throw new Error(`Invalid option: ${option}`);
   }
+  const local = loadDataset(ROOT);
+  if (local.errors.length) throw new Error(`Local dataset is invalid:\n${local.errors.join('\n')}`);
+  if (dataset === 'pennsylvania') {
+    const url = 'https://www.naturalheritage.state.pa.us/docs/PlantChecklist.txt';
+    const dataPath = file ? path.resolve(file) : path.join(ROOT, '.cache', 'data-suggest', 'pennsylvania', 'PlantChecklist.txt');
+    if (!file) await ensureFile(url, dataPath);
+    const bytes = await fs.readFile(dataPath);
+    const version = 'Checklist version not stated; 2023 Pennsylvania FSUS taxonomic standard';
+    const report = suggestPennsylvania(local, bytes.toString('utf8'), version, deck);
+    console.log(JSON.stringify({
+      dataset: 'Pennsylvania plant list', version, license: 'not stated on checklist page',
+      source: 'https://www.naturalheritage.state.pa.us/PlantChecklist.html',
+      file: { path: dataPath, sha256: checksum(bytes), modified: (await fs.stat(dataPath)).mtime.toISOString() },
+      note: 'Native anywhere in Pennsylvania does not establish nativity at a particular site.',
+      ...report,
+    }, null, 2));
+    return 0;
+  }
   if (dataset === 'hosts') {
-    throw new Error('HOSTS is not yet supported: the museum site refused access. Supply a permitted download to complete the reader.');
+    const dataPath = file ? path.resolve(file) : path.join(ROOT, '.cache', 'data-suggest', 'hosts', 'hosts.csv');
+    const bytes = await fs.readFile(dataPath);
+    const manifestPath = path.join(path.dirname(dataPath), 'hosts-manifest.json');
+    let manifest: unknown;
+    try { manifest = JSON.parse(await fs.readFile(manifestPath, 'utf8')); }
+    catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+    }
+    const record = typeof manifest === 'object' && manifest !== null ? manifest as Record<string, unknown> : {};
+    const version = typeof record['query-doi'] === 'string' ? record['query-doi'] : 'not supplied';
+    const exported = typeof record.end === 'string' ? record.end : 'not supplied';
+    const report = suggestHosts(local, bytes.toString('utf8'), version, deck);
+    console.log(JSON.stringify({
+      dataset: 'HOSTS', version, exported, license: 'CC0 reported in task; not specified in supplied files',
+      source: 'https://data.nhm.ac.uk/dataset/hosts',
+      file: { path: dataPath, sha256: checksum(bytes), modified: (await fs.stat(dataPath)).mtime.toISOString() },
+      note: 'Original studies are not included in the supplied export. Records are leads, not verified links.',
+      ...report,
+    }, null, 2));
+    return 0;
   }
   if (!file) await downloadMissing();
   const selected = file ? [path.resolve(file)] : [path.join(CACHE, FILES[0].name), path.join(CACHE, FILES[2].name)];
@@ -66,8 +104,6 @@ export async function main(args = process.argv.slice(2)): Promise<number> {
     }
     inputs.push({ kind, data, sources: new TextDecoder('windows-1252').decode(referenceBytes) });
   }
-  const local = loadDataset(ROOT);
-  if (local.errors.length) throw new Error(`Local dataset is invalid:\n${local.errors.join('\n')}`);
   const report = suggestElton(local, inputs, deck);
   console.log(JSON.stringify({
     dataset: 'EltonTraits',

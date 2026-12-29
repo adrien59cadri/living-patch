@@ -53,6 +53,8 @@ npm run fetch-conservation-status -- --only-missing
 npm run fetch-names -- --lang fr          # fill in French names
 npm run check:online                     # does the data still agree with its sources?
 npm run data:suggest -- eltontraits --deck meadow  # review diet leads; never edits data
+npm run data:suggest -- hosts --deck meadow --file /path/to/hosts.csv
+npm run data:suggest -- pennsylvania --deck meadow
 ```
 
 `data:suggest` currently reads EltonTraits 1.0 bird and mammal tables. It downloads the two data files and their
@@ -67,12 +69,32 @@ verified quotations. Missing or interpolated source information and certainty re
 Food percentages are broad, global estimates, not measured local diets or species-to-species interactions. "Agrees"
 means an explicit local diet label matches the category; "missing here" means that exact label is not explicit, not
 that the animal cannot eat it. For example, "insectivore" alone does not establish a general invertebrate diet.
+EltonTraits groups nectar with pollen and plant exudates, seeds with spores, and carrion with refuse; none identifies
+a particular food within that group. D1 and D2 diet values are genus or family interpolations, not species records.
 Counts are distinct food species in the deck, including members of targeted groups, and
 sort animals with fewer recorded foods first. No new links are inferred. An absent diet record is not evidence that
 the animal does not eat that food. Review every lead independently before any data change.
 
-The HOSTS reader is not implemented: the museum website returned HTTP 403. Do not retry around the refusal. A
-user-supplied download is needed to inspect its fields and complete the reader.
+For HOSTS, supply an NHM CSV using `--file`, or put it at
+`pack-tools/.cache/data-suggest/hosts/hosts.csv`. The museum website refused the scripted request, so the command
+does not download it. If `hosts-manifest.json` is alongside the file, the output includes its query DOI and export
+date; otherwise both are reported as not supplied. CC0 is reported in the task but was not stated in the supplied
+files. The export does not identify original studies; no record is a verified link. It retains location, lab-rearing
+flag, subspecies and record ID for review.
+
+An exact plant already used by the caterpillar in the deck agrees; an exact plant in the deck with no recorded
+larval link is a proposed new link; an exact plant outside the deck is missing here. Genus- and family-only records
+are uncertain, not claims about every species in that group. A group-targeted existing link counts when the named
+plant belongs to that group. Unknown scientific names are not automatically treated as synonyms.
+For EltonTraits, `agrees` means a local diet label overlaps the dataset's food category; `missing here` means no
+matching diet label was found, not that the food is absent or that a contradiction is proven.
+
+For Pennsylvania's plant list, `pennsylvania` downloads the published checklist to the ignored cache or reads it
+with `--file`. The checklist's license and release version are not stated; output records its checksum and the 2023
+FSUS taxonomic standard, not a claimed release date. Results compare scientific names and nativity separately.
+Only exact names and explicit equivalent concepts are matched conclusively; narrower, broader and starred
+nativity records need review. The checklist covers the entire state: native there does not establish a native range
+at a particular patch. Its page describes a synthesis, not a source for each individual record.
 
 ### Checking the data
 

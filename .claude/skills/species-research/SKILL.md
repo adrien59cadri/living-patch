@@ -7,7 +7,7 @@ description: Use to find or verify species, local occurrence and ecological rela
 
 Start with the place, habitat and gameplay question. Check [coverage](../../../docs/knowledge/coverage.md) and the deck for missing food, hosts or shelter. Prioritize candidates connecting residents. Keep research separate from pack edits unless requested.
 
-For dataset leads, run `npm run data:suggest -- eltontraits --deck <id>`; keep version, checksum, reference and uncertainty. Categories are not species links: verify local use and original sources. Estimates may be interpolated. HOSTS awaits a permitted download.
+For leads, run `npm run data:suggest -- <eltontraits|hosts|pennsylvania> --deck <id>`; keep version, checksum, reference and uncertainty. Verify local use and original sources. EltonTraits may interpolate; HOSTS omits studies. Pennsylvania nativity is statewide.
 
 1. **Resolve identity.** Run the [pack inspectors](../../../docs/implementation.md#inspect-source-packs) for names, synonyms, IDs, aliases and deck gaps. Check relationships both ways, including groups. Reuse records across regions.
 2. **Verify place.** Check names against a taxonomic authority. Prefer local surveys, agency inventories and verified observations. Record locality, date, habitat, native status and uncertainty. Separate historical, stocked, captive or planned returns from current wild populations. A regional record supports consideration for the guide; a starting resident needs site-scale evidence. An empty search cannot establish absence.
