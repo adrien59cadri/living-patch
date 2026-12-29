@@ -5,13 +5,14 @@ import { shortCodeIn, shortLogOf } from '../debugLog';
 import { longGameIn, wildGameIn } from '../decks';
 import { comersOf, fromWhere } from '../arrivals';
 import { play, startGame } from '../game';
-import { countOf, wayOf } from '../ground';
+import { countOf, isFinished, wayOf } from '../ground';
 import { MOST_SEEDS } from '../numbers';
 import { canDo } from '../prices';
 import type { GameState, Help, Move } from '../board';
 import { restartWorld, readLong, readLongBest, saveLong, saveLongBest, startedLong } from '../gameStorage';
-import { MOST_COMING, MOST_COMING_WILD, MOST_STOCK, connectedTo, crossers, helpFrom, helpFromAll, patchOf } from '../patches';
+import { MOST_COMING, MOST_COMING_WILD, MOST_STOCK, connectedTo, crossers, helpFrom, helpFromAll, nextDoor, patchOf } from '../patches';
 import { giversOf } from '../givers';
+import finished from '../../../e2e/finished-game.json';
 
 const { species, symbiosis, decks, paths, speciesById } = buildIndexes([basePack]);
 const deckOf = (id: string) => decks.find(d => d.id === id)!;
@@ -180,5 +181,31 @@ describe('starting the map over', () => {
     expect(startedLong()).toEqual(['meadow']);
     expect(readLong('meadow')?.seed).toBe('a');
     expect(readLongBest('meadow')).toBe(7);
+  });
+});
+
+describe('a finished place', () => {
+  const meadow = decks.find(d => d.id === 'meadow')!;
+  const { game } = finished['meadow/wild'];
+  const patchAfter = (moves: number) => patchOf(meadow, { species, symbiosis }, { ...game, moves: game.moves.slice(0, moves) as Move[] }, true)!;
+  const all = patchAfter(game.moves.length);
+
+  it('is one where chapter 4 was completed, not one move before', () => {
+    expect(isFinished(all.state)).toBe(true);
+    expect(isFinished(patchAfter(game.moves.length - 1).state)).toBe(false);
+    expect(isFinished(startGame(all.board))).toBe(false);
+  });
+
+  it('stays finished when life is lost later', () => {
+    const later = play(all.board, all.state, { type: 'goOn' });
+    expect(isFinished({ ...later, patch: [], long: { ...later.long!, lastLoss: later.turn } })).toBe(true);
+  });
+
+  it('names the places next door it could help, those not begun first', () => {
+    const near = nextDoor(all, paths, decks, id => id === 'beaver_pond');
+    expect(near.length).toBeGreaterThan(1);
+    expect(near.at(-1)).toMatchObject({ isBegun: true });
+    expect(near[0].isBegun).toBe(false);
+    expect(near.every(d => d.kinds > 0)).toBe(true);
   });
 });

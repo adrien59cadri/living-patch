@@ -12,7 +12,7 @@ import { begunPlaces, newSeed, readLong, readOpen, saveOpen, readLongBest, resta
 import { firstsIn, saveFirsts, savePatchRecord } from '../lib/records';
 import { longGameIn, puzzleIn, wildGameIn } from '../lib/decks';
 import type { Mode } from '../lib/gameStorage';
-import { connectedTo, helpNow, pathsNow, withRiver } from '../lib/patches';
+import { connectedTo, helpNow, nextDoor, pathsNow, withRiver } from '../lib/patches';
 import { asPlace } from '../lib/mapPlaces';
 import { openPlaces, opensNow } from '../lib/opening';
 import { PRACTICE, TODAY, WORLD, longPath, mapPath, worldTrail } from '../lib/playPaths';
@@ -190,7 +190,11 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
       )}
       {!isGuided && longBoard && <NewGame key={shelfId} trial={trial} hasSave={!!readLong(shelfId)} canBeSlow={preferences.betaSlow} level={level} isWorldLevel={begunAt !== null} isWorld={mode === 'wild'} onStart={startLong} onRestart={restart} starts={place.starts} helpNow={() => (place && mode === 'wild' ? helpNow(place, paths, decks, { species, symbiosis }) : null)} brought={place && mode === 'wild' ? withRiver(undefined, place.id, paths, openedStreams(), builtLadders())?.brought : undefined} nameOf={id => getCommonName(speciesById.get(id)?.common_name) ?? id} />}
       {isGuided ? <Guide board={guide} onDone={endGuide} next={isLong ? 'Go to your patch' : "Play today's patch"} />
-        : longBoard ? <Game key={`${mode}/${longBoard.seed}/${run}`} board={longBoard} goal={null} region={place.region} shelf={longShelf(longBoard, shelfId, map ? state => saveOpen(map.scope, opensNow(place.id, { board: longBoard, state }, map.all)) : undefined)} place={place.id} mode={mode} connected={connected.map(c => asPlace(c.deck))} opens={map && place.state !== 'development' ? state => <Opens place={place.id} closed={map.closed.map(d => asPlace(d))} kept={readOpen(map.scope)} board={longBoard} state={state} /> : undefined} />
+        : longBoard ? <Game key={`${mode}/${longBoard.seed}/${run}`} board={longBoard} goal={null} region={place.region} shelf={longShelf(longBoard, shelfId, map ? state => saveOpen(map.scope, opensNow(place.id, { board: longBoard, state }, map.all)) : undefined)} place={place.id} mode={mode} connected={connected.map(c => asPlace(c.deck))} mapOf={mode === 'wild' ? state => ({
+          path: mapPath(place.region), name: asPlace(place, longBoard.setting.id).name,
+          nextDoor: nextDoor({ deck: place, board: longBoard, state }, pathsNow(paths, openedStreams(), madeCorridors()), decks, id => begunPlaces([id]).length > 0,
+            id => !map?.closed.some(d => d.id === id) || readOpen(map.scope).includes(id) || opensNow(place.id, { board: longBoard, state }, map.all).includes(id)),
+        }) : undefined} opens={map && place.state !== 'development' ? state => <Opens place={place.id} closed={map.closed.map(d => asPlace(d))} kept={readOpen(map.scope)} board={longBoard} state={state} /> : undefined} />
         : puzzle ? <Game key={puzzle.board.seed} board={puzzle.board} goal={puzzle.goal} shelf={shelfOfDay(puzzle.board, today)} place={place.id} mode={mode} /> : (
         <p className="py-8 text-center text-sm text-stone-500">
           The game needs more species. Turn on the 0-base pack in Settings.
