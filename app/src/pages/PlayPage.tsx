@@ -181,7 +181,7 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
         <Crumbs trail={mode === 'wild' && place ? worldTrail(place.region, REGIONS[place.region].label) : []} />
         <h1 className="text-2xl font-bold text-stone-800">{isGuided ? 'Your first patch' : mode === 'wild' && place ? place.name : isLong ? 'Long game' : isPractice ? 'Practice' : "Today's patch"}</h1>
         <p className="text-sm text-stone-600 mt-1">
-          {mode === 'wild' && !isGuided ? 'Care for the land, and animals come by themselves. What you do here helps the rest of your world.' : 'Add species that depend on each other. The longer the food chain, the more points.'}
+          {mode === 'wild' && !isGuided ? 'Care for the land, and animals come.' : 'Add species that depend on each other. The longer the food chain, the more points.'}
         </p>
         {place && !isGuided && (mode === 'wild' ? <p className="mt-1 text-sm text-stone-600"><span aria-hidden="true">📍</span> {place.near} · {place.species.length} species</p> : <PlacePicker places={decks} place={place} onChange={changePlace} />)}
         <p className="mt-1 text-sm"><Link to="/play/how" className="inline-block py-1 font-medium text-emerald-700 underline">How to play</Link> <span aria-hidden="true">·</span> <Link to={place ? realPlace(place.id) : '/real'} className="inline-block py-1 font-medium text-emerald-700 underline">The real place</Link></p>
