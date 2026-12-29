@@ -57,7 +57,7 @@ The ten names in each linked roster are **regional story candidates**, not ten v
 ## Pennypack, the woods
 
 - **Where and land:** Pennypack Preserve's two forest restoration plantings [K12], an analogue for shady woods with browsing pressure. Gaps may close, but heavy browsing can keep regeneration low.
-- **Change and work:** The author reports decades of deer and invasive-plant management and plantings moving toward woodland [K12]. No controlled failed treatment or individual gap-closure time is given. Central Pennsylvania unfenced clearcut plots remained shrub-covered after 45 growing seasons [K101], not a Pennypack result.
+- **Change and work:** The author reports decades of deer and invasive-plant management and plantings moving toward woodland [K12]. The Trust describes controlled seasonal hunting but gives no before-and-after deer counts [K170]. No controlled failed treatment or individual gap-closure time is given. Central Pennsylvania unfenced clearcut plots remained shrub-covered after 45 growing seasons [K101], not a Pennypack result.
 - **Choice:** Reduce browsing pressure first, or plant and protect trees; both require work, and planting alone risks losses.
 - **Links:** At Pennypack, short sections of beaver and deer trails coincided near the creek [K107]. That is shared trail evidence, not a tracked journey from this wood to the creek or backyard.
 - **Life:** [Wood roster](#candidate-rosters), 10/10 in the backyard deck. K12 names white-tailed deer, 1 in the guide and 0 missing among explicitly named taxa; a full planting inventory: not found. Trees need regeneration space; deer need forage; woodland birds need cover.
