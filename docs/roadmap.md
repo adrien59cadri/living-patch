@@ -10,7 +10,7 @@ Work that takes many tokens goes to Codex by default: research, large refactors 
 
 | | Claude | Codex |
 |---|---|---|
-| **Now** | Review [water in every patch](tasks.md#35-water-in-every-patch) as it is built | Follow the [queue](tasks.md) and check the [weekly comparison](simulation-audit.md#weekly-comparison) |
+| **Now** | Review the [water box](tasks.md#40-the-water-box) as it is built | Follow the [queue](tasks.md) and check the [weekly comparison](simulation-audit.md#weekly-comparison) |
 | **Then** | Play the oyster reef as a patch, in development | Check [animal behavior](knowledge/behaviors.md) before proposing a mechanism |
 | **After** | Review and play it | **Build the next place** using the [guide and deck tasks](#species-packs-for-future-places) |
 
@@ -171,7 +171,7 @@ The lists below cover the `planned` entries in the [base pack](../pack-tools/pac
 |---|---|
 | Mussel river | The Pennsylvania guide now has both mussels and their fish hosts. Check local recruitment and plant evidence before a river deck. |
 | Mountain brook | Check Poconos records for trout, shade trees and aquatic prey before choosing a stream. |
-| Oyster reef | [Task 38](tasks.md#38-enough-life-for-the-reef) widens the first list to the whole harbor. Resolve food and shelter gaps before building either deck. |
+| Oyster reef | The [list](knowledge/new-york-harbor.md) has 42 candidates from the whole harbor. The patch is [task 37](tasks.md#37-the-oyster-reef-as-a-patch). Resolve food and shelter gaps before building either deck. |
 | Pine Barrens | Check New Jersey records for fire-dependent plants and their consumers. Decide the regional guide boundary first. |
 
 | Place on the [France map](places-france.md) | Work in the French guide |
