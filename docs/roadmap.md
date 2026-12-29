@@ -64,7 +64,7 @@ From the [audit](simulation-audit.md), in the suggested order.
 | Proposal | Size | What to try |
 |---|---|---|
 | **P4 · Explanations** | Small | The debug log says which need was lost ([how](simulation.md#reproduce-a-report)). Left: test whether the order of feeding should matter |
-| **P6 · Balance** | Medium | [Task 77](tasks.md#77-is-there-one-best-way-to-play). Hiring volunteers early, late or never. Culling against hunting. A use for spare effort late in a game ([great works](late-game.md)) |
+| **P6 · Balance** | Medium | [Task 77](simulation-audit.md#is-there-one-best-way-to-play-rules-24-december-2026). Hiring volunteers early, late or never. Culling against hunting. A use for spare effort late in a game ([great works](late-game.md)) |
 | **P5 · Ecological depth** | Large | Shared food, cycles of predator and prey, slow recovery, [seasons](archive/seasons-plan.md). One at a time, each with a scenario that shows the difference |
 | **P8 · Connected landscapes** | Large | Effects downstream, refuges and return through corridors. A change in one patch can be traced to an action in another |
 
@@ -110,7 +110,7 @@ Keep the distinction between residents that depend on local food and roaming ani
 
 - **To watch**: the same first chapter three times over feels like work. An opened neighbor should help the next patch enough to skip some of it
 - **One long goal that rewards the order**: for example eels all the way to the Backyard wood in the fewest turns, kept in the achievements
-- **The world map becomes the campaign** (decided by the player, December 2026): maps open one after another, the first is the easiest, and each new one brings new work and new kinds of places. See [maps](maps.md#one-map-after-another) and [task 74](tasks.md#74-the-world-map-as-the-campaign)
+- **The world map becomes the campaign** (decided by the player, December 2026): maps open one after another, the first is the easiest, and each new one brings new work and new kinds of places. See [maps](maps.md#one-map-after-another) and [The plan](campaign-map.md)
 
 **Help between patches, later**
 

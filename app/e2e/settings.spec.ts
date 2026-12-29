@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 
 const SETTINGS_URL = '/#/settings';
 const MONARCH_URL = '/#/species/insect_monarch-butterfly';

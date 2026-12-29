@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 
 // External image hosts (Wikimedia Commons) may fail with SSL/network errors in
 // the sandboxed test environment — those are not application bugs.
