@@ -13,6 +13,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 37 | [The oyster reef as a patch](#37-the-oyster-reef-as-a-patch) | Build | Large | Open |
 | 49 | [What the work really is](#49-what-the-work-really-is) | Build | Small | Open |
 | 50 | [What "more open" means](#50-what-more-open-means) | Build | Medium | After 49 |
+| 51 | [A drought that matters in the meadow](#51-a-drought-that-matters-in-the-meadow) | Design | Small | After 49 |
 | 47 | [When Let them come runs out of choices](#47-when-let-them-come-runs-out-of-choices) | Design | Medium | Open |
 | 48 | [One place, one starting point](#48-one-place-one-starting-point) | Design | Medium | Open |
 | 45 | [Split game.ts](#45-split-gamets) | Repo | Large | After 37 |
@@ -71,6 +72,10 @@ A task that turns out to need a change to `game.ts` or a new `LONG_RULES` number
 **Goal.** In Let them come the cards are plants only, and they run out early. After that the player just ends turns. A real game shows it: at the Beaver pond the last card went on turn 25. By turn 40 there were 105 species, no species had ever been lost, 35 effort was saved, and not one action could be paid for or used. Ending 40 more turns loses nothing.
 
 `beaver_pond/wild/long-e8bkg/24/evea1cecep0eha4a3ea0a1ea1a2a4ea3a3a3ea0ep1ega0a1a2a2a3a3a4ea0ea0eve2gp2eve3p2eya0a2ep0a4a4a3ea0a1a1a1ea0a3a4ega3a3a0a0a0e2b26ep1ete4xep2e5`
+
+A second real game, in the Meadow, went the same way: the last card on turn 45, no species lost in 54 turns, 93 species, 76 effort saved and nothing to spend it on. It planted nothing for 19 turns, and between turns 28 and 41 it saved up for three big works (65 effort) without planting. It never lost anything by waiting.
+
+`meadow/wild/long-t72il/24/ehe3vep0e2le2p0ep1ere2p0ep1elep2ep0evp1ea0a1a1e3lp3a1a1a1a1a4a3a3a4a4a4a4ega1ela2a1a2e2va2e2p4e3kep4e2te5C0ep1ega4a4a4a4a4ea3ea2a2a2ea0a0a0a0e5ge5/beaver_pond+Beaver pond+insect_common-eastern-bumble-bee,insect_monarch-butterfly,bird_red-tailed-hawk,bird_eastern-bluebird,bird_eastern-kingbird,bird_american-goldfinch,insect_american-bumble-bee,insect_hummingbird-clearwing+`
 
 A first look with the care bot (8 deals per place, 60 turns) says that it is so everywhere, on Hard too:
 
@@ -169,3 +174,31 @@ Long games keep their cards until turn 56 or later, and end with 7 to 54 effort.
 **Watch out**: no rules or numbers change. Read the fit from `growthFit`, `lightFit` and `fitAt`, do not copy the tables. The strip fits on a card at 360 px, or opens on tap. Other lands have no steps and show nothing. The daily patch may use the strip, since it has the same steps.
 
 **Done when** 360 px screenshots show a card, a species page and the tile in the meadow, the shady wood and the pond, and a test checks the words against the fit for every species of the three decks.
+
+## 51. A drought that matters in the meadow
+
+**Goal.** In the Meadow a drought can take none of the 43 plants, since it only takes plants that live on wet ground alone. Still the game warns of it and sells protection for 8 effort. A player bought it on turn 12: without it their game ends the same, with 93 species and none lost.
+
+Care bot, 50 turns, plants that dried out per game without and with the protection. Pennypack has only 7 to 10 games per land, the others 24:
+
+| Place | Plants at risk in the deck | Long | Let them come |
+|---|---|---|---|
+| Pennypack, woods | 23 of 96 | 3.1 → 0 | 4.1 → 2.4 |
+| Pennypack, meadow | 23 of 96 | 3.3 → 0 | 1.1 → 0 |
+| Pennypack, creek | 23 of 96 | 7.9 → 3.0 | 0.1 → 0.1 |
+| Backyard wood | 10 of 88 | 6.0 → 0.1 | 2.3 → 0.1 |
+| Meadow | **0 of 43** | 0 → 0 | 0 → 0 |
+| Élorn valley | 6 of 38 | 0.4 → 0.4 | 0.2 → 0.2 |
+
+**First, words only**
+- Where no plant here or in the deck can dry out, the tile says so: "No plant here can dry out. Growth slows while the soil is empty". It does not recommend the protection, and says what 8 effort would still change
+- Where some can, it names those that are here now
+- The protection stays possible, so that old games and codes replay
+
+**Then a proposal, not built**
+- What does a drought really do to a meadow near Philadelphia? Find sources for its grasses and flowers, their insects, and for young plants against settled ones
+- Compare two or three ways for it to matter there, with the care bot: young plants of that spring suffer first, fewer flowers for insects, or another danger in place of drought. New rules need a new number, and games begun before keep theirs
+- Why does the protection change nothing in the Élorn valley?
+- Check the other dangers the same way: is there a place where one can never do harm, or where paying never helps?
+
+**Done when** the words are in with a test for every place, and the proposal is in `water-plan.md` with a recommendation. The player chooses.
