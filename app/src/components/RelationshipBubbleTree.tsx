@@ -154,7 +154,7 @@ function Legend({ nodes, links }: { nodes: SpeciesNode[]; links: PlacedLink[] })
  * A species and the species it is linked to. Choosing one calls onNodeClick; with more than one
  * step shown, the diagram can also be zoomed and dragged.
  */
-export function RelationshipBubbleTree({
+function RelationshipBubbleTree({
   focalId,
   speciesById,
   symbiosisBySpeciesId,

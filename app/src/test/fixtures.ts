@@ -51,7 +51,7 @@ export function buildSymbiosisMap(symbioses: Symbiosis[]): Map<string, Symbiosis
 
 // ── Species fixtures ────────────────────────────────────────────────────────
 
-export const mockPlantSpecies: Species = {
+const mockPlantSpecies: Species = {
   id: 'plant_common-milkweed',
   common_name: 'Common Milkweed',
   latin_name: 'Asclepias syriaca',
@@ -64,7 +64,7 @@ export const mockPlantSpecies: Species = {
   active_months: [{ from: 6, to: 9 }],
 };
 
-export const mockBirdSpecies: Species = {
+const mockBirdSpecies: Species = {
   id: 'bird_american-robin',
   common_name: 'American Robin',
   latin_name: 'Turdus migratorius',
@@ -76,16 +76,6 @@ export const mockBirdSpecies: Species = {
   functional_description: 'Common lawn thrush.',
   region: 'northeast_pa',
   active_months: [{ from: 3, to: 11 }],
-};
-
-export const mockGroupSpecies: Species = {
-  id: 'group_other-milkweeds',
-  common_name: 'Other Native Milkweeds',
-  form: 'wildflower',
-  habitat: ['field'],
-  season: ['summer'],
-  functional_description: 'Group placeholder.',
-  region: 'northeast_pa',
 };
 
 const mockLifeStages: LifeStage[] = [
@@ -131,7 +121,7 @@ export const mockNoLifeStages: Species = {
 
 // ── Symbiosis fixtures ───────────────────────────────────────────────────────
 
-export const mockObligateSymbiosis: Symbiosis = {
+const mockObligateSymbiosis: Symbiosis = {
   type: 'herbivory',
   verb: 'raises_young_on',
   source: 'insect_monarch-butterfly',
@@ -140,7 +130,7 @@ export const mockObligateSymbiosis: Symbiosis = {
   notes: 'Monarch caterpillars obligate on Asclepias syriaca.',
 };
 
-export const mockMutualismSymbiosis: Symbiosis = {
+const mockMutualismSymbiosis: Symbiosis = {
   type: 'mutualism',
   verb: 'pollinates',
   source: 'insect_monarch-butterfly',
@@ -167,13 +157,4 @@ export const mockBirdEntry: RelatedEntry = {
   strength: 'incidental',
   notes: mockMutualismSymbiosis.notes,
   isImpacted: false,
-};
-
-export const mockGroupEntry: RelatedEntry = {
-  species: mockGroupSpecies,
-  symbiosis: mockObligateSymbiosis,
-  role: 'herbivory',
-  strength: 'critical',
-  notes: 'Group placeholder entry.',
-  isImpacted: true,
 };

@@ -1,7 +1,5 @@
 export const CONSERVATION_ORDERED = ['EX', 'EW', 'CR', 'EN', 'VU', 'NT', 'LC', 'DD'] as const;
 
-export type ConservationStatusCode = typeof CONSERVATION_ORDERED[number];
-
 export interface ConservationDefinition {
   label: string;
   shortDescription: string;

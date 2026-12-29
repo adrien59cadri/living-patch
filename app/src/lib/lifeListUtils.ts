@@ -59,11 +59,6 @@ export function sightingsByMonth(sightings: Sighting[]): Record<string, number> 
   return result;
 }
 
-/** Most recent N sightings across all species, sorted newest-first */
-export function recentSightings(sightings: Sighting[], limit = 5): Sighting[] {
-  return [...sightings].sort((a, b) => b.createdAt - a.createdAt).slice(0, limit);
-}
-
 // ── Familiarity Badges ────────────────────────────────────────────────────────
 
 export const BADGE_LABELS: Record<FamiliarityBadge, string> = {

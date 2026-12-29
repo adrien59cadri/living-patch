@@ -7,7 +7,7 @@ const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0');
 const toneOf = (n: number) => (n > 0 ? 'text-emerald-800' : n < 0 ? 'text-red-800' : 'text-stone-600');
 
 /** One line for each thing that changed the score, with its points in front. */
-export function PointList({ lines, picked, onPick }: { lines: PointLine[] } & Picking) {
+function PointList({ lines, picked, onPick }: { lines: PointLine[] } & Picking) {
   const scored = lines.some(l => l.points !== null);
   return (
     <ul className="space-y-0.5">

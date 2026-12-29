@@ -3,7 +3,7 @@ import { FUNGI_FORMS, PLANT_FORMS } from './designTokens';
 import { occurrencesOf } from './occurrences';
 import type { Species, Symbiosis, SymbiosisStrength } from '../types';
 
-export interface SupportedSpecies {
+interface SupportedSpecies {
   species: Species;
   /** Reads as "<plant> <phrase> <species>" */
   phrase: string;

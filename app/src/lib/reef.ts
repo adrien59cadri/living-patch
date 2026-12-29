@@ -2,7 +2,7 @@ import { seededRandom } from './random';
 
 export type Side = 0 | 1;
 type Work = 'boat' | 'shell' | 'survey';
-export type Move = { side: Side; work: Work };
+type Move = { side: Side; work: Work };
 const start = { shell: 4, grown: 8, brought: 0, wild: 0 };
 type Reef = typeof start;
 export const count = (r: Reef) => Math.floor(r.grown + r.brought + r.wild);
