@@ -45,7 +45,7 @@ interface FormTagProps {
   form: string;
 }
 
-export function FormTag({ form }: FormTagProps) {
+function FormTag({ form }: FormTagProps) {
   return <Tag label={formLabel(form)} variant="form" />;
 }
 

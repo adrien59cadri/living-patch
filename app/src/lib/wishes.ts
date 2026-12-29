@@ -17,7 +17,7 @@ export type WishKind = Exclude<Wish['kind'], 'thriving' | 'calm'>;
 export const WISH_KINDS: WishKind[] = ['bring', 'no_cull', 'group', 'few_deer', 'hunters'];
 
 export type GroupId = 'bird' | 'mammal' | 'insect';
-export const GROUP_NAMES: Record<GroupId, string> = { bird: 'birds', mammal: 'mammals', insect: 'insects' };
+const GROUP_NAMES: Record<GroupId, string> = { bird: 'birds', mammal: 'mammals', insect: 'insects' };
 /** Species IDs start with the group they belong to */
 export const isInGroup = (id: string, group: GroupId) => id.startsWith(`${group}_`);
 

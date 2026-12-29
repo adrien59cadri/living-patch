@@ -4,7 +4,6 @@
 import type {
   Campaign,
   CommonName,
-  ConservationStatus,
   EcologicalStatus,
   Interaction,
   LifeStage as PackLifeStage,
@@ -20,7 +19,7 @@ import type {
 } from '../../../pack-tools/lib/schema';
 import type { InteractionCategory } from '../../../pack-tools/lib/interactions';
 
-export type { Campaign, CommonName, ConservationStatus, EcologicalStatus, Months, Path, Line };
+export type { Campaign, CommonName, EcologicalStatus, Months, Path, Line };
 /** What is true about the place behind a patch */
 export interface RealPlace { facts: string[]; links: { title: string; url: string }[] }
 /** A deck, with the blocked streams that can be opened from there */
@@ -30,8 +29,7 @@ export type Planned = Omit<PlannedPlace, 'name' | 'about' | 'real'> & { name: st
 export type Start = NonNullable<PackDeck['starts']>[number];
 export type Deck = PackDeck & { opens?: { to: string; name: string; what: string; ladder: boolean }[]; roads?: { to: string; name: string; what: string }[] };
 export type CampaignStep = Campaign['steps'][number];
-export type { Confidence, Evidence } from '../../../pack-tools/lib/schema';
-export type { InteractionCategory, InteractionVerb } from '../../../pack-tools/lib/interactions';
+export type { InteractionCategory } from '../../../pack-tools/lib/interactions';
 
 // ── Texts in one language ────────────────────────────────────────────────────
 // In a pack a text can be in English and French. data/localize.ts picks one, so here they are plain strings.

@@ -9,7 +9,7 @@ const PHOTO_MIDDLE = 28;
 /** Middle first, so a small patch looks balanced and nothing moves sideways as it grows */
 const SLOTS = [1, 2, 0, 3];
 
-export interface Spot {
+interface Spot {
   id: string;
   /** Middle of the photo: percent of the width, and pixels from the top */
   x: number;
