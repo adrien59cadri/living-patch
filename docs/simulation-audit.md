@@ -1,6 +1,6 @@
 # Simulation audit
 
-The newest part is [Is there one best way to play?](#is-there-one-best-way-to-play-rules-24-december-2026). The rest was measured with rules 20. Baseline at 30b67bb. See [how the simulation works](simulation.md) for the turn sequence. These are observations from scripted players and small controlled experiments. No balance or replay rules changed.
+The newest parts are [Is there one best way to play?](#is-there-one-best-way-to-play-rules-24-december-2026) and [Does the order of places matter?](#does-the-order-of-places-matter-rules-24-december-2026). The rest was measured with rules 20. Baseline at 30b67bb. See [how the simulation works](simulation.md) for the turn sequence. These are observations from scripted players and small controlled experiments. No balance or replay rules changed.
 
 ## What to tackle first
 
@@ -33,13 +33,58 @@ The first five ways choose cards by links and price. "Groups early" also brings 
 2. **Deer: you must act, but how hardly matters.** Leaving them alone finishes no place, with more than 100 losses. Hunters, culling or both end within 7 species of each other everywhere. They differ in effort: with hunters, 25 to 47 more lies unspent each turn late in the game. *Smallest change*: give each its own side effect that a player can see, such as neighbors who object or shrubs that come back sooner
 3. **Late effort: there is too much of it.** With early groups, 54 to 134 effort lies unspent each turn from 45 to 60. What could still be bought is mostly another cull, another group, a fence or a nest box. Without groups it is 2 to 55. *Smallest change*: something large to save for, which is [task 54](tasks.md#54-effort-that-cant-be-hoarded)
 
-**Which species you plant hardly matters.** With the same care, any card that fits does as well as the card with the most links for its price: within 2 species in every place, with chapters at most 4 turns apart. Care decides the game, the cards do not. That is the largest gap for a game about who depends on whom.
+**Which species you plant hardly matters** ([more below](#does-it-matter-which-species-you-plant)). With the same care, any card that fits does as well as the card with the most links for its price: within 2 species in every place, with chapters at most 4 turns apart. Care decides the game, the cards do not. That is the largest gap for a game about who depends on whom.
 
 **What these players cannot do.** They look one card ahead, never swap, never plan a food chain, and do not try the big works. A person may do better with good cards than this measure of "best card" does. By turn 60 most of the pile has been offered, so early differences can fade; the turns of the chapters say the same, though.
+
+### Does it matter which species you plant?
+
+Two players with the same care: one always takes the **worst** card (fewest links for its price), one **plans** two cards ahead for points, species that become possible, and losses. 24 deals in each of four places.
+
+| Points, worst → plan | Turn 20 | Turn 60 |
+|---|---|---|
+| Meadow | 104 → 199 | 592 → 596 |
+| Backyard wood | 174 → 246 | 527 → 527 |
+| Lower Pennypack | 79 → 134 | 493 → 558 |
+| Élorn | 143 → 148 | 410 → 405 |
+
+So a good choice helps in the first chapter, and then it fades. **Both players end up planting nearly every card**, 31 to 71 of them, so only the order differs.
+
+Four small changes, tried outside the game's code:
+
+| Change | What it does |
+|---|---|
+| At most two cards a turn | Backyard wood: 139 → 211 at turn 20. Nothing at the end |
+| Each card after the second costs 1 more, then 2 more | The same |
+| Two cards that nobody takes leave for good each turn | Too hard: most places never finish a chapter |
+| **Room for 24 plants, animals without limit** | **It lasts.** At turn 60, Lower Pennypack 351 → 426, Backyard wood 339 → 432, Meadow 541 → 567, Élorn 378 → 382. Chapter goals would have to fit: the Backyard wood no longer finishes |
+
+**Advice**: limited room for plants. It is true of real land, it makes each plant a choice between species, and it gives keystone plants their worth. The number should come from the place, and a player should be able to replace a plant. It changes the rules, so the player decides first.
 
 ### Why the Backyard wood is easy as a daily patch
 
 Over 16 deals, planting at random without any care reaches 59% of the best score there, against 34% in Lower Pennypack. Few of its species depend on one another alone: after 11 losses, 28 species still stand, and 57 of the 67 points for food chains with them. Damage costs little, so 199 of 238 deals are thrown away. The Élorn (52%) and the Meadow (50%) come close behind.
+
+## Does the order of places matter? (rules 24, December 2026)
+
+`npm run audit:trails` lets a simple player finish six places one after another, on 12 maps, in eight orders, four of them by chance. Places it has played help the next ones. It takes under a minute and gives the same result twice.
+
+**No. Today the order hardly matters.** For the six Pennsylvania places all orders take 262 to 272 turns, 4% apart, and end with 494 to 516 species. No order is the quickest on more than 5 of 12 maps, and orders by chance do as well as planned ones.
+
+| | Turns, best to worst order | Species |
+|---|---|---|
+| Today: six places, help for every neighbor | 262–272 | 494–516 |
+| Help for one neighbor only | 262–272 | 488–515 |
+| Six of ten places, help for every neighbor | 256–285 | 485–543 |
+| Six of ten places, help for one neighbor | 261–285 | 485–524 |
+
+- **A choice of places helps a little.** With ten places, taking the quickest first wins on 6 of 12 maps, and from the springs down ends with the most species. That is a first sign of two orders with different ends
+- **Fewer gifts do not help.** The turns stay the same, so a gift is not worth enough to fight over
+- **Help from a neighbor is no clear gain.** In today's map a place with help was done sooner 158 times, at the same turn 92 times, and later 134 times. Animals that come early also eat early
+
+**What would make a real choice**: not more places or scarcer gifts first, but gifts that change what a place can do, such as a species that comes only from one neighbor. That is [task 89](tasks.md#89-places-that-need-a-neighbor). Then run this again.
+
+**Limits.** A gift for each finished chapter was not tried: no place has more neighbors than it has chapters, so every neighbor would get one. The ten places are the six of today and second copies of four of them. Which places are closed at the start is left out. The player does not plan for what a neighbor needs.
 
 ## Matched deals
 

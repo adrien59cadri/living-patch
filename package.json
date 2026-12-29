@@ -15,6 +15,7 @@
     "audit:refresh": "UPDATE_FIXED_GAMES=1 npm --prefix app test -- fixedGames.test.ts",
     "audit:simulation": "tsx app/sim/audit/run.ts",
     "audit:ways": "tsx app/sim/audit/ways.ts",
+    "audit:trails": "tsx app/sim/audit/trails.ts",
     "audit:probes": "tsx app/sim/audit/probes.ts",
     "build:dataset": "node build-dataset.js",
     "build": "npm run build:dataset && cd app && npm run build",
