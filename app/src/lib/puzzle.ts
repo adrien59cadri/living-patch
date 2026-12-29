@@ -84,7 +84,7 @@ export const starsFor = (goal: Goal, total: number) => goal.stars.filter(needed 
 const MIN_BEST = 60;
 const MAX_CASUAL_SHARE = 0.45;
 const CASUAL_GAMES = 8;
-const PUZZLE_TRIES = 24;
+export const PUZZLE_TRIES = 24;
 
 /** The average score of someone who adds whatever fits and never looks after the land. */
 function casualScore(board: Board): number {
@@ -101,22 +101,45 @@ function casualScore(board: Board): number {
   return sum / CASUAL_GAMES;
 }
 
+/** One deal of a seed, and what can be reached with it. The board follows from the number at once, so a worker can try it */
+export interface Found { deal: number; goal: Goal; isGood: boolean }
+type Asked = [allSpecies: Species[], allSymbiosis: Symbiosis[], rules: DeckRules, seed: string];
+
+const dealOf = ([allSpecies, allSymbiosis, rules, seed]: Asked, deal: number) => buildBoard(allSpecies, allSymbiosis, rules, deal === 0 ? seed : `${seed}/${deal}`);
+
+export function tryDeal(asked: Asked, deal: number): Found | null {
+  const board = dealOf(asked, deal);
+  if (!board) return null;
+  const goal = goalFor(board);
+  // The wish has to go together with a good score
+  return { deal, goal, isGood: !!goal.end.wished && goal.best >= MIN_BEST && casualScore(board) <= goal.best * MAX_CASUAL_SHARE };
+}
+
 /**
- * The puzzle for a seed. Some deals are thin or play themselves, so deal again until good choices
- * pay off. Settles for the deal with the highest best score when the enabled data can't do better.
+ * The deal to play. Some are thin or play themselves, so it is the first where good choices pay off, or the one with
+ * the highest best score when the enabled data can't do better. `undefined` while a deal that counts is not tried yet
  */
-export function buildPuzzle(allSpecies: Species[], allSymbiosis: Symbiosis[], rules: DeckRules, seed: string): Puzzle | null {
+export function pickDeal(tried: (Found | null | undefined)[]): Found | null | undefined {
+  // Without a better deal, one where the wish can come true still goes first
   const rank = ({ best, end }: Goal) => best + (end.wished ? 1000 : 0);
-  let fallback: Puzzle | null = null;
+  let fallback: Found | null = null;
   for (let deal = 0; deal < PUZZLE_TRIES; deal++) {
-    const board = buildBoard(allSpecies, allSymbiosis, rules, deal === 0 ? seed : `${seed}/${deal}`);
-    if (!board) return null;
-    const puzzle = { board: { ...board, seed }, goal: goalFor(board) };
-    // The wish has to go together with a good score
-    const { best, end } = puzzle.goal;
-    if (end.wished && best >= MIN_BEST && casualScore(board) <= best * MAX_CASUAL_SHARE) return puzzle;
-    // Without a better deal, one where the wish can come true still goes first
-    if (!fallback || rank(puzzle.goal) > rank(fallback.goal)) fallback = puzzle;
+    const found = tried[deal];
+    if (!found || found.isGood) return found;
+    if (!fallback || rank(found.goal) > rank(fallback.goal)) fallback = found;
   }
   return fallback;
+}
+
+/** The puzzle of a deal already found. Trying deals takes seconds, this does not */
+export function puzzleOf(asked: Asked, found: Found | null): Puzzle | null {
+  const board = found && dealOf(asked, found.deal);
+  return board && { board: { ...board, seed: asked[3] }, goal: found.goal };
+}
+
+export function buildPuzzle(...asked: Asked): Puzzle | null {
+  const tried: (Found | null)[] = [];
+  let picked;
+  while ((picked = pickDeal(tried)) === undefined) tried.push(tryDeal(asked, tried.length));
+  return puzzleOf(asked, picked);
 }

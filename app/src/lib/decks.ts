@@ -55,10 +55,12 @@ export function wildGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[
   return board && { ...board, rules, animalsCome: true, ...(deck.id === 'beaver_pond' && seed.endsWith(VALLEY) && { valleyTrial: true }) };
 }
 
+/** What the search for a daily patch needs. Each deck keeps its own games and best scores for the same day */
+export const puzzleParts = (deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string): Parameters<typeof buildPuzzle> =>
+  [speciesIn(deck, species), linksIn(deck, symbiosis), deck, deck.id === FIRST_DECK ? seed : `${seed}@${deck.id}`];
+
 export function puzzleIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string): Puzzle | null {
-  // Each deck keeps its own games and best scores for the same day
-  if (deck.settlement) return null;
-  return buildPuzzle(speciesIn(deck, species), linksIn(deck, symbiosis), deck, deck.id === FIRST_DECK ? seed : `${seed}@${deck.id}`);
+  return deck.settlement ? null : buildPuzzle(...puzzleParts(deck, species, symbiosis, seed));
 }
 
 /** All possible providers in this place, before a particular game deals its cards. */
