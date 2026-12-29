@@ -308,11 +308,18 @@ export const RealPlaceSchema = z
   .object({ facts: listOf(TextSchema), links: listOf(z.object({ title: TextSchema, url: z.string().url() }).strict()) })
   .strict();
 
+/** How far the place sheet in docs/sheets is, and in a sentence or two what it found or still looks for */
+export const ResearchSchema = z
+  .object({ step: z.enum(['started', 'done']), says: TextSchema, sheet: z.string().url().optional() })
+  .strict()
+  .refine(r => r.step !== 'done' || !!r.sheet, { message: 'Link the finished place sheet', path: ['sheet'] });
+
 /** A place to play: which species of a guide take part, and what can go wrong. The rules themselves are in the app. */
 export const DeckSchema = z
   .object({
     state: z.enum(['published', 'development']),
     missing: TextSchema.optional(),
+    research: ResearchSchema.optional(),
     id: z.string().regex(PACK_ID_PATTERN),
     name: TextSchema,
     /** Where that is, for people who don't know it: "near Philadelphia" */
@@ -430,7 +437,7 @@ export const CampaignSchema = z
 
 /** A place that is not a game yet: being made, or only an idea. `about` says what the player would do there */
 export const PlannedPlaceSchema = z
-  .object({ name: TextSchema, icon: z.string().min(1), region: RegionSchema, map_spot: z.tuple([z.number().int().nonnegative(), z.number().int().nonnegative()]), state: z.literal('idea'), about: TextSchema, real: RealPlaceSchema.optional() })
+  .object({ name: TextSchema, icon: z.string().min(1), region: RegionSchema, map_spot: z.tuple([z.number().int().nonnegative(), z.number().int().nonnegative()]), state: z.literal('idea'), about: TextSchema, real: RealPlaceSchema.optional(), research: ResearchSchema.optional() })
   .strict();
 
 export const PackMetadataSchema = z
@@ -479,6 +486,7 @@ export type Deck = z.infer<typeof DeckSchema>;
 export type Path = z.infer<typeof PathSchema>;
 export type Campaign = z.infer<typeof CampaignSchema>;
 export type PlannedPlace = z.infer<typeof PlannedPlaceSchema>;
+export type Research = z.infer<typeof ResearchSchema>;
 export type Line = z.infer<typeof LineSchema>;
 export type PackMetadata = z.infer<typeof PackMetadataSchema>;
 export type Pack = z.infer<typeof PackSchema>;

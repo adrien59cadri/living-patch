@@ -2547,6 +2547,11 @@
             "url": "https://tyler.temple.edu/sites/tyler/files/p/PPCreek_ExecSum.pdf"
           }
         ]
+      },
+      "research": {
+        "step": "done",
+        "says": "The creek works as it is. Work on its banks is planned in real life, but nobody has measured a result yet.",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#pennypack-the-creek"
       }
     },
     {
@@ -2726,7 +2731,12 @@
           "what": "chapter_2",
           "about": "A pond holds water back when it storms. That this opens the marsh is a rule of the game."
         }
-      ]
+      ],
+      "research": {
+        "step": "done",
+        "says": "Works as it is. Planned work there is not a proven success yet.",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#tinicum-marsh"
+      }
     },
     {
       "id": "beaver_pond",
@@ -2989,6 +2999,11 @@
             "url": "https://news.maryland.gov/dnr/2021/01/01/leave-it-to-beavers-keystone-species-provides-nature-based-restoration"
           }
         ]
+      },
+      "research": {
+        "step": "done",
+        "says": "Works as it is. We found no record of animals that travel between this pond and the creek.",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#beaver-pond"
       }
     },
     {
@@ -3180,6 +3195,11 @@
             "url": "https://www.pa.gov/agencies/pgc/habitat-management/landowner-assistance/improving-habitat-for-wildlife/mowing-and-wildlife"
           }
         ]
+      },
+      "research": {
+        "step": "done",
+        "says": "Works as it is. A real comparison of mowing nearby has no results yet.",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#meadow"
       }
     },
     {
@@ -3471,7 +3491,12 @@
           "what": "shared_nursery",
           "about": "Young plants raised by the creek can go into the shade of the wood. That this opens it is a rule of the game."
         }
-      ]
+      ],
+      "research": {
+        "step": "done",
+        "says": "Works as it is, as a made-up place. We found no record of animals that travel between it and Pennypack.",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#backyard-wood"
+      }
     }
   ],
   "paths": [
@@ -3899,6 +3924,11 @@
             "url": "https://water.phila.gov/blog/mussel-hatchery-returns-to-fairmount-water-works/"
           }
         ]
+      },
+      "research": {
+        "step": "done",
+        "says": "Not ready. Still to find: which local fish carry the young mussels, and counts of young mussels.",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#mussel-river"
       }
     },
     {
@@ -3921,6 +3951,11 @@
             "url": "https://www.pa.gov/agencies/fishandboat/conservation/conservation-at-work/reconnecting-dilldown-creek-dec-2024.html"
           }
         ]
+      },
+      "research": {
+        "step": "done",
+        "says": "A strong candidate, with a real stream and a dam that was taken out. Still to find: counts of fish after that work.",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#mountain-brook"
       }
     },
     {
@@ -3969,6 +4004,87 @@
             "url": "https://www.nj.gov/pinelands/reserve/"
           }
         ]
+      }
+    },
+    {
+      "name": "After the dam broke",
+      "icon": "🌾",
+      "region": "northeast_pa",
+      "map_spot": [
+        0,
+        4
+      ],
+      "state": "idea",
+      "about": "Wet ground where a beaver pond drained. Bring the water back, or let it grow up? Today this is one of the ways the Beaver pond can begin.",
+      "real": {
+        "facts": [
+          "In Colorado, willow and aspen seedlings came up on the bare mud after a beaver dam broke."
+        ],
+        "links": [
+          {
+            "title": "USGS: beavers and the valley floor",
+            "url": "https://pubs.usgs.gov/publication/70036703"
+          }
+        ]
+      },
+      "research": {
+        "step": "done",
+        "says": "Weak as a place of its own: we found no second real site, and no wildlife that only lives there. It may stay a way to begin the Beaver pond.",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#after-the-dam-broke"
+      }
+    },
+    {
+      "name": "Overgrown field",
+      "icon": "🌿",
+      "region": "northeast_pa",
+      "map_spot": [
+        1,
+        4
+      ],
+      "state": "idea",
+      "about": "Shrubs have moved into a field. Open it again, or help the wood along? Today this is one of the ways the Meadow can begin.",
+      "real": {
+        "facts": [
+          "In the Pennypack Preserve, planted trees needed at least 25 years of care."
+        ],
+        "links": [
+          {
+            "title": "Two decades of planting in the Pennypack Preserve",
+            "url": "https://er.uwpress.org/content/30/1/59"
+          }
+        ]
+      },
+      "research": {
+        "step": "done",
+        "says": "Weak as a place of its own: the choice differs from the Meadow, but we lack a list of what lives in such a thicket and a second real site.",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#overgrown-field"
+      }
+    },
+    {
+      "name": "Woods of the Pennypack",
+      "icon": "🦌",
+      "region": "northeast_pa",
+      "map_spot": [
+        2,
+        4
+      ],
+      "state": "idea",
+      "about": "Old woods with too many deer. Deal with the deer first, or plant first? Today this is one of the ways Pennypack can begin.",
+      "real": {
+        "facts": [
+          "In the Pennypack Preserve, planted trees needed at least 25 years of care."
+        ],
+        "links": [
+          {
+            "title": "Two decades of planting in the Pennypack Preserve",
+            "url": "https://er.uwpress.org/content/30/1/59"
+          }
+        ]
+      },
+      "research": {
+        "step": "done",
+        "says": "A good contrast to the shaded Backyard wood. Still to find: a species list for these woods.",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#pennypack-the-woods"
       }
     }
   ]
