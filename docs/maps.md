@@ -69,15 +69,15 @@ An idea of the player (December 2026): **draw each map around one river**, from 
 | Hudson and New York Harbor | Oyster reef, clam bay, brackish marsh | The Pine Barrens leave this map |
 | Pine Barrens | A site on Rancocas Creek, or one on the coast side | The creek is the only large watershed there that [runs west into the Delaware](https://pinelandsalliance.org/?p=93). A site on it could join the first map |
 | Élorn | Élorn valley | One place so far. It needs more reaches |
-| Loire | Loire and Cher, Sologne, Tronçais | Same as the draft below |
-| Rhône | Écrins, Vercors, Chartreuse, then the **Camargue** | The mountains get a river and a sea |
+| Loire | Loire and Cher; Sologne and Tronçais to check | The Beaugency analogue is on the Loire. The selected pond and forest drainage need sources; see [inland sheets](sheets/france-inland.md) |
+| Rhône | Écrins, Vercors, Chartreuse, then the **Camargue**, to check | The selected mountain sites' drainage needs sources; a shared basin alone would not prove animal travel |
 | Leyre | Les Landes (Sore), then Arcachon | Sore lies on the Petite Leyre, and the Leyre [ends in the bay](https://en.wikipedia.org/wiki/Eyre_(river)). Two places that are really joined |
 | Adour | Marshes of the Adour | One place so far |
 | Small Basque rivers | Basque Country | Its rivers [reach the sea by themselves](https://www.gesteau.fr/sites/default/files/gesteau/content_files/document/pagd-sage-cotiers_basques_v8.pdf), between the Adour and the Bidassoa |
 | Savannah | To be found upstream, then **Tybee Island** at its mouth | A new region, with no species list yet |
 | Klamath | Five reaches | As in the draft below |
 
-Rows without a link are common geography, not checked against a source yet. For Tronçais, Chartreuse and Écrins a first search found no clear answer. A place that no river joins, such as spoil heaps, can lie beside the map or stay out.
+Rows without a link are common geography, not checked against a source yet. For the selected Tronçais, Chartreuse and Écrins sites, drainage was not found in the sources checked in the inland sheets. A place that no river joins, such as spoil heaps, can lie beside the map or stay out.
 
 ## 1. From the mountains to the marsh
 
