@@ -93,7 +93,7 @@ The player's decision (December 2026): **each map is one river that a person can
 - The spoil heaps of Nord–Pas-de-Calais join the map of the river that drains them, or stay a single patch
 - Some maps will stay small ideas. **Finish one map before the next**, research and building (the player, December 2026): Pennypack Creek, the Delaware at Philadelphia, then the [Élorn](#élorn-and-the-bay-of-brest), which has a playable place, a removed weir and a fish counter
 - A saved game belongs to its place, not to its map, so places can move to another map without losing a game. [Task 74](tasks.md#74-the-world-map-as-the-campaign) checks this
-- What each map still lacks is a small task of its own: [107](tasks.md#107-place-sheet-the-mouth-of-the-pennypack) to [114](tasks.md#114-the-guiers-mort-before-and-after)
+- What each map still lacks is a small task of its own, from [109](tasks.md#109-one-waterfront-for-the-delaware) to [114](tasks.md#114-the-guiers-mort-before-and-after)
 
 ### Pennypack Creek: from the preserve to the mouth
 
