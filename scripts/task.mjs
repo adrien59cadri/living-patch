@@ -1,0 +1,41 @@
+// `npm run task -- done <number> <pull request> "<short name>"` moves a finished task to the Done line of docs/tasks.md.
+// `npm run task -- next` gives the next free number.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+
+const FILE = 'docs/tasks.md';
+
+/** One more than the highest number in the table and among the tasks that are done */
+export function nextNumber(text) {
+  const done = /^\*\*Done:\*\* (.*)$/m.exec(text)?.[1] ?? '';
+  const numbers = [...text.matchAll(/^\| (\d+) \|/gm), ...done.matchAll(/(?:^|, )(\d+) /g)].map(([, n]) => Number(n));
+  return Math.max(...numbers) + 1;
+}
+
+/** Takes out the row and the section, adds to the Done line, and opens each task that waited for this one alone. */
+export function finish(text, number, pull, name) {
+  const row = new RegExp(`^\\| ${number} \\|.*\\n`, 'm');
+  const section = new RegExp(`^## ${number}\\. [^]*?(?=^## |(?![^]))`, 'm');
+  if (!row.test(text) || !section.test(text)) throw new Error(`Task ${number} needs a row and a section in ${FILE}`);
+  if (!text.includes('\n**Done:** ')) throw new Error(`${FILE} has no Done line`);
+  const link = `[#${pull}](https://github.com/adrien59cadri/living-patch/pull/${pull})`;
+  return text
+    .replace(row, '')
+    .replace(section, '')
+    .replace('\n**Done:** ', () => `\n**Done:** ${number} ${name} (${link}), `)
+    .replace(new RegExp(`^(\\| \\d+ \\|.*\\| )After ${number} \\|$`, 'gm'), '$1Open |')
+    .trimEnd() + '\n';
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [command, number, pull, name] = process.argv.slice(2);
+  const text = readFileSync(FILE, 'utf8');
+  if (command === 'next') console.log(nextNumber(text));
+  else if (command === 'done' && /^\d+$/.test(number) && /^\d+$/.test(pull) && name) {
+    writeFileSync(FILE, finish(text, number, pull, name));
+    console.log(`Task ${number} is done. Other pages may link to its section: run npm run check:docs`);
+  } else {
+    console.error('Use: npm run task -- next, or npm run task -- done <number> <pull request> "<short name>"');
+    process.exitCode = 1;
+  }
+}

@@ -17,5 +17,7 @@ export default defineConfig({
     ],
     // Some tests play months of games, which takes twice as long on a slow machine
     testTimeout: 30000,
+    // One core stays idle otherwise, and the games need them all
+    maxWorkers: '100%',
   },
 });

@@ -49,6 +49,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 103 | [Show the river maps in the app](#103-show-the-river-maps-in-the-app) | App | Large | After 74 and 100 |
 | 104 | [Under the sea: kelp, urchins and otters](#104-under-the-sea-kelp-urchins-and-otters) | Research | Medium | After 66 |
 | 105 | [Daily patches with a goal](#105-daily-patches-with-a-goal) | Design, then game | Medium | Open |
+| 106 | [Open a daily patch at once](#106-open-a-daily-patch-at-once) | App | Medium | Open |
 | 67 | [Bird facts from Cornell's guide](#67-bird-facts-from-cornells-guide) | Script, skill | Medium | Needs Cornell's terms |
 | 54 | [Effort that can't be hoarded](#54-effort-that-cant-be-hoarded) | Rules | Medium | Waits for the player |
 | 55 | [A map with real choices](#55-a-map-with-real-choices) | Design | Medium | Waits for the player |
@@ -476,18 +477,15 @@ So few species stand out, and they are the right ones. Only about a third of the
 
 ## 97. Automate what we repeat
 
-**Goal.** From the player: what we do often becomes a script when it is the same each time, or a skill when it takes judgment. The [sheet review](../.claude/skills/sheet-review/SKILL.md) came first. In this order, one pull request each:
+**Goal.** From the player: what we do often becomes a script when it is the same each time, or a skill when it takes judgment. The [sheet review](../.claude/skills/sheet-review/SKILL.md) came first. The faster `npm run check`, `npm run task` and `npm run ship` are done. Left, one pull request each:
 
 | | What we repeat | Becomes |
 |---|---|---|
-| a | All checks before a pull request, one after another, with long output | `npm run check` runs what it can side by side, and prints one line for each part. Only a failed part shows its output |
 | b | Compare every saved game with `main` after a change to the rules | `npm run parity`: makes the copy of `main`, plays the deals of every place with [parity.ts](../app/sim/audit/parity.ts), and cleans up |
 | c | A picture of a page on a phone | `npm run picture -- <address> <file>`, with places open or a game loaded |
-| d | Mark a task done: its row, its section, the Done line, tasks that waited for it | `npm run task -- done <number> <pull request>`, and `task -- next` for the next free number |
 | e | Add a place to the map: deck, start, features, what opens it, links, story, tests, pages | A skill `new-place`, written from the pull requests of Upper Pennypack and the reef. The [map design](../.claude/skills/map-design/SKILL.md) skill keeps the research side |
-| f | Wait for the checks of a pull request, merge that exact commit, bring the branch up to date | `npm run ship -- <pull request>`. For the reviewer only |
 
-**Watch out**: every check still runs, and a failure still fails. Do not add a second way to do what a command already does. Skills stay within the limits of `check:instructions`.
+**Watch out**: a failure still fails. Do not add a second way to do what a command already does. Skills stay within the limits of `check:instructions`.
 
 **Done when** each has a small test or was used once in its own pull request, and [implementation notes](implementation.md) name the new commands.
 
@@ -529,7 +527,7 @@ So few species stand out, and they are the right ones. Only about a third of the
 **Goal.** The player's decision: [one map for each river](maps.md#one-map-one-watershed), as big as Pennypack Creek or a bay. Find out which river drains each place, and what each map still lacks. **Research only.**
 
 **Do, one map after another, each in its own pull request**
-1. **Pennypack and the Delaware**: check the draft. Which places does each keep? What is at the mouth of the Pennypack?
+1. **The Delaware**: check the draft, as for [Pennypack](maps.md#pennypack-creek-from-the-preserve-to-the-mouth), which is done
 2. **Leyre and Arcachon Bay**, then **Élorn and the bay of Brest**: list the places from the springs to the sea. Look for real sites where someone restored something. Say which of the two makes the better map
 3. **New York Harbor**: a tidal marsh of the Hudson, and a street that drains to the harbor
 4. **The rest of France**: which river drains Tronçais, Étang de Beaumont, the forest of the Grande Chartreuse, Lac Labarre, Die's forest and Pinchonvalles? Which one valley is the best start in the mountains?
@@ -596,3 +594,16 @@ Each river is a map of its own ([rule](maps.md#one-map-one-watershed)). Do not t
 2. **Then build** the ones that pass, in a second pull request. A day already under way stays as it was
 
 **Done when** `gameVariety.test.ts` covers each start and goal, and [How to play](../app/src/pages/HowToPlayPage.tsx) explains it in one or two sentences.
+
+## 106. Open a daily patch at once
+
+**Goal.** A daily patch takes 0.1 to 4 seconds to appear on a fast computer, and the page stands still meanwhile. The Backyard wood is slowest. The time goes into `goalFor` in [puzzle.ts](../app/src/lib/puzzle.ts), which plays thousands of games to set the scores for the stars, and deals again when a deal is too easy or too poor.
+
+**Do**
+- Measure it first in the browser, with a processor slowed four times, like a phone
+- Then the lightest that works: search in the background while the page says "Preparing today's patch", or keep the result for the day
+- Count how many deals the Backyard wood and the Élorn throw away, and why. If one check throws away most, say so. Do not change it without the player
+
+**Watch out**: every date must give the same deal, goal and stars as today. Prove it for 30 dates in each place.
+
+**Done when** the page answers within 0.2 seconds while it prepares, and the pull request shows both measurements.
