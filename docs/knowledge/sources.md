@@ -208,6 +208,7 @@ Grades are explained in the [README](README.md). **Read** says what we based it 
 | K221 | Tybee Island Marine Science Center, [sea turtle nesting](https://tybeemarinescience.org/sea-turtle-nesting-season-updates/) | Local monitoring and advice; relocation outcomes are not a controlled comparison | C | Full page |
 | K222 | USGS 2006, [Savannah refuge water and salinity](https://pubs.usgs.gov/publication/sir20065187) | Models refuge marsh conditions and places refuge upstream of harbor, not animal journeys to Tybee | B | Abstract |
 | K223 | Georgia DNR, [rare-species data](https://georgiawildlife.com/conservation/species-of-concern) | Rare-species portal and limitations of its records; not a complete site inventory | C | Full page |
+| K227 | Borough of Hatboro, [Pennypack managed meadow](https://myhatboro.org/pennypack-managed-meadow-information/) | Lawn converted to meadow in 2024, not a documented worn-out farm field | C | Project account |
 
 Wetland ratings of plants (`wetland_rating`) are the National Wetland Plant List's for the Eastern Mountains and Piedmont, read from [USDA PLANTS](https://plants.usda.gov/) in December 2026. 11 plants of the Eastern Pennsylvania guide have none.
 
