@@ -72,12 +72,15 @@ The player's decision (December 2026): **each map is one river that a person can
 
 | Map | Places we have, from the springs down | To look for | State |
 |---|---|---|---|
-| **Pennypack Creek** | Meadow, Worn-out farm field, Beaver pond, Upper Pennypack, Lower Pennypack. Backyard wood (invented) | The mouth on the Delaware | **Ready to be a map**: five to play |
+| **Pennypack Creek** | Meadow, Worn-out farm field, Beaver pond, Upper Pennypack, Lower Pennypack. Backyard wood (invented) | **The mouth on the Delaware**: a bank there held an old dump that leaked trash into the river. 175 feet of it were made firm with rock and native plants [[K168](knowledge/sources.md)] | **Ready to be a map**: five to play |
 | **The Delaware** | Mountain brook, Pine woods on Rancocas Creek, Mussel river (Schuylkill), Tinicum Marsh (Darby Creek), Second reef, Brackish marsh | Nothing. It has six | One to play |
 | **New York Harbor** | Oyster reef, and Clam bay on Long Island if bays may be neighbors | A tidal marsh of the Hudson, a street that drains to the harbor | One to play. The best home for pollution |
 | **Wading and Mullica** | Cedar swamp, Pine Barrens on the coast side | The bay at the mouth | Two researched |
 | **Élorn and the bay of Brest** | Élorn valley, and the hedge farm on the Mignonne | The dam and its lake, the salmon's spawning beds, the river mouth, the bay | One to play |
 | **Leyre and Arcachon Bay** | Sore, then Graveyron | The wooded river between them, the delta, the bay | Two researched, **really joined by water** |
+| **Bay of Mont-Saint-Michel** | None yet | The Sélune above its two former dams, the Sée and the Couesnon, the salt meadows, the sandbanks with the seals. [First facts](#three-french-coasts-to-look-at) | Idea of the player, **and the best evidence so far** |
+| **Marais poitevin** | None yet | The Sèvre niortaise, wet meadows, the mudflats of the bay | Idea of the player |
+| **Rance** | None yet | The river, the basin behind the tidal power station, the mouth | Idea of the player |
 | **Adour** | Marsh of Saint-Vincent-de-Paul | Upstream, and the mouth | One researched |
 | **Small Basque rivers** | Rhune–Choldocogagna | A river valley, the mouth | One researched |
 | **Loire at Beaugency** | Sandbanks | Side arms, wet woods | One researched |
@@ -91,6 +94,22 @@ The player's decision (December 2026): **each map is one river that a person can
 - Some maps will stay small ideas. **Finish a few rivers** rather than start all of them: after Pennypack, the Delaware, then one of the Élorn and the Leyre
 - A saved game belongs to its place, not to its map, so places can move to another map without losing a game. [Task 74](tasks.md#74-the-world-map-as-the-campaign) checks this
 - [Task 100](tasks.md#100-fill-the-river-maps) checks which river drains each place and fills the maps
+
+### What joins places, on three levels
+
+The player's idea (December 2026): **places on one map are truly connected. The world map joins maps, by birds for example.** And a species is safe only when several places are healthy.
+
+| Level | What joins | Example | What the player learns |
+|---|---|---|---|
+| **A patch** | Who needs whom | A caterpillar and its plant | Life needs its food and shelter |
+| **A map** | Water, and animals that need more than one place | Salmon from the bay to the springs. A bear, a wolf pack | One good place is not enough for a large animal |
+| **The world** | Birds and fish that travel far | An eel, a wader that rests on two coasts | A species can lose its home in one country and vanish from another |
+
+- **A population is healthy when several of its places are.** One place may have a bad year, and animals from the others come back. The bay of Mont-Saint-Michel shows it twice: its salmon are [one population in several rivers](https://u3e.rennes.hub.inrae.fr/Media/dossier-de-presse-selune), and explorers from the neighbors came up the Sélune once its dams were gone (pp. 12–13). Its seals are known by their coats, and [the same ones are seen at other sites](https://montsaintmichel.gouv.fr/medias/2025-synthese-phoques-epmsm-8053.pdf)
+- **On the map**: a species of the map shows how many of its places are healthy, for example "Salmon: 2 of 4 rivers"
+- **On the world map**: a line for a journey, only when a source shows it. It explains first, and changes no game. A later step could let a healthy resting place bring more birds to the next
+- **Wolves in the Écrins, bears on the Klamath**: wolves have come back to the Écrins. For bears that eat salmon on the Klamath, a first search found no study
+- [Task 101](tasks.md#101-species-that-need-several-places) works this out
 
 ## 1. From the mountains to the marsh
 
@@ -158,6 +177,14 @@ Eleven places in [places in France](places-france.md), and the Camargue below. T
 | **The mountains** | Chartreuse, Vercors, Écrins | Animals that move up and down, and vultures | Dead wood, a young forest without holes, a short summer |
 
 **The Camargue** (idea of the player) would end the Rhône. Since 2011 the old salt ponds of Salin-de-Giraud are no longer pumped full of seawater, and the wall along the sea is left to give way. Salt marsh and water plants came back, while some neighbors struggled to accept it ([Climate-ADAPT](https://climate-adapt.eea.europa.eu/en/metadata/case-studies/adaptive-restoration-of-the-former-saltworks-in-camargue-southern-france)). The question it asks: hold the line, or let the sea in?
+
+### Three French coasts to look at
+
+Ideas of the player (December 2026), with what a first search found. No sheets yet: [task 102](tasks.md#102-place-sheets-three-french-coasts).
+
+- **Bay of Mont-Saint-Michel, and the Sélune.** Two dams came out, in 2019–2020 and 2022–2023. Before, 200 to 700 adult salmon a year were counted below them. In 2023 a few young salmon, born there, were found above ([press file of the science program](https://u3e.rennes.hub.inrae.fr/Media/dossier-de-presse-selune), p. 12). **Seals: yes.** 118 harbor seals and 15 gray seals were told apart in 2025, with 23 births, and they rest along the channels of the Couesnon, the Sée and the Sélune ([count of 2025](https://montsaintmichel.gouv.fr/medias/2025-synthese-phoques-epmsm-8053.pdf)). Three rivers, one bay, a dam removal with results: **a map that explains itself**
+- **Marais poitevin.** A drained marsh and wet meadows, with the bay of Aiguillon at its end. Many birds rest there on their way, so it suits the world map. The choice could be how long to keep water on the meadows. Numbers still to be checked
+- **Rance.** A tidal power station has closed the mouth since the 1960s, and mud gathers behind it ([Tethys](https://tethys.pnnl.gov/project-sites/la-rance-tidal-barrage)). The dam stays, so the choice is how to let the tide through. It lies close to Mont-Saint-Michel, but it is a river of its own
 
 Nord–Pas-de-Calais stands alone. Its bare spoil heaps are the best place to show **bare ground becoming a meadow**, which no other place does.
 
