@@ -64,6 +64,27 @@ A grade is about how a claim was measured, not how well known the organisation i
 - **Agree**: taking a dam out helps more than a way past it. Eels rose far above a dam once it was gone [K41]. On another river fewer than 40 a year climbed a ladder until the dam below came out, then 36,683 did in 2022 [K83].
 - **Gravel and mud**: nests rose from 0 to between 700 and 1,100 a year after gravel was added [K84]. Mud in it can harm trout eggs [K85]. So clean banks come before new gravel.
 
+### Changing land: checked passages
+
+These are observations, not game-turn lengths. The [land types table](../land-types.md) identifies what remains unmeasured.
+
+- A [50-year New Jersey old-field study](https://archive.sebs.rutgers.edu/wp-content/uploads/li-2016-1.pdf#page=3) [K98] records “annual and perennial herbaceous species” before shrubs and young woods. Its 480 plots diverged in composition within fields, so no single path or timing fits every patch.
+- Pennsylvania's [beaver account](https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/beaver) [K89] says flooding “kills the trees within a few years.” It gives no pond-specific count or comparison.
+- In [Colorado](https://pubs.usgs.gov/publication/70036703) [K90], after a dam broke, “Many willow and some aspen seedlings established in the more heavily disturbed areas”. The proposed later willow carr is a hypothesis, not an observed mature thicket.
+- A [Cape Cod study](https://pubs.usgs.gov/publication/70231823) [K91] says impoundment and freshening “cause vegetation shifts like invasion by Phragmites”. It does not measure invasion speed. USGS [distinguishes the native and introduced strains](https://www.usgs.gov/programs/biological-threats-and-invasive-species-research-program/science/invasive-plants-we-study) [K97]: the latter “aggressively displaces the native strain”.
+- On [Virginia barrier islands](https://pmc.ncbi.nlm.nih.gov/articles/PMC11102538/) [K92], “Additional dune plots on Metompkin remained above high tide but transitioned to open beach.” At [Island Beach, New Jersey](https://www.osti.gov/biblio/2425820) [K93], “Habitat persistence and conversion varied in the 63 years.” The two snapshots do not date the individual conversions.
+- At a [UK blanket bog](https://nora.nerc.ac.uk/id/eprint/515666/) [K94], “No changes in aeration depth or vegetation parameters were detected” with one stated bryophyte exception. The 1-, 4- and 5-year comparisons do not establish longer-term recovery.
+- After [prescribed fire in New Jersey](https://research.fs.usda.gov/treesearch/48396) [K95], “Canopy and understory foliage averaged 85% of preburn periods” in the following growing season. Combined foliage is not a measure of each species.
+- In [Oregon](https://pubs.usgs.gov/publication/sir20255039C/full) [K96], “The volume and mass of sediment deposited in a large pond along the Fanno Creek study reach were also estimated.” Sediment storage is not evidence that the pond filled into a marsh.
+- At [Polish beaver ponds](https://sylwan-journal.pl/apex/f?p=sylwan:10:::NO::P10_NAZWA_PLIKU,P10_ARTYKUL,P10_ZESZYT_NEW:22569781544234577/2024_06_397au.pdf,2024009,2024_6) [K99], “74% of the seedlings and saplings were observed on dead wood.” The estimate of 10–15 years is for initiating regeneration after pond creation, not for mature forest after drainage.
+- In [Connecticut hemlock stands](https://harvardforest1.fas.harvard.edu/exist/apps/datasets/showData.html?id=hf021) [K100], “Canopy gaps created by HWA damage significantly increased the amount of light reaching the forest floor”. Mortality varied across stands; the account does not say when the gaps closed.
+- In [Pennsylvania clearcuts](https://research.fs.usda.gov/download/treesearch/47325.pdf#page=2) [K101], “a dense, continuous layer of woody shrubs covered >50 percent of the ground surface, on average.” This describes unfenced plots 45 growing seasons after cutting, not all forest gaps.
+- In a [Missouri cutting experiment](https://research.fs.usda.gov/treesearch/47711) [K102], bird responses differed: “Densities of Acadian flycatcher and ovenbird remained lower in clearcut stands than no-harvest stands 13 years post-treatment.” Other species initially increased.
+- At [Blackwater River, Maryland](https://www.usgs.gov/publications/spatio-temporal-development-vegetation-die-a-submerging-coastal-marsh) [K103], “die-off begins with conversion of marsh vegetation into bare open water pools”. The aerial record covers 1938–2010; it does not give the lifetime of an individual pool.
+- A [USGS overview](https://www.usgs.gov/centers/chesapeake-bay-activities/science/prioritizing-marsh-restoration-needs-throughout) [K104] attributes Blackwater marsh loss to “sediment deficits, vertical land movement, and sea-level rise.” Its future Chesapeake estimates are model projections.
+- In [eastern old-growth forests](https://agris.fao.org/search/en/records/65df4287b766d82b1800ebac) [K105], “old gap area closed at a similar rate primarily by sapling height growth.” The preceding sentence gives new gap formation as 1% of total land area per year; neither figure is the closure time of one gap.
+- In [New York old fields](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0091155) [K106], deer browsing produced “reduced recruitment of woody species” compared with paired fenced plots. This study does not time the formation of a closed canopy.
+
 ## Does the game agree?
 
 | In the game or data | Verdict |

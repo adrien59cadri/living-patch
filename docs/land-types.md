@@ -47,11 +47,11 @@ Two overlaps to settle: `Meadow` is a step in two ladders, and `Young woods` com
 
 | From → to | What does it | Rule | Source |
 |---|---|---|---|
-| Bare → meadow | Seeds in the soil, sowing | No | Needed |
-| Meadow → shrubs → thicket → young woods | Time, when nobody mows. Voles and deer slow it | Yes, deer left out | [Game Commission](https://www.pa.gov/agencies/pgc/habitat-management/landowner-assistance/improving-habitat-for-wildlife/mowing-and-wildlife), [voles](https://doi.org/10.2307/1939937), [deer](https://doi.org/10.1371/journal.pone.0091155) |
-| Young woods → shady woods | Crowns close | **Missing link** | Needed, with years |
-| Sunny gaps → dappled → deep shade | Crowns close over a gap | Yes | Needed for the speed |
-| Wet meadow → wet thicket → wet woods | Time, after a pond has drained | No | [Alabama pond](https://twe.as.ua.edu/?p=15): rushes, then alder. [Nature, 1999](https://ideas.repec.org/a/nat/nature/v400y1999i6745d10.1038_23151.html), abstract: a forest "can take up to 70 years" |
+| Bare → meadow | Seeds in the soil, sowing | No | In ten abandoned New Jersey fields, annual and perennial herbs preceded shrubs and young forest [K98]. Time to a meadow, what hastens it and a failed establishment: not found in the New Jersey old-field study |
+| Meadow → shrubs → thicket → young woods | Time, when nobody mows. Deer can slow it | Yes, deer left out | [Game Commission](https://www.pa.gov/agencies/pgc/habitat-management/landowner-assistance/improving-habitat-for-wildlife/mowing-and-wildlife). Ten fields became young woods over a 50-year study [K98], but it gives no separate duration for each step. In New York old fields, browsing reduced woody recruitment compared with fenced plots [K106] |
+| Young woods → shady woods | Crowns close | **Missing link** | In New Jersey old fields, young forest followed herbs and shrubs over a 50-year study [K98]; that is not a measured time to canopy closure. After a Pennsylvania clearcut, fenced plots regenerated trees but unfenced plots remained shrub-covered after 45 growing seasons [K101]. Closure time, light and species gains and losses during closure: not found in these studies |
+| Sunny gaps → dappled → deep shade | Crowns close over a gap | Yes | In eastern old-growth forests, old gap area closed at about 1% of total land area per year, mainly by sapling growth [K105]; this is an area-wide rate, not the lifetime of a gap. In Pennsylvania clearcuts, browsing and shrubs were associated with failure of tree regeneration after 45 growing seasons [K101], not a measurement of small-gap closure. Time to close an individual gap: not found in these studies |
+| Wet meadow → wet thicket → wet woods | Less flooding after a pond drains; woody plants establish | No | A Colorado dam breach left a meadow with willow and aspen seedlings, not yet a thicket [K90]. At 11 Polish Eurasian-beaver ponds, alder dominated woody regeneration and dead wood provided establishment sites; the authors estimate at least 10–15 years to initiate a new stand [K99]. That is time since pond creation, **not** since drainage or time to mature wet woods. A northeastern measured pond-to-woods sequence, its duration and a failed succession: not found in the beaver-wetland studies searched |
 
 ### Less stands
 
@@ -61,26 +61,37 @@ Two overlaps to settle: `Meadow` is a step in two ladders, and `Young woods` com
 | Deep shade → dappled → gaps | Felling, girdling | Yes | [Gettysburg](https://research.fs.usda.gov/treesearch/12758) |
 | The same | Storms and old trees that fall | No | [Runkle 1982](https://agris.fao.org/search/en/records/65df4287b766d82b1800ebac), abstract: new gaps on about 1% of the land a year, in old forests of the east |
 | The same | Beavers that fell trees | No | [New York, 2024](https://doi.org/10.47761/sqli6534): more light, and more invasive plants |
-| The same | Disease that kills a kind of tree | Trees die, the light stays | Needed for the light |
-| Shady or young woods → thicket or meadow | Clearing most trees, fire | **Missing link** | Needed |
-| Meadow → lawn or bare | Mowing often, deer, building | No | Needed |
+| The same | Disease that kills a kind of tree | Trees die, the light stays | In eight Connecticut hemlock stands, adelgid damage opened the canopy and increased light; black birch established where hemlocks suffered moderate to severe mortality [K100]. Hemlock seedlings were scarce. The study does not give a time until shade returns |
+| Shady or young woods → thicket or meadow | Clearing most trees, fire | **Missing link** | In central Pennsylvania, clearcutting followed by browsing left unfenced plots shrub-covered after 45 growing seasons; fenced plots regenerated trees instead [K101]. In Missouri, clearcut plots had more indigo buntings and prairie warblers after 3–5 years, but fewer ovenbirds and Acadian flycatchers; some differences persisted 13 years [K102]. A measured conversion to maintained meadow and its duration: not found in the Pennsylvania and Missouri clearcut studies searched |
+| Meadow → lawn or bare | Mowing often, deer, building | No | A measured meadow-to-lawn or bare-ground conversion, its duration and species gains and losses: not found in the Pennsylvania mowing guide or meadow searches. The guide describes the reverse, lawn to meadow; it does not establish this transition |
 
 ### Wetter or drier
 
 | From → to | What does it | Rule | Source |
 |---|---|---|---|
 | Meadow → wet meadow → marsh → pond | Beavers, a dam, rain | At the Beaver pond | [Maryland](https://news.maryland.gov/dnr/2021/01/01/leave-it-to-beavers-keystone-species-provides-nature-based-restoration): dams make wetland |
-| Pond → marsh → wet meadow → meadow | A dam that breaks, an outlet, dry years | At the Beaver pond | [Game Commission](https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/beaver), [Alberta](https://doi.org/10.1016/j.biocon.2007.12.003) |
-| Woods → swamp → pond with dead trees | A dam floods a wood | No | Needed |
-| Pond → marsh | Mud and plants fill it over time | No | Needed |
+| Pond → marsh → wet meadow → meadow | A dam that breaks, an outlet, dry years | At the Beaver pond | [Game Commission](https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/beaver); a Colorado dam breach left a meadow [K90]. Timing of each step: not found in these sources |
+| Woods → swamp → pond with dead trees | A dam floods a wood | No | Pennsylvania's account says trees die within a few years and snags house cavity nesters [K89]. A Colorado flood drowned vegetation, then willow and aspen seedlings colonized after the dam broke [K90]. Separate timing, species changes and a counterexample for each step: not found in the Pennsylvania account and Colorado flood study |
+| Pond → marsh | Mud and plants fill it over time | No | An Oregon pond trapped sediment [K96], but this does not establish when or whether it became marsh. Pond-to-marsh timing, species changes and a counterexample: not found in the Oregon sediment study and wetland succession searches |
 
 ### Tide and salt
 
 | From → to | What does it | Rule | Source |
 |---|---|---|---|
-| Tidal marsh → open water | The sea rises faster than the marsh | No | [Delaware](https://dnrec.delaware.gov/watershed-stewardship/wetlands/marsh-migration/): ground that wetlands leave "becomes open water" |
-| Low dry land → tidal marsh | The marsh moves inland | No | The same page |
+| Tidal marsh → open water | Sea-level rise, subsidence and insufficient sediment | No | At Maryland's Blackwater River, aerial images from 1938–2010 show vegetation converting to pools which expand [K103]; USGS attributes loss there to sea-level rise, land movement and sediment deficits [K104]. The observation window is not a time for an individual marsh to disappear. Species gains and losses, timing per patch and a contrasting marsh: not found in these sources |
+| Low dry land → tidal marsh | The marsh moves inland | No | [Delaware](https://dnrec.delaware.gov/watershed-stewardship/wetlands/marsh-migration/) |
 | Bare bottom → oyster reef | Shell, then young oysters | Counts of oysters, no steps | [New York Harbor](knowledge/new-york-harbor.md) |
+| Marsh → reed-dominated marsh | Freshening after tidal exchange is restricted can favor *Phragmites* | No | Massachusetts [K91]. The native and introduced reeds are different [K97]. Time to spread, a counterexample and changes in other species: not found in the Cape Cod study abstract |
+
+### Other places to investigate
+
+These are not new game steps. Their evidence is not interchangeable with Pennsylvania's first map.
+
+| Change | Evidence and limits |
+|---|---|
+| Drained bog → rewetted bog | In a UK blanket bog, ditch blocking did not measurably change most vegetation measures after 1, 4 or 5 years [K94]. This is a setback, not a time to recover. Species gains and losses and a successful recovery: not found in the UK study abstract |
+| Beach → dunes; dunes → thicket or beach | On two Virginia barrier islands in 2020–22, sand accumulation differed by site and dune grass; some dunes on Metompkin became beach [K92]. At Island Beach, New Jersey, heath decreased and woody thicket increased between 1957 and 2020 [K93]. Neither comparison gives a universal transition time |
+| Pine woods → burned pine woods | In New Jersey, prescribed burns removed litter and understory; canopy and understory foliage averaged 85% of preburn levels the following growing season [K95]. This is not a recovery time for individual species. Gains, losses and a fire that did not go as planned: not found in the New Jersey prescribed-burn study abstract |
 
 ## Rules for the list
 1. **One name for one type**, on the map, in a game and in the text
