@@ -3,6 +3,7 @@ import type { Language, SetbackId } from '../../../pack-tools/lib/vocabulary';
 import { HEDGE_KINDS, LIVING_BANK } from './numbers';
 import type { Board } from './board';
 import type { SettingId } from './settings';
+import { mapLand } from './mapPlaces';
 import { profiles } from './waterBudget';
 
 /*
@@ -75,9 +76,9 @@ const featuresAt = (grounds: Ground[]) => FEATURES.filter(f => grounds.some(f.is
 export const featuresOfBoard = (board: Board): Feature[] =>
   featuresAt([{ land: board.setting.id, setbacks: (board.setbacks ?? [board.setback]).map(s => s.id), opens: opensOne(board.opens) }]);
 
-/** What a place can have, over all the kinds of land it is dealt on */
+/** What a place on the map can have, over all the kinds of land it is dealt on there */
 export const featuresOfPlace = (deck: Deck): Feature[] =>
-  featuresAt(deck.lands.map(({ land, setbacks, long_setbacks = [] }) => ({ land, setbacks: [...setbacks, ...long_setbacks], opens: opensOne(deck.opens) })));
+  featuresAt(deck.lands.filter(l => l.land === (mapLand(deck) ?? l.land)).map(({ land, setbacks, long_setbacks = [] }) => ({ land, setbacks: [...setbacks, ...long_setbacks], opens: opensOne(deck.opens) })));
 
 /** Every feature of some places together, each once */
 export const featuresOfMap = (decks: Deck[]): Feature[] => {

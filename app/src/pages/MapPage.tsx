@@ -15,6 +15,7 @@ import { Crumbs } from '../components/game/Crumbs';
 import { Research, ResearchCounts } from '../components/game/Research';
 import { researchLabel } from '../lib/research';
 import { Special } from '../components/game/Special';
+import { asPlace, mapLand } from '../lib/mapPlaces';
 import { featuresOfMap, featuresOfPlace } from '../lib/features';
 import type { Help } from '../lib/board';
 import { ACTION_STYLE } from '../components/game/actionStyle';
@@ -122,7 +123,7 @@ function Road({ what, isJoined, a, b, walkers }: { what: string; isJoined: boole
 
 /** Every place to play, drawn like a metro map. What is done in one opens others (opening.ts) */
 export default function MapPage({ legacy = false }: { legacy?: boolean }) {
-  const { species, symbiosis, decks, paths: drawn, lines: allLines, planned: allPlanned, speciesById } = usePlaces();
+  const { species, symbiosis, decks: dealt, paths: drawn, lines: allLines, planned: allPlanned, speciesById } = usePlaces();
   const { togglePack, loadingPackIds, enabledPackIds } = usePacksStore();
   const navigate = useNavigate();
   const { region: shown } = useParams();
@@ -149,10 +150,11 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
   const way = paths.find(p => p.between.join() === tapped) ?? null;
   const isBlocked = (path: Path) => !!path.opens && !opened.includes(path.opens.to);
   const patches = useMemo(() => {
-    return new Map(decks.map(deck => [deck.id, patchesOf(deck, { species, symbiosis }, readLong)]));
+    return new Map(dealt.map(deck => [deck.id, patchesOf(deck, { species, symbiosis }, readLong)]));
     // `cleared` is there to look again once the map is started over
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [decks, species, symbiosis, cleared]);
+  }, [dealt, species, symbiosis, cleared]);
+  const decks = useMemo(() => dealt.map(deck => patches.get(deck.id)![0]?.deck ?? asPlace(deck)), [dealt, patches]);
   // Keep the scores, also of patches from before there were achievements, and what only the whole map shows
   useEffect(() => {
     if (transferred.current) { transferred.current = false; return; }
@@ -196,7 +198,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
   const height = EDGE.y + EDGE.below + Math.max(...spots.map(([, row]) => row)) * ROW;
   const deckOf = (id: string) => decks.find(d => d.id === id)!;
   const color = (line: Line) => COLORS[lines.indexOf(line) % COLORS.length];
-  const iconOf = (deck: Deck) => (deck.lands.length > 1 ? '🌳' : settingById(deck.lands[0].land).icon);
+  const iconOf = (deck: Deck) => patches.get(deck.id)![0]?.board.setting.icon ?? settingById(mapLand(deck) ?? 'woods').icon;
   const names = (ids: string[]) => listed(ids.map(id => getCommonName(speciesById.get(id)?.common_name) || id), Infinity);
   const tracks = paths.filter(p => p.between.every(id => here.some(d => d.id === id)));
   // A river runs where fish can swim across, or could once a dam or pipe is out of the way
@@ -270,7 +272,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
   const isEmpty = isEmptyAt(place.id);
   /** Goes to the game there, keeping selected help with the new game. */
   const open = (id: string, help?: Help) => {
-    if (help) saveLong(`${id}/wild`, { seed: newSeed(undefined, false, worldLevel() ?? preferences.level) + trialMark(id, true, preferences), moves: [], rules: LONG_RULES, help: withRiver(help, id, drawn, opened, ladders) });
+    if (help) saveLong(`${id}/wild`, { seed: newSeed(deckOf(id).on_map?.start, false, worldLevel() ?? preferences.level) + trialMark(id, true, preferences), moves: [], rules: LONG_RULES, help: withRiver(help, id, drawn, opened, ladders) });
     navigate(`${patchPath(deckOf(id))}${query.get('trial') === 'betaSlow' ? '?trial=betaSlow' : ''}`);
   };
   const helpersOf = (deck: Deck) => connectedTo(deck.id, paths, decks).flatMap(({ deck: other, by }) => {

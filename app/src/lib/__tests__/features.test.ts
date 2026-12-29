@@ -13,8 +13,8 @@ describe('what is special about a place', () => {
   for (const deck of decks) it(`promises only what a game in ${deck.id} has`, () => {
     const promised = featuresOfPlace(deck).map(f => f.id);
     const seen = new Set<string>();
-    for (const seed of SEEDS) for (const deal of [longGameIn, wildGameIn]) {
-      const board = deal(deck, species, symbiosis, seed)!;
+    for (const seed of SEEDS) for (const deal of deck.on_map ? [wildGameIn] : [longGameIn, wildGameIn]) {
+      const board = deal(deck, species, symbiosis, seed + (deck.on_map ? `~${deck.on_map.start}` : ''))!;
       const state = startGame(board);
       const has = featuresOfBoard(board).map(f => f.id);
       has.forEach(id => seen.add(id));

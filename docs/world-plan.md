@@ -61,7 +61,7 @@ The woods and the creek both use the 271 species of Pennypack. A deck gets one n
 
 The app sees a normal deck, so no rule changes. The build refuses to borrow from a borrower or another region. A species added to Pennypack reaches both places, and could change old deals in both: take the [same care as today](implementation.md#changing-a-deal-or-rule).
 
-**One field for the start too:** `map_start: "flood"` on a deck. A new game on the map takes that start. The seed already holds it (`long-abc12~flood`), so saves and codes need nothing new. **Do not remove the other lands from Pennypack**: old seeds pick their land from that list.
+**One field for the start too, built:** `on_map` on a deck holds the name and the start on the map: Lower Pennypack, after a flood. The seed already holds the start (`long-abc12~flood`), so saves and codes need nothing new. **Do not remove the other lands from Pennypack**: old seeds pick their land from that list.
 
 ## 3. Help from all neighbors
 
@@ -188,7 +188,7 @@ Steps 1 to 4 need no new rules number.
 
 | | Step | Size | Saves | Touches |
 |---|---|---|---|---|
-| 1 | Pennypack on the map becomes Lower Pennypack: new games begin at the creek after a flood. Old ones show their land in the name | Small | Safe, the seed holds the start | `schema.ts`, base pack, `decks.ts`, `PlayPage.tsx`, map box |
+| 1, built | Pennypack on the map becomes Lower Pennypack: new games begin at the creek after a flood. Old ones show their land in the name | Small | Safe, the seed holds the start | `schema.ts`, base pack, `decks.ts`, `PlayPage.tsx`, map box |
 | 2 | Upper Pennypack as a place, with lines and what opens it. The two dropped spots leave the planned list | Medium | Safe, new ID | `bundle.ts`, dataset checks, base pack, map tests |
 | 3 | All neighbors help, one limit, no question | Medium | Safe, help is saved with the game | `patches.ts`, `board.ts`, `debugLog.ts`, new game, How to play |
 | 4 | Finished after chapter 4: a mark on the map, and the summary | Medium | Only read | `opening.ts`, map, end of chapter 4 |

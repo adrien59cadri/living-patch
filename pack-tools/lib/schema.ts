@@ -360,6 +360,8 @@ export const DeckSchema = z
     begins_with: z.object({ species: z.array(TaxonId).min(1), weeds: z.array(TaxonId) }).strict().optional(),
     /** Other ways a long game can begin here, besides the usual one */
     starts: z.array(StartSchema).min(1).optional(),
+    /** On the map a place has one land and one start. A new game there takes this start, and goes by this name. Single patches keep them all */
+    on_map: z.object({ name: z.string().min(1), start: z.string().min(1) }).strict().optional(),
     /** Column and row on the map of places. A drawing like a metro map, so not where it really is */
     map_spot: z.tuple([z.number().int().nonnegative(), z.number().int().nonnegative()]),
     /** Any one of these opens the place, in the player's patch at `place`. `about` says why, and what is made up. A place without it is one to begin with */
