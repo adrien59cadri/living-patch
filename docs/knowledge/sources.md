@@ -165,6 +165,13 @@ Grades are explained in the [README](README.md). **Read** says what we based it 
 | K175 | Conservatoire du littoral, [Malprat delta project](https://www.conservatoire-du-littoral.fr/186-restauration-hydraulique-et-recomposition-littorale-dans-le-delta-de-la-leyre.htm) | Project proposal for water controls and gradual reconnection; no measured outcome | C | Full page |
 | K176 | Commune de Sore, [Plata marsh](https://www.sore.fr/le-village/histoire-et-patrimoine/marais-du-plata) | Municipal site account of marsh, river corridor and management; no treatment comparison | C | Full page |
 | K177 | Parc naturel régional des Landes de Gascogne, [Leyre 2026 maintenance](https://www.parc-landes-de-gascogne.fr/comprendre/nos-actualites/leyre-etat-du-cours-d-eau-saison-2026) | Park account of storm-fallen trees and maintenance works; not a biological comparison | C | Full page |
+| K206 | NOAA, [Tybee dune restoration](https://coast.noaa.gov/states/stories/tybee-island.html) | Partners and approximate plant totals, not a treatment comparison | C | Full page |
+| K207 | Matzke and Leege 2025, [Tybee dune plants and sand](https://repository.library.noaa.gov/view/noaa/74371/noaa_74371_DS1.pdf) | Fourteen-month comparison of planted, bare and established sites; plant survival and accumulated sand | B | Manuscript pp. 8, 13–16, 32–34 |
+| K208 | Georgia Southern University, [Tybee dune monitoring final report](https://resilienttybee.com/wp-content/uploads/2025/01/COTI-Grant-Final-Report.pdf) | Sand gains around Ian and Helene and later reported erosion; no total eroded volume | B | PDF pp. 2–4 and recommendations |
+| K209 | Fox 2025, [Tybee footpaths thesis](https://digitalcommons.georgiasouthern.edu/etd/2990/) | Experimental trampling and closed paths; full PDF refused access | B | Abstract only |
+| K210 | Tybee Island Marine Science Center, [sea turtle nesting](https://tybeemarinescience.org/sea-turtle-nesting-season-updates/) | Local monitoring and advice; relocation outcomes are not a controlled comparison | C | Full page |
+| K211 | USGS 2006, [Savannah refuge water and salinity](https://pubs.usgs.gov/publication/sir20065187) | Models refuge marsh conditions and places refuge upstream of harbor, not animal journeys to Tybee | B | Abstract |
+| K212 | Georgia DNR, [rare-species data](https://georgiawildlife.com/conservation/species-of-concern) | Rare-species portal and limitations of its records; not a complete site inventory | C | Full page |
 
 Wetland ratings of plants (`wetland_rating`) are the National Wetland Plant List's for the Eastern Mountains and Piedmont, read from [USDA PLANTS](https://plants.usda.gov/) in December 2026. 11 plants of the Eastern Pennsylvania guide have none.
 
