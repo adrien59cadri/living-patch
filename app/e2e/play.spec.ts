@@ -402,7 +402,6 @@ test('a place can be picked on the map, and the meadow is mown', async ({ page }
   await page.goto('#/play');
   await page.getByRole('link', { name: /^Map of/ }).first().click();
   await page.getByRole('button', { name: /^Meadow/ }).click();
-  await page.getByRole('button', { name: 'Play here' }).click();
   await expect(page).toHaveURL(/#\/play\/world\/northeast_pa\/meadow$/);
   const land = page.getByRole('region', { name: 'Look after the land' });
   await expect(land.getByText('Open meadow')).toBeVisible();

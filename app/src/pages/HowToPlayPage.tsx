@@ -157,7 +157,7 @@ export default function HowToPlayPage() {
           </p>
           <p>
             <strong>Patches help each other.</strong> Only “Let them come” is played on the map. A long game with cards stands alone, unless you began it before that rule. Once a patch on the map has finished its first chapter, a new one in a place connected to it can start next to it. Up to {MOST_COMING_WILD} species that thrive there
-            come over by themselves, and seed you collected there ({SEED_COST} effort a plant, {MOST_SEEDS} kinds at most) grows from the start.
+            come over by themselves, and seed you collected there ({SEED_COST} effort a plant, {MOST_SEEDS} kinds at most) grows from the start. A new map patch takes available help; if several neighbors can help, choose one. With no help available, it starts straight away.
           </p>
         </Mode>
         <p>In <Link to="/settings" className="text-emerald-700 underline">Settings</Link> you can try two experiments.</p>
@@ -181,7 +181,7 @@ export default function HowToPlayPage() {
           <li><strong>Trouble moves on</strong>: invaders spread or arrive, deer breed, and the setback strikes when its turn has come.</li>
           <li>In <em>Let them come</em>, new animals move in last.</li>
         </ol>
-        <p>Before you end a turn, the game warns you how many species would go. <strong>Undo</strong> takes back as many moves as you like, <strong>Redo</strong> makes them again, and <strong>Watch replay</strong> plays your game back for you to watch. You can play on from any move in it. In a long game, <strong>New game</strong> lets you restart the same patch, with the same land and cards, or get a new one. In some places you can also choose how it begins, such as after a flood.</p>
+        <p>Before you end a turn, the game warns you how many species would go. <strong>Undo</strong> takes back as many moves as you like, <strong>Redo</strong> makes them again, and <strong>Watch replay</strong> plays your game back for you to watch. You can play on from any move in it. In a long game, <strong>New game</strong> lets you restart the same patch, with the same land and cards, or get a new one. In some single patches you can also choose how it begins, such as after a flood. Map patches use the usual start.</p>
       </Part>
 
       <Part id="species">
