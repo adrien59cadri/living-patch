@@ -12,12 +12,13 @@ One line for each place. The link opens its full sheet. This page is written by 
 | [Brackish marsh](coast.md#brackish-marsh) | Missing measured local outcomes and a site species comparison. |
 | [Pine Barrens](coast.md#pine-barrens) | Missing a site-specific burn history and paired ecological results. Rancocas is the stronger candidate for the Delaware map; Franklin Parker is the better separate coastal analogue. |
 | [Cedar swamp](coast.md#cedar-swamp) | Missing survival and a comparative outcome; potentially distinct from fire management. |
+| [Tybee Island](coast.md#tybee-island) | Missing something: this asks a distinct sand-building and public-access question, with a measured comparison. A Georgia guide would require checking names and aliases against the catalog, dated local occurrence, native status and sourced interactions; the [state's rare-species data](https://georgiawildlife.com/conservation/species-of-concern) is a lead, not a complete inventory. Check the costs of access alternatives and long-term storm recovery before building. |
 
 ## French Atlantic place sheets
 
 | Place | Verdict |
 |---|---|
-| [Élorn valley: hedges](france-atlantic.md#élorn-valley-hedges) | Already playable. What it lacks is a measured result of hedges for the river, and a site for them on the Élorn itself. |
+| [Élorn valley: hedges](france-atlantic.md#élorn-valley-hedges) | Already playable. What it lacks is a measured result of hedges for the river, and a site for them on the Élorn itself. The Côtes-d'Armor comparison is a useful outside example, not a local result. |
 | [Arcachon Bay: Graveyron](france-atlantic.md#arcachon-bay-graveyron) | A promising tidal place. Missing: measured results, and most of its species. |
 | [Les Landes: Sore pine and birch trial](france-atlantic.md#les-landes-sore-pine-and-birch-trial) | The best measured comparison of the five. Missing: the local wildlife, and a rule for mixed trees. |
 | [Adour marshes: Saint-Vincent-de-Paul](france-atlantic.md#adour-marshes-saint-vincent-de-paul) | Build this one first of the five. It is better documented than Tercis; a site-specific species inventory and measured post-restoration fish outcomes remain needed. Tercis's buffalo experiment was stopped as ineffective, but that is a different site and cannot be used as Saint-Vincent's result. |
