@@ -43,6 +43,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 89 | [Places that need a neighbor](#89-places-that-need-a-neighbor) | Script, then game | Large | After 87 |
 | 90 | [Finished after chapter 4](#90-finished-after-chapter-4) | Game | Medium | Open |
 | 91 | [Finished when it needs nobody](#91-finished-when-it-needs-nobody) | Script, then game | Large | Later |
+| 92 | [Always a choice of two](#92-always-a-choice-of-two) | Data, then game | Medium | After 86 |
 | 67 | [Bird facts from Cornell's guide](#67-bird-facts-from-cornells-guide) | Script, skill | Medium | Needs Cornell's terms |
 | 54 | [Effort that can't be hoarded](#54-effort-that-cant-be-hoarded) | Rules | Medium | Waits for the player |
 | 55 | [A map with real choices](#55-a-map-with-real-choices) | Design | Medium | Waits for the player |
@@ -59,6 +60,7 @@ A task that turns out to need a change to the rules of the game or a new `LONG_R
 
 **Decided**
 - **On the world map a place is one place.** (Player, December 2026.) It has one land and one starting point. Another condition of a similar place is another patch on the map. Picking a start, and dealing a land by chance, belong to single patches and Practice. The [world plan](world-plan.md) says how to get there
+- **Always a choice of two.** (Player, December 2026.) A new map offers two places to begin, and each step opens two more. No fixed order, and no count of games played
 - **Places differ in how they are fixed.** (Player, December 2026.) Fewer near copies. The same volunteers must not be the answer everywhere, and some places cannot be finished without a neighbor
 - **Water** ([plan](water-plan.md)): the overflow pond waits, because in the plan's test it cost about as many ponds as it saved
 - **Ideas kept from the old plans** stay in the roadmap. None becomes a task yet
@@ -524,3 +526,13 @@ So few species stand out, and they are the right ones. Only about a third of the
 **First a trial, no game changes.** Read what is known: which native plants close the ground to which weeds, how long it takes, and where it failed. Then run the valley's rule in every place, 24 deals each: how often the ground holds, when, and with which plants. Compare a finish after chapter 4 with a finish when it holds for ten turns.
 
 **Done when** `docs/simulation-audit.md` says where it works, which places need another way, and what it would add to the length of a map. Then the player decides.
+
+## 92. Always a choice of two
+
+**Goal.** From the player: a new map offers two places to begin, the Beaver pond or the Backyard wood, and progress opens the next two. The table is in the [world plan](world-plan.md#4-the-map).
+
+**Build** the openings as `waits_for` in the pack, and what is missing in `opening.ts`. The map shows the two side by side, each with one line on what is different there. Update How to play and the design.
+
+**Watch out**: a place that was open or begun stays open, also in copied maps. France and other maps with fewer than two places open what they have.
+
+**Done when** a test plays every order and never ends without an open place, a saved world from before keeps its places, and a picture from a phone is in the pull request.

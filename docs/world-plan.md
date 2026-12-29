@@ -88,9 +88,9 @@ Three columns fit a phone today, and rows can grow. Nine places need three or fo
 
 ```mermaid
 flowchart TD
-  pond[Beaver pond, first] ---|stream| creek[Lower Pennypack]
+  pond[Beaver pond, a start] ---|stream| creek[Lower Pennypack]
   pond --- meadow[Meadow]
-  meadow --- wood[Backyard wood]
+  meadow --- wood[Backyard wood, a start]
   meadow --- creek
   farm[Worn-out farm field, late] --- meadow
   wood --- deer[Upper Pennypack]
@@ -102,18 +102,19 @@ flowchart TD
 
 The woods now lie between the Backyard wood and the creek. The old line between those two stays in the data, for games that opened its road pipe. The brook has no line until a source gives one.
 
-| Place | Opens when | Its part |
-|---|---|---|
-| Beaver pond | From the start, **shown as the first** | Quickest first chapter of all |
-| Meadow | From the start | Mow or let grow |
-| Lower Pennypack | From the start | Hold the bank |
-| Backyard wood | As today: forest birds in the Meadow, or a shared nursery at the creek | Light and weeds |
-| Upper Pennypack | Chapter 2 finished in the Backyard wood or in Lower Pennypack | Deer |
-| Tinicum Marsh | As today: a living bank, or chapter 2 at the pond | Tides |
-| Farm field | After two finished places | The hardest here |
-| Mountain brook | Chapter 2 finished in Upper Pennypack | Shade and fish |
+**Always a choice of two** (decided by the player). A new map offers two places that play differently, and each step on the way opens two more. There is no fixed order, and the game never counts how often you played.
 
-As today, you pick one of the first three, and its first chapter opens the other two. These openings are rules of the game, not facts.
+| Moment | The choice |
+|---|---|
+| New map | **Beaver pond**: water, and beavers that do the work. **Backyard wood**: light, weeds and old trees |
+| Chapter 1 done in one | The other one opens too |
+| Chapter 2 done at the pond | **Meadow** or **Lower Pennypack** |
+| Chapter 2 done in the wood | **Meadow** or **Upper Pennypack** |
+| Chapter 2 done in Upper Pennypack | **Lower Pennypack** or **Mountain brook** |
+| A living bank in Lower Pennypack | **Tinicum Marsh** or **Upper Pennypack** |
+| Two places finished | **Worn-out farm field**, or any place still open |
+
+Both starts have a quick first chapter: 14 turns at the pond and 17 in the wood. Where only one of a pair is built or left, it opens alone. Places already open in someone's world stay open. These openings are rules of the game, not facts.
 
 ## 5. Length
 
@@ -194,10 +195,10 @@ Steps 1 to 4 need no new rules number.
 | 5 | Each place its own help, then places that wait. Tasks 88 and 89 | Large | New games only. **New number** | `prices.ts`, `game.ts`, deck data, How to play |
 | 6 | Life that arrives at a new chapter, after task 83 | Large | A new move, in new games only. **New number** | `game.ts`, `arrivals.ts`, `debugLog.ts`, chapter screen |
 
-## Questions for the player
+## The player's answers
 
 1. **Fewer near copies. Answered: yes.** The broken dam and the overgrown field are no places of their own. They stay in single patches
 2. **Two places along the Pennypack. Answered: yes**, named for where they lie on the creek: Upper and Lower Pennypack
 3. **All neighbors help together. Answered: yes**, with one limit of 12 species and no question
 4. **A place is finished after chapter 4. Answered: yes, for now.** Volunteers may still be part of it. Later, finished could mean that the place needs nobody ([task 91](tasks.md#91-finished-when-it-needs-nobody))
-5. **Show the Beaver pond as the best place to begin?** Recommended: yes, as a hint. Any of the three can be first
+5. **Where to begin. Answered:** always a choice of two, first the Beaver pond or a wood. The wood is the Backyard wood, as it is built, and differs most from the pond: 19% shared life
