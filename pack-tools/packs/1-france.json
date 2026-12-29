@@ -1193,6 +1193,14 @@
             "url": "https://valdeloire.org/sites/mvl/files/2026-02/synthese_colloque_castor_decembre_2024.pdf"
           }
         ]
+      },
+      "research": {
+        "step": "done",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/france-inland.md#loire-and-cher",
+        "says": {
+          "en": "Opening sand for nesting birds means losing some woody cover. The birds' response and a local inventory still need checking.",
+          "fr": "Rouvrir le sable pour les oiseaux nicheurs réduit le couvert boisé. Il reste à vérifier leur réponse et les espèces locales."
+        }
       }
     },
     {
@@ -1241,6 +1249,14 @@
             "url": "https://fr.wikipedia.org/wiki/Terril"
           }
         ]
+      },
+      "research": {
+        "step": "done",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/france-inland.md#nordpas-de-calais",
+        "says": {
+          "en": "A former spoil heap offers an open-ground choice. The years from bare ground to meadow and wood have not been found.",
+          "fr": "Un ancien terril propose un choix autour des milieux ouverts. La durée du passage du sol nu à la prairie puis au bois reste inconnue."
+        }
       }
     },
     {
@@ -1282,6 +1298,14 @@
             "url": "https://fr.wikipedia.org/wiki/For%C3%AAt_de_Tron%C3%A7ais"
           }
         ]
+      },
+      "research": {
+        "step": "done",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/france-inland.md#sologne-and-tronçais",
+        "says": {
+          "en": "The pond and the oak forest ask different questions and should be separate places. Their local species, rivers and results still need checking.",
+          "fr": "L'étang et la chênaie posent des questions différentes et devraient être deux lieux. Leurs espèces, leurs rivières et les résultats restent à vérifier."
+        }
       }
     },
     {
@@ -1316,6 +1340,14 @@
             "url": "https://www.parc-chartreuse.net/"
           }
         ]
+      },
+      "research": {
+        "step": "done",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/france-inland.md#chartreuse",
+        "says": {
+          "en": "Keeping dead wood and keeping people safe can compete. The local species and the forest's river still need checking.",
+          "fr": "Garder du bois mort et assurer la sécurité peuvent entrer en conflit. Les espèces locales et la rivière de la forêt restent à vérifier."
+        }
       }
     },
     {
@@ -1453,6 +1485,14 @@
             "url": "https://rewilding-france.com/en/news/participatory-forest-monitoring/"
           }
         ]
+      },
+      "research": {
+        "step": "done",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/france-inland.md#vercors",
+        "says": {
+          "en": "Leaving trees to grow old means waiting and forgoing timber. The forest's local species, river and long-term response still need checking.",
+          "fr": "Laisser vieillir les arbres demande d'attendre et de renoncer au bois. Les espèces locales, la rivière et les effets à long terme restent à vérifier."
+        }
       }
     },
     {
@@ -1487,6 +1527,14 @@
             "url": "https://www.ecrins-parcnational.fr/"
           }
         ]
+      },
+      "research": {
+        "step": "done",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/france-inland.md#écrins",
+        "says": {
+          "en": "A grazing flock and a fragile alpine wetland need room. The local species, river and measured response still need checking.",
+          "fr": "Le troupeau et une zone humide alpine fragile ont besoin de place. Les espèces locales, la rivière et les effets mesurés restent à vérifier."
+        }
       }
     },
     {
