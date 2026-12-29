@@ -31,6 +31,7 @@ function droughtNotice(board: Board, state: GameState, risk: string[]) {
     const price = priceOf(board, state, { type: 'protect' });
     return {
       text: 'No plant here can dry out.',
+      effect: 'No evaporation on the first turn of every drought.',
       note: 'Growth slows while the soil is empty. ' + (price === null
         ? 'No evaporation on the first turn of each drought.'
         : `Optional · ${price} effort stops evaporation on the first turn of each drought.`),
@@ -245,7 +246,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       note: drought?.note ?? ([note, first.length > 0 && `First to leave: ${names(board, first)}`].filter(Boolean).join('. ') || undefined),
       text: drought?.text ?? (wear ? 'The dam may start leaking or get lower.' : state.isProtected || isHeld ? 'You are ready for it' : setback.id === 'blight' && isMixed(board, state.patch) ? 'It will take only half of one plant' : risk.length > 0 ? `At risk: ${names(board, risk)}` : `It ${setback.does}`),
       takes: risk,
-      actions: job && priceOf(board, state, { type: 'protect' }) !== null ? [{ label: job.label, effect: job.done, move: { type: 'protect' } }] : undefined,
+      actions: job && priceOf(board, state, { type: 'protect' }) !== null ? [{ label: job.label, effect: drought?.effect ?? job.done, move: { type: 'protect' } }] : undefined,
     });
   }
   const [bird, ...others] = wantBox(board, state);
