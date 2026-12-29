@@ -2287,7 +2287,7 @@ function endTurn(board: Board, state: GameState): GameState {
     next.news = [...next.news, 'The roots of your living bank held, so the flood washed nothing away.'];
   }
   if (next.turn === strikes && setback.id !== 'flood' && !next.isProtected && isHeldByPlants(board, next.patch, setback.id)) {
-    next.news = [...next.news, setback.id === 'drought' ? 'Your hedges kept rain in the soil, so the drought did no harm.' : 'Your hedges held back the soil, so the stream stayed clear.'];
+    next.news = [...next.news, setback.id === 'drought' ? 'Your hedges kept water in the soil on the first dry turn.' : 'Your hedges held back the soil, so the stream stayed clear.'];
   }
   const waterEvent = flow && ['dam_break', 'dry_year', 'drought', 'flood'].includes(setback.id);
   if (next.turn === strikes && waterEvent) {

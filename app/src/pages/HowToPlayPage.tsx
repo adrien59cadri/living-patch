@@ -114,7 +114,7 @@ export default function HowToPlayPage() {
           </p>
           <p className="text-stone-600">Saved games keep the rules they started with.</p>
           <p>
-            <strong>Dams</strong> make the ground wet. Life of wet ground then feels at home and a drought does no harm, but plants of dry ground have room for only {ROOM_TOO_WET}. {BEAVERS_DAM} beavers
+            <strong>Dams</strong> make the ground wet. Life of wet ground then feels at home and wet plants survive drought, but plants of dry ground have room for only {ROOM_TOO_WET}. {BEAVERS_DAM} beavers
             build a dam by themselves and keep it up. In chapter 2 you can build one for {DAM_COST} effort. Mend it before it washes out, or let beavers maintain it.
           </p>
           <p>
@@ -260,7 +260,7 @@ export default function HowToPlayPage() {
             <strong>Setbacks</strong> are announced from the start. You can get ready for a flood, a drought or a dam break for {PROTECT_COST}, one time. In a long game it costs {LASTING_COST} and lasts for good.
             There, {MIX_KINDS} kinds of plants or more also halve what a blight takes. Against a flood you can instead plant a living
             bank: {LIVING_BANK} kinds of streamside trees or shrubs, such as black willow or buttonbush.
-            In the Élorn valley in France, {HEDGE_KINDS} kinds of hedge trees and shrubs keep mud out of the stream and stop a drought.
+            In the Élorn valley in France, {HEDGE_KINDS} kinds of hedge trees and shrubs keep mud out of the stream and prevent evaporation on the first turn of a drought.
             <ul className="mt-1 space-y-1">
               {Object.values(SETBACKS).map(({ id, icon, name, does }) => <li key={id}>{icon} <strong>{name}</strong>: {does}.</li>)}
             </ul>
