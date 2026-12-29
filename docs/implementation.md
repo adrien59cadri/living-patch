@@ -117,7 +117,7 @@ Pennsylvania decks live in `pack-tools/packs/0-base.json`. The Élorn deck lives
 | `pennypack` | Chapter two depends on creek banks, the forest floor or meadow invaders. |
 | `tinicum` | Marsh habitat with midges supporting fish. |
 | `beaver_pond` | `water.ts` tracks water from meadow to pond. Dam breaks, beavers, building and draining alter the level. |
-| `meadow` | `growth.ts` tracks woody succession. Voles and mowing slow it. |
+| `meadow` | `growth.ts` tracks woody succession. Voles and mowing slow it. See [types of land](land-types.md). |
 | `backyard_wood` | `light.ts` tracks canopy gaps. `begins_with` supplies the opening community. |
 | `elorn` | `makes_hedge` plants protect species needing `clean_gravel` from runoff. |
 
