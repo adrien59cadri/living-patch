@@ -1,9 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useImperativeHandle, useMemo, useRef, useState, type RefObject } from 'react';
 import { ACTIONS } from '../../lib/actions';
-import { canDo, priceOf, type Board, type GameState, type Move } from '../../lib/game';
+import { canDo, isOver, priceOf, type Board, type GameState, type Move } from '../../lib/game';
 import { profiles } from '../../lib/waterBudget';
 import { LearnMore } from './LearnMore';
-import { outlook, repairNews, skies, stores, waterName, waterPreview, type Flow } from '../../lib/waterView';
+import { outlook, repairNews, skies, stores, waterPreview, type Flow } from '../../lib/waterView';
+
+export type WaterLink = { forecast: ReturnType<typeof outlook>; reveal: RefObject<(() => void) | null> };
 
 type Props = { board: Board; state: GameState; onMove: (move: Move) => void };
 
@@ -61,18 +63,21 @@ function result(flow: Flow, stored: number) {
   return `Ends at ${flow.next.stored} of ${flow.limit} because ${why}.`;
 }
 
-export function WaterBox({ board, state, onMove }: Props) {
-  const { flows, losses } = useMemo(() => outlook(board, state), [board, state]);
+export function WaterBox({ board, state, onMove, water }: Props & { water?: WaterLink }) {
+  const toggle = useRef<HTMLButtonElement>(null);
+  const { flows, losses, empty, warn, level, delta, label } = useMemo(
+    () => water?.forecast ?? outlook(board, state), [board, state, water?.forecast]);
   const [flow] = flows;
   const { stored, hollow, leak, crest, target } = state.store!;
   const { basin, tide, stream } = profiles[board.setting.id];
-  const delta = flow.next.stored - stored;
-  const empty = flows.findIndex(f => f.next.empty > 0);
-  const warn = empty === 0 || losses.length > 0 || !!leak || (stream && flow.spill >= 2);
   const [choice, setChoice] = useState<{ turn: number; open: boolean; warned: boolean }>();
   const open = choice?.turn === state.turn && (!warn || choice.warned) ? choice.open : state.turn === 0 || !!warn;
-  const label = waterName(board, stored);
-  const jobs = (['mend', 'build', 'outlet', 'drain', 'close'] as const).flatMap(type => {
+  useImperativeHandle(water?.reveal, () => () => {
+    setChoice({ turn: state.turn, warned: warn, open: true });
+    toggle.current?.focus({ preventScroll: true });
+    toggle.current?.scrollIntoView({ block: 'start' });
+  }, [state.turn, warn]);
+  const jobs = isOver(state) ? [] : (['mend', 'build', 'outlet', 'drain', 'close'] as const).flatMap(type => {
     const move = { type };
     const preview = waterPreview(board, state, move);
     if (!preview) return [];
@@ -81,10 +86,10 @@ export function WaterBox({ board, state, onMove }: Props) {
   });
   return <div className={`mb-1.5 overflow-hidden rounded-xl border text-xs text-sky-950 ${warn ? 'border-amber-400 bg-amber-50' : 'border-sky-200 bg-sky-50'}`}>
     <div className="flex items-center pr-3">
-      <button type="button" aria-expanded={open} onClick={() => setChoice({ turn: state.turn, warned: !!warn, open: !open })}
-        className="flex min-h-10 flex-1 items-center justify-between pl-3 pr-1 font-semibold">
+      <button ref={toggle} type="button" aria-expanded={open} onClick={() => setChoice({ turn: state.turn, warned: !!warn, open: !open })}
+        className="flex min-h-10 scroll-mt-44 flex-1 items-center justify-between pl-3 pr-1 font-semibold">
         <span><span className="sr-only">Water · </span><span aria-hidden="true">{skies[flow.sky][2]} </span>{skies[flow.sky][0]} · {label}</span>
-        <span className="tabular-nums">{warn && '⚠ '}{stored}{stored > flow.limit ? ' · max ' : '/'}{flow.limit} · {delta > 0 ? '+' : ''}{delta || 'No change'} <span aria-hidden="true">{open ? '▴' : '▾'}</span></span>
+        <span className="tabular-nums">{warn && '⚠ '}{level} · {delta > 0 ? '+' : ''}{delta || 'No change'} <span aria-hidden="true">{open ? '▴' : '▾'}</span></span>
       </button>
       <LearnMore lesson="dam" gameFirst>
         <p>Read the level as water stored out of what fits. At End, rain and incoming water add to it. Evaporation and water running out take away from it.</p>
@@ -106,7 +111,7 @@ export function WaterBox({ board, state, onMove }: Props) {
       <div className="space-y-1 px-3 py-2">
         <p className="font-medium">{result(flow, stored)}</p>
         {basin && <>
-          <p>{leak ? 'The dam leaks. Mend it to hold more water.' : 'Dam is sound. You can mend it once it leaks.'} {repairNews(board, state)}</p>
+          <p>{leak ? 'The dam leaks. Mend it to hold more water.' : crest < profiles[board.setting.id].capacity ? 'The dam is lower but does not leak. Build it higher to hold more water.' : 'Dam is sound. You can mend it once it leaks.'} {repairNews(board, state)}</p>
           <p>Dam height {crest} · Outlet {target ?? 'closed'}</p>
         </>}
         {state.long?.damUntil !== undefined && <p>Creek dam · {state.long.damUntil - state.turn} turns left</p>}
