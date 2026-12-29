@@ -40,6 +40,7 @@ describe('places that open as you go', () => {
     expect(progressOf('living_bank', bank(2))).toEqual({ now: 2, needed: 3 });
     expect(opensNow('pennypack', bank(2), map)).toEqual([]);
     expect(opensNow('pennypack', bank(3), map).sort()).toEqual(['tinicum', 'upper_pennypack']);
+    expect(opensNow('pennypack', patchAt('pennypack', inChapter(3)), map)).toContain('pennypack_mouth');
   });
 
   it('open one after another until all are open, whatever the order', () => {

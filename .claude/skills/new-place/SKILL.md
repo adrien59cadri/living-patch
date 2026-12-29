@@ -26,7 +26,7 @@ Start from its [place sheet](../../../docs/sheets/README.md) and its task. Upper
 **4. Prove it**
 - Old games: `npm run parity`. Add the place to `decks.test.ts`, `starts.test.ts` and `fixedGames.json`; keep every older entry
 - Balance: the [simulation audit](../simulation-audit/SKILL.md) with both starts, against its nearest neighbor. Report turns to each chapter, losses, wins, and what a player who only plants reaches
-- Looks: `npm run picture` of the map and the place at 360 pixels. A browser test opens it from the map
+- Looks: `npm run picture` of the map and the place at 360 pixels, with `--development`. A browser test opens it from the map
 - `npm run check`, then `npm run test:e2e`
 
 **5. Hand it in** as one pull request for the place. New species with their links, or a new rule, go first in their own when they are large. List what is left over.
