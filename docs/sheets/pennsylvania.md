@@ -1,6 +1,6 @@
 # Pennsylvania place sheets
 
-Research for [task 58](../tasks.md#58-place-sheets-pennsylvania); see the [map](../maps.md#1-from-the-mountains-to-the-marsh) and [land types](../land-types.md). A real site is an analogue, not proof that a fictional start occurred there. Results and dates below are from the cited reports, not game timings. Where monitoring, a failed outcome, or a movement between the actual places was not found, it is not assumed.
+Research for task 58 ([#235](https://github.com/adrien59cadri/living-patch/pull/235)). See the [map](../maps.md#1-from-the-mountains-to-the-marsh) and [land types](../land-types.md). A real site is an analogue, not proof that a fictional start occurred there. Results and dates below are from the cited reports, not game timings. Where monitoring, a failed outcome, or a movement between the actual places was not found, it is not assumed.
 
 The ten names in each linked roster are **regional story candidates**, not ten verified residents of the particular site. All are in the Eastern Pennsylvania guide except alewife, which is in the catalog but not that guide. Deck totals are selections, not site inventories. Site counts are limited to the expressly named taxa checked in the cited source; they are not estimates of total biodiversity.
 
