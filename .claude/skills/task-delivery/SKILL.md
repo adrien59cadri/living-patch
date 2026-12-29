@@ -5,7 +5,7 @@ description: Use when selecting, claiming or delivering a LivingPatch task from 
 
 # Deliver a queued task
 
-Use the [task list](../../../docs/tasks.md) as the authority for eligibility, status changes, branches and draft PRs. Check the latest main, local changes and open PRs for an existing claim before editing. Respect the user's explicit choice of task. If the queue is stale, report the conflicting claim and avoid duplicating work.
+Use the [task list](../../../docs/tasks.md) as the authority for eligibility, status changes, branches and draft PRs. Check the latest main, local changes and open PRs for an existing claim before editing. Respect the user's explicit choice of task. If the queue is stale, report the conflicting claim and avoid duplicating work. Follow its rules for working without the player: questions go in the pull request, and `npm run notes` brings the answers.
 
 Read the selected task's acceptance criteria and relevant shared skill. Keep unrelated edits out of the branch. Check the files marked as active elsewhere before changing shared code.
 
