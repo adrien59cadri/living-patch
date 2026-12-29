@@ -37,6 +37,7 @@
     "sheets": "node scripts/index-sheets.mjs",
     "task": "node scripts/task.mjs",
     "parity": "node scripts/parity.mjs",
+    "picture": "node scripts/picture.mjs",
     "ship": "node scripts/ship.mjs",
     "check:docs": "node --test scripts/*.test.mjs && node scripts/check-docs.mjs && node scripts/check-sheets.mjs",
     "check": "node scripts/check.mjs",

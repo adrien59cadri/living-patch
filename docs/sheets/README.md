@@ -52,11 +52,12 @@ One line for each place. The link opens its full sheet. This page is written by 
 | [Beaver pond](pennsylvania.md#beaver-pond) | Built, but keep the precise site and neighbor link provisional. |
 | [After the dam broke](pennsylvania.md#after-the-dam-broke) | Not demonstrated as a separate place. A breach can change habitat, but distinct local life and a second real site were not found. Keep as an alternative start pending a survey. |
 | [Meadow](pennsylvania.md#meadow) | Built; the local mowing comparison needs results before predicting effects. |
-| [Worn-out farm field](pennsylvania.md#worn-out-farm-field) | Missing something: the first-year decision could distinguish it from the established Meadow, but Raytharn's former-field costs, early residents and soil trajectory are unknown. Treat it as a provisional separate place, not a proven second site. |
+| [Worn-out farm field](pennsylvania.md#worn-out-farm-field) | Missing something: the invented field's first-year decision could distinguish it from the established Meadow, but local early-field residents and a soil recovery trajectory remain unverified. Outside studies are examples, not site results. |
 | [Overgrown field](pennsylvania.md#overgrown-field) | Not demonstrated as a separate place. Its decision differs from a meadow's, but distinct local starting species and a second site need evidence. |
 | [Backyard wood](pennsylvania.md#backyard-wood) | Built; its location and corridor remain fictional. |
 | [Pennypack, the woods](pennsylvania.md#pennypack-the-woods) | Useful contrasting pressure; two woodland plants are named, but a planting inventory, before-and-after deer counts and tracked neighbor movement are missing. |
 | [Pennypack, the creek](pennsylvania.md#pennypack-the-creek) | Existing start; distinguish planned bank work from measured outcomes. |
+| [Pennypack mouth](pennsylvania.md#pennypack-mouth) | Missing something: the bank and its work are real, and the two approaches raise a distinct question. Local starting species, measured outcomes and safe excavation feasibility remain missing. |
 | [Mountain brook](pennsylvania.md#mountain-brook) | Strong real-stream analogue; local infestation and post-removal fish monitoring remain missing. |
 | [Mussel river](pennsylvania.md#mussel-river) | Not ready for a full place: regional host trials and stocked comparison beds are useful leads, but local wild hosts and juvenile recruitment remain missing. |
 | [Tinicum Marsh](pennsylvania.md#tinicum-marsh) | Built; do not treat planned works or regional marsh loss as local measured success. |

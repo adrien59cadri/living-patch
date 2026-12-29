@@ -72,7 +72,7 @@ The player's decision (December 2026): **each map is one river that a person can
 
 | Map | Places we have, from the springs down | To look for | State |
 |---|---|---|---|
-| **Pennypack Creek** | Meadow, Worn-out farm field, Beaver pond, Upper Pennypack, Lower Pennypack. Backyard wood (invented) | The mouth: an old dump and a stabilized bank [[K168](knowledge/sources.md)]; check distinct field and pond locations | [Draft below](#pennypack-creek-from-the-preserve-to-the-mouth); not all locations are established |
+| **Pennypack Creek** | Meadow, Beaver pond, Upper Pennypack, Lower Pennypack. Worn-out farm field and Backyard wood (invented) | The mouth: an old dump and a stabilized bank [[K168](knowledge/sources.md)]; check the pond location | [Draft below](#pennypack-creek-from-the-preserve-to-the-mouth); not all locations are established |
 | **The Delaware at Philadelphia** | Mussel river (Schuylkill), Tinicum Marsh (Darby Creek); possible riverfront sites | Check the riverfront and the boundaries with Rancocas and Delaware Bay | [Draft below](#the-delaware-at-philadelphia); one to play |
 | **New York Harbor** | Oyster reef, Hudson marshes, Gowanus street and canal | Check distinct choices and site-level pollution effects | [Draft below](#new-york-harbor); Shinnecock is a separate bay |
 | **Wading and Mullica** | Cedar swamp, Pine Barrens on the coast side | The bay at the mouth | Two researched |
@@ -93,7 +93,7 @@ The player's decision (December 2026): **each map is one river that a person can
 - The spoil heaps of Nord–Pas-de-Calais join the map of the river that drains them, or stay a single patch
 - Some maps will stay small ideas. **Finish one map before the next**, research and building (the player, December 2026): Pennypack Creek, the Delaware at Philadelphia, then the [Élorn](#élorn-and-the-bay-of-brest), which has a playable place, a removed weir and a fish counter
 - A saved game belongs to its place, not to its map, so places can move to another map without losing a game. [Task 74](tasks.md#74-the-world-map-as-the-campaign) checks this
-- What each map still lacks is a small task of its own: [107](tasks.md#107-place-sheet-the-mouth-of-the-pennypack) to [114](tasks.md#114-the-guiers-mort-before-and-after)
+- What each map still lacks is a small task of its own, from [109](tasks.md#109-one-waterfront-for-the-delaware) to [114](tasks.md#114-the-guiers-mort-before-and-after)
 
 ### Pennypack Creek: from the preserve to the mouth
 
@@ -102,18 +102,18 @@ The [Philadelphia Water Department](https://water.phila.gov/watersheds/pennypack
 | Place | Land | What it asks that the others do not | What runs down to the next place | State |
 |---|---|---|---|---|
 | Meadow, Raytharn analogue | Former farm grassland | When to mow while retaining cover | Watershed runoff toward Pennypack Creek; a direct route to another selected patch is not established | Built; the [Trust's mowing comparison](https://pennypacktrust.org/about/land-protection/current-projects/) is ongoing, not a measured result |
-| Worn-out farm field | Bare ground, proposed earlier field condition | Sow now or let the ground recover | Watershed runoff; a separate location and route to the meadow are not established | Idea; Raytharn is also the meadow's analogue, not proof of two sites |
+| Worn-out farm field | Bare ground after the last crop | Sow now or let the ground recover | Watershed runoff; a route to the Meadow is not established | Invented place, separate from the Meadow; local early-field life and soil recovery need evidence |
 | Beaver pond | Pond and wooded bank | Keep water in or accept a wet margin | Pond-to-creek route and ordering: not found in the [local beaver abstract](https://geoapps.geosociety.org/abstracts/paper/374471) | Built; an active lodge was observed, but the game pond's exact location is provisional |
 | Backyard wood | Shady garden woodland | Open a gap without giving weeds the light | A creek connection is imagined, not traced | Built; **invented place**, not a second documented Preserve site |
 | Upper Pennypack, the woods | Forest with browsing pressure | Control deer or plant first | Creek water flows downstream through the watershed; drainage from this particular game patch is not mapped | Built; Preserve restoration is an analogue, not a measured outcome for this patch |
 | Lower Pennypack, the creek | Eroded creek bank | Repair the bank quickly or plant for lasting cover | Pennypack Creek continues toward its Delaware mouth | Built; the exact flood-start reach is hypothetical |
-| Pennypack mouth | Mudflat and bank near the Delaware | Stabilize a bank containing old trash first, or excavate the waste before rebuilding it | Pennypack water enters the Delaware; tides also affect the lower creek | Real location, new idea only; a nearby bank was stabilized [[K168](knowledge/sources.md)], but no separate place sheet or species inventory yet |
+| Pennypack mouth | Mudflat and bank near the Delaware | Stabilize a bank containing old trash first, or investigate excavation before rebuilding it | Pennypack water enters the Delaware; tides also affect the lower creek | Real location, new idea only; a nearby bank was stabilized [[K168](knowledge/sources.md)]. The [sheet](sheets/pennsylvania.md#pennypack-mouth) still lacks a bank inventory and an excavation feasibility assessment |
 
 Water connects the watershed to the Delaware, but runoff from a field is not proof that it passes through another selected patch. The [Montgomery County inventory](https://docslib.org/doc/8804480/pennypack-creek-conservation-landscape) describes tidal influence near the mouth. A fish or bird tracked between any two of these selected places: **not found** in the watershed overview, local beaver abstract or [Pennsylvania sheets](sheets/pennsylvania.md). Do not treat water flow as proof of animal movement.
 
 The mouth is a real candidate rather than an invented gap. Near the confluence, the state report [K168] records 175 feet of bank stabilized with rock jetties and native planting at an old dump; the project partner says the waste constrained ordinary regrading [K169]. Sediment reductions are projected, not measured. As a different approach, at Camden's Cramer Hill landfill, the project engineer reports redistributing waste and soil, adding a clean cap and stabilizing the shoreline [K170]. That is not removal of all waste. On the Housatonic, contaminated sediment and bank soil were excavated and the channel rebuilt [K171]; it was an industrial contamination site, not a Pennypack dump. These are completed works, not a controlled comparison, and no comparable measured ecological outcome for the two choices was found in the reports checked. Whether excavation is safe and feasible at Pennypack is not established.
 
-Local species and overlap with the existing creek and Tinicum need checking before making the mouth another place. A [city stream project](https://water.phila.gov/projects/p50225/) on Sandy Run is under construction, not evidence that the mouth has already recovered. Keep the farm field as a provisional place alongside the meadow, and the broken dam and overgrown field as alternative starts; the field, pond and backyard connections remain provisional.
+The [mouth sheet](sheets/pennsylvania.md#pennypack-mouth) checks three named park taxa; the repaired bank's starting species and overlap with the existing creek and Tinicum still need checking. A [city stream project](https://water.phila.gov/projects/p50225/) on Sandy Run is under construction, not evidence that the mouth has already recovered. Keep the invented farm field separate from the Meadow, and the broken dam and overgrown field as alternative starts; the field, pond and backyard connections remain provisional.
 
 ### What joins places, on three levels
 
@@ -143,7 +143,8 @@ flowchart TD
   creek --> delaware
   mussel[Mussel river] --> delaware
   delaware <-->|Darby Creek and tide| tinicum[Tinicum Marsh]
-  farm[Worn-out farm field] -.-|can become| meadow[Meadow]
+  farm[Worn-out farm field, invented]
+  meadow[Meadow]
   meadow -.-|unverified| wood[Backyard wood]
   wood -.-|unverified| deer[Upper Pennypack, the woods]
   deer -->|Pennypack Creek| creek
@@ -157,7 +158,7 @@ Arrows follow water, not observed fish journeys. The Lehigh and Delaware join th
 | After the dam broke | Wet meadow | Pond again, or thicket and wet woods | Bring the water back, or let it grow up | Stays in single patches |
 | Meadow | Meadow | Thicket, young woods | How much to mow, and when | Built |
 | Overgrown field | Thicket | Meadow, or young woods | Open it again, or help the wood along | Stays in single patches |
-| Worn-out farm field | Bare soil | Meadow, thicket or a wood | Cover the soil, sow at once, or let it come | [In research](land-plan.md#5-bare-ground-the-worn-out-farm-field), the hardest here |
+| Worn-out farm field | Bare soil | Meadow, thicket or a wood | Cover the soil, sow at once, or let it come | [Invented place](sheets/pennsylvania.md#worn-out-farm-field); local evidence still needed |
 | Backyard wood | Shady woods | Sunny gaps | Where to let light in before the weeds | Built |
 | Upper Pennypack, the woods | Shady woods with too many deer | Woods with young trees, or bare ground | Deer first, or planting first | Built |
 | Lower Pennypack, the creek | Creek after a flood | Living banks | Hold the bank quickly, or plant what lasts | Built |

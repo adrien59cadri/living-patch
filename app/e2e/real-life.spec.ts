@@ -12,6 +12,14 @@ test('the map leads to what is true about a place, with sources', async ({ page 
   await expect(page.getByRole('link', { name: /John Heinz/ })).toBeHidden();
 });
 
+test('the invented farm field is not presented as a real site', async ({ page }) => {
+  await page.goto('/#/play/world/northeast_pa');
+  await page.getByRole('button', { name: /Worn-out farm field/ }).click();
+  const field = page.getByRole('region', { name: 'Worn-out farm field' });
+  await expect(field).toContainText('invented field');
+  await expect(field.getByRole('link', { name: /Learn more about the real place/ })).toHaveCount(0);
+});
+
 test('a species and the volunteers in a topic lead to the same page', async ({ page }) => {
   await page.goto('/#/species/mammal_muskrat');
   await page.getByRole('link', { name: /^Tinicum Marsh$/ }).click();

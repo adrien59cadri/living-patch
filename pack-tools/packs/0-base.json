@@ -4069,6 +4069,33 @@
   ],
   "planned": [
     {
+      "name": "Pennypack mouth",
+      "icon": "🌊",
+      "region": "northeast_pa",
+      "map_spot": [
+        2,
+        4
+      ],
+      "state": "idea",
+      "about": "At the Delaware, an eroding bank holds old waste. Stabilize it, or investigate removing the waste before rebuilding.",
+      "real": {
+        "facts": [
+          "A project near the mouth stabilized 175 feet of bank with rock jetties and native planting."
+        ],
+        "links": [
+          {
+            "title": "Pennsylvania DEP: Pennypack Creek streambank stabilization",
+            "url": "https://files.dep.state.pa.us/water/BWRNSM/NonpointSource/WatershedSupport/gg/201912193092_Pennypack%20Creek%20Streambank%20Stabilization.pdf"
+          }
+        ]
+      },
+      "research": {
+        "step": "done",
+        "says": "The bank and its repair are real. Still to find: the species at the bank and whether removing the waste is safe and feasible.",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#pennypack-mouth"
+      }
+    },
+    {
       "name": "Mussel river",
       "icon": "🐚",
       "region": "northeast_pa",
@@ -4179,21 +4206,10 @@
         4
       ],
       "state": "idea",
-      "about": "Bare soil after the last crop. Cover the ground first, then bring life back step by step: a meadow, a thicket or a wood.",
-      "real": {
-        "facts": [
-          "In Minnesota, fields that had not been ploughed for 91 years still had only three quarters of the plant variety of land that never was."
-        ],
-        "links": [
-          {
-            "title": "Plant variety and growth after ploughing stops, 2019",
-            "url": "https://www.nature.com/articles/s41559-019-1012-1"
-          }
-        ]
-      },
+      "about": "An invented field with bare soil after the last crop. Cover the ground first, then bring life back step by step: a meadow, a thicket or a wood.",
       "research": {
         "step": "done",
-        "says": "The first bare-ground choice could make this different from the Meadow. Still to find: what happened in the local field's first years and what restoration cost.",
+        "says": "This invented field offers a different choice from the Meadow. Local evidence for early-field residents and soil recovery is still missing.",
         "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#worn-out-farm-field"
       }
     }
