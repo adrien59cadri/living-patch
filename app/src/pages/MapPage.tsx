@@ -11,6 +11,8 @@ import { MapTransfer } from '../components/game/MapTransfer';
 import { Crumbs } from '../components/game/Crumbs';
 import { Research, ResearchCounts } from '../components/game/Research';
 import { researchLabel } from '../lib/research';
+import { Special } from '../components/game/Special';
+import { featuresOfMap, featuresOfPlace } from '../lib/features';
 import type { Help } from '../lib/game';
 import { ACTION_STYLE } from '../components/game/actionStyle';
 import { begunPlaces, builtLadders, corridorOf, madeCorridors, newSeed, openedStreams, readLearned, readLong, readOpen, readPlace, saveLong, saveOpen, worldLevel } from '../lib/gameStorage';
@@ -179,6 +181,9 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
   const openIds = preferences.allPlaces ? ids : openPlaces(here, [...readOpen({ region: place.region, places: ids }), ...openedNow(here, patches)], begun);
   const isOpen = (id: string) => openIds.includes(id);
   const planned = allPlanned.filter(p => p.region === place.region);
+  // Met in a place the player has begun, on any map
+  const met = featuresOfMap(decks.filter(d => begunPlaces([d.id]).length > 0));
+  const special = featuresOfMap(here);
   const about = planned.find(p => p.name === idea);
   const isUnfinished = (region: string) => decks.some(p => p.region === region && p.state === 'development');
   const making = here.filter(p => p.state === 'development');
@@ -376,6 +381,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
             );
           })}
         </div>
+        {special.length > 0 && <p className="px-1 pt-1 text-xs text-stone-600">✨ Special features met: {special.filter(f => met.includes(f)).length} of {special.length} · {special.map(f => <span key={f.id}><span aria-hidden="true">{f.icon}</span><span className="sr-only">{f.name[preferences.speciesLanguage]}, </span> </span>)}</p>}
         {planned.length > 0 && <ResearchCounts playable={here.length} planned={planned} />}
         {tracks.length > 0 && <p className="px-1 pt-1 text-xs text-stone-600">Tap the signs on the lines to see what can cross: {listed([...new Set(tracks.flatMap(p => p.by))].map(by => `${WAY_ICON[by]} ${BY[by]}`), Infinity)}.{tracks.some(isBlocked) && ' 🚧 A blocked stream. 🔑 The place it can be opened from.'}{laddersOnly > 0 && ' 🪜 Blocked, but a few kinds climb the ladder.'}{rivers.length > 0 && ' Blue: water, dashed where something blocks it.'}{tracks.some(p => p.road && !p.by.includes('land')) && ' 🚗 A road in the way of those on foot.'}</p>}
         {tracks.length > 0 && <p className="px-1 pt-1 text-xs text-stone-600"><span aria-hidden="true" className="mr-1 inline-block h-3 w-3 rounded-full border-2 border-stone-500 bg-emerald-200 align-[-2px]" />Green: this patch can help its neighbors.</p>}
@@ -448,6 +454,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
             );
           })}
         </ul>
+        <Special key={place.id} title="Special here" features={featuresOfPlace(place)} fresh={featuresOfPlace(place).filter(f => !met.includes(f))} />
         <Research research={place.research} />
       </section>}
 

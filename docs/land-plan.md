@@ -8,6 +8,7 @@ December 2026. A plan for [task 52](tasks.md), not built. It replaces the [first
 - With one ladder that goes on to a wood, letting it go ends with 80 species, against 88. **Both ways become worth playing**
 - Changing your mind halfway shows the most kinds of life in one game, and loses the most
 - New at the bottom: **bare ground**, for a worn-out farm field that you bring back
+- From the player: a place keeps its name while the map shows what it is now, woods come in kinds, moving to a neighbor has a limit, and soil counts wherever people have changed the land
 
 ## 1. The ladder
 
@@ -27,6 +28,15 @@ Two questions name the land: how much has grown up, and how wet it is. This plan
 **One rule for who fits.** The two ladders disagree today. `growth.ts` sorts by habitat, `light.ts` by the light a plant needs. Of 67 plants under the trees in both lists, 19 cannot live in young woods by the first rule and are at home in dappled shade by the second, among them bee balm, black-eyed Susan and cardinal flower. Proposal: **plants go by their light, animals by where they live.** Trees and shrubs keep today's rule.
 
 **One step is too good.** "Meadow with shrubs" suits every species of both lists: 105 plants, 151 animals and fungi. So the best plan is to stop there. Life of deep woods should find less room at that step: 14 plants that never grow in sun, and up to 41 animals and fungi known only from woods or water, such as wood thrush and flying squirrel.
+
+**Not every wood is the same** (from the player). A thicket is not a wood, and woods differ among themselves. So a wood has two labels, not more steps:
+
+| | Says | Values to begin with |
+|---|---|---|
+| **Step** | How far it has grown | Thicket, young woods, shady woods |
+| **Kind** | What sort of wood it is | Mixed woodland, wet woods (swamp, floodplain), planted rows, rainforest |
+
+The place and what grows there decide the kind. It says which species fit and what helps. **Planted rows** are a poor start, not a goal: one kind of tree, one age, little below. The work is to thin them and let others in. That would make a good scenario, like the pine rows of the Landes. Rainforest waits for a map that has one. None of this is sourced yet: read first, and only add a kind that a place uses.
 
 **Water beside it.** A pond that drains becomes open meadow, step 1, and then grows up like any field. On wet ground the names change (wet meadow, wet thicket, swamp), the steps do not. A pond holds no steps: trees that stand in it die [K89].
 
@@ -82,6 +92,14 @@ At chapter 2, when mowing is learned, the game asks what this land should be. Th
 
 Those who leave are named turns ahead. A species that a neighbor place has room for **moves there** and is not counted as lost.
 
+**With a limit** (decided by the player). One rich place in the middle of a map must not fill all the others for free. A first proposal, to test on the map before it is built:
+- **Room**: each place has room for so many kinds that arrive this way. When it is full, or the land or food does not suit, the species is **lost**, and the game says why
+- **A way across**: only along the lines of the map, and only as that species travels
+- **Few at a time**: at most two kinds in a chapter for each place, from all its neighbors together
+- **They arrive few**, and must find food like any other. They give no points for the move
+
+The trial compares a map with one strong place in the middle against the same map without moves. If the neighbors finish their chapters much sooner, the limit is too loose. Help for a new game today counts in the same trial.
+
 ## 5. Bare ground: the worn-out farm field
 
 The player's idea. A field after its last crop: bare soil, weed seeds in it, few worms and insects. Harder than the Meadow, as two things must recover: **what grows, and the soil**.
@@ -105,11 +123,23 @@ The player's idea. A field after its last crop: bare soil, weed seeds in it, few
 
 **Soil** is one bar with three states (worn out, mending, alive), in the box with water. Poor soil means less room for each kind, and more for weeds. No source gives a rate in turns.
 
+**Where soil counts** (decided by the player): in every place that people have changed and that needs to be brought back, not only the farm field. Wild places do not show it. How each starts is the player's proposal, to check against sources:
+
+| Start | Soil |
+|---|---|
+| Former woodland | Alive: much humus |
+| Land full of native plants | Alive or mending |
+| Land with only invasive plants | A little worse than the same land with natives |
+| Backyard, turf | Worn out |
+| Farm field | Worn out |
+
+**Turf** is a scenario of its own: a lawn or playing field, packed hard, mown short, one or two kinds of grass. What to weigh: mow less, dig up, or sow into it.
+
 **Missing**: buckwheat, oats, ragweed, foxtail and earthworms are not in the Pennsylvania guide. The study of a New Jersey field's first year (Small and others 1971) is named by Rutgers, but its file was not there. Worms need care: many in the north are not native.
 
 ## 6. On the map, the screen and in saves
 
-- **Map**: a place keeps its name, links and neighbors whatever it becomes. The map shows its land today. What opens a place never asks for a type of land
+- **Map**: a place has **a name that stays and a state that changes** (decided by the player). The name, links and neighbors never change. The picture in the circle and the line below show the land today, such as "Meadow" with 🌳 "now a young wood". The box of the place says what it was, what it is and what the player chose. A name that describes land, such as Meadow, may puzzle once it is a wood: give such places a proper name, such as "Miller's meadow". What opens a place never asks for a type of land
 - **Screen**: the strip of steps shows three at a time: before, now, next. Water, and soil where it counts, stay in their one box
 - **Saves**: a new rules number, for new games only. Rules 24 keep both old ladders
 
@@ -117,17 +147,17 @@ The player's idea. A field after its last crop: bare soil, weed seeds in it, few
 
 1. **Join the code.** One `land.ts` for `growth.ts` and `light.ts`, with the steps from the list of [task 63](tasks.md#63-types-of-land-in-the-data). No game changes: `parity.ts` against `main`, fixed games untouched
 2. **The Meadow goes on to a wood**, for new games: steps 4 and 5, one rule for who fits, forest life from the thicket on, goals for each choice
-3. **Moving instead of losing**, between places of one map
+3. **Moving instead of losing**, between places of one map, with the limit of part 4
 4. **Deer hold the wood back**
-5. **The farm field**: species first, then a paper trial of the three ways to begin, then soil
+5. **The farm field**: species first, then a paper trial of the three ways to begin, then soil, then soil in the other places that people have changed
 6. **The drained pond grows up**, with wet names
 
 Stop after step 2 and let the player try it.
 
 ## 8. Questions for the player
 
-1. **Should the Meadow be able to become a wood?** Yes, and it stays the Meadow on the map
-2. **How fast?** A step every 4 turns up to the thicket, then every 8. So a game of 60 turns sees it all, and the wood gets time
-3. **Do species that leave a changing land count as lost?** Not when a neighbor place has room: they move there
-4. **The farm field as a place of its own?** Yes, late in the first map, as the hardest there
-5. **Is soil worth a third thing to watch?** Only at the farm field, and only if the paper trial shows that it changes what you do
+**Answered**: the Meadow can become a wood, if the map shows both its name and its state (part 6). Species may move to a neighbor, with a limit (part 4). Soil counts in every place that people have changed (part 5).
+
+**Open**
+1. **How fast?** A step every 4 turns up to the thicket, then every 8. So a game of 60 turns sees it all, and the wood gets time
+2. **The farm field as a place of its own?** Yes, late in the first map, as the hardest there
