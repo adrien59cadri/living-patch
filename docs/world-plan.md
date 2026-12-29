@@ -104,7 +104,7 @@ flowchart TD
 
 The woods now lie between the Backyard wood and the creek. The old way between those two stays in the data (`is_past`), for games that opened its road pipe or made a corridor. The brook has no line until a source gives one.
 
-**Always a choice of two** (decided by the player). A new map offers two places that play differently, and each step on the way opens two more. There is no fixed order, and the game never counts how often you played.
+**Always a choice of two** (decided by the player). A new map offers two places that play differently, and each step on the way opens two more. There is no fixed order, and the game never counts how often you played. **Built**, but for the farm field and the brook, which are not places yet. The map shows the open places side by side, each with a line on what is different there (`in_short` on a deck).
 
 | Moment | The choice |
 |---|---|
@@ -114,6 +114,7 @@ The woods now lie between the Backyard wood and the creek. The old way between t
 | Chapter 2 done in the wood | **Meadow** or **Upper Pennypack** |
 | Chapter 2 done in Upper Pennypack | **Lower Pennypack** or **Mountain brook** |
 | A living bank in Lower Pennypack | **Tinicum Marsh** or **Upper Pennypack** |
+| Three kinds of forest birds do well in the Meadow | **Upper Pennypack** too |
 | Two places finished | **Worn-out farm field**, or any place still open |
 
 Both starts have a quick first chapter: 14 turns at the pond and 17 in the wood. Where only one of a pair is built or left, it opens alone. Places already open in someone's world stay open. These openings are rules of the game, not facts.

@@ -5,6 +5,7 @@ test('the slower pace is a trial: few cards a turn, and plants grow first', asyn
   await page.addInitScript(() => {
     localStorage.setItem('living-patch-game-guide', '{"done":true}');
     localStorage.setItem('living-patch-game-mode', '{"mode":"wild"}');
+    if (!localStorage.getItem('living-patch-preferences')) localStorage.setItem('living-patch-preferences', '{"allPlaces":true}');
   });
   await page.goto('/#/play/world/northeast_pa/pennypack');
   await page.getByRole('button', { name: 'New game' }).click();

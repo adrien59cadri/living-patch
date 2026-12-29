@@ -2179,6 +2179,7 @@
       "id": "pennypack",
       "name": "Pennypack Creek valley",
       "near": "near Philadelphia",
+      "in_short": "Bare banks to hold before the next flood.",
       "region": "northeast_pa",
       "about": "Northeast PA species with research-grade iNaturalist records in the Pennypack Creek watershed (place 137671), or at least two within 40.03 to 40.17 N, 75.13 to 75.00 W, since iNaturalist blurs where sensitive species were seen. Renamed species were matched by their current name. The two fungus entries are whole groups found wherever their host plants grow. No record does not prove a species is absent. Fish follow the Philadelphia Water Department's 2002 and 2007 surveys: American eel and net-spinning caddisflies were counted there, and brook trout is gone from the creek.",
       "source": "https://www.inaturalist.org/observations?place_id=137671&quality_grade=research&view=species",
@@ -2492,6 +2493,18 @@
         1,
         1
       ],
+      "waits_for": [
+        {
+          "place": "beaver_pond",
+          "what": "chapter_2",
+          "about": "A pond holds water back when it storms, and its stream runs into the creek. That this opens the creek is a rule of the game."
+        },
+        {
+          "place": "upper_pennypack",
+          "what": "chapter_2",
+          "about": "The same creek runs on from there. That this opens the lower creek is a rule of the game."
+        }
+      ],
       "starts": [
         {
           "id": "flood",
@@ -2565,6 +2578,7 @@
       "id": "tinicum",
       "name": "Tinicum Marsh",
       "near": "in Philadelphia",
+      "in_short": "A marsh that the tide fills every turn.",
       "region": "northeast_pa",
       "about": "Northeast PA species with research-grade iNaturalist records at the John Heinz National Wildlife Refuge at Tinicum (place 119370), which protects the largest freshwater tidal marsh left in Pennsylvania. To keep it a marsh, plants are those of wetlands, plus two floodplain trees and the invasive plants recorded there, and animals of other land are in only if they have at least two links with wetland species. No record does not prove a species is absent.",
       "source": "https://www.inaturalist.org/observations?place_id=119370&quality_grade=research&view=species",
@@ -2717,6 +2731,13 @@
         2,
         2
       ],
+      "waits_for": [
+        {
+          "place": "pennypack",
+          "what": "living_bank",
+          "about": "Roots hold the soil of the banks, so less mud washes down. That this opens the marsh is a rule of the game."
+        }
+      ],
       "real": {
         "facts": [
           "Tinicum Marsh is the largest freshwater tidal marsh left in Pennsylvania. It is part of the John Heinz refuge, America's first urban wildlife refuge, set up in 1972."
@@ -2728,18 +2749,6 @@
           }
         ]
       },
-      "waits_for": [
-        {
-          "place": "pennypack",
-          "what": "living_bank",
-          "about": "Roots hold the soil of the banks, so less mud washes down. That this opens the marsh is a rule of the game."
-        },
-        {
-          "place": "beaver_pond",
-          "what": "chapter_2",
-          "about": "A pond holds water back when it storms. That this opens the marsh is a rule of the game."
-        }
-      ],
       "research": {
         "step": "done",
         "says": "Works as it is. Planned work there is not a proven success yet.",
@@ -2750,6 +2759,7 @@
       "id": "beaver_pond",
       "name": "Beaver pond",
       "near": "in eastern Pennsylvania",
+      "in_short": "Water, and beavers that do the work.",
       "region": "northeast_pa",
       "about": "Not one real pond, but species that live near Philadelphia: those of the Pennypack and Tinicum decks that belong in still water, marsh or meadow. Plants are those of wetlands (OBL or FACW) and of open ground, and animals those known from either. So both a pond and the meadow that follows it have their own life. Algae, midges, mayflies, water fleas and the bladder snail were added as the base of a pond's food chain: all are recorded in Pennsylvania on iNaturalist, though water fleas not in either place.",
       "source": "https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/beaver",
@@ -3029,6 +3039,7 @@
       "id": "meadow",
       "name": "Meadow",
       "near": "in eastern Pennsylvania",
+      "in_short": "Shrubs move in, and you choose when to mow.",
       "region": "northeast_pa",
       "about": "Not one real meadow, but species that live near Philadelphia: those of the Pennypack and Beaver pond decks that are known from fields, meadows or grassland, birds and insects of shrubs and gardens, and the shrubs, trees and invasive plants that move into a field when nobody mows it. A few more from the guide of eastern Pennsylvania were added.",
       "source": "https://www.pa.gov/agencies/pgc/habitat-management/landowner-assistance/improving-habitat-for-wildlife/mowing-and-wildlife",
@@ -3176,6 +3187,18 @@
         1,
         0
       ],
+      "waits_for": [
+        {
+          "place": "beaver_pond",
+          "what": "chapter_2",
+          "about": "When a beaver pond drains, grass grows on its floor first. That this opens the meadow is a rule of the game."
+        },
+        {
+          "place": "backyard_wood",
+          "what": "chapter_2",
+          "about": "You learned what light does to the ground. That this opens the meadow is a rule of the game."
+        }
+      ],
       "starts": [
         {
           "id": "lawn",
@@ -3232,6 +3255,7 @@
       "id": "backyard_wood",
       "name": "Backyard wood",
       "near": "in eastern Pennsylvania",
+      "in_short": "Old trees, little light and garden weeds.",
       "region": "northeast_pa",
       "about": "Not one real place, but modeled on a shaded garden in woods above a creek, as told by the person who looks after it. The plants and animals they named are in, with those of the Pennypack deck that are known from forest, woodland, forest edge or streams, without fish and grasses. Of the garden plants gone wild, those on the state's invasive list are weeds here.",
       "source": "https://www.pa.gov/agencies/dcnr/conservation/wild-plants/invasive-plants/invasive-plant-fact-sheets",
@@ -3512,18 +3536,6 @@
           }
         ]
       },
-      "waits_for": [
-        {
-          "place": "meadow",
-          "what": "forest_birds",
-          "about": "Birds of the woods drop seeds of trees and shrubs as they cross open ground. That this opens the wood is a rule of the game."
-        },
-        {
-          "place": "pennypack",
-          "what": "shared_nursery",
-          "about": "Young plants raised by the creek can go into the shade of the wood. That this opens it is a rule of the game."
-        }
-      ],
       "research": {
         "step": "done",
         "says": "Works as it is, as a made-up place. We found no record of animals that travel between it and Pennypack.",
@@ -3534,6 +3546,7 @@
       "id": "upper_pennypack",
       "name": "Upper Pennypack",
       "near": "in Montgomery County, north of Philadelphia",
+      "in_short": "Old trees, bare ground and too many deer.",
       "region": "northeast_pa",
       "about": "The same species as the Pennypack Creek valley, further up the creek. We have no list for these woods alone. The kinds of trees at the start, and the size of the herd, are a choice for the game.",
       "source": "https://www.inaturalist.org/observations?place_id=137671&quality_grade=research&view=species",
@@ -3584,8 +3597,13 @@
         },
         {
           "place": "pennypack",
-          "what": "chapter_2",
+          "what": "living_bank",
           "about": "What runs off the land up the creek comes down to your banks. That this opens the woods up there is a rule of the game."
+        },
+        {
+          "place": "meadow",
+          "what": "forest_birds",
+          "about": "Birds of the woods drop seeds of trees and shrubs as they cross open ground. That this opens the woods is a rule of the game."
         }
       ],
       "starts": [

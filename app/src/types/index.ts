@@ -26,7 +26,7 @@ export interface RealPlace { facts: string[]; links: { title: string; url: strin
 /** How far the research on a place is, and what it says so far */
 export type Research = Omit<BundledResearch, 'says'> & { says: string };
 /** A deck, with the blocked streams that can be opened from there */
-export type PackDeck = Omit<BundledDeck, 'missing' | 'name' | 'near' | 'about' | 'real' | 'research'> & { research?: Research; name: string; missing?: string; near: string; about: string; real?: RealPlace };
+export type PackDeck = Omit<BundledDeck, 'missing' | 'in_short' | 'name' | 'near' | 'about' | 'real' | 'research'> & { research?: Research; name: string; missing?: string; in_short?: string; near: string; about: string; real?: RealPlace };
 /** A place that is not a game yet */
 export type Planned = Omit<PlannedPlace, 'name' | 'about' | 'real' | 'research'> & { research?: Research; name: string; about: string; real?: RealPlace };
 export type Start = NonNullable<PackDeck['starts']>[number];
