@@ -7,6 +7,7 @@
 
 import { load } from 'cheerio';
 import { delay } from './rate-limiter.js';
+import { isBlockMessage, wordsOf } from './online-check.js';
 
 interface ScrapedImage {
   url: string;
@@ -115,7 +116,9 @@ export async function fetchWikipediaPage(speciesName: string): Promise<string | 
   const response = await fetchPolitely(url);
   if (response.status === 404 || response.status === 410) return null;
   if (!response.ok) throw new Error(`Wikipedia answered ${response.status} for "${speciesName}"`);
-  return response.text();
+  const html = await response.text();
+  if (isBlockMessage(wordsOf(html))) throw new Error(`Wikipedia blocked the request for "${speciesName}"`);
+  return html;
 }
 
 /**
@@ -147,8 +150,7 @@ export function extractImageLink(html: string): string | null {
     
     return link || null;
   } catch (error) {
-    console.error('Error extracting image link from HTML:', error);
-    return null;
+    throw new Error(`Error extracting image link: ${error instanceof Error ? error.message : String(error)}`);
   }
 }
 
@@ -168,6 +170,7 @@ export async function fetchFilePageAndExtractData(fileLink: string): Promise<Scr
     if (!response.ok) throw new Error(`Wikipedia answered ${response.status} for "${fileLink}"`);
 
     const html = await response.text();
+    if (isBlockMessage(wordsOf(html))) throw new Error('Wikipedia blocked the file page request');
     const $ = load(html);
 
     // Extract image URL from the file page
@@ -356,8 +359,7 @@ export function extractConservationStatus(html: string): ConservationStatus | nu
 
     return null;
   } catch (error) {
-    console.error('Error extracting conservation status:', error);
-    return null;
+    throw new Error(`Error extracting conservation status: ${error instanceof Error ? error.message : String(error)}`);
   }
 }
 

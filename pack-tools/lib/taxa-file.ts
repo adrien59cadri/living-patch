@@ -13,8 +13,17 @@ export function loadTaxa(): TaxaFile {
 }
 
 /** Validates before writing, so a bad scrape can never corrupt the file. */
-export function saveTaxa(file: TaxaFile): void {
-  fs.writeFileSync(TAXA_PATH, JSON.stringify(TaxaFileSchema.parse(file), null, 2) + '\n', 'utf-8');
+export function saveTaxa(file: TaxaFile, destination = TAXA_PATH): void {
+  const contents = JSON.stringify(TaxaFileSchema.parse(file), null, 2) + '\n';
+  const dir = fs.mkdtempSync(path.join(path.dirname(destination), '.taxa-'));
+  const temporary = path.join(dir, 'taxa.json');
+  try {
+    fs.writeFileSync(temporary, contents, { encoding: 'utf-8', mode: fs.statSync(destination).mode & 0o777 });
+    fs.renameSync(temporary, destination);
+  } finally {
+    if (fs.existsSync(temporary)) fs.unlinkSync(temporary);
+    fs.rmdirSync(dir);
+  }
 }
 
 export function resolveCommonName(name: CommonName): string {

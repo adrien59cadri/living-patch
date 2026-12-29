@@ -33,8 +33,10 @@ export async function resolveWikipediaTitle(name: string): Promise<string | null
   const pages = json?.query?.pages;
   if (!pages) throw new Error(`Wikipedia returned no pages for "${name}"`);
   const page = Object.values(pages)[0];
-  if (!page || page.missing !== undefined || page.pageprops?.disambiguation !== undefined) return null;
-  return page.title ?? null;
+  if (!page) throw new Error(`Wikipedia returned no page for "${name}"`);
+  if (page.missing !== undefined || page.pageprops?.disambiguation !== undefined) return null;
+  if (!page.title) throw new Error(`Wikipedia returned no title for "${name}"`);
+  return page.title;
 }
 
 /**
@@ -59,7 +61,8 @@ export async function fetchLangLink(pageTitle: string, lang: string): Promise<st
   const pages = json?.query?.pages;
   if (!pages) throw new Error(`Wikipedia returned no pages for "${pageTitle}"`);
   const page = Object.values(pages)[0];
-  const raw = page?.langlinks?.[0]?.['*'];
+  if (!page) throw new Error(`Wikipedia returned no page for "${pageTitle}"`);
+  const raw = page.langlinks?.[0]?.['*'];
   return raw ? normaliseName(raw) : null;
 }
 

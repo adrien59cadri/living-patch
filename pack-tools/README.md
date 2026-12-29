@@ -48,8 +48,9 @@ From the repo root:
 npm run pack:validate                    # check all data
 npm run test:data                        # tests for the tools
 npm run fetch-images -- --only-missing   # fill in photos from Wikipedia
+npm run fix-broken-images -- --check      # report missing and broken photos
 npm run fetch-conservation-status -- --only-missing
-npm run fetch-names                      # fill in names
+npm run fetch-names -- --lang fr          # fill in French names
 npm run check:online                     # does the data still agree with its sources?
 ```
 
@@ -74,6 +75,20 @@ goes in `NAMES_LOOKED_AT` (`lib/online-check.ts`), with the reason.
 
 **What no script can tell:** whether the quote really supports the claim, and whether the verb and strength fit.
 Read those yourself.
+
+### Fetching and repairing data
+
+The four fetch and repair commands accept `--check` to report without changing `taxa.json`; `check:online --check`
+also avoids writing its page cache. `--fresh` makes the latter ask again instead of reading cached pages.
+`--delay <ms>` sets the delay between species or image checks; `--max <count>` limits species in the three
+`fetch-*` commands. `--only-missing` skips filled fields in those commands. `fetch-names` requires `--lang`;
+`fetch-conservation-status --overwrite` includes existing statuses. `fetch-images --fix-authors` targets missing
+or placeholder authors.
+
+Summaries distinguish found, not found and could not ask; an unavailable request gives a nonzero exit status.
+`fix-broken-images` replaces an existing image only after its address answers 404 or 410, never after a refusal
+or timeout. In write mode, completed changes are saved after every ten updates and at the end, using an atomic
+file replacement; an interrupted run may lose up to nine updates. `--check` writes no checkpoints.
 
 The commands that read Wikipedia wait when it answers "too many requests" (429). It asks scripts to say who runs
 them, so put a web page or an address first: `WIKIMEDIA_CONTACT=https://… npm run fetch-images -- --only-missing`.

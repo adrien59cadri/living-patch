@@ -12,9 +12,11 @@
  */
 
 import path from 'path';
+import { fileURLToPath } from 'url';
 import chalk from 'chalk';
 import { fetchLangName } from '../lib/wikipedia-names.js';
 import { RateLimiter } from '../lib/rate-limiter.js';
+import { createCheckpoint } from '../lib/checkpoint.js';
 import type { CommonName } from '../lib/schema.js';
 import { TAXA_PATH, loadTaxa, resolveCommonName, saveTaxa } from '../lib/taxa-file.js';
 
@@ -41,6 +43,7 @@ function printUsage() {
   console.error(`${chalk.gray('Options:')}`);
   console.error(`  --lang <code>       BCP-47 language code to fetch (required, e.g. fr, de, es)`);
   console.error(`  --only-missing      Skip species that already have the target lang key`);
+  console.error(`  --check             Report results without writing`);
   console.error(`  --delay <ms>        Delay between API requests (default: 500)`);
   console.error(`  --max <count>       Maximum number of species to process (for testing)`);
 }
@@ -50,11 +53,13 @@ function parseArgs(cliArgs: string[]): {
   delay: number;
   maxSpecies?: number;
   onlyMissing: boolean;
+  checkMode: boolean;
 } | null {
   let lang: string | undefined;
   let delay = 500;
   let maxSpecies: number | undefined;
   let onlyMissing = false;
+  let checkMode = false;
 
   for (let i = 0; i < cliArgs.length; i++) {
     if (cliArgs[i] === '--lang' && cliArgs[i + 1]) {
@@ -68,6 +73,8 @@ function parseArgs(cliArgs: string[]): {
       i++;
     } else if (cliArgs[i] === '--only-missing') {
       onlyMissing = true;
+    } else if (cliArgs[i] === '--check') {
+      checkMode = true;
     }
   }
 
@@ -77,7 +84,7 @@ function parseArgs(cliArgs: string[]): {
     return null;
   }
 
-  return { lang, delay, maxSpecies, onlyMissing };
+  return { lang, delay, maxSpecies, onlyMissing, checkMode };
 }
 
 // ---------------------------------------------------------------------------
@@ -88,14 +95,14 @@ function parseArgs(cliArgs: string[]): {
 // Main
 // ---------------------------------------------------------------------------
 
-async function main() {
-  const parsed = parseArgs(args);
+export async function main(cliArgs = args): Promise<number> {
+  const parsed = parseArgs(cliArgs);
 
   if (!parsed) {
-    process.exit(1);
+    return 1;
   }
 
-  const { lang, delay: requestDelay, maxSpecies, onlyMissing } = parsed;
+  const { lang, delay: requestDelay, maxSpecies, onlyMissing, checkMode } = parsed;
   const taxaFile = loadTaxa();
 
   console.log(chalk.blue(`🔍 Fetching ${lang.toUpperCase()} names from Wikipedia...`));
@@ -115,8 +122,10 @@ async function main() {
 
   let fetched = 0;
   let notFound = 0;
+  let unavailable = 0;
   let skipped = 0;
   let alreadyHad = 0;
+  const checkpoint = createCheckpoint(() => saveTaxa(taxaFile));
 
   for (let i = 0; i < speciesToProcess.length; i++) {
     const species = speciesToProcess[i];
@@ -137,6 +146,7 @@ async function main() {
       continue;
     }
 
+    let changed = false;
     try {
       process.stdout.write(
         `${chalk.cyan(progress)} ${displayName.padEnd(30, ' ')} → `,
@@ -150,13 +160,13 @@ async function main() {
         console.log(`${lang.toUpperCase()}: ${chalk.green(result)}  ✓`);
 
         // Upgrade plain string → multilingual object if needed
-        if (typeof species.common_name === 'string') {
-          species.common_name = { en: species.common_name, [lang]: result };
-        } else if (species.common_name && typeof species.common_name === 'object') {
-          (species.common_name as Record<string, string>)[lang] = result;
-        } else {
-          // common_name was undefined/null — set as object with just the lang key
-          species.common_name = { en: displayName, [lang]: result } as CommonName;
+        if (!checkMode) {
+          if (typeof species.common_name === 'string') {
+            species.common_name = { en: species.common_name, [lang]: result };
+          } else {
+            species.common_name = { ...species.common_name, [lang]: result };
+          }
+          changed = true;
         }
 
         fetched++;
@@ -167,42 +177,39 @@ async function main() {
     } catch (error) {
       console.log(chalk.red('✗ Error'));
       console.error(chalk.red(`  ${error instanceof Error ? error.message : String(error)}`));
-      notFound++;
+      unavailable++;
     }
+    if (changed) checkpoint.changed();
   }
 
+  checkpoint.flush();
   console.log();
   console.log(chalk.bold('Summary:'));
-  console.log(`${chalk.green(`✓ Names fetched:`)}   ${fetched}/${speciesToProcess.length - skipped - alreadyHad}`);
+  console.log(`${chalk.green('✓ Found:')} ${fetched}`);
   console.log(`${chalk.yellow(`✗ Not found:`)}        ${notFound}/${speciesToProcess.length - skipped - alreadyHad}`);
+  console.log(`${chalk.red('? Could not ask:')} ${unavailable}`);
   if (alreadyHad > 0) {
     console.log(`${chalk.blue(`→ Already had ${lang}:`)}  ${alreadyHad}/${speciesToProcess.length}`);
   }
   console.log(`${chalk.gray(`⊘ Skipped:`)}          ${skipped}/${speciesToProcess.length}`);
 
-  if (fetched === 0) {
+  if (fetched === 0 || checkMode) {
     console.log();
     console.log(chalk.gray('Nothing to write — pack unchanged.'));
-    process.exit(0);
+    return unavailable > 0 ? 1 : 0;
   }
 
-  // Write back
-  try {
-    saveTaxa(taxaFile);
-    console.log();
-    console.log(chalk.green('✓ Pack updated:'));
-    console.log(`  ${path.relative(process.cwd(), TAXA_PATH)}`);
-    console.log(`  ${chalk.cyan(fetched)} ${lang} names written to common_name.${lang}`);
-    process.exit(0);
-  } catch (error) {
-    console.error(chalk.red('❌ Error writing pack file:'));
-    console.error(chalk.gray(error instanceof Error ? error.message : String(error)));
-    process.exit(1);
-  }
+  console.log();
+  console.log(chalk.green('✓ Pack updated:'));
+  console.log(`  ${path.relative(process.cwd(), TAXA_PATH)}`);
+  console.log(`  ${chalk.cyan(fetched)} ${lang} names written to common_name.${lang}`);
+  return unavailable > 0 ? 1 : 0;
 }
 
-main().catch(error => {
-  console.error(chalk.red('❌ Unexpected error:'));
-  console.error(chalk.gray(error instanceof Error ? error.message : String(error)));
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().then(code => { process.exitCode = code; }).catch(error => {
+    console.error(chalk.red('❌ Unexpected error:'));
+    console.error(chalk.gray(error instanceof Error ? error.message : String(error)));
+    process.exitCode = 1;
+  });
+}

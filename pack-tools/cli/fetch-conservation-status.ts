@@ -13,9 +13,11 @@
  */
 
 import path from 'path';
+import { fileURLToPath } from 'url';
 import chalk from 'chalk';
 import { scrapeConservationStatus } from '../lib/wikipedia-scraper.js';
 import { RateLimiter } from '../lib/rate-limiter.js';
+import { createCheckpoint } from '../lib/checkpoint.js';
 import { TAXA_PATH, loadTaxa, resolveCommonName, saveTaxa } from '../lib/taxa-file.js';
 
 const args = process.argv.slice(2);
@@ -28,6 +30,7 @@ function printUsage() {
   console.error(`${chalk.gray('Options:')}`);
   console.error(`  --only-missing      Skip species that already have a status (update mode)`);
   console.error(`  --overwrite         Re-fetch even if a status already exists`);
+  console.error(`  --check             Report results without writing`);
   console.error(`  --delay <ms>        Delay between requests in milliseconds (default: 1000)`);
   console.error(`  --max <count>       Maximum number of species to process (for testing)`);
 }
@@ -37,11 +40,13 @@ function parseArgs(cliArgs: string[]): {
   maxSpecies?: number;
   onlyMissing: boolean;
   overwrite: boolean;
+  checkMode: boolean;
 } | null {
   let delay = 1000;
   let maxSpecies: number | undefined;
   let onlyMissing = false;
   let overwrite = false;
+  let checkMode = false;
 
   for (let i = 0; i < cliArgs.length; i++) {
     if (cliArgs[i] === '--delay' && cliArgs[i + 1]) {
@@ -54,20 +59,22 @@ function parseArgs(cliArgs: string[]): {
       onlyMissing = true;
     } else if (cliArgs[i] === '--overwrite') {
       overwrite = true;
+    } else if (cliArgs[i] === '--check') {
+      checkMode = true;
     }
   }
 
-  return { delay, maxSpecies, onlyMissing, overwrite };
+  return { delay, maxSpecies, onlyMissing, overwrite, checkMode };
 }
 
-async function main() {
-  const parsed = parseArgs(args);
+export async function main(cliArgs = args): Promise<number> {
+  const parsed = parseArgs(cliArgs);
 
   if (!parsed) {
-    process.exit(1);
+    return 1;
   }
 
-  const { delay: requestDelay, maxSpecies, onlyMissing, overwrite } = parsed;
+  const { delay: requestDelay, maxSpecies, onlyMissing, overwrite, checkMode } = parsed;
   const taxaFile = loadTaxa();
 
   console.log(chalk.blue('🔍 Fetching IUCN conservation status from Wikipedia...'));
@@ -86,9 +93,11 @@ async function main() {
   const rateLimiter = new RateLimiter(requestDelay);
 
   let successful = 0;
-  let failed: string[] = [];
-  let skipped: string[] = [];
+  const missing: string[] = [];
+  const unavailable: string[] = [];
+  const skipped: string[] = [];
   let alreadyHad = 0;
+  const checkpoint = createCheckpoint(() => saveTaxa(taxaFile));
 
   for (let i = 0; i < speciesToProcess.length; i++) {
     const species = speciesToProcess[i];
@@ -111,6 +120,7 @@ async function main() {
       continue;
     }
 
+    let changed = false;
     try {
       process.stdout.write(`${chalk.cyan(progress)} ${resolveCommonName(species.common_name)}... `);
 
@@ -120,43 +130,46 @@ async function main() {
 
       if (status) {
         console.log(chalk.green(`✓ ${status}`));
-        species.conservation_status = status;
+        if (!checkMode) {
+          species.conservation_status = status;
+          changed = true;
+        }
         successful++;
       } else {
         console.log(chalk.yellow('✗ Not found'));
-        failed.push(species.id);
+        missing.push(species.id);
       }
     } catch (error) {
       console.log(chalk.red('✗ Error'));
       console.error(chalk.red(`  ${error instanceof Error ? error.message : String(error)}`));
-      failed.push(species.id);
+      unavailable.push(species.id);
     }
+    if (changed) checkpoint.changed();
   }
 
+  checkpoint.flush();
   console.log();
   console.log(chalk.bold('Summary:'));
-  console.log(`${chalk.green('✓ Newly fetched:')} ${successful}/${speciesToProcess.length - alreadyHad}`);
+  console.log(`${chalk.green('✓ Found:')} ${successful}`);
   if (alreadyHad > 0) {
     console.log(`${chalk.blue('→ Already had status:')} ${alreadyHad}/${speciesToProcess.length}`);
   }
-  console.log(`${chalk.yellow('✗ Failed:')} ${failed.length}/${speciesToProcess.length - alreadyHad}`);
+  console.log(`${chalk.yellow('✗ Not found:')} ${missing.length}`);
+  console.log(`${chalk.red('? Could not ask:')} ${unavailable.length}`);
   console.log(`${chalk.gray('⊘ Skipped:')} ${skipped.length}/${speciesToProcess.length}`);
 
-  try {
-    saveTaxa(taxaFile);
+  if (!checkMode && successful > 0) {
     console.log();
     console.log(chalk.green('✓ Pack updated with conservation status:'));
     console.log(`  ${path.relative(process.cwd(), TAXA_PATH)}`);
-    process.exit(0);
-  } catch (error) {
-    console.error(chalk.red('❌ Error writing pack file:'));
-    console.error(chalk.gray(error instanceof Error ? error.message : String(error)));
-    process.exit(1);
   }
+  return unavailable.length > 0 ? 1 : 0;
 }
 
-main().catch(error => {
-  console.error(chalk.red('❌ Unexpected error:'));
-  console.error(chalk.gray(error instanceof Error ? error.message : String(error)));
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().then(code => { process.exitCode = code; }).catch(error => {
+    console.error(chalk.red('❌ Unexpected error:'));
+    console.error(chalk.gray(error instanceof Error ? error.message : String(error)));
+    process.exitCode = 1;
+  });
+}

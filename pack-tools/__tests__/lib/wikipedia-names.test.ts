@@ -23,6 +23,12 @@ describe('Wikipedia names', () => {
     await expect(fetchLangLink('Quercus alba', 'fr')).rejects.toThrow('403');
   });
 
+  it('reports malformed API pages instead of claiming that a name is missing', async () => {
+    fetchMock.mockImplementation(async () => new Response(JSON.stringify({ query: { pages: {} } })));
+    await expect(resolveWikipediaTitle('Quercus alba')).rejects.toThrow(/no page/i);
+    await expect(fetchLangLink('Quercus alba', 'fr')).rejects.toThrow(/no page/i);
+  });
+
   it('waits and retries when the API asks it to slow down', async () => {
     vi.useFakeTimers();
     fetchMock

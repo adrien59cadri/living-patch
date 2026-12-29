@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { hasQuote, isBlocked, isSpeciesName, iucnIn, judgeName, wordsOf } from '../../lib/online-check.js';
+import { hasQuote, isBlocked, isSpeciesName, iucnIn, judgeName, summarizeFindings, wordsOf } from '../../lib/online-check.js';
+
+it('does not count an inaccessible source as wrong or missing', () => {
+  expect(summarizeFindings([
+    { level: 'error', text: 'page gone' },
+    { level: 'warning', text: 'name needs review' },
+    { level: 'unavailable', text: 'refused' },
+  ])).toEqual({ wrong: 1, review: 1, unavailable: 1 });
+});
 
 describe('finding a quote', () => {
   const page = wordsOf('<p>Black Bears forage on the <i>flowering spikes</i><sup class="reference">[3]</sup> — after hibernation.</p><script>var no = "secret words"</script>');

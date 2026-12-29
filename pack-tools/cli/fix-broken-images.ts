@@ -16,6 +16,7 @@ import { fileURLToPath } from 'url';
 import chalk from 'chalk';
 import { scrapeSpeciesImage } from '../lib/wikipedia-scraper.js';
 import { RateLimiter } from '../lib/rate-limiter.js';
+import { createCheckpoint } from '../lib/checkpoint.js';
 import { TAXA_PATH, loadTaxa, resolveCommonName, saveTaxa } from '../lib/taxa-file.js';
 
 const args = process.argv.slice(2);
@@ -73,11 +74,11 @@ export function imageToSave(image: { url: string; author: string; source_url?: s
   return { url: image.url, author: image.author, ...(image.source_url ? { source_url: image.source_url } : {}) };
 }
 
-async function main() {
-  const parsed = parseArgs(args);
+export async function main(cliArgs = args): Promise<number> {
+  const parsed = parseArgs(cliArgs);
 
   if (!parsed) {
-    process.exit(1);
+    return 1;
   }
 
   const { delay: requestDelay, checkMode } = parsed;
@@ -139,10 +140,10 @@ async function main() {
     console.log();
     if (unavailableSpecies.length > 0) {
       console.error(chalk.yellow('Some images could not be checked. Run again later.'));
-      process.exit(1);
+      return 1;
     }
     console.log(chalk.green('✓ All images are valid!'));
-    process.exit(0);
+    return 0;
   }
 
   console.log();
@@ -158,7 +159,9 @@ async function main() {
   const rateLimiter = new RateLimiter(requestDelay);
 
   let fixedCount = 0;
-  let failedCount = 0;
+  let missingCount = 0;
+  let unavailableCount = 0;
+  const checkpoint = createCheckpoint(() => saveTaxa(taxaFile));
 
   for (let i = 0; i < toFix.length; i++) {
     const species = toFix[i];
@@ -169,6 +172,7 @@ async function main() {
       continue;
     }
 
+    let changed = false;
     try {
       process.stdout.write(`${chalk.cyan(progress)} Fetching for ${resolveCommonName(species.common_name)}... `);
 
@@ -180,52 +184,50 @@ async function main() {
         console.log(chalk.green('✓ Found'));
         if (!checkMode) {
           species.image = imageToSave(imageData);
+          changed = true;
         }
         fixedCount++;
       } else {
         console.log(chalk.yellow('✗ Not found on Wikipedia'));
-        failedCount++;
+        missingCount++;
       }
     } catch (error) {
       console.log(chalk.red('✗ Error'));
       console.error(chalk.red(`  Error: ${error instanceof Error ? error.message : String(error)}`));
-      failedCount++;
+      unavailableCount++;
     }
+    if (changed) checkpoint.changed();
   }
 
+  checkpoint.flush();
   console.log();
   console.log(chalk.bold('Fix Summary:'));
-  console.log(`${chalk.green('✓ Fixed:')} ${fixedCount}/${toFix.length}`);
-  console.log(`${chalk.red('✗ Unable to fix:')} ${failedCount}/${toFix.length}`);
+  console.log(`${chalk.green('✓ Found:')} ${fixedCount}`);
+  console.log(`${chalk.yellow('✗ Not found:')} ${missingCount}`);
+  console.log(`${chalk.red('? Could not ask:')} ${unavailableCount + unavailableSpecies.length}`);
 
   if (checkMode) {
     console.log();
     console.log(chalk.yellow('ℹ Check complete (no modifications made)'));
-    process.exit(unavailableSpecies.length > 0 ? 1 : 0);
+    return unavailableSpecies.length + unavailableCount > 0 ? 1 : 0;
   }
 
-  // Write modified pack back
-  try {
-    saveTaxa(taxaFile);
+  if (fixedCount > 0) {
     console.log();
     console.log(chalk.green('✓ Pack updated with fresh images:'));
     console.log(`  ${path.relative(process.cwd(), TAXA_PATH)}`);
     console.log(`  ${chalk.green(fixedCount)} broken/missing images replaced`);
-    if (failedCount > 0) {
-      console.log(`  ${chalk.yellow(failedCount)} species still need manual images`);
+    if (missingCount > 0) {
+      console.log(`  ${chalk.yellow(missingCount)} species still need manual images`);
     }
-    process.exit(unavailableSpecies.length > 0 ? 1 : 0);
-  } catch (error) {
-    console.error(chalk.red('❌ Error writing pack file:'));
-    console.error(chalk.gray(error instanceof Error ? error.message : String(error)));
-    process.exit(1);
   }
+  return unavailableSpecies.length + unavailableCount > 0 ? 1 : 0;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  main().catch(error => {
+  main().then(code => { process.exitCode = code; }).catch(error => {
     console.error(chalk.red('❌ Unexpected error:'));
     console.error(chalk.gray(error instanceof Error ? error.message : String(error)));
-    process.exit(1);
+    process.exitCode = 1;
   });
 }

@@ -92,6 +92,16 @@ const mockFilePageWithoutId = `
 `;
 
 describe('Wikipedia Scraper', () => {
+  it('treats a successful HTTP response containing a block page as unavailable', async () => {
+    fetchMock.mockResolvedValue({
+      ok: true,
+      status: 200,
+      text: async () => '<html><body>Request unsuccessful. Incapsula incident ID: 123</body></html>',
+    });
+    await expect(fetchWikipediaPage('Example')).rejects.toThrow(/blocked/i);
+    await expect(fetchFilePageAndExtractData('/wiki/File:Example.jpg')).rejects.toThrow(/blocked/i);
+  });
+
   describe('extractImageLink', () => {
     it('should extract image link from infobox biota', () => {
       const link = extractImageLink(mockInforboxWithImage);

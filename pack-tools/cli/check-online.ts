@@ -22,7 +22,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import chalk from 'chalk';
 import { loadDataset } from '../lib/dataset.js';
-import { PLACES, claimsOf, hasQuote, isBlocked, isSpeciesName, iucnIn, judgeName, wordsOf } from '../lib/online-check.js';
+import { PLACES, claimsOf, hasQuote, isBlocked, isSpeciesName, iucnIn, judgeName, summarizeFindings, wordsOf } from '../lib/online-check.js';
 import type { Finding, GbifMatch } from '../lib/online-check.js';
 import { delay } from '../lib/rate-limiter.js';
 import { userAgent } from '../lib/wikipedia-scraper.js';
@@ -41,12 +41,6 @@ const args = process.argv.slice(2);
 const changedAt = args.indexOf('--changed');
 const since = changedAt >= 0 ? args[changedAt + 1] : null;
 const words = args.filter((a, i) => !a.startsWith('--') && (changedAt < 0 || i !== changedAt + 1));
-const unknown = [...words.filter(w => !CHECKS.includes(w as Check)), ...args.filter(a => a.startsWith('--') && !['--changed', '--fresh', '--strict'].includes(a))];
-if (unknown.length > 0 || (changedAt >= 0 && !since)) {
-  console.error(chalk.red(unknown.length > 0 ? `Unknown: ${unknown.join(', ')}. Checks are ${CHECKS.join(', ')}` : '--changed needs a branch or commit'));
-  process.exit(2);
-}
-const wanted = words.length > 0 ? (words as Check[]) : CHECKS;
 
 const { taxa, interactions, packs, errors } = loadDataset(root);
 if (errors.length > 0) {
@@ -75,10 +69,10 @@ async function askJson<T>(url: string, init?: RequestInit): Promise<T> {
 }
 
 /** The words of a page or PDF, from an earlier run when there is one */
-async function read(url: string): Promise<{ text: string; asked: boolean }> {
+export async function read(url: string, options = { fresh: args.includes('--fresh'), checkMode: args.includes('--check') }): Promise<{ text: string; asked: boolean }> {
   const file = path.join(cacheDir, `${createHash('sha1').update(url).digest('hex')}.txt`);
   const age = fs.existsSync(file) ? (Date.now() - fs.statSync(file).mtimeMs) / 86_400_000 : Infinity;
-  if (!args.includes('--fresh') && age < CACHE_DAYS) return { text: fs.readFileSync(file, 'utf-8'), asked: false };
+  if (!options.fresh && age < CACHE_DAYS) return { text: fs.readFileSync(file, 'utf-8'), asked: false };
   const response = await ask(url.split('#')[0]);
   if (!response.ok) throw new Error(`answered ${response.status}`);
   const body = Buffer.from(await response.arrayBuffer());
@@ -91,8 +85,10 @@ async function read(url: string): Promise<{ text: string; asked: boolean }> {
     }
   } else text = wordsOf(body.toString('utf-8'));
   if (isBlocked(text)) throw new Error('sent no real page. It may shut out scripts: look at it in a browser');
-  fs.mkdirSync(cacheDir, { recursive: true });
-  fs.writeFileSync(file, text);
+  if (!options.checkMode) {
+    fs.mkdirSync(cacheDir, { recursive: true });
+    fs.writeFileSync(file, text);
+  }
   return { text, asked: true };
 }
 
@@ -122,7 +118,7 @@ async function quotes(): Promise<Finding[]> {
       } catch (error) {
         const why = error instanceof Error ? error.message : String(error);
         // A page that is gone is wrong. One that is busy, or shuts out scripts, may be fine
-        found.push({ level: /answered (404|410)/.test(why) ? 'error' : 'warning', text: `${url} ${why}` });
+        found.push({ level: /answered (404|410)/.test(why) ? 'error' : 'unavailable', text: `${url} ${why}` });
       }
     }
   }));
@@ -230,7 +226,13 @@ async function status(): Promise<Finding[]> {
 }
 
 const run: Record<Check, () => Promise<Finding[]>> = { quotes, names, ranges, status };
-async function main() {
+export async function main(): Promise<number> {
+  const unknown = [...words.filter(w => !CHECKS.includes(w as Check)), ...args.filter(a => a.startsWith('--') && !['--changed', '--fresh', '--strict', '--check'].includes(a))];
+  if (unknown.length > 0 || (changedAt >= 0 && !since)) {
+    console.error(chalk.red(unknown.length > 0 ? `Unknown: ${unknown.join(', ')}. Checks are ${CHECKS.join(', ')}` : '--changed needs a branch or commit'));
+    return 2;
+  }
+  const wanted = words.length > 0 ? (words as Check[]) : CHECKS;
   const all: Finding[] = [];
   for (const check of wanted) {
     console.log(chalk.bold(check));
@@ -239,16 +241,21 @@ async function main() {
       found = await run[check]();
     } catch (error) {
       // One service being down says nothing about the data, but it must not look like a pass
-      found = [{ level: 'error', text: `could not finish: ${error instanceof Error ? error.message : String(error)}` }];
+      found = [{ level: 'unavailable', text: `could not finish: ${error instanceof Error ? error.message : String(error)}` }];
     }
     for (const { level, text } of [...found].sort((a, b) => a.level.localeCompare(b.level) || a.text.localeCompare(b.text))) {
       console.log(level === 'error' ? chalk.red(`  ✗ ${text}`) : chalk.yellow(`  ⚠ ${text}`));
     }
     all.push(...found);
   }
-  const wrong = all.filter(f => f.level === 'error').length;
-  console.log(`\n${wrong} wrong, ${all.length - wrong} to look at`);
-  process.exit(wrong > 0 || (args.includes('--strict') && all.length > 0) ? 1 : 0);
+  const { wrong, review, unavailable } = summarizeFindings(all);
+  console.log(`\n${wrong} wrong, ${review} to look at, ${unavailable} could not ask`);
+  return wrong > 0 || unavailable > 0 || (args.includes('--strict') && review > 0) ? 1 : 0;
 }
 
-void main();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().then(code => { process.exitCode = code; }).catch(error => {
+    console.error(error instanceof Error ? error.message : String(error));
+    process.exitCode = 1;
+  });
+}
