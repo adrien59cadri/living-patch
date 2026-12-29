@@ -182,6 +182,7 @@ Grades are explained in the [README](README.md). **Read** says what we based it 
 | K192 | Laüt, [geography of Tronçais](https://books.openedition.org/feracf/2497) | Marmande and Sologne river network in the Cher basin; Petits Jardins slopes toward the Marmande valley, not proof of a particular reserve's drainage | B | Section 1.1 |
 | K193 | Fédération de pêche de l'Allier, [Pirot pond](https://www.federation-peche-allier.fr/project/plan-deau-de-pirot/) | Fishing federation describes a pond built on the Marmande and stocking; no ecological treatment comparison | C | Full page |
 | K194 | Fédération de pêche de l'Allier, [Tronçais pond](https://www.federation-peche-allier.fr/project/etang-de-troncais/) | Fishing federation describes a pond built by damming the Sologne; no ecological treatment comparison | C | Full page |
+| K196 | Centre-Val de Loire regional scientific council, [Beaumont opinion](https://www.centre-val-de-loire.developpement-durable.gouv.fr/IMG/pdf/2025-78_avis_apb_beaumont_41.pdf) | 2025 opinion mentions a decided disconnection from an unnamed watercourse and concern about future water supply; does not establish completion or the receiving river | C | Full one-page opinion |
 
 Wetland ratings of plants (`wetland_rating`) are the National Wetland Plant List's for the Eastern Mountains and Piedmont, read from [USDA PLANTS](https://plants.usda.gov/) in December 2026. 11 plants of the Eastern Pennsylvania guide have none.
 
