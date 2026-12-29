@@ -11,6 +11,7 @@ test('river maps keep an earlier regional save, openings and the cross-map way',
   };
   await page.addInitScript(saved => {
     localStorage.setItem('living-patch-game-guide', '{"done":true}');
+    localStorage.setItem('living-patch-preferences', '{"showDevelopment":true}');
     localStorage.setItem('living-patch-game-long-v1', JSON.stringify(saved));
     localStorage.setItem('living-patch-records-v1', JSON.stringify({ firsts: { valley: '2026-05-02' } }));
     localStorage.setItem('living-patch-game-world-v1', JSON.stringify({
@@ -22,6 +23,7 @@ test('river maps keep an earlier regional save, openings and the cross-map way',
   await page.getByRole('link', { name: /^Pennypack Creek/ }).click();
   await expect(page.getByRole('heading', { name: 'Pennypack Creek map' })).toBeVisible();
   await expect(page.getByRole('button', { name: /^Pennypack Creek valley \(woods\)/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^🚧 Pennypack mouth/ })).toBeVisible();
   await expect(page.getByRole('button', { name: /^Tinicum Marsh/ })).toHaveCount(0);
   const way = page.getByRole('region', { name: 'Way to Delaware at Philadelphia' });
   await way.getByRole('button', { name: 'What can cross' }).click();
