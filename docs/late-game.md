@@ -181,3 +181,11 @@ Short code: beaver_pond/wild/long-p3004!valley1/24/eve3ve2hep0a3a1ep1a2a0ea0a0a0
 `meadow/wild/long-t72il/24/ehe3vep0e2le2p0ep1ere2p0ep1elep2ep0evp1ea0a1a1e3lp3a1a1a1a1a4a3a3a4a4a4a4ega1ela2a1a2e2va2e2p4e3kep4e2te5C0ep1ega4a4a4a4a4ea3ea2a2a2ea0a0a0a0e5ge5/beaver_pond+Beaver pond+insect_common-eastern-bumble-bee,insect_monarch-butterfly,bird_red-tailed-hawk,bird_eastern-bluebird,bird_eastern-kingbird,bird_american-goldfinch,insect_american-bumble-bee,insect_hummingbird-clearwing+`
 
 `backyard_wood/wild/long-7y2s0/24/p0p1a0ehe2p0e2ve2p0ezzep1e2p0evep1e2p0p2evep1ze2p2p0e2p1p3a0a0a0a0a0a0a0a0a0a0a1a0a2a1a0a2a1a0e3ga0a1a0a1a4a4a4a3re3Gea0a0e3tea4a4a4a4ea4a1a1a0a0a0e4b64b17ea0b24ep6eC0ege2ya2a2a2ea2a2a2a2a2ea1a0e2ge5/meadow+Meadow+bird_eastern-kingbird,bird_northern-cardinal,bird_red-tailed-hawk,bird_white-throated-sparrow,bird_american-crow,bird_dark-eyed-junco,insect_eastern-tiger-swallowtail,insect_yellow-bumble-bee,insect_eastern-carpenter-bee,bird_mourning-dove,insect_american-bumble-bee,insect_hummingbird-clearwing+`
+
+Two more from 28 December 2026. Creek: turn 76, 106 species, 557 points.
+
+`pennypack/wild/long-yrwx7/24/ehe3p0e2b23e2vep0ep1e3p0ep1ve2a0ere2a4a0e3p3a1a1a1a1a3ea0a1a1a1a1a1a1a1e3grep4a4a4evea3a3a3a3a3a2a3a4a3ea0a0a4a3ega0a1a0a1a1ea0a1a0a1ea0a1a1a0e3p5b86e3p6oea1a0a1a0a1ega1a0e6p7a0b15O0e4p8C2e6p9C0e5C1ep0e6p1tye6/beaver_pond+Beaver pond+insect_common-eastern-bumble-bee,bird_great-blue-heron,insect_monarch-butterfly,bird_red-tailed-hawk,bird_eastern-bluebird,bird_eastern-kingbird,plant_common-duckweed,bird_american-goldfinch,insect_american-bumble-bee,insect_hummingbird-clearwing+`
+
+Tidal marsh: turn 41, 77 species, 592 points.
+
+`tinicum/wild/long-2f256/24/a0ehep0e2ve2p0evep1e2p0erep1a3a3a4e2gp2eve3p2etep3e2p2a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0e3ga0a0a0a0a0ep0ye9ge5/pennypack+Pennypack Creek valley+bird_pileated-woodpecker,bird_american-kestrel,bird_red-bellied-woodpecker,bird_canada-goose,insect_monarch-butterfly,bird_eastern-kingbird,insect_mourning-cloak,insect_black-swallowtail+++fish_american-eel`
