@@ -6,7 +6,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 1. Pull `main`. Check open pull requests, including drafts, and take the first unclaimed **Open** task in order, or the one requested.
 2. Open one draft pull request per task with the task number in its title (for example, `Task 12 — UK research`). That draft is the claim and stays claimed through review.
 3. Leave the task table unchanged in the task pull request. The reviewer marks the task **Done** with the pull request number after merging.
-4. Bring in changes from `main`, fix conflicts and failing checks, and say what you checked and what remains to decide. Mark the pull request ready and continue without waiting for review.
+4. Bring in changes from `main`, fix conflicts and failing checks, and say what you checked and what remains to decide. Once `npm run check` passes on the laptop, mark the pull request ready and continue. Do not wait for GitHub's checks, a review or a merge. The reviewer reports a failure in a note and solves conflicts between tasks.
 
 **Working without the player.** **The laptop** does the tasks. **The reviewer** plans, answers and merges, and is the only one the player talks to. So never wait for an answer in a chat box.
 1. **A question** goes under "Question for the reviewer" in the pull request, with your recommendation. If the choice is easy to undo, follow your recommendation and go on. If not, leave the pull request a draft and take the next task
