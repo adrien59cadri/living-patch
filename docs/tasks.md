@@ -26,7 +26,8 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 64 | [Place sheets: the coast](#64-place-sheets-the-coast) | Research | Medium | Open |
 | 65 | [Place sheets: the Loire, the mountains and the north](#65-place-sheets-the-loire-the-mountains-and-the-north) | Research | Large | After 59 |
 | 66 | [Place sheets: the salmon river and one UK map](#66-place-sheets-the-salmon-river-and-one-uk-map) | Research | Medium | After 64 |
-| 67 | [Bird facts from Cornell's guide](#67-bird-facts-from-cornells-guide) | Script, skill | Medium | Later, needs Cornell's terms |
+| 68 | [Review the extractors](#68-review-the-extractors) | Script, data | Medium | Open |
+| 67 | [Bird facts from Cornell's guide](#67-bird-facts-from-cornells-guide) | Script, skill | Medium | After 68, needs Cornell's terms |
 | 54 | [Effort that can't be hoarded](#54-effort-that-cant-be-hoarded) | Rules | Medium | Waits for the player |
 | 55 | [A map with real choices](#55-a-map-with-real-choices) | Design | Medium | Waits for the player |
 
@@ -413,3 +414,31 @@ Claude suggests 1 first, with more places than one needs to finish. See [maps](m
 **Watch out**: `check:online` cannot open Cornell's pages to check a quote. Plan how a person confirms it.
 
 **Done when** the terms are recorded, ten birds from Pennsylvania have been tried, and the pull request compares what was found with what the packs hold.
+
+## 68. Review the extractors
+
+**Goal.** The commands that fill in data from other sites tell the truth when something fails, credit photos properly, and share one base that a [new source](#67-bird-facts-from-cornells-guide) can use.
+
+The commands are `fetch-images`, `fix-broken-images`, `fetch-names` and `fetch-conservation-status`. `check:online` reads the same sites.
+
+**Found on a first reading** (December 2026). Confirm each with a failing test, then fix it.
+- **A refusal looks like "not found".** `fetchPolitely` gives up with an error after five tries, but `fetchWikipediaPage` catches it and answers that there is no page. `fetch-names` does not wait or try again at all
+- **`fix-broken-images` can replace a good photo.** Any failure counts as broken, even a slow answer or "too many requests". It also drops `source_url` when it writes. 21 photos have none, perhaps for this reason
+- **No photo has its license.** We keep the address, the author and the page, and nothing in the app names a license. Many Wikimedia photos ask for one
+- **50 of 740 photos name only "Wikimedia Commons"** as the author
+- **Pages of several meanings pass as species.** `fetch-names` looks for that category in the answer, but never asks for it
+- **Photos and authors are cut out of web pages** with many special cases. The Wikimedia API gives the author and license as data. Try it on 30 photos first, and compare
+- **Work is saved only at the end.** A long run that stops loses everything
+
+**Then**
+- One place that asks politely, waits, tries again and keeps a local copy. All commands and `check:online` use it
+- Three answers, kept apart: found, not there, could not ask. Only "not there" may lead to a change
+- `--check` changes nothing in every command, and the options have the same names
+- Say what each command could fill in now: for example 234 of 740 species have no conservation status, and many plants and groups never will
+- Decide whether `fix-broken-images` should be a part of `fetch-images`
+
+**Then the data**, in its own pull request: licenses, missing authors and `source_url`. The app shows author and license with a photo. A person looks at every photo that changes.
+
+**Watch out**: tests use saved answers, never the network. Long runs respect the limits of each site.
+
+**Done when** each point above is fixed or explained, and the guide in [pack tools](../pack-tools/README.md) matches the commands.
