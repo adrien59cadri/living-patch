@@ -198,6 +198,17 @@ Steps 1 to 4 need no new rules number.
 | 5 | Each place its own help, then places that wait. Tasks 88 and 89 | Large | New games only. **New number** | `prices.ts`, `game.ts`, deck data, How to play |
 | 6 | Life that arrives at a new chapter, after task 83 | Large | A new move, in new games only. **New number** | `game.ts`, `arrivals.ts`, `debugLog.ts`, chapter screen |
 
+## 10. Chapter 5 belongs to the whole map
+
+An idea of the player for later. Chapters 1 to 4 finish a place. **Chapter 5 is played on several places at once**, or on the whole watershed.
+
+- **Its goals are ones that no single place can reach.** An eel that gets from the marsh to the brook. A flood that does less harm at the bottom because the ponds and woods above hold water. An animal that needs more room than one patch
+- **Animals that need a large range** are its best reward: they come to the map, not to a patch. They stay while enough connected places suit them, and leave when a link breaks. Candidates to check: bobcat, black bear, fisher and river otter in Pennsylvania
+- **It shows on the map**: one view of all places, a few moves for the whole map, and no cards
+- **It fits what is decided**: a place is still finished after chapter 4, and a map after about six places. Chapter 5 would then be the end of the map, and what makes the choice of neighbors matter
+
+Not settled: how time runs in several places at once, and how a saved game of one place stays as it was. [Task 93](tasks.md#93-chapter-5-for-the-whole-map) works it out, and [task 94](tasks.md#94-animals-that-need-a-large-range) finds the animals.
+
 ## The player's answers
 
 1. **Fewer near copies. Answered: yes.** The broken dam and the overgrown field are no places of their own. They stay in single patches

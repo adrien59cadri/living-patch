@@ -1570,6 +1570,38 @@
           "fr": "Site retenu : une prairie inondable à Saint-Vincent-de-Paul, où l’eau est retenue pour la reproduction du brochet."
         }
       }
+    },
+    {
+      "name": "Camargue",
+      "icon": "🦩",
+      "region": "france",
+      "map_spot": [
+        2,
+        4
+      ],
+      "state": "idea",
+      "about": {
+        "en": "The delta of the Rhône. Old salt ponds behind a sea wall: hold the sea out, or let it back in?",
+        "fr": "Le delta du Rhône. D’anciens salins derrière une digue : retenir la mer, ou la laisser revenir ?"
+      },
+      "real": {
+        "facts": [
+          {
+            "en": "At Salin-de-Giraud, salt was made until 2008. Since 2011 seawater is no longer pumped in, and the wall along the sea is left to give way.",
+            "fr": "À Salin-de-Giraud, on a produit du sel jusqu’en 2008. Depuis 2011, on n’y pompe plus d’eau de mer et on laisse céder la digue du front de mer."
+          },
+          {
+            "en": "Plants of the salt marsh and plants under water have come back.",
+            "fr": "Les plantes des prés salés et les plantes aquatiques sont revenues."
+          }
+        ],
+        "links": [
+          {
+            "title": "Climate-ADAPT: the former saltworks of the Camargue",
+            "url": "https://climate-adapt.eea.europa.eu/en/metadata/case-studies/adaptive-restoration-of-the-former-saltworks-in-camargue-southern-france"
+          }
+        ]
+      }
     }
   ]
 }
