@@ -62,7 +62,7 @@ const tried = new Map<string, number>();
 /** A legal move at random. Kinds are drawn first, or cards would crowd out the rest */
 function anyMove(a: Board, left: GameState, b: Board, right: GameState, random: () => number): Move {
   const ids = [...a.speciesById.keys(), ...(a.opens ?? []).map(o => o.to), ...(a.roads ?? []).map(r => r.to), ...EVENT_IDS, RAISE_SCARCEST];
-  const moves: Move[] = [...WITHOUT.map(type => ({ type })), ...WITH_ID.flatMap(type => ids.map(id => ({ type, id })))];
+  const moves: Move[] = [...WITHOUT.map(type => ({ type })), ...WITH_ID.flatMap(type => ids.map(id => ({ type, id })))] as Move[];
   for (const move of moves) assert.equal(oldPrices.priceOf(a, left, move), prices.priceOf(b, right, move), JSON.stringify(move));
   const legal = moves.filter(move => oldPrices.canDo(a, left, move));
   const kinds = [...new Set(legal.map(m => m.type))];

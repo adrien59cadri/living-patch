@@ -17,7 +17,7 @@ const animal = taxa.find(s => sample.needs.has(s.id) && !s.outbreaks)!;
 // Replicate one five-node web, keeping the edge count per species constant.
 function web(size: number) {
   const b: Board = {
-    seed: 'audit', setting: sample.setting, setback: sample.setback, setbackStrikes: 12,
+    seed: 'audit', setting: sample.setting, setback: sample.setback, setbackStrikes: 12, grazer: sample.grazer,
     herd: 0, wish: null, invaders: [], start: [], deck: [], links: [], speciesById: new Map(),
     browsed: new Map(), needs: new Map(), eats: new Map(), hunters: new Map(), room: {},
   };

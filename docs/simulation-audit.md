@@ -86,6 +86,24 @@ Over 16 deals, planting at random without any care reaches 59% of the best score
 
 **Limits.** A gift for each finished chapter was not tried: no place has more neighbors than it has chapters, so every neighbor would get one. The ten places are the six of today and second copies of four of them. Which places are closed at the start is left out. The player does not plan for what a neighbor needs.
 
+## Daily patches with a goal (rules 24, December 2026)
+
+`npm run audit:goals` tries three starts and four goals for a daily patch of 16 turns: 24 deals in each of seven places, six simple players, with the same result twice. The starts are made in the script, not in the game. Two of its goals were first set higher, at 12 plants and 10 animals. Then some places had only one way to reach them.
+
+| Start | Goal for the day | Deer or weeds first, then plants | All care | All care, no volunteers | Verdict |
+|---|---|---:|---:|---:|---|
+| **Too many deer**: four, and one plant is gone | At most 2 deer and 10 plants | 83% | 92% | 93% | **Passes** in all seven places |
+| **Overrun by weeds**: each weed has spread twice | No weed left and 8 animals | 71% | 95% | 73% | **Passes** in all seven places |
+| **Nearly bare ground**: one plant left | 20 species, none lost in the last 4 turns | 30% (deer first) | 58% | 54% | **Passes** in six. In Lower Pennypack only one player does it |
+
+- **Ending turns** never reaches a goal, and planting without care reaches the third in 2% of deals
+- **"4 hunters stay" fails**: planting whatever fits does as well as or better than care with weeds, so it rewards luck
+- "Passes" means that in each place at least two of the players reach the goal in a quarter of the deals or more
+
+**To build** ([task 127](tasks.md#127-build-the-goals-for-daily-patches)): the three pairs take turns with today's ordinary patches, say one day in two. The goal takes the place of the wish. The third is left out in Lower Pennypack. The score stays, as how well it was done.
+
+**Limits.** These players are simple, so a person may find the goals easier. Whether they are fun is for the player to say.
+
 ## Matched deals
 
 Daily games used March 1–6, 2027 in each of six locations. Cards buys random affordable species. Random care adds maintenance to that strategy. Care keeps maintenance and ranks affordable species by (1 + links + unlocks) divided by cost. All randomness is seeded. Figures are means except counts of wishes achieved.
