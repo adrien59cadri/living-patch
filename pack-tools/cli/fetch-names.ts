@@ -16,6 +16,7 @@ import { fileURLToPath } from 'url';
 import chalk from 'chalk';
 import { fetchLangName } from '../lib/wikipedia-names.js';
 import { RateLimiter } from '../lib/rate-limiter.js';
+import { RequestClient, sitePause } from '../lib/request.js';
 import { createCheckpoint } from '../lib/checkpoint.js';
 import type { CommonName } from '../lib/schema.js';
 import { TAXA_PATH, loadTaxa, resolveCommonName, saveTaxa } from '../lib/taxa-file.js';
@@ -44,6 +45,7 @@ function printUsage() {
   console.error(`  --lang <code>       BCP-47 language code to fetch (required, e.g. fr, de, es)`);
   console.error(`  --only-missing      Skip species that already have the target lang key`);
   console.error(`  --check             Report results without writing`);
+  console.error(`  --fresh             Ask again instead of using cached answers`);
   console.error(`  --delay <ms>        Delay between API requests (default: 500)`);
   console.error(`  --max <count>       Maximum number of species to process (for testing)`);
 }
@@ -54,12 +56,14 @@ function parseArgs(cliArgs: string[]): {
   maxSpecies?: number;
   onlyMissing: boolean;
   checkMode: boolean;
+  fresh: boolean;
 } | null {
   let lang: string | undefined;
   let delay = 500;
   let maxSpecies: number | undefined;
   let onlyMissing = false;
   let checkMode = false;
+  let fresh = false;
 
   for (let i = 0; i < cliArgs.length; i++) {
     if (cliArgs[i] === '--lang' && cliArgs[i + 1]) {
@@ -75,6 +79,8 @@ function parseArgs(cliArgs: string[]): {
       onlyMissing = true;
     } else if (cliArgs[i] === '--check') {
       checkMode = true;
+    } else if (cliArgs[i] === '--fresh') {
+      fresh = true;
     }
   }
 
@@ -84,7 +90,7 @@ function parseArgs(cliArgs: string[]): {
     return null;
   }
 
-  return { lang, delay, maxSpecies, onlyMissing, checkMode };
+  return { lang, delay, maxSpecies, onlyMissing, checkMode, fresh };
 }
 
 // ---------------------------------------------------------------------------
@@ -102,7 +108,7 @@ export async function main(cliArgs = args): Promise<number> {
     return 1;
   }
 
-  const { lang, delay: requestDelay, maxSpecies, onlyMissing, checkMode } = parsed;
+  const { lang, delay: requestDelay, maxSpecies, onlyMissing, checkMode, fresh } = parsed;
   const taxaFile = loadTaxa();
 
   console.log(chalk.blue(`🔍 Fetching ${lang.toUpperCase()} names from Wikipedia...`));
@@ -119,6 +125,7 @@ export async function main(cliArgs = args): Promise<number> {
   console.log();
 
   const rateLimiter = new RateLimiter(requestDelay);
+  const client = new RequestClient({ readCache: true, writeCache: !checkMode, fresh, pause: sitePause, retryNetwork: true });
 
   let fetched = 0;
   let notFound = 0;
@@ -153,7 +160,7 @@ export async function main(cliArgs = args): Promise<number> {
       );
 
       const result = await rateLimiter.execute(() =>
-        fetchLangName(species.latin_name, displayName, lang)
+        fetchLangName(species.latin_name, displayName, lang, client)
       );
 
       if (result) {

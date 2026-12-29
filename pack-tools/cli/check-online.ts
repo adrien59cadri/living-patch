@@ -25,12 +25,11 @@ import { loadDataset } from '../lib/dataset.js';
 import { PLACES, claimsOf, hasFailed, hasQuote, isBlocked, isSpeciesName, iucnIn, judgeName, summarizeFindings, wordsOf } from '../lib/online-check.js';
 import type { Finding, GbifMatch } from '../lib/online-check.js';
 import { delay } from '../lib/rate-limiter.js';
-import { userAgent } from '../lib/wikipedia-scraper.js';
+import { RequestClient, sitePause } from '../lib/request.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const cacheDir = path.join(root, '.cache', 'pages');
 const CACHE_DAYS = 30;
-const TRIES = 3;
 /** Between two pages of one site. Different sites are read at the same time */
 const PAUSE = 700;
 const WIKIPEDIA_PAUSE = 1500;
@@ -38,6 +37,10 @@ const WIKIPEDIA_PAUSE = 1500;
 const CHECKS = ['quotes', 'names', 'ranges', 'status'] as const;
 type Check = (typeof CHECKS)[number];
 const args = process.argv.slice(2);
+const client = new RequestClient({
+  readCache: true, writeCache: !args.includes('--check'), fresh: args.includes('--fresh'),
+  pause: sitePause, retryNetwork: true, attempts: 3,
+});
 const changedAt = args.indexOf('--changed');
 const since = changedAt >= 0 ? args[changedAt + 1] : null;
 const words = args.filter((a, i) => !a.startsWith('--') && (changedAt < 0 || i !== changedAt + 1));
@@ -48,19 +51,7 @@ if (errors.length > 0) {
   process.exit(2);
 }
 
-async function ask(url: string, init: RequestInit = {}): Promise<Response> {
-  for (let attempt = 1; ; attempt++) {
-    try {
-      const response = await fetch(url, { ...init, headers: { 'User-Agent': userAgent(), ...init.headers }, signal: AbortSignal.timeout(30_000) });
-      if (response.ok || attempt === TRIES || ![429, 500, 502, 503, 504].includes(response.status)) return response;
-      const asked = Number(response.headers.get('retry-after')) * 1000;
-      await delay(Math.min(asked > 0 ? asked : 8000 * attempt, 60_000));
-    } catch (error) {
-      if (attempt === TRIES) throw error;
-      await delay(3000 * attempt);
-    }
-  }
-}
+const ask = (url: string, init: RequestInit = {}, cache = true) => client.fetch(url, init, { cache });
 
 async function askJson<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await ask(url, init);
@@ -73,7 +64,7 @@ export async function read(url: string, options = { fresh: args.includes('--fres
   const file = path.join(cacheDir, `${createHash('sha1').update(url).digest('hex')}.txt`);
   const age = fs.existsSync(file) ? (Date.now() - fs.statSync(file).mtimeMs) / 86_400_000 : Infinity;
   if (!options.fresh && age < CACHE_DAYS) return { text: fs.readFileSync(file, 'utf-8'), asked: false };
-  const response = await ask(url.split('#')[0]);
+  const response = await ask(url.split('#')[0], {}, false);
   if (!response.ok) throw new Error(`answered ${response.status}`);
   const body = Buffer.from(await response.arrayBuffer());
   let text: string;

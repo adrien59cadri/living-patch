@@ -71,6 +71,9 @@ export const ImageSchema = z
     url: z.string().url('Image URL must be a valid URL'),
     author: z.string().min(1),
     source_url: z.string().url().optional(),
+    license: z.string().min(1).optional(),
+    license_url: z.string().url().optional(),
+    attribution: z.string().min(1).optional(),
   })
   .strict();
 
