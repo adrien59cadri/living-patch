@@ -61,23 +61,36 @@ A stage adds to the ones before and takes nothing away. **To settle**: today the
 
 ### One map, one watershed
 
-An idea of the player (December 2026): **draw each map around one river**, from its springs to the sea. Water, fish and mud then join the places by themselves, and what you do upstream shows downstream. How today's ideas would fall:
+The player's decision (December 2026): **each map is one river that a person can walk along**, with the land around it. Water, fish and mud then join the places by themselves, and what you do upstream shows downstream. Pennypack Creek is the model for the size: it belongs to the Delaware, yet it is a map of its own. A bay with the small rivers that end in it is a map too, like New York Harbor. So **France becomes several maps**.
 
-| Watershed | Places, from the springs down | What changes |
-|---|---|---|
-| Delaware | Mountain brook, Beaver pond, Upper and Lower Pennypack, Mussel river, Tinicum Marsh, with the Meadow and the woods beside them | Nothing. This is the first map |
-| Hudson and New York Harbor | Oyster reef, clam bay, brackish marsh | The Pine Barrens leave this map |
-| Pine Barrens | A site on Rancocas Creek, or one on the coast side | The creek is the only large watershed there that [runs west into the Delaware](https://pinelandsalliance.org/?p=93). A site on it could join the first map |
-| Élorn | Élorn valley | One place so far. It needs more reaches |
-| Loire | Loire and Cher, Sologne, Tronçais | Same as the draft below |
-| Rhône | Écrins, Vercors, Chartreuse, then the **Camargue** | The mountains get a river and a sea |
-| Leyre | Les Landes (Sore), then Arcachon | Sore lies on the Petite Leyre, and the Leyre [ends in the bay](https://en.wikipedia.org/wiki/Eyre_(river)). Two places that are really joined |
-| Adour | Marshes of the Adour | One place so far |
-| Small Basque rivers | Basque Country | Its rivers [reach the sea by themselves](https://www.gesteau.fr/sites/default/files/gesteau/content_files/document/pagd-sage-cotiers_basques_v8.pdf), between the Adour and the Bidassoa |
-| Savannah | To be found upstream, then **Tybee Island** at its mouth | A new region, with no species list yet |
-| Klamath | Five reaches | As in the draft below |
+**When a map lacks a place**
+1. Look in the same watershed first: a reach, a side stream, the mouth, or the land beside it
+2. Nothing found? **Invent one that could be there**, on a kind of land that the watershed has, with species that live there and causes that have a source. Its sheet and its page in the app say "Invented place". Never give it the name, the results or the numbers of a real site
+3. Five or six places are enough. Fewer than three is not a map yet
 
-Rows without a link are common geography, not checked against a source yet. For Tronçais, Chartreuse and Écrins a first search found no clear answer. A place that no river joins, such as spoil heaps, can lie beside the map or stay out.
+**Draft of the maps**, from the places that we have:
+
+| Map | Places we have, from the springs down | To look for | State |
+|---|---|---|---|
+| **Pennypack Creek** | Meadow, Worn-out farm field, Beaver pond, Upper Pennypack, Lower Pennypack. Backyard wood (invented) | The mouth on the Delaware | **Ready to be a map**: five to play |
+| **The Delaware** | Mountain brook, Pine woods on Rancocas Creek, Mussel river (Schuylkill), Tinicum Marsh (Darby Creek), Second reef, Brackish marsh | Nothing. It has six | One to play |
+| **New York Harbor** | Oyster reef, and Clam bay on Long Island if bays may be neighbors | A tidal marsh of the Hudson, a street that drains to the harbor | One to play. The best home for pollution |
+| **Wading and Mullica** | Cedar swamp, Pine Barrens on the coast side | The bay at the mouth | Two researched |
+| **Élorn and the bay of Brest** | Élorn valley, and the hedge farm on the Mignonne | The dam and its lake, the salmon's spawning beds, the river mouth, the bay | One to play |
+| **Leyre and Arcachon Bay** | Sore, then Graveyron | The wooded river between them, the delta, the bay | Two researched, **really joined by water** |
+| **Adour** | Marsh of Saint-Vincent-de-Paul | Upstream, and the mouth | One researched |
+| **Small Basque rivers** | Rhune–Choldocogagna | A river valley, the mouth | One researched |
+| **Loire at Beaugency** | Sandbanks | Side arms, wet woods | One researched |
+| **Cher or Sologne** | Tronçais, Étang de Beaumont | Which river drains each | Two researched |
+| **Drôme, Isère or Guiers** | Vercors, Écrins, Chartreuse | One valley of the three to begin with | Three researched, in different valleys |
+| **Camargue** | The old salt ponds | Upstream on the lower Rhône | Idea |
+| **Savannah** | Tybee Island | Upstream. We have no species list for Georgia | Idea |
+| **Klamath** | Five reaches | | Researched |
+
+- The spoil heaps of Nord–Pas-de-Calais join the map of the river that drains them, or stay a single patch
+- Some maps will stay small ideas. **Finish a few rivers** rather than start all of them: after Pennypack, the Delaware, then one of the Élorn and the Leyre
+- A saved game belongs to its place, not to its map, so places can move to another map without losing a game. [Task 74](tasks.md#74-the-world-map-as-the-campaign) checks this
+- [Task 100](tasks.md#100-fill-the-river-maps) checks which river drains each place and fills the maps
 
 ## 1. From the mountains to the marsh
 
@@ -136,7 +149,7 @@ The [coast sheets](sheets/coast.md) compare real sites and recommend separate wa
 
 ## 3. France
 
-Eleven places in [places in France](places-france.md), and the Camargue below. They lie too far apart for one map with real links. The draft groups them into three lines; the journeys still need evidence.
+Eleven places in [places in France](places-france.md), and the Camargue below. They lie too far apart for one map with real links. An earlier draft grouped them into the three lines below. **[Several river maps](#one-map-one-watershed) replace it.**
 
 | Line | Places | What joins them | What is new |
 |---|---|---|---|
@@ -189,12 +202,12 @@ Nobody builds on these before an answer.
 | 2 | One gift per finished chapter, to one neighbor? | Yes |
 | 3 | May the player choose what the land becomes, with two good endings? For example a field that stays open, or grows into a wood | Yes. This is the heart of changing the land |
 | 4 | Only the changes listed for a place, or any land into any other? | Only the listed ones, so it stays true |
-| 5 | Give the harbor and the Pine Barrens a map of their own? | Yes, the coast |
-| 6 | Which map comes after Pennsylvania? | The Atlantic line in France, as the Élorn valley is already playable |
-| 7 | Three lines in France, or one big map? | Three lines on one screen |
+| 5 | Give the harbor and the Pine Barrens a map of their own? | **Decided:** the harbor yes. The Pine Barrens go by their river |
+| 6 | Which map comes after Pennypack? | The Delaware: it is next door, has six places and uses the same species |
+| 7 | Three lines in France, or one big map? | **Decided:** several maps, [one for each river](#one-map-one-watershed) |
 | 8 | [Effort that can't be hoarded](tasks.md#54-effort-that-cant-be-hoarded): keep at most 15, big jobs over turns, more for many cards at once? | Yes, all three, after a trial together |
 | 9 | A drought that hurts new plants in the meadow? | Not yet, only clearer words |
 | 10 | An optional summary when the plants run out? | Yes |
 | 11 | Is the reef's first chapter calm or boring? | Only the player can say |
 | 12 | The Florida draft has 206 species and no links. Keep it? | Leave it out of the work until a map needs it |
-| 13 | One map for each watershed? Then the three lines of France become the Loire, the Rhône and the Atlantic coast | Yes, for new maps. Pennsylvania already is one |
+| 13 | One map for each watershed? | **Decided:** yes, or for a part of one. Pennypack is a map of its own |
