@@ -53,6 +53,19 @@ A task that turns out to need a change to `game.ts` or a new `LONG_RULES` number
 - Nobody can be asked to do what the patch does not offer: no deer, weeds, fences or volunteers pulling weeds, unless a source supports them
 - Compare a player who surveys, one who only brings oysters and one who only ends turns. The last one must not win
 
+**Before the merge of [#206](https://github.com/adrien59cadri/living-patch/pull/206).** The review found the code sound and old games unchanged. But once it is on main, saved reef games must keep their rules, so settle these first. Measured on 48 deals per mode, 60 turns:
+
+| Mode | How it was played | Chapter 1 done after turn | All four chapters done after turn |
+|---|---|---|---|
+| Let them come | One shell, and a survey when wild young are there | 1 | 4 (median), 16 at most |
+| Let them come | The same with three shells and the care bot | 1 | 4 (median), 8 at most |
+| Long | Three shells, surveys and the care bot | 1 | 13 (median) |
+
+- **It is over too soon.** Other places need 11 to 28 turns for chapter 1 alone with the care bot. Give the reef goals of that size: oysters of several ages, a reef that grew by itself for much longer, a food web with hunters. Give the same table for the new goals, with 48 deals per mode
+- **It opens the map too easily.** Chapter 1 takes one turn, and finishing it opens Pennypack, the Beaver pond and the Meadow. A place in development should not open others
+- **Young oysters need shell.** The job says "Add three young on shell", but it can be bought with no shell laid
+- **Its last chapter leaves nothing to do.** The care bot ends with 164 to 226 effort. [Task 47](#47-when-let-them-come-runs-out-of-choices) looks for the answer for all places, so do not add one for the reef alone
+
 **Done when** a player starts it from the map and plays it like any other patch, and no page or setting mentions a separate oyster game.
 
 ## 45. Split game.ts
@@ -77,6 +90,10 @@ A task that turns out to need a change to `game.ts` or a new `LONG_RULES` number
 A second real game, in the Meadow, went the same way: the last card on turn 45, no species lost in 54 turns, 93 species, 76 effort saved and nothing to spend it on. It planted nothing for 19 turns, and between turns 28 and 41 it saved up for three big works (65 effort) without planting. It never lost anything by waiting.
 
 `meadow/wild/long-t72il/24/ehe3vep0e2le2p0ep1ere2p0ep1elep2ep0evp1ea0a1a1e3lp3a1a1a1a1a4a3a3a4a4a4a4ega1ela2a1a2e2va2e2p4e3kep4e2te5C0ep1ega4a4a4a4a4ea3ea2a2a2ea0a0a0a0e5ge5/beaver_pond+Beaver pond+insect_common-eastern-bumble-bee,insect_monarch-butterfly,bird_red-tailed-hawk,bird_eastern-bluebird,bird_eastern-kingbird,bird_american-goldfinch,insect_american-bumble-bee,insect_hummingbird-clearwing+`
+
+A third, in the Backyard wood: the last card on turn 46, 107 species, 43 effort saved on turn 53 and no card left. It planted one card in the first 21 turns, then 18 on turn 22. So in both games the best plan was to buy volunteers first and plant everything at once later. Look at that too: is waiting too safe, and does an early plant give too little?
+
+`backyard_wood/wild/long-7y2s0/24/p0p1a0ehe2p0e2ve2p0ezzep1e2p0evep1e2p0p2evep1ze2p2p0e2p1p3a0a0a0a0a0a0a0a0a0a0a1a0a2a1a0a2a1a0e3ga0a1a0a1a4a4a4a3re3Gea0a0e3tea4a4a4a4ea4a1a1a0a0a0e4b64b17ea0b24ep6eC0ege2ya2a2a2ea2a2a2a2a2ea1a0e2ge5/meadow+Meadow+bird_eastern-kingbird,bird_northern-cardinal,bird_red-tailed-hawk,bird_white-throated-sparrow,bird_american-crow,bird_dark-eyed-junco,insect_eastern-tiger-swallowtail,insect_yellow-bumble-bee,insect_eastern-carpenter-bee,bird_mourning-dove,insect_american-bumble-bee,insect_hummingbird-clearwing+`
 
 A first look with the care bot (8 deals per place, 60 turns) says that it is so everywhere, on Hard too:
 
