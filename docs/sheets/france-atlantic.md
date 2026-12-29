@@ -2,17 +2,19 @@
 
 For [task 59](../tasks.md#59-place-sheets-the-french-atlantic). These are real-site candidates, not starting decks. No cross-site animal journey is assumed.
 
-## Élorn valley: hedges
+## Élorn valley: Tréflévénez hedges
 
-- **Where and work:** Since 2009, the Élorn basin syndicate has worked with farms on hedge banks. It reports 37.5 km of banks and hedges created across two priority sectors [K118]. This is work completed, not a measured improvement in river life.
+- **Where and work:** Near Tréflévénez, a dairy farm has preserved 21 km of hedges and planned new planting with a hedgerow adviser [K133]. Across the basin, the syndicate reports 37.5 km of banks and hedges created in two priority sectors since the programme began in 2009 [K118]. These are reported work and preservation, not measured improvements in river life; the basin total is not the farm's total.
 - **Land and choice:** Farm fields and hedges, with the Élorn running through the valley. Choose where to reconnect hedges or protect existing ones first. A specific measured before-and-after biological result and a failed intervention: not found in K118.
-- **Life and links:** The current Élorn deck has 131 species; this is not a site inventory. Salmon monitoring at the Kerhamon fish pass is listed for 2024 [K119], but the linked report's results have not yet been read. No journey to another proposed place has been established.
+- **Changes and rule:** Hedges between fields are managed land in [the land list](../land-types.md), not a natural succession step. Timing of a local change after planting or hedge loss: not found. The existing Élorn game has hedges; choosing their location would need a new spatial mechanism.
+- **Life and links:** The current Élorn deck has 131 species; this is not a site inventory. The basin syndicate describes salmon in the Élorn and says stocking is used to compensate for upstream habitat blocked by a dam [K129]. Monitoring also reports eels in the Élorn [K130]. No journey to another proposed place has been established.
 - **Verdict:** Built as a game; its geographic links and a site-specific species comparison still need checking.
 
 ## Arcachon Bay: Graveyron
 
 - **Where and work:** The Conservatoire du littoral bought Graveyron in 1998; the Gironde department has managed the wider Certes–Graveyron estate since 1991. An existing breach was left open, and the agency reports salt marsh reforming [K120]. A separate 2025 paper describes 10 hectares of accidental depoldering, but only its abstract was available [K121].
 - **Land and choice:** Tidal marsh and managed pools. Keep a barrier maintained, or leave space for tidal exchange; these are design alternatives, not an experiment comparing outcomes. Timing, a quantified local ecological recovery and a failed treatment: not found in the two sources.
+- **Changes and rule:** Former enclosed ground is becoming salt marsh at the breach [K120]. A rate for that change: not found. Salt and tidal exchange would need representation beyond the existing freshwater water box.
 - **Life and links:** The agency names spoonbills and a breeding bluethroat, and says juvenile eels enter managed pools [K120]. It reports a restored connection between the Lanton stream and Arcachon Bay, not a journey from another proposed place.
 - **Verdict:** A promising tidal place, but the guide comparison and local species needs remain to be checked.
 
@@ -20,13 +22,16 @@ For [task 59](../tasks.md#59-place-sheets-the-french-atlantic). These are real-s
 
 - **Where and work:** INRAE describes a 2013 mixed plantation at Sore: 32 half-hectare plots, eight mixtures and four repetitions, with maritime pine and silver birch [K122]. In 2020, researchers sampled cones at Sore and a second trial. The proportion of seeds damaged by an invasive seed bug was lower in mixed plots than in pure pine plots at both sites [K125]. This is an experiment, not evidence that an entire production forest has been restored.
 - **Land and choice:** Pine woods on sand; compare retaining pine with adding broadleaves. In the mixtures, aggregated pines suffered more damage than dispersed pines [K125]. A failed treatment at Sore: not found in the study.
+- **Changes and rule:** Planted woodland on sandy soil; whether it fits young or shady woods is not established by the sources. The trial was planted in 2013 and cone damage sampled in 2020, not a measured transition time between land types. A game representation of tree mixture and the seed bug would need design.
 - **Life and links:** The two named trees need checking against the French guide. Movement from this inland site to another proposed place: not found.
 - **Verdict:** Candidate with a measured treatment comparison; the local wildlife inventory remains to be checked.
 
 ## Adour marshes: Saint-Vincent-de-Paul
 
-- **Where and work:** At Barthe du Pouy, the Landes fishing federation and partners improved a water-control threshold in autumn 2010–2011 and report about four hectares restored [K128]. The site was too dry during pike spawning; the municipality now manages boards and two gates to inundate the meadow at the right time. The report describes electrical fishing as monitoring, but gives no post-work recruitment numbers.
-- **Land and choice:** Floodable wet meadow and channels. Hold water for pike spawning or draw it down, with timing and fish passage to be checked. Cattle and horses keep the meadow open according to the project sheet; water primrose continued to spread despite control [K128]. A directly measured treatment comparison: not found.
+- **Where and work:** At Barthe du Pouy, the Landes fishing federation and partners improved a water-control threshold and its side banks in autumn 2010–2011 and report about four hectares restored [K128]. The meadow had too little water and dried out during pike spawning. The municipality manages boards and two gates with the fishing groups to inundate it at the right time. The report describes electrical fishing as monitoring, but gives no post-work recruitment numbers.
+- **Land and choice:** Floodable wet meadow and channels. Since the 1990s the hunters' federation has installed thresholds on many barthes to hold water for wintering birds; pike spawning calls for attention to a different season [K128]. Balance the timing of water for both, and check fish passage; the report does not say these uses cannot coexist. Cattle and horses keep the meadow open. Water primrose and parrot's feather spread; workers pulled and mechanically removed invasive plants. A directly measured treatment comparison at this site: not found.
+- **Cost and setbacks:** Water works cost €8,132 in 2010 and €4,188 in 2011; primrose work cost €5,262 in 2012 and €7,500 in 2013 [K128]. The CPIE reports herbicide treatments in Saint-Vincent in 2003–2009 and later thermal treatment, abandoned in 2013 because suitable equipment was hard to find [K123]. Its treatment monitoring was at Tercis and Rivière, not Saint-Vincent.
+- **Changes and rule:** Wet meadow with seasonal shallow water [K128]. A measured transition to marsh or another land type and its duration: not found. The water box offers a starting point; seasonal spawning and gate timing are not established rules.
 - **Life and links:** The project aims to improve pike spawning habitat; `fish_northern-pike` is already in the French guide [K128]. The report describes the site as an Adour floodplain and names the Ouzente, but does not establish travel from this meadow to any other selected place.
 - **Verdict:** Better documented water-management candidate than Tercis; a site-specific species inventory and measured post-restoration fish outcomes remain needed. Tercis's buffalo experiment was stopped as ineffective [K123], but that is a different site and cannot be used as Saint-Vincent's result.
 
@@ -34,12 +39,13 @@ For [task 59](../tasks.md#59-place-sheets-the-french-atlantic). These are real-s
 
 - **Where and work:** A 2022 Conservatoire d'espaces naturels Nouvelle-Aquitaine report follows managed heath plots in the French Basque mountains from 2017 to 2021 [K124]. On one plot at Rhune–Choldocogagna, gorse cover decreased after cutting and an accidental fire, but *Lithodora prostrata* was no longer detected and bare soil increased. The combined disturbances cannot be separated; this is a short-term observation, not proof of a permanent loss.
 - **Land and choice:** Heath under pastoral use. Cut gorse to reopen grazing, or retain more cover and protect sensitive plants. The report cautions that vegetation results alone do not measure effects on animals.
+- **Changes and rule:** Heath is not a named land type in the current list. Surveys were in 2018 and 2020; cutting in 2019 and an accidental fire both affected the plots [K124]. The survey interval is not a recovery time. A grazing-and-heath response would need design and stronger animal evidence.
 - **Life and links:** The report names bracken, heather, grasses and *Lithodora prostrata* on the plot [K124]. It identifies the gorse only as *Ulex* sp.; the guide's *Ulex europaeus* cannot automatically be treated as the same species. A recorded animal journey to Tercis or another proposed site: not found.
 - **Verdict:** A useful real management trade-off, subject to a local species comparison and a checked river or bird connection.
 
 ## Connections and outstanding work
 
-The Élorn and Adour are different river basins. The [Adour–Garonne agency](https://www.data.gouv.fr/datasets/aeag-sdage-2022-2027-axes-a-grands-migrateurs-amphihalins) lists eel and Atlantic salmon among its basin's migratory fish, but its designated axes include waterways that are only *potentially* suitable. This does not establish movement among these five sites. Birds using Graveyron during migration [K120] do not establish a tracked journey to Tercis or Élorn.
+The Élorn and Adour are different river basins. Eels are reported in the Élorn [K130] and entering managed basins in the wider Certes–Graveyron estate [K120]. This is shared use of two areas, not evidence that an individual travelled between them; the estate account does not locate the eels specifically at the breach. The [Adour–Garonne agency](https://www.data.gouv.fr/datasets/aeag-sdage-2022-2027-axes-a-grands-migrateurs-amphihalins) lists eel and Atlantic salmon among its basin's migratory fish, but its designated axes include waterways that are only *potentially* suitable. This does not establish movement among these five sites. Birds using the Certes–Graveyron estate during migration [K120] do not establish a tracked journey to Saint-Vincent or Élorn.
 
 The Teich reserve reports tracked spoonbills passing through Arcachon Bay [K126]; the Orx reserve reports individually identified spoonbills stopping there [K127]. Neither page establishes that the same bird travelled between Graveyron and Saint-Vincent, the selected sites. Orx and Teich are evidence for further research, not substitutes for those sites.
 
@@ -47,13 +53,24 @@ The Teich reserve reports tracked spoonbills passing through Arcachon Bay [K126]
 
 Exact scientific names checked against the catalog and the 163-species French guide; absence here means absent from those files, not absent from nature. The list is not a full inventory.
 
+| Place | Named taxa checked | In guide | Not in guide | Limit |
+|---|---:|---:|---:|---|
+| Élorn | 1 | 1 | 0 | Salmon; the 131-card deck is not a site inventory |
+| Certes–Graveyron | 2 | 0 | 2 | Birds are named for the combined estate, not specifically the breach |
+| Sore | 3 | 0 | 3 | The study names these three; this is not the whole community |
+| Saint-Vincent and the Adour barthes | 2 | 1 | 1 | Primrose is named in the wider barthes and treated in Saint-Vincent |
+| Rhune | 6 | 2 | 4 | Plants on one monitored plot; gorse is identified only to genus |
+
 | Place | Named taxon | Guide | Why it matters or what remains |
 |---|---|---|---|
+| Élorn | Atlantic salmon | Present: `fish_atlantic-salmon` | Basin syndicate reports it in the river [K129] |
 | Sore | *Pinus pinaster* | Not found | Main planted tree in the mixed-stand experiment [K122] |
 | Sore | *Betula pendula* | Not found | Its experimental mixture with pine is the comparison [K122] |
 | Sore | *Leptoglossus occidentalis* | Not found | Invasive seed bug measured on pine cones [K125]; assess whether it belongs in a future deck |
+| Certes–Graveyron | *Platalea leucorodia* | Not found | Spoonbills use the wider estate [K120]; identification from [K131], with exact use of the Graveyron breach unconfirmed |
+| Certes–Graveyron | *Luscinia svecica* | Not found | Bluethroat breeds somewhere on the wider estate [K120]; identification from [K132], with exact location unconfirmed |
 | Saint-Vincent | Northern pike | Present: `fish_northern-pike` | Spawning habitat is the target of the meadow restoration [K128] |
-| Adour barthes | *Ludwigia grandiflora* | Not found | Water primrose targeted in flood-meadow trials including Tercis [K123]; the Saint-Vincent sheet calls it jussie but does not identify it to species [K128] |
+| Adour barthes | *Ludwigia grandiflora* | Not found | The CPIE reports it widely across the barthes in 2002 and treatment in Saint-Vincent [K123]; the local project sheet calls it jussie [K128] |
 | Rhune | *Lithodora prostrata* | Not found | Sensitive heath plant not detected on the monitored plot in 2020 [K124] |
 | Rhune | *Agrostis curtisii* | Not found | Dominant grass on the monitored plot [K124, PDF p. 107] |
 | Rhune | *Danthonia decumbens* | Not found | Grass reported on the monitored plot [K124, PDF p. 107]; check accepted name |
@@ -61,7 +78,13 @@ Exact scientific names checked against the catalog and the 163-species French gu
 | Rhune | *Pteridium aquilinum* | Present: `plant_bracken` | Reported on the monitored plot [K124] |
 | Rhune | *Calluna vulgaris* | Present: `plant_heather` | Reported on the monitored plot [K124] |
 
-These are candidates for research, not approved additions or starting residents. Ten prioritized additions with their needs and site evidence are still needed.
+**First ten to investigate for additions:** maritime pine, silver birch, seed bug, spoonbill, bluethroat, water primrose, *Lithodora prostrata*, *Agrostis curtisii*, *Danthonia decumbens* and *Pseudarrhenatherum longifolium*, in that order. The first six carry the forest, wetland or bird story; the four heath plants show the community affected by management. The seed bug feeds on pine seeds [K125]; bluethroat needs low dense nesting vegetation [K132]. Specific needs for the other candidates, and species-level interactions for a game: not found in the cited site accounts.
+
+These are candidates for research, not approved additions or starting residents. Check accepted plant names and local occurrence at the exact playable site before adding them. The 163 in the guide are not a count of the life recorded at any one site; complete site inventories and their overlap with the guide are still needed.
+
+## Best next place to build
+
+**Saint-Vincent-de-Paul**, provisionally: it has a documented water-management choice and a fish already in the guide. It may reuse ideas from the freshwater water box, but needs a local inventory, measured fish outcomes and a design for seasonal gate management before it can be built. It resembles Graveyron in managing water; the distinction is a freshwater flood meadow and pike rather than a tidal salt marsh. Sore has a stronger controlled comparison, but its tree mixture and pest response would require more new data and design.
 
 Still needed: verify local fish and bird movements or remove unsupported map links; compare named local taxa against the French guide, including ten prioritized additions; complete all place-sheet fields, the corrected map and the next-place recommendation. Search results and inaccessible pages are leads, not evidence.
 

@@ -72,7 +72,7 @@ Eleven places in [places in France](places-france.md). They lie too far apart fo
 
 | Line | Places | What joins them | What is new |
 |---|---|---|---|
-| **The Atlantic** | Élorn valley (in development), Arcachon, Les Landes, marshes of the Adour, Basque Country | No animal journey between these five sites established. Élorn and Adour are separate basins; the Lanton reaches Arcachon Bay. See the [research](sheets/france-atlantic.md#connections-and-outstanding-work) | Hedges, tides, one kind of tree everywhere, water let back in, grazing |
+| **The Atlantic** | Élorn valley (in development), Arcachon, Les Landes, marshes of the Adour, Basque Country | Eels use the Élorn and the wider Certes–Graveyron estate, not a proven journey between them. Élorn and Adour are separate basins; the Lanton reaches Arcachon Bay. See the [research](sheets/france-atlantic.md#connections-and-outstanding-work) | Hedges, tides, one kind of tree everywhere, water let back in, grazing |
 | **The Loire** | Loire and Cher, Sologne, Tronçais | The river, then beavers and otters | Sandbanks that need floods, ponds that close in, old oaks |
 | **The mountains** | Chartreuse, Vercors, Écrins | Animals that move up and down, and vultures | Dead wood, a young forest without holes, a short summer |
 
