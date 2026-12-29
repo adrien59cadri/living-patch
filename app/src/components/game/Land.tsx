@@ -1,3 +1,4 @@
+import { fieldJob } from '../../lib/setbacks';
 import { settlementJobs } from '../../lib/settlement';
 import { LandProfile } from './HabitatSteps';
 import { workPreview } from '../../lib/habitatSteps';
@@ -45,7 +46,7 @@ interface Tile {
   /** Doing harm at the end of this turn */
   urgent?: boolean;
   /** What to do about it. Left out when there is nothing to do yet */
-  actions?: { label: string; move: Move }[];
+  actions?: { label: string; effect?: string; move: Move }[];
   /** A free choice among several, such as what the nursery raises */
   picker?: { label: string; value: string; options: { id: string; name: string }[]; move: (id: string) => Move };
 }
@@ -78,7 +79,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
     urgent: eaten.length > 0,
     actions: [
       { label: 'Reduce herd', move: { type: 'cull' } as Move },
-      { label: 'Brush wall', move: { type: 'wall' } as Move },
+      { label: 'Stack brush into a wall', move: { type: 'wall' } as Move },
       { label: 'Yearly hunt', move: { type: 'hunt' } as Move },
       { label: 'Deer fence', move: { type: 'deer_fence' } as Move },
     ].filter(a => priceOf(board, state, a.move) !== null),
@@ -209,6 +210,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
     const isHeld = isHeldByPlants(board, state.patch, setback.id);
     const canHold = (setback.id === 'flood' || byHedges) && holders(board, [...state.patch, ...state.row, ...state.deck]).length >= enough;
     const first = isExposed(board, state) && !(state.store && ['dam_break', 'dry_year', 'drought'].includes(setback.id)) ? firstToLeave(board, state, setback) : [];
+    const job = fieldJob(setback, board.setting.id, isLasting(board));
     const wear = state.store && setback.id === 'dam_break';
     const note = wear ? repairNews(board, state) : state.isProtected && isLasting(board) ? 'What you built lasts for good'
       : setback.id === 'blight' && risk.length > 0 ? `${blightNote(board, state, risk)}${isLasting(board) ? `. Plant mix: ${plantKinds(board, state.patch)} of ${MIX_KINDS} kinds` : ''}`
@@ -216,14 +218,14 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       : !canHold ? undefined : isHeld ? (byHedges ? `Your hedges will hold the ${setback.id === 'drought' ? 'water' : 'soil'}` : 'Your living bank will hold') : `${living}: ${holding} of ${enough} ${kinds}`;
     tiles.push({
       key: 'setback',
-      lesson: byHedges ? 'runoff' : setback.id,
+      lesson: setback.id,
       about: setback.protect ? ['protect'] : undefined,
       icon: setback.icon,
       title: `${setback.name} ${inTurns(strikes)}`,
       note: [note, first.length > 0 && `First to leave: ${names(board, first)}`].filter(Boolean).join('. ') || undefined,
       text: wear ? 'The dam may start leaking or get lower.' : state.isProtected || isHeld ? 'You are ready for it' : setback.id === 'blight' && isMixed(board, state.patch) ? 'It will take only half of one plant' : risk.length > 0 ? `At risk: ${names(board, risk)}` : `It ${setback.does}`,
       takes: risk,
-      actions: setback.protect && priceOf(board, state, { type: 'protect' }) !== null ? [{ label: isLasting(board) ? `${setback.protect.label}, for good` : setback.protect.label, move: { type: 'protect' } }] : undefined,
+      actions: job && priceOf(board, state, { type: 'protect' }) !== null ? [{ label: job.label, effect: job.done, move: { type: 'protect' } }] : undefined,
     });
   }
   const [bird, ...others] = wantBox(board, state);
@@ -308,7 +310,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       urgent: gone > 0 && closes! - state.turn <= 2,
       actions: ([
         { label: 'Kill a tree, leave it standing', move: { type: 'girdle' } },
-        { label: 'Cut one down', move: { type: 'fell' } },
+        { label: 'Cut down a tree', move: { type: 'fell' } },
         { label: 'Keep the gaps open', move: { type: 'gap_plan' } },
       ] as const).filter(a => priceOf(board, state, a.move) !== null),
     });
@@ -380,7 +382,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
   }
   const damPrice = priceOf(board, state, { type: 'dam' });
   const until = state.long?.damUntil;
-  if (board.wetLife && profiles[board.setting.id].stream && (until !== undefined || damPrice !== null || builders > 0)) {
+  if (board.wetLife && profiles[board.setting.id].stream && (until !== undefined || damPrice !== null || builders > 0 || state.long?.chapter === 1)) {
     const dry = state.patch.filter(id => likesDryGround(board.speciesById.get(id)!)).length;
     const lose = dry > 0 ? `${dry} plant${dry === 1 ? '' : 's'} of dry ground ${until === undefined ? 'would have' : dry === 1 ? 'has' : 'have'} less room` : 'Life of wet ground feels at home';
     tiles.push({
@@ -396,7 +398,8 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       actions: damPrice === null ? undefined : [{ label: until === undefined ? 'Build a dam' : 'Mend the dam', move: { type: 'dam' } }],
     });
   }
-  if (priceOf(board, state, { type: 'pond' }) !== null) {
+  const pondAvailable = priceOf(board, state, { type: 'pond' }) !== null;
+  if (pondAvailable || (state.long?.chapter === 1 && board.pondLife?.length && !profiles[board.setting.id].tide)) {
     // First in the row once there is enough saved for it
     tiles[canDo(board, state, { type: 'pond' }) ? 'unshift' : 'push']({
       key: 'pond',
@@ -405,8 +408,8 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       icon: '🐸',
       title: 'Room for a pond',
       text: `${board.pondLife!.length} new species could come, such as ${nameOf(board, board.pondLife!.find(id => board.needs.has(id)) ?? board.pondLife![0])}`,
-      note: state.effort < CHAPTER_POND_COST ? `You have ${state.effort} of ${CHAPTER_POND_COST} effort` : undefined,
-      actions: [{ label: 'Dig a pond', move: { type: 'pond' } }],
+      note: pondAvailable && state.effort < CHAPTER_POND_COST ? `You have ${state.effort} of ${CHAPTER_POND_COST} effort` : undefined,
+      actions: pondAvailable ? [{ label: 'Dig a pond', move: { type: 'pond' } }] : undefined,
     });
   }
   tiles.push({
@@ -422,8 +425,8 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
     about: ['volunteer', 'crew', 'nursery', ...WORLD_ACTIONS],
     actions: [
       { label: 'Invite', move: { type: 'volunteer' } as Move },
-      { label: 'Train them', move: { type: 'crew' } as Move },
-      { label: 'Plant nursery', move: { type: 'nursery' } as Move },
+      { label: 'Train volunteers to pull weeds', move: { type: 'crew' } as Move },
+      { label: 'Set up a plant nursery', move: { type: 'nursery' } as Move },
     ].filter(a => priceOf(board, state, a.move) !== null),
     picker: state.long?.hasNursery ? {
       label: 'Nursery raises',
@@ -476,18 +479,27 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
         const impact = leaving > 0 ? `${leaving} animal${leaving === 1 ? '' : 's'} would leave with ${takes.length === 1 ? 'it' : 'them'}` : null;
         const profile = key === 'growth' || key === 'light';
         const look = `${single ? '' : (profile ? 'w-[13rem]' : 'w-[10.25rem]') + ' shrink-0 snap-start scroll-ml-4 sm:w-auto sm:flex-1'} flex flex-col rounded-lg border px-2 py-1.5 text-left text-xs leading-4 ${urgent ? 'border-red-300 bg-red-50 text-red-900' : 'border-stone-200 bg-white text-stone-700'}`;
+        const local = actionsNow(board, state, about.filter(id => !isForAll(id)), actions.map(a => a.move), learned);
         const words = (
           <>
             <span className="flex items-start justify-between gap-1">
               <span className="font-semibold"><span aria-hidden="true">{icon}</span> {title}</span>
-              <LearnMore lesson={lesson} species={species}>
-                <ActionList title="What you can do" actions={actionsNow(board, state, about.filter(id => !isForAll(id)), actions.map(a => a.move), learned)} />
+              <LearnMore lesson={lesson} species={species} gameFirst={lesson === 'drought'}
+                gameText={lesson !== 'drought' ? undefined : state.store
+                  ? `Here a drought lasts ${profiles[board.setting.id].capacity - Number(!!board.animalsCome)} dry turns. Empty soil slows growth. Two empty turns in a row can kill wet plants unless protected.`
+                  : 'A drought can kill wet plants. Protection lasts for this drought only.'}>
+                <ActionList title="What you can do" actions={local} />
                 <ActionList title="Work for the whole map" actions={actionsNow(board, state, about.filter(isForAll), actions.map(a => a.move), learned)} />
               </LearnMore>
             </span>
             {profile && <LandProfile board={board} state={state} />}
             <span className="line-clamp-2">{text}</span>
             {note && <span className="font-semibold">{note}</span>}
+            {local.filter(a => a.status === 'locked' && a.when && a.id !== 'hunt' && (a.id !== 'crew' || key === 'volunteers')).map(a => (
+              <span key={a.id} className="mt-1 block border-t border-stone-200 pt-1 text-stone-600">
+                🔒 {a.id === 'crew' ? 'Train them to pull weeds' : a.name} · {a.cost} effort, {a.when!.toLowerCase()}
+              </span>
+            ))}
             {impact && <span className="font-semibold text-red-800">{impact}</span>}
           </>
         );
@@ -512,8 +524,8 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
             <div className="mt-auto flex flex-col gap-1 pt-1.5">
               {actions.map(action => {
                 const price = priceOf(board, state, action.move) ?? 0;
-                const preview = waterPreview(board, state, action.move);
                 const work = profile && workPreview(board, state, action.move);
+                const preview = action.effect ? undefined : waterPreview(board, state, action.move);
                 return (
                   <Fragment key={action.label}>
                   {work && <details className="rounded bg-stone-100 p-1">
@@ -523,11 +535,12 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
                   <button
                     onClick={() => onMove(action.move)}
                     disabled={!canDo(board, state, action.move)}
-                    aria-label={`${preview ? preview.result + '. ' + preview.numbers + '. ' : ''}${action.label} for ${price} effort. ${title}. ${text}${impact ? `. ${impact}` : ''}`}
+                    aria-label={action.effect ? undefined : `${preview ? preview.result + '. ' + preview.numbers + '. ' : ''}${action.label} for ${price} effort. ${title}. ${text}${impact ? `. ${impact}` : ''}`}
                     className={`${ACTION_STYLE} w-full py-2`}
                   >
+                    {action.effect && <>{action.label} · {price} effort<span className="block text-xs font-normal">{action.effect}</span></>}
                     {preview && <>{preview.result}<span className="block text-xs font-normal">{preview.numbers}</span></>}
-                    {action.label} · {price}
+                    {!action.effect && <>{action.label} · {price}</>}
                   </button>
                   </Fragment>
                 );

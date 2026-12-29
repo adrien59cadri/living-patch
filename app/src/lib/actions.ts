@@ -1,10 +1,11 @@
+import { fieldJob } from './setbacks';
 import { PAYMENT } from './stepBack';
 import { profiles } from './waterBudget';
 import { workPrices } from './pondWeather';
 import {
   herdAction, BOX_COST, CORRIDOR_COST, CREW_COST, CULL_COST, CULL_SIZE, DAM_COST, DEER_FENCE_COST, FELL_COST, LADDER_COST, FENCE_COST, GAP_PLAN_COST, GIRDLE_COST, HOLES_HOLD, HUNT_COST, HUNT_KEEPS,
   LASTING_COST, MOST_SEEDS, MOST_VOLUNTEERS, MOW_COST, MOW_PART_COST, MOW_PLAN_COST, NURSERY_COST, NURSERY_GROWS, OPEN_COST, PROTECT_COST, SEED_COST, SHARE_COST, THRIVING_AT, VOLUNTEER_COST,
-  WALL_COST, WALL_TURNS, DRAIN_COST, isLasting, CHAPTER_POND_COST, priceOf, pullCost,
+  DAM_HOLDS, setbackOf, WALL_COST, WALL_TURNS, DRAIN_COST, isLasting, CHAPTER_POND_COST, priceOf, pullCost,
 } from './game';
 import { GIRDLED_FALLS_AFTER } from './light';
 import { listed } from './points';
@@ -39,36 +40,36 @@ export const ACTIONS: Record<ActionId, Action> = {
   ...settlementJobs,
   stepBack: { icon: '🌿', name: 'Step back', does: 'Pay once per turn to leave one monitoring group.', cost: PAYMENT, from: 5 },
   volunteer: { icon: '🙋', name: 'Invite volunteers', does: `Each group adds 1 effort a turn, up to ${MOST_VOLUNTEERS} groups. The next one costs more.`, cost: VOLUNTEER_COST, isDone: s => s.volunteers >= MOST_VOLUNTEERS },
-  crew: { icon: '🎓', name: 'Train them', does: 'They pull out one invasive plant a turn, for free, once it has been here for a turn. It adds no effort.', cost: CREW_COST, from: 2, isDone: s => !!s.long?.hasCrew },
-  nursery: { icon: '🪴', name: 'Plant nursery', does: `Plants out ${NURSERY_GROWS} a turn of your scarcest plant, or of one you pick.`, cost: NURSERY_COST, from: 3, isDone: s => !!s.long?.hasNursery },
+  crew: { icon: '🎓', name: 'Train volunteers to pull weeds', does: 'They pull out one invasive plant a turn, for free, once it has been here for a turn. It adds no effort.', cost: CREW_COST, from: 2, isDone: s => !!s.long?.hasCrew },
+  nursery: { icon: '🪴', name: 'Set up a plant nursery', does: `Plants out ${NURSERY_GROWS} a turn of your scarcest plant, or of one you pick.`, cost: NURSERY_COST, from: 3, isDone: s => !!s.long?.hasNursery },
   cull: { icon: '🦌', name: 'Reduce the herd', does: `Takes ${CULL_SIZE} deer, once. The others go on breeding.`, cost: CULL_COST },
   fence: { icon: '🥅', name: 'Fence a plant', does: 'Deer can’t reach that plant any more.', cost: FENCE_COST, how: 'Tap a plant that deer eat' },
-  wall: { icon: '🪵', name: 'Brush wall', does: `Keeps deer out for ${WALL_TURNS} turns.`, cost: WALL_COST },
+  wall: { icon: '🪵', name: 'Stack brush into a wall', does: `Keeps deer out for ${WALL_TURNS} turns.`, cost: WALL_COST },
   hunt: { icon: '🎯', name: 'Yearly hunt', does: `Takes deer every turn until ${HUNT_KEEPS} are left.`, cost: HUNT_COST, from: board => (board.animalsCome ? undefined : 2), isDone: s => s.isHunted },
   deer_fence: { icon: '🚧', name: 'Deer fence', does: 'Keeps deer away from every plant, for good.', cost: DEER_FENCE_COST, from: 3, isDone: s => !!s.long?.hasDeerFence },
   pull: { icon: '🌿', name: 'Pull out an invasive plant', does: 'It grows back unless enough native plants take its place. The further it has spread, the more it costs.', cost: pullCost(1) },
   protect: {
-    icon: '🛡️', name: 'Get ready for what is coming',
-    does: board => (isLasting(board) ? 'What you build against a danger lasts for good. Some dangers can’t be stopped.' : 'It keeps your patch safe from the danger that is coming. Some can’t be stopped.'),
+    icon: '🛡️', name: 'Protect the patch',
+    does: 'The work depends on the next danger.',
     cost: board => (isLasting(board) ? LASTING_COST : PROTECT_COST),
   },
-  box: { icon: '🪺', name: 'Nest boxes', does: `A species that nests in holes stops at ${HOLES_HOLD} here without them.`, cost: BOX_COST },
-  pond: { icon: '🐸', name: 'Dig a pond', does: 'Brings the life of ponds among your cards.', cost: CHAPTER_POND_COST, from: 2 },
-  mend: { icon: '🪵', name: 'Mend the dam', does: 'Seal a leak before weather changes the level.', cost: workPrices.mend },
-  build: { icon: '🪵', name: 'Build the dam higher', does: 'Make room to hold another step of rain.', cost: workPrices.build },
-  outlet: { icon: '💧', name: 'Open outlet', does: 'Keep water at marsh height or lower.', cost: workPrices.outlet },
-  close: { icon: '💧', name: 'Close outlet', does: 'Let the pond fill again when it rains.', cost: workPrices.close },
+  box: { icon: '🪺', name: 'Put up nest boxes', does: `This species can grow past ${HOLES_HOLD} for the rest of the game.`, cost: BOX_COST },
+  pond: { icon: '🐸', name: 'Dig a pond', does: 'Dig a hollow that holds up to two steps of water. Pond species can move in from now on.', cost: CHAPTER_POND_COST, from: 2 },
+  mend: { icon: '🪵', name: 'Mend the dam', does: 'Seal the leak until the dam takes damage again.', cost: workPrices.mend },
+  build: { icon: '🪵', name: 'Build the dam higher', does: 'Add one step of height until damage lowers it again.', cost: workPrices.build },
+  outlet: { icon: '💧', name: 'Open outlet', does: 'Keep water at marsh height or lower until you close the outlet.', cost: workPrices.outlet },
+  close: { icon: '💧', name: 'Close outlet', does: 'Rain can refill the pond until you reopen the outlet.', cost: workPrices.close },
   dam: {
     icon: '🦫', name: 'Dam the creek',
-    does: 'Wets the ground. Life of wet ground feels at home, and plants of dry ground have less room.',
+    does: `Hold an extra step of water in the banks for ${DAM_HOLDS} turns. Repairs extend this.`,
     cost: DAM_COST, from: 2,
   },
   drain: { icon: '💧', name: 'Let some water out', does: 'Lower the outlet by one step until closed.', cost: DRAIN_COST },
-  mow_part: { icon: '🌾', name: 'Mow a third', does: 'Holds trees back, and leaves insects a place to hide.', cost: MOW_PART_COST },
+  mow_part: { icon: '🌾', name: 'Mow a third', does: 'Move one step toward open meadow. Shrubs can grow back.', cost: MOW_PART_COST },
   mow: { icon: '🚜', name: 'Mow all of it', does: 'Opens the whole field again, but insects and what nests in the grass lose half.', cost: MOW_COST },
   mow_plan: { icon: '📅', name: 'A third each year', does: 'The field stays open from now on.', cost: MOW_PLAN_COST, from: 2, isDone: s => !!s.long?.hasMowing },
   girdle: { icon: '🪾', name: 'Kill a tree, leave it standing', does: `Lets light in after ${GIRDLED_FALLS_AFTER} turns, and the dead wood has holes for birds.`, cost: GIRDLE_COST },
-  fell: { icon: '🪓', name: 'Cut one down', does: 'Lets light in at once.', cost: FELL_COST },
+  fell: { icon: '🪓', name: 'Cut down a tree', does: 'Lets light in at once.', cost: FELL_COST },
   gap_plan: { icon: '🌤️', name: 'Keep the gaps open', does: 'A tree comes out whenever a gap closes.', cost: GAP_PLAN_COST, from: 2, isDone: s => !!s.long?.keepsGaps },
   seed: { icon: '🌱', name: 'Collect seed', does: `That plant can then grow from the start in a new game next to this patch. Up to ${MOST_SEEDS} kinds.`, cost: SEED_COST, from: 2, how: `Tap a plant with ${THRIVING_AT} or more` },
   share: { icon: branch('share').icon, name: branch('share').then, does: branch('share').gives, cost: SHARE_COST, from: 2, isDone: s => !!s.long?.isShared },
@@ -111,7 +112,9 @@ export function actionsNow(board: Board, state: GameState, ids: readonly ActionI
     const from = typeof opens === 'function' ? opens(board) : opens;
     const button = buttons.find(m => m.type === id);
     const price = button ? priceOf(board, state, button) : null;
-    const isDoneNow = !!isDone?.(state);
+    const job = id === 'protect' ? fieldJob(setbackOf(board, state).setback, board.setting.id, isLasting(board)) : undefined;
+    if (id === 'protect' && !job) return [];
+    const isDoneNow = id === 'protect' ? state.isProtected : !!isDone?.(state);
     if (board.standsAlone && worldMoveOf(id)) return [];
     // Only some places have a stream or a road to open
     if (((id === 'open' || id === 'ladder') && !board.opens) || (id === 'corridor' && !board.roads)) return [];
@@ -122,7 +125,8 @@ export function actionsNow(board: Board, state: GameState, ids: readonly ActionI
     const isEarly = from !== undefined && chapterOf(state) < from;
     const isLocked = isEarly || (!!world && stillToLearn(world, learned).length > 0);
     return [{
-      id, icon, does: typeof does === 'function' ? does(board) : does, name: typeof name === 'function' ? name(board) : name,
+      id, icon, does: job?.done ?? (typeof does === 'function' ? does(board) : does),
+      name: job?.label ?? (typeof name === 'function' ? name(board) : name),
       cost: price ?? (typeof cost === 'function' ? cost(board, state) : cost),
       status: isDoneNow ? 'done' as const : isLocked && price === null ? 'locked' as const : 'open' as const,
       when: isDoneNow || price !== null ? undefined : isEarly ? `From chapter ${from} on` : how,

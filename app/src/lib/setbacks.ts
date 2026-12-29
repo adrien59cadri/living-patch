@@ -28,7 +28,7 @@ export interface Setback {
 }
 
 /** What a drought does while a dam holds water back */
-export const WATERED_DROUGHT = { does: 'finds water behind the dam, and does no harm', hits: () => false, protect: undefined };
+export const WATERED_DROUGHT = { does: 'starts with water held behind the dam', hits: () => false, protect: undefined };
 
 /** What a break does while enough beavers live here */
 export const MENDED_BREAK = { does: 'is mended by your beavers overnight, and does no harm', hits: () => false, protect: undefined };
@@ -53,14 +53,14 @@ export const SETBACKS: Record<SetbackId, Setback> = {
     does: "washes away plants that don't grow by water",
     risk: 'A flood would take it', took: 'was washed away by the flood',
     hits: s => !belongsIn(s.habitat, creek),
-    protect: { label: 'Hold the bank with logs', done: 'Logs hold the bank, so the flood will do no harm.' },
+    protect: { label: 'Anchor logs along the bank', done: 'Logs protect the bank from flood losses.' },
   },
   drought: {
     id: 'drought', name: 'Drought', icon: '☀️',
     does: 'kills plants that only grow on wet ground',
     risk: 'A drought would kill it', took: 'dried out in the drought',
     hits: s => onlyIn(s.habitat, creek),
-    protect: { label: 'Store water', done: 'You have stored water, so the drought will do no harm.' },
+    protect: { label: 'Mulch around new plants', done: 'Wet plants survive this drought.' },
   },
   dam_break: {
     id: 'dam_break', name: 'Dam break', icon: '🌧️',
@@ -82,6 +82,20 @@ export const SETBACKS: Record<SetbackId, Setback> = {
     does: 'washes soil off the fields into the stream, and buries clean gravel',
     risk: 'Mud in the stream would drive it out', took: 'left when mud buried the gravel it needs',
     hits: s => !!s.clean_gravel, hitsAnimals: true,
-    protect: { label: 'Sow a grass strip by the stream', done: 'A strip of grass catches the mud, so the runoff will do no harm.' },
+    protect: { label: 'Sow a grass strip by the stream', done: 'Grass catches mud before it buries the gravel.' },
   },
 };
+
+/** A single description for the danger tile, its lesson and the Story. */
+export function fieldJob(setback: Setback, land: string, lasting: boolean) {
+  const job = setback.protect;
+  if (!job) return;
+  if (setback.id === 'drought') {
+    const label = land === 'woods' || land === 'shady_woods' ? 'Spread leaves around new plants'
+      : land === 'meadow' || land === 'old_field' ? 'Spread straw around new plants' : job.label;
+    return { label, done: lasting
+      ? 'No evaporation on turn one of every drought. Wet plants survive empty soil, but growth slows.'
+      : job.done };
+  }
+  return { ...job, done: job.done + (lasting ? ' This lasts for the rest of the game.' : ' Only for this event.') };
+}
