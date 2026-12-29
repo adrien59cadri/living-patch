@@ -207,7 +207,7 @@ export const LESSONS: Record<LessonId, Lesson> = {
       'It works less well for others. On three East Coast rivers with ways past their dams, fewer than 3 in 100 American shad got past them all.',
       'A pipe under a road can be as bad as a dam when it hangs above the water. In a stream in Kansas no fish got up past one. In each of the 3 years after it came out, creek chubs did.',
     ],
-    game: 'What a stream or a ladder costs, which fish come, and that they come with each new game are game rules. That the dams at Tinicum still stand when you begin is made up, and so is the pipe at the Backyard wood.',
+    game: 'What a stream or a ladder costs, which fish come, and that they come with each new game are game rules. That the dams at Tinicum still stand when you begin is made up.',
     sources: [
       { title: 'Hitt and others, 2012: dam removal and eels', url: 'https://pubs.usgs.gov/publication/70039369' },
       { title: 'NOAA: three dams out of Darby Creek', url: 'https://response.restoration.noaa.gov/node/1216' },

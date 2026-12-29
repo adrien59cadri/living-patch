@@ -377,6 +377,8 @@ export const PathSchema = z
       })
       .strict()
       .optional(),
+    /** A stream that older games could open and new ones don't offer. Kept so that they replay */
+    once_opened: z.object({ to: z.string().min(1), what: z.string().min(1) }).strict().optional(),
     /** What keeps animals from walking across, until the player makes a wildlife corridor. Left out where the places are too far apart. It is always made up */
     road: z.object({ what: z.string().min(1) }).strict().optional(),
   })

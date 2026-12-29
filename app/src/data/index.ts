@@ -126,9 +126,10 @@ export function buildIndexes(loaded: LoadedPack[], language: Language = 'en'): D
     d.map_region ? { ...d, guide: d.region, region: d.map_region } : d));
   const paths = packs.flatMap(p => p.data.paths ?? []);
   /** The blocked streams that can be opened from a place: those that lead from it to another */
-  const opensFrom = (id: string) => paths.flatMap(({ between, opens }) => {
-    const to = opens && opens.to !== id && between.includes(id) ? decks.find(d => d.id === opens.to) : undefined;
-    return to ? [{ to: to.id, name: to.name, what: opens!.what, ladder: !!opens!.ladder }] : [];
+  const opensFrom = (id: string) => paths.flatMap(({ between, opens, once_opened }) => {
+    const stream = opens ?? once_opened;
+    const to = stream && stream.to !== id && between.includes(id) ? decks.find(d => d.id === stream.to) : undefined;
+    return to ? [{ to: to.id, name: to.name, what: stream!.what, ladder: !opens || !!opens.ladder, ...(!opens && { isRetired: true }) }] : [];
   });
 
   /** The roads a corridor can cross from a place. It can be made from either side */

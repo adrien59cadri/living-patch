@@ -1,9 +1,9 @@
-import { useImperativeHandle, useMemo, useRef, useState, type RefObject } from 'react';
+import { useId, useImperativeHandle, useMemo, useRef, useState, type RefObject } from 'react';
 import { ACTIONS } from '../../lib/actions';
 import { canDo, isOver, priceOf, type Board, type GameState, type Move } from '../../lib/game';
 import { profiles } from '../../lib/waterBudget';
 import { LearnMore } from './LearnMore';
-import { outlook, repairNews, skies, stores, waterPreview, type Flow } from '../../lib/waterView';
+import { outlook, repairNews, skies, stores, waterName, waterPreview, waterShape, type Flow } from '../../lib/waterView';
 
 export type WaterLink = { forecast: ReturnType<typeof outlook>; reveal: RefObject<(() => void) | null> };
 
@@ -19,6 +19,27 @@ function Arrow({ x, y, angle, value, label, color = '#0369a1' }: {
   </g>;
 }
 
+/** The outline of what holds the water: soil under the plants, a bed between banks, or a wide shallow bowl */
+const BEDS = {
+  soil: 'M95 33H225Q234 33 234 42V89Q234 98 225 98H95Q86 98 86 89V42Q86 33 95 33Z',
+  creek: 'M86 33C108 36 98 98 130 98H190C222 98 212 36 234 33Z',
+  marsh: 'M78 33C88 78 104 98 128 98H192C216 98 232 78 242 33Z',
+  pond: 'M78 33C82 84 96 98 124 98H196C224 98 238 84 242 33Z',
+  reef: 'M78 33L88 98H232L242 33Z',
+};
+
+function Life({ shape }: { shape: keyof typeof BEDS }) {
+  if (shape === 'soil') return null;
+  if (shape === 'creek') return <g fill="none" stroke="#e0f2fe" strokeWidth="1.5">
+    {[0, 1].map(i => <path key={i} d={`M${134 + i * 32} 91q5 -4 10 0t10 0`} />)}
+  </g>;
+  if (shape === 'marsh') return <g>{[90, 98, 222, 230].map((x, i) => <g key={x} transform={`translate(${x} ${60 - (i % 2) * 4})`}>
+    <path d="M0 0V-22" stroke="#4d7c0f" strokeWidth="2" /><rect x="-2.5" y="-24" width="5" height="10" rx="2.5" fill="#78350f" />
+  </g>)}</g>;
+  if (shape === 'pond') return <g fill="#3f8f4f">{[104, 216].map(x => <path key={x} transform={`translate(${x} 50)`} d="M0 0L9 -2A9 4 0 1 1 5 -4Z" />)}</g>;
+  return <g fill="#e7e5e4" stroke="#78716c">{[108, 122, 198, 212].map((x, i) => <ellipse key={x} cx={x} cy={91 - (i % 2) * 4} rx="8" ry="4.5" />)}</g>;
+}
+
 /** A cross section of the store now. Flow arrows describe the coming End. */
 function Section({ board, state, flow }: Omit<Props, 'onMove'> & { flow: Flow }) {
   const { stored, leak } = state.store!;
@@ -26,6 +47,9 @@ function Section({ board, state, flow }: Omit<Props, 'onMove'> & { flow: Flow })
   const slots = Math.max(stored, flow.limit, p.capacity);
   const high = 48 / slots;
   const dam = p.basin || state.long?.damUntil !== undefined;
+  const shape = waterShape(board, stored);
+  const isWooded = ['woods', 'shady_woods'].includes(board.setting.id);
+  const clip = useId();
   return (
     <svg viewBox="0 0 320 100" aria-hidden="true" className="w-full max-w-sm mx-auto" fontSize="11" textAnchor="middle">
       <path fill="#d8effb" d="M0 0H320V100H0Z" />
@@ -35,18 +59,24 @@ function Section({ board, state, flow }: Omit<Props, 'onMove'> & { flow: Flow })
       <path fill="#926444" d="M0 50Q52 36 98 50H220Q256 34 320 48V100H0Z" />
       <path fill="#75492f" d="M0 78Q52 66 99 79H217Q258 63 320 78V100H0Z" />
       {[12, 73, 253, 299].map(x => <g key={x} transform={`translate(${x} 43)`}>
-        <path d="M0 0Q-3 -16 -9 -19Q-5 -18 0 -10L3 -23L4 -10L12 -17L5 0" fill="#417548" />
+        {isWooded ? <path d="M0 0V-8H-8L2 -28L12 -8H4V0Z" fill="#2f6340" />
+          : <path d="M0 0Q-3 -16 -9 -19Q-5 -18 0 -10L3 -23L4 -10L12 -17L5 0" fill="#417548" />}
         <path d="M2 2L0 12L6 21M0 12L-6 17" stroke="#e1b987" fill="none" />
       </g>)}
-      <rect x="86" y="33" width="148" height="65" rx="9" fill="#fff7e7" />
-      {Array.from({ length: slots }, (_, i) => <rect key={i} x="90" y={94 - high * (i + 1)} width="140"
-        height={high - 1.5} rx="2" fill={i < stored ? '#2998d0' : i >= flow.limit ? '#a77852' : '#d4c1a2'} />)}
+      <clipPath id={clip}><path d={BEDS[shape]} /></clipPath>
+      <path d={BEDS[shape]} fill="#fff7e7" />
+      <g clipPath={`url(#${clip})`}>
+        {Array.from({ length: slots }, (_, i) => <rect key={i} x="76" y={94 - high * (i + 1)} width="168"
+          height={high - 1.5 + (i ? 0 : 5)} fill={i < stored ? '#2998d0' : i >= flow.limit ? '#a77852' : '#d4c1a2'} />)}
+      </g>
+      <Life shape={shape} />
       <rect x="111" y="55" width="98" height="28" rx="14" fill="#103b54" />
       <text x="160" y="74" fill="white" fontSize="15" fontWeight="700">{stored}{stored > flow.limit ? ' · max ' : ' of '}{flow.limit}</text>
       {dam && <g>
         {[0, 1, 2, 3].map(i => <rect key={i} x={219 + i} y={87 - i * 12} width="21" height="11" rx="4" fill="#ae7440" stroke="#623e24" />)}
         {leak > 0 && <path d="M227 51l7 9 -6 9 14 4 7 10" fill="none" stroke="#83d8ff" strokeWidth="4" />}
       </g>}
+      <text x="6" y="14" textAnchor="start" fontWeight="700" fill="#0c4a6e">{waterName(board, stored)}</text>
       <Arrow x={129} y={18} angle={90} label="Rain" value={flow.rain} />
       <Arrow x={189} y={18} angle={-90} label="Air" value={flow.air} color="#86500b" />
       <Arrow x={47} y={78} angle={0} label={p.tide ? 'Tide in' : 'In'} value={flow.left} color="white" />
@@ -98,7 +128,7 @@ export function WaterBox({ board, state, onMove, water }: Props & { water?: Wate
           <li>Open outlet lets water above marsh level run out at End. Let some water out sets the outlet one step lower than the water or its current limit, whichever is lower.</li>
           <li>Close outlet lets rain refill the pond up to the dam’s limit.</li>
           <li>Mend the dam seals a leak. A leak lowers the limit by one step. Build the dam higher restores one step of lost height, up to four. Neither adds water by itself.</li>
-          <li>On the creek, build or renew a dam to hold more water in the banks.</li>
+          <li>On a creek, the level is the water its bed and banks hold. Build or renew a dam to hold more.</li>
           <li>Dig a pond for a hollow that fills from incoming water. Mulch around plants to stop evaporation on the first turn of every drought.</li>
         </ul>
       </LearnMore>

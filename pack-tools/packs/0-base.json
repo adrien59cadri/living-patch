@@ -3566,23 +3566,9 @@
         "air"
       ],
       "about": "The wood is not one real place. Here it lies close to Pennypack Creek, near enough for birds and strong-flying insects.",
-      "opens": {
+      "once_opened": {
         "to": "backyard_wood",
-        "what": "A road pipe",
-        "brings": [
-          "fish_american-eel",
-          "fish_creek-chub"
-        ],
-        "about": "The wood has a small creek. That it runs into Pennypack Creek, and that a pipe under a road hangs too high for fish to get in, is made up. Such pipes are real: in a stream in Kansas no fish got past one, and creek chubs did in each of the 3 years after it was taken out.",
-        "source": "https://pubs.usgs.gov/publication/70256633",
-        "ladder": {
-          "name": "An eel ladder",
-          "brings": [
-            "fish_american-eel"
-          ],
-          "about": "An eel ladder is a tube or ramp that eels climb. The one on the Patapsco River in Maryland passed 36,683 eels in 2022. That one stands at this pipe is made up, as the pipe is.",
-          "source": "https://news.maryland.gov/dnr/?p=42711"
-        }
+        "what": "A road pipe"
       },
       "road": {
         "what": "A busy road"

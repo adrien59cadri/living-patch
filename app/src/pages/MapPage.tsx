@@ -250,6 +250,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
   );
   /** The blocked streams a place can open for others, and the one that keeps fish out of it */
   const opensFrom = (id: string) => tracks.filter(p => isBlocked(p) && p.between.includes(id) && p.opens!.to !== id);
+  const roadsAt = (id: string) => tracks.filter(p => p.road && !p.by.includes('land') && p.between.includes(id));
   const blockedTo = (id: string) => tracks.find(p => isBlocked(p) && p.opens!.to === id);
   const otherEnd = (path: Path, id: string) => deckOf(path.between.find(other => other !== id)!);
   const streams = tracks.filter(p => p.opens);
@@ -415,12 +416,15 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
         {(opensFrom(place.id).length > 0 || blockedTo(place.id)) && (
           <ul aria-label="Streams" className="space-y-2">
             {opensFrom(place.id).map(p => (
-              <li key={p.opens!.to} className="rounded-lg bg-sky-50 p-3"><strong>🔑 Opens the way to {deckOf(p.opens!.to).name}.</strong> From here you can take away what blocks the stream ({OPEN_COST} effort, from chapter 2). {names(p.opens!.brings)} can then come to every new game there.{ladders.includes(p.opens!.to) ? ' Until then only a few climb your ladder.' : p.opens!.ladder ? ' A ladder costs less, but only a few climb it.' : ''}</li>
+              <li key={p.opens!.to} className="rounded-lg bg-sky-50 p-3"><strong>🔑 {p.opens!.what} block{p.opens!.what.endsWith('s') ? '' : 's'} the way to {deckOf(p.opens!.to).name}.</strong> From here you can take {p.opens!.what.endsWith('s') ? 'them' : 'it'} out ({OPEN_COST} effort, from chapter 2). {names(p.opens!.brings)} can then come to every new game there.{ladders.includes(p.opens!.to) ? ' Until then only a few climb your ladder.' : p.opens!.ladder ? ' A ladder costs less, but only a few climb it.' : ''}</li>
             ))}
             {[blockedTo(place.id)].flatMap(p => (p ? [p] : [])).map(p => (
               <li key={p.between.join()} className="rounded-lg bg-amber-50 p-3"><strong>🚧 {p.opens!.what} keep{p.opens!.what.endsWith('s') ? '' : 's'} out {names(p.opens!.brings)}.</strong> Play {otherEnd(p, place.id).name} first and open the stream there, and a new game here starts with more life.{ladders.includes(place.id) && ' Your ladder already lets a few kinds up.'}</li>
             ))}
           </ul>
+        )}
+        {roadsAt(place.id).length > 0 && (
+          <p className="rounded-lg bg-stone-50 p-3"><strong>🚗 Roads cut it off from {listed(roadsAt(place.id).map(p => otherEnd(p, place.id).name), Infinity)}.</strong> Once you have played on both sides, a wildlife corridor lets animals walk across ({CORRIDOR_COST} effort each, from chapter 2).</p>
         )}
         {connectedTo(place.id, paths, decks).length > 0 && <h3 className="font-semibold text-stone-900">What can come here from its neighbors</h3>}
         <ul className="space-y-2">

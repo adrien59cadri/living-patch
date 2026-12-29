@@ -143,3 +143,18 @@ it('shows only jobs the reef will offer', () => {
     }
   }
 });
+
+describe('work for other places', () => {
+  it('is kept apart, named after what is there, and never offers the wood a stream', () => {
+    const board = wildGameIn(decks.find(d => d.id === 'pennypack')!, species, symbiosis, 'a')!;
+    const start = startGame(board);
+    const state = { ...start, effort: 40, long: { ...start.long!, chapter: 2 } };
+    const { container } = render(<Land board={board} state={state} onMove={() => {}} isConnected world={{ opened: [], ladders: [], joined: [], played: ['pennypack', 'meadow'], learned: ['walkers', 'fish'] }} />);
+    const fold = [...container.querySelectorAll('details')].find(d => d.textContent!.includes('Work for other places'))!;
+    expect(fold).not.toHaveAttribute('open');
+    expect(fold).toHaveTextContent('Old mill dams');
+    expect(fold).toHaveTextContent('They keep fish out of Tinicum Marsh');
+    expect(fold).not.toHaveTextContent(/pipe|fish out of Backyard wood/i);
+    expect(container.querySelector('[class*="overflow-x-auto"]')).not.toHaveTextContent('Old mill dams');
+  });
+});

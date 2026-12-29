@@ -347,21 +347,23 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       note: seeds.length < MOST_SEEDS ? `Tap a plant with ${THRIVING_AT} or more, up to ${MOST_SEEDS} kinds` : 'That is all the seed one patch can give',
       actions: priceOf(board, state, { type: 'share' }) === null || toLearn('share').length > 0 ? undefined : [{ label: 'Share the nursery', move: { type: 'share' } }],
     });
-    const blocked = (board.opens ?? []).filter(o => priceOf(board, state, { type: 'open', id: o.to }) !== null && !opened.includes(o.to));
-    if (blocked.length > 0) {
+    for (const o of (board.opens ?? []).filter(o => !o.isRetired && !opened.includes(o.to))) {
+      if (priceOf(board, state, { type: 'open', id: o.to }) === null) continue;
       const lock = lockOf('open');
+      const many = o.what.endsWith('s');
+      const hasLadder = ladders.includes(o.to);
       tiles.push({
-        key: 'streams',
+        key: `stream-${o.to}`,
         lesson: 'open_stream',
         about: ['ladder', 'open'],
         icon: '🐟',
-        title: 'Blocked streams',
-        text: blocked.map(o => `${o.what} on the way to ${o.name}${ladders.includes(o.to) ? ', with a ladder' : ''}`).join('. '),
-        note: lock ?? 'A few fish climb a ladder. Take it out, and all can pass',
-        actions: lock ? undefined : blocked.flatMap(o => [
-          ...(ladders.includes(o.to) || priceOf(board, state, { type: 'ladder', id: o.to }) === null ? [] : [{ label: `Ladder: ${o.name}`, move: { type: 'ladder', id: o.to } as Move }]),
-          { label: `Take out ${o.what.toLowerCase()}`, move: { type: 'open', id: o.to } as Move },
-        ]),
+        title: o.what,
+        text: `${many ? 'They keep' : 'It keeps'} fish out of ${o.name}`,
+        note: lock ?? (hasLadder ? `A few climb your ladder. Take ${many ? 'them' : 'it'} out, and all can pass` : `A few would climb a ladder. Take ${many ? 'them' : 'it'} out, and all can pass`),
+        actions: lock ? undefined : [
+          ...(hasLadder || priceOf(board, state, { type: 'ladder', id: o.to }) === null ? [] : [{ label: 'Build a ladder', move: { type: 'ladder', id: o.to } as Move }]),
+          { label: `Take ${many ? 'them' : 'it'} out`, move: { type: 'open', id: o.to } as Move },
+        ],
       });
     }
     const roads = (board.roads ?? []).filter(r => priceOf(board, state, { type: 'corridor', id: r.to }) !== null && !joined.includes(r.to));
@@ -453,6 +455,9 @@ function blightNote(board: Board, state: GameState, risk: string[]): string {
     : `It can't be stopped. Plant something else for ${names(board, leaving)}`;
 }
 
+/** Work that helps other places and not this one, so it is kept apart from the land here */
+const isElsewhere = (key: string) => key === 'seeds' || key === 'roads' || key.startsWith('stream-');
+
 /** Everything that acts on the patch besides its species, each with a button to do something about it. */
 export function Land({ board, state, onMove, water, only, isConnected = false, world = NO_WORLD }: { board: Board; state: GameState; onMove: (move: Move) => void; water?: WaterLink; only?: string[]; isConnected?: boolean; world?: World }) {
   const found = tilesFor(board, state, isConnected, world).filter(tile => !only || only.includes(tile.key));
@@ -466,15 +471,15 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
   if (isStale || added.length > 0) setKept({ board, turn: state.turn, keys: isStale ? byHarm : [...kept.keys, ...added] });
   const keys = isStale ? byHarm : [...kept.keys, ...added];
   const tiles = found.sort((a, b) => keys.indexOf(a.key) - keys.indexOf(b.key));
-  const single = tiles.length === 1;
   const learned = [...world.learned, ...learnedIn(board, state)];
   const isForAll = (id: ActionId) => (WORLD_ACTIONS as ActionId[]).includes(id);
-  return (
-    // A new turn starts the row over, so what is urgent is never swiped out of sight
-    <section aria-label="Look after the land">
-      {state.store && (!only || only.includes('water')) && <WaterBox key={board.seed} {...{ board, state, onMove, water }} />}
+  const elsewhere = tiles.filter(tile => isElsewhere(tile.key));
+  const row = (shown: Tile[]) => {
+    const single = shown.length === 1;
+    return (
+      // A new turn starts the row over, so what is urgent is never swiped out of sight
       <div key={state.turn} className={single ? 'grid' : '-mx-4 flex snap-x gap-1.5 overflow-x-auto px-4 pb-1'}>
-      {tiles.map(({ key, lesson, about = [], species, icon, title, text, note, takes = [], urgent, actions = [], picker }) => {
+      {shown.map(({ key, lesson, about = [], species, icon, title, text, note, takes = [], urgent, actions = [], picker }) => {
         const leaving = dependOn(board, state, takes).length;
         const impact = leaving > 0 ? `${leaving} animal${leaving === 1 ? '' : 's'} would leave with ${takes.length === 1 ? 'it' : 'them'}` : null;
         const profile = key === 'growth' || key === 'light';
@@ -550,6 +555,19 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
         );
       })}
       </div>
+    );
+  };
+  return (
+    <section aria-label="Look after the land">
+      {state.store && (!only || only.includes('water')) && <WaterBox key={board.seed} {...{ board, state, onMove, water }} />}
+      {row(only ? tiles : tiles.filter(tile => !isElsewhere(tile.key)))}
+      {!only && elsewhere.length > 0 && (
+        <details className="mt-1 text-xs text-stone-700">
+          <summary className="cursor-pointer py-2 font-semibold">🗺️ Work for other places · {elsewhere.map(tile => tile.title).join(', ')}</summary>
+          {row(elsewhere)}
+        </details>
+      )}
     </section>
   );
 }
+

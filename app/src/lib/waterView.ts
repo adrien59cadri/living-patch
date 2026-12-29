@@ -1,6 +1,6 @@
 import { BEAVERS_DAM, damBuilders, forecastWater, isOver, isPlant, nameOf, play, priceOf, setbackOf, type Board, type GameState, type Move } from './game';
 import { SETBACKS } from './setbacks';
-import { WATER, POND } from './water';
+import { MARSH, POND, WATER } from './water';
 import { profiles } from './waterBudget';
 
 export type Flow = NonNullable<ReturnType<typeof forecastWater>>;
@@ -8,12 +8,19 @@ export const skies: Record<string, [string, string, string]> = {
   wet: ['Rain', '#0369a1', '🌧️'], steady: ['Steady', '#57534e', '🌤️'], dry: ['Dry', '#92400e', '☀️'],
 };
 export const stores = {
-  intertidal: 'Reef tide', woods: 'Root zone', shady_woods: 'Deep soil', meadow: 'Shallow soil', old_field: 'Shallow soil',
-  creek: 'Banks', hedgerows: 'Banks and roots', marsh: 'Tidal marsh', beaver_pond: 'Basin',
+  intertidal: 'Oyster reef', woods: 'Wood soil', shady_woods: 'Wood soil', meadow: 'Meadow soil', old_field: 'Meadow soil',
+  creek: 'Creek', hedgerows: 'Stream', marsh: 'Tidal marsh', beaver_pond: 'Beaver pond',
 } satisfies Record<Board['setting']['id'], string>;
 
 export function waterName(board: Board, level: number) {
   return profiles[board.setting.id].basin ? WATER[Math.min(level, POND)].name : stores[board.setting.id];
+}
+
+/** What the water picture draws. A beaver pond changes with its level, the others stay what they are */
+export function waterShape(board: Board, level: number): 'soil' | 'creek' | 'marsh' | 'pond' | 'reef' {
+  const { basin, tide, stream } = profiles[board.setting.id];
+  if (basin) return level >= POND ? 'pond' : level === MARSH ? 'marsh' : 'soil';
+  return tide ? (board.setting.id === 'marsh' ? 'marsh' : 'reef') : stream ? 'creek' : 'soil';
 }
 
 function waterLosses(before: GameState, after: GameState) {
