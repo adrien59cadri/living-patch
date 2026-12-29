@@ -21,19 +21,20 @@ The Delaware basin in eastern Pennsylvania. Five places are built. Details in [p
 
 ```mermaid
 flowchart TD
-  dam[After the dam broke] --> pond[Beaver pond]
-  pond --> creek[Pennypack, the creek]
-  brook[Mountain brook] --> delaware((Delaware))
+  dam[After the dam broke] -.-|alternative start| pond[Beaver pond]
+  pond -.-|unverified| creek[Pennypack, the creek]
+  brook[Mountain brook] --> lehigh((Lehigh))
+  lehigh --> delaware((Delaware))
   creek --> delaware
   mussel[Mussel river] --> delaware
-  delaware <-->|tide| tinicum[Tinicum Marsh]
-  field[Overgrown field] --- meadow[Meadow]
-  meadow --- wood[Backyard wood]
-  wood --- deer[Pennypack, the woods]
-  deer --- creek
+  delaware <-->|Darby Creek and tide| tinicum[Tinicum Marsh]
+  field[Overgrown field] -.-|alternative condition| meadow[Meadow]
+  meadow -.-|unverified| wood[Backyard wood]
+  wood -.-|unverified| deer[Pennypack, the woods]
+  deer -.-|unverified| creek
 ```
 
-Arrows follow the water. The other lines are for animals that fly or walk. The Delaware joins the creeks, and is not a place to play. Our Beaver pond is a made-up spot in this valley.
+Arrows follow water, not observed fish journeys. The Lehigh and Delaware join the creeks and are not places to play. Dotted lines are alternative conditions or proposed connections, **not evidenced animal travel**. Our Beaver pond is a made-up spot. See the [place sheets](sheets/pennsylvania.md) for what was observed and what was not found.
 
 | Place | Land at the start | What it can become | The choice it asks | State |
 |---|---|---|---|---|
