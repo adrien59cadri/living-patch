@@ -34,12 +34,33 @@ For [task 59](../tasks.md#59-place-sheets-the-french-atlantic). These are real-s
 
 - **Where and work:** A 2022 Conservatoire d'espaces naturels Nouvelle-Aquitaine report follows managed heath plots in the French Basque mountains from 2017 to 2021 [K124]. On one plot at Rhune–Choldocogagna, gorse cover decreased after cutting and an accidental fire, but *Lithodora prostrata* was no longer detected and bare soil increased. The combined disturbances cannot be separated; this is a short-term observation, not proof of a permanent loss.
 - **Land and choice:** Heath under pastoral use. Cut gorse to reopen grazing, or retain more cover and protect sensitive plants. The report cautions that vegetation results alone do not measure effects on animals.
-- **Life and links:** The report names bracken, gorse and *Lithodora prostrata* on the plot [K124]; compare exact taxa with the French guide. A recorded animal journey to Tercis or another proposed site: not found.
+- **Life and links:** The report names bracken, heather, grasses and *Lithodora prostrata* on the plot [K124]. It identifies the gorse only as *Ulex* sp.; the guide's *Ulex europaeus* cannot automatically be treated as the same species. A recorded animal journey to Tercis or another proposed site: not found.
 - **Verdict:** A useful real management trade-off, subject to a local species comparison and a checked river or bird connection.
 
 ## Connections and outstanding work
 
 The Élorn and Adour are different river basins. The [Adour–Garonne agency](https://www.data.gouv.fr/datasets/aeag-sdage-2022-2027-axes-a-grands-migrateurs-amphihalins) lists eel and Atlantic salmon among its basin's migratory fish, but its designated axes include waterways that are only *potentially* suitable. This does not establish movement among these five sites. Birds using Graveyron during migration [K120] do not establish a tracked journey to Tercis or Élorn.
+
+The Teich reserve reports tracked spoonbills passing through Arcachon Bay [K126]; the Orx reserve reports individually identified spoonbills stopping there [K127]. Neither page establishes that the same bird travelled between Graveyron and Tercis, the selected sites. Orx and Teich are evidence for further research, not substitutes for those sites.
+
+## First guide comparison
+
+Exact scientific names checked against the catalog and the 163-species French guide; absence here means absent from those files, not absent from nature. The list is not a full inventory.
+
+| Place | Named taxon | Guide | Why it matters or what remains |
+|---|---|---|---|
+| Sore | *Pinus pinaster* | Not found | Main planted tree in the mixed-stand experiment [K122] |
+| Sore | *Betula pendula* | Not found | Its experimental mixture with pine is the comparison [K122] |
+| Sore | *Leptoglossus occidentalis* | Not found | Invasive seed bug measured on pine cones [K125]; assess whether it belongs in a future deck |
+| Tercis | *Ludwigia grandiflora* | Not found | Water primrose targeted in the flood-meadow trials [K123]; check taxonomic identity and site-specific management |
+| Rhune | *Lithodora prostrata* | Not found | Sensitive heath plant not detected on the monitored plot in 2020 [K124] |
+| Rhune | *Agrostis curtisii* | Not found | Dominant grass on the monitored plot [K124, PDF p. 107] |
+| Rhune | *Danthonia decumbens* | Not found | Grass reported on the monitored plot [K124, PDF p. 107]; check accepted name |
+| Rhune | *Pseudarrhenatherum longifolium* | Not found | Grass reported on the monitored plot [K124, PDF p. 107]; check accepted name |
+| Rhune | *Pteridium aquilinum* | Present: `plant_bracken` | Reported on the monitored plot [K124] |
+| Rhune | *Calluna vulgaris* | Present: `plant_heather` | Reported on the monitored plot [K124] |
+
+These are candidates for research, not approved additions or starting residents. Ten prioritized additions with their needs and site evidence are still needed.
 
 Still needed: verify local fish and bird movements or remove unsupported map links; compare named local taxa against the French guide, including ten prioritized additions; complete all place-sheet fields, the corrected map and the next-place recommendation. Search results and inaccessible pages are leads, not evidence.
 
@@ -56,3 +77,5 @@ Short passages from the opened sources, with English summaries:
 - [K124](https://cen-nouvelle-aquitaine.org/wp-content/uploads/2026/03/D7_Suivi-des-effets-de-gestion-sur-les-milieux-agropastoraux_LIFE-Oreka-Mendian_CENNA_r.pdf#page=108): “n’est plus contactée en 2020.” The plant was not detected in the plot in 2020.
 - [K125](https://hal.inrae.fr/hal-04792767v1): “significantly lower in mixed plots than in pure pine plots at both experimental sites.” Fewer seeds were damaged in the mixtures.
 - [Adour–Garonne](https://www.data.gouv.fr/datasets/aeag-sdage-2022-2027-axes-a-grands-migrateurs-amphihalins): “accueillant ou susceptible d’accueillir”. The designated rivers may host fish now or have potential to do so.
+- [K126](https://www.reserve-ornithologique-du-teich.com/migration-post-nuptiale-chez-la-spatule-blanche/): “sont de passage sur le Bassin d’Arcachon”. The reserve reports tracked spoonbills passing through the bay, not the selected sites.
+- [K127](https://www.reserve-naturelle-marais-orx.fr/proteger/les-etudes-scientifiques/la-spatule-blanche2/le-suivi-scientifique): “plus de 1400 spatules ont été individualisées”. The reserve reports individually identifying over 1,400 spoonbills; it does not identify a journey between the selected sites.

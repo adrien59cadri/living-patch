@@ -138,7 +138,8 @@ The commands that read Wikipedia wait when it answers "too many requests" (429).
 them, so put a web page or an address first: `WIKIMEDIA_CONTACT=https://… npm run fetch-images -- --only-missing`.
 Shared cloud servers are refused more often than a home connection.
 
-`npm run build` runs the same validation and stops if anything is wrong. The app never sees bad data.
+`npm run build` runs the same validation and stops if anything is wrong. The app never sees bad data. It also
+prints each pack's gzip size and warns, without failing, above 400 KB.
 
 ## Two languages
 
