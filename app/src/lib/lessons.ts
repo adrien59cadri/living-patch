@@ -122,7 +122,7 @@ export const LESSONS: Record<LessonId, Lesson> = {
     icon: '☀️',
     title: 'Drought',
     real: ['It happens near Philadelphia too: southeastern Pennsylvania was under a drought watch in autumn 2024.', 'Plants that only grow on wet ground have the most to lose.'],
-    game: 'A real drought harms more than wetland plants, and not all of them. Here it goes by where each plant grows.',
+    game: 'In Long a drought lasts as many turns as the land can hold steps of water. In Let them come it lasts one turn less. Storing water prevents evaporation as drought starts. Empty soil slows growth. A second empty turn in a row can cost wet plants unless protected.',
     sources: [{ title: 'National Weather Service: drought statement, November 2024', url: 'https://www.weather.gov/media/phi/DGT/DGT_PHI_11012024.pdf' }],
   },
   dam_break: {
@@ -134,7 +134,7 @@ export const LESSONS: Record<LessonId, Lesson> = {
       'At a beaver pond in Alabama, a meadow of soft rush covered the whole pond within a year of the last break. Alders moved in after it.',
       'In time it can turn back into woodland, until beavers return.',
     ],
-    game: 'A pond drains in one night here, and what grows where goes by each species\' own data. How often a dam breaks and how fast beavers rebuild are game rules. No study we found counts what grows after a dam breaks in Pennsylvania.',
+    game: 'In Long and Let them come, damage can open a leak or lower an already leaking dam. Beavers get their repair turn before you choose a job. At End any water above the new limit runs out. In a daily game an unprotected break can drain the pond in one turn.',
     sources: [
       { title: 'Pennsylvania Game Commission: beaver', url: 'https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/beaver' },
       { title: 'Penn State: the life of a pond', url: 'https://www.psu.edu/news/research/story/life-pond' },
@@ -150,7 +150,7 @@ export const LESSONS: Record<LessonId, Lesson> = {
       'The same authors warn that beavers can\'t withstand every drought: long or repeated ones could end their colonies.',
       'Southeastern Pennsylvania was under a drought watch in autumn 2024.',
     ],
-    game: 'Four beavers or more hold the water here. The study is from western Canada, and counted open water, not what lives in it. How long a dry year lasts, how fast the water falls and returns, and that only plants standing in water grow are game rules.',
+    game: 'At a beaver pond in Long and Let them come, three dry turns alternate with three steady ones, starting dry. Four or more beavers prevent evaporation on alternate dry turns counted since the last rain. Water can still run out through the outlet.',
     sources: [
       { title: 'Hood and Bayley, 2008: beaver and open water', url: 'https://doi.org/10.1016/j.biocon.2007.12.003' },
       { title: 'National Weather Service: drought statement, November 2024', url: 'https://www.weather.gov/media/phi/DGT/DGT_PHI_11012024.pdf' },
@@ -301,7 +301,7 @@ export const LESSONS: Record<LessonId, Lesson> = {
       'Not everything gains. Around beaver ponds in West Virginia, wetland plants took the place of others.',
       'In South Carolina, the number of kinds of amphibians was no higher at beaver ponds than along open streams. Old ponds did have more kinds of reptiles.',
     ],
-    game: 'The ground here gets wet at once. How many beavers it takes, how long a dam holds and what it costs are game rules. Real beaver dams can also flood land that people use.',
+    game: 'In Long and Let them come, four beavers can dam a creek. Its banks hold an extra step of water while the dam holds. At a beaver pond, four or more beavers check the dam every third turn. They seal a leak first, otherwise they raise a low dam one step.',
     sources: [
       { title: 'Maryland DNR: Leave it to beavers', url: 'https://news.maryland.gov/dnr/2021/01/01/leave-it-to-beavers-keystone-species-provides-nature-based-restoration' },
       { title: 'Study of plants at beaver ponds, West Virginia, 2005', url: 'https://doi.org/10.33915/etd.2299' },
@@ -316,7 +316,7 @@ export const LESSONS: Record<LessonId, Lesson> = {
       'Which species come depends on the water, on the land around it, and on how far away they live now.',
       'Fish eat the eggs of frogs and toads. Penn State advises a pond without fish for those who want amphibians.',
     ],
-    game: 'Pond life can move in at once, so you see what changed. A real pond fills with life over time. Its price is a game rule, and it never dries out or fills in.',
+    game: 'Digging adds pond species to the cards and room for two steps of water. The hollow fills from incoming water and empties last. Pond life needs water to settle and can be lost if the hollow dries up.',
     sources: [
       { title: 'Brown and others, 2012: amphibians in created wetlands', url: 'https://doi.org/10.1155/2012/989872' },
       { title: 'Penn State Extension: backyard ponds', url: 'https://extension.psu.edu/water-for-wildlife-bird-baths-and-backyard-ponds' },

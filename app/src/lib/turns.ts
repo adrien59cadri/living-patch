@@ -1,5 +1,5 @@
 import {
-  biteOf, HELPERS_DID, RUNAWAY_AT, RUNAWAY_BITE, attackedNext, countOf, eatenNext, isUnhunted, linkWords, linksOf, nameOf, play, setbackOf, startGame, strippedNext, unlockedBy,
+  forecastWater, biteOf, HELPERS_DID, RUNAWAY_AT, RUNAWAY_BITE, attackedNext, countOf, eatenNext, isUnhunted, linkWords, linksOf, nameOf, play, setbackOf, startGame, strippedNext, unlockedBy,
 } from './game';
 import { ACTIONS } from './actions';
 import type { ActionId } from './actions';
@@ -30,13 +30,15 @@ export interface History { snapshots: Snapshot[]; beats: Beat[] }
 /** Who did the work, in the story */
 const HELPERS: Record<keyof typeof HELPERS_DID, string> = { nursery: 'Your nursery at work', crew: 'Your volunteers at work', mow_plan: 'The yearly mowing' };
 
-const snapshotOf = (board: Board, state: GameState, events: string[]): Snapshot =>
-  ({
+function snapshotOf(board: Board, state: GameState, events: string[]): Snapshot {
+  const flow = forecastWater(board, state);
+  return {
     turn: state.turn,
-    water: state.water === undefined ? undefined : {
-      level: state.water, events,
-    },
-    count: Object.fromEntries(state.patch.map(id => [id, countOf(board, state, id)])) });
+    water: flow && state.store ? { level: state.store.stored, limit: flow.limit, sky: flow.sky, events }
+      : state.water === undefined ? undefined : { level: state.water, events },
+    count: Object.fromEntries(state.patch.map(id => [id, countOf(board, state, id)])),
+  };
+}
 
 const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
@@ -67,15 +69,18 @@ export function historyOf(board: Board, moves: Move[]): History {
     }
     if (move.type === 'event') beats.push({ turn, icon: '📣', tone: 'plain', title: titleOf(board, move, before), why: state.news.join(' ') });
     if (move.type !== 'end') {
-      if (before.water !== state.water) events.push('You changed the water');
+      if (before.store && (before.store !== state.store || move.type === 'dam' || move.type === 'pond'
+        || (move.type === 'protect' && setbackOf(board, before).setback.id === 'drought'))) events.push(titleOf(board, move, before));
       continue;
     }
 
     snapshots.push(snapshotOf(board, before, events));
     // End-of-turn effects first appear alongside the next species counts.
     events = [];
-    if (before.water !== undefined) {
+    if (before.store || before.water !== undefined) {
       const { strikes, setback } = setbackOf(board, before);
+      if (state.store?.empty === 1) events.push('Soil empty');
+      if (state.store?.leak && !before.store?.leak) events.push('Dam leaking');
       if (state.turn === strikes && setback.id === 'dry_year') events.push('Dry year began');
       if (state.turn === strikes && setback.id === 'dam_break' && setback.protect && !before.isProtected) events.push('Dam broke');
     }

@@ -154,7 +154,7 @@ function Lines({ board, state, selected, onSelect, history }: Props & { history:
   return (
     <section aria-label="Graphs of your patch" className={`bg-white ${FRAME}`}>
       <p className="px-3 pt-2 text-xs text-stone-600">How many there were each turn, from turn {shown[0].turn + 1} to now. Species share one scale.</p>
-      <WaterGraph shown={shown} x={x} />
+      <WaterGraph board={board} shown={shown} x={x} />
       <ul>
         {rows.map(id => {
           const v = values(id);

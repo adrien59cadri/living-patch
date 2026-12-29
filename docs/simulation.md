@@ -120,7 +120,8 @@ The preview `lossesNext` plays the coming turn and returns its loss records, so 
 
 | Place or feature | Feedback loop |
 |---|---|
-| [Water budget](../app/src/lib/waterBudget.ts) (rules 23) | `forecastWater` computes the same balance the turn uses. The store includes soil, any hollow, crest damage and the outlet target. Before breeding, empty soil limits growth. During setbacks, apply losses and habitat changes. Prepare wear and repairs for the next turn. See [game design](game-design.md#water-in-every-patch). |
+| [Water budget](../app/src/lib/waterBudget.ts) (Long and Let them come) | `forecastWater` computes the same balance the turn uses. The store includes soil, any hollow, crest damage and the outlet target. Before breeding, empty soil limits growth. During setbacks, apply losses and habitat changes. Prepare wear and repairs for the next turn. See [game design](game-design.md#water-in-every-patch). |
+| [Water box](../app/src/lib/waterView.ts) | The forecast plays three End moves on copies to identify plant losses if you do nothing. Job previews apply one move to a copy before forecasting. The history graph uses the stored amount and usable limit at each recorded turn. |
 | [Beaver pond](../app/src/lib/water.ts) in daily games | Water ranges from meadow through wet meadow and marsh to pond. Losing a dam drops the level. Plants feed beavers, beavers raise water and the new level changes which plants can stay. Dry years interrupt recovery. |
 | Pond and wet ground | Digging a pond releases reserved aquatic species. A dam can wet the surrounding ground. Wetland ratings change room for plants. These effects are distinct from the Beaver pond's water gauge. |
 | [Meadow](../app/src/lib/growth.ts) | Woody growth moves open land toward young woods. Voles slow succession. Mowing restores open ground but can reduce grass dwellers and insects. A management plan can keep part open. |
