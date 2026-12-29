@@ -17,10 +17,13 @@ test('the old address opens the map and the reef plays in both long modes', asyn
   await expect(button(/^Water ·/)).toHaveAttribute('aria-expanded', 'true');
   await expect(page.getByText(/Tide in/).first()).toBeVisible();
   await expect(page.getByText(/Tide out/).first()).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Places this patch opens' })).toHaveCount(0);
+  await expect(button(/Bring young oysters/)).toHaveCount(0);
   await button(/Lay shell/).click();
+  await expect(button(/Bring young oysters/)).toBeVisible();
   await button(/^Survey/).click();
   await button(/^End turn/).click();
-  await button(/Go on to chapter 2/).click();
+  await expect(page.getByText(/Chapter 1 · Turn 2/).first()).toBeVisible();
   await button(/Bring young oysters/).click();
   await expect(page.getByText(/3 brought/).first()).toBeVisible();
   await button(/Graphs/).click();
