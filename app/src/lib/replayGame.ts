@@ -10,6 +10,7 @@ import { stateAt, timelineOf } from './timeline';
 interface Data { decks: Deck[]; species: Species[]; symbiosis: Symbiosis[] }
 const invalid = 'This game could not be replayed. Check the code and the enabled packs.';
 
+/** `tried` is there when a game was dealt but its moves or its check line do not fit, to find out where */
 export function replayGame(input: string, { decks, species, symbiosis }: Data) {
   let error = invalid;
   try {
@@ -48,13 +49,13 @@ export function replayGame(input: string, { decks, species, symbiosis }: Data) {
     const full = codeIn(log);
     if (full && !deal(full)) return { error };
     const code = full ?? shortCodeIn(log, deal, 3000);
-    if (!code || !board || code.moves.length > 3000) return { error };
+    if (!code || !board || code.moves.length > 3000) return { error, tried: { board: board as Board | null, code, log } };
     const line = timelineOf(board, code.moves);
-    if (!line) return { error };
+    if (!line) return { error, tried: { board: board as Board | null, code, log } };
     const end = stateAt(line);
     const summary = /^Build a Patch .+: turn (\d+), (\d+) species, (-?\d+) points\r?$/m.exec(text);
     if (summary && (+summary[1] !== end.turn + 1 || +summary[2] !== end.patch.length || +summary[3] !== totalOf(board, end))) {
-      return { error: 'This replay no longer matches its original turn, species or score.' };
+      return { error: 'This replay no longer matches its original turn, species or score.', tried: { board: board as Board | null, code, log } };
     }
     return { code, board: board as Board, goal: goal as Goal | null, line };
   } catch {

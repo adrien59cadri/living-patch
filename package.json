@@ -9,6 +9,7 @@
     "species:inspect": "tsx scripts/inspect.mjs species",
     "deck:inspect": "tsx scripts/inspect.mjs deck",
     "map:inspect": "tsx scripts/inspect.mjs map",
+    "replay": "tsx scripts/replay.mjs",
     "notes": "node scripts/notes.mjs",
     "skills:check": "node scripts/check-skills.mjs",
     "audit:refresh": "UPDATE_FIXED_GAMES=1 npm --prefix app test -- fixedGames.test.ts",
