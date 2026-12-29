@@ -121,16 +121,16 @@ The broken dam and the overgrown field are no places of their own, as the player
 
 New York Harbor and the Pine Barrens are not in the Delaware creeks above, so they would get a map of their own. The reef would then move there from the first map.
 
-The [coast sheets](sheets/coast.md) compare real sites and recommend separate watershed candidates, not an assumed biological connection along the whole coast.
+The [coast sheets](sheets/coast.md) compare real sites and recommend separate watershed candidates, not an assumed biological connection along the whole coast: the Delaware with Rancocas Creek, New York Harbor with Long Island, and the Wading and Mullica rivers by themselves.
 
 | Place | Land at the start | What it can become | The choice it asks | State |
 |---|---|---|---|---|
 | Oyster reef | Bare bottom with shell | Reef that renews itself | Bring young oysters, or wait for wild ones | [In development](knowledge/new-york-harbor.md) |
-| A second reef | Bare bottom | The same, or it fails | Which reef gets the next boat | Researched |
-| Clam bay | Bare sand | Seagrass | Close it to fishing, or keep it open | [One good study](places.md#oysters-mussels-and-clams) |
-| Brackish marsh | Reed and cordgrass | Open water, or cordgrass | Reed out over years, while the sea rises | Too few species yet |
-| Pine Barrens | Pine woods on sand | Oak woods, or open pine | How often to burn | Fire not researched yet |
-| Cedar swamp | Wet woods | Marsh, if salt comes in | To be found | Idea |
+| A second reef | Bare bottom | The same, or it fails | Which reef gets the next boat | [Researched](sheets/coast.md#second-reef) |
+| Clam bay | Bare sand | Seagrass | Close it to fishing, or keep it open | [Researched](sheets/coast.md#clam-bay). **The best next one here** |
+| Brackish marsh | Reed and cordgrass | Open water, or cordgrass | Reed out over years, while the sea rises | [Researched](sheets/coast.md#brackish-marsh). Too few species yet |
+| Pine Barrens | Pine woods on sand | Oak woods, or open pine | How often to burn | [Researched](sheets/coast.md#pine-barrens). Missing: what too much or too little fire does |
+| Cedar swamp | Wet woods | Marsh, if salt comes in | Water first, or trees first | [Researched](sheets/coast.md#cedar-swamp). Missing: how many planted trees live |
 
 **Tybee Island, Georgia** (idea of the player). A beach and its dunes, at the mouth of the Savannah. About 93,000 native plants went in there, 77,000 of them sea oats ([NOAA](https://coast.noaa.gov/states/stories/tybee-island.html)). The question could be how to catch sand before the next storm. We have no list of species for Georgia.
 

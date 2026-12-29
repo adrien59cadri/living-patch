@@ -4192,8 +4192,9 @@
         ]
       },
       "research": {
-        "step": "started",
-        "says": "Three studies and a guide read. Still to find: a real field near Philadelphia, and what grows there in the first years."
+        "step": "done",
+        "says": "The first bare-ground choice could make this different from the Meadow. Still to find: what happened in the local field's first years and what restoration cost.",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#worn-out-farm-field"
       }
     }
   ]
