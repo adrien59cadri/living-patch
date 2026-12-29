@@ -404,6 +404,8 @@ Claude suggests 1 first, with more places than one needs to finish. See [maps](m
 **Build, as far as the terms allow**
 - If Cornell offers or allows access: use that way, slowly, and keep a local copy so that no page is asked for twice
 - If not, but pages may be saved by hand: a command that reads a page which a person saved. It never goes online
+- **From the player's own browser** (idea from the player): a small button, such as a bookmarklet, that copies the facts of the page that is open. A person opens each page and presses it, and the results are collected in one file. The player's five places have 85 birds, so this is an evening's work. First check that the terms allow it
+- **Many pages at once from that browser** is automated reading too, even when a person is signed in. Build it only if Cornell's terms or a written yes allow it. It may suit other sites that do allow it: list which of our sources would gain from it
 - It proposes food, nest place, habitat and behavior for a bird. Each has a link to its page and one short quote. It writes to a file for review, never into a pack
 - Facts only. No photos, sounds, maps or whole paragraphs
 - "Eats ants" is a group, not a species. Mark such links as inferred, as in the guides today
