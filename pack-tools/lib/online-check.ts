@@ -80,14 +80,16 @@ export const NAMES_LOOKED_AT: Record<string, string> = {
 
 export interface Finding { level: 'error' | 'warning'; text: string }
 
-export function judgeName(taxon: Pick<Taxon, 'id' | 'latin_name'>, match: GbifMatch): Finding | null {
+export function judgeName(taxon: Pick<Taxon, 'id' | 'latin_name'> & Partial<Pick<Taxon, 'form'>>, match: GbifMatch): Finding | null {
   const at = `${taxon.id} "${taxon.latin_name}"`;
   if (taxon.latin_name in NAMES_LOOKED_AT) return null;
   if (match.matchType === 'FUZZY') return { level: 'warning', text: `${at}: GBIF spells it "${match.canonicalName}"` };
   if (match.matchType !== 'EXACT') return { level: 'warning', text: `${at}: GBIF knows no such species. Look it up: it may be wrong, or very new` };
   const kind = KIND[taxon.id.split('_')[0]];
   const found = kind && match[kind.rank];
-  if (found && !kind.names.includes(found)) return { level: 'error', text: `${at}: GBIF says it belongs to ${found}` };
+  // The catalog groups seaweeds with plants for play. GBIF puts brown algae in Chromista.
+  const brownAlga = taxon.form === 'algae' && found === 'Chromista' && match.class === 'Phaeophyceae';
+  if (found && !brownAlga && !kind.names.includes(found)) return { level: 'error', text: `${at}: GBIF says it belongs to ${found}` };
   if (match.status === 'SYNONYM') return { level: 'warning', text: `${at}: GBIF now calls it "${match.species}"` };
   return null;
 }

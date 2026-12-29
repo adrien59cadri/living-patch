@@ -1,5 +1,5 @@
 import { settlementJobs } from '../../lib/settlement';
-import { WaterBox } from './WaterBox';
+import { WaterBox, type WaterLink } from './WaterBox';
 import { repairNews, waterPreview } from '../../lib/waterView';
 import { profiles } from '../../lib/waterBudget';
 import { useState } from 'react';
@@ -448,7 +448,7 @@ function blightNote(board: Board, state: GameState, risk: string[]): string {
 }
 
 /** Everything that acts on the patch besides its species, each with a button to do something about it. */
-export function Land({ board, state, onMove, only, isConnected = false, world = NO_WORLD }: { board: Board; state: GameState; onMove: (move: Move) => void; only?: string[]; isConnected?: boolean; world?: World }) {
+export function Land({ board, state, onMove, water, only, isConnected = false, world = NO_WORLD }: { board: Board; state: GameState; onMove: (move: Move) => void; water?: WaterLink; only?: string[]; isConnected?: boolean; world?: World }) {
   const found = tilesFor(board, state, isConnected, world).filter(tile => !only || only.includes(tile.key));
   // What does harm now comes first, or it could be out of sight. The order then holds for the turn: a tile that
   // moved once dealt with would drag the row sideways after it, since the row snaps to its tiles
@@ -466,7 +466,7 @@ export function Land({ board, state, onMove, only, isConnected = false, world = 
   return (
     // A new turn starts the row over, so what is urgent is never swiped out of sight
     <section aria-label="Look after the land">
-      {state.store && (!only || only.includes('water')) && <WaterBox key={board.seed} {...{ board, state, onMove }} />}
+      {state.store && (!only || only.includes('water')) && <WaterBox key={board.seed} {...{ board, state, onMove, water }} />}
       <div key={state.turn} className={single ? 'grid' : '-mx-4 flex snap-x gap-1.5 overflow-x-auto px-4 pb-1'}>
       {tiles.map(({ key, lesson, about = [], species, icon, title, text, note, takes = [], urgent, actions = [], picker }) => {
         const leaving = dependOn(board, state, takes).length;

@@ -85,3 +85,14 @@ it('offers repairs on a leak and names the residents a lower outlet would cost',
   const preview = waterPreview(marsh.board!, stateAt(marsh.line!), { type: 'drain' });
   expect(preview?.result).toMatch(/^Marsh becomes a wet meadow.*Yellow Pond Lily.*Algae.*Common Duckweed/);
 });
+
+it('distinguishes a lower dam from a leak even after mending', () => {
+  const board = longGameIn(decks.find(d => d.id === 'beaver_pond')!, species, symbiosis, 'long-p3100')!;
+  const start = startGame(board);
+  const state = play(board, { ...start, store: { ...start.store!, crest: 3, leak: 1 } }, { type: 'mend' });
+  expect(state.store).toMatchObject({ crest: 3, leak: 0 });
+  render(<WaterBox board={board} state={state} onMove={vi.fn()} />);
+  expect(screen.getByText(/lower but does not leak. Build it higher/)).toBeVisible();
+  expect(screen.queryByText(/Dam is sound/)).toBeNull();
+  expect(screen.getByRole('button', { name: /Build the dam higher/ })).toBeVisible();
+});

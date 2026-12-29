@@ -133,6 +133,8 @@ async function quotes(): Promise<Finding[]> {
     checked++;
     if (!hasQuote(page, quote)) found.push({ level: 'error', text: `${what}: not on ${url}: "${quote}"` });
   }
+  const blocked = found.filter(f => /answered (401|403|429)|sent no real page/.test(f.text)).length;
+  console.log(`  ${blocked} pages blocked or rate limited, ${found.filter(f => /answered (404|410)/.test(f.text)).length} gone`);
   console.log(`  ${claims.length} sources on ${pages.size} pages, ${checked} quotes looked up, ${claims.filter(c => !c.evidence.quote).length} without a quote`);
   return found;
 }
@@ -143,7 +145,10 @@ async function names(): Promise<Finding[]> {
   const queue = [...species];
   await Promise.all(Array.from({ length: 5 }, async () => {
     for (let t = queue.shift(); t; t = queue.shift()) {
-      const match = await askJson<GbifMatch>(`https://api.gbif.org/v1/species/match?name=${encodeURIComponent(t.latin_name)}`);
+      const url = `https://api.gbif.org/v1/species/match?name=${encodeURIComponent(t.latin_name)}`;
+      let match = await askJson<GbifMatch>(url);
+      // A tree name can have equally good matches in different kingdoms (Salix alba).
+      if (match.matchType === 'NONE' && t.form === 'tree') match = await askJson<GbifMatch>(url + '&kingdom=Plantae');
       const finding = judgeName(t, match);
       if (finding) found.push(finding);
     }
@@ -177,6 +182,12 @@ async function ranges(): Promise<Finding[]> {
     for (const { id } of checked) {
       const name = latin.get(id)!.split(' ').slice(0, 2).join(' ').toLowerCase();
       if (recorded.has(name)) continue;
+      // Lampreys and brown algae fall outside the bulk groups. Check the region
+      // directly before trying alternate names, keeping the research-grade filter.
+      const query = new URLSearchParams({ taxon_name: name, place_id: places.join(), quality_grade: 'research', per_page: '1' });
+      const direct = await askJson<{ results: { taxon: { name: string } }[] }>(`https://api.inaturalist.org/v1/observations?${query}`);
+      await delay(1000);
+      if (direct.results.some(r => r.taxon.name.toLowerCase() === name)) continue;
       // It may go by another name there
       const { results } = await askJson<{ results: { name: string }[] }>(`https://api.inaturalist.org/v1/taxa?rank=species&per_page=3&q=${encodeURIComponent(name)}`);
       await delay(1000);
