@@ -1,6 +1,6 @@
 # The world map as the campaign
 
-Plan for [task 74](tasks.md#74-the-world-map-as-the-campaign), not a game change. First map: Pennypack. Choose **Backyard wood or Beaver pond**: manage light and weeds, or dam and water. Finishing chapter 4 counts as one finished place; play may continue.
+Plan from task 74, not a game change. First map: Pennypack. Choose **Backyard wood or Beaver pond**: manage light and weeds, or dam and water. Finishing chapter 4 counts as one finished place; play may continue.
 
 ## Opening maps
 
