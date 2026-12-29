@@ -1,0 +1,114 @@
+import { useMemo, useState } from 'react';
+import { ACTIONS } from '../../lib/actions';
+import { canDo, priceOf, type Board, type GameState, type Move } from '../../lib/game';
+import { profiles } from '../../lib/waterBudget';
+import { outlook, skies, stores, waterName, waterPreview, type Flow } from '../../lib/waterView';
+
+type Props = { board: Board; state: GameState; onMove: (move: Move) => void };
+
+function Arrow({ x, y, angle, value, label, color = '#0369a1' }: {
+  x: number; y: number; angle: number; value: number; label: string; color?: string;
+}) {
+  if (!value) return null;
+  return <g transform={`translate(${x} ${y})`} fill={color}>
+    <path transform={`rotate(${angle})`} d="M-15 -3H4V-8L16 0 4 8V3H-15Z" />
+    <text y={angle === 0 ? -13 : 4} x={angle === 0 ? 0 : angle > 0 ? -29 : 25} fontWeight="700">{label} {value}</text>
+  </g>;
+}
+
+/** A cross section of the store now. Flow arrows describe the coming End. */
+function Section({ board, state, flow }: Omit<Props, 'onMove'> & { flow: Flow }) {
+  const { stored, leak } = state.store!;
+  const p = profiles[board.setting.id];
+  const slots = Math.max(stored, flow.limit, p.capacity);
+  const high = 48 / slots;
+  const dam = p.basin || state.long?.damUntil !== undefined;
+  return (
+    <svg viewBox="0 0 320 100" aria-hidden="true" className="w-full max-w-sm mx-auto" fontSize="11" textAnchor="middle">
+      <path fill="#d8effb" d="M0 0H320V100H0Z" />
+      <circle cx="286" cy="21" r="11" fill="#f9ce6b" />
+      <path fill="#b4d7ca" d="M0 35Q28 12 71 35T162 38T255 37T320 33V85H0Z" />
+      <path fill="#78a577" d="M0 47Q48 29 90 43L126 50H209Q266 25 320 44V100H0Z" />
+      <path fill="#926444" d="M0 50Q52 36 98 50H220Q256 34 320 48V100H0Z" />
+      <path fill="#75492f" d="M0 78Q52 66 99 79H217Q258 63 320 78V100H0Z" />
+      {[12, 73, 253, 299].map(x => <g key={x} transform={`translate(${x} 43)`}>
+        <path d="M0 0Q-3 -16 -9 -19Q-5 -18 0 -10L3 -23L4 -10L12 -17L5 0" fill="#417548" />
+        <path d="M2 2L0 12L6 21M0 12L-6 17" stroke="#e1b987" fill="none" />
+      </g>)}
+      <rect x="86" y="33" width="148" height="65" rx="9" fill="#fff7e7" />
+      {Array.from({ length: slots }, (_, i) => <rect key={i} x="90" y={94 - high * (i + 1)} width="140"
+        height={high - 1.5} rx="2" fill={i < stored ? '#2998d0' : i >= flow.limit ? '#a77852' : '#d4c1a2'} />)}
+      <rect x="111" y="55" width="98" height="28" rx="14" fill="#103b54" />
+      <text x="160" y="74" fill="white" fontSize="15" fontWeight="700">{stored}{stored > flow.limit ? ' · max ' : ' of '}{flow.limit}</text>
+      {dam && <g>
+        {[0, 1, 2, 3].map(i => <rect key={i} x={219 + i} y={87 - i * 12} width="21" height="11" rx="4" fill="#ae7440" stroke="#623e24" />)}
+        {leak > 0 && <path d="M227 51l7 9 -6 9 14 4 7 10" fill="none" stroke="#83d8ff" strokeWidth="4" />}
+      </g>}
+      <Arrow x={129} y={18} angle={90} label="Rain" value={flow.rain} />
+      <Arrow x={189} y={18} angle={-90} label="Air" value={flow.air} color="#86500b" />
+      <Arrow x={47} y={78} angle={0} label={p.tide ? 'Tide in' : 'In'} value={flow.left} color="white" />
+      <Arrow x={278} y={78} angle={0} label="Out" value={flow.out} color="white" />
+    </svg>
+  );
+}
+
+function result(flow: Flow, stored: number) {
+  const change = flow.next.stored - stored;
+  const why = change > 0 ? 'more arrives than leaves' : change < 0
+    ? flow.release ? 'the outlet lets water through' : flow.leak ? 'the dam leaks' : flow.air ? 'water evaporates' : 'water spills over'
+    : flow.rain + flow.left ? 'inflow balances losses' : 'no water moves';
+  return `Ends at ${flow.next.stored} of ${flow.limit} because ${why}.`;
+}
+
+export function WaterBox({ board, state, onMove }: Props) {
+  const { flows, losses } = useMemo(() => outlook(board, state), [board, state]);
+  const [flow] = flows;
+  const { stored, hollow, leak, crest, target } = state.store!;
+  const { basin, tide, stream } = profiles[board.setting.id];
+  const delta = flow.next.stored - stored;
+  const empty = flows.findIndex(f => f.next.empty > 0);
+  const warn = empty === 0 || losses.length > 0 || !!leak || (stream && flow.spill >= 2);
+  const [choice, setChoice] = useState<{ turn: number; open: boolean; warned: boolean }>();
+  const open = choice?.turn === state.turn && (!warn || choice.warned) ? choice.open : state.turn === 0 || !!warn;
+  const label = waterName(board, stored);
+  const jobs = (['mend', 'build', 'outlet', 'drain', 'close'] as const).flatMap(type => {
+    const move = { type };
+    const preview = waterPreview(board, state, move);
+    if (!preview) return [];
+    const { name } = ACTIONS[type];
+    return [{ move, preview, name: typeof name === 'string' ? name : name(board), price: priceOf(board, state, move) }];
+  });
+  return <div className={`mb-1.5 overflow-hidden rounded-xl border text-xs text-sky-950 ${warn ? 'border-amber-400 bg-amber-50' : 'border-sky-200 bg-sky-50'}`}>
+    <button type="button" aria-expanded={open} onClick={() => setChoice({ turn: state.turn, warned: !!warn, open: !open })}
+      className="flex min-h-10 w-full items-center justify-between px-3 font-semibold">
+      <span><span className="sr-only">Water · </span><span aria-hidden="true">{skies[flow.sky][2]} </span>{skies[flow.sky][0]} · {label}</span>
+      <span className="tabular-nums">{warn && '⚠ '}{stored}{stored > flow.limit ? ' · max ' : '/'}{flow.limit} · {delta > 0 ? '+' : ''}{delta || 'No change'} <span aria-hidden="true">{open ? '▴' : '▾'}</span></span>
+    </button>
+    {open && <>
+      <div className="grid grid-cols-3 border-t border-sky-100 bg-white/80 py-1 text-center">
+        {flows.map((f, i) => <span key={i}>{i ? '+' + i : 'Now'} {skies[f.sky][2]} {skies[f.sky][0]}</span>)}
+      </div>
+      <Section board={board} state={state} flow={flow} />
+      <div className="space-y-1 px-3 py-2">
+        <p className="font-medium">{result(flow, stored)}</p>
+        {basin && <p>Dam height {crest} · {leak ? 'Leak lowers limit by ' + leak : 'No leak'} · Outlet {target ?? 'closed'}</p>}
+        {state.long?.damUntil !== undefined && <p>Creek dam · {state.long.damUntil - state.turn} turns left</p>}
+        {state.long?.hasPond && <p>Hollow {hollow}/2 → {flow.next.hollow}/2 · Soil {stored - hollow} → {flow.next.stored - flow.next.hollow}</p>}
+        {empty >= 0 && <p className="font-semibold text-amber-900">Soil empty {empty === 0 ? 'at the end of this turn' : 'after turn ' + (state.turn + empty + 1)}. Growth slows.</p>}
+        {losses.map(l => <p key={l.turn + l.name} className="font-semibold text-rose-800">At risk on turn {l.turn} · {l.name}</p>)}
+        {stream && flow.spill >= 2 && <p>Water spills over the banks.</p>}
+        <details>
+          <summary className="cursor-pointer py-1 font-semibold text-sky-800">How this works</summary>
+          <p>{stores[board.setting.id]} · {stored} stored + {flow.rain} rain + {flow.left} in − {flow.air} evaporation − {flow.out} out = {flow.next.stored}.</p>
+          <p>{tide ? `High water ${stored + flow.left + flow.rain} before ebb. ` : ''}{flow.out - flow.spill - flow.leak - flow.release} {tide ? 'ebb' : 'downstream'}, {flow.spill} spill, {flow.leak} leak, {flow.release} through the outlet.</p>
+          <p>Forecasts assume no further work. The second empty turn in a row can cost wet plants.</p>
+        </details>
+        {jobs.map(({ move, price, name, preview }) => <button key={move.type} disabled={!canDo(board, state, move)}
+          className="block w-full rounded-lg border border-sky-200 bg-white px-2 py-1 text-left enabled:hover:bg-sky-100 disabled:text-stone-500"
+          onClick={() => onMove(move)}>
+          <strong>{name} · {price} effort</strong><br />{preview}
+        </button>)}
+      </div>
+    </>}
+  </div>;
+}
