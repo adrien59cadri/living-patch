@@ -102,7 +102,7 @@ The trial compares a map with one strong place in the middle against the same ma
 
 ## 5. Bare ground: the worn-out farm field
 
-The player's idea. A field after its last crop: a proposed bare-soil start with weed seeds in it. The numbers of worms and insects at the local field are not known. Harder than the Meadow, as two things must recover: **what grows, and the soil**.
+The player's idea. An invented Pennypack watershed field after its last crop: a proposed bare-soil start with weed seeds in it, separate from the Meadow. Local post-farming worm and insect counts were not found in the sources checked. Intended to be harder than the Meadow, as two things must recover: **what grows, and the soil**.
 
 **What we have read**
 - After ploughing stops, plants come back slowly. In Minnesota, 91 years later, fields "still had only three quarters of the plant diversity and half of the plant productivity" of land never ploughed. The authors call for active help [K150]
