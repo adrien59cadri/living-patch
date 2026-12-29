@@ -3631,6 +3631,222 @@
         "says": "A good contrast to the shaded Backyard wood. Two woodland plants are named, but a full local list and deer counts are still missing.",
         "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#pennypack-the-woods"
       }
+    },
+    {
+      "id": "worn_field",
+      "name": "Worn-out farm field",
+      "near": "in the Pennypack watershed, eastern Pennsylvania",
+      "in_short": "A former field where plants and soil need to recover.",
+      "region": "northeast_pa",
+      "about": "An invented field after the last crop, not a documented farm or a measured local soil condition. It uses the Meadow’s regional species, not an inventory of this field. The starts are game choices inspired by studies in other states.",
+      "source": "https://hvfarmscape.org/wp-content/uploads/2021/05/native_meadow_trials_at_the_hudson_valley_farm_hub_4_year_report-848.pdf",
+      "checked": "2026-12-29",
+      "state": "development",
+      "missing": "The field is invented. Its early residents and soil recovery have not been measured locally.",
+      "lands": [
+        {
+          "land": "old_field",
+          "begins_as": "meadow",
+          "wood": "mixed",
+          "changes": [
+            "grows_up",
+            "mown_in_part",
+            "mown"
+          ],
+          "setbacks": [
+            "drought",
+            "blight"
+          ]
+        }
+      ],
+      "grazer": "mammal_white-tailed-deer",
+      "species": [
+        "bird_red-tailed-hawk",
+        "bird_common-yellowthroat",
+        "bird_american-kestrel",
+        "bird_eastern-bluebird",
+        "mammal_white-tailed-deer",
+        "plant_white-oak",
+        "plant_northern-red-oak",
+        "plant_common-milkweed",
+        "plant_butterfly-weed",
+        "plant_goldenrod",
+        "plant_spicebush",
+        "plant_black-cherry",
+        "insect_monarch-butterfly",
+        "insect_black-swallowtail",
+        "insect_eastern-tiger-swallowtail",
+        "insect_red-milkweed-beetle",
+        "insect_large-milkweed-bug",
+        "insect_native-bumble-bees",
+        "bird_northern-cardinal",
+        "insect_grasshopper",
+        "insect_orb-weaver-spider",
+        "insect_common-whitetail",
+        "bird_eastern-kingbird",
+        "bird_tree-swallow",
+        "bird_barn-swallow",
+        "bird_orchard-oriole",
+        "mammal_eastern-coyote",
+        "mammal_groundhog",
+        "mammal_virginia-opossum",
+        "mammal_red-fox",
+        "plant_new-england-aster",
+        "plant_foxglove-beardtongue",
+        "plant_pin-cherry",
+        "plant_chokecherry",
+        "mammal_meadow-vole",
+        "mammal_white-footed-mouse",
+        "bird_indigo-bunting",
+        "plant_wild-indigo",
+        "plant_eastern-white-pine",
+        "plant_flowering-dogwood",
+        "plant_sassafras",
+        "plant_eastern-redbud",
+        "plant_hackberry",
+        "plant_serviceberry",
+        "plant_japanese-honeysuckle",
+        "plant_oriental-bittersweet",
+        "plant_canada-thistle",
+        "plant_multiflora-rose",
+        "plant_japanese-wineberry",
+        "bird_northern-harrier",
+        "bird_northern-flicker",
+        "mammal_striped-skunk",
+        "mammal_cottontail-rabbit",
+        "insect_zabulon-skipper",
+        "insect_eastern-carpenter-bee",
+        "insect_american-bumble-bee",
+        "insect_yellow-bumble-bee",
+        "insect_squash-bee",
+        "plant_common-violet",
+        "insect_red-admiral",
+        "fungus_arbuscular-mycorrhizal",
+        "plant_stinging-nettle",
+        "insect_broad-headed-sharpshooter",
+        "insect_green-lacewing",
+        "bird_american-robin",
+        "bird_american-goldfinch",
+        "mammal_northern-short-tailed-shrew",
+        "amphibian_american-toad",
+        "reptile_eastern-box-turtle",
+        "plant_wild-bergamot",
+        "plant_white-ash",
+        "insect_great-spangled-fritillary",
+        "insect_hummingbird-clearwing",
+        "bird_turkey-vulture",
+        "bird_wild-turkey",
+        "bird_northern-mockingbird",
+        "bird_mourning-dove",
+        "bird_american-crow",
+        "bird_eastern-towhee",
+        "bird_killdeer",
+        "mammal_long-tailed-weasel",
+        "reptile_garter-snake",
+        "reptile_black-racer",
+        "plant_red-maple",
+        "plant_eastern-red-cedar",
+        "insect_fall-field-cricket",
+        "plant_little-bluestem",
+        "plant_golden-alexanders",
+        "bird_song-sparrow",
+        "bird_gray-catbird",
+        "bird_common-grackle",
+        "bird_dark-eyed-junco",
+        "bird_red-winged-blackbird",
+        "bird_white-throated-sparrow",
+        "bird_canada-goose",
+        "bird_chimney-swift",
+        "bird_brown-headed-cowbird",
+        "plant_pokeweed",
+        "plant_blackhaw",
+        "insect_common-eastern-bumble-bee",
+        "insect_silver-spotted-skipper",
+        "reptile_dekays-brownsnake",
+        "bird_yellow-rumped-warbler",
+        "bird_house-wren",
+        "bird_common-nighthawk",
+        "bird_brown-thrasher",
+        "plant_american-elderberry",
+        "amphibian_fowlers-toad",
+        "plant_indiangrass",
+        "plant_switchgrass",
+        "plant_purpletop",
+        "plant_black-eyed-susan",
+        "plant_narrowleaf-mountain-mint",
+        "plant_new-york-ironweed",
+        "plant_partridge-pea",
+        "plant_common-evening-primrose",
+        "plant_oxeye-sunflower",
+        "bird_merlin",
+        "reptile_eastern-milksnake"
+      ],
+      "on_map": {
+        "name": "Worn-out farm field",
+        "start": "fallow"
+      },
+      "map_spot": [
+        0,
+        1
+      ],
+      "waits_for": [
+        {
+          "place": "meadow",
+          "what": "chapter_2",
+          "about": "The Meadow and field are invented neighbors. Finishing chapter 2 of the Meadow opens the field as a game rule."
+        }
+      ],
+      "starts": [
+        {
+          "id": "fallow",
+          "name": "Leave it to come back",
+          "icon": "🌱",
+          "about": "The last crop is gone. Plants establish on the exposed ground, including weeds. This start is invented, not a local survey.",
+          "source": "https://hvfarmscape.org/wp-content/uploads/2021/05/native_meadow_trials_at_the_hudson_valley_farm_hub_4_year_report-848.pdf",
+          "job": "Keep weeds in check and establish native grasses and flowers.",
+          "goal": "clear",
+          "species": [
+            "plant_goldenrod"
+          ],
+          "weeds": [
+            "plant_canada-thistle"
+          ]
+        },
+        {
+          "id": "seeded",
+          "name": "Sow a meadow",
+          "icon": "🌾",
+          "about": "Sow native plants into a former field. A New York trial compared seeded plots with fallow controls; this field and its starting plants are invented.",
+          "source": "https://hvfarmscape.org/wp-content/uploads/2021/05/native_meadow_trials_at_the_hudson_valley_farm_hub_4_year_report-848.pdf",
+          "job": "Grow a range of native grasses and wildflowers.",
+          "goal": "grassland",
+          "species": [
+            "plant_little-bluestem",
+            "plant_common-milkweed"
+          ]
+        }
+      ],
+      "real": {
+        "facts": [
+          "This field is invented. In New York, researchers followed seeded meadows and fallow plots on former cornfields for four years.",
+          "In a separate Midwestern study, soil carbon increased over a 40-year comparison after fields were sown with perennial grass."
+        ],
+        "links": [
+          {
+            "title": "Hawthorne Valley: native meadow trials",
+            "url": "https://hvfarmscape.org/wp-content/uploads/2021/05/native_meadow_trials_at_the_hudson_valley_farm_hub_4_year_report-848.pdf"
+          },
+          {
+            "title": "Soil after farming in the Midwest",
+            "url": "https://www.osti.gov/biblio/931359"
+          }
+        ]
+      },
+      "research": {
+        "step": "done",
+        "says": "This invented field offers a different choice from the Meadow. Local evidence for early-field residents and soil recovery is still missing.",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#worn-out-farm-field"
+      }
     }
   ],
   "paths": [
@@ -3761,6 +3977,16 @@
       "road": {
         "what": "A road across the creek"
       }
+    },
+    {
+      "between": [
+        "meadow",
+        "worn_field"
+      ],
+      "by": [
+        "air"
+      ],
+      "about": "The Meadow and worn-out field are invented neighbors. Their distance and animal journeys are not measured."
     }
   ],
   "lines": [
@@ -4195,22 +4421,6 @@
             "url": "https://www.nj.gov/pinelands/reserve/"
           }
         ]
-      }
-    },
-    {
-      "name": "Worn-out farm field",
-      "icon": "🚜",
-      "region": "northeast_pa",
-      "map_spot": [
-        1,
-        4
-      ],
-      "state": "idea",
-      "about": "An invented field with bare soil after the last crop. Cover the ground first, then bring life back step by step: a meadow, a thicket or a wood.",
-      "research": {
-        "step": "done",
-        "says": "This invented field offers a different choice from the Meadow. Local evidence for early-field residents and soil recovery is still missing.",
-        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#worn-out-farm-field"
       }
     }
   ]
