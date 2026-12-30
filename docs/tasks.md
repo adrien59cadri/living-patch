@@ -67,6 +67,7 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 178 | [Guard the action pricing boundary](#178-guard-the-action-pricing-boundary) | Repo | Small | 2 | Open |
 | 179 | [Inspect unused-code findings](#179-inspect-unused-code-findings) | Repo | Small | 2 | Open |
 | 180 | [Separate archive inputs from the game screen](#180-separate-archive-inputs-from-the-game-screen) | App | Small | 2 | After 62 |
+| 181 | [Unexport the internal world places helper](#181-unexport-the-internal-world-places-helper) | Repo | Small | 2 | Open |
 | 142 | [Soil that recovers](#142-soil-that-recovers) | Script, then rules | Medium | 3 | Open |
 | 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 3 | After 161 |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | 3 | Later |
@@ -222,6 +223,12 @@ The [audit](audit.md) could not run the installed unused-code check. Run `npm ru
 The [inventory](implementation.md#archive-boundaries) identifies world state read inside the shared game screen. After task 62, move those archive inputs behind the existing page boundary without changing the screen, replay, storage or game rules. Do not remove the archive before task 164.
 
 **Done when** campaign and single-patch games retain their existing behavior, and tests cover archive inputs and saved games.
+
+## 181. Unexport the internal world places helper
+
+The [unused-code follow-up](audit.md) found that `worldPlaces` is used within `gameStorage.ts` but not imported elsewhere. Remove only its unused export, keeping the helper and archive behavior.
+
+**Done when** the unused-code check and map-storage tests pass, with no change to stored games.
 
 ## 125. Smaller screens: Map
 
