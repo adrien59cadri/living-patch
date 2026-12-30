@@ -52,3 +52,44 @@ test('a decision leads to the next mission, with its news', async ({ page }) => 
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Bare banks' })).toBeVisible();
 });
+
+test('a story map keeps borrowed test patches and the trial separate', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.route('**/packs/0-base.json', async route => {
+    const response = await route.fetch();
+    const pack = await response.json();
+    const first = { ...pack.data.decks.find((d: { id: string }) => d.id === 'pennypack'), id: 'test_story_first', name: 'Test first patch', campaign_only: true };
+    const second = { ...pack.data.decks.find((d: { id: string }) => d.id === 'beaver_pond'), id: 'test_story_second', name: 'Test second patch', campaign_only: true };
+    const original = pack.data.campaigns[0];
+    const step = original.steps[0];
+    pack.data.decks.push(first, second);
+    pack.data.campaigns.push({ ...original, id: 'test_story', story: true, name: 'Test campaign', steps: [
+      { ...step, id: 'first', name: 'First patch', place: first.id, start: undefined, choice: undefined },
+      { ...step, id: 'second', name: 'Second patch', place: second.id, start: undefined, choice: undefined },
+    ] });
+    await route.fulfill({ response, json: pack });
+  });
+  const trial = JSON.stringify({ id: 'creek_year_one', done: 0, isPlaying: false, chosen: [], from: 0, seconds: 0, games: {} });
+  await page.addInitScript(saved => {
+    if (!localStorage.getItem('living-patch-game-guide')) localStorage.setItem('living-patch-game-guide', '{"done":true}');
+    if (!localStorage.getItem('living-patch-game-world-v1')) localStorage.setItem('living-patch-game-world-v1', '{"freshStart":true}');
+    if (!localStorage.getItem('living-patch-game-campaign-v1')) localStorage.setItem('living-patch-game-campaign-v1', saved);
+  }, trial);
+  await page.goto('/#/play');
+  await page.getByRole('link', { name: /Story campaign/ }).click();
+  const map = page.getByRole('region', { name: 'Campaign map' });
+  await expect(map.getByRole('button', { name: 'Begin First patch' })).toBeVisible();
+  await expect(map.getByText('Locked until the previous patch is finished')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  await map.getByRole('button', { name: 'Begin First patch' }).click();
+  await expect(page.getByRole('heading', { name: 'First patch' })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'First patch' })).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem('living-patch-game-campaign-v1'))).toBe(trial);
+  await page.goto('/#/play/long');
+  await expect(page.getByText('Test first patch')).toHaveCount(0);
+  await expect(page.getByText('Test second patch')).toHaveCount(0);
+  await page.goto('/#/play/world/northeast_pa');
+  await expect(page.getByText('Test first patch')).toHaveCount(0);
+  await expect(page.getByText('Test second patch')).toHaveCount(0);
+});

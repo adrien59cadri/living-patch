@@ -29,6 +29,7 @@ const ReplayPage = lazy(() => import('./pages/ReplayPage'));
 const PlayPage = lazy(() => import('./pages/PlayPage'));
 const HowToPlayPage = lazy(() => import('./pages/HowToPlayPage'));
 const CampaignPage = lazy(() => import('./pages/CampaignPage'));
+const StoryCampaignPage = lazy(() => import('./pages/CampaignPage').then(module => ({ default: module.StoryCampaignPage })));
 const RecordsPage = lazy(() => import('./pages/RecordsPage'));
 const MapPage = lazy(() => import('./pages/MapPage'));
 
@@ -146,6 +147,7 @@ export default function App() {
                     <Route path="/play/map" element={<Suspense fallback={null}><MapPage legacy /></Suspense>} />
                     <Route path="/play/records" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><RecordsPage /></Suspense>} />
                     <Route path="/play/story" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><CampaignPage /></Suspense>} />
+                    <Route path="/play/story-map" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><StoryCampaignPage /></Suspense>} />
                     <Route path="/play/campaign" element={<Navigate to="/play/story" replace />} />
                     <Route path="/play/how" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><HowToPlayPage /></Suspense>} />
                     <Route path="/real" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><RealLifePage /></Suspense>} />

@@ -28,6 +28,8 @@ export interface DatasetIndexes {
   currentIdByAlias: Map<string, string>;
   /** Where a game can be set */
   decks: Deck[];
+  /** Decks reserved for the story campaign */
+  storyDecks: Deck[];
   /** Which places a player's patches can connect */
   paths: Path[];
   /** Stories told by places one after another */
@@ -36,6 +38,7 @@ export interface DatasetIndexes {
   planned: Planned[];
   /** Missions one after another, in several places */
   campaigns: Campaign[];
+  storyCampaigns: Campaign[];
 }
 
 /** One species from a taxon and every place it occurs. The first occurrence is the default view. */
@@ -124,7 +127,8 @@ export function buildIndexes(loaded: LoadedPack[], language: Language = 'en'): D
 
   const decks: Deck[] = packs.flatMap(p => p.data.decks.map(d =>
     d.map_region ? { ...d, guide: d.region, region: d.map_region } : d));
-  const paths = packs.flatMap(p => p.data.paths ?? []);
+  const storyIds = new Set(decks.filter(d => d.campaign_only).map(d => d.id));
+  const paths = packs.flatMap(p => p.data.paths ?? []).filter(p => !p.between.some(id => storyIds.has(id)));
   /** The blocked streams that can be opened from a place: those that lead from it to another */
   const opensFrom = (id: string) => paths.flatMap(({ between, opens, once_opened }) => {
     const stream = opens ?? once_opened;
@@ -138,6 +142,13 @@ export function buildIndexes(loaded: LoadedPack[], language: Language = 'en'): D
     return to ? [{ to: to.id, name: to.name, what: road!.what, ...(is_past && { isRetired: true }) }] : [];
   });
 
+  const mappedDecks = decks.map(d => {
+    const opens = [...opensFrom(d.id), ...(d.barriers ?? []).map(b => ({
+      to: `${d.id}|${b.id}`, name: d.name, what: b.what, ladder: false, fromRules: b.from_rules, local: { effect: b.effect, source: b.source },
+    }))];
+    return { ...d, ...(opens.length > 0 && { opens }), ...(roadsFrom(d.id).length > 0 && { roads: roadsFrom(d.id) }) };
+  });
+  const campaigns = packs.flatMap(p => p.data.campaigns ?? []);
   return {
     species,
     taxonomicGroups,
@@ -147,15 +158,12 @@ export function buildIndexes(loaded: LoadedPack[], language: Language = 'en'): D
     symbiosisBySpeciesId,
     relationsBySpeciesId,
     currentIdByAlias,
-    decks: decks.map(d => {
-      const opens = [...opensFrom(d.id), ...(d.barriers ?? []).map(b => ({
-        to: `${d.id}|${b.id}`, name: d.name, what: b.what, ladder: false, fromRules: b.from_rules, local: { effect: b.effect, source: b.source },
-      }))];
-      return { ...d, ...(opens.length > 0 && { opens }), ...(roadsFrom(d.id).length > 0 && { roads: roadsFrom(d.id) }) };
-    }),
+    decks: mappedDecks.filter(d => !d.campaign_only),
+    storyDecks: mappedDecks.filter(d => d.campaign_only),
     paths,
-    lines: packs.flatMap(p => p.data.lines ?? []),
+    lines: packs.flatMap(p => p.data.lines ?? []).filter(line => !line.stops.some(id => storyIds.has(id))),
     planned: packs.flatMap(p => p.data.planned),
-    campaigns: packs.flatMap(p => p.data.campaigns ?? []),
+    campaigns: campaigns.filter(c => !c.story),
+    storyCampaigns: campaigns.filter(c => c.story),
   };
 }

@@ -1,6 +1,6 @@
 # The story campaign
 
-Design for a campaign of its own, separate from the world map. Nothing here is built. First map designed by the player, December 2026.
+Design for a campaign of its own, separate from the world map. The map and separate-save frame exist, but no story patch is playable yet. First map designed by the player, December 2026.
 
 **Why separate** (the player): the world map is a mix of everything, without one cohesive story. Here the story comes first, and each map and patch is made to serve it.
 
@@ -46,8 +46,8 @@ They share the species, links, sources, pictures and rules of the simulation. Th
 | The player sees | What it is | Now |
 |---|---|---|
 | **Campaign** | The story, map after map | To build |
-| **Skirmish** | One patch for its own sake. Today's patch, Long and Practice | Built, as "Single patch" |
-| **Archive**, on the side | The world map as it is today, to look at and learn from | Built, as "World". Gets nothing new |
+| **Skirmish** | One patch for its own sake. Today's patch, Long and Practice | Built |
+| **Archive**, on the side | The world map as it is today, to look at and learn from | Built. Gets nothing new |
 
 **The campaign comes first.** (Player, December 2026.) A new player starts in the campaign, which works as the tutorial. Skirmish and the daily puzzle are there too, though the puzzle is hard without knowing how the game works ([task 172](tasks.md#172-new-players-start-in-the-campaign)).
 
