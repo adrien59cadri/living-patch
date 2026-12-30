@@ -71,7 +71,10 @@ export function WorldOverview({ decks, patches, planned, paths, opened, addPack,
     const active = begun.flatMap(d => patches.get(d.id)?.filter(p => p.board.animalsCome) ?? []);
     const chapters = active.reduce((n, { state }) => n + Math.min(LAST_CHAPTER, (state.long?.chapter ?? 1) - 1 + Number(isOver(state))), 0);
     const finished = active.filter(p => isFinished(p.state)).length;
-    const rivers = paths.flatMap(p => p.opens && (isRegional ? places.some(d => d.id === p.opens!.to) : p.between.some(id => places.some(d => d.id === id))) ? [p.opens.to] : []);
+    const rivers = [
+      ...paths.flatMap(p => p.opens && !p.opens.retired_from && (isRegional ? places.some(d => d.id === p.opens!.to) : p.between.some(id => places.some(d => d.id === id))) ? [p.opens.to] : []),
+      ...places.flatMap(d => (d.opens ?? []).filter(o => o.local).map(o => o.to)),
+    ];
     const points = active.filter(p => canHelp(p.state)).reduce((n, p) => n + totalOf(p.board, p.state), 0);
     const regionPlaces = decks.filter(d => d.region === region);
     const ids = regionPlaces.map(d => d.id);

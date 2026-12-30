@@ -2587,6 +2587,15 @@
     {
       "id": "tinicum",
       "name": "Tinicum Marsh",
+      "barriers": [
+        {
+          "id": "darby_mill_dams",
+          "what": "Old Darby Creek mill dams",
+          "effect": "Removing the dams reconnects the upper creek with the lower creek. No change to fish in the marsh is established here.",
+          "source": "https://response.restoration.noaa.gov/node/1216",
+          "from_rules": 26
+        }
+      ],
       "near": "in Philadelphia",
       "in_short": "A marsh that the tide fills every turn.",
       "region": "northeast_pa",
@@ -4259,6 +4268,7 @@
       "about": "Both are in Philadelphia, about 25 km apart. Birds and strong-flying insects can cross that. Pennypack Creek and Darby Creek both run into the Delaware.",
       "opens": {
         "to": "tinicum",
+        "retired_from": 26,
         "what": "Old mill dams",
         "brings": [
           "fish_american-eel"

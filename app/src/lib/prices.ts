@@ -61,8 +61,8 @@ function mapPrice(board: Board, state: GameState, type: MapWork, id: string): nu
   switch (type) {
     case 'seed': return canGiveSeed(board, state, id) ? SEED_COST : null;
     case 'share': return !board.standsAlone && canHelp(state) && state.long!.hasNursery && !state.long!.isShared ? SHARE_COST : null;
-    case 'open': return canHelp(state) && board.opens?.some(o => o.to === id) && !state.long!.opened?.includes(id) ? OPEN_COST : null;
-    case 'ladder': return canHelp(state) && board.opens?.some(o => o.to === id && o.ladder) && ![...(state.long!.opened ?? []), ...(state.long!.ladders ?? [])].includes(id) ? LADDER_COST : null;
+    case 'open': return canHelp(state) && board.opens?.some(o => o.to === id && (!o.retiredFrom || (board.rules ?? 0) < o.retiredFrom)) && !state.long!.opened?.includes(id) ? OPEN_COST : null;
+    case 'ladder': return canHelp(state) && board.opens?.some(o => o.to === id && o.ladder && (!o.retiredFrom || (board.rules ?? 0) < o.retiredFrom)) && ![...(state.long!.opened ?? []), ...(state.long!.ladders ?? [])].includes(id) ? LADDER_COST : null;
     case 'corridor': return canHelp(state) && board.roads?.some(r => r.to === id) && !state.long!.joined?.includes(id) ? CORRIDOR_COST : null;
   }
 }
