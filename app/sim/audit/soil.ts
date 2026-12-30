@@ -203,6 +203,29 @@ const comparisons = Object.fromEntries(conditionIds.filter(id => id !== 'no-soil
       .sort((a, b) => b.delta - a.delta)[0],
   }];
 }));
+const standardCover = results['cover-standard'];
+const capacityWeedComparisons = Object.fromEntries(conditionIds
+  .filter(id => id.startsWith('cover-') && id !== 'cover-standard')
+  .map(id => {
+    const standardBySeed = new Map(standardCover.map(g => [g.seed, g]));
+    const pairs = results[id].map(setting => {
+      const standard = standardBySeed.get(setting.seed);
+      assert(standard, `${id}: missing standard-cover pair for ${setting.seed}`);
+      return { setting, standard };
+    });
+    const changed = pairs.filter(({ setting, standard }) =>
+      ['finished', 'turn4', 'species', 'plants', 'losses', 'effort', 'weedCover', 'maxWeedCover', 'moves']
+        .some(key => setting[key as keyof typeof setting] !== standard[key as keyof typeof standard])
+      || setting.completed.join() !== standard.completed.join());
+    return [id, {
+      pairedDeals: pairs.length,
+      changedOutcomes: changed.length,
+      finishChanged: pairs.filter(p => p.setting.finished !== p.standard.finished).length,
+      chaptersMore: pairs.filter(p => p.setting.completed.length > p.standard.completed.length).length,
+      chaptersFewer: pairs.filter(p => p.setting.completed.length < p.standard.completed.length).length,
+      meanMaxWeedCover: summarize(results[id]).meanMaxWeedCover,
+    }];
+  }));
 const fieldNoSoil = results['no-soil'];
 const meadowBySeed = new Map(results.meadow.map(g => [g.seed.replace('~fallow', ''), g]));
 const meadowComparison = fieldNoSoil.map(g => ({ field: g, meadow: meadowBySeed.get(g.seed.replace('~fallow', ''))! }));
@@ -244,6 +267,7 @@ console.log(JSON.stringify({
   },
   summaries: Object.fromEntries([...conditionIds, 'meadow'].map(key => [key, summarize(results[key])])),
   pairedSoilComparisons: comparisons,
+  capacityWeedComparisons,
   pairedMeadowComparisons: meadowComparisons,
   meadowPairs: meadowComparison.length,
   meadowWins: meadowComparison.filter(p => p.meadow.finished).length,
