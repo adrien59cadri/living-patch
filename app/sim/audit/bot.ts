@@ -8,7 +8,7 @@ export const end: Move = { type: 'end' };
 export type Policy = 'cards' | 'care' | 'noVolunteers' | 'noHunt' | 'randomCare';
 
 /** What a player decides once, for a whole game: the turn from which groups are invited, and what is done about deer */
-export interface Way { volunteersFrom: number; hunt: boolean; cull: 'never' | 'unhunted' | 'always' }
+export interface Way { volunteersFrom: number; hunt: boolean; cull: 'never' | 'unhunted' | 'always'; /** Jobs this player does not know */ without?: Move['type'][] }
 const wayOf = (policy: Policy): Way => ({ volunteersFrom: policy === 'noVolunteers' ? Infinity : 0, hunt: policy !== 'noHunt', cull: 'unhunted' });
 
 // Save for the next priority instead of spending the last effort on a cheap card.
@@ -28,6 +28,7 @@ export function choose(b: Board, s: GameState, policy: Policy, random: () => num
     if (s.water !== undefined && s.water < 2) priorities.push({ type: 'dam' });
     priorities.push({ type: 'pond' }, { type: 'nursery' });
     for (const move of priorities) {
+      if (way.without?.includes(move.type)) continue;
       const price = priceOf(b, s, move);
       if (price !== null) return price <= s.effort ? move : end;
     }

@@ -33,8 +33,9 @@ The reviewer sets the priority. When a map is finished, the tasks of the next on
 | 82 | [The Meadow grows into a wood](#82-the-meadow-grows-into-a-wood) | Game | Large | 2 | Open |
 | 83 | [Species that move to a neighbor, with a limit](#83-species-that-move-to-a-neighbor-with-a-limit) | Script, then game | Medium | 2 | After 82 |
 | 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | 2 | Open |
-| 89 | [Places that need a neighbor](#89-places-that-need-a-neighbor) | Script, then game | Medium | 2 | Open |
-| 128 | [Build places that need a neighbor](#128-build-places-that-need-a-neighbor) | Game | Medium | 2 | After 89 |
+| 128 | [Build places that need a neighbor](#128-build-places-that-need-a-neighbor) | Game | Medium | 2 | Open |
+| 142 | [Soil that recovers](#142-soil-that-recovers) | Script, then rules | Medium | 2 | After 131 |
+| 141 | [Place sheets: Neshaminy and Silver Lake](#141-place-sheets-neshaminy-and-silver-lake) | Research | Medium | 2 | Open |
 | 109 | [One waterfront for the Delaware](#109-one-waterfront-for-the-delaware) | Research | Small | 2 | Open |
 | 53 | [Fish passages where they make sense](#53-fish-passages-where-they-make-sense) | Design, data | Medium | 2 | Open |
 | 111 | [The mouth of the Élorn](#111-the-mouth-of-the-élorn) | Research | Small | 2 | Open |
@@ -47,9 +48,10 @@ The reviewer sets the priority. When a map is finished, the tasks of the next on
 | 61 | [Tidy the documents](#61-tidy-the-documents) | Docs | Small | 2 | Open |
 | 133 | [River maps for France and the coast](#133-river-maps-for-france-and-the-coast) | App | Medium | 2 | After 132 |
 | 137 | [What a small team and a funded team can do](#137-what-a-small-team-and-a-funded-team-can-do) | Research | Small | 2 | Open |
+| 91 | [Native plants smother the weeds](#91-native-plants-smother-the-weeds) | Research, then rules | Medium | 2 | Open |
 | 138 | [Show the tree by chapter](#138-show-the-tree-by-chapter) | App | Small | 2 | Open |
-| 139 | [Bring one thing you know](#139-bring-one-thing-you-know) | Rules | Small | 2 | Waits for the player |
-| 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Trial, rules | Medium | 2 | Waits for the player |
+| 139 | [Known, accessible, paid](#139-known-accessible-paid) | Rules | Medium | 2 | After 91 |
+| 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 2 | After 88 |
 | 127 | [Build the goals for daily patches](#127-build-the-goals-for-daily-patches) | Game | Small | 2 | Open |
 | 66 | [Place sheets: the salmon river](#66-place-sheets-the-salmon-river) | Research | Medium | 3 | Open |
 | 118 | [Place sheets: one UK map](#118-place-sheets-one-uk-map) | Research | Medium | 3 | Open |
@@ -59,7 +61,6 @@ The reviewer sets the priority. When a map is finished, the tasks of the next on
 | 84 | [Sources for kinds of wood](#84-sources-for-kinds-of-wood) | Research | Small | 3 | Open |
 | 119 | [Sources for how soil starts](#119-sources-for-how-soil-starts) | Research | Small | 3 | Open |
 | 120 | [From turf to meadow](#120-from-turf-to-meadow) | Research | Small | 3 | Open |
-| 91 | [Finished when it needs nobody](#91-finished-when-it-needs-nobody) | Script, then game | Large | 3 | Later |
 | 93 | [Chapter 5, for the whole map](#93-chapter-5-for-the-whole-map) | Design | Medium | 3 | Open |
 | 94 | [Animals that need a large range](#94-animals-that-need-a-large-range) | Research | Small | 3 | Open |
 | 121 | [French animals that need a large range](#121-french-animals-that-need-a-large-range) | Research | Small | 3 | After 94 |
@@ -420,29 +421,22 @@ Find a real lawn or playing field near Philadelphia that was changed, with the w
 
 **Done when** `docs/ways-to-fix.md` has the table with sources, the test, and steps that can each be merged alone.
 
-## 89. Places that need a neighbor
-
-**Goal.** From the player: some places stop at chapter 2 or 3. You go on elsewhere, open a way back, and only then can you finish. The rules are in the [plan](world-plan.md#9-different-ways-to-fix-a-place).
-
-**First a trial, no game changes.** For each place of the first map, what could really be missing, and which neighbor has it. Propose two places at most, never the first one. A script plays the whole map in every order and shows that nobody can get stuck, how many turns pass before each wait ends, and how much longer the map takes.
-
-**Done when** the trial is in `docs/simulation-audit.md`. Building is [task 128](#128-build-places-that-need-a-neighbor).
-
 ## 128. Build places that need a neighbor
 
-Build what the [trial](#89-places-that-need-a-neighbor) supports, for new games on the map. What arrives is a move in the saved game, so that it replays the same. The game says once what is missing, and the box on the map keeps it.
+Build what the [trial](simulation-audit.md#places-that-need-a-neighbor) supports, for new games on the map: Tinicum Marsh first, which stops after chapter 3 until the old mill dams are open. Lower Pennypack waits for eels only once its mouth is out of development. What arrives is a move in the saved game, so that it replays the same. The game says once what is missing, and the box on the map keeps it.
 
 **Done when** a test proves that every order of play can finish the map, and single patches and old games never wait.
 
-## 91. Finished when it needs nobody
+## 91. Native plants smother the weeds
 
-**Goal.** An idea of the player for later: a place is only really finished when invasive plants cannot come back, because native plants fill the ground. Then the volunteers can leave.
+**Goal.** From the player: at a certain level, native plants smother the weeds. That is another way to finish a place, without the trained group. The [measurement](simulation-audit.md#native-plants-that-smother-weeds) shows that it works in all seven places.
 
-**What we have.** The trial "Valley without us" at the Beaver pond: after chapter 4 you step back, and thriving, varied plants hold weeds off (`resistance` in `invaders.ts`, `stepBack.ts`). Only this one place has it.
+1. **Read first.** Which native plants close the ground to which weeds, how long it takes, and where it failed. Start with K8 and "What holds weeds back?" in the [design](game-design.md). It decides whether any thriving plant counts, or a set, such as ground cover, shrubs and trees
+2. **Then try the set** with `npm run audit:known`. It should not start before chapter 3 in most deals, and a player without care should not reach it
+3. **Then build it** behind a new rules version. Weeds shrink a step a turn while the plants hold. Chapter 4 accepts either the trained group or ground that holds. Join it with the Beaver pond's own rule in `stepBack.ts`, so that there is one rule, not two
+4. **Show it**: a bar "Native cover" with the number needed, and one sentence when it starts and when it is lost
 
-**First a trial, no game changes.** Read what is known: which native plants close the ground to which weeds, how long it takes, and where it failed. Then run the valley's rule in every place, 24 deals each: how often the ground holds, when, and with which plants. Compare a finish after chapter 4 with a finish when it holds for ten turns.
-
-**Done when** `docs/simulation-audit.md` says where it works, which places need another way, and what it would add to the length of a map. Then the player decides.
+**Done when** the three steps are merged, one pull request each, older games play back the same, and the design and How to play say it.
 
 ## 93. Chapter 5, for the whole map
 
@@ -453,7 +447,7 @@ Build what the [trial](#89-places-that-need-a-neighbor) supports, for new games 
 2. What the player does there. At most five moves for the whole map, and what a turn is when several places are involved
 3. How it reads the saved games of the places without changing how any of them replays
 4. How long it takes, and what happens when a place gets worse. The time comes on top of about 270 turns for six places
-5. What it adds to [places that need a neighbor](#89-places-that-need-a-neighbor) and to the finished mark on the map
+5. What it adds to [places that need a neighbor](simulation-audit.md#places-that-need-a-neighbor) and to the finished mark on the map
 
 **Deliver** a section in the world plan, at most 700 words, with steps that can each be merged alone and at most four questions for the player.
 
@@ -524,7 +518,7 @@ From tasks 98 and 122, propose the smallest rule that makes a real choice betwee
 
 ## 109. One waterfront for the Delaware
 
-For the [draft](maps.md#the-delaware-at-philadelphia): Cramer Hill, Washington Avenue Pier and the mouth of the Pennypack ask nearly the same thing. Which one asks it best? Name what the others could ask instead, or drop them.
+For the [draft](maps.md#the-delaware-at-philadelphia), after [task 141](#141-place-sheets-neshaminy-and-silver-lake): Cramer Hill, Washington Avenue Pier and the mouth of the Pennypack ask nearly the same thing. Which one asks it best? Name what the others could ask instead, or drop them.
 
 Found nothing after an honest look? Write "not found" with where you looked. That finishes the task.
 
@@ -604,7 +598,9 @@ Build the three starts and goals that passed in the [measurement](simulation-aud
 
 ## 131. Build the worn-out field
 
-**Goal.** An invented place where two things must recover, what grows and the soil, so it is harder than the Meadow. From its [sheet](sheets/pennsylvania.md). Rules as in [task 130](sheets/pennsylvania.md#pennypack-mouth), compared with the Meadow.
+**Goal.** An invented place after its last crop, from its [sheet](sheets/pennsylvania.md#worn-out-farm-field). Follow the [new-place skill](../.claude/skills/new-place/SKILL.md), and compare it with the Meadow.
+
+**With the rules of today.** Soil that recovers is [task 142](#142-soil-that-recovers). The field stays in development until then, and need not be harder than the Meadow yet.
 
 ## 132. What is finished on each map
 
@@ -632,7 +628,7 @@ For banks, weeds, deer, fish passage and surveys, about three steps each, from c
 
 ## 138. Show the tree by chapter
 
-Show the actions of today as a tree by chapter, as in the [plan](learning-tree.md#branches-and-chapters). Only what is in the game: no ideas, no rule changes.
+Show the actions of today as a tree by chapter, as in the [plan](learning-tree.md#the-whole-tree). Only what is in the game: no ideas, no rule changes.
 
 - Take names, icons and chapters from [`actions.ts`](../app/src/lib/actions.ts). Add only the branch to each action, so that a new action shows up by itself
 - On the map page above today's three branches, and from the actions of a patch, with only the branches that have work there
@@ -640,22 +636,49 @@ Show the actions of today as a tree by chapter, as in the [plan](learning-tree.m
 
 **Done when** a test shows that each action is in one branch, and a picture at 360 px is in the pull request.
 
-## 139. Bring one thing you know
+## 139. Known, accessible, paid
 
-**Wait for the player's yes.** In a new long game on the map, the player may pick one job they have used before, and it is ready at the start ([why one](learning-tree.md#bring-one-thing-you-know)).
+From the player: a technique works in a patch when it is **known** in the campaign, **accessible** in this place and chapter, and **paid** for. The [whole tree](learning-tree.md#the-whole-tree) and its [rules](learning-tree.md#what-the-player-sees). After [task 91](#91-native-plants-smother-the-weeds), or the first map cannot be finished without the trained group.
 
-- First measure the yearly hunt, mowing plan and kept gaps alone, as in the plan
-- Save it with the game, next to the help from neighbors. Undo, share codes and map codes keep it. Older games stay as they are
-- Not in daily patches. Say in one sentence what each one does here
+One pull request each:
+1. **One list.** Give each action what makes it known, its first chapter and the places where it fits, in `actions.ts` and the pack. Same games as before
+2. **Saved with a new game**: what is known when it begins. Old games know everything they could do. Players who already used a technique know it
+3. **The trained group and the nursery are learned** by finishing the first map. A test plays the places in every order the map allows, and every place can be finished with what is known by then
+4. **What does not fit a place**, with its reason, from [task 88](#88-each-place-is-fixed-its-own-way). First: no hunting in the Backyard wood, if 24 deals show that fences are enough
 
-**Done when** a game with and without it plays back the same after a reload, and the design and How to play say it.
+**Done when** all four are merged, and the design and How to play say it.
 
 ## 140. Volunteer levels that do something new
 
-**Wait for the player's yes.** One group from the start, and one more level in each chapter ([measured](simulation-audit.md#volunteers-that-level-up-with-each-chapter-rules-24-december-2026)). Each level does a job of its own, not only 1 more effort.
+From the player: volunteers can rise one level in each chapter, and **each level is paid**, as training is today. Level 1 is invited in chapter 1. In chapter 2 you pay to raise it to level 2, and so on.
 
-- Try two or three jobs outside the game's code, such as weeds, deer or water. Each place may want another one ([task 88](#88-each-place-is-fixed-its-own-way))
+- Each level does a job of its own, not only 1 more effort ([measured](simulation-audit.md#volunteers-that-level-up-with-each-chapter-rules-24-december-2026)). Pulling weeds by itself is a technique apart, learned later ([task 139](#139-known-accessible-paid))
+- Try two or three jobs outside the game's code, with their price. Each place has its own team, so its levels may differ
 - A level counts as good if taking it is not always the best move, and the Meadow does not lose more than today
 - Then build it behind a new rules version. Older games keep their rules
 
 **Done when** the trial names the jobs that passed, and new games use them.
+
+## 141. Place sheets: Neshaminy and Silver Lake
+
+**Goal.** From the player, who knows the area: places along the Delaware near Pennypack Creek, for the next map. One [sheet](maps.md#place-sheet) each, on the [Pennsylvania page](sheets/pennsylvania.md), for the candidates in the [draft](maps.md#the-delaware-at-philadelphia).
+
+1. **Upper Neshaminy** at Tyler State Park: has the Spring Garden dam come out, what was measured before and after, and which other barriers stay below it?
+2. **Neshaminy mouth**, the tidal marsh in Neshaminy State Park: what does it ask that Tinicum does not?
+3. **Silver Lake and Delhaas Woods** in Bristol: what threatens this wet wood, and what is done about it? Which creek runs through to the Delaware? The player also named "Middle Creek" here: find out which creek that is
+4. **Bristol Marsh** only if it asks something new
+
+Then say which of them, with Tinicum and the mussel river, make the best map of four to six places, and what water or animal joins them.
+
+**Done when** each has a sheet with a verdict. "Not found" with where you looked is fine.
+
+## 142. Soil that recovers
+
+**Goal.** Soil as a second thing to bring back, first in the [worn-out field](#131-build-the-worn-out-field). The player decided how it looks: one bar with three states, worn out, mending and alive, in the box with water ([plan](land-plan.md#5-bare-ground-the-worn-out-farm-field)).
+
+**First a trial, no game changes.** Poor soil means less room for each kind and more for weeds. Try two or three ways for it to mend, such as plants that stay and a cover crop. 24 deals, compared with the Meadow and with the field without soil.
+
+- Sources show that soil recovers slowly, but give no rate in turns. The turns are a rule of the game, and the text says so
+- Then build it behind a new rules version, for the field only. Other places that people changed come later, one task each
+
+**Done when** the trial shows a field that is harder than the Meadow and can still be finished, and the building steps are tasks.
