@@ -2,6 +2,10 @@
 
 Newest first, each with its pull request. Open ones are in [tasks](tasks.md). Numbers are not used again. `npm run task -- done` adds a line.
 
+- 167 Pressures of each patch ([#378](https://github.com/adrien59cadri/living-patch/pull/378))
+- 175 Keep a game that cannot be replayed ([#367](https://github.com/adrien59cadri/living-patch/pull/367))
+- 165 Tools in the encyclopedia ([#368](https://github.com/adrien59cadri/living-patch/pull/368))
+- 174 A box of pieces for new maps ([#366](https://github.com/adrien59cadri/living-patch/pull/366))
 - 120 From turf to meadow ([#372](https://github.com/adrien59cadri/living-patch/pull/372))
 - 119 Sources for how soil starts ([#371](https://github.com/adrien59cadri/living-patch/pull/371))
 - 84 Sources for kinds of wood ([#369](https://github.com/adrien59cadri/living-patch/pull/369))

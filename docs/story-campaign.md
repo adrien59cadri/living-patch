@@ -92,7 +92,7 @@ Drawn by the player. **This is the whole technology tree, as far as we know it t
 - A technique becomes known on its first use and stays known in later patches. Undo takes back learning in the current game; volunteers must be invited again in each patch.
 - Each new campaign game saves what was known at its start, so learning later cannot change its replay.
 - **Other tools do not exist in the campaign**, not even as locked ones. They stay in the code, and work as before in the old world map. For Skirmish, see [above](#campaign-skirmish-archive)
-- **All tools have a page in the encyclopedia**, beside species and places: what it does, what it is like in real life, and where it is used ([task 165](tasks.md#165-tools-in-the-encyclopedia))
+- **All tools have a page in the encyclopedia**, beside species and places: what it does, what it is like in real life, and where it is used ([task 165](tasks-done.md))
 
 | Waiting for a later map | Today |
 |---|---|

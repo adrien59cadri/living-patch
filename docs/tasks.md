@@ -49,7 +49,6 @@ Three agents share this list, each under its own name. Say yours, and never writ
 
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
-| 167 | [Pressures of each patch](#167-pressures-of-each-patch) | Rules | Small | 1 | Open |
 | 159 | [Campaign patch 1: the creek](#159-campaign-patch-1-the-creek) | Data, rules | Medium | 1 | After 139, 158 and 167 |
 | 155 | [A thicket loses its meadow life](#155-a-thicket-loses-its-meadow-life) | Script, then rules | Medium | 1 | Open |
 | 169 | [Build the dry creek's land](#169-build-the-dry-creeks-land) | Rules | Large | 1 | Open |
@@ -64,9 +63,6 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
 | 62 | [Smaller screens](#62-smaller-screens) | Repo | Small | 2 | Open |
 | 127 | [Build the goals for daily patches](#127-build-the-goals-for-daily-patches) | Game | Small | 2 | Open |
-| 174 | [A box of pieces for new maps](#174-a-box-of-pieces-for-new-maps) | Script | Medium | 2 | Open |
-| 175 | [Keep a game that cannot be replayed](#175-keep-a-game-that-cannot-be-replayed) | App | Medium | 2 | Open |
-| 165 | [Tools in the encyclopedia](#165-tools-in-the-encyclopedia) | App | Medium | 2 | Open |
 | 142 | [Soil that recovers](#142-soil-that-recovers) | Script, then rules | Medium | 3 | Open |
 | 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 3 | After 161 |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | 3 | Later |
@@ -640,14 +636,6 @@ Not before the campaign's first map is played and liked. List first what depends
 
 **Done when** the player has said yes to the list, and removing is split into small steps.
 
-## 165. Tools in the encyclopedia
-
-From the player: tools and actions are a collection, like species and places. One page lists them all, by branch, from the list in `actions.ts`, so that nothing is written twice. Each tool says what it does, what it needs first, its price, where it can be used, and what people really do, with a source or "not found". It also says whether the campaign has it yet.
-
-Look first at what [In real life](../app/src/pages/RealLifePage.tsx) already tells, and extend it rather than repeat it. No rules change. Ideas that are not built, such as feeders, are not listed.
-
-**Done when** every action of the game has its entry, a test finds none missing, and pictures at 360 px are in the pull request.
-
 ## 166. The end of a mission
 
 The [last screen of a campaign patch](story-campaign.md#the-end-of-a-mission): the species that hold the web together, the work that changed the most, and the technology tree with what was unlocked. Extend `MissionEnd.tsx`, and leave the older trial's screen as it is.
@@ -657,17 +645,6 @@ The [last screen of a campaign patch](story-campaign.md#the-end-of-a-mission): t
 - Name a species "keystone" only where the data says so
 
 **Done when** tests cover a game with and without each tool, pictures at 360 px of ① are in the pull request, and a screen reader gets the same as the eye.
-
-## 167. Pressures of each patch
-
-From the player: each patch has its own rate of deer and invasive plants, which decides the tools it needs ([table](story-campaign.md#each-patch-has-its-own-pressures)). Deer have it already (`grazing` in the deck). Invasive plants do not: `invaderEvery` in `level.ts` is the same everywhere.
-
-- Let a deck say after how many turns something new invades. Without it, everything stays as today
-- Difficulty works on top: Gentle is half again as slow and Hard twice as fast as the patch's own rate, as 9, 6 and 3 are today. Round to whole turns, never below 2
-- The place says it in words, such as "Many deer. Weeds come often"
-- Set it for no place of today. The campaign's decks use it
-
-**Done when** tests cover two decks with different rates on all three difficulties, every older game plays back the same (`npm run parity`), and the design says it.
 
 ## 168. Balance the first campaign map
 
@@ -703,24 +680,3 @@ From the player: technology is earned in the campaign. What it has not unlocked 
 From the player: the campaign is the tutorial. Once the first map can be played, a new player starts there, not in the daily puzzle. Skirmish and the daily puzzle stay in the menu. The guide of today says that it is for Skirmish.
 
 **Done when** browser tests at 360 px cover a new player and a returning one, old links open as before, and How to play says it.
-
-## 174. A box of pieces for new maps
-
-From the player: document the actions and the IDs properly, so that new maps can be put together from them like pieces of a puzzle. The plans for places are documented already: keep them. The species don't change, so don't copy the catalogue.
-
-A script writes `docs/pieces.md` from the data and code, never by hand:
-- **Actions:** each with its ID, what it does, what it needs first, its price and where it can be used
-- **Places:** every place and planned place with its ID, map, land, actions, links to other places, and a link to its plan or sheet if there is one
-- **Species:** only the IDs that each place uses, with a pointer to the catalogue
-
-Say which command writes it, and let a check fail when it is out of date. Add no new facts and remove no plan.
-
-**Done when** the page lists every deck, planned place and action, a test finds none missing, and `npm run check` passes. It links from [the story campaign](story-campaign.md).
-
-## 175. Keep a game that cannot be replayed
-
-From the [audit](audit.md), finding 1: when a saved game no longer replays, the screen shows a new one, and the next move saves over it.
-
-Keep the old save, say what happened, and ask before starting over. The campaign may then start over, as [decided](#tasks-to-pick-up).
-
-**Done when** tests cover a save that replays and one that does not in the daily puzzle, the long game and the world, and nothing is overwritten without a yes.
