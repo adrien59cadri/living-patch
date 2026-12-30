@@ -56,7 +56,6 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 168 | [Balance the first campaign map](#168-balance-the-first-campaign-map) | Script, then numbers | Medium | 1 | After 161 |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
 | 172 | [New players start in the campaign](#172-new-players-start-in-the-campaign) | App | Small | 1 | After 161 |
-| 184 | [Draw the campaign map](#184-draw-the-campaign-map) | App | Medium | 1 | Open |
 | 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | 2 | After 161 |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Waits for the player |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
@@ -635,9 +634,3 @@ From the player: technology is earned in the campaign. What it has not unlocked 
 From the player: the campaign is the tutorial. Once the first map can be played, a new player starts there, not in the daily puzzle. Skirmish and the daily puzzle stay in the menu. The guide of today says that it is for Skirmish.
 
 **Done when** browser tests at 360 px cover a new player and a returning one, old links open as before, and How to play says it.
-
-## 184. Draw the campaign map
-
-From the player, on a phone: the campaign's first screen is a list, with no map. Draw [the first map](story-campaign.md#map-1-the-starting-level-two-patches): one small stream running from ① the creek downstream to ② the dry creek. Each patch is a place on the drawing that can be tapped, open or locked. Its look changes when the patch is complete, and ② looks dry until it is restored. Keep the start and continue buttons and the plain text. No characters, no new rules, and saves are unchanged. Draw it in the app (SVG), with no downloaded art.
-
-**Done when** the map shows on the campaign page at 360 px with pictures in the pull request, both states have browser tests, and a screen reader gets the same as the eye.

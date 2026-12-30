@@ -16,10 +16,14 @@ describe('the story campaign map', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Begin First patch' }));
     expect(begin).toHaveBeenCalledOnce();
     expect(screen.queryByRole('button', { name: 'Begin Second patch' })).toBeNull();
-    expect(screen.getByText(/Locked until/)).toBeVisible();
+    expect(screen.getByRole('button', { name: /Second patch, Locked until/ })).toBeVisible();
     view.rerender(<StoryMap campaign={campaign} decks={[]} games={{}} level="usual" done={1} onBegin={begin} />);
     expect(screen.getByText('· Finished')).toBeVisible();
     expect(screen.getByRole('button', { name: 'Begin Second patch' })).toBeVisible();
+    expect(screen.getByRole('button', { name: /First patch, Finished, upstream creek/ })).toBeVisible();
+    expect(screen.getByRole('button', { name: /Second patch, Open, downstream dry creek/ })).toBeVisible();
+    view.rerender(<StoryMap campaign={campaign} decks={[]} games={{}} level="usual" done={2} onBegin={begin} />);
+    expect(screen.getByRole('button', { name: /Second patch, Finished, downstream restored pond/ })).toBeVisible();
   });
 
   it('keeps story-only decks and campaigns out of ordinary indexes', () => {
@@ -42,7 +46,7 @@ describe('the story campaign map', () => {
     const story = data.storyCampaigns.find(c => c.id === 'first_stream')!;
     const view = render(<StoryMap campaign={story} decks={data.storyDecks} games={{}} level="usual" done={0} onBegin={() => {}} />);
     expect(screen.getAllByRole('listitem')).toHaveLength(3);
-    expect(screen.getByText(/The dry creek/)).toBeVisible();
+    expect(screen.getByRole('button', { name: '2. The dry creek, Locked until the previous patch is finished, downstream dry creek' })).toBeVisible();
     expect(screen.getByRole('button', { name: 'Begin An empty bank' })).toBeVisible();
     view.rerender(<StoryMap campaign={story} decks={data.storyDecks} games={{}} level="usual" done={1} onBegin={() => {}} />);
     expect(screen.getAllByRole('listitem')).toHaveLength(3);
@@ -52,6 +56,7 @@ describe('the story campaign map', () => {
     expect(screen.getByText('· Finished')).toBeVisible();
     expect(screen.getByRole('button', { name: 'Begin The thicket' })).toBeVisible();
     expect(screen.getByText(/Not yet available/)).toBeVisible();
+    expect(screen.getByRole('button', { name: '2. The dry creek, Open, downstream dry creek' })).toBeVisible();
   });
 
   it('describes the actual pressure of a new and an older saved patch', () => {
