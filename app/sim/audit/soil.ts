@@ -1,0 +1,223 @@
+/** Trial only: compare soil-recovery proxies without changing shipped rules or packs.
+ * Run with DEALS=24 COMMIT=$(git rev-parse --short HEAD) npx tsx app/sim/audit/soil.ts.
+ */
+import assert from 'node:assert/strict';
+import { buildIndexes } from '../../src/data';
+import { basePack } from '../../src/test/realData';
+import { longGameIn } from '../../src/lib/decks';
+import { play, startGame } from '../../src/lib/game';
+import { isOver, isPlant, mostOf } from '../../src/lib/ground';
+import { MOST_COVER } from '../../src/lib/numbers';
+import { seededRandom } from '../../src/lib/random';
+import { LONG_RULES } from '../../src/lib/rules';
+import type { Board, Ground, Move } from '../../src/lib/board';
+import { choose, end } from './bot';
+import { nextSoilStage, SOIL_MODELS, SOIL_ROOM } from './soilModel';
+
+const deals = Number(process.env.DEALS ?? 24);
+assert(Number.isInteger(deals) && deals >= 1 && deals <= 24, 'Set DEALS to 1–24');
+const turns = 60;
+const models = SOIL_MODELS;
+type Model = typeof SOIL_MODELS[number];
+type SoilStage = 0 | 1 | 2;
+
+const { decks, species, symbiosis } = buildIndexes([basePack]);
+const meadow = decks.find(d => d.id === 'meadow')!;
+const field = decks.find(d => d.id === 'worn_field')!;
+assert(meadow && field);
+assert(field.starts?.some(s => s.id === 'fallow'));
+
+function setRoom(board: Board, naturalBoard: Board, ground: Ground, stage: SoilStage) {
+  if (!board.room) return;
+  for (const id of board.speciesById.keys()) {
+    board.room[id] = Math.min(mostOf(naturalBoard, ground, id), SOIL_ROOM[stage]);
+  }
+}
+
+function run(board: Board, model: Model) {
+  const naturalBoard: Board = { ...board, room: undefined };
+  const gameBoard: Board = { ...board, room: model === 'no-soil' ? undefined : {} };
+  const weeds = new Set(board.invaders.filter(i => !i.pest).map(i => i.species.id));
+  let stage: SoilStage = model === 'no-soil' ? 2 : 0;
+  const residence = new Map<string, number>();
+  const startGround: Ground = {
+    water: board.startWater, woody: board.startWoody, goesOn: undefined, light: board.startLight,
+    store: undefined, long: undefined,
+  };
+  setRoom(gameBoard, naturalBoard, startGround, stage);
+  let state = startGame(gameBoard);
+  const random = seededRandom(`${board.setting.id}/${board.seed}/care`);
+  const moves: Move[] = [];
+  const completed: number[] = [];
+  let soilTurn: number | null = null;
+  let aliveTurn: number | null = null;
+  let maxWeedCover = Object.values(state.cover).reduce((sum, n) => sum + n, 0);
+
+  const syncRoom = () => setRoom(gameBoard, naturalBoard, state, stage);
+  const step = (move: Move) => {
+    syncRoom();
+    const before = state;
+    const next = play(gameBoard, state, move);
+    assert(next !== state, `${board.seed}: illegal ${move.type} at turn ${state.turn}`);
+    if (move.type === 'end' && model !== 'no-soil' && stage === 0) {
+      const cover = { ...next.cover };
+      for (const invader of board.invaders) {
+        if (!invader.pest && before.cover[invader.species.id] > 0 && cover[invader.species.id] > 0) {
+          cover[invader.species.id] = Math.min(MOST_COVER, cover[invader.species.id] + 1);
+        }
+      }
+      next.cover = cover;
+    }
+    moves.push(move);
+    state = next;
+    if (move.type === 'end') {
+      const present = new Set(state.patch.filter(id => {
+        const species = board.speciesById.get(id)!;
+        return isPlant(species) && !weeds.has(id);
+      }));
+      for (const id of residence.keys()) if (!present.has(id)) residence.delete(id);
+      for (const id of present) residence.set(id, (residence.get(id) ?? 0) + 1);
+      const tenured = [...residence.values()].filter(age => age >= 4).length;
+      const next = nextSoilStage(model, stage, state.turn, tenured);
+      if (next !== stage && soilTurn === null) soilTurn = state.turn;
+      stage = next;
+      if (model !== 'no-soil' && stage === 2 && aliveTurn === null) aliveTurn = state.turn;
+      maxWeedCover = Math.max(maxWeedCover, Object.values(state.cover).reduce((sum, n) => sum + n, 0));
+      syncRoom();
+    }
+  };
+
+  while (state.turn < turns) {
+    const movesThisTurn = moves.length;
+    for (;;) {
+      const move = choose(gameBoard, state, 'care', random);
+      if (move.type === 'end') break;
+      assert(moves.length - movesThisTurn < 100, `${board.seed}: policy loop`);
+      step(move);
+    }
+    step(end);
+    if (state.long && isOver(state)) {
+      completed.push(state.turn);
+      step({ type: 'goOn' });
+    }
+  }
+  return {
+    seed: board.seed,
+    completed,
+    finished: completed.length >= 4,
+    turn4: completed[3] ?? null,
+    species: state.patch.length,
+    plants: state.patch.filter(id => isPlant(board.speciesById.get(id)!)).length,
+    losses: state.lost.length,
+    effort: state.effort,
+    weedCover: Object.values(state.cover).reduce((sum, n) => sum + n, 0),
+    maxWeedCover,
+    soilStage: model === 'no-soil' ? null : stage,
+    soilTurn,
+    aliveTurn,
+    moves: moves.length,
+  };
+}
+
+const started = Date.now();
+const results: Record<string, ReturnType<typeof run>[]> = Object.fromEntries(
+  [...models, 'meadow'].map(key => [key, []]),
+);
+for (let n = 1; n <= deals; n++) {
+  const fieldSeed = `long-w${n}~fallow`;
+  const meadowSeed = `long-w${n}`;
+  const fieldBoard = longGameIn(field, species, symbiosis, fieldSeed, LONG_RULES);
+  const meadowBoard = longGameIn(meadow, species, symbiosis, meadowSeed, LONG_RULES);
+  assert(fieldBoard && meadowBoard, `Could not deal pair ${n}`);
+  for (const model of models) results[model].push(run(fieldBoard, model));
+  results.meadow.push(run(meadowBoard, 'no-soil'));
+}
+
+for (const key of [...models, 'meadow']) {
+  assert.equal(results[key].length, deals, `${key}: missing deal`);
+  assert.equal(new Set(results[key].map(r => r.seed)).size, deals, `${key}: duplicate deal`);
+}
+
+const median = (values: number[]) => {
+  if (!values.length) return null;
+  const sorted = [...values].sort((a, b) => a - b);
+  return sorted[Math.floor((sorted.length - 1) / 2)];
+};
+const summarize = (games: ReturnType<typeof run>[]) => ({
+  finished: games.filter(g => g.finished).length,
+  chapter4Median: median(games.flatMap(g => g.turn4 === null ? [] : [g.turn4])),
+  chapter4Range: (() => {
+    const turns = games.flatMap(g => g.turn4 === null ? [] : [g.turn4]);
+    return turns.length ? [Math.min(...turns), Math.max(...turns)] : null;
+  })(),
+  chapters: games.reduce((sum, g) => sum + g.completed.length, 0),
+  meanSpecies: Number((games.reduce((sum, g) => sum + g.species, 0) / games.length).toFixed(1)),
+  meanLosses: Number((games.reduce((sum, g) => sum + g.losses, 0) / games.length).toFixed(1)),
+  meanEffort: Number((games.reduce((sum, g) => sum + g.effort, 0) / games.length).toFixed(1)),
+  maxLosses: games.map(g => ({ seed: g.seed, losses: g.losses })).sort((a, b) => b.losses - a.losses)[0],
+  reachedAlive: games.filter(g => g.soilStage === 2).length,
+  soilTurnMedian: median(games.flatMap(g => g.soilTurn === null ? [] : [g.soilTurn])),
+  aliveTurnMedian: median(games.flatMap(g => g.aliveTurn === null ? [] : [g.aliveTurn])),
+});
+const comparisons = Object.fromEntries(models.slice(1).map(model => {
+  const baseline = results['no-soil'];
+  const treatment = results[model];
+  const bySeed = new Map(treatment.map(g => [g.seed, g]));
+  assert.equal(bySeed.size, baseline.length);
+  const pairs = baseline.map(g => {
+    const after = bySeed.get(g.seed)!;
+    return { seed: g.seed, baseline: g, model: after };
+  });
+  return [model, {
+    pairedDeals: pairs.length,
+    finishChanged: pairs.filter(p => p.baseline.finished !== p.model.finished).length,
+    modelOnlyFinishes: pairs.filter(p => p.model.finished && !p.baseline.finished).map(p => p.seed),
+    baselineOnlyFinishes: pairs.filter(p => p.baseline.finished && !p.model.finished).map(p => p.seed),
+    chapterChanges: {
+      regressed: pairs.filter(p => p.model.completed.length < p.baseline.completed.length).length,
+      improved: pairs.filter(p => p.model.completed.length > p.baseline.completed.length).length,
+    },
+    largestChapterRegression: pairs.map(p => ({
+      seed: p.seed, delta: p.model.completed.length - p.baseline.completed.length,
+    })).sort((a, b) => a.delta - b.delta)[0],
+    largestTurn4Delay: pairs.filter(p => p.baseline.turn4 !== null && p.model.turn4 !== null)
+      .map(p => ({ seed: p.seed, delta: p.model.turn4! - p.baseline.turn4! }))
+      .sort((a, b) => b.delta - a.delta)[0] ?? null,
+    largestLossIncrease: pairs.map(p => ({ seed: p.seed, delta: p.model.losses - p.baseline.losses }))
+      .sort((a, b) => b.delta - a.delta)[0],
+  }];
+}));
+const fieldNoSoil = results['no-soil'];
+const meadowBySeed = new Map(results.meadow.map(g => [g.seed.replace('~fallow', ''), g]));
+const meadowComparison = fieldNoSoil.map(g => ({ field: g, meadow: meadowBySeed.get(g.seed.replace('~fallow', ''))! }));
+assert(meadowComparison.every(p => p.meadow));
+
+console.log(JSON.stringify({
+  commit: process.env.COMMIT ?? 'unspecified',
+  rules: LONG_RULES,
+  packs: ['0-base'],
+  mode: 'Long',
+  policy: 'care',
+  turns,
+  deals,
+  expectation: 'At least one soil model finishes chapter four on 12/24 field deals, and its chapter-four median is later than Meadow.',
+  modelAssumptions: {
+    noSoil: 'Existing fallow worn_field deal and rules, with no soil adjustment.',
+    timed: 'Starts worn; capacity ceilings 4/8/12; advances at turns 12 and 24; one extra weed-cover step each End while soil is worn.',
+    persistentCover: 'Same worn-state effects; mending needs 4 native plant kinds each present for 4 turns, and alive needs 7 kinds meeting that same residence threshold.',
+    capacity: 'Game-design proxy ceilings, not measured carrying capacities.',
+    weedPressure: 'Game-design proxy; extra cover is capped at the engine maximum and does not change shipped invader data.',
+    timing: 'All turn thresholds are game-design choices, not ecological recovery rates.',
+  },
+  summaries: Object.fromEntries([...models, 'meadow'].map(key => [key, summarize(results[key])])),
+  pairedSoilComparisons: comparisons,
+  meadowPairs: meadowComparison.length,
+  meadowWins: meadowComparison.filter(p => p.meadow.finished).length,
+  fieldWithoutSoilWins: meadowComparison.filter(p => p.field.finished).length,
+  fieldWinsNotMeadow: meadowComparison.filter(p => p.field.finished && !p.meadow.finished).length,
+  meadowWinsNotField: meadowComparison.filter(p => p.meadow.finished && !p.field.finished).length,
+  meadowChapter4Median: summarize(results.meadow).chapter4Median,
+  fieldNoSoilChapter4Median: summarize(results['no-soil']).chapter4Median,
+  reproducibleFirstPair: Object.fromEntries([...models, 'meadow'].map(key => [key, results[key][0]])),
+  runtimeMs: Date.now() - started,
+}, null, 2));

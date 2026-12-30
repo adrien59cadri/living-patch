@@ -2,6 +2,29 @@
 
 See [how the simulation works](simulation.md) for the turn sequence. These are observations from scripted players and small controlled experiments, not player feedback. Each audit states its own rules and baseline.
 
+## Soil recovery proxy trial (task 142, December 2026)
+
+**Expectation:** at least one soil model would finish chapter four on 12/24 field deals, with its chapter-four median later than the Meadow. Both tested models met this threshold. This is a bot result, not player feedback, and does not establish a real soil recovery rate.
+
+At base `bbb241c`, `DEALS=24 COMMIT=bbb241c npx tsx app/sim/audit/soil.ts` ran 24 seeds in 7.0 seconds on rules 31, base pack only, Long mode, the care bot and a 60-turn limit. The script pairs all three field conditions exactly by `long-w1~fallow`–`long-w24~fallow`. The Meadow comparator uses the same numbered seeds (`long-w1`–`long-w24`) but a different deck and generated starting boards; those cross-place comparisons are not identical deals. Every condition had 24/24 results, with no missing or duplicate seeds.
+
+| Condition | Finished chapter 4 | Chapter 4 median (range) | Chapters completed / 96 | Mean species | Mean losses | Mean effort | Soil reached alive |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Worn field, no soil effect | 11/24 | 54 (52–55) | 79 | 92.0 | 5.9 | 35.6 | — |
+| Timed soil | 13/24 | 54 (45–56) | 83 | 92.2 | 5.9 | 32.5 | 24/24 |
+| Persistent-cover soil | 12/24 | 54 (43–56) | 81 | 92.0 | 5.8 | 36.6 | 24/24 |
+| Meadow | 15/24 | 53 (42–56) | 84 | 92.6 | 3.7 | 44.5 | — |
+
+The timed model changed finish status in 4/24 exact field pairs: three finished only under the model and one only without soil. The persistent-cover model changed 3/24: two finished only under the model and one only without soil. Each model improved chapter count in more pairs than it regressed (3 versus 1 for timed; 2 versus 1 for persistent cover). Largest added loss counts were +7 at `long-w12~fallow` and +3 at `long-w9~fallow`, respectively. The largest chapter-count regression for either was one chapter at `long-w15~fallow`. These mixed differences do not show that either soil model reliably makes the field harder than its no-soil baseline.
+
+**Trial model, not game rules.** The field is the development-only `worn_field` deck on its existing `fallow` start. The no-soil condition is its ordinary current rules. Both hypothetical soil models start at “worn” with capacity ceilings of 4, 8 and 12 for worn, mending and alive states, clamped to the field's ordinary capacity. While worn, each existing weed receives one extra cover step after End, capped at the engine maximum; invader species, targets, and arrival schedule are unchanged. The timed model advances at turns 12 and 24. The persistent-cover proxy advances when four, then seven native plant kinds have each stayed in the patch for at least four turns. The persistent-cover proxy reached alive at median turn 11; the timed model did so at turn 24. Capacity values, thresholds and weed pressure are experiment choices, not sourced measurements or estimates. The source material gives no rate in game turns. No cover-crop species or action was modeled.
+
+**Interpretation and limits.** The field had fewer finishes than Meadow (11/24 versus 15/24 before soil effects; 12–13/24 under soil), and its chapter-four median was one turn later (54 versus 53). But the decks and starting boards differ, and five numbered comparisons favored field while nine favored Meadow; this does not prove a general difficulty ordering. Both soil models were finishable, but their small and mixed changes versus the no-soil field do not select a preferred recovery model. One scripted policy, one pack, one difficulty, 24 deals and 60 turns cannot establish how players experience the field. The trials also do not test a soil bar, player choices about restoration, or real ecological recovery.
+
+For a reproducible exact field pair, use `long-w1~fallow`, rules 31, Long, care, 60 turns: without soil its chapters completed on turns 20, 45, 48 and 53; timed soil completed them on 21, 46, 49 and 54. The Meadow seed `long-w1` completed turns 23, 49 and 59, with chapter four unfinished at turn 60. Model-only room and weed updates are not encoded in replay moves, so no replay code reproduces the experimental continuation.
+
+**Follow-up tasks to scope separately, not shipped here:** choose and validate field-specific capacity and weed-pressure parameters; implement the soil state only for the worn field behind a new rules version with saved-game replay checks; and separately design/test any cover-crop action and its player-facing presentation. The trial does not justify applying soil to other human-altered places.
+
 ## Dry creek trial (task 160, December 2026)
 
 **No setting was found.** Current rules make the planned patch impossible as specified: at dry water black willow is capped at 6, below the thriving threshold of 7, while beavers must wait for three thriving trees before raising the water. Task 169 must resolve that game-rule blocker. With the reviewer's trial-only capacity exception, some deals reach the tree and marsh milestones, but none wins. This is a scripted proxy, not a player test or a finding about real ecology.
