@@ -22,3 +22,25 @@ test('a game begins with what is special there, and the map counts what was met'
   await expect(page.getByText(/Special features met: 1 of 7/)).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
 });
+
+test('a tall hand leaves the opening feature and its controls reachable', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.addInitScript(() => {
+    localStorage.setItem('living-patch-game-guide', '{"done":true}');
+    localStorage.setItem('living-patch-game-world-v1', '{"freshStart":true}');
+    localStorage.setItem('living-patch-preferences', '{"allPlaces":true}');
+    localStorage.setItem('living-patch-game-long-v1', JSON.stringify({
+      'meadow/wild': { game: { seed: 'long-test1', moves: [], rules: 29 } },
+    }));
+  });
+  await page.goto('/#/play/world/northeast_pa/meadow');
+  const feature = page.getByRole('region', { name: 'Special here' }).getByRole('button', { name: 'Growing field' });
+  const hand = page.getByRole('region', { name: 'Choose one' });
+  const featureBox = await feature.boundingBox();
+  const handBox = await hand.boundingBox();
+  expect(featureBox!.y + featureBox!.height).toBeLessThanOrEqual(handBox!.y);
+  await feature.click();
+  await expect(page.getByText('Shrubs and trees move in by themselves.')).toBeVisible();
+  await expect(hand.getByRole('button', { name: 'End turn' })).toBeInViewport();
+  await hand.locator('button:not([disabled])').filter({ hasText: /^Add/ }).first().click();
+});
