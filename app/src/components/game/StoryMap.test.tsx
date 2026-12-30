@@ -31,25 +31,26 @@ describe('the story campaign map', () => {
     const pack = { ...basePack, data: { ...basePack.data,
       decks: [...basePack.data.decks, storyDeck], campaigns: [...basePack.data.campaigns, story] } };
     const data = buildIndexes([pack]);
-    expect(data.storyDecks.map(d => d.id)).toEqual(['story_creek', storyDeck.id]);
+    expect(data.storyDecks.map(d => d.id)).toEqual(['story_creek', 'story_dry_creek', storyDeck.id]);
     expect(data.decks.some(d => d.id === storyDeck.id)).toBe(false);
     expect(data.storyCampaigns.map(c => c.id)).toEqual(['first_stream', story.id]);
     expect(data.campaigns.some(c => c.id === story.id)).toBe(false);
   });
 
-  it('shows both beats on one creek and keeps the future creek unavailable', () => {
+  it('opens the dry creek after both beats on the first creek', () => {
     const data = buildIndexes([basePack]);
     const story = data.storyCampaigns.find(c => c.id === 'first_stream')!;
     const view = render(<StoryMap campaign={story} decks={data.storyDecks} games={{}} level="usual" done={0} onBegin={() => {}} />);
-    expect(screen.getAllByRole('listitem')).toHaveLength(2);
-    expect(screen.getByText(/Dry creek/)).toBeVisible();
+    expect(screen.getAllByRole('listitem')).toHaveLength(3);
+    expect(screen.getByText(/The dry creek/)).toBeVisible();
     expect(screen.getByRole('button', { name: 'Begin An empty bank' })).toBeVisible();
     view.rerender(<StoryMap campaign={story} decks={data.storyDecks} games={{}} level="usual" done={1} onBegin={() => {}} />);
-    expect(screen.getAllByRole('listitem')).toHaveLength(2);
+    expect(screen.getAllByRole('listitem')).toHaveLength(3);
     expect(screen.queryByText('· Finished')).toBeNull();
     expect(screen.getByRole('button', { name: 'Begin Life returns' })).toBeVisible();
     view.rerender(<StoryMap campaign={story} decks={data.storyDecks} games={{}} level="usual" done={2} onBegin={() => {}} />);
     expect(screen.getByText('· Finished')).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Begin The thicket' })).toBeVisible();
     expect(screen.getByText(/Not yet available/)).toBeVisible();
   });
 

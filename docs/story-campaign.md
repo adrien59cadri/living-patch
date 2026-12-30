@@ -1,6 +1,6 @@
 # The story campaign
 
-Design for a campaign of its own, separate from the world map. The first creek is playable; the dry creek remains to be built. First map designed by the player, December 2026.
+Design for a campaign of its own, separate from the world map. Both creeks of the first map are playable. First map designed by the player, December 2026.
 
 **Why separate** (the player): the world map is a mix of everything, without one cohesive story. Here the story comes first, and each map and patch is made to serve it.
 
@@ -45,7 +45,7 @@ They share the species, links, sources, pictures and rules of the simulation. Th
 
 | The player sees | What it is | Now |
 |---|---|---|
-| **Campaign** | The story, map after map | The first creek is playable; the dry creek is not yet available |
+| **Campaign** | The story, map after map | The first two patches are playable; the next map is undecided |
 | **Skirmish** | One patch for its own sake. Today's patch, Long and Practice | Built |
 | **Archive**, on the side | The world map as it is today, to look at and learn from | Built. Gets nothing new |
 
@@ -155,7 +155,7 @@ What was learned in ① is known in ②, but volunteers are invited again. Work 
 
 **Stable** means those 5 quiet turns: nothing lost, no weed spreading, and the herd held low. The goals are modest on purpose. Finishing opens ②.
 
-For now the map marks ② as not yet available; task 161 builds it.
+Finishing both beats opens ②.
 
 ### ② The dry creek
 
@@ -186,6 +186,8 @@ The land changes in three states, and the screen always shows all three with wha
 - **Which trees.** Black willow, silver maple and river birch are all beaver food in our data. Beavers cut some of them, and the flood kills others. That is a gain, not a mistake: dead trees give birds holes to nest in. Say so **before** the water rises.
 
 **Losing.** No game over. If trees run out, the beavers leave and the water falls back to B. Replanting brings them back. A beat can be tried again from its start.
+
+The initial creek and its pressures are invented. The [Pennypack deck](sheets/pennsylvania.md#pennypack-the-creek) supplies regional species, not a survey of this reach. The step timings, flood loss and black-willow capacity are game choices; the [paired trial](simulation-audit.md#dry-creek-campaign-trial-tasks-169-and-161-december-2026) is not player feedback.
 
 ## The end of a mission
 

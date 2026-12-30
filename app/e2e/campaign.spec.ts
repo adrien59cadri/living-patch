@@ -3,15 +3,19 @@ import { readFileSync } from 'node:fs';
 import { buildIndexes } from '../src/data';
 import { choose } from '../sim/audit/bot';
 import { campaignBoard, newCampaign } from '../src/lib/campaign';
-import { isOver } from '../src/lib/ground';
+import { floodedBankTree } from '../src/lib/dryCreek';
+import { damBuilders, isOver, nameOf } from '../src/lib/ground';
 import { seededRandom } from '../src/lib/random';
+import { replayGame } from '../src/lib/replayGame';
 import { LONG_RULES } from '../src/lib/rules';
 import { makeMove, stateAt, timelineOf } from '../src/lib/timeline';
+import { MARSH, POND } from '../src/lib/water';
 
 const setUp = (isOn: boolean) => [
   ['living-patch-game-guide', '{"done":true}'],
   ...(isOn ? [['living-patch-preferences', JSON.stringify({ showThumbnailsInList: false, ecologicalStatusMode: 'all', betaCampaign: true })]] : []),
 ];
+const dryReplay = 'story_dry_creek/wild/long-dry2~dry_thicket/33/evf201e2p0a1elecea0seselsesa3f235e2la3f232ep1elega0a3esevselsesesesa1f177ep2a1a1f226e3te2ge7sa0f198esesesa0a1esesa1f177ep4a1a1e5//kfirst_stream+volunteer,pull,crew,cull,hunt';
 
 test('the campaign is available from the menu without Settings', async ({ page }) => {
   await page.addInitScript(items => { for (const [k, v] of items) if (!localStorage.getItem(k)) localStorage.setItem(k, v); }, setUp(false));
@@ -126,14 +130,14 @@ test('a story map keeps borrowed test patches and the trial separate', async ({ 
   }
 });
 
-test('the first story creek opens from the map with the dry creek still unavailable', async ({ page }) => {
+test('the first story creek opens from the map with the dry creek locked', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.addInitScript(items => { for (const [k, v] of items) localStorage.setItem(k, v); }, setUp(false));
   await page.goto('/#/play/story-map');
   const map = page.getByRole('region', { name: 'Campaign map' });
-  await expect(map.locator('li')).toHaveCount(2);
-  await expect(map).toContainText('Dry creek');
-  await expect(map).toContainText('Not yet available');
+  await expect(map.locator('li')).toHaveCount(3);
+  await expect(map).toContainText('The dry creek');
+  await expect(map).toContainText('Locked until the previous patch is finished');
   await map.getByRole('button', { name: 'Begin An empty bank' }).click();
   await expect(page.getByRole('heading', { name: 'An empty bank', exact: true })).toBeVisible();
   await expect(page.getByText('3 turns without weeds')).toBeVisible();
@@ -141,6 +145,129 @@ test('the first story creek opens from the map with the dry creek still unavaila
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   await page.reload();
   await expect(page.getByRole('heading', { name: 'An empty bank', exact: true })).toBeVisible();
+});
+
+test('story beats use the selected French language', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('living-patch-game-guide', '{"done":true}');
+    localStorage.setItem('living-patch-preferences', JSON.stringify({ speciesLanguage: 'fr' }));
+  });
+  await page.goto('/#/play/story-map');
+  await page.getByRole('button', { name: 'Begin Une berge dénudée' }).click();
+  await expect(page.getByRole('heading', { name: 'Une berge dénudée', exact: true })).toBeVisible();
+  await expect(page.getByText('Le ruisseau coule encore. Les cerfs broutent les jeunes pousses, et les plantes envahissantes prennent le reste.')).toBeVisible();
+});
+
+test('the dry creek opens, warns about flooding and completes the first map on a phone', async ({ page }) => {
+  test.setTimeout(30000);
+  const data = buildIndexes([JSON.parse(readFileSync('public/packs/0-base.json', 'utf8'))]);
+  const campaign = data.storyCampaigns.find(c => c.id === 'first_stream')!;
+  const replayed = replayGame(dryReplay, data);
+  expect(replayed.error).toBeUndefined();
+  const line = replayed.line!;
+  const breaks = line.moves.flatMap((move, i) => move.type === 'goOn' ? [i] : []);
+  expect(breaks).toHaveLength(2);
+  expect(isOver(stateAt(line))).toBe(true);
+  const warning = line.states.findIndex((state, i) => i > breaks[1] && state.water === MARSH
+    && damBuilders(replayed.board!, state) >= 4 && floodedBankTree(state, POND));
+  expect(warning).toBeGreaterThan(breaks[1]);
+  const previous = { seed: 'long-old~empty_bank', rules: 32, moves: [], campaignKnownAtStart: [] };
+  const save = (length: number, done: number, from: number) => ({
+    ...newCampaign(campaign), done, from, isPlaying: true,
+    games: {
+      story_creek: previous,
+      story_dry_creek: { seed: replayed.code!.seed, rules: 33, campaignKnownAtStart: replayed.code!.campaignKnownAtStart, moves: line.moves.slice(0, length) },
+    },
+  });
+  await page.route('**/*', route => {
+    const request = route.request();
+    return request.resourceType() === 'image' && !['localhost', '127.0.0.1'].includes(new URL(request.url()).hostname)
+      ? route.fulfill({ contentType: 'image/png', body: 'unavailable' }) : route.continue();
+  });
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.addInitScript(saved => {
+    if (!localStorage.getItem('living-patch-game-guide')) localStorage.setItem('living-patch-game-guide', '{"done":true}');
+    if (!localStorage.getItem('living-patch-game-story-campaign-v2')) localStorage.setItem('living-patch-game-story-campaign-v2', JSON.stringify(saved));
+  }, save(0, 2, 0));
+  await page.goto('/#/play/story-map');
+  await expect(page.getByRole('heading', { name: 'The thicket', exact: true })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Dry creek stages' })).toContainText('0 of 3 thirds open');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  if (process.env.DRY_CREEK_PICTURE) await page.screenshot({ path: '/tmp/dry-creek-start-360x740.png', fullPage: true });
+  await page.getByRole('button', { name: 'End turn' }).click();
+  await page.getByRole('button', { name: /Invite for 6 effort/ }).click();
+  await page.getByRole('button', { name: 'End turn' }).click();
+  await page.getByRole('button', { name: /Mow a third for 4 effort/ }).click();
+  await expect(page.getByRole('region', { name: 'Dry creek stages' })).toContainText('1 of 3 thirds open');
+
+  await page.evaluate(saved => localStorage.setItem('living-patch-game-story-campaign-v2', JSON.stringify(saved)), save(breaks[0], 2, 0));
+  await page.reload();
+  await page.getByRole('button', { name: 'Continue to Young trees' }).click();
+  await expect(page.getByRole('heading', { name: 'Young trees', exact: true })).toBeVisible();
+  await page.evaluate(saved => localStorage.setItem('living-patch-game-story-campaign-v2', JSON.stringify(saved)), save(breaks[1], 3, breaks[0] + 1));
+  await page.reload();
+  await page.getByRole('button', { name: 'Continue to The builders' }).click();
+  await expect(page.getByRole('heading', { name: 'The builders', exact: true })).toBeVisible();
+  await page.evaluate(saved => localStorage.setItem('living-patch-game-story-campaign-v2', JSON.stringify(saved)), save(warning, 4, breaks[1] + 1));
+  await page.reload();
+  await expect(page.getByRole('region', { name: 'Dry creek stages' })).toContainText('may die standing, leaving nesting holes');
+  await page.setViewportSize({ width: 360, height: 640 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  if (process.env.DRY_CREEK_PICTURE) await page.screenshot({ path: '/tmp/dry-creek-warning-360x640.png', fullPage: true });
+  await page.evaluate(saved => localStorage.setItem('living-patch-game-story-campaign-v2', JSON.stringify(saved)), save(line.moves.length, 4, breaks[1] + 1));
+  await page.reload();
+  const end = page.getByRole('region', { name: 'End of the mission' });
+  await expect(end.getByRole('button', { name: 'Back to the map' })).toBeVisible();
+  await end.getByRole('button', { name: 'Back to the map' }).click();
+  await expect(page.getByRole('region', { name: 'Campaign map' })).toContainText('Another map will follow');
+});
+
+test('a player can make every move of a winning dry creek game on a phone', async ({ page }) => {
+  test.setTimeout(180000);
+  page.setDefaultTimeout(8000);
+  const data = buildIndexes([JSON.parse(readFileSync('public/packs/0-base.json', 'utf8'))]);
+  const campaign = data.storyCampaigns.find(c => c.id === 'first_stream')!;
+  const replayed = replayGame(dryReplay, data);
+  expect(replayed.error).toBeUndefined();
+  const board = replayed.board!;
+  const line = replayed.line!;
+  const save = {
+    ...newCampaign(campaign), done: 2, isPlaying: true,
+    games: {
+      story_creek: { seed: 'long-old~empty_bank', rules: 32, moves: [], campaignKnownAtStart: [] },
+      story_dry_creek: { seed: replayed.code!.seed, rules: 33, moves: [], campaignKnownAtStart: replayed.code!.campaignKnownAtStart },
+    },
+  };
+  await page.route('**/*', route => {
+    const request = route.request();
+    return request.resourceType() === 'image' && !['localhost', '127.0.0.1'].includes(new URL(request.url()).hostname)
+      ? route.fulfill({ contentType: 'image/png', body: 'unavailable' }) : route.continue();
+  });
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.addInitScript(saved => {
+    localStorage.setItem('living-patch-game-guide', '{"done":true}');
+    localStorage.setItem('living-patch-game-story-campaign-v2', JSON.stringify(saved));
+  }, save);
+  await page.goto('/#/play/story-map');
+  for (const [index, move] of line.moves.entries()) {
+    if (move.type === 'end') await page.getByRole('button', { name: 'End turn' }).click();
+    else if (move.type === 'add') await page.getByRole('button', { name: `Add ${nameOf(board, move.id)} for ${line.states[index + 1].effort < line.states[index].effort ? line.states[index].effort - line.states[index + 1].effort : 0} effort` }).click();
+    else if (move.type === 'fence') {
+      await page.getByRole('region', { name: 'Your patch' }).getByRole('button', { name: nameOf(board, move.id) }).click();
+      await page.getByRole('button', { name: /^Fence it/ }).click();
+    } else if (move.type === 'pull') {
+      await page.getByRole('button', { name: new RegExp(`^Pull out for .*${nameOf(board, move.id)}`) }).click();
+    } else if (move.type === 'volunteer') await page.getByRole('button', { name: /^Invite for/ }).click();
+    else if (move.type === 'cull') await page.getByRole('button', { name: /^Reduce herd for/ }).click();
+    else if (move.type === 'mow_part') await page.getByRole('button', { name: /^Mow a third for/ }).click();
+    else if (move.type === 'crew') await page.getByRole('button', { name: /^Train volunteers to pull weeds for/ }).click();
+    else if (move.type === 'swap') await page.getByRole('button', { name: /^Swap all cards/ }).click();
+    else if (move.type === 'goOn') await page.getByRole('button', { name: /Continue to (Young trees|The builders)/ }).click();
+    else throw new Error(`Unexpected replay move: ${move.type}`);
+    const savedMoves = await page.evaluate(() => JSON.parse(localStorage.getItem('living-patch-game-story-campaign-v2')!).games.story_dry_creek.moves.length);
+    expect(savedMoves, `${index}: ${move.type}`).toBe(index + 1);
+  }
+  await expect(page.getByRole('region', { name: 'End of the mission' })).toBeVisible();
 });
 
 test('a story mission summarizes the whole creek after its second beat', async ({ page }) => {

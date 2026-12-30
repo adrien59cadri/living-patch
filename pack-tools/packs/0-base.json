@@ -4242,7 +4242,7 @@
     {
       "id": "story_creek",
       "state": "development",
-      "missing": "The downstream patch and its connection are still being built.",
+      "missing": "A later map is still being designed.",
       "campaign_only": true,
       "name": "The creek",
       "near": "an invented creek in eastern Pennsylvania",
@@ -4286,6 +4286,62 @@
       "research": {
         "step": "done",
         "says": "The creek is invented; the existing Pennypack sheet supplies the regional analogue.",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#pennypack-the-creek"
+      }
+    },
+    {
+      "id": "story_dry_creek",
+      "state": "development",
+      "missing": "The dry-creek mechanics and campaign mission are still being tested.",
+      "campaign_only": true,
+      "name": "The dry creek",
+      "near": "an invented creek in eastern Pennsylvania",
+      "in_short": "Open the overgrown banks and bring water back.",
+      "region": "northeast_pa",
+      "about": "This creek and its starting conditions are invented. Its species come from the existing Pennypack Creek valley deck, not a survey of this fictional place.",
+      "source": "https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/beaver",
+      "checked": "2026-12-30",
+      "life_of": "pennypack",
+      "lands": [{ "land": "beaver_pond", "setbacks": ["dam_break", "dry_year"] }],
+      "grazer": "mammal_white-tailed-deer",
+      "grazing": { "start": 3, "births": 8 },
+      "invader_every": 9,
+      "campaign_tools": {
+        "available": ["volunteer", "pull", "crew", "cull", "mow_part", "fence"],
+        "absent": [{ "id": "hunt", "reason": "The surrounding land is not open to the yearly hunt." }]
+      },
+      "starts": [{
+        "id": "dry_thicket",
+        "name": "An overgrown creek",
+        "icon": "🌱",
+        "about": "The dry banks, deer and plants here are invented. Penn State describes multiflora rose in Pennsylvania and repeated mowing as one way to control it.",
+        "source": "https://extension.psu.edu/multiflora-rose-control-in-pastures",
+        "job": "Open the thicket and grow trees along the creek.",
+        "goal": "open",
+        "land": "beaver_pond",
+        "setback": "dam_break",
+        "species": ["plant_goldenrod"],
+        "weeds": ["plant_multiflora-rose"],
+        "herd": 3,
+        "water": 0,
+        "woody": 2
+      }],
+      "on_map": { "name": "The dry creek", "start": "dry_thicket" },
+      "map_spot": [5, 4],
+      "real": {
+        "fictional": true,
+        "facts": [
+          "Penn State describes repeated mowing as one way to control multiflora rose in pastures.",
+          "Pennsylvania beavers build dams on streams and eat the bark, twigs and buds of trees including willow, maple and birch."
+        ],
+        "links": [
+          { "title": "Penn State Extension: multiflora rose control", "url": "https://extension.psu.edu/multiflora-rose-control-in-pastures" },
+          { "title": "Pennsylvania Game Commission: beaver", "url": "https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/beaver" }
+        ]
+      },
+      "research": {
+        "step": "done",
+        "says": "The dry creek is invented; the existing Pennypack and Beaver pond sheets supply regional analogues, not a survey of this starting patch.",
         "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#pennypack-the-creek"
       }
     }
@@ -4762,8 +4818,8 @@
       "steps": [
         {
           "id": "empty_bank",
-          "season": "First beat",
-          "name": "An empty bank",
+          "season": { "en": "First beat", "fr": "Premier temps" },
+          "name": { "en": "An empty bank", "fr": "Une berge dénudée" },
           "icon": "🌱",
           "place": "story_creek",
           "start": "empty_bank",
@@ -4774,13 +4830,13 @@
             { "kind": "weed_free", "turns": 3 },
             { "kind": "bank_kinds", "count": 3 }
           ],
-          "before": "The creek still runs. Deer eat what comes up, and weeds take the rest.",
-          "after": "The bank is green again."
+          "before": { "en": "The creek still runs. Deer eat what comes up, and weeds take the rest.", "fr": "Le ruisseau coule encore. Les cerfs broutent les jeunes pousses, et les plantes envahissantes prennent le reste." },
+          "after": { "en": "The bank is green again.", "fr": "La berge verdit à nouveau." }
         },
         {
           "id": "life_returns",
-          "season": "Second beat",
-          "name": "Life returns",
+          "season": { "en": "Second beat", "fr": "Deuxième temps" },
+          "name": { "en": "Life returns", "fr": "La vie revient" },
           "icon": "🦋",
           "place": "story_creek",
           "chapter": 2,
@@ -4789,12 +4845,49 @@
             { "kind": "animals", "count": 8 },
             { "kind": "quiet", "turns": 5, "animals": 8, "most": 2 }
           ],
-          "before": "The bank is green again. Let the food web return and hold steady.",
-          "after": "Life has returned to the creek."
+          "before": { "en": "The bank is green again. The food web begins to return.", "fr": "La berge a reverdi. Le réseau alimentaire commence à se reconstituer." },
+          "after": { "en": "Life has returned to the creek.", "fr": "La vie est revenue au ruisseau." }
+        },
+        {
+          "id": "dry_thicket",
+          "season": { "en": "Third beat", "fr": "Troisième temps" },
+          "name": { "en": "The thicket", "fr": "Le fourré" },
+          "icon": "🪾",
+          "place": "story_dry_creek",
+          "start": "dry_thicket",
+          "chapter": 1,
+          "replace_goals": true,
+          "goals": [{ "kind": "dry_open" }],
+          "before": { "en": "This invented creek was drained and its trees were cut. A thicket covers the banks.", "fr": "Ce ruisseau imaginaire a été drainé et ses arbres coupés. Un fourré couvre les berges." },
+          "after": { "en": "The banks have openings. Young trees need protection before the thicket closes in.", "fr": "Des ouvertures apparaissent sur les berges. Les jeunes arbres ont besoin de protection avant que le fourré ne se referme." }
+        },
+        {
+          "id": "young_bank_trees",
+          "season": { "en": "Fourth beat", "fr": "Quatrième temps" },
+          "name": { "en": "Young trees", "fr": "Jeunes arbres" },
+          "icon": "🌳",
+          "place": "story_dry_creek",
+          "chapter": 2,
+          "replace_goals": true,
+          "goals": [{ "kind": "dry_trees" }],
+          "before": { "en": "Openings break up the thicket. Willow, silver maple and river birch can grow along the banks.", "fr": "Des ouvertures percent le fourré. Saule, érable argenté et bouleau noir peuvent pousser sur les berges." },
+          "after": { "en": "The bank trees are thriving. Beavers can find food here.", "fr": "Les arbres des berges prospèrent. Les castors peuvent y trouver de la nourriture." }
+        },
+        {
+          "id": "the_builders",
+          "season": { "en": "Fifth beat", "fr": "Cinquième temps" },
+          "name": { "en": "The builders", "fr": "Les bâtisseurs" },
+          "icon": "🦫",
+          "place": "story_dry_creek",
+          "chapter": 3,
+          "replace_goals": true,
+          "goals": [{ "kind": "dry_pond" }],
+          "before": { "en": "The bank trees are thriving. Beavers can find food here.", "fr": "Les arbres des berges prospèrent. Les castors peuvent y trouver de la nourriture." },
+          "after": { "en": "The beavers are back. Their dam holds water in the creek.", "fr": "Les castors sont revenus. Leur barrage retient l'eau du ruisseau." }
         }
       ],
-      "next": "Dry creek",
-      "end": "The creek is stable. The dry reach downstream is not ready to play yet."
+      "next": "Another map",
+      "end": "The starting stream is complete. Another map will follow; its place is still to be decided."
     }
   ],
   "planned": [

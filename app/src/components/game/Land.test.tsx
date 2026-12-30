@@ -7,6 +7,7 @@ import { longGameIn, wildGameIn } from '../../lib/decks';
 import type { Board, GameState } from '../../lib/board';
 import { play, startGame } from '../../lib/game';
 import { raisable } from '../../lib/nursery';
+import { MARSH } from '../../lib/water';
 import { Land } from './Land';
 
 const { species, symbiosis, decks } = buildIndexes([basePack]);
@@ -70,6 +71,17 @@ describe('the beaver tile', () => {
     show([food], [{ id: BEAVER, reason: 'left: its last food went' }]);
     expect(screen.getByText('It left: its last food went')).toBeInTheDocument();
   });
+});
+
+it('warns about the next pond rise before a small beaver population grows', () => {
+  const dryDeck = buildIndexes([basePack]).storyDecks.find(d => d.id === 'story_dry_creek')!;
+  const board = wildGameIn(dryDeck, species, symbiosis, 'long-dry1~dry_thicket')!;
+  const start = startGame(board);
+  const willow = 'plant_black-willow';
+  render(<MemoryRouter><Land board={board} state={{
+    ...start, water: MARSH, patch: [willow, 'mammal_beaver'], count: { [willow]: 8, mammal_beaver: 3 },
+  }} onMove={() => {}} /></MemoryRouter>);
+  expect(screen.getByRole('region', { name: 'Dry creek stages' })).toHaveTextContent('may die standing, leaving nesting holes');
 });
 
 describe('the tile for what comes from next door', () => {

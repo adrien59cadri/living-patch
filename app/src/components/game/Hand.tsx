@@ -2,6 +2,7 @@ import { fitWords } from '../../lib/habitatSteps';
 import { useEffect, useRef, useState } from 'react';
 import { canMoreCome } from '../../lib/arrivals';
 import { lossesNext, movesOnNext } from '../../lib/game';
+import { DRY_BANK_TREES } from '../../lib/dryCreek';
 import { groundNote, lacksBox, damBuilders, isThreatened, nameOf } from '../../lib/ground';
 import { pestEatenBy } from '../../lib/invaders';
 import { blockerOf, canLive, missingFor, settledBy, unlockedBy } from '../../lib/needs';
@@ -158,7 +159,8 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, onWait, planA
           const playable = canAdd(board, state, id);
           const cost = costOf(board, state, id).total;
           const isFull = !playable && addsLeft(board, state) === 0 && canLive(board, state, id);
-          const tooDear = !playable && !isFull && canLive(board, state, id);
+          const needsOpening = board.dryCreek && DRY_BANK_TREES.includes(id) && !state.dryCreek?.slots.some(slot => slot && !slot.tree);
+          const tooDear = !playable && !isFull && !needsOpening && canLive(board, state, id) && cost > state.effort;
           const name = nameOf(board, id);
           const fit = groundNote(board, state, id) && fitWords(board, state, id);
           return (
@@ -197,10 +199,10 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, onWait, planA
               <button
                 onClick={() => onAdd(id)}
                 disabled={!playable}
-                aria-label={playable ? `Add ${name} for ${cost} effort` : isFull ? `${name} can be added next turn` : tooDear ? `${name} costs ${cost} effort, you have ${state.effort}` : `${name} can't be added yet`}
+                aria-label={playable ? `Add ${name} for ${cost} effort` : needsOpening ? `Mow a third before adding ${name}` : isFull ? `${name} can be added next turn` : tooDear ? `${name} costs ${cost} effort, you have ${state.effort}` : `${name} can't be added yet`}
                 className="mt-1.5 rounded-lg bg-emerald-700 py-2 text-sm font-medium text-white hover:bg-emerald-800 disabled:bg-stone-200 disabled:text-stone-600"
               >
-                {playable ? `Add · ${cost}` : isFull ? 'Next turn' : tooDear ? `Costs ${cost}` : 'Not yet'}
+                {playable ? `Add · ${cost}` : needsOpening ? 'Mow a third first' : isFull ? 'Next turn' : tooDear ? `Costs ${cost}` : 'Not yet'}
               </button>
             </li>
           );
