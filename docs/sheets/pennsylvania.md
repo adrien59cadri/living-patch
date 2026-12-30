@@ -4,6 +4,36 @@ Research for task 58 ([#235](https://github.com/adrien59cadri/living-patch/pull/
 
 The ten names in each linked roster are **regional story candidates**, not ten verified residents of the particular site. All are in the Eastern Pennsylvania guide except alewife, which is in the catalog but not that guide. Deck totals are selections, not site inventories. Site counts are limited to the expressly named taxa checked in the cited source; they are not estimates of total biodiversity.
 
+## Upper Neshaminy
+
+- **Where and land:** Neshaminy Creek at Tyler State Park, with the Spring Garden Dam. DCNR and the Fish and Boat Commission planned removal starting September 2026 [K245]; a subsequent engineering account said construction was underway [K246].
+- **Change and work:** The assessment sampled and mapped sediment before removal, but its results and measurements afterward are not given in the engineering account [K246]. Confirmed completion, fish counts, bank changes, and a failed intervention: **not found** in the DCNR announcement, the engineering account or WHYY's September report [K245, K246, K251]. WHYY says four dams were on the creek before this work but does not locate them [K251]; which remain below Spring Garden and whether fish pass them: **not found** there.
+- **Choice:** Study the sediment and protect nearby wildlife while opening passage, or delay removal for further assessment. Delay retains the barrier; the costs and outcomes are a proposed decision, not a trial [K245, K246].
+- **Links:** Neshaminy Creek reaches the Delaware at the state park [K247, K248]. A fish tracked from the mouth to this dam: **not found** in those sources.
+- **Life:** The agencies planned to relocate threatened red-bellied turtles from the work zone [K245]. A ten-species site list and guide coverage for this reach: **not found** in the project accounts. Fish need passage; turtles need protection during works.
+- **New rule:** Passage and sediment would need design; no timing or fish response follows from the announcement.
+- **Verdict:** **Missing something:** a real project with a distinct upstream choice, but completion, downstream barriers and post-work counts must be checked before building.
+
+## Neshaminy mouth
+
+- **Where and land:** Freshwater tidal marsh at Neshaminy State Park, along the creek and Delaware [K247]. Its low and high marsh are affected differently by tides [K248, pp. 4–5].
+- **Change and work:** A 2002 survey compared photographs and reported loss of marsh at the Delaware shoreline, suggesting ship wakes as a cause; that cause was not tested. It recorded invasive plants and recommended monitoring and control [K248, pp. 1–2]. A measured management outcome, failed treatment and rate of change: **not found** in the survey or state park page.
+- **Choice:** Protect an eroding river edge or control invasive plants in the marsh. Both compete for attention; their effects here are not measured. This emphasizes an exposed river edge rather than Tinicum's managed impoundments, but it may still be too similar.
+- **Links:** The tidal creek and Delaware meet here [K247]. A tracked journey between this marsh and Tinicum: **not found** in the survey or park page.
+- **Life:** Ten plants recorded in the 2002 community descriptions [K248, pp. 4–5]: wild rice, swamp rose mallow, arrow arum, water purslane, buttonbush, black willow, hazel alder, silver maple, spotted jewelweed and common cattail. Eight are in the Pennsylvania guide; water purslane and hazel alder have no catalog match. These are historical observations, not a current inventory. Marsh plants need appropriate tidal levels.
+- **New rule:** An exposed shore and its erosion would need separate design; neither ship-wake damage nor restoration is established as a game rate.
+- **Verdict:** **Missing something:** a possible erosion choice, but current conditions and a distinct, measured response are needed before deciding whether it duplicates Tinicum.
+
+## Silver Lake and Delhaas Woods
+
+- **Where and land:** A coastal-plain wood, bog, lake and wetlands managed by Bucks County at Silver Lake Nature Center [K249]. Former clearing, dumping and development threatened the woods; purchases protected land and a connection between parcels.
+- **Change and work:** The center reports cleanup of over 220 tons of trash and describes lake dredging in 1986 and 1994 [K249]. It does not report a controlled ecological outcome or a failed woodland treatment; both are **not found** there. The speed at which this particular wood changes is also **not found**.
+- **Choice:** Clean and protect the wooded corridor, or focus limited work on the lake and wetland. Both places need attention; their effects and costs are hypotheses, not a measured comparison.
+- **Links:** The center describes the Mill/Otter Creek watershed running through Magnolia and Silver Lakes to the Delaware [K250]. A surveyed drainage route from Delhaas Woods itself to the lake or to a named creek is **not found** in the center's history or watershed brochure. The player's “Middle Creek” could not be identified there or in the opened Bucks County park page; it should not be equated with Mill Creek.
+- **Life:** Ten plants named for the center's coastal-plain forest [K249]: sweetgum, red maple, black gum, pin oak, white oak, sassafras, highbush blueberry, spicebush, winterberry and sweet pepperbush. Seven are in the Pennsylvania guide; sweetgum is in the catalog but not that guide, and pin oak and sweet pepperbush have no catalog match. This selection is not a full inventory; wet-wood plants need suitable water and ground.
+- **New rule:** A wet coastal-plain wood is not established by the current shady-wood rules; its water and land fit need design before building.
+- **Verdict:** **Missing something:** a different wet-wood choice with documented cleanup, but its drainage and treatment outcomes remain uncertain.
+
 ## Beaver pond
 
 - **Where and land:** Pennypack Preserve has an active beaver lodge in a pond [K107]. A pond may become marsh or wet meadow after drainage; no breach at this lodge was reported.
