@@ -15,6 +15,7 @@ Use it to check a scenario before building it. Checked December 2026.
 - [Pollution](pollution.md) lists ways to stop, catch and clean up trash, from bins to trash wheels, with what failed. First notes, not graded yet.
 - [Restoration work](restoration-work.md) compares sourced volunteer and funded work, survey limits, costs and permissions.
 - [Mussel river](mussel-river.md) tests whether fish passage and clearer water could sustain a new generation of mussels in the lower Schuylkill.
+- [Fish passage](fish-passage.md) separates barriers, directions, species and evidence before proposing a connection.
 - [New York Harbor and Long Island](new-york-harbor.md) asks how to tell a stocked oyster reef from one replacing its losses.
 - [Klamath salmon map](salmon-river.md) separates upstream passage, hatching and downstream survival.
 - [Five UK maps](uk.md) compares player choices and evidence for firths, rainforest, rivers, Highland woods and peatlands.

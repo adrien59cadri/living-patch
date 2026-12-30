@@ -228,6 +228,10 @@ Grades are explained in the [README](README.md). **Read** says what we based it 
 | K241 | O'Connor and others 2017, [camera-trap arrays](https://pmc.ncbi.nlm.nih.gov/articles/PMC5396891/) | Four Connecticut sites, 40 cameras and four target species; array size and monitoring duration compared | A | Abstract and methods |
 | K242 | Vold and others 2017, [recorders and bird observers](https://pubs.usgs.gov/publication/70194621) | Paired acoustic and observer surveys in Alaska tundra, not Pennsylvania | B | Abstract |
 | K243 | Simons and others 2007, [bird point-count detection](https://pubs.usgs.gov/publication/70030031) | Simulated bird sounds at known positions, with ambient-noise comparisons | B | Abstract |
+| K252 | NOAA Fisheries, [barriers to fish migration](https://www.fisheries.noaa.gov/insight/barriers-fish-migration) | Overview of barrier types and site-specific interventions | C | Full page |
+| K253 | Haro and Castro-Santos 2012, [American shad passage](https://pubs.usgs.gov/publication/70043561) | Review of upstream fishways and downstream passage | C | Abstract |
+| K254 | Pollock and others 2022, [juvenile salmonids at beaver-dam analogues](https://pmc.ncbi.nlm.nih.gov/articles/PMC9129030/) | Displacement and non-displacement trials at a Klamath tributary | B | Abstract |
+| K255 | NOAA Fisheries, [salmonid passage guidance](https://www.fisheries.noaa.gov/s3//2023-02/guidelines-salmonid-passage-or-wa-id.pdf) | Pacific Northwest crossing design criteria, not natural-stream minimum depths | C | PDF p. 30 |
 
 Wetland ratings of plants (`wetland_rating`) are the National Wetland Plant List's for the Eastern Mountains and Piedmont, read from [USDA PLANTS](https://plants.usda.gov/) in December 2026. 11 plants of the Eastern Pennsylvania guide have none.
 
