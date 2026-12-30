@@ -47,6 +47,9 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 62 | [Smaller screens](#62-smaller-screens) | Repo | Small | 2 | Open |
 | 127 | [Build the goals for daily patches](#127-build-the-goals-for-daily-patches) | Game | Small | 2 | Open |
 | 163 | [What each old patch is good for](#163-what-each-old-patch-is-good-for) | Design | Medium | 2 | Open |
+| 174 | [A box of pieces for new maps](#174-a-box-of-pieces-for-new-maps) | Script | Medium | 2 | Open |
+| 175 | [Keep a game that cannot be replayed](#175-keep-a-game-that-cannot-be-replayed) | App | Medium | 2 | Open |
+| 176 | [Words that match the game](#176-words-that-match-the-game) | Text | Small | 2 | Open |
 | 165 | [Tools in the encyclopedia](#165-tools-in-the-encyclopedia) | App | Medium | 2 | Open |
 | 142 | [Soil that recovers](#142-soil-that-recovers) | Script, then rules | Medium | 3 | Open |
 | 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 3 | After 161 |
@@ -667,7 +670,7 @@ Texts for the five beats, in English and French, from the drafts in the [design]
 
 ## 163. What each old patch is good for
 
-**No code.** One row for each place of the old world, by its ID: what it teaches, what [measurements](balance-review.md) and players found wrong, what must be mapped or linked anew, and where it fits: a campaign map, Skirmish, both, or neither. Say what each reuse does to old saves. A new start or new species for an ID changes its deals, so a copy with its own ID is safer.
+Start from the list of [task 174](#174-a-box-of-pieces-for-new-maps). **No code.** One row for each place of the old world, by its ID: what it teaches, what [measurements](balance-review.md) and players found wrong, what must be mapped or linked anew, and where it fits: a campaign map, Skirmish, both, or neither. Say what each reuse does to old saves. A new start or new species for an ID changes its deals, so a copy with its own ID is safer.
 
 Look at Pennypack Creek first: which part could be one campaign map, with real water links and three to five patches?
 
@@ -752,3 +755,25 @@ From the player: a meadow is meant to depend on grazing animals, such as bison. 
 - Whether dense native meadow plants slow shrubs and trees from taking over
 
 **Done when** each answer has a checked source in the [research notes](knowledge/README.md), or says that none was found. Use [project research](../.claude/skills/project-research/SKILL.md).
+
+## 174. A box of pieces for new maps
+
+From the player: keep what the old world has, so that new maps can be put together from it like pieces of a puzzle, and draw IDs from it.
+
+A script writes `docs/pieces.md` from the data and code, never by hand: every place and planned place with its ID, map, land, species IDs, actions and links to other places; every species with the places that use it; every action with where it can be used. Say which command writes it, and let a check fail when it is out of date. Add no new facts.
+
+**Done when** the page lists every deck, planned place, species and action, a test finds none missing, and `npm run check` passes. It links from [the story campaign](story-campaign.md).
+
+## 175. Keep a game that cannot be replayed
+
+From the [audit](audit.md), finding 1: when a saved game no longer replays, the screen shows a new one, and the next move saves over it.
+
+Keep the old save, say what happened, and ask before starting over. The campaign may then start over, as [decided](#tasks-to-pick-up).
+
+**Done when** tests cover a save that replays and one that does not in the daily puzzle, the long game and the world, and nothing is overwritten without a yes.
+
+## 176. Words that match the game
+
+From the [audit](audit.md), findings 5, 6 and 9. The first guide says that it is about Skirmish. How to play explains the ways to play first, and trials after. Pages that say something is not built, when it is, say what is true.
+
+**Done when** browser tests pass at 360 px and `npm run check` passes. No rule changes.
