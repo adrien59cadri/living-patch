@@ -61,14 +61,14 @@ test.describe('Species detail page — Pileated Woodpecker', () => {
     await expect(page.getByText(/Least Concern/)).toBeVisible();
   });
 
-  test('image credit line shows author and Wikipedia link', async ({ page }) => {
+  test('image credit line shows author and Wikimedia Commons link', async ({ page }) => {
     await page.goto(PILEATED_URL);
     await page.waitForLoadState('networkidle');
     await expect(page.getByText(/Photo:/)).toBeVisible();
-    const wikiLink = page.getByRole('link', { name: /Wikipedia/ });
-    await expect(wikiLink).toBeVisible();
-    await expect(wikiLink).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Dryocopus_pileatus');
-    await expect(wikiLink).toHaveAttribute('target', '_blank');
+    const photoLink = page.getByRole('link', { name: /Wikimedia Commons/ });
+    await expect(photoLink).toBeVisible();
+    await expect(photoLink).toHaveAttribute('href', 'https://commons.wikimedia.org/wiki/File:PileatedWoodpeckerFeedingonTree,_crop.jpg');
+    await expect(photoLink).toHaveAttribute('target', '_blank');
   });
 
   test('Log Sighting button is present and enabled', async ({ page }) => {

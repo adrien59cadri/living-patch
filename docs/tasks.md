@@ -27,18 +27,16 @@ The reviewer sets the priority. When a map is finished, the tasks of the next on
 
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
-| 153 | [The pond and the meadow are won as themselves](#153-the-pond-and-the-meadow-are-won-as-themselves) | Rules | Medium | 1 | Open |
-| 154 | [Only invaders that stay count](#154-only-invaders-that-stay-count) | Rules | Small | 1 | After 153 |
-| 156 | [Say what a finished place is](#156-say-what-a-finished-place-is) | App | Small | 1 | After 153 |
+| 154 | [Only invaders that stay count](#154-only-invaders-that-stay-count) | Rules | Small | 1 | Open |
+| 156 | [Say what a finished place is](#156-say-what-a-finished-place-is) | App | Small | 1 | Open |
 | 155 | [A thicket loses its meadow life](#155-a-thicket-loses-its-meadow-life) | Script, then rules | Medium | 1 | After 154 |
 | 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | 1 | Open |
-| 150 | [Map labels hidden at 360 px](#150-map-labels-hidden-at-360-px) | App | Small | 2 | Open |
 | 152 | [Where the fish ladder goes](#152-where-the-fish-ladder-goes) | Design | Small | 2 | Open |
 | 83 | [Species that move to a neighbor, with a limit](#83-species-that-move-to-a-neighbor-with-a-limit) | Script, then game | Medium | 2 | After 155 |
 | 128 | [Build places that need a neighbor](#128-build-places-that-need-a-neighbor) | Game | Medium | 2 | Waits for a sourced neighbor |
 | 142 | [Soil that recovers](#142-soil-that-recovers) | Script, then rules | Medium | 2 | Open |
 | 109 | [One waterfront for the Delaware](#109-one-waterfront-for-the-delaware) | Research | Small | 2 | Open |
-| 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Open |
+| 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Waits for the player |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
 | 62 | [Smaller screens](#62-smaller-screens) | Repo | Small | 2 | Open |
 | 125 | [Smaller screens: Map](#125-smaller-screens-map) | Repo | Small | 2 | Open |
@@ -218,17 +216,11 @@ Compare the [five UK candidates](knowledge/uk.md) on evidence, new play and spec
 
 ## 70. Licenses for all photos
 
-**Goal.** Credit every photo properly. The tools came in [#245](https://github.com/adrien59cadri/living-patch/pull/245): one polite way to ask, and author and license from the Wikimedia API. No photo has its license recorded yet.
+[#323](https://github.com/adrien59cadri/living-patch/pull/323) recorded author, page and license for 709 of the 740 photos. Two things are left for the player, both listed there with links and pictures:
+- **Seven photos under GFDL alone**, among them the monarch and the sweet chestnut. Six have a proposed replacement of the same species. For the grasshopper a sure one was not found
+- **31 photos without a complete credit**. Find a better one, or use another photo
 
-**Build**, in one pull request that changes data only (task 73 shows it in the app)
-- Run `npm run fetch-images -- --credits` and record what Commons says: license, its link, author, file page, and the author's own credit line if there is one. Do not guess what it leaves out
-- Keep the address of each photo as it is, unless the photo is replaced
-- Seven photos are under GFDL alone, among them the monarch and the sweet chestnut. Propose another for each, with a license from [our list](licenses.md) and showing the same species for sure. Put old and new side by side in the pull request, and replace none before the reviewer or the player says yes
-- List under "For the player" the photos that still lack an author or a license, with a link to each file page. Read that page first: the author often stands there in plain text, and then you may record it
-
-**Watch out**: Commons answers 429 when asked too often. The command waits by itself; let it.
-
-**Done when** each photo has an author, a page and an accepted license, or is on the list of those that need a person.
+**Done when** the player has chosen, and each photo has an author, a page and an accepted license.
 
 ## 69. See which species hold up the others
 
@@ -314,26 +306,11 @@ So few species stand out, and they are the right ones. Only about a third of the
 
 **Done when** the four cases are measured, each claim about real rivers has a source that was read, and the player has one question to answer with a recommendation.
 
-## 153. The pond and the meadow are won as themselves
-
-Today no goal in chapters 3 and 4 names the land, so a drained Beaver pond finishes 24 of 24 games, and a Meadow can finish as a thicket. The [review](balance-review.md#1-a-place-can-be-won-as-something-else-) has the player's decision and a test of these goals.
-
-For new long games and Let them come, by land and not by place name, chapters 3 and 4 also ask:
-- **Beaver pond**: 4 beavers keep the dam, the ground is at least a marsh, and 4 kinds live here that cannot live without the water (`fitAt(species, MEADOW) === 'none'` in `water.ts`). Any 4 kinds will do (decided by the player). In chapter 2 "or it becomes a meadow" goes
-- **Old field** (Meadow and worn-out field): 3 turns without a thicket, and 10 kinds of grasses and wildflowers. The goals `open` and `grassland` exist already
-
-A pond that drains and a field that closes in are shown as a loss, with the way back. `LONG_RULES` goes to 27 and the unfinished `WOOD_RULES` to 28. Goals that a deal cannot meet use the count it can, as `upTo` does.
-
-**Done when**
-- Tests show that a drained pond, a thicket and young woods cannot finish, and that a kept pond and meadow can
-- Over 24 deals of each land, in both modes, the careful player of `audit:ways` finishes about as often as before. The numbers are in the pull request
-- Games from rules 24 on play back the same: `npm run parity` and the fixed games. The design and How to play say it
-
 ## 154. Only invaders that stay count
 
 A weed arrives while a turn ends, and counts against "3 turns without an invader" before anyone can act. On Hard one comes every 3 turns, so four places were never finished. The player: coming is fine, staying is not. See the [review](balance-review.md#3-hard-cannot-be-finished-in-some-places--).
 
-For new games, only an invader or pest that was here when End was pressed and is still here after it breaks the count. `long.lastInvader` in `longTurn` (`game.ts`) sets it, and `before.cover` has what was here. One that was pulled and grew back counts as new. Hard keeps an invader every 3 turns. The goal reads like "3 turns in which no invader stays", with a help text that says to pull it at once. Behind the next free rules number, after 153. `WOOD_RULES` moves up by one.
+For new games, only an invader or pest that was here when End was pressed and is still here after it breaks the count. `long.lastInvader` in `longTurn` (`game.ts`) sets it, and `before.cover` has what was here. One that was pulled and grew back counts as new. Hard keeps an invader every 3 turns. The goal reads like "3 turns in which no invader stays", with a help text that says to pull it at once. Behind the next free rules number. `WOOD_RULES` moves up by one.
 
 **Done when**
 - Tests cover one that comes and is pulled at once, one that stays, and one that grows back
@@ -367,12 +344,6 @@ The game shows only the job of the current chapter. Add one line for each place:
 The strip of steps shows before, now and next. On the map the place keeps its name and shows its state. Update the design, How to play and the special features. Run the trial on the real code. Then raise `LONG_RULES` to `WOOD_RULES`.
 
 **Done when** the trial and pictures are in the pull request, all browser tests pass, and saves from rules 24 on play back the same.
-
-## 150. Map labels hidden at 360 px
-
-On the world map at 360 px, the badges on the lines cover place names and their states (seen at Backyard wood and Lower Pennypack).
-
-**Done when** every name and state can be read at 360 px, with a picture in the pull request.
 
 ## 152. Where the fish ladder goes
 
@@ -414,6 +385,8 @@ Find a real lawn or playing field near Philadelphia that was changed, with the w
 ## 88. Each place is fixed its own way
 
 **Goal.** From the player: volunteers and the trained group are one simple answer to every place. Give each place its own ways, so that two places with a similar problem still play differently. **A plan first, no code.** Start from the [ideas](world-plan.md#9-different-ways-to-fix-a-place).
+
+**So far** ([#324](https://github.com/adrien59cadri/living-patch/pull/324)): sources or "not found" for each place, and the jobs that the simple players use, in [ways to fix](ways-to-fix.md).
 
 **Smaller first** ([review](balance-review.md#2-six-of-nine-places-are-won-by-one-recipe-)): one late goal for each place on Pennypack Creek, which no other place asks and which volunteers, a hunt and pulling weeds do not meet. New kinds of help come after that.
 

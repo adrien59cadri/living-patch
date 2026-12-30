@@ -2,7 +2,7 @@
 
 December 2026. A plan for [task 52](tasks.md), not built. It replaces the [first land plan](archive/land-plan.md) and uses the names of [types of land](land-types.md). Numbers such as [K98] are in [sources](knowledge/sources.md). Every number of turns is a game rule, not a fact.
 
-**The player's later decision** (December 2026): a place is won as what it is. A meadow that becomes a wood is a loss, unless the scenario is to grow a wood. This replaces the choice at chapter 2 in part 4 ([tasks](tasks.md#153-the-pond-and-the-meadow-are-won-as-themselves)).
+**The player's later decision** (December 2026): a place is won as what it is. A meadow that becomes a wood is a loss, unless the scenario is to grow a wood. This replaces the choice at chapter 2 in part 4 ([tasks](https://github.com/adrien59cadri/living-patch/pull/339)).
 
 ## In short
 

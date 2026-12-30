@@ -1,6 +1,6 @@
 # Different ways to fix a place
 
-Work in progress for [task 88](tasks.md#88-each-place-is-fixed-its-own-way). This is research and a baseline, not a game rule. Proposed help needs a source, a distinct trade-off and a paired trial before it can be built.
+The first part of [task 88](tasks.md#88-each-place-is-fixed-its-own-way). This is research and a baseline, not a game rule. Proposed help needs a source, a distinct trade-off and a paired trial before it can be built.
 
 ## What is known
 
@@ -58,4 +58,4 @@ These are leads, not a finished place-by-place design. The sources describe diff
 
 ## Still to do
 
-Inventory each actual job and the places where it can be offered. Complete and check the worker and option evidence for every place, including what should not be offered. Compare the new options on paper and in a script over the same 24 deals per place; report outcomes and whether any one help is best in more than two places. Keep at most two new help types on the first map. Split any eventual build into independently mergeable, replay-safe steps.
+First one late goal for each place, as in the [review](balance-review.md#2-six-of-nine-places-are-won-by-one-recipe-). Inventory each actual job and the places where it can be offered. Complete and check the worker and option evidence for every place, including what should not be offered. Compare the new options on paper and in a script over the same 24 deals per place; report outcomes and whether any one help is best in more than two places. Keep at most two new help types on the first map. Split any eventual build into independently mergeable, replay-safe steps.

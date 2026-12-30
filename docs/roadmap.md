@@ -15,7 +15,7 @@ December 2026. What comes next, and ideas that are not tasks yet. Nothing here h
 
 One map is finished at a time.
 
-1. **Pennypack Creek** (now). First [a pond and a meadow that are won as themselves](tasks.md#153-the-pond-and-the-meadow-are-won-as-themselves), [invaders that count only if they stay](tasks.md#154-only-invaders-that-stay-count), [the end goal in words](tasks.md#156-say-what-a-finished-place-is) and [a thicket that loses its meadow life](tasks.md#155-a-thicket-loses-its-meadow-life). Then [one late job for each place](tasks.md#88-each-place-is-fixed-its-own-way), the mouth and the worn-out field
+1. **Pennypack Creek** (now). A pond and a meadow are won as themselves [since rules 27](https://github.com/adrien59cadri/living-patch/pull/339). Next [invaders that count only if they stay](tasks.md#154-only-invaders-that-stay-count), [the end goal in words](tasks.md#156-say-what-a-finished-place-is) and [a thicket that loses its meadow life](tasks.md#155-a-thicket-loses-its-meadow-life). Then [one late job for each place](tasks.md#88-each-place-is-fixed-its-own-way), the mouth and the worn-out field
 2. **What a finished place is**, in every place, and maps that open one after another
 3. **Choices that count**: land that changes, places that need a neighbor, a goal for the day
 4. **The Delaware, then the Élorn**

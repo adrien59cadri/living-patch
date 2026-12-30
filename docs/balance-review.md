@@ -189,7 +189,7 @@ All of them but the texts. Each needs a new rules number, new games only. Games 
 7. **Water species**: any 4 kinds that cannot live without the water
 8. **A thicket** loses a few meadow species each turn, with a warning
 
-These are now tasks [153](tasks.md#153-the-pond-and-the-meadow-are-won-as-themselves) to [156](tasks.md#156-say-what-a-finished-place-is).
+These are now tasks [153](https://github.com/adrien59cadri/living-patch/pull/339) to [156](tasks.md#156-say-what-a-finished-place-is).
 
 ## What this review cannot say
 
