@@ -71,7 +71,7 @@ export function renderPieces(data = inventory()) {
     const paths = data.paths.filter(path => path.between.includes(deck.id)).map(path =>
       `${list(path.between.filter(id => id !== deck.id))} (${list(path.by ?? [])})`);
     const tools = deck.campaign_tools
-      ? `Campaign tools listed: ${list(deck.campaign_tools.available)}. Absent: ${deck.campaign_tools.absent.map(a => `${code(a.id)} (${a.reason})`).join(', ') || 'none listed'}. Other action availability is state-dependent.`
+      ? `Campaign tools listed: ${list(deck.campaign_tools.available)}. Absent: ${(deck.campaign_tools.absent ?? []).map(a => `${code(a.id)} (${a.reason})`).join(', ') || 'none listed'}. Other action availability is state-dependent.`
       : `Not specified as a per-place list; availability is state-dependent. See ${rules}.`;
     out.push(`### ${deck.name} (${code(deck.id)})`, '',
       `- Map: ${maps.length ? maps.join(', ') : 'Not specified'}; region: ${code(deck.region)}; status: ${deck.state}.`,
