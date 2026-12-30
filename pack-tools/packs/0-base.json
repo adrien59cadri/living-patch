@@ -4168,7 +4168,7 @@
       },
       "map_spot": [
         0,
-        1
+        4
       ],
       "waits_for": [
         {
@@ -4208,6 +4208,7 @@
         }
       ],
       "real": {
+        "fictional": true,
         "facts": [
           "This field is invented. In New York, researchers followed seeded meadows and fallow plots on former cornfields for four years.",
           "In a separate Midwestern study, soil carbon increased over a 40-year comparison after fields were sown with perennial grass."
@@ -4409,6 +4410,14 @@
         "backyard_wood",
         "upper_pennypack",
         "pennypack"
+      ]
+    },
+    {
+      "name": "Field line",
+      "about": "An invented connection between the Meadow and the worn-out field.",
+      "stops": [
+        "meadow",
+        "worn_field"
       ]
     }
   ],
