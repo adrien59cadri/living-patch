@@ -53,6 +53,23 @@ it('warns about an unsupported world save rather than omitting it from a copied 
   expect(localStorage.getItem(key)).toBe(original);
 });
 
+it('keeps unreadable collections unchanged when restarting or replacing a region', () => {
+  const long = 'living-patch-game-long-v1';
+  const { save } = inspectRegion(copyRegion(here, data), here, data);
+  for (const [key, broken] of [[long, '{'], [long, '[]'], [world, 'null'], [world, '{"opened":"broken"}']]) {
+    const beforeLong = localStorage.getItem(long);
+    const beforeWorld = localStorage.getItem(world);
+    localStorage.setItem(key, broken);
+    const unchanged = [localStorage.getItem(long), localStorage.getItem(world)];
+    expect(() => restartWorld(scope)).toThrow(/kept unchanged/);
+    expect(() => restartWorld()).toThrow(/kept unchanged/);
+    expect(() => replaceRegion(scope, save)).toThrow(/kept unchanged/);
+    expect([localStorage.getItem(long), localStorage.getItem(world)]).toEqual(unchanged);
+    if (beforeLong === null) localStorage.removeItem(long); else localStorage.setItem(long, beforeLong);
+    if (beforeWorld === null) localStorage.removeItem(world); else localStorage.setItem(world, beforeWorld);
+  }
+});
+
 it('rejects bad history, a bad second game, wrong pack, version and excessive input without writing', () => {
   const code = copyRegion(here, data);
   const before = localStorage.getItem("living-patch-game-long-v1");
