@@ -352,6 +352,25 @@ test('a page explains the goal, the ways to play and the rules', async ({ page }
   await expect(page.getByText('Turn 1 of 16')).toBeVisible();
 });
 
+test('how to play puts the modes before optional trial details on a small screen', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto('/#/play/how');
+  const modes = page.getByRole('region', { name: 'Game modes' });
+  const links = modes.getByRole('link');
+  await expect(links).toHaveText(['Campaign', 'Skirmish', 'Archive']);
+  await expect(links.nth(0)).toHaveAttribute('href', '#/play/story-map');
+  await expect(links.nth(1)).toHaveAttribute('href', '#/play');
+  await expect(links.nth(2)).toHaveAttribute('href', '#/play/world');
+  const details = page.locator('details').filter({ hasText: 'Optional: details of the campaign and the experiments' });
+  expect(await modes.evaluate((node, selector) => !!(node.compareDocumentPosition(document.querySelector(selector)!) & Node.DOCUMENT_POSITION_FOLLOWING), 'details')).toBe(true);
+  await expect(details).not.toHaveAttribute('open', '');
+  await expect(page.getByText('In the optional Valley without us trial')).toBeHidden();
+  await details.locator('summary').click();
+  await expect(page.getByText('In the optional Valley without us trial')).toBeVisible();
+  await expect(page.getByText('On the Pennsylvania map, choose Oyster reef')).toBeVisible();
+  await expect(modes.getByRole('link', { name: 'Archive' })).toBeVisible();
+});
+
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
