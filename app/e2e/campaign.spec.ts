@@ -222,52 +222,71 @@ test('the dry creek opens, warns about flooding and completes the first map on a
   await expect(page.getByRole('region', { name: 'Campaign map' })).toContainText('Another map will follow');
 });
 
-test('a player can make every move of a winning dry creek game on a phone', async ({ page }) => {
+test('a player can complete both creeks from the map on a phone', async ({ page }) => {
   test.setTimeout(180000);
   page.setDefaultTimeout(8000);
   const data = buildIndexes([JSON.parse(readFileSync('public/packs/0-base.json', 'utf8'))]);
   const campaign = data.storyCampaigns.find(c => c.id === 'first_stream')!;
+  const seed = 'long-dry2~empty_bank';
+  const firstBoard = campaignBoard(campaign, 'story_creek', { seed, moves: [], rules: LONG_RULES }, { ...data, decks: data.storyDecks })!;
+  const random = seededRandom(seed);
+  let first = timelineOf(firstBoard, [])!;
+  let firstBeat = false;
+  while (stateAt(first).turn < 120) {
+    for (let n = 0; n < 100; n++) {
+      const move = choose(firstBoard, stateAt(first), 'care', random);
+      if (move.type === 'end') break;
+      first = makeMove(firstBoard, first, move)!;
+    }
+    first = makeMove(firstBoard, first, { type: 'end' })!;
+    if (!isOver(stateAt(first))) continue;
+    if (firstBeat) break;
+    firstBeat = true;
+    first = makeMove(firstBoard, first, { type: 'goOn' })!;
+  }
+  expect(firstBeat && isOver(stateAt(first))).toBe(true);
   const replayed = replayGame(dryReplay, data);
   expect(replayed.error).toBeUndefined();
-  const board = replayed.board!;
-  const line = replayed.line!;
-  const save = {
-    ...newCampaign(campaign), done: 2, isPlaying: true,
-    games: {
-      story_creek: { seed: 'long-old~empty_bank', rules: 32, moves: [], campaignKnownAtStart: [] },
-      story_dry_creek: { seed: replayed.code!.seed, rules: 33, moves: [], campaignKnownAtStart: replayed.code!.campaignKnownAtStart },
-    },
-  };
   await page.route('**/*', route => {
     const request = route.request();
     return request.resourceType() === 'image' && !['localhost', '127.0.0.1'].includes(new URL(request.url()).hostname)
       ? route.fulfill({ contentType: 'image/png', body: 'unavailable' }) : route.continue();
   });
   await page.setViewportSize({ width: 360, height: 640 });
-  await page.addInitScript(saved => {
+  await page.addInitScript(() => {
     localStorage.setItem('living-patch-game-guide', '{"done":true}');
-    localStorage.setItem('living-patch-game-story-campaign-v2', JSON.stringify(saved));
-  }, save);
+    Math.random = () => parseInt('dry2', 36) / 36 ** 4;
+  });
   await page.goto('/#/play/story-map');
-  for (const [index, move] of line.moves.entries()) {
-    if (move.type === 'end') await page.getByRole('button', { name: 'End turn' }).click();
-    else if (move.type === 'add') await page.getByRole('button', { name: `Add ${nameOf(board, move.id)} for ${line.states[index + 1].effort < line.states[index].effort ? line.states[index].effort - line.states[index + 1].effort : 0} effort` }).click();
-    else if (move.type === 'fence') {
-      await page.getByRole('region', { name: 'Your patch' }).getByRole('button', { name: nameOf(board, move.id) }).click();
-      await page.getByRole('button', { name: /^Fence it/ }).click();
-    } else if (move.type === 'pull') {
-      await page.getByRole('button', { name: new RegExp(`^Pull out for .*${nameOf(board, move.id)}`) }).click();
-    } else if (move.type === 'volunteer') await page.getByRole('button', { name: /^Invite for/ }).click();
-    else if (move.type === 'cull') await page.getByRole('button', { name: /^Reduce herd for/ }).click();
-    else if (move.type === 'mow_part') await page.getByRole('button', { name: /^Mow a third for/ }).click();
-    else if (move.type === 'crew') await page.getByRole('button', { name: /^Train volunteers to pull weeds for/ }).click();
-    else if (move.type === 'swap') await page.getByRole('button', { name: /^Swap all cards/ }).click();
-    else if (move.type === 'goOn') await page.getByRole('button', { name: /Continue to (Young trees|The builders)/ }).click();
-    else throw new Error(`Unexpected replay move: ${move.type}`);
-    const savedMoves = await page.evaluate(() => JSON.parse(localStorage.getItem('living-patch-game-story-campaign-v2')!).games.story_dry_creek.moves.length);
-    expect(savedMoves, `${index}: ${move.type}`).toBe(index + 1);
+  async function playLine(board: typeof firstBoard, line: typeof first, place: string) {
+    for (const [index, move] of line.moves.entries()) {
+      if (move.type === 'end') await page.getByRole('button', { name: 'End turn' }).click();
+      else if (move.type === 'add') await page.getByRole('button', { name: `Add ${nameOf(board, move.id)} for` }).click();
+      else if (move.type === 'fence') {
+        await page.getByRole('region', { name: 'Your patch' }).getByRole('button', { name: nameOf(board, move.id) }).click();
+        await page.getByRole('button', { name: /^Fence it/ }).click();
+      } else if (move.type === 'pull') {
+        await page.getByRole('button', { name: new RegExp(`^Pull out for .*${nameOf(board, move.id)}`) }).click();
+      } else if (move.type === 'volunteer') await page.getByRole('button', { name: /^Invite for/ }).click();
+      else if (move.type === 'cull') await page.getByRole('button', { name: /^Reduce herd for/ }).click();
+      else if (move.type === 'hunt') await page.getByRole('button', { name: /^Yearly hunt for/ }).click();
+      else if (move.type === 'mow_part') await page.getByRole('button', { name: /^Mow a third for/ }).click();
+      else if (move.type === 'crew') await page.getByRole('button', { name: /^Train volunteers to pull weeds for/ }).click();
+      else if (move.type === 'swap') await page.getByRole('button', { name: /^Swap all cards/ }).click();
+      else if (move.type === 'goOn') await page.getByRole('button', { name: /Continue to (Life returns|Young trees|The builders)/ }).click();
+      else throw new Error(`Unexpected replay move: ${move.type}`);
+      const savedMoves = await page.evaluate(id => JSON.parse(localStorage.getItem('living-patch-game-story-campaign-v2')!).games[id].moves.length, place);
+      expect(savedMoves, `${place} ${index}: ${move.type}`).toBe(index + 1);
+    }
   }
-  await expect(page.getByRole('region', { name: 'End of the mission' })).toBeVisible();
+  await page.getByRole('button', { name: 'Begin An empty bank' }).click();
+  await playLine(firstBoard, first, 'story_creek');
+  await page.getByRole('region', { name: 'End of the mission' }).getByRole('button', { name: 'Back to the map' }).click();
+  await page.getByRole('button', { name: 'Begin The thicket' }).click();
+  await playLine(replayed.board!, replayed.line!, 'story_dry_creek');
+  const end = page.getByRole('region', { name: 'End of the mission' });
+  await end.getByRole('button', { name: 'Back to the map' }).click();
+  await expect(page.getByRole('region', { name: 'Campaign map' })).toContainText('Another map will follow');
 });
 
 test('a story mission summarizes the whole creek after its second beat', async ({ page }) => {
