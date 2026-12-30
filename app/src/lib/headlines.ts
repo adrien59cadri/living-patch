@@ -1,4 +1,5 @@
 import { WATER } from './water';
+import { FIELD_GOAL_LOSS, POND_GOAL_LOSS } from './chapters';
 import { GROWN, LIGHT } from './land';
 import { dangersOf } from './game';
 import { countOf, isPlant, isOver, isWet, nameOf } from './ground';
@@ -65,7 +66,9 @@ export function headlinesOf(board: Board, before: GameState, after: GameState): 
     : isWet(before) && !isWet(after) ? [{ icon: '💧', tone: 'warn', text: 'The dam washed out. The ground is drying' }] : [];
   const closed: Headline[] = (after.woody ?? 0) > (before.woody ?? 0) ? [{ icon: GROWN[after.woody!].icon, tone: 'warn', text: `Shrubs and trees closed in: ${GROWN[after.woody!].name.toLowerCase()} now` }] : [];
   const light: Headline[] = after.light !== before.light ? [{ icon: LIGHT[after.light!].icon, tone: after.light! > before.light! ? 'good' : 'warn', text: `${after.light! > before.light! ? 'A dead tree let the light in' : 'The crowns closed over the gap'}: ${LIGHT[after.light!].name.toLowerCase()} now` }] : [];
-  const all = [...stands, ...water, ...closed, ...light, ...losses, ...arrived, ...nearlyGone, ...wish, ...arrivals, ...weathered, ...beaten, ...spread, ...thinned];
+  const landLoss: Headline[] = after.news.filter(text => text === POND_GOAL_LOSS || text === FIELD_GOAL_LOSS)
+    .map(text => ({ icon: '⚠️', tone: 'bad', text }));
+  const all = [...landLoss, ...stands, ...water, ...closed, ...light, ...losses, ...arrived, ...nearlyGone, ...wish, ...arrivals, ...weathered, ...beaten, ...spread, ...thinned];
   if (all.length === 0) {
     const grew = after.patch.filter(id => countOf(board, after, id) > countOf(board, before, id)).length;
     return [{ icon: '🌱', tone: 'calm', text: `A quiet turn${grew > 0 ? `: ${grew} species grew in number` : ''}` }];

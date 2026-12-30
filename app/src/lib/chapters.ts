@@ -91,6 +91,8 @@ const FEW_DEER = 2;
 const GRASSLAND = 10;
 const POND_WATER_LIFE = 4;
 const LATE_OPEN_TURNS = 3;
+export const POND_GOAL_LOSS = 'The pond has lost its marsh water and cannot meet its goal. Repair the dam and feed the beavers to bring the water back.';
+export const FIELD_GOAL_LOSS = 'The field has lost its open ground to thicket and cannot meet its goal. Mow it back open.';
 const FIRST_FLOOR = 8;
 const SECOND_FLOOR = 16;
 const PILLARS = 25;
@@ -293,7 +295,9 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
     : skipsWater
     ? {
       name: 'Bring back the hunters', icon: '🦉',
-      job: setting.id === 'beaver_pond' ? 'Hunters at the top need a rich patch below them. Settle how much water there will be.' : 'Hunters at the top need a rich patch below them. Keep invaders out of the marsh.',
+      job: setting.id === 'beaver_pond'
+        ? `Hunters at the top need a rich patch below them. ${dealt.version >= LAND_GOALS_RULES ? 'Keep the pond and its beavers.' : 'Settle how much water there will be.'}`
+        : 'Hunters at the top need a rich patch below them. Keep invaders out of the marsh.',
       goals: [hunterGoal, setting.id === 'beaver_pond' ? orElse({ kind: 'settle_water' }, { kind: 'clear', turns: CLEAR_TURNS }) : { kind: 'clear', turns: CLEAR_TURNS }, { kind: 'calm', turns: SECOND_CALM }],
       brings: [...atTheTop, ...heldPlants], opens: ['a yearly hunt', 'trained volunteers'],
     }

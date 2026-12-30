@@ -7,6 +7,7 @@ import { longGameIn, wildGameIn } from '../decks';
 import { play, replay, startGame } from '../game';
 import { countOf, hasGround, isAtHome, isOver, isWet } from '../ground';
 import { eatenNext } from '../herd';
+import { headlinesOf } from '../headlines';
 import { unmetNeeds } from '../needs';
 import { CREW_COST, NEW_WISH_COST, NURSERY_GROWS } from '../numbers';
 import { canDo, priceOf } from '../prices';
@@ -130,6 +131,47 @@ describe('chapters with goals', () => {
 });
 
 describe('finishing changing land as itself', () => {
+  it('updates the pond chapter job only under the new rules', () => {
+    const deck = decks.find(d => d.id === 'beaver_pond')!;
+    const old = longGameIn(deck, species, symbiosis, 'long-a', 26)!;
+    const current = longGameIn(deck, species, symbiosis, 'long-a', 27)!;
+    expect(old.chapters![1].job).toContain('Settle how much water there will be.');
+    expect(current.chapters![1].job).toContain('Keep the pond and its beavers.');
+  });
+
+  it('reports the loss and recovery when the pond falls below marsh', () => {
+    const deck = decks.find(d => d.id === 'beaver_pond')!;
+    const message = 'The pond has lost its marsh water and cannot meet its goal. Repair the dam and feed the beavers to bring the water back.';
+    for (const make of [longGameIn, wildGameIn]) for (const rules of [26, 27]) for (const chapter of [2, 3, 4, 5]) {
+      const board = { ...make(deck, species, symbiosis, 'long-a', rules)!, invaders: [] };
+      const start = startGame(board);
+      const before = { ...start, water: MARSH, store: { ...start.store!, stored: MARSH, target: 0 },
+        long: { ...start.long!, chapter, strikes: 999 } };
+      const after = play(board, before, end);
+      expect(after.water).toBeLessThan(MARSH);
+      expect(after.news.includes(message)).toBe(rules === 27 && (chapter === 3 || chapter === 4));
+      expect(headlinesOf(board, before, after).some(h => h.text === message)).toBe(rules === 27 && (chapter === 3 || chapter === 4));
+      expect(play(board, after, end).news).not.toContain(message);
+    }
+  });
+
+  it('reports the loss and recovery when a field becomes thicket', () => {
+    const message = 'The field has lost its open ground to thicket and cannot meet its goal. Mow it back open.';
+    for (const id of ['meadow', 'worn_field']) for (const make of [longGameIn, wildGameIn]) {
+      const deck = decks.find(d => d.id === id)!;
+      for (const rules of [26, 27]) for (const chapter of [2, 3, 4, 5]) {
+        const board = { ...make(deck, species, symbiosis, 'long-a', rules)!, invaders: [] };
+        const start = startGame(board);
+        const before = { ...start, woody: 1, turn: 3, long: { ...start.long!, chapter, strikes: 999 } };
+        const after = play(board, before, end);
+        expect(after.woody).toBe(THICKET);
+        expect(after.news.includes(message)).toBe(rules === 27 && (chapter === 3 || chapter === 4));
+        expect(headlinesOf(board, before, after).some(h => h.text === message)).toBe(rules === 27 && (chapter === 3 || chapter === 4));
+        expect(play(board, after, end).news).not.toContain(message);
+      }
+    }
+  });
+
   it('reduces the late species goals for a smaller deal', () => {
     const data = buildIndexes([basePack]);
     const byId = new Map(data.species.map(s => [s.id, s]));
