@@ -31,9 +31,12 @@ export const stepOf = (campaign: Campaign, save: CampaignSave): CampaignStep | u
 export function campaignBoard(campaign: Campaign, place: string, game: LongGame, { species, symbiosis, decks }: Data): Board | null {
   const deck = decks.find(d => d.id === place);
   const board = deck ? wildGameIn({ ...deck, opens: undefined, roads: undefined }, species, symbiosis, game.seed, game.rules) : null;
-  const storyBoard = board && (game.rules ?? 0) >= CAMPAIGN_WORK_RULES && deck?.campaign_tools
-    ? { ...board, campaignTools: deck.campaign_tools, ...(campaign.story && { campaignId: campaign.id, campaignKnownAtStart: game.campaignKnownAtStart ?? [] }) }
+  const withTools = board && (game.rules ?? 0) >= CAMPAIGN_WORK_RULES && deck?.campaign_tools
+    ? { ...board, campaignTools: deck.campaign_tools }
     : board;
+  const storyBoard = withTools && campaign.story
+    ? { ...withTools, campaignId: campaign.id, campaignKnownAtStart: game.campaignKnownAtStart ?? [] }
+    : withTools;
   return storyBoard && campaign.steps.filter(s => s.place === place).reduce((b, s) => withGoals(b, s.chapter, s.goals ?? []), storyBoard);
 }
 

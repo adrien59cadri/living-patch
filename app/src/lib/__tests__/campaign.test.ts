@@ -173,6 +173,9 @@ describe('the first year of the campaign', () => {
     save = finishStep(story.steps[0], save, board, stateAt(line));
     saveStoryCampaign(save);
     expect(readStoryCampaign(story.id)).toEqual(save);
+    const code = { place: borrowed[0].id, mode: 'wild' as const, seed: opening.seed, rules: opening.rules, campaignId: story.id, campaignKnownAtStart: [], moves: opening.moves };
+    const log = shortLogOf(board, stateAt(timelineOf(board, opening.moves)!), code);
+    expect(replayGame(log, { ...storyData, decks: [], storyDecks: borrowed, storyCampaigns: [story] }).line).toBeDefined();
     expect(readCampaign(campaign.id)).toEqual(trial);
     expect(otherSaves.every(([key, value]) => localStorage.getItem(key) === value)).toBe(true);
     expect(stepOf(story, save)?.place).toBe(borrowed[1].id);

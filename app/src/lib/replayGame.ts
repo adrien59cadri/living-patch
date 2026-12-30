@@ -49,7 +49,7 @@ export function replayGame(input: string, { decks, storyDecks = [], storyCampaig
       } else {
         if (campaignId !== undefined) {
           const campaign = storyCampaigns.find(c => c.id === campaignId && c.story && c.steps.some(step => step.place === place));
-          if (!campaign || !deck.campaign_tools) return null;
+          if (!campaign) return null;
           board = campaignBoard(campaign, place, { seed, rules, moves: [], campaignKnownAtStart }, { species, symbiosis, decks: storyDecks });
         } else {
           board = mode === 'wild' ? wildGameIn(deck, species, symbiosis, seed, rules, help)
