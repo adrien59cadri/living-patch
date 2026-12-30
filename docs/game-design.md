@@ -113,6 +113,11 @@ A deck without a grazer has no roaming herd. [Herd rules](../app/src/lib/herd.ts
 
 Invader cover can reach three steps. A weed concentrates harm on a plant. Pulling gets more expensive as it spreads. Replanting gives cleared ground a chance to stay clear. Trained volunteers can help once chapters open.
 
+**Native plants can smother weeds**, from chapter three on (rules 25, [smother.ts](../app/src/lib/smother.ts)). In woods and along creeks that takes 6 kinds of trees, shrubs or vines that shade and 8 other kinds that cover the ground. In fields, ponds and marshes it takes 12 kinds that cover the ground. Only thriving kinds count. While they hold, weeds lose a step each turn, none comes back, and new ones find no room. Pests are not plants, so they still come. Chapter four accepts this in place of trained volunteers.
+
+- **Where it comes from**: native herbs held garlic mustard back, and dense trees and shrubs shaded out reed canarygrass ([K228 and K229](knowledge/sources.md)). It is about shade and cover, not a number of kinds. **The numbers are ours**, chosen by [measuring](simulation-audit.md#which-set-of-plants). **Simplified**: in the Pennypack Preserve it takes 25 years of care first (K12), and many weed seeds can still win.
+- The Beaver pond trial keeps its own rule after stepping back, as there the plants resist by chance and not for sure.
+
 - **Invasive plants that stayed out for good once pulled**: easy, and not true to life. Replanting now matters, and more so where deer eat. That fits [a study in Maryland and Virginia](https://doi.org/10.1093/aobpla/plx046) and [seven years of repeated removal at Penn State](https://www.psu.edu/news/research/story/native-forest-plants-rebound-when-invasive-shrubs-are-removed). The numbers are ours.
 
 A pest damages its hosts and needs enemies instead of hand pulling. Check the actual host and predator links before offering one. A small bite across several trees calls for a different response from losing one stand.

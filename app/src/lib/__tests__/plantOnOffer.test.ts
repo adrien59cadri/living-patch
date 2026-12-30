@@ -23,7 +23,8 @@ function* turnsOf(board: Board, until: number): Generator<GameState> {
 
 describe('the cards of a long game', () => {
   it.each(decks.map(d => [d.id, d] as const))('always hold a plant while there are any: %s', (_, deck) => {
-    for (const seed of ['a', 'b']) {
+    // The last few once had none for a turn, after the land or the water changed
+    for (const seed of ['a', 'b', ...Array.from({ length: 20 }, (_, i) => `long-q${i}`)]) {
       const board = longGameIn(deck, species, symbiosis, seed)!;
       for (const state of turnsOf(board, 30)) {
         const isPlant = (id: string) => !board.needs.has(id);

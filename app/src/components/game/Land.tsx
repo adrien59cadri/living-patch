@@ -12,6 +12,7 @@ import { fromWhere, comersOf, neighborOf } from '../../lib/arrivals';
 import { damBuilders, likesDryGround, nameOf, countOf, isOver, damKeepers, isLasting, isMixed, plantKinds } from '../../lib/ground';
 import { biteOf, appetiteOf, eatenNext, isWalled } from '../../lib/herd';
 import { diesNext, nativesNeeded, attackedNext, eatersOf, nextArrival } from '../../lib/invaders';
+import { coverNeeded, coverNow, smothers } from '../../lib/smother';
 import { closesNext, leftAt, treeToCut, hurtByMowing, seedlingEaters } from '../../lib/landSteps';
 import { dependOn, risksOf } from '../../lib/needs';
 import { MOST_SEEDS, SEED_COST, THRIVING_AT, BEAVERS_DAM, HEDGE_KINDS, DRIVES_PEST_OUT, LIVING_BANK, NURSERY_GROWS, RAISE_SCARCEST, LONG_INVADER_EVERY, CHAPTER_POND_COST, RUNAWAY_BITE, MIX_KINDS } from '../../lib/numbers';
@@ -191,6 +192,19 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       urgent: true,
       about: ['pull', 'crew'],
       actions: [{ label: 'Pull out', move: { type: 'pull', id: species.id } }],
+    });
+  }
+  const needed = coverNeeded(board, state);
+  if (needed) {
+    const now = coverNow(board, state);
+    const holds = smothers(board, state);
+    tiles.push({
+      key: 'cover',
+      lesson: 'invasive',
+      icon: '☘️',
+      title: holds ? 'Native plants smother weeds' : 'Native cover',
+      text: [needed.shade > 0 && `Shade: ${Math.min(now.shade, needed.shade)} of ${needed.shade} kinds`, `Ground: ${Math.min(now.ground, needed.ground)} of ${needed.ground} kinds`].filter(Boolean).join('. '),
+      note: holds ? 'Weeds shrink every turn, and none comes back' : `Kinds with ${THRIVING_AT} or more count. Then weeds shrink by themselves`,
     });
   }
   for (const [id, { back, planted }] of Object.entries(state.regrowing)) {

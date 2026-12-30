@@ -470,6 +470,8 @@ describe('a long game', () => {
       const move: Move = isOver(state) ? { type: 'goOn' } : pull ?? (state.herd >= 3 && canDo(long, state, { type: 'cull' }) ? { type: 'cull' } : card ? { type: 'add', id: card } : end);
       state = play(long, state, move);
       Object.keys(state.cover).forEach(id => seen.arrivals.add(id));
+      // It came, even if native plants left it no room
+      long.invaders.filter(i => state.news.some(n => n.startsWith(`${nameOf(long, i.species.id)} came by`))).forEach(i => seen.arrivals.add(i.species.id));
       seen.setbacks.add(state.long!.strikes);
       if (state.long!.wish !== seen.wishes[seen.wishes.length - 1]) seen.wishes.push(state.long!.wish);
     }
