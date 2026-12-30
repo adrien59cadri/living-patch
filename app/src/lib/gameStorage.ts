@@ -271,14 +271,17 @@ export const storedWorldPlaces = () => Object.keys(longGames()).filter(id => id.
 export interface MapScope { region: string; places: string[] }
 const belongsTo = (value: string, places: string[]) => value.split('|').some(id => places.includes(id));
 
-function requireReadableMapStorage() {
+function requireReadableMapStorage(region?: string) {
   for (const key of [LONG_KEY, WORLD_KEY]) {
     const raw = localStorage.getItem(key);
     if (raw === null) continue;
     let value: unknown;
     try { value = JSON.parse(raw); } catch { throw new Error('Saved map data cannot be read. It has been kept unchanged.'); }
     if (!isRecord(value)) throw new Error('Saved map data cannot be read. It has been kept unchanged.');
-    if (key === WORLD_KEY && (['opened', 'ladders', 'corridors', 'played'].some(field =>
+    const regionFields = region === undefined
+      ? Object.keys(value).filter(field => field.startsWith('learned:') || field.startsWith('open:'))
+      : [lessonsKey(region), openKey(region)];
+    if (key === WORLD_KEY && ([...['opened', 'ladders', 'corridors', 'played'], ...regionFields].some(field =>
       value[field] !== undefined && (!Array.isArray(value[field]) || !value[field].every(id => typeof id === 'string')))
       || (value.level != null && !LEVEL_IDS.some(level => level === value.level)))) {
       throw new Error('Saved map data cannot be read. It has been kept unchanged.');
@@ -288,7 +291,7 @@ function requireReadableMapStorage() {
 
 /** An omitted scope includes disabled packs. Standalone games and personal records survive both resets. */
 export function restartWorld(scope?: MapScope) {
-  requireReadableMapStorage();
+  requireReadableMapStorage(scope?.region);
   const games = longGames();
   const includes = (id: string) => !scope || scope.places.includes(id);
   if (worldPlaces().some(includes)) nextMap(scope?.region);
@@ -410,7 +413,7 @@ export type RegionSave = ReturnType<typeof mapHistory> & { games: Record<string,
 
 /** Replace just this region. Keep the original strings for rollback, including best scores. */
 export function replaceRegion({ places, region }: MapScope, next: RegionSave) {
-  requireReadableMapStorage();
+  requireReadableMapStorage(region);
   const before = [LONG_KEY, WORLD_KEY].map(key => localStorage.getItem(key));
   const games = longGames();
   const outside = worldPlaces().some(id => !places.includes(id));
