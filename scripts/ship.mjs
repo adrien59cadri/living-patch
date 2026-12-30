@@ -1,7 +1,8 @@
-// `npm run ship -- <pull request>`, for the reviewer: waits for the checks, merges the very commit that passed, and brings this branch up to date.
+// `npm run ship -- <pull request>`, for Laptop and Claude Cloud: needs another agent's review, waits for the checks, merges the very commit that passed, and brings this branch up to date.
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { setTimeout as sleep } from 'node:timers/promises';
+import { reviewProblem } from './agents.mjs';
 
 const REPO = 'repos/adrien59cadri/living-patch';
 const EVERY_SECONDS = 15;
@@ -21,8 +22,12 @@ const api = (...args) => JSON.parse(read('gh', ['api', ...args]));
 
 async function main(number) {
   if (!/^\d+$/.test(number ?? '')) throw new Error('Use: npm run ship -- <pull request>');
-  const { head: { sha }, draft, state } = api(`${REPO}/pulls/${number}`);
+  const pull = api(`${REPO}/pulls/${number}`);
+  const { head: { sha }, draft, state } = pull;
   if (draft || state !== 'open') throw new Error(`#${number} is ${draft ? 'a draft' : state}`);
+  const files = api(`${REPO}/pulls/${number}/files?per_page=100`).map(f => f.filename);
+  const problem = reviewProblem(pull, api(`${REPO}/issues/${number}/comments?per_page=100`), files.length < 100 ? files : ['many']);
+  if (problem) throw new Error(problem);
   const end = Date.now() + MOST_MINUTES * 60_000;
   for (;;) {
     const verdict = verdictOf(api(`${REPO}/commits/${sha}/check-runs?per_page=100`).check_runs);
