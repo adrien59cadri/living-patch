@@ -61,10 +61,6 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
 | 62 | [Smaller screens](#62-smaller-screens) | Repo | Small | 2 | Open |
 | 127 | [Build the goals for daily patches](#127-build-the-goals-for-daily-patches) | Game | Small | 2 | Open |
-| 177 | [Put the modes first in How to play](#177-put-the-modes-first-in-how-to-play) | App | Small | 2 | Open |
-| 178 | [Guard the action pricing boundary](#178-guard-the-action-pricing-boundary) | Repo | Small | 2 | Open |
-| 179 | [Inspect unused-code findings](#179-inspect-unused-code-findings) | Repo | Small | 2 | Open |
-| 180 | [Separate archive inputs from the game screen](#180-separate-archive-inputs-from-the-game-screen) | App | Small | 2 | After 62 |
 | 181 | [Unexport the internal world places helper](#181-unexport-the-internal-world-places-helper) | Repo | Small | 2 | Open |
 | 142 | [Soil that recovers](#142-soil-that-recovers) | Script, then rules | Medium | 3 | Open |
 | 182 | [Validate the field soil trial](#182-validate-the-field-soil-trial) | Script, design | Medium | 3 | Open |
@@ -199,30 +195,6 @@ The reviewer suggests 1 first, with more places than one needs to finish. See [m
 - Move code, do not redesign. Same words, same order, same keyboard steps
 
 **Done when** no function in the file is over 120 lines, unit and browser tests pass unchanged, and pictures at 360 px before and after are the same.
-
-## 177. Put the modes first in How to play
-
-The [audit](audit.md) found that trial details obscure the choice of modes. Lead with the short Campaign, Skirmish and Archive descriptions, and keep the longer trial instructions in clearly optional sections. Preserve the rules and links.
-
-**Done when** a reader can find each mode and the optional trial instructions at 360 px, with a browser test for their order and links.
-
-## 178. Guard the action pricing boundary
-
-The [audit](audit.md) found a cycle between actions and prices that has since been removed. Add a focused automated check that prevents this runtime dependency cycle from returning, without changing prices or game rules.
-
-**Done when** the check passes on the current imports and fails on a representative cycle.
-
-## 179. Inspect unused-code findings
-
-The [audit](audit.md) could not run the installed unused-code check. Run `npm run check:unused` with the project dependencies installed, investigate its findings against actual entry points and tests, and report false positives and candidates separately. Do not remove code on the tool's report alone.
-
-**Done when** the findings and evidence are recorded, with separate small tasks for any safe removal.
-
-## 180. Separate archive inputs from the game screen
-
-The [inventory](implementation.md#archive-boundaries) identifies world state read inside the shared game screen. After task 62, move those archive inputs behind the existing page boundary without changing the screen, replay, storage or game rules. Do not remove the archive before task 164.
-
-**Done when** campaign and single-patch games retain their existing behavior, and tests cover archive inputs and saved games.
 
 ## 181. Unexport the internal world places helper
 
