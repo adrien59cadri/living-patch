@@ -1,6 +1,6 @@
 # What the old patches are good for
 
-Design for [task 163](tasks.md#163-what-each-old-patch-is-good-for), not a change to the game. Start with **Pennypack Creek**, then choose the next map. The generated list requested in task 174 does not exist yet; this inventory uses the ten non-campaign deck IDs in the source packs and the named planned nodes. Reconcile it with that generated list when available. Named ideas have no ID in the pack; do not make one up here.
+Design for [task 163](tasks-done.md), not a change to the game. Start with **Pennypack Creek**, then choose the next map. The generated list requested in task 174 does not exist yet; this inventory uses the ten non-campaign deck IDs in the source packs and the named planned nodes. Reconcile it with that generated list when available. Named ideas have no ID in the pack; do not make one up here.
 
 The [balance review](balance-review.md) tested nine patches on rules 26, 24 deals each, 90 turns, using a simple scripted player, not people. The reef was read, not simulated. The [player's three longer games](late-game.md) showed empty card rows and continued legal jobs after the last observations; they do not prove every later turn is empty. Results below are historical: some goals have since changed. A number of 0/24 means this bot failed, not that a person cannot win.
 
