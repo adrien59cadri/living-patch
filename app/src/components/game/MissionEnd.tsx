@@ -3,7 +3,9 @@ import { effectsOf } from '../../lib/campaign';
 import { goalsNow } from '../../lib/chapters';
 import { eventEffect } from '../../lib/events';
 import type { Board, GameState } from '../../lib/board';
+import type { Timeline } from '../../lib/timeline';
 import type { Campaign, CampaignStep } from '../../types';
+import { StoryMissionSummary } from './StoryMissionSummary';
 
 interface Props {
   campaign: Campaign;
@@ -16,13 +18,15 @@ interface Props {
   /** The player moves on without having met every goal */
   isLeft?: boolean;
   story?: boolean;
+  line?: Timeline;
 }
 
 /** The end of a mission, with the decision for the valley that comes after it */
-export function MissionEnd({ campaign, step, board, state, turns, nameOfPlace, onNext, isLeft = false, story = false }: Props) {
+export function MissionEnd({ campaign, step, board, state, turns, nameOfPlace, onNext, isLeft = false, story = false, line }: Props) {
   const heading = useRef<HTMLHeadingElement>(null);
   const [choice, setChoice] = useState<string | null>(null);
   useEffect(() => heading.current?.focus({ preventScroll: true }), []);
+  if (story && !line) throw new Error('The story mission summary needs its replay.');
   const animals = state.patch.filter(id => board.needs.has(id)).length;
   return (
     <section aria-label="End of the mission" className="space-y-3 rounded-xl border border-emerald-700 bg-white p-4 text-sm text-stone-800">
@@ -30,7 +34,8 @@ export function MissionEnd({ campaign, step, board, state, turns, nameOfPlace, o
         <h2 ref={heading} tabIndex={-1} className="text-xl font-bold text-stone-900 outline-none"><span aria-hidden="true">{step.icon}</span> {isLeft ? 'Moving on from' : 'Mission complete:'} {step.name}</h2>
         <p className="mt-1">{isLeft ? 'Not everything worked out, as in real restoration. The land stays as it is until you come back.' : step.after}</p>
       </div>
-      <ul>{goalsNow(board, state).map(goal => <li key={goal.text}>{goal.met ? <span role="img" aria-label="Met" className="text-emerald-700">☑</span> : <span role="img" aria-label="Not met">☐</span>} {goal.text}</li>)}</ul>
+      {!story && <ul>{goalsNow(board, state).map(goal => <li key={goal.text}>{goal.met ? <span role="img" aria-label="Met" className="text-emerald-700">☑</span> : <span role="img" aria-label="Not met">☐</span>} {goal.text}</li>)}</ul>}
+      {story && line && <StoryMissionSummary board={board} line={line} />}
       <p>{state.patch.length} species live here now, {animals} of them animals. It took you {turns} turn{turns === 1 ? '' : 's'}.</p>
       {step.choice && (
         <fieldset>
