@@ -158,3 +158,5 @@ Keep new interactions sourced and check existing records before adding species. 
 Compare sourced light, soil and moisture requirements before extending the planting guide to gardens. Evaluate how standing dead wood, leaf litter and competing land uses could change establishment. The [land plan](archive/land-plan.md) records the earlier proposals. Check for an effect on planning relative to random play.
 
 Before allowing direct transplants between patches, research viable source populations and collection limits. Investigate seed banks after drainage or dam failure, including which seeds remain viable. Test whether receiving patches benefit too much from existing neighbors before expanding bidirectional help.
+
+Ideas not yet turned into tasks: [walk notes of 30 December 2026](notes/2026-12-30-walk.md).

@@ -27,23 +27,29 @@ Self-contained work that any agent or person can take. The shared rules are in [
 
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
-| 155 | [A thicket loses its meadow life](#155-a-thicket-loses-its-meadow-life) | Script, then rules | Medium | 1 | Open |
 | 139 | [Known, accessible, paid](#139-known-accessible-paid) | Rules | Medium | 1 | Open |
-| 158 | [The frame of the campaign](#158-the-frame-of-the-campaign) | App, data | Medium | 1 | Open |
-| 159 | [Campaign patch 1: the creek](#159-campaign-patch-1-the-creek) | Data, rules | Medium | 1 | After 139, 158 and 167 |
 | 167 | [Pressures of each patch](#167-pressures-of-each-patch) | Rules | Small | 1 | Open |
+| 159 | [Campaign patch 1: the creek](#159-campaign-patch-1-the-creek) | Data, rules | Medium | 1 | After 139, 158 and 167 |
+| 155 | [A thicket loses its meadow life](#155-a-thicket-loses-its-meadow-life) | Script, then rules | Medium | 1 | Open |
+| 158 | [The frame of the campaign](#158-the-frame-of-the-campaign) | App, data | Medium | 1 | Open |
 | 160 | [A dry creek that becomes a pond](#160-a-dry-creek-that-becomes-a-pond) | Script | Medium | 1 | Open |
 | 169 | [Build the dry creek's land](#169-build-the-dry-creeks-land) | Rules | Large | 1 | After 160 |
 | 161 | [Campaign patch 2: the dry creek](#161-campaign-patch-2-the-dry-creek) | Data, game | Medium | 1 | After 159 and 169 |
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | After 161 |
 | 166 | [The end of a mission](#166-the-end-of-a-mission) | App | Medium | 1 | After 159 |
 | 168 | [Balance the first campaign map](#168-balance-the-first-campaign-map) | Script, then numbers | Medium | 1 | After 161 |
+| 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
+| 172 | [New players start in the campaign](#172-new-players-start-in-the-campaign) | App | Small | 1 | After 161 |
+| 173 | [What keeps a meadow open](#173-what-keeps-a-meadow-open) | Research | Small | 1 | Open |
 | 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | 2 | After 161 |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Waits for the player |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
 | 62 | [Smaller screens](#62-smaller-screens) | Repo | Small | 2 | Open |
 | 127 | [Build the goals for daily patches](#127-build-the-goals-for-daily-patches) | Game | Small | 2 | Open |
 | 163 | [What each old patch is good for](#163-what-each-old-patch-is-good-for) | Design | Medium | 2 | Open |
+| 174 | [A box of pieces for new maps](#174-a-box-of-pieces-for-new-maps) | Script | Medium | 2 | Open |
+| 175 | [Keep a game that cannot be replayed](#175-keep-a-game-that-cannot-be-replayed) | App | Medium | 2 | Open |
+| 176 | [Words that match the game](#176-words-that-match-the-game) | Text | Small | 2 | Open |
 | 165 | [Tools in the encyclopedia](#165-tools-in-the-encyclopedia) | App | Medium | 2 | Open |
 | 142 | [Soil that recovers](#142-soil-that-recovers) | Script, then rules | Medium | 3 | Open |
 | 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 3 | After 161 |
@@ -105,6 +111,7 @@ A task that turns out to need a change to the rules of the game or a new `LONG_R
 - **Water** ([plan](water-plan.md)): the overflow pond waits, because in the plan's test it cost about as many ponds as it saved
 - **Ideas kept from the old plans** stay in the roadmap. None becomes a task yet
 - **One fresh start, only once.** Games begun before rules 24 were dropped in [#197](https://github.com/adrien59cadri/living-patch/pull/197). From now on every rule that a saved game began with stays supported, as before. Only the player can ask for another reset. No agent proposes one as part of a task
+- **The campaign may break its own saves while it is in development.** (Player, December 2026.) Publish the technology tree as it is and change it later. A change to the tree or to campaign rules needs no old version: give the campaign save its own number, and when it no longer matches, say that the campaign has changed and start it over. Skirmish, the daily puzzle and the archive keep their saves
 - **Late in a game**: no shared work budget. It would have mattered in 4 of 268 turns. Measure again once the water box is in, then look at one [great work](late-game.md)
 - **One system.** A new place is a patch of the campaign or of Skirmish, with its own species, land and actions, played like every other patch. No more separate small games
 - **No new places on the old world map.** The Élorn valley stays in development until the player has played it
@@ -327,13 +334,13 @@ So few species stand out, and they are the right ones. Only about a third of the
 
 **Since the new direction**: also needed by the campaign: its second patch starts as a thicket.
 
-From the player: a meadow that is not mowed grows into a thicket on its own, until it is crowded with native meadow plants. In a thicket, the thicket kills the plants that make the meadow, and as the plants go, the other species go on their own.
+From the player: a meadow that is not mowed grows into a thicket on its own. One crowded with native meadow plants is replaced more slowly, to be checked by research. A meadow is meant to depend on grazing animals, such as bison ([task 173](#173-what-keeps-a-meadow-open)). In a thicket, the thicket kills the plants that make the meadow, and as the plants go, the other species go on their own.
 
 A thicket in a meadow is dealt with by mowing, and cutting is the same thing. Pulling it out is another way, but not one that can be managed at the size of a meadow, so add no pulling of thicket.
 
 So no animal is removed by rule. Only meadow plants die, a few at a time, with a warning, and the food web does the rest. Today they all stay for 4 turns and go at once in young woods.
 
-**First a trial, no game changes**, with 24 Meadow deals. Start with one kind of plant dying each turn in a thicket, and compare two. Try the player who mows, one who mows two turns too late, and one who stops. Say which plants go next turn; mowing back stops it. Also try how many native meadow plants count as crowded, so that no thicket grows. Look for a source for that; without one, it is a game choice. Say how this fits the steps of `WOOD_RULES`, which are slower.
+**First a trial, no game changes**, with 24 Meadow deals. Start with one kind of plant dying each turn in a thicket, and compare two. Try the player who mows, one who mows two turns too late, and one who stops. Say which plants go next turn; mowing back stops it. Also try how many native meadow plants count as crowded, and how much more slowly the thicket then comes. It still comes. Look for a source for that; without one, it is a game choice. Say how this fits the steps of `WOOD_RULES`, which are slower.
 
 **Then build** what the trial supports, behind the next free rules number.
 
@@ -593,7 +600,7 @@ From the player: a technique works in a patch when it is **known**, **accessible
 
 One pull request each:
 1. **One list.** Give each action in `actions.ts` what it needs first. For the campaign: weeding, a one-off hunt and mowing need volunteers, automatic weeding needs weeding, a yearly hunt needs a one-off hunt. A deck of the campaign names the tools that it has. All other tools do not exist there, not even as locked ones. Every other game stays as it is
-2. **Saved with a new campaign game**: what is known when it begins, so that it plays back the same. Older games know everything they could do, and Skirmish knows everything
+2. **Saved with a new campaign game**: what is known when it begins, so that it plays back the same. Keep it simple: the campaign save gets its own number, and a save with an older number starts over, with a message. Older games know everything they could do. What a new Skirmish game may use is [task 171](#171-skirmish-uses-what-the-campaign-unlocked): build nothing for Skirmish here
 
 A locked tool of the tree says what it needs, such as "Invite volunteers first". A tool left out of a patch on purpose, such as the yearly hunt in the second one, says why.
 
@@ -663,7 +670,7 @@ Texts for the five beats, in English and French, from the drafts in the [design]
 
 ## 163. What each old patch is good for
 
-**No code.** One row for each place of the old world, by its ID: what it teaches, what [measurements](balance-review.md) and players found wrong, what must be mapped or linked anew, and where it fits: a campaign map, Skirmish, both, or neither. Say what each reuse does to old saves. A new start or new species for an ID changes its deals, so a copy with its own ID is safer.
+Start from the list of [task 174](#174-a-box-of-pieces-for-new-maps). **No code.** One row for each place of the old world, by its ID: what it teaches, what [measurements](balance-review.md) and players found wrong, what must be mapped or linked anew, and where it fits: a campaign map, Skirmish, both, or neither. Say what each reuse does to old saves. A new start or new species for an ID changes its deals, so a copy with its own ID is safer.
 
 Look at Pennypack Creek first: which part could be one campaign map, with real water links and three to five patches?
 
@@ -721,3 +728,57 @@ Build the setting that the trial of [task 160](#160-a-dry-creek-that-becomes-a-p
 If the trial found no setting, stop and ask in the pull request.
 
 **Done when** tests cover each change of state in both directions, a replay gives the same game, `npm run parity` passes, and the design and `docs/simulation.md` say it.
+
+## 171. Skirmish uses what the campaign unlocked
+
+From the player: technology is earned in the campaign. What it has not unlocked can't be used in Skirmish, even where Skirmish offers it.
+
+**Waits for two answers:** does this hold for the daily puzzle, and what about tools that the campaign does not have yet, such as ponds or a nursery?
+
+- A new Skirmish game saves what was unlocked when it began, so that it plays back the same. Games begun before keep what they had
+- A locked tool says where to learn it
+
+**Done when** tests cover a new game with nothing, something and everything unlocked, older games play back the same (`npm run parity`), and the design and How to play say it.
+
+## 172. New players start in the campaign
+
+From the player: the campaign is the tutorial. Once the first map can be played, a new player starts there, not in the daily puzzle. Skirmish and the daily puzzle stay in the menu. The guide of today says that it is for Skirmish.
+
+**Done when** browser tests at 360 px cover a new player and a returning one, old links open as before, and How to play says it.
+
+## 173. What keeps a meadow open
+
+From the player: a meadow is meant to depend on grazing animals, such as bison. Later, such animals may keep it open in the game, unlike deer, which overgraze it. Research only.
+
+- Which grazing animals keep meadows open, which of them lived around our places, and which are used today
+- How many is enough, and when they overgraze too
+- Whether dense native meadow plants slow shrubs and trees from taking over
+
+**Done when** each answer has a checked source in the [research notes](knowledge/README.md), or says that none was found. Use [project research](../.claude/skills/project-research/SKILL.md).
+
+## 174. A box of pieces for new maps
+
+From the player: document the actions and the IDs properly, so that new maps can be put together from them like pieces of a puzzle. The plans for places are documented already: keep them. The species don't change, so don't copy the catalogue.
+
+A script writes `docs/pieces.md` from the data and code, never by hand:
+- **Actions:** each with its ID, what it does, what it needs first, its price and where it can be used
+- **Places:** every place and planned place with its ID, map, land, actions, links to other places, and a link to its plan or sheet if there is one
+- **Species:** only the IDs that each place uses, with a pointer to the catalogue
+
+Say which command writes it, and let a check fail when it is out of date. Add no new facts and remove no plan.
+
+**Done when** the page lists every deck, planned place and action, a test finds none missing, and `npm run check` passes. It links from [the story campaign](story-campaign.md).
+
+## 175. Keep a game that cannot be replayed
+
+From the [audit](audit.md), finding 1: when a saved game no longer replays, the screen shows a new one, and the next move saves over it.
+
+Keep the old save, say what happened, and ask before starting over. The campaign may then start over, as [decided](#tasks-to-pick-up).
+
+**Done when** tests cover a save that replays and one that does not in the daily puzzle, the long game and the world, and nothing is overwritten without a yes.
+
+## 176. Words that match the game
+
+From the [audit](audit.md), findings 5, 6 and 9. The first guide says that it is about Skirmish. How to play explains the ways to play first, and trials after. Pages that say something is not built, when it is, say what is true.
+
+**Done when** browser tests pass at 360 px and `npm run check` passes. No rule changes.
