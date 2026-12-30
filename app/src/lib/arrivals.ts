@@ -1,5 +1,6 @@
 /** Who can come by itself, from where, and what the others still wait for. */
 import type { Board, GameState, Lack } from './board';
+import { dryTrees } from './dryCreek';
 import { hasGround, isAtHome, mostOf, nameOf, wayOf } from './ground';
 import { blockerOf, missingFor, nearbyOf, unmetNeeds } from './needs';
 import { COMES_AT, COMES_AT_AWAY, COME_AT_ONCE, NEARBY, NEW_ANIMALS, NEW_PLANTS } from './numbers';
@@ -18,6 +19,9 @@ export const hasMoreNearby = (board: Board, state: Pick<GameState, 'deck'>): boo
 export const canMoreCome = (board: Board, state: GameState): boolean =>
   state.deck.some(id => board.needs.has(id) && !['need', 'ground'].includes(lackOf(board, state, id)?.kind ?? ''));
 export function lackOf(board: Board, state: GameState, id: string): Lack | null {
+  if (board.dryCreek && board.speciesById.get(id)?.builds_dams && dryTrees(board, state) < 3) {
+    return { kind: 'bank_trees', have: dryTrees(board, state) };
+  }
   const blocker = blockerOf(board, state, id);
   if (blocker) return { kind: 'invader', id: blocker.species.id };
   if (!hasGround(board, state, id)) return { kind: 'ground' };

@@ -83,7 +83,7 @@ export const ACTIONS: Record<ActionId, Action> = {
     cost: DAM_COST, from: 2,
   },
   drain: { branch: 'water', icon: '💧', name: 'Let some water out', does: 'Lower the outlet by one step until closed.', cost: DRAIN_COST },
-  mow_part: { branch: 'openLand', icon: '🌾', name: 'Mow a third', does: 'Move one step toward open meadow. Shrubs can grow back.', cost: MOW_PART_COST, needs: CAMPAIGN_NEEDS.mow_part },
+  mow_part: { branch: 'openLand', icon: '🌾', name: 'Mow a third', does: board => board.dryCreek ? 'Open one third for a bank tree. It closes after four turns if left unplanted.' : 'Move one step toward open meadow. Shrubs can grow back.', cost: MOW_PART_COST, needs: CAMPAIGN_NEEDS.mow_part },
   mow: { branch: 'openLand', icon: '🚜', name: 'Mow all of it', does: 'Opens the whole field again, but insects and what nests in the grass lose half.', cost: MOW_COST },
   mow_plan: { branch: 'openLand', icon: '📅', name: 'A third each year', does: 'The field stays open from now on.', cost: MOW_PLAN_COST, from: 2, isDone: s => !!s.long?.hasMowing },
   girdle: { branch: 'openLand', icon: '🪾', name: 'Kill a tree, leave it standing', does: `Lets light in after ${GIRDLED_FALLS_AFTER} turns, and the dead wood has holes for birds.`, cost: GIRDLE_COST },

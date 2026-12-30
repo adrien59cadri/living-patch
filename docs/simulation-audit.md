@@ -2,6 +2,24 @@
 
 See [how the simulation works](simulation.md) for the turn sequence. These are observations from scripted players and small controlled experiments, not player feedback. Each audit states its own rules and baseline.
 
+## Dry creek campaign trial (tasks 169 and 161, December 2026)
+
+**Expectation:** the real campaign board can be finished by the care policy, while planting alone cannot. On the same 48 usual-difficulty seeds `long-dry1~dry_thicket` through `long-dry48~dry_thicket`, base pack, Let them come, rules 33 and an 80-turn limit, the expectation held:
+
+| Policy | Wins | Opened three thirds | Three thriving trees | Four beavers | Marsh | Median winning turn |
+|---|---:|---:|---:|---:|---:|---:|
+| Care, basic | 31/48 | 48/48 | 46/48 | 46/48 | 45/48 | 46 |
+| Care, extra volunteers and search | 25/48 | 48/48 | 47/48 | 46/48 | 46/48 | 44 |
+| Plant only | 0/48 | 0/48 | 0/48 | 0/48 | 0/48 | — |
+
+Both controls use the same starting deals as their care policy, with no missing pairs. The plant-only bot cannot mow an opening, so its failure is partly by construction. The care bot pulls weeds, uses up to one hunt, fences, mows, plants, trains a crew and advances beats; the extra policy also invites a second volunteer and searches for water-dependent life. Four water-dependent kinds were reached in 31/48 basic, 25/48 extra and 0/48 plant-only runs. The difference between policies is not evidence that extra volunteers alone caused it: the policy also changes searching and action order. This is one scripted strategy, not player feedback. Neither policy meets task 168's 46/48 target, and the trial does not cover both patches, all difficulties or individual tools.
+
+The [script](../app/sim/audit/storyDryCreek.ts) uses the campaign deck and ordinary replayable moves with the rules-33 implementation, including actual rose targets, flooding and tree loss. It was run on the task-169 branch based on `cc0e9d6`, with the uncommitted rules-33 changes; the basic and extra runs took 3.94 and 3.41 seconds respectively, with other work running. Reproduce with `REAL=1 POLICY=basic npx tsx app/sim/audit/storyDryCreek.ts` and again with `POLICY=extra`. For a representative extra-policy run, `long-dry2~dry_thicket` opens all thirds on turn 14, reaches thriving trees on turn 27 and four beavers on turn 29, and finishes on turn 44. Its replay code is:
+
+```text
+story_dry_creek/wild/long-dry2~dry_thicket/33/evf201e2p0a1elecea0seselsesa3f235e2la3f232ep1elega0a3esevselsesesesa1f177ep2a1a1f226e3te2ge7sa0f198esesesa0a1esesa1f177ep4a1a1e5//kfirst_stream+volunteer,pull,crew,cull,hunt
+```
+
 ## Soil recovery proxy trial (task 142, December 2026)
 
 **Expectation:** at least one soil model would finish chapter four on 12/24 field deals, with its chapter-four median later than the Meadow. Both tested models met this threshold. This is a bot result, not player feedback, and does not establish a real soil recovery rate.
