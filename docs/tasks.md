@@ -32,10 +32,10 @@ The reviewer sets the priority. When a map is finished, the tasks of the next on
 | 148 | [Choose what the Meadow becomes](#148-choose-what-the-meadow-becomes) | Game | Medium | 2 | After 151 |
 | 149 | [The wood on screen, then switch it on](#149-the-wood-on-screen-then-switch-it-on) | Game | Medium | 2 | After 148 |
 | 150 | [Map labels hidden at 360 px](#150-map-labels-hidden-at-360-px) | App | Small | 2 | Open |
+| 152 | [Where the fish ladder goes](#152-where-the-fish-ladder-goes) | Design | Small | 2 | Open |
 | 83 | [Species that move to a neighbor, with a limit](#83-species-that-move-to-a-neighbor-with-a-limit) | Script, then game | Medium | 2 | After 149 |
 | 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | 2 | Open |
-| 145 | [The fish way to Tinicum](#145-the-fish-way-to-tinicum) | Rules, then game | Small | 2 | Open |
-| 128 | [Build places that need a neighbor](#128-build-places-that-need-a-neighbor) | Game | Medium | 2 | After 145 |
+| 128 | [Build places that need a neighbor](#128-build-places-that-need-a-neighbor) | Game | Medium | 2 | Open |
 | 142 | [Soil that recovers](#142-soil-that-recovers) | Script, then rules | Medium | 2 | Open |
 | 109 | [One waterfront for the Delaware](#109-one-waterfront-for-the-delaware) | Research | Small | 2 | Open |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Open |
@@ -339,6 +339,12 @@ On the world map at 360 px, the badges on the lines cover place names and their 
 
 **Done when** every name and state can be read at 360 px, with a picture in the pull request.
 
+## 152. Where the fish ladder goes
+
+Since rules 26 ([#332](https://github.com/adrien59cadri/living-patch/pull/332)) new games offer a fish ladder nowhere, as the only barrier with one was the fictional way to Tinicum. The fish ladder was the player's idea. Find a real barrier with a ladder, or one where a ladder was weighed, on a creek of a playable place, with its source.
+
+**Done when** two options and a recommendation are recorded for the player. Build nothing before the answer.
+
 ## 83. Species that move to a neighbor, with a limit
 
 **Goal.** From the player: species that leave a changing land may move next door, but one rich place in the middle must not fill the whole map for free.
@@ -387,7 +393,7 @@ Find a real lawn or playing field near Philadelphia that was changed, with the w
 
 ## 128. Build places that need a neighbor
 
-Build what the [trial](simulation-audit.md#places-that-need-a-neighbor) supports, for new games on the map: Tinicum Marsh first, which stops after chapter 3 until the old mill dams on Darby Creek are open ([task 145](#145-the-fish-way-to-tinicum) moves them there). Lower Pennypack waits for eels only once its mouth is out of development. What arrives is a move in the saved game, so that it replays the same. The game says once what is missing, and the box on the map keeps it.
+Build what the [trial](simulation-audit.md#places-that-need-a-neighbor) supports, for new games on the map: Tinicum Marsh first, which stops after chapter 3 until the old mill dams on Darby Creek are open ([task 145](https://github.com/adrien59cadri/living-patch/pull/332) moves them there). Lower Pennypack waits for eels only once its mouth is out of development. What arrives is a move in the saved game, so that it replays the same. The game says once what is missing, and the box on the map keeps it.
 
 **Done when** a test proves that every order of play can finish the map, and single patches and old games never wait.
 
@@ -576,13 +582,3 @@ From the player: volunteers can rise one level in each chapter, and **each level
 **Goal.** [What restoration teams can do](knowledge/restoration-work.md) still lacks a third way to hold a bank, to remove weeds and to let fish pass, and most local prices, permits and upkeep. Look for these, first near Philadelphia. Write "not found" where nothing turns up, and invent no step of the [learning tree](learning-tree.md) meanwhile.
 
 **Done when** each of the three jobs has a third sourced way, or the page says where was looked.
-
-## 145. The fish way to Tinicum
-
-Opening a dam on Pennypack Creek sends fish to Tinicum in the game. In reality these are two creeks, each with its own mouth on the Delaware ([plan](knowledge/fish-passage.md)).
-
-- New games no longer offer that fish way. The birds' way stays
-- In its place: the old mill dams on Darby Creek, above the marsh. Say what taking them out does for the creek above, and what it does for the marsh only if a source says so
-- Behind a new rules version. Games and map codes that opened the old way keep it
-
-**Done when** old games and codes play back the same, and every order of play can still finish the map.
