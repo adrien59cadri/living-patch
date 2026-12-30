@@ -146,6 +146,33 @@ for (const [mode, path, slot] of [
     await expect(page.getByRole('button', { name: 'End turn' })).toBeVisible();
     expect(await page.evaluate(key => localStorage.getItem(`${key}-recovery-1`), key)).toBe(original);
   });
+
+  test(`${mode} resumes a rules 24 game after an additional turn`, async ({ page }) => {
+    await page.route('**/*', route => {
+      const request = route.request();
+      if (request.resourceType() === 'image' && !['localhost', '127.0.0.1'].includes(new URL(request.url()).hostname)) {
+        return route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg"/>' });
+      }
+      return route.continue();
+    });
+    const key = 'living-patch-game-long-v1';
+    await page.goto('/#/');
+    const original = await page.evaluate(({ key, slot }) => {
+      localStorage.setItem('living-patch-game-world-v1', JSON.stringify({ freshStart: true }));
+      const saved = JSON.stringify({ [slot]: { game: { seed: 'long-recovery', rules: 24, moves: [{ type: 'end' }] } } });
+      localStorage.setItem(key, saved);
+      return saved;
+    }, { key, slot });
+    await page.goto(path);
+    await expect(page.getByRole('button', { name: 'Undo' })).toBeVisible();
+    expect(await page.evaluate(key => localStorage.getItem(key), key)).toBe(original);
+    await page.getByRole('button', { name: 'End turn' }).click();
+    const saved = await page.evaluate(key => localStorage.getItem(key), key);
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Undo' })).toBeVisible();
+    expect(await page.evaluate(key => localStorage.getItem(key), key)).toBe(saved);
+    expect(JSON.parse(saved!)[slot].game).toMatchObject({ rules: 24, seed: 'long-recovery', moves: [{ type: 'end' }, { type: 'end' }] });
+  });
 }
 
 test('every move can be taken back and made again', async ({ page }) => {

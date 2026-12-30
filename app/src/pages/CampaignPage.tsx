@@ -4,6 +4,7 @@ import { ACTION_STYLE } from '../components/game/actionStyle';
 import { Game } from '../components/game/Game';
 import { Crumbs } from '../components/game/Crumbs';
 import type { Shelf } from '../components/game/Game';
+import { archiveWorld } from './archiveWorld';
 import { MissionEnd } from '../components/game/MissionEnd';
 import { StoryMap } from '../components/game/StoryMap';
 import { useDataset } from '../hooks/useDataset';
@@ -129,8 +130,8 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
           shelf={shelf}
           place={step.place}
           mode="wild"
+          world={story ? undefined : () => archiveWorld(step.place, [])}
           mission={{
-            story,
             from: save.from,
             isDone: state => isStepDone(step, state),
             end: state => <MissionEnd campaign={campaign} step={step} state={state} board={board} turns={turnsNow()} nameOfPlace={nameOfPlace} onNext={finish} story={story} />,

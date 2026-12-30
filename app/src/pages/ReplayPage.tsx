@@ -4,6 +4,7 @@ import { useDataset } from '../hooks/useDataset';
 import { replayGame } from '../lib/replayGame';
 import { Game } from '../components/game/Game';
 import type { Shelf } from '../components/game/Game';
+import { archiveWorld } from './archiveWorld';
 
 const sandbox: Shelf = { read: () => [], save: () => {}, best: () => 0, saveBest: () => 0 };
 
@@ -35,7 +36,7 @@ export default function ReplayPage() {
           <strong>{[...data.decks, ...data.storyDecks].find(d => d.id === replay.code.place)?.name}</strong> · Sandbox. Go on from any move. Nothing here is saved.
         </p>
         <Game key={input} board={replay.board} place={replay.code.place} mode={replay.code.mode}
-          goal={replay.goal} shelf={sandbox} replay={replay.line} />
+          goal={replay.goal} shelf={sandbox} replay={replay.line} world={() => archiveWorld(replay.code.place, [])} />
       </>}
     </div>
   );
