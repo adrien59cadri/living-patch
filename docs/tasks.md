@@ -27,10 +27,9 @@ The reviewer sets the priority. When a map is finished, the tasks of the next on
 
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
-| 147 | [Plants go by their light](#147-plants-go-by-their-light) | Rules | Small | 2 | Open |
-| 151 | [Give the field the wood's species](#151-give-the-field-the-woods-species) | Game | Medium | 2 | After 147 |
-| 148 | [Choose what the Meadow becomes](#148-choose-what-the-meadow-becomes) | Game | Medium | 2 | After 151 |
-| 149 | [The wood on screen, then switch it on](#149-the-wood-on-screen-then-switch-it-on) | Game | Medium | 2 | After 148 |
+| 153 | [A meadow is won as a meadow](#153-a-meadow-is-won-as-a-meadow) | Rules | Small | 1 | Open |
+| 148 | [A scenario that grows a wood](#148-a-scenario-that-grows-a-wood) | Game | Medium | 2 | After 153 |
+| 149 | [The wood scenario on screen, then switch it on](#149-the-wood-scenario-on-screen-then-switch-it-on) | Game | Medium | 2 | After 148 |
 | 150 | [Map labels hidden at 360 px](#150-map-labels-hidden-at-360-px) | App | Small | 2 | Open |
 | 152 | [Where the fish ladder goes](#152-where-the-fish-ladder-goes) | Design | Small | 2 | Open |
 | 83 | [Species that move to a neighbor, with a limit](#83-species-that-move-to-a-neighbor-with-a-limit) | Script, then game | Medium | 2 | After 149 |
@@ -86,6 +85,7 @@ A task that turns out to need a change to the rules of the game or a new `LONG_R
 
 **Decided**
 - **On the world map a place is one place.** (Player, December 2026.) It has one land and one starting point. Another condition of a similar place is another patch on the map. Picking a start, and dealing a land by chance, belong to single patches and Practice. The [world plan](world-plan.md) says how to get there
+- **A place is won as what it is.** (Player, December 2026.) Turning into a wood is a bad outcome, unless the scenario is to change the meadow into a wood. The player's words: "that's a scenario choice. The victory criteria should include meadow. If not all land will converge"
 - **Always a choice of two.** (Player, December 2026.) A new map offers two places to begin, and each step opens two more. No fixed order, and no count of games played
 - **Places differ in how they are fixed.** (Player, December 2026.) Fewer near copies. The same volunteers must not be the answer everywhere, and some places cannot be finished without a neighbor
 - **Water** ([plan](water-plan.md)): the overflow pond waits, because in the plan's test it cost about as many ponds as it saved
@@ -309,29 +309,23 @@ So few species stand out, and they are the right ones. Only about a third of the
 
 **Done when** the four cases are measured, each claim about real rivers has a source that was read, and the player has one question to answer with a recommendation.
 
-## 147. Plants go by their light
+## 153. A meadow is won as a meadow
 
-The second slice of [the Meadow's wood](land-plan.md#7-steps-each-merged-alone). Under `WOOD_RULES`, which stays above `LONG_RULES`: in a field that goes on to a wood, plants go by the light they grow in and animals by where they live, at every step. Trees and shrubs keep today's rule. The deal is task 151.
+Today only chapter 2 asks for open land ("turns without a thicket"). Chapters 3 and 4 do not, so a Meadow can be finished as young woods. For new games, behind a new rules version (`WOOD_RULES` moves up by one): chapters 3 and 4 of an old field also need it to stay open, and growing into a wood is shown as a loss. Check what every other place asks at the end, and list any that can be won as another kind of land.
 
-**Done when** tests cover each step for the new rule, and `npm run parity` shows the same games as before.
+**Done when** a test shows that a field grown into young woods cannot finish, saves from rules 24 on play back the same, and the other places are listed with a yes or no.
 
-## 151. Give the field the wood's species
+## 148. A scenario that grows a wood
 
-Still under `WOOD_RULES`. The steps alone are not enough: in the [trial](land-plan.md#3-the-trial), letting the Meadow go ended with 58 species on today's list and 80 with the Backyard wood's species added. Deal both lists, with forest life only from the thicket on, and sort the deal by the same rule of light.
+A separate scenario, chosen before play, whose goal is to turn a meadow into a wood. No choice in the middle of an ordinary Meadow game. Under `WOOD_RULES`: its own goals, and the Backyard wood's species added to its deal only, from the thicket on. It uses the steps of [#331](https://github.com/adrien59cadri/living-patch/pull/331) and [#333](https://github.com/adrien59cadri/living-patch/pull/333).
 
-**Done when** a test shows that no card of the wood alone comes before the thicket, and `npm run parity` shows the same games as before.
+**Done when** the scenario can finish its chapters in a test, and the ordinary Meadow gets the same cards and score as without it.
 
-## 148. Choose what the Meadow becomes
+## 149. The wood scenario on screen, then switch it on
 
-Still under `WOOD_RULES`. At chapter 2 the player chooses to keep it open, let it grow or keep a mix, each with its own goals ([plan](land-plan.md#4-a-choice-not-a-slide)). Species that will leave are named turns ahead. Moving to a neighbor stays with task 83.
+The strip of steps shows before, now and next. On the map the place keeps its name and shows its state. Update the design, How to play and the special features. Run the trial on the real code. Then raise `LONG_RULES` to `WOOD_RULES`.
 
-**Done when** each choice can finish its chapters in a test, and games of today play the same.
-
-## 149. The wood on screen, then switch it on
-
-The strip of steps shows before, now and next. On the map the place keeps its name and shows its state. Update the design, How to play and the special features. Run the trial of the [plan](land-plan.md#3-the-trial) on the real code (24 deals, 60 turns, the three players). Then raise `LONG_RULES` to `WOOD_RULES`.
-
-**Done when** the trial and pictures of the map before and after are in the pull request, all browser tests pass, and saves from rules 24 on play back the same.
+**Done when** the trial and pictures are in the pull request, all browser tests pass, and saves from rules 24 on play back the same.
 
 ## 150. Map labels hidden at 360 px
 

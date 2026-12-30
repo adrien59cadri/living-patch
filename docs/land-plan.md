@@ -2,6 +2,8 @@
 
 December 2026. A plan for [task 52](tasks.md), not built. It replaces the [first land plan](archive/land-plan.md) and uses the names of [types of land](land-types.md). Numbers such as [K98] are in [sources](knowledge/sources.md). Every number of turns is a game rule, not a fact.
 
+**The player's later decision** (December 2026): a place is won as what it is. A meadow that becomes a wood is a loss, unless the scenario is to grow a wood. This replaces the choice at chapter 2 in part 4 ([tasks](tasks.md#153-a-meadow-is-won-as-a-meadow)).
+
 ## In short
 
 - Today, letting the Meadow grow up is a dead end: 32 species at turn 60, against 92 when it is kept open
@@ -146,7 +148,7 @@ The player's idea. An invented Pennypack watershed field after its last crop: a 
 ## 7. Steps, each merged alone
 
 1. **Join the code** (done). One `land.ts` for both ladders, with the steps from the [shared list](land-types.md#where-it-lives). No game changes: `parity.ts` against `main`, fixed games untouched
-2. **The Meadow goes on to a wood** (the fifth step in [#331](https://github.com/adrien59cadri/living-patch/pull/331), then tasks 147 to 149), for new games: steps 4 and 5, one rule for who fits, forest life from the thicket on, goals for each choice
+2. **The Meadow goes on to a wood** (the fifth step in [#331](https://github.com/adrien59cadri/living-patch/pull/331), then tasks 148 and 149), for new games: steps 4 and 5, one rule for who fits, forest life from the thicket on, goals for each choice
 3. **Moving instead of losing** ([task 83](tasks.md#83-species-that-move-to-a-neighbor-with-a-limit)), between places of one map, with the limit of part 4
 4. **Deer hold the wood back**
 5. **The farm field**: species first, then a paper trial of the three ways to begin, then soil, then soil in the other places that people have changed
