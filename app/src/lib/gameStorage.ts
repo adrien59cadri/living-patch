@@ -263,7 +263,7 @@ export function saveLongBest(place: string, wishes: number): number {
 
 /** The shelves with a long game on them that was begun */
 export const startedLong = (): string[] => Object.entries(longGames()).flatMap(([id, entry]) => entry?.game?.moves?.length && playable(entry.game.rules) ? [id] : []);
-export const worldPlaces = () => Object.entries(longGames()).flatMap(([id, entry]) =>
+const worldPlaces = () => Object.entries(longGames()).flatMap(([id, entry]) =>
   id.endsWith('/wild') && playable(entry?.game?.rules) ? [placeOf(id)] : []);
 /** Includes games that cannot be replayed, for replacement warnings. */
 export const storedWorldPlaces = () => Object.keys(longGames()).filter(id => id.endsWith('/wild') && hasStoredLong(id)).map(placeOf);
