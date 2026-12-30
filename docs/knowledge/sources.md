@@ -228,6 +228,13 @@ Grades are explained in the [README](README.md). **Read** says what we based it 
 | K241 | O'Connor and others 2017, [camera-trap arrays](https://pmc.ncbi.nlm.nih.gov/articles/PMC5396891/) | Four Connecticut sites, 40 cameras and four target species; array size and monitoring duration compared | A | Abstract and methods |
 | K242 | Vold and others 2017, [recorders and bird observers](https://pubs.usgs.gov/publication/70194621) | Paired acoustic and observer surveys in Alaska tundra, not Pennsylvania | B | Abstract |
 | K243 | Simons and others 2007, [bird point-count detection](https://pubs.usgs.gov/publication/70030031) | Simulated bird sounds at known positions, with ambient-noise comparisons | B | Abstract |
+| K245 | Pennsylvania DCNR, [Spring Garden Dam project](https://www.pa.gov/agencies/dcnr/newsroom/shapiro-administration-to-begin-spring-garden-dam-removal-at-tyl) | August 2026 announcement, schedule and aims; not a completion report | C | Full page |
+| K246 | Princeton Hydro, [Spring Garden sediment assessment](https://princetonhydro.com/dam-removal-underway-at-tyler-state-park-pennsylvanias-second-largest-dam-removal-reconnects-neshaminy-creek/) | September 2026 construction and assessment account; does not report before-and-after results | C | Full page |
+| K247 | Pennsylvania DCNR, [Neshaminy wildlife](https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks/find-a-park/neshaminy-state-park/wildlife-watching) | Tidal marsh and park description, not a treatment comparison | C | Full page |
+| K248 | Rhoads and Block 2002, [Neshaminy tidal marsh survey](https://repository.upenn.edu/bitstreams/6af15308-cefe-473f-ad8f-18de07cb78db/download) | Botanical observations and management recommendations, not measured outcomes | B | Scanned PDF pp. 1–6 |
+| K249 | Silver Lake Nature Center, [history and nature](https://silverlakenaturecenter.org/about-us/mission-history/) | Account of past disturbance, conservation and habitats; no treatment comparison | C | History and natural sections |
+| K250 | Silver Lake Nature Center, [water monitoring brochure](https://silverlakenaturecenter.org/wp-content/uploads/2015/12/wmbrochure.pdf) | Mill/Otter watershed description and volunteer monitoring; not a Delhaas drainage survey | C | Full PDF |
+| K251 | WHYY, [Spring Garden Dam project](https://whyy.org/articles/spring-garden-dam-removal-bucks-county/) | September 2026 reporting before removal; four dams along the creek without locations | C | Full article |
 
 Wetland ratings of plants (`wetland_rating`) are the National Wetland Plant List's for the Eastern Mountains and Piedmont, read from [USDA PLANTS](https://plants.usda.gov/) in December 2026. 11 plants of the Eastern Pennsylvania guide have none.
 
