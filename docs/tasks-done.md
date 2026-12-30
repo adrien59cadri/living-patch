@@ -2,6 +2,7 @@
 
 Newest first, each with its pull request. Open ones are in [tasks](tasks.md). Numbers are not used again. `npm run task -- done` adds a line.
 
+- 146 When the yearly hunt opens ([#330](https://github.com/adrien59cadri/living-patch/pull/330))
 - 126 Smaller screens: Game ([#328](https://github.com/adrien59cadri/living-patch/pull/328))
 - 61 Tidy the documents ([#321](https://github.com/adrien59cadri/living-patch/pull/321))
 - 138 Learning tree by chapter ([#314](https://github.com/adrien59cadri/living-patch/pull/314))

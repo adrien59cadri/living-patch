@@ -167,8 +167,10 @@ export interface GameState {
   /** Only where the game starts behind a dam: from 0, a meadow, to 3, a pond */
   water?: number;
   store?: Store;
-  /** Only on an old field: how far shrubs and trees have closed in, from 0, open, to 3, young woods */
+  /** Only on an old field: how far shrubs and trees have closed in, from 0, open, to 3, young woods, or 4 with `goesOn` */
   woody?: number;
+  /** True where the field grows past young woods, on to shady woods */
+  goesOn?: boolean;
   /** Only in shady woods: how much light reaches the floor. See light.ts */
   light?: number;
   /** The turn light was last let in */
@@ -293,7 +295,7 @@ export interface Help {
 }
 
 /** What decides how wet the ground is */
-export type Ground = Pick<GameState, 'store' | 'long' | 'water' | 'woody' | 'light'>;
+export type Ground = Pick<GameState, 'store' | 'long' | 'water' | 'woody' | 'goesOn' | 'light'>;
 
 /** What still keeps an animal nearby from coming, or null when it comes at the end of this turn */
 export type Lack = { kind: 'invader'; id: string } | { kind: 'need'; need: Need } | { kind: 'ground' } | { kind: 'food'; have: number; takes: number };

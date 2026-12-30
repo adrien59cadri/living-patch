@@ -8,7 +8,8 @@ import { closesNext, hurtByMowing, leftAt } from '../landSteps';
 import { MOW_PLAN_COST } from '../numbers';
 import { canDo } from '../prices';
 import type { Board, GameState, Move } from '../board';
-import { CLOSES_EVERY, OPEN, THICKET, VOLES_HOLD, YOUNG_WOODS, growthFit } from '../land';
+import { CLOSES_EVERY, OPEN, SHADY_WOODS, THICKET, VOLES_HOLD, WOOD_CLOSES_EVERY, YOUNG_WOODS, growthFit } from '../land';
+import { LONG_RULES, WOOD_RULES } from '../rules';
 
 const { species, symbiosis, decks, speciesById } = buildIndexes([basePack]);
 const deck = decks.find(d => d.id === 'meadow')!;
@@ -33,6 +34,21 @@ describe('the meadow', () => {
     expect(woods.woody).toBe(YOUNG_WOODS);
     expect(woods.patch.filter(id => growthFit(speciesById.get(id)!, YOUNG_WOODS) === 'none')).toEqual([]);
     expect(closesNext(board, woods)).toBeNull();
+  });
+
+  it('goes on to shady woods from rules 26, a step every 8 turns after the thicket', () => {
+    expect(LONG_RULES).toBeLessThan(WOOD_RULES);
+    expect(start.goesOn).toBeUndefined();
+    const later = { ...board, rules: WOOD_RULES };
+    let state: GameState = { ...startGame(later), woody: THICKET, turn: 2 * CLOSES_EVERY };
+    expect(closesNext(later, state)).toBe(2 * WOOD_CLOSES_EVERY);
+    state = { ...state, woody: YOUNG_WOODS, turn: 2 * WOOD_CLOSES_EVERY };
+    expect(closesNext(later, state)).toBe(3 * WOOD_CLOSES_EVERY);
+    for (let i = 0; i < WOOD_CLOSES_EVERY; i++) state = play(later, { ...state, herd: 0, long: { ...state.long!, strikes: 999 } }, { type: 'end' });
+    expect(state.woody).toBe(SHADY_WOODS);
+    expect(state.news.join(' ')).toContain('This is now shady woods.');
+    expect(state.patch.filter(id => growthFit(speciesById.get(id)!, SHADY_WOODS) === 'none')).toEqual([]);
+    expect(closesNext(later, state)).toBeNull();
   });
 
   it('loses life of open land to the trees, and says which', () => {
