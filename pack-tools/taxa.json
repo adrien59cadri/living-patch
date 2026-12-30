@@ -842,8 +842,10 @@
       ],
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Amerikaanse_vogelkers_Prunus_serotina_closeup.jpg/500px-Amerikaanse_vogelkers_Prunus_serotina_closeup.jpg",
-        "author": "Wikimedia Commons",
-        "source_url": "https://en.wikipedia.org/wiki/Prunus_serotina"
+        "author": "Rasbak",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Amerikaanse_vogelkers_Prunus_serotina_closeup.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "conservation_status": "LC"
     },
@@ -928,7 +930,10 @@
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Monarch_Butterfly_Danaus_plexippus_Male_2664px.jpg/960px-Monarch_Butterfly_Danaus_plexippus_Male_2664px.jpg",
         "author": "Photo by and (c)2007 Derek Ramsey (Ram-Man)",
-        "source_url": "https://en.wikipedia.org/wiki/Danaus_plexippus"
+        "source_url": "https://commons.wikimedia.org/wiki/File:Monarch_Butterfly_Danaus_plexippus_Male_2664px.jpg",
+        "license": "GFDL 1.2",
+        "license_url": "https://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
+        "attribution": "© Derek Ramsey / derekramsey.com / GFDL 1.2"
       },
       "conservation_status": "LC"
     },
@@ -7124,7 +7129,10 @@
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Epeoloides_pilosula_f.jpg/960px-Epeoloides_pilosula_f.jpg",
         "author": "The Packer Lab",
-        "source_url": "https://en.wikipedia.org/wiki/Epeoloides_pilosulus"
+        "source_url": "https://commons.wikimedia.org/wiki/File:Epeoloides_pilosula_f.jpg",
+        "license": "Attribution",
+        "license_url": "https://commons.wikimedia.org/wiki/File:Epeoloides_pilosula_f.jpg",
+        "attribution": "The Packer Lab - Bee Tribes of the World"
       }
     },
     {
@@ -7926,7 +7934,10 @@
       ],
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Quercus_robur.jpg/500px-Quercus_robur.jpg",
-        "author": "Wikimedia Commons"
+        "author": "MPF",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Quercus_robur.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "conservation_status": "LC"
     },
@@ -7973,7 +7984,11 @@
       ],
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Chestnuts.jpg/960px-Chestnuts.jpg",
-        "author": "Fir0002"
+        "author": "Fir0002",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Chestnuts.jpg",
+        "license": "GFDL 1.2",
+        "license_url": "https://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
+        "attribution": "Fir0002/Flagstaffotos"
       },
       "conservation_status": "LC"
     },
@@ -10779,8 +10794,9 @@
       ],
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Agkistrodon_contortrix_contortrix_CDC-a.png/960px-Agkistrodon_contortrix_contortrix_CDC-a.png",
-        "author": "Wikimedia Commons",
-        "source_url": "https://en.wikipedia.org/wiki/Eastern_copperhead"
+        "author": "Edward J. Wozniak",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Agkistrodon_contortrix_contortrix_CDC-a.png",
+        "license": "Public domain"
       },
       "conservation_status": "LC"
     },
@@ -12305,8 +12321,10 @@
       ],
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Ummidia_sp.jpg",
-        "author": "Wikimedia Commons",
-        "source_url": "https://en.wikipedia.org/wiki/Ummidia"
+        "author": "LA Dawson",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Ummidia_sp.jpg",
+        "license": "CC BY-SA 2.5",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.5"
       }
     },
     {
@@ -12360,8 +12378,10 @@
       ],
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Latrodectus_mactans_eating.JPG",
-        "author": "Wikimedia Commons",
-        "source_url": "https://en.wikipedia.org/wiki/Latrodectus_mactans"
+        "author": "Patrick Edwin Moran",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Latrodectus_mactans_eating.JPG",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0"
       }
     },
     {
@@ -13034,7 +13054,10 @@
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Coryphistes_ruricola.jpg",
         "author": "fir0002 (flagstaffotos)",
-        "source_url": "https://en.wikipedia.org/wiki/Acrididae"
+        "source_url": "https://commons.wikimedia.org/wiki/File:Coryphistes_ruricola.jpg",
+        "license": "GFDL 1.2",
+        "license_url": "https://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
+        "attribution": "Fir0002/Flagstaffotos"
       }
     },
     {
@@ -13642,7 +13665,10 @@
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Earwig_on_white_background.jpg",
         "author": "fir0002 (flagstaffotos)",
-        "source_url": "https://en.wikipedia.org/wiki/Earwig"
+        "source_url": "https://commons.wikimedia.org/wiki/File:Earwig_on_white_background.jpg",
+        "license": "GFDL 1.2",
+        "license_url": "https://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
+        "attribution": "Fir0002/Flagstaffotos"
       }
     },
     {
@@ -15098,8 +15124,10 @@
       ],
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Hamamelis_virginiana_FlowersLeaves_BotGardBln0906.JPG/960px-Hamamelis_virginiana_FlowersLeaves_BotGardBln0906.JPG",
-        "author": "Wikimedia Commons",
-        "source_url": "https://en.wikipedia.org/wiki/Hamamelis_virginiana"
+        "author": "BotBln",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Hamamelis_virginiana_FlowersLeaves_BotGardBln0906.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "conservation_status": "LC"
     },
@@ -16717,8 +16745,10 @@
       ],
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Alosa_pseudoharengus.jpg",
-        "author": "Wikimedia Commons",
-        "source_url": "https://en.wikipedia.org/wiki/Alewife_(fish)"
+        "author": "Uwe Kils",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Alosa_pseudoharengus.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "conservation_status": "LC"
     },
@@ -16853,7 +16883,10 @@
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/9/99/The_Childrens_Museum_of_Indianapolis_-_Atlantic_blue_crab.jpg",
         "author": "Wendy Kaveney",
-        "source_url": "https://en.wikipedia.org/wiki/Callinectes_sapidus"
+        "source_url": "https://commons.wikimedia.org/wiki/File:The_Childrens_Museum_of_Indianapolis_-_Atlantic_blue_crab.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "attribution": "The Children's Museum of Indianapolis"
       }
     },
     {
@@ -17780,7 +17813,9 @@
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Golden_Alexanders_Zizia_aurea_Flowers_3008px.JPG/500px-Golden_Alexanders_Zizia_aurea_Flowers_3008px.JPG",
         "author": "Derek Ramsey (Ram-Man)",
-        "source_url": "https://en.wikipedia.org/wiki/Zizia_aurea"
+        "source_url": "https://commons.wikimedia.org/wiki/File:Golden_Alexanders_Zizia_aurea_Flowers_3008px.JPG",
+        "license": "GFDL 1.2",
+        "license_url": "https://www.gnu.org/licenses/old-licenses/fdl-1.2.html"
       }
     },
     {
@@ -18701,7 +18736,9 @@
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Silver-spotted_Skipper_Epargyreus_clarus_Feeding_2116px.jpg/960px-Silver-spotted_Skipper_Epargyreus_clarus_Feeding_2116px.jpg",
         "author": "Photo by and (c)2008 Derek Ramsey (Ram-Man)",
-        "source_url": "https://en.wikipedia.org/wiki/Epargyreus_clarus"
+        "source_url": "https://commons.wikimedia.org/wiki/File:Silver-spotted_Skipper_Epargyreus_clarus_Feeding_2116px.jpg",
+        "license": "GFDL 1.2",
+        "license_url": "https://www.gnu.org/licenses/old-licenses/fdl-1.2.html"
       }
     },
     {
@@ -19317,8 +19354,10 @@
       ],
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Sambucus_nigra_subsp_canadensis_-_Indiana.jpg",
-        "author": "Wikimedia Commons",
-        "source_url": "https://en.wikipedia.org/wiki/Sambucus_canadensis"
+        "author": "Derek Jensen",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Sambucus_nigra_subsp_canadensis_-_Indiana.jpg",
+        "license": "CC BY 2.5",
+        "license_url": "https://creativecommons.org/licenses/by/2.5"
       }
     },
     {
@@ -19816,7 +19855,9 @@
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Question_Mark_Polygonia_interrogationis_Wings_3008px.jpg",
         "author": "Photo by and (c)2007 Derek Ramsey (Ram-Man)",
-        "source_url": "https://en.wikipedia.org/wiki/Polygonia_interrogationis"
+        "source_url": "https://commons.wikimedia.org/wiki/File:Question_Mark_Polygonia_interrogationis_Wings_3008px.jpg",
+        "license": "GFDL 1.2",
+        "license_url": "https://www.gnu.org/licenses/old-licenses/fdl-1.2.html"
       },
       "conservation_status": "LC"
     },
@@ -21840,8 +21881,10 @@
       ],
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Corylus_avellana.jpg",
-        "author": "Wikimedia Commons",
-        "source_url": "https://en.wikipedia.org/wiki/Corylus_avellana"
+        "author": "MPF",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Corylus_avellana.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "conservation_status": "LC"
     },
@@ -22160,8 +22203,10 @@
       ],
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/European_honeysuckle_800.jpg",
-        "author": "Wikimedia Commons",
-        "source_url": "https://en.wikipedia.org/wiki/Lonicera_periclymenum"
+        "author": "sannse",
+        "source_url": "https://commons.wikimedia.org/wiki/File:European_honeysuckle_800.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
       }
     },
     {
@@ -22710,8 +22755,10 @@
       ],
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Nuphar_lutea_%28Detail%29_24072005-1.jpg",
-        "author": "Wikimedia Commons",
-        "source_url": "https://en.wikipedia.org/wiki/Nuphar_lutea"
+        "author": "Anglia",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Nuphar_lutea_(Detail)_24072005-1.jpg",
+        "license": "CC BY-SA 2.0 de",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.0/de"
       },
       "conservation_status": "LC"
     },
@@ -25196,8 +25243,10 @@
       ],
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Bufo_calamita_%28Marek_Szczepanek%29.jpg",
-        "author": "Wikimedia Commons",
-        "source_url": "https://en.wikipedia.org/wiki/Epidalea_calamita"
+        "author": "Marek Szczepanek",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Bufo_calamita_(Marek_Szczepanek).jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "conservation_status": "LC"
     },
@@ -25387,8 +25436,10 @@
       ],
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Anguidae.jpg",
-        "author": "Wikimedia Commons",
-        "source_url": "https://en.wikipedia.org/wiki/Anguis_fragilis"
+        "author": "Marek_bydg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Anguidae.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "conservation_status": "LC"
     },
@@ -25870,8 +25921,9 @@
       ],
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Snail1web.jpg",
-        "author": "Wikimedia Commons",
-        "source_url": "https://en.wikipedia.org/wiki/Cornu_aspersum"
+        "author": "Jon Sullivan",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Snail1web.jpg",
+        "license": "Public domain"
       },
       "conservation_status": "LC"
     },
@@ -26018,8 +26070,10 @@
       ],
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Apatura_ilia_1.jpg",
-        "author": "Wikimedia Commons",
-        "source_url": "https://en.wikipedia.org/wiki/Apatura_ilia"
+        "author": "Heiko Blaeser",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Apatura_ilia_1.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
       }
     },
     {
@@ -26729,8 +26783,10 @@
       ],
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Mya_arenaria.jpg",
-        "author": "Wikimedia Commons",
-        "source_url": "https://en.wikipedia.org/wiki/Mya_arenaria"
+        "author": "Kirsten Poulsen",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Mya_arenaria.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
       }
     },
     {
