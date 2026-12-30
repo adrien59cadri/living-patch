@@ -1,7 +1,7 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
-import { readLong, replaceRegion, saveLong } from '../gameStorage';
+import { readLong, replaceRegion, saveLong, storedWorldPlaces } from '../gameStorage';
 import { copyRegion, inspectRegion, scopeOf } from '../mapCode';
 import { choose } from '../../../sim/audit/bot';
 import { wildGameIn } from '../decks';
@@ -42,6 +42,15 @@ it('keeps only this region, preserving rules, history, records and other saves',
   expect(JSON.parse(localStorage.getItem(world)!)).toMatchObject({ 'open:france': ['elorn'] });
   undo();
   expect(copyRegion(here, data)).toEqual(code);
+});
+
+it('warns about an unsupported world save rather than omitting it from a copied map', () => {
+  const key = 'living-patch-game-long-v1';
+  const original = JSON.stringify({ 'meadow/wild': { game: { ...game, rules: 23 } } });
+  localStorage.setItem(key, original);
+  expect(storedWorldPlaces()).toContain('meadow');
+  expect(() => copyRegion(here, data)).toThrow(/Cannot replay.*saved game has been kept/);
+  expect(localStorage.getItem(key)).toBe(original);
 });
 
 it('rejects bad history, a bad second game, wrong pack, version and excessive input without writing', () => {

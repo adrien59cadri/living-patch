@@ -10,7 +10,7 @@ import { useDataset } from '../hooks/useDataset';
 import { useUserPreferences } from '../hooks/useUserPreferences';
 import { beginStep, campaignBoard, eventsOf, finishStep, isStepDone, newCampaign, retryStep, stepOf, turnsIn } from '../lib/campaign';
 import { eventEffect } from '../lib/events';
-import { readCampaign, readStoryCampaign, saveCampaign, saveStoryCampaign } from '../lib/gameStorage';
+import { hasStoredCampaign, readCampaign, readStoryCampaign, saveCampaign, saveStoryCampaign } from '../lib/gameStorage';
 import type { CampaignSave } from '../lib/gameStorage';
 import { stateAt, timelineOf } from '../lib/timeline';
 import type { Campaign } from '../types';
@@ -76,6 +76,10 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
       ) : <button onClick={() => setAsking(true)} className={`${ACTION_STYLE} px-3 py-2`}>Start the year over</button>}
     </div>
   );
+
+  if (!readSave(campaign.id) && hasStoredCampaign(story)) {
+    return <p role="alert" className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm">This saved campaign can’t be replayed. It has not been replaced.</p>;
+  }
 
   if (step && save.isPlaying) {
     if (!board || !timelineOf(board, game!.moves)) {

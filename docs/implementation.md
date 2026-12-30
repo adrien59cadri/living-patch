@@ -56,7 +56,7 @@ For the turn sequence and a worked short code, see the [simulation walkthrough](
 
 A long save contains the seed, ordered moves, rules version and any starting help. The place and mode select the slot. The board and intermediate states are reconstructed.
 
-The one-time transition to rules 24 retired older games, map progress and codes. [rules.ts](../app/src/lib/rules.ts) keeps `OLDEST_RULES` fixed at 24. Only increase `LONG_RULES`. Never repeat the reset. The daily patch keeps its own storage and simulation. Its exported codes carry the current version too.
+The transition to rules 24 retired older games and codes. Any older saves still on a device are kept, but cannot replay; startup must not clear them or their map progress. [rules.ts](../app/src/lib/rules.ts) keeps `OLDEST_RULES` fixed at 24. Only increase `LONG_RULES`. Never repeat the reset. The daily patch keeps its own storage and simulation. Its exported codes carry the current version too.
 
 1. Check the saved version with `playable`. New games use `LONG_RULES`. Preserve the entire seed, including the `slow-` prefix for slower games, the level after it (`long-hard-…`, [level.ts](../app/src/lib/level.ts)) and optional start suffix such as `~flood`. Existing start IDs and their definitions must remain stable.
 2. Rebuild with `longGameIn` or `wildGameIn` and the original `saved.help`. Pass the saved rules to the dealer in either mode. Recomputing help from today's map can change the opening board.

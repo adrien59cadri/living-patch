@@ -105,6 +105,23 @@ for (const [mode, path, slot] of [
   ['long', '/#/play/long/beaver_pond', 'beaver_pond'],
   ['world', '/#/play/world/northeast_pa/beaver_pond', 'beaver_pond/wild'],
 ] as const) {
+  test(`an old ${mode} save survives startup and requires confirmation`, async ({ page }) => {
+    const key = 'living-patch-game-long-v1';
+    const original = JSON.stringify({ [slot]: { game: { seed: 'long-old', rules: 23, moves: [{ type: 'end' }] }, best: 4 } });
+    await page.addInitScript(({ key, original }) => {
+      if (localStorage.getItem(key) === null) localStorage.setItem(key, original);
+    }, { key, original });
+    await page.goto(path);
+    await expect(page.getByText('This saved game can’t be replayed.')).toBeVisible();
+    expect(await page.evaluate(key => localStorage.getItem(key), key)).toBe(original);
+    await page.reload();
+    await expect(page.getByText('This saved game can’t be replayed.')).toBeVisible();
+    expect(await page.evaluate(key => localStorage.getItem(key), key)).toBe(original);
+    await page.getByRole('button', { name: 'Keep a copy and start over' }).click();
+    await expect(page.getByRole('button', { name: 'End turn' })).toBeVisible();
+    expect(await page.evaluate(key => localStorage.getItem(`${key}-recovery-1`), key)).toBe(original);
+  });
+
   test(`${mode} saves resume when valid and preserve failed replays`, async ({ page }) => {
     const key = 'living-patch-game-long-v1';
     await page.goto('/#/');
