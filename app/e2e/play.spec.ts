@@ -170,6 +170,26 @@ test('every move can be taken back and made again', async ({ page }) => {
   await expect(page.getByText('Turn 1 of 16')).toBeVisible();
 });
 
+test('move controls keep their order and keyboard behavior on a small screen', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto('/#/play/today');
+  await page.getByRole('button', { name: 'End turn' }).click();
+  const controls = page.getByRole('group', { name: 'Moves' });
+  await expect(controls.getByRole('button')).toHaveText(['↶ Undo', '↷ Redo', '▶ Watch replay']);
+  const undo = controls.getByRole('button', { name: 'Undo' });
+  const redo = controls.getByRole('button', { name: 'Redo' });
+  await expect(redo).toBeDisabled();
+  await undo.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Move taken back.')).toBeVisible();
+  await expect(undo).toBeDisabled();
+  await page.keyboard.press('Tab');
+  await expect(redo).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Turn 2 of 16')).toBeVisible();
+  await expect(redo).toBeDisabled();
+});
+
 test('a game can be watched again, and played on from any move', async ({ page }) => {
   await page.goto('/#/play/today');
   for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'End turn' }).click();
