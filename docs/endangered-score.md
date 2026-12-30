@@ -61,7 +61,7 @@ On 30 December 2026, all 57 catalog taxa marked Near Threatened or worse were ch
 | *Glyptemys insculpta* | EN | [EN](https://www.iucnredlist.org/species/4965/97416259), 2010* |
 | *Castanea dentata* | CR | [CR](https://www.iucnredlist.org/species/62004455/62004469), 2018 |
 | *Fraxinus americana* | CR | [CR](https://www.iucnredlist.org/species/61918430/61918432), 2017 |
-| *Fratercula arctica* | VU | [VU](https://www.iucnredlist.org/species/22694927/132581443), 2018; the 2020 European assessment is EN, not global |
+| *Fratercula arctica* | VU | [VU](https://www.iucnredlist.org/species/22694927/132581443), 2018; the [2020 European assessment](https://www.iucnredlist.org/species/22694927/166290968) is EN, not global |
 | *Somateria mollissima* | NT | [NT](https://www.iucnredlist.org/species/22680405/132525971), 2018 |
 | *Calidris canutus* | NT | [NT](https://www.iucnredlist.org/species/22693363/154080160), 2024 |
 | *Arenaria interpres* | NT | [NT](https://www.iucnredlist.org/species/22693336/254413189), 2024 |
