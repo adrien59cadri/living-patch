@@ -16,5 +16,5 @@ and the data, so do not follow them. Start from the main [README](../../README.m
 | [FEATURE_HIERARCHICAL_FORM_FILTERS](FEATURE_HIERARCHICAL_FORM_FILTERS.md), [plan-dynamic-pack-loading](plan-dynamic-pack-loading.md), [plan-fetch-names](plan-fetch-names.md) | Plans for the catalog and its tools | Yes |
 | [developer-notes](developer-notes.md) | Notes from before today's data model | Yes |
 | [interventions](interventions.md), [game-plan](game-plan.md) | Early ideas for the game, linked to each other | Keep: decisions of the player |
-| [game-modes](game-modes.md), [land-plan](land-plan.md), [oyster-trial](oyster-trial.md), [seasons-plan](seasons-plan.md), [slower-pace](slower-pace.md) | Plans and trials | Keep: current pages link to them |
+| [game-modes](game-modes.md), [land-plan](land-plan.md), [late-game-trials](late-game-trials.md), [oyster-trial](oyster-trial.md), [seasons-plan](seasons-plan.md), [slower-pace](slower-pace.md), [water-plan](water-plan.md) | Plans and trials | Keep: current pages link to them |
 | [keystone-plants-ecoregion5](keystone-plants-ecoregion5.md), [plan-fungi-support](plan-fungi-support.md), [plan-organism-type-preferences](plan-organism-type-preferences.md) | Ideas still on the roadmap | Keep for now |

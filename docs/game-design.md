@@ -222,6 +222,8 @@ Rules 24 preserve the rules 23 balance. There is a [water budget](../app/src/lib
 - Announced droughts last the base capacity in Long and one turn less in Let them come. Meadow and old field hold three. Shady woods hold four. A first empty soil turn limits growth, a second threatens drought-sensitive plants even outside an announced spell. Existing protection and hedges still help. A flood brings rain and two extra units. Spill of at least two triggers flood damage subject to bank protection.
 - A pond holds four. Both three and four give pond habitat. Dam damage reduces capacity before work. Repair or build for more room, lower the target to drain or use an outlet for marsh. End turn resolves water. A dry year alternates dry and steady for six turns. Four builders save the first and alternate dry demands until rain resets the count, and repair every third turn.
 
+For standing water, storage 0, 1, 2 and 3–4 corresponds to meadow, wet meadow, marsh and pond. Creeks retain through-flow even when their banks are dry. Soil, dam and hollow work change storage or its limit; they do not create rain. The forecast and End turn use the same water step.
+
 The rules 23 review used 48 paired deals per land and mode, 60 turns each. [The review](https://github.com/adrien59cadri/living-patch/pull/194) accepted 259 versus 206 losses at the Beaver pond in Long (+25.7%). The comparison uses the same bot and starting deal. A difference in later actions can reflect earlier losses.
 
 ## The valley without us trial
