@@ -383,3 +383,4 @@ Nobody builds on these before an answer.
 | 11 | Is the reef's first chapter calm or boring? | Only the player can say |
 | 12 | The Florida draft has 206 species and no links. Keep it? | Leave it out of the work until a map needs it |
 | 13 | One map for each watershed? | **Decided:** yes, or for a part of one. Pennypack is a map of its own |
+| 14 | [When the yearly hunt opens](learning-tree.md#when-the-yearly-hunt-opens) | As today: chapter 2 in Long, from the start elsewhere |
