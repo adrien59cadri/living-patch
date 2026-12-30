@@ -269,4 +269,19 @@ Sources point to shade and ground cover, not to a number of kinds ([task 91](tas
 
 **Proposal: 6 that shade and 8 on the ground in woods and on banks, 12 on the ground in fields, ponds and marshes.** It starts between turn 20 and 32, so weeds matter first: 7 to 12 turns with weeds, against 15 to 19 by hand only. **The start in chapter 3 is needed.** Without it, 6 ground plants keep Tinicum free of weeds from turn 2, even with random cards.
 
+**Built with rules 25, and measured again** (24 deals each, now with the Élorn). Ten clean turns after chapter 3, for a player without the trained group:
+
+| Place | Rules 24 | Rules 25 | Smothers from turn | Turns with weeds, before and now |
+|---|---:|---:|---:|---:|
+| Backyard wood | 24, at turn 48 | 24, at turn 37 | 30 | 18, 11 |
+| Lower Pennypack | 24, at turn 84 | 24, at turn 37 | 31 | 19, 10 |
+| Upper Pennypack | 24, at turn 37 | 24, at turn 36 | 25 | 15, 7 |
+| Pennypack mouth | 0 | 23 | 32 | 19, 10 |
+| Tinicum | 0 | 24 | 30 | 19, 9 |
+| Beaver pond | 0 | 24 | 20 | 18, 7 |
+| Meadow | 0 | 24 | 31 | 19, 9 |
+| Élorn | 0 | 22 | 27 | 18, 8 |
+
+Chapter 4 can now be finished without the trained group: in 0 deals before, in 22 to 24 now. With everything known, all chapters end at the same turn as before, or up to 2 turns sooner. Random cards never get there.
+
 **Limits.** The number of kinds is a game number, not from a source. What was read since points to shade and ground cover, not to a number of kinds ([task 91](tasks.md#91-native-plants-smother-the-weeds)). A person may forget a weed that the simple player always pulls.

@@ -17,6 +17,7 @@ import { countOf, damBuilders, groundNote, isLasting, isMixed, isOver, isPlant, 
 import { DAPPLED, GIRDLED_FALLS_AFTER, OPEN, THICKET, TREES_CUT, isWoody } from './land';
 import { CULL_SIZE, biteOf, eatenNext, growHerd, isWalled } from './herd';
 import { attackedNext, diesNext, spreadInvaders } from './invaders';
+import { coverNews } from './smother';
 import { hurtByMowing, landTurn, setStep, setWater, treeToCut, waterNews } from './landSteps';
 import { canLive, nearbyOf, removeFrom, risksOf, unmetNeeds } from './needs';
 import { answersFor, keepWishNear, nextWish } from './nextWish';
@@ -227,6 +228,7 @@ function playMove(board: Board, state: GameState, move: Move): GameState {
     const next: GameState = { ...state, news: [], long: { ...state.long!, wentOn: true } };
     const chapter = state.long!.chapter! + 1;
     next.long = { ...next.long!, chapter, began: state.turn, isDone: false, weatheredBefore: state.long!.weathered, speciesBefore: state.patch.length };
+    next.news = coverNews(board, state, next);
     return keepWishNear(board, dealAtOnce(board, next, board.chapters![chapter - 1].brings));
   }
   if (move.type === 'event') return playEvent(board, state, move.id as EventId);
@@ -494,6 +496,7 @@ function longTurn(board: Board, before: GameState, after: GameState): GameState 
       next.news = [...next.news, 'The dam washed out, and the ground is drying.'];
     }
   }
+  next.news = [...next.news, ...coverNews(board, before, next)];
   if (Object.keys(next.cover).length > 0) long.lastInvader = next.turn;
   if ((next.woody ?? 0) >= THICKET) long.lastThicket = next.turn;
   if (next.light !== undefined && next.light < DAPPLED) long.lastShade = next.turn;

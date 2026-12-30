@@ -50,7 +50,7 @@ The reviewer sets the priority. When a map is finished, the tasks of the next on
 | 137 | [What a small team and a funded team can do](#137-what-a-small-team-and-a-funded-team-can-do) | Research | Small | 2 | Open |
 | 91 | [Native plants smother the weeds](#91-native-plants-smother-the-weeds) | Rules, then game | Medium | 2 | Open |
 | 138 | [Show the tree by chapter](#138-show-the-tree-by-chapter) | App | Small | 2 | Open |
-| 139 | [Known, accessible, paid](#139-known-accessible-paid) | Rules | Medium | 2 | After 91 |
+| 139 | [Known, accessible, paid](#139-known-accessible-paid) | Rules | Medium | 2 | Open |
 | 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 2 | After 88 |
 | 127 | [Build the goals for daily patches](#127-build-the-goals-for-daily-patches) | Game | Small | 2 | Open |
 | 66 | [Place sheets: the salmon river](#66-place-sheets-the-salmon-river) | Research | Medium | 3 | Open |
