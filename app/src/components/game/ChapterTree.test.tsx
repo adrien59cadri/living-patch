@@ -31,7 +31,7 @@ describe('actions by chapter', () => {
   });
 
   it('distinguishes what is known, accessible and paid in a patch', () => {
-    const board = wildGameIn(decks.find(d => d.id === 'pennypack')!, species, symbiosis, 'a')!;
+    const board = wildGameIn(decks.find(d => d.id === 'pennypack')!, species, symbiosis, 'a', 25)!;
     const state = startGame(board);
     render(<ChapterTree board={board} state={state} learned={[]} />);
     const crew = within(screen.getByText('Train volunteers to pull weeds').closest('li')!);

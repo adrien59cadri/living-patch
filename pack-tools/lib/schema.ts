@@ -373,6 +373,11 @@ export const DeckSchema = z
     waits_for: z.array(z.object({ place: z.string().min(1), what: z.enum(OPENERS), about: z.string().min(1) }).strict()).min(1).optional(),
     /** Places next to this one, and the species that come over from them by themselves, without a card. Each needs `arrives` */
     neighbors: z.array(z.object({ name: z.string().min(1), icon: z.string().min(1), species: z.array(TaxonId).min(1) }).strict()).min(1).optional(),
+    /** A barrier on the place's own creek, not a connection to another place. */
+    barriers: z.array(z.object({
+      id: z.string().regex(PACK_ID_PATTERN), what: z.string().min(1), effect: z.string().min(1), source: z.string().url(),
+      from_rules: z.number().int().positive(),
+    }).strict()).min(1).optional(),
   })
   .strict()
   .refine(d => d.state !== 'development' || !!d.missing, { message: 'Describe what is missing in this development deck', path: ['missing'] })
@@ -392,6 +397,7 @@ export const PathSchema = z
     opens: z
       .object({
         to: z.string().min(1), what: z.string().min(1), brings: z.array(TaxonId).min(1), about: z.string().min(1), source: z.string().url(),
+        retired_from: z.number().int().positive().optional(),
         /** The cheaper way past, which leaves the barrier where it is. Only some of what `brings` lists gets up it */
         ladder: z.object({ name: z.string().min(1), brings: z.array(TaxonId).min(1), about: z.string().min(1), source: z.string().url() }).strict().optional(),
       })

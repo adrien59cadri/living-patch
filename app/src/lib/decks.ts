@@ -45,7 +45,9 @@ export function longGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[
 function endlessGameIn(deck: Deck, species: Species[], symbiosis: Symbiosis[], seed: string, rules: number, help?: Help): Board | null {
   if (!playable(rules) || seed.includes('!pond1')) return null;
   const dealSeed = deck.id === 'beaver_pond' ? plainSeed(seed) : seed;
-  const board = buildBoard(speciesIn(help?.brought ? { ...deck, species: [...new Set([...deck.species, ...help.brought])] } : deck, species), linksIn(deck, symbiosis), { ...deck, region: deck.guide ?? deck.region, help, start: startOf(deck, dealSeed) }, dealSeed, true, rules);
+  const opens = deck.opens?.filter(o => !o.fromRules || rules >= o.fromRules).map(({ retiredFrom, ...o }) =>
+    retiredFrom && rules >= retiredFrom ? { ...o, retiredFrom, isRetired: true } : o);
+  const board = buildBoard(speciesIn(help?.brought ? { ...deck, species: [...new Set([...deck.species, ...help.brought])] } : deck, species), linksIn(deck, symbiosis), { ...deck, opens: opens?.length ? opens : undefined, region: deck.guide ?? deck.region, help, start: startOf(deck, dealSeed) }, dealSeed, true, rules);
   return board && { ...board, seed, rules };
 }
 

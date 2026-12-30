@@ -46,7 +46,7 @@ export const livesInPond = (species: Species) => !!species.habitat?.includes('po
 export function isAtHome(board: Board, state: Ground, id: string): boolean {
   const species = board.speciesById.get(id)!;
   if (state.water !== undefined) return atHomeAt(species, state.water, true);
-  if (state.woody !== undefined) return atHomeInField(species, state.woody);
+  if (state.woody !== undefined) return atHomeInField(species, state.woody, state.goesOn);
   if (state.light !== undefined) return belongsIn(species.habitat, board.setting) && lightFit(species, state.light) === 'full';
   return belongsIn(species.habitat, board.setting) || (!!state.long?.hasPond && livesInPond(species)) || (isWet(state) && likesWetGround(species));
 }

@@ -67,16 +67,13 @@ function kindOf({ form, habitat }: Species): keyof typeof FITS {
   return places.some(h => COVER.has(h)) ? 'cover' : 'any';
 }
 
-/** Under closed crowns a plant goes by the light it grows in, where that is known. The rest goes by where it lives */
-export const growthFit = (species: Species, woody: number): Fit =>
-  woody === SHADY_WOODS && !WOODY.has(species.form) && PLANT_FORMS.has(species.form) && species.light
-    ? lightFit(species, DEEP_SHADE) : FITS[kindOf(species)][woody];
+export const growthFit = (species: Species, woody: number): Fit => FITS[kindOf(species)][woody];
 export const isOpenLife = (species: Species) => kindOf(species) === 'open';
 export const isWoody = (species: Species) => WOODY.has(species.form);
 
 /** True where the species comes without extra effort */
-export const atHomeInField = (species: Species, woody: number): boolean =>
-  growthFit(species, woody) === 'full' && (belongsIn(species.habitat, meadow) || (woody >= THICKET && belongsIn(species.habitat, woods)));
+export const atHomeInField = (species: Species, woody: number, goesOn?: boolean): boolean =>
+  (goesOn ? grownFit : growthFit)(species, woody) === 'full' && (belongsIn(species.habitat, meadow) || (woody >= THICKET && belongsIn(species.habitat, woods)));
 
 // Shady woods (`board.startLight`). The player opens gaps by taking a tree out, and the crowns close over them again
 
@@ -118,6 +115,22 @@ export const isFloorPlant = (species: Species) => PLANT_FORMS.has(species.form) 
 /** Shrubs, ferns and flowers that a wood in deep shade can hold from the first day */
 export const isShadePlant = (species: Species) => isFloorPlant(species) && !!species.light && lightFit(species, DEEP_SHADE) === 'full';
 
+/** The light on the ground at each step of the ladder that goes on to a wood */
+const LIGHT_IN_FIELD = [['sun'], ['sun', 'part_shade'], ['part_shade'], ['dappled', 'part_shade', 'shade'], ['shade']] as const;
+
+/**
+ * On the ladder that goes on to a wood, plants go by the light they grow in and the rest by where they live.
+ * Trees and shrubs, and plants whose light is not known, go by where they live too
+ */
+export function grownFit(species: Species, woody: number): Fit {
+  if (WOODY.has(species.form) || !PLANT_FORMS.has(species.form) || !species.light?.length) return growthFit(species, woody);
+  const grows: readonly string[] = species.light;
+  if (LIGHT_IN_FIELD[woody].some(l => grows.includes(l))) return 'full';
+  // Sun alone under closed trees, or shade alone in the open, is no place to live
+  const isOpposite = (woody === SHADY_WOODS && grows.every(l => l === 'sun')) || (woody === OPEN && grows.every(l => l === 'shade'));
+  return isOpposite ? 'none' : 'less';
+}
+
 export interface Ladder {
   /** Where a game keeps its step */
   key: 'woody' | 'light';
@@ -132,6 +145,6 @@ const WOOD: Ladder = { key: 'light', title: 'Light at ground level', steps: LIGH
 
 /** The steps of this land and where it is on them, or null where it does not grow up */
 export function ladderOf(state: Pick<Ground, 'woody' | 'light' | 'goesOn'>): Ladder & { now: number } | null {
-  if (state.woody !== undefined) return { ...FIELD, ...(state.goesOn && { steps: GROWN }), now: state.woody };
+  if (state.woody !== undefined) return { ...FIELD, ...(state.goesOn && { steps: GROWN, fit: grownFit }), now: state.woody };
   return state.light !== undefined ? { ...WOOD, now: state.light } : null;
 }

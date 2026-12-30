@@ -87,7 +87,11 @@ export const ACTIONS: Record<ActionId, Action> = {
   gap_plan: { branch: 'openLand', icon: '🌤️', name: 'Keep the gaps open', does: 'A tree comes out whenever a gap closes.', cost: GAP_PLAN_COST, from: 2, isDone: s => !!s.long?.keepsGaps },
   seed: { branch: 'plants', icon: '🌱', name: 'Collect seed', does: `That plant can then grow from the start in a new game next to this patch. Up to ${MOST_SEEDS} kinds.`, cost: SEED_COST, from: 2, how: `Tap a plant with ${THRIVING_AT} or more` },
   share: { branch: 'plants', icon: branch('share').icon, name: branch('share').then, does: branch('share').gives, cost: SHARE_COST, from: 3, isDone: s => !!s.long?.isShared },
-  open: { branch: 'water', icon: branch('open').icon, name: branch('open').then, does: board => (board.opens ? `Fish then come by themselves in every new game in ${listed(board.opens.filter(o => !o.isRetired).map(o => o.name), Infinity)}.` : branch('open').gives), cost: OPEN_COST, from: 2 },
+  open: { branch: 'water', icon: branch('open').icon, name: branch('open').then, does: board => {
+    const active = board.opens?.filter(o => !o.isRetired) ?? [];
+    return active.some(o => o.local) ? active.filter(o => o.local).map(o => o.local!.effect).join(' ')
+      : active.length ? `Fish then come by themselves in every new game in ${listed(active.map(o => o.name), Infinity)}.` : branch('open').gives;
+  }, cost: OPEN_COST, from: 2 },
   ladder: { branch: 'water', icon: '🪜', name: 'Build a fish ladder', does: 'Cheaper, but only a few kinds of fish can climb it. What blocks the stream stays, and can still be taken out later.', cost: LADDER_COST, from: 2 },
   corridor: { branch: 'wildlife', icon: branch('corridor').icon, name: branch('corridor').then, does: branch('corridor').gives, cost: CORRIDOR_COST, from: 2 },
 };
@@ -131,7 +135,7 @@ export function actionsNow(board: Board, state: GameState, ids: readonly ActionI
     const isDoneNow = id === 'protect' ? state.isProtected : !!isDone?.(state);
     if (board.standsAlone && worldMoveOf(id)) return [];
     // Only some places have a stream or a road to open
-    if (((id === 'open' || id === 'ladder') && !board.opens?.some(o => !o.isRetired)) || (id === 'corridor' && !board.roads?.some(r => !r.isRetired))) return [];
+    if (((id === 'open' || id === 'ladder') && !board.opens?.some(o => !o.isRetired && (id !== 'ladder' || o.ladder))) || (id === 'corridor' && !board.roads?.some(r => !r.isRetired))) return [];
     // Daily patches have fewer things to do
     if (price === null && !isDoneNow && ((from !== undefined && !board.chapters) || (id === 'wall' && isLasting(board)))) return [];
     const world = worldMoveOf(id);

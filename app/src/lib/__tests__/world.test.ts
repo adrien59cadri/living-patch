@@ -16,7 +16,7 @@ import { MOST_STOCK, crossers, helpFrom, pathsNow, withRiver } from '../patches'
 const { species, symbiosis, decks, paths, speciesById } = buildIndexes([basePack]);
 const deckOf = (id: string) => decks.find(d => d.id === id)!;
 const [pennypack, wood, tinicum] = ['pennypack', 'backyard_wood', 'tinicum'].map(deckOf);
-const board = wildGameIn(pennypack, species, symbiosis, 'a')!;
+const board = wildGameIn(pennypack, species, symbiosis, 'a', 25)!;
 /** The Pennypack patch in chapter 3, with a nursery and much of every plant */
 const grown = (): GameState => {
   const start = startGame(board);
@@ -56,7 +56,7 @@ describe('opening a blocked stream', () => {
 
   it('can be done from the place at its other end, once for each place', () => {
     expect(board.opens!.map(o => o.to).sort()).toEqual(['backyard_wood', 'tinicum']);
-    expect(wildGameIn(tinicum, species, symbiosis, 'a')!.opens).toBeUndefined();
+    expect(wildGameIn(tinicum, species, symbiosis, 'a', 25)!.opens).toBeUndefined();
     expect(priceOf(board, startGame(board), { type: 'open', id: 'tinicum' })).toBeNull();
     const open = play(board, grown(), { type: 'open', id: 'tinicum' });
     expect(open.effort).toBe(200 - OPEN_COST);
@@ -137,6 +137,28 @@ describe('opening a blocked stream', () => {
     const code = { place: 'backyard_wood', mode: 'long' as const, seed: 'a', rules: next.rules!, help, moves: [{ type: 'end' }] as Move[] };
     const end = play(next, startGame(next), { type: 'end' });
     expect(shortCodeIn(shortLogOf(next, end, code), () => next)).toEqual(code);
+  });
+});
+
+describe('Darby Creek in new games', () => {
+  beforeEach(() => localStorage.clear());
+
+  it('keeps the bird route but offers only the local barrier, without a ladder or fish crossing', () => {
+    const creek = wildGameIn(pennypack, species, symbiosis, 'a', 26)!;
+    const marsh = wildGameIn(tinicum, species, symbiosis, 'a', 26)!;
+    const id = 'tinicum|darby_mill_dams';
+    const state = { ...startGame(marsh), effort: 200, long: { ...startGame(marsh).long!, chapter: 2 } };
+    expect(creek.opens?.find(o => o.to === 'tinicum')?.isRetired).toBe(true);
+    expect(priceOf(creek, grown(), { type: 'open', id: 'tinicum' })).toBeNull();
+    expect(priceOf(creek, grown(), { type: 'ladder', id: 'tinicum' })).toBeNull();
+    expect(marsh.opens?.filter(o => !o.isRetired).map(o => o.to)).toEqual([id]);
+    expect(priceOf(marsh, state, { type: 'open', id })).toBe(OPEN_COST);
+    expect(priceOf(marsh, state, { type: 'ladder', id })).toBeNull();
+    expect(play(marsh, state, { type: 'open', id }).long?.opened).toContain(id);
+    expect(longGameIn(tinicum, species, symbiosis, 'a', 26)?.opens).toBeUndefined();
+    const path = pathsNow(paths, [id]).find(p => p.between.includes('tinicum') && p.between.includes('pennypack'))!;
+    expect(path.by).toEqual(['air', 'birds']);
+    expect(withRiver(undefined, 'tinicum', paths, [id])).toBeUndefined();
   });
 });
 
