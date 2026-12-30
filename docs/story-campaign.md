@@ -49,6 +49,10 @@ They share the species, links, sources, pictures and rules of the simulation. Th
 | **Skirmish** | One patch for its own sake. Today's patch, Long and Practice | Built, as "Single patch" |
 | **Archive**, on the side | The world map as it is today, to look at and learn from | Built, as "World". Gets nothing new |
 
+**The campaign comes first.** (Player, December 2026.) A new player starts in the campaign, which works as the tutorial. Skirmish and the daily puzzle are there too, though the puzzle is hard without knowing how the game works ([task 172](tasks.md#172-new-players-start-in-the-campaign)).
+
+**Technology is earned in the campaign.** (Player, December 2026.) What the campaign has not unlocked can't be used in Skirmish, even where Skirmish offers it ([task 171](tasks.md#171-skirmish-uses-what-the-campaign-unlocked)). Games already begun play as they did. Still open: whether this holds for the daily puzzle, and for tools that the campaign does not have yet.
+
 The archive goes away once we have taken from it what we need ([task 164](tasks.md#164-take-the-old-world-away)). Its patches come back with their IDs, but with new links and a story ([task 163](tasks.md#163-what-each-old-patch-is-good-for)). Part of Pennypack Creek may become a campaign map.
 
 **What the old world taught us**, from the [review](balance-review.md) and the [measurements](simulation-audit.md)
@@ -84,12 +88,13 @@ Drawn by the player. **This is the whole technology tree, as far as we know it t
 - **The tree grows with the maps.** A later map adds a tool when its land needs it, never before
 - A technique becomes known on its first use and stays known in later patches. Undo takes back learning in the current game; volunteers must be invited again in each patch.
 - Each new campaign game saves what was known at its start, so learning later cannot change its replay.
-- **Other tools do not exist in the campaign**, not even as locked ones. They stay in the code, and work as before in Skirmish and in the old world map
+- **Other tools do not exist in the campaign**, not even as locked ones. They stay in the code, and work as before in the old world map. For Skirmish, see [above](#campaign-skirmish-archive)
 - **All tools have a page in the encyclopedia**, beside species and places: what it does, what it is like in real life, and where it is used ([task 165](tasks.md#165-tools-in-the-encyclopedia))
 
 | Waiting for a later map | Today |
 |---|---|
 | Automatic mowing | Built, as "A third each year" |
+| Grazing animals that keep a meadow open, unlike deer that overgraze it | New, the player's idea: a meadow is meant to depend on them. Research is [task 173](tasks.md#173-what-keeps-a-meadow-open) |
 | Nest boxes | Built |
 | Beaver dam analog, built by people | New. A dam by people exists, but not this kind. Sources so far are from the west [K254] |
 | Feeders of several kinds | New. Nothing researched yet: what they help, and what harm they can do |

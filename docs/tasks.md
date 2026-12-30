@@ -38,6 +38,9 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | After 161 |
 | 166 | [The end of a mission](#166-the-end-of-a-mission) | App | Medium | 1 | After 159 |
 | 168 | [Balance the first campaign map](#168-balance-the-first-campaign-map) | Script, then numbers | Medium | 1 | After 161 |
+| 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
+| 172 | [New players start in the campaign](#172-new-players-start-in-the-campaign) | App | Small | 1 | After 161 |
+| 173 | [What keeps a meadow open](#173-what-keeps-a-meadow-open) | Research | Small | 1 | Open |
 | 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | 2 | After 161 |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Waits for the player |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
@@ -327,13 +330,13 @@ So few species stand out, and they are the right ones. Only about a third of the
 
 **Since the new direction**: also needed by the campaign: its second patch starts as a thicket.
 
-From the player: a meadow that is not mowed grows into a thicket on its own, until it is crowded with native meadow plants. In a thicket, the thicket kills the plants that make the meadow, and as the plants go, the other species go on their own.
+From the player: a meadow that is not mowed grows into a thicket on its own. One crowded with native meadow plants is replaced more slowly, to be checked by research. A meadow is meant to depend on grazing animals, such as bison ([task 173](#173-what-keeps-a-meadow-open)). In a thicket, the thicket kills the plants that make the meadow, and as the plants go, the other species go on their own.
 
 A thicket in a meadow is dealt with by mowing, and cutting is the same thing. Pulling it out is another way, but not one that can be managed at the size of a meadow, so add no pulling of thicket.
 
 So no animal is removed by rule. Only meadow plants die, a few at a time, with a warning, and the food web does the rest. Today they all stay for 4 turns and go at once in young woods.
 
-**First a trial, no game changes**, with 24 Meadow deals. Start with one kind of plant dying each turn in a thicket, and compare two. Try the player who mows, one who mows two turns too late, and one who stops. Say which plants go next turn; mowing back stops it. Also try how many native meadow plants count as crowded, so that no thicket grows. Look for a source for that; without one, it is a game choice. Say how this fits the steps of `WOOD_RULES`, which are slower.
+**First a trial, no game changes**, with 24 Meadow deals. Start with one kind of plant dying each turn in a thicket, and compare two. Try the player who mows, one who mows two turns too late, and one who stops. Say which plants go next turn; mowing back stops it. Also try how many native meadow plants count as crowded, and how much more slowly the thicket then comes. It still comes. Look for a source for that; without one, it is a game choice. Say how this fits the steps of `WOOD_RULES`, which are slower.
 
 **Then build** what the trial supports, behind the next free rules number.
 
@@ -593,7 +596,7 @@ From the player: a technique works in a patch when it is **known**, **accessible
 
 One pull request each:
 1. **One list.** Give each action in `actions.ts` what it needs first. For the campaign: weeding, a one-off hunt and mowing need volunteers, automatic weeding needs weeding, a yearly hunt needs a one-off hunt. A deck of the campaign names the tools that it has. All other tools do not exist there, not even as locked ones. Every other game stays as it is
-2. **Saved with a new campaign game**: what is known when it begins, so that it plays back the same. Older games know everything they could do, and Skirmish knows everything
+2. **Saved with a new campaign game**: what is known when it begins, so that it plays back the same. Older games know everything they could do. What a new Skirmish game may use is [task 171](#171-skirmish-uses-what-the-campaign-unlocked): build nothing for Skirmish here
 
 A locked tool of the tree says what it needs, such as "Invite volunteers first". A tool left out of a patch on purpose, such as the yearly hunt in the second one, says why.
 
@@ -721,3 +724,30 @@ Build the setting that the trial of [task 160](#160-a-dry-creek-that-becomes-a-p
 If the trial found no setting, stop and ask in the pull request.
 
 **Done when** tests cover each change of state in both directions, a replay gives the same game, `npm run parity` passes, and the design and `docs/simulation.md` say it.
+
+## 171. Skirmish uses what the campaign unlocked
+
+From the player: technology is earned in the campaign. What it has not unlocked can't be used in Skirmish, even where Skirmish offers it.
+
+**Waits for two answers:** does this hold for the daily puzzle, and what about tools that the campaign does not have yet, such as ponds or a nursery?
+
+- A new Skirmish game saves what was unlocked when it began, so that it plays back the same. Games begun before keep what they had
+- A locked tool says where to learn it
+
+**Done when** tests cover a new game with nothing, something and everything unlocked, older games play back the same (`npm run parity`), and the design and How to play say it.
+
+## 172. New players start in the campaign
+
+From the player: the campaign is the tutorial. Once the first map can be played, a new player starts there, not in the daily puzzle. Skirmish and the daily puzzle stay in the menu. The guide of today says that it is for Skirmish.
+
+**Done when** browser tests at 360 px cover a new player and a returning one, old links open as before, and How to play says it.
+
+## 173. What keeps a meadow open
+
+From the player: a meadow is meant to depend on grazing animals, such as bison. Later, such animals may keep it open in the game, unlike deer, which overgraze it. Research only.
+
+- Which grazing animals keep meadows open, which of them lived around our places, and which are used today
+- How many is enough, and when they overgraze too
+- Whether dense native meadow plants slow shrubs and trees from taking over
+
+**Done when** each answer has a checked source in the [research notes](knowledge/README.md), or says that none was found. Use [project research](../.claude/skills/project-research/SKILL.md).
