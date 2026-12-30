@@ -1,5 +1,7 @@
 # Plan: one place, one starting point
 
+> **Archive direction (the player, December 2026).** The world map of today becomes an archive and goes away in the end. The game is the [story campaign](story-campaign.md) and Skirmish. This page stays as a record of how the world map was planned, not as a plan to build.
+
 December 2026. A plan for task 48, not built. It answers where each spot on the map gets its one land and one start, how all neighbors help, and what happens to games in progress. Draft of the maps: [maps](maps.md).
 
 ## In short

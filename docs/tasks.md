@@ -3,11 +3,11 @@
 Self-contained work that any agent or person can take. The shared rules are in [CLAUDE.md](../CLAUDE.md); this page only says what to do. The wider plan is the [roadmap](roadmap.md).
 
 **Priority.** Take the first unclaimed Open task with the lowest number, and look at the next priority only when none is left.
-- **1**: the map in work, and what the player asked for now. We finish one map at a time, research and building: **Pennypack Creek now**
-- **2**: the next maps (the Delaware, then the Élorn), better play, and a tidy app
-- **3**: research and ideas for places where nothing can be played yet. Useful, not the top priority
+- **1**: the [story campaign](story-campaign.md), its first map now, and rules that it needs
+- **2**: Skirmish, which is the single patches of today, and a tidy app
+- **3**: research and ideas that a later campaign map or a Skirmish patch could use
 
-The reviewer sets the priority. When a map is finished, the tasks of the next one move to 1.
+**Only Open tasks may be taken.** *Parked* waits until the story picks its next map. *Stopped* belonged to the old world map; its text stays, as we may learn from it. The reviewer sets the priority.
 
 **How to take one**
 1. Pull `main`. Check open pull requests, including drafts, and take the first unclaimed **Open** task by priority, or the one requested.
@@ -30,53 +30,61 @@ The reviewer sets the priority. When a map is finished, the tasks of the next on
 | 154 | [Only invaders that stay count](#154-only-invaders-that-stay-count) | Rules | Small | 1 | Open |
 | 156 | [Say what a finished place is](#156-say-what-a-finished-place-is) | App | Small | 1 | Open |
 | 155 | [A thicket loses its meadow life](#155-a-thicket-loses-its-meadow-life) | Script, then rules | Medium | 1 | After 154 |
-| 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | 1 | Open |
-| 152 | [Where the fish ladder goes](#152-where-the-fish-ladder-goes) | Design | Small | 2 | Open |
-| 83 | [Species that move to a neighbor, with a limit](#83-species-that-move-to-a-neighbor-with-a-limit) | Script, then game | Medium | 2 | After 155 |
-| 128 | [Build places that need a neighbor](#128-build-places-that-need-a-neighbor) | Game | Medium | 2 | Waits for a sourced neighbor |
-| 142 | [Soil that recovers](#142-soil-that-recovers) | Script, then rules | Medium | 2 | Open |
-| 109 | [One waterfront for the Delaware](#109-one-waterfront-for-the-delaware) | Research | Small | 2 | Open |
+| 139 | [Known, accessible, paid](#139-known-accessible-paid) | Rules | Medium | 1 | Waits for the player |
+| 157 | [Campaign, Skirmish, archive in the menu](#157-campaign-skirmish-archive-in-the-menu) | App | Small | 1 | Waits for the player |
+| 158 | [The frame of the campaign](#158-the-frame-of-the-campaign) | App, data | Medium | 1 | Waits for the player |
+| 159 | [Campaign patch 1: the creek](#159-campaign-patch-1-the-creek) | Data, rules | Medium | 1 | After 139 and 158 |
+| 160 | [A dry creek that becomes a pond](#160-a-dry-creek-that-becomes-a-pond) | Script, then rules | Large | 1 | Waits for the player |
+| 161 | [Campaign patch 2: the dry creek](#161-campaign-patch-2-the-dry-creek) | Data, game | Medium | 1 | After 159 and 160 |
+| 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | After 161 |
+| 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | 2 | After 161 |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Waits for the player |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
 | 62 | [Smaller screens](#62-smaller-screens) | Repo | Small | 2 | Open |
-| 125 | [Smaller screens: Map](#125-smaller-screens-map) | Repo | Small | 2 | Open |
-| 133 | [River maps for France and the coast](#133-river-maps-for-france-and-the-coast) | App | Medium | 2 | Open |
-| 139 | [Known, accessible, paid](#139-known-accessible-paid) | Rules | Medium | 2 | Open |
-| 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 2 | After 88 |
 | 127 | [Build the goals for daily patches](#127-build-the-goals-for-daily-patches) | Game | Small | 2 | Open |
-| 66 | [Place sheets: the salmon river](#66-place-sheets-the-salmon-river) | Research | Medium | 3 | Open |
-| 118 | [Place sheets: one UK map](#118-place-sheets-one-uk-map) | Research | Medium | 3 | Open |
+| 163 | [What each old patch is good for](#163-what-each-old-patch-is-good-for) | Design | Medium | 2 | Open |
+| 142 | [Soil that recovers](#142-soil-that-recovers) | Script, then rules | Medium | 3 | Open |
+| 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 3 | After 161 |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | 3 | Later |
-| 75 | [Build the Mountain brook](#75-build-the-mountain-brook) | Data, then game | Large | 3 | Open |
-| 78 | [Gravel beds for spawning fish](#78-gravel-beds-for-spawning-fish) | Research, trial | Medium | 3 | Open |
 | 84 | [Sources for kinds of wood](#84-sources-for-kinds-of-wood) | Research | Small | 3 | Open |
 | 119 | [Sources for how soil starts](#119-sources-for-how-soil-starts) | Research | Small | 3 | Open |
 | 120 | [From turf to meadow](#120-from-turf-to-meadow) | Research | Small | 3 | Open |
-| 93 | [Chapter 5, for the whole map](#93-chapter-5-for-the-whole-map) | Design | Medium | 3 | Open |
 | 94 | [Animals that need a large range](#94-animals-that-need-a-large-range) | Research | Small | 3 | Open |
-| 121 | [French animals that need a large range](#121-french-animals-that-need-a-large-range) | Research | Small | 3 | After 94 |
-| 117 | [Place sheet: the Camargue](#117-place-sheet-the-camargue) | Research | Small | 3 | Open |
 | 98 | [Pollution, from the street to the sea](#98-pollution-from-the-street-to-the-sea) | Research, design | Medium | 3 | Open |
 | 122 | [What pollution does to life](#122-what-pollution-does-to-life) | Research | Small | 3 | Open |
 | 123 | [A rule for pollution](#123-a-rule-for-pollution) | Design | Small | 3 | After 98 and 122 |
 | 99 | [A score for endangered species](#99-a-score-for-endangered-species) | Data, design | Medium | 3 | Open |
-| 112 | [How far the New York map reaches](#112-how-far-the-new-york-map-reaches) | Research | Small | 3 | Open |
-| 113 | [The Leyre delta and Sore](#113-the-leyre-delta-and-sore) | Research | Small | 3 | Open |
-| 114 | [The Guiers Mort before and after](#114-the-guiers-mort-before-and-after) | Research | Small | 3 | Open |
-| 101 | [Species that need several places](#101-species-that-need-several-places) | Research, design | Medium | 3 | After 94 |
-| 115 | [Place sheets: the Marais poitevin](#115-place-sheets-the-marais-poitevin) | Research | Small | 3 | Open |
-| 116 | [Place sheets: the Rance](#116-place-sheets-the-rance) | Research | Small | 3 | Open |
-| 104 | [Under the sea: kelp, urchins and otters](#104-under-the-sea-kelp-urchins-and-otters) | Research | Medium | 3 | After 66 |
 | 67 | [Bird facts from Cornell's guide](#67-bird-facts-from-cornells-guide) | Script, skill | Medium | 3 | Needs Cornell's terms |
 | 148 | [A scenario that grows a wood](#148-a-scenario-that-grows-a-wood) | Game | Medium | 3 | Later |
 | 149 | [The wood scenario on screen, then switch it on](#149-the-wood-scenario-on-screen-then-switch-it-on) | Game | Medium | 3 | After 148 |
 | 54 | [Effort that can't be hoarded](#54-effort-that-cant-be-hoarded) | Rules | Medium | 3 | Later |
-| 55 | [A map with real choices](#55-a-map-with-real-choices) | Design | Medium | 3 | Waits for the player |
 | 144 | [More ways for small teams](#144-more-ways-for-small-teams) | Research | Small | 3 | Open |
+| 164 | [Take the old world away](#164-take-the-old-world-away) | App | Medium | 3 | After 161 and 163 |
+| 152 | [Where the fish ladder goes](#152-where-the-fish-ladder-goes) | Design | Small | 3 | Parked |
+| 66 | [Place sheets: the salmon river](#66-place-sheets-the-salmon-river) | Research | Medium | 3 | Parked |
+| 118 | [Place sheets: one UK map](#118-place-sheets-one-uk-map) | Research | Medium | 3 | Parked |
+| 75 | [Build the Mountain brook](#75-build-the-mountain-brook) | Data, then game | Large | 3 | Parked |
+| 78 | [Gravel beds for spawning fish](#78-gravel-beds-for-spawning-fish) | Research, trial | Medium | 3 | Parked |
+| 93 | [Chapter 5, for the whole map](#93-chapter-5-for-the-whole-map) | Design | Medium | 3 | Parked |
+| 121 | [French animals that need a large range](#121-french-animals-that-need-a-large-range) | Research | Small | 3 | Parked |
+| 117 | [Place sheet: the Camargue](#117-place-sheet-the-camargue) | Research | Small | 3 | Parked |
+| 101 | [Species that need several places](#101-species-that-need-several-places) | Research, design | Medium | 3 | Parked |
+| 115 | [Place sheets: the Marais poitevin](#115-place-sheets-the-marais-poitevin) | Research | Small | 3 | Parked |
+| 116 | [Place sheets: the Rance](#116-place-sheets-the-rance) | Research | Small | 3 | Parked |
+| 104 | [Under the sea: kelp, urchins and otters](#104-under-the-sea-kelp-urchins-and-otters) | Research | Medium | 3 | Parked |
+| 83 | [Species that move to a neighbor, with a limit](#83-species-that-move-to-a-neighbor-with-a-limit) | Script, then game | Medium | 2 | Stopped |
+| 128 | [Build places that need a neighbor](#128-build-places-that-need-a-neighbor) | Game | Medium | 2 | Stopped |
+| 109 | [One waterfront for the Delaware](#109-one-waterfront-for-the-delaware) | Research | Small | 2 | Stopped |
+| 125 | [Smaller screens: Map](#125-smaller-screens-map) | Repo | Small | 2 | Stopped |
+| 133 | [River maps for France and the coast](#133-river-maps-for-france-and-the-coast) | App | Medium | 2 | Stopped |
+| 112 | [How far the New York map reaches](#112-how-far-the-new-york-map-reaches) | Research | Small | 3 | Stopped |
+| 113 | [The Leyre delta and Sore](#113-the-leyre-delta-and-sore) | Research | Small | 3 | Stopped |
+| 114 | [The Guiers Mort before and after](#114-the-guiers-mort-before-and-after) | Research | Small | 3 | Stopped |
+| 55 | [A map with real choices](#55-a-map-with-real-choices) | Design | Medium | 3 | Stopped |
 
-**Order** as in the table. Build no new drought rule: the clearer words of 51 are the decision. Research can go side by side with the rest. Only one open pull request at a time touches the [rules of the game](implementation.md#where-the-rules-are).
+**Order** as in the table. 154 and 156 are in review. Build no new drought rule: the clearer words of 51 are the decision. Research can go side by side with the rest. Only one open pull request at a time touches the [rules of the game](implementation.md#where-the-rules-are).
 
-**Where this leads.** The player wants whole maps with all our ideas and a good strategy, and land that can become something else. The [maps page](maps.md) holds the draft and the [player's decisions to come](maps.md#decisions-for-the-player). The sheets fill it in, 48 and 60 test its strategy, 63 carries the land.
+**Where this leads.** One cohesive story, map after map, and Skirmish beside it. The [maps page](maps.md) and the sheets are the stock of places to choose from.
 
 **Stop and ask** in the pull request, and go on with the next task, when: a saved game would play differently, a place that no task names would be added, a rule rests on a source that does not say it, or a task turns out twice its size.
 
@@ -85,18 +93,19 @@ The reviewer sets the priority. When a map is finished, the tasks of the next on
 A task that turns out to need a change to the rules of the game or a new `LONG_RULES` number should stop there. Say so in the pull request instead.
 
 **Decided**
-- **On the world map a place is one place.** (Player, December 2026.) It has one land and one starting point. Another condition of a similar place is another patch on the map. Picking a start, and dealing a land by chance, belong to single patches and Practice. The [world plan](world-plan.md) says how to get there
+- **Campaign, Skirmish, and an archive.** (Player, December 2026.) The game is played as the [story campaign](story-campaign.md) or as Skirmish. The world map of today becomes an archive on the side: it shows what we have, gets no new places or features, and goes away in the end. We learn from it. Its patches and their IDs are used again, with new links and a story. **This comes before every older decision below about the world map**
+- **On a map a place is one place.** Also in the campaign. (Player, December 2026.) It has one land and one starting point. Another condition of a similar place is another patch on the map. Picking a start, and dealing a land by chance, belong to single patches and Practice. The [world plan](world-plan.md) says how to get there
 - **A place is won as what it is.** (Player, December 2026.) Turning into a wood is a bad outcome, unless the scenario is to change the meadow into a wood. The player's words: "that's a scenario choice. The victory criteria should include meadow. If not all land will converge". A Beaver pond needs its beavers and any 4 kinds that cannot live without the water. A Meadow has to be a stable meadow with its own species, and a full thicket loses them, a few each turn with a warning ([review](balance-review.md))
 - **An invader may come, but not stay.** (Player, December 2026.) A goal counts only those still here after the player had a turn to act. What matters is that the species survive
 - **Late game and the hunt wait.** (Player, December 2026.) No limit on space or saved effort for now, as it could make goals impossible. A dearer yearly hunt, maybe later
-- **Always a choice of two.** (Player, December 2026.) A new map offers two places to begin, and each step opens two more. No fixed order, and no count of games played
+- **Always a choice of two.** Not for the campaign's first map, which the player designed as one patch after the other. Open for later maps. (Player, December 2026.) A new map offers two places to begin, and each step opens two more. No fixed order, and no count of games played
 - **Places differ in how they are fixed.** (Player, December 2026.) Fewer near copies. The same volunteers must not be the answer everywhere, and some places cannot be finished without a neighbor
 - **Water** ([plan](water-plan.md)): the overflow pond waits, because in the plan's test it cost about as many ponds as it saved
 - **Ideas kept from the old plans** stay in the roadmap. None becomes a task yet
 - **One fresh start, only once.** Games begun before rules 24 were dropped in [#197](https://github.com/adrien59cadri/living-patch/pull/197). From now on every rule that a saved game began with stays supported, as before. Only the player can ask for another reset. No agent proposes one as part of a task
 - **Late in a game**: no shared work budget. It would have mattered in 4 of 268 turns. Measure again once the water box is in, then look at one [great work](late-game.md)
-- **One system.** A new place is a patch on the map, with its own species, land and actions, played like every other patch. No more separate small games
-- **New places go straight on the map**, marked as in development until the player says that they are ready. They need no trial first. The Élorn valley stays in development until the player has played it
+- **One system.** A new place is a patch of the campaign or of Skirmish, with its own species, land and actions, played like every other patch. No more separate small games
+- **No new places on the old world map.** The Élorn valley stays in development until the player has played it
 - **The oyster reef waits for the player's verdict.** In the review the first chapter took 15 turns (median), and its only goal is to survey ten times. Whether that is fun is for the player to say. Its goals changed before anyone could save a game, but from now on a change needs a new rules number
 - **Late in a game, a summary first?** #210 recommends an optional summary when no cards are left. The player has not decided yet, so nobody builds it
 - **Water belongs to every patch** and to every turn. The rules are in since number 23, the picture since #199
@@ -133,6 +142,8 @@ So a limit alone does not stop the big planting turns, and it only works if big 
 **Done when** the trial shows no place losing more than three species on average, and no turn above five cards for the simple player.
 
 ## 55. A map with real choices
+
+**Since the new direction**: stopped as a plan for the old world map. Ideas 1 and 3 stay useful when a campaign map has more than two patches.
 
 The player finished all five places and was "pretty much forced on the order", with no strategy. **A plan first**, then the player chooses.
 
@@ -171,6 +182,8 @@ The reviewer suggests 1 first, with more places than one needs to finish. See [m
 **Done when** no function in the file is over 120 lines, unit and browser tests pass unchanged, and pictures at 360 px before and after are the same.
 
 ## 125. Smaller screens: Map
+
+**Since the new direction**: stopped, as the screen goes away with the old world map.
 
 Build the map, the place details and the new game of `MapPage.tsx` apart. Rules and "done when" as in [task 62](#62-smaller-screens).
 
@@ -277,6 +290,8 @@ So few species stand out, and they are the right ones. Only about a third of the
 
 ## 75. Build the Mountain brook
 
+**Since the new direction**: parked. Build it as a campaign or Skirmish patch, not on the old world map, once the player picks it.
+
 **Goal.** A sixth place for the first map, as [in development](places.md). Its [sheet](sheets/pennsylvania.md#mountain-brook) calls it the strongest candidate. The choice: shade for the stream first, or the way for fish first.
 
 **Build**
@@ -319,6 +334,8 @@ For new games, only an invader or pest that was here when End was pressed and is
 
 ## 155. A thicket loses its meadow life
 
+**Since the new direction**: also needed by the campaign: its second patch starts as a thicket.
+
 A new thicket keeps all its meadow species for 4 turns, and they all go at once in young woods. The player wants them to go quickly in a full thicket: a few each turn, with a warning, so there is time to mow it back.
 
 **First a trial, no game changes.** Try two or three speeds with 24 Meadow deals: the player who mows, one who mows two turns too late, and one who stops. Name the species that go next turn. Mowing back stops it. Say how this fits the steps of `WOOD_RULES`, which are slower.
@@ -335,6 +352,8 @@ The game shows only the job of the current chapter. Add one line for each place:
 
 ## 148. A scenario that grows a wood
 
+**Since the new direction**: fits the new direction: a scenario chosen before play is a Skirmish patch. Still put off.
+
 **Put off by the player.** A field may grow from thicket to wood, and that is a failure. Some day a separate scenario, chosen before play, may have a wood as its goal, late in the campaign. No choice in the middle of an ordinary Meadow game. Under `WOOD_RULES`: its own goals, and the Backyard wood's species added to its deal only, from the thicket on. It uses the steps of [#331](https://github.com/adrien59cadri/living-patch/pull/331) and [#333](https://github.com/adrien59cadri/living-patch/pull/333).
 
 **Done when** the scenario can finish its chapters in a test, and the ordinary Meadow gets the same cards and score as without it.
@@ -347,11 +366,15 @@ The strip of steps shows before, now and next. On the map the place keeps its na
 
 ## 152. Where the fish ladder goes
 
+**Since the new direction**: parked until a campaign map is about fish.
+
 Since rules 26 ([#332](https://github.com/adrien59cadri/living-patch/pull/332)) new games offer a fish ladder nowhere, as the only barrier with one was the fictional way to Tinicum. The fish ladder was the player's idea. Find a real barrier with a ladder, or one where a ladder was weighed, on a creek of a playable place, with its source.
 
 **Done when** two options and a recommendation are recorded for the player. Build nothing before the answer.
 
 ## 83. Species that move to a neighbor, with a limit
+
+**Since the new direction**: stopped. In the campaign the story decides what moves between patches, such as the beavers that come downstream.
 
 **Goal.** From the player: species that leave a changing land may move next door, but one rich place in the middle must not fill the whole map for free.
 
@@ -384,6 +407,8 @@ Find a real lawn or playing field near Philadelphia that was changed, with the w
 
 ## 88. Each place is fixed its own way
 
+**Since the new direction**: no retrofit of the old world's places. What stays is the rule for every new patch: it has a job that no other patch has. Use [ways to fix](ways-to-fix.md) for the campaign's later maps, once the first can be played.
+
 **Goal.** From the player: volunteers and the trained group are one simple answer to every place. Give each place its own ways, so that two places with a similar problem still play differently. **A plan first, no code.** Start from the [ideas](world-plan.md#9-different-ways-to-fix-a-place).
 
 **So far** ([#324](https://github.com/adrien59cadri/living-patch/pull/324)): sources or "not found" for each place, and the jobs that the simple players use, in [ways to fix](ways-to-fix.md).
@@ -403,11 +428,15 @@ Find a real lawn or playing field near Philadelphia that was changed, with the w
 
 ## 128. Build places that need a neighbor
 
+**Since the new direction**: stopped. The campaign opens patches in order. The trial stays as a lesson.
+
 Build what the [trial](simulation-audit.md#places-that-need-a-neighbor) supports, for new games on the map: Tinicum Marsh first, which stops after chapter 3 until the old mill dams on Darby Creek are open ([task 145](https://github.com/adrien59cadri/living-patch/pull/332) moves them there). Lower Pennypack waits for eels only once its mouth is out of development. What arrives is a move in the saved game, so that it replays the same. The game says once what is missing, and the box on the map keeps it.
 
 **Done when** a test proves that every order of play can finish the map, and single patches and old games never wait.
 
 ## 93. Chapter 5, for the whole map
+
+**Since the new direction**: parked. It may become the campaign's last scene, which the story decides.
 
 **Goal.** From the player: a last chapter that is played on several places or on the whole watershed. The first ideas are in the [world plan](world-plan.md#10-chapter-5-belongs-to-the-whole-map). **No code changes in this task.**
 
@@ -465,11 +494,15 @@ For the [notes on pollution](knowledge/pollution.md):
 
 ## 123. A rule for pollution
 
+**Since the new direction**: for one campaign map. No code.
+
 From tasks 98 and 122, propose the smallest rule that makes a real choice between stopping, catching and cleaning, on one watershed. A bin takes effort every turn, a law is slow and then lasts. No new water system: use the [water box](water-plan.md).
 
 **Done when** a page of at most 700 words names the first place, the rule, and at most four questions for the player.
 
 ## 99. A score for endangered species
+
+**Since the new direction**: it counts the campaign and Skirmish, and shows in the achievements, not on a world map.
 
 **Goal.** From the player: one overall score for how much the player's patches support endangered species.
 
@@ -487,11 +520,15 @@ From tasks 98 and 122, propose the smallest rule that makes a real choice betwee
 
 ## 109. One waterfront for the Delaware
 
+**Since the new direction**: stopped. It settled which places the old world's next maps would get. Open it again if the story goes there.
+
 For the [draft](maps.md#the-delaware-at-philadelphia), after [task 141](sheets/pennsylvania.md#upper-neshaminy): Cramer Hill, Washington Avenue Pier and the mouth of the Pennypack ask nearly the same thing. Which one asks it best? Name what the others could ask instead, or drop them.
 
 Found nothing after an honest look? Write "not found" with where you looked. That finishes the task.
 
 ## 112. How far the New York map reaches
+
+**Since the new direction**: stopped. It settled which places the old world's next maps would get. Open it again if the story goes there.
 
 For the [draft](maps.md#new-york-harbor): is Piermont too far up the Hudson for one map? Do Gansevoort and the oyster reef ask two different questions? Recommend the final four or five places.
 
@@ -499,17 +536,23 @@ Found nothing after an honest look? Write "not found" with where you looked. Tha
 
 ## 113. The Leyre delta and Sore
 
+**Since the new direction**: stopped. It settled which places the old world's next maps would get. Open it again if the story goes there.
+
 For the [Leyre](maps.md#leyre-and-arcachon-bay): has the sea been let back into Malprat since the project page was written, and what came? Which stream drains the trial plots of Sore?
 
 Found nothing after an honest look? Write "not found" with where you looked. That finishes the task.
 
 ## 114. The Guiers Mort before and after
 
+**Since the new direction**: stopped. It settled which places the old world's next maps would get. Open it again if the story goes there.
+
 Did fish or insects come back after the Antonins and Laiterie weirs were removed? Look for the park's or the fishing federation's counts, with dates. One more place with a choice of its own near the [confluence](maps.md#guiers-mort-a-first-mountain-valley).
 
 Found nothing after an honest look? Write "not found" with where you looked. That finishes the task.
 
 ## 101. Species that need several places
+
+**Since the new direction**: parked. A species that ties several maps together could carry the story. Without the world map, only the campaign can show it.
 
 **Goal.** The player's idea: [three levels of connection](maps.md#what-joins-places-on-three-levels). Places on a map are truly connected, the world map joins maps, and a species is safe only when several places are healthy. **No code changes.** Start from the page of [task 94](#94-animals-that-need-a-large-range).
 
@@ -549,11 +592,15 @@ Build the three starts and goals that passed in the [measurement](simulation-aud
 
 ## 133. River maps for France and the coast
 
+**Since the new direction**: stopped, as no new maps are drawn on the old world map.
+
 **Goal.** Step 3 of [the plan](campaign-map.md#delivery-smallest-first): the same maps for the Élorn, the other French rivers and New York Harbor, with their future places. English and French names.
 
 **Done when** no place of today is lost, each future place stands on its own river, and all checks pass. Klamath and a UK map wait for their research.
 
 ## 139. Known, accessible, paid
+
+**Since the new direction**: this carries the campaign's unlocking, such as hunting, weeding and mowing that need volunteers ([table](story-campaign.md#what-people-can-do)). Do steps 1 and 2, with "needs volunteers" as one more thing in the list. Step 3 is replaced by the campaign's own order, and step 4 by its table. "Known" is kept with the campaign. Skirmish knows everything. The end of step 3 and 4 no longer counts for "done when".
 
 From the player: a technique works in a patch when it is **known** in the campaign, **accessible** in this place and chapter, and **paid** for. The [whole tree](learning-tree.md#the-whole-tree) and its [rules](learning-tree.md#what-the-player-sees). After [task 91](https://github.com/adrien59cadri/living-patch/pull/325), or the first map cannot be finished without the trained group.
 
@@ -566,6 +613,8 @@ One pull request each:
 **Done when** all four are merged, and the design and How to play say it.
 
 ## 140. Volunteer levels that do something new
+
+**Since the new direction**: in the campaign volunteers open other work. Look at levels again after the first map has been played, so that there are not two systems.
 
 From the player: volunteers can rise one level in each chapter, and **each level is paid**, as training is today. Level 1 is invited in chapter 1. In chapter 2 you pay to raise it to level 2, and so on.
 
@@ -592,3 +641,60 @@ From the player: volunteers can rise one level in each chapter, and **each level
 **Goal.** [What restoration teams can do](knowledge/restoration-work.md) still lacks a third way to hold a bank, to remove weeds and to let fish pass, and most local prices, permits and upkeep. Look for these, first near Philadelphia. Write "not found" where nothing turns up, and invent no step of the [learning tree](learning-tree.md) meanwhile.
 
 **Done when** each of the three jobs has a third sourced way, or the page says where was looked.
+
+## 157. Campaign, Skirmish, archive in the menu
+
+Show the game as the player sees it now: **Campaign** and **Skirmish** first, and the world map on the side as **Archive**.
+
+- Skirmish holds Today's patch, Long and Practice, with the addresses and saves of today
+- The archive is the world map as it is. It can still be looked at and played, says in one line that it is no longer developed, and is not where a new player is sent
+- No rule and no save changes. "Go on" still opens a world patch that was played last
+- Until the campaign can be played, its row says that it is coming
+
+**Done when** old links and saves open as before, browser tests cover the three choices at 360 px, and the design and How to play use the new names.
+
+## 158. The frame of the campaign
+
+Step 1 of the [build order](story-campaign.md#build-order), without the patches: a save of its own next to the older trial, a small map with a locked patch, and decks that show only in the campaign. Reuse `lib/campaign.ts`.
+
+**Done when** a test campaign with two borrowed patches opens the second after the first, the older trial and all other saves are untouched, and the test decks show nowhere else.
+
+## 159. Campaign patch 1: the creek
+
+[The creek](story-campaign.md#①-the-creek), with plain text: its deck, start, two beats and goals. A new rules number only if one is needed, for the campaign's places alone.
+
+**Done when** the careful bot finishes 48 of 48 deals or the pull request says why not, planting alone does not finish it, and older games play back the same.
+
+## 160. A dry creek that becomes a pond
+
+The new land of [patch 2](story-campaign.md#②-the-dry-creek): thicket, creek banks with trees, beaver pond. **First a trial outside the game's code**, 48 deals: mow and plant, mow without planting, plant without mowing, neither fence nor hunt. Try 2 to 4 mowings and 3 to 6 turns until an opened third closes. Beavers build the dam, never the player.
+
+**Then build** what the trial supports, behind a new rules number, for this patch only.
+
+**Done when** the first way wins and the others do not, the trial is in `docs/simulation-audit.md`, and older games play back the same.
+
+## 161. Campaign patch 2: the dry creek
+
+Its deck, three beats, the three states on screen, and the warning that the flood kills trees before it does. No yearly hunt, with the reason.
+
+**Done when** the whole starting level can be played from the first turn to its end, on a phone, and says that another map will follow.
+
+## 162. The story of the first map
+
+Texts for the five beats, in English and French, from the drafts in the [design](story-campaign.md#how-the-story-is-told): no characters, one or two lines, only about the land. What is said about nature needs a source.
+
+**Done when** the player has read it in the game.
+
+## 163. What each old patch is good for
+
+**No code.** One row for each place of the old world, by its ID: what it teaches, what [measurements](balance-review.md) and players found wrong, what must be mapped or linked anew, and where it fits: a campaign map, Skirmish, both, or neither. Say what each reuse does to old saves. A new start or new species for an ID changes its deals, so a copy with its own ID is safer.
+
+Look at Pennypack Creek first: which part could be one campaign map, with real water links and three to five patches?
+
+**Done when** every place has a row in `docs/story-campaign.md` or a page linked from it, and the player has at most four questions to answer.
+
+## 164. Take the old world away
+
+Not before the campaign's first map is played and liked. List first what depends on the world map: saves, help between patches, streams and corridors, learning, achievements, Copy map, replays. Then propose what happens to each, above all to **games in progress**. The player decides before anything is removed.
+
+**Done when** the player has said yes to the list, and removing is split into small steps.

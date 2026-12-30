@@ -4,9 +4,7 @@ The story mode, on trial: turn it on in Settings. Status is in the [roadmap](roa
 
 Year one is playable. The longer arc below is a proposal.
 
-**Decided since** (the player, December 2026): the world map itself becomes the campaign, and maps open one after another. [The plan](campaign-map.md) works out what moves there. Where the text below says otherwise, that decision counts.
-
-**Newer**: the player also designed a [story campaign](story-campaign.md) with places and saves of its own, apart from the world map. It does not change this trial.
+**Decided since** (the player, December 2026): the [story campaign](story-campaign.md), with places and saves of its own, takes the place of this trial and of the world map. The trial stays playable until its first map can be played.
 
 - **What it is**: the map played as one long story, "Bring the creek back". It should last for **hours, over many visits**, not one evening. The free map stays next to it, and no place is ever locked there
 - **How long**: a player reported 3 to 15 seconds a turn. So 300 to 400 turns are between 15 minutes and 1 hour 40, and hours of play can't come from turns alone. It takes many short missions, each with a problem of its own, and decisions that need thought

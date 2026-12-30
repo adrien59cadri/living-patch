@@ -13,14 +13,15 @@ December 2026. What comes next, and ideas that are not tasks yet. Nothing here h
 
 ## Next
 
-One map is finished at a time.
+The game becomes a **[story campaign](story-campaign.md)** and **Skirmish**, the single patches of today. The world map becomes an **archive**: nothing new is built for it, and it goes away in the end (the player, December 2026).
 
-1. **Pennypack Creek** (now). A pond and a meadow are won as themselves [since rules 27](https://github.com/adrien59cadri/living-patch/pull/339). Next [invaders that count only if they stay](tasks.md#154-only-invaders-that-stay-count), [the end goal in words](tasks.md#156-say-what-a-finished-place-is) and [a thicket that loses its meadow life](tasks.md#155-a-thicket-loses-its-meadow-life). Then [one late job for each place](tasks.md#88-each-place-is-fixed-its-own-way), the mouth and the worn-out field
-2. **What a finished place is**, in every place, and maps that open one after another
-3. **Choices that count**: land that changes, places that need a neighbor, a goal for the day
-4. **The Delaware, then the Élorn**
+1. **Finish what is in review**: [invaders that count only if they stay](tasks.md#154-only-invaders-that-stay-count) and [the end goal in words](tasks.md#156-say-what-a-finished-place-is). Then [a thicket that loses its meadow life](tasks.md#155-a-thicket-loses-its-meadow-life). Both ways to play gain from them
+2. **The campaign's first map**, tasks 157 to 162. They wait for the player's go-ahead
+3. **What each old patch is good for** ([task 163](tasks.md#163-what-each-old-patch-is-good-for)), before the second map is chosen
+4. **Skirmish**: [goals for daily patches](tasks.md#127-build-the-goals-for-daily-patches)
+5. **Take the old world away** ([task 164](tasks.md#164-take-the-old-world-away)), once the campaign stands by itself
 
-[Measurements](simulation-audit.md) from December 2026 show what is missing for point 3. The order of places hardly matters, and neither does which species you plant after the first chapter. The [review](balance-review.md) adds that six of nine places are won by one recipe, so a job of its own for each place comes first. **Limited room for plants** and less saved effort are put off by the player: they could make goals impossible.
+The [review](balance-review.md) of the old world shows what to avoid: six of nine places are won by one recipe, and the order of places hardly matters. **Limited room for plants** and less saved effort are put off by the player: they could make goals impossible.
 
 **Who does what.** The laptop does what takes long or has a clear check. The reviewer writes and reviews the tasks, and talks with the player before a rule changes. Rule changes go one at a time.
 
@@ -31,7 +32,7 @@ One map is finished at a time.
 3. **Make one late decision worth weighing.** In the [Step back audit](https://github.com/adrien59cadri/living-patch/pull/181), care earned the achievement on 11 of 12 seeds and points on 10. Yet only 4 of 480 care turns after chapter four offered two affordable actions among planting, pulling, paying, dam work and nursery construction. That count includes turns after success. It cannot tell us whether players cared about either option.
 
    Have the laptop export chapter-five replay links from the audit for seeds `long-p3001!valley1` and `long-p3004!valley1`. The reviewer can then try both with the player. Care won on the first and stalled on the second. Try a paper version where the next payment competes with preparing a vulnerable wet margin. Ask when the player would defer payment and why. Before adding another rule, compare turns **before success**, repeated offers, spare effort and losses against the same 12 seeds. Keep the one monitoring group and leave the trial optional during review.
-4. **Test moving a map between devices.** Use [Copy map](https://github.com/adrien59cadri/living-patch/pull/179) on one device and preview it on another with a different region already in progress. Check a disabled pack, conflicting difficulty and an older saved patch. A refusal should identify the first problem and leave both regions intact. For a valid transfer, compare the next turn, stream connections and lessons, then undo and check the original map. Keep a small, versioned example in the replay tests.
+4. **Test moving a map between devices.** Only if the campaign gets a copy function; the world map becomes an archive. Use [Copy map](https://github.com/adrien59cadri/living-patch/pull/179) on one device and preview it on another with a different region already in progress. Check a disabled pack, conflicting difficulty and an older saved patch. A refusal should identify the first problem and leave both regions intact. For a valid transfer, compare the next turn, stream connections and lessons, then undo and check the original map. Keep a small, versioned example in the replay tests.
 
 ## On trial
 
@@ -40,7 +41,7 @@ See the [follow-up plan](#playtest-questions) for playtest prompts and decisions
 | Trial | What to find out |
 |---|---|
 | [Slower pace](archive/slower-pace.md): two species a turn, and plants take time to grow | Is each species remembered? Is waiting for a tree fun? |
-| [Bring the creek back](campaign.md): year one of a story, six missions | Is it fun enough for a second year? |
+| [Bring the creek back](campaign.md): year one of a story, six missions | What to carry into the [story campaign](story-campaign.md), which takes its place. No second year |
 | [The valley without us](https://github.com/adrien59cadri/living-patch/pull/181) | When would the player delay stepping back, and what would they do instead? |
 | France: the Élorn valley near Brest ([places](places-france.md)) | Does it play differently enough from Pennsylvania? |
 
@@ -53,7 +54,7 @@ From the [audit](simulation-audit.md), in the suggested order.
 | **P4 · Explanations** | Small | The debug log says which need was lost ([how](simulation.md#reproduce-a-report)). Left: test whether the order of feeding should matter |
 | **P6 · Balance** | Medium | [Measured](simulation-audit.md#is-there-one-best-way-to-play-rules-24-december-2026): volunteers are a real choice, and effort piles up late. Put off by the player: limited room for plants, a limit on spare effort and a dearer hunt ([task 54](tasks.md#54-effort-that-cant-be-hoarded), [great works](late-game.md)) |
 | **P5 · Ecological depth** | Large | Shared food, cycles of predator and prey, slow recovery, [seasons](archive/seasons-plan.md). One at a time, each with a scenario that shows the difference |
-| **P8 · Connected landscapes** | Large | Effects downstream, refuges and return through corridors ([task 89](simulation-audit.md#places-that-need-a-neighbor), [task 83](tasks.md#83-species-that-move-to-a-neighbor-with-a-limit)). A change in one patch can be traced to an action in another |
+| **P8 · Connected landscapes** | Large | Between campaign patches only: effects downstream, refuges and return through corridors ([trial](simulation-audit.md#places-that-need-a-neighbor)). A change in one patch can be traced to an action in another |
 
 Before P5 and P6, agree on targets for new deals. Existing saves keep their rules, moves and results.
 
@@ -78,7 +79,7 @@ Keep the distinction between residents that depend on local food and roaming ani
 
 ### Questions retained from earlier plans
 
-- [Game modes](archive/game-modes.md). Try missions as a colored route on the world map. Keep campaign saves separate. Keep Single patch independent and one difficulty across each world.
+- [Game modes](archive/game-modes.md). Keep campaign saves separate and Skirmish independent.
 - [Slower pace](archive/slower-pace.md). Test a combined card and action area, readability at 100 residents and recurring late work. Ask what players remember placing and whether they can tell why a plant still needs time.
 - [Seasons](archive/seasons-plan.md) stay on hold. Check winter food, bloom and fruit dates first. Try simulation variant 8 with one winter turn. Check four months of puzzles, careless success below 50% and whether players can explain departures. Test establishment and water together before seasonal drought, seed banks and multi-year dispersal.
 - Before multi-year play, test a local profile, a full progress backup and persistent browser storage. Defer accounts and sync until requested. Keep personal sightings separate from the game journal.
@@ -95,9 +96,10 @@ Keep the distinction between residents that depend on local food and roaming ani
 
 ### Map progression
 
+Ideas from the old world map, kept for campaign maps with several patches.
+
 - **To watch**: the same first chapter three times over feels like work. An opened neighbor should help the next patch enough to skip some of it
 - **One long goal that rewards the order**: for example eels all the way to the Backyard wood in the fewest turns, kept in the achievements
-- **The world map becomes the campaign** (decided by the player, December 2026): maps open one after another, the first is the easiest, and each new one brings new work and new kinds of places. See [maps](maps.md#one-map-after-another) and [The plan](campaign-map.md)
 
 **Help between patches, later**
 

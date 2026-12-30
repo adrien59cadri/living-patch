@@ -4,7 +4,16 @@ Design for a campaign of its own, separate from the world map. Nothing here is b
 
 **Why separate** (the player): the world map is a mix of everything, without one cohesive story. Here the story comes first, and each map and patch is made to serve it.
 
-**Parts marked ✍️ belong to the story.** The player gives its direction. Until then they say only what the land does. Numbers are proposals to test, unless a source is linked.
+Numbers are proposals to test, unless a source is linked.
+
+## How the story is told
+
+Decided by the player: **like Terra Nil. The land is the story.**
+
+- **No characters, on any map.** Nobody asks for help, and nobody has a name. The player is the person holding the phone
+- **The story is cause and effect.** Something was taken from this land, so something else fell apart. The player puts the pieces back in the right order, and the land does the rest
+- **It shows before it tells.** The picture changes from bare to green to flooded. Text is one or two short lines when a beat begins and ends, about the land: what happened here, and what changed
+- **Each map is one transformation** that can be seen at a glance, before and after
 
 ## What is separate, and what is shared
 
@@ -12,10 +21,28 @@ Design for a campaign of its own, separate from the world map. Nothing here is b
 |---|---|---|
 | Places | Its own, made for the story | As today |
 | Opens | One patch after another, then one map after another. Only the first patch is open at the start | As today. The story locks nothing there |
+| Future | Grows | [An archive](#campaign-skirmish-archive), then gone |
 | Saves | Its own | As today |
 | Work the player knows | Learned in the story, for the story | [Learning tree](learning-tree.md) |
 
-They share the species, links, sources, pictures and rules of the simulation. The older trial, [Bring the creek back](campaign.md), keeps its missions and saves. Whether to retire it is decided once this one can be played.
+They share the species, links, sources, pictures and rules of the simulation. The older trial, [Bring the creek back](campaign.md), keeps its missions and saves. This campaign takes its place once the first map can be played.
+
+## Campaign, Skirmish, archive
+
+| The player sees | What it is | Now |
+|---|---|---|
+| **Campaign** | The story, map after map | To build |
+| **Skirmish** | One patch for its own sake. Today's patch, Long and Practice | Built, as "Single patch" |
+| **Archive**, on the side | The world map as it is today, to look at and learn from | Built, as "World". Gets nothing new |
+
+The archive goes away once we have taken from it what we need ([task 164](tasks.md#164-take-the-old-world-away)). Its patches come back with their IDs, but with new links and a story ([task 163](tasks.md#163-what-each-old-patch-is-good-for)). Part of Pennypack Creek may become a campaign map.
+
+**What the old world taught us**, from the [review](balance-review.md) and the [measurements](simulation-audit.md)
+
+- Six of nine places were won by one recipe. So each patch gets a job that no other has
+- The order of places hardly mattered. So here one patch causes the next: water and beavers come downstream
+- A pond could be won by draining it. So a patch is won as what it should become
+- The same first chapter again and again feels like work. So later patches skip what is known
 
 ## Map 1: the starting level, two patches
 
@@ -50,16 +77,20 @@ What was learned in ① is known in ②, but volunteers are invited again. Work 
 
 **The problem to discover.** What you plant gets eaten. Weeds take the space that deer clear. So the order matters: people, then deer and weeds, then plants.
 
-| Beat | The player | Done when | Story |
+| Beat | The player | Done when | What the land tells (draft) |
 |---|---|---|---|
-| 1. An empty bank | Plants, sees it eaten, invites volunteers, hunts and weeds | Herd at 2 or fewer, no weeds for 3 turns, 3 kinds of plants that hold the bank | ✍️ Who asks for help, and why this creek |
-| 2. Life returns | Fills the food web, trains volunteers, sets up the yearly hunt | 8 kinds of animals, then **5 quiet turns** in a row | ✍️ The first animal that comes back |
+| 1. An empty bank | Plants, sees it eaten, invites volunteers, hunts and weeds | Herd at 2 or fewer, no weeds for 3 turns, 3 kinds of plants that hold the bank | "The creek still runs. Almost nothing grows beside it. The deer eat what comes up, and weeds take the rest." |
+| 2. Life returns | Fills the food web, trains volunteers, sets up the yearly hunt | 8 kinds of animals, then **5 quiet turns** in a row | "The bank is green again." Then the first animals that came back, by name |
 
 **Stable** means those 5 quiet turns: nothing lost, no weed spreading, and the herd held low. The goals are modest on purpose. Finishing opens ②.
 
 ### ② The dry creek
 
-**Start.** A drained creek bed in a thicket of multiflora rose. Rain runs off and leaks away. Fewer deer (herd of 3, just enough to eat one plant a turn).
+**What happened here.** This was once a marsh. It was drained, its trees were cut, and the beavers are gone. With no beavers there is no dam, so the creek runs dry.
+
+**The way back**, each step needing the one before: clear the thicket and the invasive plants → bring back the trees → the beavers return → they build the dam → the land floods again.
+
+**Start.** A dry creek bed in a thicket of multiflora rose. Rain runs off and leaks away. Fewer deer (herd of 3, just enough to eat one plant a turn).
 
 The land changes in three states, and the screen always shows all three with what the next one needs:
 
@@ -69,11 +100,11 @@ The land changes in three states, and the screen always shows all three with wha
 | **B. Creek banks with trees** | Willow, birch and maple over a small creek | 3 kinds of bank trees thriving, so that beavers find food. They come by themselves |
 | **C. Beaver pond** | Dam, open water, dead trees standing | 4 beavers build. The water rises one step every third turn, from wet meadow to marsh to pond |
 
-| Beat | The player | Done when | Story |
+| Beat | The player | Done when | What the land tells (draft) |
 |---|---|---|---|
-| 3. The thicket | Mows, a third at a time | All three thirds opened | ✍️ Why the creek ran dry |
-| 4. Young trees | Plants, fences, hunts once if needed | 3 kinds of bank trees thriving | ✍️ Waiting. Doubt? |
-| 5. The builders | Watches, keeps weeds out, chooses plants for wet ground | 4 beavers, at least a marsh, 4 kinds of water life, 5 quiet turns | ✍️ The beavers arrive, and people step back |
+| 3. The thicket | Mows, a third at a time, and pulls weeds | All three thirds opened | "This was a marsh. It was drained, and its trees were cut. Without trees there are no beavers. Without beavers, no water stays." |
+| 4. Young trees | Plants, fences, hunts once if needed | 3 kinds of bank trees thriving | "Willow, birch and maple. This is what beavers eat, and what they build with." |
+| 5. The builders | Watches, keeps weeds out, chooses plants for wet ground | 4 beavers, at least a marsh, 4 kinds of water life, 5 quiet turns | "The beavers are back. The rest is their work." Then the water rises |
 
 **Three choices that make it a game**
 
@@ -91,7 +122,8 @@ The land changes in three states, and the screen always shows all three with wha
 | Mowing three times | Penn State: multiflora rose takes ["3-6 mowings over a period of more than one year"](https://extension.psu.edu/multiflora-rose-control-in-pastures) [K256]. It says nothing about planting trees after | Supported for pastures. The rest is a game rule |
 | Beavers need trees and a stream | They eat willow, birch and maple, and like slow streams narrow enough to dam [K89] | Supported |
 | The flood kills trees, and birds use them | "Within a few years", and the snags are homes for cavity-nesting birds [K89] | Supported |
-| Trees bring the creek back | **Not found.** Do not claim it. In B the creek runs after rain, and only the dam holds the water | Open |
+| Without beavers the creek runs dry | Beaver dams raised water storage in [Washington State](https://pubs.usgs.gov/publication/70233469). Nothing found for Pennsylvania. Say that the dam holds the water, not that every creek without beavers is dry | Partly |
+| Trees alone bring the creek back | **Not found.** Do not claim it. In B the creek runs after rain, and only the dam holds the water | Open |
 | 3 kinds, 4 beavers, every third turn | Game rules. The last two are used today | Invented |
 
 ## Reused, and new
@@ -130,9 +162,7 @@ Not designed. The next map waits for the player's decision. These places and les
 | Hedges, mud and salmon | Élorn valley |
 | Building a reef | New York Harbor |
 
-## Story: what is needed ✍️
+## Still open
 
-1. **Who is the player?** A neighbor, a ranger, someone who inherited land?
-2. **Who else is there?** One person who returns on every map carries a story well.
-3. **Why did the second creek run dry?** An old ditch, a road, trapped-out beavers? It must fit the "leaks away" start.
-4. **Tone, and the last scene** of the whole campaign.
+1. **The next map**, to be decided by the player
+2. **The last scene of the campaign.** In Terra Nil people clear away their own traces at the end. We have [Step back](game-design.md#the-valley-without-us-trial), where the land stands without help. It could end every map, or only the last

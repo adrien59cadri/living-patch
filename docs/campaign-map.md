@@ -1,5 +1,7 @@
 # The world map as the campaign
 
+> **Archive direction (the player, December 2026).** The world map of today becomes an archive and goes away in the end. The game is the [story campaign](story-campaign.md) and Skirmish. This page stays as a record and a stock of ideas, not as a plan to build.
+
 Plan from task 74, not a game change. First map: Pennypack. Choose **Backyard wood or Beaver pond**: manage light and weeds, or dam and water. Finishing chapter 4 counts as one finished place; play may continue.
 
 ## Opening maps
