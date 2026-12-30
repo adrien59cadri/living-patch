@@ -1,5 +1,7 @@
 # The learning tree: a plan
 
+> **Since December 2026** the campaign starts with a [small tree of its own](story-campaign.md#the-technology-tree) and takes tools from this page map by map. Where a tool is "known" by finishing a place of the old world, that no longer holds.
+
 December 2026, from the player's ideas. **Nothing here is built.** Today's [tree](../app/src/lib/tree.ts) has three branches for the whole map.
 
 **In short.** Three questions, always in this order. A technique works in a patch only when all three are a yes:

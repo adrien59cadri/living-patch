@@ -18,7 +18,7 @@ The game becomes a **[story campaign](story-campaign.md)** and **Skirmish**, the
 1. **Finish what is in review**: [invaders that count only if they stay](tasks.md#154-only-invaders-that-stay-count) and [the end goal in words](tasks.md#156-say-what-a-finished-place-is). Then [a thicket that loses its meadow life](tasks.md#155-a-thicket-loses-its-meadow-life). Both ways to play gain from them
 2. **The campaign's first map**, tasks 157 to 162. They wait for the player's go-ahead
 3. **What each old patch is good for** ([task 163](tasks.md#163-what-each-old-patch-is-good-for)), before the second map is chosen
-4. **Skirmish**: [goals for daily patches](tasks.md#127-build-the-goals-for-daily-patches)
+4. **Skirmish**: [goals for daily patches](tasks.md#127-build-the-goals-for-daily-patches). For both, [tools in the encyclopedia](tasks.md#165-tools-in-the-encyclopedia)
 5. **Take the old world away** ([task 164](tasks.md#164-take-the-old-world-away)), once the campaign stands by itself
 
 The [review](balance-review.md) of the old world shows what to avoid: six of nine places are won by one recipe, and the order of places hardly matters. **Limited room for plants** and less saved effort are put off by the player: they could make goals impossible.

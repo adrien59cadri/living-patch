@@ -43,6 +43,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 62 | [Smaller screens](#62-smaller-screens) | Repo | Small | 2 | Open |
 | 127 | [Build the goals for daily patches](#127-build-the-goals-for-daily-patches) | Game | Small | 2 | Open |
 | 163 | [What each old patch is good for](#163-what-each-old-patch-is-good-for) | Design | Medium | 2 | Open |
+| 165 | [Tools in the encyclopedia](#165-tools-in-the-encyclopedia) | App | Medium | 2 | Waits for the player |
 | 142 | [Soil that recovers](#142-soil-that-recovers) | Script, then rules | Medium | 3 | Open |
 | 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 3 | After 161 |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | 3 | Later |
@@ -600,7 +601,7 @@ Build the three starts and goals that passed in the [measurement](simulation-aud
 
 ## 139. Known, accessible, paid
 
-**Since the new direction**: this carries the campaign's unlocking, such as hunting, weeding and mowing that need volunteers ([table](story-campaign.md#what-people-can-do)). Do steps 1 and 2, with "needs volunteers" as one more thing in the list. Step 3 is replaced by the campaign's own order, and step 4 by its table. "Known" is kept with the campaign. Skirmish knows everything. The end of step 3 and 4 no longer counts for "done when".
+**Since the new direction**: this carries the campaign's unlocking, such as hunting, weeding and mowing that need volunteers ([table](story-campaign.md#what-people-can-do)). Do steps 1 and 2, with "needs volunteers" as one more thing in the list. Step 3 is replaced by the campaign's own order, and step 4 by its table. "Known" is kept with the campaign. Skirmish knows everything. Tools outside the [campaign's tree](story-campaign.md#the-technology-tree) stay in the code and are not shown in the campaign. The end of step 3 and 4 no longer counts for "done when".
 
 From the player: a technique works in a patch when it is **known** in the campaign, **accessible** in this place and chapter, and **paid** for. The [whole tree](learning-tree.md#the-whole-tree) and its [rules](learning-tree.md#what-the-player-sees). After [task 91](https://github.com/adrien59cadri/living-patch/pull/325), or the first map cannot be finished without the trained group.
 
@@ -698,3 +699,11 @@ Look at Pennypack Creek first: which part could be one campaign map, with real w
 Not before the campaign's first map is played and liked. List first what depends on the world map: saves, help between patches, streams and corridors, learning, achievements, Copy map, replays. Then propose what happens to each, above all to **games in progress**. The player decides before anything is removed.
 
 **Done when** the player has said yes to the list, and removing is split into small steps.
+
+## 165. Tools in the encyclopedia
+
+From the player: tools and actions are a collection, like species and places. One page lists them all, by branch, from the list in `actions.ts`, so that nothing is written twice. Each tool says what it does, what it needs first, its price, where it can be used, and what people really do, with a source or "not found". It also says whether the campaign has it yet.
+
+Look first at what [In real life](../app/src/pages/RealLifePage.tsx) already tells, and extend it rather than repeat it. No rules change. Ideas that are not built, such as feeders, are not listed.
+
+**Done when** every action of the game has its entry, a test finds none missing, and pictures at 360 px are in the pull request.

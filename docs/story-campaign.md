@@ -69,6 +69,32 @@ Both are invented places on a small stream in eastern Pennsylvania. The second o
 
 **What the level teaches.** Patch ①: take away what does the harm, and the land recovers. Patch ②: prepare the land, and an animal finishes the work.
 
+### The technology tree
+
+Drawn by the player. **This is the whole tree of the campaign for now**: what map 1 needs, and nothing else.
+
+```
+ Plant                     from the start
+ Volunteers ─┬─ Weeding ───── Automatic weeding
+             ├─ Hunt once ─── Yearly hunt
+             └─ Mowing        opens with patch ②
+ Fencing                      opens with patch ②
+```
+
+- **The tree grows with the maps.** A later map adds a tool when its land needs it, never before
+- **Nothing is removed from the code.** Tools outside the tree are not shown in the campaign. Skirmish and older games keep them
+- **All tools have a page in the encyclopedia**, beside species and places: what it does, what it is like in real life, and where it is used ([task 165](tasks.md#165-tools-in-the-encyclopedia))
+
+| Waiting for a later map | Today |
+|---|---|
+| Automatic mowing | Built, as "A third each year" |
+| Nest boxes | Built |
+| Beaver dam analog, built by people | New. A dam by people exists, but not this kind. Sources so far are from the west [K254] |
+| Feeders of several kinds | New. Nothing researched yet: what they help, and what harm they can do |
+| Nursery, deer fence, ponds, corridors, opened streams, cutting trees | Built |
+
+**Balance.** Prices and strengths come from today's game and were tuned for it. With so few tools they may not fit, so each campaign map is measured before it ships. A number that has to change is changed for the campaign alone, unless Skirmish is better for it too. Then it is a new rules number, and games in progress keep theirs.
+
 ### What people can do
 
 | Work | Needs | ① Creek | ② Dry creek |
