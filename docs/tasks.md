@@ -53,7 +53,6 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 169 | [Build the dry creek's land](#169-build-the-dry-creeks-land) | Rules | Large | 1 | Open |
 | 161 | [Campaign patch 2: the dry creek](#161-campaign-patch-2-the-dry-creek) | Data, game | Medium | 1 | After 159 and 169 |
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | After 161 |
-| 166 | [The end of a mission](#166-the-end-of-a-mission) | App | Medium | 1 | Open |
 | 168 | [Balance the first campaign map](#168-balance-the-first-campaign-map) | Script, then numbers | Medium | 1 | After 161 |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
 | 172 | [New players start in the campaign](#172-new-players-start-in-the-campaign) | App | Small | 1 | After 161 |
@@ -628,16 +627,6 @@ Texts for the five beats, in English and French, from the drafts in the [design]
 Not before the campaign's first map is played and liked. List first what depends on the world map: saves, help between patches, streams and corridors, learning, achievements, Copy map, replays. Then propose what happens to each, above all to **games in progress**. The player decides before anything is removed.
 
 **Done when** the player has said yes to the list, and removing is split into small steps.
-
-## 166. The end of a mission
-
-The [last screen of a campaign patch](story-campaign.md#the-end-of-a-mission): the species that hold the web together, the work that changed the most, and the technology tree with what was unlocked. Extend `MissionEnd.tsx`, and leave the older trial's screen as it is.
-
-- Count links with what the game has for pillars. Count work from the saved moves, by replaying them. Nothing new is saved, and no rule changes
-- Decide in a pure function what counts as "changed the most", and test it: a tool that was never used is never named, and each number is the one in the replay
-- Name a species "keystone" only where the data says so
-
-**Done when** tests cover a game with and without each tool, pictures at 360 px of ① are in the pull request, and a screen reader gets the same as the eye.
 
 ## 168. Balance the first campaign map
 
