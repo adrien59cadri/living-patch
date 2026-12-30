@@ -17,6 +17,8 @@
     "audit:ways": "tsx app/sim/audit/ways.ts",
     "audit:trails": "tsx app/sim/audit/trails.ts",
     "audit:goals": "tsx app/sim/audit/goals.ts",
+    "audit:waits": "tsx app/sim/audit/waits.ts",
+    "audit:known": "tsx app/sim/audit/known.ts",
     "audit:probes": "tsx app/sim/audit/probes.ts",
     "build:dataset": "node build-dataset.js",
     "build": "npm run build:dataset && cd app && npm run build",

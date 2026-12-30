@@ -2,6 +2,59 @@ import finished from './finished-game.json' with { type: 'json' };
 import helper from './helper-game.json' with { type: 'json' };
 import { test, expect } from './fixtures';
 
+test('river maps keep an earlier regional save, openings and the cross-map way', async ({ page }) => {
+  test.setTimeout(30000);
+  await page.setViewportSize({ width: 360, height: 740 });
+  const games = {
+    ...helper,
+    'tinicum/wild': { game: { seed: 'long-bcdef', rules: 24, moves: [{ type: 'end' }] } },
+  };
+  await page.addInitScript(saved => {
+    localStorage.setItem('living-patch-game-guide', '{"done":true}');
+    localStorage.setItem('living-patch-preferences', '{"showDevelopment":true}');
+    localStorage.setItem('living-patch-game-long-v1', JSON.stringify(saved));
+    localStorage.setItem('living-patch-records-v1', JSON.stringify({ firsts: { valley: '2026-05-02' } }));
+    localStorage.setItem('living-patch-game-world-v1', JSON.stringify({
+      freshStart: true, opened: ['tinicum'], 'open:northeast_pa': ['pennypack', 'tinicum', 'meadow'],
+      'learned:northeast_pa': ['fish'], corridors: ['meadow|pennypack'],
+    }));
+  }, games);
+  await page.goto('/#/play/world');
+  await page.getByRole('link', { name: /^Pennypack Creek/ }).click();
+  await expect(page.getByRole('heading', { name: 'Pennypack Creek map' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Pennypack Creek valley \(woods\)/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^🚧 Pennypack mouth/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Tinicum Marsh/ })).toHaveCount(0);
+  const way = page.getByRole('region', { name: 'Way to Delaware at Philadelphia' });
+  await way.getByRole('button', { name: 'What can cross' }).click();
+  await expect(page.getByRole('region', { name: 'Between Pennypack Creek valley (woods) and Tinicum Marsh' })).toContainText('You opened the stream');
+  await way.getByRole('link', { name: 'Open Delaware at Philadelphia' }).click();
+  await expect(page.getByRole('heading', { name: 'Delaware at Philadelphia map' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Tinicum Marsh/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Pennypack Creek valley \(woods\)/ })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /^Mussel river/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Cramer Hill waterfront/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Washington Avenue Pier/ })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  await page.getByRole('button', { name: /^Tinicum Marsh/ }).click();
+  await expect(page.getByRole('link', { name: 'Delaware at Philadelphia' })).toBeVisible();
+  await page.getByRole('link', { name: 'Delaware at Philadelphia' }).click();
+  await expect(page.getByRole('heading', { name: 'Delaware at Philadelphia map' })).toBeVisible();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('living-patch-game-long-v1')!))).toEqual(games);
+  const world = await page.evaluate(() => JSON.parse(localStorage.getItem('living-patch-game-world-v1')!));
+  expect(world.opened).toContain('tinicum');
+  expect(world['open:northeast_pa']).toEqual(expect.arrayContaining(['pennypack', 'tinicum', 'meadow']));
+  expect(world['learned:northeast_pa']).toContain('fish');
+  expect(world.corridors).toContain('meadow|pennypack');
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('living-patch-records-v1')!).firsts.valley)).toBe('2026-05-02');
+  await page.goto('/#/play/world/northeast_pa');
+  await expect(page.getByRole('button', { name: /^Tinicum Marsh/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Pennypack Creek valley \(woods\)/ })).toBeVisible();
+  await page.getByRole('link', { name: 'World' }).click();
+  await page.getByRole('link', { name: /^Delaware at Philadelphia/ }).click();
+  await expect(page.getByRole('heading', { name: 'Delaware at Philadelphia map' })).toBeVisible();
+});
+
 test('restart one region, then the world, without erasing other saves or achievements', async ({ page }) => {
   test.setTimeout(30000);
   await page.setViewportSize({ width: 360, height: 740 });
