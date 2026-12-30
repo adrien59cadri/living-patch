@@ -27,6 +27,14 @@ export const newCampaign = (campaign: Campaign): CampaignSave => ({ id: campaign
 /** The mission that is next, or being played. None when the campaign is complete */
 export const stepOf = (campaign: Campaign, save: CampaignSave): CampaignStep | undefined => campaign.steps[save.done];
 
+export function validStoryProgress(campaign: Campaign, save: CampaignSave): boolean {
+  const step = stepOf(campaign, save);
+  const game = step && save.games[step.place];
+  return save.done <= campaign.steps.length
+    && campaign.steps.slice(0, save.done).every(completed => !!save.games[completed.place])
+    && (!save.isPlaying || !!game && save.from <= game.moves.length);
+}
+
 /** The board of a patch, with the goals of every mission there. Streams and corridors belong to the map, so there are none here */
 export function campaignBoard(campaign: Campaign, place: string, game: LongGame, { species, symbiosis, decks }: Data): Board | null {
   const deck = decks.find(d => d.id === place);
@@ -51,6 +59,7 @@ export const effectsOf = (campaign: Campaign, option: string): Effect[] =>
 
 /** Opens the patch of the next mission: a new one, or the one that was left, with what happened there since */
 export function beginStep(campaign: Campaign, save: CampaignSave, data: Data): CampaignSave | null {
+  if (campaign.story && !validStoryProgress(campaign, save)) return null;
   const step = stepOf(campaign, save);
   if (!step) return null;
   const known = new Set<CampaignWork>();

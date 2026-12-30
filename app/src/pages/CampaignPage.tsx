@@ -8,7 +8,7 @@ import { MissionEnd } from '../components/game/MissionEnd';
 import { StoryMap } from '../components/game/StoryMap';
 import { useDataset } from '../hooks/useDataset';
 import { useUserPreferences } from '../hooks/useUserPreferences';
-import { beginStep, campaignBoard, eventsOf, finishStep, isStepDone, newCampaign, retryStep, stepOf, turnsIn } from '../lib/campaign';
+import { beginStep, campaignBoard, eventsOf, finishStep, isStepDone, newCampaign, retryStep, stepOf, turnsIn, validStoryProgress } from '../lib/campaign';
 import { eventEffect } from '../lib/events';
 import { blockedStoryCampaign, hasOlderStoryCampaign, readCampaign, readStoryCampaign, saveCampaign, saveStoryCampaign } from '../lib/gameStorage';
 import type { CampaignSave } from '../lib/gameStorage';
@@ -63,8 +63,7 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
     keep(next);
   };
 
-  if (story && (blockedStoryCampaign(campaign.id) || save.done > campaign.steps.length
-    || (save.isPlaying && (!step || !game || save.from > game.moves.length)))) {
+  if (story && (blockedStoryCampaign(campaign.id) || !validStoryProgress(campaign, save))) {
     return <p role="alert">This campaign save cannot be opened. It has been kept unchanged.</p>;
   }
 

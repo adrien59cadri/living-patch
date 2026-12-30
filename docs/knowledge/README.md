@@ -20,6 +20,7 @@ Use it to check a scenario before building it. Checked December 2026.
 - [Klamath salmon map](salmon-river.md) separates upstream passage, hatching and downstream survival.
 - [Five UK maps](uk.md) compares player choices and evidence for firths, rainforest, rivers, Highland woods and peatlands.
 - [Rewilding projects and nature channels](rewilding-europe.md) compares French and European field projects with selected PBS and Planet Wild stories. Use it for scenario ideas and research questions.
+- [Meadow grazing](rewilding-europe.md#what-keeps-a-meadow-open) compares grazers, grazing pressure and competition with woody plants, with local evidence gaps.
 - We keep links, not copies. Prefer a DOI, or the page of a government or university library.
 - Evidence for a single link between two species belongs in `pack-tools/interactions.json`, not here.
 

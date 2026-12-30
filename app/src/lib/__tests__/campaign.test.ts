@@ -211,6 +211,8 @@ describe('the first year of the campaign', () => {
       ...campaign.steps[0], id: `step_${i}`, place: deck.id, chapter: 1, start: 'overgrown', events: undefined, choice: undefined,
     })) };
     const storyData = { ...data, decks: borrowed };
+    const missingCompleted = { ...newCampaign(story), done: 1 };
+    expect(beginStep(story, missingCompleted, storyData)).toBeNull();
     const first = { seed: 'long-a~overgrown', moves: [], rules: 29, campaignKnownAtStart: [] };
     let save = beginStep(story, { ...newCampaign(story), games: { [borrowed[0].id]: first } }, storyData)!;
     const board = campaignBoard(story, borrowed[0].id, save.games[borrowed[0].id], storyData)!;

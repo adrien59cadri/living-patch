@@ -105,6 +105,7 @@ test('a story map keeps borrowed test patches and the trial separate', async ({ 
     { id: 'test_story', done: 0, isPlaying: true, chosen: [], from: 0, seconds: 0, games: {} },
     { id: 'test_story', done: 0, isPlaying: true, chosen: [], from: 1, seconds: 0,
       games: { test_story_first: { seed: 'long-a', rules: 29, moves: [], campaignKnownAtStart: [] } } },
+    { id: 'test_story', done: 1, isPlaying: false, chosen: [], from: 0, seconds: 0, games: {} },
   ]) {
     const raw = JSON.stringify(invalid);
     await page.evaluate(raw => localStorage.setItem('living-patch-game-story-campaign-v2', raw), raw);

@@ -45,7 +45,7 @@ They share the species, links, sources, pictures and rules of the simulation. Th
 
 | The player sees | What it is | Now |
 |---|---|---|
-| **Campaign** | The story, map after map | To build |
+| **Campaign** | The story, map after map | Menu entry, map and separate saves are built. No patch can be played yet |
 | **Skirmish** | One patch for its own sake. Today's patch, Long and Practice | Built |
 | **Archive**, on the side | The world map as it is today, to look at and learn from | Built. Gets nothing new |
 
@@ -53,7 +53,9 @@ They share the species, links, sources, pictures and rules of the simulation. Th
 
 **Technology is earned in the campaign.** (Player, December 2026.) What the campaign has not unlocked can't be used in Skirmish, even where Skirmish offers it ([task 171](tasks.md#171-skirmish-uses-what-the-campaign-unlocked)). Games already begun play as they did. Still open: whether this holds for the daily puzzle, and for tools that the campaign does not have yet.
 
-The archive goes away once we have taken from it what we need ([task 164](tasks.md#164-take-the-old-world-away)). Its patches come back with their IDs, but with new links and a story ([task 163](tasks.md#163-what-each-old-patch-is-good-for)). Part of Pennypack Creek may become a campaign map.
+The archive goes away once we have taken from it what we need ([task 164](tasks.md#164-take-the-old-world-away)). Its patches come back with their IDs, but with new links and a story ([task 163](tasks-done.md)). Part of Pennypack Creek may become a campaign map.
+
+The [old patch inventory](patch-roles.md) compares each existing ID, its candidate reuse, the measured problems and what must be checked before linking it. It proposes a three-reach Pennypack map, without changing the archive.
 
 **What the old world taught us**, from the [review](balance-review.md) and the [measurements](simulation-audit.md)
 
@@ -94,7 +96,7 @@ Drawn by the player. **This is the whole technology tree, as far as we know it t
 | Waiting for a later map | Today |
 |---|---|
 | Automatic mowing | Built, as "A third each year" |
-| Grazing animals that keep a meadow open, unlike deer that overgraze it | New, the player's idea: a meadow is meant to depend on them. Research is [task 173](tasks.md#173-what-keeps-a-meadow-open) |
+| Grazing animals that keep a meadow open, unlike deer that overgraze it | New, the player's idea: a meadow is meant to depend on them. Research is [task 173](tasks-done.md) |
 | Nest boxes | Built |
 | Beaver dam analog, built by people | New. A dam by people exists, but not this kind. Sources so far are from the west [K254] |
 | Feeders of several kinds | New. Nothing researched yet: what they help, and what harm they can do |
