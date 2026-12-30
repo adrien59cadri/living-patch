@@ -1,6 +1,7 @@
 // `npm run task -- done <number> <pull request> "<short name>"` moves a finished task from docs/tasks.md to docs/tasks-done.md.
 // `npm run task -- next` gives the next free number.
 // `npm run task -- who` says who works on and who reviews each open pull request.
+import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { REPO, reviewOf, workerOf } from './agents.mjs';
@@ -34,6 +35,10 @@ export function addDone(done, number, pull, name) {
 
 async function who() {
   const get = async path => {
+    // A cloud session reaches GitHub only through `gh`. A laptop may not have it
+    try {
+      return JSON.parse(execFileSync('gh', ['api', `repos/${REPO}/${path}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }));
+    } catch {}
     const token = process.env.GITHUB_TOKEN;
     const res = await fetch(`https://api.github.com/repos/${REPO}/${path}`, { headers: { 'User-Agent': 'living-patch', ...(token && { Authorization: `Bearer ${token}` }) } });
     if (!res.ok) throw new Error(`GitHub answered ${res.status}`);
