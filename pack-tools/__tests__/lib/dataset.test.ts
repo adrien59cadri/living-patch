@@ -98,6 +98,21 @@ describe('decks', () => {
     expect(parse({ available: ['hunt'], absent: [{ id: 'hunt', reason: 'Not here' }] })).toBe(false);
     expect(parse({ available: [], absent: [{ id: 'hunt', reason: '' }] })).toBe(false);
   });
+
+  it('requires story campaigns and story-only decks to be paired', () => {
+    const deck: Deck = { id: 'park', name: 'Park', near: 'town', region: 'france', about: 'a', source: 'https://example.com', checked: '2026-01-01',
+      lands: [{ land: 'woods', setbacks: ['blight'] }], species: ['bird_a'], map_spot: [0, 0], state: 'published' };
+    const step = { id: 'first', season: 's', name: 'n', icon: 'i', place: 'park', chapter: 1, before: 'b', after: 'a' };
+    const campaign = { id: 'c', name: 'n', about: 'a', end: 'e', steps: [step] };
+    const errors = (story: boolean, only: boolean) => errorsOf([a], [{
+      ...pack('p', 'france', ['bird_a'], [{ ...deck, ...(only && { campaign_only: true as const }) }]),
+      campaigns: [{ ...campaign, ...(story && { story: true as const }) }],
+    }]);
+    expect(errors(true, false).some(e => e.includes('must be used together'))).toBe(true);
+    expect(errors(false, true).some(e => e.includes('must be used together'))).toBe(true);
+    expect(errors(true, true).some(e => e.includes('must be used together'))).toBe(false);
+    expect(errors(false, false).some(e => e.includes('must be used together'))).toBe(false);
+  });
   it('refuses a type of land that is unknown, and a change that cannot begin there', () => {
     const deck = (land: object) => ({ id: 'park', name: 'Park', near: 'town', region: 'france', about: 'a', source: 'https://example.com', checked: '2026-01-01',
       state: 'published', lands: [{ land: 'meadow', setbacks: ['blight'], ...land }], species: ['bird_a'], map_spot: [0, 0] });

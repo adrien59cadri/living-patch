@@ -268,6 +268,7 @@ export function checkDataset(taxa: Taxon[], packs: Pack[], interactions: Interac
         const deck = decks.find(d => d.id === step.place);
         if (campaign.steps.findIndex(s => s.id === step.id) !== i) errors.push(`${at}: listed twice`);
         if (!deck) errors.push(`${at}: there is no deck ${step.place} in this pack`);
+        if (deck && !!campaign.story !== !!deck.campaign_only) errors.push(`${at}: story campaigns and story-only decks must be used together`);
         const before = visits.get(step.place) ?? 0;
         if (step.chapter !== before + 1) errors.push(`${at}: plays chapter ${step.chapter} of ${step.place}, but chapter ${before + 1} comes next there`);
         if (step.start && before > 0) errors.push(`${at}: goes on with a patch, so it can't have a start`);

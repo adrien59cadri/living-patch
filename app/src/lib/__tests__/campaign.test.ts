@@ -10,7 +10,7 @@ import { play, startGame } from '../game';
 import { countOf, isPlant } from '../ground';
 import { canDo, costOf } from '../prices';
 import type { Board, GameState, Move } from '../board';
-import { openedStreams, readCampaign, readLong, saveCampaign, startedLong } from '../gameStorage';
+import { openedStreams, readCampaign, readLong, readStoryCampaign, saveCampaign, saveLong, saveMoves, saveOpen, saveStoryCampaign, startedLong } from '../gameStorage';
 import type { CampaignSave } from '../gameStorage';
 import { makeMove, stateAt, timelineOf } from '../timeline';
 import type { Timeline } from '../timeline';
@@ -131,6 +131,50 @@ describe('the first year of the campaign', () => {
     expect([readLong('beaver_pond/wild'), startedLong(), openedStreams()]).toEqual([null, [], []]);
     saveCampaign(null);
     expect(readCampaign(campaign.id)).toBeNull();
+  });
+
+  it('keeps a two-patch story separate from the trial and opens its second patch after the first', () => {
+    const borrowed = ['pennypack', 'beaver_pond'].map((id, i) => ({
+      ...data.decks.find(d => d.id === id)!, id: `test_story_${i}`, campaign_only: true as const,
+    }));
+    const story = {
+      ...campaign, id: 'test_story', story: true as const,
+      steps: borrowed.map((deck, i) => ({
+        ...campaign.steps[0], id: i ? 'second' : 'first', place: deck.id, chapter: 1,
+        start: undefined, events: undefined, choice: undefined,
+      })),
+    };
+    const storyData = { ...data, decks: borrowed };
+    const trial = beginStep(campaign, newCampaign(campaign), data)!;
+    saveCampaign(trial);
+    saveLong('pennypack/wild', { seed: 'a', moves: [], rules: 29 });
+    saveMoves('2026-12-30', 'a', [{ type: 'end' }]);
+    saveOpen({ region: 'northeast_pa', places: ['pennypack'] }, ['pennypack']);
+    const otherSaves = Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i)!)
+      .map(key => [key, localStorage.getItem(key)] as const);
+    const opening = { seed: 'a', moves: [], rules: wildGameIn(borrowed[0], data.species, data.symbiosis, 'a')!.rules };
+    let save = beginStep(story, { ...newCampaign(story), games: { [borrowed[0].id]: opening } }, storyData)!;
+    expect(stepOf(story, save)?.place).toBe(borrowed[0].id);
+    const board = campaignBoard(story, borrowed[0].id, save.games[borrowed[0].id], storyData)!;
+    let line = timelineOf(board, save.games[borrowed[0].id].moves)!;
+    expect(isStepDone(story.steps[0], stateAt(line))).toBe(false);
+    while (!isStepDone(story.steps[0], stateAt(line)) && stateAt(line).turn < 60) {
+      for (let n = 0; n < 4; n++) {
+        const move = careful(board, stateAt(line), false);
+        if (!move) break;
+        line = makeMove(board, line, move)!;
+      }
+      line = makeMove(board, line, { type: 'end' })!;
+    }
+    expect(isStepDone(story.steps[0], stateAt(line))).toBe(true);
+    save = { ...save, games: { ...save.games, [borrowed[0].id]: { ...save.games[borrowed[0].id], moves: [...line.moves] } } };
+    save = finishStep(story.steps[0], save, board, stateAt(line));
+    saveStoryCampaign(save);
+    expect(readStoryCampaign(story.id)).toEqual(save);
+    expect(readCampaign(campaign.id)).toEqual(trial);
+    expect(otherSaves.every(([key, value]) => localStorage.getItem(key) === value)).toBe(true);
+    expect(stepOf(story, save)?.place).toBe(borrowed[1].id);
+    expect(beginStep(story, save, storyData)?.games[borrowed[1].id]).toBeDefined();
   });
 });
 

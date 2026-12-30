@@ -15,10 +15,11 @@ interface Props {
   onNext: (choice?: string) => void;
   /** The player moves on without having met every goal */
   isLeft?: boolean;
+  story?: boolean;
 }
 
 /** The end of a mission, with the decision for the valley that comes after it */
-export function MissionEnd({ campaign, step, board, state, turns, nameOfPlace, onNext, isLeft = false }: Props) {
+export function MissionEnd({ campaign, step, board, state, turns, nameOfPlace, onNext, isLeft = false, story = false }: Props) {
   const heading = useRef<HTMLHeadingElement>(null);
   const [choice, setChoice] = useState<string | null>(null);
   useEffect(() => heading.current?.focus({ preventScroll: true }), []);
@@ -50,7 +51,7 @@ export function MissionEnd({ campaign, step, board, state, turns, nameOfPlace, o
         </fieldset>
       )}
       <button onClick={() => onNext(choice ?? undefined)} disabled={!!step.choice && !choice} className="w-full rounded-lg bg-emerald-700 px-3 py-2.5 font-medium text-white hover:bg-emerald-800 disabled:bg-stone-200 disabled:text-stone-600">
-        {step.choice && !choice ? 'Choose one to go on' : 'Go on with the year'}
+        {step.choice && !choice ? 'Choose one to go on' : story ? 'Back to the map' : 'Go on with the year'}
       </button>
       <p className="text-center text-xs text-stone-600">After this the mission can’t be undone. Your patch stays as it is until you come back.</p>
     </section>

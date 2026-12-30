@@ -22,10 +22,12 @@ export function useDataset() {
       connections: countConnections(indexes.species, indexes.symbiosis),
       currentIdByAlias: indexes.currentIdByAlias,
       decks: indexes.decks,
+      storyDecks: indexes.storyDecks,
       paths: indexes.paths,
       lines: indexes.lines,
       planned: indexes.planned,
       campaigns: indexes.campaigns,
+      storyCampaigns: indexes.storyCampaigns,
     };
   }, [loadedPacks, speciesLanguage]);
 }

@@ -5,11 +5,12 @@ import { Game } from '../components/game/Game';
 import { Crumbs } from '../components/game/Crumbs';
 import type { Shelf } from '../components/game/Game';
 import { MissionEnd } from '../components/game/MissionEnd';
+import { StoryMap } from '../components/game/StoryMap';
 import { useDataset } from '../hooks/useDataset';
 import { useUserPreferences } from '../hooks/useUserPreferences';
 import { beginStep, campaignBoard, eventsOf, finishStep, isStepDone, newCampaign, retryStep, stepOf, turnsIn } from '../lib/campaign';
 import { eventEffect } from '../lib/events';
-import { readCampaign, saveCampaign } from '../lib/gameStorage';
+import { readCampaign, readStoryCampaign, saveCampaign, saveStoryCampaign } from '../lib/gameStorage';
 import type { CampaignSave } from '../lib/gameStorage';
 import { stateAt, timelineOf } from '../lib/timeline';
 import type { Campaign } from '../types';
@@ -24,11 +25,15 @@ const minutes = (seconds: number) => Math.max(1, Math.round(seconds / 60));
 const count = (n: number, what: string) => `${n} ${what}${n === 1 ? '' : 's'}`;
 
 /** The missions of a campaign, one after another, on patches that stay */
-function CampaignGame({ campaign }: { campaign: Campaign }) {
-  const { species, symbiosis, decks } = useDataset();
+function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?: boolean }) {
+  const { species, symbiosis, decks: normalDecks, storyDecks } = useDataset();
+  const decks = story ? storyDecks : normalDecks;
+  const readSave = story ? readStoryCampaign : readCampaign;
+  const writeSave = story ? saveStoryCampaign : saveCampaign;
   const data = useMemo(() => ({ species, symbiosis, decks }), [species, symbiosis, decks]);
-  const [save, setSave] = useState<CampaignSave>(() => readCampaign(campaign.id) ?? newCampaign(campaign));
+  const [save, setSave] = useState<CampaignSave>(() => readSave(campaign.id) ?? newCampaign(campaign));
   const [isAsking, setAsking] = useState(false);
+  const [error, setError] = useState(false);
   // Counts tries of a mission, as the game begins again on the same board
   const [tries, setTries] = useState(0);
   // The player gives up on the mission, and still decides for the valley
@@ -39,7 +44,7 @@ function CampaignGame({ campaign }: { campaign: Campaign }) {
   const keep = (next: CampaignSave) => {
     setLeaving(false);
     setTurnsSoFar(0);
-    saveCampaign(next);
+    writeSave(next);
     setSave(next);
     window.scrollTo(0, 0);
   };
@@ -48,11 +53,12 @@ function CampaignGame({ campaign }: { campaign: Campaign }) {
   const board = useMemo(() => (step && game ? campaignBoard(campaign, step.place, game, data) : null), [campaign, step, game, data]);
   const nameOfPlace = (id: string) => decks.find(d => d.id === id)?.name ?? id;
   /** The save as it is now: moves are written straight to storage */
-  const latest = () => readCampaign(campaign.id) ?? save;
+  const latest = () => readSave(campaign.id) ?? save;
 
   const begin = () => {
     const next = beginStep(campaign, save, data);
-    if (!next) return;
+    if (!next) { setError(true); return; }
+    setError(false);
     lastMove.current = null;
     keep(next);
   };
@@ -73,7 +79,7 @@ function CampaignGame({ campaign }: { campaign: Campaign }) {
 
   if (step && save.isPlaying) {
     if (!board || !timelineOf(board, game!.moves)) {
-      return <div className="space-y-4"><p className="rounded-lg border border-stone-200 bg-white p-4">This year was begun with an older version of the game, and can’t be continued. Sorry.</p>{startOver}</div>;
+      return <div className="space-y-4"><p className="rounded-lg border border-stone-200 bg-white p-4">{story ? 'This campaign can’t be continued. Your saved game has been kept.' : 'This year was begun with an older version of the game, and can’t be continued. Sorry.'}</p>{!story && startOver}</div>;
     }
     const shelf: Shelf = {
       read: () => latest().games[step.place].moves,
@@ -81,7 +87,7 @@ function CampaignGame({ campaign }: { campaign: Campaign }) {
         const [was, now] = [latest(), Date.now()];
         const spent = lastMove.current === null ? 0 : Math.min(LONGEST_THOUGHT, (now - lastMove.current) / 1000);
         lastMove.current = now;
-        saveCampaign({ ...was, seconds: was.seconds + spent, games: { ...was.games, [step.place]: { ...was.games[step.place], moves } } });
+        writeSave({ ...was, seconds: was.seconds + spent, games: { ...was.games, [step.place]: { ...was.games[step.place], moves } } });
       },
       best: () => 0,
       saveBest: state => state.long!.wishes,
@@ -115,22 +121,28 @@ function CampaignGame({ campaign }: { campaign: Campaign }) {
           place={step.place}
           mode="wild"
           mission={{
+            story,
             from: save.from,
             isDone: state => isStepDone(step, state),
-            end: state => <MissionEnd campaign={campaign} step={step} state={state} board={board} turns={turnsNow()} nameOfPlace={nameOfPlace} onNext={finish} />,
+            end: state => <MissionEnd campaign={campaign} step={step} state={state} board={board} turns={turnsNow()} nameOfPlace={nameOfPlace} onNext={finish} story={story} />,
           }}
         />
         <details key={`help/${step.id}/${tries}`} onToggle={() => setTurnsSoFar(turnsNow())} className="text-sm text-stone-700">
           <summary className="cursor-pointer font-medium text-emerald-700">Is this mission going wrong?</summary>
           <div className="mt-2 space-y-2 rounded-lg border border-stone-200 bg-white p-3">
             <button onClick={() => { keep(retryStep(step, latest())); setTries(n => n + 1); }} className={`${ACTION_STYLE} px-3 py-2`}>↺ Try it again from its first turn</button>
-            <p>After {CAN_LEAVE_AFTER} turns you can also leave it as it is. What is not done waits for your next visit here.</p>
-            <button onClick={() => { setLeaving(true); window.scrollTo(0, 0); }} disabled={turnsSoFar < CAN_LEAVE_AFTER} className={`${ACTION_STYLE} px-3 py-2`}>Move on anyway</button>
+            {!story && <><p>After {CAN_LEAVE_AFTER} turns you can also leave it as it is. What is not done waits for your next visit here.</p>
+              <button onClick={() => { setLeaving(true); window.scrollTo(0, 0); }} disabled={turnsSoFar < CAN_LEAVE_AFTER} className={`${ACTION_STYLE} px-3 py-2`}>Move on anyway</button></>}
           </div>
         </details>
       </div>
     );
   }
+
+  if (story) return <div className="space-y-4 text-sm text-stone-700"><Crumbs />
+    <StoryMap campaign={campaign} done={save.done} onBegin={begin} />
+    {error && <p role="alert">This patch could not be opened. Your saved game has been kept.</p>}
+  </div>;
 
   const news = step ? eventsOf(step, save.chosen) : [];
   const allMoves = Object.values(save.games).flatMap(g => g.moves);
@@ -210,4 +222,11 @@ export default function CampaignPage() {
     return <p className="py-8 text-center text-sm text-stone-600">Bring the creek back is a campaign trial.<br /><TrialButton trial="betaCampaign" /></p>
   }
   return <CampaignGame key={campaign.id} campaign={campaign} />;
+}
+
+export function StoryCampaignPage() {
+  const { storyCampaigns, storyDecks } = useDataset();
+  const campaign = storyCampaigns.find(c => c.steps.every(s => storyDecks.some(d => d.id === s.place)));
+  if (!campaign) return <p className="py-8 text-center text-sm text-stone-600">The story campaign is coming soon.</p>;
+  return <CampaignGame key={campaign.id} campaign={campaign} story />;
 }

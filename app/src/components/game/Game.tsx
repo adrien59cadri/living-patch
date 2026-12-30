@@ -68,6 +68,7 @@ function effectOf(board: Board, before: GameState, move: Move, after: GameState,
 
 /** What a campaign changes in a long game */
 interface MissionProps {
+  story?: boolean;
   /** The moves the mission began with, which can't be undone */
   from: number;
   /** The mission is over, though the game could go on */
@@ -245,7 +246,7 @@ export function Game(props: Props) {
       <Growing board={board} state={state} onRead={setReading} />
       <Nearby board={board} state={state} onRead={setReading} />
       <Settling board={board} state={state} before={latest && line.moves[line.at - 1]?.type === 'end' ? line.states[line.at - 1] : undefined} onRead={setReading} />
-      {!over && <fieldset disabled={!!watching} className="min-w-0"><Valley board={board} state={state} onMove={move} /><Land water={water} board={board} state={state} onMove={move} isConnected={connected.length > 0} world={{ opened: openedStreams(), ladders: builtLadders(), joined: connected.filter(d => madeCorridors().includes(corridorOf(place, d.id))).map(d => d.id), played: playedPlaces(), learned: region ? readLearned(region) : [] }} /></fieldset>}
+      {!over && <fieldset disabled={!!watching} className="min-w-0"><Valley board={board} state={state} onMove={move} /><Land water={water} board={board} state={state} onMove={move} isConnected={connected.length > 0} world={mission?.story ? undefined : { opened: openedStreams(), ladders: builtLadders(), joined: connected.filter(d => madeCorridors().includes(corridorOf(place, d.id))).map(d => d.id), played: playedPlaces(), learned: region ? readLearned(region) : [] }} /></fieldset>}
       {over && water && <WaterBox board={board} state={state} water={water} onMove={move} />}
       <div ref={web} className="scroll-mt-28">
         {view === 'web'
