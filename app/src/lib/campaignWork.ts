@@ -1,0 +1,29 @@
+import type { CampaignWork } from '../../../pack-tools/lib/vocabulary';
+import type { ActionId } from './actions';
+import type { Board, GameState, Move } from './board';
+
+export const CAMPAIGN_NEEDS = {
+  pull: ['volunteer'],
+  cull: ['volunteer'],
+  mow_part: ['volunteer'],
+  crew: ['volunteer', 'pull'],
+  hunt: ['volunteer', 'cull'],
+} as const satisfies Partial<Record<CampaignWork, readonly CampaignWork[]>>;
+
+const needs: Partial<Record<CampaignWork, readonly CampaignWork[]>> = CAMPAIGN_NEEDS;
+
+export const isActionId = (id: Move['type']): id is ActionId =>
+  !['add', 'swap', 'end', 'goOn', 'wish', 'raise', 'event'].some(other => other === id);
+
+/** Why campaign work cannot be done, independent of price or the state of the land. */
+export function campaignBlock(board: Board, state: GameState, id: ActionId): string | undefined {
+  const tools = board.campaignTools;
+  if (!tools) return undefined;
+  const offered = tools.available.find(tool => tool === id);
+  if (!offered) return tools.absent.find(tool => tool.id === id)?.reason ?? 'Not offered in this patch';
+  const missing = needs[offered]?.find(need => need === 'volunteer' ? state.volunteers === 0 : !state.campaignKnown?.includes(need));
+  if (missing === 'volunteer') return 'Invite volunteers first';
+  if (missing === 'pull') return 'Pull a weed first';
+  if (missing === 'cull') return 'Reduce the herd once first';
+  return undefined;
+}

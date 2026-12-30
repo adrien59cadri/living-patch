@@ -1,6 +1,6 @@
 /** What each move costs now, and whether it can be made. */
 import { hasMoreNearby } from './arrivals';
-import { campaignBlock, isActionId } from './actions';
+import { campaignBlock, isActionId } from './campaignWork';
 import type { Board, Cost, GameState, Move } from './board';
 import { isEvent } from './events';
 import { damBuilders, isAtHome, isLasting, isOver, isThreatened, lacksBox } from './ground';

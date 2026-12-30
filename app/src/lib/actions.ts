@@ -1,4 +1,5 @@
 import { fieldJob } from './setbacks';
+import { CAMPAIGN_NEEDS, campaignBlock } from './campaignWork';
 import { PAYMENT } from './stepBack';
 import { profiles } from './waterBudget';
 import { workPrices } from './pondWeather';
@@ -57,14 +58,14 @@ export const ACTIONS: Record<ActionId, Action> = {
   ...settlementJobs,
   stepBack: { branch: 'people', icon: '🌿', name: 'Step back', does: 'Pay once per turn to leave one monitoring group.', cost: PAYMENT, from: 5 },
   volunteer: { branch: 'people', icon: '🙋', name: 'Invite volunteers', does: `Each group adds 1 effort a turn, up to ${MOST_VOLUNTEERS} groups. The next one costs more.`, cost: VOLUNTEER_COST, isDone: s => s.volunteers >= MOST_VOLUNTEERS },
-  crew: { branch: 'weeds', icon: '🎓', name: 'Train volunteers to pull weeds', does: 'They pull out one invasive plant a turn, for free, once it has been here for a turn. It adds no effort.', cost: CREW_COST, from: 2, needs: ['volunteer', 'pull'], isDone: s => !!s.long?.hasCrew },
+  crew: { branch: 'weeds', icon: '🎓', name: 'Train volunteers to pull weeds', does: 'They pull out one invasive plant a turn, for free, once it has been here for a turn. It adds no effort.', cost: CREW_COST, from: 2, needs: CAMPAIGN_NEEDS.crew, isDone: s => !!s.long?.hasCrew },
   nursery: { branch: 'plants', icon: '🪴', name: 'Set up a plant nursery', does: `Plants out ${NURSERY_GROWS} a turn of your scarcest plant, or of one you pick.`, cost: NURSERY_COST, from: 3, isDone: s => !!s.long?.hasNursery },
-  cull: { branch: 'deer', icon: '🦌', name: 'Reduce the herd', does: `Takes ${CULL_SIZE} deer, once. The others go on breeding.`, cost: CULL_COST, needs: ['volunteer'] },
+  cull: { branch: 'deer', icon: '🦌', name: 'Reduce the herd', does: `Takes ${CULL_SIZE} deer, once. The others go on breeding.`, cost: CULL_COST, needs: CAMPAIGN_NEEDS.cull },
   fence: { branch: 'deer', icon: '🥅', name: 'Fence a plant', does: 'Deer can’t reach that plant any more.', cost: FENCE_COST, how: 'Tap a plant that deer eat' },
   wall: { branch: 'deer', icon: '🪵', name: 'Stack brush into a wall', does: `Keeps deer out for ${WALL_TURNS} turns.`, cost: WALL_COST },
-  hunt: { branch: 'deer', icon: '🎯', name: 'Yearly hunt', does: `Takes deer every turn until ${HUNT_KEEPS} are left.`, cost: HUNT_COST, from: board => (board.animalsCome ? undefined : 2), needs: ['volunteer', 'cull'], isDone: s => s.isHunted },
+  hunt: { branch: 'deer', icon: '🎯', name: 'Yearly hunt', does: `Takes deer every turn until ${HUNT_KEEPS} are left.`, cost: HUNT_COST, from: board => (board.animalsCome ? undefined : 2), needs: CAMPAIGN_NEEDS.hunt, isDone: s => s.isHunted },
   deer_fence: { branch: 'deer', icon: '🚧', name: 'Deer fence', does: 'Keeps deer away from every plant, for good.', cost: DEER_FENCE_COST, from: 3, isDone: s => !!s.long?.hasDeerFence },
-  pull: { branch: 'weeds', icon: '🌿', name: 'Pull out an invasive plant', does: 'It grows back unless enough native plants take its place. The further it has spread, the more it costs.', cost: pullCost(1), needs: ['volunteer'] },
+  pull: { branch: 'weeds', icon: '🌿', name: 'Pull out an invasive plant', does: 'It grows back unless enough native plants take its place. The further it has spread, the more it costs.', cost: pullCost(1), needs: CAMPAIGN_NEEDS.pull },
   protect: { branch: 'banks',
     icon: '🛡️', name: 'Protect the patch',
     does: 'The work depends on the next danger.',
@@ -82,7 +83,7 @@ export const ACTIONS: Record<ActionId, Action> = {
     cost: DAM_COST, from: 2,
   },
   drain: { branch: 'water', icon: '💧', name: 'Let some water out', does: 'Lower the outlet by one step until closed.', cost: DRAIN_COST },
-  mow_part: { branch: 'openLand', icon: '🌾', name: 'Mow a third', does: 'Move one step toward open meadow. Shrubs can grow back.', cost: MOW_PART_COST, needs: ['volunteer'] },
+  mow_part: { branch: 'openLand', icon: '🌾', name: 'Mow a third', does: 'Move one step toward open meadow. Shrubs can grow back.', cost: MOW_PART_COST, needs: CAMPAIGN_NEEDS.mow_part },
   mow: { branch: 'openLand', icon: '🚜', name: 'Mow all of it', does: 'Opens the whole field again, but insects and what nests in the grass lose half.', cost: MOW_COST },
   mow_plan: { branch: 'openLand', icon: '📅', name: 'A third each year', does: 'The field stays open from now on.', cost: MOW_PLAN_COST, from: 2, isDone: s => !!s.long?.hasMowing },
   girdle: { branch: 'openLand', icon: '🪾', name: 'Kill a tree, leave it standing', does: `Lets light in after ${GIRDLED_FALLS_AFTER} turns, and the dead wood has holes for birds.`, cost: GIRDLE_COST },
@@ -98,20 +99,6 @@ export const ACTIONS: Record<ActionId, Action> = {
   ladder: { branch: 'water', icon: '🪜', name: 'Build a fish ladder', does: 'Cheaper, but only a few kinds of fish can climb it. What blocks the stream stays, and can still be taken out later.', cost: LADDER_COST, from: 2 },
   corridor: { branch: 'wildlife', icon: branch('corridor').icon, name: branch('corridor').then, does: branch('corridor').gives, cost: CORRIDOR_COST, from: 2 },
 };
-
-export const isActionId = (id: Move['type']): id is ActionId => id in ACTIONS;
-
-/** Why campaign work cannot be done, independent of price or the state of the land. */
-export function campaignBlock(board: Board, state: GameState, id: ActionId): string | undefined {
-  const tools = board.campaignTools;
-  if (!tools) return undefined;
-  if (!tools.available.some(tool => tool === id)) return tools.absent.find(tool => tool.id === id)?.reason ?? 'Not offered in this patch';
-  const missing = ACTIONS[id].needs?.find(need => need === 'volunteer' ? state.volunteers === 0 : !state.campaignKnown?.includes(need));
-  if (missing === 'volunteer') return 'Invite volunteers first';
-  if (missing === 'pull') return 'Pull a weed first';
-  if (missing === 'cull') return 'Reduce the herd once first';
-  return undefined;
-}
 
 /** The branches of the tree: they help every game, so they are listed apart */
 export const WORLD_ACTIONS: ActionId[] = TREE.flatMap((b): ActionId[] => (b.move === 'open' ? ['ladder', b.move] : [b.move]));
