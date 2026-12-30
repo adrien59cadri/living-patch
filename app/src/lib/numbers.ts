@@ -117,6 +117,10 @@ export const HELD_BONUS = 10;
 export const WISH_BONUS = 10;
 /** An invasive plant that was pulled out is back after this many turns, unless enough natives were planted since */
 export const REGROWS_AFTER = 4;
+/** Kinds of thriving native plants that together smother weeds, from this chapter on */
+export const SMOTHERS_FROM = 3;
+export const COVER_UNDER_TREES = { shade: 6, ground: 8 };
+export const COVER_IN_OPEN = { shade: 0, ground: 12 };
 /** A species with this many links in the patch is one of its pillars. A keystone species needs fewer */
 export const PILLAR_LINKS = 5;
 export const KEYSTONE_LINKS = 3;

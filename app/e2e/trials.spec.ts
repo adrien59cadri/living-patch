@@ -1,4 +1,5 @@
 import { test, expect } from './fixtures';
+import { LONG_RULES } from '../src/lib/rules';
 
 test('start all trials from the menu and keep old pond rules until confirmation', async ({ page }) => {
   test.setTimeout(30000);
@@ -24,7 +25,7 @@ test('start all trials from the menu and keep old pond rules until confirmation'
   await page.goto('/#/play/long/beaver_pond');
   await button(/^End turn$/).click();
   expect((await game('beaver_pond')).seed).not.toMatch(/!pond1$/);
-  expect((await game('beaver_pond')).rules).toBe(24);
+  expect((await game('beaver_pond')).rules).toBe(LONG_RULES);
   await menu();
   await button(/Turn on Slower/).click();
   await expect(page.getByRole('checkbox', { name: /Slower pace/ })).toBeChecked();

@@ -1,3 +1,4 @@
+import { coverNeeded, smothers } from './smother';
 import { VOLES_HOLD, isFloorPlant, isOpenLife } from './land';
 import type { Species, Start } from '../types';
 import { damBuilders, isThreatened, isWet, likesWetGround } from './ground';
@@ -381,9 +382,12 @@ export function goalsNow(board: Board, state: GameState): Progress[] {
       case 'rare': return count(`${goal.count} threatened species`, state.patch.filter(id => isThreatened(board.speciesById.get(id)!)).length, goal.count, 'Their cards say so. They have a ⭐.');
       case 'thriving': return count(`${goal.count} kinds of animals thriving`, state.patch.filter(id => isThriving(board, state, id)).length, goal.count, `An animal thrives from ${THRIVING_AT} of its kind on. More food means more of them.`);
       case 'looked_after': {
-        if (!board.grazer) return count('Weeds are looked after', Number(!!long.hasCrew), 1, 'Train volunteers to pull weeds without you.');
+        const canSmother = coverNeeded(board, state) !== null;
+        const isWeeded = !!long.hasCrew || smothers(board, state);
+        const orCover = canSmother ? ', or enough native plants to smother them' : '';
+        if (!board.grazer) return count('Weeds are looked after', Number(isWeeded), 1, `Train volunteers to pull weeds without you${orCover.replace('or enough', 'or grow enough')}.`);
         const isKept = state.isHunted || !!long.hasDeerFence;
-        return { met: isKept && !!long.hasCrew, text: 'Deer and weeds are looked after', progress: `${Number(isKept) + Number(!!long.hasCrew)} of 2`, help: 'A yearly hunt or a deer fence for the deer, and trained volunteers for the weeds. Both go on without you.' };
+        return { met: isKept && isWeeded, text: 'Deer and weeds are looked after', progress: `${Number(isKept) + Number(isWeeded)} of 2`, help: `A yearly hunt or a deer fence for the deer, and trained volunteers for the weeds${orCover}. Both go on without you.` };
       }
       case 'hands_off': return count(`${goal.turns} turns without your help`, state.turn - Math.max(long.lastHelp ?? 0, long.began ?? 0), goal.turns, 'Only end the turn. Anything else you do starts the count again.');
       case 'still_here': {
