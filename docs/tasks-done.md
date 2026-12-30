@@ -2,6 +2,15 @@
 
 Newest first, each with its pull request. Open ones are in [tasks](tasks.md). Numbers are not used again. `npm run task -- done` adds a line.
 
+- 124 Smaller screens: Settings ([#322](https://github.com/adrien59cadri/living-patch/pull/322))
+- 132 What is finished on each map ([#317](https://github.com/adrien59cadri/living-patch/pull/317))
+- 141 Place sheets: Neshaminy and Silver Lake ([#327](https://github.com/adrien59cadri/living-patch/pull/327))
+- 111 A choice for the mouth of the Élorn ([#326](https://github.com/adrien59cadri/living-patch/pull/326))
+- 53 Fish passages, a plan ([#320](https://github.com/adrien59cadri/living-patch/pull/320))
+- 143 Always a plant on offer ([#325](https://github.com/adrien59cadri/living-patch/pull/325))
+- 137 What a small team and a funded team can do ([#316](https://github.com/adrien59cadri/living-patch/pull/316))
+- 91 Native plants smother the weeds ([#325](https://github.com/adrien59cadri/living-patch/pull/325))
+- 103 Show the river maps in the app ([#312](https://github.com/adrien59cadri/living-patch/pull/312))
 - 89 Places that need a neighbor ([#315](https://github.com/adrien59cadri/living-patch/pull/315))
 - 130 The Pennypack mouth ([#304](https://github.com/adrien59cadri/living-patch/pull/304))
 - 136 The learning tree, a plan ([#310](https://github.com/adrien59cadri/living-patch/pull/310))
