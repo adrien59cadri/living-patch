@@ -11,6 +11,27 @@ The newest parts are [Is there one best way to play?](#is-there-one-best-way-to-
    *Fixed after this audit*, in rules 22. Compared on the same cards, no Hard game of Let them come at the usual pace got past chapter 1, so Hard was changed too. See [game design](game-design.md#how-hard-a-long-game-is).
 4. **Check order sensitivity and lifecycle assumptions before adding worlds.** Use the probes below as regression cases. Any change to feeding order or dependencies needs a replay compatibility decision.
 
+## A thicket loses meadow life (task 155, December 2026)
+
+**Result: no tested speed of two or three direct departures per turn met the careful-player threshold.** One per turn did, but that is not the requested few. This is a trial outside the game, not a rule change; do not activate a speed on these results.
+
+At commit `a69461d`, [the trial](../app/sim/audit/thicket.ts) paired 24 Meadow deals (`long-w1`–`long-w24`), Let them come, usual difficulty, 60 turns, base and France packs. `DEALS=24 COMMIT=a69461d npx tsx app/sim/audit/thicket.ts` took 12 seconds. The expectation was that the careful player would finish chapter four on as many deals as before, and a two-turn-late mower could still reopen and finish the meadow. There were no missing pairs; every rate within a seed used the same board. Each rate was compared to its own policy at zero staged losses.
+
+The existing care bot is one player. For a controlled test, a second mows immediately upon reaching thicket, a third waits two turns, and a fourth never mows. The first two then return to the care bot, which can buy annual mowing. Their earlier actions are identical between rates, but later actions can differ after losses. The trial removes the first one, two or three open-land species in patch order before each End in thicket or later, including cascades, then plays the normal turn. Mowing below thicket stops this added removal. These are species, not individuals; a lost species can return and be counted again. This ordering and timing are experiment choices, not ecological findings.
+
+| Rules 29 | Departures per turn | Care finished | Prompt finished | Late reopened / finished | Stops mowing finished |
+|---|---:|---:|---:|---:|---:|
+| Current, no staged loss | 0 | 24/24 | 24/24 | 24/24 / 24/24 | 0/24 |
+| Trial | 1 | 24/24 | 24/24 | 24/24 / 24/24 | 0/24 |
+| Trial | 2 | 23/24 | 24/24 | 24/24 / 23/24 | 0/24 |
+| Trial | 3 | 23/24 | 24/24 | 24/24 / 24/24 | 0/24 |
+
+With two departures, the late player averaged 10.3 direct and 17.3 total losses including cascades, and ended with 83.3 species and 110.6 effort; at zero the averages were 0, 0, 87.0 and 125.7. The largest careful-player regression was `long-w4`: chapter finishes moved from turns 14, 33, 39, 44 to 14, 52, 59, with chapter four unfinished at turn 60. Reordering candidates to put animals first (`ANIMALS_FIRST=1`) still left the careful player at 23/24 for both two and three. The alternative ordering is a sensitivity test, not a recommended ecological rule.
+
+For a reproducible opening, `Short code: meadow/wild/long-w1/29/eve2vehep0ea1a4a0ea3a3a0a0e` was decoded and replayed to the first thicket. In the one-per-turn late trial, Goldenrod was the first direct departure on turn 9; mowing later stopped the trial removal once the field was below thicket. The injected losses are not game moves, so that replay code reproduces the opening, not the experimental continuation. No in-game warning was built or tested.
+
+The reserved `WOOD_RULES` ladder uses an eight-turn rather than four-turn schedule from thicket onward. A sensitivity run used the same rules-29 dealt boards with the unshipped rules-30 flag; it is not a playable rules-30 save. At one per turn the careful player finished 24/24 but the late player finished 23/24; at two or three the careful player finished 23/24. Longer thicket exposure can therefore change the result. Select and validate a genuinely compatible speed and warning on the real implementation before building; preserve all existing saved games and do not accidentally enable the future wood ladder when assigning a version.
+
 ## Is there one best way to play? (rules 24, December 2026)
 
 `npm run audit:ways` plays 24 deals in each of the seven places of the map (Let them come, usual pace and difficulty, 60 turns, the start that the map uses), and every way of playing gets the same deals. It takes 40 seconds and gives the same result twice. The Oyster reef is left out, as its work is different. Numbers are the middle of 24 deals.
