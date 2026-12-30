@@ -593,7 +593,7 @@ test('the menu shows campaign, skirmish and the archive, and keeps the way back'
   await page.addInitScript(() => localStorage.setItem('living-patch-preferences', '{"allPlaces":true}'));
   await page.goto('/#/play');
   await expect(page.getByRole('link', { name: /^Go on/ })).toHaveCount(0);
-  await expect(page.getByRole('region', { name: 'Campaign' })).toContainText('Coming soon');
+  await expect(page.getByRole('region', { name: 'Campaign' }).getByRole('link', { name: /^Story campaign/ })).toHaveAttribute('href', '#/play/story-map');
   const skirmish = page.getByRole('region', { name: 'Skirmish' });
   await expect(skirmish.getByRole('link', { name: /^Today's patch/ })).toHaveAttribute('href', '#/play/today');
   await expect(skirmish.getByRole('link', { name: /^Long game/ })).toHaveAttribute('href', '#/play/long');

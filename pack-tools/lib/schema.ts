@@ -444,10 +444,13 @@ export const CampaignStepSchema = z
     start: z.string().min(1).optional(),
     /** The chapter of the long game that it plays. On each visit the next one */
     chapter: z.number().int().positive(),
-    /** Goals besides those of the chapter, or in place of its own of the same kind. The app asks for less where fewer are dealt */
+    /** Story beats may replace the chapter's ordinary goals instead of adding to them. */
+    replace_goals: z.literal(true).optional(),
+    /** Goals besides those of the chapter, or in place of matching kinds, unless replace_goals is set. */
     goals: z.array(z.discriminatedUnion('kind', [
-      z.object({ kind: z.enum(['animals', 'backup', 'thriving', 'pillars', 'top_hunters', 'water_life']), count: z.number().int().positive() }).strict(),
-      z.object({ kind: z.enum(['clear', 'calm']), turns: z.number().int().positive() }).strict(),
+      z.object({ kind: z.enum(['animals', 'backup', 'thriving', 'pillars', 'top_hunters', 'water_life', 'bank_kinds']), count: z.number().int().positive() }).strict(),
+      z.object({ kind: z.enum(['clear', 'calm', 'weed_free']), turns: z.number().int().positive() }).strict(),
+      z.object({ kind: z.literal('quiet'), turns: z.number().int().positive(), animals: z.number().int().positive(), most: z.number().int().nonnegative() }).strict(),
       z.object({ kind: z.literal('few_deer'), most: z.number().int().positive() }).strict(),
       z.object({ kind: z.enum(['storm', 'bank', 'looked_after']) }).strict(),
     ])).optional(),
@@ -462,7 +465,7 @@ export const CampaignStepSchema = z
 
 /** A story of missions in several places, played in order */
 export const CampaignSchema = z
-  .object({ id: z.string().regex(PACK_ID_PATTERN), story: z.literal(true).optional(), name: z.string().min(1), about: z.string().min(1), steps: z.array(CampaignStepSchema).min(1), end: z.string().min(1) })
+  .object({ id: z.string().regex(PACK_ID_PATTERN), story: z.literal(true).optional(), name: z.string().min(1), about: z.string().min(1), steps: z.array(CampaignStepSchema).min(1), next: z.string().min(1).optional(), end: z.string().min(1) })
   .strict();
 
 /** A place that is not a game yet: being made, or only an idea. `about` says what the player would do there */

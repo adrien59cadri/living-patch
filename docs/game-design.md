@@ -28,7 +28,7 @@ Use the [simulation guide](simulation.md) to follow a turn, inspect a loss or re
 
 The first world patch sets the difficulty until the world restarts. Restarting a patch, a map or the whole world has a different scope. Keep achievements separate so a player can start over without losing their record. Settings has its own reset for achievements.
 
-For the upcoming story campaign, each patch offers its own work. Invite volunteers there before pulling weeds, reducing the herd or mowing; use weeding before training a crew, and a one-off hunt before a yearly hunt. A technique used in one patch is known in a later new patch, but volunteers must be invited locally. Each patch saves its starting knowledge for replay.
+For the story campaign, each patch offers its own work. Invite volunteers there before pulling weeds, reducing the herd or mowing; use weeding before training a crew, and a one-off hunt before a yearly hunt. A technique used in one patch is known in a later new patch, but volunteers must be invited locally. Each patch saves its starting knowledge for replay.
 
 **Saved games keep their rules.** The move log uses the original seed, version and help. Rules 24 made a one-time break with earlier saves and kept the balance of 23. Never repeat that reset. Changing a deck or an interaction can change a deal as surely as changing a formula. See [replay versions](implementation.md#long-games-and-replay-versions).
 
@@ -170,6 +170,10 @@ On the map, a new patch takes help from every neighbor that can give it, without
 - **Why it is true to life**: patches linked by strips of habitat gained 24 more kinds of plants in 18 years than patches without ([Damschen and others 2019](https://news.wisc.edu/?p=64037)). That is plants in South Carolina. Which places are linked here, and the numbers, are game rules. Each path says in `about` what is real.
 
 The [learning tree](../app/src/lib/tree.ts) controls which new jobs the player sees. Keep eligibility for replay independent of what the current device remembers learning. Copy map carries a region. Check the destination before replacing it. Personal sightings and game achievements serve different purposes.
+
+## Story campaign
+
+The invented first creek uses the Pennypack deck as a regional analogue. From rules 32 its first beat replaces ordinary chapter goals with at most two deer, three turns with no weeds remaining, and three bank-holding plant kinds. Its second needs eight animal kinds followed by five quiet turns: at least eight animals throughout, no species lost, no weed spreading or arriving, and the herd at two or fewer. A weed that spreads before a crew pulls it still interrupts the run. The next creek is not playable yet. These counts are game choices, not measures of a real site.
 
 ## Campaign trial
 

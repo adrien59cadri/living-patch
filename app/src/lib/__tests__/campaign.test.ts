@@ -16,6 +16,9 @@ import { blockedStoryCampaign, openedStreams, readCampaign, readLong, readStoryC
 import type { CampaignSave } from '../gameStorage';
 import { makeMove, stateAt, timelineOf } from '../timeline';
 import type { Timeline } from '../timeline';
+import { LONG_RULES } from '../rules';
+import { seededRandom } from '../random';
+import { choose } from '../../../sim/audit/bot';
 
 const data = buildIndexes([basePack]);
 const [campaign] = data.campaigns;
@@ -62,6 +65,101 @@ function playYear(option: number, name: string): { turns: number[]; save: Campai
 }
 
 beforeEach(() => localStorage.clear());
+
+describe('the first story creek', () => {
+  const story = data.storyCampaigns.find(c => c.id === 'first_stream')!;
+  const storyData = { ...data, decks: data.storyDecks };
+  const game = { seed: 'long-story001~empty_bank', moves: [] as Move[], rules: LONG_RULES, campaignKnownAtStart: [] };
+  const board = campaignBoard(story, 'story_creek', game, storyData)!;
+
+  it('starts on its own creek with the specified pressures, tools and exact beat goals', () => {
+    const state = startGame(board);
+    expect([board.setting.id, board.animalsCome, state.herd]).toEqual(['creek', true, 6]);
+    expect(state.patch.sort()).toEqual(['plant_silver-maple', 'plant_white-oak']);
+    expect(Object.keys(state.cover).sort()).toEqual(['plant_japanese-knotweed', 'plant_multiflora-rose']);
+    expect(board.invaders.every((i, n) => i.arrives === board.invaders[0].arrives + n * 5 && i.every === board.invaders.length * 5)).toBe(true);
+    expect(campaignBlock(board, state, 'pull')).toBe('Invite volunteers first');
+    expect(campaignBlock(board, state, 'hunt')).toBe('Invite volunteers first');
+    expect(campaignBlock(board, state, 'mow_part')).toBe('Mowing opens at the next patch.');
+    expect(board.chapters![0].goals).toEqual(story.steps[0].goals);
+    expect(board.chapters![1].goals).toEqual(story.steps[1].goals);
+    expect(data.decks.some(d => d.id === 'story_creek')).toBe(false);
+  });
+
+  it('counts three weed-free turns, not a turn on which a weed remains', () => {
+    const initial = startGame(board);
+    const clear = { ...initial, turn: 8, cover: {}, herd: 2, long: { ...initial.long!, began: 0, lastWeed: 5 } };
+    expect(goalsNow(board, clear)[1]).toMatchObject({ met: true, progress: '3 of 3' });
+    const weed = board.invaders.find(i => !i.pest)!.species.id;
+    expect(goalsNow(board, { ...clear, cover: { [weed]: 1 } })[1]).toMatchObject({ met: false, progress: '0 of 3' });
+  });
+
+  it('restarts quiet turns when a weed spreads even if the crew removes it', () => {
+    const initial = startGame(board);
+    const animalIds = [...board.needs.keys()].slice(0, 8);
+    const patch = [...initial.patch, ...animalIds];
+    const controlled: Board = {
+      ...board, animalsCome: false,
+      needs: new Map([...board.needs].map(([id, needs]) => [id, animalIds.includes(id) ? [] : needs])),
+      invaders: board.invaders.map(i => ({ ...i, arrives: 1000, every: undefined })),
+    };
+    const ready: GameState = {
+      ...initial, turn: 14, patch, count: Object.fromEntries(patch.map(id => [id, 100])),
+      cover: {}, herd: 0, isHunted: true,
+      long: { ...initial.long!, chapter: 2, began: 10, strikes: 1000, hasCrew: true },
+    };
+    const quiet = play(controlled, ready, { type: 'end' });
+    expect(goalsNow(controlled, quiet)[1]).toMatchObject({ met: true, progress: '5 of 5' });
+    const weed = controlled.invaders.find(i => !i.pest)!.species.id;
+    const disturbed = play(controlled, { ...ready, cover: { [weed]: 1 } }, { type: 'end' });
+    expect(disturbed.cover[weed]).toBeUndefined();
+    expect(goalsNow(controlled, disturbed)[1]).toMatchObject({ met: false, progress: '0 of 5' });
+    const deer = play(controlled, { ...ready, herd: 4, isHunted: false }, { type: 'end' });
+    expect(goalsNow(controlled, deer)[1]).toMatchObject({ met: false, progress: '0 of 5' });
+    const plant = initial.patch[0];
+    const grazed = { ...controlled, grazing: { thresholds: [1] }, browsed: new Map([[plant, true]]) };
+    const loss = play(grazed, { ...ready, herd: 2, count: { ...ready.count, [plant]: 1 } }, { type: 'end' });
+    expect(loss.lost.some(l => l.id === plant)).toBe(true);
+    expect(goalsNow(grazed, loss)[1]).toMatchObject({ met: false, progress: '0 of 5' });
+    const seven = { ...ready, patch: ready.patch.filter(id => id !== animalIds[0]) };
+    const short = play(controlled, seven, { type: 'end' });
+    expect(goalsNow(controlled, short)[1]).toMatchObject({ met: false, progress: '0 of 5' });
+  });
+
+  it('keeps older story rule versions on their original chapter goal behavior', () => {
+    const old = campaignBoard(story, 'story_creek', { ...game, rules: 31 }, storyData)!;
+    expect(old.chapters![0].goals).not.toEqual(board.chapters![0].goals);
+  });
+
+  it('continues the same saved creek into the second beat and replays its moves', () => {
+    let save = beginStep(story, { ...newCampaign(story), games: { story_creek: game } }, storyData)!;
+    let line = timelineOf(board, [])!;
+    const random = seededRandom(game.seed);
+    while (!isStepDone(story.steps[0], stateAt(line)) && stateAt(line).turn < 40) {
+      for (let n = 0; n < 100; n++) {
+        const move = choose(board, stateAt(line), 'care', random);
+        if (move.type === 'end') break;
+        line = makeMove(board, line, move)!;
+      }
+      line = makeMove(board, line, { type: 'end' })!;
+    }
+    expect(isStepDone(story.steps[0], stateAt(line))).toBe(true);
+    save = { ...save, games: { story_creek: { ...game, moves: [...line.moves] } } };
+    save = finishStep(story.steps[0], save, board, stateAt(line));
+    save = beginStep(story, save, storyData)!;
+    const second = save.games.story_creek;
+    expect(second.seed).toBe(game.seed);
+    expect(second.moves.at(-1)).toEqual({ type: 'goOn' });
+    const continued = timelineOf(board, second.moves)!;
+    expect(stateAt(continued).long?.chapter).toBe(2);
+    const code = { place: 'story_creek', mode: 'wild' as const, seed: game.seed, rules: game.rules, campaignId: story.id, campaignKnownAtStart: [], moves: second.moves };
+    for (const log of [shortLogOf(board, stateAt(continued), code), debugLogOf(board, stateAt(continued), code)]) {
+      const replayed = replayGame(log, { ...storyData, storyDecks: data.storyDecks, storyCampaigns: [story] });
+      expect(replayed.error).toBeUndefined();
+      expect(stateAt(replayed.line!)).toEqual(stateAt(continued));
+    }
+  });
+});
 
 it.each([
   { games: [] },

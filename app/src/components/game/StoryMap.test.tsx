@@ -9,7 +9,7 @@ describe('the story campaign map', () => {
     const [old] = buildIndexes([basePack]).campaigns;
     const campaign = { ...old, steps: [
       { ...old.steps[0], id: 'first', name: 'First patch' },
-      { ...old.steps[0], id: 'second', name: 'Second patch' },
+      { ...old.steps[0], id: 'second', name: 'Second patch', place: 'second_patch' },
     ] };
     const begin = vi.fn();
     const view = render(<StoryMap campaign={campaign} decks={[]} games={{}} level="usual" done={0} onBegin={begin} />);
@@ -31,10 +31,26 @@ describe('the story campaign map', () => {
     const pack = { ...basePack, data: { ...basePack.data,
       decks: [...basePack.data.decks, storyDeck], campaigns: [...basePack.data.campaigns, story] } };
     const data = buildIndexes([pack]);
-    expect(data.storyDecks.map(d => d.id)).toEqual([storyDeck.id]);
+    expect(data.storyDecks.map(d => d.id)).toEqual(['story_creek', storyDeck.id]);
     expect(data.decks.some(d => d.id === storyDeck.id)).toBe(false);
-    expect(data.storyCampaigns.map(c => c.id)).toEqual([story.id]);
+    expect(data.storyCampaigns.map(c => c.id)).toEqual(['first_stream', story.id]);
     expect(data.campaigns.some(c => c.id === story.id)).toBe(false);
+  });
+
+  it('shows both beats on one creek and keeps the future creek unavailable', () => {
+    const data = buildIndexes([basePack]);
+    const story = data.storyCampaigns.find(c => c.id === 'first_stream')!;
+    const view = render(<StoryMap campaign={story} decks={data.storyDecks} games={{}} level="usual" done={0} onBegin={() => {}} />);
+    expect(screen.getAllByRole('listitem')).toHaveLength(2);
+    expect(screen.getByText(/Dry creek/)).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Begin An empty bank' })).toBeVisible();
+    view.rerender(<StoryMap campaign={story} decks={data.storyDecks} games={{}} level="usual" done={1} onBegin={() => {}} />);
+    expect(screen.getAllByRole('listitem')).toHaveLength(2);
+    expect(screen.queryByText('· Finished')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Begin Life returns' })).toBeVisible();
+    view.rerender(<StoryMap campaign={story} decks={data.storyDecks} games={{}} level="usual" done={2} onBegin={() => {}} />);
+    expect(screen.getByText('· Finished')).toBeVisible();
+    expect(screen.getByText(/Not yet available/)).toBeVisible();
   });
 
   it('describes the actual pressure of a new and an older saved patch', () => {

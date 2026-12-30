@@ -202,6 +202,8 @@ export interface GameState {
     chapter?: number; began?: number; isDone?: boolean;
     /** The last turn that ended with an invader here */
     lastInvader?: number;
+    /** Story goals track the last weedy or otherwise interrupted turn separately. */
+    lastWeed?: number; lastUnquiet?: number;
     /** Trained volunteers pull out invasive plants */
     hasCrew?: boolean;
     retreat?: Retreat;
