@@ -6,6 +6,28 @@ import { test, expect } from './fixtures';
 const ALL_PLACES = () => localStorage.setItem('living-patch-preferences', '{"allPlaces":true}');
 const GAMES = { 'meadow/wild': { game: { seed: 'long-abcde', rules: 24, moves: [{ type: 'end' }] }, best: 3 }, 'tinicum/wild': { game: { seed: 'long-bcdef', rules: 24, moves: [{ type: 'end' }] } } };
 
+test('map names and states are not covered at 360 px', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('living-patch-preferences', '{"showDevelopment":true,"allPlaces":true}'));
+  await page.setViewportSize({ width: 360, height: 740 });
+  for (const map of ['', '?map=pennypack-creek', '?map=delaware-philadelphia']) {
+    await page.goto(`/#/play/world/northeast_pa${map}`);
+    const drawing = page.locator('div.relative.mx-auto > svg').first();
+    await expect(drawing).toBeAttached();
+    const overlaps = await drawing.evaluate(svg => {
+      const buttons = Array.from(svg.parentElement!.children).filter((el): el is HTMLButtonElement => el instanceof HTMLButtonElement);
+      const stops = buttons.filter(button => !button.hasAttribute('aria-label'));
+      const badges = buttons.filter(button => button.hasAttribute('aria-label'));
+      const intersects = (a: DOMRect, b: DOMRect) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+      return stops.flatMap(stop => Array.from(stop.children).slice(1, 3).flatMap(label => {
+        const obstacles = [...badges, ...stops.filter(other => other !== stop).flatMap(other => Array.from(other.children).slice(0, 3))];
+        return obstacles.filter(other => intersects(label.getBoundingClientRect(), other.getBoundingClientRect()))
+          .map(other => `${label.textContent} overlaps ${other.getAttribute('aria-label') ?? other.textContent}`);
+      }));
+    });
+    expect(overlaps, map || 'regional map').toEqual([]);
+  }
+});
+
 test('the worn-out field opens from the map with its fallow start', async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem('living-patch-preferences', '{"showDevelopment":true,"allPlaces":true}');
