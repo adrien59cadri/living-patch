@@ -1,4 +1,4 @@
-// `npm run ship -- <pull request>`, for Laptop and Claude Cloud: needs another agent's review, waits for the checks, merges the very commit that passed, and brings this branch up to date.
+// `npm run ship -- <pull request>`, for Claude Cloud: needs a passed review by another than the worker, waits for the checks, merges the very commit that passed, and brings this branch up to date.
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { setTimeout as sleep } from 'node:timers/promises';

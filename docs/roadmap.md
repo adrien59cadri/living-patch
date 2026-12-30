@@ -23,7 +23,7 @@ The game becomes a **[story campaign](story-campaign.md)** and **Skirmish**, the
 
 The [review](balance-review.md) of the old world shows what to avoid: six of nine places are won by one recipe, and the order of places hardly matters. **Limited room for plants** and less saved effort are put off by the player: they could make goals impossible.
 
-**Who does what.** [Three agents](tasks.md#who-does-what) work and review each other. Claude Cloud talks with the player before a rule changes. Rule changes go one at a time.
+**Who does what.** [Three agents](tasks.md#who-does-what) work and review each other. The two Copilots do the planning and the work. Claude Cloud checks, merges and talks with the player. Rule changes go one at a time.
 
 ### Playtest questions
 
