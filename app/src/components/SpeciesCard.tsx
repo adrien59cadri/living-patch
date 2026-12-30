@@ -68,7 +68,7 @@ export function SpeciesCard({ species, symbiotes, habitatNeighbors, related, spe
           <p>Photo: {species.image.author}</p>
           {species.image.source_url && (
             <p>
-              <a href={species.image.source_url} target="_blank" rel="noopener noreferrer" className="underline hover:text-stone-600">Wikipedia ↗</a>
+              <a href={species.image.source_url} target="_blank" rel="noopener noreferrer" className="underline hover:text-stone-600">{new URL(species.image.source_url).hostname === 'commons.wikimedia.org' ? 'Wikimedia Commons' : 'Wikipedia'} ↗</a>
             </p>
           )}
         </div>

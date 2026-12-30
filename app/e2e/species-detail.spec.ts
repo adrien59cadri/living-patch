@@ -113,19 +113,19 @@ test.describe('Image credit line', () => {
     await expect(page.getByText(/Photo:/)).toBeVisible();
   });
 
-  test('Wikipedia link in credit line points to correct page', async ({ page }) => {
+  test('Wikimedia Commons link in credit line points to correct page', async ({ page }) => {
     await page.goto(MONARCH_URL);
     await page.waitForLoadState('networkidle');
-    const wikiLink = page.getByRole('link', { name: /Wikipedia/ });
-    await expect(wikiLink).toBeVisible();
-    await expect(wikiLink).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Danaus_plexippus');
+    const photoLink = page.getByRole('link', { name: /Wikimedia Commons/ });
+    await expect(photoLink).toBeVisible();
+    await expect(photoLink).toHaveAttribute('href', 'https://commons.wikimedia.org/wiki/File:Monarch_Butterfly_Danaus_plexippus_Male_2664px.jpg');
   });
 
-  test('Wikipedia link opens in a new tab', async ({ page }) => {
+  test('Wikimedia Commons link opens in a new tab', async ({ page }) => {
     await page.goto(MONARCH_URL);
     await page.waitForLoadState('networkidle');
-    const wikiLink = page.getByRole('link', { name: /Wikipedia/ });
-    await expect(wikiLink).toHaveAttribute('target', '_blank');
+    const photoLink = page.getByRole('link', { name: /Wikimedia Commons/ });
+    await expect(photoLink).toHaveAttribute('target', '_blank');
   });
 });
 
