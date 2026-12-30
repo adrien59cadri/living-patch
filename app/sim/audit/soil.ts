@@ -1,4 +1,4 @@
-/** Trial only: compare soil-recovery proxies without changing shipped rules or packs.
+/** Trial only: compare field soil settings without changing shipped rules or packs.
  * Run with DEALS=24 COMMIT=$(git rev-parse --short HEAD) npx tsx app/sim/audit/soil.ts.
  */
 import assert from 'node:assert/strict';
