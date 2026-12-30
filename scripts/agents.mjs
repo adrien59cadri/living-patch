@@ -34,6 +34,11 @@ export function reviewProblem(pull, comments, files) {
   if (!worker) return 'The description needs a line "**Worker:** <name>"';
   const review = reviewOf(comments);
   if (review?.verdict !== 'passed') return 'No passed review yet';
-  if (review.by === worker) return `${worker} cannot review its own work`;
+  const allowedReviewers = worker === 'Claude Cloud'
+    ? ['Laptop', 'Copilot Cloud']
+    : [worker === 'Laptop' ? 'Copilot Cloud' : 'Laptop'];
+  if (!allowedReviewers.includes(review.by)) {
+    return `${review.by} cannot review ${worker}'s work`;
+  }
   if (!pull.head.sha.startsWith(review.commit)) return `The review passed ${review.commit}, and the branch has moved on`;
 }

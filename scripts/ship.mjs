@@ -19,6 +19,8 @@ export function verdictOf(checks) {
 
 const read = (command, args) => execFileSync(command, args, { encoding: 'utf8' }).trim();
 const api = (...args) => JSON.parse(read('gh', ['api', ...args]));
+export const pullRequestComments = (number, request = api) =>
+  request('--paginate', '--slurp', `${REPO}/issues/${number}/comments?per_page=100`).flat();
 
 async function main(number) {
   if (!/^\d+$/.test(number ?? '')) throw new Error('Use: npm run ship -- <pull request>');
@@ -26,7 +28,7 @@ async function main(number) {
   const { head: { sha }, draft, state } = pull;
   if (draft || state !== 'open') throw new Error(`#${number} is ${draft ? 'a draft' : state}`);
   const files = api(`${REPO}/pulls/${number}/files?per_page=100`).map(f => f.filename);
-  const problem = reviewProblem(pull, api(`${REPO}/issues/${number}/comments?per_page=100`), files.length < 100 ? files : ['many']);
+  const problem = reviewProblem(pull, pullRequestComments(number), files.length < 100 ? files : ['many']);
   if (problem) throw new Error(problem);
   const end = Date.now() + MOST_MINUTES * 60_000;
   for (;;) {

@@ -33,7 +33,7 @@ Three agents share this list, each under its own name. Say yours, and never writ
 2. **Work:** take the first unclaimed **Open** task by priority, or the one asked for. Open the draft first: it is the claim. Leave the task table unchanged
 3. Bring in `main`, fix conflicts and failing checks, say what you checked and what remains, and mark the pull request ready. Copilot Cloud cannot: it says "ready" in a comment, and the next reviewer marks it
 4. **Review:** never your own work. Say "taken" first. Run it or look at it, not only read it. For a screen change, take screenshots at 360 × 740 and 360 × 640 and check that every button can be reached. For a rule change, check that older saved games play back the same, or that the player allowed otherwise. The one who wrote it fixes what you find. A claim with no result after two hours may be taken over
-5. **Merge:** only Claude Cloud, with `npm run ship -- <pull request>`, once the other Copilot passed the newest commit and the checks pass. Claude Cloud does not review again. A pull request that waits two hours for a review is asked about, then raised with the player. Then Claude Cloud marks the task done with `npm run task -- done`
+5. **Merge:** only Claude Cloud, with `npm run ship -- <pull request>`, once the other Copilot passed the newest commit and the checks pass. Words under `docs/` alone need no review. Claude Cloud does not review again. A pull request that waits two hours for a review is asked about, then raised with the player. Then Claude Cloud marks the task done with `npm run task -- done`
 6. **Small steps.** One small task, one pull request. If it turns out larger, hand in the part that is done and list the rest under "Left over"
 7. **Only one open pull request may change game rules**
 
