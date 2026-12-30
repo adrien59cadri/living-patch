@@ -25,9 +25,9 @@ export const RIVER_MAPS: RiverMap[] = [
     next: { name: 'Delaware at Philadelphia', id: 'delaware-philadelphia' },
     ideas: ['Worn-out farm field', 'Pennypack mouth'],
     spots: {
-      beaver_pond: [0, 0], meadow: [1, 0], backyard_wood: [2, 0], upper_pennypack: [1, 1],
-      pennypack: [1, 2], worn_field: [2, 2], pennypack_mouth: [1, 3],
-      'Worn-out farm field': [2, 2], 'Pennypack mouth': [1, 3],
+      beaver_pond: [0, 0], meadow: [1, 0], backyard_wood: [2, 0], upper_pennypack: [2, 1],
+      pennypack: [1, 2], worn_field: [0, 1], pennypack_mouth: [1, 3],
+      'Worn-out farm field': [0, 1], 'Pennypack mouth': [1, 3],
     },
   },
   {
