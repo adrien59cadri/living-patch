@@ -93,7 +93,28 @@ Drawn by the player. **This is the whole technology tree, as far as we know it t
 | Feeders of several kinds | New. Nothing researched yet: what they help, and what harm they can do |
 | Nursery, deer fence, ponds, corridors, opened streams, cutting trees | Built |
 
-**Balance.** Prices and strengths come from today's game and were tuned for it. With so few tools they may not fit, so each campaign map is measured before it ships. A number that has to change is changed for the campaign alone, unless Skirmish is better for it too. Then it is a new rules number, and games in progress keep theirs.
+### Balance: the campaign leads
+
+- **The campaign is played as Let them come**, all of it. The player cares for the land and plants. Animals come by themselves when they find what they need, the beavers too
+- **Tools are balanced for the campaign first.** Any price or strength may change for it. Skirmish follows later, with the numbers that worked. Until then it stays as it is
+- Each change gets a new rules number, and games in progress keep theirs
+- Each campaign map is measured before it ships ([task 168](tasks.md#168-balance-the-first-campaign-map))
+
+### Each patch has its own pressures
+
+Decided by the player: places are different, so deer and invasive plants come at a different rate, and **that decides which tools are needed**.
+
+| | ① Creek | ② Dry creek | Can the game do it today? |
+|---|---|---|---|
+| Deer at the start | 6, the most there can be | 3 | Yes, for each start |
+| How fast deer breed | Usual | Half as fast | Yes, for each place (`grazing` in the deck). No place in Pennsylvania uses it |
+| Invasive plants at the start | 2 kinds | 1 kind, and the thicket itself | Yes |
+| Something new invades | Every 5 turns | Every 9 turns | **No.** It depends only on the difficulty: 9, 6 or 3 turns, the same in every place |
+| So the player needs | The yearly hunt and automatic weeding | Mowing and fences. One hunt at most | |
+
+The numbers are first guesses to test. Difficulty (Gentle, Usual, Hard) still works on top: it makes the patch's own rate slower or faster.
+
+**Watch out in Let them come**: it earns 2 effort a turn, not 4, plus 1 for each volunteer group. Weeding and hunting now wait for volunteers, who cost 6, and a patch starts with 5. So the opening of ① is tight, and is the first thing to measure.
 
 ### What people can do
 
@@ -207,7 +228,7 @@ New rules apply to the campaign's own places only, under a new rules number. Wor
 1. **Patch ① with plain text**: deck, "needs volunteers", save, small map with ② locked.
 2. **Patch ②**: the new land with its three states, then the beavers.
 3. **The story**: text and pictures, English and French.
-4. **Test**: the careful bot on 48 deals of each patch. Everyone should finish ①, and ② should be lost by planting without mowing, fencing or hunting. Then real players: do they understand why a yearly hunt is missing?
+4. **Test and balance**: the careful bot on 48 deals of each patch. Everyone should finish ①, and ② should be lost by planting without mowing, fencing or hunting. Then real players: do they understand why a yearly hunt is missing?
 
 ## Later maps
 

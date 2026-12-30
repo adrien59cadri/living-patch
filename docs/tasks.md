@@ -30,21 +30,24 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 154 | [Only invaders that stay count](#154-only-invaders-that-stay-count) | Rules | Small | 1 | Open |
 | 156 | [Say what a finished place is](#156-say-what-a-finished-place-is) | App | Small | 1 | Open |
 | 155 | [A thicket loses its meadow life](#155-a-thicket-loses-its-meadow-life) | Script, then rules | Medium | 1 | After 154 |
-| 139 | [Known, accessible, paid](#139-known-accessible-paid) | Rules | Medium | 1 | Waits for the player |
-| 157 | [Campaign, Skirmish, archive in the menu](#157-campaign-skirmish-archive-in-the-menu) | App | Small | 1 | Waits for the player |
-| 158 | [The frame of the campaign](#158-the-frame-of-the-campaign) | App, data | Medium | 1 | Waits for the player |
-| 159 | [Campaign patch 1: the creek](#159-campaign-patch-1-the-creek) | Data, rules | Medium | 1 | After 139 and 158 |
-| 160 | [A dry creek that becomes a pond](#160-a-dry-creek-that-becomes-a-pond) | Script, then rules | Large | 1 | Waits for the player |
-| 161 | [Campaign patch 2: the dry creek](#161-campaign-patch-2-the-dry-creek) | Data, game | Medium | 1 | After 159 and 160 |
+| 139 | [Known, accessible, paid](#139-known-accessible-paid) | Rules | Medium | 1 | Open |
+| 157 | [Campaign, Skirmish, archive in the menu](#157-campaign-skirmish-archive-in-the-menu) | App | Small | 1 | Open |
+| 158 | [The frame of the campaign](#158-the-frame-of-the-campaign) | App, data | Medium | 1 | Open |
+| 159 | [Campaign patch 1: the creek](#159-campaign-patch-1-the-creek) | Data, rules | Medium | 1 | After 139, 158 and 167 |
+| 167 | [Pressures of each patch](#167-pressures-of-each-patch) | Rules | Small | 1 | Open |
+| 160 | [A dry creek that becomes a pond](#160-a-dry-creek-that-becomes-a-pond) | Script | Medium | 1 | Open |
+| 169 | [Build the dry creek's land](#169-build-the-dry-creeks-land) | Rules | Large | 1 | After 160 |
+| 161 | [Campaign patch 2: the dry creek](#161-campaign-patch-2-the-dry-creek) | Data, game | Medium | 1 | After 159 and 169 |
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | After 161 |
 | 166 | [The end of a mission](#166-the-end-of-a-mission) | App | Medium | 1 | After 159 |
+| 168 | [Balance the first campaign map](#168-balance-the-first-campaign-map) | Script, then numbers | Medium | 1 | After 161 |
 | 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | 2 | After 161 |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Waits for the player |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
 | 62 | [Smaller screens](#62-smaller-screens) | Repo | Small | 2 | Open |
 | 127 | [Build the goals for daily patches](#127-build-the-goals-for-daily-patches) | Game | Small | 2 | Open |
 | 163 | [What each old patch is good for](#163-what-each-old-patch-is-good-for) | Design | Medium | 2 | Open |
-| 165 | [Tools in the encyclopedia](#165-tools-in-the-encyclopedia) | App | Medium | 2 | Waits for the player |
+| 165 | [Tools in the encyclopedia](#165-tools-in-the-encyclopedia) | App | Medium | 2 | Open |
 | 142 | [Soil that recovers](#142-soil-that-recovers) | Script, then rules | Medium | 3 | Open |
 | 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 3 | After 161 |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | 3 | Later |
@@ -602,17 +605,15 @@ Build the three starts and goals that passed in the [measurement](simulation-aud
 
 ## 139. Known, accessible, paid
 
-**Since the new direction**: this carries the campaign's unlocking, such as hunting, weeding and mowing that need volunteers ([table](story-campaign.md#what-people-can-do)). Do steps 1 and 2, with "needs volunteers" as one more thing in the list. Step 3 is replaced by the campaign's own order, and step 4 by its table. "Known" is kept with the campaign. Skirmish knows everything. Tools outside the [technology tree](story-campaign.md#the-technology-tree) do not exist in the campaign, not even as locked ones. They stay in the code for Skirmish and the old world map. The end of step 3 and 4 no longer counts for "done when".
-
-From the player: a technique works in a patch when it is **known** in the campaign, **accessible** in this place and chapter, and **paid** for. The [whole tree](learning-tree.md#the-whole-tree) and its [rules](learning-tree.md#what-the-player-sees). After [task 91](https://github.com/adrien59cadri/living-patch/pull/325), or the first map cannot be finished without the trained group.
+From the player: a technique works in a patch when it is **known**, **accessible** in this place and chapter, and **paid** for ([rules](learning-tree.md#what-the-player-sees)). In the campaign the [technology tree](story-campaign.md#the-technology-tree) decides what is known. This task builds that, without a campaign patch yet.
 
 One pull request each:
-1. **One list.** Give each action what makes it known, its first chapter and the places where it fits, in `actions.ts` and the pack. Same games as before
-2. **Saved with a new game**: what is known when it begins. Old games know everything they could do. Players who already used a technique know it
-3. **The trained group and the nursery are learned** by finishing the first map. A test plays the places in every order the map allows, and every place can be finished with what is known by then
-4. **What does not fit a place**, with its reason, from [task 88](#88-each-place-is-fixed-its-own-way). First: no hunting in the Backyard wood, if 24 deals show that fences are enough
+1. **One list.** Give each action in `actions.ts` what it needs first. For the campaign: weeding, a one-off hunt and mowing need volunteers, automatic weeding needs weeding, a yearly hunt needs a one-off hunt. A deck of the campaign names the tools that it has. All other tools do not exist there, not even as locked ones. Every other game stays as it is
+2. **Saved with a new campaign game**: what is known when it begins, so that it plays back the same. Older games know everything they could do, and Skirmish knows everything
 
-**Done when** all four are merged, and the design and How to play say it.
+A locked tool of the tree says what it needs, such as "Invite volunteers first". A tool left out of a patch on purpose, such as the yearly hunt in the second one, says why.
+
+**Done when** a test deck has only the tools of the tree, tests cover each "needs" in legality, price and display, undo works, `npm run parity` passes, and the design and How to play say it.
 
 ## 140. Volunteer levels that do something new
 
@@ -669,11 +670,11 @@ Step 1 of the [build order](story-campaign.md#build-order), without the patches:
 
 ## 160. A dry creek that becomes a pond
 
-The new land of [patch 2](story-campaign.md#②-the-dry-creek): thicket, creek banks with trees, beaver pond. **First a trial outside the game's code**, 48 deals: mow and plant, mow without planting, plant without mowing, neither fence nor hunt. Try 2 to 4 mowings and 3 to 6 turns until an opened third closes. Beavers build the dam, never the player.
+**A trial, no game changes**, outside the game's code like the others in the [audit](simulation-audit.md). It is for the new land of [patch 2](story-campaign.md#②-the-dry-creek): thicket, creek banks with trees, beaver pond, played as Let them come. Beavers build the dam, never the player.
 
-**Then build** what the trial supports, behind a new rules number, for this patch only.
+48 deals of each: mow and plant, mow without planting, plant without mowing, and neither fence nor hunt. Try 2 to 4 mowings, and 3 to 6 turns until an opened third closes. Start with 3 deer that breed half as fast.
 
-**Done when** the first way wins and the others do not, the trial is in `docs/simulation-audit.md`, and older games play back the same.
+**Done when** `docs/simulation-audit.md` has the numbers and recommends one setting where the first way wins and the others do not, or says that none was found. Building is [task 169](#169-build-the-dry-creeks-land).
 
 ## 161. Campaign patch 2: the dry creek
 
@@ -718,3 +719,32 @@ The [last screen of a campaign patch](story-campaign.md#the-end-of-a-mission): t
 - Name a species "keystone" only where the data says so
 
 **Done when** tests cover a game with and without each tool, pictures at 360 px of ① are in the pull request, and a screen reader gets the same as the eye.
+
+## 167. Pressures of each patch
+
+From the player: each patch has its own rate of deer and invasive plants, which decides the tools it needs ([table](story-campaign.md#each-patch-has-its-own-pressures)). Deer have it already (`grazing` in the deck). Invasive plants do not: `invaderEvery` in `level.ts` is the same everywhere.
+
+- Let a deck say after how many turns something new invades. Without it, everything stays as today
+- Difficulty works on top: Gentle is half again as slow and Hard twice as fast as the patch's own rate, as 9, 6 and 3 are today. Round to whole turns, never below 2
+- The place says it in words, such as "Many deer. Weeds come often"
+- Set it for no place of today. The campaign's decks use it
+
+**Done when** tests cover two decks with different rates on all three difficulties, every older game plays back the same (`npm run parity`), and the design says it.
+
+## 168. Balance the first campaign map
+
+From the player: the campaign leads, and tools may change for it ([rules](story-campaign.md#balance-the-campaign-leads)). Skirmish is not touched here.
+
+**Measure** both patches with 48 deals each on all three difficulties, as Let them come: turns for each beat, losses, unused effort, and how often each tool is used. Compare a careful player, one who only plants, and one who skips each tool in turn. Look first at the opening of the creek: how many turns until volunteers, and what the deer eat meanwhile.
+
+**Then change** as few numbers as possible: the rates of the patch first, the price of a tool second.
+
+**Done when** on Usual the careful player finishes at least 46 of 48 deals of each patch, planting alone finishes neither, each tool of the tree matters in at least one patch, and the numbers are in `docs/simulation-audit.md`. A list says what Skirmish could take over later.
+
+## 169. Build the dry creek's land
+
+Build the setting that the trial of [task 160](#160-a-dry-creek-that-becomes-a-pond) supports, behind a new rules number and for this patch only: mowing opens a third, an opened third without a young tree closes again, bank trees bring beavers, and four beavers raise the water step by step. Keep the steps of thicket and water that `land.ts` and `water.ts` have. If beavers lose their food, they leave and the water falls.
+
+If the trial found no setting, stop and ask in the pull request.
+
+**Done when** tests cover each change of state in both directions, a replay gives the same game, `npm run parity` passes, and the design and `docs/simulation.md` say it.
