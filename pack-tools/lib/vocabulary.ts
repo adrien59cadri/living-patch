@@ -26,6 +26,10 @@ export const REGIONS = {
 export const LANDS = ['woods', 'meadow', 'creek', 'marsh', 'beaver_pond', 'old_field', 'shady_woods', 'hedgerows', 'intertidal'] as const;
 export type Land = (typeof LANDS)[number];
 
+/** Work in the first story campaign's technology tree. */
+export const CAMPAIGN_WORK = ['volunteer', 'pull', 'crew', 'cull', 'hunt', 'mow_part', 'fence'] as const;
+export type CampaignWork = (typeof CAMPAIGN_WORK)[number];
+
 /**
  * What a piece of land is now, by two questions: how much has grown up, and how wet it is. A closed wood has a third,
  * how much light gets in, and tide has a row of its own. Only types that a place uses are here. The full list, with

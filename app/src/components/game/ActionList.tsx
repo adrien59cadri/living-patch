@@ -1,7 +1,7 @@
 import { learnText } from '../../lib/tree';
 import type { ActionNow } from '../../lib/actions';
 
-const STATUS = { done: ['✅', 'Done'], locked: ['🔒', 'Not open yet'], open: null } as const;
+const STATUS = { done: ['✅', 'Done'], locked: ['🔒', 'Not open yet'], unavailable: ['—', 'Not offered here'], open: null } as const;
 
 /** What the player can do about something: what it does, what it costs, and when it opens */
 export function ActionList({ title, actions }: { title: string; actions: ActionNow[] }) {
@@ -17,7 +17,7 @@ export function ActionList({ title, actions }: { title: string; actions: ActionN
               <span aria-hidden="true">{icon}</span>
               <div>
                 <p>
-                  <strong>{name}</strong> · {status === 'done' ? 'done' : `${cost} effort`}{mark && <> <span role="img" aria-label={mark[1]}>{mark[0]}</span></>}
+                  <strong>{name}</strong> · {status === 'done' ? 'done' : status === 'unavailable' ? 'not offered here' : `${cost} effort`}{mark && <> <span role="img" aria-label={mark[1]}>{mark[0]}</span></>}
                 </p>
                 <p>{does}{when && <> <strong className="font-medium">{when}.</strong></>}</p>
                 {first && (

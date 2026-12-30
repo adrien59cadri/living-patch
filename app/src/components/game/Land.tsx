@@ -104,7 +104,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       state.isHunted ? 'Yearly hunt arranged' : null,
       hasFawnHunter(board, state.patch) ? 'Fawns get eaten here, so the herd grows half as fast' : null,
       // Say what is coming, or its absence looks like a fault
-      board.chapters && !state.isHunted && priceOf(board, state, { type: 'hunt' }) === null ? 'You can arrange a yearly hunt from chapter 2' : null,
+      !board.campaignTools && board.chapters && !state.isHunted && priceOf(board, state, { type: 'hunt' }) === null ? 'You can arrange a yearly hunt from chapter 2' : null,
     ].filter(Boolean).join('. ') || undefined,
     text: isWalled(state) || state.long?.hasDeerFence ? 'They can\'t get through' : eaten.length > 0 ? `Will eat ${biteOf(board)} ${eaten.length > 1 ? 'each ' : ''}of ${names(board, eaten)}`
       : appetiteOf(state.herd, board) > 0 ? 'Nothing here they can reach' : 'Too few to do harm yet',
@@ -547,7 +547,7 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
             {profile && <LandProfile board={board} state={state} />}
             <span className="line-clamp-2">{text}</span>
             {note && <span className="font-semibold">{note}</span>}
-            {local.filter(a => a.status === 'locked' && a.when && a.id !== 'hunt' && (a.id !== 'crew' || key === 'volunteers')).map(a => (
+            {local.filter(a => (a.status === 'locked' || a.status === 'unavailable') && a.when && (board.campaignTools || (a.id !== 'hunt' && (a.id !== 'crew' || key === 'volunteers')))).map(a => (
               <span key={a.id} className="mt-1 block border-t border-stone-200 pt-1 text-stone-600">
                 🔒 {a.id === 'crew' ? 'Train them to pull weeds' : a.name} · {a.cost} effort, {a.when!.toLowerCase()}
               </span>
@@ -568,13 +568,14 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
             </select>
           </label>
         );
-        if (actions.length === 0) return <div key={key} className={look}>{words}{choice}</div>;
+        const available = board.campaignTools ? actions.filter(action => priceOf(board, state, action.move) !== null) : actions;
+        if (available.length === 0) return <div key={key} className={look}>{words}{choice}</div>;
         return (
           <div key={key} className={look}>
             {words}
             {choice}
             <div className="mt-auto flex flex-col gap-1 pt-1.5">
-              {actions.map(action => {
+              {available.map(action => {
                 const price = priceOf(board, state, action.move) ?? 0;
                 const work = profile && workPreview(board, state, action.move);
                 const preview = action.effect ? undefined : waterPreview(board, state, action.move);
