@@ -42,8 +42,8 @@ const COLORS = ['#0f766e', '#b45309', '#6d28d9', '#be185d'];
 /** The pack that holds the places in France */
 const FRANCE = 'france-base';
 const COLUMN = 110;
-const ROW = 124;
-const EDGE = { x: 52, y: 26, below: 72 };
+const ROW = 220;
+const EDGE = { x: 52, y: 26, below: 190 };
 /** How far apart lines run that share a piece of the way */
 const BESIDE = 7;
 const BY: Record<Way, string> = { stream: 'up and down the stream', air: 'through the air', birds: 'carried by water birds', water: 'by water and wind', land: 'on foot, over the corridor' };
@@ -412,10 +412,10 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
           {planned.map(({ name, icon, research, ...spot }) => {
             const { x, y } = at(spot);
             return (
-              <button key={name} onClick={() => { setIdea(name); setWay(null); }} aria-pressed={idea === name} className="absolute flex w-[6.5rem] -translate-x-1/2 flex-col items-center text-center" style={{ left: `${(100 * x) / width}%`, top: `${(100 * (y - 19)) / height}%` }}>
+              <button key={name} onClick={() => { setIdea(name); setWay(null); }} aria-pressed={idea === name} className="absolute flex -translate-x-1/2 flex-col items-center text-center" style={{ width: `min(6.5rem, ${(100 * COLUMN) / width}%)`, left: `${(100 * x) / width}%`, top: `${(100 * (y - 19)) / height}%` }}>
                 <span aria-hidden="true" className={`flex h-10 w-10 items-center justify-center rounded-full border-2 border-dashed text-lg ${idea === name ? 'border-stone-900' : 'border-stone-400'} bg-stone-50`}><span className="opacity-50 grayscale">{icon}</span></span>
-                <span className="mt-0.5 max-w-[5rem] px-0.5 text-xs leading-tight text-stone-600">{name}</span>
-                <span className="px-1 text-[0.6875rem] leading-tight text-stone-600">{researchLabel(research)}</span>
+                <span className="mt-0.5 max-w-[5rem] rounded bg-white px-0.5 text-xs leading-tight text-stone-600">{name}</span>
+                <span className="rounded bg-white px-1 text-[0.6875rem] leading-tight text-stone-600">{researchLabel(research)}</span>
               </button>
             );
           })}
@@ -429,15 +429,15 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
                 key={deck.id}
                 onClick={() => tap(deck)}
                 aria-current={!way && isPicked ? 'true' : undefined}
-                className="absolute flex w-[6.5rem] -translate-x-1/2 flex-col items-center text-center"
-                style={{ left: `${(100 * x) / width}%`, top: `${(100 * (y - 19)) / height}%` }}
+                className="absolute flex -translate-x-1/2 flex-col items-center text-center"
+                style={{ width: `min(6.5rem, ${(100 * COLUMN) / width}%)`, left: `${(100 * x) / width}%`, top: `${(100 * (y - 19)) / height}%` }}
               >
                 <span aria-hidden="true" className={`flex h-10 w-10 items-center justify-center rounded-full border-4 text-lg ${isPicked ? 'border-stone-900' : 'border-stone-500'} ${helps ? 'bg-emerald-200' : isOpen(deck.id) ? 'bg-white' : 'bg-stone-200'} relative`}>
                   {isOpen(deck.id) ? iconOf(deck) : '🔒'}
                   {isDone && <span data-finished className="absolute -bottom-1 -right-3 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-800 text-xs font-bold text-white">✓</span>}
                   {opensFrom(deck.id).length > 0 && <span className="absolute -right-3 -top-2 rounded-full border border-stone-400 bg-white px-0.5 text-xs">🔑</span>}
                 </span>
-                <span className={`mt-0.5 rounded bg-white px-1 leading-tight ${isPicked ? 'font-bold text-stone-900' : 'font-medium text-stone-800'}`}>{deck.state === 'development' && '🚧 '}{deck.name}</span>
+                <span className={`mt-0.5 rounded bg-white px-1 text-xs leading-tight sm:text-sm ${isPicked ? 'font-bold text-stone-900' : 'font-medium text-stone-800'}`}>{deck.state === 'development' && '🚧 '}{deck.name}</span>
                 <span className="rounded bg-white px-1 text-[0.6875rem] leading-tight text-stone-600">{isOpen(deck.id) ? statusOf(wildOf(patches.get(deck.id)!)).replace(/ · .*/, '') : 'Not open yet'}</span>
                 {opensFrom(deck.id).length > 0 && <span className="sr-only">Can open a blocked stream</span>}
               </button>
