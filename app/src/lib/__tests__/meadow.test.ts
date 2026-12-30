@@ -36,7 +36,7 @@ describe('the meadow', () => {
     expect(closesNext(board, woods)).toBeNull();
   });
 
-  it('goes on to shady woods from rules 26, a step every 8 turns after the thicket', () => {
+  it('goes on to shady woods under the future wood rules, a step every 8 turns after the thicket', () => {
     expect(LONG_RULES).toBeLessThan(WOOD_RULES);
     expect(start.goesOn).toBeUndefined();
     const later = { ...board, rules: WOOD_RULES };
