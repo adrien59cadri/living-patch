@@ -60,7 +60,7 @@ The one-time transition to rules 24 retired older games, map progress and codes.
 
 1. Check the saved version with `playable`. New games use `LONG_RULES`. Preserve the entire seed, including the `slow-` prefix for slower games, the level after it (`long-hard-…`, [level.ts](../app/src/lib/level.ts)) and optional start suffix such as `~flood`. Existing start IDs and their definitions must remain stable.
 2. Rebuild with `longGameIn` or `wildGameIn` and the original `saved.help`. Pass the saved rules to the dealer in either mode. Recomputing help from today's map can change the opening board.
-3. [timelineOf](../app/src/lib/timeline.ts) applies each move and keeps intermediate states in memory for undo, redo and replay. If a move is invalid it returns `null`. The UI then opens an empty timeline. A valid replay can also drift if a changed rule produces different populations or cards.
+3. [timelineOf](../app/src/lib/timeline.ts) applies each move and keeps intermediate states in memory for undo, redo and replay. If a move is invalid it returns `null`. Daily, long and world games refuse to play over a failed save. On confirmation, the original storage bytes are copied to a `-recovery-` local-storage key before starting over; a failed copy prevents replacement. A valid replay can also drift if a changed rule produces different populations or cards.
 
 ### Changing a deal or rule
 

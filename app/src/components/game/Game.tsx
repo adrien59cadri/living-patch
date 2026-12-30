@@ -77,10 +77,14 @@ interface MissionProps {
   end: (state: GameState) => ReactNode;
 }
 
-interface Props { replay?: Timeline; region?: string; board: Board; goal: Goal | null; shelf: Shelf; place: string; mode: Mode; connected?: Deck[]; mission?: MissionProps; /** What this patch opens on the map */ opens?: (state: GameState) => ReactNode; /** Where the map is, and what this patch could give next door */ mapOf?: (state: GameState) => ComponentProps<typeof ChapterEnd>['map'] }
+interface Props { replay?: Timeline; initialLine?: Timeline; region?: string; board: Board; goal: Goal | null; shelf: Shelf; place: string; mode: Mode; connected?: Deck[]; mission?: MissionProps; /** What this patch opens on the map */ opens?: (state: GameState) => ReactNode; /** Where the map is, and what this patch could give next door */ mapOf?: (state: GameState) => ComponentProps<typeof ChapterEnd>['map'] }
 
-function useGame({ replay, region, board, shelf, place, mode }: Props) {
-  const [line, setLine] = useState<Timeline>(() => replay ?? timelineOf(board, shelf.read()) ?? timelineOf(board, [])!);
+function useGame({ replay, initialLine, region, board, shelf, place, mode }: Props) {
+  const [line, setLine] = useState<Timeline>(() => {
+    const restored = replay ?? initialLine ?? timelineOf(board, shelf.read());
+    if (!restored) throw new Error('Cannot open a game whose saved moves do not replay.');
+    return restored;
+  });
   // While watching, the game is played back and can't be changed. `from` is where to return to
   const [watching, setWatching] = useState<{ from: number; playing: boolean } | null>(replay ? { from: replay.at, playing: false } : null);
   const [speed, setSpeed] = useState<Speed>(1);

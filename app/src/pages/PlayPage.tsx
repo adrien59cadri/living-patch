@@ -8,7 +8,7 @@ import { dailySeed } from '../lib/random';
 import { LONG_RULES } from '../lib/rules';
 import { totalOf } from '../lib/score';
 import type { Board, GameState } from '../lib/board';
-import { begunPlaces, newSeed, readLong, readOpen, saveOpen, readLongBest, restartLong, saveLong, saveMode, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed, builtLadders, madeCorridors, openedStreams, worldLevel } from '../lib/gameStorage';
+import { begunPlaces, newSeed, readLong, readOpen, saveOpen, readLongBest, restartLong, saveLong, saveMode, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed, builtLadders, madeCorridors, openedStreams, worldLevel, hasBrokenDay, hasResetDay, hasStoredLong, keepUnreplayable } from '../lib/gameStorage';
 import { firstsIn, saveFirsts, savePatchRecord } from '../lib/records';
 import { usePuzzle } from '../hooks/usePuzzle';
 import { longGameIn, wildGameIn } from '../lib/decks';
@@ -23,6 +23,7 @@ import { realPlace } from '../lib/realLife';
 import type { Deck } from '../types';
 import { getCommonName } from '../lib/labels';
 import { guideBoard } from '../lib/guide';
+import { timelineOf } from '../lib/timeline';
 import { ACTION_STYLE } from '../components/game/actionStyle';
 import { Crumbs } from '../components/game/Crumbs';
 import { Guide } from '../components/game/Guide';
@@ -87,9 +88,6 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
   const [today] = useState(() => dailySeed(new Date()));
   // A practice patch is kept for the day
   const [seed, setSeed] = useState(() => (!isPractice ? today : readSeed(today) === today ? newPractice() : readSeed(today)));
-  useEffect(() => {
-    if (isPractice) saveSeed(today, seed);
-  }, [isPractice, today, seed]);
   const [placeId, setPlaceId] = useState(() => asked ?? readPlace());
   const decks = useMemo(() => mode === 'wild' ? places : places.filter(d => !d.life_of && !(mode === 'day' && d.settlement)), [places, mode]);
   const known = decks.find(d => d.id === placeId);
@@ -127,12 +125,18 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
   const longBoard = useMemo(() => {
     if (!place || !isLong) return null;
     const saved = readLong(shelfId);
+    if (!saved && hasStoredLong(shelfId)) return null;
     if (!saved || (longSeed && longSeed !== saved.seed)) {
       const seed = longSeed ?? newSeed(mapStart, false, level) + trialSuffix;
       return mode === 'wild' ? wildGameIn(place, species, symbiosis, seed, LONG_RULES, withRiver(helpNow(place, paths, decks, { species, symbiosis }) ?? undefined, place.id, paths, openedStreams(), builtLadders())) : longGameIn(place, species, symbiosis, seed);
     }
-    const rules = saved.rules;
-    return mode === 'wild' ? wildGameIn(place, species, symbiosis, saved.seed, rules, saved.help) : longGameIn(place, species, symbiosis, saved.seed, rules, saved.help);
+    try {
+      const rules = saved.rules;
+      return mode === 'wild' ? wildGameIn(place, species, symbiosis, saved.seed, rules, saved.help) : longGameIn(place, species, symbiosis, saved.seed, rules, saved.help);
+    } catch (error) {
+      console.error('Could not reconstruct the saved game:', error);
+      return null;
+    }
     // A change of level is for the next game, not for one on the screen
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [place, decks, shelfId, species, symbiosis, paths, mode, isLong, longSeed]);
@@ -141,6 +145,7 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
     const seed = newSeed(start ?? mapStart, isSlow, level) + trialSuffix;
     saveLong(shelfId, { seed, moves: [], rules: LONG_RULES, ...(mode === 'wild' && { help: withRiver(helpNow(place, paths, decks, { species, symbiosis }) ?? undefined, place.id, paths, openedStreams(), builtLadders()) }) });
     setLongSeed(seed);
+    return seed;
   };
   // Counts restarts, as the game begins again on the same board
   const [run, setRun] = useState(0);
@@ -165,6 +170,42 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
   }, [params, setParams]);
   const guided = isNew || params.has('guide');
   const isGuided = guided && guide !== null;
+  const [recoveryError, setRecoveryError] = useState(false);
+  const restored = useMemo(() => {
+    if (isGuided || !place) return { line: null, broken: false };
+    const board = isLong ? longBoard : puzzle?.board;
+    const exists = isLong ? hasStoredLong(shelfId) : !!board && hasBrokenDay(today, board.seed);
+    if (!board) return { line: null, broken: isLong && exists };
+    if (!isLong && exists) return { line: null, broken: true };
+    try {
+      const line = timelineOf(board, isLong ? readLong(shelfId)?.moves ?? [] : readMoves(today, board.seed));
+      return { line, broken: !line };
+    } catch (error) {
+      console.error('Could not replay the saved game:', error);
+      return { line: null, broken: true };
+    }
+  }, [isGuided, place, isLong, longBoard, puzzle, shelfId, today, run]);
+  useEffect(() => {
+    if (isPractice && puzzle && !restored.broken) saveSeed(today, seed);
+  }, [isPractice, puzzle, restored.broken, seed, today]);
+  const recover = () => {
+    try {
+      keepUnreplayable(isLong ? 'long' : 'day');
+      if (isLong) {
+        const seed = startLong();
+        const saved = readLong(shelfId);
+        if (saved?.seed !== seed || saved.moves.length !== 0) throw new Error('The new game was not saved.');
+      } else if (puzzle) {
+        saveMoves(today, puzzle.board.seed, []);
+        if (!hasResetDay(today, puzzle.board.seed)) throw new Error('The new game was not saved.');
+      }
+      setRecoveryError(false);
+      setRun(n => n + 1);
+    } catch (error) {
+      console.error('Could not safely restart the saved game:', error);
+      setRecoveryError(true);
+    }
+  };
   const endGuide = () => {
     saveGuideDone();
     setIsNew(false);
@@ -195,20 +236,25 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
       {!isGuided && mode === 'long' && longBoard && !longBoard.standsAlone && (
         <p className="text-sm text-stone-600">You began this game when long games still counted for your world, so it goes on doing so. A new one stands alone.</p>
       )}
-      {!isGuided && longBoard && <NewGame key={shelfId} trial={trial} hasSave={!!readLong(shelfId)} canBeSlow={preferences.betaSlow} level={level} isWorldLevel={begunAt !== null} isWorld={mode === 'wild'} onStart={startLong} onRestart={restart} starts={place.starts} helpNow={() => (place && mode === 'wild' ? helpNow(place, paths, decks, { species, symbiosis }) : null)} brought={place && mode === 'wild' ? withRiver(undefined, place.id, paths, openedStreams(), builtLadders())?.brought : undefined} nameOf={id => getCommonName(speciesById.get(id)?.common_name) ?? id} />}
+      {!isGuided && !restored.broken && longBoard && <NewGame key={shelfId} trial={trial} hasSave={!!readLong(shelfId)} canBeSlow={preferences.betaSlow} level={level} isWorldLevel={begunAt !== null} isWorld={mode === 'wild'} onStart={startLong} onRestart={restart} starts={place.starts} helpNow={() => (place && mode === 'wild' ? helpNow(place, paths, decks, { species, symbiosis }) : null)} brought={place && mode === 'wild' ? withRiver(undefined, place.id, paths, openedStreams(), builtLadders())?.brought : undefined} nameOf={id => getCommonName(speciesById.get(id)?.common_name) ?? id} />}
       {isGuided ? <Guide board={guide} onDone={endGuide} next={isLong ? 'Go to your patch' : "Play today's patch"} />
-        : longBoard ? <Game key={`${mode}/${longBoard.seed}/${run}`} board={longBoard} goal={null} region={place.region} shelf={longShelf(longBoard, shelfId, map ? state => saveOpen(map.scope, opensNow(place.id, { board: longBoard, state }, map.all)) : undefined)} place={place.id} mode={mode} connected={connected.map(c => asPlace(c.deck))} mapOf={mode === 'wild' ? state => ({
+        : restored.broken ? <section role="alert" className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm">
+          <p>This saved game can’t be replayed. It has not been replaced. You can leave it as it is, or keep a recovery copy and start over.</p>
+          <button onClick={recover} className={`${ACTION_STYLE} mt-3 px-3 py-2`}>Keep a copy and start over</button>
+          {recoveryError && <p role="alert" className="mt-2">Could not complete the restart. Reload before trying again; the original is unchanged or kept in a recovery copy.</p>}
+        </section>
+        : longBoard && restored.line ? <Game key={`${mode}/${longBoard.seed}/${run}`} initialLine={restored.line} board={longBoard} goal={null} region={place.region} shelf={longShelf(longBoard, shelfId, map ? state => saveOpen(map.scope, opensNow(place.id, { board: longBoard, state }, map.all)) : undefined)} place={place.id} mode={mode} connected={connected.map(c => asPlace(c.deck))} mapOf={mode === 'wild' ? state => ({
           path: backToMap, name: asPlace(place, longBoard.setting.id).name,
           nextDoor: nextDoor({ deck: place, board: longBoard, state }, pathsNow(paths, openedStreams(), madeCorridors()), decks, id => begunPlaces([id]).length > 0,
             id => !map?.closed.some(d => d.id === id) || readOpen(map.scope).includes(id) || opensNow(place.id, { board: longBoard, state }, map.all).includes(id)),
         }) : undefined} opens={map && place.state !== 'development' ? state => <Opens place={place.id} closed={map.closed.map(d => asPlace(d))} kept={readOpen(map.scope)} board={longBoard} state={state} /> : undefined} />
-        : puzzle ? <Game key={puzzle.board.seed} board={puzzle.board} goal={puzzle.goal} shelf={shelfOfDay(puzzle.board, today)} place={place.id} mode={mode} />
+        : puzzle && restored.line ? <Game key={`${puzzle.board.seed}/${run}`} initialLine={restored.line} board={puzzle.board} goal={puzzle.goal} shelf={shelfOfDay(puzzle.board, today)} place={place.id} mode={mode} />
         : puzzle === undefined ? <p role="status" className="py-8 text-center text-sm text-stone-600">Preparing {isPractice ? 'your' : "today's"} patch…</p> : (
         <p className="py-8 text-center text-sm text-stone-500">
           The game needs more species. Turn on the 0-base pack in Settings.
         </p>
       )}
-      {!isGuided && !isLong && (
+      {!isGuided && !isLong && !restored.broken && (
         <p className="flex flex-wrap items-center gap-2 text-xs text-stone-600">
           {isPractice ? 'This is a practice patch.' : "Today's patch is the same for everyone."}
           {isPractice && <button onClick={() => setSeed(newPractice())} className={`${ACTION_STYLE} px-3 py-1.5`}>Another practice patch</button>}

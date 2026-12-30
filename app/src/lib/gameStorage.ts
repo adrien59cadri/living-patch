@@ -74,6 +74,38 @@ export function readMoves(day: string, seed: string): Move[] {
   return Array.isArray(moves) ? moves : [];
 }
 
+export function hasBrokenDay(day: string, seed: string): boolean {
+  try {
+    const raw = localStorage.getItem(PROGRESS_KEY);
+    if (raw === null) return false;
+    const saved: unknown = JSON.parse(raw);
+    if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return true;
+    const progress = saved as Record<string, unknown>;
+    if (progress.day !== day) return false;
+    if (typeof progress.seed !== 'string') return true;
+    if (!progress.moves || typeof progress.moves !== 'object' || Array.isArray(progress.moves)) return true;
+    const moves = (progress.moves as Record<string, unknown>)[seed];
+    return moves !== undefined && !Array.isArray(moves);
+  } catch {
+    return true;
+  }
+}
+
+export function hasResetDay(day: string, seed: string): boolean {
+  try {
+    const raw = localStorage.getItem(PROGRESS_KEY);
+    if (raw === null) return false;
+    const saved: unknown = JSON.parse(raw);
+    if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return false;
+    const progress = saved as Record<string, unknown>;
+    if (progress.day !== day || !progress.moves || typeof progress.moves !== 'object' || Array.isArray(progress.moves)) return false;
+    const moves = (progress.moves as Record<string, unknown>)[seed];
+    return Array.isArray(moves) && moves.length === 0;
+  } catch {
+    return false;
+  }
+}
+
 export function saveSeed(day: string, seed: string) {
   write(PROGRESS_KEY, { ...readProgress(day), seed });
 }
@@ -84,6 +116,40 @@ export function saveMoves(day: string, seed: string, moves: Move[]) {
 }
 
 const LONG_KEY = 'living-patch-game-long-v1';
+
+/** Preserve the original storage bytes before replacing a game that cannot be replayed. */
+export function keepUnreplayable(mode: 'day' | 'long'): void {
+  const key = mode === 'day' ? PROGRESS_KEY : LONG_KEY;
+  const original = localStorage.getItem(key);
+  if (original === null) throw new Error('The saved game is no longer available.');
+  if (mode === 'long') {
+    const games: unknown = JSON.parse(original);
+    if (!games || typeof games !== 'object' || Array.isArray(games)) {
+      throw new Error('The saved games cannot be separated safely.');
+    }
+  }
+  const prefix = `${key}-recovery-`;
+  let n = 1;
+  while (localStorage.getItem(prefix + n) !== null) n++;
+  localStorage.setItem(prefix + n, original);
+  if (localStorage.getItem(prefix + n) !== original) throw new Error('The recovery copy could not be verified.');
+}
+
+/** A slot may exist even when its game is too old or malformed for readLong. */
+export function hasStoredLong(place: string): boolean {
+  try {
+    const saved = localStorage.getItem(LONG_KEY);
+    if (saved === null) return false;
+    const games: unknown = JSON.parse(saved);
+    if (!games || typeof games !== 'object' || Array.isArray(games)) return true;
+    const entry: unknown = (games as Record<string, unknown>)[place];
+    if (entry === undefined) return false;
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return true;
+    return 'game' in entry;
+  } catch {
+    return true;
+  }
+}
 /** The one long game going on in each place, kept until the player starts another */
 export interface LongGame {
   seed: string;
@@ -96,10 +162,12 @@ export interface LongGame {
 /** Another deal of cards. `start` is one of the ways a game can begin in that place (`startOf`) */
 export const newSeed = (start?: string, isSlow = false, level: Level = 'usual') => `${isSlow ? SLOW_SEED : 'long-'}${levelMark(level)}${Math.random().toString(36).slice(2, 7)}${start ? `~${start}` : ''}`;
 const longGames = () => read(LONG_KEY) as Record<string, { game?: LongGame; best?: number }>;
+const movesReadable = (moves: unknown): moves is Move[] => Array.isArray(moves) &&
+  moves.every(move => move && typeof move === 'object' && typeof move.type === 'string');
 
 export const readLong = (place: string): LongGame | null => {
   const game = longGames()[place]?.game;
-  return game && playable(game.rules) && typeof game.seed === 'string' && Array.isArray(game.moves) ? game : null;
+  return game && playable(game.rules) && typeof game.seed === 'string' && movesReadable(game.moves) ? game : null;
 };
 const WORLD_KEY = 'living-patch-game-world-v1';
 /** What is kept for the whole map: streams opened, ladders and corridors made by games that are gone, and what the player has learned */
@@ -117,7 +185,7 @@ const corridorsIn = (shelf: string, game: LongGame): string[] => game.moves.flat
 function contributions(get: (shelf: string, game: LongGame) => string[]): string[] {
   return Object.entries(longGames()).flatMap(([shelf, entry]) => {
     const game = entry?.game;
-    return shelf.endsWith('/wild') && game && playable(game.rules) && Array.isArray(game.moves) ? get(shelf, game) : [];
+    return shelf.endsWith('/wild') && game && playable(game.rules) && movesReadable(game.moves) ? get(shelf, game) : [];
   });
 }
 
