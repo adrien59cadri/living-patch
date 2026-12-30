@@ -87,6 +87,8 @@ Hard uses a 1.5 times breeding rate. Doubling it can overwhelm the yearly hunt o
 
 [Chapter goals](../app/src/lib/chapters.ts) adapt to the deal, the starting situation and what the land can support. Keep an achievable path to every goal. Completing a chapter offers a pause and a choice to go on. The patch continues after chapter four.
 
+From rules 27, chapters three and four of a beaver pond require four beavers, at least marsh water, and four kinds dependent on water. Chapter two no longer accepts a drained pond in place of beavers. Old fields need three turns without thicket and ten kinds of open-land plants. As with other species goals, the plant and water-life counts are capped at 60% of the available kinds. These thresholds are game choices; older saves keep their original goals.
+
 | Stage | Decision |
 |---|---|
 | Take root or meet the starting situation | Establish food and residents. A flood, a heavy herd, a lawn, a thicket or a damaged pond can change the opening. |

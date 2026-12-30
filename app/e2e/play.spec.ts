@@ -1,5 +1,14 @@
 import helper from './helper-game.json' with { type: 'json' };
 import { test, expect } from './fixtures';
+import { readFileSync } from 'node:fs';
+import { buildIndexes } from '../src/data';
+import type { LoadedPack } from '../src/data';
+import { longGameIn } from '../src/lib/decks';
+import { play, startGame } from '../src/lib/game';
+import { isOver } from '../src/lib/ground';
+import { seededRandom } from '../src/lib/random';
+import { choose, end } from '../sim/audit/bot';
+import type { Move } from '../src/lib/board';
 
 test.describe('for someone new', () => {
   test('the first game teaches the rules by playing, then opens the real one', async ({ page }) => {
@@ -300,6 +309,61 @@ test('the long game has no last turn, and is kept apart from the daily patch', a
   await page.getByRole('link', { name: 'Play', exact: true }).first().click();
   await page.getByRole('link', { name: /^Today's patch/ }).click();
   await expect(page.getByText('Turn 1 of 16')).toBeVisible();
+});
+
+test('the pond goal and its progress fit on a narrow phone', async ({ page }) => {
+  const pack: LoadedPack = JSON.parse(readFileSync(new URL('../public/packs/0-base.json', import.meta.url), 'utf8'));
+  const { species, symbiosis, decks } = buildIndexes([pack]);
+  const deck = decks.find(d => d.id === 'beaver_pond')!;
+  const seed = 'long-w1';
+  const board = longGameIn(deck, species, symbiosis, seed)!;
+  const random = seededRandom('beaver_pond/1');
+  const moves: Move[] = [];
+  let state = startGame(board);
+  while (state.long!.chapter < 3 && state.turn < 90) {
+    for (let move = choose(board, state, 'care', random); move.type !== 'end'; move = choose(board, state, 'care', random)) {
+      moves.push(move);
+      state = play(board, state, move);
+    }
+    moves.push(end);
+    state = play(board, state, end);
+    if (isOver(state)) {
+      const move: Move = { type: 'goOn' };
+      moves.push(move);
+      state = play(board, state, move);
+    }
+  }
+  expect(state.long!.chapter).toBe(3);
+  await page.setViewportSize({ width: 360, height: 844 });
+  await page.addInitScript(({ seed, moves, rules }) => {
+    localStorage.setItem('living-patch-game-guide', '{"done":true}');
+    localStorage.setItem('living-patch-game-place', '{"id":"beaver_pond"}');
+    localStorage.setItem('living-patch-game-long-v1', JSON.stringify({ beaver_pond: { game: { seed, rules, moves } } }));
+  }, { seed, moves, rules: board.rules });
+  await page.goto('/#/play/long');
+  const goals = page.getByRole('region', { name: 'Goals of this chapter' });
+  const goal = goals.getByRole('listitem').filter({ hasText: 'Keep the pond and 4 kinds that need water' });
+  await expect(goal).toBeVisible();
+  const [container, label, progress] = await Promise.all([
+    goal.boundingBox(), goal.locator('span').nth(1).boundingBox(), goal.locator('span').nth(2).boundingBox(),
+  ]);
+  expect(container).not.toBeNull();
+  expect(label).not.toBeNull();
+  expect(progress).not.toBeNull();
+  expect(label!.width).toBeGreaterThan(100);
+  expect(label!.x + label!.width).toBeLessThanOrEqual(progress!.x);
+  expect(progress!.x + progress!.width).toBeLessThanOrEqual(container!.x + container!.width);
+});
+
+test('a new broken-dam start describes the new goal', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('living-patch-game-guide', '{"done":true}');
+    localStorage.setItem('living-patch-game-place', '{"id":"beaver_pond"}');
+  });
+  await page.goto('/#/play/long');
+  await page.getByRole('button', { name: 'New game' }).click();
+  await page.getByRole('radio', { name: 'After the dam broke' }).check();
+  await expect(page.getByText('Bring back the beavers and the water.')).toBeVisible();
 });
 
 test('cards spell out their links, with the rest behind a button', async ({ page }) => {
