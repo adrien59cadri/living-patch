@@ -1,5 +1,7 @@
 # The maps we want to draw
 
+> **Archive direction (the player, December 2026).** The world map of today becomes an archive and goes away in the end. The game is the [story campaign](story-campaign.md) and Skirmish. This page stays as the stock of places and evidence for campaign maps and Skirmish, not as a plan to build.
+
 One page for all map ideas, so that each region gets a whole map with real choices, and not a list of places. A **draft** from December 2026: nothing here is approved unless it says built. Facts and sources are on the linked pages. What a place asks of the player is a design idea.
 
 [What makes a good map](#what-makes-a-good-map) · [Delaware](#1-from-the-mountains-to-the-marsh) · [Coast](#2-the-coast) · [France](#3-france) · [Northwest](#4-a-salmon-river-in-the-northwest) · [United Kingdom](#5-the-united-kingdom) · [Place sheet](#place-sheet) · [Decisions](#decisions-for-the-player)
@@ -17,7 +19,7 @@ One page for all map ideas, so that each region gets a whole map with real choic
 
 ## One map after another
 
-The player's decision (December 2026): **the world map is the campaign.** Maps open one after another. The first is the easiest, and each later one adds new actions and new kinds of places. [The plan](campaign-map.md) works it out. A draft of the order:
+An earlier decision, replaced by the note at the top: **the world map is the campaign.** Maps open one after another. The first is the easiest, and each later one adds new actions and new kinds of places. [The plan](campaign-map.md) works it out. A draft of the order:
 
 | | Map | New for the player | Playable now |
 |---|---|---|---|

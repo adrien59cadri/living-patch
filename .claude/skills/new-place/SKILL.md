@@ -5,7 +5,9 @@ description: Use when building a researched LivingPatch place into the game, fro
 
 # Build a place
 
-Start from its [place sheet](../../../docs/sheets/README.md) and its task. Upper Pennypack and the oyster reef in the packs are examples of a small and a large place. `deck:inspect` shows a deck.
+New places go in the [campaign or Skirmish](../../../docs/story-campaign.md). The old world map is an archive: skip step 2.
+
+Start from its [place sheet](../../../docs/sheets/README.md) and its task. Examples: Upper Pennypack and the oyster reef. `deck:inspect` shows a deck.
 
 **1. The deck**, in its [pack](../../../docs/implementation.md). Fields and their meaning are in `pack-tools/lib/schema.ts`.
 - `state: development`, with `missing` in plain words. Take its idea out of `planned`
