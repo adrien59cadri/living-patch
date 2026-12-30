@@ -13,6 +13,12 @@ const setUp = (isOn: boolean) => [
   ...(isOn ? [['living-patch-preferences', JSON.stringify({ showThumbnailsInList: false, ecologicalStatusMode: 'all', betaCampaign: true })]] : []),
 ];
 
+const blockExternalImages = (page: import('@playwright/test').Page) => page.route('**/*', route => {
+  const request = route.request();
+  return request.resourceType() === 'image' && !['localhost', '127.0.0.1'].includes(new URL(request.url()).hostname)
+    ? route.fulfill({ contentType: 'image/png', body: 'unavailable' }) : route.continue();
+});
+
 test('the campaign is available from the menu without Settings', async ({ page }) => {
   await page.addInitScript(items => { for (const [k, v] of items) if (!localStorage.getItem(k)) localStorage.setItem(k, v); }, setUp(false));
   await page.goto('/#/play');
@@ -64,6 +70,7 @@ test('a decision leads to the next mission, with its news', async ({ page }) => 
 test('a story map keeps borrowed test patches and the trial separate', async ({ page }) => {
   test.setTimeout(30000);
   await page.setViewportSize({ width: 360, height: 740 });
+  await blockExternalImages(page);
   await page.route('**/packs/0-base.json', async route => {
     const response = await route.fetch();
     const pack = await response.json();
@@ -93,7 +100,7 @@ test('a story map keeps borrowed test patches and the trial separate', async ({ 
   const map = page.getByRole('region', { name: 'Campaign map' });
   await expect(page.getByRole('status')).toContainText('The story campaign has changed');
   await expect(map.getByRole('button', { name: 'Begin First patch' })).toBeVisible();
-  await expect(map.getByText('Locked until the previous patch is finished')).toBeVisible();
+  await expect(map.locator('ol').getByText('Locked until the previous patch is finished')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   await map.getByRole('button', { name: 'Begin First patch' }).click();
   await expect(page.getByRole('heading', { name: 'First patch' })).toBeVisible();
@@ -126,15 +133,64 @@ test('a story map keeps borrowed test patches and the trial separate', async ({ 
   }
 });
 
+test('the drawn stream shows each patch and its progress at phone width', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.route('**/packs/0-base.json', async route => {
+    const response = await route.fetch();
+    const pack = await response.json();
+    const first = { ...pack.data.decks.find((d: { id: string }) => d.id === 'pennypack'), id: 'map_first', name: 'The creek', campaign_only: true };
+    const second = { ...pack.data.decks.find((d: { id: string }) => d.id === 'beaver_pond'), id: 'map_second', name: 'Dry creek', campaign_only: true };
+    const original = pack.data.campaigns[0];
+    const step = original.steps[0];
+    pack.data.decks.push(first, second);
+    pack.data.campaigns = [{ ...original, id: 'map_test', story: true, name: 'The first stream', next: undefined, steps: [
+      { ...step, id: 'first', name: 'First patch', place: first.id, start: undefined, choice: undefined },
+      { ...step, id: 'second', name: 'Second patch', place: second.id, start: undefined, choice: undefined },
+    ] }];
+    await route.fulfill({ response, json: pack });
+  });
+  await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
+  await page.goto('/#/play/story-map');
+  const map = page.getByRole('region', { name: 'Campaign map' });
+  const first = map.getByRole('button', { name: /1\. The creek/ });
+  const second = map.getByRole('button', { name: /2\. Dry creek/ });
+  await expect(first).toHaveAccessibleName('1. The creek, Open, upstream creek');
+  await expect(second).toHaveAccessibleName('2. Dry creek, Locked until the previous patch is finished, downstream dry creek');
+  await second.click();
+  await expect(map.getByRole('button', { name: 'Begin First patch' })).toBeVisible();
+  if (process.env.MAP_PICTURE_DIR) await page.screenshot({ path: `${process.env.MAP_PICTURE_DIR}/campaign-map-locked.png`, fullPage: true });
+
+  const game = { seed: 'long-map', rules: LONG_RULES, moves: [], campaignKnownAtStart: [] };
+  const save = { id: 'map_test', done: 1, isPlaying: false, chosen: [], from: 0, seconds: 0, games: { map_first: game } };
+  await page.evaluate(value => localStorage.setItem('living-patch-game-story-campaign-v2', JSON.stringify(value)), save);
+  await page.reload();
+  await expect(first).toHaveAccessibleName('1. The creek, Finished, upstream creek');
+  await expect(second).toHaveAccessibleName('2. Dry creek, Open, downstream dry creek');
+  await page.setViewportSize({ width: 360, height: 640 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  await expect(map.getByRole('button', { name: 'Begin Second patch' })).toBeVisible();
+
+  await page.evaluate(value => localStorage.setItem('living-patch-game-story-campaign-v2', JSON.stringify(value)),
+    { ...save, done: 2, games: { ...save.games, map_second: game } });
+  await page.reload();
+  await expect(second).toHaveAccessibleName('2. Dry creek, Finished, downstream restored pond');
+  await expect(map.locator('svg ellipse')).toBeVisible();
+  if (process.env.MAP_PICTURE_DIR) await page.screenshot({ path: `${process.env.MAP_PICTURE_DIR}/campaign-map-restored.png`, fullPage: true });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+});
+
 test('the first story creek opens from the map with the dry creek still unavailable', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
+  await blockExternalImages(page);
   await page.addInitScript(items => { for (const [k, v] of items) localStorage.setItem(k, v); }, setUp(false));
   await page.goto('/#/play/story-map');
   const map = page.getByRole('region', { name: 'Campaign map' });
   await expect(map.locator('li')).toHaveCount(2);
   await expect(map).toContainText('Dry creek');
   await expect(map).toContainText('Not yet available');
-  await map.getByRole('button', { name: 'Begin An empty bank' }).click();
+  await expect(map.getByRole('button', { name: 'Begin An empty bank' })).toBeVisible();
+  if (process.env.MAP_PICTURE_DIR) await page.screenshot({ path: `${process.env.MAP_PICTURE_DIR}/campaign-map-current.png`, fullPage: true });
+  await map.getByRole('button', { name: '1. The creek, Open, upstream creek' }).click();
   await expect(page.getByRole('heading', { name: 'An empty bank', exact: true })).toBeVisible();
   await expect(page.getByText('3 turns without weeds')).toBeVisible();
   await expect(page.getByText('3 kinds of plants that hold the bank')).toBeVisible();
@@ -170,11 +226,7 @@ test('a story mission summarizes the whole creek after its second beat', async (
     ...newCampaign(campaign), done, from, isPlaying: true,
     games: { story_creek: { seed, rules: LONG_RULES, campaignKnownAtStart: [], moves } },
   });
-  await page.route('**/*', route => {
-    const request = route.request();
-    return request.resourceType() === 'image' && !['localhost', '127.0.0.1'].includes(new URL(request.url()).hostname)
-      ? route.fulfill({ contentType: 'image/png', body: 'unavailable' }) : route.continue();
-  });
+  await blockExternalImages(page);
   await page.setViewportSize({ width: 360, height: 740 });
   await page.addInitScript(saved => {
     if (!localStorage.getItem('living-patch-game-guide')) localStorage.setItem('living-patch-game-guide', '{"done":true}');
