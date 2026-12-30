@@ -1,7 +1,7 @@
 /** How a field closes in, a wood opens and a pond rises or drains, and what mowing and felling do. */
 import type { Board, GameState } from './board';
 import { countOf, isAtHome, isLasting, leftDry } from './ground';
-import { CLOSES_EVERY, CROWNS_CLOSE_AFTER, DAILY_CLOSES_EVERY, GAPS, GROWTH, LIGHT, OPEN, THICKET, TREES_CUT, VOLES_HOLD, YOUNG_WOODS, isFloorPlant, isOpenLife, isWoody, ladderOf } from './land';
+import { CLOSES_EVERY, CROWNS_CLOSE_AFTER, DAILY_CLOSES_EVERY, GAPS, GROWN, LIGHT, OPEN, SHADY_WOODS, THICKET, TREES_CUT, VOLES_HOLD, WOOD_CLOSES_EVERY, YOUNG_WOODS, isFloorPlant, isOpenLife, isWoody, ladderOf } from './land';
 import { canLive, removeFrom } from './needs';
 import { MIN_CHOICES } from './numbers';
 import { HELPERS_DID } from './nursery';
@@ -31,8 +31,9 @@ const closesEvery = (board: Board) => (board.isCalm ? DAILY_CLOSES_EVERY : CLOSE
 /** The turn after which shrubs, trees or crowns close in a step more, or null when it stays as it is */
 export function closesNext(board: Board, state: GameState): number | null {
   if (state.light) return state.long?.keepsGaps ? null : state.opened! + CROWNS_CLOSE_AFTER;
-  if (state.woody === undefined || state.woody === YOUNG_WOODS || (state.long?.hasMowing && state.woody > OPEN)) return null;
-  const every = closesEvery(board) * (isHeldByVoles(board, state) ? 2 : 1);
+  const top = state.goesOn ? SHADY_WOODS : YOUNG_WOODS;
+  if (state.woody === undefined || state.woody === top || (state.long?.hasMowing && state.woody > OPEN)) return null;
+  const every = state.goesOn && state.woody >= THICKET ? WOOD_CLOSES_EVERY : closesEvery(board) * (isHeldByVoles(board, state) ? 2 : 1);
   return every * (Math.floor(state.turn / every) + 1);
 }
 /** Voles eat seedlings under standing grass. What has grown into a thicket is beyond them */
@@ -45,11 +46,11 @@ export const landTurn = (board: Board, before: GameState, state: GameState): Gam
 function closeIn(board: Board, before: GameState, state: GameState): GameState {
   if (before.long?.hasMowing && before.woody! > 1 && state.turn % CLOSES_EVERY === 0) {
     const woody = before.woody! - 1;
-    return { ...setStep(board, state, woody), news: [...state.news, `${HELPERS_DID.mow_plan}. This is now a ${GROWTH[woody].name.toLowerCase()}.`] };
+    return { ...setStep(board, state, woody), news: [...state.news, `${HELPERS_DID.mow_plan}. This is now a ${GROWN[woody].name.toLowerCase()}.`] };
   }
   if (closesNext(board, before) === state.turn) {
     const woody = before.woody! + 1;
-    return { ...setStep(board, state, woody), news: [...state.news, `Shrubs and trees closed in. This is now ${woody === YOUNG_WOODS ? '' : 'a '}${GROWTH[woody].name.toLowerCase()}.`] };
+    return { ...setStep(board, state, woody), news: [...state.news, `Shrubs and trees closed in. This is now ${woody >= YOUNG_WOODS ? '' : 'a '}${GROWN[woody].name.toLowerCase()}.`] };
   }
   return state.turn % closesEvery(board) === 0 && isHeldByVoles(board, before) && !before.long?.hasMowing
     ? { ...state, news: [...state.news, 'Your voles ate the seedlings of trees, so the meadow stayed open.'] } : state;

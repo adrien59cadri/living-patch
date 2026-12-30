@@ -1,5 +1,5 @@
 import { WATER } from './water';
-import { GROWTH, LIGHT } from './land';
+import { GROWN, LIGHT } from './land';
 import { dangersOf } from './game';
 import { countOf, isPlant, isOver, isWet, nameOf } from './ground';
 import { LEFT_FIRST, setbackOf } from './trouble';
@@ -63,7 +63,7 @@ export function headlinesOf(board: Board, before: GameState, after: GameState): 
   const water: Headline[] = steps !== 0 ? [{ icon: steps > 0 ? '🦫' : '💧', tone: 'warn', text: `${steps > 0 ? 'Your beavers raised the water' : 'The dam gave way'}. This is now a ${WATER[after.water!].name.toLowerCase()}` }]
     : isWet(after) && !isWet(before) ? [{ icon: '🦫', tone: 'warn', text: 'Beavers dammed the creek. The ground is getting wet' }]
     : isWet(before) && !isWet(after) ? [{ icon: '💧', tone: 'warn', text: 'The dam washed out. The ground is drying' }] : [];
-  const closed: Headline[] = (after.woody ?? 0) > (before.woody ?? 0) ? [{ icon: GROWTH[after.woody!].icon, tone: 'warn', text: `Shrubs and trees closed in: ${GROWTH[after.woody!].name.toLowerCase()} now` }] : [];
+  const closed: Headline[] = (after.woody ?? 0) > (before.woody ?? 0) ? [{ icon: GROWN[after.woody!].icon, tone: 'warn', text: `Shrubs and trees closed in: ${GROWN[after.woody!].name.toLowerCase()} now` }] : [];
   const light: Headline[] = after.light !== before.light ? [{ icon: LIGHT[after.light!].icon, tone: after.light! > before.light! ? 'good' : 'warn', text: `${after.light! > before.light! ? 'A dead tree let the light in' : 'The crowns closed over the gap'}: ${LIGHT[after.light!].name.toLowerCase()} now` }] : [];
   const all = [...stands, ...water, ...closed, ...light, ...losses, ...arrived, ...nearlyGone, ...wish, ...arrivals, ...weathered, ...beaten, ...spread, ...thinned];
   if (all.length === 0) {

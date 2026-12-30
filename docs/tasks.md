@@ -28,7 +28,11 @@ The reviewer sets the priority. When a map is finished, the tasks of the next on
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
 | 82 | [The Meadow grows into a wood](#82-the-meadow-grows-into-a-wood) | Game | Large | 2 | Open |
-| 83 | [Species that move to a neighbor, with a limit](#83-species-that-move-to-a-neighbor-with-a-limit) | Script, then game | Medium | 2 | After 82 |
+| 147 | [Plants go by their light](#147-plants-go-by-their-light) | Rules | Small | 2 | After 82 |
+| 148 | [Choose what the Meadow becomes](#148-choose-what-the-meadow-becomes) | Game | Medium | 2 | After 147 |
+| 149 | [The wood on screen, then switch it on](#149-the-wood-on-screen-then-switch-it-on) | Game | Medium | 2 | After 148 |
+| 150 | [Map labels hidden at 360 px](#150-map-labels-hidden-at-360-px) | App | Small | 2 | Open |
+| 83 | [Species that move to a neighbor, with a limit](#83-species-that-move-to-a-neighbor-with-a-limit) | Script, then game | Medium | 2 | After 149 |
 | 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | 2 | Open |
 | 145 | [The fish way to Tinicum](#145-the-fish-way-to-tinicum) | Rules, then game | Small | 2 | Open |
 | 128 | [Build places that need a neighbor](#128-build-places-that-need-a-neighbor) | Game | Medium | 2 | After 145 |
@@ -319,6 +323,30 @@ So few species stand out, and they are the right ones. Only about a third of the
 **Watch out**: rules 24 keep both old ladders, and all saves replay the same. Keep moving to a neighbor for task 83. Update the design, How to play and the special features.
 
 **Done when** the trial of the plan runs again on the real code (24 deals, 60 turns, the three players) and is in the pull request, each choice can finish its chapters, and pictures of the map before and after are there. Then the player tries it before the next step.
+
+## 147. Plants go by their light
+
+The second slice of [the Meadow's wood](land-plan.md#7-steps-each-merged-alone). Under `WOOD_RULES`, which stays above `LONG_RULES`: in a field that goes on to a wood, plants go by the light they grow in and animals by where they live, at every step. Trees and shrubs keep today's rule. Deal forest life only from the thicket on.
+
+**Done when** tests cover each step for the new rule, and `npm run parity` shows the same games as before.
+
+## 148. Choose what the Meadow becomes
+
+Still under `WOOD_RULES`. At chapter 2 the player chooses to keep it open, let it grow or keep a mix, each with its own goals ([plan](land-plan.md#4-a-choice-not-a-slide)). Species that will leave are named turns ahead. Moving to a neighbor stays with task 83.
+
+**Done when** each choice can finish its chapters in a test, and games of today play the same.
+
+## 149. The wood on screen, then switch it on
+
+The strip of steps shows before, now and next. On the map the place keeps its name and shows its state. Update the design, How to play and the special features. Run the trial of the [plan](land-plan.md#3-the-trial) on the real code (24 deals, 60 turns, the three players). Then raise `LONG_RULES` to `WOOD_RULES`.
+
+**Done when** the trial and pictures of the map before and after are in the pull request, all browser tests pass, and saves from rules 24 on play back the same.
+
+## 150. Map labels hidden at 360 px
+
+On the world map at 360 px, the badges on the lines cover place names and their states (seen at Backyard wood and Lower Pennypack).
+
+**Done when** every name and state can be read at 360 px, with a picture in the pull request.
 
 ## 83. Species that move to a neighbor, with a limit
 

@@ -5,5 +5,7 @@ export const LONG_RULES = 25;
 export const SMOTHER_RULES = 25;
 /** From here on, a plant is on offer for as long as there are any in the pile */
 export const PLANT_RULES = 25;
+/** From here on, a meadow left alone grows past young woods. Above LONG_RULES until task 82 is complete, so no game has it yet */
+export const WOOD_RULES = 26;
 export const playable = (rules: unknown): rules is number =>
   typeof rules === 'number' && Number.isInteger(rules) && rules >= OLDEST_RULES && rules <= LONG_RULES;

@@ -29,7 +29,7 @@ export function LandProfile({ board, state }: Props) {
   const next = nextStep(board, state);
   const field = state.woody !== undefined;
   const n = land.now;
-  const trees = field ? [0, 0, 0, 6][n] : [6, 4, 2][n];
+  const trees = field ? [0, 0, 0, 6, 6][n] : [6, 4, 2][n];
   return <div className="space-y-1">
     <svg viewBox="0 0 180 64" role="img" aria-label={land.title + ' · ' + land.steps[n].name} className="w-full rounded-md">
       <path fill="#d5effb" d="M0 0H180V64H0Z" />
@@ -43,7 +43,7 @@ export function LandProfile({ board, state }: Props) {
         <circle cy="-34" r="18" fill={i%3 ? '#256449' : '#164e40'} />
         <circle cx="-5" cy="-40" r="13" fill="#52844f" />
       </g>)}
-      {[21,141,48,163,73,119,98].slice(0,field ? [0,2,7,4][n] : n).map(x => <g key={x} transform={`translate(${x} 46)`}>
+      {[21,141,48,163,73,119,98].slice(0,field ? [0,2,7,4,2][n] : n).map(x => <g key={x} transform={`translate(${x} 46)`}>
         <circle cy="-8" r="11" fill="#49733c" /><circle cx="-8" cy="-7" r="8" fill="#799d40" />
         <path d="M0 2L-4 -12L0 -5L5 -14Z" fill="#674c25"/>
       </g>)}
