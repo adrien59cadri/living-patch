@@ -27,6 +27,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
+| 170 | [Audit before moving on](#170-audit-before-moving-on) | Audit, text only | Large | 1 | Open |
 | 155 | [A thicket loses its meadow life](#155-a-thicket-loses-its-meadow-life) | Script, then rules | Medium | 1 | Open |
 | 139 | [Known, accessible, paid](#139-known-accessible-paid) | Rules | Medium | 1 | Open |
 | 157 | [Campaign, Skirmish, archive in the menu](#157-campaign-skirmish-archive-in-the-menu) | App | Small | 1 | Open |
@@ -729,3 +730,20 @@ Build the setting that the trial of [task 160](#160-a-dry-creek-that-becomes-a-p
 If the trial found no setting, stop and ask in the pull request.
 
 **Done when** tests cover each change of state in both directions, a replay gives the same game, `npm run parity` passes, and the design and `docs/simulation.md` say it.
+
+## 170. Audit before moving on
+
+**Take this before any other Open task.** The player wants a clean slate before the campaign is built further, and to learn what we should do.
+
+Read the project as a whole and write what should be cleaned or improved in `docs/audit.md`. **Change nothing else**: no code, data, tests or other pages, apart from a link to the audit so that it can be found.
+
+Look at three things:
+1. **Code structure**: code that nothing uses, or that only the archive needs; the same thing done twice; large or tangled files; where the campaign, Skirmish and the archive are mixed; slow or fragile tests and scripts
+2. **The story of the game**: what a new player meets, in order, at 360 px. Where the screens, words, How to play and the [story campaign](story-campaign.md) disagree, or bring back characters, endings or tools that the campaign does not have. What the campaign design leaves unsaid and a builder would have to guess
+3. **Documentation**: pages that are out of date, say the same thing, contradict each other or the code, or that nobody needs. Also the task table and the instructions that agents load
+
+For each finding: what and where (file and line), why it matters, what to do, how large (small, medium, large), and whether it can break saved games. Sort by what matters most, and say which findings are certain and which are a guess. Read the code or run the game to check a claim. No claim from a file name alone.
+
+End with **up to ten suggested tasks** in order, and the questions that only the player can answer. Do not add them to the task table: the player and the reviewer choose.
+
+**Done when** `docs/audit.md` covers all three, each finding can be checked from what it cites, and `npm run check` passes.
