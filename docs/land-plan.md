@@ -134,10 +134,10 @@ The player's idea. An invented Pennypack watershed field after its last crop: a 
 
 | Start | Proposed soil | What was found |
 |---|---|---|
-| Former woodland | Alive: much humus | Not established for a cleared site. Across northeastern studies, conversion to agriculture or development was associated with lower soil carbon, while forest harvest alone was not [K274]. Maryland regrown forests still showed effects of past agriculture and grazing [K275] |
+| Former woodland | Alive: much humus | Not established for a cleared site. Across northeastern studies, conversion to agriculture or development was associated with lower soil carbon, while forest harvest alone had no statistically significant overall effect [K274]. Maryland regrown forests still showed effects of past agriculture and grazing [K275] |
 | Land full of native plants | Alive or mending | Midwest native prairie had more organic carbon in the upper 50 cm than long-cultivated land [K276]. A general soil state for all native vegetation was not found |
 | Land with only invasive plants | A little worse than the same land with natives | Not established as a general ranking. Stiltgrass-invaded plots had less particulate organic carbon in one comparison [K278]; across 94 studies, a synthesis found higher average soil ammonium and nitrate in invaded ecosystems [K279]. Neither makes every invader's soil simply worse or better |
-| Backyard, turf | Worn out | In 12 New England clusters, yard soil carbon was lower than adjacent mown fields and second-growth forests; management and history varied [K277]. This does not establish that every lawn is worn out or compacted |
+| Backyard, turf | Worn out | In 12 New England clusters, yard soil carbon was lower than adjacent mown fields to 40 cm and second-growth forests to 60 cm, after accounting for site history; management varied [K277]. This does not establish that every lawn is worn out or compacted |
 | Farm field | Worn out | Northeast forest-to-agriculture comparisons found lower soil carbon [K274]; Midwest former fields under perennial grass accumulated carbon [K151]. Soil health and recovery vary by site and management, not just the label |
 
 **Turf** is a proposed scenario of its own: a short-mown lawn or playing field, perhaps compacted. What to weigh: mow less, dig up, or sow into it. A local soil or compaction measurement for the proposed site was not found.
