@@ -55,7 +55,7 @@ export function Guide({ board, onDone, next }: Props) {
     <div className="space-y-3">
       <section aria-label="Guided game" aria-live="polite" className="rounded-xl border border-emerald-300 bg-white p-3 text-sm text-stone-800">
         <p className="mb-1 flex items-center justify-between gap-3 text-xs text-stone-600">
-          <span>{step ? `Your first patch · step ${GUIDE_STEPS.indexOf(step) + 1} of ${GUIDE_STEPS.length}` : 'Guided game finished'}</span>
+          <span>{step ? `Skirmish: your first patch · step ${GUIDE_STEPS.indexOf(step) + 1} of ${GUIDE_STEPS.length}` : 'Guided game finished'}</span>
           {step && <button onClick={onDone} className={`${ACTION_STYLE} shrink-0 px-3 py-1.5`}>Skip</button>}
         </p>
         {step ? <p className="text-base leading-6">{words[step]}</p> : (
@@ -65,7 +65,7 @@ export function Guide({ board, onDone, next }: Props) {
               Your patch is worth {totalOf(board, state)} points: animals earn more the higher they are in a food chain, and every link earns 1.
               {state.fenced.length > 0 ? ' A fence lasts all game, but protects one plant.' : ' A smaller herd spares every plant, but it grows back.'}
             </p>
-            <p className="mt-2">In the real game you have {TURNS} turns, and three more things to think about:</p>
+            <p className="mt-2">In a full Skirmish patch you have {TURNS} turns, and three more things to think about:</p>
             <ul className="mt-1 list-disc space-y-0.5 pl-5">
               <li><strong>Invasive plants</strong> arrive twice, and spread until you pull them out</li>
               <li><strong>A flood, a drought or blight</strong> comes late. You always see what is coming</li>

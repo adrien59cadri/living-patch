@@ -7,7 +7,7 @@ December 2026. What comes next, and ideas that are not tasks yet. Nothing here h
 | To find | Look in |
 |---|---|
 | Work that is ready to pick up, by priority | [Tasks](tasks.md), and [what is done](tasks-done.md) |
-| The plan for all maps, and what each place could teach | [Maps](maps.md), [the world map as the campaign](campaign-map.md), [the story campaign](story-campaign.md), [the learning tree](learning-tree.md) |
+| The plan for all maps, and what each place could teach | [Maps](maps.md), [the world map as the campaign](campaign-map.md), a record of the old plan, [the story campaign](story-campaign.md), [the learning tree](learning-tree.md) |
 | Evidence for places | [Pennsylvania and nearby](places.md), [France](places-france.md), [rivers](river-ideas.md), [place sheets](sheets/README.md), [knowledge](knowledge/README.md) |
 | How things work today | [Game design](game-design.md), [simulation](simulation.md), [code and saved games](implementation.md), [Life List](life-list.md) |
 
