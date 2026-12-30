@@ -282,7 +282,7 @@ export interface Score {
 
 /** What a deck decides about its games. Everything else is the same for all. */
 export type Neighbor = NonNullable<Deck['neighbors']>[number];
-export type DeckRules = Pick<Deck, 'settlement' | 'region' | 'lands' | 'grazer' | 'grazing' | 'neighbors' | 'begins_with' | 'opens' | 'roads'> & { help?: Help; start?: Start };
+export type DeckRules = Pick<Deck, 'settlement' | 'region' | 'lands' | 'grazer' | 'grazing' | 'invader_every' | 'neighbors' | 'begins_with' | 'opens' | 'roads'> & { help?: Help; start?: Start };
 /** One of several patches that help together, and which species it gave */
 export interface Giver { place: string; name: string; gives: string[] }
 /** What the player's other patches and the opened streams give a new game. Without a patch, `place` and `name` are empty. Kept with that game, so changing the other patch later can't change it */

@@ -9,10 +9,10 @@ import { PLANT_FORMS } from './designTokens';
 import { isThreatened, likesWetGround, livesInPond, livesOnlyInPond, wayOf } from './ground';
 import { DEEP_SHADE, OPEN, atHomeInField, growthFit, isFloorPlant, isOpenLife, isShadePlant } from './land';
 import { MOST_DEER, STARTING_HERD } from './herd';
-import { dealOf, levelOf, troubleAt } from './level';
+import { dealOf, invasionInterval, levelOf, troubleAt } from './level';
 import { DECK_SIZE, DRIVES_PEST_OUT, HEDGE_KINDS, INVADERS_ARRIVE, LIVING_BANK, LONG_DECK_SIZE, MOST_DISCOVERIES, POND_PLANTS, SETBACK_STRIKES } from './numbers';
 import { seededRandom } from './random';
-import { LONG_RULES, playable } from './rules';
+import { LONG_RULES, PATCH_PRESSURE_RULES, playable } from './rules';
 import { pillarsOf } from './score';
 import { SETBACKS } from './setbacks';
 import { belongsIn, settingById } from './settings';
@@ -300,6 +300,7 @@ function inOrder({ cards, isHere, coming, builders, brought, isReady, isDiscover
 export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rules: DeckRules, seed: string, isLong = false, version = LONG_RULES): Board | null {
   if (isLong && !playable(version)) return null;
   const level = troubleAt(levelOf(seed));
+  const invaderEvery = invasionInterval(levelOf(seed), version >= PATCH_PRESSURE_RULES ? rules.invader_every : undefined);
   // The deer keep pace with a slower game
   const deerBreedAt = level.deerBreedAt * (isSlowSeed(seed) ? SLOW_DEER : 1);
   const deckSize = isLong ? LONG_DECK_SIZE : DECK_SIZE;
@@ -562,7 +563,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     invaders: coming.map((i, n) => ({
       ...i,
       targets: i.targets.filter(t => chosen.has(t)),
-      ...(isLong ? { arrives: arrivals[0] + n * level.invaderEvery, every: coming.length * level.invaderEvery } : { arrives: weeds.includes(i.species.id) ? 0 : arrivals[n] ?? arrivals[1] }),
+      ...(isLong ? { arrives: arrivals[0] + n * invaderEvery, every: coming.length * invaderEvery } : { arrives: weeds.includes(i.species.id) ? 0 : arrivals[n] ?? arrivals[1] }),
       ...(i.pest && { pest: { eatenBy: i.pest.eatenBy.filter(id => chosen.has(id)), ...(isLong && i.species.only_slowed && { onlySlowed: true }) } }),
     })),
     setback,

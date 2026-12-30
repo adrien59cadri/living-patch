@@ -118,7 +118,7 @@ Decided by the player: places are different, so deer and invasive plants come at
 | Deer at the start | 6, the most there can be | 3 | Yes, for each start |
 | How fast deer breed | Usual | Half as fast | Yes, for each place (`grazing` in the deck). No place in Pennsylvania uses it |
 | Invasive plants at the start | 2 kinds | 1 kind, and the thicket itself | Yes |
-| Something new invades | Every 5 turns | Every 9 turns | **No.** It depends only on the difficulty: 9, 6 or 3 turns, the same in every place |
+| Something new invades | Every 5 turns | Every 9 turns | Yes, from rules 30, once these campaign decks are made |
 | So the player needs | The yearly hunt and automatic weeding | Mowing and fences. One hunt at most | |
 
 The numbers are first guesses to test. Difficulty (Gentle, Usual, Hard) still works on top: it makes the patch's own rate slower or faster.

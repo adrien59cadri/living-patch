@@ -145,7 +145,7 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
 
   if (story) return <div className="space-y-4 text-sm text-stone-700"><Crumbs />
     {hasOlderStoryCampaign(campaign.id) && <p role="status">The story campaign has changed. Start again on the new map; your old campaign save has been kept separately.</p>}
-    <StoryMap campaign={campaign} done={save.done} onBegin={begin} />
+    <StoryMap campaign={campaign} decks={decks} games={save.games} done={save.done} onBegin={begin} />
     {error && <p role="alert">This patch could not be opened. Your saved game has been kept.</p>}
   </div>;
 

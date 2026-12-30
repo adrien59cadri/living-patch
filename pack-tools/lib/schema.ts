@@ -357,6 +357,8 @@ export const DeckSchema = z
       begins_as: word(keysOf(LAND_TYPES)).optional(), wood: word(keysOf(WOOD_KINDS)).optional(), changes: listOf(word(keysOf(LAND_CHANGES))).optional() }).strict()),
     /** The animal that multiplies and eats the plants. It is not a card. */
     grazer: TaxonId.optional(),
+    /** Usual turns between new invaders in continuing games. */
+    invader_every: z.number().int().positive().optional(),
     /** Overrides for roaming grazers. One plant per threshold reached. */
     grazing: z.object({
       start: z.number().int().nonnegative().optional(),

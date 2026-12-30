@@ -89,6 +89,13 @@ describe('guides', () => {
 });
 
 describe('decks', () => {
+  it('accepts only positive whole-turn invasion intervals', () => {
+    const deck = { id: 'park', name: 'Park', near: 'town', region: 'france', about: 'a', source: 'https://example.com', checked: '2026-01-01',
+      lands: [{ land: 'woods', setbacks: ['blight'] }], species: ['bird_a'], map_spot: [0, 0], state: 'published' };
+    for (const invader_every of [1, 5, 9]) expect(DeckSchema.safeParse({ ...deck, invader_every }).success).toBe(true);
+    for (const invader_every of [0, -1, 2.5]) expect(DeckSchema.safeParse({ ...deck, invader_every }).success).toBe(false);
+  });
+
   it('validates campaign work and reasons for deliberately omitted tools', () => {
     const deck = { id: 'park', name: 'Park', near: 'town', region: 'france', about: 'a', source: 'https://example.com', checked: '2026-01-01',
       lands: [{ land: 'woods', setbacks: ['blight'] }], species: ['bird_a'], map_spot: [0, 0], state: 'published' };
