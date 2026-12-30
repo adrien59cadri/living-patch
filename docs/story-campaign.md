@@ -45,7 +45,7 @@ They share the species, links, sources, pictures and rules of the simulation. Th
 
 | The player sees | What it is | Now |
 |---|---|---|
-| **Campaign** | The story, map after map | To build |
+| **Campaign** | The story, map after map | Menu entry, map and separate saves are built. No patch can be played yet |
 | **Skirmish** | One patch for its own sake. Today's patch, Long and Practice | Built |
 | **Archive**, on the side | The world map as it is today, to look at and learn from | Built. Gets nothing new |
 
