@@ -49,7 +49,7 @@ Three agents share this list, each under its own name. Say yours, and never writ
 
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
-| 159 | [Campaign patch 1: the creek](#159-campaign-patch-1-the-creek) | Data, rules | Medium | 1 | After 139, 158 and 167 |
+| 159 | [Campaign patch 1: the creek](#159-campaign-patch-1-the-creek) | Data, rules | Medium | 1 | Open |
 | 155 | [A thicket loses its meadow life](#155-a-thicket-loses-its-meadow-life) | Script, then rules | Medium | 1 | Open |
 | 169 | [Build the dry creek's land](#169-build-the-dry-creeks-land) | Rules | Large | 1 | Open |
 | 161 | [Campaign patch 2: the dry creek](#161-campaign-patch-2-the-dry-creek) | Data, game | Medium | 1 | After 159 and 169 |
