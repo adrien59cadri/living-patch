@@ -1,31 +1,34 @@
 /**
- * `npm run audit:known`: can a place be finished without the trained group or the nursery, and what if native plants
- * smothered weeds? The smothering is done here, not in the game. `npm run audit:known -- meadow` plays one place.
+ * `npm run audit:known`: can a place be finished without the trained group or the nursery, and when do native plants
+ * smother weeds? Rules 24 do not have that yet. `npm run audit:known -- meadow` plays one place.
  */
 import { buildIndexes } from '../../src/data';
-import { basePack } from '../../src/test/realData';
+import { basePack, francePack } from '../../src/test/realData';
 import type { GameState, Move } from '../../src/lib/board';
 import { wildGameIn } from '../../src/lib/decks';
 import { play, startGame } from '../../src/lib/game';
 import { isOver } from '../../src/lib/ground';
-import { resistance } from '../../src/lib/invaders';
 import { seededRandom } from '../../src/lib/random';
+import { LONG_RULES, SMOTHER_RULES } from '../../src/lib/rules';
+import { smothers } from '../../src/lib/smother';
 import { choose, end } from './bot';
 import type { Policy } from './bot';
 
-const { decks, species, symbiosis } = buildIndexes([basePack]);
+const { decks, species, symbiosis } = buildIndexes([basePack, francePack]);
 const DEALS = Number(process.env.DEALS ?? 24);
 const LAST = 90;
 /** Turns in a row without a weed, for "the ground holds" */
 const CLEAN = 10;
 
-interface Rule { name: string; without?: Move['type'][]; /** Kinds of thriving native plants from which weeds shrink */ smothersAt?: number; policy?: Policy }
+interface Rule { name: string; without?: Move['type'][]; rules?: number; policy?: Policy }
+const BEFORE = SMOTHER_RULES - 1;
 const RULES: Rule[] = [
   { name: 'Everything known' },
+  { name: 'Everything known, no smothering', rules: BEFORE },
   { name: 'No nursery', without: ['nursery'] },
   { name: 'No trained group', without: ['crew'] },
-  ...[10, 15, 20].map(smothersAt => ({ name: `No trained group, smothered from ${smothersAt} kinds`, without: ['crew' as const], smothersAt })),
-  { name: 'Random cards only, smothered from 15 kinds', without: ['crew'], smothersAt: 15, policy: 'cards' },
+  { name: 'No trained group, no smothering', without: ['crew'], rules: BEFORE },
+  { name: 'Random cards only', without: ['crew'], policy: 'cards' },
 ];
 
 const middle = (list: number[]) => [...list].sort((a, b) => a - b)[Math.floor(list.length / 2)];
@@ -34,10 +37,10 @@ const when = (list: number[]) => { const count = list.filter(t => t < LAST).leng
 
 for (const deck of decks.filter(d => !process.argv[2] || d.id === process.argv[2])) {
   console.log(`\n${deck.id}\n| Rule | End of chapter 3 | End of chapter 4 | ${CLEAN} clean turns, after chapter 3 | Smothers from turn | Turns with weeds | Species lost |\n|---|---|---|---|---|---:|---:|`);
-  for (const { name, without = [], smothersAt = Infinity, policy = 'care' } of RULES) {
-    const [third, fourth, holds, from, weedy, lost]: number[][] = [[], [], [], [], [], []];
+  for (const { name, without = [], rules = LONG_RULES, policy = 'care' } of RULES) {
+    const [third, fourth, kept, begins, weedy, lost]: number[][] = [[], [], [], [], [], []];
     for (let n = 1; n <= DEALS; n++) {
-      const board = wildGameIn(deck, species, symbiosis, `long-w${n}` + (deck.on_map ? `~${deck.on_map.start}` : ''))!;
+      const board = wildGameIn(deck, species, symbiosis, `long-w${n}` + (deck.on_map ? `~${deck.on_map.start}` : ''), rules)!;
       const weeds = board.invaders.filter(i => !i.pest).map(i => i.species.id);
       const random = seededRandom(`k/${n}`);
       const way = { volunteersFrom: 0, hunt: true, cull: 'unhunted' as const, without };
@@ -47,20 +50,15 @@ for (const deck of decks.filter(d => !process.argv[2] || d.id === process.argv[2
       while (state.turn < LAST) {
         for (let move = choose(board, state, policy, random, way); move.type !== 'end'; move = choose(board, state, policy, random, way)) state = play(board, state, move);
         state = play(board, state, end);
-        if (resistance(board, state).thriving >= smothersAt) {
-          first = Math.min(first, state.turn);
-          // Each weed loses a step, and one that was pulled out does not grow back
-          const cover = Object.entries(state.cover).map(([id, c]): [string, number] => [id, weeds.includes(id) ? c - 1 : c]);
-          state = { ...state, cover: Object.fromEntries(cover.filter(([, c]) => c > 0)), regrowing: Object.fromEntries(Object.entries(state.regrowing).filter(([id]) => !weeds.includes(id))) };
-        }
+        if (smothers(board, state)) first = Math.min(first, state.turn);
         const hasWeeds = weeds.some(id => state.cover[id] > 0);
         bad += Number(hasWeeds);
         clean = hasWeeds ? 0 : clean + 1;
         if (isOver(state)) { ends.push(state.turn); state = play(board, state, { type: 'goOn' }); }
         if (ends.length >= 3 && clean >= CLEAN) held = Math.min(held, state.turn);
       }
-      third.push(ends[2] ?? LAST); fourth.push(ends[3] ?? LAST); holds.push(held); from.push(first); weedy.push(bad); lost.push(state.lost.length);
+      third.push(ends[2] ?? LAST); fourth.push(ends[3] ?? LAST); kept.push(held); begins.push(first); weedy.push(bad); lost.push(state.lost.length);
     }
-    console.log(`| ${name} | ${when(third)} | ${when(fourth)} | ${when(holds)} | ${smothersAt < Infinity ? when(from) : ''} | ${middle(weedy)} | ${middle(lost)} |`);
+    console.log(`| ${name} | ${when(third)} | ${when(fourth)} | ${when(kept)} | ${rules === BEFORE ? '' : when(begins)} | ${middle(weedy)} | ${middle(lost)} |`);
   }
 }

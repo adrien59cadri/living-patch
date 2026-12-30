@@ -13,6 +13,7 @@ Use it to check a scenario before building it. Checked December 2026.
 - [Research notes](research-notes.md) say what was looked up about winter food and more, and what was set aside.
 - [Keeping cats close to home](cats.md) separates observed prey, voluntary changes and bird recovery.
 - [Pollution](pollution.md) lists ways to stop, catch and clean up trash, from bins to trash wheels, with what failed. First notes, not graded yet.
+- [Restoration work](restoration-work.md) compares sourced volunteer and funded work, survey limits, costs and permissions.
 - [Mussel river](mussel-river.md) tests whether fish passage and clearer water could sustain a new generation of mussels in the lower Schuylkill.
 - [New York Harbor and Long Island](new-york-harbor.md) asks how to tell a stocked oyster reef from one replacing its losses.
 - [Klamath salmon map](salmon-river.md) separates upstream passage, hatching and downstream survival.

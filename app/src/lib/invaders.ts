@@ -8,6 +8,7 @@ import { BITE, appetiteOf, biteOf, eatenNext } from './herd';
 import { LONG_INVADER_EVERY, MIX_KINDS, MOST_COVER, PEST_BITE, REGROWS_AFTER, RUNAWAY_BITE, THRIVING_AT } from './numbers';
 import { strippedNext } from './population';
 import { WEED_INTERVAL, holdsWeeds } from './stepBack';
+import { smothers } from './smother';
 import { MARSH } from './water';
 
 /** The turn after which an invader comes next, or null when it won't */
@@ -106,8 +107,26 @@ export function spreadInvaders(board: Board, state: GameState, next: GameState) 
       next.news = [...next.news, `${nameOf(board, species.id)} came by, and found no tree to live on.`];
       continue;
     }
+    if (!pest && smothers(board, state)) {
+      next.news = [...next.news, `${nameOf(board, species.id)} came by, and found no open ground.`];
+      continue;
+    }
     next.cover[species.id] = 1;
     next.news = [...next.news, `${nameOf(board, species.id)} has invaded your patch.`];
+  }
+  // Where native plants shade and cover the ground, weeds lose a step a turn and none comes back
+  if (smothers(board, state)) {
+    for (const { species } of board.invaders.filter(i => !i.pest)) {
+      if (!state.cover[species.id]) delete next.cover[species.id];
+      else if (next.cover[species.id]) {
+        next.cover[species.id] = state.cover[species.id] - 1;
+        if (next.cover[species.id] > 0) continue;
+        delete next.cover[species.id];
+        next.news = [...next.news, `Native plants smothered the last of ${nameOf(board, species.id)}.`];
+      }
+    }
+    next.regrowing = {};
+    return;
   }
   next.regrowing = pulled ? { [pulled]: { back: next.turn + REGROWS_AFTER, planted: 0 } } : {};
   // With every plant already in, those there fill the gap, or a pulled one would return for good

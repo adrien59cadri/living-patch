@@ -305,6 +305,14 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
       <div>
         <Crumbs trail={[['World', WORLD]]} />
         <h1 className="text-2xl font-bold text-stone-800">{selectedRiver ? `${selectedRiver.name} map` : 'Map of places'}</h1>
+        {selectedRiver && <section aria-label="Map progress" className="mt-2 rounded-lg border border-sky-200 bg-sky-50 p-3">
+          <p><strong>{here.filter(d => patches.get(d.id)!.some(p => isFinished(p.state))).length} of {here.length} shown places finished.</strong> Finish chapter 4 to count a place.</p>
+          <p>Suggested {selectedRiver.starts.length === 1 ? 'start' : 'starts'}: {listed(selectedRiver.starts.map(id => decks.find(d => d.id === id)?.name ?? id), Infinity)}. Existing openings still apply.</p>
+          <p>Suggested next map: {selectedRiver.next.id
+            ? <Link to={`${mapPath(selectedRiver.region)}?map=${selectedRiver.next.id}`} className="font-medium text-emerald-800 underline"
+              onClick={() => { setPicked(null); setAsked(0); setWay(null); setIdea(null); }}>{selectedRiver.next.name}</Link>
+            : <>{selectedRiver.next.name} (not yet a separate map)</>}. You can visit maps in any order.</p>
+        </section>}
         <p className="mt-1">{openIds.length === 0 ? 'No place on this map is open yet. Tap a 🔒 to see what it waits for.' : openIds.length === ids.length ? 'Tap a place to play there, in any order.' : begun.length === 0 ? 'Begin in one of the places below. What you do there opens the others.' : 'Tap a place to play there. What you do in one opens others, so the order matters. Tap a 🔒 to see what it waits for.'} You care for the land and animals come by themselves{lines.length > 0 && ', also from your other patches along the lines'}. It is drawn like a metro map, so distances are not real.</p>
         {next.length > 0 && (
           <section aria-label={begun.length === 0 ? 'Where to begin' : 'Where next'} className="mt-3">
