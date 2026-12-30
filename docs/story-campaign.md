@@ -45,7 +45,7 @@ They share the species, links, sources, pictures and rules of the simulation. Th
 
 | The player sees | What it is | Now |
 |---|---|---|
-| **Campaign** | The story, map after map | To build |
+| **Campaign** | The story, map after map | Map and save frame built; first story patch still to build |
 | **Skirmish** | One patch for its own sake. Today's patch, Long and Practice | Built |
 | **Archive**, on the side | The world map as it is today, to look at and learn from | Built. Gets nothing new |
 
@@ -222,9 +222,9 @@ Then the picture of the patch before and after, and one button: the next patch, 
 | Species for ① | Lower Pennypack, creek | New deck, chosen from it |
 | Species for ② | Beaver pond, with shrubs from the Meadow | New deck, chosen from them |
 | Two campaigns side by side | One save key, and the page opens the first campaign | Second key, and a choice |
-| Small map with a locked patch | The trial is a list | New screen |
+| Small map with a locked patch | Story map frame built; the older trial is a list | Add playable story patches |
 | Last screen of a mission | The trial lists goals, species and turns (`MissionEnd.tsx`) | Extend: key species, work that counted, tree |
-| "Needs volunteers", and work left out in a place | Work opens by chapter only | New rule |
+| "Needs volunteers", and work left out in a place | Campaign work restrictions and prerequisites built | Configure the story patches |
 | A dry creek with a thicket that becomes a pond | Thicket steps and water steps exist, never in one place | **New land, the largest part** |
 | Beavers wait for trees, then dam | Four beavers can raise a low dam | Extend |
 

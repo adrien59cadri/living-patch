@@ -12,14 +12,18 @@ import type { Move } from '../src/lib/board';
 
 test.describe('for someone new', () => {
   test('the first game teaches the rules by playing, then opens the real one', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
     await page.goto('/#/play/today');
     const guide = page.getByRole('region', { name: 'Guided game' });
+    await expect(guide).toContainText('Skirmish guide');
     const steps = [/^Add Common Cattail for/, /^Add Muskrat for/, 'End turn', /^Add American Mink for/, 'End turn', /^Reduce herd for/];
     for (const [i, name] of steps.entries()) {
       await expect(guide).toContainText(`step ${i + 1} of 6`);
       await page.getByRole('button', { name }).click();
     }
     await expect(guide).toContainText('The Black Willow is safe');
+    await expect(guide).toContainText("Today's patch, a Skirmish game");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
     await guide.getByRole('button', { name: "Play today's patch" }).click();
     await expect(page.getByText('Turn 1 of 16')).toBeVisible();
     await page.reload();
@@ -232,11 +236,21 @@ test('a refresh keeps the game in progress, in practice too', async ({ page }) =
 });
 
 test('a page explains the goal, the ways to play and the rules', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
   await page.goto('/#/play/today');
   await page.getByRole('link', { name: 'How to play' }).click();
   for (const title of ['The goal', 'Ways to play', 'Slower pace', 'Bring the creek back', 'A turn', 'How the land lives', 'Trouble and answers', 'Points']) {
     await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible();
   }
+  const modes = page.locator('#modes');
+  await expect(modes).toContainText('Campaign');
+  await expect(modes).toContainText('Skirmish');
+  await expect(modes).toContainText('Archive');
+  const modeText = await modes.innerText();
+  expect(modeText.indexOf('Skirmish')).toBeLessThan(modeText.indexOf('Optional trials and places in development'));
+  expect(modeText.indexOf('Archive')).toBeLessThan(modeText.indexOf('The valley without us'));
+  await expect(modes.getByRole('heading', { name: 'Oyster reef', exact: true })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   await page.getByRole('button', { name: 'Points', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Points', exact: true })).toBeInViewport();
   await page.getByRole('link', { name: 'Back to your patch' }).click();
