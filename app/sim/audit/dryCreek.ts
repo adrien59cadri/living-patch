@@ -7,13 +7,14 @@ import { wildGameIn } from '../../src/lib/decks';
 import { play, startGame } from '../../src/lib/game';
 import { countOf, damBuilders, hasGround, isOver, mostOf } from '../../src/lib/ground';
 import { setWater } from '../../src/lib/landSteps';
-import { BEAVERS_DAM, MOW_PART_COST, THRIVING_AT } from '../../src/lib/numbers';
+import { BEAVERS_DAM, MOW_PART_COST, ROOM, THRIVING_AT } from '../../src/lib/numbers';
 import { canDo } from '../../src/lib/prices';
 import { MARSH, POND } from '../../src/lib/water';
 
 const TREES = ['plant_black-willow', 'plant_silver-maple', 'plant_river-birch'];
 const BEAVER = 'mammal_beaver';
-const WEED = 'plant_common-reed';
+const WEED = 'plant_multiflora-rose';
+const REPLACED_WEED = 'plant_common-reed';
 const TURNS = 80;
 const deals = Number(process.env.DEALS ?? 48);
 assert(Number.isInteger(deals) && deals > 0);
@@ -26,12 +27,18 @@ type Slot = { progress: number; until: number; tree?: string };
 function boardFor(seed: string): Board {
   const b = wildGameIn(deck, species, symbiosis, `${seed}~broken_dam`)!;
   assert(TREES.every(id => b.speciesById.has(id)) && b.needs.has(BEAVER));
-  assert(b.invaders.some(i => i.species.id === WEED));
+  const reed = b.invaders.find(i => i.species.id === REPLACED_WEED);
+  const rose = b.speciesById.get(WEED);
+  assert(reed && rose);
   return {
     ...b, herd: 3, deerBreedAt: 2, startWater: 0, startCover: { [WEED]: 1 },
+    room: { ...b.room, 'plant_black-willow': ROOM },
     start: b.start.filter(id => !TREES.includes(id) && id !== BEAVER),
     deck: [...TREES, ...b.deck.filter(id => !TREES.includes(id) && id !== BEAVER)],
-    invaders: b.invaders.map(i => ({ ...i, every: 9 })),
+    invaders: [
+      ...b.invaders.filter(i => i.species.id !== REPLACED_WEED && i.species.id !== WEED),
+      { species: rose, targets: reed.targets, arrives: reed.arrives },
+    ].map(i => ({ ...i, every: 9 })),
   };
 }
 
@@ -39,7 +46,7 @@ function run(board: Board, way: Way, mowings: number, closeAfter: number) {
   const slots: Slot[] = Array.from({ length: 3 }, () => ({ progress: 0, until: 0 }));
   // The proposed water and thirds do not exist in the engine. Keep its other rules, but model these here.
   let state: GameState = { ...startGame(board), store: undefined };
-  let quiet = 0, waterClock = 0, oneHunt = false, firstTrees = 0, firstBeavers = 0, won = 0;
+  let quiet = 0, eligibleQuiet = 0, waterClock = 0, oneHunt = false, firstTrees = 0, firstBeavers = 0, won = 0;
   let maxWater = 0, maxWaterLife = 0, maxQuiet = 0, maxEligibleQuiet = 0;
   let eligible = false;
   let mowed = 0, planted = 0, fenced = 0, crews = 0;
@@ -127,10 +134,11 @@ function run(board: Board, way: Way, mowings: number, closeAfter: number) {
     maxQuiet = Math.max(maxQuiet, quiet);
     if (builders >= BEAVERS_DAM && state.water! >= MARSH && waterLife >= 4) {
       eligible = true;
-      maxEligibleQuiet = Math.max(maxEligibleQuiet, quiet);
-    }
+      eligibleQuiet = state.lost.length === before.lost.length && !spread ? eligibleQuiet + 1 : 0;
+      maxEligibleQuiet = Math.max(maxEligibleQuiet, eligibleQuiet);
+    } else eligibleQuiet = 0;
     if (firstTrees && builders >= BEAVERS_DAM && state.water! >= MARSH &&
-      waterLife >= 4 && quiet >= 5) won = state.turn;
+      waterLife >= 4 && eligibleQuiet >= 5) won = state.turn;
   }
   return { won, firstTrees, firstBeavers, chapter: state.long?.chapter, maxWater, maxWaterLife, maxQuiet, maxEligibleQuiet, eligible, mowed, planted, fenced, crews, loss: state.lost.length, herd: state.herd };
 }
@@ -157,4 +165,5 @@ for (const mowings of [2, 3, 4]) for (const closeAfter of [3, 4, 5, 6]) {
 }
 const probe = boardFor('long-dry1');
 const treeCapacity = Object.fromEntries(TREES.map(id => [id, mostOf(probe, { water: 0 }, id)]));
-console.log(JSON.stringify({ deals, turns: TURNS, thrivingAt: THRIVING_AT, treeCapacity, rows }, null, 2));
+assert(treeCapacity['plant_black-willow'] >= THRIVING_AT);
+console.log(JSON.stringify({ deals, turns: TURNS, thrivingAt: THRIVING_AT, treeCapacity, roseTargets: probe.invaders.find(i => i.species.id === WEED)!.targets, rows }, null, 2));
