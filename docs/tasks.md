@@ -27,7 +27,6 @@ The reviewer sets the priority. When a map is finished, the tasks of the next on
 
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
-| 146 | [When the yearly hunt opens](#146-when-the-yearly-hunt-opens) | Design | Small | 1 | Open |
 | 82 | [The Meadow grows into a wood](#82-the-meadow-grows-into-a-wood) | Game | Large | 2 | Open |
 | 83 | [Species that move to a neighbor, with a limit](#83-species-that-move-to-a-neighbor-with-a-limit) | Script, then game | Medium | 2 | After 82 |
 | 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | 2 | Open |
@@ -94,12 +93,6 @@ A task that turns out to need a change to the rules of the game or a new `LONG_R
 - **The oyster reef waits for the player's verdict.** In the review the first chapter took 15 turns (median), and its only goal is to survey ten times. Whether that is fun is for the player to say. Its goals changed before anyone could save a game, but from now on a change needs a new rules number
 - **Late in a game, a summary first?** #210 recommends an optional summary when no cards are left. The player has not decided yet, so nobody builds it
 - **Water belongs to every patch** and to every turn. The rules are in since number 23, the picture since #199
-
-## 146. When the yearly hunt opens
-
-The player suggested the yearly hunt from the start, then considered chapter 2 or 3 on the first map. Compare the options with today's rules and recommend when it should open. Leave the separate Backyard wood hunting decision open.
-
-**Done when** the options, their implications for each game mode, and a recommendation are recorded for the player. Do not change rules until the player decides.
 
 ## 54. Effort that can't be hoarded
 
