@@ -2,6 +2,7 @@
 
 Newest first, each with its pull request. Open ones are in [tasks](tasks.md). Numbers are not used again. `npm run task -- done` adds a line.
 
+- 145 The fish way to Tinicum ([#332](https://github.com/adrien59cadri/living-patch/pull/332))
 - 82 The Meadow grows into a wood, first slice ([#331](https://github.com/adrien59cadri/living-patch/pull/331))
 - 146 When the yearly hunt opens ([#330](https://github.com/adrien59cadri/living-patch/pull/330))
 - 126 Smaller screens: Game ([#328](https://github.com/adrien59cadri/living-patch/pull/328))
