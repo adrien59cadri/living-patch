@@ -70,9 +70,6 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 142 | [Soil that recovers](#142-soil-that-recovers) | Script, then rules | Medium | 3 | Open |
 | 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 3 | After 161 |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | 3 | Later |
-| 84 | [Sources for kinds of wood](#84-sources-for-kinds-of-wood) | Research | Small | 3 | Open |
-| 119 | [Sources for how soil starts](#119-sources-for-how-soil-starts) | Research | Small | 3 | Open |
-| 120 | [From turf to meadow](#120-from-turf-to-meadow) | Research | Small | 3 | Open |
 | 94 | [Animals that need a large range](#94-animals-that-need-a-large-range) | Research | Small | 3 | Open |
 | 98 | [Pollution, from the street to the sea](#98-pollution-from-the-street-to-the-sea) | Research, design | Medium | 3 | Open |
 | 122 | [What pollution does to life](#122-what-pollution-does-to-life) | Research | Small | 3 | Open |
@@ -395,27 +392,6 @@ Since rules 26 ([#332](https://github.com/adrien59cadri/living-patch/pull/332)) 
 **Then build** what the trial supports, for new games. A species with no room next door is lost, and the game says why.
 
 **Done when** the trial is in `docs/simulation-audit.md` with a clear answer, and a test covers a move, a full neighbor and a neighbor whose land does not suit.
-
-## 84. Sources for kinds of wood
-
-**Goal.** The player's ideas in the [land plan](land-plan.md) have no sources yet. Find them, or say what is not known. **Research only.**
-
-**Find**
-- **Kinds of wood** in the east of North America and in France: mixed, wet, planted rows, and where a rainforest would fit. What lives in planted rows compared with mixed woods, and what thinning them does. Start with the pines of the Landes
-
-**Done when** the plan's table on wood has a source or "not found" in each row. Soil is [task 119](#119-sources-for-how-soil-starts), turf [task 120](#120-from-turf-to-meadow).
-
-## 119. Sources for how soil starts
-
-For the [land plan](land-plan.md): former woodland, land with natives, land with invasive plants only, turf, farm field. Is soil under invasive plants really worse? It may depend on the plant.
-
-**Done when** the plan's table on soil has a source or "not found" in each row.
-
-## 120. From turf to meadow
-
-Find a real lawn or playing field near Philadelphia that was changed, with the work, cost and failures. Mow less, dig up, or sow into it.
-
-**Done when** turf has a [place sheet](maps.md#place-sheet), or a reason why not.
 
 ## 88. Each place is fixed its own way
 
