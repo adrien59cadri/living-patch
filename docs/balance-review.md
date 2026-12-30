@@ -2,7 +2,7 @@
 
 December 2026, rules 26. A review only: no code, rule or saved game changed. The task list is not changed either.
 
-**In short.** The game works, and leaving land alone is not a way to win. But the last two chapters ask nearly the same of every place, so a Beaver pond can be won after it was drained, and six of nine places can be won with one recipe. On Hard, four places were never finished. Fix those three before adding places or features.
+**In short.** The game works, and leaving land alone is not a way to win. But the last two chapters ask nearly the same of every place, so a Beaver pond can be won after it was drained, and six of nine places can be won with one recipe. On Hard, four places were never finished. Fix those three before adding places or features. The player has decided how for the first and the last.
 
 **How it was measured.** `audit:ways`, `goals`, `waits` and `trails`, plus a temporary script (not committed): nine places, 24 deals each, 90 turns, about 30 ways to play. "Careful player" is the audit's simple player. It looks one card ahead and never plans a food chain. Tables show **Let them come** on Usual unless they say otherwise. The Oyster reef was only read, not simulated. 🤖 marks findings that depend on this simple player. 📜 marks those that follow from the rules themselves.
 
@@ -25,7 +25,17 @@ From chapter 3 on, no goal of a changing place names its land. Chapter 4 is the 
 - **The pond is worse than the Meadow.** Its chapter 2 goal accepts either four beavers or a fully drained meadow. Draining wins as often as care does, and in a Long game more often (24 against 19).
 - **The unfinished wood rules would open the hole wide.** With `WOOD_RULES` switched on in the test, stopping in chapter 3 finishes 16 of 24 instead of 2, and 14 of them as **young woods**. So task 153 must come first.
 
-**Fix.** One "still itself" goal in chapters 3 and 4, for new games: the Meadow and the worn-out field have no thicket, the Beaver pond is at least a marsh, the Backyard wood has light on its floor. Drop "drained" from the pond's chapter 2 goal. A change stays possible as an accident: the game warns, shows the way back, and chapter 4 waits. **Changes rules.**
+**Fix, decided by the player.** Chapters 3 and 4 also ask the place to be itself:
+
+| Place | Goal in chapters 3 and 4 | Tested: ordinary care | Tested: let it change |
+|---|---|---:|---:|
+| Beaver pond | 4 beavers keep the dam, the ground is at least a marsh, and 4 kinds that need the water live here | 24 of 24 | Drained: **0** (was 24) |
+| Meadow | 3 turns without a thicket, and 10 kinds of grasses and wildflowers | 24 of 24 | Mowing stops in chapter 3: **0** (was 2) |
+| Worn-out field | The same | 24 of 24 | **0** (was 1) |
+
+Mowing by thirds without the plan finishes the Meadow in 13 of 24 games by turn 90 (was 24), so the plan or steady mowing starts to matter. The counts of 3, 4 and 10 are game choices. "Drained" leaves the pond's chapter 2 goal. **Changes rules.**
+
+**A thicket should cost meadow life sooner.** Today a new thicket keeps all its meadow species for 4 turns (22 in the median game), and then they all go at once in young woods. The player wants them to go quickly in a full thicket, so that the goal is felt. The unfinished wood rules do the opposite: 18 of the 22 stay for 8 more turns, and 13 after that. The new speed needs its own trial.
 
 ### 2. Six of nine places are won by one recipe 🤖
 
@@ -45,20 +55,31 @@ The three at 0 are the model to copy: there the land itself is the job. The worn
 
 One invader comes every 3 turns, and chapter 1 or 2 asks for "3 turns without an invader". I tested a perfect weeder, which clears every weed each turn for free. In Tinicum, the Pennypack mouth and the worn-out field it never got more than 2 clear turns in a row in 17 or 18 of 24 deals, and 3 at best in the others. In the two Pennypacks and the Backyard wood 5 or more are possible, but only while a tree pest finds no tree to attack.
 
-| Finished, of 24 | Gentle | Usual | Hard | Hard, invader every 4 turns |
-|---|---:|---:|---:|---:|
-| Lower Pennypack | 24 | 23 | **0** | 24 |
-| Tinicum | 24 | 24 | **0** | 24 |
-| Pennypack mouth | 24 | 24 | **0** | 24 |
-| Worn-out field | 24 | 24 | **0** | 24 |
-| Upper Pennypack | 24 | 24 | **6** | 24 |
-| Backyard wood | 22 | 22 | 14 | 22 |
-| Meadow, Beaver pond | 24 | 24 | 24 | not run |
-| Élorn | 20 | 22 | 23 | not run |
+| Finished, of 24 | Gentle | Usual | Hard |
+|---|---:|---:|---:|
+| Lower Pennypack | 24 | 23 | **0** |
+| Tinicum | 24 | 24 | **0** |
+| Pennypack mouth | 24 | 24 | **0** |
+| Worn-out field | 24 | 24 | **0** |
+| Upper Pennypack | 24 | 24 | **6** |
+| Backyard wood | 22 | 22 | 14 |
+| Meadow, Beaver pond | 24 | 24 | 24 |
+| Élorn | 20 | 22 | 23 |
 
 Long games show the same wall. Where the goal is not asked, Hard is no harder: levels change the finish by a few turns only.
 
-**Fix.** Every 4 turns on Hard, or ask for 2 clear turns there (also works: 22 to 24 of 24). That makes Hard possible, not yet hard. **Changes rules**, but it is small.
+**Fix, decided by the player.** Coming is not the problem, staying is. Today a weed arrives while the turn ends, and counts before anyone can act. Instead, **count only an invader that was here when the turn began and is still here when it ends.** Tested on Hard, with an invader still every 3 turns:
+
+| Finished on Hard, of 24 | Today | Only invaders that stay | The same, and never pulling |
+|---|---:|---:|---:|
+| Lower Pennypack | 0 | 24 | 0 |
+| Tinicum | 0 | 24 | 0 |
+| Worn-out field | 0 | 24 | 0 |
+| Pennypack mouth | 0 | 23 | not run |
+| Upper Pennypack | 6 | 24 | not run |
+| Backyard wood | 14 | 22 | 0 |
+
+This is better than a slower Hard: the pressure stays, acting fast wins, and ignoring weeds still fails. On Usual the chapters end at about the same turns as today. The words of the goal change too, such as "3 turns in which no invader stays". **Changes rules**, but it is small.
 
 ### 4. One purchase solves a problem for good
 
@@ -75,7 +96,7 @@ Long games show the same wall. Where the goal is not asked, Hard is no harder: l
 
 **The trained group is not useless.** It pulls one weed a turn for free. A player who never pulls by hand needs it: with it, five of seven such places go from 0 to 24 (Lower Pennypack 23), but the worn-out field and the Backyard wood stay at 0, as they ask for clear turns in chapter 1, before training is offered. For everyone else the 20 effort comes back too late.
 
-**Fix.** Make the hunt last a set number of turns, or keep the herd at 3 where deer are the theme, such as Upper Pennypack. Give the trained group a job that native cover cannot do (task 140). **Changes rules.**
+**Later, decided by the player.** The hunt may become dearer one day. A price alone keeps it the one answer everywhere, so also try a hunt that runs out. Give the trained group a job that native cover cannot do (task 140). **Changes rules.**
 
 ### 5. From chapter 3 on there is little left to decide 🤖
 
@@ -95,7 +116,7 @@ Long games show the same wall. Where the goal is not asked, Hard is no harder: l
 - Which card you take hardly matters: the best and a random fitting card end within 2 species. Nearly every card gets planted, so **more species in a deck dilute the choice**
 - **Long games are better paced.** Cards rarely run out before chapter 4, and 8 to 77 effort is left
 
-**Fix.** Room for a limited number of plants. It is the one change in the [earlier trial](simulation-audit.md#does-it-matter-which-species-you-plant) that made good choices last. The Backyard wood no longer finished in it, so its goals must be fitted. Then task 54. **Changes rules.**
+**Later, decided by the player.** Limits on space or saved effort could make some goals impossible. The trials agree: with room for 24 plants the Backyard wood no longer finished, and keeping at most 10 effort cut the Meadow from 83 species to 42 ([task 54](tasks.md#54-effort-that-cant-be-hoarded)). First give each place its late job (problem 2) and measure again.
 
 ## Every place: what it takes to win
 
@@ -115,7 +136,7 @@ Long games show the same wall. Where the goal is not asked, Hard is no harder: l
 ## What the player is told
 
 - **The end goal is missing.** The screen shows only the job of the current chapter. Neither the map nor the start of a game says what the finished place should be. Add one line, such as "Finish it as an open meadow. If it becomes a thicket, mow it back." This is text only: **no rule change**
-- **Growing a wood** as a goal belongs late: its own scenario, opened after a finished Meadow and Backyard wood. By then the player knows mowing, light and loss
+- **A meadow may still grow from thicket to wood, as a failure.** Growing a wood on purpose waits for its own scenario, some day (tasks 148 and 149)
 - **The map does show the campaign**: 🔒 on closed places, a tap says what opens them, and two trees stand below the map. Missing are the whole path at a glance and what a closed place will ask. The action table says "Known: yes" for almost everything, so little feels learned, and it is long on a phone
 
 ## Did the latest pull requests harm the game?
@@ -137,40 +158,40 @@ Only one pull request that changes rules at a time, each with its own rules numb
 
 | | Task | Why |
 |---|---|---|
-| 1 | **153, wider**: add thickets and the drained pond, and the end goal in words | Problem 1 |
-| 2 | **New: Hard can be finished** | Problem 3. Small |
+| 1 | **153, wider**: the goals for the Beaver pond, Meadow and worn-out field, meadow life that leaves a thicket quickly, and the end goal in words | Problem 1, decided |
+| 2 | **New: only invaders that stay count** | Problem 3, decided. Small |
 | 3 | **88, smaller**: one late job for each place, Pennypack Creek first | Problem 2. The most depth |
-| 4 | **New: room for a limited number of plants**, a trial first | Problem 5 |
-| 5 | **54**, tried together with 4 | On its own it does not make cards matter |
-| 6 | **140, with the hunt** | Problem 4. Merge with 139 part 3, which decides when it is learned |
-| 7 | **152** and what removing the dams gives | An empty reward today |
-| 8 | **142** Soil | Makes the worn-out field a place of its own |
-| 9 | **55** A map with real choices | The order hardly matters: in the main run, eight orders of six places end within 26 turns and 36 species of each other. Needs 3 first, or all orders stay alike |
-| 10 | **148**, then **149** | Late in the campaign, after 153 |
+| 4 | **152** and what removing the dams gives | An empty reward today |
+| 5 | **142** Soil | Makes the worn-out field a place of its own |
+| 6 | **140**, together with 139 part 3 | Problem 4: a use for the trained group |
+| 7 | **55** A map with real choices | The order hardly matters: in the main run, eight orders of six places end within 26 turns and 36 species of each other. Needs 3 first, or all orders stay alike |
+| Later | **54** and any limit on plants, the hunt, **148** and **149** | Put off by the player |
 
 - **Adds content more than depth, so wait**: 83, 93, 94, 99, 101, 109, 75, 78, 98 and the place sheets (66, 104, 113 to 118, 121). One map at a time
 - **Cut or merge**: 122 and 123 into 98. 128 pauses until a sourced neighbor is found
 - **Any time, no effect on balance**: 150, 70, 73, 62, 125
-- **Missing from the plan**: Hard, the end goal in words, room for plants, and a reward for opening a stream
+- **Missing from the plan**: Hard, the end goal in words, and a reward for opening a stream
 - **Out of date**: [maps](maps.md#decisions-for-the-player) decision 3 and [land plan](land-plan.md#4-a-choice-not-a-slide) part 4 still offer "two good endings" inside one game. [Simulation](simulation.md) says that deer breed twice as fast on Hard (it is 1.5 times) and that new games use rules 24
 
 ## Which fixes change rules
 
 All of them but the texts. Each needs a new rules number, new games only. Games from rules 24 on keep their goals, prices and invaders, and `npm run parity` with the fixed games must show no difference. Keep the old goals in the code for old numbers.
 
-## Decisions for the player
+## What the player decided (December 2026)
 
-| | Option A | Option B | Recommended |
-|---|---|---|---|
-| 1. A drained Beaver pond | A loss: chapter 4 waits until the water is back | Also a win, as a meadow | **A.** It is your rule for the Meadow |
-| 2. A Meadow that is a thicket at the end | Not finished until it is mown back | Finished with a warning | **A.** The way back is cheap |
-| 3. When the wood scenario opens | After a finished Meadow and Backyard wood | On the second map | **A.** Both lessons are fresh |
-| 4. Hard | An invader every 4 turns | Every 3, but 2 clear turns are enough | **A.** One number, and the text stays true |
-| 5. Late game | Limited room for plants, then effort | Limit effort only (task 54) | **A.** Only room made choices last in the trial |
-| 6. The hunt | Lasts some turns, then is arranged again | Stays for good, but costs more | **A.** A price alone keeps one answer for all |
+1. **Beaver pond**: won only while beavers keep the pond and certain water species live there
+2. **Meadow**: won only as a stable meadow. A full thicket quickly loses meadow species, and keeping them is part of the goal
+3. **Thicket to wood**: may happen, and is a failure, unless a later scenario asks for it
+4. **Invaders**: coming is fine, staying is not. What counts is whether the species survive
+5. **Late game**: no limit on space or effort for now
+6. **Yearly hunt**: maybe dearer, later
+
+**Still open, with a suggestion**
+- **Which water species?** Any 4 kinds that cannot live without the water (suggested, simple and tested), or named ones, such as a turtle and a water plant
+- **How fast does a thicket empty the meadow?** A few species each turn, with a warning (suggested), or all at once after 4 turns, as today
 
 ## What this review cannot say
 
 - Whether it is fun, or how a person plays: **not found**. A person may use cards better than these players do
 - "0 of 24" for a style means this simple player failed, not that nobody could. Only 📜 findings rest on the rules
-- Rules with a planned number (4 turns, 2 clear turns, the hunt's length) are game choices, not facts about nature
+- New goals were tested in a copy of the game, outside the repository. The numbers in them are game choices, not facts about nature
