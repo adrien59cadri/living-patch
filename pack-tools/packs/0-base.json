@@ -4462,6 +4462,45 @@
   ],
   "planned": [
     {
+      "name": "Upper Neshaminy",
+      "icon": "🐟",
+      "region": "northeast_pa",
+      "map_spot": [3, 0],
+      "state": "idea",
+      "about": "A creek in Tyler State Park where a dam removal began. Assess sediment and protect wildlife while opening passage.",
+      "research": {
+        "step": "done",
+        "says": "A real project, but completion, downstream barriers and fish counts still need checking.",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#upper-neshaminy"
+      }
+    },
+    {
+      "name": "Neshaminy mouth",
+      "icon": "🌾",
+      "region": "northeast_pa",
+      "map_spot": [3, 1],
+      "state": "idea",
+      "about": "A freshwater tidal marsh where the Neshaminy meets the Delaware. An exposed edge and invasive plants both need attention.",
+      "research": {
+        "step": "done",
+        "says": "The marsh is real. Current conditions and a choice distinct from Tinicum still need checking.",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#neshaminy-mouth"
+      }
+    },
+    {
+      "name": "Silver Lake and Delhaas Woods",
+      "icon": "🌳",
+      "region": "northeast_pa",
+      "map_spot": [0, 1],
+      "state": "idea",
+      "about": "A coastal-plain wood, bog, lake and wetlands. Protect the woods and corridor while caring for the water.",
+      "research": {
+        "step": "done",
+        "says": "A different wet-wood choice, but its drainage and results of treatment are still uncertain.",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#silver-lake-and-delhaas-woods"
+      }
+    },
+    {
       "name": "Mussel river",
       "icon": "🐚",
       "region": "northeast_pa",
