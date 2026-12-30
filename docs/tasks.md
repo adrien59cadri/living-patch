@@ -27,11 +27,11 @@ Self-contained work that any agent or person can take. The shared rules are in [
 
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
-| 155 | [A thicket loses its meadow life](#155-a-thicket-loses-its-meadow-life) | Script, then rules | Medium | 1 | Open |
 | 139 | [Known, accessible, paid](#139-known-accessible-paid) | Rules | Medium | 1 | Open |
-| 158 | [The frame of the campaign](#158-the-frame-of-the-campaign) | App, data | Medium | 1 | Open |
-| 159 | [Campaign patch 1: the creek](#159-campaign-patch-1-the-creek) | Data, rules | Medium | 1 | After 139, 158 and 167 |
 | 167 | [Pressures of each patch](#167-pressures-of-each-patch) | Rules | Small | 1 | Open |
+| 159 | [Campaign patch 1: the creek](#159-campaign-patch-1-the-creek) | Data, rules | Medium | 1 | After 139, 158 and 167 |
+| 155 | [A thicket loses its meadow life](#155-a-thicket-loses-its-meadow-life) | Script, then rules | Medium | 1 | Open |
+| 158 | [The frame of the campaign](#158-the-frame-of-the-campaign) | App, data | Medium | 1 | Open |
 | 160 | [A dry creek that becomes a pond](#160-a-dry-creek-that-becomes-a-pond) | Script | Medium | 1 | Open |
 | 169 | [Build the dry creek's land](#169-build-the-dry-creeks-land) | Rules | Large | 1 | After 160 |
 | 161 | [Campaign patch 2: the dry creek](#161-campaign-patch-2-the-dry-creek) | Data, game | Medium | 1 | After 159 and 169 |
@@ -108,6 +108,7 @@ A task that turns out to need a change to the rules of the game or a new `LONG_R
 - **Water** ([plan](water-plan.md)): the overflow pond waits, because in the plan's test it cost about as many ponds as it saved
 - **Ideas kept from the old plans** stay in the roadmap. None becomes a task yet
 - **One fresh start, only once.** Games begun before rules 24 were dropped in [#197](https://github.com/adrien59cadri/living-patch/pull/197). From now on every rule that a saved game began with stays supported, as before. Only the player can ask for another reset. No agent proposes one as part of a task
+- **The campaign may break its own saves while it is in development.** (Player, December 2026.) Publish the technology tree as it is and change it later. A change to the tree or to campaign rules needs no old version: give the campaign save its own number, and when it no longer matches, say that the campaign has changed and start it over. Skirmish, the daily puzzle and the archive keep their saves
 - **Late in a game**: no shared work budget. It would have mattered in 4 of 268 turns. Measure again once the water box is in, then look at one [great work](late-game.md)
 - **One system.** A new place is a patch of the campaign or of Skirmish, with its own species, land and actions, played like every other patch. No more separate small games
 - **No new places on the old world map.** The Élorn valley stays in development until the player has played it
@@ -596,7 +597,7 @@ From the player: a technique works in a patch when it is **known**, **accessible
 
 One pull request each:
 1. **One list.** Give each action in `actions.ts` what it needs first. For the campaign: weeding, a one-off hunt and mowing need volunteers, automatic weeding needs weeding, a yearly hunt needs a one-off hunt. A deck of the campaign names the tools that it has. All other tools do not exist there, not even as locked ones. Every other game stays as it is
-2. **Saved with a new campaign game**: what is known when it begins, so that it plays back the same. Older games know everything they could do. What a new Skirmish game may use is [task 171](#171-skirmish-uses-what-the-campaign-unlocked): build nothing for Skirmish here
+2. **Saved with a new campaign game**: what is known when it begins, so that it plays back the same. Keep it simple: the campaign save gets its own number, and a save with an older number starts over, with a message. Older games know everything they could do. What a new Skirmish game may use is [task 171](#171-skirmish-uses-what-the-campaign-unlocked): build nothing for Skirmish here
 
 A locked tool of the tree says what it needs, such as "Invite volunteers first". A tool left out of a patch on purpose, such as the yearly hunt in the second one, says why.
 
