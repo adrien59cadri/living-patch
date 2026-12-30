@@ -27,9 +27,9 @@ The reviewer sets the priority. When a map is finished, the tasks of the next on
 
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
-| 131 | [Build the worn-out field](#131-build-the-worn-out-field) | Data, then game | Medium | 1 | Open |
-| 103 | [Show the river maps in the app](#103-show-the-river-maps-in-the-app) | App | Medium | 1 | Open |
-| 132 | [What is finished on each map](#132-what-is-finished-on-each-map) | App | Small | 1 | After 103 |
+| 143 | [Always a plant on offer](#143-always-a-plant-on-offer) | Rules | Small | 1 | Open |
+| 131 | [Build the worn-out field](#131-build-the-worn-out-field) | Data, then game | Medium | 1 | After 143 |
+| 132 | [What is finished on each map](#132-what-is-finished-on-each-map) | App | Small | 1 | Open |
 | 82 | [The Meadow grows into a wood](#82-the-meadow-grows-into-a-wood) | Game | Large | 2 | Open |
 | 83 | [Species that move to a neighbor, with a limit](#83-species-that-move-to-a-neighbor-with-a-limit) | Script, then game | Medium | 2 | After 82 |
 | 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | 2 | Open |
@@ -48,7 +48,7 @@ The reviewer sets the priority. When a map is finished, the tasks of the next on
 | 61 | [Tidy the documents](#61-tidy-the-documents) | Docs | Small | 2 | Open |
 | 133 | [River maps for France and the coast](#133-river-maps-for-france-and-the-coast) | App | Medium | 2 | After 132 |
 | 137 | [What a small team and a funded team can do](#137-what-a-small-team-and-a-funded-team-can-do) | Research | Small | 2 | Open |
-| 91 | [Native plants smother the weeds](#91-native-plants-smother-the-weeds) | Research, then rules | Medium | 2 | Open |
+| 91 | [Native plants smother the weeds](#91-native-plants-smother-the-weeds) | Rules, then game | Medium | 2 | Open |
 | 138 | [Show the tree by chapter](#138-show-the-tree-by-chapter) | App | Small | 2 | Open |
 | 139 | [Known, accessible, paid](#139-known-accessible-paid) | Rules | Medium | 2 | After 91 |
 | 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 2 | After 88 |
@@ -437,11 +437,11 @@ Build what the [trial](simulation-audit.md#places-that-need-a-neighbor) supports
    - **It can fail.** Many weed seeds can overwhelm it, and garlic mustard that survives in the shade still seeds well [K229]
    - Not found: a study that names a number of plants. Pages with figures for buckthorn and knotweed could not be opened, so none are used
    - **So the set is by layer**: plants that shade (trees, shrubs) and plants that cover the ground (herbs, grasses, sedges, ferns). In a wood both are needed, in open land the ground layer alone. How many is a game number, and the text says so
-2. **Then try the set** with `npm run audit:known`. It should not start before chapter 3 in most deals, and a player without care should not reach it
+2. **Try the set. Done:** 6 kinds that shade and 8 on the ground in woods and on banks, 12 on the ground in fields, ponds and marshes, from chapter 3 on ([results](simulation-audit.md#which-set-of-plants))
 3. **Then build it** behind a new rules version. Weeds shrink a step a turn while the plants hold. Chapter 4 accepts either the trained group or ground that holds. Join it with the Beaver pond's own rule in `stepBack.ts`, so that there is one rule, not two
 4. **Show it**: a bar "Native cover" with the number needed, and one sentence when it starts and when it is lost
 
-**Done when** the three steps are merged, one pull request each, older games play back the same, and the design and How to play say it.
+**Done when** steps 3 and 4 are merged, one pull request each, older games play back the same, and the design and How to play say it.
 
 ## 93. Chapter 5, for the whole map
 
@@ -575,18 +575,6 @@ In `docs/sheets/france-coasts.md`, as the sheets of [Mont-Saint-Michel](sheets/f
 
 In `docs/sheets/france-coasts.md`, as the sheets of [Mont-Saint-Michel](sheets/france-coasts.md): how the mud is handled, what came back and what did not. Seals or not.
 
-## 103. Show the river maps in the app
-
-**Goal.** Step 1 of [the plan](campaign-map.md#delivery-smallest-first): two [river maps](maps.md#one-map-one-watershed), Pennypack Creek and the Delaware, in place of one map for Pennsylvania.
-
-- A region keeps its species guide. A map is a list of places in a region, with its river and an id of its own
-- Tinicum Marsh and the ideas along the Delaware go to its map. Each place of the Pennypack stands by its creek, the mouth last
-- The line from Lower Pennypack to Tinicum stays a real link: show it as the way out to the next map
-- Saved games, opened places, achievements and links stay as they are. A test proves it with a save from before
-- France and all other maps stay as they are for now ([133](#133-river-maps-for-france-and-the-coast))
-
-**Done when** both maps can be opened from the world on a phone and all checks pass, with pictures of both in the pull request (`npm run picture`).
-
 ## 104. Under the sea: kelp, urchins and otters
 
 **Goal.** The player's idea of a kelp forest at the end of the salmon river. The [roadmap](knowledge/salmon-river.md) has the first sources. Research only.
@@ -687,3 +675,12 @@ Then say which of them, with Tinicum and the mussel river, make the best map of 
 - Then build it behind a new rules version, for the field only. Other places that people changed come later, one task each
 
 **Done when** the trial shows a field that is harder than the Meadow and can still be finished, and the building steps are tasks.
+
+## 143. Always a plant on offer
+
+**Goal.** Found while building the [worn-out field](#131-build-the-worn-out-field): when the land or water changes, `keepChoice` in `landSteps.ts` can swap away the only plant on offer, while a plant that can live there waits in the pile. In 13 of 420 single patches this lasts a turn or two, most often at the Beaver pond. Games with animals that come by themselves do not have it.
+
+- If a plant that can live here is in the pile and none is on offer, one comes in for a card that can't be added, or else for an animal
+- Only from a new rules version on, as in [long games and replay versions](implementation.md#long-games-and-replay-versions). Older games play back the same
+
+**Done when** 60 deals of each place never show the gap for 30 turns, `npm run parity` is clean for older rules, and [task 131](#131-build-the-worn-out-field) passes `plantOnOffer.test.ts` without a change to that test.

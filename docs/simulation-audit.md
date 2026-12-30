@@ -256,4 +256,17 @@ A careful simple player **without the trained group**:
 - **Today's trained group does not keep a patch cleaner** than pulling by hand, for this player: 15 to 20 turns with weeds either way. It saves clicks, and chapter 4 asks for it by name. That is why no game without it ends chapter 4
 - **The nursery is not needed.** Without it, every place ends chapter 4 at the same turn or one later
 
+### Which set of plants?
+
+Sources point to shade and ground cover, not to a number of kinds ([task 91](tasks.md#91-native-plants-smother-the-weeds)). So the same test with layers, only from chapter 3 on. Trees, shrubs and vines shade; all other plants cover the ground.
+
+| Set of thriving kinds | Holds ten clean turns after chapter 3, of 24 deals |
+|---|---|
+| 4 that shade, 6 on the ground | All, in all seven places |
+| **6 that shade, 8 on the ground** | All in six places, 16 in the Meadow |
+| 8 that shade, 10 on the ground | All in the three woods and creeks of the Pennypack. 0 in the Meadow, 2 in Tinicum, 13 at the Beaver pond, 22 at the mouth |
+| **12 on the ground** | All, in all seven places |
+
+**Proposal: 6 that shade and 8 on the ground in woods and on banks, 12 on the ground in fields, ponds and marshes.** It starts between turn 20 and 32, so weeds matter first: 7 to 12 turns with weeds, against 15 to 19 by hand only. **The start in chapter 3 is needed.** Without it, 6 ground plants keep Tinicum free of weeds from turn 2, even with random cards.
+
 **Limits.** The number of kinds is a game number, not from a source. What was read since points to shade and ground cover, not to a number of kinds ([task 91](tasks.md#91-native-plants-smother-the-weeds)). A person may forget a weed that the simple player always pulls.
