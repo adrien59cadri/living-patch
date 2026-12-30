@@ -5,11 +5,13 @@ import { basePack } from '../../src/test/realData';
 import type { Board, GameState, Move } from '../../src/lib/board';
 import { wildGameIn } from '../../src/lib/decks';
 import { play, startGame } from '../../src/lib/game';
-import { countOf, damBuilders, hasGround, isOver, mostOf } from '../../src/lib/ground';
+import { countOf, damBuilders, isOver, mostOf } from '../../src/lib/ground';
 import { setWater } from '../../src/lib/landSteps';
 import { BEAVERS_DAM, MOW_PART_COST, ROOM, THRIVING_AT } from '../../src/lib/numbers';
 import { canDo } from '../../src/lib/prices';
 import { MARSH, POND } from '../../src/lib/water';
+import { closeSlots, mow, waterLifeCount } from './dryCreekModel';
+import type { Slot } from './dryCreekModel';
 
 const TREES = ['plant_black-willow', 'plant_silver-maple', 'plant_river-birch'];
 const BEAVER = 'mammal_beaver';
@@ -22,7 +24,6 @@ const { decks, species, symbiosis } = buildIndexes([basePack]);
 const deck = decks.find(d => d.id === 'beaver_pond')!;
 type Way = 'mow and plant' | 'mow only' | 'plant only' | 'no fence or hunt';
 const ways: Way[] = ['mow and plant', 'mow only', 'plant only', 'no fence or hunt'];
-type Slot = { progress: number; until: number; tree?: string };
 
 function boardFor(seed: string): Board {
   const b = wildGameIn(deck, species, symbiosis, `${seed}~broken_dam`)!;
@@ -50,8 +51,6 @@ function run(board: Board, way: Way, mowings: number, closeAfter: number) {
   let maxWater = 0, maxWaterLife = 0, maxQuiet = 0, maxEligibleQuiet = 0;
   let eligible = false;
   let mowed = 0, planted = 0, fenced = 0, crews = 0;
-  const waterKinds = new Set([...board.start, ...board.deck, ...(board.comers ?? [])].filter(id =>
-    !hasGround(board, { water: 0 }, id)));
   const act = (move: Move) => {
     assert(canDo(board, state, move), JSON.stringify({ seed: board.seed, way, turn: state.turn, move }));
     const next = play(board, state, move);
@@ -81,12 +80,7 @@ function run(board: Board, way: Way, mowings: number, closeAfter: number) {
       const tree = way !== 'mow only' && open && state.row.find(id => TREES.includes(id) && canDo(board, state, { type: 'add', id }));
       if (tree && open) { act({ type: 'add', id: tree }); open.tree = tree; planted++; continue; }
       if (way !== 'plant only' && state.effort >= MOW_PART_COST && slots.some(s => !s.tree && s.progress < 4)) {
-        let amount = 12 / mowings;
-        for (const slot of slots.filter(s => !s.tree && s.progress < 4)) {
-          const part = Math.min(amount, 4 - slot.progress);
-          slot.progress += part; slot.until = state.turn + closeAfter; amount -= part;
-          if (!amount) break;
-        }
+        mow(slots, mowings, state.turn, closeAfter);
         state = { ...state, effort: state.effort - MOW_PART_COST };
         mowed++;
         continue;
@@ -109,10 +103,7 @@ function run(board: Board, way: Way, mowings: number, closeAfter: number) {
     const before = state;
     act({ type: 'end' });
     if (isOver(state)) state = { ...state, long: { ...state.long!, isDone: false } };
-    for (const slot of slots) {
-      if (slot.tree && !state.patch.includes(slot.tree)) { delete slot.tree; slot.until = state.turn + closeAfter; }
-      if (!slot.tree && slot.until <= state.turn) slot.progress = 0;
-    }
+    closeSlots(slots, state.patch, state.turn, closeAfter);
     if ((state.long?.chapter === 1 && slots.every(slot => slot.progress === 4))
       || (state.long?.chapter === 2 && firstTrees)) {
       state = { ...state, long: { ...state.long, isDone: true } };
@@ -128,7 +119,7 @@ function run(board: Board, way: Way, mowings: number, closeAfter: number) {
     }
     const spread = Object.entries(state.cover).some(([id, n]) => n > (before.cover[id] ?? 0));
     quiet = state.lost.length === before.lost.length && !spread ? quiet + 1 : 0;
-    const waterLife = state.patch.filter(id => waterKinds.has(id)).length;
+    const waterLife = waterLifeCount(board, state);
     maxWater = Math.max(maxWater, state.water!);
     maxWaterLife = Math.max(maxWaterLife, waterLife);
     maxQuiet = Math.max(maxQuiet, quiet);
