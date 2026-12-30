@@ -521,7 +521,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     setting, speciesById: byId, needs, eats, hunters, start, comers, hasNeighbors: nextDoor.length > 0 && comers.length > 0, deck, pondLife, wetLife, spareBank,
     pestEaters: coming.flatMap(i => (i.pest ? [i.pest.eatenBy] : [])), skipsWater: isBehindDam || isField || isShady || isHedged || land === 'marsh',
     hasGrazer: !!grazer,
-    situation, laterPlants,
+    situation, laterPlants, version,
     isBest: id => (isBehindDam ? atHomeAt(byId.get(id)!, POND, true) : atHome(id)),
     isRare: id => isThreatened(byId.get(id)!),
     pillarsAmong: ids => pillarsOf({ links, speciesById: byId }, ids).size,

@@ -78,4 +78,12 @@ describe('other ways a long game can begin', () => {
     // The oak does not count
     expect(goalsNow(lawn, { ...bare, patch: [...bare.patch, 'plant_little-bluestem'] })[0].progress).toMatch(/^1 of/);
   });
+
+  it('updates the broken dam job only for the new rules', () => {
+    const [, deck, start] = starts.find(([, , s]) => s.goal === 'settle_water')!;
+    const old = longGameIn(deck, species, symbiosis, `a~${start.id}`, 26)!;
+    const current = longGameIn(deck, species, symbiosis, `a~${start.id}`, 27)!;
+    expect(old.chapters![0].job).toBe(start.job);
+    expect(current.chapters![0].job).toBe('Bring back the beavers and the water.');
+  });
 });

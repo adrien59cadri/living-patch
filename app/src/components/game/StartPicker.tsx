@@ -1,4 +1,5 @@
 import type { Start } from '../../types';
+import { startJob } from '../../lib/chapters';
 
 interface Props {
   starts: Start[];
@@ -25,7 +26,7 @@ export function StartPicker({ starts, picked, onPick }: Props) {
               {isPicked && start && (
                 <div className="space-y-1 px-3 pb-3">
                   <p>{start.about} <a href={start.source} target="_blank" rel="noopener noreferrer" className="underline">Source ↗</a></p>
-                  <p><strong>Your job:</strong> {start.job}</p>
+                  <p><strong>Your job:</strong> {startJob(start)}</p>
                 </div>
               )}
             </div>

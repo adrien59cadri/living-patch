@@ -5,11 +5,12 @@ import { damBuilders, isThreatened, isWet, likesWetGround } from './ground';
 import { floorPlants } from './landSteps';
 import { BEAVERS_DAM, HEDGE_KINDS, KEYSTONE_LINKS, LIVING_BANK, PILLAR_LINKS, THRIVING_AT } from './numbers';
 import { isThriving, pillarsOf } from './score';
+import { LAND_GOALS_RULES, LONG_RULES } from './rules';
 import { bankOf, hedgeOf, setbackOf } from './trouble';
 import type { Board, GameState, Need } from './board';
 import { belongsIn, onlyIn, settingById } from './settings';
 import type { Setting } from './settings';
-import { MEADOW, WET_HABITATS } from './water';
+import { fitAt, MARSH, MEADOW, WET_HABITATS } from './water';
 
 /**
  * The chapters of a long game: each is a different job, with goals to meet, and opens up new species and
@@ -35,6 +36,7 @@ export type ChapterGoal =
   /** Turns without an invader */
   | { kind: 'clear'; turns: number }
   | { kind: 'settle_water' }
+  | { kind: 'kept_pond'; count: number }
   | { kind: 'open'; turns: number }
   /** A herd no bigger than this */
   | { kind: 'few_deer'; most: number }
@@ -87,6 +89,10 @@ const LIT_TURNS = 10;
 const FIRST_OPEN_TURNS = 4;
 const FEW_DEER = 2;
 const GRASSLAND = 10;
+const POND_WATER_LIFE = 4;
+const LATE_OPEN_TURNS = 3;
+export const POND_GOAL_LOSS = 'The pond has lost its marsh water and cannot meet its goal. Repair the dam and feed the beavers to bring the water back.';
+export const FIELD_GOAL_LOSS = 'The field has lost its open ground to thicket and cannot meet its goal. Mow it back open.';
 const FIRST_FLOOR = 8;
 const SECOND_FLOOR = 16;
 const PILLARS = 25;
@@ -137,12 +143,16 @@ interface Dealt {
   situation?: Start;
   /** Plants on top of the cards, for the third chapter */
   laterPlants: string[];
+  version: number;
   /** Has all the room it wants on this land as it is at the start */
   isBest: (id: string) => boolean;
   isRare: (id: string) => boolean;
   /** How many pillars a patch of all these would have */
   pillarsAmong: (ids: string[]) => number;
 }
+
+export const startJob = (start: Start, version = LONG_RULES) =>
+  start.goal === 'settle_water' && version >= LAND_GOALS_RULES ? 'Bring back the beavers and the water.' : start.job;
 
 /** Splits what was dealt over the chapters. An animal never comes before the only things it can live on. */
 export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[]; waterLife: string[]; topHunters: string[] } {
@@ -223,7 +233,7 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
   const orElse = (goal: ChapterGoal, other: ChapterGoal): ChapterGoal => (situation?.goal === goal.kind ? other : goal);
   const animalGoal: ChapterGoal = { kind: 'animals', count: upTo(dealt.hasNeighbors ? FIRST_ANIMALS_WITH_NEIGHBORS : FIRST_ANIMALS, animals.length) };
   const takeRoot: Chapter = situation ? {
-    name: situation.name, icon: situation.icon, job: situation.job,
+    name: situation.name, icon: situation.icon, job: startJob(situation, dealt.version),
     goals: [ownGoal(situation.goal), animalGoal, { kind: 'calm', turns: FIRST_CALM }],
     brings: [], opens: [],
   } : isWood ? {
@@ -285,7 +295,9 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
     : skipsWater
     ? {
       name: 'Bring back the hunters', icon: '🦉',
-      job: setting.id === 'beaver_pond' ? 'Hunters at the top need a rich patch below them. Settle how much water there will be.' : 'Hunters at the top need a rich patch below them. Keep invaders out of the marsh.',
+      job: setting.id === 'beaver_pond'
+        ? `Hunters at the top need a rich patch below them. ${dealt.version >= LAND_GOALS_RULES ? 'Keep the pond and its beavers.' : 'Settle how much water there will be.'}`
+        : 'Hunters at the top need a rich patch below them. Keep invaders out of the marsh.',
       goals: [hunterGoal, setting.id === 'beaver_pond' ? orElse({ kind: 'settle_water' }, { kind: 'clear', turns: CLEAR_TURNS }) : { kind: 'clear', turns: CLEAR_TURNS }, { kind: 'calm', turns: SECOND_CALM }],
       brings: [...atTheTop, ...heldPlants], opens: ['a yearly hunt', 'trained volunteers'],
     }
@@ -307,6 +319,16 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
     goals: [{ kind: 'looked_after' }, { kind: 'hands_off', turns: HANDS_OFF }, { kind: 'still_here' }],
     brings: [], opens: [],
   };
+  if (dealt.version >= LAND_GOALS_RULES) {
+    const later = [...new Set([...all, ...dealt.laterPlants])];
+    const goals: ChapterGoal[] = setting.id === 'old_field'
+      ? [{ kind: 'open', turns: LATE_OPEN_TURNS }, { kind: 'grassland', count: upTo(GRASSLAND, later.filter(isGrassland).length) }]
+      : setting.id === 'beaver_pond'
+        ? [{ kind: 'kept_pond', count: upTo(POND_WATER_LIFE, later.filter(id => fitAt(speciesById.get(id)!, MEADOW) === 'none').length) }]
+        : [];
+    whole.goals.push(...goals);
+    letGo.goals.push(...goals);
+  }
   const chapters = [takeRoot, second, whole, letGo, open];
   if (!dealt.hasGrazer) for (const chapter of chapters) {
     chapter.opens = chapter.opens.filter(action => action !== 'a yearly hunt' && action !== 'a deer fence');
@@ -401,8 +423,18 @@ export function goalsNow(board: Board, state: GameState): Progress[] {
       case 'lit': return count(`${goal.turns} turns with light on the floor`, state.turn - Math.max(long.lastShade ?? 0, long.began ?? 0), goal.turns, 'Kill or cut a tree. Starts again when the woods fall back into deep shade.');
       case 'settle_water': {
         const beavers = damBuilders(board, state);
-        const met = state.water === MEADOW || beavers >= BEAVERS_DAM;
-        return { met, text: `${BEAVERS_DAM} beavers keep the dam, or it becomes a meadow`, progress: met ? 'Done' : `${beavers} beaver${beavers === 1 ? '' : 's'}`, help: 'Feed your beavers well and they look after the pond. Or let the water out a step at a time.' };
+        const old = (board.rules ?? 0) < LAND_GOALS_RULES;
+        const met = (old && state.water === MEADOW) || beavers >= BEAVERS_DAM;
+        return { met, text: `${BEAVERS_DAM} beavers keep the dam${old ? ', or it becomes a meadow' : ''}`, progress: met ? 'Done' : `${beavers} beaver${beavers === 1 ? '' : 's'}`, help: `Feed your beavers well and they look after the pond.${old ? ' Or let the water out a step at a time.' : ''}` };
+      }
+      case 'kept_pond': {
+        const beavers = damBuilders(board, state);
+        const wet = (state.water ?? MEADOW) >= MARSH;
+        const kinds = state.patch.filter(id => fitAt(board.speciesById.get(id)!, MEADOW) === 'none').length;
+        return { met: beavers >= BEAVERS_DAM && wet && kinds >= goal.count,
+          text: `Keep the pond and ${goal.count} kinds that need water`,
+          progress: `${Math.min(beavers, BEAVERS_DAM)} of ${BEAVERS_DAM} beavers · ${wet ? 'water kept' : 'too dry'} · ${Math.min(kinds, goal.count)} of ${goal.count} water kinds`,
+          help: 'Feed the beavers, repair the dam and let the water rise to marsh or pond. Keep species that cannot live without the water.' };
       }
     }
   });
@@ -425,6 +457,7 @@ export function helpsGoal(board: Board, state: GameState, id: string): boolean {
       case 'gravel': return !!species.clean_gravel;
       case 'rare': return isThreatened(species);
       case 'settle_water': return !!species.builds_dams;
+      case 'kept_pond': return !!species.builds_dams || fitAt(species, MEADOW) === 'none';
       case 'open': return !!species.eats_seedlings;
       case 'grassland': return !board.needs.has(id) && isOpenLife(species);
       case 'floor': return isFloorPlant(species);

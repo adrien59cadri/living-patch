@@ -93,7 +93,7 @@ export default function HowToPlayPage() {
             and a harder one. Species you lose can come back.
           </p>
           <p>
-            <strong>It has chapters.</strong> Each is a different job with three goals, listed under the score. When all three are met at the end of a turn, the chapter is complete and
+            <strong>It has chapters.</strong> Each is a different job with goals listed under the score. When all are met at the end of a turn, the chapter is complete and
             the next one opens up new species and things to do.
           </p>
           <List>
@@ -103,6 +103,7 @@ export default function HowToPlayPage() {
             <li><strong>Chapter 4, Let it go:</strong> set up what works without you, then only end turns, {HANDS_OFF} in a row. Train volunteers to handle weeds, or let enough native plants smother them. Where there is a herd, arrange a yearly hunt or put up a deer fence too. At least {Math.round(STILL_HERE * 100)}% as many species have to be here as when the chapter began.</li>
             <li><strong>After that</strong> the place is finished: it gets a ✓ on the map and keeps it, whatever is lost later. The land is yours to shape.</li>
           </List>
+          <p>In new games, chapters 3 and 4 of a beaver pond need four beavers, at least marsh water, and four kinds that depend on water. Old fields need three turns without thicket and ten kinds of grasses or wildflowers. If the pond dries or the field closes in, the turn's news tells you how to bring it back. Smaller decks ask for fewer kinds. These numbers are game choices.</p>
           <p>
             From chapter 2 on you can dig a pond for {CHAPTER_POND_COST} effort where the ground allows it, arrange a yearly hunt, and train your volunteers for {CREW_COST} effort: they then pull out one invasive plant a turn, once it has been here for a turn.
             From chapter 3 on a deer fence ({DEER_FENCE_COST}) keeps deer out for good, and a plant nursery ({NURSERY_COST}) adds {NURSERY_GROWS} a turn to the plant you have the fewest of, or to one you pick on the volunteers tile. Picking costs nothing, but it counts as doing something, so quiet turns start again.

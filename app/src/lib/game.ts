@@ -11,13 +11,13 @@ import type { Setback } from './setbacks';
 import type { EventId } from '../../../pack-tools/lib/campaign-events';
 import { arrive, gather, settle } from './arrivals';
 import type { Board, GameState, Move } from './board';
-import { goalsNow } from './chapters';
+import { FIELD_GOAL_LOSS, POND_GOAL_LOSS, goalsNow } from './chapters';
 import { playEvent } from './events';
 import { countOf, damBuilders, groundNote, isLasting, isMixed, isOver, isPlant, isWet, listNames, mostOf, nameOf } from './ground';
 import { DAPPLED, GIRDLED_FALLS_AFTER, OPEN, THICKET, TREES_CUT, isWoody } from './land';
 import { CULL_SIZE, biteOf, eatenNext, growHerd, isWalled } from './herd';
 import { attackedNext, diesNext, spreadInvaders } from './invaders';
-import { PLANT_RULES, WOOD_RULES } from './rules';
+import { LAND_GOALS_RULES, PLANT_RULES, WOOD_RULES } from './rules';
 import { coverNews } from './smother';
 import { hurtByMowing, landTurn, setStep, setWater, treeToCut, waterNews } from './landSteps';
 import { canLive, nearbyOf, removeFrom, risksOf, unmetNeeds } from './needs';
@@ -37,7 +37,7 @@ import { advanceColony, initialSettlement, tend } from './settlement';
 import { growsFor } from './slow';
 import { afterCare, payment } from './stepBack';
 import { driveOut, forecastWater, hasLivingBank, isExposed, isHeldByPlants, mostUsedPlant, plantsAtRisk, setbackOf } from './trouble';
-import { POND, afterBreak } from './water';
+import { MARSH, POND, afterBreak } from './water';
 import { initialStore, prepareDam, profiles, work } from './waterBudget';
 
 /** And no more than this many trees and shrubs are on offer at once, while there is something else */
@@ -512,6 +512,14 @@ function longTurn(board: Board, before: GameState, after: GameState): GameState 
     }
   }
   next.news = [...next.news, ...coverNews(board, before, next)];
+  if ((board.rules ?? 0) >= LAND_GOALS_RULES && (long.chapter === 3 || long.chapter === 4)) {
+    if (board.setting.id === 'beaver_pond' && before.water !== undefined && before.water >= MARSH && next.water !== undefined && next.water < MARSH) {
+      next.news.push(POND_GOAL_LOSS);
+    }
+    if (board.setting.id === 'old_field' && before.woody !== undefined && before.woody < THICKET && next.woody !== undefined && next.woody >= THICKET) {
+      next.news.push(FIELD_GOAL_LOSS);
+    }
+  }
   if (Object.keys(next.cover).length > 0) long.lastInvader = next.turn;
   if ((next.woody ?? 0) >= THICKET) long.lastThicket = next.turn;
   if (next.light !== undefined && next.light < DAPPLED) long.lastShade = next.turn;

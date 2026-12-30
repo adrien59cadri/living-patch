@@ -2,14 +2,16 @@ import { describe, expect, it } from 'vitest';
 import { buildIndexes } from '../../data';
 import { basePack, francePack } from '../../test/realData';
 import { HANDS_OFF, goalsNow } from '../chapters';
-import { GAPS, OPEN } from '../land';
+import { GAPS, OPEN, THICKET, YOUNG_WOODS, isOpenLife } from '../land';
 import { longGameIn, wildGameIn } from '../decks';
 import { play, replay, startGame } from '../game';
 import { countOf, hasGround, isAtHome, isOver, isWet } from '../ground';
 import { eatenNext } from '../herd';
+import { headlinesOf } from '../headlines';
 import { unmetNeeds } from '../needs';
 import { CREW_COST, NEW_WISH_COST, NURSERY_GROWS } from '../numbers';
 import { canDo, priceOf } from '../prices';
+import { MARSH, MEADOW, POND, WET_MEADOW, fitAt } from '../water';
 import type { Board, GameState, Move } from '../board';
 import type { Deck } from '../../types';
 
@@ -30,7 +32,7 @@ function everythingIn(board: Board, state: GameState): GameState {
   // And in an overgrown field the shrubs were mown
   if (state.woody) state = { ...state, woody: OPEN };
   const patch = [...new Set([...board.start, ...state.patch])];
-  const pile = [...state.row, ...state.deck];
+  const pile = [...new Set([...state.row, ...state.deck, ...(board.comers ?? [])])];
   for (let grew = true; grew;) {
     const more = pile.filter(id => !patch.includes(id) && hasGround(board, state, id) && unmetNeeds(board, patch, id).length === 0);
     patch.push(...more);
@@ -49,7 +51,9 @@ describe('chapters with goals', () => {
     let state = startGame(calm);
     for (const chapter of [1, 2, 3, 4]) {
       expect(state.long!.chapter).toBe(chapter);
-      expect(goalsNow(calm, state)).toHaveLength(3);
+      const lateGoals = chapter >= 3 && (calm.rules ?? 0) >= 27
+        ? calm.setting.id === 'old_field' ? 2 : calm.setting.id === 'beaver_pond' ? 1 : 0 : 0;
+      expect(goalsNow(calm, state)).toHaveLength(3 + lateGoals);
       expect(goalsNow(calm, state).every(g => g.met)).toBe(false);
       let full = everythingIn(calm, state);
       if (canDo(calm, full, { type: 'pond' })) full = everythingIn(calm, play(calm, full, { type: 'pond' }));
@@ -124,6 +128,130 @@ describe('chapters with goals', () => {
     expect(grown(play(board, few, { type: 'nursery' }))).toBe(grown(few) + NURSERY_GROWS);
   });
 
+});
+
+describe('finishing changing land as itself', () => {
+  it('updates the pond chapter job only under the new rules', () => {
+    const deck = decks.find(d => d.id === 'beaver_pond')!;
+    const old = longGameIn(deck, species, symbiosis, 'long-a', 26)!;
+    const current = longGameIn(deck, species, symbiosis, 'long-a', 27)!;
+    expect(old.chapters![1].job).toContain('Settle how much water there will be.');
+    expect(current.chapters![1].job).toContain('Keep the pond and its beavers.');
+  });
+
+  it('reports the loss and recovery when the pond falls below marsh', () => {
+    const deck = decks.find(d => d.id === 'beaver_pond')!;
+    const message = 'The pond has lost its marsh water and cannot meet its goal. Repair the dam and feed the beavers to bring the water back.';
+    for (const make of [longGameIn, wildGameIn]) for (const rules of [26, 27]) for (const chapter of [2, 3, 4, 5]) {
+      const board = { ...make(deck, species, symbiosis, 'long-a', rules)!, invaders: [] };
+      const start = startGame(board);
+      const before = { ...start, water: MARSH, store: { ...start.store!, stored: MARSH, target: 0 },
+        long: { ...start.long!, chapter, strikes: 999 } };
+      const after = play(board, before, end);
+      expect(after.water).toBeLessThan(MARSH);
+      expect(after.news.includes(message)).toBe(rules === 27 && (chapter === 3 || chapter === 4));
+      expect(headlinesOf(board, before, after).some(h => h.text === message)).toBe(rules === 27 && (chapter === 3 || chapter === 4));
+      expect(play(board, after, end).news).not.toContain(message);
+    }
+  });
+
+  it('reports the loss and recovery when a field becomes thicket', () => {
+    const message = 'The field has lost its open ground to thicket and cannot meet its goal. Mow it back open.';
+    for (const id of ['meadow', 'worn_field']) for (const make of [longGameIn, wildGameIn]) {
+      const deck = decks.find(d => d.id === id)!;
+      for (const rules of [26, 27]) for (const chapter of [2, 3, 4, 5]) {
+        const board = { ...make(deck, species, symbiosis, 'long-a', rules)!, invaders: [] };
+        const start = startGame(board);
+        const before = { ...start, woody: 1, turn: 3, long: { ...start.long!, chapter, strikes: 999 } };
+        const after = play(board, before, end);
+        expect(after.woody).toBe(THICKET);
+        expect(after.news.includes(message)).toBe(rules === 27 && (chapter === 3 || chapter === 4));
+        expect(headlinesOf(board, before, after).some(h => h.text === message)).toBe(rules === 27 && (chapter === 3 || chapter === 4));
+        expect(play(board, after, end).news).not.toContain(message);
+      }
+    }
+  });
+
+  it('reduces the late species goals for a smaller deal', () => {
+    const data = buildIndexes([basePack]);
+    const byId = new Map(data.species.map(s => [s.id, s]));
+    for (const [id, limit, expected] of [['beaver_pond', 6, 0], ['meadow', 8, 1]] as const) {
+      const original = data.decks.find(d => d.id === id)!;
+      const matches = original.species.filter(key => id === 'meadow'
+        ? isOpenLife(byId.get(key)!) : fitAt(byId.get(key)!, MEADOW) === 'none');
+      const keep = new Set(matches.slice(0, limit));
+      const deck = { ...original, neighbors: [], species: original.species.filter(key => !matches.includes(key) || keep.has(key)) };
+      const board = longGameIn(deck, data.species, data.symbiosis, 'long-a', 27)!;
+      for (const chapter of [3, 4]) {
+        expect(board.chapters![chapter - 1].goals.at(-1)).toEqual({
+          kind: id === 'meadow' ? 'grassland' : 'kept_pond', count: expected,
+        });
+      }
+    }
+  });
+
+  for (const make of [longGameIn, wildGameIn]) {
+    it(`keeps fields open in ${make.name}, without changing older goals`, () => {
+      for (const id of ['meadow', 'worn_field']) {
+        const deck = decks.find(d => d.id === id)!;
+        const board = make(deck, species, symbiosis, 'long-a', 27)!;
+        for (const rules of [24, 25, 26]) {
+          const old = make(deck, species, symbiosis, 'long-a', rules)!;
+          expect(old.chapters![2].goals).toHaveLength(3);
+          expect(old.chapters![3].goals).toHaveLength(3);
+        }
+        for (const chapter of [3, 4]) {
+          const start = startGame(board);
+          const ready = everythingIn(board, { ...start, long: { ...start.long!, chapter, began: 0 } });
+          const goals = (state: GameState) => goalsNow(board, state).slice(-2);
+          expect(board.chapters![chapter - 1].goals.slice(-2)).toEqual([
+            { kind: 'open', turns: 3 }, { kind: 'grassland', count: 10 },
+          ]);
+          expect(goals(ready).every(g => g.met)).toBe(true);
+          if (chapter === 4) expect(isOver(play({ ...board, invaders: [] }, ready, end))).toBe(true);
+          for (const woody of [THICKET, YOUNG_WOODS]) {
+            const closed = { ...ready, woody, long: { ...ready.long!, lastThicket: ready.turn } };
+            expect(goals(closed)[0].met).toBe(false);
+            expect(isOver(play({ ...board, invaders: [] }, closed, end))).toBe(false);
+          }
+          expect(goals({ ...ready, patch: ready.patch.filter(id => !isOpenLife(board.speciesById.get(id)!)) })[1].met).toBe(false);
+        }
+      }
+    });
+
+    it(`requires beavers, wet ground and water-dependent species in ${make.name}`, () => {
+      const deck = decks.find(d => d.id === 'beaver_pond')!;
+      const board = make(deck, species, symbiosis, 'long-a', 27)!;
+      for (const rules of [24, 25, 26]) {
+        const old = make(deck, species, symbiosis, 'long-a', rules)!;
+        const state = { ...startGame(old), water: MEADOW, long: { ...startGame(old).long!, chapter: 2 } };
+        expect(goalsNow(old, state).find(g => g.text.includes('beavers keep'))?.met).toBe(true);
+        expect(old.chapters![2].goals).toHaveLength(3);
+        expect(old.chapters![3].goals).toHaveLength(3);
+      }
+      const state = startGame(board);
+      const drained = { ...state, water: MEADOW, long: { ...state.long!, chapter: 2 } };
+      expect(goalsNow(board, drained).find(g => g.text.includes('beavers keep'))?.met).toBe(false);
+      for (const chapter of [3, 4]) {
+        const ready = everythingIn(board, { ...state, long: { ...state.long!, chapter, began: 0 } });
+        const beaver = ready.patch.find(id => board.speciesById.get(id)!.builds_dams)!;
+        const waterLife = ready.patch.filter(id => fitAt(board.speciesById.get(id)!, MEADOW) === 'none');
+        expect(board.chapters![chapter - 1].goals.at(-1)).toEqual({ kind: 'kept_pond', count: 4 });
+        expect(waterLife.length).toBeGreaterThanOrEqual(4);
+        const goal = (s: GameState) => goalsNow(board, s).at(-1)!;
+        expect(goal({ ...ready, water: POND }).met).toBe(true);
+        expect(goal({ ...ready, water: MARSH }).met).toBe(true);
+        if (chapter === 4) expect(isOver(play({ ...board, invaders: [] }, ready, end))).toBe(true);
+        for (const water of [MEADOW, WET_MEADOW]) {
+          expect(goal({ ...ready, water }).met).toBe(false);
+        }
+        const drained = { ...ready, water: MEADOW, store: { ...ready.store!, stored: 0 }, count: { ...ready.count, [beaver]: 0 } };
+        expect(isOver(play({ ...board, invaders: [] }, drained, end))).toBe(false);
+        expect(goal({ ...ready, count: { ...ready.count, [beaver]: 3 } }).met).toBe(false);
+        expect(goal({ ...ready, patch: ready.patch.filter(id => !waterLife.slice(3).includes(id)) }).met).toBe(false);
+      }
+    });
+  }
 });
 
 describe('trained volunteers', () => {

@@ -20,7 +20,7 @@ export function ChapterGoals({ board, state }: { board: Board; state: GameState 
             <div className="flex items-baseline gap-2">
               <span role="img" aria-label={goal.met ? 'Met' : 'Not met yet'} className={goal.met ? 'text-emerald-700' : 'text-stone-500'}>{goal.met ? '☑' : '☐'}</span>
               <span className={`flex-1 ${goal.met ? 'text-stone-600' : 'font-medium'}`}>{goal.text}</span>
-              <span className="shrink-0 text-xs text-stone-600">{goal.progress}</span>
+              <span className="max-w-[45%] shrink-0 text-right text-xs text-stone-600">{goal.progress}</span>
             </div>
             {open && <p className="pl-6 text-xs text-stone-600">{goal.help}</p>}
           </li>
