@@ -80,6 +80,13 @@ export default function HowToPlayPage() {
       </Part>
 
       <Part id="modes">
+        <p>
+          <Link to="/play/story-map" className="font-semibold text-emerald-700 underline">Campaign</Link> is a story told through the land, one place at a time. Its first creek is playable; the next patch is still being built.{' '}
+          <Link to="/play" className="font-semibold text-emerald-700 underline">Skirmish</Link> is played for its own sake: Today's patch, Practice and the Long game.
+          {' '}The <Link to="/play/world" className="font-semibold text-emerald-700 underline">Archive</Link> is the old world map, where patches help each other. It can still be played, but is no longer developed.
+        </p>
+        <p>In the story campaign, each patch offers its own work. Invite volunteers before weeding, a one-off hunt or mowing; pull a weed before training a crew, and hunt once before a yearly hunt. Techniques you use stay known in later new patches, but volunteers must be invited in each patch.</p>
+        <p>At the first creek, bring the herd down to two, keep weeds out for three turns and grow three kinds that hold the bank. Then keep eight animal kinds for five quiet turns, with no species lost, no weed spreading and the herd at two or fewer. A weed that spreads before a crew pulls it interrupts the run.</p>
         <Mode name="Today's patch" goal={`the most points in ${TURNS} turns.`}>
           <p>
             A new puzzle each day, the same for everyone. Stars show how close you came to the best game the computer found. A wish, such as bringing
@@ -168,7 +175,7 @@ export default function HowToPlayPage() {
         </Mode>
         <details className="space-y-2">
           <summary className="cursor-pointer pt-2 font-semibold text-stone-900">Optional: details of the campaign and the experiments</summary>
-          <p>In the upcoming story campaign, each patch offers its own work. Invite volunteers before weeding, a one-off hunt or mowing; pull a weed before training a crew, and hunt once before a yearly hunt. Techniques you use stay known in later new patches, but volunteers must be invited in each patch.</p>
+          <p>In the story campaign, each patch offers its own work. Invite volunteers before weeding, a one-off hunt or mowing; pull a weed before training a crew, and hunt once before a yearly hunt. Techniques you use stay known in later new patches, but volunteers must be invited in each patch.</p>
           <p>In the optional Valley without us trial, start a new Let them come game at the Beaver pond. After chapter four, Step back over six turns or longer. Leave one group for follow-up. Thriving plants, variety and a planted wet margin resist weeds. After the last payment, keep weeds out for ten turns without pulling any or losing a species. A setback restarts the count.</p>
           <p>On the Pennsylvania map, choose Oyster reef and show the place in development. The tide comes and goes, but the reef stays wet. Lay shell for wild young to settle on. Once shell is down, bringing three young helps after losses but restarts the count without a boat.</p>
           <p>Survey on ten turns with wild young. Lay more shell to keep older oysters and young together. Later, keep the colony alive without deliveries and support hunters with prey. Earn 12 points by keeping oysters alive for three turns without deliveries and finding wild young in two separate surveys during that run. A poor settlement turn brings no wild young. These numbers are game choices.</p>

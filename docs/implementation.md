@@ -82,7 +82,7 @@ The transition to rules 24 retired older games and codes. Any older saves still 
 | Interaction added, removed or changed | Review all affected decks. Preserve previous link definitions and order for saved versions in the dealer. Add a tested versioned data path when first needed. |
 | Display or action discovery | Keep presentation separate from move legality. For example, the map tree hides buttons while `priceOf` still accepts historical moves. |
 
-Rules 31 introduce gradual meadow-plant losses and crowding. The reserved wood ladder remains above `LONG_RULES`; its longer steps must not be enabled for existing saves.
+Rules 31 introduce gradual meadow-plant losses and crowding. Rules 32 allow exact story beat goals and track weed-free and quiet turns only on story boards. The reserved wood ladder remains above `LONG_RULES`; its longer steps must not be enabled for existing saves.
 
 For example, if a link changes strength in version N, hide the current link for versions through N−1 and restore its earlier strength. A version bump alone cannot reconstruct old data.
 
