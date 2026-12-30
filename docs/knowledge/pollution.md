@@ -32,7 +32,7 @@ Evidence grades and methods are in the [source list](sources.md). These studies 
 
 Eastern elliptio mussels in Delaware experiments cleared suspended material from water; filtration varied by season and site [K304, B]. On a Maryland restored oyster reef, nutrient cycling and denitrification were higher than at one nearby unrestored site [K305, A]. Filtering particles is not the same as removing all pollutants: some material is deposited, and oyster-associated nitrogen cycling varies by site [K305]. **Not found:** a demonstrated ability to remove large trash, or a single pollution limit below which every oyster and mussel population will survive and reproduce.
 
-Water quality needs depend on the species and life stage. Laboratory exposures found different chloride and ammonia sensitivities in larvae and juveniles of two freshwater mussels [K307, A]; those species and laboratory conditions do not establish a safe threshold for eastern elliptio. Near New York, eastern oyster survival and wild recruitment varied across sites [K88, A]. Survival of adults alone does not prove a self-replacing reef.
+Water quality needs depend on the species and life stage. Laboratory exposures found different chloride sensitivities in larvae and juveniles of two freshwater mussels; ammonia also affected the larvae [K307, A]. Those species and laboratory conditions do not establish a safe threshold for eastern elliptio. Near New York, eastern oyster survival and wild recruitment varied across sites [K88, A]. Survival of adults alone does not prove a self-replacing reef.
 
 ### Another pressure near Philadelphia: road salt
 
