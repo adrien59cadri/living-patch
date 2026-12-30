@@ -30,7 +30,6 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 170 | [Audit before moving on](#170-audit-before-moving-on) | Audit, text only | Large | 1 | Open |
 | 155 | [A thicket loses its meadow life](#155-a-thicket-loses-its-meadow-life) | Script, then rules | Medium | 1 | Open |
 | 139 | [Known, accessible, paid](#139-known-accessible-paid) | Rules | Medium | 1 | Open |
-| 157 | [Campaign, Skirmish, archive in the menu](#157-campaign-skirmish-archive-in-the-menu) | App | Small | 1 | Open |
 | 158 | [The frame of the campaign](#158-the-frame-of-the-campaign) | App, data | Medium | 1 | Open |
 | 159 | [Campaign patch 1: the creek](#159-campaign-patch-1-the-creek) | Data, rules | Medium | 1 | After 139, 158 and 167 |
 | 167 | [Pressures of each patch](#167-pressures-of-each-patch) | Rules | Small | 1 | Open |
@@ -626,17 +625,6 @@ From the player: volunteers can rise one level in each chapter, and **each level
 **Goal.** [What restoration teams can do](knowledge/restoration-work.md) still lacks a third way to hold a bank, to remove weeds and to let fish pass, and most local prices, permits and upkeep. Look for these, first near Philadelphia. Write "not found" where nothing turns up, and invent no step of the [learning tree](learning-tree.md) meanwhile.
 
 **Done when** each of the three jobs has a third sourced way, or the page says where was looked.
-
-## 157. Campaign, Skirmish, archive in the menu
-
-Show the game as the player sees it now: **Campaign** and **Skirmish** first, and the world map on the side as **Archive**.
-
-- Skirmish holds Today's patch, Long and Practice, with the addresses and saves of today
-- The archive is the world map as it is. It can still be looked at and played, says in one line that it is no longer developed, and is not where a new player is sent
-- No rule and no save changes. "Go on" still opens a world patch that was played last
-- Until the campaign can be played, its row says that it is coming
-
-**Done when** old links and saves open as before, browser tests cover the three choices at 360 px, and the design and How to play use the new names.
 
 ## 158. The frame of the campaign
 

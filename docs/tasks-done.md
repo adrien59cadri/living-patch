@@ -2,6 +2,7 @@
 
 Newest first, each with its pull request. Open ones are in [tasks](tasks.md). Numbers are not used again. `npm run task -- done` adds a line.
 
+- 157 Campaign, Skirmish, archive in the menu ([#346](https://github.com/adrien59cadri/living-patch/pull/346))
 - 156 Say what a finished place is ([#342](https://github.com/adrien59cadri/living-patch/pull/342))
 - 154 Only invaders that stay count ([#340](https://github.com/adrien59cadri/living-patch/pull/340))
 - 150 Map labels at 360 px ([#334](https://github.com/adrien59cadri/living-patch/pull/334))
