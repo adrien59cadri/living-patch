@@ -2,20 +2,21 @@ import { describe, expect, it } from 'vitest';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { longGameIn, puzzleIn, wildGameIn } from '../decks';
-import { play, startGame } from '../game';
+import { lostNext, play, startGame } from '../game';
 import { countOf, isPlant } from '../ground';
+import { nextStep } from '../habitatSteps';
 import { closesNext, hurtByMowing, leftAt } from '../landSteps';
-import { MOW_PLAN_COST } from '../numbers';
+import { MOW_PLAN_COST, THRIVING_AT } from '../numbers';
 import { canDo } from '../prices';
 import type { Board, GameState, Move } from '../board';
-import { CLOSES_EVERY, OPEN, SHADY_WOODS, THICKET, VOLES_HOLD, WOOD_CLOSES_EVERY, YOUNG_WOODS, grownFit, growthFit, ladderOf } from '../land';
-import { LONG_RULES, WOOD_RULES } from '../rules';
+import { CLOSES_EVERY, OPEN, SHADY_WOODS, THICKET, VOLES_HOLD, WOOD_CLOSES_EVERY, YOUNG_WOODS, grownFit, growthFit, isOpenLife, ladderOf } from '../land';
+import { LONG_RULES, THICKET_PLANT_RULES, WOOD_RULES } from '../rules';
 
 const { species, symbiosis, decks, speciesById } = buildIndexes([basePack]);
 const deck = decks.find(d => d.id === 'meadow')!;
 const VOLE = 'mammal_meadow-vole';
 const BLUESTEM = 'plant_little-bluestem';
-const board: Board = { ...longGameIn(deck, species, symbiosis, 'a')!, invaders: [] };
+const board: Board = { ...longGameIn(deck, species, symbiosis, 'a', THICKET_PLANT_RULES - 1)!, invaders: [] };
 const start = startGame(board);
 /** Ends turns without deer or a setback */
 const wait = (state: GameState, turns: number): GameState => {
@@ -80,6 +81,46 @@ describe('the meadow', () => {
     expect(closesNext(board, few)).toBe(CLOSES_EVERY);
     expect(closesNext(board, many)).toBe(2 * CLOSES_EVERY);
     expect(closesNext(board, { ...many, woody: THICKET })).toBe(CLOSES_EVERY);
+  });
+
+  it('lets a crowded native meadow slow, but not stop, closing in', () => {
+    const current = { ...board, rules: THICKET_PLANT_RULES };
+    const plants = [...board.speciesById.values()].filter(sp => isPlant(sp) && isOpenLife(sp) && !sp.status).slice(0, 6);
+    expect(plants).toHaveLength(6);
+    const crowded = { ...start, patch: plants.map(sp => sp.id), count: Object.fromEntries(plants.map(sp => [sp.id, THRIVING_AT])) };
+    expect(closesNext(board, crowded)).toBe(CLOSES_EVERY);
+    expect(closesNext(current, crowded)).toBe(2 * CLOSES_EVERY);
+    expect(closesNext(current, { ...crowded, woody: THICKET })).toBe(CLOSES_EVERY);
+    const sparse = { ...crowded, patch: crowded.patch.filter(id => id !== plants[0].id) };
+    expect(closesNext(current, sparse)).toBe(CLOSES_EVERY);
+  });
+
+  it('warns of one meadow plant at a time, and mowing stops the loss', () => {
+    const plants = [...board.speciesById.values()].filter(sp => isPlant(sp) && isOpenLife(sp) && !sp.status).slice(0, 2);
+    const animal = [...board.speciesById.values()].find(sp => !isPlant(sp) && isOpenLife(sp))!;
+    const current = { ...board, rules: THICKET_PLANT_RULES, needs: new Map() };
+    const patch = [...plants.map(sp => sp.id), animal.id];
+    const state = { ...start, patch, count: Object.fromEntries(patch.map(id => [id, 6])), woody: THICKET,
+      turn: 3 * CLOSES_EVERY - 1, effort: 50, herd: 0, long: { ...start.long!, strikes: 999 } };
+    expect(lostNext(current, state)).toContain(plants[0].id);
+    const after = play(current, state, { type: 'end' });
+    expect(after.woody).toBe(YOUNG_WOODS);
+    expect(after.patch).not.toContain(plants[0].id);
+    expect(after.patch).toContain(plants[1].id);
+    expect(after.patch).toContain(animal.id);
+    expect(nextStep(current, state)!.effects).toContain('No longer fits');
+    expect(nextStep(current, state)!.effects).not.toContain('Would leave');
+    const mown = play(current, state, { type: 'mow_part' });
+    expect(lostNext(current, mown)).not.toContain(plants[0].id);
+    const planned = { ...state, long: { ...state.long, hasMowing: true } };
+    expect(lostNext(current, planned)).not.toContain(plants[0].id);
+    const afterPlan = play(current, planned, { type: 'end' });
+    expect(afterPlan.woody).toBe(THICKET - 1);
+    expect(afterPlan.patch).toContain(plants[0].id);
+
+    const dependent = { ...current, needs: new Map([[animal.id, [{ kind: 'food' as const, phrase: 'eats', providers: [plants[0].id] }]]]) };
+    expect(lostNext(dependent, state)).toContain(animal.id);
+    expect(play(dependent, state, { type: 'end' }).patch).not.toContain(animal.id);
   });
 
   it('can be mown in part without harm, or all at once at a price', () => {

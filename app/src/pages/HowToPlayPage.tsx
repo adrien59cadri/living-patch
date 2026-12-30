@@ -1,5 +1,5 @@
 import { ADDS_A_TURN, GROWS_OTHER, GROWS_SHRUB, GROWS_TREE } from '../lib/slow';
-import { CLOSES_EVERY, CROWNS_CLOSE_AFTER, DAILY_CLOSES_EVERY, GIRDLED_FALLS_AFTER, TREES_CUT, VOLES_HOLD } from '../lib/land';
+import { CLOSES_EVERY, CROWNS_CLOSE_AFTER, DAILY_CLOSES_EVERY, GIRDLED_FALLS_AFTER, MEADOW_CROWD, TREES_CUT, VOLES_HOLD } from '../lib/land';
 import { LEVELS, LEVEL_IDS } from '../lib/level';
 import type { ReactNode } from 'react';
 import { HANDS_OFF, STILL_HERE } from '../lib/chapters';
@@ -118,7 +118,7 @@ export default function HowToPlayPage() {
             <strong>The Beaver pond</strong> starts behind an old dam. In long games, repair the dam or adjust the outlet. The water changes when the turn ends.
           </p>
           <p>
-            <strong>The Meadow</strong> starts open, and shrubs and trees close in a step every {CLOSES_EVERY} turns, or {DAILY_CLOSES_EVERY} in a daily patch. In a thicket the plants of open land have less room, and in young woods they go. {VOLES_HOLD} meadow voles
+            <strong>The Meadow</strong> starts open, and shrubs and trees close in a step every {CLOSES_EVERY} turns, or {DAILY_CLOSES_EVERY} in a daily patch. In new games, {MEADOW_CROWD} thriving native meadow plants slow this to half speed, but cannot stop it. Once a thicket forms, one kind of open-land plant goes each turn; the food web follows. The warning names the next losses, and mowing back stops them. Older games keep their original rules. {VOLES_HOLD} meadow voles
             eat enough seedlings to make it take twice as long. You can mow a third for {MOW_PART_COST} effort, or all of it for {MOW_COST}, which halves the insects and what lives in the grass. From chapter 2 a third
             can be mown each year for good, for {MOW_PLAN_COST}.
           </p>

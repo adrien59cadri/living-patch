@@ -36,6 +36,7 @@ export const DAILY_CLOSES_EVERY = 6;
 /** From the thicket on, a ladder that goes on to a wood takes longer for each step */
 export const WOOD_CLOSES_EVERY = 8;
 export const VOLES_HOLD = 6;
+export const MEADOW_CROWD = 6;
 
 /** For each kind of life, its fit from open meadow to shady woods */
 const FITS = {

@@ -1,6 +1,6 @@
 # Simulation audit
 
-The newest parts are [Is there one best way to play?](#is-there-one-best-way-to-play-rules-24-december-2026) and [Does the order of places matter?](#does-the-order-of-places-matter-rules-24-december-2026). The rest was measured with rules 20. Baseline at 30b67bb. See [how the simulation works](simulation.md) for the turn sequence. These are observations from scripted players and small controlled experiments. No balance or replay rules changed.
+See [how the simulation works](simulation.md) for the turn sequence. These are observations from scripted players and small controlled experiments, not player feedback. Each audit states its own rules and baseline.
 
 ## Dry creek trial (task 160, December 2026)
 
@@ -33,7 +33,27 @@ For a reproducible case, run `DEALS=1 npx tsx app/sim/audit/dryCreek.ts` and sel
    *Fixed after this audit*, in rules 22. Compared on the same cards, no Hard game of Let them come at the usual pace got past chapter 1, so Hard was changed too. See [game design](game-design.md#how-hard-a-long-game-is).
 4. **Check order sensitivity and lifecycle assumptions before adding worlds.** Use the probes below as regression cases. Any change to feeding order or dependencies needs a replay compatibility decision.
 
-## A thicket loses meadow life (task 155, December 2026)
+## Plant-only thicket trial (task 155, December 2026)
+
+**Result:** one plant kind per turn was selected. In the actual rules-31 candidate the careful player finished 24/24 paired Meadow deals, the same as rules 30. The two-turn-late mower reopened and finished 24/24. This is a bot trial, not player feedback.
+
+On base `b05a208` with this change applied, `DEALS=24 COMMIT=b05a208 npx tsx app/sim/audit/thicket.ts` compared 24 seeds, the base and France packs, Let them come, usual difficulty and 60 turns; it took 12 seconds. It injected one or two open-land **plant kinds** per turn, cascading dependencies, and compared thresholds of six and ten thriving native open-land kinds. The crowding proxy skipped one otherwise scheduled thicket transition when the threshold was met; it did not alter the game engine. Every policy and setting used the same starting board, with no missing pairs. Prompt and late mowing stopped the injected loss below thicket. On rules 30, the careful, prompt and late players each finished 24/24 at both speeds and both thresholds; the no-mowing player finished 0/24. The six-kind threshold delayed at least one transition in 19/24 careful runs versus 18/24 at ten, with one plant per turn. The proxy also tested zero as a control.
+
+The actual implementation uses six thriving native kinds to double the normal pre-thicket step interval, rather than the proxy's skipped transition; it must eventually close. `REAL=1 DEALS=24 COMMIT=b05a208 npx tsx app/sim/audit/thicket.ts` tested the real turn order on the same deals in 9 seconds:
+
+| Rules | Care finished | Prompt finished | Late reopened / finished | Stops mowing finished |
+|---|---:|---:|---:|---:|
+| 30, unchanged | 24/24 | 24/24 | 24/24 / 24/24 | 0/24 |
+| 31, plant loss and crowding | 24/24 | 24/24 | 24/24 / 24/24 | 0/24 |
+| Future wood ladder, rules 32 | 24/24 | 24/24 | 24/24 / 23/24 | 0/24 |
+
+The future wood ladder takes eight turns per step from thicket, rather than four, so it leaves plants exposed longer; it is not enabled by rules 31 and needs a separate balance decision. A departing kind can return and leave again. The 60-turn endpoint and these bot policies do not establish human difficulty. The plant-loss warning runs the real next turn, so it includes other simultaneous causes and their cascades. Existing versions are checked separately by replay parity.
+
+For one reproducible opening, `Short code: meadow/wild/long-w1/31/eve2vehep0ea1a4a0ea3a3a0a0e` reaches thicket on turn 8. In the late-mowing run Goldenrod leaves on turn 9; the policy mows back and finishes chapter four on turn 40.
+
+Grass and fern reduced some planted tree seedling survival in a [central Pennsylvania clearcut experiment](https://research.fs.usda.gov/treesearch/15680); it was not a meadow or a measurement of succession speed. Six kinds, the doubling and one departure are game choices, not estimates from that study.
+
+## Earlier direct-departure trial (task 155, December 2026)
 
 **Result: no tested speed of two or three direct departures per turn met the careful-player threshold.** One per turn did, but that is not the requested few. This is a trial outside the game, not a rule change; do not activate a speed on these results.
 
