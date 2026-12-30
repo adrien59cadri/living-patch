@@ -49,9 +49,13 @@ One line for each place. The link opens its full sheet. This page is written by 
 
 | Place | Verdict |
 |---|---|
+| [Upper Neshaminy](pennsylvania.md#upper-neshaminy) | Missing something: a real project with a distinct upstream choice, but completion, downstream barriers and post-work counts must be checked before building. |
+| [Neshaminy mouth](pennsylvania.md#neshaminy-mouth) | Missing something: a possible erosion choice, but current conditions and a distinct, measured response are needed before deciding whether it duplicates Tinicum. |
+| [Silver Lake and Delhaas Woods](pennsylvania.md#silver-lake-and-delhaas-woods) | Missing something: a different wet-wood choice with documented cleanup, but its drainage and treatment outcomes remain uncertain. |
 | [Beaver pond](pennsylvania.md#beaver-pond) | Built, but keep the precise site and neighbor link provisional. |
 | [After the dam broke](pennsylvania.md#after-the-dam-broke) | Not demonstrated as a separate place. A breach can change habitat, but distinct local life and a second real site were not found. Keep as an alternative start pending a survey. |
 | [Meadow](pennsylvania.md#meadow) | Built; the local mowing comparison needs results before predicting effects. |
+| [Koontz Park meadow](pennsylvania.md#koontz-park-meadow) | Missing something: a real planted meadow with an establishment setback, but its costs, watershed and site species need checking. It asks about establishing a meadow rather than maintaining Raytharn's existing one; do not add it to the old world map. |
 | [Worn-out farm field](pennsylvania.md#worn-out-farm-field) | Missing something: the invented field's first-year decision could distinguish it from the established Meadow, but local early-field residents and a soil recovery trajectory remain unverified. Outside studies are examples, not site results. |
 | [Overgrown field](pennsylvania.md#overgrown-field) | Not demonstrated as a separate place. Its decision differs from a meadow's, but distinct local starting species and a second site need evidence. |
 | [Backyard wood](pennsylvania.md#backyard-wood) | Built; its location and corridor remain fictional. |
