@@ -7,10 +7,13 @@ const ALL_PLACES = () => localStorage.setItem('living-patch-preferences', '{"all
 const GAMES = { 'meadow/wild': { game: { seed: 'long-abcde', rules: 24, moves: [{ type: 'end' }] }, best: 3 }, 'tinicum/wild': { game: { seed: 'long-bcdef', rules: 24, moves: [{ type: 'end' }] } } };
 
 test('map names and states are not covered at 360 px', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('living-patch-preferences', '{"showDevelopment":true,"allPlaces":true}'));
+  await page.addInitScript(() => {
+    localStorage.setItem('living-patch-preferences', '{"showDevelopment":true,"allPlaces":true}');
+    localStorage.setItem('living-patch-packs-v2', JSON.stringify({ state: { enabledPackIds: ['0-base', 'france-base'] }, version: 0 }));
+  });
   await page.setViewportSize({ width: 360, height: 740 });
-  for (const map of ['', '?map=pennypack-creek', '?map=delaware-philadelphia']) {
-    await page.goto(`/#/play/world/northeast_pa${map}`);
+  for (const map of ['/northeast_pa', '/northeast_pa?map=pennypack-creek', '/northeast_pa?map=delaware-philadelphia', '/france']) {
+    await page.goto(`/#/play/world${map}`);
     const drawing = page.locator('div.relative.mx-auto > svg').first();
     await expect(drawing).toBeAttached();
     const overlaps = await drawing.evaluate(svg => {
@@ -24,7 +27,7 @@ test('map names and states are not covered at 360 px', async ({ page }) => {
           .map(other => `${label.textContent} overlaps ${other.getAttribute('aria-label') ?? other.textContent}`);
       }));
     });
-    expect(overlaps, map || 'regional map').toEqual([]);
+    expect(overlaps, map).toEqual([]);
   }
 });
 
