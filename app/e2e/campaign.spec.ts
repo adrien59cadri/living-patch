@@ -1,4 +1,12 @@
 import { test, expect } from './fixtures';
+import { readFileSync } from 'node:fs';
+import { buildIndexes } from '../src/data';
+import { choose } from '../sim/audit/bot';
+import { campaignBoard, newCampaign } from '../src/lib/campaign';
+import { isOver } from '../src/lib/ground';
+import { seededRandom } from '../src/lib/random';
+import { LONG_RULES } from '../src/lib/rules';
+import { makeMove, stateAt, timelineOf } from '../src/lib/timeline';
 
 const setUp = (isOn: boolean) => [
   ['living-patch-game-guide', '{"done":true}'],
@@ -133,4 +141,67 @@ test('the first story creek opens from the map with the dry creek still unavaila
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   await page.reload();
   await expect(page.getByRole('heading', { name: 'An empty bank', exact: true })).toBeVisible();
+});
+
+test('a story mission summarizes the whole creek after its second beat', async ({ page }) => {
+  const data = buildIndexes([JSON.parse(readFileSync('public/packs/0-base.json', 'utf8'))]);
+  const campaign = data.storyCampaigns.find(c => c.id === 'first_stream')!;
+  const seed = 'long-story001~empty_bank';
+  const board = campaignBoard(campaign, 'story_creek', { seed, moves: [], rules: LONG_RULES }, { ...data, decks: data.storyDecks })!;
+  const random = seededRandom(seed);
+  let line = timelineOf(board, [])!;
+  let firstBeat: typeof line | undefined;
+  while (stateAt(line).turn < 120) {
+    for (let n = 0; n < 100; n++) {
+      const move = choose(board, stateAt(line), 'care', random);
+      if (move.type === 'end') break;
+      line = makeMove(board, line, move)!;
+    }
+    line = makeMove(board, line, { type: 'end' })!;
+    if (!isOver(stateAt(line))) continue;
+    if (firstBeat) break;
+    firstBeat = line;
+    line = makeMove(board, line, { type: 'goOn' })!;
+  }
+  expect(firstBeat).toBeDefined();
+  expect(stateAt(line).long?.chapter).toBe(2);
+  expect(isOver(stateAt(line))).toBe(true);
+  const save = (moves: typeof line.moves, done: number, from: number) => ({
+    ...newCampaign(campaign), done, from, isPlaying: true,
+    games: { story_creek: { seed, rules: LONG_RULES, campaignKnownAtStart: [], moves } },
+  });
+  await page.route('**/*', route => {
+    const request = route.request();
+    return request.resourceType() === 'image' && !['localhost', '127.0.0.1'].includes(new URL(request.url()).hostname)
+      ? route.fulfill({ contentType: 'image/png', body: 'unavailable' }) : route.continue();
+  });
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.addInitScript(saved => {
+    if (!localStorage.getItem('living-patch-game-guide')) localStorage.setItem('living-patch-game-guide', '{"done":true}');
+    if (!localStorage.getItem('living-patch-game-story-campaign-v2')) localStorage.setItem('living-patch-game-story-campaign-v2', JSON.stringify(saved));
+  }, save(firstBeat!.moves, 0, 0));
+  await page.goto('/#/play/story-map');
+  await expect(page.getByRole('region', { name: 'Beat complete' })).toContainText('The bank is green again.');
+  await expect(page.getByRole('region', { name: 'End of the mission' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Continue to Life returns' }).click();
+  await expect(page.getByRole('heading', { name: 'Life returns', exact: true })).toBeVisible();
+  await page.evaluate(saved => localStorage.setItem('living-patch-game-story-campaign-v2', JSON.stringify(saved)),
+    save(line.moves, 1, firstBeat!.moves.length + 1));
+  await page.reload();
+  const end = page.getByRole('region', { name: 'End of the mission' });
+  await expect(end.getByRole('heading', { name: /Mission complete/ })).toBeFocused();
+  await expect(end.getByRole('heading', { name: 'The web you built' })).toBeVisible();
+  await expect(end.getByRole('heading', { name: 'The work that changed the most' })).toBeVisible();
+  await expect(end.getByText('45 effort added by volunteers')).toBeVisible();
+  await expect(end.getByText('38 plant cards added')).toBeVisible();
+  await expect(end.getByText('Learned here').first()).toBeVisible();
+  await expect(end.getByRole('heading', { name: 'The patch before and after' })).toBeVisible();
+  await expect(end.getByRole('button', { name: 'Back to the map' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  if (process.env.MISSION_PICTURE) await page.screenshot({ path: '../docs/screenshots/task-166-mission-360.png', fullPage: true });
+  await page.setViewportSize({ width: 360, height: 640 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  await expect(end.getByRole('button', { name: 'Back to the map' })).toBeVisible();
+  await end.getByRole('button', { name: 'Back to the map' }).click();
+  await expect(page.getByRole('region', { name: 'Campaign map' })).toContainText('Finished');
 });

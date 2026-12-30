@@ -4,6 +4,7 @@ import { ACTION_STYLE } from '../components/game/actionStyle';
 import { Game } from '../components/game/Game';
 import { Crumbs } from '../components/game/Crumbs';
 import type { Shelf } from '../components/game/Game';
+import { archiveWorld } from './archiveWorld';
 import { MissionEnd } from '../components/game/MissionEnd';
 import { StoryMap } from '../components/game/StoryMap';
 import { useDataset } from '../hooks/useDataset';
@@ -106,6 +107,14 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
       const line = timelineOf(board, now.games[step.place].moves)!;
       keep(finishStep(step, now, board, stateAt(line), choice));
     };
+    const finishBeat = () => {
+      const now = latest();
+      const line = timelineOf(board, now.games[step.place].moves)!;
+      const completed = finishStep(step, now, board, stateAt(line));
+      const next = beginStep(campaign, completed, data, preferences.level);
+      if (!next) { keep(completed); setError(true); return; }
+      keep(next);
+    };
     const turnsNow = () => turnsIn(latest().games[step.place].moves.slice(save.from));
     if (isLeaving) {
       const state = stateAt(timelineOf(board, latest().games[step.place].moves)!);
@@ -119,7 +128,7 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
     return (
       <div className="space-y-4">
         <div>
-          <p className="text-sm text-stone-600">{step.season} · mission {save.done + 1} of {campaign.steps.length} · {nameOfPlace(step.place)}</p>
+          <p className="text-sm text-stone-600">{step.season}{!story && ` · mission ${save.done + 1} of ${campaign.steps.length}`} · {nameOfPlace(step.place)}</p>
           <h1 className="text-2xl font-bold text-stone-800"><span aria-hidden="true">{step.icon}</span> {step.name}</h1>
         </div>
         <Game
@@ -129,11 +138,22 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
           shelf={shelf}
           place={step.place}
           mode="wild"
+          world={story ? undefined : () => archiveWorld(step.place, [])}
           mission={{
-            story,
             from: save.from,
             isDone: state => isStepDone(step, state),
-            end: state => <MissionEnd campaign={campaign} step={step} state={state} board={board} turns={turnsNow()} nameOfPlace={nameOfPlace} onNext={finish} story={story} />,
+            end: state => {
+              const next = campaign.steps[save.done + 1];
+              if (story && next?.place === step.place && !step.choice) return <section aria-label="Beat complete" className="space-y-3 rounded-xl border border-emerald-700 bg-white p-4 text-sm">
+                <p>{step.after}</p>
+                <button onClick={finishBeat} className={PRIMARY}>Continue to {next.name}</button>
+              </section>;
+              const moves = latest().games[step.place].moves;
+              const line = story ? timelineOf(board, moves) : undefined;
+              if (story && !line) throw new Error('The story mission moves could not be replayed.');
+              return <MissionEnd campaign={campaign} step={step} state={state} board={board}
+                turns={story ? turnsIn(moves) : turnsNow()} nameOfPlace={nameOfPlace} onNext={finish} story={story} line={line ?? undefined} />;
+            },
           }}
         />
         <details key={`help/${step.id}/${tries}`} onToggle={() => setTurnsSoFar(turnsNow())} className="text-sm text-stone-700">

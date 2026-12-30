@@ -200,6 +200,7 @@ A mission is one patch, from its first beat to its last. Its last screen shows t
 Then the picture of the patch before and after, and one button: the next patch, or the map.
 
 - **Say only what was counted.** "4 fenced trees grew up" is a fact. "Fencing saved the forest" is a guess. The numbers above are examples
+- The current summary ranks up to three kinds of work by their replayed counts. Their units differ, so this is not a ranking of ecological importance
 - **Keystone and most links are two things.** A keystone is a judgement with a reason, and links are a count. Say which one it is
 - **An unused tool is not praised.** It still shows as unlocked
 - **During play**, a tool that unlocks shows at once with one line. The last screen gathers them

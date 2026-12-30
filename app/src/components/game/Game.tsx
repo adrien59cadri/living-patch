@@ -7,10 +7,10 @@ import { canDo, priceOf } from '../../lib/prices';
 import { chainSteps, totalOf } from '../../lib/score';
 import type { Board, GameState, Goal, Move } from '../../lib/board';
 import { Link } from 'react-router-dom';
-import { builtLadders, corridorOf, madeCorridors, openedStreams, playedPlaces, readLearned, saveLearned } from '../../lib/gameStorage';
 import type { Mode } from '../../lib/gameStorage';
 import { waitFrom } from '../../lib/campaign';
 import { learnedIn } from '../../lib/tree';
+import type { LearnId } from '../../lib/tree';
 import { ALL_FIRSTS } from '../../lib/recordStore';
 import type { FirstId } from '../../lib/recordStore';
 import type { Deck } from '../../types';
@@ -32,6 +32,7 @@ import { Valley } from './Valley';
 import { outlook } from '../../lib/waterView';
 import { WaterBox } from './WaterBox';
 import { Land } from './Land';
+import type { World } from './Land';
 import { Result } from './Result';
 import { ScoreBar } from './ScoreBar';
 import type { Gain } from './ScoreBar';
@@ -68,7 +69,6 @@ function effectOf(board: Board, before: GameState, move: Move, after: GameState,
 
 /** What a campaign changes in a long game */
 interface MissionProps {
-  story?: boolean;
   /** The moves the mission began with, which can't be undone */
   from: number;
   /** The mission is over, though the game could go on */
@@ -77,16 +77,16 @@ interface MissionProps {
   end: (state: GameState) => ReactNode;
 }
 
-interface Props { replay?: Timeline; initialLine?: Timeline; region?: string; board: Board; goal: Goal | null; shelf: Shelf; place: string; mode: Mode; connected?: Deck[]; mission?: MissionProps; /** What this patch opens on the map */ opens?: (state: GameState) => ReactNode; /** Where the map is, and what this patch could give next door */ mapOf?: (state: GameState) => ComponentProps<typeof ChapterEnd>['map'] }
+interface Props { replay?: Timeline; initialLine?: Timeline; region?: string; board: Board; goal: Goal | null; shelf: Shelf; place: string; mode: Mode; connected?: Deck[]; mission?: MissionProps; world?: () => World; saveLearned?: (region: string, learned: LearnId[]) => void; /** What this patch opens on the map */ opens?: (state: GameState) => ReactNode; /** Where the map is, and what this patch could give next door */ mapOf?: (state: GameState) => ComponentProps<typeof ChapterEnd>['map'] }
 
-function useLearned(board: Board, state: GameState, watching: { from: number; playing: boolean } | null, region: string | undefined, mode: Mode, replay: Timeline | undefined) {
+function useLearned(board: Board, state: GameState, watching: { from: number; playing: boolean } | null, region: string | undefined, mode: Mode, replay: Timeline | undefined, saveLearned: Props['saveLearned']) {
   // What was learned here stays learned for the whole map. Not while watching, as that is the past
   useEffect(() => {
-    if (!replay && !watching && region && mode === 'wild') saveLearned(region, learnedIn(board, state));
-  }, [board, state, watching, region, mode, replay]);
+    if (!replay && !watching && region && mode === 'wild' && saveLearned) saveLearned(region, learnedIn(board, state));
+  }, [board, state, watching, region, mode, replay, saveLearned]);
 }
 
-function useGame({ replay, initialLine, region, board, shelf, place, mode }: Props) {
+function useGame({ replay, initialLine, region, board, shelf, place, mode, saveLearned }: Props) {
   const [line, setLine] = useState<Timeline>(() => {
     const restored = replay ?? initialLine ?? timelineOf(board, shelf.read());
     if (!restored) throw new Error('Cannot open a game whose saved moves do not replay.');
@@ -133,7 +133,7 @@ function useGame({ replay, initialLine, region, board, shelf, place, mode }: Pro
   const total = totalOf(board, state);
   const shown = selected && state.patch.includes(selected) ? selected : null;
 
-  useLearned(board, state, watching, region, mode, replay);
+  useLearned(board, state, watching, region, mode, replay, saveLearned);
 
   // Once play starts, give the space above the score to the web
   const started = last !== null;
@@ -229,7 +229,7 @@ function MoveControls({ line, latest, undone, picked, pick, watching, settle, wa
 
 /** Without a goal it is a long game, which has no stars and no end. */
 export function Game(props: Props) {
-  const { replay, region, board, goal, place, connected = [], mission, opens, mapOf } = props;
+  const { replay, board, goal, connected = [], mission, opens, mapOf, world } = props;
   const {
     line, moves, records, details, short, latest, picked, pick, litMarks, earned, view, setView, web, top, over,
     water, total, shown, watching, setWatching, speed, setSpeed, last, firsts, setSelected, reading, setReading,
@@ -262,7 +262,7 @@ export function Game(props: Props) {
       <Growing board={board} state={state} onRead={setReading} />
       <Nearby board={board} state={state} onRead={setReading} />
       <Settling board={board} state={state} before={latest && line.moves[line.at - 1]?.type === 'end' ? line.states[line.at - 1] : undefined} onRead={setReading} />
-      {!over && <fieldset disabled={!!watching} className="min-w-0"><Valley board={board} state={state} onMove={move} /><Land water={water} board={board} state={state} onMove={move} isConnected={connected.length > 0} world={mission?.story ? undefined : { opened: openedStreams(), ladders: builtLadders(), joined: connected.filter(d => madeCorridors().includes(corridorOf(place, d.id))).map(d => d.id), played: playedPlaces(), learned: region ? readLearned(region) : [] }} /></fieldset>}
+      {!over && <fieldset disabled={!!watching} className="min-w-0"><Valley board={board} state={state} onMove={move} /><Land water={water} board={board} state={state} onMove={move} isConnected={connected.length > 0} world={world?.()} /></fieldset>}
       {over && water && <WaterBox board={board} state={state} water={water} onMove={move} />}
       <div ref={web} className="scroll-mt-28">
         {view === 'web'

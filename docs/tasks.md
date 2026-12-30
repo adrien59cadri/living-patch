@@ -53,7 +53,6 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 169 | [Build the dry creek's land](#169-build-the-dry-creeks-land) | Rules | Large | 1 | Open |
 | 161 | [Campaign patch 2: the dry creek](#161-campaign-patch-2-the-dry-creek) | Data, game | Medium | 1 | After 159 and 169 |
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | After 161 |
-| 166 | [The end of a mission](#166-the-end-of-a-mission) | App | Medium | 1 | Open |
 | 168 | [Balance the first campaign map](#168-balance-the-first-campaign-map) | Script, then numbers | Medium | 1 | After 161 |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
 | 172 | [New players start in the campaign](#172-new-players-start-in-the-campaign) | App | Small | 1 | After 161 |
@@ -66,7 +65,10 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 178 | [Guard the action pricing boundary](#178-guard-the-action-pricing-boundary) | Repo | Small | 2 | Open |
 | 179 | [Inspect unused-code findings](#179-inspect-unused-code-findings) | Repo | Small | 2 | Open |
 | 180 | [Separate archive inputs from the game screen](#180-separate-archive-inputs-from-the-game-screen) | App | Small | 2 | After 62 |
+| 181 | [Unexport the internal world places helper](#181-unexport-the-internal-world-places-helper) | Repo | Small | 2 | Open |
 | 142 | [Soil that recovers](#142-soil-that-recovers) | Script, then rules | Medium | 3 | Open |
+| 182 | [Validate the field soil trial](#182-validate-the-field-soil-trial) | Script, design | Medium | 3 | Open |
+| 183 | [Build soil for the worn field](#183-build-soil-for-the-worn-field) | Rules, app | Medium | 3 | After 182 |
 | 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 3 | After 161 |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | 3 | Later |
 | 98 | [Pollution, from the street to the sea](#98-pollution-from-the-street-to-the-sea) | Research, design | Medium | 3 | Open |
@@ -221,6 +223,12 @@ The [audit](audit.md) could not run the installed unused-code check. Run `npm ru
 The [inventory](implementation.md#archive-boundaries) identifies world state read inside the shared game screen. After task 62, move those archive inputs behind the existing page boundary without changing the screen, replay, storage or game rules. Do not remove the archive before task 164.
 
 **Done when** campaign and single-patch games retain their existing behavior, and tests cover archive inputs and saved games.
+
+## 181. Unexport the internal world places helper
+
+The [unused-code follow-up](audit.md) found that `worldPlaces` is used within `gameStorage.ts` but not imported elsewhere. Remove only its unused export, keeping the helper and archive behavior.
+
+**Done when** the unused-code check and map-storage tests pass, with no change to stored games.
 
 ## 125. Smaller screens: Map
 
@@ -590,6 +598,18 @@ From the player: volunteers can rise one level in each chapter, and **each level
 
 **Done when** the trial shows a field that is harder than the Meadow and can still be finished, and the building steps are tasks.
 
+## 182. Validate the field soil trial
+
+The [soil trial](simulation-audit.md#soil-recovery-proxy-trial-task-142-december-2026) found finishable models but mixed paired changes against the field without soil. Compare field-specific capacity and weed-pressure settings, and test whether a recovery model reliably makes the field harder than the Meadow without making it unwinnable. Keep game-turn rates identified as choices, not measurements.
+
+**Done when** the paired results and limitations support a setting, or the remaining blocker is recorded.
+
+## 183. Build soil for the worn field
+
+After task 182 selects a setting, build soil for the worn field only, behind a new rules version. Show worn out, mending and alive in the water box, and preserve earlier games. Treat a cover-crop action as a separate design decision, not a result of the proxy trial.
+
+**Done when** tests cover recovery, display and saved-game replay, and the game design and How to play explain the rules.
+
 ## 161. Campaign patch 2: the dry creek
 
 Its deck, three beats, the three states on screen, and the warning that the flood kills trees before it does. No yearly hunt, with the reason.
@@ -607,16 +627,6 @@ Texts for the five beats, in English and French, from the drafts in the [design]
 Not before the campaign's first map is played and liked. List first what depends on the world map: saves, help between patches, streams and corridors, learning, achievements, Copy map, replays. Then propose what happens to each, above all to **games in progress**. The player decides before anything is removed.
 
 **Done when** the player has said yes to the list, and removing is split into small steps.
-
-## 166. The end of a mission
-
-The [last screen of a campaign patch](story-campaign.md#the-end-of-a-mission): the species that hold the web together, the work that changed the most, and the technology tree with what was unlocked. Extend `MissionEnd.tsx`, and leave the older trial's screen as it is.
-
-- Count links with what the game has for pillars. Count work from the saved moves, by replaying them. Nothing new is saved, and no rule changes
-- Decide in a pure function what counts as "changed the most", and test it: a tool that was never used is never named, and each number is the one in the replay
-- Name a species "keystone" only where the data says so
-
-**Done when** tests cover a game with and without each tool, pictures at 360 px of ① are in the pull request, and a screen reader gets the same as the eye.
 
 ## 168. Balance the first campaign map
 

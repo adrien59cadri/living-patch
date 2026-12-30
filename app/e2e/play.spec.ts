@@ -146,6 +146,33 @@ for (const [mode, path, slot] of [
     await expect(page.getByRole('button', { name: 'End turn' })).toBeVisible();
     expect(await page.evaluate(key => localStorage.getItem(`${key}-recovery-1`), key)).toBe(original);
   });
+
+  test(`${mode} resumes a rules 24 game after an additional turn`, async ({ page }) => {
+    await page.route('**/*', route => {
+      const request = route.request();
+      if (request.resourceType() === 'image' && !['localhost', '127.0.0.1'].includes(new URL(request.url()).hostname)) {
+        return route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg"/>' });
+      }
+      return route.continue();
+    });
+    const key = 'living-patch-game-long-v1';
+    await page.goto('/#/');
+    const original = await page.evaluate(({ key, slot }) => {
+      localStorage.setItem('living-patch-game-world-v1', JSON.stringify({ freshStart: true }));
+      const saved = JSON.stringify({ [slot]: { game: { seed: 'long-recovery', rules: 24, moves: [{ type: 'end' }] } } });
+      localStorage.setItem(key, saved);
+      return saved;
+    }, { key, slot });
+    await page.goto(path);
+    await expect(page.getByRole('button', { name: 'Undo' })).toBeVisible();
+    expect(await page.evaluate(key => localStorage.getItem(key), key)).toBe(original);
+    await page.getByRole('button', { name: 'End turn' }).click();
+    const saved = await page.evaluate(key => localStorage.getItem(key), key);
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Undo' })).toBeVisible();
+    expect(await page.evaluate(key => localStorage.getItem(key), key)).toBe(saved);
+    expect(JSON.parse(saved!)[slot].game).toMatchObject({ rules: 24, seed: 'long-recovery', moves: [{ type: 'end' }, { type: 'end' }] });
+  });
 }
 
 test('every move can be taken back and made again', async ({ page }) => {
@@ -350,6 +377,26 @@ test('a page explains the goal, the ways to play and the rules', async ({ page }
   await expect(page.getByRole('heading', { name: 'Points', exact: true })).toBeInViewport();
   await page.getByRole('link', { name: 'Back to your patch' }).click();
   await expect(page.getByText('Turn 1 of 16')).toBeVisible();
+});
+
+test('how to play puts the modes before optional trial details on a small screen', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto('/#/play/how');
+  const modes = page.getByRole('region', { name: 'Game modes' });
+  await expect(modes).toContainText('Its first creek is playable; the next patch is still being built.');
+  const links = modes.getByRole('link');
+  await expect(links).toHaveText(['Campaign', 'Skirmish', 'Archive']);
+  await expect(links.nth(0)).toHaveAttribute('href', '#/play/story-map');
+  await expect(links.nth(1)).toHaveAttribute('href', '#/play');
+  await expect(links.nth(2)).toHaveAttribute('href', '#/play/world');
+  const details = page.locator('details').filter({ hasText: 'Optional: details of the campaign and the experiments' });
+  expect(await modes.evaluate((node, selector) => !!(node.compareDocumentPosition(document.querySelector(selector)!) & Node.DOCUMENT_POSITION_FOLLOWING), 'details')).toBe(true);
+  await expect(details).not.toHaveAttribute('open', '');
+  await expect(page.getByText('In the optional Valley without us trial')).toBeHidden();
+  await details.locator('summary').click();
+  await expect(page.getByText('In the optional Valley without us trial')).toBeVisible();
+  await expect(page.getByText('On the Pennsylvania map, choose Oyster reef')).toBeVisible();
+  await expect(modes.getByRole('link', { name: 'Archive' })).toBeVisible();
 });
 
 test.describe('on a phone', () => {
