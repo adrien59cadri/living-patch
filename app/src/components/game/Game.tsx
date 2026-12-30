@@ -78,8 +78,7 @@ interface MissionProps {
 
 interface Props { replay?: Timeline; region?: string; board: Board; goal: Goal | null; shelf: Shelf; place: string; mode: Mode; connected?: Deck[]; mission?: MissionProps; /** What this patch opens on the map */ opens?: (state: GameState) => ReactNode; /** Where the map is, and what this patch could give next door */ mapOf?: (state: GameState) => ComponentProps<typeof ChapterEnd>['map'] }
 
-/** Without a goal it is a long game, which has no stars and no end. */
-export function Game({ replay, region, board, goal, shelf, place, mode, connected = [], mission, opens, mapOf }: Props) {
+function useGame({ replay, region, board, shelf, place, mode }: Props) {
   const [line, setLine] = useState<Timeline>(() => replay ?? timelineOf(board, shelf.read()) ?? timelineOf(board, [])!);
   // While watching, the game is played back and can't be changed. `from` is where to return to
   const [watching, setWatching] = useState<{ from: number; playing: boolean } | null>(replay ? { from: replay.at, playing: false } : null);
@@ -191,7 +190,21 @@ export function Game({ replay, region, board, goal, shelf, place, mode, connecte
     shelf.save([]);
   };
 
-  // What makes this land special comes first. Once the game is under way it makes room, and stays further down
+  return {
+    line, moves, records, details, short, latest, picked, pick, litMarks, earned, view, setView, web, top, over,
+    water, total, shown, watching, setWatching, speed, setSpeed, last, firsts, setSelected, reading, setReading,
+    started, move, wait, settle, watch, restart, show, best, undone, state,
+  };
+}
+
+/** Without a goal it is a long game, which has no stars and no end. */
+export function Game(props: Props) {
+  const { replay, region, board, goal, place, connected = [], mission, opens, mapOf } = props;
+  const {
+    line, moves, records, details, short, latest, picked, pick, litMarks, earned, view, setView, web, top, over,
+    water, total, shown, watching, setWatching, speed, setSpeed, last, firsts, setSelected, reading, setReading,
+    started, move, wait, settle, watch, restart, show, best, undone, state,
+  } = useGame(props);
   const isFresh = line.moves.length === 0;
   const taken = takenHelp(board);
   const special = board.isLong && <Special title="Special here" features={featuresOfBoard(board)} />;
@@ -240,42 +253,7 @@ export function Game({ replay, region, board, goal, shelf, place, mode, connecte
           : <OtherView onRead={setReading} view={view} board={board} state={state} moves={moves} selected={shown} onSelect={setSelected} />}
       </div>
 
-      {shown ? (
-        <div aria-live="polite" className="rounded-lg bg-stone-100 p-3 text-sm text-stone-800">
-          <p className="mb-1 flex items-baseline justify-between gap-3">
-            <span className="font-medium text-stone-900">{nameOf(board, shown)}</span>
-            <button onClick={() => setReading(shown)} aria-haspopup="dialog" className="shrink-0 text-emerald-700 underline">Read more</button>
-          </p>
-          <Details board={board} state={state} id={shown} />
-          {priceOf(board, state, { type: 'fence', id: shown }) !== null && !over && !watching && (
-            <button
-              onClick={() => move({ type: 'fence', id: shown })}
-              disabled={!canDo(board, state, { type: 'fence', id: shown })}
-              className={`${ACTION_STYLE} mt-2 px-3 py-2`}
-            >
-              Fence it · {FENCE_COST}
-            </button>
-          )}
-          {priceOf(board, state, { type: 'box', id: shown }) !== null && !over && !watching && (
-            <button
-              onClick={() => move({ type: 'box', id: shown })}
-              disabled={!canDo(board, state, { type: 'box', id: shown })}
-              className={`${ACTION_STYLE} mt-2 px-3 py-2`}
-            >
-              Put up nest boxes · {BOX_COST}
-            </button>
-          )}
-          {priceOf(board, state, { type: 'seed', id: shown }) !== null && connected.some(d => d.species.includes(shown)) && !over && !watching && (
-            <button
-              onClick={() => move({ type: 'seed', id: shown })}
-              disabled={!canDo(board, state, { type: 'seed', id: shown })}
-              className={`${ACTION_STYLE} mt-2 px-3 py-2`}
-            >
-              Collect seed for {connected.filter(d => d.species.includes(shown)).map(d => d.name).join(' or ')} · {SEED_COST}
-            </button>
-          )}
-        </div>
-      ) : <p className="text-sm text-stone-600">Tap a species to see its links{!over && !watching && ', or to fence a plant'}.</p>}
+      <SelectedDetails board={board} state={state} shown={shown} connected={connected} over={over} watching={!!watching} onRead={setReading} onMove={move} />
 
       {!isFresh && special}
 
@@ -334,13 +312,61 @@ export function Game({ replay, region, board, goal, shelf, place, mode, connecte
         </AboutSheet>
       )}
 
-      {state.lost.length > 0 && (
-        <section>
-          <h2 className="text-sm font-semibold text-stone-800">{board.isLong ? `Lost lately, ${state.lost.length} in all` : 'Lost'}</h2>
-          <ul className="text-sm text-stone-600">
-            {(board.isLong ? state.lost.slice(-6).reverse() : state.lost).map((l, i) => <li key={i}>{nameOf(board, l.id)} {l.reason}</li>)}
-          </ul>
-        </section>
+      <Lost board={board} state={state} />
+    </div>
+  );
+}
+
+function Lost({ board, state }: { board: Board; state: GameState }) {
+  if (state.lost.length === 0) return null;
+  return (
+    <section>
+      <h2 className="text-sm font-semibold text-stone-800">{board.isLong ? `Lost lately, ${state.lost.length} in all` : 'Lost'}</h2>
+      <ul className="text-sm text-stone-600">
+        {(board.isLong ? state.lost.slice(-6).reverse() : state.lost).map((l, i) => <li key={i}>{nameOf(board, l.id)} {l.reason}</li>)}
+      </ul>
+    </section>
+  );
+}
+
+function SelectedDetails({ board, state, shown, connected, over, watching, onRead, onMove }: {
+  board: Board; state: GameState; shown: string | null; connected: Deck[]; over: boolean; watching: boolean;
+  onRead: (id: string) => void; onMove: (move: Move) => void;
+}) {
+  if (!shown) return <p className="text-sm text-stone-600">Tap a species to see its links{!over && !watching && ', or to fence a plant'}.</p>;
+  return (
+    <div aria-live="polite" className="rounded-lg bg-stone-100 p-3 text-sm text-stone-800">
+      <p className="mb-1 flex items-baseline justify-between gap-3">
+        <span className="font-medium text-stone-900">{nameOf(board, shown)}</span>
+        <button onClick={() => onRead(shown)} aria-haspopup="dialog" className="shrink-0 text-emerald-700 underline">Read more</button>
+      </p>
+      <Details board={board} state={state} id={shown} />
+      {priceOf(board, state, { type: 'fence', id: shown }) !== null && !over && !watching && (
+        <button
+          onClick={() => onMove({ type: 'fence', id: shown })}
+          disabled={!canDo(board, state, { type: 'fence', id: shown })}
+          className={`${ACTION_STYLE} mt-2 px-3 py-2`}
+        >
+          Fence it · {FENCE_COST}
+        </button>
+      )}
+      {priceOf(board, state, { type: 'box', id: shown }) !== null && !over && !watching && (
+        <button
+          onClick={() => onMove({ type: 'box', id: shown })}
+          disabled={!canDo(board, state, { type: 'box', id: shown })}
+          className={`${ACTION_STYLE} mt-2 px-3 py-2`}
+        >
+          Put up nest boxes · {BOX_COST}
+        </button>
+      )}
+      {priceOf(board, state, { type: 'seed', id: shown }) !== null && connected.some(d => d.species.includes(shown)) && !over && !watching && (
+        <button
+          onClick={() => onMove({ type: 'seed', id: shown })}
+          disabled={!canDo(board, state, { type: 'seed', id: shown })}
+          className={`${ACTION_STYLE} mt-2 px-3 py-2`}
+        >
+          Collect seed for {connected.filter(d => d.species.includes(shown)).map(d => d.name).join(' or ')} · {SEED_COST}
+        </button>
       )}
     </div>
   );

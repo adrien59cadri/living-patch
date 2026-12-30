@@ -41,6 +41,8 @@ describe('places that open as you go', () => {
     expect(opensNow('pennypack', bank(2), map)).toEqual([]);
     expect(opensNow('pennypack', bank(3), map).sort()).toEqual(['tinicum', 'upper_pennypack']);
     expect(opensNow('pennypack', patchAt('pennypack', inChapter(3)), map)).toContain('pennypack_mouth');
+    expect(opensNow('meadow', patchAt('meadow', inChapter(2)), map)).not.toContain('worn_field');
+    expect(opensNow('meadow', patchAt('meadow', inChapter(3)), map)).toContain('worn_field');
   });
 
   it('open one after another until all are open, whatever the order', () => {

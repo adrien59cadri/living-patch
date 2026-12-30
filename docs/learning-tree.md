@@ -111,7 +111,7 @@ One branch is one row that scrolls sideways, with four circles joined by a line,
 
 ## Steps, each merged alone
 
-1. [Task 138](tasks.md#138-show-the-tree-by-chapter): show today's actions as a tree by chapter. No rule changes
+1. [Task 138](https://github.com/adrien59cadri/living-patch/pull/314): show today's actions as a tree by chapter. No rule changes
 2. [Task 91](https://github.com/adrien59cadri/living-patch/pull/325): native plants smother weeds, as another way to finish
 3. [Task 139](tasks.md#139-known-accessible-paid): known, accessible, paid
 4. [Task 140](tasks.md#140-volunteer-levels-that-do-something-new): volunteer levels

@@ -31,6 +31,7 @@ import { firstsIn, saveFirsts, saveMapRecord, savePatchRecord } from '../lib/rec
 import { useUserPreferences } from '../hooks/useUserPreferences';
 import type { WorldMove } from '../lib/tree';
 import { TechTree } from '../components/game/TechTree';
+import { ChapterTree } from '../components/game/ChapterTree';
 import { settingById } from '../lib/settings';
 import { REGIONS } from '../../../pack-tools/lib/vocabulary';
 import type { Way } from '../../../pack-tools/lib/vocabulary';
@@ -246,7 +247,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
     <p>Only ideas are visible. To play unfinished places, turn on “Show places in development on the map” in <Link to="/settings" className="underline">Settings</Link>.</p>
     {ideas.map(p => <details key={p.name} className="rounded-lg border bg-white p-3">
       <summary>{p.icon} {p.name} · {researchLabel(p.research)}</summary><p>{p.about}</p><Research research={p.research} />
-      {p.real && <Link className="underline" to={realPlace(p.name)}>Learn more about the real place</Link>}
+      {p.real && <Link className="underline" to={realPlace(p.name)}>{p.real.fictional ? 'Learn about the research behind this place' : 'Learn more about the real place'}</Link>}
     </details>)}
   </section>;
   if (shown !== place.region) return <Navigate to={WORLD} replace />;
@@ -449,7 +450,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
         {tracks.length > 0 && <p className="px-1 pt-1 text-xs text-stone-600"><span aria-hidden="true" className="mr-1 inline-block h-3 w-3 rounded-full border-2 border-stone-500 bg-emerald-200 align-[-2px]" />Green: this patch can help its neighbors. ✓ Finished: all four chapters are done.</p>}
       </div>
 
-      {nearbyTracks.length > 0 && <TechTree learned={learned} done={done} where={where} />}
+      {nearbyTracks.length > 0 && <><ChapterTree learned={learned} /><TechTree learned={learned} done={done} where={where} /></>}
 
       {about && (
         <section aria-label={about.name} className="space-y-1 rounded-lg border border-dashed border-stone-400 bg-white p-4">
@@ -465,7 +466,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
           </> : <p className="font-medium">You can’t play here yet.</p>}
           <p>{about.about}</p>
           <Research research={about.research} />
-          {about.real && <p><Link to={realPlace(about.name)} className="inline-block py-1 font-medium text-emerald-700 underline">🌍 Learn more about the real place</Link></p>}
+          {about.real && <p><Link to={realPlace(about.name)} className="inline-block py-1 font-medium text-emerald-700 underline">🌍 {about.real.fictional ? 'Learn about the research behind this place' : 'Learn more about the real place'}</Link></p>}
         </section>
       )}
       {way && between(way, way.between.map(deckOf))}
@@ -473,7 +474,8 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
         <div>
           <h2 className="text-lg font-semibold text-stone-900">{iconOf(place)} {place.name}</h2>
           <p>{place.near} · {isOpen(place.id) ? statusOf(wildOf(patches.get(place.id)!)) : '🔒 Not open yet'}</p>
-          {place.real && <p><Link to={realPlace(place.id)} className="inline-block py-1 font-medium text-emerald-700 underline">🌍 Learn more about the real place</Link></p>}
+          {place.real?.fictional && <p>{place.about}</p>}
+          {place.real && <p><Link to={realPlace(place.id)} className="inline-block py-1 font-medium text-emerald-700 underline">🌍 {place.real.fictional ? 'Learn about the research behind this place' : 'Learn more about the real place'}</Link></p>}
         </div>
         {!isOpen(place.id) && <WaitsFor deck={place} map={regional} patchOf={id => wildOf(patches.get(id)!)} />}
         {!isOpen(place.id) && <p className="text-xs text-stone-600">You can also open every place in <Link to="/settings" className="text-emerald-700 underline">Settings</Link>.</p>}

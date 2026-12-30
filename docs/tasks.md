@@ -27,13 +27,13 @@ The reviewer sets the priority. When a map is finished, the tasks of the next on
 
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
-| 131 | [Build the worn-out field](#131-build-the-worn-out-field) | Data, then game | Medium | 1 | Open |
+| 146 | [When the yearly hunt opens](#146-when-the-yearly-hunt-opens) | Design | Small | 1 | Open |
 | 82 | [The Meadow grows into a wood](#82-the-meadow-grows-into-a-wood) | Game | Large | 2 | Open |
 | 83 | [Species that move to a neighbor, with a limit](#83-species-that-move-to-a-neighbor-with-a-limit) | Script, then game | Medium | 2 | After 82 |
 | 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | 2 | Open |
 | 145 | [The fish way to Tinicum](#145-the-fish-way-to-tinicum) | Rules, then game | Small | 2 | Open |
 | 128 | [Build places that need a neighbor](#128-build-places-that-need-a-neighbor) | Game | Medium | 2 | After 145 |
-| 142 | [Soil that recovers](#142-soil-that-recovers) | Script, then rules | Medium | 2 | After 131 |
+| 142 | [Soil that recovers](#142-soil-that-recovers) | Script, then rules | Medium | 2 | Open |
 | 109 | [One waterfront for the Delaware](#109-one-waterfront-for-the-delaware) | Research | Small | 2 | Open |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Open |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
@@ -42,7 +42,6 @@ The reviewer sets the priority. When a map is finished, the tasks of the next on
 | 126 | [Smaller screens: Game](#126-smaller-screens-game) | Repo | Small | 2 | Open |
 | 61 | [Tidy the documents](#61-tidy-the-documents) | Docs | Small | 2 | Open |
 | 133 | [River maps for France and the coast](#133-river-maps-for-france-and-the-coast) | App | Medium | 2 | Open |
-| 138 | [Show the tree by chapter](#138-show-the-tree-by-chapter) | App | Small | 2 | Open |
 | 139 | [Known, accessible, paid](#139-known-accessible-paid) | Rules | Medium | 2 | Open |
 | 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 2 | After 88 |
 | 127 | [Build the goals for daily patches](#127-build-the-goals-for-daily-patches) | Game | Small | 2 | Open |
@@ -97,6 +96,12 @@ A task that turns out to need a change to the rules of the game or a new `LONG_R
 - **The oyster reef waits for the player's verdict.** In the review the first chapter took 15 turns (median), and its only goal is to survey ten times. Whether that is fun is for the player to say. Its goals changed before anyone could save a game, but from now on a change needs a new rules number
 - **Late in a game, a summary first?** #210 recommends an optional summary when no cards are left. The player has not decided yet, so nobody builds it
 - **Water belongs to every patch** and to every turn. The rules are in since number 23, the picture since #199
+
+## 146. When the yearly hunt opens
+
+The player suggested the yearly hunt from the start, then considered chapter 2 or 3 on the first map. Compare the options with today's rules and recommend when it should open. Leave the separate Backyard wood hunting decision open.
+
+**Done when** the options, their implications for each game mode, and a recommendation are recorded for the player. Do not change rules until the player decides.
 
 ## 54. Effort that can't be hoarded
 
@@ -533,27 +538,11 @@ Build the three starts and goals that passed in the [measurement](simulation-aud
 
 **Done when** `gameVariety.test.ts` covers each start and goal, and [How to play](../app/src/pages/HowToPlayPage.tsx) explains it in one or two sentences.
 
-## 131. Build the worn-out field
-
-**Goal.** An invented place after its last crop, from its [sheet](sheets/pennsylvania.md#worn-out-farm-field). Follow the [new-place skill](../.claude/skills/new-place/SKILL.md), and compare it with the Meadow.
-
-**With the rules of today.** Soil that recovers is [task 142](#142-soil-that-recovers). The field stays in development until then, and need not be harder than the Meadow yet.
-
 ## 133. River maps for France and the coast
 
 **Goal.** Step 3 of [the plan](campaign-map.md#delivery-smallest-first): the same maps for the Élorn, the other French rivers and New York Harbor, with their future places. English and French names.
 
 **Done when** no place of today is lost, each future place stands on its own river, and all checks pass. Klamath and a UK map wait for their research.
-
-## 138. Show the tree by chapter
-
-Show the actions of today as a tree by chapter, as in the [plan](learning-tree.md#the-whole-tree). Only what is in the game: no ideas, no rule changes.
-
-- Take names, icons and chapters from [`actions.ts`](../app/src/lib/actions.ts). Add only the branch to each action, so that a new action shows up by itself
-- On the map page above today's three branches, and from the actions of a patch, with only the branches that have work there
-- 360 px wide, by keyboard and with a screen reader. Not by color alone
-
-**Done when** a test shows that each action is in one branch, and a picture at 360 px is in the pull request.
 
 ## 139. Known, accessible, paid
 
@@ -580,7 +569,7 @@ From the player: volunteers can rise one level in each chapter, and **each level
 
 ## 142. Soil that recovers
 
-**Goal.** Soil as a second thing to bring back, first in the [worn-out field](#131-build-the-worn-out-field). The player decided how it looks: one bar with three states, worn out, mending and alive, in the box with water ([plan](land-plan.md#5-bare-ground-the-worn-out-farm-field)).
+**Goal.** Soil as a second thing to bring back, first in the [worn-out field](https://github.com/adrien59cadri/living-patch/pull/311). The player decided how it looks: one bar with three states, worn out, mending and alive, in the box with water ([plan](land-plan.md#5-bare-ground-the-worn-out-farm-field)).
 
 **First a trial, no game changes.** Poor soil means less room for each kind and more for weeds. Try two or three ways for it to mend, such as plants that stay and a cover crop. 24 deals, compared with the Meadow and with the field without soil.
 

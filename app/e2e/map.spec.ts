@@ -6,6 +6,21 @@ import { test, expect } from './fixtures';
 const ALL_PLACES = () => localStorage.setItem('living-patch-preferences', '{"allPlaces":true}');
 const GAMES = { 'meadow/wild': { game: { seed: 'long-abcde', rules: 24, moves: [{ type: 'end' }] }, best: 3 }, 'tinicum/wild': { game: { seed: 'long-bcdef', rules: 24, moves: [{ type: 'end' }] } } };
 
+test('the worn-out field opens from the map with its fallow start', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('living-patch-preferences', '{"showDevelopment":true,"allPlaces":true}');
+    localStorage.setItem('living-patch-game-guide', '{"done":true}');
+  });
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('/#/play/world/northeast_pa');
+  await expect(page.getByRole('button', { name: 'What can cross between Meadow and Worn-out farm field' })).toBeVisible();
+  await expect(page.getByText('An invented connection between the Meadow and the worn-out field.')).toBeVisible();
+  await page.getByRole('button', { name: /^🚧 Worn-out farm field/ }).click();
+  await expect(page).toHaveURL(/\/worn_field$/);
+  await expect(page.getByText('Leave it to come back').first()).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+});
+
 test('the Pennypack mouth opens from the map with its bank start', async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem('living-patch-preferences', '{"showDevelopment":true,"allPlaces":true}');

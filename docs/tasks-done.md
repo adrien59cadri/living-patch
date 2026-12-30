@@ -2,6 +2,8 @@
 
 Newest first, each with its pull request. Open ones are in [tasks](tasks.md). Numbers are not used again. `npm run task -- done` adds a line.
 
+- 138 Learning tree by chapter ([#314](https://github.com/adrien59cadri/living-patch/pull/314))
+- 131 Worn-out field ([#311](https://github.com/adrien59cadri/living-patch/pull/311))
 - 124 Smaller screens: Settings ([#322](https://github.com/adrien59cadri/living-patch/pull/322))
 - 132 What is finished on each map ([#317](https://github.com/adrien59cadri/living-patch/pull/317))
 - 141 Place sheets: Neshaminy and Silver Lake ([#327](https://github.com/adrien59cadri/living-patch/pull/327))
