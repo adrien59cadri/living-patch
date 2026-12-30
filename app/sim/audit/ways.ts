@@ -39,8 +39,12 @@ function playOut(place: string, n: number, { way, policy = 'care' }: (typeof WAY
   const chapters: number[] = [];
   const spare: number[] = [];
   const couldBuy: Record<string, number> = {};
+  const chosen: Record<string, number> = {};
   while (state.turn < TURNS) {
-    for (let move = choose(board, state, policy, random, way); move.type !== 'end'; move = choose(board, state, policy, random, way)) state = play(board, state, move);
+    for (let move = choose(board, state, policy, random, way); move.type !== 'end'; move = choose(board, state, policy, random, way)) {
+      if (move.type !== 'add') chosen[move.type] = (chosen[move.type] ?? 0) + 1;
+      state = play(board, state, move);
+    }
     if (state.turn >= TURNS - 15) {
       spare.push(state.effort);
       for (const type of new Set(movesFrom(board, state).map(m => m.type))) couldBuy[type] = (couldBuy[type] ?? 0) + 1;
@@ -51,7 +55,7 @@ function playOut(place: string, n: number, { way, policy = 'care' }: (typeof WAY
       state = play(board, state, { type: 'goOn' });
     }
   }
-  return { species: state.patch.length, losses: state.lost.length, chapters, spare: spare.reduce((a, b) => a + b, 0) / spare.length, couldBuy };
+  return { species: state.patch.length, losses: state.lost.length, chapters, spare: spare.reduce((a, b) => a + b, 0) / spare.length, couldBuy, chosen };
 }
 
 const sorted = (list: number[]) => [...list].sort((a, b) => a - b);
@@ -67,6 +71,12 @@ function report(place: string) {
     const turn = (c: number) => { const list = games.flatMap(g => g.chapters[c] ?? []); return list.length * 2 > deals ? at(list, 0.5) : '–'; };
     const against = games.map((g, i) => Math.sign(g.species - first.games[i].species));
     lines.push(`| ${name} | ${spread(games.map(g => g.species))} | ${spread(games.map(g => g.losses))} | ${[0, 1, 2, 3].map(turn).join(', ')} | ${games.filter(g => g.chapters.length >= 4).length}/${deals} | ${spread(games.map(g => Math.round(g.spare)))} | ${name === first.name ? '' : [1, 0, -1].map(s => against.filter(a => a === s).length).join(', ')} |`);
+  }
+  lines.push('', `Jobs actually chosen in ${deals} games:`);
+  for (const { name, games } of played) {
+    const jobs: Record<string, number> = {};
+    for (const game of games) for (const [type, count] of Object.entries(game.chosen)) jobs[type] = (jobs[type] ?? 0) + count;
+    lines.push(`- ${name}: ${Object.entries(jobs).map(([type, count]) => `${type} ${count}`).join(', ') || 'none'}`);
   }
   const buys: Record<string, number> = {};
   for (const g of first.games) for (const [type, n] of Object.entries(g.couldBuy)) buys[type] = (buys[type] ?? 0) + n;

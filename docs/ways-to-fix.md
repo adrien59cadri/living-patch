@@ -24,6 +24,34 @@ Expectation: without volunteer groups, the same simple player finishes fewer Mea
 
 The Meadow result is consistent with the expectation for this bot and sample, not proof about people or all deals. These are matched seeds, not identical subsequent moves: changing work changes decisions and random streams. Pennypack mouth is in development. The audit also ran Élorn, outside this first-map table. Its late-turn affordable moves are not the same as work the bot actually chose.
 
+## What the baseline player actually did
+
+After adding move counts to the audit, a two-deal Meadow smoke test passed. At `bae5edc` with that instrumentation, the same command ran 24 seeds per place and policy for 60 turns, rules 25, Let them come, base and France packs, in 22.4 seconds. The table counts jobs actually chosen by the early-groups, hunting policy across its 24 games; it does not count cards or chapter transitions. The full command also prints the choices of the other seven policies. The new worn-out field is fictional and in development.
+
+| Place | Jobs chosen, total over 24 games |
+|---|---|
+| Lower Pennypack | Invite volunteers 48; hunt 24; pull weeds 69; train crew 24; dig pond 24; nursery 24 |
+| Tinicum | Invite volunteers 48; hunt 24; pull weeds 92; train crew 24; nursery 24 |
+| Beaver pond | Invite volunteers 48; hunt 24; pull weeds 53; train crew 24; nursery 24 |
+| Meadow | Invite volunteers 48; hunt 24; pull weeds 72; mow a third 87; train crew 24; yearly mowing 24; nursery 24 |
+| Backyard wood | Invite volunteers 48; hunt 24; pull weeds 81; cut a tree 56; train crew 24; keep gaps open 24; nursery 24 |
+| Upper Pennypack | Invite volunteers 48; hunt 24; pull weeds 48; train crew 24; dig pond 24; nursery 24 |
+| Pennypack mouth | Invite volunteers 48; hunt 24; pull weeds 90; train crew 24; nursery 24 |
+| Worn-out field | Invite volunteers 48; hunt 24; pull weeds 81; mow a third 107; train crew 24; yearly mowing 24; nursery 24 |
+
+This is what the bot chose, not every job available or a recommendation for a person. Its no-groups policy still trains the weed crew: it only declines additional volunteer groups. The cards-only policy chose no jobs. These runs do not test proposed new help or establish which help is best.
+
+## Starting points for a choice
+
+These are leads, not a finished place-by-place design. The sources describe different sites and do not establish game prices, outcomes, or permissions. Who would do work at the fictional Backyard wood: **not found**. Do not decide whether hunting is offered there until the player answers.
+
+| Place | Work described by the source | Possible distinction to test |
+|---|---|---|
+| Meadow | Pennypack Trust staff rotate mowing and staff and volunteers monitor birds in the Raytharn grasslands ([Trust](https://pennypacktrust.org/about/land-protection/current-projects/)). State guidance warns about nesting-season mowing ([Game Commission](https://www.pa.gov/agencies/pgc/habitat-management/landowner-assistance/improving-habitat-for-wildlife/mowing-and-wildlife)). | Repeated partial mowing versus leaving cover for wildlife. Timing and effort in a game would be choices, not measured outcomes. |
+| Backyard wood | At a different site, Trust volunteers free trees from vines and care for forest plots ([Trust](https://pennypacktrust.org/support/volunteer-opportunities-old/)). State game-land managers use and inspect deer exclosures ([Game Commission](https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/white-tailed-deer/forest-habitats-and-deer-deterrent-fencing)). Neither source documents this fictional wood. | Small repeat visits versus a fence that lasts but needs inspection. Cost and eligibility here are **not found**. |
+| Tinicum | The refuge describes a construction crew reinforcing a dike and replacing a water control structure, and a separate planned channel project in Henderson Marsh ([refuge](https://www.fws.gov/locations/john-heinz-national-wildlife-refuge-tinicum/projects-and-research)). Completed ecological outcomes are not reported there. | A short drawdown for construction versus a longer water-control investment; suitability and effects in a game are untested. |
+| Pennypack mouth | Riverfront North and partners describe designers and contractors installing rock vanes and native planting at a waste-containing bank ([project](https://riverfrontnorth.org/trail-closures-at-pennypack-on-the-delaware/)). They say ordinary regrading was unsuitable there. | A major engineered bank treatment versus smaller planting work. Neither game cost nor post-work ecological outcome is established by the account; do not assume excavation is safe. |
+
 ## Still to do
 
-Inventory each actual job and the places where it can be offered; record jobs each simple policy actually uses. Source the workers and at least two meaningfully different options per place, including what should not be offered. Compare the new options on paper and in a script over the same 24 deals per place; report outcomes and whether any one help is best in more than two places. Keep at most two new help types on the first map. Split any eventual build into independently mergeable, replay-safe steps.
+Inventory each actual job and the places where it can be offered. Complete and check the worker and option evidence for every place, including what should not be offered. Compare the new options on paper and in a script over the same 24 deals per place; report outcomes and whether any one help is best in more than two places. Keep at most two new help types on the first map. Split any eventual build into independently mergeable, replay-safe steps.
