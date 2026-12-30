@@ -17,7 +17,7 @@ import { countOf, damBuilders, groundNote, isLasting, isMixed, isOver, isPlant, 
 import { DAPPLED, GIRDLED_FALLS_AFTER, OPEN, THICKET, TREES_CUT, isWoody } from './land';
 import { CULL_SIZE, biteOf, eatenNext, growHerd, isWalled } from './herd';
 import { attackedNext, diesNext, spreadInvaders } from './invaders';
-import { LAND_GOALS_RULES, PLANT_RULES, WOOD_RULES } from './rules';
+import { LAND_GOALS_RULES, PLANT_RULES, STAYING_INVADERS_RULES, WOOD_RULES } from './rules';
 import { coverNews } from './smother';
 import { hurtByMowing, landTurn, setStep, setWater, treeToCut, waterNews } from './landSteps';
 import { canLive, nearbyOf, removeFrom, risksOf, unmetNeeds } from './needs';
@@ -446,7 +446,7 @@ export function endTurn(board: Board, state: GameState): GameState {
   if (flow) next.store = flow.next;
   next = raise(board, feed(board, breed(board, next)));
   if (board.settlement && state.settlement) next = settleReef(board, state, next);
-  spreadInvaders(board, state, next);
+  const removedInvaders = spreadInvaders(board, state, next);
   growHerd(board, state, next, () => hasFawnHunter(board, next.patch));
   if (isWalled(state) && !isWalled(next)) next.news = [...next.news, 'The brush wall has rotted away.'];
 
@@ -461,12 +461,12 @@ export function endTurn(board: Board, state: GameState): GameState {
   if (board.comers) next = arrive(board, next);
   if (board.animalsCome) next = settle(board, next);
   next.mostDeer = Math.max(state.mostDeer, next.herd);
-  if (state.long) return longTurn(board, state, next);
+  if (state.long) return longTurn(board, state, next, removedInvaders);
   return isOver(next) ? { ...next, wished: wishOf(board, next)?.met ?? false } : next;
 }
 
 /** What a long game keeps track of: a setback may be followed by the next, and a wish too */
-function longTurn(board: Board, before: GameState, after: GameState): GameState {
+function longTurn(board: Board, before: GameState, after: GameState, removedInvaders: Set<string>): GameState {
   // What the turn itself changed, such as a dry year
   const long = { ...after.long! };
   const next: GameState = { ...after, held: false, long };
@@ -520,7 +520,10 @@ function longTurn(board: Board, before: GameState, after: GameState): GameState 
       next.news.push(FIELD_GOAL_LOSS);
     }
   }
-  if (Object.keys(next.cover).length > 0) long.lastInvader = next.turn;
+  const invaderStayed = (board.rules ?? 0) >= STAYING_INVADERS_RULES
+    ? Object.keys(next.cover).some(id => before.cover[id] > 0 && !removedInvaders.has(id))
+    : Object.keys(next.cover).length > 0;
+  if (invaderStayed) long.lastInvader = next.turn;
   if ((next.woody ?? 0) >= THICKET) long.lastThicket = next.turn;
   if (next.light !== undefined && next.light < DAPPLED) long.lastShade = next.turn;
   const goals = goalsNow(board, next);

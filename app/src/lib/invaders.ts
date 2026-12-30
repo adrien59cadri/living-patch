@@ -65,8 +65,9 @@ export function diesNext(board: Board, state: GameState): string[] {
 /** How many plants keep an invasive one out. Where deer are eating, some of the young ones don't make it. */
 export const nativesNeeded = (herd: number, board?: Board) => (appetiteOf(herd, board) > 0 ? 2 : 1);
 
-/** Those that are here spread or die out, new ones come, and those that were pulled out grow back or do not */
+/** Spread and arrivals; return removals so a same-turn return is not mistaken for one that stayed. */
 export function spreadInvaders(board: Board, state: GameState, next: GameState) {
+  const removed = new Set<string>();
   // Light helps weeds too. Pests are counted below
   const spreads = state.light === GAPS ? 2 : 1;
   next.cover = Object.fromEntries(Object.entries(state.cover).map(([id, c]) => [id, Math.min(MOST_COVER, c + spreads)]));
@@ -83,6 +84,7 @@ export function spreadInvaders(board: Board, state: GameState, next: GameState) 
       continue;
     }
     delete next.cover[species.id];
+    removed.add(species.id);
     next.news = [...next.news, isStarving
       ? `${nameOf(board, species.id)} died out, with no tree left to live on.`
       : `${eaters.map(id => nameOf(board, id)).join(' and ')} ate the last of ${nameOf(board, species.id)}.`];
@@ -91,6 +93,7 @@ export function spreadInvaders(board: Board, state: GameState, next: GameState) 
   const pulled = state.long?.hasCrew ? board.invaders.find(i => !i.pest && state.cover[i.species.id] > 0)?.species.id : undefined;
   if (pulled) {
     delete next.cover[pulled];
+    removed.add(pulled);
     next.news = [...next.news, `${HELPERS_DID.crew} ${nameOf(board, pulled)}.`];
   }
   for (const invader of board.invaders) {
@@ -126,7 +129,7 @@ export function spreadInvaders(board: Board, state: GameState, next: GameState) 
       }
     }
     next.regrowing = {};
-    return;
+    return removed;
   }
   next.regrowing = pulled ? { [pulled]: { back: next.turn + REGROWS_AFTER, planted: 0 } } : {};
   // With every plant already in, those there fill the gap, or a pulled one would return for good
@@ -141,4 +144,5 @@ export function spreadInvaders(board: Board, state: GameState, next: GameState) 
       next.regrowing[id] = growth;
     }
   }
+  return removed;
 }
