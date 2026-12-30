@@ -450,7 +450,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
         {tracks.length > 0 && <p className="px-1 pt-1 text-xs text-stone-600"><span aria-hidden="true" className="mr-1 inline-block h-3 w-3 rounded-full border-2 border-stone-500 bg-emerald-200 align-[-2px]" />Green: this patch can help its neighbors. ✓ Finished: all four chapters are done.</p>}
       </div>
 
-      {nearbyTracks.length > 0 && <><ChapterTree /><TechTree learned={learned} done={done} where={where} /></>}
+      {nearbyTracks.length > 0 && <><ChapterTree learned={learned} /><TechTree learned={learned} done={done} where={where} /></>}
 
       {about && (
         <section aria-label={about.name} className="space-y-1 rounded-lg border border-dashed border-stone-400 bg-white p-4">

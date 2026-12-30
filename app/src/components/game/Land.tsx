@@ -521,9 +521,6 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
   const learned = [...world.learned, ...learnedIn(board, state)];
   const isForAll = (id: ActionId) => (WORLD_ACTIONS as ActionId[]).includes(id);
   const elsewhere = tiles.filter(tile => isElsewhere(tile.key));
-  const treeIds = [...new Set(tiles.flatMap(tile => tile.about ?? []))];
-  if (state.store) treeIds.push('mend', 'build', 'outlet', 'close', 'drain');
-  const treeActions = actionsNow(board, state, [...new Set(treeIds)], tiles.flatMap(tile => (tile.actions ?? []).map(action => action.move)), learned);
   const row = (shown: Tile[]) => {
     const single = shown.length === 1;
     return (
@@ -619,7 +616,7 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
       )}
       {!only && <details className="mt-2">
         <summary className="cursor-pointer py-2 font-semibold">🌳 Actions by chapter</summary>
-        <ChapterTree board={board} actions={treeActions} />
+        <ChapterTree board={board} state={state} learned={learned} />
       </details>}
     </section>
   );
