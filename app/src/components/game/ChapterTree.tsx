@@ -4,13 +4,22 @@ import type { Board } from '../../lib/board';
 
 type Props = { board?: Board; actions?: ActionNow[] };
 
+const SHOWN: ActionId[] = [
+  'volunteer', 'pull', 'crew', 'seed', 'nursery', 'share',
+  'fence', 'cull', 'hunt', 'deer_fence',
+  'mend', 'build', 'outlet', 'close', 'drain', 'pond', 'dam', 'ladder', 'open',
+  'protect', 'mow_part', 'mow', 'mow_plan', 'girdle', 'fell', 'gap_plan', 'box', 'corridor',
+];
+
 /** A catalogue on the map, or the actions relevant to the current patch. */
 export function ChapterTree({ board, actions }: Props) {
-  const entries = actions ?? (Object.keys(ACTIONS) as ActionId[]).map(id => {
+  const actionEntries = actions ?? SHOWN.map(id => {
     const action = ACTIONS[id];
     return { id, icon: action.icon, name: typeof action.name === 'string' ? action.name : 'Name varies by place' };
   });
-  const chapter = (id: ActionId) => {
+  const entries = [{ id: 'plant' as const, icon: '🌱', name: 'Plant cards' }, ...actionEntries.filter(entry => SHOWN.includes(entry.id))];
+  const chapter = (id: ActionId | 'plant') => {
+    if (id === 'plant') return 1;
     const from = ACTIONS[id].from;
     return typeof from === 'function' ? board ? from(board) ?? 1 : 'Varies' : from ?? 1;
   };
@@ -30,7 +39,7 @@ export function ChapterTree({ board, actions }: Props) {
           </thead>
           <tbody>
             {Object.entries(ACTION_BRANCHES).map(([id, branch]) => {
-              const row = entries.filter(entry => ACTIONS[entry.id].branch === id);
+              const row = entries.filter(entry => entry.id === 'plant' ? id === 'plants' : ACTIONS[entry.id].branch === id);
               if (!row.length) return null;
               return (
                 <tr key={id} className="border-t border-stone-200 align-top">

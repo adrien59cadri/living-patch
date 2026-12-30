@@ -16,6 +16,8 @@ describe('actions by chapter', () => {
     expect(screen.getByRole('columnheader', { name: 'Varies by place' })).toBeVisible();
     expect(screen.getByText('Yearly hunt')).toBeVisible();
     expect(screen.getByText('Set up a plant nursery')).toBeVisible();
+    expect(screen.getByText('Plant cards')).toBeVisible();
+    expect(screen.queryByText('Step back')).toBeNull();
   });
 
   it('shows only supplied patch actions, with their actual chapters and status', () => {
@@ -24,6 +26,7 @@ describe('actions by chapter', () => {
     expect(screen.getByText('People')).toBeVisible();
     expect(screen.getByText('Weeds')).toBeVisible();
     expect(screen.queryByText('Oysters')).toBeNull();
+    expect(screen.getByText('Plant cards')).toBeVisible();
     expect(within(screen.getByText('Train volunteers to pull weeds').closest('li')!).getByText(/Locked/)).toBeVisible();
   });
 });
