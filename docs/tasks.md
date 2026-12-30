@@ -37,6 +37,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 160 | [A dry creek that becomes a pond](#160-a-dry-creek-that-becomes-a-pond) | Script, then rules | Large | 1 | Waits for the player |
 | 161 | [Campaign patch 2: the dry creek](#161-campaign-patch-2-the-dry-creek) | Data, game | Medium | 1 | After 159 and 160 |
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | After 161 |
+| 166 | [The end of a mission](#166-the-end-of-a-mission) | App | Medium | 1 | After 159 |
 | 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | 2 | After 161 |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Waits for the player |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
@@ -601,7 +602,7 @@ Build the three starts and goals that passed in the [measurement](simulation-aud
 
 ## 139. Known, accessible, paid
 
-**Since the new direction**: this carries the campaign's unlocking, such as hunting, weeding and mowing that need volunteers ([table](story-campaign.md#what-people-can-do)). Do steps 1 and 2, with "needs volunteers" as one more thing in the list. Step 3 is replaced by the campaign's own order, and step 4 by its table. "Known" is kept with the campaign. Skirmish knows everything. Tools outside the [campaign's tree](story-campaign.md#the-technology-tree) stay in the code and are not shown in the campaign. The end of step 3 and 4 no longer counts for "done when".
+**Since the new direction**: this carries the campaign's unlocking, such as hunting, weeding and mowing that need volunteers ([table](story-campaign.md#what-people-can-do)). Do steps 1 and 2, with "needs volunteers" as one more thing in the list. Step 3 is replaced by the campaign's own order, and step 4 by its table. "Known" is kept with the campaign. Skirmish knows everything. Tools outside the [technology tree](story-campaign.md#the-technology-tree) do not exist in the campaign, not even as locked ones. They stay in the code for Skirmish and the old world map. The end of step 3 and 4 no longer counts for "done when".
 
 From the player: a technique works in a patch when it is **known** in the campaign, **accessible** in this place and chapter, and **paid** for. The [whole tree](learning-tree.md#the-whole-tree) and its [rules](learning-tree.md#what-the-player-sees). After [task 91](https://github.com/adrien59cadri/living-patch/pull/325), or the first map cannot be finished without the trained group.
 
@@ -707,3 +708,13 @@ From the player: tools and actions are a collection, like species and places. On
 Look first at what [In real life](../app/src/pages/RealLifePage.tsx) already tells, and extend it rather than repeat it. No rules change. Ideas that are not built, such as feeders, are not listed.
 
 **Done when** every action of the game has its entry, a test finds none missing, and pictures at 360 px are in the pull request.
+
+## 166. The end of a mission
+
+The [last screen of a campaign patch](story-campaign.md#the-end-of-a-mission): the species that hold the web together, the work that changed the most, and the technology tree with what was unlocked. Extend `MissionEnd.tsx`, and leave the older trial's screen as it is.
+
+- Count links with what the game has for pillars. Count work from the saved moves, by replaying them. Nothing new is saved, and no rule changes
+- Decide in a pure function what counts as "changed the most", and test it: a tool that was never used is never named, and each number is the one in the replay
+- Name a species "keystone" only where the data says so
+
+**Done when** tests cover a game with and without each tool, pictures at 360 px of ① are in the pull request, and a screen reader gets the same as the eye.

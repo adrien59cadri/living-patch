@@ -16,7 +16,7 @@ December 2026. What comes next, and ideas that are not tasks yet. Nothing here h
 The game becomes a **[story campaign](story-campaign.md)** and **Skirmish**, the single patches of today. The world map becomes an **archive**: nothing new is built for it, and it goes away in the end (the player, December 2026).
 
 1. **Finish what is in review**: [invaders that count only if they stay](tasks.md#154-only-invaders-that-stay-count) and [the end goal in words](tasks.md#156-say-what-a-finished-place-is). Then [a thicket that loses its meadow life](tasks.md#155-a-thicket-loses-its-meadow-life). Both ways to play gain from them
-2. **The campaign's first map**, tasks 157 to 162. They wait for the player's go-ahead
+2. **The campaign's first map**, tasks 139, 157 to 162 and 166. They wait for the player's go-ahead
 3. **What each old patch is good for** ([task 163](tasks.md#163-what-each-old-patch-is-good-for)), before the second map is chosen
 4. **Skirmish**: [goals for daily patches](tasks.md#127-build-the-goals-for-daily-patches). For both, [tools in the encyclopedia](tasks.md#165-tools-in-the-encyclopedia)
 5. **Take the old world away** ([task 164](tasks.md#164-take-the-old-world-away)), once the campaign stands by itself

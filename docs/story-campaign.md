@@ -27,7 +27,7 @@ Decided by the player: **like Terra Nil. The land is the story.**
 | **Its keystone species** | White oak or black cherry, both keystones in our data. To choose when the deck is made | Beaver |
 | **What people gain** | To be sourced before it is claimed | Floods peaked lower and later below beaver dams at [four sites in England](https://doi.org/10.1002/hyp.14017) [K49] |
 
-**Rewards**, from what we have: a finished mark for each patch, before and after pictures, the species that came back, and an achievement for each keystone species that settles.
+**Rewards**, from what we have: a finished mark for each patch, before and after pictures, the species that came back, and an achievement for each keystone species that settles. They come together on the [last screen of a mission](#the-end-of-a-mission).
 
 ## What is separate, and what is shared
 
@@ -71,7 +71,7 @@ Both are invented places on a small stream in eastern Pennsylvania. The second o
 
 ### The technology tree
 
-Drawn by the player. **This is the whole tree of the campaign for now**: what map 1 needs, and nothing else.
+Drawn by the player. **This is the whole technology tree, as far as we know it today.** More is added over time. The player unlocks it step by step.
 
 ```
  Plant                     from the start
@@ -82,7 +82,7 @@ Drawn by the player. **This is the whole tree of the campaign for now**: what ma
 ```
 
 - **The tree grows with the maps.** A later map adds a tool when its land needs it, never before
-- **Nothing is removed from the code.** Tools outside the tree are not shown in the campaign. Skirmish and older games keep them
+- **Other tools do not exist in the campaign**, not even as locked ones. They stay in the code, and work as before in Skirmish and in the old world map
 - **All tools have a page in the encyclopedia**, beside species and places: what it does, what it is like in real life, and where it is used ([task 165](tasks.md#165-tools-in-the-encyclopedia))
 
 | Waiting for a later map | Today |
@@ -154,6 +154,25 @@ The land changes in three states, and the screen always shows all three with wha
 
 **Losing.** No game over. If trees run out, the beavers leave and the water falls back to B. Replanting brings them back. A beat can be tried again from its start.
 
+## The end of a mission
+
+A mission is one patch, from its first beat to its last. Its last screen shows three things, pictures first, in this order:
+
+| The player sees | How the game knows | In ② it could say |
+|---|---|---|
+| **1. The species that hold your web together.** The keystones that live here, then the species with the most links, three at most, with lines to those that depend on them | Links in the patch at the end. The game already counts them for its [pillars](game-design.md#scores-and-daily-goals) | "Beaver. 9 kinds here need the pond it made" |
+| **2. The work that changed the most.** Two or three actions, each with what it did | Counted from the saved moves: deer fewer, weeds gone, land opened, plants that came through | "Mowing: opened 3 thirds. Fencing: 4 young trees grew up" |
+| **3. What you unlocked.** The technology tree, with the new branches lit up | What was learned in this mission | Mowing and Fencing light up |
+
+Then the picture of the patch before and after, and one button: the next patch, or the map.
+
+- **Say only what was counted.** "4 fenced trees grew up" is a fact. "Fencing saved the forest" is a guess. The numbers above are examples
+- **Keystone and most links are two things.** A keystone is a judgement with a reason, and links are a count. Say which one it is
+- **An unused tool is not praised.** It still shows as unlocked
+- **During play**, a tool that unlocks shows at once with one line. The last screen gathers them
+- Between two beats there is only a short line, so that this screen stays special
+- The tree can be opened from the campaign map at any time
+
 ## Is it true to life?
 
 | In the level | What we know | Grade |
@@ -176,6 +195,7 @@ The land changes in three states, and the screen always shows all three with wha
 | Species for ② | Beaver pond, with shrubs from the Meadow | New deck, chosen from them |
 | Two campaigns side by side | One save key, and the page opens the first campaign | Second key, and a choice |
 | Small map with a locked patch | The trial is a list | New screen |
+| Last screen of a mission | The trial lists goals, species and turns (`MissionEnd.tsx`) | Extend: key species, work that counted, tree |
 | "Needs volunteers", and work left out in a place | Work opens by chapter only | New rule |
 | A dry creek with a thicket that becomes a pond | Thicket steps and water steps exist, never in one place | **New land, the largest part** |
 | Beavers wait for trees, then dam | Four beavers can raise a low dam | Extend |
