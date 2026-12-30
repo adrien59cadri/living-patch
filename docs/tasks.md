@@ -27,9 +27,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
-| 154 | [Only invaders that stay count](#154-only-invaders-that-stay-count) | Rules | Small | 1 | Open |
-| 156 | [Say what a finished place is](#156-say-what-a-finished-place-is) | App | Small | 1 | Open |
-| 155 | [A thicket loses its meadow life](#155-a-thicket-loses-its-meadow-life) | Script, then rules | Medium | 1 | After 154 |
+| 155 | [A thicket loses its meadow life](#155-a-thicket-loses-its-meadow-life) | Script, then rules | Medium | 1 | Open |
 | 139 | [Known, accessible, paid](#139-known-accessible-paid) | Rules | Medium | 1 | Open |
 | 157 | [Campaign, Skirmish, archive in the menu](#157-campaign-skirmish-archive-in-the-menu) | App | Small | 1 | Open |
 | 158 | [The frame of the campaign](#158-the-frame-of-the-campaign) | App, data | Medium | 1 | Open |
@@ -87,7 +85,7 @@ Self-contained work that any agent or person can take. The shared rules are in [
 | 114 | [The Guiers Mort before and after](#114-the-guiers-mort-before-and-after) | Research | Small | 3 | Stopped |
 | 55 | [A map with real choices](#55-a-map-with-real-choices) | Design | Medium | 3 | Stopped |
 
-**Order** as in the table. 154 and 156 are in review. Build no new drought rule: the clearer words of 51 are the decision. Research can go side by side with the rest. Only one open pull request at a time touches the [rules of the game](implementation.md#where-the-rules-are).
+**Order** as in the table. Build no new drought rule: the clearer words of 51 are the decision. Research can go side by side with the rest. Only one open pull request at a time touches the [rules of the game](implementation.md#where-the-rules-are).
 
 **Where this leads.** One cohesive story, map after map, and Skirmish beside it. The [maps page](maps.md) and the sheets are the stock of places to choose from.
 
@@ -326,17 +324,6 @@ So few species stand out, and they are the right ones. Only about a third of the
 
 **Done when** the four cases are measured, each claim about real rivers has a source that was read, and the player has one question to answer with a recommendation.
 
-## 154. Only invaders that stay count
-
-A weed arrives while a turn ends, and counts against "3 turns without an invader" before anyone can act. On Hard one comes every 3 turns, so four places were never finished. The player: coming is fine, staying is not. See the [review](balance-review.md#3-hard-cannot-be-finished-in-some-places--).
-
-For new games, only an invader or pest that was here when End was pressed and is still here after it breaks the count. `long.lastInvader` in `longTurn` (`game.ts`) sets it, and `before.cover` has what was here. One that was pulled and grew back counts as new. Hard keeps an invader every 3 turns. The goal reads like "3 turns in which no invader stays", with a help text that says to pull it at once. Behind the next free rules number. `WOOD_RULES` moves up by one.
-
-**Done when**
-- Tests cover one that comes and is pulled at once, one that stays, and one that grows back
-- On Hard, 24 deals for each place, the careful player finishes most games where it finished none (23 or 24 of 24 in the review), and a player who never pulls or trains a group finishes none in Lower Pennypack, Tinicum and the worn-out field
-- Games from rules 24 on play back the same. The design and How to play say it
-
 ## 155. A thicket loses its meadow life
 
 **Since the new direction**: also needed by the campaign: its second patch starts as a thicket.
@@ -348,12 +335,6 @@ A new thicket keeps all its meadow species for 4 turns, and they all go at once 
 **Then build** the speed that the trial supports, behind the next free rules number.
 
 **Done when** the trial is in `docs/simulation-audit.md`, the careful player finishes as often as before, a late mower can still save the meadow, and older games play back the same.
-
-## 156. Say what a finished place is
-
-The game shows only the job of the current chapter. Add one line for each place: what it is when it is finished, and what would be a failure. For example "Finish it as an open meadow. If it becomes a thicket, mow it back." Show it on the map in the box of the place, also while it is 🔒, at the start of a game and above the goals. Say nothing that the goals do not ask. Text only, no rules, so older games show it only where it is true for their rules.
-
-**Done when** every place that can be played has its line, a test finds none missing, and pictures at 360 px are in the pull request.
 
 ## 148. A scenario that grows a wood
 
