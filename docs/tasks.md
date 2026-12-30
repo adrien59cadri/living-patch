@@ -28,7 +28,8 @@ The reviewer sets the priority. When a map is finished, the tasks of the next on
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
 | 147 | [Plants go by their light](#147-plants-go-by-their-light) | Rules | Small | 2 | Open |
-| 148 | [Choose what the Meadow becomes](#148-choose-what-the-meadow-becomes) | Game | Medium | 2 | After 147 |
+| 151 | [Give the field the wood's species](#151-give-the-field-the-woods-species) | Game | Medium | 2 | After 147 |
+| 148 | [Choose what the Meadow becomes](#148-choose-what-the-meadow-becomes) | Game | Medium | 2 | After 151 |
 | 149 | [The wood on screen, then switch it on](#149-the-wood-on-screen-then-switch-it-on) | Game | Medium | 2 | After 148 |
 | 150 | [Map labels hidden at 360 px](#150-map-labels-hidden-at-360-px) | App | Small | 2 | Open |
 | 83 | [Species that move to a neighbor, with a limit](#83-species-that-move-to-a-neighbor-with-a-limit) | Script, then game | Medium | 2 | After 149 |
@@ -310,9 +311,15 @@ So few species stand out, and they are the right ones. Only about a third of the
 
 ## 147. Plants go by their light
 
-The second slice of [the Meadow's wood](land-plan.md#7-steps-each-merged-alone). Under `WOOD_RULES`, which stays above `LONG_RULES`: in a field that goes on to a wood, plants go by the light they grow in and animals by where they live, at every step. Trees and shrubs keep today's rule. Deal forest life only from the thicket on.
+The second slice of [the Meadow's wood](land-plan.md#7-steps-each-merged-alone). Under `WOOD_RULES`, which stays above `LONG_RULES`: in a field that goes on to a wood, plants go by the light they grow in and animals by where they live, at every step. Trees and shrubs keep today's rule. The deal is task 151.
 
 **Done when** tests cover each step for the new rule, and `npm run parity` shows the same games as before.
+
+## 151. Give the field the wood's species
+
+Still under `WOOD_RULES`. The steps alone are not enough: in the [trial](land-plan.md#3-the-trial), letting the Meadow go ended with 58 species on today's list and 80 with the Backyard wood's species added. Deal both lists, with forest life only from the thicket on, and sort the deal by the same rule of light.
+
+**Done when** a test shows that no card of the wood alone comes before the thicket, and `npm run parity` shows the same games as before.
 
 ## 148. Choose what the Meadow becomes
 

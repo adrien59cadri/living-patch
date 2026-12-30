@@ -8,7 +8,7 @@ import { closesNext, hurtByMowing, leftAt } from '../landSteps';
 import { MOW_PLAN_COST } from '../numbers';
 import { canDo } from '../prices';
 import type { Board, GameState, Move } from '../board';
-import { CLOSES_EVERY, OPEN, SHADY_WOODS, THICKET, VOLES_HOLD, WOOD_CLOSES_EVERY, YOUNG_WOODS, growthFit } from '../land';
+import { CLOSES_EVERY, OPEN, SHADY_WOODS, THICKET, VOLES_HOLD, WOOD_CLOSES_EVERY, YOUNG_WOODS, grownFit, growthFit, ladderOf } from '../land';
 import { LONG_RULES, WOOD_RULES } from '../rules';
 
 const { species, symbiosis, decks, speciesById } = buildIndexes([basePack]);
@@ -47,8 +47,23 @@ describe('the meadow', () => {
     for (let i = 0; i < WOOD_CLOSES_EVERY; i++) state = play(later, { ...state, herd: 0, long: { ...state.long!, strikes: 999 } }, { type: 'end' });
     expect(state.woody).toBe(SHADY_WOODS);
     expect(state.news.join(' ')).toContain('This is now shady woods.');
-    expect(state.patch.filter(id => growthFit(speciesById.get(id)!, SHADY_WOODS) === 'none')).toEqual([]);
+    expect(state.patch.filter(id => ladderOf(state)!.fit(speciesById.get(id)!, SHADY_WOODS) === 'none')).toEqual([]);
     expect(closesNext(later, state)).toBeNull();
+  });
+
+  it('sorts plants by light on the ladder that goes on to a wood, at every step', () => {
+    const steps = [OPEN, 1, THICKET, YOUNG_WOODS, SHADY_WOODS];
+    const fits = (form: string, light?: string[], habitat = ['meadow']) =>
+      steps.map(step => grownFit({ ...speciesById.get(BLUESTEM)!, form, light, habitat } as never, step));
+    expect(fits('grass', ['sun'])).toEqual(['full', 'full', 'less', 'less', 'none']);
+    expect(fits('grass', ['part_shade'])).toEqual(['less', 'full', 'full', 'full', 'less']);
+    expect(fits('grass', ['shade'])).toEqual(['none', 'less', 'less', 'full', 'full']);
+    // Trees and shrubs, and a plant whose light is not known, go by where they live
+    for (const [form, light] of [['shrub', ['sun']], ['grass', undefined]] as const) {
+      expect(fits(form, light as string[] | undefined)).toEqual(steps.map(step => growthFit({ ...speciesById.get(BLUESTEM)!, form, light, habitat: ['meadow'] } as never, step)));
+    }
+    expect(ladderOf({ woody: OPEN })!.fit).toBe(growthFit);
+    expect(ladderOf({ woody: OPEN, goesOn: true })!.fit).toBe(grownFit);
   });
 
   it('loses life of open land to the trees, and says which', () => {
