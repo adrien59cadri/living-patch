@@ -52,23 +52,12 @@ function isValidBackup(data: unknown): data is BackupFile {
   return true;
 }
 
-export default function SettingsPage() {
-  const { preferences, setPreferences } = useUserPreferences();
+function useBackup() {
   const { entries, sightings, restoreFromBackup } = useLifeListStore();
-  const { manifest, enabledPackIds, loadingPackIds, errorPackIds, togglePack, retryPack } = usePacksStore();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [pendingBackup, setPendingBackup] = useState<BackupFile | null>(null);
   const [importError, setImportError] = useState<string | null>(null);
   const [importSuccess, setImportSuccess] = useState(false);
-  const atLevel = worldLevel();
-  const [clearing, setClearing] = useState<'idle' | 'asking' | 'done'>('idle');
-  const [reload, setReload] = useState<'idle' | 'busy' | 'failed'>('idle');
-
-  function handleReload() {
-    setReload('busy');
-    reloadLatest().catch(() => setReload('failed'));
-  }
-
   const isEmpty = entries.length === 0 && sightings.length === 0;
 
   function handleExport() {
@@ -123,19 +112,17 @@ export default function SettingsPage() {
     setImportError(null);
   }
 
-  const handleThumbnailToggle = () => {
-    setPreferences({
-      ...preferences,
-      showThumbnailsInList: !preferences.showThumbnailsInList,
-    });
-  };
+  return { entries, sightings, isEmpty, fileInputRef, pendingBackup, importError, importSuccess, setImportError, setImportSuccess, handleExport, handleFileChange, handleConfirmImport, handleCancelImport };
+}
 
+function AppVersion() {
+  const [reload, setReload] = useState<'idle' | 'busy' | 'failed'>('idle');
+  function handleReload() {
+    setReload('busy');
+    reloadLatest().catch(() => setReload('failed'));
+  }
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-bold mb-6 text-emerald-900">Settings</h1>
-      </div>
-
+    <>
       {/* App version: the single-file build has nothing newer to fetch */}
       {import.meta.env.VITE_SINGLE_FILE !== 'true' && <section className="bg-white rounded-lg border border-stone-200 p-6">
         <h2 className="text-xl font-semibold text-emerald-900 mb-1">App Version</h2>
@@ -155,7 +142,14 @@ export default function SettingsPage() {
           <p className="text-sm text-red-600 mt-3">Couldn’t reach the server. Check your connection and try again.</p>
         )}
       </section>}
+    </>
+  );
+}
 
+function SpeciesView() {
+  const { preferences, setPreferences } = useUserPreferences();
+  return (
+    <>
       {/* Species View */}
       <section className="bg-white rounded-lg border border-stone-200 p-6">
         <h2 className="text-xl font-semibold text-emerald-900 mb-1">Species View</h2>
@@ -187,7 +181,14 @@ export default function SettingsPage() {
           })}
         </div>
       </section>
+    </>
+  );
+}
 
+function SpeciesLanguage() {
+  const { preferences, setPreferences } = useUserPreferences();
+  return (
+    <>
       {/* Language of the species texts */}
       <section className="bg-white rounded-lg border border-stone-200 p-6">
         <h2 className="text-xl font-semibold text-emerald-900 mb-1">Species names and texts</h2>
@@ -210,7 +211,17 @@ export default function SettingsPage() {
           ))}
         </div>
       </section>
+    </>
+  );
+}
 
+function KeyRelations() {
+  const { preferences, setPreferences } = useUserPreferences();
+  const handleThumbnailToggle = () => {
+    setPreferences({ ...preferences, showThumbnailsInList: !preferences.showThumbnailsInList });
+  };
+  return (
+    <>
       {/* Key Relations Settings */}
       <section className="bg-white rounded-lg border border-stone-200 p-6">
         <h2 className="text-xl font-semibold text-emerald-900 mb-4">Key Relations</h2>
@@ -238,7 +249,16 @@ export default function SettingsPage() {
           </div>
         </div>
       </section>
+    </>
+  );
+}
 
+function GameSettings() {
+  const { preferences, setPreferences } = useUserPreferences();
+  const atLevel = worldLevel();
+  const [clearing, setClearing] = useState<'idle' | 'asking' | 'done'>('idle');
+  return (
+    <>
       {/* How hard new long games are, and what stays of them */}
       <section aria-label="Game" className="bg-white rounded-lg border border-stone-200 p-6">
         <h2 className="text-xl font-semibold text-emerald-900 mb-1">Game</h2>
@@ -289,7 +309,14 @@ export default function SettingsPage() {
           </div>
         )}
       </section>
+    </>
+  );
+}
 
+function GameTrials() {
+  const { preferences, setPreferences } = useUserPreferences();
+  return (
+    <>
       {/* Trying things out */}
       <section className="bg-white rounded-lg border border-stone-200 p-6">
         <h2 className="text-xl font-semibold text-emerald-900 mb-4">Game (beta)</h2>
@@ -315,7 +342,14 @@ export default function SettingsPage() {
           ))}
         </div>
       </section>
+    </>
+  );
+}
 
+function LifeListBackup() {
+  const { entries, sightings, isEmpty, fileInputRef, pendingBackup, importError, importSuccess, setImportError, setImportSuccess, handleExport, handleFileChange, handleConfirmImport, handleCancelImport } = useBackup();
+  return (
+    <>
       {/* Life List Backup & Restore */}
       <section className="bg-white rounded-lg border border-stone-200 p-6">
         <h2 className="text-xl font-semibold text-emerald-900 mb-1">Life List Backup</h2>
@@ -409,7 +443,14 @@ export default function SettingsPage() {
           )}
         </div>
       </section>
+    </>
+  );
+}
 
+function DataPacks() {
+  const { manifest, enabledPackIds, loadingPackIds, errorPackIds, togglePack, retryPack } = usePacksStore();
+  return (
+    <>
       {/* Data Packs Section */}
       <section className="bg-white rounded-lg border border-stone-200 p-6">
         <h2 className="text-xl font-semibold text-emerald-900 mb-1">Data Packs</h2>
@@ -513,6 +554,24 @@ export default function SettingsPage() {
           })}
         </div>
       </section>
+    </>
+  );
+}
+
+export default function SettingsPage() {
+  return (
+    <div className="space-y-8">
+      <div>
+        <h1 className="text-3xl font-bold mb-6 text-emerald-900">Settings</h1>
+      </div>
+      <AppVersion />
+      <SpeciesView />
+      <SpeciesLanguage />
+      <KeyRelations />
+      <GameSettings />
+      <GameTrials />
+      <LifeListBackup />
+      <DataPacks />
     </div>
   );
 }
