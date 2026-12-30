@@ -2,6 +2,10 @@
 
 Newest first, each with its pull request. Open ones are in [tasks](tasks.md). Numbers are not used again. `npm run task -- done` adds a line.
 
+- 144 Laptop ([#382](https://github.com/adrien59cadri/living-patch/pull/382))
+- 122 Laptop ([#380](https://github.com/adrien59cadri/living-patch/pull/380))
+- 99 Laptop ([#381](https://github.com/adrien59cadri/living-patch/pull/381))
+- 94 Laptop ([#373](https://github.com/adrien59cadri/living-patch/pull/373))
 - 167 Pressures of each patch ([#378](https://github.com/adrien59cadri/living-patch/pull/378))
 - 175 Keep a game that cannot be replayed ([#367](https://github.com/adrien59cadri/living-patch/pull/367))
 - 165 Tools in the encyclopedia ([#368](https://github.com/adrien59cadri/living-patch/pull/368))
