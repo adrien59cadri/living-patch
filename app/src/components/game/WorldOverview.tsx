@@ -13,14 +13,15 @@ import type { Patch } from '../../lib/patches';
 import { useUserPreferences } from '../../hooks/useUserPreferences';
 import { openPlaces } from '../../lib/opening';
 import { mapPath } from '../../lib/playPaths';
+import { ideasOn, placesOn, RIVER_MAPS } from '../../lib/riverMaps';
 import { listed } from '../../lib/points';
 import { Crumbs } from './Crumbs';
 
-export function Restart({ decks, region, onReset }: { decks: Deck[]; region?: Deck['region']; onReset: () => void }) {
+export function Restart({ decks, region, regional = false, onReset }: { decks: Deck[]; region?: Deck['region']; regional?: boolean; onReset: () => void }) {
   const [stage, setStage] = useState<'idle' | 'asking' | 'done'>('idle');
   const places = decks.filter(d => !region || d.region === region).map(d => d.id);
   const names = worldPlaces().filter(id => !region || places.includes(id)).map(id => decks.find(d => d.id === id)?.name ?? id);
-  const label = region ? 'Restart this map' : 'Restart the world';
+  const label = region ? regional ? 'Restart the whole region' : 'Restart this map' : 'Restart the world';
   const scope = region ? REGIONS[region].label : 'all regions, including disabled maps';
   return (
     <section aria-label={label} className="rounded-xl border border-stone-200 bg-white p-4">
@@ -56,33 +57,43 @@ export function WorldOverview({ decks, patches, planned, paths, opened, addPack,
   const level = worldLevel();
   const { preferences } = useUserPreferences();
   const met = featuresOfMap(decks.filter(d => begunPlaces([d.id]).length > 0));
-  const maps = [...new Set([...decks, ...planned].map(d => d.region))].map(region => {
-    const places = decks.filter(d => d.region === region);
+  const regions = [...new Set([...decks, ...planned].map(d => d.region))];
+  const groups = regions.flatMap(region => [
+    ...RIVER_MAPS.filter(map => map.region === region).map(map => ({
+      id: map.id, name: map.name, region, places: placesOn(map, decks), future: ideasOn(map, planned),
+      to: `${mapPath(region)}?map=${map.id}`, isRegional: false,
+    })),
+    { id: region, name: REGIONS[region].label, region, places: decks.filter(d => d.region === region),
+      future: planned.filter(p => p.region === region), to: mapPath(region), isRegional: true },
+  ]);
+  const maps = groups.map(({ id, name, region, places, future, to, isRegional }) => {
     const begun = places.filter(d => started.has(`${d.id}/wild`));
     const active = begun.flatMap(d => patches.get(d.id)?.filter(p => p.board.animalsCome) ?? []);
     const chapters = active.reduce((n, { state }) => n + Math.min(LAST_CHAPTER, (state.long?.chapter ?? 1) - 1 + Number(isOver(state))), 0);
     const finished = active.filter(p => isFinished(p.state)).length;
-    const rivers = paths.flatMap(p => p.opens && places.some(d => d.id === p.opens!.to) ? [p.opens.to] : []);
-    const future = planned.filter(p => p.region === region);
+    const rivers = paths.flatMap(p => p.opens && (isRegional ? places.some(d => d.id === p.opens!.to) : p.between.some(id => places.some(d => d.id === id))) ? [p.opens.to] : []);
     const points = active.filter(p => canHelp(p.state)).reduce((n, p) => n + totalOf(p.board, p.state), 0);
-    const ids = places.map(d => d.id);
-    const waiting = preferences.allPlaces ? 0 : ids.length - openPlaces(places, readOpen({ region, places: ids }), begunPlaces(ids)).length;
+    const regionPlaces = decks.filter(d => d.region === region);
+    const ids = regionPlaces.map(d => d.id);
+    const open = openPlaces(regionPlaces, readOpen({ region, places: ids }), begunPlaces(ids));
+    const waiting = preferences.allPlaces ? 0 : places.filter(d => !open.includes(d.id)).length;
     const special = featuresOfMap(places);
-    return { region, special, places, waiting, begun, active, chapters, finished, rivers, future, points };
+    return { id, name, to, isRegional, special, places, waiting, begun, active, chapters, finished, rivers, future, points };
   });
   return (
     <div className="space-y-4 text-sm text-stone-700">
       <Crumbs />
       <header className="rounded-2xl bg-emerald-900 px-5 py-5 text-white">
         <h1 className="text-2xl font-bold">Your world</h1>
-        <p className="mt-1 text-emerald-50">Choose a region to tend a patch or see what connects its neighbors.</p>
-        <p className="mt-4"><strong className="text-xl">{maps.reduce((sum, m) => sum + m.points, 0)} points</strong> · from Let them come patches past chapter one</p>
+        <p className="mt-1 text-emerald-50">Choose a river map or region to tend a patch or see what connects its neighbors.</p>
+        <p className="mt-4"><strong className="text-xl">{maps.filter(m => m.isRegional).reduce((sum, m) => sum + m.points, 0)} points</strong> · from Let them come patches past chapter one</p>
         {level && <p className="mt-1 text-emerald-50">{LEVELS[level].icon} Difficulty: {LEVELS[level].name}</p>}
       </header>
       <div className="grid gap-4 md:grid-cols-2">
-        {maps.map(({ region, special, places, waiting, begun, active, chapters, finished, rivers, future, points }) => (
-          <Link key={region} to={mapPath(region)} className="rounded-2xl border border-stone-200 bg-white p-5 text-stone-700 no-underline hover:border-emerald-600">
-            <h2 className="flex justify-between gap-2 text-lg font-bold text-emerald-800">{REGIONS[region].label}<span aria-hidden="true">→</span></h2>
+        {maps.map(({ id, name, to, isRegional, special, places, waiting, begun, active, chapters, finished, rivers, future, points }) => (
+          <Link key={id} to={to} className="rounded-2xl border border-stone-200 bg-white p-5 text-stone-700 no-underline hover:border-emerald-600">
+            <h2 className="flex justify-between gap-2 text-lg font-bold text-emerald-800">{name}<span aria-hidden="true">→</span></h2>
+            {isRegional && RIVER_MAPS.some(map => map.region === id) && <p>Regional map · all places and map transfer</p>}
             {places.length > 0 && <>
             <p className="mt-2 font-medium">{begun.length} of {places.length} {places.length === 1 ? 'place' : 'places'} started{finished > 0 && ` · ✓ ${finished} finished`}{waiting > 0 && ` · ${waiting} not open yet`}</p>
             <progress aria-label="Places started" className="my-2 h-2 w-full accent-emerald-700" value={begun.length} max={places.length} />

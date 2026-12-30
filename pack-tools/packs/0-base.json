@@ -4489,6 +4489,38 @@
       }
     },
     {
+      "name": "Cramer Hill waterfront",
+      "icon": "🌳",
+      "region": "northeast_pa",
+      "map_spot": [3, 2],
+      "state": "idea",
+      "about": "A former landfill on the Delaware in Camden. The park project capped waste and stabilized the shoreline; how this would become a distinct playable choice still needs work.",
+      "real": {
+        "facts": ["The Cramer Hill Waterfront Park project redistributed waste and soil, added a clean cap and stabilized the shoreline."],
+        "links": [{"title": "Cramer Hill Waterfront Park project", "url": "https://www.cdmsmith.com/en/projects/breathing-new-life-into-the-delaware-river-shoreline"}]
+      },
+      "research": {
+        "step": "started",
+        "says": "The project is real. Its species and a distinct playable choice have not yet been established."
+      }
+    },
+    {
+      "name": "Washington Avenue Pier",
+      "icon": "🌾",
+      "region": "northeast_pa",
+      "map_spot": [3, 3],
+      "state": "idea",
+      "about": "A former pier on the Delaware in Philadelphia. The waterfront project added intertidal and riverside plants; a distinct playable choice and its outcome still need work.",
+      "real": {
+        "facts": ["The Washington Avenue Pier project included intertidal and riparian planting and public access."],
+        "links": [{"title": "Washington Avenue Pier opening", "url": "https://www.delawareriverwaterfront.com/what-we-build/project-updates/2014/08/15/washington-avenue-pier-now-open-on-the-waterfront"}]
+      },
+      "research": {
+        "step": "started",
+        "says": "The project is real. Its species, ecological outcomes and a distinct playable choice need research."
+      }
+    },
+    {
       "name": "Mountain brook",
       "icon": "🎣",
       "region": "northeast_pa",
