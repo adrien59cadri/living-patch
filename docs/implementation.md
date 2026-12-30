@@ -108,6 +108,8 @@ Paths below are relative to the repository root or to `app/src/` for frontend mo
 
 `riverMaps.ts` groups Pennsylvania places for the Pennypack and Delaware views. Their stable map IDs are URL query parameters; the old regional map remains available. Progress, opening, lessons, reset and LPMap2 transfer still use the full region, including paths between the two views.
 
+The tools catalogue reads the action registry and learning tree; `toolCatalog.ts` supplies place context and links to existing real-life lessons. Keep its entries complete when adding an action. Campaign availability comes from the playable story and its decks in the enabled packs.
+
 For player-facing rules, update [How to play](../app/src/pages/HowToPlayPage.tsx) alongside [game design](game-design.md).
 
 ### Where the rules are

@@ -24,6 +24,7 @@ const RelationshipDiagramPage = lazy(async () => {
 });
 
 const RealLifePage = lazy(() => import('./pages/RealLifePage'));
+const ToolsPage = lazy(() => import('./pages/ToolsPage'));
 const PlayMenuPage = lazy(() => import('./pages/PlayMenuPage'));
 const ReplayPage = lazy(() => import('./pages/ReplayPage'));
 const PlayPage = lazy(() => import('./pages/PlayPage'));
@@ -151,6 +152,7 @@ export default function App() {
                     <Route path="/play/campaign" element={<Navigate to="/play/story" replace />} />
                     <Route path="/play/how" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><HowToPlayPage /></Suspense>} />
                     <Route path="/real" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><RealLifePage /></Suspense>} />
+                    <Route path="/tools" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><ToolsPage /></Suspense>} />
                     <Route path="/learn" element={<LearnPage />} />
                     <Route path="/settings" element={<SettingsPage />} />
                     <Route path="/species/:id" element={<DetailPage />} />
