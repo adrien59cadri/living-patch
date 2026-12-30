@@ -8,7 +8,7 @@ import { MissionEnd } from '../components/game/MissionEnd';
 import { StoryMap } from '../components/game/StoryMap';
 import { useDataset } from '../hooks/useDataset';
 import { useUserPreferences } from '../hooks/useUserPreferences';
-import { beginStep, campaignBoard, eventsOf, finishStep, isStepDone, newCampaign, retryStep, stepOf, turnsIn, validStoryProgress } from '../lib/campaign';
+import { beginStep, campaignBoard, eventsOf, finishStep, isStepDone, newCampaign, retryStep, stepOf, storyLevel, turnsIn, validStoryProgress } from '../lib/campaign';
 import { eventEffect } from '../lib/events';
 import { blockedStoryCampaign, hasOlderStoryCampaign, readCampaign, readStoryCampaign, saveCampaign, saveStoryCampaign } from '../lib/gameStorage';
 import type { CampaignSave } from '../lib/gameStorage';
@@ -27,6 +27,7 @@ const count = (n: number, what: string) => `${n} ${what}${n === 1 ? '' : 's'}`;
 /** The missions of a campaign, one after another, on patches that stay */
 function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?: boolean }) {
   const { species, symbiosis, decks: normalDecks, storyDecks } = useDataset();
+  const { preferences } = useUserPreferences();
   const decks = story ? storyDecks : normalDecks;
   const readSave = story ? readStoryCampaign : readCampaign;
   const writeSave = story ? saveStoryCampaign : saveCampaign;
@@ -56,7 +57,7 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
   const latest = () => readSave(campaign.id) ?? save;
 
   const begin = () => {
-    const next = beginStep(campaign, save, data);
+    const next = beginStep(campaign, save, data, preferences.level);
     if (!next) { setError(true); return; }
     setError(false);
     lastMove.current = null;
@@ -145,7 +146,7 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
 
   if (story) return <div className="space-y-4 text-sm text-stone-700"><Crumbs />
     {hasOlderStoryCampaign(campaign.id) && <p role="status">The story campaign has changed. Start again on the new map; your old campaign save has been kept separately.</p>}
-    <StoryMap campaign={campaign} decks={decks} games={save.games} done={save.done} onBegin={begin} />
+    <StoryMap campaign={campaign} decks={decks} games={save.games} level={storyLevel(campaign, save, preferences.level)} done={save.done} onBegin={begin} />
     {error && <p role="alert">This patch could not be opened. Your saved game has been kept.</p>}
   </div>;
 
