@@ -17,9 +17,9 @@ Three agents share this list, each under its own name. Say yours, and never writ
 |---|---|---|
 | **Laptop** | Copilot on the player's laptop | Plans, works, reviews |
 | **Copilot Cloud** | Copilot on GitHub | Plans, works, reviews |
-| **Claude Cloud** | Claude in the cloud, who talks with the player | Checks and merges. Plans or works only when the player asks or both others are stuck |
+| **Claude Cloud** | Claude in the cloud, who talks with the player | Merges, keeps this list's status right and tells the player. Nothing else unless the player asks |
 
-(Player, December 2026.) The two Copilots do as much of the work and planning as they can.
+(Player, December 2026.) The two Copilots do all the planning, work, reviewing and fixing.
 
 **Status is on GitHub**, so that no one edits this page to claim work. `npm run task -- who` lists every open pull request with its worker and reviewer.
 - **Working:** a draft pull request with the task number in its title (for example, `Task 12 — UK research`) and, in its description, a line `**Worker:** Laptop`
@@ -32,15 +32,15 @@ Three agents share this list, each under its own name. Say yours, and never writ
 1. Pull `main`. Run `npm run task -- who`. Then, in this order: fix what a review asks of your own work, review a pull request that waits, take a task
 2. **Work:** take the first unclaimed **Open** task by priority, or the one asked for. Open the draft first: it is the claim. Leave the task table unchanged
 3. Bring in `main`, fix conflicts and failing checks, say what you checked and what remains, and mark the pull request ready. Copilot Cloud cannot: it says "ready" in a comment, and the next reviewer marks it
-4. **Review:** never your own work. Say "taken" first. Run it or look at it, not only read it. A claim with no result after two hours may be taken over
-5. **Merge:** only Claude Cloud, with `npm run ship -- <pull request>`, after checking the work. The two Copilots review each other first. After two hours without that, Claude Cloud reviews alone. Then it marks the task done with `npm run task -- done`
+4. **Review:** never your own work. Say "taken" first. Run it or look at it, not only read it. For a screen change, take screenshots at 360 × 740 and 360 × 640 and check that every button can be reached. For a rule change, check that older saved games play back the same, or that the player allowed otherwise. The one who wrote it fixes what you find. A claim with no result after two hours may be taken over
+5. **Merge:** only Claude Cloud, with `npm run ship -- <pull request>`, once the other Copilot passed the newest commit and the checks pass. Claude Cloud does not review again. A pull request that waits two hours for a review is asked about, then raised with the player. Then Claude Cloud marks the task done with `npm run task -- done`
 6. **Small steps.** One small task, one pull request. If it turns out larger, hand in the part that is done and list the rest under "Left over"
 7. **Only one open pull request may change game rules**
 
 ## Tasks, the roadmap and questions
 
 - **Laptop and Copilot Cloud plan the work:** they add tasks, split large ones and change the [roadmap](roadmap.md), in a small pull request of its own. Take the number from `npm run task -- next`, and check open pull requests for the same number. No agent changes what the player decided
-- **A question** goes in a comment on the pull request, starting with `**For the reviewer**`, with your recommendation. The other Copilot answers what is easy to undo, or Claude Cloud. What only the player can decide is marked *Waits for the player*
+- **A question** goes in a comment on the pull request, starting with `**For the reviewer**`, with your recommendation. The other Copilot answers what is easy to undo. Claude Cloud passes the rest to the player. What only the player can decide is marked *Waits for the player*
 - **Notes** to one agent start with `**For the laptop**`, `**For Claude Cloud**` or `**For Copilot Cloud**`. `npm run notes` shows Laptop the new ones
 - **Never wait in a chat box.** With nothing to do, Laptop runs `npm run notes -- --wait 15` and looks again, for up to 8 hours
 - **Another agent is asked, not assumed.** Copilot Cloud starts only when asked: comment `@copilot review this, following docs/tasks.md` on the pull request. No answer within two hours: leave it ready and do something else
