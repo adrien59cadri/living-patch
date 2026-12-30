@@ -23,7 +23,7 @@ const LINK = 'inline-block py-1 font-medium text-emerald-700 underline';
 
 /** All the ways to play, including the old world map. */
 export default function PlayMenuPage() {
-  const { decks, planned } = usePlaces();
+  const { decks, planned, storyDecks, storyCampaigns } = usePlaces();
   const { preferences } = useUserPreferences();
   const [params] = useSearchParams();
   const [resume] = useState(() => resumeOf(decks, dailySeed(new Date())));
@@ -45,7 +45,9 @@ export default function PlayMenuPage() {
         </Link>
       )}
       <Group id="campaign" title="Campaign" about="A story told through the land, one place at a time.">
-        <li className="py-3 text-sm text-stone-600">Coming soon</li>
+        {storyCampaigns.some(c => c.steps.every(s => storyDecks.some(d => d.id === s.place)))
+          ? <Row to="/play/story-map" name="Story campaign">A story told through the land</Row>
+          : <li className="py-3 text-sm text-stone-600">Coming soon</li>}
       </Group>
       <Group id="single" title="Skirmish" about="One patch, for its own sake. You choose the cards.">
         <Row to={TODAY} name="Today's patch">{DAY_WORDS[day]}</Row>

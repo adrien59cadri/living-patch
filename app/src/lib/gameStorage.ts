@@ -221,6 +221,7 @@ export function restartWorld(scope?: MapScope) {
 }
 
 const CAMPAIGN_KEY = 'living-patch-game-campaign-v1';
+const STORY_CAMPAIGN_KEY = 'living-patch-game-story-campaign-v1';
 /** A campaign being played. Its patches are apart from the long games of the map */
 export interface CampaignSave {
   id: string;
@@ -286,11 +287,14 @@ export function freshStart(): boolean {
   }
 }
 
-export const readCampaign = (id: string): CampaignSave | null => {
-  const save = read(CAMPAIGN_KEY) as Partial<CampaignSave>;
+const readCampaignFrom = (key: string, id: string): CampaignSave | null => {
+  const save = read(key) as Partial<CampaignSave>;
   return save.id === id && typeof save.done === 'number' && Array.isArray(save.chosen) && save.games && Object.values(save.games).every(g => playable(g.rules)) ? (save as CampaignSave) : null;
 };
+export const readCampaign = (id: string): CampaignSave | null => readCampaignFrom(CAMPAIGN_KEY, id);
 export const saveCampaign = (save: CampaignSave | null) => write(CAMPAIGN_KEY, save ?? {});
+export const readStoryCampaign = (id: string): CampaignSave | null => readCampaignFrom(STORY_CAMPAIGN_KEY, id);
+export const saveStoryCampaign = (save: CampaignSave | null) => write(STORY_CAMPAIGN_KEY, save ?? {});
 
 const MODE_KEY = 'living-patch-game-mode';
 /** Today's patch, the long game, or the one where animals come by themselves */

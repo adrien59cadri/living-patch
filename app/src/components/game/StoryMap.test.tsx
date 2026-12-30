@@ -1,0 +1,39 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { buildIndexes } from '../../data';
+import { basePack } from '../../test/realData';
+import { StoryMap } from './StoryMap';
+
+describe('the story campaign map', () => {
+  it('opens only the next patch and marks the first finished', () => {
+    const [old] = buildIndexes([basePack]).campaigns;
+    const campaign = { ...old, steps: [
+      { ...old.steps[0], id: 'first', name: 'First patch' },
+      { ...old.steps[0], id: 'second', name: 'Second patch' },
+    ] };
+    const begin = vi.fn();
+    const view = render(<StoryMap campaign={campaign} done={0} onBegin={begin} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Begin First patch' }));
+    expect(begin).toHaveBeenCalledOnce();
+    expect(screen.queryByRole('button', { name: 'Begin Second patch' })).toBeNull();
+    expect(screen.getByText(/Locked until/)).toBeVisible();
+    view.rerender(<StoryMap campaign={campaign} done={1} onBegin={begin} />);
+    expect(screen.getByText('· Finished')).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Begin Second patch' })).toBeVisible();
+  });
+
+  it('keeps story-only decks and campaigns out of ordinary indexes', () => {
+    const [deck] = basePack.data.decks;
+    const [campaign] = basePack.data.campaigns;
+    const storyDeck = { ...deck, id: 'test_story_deck', campaign_only: true as const };
+    const story = { ...campaign, id: 'test_story', story: true as const,
+      steps: [{ ...campaign.steps[0], place: storyDeck.id }] };
+    const pack = { ...basePack, data: { ...basePack.data,
+      decks: [...basePack.data.decks, storyDeck], campaigns: [...basePack.data.campaigns, story] } };
+    const data = buildIndexes([pack]);
+    expect(data.storyDecks.map(d => d.id)).toEqual([storyDeck.id]);
+    expect(data.decks.some(d => d.id === storyDeck.id)).toBe(false);
+    expect(data.storyCampaigns.map(c => c.id)).toEqual([story.id]);
+    expect(data.campaigns.some(c => c.id === story.id)).toBe(false);
+  });
+});

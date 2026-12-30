@@ -8,6 +8,7 @@ The data behind the app, and the tools that check it.
 - **A guide** is a list of the species of one region. It says only what differs there: status, keystone role, a different description.
 - **A deck** is the species and dangers of one game, chosen from one guide.
 - A story campaign deck can name its available `campaign_tools` and explain deliberately omitted tools. Other game modes ignore this list.
+- A story campaign uses `story: true` and only decks marked `campaign_only: true`. Those decks stay out of Skirmish, the archive and ordinary place lists. Do not publish a story deck until cross-patch knowledge and its starting snapshots are implemented.
 - **A pack** is what people download: any number of guides and decks. Packs never change each other's data.
 
 | Path | What it holds |

@@ -125,10 +125,12 @@ describe('DiagramCard - Direct Relationships Display', () => {
       connections: new Map(),
       currentIdByAlias: new Map(),
       decks: [],
+      storyDecks: [],
       paths: [],
       lines: [],
       planned: [],
       campaigns: [],
+      storyCampaigns: [],
     });
   });
 
@@ -297,10 +299,12 @@ describe('DiagramCard - Direct Relationships Display', () => {
       connections: new Map(),
       currentIdByAlias: new Map(),
       decks: [],
+      storyDecks: [],
       paths: [],
       lines: [],
       planned: [],
       campaigns: [],
+      storyCampaigns: [],
     });
 
     const { container } = render(

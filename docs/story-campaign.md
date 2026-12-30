@@ -1,6 +1,6 @@
 # The story campaign
 
-Design for a campaign of its own, separate from the world map. Nothing here is built. First map designed by the player, December 2026.
+Design for a campaign of its own, separate from the world map. The map and separate-save frame exist, but no story patch is playable yet. First map designed by the player, December 2026.
 
 **Why separate** (the player): the world map is a mix of everything, without one cohesive story. Here the story comes first, and each map and patch is made to serve it.
 
@@ -46,8 +46,8 @@ They share the species, links, sources, pictures and rules of the simulation. Th
 | The player sees | What it is | Now |
 |---|---|---|
 | **Campaign** | The story, map after map | To build |
-| **Skirmish** | One patch for its own sake. Today's patch, Long and Practice | Built, as "Single patch" |
-| **Archive**, on the side | The world map as it is today, to look at and learn from | Built, as "World". Gets nothing new |
+| **Skirmish** | One patch for its own sake. Today's patch, Long and Practice | Built |
+| **Archive**, on the side | The world map as it is today, to look at and learn from | Built. Gets nothing new |
 
 The archive goes away once we have taken from it what we need ([task 164](tasks.md#164-take-the-old-world-away)). Its patches come back with their IDs, but with new links and a story ([task 163](tasks.md#163-what-each-old-patch-is-good-for)). Part of Pennypack Creek may become a campaign map.
 

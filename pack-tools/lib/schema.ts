@@ -330,6 +330,8 @@ export const DeckSchema = z
     region: RegionSchema,
     /** A patch can use a coastal guide while appearing on an adjoining map. */
     map_region: RegionSchema.optional(),
+    /** A story-only deck is not offered in Skirmish or the archive. */
+    campaign_only: z.literal(true).optional(),
     settlement: z.object({
       species: TaxonId,
       plankton: z.record(TaxonId, EvidenceSchema),
@@ -458,7 +460,7 @@ export const CampaignStepSchema = z
 
 /** A story of missions in several places, played in order */
 export const CampaignSchema = z
-  .object({ id: z.string().regex(PACK_ID_PATTERN), name: z.string().min(1), about: z.string().min(1), steps: z.array(CampaignStepSchema).min(1), end: z.string().min(1) })
+  .object({ id: z.string().regex(PACK_ID_PATTERN), story: z.literal(true).optional(), name: z.string().min(1), about: z.string().min(1), steps: z.array(CampaignStepSchema).min(1), end: z.string().min(1) })
   .strict();
 
 /** A place that is not a game yet: being made, or only an idea. `about` says what the player would do there */

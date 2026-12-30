@@ -40,6 +40,8 @@ Browser storage holds user data. The [service worker](../app/service-worker.js) 
 | Achievements | [recordStore.ts](../app/src/lib/recordStore.ts) keeps high scores and firsts. Starting a patch or the map over leaves them. Only Settings clears them. It must not import `game.ts`. What earns them is in `records.ts`. |
 | Campaign | `CampaignSave` holds its own per-place games, mission progress, choices and undo boundary. Keep step and choice IDs stable and append events to `EVENT_IDS` in [campaign-events.ts](../pack-tools/lib/campaign-events.ts). |
 
+The story campaign uses a separate storage key from the older trial. Its `story` campaigns and `campaign_only` decks are exposed separately from ordinary place indexes; the map offers only the next unfinished patch. No story deck is published yet. Do not enable one until starting campaign knowledge can be snapshotted for replay.
+
 [World resets](../app/src/lib/gameStorage.ts) remove only `/wild` games. A regional reset filters retained connections and visits by the pack’s place IDs. It overrides legacy shared lessons with an empty regional list. Other regions inherit the original lessons until they write their own. The world reset also covers disabled packs. A standalone game keeps its moves and starting help. Its slot records `countedFrom` so pre-reset moves cannot silently restore cleared connections. A regional restart advances only that region’s score history.
 
 See [Life List behavior](life-list.md) for badge calculations, viewing and backup limitations.
