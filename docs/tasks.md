@@ -56,6 +56,7 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 168 | [Balance the first campaign map](#168-balance-the-first-campaign-map) | Script, then numbers | Medium | 1 | After 161 |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
 | 172 | [New players start in the campaign](#172-new-players-start-in-the-campaign) | App | Small | 1 | After 161 |
+| 185 | [Make the first patch clear](#185-make-the-first-patch-clear) | App | Medium | 1 | Open |
 | 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | 2 | After 161 |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Waits for the player |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
@@ -634,3 +635,15 @@ From the player: technology is earned in the campaign. What it has not unlocked 
 From the player: the campaign is the tutorial. Once the first map can be played, a new player starts there, not in the daily puzzle. Skirmish and the daily puzzle stay in the menu. The guide of today says that it is for Skirmish.
 
 **Done when** browser tests at 360 px cover a new player and a returning one, old links open as before, and How to play says it.
+
+## 185. Make the first patch clear
+
+From the player, on a phone, playing "An empty bank":
+
+1. **Say the goals at the top.** It shows only "Goals met: 0 of 3". Name the three goals of this beat, with progress, before anything else. The long note below ("Finish with the land looked after...") does not say them: show only what fits this beat
+2. **Volunteers first.** Inviting volunteers is the most important action: put it first, on the left
+3. **Nothing about ponds, dams or beavers on patch ①.** "Room for a pond", "Dam the creek" and beavers confuse: this patch's tools are only those in its `campaign_tools`. Hide the rest in every view and beat, and do not offer them
+
+**Watch out**: keep World map and Skirmish screens and rules unchanged. Campaign saves may be discarded while the story is in development.
+
+**Done when** browser tests at 360 px cover the three points in both beats, with pictures in the pull request.
