@@ -13,12 +13,36 @@ export const workerOf = body => new RegExp(`^\\*\\*Worker:\\*\\* (${NAME})`, 'm'
 
 /** The newest "**Review by Name:** taken", "passed <commit>" or "changes" */
 export function reviewOf(comments) {
-  const mark = new RegExp(`^\\*\\*Review by (${NAME}):\\*\\* (taken|passed ([0-9a-f]{7,40})|changes)`);
+  const mark = new RegExp(`^\\*\\*Review by (${NAME}):\\*\\* (taken|passed ([0-9a-f]{7,40})|changes)`, 'm');
+  const read = body => {
+    let fence;
+    const lines = (body ?? '').split(/\r?\n/).map(line => {
+      if (fence) {
+        const close = /^ {0,3}(`+|~+)[ \t]*$/.exec(line);
+        if (close && close[1][0] === fence[0] && close[1].length >= fence.length) fence = undefined;
+        return '';
+      }
+      if (/^( {0,3}>| {4}|\t)/.test(line)) return '';
+      const open = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
+      if (open && (open[1][0] !== '`' || !open[2].includes('`'))) {
+        fence = open[1];
+        return '';
+      }
+      return line;
+    });
+    for (const paragraph of lines.join('\n').split(/\n[ \t]*\n/)) {
+      const withoutCode = paragraph.replace(/(?<!`)(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)/g,
+        code => code.replace(/[^\n]/g, ' '));
+      const match = mark.exec(withoutCode);
+      if (match) return match;
+    }
+  };
   return comments
-    .filter(c => trusted(c.user) && mark.test(c.body))
+    .filter(c => trusted(c.user))
     .sort((a, b) => a.created_at.localeCompare(b.created_at))
-    .map(c => {
-      const [, by, verdict, commit] = mark.exec(c.body);
+    .map(c => read(c.body))
+    .filter(Boolean)
+    .map(([, by, verdict, commit]) => {
       return { by, verdict: commit ? 'passed' : verdict, commit };
     })
     .at(-1);
