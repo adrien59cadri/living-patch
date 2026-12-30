@@ -31,7 +31,7 @@ function nameIn(name: CommonName, language: Language): CommonName {
 export function localizePack({ taxa, data }: BundledPack, language: Language): LocalPack {
   const say = (text: Text) => textIn(text, language);
   const realIn = (real: BundledPack['data']['decks'][number]['real']) =>
-    real && { facts: real.facts.map(say), links: real.links.map(l => ({ title: say(l.title), url: l.url })) };
+    real && { ...(real.fictional !== undefined && { fictional: real.fictional }), facts: real.facts.map(say), links: real.links.map(l => ({ title: say(l.title), url: l.url })) };
   const researchIn = (research: BundledPack['data']['decks'][number]['research']) => research && { ...research, says: say(research.says) };
   return {
     taxa: taxa.map(({ short_name, ...taxon }) => {

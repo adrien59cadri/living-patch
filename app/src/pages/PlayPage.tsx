@@ -187,7 +187,7 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
           {mode === 'wild' && !isGuided ? 'Care for the land, and animals come.' : 'Add species that depend on each other. The longer the food chain, the more points.'}
         </p>
         {place && !isGuided && (mode === 'wild' ? <p className="mt-1 text-sm text-stone-600"><span aria-hidden="true">📍</span> {place.near} · {place.species.length} species</p> : <PlacePicker places={decks} place={place} onChange={changePlace} />)}
-        <p className="mt-1 text-sm"><Link to="/play/how" className="inline-block py-1 font-medium text-emerald-700 underline">How to play</Link> <span aria-hidden="true">·</span> <Link to={place ? realPlace(place.id) : '/real'} className="inline-block py-1 font-medium text-emerald-700 underline">The real place</Link></p>
+        <p className="mt-1 text-sm"><Link to="/play/how" className="inline-block py-1 font-medium text-emerald-700 underline">How to play</Link> <span aria-hidden="true">·</span> <Link to={place ? realPlace(place.id) : '/real'} className="inline-block py-1 font-medium text-emerald-700 underline">{place?.real?.fictional ? 'The research behind this place' : 'The real place'}</Link></p>
       </div>
       {!isGuided && place?.state === 'development' && <p className="rounded-lg bg-amber-50 p-3 text-sm"><strong>🚧 In development.</strong> {place.missing}</p>}
       {!isGuided && mode === 'long' && longBoard && !longBoard.standsAlone && (
