@@ -2,6 +2,9 @@
 
 Newest first, each with its pull request. Open ones are in [tasks](tasks.md). Numbers are not used again. `npm run task -- done` adds a line.
 
+- 120 From turf to meadow ([#372](https://github.com/adrien59cadri/living-patch/pull/372))
+- 119 Sources for how soil starts ([#371](https://github.com/adrien59cadri/living-patch/pull/371))
+- 84 Sources for kinds of wood ([#369](https://github.com/adrien59cadri/living-patch/pull/369))
 - 160 A dry creek that becomes a pond ([#357](https://github.com/adrien59cadri/living-patch/pull/357))
 - 139 Known, accessible, paid ([#359](https://github.com/adrien59cadri/living-patch/pull/359))
 - 176 Words that match the game ([#362](https://github.com/adrien59cadri/living-patch/pull/362))
