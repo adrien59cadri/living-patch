@@ -83,7 +83,7 @@ A 💡 after a condition means that it is the proposal, not today's rule: today 
 
 Not today: chapter 4 asks for that group by name. So it can only be learned later if there is another way to finish. The player's other idea gives one: **native plants smother the weeds** ([measured](simulation-audit.md#native-plants-that-smother-weeds)). In all seven places, a careful player without the group reaches the end of chapter 3 no later than with it, and then holds the ground free of weeds. The nursery is not needed to finish any place.
 
-So the order is: smothering first ([task 91](https://github.com/adrien59cadri/living-patch/pull/325)), then what is known and when ([task 139](tasks.md#139-known-accessible-paid)).
+So the order is: smothering first ([task 91](https://github.com/adrien59cadri/living-patch/pull/325)), then what is known and when ([task 139](tasks-done.md)).
 
 ## When the yearly hunt opens
 
@@ -136,6 +136,6 @@ One branch is one row that scrolls sideways, with four circles joined by a line,
 
 1. [Task 138](https://github.com/adrien59cadri/living-patch/pull/314): show today's actions as a tree by chapter. No rule changes
 2. [Task 91](https://github.com/adrien59cadri/living-patch/pull/325): native plants smother weeds, as another way to finish
-3. [Task 139](tasks.md#139-known-accessible-paid): known, accessible, paid
+3. [Task 139](tasks-done.md): known, accessible, paid
 4. [Task 140](tasks.md#140-volunteer-levels-that-do-something-new): volunteer levels
 5. New steps for banks and surveys, one at a time, once [task 137](https://github.com/adrien59cadri/living-patch/pull/316) has sources

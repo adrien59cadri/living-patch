@@ -2,6 +2,8 @@
 
 Newest first, each with its pull request. Open ones are in [tasks](tasks.md). Numbers are not used again. `npm run task -- done` adds a line.
 
+- 160 A dry creek that becomes a pond ([#357](https://github.com/adrien59cadri/living-patch/pull/357))
+- 139 Known, accessible, paid ([#359](https://github.com/adrien59cadri/living-patch/pull/359))
 - 176 Words that match the game ([#362](https://github.com/adrien59cadri/living-patch/pull/362))
 - 173 What keeps a meadow open ([#363](https://github.com/adrien59cadri/living-patch/pull/363))
 - 163 What each old patch is good for ([#365](https://github.com/adrien59cadri/living-patch/pull/365))
