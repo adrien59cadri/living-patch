@@ -758,11 +758,16 @@ From the player: a meadow is meant to depend on grazing animals, such as bison. 
 
 ## 174. A box of pieces for new maps
 
-From the player: keep what the old world has, so that new maps can be put together from it like pieces of a puzzle, and draw IDs from it.
+From the player: document the actions and the IDs properly, so that new maps can be put together from them like pieces of a puzzle. The plans for places are documented already: keep them. The species don't change, so don't copy the catalogue.
 
-A script writes `docs/pieces.md` from the data and code, never by hand: every place and planned place with its ID, map, land, species IDs, actions and links to other places; every species with the places that use it; every action with where it can be used. Say which command writes it, and let a check fail when it is out of date. Add no new facts.
+A script writes `docs/pieces.md` from the data and code, never by hand:
+- **Actions:** each with its ID, what it does, what it needs first, its price and where it can be used
+- **Places:** every place and planned place with its ID, map, land, actions, links to other places, and a link to its plan or sheet if there is one
+- **Species:** only the IDs that each place uses, with a pointer to the catalogue
 
-**Done when** the page lists every deck, planned place, species and action, a test finds none missing, and `npm run check` passes. It links from [the story campaign](story-campaign.md).
+Say which command writes it, and let a check fail when it is out of date. Add no new facts and remove no plan.
+
+**Done when** the page lists every deck, planned place and action, a test finds none missing, and `npm run check` passes. It links from [the story campaign](story-campaign.md).
 
 ## 175. Keep a game that cannot be replayed
 
