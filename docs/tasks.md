@@ -39,8 +39,6 @@ The reviewer sets the priority. When a map is finished, the tasks of the next on
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
 | 62 | [Smaller screens](#62-smaller-screens) | Repo | Small | 2 | Open |
 | 125 | [Smaller screens: Map](#125-smaller-screens-map) | Repo | Small | 2 | Open |
-| 126 | [Smaller screens: Game](#126-smaller-screens-game) | Repo | Small | 2 | Open |
-| 61 | [Tidy the documents](#61-tidy-the-documents) | Docs | Small | 2 | Open |
 | 133 | [River maps for France and the coast](#133-river-maps-for-france-and-the-coast) | App | Medium | 2 | Open |
 | 139 | [Known, accessible, paid](#139-known-accessible-paid) | Rules | Medium | 2 | Open |
 | 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 2 | After 88 |
@@ -155,19 +153,6 @@ The reviewer suggests 1 first, with more places than one needs to finish. See [m
 
 **Done when** the plan shows for one map at least three moments with a real choice, and no code has changed.
 
-## 61. Tidy the documents
-
-**Goal.** A reader finds today's rules, the plans and the history without comparing pages.
-
-**Do**
-- **Water**: move what the game does now from `water-plan.md` to the game design. Keep open questions in a short plan and archive the rest
-- **Late game**: keep the proposals and the player's codes. Archive trials that were settled
-- The roadmap, places and archive are done ([#309](https://github.com/adrien59cadri/living-patch/pull/309))
-
-**Watch out**: the player's decisions and quotes stay word for word. Every rule on a page is checked against the code. Run `check:docs`.
-
-**Done when** the pull request has a table of what went where, and the docs outside knowledge and archive have fewer words than before.
-
 ## 62. Smaller screens
 
 **Goal.** Four screens each do too much in one function. Changes to them collide, and mistakes hide.
@@ -188,10 +173,6 @@ The reviewer suggests 1 first, with more places than one needs to finish. See [m
 ## 125. Smaller screens: Map
 
 Build the map, the place details and the new game of `MapPage.tsx` apart. Rules and "done when" as in [task 62](#62-smaller-screens).
-
-## 126. Smaller screens: Game
-
-Build the parts of `Game.tsx` apart. Rules and "done when" as in [task 62](#62-smaller-screens).
 
 ## 66. Place sheets: the salmon river
 
