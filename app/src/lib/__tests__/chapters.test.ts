@@ -139,6 +139,70 @@ describe('finishing changing land as itself', () => {
     expect(current.chapters![1].job).toContain('Keep the pond and its beavers.');
   });
 
+  describe('invaders that stay', () => {
+    it('counts arrivals, prompt pulling, persistence and regrowth by rules version in both modes', () => {
+      const deck = decks.find(d => d.id === 'pennypack')!;
+      for (const make of [longGameIn, wildGameIn]) for (const rules of [24, 25, 26, 27, 28]) {
+        const original = make(deck, species, symbiosis, 'long-hard-a', rules)!;
+        const weed = original.invaders.find(i => !i.pest)!;
+        const board = { ...original, invaders: [{ ...weed, arrives: 1, every: 0 }] };
+        const initial = startGame(board);
+        const start = { ...initial, cover: {}, regrowing: {}, effort: 100,
+          long: { ...initial.long!, strikes: 999, lastInvader: 0 } };
+        const arrived = play(board, start, end);
+        expect(arrived.cover[weed.species.id]).toBe(1);
+        expect(arrived.long!.lastInvader).toBe(rules < 28 ? 1 : 0);
+
+        const pulled = play(board, arrived, { type: 'pull', id: weed.species.id });
+        expect(pulled.cover[weed.species.id]).toBeUndefined();
+        const cleared = play(board, pulled, end);
+        expect(cleared.long!.lastInvader).toBe(rules < 28 ? 1 : 0);
+
+        const stayed = play(board, arrived, end);
+        expect(stayed.cover[weed.species.id]).toBeGreaterThan(0);
+        expect(stayed.long!.lastInvader).toBe(2);
+
+        const regrowing = { ...pulled, regrowing: { [weed.species.id]: { back: 2, planted: 0 } } };
+        const returned = play(board, regrowing, end);
+        expect(returned.cover[weed.species.id]).toBe(1);
+        expect(returned.long!.lastInvader).toBe(rules < 28 ? 2 : 0);
+      }
+    });
+
+    it('treats a weed removed by the crew and arriving again on the same turn as new', () => {
+      const deck = decks.find(d => d.id === 'pennypack')!;
+      const original = longGameIn(deck, species, symbiosis, 'long-hard-a', 28)!;
+      const weed = original.invaders.find(i => !i.pest)!;
+      const board = { ...original, invaders: [{ ...weed, arrives: 1, every: 0 }] };
+      const start = startGame(board);
+      const before = { ...start, cover: { [weed.species.id]: 1 },
+        long: { ...start.long!, hasCrew: true, strikes: 999, lastInvader: 0 } };
+      const after = play(board, before, end);
+      expect(after.cover[weed.species.id]).toBe(1);
+      expect(after.long!.lastInvader).toBe(0);
+    });
+
+    it('counts a pest only after it stays, and keeps the old goal wording for old games', () => {
+      const deck = decks.find(d => d.id === 'worn_field')!;
+      for (const make of [longGameIn, wildGameIn]) for (const rules of [27, 28]) {
+        const original = make(deck, species, symbiosis, 'long-hard-w1~fallow', rules)!;
+        const initial = startGame(original);
+        const pest = make(decks.find(d => d.id === 'pennypack')!, species, symbiosis, 'long-hard-a', rules)!.invaders.find(i => i.pest)!;
+        const board = { ...original, invaders: [{ ...pest, arrives: 1, every: 0, targets: [initial.patch[0]],
+          pest: { ...pest.pest!, eatenBy: [], onlySlowed: true } }] };
+        const start = { ...initial, cover: {}, long: { ...initial.long!, strikes: 999, lastInvader: 0 } };
+        expect(goalsNow(board, start).some(goal => goal.text === (rules === 28
+          ? '3 turns in which no invader stays' : '3 turns without an invader'))).toBe(true);
+        const arrived = play(board, start, end);
+        expect(arrived.cover[pest.species.id]).toBe(1);
+        expect(arrived.long!.lastInvader).toBe(rules === 28 ? 0 : 1);
+        const stayed = play(board, arrived, end);
+        expect(stayed.cover[pest.species.id]).toBeGreaterThan(0);
+        expect(stayed.long!.lastInvader).toBe(2);
+      }
+    });
+  });
+
   it('reports the loss and recovery when the pond falls below marsh', () => {
     const deck = decks.find(d => d.id === 'beaver_pond')!;
     const message = 'The pond has lost its marsh water and cannot meet its goal. Repair the dam and feed the beavers to bring the water back.';

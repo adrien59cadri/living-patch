@@ -104,6 +104,7 @@ export default function HowToPlayPage() {
             <li><strong>After that</strong> the place is finished: it gets a ✓ on the map and keeps it, whatever is lost later. The land is yours to shape.</li>
           </List>
           <p>In new games, chapters 3 and 4 of a beaver pond need four beavers, at least marsh water, and four kinds that depend on water. Old fields need three turns without thicket and ten kinds of grasses or wildflowers. If the pond dries or the field closes in, the turn's news tells you how to bring it back. Smaller decks ask for fewer kinds. These numbers are game choices.</p>
+          <p>In new games, a goal for turns when no invader stays counts a new arrival as clear. Pull it before ending the next turn; if an invader or pest stays through a turn, the count starts again. One that grows back counts as a new arrival.</p>
           <p>
             From chapter 2 on you can dig a pond for {CHAPTER_POND_COST} effort where the ground allows it, arrange a yearly hunt, and train your volunteers for {CREW_COST} effort: they then pull out one invasive plant a turn, once it has been here for a turn.
             From chapter 3 on a deer fence ({DEER_FENCE_COST}) keeps deer out for good, and a plant nursery ({NURSERY_COST}) adds {NURSERY_GROWS} a turn to the plant you have the fewest of, or to one you pick on the volunteers tile. Picking costs nothing, but it counts as doing something, so quiet turns start again.

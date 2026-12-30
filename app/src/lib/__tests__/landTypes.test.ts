@@ -5,6 +5,7 @@ import { buildIndexes } from '../../data';
 import { basePack, coastPack, francePack } from '../../test/realData';
 import { longGameIn, wildGameIn } from '../decks';
 import { play, startGame } from '../game';
+import { isOver } from '../ground';
 import { seededRandom } from '../random';
 import type { GameState } from '../board';
 import { GROWTH, ladderOf } from '../land';
@@ -46,6 +47,10 @@ describe('the shared list of land types', () => {
       let state = startGame(board);
       expect(typeOf(state)).toBe(begins_as);
       while (state.turn < 40) {
+        if (isOver(state)) {
+          state = play(board, state, { type: 'goOn' });
+          continue;
+        }
         const next = play(board, state, choose(board, state, policy, random));
         if (next === state) break;
         if (typeOf(next) !== typeOf(state)) seen.add(`${typeOf(state)} → ${typeOf(next)}`);

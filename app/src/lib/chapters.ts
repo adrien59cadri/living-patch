@@ -5,7 +5,7 @@ import { damBuilders, isThreatened, isWet, likesWetGround } from './ground';
 import { floorPlants } from './landSteps';
 import { BEAVERS_DAM, HEDGE_KINDS, KEYSTONE_LINKS, LIVING_BANK, PILLAR_LINKS, THRIVING_AT } from './numbers';
 import { isThriving, pillarsOf } from './score';
-import { LAND_GOALS_RULES, LONG_RULES } from './rules';
+import { LAND_GOALS_RULES, LONG_RULES, STAYING_INVADERS_RULES } from './rules';
 import { bankOf, hedgeOf, setbackOf } from './trouble';
 import type { Board, GameState, Need } from './board';
 import { belongsIn, onlyIn, settingById } from './settings';
@@ -393,7 +393,7 @@ export function goalsNow(board: Board, state: GameState): Progress[] {
       case 'hedges': return count(`${HEDGE_KINDS} kinds of hedge trees and shrubs`, hedgeOf(board, state.patch).length, HEDGE_KINDS, 'Such as oak, hazel, hawthorn and gorse. Their cards say so. Together they stop muddy runoff.');
       case 'gravel': return count(`${goal.count} kinds that need clean gravel`, state.patch.filter(id => board.speciesById.get(id)!.clean_gravel).length, goal.count, 'Salmon, trout, brook lampreys and pearl mussels. Mud in the stream drives them out.');
       case 'top_hunters': return count(`${goal.count} hunters that nothing here hunts`, here(board.topHunters!), goal.count, 'Such as hawks, owls and foxes. Each needs prey to live on.');
-      case 'clear': return count(`${goal.turns} turns without an invader`, state.turn - Math.max(long.lastInvader ?? 0, long.began ?? 0), goal.turns, 'Pull invaders out as soon as they come, and plant natives in their place.');
+      case 'clear': return count((board.rules ?? 0) >= STAYING_INVADERS_RULES ? `${goal.turns} turns in which no invader stays` : `${goal.turns} turns without an invader`, state.turn - Math.max(long.lastInvader ?? 0, long.began ?? 0), goal.turns, 'Pull invaders out as soon as they come, and plant natives in their place.');
       case 'pillars': return count(`${goal.count} pillars`, pillarsOf(board, state.patch).size, goal.count, `Species with ${PILLAR_LINKS} links or more in your patch, or ${KEYSTONE_LINKS} for a keystone. They have a green 🔗.`);
       case 'storm': {
         const { setback, strikes } = setbackOf(board, state);

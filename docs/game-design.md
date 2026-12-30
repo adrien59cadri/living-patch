@@ -116,6 +116,8 @@ A deck without a grazer has no roaming herd. [Herd rules](../app/src/lib/herd.ts
 
 Invader cover can reach three steps. A weed concentrates harm on a plant. Pulling gets more expensive as it spreads. Replanting gives cleared ground a chance to stay clear. Trained volunteers can help once chapters open.
 
+From rules 28, a clear-turn goal is interrupted only when an invader or pest present when End is pressed remains through the turn. A new arrival or a weed that grows back does not interrupt it until it stays. Older saves keep counting any invader present at the end.
+
 **Native plants can smother weeds**, from chapter three on (rules 25, [smother.ts](../app/src/lib/smother.ts)). In woods and along creeks that takes 6 kinds of trees, shrubs or vines that shade and 8 other kinds that cover the ground. In fields, ponds and marshes it takes 12 kinds that cover the ground. Only thriving kinds count. While they hold, weeds lose a step each turn, none comes back, and new ones find no room. Pests are not plants, so they still come. Chapter four accepts this in place of trained volunteers.
 
 - **Where it comes from**: native herbs held garlic mustard back, and dense trees and shrubs shaded out reed canarygrass ([K228 and K229](knowledge/sources.md)). It is about shade and cover, not a number of kinds. **The numbers are ours**, chosen by [measuring](simulation-audit.md#which-set-of-plants). **Simplified**: in the Pennypack Preserve it takes 25 years of care first (K12), and many weed seeds can still win.
