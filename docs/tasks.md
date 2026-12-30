@@ -27,8 +27,7 @@ The reviewer sets the priority. When a map is finished, the tasks of the next on
 
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
-| 143 | [Always a plant on offer](#143-always-a-plant-on-offer) | Rules | Small | 1 | Open |
-| 131 | [Build the worn-out field](#131-build-the-worn-out-field) | Data, then game | Medium | 1 | After 143 |
+| 131 | [Build the worn-out field](#131-build-the-worn-out-field) | Data, then game | Medium | 1 | Open |
 | 132 | [What is finished on each map](#132-what-is-finished-on-each-map) | App | Small | 1 | Open |
 | 82 | [The Meadow grows into a wood](#82-the-meadow-grows-into-a-wood) | Game | Large | 2 | Open |
 | 83 | [Species that move to a neighbor, with a limit](#83-species-that-move-to-a-neighbor-with-a-limit) | Script, then game | Medium | 2 | After 82 |
@@ -47,8 +46,6 @@ The reviewer sets the priority. When a map is finished, the tasks of the next on
 | 126 | [Smaller screens: Game](#126-smaller-screens-game) | Repo | Small | 2 | Open |
 | 61 | [Tidy the documents](#61-tidy-the-documents) | Docs | Small | 2 | Open |
 | 133 | [River maps for France and the coast](#133-river-maps-for-france-and-the-coast) | App | Medium | 2 | After 132 |
-| 137 | [What a small team and a funded team can do](#137-what-a-small-team-and-a-funded-team-can-do) | Research | Small | 2 | Open |
-| 91 | [Native plants smother the weeds](#91-native-plants-smother-the-weeds) | Rules, then game | Medium | 2 | Open |
 | 138 | [Show the tree by chapter](#138-show-the-tree-by-chapter) | App | Small | 2 | Open |
 | 139 | [Known, accessible, paid](#139-known-accessible-paid) | Rules | Medium | 2 | Open |
 | 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 2 | After 88 |
@@ -79,6 +76,7 @@ The reviewer sets the priority. When a map is finished, the tasks of the next on
 | 67 | [Bird facts from Cornell's guide](#67-bird-facts-from-cornells-guide) | Script, skill | Medium | 3 | Needs Cornell's terms |
 | 54 | [Effort that can't be hoarded](#54-effort-that-cant-be-hoarded) | Rules | Medium | 3 | Waits for the player |
 | 55 | [A map with real choices](#55-a-map-with-real-choices) | Design | Medium | 3 | Waits for the player |
+| 144 | [More ways for small teams](#144-more-ways-for-small-teams) | Research | Small | 3 | Open |
 
 **Order** as in the table. Build no new drought rule: the clearer words of 51 are the decision. Research can go side by side with the rest. Only one open pull request at a time touches the [rules of the game](implementation.md#where-the-rules-are).
 
@@ -427,22 +425,6 @@ Build what the [trial](simulation-audit.md#places-that-need-a-neighbor) supports
 
 **Done when** a test proves that every order of play can finish the map, and single patches and old games never wait.
 
-## 91. Native plants smother the weeds
-
-**Goal.** From the player: at a certain level, native plants smother the weeds. That is another way to finish a place, without the trained group. The [measurement](simulation-audit.md#native-plants-that-smother-weeds) shows that it works in all seven places.
-
-1. **Read. Done, December 2026:**
-   - **Cover and shade do it, not the number of kinds.** Native herbs held garlic mustard back at every stage of its life [K229]. Dense trees and shrubs out-shaded reed canarygrass, but it took 16 years, and thin planting only halved the grass [K228]
-   - **It needs care first.** In the Pennypack Preserve, planted trees need at least 25 years of care before they shade out invasive plants [K12]
-   - **It can fail.** Many weed seeds can overwhelm it, and garlic mustard that survives in the shade still seeds well [K229]
-   - Not found: a study that names a number of plants. Pages with figures for buckthorn and knotweed could not be opened, so none are used
-   - **So the set is by layer**: plants that shade (trees, shrubs) and plants that cover the ground (herbs, grasses, sedges, ferns). In a wood both are needed, in open land the ground layer alone. How many is a game number, and the text says so
-2. **Try the set. Done:** 6 kinds that shade and 8 on the ground in woods and on banks, 12 on the ground in fields, ponds and marshes, from chapter 3 on ([results](simulation-audit.md#which-set-of-plants))
-3. **Then build it** behind a new rules version. Weeds shrink a step a turn while the plants hold. Chapter 4 accepts either the trained group or ground that holds. Join it with the Beaver pond's own rule in `stepBack.ts`, so that there is one rule, not two
-4. **Show it**: a bar "Native cover" with the number needed, and one sentence when it starts and when it is lost
-
-**Done when** steps 3 and 4 are merged, one pull request each, older games play back the same, and the design and How to play say it.
-
 ## 93. Chapter 5, for the whole map
 
 **Goal.** From the player: a last chapter that is played on several places or on the whole watershed. The first ideas are in the [world plan](world-plan.md#10-chapter-5-belongs-to-the-whole-map). **No code changes in this task.**
@@ -607,18 +589,6 @@ Build the three starts and goals that passed in the [measurement](simulation-aud
 
 **Done when** no place of today is lost, each future place stands on its own river, and all checks pass. Klamath and a UK map wait for their research.
 
-## 137. What a small team and a funded team can do
-
-**Goal.** Sources for the steps of the [learning tree](learning-tree.md). Research only, one page in the [knowledge folder](knowledge/README.md).
-
-For banks, weeds, deer, fish passage and surveys, about three steps each, from cheap to costly. For each step: who does it, what it needs, its cost if a source gives one, upkeep, what it does better, and when it fails or harms. Use what we have first, in [sources](knowledge/sources.md).
-
-- **Surveys**: counting, traps with cameras, sound recorders and DNA from water. Say what each one misses
-- Real projects near Pennypack Creek come first. Costs differ by place and year, so give both
-- Leave a step out if no source supports it. One family without good sources becomes a task of its own
-
-**Done when** each step has a source that was read, and the page says which steps a group of volunteers can do without a contractor or permit, where a source says so.
-
 ## 138. Show the tree by chapter
 
 Show the actions of today as a tree by chapter, as in the [plan](learning-tree.md#the-whole-tree). Only what is in the game: no ideas, no rule changes.
@@ -631,7 +601,7 @@ Show the actions of today as a tree by chapter, as in the [plan](learning-tree.m
 
 ## 139. Known, accessible, paid
 
-From the player: a technique works in a patch when it is **known** in the campaign, **accessible** in this place and chapter, and **paid** for. The [whole tree](learning-tree.md#the-whole-tree) and its [rules](learning-tree.md#what-the-player-sees). After [task 91](#91-native-plants-smother-the-weeds), or the first map cannot be finished without the trained group.
+From the player: a technique works in a patch when it is **known** in the campaign, **accessible** in this place and chapter, and **paid** for. The [whole tree](learning-tree.md#the-whole-tree) and its [rules](learning-tree.md#what-the-player-sees). After [task 91](https://github.com/adrien59cadri/living-patch/pull/325), or the first map cannot be finished without the trained group.
 
 One pull request each:
 1. **One list.** Give each action what makes it known, its first chapter and the places where it fits, in `actions.ts` and the pack. Same games as before
@@ -676,11 +646,8 @@ Then say which of them, with Tinicum and the mussel river, make the best map of 
 
 **Done when** the trial shows a field that is harder than the Meadow and can still be finished, and the building steps are tasks.
 
-## 143. Always a plant on offer
+## 144. More ways for small teams
 
-**Goal.** Found while building the [worn-out field](#131-build-the-worn-out-field): when the land or water changes, `keepChoice` in `landSteps.ts` can swap away the only plant on offer, while a plant that can live there waits in the pile. In 13 of 420 single patches this lasts a turn or two, most often at the Beaver pond. Games with animals that come by themselves do not have it.
+**Goal.** [What restoration teams can do](knowledge/restoration-work.md) still lacks a third way to hold a bank, to remove weeds and to let fish pass, and most local prices, permits and upkeep. Look for these, first near Philadelphia. Write "not found" where nothing turns up, and invent no step of the [learning tree](learning-tree.md) meanwhile.
 
-- If a plant that can live here is in the pile and none is on offer, one comes in for a card that can't be added, or else for an animal
-- Only from a new rules version on, as in [long games and replay versions](implementation.md#long-games-and-replay-versions). Older games play back the same
-
-**Done when** 60 deals of each place never show the gap for 30 turns, `npm run parity` is clean for older rules, and [task 131](#131-build-the-worn-out-field) passes `plantOnOffer.test.ts` without a change to that test.
+**Done when** each of the three jobs has a third sourced way, or the page says where was looked.

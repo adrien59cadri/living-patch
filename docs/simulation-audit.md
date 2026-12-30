@@ -258,7 +258,7 @@ A careful simple player **without the trained group**:
 
 ### Which set of plants?
 
-Sources point to shade and ground cover, not to a number of kinds ([task 91](tasks.md#91-native-plants-smother-the-weeds)). So the same test with layers, only from chapter 3 on. Trees, shrubs and vines shade; all other plants cover the ground.
+Sources point to shade and ground cover, not to a number of kinds ([task 91](https://github.com/adrien59cadri/living-patch/pull/325)). So the same test with layers, only from chapter 3 on. Trees, shrubs and vines shade; all other plants cover the ground.
 
 | Set of thriving kinds | Holds ten clean turns after chapter 3, of 24 deals |
 |---|---|
@@ -284,4 +284,4 @@ Sources point to shade and ground cover, not to a number of kinds ([task 91](tas
 
 Chapter 4 can now be finished without the trained group: in 0 deals before, in 22 to 24 now. With everything known, all chapters end at the same turn as before, or up to 2 turns sooner. Random cards never get there.
 
-**Limits.** The number of kinds is a game number, not from a source. What was read since points to shade and ground cover, not to a number of kinds ([task 91](tasks.md#91-native-plants-smother-the-weeds)). A person may forget a weed that the simple player always pulls.
+**Limits.** The number of kinds is a game number, not from a source. What was read since points to shade and ground cover, not to a number of kinds ([task 91](https://github.com/adrien59cadri/living-patch/pull/325)). A person may forget a weed that the simple player always pulls.

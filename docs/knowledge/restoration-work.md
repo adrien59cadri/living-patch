@@ -1,6 +1,6 @@
 # What restoration teams can do
 
-Research for [task 137](../tasks.md#137-what-a-small-team-and-a-funded-team-can-do), December 2026. These are possible real-world jobs, **not game rules or a price list**. Each row says what its source actually supports; costs, permissions and results do not transfer automatically to another site. Where a price is not stated, it is **not found**, not zero. The order is roughly from smaller to more involved, not a measured ranking of total cost.
+Research for [task 137](https://github.com/adrien59cadri/living-patch/pull/316), December 2026. These are possible real-world jobs, **not game rules or a price list**. Each row says what its source actually supports; costs, permissions and results do not transfer automatically to another site. Where a price is not stated, it is **not found**, not zero. The order is roughly from smaller to more involved, not a measured ranking of total cost.
 
 **Permission is not assumed.** A volunteer can do a job under an organized program without that proving that independent work needs no landowner approval or permit. Pennsylvania DEP says many stream and wetland activities need authorization; bank work must meet the applicable conditions [K235]. Check the particular site and agencies.
 

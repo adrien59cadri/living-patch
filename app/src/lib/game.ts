@@ -17,6 +17,7 @@ import { countOf, damBuilders, groundNote, isLasting, isMixed, isOver, isPlant, 
 import { DAPPLED, GIRDLED_FALLS_AFTER, OPEN, THICKET, TREES_CUT, isWoody } from './land';
 import { CULL_SIZE, biteOf, eatenNext, growHerd, isWalled } from './herd';
 import { attackedNext, diesNext, spreadInvaders } from './invaders';
+import { PLANT_RULES } from './rules';
 import { coverNews } from './smother';
 import { hurtByMowing, landTurn, setStep, setWater, treeToCut, waterNews } from './landSteps';
 import { canLive, nearbyOf, removeFrom, risksOf, unmetNeeds } from './needs';
@@ -73,7 +74,7 @@ export function startGame(board: Board): GameState {
   };
   const row = drawCards(board, empty, [], board.deck, ROW_SIZE);
   const state = gather(board, { ...empty, row, deck: board.deck.filter(id => !row.includes(id)) }, []);
-  return board.isLong ? keepWishNear(board, { ...state, long: { wish: nextWish(board, state, 0), wishes: 0, weathered: 0, strikes: board.setbackStrikes, lastLoss: 0, chapter: 1, began: 0 } }) : state;
+  return board.isLong ? keepPlant(board, keepWishNear(board, { ...state, long: { wish: nextWish(board, state, 0), wishes: 0, weathered: 0, strikes: board.setbackStrikes, lastLoss: 0, chapter: 1, began: 0 } })) : state;
 }
 
 /**
@@ -178,8 +179,22 @@ function refillRow(board: Board, state: GameState): GameState {
   return drawn.length === 0 ? state : { ...state, row: [...state.row, ...drawn], deck: state.deck.filter(id => !drawn.includes(id)) };
 }
 
+/** Changed land or water can take the last plant off the row while others wait in the pile. One then comes in for a card that can't be added, or else for an animal */
+function keepPlant(board: Board, state: GameState): GameState {
+  if ((board.rules ?? 0) < PLANT_RULES || !state.long || board.animalsCome) return state;
+  const { wish } = state.long;
+  const isAnimal = (id: string) => board.needs.has(id);
+  if (state.row.some(id => !isAnimal(id)) || state.deck.every(isAnimal)) return state;
+  const free = state.row.filter(id => wish.kind !== 'bring' || id !== wish.id);
+  const gone = free.find(id => !canLive(board, state, id)) ?? free[free.length - 1];
+  if (!gone) return state;
+  const [card] = drawCards(board, state, state.row.filter(id => id !== gone), state.deck, 1);
+  return { ...state, row: state.row.map(id => (id === gone ? card : id)), deck: [...state.deck.filter(id => id !== card), gone] };
+}
+
 export function play(board: Board, state: GameState, move: Move): GameState {
-  const next = playMove(board, state, move);
+  const played = playMove(board, state, move);
+  const next = played === state ? state : keepPlant(board, played);
   if (next === state || !board.chapters || move.type === 'end' || move.type === 'goOn' || move.type === 'event') return next;
   // This helps other places, not this one
   if (move.type === 'share' || move.type === 'open' || move.type === 'ladder' || move.type === 'corridor') return next;
