@@ -2,62 +2,99 @@
 
 December 2026, from the player's ideas. **Nothing here is built.** Today's [tree](../app/src/lib/tree.ts) has three branches for the whole map.
 
-**In short**
-1. Each family of actions gets a branch, from what a small team can do to what a funded team can do
-2. Chapters open the steps, like the ages of a strategy game
-3. A map adds steps that only it can teach
-4. In a new game you may **bring one thing you know**, ready from the start
+**In short.** Three questions, always in this order. A technique works in a patch only when all three are a yes:
 
-## Branches and chapters
+| Question | Decided by | Lasts |
+|---|---|---|
+| 1. **Known?** | The campaign: something you did, or a map you finished | For good, everywhere |
+| 2. **Accessible here?** | The place, with its land, team and money, and the chapter it is in | For this patch |
+| 3. **Paid?** | Effort spent in this patch | For this patch |
 
-**Bold** is in the game today, in the chapter where it opens now ([list](../app/src/lib/actions.ts)). The rest are ideas. [Task 137](tasks.md#137-what-a-small-team-and-a-funded-team-can-do) looks for sources, and a step without one is dropped.
+You may know volunteers of level 2 from the first day, and still wait for chapter 2 to pay for them. The nursery may fit a place well, and stay closed until you have learned it.
 
-| Branch | Chapter 1, a small team | Chapter 2 | Chapter 3 | Chapter 4, a funded team |
-|---|---|---|---|---|
-| 🙋 People | **Volunteers** | A group with a job of its own | A second one | Something of the place's own |
-| 🌿 Weeds | **Pull by hand** | **Trained group** | | |
-| 🌱 Plants | **Plant cards** | **Collect seed** | **Nursery** | |
-| 🦌 Deer | **Cull**, **fence a plant** | **Yearly hunt** (from the start where animals come by themselves) | **Deer fence** | |
-| 🌊 Water | **Mend, outlet, drain** | **Pond**, **dam the creek** | | |
-| 🏞️ Banks | **Protect the patch**, live stakes | | Rebuilt bank | |
-| ☀️ Open land | **Mow**, **cut or kill a tree** | **Mowing plan**, **gaps kept open** | | |
-| 🔎 Who lives here | Walk and count | Traps with cameras, sound recorders | | DNA from water |
+## The whole tree
 
-- **Dearer is not simply better.** A step gains one thing and gives up another. A small team can finish every place without the last column
-- **Effort stands for money and hands**, as today. No second currency until a trial shows that one is needed
-- **Volunteer levels do something new.** More effort alone hardly helps ([measured](simulation-audit.md#volunteers-that-level-up-with-each-chapter-rules-24-december-2026)). The first group is there from the start
-- **Not every branch in every place.** A branch shows only where the place has work for it
+✅ is in the game today, 💡 is an idea. Ideas need a source first ([task 137](tasks.md#137-what-a-small-team-and-a-funded-team-can-do)). "From chapter" and effort are today's [numbers](../app/src/lib/actions.ts).
 
-## What a map adds
+| Branch | Technique | Known | From chapter | Effort | Where |
+|---|---|---|---|---:|---|
+| 🙋 People | ✅ Volunteers, level 1 | From the start | 1 | 6 | Everywhere |
+| | 💡 Level 2 | From the start | 2 | To test | By the team of the place |
+| | 💡 Level 3 | From the start | 3 | To test | By the team of the place |
+| | 💡 Level 4 | From the start | 4 | To test | By the team of the place |
+| 🌿 Weeds | ✅ Pull by hand | From the start | 1 | 2 or more | Everywhere |
+| | ✅ Weeds pulled for you (today's trained group) | **First map finished** 💡 | 2 | 20 | Everywhere |
+| | 💡 Cover crop | **Worn-out field finished** | 1 | To test | Fields |
+| 🌱 Plants | ✅ Plant cards | From the start | 1 | By plant | Everywhere |
+| | ✅ Collect seed | From the start | 2 | 8 | Everywhere |
+| | ✅ Nursery | **First map finished** 💡 | 3 | 15 | Everywhere |
+| | ✅ Shared nursery | **Collect seed, build a nursery** | 3 | 10 | Everywhere |
+| 🦌 Deer | ✅ Fence a plant | From the start | 1 | 1 | Where deer live |
+| | ✅ Reduce the herd | From the start | 1 | 3 | Where deer live and hunting is allowed 💡 |
+| | ✅ Yearly hunt | From the start | 1 | 7 | Where deer live and hunting is allowed 💡 |
+| | ✅ Deer fence | From the start | 3 | 25 | Where deer live |
+| 🌊 Water | ✅ Mend, build up, outlet, let water out | From the start | 1 | 1 to 3 | Beaver pond |
+| | ✅ Dig a pond | From the start | 2 | 25 | Lower and Upper Pennypack |
+| | ✅ Dam the creek | From the start | 2 | 15 | Lower Pennypack |
+| | ✅ Fish ladder | **First fish in a patch** | 2 | 10 | Lower Pennypack |
+| | ✅ Open the stream | **First fish in a patch** | 2 | 25 | Lower Pennypack |
+| | 💡 Work with the tide | **Delaware map** | 1 | To test | Tidal marsh |
+| 🏞️ Banks | ✅ Protect the patch | From the start | 1 | 8 | Before a danger that work can stop |
+| | 💡 Rebuilt bank | **Pennypack mouth finished** | 3 | To test | Banks |
+| ☀️ Open land | ✅ Mow | From the start | 1 | 4 or 5 | Meadow |
+| | ✅ A third each year | From the start | 2 | 20 | Meadow |
+| | ✅ Kill or cut a tree | From the start | 1 | 3 or 5 | Backyard wood |
+| | ✅ Keep the gaps open | From the start | 2 | 20 | Backyard wood |
+| 🐾 Wildlife | ✅ Nest boxes | From the start | 1 | 4 | Where a bird or squirrel lacks a hole |
+| | ✅ Wildlife corridor | **Two kinds that walk came to a patch** | 2 | 25 | Between two places with a road |
+| | 💡 Mussel beds | **Delaware map** | 2 | To test | Tidal river |
+| | 💡 Joined hedges | **Élorn map** | 2 | To test | Farmland |
+| | 💡 Reefs that renew themselves | **New York Harbor map** | 3 | To test | Harbor |
+| 🔎 Who lives here | 💡 Walk and count | From the start | 1 | To test | Everywhere |
+| | 💡 Cameras and sound recorders | From the start | 2 | To test | Everywhere |
+| | 💡 DNA from water | **First map finished** | 4 | To test | Water |
 
-After the four chapters, the tree of a map continues with what [only it teaches](campaign-map.md#what-each-map-teaches).
+A 💡 after a condition means that it is the proposal, not today's rule: today the trained group and the nursery are known from the start, and hunting is allowed everywhere.
 
-| Map | Its own steps |
-|---|---|
-| Pennypack | **Shared nursery, open streams, corridors** |
-| Delaware | Work with the tide, mussel beds, an old dump kept in place |
-| Élorn | Joined hedges, water shared between a reservoir and fish |
-| New York Harbor | Reefs that renew themselves, rain gardens |
+- **Volunteers rise one level per chapter, and each level is paid**, as today's training is. Level 2 opens in chapter 2, and so on. A level does something new, because more effort alone hardly helps ([measured](simulation-audit.md#volunteers-that-level-up-with-each-chapter-rules-24-december-2026))
+- **Dearer is not simply better.** A step gains one thing and gives up another
+- **Effort stands for money and hands.** No second currency until a trial shows that one is needed
 
-## Bring one thing you know
+## What the player sees
+
+| Known | Accessible here | Paid | In the patch |
+|---|---|---|---|
+| Yes | Yes | Yes | At work |
+| Yes | Yes | No | A button with its price |
+| Yes | From a later chapter | – | "From chapter 2" |
+| Yes | No | – | Not in the list. The tree gives the reason: "No hunting between houses" |
+| No | Yes, now or later | – | Locked, with how to learn it: "Finish the first map" |
+| No | No | – | Only in the tree of the world map |
+
+**Rules that go with it**
+- **Every place can be finished with what you know when it opens**, or it is a [place that waits](world-plan.md#9-different-ways-to-fix-a-place) and says so
+- **What you know is saved with a new game** when it begins, so that it plays back the same. Games in progress keep what they have. Players who already used a technique know it
+- **Daily and single patches** give everyone the same: what the place offers, known or not
+- **A place's team may have one skill ready**, such as trained weed pullers in Upper Pennypack, once you know it. That makes a second visit easier
+
+## Can the first map be finished without the trained group?
+
+Not today: chapter 4 asks for that group by name. So it can only be learned later if there is another way to finish. The player's other idea gives one: **native plants smother the weeds** ([measured](simulation-audit.md#native-plants-that-smother-weeds)). In all seven places, a careful player without the group reaches the end of chapter 3 no later than with it, and then holds the ground free of weeds. The nursery is not needed to finish any place.
+
+So the order is: smothering first ([task 91](tasks.md#91-native-plants-smother-the-weeds)), then what is known and when ([task 139](tasks.md#139-known-accessible-paid)).
+
+## Why chapters stay, even for what you know
 
 Tried outside the game's code: 24 deals in each of seven places, with a simple careful player. "Finished sooner" compares chapter 4 with a first game on the same deal.
 
-| In a new game | Finished sooner, same, later, of 168 | Verdict |
+| In a new game | Finished sooner, same, later, of 168 | What it means here |
 |---|---|---|
-| Known jobs are for sale from chapter 1, usual price, bought at once | 30, 35, 103 | **A trap.** 20 effort on training is 20 not spent on plants |
-| The same, bought from turn 8 | 27, 45, 96 | No better |
-| The same at half price | 53, 56, 59 | No help |
-| **The trained group is ready** | 90, 57, 21 | **Works.** Clearest in the Meadow and Lower Pennypack |
-| **The nursery is ready** | 62, 80, 26 | **Works.** Clearest in Lower Pennypack and Tinicum |
-| Everything is ready | 123, 26, 19 | **Too much.** Of three places tried without any care, the Meadow and Lower Pennypack then finish on all 24 deals |
-
-So the player picks **one** thing they have used before, and it is ready at the start. It is a choice, as different places want different things, and a first game never needs it.
-
-- **Used once is known**, for good and on every map. Jobs that only fit one kind of land are offered only there
-- **To bring**: trained group, nursery, yearly hunt, mowing plan or kept gaps. The last three were not measured alone. Not the deer fence, until it is
-- **Saved with the game**, next to the [help from neighbors](implementation.md), so that it plays back the same. The world map shows that a patch was helped
-- **Never in daily patches**, which stay equal for everyone. Achievements still count, and "without help" could be one of its own
+| Known jobs are for sale from chapter 1, usual price, bought at once | 30, 35, 103 | Knowing something must not open it earlier. **Chapters stay** |
+| The same, bought from turn 8 | 27, 45, 96 | The same |
+| The same at half price | 53, 56, 59 | The same |
+| **The trained group is ready** | 90, 57, 21 | A team with this skill makes a place easier. Clearest in the Meadow and Lower Pennypack |
+| **The nursery is ready** | 62, 80, 26 | The same. Clearest in Lower Pennypack and Tinicum |
+| Everything is ready | 123, 26, 19 | Too much. Of three places tried without any care, the Meadow and Lower Pennypack then finish on all 24 deals. **At most one skill ready at the start** |
 
 **Limits.** The player in the test buys as soon as it can. A person may time a purchase better.
 
@@ -75,11 +112,7 @@ One branch is one row that scrolls sideways, with four circles joined by a line,
 ## Steps, each merged alone
 
 1. [Task 138](tasks.md#138-show-the-tree-by-chapter): show today's actions as a tree by chapter. No rule changes
-2. [Task 139](tasks.md#139-bring-one-thing-you-know): bring one thing you know. A rule for new games
-3. [Task 140](tasks.md#140-volunteer-levels-that-do-something-new): volunteer levels. A new rules version
-4. New steps for banks and surveys, one at a time, once [task 137](tasks.md#137-what-a-small-team-and-a-funded-team-can-do) has sources
-
-## For the player to decide
-
-1. Bring **one** thing into a new game? The reviewer recommends it
-2. Volunteer levels as above, with a first group from the start?
+2. [Task 91](tasks.md#91-native-plants-smother-the-weeds): native plants smother weeds, as another way to finish
+3. [Task 139](tasks.md#139-known-accessible-paid): known, accessible, paid
+4. [Task 140](tasks.md#140-volunteer-levels-that-do-something-new): volunteer levels
+5. New steps for banks and surveys, one at a time, once [task 137](tasks.md#137-what-a-small-team-and-a-funded-team-can-do) has sources

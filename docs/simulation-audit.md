@@ -82,7 +82,7 @@ Over 16 deals, planting at random without any care reaches 59% of the best score
 - **Fewer gifts do not help.** The turns stay the same, so a gift is not worth enough to fight over
 - **Help from a neighbor is no clear gain.** In today's map a place with help was done sooner 158 times, at the same turn 92 times, and later 134 times. Animals that come early also eat early
 
-**What would make a real choice**: not more places or scarcer gifts first, but gifts that change what a place can do, such as a species that comes only from one neighbor. That is [task 89](tasks.md#89-places-that-need-a-neighbor). Then run this again.
+**What would make a real choice**: not more places or scarcer gifts first, but gifts that change what a place can do, such as a species that comes only from one neighbor. That is [task 89](#places-that-need-a-neighbor). Then run this again.
 
 **Limits.** A gift for each finished chapter was not tried: no place has more neighbors than it has chapters, so every neighbor would get one. The ten places are the six of today and second copies of four of them. Which places are closed at the start is left out. The player does not plan for what a neighbor needs.
 
@@ -210,3 +210,50 @@ The input labels compare the code in `app/src/lib`, LONG_RULES and the four sour
 npm run --silent audit:simulation > /tmp/runs.json
 node app/sim/audit/weekly.mjs /tmp/runs.json /tmp/current.json app/sim/audit/baseline.json
 ```
+
+## Places that need a neighbor
+
+Trial for [task 89](tasks-done.md), December 2026. `npm run audit:waits` lets a simple player play each of the seven places on 24 maps, then puts the map together from those games in all 5,040 orders. Two places stop after chapter 3 until something real arrives:
+
+- **Lower Pennypack waits for eels.** They swim up from the sea, so the creek's mouth has to finish chapter 2 first
+- **Tinicum Marsh waits for open dams.** The player goes back to Lower Pennypack and pays for the opening that the game already has
+
+| Rule | Orders that get stuck | Turns for four places | Turns for all seven | Turns before the wait ends |
+|---|---:|---|---|---|
+| As today | 0 | 196 (150–321) | 330 (288–400) | – |
+| Lower Pennypack waits | 0 | 207 (154–321) | 330 (288–400) | 83 (24–313), in half of the games |
+| Tinicum waits | 0 | 198 (150–325) | 331 (288–404) | 9 (0–62) |
+| Both | 0 | 211 (154–327) | 331 (288–406) | 84 and 9 |
+
+Middle, with least and most in brackets.
+
+- **Nobody gets stuck**, and the whole map takes about one turn longer. The turns of a wait are played elsewhere
+- **Four places take up to 15 turns longer**, which matters if four finished places open the next map
+- **Start with Tinicum.** Its dams, eels and sources are in the game, and the wait is short. Lower Pennypack can follow once the mouth is out of development. Its wait can last most of the map, so the box on the map has to keep saying what is missing
+- **The passage must bring the eels itself.** In these games no eel ever did well at the mouth, so waiting for one to thrive there would never end
+
+**What this does not show.** The places are played apart, so what neighbors give each other is left out. The player always goes to a place that can go on. A chapter not finished by turn 120 counts as finished then. Whether the wait is fun needs a player.
+
+## Native plants that smother weeds
+
+The player's idea, December 2026: at some level, native plants should smother the weeds. `npm run audit:known` tries it outside the game's code: 24 deals in each of seven places, for 90 turns. From a number of thriving native plants on (7 or more of a kind), each weed loses a step a turn and does not grow back.
+
+A careful simple player **without the trained group**:
+
+| Place | End of chapter 3, with and without the group | Turns with weeds, by hand only | With smothering from 20 kinds | It starts at turn |
+|---|---|---:|---:|---:|
+| Backyard wood | 37, 36 | 18 | 9 | 16 |
+| Beaver pond | 39, 38 | 18 | 5 | 15 |
+| Meadow | 47, 39 | 19 | 8 | 22 |
+| Upper Pennypack | 36, 35 | 15 | 6 | 19 |
+| Lower Pennypack | 37, 37 | 19 | 10 | 29 |
+| Pennypack mouth | 43, 43 | 19 | 11 | 32 |
+| Tinicum Marsh | 46, 44 | 19 | 11 | 28 |
+
+- **It works everywhere.** Ten turns in a row without a weed after chapter 3 then happen in all 168 deals but one. Today the Meadow, the Beaver pond, Tinicum and the Pennypack mouth never have that, even with the trained group
+- **It has to be earned.** With random cards and no care, some games reach 15 kinds for a moment, but none ever holds ten clean turns
+- **10 or 15 kinds is too soon.** Weeds then fade around turn 10 to 15 in most places, before they have mattered. 20 is better, and it may start only in chapter 3
+- **Today's trained group does not keep a patch cleaner** than pulling by hand, for this player: 15 to 20 turns with weeds either way. It saves clicks, and chapter 4 asks for it by name. That is why no game without it ends chapter 4
+- **The nursery is not needed.** Without it, every place ends chapter 4 at the same turn or one later
+
+**Limits.** The number of kinds is a game number, not from a source. What was read since points to shade and ground cover, not to a number of kinds ([task 91](tasks.md#91-native-plants-smother-the-weeds)). A person may forget a weed that the simple player always pulls.

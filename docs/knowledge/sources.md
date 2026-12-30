@@ -212,6 +212,9 @@ Grades are explained in the [README](README.md). **Read** says what we based it 
 | K225 | Riverfront North Partnership, [2021 restoration award](https://riverfrontnorth.org/winner-of-the-2021-governors-award-for-environmental-excellence/) | Reports more than 1,000 trees and shrubs planted since 2017 at a former dump; survival not given | C | Project account |
 | K226 | Philadelphia Water Department, [Pennypack watershed](https://water.phila.gov/watersheds/pennypack/) | Describes the creek's course and mudflat at the Delaware; not a mouth species inventory | C | Watershed overview |
 | K227 | Borough of Hatboro, [Pennypack managed meadow](https://myhatboro.org/pennypack-managed-meadow-information/) | Lawn converted to meadow in 2024, not a documented worn-out farm field | C | Project account |
+| K228 | Palacio-Lopez, Hovick and others 2024, [trees and shrubs against reed canarygrass](https://eeob.osu.edu/news/eeob-publication-hovick), Wisconsin | 22 kinds planted densely in 2003, counted in 2019. One site | B | Abstract |
+| K229 | Phillips-Mao, Larson and Jordan 2014, [native herbs, light and garlic mustard](https://doi.org/10.1614/IPSM-D-13-00003.1), Minnesota | Garlic mustard sown into plots with 0 to 10 native herbs, oak woodland | B | Abstract |
+| K230 | Minnesota Invasive Terrestrial Plants and Pests Center, [plants to control buckthorn](https://mitppc.umn.edu/research/research-projects/cover-it-using-plants-control-buckthorn) | Project page. Volunteers looked after 600 plots; no numbers given | C | Full page |
 
 Wetland ratings of plants (`wetland_rating`) are the National Wetland Plant List's for the Eastern Mountains and Piedmont, read from [USDA PLANTS](https://plants.usda.gov/) in December 2026. 11 plants of the Eastern Pennsylvania guide have none.
 
