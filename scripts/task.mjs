@@ -33,7 +33,7 @@ export function addDone(done, number, pull, name) {
   return done.replace(/^- \d+ /m, first => `- ${number} ${name} ([#${pull}](https://github.com/adrien59cadri/living-patch/pull/${pull}))\n${first}`);
 }
 
-async function who() {
+export async function who(request, log = console.log) {
   const get = async path => {
     // A cloud session reaches GitHub only through `gh`. A laptop may not have it
     try {
@@ -44,10 +44,17 @@ async function who() {
     if (!res.ok) throw new Error(`GitHub answered ${res.status}`);
     return res.json();
   };
-  for (const pull of await get('pulls?state=open&per_page=100')) {
-    const review = reviewOf(await get(`issues/${pull.number}/comments?per_page=100`));
+  request ??= get;
+  for (const pull of await request('pulls?state=open&per_page=100')) {
+    const comments = [];
+    for (let page = 1; ; page++) {
+      const batch = await request(`issues/${pull.number}/comments?per_page=100&page=${page}`);
+      comments.push(...batch);
+      if (batch.length < 100) break;
+    }
+    const review = reviewOf(comments);
     const state = review ? `${review.by}: ${review.verdict}${review.commit ? ` ${review.commit}` : ''}` : 'no reviewer';
-    console.log(`#${pull.number} ${pull.draft ? 'working' : 'ready'} | ${workerOf(pull.body) ?? 'worker not said'} | ${state} | ${pull.title}`);
+    log(`#${pull.number} ${pull.draft ? 'working' : 'ready'} | ${workerOf(pull.body) ?? 'worker not said'} | ${state} | ${pull.title}`);
   }
 }
 
