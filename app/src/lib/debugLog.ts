@@ -15,6 +15,7 @@ import { causesOf } from './lossCauses';
 import { readGivers, writeGivers } from './givers';
 import { logOf, movesOf } from './points';
 import { timelineOf } from './timeline';
+import { MOVE_LETTERS as LETTERS, moveNeedsId } from './moveTypes';
 
 /** All it takes to play a game again exactly: a game has no luck beyond its seed. */
 export interface GameCode { place: string; mode: Mode; seed: string; rules?: number; help?: Help; campaignId?: string; campaignKnownAtStart?: CampaignWork[]; moves: Move[] }
@@ -25,9 +26,6 @@ const MARK = 'Replay code: ';
 const encode = ({ moves, ...rest }: GameCode) => JSON.stringify({ ...rest, rules: rest.rules ?? LONG_RULES, moves: moves.map(m => ('id' in m ? `${m.type} ${m.id}` : m.type)) });
 
 /** One letter for each move. A species follows as its place among those it could be, so two letters are enough */
-const LETTERS: Record<Move['type'], string> = {
-  shell: 'H', stock: 'T', survey: 'R', stepBack: 'V', add: 'a', pull: 'p', fence: 'f', box: 'b', swap: 's', cull: 'c', wall: 'w', hunt: 'h', volunteer: 'v', protect: 'r', dam: 'd', mend: 'M', build: 'B', outlet: 'U', close: 'F', drain: 'n', pond: 'o', crew: 't', deer_fence: 'x', nursery: 'y', raise: 'q', wish: 'i', goOn: 'g', end: 'e', seed: 'j', mow: 'm', mow_part: 'l', mow_plan: 'k', girdle: 'u', fell: 'z', gap_plan: 'G', share: 'S', open: 'O', ladder: 'L', corridor: 'C', event: 'E',
-};
 const SHORT_MARK = 'Short code: ';
 const isCampaignWork = (id: string): id is CampaignWork => CAMPAIGN_WORK.some(work => work === id);
 /** The species a move can be about, always in the same order at that point of the game */
@@ -71,7 +69,7 @@ export function shortCodeIn(log: string, boardFor: (code: Omit<GameCode, 'moves'
   for (const [, letter, digits] of (words ?? '').matchAll(/([a-zA-Z])(\d*)/g)) {
     const type = (Object.keys(LETTERS) as Move['type'][]).find(t => LETTERS[t] === letter);
     if (!type) return null;
-    const isAbout = ['add', 'pull', 'fence', 'box', 'seed', 'raise', 'open', 'ladder', 'corridor', 'event'].includes(type);
+    const isAbout = moveNeedsId(type);
     const repeat = isAbout ? 1 : Number(digits || 1);
     if ((isAbout && !digits) || !Number.isSafeInteger(repeat) || repeat < 1 || repeat > limit - moves.length) return null;
     for (let i = 0; i < repeat; i++) {

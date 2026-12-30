@@ -100,4 +100,16 @@ test('a story map keeps borrowed test patches and the trial separate', async ({ 
   await page.goto('/#/play/story-map');
   await expect(page.getByRole('alert')).toContainText('kept unchanged');
   expect(await page.evaluate(() => localStorage.getItem('living-patch-game-story-campaign-v2'))).toBe('{broken');
+  for (const invalid of [
+    { id: 'test_story', done: 0, chosen: [], games: [] },
+    { id: 'test_story', done: 0, isPlaying: true, chosen: [], from: 0, seconds: 0, games: {} },
+    { id: 'test_story', done: 0, isPlaying: true, chosen: [], from: 1, seconds: 0,
+      games: { test_story_first: { seed: 'long-a', rules: 29, moves: [], campaignKnownAtStart: [] } } },
+  ]) {
+    const raw = JSON.stringify(invalid);
+    await page.evaluate(raw => localStorage.setItem('living-patch-game-story-campaign-v2', raw), raw);
+    await page.reload();
+    await expect(page.getByRole('alert')).toContainText('kept unchanged');
+    expect(await page.evaluate(() => localStorage.getItem('living-patch-game-story-campaign-v2'))).toBe(raw);
+  }
 });

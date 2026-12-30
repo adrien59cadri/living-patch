@@ -12,7 +12,7 @@ import { play, startGame } from '../game';
 import { countOf, isPlant } from '../ground';
 import { canDo, costOf } from '../prices';
 import type { Board, GameState, Move } from '../board';
-import { openedStreams, readCampaign, readLong, readStoryCampaign, saveCampaign, saveLong, saveMoves, saveOpen, saveStoryCampaign, startedLong } from '../gameStorage';
+import { blockedStoryCampaign, openedStreams, readCampaign, readLong, readStoryCampaign, saveCampaign, saveLong, saveMoves, saveOpen, saveStoryCampaign, startedLong } from '../gameStorage';
 import type { CampaignSave } from '../gameStorage';
 import { makeMove, stateAt, timelineOf } from '../timeline';
 import type { Timeline } from '../timeline';
@@ -62,6 +62,25 @@ function playYear(option: number, name: string): { turns: number[]; save: Campai
 }
 
 beforeEach(() => localStorage.clear());
+
+it.each([
+  { games: [] },
+  { isPlaying: undefined },
+  { from: undefined },
+  { seconds: undefined },
+  { chosen: [null] },
+  { done: -1 },
+  { games: { patch: null } },
+  { games: { patch: { seed: 'long-a', rules: 29, moves: [{ type: 'add' }], campaignKnownAtStart: [] } } },
+  { games: { patch: { seed: 'long-a', rules: 29, moves: [], campaignKnownAtStart: ['not-work'] } } },
+])('keeps an invalid story save blocked: %o', change => {
+  const key = 'living-patch-game-story-campaign-v2';
+  const raw = JSON.stringify({ ...newCampaign(campaign), ...change });
+  localStorage.setItem(key, raw);
+  expect(readStoryCampaign(campaign.id)).toBeNull();
+  expect(blockedStoryCampaign(campaign.id)).toBe(true);
+  expect(localStorage.getItem(key)).toBe(raw);
+});
 
 describe('the first year of the campaign', () => {
   // One test for each choice: together they can take longer than the time limit on a slow machine

@@ -63,7 +63,8 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
     keep(next);
   };
 
-  if (story && blockedStoryCampaign(campaign.id)) {
+  if (story && (blockedStoryCampaign(campaign.id) || save.done > campaign.steps.length
+    || (save.isPlaying && (!step || !game || save.from > game.moves.length)))) {
     return <p role="alert">This campaign save cannot be opened. It has been kept unchanged.</p>;
   }
 
