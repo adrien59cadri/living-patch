@@ -228,6 +228,7 @@ Grades are explained in the [README](README.md). **Read** says what we based it 
 | K241 | O'Connor and others 2017, [camera-trap arrays](https://pmc.ncbi.nlm.nih.gov/articles/PMC5396891/) | Four Connecticut sites, 40 cameras and four target species; array size and monitoring duration compared | A | Abstract and methods |
 | K242 | Vold and others 2017, [recorders and bird observers](https://pubs.usgs.gov/publication/70194621) | Paired acoustic and observer surveys in Alaska tundra, not Pennsylvania | B | Abstract |
 | K243 | Simons and others 2007, [bird point-count detection](https://pubs.usgs.gov/publication/70030031) | Simulated bird sounds at known positions, with ambient-noise comparisons | B | Abstract |
+| K244 | Parc naturel régional d'Armorique, [salt-marsh action sheet](https://www.pnr-armorique.fr/wp-content/uploads/2026/05/FICHE-ACTION-spartine.pdf) | Park account of cordgrass management, including Plougastel and 2021–2025 totals; no controlled comparison or native recovery measurement | C | Full PDF, pp. 1–2 |
 
 Wetland ratings of plants (`wetland_rating`) are the National Wetland Plant List's for the Eastern Mountains and Piedmont, read from [USDA PLANTS](https://plants.usda.gov/) in December 2026. 11 plants of the Eastern Pennsylvania guide have none.
 
