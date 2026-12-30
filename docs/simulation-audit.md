@@ -2,6 +2,26 @@
 
 The newest parts are [Is there one best way to play?](#is-there-one-best-way-to-play-rules-24-december-2026) and [Does the order of places matter?](#does-the-order-of-places-matter-rules-24-december-2026). The rest was measured with rules 20. Baseline at 30b67bb. See [how the simulation works](simulation.md) for the turn sequence. These are observations from scripted players and small controlled experiments. No balance or replay rules changed.
 
+## Dry creek trial (task 160, December 2026)
+
+**The proxy is blocked, so no setting can be recommended.** At the dry starting water level the existing game caps black willow at 6, but thriving requires 7. The trial waits for all three trees to thrive before beavers can arrive and raise the water. Thus no tested setting can reach that milestone. This is a property of the proxy, not evidence that the planned patch is unwinnable.
+
+The [script](../app/sim/audit/dryCreek.ts) ran on rules 29 at base `f6c6c2d` (script blob `5452011fe421533dd3df98271ae8c576c2e2d316`), with the base pack, usual difficulty and Let them come. `DEALS=48 npx tsx app/sim/audit/dryCreek.ts` took 140 seconds. Each of four policies used the same 48 seeds, `long-dry1` to `long-dry48`, for each of 12 settings, at most 80 turns: 2,304 runs. There were no missing pairs. The expectation was at least one setting with a win for mowing and planting and none for each control.
+
+The script borrows the Beaver pond deck; it starts with three deer at half the usual breeding rate and common reed, **not** the planned multiflora rose. It forces the three bank trees into the deck and models hypothetical thirds, closure and water outside the engine. A mowing opens `3 / mowings` thirds; an unplanted opening closes after the tested interval. Three thriving trees allow beavers to enter; four beavers raise water every third turn. A win needs the earlier tree milestone, four beavers, at least marsh, four kinds unable to live on dry ground, and five turns without a loss or weed spreading. The bot progresses chapters at the hypothetical opening and tree milestones and saves to train a weed crew when chapter two permits it. It makes at most one cull, fences planted trees, pulls weeds and otherwise plants what it can; it does not arrange a yearly hunt.
+
+| Mowings to open all | Turns to close | Mow and plant: wins | Three trees reached | Marsh reached |
+|---:|---:|---:|---:|---:|
+| 2 | 3 / 4 / 5 / 6 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+| 3 | 3 / 4 / 5 / 6 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+| 4 | 3 / 4 / 5 / 6 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+
+Each cell is out of 48. All three controls also won 0/48 at every setting. None of the four policies had five quiet turns in any of the runs. For three mowings and four turns to close, the full policy averaged 118 loss events. A species may leave and return more than once, so loss events are not unique species.
+
+**Limits.** The black-willow cap blocks all four policies before beavers can arrive. Additionally, the mow-only bot never plants and the plant-only bot cannot plant a tree without an opened third. The proxy uses common reed, forces tree availability, and gates beaver arrival itself; it is not the eventual campaign deck. The bot's priorities and the existing chapter and arrival machinery can cause repeated losses. The unsuccessful quiet requirement may therefore be a policy or proxy problem, not an unavoidable property of the proposed rule. This is not a player test.
+
+For a reproducible case, run `DEALS=1 npx tsx app/sim/audit/dryCreek.ts` and select three mowings, four turns, mowing and planting: `long-dry1` reaches chapter two, hires one crew, records 110 loss events and never reaches the three-tree milestone within 80 turns. Experimental mowing and water are not replayable moves, so an ordinary replay code cannot reproduce this continuation.
+
 ## What to tackle first
 
 1. **Explain impending losses.** On 972 runs, comparing the set returned by `lostNext` immediately before End against new loss records on that turn gave 1,196 missed losses out of 24,278 and 406 extra predictions. Misses occurred in 138 runs. The helper accounts for direct damage, setbacks and dependencies. Habitat transitions can also evict residents. First misses included 56 gap closures, 44 meadow successions and 33 blight deaths. In Meadow Wild, `slow-p3003` without volunteers, little bluestem leaves at turn 28 as trees take over. For a separate blight case try Pennypack Long, `slow-gentle-p3002`, care, turn 13 (goldenrod). Compare the actual targets after intervening events. Add fixtures for both before expanding the warning or clarifying its scope. These counts measure the helper alone. Other UI hints may warn of the same events.

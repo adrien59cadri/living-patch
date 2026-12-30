@@ -5,11 +5,11 @@ import { basePack } from '../../src/test/realData';
 import type { Board, GameState, Move } from '../../src/lib/board';
 import { wildGameIn } from '../../src/lib/decks';
 import { play, startGame } from '../../src/lib/game';
-import { countOf, damBuilders, isOver, mostOf } from '../../src/lib/ground';
+import { countOf, damBuilders, hasGround, isOver, mostOf } from '../../src/lib/ground';
 import { setWater } from '../../src/lib/landSteps';
 import { BEAVERS_DAM, MOW_PART_COST, THRIVING_AT } from '../../src/lib/numbers';
 import { canDo } from '../../src/lib/prices';
-import { MARSH, POND, WET_HABITATS } from '../../src/lib/water';
+import { MARSH, POND } from '../../src/lib/water';
 
 const TREES = ['plant_black-willow', 'plant_silver-maple', 'plant_river-birch'];
 const BEAVER = 'mammal_beaver';
@@ -40,9 +40,11 @@ function run(board: Board, way: Way, mowings: number, closeAfter: number) {
   // The proposed water and thirds do not exist in the engine. Keep its other rules, but model these here.
   let state: GameState = { ...startGame(board), store: undefined };
   let quiet = 0, waterClock = 0, oneHunt = false, firstTrees = 0, firstBeavers = 0, won = 0;
-  let mowed = 0, planted = 0, fenced = 0;
-  const waterKinds = new Set((board.comers ?? []).filter(id =>
-    board.speciesById.get(id)?.habitat?.some(h => WET_HABITATS.includes(h))));
+  let maxWater = 0, maxWaterLife = 0, maxQuiet = 0, maxEligibleQuiet = 0;
+  let eligible = false;
+  let mowed = 0, planted = 0, fenced = 0, crews = 0;
+  const waterKinds = new Set([...board.start, ...board.deck, ...(board.comers ?? [])].filter(id =>
+    !hasGround(board, { water: 0 }, id)));
   const act = (move: Move) => {
     assert(canDo(board, state, move), JSON.stringify({ seed: board.seed, way, turn: state.turn, move }));
     const next = play(board, state, move);
@@ -57,8 +59,12 @@ function run(board: Board, way: Way, mowings: number, closeAfter: number) {
         if (canDo(board, state, move)) { act(move); continue; }
         break;
       }
+      if (!state.long?.hasCrew && canDo(board, state, { type: 'crew' })) {
+        act({ type: 'crew' }); crews++; continue;
+      }
       const weed = Object.keys(state.cover).find(id => canDo(board, state, { type: 'pull', id }));
       if (weed) { act({ type: 'pull', id: weed }); continue; }
+      if ((state.long?.chapter ?? 1) > 1 && !state.long?.hasCrew) break;
       if (way !== 'no fence or hunt' && !oneHunt && state.herd >= 5 && canDo(board, state, { type: 'cull' })) {
         act({ type: 'cull' }); oneHunt = true; continue;
       }
@@ -85,7 +91,7 @@ function run(board: Board, way: Way, mowings: number, closeAfter: number) {
       }
       break;
     }
-    const thriving = TREES.filter(id => state.patch.includes(id) && countOf(board, state, id) >= Math.min(THRIVING_AT, mostOf(board, state, id))).length;
+    const thriving = TREES.filter(id => state.patch.includes(id) && countOf(board, state, id) >= THRIVING_AT).length;
     if (thriving === 3 && !firstTrees) firstTrees = state.turn + 1;
     // Let the existing arrival and food rules bring the beaver once the proposed tree goal is met.
     if (thriving === 3 && !state.patch.includes(BEAVER)) {
@@ -100,6 +106,11 @@ function run(board: Board, way: Way, mowings: number, closeAfter: number) {
       if (slot.tree && !state.patch.includes(slot.tree)) { delete slot.tree; slot.until = state.turn + closeAfter; }
       if (!slot.tree && slot.until <= state.turn) slot.progress = 0;
     }
+    if ((state.long?.chapter === 1 && slots.every(slot => slot.progress === 4))
+      || (state.long?.chapter === 2 && firstTrees)) {
+      state = { ...state, long: { ...state.long, isDone: true } };
+      act({ type: 'goOn' });
+    }
     const builders = damBuilders(board, state);
     if (builders >= BEAVERS_DAM && !firstBeavers) firstBeavers = state.turn;
     waterClock++;
@@ -110,10 +121,18 @@ function run(board: Board, way: Way, mowings: number, closeAfter: number) {
     }
     const spread = Object.entries(state.cover).some(([id, n]) => n > (before.cover[id] ?? 0));
     quiet = state.lost.length === before.lost.length && !spread ? quiet + 1 : 0;
+    const waterLife = state.patch.filter(id => waterKinds.has(id)).length;
+    maxWater = Math.max(maxWater, state.water!);
+    maxWaterLife = Math.max(maxWaterLife, waterLife);
+    maxQuiet = Math.max(maxQuiet, quiet);
+    if (builders >= BEAVERS_DAM && state.water! >= MARSH && waterLife >= 4) {
+      eligible = true;
+      maxEligibleQuiet = Math.max(maxEligibleQuiet, quiet);
+    }
     if (firstTrees && builders >= BEAVERS_DAM && state.water! >= MARSH &&
-      state.patch.filter(id => waterKinds.has(id)).length >= 4 && quiet >= 5) won = state.turn;
+      waterLife >= 4 && quiet >= 5) won = state.turn;
   }
-  return { won, firstTrees, firstBeavers, mowed, planted, fenced, loss: state.lost.length, herd: state.herd };
+  return { won, firstTrees, firstBeavers, chapter: state.long?.chapter, maxWater, maxWaterLife, maxQuiet, maxEligibleQuiet, eligible, mowed, planted, fenced, crews, loss: state.lost.length, herd: state.herd };
 }
 
 const rows = [];
@@ -123,12 +142,19 @@ for (const mowings of [2, 3, 4]) for (const closeAfter of [3, 4, 5, 6]) {
   }));
   for (const { way, games } of result) {
     const won = games.filter(g => g.won);
-    const mean = (key: 'mowed' | 'planted' | 'fenced' | 'loss' | 'herd') =>
+    const mean = (key: 'mowed' | 'planted' | 'fenced' | 'crews' | 'loss' | 'herd') =>
       Number((games.reduce((sum, game) => sum + game[key], 0) / deals).toFixed(1));
     rows.push({ mowings, closeAfter, way, won: won.length, trees: games.filter(g => g.firstTrees).length,
       beavers: games.filter(g => g.firstBeavers).length,
+      marsh: games.filter(g => g.maxWater >= MARSH).length,
+      waterLife: games.filter(g => g.maxWaterLife >= 4).length,
+      quiet: games.filter(g => g.maxQuiet >= 5).length,
+      eligible: games.filter(g => g.eligible).length,
       medianTurn: won.length ? won.map(g => g.won).sort((a, b) => a - b)[Math.floor(won.length / 2)] : null,
-      mowed: mean('mowed'), planted: mean('planted'), fenced: mean('fenced'), losses: mean('loss'), herd: mean('herd') });
+      mowed: mean('mowed'), planted: mean('planted'), fenced: mean('fenced'), crews: mean('crews'), losses: mean('loss'), herd: mean('herd'),
+      example: games[0] });
   }
 }
-console.log(JSON.stringify({ deals, turns: TURNS, rows }, null, 2));
+const probe = boardFor('long-dry1');
+const treeCapacity = Object.fromEntries(TREES.map(id => [id, mostOf(probe, { water: 0 }, id)]));
+console.log(JSON.stringify({ deals, turns: TURNS, thrivingAt: THRIVING_AT, treeCapacity, rows }, null, 2));
