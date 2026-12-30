@@ -49,12 +49,10 @@ Three agents share this list, each under its own name. Say yours, and never writ
 
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
-| 139 | [Known, accessible, paid](#139-known-accessible-paid) | Rules | Medium | 1 | Open |
 | 167 | [Pressures of each patch](#167-pressures-of-each-patch) | Rules | Small | 1 | Open |
 | 159 | [Campaign patch 1: the creek](#159-campaign-patch-1-the-creek) | Data, rules | Medium | 1 | After 139, 158 and 167 |
 | 155 | [A thicket loses its meadow life](#155-a-thicket-loses-its-meadow-life) | Script, then rules | Medium | 1 | Open |
-| 160 | [A dry creek that becomes a pond](#160-a-dry-creek-that-becomes-a-pond) | Script | Medium | 1 | Open |
-| 169 | [Build the dry creek's land](#169-build-the-dry-creeks-land) | Rules | Large | 1 | After 160 |
+| 169 | [Build the dry creek's land](#169-build-the-dry-creeks-land) | Rules | Large | 1 | Open |
 | 161 | [Campaign patch 2: the dry creek](#161-campaign-patch-2-the-dry-creek) | Data, game | Medium | 1 | After 159 and 169 |
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | After 161 |
 | 166 | [The end of a mission](#166-the-end-of-a-mission) | App | Medium | 1 | After 159 |
@@ -612,25 +610,13 @@ Build the three starts and goals that passed in the [measurement](simulation-aud
 
 **Done when** no place of today is lost, each future place stands on its own river, and all checks pass. Klamath and a UK map wait for their research.
 
-## 139. Known, accessible, paid
-
-From the player: a technique works in a patch when it is **known**, **accessible** in this place and chapter, and **paid** for ([rules](learning-tree.md#what-the-player-sees)). In the campaign the [technology tree](story-campaign.md#the-technology-tree) decides what is known. This task builds that, without a campaign patch yet.
-
-One pull request each:
-1. **One list.** Give each action in `actions.ts` what it needs first. For the campaign: weeding, a one-off hunt and mowing need volunteers, automatic weeding needs weeding, a yearly hunt needs a one-off hunt. A deck of the campaign names the tools that it has. All other tools do not exist there, not even as locked ones. Every other game stays as it is
-2. **Saved with a new campaign game**: what is known when it begins, so that it plays back the same. Keep it simple: the campaign save gets its own number, and a save with an older number starts over, with a message. Older games know everything they could do. What a new Skirmish game may use is [task 171](#171-skirmish-uses-what-the-campaign-unlocked): build nothing for Skirmish here
-
-A locked tool of the tree says what it needs, such as "Invite volunteers first". A tool left out of a patch on purpose, such as the yearly hunt in the second one, says why.
-
-**Done when** a test deck has only the tools of the tree, tests cover each "needs" in legality, price and display, undo works, `npm run parity` passes, and the design and How to play say it.
-
 ## 140. Volunteer levels that do something new
 
 **Since the new direction**: in the campaign volunteers open other work. Look at levels again after the first map has been played, so that there are not two systems.
 
 From the player: volunteers can rise one level in each chapter, and **each level is paid**, as training is today. Level 1 is invited in chapter 1. In chapter 2 you pay to raise it to level 2, and so on.
 
-- Each level does a job of its own, not only 1 more effort ([measured](simulation-audit.md#volunteers-that-level-up-with-each-chapter-rules-24-december-2026)). Pulling weeds by itself is a technique apart, learned later ([task 139](#139-known-accessible-paid))
+- Each level does a job of its own, not only 1 more effort ([measured](simulation-audit.md#volunteers-that-level-up-with-each-chapter-rules-24-december-2026)). Pulling weeds by itself is a technique apart, learned later ([task 139](tasks-done.md))
 - Try two or three jobs outside the game's code, with their price. Each place has its own team, so its levels may differ
 - A level counts as good if taking it is not always the best move, and the Meadow does not lose more than today
 - Then build it behind a new rules version. Older games keep their rules
@@ -659,14 +645,6 @@ From the player: volunteers can rise one level in each chapter, and **each level
 [The creek](story-campaign.md#①-the-creek), with plain text: its deck, start, two beats and goals. A new rules number only if one is needed, for the campaign's places alone.
 
 **Done when** the careful bot finishes 48 of 48 deals or the pull request says why not, planting alone does not finish it, and older games play back the same.
-
-## 160. A dry creek that becomes a pond
-
-**A trial, no game changes**, outside the game's code like the others in the [audit](simulation-audit.md). It is for the new land of [patch 2](story-campaign.md#②-the-dry-creek): thicket, creek banks with trees, beaver pond, played as Let them come. Beavers build the dam, never the player.
-
-48 deals of each: mow and plant, mow without planting, plant without mowing, and neither fence nor hunt. Try 2 to 4 mowings, and 3 to 6 turns until an opened third closes. Start with 3 deer that breed half as fast.
-
-**Done when** `docs/simulation-audit.md` has the numbers and recommends one setting where the first way wins and the others do not, or says that none was found. Building is [task 169](#169-build-the-dry-creeks-land).
 
 ## 161. Campaign patch 2: the dry creek
 
@@ -727,7 +705,7 @@ From the player: the campaign leads, and tools may change for it ([rules](story-
 
 ## 169. Build the dry creek's land
 
-Build the setting that the trial of [task 160](#160-a-dry-creek-that-becomes-a-pond) supports, behind a new rules number and for this patch only: mowing opens a third, an opened third without a young tree closes again, bank trees bring beavers, and four beavers raise the water step by step. Keep the steps of thicket and water that `land.ts` and `water.ts` have. If beavers lose their food, they leave and the water falls.
+Build the setting that the trial of [task 160](tasks-done.md) supports, behind a new rules number and for this patch only: mowing opens a third, an opened third without a young tree closes again, bank trees bring beavers, and four beavers raise the water step by step. Keep the steps of thicket and water that `land.ts` and `water.ts` have. If beavers lose their food, they leave and the water falls.
 
 If the trial found no setting, stop and ask in the pull request.
 
