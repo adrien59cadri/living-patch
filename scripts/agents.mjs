@@ -16,13 +16,33 @@ export function reviewOf(comments) {
   const mark = new RegExp(`^\\*\\*Review by (${NAME}):\\*\\* (taken|passed ([0-9a-f]{7,40})|changes)`, 'm');
   const read = body => {
     let fence;
+    let quotedFence;
+    let quotedParagraph = false;
+    const block = /^ {0,3}(?:#{1,6}(?:[ \t]|$)|`{3,}|~{3,}|(?:[-+*]|1[.)])[ \t]+\S|(?:\*[ \t]*){3,}$|(?:-[ \t]*){3,}$|(?:_[ \t]*){3,}$)/;
     const lines = (body ?? '').split(/\r?\n/).map(line => {
       if (fence) {
         const close = /^ {0,3}(`+|~+)[ \t]*$/.exec(line);
         if (close && close[1][0] === fence[0] && close[1].length >= fence.length) fence = undefined;
         return '';
       }
-      if (/^( {0,3}>| {4}|\t)/.test(line)) return '';
+      const quote = /^(?: {0,3}>[ \t]?)+/.exec(line);
+      if (quote) {
+        const content = line.slice(quote[0].length);
+        const close = /^ {0,3}(`+|~+)[ \t]*$/.exec(content);
+        if (quotedFence) {
+          if (close && close[1][0] === quotedFence[0] && close[1].length >= quotedFence.length) quotedFence = undefined;
+        } else {
+          const open = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(content);
+          if (open && (open[1][0] !== '`' || !open[2].includes('`'))) quotedFence = open[1];
+          const text = content.replace(/^ {0,3}(?:(?:[-+*]|\d{1,9}[.)])[ \t]+)+/, '');
+          quotedParagraph = !quotedFence && !!text.trim() && !block.test(text);
+        }
+        return '';
+      }
+      quotedFence = undefined;
+      if (quotedParagraph && line.trim() && !block.test(line)) return '';
+      quotedParagraph = false;
+      if (/^( {4}|\t)/.test(line)) return '';
       const open = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
       if (open && (open[1][0] !== '`' || !open[2].includes('`'))) {
         fence = open[1];

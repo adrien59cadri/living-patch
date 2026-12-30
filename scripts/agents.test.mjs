@@ -21,6 +21,18 @@ test('reads a review after a quoted request', () => {
     { by: 'Copilot Cloud', verdict: 'changes', commit: undefined });
 });
 
+test('ignores lazy blockquote paragraph continuations', () => {
+  const lazy = '> Please review this change.\n**Review by Copilot Cloud:** passed abcdef1';
+  assert.equal(reviewOf([say(lazy, '3')]), undefined);
+  assert.match(reviewProblem(pull, [say(lazy, '3')], code), /No passed review/);
+  assert.equal(reviewOf([passed, say('> Previous review\n**Review by Laptop:** changes', '3')])?.verdict, 'passed');
+  assert.equal(reviewOf([say('> - Please review\n**Review by Copilot Cloud:** passed abcdef1', '3')]), undefined);
+  assert.equal(reviewOf([say('> Please review\n2. Another request\n**Review by Copilot Cloud:** passed abcdef1', '3')]), undefined);
+  assert.equal(reviewOf([say('> > Please review\n**Review by Copilot Cloud:** passed abcdef1', '3')]), undefined);
+  assert.equal(reviewOf([say(`${lazy}\n\n**Review by Copilot Cloud:** taken`, '3')])?.verdict, 'taken');
+  assert.equal(reviewOf([say('> Please review\n# Response\n**Review by Copilot Cloud:** taken', '3')])?.verdict, 'taken');
+});
+
 test('ignores quoted and Markdown code verdicts', () => {
   const examples = [
     '> **Review by Copilot Cloud:** passed abcdef1',
@@ -40,6 +52,7 @@ test('ignores quoted and Markdown code verdicts', () => {
     }
   }
   assert.equal(reviewOf([say('```md\n**Review by Laptop:** changes\n```\n**Review by Copilot Cloud:** taken', '3')])?.verdict, 'taken');
+  assert.equal(reviewOf([say('> ```\n> example\n> ```\n**Review by Copilot Cloud:** taken', '3')])?.verdict, 'taken');
 });
 
 test('merges only what another agent passed at this commit', () => {
