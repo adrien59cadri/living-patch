@@ -1,5 +1,6 @@
 /** What each move costs now, and whether it can be made. */
 import { hasMoreNearby } from './arrivals';
+import { campaignBlock, isActionId } from './actions';
 import type { Board, Cost, GameState, Move } from './board';
 import { isEvent } from './events';
 import { damBuilders, isAtHome, isLasting, isOver, isThreatened, lacksBox } from './ground';
@@ -100,6 +101,7 @@ function landPrice(board: Board, state: GameState, type: LandWork): number | nul
 
 /** What a move costs now, or null when there is nothing for it to do. */
 export function priceOf(board: Board, state: GameState, move: Move): number | null {
+  if (isActionId(move.type) && campaignBlock(board, state, move.type)) return null;
   if (!board.grazer && (herdAction(move.type) || (move.type === 'event' && ['hunters', 'deer_came'].includes(move.id)))) return null;
   switch (move.type) {
     case 'shell': case 'stock': case 'survey': return settlementPrice(state.settlement, move.type);

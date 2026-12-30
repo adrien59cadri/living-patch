@@ -5,7 +5,7 @@ import { wildGameIn } from './decks';
 import { lostNext } from './game';
 import { damBuilders, isOver } from './ground';
 import { BEAVERS_DAM } from './numbers';
-import { LONG_RULES } from './rules';
+import { CAMPAIGN_WORK_RULES, LONG_RULES } from './rules';
 import { setbackOf } from './trouble';
 import type { Board, GameState, Move } from './board';
 import { newSeed } from './gameStorage';
@@ -30,7 +30,10 @@ export const stepOf = (campaign: Campaign, save: CampaignSave): CampaignStep | u
 export function campaignBoard(campaign: Campaign, place: string, game: LongGame, { species, symbiosis, decks }: Data): Board | null {
   const deck = decks.find(d => d.id === place);
   const board = deck ? wildGameIn({ ...deck, opens: undefined, roads: undefined }, species, symbiosis, game.seed, game.rules) : null;
-  return board && campaign.steps.filter(s => s.place === place).reduce((b, s) => withGoals(b, s.chapter, s.goals ?? []), board);
+  const storyBoard = board && (game.rules ?? 0) >= CAMPAIGN_WORK_RULES && deck?.campaign_tools
+    ? { ...board, campaignTools: deck.campaign_tools }
+    : board;
+  return storyBoard && campaign.steps.filter(s => s.place === place).reduce((b, s) => withGoals(b, s.chapter, s.goals ?? []), storyBoard);
 }
 
 /** What happened at the place of a mission since the last visit */

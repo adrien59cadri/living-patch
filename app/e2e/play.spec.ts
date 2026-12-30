@@ -41,7 +41,7 @@ test.describe('for someone new', () => {
     await expect(page.getByRole('heading', { name: 'Your first patch' })).toBeVisible();
     await page.getByRole('button', { name: 'Skip' }).click();
     await page.getByRole('navigation', { name: 'Where you are' }).getByRole('link', { name: 'Play' }).click();
-    await expect(page.getByRole('region', { name: 'Single patch' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Skirmish' })).toBeVisible();
   });
 
   test('it can be skipped, and opened again from the rules', async ({ page }) => {
@@ -497,14 +497,22 @@ test('what is still in the pile can be looked at from the cards', async ({ page 
   await expect(page.getByRole('region', { name: 'What could come' })).toContainText('One step away');
 });
 
-test('the menu tells single patches from the world, and keeps the way back to it', async ({ page }) => {
+test('the menu shows campaign, skirmish and the archive, and keeps the way back', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
   // Every place can be played, without opening it first
   await page.addInitScript(() => localStorage.setItem('living-patch-preferences', '{"allPlaces":true}'));
   await page.goto('/#/play');
   await expect(page.getByRole('link', { name: /^Go on/ })).toHaveCount(0);
-  await expect(page.getByRole('region', { name: 'Your world' })).toContainText(/0 of \d+ places started/);
+  await expect(page.getByRole('region', { name: 'Campaign' })).toContainText('Coming soon');
+  const skirmish = page.getByRole('region', { name: 'Skirmish' });
+  await expect(skirmish.getByRole('link', { name: /^Today's patch/ })).toHaveAttribute('href', '#/play/today');
+  await expect(skirmish.getByRole('link', { name: /^Long game/ })).toHaveAttribute('href', '#/play/long');
+  await expect(skirmish.getByRole('link', { name: /^Practice/ })).toHaveAttribute('href', '#/play/practice');
+  const archive = page.getByRole('region', { name: 'Archive' });
+  await expect(archive).toContainText('no longer developed');
+  await expect(archive).toContainText(/0 of \d+ places started/);
+  await expect(archive.getByRole('link', { name: /^World overview/ })).toHaveAttribute('href', '#/play/world');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   // The old address of the map still works
   await page.goto('/#/play/map');
@@ -515,10 +523,25 @@ test('the menu tells single patches from the world, and keeps the way back to it
   await up.getByRole('link', { name: 'Eastern Pennsylvania' }).click();
   await expect(page.getByRole('heading', { name: 'Map of places' })).toBeVisible();
   await up.getByRole('link', { name: 'Play' }).click();
-  await expect(page.getByRole('region', { name: 'Your world' })).toContainText(/1 of \d+ places started/);
+  await expect(page.getByRole('region', { name: 'Archive' })).toContainText(/1 of \d+ places started/);
   await page.getByRole('link', { name: /^Today's patch/ }).click();
   await expect(page.getByText('Turn 1 of 16')).toBeVisible();
   await up.getByRole('link', { name: 'Play' }).click();
   await page.getByRole('link', { name: 'Go on: Lower Pennypack, turn 2' }).click();
   await expect(page).toHaveURL(/#\/play\/world\/northeast_pa\/pennypack$/);
+});
+
+test('skirmish and archive choices open their existing addresses on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
+  for (const [name, path] of [
+    [/^Today's patch/, /#\/play\/today$/],
+    [/^Long game/, /#\/play\/long$/],
+    [/^Practice/, /#\/play\/practice$/],
+    [/^World overview/, /#\/play\/world$/],
+  ] as const) {
+    await page.goto('/#/play');
+    await page.getByRole('link', { name }).click();
+    await expect(page).toHaveURL(path);
+  }
 });

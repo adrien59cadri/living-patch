@@ -19,7 +19,7 @@ import { z } from 'zod';
 import { EVENT_IDS } from './campaign-events.js';
 import { INTERACTION_VERB_KEYS } from './interactions.js';
 import {
-  ANIMAL_PARTS, BEHAVIORS, DIETS, EARLY_STAGES, FORMS, FORM_GROUPS, HABITATS, KEYSTONE_TYPES, LANDS, LAND_CHANGES, LAND_TYPES, LIGHTS, PLANT_PARTS, REGIONS, ROLES, SEASONS, SETBACK_IDS, OPENERS, WAYS, WOOD_KINDS, keysOf, replacements,
+  ANIMAL_PARTS, BEHAVIORS, CAMPAIGN_WORK, DIETS, EARLY_STAGES, FORMS, FORM_GROUPS, HABITATS, KEYSTONE_TYPES, LANDS, LAND_CHANGES, LAND_TYPES, LIGHTS, PLANT_PARTS, REGIONS, ROLES, SEASONS, SETBACK_IDS, OPENERS, WAYS, WOOD_KINDS, keysOf, replacements,
   type Language,
 } from './vocabulary.js';
 
@@ -334,6 +334,14 @@ export const DeckSchema = z
       species: TaxonId,
       plankton: z.record(TaxonId, EvidenceSchema),
     }).strict().optional(),
+    /** Work offered by a story campaign patch, and reasons for deliberately omitted work. */
+    campaign_tools: z.object({
+      available: z.array(word(CAMPAIGN_WORK)),
+      absent: z.array(z.object({ id: word(CAMPAIGN_WORK), reason: z.string().min(1) }).strict()).default([]),
+    }).strict().refine(tools => {
+      const ids = [...tools.available, ...tools.absent.map(a => a.id)];
+      return new Set(ids).size === ids.length;
+    }, 'List each campaign tool only once').optional(),
     /** How the list was made, where from, and when */
     about: TextSchema,
     source: z.string().url(),

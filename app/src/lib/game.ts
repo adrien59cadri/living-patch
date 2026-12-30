@@ -66,6 +66,7 @@ export function startGame(board: Board): GameState {
     wallUntil: 0,
     isHunted: false,
     volunteers: 0,
+    ...(board.campaignTools && { campaignKnown: [] }),
     lost: [],
     isProtected: false,
     held: false,
@@ -194,7 +195,9 @@ function keepPlant(board: Board, state: GameState): GameState {
 
 export function play(board: Board, state: GameState, move: Move): GameState {
   const played = playMove(board, state, move);
-  const next = played === state ? state : keepPlant(board, played);
+  let next = played === state ? state : keepPlant(board, played);
+  const learned = next !== state && board.campaignTools?.available.find(id => id === move.type);
+  if (learned && !state.campaignKnown?.includes(learned)) next = { ...next, campaignKnown: [...(state.campaignKnown ?? []), learned] };
   if (next === state || !board.chapters || move.type === 'end' || move.type === 'goOn' || move.type === 'event') return next;
   // This helps other places, not this one
   if (move.type === 'share' || move.type === 'open' || move.type === 'ladder' || move.type === 'corridor') return next;

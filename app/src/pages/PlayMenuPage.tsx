@@ -21,7 +21,7 @@ const Group = ({ id, title, about, children }: { id: string; title: string; abou
 );
 const LINK = 'inline-block py-1 font-medium text-emerald-700 underline';
 
-/** All the kinds of games, and which of them add up to a world. See docs/game-modes.md */
+/** All the ways to play, including the old world map. */
 export default function PlayMenuPage() {
   const { decks, planned } = usePlaces();
   const { preferences } = useUserPreferences();
@@ -44,12 +44,15 @@ export default function PlayMenuPage() {
           Go on: {long.place}, turn {long.turn}
         </Link>
       )}
-      <Group id="single" title="Single patch" about="One patch, for its own sake. You choose the cards.">
+      <Group id="campaign" title="Campaign" about="A story told through the land, one place at a time.">
+        <li className="py-3 text-sm text-stone-600">Coming soon</li>
+      </Group>
+      <Group id="single" title="Skirmish" about="One patch, for its own sake. You choose the cards.">
         <Row to={TODAY} name="Today's patch">{DAY_WORDS[day]}</Row>
         <Row to="/play/long" name="Long game">One place, for as long as you like</Row>
         <Row to={PRACTICE} name="Practice">A random patch, as short as today's</Row>
       </Group>
-      <Group id="world" title="Your world" about="Many patches that help each other. You care for the land, and animals come by themselves.">
+      <Group id="world" title="Archive" about="The old world map can still be played, but is no longer developed.">
         <Row to={WORLD} name="World overview">All regions and their progress</Row>
         {regions.map(region => {
           const places = decks.filter(d => d.region === region);
