@@ -44,6 +44,17 @@ The story campaign uses a separate storage key from the older trial. Version 2 s
 
 [World resets](../app/src/lib/gameStorage.ts) remove only `/wild` games. A regional reset filters retained connections and visits by the pack’s place IDs. It overrides legacy shared lessons with an empty regional list. Other regions inherit the original lessons until they write their own. The world reset also covers disabled packs. A standalone game keeps its moves and starting help. Its slot records `countedFrom` so pre-reset moves cannot silently restore cleared connections. A regional restart advances only that region’s score history.
 
+### Archive boundaries
+
+The [audit](audit.md) calls for separating the old world map without deleting it before [task 164](tasks.md#164-take-the-old-world-away):
+
+- [App](../app/src/App.tsx) routes `/play/world` to the map and its patches to `PlayPage` in `wild` mode; `/play/map` and `/play/reef` are older entry points. [Play paths](../app/src/lib/playPaths.ts) also supply links to the map.
+- [MapPage](../app/src/pages/MapPage.tsx) reads map progress and connections. [PlayPage](../app/src/pages/PlayPage.tsx) shares daily and long-game setup with `wild`, including map openings, world difficulty, neighboring help, connections and `/wild` save slots. A saved board is reconstructed with its saved rules and help.
+- [Game](../app/src/components/game/Game.tsx) is shared with the campaign. It receives connected places and map callbacks, but also reads world connections and lessons itself and persists lessons in `wild` mode. Separate those inputs before treating the archive as a removable page; preserve the existing behavior for every mode.
+- [gameStorage](../app/src/lib/gameStorage.ts) combines retained world history with contributions from `/wild` games, and owns world resets and regional transfer alongside other saves. [Settings](../app/src/pages/SettingsPage.tsx) exposes world difficulty and map options. These paths need their own replay and storage checks before any later removal.
+
+Isolate one boundary at a time. Keep keys, place IDs, saved help, moves and rules unchanged; do not infer that shared long-game or campaign code is archive-only.
+
 See [Life List behavior](life-list.md) for badge calculations, viewing and backup limitations.
 
 ### Renaming a species
