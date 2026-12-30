@@ -33,12 +33,17 @@ Two questions name the land: how much has grown up, and how wet it is. This plan
 
 **Not every wood is the same** (from the player). A thicket is not a wood, and woods differ among themselves. So a wood has two labels, not more steps:
 
-| | Says | Values to begin with |
-|---|---|---|
-| **Step** | How far it has grown | Thicket, young woods, shady woods |
-| **Kind** | What sort of wood it is | Mixed woodland, wet woods (swamp, floodplain), planted rows, rainforest |
+| | Says | Values to begin with | Evidence and limits |
+|---|---|---|---|
+| **Step** | How far it has grown | Thicket, young woods, shady woods | New Jersey old fields developed young forest [K98]; eastern old forests had canopy gaps and regrowth [K105]. Neither dates all these game steps |
+| **Kind: mixed woodland** | Trees of several kinds | Mixed woods | Pennsylvania's red-oak community has several hardwoods [K265]. Brittany's forest inventory separately maps mixed, broadleaf and conifer stands [K267]; it is not a species survey |
+| **Kind: wet woods** | Trees on wet ground | Swamp, floodplain | Pennsylvania describes seasonally flooded oak–hardwood forests [K266]. Along the Leyre in France, streamside gallery woodland includes alder, ash and oak [K273]; the account does not measure flooding |
+| **Kind: planted rows** | A planting pattern, not a single habitat | Planted rows | At Sore, France, rows include both pure pine and pine–birch mixtures [K122]. A Landes survey recorded birds, ground beetles and spiders across 27 stands [K268]. A direct comparison with natural mixed woods in eastern North America was not found in these sources |
+| **Kind: rainforest** | A regional, humid forest | Rainforest | Western Scotland's Atlantic oakwoods [K271] and the Great Smoky Mountains, which the US park service calls a temperate rainforest [K272]. A French rainforest site was not verified here; do not infer one from the Scottish example |
 
-The place and what grows there decide the kind. It says which species fit and what helps. **Planted rows** are a poor start, not a goal: one kind of tree, one age, little below. The work is to thin them and let others in. That would make a good scenario, like the pine rows of the Landes. Rainforest waits for a map that has one. None of this is sourced yet: read first, and only add a kind that a place uses.
+The place and what grows there decide the kind. It says which species fit and what helps. **Planted rows are not necessarily bare or single-species.** At Sore, pine–birch mixtures had less seed damage from an introduced bug than pure pine in two experiments [K125]; that measures one pest, not overall biodiversity. In 27 Landes stands, surrounding deciduous patches and landscape variety were associated with forest birds and spiders, but not ground beetles [K268]; this is an observational comparison, not a thinning experiment. Two mature Landes pine stands had substantial understory roots [K269], not a count of understory species.
+
+**Thinning is a choice, not a guaranteed restoration.** In six young South Carolina longleaf plantations, randomly assigned treatments included thinning and untreated controls; birds and small mammals were more abundant and diverse in thinned treatments, while reptile and amphibian captures were too few to distinguish effects [K270]. That is not a Landes trial or a comparison with natural mixed woods. A local comparison of thinning alone against no thinning, including species gains and losses and later recovery, was not found for the Landes in the sources checked. Opening mixed oak woods at Gettysburg increased herb cover in the first growing season [K39], but was not a plantation study. Letting other trees in after thinning remains a scenario to test, not a promised outcome. Add a kind only when a place uses it.
 
 **Water beside it.** A pond that drains becomes open meadow, step 1, and then grows up like any field. On wet ground the names change (wet meadow, wet thicket, swamp), the steps do not. A pond holds no steps: trees that stand in it die [K89].
 
