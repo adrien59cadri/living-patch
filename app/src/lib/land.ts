@@ -25,19 +25,25 @@ export const GROWTH = [
   { type: 'young_woods', name: 'Young woods', icon: '🌲' },
 ] as const satisfies readonly Step[];
 
+/** The ladder that goes on to a wood (`state.goesOn`) */
+export const SHADY_WOODS = 4;
+export const GROWN = [...GROWTH, { type: 'shady_woods', name: 'Shady woods', icon: '🌳' }] as const satisfies readonly Step[];
+
 /** The field gains a step of shrubs and trees after every so many turns, and half as fast with this many voles in it */
 export const CLOSES_EVERY = 4;
 /** A daily patch is meant to be casual, so its field closes in slower */
 export const DAILY_CLOSES_EVERY = 6;
+/** From the thicket on, a ladder that goes on to a wood takes longer for each step */
+export const WOOD_CLOSES_EVERY = 8;
 export const VOLES_HOLD = 6;
 
-/** For each kind of life, its fit from open meadow to young woods */
+/** For each kind of life, its fit from open meadow to shady woods */
 const FITS = {
-  open: ['full', 'full', 'less', 'none'],
-  edge: ['full', 'full', 'full', 'less'],
-  shade: ['full', 'full', 'less', 'less'],
-  cover: ['less', 'full', 'full', 'full'],
-  any: ['full', 'full', 'full', 'full'],
+  open: ['full', 'full', 'less', 'none', 'none'],
+  edge: ['full', 'full', 'full', 'less', 'none'],
+  shade: ['full', 'full', 'less', 'less', 'full'],
+  cover: ['less', 'full', 'full', 'full', 'less'],
+  any: ['full', 'full', 'full', 'full', 'full'],
 } as const satisfies Record<string, readonly Fit[]>;
 
 const WOODY = new Set(['tree', 'shrub', 'vine']);
@@ -61,7 +67,10 @@ function kindOf({ form, habitat }: Species): keyof typeof FITS {
   return places.some(h => COVER.has(h)) ? 'cover' : 'any';
 }
 
-export const growthFit = (species: Species, woody: number): Fit => FITS[kindOf(species)][woody];
+/** Under closed crowns a plant goes by the light it grows in, where that is known. The rest goes by where it lives */
+export const growthFit = (species: Species, woody: number): Fit =>
+  woody === SHADY_WOODS && !WOODY.has(species.form) && PLANT_FORMS.has(species.form) && species.light
+    ? lightFit(species, DEEP_SHADE) : FITS[kindOf(species)][woody];
 export const isOpenLife = (species: Species) => kindOf(species) === 'open';
 export const isWoody = (species: Species) => WOODY.has(species.form);
 
@@ -122,7 +131,7 @@ const FIELD: Ladder = { key: 'woody', title: 'Shrubs and trees', steps: GROWTH, 
 const WOOD: Ladder = { key: 'light', title: 'Light at ground level', steps: LIGHT, fit: lightFit, left: 'could not live in the shade when the gap closed' };
 
 /** The steps of this land and where it is on them, or null where it does not grow up */
-export function ladderOf(state: Pick<Ground, 'woody' | 'light'>): Ladder & { now: number } | null {
-  if (state.woody !== undefined) return { ...FIELD, now: state.woody };
+export function ladderOf(state: Pick<Ground, 'woody' | 'light' | 'goesOn'>): Ladder & { now: number } | null {
+  if (state.woody !== undefined) return { ...FIELD, ...(state.goesOn && { steps: GROWN }), now: state.woody };
   return state.light !== undefined ? { ...WOOD, now: state.light } : null;
 }

@@ -1,5 +1,5 @@
 import { fieldJob } from './setbacks';
-import { GIRDLED_FALLS_AFTER, GROWTH, LIGHT, TREES_CUT } from './land';
+import { GIRDLED_FALLS_AFTER, GROWN, LIGHT, TREES_CUT } from './land';
 import { play, startGame } from './game';
 import { isWet, countOf, isOver, isThreatened, nameOf } from './ground';
 import { HUNT_KEEPS, appetiteOf } from './herd';
@@ -162,7 +162,7 @@ export function noteOn(board: Board, before: GameState, after: GameState, move: 
     case 'stepBack': return `Payment ${after.long!.retreat!.paid} of 6 · ${after.volunteers} groups left`;
     case 'volunteer': return `You now gain ${incomeOf(board, after)} effort a turn`;
     case 'protect': return fieldJob(setbackOf(board, before).setback, board.setting.id, !!board.isLong)!.done.replace(/\.$/, '');
-    case 'mow_part': return `A third of the field was cut. ${GROWTH[after.woody!].name} now`;
+    case 'mow_part': return `A third of the field was cut. ${GROWN[after.woody!].name} now`;
     case 'mow': return `The whole field was cut at once. ${listed(hurtByMowing(board, before).map(id => nameOf(board, id))) ?? 'Nothing'} lost half`;
     case 'girdle': return `${TREES_CUT} of your ${nameOf(board, treeToCut(board, before)!)} are dying where they stand. In ${GIRDLED_FALLS_AFTER} turns they let the light in`;
     case 'fell': return `${TREES_CUT} of your ${nameOf(board, treeToCut(board, before)!)} are down. ${LIGHT[after.light!].name} now`;

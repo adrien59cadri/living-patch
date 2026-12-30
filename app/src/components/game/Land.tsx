@@ -7,7 +7,7 @@ import { WaterBox, type WaterLink } from './WaterBox';
 import { repairNews, waterPreview } from '../../lib/waterView';
 import { profiles } from '../../lib/waterBudget';
 import { MEADOW, POND, WATER } from '../../lib/water';
-import { GAPS, GIRDLED_FALLS_AFTER, GROWTH, LIGHT, THICKET, VOLES_HOLD } from '../../lib/land';
+import { GAPS, GIRDLED_FALLS_AFTER, GROWN, LIGHT, THICKET, VOLES_HOLD } from '../../lib/land';
 import { fromWhere, comersOf, neighborOf } from '../../lib/arrivals';
 import { damBuilders, likesDryGround, nameOf, countOf, isOver, damKeepers, isLasting, isMixed, plantKinds } from '../../lib/ground';
 import { biteOf, appetiteOf, eatenNext, isWalled } from '../../lib/herd';
@@ -315,8 +315,8 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       key: 'growth',
       lesson: 'meadow',
       about: ['mow_part', 'mow', 'mow_plan'],
-      icon: GROWTH[woody].icon,
-      title: GROWTH[woody].name,
+      icon: GROWN[woody].icon,
+      title: GROWN[woody].name,
       text: state.long?.hasMowing ? 'A third is mown each year, so it stays open'
         : closes === null ? 'Trees have taken over. Mow to begin again' : `Shrubs and trees close in ${inTurns(closes)}`,
       note: [

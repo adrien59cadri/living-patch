@@ -17,7 +17,7 @@ import { countOf, damBuilders, groundNote, isLasting, isMixed, isOver, isPlant, 
 import { DAPPLED, GIRDLED_FALLS_AFTER, OPEN, THICKET, TREES_CUT, isWoody } from './land';
 import { CULL_SIZE, biteOf, eatenNext, growHerd, isWalled } from './herd';
 import { attackedNext, diesNext, spreadInvaders } from './invaders';
-import { PLANT_RULES } from './rules';
+import { PLANT_RULES, WOOD_RULES } from './rules';
 import { coverNews } from './smother';
 import { hurtByMowing, landTurn, setStep, setWater, treeToCut, waterNews } from './landSteps';
 import { canLive, nearbyOf, removeFrom, risksOf, unmetNeeds } from './needs';
@@ -49,7 +49,7 @@ export function startGame(board: Board): GameState {
     ...(board.settlement && { settlement: initialSettlement() }),
     ...(board.isLong && { store: initialStore(profiles[board.setting.id], board.startWater) }),
     ...(board.startWater !== undefined && { water: board.startWater }),
-    ...(board.startWoody !== undefined && { woody: board.startWoody }),
+    ...(board.startWoody !== undefined && { woody: board.startWoody, ...(board.isLong && (board.rules ?? 0) >= WOOD_RULES && { goesOn: true }) }),
     ...(board.startLight !== undefined && { light: board.startLight, opened: 0 }),
     effort: STARTING_EFFORT,
     patch: [...board.start],
