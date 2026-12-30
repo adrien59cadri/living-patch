@@ -14,6 +14,7 @@ import { usePuzzle } from '../hooks/usePuzzle';
 import { longGameIn, wildGameIn } from '../lib/decks';
 import type { Mode } from '../lib/gameStorage';
 import { connectedTo, helpNow, nextDoor, pathsNow, withRiver } from '../lib/patches';
+import { finishSummary } from '../lib/finishSummary';
 import { asPlace } from '../lib/mapPlaces';
 import { openPlaces, opensNow } from '../lib/opening';
 import { PRACTICE, TODAY, WORLD, longPath, mapPath, worldTrail } from '../lib/playPaths';
@@ -190,6 +191,7 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
         <p className="mt-1 text-sm"><Link to="/play/how" className="inline-block py-1 font-medium text-emerald-700 underline">How to play</Link> <span aria-hidden="true">·</span> <Link to={place ? realPlace(place.id) : '/real'} className="inline-block py-1 font-medium text-emerald-700 underline">{place?.real?.fictional ? 'The research behind this place' : 'The real place'}</Link></p>
       </div>
       {!isGuided && place?.state === 'development' && <p className="rounded-lg bg-amber-50 p-3 text-sm"><strong>🚧 In development.</strong> {place.missing}</p>}
+      {!isGuided && longBoard && <p className="text-sm text-stone-700">{finishSummary(longBoard.setting.id, longBoard.rules ?? 0, !!longBoard.settlement)}</p>}
       {!isGuided && mode === 'long' && longBoard && !longBoard.standsAlone && (
         <p className="text-sm text-stone-600">You began this game when long games still counted for your world, so it goes on doing so. A new one stands alone.</p>
       )}

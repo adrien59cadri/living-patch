@@ -2,6 +2,43 @@ import finished from './finished-game.json' with { type: 'json' };
 import helper from './helper-game.json' with { type: 'json' };
 import { test, expect } from './fixtures';
 
+test('finished-place guidance appears while locked and respects a saved game’s rules', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.addInitScript(() => {
+    localStorage.setItem('living-patch-game-guide', '{"done":true}');
+  });
+  await page.goto('/#/play/world/northeast_pa?map=pennypack-creek');
+  await page.getByRole('button', { name: /^Meadow/ }).first().click();
+  const place = page.getByRole('region', { name: 'Meadow' });
+  await expect(place).toContainText('Not open yet');
+  await expect(place).toContainText('Finish with the field open. If it becomes a thicket, mow it back.');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+
+  await page.evaluate(() => {
+    localStorage.setItem('living-patch-game-long-v1', JSON.stringify({
+      meadow: { game: { seed: 'long-a~lawn', rules: 26, moves: [] } },
+      'meadow/wild': { game: { seed: 'long-a~lawn', rules: 26, moves: [] } },
+    }));
+  });
+  await page.goto('/#/play/world/northeast_pa?map=pennypack-creek&place=meadow');
+  await page.reload();
+  await expect(page.getByRole('region', { name: 'Meadow' })).toContainText('Finish with the land looked after');
+  await page.goto('/#/play/long/meadow');
+  const goals = page.getByRole('region', { name: 'Goals of this chapter' });
+  await expect(goals).toContainText('Finish with the land looked after');
+  await expect(goals).not.toContainText('Finish with the field open');
+  await expect(page.getByText('Finish with the land looked after', { exact: false })).toHaveCount(2);
+  await page.evaluate(() => {
+    localStorage.setItem('living-patch-game-long-v1', JSON.stringify({
+      meadow: { game: { seed: 'long-a~lawn', rules: 27, moves: [] } },
+    }));
+  });
+  await page.reload();
+  await expect(goals).toContainText('Finish with the field open');
+  await expect(page.getByText('Finish with the field open', { exact: false })).toHaveCount(2);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+});
+
 test('river maps keep an earlier regional save, openings and the cross-map way', async ({ page }) => {
   test.setTimeout(30000);
   await page.setViewportSize({ width: 360, height: 740 });
