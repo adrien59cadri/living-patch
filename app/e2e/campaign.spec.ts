@@ -54,6 +54,7 @@ test('a decision leads to the next mission, with its news', async ({ page }) => 
 });
 
 test('a story map keeps borrowed test patches and the trial separate', async ({ page }) => {
+  test.setTimeout(30000);
   await page.setViewportSize({ width: 360, height: 740 });
   await page.route('**/packs/0-base.json', async route => {
     const response = await route.fetch();
@@ -62,6 +63,7 @@ test('a story map keeps borrowed test patches and the trial separate', async ({ 
     const second = { ...pack.data.decks.find((d: { id: string }) => d.id === 'beaver_pond'), id: 'test_story_second', name: 'Test second patch', campaign_only: true };
     const original = pack.data.campaigns[0];
     const step = original.steps[0];
+    pack.data.campaigns = pack.data.campaigns.filter((c: { story?: boolean }) => !c.story);
     pack.data.decks.push(first, second);
     pack.data.campaigns.push({ ...original, id: 'test_story', story: true, name: 'Test campaign', steps: [
       { ...step, id: 'first', name: 'First patch', place: first.id, start: undefined, choice: undefined },
@@ -69,6 +71,7 @@ test('a story map keeps borrowed test patches and the trial separate', async ({ 
     ] });
     await route.fulfill({ response, json: pack });
   });
+
   const trial = JSON.stringify({ id: 'creek_year_one', done: 0, isPlaying: false, chosen: [], from: 0, seconds: 0, games: {} });
   const oldStory = JSON.stringify({ id: 'test_story', done: 1, isPlaying: false, chosen: [], from: 0, seconds: 0, games: {} });
   await page.addInitScript(({ saved, old }) => {
@@ -113,4 +116,21 @@ test('a story map keeps borrowed test patches and the trial separate', async ({ 
     await expect(page.getByRole('alert')).toContainText('kept unchanged');
     expect(await page.evaluate(() => localStorage.getItem('living-patch-game-story-campaign-v2'))).toBe(raw);
   }
+});
+
+test('the first story creek opens from the map with the dry creek still unavailable', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.addInitScript(items => { for (const [k, v] of items) localStorage.setItem(k, v); }, setUp(false));
+  await page.goto('/#/play/story-map');
+  const map = page.getByRole('region', { name: 'Campaign map' });
+  await expect(map.locator('li')).toHaveCount(2);
+  await expect(map).toContainText('Dry creek');
+  await expect(map).toContainText('Not yet available');
+  await map.getByRole('button', { name: 'Begin An empty bank' }).click();
+  await expect(page.getByRole('heading', { name: 'An empty bank', exact: true })).toBeVisible();
+  await expect(page.getByText('3 turns without weeds')).toBeVisible();
+  await expect(page.getByText('3 kinds of plants that hold the bank')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'An empty bank', exact: true })).toBeVisible();
 });

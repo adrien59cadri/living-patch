@@ -4238,6 +4238,56 @@
         "says": "This invented field offers a different choice from the Meadow. Local evidence for early-field residents and soil recovery is still missing.",
         "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#worn-out-farm-field"
       }
+    },
+    {
+      "id": "story_creek",
+      "state": "development",
+      "missing": "The downstream patch and its connection are still being built.",
+      "campaign_only": true,
+      "name": "The creek",
+      "near": "an invented creek in eastern Pennsylvania",
+      "in_short": "Make room on the banks for life to return.",
+      "region": "northeast_pa",
+      "about": "This creek and its starting conditions are invented. Its species are drawn from the existing Pennypack Creek valley deck, not a survey of this fictional place.",
+      "source": "https://github.com/adrien59cadri/living-patch/blob/main/pack-tools/packs/0-base.json",
+      "checked": "2026-12-30",
+      "life_of": "pennypack",
+      "lands": [{ "land": "creek", "setbacks": ["flood", "drought"] }],
+      "grazer": "mammal_white-tailed-deer",
+      "invader_every": 5,
+      "campaign_tools": {
+        "available": ["volunteer", "pull", "crew", "cull", "hunt"],
+        "absent": [
+          { "id": "mow_part", "reason": "Mowing opens at the next patch." },
+          { "id": "fence", "reason": "Fencing opens at the next patch." }
+        ]
+      },
+      "starts": [{
+        "id": "empty_bank",
+        "name": "An empty bank",
+        "icon": "🌱",
+        "about": "This starting bank, its deer and its plants are invented. Penn State describes Japanese knotweed spreading from plant fragments.",
+        "source": "https://extension.psu.edu/japanese-knotweed",
+        "job": "Bring down the herd, clear the weeds and hold the bank with plants.",
+        "goal": "bank",
+        "land": "creek",
+        "setback": "flood",
+        "species": ["plant_white-oak", "plant_silver-maple"],
+        "weeds": ["plant_japanese-knotweed", "plant_multiflora-rose"],
+        "herd": 6
+      }],
+      "on_map": { "name": "The creek", "start": "empty_bank" },
+      "map_spot": [4, 4],
+      "real": {
+        "fictional": true,
+        "facts": ["Japanese knotweed can spread from pieces of the plant."],
+        "links": [{ "title": "Penn State Extension: Japanese knotweed", "url": "https://extension.psu.edu/japanese-knotweed" }]
+      },
+      "research": {
+        "step": "done",
+        "says": "The creek is invented; the existing Pennypack sheet supplies the regional analogue.",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#pennypack-the-creek"
+      }
     }
   ],
   "paths": [
@@ -4703,6 +4753,48 @@
         }
       ],
       "end": "Two patches that were in ruins have come through a whole year, and what happens in one is felt in the other. The next years could bring in the meadow, the woods and the marsh."
+    },
+    {
+      "id": "first_stream",
+      "story": true,
+      "name": "The first stream",
+      "about": "Water runs from the creek toward a dry reach downstream. Both places are invented.",
+      "steps": [
+        {
+          "id": "empty_bank",
+          "season": "First beat",
+          "name": "An empty bank",
+          "icon": "🌱",
+          "place": "story_creek",
+          "start": "empty_bank",
+          "chapter": 1,
+          "replace_goals": true,
+          "goals": [
+            { "kind": "few_deer", "most": 2 },
+            { "kind": "weed_free", "turns": 3 },
+            { "kind": "bank_kinds", "count": 3 }
+          ],
+          "before": "The creek still runs. Deer eat what comes up, and weeds take the rest.",
+          "after": "The bank is green again."
+        },
+        {
+          "id": "life_returns",
+          "season": "Second beat",
+          "name": "Life returns",
+          "icon": "🦋",
+          "place": "story_creek",
+          "chapter": 2,
+          "replace_goals": true,
+          "goals": [
+            { "kind": "animals", "count": 8 },
+            { "kind": "quiet", "turns": 5, "animals": 8, "most": 2 }
+          ],
+          "before": "The bank is green again. Let the food web return and hold steady.",
+          "after": "Life has returned to the creek."
+        }
+      ],
+      "next": "Dry creek",
+      "end": "The creek is stable. The dry reach downstream is not ready to play yet."
     }
   ],
   "planned": [

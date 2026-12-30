@@ -28,6 +28,7 @@ export type ChapterGoal =
   | { kind: 'water' }
   | { kind: 'water_life'; count: number }
   | { kind: 'bank' }
+  | { kind: 'bank_kinds'; count: number }
   /** Enough kinds of hedge trees and shrubs to join up the hedges */
   | { kind: 'hedges' }
   /** Kinds that need clean gravel in the stream */
@@ -35,6 +36,8 @@ export type ChapterGoal =
   | { kind: 'top_hunters'; count: number }
   /** Turns without an invader */
   | { kind: 'clear'; turns: number }
+  | { kind: 'weed_free'; turns: number }
+  | { kind: 'quiet'; turns: number; animals: number; most: number }
   | { kind: 'settle_water' }
   | { kind: 'kept_pond'; count: number }
   | { kind: 'open'; turns: number }
@@ -390,10 +393,13 @@ export function goalsNow(board: Board, state: GameState): Progress[] {
       case 'water': return { met: !!long.hasPond || isWet(state), text: 'Water on the land', progress: long.hasPond || isWet(state) ? 'Done' : 'Not yet', help: `Dig a pond, or dam the creek. ${BEAVERS_DAM} beavers dam it by themselves.` };
       case 'water_life': return count(`${goal.count} kinds of water life`, here(board.waterLife!), goal.count, 'Fish, frogs, water plants, and whatever else lives in water or on wet ground.');
       case 'bank': return count(`${LIVING_BANK} trees or shrubs that hold the bank`, bankOf(board, state.patch).length, LIVING_BANK, 'Their roots hold the soil when it floods. Their cards say so.');
+      case 'bank_kinds': return count(`${goal.count} kinds of plants that hold the bank`, bankOf(board, state.patch).length, goal.count, 'Their cards say they hold the bank.');
       case 'hedges': return count(`${HEDGE_KINDS} kinds of hedge trees and shrubs`, hedgeOf(board, state.patch).length, HEDGE_KINDS, 'Such as oak, hazel, hawthorn and gorse. Their cards say so. Together they stop muddy runoff.');
       case 'gravel': return count(`${goal.count} kinds that need clean gravel`, state.patch.filter(id => board.speciesById.get(id)!.clean_gravel).length, goal.count, 'Salmon, trout, brook lampreys and pearl mussels. Mud in the stream drives them out.');
       case 'top_hunters': return count(`${goal.count} hunters that nothing here hunts`, here(board.topHunters!), goal.count, 'Such as hawks, owls and foxes. Each needs prey to live on.');
       case 'clear': return count((board.rules ?? 0) >= STAYING_INVADERS_RULES ? `${goal.turns} turns in which no invader stays` : `${goal.turns} turns without an invader`, state.turn - Math.max(long.lastInvader ?? 0, long.began ?? 0), goal.turns, 'Pull invaders out as soon as they come, and plant natives in their place.');
+      case 'weed_free': return count(`${goal.turns} turns without weeds`, board.invaders.some(i => !i.pest && state.cover[i.species.id] > 0) ? 0 : state.turn - Math.max(long.lastWeed ?? 0, long.began ?? 0), goal.turns, 'Pull out invasive plants and keep them from returning.');
+      case 'quiet': return count(`${goal.turns} quiet turns`, animals.length < goal.animals || state.herd > goal.most ? 0 : state.turn - Math.max(long.lastUnquiet ?? 0, long.began ?? 0), goal.turns, `Keep at least ${goal.animals} animal kinds and at most ${goal.most} deer, without losing a species or weeds spreading.`);
       case 'pillars': return count(`${goal.count} pillars`, pillarsOf(board, state.patch).size, goal.count, `Species with ${PILLAR_LINKS} links or more in your patch, or ${KEYSTONE_LINKS} for a keystone. They have a green 🔗.`);
       case 'storm': {
         const { setback, strikes } = setbackOf(board, state);
@@ -452,7 +458,7 @@ export function helpsGoal(board: Board, state: GameState, id: string): boolean {
     switch (goal.kind) {
       case 'top_hunters': return board.topHunters!.includes(id);
       case 'water_life': return board.waterLife!.includes(id);
-      case 'bank': return !!species.holds_banks;
+      case 'bank': case 'bank_kinds': return !!species.holds_banks;
       case 'hedges': return !!species.makes_hedge;
       case 'gravel': return !!species.clean_gravel;
       case 'rare': return isThreatened(species);

@@ -6,7 +6,7 @@ import { wildGameIn } from './decks';
 import { lostNext } from './game';
 import { damBuilders, isOver } from './ground';
 import { BEAVERS_DAM } from './numbers';
-import { CAMPAIGN_WORK_RULES, LONG_RULES } from './rules';
+import { CAMPAIGN_WORK_RULES, LONG_RULES, STORY_CREEK_RULES } from './rules';
 import { setbackOf } from './trouble';
 import type { Board, GameState, Move } from './board';
 import { newSeed } from './gameStorage';
@@ -53,7 +53,11 @@ export function campaignBoard(campaign: Campaign, place: string, game: LongGame,
   const storyBoard = withTools && campaign.story
     ? { ...withTools, campaignId: campaign.id, campaignKnownAtStart: game.campaignKnownAtStart ?? [] }
     : withTools;
-  return storyBoard && campaign.steps.filter(s => s.place === place).reduce((b, s) => withGoals(b, s.chapter, s.goals ?? []), storyBoard);
+  return storyBoard && campaign.steps.filter(s => s.place === place).reduce((b, s) => {
+    if (!campaign.story || (game.rules ?? 0) < STORY_CREEK_RULES || !s.replace_goals || !s.goals || !b.chapters) return withGoals(b, s.chapter, s.goals ?? []);
+    const goals = s.goals;
+    return { ...b, chapters: b.chapters.map((chapter, i) => i === s.chapter - 1 ? { ...chapter, name: s.name, job: s.before, goals } : chapter) };
+  }, storyBoard);
 }
 
 /** What happened at the place of a mission since the last visit */
