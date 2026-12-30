@@ -27,8 +27,7 @@ The reviewer sets the priority. When a map is finished, the tasks of the next on
 
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
-| 82 | [The Meadow grows into a wood](#82-the-meadow-grows-into-a-wood) | Game | Large | 2 | Open |
-| 147 | [Plants go by their light](#147-plants-go-by-their-light) | Rules | Small | 2 | After 82 |
+| 147 | [Plants go by their light](#147-plants-go-by-their-light) | Rules | Small | 2 | Open |
 | 148 | [Choose what the Meadow becomes](#148-choose-what-the-meadow-becomes) | Game | Medium | 2 | After 147 |
 | 149 | [The wood on screen, then switch it on](#149-the-wood-on-screen-then-switch-it-on) | Game | Medium | 2 | After 148 |
 | 150 | [Map labels hidden at 360 px](#150-map-labels-hidden-at-360-px) | App | Small | 2 | Open |
@@ -308,21 +307,6 @@ So few species stand out, and they are the right ones. Only about a third of the
 **Watch out**: follow [task 53](knowledge/fish-passage.md) on where fish can go. If the gravel helps as much under mud, the answer is no.
 
 **Done when** the four cases are measured, each claim about real rivers has a source that was read, and the player has one question to answer with a recommendation.
-
-## 82. The Meadow grows into a wood
-
-**Goal.** Step 2 of the [land plan](land-plan.md#7-steps-each-merged-alone), decided by the player. Letting the Meadow grow becomes a choice worth making, not a dead end.
-
-**Build**, for new games with a new rules number
-- Young woods, then shady woods, after the thicket. **A step every 4 turns up to the thicket, then every 8**
-- One rule for who fits: plants by light, animals by where they live. Deal forest life only from the thicket on
-- The choice at chapter 2 (keep it open, let it grow, keep a mix), each with its own goals
-- The strip of steps on the screen: before, now, next. Species that will leave are named turns ahead
-- **On the map, a name that stays and a state that changes**: the icon and a line such as "now a young wood", and in its box what it was, is, and what the player chose
-
-**Watch out**: rules 24 keep both old ladders, and all saves replay the same. Keep moving to a neighbor for task 83. Update the design, How to play and the special features.
-
-**Done when** the trial of the plan runs again on the real code (24 deals, 60 turns, the three players) and is in the pull request, each choice can finish its chapters, and pictures of the map before and after are there. Then the player tries it before the next step.
 
 ## 147. Plants go by their light
 
