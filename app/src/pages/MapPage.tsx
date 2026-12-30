@@ -32,6 +32,7 @@ import { useUserPreferences } from '../hooks/useUserPreferences';
 import type { WorldMove } from '../lib/tree';
 import { TechTree } from '../components/game/TechTree';
 import { ChapterTree } from '../components/game/ChapterTree';
+import { finishSummary } from '../lib/finishSummary';
 import { settingById } from '../lib/settings';
 import { REGIONS } from '../../../pack-tools/lib/vocabulary';
 import type { Way } from '../../../pack-tools/lib/vocabulary';
@@ -490,6 +491,7 @@ export default function MapPage({ legacy = false }: { legacy?: boolean }) {
         <div>
           <h2 className="text-lg font-semibold text-stone-900">{iconOf(place)} {place.name}</h2>
           <p>{place.near} · {isOpen(place.id) ? statusOf(wildOf(patches.get(place.id)!)) : '🔒 Not open yet'}</p>
+          <p>{finishSummary(wildOf(patches.get(place.id)!)?.board.setting.id ?? mapLand(place), wildOf(patches.get(place.id)!)?.board.rules ?? LONG_RULES, !!place.settlement)}</p>
           {place.real?.fictional && <p>{place.about}</p>}
           {place.real && <p><Link to={realPlace(place.id)} className="inline-block py-1 font-medium text-emerald-700 underline">🌍 {place.real.fictional ? 'Learn about the research behind this place' : 'Learn more about the real place'}</Link></p>}
         </div>
