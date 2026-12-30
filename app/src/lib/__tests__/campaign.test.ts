@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { EVENT_IDS } from '../../../../pack-tools/lib/campaign-events';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
-import { MOST_WAIT, beginStep, campaignBoard, effectsOf, eventsOf, finishStep, isStepDone, newCampaign, retryStep, stepOf, turnsIn, waitFrom } from '../campaign';
+import { MOST_WAIT, beginStep, campaignBoard, effectsOf, eventsOf, finishStep, isStepDone, newCampaign, retryStep, stepOf, storyLevel, turnsIn, waitFrom } from '../campaign';
 import { campaignBlock } from '../campaignWork';
 import { goalsNow } from '../chapters';
 import { debugLogOf, shortCodeIn, shortLogOf } from '../debugLog';
@@ -199,6 +199,19 @@ describe('the first year of the campaign', () => {
     expect(otherSaves.every(([key, value]) => localStorage.getItem(key) === value)).toBe(true);
     expect(stepOf(story, save)?.place).toBe(borrowed[1].id);
     expect(beginStep(story, save, storyData)?.games[borrowed[1].id]).toBeDefined();
+  });
+
+  it('uses the chosen difficulty for a new story and keeps it for later patches', () => {
+    const story = { ...campaign, story: true as const, steps: [
+      { ...campaign.steps[0], place: data.decks[0].id, start: undefined, events: undefined },
+      { ...campaign.steps[0], place: data.decks[1].id, start: undefined, events: undefined },
+    ] };
+    const first = beginStep(story, newCampaign(story), data, 'hard')!;
+    expect(first.games[story.steps[0].place].seed).toMatch(/^long-hard-/);
+    expect(storyLevel(story, first, 'gentle')).toBe('hard');
+    const second = beginStep(story, { ...first, done: 1, isPlaying: false }, data, 'gentle')!;
+    expect(second.games[story.steps[1].place].seed).toMatch(/^long-hard-/);
+    expect(second.games[story.steps[0].place].seed).toBe(first.games[story.steps[0].place].seed);
   });
 
   it('snapshots learned work in a new story patch and preserves the snapshot on replay', () => {

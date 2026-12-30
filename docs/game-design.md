@@ -84,6 +84,8 @@ Settings picks a level for new games. The seed carries it, but the deal strips t
 
 Hard uses a 1.5 times breeding rate. Doubling it can overwhelm the yearly hunt once four deer are present. Gentle gives time to recover after missing a warning. The daily puzzle is the same for everyone.
 
+From rules 30, a place may set its own usual interval between scheduled invaders. Gentle multiplies it by 1.5 and Hard halves it, rounding to whole turns and never below two. The first arrival keeps its existing opening window. Places without an interval and saved games through rules 29 keep the table above. No existing place has an override yet.
+
 **Slower pace** is an optional trial for players who lose track of what they planted. Limit new species to two a turn. Allow two turns for most plants, three for shrubs and vines and five for trees. Young plants already count for points and goals. They cannot yet attract a new animal. Deer breed more slowly so the reduced planting rate does not hand them the opening.
 
 ## Chapters and lasting work

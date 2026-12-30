@@ -128,7 +128,7 @@ export default function HowToPlayPage() {
             The crowns close a step after {CROWNS_CLOSE_AFTER} turns, and what needs sun goes when it is dark again. In sunny gaps weeds spread twice as fast. From chapter 2 the gaps can be kept open for good, for {GAP_PLAN_COST}.
           </p>
           <p>
-            <strong>How hard it is</strong> is up to you, in Settings, for each new long game. A world has one difficulty: that of its first patch, until you restart the world. The cards are the same at every level. {LEVEL_IDS.map(id => `${LEVELS[id].name}: ${LEVELS[id].about}`).join(' ')} Your best patches and maps, and what you did for the first time, are kept under
+            <strong>How hard it is</strong> is up to you, in Settings, for each new long game. A world has one difficulty: that of its first patch, until you restart the world. The cards are the same at every level. {LEVEL_IDS.map(id => `${LEVELS[id].name}: ${LEVELS[id].about}`).join(' ')} A place may have its own invasion rate, with difficulty making it slower or faster. Your best patches and maps, and what you did for the first time, are kept under
             Achievements on the game page, also when you start over.
           </p>
           <p>

@@ -2,11 +2,12 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { codeIn, debugLogOf } from '../debugLog';
-import { longGameIn, wildGameIn } from '../decks';
+import { longGameIn, puzzleIn, wildGameIn } from '../decks';
 import { play, startGame } from '../game';
 import { HERD_BREEDS_AT, appetiteOf, biteOf, breedsAt } from '../herd';
 import { newSeed, restartWorld, saveLong, worldLevel } from '../gameStorage';
-import { LEVELS, LEVEL_IDS, levelOf } from '../level';
+import { LEVELS, LEVEL_IDS, invasionInterval, levelOf } from '../level';
+import { LONG_RULES, PATCH_PRESSURE_RULES } from '../rules';
 import { SLOW_DEER, isSlowSeed } from '../slow';
 
 const { species, symbiosis, decks } = buildIndexes([basePack]);
@@ -34,6 +35,27 @@ describe('the difficulty of a long game', () => {
       expect(invaders[1].arrives - invaders[0].arrives).toBe(LEVELS[level].invaderEvery);
       expect(invaders[0].every).toBe(invaders.length * LEVELS[level].invaderEvery);
     }
+  });
+
+  it('uses each patch interval at all difficulties without changing older or daily deals', () => {
+    const cases = [
+      { deck: decks[0], rate: 5, intervals: [8, 5, 3] },
+      { deck: decks[1], rate: 9, intervals: [14, 9, 5] },
+    ];
+    for (const { deck, rate, intervals } of cases) for (const [index, level] of LEVEL_IDS.entries()) {
+      const seed = level === 'usual' ? 'long-pressure' : `long-${level}-pressure`;
+      const changed = { ...deck, invader_every: rate };
+      for (const make of [longGameIn, wildGameIn]) {
+        const fresh = make(changed, species, symbiosis, seed, LONG_RULES)!;
+        expect(fresh.invaders[1].arrives - fresh.invaders[0].arrives).toBe(intervals[index]);
+        expect(fresh.invaders[0].every).toBe(fresh.invaders.length * intervals[index]);
+        for (let rules = 24; rules < PATCH_PRESSURE_RULES; rules++) {
+          expect(make(changed, species, symbiosis, seed, rules)).toEqual(make(deck, species, symbiosis, seed, rules));
+        }
+      }
+      expect(puzzleIn(changed, species, symbiosis, '2026-12-01')).toEqual(puzzleIn(deck, species, symbiosis, '2026-12-01'));
+    }
+    expect(invasionInterval('hard', 1)).toBe(2);
   });
 
   it('deals the same cards, land, trouble and wishes at every level', () => {

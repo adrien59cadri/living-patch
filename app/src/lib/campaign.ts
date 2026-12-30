@@ -11,6 +11,8 @@ import { setbackOf } from './trouble';
 import type { Board, GameState, Move } from './board';
 import { newSeed } from './gameStorage';
 import type { CampaignSave, LongGame } from './gameStorage';
+import { levelOf } from './level';
+import type { Level } from './level';
 import { makeMove, stateAt, timelineOf } from './timeline';
 import type { Timeline } from './timeline';
 
@@ -26,6 +28,12 @@ export const newCampaign = (campaign: Campaign): CampaignSave => ({ id: campaign
 
 /** The mission that is next, or being played. None when the campaign is complete */
 export const stepOf = (campaign: Campaign, save: CampaignSave): CampaignStep | undefined => campaign.steps[save.done];
+
+/** A story keeps the difficulty of its first begun patch. */
+export const storyLevel = (campaign: Campaign, save: CampaignSave, chosen: Level): Level => {
+  const first = campaign.steps.find(step => save.games[step.place]);
+  return first ? levelOf(save.games[first.place].seed) : chosen;
+};
 
 export function validStoryProgress(campaign: Campaign, save: CampaignSave): boolean {
   const step = stepOf(campaign, save);
@@ -58,7 +66,7 @@ export const effectsOf = (campaign: Campaign, option: string): Effect[] =>
   campaign.steps.flatMap(({ place, events = [] }) => events.filter(e => e.if === option || e.unless === option).map(e => ({ place, event: e.event, spares: e.unless === option })));
 
 /** Opens the patch of the next mission: a new one, or the one that was left, with what happened there since */
-export function beginStep(campaign: Campaign, save: CampaignSave, data: Data): CampaignSave | null {
+export function beginStep(campaign: Campaign, save: CampaignSave, data: Data, level: Level = 'usual'): CampaignSave | null {
   if (campaign.story && !validStoryProgress(campaign, save)) return null;
   const step = stepOf(campaign, save);
   if (!step) return null;
@@ -72,7 +80,7 @@ export function beginStep(campaign: Campaign, save: CampaignSave, data: Data): C
     }
   }
   const game = save.games[step.place] ?? {
-    seed: newSeed(step.start), moves: [], rules: LONG_RULES,
+    seed: newSeed(step.start, false, campaign.story ? storyLevel(campaign, save, level) : 'usual'), moves: [], rules: LONG_RULES,
     ...(campaign.story && { campaignKnownAtStart: [...known] }),
   };
   const board = campaignBoard(campaign, step.place, game, data);
