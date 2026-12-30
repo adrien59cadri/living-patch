@@ -24,6 +24,7 @@ import type { LearnId, WorldMove } from '../../lib/tree';
 import { WORLD_ACTIONS, actionsNow } from '../../lib/actions';
 import type { ActionId } from '../../lib/actions';
 import { ActionList } from './ActionList';
+import { ChapterTree } from './ChapterTree';
 import { ACTION_STYLE } from './actionStyle';
 import { lackWords } from './lackWords';
 import { LearnMore } from './LearnMore';
@@ -506,6 +507,9 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
   const learned = [...world.learned, ...learnedIn(board, state)];
   const isForAll = (id: ActionId) => (WORLD_ACTIONS as ActionId[]).includes(id);
   const elsewhere = tiles.filter(tile => isElsewhere(tile.key));
+  const treeIds = [...new Set(tiles.flatMap(tile => tile.about ?? []))];
+  if (state.store) treeIds.push('mend', 'build', 'outlet', 'close', 'drain');
+  const treeActions = actionsNow(board, state, [...new Set(treeIds)], tiles.flatMap(tile => (tile.actions ?? []).map(action => action.move)), learned);
   const row = (shown: Tile[]) => {
     const single = shown.length === 1;
     return (
@@ -599,6 +603,10 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
           {row(elsewhere)}
         </details>
       )}
+      {!only && <details className="mt-2">
+        <summary className="cursor-pointer py-2 font-semibold">🌳 Actions by chapter</summary>
+        <ChapterTree board={board} actions={treeActions} />
+      </details>}
     </section>
   );
 }

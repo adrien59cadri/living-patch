@@ -20,6 +20,7 @@ import type { LearnId } from './tree';
 export type ActionId = Exclude<Move['type'], 'add' | 'swap' | 'end' | 'goOn' | 'wish' | 'raise' | 'event'>;
 
 interface Action {
+  branch: ActionBranch;
   icon: string;
   name: string | ((board: Board) => string);
   does: string | ((board: Board) => string);
@@ -32,50 +33,63 @@ interface Action {
   how?: string;
 }
 
+export type ActionBranch = 'people' | 'weeds' | 'plants' | 'deer' | 'water' | 'banks' | 'openLand' | 'wildlife' | 'oysters';
+export const ACTION_BRANCHES: Record<ActionBranch, { icon: string; name: string }> = {
+  people: { icon: '🙋', name: 'People' },
+  weeds: { icon: '🌿', name: 'Weeds' },
+  plants: { icon: '🌱', name: 'Plants' },
+  deer: { icon: '🦌', name: 'Deer' },
+  water: { icon: '🌊', name: 'Water' },
+  banks: { icon: '🏞️', name: 'Banks' },
+  openLand: { icon: '☀️', name: 'Open land' },
+  wildlife: { icon: '🐾', name: 'Wildlife' },
+  oysters: { icon: '🦪', name: 'Oysters' },
+};
+
 const branch = (move: 'share' | 'open' | 'corridor') => TREE.find(b => b.move === move)!;
 
 import { settlementJobs } from './settlement';
 
 export const ACTIONS: Record<ActionId, Action> = {
   ...settlementJobs,
-  stepBack: { icon: '🌿', name: 'Step back', does: 'Pay once per turn to leave one monitoring group.', cost: PAYMENT, from: 5 },
-  volunteer: { icon: '🙋', name: 'Invite volunteers', does: `Each group adds 1 effort a turn, up to ${MOST_VOLUNTEERS} groups. The next one costs more.`, cost: VOLUNTEER_COST, isDone: s => s.volunteers >= MOST_VOLUNTEERS },
-  crew: { icon: '🎓', name: 'Train volunteers to pull weeds', does: 'They pull out one invasive plant a turn, for free, once it has been here for a turn. It adds no effort.', cost: CREW_COST, from: 2, isDone: s => !!s.long?.hasCrew },
-  nursery: { icon: '🪴', name: 'Set up a plant nursery', does: `Plants out ${NURSERY_GROWS} a turn of your scarcest plant, or of one you pick.`, cost: NURSERY_COST, from: 3, isDone: s => !!s.long?.hasNursery },
-  cull: { icon: '🦌', name: 'Reduce the herd', does: `Takes ${CULL_SIZE} deer, once. The others go on breeding.`, cost: CULL_COST },
-  fence: { icon: '🥅', name: 'Fence a plant', does: 'Deer can’t reach that plant any more.', cost: FENCE_COST, how: 'Tap a plant that deer eat' },
-  wall: { icon: '🪵', name: 'Stack brush into a wall', does: `Keeps deer out for ${WALL_TURNS} turns.`, cost: WALL_COST },
-  hunt: { icon: '🎯', name: 'Yearly hunt', does: `Takes deer every turn until ${HUNT_KEEPS} are left.`, cost: HUNT_COST, from: board => (board.animalsCome ? undefined : 2), isDone: s => s.isHunted },
-  deer_fence: { icon: '🚧', name: 'Deer fence', does: 'Keeps deer away from every plant, for good.', cost: DEER_FENCE_COST, from: 3, isDone: s => !!s.long?.hasDeerFence },
-  pull: { icon: '🌿', name: 'Pull out an invasive plant', does: 'It grows back unless enough native plants take its place. The further it has spread, the more it costs.', cost: pullCost(1) },
-  protect: {
+  stepBack: { branch: 'people', icon: '🌿', name: 'Step back', does: 'Pay once per turn to leave one monitoring group.', cost: PAYMENT, from: 5 },
+  volunteer: { branch: 'people', icon: '🙋', name: 'Invite volunteers', does: `Each group adds 1 effort a turn, up to ${MOST_VOLUNTEERS} groups. The next one costs more.`, cost: VOLUNTEER_COST, isDone: s => s.volunteers >= MOST_VOLUNTEERS },
+  crew: { branch: 'weeds', icon: '🎓', name: 'Train volunteers to pull weeds', does: 'They pull out one invasive plant a turn, for free, once it has been here for a turn. It adds no effort.', cost: CREW_COST, from: 2, isDone: s => !!s.long?.hasCrew },
+  nursery: { branch: 'plants', icon: '🪴', name: 'Set up a plant nursery', does: `Plants out ${NURSERY_GROWS} a turn of your scarcest plant, or of one you pick.`, cost: NURSERY_COST, from: 3, isDone: s => !!s.long?.hasNursery },
+  cull: { branch: 'deer', icon: '🦌', name: 'Reduce the herd', does: `Takes ${CULL_SIZE} deer, once. The others go on breeding.`, cost: CULL_COST },
+  fence: { branch: 'deer', icon: '🥅', name: 'Fence a plant', does: 'Deer can’t reach that plant any more.', cost: FENCE_COST, how: 'Tap a plant that deer eat' },
+  wall: { branch: 'deer', icon: '🪵', name: 'Stack brush into a wall', does: `Keeps deer out for ${WALL_TURNS} turns.`, cost: WALL_COST },
+  hunt: { branch: 'deer', icon: '🎯', name: 'Yearly hunt', does: `Takes deer every turn until ${HUNT_KEEPS} are left.`, cost: HUNT_COST, from: board => (board.animalsCome ? undefined : 2), isDone: s => s.isHunted },
+  deer_fence: { branch: 'deer', icon: '🚧', name: 'Deer fence', does: 'Keeps deer away from every plant, for good.', cost: DEER_FENCE_COST, from: 3, isDone: s => !!s.long?.hasDeerFence },
+  pull: { branch: 'weeds', icon: '🌿', name: 'Pull out an invasive plant', does: 'It grows back unless enough native plants take its place. The further it has spread, the more it costs.', cost: pullCost(1) },
+  protect: { branch: 'banks',
     icon: '🛡️', name: 'Protect the patch',
     does: 'The work depends on the next danger.',
     cost: board => (isLasting(board) ? LASTING_COST : PROTECT_COST),
   },
-  box: { icon: '🪺', name: 'Put up nest boxes', does: `This species can grow past ${HOLES_HOLD} for the rest of the game.`, cost: BOX_COST },
-  pond: { icon: '🐸', name: 'Dig a pond', does: 'Dig a hollow that holds up to two steps of water. Pond species can move in from now on.', cost: CHAPTER_POND_COST, from: 2 },
-  mend: { icon: '🪵', name: 'Mend the dam', does: 'Seal the leak until the dam takes damage again.', cost: workPrices.mend },
-  build: { icon: '🪵', name: 'Build the dam higher', does: 'Add one step of height until damage lowers it again.', cost: workPrices.build },
-  outlet: { icon: '💧', name: 'Open outlet', does: 'Keep water at marsh height or lower until you close the outlet.', cost: workPrices.outlet },
-  close: { icon: '💧', name: 'Close outlet', does: 'Rain can refill the pond until you reopen the outlet.', cost: workPrices.close },
-  dam: {
+  box: { branch: 'wildlife', icon: '🪺', name: 'Put up nest boxes', does: `This species can grow past ${HOLES_HOLD} for the rest of the game.`, cost: BOX_COST },
+  pond: { branch: 'water', icon: '🐸', name: 'Dig a pond', does: 'Dig a hollow that holds up to two steps of water. Pond species can move in from now on.', cost: CHAPTER_POND_COST, from: 2 },
+  mend: { branch: 'water', icon: '🪵', name: 'Mend the dam', does: 'Seal the leak until the dam takes damage again.', cost: workPrices.mend },
+  build: { branch: 'water', icon: '🪵', name: 'Build the dam higher', does: 'Add one step of height until damage lowers it again.', cost: workPrices.build },
+  outlet: { branch: 'water', icon: '💧', name: 'Open outlet', does: 'Keep water at marsh height or lower until you close the outlet.', cost: workPrices.outlet },
+  close: { branch: 'water', icon: '💧', name: 'Close outlet', does: 'Rain can refill the pond until you reopen the outlet.', cost: workPrices.close },
+  dam: { branch: 'water',
     icon: '🦫', name: 'Dam the creek',
     does: `Hold an extra step of water in the banks for ${DAM_HOLDS} turns. Repairs extend this.`,
     cost: DAM_COST, from: 2,
   },
-  drain: { icon: '💧', name: 'Let some water out', does: 'Lower the outlet by one step until closed.', cost: DRAIN_COST },
-  mow_part: { icon: '🌾', name: 'Mow a third', does: 'Move one step toward open meadow. Shrubs can grow back.', cost: MOW_PART_COST },
-  mow: { icon: '🚜', name: 'Mow all of it', does: 'Opens the whole field again, but insects and what nests in the grass lose half.', cost: MOW_COST },
-  mow_plan: { icon: '📅', name: 'A third each year', does: 'The field stays open from now on.', cost: MOW_PLAN_COST, from: 2, isDone: s => !!s.long?.hasMowing },
-  girdle: { icon: '🪾', name: 'Kill a tree, leave it standing', does: `Lets light in after ${GIRDLED_FALLS_AFTER} turns, and the dead wood has holes for birds.`, cost: GIRDLE_COST },
-  fell: { icon: '🪓', name: 'Cut down a tree', does: 'Lets light in at once.', cost: FELL_COST },
-  gap_plan: { icon: '🌤️', name: 'Keep the gaps open', does: 'A tree comes out whenever a gap closes.', cost: GAP_PLAN_COST, from: 2, isDone: s => !!s.long?.keepsGaps },
-  seed: { icon: '🌱', name: 'Collect seed', does: `That plant can then grow from the start in a new game next to this patch. Up to ${MOST_SEEDS} kinds.`, cost: SEED_COST, from: 2, how: `Tap a plant with ${THRIVING_AT} or more` },
-  share: { icon: branch('share').icon, name: branch('share').then, does: branch('share').gives, cost: SHARE_COST, from: 2, isDone: s => !!s.long?.isShared },
-  open: { icon: branch('open').icon, name: branch('open').then, does: board => (board.opens ? `Fish then come by themselves in every new game in ${listed(board.opens.filter(o => !o.isRetired).map(o => o.name), Infinity)}.` : branch('open').gives), cost: OPEN_COST, from: 2 },
-  ladder: { icon: '🪜', name: 'Build a fish ladder', does: 'Cheaper, but only a few kinds of fish can climb it. What blocks the stream stays, and can still be taken out later.', cost: LADDER_COST, from: 2 },
-  corridor: { icon: branch('corridor').icon, name: branch('corridor').then, does: branch('corridor').gives, cost: CORRIDOR_COST, from: 2 },
+  drain: { branch: 'water', icon: '💧', name: 'Let some water out', does: 'Lower the outlet by one step until closed.', cost: DRAIN_COST },
+  mow_part: { branch: 'openLand', icon: '🌾', name: 'Mow a third', does: 'Move one step toward open meadow. Shrubs can grow back.', cost: MOW_PART_COST },
+  mow: { branch: 'openLand', icon: '🚜', name: 'Mow all of it', does: 'Opens the whole field again, but insects and what nests in the grass lose half.', cost: MOW_COST },
+  mow_plan: { branch: 'openLand', icon: '📅', name: 'A third each year', does: 'The field stays open from now on.', cost: MOW_PLAN_COST, from: 2, isDone: s => !!s.long?.hasMowing },
+  girdle: { branch: 'openLand', icon: '🪾', name: 'Kill a tree, leave it standing', does: `Lets light in after ${GIRDLED_FALLS_AFTER} turns, and the dead wood has holes for birds.`, cost: GIRDLE_COST },
+  fell: { branch: 'openLand', icon: '🪓', name: 'Cut down a tree', does: 'Lets light in at once.', cost: FELL_COST },
+  gap_plan: { branch: 'openLand', icon: '🌤️', name: 'Keep the gaps open', does: 'A tree comes out whenever a gap closes.', cost: GAP_PLAN_COST, from: 2, isDone: s => !!s.long?.keepsGaps },
+  seed: { branch: 'plants', icon: '🌱', name: 'Collect seed', does: `That plant can then grow from the start in a new game next to this patch. Up to ${MOST_SEEDS} kinds.`, cost: SEED_COST, from: 2, how: `Tap a plant with ${THRIVING_AT} or more` },
+  share: { branch: 'plants', icon: branch('share').icon, name: branch('share').then, does: branch('share').gives, cost: SHARE_COST, from: 2, isDone: s => !!s.long?.isShared },
+  open: { branch: 'water', icon: branch('open').icon, name: branch('open').then, does: board => (board.opens ? `Fish then come by themselves in every new game in ${listed(board.opens.filter(o => !o.isRetired).map(o => o.name), Infinity)}.` : branch('open').gives), cost: OPEN_COST, from: 2 },
+  ladder: { branch: 'water', icon: '🪜', name: 'Build a fish ladder', does: 'Cheaper, but only a few kinds of fish can climb it. What blocks the stream stays, and can still be taken out later.', cost: LADDER_COST, from: 2 },
+  corridor: { branch: 'wildlife', icon: branch('corridor').icon, name: branch('corridor').then, does: branch('corridor').gives, cost: CORRIDOR_COST, from: 2 },
 };
 
 /** The branches of the tree: they help every game, so they are listed apart */
