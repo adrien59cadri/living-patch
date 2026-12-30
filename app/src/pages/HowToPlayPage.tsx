@@ -78,6 +78,7 @@ export default function HowToPlayPage() {
           <strong>Campaign</strong> is a story told through the land, one place at a time. Its first patches are still being built. <strong>Skirmish</strong> is played for its own sake: Today's patch, Practice and the Long game.
           The <strong>Archive</strong> is the old world map, where patches help each other. It can still be played, but is no longer developed.
         </p>
+        <p>In the upcoming story campaign, each patch offers its own work. Invite volunteers before weeding, a one-off hunt or mowing; pull a weed before training a crew, and hunt once before a yearly hunt. Techniques you use stay known in later new patches, but volunteers must be invited in each patch.</p>
         <Mode name="Today's patch" goal={`the most points in ${TURNS} turns.`}>
           <p>
             A new puzzle each day, the same for everyone. Stars show how close you came to the best game the computer found. A wish, such as bringing

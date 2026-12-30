@@ -5,6 +5,9 @@ import type { Level } from './level';
 import { SLOW_SEED } from './slow';
 import type { Help, Move } from './board';
 import type { LearnId } from './tree';
+import { CAMPAIGN_WORK } from '../../../pack-tools/lib/vocabulary';
+import type { CampaignWork } from '../../../pack-tools/lib/vocabulary';
+import { isMove } from './moveTypes';
 
 // v14: daily patches are calmer, so older scores can't be compared
 const BEST_KEY = 'living-patch-game-v14';
@@ -92,6 +95,8 @@ export interface LongGame {
   rules?: number;
   /** What another patch gave it at the start */
   help?: Help;
+  /** Knowledge saved when a story-campaign patch first began */
+  campaignKnownAtStart?: CampaignWork[];
 }
 /** Another deal of cards. `start` is one of the ways a game can begin in that place (`startOf`) */
 export const newSeed = (start?: string, isSlow = false, level: Level = 'usual') => `${isSlow ? SLOW_SEED : 'long-'}${levelMark(level)}${Math.random().toString(36).slice(2, 7)}${start ? `~${start}` : ''}`;
@@ -221,7 +226,8 @@ export function restartWorld(scope?: MapScope) {
 }
 
 const CAMPAIGN_KEY = 'living-patch-game-campaign-v1';
-const STORY_CAMPAIGN_KEY = 'living-patch-game-story-campaign-v1';
+const OLD_STORY_CAMPAIGN_KEY = 'living-patch-game-story-campaign-v1';
+const STORY_CAMPAIGN_KEY = 'living-patch-game-story-campaign-v2';
 /** A campaign being played. Its patches are apart from the long games of the map */
 export interface CampaignSave {
   id: string;
@@ -293,8 +299,37 @@ const readCampaignFrom = (key: string, id: string): CampaignSave | null => {
 };
 export const readCampaign = (id: string): CampaignSave | null => readCampaignFrom(CAMPAIGN_KEY, id);
 export const saveCampaign = (save: CampaignSave | null) => write(CAMPAIGN_KEY, save ?? {});
-export const readStoryCampaign = (id: string): CampaignSave | null => readCampaignFrom(STORY_CAMPAIGN_KEY, id);
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  !!value && typeof value === 'object' && !Array.isArray(value);
+const nonnegativeInteger = (value: unknown): value is number =>
+  typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
+const isStoryGame = (value: unknown): boolean => isRecord(value)
+  && typeof value.seed === 'string' && value.seed.length > 0
+  && typeof value.rules === 'number' && playable(value.rules)
+  && Array.isArray(value.moves) && value.moves.every(isMove)
+  && (value.campaignKnownAtStart === undefined || (Array.isArray(value.campaignKnownAtStart)
+    && value.campaignKnownAtStart.every(work => CAMPAIGN_WORK.some(id => id === work))));
+const isStorySave = (value: unknown, id: string): value is CampaignSave => isRecord(value)
+  && value.id === id && nonnegativeInteger(value.done) && typeof value.isPlaying === 'boolean'
+  && Array.isArray(value.chosen) && value.chosen.every(choice => typeof choice === 'string')
+  && nonnegativeInteger(value.from) && typeof value.seconds === 'number' && Number.isFinite(value.seconds) && value.seconds >= 0
+  && isRecord(value.games) && Object.values(value.games).every(isStoryGame);
+
+export const readStoryCampaign = (id: string): CampaignSave | null => {
+  const saved = read(STORY_CAMPAIGN_KEY);
+  return isStorySave(saved, id) ? saved : null;
+};
 export const saveStoryCampaign = (save: CampaignSave | null) => write(STORY_CAMPAIGN_KEY, save ?? {});
+export const hasOlderStoryCampaign = (id: string): boolean => read(OLD_STORY_CAMPAIGN_KEY).id === id && !readStoryCampaign(id);
+export function blockedStoryCampaign(id: string): boolean {
+  try {
+    const saved = localStorage.getItem(STORY_CAMPAIGN_KEY);
+    return saved !== null && saved !== '{}' && !readStoryCampaign(id);
+  } catch {
+    return true;
+  }
+}
 
 const MODE_KEY = 'living-patch-game-mode';
 /** Today's patch, the long game, or the one where animals come by themselves */
