@@ -222,7 +222,7 @@ An idea of the player for later. Chapters 1 to 4 finish a place. **Chapter 5 is 
 - **It shows on the map**: one view of all places, a few moves for the whole map, and no cards
 - **It fits what is decided**: a place is still finished after chapter 4, and a map after about six places. Chapter 5 would then be the end of the map, and what makes the choice of neighbors matter
 
-Not settled: how time runs in several places at once, and how a saved game of one place stays as it was. [Task 93](tasks.md#93-chapter-5-for-the-whole-map) works it out, and [task 94](tasks.md#94-animals-that-need-a-large-range) finds the animals.
+Not settled: how time runs in several places at once, and how a saved game of one place stays as it was. [Task 93](tasks.md#93-chapter-5-for-the-whole-map) works it out, and [task 94](tasks-done.md) finds the animals.
 
 ## The player's answers
 

@@ -66,16 +66,12 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 142 | [Soil that recovers](#142-soil-that-recovers) | Script, then rules | Medium | 3 | Open |
 | 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 3 | After 161 |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | 3 | Later |
-| 94 | [Animals that need a large range](#94-animals-that-need-a-large-range) | Research | Small | 3 | Open |
 | 98 | [Pollution, from the street to the sea](#98-pollution-from-the-street-to-the-sea) | Research, design | Medium | 3 | Open |
-| 122 | [What pollution does to life](#122-what-pollution-does-to-life) | Research | Small | 3 | Open |
 | 123 | [A rule for pollution](#123-a-rule-for-pollution) | Design | Small | 3 | After 98 and 122 |
-| 99 | [A score for endangered species](#99-a-score-for-endangered-species) | Data, design | Medium | 3 | Open |
 | 67 | [Bird facts from Cornell's guide](#67-bird-facts-from-cornells-guide) | Script, skill | Medium | 3 | Needs Cornell's terms |
 | 148 | [A scenario that grows a wood](#148-a-scenario-that-grows-a-wood) | Game | Medium | 3 | Later |
 | 149 | [The wood scenario on screen, then switch it on](#149-the-wood-scenario-on-screen-then-switch-it-on) | Game | Medium | 3 | After 148 |
 | 54 | [Effort that can't be hoarded](#54-effort-that-cant-be-hoarded) | Rules | Medium | 3 | Later |
-| 144 | [More ways for small teams](#144-more-ways-for-small-teams) | Research | Small | 3 | Open |
 | 164 | [Take the old world away](#164-take-the-old-world-away) | App | Medium | 3 | After 161 and 163 |
 | 152 | [Where the fish ladder goes](#152-where-the-fish-ladder-goes) | Design | Small | 3 | Parked |
 | 66 | [Place sheets: the salmon river](#66-place-sheets-the-salmon-river) | Research | Medium | 3 | Parked |
@@ -433,21 +429,9 @@ Build what the [trial](simulation-audit.md#places-that-need-a-neighbor) supports
 
 **Deliver** a section in the world plan, at most 700 words, with steps that can each be merged alone and at most four questions for the player.
 
-## 94. Animals that need a large range
-
-**Goal.** From the player: new species that need more room than one patch, as a reason to connect places and a reward for a whole map.
-
-**Find**, for Pennsylvania: how large a range is or how long a stretch of river, for males and females, with the study and where it was made. What land it needs. What cuts it off, such as roads or dams, and a case where joining land brought it back or failed to.
-
-**Start with** bobcat, black bear, fisher and river otter. France is [task 121](#121-french-animals-that-need-a-large-range). Say which are already in our lists. The Game Commission's annual reports hold bobcat ranges, but their old addresses no longer work.
-
-**Watch out**: keep what a study measured apart from the number of places that a game would ask for. That number is a rule of the game.
-
-**Done when** `docs/knowledge/` has one page with a table, a source for each number and "not found" where there is none, and two or three animals are proposed for [chapter 5](#93-chapter-5-for-the-whole-map).
-
 ## 121. French animals that need a large range
 
-As [task 94](#94-animals-that-need-a-large-range), on the same page: otter, lynx, golden eagle, black stork and the wolves of the Écrins.
+As [task 94](tasks-done.md), on the same page: otter, lynx, golden eagle, black stork and the wolves of the Écrins.
 
 ## 117. Place sheet: the Camargue
 
@@ -457,7 +441,7 @@ Start with [Climate-ADAPT](https://climate-adapt.eea.europa.eu/en/metadata/case-
 
 ## 98. Pollution, from the street to the sea
 
-**Goal.** From the player, for a late stage of the campaign: trash and dirty water, and the many ways to fight them. Start from the [first notes](knowledge/pollution.md). **Research only.** What pollution does is [task 122](#122-what-pollution-does-to-life), the rule [task 123](#123-a-rule-for-pollution).
+**Goal.** From the player, for a late stage of the campaign: trash and dirty water, and the many ways to fight them. Start from the [first notes](knowledge/pollution.md). **Research only.** What pollution does is [task 122](tasks-done.md), the rule [task 123](#123-a-rule-for-pollution).
 
 **Find**
 - **How to stop and catch litter**: an independent study for each tool: how much it catches, what it costs each year, and which animals it harms. So far most numbers come from the operators
@@ -467,15 +451,6 @@ Start with [Climate-ADAPT](https://climate-adapt.eea.europa.eu/en/metadata/case-
 
 **Done when** the notes have K numbers and grades.
 
-## 122. What pollution does to life
-
-For the [notes on pollution](knowledge/pollution.md):
-- What trash does to plants and animals that we have, by name: nests, turtles, fish, marsh grass. And mangroves, from the full paper
-- What oysters and mussels take out of the water, what they cannot, and how clean it must be before they live there
-- One other kind of pollution with good evidence near Philadelphia, such as road salt or sewage after rain
-
-**Done when** each has a source with a grade, or "not found".
-
 ## 123. A rule for pollution
 
 **Since the new direction**: for one campaign map. No code.
@@ -483,24 +458,6 @@ For the [notes on pollution](knowledge/pollution.md):
 From tasks 98 and 122, propose the smallest rule that makes a real choice between stopping, catching and cleaning, on one watershed. A bin takes effort every turn, a law is slow and then lasts. No new water system: use the [water box](water-plan.md).
 
 **Done when** a page of at most 700 words names the first place, the rule, and at most four questions for the player.
-
-## 99. A score for endangered species
-
-**Since the new direction**: it counts the campaign and Skirmish, and shows in the achievements, not on a world map.
-
-**Goal.** From the player: one overall score for how much the player's patches support endangered species.
-
-**Check the data first.** 57 of our 740 species are marked near threatened or worse, by their state in the whole world. Some look wrong or old. Compare each with the Red List and record the day. A species can be safe in the world and rare in Pennsylvania, so say which one the score counts, and check that the [license](licenses.md) allows using the state's list.
-
-**Propose**
-- What counts: a species that does well when a chapter ends, not one that only passed by. Each kind once for a map, or more for more places
-- Whether a rarer one counts more. A place without any should not feel like a failure
-- Where it shows: on the world map and in the achievements, with names and not only a number
-- How to avoid a wrong lesson: rare animals must not become cards to collect, and a patch in the game does not save them. Name what helps in real life
-
-**Watch out**: it only reads games, so no rule changes and old saves count. Never show where a rare species lives.
-
-**Done when** the list is checked with sources, and one proposal with a picture is ready for the player.
 
 ## 109. One waterfront for the Delaware
 
@@ -538,7 +495,7 @@ Found nothing after an honest look? Write "not found" with where you looked. Tha
 
 **Since the new direction**: parked. A species that ties several maps together could carry the story. Without the world map, only the campaign can show it.
 
-**Goal.** The player's idea: [three levels of connection](maps.md#what-joins-places-on-three-levels). Places on a map are truly connected, the world map joins maps, and a species is safe only when several places are healthy. **No code changes.** Start from the page of [task 94](#94-animals-that-need-a-large-range).
+**Goal.** The player's idea: [three levels of connection](maps.md#what-joins-places-on-three-levels). Places on a map are truly connected, the world map joins maps, and a species is safe only when several places are healthy. **No code changes.** Start from the page of [task 94](tasks-done.md).
 
 **Find**
 - Three species for the maps, each with a study that shows one population in several places. The salmon and seals of Mont-Saint-Michel are the first. One for Pennypack or the Delaware
@@ -548,7 +505,7 @@ Found nothing after an honest look? Write "not found" with where you looked. Tha
 **Then propose**
 1. When a species of the map counts as healthy: a rule in one sentence, that reads the saved places and changes none of them
 2. What the map and the world map show, with a sketch in words, for a phone first
-3. How it fits with [chapter 5](#93-chapter-5-for-the-whole-map) and the [score for endangered species](#99-a-score-for-endangered-species), so that there are not three scores
+3. How it fits with [chapter 5](#93-chapter-5-for-the-whole-map) and the [score for endangered species](tasks-done.md), so that there are not three scores
 
 **Deliver** a section in the world plan, at most 700 words, with steps that can each be merged alone and at most three questions for the player.
 
@@ -605,12 +562,6 @@ From the player: volunteers can rise one level in each chapter, and **each level
 - Then build it behind a new rules version, for the field only. Other places that people changed come later, one task each
 
 **Done when** the trial shows a field that is harder than the Meadow and can still be finished, and the building steps are tasks.
-
-## 144. More ways for small teams
-
-**Goal.** [What restoration teams can do](knowledge/restoration-work.md) still lacks a third way to hold a bank, to remove weeds and to let fish pass, and most local prices, permits and upkeep. Look for these, first near Philadelphia. Write "not found" where nothing turns up, and invent no step of the [learning tree](learning-tree.md) meanwhile.
-
-**Done when** each of the three jobs has a third sourced way, or the page says where was looked.
 
 ## 159. Campaign patch 1: the creek
 
