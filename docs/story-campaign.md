@@ -55,6 +55,8 @@ They share the species, links, sources, pictures and rules of the simulation. Th
 
 The archive goes away once we have taken from it what we need ([task 164](tasks.md#164-take-the-old-world-away)). Its patches come back with their IDs, but with new links and a story ([task 163](tasks.md#163-what-each-old-patch-is-good-for)). Part of Pennypack Creek may become a campaign map.
 
+The [old patch inventory](patch-roles.md) compares each existing ID, its candidate reuse, the measured problems and what must be checked before linking it. It proposes a three-reach Pennypack map, without changing the archive.
+
 **What the old world taught us**, from the [review](balance-review.md) and the [measurements](simulation-audit.md)
 
 - Six of nine places were won by one recipe. So each patch gets a job that no other has
