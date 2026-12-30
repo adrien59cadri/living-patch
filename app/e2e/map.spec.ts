@@ -46,6 +46,22 @@ test('the worn-out field opens from the map with its fallow start', async ({ pag
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
 });
 
+test('offscreen card descriptions do not widen the page', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.addInitScript(() => {
+    localStorage.setItem('living-patch-game-guide', '{"done":true}');
+    localStorage.setItem('living-patch-game-world-v1', '{"freshStart":true}');
+    localStorage.setItem('living-patch-preferences', '{"showDevelopment":true,"allPlaces":true}');
+    localStorage.setItem('living-patch-game-long-v1', JSON.stringify({
+      'worn_field/wild': { game: { seed: 'long-test0~fallow', moves: [], rules: 29 } },
+    }));
+  });
+  await page.goto('/#/play/world/northeast_pa/worn_field');
+  const hand = page.getByRole('region', { name: 'Choose one' });
+  await expect(hand.getByText('See steps').first()).toBeAttached();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+});
+
 test('the Pennypack mouth opens from the map with its bank start', async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem('living-patch-preferences', '{"showDevelopment":true,"allPlaces":true}');
