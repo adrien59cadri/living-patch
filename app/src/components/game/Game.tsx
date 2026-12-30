@@ -98,7 +98,7 @@ function useGame({ replay, initialLine, region, board, shelf, place, mode }: Pro
   const state = stateAt(line);
   const moves = useMemo(() => movesTo(line), [line]);
   const records = useMemo(() => movesOf(board, moves, board.isLong ? LONG_LOG : Infinity, line.states), [board, moves, line.states]);
-  const code = { place, mode, seed: board.seed, rules: board.rules, help: board.help, moves };
+  const code = { place, mode, seed: board.seed, rules: board.rules, help: board.help, campaignId: board.campaignId, campaignKnownAtStart: board.campaignKnownAtStart, moves };
   const details = () => debugLogOf(board, state, code);
   const short = () => shortLogOf(board, state, code);
   const latest = moves.length > 0 && !undone ? records[records.length - 1] : null;

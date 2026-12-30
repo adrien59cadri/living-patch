@@ -66,7 +66,7 @@ export function startGame(board: Board): GameState {
     wallUntil: 0,
     isHunted: false,
     volunteers: 0,
-    ...(board.campaignTools && { campaignKnown: [] }),
+    ...(board.campaignTools && { campaignKnown: [...(board.campaignKnownAtStart ?? [])] }),
     lost: [],
     isProtected: false,
     held: false,

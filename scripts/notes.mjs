@@ -5,16 +5,16 @@ import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 
-const REPO = 'adrien59cadri/living-patch';
+import { REPO, trusted } from './agents.mjs';
 /** Notes begin with "**For the laptop**". Any other name counts too, as in older notes, but not what goes the other way */
 const MARK = /^\*\*For (?!the (?:player|reviewer)\b)[^*\n]+\*\*/;
 const EVERY_MINUTES = 3;
 const DAY = 24 * 60 * 60 * 1000;
 
-/** Anyone can comment on a public repository, so only marked comments by its owner count. */
+/** Anyone can comment on a public repository, so only marked comments by its owner or Copilot count. */
 export function notesIn(comments, since) {
   return comments
-    .filter(c => c.user?.login === REPO.split('/')[0] && MARK.test(c.body) && c.created_at > since)
+    .filter(c => trusted(c.user) && MARK.test(c.body) && c.created_at > since)
     .sort((a, b) => a.created_at.localeCompare(b.created_at))
     .map(c => ({ at: c.created_at, url: c.html_url, text: c.body }));
 }

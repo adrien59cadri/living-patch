@@ -32,7 +32,7 @@ export default function ReplayPage() {
       {replay?.error && <p role="alert">{replay.error}</p>}
       {replay?.line && <>
         <p className="rounded-lg bg-emerald-50 p-3 text-sm">
-          <strong>{data.decks.find(d => d.id === replay.code.place)?.name}</strong> · Sandbox. Go on from any move. Nothing here is saved.
+          <strong>{[...data.decks, ...data.storyDecks].find(d => d.id === replay.code.place)?.name}</strong> · Sandbox. Go on from any move. Nothing here is saved.
         </p>
         <Game key={input} board={replay.board} place={replay.code.place} mode={replay.code.mode}
           goal={replay.goal} shelf={sandbox} replay={replay.line} />

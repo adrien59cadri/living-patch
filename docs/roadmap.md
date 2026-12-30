@@ -7,7 +7,7 @@ December 2026. What comes next, and ideas that are not tasks yet. Nothing here h
 | To find | Look in |
 |---|---|
 | Work that is ready to pick up, by priority | [Tasks](tasks.md), and [what is done](tasks-done.md) |
-| The plan for all maps, and what each place could teach | [Maps](maps.md), [the world map as the campaign](campaign-map.md), [the story campaign](story-campaign.md), [the learning tree](learning-tree.md) |
+| The plan for all maps, and what each place could teach | [Maps](maps.md), [the world map as the campaign](campaign-map.md), a record of the old plan, [the story campaign](story-campaign.md), [the learning tree](learning-tree.md) |
 | Evidence for places | [Pennsylvania and nearby](places.md), [France](places-france.md), [rivers](river-ideas.md), [place sheets](sheets/README.md), [knowledge](knowledge/README.md) |
 | How things work today | [Game design](game-design.md), [simulation](simulation.md), [code and saved games](implementation.md), [Life List](life-list.md) |
 
@@ -17,13 +17,13 @@ The game becomes a **[story campaign](story-campaign.md)** and **Skirmish**, the
 
 1. Done: [invaders that count only if they stay](https://github.com/adrien59cadri/living-patch/pull/340) and [the end goal in words](https://github.com/adrien59cadri/living-patch/pull/342). Next [a thicket that loses its meadow life](tasks.md#155-a-thicket-loses-its-meadow-life). Both ways to play gain from them
 2. **The campaign's first map**, tasks 139, 157 to 162 and 166 to 169. Open since the player's go-ahead. Balancing it comes before balancing Skirmish
-3. **What each old patch is good for** ([task 163](tasks.md#163-what-each-old-patch-is-good-for)), before the second map is chosen
+3. **What each old patch is good for** ([task 163](tasks-done.md)), before the second map is chosen
 4. **Skirmish**: [goals for daily patches](tasks.md#127-build-the-goals-for-daily-patches). For both, [tools in the encyclopedia](tasks.md#165-tools-in-the-encyclopedia)
 5. **Take the old world away** ([task 164](tasks.md#164-take-the-old-world-away)), once the campaign stands by itself
 
 The [review](balance-review.md) of the old world shows what to avoid: six of nine places are won by one recipe, and the order of places hardly matters. **Limited room for plants** and less saved effort are put off by the player: they could make goals impossible.
 
-**Who does what.** The laptop does what takes long or has a clear check. The reviewer writes and reviews the tasks, and talks with the player before a rule changes. Rule changes go one at a time.
+**Who does what.** [Three agents](tasks.md#who-does-what) work and review each other. The two Copilots plan, work and review. Claude Cloud merges and talks with the player. Rule changes go one at a time.
 
 ### Playtest questions
 
