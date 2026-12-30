@@ -17,7 +17,7 @@ const starts = decks.flatMap(deck => (deck.starts ?? []).map(start => [`${deck.i
 
 describe('other ways a long game can begin', () => {
   it('are there for the valley, the meadow and the pond', () => {
-    expect(starts.map(([name]) => name)).toEqual(['pennypack flood', 'pennypack deer', 'beaver_pond broken_dam', 'beaver_pond reeds', 'meadow lawn', 'meadow overgrown', 'upper_pennypack deer', 'pennypack_mouth bank', 'pennypack_mouth mulberry']);
+    expect(starts.map(([name]) => name)).toEqual(['pennypack flood', 'pennypack deer', 'beaver_pond broken_dam', 'beaver_pond reeds', 'meadow lawn', 'meadow overgrown', 'upper_pennypack deer', 'pennypack_mouth bank', 'pennypack_mouth mulberry', 'worn_field fallow', 'worn_field seeded']);
   });
 
   it.each(starts)('begin with what the pack says, and nothing that has to leave at once: %s', (_, deck, start) => {

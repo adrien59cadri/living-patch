@@ -303,9 +303,9 @@ export const StartSchema = z
   })
   .strict();
 
-/** The real place behind a patch: what is true about it, each fact found on one of the pages linked, and where to read on */
+/** Sources behind a patch; fictional places use real-world analogues rather than a real site. */
 export const RealPlaceSchema = z
-  .object({ facts: listOf(TextSchema), links: listOf(z.object({ title: TextSchema, url: z.string().url() }).strict()) })
+  .object({ fictional: z.boolean().optional(), facts: listOf(TextSchema), links: listOf(z.object({ title: TextSchema, url: z.string().url() }).strict()) })
   .strict();
 
 /** How far the place sheet in docs/sheets is, and in a sentence or two what it found or still looks for */

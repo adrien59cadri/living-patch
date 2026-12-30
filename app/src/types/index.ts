@@ -22,7 +22,7 @@ import type { InteractionCategory } from '../../../pack-tools/lib/interactions';
 
 export type { Campaign, CommonName, EcologicalStatus, Months, Path, Line };
 /** What is true about the place behind a patch */
-export interface RealPlace { facts: string[]; links: { title: string; url: string }[] }
+export interface RealPlace { fictional?: boolean; facts: string[]; links: { title: string; url: string }[] }
 /** How far the research on a place is, and what it says so far */
 export type Research = Omit<BundledResearch, 'says'> & { says: string };
 /** A deck, with the blocked streams that can be opened from there */
