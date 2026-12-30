@@ -227,5 +227,5 @@ Not settled: how time runs in several places at once, and how a saved game of on
 1. **Fewer near copies. Answered: yes.** The broken dam and the overgrown field are no places of their own. They stay in single patches
 2. **Two places along the Pennypack. Answered: yes**, named for where they lie on the creek: Upper and Lower Pennypack
 3. **All neighbors help together. Answered: yes**, with one limit of 12 species and no question
-4. **A place is finished after chapter 4. Answered: yes, for now.** Volunteers may still be part of it. Later, finished could mean that the place needs nobody ([task 91](tasks.md#91-native-plants-smother-the-weeds))
+4. **A place is finished after chapter 4. Answered: yes, for now.** Volunteers may still be part of it. Later, finished could mean that the place needs nobody ([task 91](https://github.com/adrien59cadri/living-patch/pull/325))
 5. **Where to begin. Answered:** always a choice of two, first the Beaver pond or a wood. The wood is the Backyard wood, as it is built, and differs most from the pond: 19% shared life
