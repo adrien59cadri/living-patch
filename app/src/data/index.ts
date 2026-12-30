@@ -129,7 +129,7 @@ export function buildIndexes(loaded: LoadedPack[], language: Language = 'en'): D
   const opensFrom = (id: string) => paths.flatMap(({ between, opens, once_opened }) => {
     const stream = opens ?? once_opened;
     const to = stream && stream.to !== id && between.includes(id) ? decks.find(d => d.id === stream.to) : undefined;
-    return to ? [{ to: to.id, name: to.name, what: stream!.what, ladder: !opens || !!opens.ladder, ...(!opens && { isRetired: true }) }] : [];
+    return to ? [{ to: to.id, name: to.name, what: stream!.what, ladder: !opens || !!opens.ladder, ...(!opens && { isRetired: true }), ...(opens?.retired_from && { retiredFrom: opens.retired_from }) }] : [];
   });
 
   /** The roads a corridor can cross from a place. It can be made from either side */
@@ -147,7 +147,12 @@ export function buildIndexes(loaded: LoadedPack[], language: Language = 'en'): D
     symbiosisBySpeciesId,
     relationsBySpeciesId,
     currentIdByAlias,
-    decks: decks.map(d => ({ ...d, ...(opensFrom(d.id).length > 0 && { opens: opensFrom(d.id) }), ...(roadsFrom(d.id).length > 0 && { roads: roadsFrom(d.id) }) })),
+    decks: decks.map(d => {
+      const opens = [...opensFrom(d.id), ...(d.barriers ?? []).map(b => ({
+        to: `${d.id}|${b.id}`, name: d.name, what: b.what, ladder: false, fromRules: b.from_rules, local: { effect: b.effect, source: b.source },
+      }))];
+      return { ...d, ...(opens.length > 0 && { opens }), ...(roadsFrom(d.id).length > 0 && { roads: roadsFrom(d.id) }) };
+    }),
     paths,
     lines: packs.flatMap(p => p.data.lines ?? []),
     planned: packs.flatMap(p => p.data.planned),

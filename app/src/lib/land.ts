@@ -25,19 +25,25 @@ export const GROWTH = [
   { type: 'young_woods', name: 'Young woods', icon: '🌲' },
 ] as const satisfies readonly Step[];
 
+/** The ladder that goes on to a wood (`state.goesOn`) */
+export const SHADY_WOODS = 4;
+export const GROWN = [...GROWTH, { type: 'shady_woods', name: 'Shady woods', icon: '🌳' }] as const satisfies readonly Step[];
+
 /** The field gains a step of shrubs and trees after every so many turns, and half as fast with this many voles in it */
 export const CLOSES_EVERY = 4;
 /** A daily patch is meant to be casual, so its field closes in slower */
 export const DAILY_CLOSES_EVERY = 6;
+/** From the thicket on, a ladder that goes on to a wood takes longer for each step */
+export const WOOD_CLOSES_EVERY = 8;
 export const VOLES_HOLD = 6;
 
-/** For each kind of life, its fit from open meadow to young woods */
+/** For each kind of life, its fit from open meadow to shady woods */
 const FITS = {
-  open: ['full', 'full', 'less', 'none'],
-  edge: ['full', 'full', 'full', 'less'],
-  shade: ['full', 'full', 'less', 'less'],
-  cover: ['less', 'full', 'full', 'full'],
-  any: ['full', 'full', 'full', 'full'],
+  open: ['full', 'full', 'less', 'none', 'none'],
+  edge: ['full', 'full', 'full', 'less', 'none'],
+  shade: ['full', 'full', 'less', 'less', 'full'],
+  cover: ['less', 'full', 'full', 'full', 'less'],
+  any: ['full', 'full', 'full', 'full', 'full'],
 } as const satisfies Record<string, readonly Fit[]>;
 
 const WOODY = new Set(['tree', 'shrub', 'vine']);
@@ -66,8 +72,8 @@ export const isOpenLife = (species: Species) => kindOf(species) === 'open';
 export const isWoody = (species: Species) => WOODY.has(species.form);
 
 /** True where the species comes without extra effort */
-export const atHomeInField = (species: Species, woody: number): boolean =>
-  growthFit(species, woody) === 'full' && (belongsIn(species.habitat, meadow) || (woody >= THICKET && belongsIn(species.habitat, woods)));
+export const atHomeInField = (species: Species, woody: number, goesOn?: boolean): boolean =>
+  (goesOn ? grownFit : growthFit)(species, woody) === 'full' && (belongsIn(species.habitat, meadow) || (woody >= THICKET && belongsIn(species.habitat, woods)));
 
 // Shady woods (`board.startLight`). The player opens gaps by taking a tree out, and the crowns close over them again
 
@@ -109,6 +115,22 @@ export const isFloorPlant = (species: Species) => PLANT_FORMS.has(species.form) 
 /** Shrubs, ferns and flowers that a wood in deep shade can hold from the first day */
 export const isShadePlant = (species: Species) => isFloorPlant(species) && !!species.light && lightFit(species, DEEP_SHADE) === 'full';
 
+/** The light on the ground at each step of the ladder that goes on to a wood */
+const LIGHT_IN_FIELD = [['sun'], ['sun', 'part_shade'], ['part_shade'], ['dappled', 'part_shade', 'shade'], ['shade']] as const;
+
+/**
+ * On the ladder that goes on to a wood, plants go by the light they grow in and the rest by where they live.
+ * Trees and shrubs, and plants whose light is not known, go by where they live too
+ */
+export function grownFit(species: Species, woody: number): Fit {
+  if (WOODY.has(species.form) || !PLANT_FORMS.has(species.form) || !species.light?.length) return growthFit(species, woody);
+  const grows: readonly string[] = species.light;
+  if (LIGHT_IN_FIELD[woody].some(l => grows.includes(l))) return 'full';
+  // Sun alone under closed trees, or shade alone in the open, is no place to live
+  const isOpposite = (woody === SHADY_WOODS && grows.every(l => l === 'sun')) || (woody === OPEN && grows.every(l => l === 'shade'));
+  return isOpposite ? 'none' : 'less';
+}
+
 export interface Ladder {
   /** Where a game keeps its step */
   key: 'woody' | 'light';
@@ -122,7 +144,7 @@ const FIELD: Ladder = { key: 'woody', title: 'Shrubs and trees', steps: GROWTH, 
 const WOOD: Ladder = { key: 'light', title: 'Light at ground level', steps: LIGHT, fit: lightFit, left: 'could not live in the shade when the gap closed' };
 
 /** The steps of this land and where it is on them, or null where it does not grow up */
-export function ladderOf(state: Pick<Ground, 'woody' | 'light'>): Ladder & { now: number } | null {
-  if (state.woody !== undefined) return { ...FIELD, now: state.woody };
+export function ladderOf(state: Pick<Ground, 'woody' | 'light' | 'goesOn'>): Ladder & { now: number } | null {
+  if (state.woody !== undefined) return { ...FIELD, ...(state.goesOn && { steps: GROWN, fit: grownFit }), now: state.woody };
   return state.light !== undefined ? { ...WOOD, now: state.light } : null;
 }

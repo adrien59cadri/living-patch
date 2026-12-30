@@ -39,7 +39,7 @@ describe('a long game with cards', () => {
   });
 
   it('keeps Let them come connected', () => {
-    const wild = wildGameIn(creek, species, symbiosis, 'a')!;
+    const wild = wildGameIn(creek, species, symbiosis, 'a', 25)!;
     for (const board of [wild]) {
       expect(forTheMap(board)).toEqual(ALL);
       expect(learnedIn(board, grown(board)).length).toBeGreaterThan(0);

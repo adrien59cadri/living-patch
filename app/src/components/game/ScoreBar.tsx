@@ -1,7 +1,7 @@
 import type { WaterLink } from './WaterBox';
 import { goalsNow } from '../../lib/chapters';
 import { WATER } from '../../lib/water';
-import { GROWTH, LIGHT } from '../../lib/land';
+import { GROWN, LIGHT } from '../../lib/land';
 import { isOver } from '../../lib/ground';
 import { weedDue, nextArrival } from '../../lib/invaders';
 import { TURNS } from '../../lib/numbers';
@@ -46,7 +46,7 @@ export function ScoreBar({ water, board, state, goal, total, best, gain }: Props
   const from = state.long ? Math.max(0, state.turn - 3) : 0;
   const { setback, strikes } = setbackOf(board, state);
   const goals = isOver(state) ? [] : goalsNow(board, state);
-  const land = state.water !== undefined ? WATER[state.water] : state.woody !== undefined ? GROWTH[state.woody] : state.light !== undefined ? LIGHT[state.light] : board.setting;
+  const land = state.water !== undefined ? WATER[state.water] : state.woody !== undefined ? GROWN[state.woody] : state.light !== undefined ? LIGHT[state.light] : board.setting;
   return (
     <div className="sticky top-[49px] z-[9] -mx-4 border-b border-stone-200 bg-stone-50 px-4 py-2">
       <div className="flex items-center justify-between gap-3">

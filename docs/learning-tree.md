@@ -31,13 +31,13 @@ You may know volunteers of level 2 from the first day, and still wait for chapte
 | | ✅ Shared nursery | **Collect seed, build a nursery** | 3 | 10 | Everywhere |
 | 🦌 Deer | ✅ Fence a plant | From the start | 1 | 1 | Where deer live |
 | | ✅ Reduce the herd | From the start | 1 | 3 | Where deer live and hunting is allowed 💡 |
-| | ✅ Yearly hunt | From the start | 1 | 7 | Where deer live and hunting is allowed 💡 |
+| | ✅ Yearly hunt | From the start | 2 in Long, else 1 | 7 | Where deer live and hunting is allowed 💡 |
 | | ✅ Deer fence | From the start | 3 | 25 | Where deer live |
 | 🌊 Water | ✅ Mend, build up, outlet, let water out | From the start | 1 | 1 to 3 | Beaver pond |
 | | ✅ Dig a pond | From the start | 2 | 25 | Lower and Upper Pennypack |
 | | ✅ Dam the creek | From the start | 2 | 15 | Lower Pennypack |
-| | ✅ Fish ladder | **First fish in a patch** | 2 | 10 | Lower Pennypack |
-| | ✅ Open the stream | **First fish in a patch** | 2 | 25 | Lower Pennypack |
+| | ✅ Fish ladder | **First fish in a patch** | 2 | 10 | Nowhere in new games ([task 152](tasks.md#152-where-the-fish-ladder-goes)) |
+| | ✅ Open the stream | **First fish in a patch** | 2 | 25 | Tinicum |
 | | 💡 Work with the tide | **Delaware map** | 1 | To test | Tidal marsh |
 | 🏞️ Banks | ✅ Protect the patch | From the start | 1 | 8 | Before a danger that work can stop |
 | | 💡 Rebuilt bank | **Pennypack mouth finished** | 3 | To test | Banks |
@@ -83,6 +83,27 @@ Not today: chapter 4 asks for that group by name. So it can only be learned late
 
 So the order is: smothering first ([task 91](https://github.com/adrien59cadri/living-patch/pull/325)), then what is known and when ([task 139](tasks.md#139-known-accessible-paid)).
 
+## When the yearly hunt opens
+
+**Today.** Long: from chapter 2. Let them come and daily patches: from the start. **Recommended: keep it so.** The player decides ([question 14](maps.md#decisions-for-the-player)). Whether to hunt in the Backyard wood is a separate, open question.
+
+Tried outside the game's code, rules 25, December 2026: the four places with deer on the Pennypack map, 24 deals each, 60 turns, a simple careful player who arranges the hunt as soon as it is offered. Averages of the four places; turns are the average of their medians.
+
+| Hunt opens | Long: hunt arranged, turn | Long: chapter 3 begins, turn | Long: species at turn 60 | Let them come: chapter 3 begins | Let them come: species |
+|---|---|---|---|---|---|
+| Chapter 1 | 4 | 39 | 96 | 33 | 94 |
+| Chapter 2 | 23 | 43 | 94 | 36 | 93 |
+| Chapter 3 | 43 | 43 | 93 | 33 | 94 |
+| Never | – | 43 | 90 | 33 | 93 |
+
+| Option | Long | Let them come | Daily |
+|---|---|---|---|
+| **A. From the start** | A little faster and richer. The deer are settled by turn 4, so chapter 1 hardly has a deer problem | Today's rule | Today's rule |
+| **B. Chapter 2** (today in Long) | Chapter 1 teaches fences and culling. Then one purchase takes the routine away | Would take a tool away where effort is half. No clear gain | No chapters, so no change |
+| **C. Chapter 3** | Little changes in the results, but the player culls by hand for longer. It opens together with the deer fence | The same as B | No change |
+
+**Why B.** It is built, so no new rules number and no saved game changes. A first chapter that asks for fences and culling costs about 2 species and 4 turns for this player. C adds waiting and gains nothing measured. **Limits:** one simple player who buys at once; differences of a species or a few turns are too small to count.
+
 ## Why chapters stay, even for what you know
 
 Tried outside the game's code: 24 deals in each of seven places, with a simple careful player. "Finished sooner" compares chapter 4 with a first game on the same deal.
@@ -111,7 +132,7 @@ One branch is one row that scrolls sideways, with four circles joined by a line,
 
 ## Steps, each merged alone
 
-1. [Task 138](tasks.md#138-show-the-tree-by-chapter): show today's actions as a tree by chapter. No rule changes
+1. [Task 138](https://github.com/adrien59cadri/living-patch/pull/314): show today's actions as a tree by chapter. No rule changes
 2. [Task 91](https://github.com/adrien59cadri/living-patch/pull/325): native plants smother weeds, as another way to finish
 3. [Task 139](tasks.md#139-known-accessible-paid): known, accessible, paid
 4. [Task 140](tasks.md#140-volunteer-levels-that-do-something-new): volunteer levels

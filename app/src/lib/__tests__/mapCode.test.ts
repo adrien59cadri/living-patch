@@ -3,6 +3,16 @@ import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { readLong, replaceRegion, saveLong } from '../gameStorage';
 import { copyRegion, inspectRegion, scopeOf } from '../mapCode';
+import { choose } from '../../../sim/audit/bot';
+import { wildGameIn } from '../decks';
+import { play, startGame } from '../game';
+import { isOver } from '../ground';
+import { priceOf } from '../prices';
+import { seededRandom } from '../random';
+import { replayGame } from '../replayGame';
+import { stateAt } from '../timeline';
+import { restartLong, restartWorld, openedStreams } from '../gameStorage';
+import type { Move } from '../board';
 
 const data = buildIndexes([basePack]);
 const here = data.decks;
@@ -71,4 +81,64 @@ it('loads a smaller v2 map and clears any local patch added since, until undo', 
     v2.replace('"played":[]', '"played":["tinicum"]'), v2.replace('"open":[]', '"open":["tinicum"]')]) {
     expect(() => inspectRegion(bad, here, data)).toThrow();
   }
+});
+
+it('keeps old opened and ladder passages through LPMap2 transfer in rules 24 and 25', () => {
+  const fixture = 'pennypack/wild/long-p3001/24/eve3ve2hep0a3a2ea2a4a0a1ep1a1a1ea1a1a1a1ea1a1a1a2ea0a0e7gte5';
+  for (const rules of [24, 25]) for (const type of ['open', 'ladder'] as const) {
+    localStorage.clear();
+    const result = replayGame(fixture.replace('/24/', `/${rules}/`), data);
+    expect(result.code).toBeDefined();
+    const { code, board, line } = result;
+    if (!code || !board || !line) throw new Error('Historical fixture cannot be replayed');
+    const move: Move = { type, id: 'tinicum' };
+    const before = stateAt(line);
+    const onward: Move[] = isOver(before) ? [{ type: 'goOn' }] : [];
+    const ready = onward.length ? play(board, before, onward[0]) : before;
+    expect(play(board, ready, move)).not.toBe(ready);
+    saveLong('pennypack/wild', { seed: code.seed, rules, moves: [...code.moves, ...onward, move] });
+    const copied = copyRegion(here, data);
+    const { save } = inspectRegion(copied, here, data);
+    expect(save.games.pennypack.moves.at(-1)).toEqual(move);
+    const undo = replaceRegion(scope, save);
+    expect(copyRegion(here, data)).toEqual(copied);
+    undo();
+  }
+});
+
+it('keeps the separate Darby opening across undo, reset and LPMap2 transfer', () => {
+  localStorage.clear();
+  const deck = here.find(d => d.id === 'tinicum')!;
+  const board = wildGameIn(deck, data.species, data.symbiosis, 'long-p4', 26)!;
+  const random = seededRandom('fish4');
+  const moves: Move[] = [];
+  let state = startGame(board);
+  const opening: Move = { type: 'open', id: 'tinicum|darby_mill_dams' };
+  while (state.turn < 60 && (isOver(state) || priceOf(board, state, opening) === null || state.effort < 25)) {
+    const move = isOver(state) ? { type: 'goOn' as const } : choose(board, state, 'care', random);
+    const next = play(board, state, move);
+    expect(next).not.toBe(state);
+    state = next;
+    moves.push(move);
+  }
+  expect(priceOf(board, state, opening)).not.toBeNull();
+  expect(state.effort).toBeGreaterThanOrEqual(25);
+  saveLong('tinicum/wild', { seed: board.seed, rules: 26, moves: [...moves, opening] });
+  expect(openedStreams()).toContain(opening.id);
+  saveLong('tinicum/wild', { seed: board.seed, rules: 26, moves });
+  expect(openedStreams()).not.toContain(opening.id);
+  saveLong('tinicum/wild', { seed: board.seed, rules: 26, moves: [...moves, opening] });
+  const copied = copyRegion(here, data);
+  expect(inspectRegion(copied, here, data).save.games.tinicum.moves.at(-1)).toEqual(opening);
+  restartLong('tinicum/wild');
+  expect(openedStreams()).toContain(opening.id);
+  const afterRestart = copyRegion(here, data);
+  const saved = inspectRegion(afterRestart, here, data).save;
+  expect(saved.opened).toContain(opening.id);
+  restartWorld(scope);
+  expect(openedStreams()).not.toContain(opening.id);
+  const undo = replaceRegion(scope, saved);
+  expect(openedStreams()).toContain(opening.id);
+  undo();
+  expect(openedStreams()).not.toContain(opening.id);
 });

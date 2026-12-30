@@ -102,7 +102,7 @@ describe('the nursery on the volunteers tile', () => {
 });
 
 describe('the info on volunteers', () => {
-  const board = wildGameIn(decks[0], species, symbiosis, 'a')!;
+  const board = wildGameIn(decks[0], species, symbiosis, 'a', 25)!;
 
   it('shows what they can unlock for the whole map', () => {
     // jsdom has no modal dialogs
@@ -148,7 +148,7 @@ it('shows only jobs the reef will offer', () => {
 
 describe('work for other places', () => {
   it('is kept apart, named after what is there, and never offers the wood a stream', () => {
-    const board = wildGameIn(decks.find(d => d.id === 'pennypack')!, species, symbiosis, 'a')!;
+    const board = wildGameIn(decks.find(d => d.id === 'pennypack')!, species, symbiosis, 'a', 25)!;
     const start = startGame(board);
     const state = { ...start, effort: 40, long: { ...start.long!, chapter: 2 } };
     const { container } = render(<Land board={board} state={state} onMove={() => {}} isConnected world={{ opened: [], ladders: [], joined: [], played: ['pennypack', 'meadow'], learned: ['walkers', 'fish'] }} />);
@@ -158,5 +158,18 @@ describe('work for other places', () => {
     expect(fold).toHaveTextContent('They keep fish out of Tinicum Marsh');
     expect(fold).not.toHaveTextContent(/pipe|fish out of Backyard wood/i);
     expect(container.querySelector('[class*="overflow-x-auto"]')).not.toHaveTextContent('Old mill dams');
+  });
+
+  it('offers the local Darby dams in Tinicum without a ladder or a fish transfer', () => {
+    const board = wildGameIn(decks.find(d => d.id === 'tinicum')!, species, symbiosis, 'a', 26)!;
+    const start = startGame(board);
+    const state = { ...start, effort: 40, long: { ...start.long!, chapter: 2 } };
+    const onMove = vi.fn();
+    render(<Land board={board} state={state} onMove={onMove} isConnected world={{ opened: [], ladders: [], joined: [], played: [], learned: ['fish'] }} />);
+    expect(screen.getByText('Old Darby Creek mill dams')).toBeInTheDocument();
+    expect(screen.getByText(/No change to fish in the marsh/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Build a ladder/ })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /Take them out/ }));
+    expect(onMove).toHaveBeenCalledWith({ type: 'open', id: 'tinicum|darby_mill_dams' });
   });
 });

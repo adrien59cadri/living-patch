@@ -16,7 +16,7 @@ import { TREE, learnedIn, stillToLearn } from '../tree';
 const { species, symbiosis, decks, paths, speciesById } = buildIndexes([basePack]);
 const deckOf = (id: string) => decks.find(d => d.id === id)!;
 const [pennypack, meadow, wood, tinicum] = ['pennypack', 'meadow', 'backyard_wood', 'tinicum'].map(deckOf);
-const board = wildGameIn(pennypack, species, symbiosis, 'a')!;
+const board = wildGameIn(pennypack, species, symbiosis, 'a', 25)!;
 const walks = (id: string) => wayOf(speciesById.get(id)!) === 'land';
 /** The Pennypack patch in chapter 2, in which everything of the deck that is dealt thrives */
 const rich = (): GameState => {

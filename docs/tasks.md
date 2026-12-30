@@ -27,22 +27,22 @@ The reviewer sets the priority. When a map is finished, the tasks of the next on
 
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
-| 131 | [Build the worn-out field](#131-build-the-worn-out-field) | Data, then game | Medium | 1 | Open |
-| 82 | [The Meadow grows into a wood](#82-the-meadow-grows-into-a-wood) | Game | Large | 2 | Open |
-| 83 | [Species that move to a neighbor, with a limit](#83-species-that-move-to-a-neighbor-with-a-limit) | Script, then game | Medium | 2 | After 82 |
+| 147 | [Plants go by their light](#147-plants-go-by-their-light) | Rules | Small | 2 | Open |
+| 151 | [Give the field the wood's species](#151-give-the-field-the-woods-species) | Game | Medium | 2 | After 147 |
+| 148 | [Choose what the Meadow becomes](#148-choose-what-the-meadow-becomes) | Game | Medium | 2 | After 151 |
+| 149 | [The wood on screen, then switch it on](#149-the-wood-on-screen-then-switch-it-on) | Game | Medium | 2 | After 148 |
+| 150 | [Map labels hidden at 360 px](#150-map-labels-hidden-at-360-px) | App | Small | 2 | Open |
+| 152 | [Where the fish ladder goes](#152-where-the-fish-ladder-goes) | Design | Small | 2 | Open |
+| 83 | [Species that move to a neighbor, with a limit](#83-species-that-move-to-a-neighbor-with-a-limit) | Script, then game | Medium | 2 | After 149 |
 | 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | 2 | Open |
-| 145 | [The fish way to Tinicum](#145-the-fish-way-to-tinicum) | Rules, then game | Small | 2 | Open |
-| 128 | [Build places that need a neighbor](#128-build-places-that-need-a-neighbor) | Game | Medium | 2 | After 145 |
-| 142 | [Soil that recovers](#142-soil-that-recovers) | Script, then rules | Medium | 2 | After 131 |
+| 128 | [Build places that need a neighbor](#128-build-places-that-need-a-neighbor) | Game | Medium | 2 | Open |
+| 142 | [Soil that recovers](#142-soil-that-recovers) | Script, then rules | Medium | 2 | Open |
 | 109 | [One waterfront for the Delaware](#109-one-waterfront-for-the-delaware) | Research | Small | 2 | Open |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Open |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
 | 62 | [Smaller screens](#62-smaller-screens) | Repo | Small | 2 | Open |
 | 125 | [Smaller screens: Map](#125-smaller-screens-map) | Repo | Small | 2 | Open |
-| 126 | [Smaller screens: Game](#126-smaller-screens-game) | Repo | Small | 2 | Open |
-| 61 | [Tidy the documents](#61-tidy-the-documents) | Docs | Small | 2 | Open |
 | 133 | [River maps for France and the coast](#133-river-maps-for-france-and-the-coast) | App | Medium | 2 | Open |
-| 138 | [Show the tree by chapter](#138-show-the-tree-by-chapter) | App | Small | 2 | Open |
 | 139 | [Known, accessible, paid](#139-known-accessible-paid) | Rules | Medium | 2 | Open |
 | 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 2 | After 88 |
 | 127 | [Build the goals for daily patches](#127-build-the-goals-for-daily-patches) | Game | Small | 2 | Open |
@@ -150,19 +150,6 @@ The reviewer suggests 1 first, with more places than one needs to finish. See [m
 
 **Done when** the plan shows for one map at least three moments with a real choice, and no code has changed.
 
-## 61. Tidy the documents
-
-**Goal.** A reader finds today's rules, the plans and the history without comparing pages.
-
-**Do**
-- **Water**: move what the game does now from `water-plan.md` to the game design. Keep open questions in a short plan and archive the rest
-- **Late game**: keep the proposals and the player's codes. Archive trials that were settled
-- The roadmap, places and archive are done ([#309](https://github.com/adrien59cadri/living-patch/pull/309))
-
-**Watch out**: the player's decisions and quotes stay word for word. Every rule on a page is checked against the code. Run `check:docs`.
-
-**Done when** the pull request has a table of what went where, and the docs outside knowledge and archive have fewer words than before.
-
 ## 62. Smaller screens
 
 **Goal.** Four screens each do too much in one function. Changes to them collide, and mistakes hide.
@@ -183,10 +170,6 @@ The reviewer suggests 1 first, with more places than one needs to finish. See [m
 ## 125. Smaller screens: Map
 
 Build the map, the place details and the new game of `MapPage.tsx` apart. Rules and "done when" as in [task 62](#62-smaller-screens).
-
-## 126. Smaller screens: Game
-
-Build the parts of `Game.tsx` apart. Rules and "done when" as in [task 62](#62-smaller-screens).
 
 ## 66. Place sheets: the salmon river
 
@@ -326,20 +309,41 @@ So few species stand out, and they are the right ones. Only about a third of the
 
 **Done when** the four cases are measured, each claim about real rivers has a source that was read, and the player has one question to answer with a recommendation.
 
-## 82. The Meadow grows into a wood
+## 147. Plants go by their light
 
-**Goal.** Step 2 of the [land plan](land-plan.md#7-steps-each-merged-alone), decided by the player. Letting the Meadow grow becomes a choice worth making, not a dead end.
+The second slice of [the Meadow's wood](land-plan.md#7-steps-each-merged-alone). Under `WOOD_RULES`, which stays above `LONG_RULES`: in a field that goes on to a wood, plants go by the light they grow in and animals by where they live, at every step. Trees and shrubs keep today's rule. The deal is task 151.
 
-**Build**, for new games with a new rules number
-- Young woods, then shady woods, after the thicket. **A step every 4 turns up to the thicket, then every 8**
-- One rule for who fits: plants by light, animals by where they live. Deal forest life only from the thicket on
-- The choice at chapter 2 (keep it open, let it grow, keep a mix), each with its own goals
-- The strip of steps on the screen: before, now, next. Species that will leave are named turns ahead
-- **On the map, a name that stays and a state that changes**: the icon and a line such as "now a young wood", and in its box what it was, is, and what the player chose
+**Done when** tests cover each step for the new rule, and `npm run parity` shows the same games as before.
 
-**Watch out**: rules 24 keep both old ladders, and all saves replay the same. Keep moving to a neighbor for task 83. Update the design, How to play and the special features.
+## 151. Give the field the wood's species
 
-**Done when** the trial of the plan runs again on the real code (24 deals, 60 turns, the three players) and is in the pull request, each choice can finish its chapters, and pictures of the map before and after are there. Then the player tries it before the next step.
+Still under `WOOD_RULES`. The steps alone are not enough: in the [trial](land-plan.md#3-the-trial), letting the Meadow go ended with 58 species on today's list and 80 with the Backyard wood's species added. Deal both lists, with forest life only from the thicket on, and sort the deal by the same rule of light.
+
+**Done when** a test shows that no card of the wood alone comes before the thicket, and `npm run parity` shows the same games as before.
+
+## 148. Choose what the Meadow becomes
+
+Still under `WOOD_RULES`. At chapter 2 the player chooses to keep it open, let it grow or keep a mix, each with its own goals ([plan](land-plan.md#4-a-choice-not-a-slide)). Species that will leave are named turns ahead. Moving to a neighbor stays with task 83.
+
+**Done when** each choice can finish its chapters in a test, and games of today play the same.
+
+## 149. The wood on screen, then switch it on
+
+The strip of steps shows before, now and next. On the map the place keeps its name and shows its state. Update the design, How to play and the special features. Run the trial of the [plan](land-plan.md#3-the-trial) on the real code (24 deals, 60 turns, the three players). Then raise `LONG_RULES` to `WOOD_RULES`.
+
+**Done when** the trial and pictures of the map before and after are in the pull request, all browser tests pass, and saves from rules 24 on play back the same.
+
+## 150. Map labels hidden at 360 px
+
+On the world map at 360 px, the badges on the lines cover place names and their states (seen at Backyard wood and Lower Pennypack).
+
+**Done when** every name and state can be read at 360 px, with a picture in the pull request.
+
+## 152. Where the fish ladder goes
+
+Since rules 26 ([#332](https://github.com/adrien59cadri/living-patch/pull/332)) new games offer a fish ladder nowhere, as the only barrier with one was the fictional way to Tinicum. The fish ladder was the player's idea. Find a real barrier with a ladder, or one where a ladder was weighed, on a creek of a playable place, with its source.
+
+**Done when** two options and a recommendation are recorded for the player. Build nothing before the answer.
 
 ## 83. Species that move to a neighbor, with a limit
 
@@ -389,7 +393,7 @@ Find a real lawn or playing field near Philadelphia that was changed, with the w
 
 ## 128. Build places that need a neighbor
 
-Build what the [trial](simulation-audit.md#places-that-need-a-neighbor) supports, for new games on the map: Tinicum Marsh first, which stops after chapter 3 until the old mill dams on Darby Creek are open ([task 145](#145-the-fish-way-to-tinicum) moves them there). Lower Pennypack waits for eels only once its mouth is out of development. What arrives is a move in the saved game, so that it replays the same. The game says once what is missing, and the box on the map keeps it.
+Build what the [trial](simulation-audit.md#places-that-need-a-neighbor) supports, for new games on the map: Tinicum Marsh first, which stops after chapter 3 until the old mill dams on Darby Creek are open ([task 145](https://github.com/adrien59cadri/living-patch/pull/332) moves them there). Lower Pennypack waits for eels only once its mouth is out of development. What arrives is a move in the saved game, so that it replays the same. The game says once what is missing, and the box on the map keeps it.
 
 **Done when** a test proves that every order of play can finish the map, and single patches and old games never wait.
 
@@ -533,27 +537,11 @@ Build the three starts and goals that passed in the [measurement](simulation-aud
 
 **Done when** `gameVariety.test.ts` covers each start and goal, and [How to play](../app/src/pages/HowToPlayPage.tsx) explains it in one or two sentences.
 
-## 131. Build the worn-out field
-
-**Goal.** An invented place after its last crop, from its [sheet](sheets/pennsylvania.md#worn-out-farm-field). Follow the [new-place skill](../.claude/skills/new-place/SKILL.md), and compare it with the Meadow.
-
-**With the rules of today.** Soil that recovers is [task 142](#142-soil-that-recovers). The field stays in development until then, and need not be harder than the Meadow yet.
-
 ## 133. River maps for France and the coast
 
 **Goal.** Step 3 of [the plan](campaign-map.md#delivery-smallest-first): the same maps for the Élorn, the other French rivers and New York Harbor, with their future places. English and French names.
 
 **Done when** no place of today is lost, each future place stands on its own river, and all checks pass. Klamath and a UK map wait for their research.
-
-## 138. Show the tree by chapter
-
-Show the actions of today as a tree by chapter, as in the [plan](learning-tree.md#the-whole-tree). Only what is in the game: no ideas, no rule changes.
-
-- Take names, icons and chapters from [`actions.ts`](../app/src/lib/actions.ts). Add only the branch to each action, so that a new action shows up by itself
-- On the map page above today's three branches, and from the actions of a patch, with only the branches that have work there
-- 360 px wide, by keyboard and with a screen reader. Not by color alone
-
-**Done when** a test shows that each action is in one branch, and a picture at 360 px is in the pull request.
 
 ## 139. Known, accessible, paid
 
@@ -580,7 +568,7 @@ From the player: volunteers can rise one level in each chapter, and **each level
 
 ## 142. Soil that recovers
 
-**Goal.** Soil as a second thing to bring back, first in the [worn-out field](#131-build-the-worn-out-field). The player decided how it looks: one bar with three states, worn out, mending and alive, in the box with water ([plan](land-plan.md#5-bare-ground-the-worn-out-farm-field)).
+**Goal.** Soil as a second thing to bring back, first in the [worn-out field](https://github.com/adrien59cadri/living-patch/pull/311). The player decided how it looks: one bar with three states, worn out, mending and alive, in the box with water ([plan](land-plan.md#5-bare-ground-the-worn-out-farm-field)).
 
 **First a trial, no game changes.** Poor soil means less room for each kind and more for weeds. Try two or three ways for it to mend, such as plants that stay and a cover crop. 24 deals, compared with the Meadow and with the field without soil.
 
@@ -594,13 +582,3 @@ From the player: volunteers can rise one level in each chapter, and **each level
 **Goal.** [What restoration teams can do](knowledge/restoration-work.md) still lacks a third way to hold a bank, to remove weeds and to let fish pass, and most local prices, permits and upkeep. Look for these, first near Philadelphia. Write "not found" where nothing turns up, and invent no step of the [learning tree](learning-tree.md) meanwhile.
 
 **Done when** each of the three jobs has a third sourced way, or the page says where was looked.
-
-## 145. The fish way to Tinicum
-
-Opening a dam on Pennypack Creek sends fish to Tinicum in the game. In reality these are two creeks, each with its own mouth on the Delaware ([plan](knowledge/fish-passage.md)).
-
-- New games no longer offer that fish way. The birds' way stays
-- In its place: the old mill dams on Darby Creek, above the marsh. Say what taking them out does for the creek above, and what it does for the marsh only if a source says so
-- Behind a new rules version. Games and map codes that opened the old way keep it
-
-**Done when** old games and codes play back the same, and every order of play can still finish the map.

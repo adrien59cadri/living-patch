@@ -24,7 +24,7 @@ test('river maps keep an earlier regional save, openings and the cross-map way',
   await page.getByRole('link', { name: /^Pennypack Creek/ }).click();
   await expect(page.getByRole('heading', { name: 'Pennypack Creek map' })).toBeVisible();
   const progress = page.getByRole('region', { name: 'Map progress' });
-  await expect(progress).toContainText('1 of 6 shown places finished');
+  await expect(progress).toContainText('1 of 7 shown places finished');
   await expect(progress).toContainText('Suggested starts: Beaver pond and Backyard wood');
   await expect(progress).toContainText('Suggested next map: Delaware at Philadelphia');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
@@ -96,10 +96,11 @@ test('restart one region, then the world, without erasing other saves or achieve
   await dams.evaluate(b => window.scrollBy(0, b.getBoundingClientRect().top - 150));
   await dams.click();
   await link('World').click();
-  await expect(link(/^Eastern Pennsylvania/)).toContainText('1 of 1 river free');
+  await expect(link(/^Eastern Pennsylvania/)).toContainText('0 of 1 river free');
   await expect(link(/^Eastern Pennsylvania/)).toContainText('2 chapters done');
   const before = await saves();
   expect((await firsts()).open).toBeTruthy();
+  expect((await firsts()).all_rivers).toBeTruthy();
   await link(/^Eastern Pennsylvania/).click();
   await button('Restart this map').click();
   await expect(page.getByRole('alert')).toContainText('Pennypack Creek valley');
@@ -111,7 +112,7 @@ test('restart one region, then the world, without erasing other saves or achieve
   await page.reload();
   await expect(page.getByText(/Rivers reconnected: 0 of 1/)).toBeVisible();
   await link('World').click();
-  await expect(link(/^Eastern Pennsylvania/)).toContainText('0 of 7 places started');
+  await expect(link(/^Eastern Pennsylvania/)).toContainText('0 of 8 places started');
   await link(/^France/).click();
   await button(/Élorn valley/).first().click();
   await expect(page.getByText(/Chapter 1 · Turn 2\b/).first()).toBeVisible();
@@ -122,7 +123,7 @@ test('restart one region, then the world, without erasing other saves or achieve
   await button('Confirm restart').click();
   await page.reload();
   await expect(link(/^France/)).toContainText('0 of 1 place started');
-  await expect(link(/^Eastern Pennsylvania/)).toContainText('0 of 7 places started');
+  await expect(link(/^Eastern Pennsylvania/)).toContainText('0 of 8 places started');
   expect((await saves()).meadow.game).toEqual(before.meadow.game);
   expect((await firsts()).open).toBeTruthy();
 
@@ -204,7 +205,7 @@ test('two Pennsylvania patches, stream and tree survive a world restart by map c
   await button('Preview map').click();
   expect(await games()).toEqual(empty);
   await button('Replace this map').click();
-  await expect(page.getByText('Every river runs free')).toBeVisible();
+  await expect(page.getByText('Rivers reconnected: 1 of 2')).toBeVisible();
   expect(await tree.innerText()).toBe(lessons);
   for (const id of ['pennypack/wild', 'meadow/wild']) expect((await games())[id].game).toEqual(before[id].game);
   await button('Restore previous map').click();

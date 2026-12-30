@@ -7,7 +7,7 @@ import { WaterBox, type WaterLink } from './WaterBox';
 import { repairNews, waterPreview } from '../../lib/waterView';
 import { profiles } from '../../lib/waterBudget';
 import { MEADOW, POND, WATER } from '../../lib/water';
-import { GAPS, GIRDLED_FALLS_AFTER, GROWTH, LIGHT, THICKET, VOLES_HOLD } from '../../lib/land';
+import { GAPS, GIRDLED_FALLS_AFTER, GROWN, LIGHT, THICKET, VOLES_HOLD } from '../../lib/land';
 import { fromWhere, comersOf, neighborOf } from '../../lib/arrivals';
 import { damBuilders, likesDryGround, nameOf, countOf, isOver, damKeepers, isLasting, isMixed, plantKinds } from '../../lib/ground';
 import { biteOf, appetiteOf, eatenNext, isWalled } from '../../lib/herd';
@@ -25,6 +25,7 @@ import type { LearnId, WorldMove } from '../../lib/tree';
 import { WORLD_ACTIONS, actionsNow } from '../../lib/actions';
 import type { ActionId } from '../../lib/actions';
 import { ActionList } from './ActionList';
+import { ChapterTree } from './ChapterTree';
 import { ACTION_STYLE } from './actionStyle';
 import { lackWords } from './lackWords';
 import { LearnMore } from './LearnMore';
@@ -314,8 +315,8 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       key: 'growth',
       lesson: 'meadow',
       about: ['mow_part', 'mow', 'mow_plan'],
-      icon: GROWTH[woody].icon,
-      title: GROWTH[woody].name,
+      icon: GROWN[woody].icon,
+      title: GROWN[woody].name,
       text: state.long?.hasMowing ? 'A third is mown each year, so it stays open'
         : closes === null ? 'Trees have taken over. Mow to begin again' : `Shrubs and trees close in ${inTurns(closes)}`,
       note: [
@@ -401,11 +402,11 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       tiles.push({
         key: `stream-${o.to}`,
         lesson: 'open_stream',
-        about: ['ladder', 'open'],
+        about: o.ladder ? ['ladder', 'open'] : ['open'],
         icon: '🐟',
         title: o.what,
-        text: `${many ? 'They keep' : 'It keeps'} fish out of ${o.name}`,
-        note: lock ?? (hasLadder ? `A few climb your ladder. Take ${many ? 'them' : 'it'} out, and all can pass` : `A few would climb a ladder. Take ${many ? 'them' : 'it'} out, and all can pass`),
+        text: o.local ? o.local.effect : `${many ? 'They keep' : 'It keeps'} fish out of ${o.name}`,
+        note: lock ?? (o.local ? 'The real dams were removed by 2013. They stand at the start of this game.' : hasLadder ? `A few climb your ladder. Take ${many ? 'them' : 'it'} out, and all can pass` : `A few would climb a ladder. Take ${many ? 'them' : 'it'} out, and all can pass`),
         actions: lock ? undefined : [
           ...(hasLadder || priceOf(board, state, { type: 'ladder', id: o.to }) === null ? [] : [{ label: 'Build a ladder', move: { type: 'ladder', id: o.to } as Move }]),
           { label: `Take ${many ? 'them' : 'it'} out`, move: { type: 'open', id: o.to } as Move },
@@ -613,6 +614,10 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
           {row(elsewhere)}
         </details>
       )}
+      {!only && <details className="mt-2">
+        <summary className="cursor-pointer py-2 font-semibold">🌳 Actions by chapter</summary>
+        <ChapterTree board={board} state={state} learned={learned} />
+      </details>}
     </section>
   );
 }

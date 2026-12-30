@@ -20,7 +20,7 @@ for (const deck of decks) {
       const state = { ...startGame(board), effort: 20, ...(possible && { patch: victims.slice(0, 3) }) };
       const view = render(<Land board={board} state={state} onMove={() => {}} only={['setback']} />);
       if (!possible) expect(screen.queryByText(/dry out/)).toBeNull();
-      else if (deck.id === 'meadow') {
+      else if (board.setting.id === 'old_field') {
         expect(screen.getByText('No plant here can dry out.')).toBeVisible();
         expect(screen.getByText(/8 effort stops evaporation/)).toBeVisible();
         expect(screen.getByRole('button', { name: /8 effort/ })).toBeEnabled();

@@ -40,7 +40,7 @@ export default function RealLifePage() {
     <div className="space-y-6 text-sm leading-6 text-stone-700">
       <div>
         <h1 className="text-2xl font-bold text-stone-800">In real life</h1>
-        <p className="mt-1">The real places behind the patches, what goes wrong there, and what people do about it. Each entry links to the pages it comes from.</p>
+        <p className="mt-1">The places and research behind the patches, what goes wrong, and what people do about it. Each entry links to the pages it comes from.</p>
         <p className="mt-1"><Link to="/play/world" className="inline-block py-1 font-medium text-emerald-700 underline">Map of places</Link> <span aria-hidden="true">·</span> <Link to="/species" className="inline-block py-1 font-medium text-emerald-700 underline">Species</Link> <span aria-hidden="true">·</span> <Link to="/play/how" className="inline-block py-1 font-medium text-emerald-700 underline">How to play</Link></p>
       </div>
 

@@ -13,11 +13,14 @@ test('the map leads to what is true about a place, with sources', async ({ page 
 });
 
 test('the invented farm field is not presented as a real site', async ({ page }) => {
-  await page.goto('/#/play/world/northeast_pa');
-  await page.getByRole('button', { name: /Worn-out farm field/ }).click();
+  await page.addInitScript(() => localStorage.setItem('living-patch-preferences', '{"showDevelopment":true,"allPlaces":true}'));
+  await page.goto('/#/play/world/northeast_pa?place=worn_field');
   const field = page.getByRole('region', { name: 'Worn-out farm field' });
   await expect(field).toContainText('invented field');
   await expect(field.getByRole('link', { name: /Learn more about the real place/ })).toHaveCount(0);
+  await field.getByRole('link', { name: /research behind this place/ }).click();
+  await expect(page.getByText('This field is invented.', { exact: false })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Hawthorne Valley: native meadow trials/ })).toBeVisible();
 });
 
 test('a species and the volunteers in a topic lead to the same page', async ({ page }) => {

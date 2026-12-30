@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ACTIONS, WORLD_ACTIONS, actionsNow } from '../actions';
+import { ACTIONS, ACTION_BRANCHES, WORLD_ACTIONS, actionsNow } from '../actions';
 import type { ActionId } from '../actions';
 import { longGameIn, puzzleIn, wildGameIn } from '../decks';
 import { titleOf, noteOn } from '../points';
@@ -12,10 +12,17 @@ const { species, symbiosis, decks } = buildIndexes([basePack]);
 const deck = (id: string) => decks.find(d => d.id === id)!;
 const long = longGameIn(deck('pennypack'), species, symbiosis, 'a')!;
 const start = startGame(long);
-const wild = wildGameIn(deck('pennypack'), species, symbiosis, 'a')!;
+const wild = wildGameIn(deck('pennypack'), species, symbiosis, 'a', 25)!;
 const all = Object.keys(ACTIONS) as ActionId[];
 
 describe('what the info says a player can do', () => {
+  it('places every action in exactly one known branch', () => {
+    for (const action of Object.values(ACTIONS)) {
+      expect(typeof action.branch).toBe('string');
+      expect(Object.keys(ACTION_BRANCHES)).toContain(action.branch);
+    }
+  });
+
   it('says when an action opens, before it does', () => {
     const [invite, train, nursery] = actionsNow(long, start, ['volunteer', 'crew', 'nursery'], [{ type: 'volunteer' }]);
     expect(invite).toMatchObject({ status: 'open', when: undefined });
@@ -34,8 +41,15 @@ describe('what the info says a player can do', () => {
 
   it('offers a stream only where one is blocked, and says where it leads', () => {
     expect(actionsNow(wild, startGame(wild), ['open'])[0].does).toMatch(/in Tinicum Marsh\.$/);
-    const marsh = wildGameIn(deck('tinicum'), species, symbiosis, 'a')!;
+    const marsh = wildGameIn(deck('tinicum'), species, symbiosis, 'a', 25)!;
     expect(actionsNow(marsh, startGame(marsh), WORLD_ACTIONS).map(a => a.id)).toEqual(['share']);
+  });
+
+  it('describes the local Darby opening without offering a ladder in new games', () => {
+    const marsh = wildGameIn(deck('tinicum'), species, symbiosis, 'a', 26)!;
+    const actions = actionsNow(marsh, startGame(marsh), WORLD_ACTIONS);
+    expect(actions.find(a => a.id === 'open')?.does).toMatch(/upper creek/);
+    expect(actions.map(a => a.id)).not.toContain('ladder');
   });
 
   it('leaves out work for the map in a long game with cards, which stands alone', () => {

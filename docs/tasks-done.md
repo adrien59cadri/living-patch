@@ -2,6 +2,13 @@
 
 Newest first, each with its pull request. Open ones are in [tasks](tasks.md). Numbers are not used again. `npm run task -- done` adds a line.
 
+- 145 The fish way to Tinicum ([#332](https://github.com/adrien59cadri/living-patch/pull/332))
+- 82 The Meadow grows into a wood, first slice ([#331](https://github.com/adrien59cadri/living-patch/pull/331))
+- 146 When the yearly hunt opens ([#330](https://github.com/adrien59cadri/living-patch/pull/330))
+- 126 Smaller screens: Game ([#328](https://github.com/adrien59cadri/living-patch/pull/328))
+- 61 Tidy the documents ([#321](https://github.com/adrien59cadri/living-patch/pull/321))
+- 138 Learning tree by chapter ([#314](https://github.com/adrien59cadri/living-patch/pull/314))
+- 131 Worn-out field ([#311](https://github.com/adrien59cadri/living-patch/pull/311))
 - 124 Smaller screens: Settings ([#322](https://github.com/adrien59cadri/living-patch/pull/322))
 - 132 What is finished on each map ([#317](https://github.com/adrien59cadri/living-patch/pull/317))
 - 141 Place sheets: Neshaminy and Silver Lake ([#327](https://github.com/adrien59cadri/living-patch/pull/327))

@@ -1,5 +1,5 @@
 import { fieldJob } from './setbacks';
-import { GIRDLED_FALLS_AFTER, GROWTH, LIGHT, TREES_CUT } from './land';
+import { GIRDLED_FALLS_AFTER, GROWN, LIGHT, TREES_CUT } from './land';
 import { play, startGame } from './game';
 import { isWet, countOf, isOver, isThreatened, nameOf } from './ground';
 import { HUNT_KEEPS, appetiteOf } from './herd';
@@ -152,7 +152,7 @@ export function noteOn(board: Board, before: GameState, after: GameState, move: 
     case 'share': return `It raises plants that thrive here for new games next to this patch. They are free there, and ${STOCK_PLANTS} go out at once`;
     case 'corridor': return 'What lives in one of the two places and goes on foot can walk to new games in the other, for good';
     case 'ladder': return 'The few fish that can climb it come by themselves in every new game there, for good';
-    case 'open': return `Fish can come by themselves in every new game there, for good`;
+    case 'open': return board.opens?.find(o => o.to === move.id)?.local?.effect ?? `Fish can come by themselves in every new game there, for good`;
     case 'seed': return `Little enough to do it no harm. It can grow from the start in a new long game next to this patch`;
     case 'fence': return `Deer can't reach ${nameOf(board, move.id)} any more`;
     case 'box': return before.patch.includes(move.id) ? `${nameOf(board, move.id)} can grow beyond ${HOLES_HOLD} now, as far as its food goes` : `${nameOf(board, move.id)} has a home here now`;
@@ -162,7 +162,7 @@ export function noteOn(board: Board, before: GameState, after: GameState, move: 
     case 'stepBack': return `Payment ${after.long!.retreat!.paid} of 6 · ${after.volunteers} groups left`;
     case 'volunteer': return `You now gain ${incomeOf(board, after)} effort a turn`;
     case 'protect': return fieldJob(setbackOf(board, before).setback, board.setting.id, !!board.isLong)!.done.replace(/\.$/, '');
-    case 'mow_part': return `A third of the field was cut. ${GROWTH[after.woody!].name} now`;
+    case 'mow_part': return `A third of the field was cut. ${GROWN[after.woody!].name} now`;
     case 'mow': return `The whole field was cut at once. ${listed(hurtByMowing(board, before).map(id => nameOf(board, id))) ?? 'Nothing'} lost half`;
     case 'girdle': return `${TREES_CUT} of your ${nameOf(board, treeToCut(board, before)!)} are dying where they stand. In ${GIRDLED_FALLS_AFTER} turns they let the light in`;
     case 'fell': return `${TREES_CUT} of your ${nameOf(board, treeToCut(board, before)!)} are down. ${LIGHT[after.light!].name} now`;
@@ -217,7 +217,10 @@ export function titleOf(board: Board, move: Move, before: GameState): string {
     case 'event': return 'While you were away';
     case 'corridor': return `Made a wildlife corridor to ${board.roads!.find(r => r.to === move.id)!.name}`;
     case 'ladder': return `Built a ladder to ${board.opens!.find(o => o.to === move.id)!.name}`;
-    case 'open': return `Opened the stream to ${board.opens!.find(o => o.to === move.id)!.name}`;
+    case 'open': {
+      const opening = board.opens!.find(o => o.to === move.id)!;
+      return opening.local ? `Took out ${opening.what}` : `Opened the stream to ${opening.name}`;
+    }
     case 'seed': return `Collected seed of ${nameOf(board, move.id)}`;
     case 'pull': return `Pulled out ${nameOf(board, move.id)}`;
     case 'fence': return `Fenced ${nameOf(board, move.id)}`;

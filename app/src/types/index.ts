@@ -22,7 +22,7 @@ import type { InteractionCategory } from '../../../pack-tools/lib/interactions';
 
 export type { Campaign, CommonName, EcologicalStatus, Months, Path, Line };
 /** What is true about the place behind a patch */
-export interface RealPlace { facts: string[]; links: { title: string; url: string }[] }
+export interface RealPlace { fictional?: boolean; facts: string[]; links: { title: string; url: string }[] }
 /** How far the research on a place is, and what it says so far */
 export type Research = Omit<BundledResearch, 'says'> & { says: string };
 /** A deck, with the blocked streams that can be opened from there */
@@ -30,7 +30,7 @@ export type PackDeck = Omit<BundledDeck, 'missing' | 'in_short' | 'name' | 'near
 /** A place that is not a game yet */
 export type Planned = Omit<PlannedPlace, 'name' | 'about' | 'real' | 'research'> & { research?: Research; name: string; about: string; real?: RealPlace };
 export type Start = NonNullable<PackDeck['starts']>[number];
-export type Deck = PackDeck & { guide?: PackDeck['region']; opens?: { to: string; name: string; what: string; ladder: boolean; /** Only for games that opened it before */ isRetired?: boolean }[]; roads?: { to: string; name: string; what: string; isRetired?: boolean }[] };
+export type Deck = PackDeck & { guide?: PackDeck['region']; opens?: { to: string; name: string; what: string; ladder: boolean; isRetired?: boolean; retiredFrom?: number; fromRules?: number; local?: { effect: string; source: string } }[]; roads?: { to: string; name: string; what: string; isRetired?: boolean }[] };
 export type CampaignStep = Campaign['steps'][number];
 export type { InteractionCategory } from '../../../pack-tools/lib/interactions';
 
