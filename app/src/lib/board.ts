@@ -1,5 +1,6 @@
 /** What a game is made of: the board that is dealt, the state it is in, and the moves. Types only. */
 import type { LinkWords } from '../../../pack-tools/lib/interactions';
+import type { CampaignWork } from '../../../pack-tools/lib/vocabulary';
 import type { Deck, Species, Start } from '../types';
 import type { Chapter } from './chapters';
 import type { Level } from './level';
@@ -116,6 +117,8 @@ export interface Board {
   isSlow?: boolean;
   /** The player only plants. Animals come by themselves when the patch suits them */
   animalsCome?: boolean;
+  /** Only a story campaign patch restricts its work to this list. */
+  campaignTools?: Deck['campaign_tools'];
   /** The setbacks of a long game, in turn */
   setbacks?: Setback[];
   /** Room for fewer than usual of a species. Only the guided game uses it */
@@ -134,6 +137,8 @@ export interface Invader {
 }
 
 export interface GameState {
+  /** Campaign work used in this game, reconstructed from its moves. */
+  campaignKnown?: CampaignWork[];
   settlement?: Settlement;
   /** Turns already played */
   turn: number;

@@ -2,13 +2,18 @@ import { describe, expect, it } from 'vitest';
 import { ACTIONS, ACTION_BRANCHES, WORLD_ACTIONS, actionsNow } from '../actions';
 import type { ActionId } from '../actions';
 import { longGameIn, puzzleIn, wildGameIn } from '../decks';
+import { campaignBoard } from '../campaign';
 import { titleOf, noteOn } from '../points';
 import { play, startGame } from '../game';
 import { CREW_COST } from '../numbers';
+import { canDo, priceOf } from '../prices';
+import { goTo, makeMove, stateAt, timelineOf } from '../timeline';
+import type { Board } from '../board';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 
-const { species, symbiosis, decks } = buildIndexes([basePack]);
+const data = buildIndexes([basePack]);
+const { species, symbiosis, decks } = data;
 const deck = (id: string) => decks.find(d => d.id === id)!;
 const long = longGameIn(deck('pennypack'), species, symbiosis, 'a')!;
 const start = startGame(long);
@@ -86,4 +91,70 @@ it('names the same drought job on the tile, info page and in the Story', () => {
       expect(job.does).toContain(noteOn(board, before, after, move));
     }
   }
+});
+
+describe('campaign work', () => {
+  const tools = {
+    available: ['volunteer', 'pull', 'crew', 'cull', 'hunt', 'mow_part', 'fence'] as const,
+    absent: [],
+  };
+  const testDeck = { ...deck('meadow'), campaign_tools: { ...tools, available: [...tools.available] } };
+  const testData = { ...data, decks: data.decks.map(d => d.id === testDeck.id ? testDeck : d) };
+  const deal = (rules = 29) => campaignBoard(data.campaigns[0], testDeck.id, { seed: 'a', moves: [], rules }, testData)!;
+  const board = { ...deal(), startWoody: 2, startCover: { 'plant_multiflora-rose': 1 } };
+
+  it('limits only the campaign test deck, leaving old games and skirmish unchanged', () => {
+    const state = startGame(board);
+    const ids = actionsNow(board, state, all).map(a => a.id);
+    expect(ids.every(id => tools.available.some(tool => tool === id))).toBe(true);
+    expect(priceOf(board, state, { type: 'wall' })).toBeNull();
+    expect(deal(28).campaignTools).toBeUndefined();
+    expect(wildGameIn(testDeck, species, symbiosis, 'a', 29)!.campaignTools).toBeUndefined();
+  });
+
+  it('requires local volunteers and prior use before pricing and allowing work', () => {
+    const before = { ...startGame(board), effort: 100 };
+    const weed = { type: 'pull', id: 'plant_multiflora-rose' } as const;
+    for (const move of [weed, { type: 'cull' } as const, { type: 'mow_part' } as const]) {
+      expect(priceOf(board, before, move)).toBeNull();
+      expect(canDo(board, before, move)).toBe(false);
+    }
+    expect(actionsNow(board, before, ['pull', 'cull', 'mow_part']).map(a => a.when)).toEqual([
+      'Invite volunteers first', 'Invite volunteers first', 'Invite volunteers first',
+    ]);
+
+    const invited = play(board, before, { type: 'volunteer' });
+    const second = { ...invited, long: { ...invited.long!, chapter: 2 } };
+    expect(priceOf(board, second, weed)).toBeGreaterThan(0);
+    expect(priceOf(board, second, { type: 'cull' })).toBeGreaterThan(0);
+    expect(priceOf(board, second, { type: 'mow_part' })).toBeGreaterThan(0);
+    expect(priceOf(board, second, { type: 'crew' })).toBeNull();
+    expect(priceOf(board, second, { type: 'hunt' })).toBeNull();
+    expect(actionsNow(board, second, ['crew', 'hunt']).map(a => a.when)).toEqual(['Pull a weed first', 'Reduce the herd once first']);
+    const pulled = play(board, second, weed);
+    const culled = play(board, second, { type: 'cull' });
+    expect(priceOf(board, pulled, { type: 'crew' })).toBe(CREW_COST);
+    expect(priceOf(board, culled, { type: 'hunt' })).toBeGreaterThan(0);
+    expect(canDo(board, { ...pulled, effort: 0 }, { type: 'crew' })).toBe(false);
+  });
+
+  it('explains work deliberately left out without listing unrelated tools', () => {
+    const limited: Board = { ...board, campaignTools: { available: ['volunteer'], absent: [{ id: 'hunt', reason: 'The land is only passing through' }] } };
+    const actions = actionsNow(limited, startGame(limited), ['hunt', 'wall']);
+    expect(actions).toHaveLength(1);
+    expect(actions[0]).toMatchObject({ status: 'unavailable', when: 'The land is only passing through' });
+  });
+
+  it('learns on use and undo takes that learning back', () => {
+    let line = timelineOf(board, [])!;
+    line = makeMove(board, line, { type: 'end' })!;
+    line = makeMove(board, line, { type: 'volunteer' })!;
+    line = makeMove(board, line, { type: 'end' })!;
+    const weed = { type: 'pull', id: 'plant_multiflora-rose' } as const;
+    expect(canDo(board, stateAt(line), weed)).toBe(true);
+    line = makeMove(board, line, weed)!;
+    expect(stateAt(line).campaignKnown).toContain('pull');
+    expect(stateAt(goTo(line, line.at - 1)).campaignKnown).not.toContain('pull');
+    expect(timelineOf(board, [...line.moves])).not.toBeNull();
+  });
 });

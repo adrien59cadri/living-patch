@@ -4,6 +4,7 @@ import { ChapterTree } from './ChapterTree';
 import { actionsNow } from '../../lib/actions';
 import { longGameIn, wildGameIn } from '../../lib/decks';
 import { startGame } from '../../lib/game';
+import type { Board } from '../../lib/board';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 
@@ -64,5 +65,23 @@ describe('actions by chapter', () => {
     const mowing = within(screen.getByText('A third each year').closest('li')!);
     expect(mowing.getByText('Accessible: already in place')).toBeVisible();
     expect(mowing.getByText('Paid: yes')).toBeVisible();
+  });
+
+  it('explains campaign prerequisites and omits unrelated work', () => {
+    const meadow = wildGameIn(decks.find(d => d.id === 'meadow')!, species, symbiosis, 'a', 29)!;
+    const board: Board = { ...meadow, startWoody: 2, campaignTools: {
+      available: ['volunteer', 'pull', 'crew', 'cull', 'hunt', 'mow_part', 'fence'],
+      absent: [],
+    } };
+    const state = { ...startGame(board), long: { ...startGame(board).long!, chapter: 2 } };
+    const view = render(<ChapterTree board={board} state={state} />);
+    expect(within(screen.getByText('Mow a third').closest('li')!).getByText('Invite volunteers first')).toBeVisible();
+    expect(within(screen.getByText('Yearly hunt').closest('li')!).getByText('Invite volunteers first')).toBeVisible();
+    expect(screen.queryByText('Mow all of it')).toBeNull();
+    view.rerender(<ChapterTree board={board} state={{ ...state, volunteers: 1 }} />);
+    expect(within(screen.getByText('Train volunteers to pull weeds').closest('li')!).getByText('Pull a weed first')).toBeVisible();
+    expect(within(screen.getByText('Yearly hunt').closest('li')!).getByText('Reduce the herd once first')).toBeVisible();
+    view.rerender(<ChapterTree board={board} state={{ ...state, volunteers: 1, campaignKnown: ['pull', 'cull'] }} />);
+    expect(within(screen.getByText('Train volunteers to pull weeds').closest('li')!).getByText('Known: yes')).toBeVisible();
   });
 });

@@ -89,6 +89,15 @@ describe('guides', () => {
 });
 
 describe('decks', () => {
+  it('validates campaign work and reasons for deliberately omitted tools', () => {
+    const deck = { id: 'park', name: 'Park', near: 'town', region: 'france', about: 'a', source: 'https://example.com', checked: '2026-01-01',
+      lands: [{ land: 'woods', setbacks: ['blight'] }], species: ['bird_a'], map_spot: [0, 0], state: 'published' };
+    const parse = (campaign_tools: object) => DeckSchema.safeParse({ ...deck, campaign_tools }).success;
+    expect(parse({ available: ['volunteer', 'pull'], absent: [{ id: 'hunt', reason: 'Not here' }] })).toBe(true);
+    expect(parse({ available: ['unknown'] })).toBe(false);
+    expect(parse({ available: ['hunt'], absent: [{ id: 'hunt', reason: 'Not here' }] })).toBe(false);
+    expect(parse({ available: [], absent: [{ id: 'hunt', reason: '' }] })).toBe(false);
+  });
   it('refuses a type of land that is unknown, and a change that cannot begin there', () => {
     const deck = (land: object) => ({ id: 'park', name: 'Park', near: 'town', region: 'france', about: 'a', source: 'https://example.com', checked: '2026-01-01',
       state: 'published', lands: [{ land: 'meadow', setbacks: ['blight'], ...land }], species: ['bird_a'], map_spot: [0, 0] });
