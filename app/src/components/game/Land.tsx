@@ -35,6 +35,7 @@ import type { Board, GameState, Move } from '../../lib/board';
 
 const names = (board: Board, ids: string[]) =>
   (ids.length > 2 ? `${ids.slice(0, 2).map(id => nameOf(board, id)).join(', ')} and ${ids.length - 2} more` : ids.map(id => nameOf(board, id)).join(' and '));
+const inTurns = (state: GameState, after: number) => (after - state.turn === 1 ? 'after this turn' : `in ${after - state.turn} turns`);
 
 /** Check potential victims individually. A hedge can shelter the patch as a whole. */
 function droughtNotice(board: Board, state: GameState, risk: string[]) {
@@ -88,10 +89,8 @@ interface Tile {
 export interface World { opened: string[]; ladders: string[]; joined: string[]; played: string[]; learned: LearnId[] }
 const NO_WORLD: World = { opened: [], ladders: [], joined: [], played: [], learned: [] };
 
-function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened, ladders, joined, played, learned }: World): Tile[] {
-  const inTurns = (after: number) => (after - state.turn === 1 ? 'after this turn' : `in ${after - state.turn} turns`);
+function animalTiles(board: Board, state: GameState, dies: string[]): Tile[] {
   const eaten = eatenNext(board, state);
-  const dies = diesNext(board, state);
   const tiles: Tile[] = board.grazer ? [{
     key: 'deer',
     lesson: 'deer',
@@ -156,6 +155,10 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
     });
   }
 
+  return tiles;
+}
+
+function invasiveTiles(board: Board, state: GameState, tiles: Tile[], dies: string[]) {
   const here = board.invaders.filter(i => state.cover[i.species.id] > 0);
   for (const invader of here) {
     const { species, pest } = invader;
@@ -216,7 +219,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       species: board.speciesById.get(id) ?? board.invaders.find(i => i.species.id === id)?.species,
       icon: '🌱',
       title: `${nameOf(board, id)}: out`,
-      text: more > 0 ? `Back ${inTurns(back)}. Add ${more} plant${more === 1 ? '' : 's'} to stop it` : 'Natives are taking its place',
+      text: more > 0 ? `Back ${inTurns(state, back)}. Add ${more} plant${more === 1 ? '' : 's'} to stop it` : 'Natives are taking its place',
     });
   }
   const [coming] = board.invaders.flatMap(invader => {
@@ -231,10 +234,13 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       species: coming.species,
       icon: coming.pest ? '🐛' : '🌿',
       title: nameOf(board, coming.species.id),
-      text: `Invades ${inTurns(coming.arrives)}. ${coming.pest ? 'Kills' : 'Smothers'} ${names(board, coming.targets)}`,
+      text: `Invades ${inTurns(state, coming.arrives)}. ${coming.pest ? 'Kills' : 'Smothers'} ${names(board, coming.targets)}`,
     });
   }
 
+}
+
+function settlementAndSetbackTiles(board: Board, state: GameState, tiles: Tile[]) {
   if (state.settlement) {
     const s = state.settlement;
     const jobs = ['shell', 'stock', 'survey'] as const;
@@ -268,7 +274,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       lesson: setback.id,
       about: setback.protect ? ['protect'] : undefined,
       icon: setback.icon,
-      title: `${setback.name} ${inTurns(strikes)}`,
+      title: `${setback.name} ${inTurns(state, strikes)}`,
       note: drought?.note ?? ([note, first.length > 0 && `First to leave: ${names(board, first)}`].filter(Boolean).join('. ') || undefined),
       text: drought?.text ?? (wear ? 'The dam may start leaking or get lower.' : state.isProtected || isHeld ? 'You are ready for it' : setback.id === 'blight' && isMixed(board, state.patch) ? 'It will take only half of one plant' : risk.length > 0 ? `At risk: ${names(board, risk)}` : `It ${setback.does}`),
       takes: risk,
@@ -289,7 +295,9 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       actions: [{ label: 'Nest boxes', move: { type: 'box', id: bird } }],
     });
   }
-  const builders = damBuilders(board, state);
+}
+
+function waterStatusTile(board: Board, state: GameState, tiles: Tile[], builders: number) {
   if (!state.store && state.water !== undefined) {
     const { water } = state;
     // What this place is about, so it comes before the rest
@@ -304,6 +312,9 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
         : water === MEADOW ? 'The creek runs free, and the ground is dry' : 'An old dam, and no beavers to mend it',
     });
   }
+}
+
+function lightAndGrowthTiles(board: Board, state: GameState, tiles: Tile[]) {
   if (state.woody !== undefined) {
     const { woody } = state;
     const closes = closesNext(board, state);
@@ -318,7 +329,7 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       icon: GROWN[woody].icon,
       title: GROWN[woody].name,
       text: state.long?.hasMowing ? 'A third is mown each year, so it stays open'
-        : closes === null ? 'Trees have taken over. Mow to begin again' : `Shrubs and trees close in ${inTurns(closes)}`,
+        : closes === null ? 'Trees have taken over. Mow to begin again' : `Shrubs and trees close in ${inTurns(state, closes)}`,
       note: [
         gone > 0 ? `${gone} species of open land would go` : null,
         state.long?.hasMowing || woody >= THICKET ? null : voles >= VOLES_HOLD ? 'Your voles eat tree seedlings, so it takes twice as long' : `${VOLES_HOLD} meadow voles would slow them down${voles > 0 ? `. You have ${voles}` : ''}`,
@@ -346,9 +357,9 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       about: ['girdle', 'fell', 'gap_plan'],
       icon: LIGHT[light].icon,
       title: LIGHT[light].name,
-      text: opensAt !== undefined ? `A dying tree lets light in ${inTurns(opensAt)}`
+      text: opensAt !== undefined ? `A dying tree lets light in ${inTurns(state, opensAt)}`
         : state.long?.keepsGaps ? 'A tree comes out whenever a gap closes'
-        : closes !== null ? `The crowns close over it ${inTurns(closes)}` : 'The crowns are closed. Only shade plants do well',
+        : closes !== null ? `The crowns close over it ${inTurns(state, closes)}` : 'The crowns are closed. Only shade plants do well',
       note: [
         gone > 0 ? `${gone} species that need sun would go` : null,
         canCut && weeds > 0 ? 'Weeds spread twice as fast in sunny gaps, so pull them first' : null,
@@ -362,6 +373,9 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       ] as const).filter(a => priceOf(board, state, a.move) !== null),
     });
   }
+}
+
+function otherPlaceTiles(board: Board, state: GameState, tiles: Tile[], isConnected: boolean, { opened, ladders, joined, played, learned }: World) {
   const { ready, waiting } = comersOf(board, state);
   // Where animals come by themselves, they are shown with the others that are nearby
   if (board.neighbors && !board.animalsCome && ready.length + waiting.length > 0) {
@@ -429,6 +443,9 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       });
     }
   }
+}
+
+function waterWorkTiles(board: Board, state: GameState, tiles: Tile[], builders: number) {
   const damPrice = priceOf(board, state, { type: 'dam' });
   const until = state.long?.damUntil;
   if (board.wetLife && profiles[board.setting.id].stream && (until !== undefined || damPrice !== null || builders > 0 || state.long?.chapter === 1)) {
@@ -461,6 +478,9 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       actions: pondAvailable ? [{ label: 'Dig a pond', move: { type: 'pond' } }] : undefined,
     });
   }
+}
+
+function volunteerTile(board: Board, state: GameState, tiles: Tile[]) {
   tiles.push({
     key: 'volunteers',
     lesson: 'volunteers',
@@ -484,6 +504,19 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       move: (id: string): Move => ({ type: 'raise', id }),
     } : undefined,
   });
+}
+
+function tilesFor(board: Board, state: GameState, isConnected: boolean, world: World): Tile[] {
+  const dies = diesNext(board, state);
+  const tiles = animalTiles(board, state, dies);
+  invasiveTiles(board, state, tiles, dies);
+  settlementAndSetbackTiles(board, state, tiles);
+  const builders = damBuilders(board, state);
+  waterStatusTile(board, state, tiles, builders);
+  lightAndGrowthTiles(board, state, tiles);
+  otherPlaceTiles(board, state, tiles, isConnected, world);
+  waterWorkTiles(board, state, tiles, builders);
+  volunteerTile(board, state, tiles);
   return tiles;
 }
 
