@@ -14,6 +14,20 @@ Decided by the player: **like Terra Nil. The land is the story.**
 - **The story is cause and effect.** Something was taken from this land, so something else fell apart. The player puts the pieces back in the right order, and the land does the rest
 - **It shows before it tells.** The picture changes from bare to green to flooded. Text is one or two short lines when a beat begins and ends, about the land: what happened here, and what changed
 - **Each map is one transformation** that can be seen at a glance, before and after
+- **No plot and no ending.** The campaign is open-ended: the player goes from place to place, and new maps can always be added
+
+**Why people play**: it is fun to fix up a place, see cute pictures of what comes back, gain levels and unlock achievements.
+
+**What they take away**: how to help the world heal itself, in a way that serves both nature and people. So each patch shows three things, in play and not in a lesson:
+
+| | ① Creek | ② Dry creek |
+|---|---|---|
+| **How it recovers** | Take away what does the harm | Bring back what was lost, in the right order |
+| **What it is connected to** | Its water runs down to ② | Beavers come down from upstream |
+| **Its keystone species** | White oak or black cherry, both keystones in our data. To choose when the deck is made | Beaver |
+| **What people gain** | To be sourced before it is claimed | Floods peaked lower and later below beaver dams at [four sites in England](https://doi.org/10.1002/hyp.14017) [K49] |
+
+**Rewards**, from what we have: a finished mark for each patch, before and after pictures, the species that came back, and an achievement for each keystone species that settles.
 
 ## What is separate, and what is shared
 
@@ -164,5 +178,4 @@ Not designed. The next map waits for the player's decision. These places and les
 
 ## Still open
 
-1. **The next map**, to be decided by the player
-2. **The last scene of the campaign.** In Terra Nil people clear away their own traces at the end. We have [Step back](game-design.md#the-valley-without-us-trial), where the land stands without help. It could end every map, or only the last
+**The next map**, to be decided by the player. The campaign needs no last scene.

@@ -436,7 +436,7 @@ Build what the [trial](simulation-audit.md#places-that-need-a-neighbor) supports
 
 ## 93. Chapter 5, for the whole map
 
-**Since the new direction**: parked. It may become the campaign's last scene, which the story decides.
+**Since the new direction**: parked. The campaign is open-ended, so it has no last chapter. The idea of a job for several patches together may still suit a later map.
 
 **Goal.** From the player: a last chapter that is played on several places or on the whole watershed. The first ideas are in the [world plan](world-plan.md#10-chapter-5-belongs-to-the-whole-map). **No code changes in this task.**
 
