@@ -49,12 +49,11 @@ Three agents share this list, each under its own name. Say yours, and never writ
 
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
-| 159 | [Campaign patch 1: the creek](#159-campaign-patch-1-the-creek) | Data, rules | Medium | 1 | Open |
 | 155 | [A thicket loses its meadow life](#155-a-thicket-loses-its-meadow-life) | Script, then rules | Medium | 1 | Open |
 | 169 | [Build the dry creek's land](#169-build-the-dry-creeks-land) | Rules | Large | 1 | Open |
 | 161 | [Campaign patch 2: the dry creek](#161-campaign-patch-2-the-dry-creek) | Data, game | Medium | 1 | After 159 and 169 |
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | After 161 |
-| 166 | [The end of a mission](#166-the-end-of-a-mission) | App | Medium | 1 | After 159 |
+| 166 | [The end of a mission](#166-the-end-of-a-mission) | App | Medium | 1 | Open |
 | 168 | [Balance the first campaign map](#168-balance-the-first-campaign-map) | Script, then numbers | Medium | 1 | After 161 |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
 | 172 | [New players start in the campaign](#172-new-players-start-in-the-campaign) | App | Small | 1 | After 161 |
@@ -590,12 +589,6 @@ From the player: volunteers can rise one level in each chapter, and **each level
 - Then build it behind a new rules version, for the field only. Other places that people changed come later, one task each
 
 **Done when** the trial shows a field that is harder than the Meadow and can still be finished, and the building steps are tasks.
-
-## 159. Campaign patch 1: the creek
-
-[The creek](story-campaign.md#①-the-creek), with plain text: its deck, start, two beats and goals. A new rules number only if one is needed, for the campaign's places alone.
-
-**Done when** the careful bot finishes 48 of 48 deals or the pull request says why not, planting alone does not finish it, and older games play back the same.
 
 ## 161. Campaign patch 2: the dry creek
 
