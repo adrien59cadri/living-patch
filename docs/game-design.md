@@ -21,9 +21,10 @@ Use the [simulation guide](simulation.md) to follow a turn, inspect a loss or re
 
 | Choice | Who brings animals | Time and progress |
 |---|---|---|
-| Today's patch | The player | A 16-turn puzzle, a wish, points and up to three stars. Practice stays separate. |
-| Single patch (Long) | The player | One continuing game per place. Chapters open more work. No world projects or contributions. |
-| World (Let them come) | The patch attracts them | Each place has a continuing game. Connections, shared work and learning belong to the map. |
+| Campaign | To come | A story told through the land, one place at a time. |
+| Skirmish: Today's patch and Practice | The player | A 16-turn puzzle, a wish, points and up to three stars. Practice stays separate. |
+| Skirmish: Long | The player | One continuing game per place. Chapters open more work. No world projects or contributions. |
+| Archive: world map (Let them come) | The patch attracts them | The old world map remains playable but is no longer developed. Each place has a continuing game. Connections, shared work and learning belong to the map. |
 
 The first world patch sets the difficulty until the world restarts. Restarting a patch, a map or the whole world has a different scope. Keep achievements separate so a player can start over without losing their record. Settings has its own reset for achievements.
 

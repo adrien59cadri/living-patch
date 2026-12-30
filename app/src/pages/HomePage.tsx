@@ -98,7 +98,7 @@ export default function HomePage() {
           <ul className="mt-3 divide-y divide-stone-200">
             {(long || isNew) && <Row to={TODAY} name="Today's patch">{DAY_WORDS[day]}</Row>}
             {!long && <Row to="/play/long" name="Long game">One place, for as long as you like</Row>}
-            <Row to={WORLD} name="Your world">{decks.length} connected places, where animals come by themselves</Row>
+            <Row to={WORLD} name="Archive">{decks.length} connected places on the old world map</Row>
             <Row to="/play/how" name="How to play">The rules, and what to do when things go wrong</Row>
           </ul>
         </section>
