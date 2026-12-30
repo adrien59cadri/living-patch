@@ -108,7 +108,7 @@ The player's idea. An invented Pennypack watershed field after its last crop: a 
 
 **What we have read**
 - After ploughing stops, plants come back slowly. In Minnesota, 91 years later, fields "still had only three quarters of the plant diversity and half of the plant productivity" of land never ploughed. The authors call for active help [K150]
-- Soil recovers steadily. In Midwest fields sown with perennial grass, carbon rose at a constant rate for 40 years, and would match unploughed prairie after 55 to 75 [K151]
+- In Midwest fields sown with perennial grass, carbon in the top 10 cm rose across a 40-year sequence; the projected 55 to 75 years to match unploughed prairie is not a measured recovery time [K151]
 - **Buckwheat** as a cover crop will "shade out and outcompete" what grows there. Sown meadow plants spend the first year on roots, need mowing against weeds, and stand by the third year. Or simply stop mowing: goldenrod, asters and milkweed "will come in on their own" [K152]
 - In ten New Jersey fields the share of plants from elsewhere fell only after 20 years or more, and vines and shrubs among them were moving into the shade [K153]
 
@@ -125,17 +125,17 @@ The player's idea. An invented Pennypack watershed field after its last crop: a 
 
 **Soil** is one bar with three states (worn out, mending, alive), in the box with water. Poor soil means less room for each kind, and more for weeds. No source gives a rate in turns.
 
-**Where soil counts** (decided by the player): in every place that people have changed and that needs to be brought back, not only the farm field. Wild places do not show it. How each starts is the player's proposal, to check against sources:
+**Where soil counts** (decided by the player): in every place that people have changed and that needs to be brought back, not only the farm field. Wild places do not show it. The starting states below are proposals, not measured soil-health categories. Carbon, nutrients and soil organisms are different measures; none alone establishes a game's bar.
 
-| Start | Soil |
-|---|---|
-| Former woodland | Alive: much humus |
-| Land full of native plants | Alive or mending |
-| Land with only invasive plants | A little worse than the same land with natives |
-| Backyard, turf | Worn out |
-| Farm field | Worn out |
+| Start | Proposed soil | What was found |
+|---|---|---|
+| Former woodland | Alive: much humus | Not established for a cleared site. Across northeastern studies, conversion to agriculture or development was associated with lower soil carbon, while forest harvest alone was not [K274]. Maryland regrown forests still showed effects of past agriculture and grazing [K275] |
+| Land full of native plants | Alive or mending | Midwest native prairie had more organic carbon in the upper 50 cm than long-cultivated land [K276]. A general soil state for all native vegetation was not found |
+| Land with only invasive plants | A little worse than the same land with natives | Not established as a general ranking. Stiltgrass-invaded plots had less particulate organic carbon in one comparison [K278]; across 94 studies, a synthesis found higher average soil ammonium and nitrate in invaded ecosystems [K279]. Neither makes every invader's soil simply worse or better |
+| Backyard, turf | Worn out | In 12 New England clusters, yard soil carbon was lower than adjacent mown fields and second-growth forests; management and history varied [K277]. This does not establish that every lawn is worn out or compacted |
+| Farm field | Worn out | Northeast forest-to-agriculture comparisons found lower soil carbon [K274]; Midwest former fields under perennial grass accumulated carbon [K151]. Soil health and recovery vary by site and management, not just the label |
 
-**Turf** is a scenario of its own: a lawn or playing field, packed hard, mown short, one or two kinds of grass. What to weigh: mow less, dig up, or sow into it.
+**Turf** is a proposed scenario of its own: a short-mown lawn or playing field, perhaps compacted. What to weigh: mow less, dig up, or sow into it. A local soil or compaction measurement for the proposed site was not found.
 
 **Missing**: buckwheat, oats, ragweed, foxtail and earthworms are not in the Pennsylvania guide. Small and others' first-year New Jersey study is now available [K156]; see the [farm-field sheet](sheets/pennsylvania.md#worn-out-farm-field) for the plants and the limits of applying them locally. Worms need care: many in the north are not native.
 
