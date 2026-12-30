@@ -62,7 +62,7 @@ function run(board: Board, way: Way, mowings: number, closeAfter: number) {
       if (way !== 'no fence or hunt' && !oneHunt && state.herd >= 5 && canDo(board, state, { type: 'cull' })) {
         act({ type: 'cull' }); oneHunt = true; continue;
       }
-      const unfenced = way !== 'no fence or hunt' && slots.find(s => s.tree && canDo(board, state, { type: 'fence', id: s.tree }));
+      const unfenced = way === 'no fence or hunt' ? undefined : slots.find(s => s.tree && canDo(board, state, { type: 'fence', id: s.tree }));
       if (unfenced?.tree) { act({ type: 'fence', id: unfenced.tree }); fenced++; continue; }
       const open = slots.find(s => s.progress === 4 && !s.tree);
       const tree = way !== 'mow only' && open && state.row.find(id => TREES.includes(id) && canDo(board, state, { type: 'add', id }));
