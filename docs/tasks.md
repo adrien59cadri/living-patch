@@ -28,24 +28,20 @@ The reviewer sets the priority. When a map is finished, the tasks of the next on
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
 | 131 | [Build the worn-out field](#131-build-the-worn-out-field) | Data, then game | Medium | 1 | Open |
-| 132 | [What is finished on each map](#132-what-is-finished-on-each-map) | App | Small | 1 | Open |
 | 82 | [The Meadow grows into a wood](#82-the-meadow-grows-into-a-wood) | Game | Large | 2 | Open |
 | 83 | [Species that move to a neighbor, with a limit](#83-species-that-move-to-a-neighbor-with-a-limit) | Script, then game | Medium | 2 | After 82 |
 | 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | 2 | Open |
-| 128 | [Build places that need a neighbor](#128-build-places-that-need-a-neighbor) | Game | Medium | 2 | Open |
+| 145 | [The fish way to Tinicum](#145-the-fish-way-to-tinicum) | Rules, then game | Small | 2 | Open |
+| 128 | [Build places that need a neighbor](#128-build-places-that-need-a-neighbor) | Game | Medium | 2 | After 145 |
 | 142 | [Soil that recovers](#142-soil-that-recovers) | Script, then rules | Medium | 2 | After 131 |
-| 141 | [Place sheets: Neshaminy and Silver Lake](#141-place-sheets-neshaminy-and-silver-lake) | Research | Medium | 2 | Open |
 | 109 | [One waterfront for the Delaware](#109-one-waterfront-for-the-delaware) | Research | Small | 2 | Open |
-| 53 | [Fish passages where they make sense](#53-fish-passages-where-they-make-sense) | Design, data | Medium | 2 | Open |
-| 111 | [The mouth of the Élorn](#111-the-mouth-of-the-élorn) | Research | Small | 2 | Open |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Open |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
 | 62 | [Smaller screens](#62-smaller-screens) | Repo | Small | 2 | Open |
-| 124 | [Smaller screens: Settings](#124-smaller-screens-settings) | Repo | Small | 2 | Open |
 | 125 | [Smaller screens: Map](#125-smaller-screens-map) | Repo | Small | 2 | Open |
 | 126 | [Smaller screens: Game](#126-smaller-screens-game) | Repo | Small | 2 | Open |
 | 61 | [Tidy the documents](#61-tidy-the-documents) | Docs | Small | 2 | Open |
-| 133 | [River maps for France and the coast](#133-river-maps-for-france-and-the-coast) | App | Medium | 2 | After 132 |
+| 133 | [River maps for France and the coast](#133-river-maps-for-france-and-the-coast) | App | Medium | 2 | Open |
 | 138 | [Show the tree by chapter](#138-show-the-tree-by-chapter) | App | Small | 2 | Open |
 | 139 | [Known, accessible, paid](#139-known-accessible-paid) | Rules | Medium | 2 | Open |
 | 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 2 | After 88 |
@@ -53,8 +49,8 @@ The reviewer sets the priority. When a map is finished, the tasks of the next on
 | 66 | [Place sheets: the salmon river](#66-place-sheets-the-salmon-river) | Research | Medium | 3 | Open |
 | 118 | [Place sheets: one UK map](#118-place-sheets-one-uk-map) | Research | Medium | 3 | Open |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | 3 | Later |
-| 75 | [Build the Mountain brook](#75-build-the-mountain-brook) | Data, then game | Large | 3 | After 53 |
-| 78 | [Gravel beds for spawning fish](#78-gravel-beds-for-spawning-fish) | Research, trial | Medium | 3 | After 53 |
+| 75 | [Build the Mountain brook](#75-build-the-mountain-brook) | Data, then game | Large | 3 | Open |
+| 78 | [Gravel beds for spawning fish](#78-gravel-beds-for-spawning-fish) | Research, trial | Medium | 3 | Open |
 | 84 | [Sources for kinds of wood](#84-sources-for-kinds-of-wood) | Research | Small | 3 | Open |
 | 119 | [Sources for how soil starts](#119-sources-for-how-soil-starts) | Research | Small | 3 | Open |
 | 120 | [From turf to meadow](#120-from-turf-to-meadow) | Research | Small | 3 | Open |
@@ -102,30 +98,6 @@ A task that turns out to need a change to the rules of the game or a new `LONG_R
 - **Late in a game, a summary first?** #210 recommends an optional summary when no cards are left. The player has not decided yet, so nobody builds it
 - **Water belongs to every patch** and to every turn. The rules are in since number 23, the picture since #199
 
-## 53. Fish passages where they make sense
-
-The player asked why a fish would climb a ladder to the Backyard wood. Nothing would, so new games no longer offer it. The rest of the idea needs the same check. **A plan first**, in the pull request.
-
-**The player's rules**
-1. A ladder is only for a dam that stays and is too high to pass. A natural stream needs none, as salmon climb it by themselves
-2. Beaver dams need no ladder
-3. Fish go only where the water is deep enough for them. Salmon do not go up a creek that is too shallow
-4. A place offers only the barriers that are really there
-
-**What we have read**
-- In a creek of the Klamath basin, 91% of young coho salmon and 54% of young steelhead moved below small dams like a beaver's were found above them within 21 days ([2022 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC9129030/), abstract). It was one place, at low water
-- Dams stop fish, and so do pipes under roads that are "too small or steep" or hang too high ([NOAA](https://www.fisheries.noaa.gov/insight/barriers-fish-migration))
-- **Our stream to Tinicum runs the wrong way.** Three dams on Darby Creek came out. That joined 2.6 miles of upper stream to the lower 9.7 miles, which link to the Delaware ([NOAA](https://response.restoration.noaa.gov/node/1216)). The tidal part at the refuge is on the lower side, so the dams kept fish out of the creek above, not out of the marsh
-- We found no checked number for how deep a creek a salmon needs. Look for one before a salmon place is built
-
-**What to plan**
-- Turn the stream around: which place lies above the barrier, and gains fish? Check whether Pennypack Creek had such dams
-- What a path must say: the barrier, how high it is, which side is upstream, how deep the stream is, and which fish travel that far
-- When a ladder is offered, and which fish can use it, each with a source
-- How saved games keep what they opened. `once_opened` on a path already does this for the wood
-
-**Done when** the plan has a source for each barrier and fish, and no code has changed.
-
 ## 54. Effort that can't be hoarded
 
 The player saves for a big job, and once it is paid for plays "a ton of cards" in one turn. Work can't be stored for later either. **Wait for the player's yes before building.**
@@ -169,7 +141,7 @@ The player finished all five places and was "pretty much forced on the order", w
 **Ideas to weigh.** The player has ruled out one work budget shared by all places.
 1. **One gift per finished chapter**: seed, a shared nursery, a corridor or an open stream, to one neighbor. The others wait for the next chapter. So the order and the aim matter
 2. **Places change while they wait** (The reviewer would drop this one, as it goes against one start for each place), one step for each place finished elsewhere, shown on the map in advance: the field grows shrubs, reed spreads in the marsh, the dam wears. A later start is different, not simply worse: a thicket has birds that a meadow lacks. Fit this with [one place, one starting point](world-plan.md)
-3. **Upstream or downstream first**: what is done above changes the water and mud below, for good or bad. Needs [task 53](#53-fish-passages-where-they-make-sense)
+3. **Upstream or downstream first**: what is done above changes the water and mud below, for good or bad. Needs [task 53](knowledge/fish-passage.md)
 4. **Goals that pull apart** for the whole map: most species, fewest turns, or one traveler that reaches every place
 
 The reviewer suggests 1 first, with more places than one needs to finish. See [maps](maps.md).
@@ -208,10 +180,6 @@ The reviewer suggests 1 first, with more places than one needs to finish. See [m
 
 **Done when** no function in the file is over 120 lines, unit and browser tests pass unchanged, and pictures at 360 px before and after are the same.
 
-## 124. Smaller screens: Settings
-
-Build one component for each section of `SettingsPage.tsx`. Rules and "done when" as in [task 62](#62-smaller-screens).
-
 ## 125. Smaller screens: Map
 
 Build the map, the place details and the new game of `MapPage.tsx` apart. Rules and "done when" as in [task 62](#62-smaller-screens).
@@ -225,7 +193,7 @@ Build the parts of `Game.tsx` apart. Rules and "done when" as in [task 62](#62-s
 **Goal.** Sheets for five reaches of the [Klamath](knowledge/salmon-river.md), in `docs/sheets/salmon-river.md`.
 
 **Do**
-- Klamath: each reach with its barrier, its depth and its water, following the player's rules for fish ladders in [task 53](#53-fish-passages-where-they-make-sense). Is the kelp at the sea part of the same story?
+- Klamath: each reach with its barrier, its depth and its water, following the player's rules for fish ladders in [task 53](knowledge/fish-passage.md). Is the kelp at the sea part of the same story?
 - Collect what the Tribes say themselves, and list what needs their review
 
 **Then** put each place on its map in the app with its status ([how](maps.md#place-sheet)).
@@ -333,7 +301,7 @@ So few species stand out, and they are the right ones. Only about a third of the
 
 **Build**
 - The guide first: steeplebush and other species that the sheet lacks, each with a source, then the links between species. No link without a source
-- A deck with one land and one start, as the [world plan](world-plan.md) says, with the rules that exist. The fish passage follows [task 53](#53-fish-passages-where-they-make-sense)
+- A deck with one land and one start, as the [world plan](world-plan.md) says, with the rules that exist. The fish passage follows [task 53](knowledge/fish-passage.md)
 - Its links on the map: water toward the Delaware, and no fish journey that nobody recorded
 - Play 12 seeds in the simulation with two ways to begin, shade first and fish first, and put the results in the pull request
 
@@ -354,7 +322,7 @@ So few species stand out, and they are the right ones. Only about a third of the
 
 **Deliver** in the pull request the sources and a short section in `docs/river-ideas.md`: the numbers, the price, what covers the gravel again, and a yes or no. Only documents go to `main`.
 
-**Watch out**: follow [task 53](#53-fish-passages-where-they-make-sense) on where fish can go. If the gravel helps as much under mud, the answer is no.
+**Watch out**: follow [task 53](knowledge/fish-passage.md) on where fish can go. If the gravel helps as much under mud, the answer is no.
 
 **Done when** the four cases are measured, each claim about real rivers has a source that was read, and the player has one question to answer with a recommendation.
 
@@ -421,7 +389,7 @@ Find a real lawn or playing field near Philadelphia that was changed, with the w
 
 ## 128. Build places that need a neighbor
 
-Build what the [trial](simulation-audit.md#places-that-need-a-neighbor) supports, for new games on the map: Tinicum Marsh first, which stops after chapter 3 until the old mill dams are open. Lower Pennypack waits for eels only once its mouth is out of development. What arrives is a move in the saved game, so that it replays the same. The game says once what is missing, and the box on the map keeps it.
+Build what the [trial](simulation-audit.md#places-that-need-a-neighbor) supports, for new games on the map: Tinicum Marsh first, which stops after chapter 3 until the old mill dams on Darby Creek are open ([task 145](#145-the-fish-way-to-tinicum) moves them there). Lower Pennypack waits for eels only once its mouth is out of development. What arrives is a move in the saved game, so that it replays the same. The game says once what is missing, and the box on the map keeps it.
 
 **Done when** a test proves that every order of play can finish the map, and single patches and old games never wait.
 
@@ -505,13 +473,7 @@ From tasks 98 and 122, propose the smallest rule that makes a real choice betwee
 
 ## 109. One waterfront for the Delaware
 
-For the [draft](maps.md#the-delaware-at-philadelphia), after [task 141](#141-place-sheets-neshaminy-and-silver-lake): Cramer Hill, Washington Avenue Pier and the mouth of the Pennypack ask nearly the same thing. Which one asks it best? Name what the others could ask instead, or drop them.
-
-Found nothing after an honest look? Write "not found" with where you looked. That finishes the task.
-
-## 111. The mouth of the Élorn
-
-For the [draft](maps.md#élorn-and-the-bay-of-brest): one real choice at the estuary, such as eelgrass, mooring or salt marsh, with a result from this bay or one like it.
+For the [draft](maps.md#the-delaware-at-philadelphia), after [task 141](sheets/pennsylvania.md#upper-neshaminy): Cramer Hill, Washington Avenue Pier and the mouth of the Pennypack ask nearly the same thing. Which one asks it best? Name what the others could ask instead, or drop them.
 
 Found nothing after an honest look? Write "not found" with where you looked. That finishes the task.
 
@@ -577,12 +539,6 @@ Build the three starts and goals that passed in the [measurement](simulation-aud
 
 **With the rules of today.** Soil that recovers is [task 142](#142-soil-that-recovers). The field stays in development until then, and need not be harder than the Meadow yet.
 
-## 132. What is finished on each map
-
-**Goal.** Step 2 of [the plan](campaign-map.md#delivery-smallest-first): each river map shows how many of its places are finished, its two places to begin with, and which map comes next. It is read from the saved games. **Nothing is locked.**
-
-**Done when** a save from before shows the right counts, a phone shows it without scrolling sideways, and all checks pass.
-
 ## 133. River maps for France and the coast
 
 **Goal.** Step 3 of [the plan](campaign-map.md#delivery-smallest-first): the same maps for the Élorn, the other French rivers and New York Harbor, with their future places. English and French names.
@@ -622,19 +578,6 @@ From the player: volunteers can rise one level in each chapter, and **each level
 
 **Done when** the trial names the jobs that passed, and new games use them.
 
-## 141. Place sheets: Neshaminy and Silver Lake
-
-**Goal.** From the player, who knows the area: places along the Delaware near Pennypack Creek, for the next map. One [sheet](maps.md#place-sheet) each, on the [Pennsylvania page](sheets/pennsylvania.md), for the candidates in the [draft](maps.md#the-delaware-at-philadelphia).
-
-1. **Upper Neshaminy** at Tyler State Park: has the Spring Garden dam come out, what was measured before and after, and which other barriers stay below it?
-2. **Neshaminy mouth**, the tidal marsh in Neshaminy State Park: what does it ask that Tinicum does not?
-3. **Silver Lake and Delhaas Woods** in Bristol: what threatens this wet wood, and what is done about it? Which creek runs through to the Delaware? The player also named "Middle Creek" here: find out which creek that is
-4. **Bristol Marsh** only if it asks something new
-
-Then say which of them, with Tinicum and the mussel river, make the best map of four to six places, and what water or animal joins them.
-
-**Done when** each has a sheet with a verdict. "Not found" with where you looked is fine.
-
 ## 142. Soil that recovers
 
 **Goal.** Soil as a second thing to bring back, first in the [worn-out field](#131-build-the-worn-out-field). The player decided how it looks: one bar with three states, worn out, mending and alive, in the box with water ([plan](land-plan.md#5-bare-ground-the-worn-out-farm-field)).
@@ -651,3 +594,13 @@ Then say which of them, with Tinicum and the mussel river, make the best map of 
 **Goal.** [What restoration teams can do](knowledge/restoration-work.md) still lacks a third way to hold a bank, to remove weeds and to let fish pass, and most local prices, permits and upkeep. Look for these, first near Philadelphia. Write "not found" where nothing turns up, and invent no step of the [learning tree](learning-tree.md) meanwhile.
 
 **Done when** each of the three jobs has a third sourced way, or the page says where was looked.
+
+## 145. The fish way to Tinicum
+
+Opening a dam on Pennypack Creek sends fish to Tinicum in the game. In reality these are two creeks, each with its own mouth on the Delaware ([plan](knowledge/fish-passage.md)).
+
+- New games no longer offer that fish way. The birds' way stays
+- In its place: the old mill dams on Darby Creek, above the marsh. Say what taking them out does for the creek above, and what it does for the marsh only if a source says so
+- Behind a new rules version. Games and map codes that opened the old way keep it
+
+**Done when** old games and codes play back the same, and every order of play can still finish the map.

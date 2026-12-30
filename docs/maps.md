@@ -338,7 +338,7 @@ No invented place is needed to fill this draft: the marsh, river reach and delta
 One river from the sea to its springs. See [the Klamath research](knowledge/salmon-river.md), with five reaches, and [rivers](river-ideas.md).
 
 - **The choice**: open the next reach upstream, or make the open ones better, so that the young survive the trip back
-- **A ladder is only for a dam that stays**, and salmon need water that is deep enough ([task 53](tasks.md#53-fish-passages-where-they-make-sense))
+- **A ladder is only for a dam that stays**, and salmon need water that is deep enough ([task 53](knowledge/fish-passage.md))
 - **At the sea**: a kelp forest with otters and urchins, where the effect is not a sure thing
 - The Tribes lead this work. Their review comes before any public story
 
