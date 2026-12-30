@@ -119,6 +119,9 @@ export interface Board {
   animalsCome?: boolean;
   /** Only a story campaign patch restricts its work to this list. */
   campaignTools?: Deck['campaign_tools'];
+  /** Knowledge this story-campaign game began with, fixed for replay. */
+  campaignKnownAtStart?: CampaignWork[];
+  campaignId?: string;
   /** The setbacks of a long game, in turn */
   setbacks?: Setback[];
   /** Room for fewer than usual of a species. Only the guided game uses it */
