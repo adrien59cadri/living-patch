@@ -53,7 +53,7 @@ From the [audit](simulation-audit.md), in the suggested order.
 | **P4 · Explanations** | Small | The debug log says which need was lost ([how](simulation.md#reproduce-a-report)). Left: test whether the order of feeding should matter |
 | **P6 · Balance** | Medium | [Measured](simulation-audit.md#is-there-one-best-way-to-play-rules-24-december-2026): volunteers are a real choice, and effort piles up late. Left: limited room for plants, and a use for spare effort ([task 54](tasks.md#54-effort-that-cant-be-hoarded), [great works](late-game.md)) |
 | **P5 · Ecological depth** | Large | Shared food, cycles of predator and prey, slow recovery, [seasons](archive/seasons-plan.md). One at a time, each with a scenario that shows the difference |
-| **P8 · Connected landscapes** | Large | Effects downstream, refuges and return through corridors ([task 89](tasks.md#89-places-that-need-a-neighbor), [task 83](tasks.md#83-species-that-move-to-a-neighbor-with-a-limit)). A change in one patch can be traced to an action in another |
+| **P8 · Connected landscapes** | Large | Effects downstream, refuges and return through corridors ([task 89](simulation-audit.md#places-that-need-a-neighbor), [task 83](tasks.md#83-species-that-move-to-a-neighbor-with-a-limit)). A change in one patch can be traced to an action in another |
 
 Before P5 and P6, agree on targets for new deals. Existing saves keep their rules, moves and results.
 

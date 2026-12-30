@@ -62,15 +62,14 @@ function playYear(option: number, name: string): { turns: number[]; save: Campai
 beforeEach(() => localStorage.clear());
 
 describe('the first year of the campaign', () => {
-  it('can be played to its end, whatever is chosen', () => {
-    for (const option of [0, 1]) {
-      const years = ['a', 'b', 'c', 'd', 'e'].map(name => playYear(option, name));
-      const done = years.filter(y => y.turns.length === campaign.steps.length);
-      expect(done.length, `choices ${option}: ${JSON.stringify(years.map(y => y.turns))}`).toBeGreaterThanOrEqual(3);
-      for (const { turns, save } of done) {
-        expect(stepOf(campaign, save)).toBeUndefined();
-        expect(turns.reduce((a, b) => a + b)).toBeGreaterThan(60);
-      }
+  // One test for each choice: together they can take longer than the time limit on a slow machine
+  it.each([0, 1])('can be played to its end with choice %i', option => {
+    const years = ['a', 'b', 'c', 'd', 'e'].map(name => playYear(option, name));
+    const done = years.filter(y => y.turns.length === campaign.steps.length);
+    expect(done.length, `choices ${option}: ${JSON.stringify(years.map(y => y.turns))}`).toBeGreaterThanOrEqual(3);
+    for (const { turns, save } of done) {
+      expect(stepOf(campaign, save)).toBeUndefined();
+      expect(turns.reduce((a, b) => a + b)).toBeGreaterThan(60);
     }
   });
 

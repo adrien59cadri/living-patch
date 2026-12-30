@@ -191,7 +191,7 @@ From the player: places should differ in **how you fix them**, even where the la
 | Lower Pennypack | Planting days: many hands, but seldom | A steady group every turn |
 | Tinicum Marsh | Refuge staff with boats, in dry turns only | Planting days |
 
-**Some places wait for another.** A place may stop at chapter 2 or 3 until life or help arrives from elsewhere, for example over a corridor. You leave, make progress next door, open the way back, and go on. [Task 89](tasks.md#89-places-that-need-a-neighbor) tries it first. Its rules:
+**Some places wait for another.** A place may stop at chapter 2 or 3 until life or help arrives from elsewhere, for example over a corridor. You leave, make progress next door, open the way back, and go on. [Task 89](simulation-audit.md#places-that-need-a-neighbor) tries it first. Its rules:
 - Two places never wait for each other, and there is always one that can go on
 - What is missing must be real: a fish that has to swim up, a bird that has to find the place, plants from a nursery
 - **Told once**, at the moment you get stuck: what is missing, not where to find it. The box on the map keeps that sentence, so nobody is lost after a break
@@ -227,5 +227,5 @@ Not settled: how time runs in several places at once, and how a saved game of on
 1. **Fewer near copies. Answered: yes.** The broken dam and the overgrown field are no places of their own. They stay in single patches
 2. **Two places along the Pennypack. Answered: yes**, named for where they lie on the creek: Upper and Lower Pennypack
 3. **All neighbors help together. Answered: yes**, with one limit of 12 species and no question
-4. **A place is finished after chapter 4. Answered: yes, for now.** Volunteers may still be part of it. Later, finished could mean that the place needs nobody ([task 91](tasks.md#91-finished-when-it-needs-nobody))
+4. **A place is finished after chapter 4. Answered: yes, for now.** Volunteers may still be part of it. Later, finished could mean that the place needs nobody ([task 91](tasks.md#91-native-plants-smother-the-weeds))
 5. **Where to begin. Answered:** always a choice of two, first the Beaver pond or a wood. The wood is the Backyard wood, as it is built, and differs most from the pond: 19% shared life
