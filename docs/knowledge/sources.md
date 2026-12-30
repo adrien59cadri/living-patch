@@ -232,6 +232,7 @@ Grades are explained in the [README](README.md). **Read** says what we based it 
 | K253 | Haro and Castro-Santos 2012, [American shad passage](https://pubs.usgs.gov/publication/70043561) | Review of upstream fishways and downstream passage | C | Abstract |
 | K254 | Pollock and others 2022, [juvenile salmonids at beaver-dam analogues](https://pmc.ncbi.nlm.nih.gov/articles/PMC9129030/) | Displacement and non-displacement trials at a Klamath tributary | B | Abstract |
 | K255 | NOAA Fisheries, [salmonid passage guidance](https://www.fisheries.noaa.gov/s3//2023-02/guidelines-salmonid-passage-or-wa-id.pdf) | Pacific Northwest crossing design criteria, not natural-stream minimum depths | C | PDF p. 30 |
+| K244 | Parc naturel régional d'Armorique, [salt-marsh action sheet](https://www.pnr-armorique.fr/wp-content/uploads/2026/05/FICHE-ACTION-spartine.pdf) | Park account of cordgrass management, including Plougastel and 2021–2025 totals; no controlled comparison or native recovery measurement | C | Full PDF, pp. 1–2 |
 
 Wetland ratings of plants (`wetland_rating`) are the National Wetland Plant List's for the Eastern Mountains and Piedmont, read from [USDA PLANTS](https://plants.usda.gov/) in December 2026. 11 plants of the Eastern Pennsylvania guide have none.
 
