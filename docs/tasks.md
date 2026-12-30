@@ -329,6 +329,8 @@ So few species stand out, and they are the right ones. Only about a third of the
 
 From the player: a meadow that is not mowed grows into a thicket on its own, until it is crowded with native meadow plants. In a thicket, the thicket kills the plants that make the meadow, and as the plants go, the other species go on their own.
 
+A thicket in a meadow is dealt with by mowing, and cutting is the same thing. Pulling it out is another way, but not one that can be managed at the size of a meadow, so add no pulling of thicket.
+
 So no animal is removed by rule. Only meadow plants die, a few at a time, with a warning, and the food web does the rest. Today they all stay for 4 turns and go at once in young woods.
 
 **First a trial, no game changes**, with 24 Meadow deals. Start with one kind of plant dying each turn in a thicket, and compare two. Try the player who mows, one who mows two turns too late, and one who stops. Say which plants go next turn; mowing back stops it. Also try how many native meadow plants count as crowded, so that no thicket grows. Look for a source for that; without one, it is a game choice. Say how this fits the steps of `WOOD_RULES`, which are slower.
