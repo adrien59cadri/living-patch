@@ -16,9 +16,9 @@ Self-contained work that any agent or person can take. The shared rules are in [
 4. Bring in changes from `main`, fix conflicts and failing checks, and say what you checked and what remains to decide. Once `npm run check` passes on the laptop, mark the pull request ready and continue. Do not wait for GitHub's checks, a review or a merge. The reviewer reports a failure in a note and solves conflicts between tasks.
 
 **Working without the player.** **The laptop** does the tasks. **The reviewer** plans, answers and merges, and is the only one the player talks to. So never wait for an answer in a chat box.
-1. **A question** goes under "Question for the reviewer" in the pull request, with your recommendation. If the choice is easy to undo, follow your recommendation and go on. If not, leave the pull request a draft and take the next task
+1. **A question** goes to the reviewer, never to the player. Write it as a comment on the pull request that starts with "**For the reviewer**", with your recommendation. No pull request yet? Open the draft first. If the choice is easy to undo, follow your recommendation and go on. If not, leave the pull request a draft and take the next task
 2. **The reviewer answers** in a comment on a pull request that starts with "**For the laptop**". `npm run notes` shows the new ones. Run it before each task and after each pull request
-3. **Nothing left to take?** Run `npm run notes -- --wait 50`, which looks every three minutes and ends as soon as there is a note. Then pull `main` and look at the table again. Stop after four waits without a note
+3. **Nothing left to take?** Run `npm run notes -- --wait 15`, which looks every three minutes and ends as soon as there is a note. Then pull `main` and look at the table again. Go on like this for up to 8 hours without new work
 4. **Small steps.** One small task, one pull request. If it turns out larger, hand in the part that is done and list the rest under "Left over". The reviewer makes that a task
 5. **One task ends, the next begins.** After marking a pull request ready, take the next task in the same session, without a summary for the player or a question whether to go on
 6. **Stuck on one part?** Name the gap in the pull request, mark it ready if the rest holds, and go on. The reviewer decides about the gap
