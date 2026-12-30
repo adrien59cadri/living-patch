@@ -60,7 +60,7 @@ export default function HowToPlayPage() {
       </div>
 
       <section aria-label="Game modes" className="space-y-2 rounded-lg border border-stone-200 bg-white p-4">
-        <p><Link to="/play/story-map" className="font-semibold text-emerald-700 underline">Campaign</Link> is a story told through the land, one place at a time. Its first patches are still being built.</p>
+        <p><Link to="/play/story-map" className="font-semibold text-emerald-700 underline">Campaign</Link> is a story told through the land, one place at a time. Its first creek is playable; the next patch is still being built.</p>
         <p><Link to="/play" className="font-semibold text-emerald-700 underline">Skirmish</Link> is played for its own sake: Today's patch, Practice and the Long game.</p>
         <p>The <Link to="/play/world" className="font-semibold text-emerald-700 underline">Archive</Link> is the old world map, where patches help each other. It can still be played, but is no longer developed.</p>
       </section>
