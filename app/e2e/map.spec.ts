@@ -92,6 +92,9 @@ test('the backyard wood opens to the light', async ({ page }) => {
 test('an opened stream shows on the map, and its fish wait next door where animals come by themselves', async ({ page }) => {
   await page.addInitScript(ALL_PLACES);
   await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
+  await page.addInitScript(() => localStorage.setItem('living-patch-game-long-v1', JSON.stringify({
+    'pennypack/wild': { game: { seed: 'long-abcde', rules: 25, moves: [{ type: 'end' }] } },
+  })));
   await page.goto('/#/play/world/northeast_pa');
   const sign = page.getByRole('button', { name: /^What can cross between .*Tinicum/ });
   await expect(sign).toHaveAccessibleName(/stream blocked/);
@@ -100,7 +103,7 @@ test('an opened stream shows on the map, and its fish wait next door where anima
   await expect(page.getByText(/Or build an eel ladder for 10/)).toBeVisible();
   await page.evaluate(() => localStorage.setItem('living-patch-game-world-v1', '{"freshStart":true,"ladders":["tinicum"]}'));
   await page.reload();
-  await expect(page.getByText('Rivers reconnected: 0 of 1, and 1 with a ladder')).toBeVisible();
+  await expect(page.getByText('Rivers reconnected: 0 of 2, and 1 with a ladder')).toBeVisible();
   await expect(sign).toHaveAccessibleName(/stream blocked/);
   await sign.click();
   await expect(page.getByText(/You built an eel ladder/)).toBeVisible();
@@ -111,12 +114,31 @@ test('an opened stream shows on the map, and its fish wait next door where anima
   });
   await page.reload();
   await expect(sign).not.toHaveAccessibleName(/stream blocked/);
-  await expect(page.getByText('Every river runs free')).toBeVisible();
+  await expect(page.getByText('Rivers reconnected: 1 of 2')).toBeVisible();
   await expect(page.locator('[data-river="blocked"]')).toHaveCount(0);
   await page.goto('/#/play/world/northeast_pa/tinicum');
   const nearby = page.getByRole('region', { name: 'Nearby' });
   await expect(nearby.getByRole('button', { name: /American Eel/ })).toBeVisible();
   await expect(nearby.getByText('🐟 from the river')).toBeVisible();
+});
+
+test('new maps keep the birds and put the Darby dams at Tinicum', async ({ page }) => {
+  await page.addInitScript(ALL_PLACES);
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('/#/play/world/northeast_pa');
+  const sign = page.getByRole('button', { name: /^What can cross between .*Tinicum/ });
+  await expect(sign).not.toHaveAccessibleName(/stream blocked/);
+  await sign.click();
+  const between = page.getByRole('region', { name: 'Between Lower Pennypack and Tinicum Marsh' });
+  await expect(between).toContainText('birds');
+  await expect(between).not.toContainText('Old mill dams');
+  await page.goto('/#/play/world/northeast_pa?place=tinicum');
+  await page.reload();
+  const place = page.getByRole('region', { name: 'Tinicum Marsh', exact: true });
+  await expect(place).toContainText('Old Darby Creek mill dams');
+  await expect(place).toContainText('No change to fish in the marsh');
+  await expect(place.getByRole('link', { name: /Source/ })).toHaveAttribute('href', 'https://response.restoration.noaa.gov/node/1216');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
 });
 
 test('the map says what to learn first, and a corridor takes the road out of the way', async ({ page }) => {
@@ -125,7 +147,7 @@ test('the map says what to learn first, and a corridor takes the road out of the
   const tree = page.getByRole('region', { name: 'Tech tree' });
   await expect(tree.getByRole('button', { name: /: locked$/ })).toHaveCount(3);
   await tree.getByRole('button', { name: /^Open streams/ }).click();
-  await expect(tree.getByText(/Only from Lower Pennypack/)).toBeVisible();
+  await expect(tree.getByText(/From chapter 2 in Tinicum Marsh/)).toBeVisible();
   const sign = page.getByRole('button', { name: /^What can cross between Meadow and Lower Pennypack/ });
   await expect(sign).toHaveAccessibleName(/road in the way/);
   await sign.click();

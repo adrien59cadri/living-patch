@@ -6,6 +6,7 @@ import type { Board } from './board';
 import type { SettingId } from './settings';
 import { mapLand } from './mapPlaces';
 import { profiles } from './waterBudget';
+import { LONG_RULES } from './rules';
 
 /*
  * What makes a place special: something to do, or something about the land, that most places lack.
@@ -70,12 +71,12 @@ export const FEATURES: Feature[] = [
     } },
   { id: 'stream', icon: '🐟', name: { en: 'Blocked stream', fr: 'Cours d’eau barré' }, isAt: g => g.opens,
     about: {
-      en: 'From chapter 2 on you can open the way for fish to another place.',
-      fr: 'À partir du chapitre 2, vous pouvez ouvrir le passage des poissons vers un autre lieu.',
+      en: 'From chapter 2 on you can open a blocked stream.',
+      fr: 'À partir du chapitre 2, vous pouvez rouvrir un cours d’eau barré.',
     } },
 ];
 
-const opensOne = (opens: Deck['opens']) => !!opens?.some(o => !o.isRetired);
+const opensOne = (opens: Deck['opens']) => !!opens?.some(o => !o.isRetired && (!o.retiredFrom || o.retiredFrom > LONG_RULES));
 const herdAt = ({ starts, on_map, grazing }: Deck) => starts?.find(s => s.id === on_map?.start)?.herd ?? grazing?.start ?? 0;
 const featuresAt = (grounds: Ground[]) => FEATURES.filter(f => grounds.some(f.isAt));
 

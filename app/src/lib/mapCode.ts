@@ -48,14 +48,16 @@ export function inspectRegion(input: string, here: Deck[], data: Data) {
   if (!list(raw.places, available) || !raw.places.length) throw new Error('Unknown or missing places. Check the enabled packs.');
   const places: string[] = raw.places;
   const paths = data.paths.filter(p => p.between.every(id => places.includes(id)));
+  const localBarriers = here.filter(d => places.includes(d.id)).flatMap(d => (d.opens ?? []).filter(o => o.local).map(o => o.to));
   if (!list(raw.open, places) || !list(raw.played, places) || !list(raw.learned, Object.keys(LEARN_SHORT))
-    || !list(raw.opened, paths.flatMap(p => [p.opens, p.once_opened].flatMap(o => o ? [o.to] : [])))
+    || !list(raw.opened, [...localBarriers, ...paths.flatMap(p => [p.opens, p.once_opened].flatMap(o => o ? [o.to] : []))])
     || !list(raw.ladders, paths.flatMap(p => [p.opens?.ladder && p.opens, p.once_opened].flatMap(o => o ? [o.to] : [])))
     || !list(raw.corridors, paths.flatMap(p => p.road ? [corridorOf(p.between[0], p.between[1])] : []))
     || !(raw.level === null || LEVEL_IDS.includes(raw.level)) || !Array.isArray(raw.games) || raw.games.length > places.length) throw new Error(invalid);
   const { opened, ladders, corridors, played, learned, open, level } = raw;
   const save: RegionSave = { opened, ladders, corridors, played, learned, open, level, games: {} };
-  const names = (keys: string[]) => [...new Set(keys)].map(id => here.find(d => d.id === id)?.name ?? id).join(', ') || 'none';
+  const names = (keys: string[]) => [...new Set(keys)].map(id =>
+    here.find(d => d.id === id)?.name ?? here.flatMap(d => d.opens ?? []).find(o => o.local && o.to === id)?.what ?? id).join(', ') || 'none';
   const status = new Map<string, string>();
   const active = { opened: [...save.opened], ladders: [...save.ladders], corridors: [...save.corridors], played: [...save.played], learned: [...save.learned] };
   for (const word of raw.games) {
@@ -76,7 +78,8 @@ export function inspectRegion(input: string, here: Deck[], data: Data) {
     active.learned.push(...learnedIn(board, end));
     if (moves.length) active.played.push(id);
     for (const move of moves) {
-      if ((move.type === 'open' || move.type === 'ladder' || move.type === 'corridor') && !places.includes(move.id)) throw new Error(invalid);
+      if ((move.type === 'open' || move.type === 'ladder' || move.type === 'corridor') && !places.includes(move.id)
+        && !(move.type === 'open' && board.opens?.some(o => o.local && o.to === move.id))) throw new Error(invalid);
       if (move.type === 'open') active.opened.push(move.id);
       if (move.type === 'ladder') active.ladders.push(move.id);
       if (move.type === 'corridor') active.corridors.push(corridorOf(id, move.id));

@@ -194,6 +194,7 @@ export const worldPlaces = () => Object.entries(longGames()).flatMap(([id, entry
   id.endsWith('/wild') && playable(entry?.game?.rules) ? [placeOf(id)] : []);
 
 export interface MapScope { region: string; places: string[] }
+const belongsTo = (value: string, places: string[]) => value.split('|').some(id => places.includes(id));
 
 /** An omitted scope includes disabled packs. Standalone games and personal records survive both resets. */
 export function restartWorld(scope?: MapScope) {
@@ -213,8 +214,8 @@ export function restartWorld(scope?: MapScope) {
     [lessonsKey(scope.region)]: [],
     [openKey(scope.region)]: [],
     played: worldNow('played').filter(id => !includes(id)),
-    opened: worldNow('opened').filter(id => !includes(id)),
-    ladders: worldNow('ladders').filter(id => !includes(id)),
+    opened: worldNow('opened').filter(id => !id.split('|').some(includes)),
+    ladders: worldNow('ladders').filter(id => !id.split('|').some(includes)),
     corridors: worldNow('corridors').filter(pair => !pair.split('|').some(includes)),
   } : {});
 }
@@ -312,8 +313,8 @@ export const saveMode = (mode: Mode, place?: string, isPractice = false) =>
 export function mapHistory(scope: MapScope) {
   const here = (id: string) => scope.places.includes(id);
   return {
-    opened: worldNow('opened').filter(here),
-    ladders: worldNow('ladders').filter(here),
+    opened: worldNow('opened').filter(id => belongsTo(id, scope.places)),
+    ladders: worldNow('ladders').filter(id => belongsTo(id, scope.places)),
     corridors: worldNow('corridors').filter(pair => pair.split('|').every(here)),
     played: worldNow('played').filter(here),
     learned: readLearned(scope.region), open: readOpen(scope).filter(here), level: worldLevel(),

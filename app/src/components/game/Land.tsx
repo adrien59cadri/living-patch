@@ -402,11 +402,11 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, { opened
       tiles.push({
         key: `stream-${o.to}`,
         lesson: 'open_stream',
-        about: ['ladder', 'open'],
+        about: o.ladder ? ['ladder', 'open'] : ['open'],
         icon: '🐟',
         title: o.what,
-        text: `${many ? 'They keep' : 'It keeps'} fish out of ${o.name}`,
-        note: lock ?? (hasLadder ? `A few climb your ladder. Take ${many ? 'them' : 'it'} out, and all can pass` : `A few would climb a ladder. Take ${many ? 'them' : 'it'} out, and all can pass`),
+        text: o.local ? o.local.effect : `${many ? 'They keep' : 'It keeps'} fish out of ${o.name}`,
+        note: lock ?? (o.local ? 'The real dams were removed by 2013. They stand at the start of this game.' : hasLadder ? `A few climb your ladder. Take ${many ? 'them' : 'it'} out, and all can pass` : `A few would climb a ladder. Take ${many ? 'them' : 'it'} out, and all can pass`),
         actions: lock ? undefined : [
           ...(hasLadder || priceOf(board, state, { type: 'ladder', id: o.to }) === null ? [] : [{ label: 'Build a ladder', move: { type: 'ladder', id: o.to } as Move }]),
           { label: `Take ${many ? 'them' : 'it'} out`, move: { type: 'open', id: o.to } as Move },
