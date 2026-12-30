@@ -59,6 +59,12 @@ export default function HowToPlayPage() {
         <Link to="/play/today?guide=1" className={`${ACTION_STYLE} mt-2 inline-block px-3 py-1.5`}>Play the guided game</Link>
       </div>
 
+      <section aria-label="Game modes" className="space-y-2 rounded-lg border border-stone-200 bg-white p-4">
+        <p><Link to="/play/story-map" className="font-semibold text-emerald-700 underline">Campaign</Link> is a story told through the land, one place at a time. Its first creek is playable; the next patch is still being built.</p>
+        <p><Link to="/play" className="font-semibold text-emerald-700 underline">Skirmish</Link> is played for its own sake: Today's patch, Practice and the Long game.</p>
+        <p>The <Link to="/play/world" className="font-semibold text-emerald-700 underline">Archive</Link> is the old world map, where patches help each other. It can still be played, but is no longer developed.</p>
+      </section>
+
       <nav aria-label="On this page" className="flex flex-wrap gap-2">
         {PARTS.map(([id, title]) => (
           <button key={id} onClick={() => jump(id)} className="rounded-full border border-stone-300 bg-white px-3 py-1.5 text-stone-800 hover:bg-stone-50">{title}</button>
@@ -75,8 +81,9 @@ export default function HowToPlayPage() {
 
       <Part id="modes">
         <p>
-          <strong>Campaign</strong> is a story told through the land, one place at a time. Its first creek is playable; the next patch is still being built. <strong>Skirmish</strong> is played for its own sake: Today's patch, Practice and the Long game.
-          The <strong>Archive</strong> is the old world map, where patches help each other. It can still be played, but is no longer developed.
+          <Link to="/play/story-map" className="font-semibold text-emerald-700 underline">Campaign</Link> is a story told through the land, one place at a time. Its first creek is playable; the next patch is still being built.{' '}
+          <Link to="/play" className="font-semibold text-emerald-700 underline">Skirmish</Link> is played for its own sake: Today's patch, Practice and the Long game.
+          {' '}The <Link to="/play/world" className="font-semibold text-emerald-700 underline">Archive</Link> is the old world map, where patches help each other. It can still be played, but is no longer developed.
         </p>
         <p>In the story campaign, each patch offers its own work. Invite volunteers before weeding, a one-off hunt or mowing; pull a weed before training a crew, and hunt once before a yearly hunt. Techniques you use stay known in later new patches, but volunteers must be invited in each patch.</p>
         <p>At the first creek, bring the herd down to two, keep weeds out for three turns and grow three kinds that hold the bank. Then keep eight animal kinds for five quiet turns, with no species lost, no weed spreading and the herd at two or fewer. A weed that spreads before a crew pulls it interrupts the run.</p>
@@ -166,11 +173,13 @@ export default function HowToPlayPage() {
           <p>Return to the same places in this campaign. Animals come on their own, and your choices between missions can change what happens on your next visit.
             Campaign patches are saved separately from your map games.</p>
         </Mode>
-        <h3 className="pt-2 font-semibold text-stone-900">Optional: details of the campaign and the experiments</h3>
-        <p>In the story campaign, each patch offers its own work. Invite volunteers before weeding, a one-off hunt or mowing; pull a weed before training a crew, and hunt once before a yearly hunt.</p>
-        <p>In the optional Valley without us trial, start a new Let them come game at the Beaver pond. After chapter four, Step back over six turns or longer. Leave one group for follow-up. Thriving plants, variety and a planted wet margin resist weeds. After the last payment, keep weeds out for ten turns without pulling any or losing a species. A setback restarts the count.</p>
-        <p>On the Pennsylvania map, choose Oyster reef and show the place in development. The tide comes and goes, but the reef stays wet. Lay shell for wild young to settle on. Once shell is down, bringing three young helps after losses but restarts the count without a boat.</p>
-        <p>Survey on ten turns with wild young. Lay more shell to keep older oysters and young together. Later, keep the colony alive without deliveries and support hunters with prey. Earn 12 points by keeping oysters alive for three turns without deliveries and finding wild young in two separate surveys during that run. A poor settlement turn brings no wild young. These numbers are game choices.</p>
+        <details className="space-y-2">
+          <summary className="cursor-pointer pt-2 font-semibold text-stone-900">Optional: details of the campaign and the experiments</summary>
+          <p>In the story campaign, each patch offers its own work. Invite volunteers before weeding, a one-off hunt or mowing; pull a weed before training a crew, and hunt once before a yearly hunt. Techniques you use stay known in later new patches, but volunteers must be invited in each patch.</p>
+          <p>In the optional Valley without us trial, start a new Let them come game at the Beaver pond. After chapter four, Step back over six turns or longer. Leave one group for follow-up. Thriving plants, variety and a planted wet margin resist weeds. After the last payment, keep weeds out for ten turns without pulling any or losing a species. A setback restarts the count.</p>
+          <p>On the Pennsylvania map, choose Oyster reef and show the place in development. The tide comes and goes, but the reef stays wet. Lay shell for wild young to settle on. Once shell is down, bringing three young helps after losses but restarts the count without a boat.</p>
+          <p>Survey on ten turns with wild young. Lay more shell to keep older oysters and young together. Later, keep the colony alive without deliveries and support hunters with prey. Earn 12 points by keeping oysters alive for three turns without deliveries and finding wild young in two separate surveys during that run. A poor settlement turn brings no wild young. These numbers are game choices.</p>
+        </details>
       </Part>
 
       <Part id="turn">

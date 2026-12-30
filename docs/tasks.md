@@ -66,7 +66,10 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 178 | [Guard the action pricing boundary](#178-guard-the-action-pricing-boundary) | Repo | Small | 2 | Open |
 | 179 | [Inspect unused-code findings](#179-inspect-unused-code-findings) | Repo | Small | 2 | Open |
 | 180 | [Separate archive inputs from the game screen](#180-separate-archive-inputs-from-the-game-screen) | App | Small | 2 | After 62 |
+| 181 | [Unexport the internal world places helper](#181-unexport-the-internal-world-places-helper) | Repo | Small | 2 | Open |
 | 142 | [Soil that recovers](#142-soil-that-recovers) | Script, then rules | Medium | 3 | Open |
+| 182 | [Validate the field soil trial](#182-validate-the-field-soil-trial) | Script, design | Medium | 3 | Open |
+| 183 | [Build soil for the worn field](#183-build-soil-for-the-worn-field) | Rules, app | Medium | 3 | After 182 |
 | 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 3 | After 161 |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | 3 | Later |
 | 98 | [Pollution, from the street to the sea](#98-pollution-from-the-street-to-the-sea) | Research, design | Medium | 3 | Open |
@@ -221,6 +224,12 @@ The [audit](audit.md) could not run the installed unused-code check. Run `npm ru
 The [inventory](implementation.md#archive-boundaries) identifies world state read inside the shared game screen. After task 62, move those archive inputs behind the existing page boundary without changing the screen, replay, storage or game rules. Do not remove the archive before task 164.
 
 **Done when** campaign and single-patch games retain their existing behavior, and tests cover archive inputs and saved games.
+
+## 181. Unexport the internal world places helper
+
+The [unused-code follow-up](audit.md) found that `worldPlaces` is used within `gameStorage.ts` but not imported elsewhere. Remove only its unused export, keeping the helper and archive behavior.
+
+**Done when** the unused-code check and map-storage tests pass, with no change to stored games.
 
 ## 125. Smaller screens: Map
 
@@ -589,6 +598,18 @@ From the player: volunteers can rise one level in each chapter, and **each level
 - Then build it behind a new rules version, for the field only. Other places that people changed come later, one task each
 
 **Done when** the trial shows a field that is harder than the Meadow and can still be finished, and the building steps are tasks.
+
+## 182. Validate the field soil trial
+
+The [soil trial](simulation-audit.md#soil-recovery-proxy-trial-task-142-december-2026) found finishable models but mixed paired changes against the field without soil. Compare field-specific capacity and weed-pressure settings, and test whether a recovery model reliably makes the field harder than the Meadow without making it unwinnable. Keep game-turn rates identified as choices, not measurements.
+
+**Done when** the paired results and limitations support a setting, or the remaining blocker is recorded.
+
+## 183. Build soil for the worn field
+
+After task 182 selects a setting, build soil for the worn field only, behind a new rules version. Show worn out, mending and alive in the water box, and preserve earlier games. Treat a cover-crop action as a separate design decision, not a result of the proxy trial.
+
+**Done when** tests cover recovery, display and saved-game replay, and the game design and How to play explain the rules.
 
 ## 161. Campaign patch 2: the dry creek
 
