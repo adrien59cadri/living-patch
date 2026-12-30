@@ -36228,6 +36228,26 @@
           "quote": "blue crabs and oyster drills"
         }
       ]
+    },
+    {
+      "verb": "suppresses",
+      "source": "plant_white-mulberry",
+      "targets": [
+        "plant_red-mulberry"
+      ],
+      "regions": [
+        "northeast_pa"
+      ],
+      "strength": "important",
+      "notes": "White mulberry appears to outcompete native red mulberry. Red mulberry is a regional candidate, not a recorded plant at the Pennypack bank.",
+      "confidence": "documented",
+      "evidence": [
+        {
+          "title": "University of Maryland Extension: white mulberry",
+          "url": "https://extension.umd.edu/resource/invasives-your-woodland-white-mulberry/",
+          "quote": "The white mulberry appears to be outcompeting and replacing the native species."
+        }
+      ]
     }
   ]
 }

@@ -57,7 +57,7 @@ One line for each place. The link opens its full sheet. This page is written by 
 | [Backyard wood](pennsylvania.md#backyard-wood) | Built; its location and corridor remain fictional. |
 | [Pennypack, the woods](pennsylvania.md#pennypack-the-woods) | Useful contrasting pressure; two woodland plants are named, but a planting inventory, before-and-after deer counts and tracked neighbor movement are missing. |
 | [Pennypack, the creek](pennsylvania.md#pennypack-the-creek) | Existing start; distinguish planned bank work from measured outcomes. |
-| [Pennypack mouth](pennsylvania.md#pennypack-mouth) | Missing something: the bank and its work are real, and the two approaches raise a distinct question. Local starting species, measured outcomes and safe excavation feasibility remain missing. |
+| [Pennypack mouth](pennsylvania.md#pennypack-mouth) | Missing something: the bank and forest work are real, but local starting species and measured outcomes remain missing. |
 | [Mountain brook](pennsylvania.md#mountain-brook) | Strong real-stream analogue; local infestation and post-removal fish monitoring remain missing. |
 | [Mussel river](pennsylvania.md#mussel-river) | Not ready for a full place: regional host trials and stocked comparison beds are useful leads, but local wild hosts and juvenile recruitment remain missing. |
 | [Tinicum Marsh](pennsylvania.md#tinicum-marsh) | Built; do not treat planned works or regional marsh loss as local measured success. |
