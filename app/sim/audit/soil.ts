@@ -31,6 +31,8 @@ const conditions: Condition[] = [
   { id: 'cover-moderate-capacity', model: 'persistent-cover', capacity: [3, 7, 12], extraWeedCover: 1 },
   { id: 'cover-lower-capacity-double-weed', model: 'persistent-cover', capacity: [2, 6, 12], extraWeedCover: 2 },
 ];
+const noSoil = conditions.find(condition => condition.id === 'no-soil')!;
+assert(noSoil);
 
 const { decks, species, symbiosis } = buildIndexes([basePack]);
 const meadow = decks.find(d => d.id === 'meadow')!;
@@ -143,7 +145,7 @@ for (let n = 1; n <= deals; n++) {
   const meadowBoard = longGameIn(meadow, species, symbiosis, meadowSeed, LONG_RULES);
   assert(fieldBoard && meadowBoard, `Could not deal pair ${n}`);
   for (const condition of conditions) results[condition.id].push(run(fieldBoard, condition));
-  results.meadow.push(run(meadowBoard, conditions[0]));
+  results.meadow.push(run(meadowBoard, noSoil));
 }
 
 for (const key of [...conditionIds, 'meadow']) {
@@ -167,6 +169,7 @@ const summarize = (games: ReturnType<typeof run>[]) => ({
   meanSpecies: Number((games.reduce((sum, g) => sum + g.species, 0) / games.length).toFixed(1)),
   meanLosses: Number((games.reduce((sum, g) => sum + g.losses, 0) / games.length).toFixed(1)),
   meanEffort: Number((games.reduce((sum, g) => sum + g.effort, 0) / games.length).toFixed(1)),
+  meanMaxWeedCover: Number((games.reduce((sum, g) => sum + g.maxWeedCover, 0) / games.length).toFixed(1)),
   maxLosses: games.map(g => ({ seed: g.seed, losses: g.losses })).sort((a, b) => b.losses - a.losses)[0],
   reachedAlive: games.filter(g => g.soilStage === 2).length,
   soilTurnMedian: median(games.flatMap(g => g.soilTurn === null ? [] : [g.soilTurn])),
@@ -204,6 +207,20 @@ const fieldNoSoil = results['no-soil'];
 const meadowBySeed = new Map(results.meadow.map(g => [g.seed.replace('~fallow', ''), g]));
 const meadowComparison = fieldNoSoil.map(g => ({ field: g, meadow: meadowBySeed.get(g.seed.replace('~fallow', ''))! }));
 assert(meadowComparison.every(p => p.meadow));
+const meadowComparisons = Object.fromEntries(conditionIds.map(id => {
+  const pairs = results[id].map(field => {
+    const meadow = meadowBySeed.get(field.seed.replace('~fallow', ''));
+    assert(meadow, `${id}: missing Meadow pair for ${field.seed}`);
+    return { field, meadow };
+  });
+  return [id, {
+    pairedDeals: pairs.length,
+    fieldWinsNotMeadow: pairs.filter(p => p.field.finished && !p.meadow.finished).map(p => p.field.seed),
+    meadowWinsNotField: pairs.filter(p => p.meadow.finished && !p.field.finished).map(p => p.field.seed),
+    chaptersMoreInField: pairs.filter(p => p.field.completed.length > p.meadow.completed.length).length,
+    chaptersMoreInMeadow: pairs.filter(p => p.meadow.completed.length > p.field.completed.length).length,
+  }];
+}));
 
 console.log(JSON.stringify({
   commit: process.env.COMMIT ?? 'unspecified',
@@ -227,6 +244,7 @@ console.log(JSON.stringify({
   },
   summaries: Object.fromEntries([...conditionIds, 'meadow'].map(key => [key, summarize(results[key])])),
   pairedSoilComparisons: comparisons,
+  pairedMeadowComparisons: meadowComparisons,
   meadowPairs: meadowComparison.length,
   meadowWins: meadowComparison.filter(p => p.meadow.finished).length,
   fieldWithoutSoilWins: meadowComparison.filter(p => p.field.finished).length,
