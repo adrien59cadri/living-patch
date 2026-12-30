@@ -17,7 +17,7 @@ The game becomes a **[story campaign](story-campaign.md)** and **Skirmish**, the
 
 1. Done: [invaders that count only if they stay](https://github.com/adrien59cadri/living-patch/pull/340) and [the end goal in words](https://github.com/adrien59cadri/living-patch/pull/342). Next [a thicket that loses its meadow life](tasks.md#155-a-thicket-loses-its-meadow-life). Both ways to play gain from them
 2. **The campaign's first map**, tasks 139, 157 to 162 and 166 to 169. Open since the player's go-ahead. Balancing it comes before balancing Skirmish
-3. **What each old patch is good for** ([task 163](tasks.md#163-what-each-old-patch-is-good-for)), before the second map is chosen
+3. **What each old patch is good for** ([task 163](tasks-done.md)), before the second map is chosen
 4. **Skirmish**: [goals for daily patches](tasks.md#127-build-the-goals-for-daily-patches). For both, [tools in the encyclopedia](tasks.md#165-tools-in-the-encyclopedia)
 5. **Take the old world away** ([task 164](tasks.md#164-take-the-old-world-away)), once the campaign stands by itself
 

@@ -2,6 +2,10 @@
 
 Newest first, each with its pull request. Open ones are in [tasks](tasks.md). Numbers are not used again. `npm run task -- done` adds a line.
 
+- 176 Words that match the game ([#362](https://github.com/adrien59cadri/living-patch/pull/362))
+- 173 What keeps a meadow open ([#363](https://github.com/adrien59cadri/living-patch/pull/363))
+- 163 What each old patch is good for ([#365](https://github.com/adrien59cadri/living-patch/pull/365))
+- 158 The frame of the campaign ([#352](https://github.com/adrien59cadri/living-patch/pull/352))
 - 170 Audit before moving on ([#348](https://github.com/adrien59cadri/living-patch/pull/348))
 - 157 Campaign, Skirmish, archive in the menu ([#346](https://github.com/adrien59cadri/living-patch/pull/346))
 - 156 Say what a finished place is ([#342](https://github.com/adrien59cadri/living-patch/pull/342))
