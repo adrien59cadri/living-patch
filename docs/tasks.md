@@ -42,7 +42,6 @@ The reviewer sets the priority. When a map is finished, the tasks of the next on
 | 126 | [Smaller screens: Game](#126-smaller-screens-game) | Repo | Small | 2 | Open |
 | 61 | [Tidy the documents](#61-tidy-the-documents) | Docs | Small | 2 | Open |
 | 133 | [River maps for France and the coast](#133-river-maps-for-france-and-the-coast) | App | Medium | 2 | Open |
-| 138 | [Show the tree by chapter](#138-show-the-tree-by-chapter) | App | Small | 2 | Open |
 | 139 | [Known, accessible, paid](#139-known-accessible-paid) | Rules | Medium | 2 | Open |
 | 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 2 | After 88 |
 | 127 | [Build the goals for daily patches](#127-build-the-goals-for-daily-patches) | Game | Small | 2 | Open |
@@ -544,16 +543,6 @@ Build the three starts and goals that passed in the [measurement](simulation-aud
 **Goal.** Step 3 of [the plan](campaign-map.md#delivery-smallest-first): the same maps for the Élorn, the other French rivers and New York Harbor, with their future places. English and French names.
 
 **Done when** no place of today is lost, each future place stands on its own river, and all checks pass. Klamath and a UK map wait for their research.
-
-## 138. Show the tree by chapter
-
-Show the actions of today as a tree by chapter, as in the [plan](learning-tree.md#the-whole-tree). Only what is in the game: no ideas, no rule changes.
-
-- Take names, icons and chapters from [`actions.ts`](../app/src/lib/actions.ts). Add only the branch to each action, so that a new action shows up by itself
-- On the map page above today's three branches, and from the actions of a patch, with only the branches that have work there
-- 360 px wide, by keyboard and with a screen reader. Not by color alone
-
-**Done when** a test shows that each action is in one branch, and a picture at 360 px is in the pull request.
 
 ## 139. Known, accessible, paid
 
