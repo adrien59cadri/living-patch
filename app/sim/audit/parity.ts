@@ -33,7 +33,8 @@ const { choose }: typeof import('./bot') = load('./sim/audit/bot.ts');
 const packs = load('./src/test/realData.ts');
 const old = load('./src/data').buildIndexes([packs.basePack, packs.francePack, packs.coastPack]) as ReturnType<typeof buildIndexes>;
 const now = buildIndexes([basePack, francePack, coastPack]);
-console.log('Comparing', previousRules, 'to', LONG_RULES);
+// A game that began with older rules must go on the same, so both sides play with those
+console.log('Comparing rules', previousRules, 'on both sides. New games here use', LONG_RULES);
 
 // Functions are exercised by playing. Compare all serializable deal fields except the version.
 // A road to a new place comes after the others and changes no turn. Those of before keep their order, which short codes count on
@@ -87,7 +88,7 @@ for (const deck of old.decks) for (const method of ['longGameIn', 'wildGameIn'] 
     const a = before[method](deck, old.species, old.symbiosis, seed, undefined, help)!;
     const land = a.setting.id;
     if (counts.get(land) === 48) continue;
-    const b = deals[method](target, now.species, now.symbiosis, seed, undefined, help)!;
+    const b = deals[method](target, now.species, now.symbiosis, seed, previousRules, help)!;
     assert.deepEqual(dealData(a), dealData(b, a.roads?.length));
     let left = previous.startGame(a);
     let right = game.startGame(b);
