@@ -2,6 +2,19 @@
 
 Newest first, each with its pull request. Open ones are in [tasks](tasks.md). Numbers are not used again. `npm run task -- done` adds a line.
 
+- 144 Laptop ([#382](https://github.com/adrien59cadri/living-patch/pull/382))
+- 122 Laptop ([#380](https://github.com/adrien59cadri/living-patch/pull/380))
+- 99 Laptop ([#381](https://github.com/adrien59cadri/living-patch/pull/381))
+- 94 Laptop ([#373](https://github.com/adrien59cadri/living-patch/pull/373))
+- 167 Pressures of each patch ([#378](https://github.com/adrien59cadri/living-patch/pull/378))
+- 175 Keep a game that cannot be replayed ([#367](https://github.com/adrien59cadri/living-patch/pull/367))
+- 165 Tools in the encyclopedia ([#368](https://github.com/adrien59cadri/living-patch/pull/368))
+- 174 A box of pieces for new maps ([#366](https://github.com/adrien59cadri/living-patch/pull/366))
+- 120 From turf to meadow ([#372](https://github.com/adrien59cadri/living-patch/pull/372))
+- 119 Sources for how soil starts ([#371](https://github.com/adrien59cadri/living-patch/pull/371))
+- 84 Sources for kinds of wood ([#369](https://github.com/adrien59cadri/living-patch/pull/369))
+- 160 A dry creek that becomes a pond ([#357](https://github.com/adrien59cadri/living-patch/pull/357))
+- 139 Known, accessible, paid ([#359](https://github.com/adrien59cadri/living-patch/pull/359))
 - 176 Words that match the game ([#362](https://github.com/adrien59cadri/living-patch/pull/362))
 - 173 What keeps a meadow open ([#363](https://github.com/adrien59cadri/living-patch/pull/363))
 - 163 What each old patch is good for ([#365](https://github.com/adrien59cadri/living-patch/pull/365))

@@ -19,11 +19,29 @@ The old dump at the Pennypack's mouth is a local starting point: three jetties a
 
 **Foam ban:** Baltimore trash-wheel counts fell after Maryland's ban, according to reporting on the operators' records [K298, C]. This is a lead, not a controlled estimate of the ban's effect or a measurement of river-wide litter.
 
-**Water itself:** oysters and mussels are a separate question, not a trash interception device. Their filtration and tolerance are for [task 122](../tasks.md#122-what-pollution-does-to-life).
+**Water itself:** oysters and mussels are a separate question, not a trash interception device. Their filtration and tolerance are considered [below](#what-bivalves-can-and-cannot-do).
 
 ## What it does to life
 
-**Mangroves.** The [Java paper](https://repository.tudelft.nl/record/uuid:2424e96b-de8e-43b9-92f1-e463a5238be6) remains a lead for task 122; the full study needs review before drawing a conclusion for play.
+Evidence grades and methods are in the [source list](sources.md). These studies measure different places and materials; none supplies a game probability.
+
+| Life | What was measured and what remains unknown |
+|---|---|
+| **Osprey nests** | On Montana's Yellowstone River, monitoring in 2014–2022 found baling twine in an annual mean of 44.2% of nests and entanglement in 3.4% of nestlings [K300, A]. Some entanglements caused death; this is not a Philadelphia rate. |
+| **Loggerhead sea turtle** | Plastic occurred in 39 of 42 post-hatchlings that stranded in northeast Florida and later died in rehabilitation [K301, B]. This selected sample is not the rate in healthy turtles, nor does it establish that plastic caused each death. For our freshwater painted turtle, a measured plastic effect was **not found** in the freshwater turtle review [K308, B]; its California slider sample is a different turtle. |
+| **Eastern blacknose dace** | In five Massachusetts streams, 94% of 87 fish had particles identified as microplastics in their digestive tracts [K302, A]. Identification used Nile red, not chemical identification of each particle. The study did not measure harm or a Pennsylvania prevalence. |
+| **Smooth cordgrass** | In an Argentine estuary, sediment in cordgrass stands contained more human-made microparticles than neighboring bare mudflats [K303, A]. The comparison does not establish that plastic harmed the grass. A measured effect of trash on this grass was **not found** in this search. |
+| **Mangrove, *Avicennia marina*** | At one Java site, researchers bagged 100% of aerial roots on 13 young trees and 50% on 11, with two controls, for six weeks [K299, A]. Complete coverage reduced survival versus untreated trees; partial coverage did not differ significantly from that control. A storm affected the control too, and bagging individual roots is not identical to natural litter. This is not a threshold for our patches. |
+
+### What bivalves can and cannot do
+
+Eastern elliptio mussels in Delaware experiments cleared suspended material from water; filtration varied by season and site [K304, B]. On a Maryland restored oyster reef, nutrient cycling and denitrification were higher than at one nearby unrestored site [K305, A]. Filtering particles is not the same as removing all pollutants: some material is deposited, and oyster-associated nitrogen cycling varies by site [K305]. **Not found:** a demonstrated ability to remove large trash, or a single pollution limit below which every oyster and mussel population will survive and reproduce.
+
+Water quality needs depend on the species and life stage. Laboratory exposures tested chloride and ammonia on larvae of one freshwater mussel species and juveniles of another [K307, A]. Those species and laboratory conditions do not establish a safe threshold for eastern elliptio. Near New York, eastern oyster survival and wild recruitment varied across sites [K88, A]. Survival of adults alone does not prove a self-replacing reef.
+
+### Another pressure near Philadelphia: road salt
+
+Weekly municipal tap-water samples from three Philadelphia-area municipalities in winter 2018–19 showed sodium and chloride peaks following snow and thaw [K306, A]. These were **treated tap-water** samples, not stream exposures or measurements of wildlife harm. Laboratory mussel exposure to chloride [K307] does not prove that these local concentrations harmed mussels.
 
 ## The rivers of the world
 

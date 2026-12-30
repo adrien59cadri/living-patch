@@ -59,6 +59,95 @@ test.describe('for someone new', () => {
 test.describe('for someone who has played before', () => {
 test.beforeEach(({ page }) => page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}')));
 
+test('a daily save that cannot replay is kept until restart is confirmed', async ({ page }) => {
+  const key = 'living-patch-game-progress-v14';
+  await page.goto('/#/play/today');
+  await page.getByRole('button', { name: 'End turn' }).click();
+  await page.reload();
+  await expect(page.getByText('Turn 2 of 16')).toBeVisible();
+  const original = await page.evaluate(key => {
+    const saved = JSON.parse(localStorage.getItem(key)!);
+    const seed = Object.keys(saved.moves)[0];
+    saved.moves[seed].push({ type: 'add', id: 'not-in-the-deal' });
+    const text = JSON.stringify(saved);
+    localStorage.setItem(key, text);
+    return text;
+  }, key);
+  await page.reload();
+  await expect(page.getByText('This saved game can’t be replayed.')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'End turn' })).toHaveCount(0);
+  expect(await page.evaluate(key => localStorage.getItem(key), key)).toBe(original);
+  await page.reload();
+  expect(await page.evaluate(key => localStorage.getItem(key), key)).toBe(original);
+  await page.getByRole('button', { name: 'Keep a copy and start over' }).click();
+  await expect(page.getByText('Turn 1 of 16')).toBeVisible();
+  expect(await page.evaluate(key => localStorage.getItem(`${key}-recovery-1`), key)).toBe(original);
+});
+
+test('opening a broken practice patch does not rewrite it while selecting its seed', async ({ page }) => {
+  const key = 'living-patch-game-progress-v14';
+  await page.goto('/#/play/practice');
+  await page.getByRole('button', { name: 'End turn' }).click();
+  const original = await page.evaluate(key => {
+    const saved = JSON.parse(localStorage.getItem(key)!);
+    const seed = Object.keys(saved.moves)[0];
+    saved.moves[seed].push({ type: 'add', id: 'not-in-the-deal' });
+    const text = JSON.stringify(saved, null, 2);
+    localStorage.setItem(key, text);
+    return text;
+  }, key);
+  await page.reload();
+  await expect(page.getByText('This saved game can’t be replayed.')).toBeVisible();
+  expect(await page.evaluate(key => localStorage.getItem(key), key)).toBe(original);
+});
+
+for (const [mode, path, slot] of [
+  ['long', '/#/play/long/beaver_pond', 'beaver_pond'],
+  ['world', '/#/play/world/northeast_pa/beaver_pond', 'beaver_pond/wild'],
+] as const) {
+  test(`an old ${mode} save survives startup and requires confirmation`, async ({ page }) => {
+    const key = 'living-patch-game-long-v1';
+    const original = JSON.stringify({ [slot]: { game: { seed: 'long-old', rules: 23, moves: [{ type: 'end' }] }, best: 4 } });
+    await page.addInitScript(({ key, original }) => {
+      if (localStorage.getItem(key) === null) localStorage.setItem(key, original);
+    }, { key, original });
+    await page.goto(path);
+    await expect(page.getByText('This saved game can’t be replayed.')).toBeVisible();
+    expect(await page.evaluate(key => localStorage.getItem(key), key)).toBe(original);
+    await page.reload();
+    await expect(page.getByText('This saved game can’t be replayed.')).toBeVisible();
+    expect(await page.evaluate(key => localStorage.getItem(key), key)).toBe(original);
+    await page.getByRole('button', { name: 'Keep a copy and start over' }).click();
+    await expect(page.getByRole('button', { name: 'End turn' })).toBeVisible();
+    expect(await page.evaluate(key => localStorage.getItem(`${key}-recovery-1`), key)).toBe(original);
+  });
+
+  test(`${mode} saves resume when valid and preserve failed replays`, async ({ page }) => {
+    const key = 'living-patch-game-long-v1';
+    await page.goto('/#/');
+    await page.evaluate(({ key, slot }) => {
+      localStorage.setItem('living-patch-game-world-v1', JSON.stringify({ freshStart: true }));
+      localStorage.setItem(key, JSON.stringify({ [slot]: { game: { seed: 'long-recovery', rules: 24, moves: [{ type: 'end' }] } } }));
+    }, { key, slot });
+    await page.goto(path);
+    await expect(page.getByRole('button', { name: 'Undo' })).toBeVisible();
+    const original = await page.evaluate(({ key, slot }) => {
+      const saved = JSON.parse(localStorage.getItem(key)!);
+      saved[slot].game.moves.push({ type: 'add', id: 'not-in-the-deal' });
+      const text = JSON.stringify(saved);
+      localStorage.setItem(key, text);
+      return text;
+    }, { key, slot });
+    await page.reload();
+    await expect(page.getByText('This saved game can’t be replayed.')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'New game' })).toHaveCount(0);
+    expect(await page.evaluate(key => localStorage.getItem(key), key)).toBe(original);
+    await page.getByRole('button', { name: 'Keep a copy and start over' }).click();
+    await expect(page.getByRole('button', { name: 'End turn' })).toBeVisible();
+    expect(await page.evaluate(key => localStorage.getItem(`${key}-recovery-1`), key)).toBe(original);
+  });
+}
+
 test('every move can be taken back and made again', async ({ page }) => {
   await page.goto('/#/play/today');
   const patch = page.getByRole('region', { name: 'Your patch' }).getByRole('button');
@@ -79,6 +168,26 @@ test('every move can be taken back and made again', async ({ page }) => {
   await expect(patch).toHaveCount(before);
   await page.reload();
   await expect(page.getByText('Turn 1 of 16')).toBeVisible();
+});
+
+test('move controls keep their order and keyboard behavior on a small screen', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto('/#/play/today');
+  await page.getByRole('button', { name: 'End turn' }).click();
+  const controls = page.getByRole('group', { name: 'Moves' });
+  await expect(controls.getByRole('button')).toHaveText(['↶ Undo', '↷ Redo', '▶ Watch replay']);
+  const undo = controls.getByRole('button', { name: 'Undo' });
+  const redo = controls.getByRole('button', { name: 'Redo' });
+  await expect(redo).toBeDisabled();
+  await undo.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Move taken back.')).toBeVisible();
+  await expect(undo).toBeDisabled();
+  await page.keyboard.press('Tab');
+  await expect(redo).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Turn 2 of 16')).toBeVisible();
+  await expect(redo).toBeDisabled();
 });
 
 test('a game can be watched again, and played on from any move', async ({ page }) => {

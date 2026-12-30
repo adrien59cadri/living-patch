@@ -6,7 +6,7 @@ import type { Deck, Path, Planned } from '../../types';
 import { isFinished, isOver, LAST_CHAPTER } from '../../lib/ground';
 import { canHelp } from '../../lib/nursery';
 import { totalOf } from '../../lib/score';
-import { restartWorld, begunPlaces, readOpen, startedLong, worldLevel, worldPlaces } from '../../lib/gameStorage';
+import { restartWorld, begunPlaces, readOpen, startedLong, worldLevel, storedWorldPlaces } from '../../lib/gameStorage';
 import { featuresOfMap } from '../../lib/features';
 import { LEVELS } from '../../lib/level';
 import type { Patch } from '../../lib/patches';
@@ -19,8 +19,9 @@ import { Crumbs } from './Crumbs';
 
 export function Restart({ decks, region, regional = false, onReset }: { decks: Deck[]; region?: Deck['region']; regional?: boolean; onReset: () => void }) {
   const [stage, setStage] = useState<'idle' | 'asking' | 'done'>('idle');
+  const [error, setError] = useState('');
   const places = decks.filter(d => !region || d.region === region).map(d => d.id);
-  const names = worldPlaces().filter(id => !region || places.includes(id)).map(id => decks.find(d => d.id === id)?.name ?? id);
+  const names = storedWorldPlaces().filter(id => !region || places.includes(id)).map(id => decks.find(d => d.id === id)?.name ?? id);
   const label = region ? regional ? 'Restart the whole region' : 'Restart this map' : 'Restart the world';
   const scope = region ? REGIONS[region].label : 'all regions, including disabled maps';
   return (
@@ -30,13 +31,19 @@ export function Restart({ decks, region, regional = false, onReset }: { decks: D
           Streams, ladders, corridors and lessons reset here. This cannot be undone.</p>
         <p className="mt-2">{region && 'Other regions stay as they are. '}You keep standalone Long games, daily patches, campaigns, achievements and your Life List.</p>
         <div className="mt-3 flex flex-wrap gap-2">
-          <button className="rounded-lg bg-stone-100 px-4 py-2 font-medium" onClick={() => setStage('idle')}>Keep my patches</button>
+          <button className="rounded-lg bg-stone-100 px-4 py-2 font-medium" onClick={() => { setError(''); setStage('idle'); }}>Keep my patches</button>
           <button className="rounded-lg bg-red-700 px-4 py-2 font-medium text-white hover:bg-red-800" onClick={() => {
-            restartWorld(region ? { region, places } : undefined);
+            try {
+              restartWorld(region ? { region, places } : undefined);
+            } catch (e) {
+              setError(e instanceof Error ? e.message : 'Could not restart. Your saved map was kept.');
+              return;
+            }
             setStage('done');
             onReset();
           }}>Confirm restart</button>
         </div>
+        {error && <p role="alert">{error}</p>}
       </> : stage === 'done' ? <p role="status">{region ? 'Map' : 'World'} restarted.</p> : <button className="font-medium text-red-800 underline" onClick={() => setStage('asking')}>{label}</button>}
     </section>
   );

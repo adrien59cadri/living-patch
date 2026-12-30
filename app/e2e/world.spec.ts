@@ -174,6 +174,15 @@ test('restart one region, then the world, without erasing other saves or achieve
   expect(await saves()).toEqual(before);
 });
 
+test('a restart reports unreadable saves without replacing them', async ({ page }) => {
+  await page.goto('/#/play/world');
+  await page.evaluate(() => localStorage.setItem('living-patch-game-long-v1', '{broken'));
+  await page.getByRole('button', { name: 'Restart the world' }).click();
+  await page.getByRole('button', { name: 'Confirm restart' }).click();
+  await expect(page.getByText('Saved map data cannot be read. It has been kept unchanged.')).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem('living-patch-game-long-v1'))).toBe('{broken');
+});
+
 test('a world has one difficulty, until it is restarted', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   const saves = () => page.evaluate(() => JSON.parse(localStorage.getItem('living-patch-game-long-v1') ?? '{}'));

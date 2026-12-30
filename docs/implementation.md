@@ -40,9 +40,20 @@ Browser storage holds user data. The [service worker](../app/service-worker.js) 
 | Achievements | [recordStore.ts](../app/src/lib/recordStore.ts) keeps high scores and firsts. Starting a patch or the map over leaves them. Only Settings clears them. It must not import `game.ts`. What earns them is in `records.ts`. |
 | Campaign | `CampaignSave` holds its own per-place games, mission progress, choices and undo boundary. Keep step and choice IDs stable and append events to `EVENT_IDS` in [campaign-events.ts](../pack-tools/lib/campaign-events.ts). |
 
-The story campaign uses a separate storage key from the older trial. Its `story` campaigns and `campaign_only` decks are exposed separately from ordinary place indexes; the map offers only the next unfinished patch. No story deck is published yet. Do not enable one until starting campaign knowledge can be snapshotted for replay.
+The story campaign uses a separate storage key from the older trial. Version 2 starts a new story and keeps the version 1 save untouched, with a notice. Each new patch snapshots knowledge from the replayed earlier patches; its replay code includes the campaign ID and snapshot. An unreadable current save blocks play rather than being overwritten. Its `story` campaigns and `campaign_only` decks are exposed separately from ordinary place indexes; the map offers only the next unfinished patch. No story deck is published yet.
 
 [World resets](../app/src/lib/gameStorage.ts) remove only `/wild` games. A regional reset filters retained connections and visits by the pack’s place IDs. It overrides legacy shared lessons with an empty regional list. Other regions inherit the original lessons until they write their own. The world reset also covers disabled packs. A standalone game keeps its moves and starting help. Its slot records `countedFrom` so pre-reset moves cannot silently restore cleared connections. A regional restart advances only that region’s score history.
+
+### Archive boundaries
+
+The [audit](audit.md) calls for separating the old world map without deleting it before [task 164](tasks.md#164-take-the-old-world-away):
+
+- [App](../app/src/App.tsx) routes `/play/world` to the map and its patches to `PlayPage` in `wild` mode; `/play/map` and `/play/reef` are older entry points. [Play paths](../app/src/lib/playPaths.ts) also supply links to the map.
+- [MapPage](../app/src/pages/MapPage.tsx) reads map progress and connections. [PlayPage](../app/src/pages/PlayPage.tsx) shares daily and long-game setup with `wild`, including map openings, world difficulty, neighboring help, connections and `/wild` save slots. A saved board is reconstructed with its saved rules and help.
+- [Game](../app/src/components/game/Game.tsx) is shared with the campaign. It receives connected places and map callbacks, but also reads world connections and lessons itself and persists lessons in `wild` mode. Separate those inputs before treating the archive as a removable page; preserve the existing behavior for every mode.
+- [gameStorage](../app/src/lib/gameStorage.ts) combines retained world history with contributions from `/wild` games, and owns world resets and regional transfer alongside other saves. [Settings](../app/src/pages/SettingsPage.tsx) exposes world difficulty and map options. These paths need their own replay and storage checks before any later removal.
+
+Isolate one boundary at a time. Keep keys, place IDs, saved help, moves and rules unchanged; do not infer that shared long-game or campaign code is archive-only.
 
 See [Life List behavior](life-list.md) for badge calculations, viewing and backup limitations.
 
@@ -56,11 +67,11 @@ For the turn sequence and a worked short code, see the [simulation walkthrough](
 
 A long save contains the seed, ordered moves, rules version and any starting help. The place and mode select the slot. The board and intermediate states are reconstructed.
 
-The one-time transition to rules 24 retired older games, map progress and codes. [rules.ts](../app/src/lib/rules.ts) keeps `OLDEST_RULES` fixed at 24. Only increase `LONG_RULES`. Never repeat the reset. The daily patch keeps its own storage and simulation. Its exported codes carry the current version too.
+The transition to rules 24 retired older games and codes. Any older saves still on a device are kept, but cannot replay; startup must not clear them or their map progress. [rules.ts](../app/src/lib/rules.ts) keeps `OLDEST_RULES` fixed at 24. Only increase `LONG_RULES`. Never repeat the reset. The daily patch keeps its own storage and simulation. Its exported codes carry the current version too.
 
 1. Check the saved version with `playable`. New games use `LONG_RULES`. Preserve the entire seed, including the `slow-` prefix for slower games, the level after it (`long-hard-…`, [level.ts](../app/src/lib/level.ts)) and optional start suffix such as `~flood`. Existing start IDs and their definitions must remain stable.
 2. Rebuild with `longGameIn` or `wildGameIn` and the original `saved.help`. Pass the saved rules to the dealer in either mode. Recomputing help from today's map can change the opening board.
-3. [timelineOf](../app/src/lib/timeline.ts) applies each move and keeps intermediate states in memory for undo, redo and replay. If a move is invalid it returns `null`. The UI then opens an empty timeline. A valid replay can also drift if a changed rule produces different populations or cards.
+3. [timelineOf](../app/src/lib/timeline.ts) applies each move and keeps intermediate states in memory for undo, redo and replay. If a move is invalid it returns `null`. Daily, long and world games refuse to play over a failed save. On confirmation, the original storage bytes are copied to a `-recovery-` local-storage key before starting over; a failed copy prevents replacement. A valid replay can also drift if a changed rule produces different populations or cards.
 
 ### Changing a deal or rule
 
@@ -70,6 +81,8 @@ The one-time transition to rules 24 retired older games, map progress and codes.
 | Species added to a deck | Version the deal and filter new species out of earlier deals before selecting cards. |
 | Interaction added, removed or changed | Review all affected decks. Preserve previous link definitions and order for saved versions in the dealer. Add a tested versioned data path when first needed. |
 | Display or action discovery | Keep presentation separate from move legality. For example, the map tree hides buttons while `priceOf` still accepts historical moves. |
+
+Rules 31 introduce gradual meadow-plant losses and crowding. The reserved wood ladder remains above `LONG_RULES`; its longer steps must not be enabled for existing saves.
 
 For example, if a link changes strength in version N, hide the current link for versions through N−1 and restore its earlier strength. A version bump alone cannot reconstruct old data.
 
@@ -107,6 +120,8 @@ Paths below are relative to the repository root or to `app/src/` for frontend mo
 | Actions and views | Add move descriptions to `actions.ts`. `tree.ts` and `Land.tsx` control visibility. `ahead.ts` orders cards for display. `Views.tsx` uses `turns.ts` for history. |
 
 `riverMaps.ts` groups Pennsylvania places for the Pennypack and Delaware views. Their stable map IDs are URL query parameters; the old regional map remains available. Progress, opening, lessons, reset and LPMap2 transfer still use the full region, including paths between the two views.
+
+The tools catalogue reads the action registry and learning tree; `toolCatalog.ts` supplies place context and links to existing real-life lessons. Keep its entries complete when adding an action. Campaign availability comes from the playable story and its decks in the enabled packs.
 
 For player-facing rules, update [How to play](../app/src/pages/HowToPlayPage.tsx) alongside [game design](game-design.md).
 
@@ -164,4 +179,4 @@ Check [restoration research](knowledge/README.md) and [place proposals](places.m
 
 ## Regional map codes
 
-[Map transfer](../app/src/lib/mapCode.ts) stores one LPMap2 JSON line after a readable summary. It keeps regional history separately from current wild games so undoing a stream move still works. Each game uses the short replay format including original help and rules. Preview validates the region and replays every patch before confirmation. The limits are 100,000 characters and 3,000 moves per patch. A new format needs a new prefix. Other regions share the world difficulty, so a conflicting import is refused. Undo lasts until leaving the map.
+[Map transfer](../app/src/lib/mapCode.ts) stores one LPMap2 JSON line after a readable summary. It keeps regional history separately from current wild games so undoing a stream move still works. Each game uses the short replay format including original help and rules. Preview validates the region and replays every patch before confirmation. The limits are 100,000 characters and 3,000 moves per patch. A new format needs a new prefix. Other regions share the world difficulty, so a conflicting import is refused. Restart and import refuse unreadable map or long-game collections, including regional lessons and openings they would replace, rather than overwriting them. Undo lasts until leaving the map.

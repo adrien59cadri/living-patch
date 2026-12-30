@@ -1,7 +1,7 @@
 import { giversOf } from './givers';
 import type { Deck, Path, Species, Symbiosis } from '../types';
 import { shorten } from './debugLog';
-import { corridorOf, mapHistory, readLong, type RegionSave } from './gameStorage';
+import { corridorOf, hasStoredLong, mapHistory, readLong, type RegionSave } from './gameStorage';
 import { LEVEL_IDS } from './level';
 import { openPlaces } from './opening';
 import { patchOf } from './patches';
@@ -20,7 +20,10 @@ export function copyRegion(here: Deck[], data: Data) {
   const games: string[] = [];
   for (const deck of here) {
     const saved = readLong(deck.id + '/wild');
-    if (!saved) continue;
+    if (!saved) {
+      if (hasStoredLong(deck.id + '/wild')) throw new Error('Cannot replay ' + deck.name + '. Its saved game has been kept.');
+      continue;
+    }
     if (saved.moves.length > 3000) throw new Error(tooLong);
     const patch = patchOf(deck, data, saved, true);
     if (!patch) throw new Error('Cannot replay ' + deck.name + '. Check the enabled packs.');

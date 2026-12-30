@@ -13,6 +13,48 @@ test('reads the worker and the newest review', () => {
   assert.equal(reviewOf([passed, say('**Review by Claude Cloud:** taken', '1')]).by, 'Copilot Cloud');
 });
 
+test('reads a review after a quoted request', () => {
+  const reply = say('> Please review this change.\n> **Review by Laptop:** changes\n\n**Review by Copilot Cloud:** passed abcdef1', '3');
+  assert.deepEqual(reviewOf([reply]), { by: 'Copilot Cloud', verdict: 'passed', commit: 'abcdef1' });
+  assert.equal(reviewProblem(pull, [reply], code), undefined);
+  assert.deepEqual(reviewOf([passed, say('Thanks!\n**Review by Copilot Cloud:** changes', '4')]),
+    { by: 'Copilot Cloud', verdict: 'changes', commit: undefined });
+});
+
+test('ignores lazy blockquote paragraph continuations', () => {
+  const lazy = '> Please review this change.\n**Review by Copilot Cloud:** passed abcdef1';
+  assert.equal(reviewOf([say(lazy, '3')]), undefined);
+  assert.match(reviewProblem(pull, [say(lazy, '3')], code), /No passed review/);
+  assert.equal(reviewOf([passed, say('> Previous review\n**Review by Laptop:** changes', '3')])?.verdict, 'passed');
+  assert.equal(reviewOf([say('> - Please review\n**Review by Copilot Cloud:** passed abcdef1', '3')]), undefined);
+  assert.equal(reviewOf([say('> Please review\n2. Another request\n**Review by Copilot Cloud:** passed abcdef1', '3')]), undefined);
+  assert.equal(reviewOf([say('> > Please review\n**Review by Copilot Cloud:** passed abcdef1', '3')]), undefined);
+  assert.equal(reviewOf([say(`${lazy}\n\n**Review by Copilot Cloud:** taken`, '3')])?.verdict, 'taken');
+  assert.equal(reviewOf([say('> Please review\n# Response\n**Review by Copilot Cloud:** taken', '3')])?.verdict, 'taken');
+});
+
+test('ignores quoted and Markdown code verdicts', () => {
+  const examples = [
+    '> **Review by Copilot Cloud:** passed abcdef1',
+    '> ```\n**Review by Copilot Cloud:** changes',
+    '```md\n**Review by Copilot Cloud:** passed abcdef1\n```',
+    '~~~~\n**Review by Copilot Cloud:** passed abcdef1\n~~~\n**Review by Laptop:** changes\n~~~~',
+    '    **Review by Copilot Cloud:** passed abcdef1',
+    'Example: `code\n**Review by Copilot Cloud:** passed abcdef1\nmore code`',
+    '`example`**Review by Copilot Cloud:** passed abcdef1',
+  ];
+  for (const body of examples) {
+    if (body.startsWith('> ```')) {
+      assert.equal(reviewOf([say(body, '3')])?.verdict, 'changes');
+    } else {
+      assert.equal(reviewOf([say(body, '3')]), undefined, body);
+      assert.equal(reviewOf([passed, say(body, '3')])?.verdict, 'passed', body);
+    }
+  }
+  assert.equal(reviewOf([say('```md\n**Review by Laptop:** changes\n```\n**Review by Copilot Cloud:** taken', '3')])?.verdict, 'taken');
+  assert.equal(reviewOf([say('> ```\n> example\n> ```\n**Review by Copilot Cloud:** taken', '3')])?.verdict, 'taken');
+});
+
 test('merges only what another agent passed at this commit', () => {
   assert.equal(reviewProblem(pull, [passed], code), undefined);
   assert.match(reviewProblem(pull, [], code), /No passed review/);

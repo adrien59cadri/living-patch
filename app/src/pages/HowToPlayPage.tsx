@@ -1,5 +1,5 @@
 import { ADDS_A_TURN, GROWS_OTHER, GROWS_SHRUB, GROWS_TREE } from '../lib/slow';
-import { CLOSES_EVERY, CROWNS_CLOSE_AFTER, DAILY_CLOSES_EVERY, GIRDLED_FALLS_AFTER, TREES_CUT, VOLES_HOLD } from '../lib/land';
+import { CLOSES_EVERY, CROWNS_CLOSE_AFTER, DAILY_CLOSES_EVERY, GIRDLED_FALLS_AFTER, MEADOW_CROWD, TREES_CUT, VOLES_HOLD } from '../lib/land';
 import { LEVELS, LEVEL_IDS } from '../lib/level';
 import type { ReactNode } from 'react';
 import { HANDS_OFF, STILL_HERE } from '../lib/chapters';
@@ -78,6 +78,7 @@ export default function HowToPlayPage() {
           <strong>Campaign</strong> is a story told through the land, one place at a time. Its first patches are still being built. <strong>Skirmish</strong> is played for its own sake: Today's patch, Practice and the Long game.
           The <strong>Archive</strong> is the old world map, where patches help each other. It can still be played, but is no longer developed.
         </p>
+        <p>In the upcoming story campaign, each patch offers its own work. Invite volunteers before weeding, a one-off hunt or mowing; pull a weed before training a crew, and hunt once before a yearly hunt. Techniques you use stay known in later new patches, but volunteers must be invited in each patch.</p>
         <Mode name="Today's patch" goal={`the most points in ${TURNS} turns.`}>
           <p>
             A new puzzle each day, the same for everyone. Stars show how close you came to the best game the computer found. A wish, such as bringing
@@ -117,7 +118,7 @@ export default function HowToPlayPage() {
             <strong>The Beaver pond</strong> starts behind an old dam. In long games, repair the dam or adjust the outlet. The water changes when the turn ends.
           </p>
           <p>
-            <strong>The Meadow</strong> starts open, and shrubs and trees close in a step every {CLOSES_EVERY} turns, or {DAILY_CLOSES_EVERY} in a daily patch. In a thicket the plants of open land have less room, and in young woods they go. {VOLES_HOLD} meadow voles
+            <strong>The Meadow</strong> starts open, and shrubs and trees close in a step every {CLOSES_EVERY} turns, or {DAILY_CLOSES_EVERY} in a daily patch. In new games, {MEADOW_CROWD} thriving native meadow plants slow this to half speed, but cannot stop it. Once a thicket forms, one kind of open-land plant goes each turn; the food web follows. The warning names the next losses, and mowing back stops them. Older games keep their original rules. {VOLES_HOLD} meadow voles
             eat enough seedlings to make it take twice as long. You can mow a third for {MOW_PART_COST} effort, or all of it for {MOW_COST}, which halves the insects and what lives in the grass. From chapter 2 a third
             can be mown each year for good, for {MOW_PLAN_COST}.
           </p>
@@ -127,7 +128,7 @@ export default function HowToPlayPage() {
             The crowns close a step after {CROWNS_CLOSE_AFTER} turns, and what needs sun goes when it is dark again. In sunny gaps weeds spread twice as fast. From chapter 2 the gaps can be kept open for good, for {GAP_PLAN_COST}.
           </p>
           <p>
-            <strong>How hard it is</strong> is up to you, in Settings, for each new long game. A world has one difficulty: that of its first patch, until you restart the world. The cards are the same at every level. {LEVEL_IDS.map(id => `${LEVELS[id].name}: ${LEVELS[id].about}`).join(' ')} Your best patches and maps, and what you did for the first time, are kept under
+            <strong>How hard it is</strong> is up to you, in Settings, for each new long game. A world has one difficulty: that of its first patch, until you restart the world. The cards are the same at every level. {LEVEL_IDS.map(id => `${LEVELS[id].name}: ${LEVELS[id].about}`).join(' ')} A place may have its own invasion rate, with difficulty making it slower or faster. Your best patches and maps, and what you did for the first time, are kept under
             Achievements on the game page, also when you start over.
           </p>
           <p>

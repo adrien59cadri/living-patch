@@ -12,10 +12,11 @@ Use it to check a scenario before building it. Checked December 2026.
 - [Animal behavior](behaviors.md) checks all eleven uses of the four behavior flags against field evidence.
 - [Research notes](research-notes.md) say what was looked up about winter food and more, and what was set aside.
 - [Keeping cats close to home](cats.md) separates observed prey, voluntary changes and bird recovery.
-- [Pollution](pollution.md) compares graded evidence and gaps for stopping and catching litter, from bins to trash wheels.
+- [Pollution](pollution.md) compares graded evidence and gaps for litter interception and effects on life.
 - [Restoration work](restoration-work.md) compares sourced volunteer and funded work, survey limits, costs and permissions.
 - [Mussel river](mussel-river.md) tests whether fish passage and clearer water could sustain a new generation of mussels in the lower Schuylkill.
 - [Fish passage](fish-passage.md) separates barriers, directions, species and evidence before proposing a connection.
+- [Large-ranging animals](large-ranges.md) compares Pennsylvania range evidence and gaps before proposing whole-map species.
 - [New York Harbor and Long Island](new-york-harbor.md) asks how to tell a stocked oyster reef from one replacing its losses.
 - [Klamath salmon map](salmon-river.md) separates upstream passage, hatching and downstream survival.
 - [Five UK maps](uk.md) compares player choices and evidence for firths, rainforest, rivers, Highland woods and peatlands.

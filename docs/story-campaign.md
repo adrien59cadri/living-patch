@@ -56,6 +56,7 @@ They share the species, links, sources, pictures and rules of the simulation. Th
 The archive goes away once we have taken from it what we need ([task 164](tasks.md#164-take-the-old-world-away)). Its patches come back with their IDs, but with new links and a story ([task 163](tasks-done.md)). Part of Pennypack Creek may become a campaign map.
 
 The [old patch inventory](patch-roles.md) compares each existing ID, its candidate reuse, the measured problems and what must be checked before linking it. It proposes a three-reach Pennypack map, without changing the archive.
+The generated [box of pieces](pieces.md) lists places, species IDs and actions for assembling new maps.
 
 **What the old world taught us**, from the [review](balance-review.md) and the [measurements](simulation-audit.md)
 
@@ -91,7 +92,7 @@ Drawn by the player. **This is the whole technology tree, as far as we know it t
 - A technique becomes known on its first use and stays known in later patches. Undo takes back learning in the current game; volunteers must be invited again in each patch.
 - Each new campaign game saves what was known at its start, so learning later cannot change its replay.
 - **Other tools do not exist in the campaign**, not even as locked ones. They stay in the code, and work as before in the old world map. For Skirmish, see [above](#campaign-skirmish-archive)
-- **All tools have a page in the encyclopedia**, beside species and places: what it does, what it is like in real life, and where it is used ([task 165](tasks.md#165-tools-in-the-encyclopedia))
+- **All tools have a page in the encyclopedia**, beside species and places: what it does, what it is like in real life, and where it is used ([task 165](tasks-done.md))
 
 | Waiting for a later map | Today |
 |---|---|
@@ -118,7 +119,7 @@ Decided by the player: places are different, so deer and invasive plants come at
 | Deer at the start | 6, the most there can be | 3 | Yes, for each start |
 | How fast deer breed | Usual | Half as fast | Yes, for each place (`grazing` in the deck). No place in Pennsylvania uses it |
 | Invasive plants at the start | 2 kinds | 1 kind, and the thicket itself | Yes |
-| Something new invades | Every 5 turns | Every 9 turns | **No.** It depends only on the difficulty: 9, 6 or 3 turns, the same in every place |
+| Something new invades | Every 5 turns | Every 9 turns | Yes, from rules 30, once these campaign decks are made |
 | So the player needs | The yearly hunt and automatic weeding | Mowing and fences. One hunt at most | |
 
 The numbers are first guesses to test. Difficulty (Gentle, Usual, Hard) still works on top: it makes the patch's own rate slower or faster.

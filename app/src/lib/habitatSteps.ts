@@ -1,6 +1,6 @@
 import { play } from './game';
 import { isOver, mostOf, nameOf } from './ground';
-import { closesNext, hurtByMowing, treeToCut } from './landSteps';
+import { closesNext, hurtByMowing, leftAt, treeToCut } from './landSteps';
 import { ROOM } from './numbers';
 import { costOf, priceOf } from './prices';
 import type { Board, GameState, Move } from './board';
@@ -49,15 +49,16 @@ export function helpFor(b: Board, s: GameState, fits: Fit[], now: number) {
 // Compare the habitat itself. Other events, food and later player moves may change who survives.
 function changes(b: Board, s: GameState, to: number) {
   const land = stepsOf(s)!;
-  const gain: string[] = [], lose: string[] = [], leave: string[] = [];
+  const gain: string[] = [], lose: string[] = [], leave: string[] = [], noFit: string[] = [];
+  const leaving = s.water === undefined ? new Set(leftAt(b, s, to)) : null;
   for (const id of s.patch) {
     const sp = b.speciesById.get(id)!;
     const before = land.fit(sp, land.now), after = land.fit(sp, to);
     if (before === after) continue;
-    (after === 'none' ? leave : rank[after] > rank[before] ? gain : lose).push(nameOf(b, id));
+    (after === 'none' ? (!leaving || leaving.has(id) ? leave : noFit) : rank[after] > rank[before] ? gain : lose).push(nameOf(b, id));
   }
   return [gain.length && 'Better for ' + gain.join(', '), lose.length && 'Less room for ' + lose.join(', '),
-    leave.length && 'Would leave ' + leave.join(', ')].filter(Boolean).join('. ') || 'No resident changes fit';
+    leave.length && 'Would leave ' + leave.join(', '), noFit.length && 'No longer fits ' + noFit.join(', ')].filter(Boolean).join('. ') || 'No resident changes fit';
 }
 
 export function nextStep(b: Board, s: GameState) {

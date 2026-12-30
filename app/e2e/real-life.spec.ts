@@ -35,6 +35,19 @@ test('a species and the volunteers in a topic lead to the same page', async ({ p
   await expect(page.getByRole('heading', { name: 'Your world' })).toBeVisible();
 });
 
+test('tools link to the existing research and fit on a phone', async ({ page }) => {
+  await page.goto('/#/real');
+  await page.getByRole('link', { name: 'Tools and actions' }).click();
+  await expect(page.getByRole('heading', { name: 'Tools and actions' })).toBeVisible();
+  const mowing = page.locator('details[data-action-id="mow_part"]');
+  await mowing.locator('summary').click();
+  await expect(mowing).toContainText('Price: 4 effort');
+  await expect(mowing).toContainText('Story campaign:');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  await mowing.getByRole('link', { name: /Why a meadow does not stay a meadow/ }).click();
+  await expect(page.getByRole('link', { name: /Pennsylvania Game Commission: mowing and wildlife/ })).toBeVisible();
+});
+
 test('a deck offers a map and a local need, a catalog-only species does not', async ({ page }) => {
   await page.goto('/#/species/mammal_muskrat');
   const game = page.getByRole('region', { name: 'In the game' });

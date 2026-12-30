@@ -64,6 +64,16 @@ The ten names in each linked roster are **regional story candidates**, not ten v
 - **New rule:** None proposed.
 - **Verdict:** Built; the local mowing comparison needs results before predicting effects.
 
+## Koontz Park meadow
+
+- **Where and land:** Koontz Park, Whitemarsh Township, is a 3.9-acre park near Philadelphia, formerly a landscaping-business site. The township acquired it in 2006 and developed it in 2008. A 2013 park account describes plantings including a meadow to reduce turf [K280, p. 1]. The meadow's own acreage and exact former lawn boundary are not given there.
+- **Change and work:** The park account reports nearly 3,500 plants across the park, not all in the meadow; volunteers grew plants in the greenhouse and the gardens and meadows were monitored for weeds [K280, pp. 1–2]. A 2014 project presentation reports a meadow plant die-off, high soil pH, compaction and drought, and attributes the problem to herbicides; it says the meadow recovered, but does not give a monitored before-and-after count or establish which factor caused the loss [K281, pp. 37–38]. Timing and the cost of the Koontz conversion itself: **not found** in those accounts. The park account reports about one-eighth as much maintenance time per acre as other township all-turf parks, without a cost breakdown [K280, p. 2].
+- **Choice:** Plant a meadow after preparing the turf, with greenhouse and volunteer work, or reduce mowing and see what establishes [K280; K282]. Planting costs work and carries establishment risks; mowing less leaves composition less controlled. Neither account compares these choices at Koontz.
+- **Links:** The park report describes a planted stormwater basin and paths to nearby neighborhoods [K280, pp. 1–2]. Its receiving creek, watershed and a tracked animal journey to another place: **not found** in the park account or project presentation.
+- **Life:** The park report describes native gardens, grasses and flowers but does not name a ten-species meadow inventory or provide survival counts [K280]. Site residents, their needs, and how many are in the guide or missing: **not found** in the two project accounts.
+- **New rule:** No rule is established by this case. Turf preparation and the reported die-off are possible scenario questions, not measured game probabilities.
+- **Verdict:** **Missing something:** a real planted meadow with an establishment setback, but its costs, watershed and site species need checking. It asks about establishing a meadow rather than maintaining Raytharn's existing one; do not add it to the old world map.
+
 ## Worn-out farm field
 
 - **Where and land:** **Invented place** in the Pennypack watershed, which drains to the Delaware: bare ground after a last crop, separate from the Meadow. A distinct documented worn-out farm field was not found in the Pennypack Trust's project account or Hatboro's meadow project. Raytharn's former fields and pasture are the Meadow's analogue [K108]; Hatboro's managed meadow was converted from lawn, not a documented farm field [K227]. Neither establishes this field or its soil condition.

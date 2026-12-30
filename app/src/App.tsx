@@ -1,7 +1,6 @@
-import { freshStart } from './lib/gameStorage';
 import { HashRouter, Link, Navigate, Routes, Route } from 'react-router-dom';
 import { UpdateBanner } from './components/UpdateBanner';
-import { Suspense, lazy, useState, useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import HomePage from './pages/HomePage';
 import SpeciesPage from './pages/SpeciesPage';
 import DetailPage from './pages/DetailPage';
@@ -24,6 +23,7 @@ const RelationshipDiagramPage = lazy(async () => {
 });
 
 const RealLifePage = lazy(() => import('./pages/RealLifePage'));
+const ToolsPage = lazy(() => import('./pages/ToolsPage'));
 const PlayMenuPage = lazy(() => import('./pages/PlayMenuPage'));
 const ReplayPage = lazy(() => import('./pages/ReplayPage'));
 const PlayPage = lazy(() => import('./pages/PlayPage'));
@@ -39,11 +39,7 @@ function RegionNames() {
   return <span className="text-stone-500 text-xs hidden sm:inline">{regions.map(areaLabel).join(' + ')}</span>;
 }
 
-// Run once before any game reads its save, including on a direct play link.
-const changedGames = freshStart();
-
 export default function App() {
-  const [notice, setNotice] = useState(changedGames);
   const isInitialized = usePacksStore(s => s.isInitialized);
   useCurrentLifeListIds();
 
@@ -122,15 +118,6 @@ export default function App() {
                 </header>
                 <UpdateBanner />
                 <main className="max-w-3xl mx-auto px-4 py-6">
-                  {notice && <section role="status" className="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-950">
-                    <h2 className="font-bold">A fresh start for Build a Patch</h2>
-                    <p className="my-2">This one-time update cleared older Long, Let them come and campaign games and world progress. Older game and map codes no longer work.</p>
-                    <p>Your sightings, Life List, settings, achievements, best scores, daily patch and streak are safe. New saves keep their rules.</p>
-                    <div className="mt-3 flex flex-wrap gap-4">
-                      <Link className="rounded-lg bg-emerald-800 px-3 py-2 font-semibold text-white" to="/play" onClick={() => setNotice(false)}>Start a new patch</Link>
-                      <button onClick={() => setNotice(false)}>Dismiss</button>
-                    </div>
-                  </section>}
                   <Routes>
                     <Route path="/" element={<HomePage />} />
                     <Route path="/species" element={<SpeciesPage />} />
@@ -151,6 +138,7 @@ export default function App() {
                     <Route path="/play/campaign" element={<Navigate to="/play/story" replace />} />
                     <Route path="/play/how" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><HowToPlayPage /></Suspense>} />
                     <Route path="/real" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><RealLifePage /></Suspense>} />
+                    <Route path="/tools" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><ToolsPage /></Suspense>} />
                     <Route path="/learn" element={<LearnPage />} />
                     <Route path="/settings" element={<SettingsPage />} />
                     <Route path="/species/:id" element={<DetailPage />} />

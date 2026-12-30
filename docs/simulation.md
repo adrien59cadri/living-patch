@@ -84,7 +84,7 @@ The following is the order in [endTurn and longTurn](../app/src/lib/game.ts). Ea
 | 3. Grow and feed | Breed all survivors from the same snapshot. Feed them in patch order. The nursery then raises its chosen plant or the scarcest eligible one. | Newborns can eat. Plants raised by the nursery miss this feeding round. |
 | 4. Update invasions | Spread cover, adjust pests, let a trained crew pull an existing weed, admit scheduled invaders and check regrowth. | A crew acts after damage. A fresh invasion normally starts hurting plants next turn. |
 | 5. Update deer | Accumulate births, apply the herd cap and any yearly hunt. | The opening herd already browsed. The changed herd affects future bites. |
-| 6. Resolve trouble | Apply the scheduled setback and defenses. Process dry periods, beaver water changes, meadow succession and canopy closure when relevant. | New ground conditions can remove species and trigger another cascade. |
+| 6. Resolve trouble | Apply the scheduled setback and defenses. Process dry periods, beaver water changes, meadow succession and canopy closure when relevant. From rules 31 a field already in thicket loses one open-land plant kind before its land step changes, unless planned mowing takes it below thicket that turn. | New ground conditions and plant loss can trigger another cascade. |
 | 7. Admit arrivals | Check deck neighbors first, then nearby animals in Let them come. | Arrivals can count toward goals immediately but missed this turn's breeding and feeding. |
 | 8. Record progress | Long games update losses, weathered setbacks, wishes, dam effects and chapter goals. Daily games check the final wish after turn 16. | A wish is checked against the resulting patch. Briefly satisfying it between moves may not count. |
 | 9. Prepare the next move | Back in `playMove`, rotate or refill cards, reset slower additions and keep the wish near. | A saved move includes all these consequences. |
@@ -161,7 +161,7 @@ At a chapter boundary `isOver` becomes true. A simulator must issue `goOn` to co
 
 ## Reading a debug log
 
-Choose **Watch a replay** under Build a Patch or share **Copy replay link** from the move log. The page at `/#/play/replay?code=…` opens at the last move. Paste a short code or a log containing a replay line. Use the turn buttons or the move slider, then **Go on from here** to branch without saving. The page accepts up to 3,000 moves. A patch code does not capture campaign goals or world history. Older plain logs without a code cannot be replayed.
+Choose **Watch a replay** under Build a Patch or share **Copy replay link** from the move log. The page at `/#/play/replay?code=…` opens at the last move. Paste a short code or a log containing a replay line. Use the turn buttons or the move slider, then **Go on from here** to branch without saving. The page accepts up to 3,000 moves. A story patch code includes its starting knowledge, but not campaign goals or world history. Older plain logs without a code cannot be replayed.
 
 The [copy buttons](../app/src/components/game/CopyLog.tsx) expose three different views of the same history.
 

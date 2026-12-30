@@ -28,7 +28,7 @@ Use the [simulation guide](simulation.md) to follow a turn, inspect a loss or re
 
 The first world patch sets the difficulty until the world restarts. Restarting a patch, a map or the whole world has a different scope. Keep achievements separate so a player can start over without losing their record. Settings has its own reset for achievements.
 
-For the upcoming story campaign, each patch offers its own work. Invite volunteers there before pulling weeds, reducing the herd or mowing; use weeding before training a crew, and a one-off hunt before a yearly hunt. The starting knowledge shared between campaign patches is a separate delivery.
+For the upcoming story campaign, each patch offers its own work. Invite volunteers there before pulling weeds, reducing the herd or mowing; use weeding before training a crew, and a one-off hunt before a yearly hunt. A technique used in one patch is known in a later new patch, but volunteers must be invited locally. Each patch saves its starting knowledge for replay.
 
 **Saved games keep their rules.** The move log uses the original seed, version and help. Rules 24 made a one-time break with earlier saves and kept the balance of 23. Never repeat that reset. Changing a deck or an interaction can change a deal as surely as changing a formula. See [replay versions](implementation.md#long-games-and-replay-versions).
 
@@ -83,6 +83,8 @@ Settings picks a level for new games. The seed carries it, but the deal strips t
 | Hard | half again as fast | every 3 turns |
 
 Hard uses a 1.5 times breeding rate. Doubling it can overwhelm the yearly hunt once four deer are present. Gentle gives time to recover after missing a warning. The daily puzzle is the same for everyone.
+
+From rules 30, a place may set its own usual interval between scheduled invaders. Gentle multiplies it by 1.5 and Hard halves it, rounding to whole turns and never below two. The first arrival keeps its existing opening window. Places without an interval and saved games through rules 29 keep the table above. No existing place has an override yet.
 
 **Slower pace** is an optional trial for players who lose track of what they planted. Limit new species to two a turn. Allow two turns for most plants, three for shrubs and vines and five for trees. Young plants already count for points and goals. They cannot yet attract a new animal. Deer breed more slowly so the reduced planting rate does not hand them the opening.
 
@@ -143,6 +145,7 @@ A daily deal schedules invasions in the turn windows 2–4 and 7–9 and a setba
 
 An old field moves from open ground toward young woods. The basic interval is six turns in daily games and four in continuing games. Partial mowing trades effort for habitat without the losses of cutting everything at once.
 
+- **From rules 31:** six thriving native open-land plant kinds double the time between steps before thicket, without stopping succession. In thicket or young woods, one open-land plant kind leaves per turn, in patch order; dependent animals follow through the food web. Forecasts name the next losses, and mowing below thicket stops this loss. The thresholds and timing are game choices. At three clearcut Pennsylvania forest sites, grass or fern reduced survival of some planted tree seedlings compared with cleared plots, but not white pine survival ([McCormick and Bowersox 1997](https://research.fs.usda.gov/treesearch/15680)); that is not a meadow succession rate. Rules through 30 retain the previous land behavior.
 - **Nature's way first**: 6 meadow voles or more double the time it takes, until there is a thicket. In fenced plots nearly all tree seedlings were eaten where voles were many, and few in clearings without grass ([Ostfeld and Canham 1993](https://doi.org/10.2307/1939937)). Hunters thin the voles, so chapter 2 asks for both. A vole is always dealt early.
 - **Mowing**: a third for 4 effort, one step back, no harm. All of it for 5, back to open, but insects, life of the grass and what was growing tall lose half. For good, from chapter 2: a third each year for 20. The [Game Commission](https://www.pa.gov/agencies/pgc/habitat-management/landowner-assistance/improving-habitat-for-wildlife/mowing-and-wildlife) advises a third a year, after mid August.
 - **Left out**: fire, which the same page recommends, and deer, which slow trees but eat the wildflowers with them ([DiTommaso and others 2014](https://doi.org/10.1371/journal.pone.0091155)).

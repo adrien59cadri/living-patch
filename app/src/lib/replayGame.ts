@@ -1,4 +1,4 @@
-import type { Deck, Species, Symbiosis } from '../types';
+import type { Campaign, Deck, Species, Symbiosis } from '../types';
 import { codeIn, shortCodeIn } from './debugLog';
 import type { GameCode } from './debugLog';
 import { longGameIn, puzzleIn, wildGameIn } from './decks';
@@ -6,26 +6,31 @@ import { playable, OLDEST_RULES } from './rules';
 import { totalOf } from './score';
 import type { Board, Goal } from './board';
 import { stateAt, timelineOf } from './timeline';
+import { CAMPAIGN_WORK } from '../../../pack-tools/lib/vocabulary';
+import { campaignBoard } from './campaign';
 
-interface Data { decks: Deck[]; species: Species[]; symbiosis: Symbiosis[] }
+interface Data { decks: Deck[]; storyDecks?: Deck[]; storyCampaigns?: Campaign[]; species: Species[]; symbiosis: Symbiosis[] }
 const invalid = 'This game could not be replayed. Check the code and the enabled packs.';
 
 /** `tried` is there when a game was dealt but its moves or its check line do not fit, to find out where */
-export function replayGame(input: string, { decks, species, symbiosis }: Data) {
+export function replayGame(input: string, { decks, storyDecks = [], storyCampaigns = [], species, symbiosis }: Data) {
   let error = invalid;
   try {
     const text = input.trim();
     const log = /^(Short|Replay) code: /m.test(text) ? text : 'Short code: ' + text;
     let board: Board | null = null;
     let goal: Goal | null = null;
-    const deal = ({ place, mode, seed, rules = 1, help }: Omit<GameCode, 'moves'>) => {
+    const deal = ({ place, mode, seed, rules = 1, help, campaignId, campaignKnownAtStart }: Omit<GameCode, 'moves'>) => {
       if (rules < OLDEST_RULES || String(seed).includes('!pond1')) {
         error = 'This code is from an older version of the game. Start a new patch.';
         return null;
       }
       if (!seed || typeof seed !== 'string' || !['day', 'long', 'wild'].includes(mode)
         || !playable(rules)) return null;
-      const deck = decks.find(d => d.id === place);
+      if ((campaignId === undefined) !== (campaignKnownAtStart === undefined)) return null;
+      if (campaignKnownAtStart !== undefined && (!Array.isArray(campaignKnownAtStart)
+        || campaignKnownAtStart.some(id => !CAMPAIGN_WORK.some(work => work === id)) || mode !== 'wild' || help)) return null;
+      const deck = (campaignId === undefined ? decks : storyDecks).find(d => d.id === place);
       if (!deck) {
         if (place === 'elorn') error = 'Enable the France pack in Settings to replay this game.';
         return null;
@@ -42,8 +47,14 @@ export function replayGame(input: string, { decks, species, symbiosis }: Data) {
         goal = puzzle?.goal ?? null;
         board = puzzle?.board ?? null;
       } else {
-        board = mode === 'wild' ? wildGameIn(deck, species, symbiosis, seed, rules, help)
-          : longGameIn(deck, species, symbiosis, seed, rules, help);
+        if (campaignId !== undefined) {
+          const campaign = storyCampaigns.find(c => c.id === campaignId && c.story && c.steps.some(step => step.place === place));
+          if (!campaign) return null;
+          board = campaignBoard(campaign, place, { seed, rules, moves: [], campaignKnownAtStart }, { species, symbiosis, decks: storyDecks });
+        } else {
+          board = mode === 'wild' ? wildGameIn(deck, species, symbiosis, seed, rules, help)
+            : longGameIn(deck, species, symbiosis, seed, rules, help);
+        }
       }
       return board;
     };

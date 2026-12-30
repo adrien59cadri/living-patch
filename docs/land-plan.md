@@ -33,12 +33,17 @@ Two questions name the land: how much has grown up, and how wet it is. This plan
 
 **Not every wood is the same** (from the player). A thicket is not a wood, and woods differ among themselves. So a wood has two labels, not more steps:
 
-| | Says | Values to begin with |
-|---|---|---|
-| **Step** | How far it has grown | Thicket, young woods, shady woods |
-| **Kind** | What sort of wood it is | Mixed woodland, wet woods (swamp, floodplain), planted rows, rainforest |
+| | Says | Values to begin with | Evidence and limits |
+|---|---|---|---|
+| **Step** | How far it has grown | Thicket, young woods, shady woods | New Jersey old fields developed young forest [K98]; eastern old forests had canopy gaps and regrowth [K105]. Neither dates all these game steps |
+| **Kind: mixed woodland** | Trees of several kinds | Mixed woods | Pennsylvania's red-oak community has several hardwoods [K265]. Brittany's forest inventory separately maps mixed, broadleaf and conifer stands [K267]; it is not a species survey |
+| **Kind: wet woods** | Trees on wet ground | Swamp, floodplain | Pennsylvania describes seasonally flooded oak–hardwood forests [K266]. Along the Leyre in France, streamside gallery woodland includes alder, ash and oak [K273]; the account does not measure flooding |
+| **Kind: planted rows** | A planting pattern, not a single habitat | Planted rows | At Sore, France, rows include both pure pine and pine–birch mixtures [K122]. A Landes survey recorded birds, ground beetles and spiders across 27 stands [K268]. A direct comparison with natural mixed woods in eastern North America was not found in these sources |
+| **Kind: rainforest** | A regional, humid forest | Rainforest | Western Scotland's Atlantic oakwoods [K271] and the Great Smoky Mountains, which the US park service calls a temperate rainforest [K272]. A French rainforest site was not verified here; do not infer one from the Scottish example |
 
-The place and what grows there decide the kind. It says which species fit and what helps. **Planted rows** are a poor start, not a goal: one kind of tree, one age, little below. The work is to thin them and let others in. That would make a good scenario, like the pine rows of the Landes. Rainforest waits for a map that has one. None of this is sourced yet: read first, and only add a kind that a place uses.
+The place and what grows there decide the kind. It says which species fit and what helps. **Planted rows are not necessarily bare or single-species.** At two experimental sites, including Sore, pine–birch mixtures had less seed damage from an introduced bug than pure pine [K125]; that measures one pest, not overall biodiversity. A study of 27 Landes stands found associations between birds, ground beetles and spiders and stand and landscape variables [K268]; this is an observational comparison, not a thinning experiment. Two mature Landes pine stands had substantial understory roots [K269], not a count of understory species.
+
+**Thinning is a choice, not a guaranteed restoration.** In six young South Carolina longleaf plantations, randomly assigned treatments included thinning and untreated controls; birds and small mammals were more abundant and diverse in thinned treatments, while reptile and amphibian captures were too few to distinguish effects [K270]. That is not a Landes trial or a comparison with natural mixed woods. A local comparison of thinning alone against no thinning, including species gains and losses and later recovery, was not found for the Landes in the sources checked. Opening mixed oak woods at Gettysburg increased herb cover in the first growing season [K39], but was not a plantation study. Letting other trees in after thinning remains a scenario to test, not a promised outcome. Add a kind only when a place uses it.
 
 **Water beside it.** A pond that drains becomes open meadow, step 1, and then grows up like any field. On wet ground the names change (wet meadow, wet thicket, swamp), the steps do not. A pond holds no steps: trees that stand in it die [K89].
 
@@ -108,7 +113,7 @@ The player's idea. An invented Pennypack watershed field after its last crop: a 
 
 **What we have read**
 - After ploughing stops, plants come back slowly. In Minnesota, 91 years later, fields "still had only three quarters of the plant diversity and half of the plant productivity" of land never ploughed. The authors call for active help [K150]
-- Soil recovers steadily. In Midwest fields sown with perennial grass, carbon rose at a constant rate for 40 years, and would match unploughed prairie after 55 to 75 [K151]
+- In Midwest fields sown with perennial grass, carbon in the top 10 cm rose across a 40-year sequence; the projected 55 to 75 years to match unploughed prairie is not a measured recovery time [K151]
 - **Buckwheat** as a cover crop will "shade out and outcompete" what grows there. Sown meadow plants spend the first year on roots, need mowing against weeds, and stand by the third year. Or simply stop mowing: goldenrod, asters and milkweed "will come in on their own" [K152]
 - In ten New Jersey fields the share of plants from elsewhere fell only after 20 years or more, and vines and shrubs among them were moving into the shade [K153]
 
@@ -125,17 +130,17 @@ The player's idea. An invented Pennypack watershed field after its last crop: a 
 
 **Soil** is one bar with three states (worn out, mending, alive), in the box with water. Poor soil means less room for each kind, and more for weeds. No source gives a rate in turns.
 
-**Where soil counts** (decided by the player): in every place that people have changed and that needs to be brought back, not only the farm field. Wild places do not show it. How each starts is the player's proposal, to check against sources:
+**Where soil counts** (decided by the player): in every place that people have changed and that needs to be brought back, not only the farm field. Wild places do not show it. The starting states below are proposals, not measured soil-health categories. Carbon, nutrients and soil organisms are different measures; none alone establishes a game's bar.
 
-| Start | Soil |
-|---|---|
-| Former woodland | Alive: much humus |
-| Land full of native plants | Alive or mending |
-| Land with only invasive plants | A little worse than the same land with natives |
-| Backyard, turf | Worn out |
-| Farm field | Worn out |
+| Start | Proposed soil | What was found |
+|---|---|---|
+| Former woodland | Alive: much humus | Not established for a cleared site. Across northeastern studies, conversion to agriculture or development was associated with lower soil carbon, while forest harvest alone had no statistically significant overall effect [K274]. Maryland regrown forests still showed effects of past agriculture and grazing [K275] |
+| Land full of native plants | Alive or mending | Midwest native prairie had more organic carbon in the upper 50 cm than long-cultivated land [K276]. A general soil state for all native vegetation was not found |
+| Land with only invasive plants | A little worse than the same land with natives | Not established as a general ranking. Stiltgrass-invaded plots had less particulate organic carbon in one comparison [K278]; across 94 studies, a synthesis found higher average soil ammonium and nitrate in invaded ecosystems [K279]. Neither makes every invader's soil simply worse or better |
+| Backyard, turf | Worn out | In 12 New England clusters, yard soil carbon was lower than adjacent mown fields to 40 cm and second-growth forests to 60 cm, after accounting for site history; management varied [K277]. This does not establish that every lawn is worn out or compacted |
+| Farm field | Worn out | Northeast forest-to-agriculture comparisons found lower soil carbon [K274]; Midwest former fields under perennial grass accumulated carbon [K151]. Soil health and recovery vary by site and management, not just the label |
 
-**Turf** is a scenario of its own: a lawn or playing field, packed hard, mown short, one or two kinds of grass. What to weigh: mow less, dig up, or sow into it.
+**Turf** is a proposed scenario of its own: a short-mown lawn or playing field, perhaps compacted. What to weigh: mow less, dig up, or sow into it. A local soil or compaction measurement for the proposed site was not found.
 
 **Missing**: buckwheat, oats, ragweed, foxtail and earthworms are not in the Pennsylvania guide. Small and others' first-year New Jersey study is now available [K156]; see the [farm-field sheet](sheets/pennsylvania.md#worn-out-farm-field) for the plants and the limits of applying them locally. Worms need care: many in the north are not native.
 

@@ -12,12 +12,12 @@ describe('the story campaign map', () => {
       { ...old.steps[0], id: 'second', name: 'Second patch' },
     ] };
     const begin = vi.fn();
-    const view = render(<StoryMap campaign={campaign} done={0} onBegin={begin} />);
+    const view = render(<StoryMap campaign={campaign} decks={[]} games={{}} level="usual" done={0} onBegin={begin} />);
     fireEvent.click(screen.getByRole('button', { name: 'Begin First patch' }));
     expect(begin).toHaveBeenCalledOnce();
     expect(screen.queryByRole('button', { name: 'Begin Second patch' })).toBeNull();
     expect(screen.getByText(/Locked until/)).toBeVisible();
-    view.rerender(<StoryMap campaign={campaign} done={1} onBegin={begin} />);
+    view.rerender(<StoryMap campaign={campaign} decks={[]} games={{}} level="usual" done={1} onBegin={begin} />);
     expect(screen.getByText('· Finished')).toBeVisible();
     expect(screen.getByRole('button', { name: 'Begin Second patch' })).toBeVisible();
   });
@@ -35,5 +35,15 @@ describe('the story campaign map', () => {
     expect(data.decks.some(d => d.id === storyDeck.id)).toBe(false);
     expect(data.storyCampaigns.map(c => c.id)).toEqual([story.id]);
     expect(data.campaigns.some(c => c.id === story.id)).toBe(false);
+  });
+
+  it('describes the actual pressure of a new and an older saved patch', () => {
+    const { decks, campaigns } = buildIndexes([basePack]);
+    const deck = { ...decks[0], invader_every: 5, grazing: { start: 6 } };
+    const campaign = { ...campaigns[0], steps: [{ ...campaigns[0].steps[0], place: deck.id, start: undefined }] };
+    const view = render(<StoryMap campaign={campaign} decks={[deck]} games={{}} level="gentle" done={0} onBegin={() => {}} />);
+    expect(screen.getByText('Herd at the start: 6. After the first arrival, an invader is scheduled every 8 turns.')).toBeVisible();
+    view.rerender(<StoryMap campaign={campaign} decks={[deck]} games={{ [deck.id]: { seed: 'long-hard-a', rules: 29, moves: [] } }} level="gentle" done={0} onBegin={() => {}} />);
+    expect(screen.getByText('Herd at the start: 6. After the first arrival, an invader is scheduled every 3 turns.')).toBeVisible();
   });
 });

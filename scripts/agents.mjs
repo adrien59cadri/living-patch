@@ -13,12 +13,56 @@ export const workerOf = body => new RegExp(`^\\*\\*Worker:\\*\\* (${NAME})`, 'm'
 
 /** The newest "**Review by Name:** taken", "passed <commit>" or "changes" */
 export function reviewOf(comments) {
-  const mark = new RegExp(`^\\*\\*Review by (${NAME}):\\*\\* (taken|passed ([0-9a-f]{7,40})|changes)`);
+  const mark = new RegExp(`^\\*\\*Review by (${NAME}):\\*\\* (taken|passed ([0-9a-f]{7,40})|changes)`, 'm');
+  const read = body => {
+    let fence;
+    let quotedFence;
+    let quotedParagraph = false;
+    const block = /^ {0,3}(?:#{1,6}(?:[ \t]|$)|`{3,}|~{3,}|(?:[-+*]|1[.)])[ \t]+\S|(?:\*[ \t]*){3,}$|(?:-[ \t]*){3,}$|(?:_[ \t]*){3,}$)/;
+    const lines = (body ?? '').split(/\r?\n/).map(line => {
+      if (fence) {
+        const close = /^ {0,3}(`+|~+)[ \t]*$/.exec(line);
+        if (close && close[1][0] === fence[0] && close[1].length >= fence.length) fence = undefined;
+        return '';
+      }
+      const quote = /^(?: {0,3}>[ \t]?)+/.exec(line);
+      if (quote) {
+        const content = line.slice(quote[0].length);
+        const close = /^ {0,3}(`+|~+)[ \t]*$/.exec(content);
+        if (quotedFence) {
+          if (close && close[1][0] === quotedFence[0] && close[1].length >= quotedFence.length) quotedFence = undefined;
+        } else {
+          const open = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(content);
+          if (open && (open[1][0] !== '`' || !open[2].includes('`'))) quotedFence = open[1];
+          const text = content.replace(/^ {0,3}(?:(?:[-+*]|\d{1,9}[.)])[ \t]+)+/, '');
+          quotedParagraph = !quotedFence && !!text.trim() && !block.test(text);
+        }
+        return '';
+      }
+      quotedFence = undefined;
+      if (quotedParagraph && line.trim() && !block.test(line)) return '';
+      quotedParagraph = false;
+      if (/^( {4}|\t)/.test(line)) return '';
+      const open = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
+      if (open && (open[1][0] !== '`' || !open[2].includes('`'))) {
+        fence = open[1];
+        return '';
+      }
+      return line;
+    });
+    for (const paragraph of lines.join('\n').split(/\n[ \t]*\n/)) {
+      const withoutCode = paragraph.replace(/(?<!`)(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)/g,
+        code => code.replace(/[^\n]/g, ' '));
+      const match = mark.exec(withoutCode);
+      if (match) return match;
+    }
+  };
   return comments
-    .filter(c => trusted(c.user) && mark.test(c.body))
+    .filter(c => trusted(c.user))
     .sort((a, b) => a.created_at.localeCompare(b.created_at))
-    .map(c => {
-      const [, by, verdict, commit] = mark.exec(c.body);
+    .map(c => read(c.body))
+    .filter(Boolean)
+    .map(([, by, verdict, commit]) => {
       return { by, verdict: commit ? 'passed' : verdict, commit };
     })
     .at(-1);

@@ -1,10 +1,11 @@
 /** How a field closes in, a wood opens and a pond rises or drains, and what mowing and felling do. */
 import type { Board, GameState } from './board';
-import { countOf, isAtHome, isLasting, leftDry } from './ground';
-import { CLOSES_EVERY, CROWNS_CLOSE_AFTER, DAILY_CLOSES_EVERY, GAPS, GROWN, LIGHT, OPEN, SHADY_WOODS, THICKET, TREES_CUT, VOLES_HOLD, WOOD_CLOSES_EVERY, YOUNG_WOODS, isFloorPlant, isOpenLife, isWoody, ladderOf } from './land';
+import { countOf, isAtHome, isLasting, isPlant, leftDry } from './ground';
+import { CLOSES_EVERY, CROWNS_CLOSE_AFTER, DAILY_CLOSES_EVERY, GAPS, GROWN, LIGHT, MEADOW_CROWD, OPEN, SHADY_WOODS, THICKET, TREES_CUT, VOLES_HOLD, WOOD_CLOSES_EVERY, YOUNG_WOODS, isFloorPlant, isOpenLife, isWoody, ladderOf } from './land';
 import { canLive, removeFrom } from './needs';
-import { MIN_CHOICES } from './numbers';
+import { MIN_CHOICES, THRIVING_AT } from './numbers';
 import { HELPERS_DID } from './nursery';
+import { THICKET_PLANT_RULES } from './rules';
 import { linksOf } from './score';
 import { WATER } from './water';
 
@@ -18,7 +19,12 @@ export const seedlingEaters = (board: Board, state: Pick<GameState, 'patch' | 'c
   state.patch.filter(id => board.speciesById.get(id)!.eats_seedlings).reduce((sum, id) => sum + countOf(board, state, id), 0);
 
 /** What has no place here at this step */
-export const leftAt = (board: Board, state: GameState, step: number) => state.patch.filter(id => ladderOf(state)!.fit(board.speciesById.get(id)!, step) === 'none');
+export const leftAt = (board: Board, state: GameState, step: number) => state.patch.filter(id => {
+  const species = board.speciesById.get(id)!;
+  if ((board.rules ?? 0) >= THICKET_PLANT_RULES && state.woody !== undefined && step > state.woody
+    && (!isPlant(species) || isOpenLife(species))) return false;
+  return ladderOf(state)!.fit(species, step) === 'none';
+});
 /** The land goes to this step, by itself or by work. What is at home in it is next in the pile */
 export function setStep(board: Board, state: GameState, step: number): GameState {
   const { key, left } = ladderOf(state)!;
@@ -33,15 +39,33 @@ export function closesNext(board: Board, state: GameState): number | null {
   if (state.light) return state.long?.keepsGaps ? null : state.opened! + CROWNS_CLOSE_AFTER;
   const top = state.goesOn ? SHADY_WOODS : YOUNG_WOODS;
   if (state.woody === undefined || state.woody === top || (state.long?.hasMowing && state.woody > OPEN)) return null;
-  const every = state.goesOn && state.woody >= THICKET ? WOOD_CLOSES_EVERY : closesEvery(board) * (isHeldByVoles(board, state) ? 2 : 1);
+  const held = isHeldByVoles(board, state) || isCrowded(board, state);
+  const every = state.goesOn && state.woody >= THICKET ? WOOD_CLOSES_EVERY : closesEvery(board) * (held ? 2 : 1);
   return every * (Math.floor(state.turn / every) + 1);
 }
 /** Voles eat seedlings under standing grass. What has grown into a thicket is beyond them */
 const isHeldByVoles = (board: Board, state: GameState) => state.woody !== undefined && state.woody < THICKET && seedlingEaters(board, state) >= VOLES_HOLD;
+const isCrowded = (board: Board, state: GameState) => (board.rules ?? 0) >= THICKET_PLANT_RULES && state.woody !== undefined && state.woody < THICKET
+  && state.patch.filter(id => {
+    const species = board.speciesById.get(id)!;
+    return isPlant(species) && isOpenLife(species) && (!species.status || species.status === 'n' || species.status === 'nb')
+      && countOf(board, state, id) >= THRIVING_AT;
+  }).length >= MEADOW_CROWD;
 
 /** The end of a turn for land that grows up */
-export const landTurn = (board: Board, before: GameState, state: GameState): GameState =>
-  state.woody !== undefined ? closeIn(board, before, state) : state.light !== undefined ? lightTurn(board, before, state) : state;
+export function landTurn(board: Board, before: GameState, state: GameState): GameState {
+  if (state.woody !== undefined) {
+    const mowingBack = before.long?.hasMowing && before.woody === THICKET && state.turn % CLOSES_EVERY === 0;
+    const plants = (board.rules ?? 0) >= THICKET_PLANT_RULES && (before.woody ?? 0) >= THICKET && !mowingBack
+      ? state.patch.filter(id => {
+        const species = board.speciesById.get(id)!;
+        return isPlant(species) && isOpenLife(species);
+      }).slice(0, 1) : [];
+    const after = plants.length ? removeFrom(board, state, plants.map(id => ({ id, reason: 'could not stay as the thicket closed in and trees took over the meadow' }))) : state;
+    return closeIn(board, before, after);
+  }
+  return state.light !== undefined ? lightTurn(board, before, state) : state;
+}
 
 function closeIn(board: Board, before: GameState, state: GameState): GameState {
   if (before.long?.hasMowing && before.woody! > 1 && state.turn % CLOSES_EVERY === 0) {

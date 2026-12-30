@@ -49,12 +49,9 @@ Three agents share this list, each under its own name. Say yours, and never writ
 
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
-| 139 | [Known, accessible, paid](#139-known-accessible-paid) | Rules | Medium | 1 | Open |
-| 167 | [Pressures of each patch](#167-pressures-of-each-patch) | Rules | Small | 1 | Open |
-| 159 | [Campaign patch 1: the creek](#159-campaign-patch-1-the-creek) | Data, rules | Medium | 1 | After 139, 158 and 167 |
+| 159 | [Campaign patch 1: the creek](#159-campaign-patch-1-the-creek) | Data, rules | Medium | 1 | Open |
 | 155 | [A thicket loses its meadow life](#155-a-thicket-loses-its-meadow-life) | Script, then rules | Medium | 1 | Open |
-| 160 | [A dry creek that becomes a pond](#160-a-dry-creek-that-becomes-a-pond) | Script | Medium | 1 | Open |
-| 169 | [Build the dry creek's land](#169-build-the-dry-creeks-land) | Rules | Large | 1 | After 160 |
+| 169 | [Build the dry creek's land](#169-build-the-dry-creeks-land) | Rules | Large | 1 | Open |
 | 161 | [Campaign patch 2: the dry creek](#161-campaign-patch-2-the-dry-creek) | Data, game | Medium | 1 | After 159 and 169 |
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | After 161 |
 | 166 | [The end of a mission](#166-the-end-of-a-mission) | App | Medium | 1 | After 159 |
@@ -66,25 +63,19 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
 | 62 | [Smaller screens](#62-smaller-screens) | Repo | Small | 2 | Open |
 | 127 | [Build the goals for daily patches](#127-build-the-goals-for-daily-patches) | Game | Small | 2 | Open |
-| 174 | [A box of pieces for new maps](#174-a-box-of-pieces-for-new-maps) | Script | Medium | 2 | Open |
-| 175 | [Keep a game that cannot be replayed](#175-keep-a-game-that-cannot-be-replayed) | App | Medium | 2 | Open |
-| 165 | [Tools in the encyclopedia](#165-tools-in-the-encyclopedia) | App | Medium | 2 | Open |
+| 177 | [Put the modes first in How to play](#177-put-the-modes-first-in-how-to-play) | App | Small | 2 | Open |
+| 178 | [Guard the action pricing boundary](#178-guard-the-action-pricing-boundary) | Repo | Small | 2 | Open |
+| 179 | [Inspect unused-code findings](#179-inspect-unused-code-findings) | Repo | Small | 2 | Open |
+| 180 | [Separate archive inputs from the game screen](#180-separate-archive-inputs-from-the-game-screen) | App | Small | 2 | After 62 |
 | 142 | [Soil that recovers](#142-soil-that-recovers) | Script, then rules | Medium | 3 | Open |
 | 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 3 | After 161 |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | 3 | Later |
-| 84 | [Sources for kinds of wood](#84-sources-for-kinds-of-wood) | Research | Small | 3 | Open |
-| 119 | [Sources for how soil starts](#119-sources-for-how-soil-starts) | Research | Small | 3 | Open |
-| 120 | [From turf to meadow](#120-from-turf-to-meadow) | Research | Small | 3 | Open |
-| 94 | [Animals that need a large range](#94-animals-that-need-a-large-range) | Research | Small | 3 | Open |
 | 98 | [Pollution, from the street to the sea](#98-pollution-from-the-street-to-the-sea) | Research, design | Medium | 3 | Open |
-| 122 | [What pollution does to life](#122-what-pollution-does-to-life) | Research | Small | 3 | Open |
 | 123 | [A rule for pollution](#123-a-rule-for-pollution) | Design | Small | 3 | After 98 and 122 |
-| 99 | [A score for endangered species](#99-a-score-for-endangered-species) | Data, design | Medium | 3 | Open |
 | 67 | [Bird facts from Cornell's guide](#67-bird-facts-from-cornells-guide) | Script, skill | Medium | 3 | Needs Cornell's terms |
 | 148 | [A scenario that grows a wood](#148-a-scenario-that-grows-a-wood) | Game | Medium | 3 | Later |
 | 149 | [The wood scenario on screen, then switch it on](#149-the-wood-scenario-on-screen-then-switch-it-on) | Game | Medium | 3 | After 148 |
 | 54 | [Effort that can't be hoarded](#54-effort-that-cant-be-hoarded) | Rules | Medium | 3 | Later |
-| 144 | [More ways for small teams](#144-more-ways-for-small-teams) | Research | Small | 3 | Open |
 | 164 | [Take the old world away](#164-take-the-old-world-away) | App | Medium | 3 | After 161 and 163 |
 | 152 | [Where the fish ladder goes](#152-where-the-fish-ladder-goes) | Design | Small | 3 | Parked |
 | 66 | [Place sheets: the salmon river](#66-place-sheets-the-salmon-river) | Research | Medium | 3 | Parked |
@@ -207,6 +198,30 @@ The reviewer suggests 1 first, with more places than one needs to finish. See [m
 - Move code, do not redesign. Same words, same order, same keyboard steps
 
 **Done when** no function in the file is over 120 lines, unit and browser tests pass unchanged, and pictures at 360 px before and after are the same.
+
+## 177. Put the modes first in How to play
+
+The [audit](audit.md) found that trial details obscure the choice of modes. Lead with the short Campaign, Skirmish and Archive descriptions, and keep the longer trial instructions in clearly optional sections. Preserve the rules and links.
+
+**Done when** a reader can find each mode and the optional trial instructions at 360 px, with a browser test for their order and links.
+
+## 178. Guard the action pricing boundary
+
+The [audit](audit.md) found a cycle between actions and prices that has since been removed. Add a focused automated check that prevents this runtime dependency cycle from returning, without changing prices or game rules.
+
+**Done when** the check passes on the current imports and fails on a representative cycle.
+
+## 179. Inspect unused-code findings
+
+The [audit](audit.md) could not run the installed unused-code check. Run `npm run check:unused` with the project dependencies installed, investigate its findings against actual entry points and tests, and report false positives and candidates separately. Do not remove code on the tool's report alone.
+
+**Done when** the findings and evidence are recorded, with separate small tasks for any safe removal.
+
+## 180. Separate archive inputs from the game screen
+
+The [inventory](implementation.md#archive-boundaries) identifies world state read inside the shared game screen. After task 62, move those archive inputs behind the existing page boundary without changing the screen, replay, storage or game rules. Do not remove the archive before task 164.
+
+**Done when** campaign and single-patch games retain their existing behavior, and tests cover archive inputs and saved games.
 
 ## 125. Smaller screens: Map
 
@@ -398,27 +413,6 @@ Since rules 26 ([#332](https://github.com/adrien59cadri/living-patch/pull/332)) 
 
 **Done when** the trial is in `docs/simulation-audit.md` with a clear answer, and a test covers a move, a full neighbor and a neighbor whose land does not suit.
 
-## 84. Sources for kinds of wood
-
-**Goal.** The player's ideas in the [land plan](land-plan.md) have no sources yet. Find them, or say what is not known. **Research only.**
-
-**Find**
-- **Kinds of wood** in the east of North America and in France: mixed, wet, planted rows, and where a rainforest would fit. What lives in planted rows compared with mixed woods, and what thinning them does. Start with the pines of the Landes
-
-**Done when** the plan's table on wood has a source or "not found" in each row. Soil is [task 119](#119-sources-for-how-soil-starts), turf [task 120](#120-from-turf-to-meadow).
-
-## 119. Sources for how soil starts
-
-For the [land plan](land-plan.md): former woodland, land with natives, land with invasive plants only, turf, farm field. Is soil under invasive plants really worse? It may depend on the plant.
-
-**Done when** the plan's table on soil has a source or "not found" in each row.
-
-## 120. From turf to meadow
-
-Find a real lawn or playing field near Philadelphia that was changed, with the work, cost and failures. Mow less, dig up, or sow into it.
-
-**Done when** turf has a [place sheet](maps.md#place-sheet), or a reason why not.
-
 ## 88. Each place is fixed its own way
 
 **Since the new direction**: no retrofit of the old world's places. What stays is the rule for every new patch: it has a job that no other patch has. Use [ways to fix](ways-to-fix.md) for the campaign's later maps, once the first can be played.
@@ -463,21 +457,9 @@ Build what the [trial](simulation-audit.md#places-that-need-a-neighbor) supports
 
 **Deliver** a section in the world plan, at most 700 words, with steps that can each be merged alone and at most four questions for the player.
 
-## 94. Animals that need a large range
-
-**Goal.** From the player: new species that need more room than one patch, as a reason to connect places and a reward for a whole map.
-
-**Find**, for Pennsylvania: how large a range is or how long a stretch of river, for males and females, with the study and where it was made. What land it needs. What cuts it off, such as roads or dams, and a case where joining land brought it back or failed to.
-
-**Start with** bobcat, black bear, fisher and river otter. France is [task 121](#121-french-animals-that-need-a-large-range). Say which are already in our lists. The Game Commission's annual reports hold bobcat ranges, but their old addresses no longer work.
-
-**Watch out**: keep what a study measured apart from the number of places that a game would ask for. That number is a rule of the game.
-
-**Done when** `docs/knowledge/` has one page with a table, a source for each number and "not found" where there is none, and two or three animals are proposed for [chapter 5](#93-chapter-5-for-the-whole-map).
-
 ## 121. French animals that need a large range
 
-As [task 94](#94-animals-that-need-a-large-range), on the same page: otter, lynx, golden eagle, black stork and the wolves of the Écrins.
+As [task 94](tasks-done.md), on the same page: otter, lynx, golden eagle, black stork and the wolves of the Écrins.
 
 ## 117. Place sheet: the Camargue
 
@@ -487,7 +469,7 @@ Start with [Climate-ADAPT](https://climate-adapt.eea.europa.eu/en/metadata/case-
 
 ## 98. Pollution, from the street to the sea
 
-**Goal.** From the player, for a late stage of the campaign: trash and dirty water, and the many ways to fight them. Start from the [first notes](knowledge/pollution.md). **Research only.** What pollution does is [task 122](#122-what-pollution-does-to-life), the rule [task 123](#123-a-rule-for-pollution).
+**Goal.** From the player, for a late stage of the campaign: trash and dirty water, and the many ways to fight them. Start from the [first notes](knowledge/pollution.md). **Research only.** What pollution does is [task 122](tasks-done.md), the rule [task 123](#123-a-rule-for-pollution).
 
 **Find**
 - **How to stop and catch litter**: an independent study for each tool: how much it catches, what it costs each year, and which animals it harms. So far most numbers come from the operators
@@ -497,15 +479,6 @@ Start with [Climate-ADAPT](https://climate-adapt.eea.europa.eu/en/metadata/case-
 
 **Done when** the notes have K numbers and grades.
 
-## 122. What pollution does to life
-
-For the [notes on pollution](knowledge/pollution.md):
-- What trash does to plants and animals that we have, by name: nests, turtles, fish, marsh grass. And mangroves, from the full paper
-- What oysters and mussels take out of the water, what they cannot, and how clean it must be before they live there
-- One other kind of pollution with good evidence near Philadelphia, such as road salt or sewage after rain
-
-**Done when** each has a source with a grade, or "not found".
-
 ## 123. A rule for pollution
 
 **Since the new direction**: for one campaign map. No code.
@@ -513,24 +486,6 @@ For the [notes on pollution](knowledge/pollution.md):
 From tasks 98 and 122, propose the smallest rule that makes a real choice between stopping, catching and cleaning, on one watershed. A bin takes effort every turn, a law is slow and then lasts. No new water system: use the [water box](water-plan.md).
 
 **Done when** a page of at most 700 words names the first place, the rule, and at most four questions for the player.
-
-## 99. A score for endangered species
-
-**Since the new direction**: it counts the campaign and Skirmish, and shows in the achievements, not on a world map.
-
-**Goal.** From the player: one overall score for how much the player's patches support endangered species.
-
-**Check the data first.** 57 of our 740 species are marked near threatened or worse, by their state in the whole world. Some look wrong or old. Compare each with the Red List and record the day. A species can be safe in the world and rare in Pennsylvania, so say which one the score counts, and check that the [license](licenses.md) allows using the state's list.
-
-**Propose**
-- What counts: a species that does well when a chapter ends, not one that only passed by. Each kind once for a map, or more for more places
-- Whether a rarer one counts more. A place without any should not feel like a failure
-- Where it shows: on the world map and in the achievements, with names and not only a number
-- How to avoid a wrong lesson: rare animals must not become cards to collect, and a patch in the game does not save them. Name what helps in real life
-
-**Watch out**: it only reads games, so no rule changes and old saves count. Never show where a rare species lives.
-
-**Done when** the list is checked with sources, and one proposal with a picture is ready for the player.
 
 ## 109. One waterfront for the Delaware
 
@@ -568,7 +523,7 @@ Found nothing after an honest look? Write "not found" with where you looked. Tha
 
 **Since the new direction**: parked. A species that ties several maps together could carry the story. Without the world map, only the campaign can show it.
 
-**Goal.** The player's idea: [three levels of connection](maps.md#what-joins-places-on-three-levels). Places on a map are truly connected, the world map joins maps, and a species is safe only when several places are healthy. **No code changes.** Start from the page of [task 94](#94-animals-that-need-a-large-range).
+**Goal.** The player's idea: [three levels of connection](maps.md#what-joins-places-on-three-levels). Places on a map are truly connected, the world map joins maps, and a species is safe only when several places are healthy. **No code changes.** Start from the page of [task 94](tasks-done.md).
 
 **Find**
 - Three species for the maps, each with a study that shows one population in several places. The salmon and seals of Mont-Saint-Michel are the first. One for Pennypack or the Delaware
@@ -578,7 +533,7 @@ Found nothing after an honest look? Write "not found" with where you looked. Tha
 **Then propose**
 1. When a species of the map counts as healthy: a rule in one sentence, that reads the saved places and changes none of them
 2. What the map and the world map show, with a sketch in words, for a phone first
-3. How it fits with [chapter 5](#93-chapter-5-for-the-whole-map) and the [score for endangered species](#99-a-score-for-endangered-species), so that there are not three scores
+3. How it fits with [chapter 5](#93-chapter-5-for-the-whole-map) and the [score for endangered species](tasks-done.md), so that there are not three scores
 
 **Deliver** a section in the world plan, at most 700 words, with steps that can each be merged alone and at most three questions for the player.
 
@@ -612,25 +567,13 @@ Build the three starts and goals that passed in the [measurement](simulation-aud
 
 **Done when** no place of today is lost, each future place stands on its own river, and all checks pass. Klamath and a UK map wait for their research.
 
-## 139. Known, accessible, paid
-
-From the player: a technique works in a patch when it is **known**, **accessible** in this place and chapter, and **paid** for ([rules](learning-tree.md#what-the-player-sees)). In the campaign the [technology tree](story-campaign.md#the-technology-tree) decides what is known. This task builds that, without a campaign patch yet.
-
-One pull request each:
-1. **One list.** Give each action in `actions.ts` what it needs first. For the campaign: weeding, a one-off hunt and mowing need volunteers, automatic weeding needs weeding, a yearly hunt needs a one-off hunt. A deck of the campaign names the tools that it has. All other tools do not exist there, not even as locked ones. Every other game stays as it is
-2. **Saved with a new campaign game**: what is known when it begins, so that it plays back the same. Keep it simple: the campaign save gets its own number, and a save with an older number starts over, with a message. Older games know everything they could do. What a new Skirmish game may use is [task 171](#171-skirmish-uses-what-the-campaign-unlocked): build nothing for Skirmish here
-
-A locked tool of the tree says what it needs, such as "Invite volunteers first". A tool left out of a patch on purpose, such as the yearly hunt in the second one, says why.
-
-**Done when** a test deck has only the tools of the tree, tests cover each "needs" in legality, price and display, undo works, `npm run parity` passes, and the design and How to play say it.
-
 ## 140. Volunteer levels that do something new
 
 **Since the new direction**: in the campaign volunteers open other work. Look at levels again after the first map has been played, so that there are not two systems.
 
 From the player: volunteers can rise one level in each chapter, and **each level is paid**, as training is today. Level 1 is invited in chapter 1. In chapter 2 you pay to raise it to level 2, and so on.
 
-- Each level does a job of its own, not only 1 more effort ([measured](simulation-audit.md#volunteers-that-level-up-with-each-chapter-rules-24-december-2026)). Pulling weeds by itself is a technique apart, learned later ([task 139](#139-known-accessible-paid))
+- Each level does a job of its own, not only 1 more effort ([measured](simulation-audit.md#volunteers-that-level-up-with-each-chapter-rules-24-december-2026)). Pulling weeds by itself is a technique apart, learned later ([task 139](tasks-done.md))
 - Try two or three jobs outside the game's code, with their price. Each place has its own team, so its levels may differ
 - A level counts as good if taking it is not always the best move, and the Meadow does not lose more than today
 - Then build it behind a new rules version. Older games keep their rules
@@ -648,25 +591,11 @@ From the player: volunteers can rise one level in each chapter, and **each level
 
 **Done when** the trial shows a field that is harder than the Meadow and can still be finished, and the building steps are tasks.
 
-## 144. More ways for small teams
-
-**Goal.** [What restoration teams can do](knowledge/restoration-work.md) still lacks a third way to hold a bank, to remove weeds and to let fish pass, and most local prices, permits and upkeep. Look for these, first near Philadelphia. Write "not found" where nothing turns up, and invent no step of the [learning tree](learning-tree.md) meanwhile.
-
-**Done when** each of the three jobs has a third sourced way, or the page says where was looked.
-
 ## 159. Campaign patch 1: the creek
 
 [The creek](story-campaign.md#①-the-creek), with plain text: its deck, start, two beats and goals. A new rules number only if one is needed, for the campaign's places alone.
 
 **Done when** the careful bot finishes 48 of 48 deals or the pull request says why not, planting alone does not finish it, and older games play back the same.
-
-## 160. A dry creek that becomes a pond
-
-**A trial, no game changes**, outside the game's code like the others in the [audit](simulation-audit.md). It is for the new land of [patch 2](story-campaign.md#②-the-dry-creek): thicket, creek banks with trees, beaver pond, played as Let them come. Beavers build the dam, never the player.
-
-48 deals of each: mow and plant, mow without planting, plant without mowing, and neither fence nor hunt. Try 2 to 4 mowings, and 3 to 6 turns until an opened third closes. Start with 3 deer that breed half as fast.
-
-**Done when** `docs/simulation-audit.md` has the numbers and recommends one setting where the first way wins and the others do not, or says that none was found. Building is [task 169](#169-build-the-dry-creeks-land).
 
 ## 161. Campaign patch 2: the dry creek
 
@@ -686,14 +615,6 @@ Not before the campaign's first map is played and liked. List first what depends
 
 **Done when** the player has said yes to the list, and removing is split into small steps.
 
-## 165. Tools in the encyclopedia
-
-From the player: tools and actions are a collection, like species and places. One page lists them all, by branch, from the list in `actions.ts`, so that nothing is written twice. Each tool says what it does, what it needs first, its price, where it can be used, and what people really do, with a source or "not found". It also says whether the campaign has it yet.
-
-Look first at what [In real life](../app/src/pages/RealLifePage.tsx) already tells, and extend it rather than repeat it. No rules change. Ideas that are not built, such as feeders, are not listed.
-
-**Done when** every action of the game has its entry, a test finds none missing, and pictures at 360 px are in the pull request.
-
 ## 166. The end of a mission
 
 The [last screen of a campaign patch](story-campaign.md#the-end-of-a-mission): the species that hold the web together, the work that changed the most, and the technology tree with what was unlocked. Extend `MissionEnd.tsx`, and leave the older trial's screen as it is.
@@ -703,17 +624,6 @@ The [last screen of a campaign patch](story-campaign.md#the-end-of-a-mission): t
 - Name a species "keystone" only where the data says so
 
 **Done when** tests cover a game with and without each tool, pictures at 360 px of ① are in the pull request, and a screen reader gets the same as the eye.
-
-## 167. Pressures of each patch
-
-From the player: each patch has its own rate of deer and invasive plants, which decides the tools it needs ([table](story-campaign.md#each-patch-has-its-own-pressures)). Deer have it already (`grazing` in the deck). Invasive plants do not: `invaderEvery` in `level.ts` is the same everywhere.
-
-- Let a deck say after how many turns something new invades. Without it, everything stays as today
-- Difficulty works on top: Gentle is half again as slow and Hard twice as fast as the patch's own rate, as 9, 6 and 3 are today. Round to whole turns, never below 2
-- The place says it in words, such as "Many deer. Weeds come often"
-- Set it for no place of today. The campaign's decks use it
-
-**Done when** tests cover two decks with different rates on all three difficulties, every older game plays back the same (`npm run parity`), and the design says it.
 
 ## 168. Balance the first campaign map
 
@@ -727,7 +637,7 @@ From the player: the campaign leads, and tools may change for it ([rules](story-
 
 ## 169. Build the dry creek's land
 
-Build the setting that the trial of [task 160](#160-a-dry-creek-that-becomes-a-pond) supports, behind a new rules number and for this patch only: mowing opens a third, an opened third without a young tree closes again, bank trees bring beavers, and four beavers raise the water step by step. Keep the steps of thicket and water that `land.ts` and `water.ts` have. If beavers lose their food, they leave and the water falls.
+Build the setting that the trial of [task 160](tasks-done.md) supports, behind a new rules number and for this patch only: mowing opens a third, an opened third without a young tree closes again, bank trees bring beavers, and four beavers raise the water step by step. Keep the steps of thicket and water that `land.ts` and `water.ts` have. If beavers lose their food, they leave and the water falls.
 
 If the trial found no setting, stop and ask in the pull request.
 
@@ -749,24 +659,3 @@ From the player: technology is earned in the campaign. What it has not unlocked 
 From the player: the campaign is the tutorial. Once the first map can be played, a new player starts there, not in the daily puzzle. Skirmish and the daily puzzle stay in the menu. The guide of today says that it is for Skirmish.
 
 **Done when** browser tests at 360 px cover a new player and a returning one, old links open as before, and How to play says it.
-
-## 174. A box of pieces for new maps
-
-From the player: document the actions and the IDs properly, so that new maps can be put together from them like pieces of a puzzle. The plans for places are documented already: keep them. The species don't change, so don't copy the catalogue.
-
-A script writes `docs/pieces.md` from the data and code, never by hand:
-- **Actions:** each with its ID, what it does, what it needs first, its price and where it can be used
-- **Places:** every place and planned place with its ID, map, land, actions, links to other places, and a link to its plan or sheet if there is one
-- **Species:** only the IDs that each place uses, with a pointer to the catalogue
-
-Say which command writes it, and let a check fail when it is out of date. Add no new facts and remove no plan.
-
-**Done when** the page lists every deck, planned place and action, a test finds none missing, and `npm run check` passes. It links from [the story campaign](story-campaign.md).
-
-## 175. Keep a game that cannot be replayed
-
-From the [audit](audit.md), finding 1: when a saved game no longer replays, the screen shows a new one, and the next move saves over it.
-
-Keep the old save, say what happened, and ask before starting over. The campaign may then start over, as [decided](#tasks-to-pick-up).
-
-**Done when** tests cover a save that replays and one that does not in the daily puzzle, the long game and the world, and nothing is overwritten without a yes.

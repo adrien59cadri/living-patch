@@ -77,10 +77,21 @@ interface MissionProps {
   end: (state: GameState) => ReactNode;
 }
 
-interface Props { replay?: Timeline; region?: string; board: Board; goal: Goal | null; shelf: Shelf; place: string; mode: Mode; connected?: Deck[]; mission?: MissionProps; /** What this patch opens on the map */ opens?: (state: GameState) => ReactNode; /** Where the map is, and what this patch could give next door */ mapOf?: (state: GameState) => ComponentProps<typeof ChapterEnd>['map'] }
+interface Props { replay?: Timeline; initialLine?: Timeline; region?: string; board: Board; goal: Goal | null; shelf: Shelf; place: string; mode: Mode; connected?: Deck[]; mission?: MissionProps; /** What this patch opens on the map */ opens?: (state: GameState) => ReactNode; /** Where the map is, and what this patch could give next door */ mapOf?: (state: GameState) => ComponentProps<typeof ChapterEnd>['map'] }
 
-function useGame({ replay, region, board, shelf, place, mode }: Props) {
-  const [line, setLine] = useState<Timeline>(() => replay ?? timelineOf(board, shelf.read()) ?? timelineOf(board, [])!);
+function useLearned(board: Board, state: GameState, watching: { from: number; playing: boolean } | null, region: string | undefined, mode: Mode, replay: Timeline | undefined) {
+  // What was learned here stays learned for the whole map. Not while watching, as that is the past
+  useEffect(() => {
+    if (!replay && !watching && region && mode === 'wild') saveLearned(region, learnedIn(board, state));
+  }, [board, state, watching, region, mode, replay]);
+}
+
+function useGame({ replay, initialLine, region, board, shelf, place, mode }: Props) {
+  const [line, setLine] = useState<Timeline>(() => {
+    const restored = replay ?? initialLine ?? timelineOf(board, shelf.read());
+    if (!restored) throw new Error('Cannot open a game whose saved moves do not replay.');
+    return restored;
+  });
   // While watching, the game is played back and can't be changed. `from` is where to return to
   const [watching, setWatching] = useState<{ from: number; playing: boolean } | null>(replay ? { from: replay.at, playing: false } : null);
   const [speed, setSpeed] = useState<Speed>(1);
@@ -94,7 +105,7 @@ function useGame({ replay, region, board, shelf, place, mode }: Props) {
   const state = stateAt(line);
   const moves = useMemo(() => movesTo(line), [line]);
   const records = useMemo(() => movesOf(board, moves, board.isLong ? LONG_LOG : Infinity, line.states), [board, moves, line.states]);
-  const code = { place, mode, seed: board.seed, rules: board.rules, help: board.help, moves };
+  const code = { place, mode, seed: board.seed, rules: board.rules, help: board.help, campaignId: board.campaignId, campaignKnownAtStart: board.campaignKnownAtStart, moves };
   const details = () => debugLogOf(board, state, code);
   const short = () => shortLogOf(board, state, code);
   const latest = moves.length > 0 && !undone ? records[records.length - 1] : null;
@@ -122,10 +133,7 @@ function useGame({ replay, region, board, shelf, place, mode }: Props) {
   const total = totalOf(board, state);
   const shown = selected && state.patch.includes(selected) ? selected : null;
 
-  // What was learned here stays learned for the whole map. Not while watching, as that is the past
-  useEffect(() => {
-    if (!replay && !watching && region && mode === 'wild') saveLearned(region, learnedIn(board, state));
-  }, [board, state, watching, region, mode, replay]);
+  useLearned(board, state, watching, region, mode, replay);
 
   // Once play starts, give the space above the score to the web
   const started = last !== null;
@@ -198,6 +206,27 @@ function useGame({ replay, region, board, shelf, place, mode }: Props) {
   };
 }
 
+function MoveControls({ line, latest, undone, picked, pick, watching, settle, watch, from }: Pick<ReturnType<typeof useGame>, 'line' | 'latest' | 'undone' | 'picked' | 'pick' | 'watching' | 'settle' | 'watch'> & { from: number }) {
+  return (
+    <>
+      {(latest || undone) && (
+        <section aria-label="Last move" aria-live="polite" className="rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm text-stone-800">
+          {latest
+            ? <MovePoints record={latest} showTurn picked={picked} onPick={pick} />
+            : <p>Move taken back.</p>}
+        </section>
+      )}
+      {!watching && line.moves.length > 0 && (
+        <div role="group" aria-label="Moves" className="grid grid-cols-3 gap-2 text-sm">
+          <button onClick={() => settle(line.at - 1)} disabled={!canUndo(line) || line.at <= from} className={`${ACTION_STYLE} py-1.5`}>↶ Undo</button>
+          <button onClick={() => settle(line.at + 1)} disabled={!canRedo(line)} className={`${ACTION_STYLE} py-1.5`}>↷ Redo</button>
+          <button onClick={watch} disabled={!canUndo(line)} className={`${ACTION_STYLE} py-1.5`}>▶ Watch replay</button>
+        </div>
+      )}
+    </>
+  );
+}
+
 /** Without a goal it is a long game, which has no stars and no end. */
 export function Game(props: Props) {
   const { replay, region, board, goal, place, connected = [], mission, opens, mapOf } = props;
@@ -226,20 +255,7 @@ export function Game(props: Props) {
         setView(next);
         web.current?.scrollIntoView();
       }} />
-      {(latest || undone) && (
-        <section aria-label="Last move" aria-live="polite" className="rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm text-stone-800">
-          {latest
-            ? <MovePoints record={latest} showTurn picked={picked} onPick={pick} />
-            : <p>Move taken back.</p>}
-        </section>
-      )}
-      {!watching && line.moves.length > 0 && (
-        <div role="group" aria-label="Moves" className="grid grid-cols-3 gap-2 text-sm">
-          <button onClick={() => settle(line.at - 1)} disabled={!canUndo(line) || line.at <= (mission?.from ?? 0)} className={`${ACTION_STYLE} py-1.5`}>↶ Undo</button>
-          <button onClick={() => settle(line.at + 1)} disabled={!canRedo(line)} className={`${ACTION_STYLE} py-1.5`}>↷ Redo</button>
-          <button onClick={watch} disabled={!canUndo(line)} className={`${ACTION_STYLE} py-1.5`}>▶ Watch replay</button>
-        </div>
-      )}
+      <MoveControls line={line} latest={latest} undone={undone} picked={picked} pick={pick} watching={watching} settle={settle} watch={watch} from={mission?.from ?? 0} />
       {!over && <ChapterGoals board={board} state={state} />}
       {opens?.(state)}
       <WishLine board={board} state={state} onRead={setReading} onSwap={over || watching ? undefined : () => move({ type: 'wish' })} />
