@@ -36,8 +36,8 @@ You may know volunteers of level 2 from the first day, and still wait for chapte
 | 🌊 Water | ✅ Mend, build up, outlet, let water out | From the start | 1 | 1 to 3 | Beaver pond |
 | | ✅ Dig a pond | From the start | 2 | 25 | Lower and Upper Pennypack |
 | | ✅ Dam the creek | From the start | 2 | 15 | Lower Pennypack |
-| | ✅ Fish ladder | **First fish in a patch** | 2 | 10 | Lower Pennypack |
-| | ✅ Open the stream | **First fish in a patch** | 2 | 25 | Lower Pennypack |
+| | ✅ Fish ladder | **First fish in a patch** | 2 | 10 | Nowhere in new games ([task 152](tasks.md#152-where-the-fish-ladder-goes)) |
+| | ✅ Open the stream | **First fish in a patch** | 2 | 25 | Tinicum |
 | | 💡 Work with the tide | **Delaware map** | 1 | To test | Tidal marsh |
 | 🏞️ Banks | ✅ Protect the patch | From the start | 1 | 8 | Before a danger that work can stop |
 | | 💡 Rebuilt bank | **Pennypack mouth finished** | 3 | To test | Banks |
