@@ -15,12 +15,12 @@ December 2026. What comes next, and ideas that are not tasks yet. Nothing here h
 
 One map is finished at a time.
 
-1. **Pennypack Creek** (now): the mouth, the worn-out field, and one map for each river
-2. **What a finished place is**, and maps that open one after another
+1. **Pennypack Creek** (now). First [a pond and a meadow that are won as themselves](tasks.md#153-the-pond-and-the-meadow-are-won-as-themselves), [invaders that count only if they stay](tasks.md#154-only-invaders-that-stay-count), [the end goal in words](tasks.md#156-say-what-a-finished-place-is) and [a thicket that loses its meadow life](tasks.md#155-a-thicket-loses-its-meadow-life). Then [one late job for each place](tasks.md#88-each-place-is-fixed-its-own-way), the mouth and the worn-out field
+2. **What a finished place is**, in every place, and maps that open one after another
 3. **Choices that count**: land that changes, places that need a neighbor, a goal for the day
 4. **The Delaware, then the Élorn**
 
-[Measurements](simulation-audit.md) from December 2026 show what is missing for point 3. The order of places hardly matters, and neither does which species you plant after the first chapter. The most promising change is **limited room for plants**. It waits for the player.
+[Measurements](simulation-audit.md) from December 2026 show what is missing for point 3. The order of places hardly matters, and neither does which species you plant after the first chapter. The [review](balance-review.md) adds that six of nine places are won by one recipe, so a job of its own for each place comes first. **Limited room for plants** and less saved effort are put off by the player: they could make goals impossible.
 
 **Who does what.** The laptop does what takes long or has a clear check. The reviewer writes and reviews the tasks, and talks with the player before a rule changes. Rule changes go one at a time.
 
@@ -51,7 +51,7 @@ From the [audit](simulation-audit.md), in the suggested order.
 | Proposal | Size | What to try |
 |---|---|---|
 | **P4 · Explanations** | Small | The debug log says which need was lost ([how](simulation.md#reproduce-a-report)). Left: test whether the order of feeding should matter |
-| **P6 · Balance** | Medium | [Measured](simulation-audit.md#is-there-one-best-way-to-play-rules-24-december-2026): volunteers are a real choice, and effort piles up late. Left: limited room for plants, and a use for spare effort ([task 54](tasks.md#54-effort-that-cant-be-hoarded), [great works](late-game.md)) |
+| **P6 · Balance** | Medium | [Measured](simulation-audit.md#is-there-one-best-way-to-play-rules-24-december-2026): volunteers are a real choice, and effort piles up late. Put off by the player: limited room for plants, a limit on spare effort and a dearer hunt ([task 54](tasks.md#54-effort-that-cant-be-hoarded), [great works](late-game.md)) |
 | **P5 · Ecological depth** | Large | Shared food, cycles of predator and prey, slow recovery, [seasons](archive/seasons-plan.md). One at a time, each with a scenario that shows the difference |
 | **P8 · Connected landscapes** | Large | Effects downstream, refuges and return through corridors ([task 89](simulation-audit.md#places-that-need-a-neighbor), [task 83](tasks.md#83-species-that-move-to-a-neighbor-with-a-limit)). A change in one patch can be traced to an action in another |
 

@@ -27,14 +27,15 @@ The reviewer sets the priority. When a map is finished, the tasks of the next on
 
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
-| 153 | [A meadow is won as a meadow](#153-a-meadow-is-won-as-a-meadow) | Rules | Small | 1 | Open |
-| 148 | [A scenario that grows a wood](#148-a-scenario-that-grows-a-wood) | Game | Medium | 2 | After 153 |
-| 149 | [The wood scenario on screen, then switch it on](#149-the-wood-scenario-on-screen-then-switch-it-on) | Game | Medium | 2 | After 148 |
+| 153 | [The pond and the meadow are won as themselves](#153-the-pond-and-the-meadow-are-won-as-themselves) | Rules | Medium | 1 | Open |
+| 154 | [Only invaders that stay count](#154-only-invaders-that-stay-count) | Rules | Small | 1 | After 153 |
+| 156 | [Say what a finished place is](#156-say-what-a-finished-place-is) | App | Small | 1 | After 153 |
+| 155 | [A thicket loses its meadow life](#155-a-thicket-loses-its-meadow-life) | Script, then rules | Medium | 1 | After 154 |
+| 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | 1 | Open |
 | 150 | [Map labels hidden at 360 px](#150-map-labels-hidden-at-360-px) | App | Small | 2 | Open |
 | 152 | [Where the fish ladder goes](#152-where-the-fish-ladder-goes) | Design | Small | 2 | Open |
-| 83 | [Species that move to a neighbor, with a limit](#83-species-that-move-to-a-neighbor-with-a-limit) | Script, then game | Medium | 2 | After 149 |
-| 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | 2 | Open |
-| 128 | [Build places that need a neighbor](#128-build-places-that-need-a-neighbor) | Game | Medium | 2 | Open |
+| 83 | [Species that move to a neighbor, with a limit](#83-species-that-move-to-a-neighbor-with-a-limit) | Script, then game | Medium | 2 | After 155 |
+| 128 | [Build places that need a neighbor](#128-build-places-that-need-a-neighbor) | Game | Medium | 2 | Waits for a sourced neighbor |
 | 142 | [Soil that recovers](#142-soil-that-recovers) | Script, then rules | Medium | 2 | Open |
 | 109 | [One waterfront for the Delaware](#109-one-waterfront-for-the-delaware) | Research | Small | 2 | Open |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Open |
@@ -69,7 +70,9 @@ The reviewer sets the priority. When a map is finished, the tasks of the next on
 | 116 | [Place sheets: the Rance](#116-place-sheets-the-rance) | Research | Small | 3 | Open |
 | 104 | [Under the sea: kelp, urchins and otters](#104-under-the-sea-kelp-urchins-and-otters) | Research | Medium | 3 | After 66 |
 | 67 | [Bird facts from Cornell's guide](#67-bird-facts-from-cornells-guide) | Script, skill | Medium | 3 | Needs Cornell's terms |
-| 54 | [Effort that can't be hoarded](#54-effort-that-cant-be-hoarded) | Rules | Medium | 3 | Waits for the player |
+| 148 | [A scenario that grows a wood](#148-a-scenario-that-grows-a-wood) | Game | Medium | 3 | Later |
+| 149 | [The wood scenario on screen, then switch it on](#149-the-wood-scenario-on-screen-then-switch-it-on) | Game | Medium | 3 | After 148 |
+| 54 | [Effort that can't be hoarded](#54-effort-that-cant-be-hoarded) | Rules | Medium | 3 | Later |
 | 55 | [A map with real choices](#55-a-map-with-real-choices) | Design | Medium | 3 | Waits for the player |
 | 144 | [More ways for small teams](#144-more-ways-for-small-teams) | Research | Small | 3 | Open |
 
@@ -85,7 +88,9 @@ A task that turns out to need a change to the rules of the game or a new `LONG_R
 
 **Decided**
 - **On the world map a place is one place.** (Player, December 2026.) It has one land and one starting point. Another condition of a similar place is another patch on the map. Picking a start, and dealing a land by chance, belong to single patches and Practice. The [world plan](world-plan.md) says how to get there
-- **A place is won as what it is.** (Player, December 2026.) Turning into a wood is a bad outcome, unless the scenario is to change the meadow into a wood. The player's words: "that's a scenario choice. The victory criteria should include meadow. If not all land will converge"
+- **A place is won as what it is.** (Player, December 2026.) Turning into a wood is a bad outcome, unless the scenario is to change the meadow into a wood. The player's words: "that's a scenario choice. The victory criteria should include meadow. If not all land will converge". A Beaver pond needs its beavers and any 4 kinds that cannot live without the water. A Meadow has to be a stable meadow with its own species, and a full thicket loses them, a few each turn with a warning ([review](balance-review.md))
+- **An invader may come, but not stay.** (Player, December 2026.) A goal counts only those still here after the player had a turn to act. What matters is that the species survive
+- **Late game and the hunt wait.** (Player, December 2026.) No limit on space or saved effort for now, as it could make goals impossible. A dearer yearly hunt, maybe later
 - **Always a choice of two.** (Player, December 2026.) A new map offers two places to begin, and each step opens two more. No fixed order, and no count of games played
 - **Places differ in how they are fixed.** (Player, December 2026.) Fewer near copies. The same volunteers must not be the answer everywhere, and some places cannot be finished without a neighbor
 - **Water** ([plan](water-plan.md)): the overflow pond waits, because in the plan's test it cost about as many ponds as it saved
@@ -100,7 +105,7 @@ A task that turns out to need a change to the rules of the game or a new `LONG_R
 
 ## 54. Effort that can't be hoarded
 
-The player saves for a big job, and once it is paid for plays "a ton of cards" in one turn. Work can't be stored for later either. **Wait for the player's yes before building.**
+**Put off by the player.** The player saves for a big job, and once it is paid for plays "a ton of cards" in one turn. Work can't be stored for later either.
 
 **Measured in the player's five runs** (codes in [late game](late-game.md)): the three busiest turns hold 42% to 96% of all cards. A card costs 1.0 to 1.3 effort on average, a big job 15 to 25. The marsh ended with 81 effort unused.
 
@@ -309,15 +314,51 @@ So few species stand out, and they are the right ones. Only about a third of the
 
 **Done when** the four cases are measured, each claim about real rivers has a source that was read, and the player has one question to answer with a recommendation.
 
-## 153. A meadow is won as a meadow
+## 153. The pond and the meadow are won as themselves
 
-Today only chapter 2 asks for open land ("turns without a thicket"). Chapters 3 and 4 do not, so a Meadow can be finished as young woods. For new games, behind a new rules version (`WOOD_RULES` moves up by one): chapters 3 and 4 of an old field also need it to stay open, and growing into a wood is shown as a loss. Check what every other place asks at the end, and list any that can be won as another kind of land.
+Today no goal in chapters 3 and 4 names the land, so a drained Beaver pond finishes 24 of 24 games, and a Meadow can finish as a thicket. The [review](balance-review.md#1-a-place-can-be-won-as-something-else-) has the player's decision and a test of these goals.
 
-**Done when** a test shows that a field grown into young woods cannot finish, saves from rules 24 on play back the same, and the other places are listed with a yes or no.
+For new long games and Let them come, by land and not by place name, chapters 3 and 4 also ask:
+- **Beaver pond**: 4 beavers keep the dam, the ground is at least a marsh, and 4 kinds live here that cannot live without the water (`fitAt(species, MEADOW) === 'none'` in `water.ts`). Any 4 kinds will do (decided by the player). In chapter 2 "or it becomes a meadow" goes
+- **Old field** (Meadow and worn-out field): 3 turns without a thicket, and 10 kinds of grasses and wildflowers. The goals `open` and `grassland` exist already
+
+A pond that drains and a field that closes in are shown as a loss, with the way back. `LONG_RULES` goes to 27 and the unfinished `WOOD_RULES` to 28. Goals that a deal cannot meet use the count it can, as `upTo` does.
+
+**Done when**
+- Tests show that a drained pond, a thicket and young woods cannot finish, and that a kept pond and meadow can
+- Over 24 deals of each land, in both modes, the careful player of `audit:ways` finishes about as often as before. The numbers are in the pull request
+- Games from rules 24 on play back the same: `npm run parity` and the fixed games. The design and How to play say it
+
+## 154. Only invaders that stay count
+
+A weed arrives while a turn ends, and counts against "3 turns without an invader" before anyone can act. On Hard one comes every 3 turns, so four places were never finished. The player: coming is fine, staying is not. See the [review](balance-review.md#3-hard-cannot-be-finished-in-some-places--).
+
+For new games, only an invader or pest that was here when End was pressed and is still here after it breaks the count. `long.lastInvader` in `longTurn` (`game.ts`) sets it, and `before.cover` has what was here. One that was pulled and grew back counts as new. Hard keeps an invader every 3 turns. The goal reads like "3 turns in which no invader stays", with a help text that says to pull it at once. Behind the next free rules number, after 153. `WOOD_RULES` moves up by one.
+
+**Done when**
+- Tests cover one that comes and is pulled at once, one that stays, and one that grows back
+- On Hard, 24 deals for each place, the careful player finishes most games where it finished none (23 or 24 of 24 in the review), and a player who never pulls or trains a group finishes none in Lower Pennypack, Tinicum and the worn-out field
+- Games from rules 24 on play back the same. The design and How to play say it
+
+## 155. A thicket loses its meadow life
+
+A new thicket keeps all its meadow species for 4 turns, and they all go at once in young woods. The player wants them to go quickly in a full thicket: a few each turn, with a warning, so there is time to mow it back.
+
+**First a trial, no game changes.** Try two or three speeds with 24 Meadow deals: the player who mows, one who mows two turns too late, and one who stops. Name the species that go next turn. Mowing back stops it. Say how this fits the steps of `WOOD_RULES`, which are slower.
+
+**Then build** the speed that the trial supports, behind the next free rules number.
+
+**Done when** the trial is in `docs/simulation-audit.md`, the careful player finishes as often as before, a late mower can still save the meadow, and older games play back the same.
+
+## 156. Say what a finished place is
+
+The game shows only the job of the current chapter. Add one line for each place: what it is when it is finished, and what would be a failure. For example "Finish it as an open meadow. If it becomes a thicket, mow it back." Show it on the map in the box of the place, also while it is 🔒, at the start of a game and above the goals. Say nothing that the goals do not ask. Text only, no rules, so older games show it only where it is true for their rules.
+
+**Done when** every place that can be played has its line, a test finds none missing, and pictures at 360 px are in the pull request.
 
 ## 148. A scenario that grows a wood
 
-A separate scenario, chosen before play, whose goal is to turn a meadow into a wood. No choice in the middle of an ordinary Meadow game. Under `WOOD_RULES`: its own goals, and the Backyard wood's species added to its deal only, from the thicket on. It uses the steps of [#331](https://github.com/adrien59cadri/living-patch/pull/331) and [#333](https://github.com/adrien59cadri/living-patch/pull/333).
+**Put off by the player.** A field may grow from thicket to wood, and that is a failure. Some day a separate scenario, chosen before play, may have a wood as its goal, late in the campaign. No choice in the middle of an ordinary Meadow game. Under `WOOD_RULES`: its own goals, and the Backyard wood's species added to its deal only, from the thicket on. It uses the steps of [#331](https://github.com/adrien59cadri/living-patch/pull/331) and [#333](https://github.com/adrien59cadri/living-patch/pull/333).
 
 **Done when** the scenario can finish its chapters in a test, and the ordinary Meadow gets the same cards and score as without it.
 
@@ -373,6 +414,8 @@ Find a real lawn or playing field near Philadelphia that was changed, with the w
 ## 88. Each place is fixed its own way
 
 **Goal.** From the player: volunteers and the trained group are one simple answer to every place. Give each place its own ways, so that two places with a similar problem still play differently. **A plan first, no code.** Start from the [ideas](world-plan.md#9-different-ways-to-fix-a-place).
+
+**Smaller first** ([review](balance-review.md#2-six-of-nine-places-are-won-by-one-recipe-)): one late goal for each place on Pennypack Creek, which no other place asks and which volunteers, a hunt and pulling weeds do not meet. New kinds of help come after that.
 
 **Do**
 - List every job of today with the places that offer it, and which jobs the simple players use in each

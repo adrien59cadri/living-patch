@@ -1,6 +1,6 @@
 # Balance and plan review
 
-December 2026, rules 26. A review only: no code, rule or saved game changed. The task list is not changed either.
+December 2026, rules 26. A review only: no code, rule or saved game changed. The [task list](tasks.md) follows the player's decisions.
 
 **In short.** The game works, and leaving land alone is not a way to win. But the last two chapters ask nearly the same of every place, so a Beaver pond can be won after it was drained, and six of nine places can be won with one recipe. On Hard, four places were never finished. Fix those three before adding places or features. The player has decided how for the first and the last.
 
@@ -158,8 +158,8 @@ Only one pull request that changes rules at a time, each with its own rules numb
 
 | | Task | Why |
 |---|---|---|
-| 1 | **153, wider**: the goals for the Beaver pond, Meadow and worn-out field, meadow life that leaves a thicket quickly, and the end goal in words | Problem 1, decided |
-| 2 | **New: only invaders that stay count** | Problem 3, decided. Small |
+| 1 | **153**: the pond and the meadow are won as themselves. Then **156** (say it in words) and **155** (a thicket loses its meadow life) | Problem 1, decided |
+| 2 | **154**: only invaders that stay count | Problem 3, decided. Small |
 | 3 | **88, smaller**: one late job for each place, Pennypack Creek first | Problem 2. The most depth |
 | 4 | **152** and what removing the dams gives | An empty reward today |
 | 5 | **142** Soil | Makes the worn-out field a place of its own |
@@ -170,7 +170,7 @@ Only one pull request that changes rules at a time, each with its own rules numb
 - **Adds content more than depth, so wait**: 83, 93, 94, 99, 101, 109, 75, 78, 98 and the place sheets (66, 104, 113 to 118, 121). One map at a time
 - **Cut or merge**: 122 and 123 into 98. 128 pauses until a sourced neighbor is found
 - **Any time, no effect on balance**: 150, 70, 73, 62, 125
-- **Missing from the plan**: Hard, the end goal in words, and a reward for opening a stream
+- **Was missing from the plan**: Hard (now 154), the end goal in words (now 156), and a reward for opening a stream (part of 152)
 - **Out of date**: [maps](maps.md#decisions-for-the-player) decision 3 and [land plan](land-plan.md#4-a-choice-not-a-slide) part 4 still offer "two good endings" inside one game. [Simulation](simulation.md) says that deer breed twice as fast on Hard (it is 1.5 times) and that new games use rules 24
 
 ## Which fixes change rules
@@ -186,9 +186,10 @@ All of them but the texts. Each needs a new rules number, new games only. Games 
 5. **Late game**: no limit on space or effort for now
 6. **Yearly hunt**: maybe dearer, later
 
-**Still open, with a suggestion**
-- **Which water species?** Any 4 kinds that cannot live without the water (suggested, simple and tested), or named ones, such as a turtle and a water plant
-- **How fast does a thicket empty the meadow?** A few species each turn, with a warning (suggested), or all at once after 4 turns, as today
+7. **Water species**: any 4 kinds that cannot live without the water
+8. **A thicket** loses a few meadow species each turn, with a warning
+
+These are now tasks [153](tasks.md#153-the-pond-and-the-meadow-are-won-as-themselves) to [156](tasks.md#156-say-what-a-finished-place-is).
 
 ## What this review cannot say
 
