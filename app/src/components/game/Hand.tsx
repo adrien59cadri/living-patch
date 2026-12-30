@@ -108,7 +108,7 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, onWait, planA
   return (
     <section
       aria-label="Choose one"
-      className="-mx-4 border-t border-stone-300 bg-white px-4 py-2 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] [@media(min-height:600px)]:sticky [@media(min-height:600px)]:bottom-0 [@media(min-height:600px)]:max-h-[35vh] [@media(min-height:600px)]:overflow-y-auto z-[8]"
+      className="-mx-4 border-t border-stone-300 bg-white px-4 py-2 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] [@media(min-height:700px)]:sticky [@media(min-height:700px)]:bottom-0 z-[8]"
     >
       <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <h2 className="text-sm font-semibold text-stone-800">
@@ -173,7 +173,9 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, onWait, planA
                   <Photo board={board} id={id} className={`h-10 w-10 rounded-md text-xl ${playable ? '' : 'grayscale'}`} />
                   <span className="line-clamp-3 text-xs font-medium leading-4 text-stone-900">{name}</span>
                 </span>
-                {fit && <span className="mt-1 text-xs font-medium leading-4 text-amber-900">{fit.note} <u>See steps</u></span>}
+                {fit && <span className="relative mt-1 text-xs font-medium leading-4 text-amber-900">
+                  <span aria-hidden="true">{groundNote(board, state, id)}. </span><span className="sr-only">{fit.note} </span><u>See steps</u>
+                </span>}
                 <span className={`mt-1 text-xs leading-4 text-stone-600 ${riskWords(board, state, id) ? 'line-clamp-5' : 'line-clamp-3'}`}>
                   {wish?.kind === 'bring' && wish.id === id && <span className="font-medium text-amber-800">✨ Your wish. </span>}
                   {board.stock?.includes(id) && <span className="font-medium text-emerald-800">🪴 From your nursery. </span>}
@@ -189,7 +191,7 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, onWait, planA
                   {shortReason(board, state, id)}
                 </span>
               </button>
-              {id === leaving && <p className="mt-1 text-xs leading-4 text-stone-600"><span aria-hidden="true">↻ </span>Makes way for a new card if you add nothing this turn</p>}
+              {id === leaving && <p className="mt-1 text-xs leading-4 text-stone-600"><span aria-hidden="true">↻ </span>Makes way unless you add this turn</p>}
               <CardLinks board={board} state={state} id={id} />
               <button onClick={() => onRead(id)} aria-haspopup="dialog" aria-label={`Read more about ${name}`} className="mt-auto pt-1 text-left text-xs font-medium text-emerald-700 underline">Read more</button>
               <button
