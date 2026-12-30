@@ -25,6 +25,7 @@ import type { LearnId, WorldMove } from '../../lib/tree';
 import { WORLD_ACTIONS, actionsNow } from '../../lib/actions';
 import type { ActionId } from '../../lib/actions';
 import { ActionList } from './ActionList';
+import { ChapterTree } from './ChapterTree';
 import { ACTION_STYLE } from './actionStyle';
 import { lackWords } from './lackWords';
 import { LearnMore } from './LearnMore';
@@ -613,6 +614,10 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
           {row(elsewhere)}
         </details>
       )}
+      {!only && <details className="mt-2">
+        <summary className="cursor-pointer py-2 font-semibold">🌳 Actions by chapter</summary>
+        <ChapterTree board={board} state={state} learned={learned} />
+      </details>}
     </section>
   );
 }

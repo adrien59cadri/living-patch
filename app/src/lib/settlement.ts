@@ -2,9 +2,9 @@ import { seededRandom } from './random';
 import type { Chapter } from './chapters';
 
 export const settlementJobs = {
-  shell: { icon: '🐚', name: 'Lay shell', cost: 2, does: 'Add a bare surface where wild young can settle.' },
-  stock: { icon: '🛶', name: 'Bring young oysters', cost: 3, does: 'Lay shell first, then add three young. A delivery interrupts the run without a boat.' },
-  survey: { icon: '🔎', name: 'Survey', cost: 1, does: 'Record the young here now. Repeat after a new settlement without a delivery.' },
+  shell: { branch: 'oysters' as const, icon: '🐚', name: 'Lay shell', cost: 2, does: 'Add a bare surface where wild young can settle.' },
+  stock: { branch: 'oysters' as const, icon: '🛶', name: 'Bring young oysters', cost: 3, does: 'Lay shell first, then add three young. A delivery interrupts the run without a boat.' },
+  survey: { branch: 'oysters' as const, icon: '🔎', name: 'Survey', cost: 1, does: 'Record the young here now. Repeat after a new settlement without a delivery.' },
 };
 type Job = keyof typeof settlementJobs;
 

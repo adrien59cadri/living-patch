@@ -128,7 +128,7 @@ Import from the file that has the function. `game.ts` passes nothing on, and onl
 
 Pennsylvania decks live in `pack-tools/packs/0-base.json`. The Élorn deck lives in `1-france.json`. Planned places have state `idea`. Decks require `published` or `development`. [Place visibility](../app/src/hooks/usePlaces.ts) filters navigation, paths and progress while preserving saves. A development deck needs a `missing` note and stays out of new daily games. Replay uses the full dataset.
 
-**In real life** (`/real`, `RealLifePage`) gathers what is true: `real` on a deck or planned place (facts and links, each fact found on a linked page) and every topic of `lessons.ts`. Link to it with `realPlace` and `realTopic` from `realLife.ts` wherever a player may want to know more. Put new sources there, not in the text of a screen. `topicsOf` picks a species' topics from its traits.
+**In real life** (`/real`, `RealLifePage`) gathers what is true: `real` on a deck or planned place (facts and links, each fact found on a linked page) and every topic of `lessons.ts`. Set `real.fictional` for an invented place whose sources describe analogues, so links do not call it a real site. Link to it with `realPlace` and `realTopic` from `realLife.ts` wherever a player may want to know more. Put new sources there, not in the text of a screen. `topicsOf` picks a species' topics from its traits.
 
 | Deck | Distinctive rules |
 |---|---|

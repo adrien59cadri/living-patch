@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ACTIONS, WORLD_ACTIONS, actionsNow } from '../actions';
+import { ACTIONS, ACTION_BRANCHES, WORLD_ACTIONS, actionsNow } from '../actions';
 import type { ActionId } from '../actions';
 import { longGameIn, puzzleIn, wildGameIn } from '../decks';
 import { titleOf, noteOn } from '../points';
@@ -16,6 +16,13 @@ const wild = wildGameIn(deck('pennypack'), species, symbiosis, 'a')!;
 const all = Object.keys(ACTIONS) as ActionId[];
 
 describe('what the info says a player can do', () => {
+  it('places every action in exactly one known branch', () => {
+    for (const action of Object.values(ACTIONS)) {
+      expect(typeof action.branch).toBe('string');
+      expect(Object.keys(ACTION_BRANCHES)).toContain(action.branch);
+    }
+  });
+
   it('says when an action opens, before it does', () => {
     const [invite, train, nursery] = actionsNow(long, start, ['volunteer', 'crew', 'nursery'], [{ type: 'volunteer' }]);
     expect(invite).toMatchObject({ status: 'open', when: undefined });
