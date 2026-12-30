@@ -108,7 +108,7 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, onWait, planA
   return (
     <section
       aria-label="Choose one"
-      className="-mx-4 border-t border-stone-300 bg-white px-4 py-2 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] [@media(min-height:600px)]:sticky [@media(min-height:600px)]:bottom-0 z-[8]"
+      className="-mx-4 border-t border-stone-300 bg-white px-4 py-2 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] [@media(min-height:600px)]:sticky [@media(min-height:600px)]:bottom-0 [@media(min-height:600px)]:max-h-[35vh] [@media(min-height:600px)]:overflow-y-auto z-[8]"
     >
       <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <h2 className="text-sm font-semibold text-stone-800">
