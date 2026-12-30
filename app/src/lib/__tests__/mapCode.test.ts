@@ -1,7 +1,7 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
-import { readLong, replaceRegion, saveLong } from '../gameStorage';
+import { readLong, replaceRegion, saveLong, storedWorldPlaces } from '../gameStorage';
 import { copyRegion, inspectRegion, scopeOf } from '../mapCode';
 import { choose } from '../../../sim/audit/bot';
 import { wildGameIn } from '../decks';
@@ -42,6 +42,59 @@ it('keeps only this region, preserving rules, history, records and other saves',
   expect(JSON.parse(localStorage.getItem(world)!)).toMatchObject({ 'open:france': ['elorn'] });
   undo();
   expect(copyRegion(here, data)).toEqual(code);
+});
+
+it('warns about an unsupported world save rather than omitting it from a copied map', () => {
+  const key = 'living-patch-game-long-v1';
+  const original = JSON.stringify({ 'meadow/wild': { game: { ...game, rules: 23 } } });
+  localStorage.setItem(key, original);
+  expect(storedWorldPlaces()).toContain('meadow');
+  expect(() => copyRegion(here, data)).toThrow(/Cannot replay.*saved game has been kept/);
+  expect(localStorage.getItem(key)).toBe(original);
+});
+
+it('keeps unreadable collections unchanged when restarting or replacing a region', () => {
+  const long = 'living-patch-game-long-v1';
+  const { save } = inspectRegion(copyRegion(here, data), here, data);
+  for (const [key, broken] of [[long, '{'], [long, '[]'], [world, 'null'], [world, '{"opened":"broken"}']]) {
+    const beforeLong = localStorage.getItem(long);
+    const beforeWorld = localStorage.getItem(world);
+    localStorage.setItem(key, broken);
+    const unchanged = [localStorage.getItem(long), localStorage.getItem(world)];
+    expect(() => restartWorld(scope)).toThrow(/kept unchanged/);
+    expect(() => restartWorld()).toThrow(/kept unchanged/);
+    expect(() => replaceRegion(scope, save)).toThrow(/kept unchanged/);
+    expect([localStorage.getItem(long), localStorage.getItem(world)]).toEqual(unchanged);
+    if (beforeLong === null) localStorage.removeItem(long); else localStorage.setItem(long, beforeLong);
+    if (beforeWorld === null) localStorage.removeItem(world); else localStorage.setItem(world, beforeWorld);
+  }
+});
+
+it('preserves unreadable regional history on restart and import', () => {
+  const long = 'living-patch-game-long-v1';
+  const { save } = inspectRegion(copyRegion(here, data), here, data);
+  for (const field of [`open:${scope.region}`, `learned:${scope.region}`]) {
+    for (const invalid of ['broken', { id: 'broken' }, [1]]) {
+      localStorage.setItem(world, JSON.stringify({ [field]: invalid }));
+      const before = [localStorage.getItem(long), localStorage.getItem(world)];
+      expect(() => restartWorld(scope)).toThrow(/kept unchanged/);
+      expect(() => restartWorld()).toThrow(/kept unchanged/);
+      expect(() => replaceRegion(scope, save)).toThrow(/kept unchanged/);
+      expect([localStorage.getItem(long), localStorage.getItem(world)]).toEqual(before);
+    }
+  }
+});
+
+it('preserves another region’s unreadable history during scoped operations', () => {
+  const { save } = inspectRegion(copyRegion(here, data), here, data);
+  for (const action of [() => restartWorld(scope), () => replaceRegion(scope, save)]) {
+    localStorage.setItem(world, JSON.stringify({ 'open:other': 'broken' }));
+    const before = localStorage.getItem(world);
+    expect(() => restartWorld()).toThrow(/kept unchanged/);
+    expect(localStorage.getItem(world)).toBe(before);
+    action();
+    expect(JSON.parse(localStorage.getItem(world)!)).toMatchObject({ 'open:other': 'broken' });
+  }
 });
 
 it('rejects bad history, a bad second game, wrong pack, version and excessive input without writing', () => {

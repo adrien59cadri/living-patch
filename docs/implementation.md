@@ -56,11 +56,11 @@ For the turn sequence and a worked short code, see the [simulation walkthrough](
 
 A long save contains the seed, ordered moves, rules version and any starting help. The place and mode select the slot. The board and intermediate states are reconstructed.
 
-The one-time transition to rules 24 retired older games, map progress and codes. [rules.ts](../app/src/lib/rules.ts) keeps `OLDEST_RULES` fixed at 24. Only increase `LONG_RULES`. Never repeat the reset. The daily patch keeps its own storage and simulation. Its exported codes carry the current version too.
+The transition to rules 24 retired older games and codes. Any older saves still on a device are kept, but cannot replay; startup must not clear them or their map progress. [rules.ts](../app/src/lib/rules.ts) keeps `OLDEST_RULES` fixed at 24. Only increase `LONG_RULES`. Never repeat the reset. The daily patch keeps its own storage and simulation. Its exported codes carry the current version too.
 
 1. Check the saved version with `playable`. New games use `LONG_RULES`. Preserve the entire seed, including the `slow-` prefix for slower games, the level after it (`long-hard-…`, [level.ts](../app/src/lib/level.ts)) and optional start suffix such as `~flood`. Existing start IDs and their definitions must remain stable.
 2. Rebuild with `longGameIn` or `wildGameIn` and the original `saved.help`. Pass the saved rules to the dealer in either mode. Recomputing help from today's map can change the opening board.
-3. [timelineOf](../app/src/lib/timeline.ts) applies each move and keeps intermediate states in memory for undo, redo and replay. If a move is invalid it returns `null`. The UI then opens an empty timeline. A valid replay can also drift if a changed rule produces different populations or cards.
+3. [timelineOf](../app/src/lib/timeline.ts) applies each move and keeps intermediate states in memory for undo, redo and replay. If a move is invalid it returns `null`. Daily, long and world games refuse to play over a failed save. On confirmation, the original storage bytes are copied to a `-recovery-` local-storage key before starting over; a failed copy prevents replacement. A valid replay can also drift if a changed rule produces different populations or cards.
 
 ### Changing a deal or rule
 
@@ -166,4 +166,4 @@ Check [restoration research](knowledge/README.md) and [place proposals](places.m
 
 ## Regional map codes
 
-[Map transfer](../app/src/lib/mapCode.ts) stores one LPMap2 JSON line after a readable summary. It keeps regional history separately from current wild games so undoing a stream move still works. Each game uses the short replay format including original help and rules. Preview validates the region and replays every patch before confirmation. The limits are 100,000 characters and 3,000 moves per patch. A new format needs a new prefix. Other regions share the world difficulty, so a conflicting import is refused. Undo lasts until leaving the map.
+[Map transfer](../app/src/lib/mapCode.ts) stores one LPMap2 JSON line after a readable summary. It keeps regional history separately from current wild games so undoing a stream move still works. Each game uses the short replay format including original help and rules. Preview validates the region and replays every patch before confirmation. The limits are 100,000 characters and 3,000 moves per patch. A new format needs a new prefix. Other regions share the world difficulty, so a conflicting import is refused. Restart and import refuse unreadable map or long-game collections, including regional lessons and openings they would replace, rather than overwriting them. Undo lasts until leaving the map.

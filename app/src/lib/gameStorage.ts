@@ -1,4 +1,4 @@
-import { OLDEST_RULES, playable } from './rules';
+import { playable } from './rules';
 import { nextMap } from './recordStore';
 import { LEVELS, LEVEL_IDS, levelMark, levelOf } from './level';
 import type { Level } from './level';
@@ -77,6 +77,38 @@ export function readMoves(day: string, seed: string): Move[] {
   return Array.isArray(moves) ? moves : [];
 }
 
+export function hasBrokenDay(day: string, seed: string): boolean {
+  try {
+    const raw = localStorage.getItem(PROGRESS_KEY);
+    if (raw === null) return false;
+    const saved: unknown = JSON.parse(raw);
+    if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return true;
+    const progress = saved as Record<string, unknown>;
+    if (progress.day !== day) return false;
+    if (typeof progress.seed !== 'string') return true;
+    if (!progress.moves || typeof progress.moves !== 'object' || Array.isArray(progress.moves)) return true;
+    const moves = (progress.moves as Record<string, unknown>)[seed];
+    return moves !== undefined && !Array.isArray(moves);
+  } catch {
+    return true;
+  }
+}
+
+export function hasResetDay(day: string, seed: string): boolean {
+  try {
+    const raw = localStorage.getItem(PROGRESS_KEY);
+    if (raw === null) return false;
+    const saved: unknown = JSON.parse(raw);
+    if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return false;
+    const progress = saved as Record<string, unknown>;
+    if (progress.day !== day || !progress.moves || typeof progress.moves !== 'object' || Array.isArray(progress.moves)) return false;
+    const moves = (progress.moves as Record<string, unknown>)[seed];
+    return Array.isArray(moves) && moves.length === 0;
+  } catch {
+    return false;
+  }
+}
+
 export function saveSeed(day: string, seed: string) {
   write(PROGRESS_KEY, { ...readProgress(day), seed });
 }
@@ -87,11 +119,45 @@ export function saveMoves(day: string, seed: string, moves: Move[]) {
 }
 
 const LONG_KEY = 'living-patch-game-long-v1';
+
+/** Preserve the original storage bytes before replacing a game that cannot be replayed. */
+export function keepUnreplayable(mode: 'day' | 'long'): void {
+  const key = mode === 'day' ? PROGRESS_KEY : LONG_KEY;
+  const original = localStorage.getItem(key);
+  if (original === null) throw new Error('The saved game is no longer available.');
+  if (mode === 'long') {
+    const games: unknown = JSON.parse(original);
+    if (!games || typeof games !== 'object' || Array.isArray(games)) {
+      throw new Error('The saved games cannot be separated safely.');
+    }
+  }
+  const prefix = `${key}-recovery-`;
+  let n = 1;
+  while (localStorage.getItem(prefix + n) !== null) n++;
+  localStorage.setItem(prefix + n, original);
+  if (localStorage.getItem(prefix + n) !== original) throw new Error('The recovery copy could not be verified.');
+}
+
+/** A slot may exist even when its game is too old or malformed for readLong. */
+export function hasStoredLong(place: string): boolean {
+  try {
+    const saved = localStorage.getItem(LONG_KEY);
+    if (saved === null) return false;
+    const games: unknown = JSON.parse(saved);
+    if (!games || typeof games !== 'object' || Array.isArray(games)) return true;
+    const entry: unknown = (games as Record<string, unknown>)[place];
+    if (entry === undefined) return false;
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return true;
+    return 'game' in entry;
+  } catch {
+    return true;
+  }
+}
 /** The one long game going on in each place, kept until the player starts another */
 export interface LongGame {
   seed: string;
   moves: Move[];
-  /** Missing only in storage from before the one-time reset. */
+  /** Missing in storage from before rules were recorded. */
   rules?: number;
   /** What another patch gave it at the start */
   help?: Help;
@@ -101,10 +167,12 @@ export interface LongGame {
 /** Another deal of cards. `start` is one of the ways a game can begin in that place (`startOf`) */
 export const newSeed = (start?: string, isSlow = false, level: Level = 'usual') => `${isSlow ? SLOW_SEED : 'long-'}${levelMark(level)}${Math.random().toString(36).slice(2, 7)}${start ? `~${start}` : ''}`;
 const longGames = () => read(LONG_KEY) as Record<string, { game?: LongGame; best?: number }>;
+const movesReadable = (moves: unknown): moves is Move[] => Array.isArray(moves) &&
+  moves.every(move => move && typeof move === 'object' && typeof move.type === 'string');
 
 export const readLong = (place: string): LongGame | null => {
   const game = longGames()[place]?.game;
-  return game && playable(game.rules) && typeof game.seed === 'string' && Array.isArray(game.moves) ? game : null;
+  return game && playable(game.rules) && typeof game.seed === 'string' && movesReadable(game.moves) ? game : null;
 };
 const WORLD_KEY = 'living-patch-game-world-v1';
 /** What is kept for the whole map: streams opened, ladders and corridors made by games that are gone, and what the player has learned */
@@ -122,7 +190,7 @@ const corridorsIn = (shelf: string, game: LongGame): string[] => game.moves.flat
 function contributions(get: (shelf: string, game: LongGame) => string[]): string[] {
   return Object.entries(longGames()).flatMap(([shelf, entry]) => {
     const game = entry?.game;
-    return shelf.endsWith('/wild') && game && playable(game.rules) && Array.isArray(game.moves) ? get(shelf, game) : [];
+    return shelf.endsWith('/wild') && game && playable(game.rules) && movesReadable(game.moves) ? get(shelf, game) : [];
   });
 }
 
@@ -197,12 +265,33 @@ export function saveLongBest(place: string, wishes: number): number {
 export const startedLong = (): string[] => Object.entries(longGames()).flatMap(([id, entry]) => entry?.game?.moves?.length && playable(entry.game.rules) ? [id] : []);
 export const worldPlaces = () => Object.entries(longGames()).flatMap(([id, entry]) =>
   id.endsWith('/wild') && playable(entry?.game?.rules) ? [placeOf(id)] : []);
+/** Includes games that cannot be replayed, for replacement warnings. */
+export const storedWorldPlaces = () => Object.keys(longGames()).filter(id => id.endsWith('/wild') && hasStoredLong(id)).map(placeOf);
 
 export interface MapScope { region: string; places: string[] }
 const belongsTo = (value: string, places: string[]) => value.split('|').some(id => places.includes(id));
 
+function requireReadableMapStorage(region?: string) {
+  for (const key of [LONG_KEY, WORLD_KEY]) {
+    const raw = localStorage.getItem(key);
+    if (raw === null) continue;
+    let value: unknown;
+    try { value = JSON.parse(raw); } catch { throw new Error('Saved map data cannot be read. It has been kept unchanged.'); }
+    if (!isRecord(value)) throw new Error('Saved map data cannot be read. It has been kept unchanged.');
+    const regionFields = region === undefined
+      ? Object.keys(value).filter(field => field.startsWith('learned:') || field.startsWith('open:'))
+      : [lessonsKey(region), openKey(region)];
+    if (key === WORLD_KEY && ([...['opened', 'ladders', 'corridors', 'played'], ...regionFields].some(field =>
+      value[field] !== undefined && (!Array.isArray(value[field]) || !value[field].every(id => typeof id === 'string')))
+      || (value.level != null && !LEVEL_IDS.some(level => level === value.level)))) {
+      throw new Error('Saved map data cannot be read. It has been kept unchanged.');
+    }
+  }
+}
+
 /** An omitted scope includes disabled packs. Standalone games and personal records survive both resets. */
 export function restartWorld(scope?: MapScope) {
+  requireReadableMapStorage(scope?.region);
   const games = longGames();
   const includes = (id: string) => !scope || scope.places.includes(id);
   if (worldPlaces().some(includes)) nextMap(scope?.region);
@@ -243,60 +332,20 @@ export interface CampaignSave {
   /** Time spent on moves, to learn how long a mission takes. It never leaves the device */
   seconds: number;
 }
-// This marker belongs to the world, independent of future LONG_RULES increments.
-// Snapshot every affected key before changing anything. Never use read() here:
-// it deliberately treats a failed read as an empty slot.
-export function freshStart(): boolean {
-  const changes: { key: string; before: string | null; after: string }[] = [];
-  try {
-    const load = (key: string) => {
-      const before = localStorage.getItem(key);
-      const data = JSON.parse(before ?? '{}');
-      if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Unreadable game');
-      return { before, data };
-    };
-    const world = load(WORLD_KEY);
-    if (world.data.freshStart === true) return false;
-    const games = load(LONG_KEY);
-    const campaign = load(CAMPAIGN_KEY);
-    const old = (g: LongGame) => (g.rules ?? 0) < OLDEST_RULES;
-    let removed = false;
-    for (const [id, entry] of Object.entries(games.data as ReturnType<typeof longGames>)) {
-      if (!entry.game || !old(entry.game)) continue;
-      if (entry.best === undefined) delete games.data[id];
-      else games.data[id] = { best: entry.best };
-      removed = true;
-    }
-    if (removed) changes.push({ key: LONG_KEY, before: games.before, after: JSON.stringify(games.data) });
-    if (campaign.data.id && (!Object.keys(campaign.data.games).length || Object.values<LongGame>(campaign.data.games).some(old))) {
-      changes.push({ key: CAMPAIGN_KEY, before: campaign.before, after: '{}' });
-    }
-    if (Object.keys(world.data).length || changes.length) {
-      changes.push({ key: WORLD_KEY, before: world.before, after: JSON.stringify({ freshStart: true }) });
-    }
-    let written = 0;
-    try {
-      for (const change of changes) {
-        localStorage.setItem(change.key, change.after);
-        written++;
-      }
-    } catch {
-      for (const { key, before } of changes.slice(0, written).reverse()) {
-        if (before === null) localStorage.removeItem(key);
-        else localStorage.setItem(key, before);
-      }
-      return false;
-    }
-    return changes.length > 0;
-  } catch {
-    return false;
-  }
-}
-
 const readCampaignFrom = (key: string, id: string): CampaignSave | null => {
   const save = read(key) as Partial<CampaignSave>;
-  return save.id === id && typeof save.done === 'number' && Array.isArray(save.chosen) && save.games && Object.values(save.games).every(g => playable(g.rules)) ? (save as CampaignSave) : null;
+  return save.id === id && typeof save.done === 'number' && Array.isArray(save.chosen) && save.games && Object.values(save.games).every(g => g && playable(g.rules)) ? (save as CampaignSave) : null;
 };
+export function hasStoredCampaign(story: boolean): boolean {
+  try {
+    const raw = localStorage.getItem(story ? STORY_CAMPAIGN_KEY : CAMPAIGN_KEY);
+    if (raw === null) return false;
+    const save: unknown = JSON.parse(raw);
+    return !save || typeof save !== 'object' || Array.isArray(save) || Object.keys(save).length > 0;
+  } catch {
+    return true;
+  }
+}
 export const readCampaign = (id: string): CampaignSave | null => readCampaignFrom(CAMPAIGN_KEY, id);
 export const saveCampaign = (save: CampaignSave | null) => write(CAMPAIGN_KEY, save ?? {});
 
@@ -364,6 +413,7 @@ export type RegionSave = ReturnType<typeof mapHistory> & { games: Record<string,
 
 /** Replace just this region. Keep the original strings for rollback, including best scores. */
 export function replaceRegion({ places, region }: MapScope, next: RegionSave) {
+  requireReadableMapStorage(region);
   const before = [LONG_KEY, WORLD_KEY].map(key => localStorage.getItem(key));
   const games = longGames();
   const outside = worldPlaces().some(id => !places.includes(id));

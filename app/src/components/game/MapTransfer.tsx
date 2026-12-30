@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useDataset } from '../../hooks/useDataset';
-import { replaceRegion, worldPlaces } from '../../lib/gameStorage';
+import { replaceRegion, storedWorldPlaces } from '../../lib/gameStorage';
 import { copyRegion, inspectRegion, scopeOf } from '../../lib/mapCode';
 import type { Deck } from '../../types';
 import { ACTION_STYLE } from './actionStyle';
@@ -39,7 +39,7 @@ export function MapTransfer({ here, refresh }: { here: Deck[]; refresh: () => vo
         onChange={e => { setText(e.target.value); setPreview(undefined); setMessage(''); }} />
       {preview ? <>
         <p className="whitespace-pre-line">{preview.summary}</p>
-        <p>Replace this region’s connections, lessons and patches ({here.filter(d => worldPlaces().includes(d.id)).map(d => d.name).join(', ') || 'no current patches'})? You can undo until you leave this page.</p>
+        <p>Replace this region’s connections, lessons and patches ({here.filter(d => storedWorldPlaces().includes(d.id)).map(d => d.name).join(', ') || 'no current patches'})? You can undo until you leave this page.</p>
         <button className={style} onClick={() => attempt(() => {
           const restore = replaceRegion(scopeOf(here), preview.save);
           if (!undo) setUndo(() => restore);
