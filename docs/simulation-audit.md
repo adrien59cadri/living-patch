@@ -256,4 +256,4 @@ A careful simple player **without the trained group**:
 - **Today's trained group does not keep a patch cleaner** than pulling by hand, for this player: 15 to 20 turns with weeds either way. It saves clicks, and chapter 4 asks for it by name. That is why no game without it ends chapter 4
 - **The nursery is not needed.** Without it, every place ends chapter 4 at the same turn or one later
 
-**Limits.** The number of kinds is a game number, not from a source. Which native plants really close the ground to which weeds is still to be read. A person may forget a weed that the simple player always pulls.
+**Limits.** The number of kinds is a game number, not from a source. What was read since points to shade and ground cover, not to a number of kinds ([task 91](tasks.md#91-native-plants-smother-the-weeds)). A person may forget a weed that the simple player always pulls.

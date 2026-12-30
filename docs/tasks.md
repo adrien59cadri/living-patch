@@ -431,7 +431,12 @@ Build what the [trial](simulation-audit.md#places-that-need-a-neighbor) supports
 
 **Goal.** From the player: at a certain level, native plants smother the weeds. That is another way to finish a place, without the trained group. The [measurement](simulation-audit.md#native-plants-that-smother-weeds) shows that it works in all seven places.
 
-1. **Read first.** Which native plants close the ground to which weeds, how long it takes, and where it failed. Start with K8 and "What holds weeds back?" in the [design](game-design.md). It decides whether any thriving plant counts, or a set, such as ground cover, shrubs and trees
+1. **Read. Done, December 2026:**
+   - **Cover and shade do it, not the number of kinds.** Native herbs held garlic mustard back at every stage of its life [K229]. Dense trees and shrubs out-shaded reed canarygrass, but it took 16 years, and thin planting only halved the grass [K228]
+   - **It needs care first.** In the Pennypack Preserve, planted trees need at least 25 years of care before they shade out invasive plants [K12]
+   - **It can fail.** Many weed seeds can overwhelm it, and garlic mustard that survives in the shade still seeds well [K229]
+   - Not found: a study that names a number of plants. Pages with figures for buckthorn and knotweed could not be opened, so none are used
+   - **So the set is by layer**: plants that shade (trees, shrubs) and plants that cover the ground (herbs, grasses, sedges, ferns). In a wood both are needed, in open land the ground layer alone. How many is a game number, and the text says so
 2. **Then try the set** with `npm run audit:known`. It should not start before chapter 3 in most deals, and a player without care should not reach it
 3. **Then build it** behind a new rules version. Weeds shrink a step a turn while the plants hold. Chapter 4 accepts either the trained group or ground that holds. Join it with the Beaver pond's own rule in `stepBack.ts`, so that there is one rule, not two
 4. **Show it**: a bar "Native cover" with the number needed, and one sentence when it starts and when it is lost
