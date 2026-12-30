@@ -7,6 +7,7 @@ test('river maps keep an earlier regional save, openings and the cross-map way',
   await page.setViewportSize({ width: 360, height: 740 });
   const games = {
     ...helper,
+    ...finished,
     'tinicum/wild': { game: { seed: 'long-bcdef', rules: 24, moves: [{ type: 'end' }] } },
   };
   await page.addInitScript(saved => {
@@ -22,6 +23,11 @@ test('river maps keep an earlier regional save, openings and the cross-map way',
   await page.goto('/#/play/world');
   await page.getByRole('link', { name: /^Pennypack Creek/ }).click();
   await expect(page.getByRole('heading', { name: 'Pennypack Creek map' })).toBeVisible();
+  const progress = page.getByRole('region', { name: 'Map progress' });
+  await expect(progress).toContainText('1 of 6 shown places finished');
+  await expect(progress).toContainText('Suggested starts: Beaver pond and Backyard wood');
+  await expect(progress).toContainText('Suggested next map: Delaware at Philadelphia');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   await expect(page.getByRole('button', { name: /^Pennypack Creek valley \(woods\)/ })).toBeVisible();
   await expect(page.getByRole('button', { name: /^🚧 Pennypack mouth/ })).toBeVisible();
   await expect(page.getByRole('button', { name: /^Tinicum Marsh/ })).toHaveCount(0);
@@ -30,6 +36,9 @@ test('river maps keep an earlier regional save, openings and the cross-map way',
   await expect(page.getByRole('region', { name: 'Between Pennypack Creek valley (woods) and Tinicum Marsh' })).toContainText('You opened the stream');
   await way.getByRole('link', { name: 'Open Delaware at Philadelphia' }).click();
   await expect(page.getByRole('heading', { name: 'Delaware at Philadelphia map' })).toBeVisible();
+  await expect(progress).toContainText('0 of 1 shown places finished');
+  await expect(progress).toContainText('Suggested start: Tinicum Marsh');
+  await expect(progress).toContainText('Élorn and bay of Brest (not yet a separate map)');
   await expect(page.getByRole('button', { name: /^Tinicum Marsh/ })).toBeVisible();
   await expect(page.getByRole('button', { name: /^Pennypack Creek valley \(woods\)/ })).toHaveCount(0);
   await expect(page.getByRole('button', { name: /^Mussel river/ })).toBeVisible();

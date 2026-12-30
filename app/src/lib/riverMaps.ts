@@ -7,6 +7,8 @@ export interface RiverMap {
   river: string;
   region: Deck['region'];
   places: string[];
+  starts: string[];
+  next: { name: string; id?: string };
   ideas: string[];
   spots: Record<string, Spot>;
 }
@@ -19,6 +21,8 @@ export const RIVER_MAPS: RiverMap[] = [
     river: 'Pennypack Creek',
     region: 'northeast_pa',
     places: ['beaver_pond', 'meadow', 'backyard_wood', 'upper_pennypack', 'pennypack', 'worn_field', 'pennypack_mouth'],
+    starts: ['beaver_pond', 'backyard_wood'],
+    next: { name: 'Delaware at Philadelphia', id: 'delaware-philadelphia' },
     ideas: ['Worn-out farm field', 'Pennypack mouth'],
     spots: {
       beaver_pond: [0, 0], meadow: [1, 0], backyard_wood: [2, 0], upper_pennypack: [1, 1],
@@ -32,6 +36,8 @@ export const RIVER_MAPS: RiverMap[] = [
     river: 'Delaware River',
     region: 'northeast_pa',
     places: ['tinicum'],
+    starts: ['tinicum'],
+    next: { name: 'Élorn and bay of Brest' },
     ideas: ['Mussel river', 'Cramer Hill waterfront', 'Washington Avenue Pier'],
     spots: { tinicum: [0, 2], 'Mussel river': [0, 0], 'Cramer Hill waterfront': [2, 0], 'Washington Avenue Pier': [1, 2] },
   },
