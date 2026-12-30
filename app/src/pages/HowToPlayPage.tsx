@@ -74,7 +74,7 @@ export default function HowToPlayPage() {
       </Part>
 
       <Part id="modes">
-        <p>In the upcoming story campaign, each patch offers its own work. Invite volunteers before weeding, a one-off hunt or mowing; pull a weed before training a crew, and hunt once before a yearly hunt.</p>
+        <p>In the upcoming story campaign, each patch offers its own work. Invite volunteers before weeding, a one-off hunt or mowing; pull a weed before training a crew, and hunt once before a yearly hunt. Techniques you use stay known in later new patches, but volunteers must be invited in each patch.</p>
         <p>In the optional Valley without us trial, start a new Let them come game at the Beaver pond. After chapter four, Step back over six turns or longer. Leave one group for follow-up. Thriving plants, variety and a planted wet margin resist weeds. After the last payment, keep weeds out for ten turns without pulling any or losing a species. A setback restarts the count.</p>
         <p>On the Pennsylvania map, choose Oyster reef and show the place in development. The tide comes and goes, but the reef stays wet. Lay shell for wild young to settle on. Once shell is down, bringing three young helps after losses but restarts the count without a boat.</p>
         <p>Survey on ten turns with wild young. Lay more shell to keep older oysters and young together. Later, keep the colony alive without deliveries and support hunters with prey. Earn 12 points by keeping oysters alive for three turns without deliveries and finding wild young in two separate surveys during that run. A poor settlement turn brings no wild young. These numbers are game choices.</p>

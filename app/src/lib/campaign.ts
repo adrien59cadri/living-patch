@@ -1,4 +1,5 @@
 import type { EventId, Outcome } from '../../../pack-tools/lib/campaign-events';
+import type { CampaignWork } from '../../../pack-tools/lib/vocabulary';
 import type { Campaign, CampaignStep, Deck, Species, Symbiosis } from '../types';
 import { withGoals } from './chapters';
 import { wildGameIn } from './decks';
@@ -31,7 +32,7 @@ export function campaignBoard(campaign: Campaign, place: string, game: LongGame,
   const deck = decks.find(d => d.id === place);
   const board = deck ? wildGameIn({ ...deck, opens: undefined, roads: undefined }, species, symbiosis, game.seed, game.rules) : null;
   const storyBoard = board && (game.rules ?? 0) >= CAMPAIGN_WORK_RULES && deck?.campaign_tools
-    ? { ...board, campaignTools: deck.campaign_tools }
+    ? { ...board, campaignTools: deck.campaign_tools, ...(campaign.story && { campaignId: campaign.id, campaignKnownAtStart: game.campaignKnownAtStart ?? [] }) }
     : board;
   return storyBoard && campaign.steps.filter(s => s.place === place).reduce((b, s) => withGoals(b, s.chapter, s.goals ?? []), storyBoard);
 }
@@ -49,7 +50,19 @@ export const effectsOf = (campaign: Campaign, option: string): Effect[] =>
 export function beginStep(campaign: Campaign, save: CampaignSave, data: Data): CampaignSave | null {
   const step = stepOf(campaign, save);
   if (!step) return null;
-  const game = save.games[step.place] ?? { seed: newSeed(step.start), moves: [], rules: LONG_RULES };
+  const known = new Set<CampaignWork>();
+  if (campaign.story && !save.games[step.place]) {
+    for (const [place, previous] of Object.entries(save.games)) {
+      const board = campaignBoard(campaign, place, previous, data);
+      const line = board && timelineOf(board, previous.moves);
+      if (!line) return null;
+      for (const work of stateAt(line).campaignKnown ?? []) known.add(work);
+    }
+  }
+  const game = save.games[step.place] ?? {
+    seed: newSeed(step.start), moves: [], rules: LONG_RULES,
+    ...(campaign.story && { campaignKnownAtStart: [...known] }),
+  };
   const board = campaignBoard(campaign, step.place, game, data);
   let line = board && timelineOf(board, game.moves);
   if (!board || !line) return null;

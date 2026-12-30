@@ -3,8 +3,10 @@ import { EVENT_IDS } from '../../../../pack-tools/lib/campaign-events';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { MOST_WAIT, beginStep, campaignBoard, effectsOf, eventsOf, finishStep, isStepDone, newCampaign, retryStep, stepOf, turnsIn, waitFrom } from '../campaign';
+import { campaignBlock } from '../campaignWork';
 import { goalsNow } from '../chapters';
-import { shortCodeIn, shortLogOf } from '../debugLog';
+import { debugLogOf, shortCodeIn, shortLogOf } from '../debugLog';
+import { replayGame } from '../replayGame';
 import { wildGameIn } from '../decks';
 import { play, startGame } from '../game';
 import { countOf, isPlant } from '../ground';
@@ -175,6 +177,55 @@ describe('the first year of the campaign', () => {
     expect(otherSaves.every(([key, value]) => localStorage.getItem(key) === value)).toBe(true);
     expect(stepOf(story, save)?.place).toBe(borrowed[1].id);
     expect(beginStep(story, save, storyData)?.games[borrowed[1].id]).toBeDefined();
+  });
+
+  it('snapshots learned work in a new story patch and preserves the snapshot on replay', () => {
+    const tools = { available: ['volunteer', 'pull', 'crew', 'cull', 'hunt'] as const, absent: [] };
+    const borrowed = ['first', 'second'].map(id => ({
+      ...data.decks.find(d => d.id === 'meadow')!, id: `test_${id}`, campaign_only: true as const,
+      campaign_tools: { ...tools, available: [...tools.available] },
+    }));
+    const story = { ...campaign, id: 'test_story', story: true as const, steps: borrowed.map((deck, i) => ({
+      ...campaign.steps[0], id: `step_${i}`, place: deck.id, chapter: 1, start: 'overgrown', events: undefined, choice: undefined,
+    })) };
+    const storyData = { ...data, decks: borrowed };
+    const first = { seed: 'long-a~overgrown', moves: [], rules: 29, campaignKnownAtStart: [] };
+    let save = beginStep(story, { ...newCampaign(story), games: { [borrowed[0].id]: first } }, storyData)!;
+    const board = campaignBoard(story, borrowed[0].id, save.games[borrowed[0].id], storyData)!;
+    let line = timelineOf(board, [])!;
+    for (const move of [{ type: 'end' }, { type: 'volunteer' }, { type: 'end' }] as Move[]) line = makeMove(board, line, move)!;
+    const beforePull = line;
+    line = makeMove(board, line, { type: 'pull', id: 'plant_multiflora-rose' })!;
+    const firstSave = save;
+    const completed = (moves: readonly Move[]) => ({
+      ...firstSave, done: 1, isPlaying: false, games: { ...firstSave.games, [borrowed[0].id]: { ...first, moves: [...moves] } },
+    });
+    const undone = beginStep(story, completed(beforePull.moves), storyData)!;
+    expect(undone.games[borrowed[1].id].campaignKnownAtStart).not.toContain('pull');
+    save = beginStep(story, completed(line.moves), storyData)!;
+    const second = save.games[borrowed[1].id];
+    expect(second.campaignKnownAtStart).toEqual(['volunteer', 'pull']);
+    const secondBoard = campaignBoard(story, borrowed[1].id, second, storyData)!;
+    const initial = stateAt(timelineOf(secondBoard, second.moves)!);
+    expect(initial.campaignKnown).toEqual(['volunteer', 'pull']);
+    expect(campaignBlock(secondBoard, initial, 'crew')).toBe('Invite volunteers first');
+    expect(campaignBlock(secondBoard, { ...initial, volunteers: 1 }, 'crew')).toBeUndefined();
+    const changed = { ...save, games: { ...save.games, [borrowed[0].id]: { ...first, moves: [] } } };
+    expect(campaignBoard(story, borrowed[1].id, changed.games[borrowed[1].id], storyData)!.campaignKnownAtStart).toEqual(['volunteer', 'pull']);
+    saveStoryCampaign(save);
+    expect(readStoryCampaign(story.id)?.games[borrowed[1].id].campaignKnownAtStart).toEqual(['volunteer', 'pull']);
+    let replayLine = timelineOf(secondBoard, [])!;
+    for (const move of [{ type: 'end' }, { type: 'volunteer' }, { type: 'end' }, { type: 'pull', id: 'plant_multiflora-rose' }] as Move[]) replayLine = makeMove(secondBoard, replayLine, move)!;
+    const code = { place: borrowed[1].id, mode: 'wild' as const, seed: second.seed, rules: second.rules, campaignId: story.id, campaignKnownAtStart: second.campaignKnownAtStart, moves: [...replayLine.moves] };
+    for (const log of [shortLogOf(secondBoard, stateAt(replayLine), code), debugLogOf(secondBoard, stateAt(replayLine), code)]) {
+      const replay = replayGame(log, { ...storyData, decks: [], storyDecks: borrowed, storyCampaigns: [story] });
+      expect(replay.error).toBeUndefined();
+      expect(replay.board!.chapters).toEqual(secondBoard.chapters);
+      expect(stateAt(replay.line!)).toEqual(stateAt(replayLine));
+    }
+    expect(replayGame(`test_second/wild/${second.seed}/29///ktest_story+unknown`, { ...storyData, decks: [], storyDecks: borrowed, storyCampaigns: [story] }).error).toBeTruthy();
+    const invalid = completed([{ type: 'pull', id: 'plant_multiflora-rose' }]);
+    expect(beginStep(story, invalid, storyData)).toBeNull();
   });
 });
 

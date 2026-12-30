@@ -70,14 +70,17 @@ test('a story map keeps borrowed test patches and the trial separate', async ({ 
     await route.fulfill({ response, json: pack });
   });
   const trial = JSON.stringify({ id: 'creek_year_one', done: 0, isPlaying: false, chosen: [], from: 0, seconds: 0, games: {} });
-  await page.addInitScript(saved => {
+  const oldStory = JSON.stringify({ id: 'test_story', done: 1, isPlaying: false, chosen: [], from: 0, seconds: 0, games: {} });
+  await page.addInitScript(({ saved, old }) => {
     if (!localStorage.getItem('living-patch-game-guide')) localStorage.setItem('living-patch-game-guide', '{"done":true}');
     if (!localStorage.getItem('living-patch-game-world-v1')) localStorage.setItem('living-patch-game-world-v1', '{"freshStart":true}');
     if (!localStorage.getItem('living-patch-game-campaign-v1')) localStorage.setItem('living-patch-game-campaign-v1', saved);
-  }, trial);
+    if (!localStorage.getItem('living-patch-game-story-campaign-v1')) localStorage.setItem('living-patch-game-story-campaign-v1', old);
+  }, { saved: trial, old: oldStory });
   await page.goto('/#/play');
   await page.getByRole('link', { name: /Story campaign/ }).click();
   const map = page.getByRole('region', { name: 'Campaign map' });
+  await expect(page.getByRole('status')).toContainText('The story campaign has changed');
   await expect(map.getByRole('button', { name: 'Begin First patch' })).toBeVisible();
   await expect(map.getByText('Locked until the previous patch is finished')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
@@ -86,10 +89,15 @@ test('a story map keeps borrowed test patches and the trial separate', async ({ 
   await page.reload();
   await expect(page.getByRole('heading', { name: 'First patch' })).toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem('living-patch-game-campaign-v1'))).toBe(trial);
+  expect(await page.evaluate(() => localStorage.getItem('living-patch-game-story-campaign-v1'))).toBe(oldStory);
   await page.goto('/#/play/long');
   await expect(page.getByText('Test first patch')).toHaveCount(0);
   await expect(page.getByText('Test second patch')).toHaveCount(0);
   await page.goto('/#/play/world/northeast_pa');
   await expect(page.getByText('Test first patch')).toHaveCount(0);
   await expect(page.getByText('Test second patch')).toHaveCount(0);
+  await page.evaluate(() => localStorage.setItem('living-patch-game-story-campaign-v2', '{broken'));
+  await page.goto('/#/play/story-map');
+  await expect(page.getByRole('alert')).toContainText('kept unchanged');
+  expect(await page.evaluate(() => localStorage.getItem('living-patch-game-story-campaign-v2'))).toBe('{broken');
 });

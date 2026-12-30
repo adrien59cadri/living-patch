@@ -7,6 +7,8 @@ import { costOf, incomeOf } from './prices';
 import { totalOf, wishOf } from './score';
 import { setbackOf } from './trouble';
 import { EVENT_IDS } from '../../../pack-tools/lib/campaign-events';
+import { CAMPAIGN_WORK } from '../../../pack-tools/lib/vocabulary';
+import type { CampaignWork } from '../../../pack-tools/lib/vocabulary';
 import type { Board, GameState, Help, Move } from './board';
 import type { Mode } from './gameStorage';
 import { causesOf } from './lossCauses';
@@ -15,7 +17,7 @@ import { logOf, movesOf } from './points';
 import { timelineOf } from './timeline';
 
 /** All it takes to play a game again exactly: a game has no luck beyond its seed. */
-export interface GameCode { place: string; mode: Mode; seed: string; rules?: number; help?: Help; moves: Move[] }
+export interface GameCode { place: string; mode: Mode; seed: string; rules?: number; help?: Help; campaignId?: string; campaignKnownAtStart?: CampaignWork[]; moves: Move[] }
 
 const MARK = 'Replay code: ';
 
@@ -27,6 +29,7 @@ const LETTERS: Record<Move['type'], string> = {
   shell: 'H', stock: 'T', survey: 'R', stepBack: 'V', add: 'a', pull: 'p', fence: 'f', box: 'b', swap: 's', cull: 'c', wall: 'w', hunt: 'h', volunteer: 'v', protect: 'r', dam: 'd', mend: 'M', build: 'B', outlet: 'U', close: 'F', drain: 'n', pond: 'o', crew: 't', deer_fence: 'x', nursery: 'y', raise: 'q', wish: 'i', goOn: 'g', end: 'e', seed: 'j', mow: 'm', mow_part: 'l', mow_plan: 'k', girdle: 'u', fell: 'z', gap_plan: 'G', share: 'S', open: 'O', ladder: 'L', corridor: 'C', event: 'E',
 };
 const SHORT_MARK = 'Short code: ';
+const isCampaignWork = (id: string): id is CampaignWork => CAMPAIGN_WORK.some(work => work === id);
 /** The species a move can be about, always in the same order at that point of the game */
 const choicesFor = (board: Board, state: GameState, type: Move['type']): string[] =>
   type === 'add' ? state.row : type === 'pull' ? board.invaders.map(i => i.species.id) : type === 'open' || type === 'ladder' ? (board.opens ?? []).map(o => o.to) : type === 'corridor' ? (board.roads ?? []).map(r => r.to) : type === 'event' ? [...EVENT_IDS]
@@ -40,7 +43,8 @@ export function shorten(board: Board, { moves, ...code }: GameCode): string {
     state = play(board, state, move);
     return LETTERS[move.type] + at;
   }).join('').replace(/e{2,}/g, ends => `e${ends.length}`);
-  return `${SHORT_MARK}${code.place}/${code.mode}/${code.seed}/${code.rules ?? LONG_RULES}/${words}${code.help ? `/${[code.help.place, code.help.name, code.help.species.join(','), code.help.seeds.join(','), code.help.stock?.join(',') ?? '', code.help.brought?.join(',') ?? '', writeGivers(code.help)].join('+').replace(/\+{1,3}$/, '')}` : ''}`;
+  const help = code.help ? [code.help.place, code.help.name, code.help.species.join(','), code.help.seeds.join(','), code.help.stock?.join(',') ?? '', code.help.brought?.join(',') ?? '', writeGivers(code.help)].join('+').replace(/\+{1,3}$/, '') : '';
+  return `${SHORT_MARK}${code.place}/${code.mode}/${code.seed}/${code.rules ?? LONG_RULES}/${words}${code.help || code.campaignId ? `/${help}` : ''}${code.campaignId ? `/k${code.campaignId}+${(code.campaignKnownAtStart ?? []).join(',')}` : ''}`;
 }
 
 const helpIn = (text: string): Help => {
@@ -54,9 +58,12 @@ const helpIn = (text: string): Help => {
 export function shortCodeIn(log: string, boardFor: (code: Omit<GameCode, 'moves'>) => Board | null, limit = Infinity): GameCode | null {
   const line = log.split('\n').find(l => l.startsWith(SHORT_MARK));
   if (!line) return null;
-  const [place, mode, seed, rules, words, from, extra] = line.slice(SHORT_MARK.length).trim().split('/');
+  const [place, mode, seed, rules, words, from, known, extra] = line.slice(SHORT_MARK.length).trim().split('/');
   if (extra !== undefined || words === undefined || (words && !/^[a-zA-Z][a-zA-Z0-9]*$/.test(words))) return null;
-  const code = { place, mode: mode as Mode, seed, rules: Number(rules), ...(from && { help: helpIn(from) }) };
+  const [campaignId, work, extraKnown] = known?.startsWith('k') ? known.slice(1).split('+') : [];
+  const campaignKnownAtStart = work?.split(',').filter(Boolean);
+  if (known !== undefined && (!campaignId || !/^[a-z0-9_-]+$/.test(campaignId) || !campaignKnownAtStart || extraKnown !== undefined || !campaignKnownAtStart.every(isCampaignWork))) return null;
+  const code = { place, mode: mode as Mode, seed, rules: Number(rules), ...(from && { help: helpIn(from) }), ...(campaignId && campaignKnownAtStart && { campaignId, campaignKnownAtStart: campaignKnownAtStart.filter(isCampaignWork) }) };
   const board = boardFor(code);
   if (!board) return null;
   let state = startGame(board);
