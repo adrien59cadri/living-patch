@@ -3,6 +3,7 @@ import { ACTIONS, ACTION_BRANCHES, WORLD_ACTIONS, actionsNow } from '../actions'
 import type { ActionId } from '../actions';
 import { longGameIn, puzzleIn, wildGameIn } from '../decks';
 import { campaignBoard } from '../campaign';
+import { isActionId } from '../campaignWork';
 import { titleOf, noteOn } from '../points';
 import { play, startGame } from '../game';
 import { CREW_COST } from '../numbers';
@@ -102,6 +103,11 @@ describe('campaign work', () => {
   const testData = { ...data, decks: data.decks.map(d => d.id === testDeck.id ? testDeck : d) };
   const deal = (rules = 29) => campaignBoard(data.campaigns[0], testDeck.id, { seed: 'a', moves: [], rules }, testData)!;
   const board = { ...deal(), startWoody: 2, startCover: { 'plant_multiflora-rose': 1 } };
+
+  it('distinguishes work from the moves a campaign must always be able to replay', () => {
+    expect(all.every(isActionId)).toBe(true);
+    for (const move of ['add', 'swap', 'end', 'goOn', 'wish', 'raise', 'event'] as const) expect(isActionId(move)).toBe(false);
+  });
 
   it('limits only the campaign test deck, leaving old games and skirmish unchanged', () => {
     const state = startGame(board);
