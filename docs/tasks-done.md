@@ -2,6 +2,7 @@
 
 Newest first, each with its pull request. Open ones are in [tasks](tasks.md). Numbers are not used again. `npm run task -- done` adds a line.
 
+- 89 Places that need a neighbor ([#315](https://github.com/adrien59cadri/living-patch/pull/315))
 - 130 The Pennypack mouth ([#304](https://github.com/adrien59cadri/living-patch/pull/304))
 - 136 The learning tree, a plan ([#310](https://github.com/adrien59cadri/living-patch/pull/310))
 - 135 Volunteers that level up with each chapter, a trial ([#309](https://github.com/adrien59cadri/living-patch/pull/309))

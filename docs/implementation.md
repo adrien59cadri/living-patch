@@ -153,6 +153,8 @@ Check [restoration research](knowledge/README.md) and [place proposals](places.m
 - `npm run audit:ways` compares eight ways to play on the same deals in every place, in under a minute. `-- <place>` for one
 - `npm run audit:trails` plays a whole map in eight orders, to see whether the order matters
 - `npm run audit:goals` tries starts and goals for daily patches
+- `npm run audit:waits` tries places that cannot be finished without a neighbor
+- `npm run audit:known` tries games without the trained group or the nursery, and native plants that smother weeds
 - `npm run picture -- <address> <file>` takes a picture of a page of the built app as a phone shows it. `--place <place>` chooses the place of the daily patch (one of the pack that is on from the start), `--full` takes the whole page, `--width 360` a narrower phone, and `--development` shows and opens places in development
 - `npm run ship -- <pull request>`, for the reviewer, waits for the checks and merges the commit that passed
 
