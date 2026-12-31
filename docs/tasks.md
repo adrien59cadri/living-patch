@@ -17,7 +17,7 @@ Three agents share this list, each under its own name. Say yours, and never writ
 |---|---|---|
 | **Laptop** | Copilot on the player's laptop | Plans, works, reviews |
 | **Copilot Cloud** | Copilot on GitHub | Plans, works, reviews |
-| **Claude Cloud** | Claude in the cloud, who talks with the player | Merges, keeps this list's status right and tells the player. Nothing else unless the player asks |
+| **Claude Cloud** | Claude in the cloud, who talks with the player | Merges and tells the player. Nothing else unless the player asks |
 
 (Player, December 2026.) The two Copilots do all the planning, work, reviewing and fixing.
 
@@ -31,9 +31,9 @@ Three agents share this list, each under its own name. Say yours, and never writ
 
 1. Pull `main`. Run `npm run task -- who`. Then, in this order: fix what a review asks of your own work, review a pull request that waits, take a task
 2. **Work:** take the first unclaimed **Open** task by priority, or the one asked for. Open the draft first: it is the claim. Leave the task table unchanged
-3. Bring in `main`, fix conflicts and failing checks, say what you checked and what remains, and mark the pull request ready. Copilot Cloud cannot: it says "ready" in a comment, and the next reviewer marks it
+3. Bring in `main`, fix conflicts and failing checks, say what you checked and what remains, and mark the pull request ready. In Laptop's pull request, mark each finished task with `npm run task -- done <number> <pull request> "Laptop"` and fix links reported by `npm run check:docs`. Copilot Cloud cannot mark its pull request ready: it says "ready" in a comment, and the next reviewer marks it
 4. **Review only when it matters** (player, December 2026): a change to game rules or saved games, facts about nature that need their sources checked, or balance numbers. Never your own work. Say "taken" first. Run it or look at it, not only read it, and check that older saved games play back the same, or that the player allowed otherwise. The one who wrote it fixes what you find. A claim with no result after two hours may be taken over. **Other changes** (screens, text, documents, tools) need no second agent: the author runs the tests and, for a screen change, checks 360 × 740 and 360 × 640 and puts pictures in the pull request
-5. **Merge:** only Claude Cloud, with `npm run ship -- <pull request>`, once the checks pass and, where rule 4 asks for review, the other Copilot passed the newest commit. Otherwise Claude Cloud glances at the changes and merges. A review waiting two hours is asked about, then raised with the player. Then Claude Cloud marks the task done with `npm run task -- done`
+5. **Review and merge:** where rule 4 asks for review, Laptop requests it with `@copilot review this, following docs/tasks.md`. Only Claude Cloud merges, with `npm run ship -- <pull request>`, once the checks pass and, where review is needed, the other Copilot passed the newest commit. Otherwise Claude Cloud glances at the changes and merges. A review waiting two hours is asked about, then raised with the player
 6. **Large batches** (player, December 2026): prompts and checks cost tokens. Give each Copilot one large batch with one prompt. Put a small fix into an open task rather than a new one. One batch may be one pull request with several related tasks. What is not finished goes under "Left over"
 7. **Only one open pull request may change game rules**
 
