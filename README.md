@@ -18,7 +18,7 @@ LivingPatch runs in the browser without an account. Sightings and games stay in 
 
 ## Play
 
-Start with the guided game. Spend effort to add species and care for the land, then end the turn to see what survives. A second food source can keep a whole chain alive when the first one disappears.
+Start with the campaign. Spend effort to add species and care for the land, then end the turn to see what survives. A second food source can keep a whole chain alive when the first one disappears. The Play menu also offers Skirmish and its guided game.
 
 | Mode | What to try |
 |---|---|
