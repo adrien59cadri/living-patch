@@ -60,7 +60,7 @@ export default function HowToPlayPage() {
       </div>
 
       <section aria-label="Game modes" className="space-y-2 rounded-lg border border-stone-200 bg-white p-4">
-        <p><Link to="/play/story-map" className="font-semibold text-emerald-700 underline">Campaign</Link> is a story told through the land, one place at a time. Its first creek is playable; the next patch is still being built.</p>
+        <p><Link to="/play/story-map" className="font-semibold text-emerald-700 underline">Campaign</Link> is a story told through the land, one place at a time. Its first two creeks are playable; another map will follow.</p>
         <p><Link to="/play" className="font-semibold text-emerald-700 underline">Skirmish</Link> is played for its own sake: Today's patch, Practice and the Long game.</p>
         <p>The <Link to="/play/world" className="font-semibold text-emerald-700 underline">Archive</Link> is the old world map, where patches help each other. It can still be played, but is no longer developed.</p>
       </section>
@@ -81,12 +81,13 @@ export default function HowToPlayPage() {
 
       <Part id="modes">
         <p>
-          <Link to="/play/story-map" className="font-semibold text-emerald-700 underline">Campaign</Link> is a story told through the land, one place at a time. Its first creek is playable; the next patch is still being built.{' '}
+          <Link to="/play/story-map" className="font-semibold text-emerald-700 underline">Campaign</Link> is a story told through the land, one place at a time. Its first two creeks are playable; another map will follow.{' '}
           <Link to="/play" className="font-semibold text-emerald-700 underline">Skirmish</Link> is played for its own sake: Today's patch, Practice and the Long game.
           {' '}The <Link to="/play/world" className="font-semibold text-emerald-700 underline">Archive</Link> is the old world map, where patches help each other. It can still be played, but is no longer developed.
         </p>
         <p>In the story campaign, each patch offers its own work. Invite volunteers before weeding, a one-off hunt or mowing; pull a weed before training a crew, and hunt once before a yearly hunt. Techniques you use stay known in later new patches, but volunteers must be invited in each patch.</p>
         <p>At the first creek, bring the herd down to two, keep weeds out for three turns and grow three kinds that hold the bank. Then keep eight animal kinds for five quiet turns, with no species lost, no weed spreading and the herd at two or fewer. A weed that spreads before a crew pulls it interrupts the run.</p>
+        <p>At the dry creek, mow one third at a time and plant a bank tree before the opening closes after four turns. Grow willow, silver maple and river birch; fences or one hunt can protect them. When all three thrive, beavers can come. Four raise the water every third turn; without them it falls. Rising water can kill a bank tree, leaving nesting holes. Finish with four beavers, marsh or pond, four kinds that need water, and five turns without a loss or weed spreading.</p>
         <Mode name="Today's patch" goal={`the most points in ${TURNS} turns.`}>
           <p>
             A new puzzle each day, the same for everyone. Stars show how close you came to the best game the computer found. A wish, such as bringing

@@ -13,6 +13,7 @@ import { arrive, gather, settle } from './arrivals';
 import type { Board, GameState, Move } from './board';
 import { FIELD_GOAL_LOSS, POND_GOAL_LOSS, goalsNow } from './chapters';
 import { playEvent } from './events';
+import { closeDryCreek, dryQuiet, dryWater, floodDryBank, mowDryCreek, plantDryBank } from './dryCreek';
 import { countOf, damBuilders, groundNote, isLasting, isMixed, isOver, isPlant, isWet, listNames, mostOf, nameOf } from './ground';
 import { DAPPLED, GIRDLED_FALLS_AFTER, OPEN, THICKET, TREES_CUT, isWoody } from './land';
 import { CULL_SIZE, biteOf, eatenNext, growHerd, isWalled } from './herd';
@@ -47,9 +48,10 @@ export function startGame(board: Board): GameState {
   const empty: GameState = {
     turn: 0,
     ...(board.settlement && { settlement: initialSettlement() }),
-    ...(board.isLong && { store: initialStore(profiles[board.setting.id], board.startWater) }),
+    ...(board.isLong && !board.dryCreek && { store: initialStore(profiles[board.setting.id], board.startWater) }),
     ...(board.startWater !== undefined && { water: board.startWater }),
     ...(board.startWoody !== undefined && { woody: board.startWoody, ...(board.isLong && (board.rules ?? 0) >= WOOD_RULES && { goesOn: true }) }),
+    ...(board.dryCreek && { dryCreek: { slots: [null, null, null], quiet: 0 } }),
     ...(board.startLight !== undefined && { light: board.startLight, opened: 0 }),
     effort: STARTING_EFFORT,
     patch: [...board.start],
@@ -258,7 +260,9 @@ function playMove(board: Board, state: GameState, move: Move): GameState {
   const next: GameState = { ...state, news: [], effort: state.effort - priceOf(board, state, move)! };
   switch (move.type) {
     case 'shell': case 'stock': case 'survey': return workOnReef(board, state, next, move.type);
-    case 'add': playCard(board, state, next, move.id); break;
+    case 'add':
+      playCard(board, state, next, move.id);
+      return keepWishNear(board, board.dryCreek ? plantDryBank(next, move.id) : next);
     case 'swap': return swapRow(board, state, next);
     case 'stepBack': {
       const retreat = payment(state.long?.retreat, state.turn);
@@ -301,7 +305,7 @@ function playMove(board: Board, state: GameState, move: Move): GameState {
       next.long = { ...state.long!, skipped, wish: nextWish(board, state, state.long!.wishes + skipped) };
       break;
     }
-    case 'mow_part': return keepWishNear(board, setStep(board, next, state.woody! - 1));
+    case 'mow_part': return keepWishNear(board, board.dryCreek ? mowDryCreek(next) : setStep(board, next, state.woody! - 1));
     case 'mow': {
       const count = { ...state.count };
       for (const id of hurtByMowing(board, state)) count[id] = Math.ceil(countOf(board, state, id) / 2);
@@ -460,9 +464,21 @@ export function endTurn(board: Board, state: GameState): GameState {
   else if (!state.long && next.water !== undefined && next.water < POND && next.turn % BEAVERS_RAISE_EVERY === 0 && damBuilders(board, next) >= BEAVERS_DAM) {
     next = { ...setWater(board, next, next.water + 1), news: [...next.news, `Your beavers raised their dam. ${waterNews(next.water, next.water + 1)}`] };
   }
-  next = landTurn(board, state, next);
+  if (board.dryCreek) {
+    if (next.turn % BEAVERS_RAISE_EVERY === 0) {
+      const water = dryWater(board, next);
+      if (water !== next.water) {
+        const from = next.water!;
+        if (water > from) next = floodDryBank(board, next, water);
+        next = setWater(board, next, water);
+        next.news = [...next.news, water > from ? `Your beavers raised their dam. ${waterNews(from, water)} Trees that die standing leave nesting holes.` : `Without enough beavers, the water fell. ${waterNews(from, water)}`];
+      }
+    }
+    next = closeDryCreek(next);
+  } else next = landTurn(board, state, next);
   if (board.comers) next = arrive(board, next);
   if (board.animalsCome) next = settle(board, next);
+  if (board.dryCreek) next.dryCreek = { ...next.dryCreek!, quiet: dryQuiet(board, state, next) };
   next.mostDeer = Math.max(state.mostDeer, next.herd);
   if (state.long) return longTurn(board, state, next, removedInvaders);
   return isOver(next) ? { ...next, wished: wishOf(board, next)?.met ?? false } : next;

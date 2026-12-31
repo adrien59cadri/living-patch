@@ -436,8 +436,8 @@ export const LineSchema = z
 export const CampaignStepSchema = z
   .object({
     id: z.string().regex(/^[a-z]+(_[a-z]+)*$/),
-    season: z.string().min(1),
-    name: z.string().min(1),
+    season: TextSchema,
+    name: TextSchema,
     icon: z.string().min(1),
     /** A deck, and on the first visit one of its starts */
     place: z.string().min(1),
@@ -451,11 +451,12 @@ export const CampaignStepSchema = z
       z.object({ kind: z.enum(['animals', 'backup', 'thriving', 'pillars', 'top_hunters', 'water_life', 'bank_kinds']), count: z.number().int().positive() }).strict(),
       z.object({ kind: z.enum(['clear', 'calm', 'weed_free']), turns: z.number().int().positive() }).strict(),
       z.object({ kind: z.literal('quiet'), turns: z.number().int().positive(), animals: z.number().int().positive(), most: z.number().int().nonnegative() }).strict(),
+      z.object({ kind: z.enum(['dry_open', 'dry_trees', 'dry_pond']) }).strict(),
       z.object({ kind: z.literal('few_deer'), most: z.number().int().positive() }).strict(),
       z.object({ kind: z.enum(['storm', 'bank', 'looked_after']) }).strict(),
     ])).optional(),
-    before: z.string().min(1),
-    after: z.string().min(1),
+    before: TextSchema,
+    after: TextSchema,
     /** What happened there since, if (or unless) that was chosen before, or is how an earlier mission ended */
     events: z.array(z.object({ event: z.enum(EVENT_IDS), if: z.string().optional(), unless: z.string().optional(), about: z.string().min(1), source: z.string().url().optional() }).strict()).optional(),
     /** One decision for the whole valley, before the next mission */

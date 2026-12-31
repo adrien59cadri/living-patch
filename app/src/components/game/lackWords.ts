@@ -8,6 +8,7 @@ import type { Board, GameState } from '../../lib/board';
 export function lackWords(board: Board, state: GameState, id: string): string | null {
   const lack = lackOf(board, state, id);
   if (!lack) return null;
+  if (lack.kind === 'bank_trees') return `Thriving bank trees: ${lack.have} of 3`;
   if (lack.kind === 'invader') return `Kept out by ${nameOf(board, lack.id)}`;
   if (lack.kind === 'ground') return fitWords(board, state, id)?.note ?? groundNote(board, state, id);
   if (lack.kind === 'food') return `More food: ${lack.have} of ${lack.takes}`;

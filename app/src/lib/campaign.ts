@@ -51,7 +51,8 @@ export function campaignBoard(campaign: Campaign, place: string, game: LongGame,
     ? { ...board, campaignTools: deck.campaign_tools }
     : board;
   const storyBoard = withTools && campaign.story
-    ? { ...withTools, campaignId: campaign.id, campaignKnownAtStart: game.campaignKnownAtStart ?? [] }
+    ? { ...withTools, campaignId: campaign.id, campaignKnownAtStart: game.campaignKnownAtStart ?? [],
+      ...(campaign.id === 'first_stream' && place === 'story_creek' && { firstStoryCreek: true }) }
     : withTools;
   return storyBoard && campaign.steps.filter(s => s.place === place).reduce((b, s) => {
     if (!campaign.story || (game.rules ?? 0) < STORY_CREEK_RULES || !s.replace_goals || !s.goals || !b.chapters) return withGoals(b, s.chapter, s.goals ?? []);

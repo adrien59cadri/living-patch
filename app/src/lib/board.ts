@@ -122,9 +122,12 @@ export interface Board {
   /** Knowledge this story-campaign game began with, fixed for replay. */
   campaignKnownAtStart?: CampaignWork[];
   campaignId?: string;
+  firstStoryCreek?: boolean;
+  /** The story-only dry creek, from its own rules version. */
+  dryCreek?: boolean;
   /** The setbacks of a long game, in turn */
   setbacks?: Setback[];
-  /** Room for fewer than usual of a species. Only the guided game uses it */
+  /** Board-specific room for a species. */
   room?: Record<string, number>;
 }
 
@@ -175,6 +178,8 @@ export interface GameState {
   /** Only where the game starts behind a dam: from 0, a meadow, to 3, a pond */
   water?: number;
   store?: Store;
+  /** The three openings in the dry creek's thicket. Null means a closed third. */
+  dryCreek?: { slots: ({ until: number; tree?: string } | null)[]; quiet: number };
   /** Only on an old field: how far shrubs and trees have closed in, from 0, open, to 3, young woods, or 4 with `goesOn` */
   woody?: number;
   /** True where the field grows past young woods, on to shady woods */
@@ -284,7 +289,7 @@ export interface Score {
 
 /** What a deck decides about its games. Everything else is the same for all. */
 export type Neighbor = NonNullable<Deck['neighbors']>[number];
-export type DeckRules = Pick<Deck, 'settlement' | 'region' | 'lands' | 'grazer' | 'grazing' | 'invader_every' | 'neighbors' | 'begins_with' | 'opens' | 'roads'> & { help?: Help; start?: Start };
+export type DeckRules = Pick<Deck, 'settlement' | 'region' | 'lands' | 'grazer' | 'grazing' | 'invader_every' | 'neighbors' | 'begins_with' | 'opens' | 'roads'> & { id?: string; help?: Help; start?: Start };
 /** One of several patches that help together, and which species it gave */
 export interface Giver { place: string; name: string; gives: string[] }
 /** What the player's other patches and the opened streams give a new game. Without a patch, `place` and `name` are empty. Kept with that game, so changing the other patch later can't change it */
@@ -308,7 +313,7 @@ export interface Help {
 export type Ground = Pick<GameState, 'store' | 'long' | 'water' | 'woody' | 'goesOn' | 'light'>;
 
 /** What still keeps an animal nearby from coming, or null when it comes at the end of this turn */
-export type Lack = { kind: 'invader'; id: string } | { kind: 'need'; need: Need } | { kind: 'ground' } | { kind: 'food'; have: number; takes: number };
+export type Lack = { kind: 'invader'; id: string } | { kind: 'need'; need: Need } | { kind: 'ground' } | { kind: 'food'; have: number; takes: number } | { kind: 'bank_trees'; have: number };
 
 export interface Cost {
   total: number;

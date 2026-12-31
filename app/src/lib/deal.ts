@@ -6,13 +6,14 @@ import type { Deck, Species, Symbiosis } from '../types';
 import type { Board, DeckRules, Invader, Link, Need, Neighbor, SoftNeed } from './board';
 import { chaptersOf } from './chapters';
 import { PLANT_FORMS } from './designTokens';
+import { DRY_BANK_TREES } from './dryCreek';
 import { isThreatened, likesWetGround, livesInPond, livesOnlyInPond, wayOf } from './ground';
 import { DEEP_SHADE, OPEN, atHomeInField, growthFit, isFloorPlant, isOpenLife, isShadePlant } from './land';
 import { MOST_DEER, STARTING_HERD } from './herd';
 import { dealOf, invasionInterval, levelOf, troubleAt } from './level';
-import { DECK_SIZE, DRIVES_PEST_OUT, HEDGE_KINDS, INVADERS_ARRIVE, LIVING_BANK, LONG_DECK_SIZE, MOST_DISCOVERIES, POND_PLANTS, SETBACK_STRIKES } from './numbers';
+import { DECK_SIZE, DRIVES_PEST_OUT, HEDGE_KINDS, INVADERS_ARRIVE, LIVING_BANK, LONG_DECK_SIZE, MOST_DISCOVERIES, POND_PLANTS, ROOM, SETBACK_STRIKES } from './numbers';
 import { seededRandom } from './random';
-import { LONG_RULES, PATCH_PRESSURE_RULES, playable } from './rules';
+import { DRY_CREEK_RULES, LONG_RULES, PATCH_PRESSURE_RULES, STORY_CREEK_NO_BEAVERS_RULES, playable } from './rules';
 import { pillarsOf } from './score';
 import { SETBACKS } from './setbacks';
 import { belongsIn, settingById } from './settings';
@@ -307,10 +308,12 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   const mostDiscoveries = isLong ? 2 * MOST_DISCOVERIES : MOST_DISCOVERIES;
   const random = seededRandom(dealOf(seed));
   const { region, grazer, neighbors: nextDoor = [], help, opens, roads, start: situation } = rules;
+  const isDryCreek = isLong && version >= DRY_CREEK_RULES && rules.id === 'story_dry_creek' && situation?.id === 'dry_thicket';
   const lands = situation?.land ? rules.lands.filter(l => l.land === situation.land) : rules.lands;
   const begins = situation ?? rules.begins_with;
   const local = allSpecies
     .filter(s => (s.occurrences ?? []).some(o => o.region === region) || s.region === region)
+    .filter(s => !(isLong && version >= STORY_CREEK_NO_BEAVERS_RULES && rules.id === 'story_creek' && s.id === 'mammal_beaver'))
     .sort((a, b) => (a.id < b.id ? -1 : 1));
   const { byId, symbiosis, available, plants, needs, depth } = deckWeb(local, allSymbiosis, grazer, rules.settlement);
   const isFamiliar = (id: string) => byId.get(id)?.familiarity === 'familiar';
@@ -391,6 +394,10 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   // Nor would anything on an old field hold back the trees by itself
   const builders = available.filter(s => (isBehindDam ? s.builds_dams : isField && s.eats_seedlings) && depth.has(s.id)).map(s => s.id);
   builders.forEach(choose);
+  if (isDryCreek) {
+    if (!DRY_BANK_TREES.every(id => plants.has(id))) return null;
+    DRY_BANK_TREES.forEach(choose);
+  }
   if (isBehindDam && isLong) {
     knownFirst([...plants].filter(id => !chosen.has(id) && atHomeAt(byId.get(id)!, POND))).slice(0, POND_PLANTS).forEach(choose);
   }
@@ -533,7 +540,8 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     setting,
     ...(rules.settlement && { settlement: rules.settlement }),
     ...(isBehindDam && { startWater: water }),
-    ...(isField && { startWoody: woody }),
+    ...((isField || isDryCreek) && { startWoody: woody }),
+    ...(isDryCreek && { dryCreek: true, room: { 'plant_black-willow': ROOM } }),
     ...(isShady && { startLight: DEEP_SHADE }),
     ...(weeds.length > 0 && { startCover: Object.fromEntries(weeds.map(id => [id, 1])) }),
     ...(comers.length > 0 && { comers, neighbors }),
@@ -545,7 +553,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     ...(isLong && roads && { roads }),
     eats,
     hunters,
-    ...(split && { pondLife, chapters: split.chapters, waterLife: split.waterLife, topHunters: split.topHunters }),
+    ...(split && { pondLife, chapters: isDryCreek ? split.chapters.map(c => ({ ...c, brings: c.brings.filter(id => !DRY_BANK_TREES.includes(id)) })) : split.chapters, waterLife: split.waterLife, topHunters: split.topHunters }),
     ...(canDam && { wetLife }),
     ...(isLong && { takesBox: [...chosen].filter(id => byId.get(id)!.nest_boxes) }),
     ...(isLong && { isLong, setbacks: [
@@ -559,7 +567,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     ...(isLong && { soft: new Map([...needs.keys()].filter(id => chosen.has(id) && !comers.includes(id)).map(id => [id, collectSoft(id, symbiosis, p => chosen.has(p))])) }),
     links,
     start,
-    deck: split?.deck ?? deck,
+    deck: isDryCreek ? [...DRY_BANK_TREES, ...(split?.deck ?? deck).filter(id => !DRY_BANK_TREES.includes(id))] : split?.deck ?? deck,
     invaders: coming.map((i, n) => ({
       ...i,
       targets: i.targets.filter(t => chosen.has(t)),

@@ -2,7 +2,7 @@
  * The data model is defined once, in pack-tools/lib/schema.ts. These are the app's views of it.
  */
 import type {
-  Campaign,
+  Campaign as BundledCampaign,
   CommonName,
   EcologicalStatus,
   Interaction,
@@ -20,7 +20,11 @@ import type {
 } from '../../../pack-tools/lib/schema';
 import type { InteractionCategory } from '../../../pack-tools/lib/interactions';
 
-export type { Campaign, CommonName, EcologicalStatus, Months, Path, Line };
+export type { CommonName, EcologicalStatus, Months, Path, Line };
+export type CampaignStep = Omit<BundledCampaign['steps'][number], 'season' | 'name' | 'before' | 'after'> & {
+  season: string; name: string; before: string; after: string;
+};
+export type Campaign = Omit<BundledCampaign, 'steps'> & { steps: CampaignStep[] };
 /** What is true about the place behind a patch */
 export interface RealPlace { fictional?: boolean; facts: string[]; links: { title: string; url: string }[] }
 /** How far the research on a place is, and what it says so far */
@@ -31,7 +35,6 @@ export type PackDeck = Omit<BundledDeck, 'missing' | 'in_short' | 'name' | 'near
 export type Planned = Omit<PlannedPlace, 'name' | 'about' | 'real' | 'research'> & { research?: Research; name: string; about: string; real?: RealPlace };
 export type Start = NonNullable<PackDeck['starts']>[number];
 export type Deck = PackDeck & { guide?: PackDeck['region']; opens?: { to: string; name: string; what: string; ladder: boolean; isRetired?: boolean; retiredFrom?: number; fromRules?: number; local?: { effect: string; source: string } }[]; roads?: { to: string; name: string; what: string; isRetired?: boolean }[] };
-export type CampaignStep = Campaign['steps'][number];
 export type { InteractionCategory } from '../../../pack-tools/lib/interactions';
 
 // ── Texts in one language ────────────────────────────────────────────────────

@@ -4,11 +4,12 @@
  */
 import type { BundledPack, CommonName, Interaction, Text } from '../../../pack-tools/lib/schema';
 import type { Language } from '../../../pack-tools/lib/vocabulary';
-import type { Occurrence, PackDeck, Planned, Relation, Taxon } from '../types';
+import type { Campaign, Occurrence, PackDeck, Planned, Relation, Taxon } from '../types';
 
 export interface LocalPack {
   taxa: Taxon[];
-  data: Omit<BundledPack['data'], 'occurrences' | 'taxonomic_groups' | 'interactions' | 'relations' | 'decks' | 'planned'> & {
+  data: Omit<BundledPack['data'], 'occurrences' | 'taxonomic_groups' | 'interactions' | 'relations' | 'decks' | 'planned' | 'campaigns'> & {
+    campaigns: Campaign[];
     decks: PackDeck[];
     planned: Planned[];
     occurrences: Occurrence[];
@@ -56,6 +57,9 @@ export function localizePack({ taxa, data }: BundledPack, language: Language): L
       taxonomic_groups: data.taxonomic_groups.map(g => ({ id: g.id, region: g.region, label: say(g.label), common_traits: say(g.common_traits) })),
       interactions: data.interactions.map(i => ({ ...i, notes: say(i.notes) })),
       decks: data.decks.map(d => ({ ...d, name: say(d.name), near: say(d.near), missing: d.missing && say(d.missing), in_short: d.in_short && say(d.in_short), about: say(d.about), real: realIn(d.real), research: researchIn(d.research) })),
+      campaigns: data.campaigns.map(c => ({ ...c, steps: c.steps.map(s => ({
+        ...s, season: say(s.season), name: say(s.name), before: say(s.before), after: say(s.after),
+      })) })),
       planned: (data.planned ?? []).map(p => ({ ...p, name: say(p.name), about: say(p.about), real: realIn(p.real), research: researchIn(p.research) })),
       relations: data.relations.map(r => ({ ...r, notes: say(r.notes) })),
     },

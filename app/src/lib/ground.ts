@@ -71,6 +71,7 @@ export const hasGround = (board: Board, state: Ground, id: string) => groundFit(
 export function groundNote(board: Board, state: Ground, id: string): string | null {
   if (isTooWet(board, state, id)) return state.water !== undefined && state.water >= MARSH && isPlant(board.speciesById.get(id)!) ? 'Grows higher up the bank' : 'Likes it drier';
   if (groundFit(board, state, id) === 'full') return null;
+  if (state.water !== undefined) return hasGround(board, state, id) ? 'Likes it wetter' : 'Needs more water';
   if (state.light !== undefined) return !hasGround(board, state, id) ? 'Needs sun' : wantsMoreLight(board.speciesById.get(id)!, state.light) ? 'Likes more light' : 'Likes more shade';
   if (state.woody !== undefined) return !hasGround(board, state, id) ? 'Needs open land' : state.woody === OPEN ? 'Wants taller cover' : 'Likes it more open';
   return hasGround(board, state, id) ? 'Likes it wetter' : 'Needs more water';

@@ -1,4 +1,5 @@
 import { fieldJob, SETBACKS } from '../../lib/setbacks';
+import { dryTrees, floodedBankTree } from '../../lib/dryCreek';
 import { settlementJobs } from '../../lib/settlement';
 import { LandProfile } from './HabitatSteps';
 import { workPreview } from '../../lib/habitatSteps';
@@ -9,7 +10,7 @@ import { profiles } from '../../lib/waterBudget';
 import { MEADOW, POND, WATER } from '../../lib/water';
 import { GAPS, GIRDLED_FALLS_AFTER, GROWN, LIGHT, THICKET, VOLES_HOLD } from '../../lib/land';
 import { fromWhere, comersOf, neighborOf } from '../../lib/arrivals';
-import { damBuilders, likesDryGround, nameOf, countOf, isOver, damKeepers, isLasting, isMixed, plantKinds } from '../../lib/ground';
+import { damBuilders, likesDryGround, nameOf, countOf, isOver, damKeepers, isLasting, isMixed, plantKinds, leftDry } from '../../lib/ground';
 import { biteOf, appetiteOf, eatenNext, isWalled } from '../../lib/herd';
 import { diesNext, nativesNeeded, attackedNext, eatersOf, nextArrival } from '../../lib/invaders';
 import { coverNeeded, coverNow, smothers } from '../../lib/smother';
@@ -307,6 +308,7 @@ function waterStatusTile(board: Board, state: GameState, tiles: Tile[], builders
       icon: WATER[water].icon,
       title: `${WATER[water].name}${builders > 0 ? ` · ${builders} beaver${builders === 1 ? '' : 's'}` : ''}`,
       text: builders >= BEAVERS_DAM ? (water < POND ? 'Your beavers are raising the dam' : 'Your beavers keep the dam up')
+        : board.dryCreek ? 'Fewer than four beavers: water falls a step every third turn'
         : builders >= damKeepers(board) ? 'Your beaver keeps the dam up'
         : builders > 0 ? `${BEAVERS_DAM} beavers would look after the dam`
         : water === MEADOW ? 'The creek runs free, and the ground is dry' : 'An old dam, and no beavers to mend it',
@@ -315,6 +317,19 @@ function waterStatusTile(board: Board, state: GameState, tiles: Tile[], builders
 }
 
 function lightAndGrowthTiles(board: Board, state: GameState, tiles: Tile[]) {
+  if (board.dryCreek && state.dryCreek) {
+    const open = state.dryCreek.slots.filter(Boolean).length;
+    tiles.unshift({
+      key: 'dry_growth', lesson: 'meadow', about: ['mow_part'], icon: '🪾',
+      title: 'The thicket',
+      text: `${open} of 3 thirds open. Plant a bank tree before an empty opening closes.`,
+      note: state.dryCreek.slots.map((slot, i) => !slot ? `Third ${i + 1}: closed`
+        : slot.tree ? `Third ${i + 1}: ${nameOf(board, slot.tree)}`
+          : `Third ${i + 1}: closes in ${slot.until - state.turn} turns`).join(' · '),
+      actions: priceOf(board, state, { type: 'mow_part' }) !== null ? [{ label: 'Mow a third', move: { type: 'mow_part' } }] : [],
+    });
+    return;
+  }
   if (state.woody !== undefined) {
     const { woody } = state;
     const closes = closesNext(board, state);
@@ -643,6 +658,21 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
   };
   return (
     <section aria-label="Look after the land">
+      {board.dryCreek && state.dryCreek && !only && <section aria-label="Dry creek stages" className="mb-2 rounded-lg border border-stone-200 bg-white p-3 text-xs">
+        <h2 className="font-semibold">The dry creek's way back</h2>
+        <ol className="mt-1 space-y-1">
+          <li>1. Thicket and dry creek: {state.dryCreek.slots.filter(Boolean).length} of 3 thirds open. Mow and plant before an opening closes.</li>
+          <li>2. Creek banks with trees: {dryTrees(board, state)} of 3 thriving. Three bring beavers.</li>
+          <li>3. Beaver pond: {damBuilders(board, state)} of 4 beavers needed. Water rises one step every third turn, and falls without them.</li>
+        </ol>
+        {state.water !== undefined && state.water < POND && (() => {
+          const tree = state.water === POND - 1 ? floodedBankTree(state, POND) : undefined;
+          const leaving = damBuilders(board, state) >= BEAVERS_DAM ? leftDry(board, state, state.water + 1) : [];
+          return tree || leaving.length ? <p role="status" className="mt-1 font-semibold text-amber-800">
+            When water rises, {tree ? `${nameOf(board, tree)} may die standing, leaving nesting holes` : `${names(board, leaving)} may leave`}.
+          </p> : null;
+        })()}
+      </section>}
       {state.store && (!only || only.includes('water')) && <WaterBox key={board.seed} {...{ board, state, onMove, water }} />}
       {row(only ? tiles : tiles.filter(tile => !isElsewhere(tile.key)))}
       {!only && elsewhere.length > 0 && (
