@@ -54,6 +54,8 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 168 | [Balance the first campaign map](#168-balance-the-first-campaign-map) | Script, then numbers | Medium | 1 | Open |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
 | 172 | [New players start in the campaign](#172-new-players-start-in-the-campaign) | App | Small | 1 | Open |
+| 190 | [Show the meadow and the pond on level 1](#190-show-the-meadow-and-the-pond-on-level-1) | App | Small | 1 | After 189 |
+| 191 | [Plan the meadow and the pond of level 1](#191-plan-the-meadow-and-the-pond-of-level-1) | Design | Medium | 1 | Open |
 | 189 | [Tell each patch as a story on the campaign map](#189-tell-each-patch-as-a-story-on-the-campaign-map) | App, Text | Small | 1 | Open |
 | 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | 2 | Open |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Waits for the player |
@@ -617,3 +619,19 @@ From the player, about the level map and patch map:
 - Keep the first story free of beavers, dams and ponds
 
 **Done when** browser tests at 360 px cover locked and open patches, and pictures are in the pull request.
+
+## 190. Show the meadow and the pond on level 1
+
+From the player: level 1 also has a **meadow** and a **pond**, which unlock after patch 2, each **upstream of the creek**. The level 1 map lists them too.
+
+- Add both to the map as patches ③ and ④, with the lock icon, each drawn upstream of the creek
+- A short line of story for each, with no beaver at the pond: it is a fishing pond ([walk notes](notes/2026-12-30-walk.md#level-1-part-2-creek-ponds-and-meadow))
+- They cannot be played yet. Until they can, finishing patch 2 still completes level 1 as today
+
+**Done when** browser tests at 360 px cover the four patches, and pictures are in the pull request.
+
+## 191. Plan the meadow and the pond of level 1
+
+In [the story campaign](story-campaign.md), plan the two patches from the [walk notes](notes/2026-12-30-walk.md#level-1-part-2-creek-ponds-and-meadow): what harmed each, what the player does, the keystone species, the corridor between them and what they unlock. The player decided each is upstream of the creek, which replaces the direction drawn in the notes. Put open choices to the player, and add the build tasks.
+
+**Done when** the plan and its tasks are on main.
