@@ -45,12 +45,12 @@ test.describe('for someone new', () => {
     await expect(page.getByRole('region', { name: 'Guided game' })).toContainText('A fence lasts all game');
   });
 
-  test('the menu waits until the first game is over', async ({ page }) => {
+  test('the menu offers the campaign and Skirmish to someone new', async ({ page }) => {
     await page.goto('/#/play');
-    await expect(page.getByRole('heading', { name: 'Your first patch' })).toBeVisible();
-    await page.getByRole('button', { name: 'Skip' }).click();
-    await page.getByRole('navigation', { name: 'Where you are' }).getByRole('link', { name: 'Play' }).click();
+    await expect(page.getByRole('region', { name: 'Campaign' })).toBeVisible();
     await expect(page.getByRole('region', { name: 'Skirmish' })).toBeVisible();
+    await page.getByRole('link', { name: /Today's patch/ }).click();
+    await expect(page.getByRole('region', { name: 'Guided game' })).toContainText('Skirmish: your first patch');
   });
 
   test('it can be skipped, and opened again from the rules', async ({ page }) => {

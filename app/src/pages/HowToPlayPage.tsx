@@ -55,7 +55,7 @@ export default function HowToPlayPage() {
       <div>
         <Crumbs />
         <h1 className="mt-1 text-2xl font-bold text-stone-800">How to play</h1>
-        <p>New here? The guided game teaches the basics by doing them, in about a minute.</p>
+        <p>New here? Start with the campaign. The guided game teaches Skirmish basics in about a minute.</p>
         <Link to="/play/today?guide=1" className={`${ACTION_STYLE} mt-2 inline-block px-3 py-1.5`}>Play the guided game</Link>
       </div>
 
