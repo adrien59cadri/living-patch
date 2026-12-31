@@ -54,6 +54,7 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 168 | [Balance the first campaign map](#168-balance-the-first-campaign-map) | Script, then numbers | Medium | 1 | Open |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
 | 172 | [New players start in the campaign](#172-new-players-start-in-the-campaign) | App | Small | 1 | Open |
+| 188 | [Show the campaign levels as a route map](#188-show-the-campaign-levels-as-a-route-map) | App | Medium | 1 | Open |
 | 187 | [What could come lists kinds and needs](#187-what-could-come-lists-kinds-and-needs) | App | Small | 1 | Open |
 | 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | 2 | Open |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Waits for the player |
@@ -616,3 +617,15 @@ From the player: "What could come" should list the species that may still arrive
 - Those ready to be added keep their count. The order of the pile stays hidden. Tapping a one-step row still marks the cards that help
 
 **Done when** browser tests at 360 px cover a one-step and a further-off species, How to play says it, and pictures are in the pull request.
+
+## 188. Show the campaign levels as a route map
+
+From the player, after task 186:
+
+- In the Play tab, choosing **Campaign** shows the levels at once. At the start only level 1 is playable
+- Draw the levels as **a route, like a metro map**: stations joined by a line, readable from top to bottom on a phone
+- Each station says **Done**, **In progress** or **Locked**, in words and not color alone. An unlocked level not yet begun says "Open"
+- Choosing an unlocked level opens its map, in the style of today's first map (stream, patch cards). Keep that map and its restarts
+- Invent no names for later levels
+
+**Done when** browser tests at 360 px cover each state and opening a map, a screen reader gets the same as the eye, and pictures are in the pull request.
