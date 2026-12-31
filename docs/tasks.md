@@ -52,6 +52,7 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | Open |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
 | 199 | [Hold the bank with a mix of deep roots](#199-hold-the-bank-with-a-mix-of-deep-roots) | Research, rules, app | Large | 1 | Open |
+| 201 | [Record soil, shade and root depth for level 1 plants](#201-record-soil-shade-and-root-depth-for-level-1-plants) | Research, data | Medium | 1 | Open |
 | 200 | [Floods thin plants instead of removing them](#200-floods-thin-plants-instead-of-removing-them) | Script, then rules | Large | 1 | Open |
 | 193 | [Research the fishing pond and its connections](#193-research-the-fishing-pond-and-its-connections) | Research | Medium | 1 | Open |
 | 194 | [Build the campaign meadow](#194-build-the-campaign-meadow) | Data, game | Large | 1 | Waits for the player |
@@ -632,3 +633,14 @@ The player agreed to prototype partial loss, after [the flood study](simulation-
 - A new rules number; older saved games play back the same, except story saves while in development
 
 **Done when** the comparison is in `docs/simulation-audit.md`, the chosen rule is playable with tests and pictures at 360 px, and the careful player still finishes at least 46 of 48 deals.
+
+## 201. Record soil, shade and root depth for level 1 plants
+
+From the player: start tracking basic growing facts for plants, to enrich the game later.
+
+- Three optional fields: **soil** (such as wet, moist, dry), **shade** (sun, part shade, shade) and **root depth** (shallow, medium, deep), with a few fixed values in the schema and vocabulary
+- Fill them **only for plants of level 1** (both creeks, and the meadow and pond once their lists exist), for the **Pennsylvania** region, each from an agency or university source
+- A missing value is fine and takes a default. A recorded value means a source informed it: never guess one to fill a gap
+- No game rule changes in this task. Task 199 may use the root depths
+
+**Done when** the fields validate, the level 1 plants are checked and the gaps are listed in the pull request.
