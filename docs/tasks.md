@@ -576,6 +576,8 @@ From the player: the campaign leads, and tools may change for it ([rules](story-
 
 **Then change** as few numbers as possible: the rates of the patch first, the price of a tool second.
 
+**Player correction:** new arrivals at End must not reset the first creek's weed-free count or either creek's quiet turns. Count weeds already present that stay, and still count spreading before a crew removes them. Keep other games replayable.
+
 **Done when** on Usual the careful player finishes at least 46 of 48 deals of each patch, planting alone finishes neither, each tool of the tree matters in at least one patch, and the numbers are in `docs/simulation-audit.md`. A list says what Skirmish could take over later.
 
 ## 171. Skirmish uses what the campaign unlocked

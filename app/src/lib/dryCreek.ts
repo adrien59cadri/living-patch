@@ -1,9 +1,9 @@
 import type { Board, GameState } from './board';
 import { countOf, damBuilders } from './ground';
+import { weedsSpread } from './invaders';
 import { OPEN, THICKET } from './land';
 import { removeFrom } from './needs';
-import { BEAVERS_DAM, MOST_COVER, THRIVING_AT } from './numbers';
-import { smothers } from './smother';
+import { BEAVERS_DAM, THRIVING_AT } from './numbers';
 import { fitAt, MARSH, MEADOW, POND } from './water';
 
 export const DRY_BANK_TREES = ['plant_black-willow', 'plant_silver-maple', 'plant_river-birch'];
@@ -42,14 +42,8 @@ export function closeDryCreek(state: GameState): GameState {
   return { ...state, woody: woodyOf(slots), dryCreek: { ...state.dryCreek!, slots } };
 }
 
-export function dryWeedsSpread(board: Board, before: GameState, after: GameState): boolean {
-  return board.invaders.filter(i => !i.pest).some(({ species: { id } }) =>
-    (after.cover[id] ?? 0) > (before.cover[id] ?? 0)
-    || ((before.cover[id] ?? 0) > 0 && before.cover[id] < MOST_COVER && !smothers(board, before)));
-}
-
 export function dryQuiet(board: Board, before: GameState, after: GameState): number {
-  const spread = dryWeedsSpread(board, before, after);
+  const spread = weedsSpread(board, before, after);
   const eligible = damBuilders(board, after) >= BEAVERS_DAM && (after.water ?? 0) >= MARSH && dryWaterLife(board, after) >= 4;
   return eligible && after.lost.length === before.lost.length && !spread ? before.dryCreek!.quiet + 1 : 0;
 }

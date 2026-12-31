@@ -1,6 +1,6 @@
 // Only raise the current version. Every save from 24 onward keeps its original rules.
 export const OLDEST_RULES = 24;
-export const LONG_RULES = 34;
+export const LONG_RULES = 36;
 /** From here on, enough native plants smother weeds */
 export const SMOTHER_RULES = 25;
 /** From here on, a plant is on offer for as long as there are any in the pile */
@@ -21,7 +21,11 @@ export const STORY_CREEK_RULES = 32;
 export const DRY_CREEK_RULES = 33;
 /** From here on, the first story creek has no beavers in its deal. */
 export const STORY_CREEK_NO_BEAVERS_RULES = 34;
+/** From here on, the dry story creek deals its available water-dependent species. */
+export const DRY_CREEK_DEAL_RULES = 35;
+/** From here on, new weed arrivals do not interrupt story goal counters. */
+export const STORY_WEED_ARRIVAL_RULES = 36;
 /** From here on, a meadow left alone grows past young woods. Above LONG_RULES until task 82 is complete, so no game has it yet */
-export const WOOD_RULES = 35;
+export const WOOD_RULES = 37;
 export const playable = (rules: unknown): rules is number =>
   typeof rules === 'number' && Number.isInteger(rules) && rules >= OLDEST_RULES && rules <= LONG_RULES;
