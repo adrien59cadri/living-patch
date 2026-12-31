@@ -149,6 +149,15 @@ Expectation: the pond's existing start and food web will make the proposed condi
 
 The condition was met in **24/24** deals without pond work, and in **24/24** it was also met for three consecutive Ends after turn 30. Four existing chapters finished in 22/24. On `long-w1`, the candidate first holds at the End entering turn 5. This rejects the condition as a distinct job even if it is asked late; it does not test a human repair, a new helper or ecological sufficiency. Other pond goals still need a separate trial.
 
+## Possible delivery steps
+
+These are sequencing proposals, not approval of any untested goal or helper. Each pull request must stand alone with its own tests and documentation; do not open a second rules-changing pull request while one is already open.
+
+1. **Finish this plan:** replace rejected goals, define the missing state and specific-versus-generic controls, then run paired trials. Record failures as well as successes; do not claim a best helper without comparing the options.
+2. **One future patch at a time:** introduce its measured late job only after its model and deal are available. Gate rule or deal changes for new games, replay older saved games, and test that ordinary care alone does not meet the new goal. If the required state is missing, deliver and test that state first without adding an unreachable goal.
+3. **New help, separately:** prototype only options supported by the place's evidence and by the paired trials. Keep the first map to at most two new help types in total, and leave unsupported workers, permits, prices and effects explicitly unknown. Do not treat monitoring as repair.
+4. **Later places:** repeat the same acceptance checks for each new patch. Keep the fictional field in development until a credible soil model can distinguish it from the meadow.
+
 ## Still to do
 
 Find replacements for the rejected bank and pond goals and validate one late goal for each place, as in the [review](balance-review.md#2-six-of-nine-places-are-won-by-one-recipe-). Check the worker and option evidence, including what should not be offered. Define and compare the new options on paper and in a script over the same 24 deals per place; report outcomes and whether any one help is best in more than two places. The remaining paper thresholds above are not that test. Keep at most two new help types on the first map. Split any eventual build into independently mergeable, replay-safe steps.
