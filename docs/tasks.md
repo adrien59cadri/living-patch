@@ -53,6 +53,7 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 168 | [Balance the first campaign map](#168-balance-the-first-campaign-map) | Script, then numbers | Medium | 1 | Open |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
 | 172 | [New players start in the campaign](#172-new-players-start-in-the-campaign) | App | Small | 1 | Open |
+| 199 | [Hold the bank with a mix of deep roots](#199-hold-the-bank-with-a-mix-of-deep-roots) | Research, rules, app | Large | 1 | Open |
 | 198 | [Decide how hard a flood hits plants](#198-decide-how-hard-a-flood-hits-plants) | Research, script | Medium | 1 | Open |
 | 190 | [Show the meadow and the pond on level 1](#190-show-the-meadow-and-the-pond-on-level-1) | App | Small | 1 | Open |
 | 192 | [Propose level map pictures to choose from](#192-propose-level-map-pictures-to-choose-from) | App | Medium | 1 | Open |
@@ -657,3 +658,18 @@ From the player: on patch 1 many plants are at risk in a flood. Is it too harsh 
 - Compare: as today; a flood lowers the population and a large one comes back; only poorly placed plants are lost. Say what each needs in rules and saved games, and try it in a script with 24 deals
 
 **Done when** the findings and one recommendation are in `docs/simulation-audit.md`, and the choice is put to the player.
+
+## 199. Hold the bank with a mix of deep roots
+
+From the player, on patch 1: the goal "3 kinds of plants that hold the bank" says the cards say so. They do not: a card only says it counts for a goal, and neither the opened card nor the full page says more.
+
+The player's choice: cards should **not** say which plants hold banks. The player works it out. One batch, one pull request:
+
+- **Goal:** ask for a mix that holds a bank, such as deep-rooted sedges or grasses, shrubs and trees, in place of a count of 3 kinds. Say what is asked and what is still missing
+- **Field guide:** the goal links to a short page on how roots hold a bank and which kinds of plant to mix. The player learns there, not from the card
+- **Cards:** drop the words and marks that give the answer away, including "Counts for a goal" for this goal
+- **Water picture:** show the bank in the water diagram, barer or better held as the mix grows, with the same in words
+- **Sources:** start from [the player's link](https://www.provenwinners.com/learn/erosion-control-plants), a plant seller's page, and confirm each claim and each plant's roots with an agency or university source. Which creek plants qualify comes from sources, not from the game's needs
+- Check the other places and goals that use bank plants. Older saved games play back the same, except story saves while in development. Re-run the balance of both creeks
+
+**Done when** tests at 360 px cover the goal, the guide and the water picture, the careful player still finishes at least 46 of 48 deals, and pictures are in the pull request.
