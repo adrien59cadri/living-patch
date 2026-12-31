@@ -146,6 +146,7 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
               const next = campaign.steps[save.done + 1];
               if (story && next?.place === step.place && !step.choice) return <section aria-label="Beat complete" className="space-y-3 rounded-xl border border-emerald-700 bg-white p-4 text-sm">
                 <p>{step.after}</p>
+                <p className="text-xs text-stone-600">Your patch stays as it is. Only the goals change.</p>
                 <button onClick={finishBeat} className={PRIMARY}>Continue to {next.name}</button>
               </section>;
               const moves = latest().games[step.place].moves;

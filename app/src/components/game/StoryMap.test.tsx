@@ -46,7 +46,7 @@ describe('the story campaign map', () => {
     const story = data.storyCampaigns.find(c => c.id === 'first_stream')!;
     const view = render(<StoryMap campaign={story} decks={data.storyDecks} games={{}} level="usual" done={0} onBegin={() => {}} />);
     expect(screen.getAllByRole('listitem')).toHaveLength(2);
-    expect(screen.getByRole('button', { name: /Dry creek, Not yet available, downstream dry creek/ })).toBeVisible();
+    expect(screen.getByRole('button', { name: /Dry creek, Coming later, downstream dry creek/ })).toBeVisible();
     expect(screen.getByRole('button', { name: 'Begin An empty bank' })).toBeVisible();
     view.rerender(<StoryMap campaign={story} decks={data.storyDecks} games={{}} level="usual" done={1} onBegin={() => {}} />);
     expect(screen.getAllByRole('listitem')).toHaveLength(2);
@@ -54,7 +54,7 @@ describe('the story campaign map', () => {
     expect(screen.getByRole('button', { name: 'Begin Life returns' })).toBeVisible();
     view.rerender(<StoryMap campaign={story} decks={data.storyDecks} games={{}} level="usual" done={2} onBegin={() => {}} />);
     expect(screen.getByText('· Finished')).toBeVisible();
-    expect(screen.getByRole('button', { name: /Dry creek, Not yet available/ })).toBeVisible();
+    expect(screen.getByRole('button', { name: /Dry creek, Coming later/ })).toBeVisible();
   });
 
   it('describes the actual pressure of a new and an older saved patch', () => {
@@ -62,8 +62,8 @@ describe('the story campaign map', () => {
     const deck = { ...decks[0], invader_every: 5, grazing: { start: 6 } };
     const campaign = { ...campaigns[0], steps: [{ ...campaigns[0].steps[0], place: deck.id, start: undefined }] };
     const view = render(<StoryMap campaign={campaign} decks={[deck]} games={{}} level="gentle" done={0} onBegin={() => {}} />);
-    expect(screen.getByText('Herd at the start: 6. After the first arrival, an invader is scheduled every 8 turns.')).toBeVisible();
+    expect(screen.getByText('Starts with 6 deer. Once the first invasive plant has come, a new one follows every 8 turns.')).toBeVisible();
     view.rerender(<StoryMap campaign={campaign} decks={[deck]} games={{ [deck.id]: { seed: 'long-hard-a', rules: 29, moves: [] } }} level="gentle" done={0} onBegin={() => {}} />);
-    expect(screen.getByText('Herd at the start: 6. After the first arrival, an invader is scheduled every 3 turns.')).toBeVisible();
+    expect(screen.getByText('Starts with 6 deer. Once the first invasive plant has come, a new one follows every 3 turns.')).toBeVisible();
   });
 });

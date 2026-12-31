@@ -187,7 +187,7 @@ test('the first story creek opens from the map with the dry creek still unavaila
   const map = page.getByRole('region', { name: 'Campaign map' });
   await expect(map.locator('li')).toHaveCount(2);
   await expect(map).toContainText('Dry creek');
-  await expect(map).toContainText('Not yet available');
+  await expect(map).toContainText('Coming later');
   await expect(map.getByRole('button', { name: 'Begin An empty bank' })).toBeVisible();
   if (process.env.MAP_PICTURE_DIR) await page.screenshot({ path: `${process.env.MAP_PICTURE_DIR}/campaign-map-current.png`, fullPage: true });
   await map.getByRole('button', { name: '1. The creek, Open, upstream creek' }).click();
