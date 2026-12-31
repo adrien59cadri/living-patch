@@ -54,6 +54,7 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 168 | [Balance the first campaign map](#168-balance-the-first-campaign-map) | Script, then numbers | Medium | 1 | Open |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
 | 172 | [New players start in the campaign](#172-new-players-start-in-the-campaign) | App | Small | 1 | Open |
+| 189 | [Tell each patch as a story on the campaign map](#189-tell-each-patch-as-a-story-on-the-campaign-map) | App, Text | Small | 1 | Open |
 | 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | 2 | Open |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Waits for the player |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
@@ -604,3 +605,15 @@ From the player: technology is earned in the campaign. What it has not unlocked 
 From the player: the campaign is the tutorial. Once the first map can be played, a new player starts there, not in the daily puzzle. Skirmish and the daily puzzle stay in the menu. The guide of today says that it is for Skirmish.
 
 **Done when** browser tests at 360 px cover a new player and a returning one, old links open as before, and How to play says it.
+
+## 189. Tell each patch as a story on the campaign map
+
+From the player, about the level map and patch map:
+
+- Show states with **small icons** and short descriptions. **Locked is a lock icon, not words**, on patch cards and level stations. A screen reader still hears "Locked"
+- Replace the list of starting facts (deer count, how often invasives come) with a **short story** of each patch. Drafts, from the player's example:
+  - The creek: "Bare banks wash away in every storm. Invasive plants crowd in, deer overrun what is left, and hardly any animal lives here."
+  - The dry creek: "The marsh was drained and the water is gone. Thicket and invasive plants cover the cracked bed, and no beaver has built here for years."
+- Keep the first story free of beavers, dams and ponds
+
+**Done when** browser tests at 360 px cover locked and open patches, and pictures are in the pull request.
