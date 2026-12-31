@@ -15,16 +15,21 @@ import { RAISE_SCARCEST } from '../../src/lib/numbers';
 import { priceOf } from '../../src/lib/prices';
 import { movesFrom } from '../../src/lib/puzzle';
 import { seededRandom } from '../../src/lib/random';
+import { bankOf, setbackOf } from '../../src/lib/trouble';
 import type { Board, GameState, Move } from '../../src/lib/board';
 import { choose, end, type Policy, type Way } from './bot';
 
 const TURNS = 60;
 const deals = Number(process.env.DEALS ?? 24);
 const inventory = process.env.OFFERS === '1';
+const bankTrial = process.env.BANK_TRIAL === '1';
 const { species, symbiosis, decks } = buildIndexes([basePack, francePack]);
 
 const usual: Way = { volunteersFrom: 0, hunt: true, cull: 'unhunted' };
-const WAYS: Record<string, { way: Way; policy?: Policy }> = {
+const WAYS: Record<string, { way: Way; policy?: Policy }> = bankTrial ? {
+  'generic care, no pond': { way: { ...usual, without: ['protect', 'pond', 'dam', 'open', 'ladder', 'corridor'] } },
+  'generic care, pond allowed': { way: { ...usual, without: ['protect', 'dam', 'open', 'ladder', 'corridor'] } },
+} : {
   'groups early, hunters': { way: usual },
   'groups at turn 20': { way: { ...usual, volunteersFrom: 20 } },
   'no groups': { way: { ...usual, volunteersFrom: Infinity } },
@@ -63,6 +68,8 @@ function playOut(place: string, n: number, { way, policy = 'care' }: (typeof WAY
   const couldBuy: Record<string, number> = {};
   const chosen: Record<string, number> = {};
   const offered = new Set<Move['type']>();
+  let lateFloods = 0;
+  let bankGoalAt: number | undefined;
   while (state.turn < TURNS) {
     for (let move = choose(board, state, policy, random, way); move.type !== 'end'; move = choose(board, state, policy, random, way)) {
       if (sampleOffers) for (const job of possibleJobs(board, state)) offered.add(job);
@@ -74,13 +81,18 @@ function playOut(place: string, n: number, { way, policy = 'care' }: (typeof WAY
       spare.push(state.effort);
       for (const type of new Set(movesFrom(board, state).map(m => m.type))) couldBuy[type] = (couldBuy[type] ?? 0) + 1;
     }
+    const coming = bankTrial ? setbackOf(board, state) : undefined;
+    const isLateFlood = state.turn >= 30 && coming?.setback.id === 'flood' && coming.strikes === state.turn + 1 && !state.isProtected;
+    const beforeBank = isLateFlood ? bankOf(board, state.patch) : [];
+    if (isLateFlood) lateFloods++;
     state = play(board, state, end);
+    if (isLateFlood && beforeBank.filter(id => state.patch.includes(id)).length >= 3) bankGoalAt ??= state.turn;
     if (isOver(state)) {
       chapters.push(state.turn);
       state = play(board, state, { type: 'goOn' });
     }
   }
-  return { species: state.patch.length, losses: state.lost.length, chapters, spare: spare.reduce((a, b) => a + b, 0) / spare.length, couldBuy, chosen, offered };
+  return { species: state.patch.length, losses: state.lost.length, chapters, spare: spare.reduce((a, b) => a + b, 0) / spare.length, couldBuy, chosen, offered, lateFloods, bankGoalAt };
 }
 
 const sorted = (list: number[]) => [...list].sort((a, b) => a - b);
@@ -96,6 +108,12 @@ function report(place: string) {
     const turn = (c: number) => { const list = games.flatMap(g => g.chapters[c] ?? []); return list.length * 2 > deals ? at(list, 0.5) : '–'; };
     const against = games.map((g, i) => Math.sign(g.species - first.games[i].species));
     lines.push(`| ${name} | ${spread(games.map(g => g.species))} | ${spread(games.map(g => g.losses))} | ${[0, 1, 2, 3].map(turn).join(', ')} | ${games.filter(g => g.chapters.length >= 4).length}/${deals} | ${spread(games.map(g => Math.round(g.spare)))} | ${name === first.name ? '' : [1, 0, -1].map(s => against.filter(a => a === s).length).join(', ')} |`);
+  }
+  if (bankTrial) {
+    lines.push('', `Unprotected scheduled floods after turn 30, and games with three of the same bank kinds surviving one:`);
+    for (const { name, games } of played) {
+      lines.push(`- ${name}: ${games.filter(g => g.lateFloods > 0).length}/${deals} encountered a flood; ${games.filter(g => g.bankGoalAt !== undefined).length}/${deals} met the candidate. Seed 1 first met it at turn ${games[0].bankGoalAt ?? 'never'}.`);
+    }
   }
   if (inventory) {
     const jobs: Partial<Record<Move['type'], number>> = {};

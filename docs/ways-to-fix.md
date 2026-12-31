@@ -122,7 +122,7 @@ These are **trial thresholds**, not ecological measurements or approved rules. C
 
 | Place proxy | Candidate late goal | Specific work to compare | What is missing |
 |---|---|---|---|
-| Lower Pennypack | After turn 30, the same three bank-holding plant kinds remain through an unprotected scheduled flood. | Planting visits versus a larger designed bank intervention. | The three-kind rule already prevents flood losses, so generic care may pass. The model does not distinguish an engineered bank. |
+| Lower Pennypack | After turn 30, the same three bank-holding plant kinds remain through an unprotected scheduled flood. | Planting visits versus a larger designed bank intervention. | **Reject this candidate:** generic care meets it in the trial below. The model does not distinguish an engineered bank. |
 | Tinicum | Water reaches a reopened tidal channel for three consecutive Ends after construction. | A short managed drawdown for work versus a durable water-control replacement. | Channel exchange, construction and drawdown impacts are not modeled. Monitoring alone is not a treatment. |
 | Beaver pond | A beaver, two of its food-plant kinds and water at level two or more coexist for three consecutive Ends. | Protecting food plants versus mending a damaged dam. | Check the dealt food links and reachability. This is a game condition, not evidence that people should repair this particular dam. |
 | Meadow | One mown part and one unmown refuge retain suitable open-ground plants for three consecutive Ends. | A partial mowing visit versus a rotating plan. | The land step has no individual parts or refuge; bird response is not represented. |
@@ -135,6 +135,14 @@ For the first paper comparison, exclude independent deep bank excavation at the 
 
 Do not assign new help types to the first campaign map until the player-facing plan and the two-type limit have been checked.
 
+### Trial: the Lower Pennypack bank goal
+
+Expectation: the three-kind survival candidate will fail as a distinct job because ordinary care already builds a living bank. At `3ee90d7` plus this branch's trial instrumentation, rules 34, base and France packs, a two-deal smoke test preceded `BANK_TRIAL=1 DEALS=24 npm run --silent audit:ways -- pennypack` (3.4 seconds, with other work running). Both policies played the same 24 numbered deals for 60 turns, Let them come. Each had volunteers, hunting, pulling, a crew and nursery; neither bought setback protection, dammed or opened the creek, built a ladder or a corridor. One also dug the existing pond; the other did not. These are existing jobs, **not** tests of new help.
+
+The script checks every unprotected scheduled flood ending after turn 30, comparing the bank-flagged kinds immediately before and after the End. It counts a game if at least three of the same kinds remain. All 24 deals encountered such a flood; **24/24 met the candidate with no pond and 24/24 with a pond**. The first policy finished four chapters in 20/24, the second in 23/24; digging a pond is not needed for this candidate. On `long-w1~flood`, generic care without a pond first meets it at the End entering turn 35.
+
+This rejects the proposed goal, not all bank goals: the current three-kind rule itself protects the plants, and the bot already pursues existing chapters. The trial does not measure real flood resistance, an engineered bank, a new helper or human strategy. It also predates the separate campaign-bank work in task 199; repeat on the actual campaign rules before drawing conclusions there.
+
 ## Still to do
 
-First validate one late goal for each place, as in the [review](balance-review.md#2-six-of-nine-places-are-won-by-one-recipe-). Check the worker and option evidence, including what should not be offered. Define and compare the new options on paper and in a script over the same 24 deals per place; report outcomes and whether any one help is best in more than two places. The paper thresholds above are not that test. Keep at most two new help types on the first map. Split any eventual build into independently mergeable, replay-safe steps.
+Find a replacement for the rejected Lower Pennypack goal and validate one late goal for each place, as in the [review](balance-review.md#2-six-of-nine-places-are-won-by-one-recipe-). Check the worker and option evidence, including what should not be offered. Define and compare the new options on paper and in a script over the same 24 deals per place; report outcomes and whether any one help is best in more than two places. The remaining paper thresholds above are not that test. Keep at most two new help types on the first map. Split any eventual build into independently mergeable, replay-safe steps.
