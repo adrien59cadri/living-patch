@@ -49,7 +49,7 @@ They share the species, links, sources, pictures and rules of the simulation. Th
 | **Skirmish** | One patch for its own sake. Today's patch, Long and Practice | Built |
 | **Archive**, on the side | The world map as it is today, to look at and learn from | Built. Gets nothing new |
 
-**The campaign comes first.** (Player, December 2026.) A new player starts in the campaign, which works as the tutorial. Skirmish and the daily puzzle are there too, though the puzzle is hard without knowing how the game works ([task 172](tasks.md#172-new-players-start-in-the-campaign)).
+**The campaign comes first.** (Player, December 2026.) A new player starts in the campaign, which works as the tutorial. Skirmish and the daily puzzle are there too, though the puzzle is hard without knowing how the game works ([task 172](tasks-done.md)).
 
 **Technology is earned in the campaign.** (Player, December 2026.) What the campaign has not unlocked can't be used in Skirmish, even where Skirmish offers it ([task 171](tasks.md#171-skirmish-uses-what-the-campaign-unlocked)). Games already begun play as they did. Still open: whether this holds for the daily puzzle, and for tools that the campaign does not have yet.
 
@@ -78,7 +78,7 @@ Both are invented places on a small stream in eastern Pennsylvania. The second o
 
 ### Planned: an upstream meadow and fishing pond
 
-The player added a **meadow ③** and a **fishing pond ④**, both upstream of ①, from the [walk notes](notes/2026-12-30-walk.md#level-1-part-2-creek-ponds-and-meadow). These are invented places in the same eastern Pennsylvania watershed, not claims about Peace Valley Park. They stay locked until built. For now ② still completes the playable level; [task 190](tasks.md#190-show-the-meadow-and-the-pond-on-level-1) only shows the two planned places.
+The player added a **meadow ③** and a **fishing pond ④**, both upstream of ①, from the [walk notes](notes/2026-12-30-walk.md#level-1-part-2-creek-ponds-and-meadow). These are invented places in the same eastern Pennsylvania watershed, not claims about Peace Valley Park. They stay locked until built. For now ② still completes the playable level. The level page shows the planned places and offers three drawings of the same map; its choice stays on the device until a later task removes the chooser.
 
 ```
  ③ Meadow · · · wildlife corridor · · · ④ Fishing pond
@@ -133,7 +133,7 @@ Drawn by the player. **This is the whole technology tree, as far as we know it t
 - **The campaign is played as Let them come**, all of it. The player cares for the land and plants. Animals come by themselves when they find what they need, the beavers too
 - **Tools are balanced for the campaign first.** Any price or strength may change for it. Skirmish follows later, with the numbers that worked. Until then it stays as it is
 - Each change gets a new rules number, and games in progress keep theirs
-- Each campaign map is measured before it ships ([task 168](tasks.md#168-balance-the-first-campaign-map))
+- Each campaign map is measured before it ships ([task 168](tasks-done.md))
 
 ### Each patch has its own pressures
 

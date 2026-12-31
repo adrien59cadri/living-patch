@@ -49,18 +49,38 @@ test('campaign levels form an accessible route through each state on a phone', a
   const stations = levels.getByRole('listitem');
   const first = levels.getByRole('button', { name: /Level 1:/ });
   await expect(stations).toHaveCount(2);
-  await expect(first).toHaveAccessibleName('Level 1: The first stream 2 patches · Open');
+  await expect(first).toHaveAccessibleName('Level 1: The first stream 4 patches (2 coming later) · Open');
   await expect(stations.nth(1)).toContainText('Level 2');
   await expect(stations.nth(1)).toContainText('Locked');
+  await expect(stations.nth(1).getByText('🔒')).toBeVisible();
+  await expect(stations.nth(1).getByText('Locked', { exact: true })).toHaveClass('sr-only');
   await expect(stations.nth(1).getByRole('button')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   if (process.env.MAP_PICTURE_DIR) await page.screenshot({ path: `${process.env.MAP_PICTURE_DIR}/task-188-open-360x740.png`, fullPage: true });
 
   await first.click();
-  await expect(page.getByRole('region', { name: 'Campaign map' })).toBeVisible();
+  const map = page.getByRole('region', { name: 'Campaign map' });
+  await expect(map).toBeVisible();
+  await expect(map.getByRole('button', { name: '1. The creek, Open, upstream creek' })).toBeVisible();
+  const lockedStation = map.getByRole('button', { name: '2. The dry creek, Locked until the previous patch is finished, downstream creek' });
+  await expect(lockedStation).toBeVisible();
+  await expect(lockedStation.getByText(/Locked until/)).toHaveClass('sr-only');
+  const lockedPatch = map.getByRole('listitem').nth(1);
+  await expect(lockedPatch.getByText('🔒')).toBeVisible();
+  await expect(lockedPatch.getByText(/Locked until/)).toHaveClass('sr-only');
+  await expect(map.getByText('🔒').first()).toBeVisible();
+  await expect(map.getByText('Bare banks wash away in every storm. Invasive plants crowd in, deer overrun what is left, and hardly any animal lives here.')).toBeVisible();
+  await expect(map.getByText('A creek through a drained wetland. It runs dry in summer and floods in a flash when it rains. Invasive plants and deer have taken over, and no life is left in the water. Rebuild the wetland: it will hold water and calm the floods.')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  if (process.env.TASK_189_PICTURE_DIR) await page.screenshot({ path: `${process.env.TASK_189_PICTURE_DIR}/task-189-locked-open-360x740.png`, fullPage: true });
+  await page.setViewportSize({ width: 360, height: 640 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  await expect(lockedStation).toBeVisible();
+  if (process.env.TASK_189_PICTURE_DIR) await page.screenshot({ path: `${process.env.TASK_189_PICTURE_DIR}/task-189-locked-open-360x640.png`, fullPage: true });
+  await page.setViewportSize({ width: 360, height: 740 });
   await page.getByRole('button', { name: 'Begin An empty bank' }).click();
   await page.reload();
-  await expect(first).toHaveAccessibleName('Level 1: The first stream 2 patches · In progress');
+  await expect(first).toHaveAccessibleName('Level 1: The first stream 4 patches (2 coming later) · In progress');
   await first.click();
   await page.getByRole('button', { name: 'Begin An empty bank' }).click();
   await expect(page.getByRole('heading', { name: 'An empty bank', exact: true })).toBeVisible();
@@ -76,7 +96,7 @@ test('campaign levels form an accessible route through each state on a phone', a
   });
   await page.setViewportSize({ width: 360, height: 640 });
   await page.reload();
-  await expect(first).toHaveAccessibleName('Level 1: The first stream 2 patches · Done');
+  await expect(first).toHaveAccessibleName('Level 1: The first stream 4 patches (2 coming later) · Done');
   await expect(stations.nth(1)).toContainText('Locked');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   if (process.env.MAP_PICTURE_DIR) await page.screenshot({ path: `${process.env.MAP_PICTURE_DIR}/task-188-done-360x640.png`, fullPage: true });
@@ -226,7 +246,7 @@ test('the drawn stream shows each patch and its progress at phone width', async 
   const first = map.getByRole('button', { name: /1\. The creek/ });
   const second = map.getByRole('button', { name: /2\. Dry creek/ });
   await expect(first).toHaveAccessibleName('1. The creek, Open, upstream creek');
-  await expect(second).toHaveAccessibleName('2. Dry creek, Locked until the previous patch is finished, downstream dry creek');
+  await expect(second).toHaveAccessibleName('2. Dry creek, Locked until the previous patch is finished, downstream creek');
   await second.click();
   await expect(map.getByRole('button', { name: 'Begin First patch' })).toBeVisible();
   if (process.env.MAP_PICTURE_DIR) await page.screenshot({ path: `${process.env.MAP_PICTURE_DIR}/campaign-map-locked.png`, fullPage: true });
@@ -237,7 +257,7 @@ test('the drawn stream shows each patch and its progress at phone width', async 
   await page.reload();
   await page.getByRole('button', { name: /Level 1: The first stream/ }).click();
   await expect(first).toHaveAccessibleName('1. The creek, Finished, upstream creek');
-  await expect(second).toHaveAccessibleName('2. Dry creek, Open, downstream dry creek');
+  await expect(second).toHaveAccessibleName('2. Dry creek, Open, downstream creek');
   await page.setViewportSize({ width: 360, height: 640 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   await expect(map.getByRole('button', { name: 'Begin Second patch' })).toBeVisible();
@@ -259,7 +279,7 @@ test('the first story creek opens from the map with the dry creek locked', async
   await page.goto('/#/play/story-map');
   await page.getByRole('button', { name: /Level 1: The first stream/ }).click();
   const map = page.getByRole('region', { name: 'Campaign map' });
-  await expect(map.locator('li')).toHaveCount(2);
+  await expect(map.locator('li')).toHaveCount(4);
   await expect(map).toContainText('The dry creek');
   await expect(map).toContainText('Locked until the previous patch is finished');
   await expect(map.getByRole('button', { name: 'Begin An empty bank' })).toBeVisible();
@@ -272,6 +292,38 @@ test('the first story creek opens from the map with the dry creek locked', async
   await page.reload();
   await resumeStory(page);
   await expect(page.getByRole('heading', { name: 'An empty bank', exact: true })).toBeVisible();
+});
+
+test('four patches and three map drawings work on a phone and the choice survives reload', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await blockExternalImages(page);
+  await page.addInitScript(items => { for (const [k, v] of items) localStorage.setItem(k, v); }, setUp(false));
+  await page.goto('/#/play/story-map');
+  await page.getByRole('button', { name: /Level 1: The first stream/ }).click();
+  const map = page.getByRole('region', { name: 'Campaign map' });
+  const chooser = page.getByRole('region', { name: 'Choose a map drawing' });
+  const row = chooser.locator('.overflow-x-auto');
+  expect(await row.evaluate(el => el.scrollWidth > el.clientWidth)).toBe(true);
+  for (const name of ['Landscape', 'Watershed', 'Trail']) {
+    const button = chooser.getByRole('button', { name: new RegExp(`^(Use|Using) ${name}$`) });
+    await button.click();
+    await expect(chooser.getByRole('button', { name: `Using ${name}` })).toHaveAttribute('aria-pressed', 'true');
+    await expect(map.getByRole('button', { name: '1. The creek, Open, upstream creek' })).toBeVisible();
+    await expect(map.getByRole('button', { name: /2\. The dry creek, Locked/ })).toBeVisible();
+    await expect(map.getByRole('button', { name: '3. Meadow, Coming later after patch 2, upstream meadow' })).toBeVisible();
+    await expect(map.getByRole('button', { name: '4. Fishing pond, Coming later after patch 2, upstream fishing pond' })).toBeVisible();
+    await expect(map.getByRole('button', { name: /Begin (Meadow|Fishing pond)/ })).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+    if (process.env.MAP_PICTURE_DIR) await page.screenshot({ path: `${process.env.MAP_PICTURE_DIR}/task-190-192-${name.toLowerCase()}-740.png`, fullPage: true });
+  }
+  expect(await row.evaluate(el => el.scrollLeft)).toBeGreaterThan(0);
+  await page.reload();
+  await page.getByRole('button', { name: /Level 1: The first stream/ }).click();
+  await expect(chooser.getByRole('button', { name: 'Using Trail' })).toHaveAttribute('aria-pressed', 'true');
+  await page.setViewportSize({ width: 360, height: 640 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  await expect(map.getByRole('button', { name: 'Begin An empty bank' })).toBeVisible();
+  if (process.env.MAP_PICTURE_DIR) await page.screenshot({ path: `${process.env.MAP_PICTURE_DIR}/task-190-192-trail-640.png`, fullPage: true });
 });
 
 test('story levels and scoped restarts are confirmed and stay on the campaign save', async ({ page }) => {
@@ -296,7 +348,10 @@ test('story levels and scoped restarts are confirmed and stay on the campaign sa
   await page.goto('/#/play/story-map');
   const levels = page.getByRole('region', { name: 'Campaign levels' });
   await expect(levels.getByRole('button', { name: /Level 1: The first stream/ })).toBeVisible();
-  await expect(levels.getByRole('listitem').nth(1)).toContainText('Locked · Not decided yet');
+  const lockedLevel = levels.getByRole('listitem').nth(1);
+  await expect(lockedLevel.getByText('🔒')).toBeVisible();
+  await expect(lockedLevel.getByText('Locked', { exact: true })).toHaveClass('sr-only');
+  await expect(lockedLevel.getByText('Not decided yet')).toBeVisible();
   if (process.env.MAP_PICTURE_DIR) await page.screenshot({ path: `${process.env.MAP_PICTURE_DIR}/task-186-levels-360x740.png`, fullPage: true });
   await levels.getByRole('button', { name: /Level 1: The first stream/ }).click();
   const map = page.getByRole('region', { name: 'Campaign map' });
