@@ -8,6 +8,7 @@ import { play, replay, startGame } from '../../src/lib/game';
 import { isOver } from '../../src/lib/ground';
 import { eatenNext } from '../../src/lib/herd';
 import { dealOf, LEVEL_IDS, levelMark } from '../../src/lib/level';
+import { canDo } from '../../src/lib/prices';
 import { seededRandom } from '../../src/lib/random';
 import { LONG_RULES } from '../../src/lib/rules';
 import type { Move } from '../../src/lib/board';
@@ -20,6 +21,8 @@ assert(level, 'Unknown difficulty');
 const without = process.env.WITHOUT ?? '';
 const excluded = (['volunteer', 'pull', 'crew', 'cull', 'hunt'] as const).find(id => id === without);
 assert(!without || excluded, 'Unknown tool');
+const careful = process.env.CAREFUL ?? 'basic';
+assert(careful === 'basic' || careful === 'attentive', 'Unknown careful policy');
 const { species, symbiosis, storyDecks, storyCampaigns } = buildIndexes([basePack]);
 const campaign = storyCampaigns.find(c => c.id === 'first_stream')!;
 const data = { species, symbiosis, decks: storyDecks };
@@ -50,7 +53,10 @@ for (let i = 1; i <= samples; i++) for (const policy of ['care', 'cards'] as con
   };
   while (state.turn < 120 && completed.length < 2) {
     for (let n = 0; n < 100; n++) {
-      const move = choose(board, state, policy, random, {
+      const weed = policy === 'care' && careful === 'attentive' && excluded !== 'pull' && state.long?.hasCrew
+        ? Object.keys(state.cover).find(id => canDo(board, state, { type: 'pull', id }))
+        : undefined;
+      const move: Move = weed ? { type: 'pull', id: weed } : choose(board, state, policy, random, {
         volunteersFrom: 0, hunt: true, cull: 'unhunted', without: excluded ? [excluded] : [],
       });
       if (move.type === 'end') break;
@@ -67,5 +73,5 @@ for (let i = 1; i <= samples; i++) for (const policy of ['care', 'cards'] as con
   runs.push({ seed, policy, completed, losses: state.lost.length, actions, herd: state.herd, firstVolunteer, beforeVolunteers, unusedEffort,
     blocked: completed.length < 2 ? goalsNow(board, state).filter(g => !g.met).map(g => `${g.text}: ${g.progress}`) : [] });
 }
-console.log(JSON.stringify({ rules: LONG_RULES, samples, turns: 120, level, without: excluded ?? null,
+console.log(JSON.stringify({ rules: LONG_RULES, samples, turns: 120, level, careful, without: excluded ?? null,
   seconds: (performance.now() - started) / 1000, runs }));

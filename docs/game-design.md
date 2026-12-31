@@ -177,6 +177,8 @@ The invented first creek uses the Pennypack deck as a regional analogue. From ru
 
 From rules 33 the invented dry creek opens next. Mowing opens one third; an unplanted opening closes after four turns. A lost bank tree leaves an opening that can be replanted. Three thriving kinds let beavers arrive; four raise water one step every third turn, while fewer let it fall. On a rise to pond, one bank-tree kind dies standing, leaving nesting holes. Black willow has room for 12 even when dry, so the three-tree goal is reachable. The final beat needs marsh, four beavers, four kinds that need water, and five turns without loss or weed spread. The patch permits one hunt, not a yearly hunt. [Penn State](https://extension.psu.edu/multiflora-rose-control-in-pastures) describes repeated mowing as rose control; the [Pennsylvania Game Commission](https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/beaver) describes beaver food and dams. The counts, timing, tree loss and capacity are game choices, not measurements of this fictional site. Older games keep their rules.
 
+From rules 35 the dry creek includes its available water-dependent species and their food in the deal, so the four-kind goal is not impossible merely because too few kinds were dealt. They still need suitable habitat and food to arrive or remain. Earlier deals and other places are unchanged.
+
 ## Campaign trial
 
 Settings enables year one of "Bring the creek back" (`campaigns` in the pack, `lib/campaign.ts`, `CampaignPage.tsx`).

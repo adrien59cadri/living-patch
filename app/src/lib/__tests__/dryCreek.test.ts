@@ -58,6 +58,22 @@ describe('the dry story creek', () => {
     expect(canDo(board, { ...state, effort: 100, volunteers: 1, culls: 1 }, { type: 'cull' })).toBe(false);
   });
 
+  it('deals enough water life before the final beat without changing older dry-creek deals', () => {
+    const make = (seed: string, rules: number) =>
+      campaignBoard(campaign, 'story_dry_creek', { seed, moves: [], rules }, storyData)!;
+    const possibleWaterLife = (b: Board) => {
+      const patch = [...new Set([
+        ...b.start, ...b.deck, ...(b.comers ?? []), ...(b.wetLife ?? []), ...(b.pondLife ?? []),
+        ...(b.chapters ?? []).slice(0, 3).flatMap(chapter => chapter.brings),
+      ])];
+      return dryWaterLife(b, { ...startGame(b), patch });
+    };
+    expect(possibleWaterLife(make(seed, 34))).toBe(3);
+    for (let i = 1; i <= 48; i++) {
+      expect(possibleWaterLife(make(`long-dry${i}~dry_thicket`, LONG_RULES))).toBeGreaterThanOrEqual(4);
+    }
+  });
+
   it('opens one third per mow, plants only in an opening, and closes an empty opening after four turns', () => {
     let state = ready();
     state.row = [willow, ...state.row.filter(id => id !== willow)];

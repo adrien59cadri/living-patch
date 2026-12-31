@@ -14,7 +14,7 @@ import { setWater } from '../../src/lib/landSteps';
 import { LEVEL_IDS, levelMark } from '../../src/lib/level';
 import { BEAVERS_DAM, FENCE_COST, MOW_PART_COST, ROOM, THRIVING_AT } from '../../src/lib/numbers';
 import { canDo as gameCanDo, costOf } from '../../src/lib/prices';
-import { LONG_RULES } from '../../src/lib/rules';
+import { LONG_RULES, playable } from '../../src/lib/rules';
 import { fitAt, MARSH, MEADOW, POND } from '../../src/lib/water';
 import { closeSlots, mow, waterLifeCount } from './dryCreekModel';
 import type { Slot } from './dryCreekModel';
@@ -30,9 +30,11 @@ assert(policy === 'basic' || policy === 'extra' || policy === 'search');
 const real = process.env.REAL === '1';
 const level = LEVEL_IDS.find(id => id === (process.env.LEVEL ?? 'usual'));
 assert(level, 'Unknown difficulty');
+const rules = Number(process.env.RULES ?? LONG_RULES);
+assert(playable(rules), 'Invalid rules version');
 const without = process.env.WITHOUT ?? '';
 assert(['', 'volunteer', 'pull', 'crew', 'cull', 'mow_part', 'fence'].includes(without));
-assert(real || (!without && level === 'usual'), 'Difficulty and tool exclusions require REAL=1');
+assert(real || (!without && level === 'usual' && rules === LONG_RULES), 'Difficulty, rules and tool exclusions require REAL=1');
 const canDo = (board: Board, state: GameState, move: Move) => move.type !== without && gameCanDo(board, state, move);
 const data = buildIndexes([basePack]);
 const { storyDecks, species, symbiosis } = data;
@@ -44,7 +46,7 @@ assert(campaign);
 function boardFor(seed: string): Board {
   if (real) {
     const b = campaignBoard(campaign!, deck!.id, {
-      seed: `${seed}~dry_thicket`, moves: [], rules: LONG_RULES,
+      seed: `${seed}~dry_thicket`, moves: [], rules,
       campaignKnownAtStart: ['volunteer', 'pull', 'crew', 'cull', 'hunt'],
     }, { ...data, decks: storyDecks });
     assert(b?.dryCreek);
@@ -269,6 +271,10 @@ console.log(JSON.stringify({
   deck: deck.id, rules: probe.rules, deals, turns: TURNS, policy, real, level, without: without || null,
   mowings: 3, closesAfter: 4, treeCapacity: mostOf(probe, { water: 0 }, TREES[0]),
   ...(real && { dealsWithFewerThanFourWaterKinds: boards.filter(board => waterKindsInDeal(board) < 4).map(board => board.seed) }),
+  ...(real && process.env.DETAIL === '1' && { dealsBySeed: boards.map(board => ({
+    seed: board.seed, start: board.start, deck: board.deck, brings: board.chapters?.map(chapter => chapter.brings),
+    invaders: board.invaders.map(({ species, arrives }) => ({ id: species.id, arrives })),
+  })) }),
   assumptions: real ? ['real campaign rules; no simulated moves'] : ['three tree cards made available at the start', 'black willow capacity is a game choice',
     'manual thirds and water in place of unfinished rules', 'a bank tree dies standing on rising to pond',
     'water life includes wet-ground plants and animals except the three bank trees'],

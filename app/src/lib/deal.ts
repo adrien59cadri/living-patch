@@ -13,13 +13,13 @@ import { MOST_DEER, STARTING_HERD } from './herd';
 import { dealOf, invasionInterval, levelOf, troubleAt } from './level';
 import { DECK_SIZE, DRIVES_PEST_OUT, HEDGE_KINDS, INVADERS_ARRIVE, LIVING_BANK, LONG_DECK_SIZE, MOST_DISCOVERIES, POND_PLANTS, ROOM, SETBACK_STRIKES } from './numbers';
 import { seededRandom } from './random';
-import { DRY_CREEK_RULES, LONG_RULES, PATCH_PRESSURE_RULES, STORY_CREEK_NO_BEAVERS_RULES, playable } from './rules';
+import { DRY_CREEK_DEAL_RULES, DRY_CREEK_RULES, LONG_RULES, PATCH_PRESSURE_RULES, STORY_CREEK_NO_BEAVERS_RULES, playable } from './rules';
 import { pillarsOf } from './score';
 import { SETBACKS } from './setbacks';
 import { belongsIn, settingById } from './settings';
 import { settlementChapters } from './settlement';
 import { SLOW_DEER, isSlowSeed } from './slow';
-import { POND, atHomeAt, fitAt } from './water';
+import { MEADOW, POND, atHomeAt, fitAt } from './water';
 import { WISH_KINDS, isInGroup } from './wishes';
 import type { GroupId, Wish, WishKind } from './wishes';
 
@@ -397,6 +397,9 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   if (isDryCreek) {
     if (!DRY_BANK_TREES.every(id => plants.has(id))) return null;
     DRY_BANK_TREES.forEach(choose);
+    if (version >= DRY_CREEK_DEAL_RULES) {
+      available.filter(s => depth.has(s.id) && fitAt(s, MEADOW) === 'none' && atHomeAt(s, POND, true)).forEach(s => choose(s.id));
+    }
   }
   if (isBehindDam && isLong) {
     knownFirst([...plants].filter(id => !chosen.has(id) && atHomeAt(byId.get(id)!, POND))).slice(0, POND_PLANTS).forEach(choose);
