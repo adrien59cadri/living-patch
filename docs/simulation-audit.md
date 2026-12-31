@@ -2,6 +2,50 @@
 
 See [how the simulation works](simulation.md) for the turn sequence. These are observations from scripted players and small controlled experiments, not player feedback. Each audit states its own rules and baseline.
 
+## First-creek floods and plant recovery (task 198)
+
+**Decision:** Prototype partial population loss and recovery for a later player test, but do not change the rules yet. The evidence supports testing whether whole-kind removal is too coarse, not a particular survival threshold. Keep today's rules as a comparison. The placement alternative needs an actual placement decision or exposure data; the trial's invented exposure does not supply either.
+
+Today a scheduled, unprotected flood with spill of at least two removes each plant kind that does not belong at a creek, unless three bank-holding species still survive when the flood is resolved. Animals can leave when those plants were their last provider. A removed plant can later be dealt again; that is not immediate regrowth. The bank check is at flood resolution, after earlier End effects, not simply at the start of End.
+
+| Choice | Rules and saved games |
+|---|---|
+| Keep today | No rule or save change; continue teaching that the habitat list determines risk. |
+| Partial loss and recovery | Define flood damage, survival and recovery in End order, and explain population changes. A new rules version must preserve old replays. |
+| Lose only poorly placed plants | Define and display placement and exposure, including how a player changes them; encode any new decisions for replay and preserve old rules. |
+
+### Evidence
+
+Common milkweed (*Asclepias syriaca*) has deep storage roots and can resprout after cutting or cultivation, but prefers well-drained soil and does not tolerate wet soil (Cornell's secondary account, [K315](knowledge/sources.md)). Excess precipitation produced more growth than controls in a thesis experiment, according to its abstract ([K316](knowledge/sources.md)); precipitation is not flowing water or scour. A controlled transplant study of 72 vegetation turfs along one Swedish river found slow, variable responses to changed flooding over 19 growing seasons ([K317](knowledge/sources.md)); it does not measure Pennypack milkweed. None gives a flood-survival probability for this game.
+
+### Paired trial
+
+Hypothesis: letting some established plants survive will reduce direct flood removals without preventing the attentive care policy from finishing. At parent commit `039183d`, rules 36, base pack, Usual, run the first 24 first-creek seeds with the same two scripted policies and a 120-turn limit per model:
+
+```sh
+SAMPLES=24 npx tsx app/sim/audit/storyFlood.ts > /tmp/patch-flood.json
+```
+
+The trial took 7.63 seconds with other work running. All 48 baseline policy/seed outcomes matched the earlier rules-36 first-creek audit. The same seeds and policies do **not** imply identical later actions after outcomes diverge; these are bot outcomes, not human playtests or isolated causal estimates.
+
+| Model | Attentive care finishes | Median last beat | Care flood events with direct losses / all flood events | Direct plant removals (care) | Total losses (care) | Plant-only finishes | Direct plant removals (plant-only) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Today | 24/24 | 24 | 9/24 | 19 | 139 | 0/24 | 102 |
+| Partial-loss proxy | 24/24 | 23 | 0/24 | 0 | 118 | 0/24 | 0 |
+| Placement proxy | 24/24 | 24 | 7/24 | 9 | 129 | 0/24 | 39 |
+
+Plant-only had 120 flood events, with direct losses in 32 under today's rules; its total losses were 4,377, 4,247 and 4,283 respectively. Counts are repeated loss events, not unique plants. Versus today, the partial proxy's care final beat was earlier in 6 games, later in 1 and unchanged in 17; placement was earlier in 4, later in 1 and unchanged in 19. This sample does not establish a general balance effect.
+
+Today's 19 direct care removals were black cherry 3; eastern white pine, little bluestem, American pokeweed, American beech and common milkweed 2 each; white oak, common violet, mountain laurel, eastern columbine, butterfly weed and white ash 1 each. Milkweed was removed in 2/24 care games and 15 times across 7/24 plant-only games. These are observed losses, not a complete list of vulnerable plants.
+
+For example, `long-story008~empty_bank` lost milkweed, black cherry, pokeweed and beech to the turn-13 flood in today's rules; its care beats finished on turns 15 and 21. Both proxies finished on turns 14 and 23: the largest sampled delay was two turns, despite fewer direct losses. Replay the baseline with `npm run --silent replay`, providing this code on stdin:
+
+```text
+Short code: story_creek/wild/long-story008~empty_bank/36/eve3vece2hep0ep1a1a1ea1a1a1a1ea0a0a0a0a0a0ep2a0ea0a0ea0a0a0ege4ta3ea0a0a2a3e//kfirst_stream+
+```
+
+**Proxy limits:** Both alternatives forecast today's End first and temporarily shadow the board to exempt selected plants; their alternative moves are not player-replayable. Partial exempts a plant if its pre-End population is at least half its current capacity, then halves its surviving population *after* End; subsequent turns use ordinary population growth. All 19 baseline-targeted care plants qualified. That threshold is invented, not measured flood resilience. Placement assigns each vulnerable kind a stable seed-derived 50% exposure, not a player choice or measured rate. End ordering, wishes, arrivals and recovery can therefore differ from a real implementation. A future implementation needs its own ordered rules, design and UI, historical replay versioning, and paired player tests. This investigation changes no game rules or data.
+
 ## First campaign map baseline (task 168)
 
 **Expectation:** each usual-difficulty deal has at least four kinds that can meet the dry creek's water-life goal. This fails: 12 of 48 deals contain only three qualifying kinds across their starting species, deck, later beats and any water or neighbor arrivals. The current goal requires four, so those deals cannot finish as dealt. For example, `long-dry1~dry_thicket` has only fragrant water lily, spatterdock and common duckweed. Check with `REAL=1 DEALS=1 DETAIL=1 npx tsx app/sim/audit/storyDryCreek.ts`.

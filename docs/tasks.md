@@ -32,9 +32,9 @@ Three agents share this list, each under its own name. Say yours, and never writ
 1. Pull `main`. Run `npm run task -- who`. Then, in this order: fix what a review asks of your own work, review a pull request that waits, take a task
 2. **Work:** take the first unclaimed **Open** task by priority, or the one asked for. Open the draft first: it is the claim. Leave the task table unchanged
 3. Bring in `main`, fix conflicts and failing checks, say what you checked and what remains, and mark the pull request ready. Copilot Cloud cannot: it says "ready" in a comment, and the next reviewer marks it
-4. **Review:** never your own work. Say "taken" first. Run it or look at it, not only read it. For a screen change, take screenshots at 360 × 740 and 360 × 640 and check that every button can be reached. For a rule change, check that older saved games play back the same, or that the player allowed otherwise. The one who wrote it fixes what you find. A claim with no result after two hours may be taken over
-5. **Merge:** only Claude Cloud, with `npm run ship -- <pull request>`, once the other Copilot passed the newest commit and the checks pass. Words under `docs/` alone need no review. Claude Cloud does not review again. A pull request that waits two hours for a review is asked about, then raised with the player. Then Claude Cloud marks the task done with `npm run task -- done`
-6. **Small steps.** One small task, one pull request. If it turns out larger, hand in the part that is done and list the rest under "Left over"
+4. **Review only when it matters** (player, December 2026): a change to game rules or saved games, facts about nature that need their sources checked, or balance numbers. Never your own work. Say "taken" first. Run it or look at it, not only read it, and check that older saved games play back the same, or that the player allowed otherwise. The one who wrote it fixes what you find. A claim with no result after two hours may be taken over. **Other changes** (screens, text, documents, tools) need no second agent: the author runs the tests and, for a screen change, checks 360 × 740 and 360 × 640 and puts pictures in the pull request
+5. **Merge:** only Claude Cloud, with `npm run ship -- <pull request>`, once the checks pass and, where rule 4 asks for review, the other Copilot passed the newest commit. Otherwise Claude Cloud glances at the changes and merges. A review waiting two hours is asked about, then raised with the player. Then Claude Cloud marks the task done with `npm run task -- done`
+6. **Large batches** (player, December 2026): prompts and checks cost tokens. Give each Copilot one large batch with one prompt. Put a small fix into an open task rather than a new one. One batch may be one pull request with several related tasks. What is not finished goes under "Left over"
 7. **Only one open pull request may change game rules**
 
 ## Tasks, the roadmap and questions
@@ -53,10 +53,8 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 168 | [Balance the first campaign map](#168-balance-the-first-campaign-map) | Script, then numbers | Medium | 1 | Open |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
 | 172 | [New players start in the campaign](#172-new-players-start-in-the-campaign) | App | Small | 1 | Open |
+| 199 | [Hold the bank with a mix of deep roots](#199-hold-the-bank-with-a-mix-of-deep-roots) | Research, rules, app | Large | 1 | Open |
 | 198 | [Decide how hard a flood hits plants](#198-decide-how-hard-a-flood-hits-plants) | Research, script | Medium | 1 | Open |
-| 190 | [Show the meadow and the pond on level 1](#190-show-the-meadow-and-the-pond-on-level-1) | App | Small | 1 | After 189 |
-| 192 | [Propose level map pictures to choose from](#192-propose-level-map-pictures-to-choose-from) | App | Medium | 1 | After 189 |
-| 189 | [Tell each patch as a story on the campaign map](#189-tell-each-patch-as-a-story-on-the-campaign-map) | App, Text | Small | 1 | Open |
 | 193 | [Research the fishing pond and its connections](#193-research-the-fishing-pond-and-its-connections) | Research | Medium | 1 | Open |
 | 194 | [Build the campaign meadow](#194-build-the-campaign-meadow) | Data, game | Large | 1 | Waits for the player |
 | 195 | [Build the campaign fishing pond](#195-build-the-campaign-fishing-pond) | Data, game | Large | 1 | Waits for the player |
@@ -599,28 +597,6 @@ From the player: the campaign is the tutorial. Once the first map can be played,
 
 **Done when** browser tests at 360 px cover a new player and a returning one, old links open as before, and How to play says it.
 
-## 189. Tell each patch as a story on the campaign map
-
-From the player, about the level map and patch map:
-
-- Show states with **small icons** and short descriptions. **Locked is a lock icon, not words**, on patch cards and level stations. A screen reader still hears "Locked"
-- Replace the list of starting facts (deer count, how often invasives come) with a **short story** of each patch. Drafts, from the player's example:
-  - The creek: "Bare banks wash away in every storm. Invasive plants crowd in, deer overrun what is left, and hardly any animal lives here."
-  - The dry creek: "The marsh was drained and the water is gone. Thicket and invasive plants cover the cracked bed, and no beaver has built here for years."
-- Keep the first story free of beavers, dams and ponds
-
-**Done when** browser tests at 360 px cover locked and open patches, and pictures are in the pull request.
-
-## 190. Show the meadow and the pond on level 1
-
-From the player: level 1 also has a **meadow** and a **pond**, which unlock after patch 2, each **upstream of the creek**. The level 1 map lists them too.
-
-- Add both to the map as patches ③ and ④, with the lock icon, each drawn upstream of the creek
-- A short line of story for each, with no beaver at the pond: it is a fishing pond ([walk notes](notes/2026-12-30-walk.md#level-1-part-2-creek-ponds-and-meadow))
-- They cannot be played yet. Until they can, finishing patch 2 still completes level 1 as today
-
-**Done when** browser tests at 360 px cover the four patches, and pictures are in the pull request.
-
 ## 193. Research the fishing pond and its connections
 
 For the [proposed fishing pond](story-campaign.md#planned-an-upstream-meadow-and-fishing-pond), find evidence for local pond conditions, nutrient reduction and habitat, and check whether eastern elliptio and its fish hosts occur in a suitable pond. Check the meadow–pond corridor's possible users, barrier and direction, and a fish route separately. A fish ladder needs an evidenced retained human-made barrier and species-specific passage; never put one on a beaver dam.
@@ -651,17 +627,6 @@ After both new patches and their corridor, measure all four patches and the new 
 
 **Done when** the measured results and outliers are in the simulation audit, the chosen settings meet the agreed targets, and old saves replay unchanged.
 
-## 192. Propose level map pictures to choose from
-
-From the player: propose better ways to draw the level map, and **show them in the app, on the level page**, side by side, to scroll horizontally and choose one.
-
-- At least three clearly different drawings of the same level, each with the current patch states and, once known, the meadow and pond upstream of the creek
-- One row that scrolls sideways at 360 px, each named, with a button to use it. The choice is kept on the device and draws the level map. Today's drawing stays one of the options
-- The chooser is temporary: once the player picks, a later task removes the others
-- Every drawing gives a screen reader the same words
-
-**Done when** browser tests at 360 px cover scrolling and choosing, and pictures of each are in the pull request.
-
 ## 198. Decide how hard a flood hits plants
 
 From the player: on patch 1 many plants are at risk in a flood. Is it too harsh that one flood removes a whole species, or is the lesson to plant what stands floods? A creek bank can rightly hold plants such as common milkweed, which a flood removes today.
@@ -672,3 +637,18 @@ From the player: on patch 1 many plants are at risk in a flood. Is it too harsh 
 - Compare: as today; a flood lowers the population and a large one comes back; only poorly placed plants are lost. Say what each needs in rules and saved games, and try it in a script with 24 deals
 
 **Done when** the findings and one recommendation are in `docs/simulation-audit.md`, and the choice is put to the player.
+
+## 199. Hold the bank with a mix of deep roots
+
+From the player, on patch 1: the goal "3 kinds of plants that hold the bank" says the cards say so. They do not: a card only says it counts for a goal, and neither the opened card nor the full page says more.
+
+The player's choice: cards should **not** say which plants hold banks. The player works it out. One batch, one pull request:
+
+- **Goal:** ask for a mix that holds a bank, such as deep-rooted sedges or grasses, shrubs and trees, in place of a count of 3 kinds. Say what is asked and what is still missing
+- **Field guide:** the goal links to a short page on how roots hold a bank and which kinds of plant to mix. The player learns there, not from the card
+- **Cards:** drop the words and marks that give the answer away, including "Counts for a goal" for this goal
+- **Water picture:** show the bank in the water diagram, barer or better held as the mix grows, with the same in words
+- **Sources:** start from [the player's link](https://www.provenwinners.com/learn/erosion-control-plants), a plant seller's page, and confirm each claim and each plant's roots with an agency or university source. Which creek plants qualify comes from sources, not from the game's needs
+- Check the other places and goals that use bank plants. Older saved games play back the same, except story saves while in development. Re-run the balance of both creeks
+
+**Done when** tests at 360 px cover the goal, the guide and the water picture, the careful player still finishes at least 46 of 48 deals, and pictures are in the pull request.
