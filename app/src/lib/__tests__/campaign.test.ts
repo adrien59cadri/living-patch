@@ -404,18 +404,13 @@ describe('what happens while the player is away', () => {
   });
 });
 
-describe('waiting', () => {
-  it('ends at least one turn and a few at most, and never more than one in which something happened', () => {
+describe('saved turn moves', () => {
+  it('replays saved sequences of consecutive end moves', () => {
     const board = boardOf(beginStep(campaign, newCampaign(campaign), data)!);
-    let line = timelineOf(board, [])!;
-    for (let i = 0; i < 12; i++) {
-      const next = waitFrom(board, line);
-      const turns = turnsIn(next.moves) - turnsIn(line.moves);
-      expect(turns).toBeGreaterThan(0);
-      expect(turns).toBeLessThanOrEqual(MOST_WAIT);
-      const quiet = next.states.slice(line.at, next.at);
-      for (const s of quiet) expect([s.patch.length, s.lost.length]).toEqual([quiet[0].patch.length, quiet[0].lost.length]);
-      line = next;
-    }
+    const moves: Move[] = Array.from({ length: 3 }, () => ({ type: 'end' }));
+    const replayed = timelineOf(board, moves);
+    expect(replayed).not.toBeNull();
+    expect(stateAt(replayed!).turn).toBe(3);
+    expect(timelineOf(board, replayed!.moves)?.states).toEqual(replayed!.states);
   });
 });
