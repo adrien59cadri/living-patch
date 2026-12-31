@@ -41,6 +41,30 @@ After adding move counts to the audit, a two-deal Meadow smoke test passed. At `
 
 This is what the bot chose, not every job available or a recommendation for a person. Its no-groups policy still trains the weed crew: it only declines additional volunteer groups. The cards-only policy chose no jobs. These runs do not test proposed new help or establish which help is best.
 
+## Job inventory by rule
+
+This is the current long-game rule inventory for the eight Pennsylvania **proxy decks**, checked against `priceOf` and their dealt boards at rules 34. A place named below has the relevant board capability; a job can still require a later chapter, a species, enough effort or another move first. This is not a claim that every job was reached in the sampled games, nor a proposed campaign tool list. The action names in parentheses are the move IDs.
+
+| Jobs | Places with the relevant capability and principal condition |
+|---|---|
+| Invite groups (`volunteer`), pull weeds (`pull`), train crew (`crew`), cull (`cull`), yearly hunt (`hunt`), fence a plant (`fence`), deer fence (`deer_fence`), nursery (`nursery`), choose what it raises (`raise`) | All eight have deer, invaders and chapters. The relevant deer, non-pest weed, browsed plant or chapter must be present; a crew or nursery cannot be trained twice. |
+| Nest box (`box`) | All eight have species that can use boxes in the sampled deals; a suitable species must be present, on offer or nearby. |
+| Protect from a setback (`protect`) | All eight were observed offering this in at least some games. It depends on the current setback, exposure and existing protection. |
+| Dig pond (`pond`) | Lower and Upper Pennypack: after going on, with pond life available. The two marshes have pond species but their tidal profile excludes this action. |
+| Build, mend, open outlet, close outlet and drain (`build`, `mend`, `outlet`, `close`, `drain`) | Beaver pond, where the board has a water level. Each needs the corresponding dam, leak, outlet or stored-water state. For example, closing requires a previously opened outlet. |
+| Dam creek (`dam`) | Lower Pennypack has both a stream profile and wet-ground life; the action also depends on the chapter and dam state. Upper Pennypack has wet-ground life but not a stream profile. |
+| Mow part, mow all, arrange mowing (`mow_part`, `mow`, `mow_plan`) | Meadow and worn-out field, as their land grows in; mowing all needs at least a thicket, and a plan needs a later chapter. |
+| Girdle, fell, keep gaps open (`girdle`, `fell`, `gap_plan`) | Backyard wood, subject to light, pending work and chapter. |
+| Collect seed (`seed`), share nursery (`share`) | All eight were observed pricing both. They require a map game and a later chapter; seed needs an established plant, and sharing needs a nursery. |
+| Open stream (`open`), fish ladder (`ladder`) | Lower Pennypack and Tinicum have configured opening destinations; Lower Pennypack also has a ladder destination. Destinations, rules versions and previous work matter. |
+| Wildlife corridor (`corridor`) | Lower Pennypack, Beaver pond, Meadow, Backyard wood and Upper Pennypack have configured roads; later chapter and destination state matter. |
+| Brush wall (`wall`) | None of these long games: the wall is for non-lasting games. |
+| Step back (`stepBack`) | None of these dealt boards has the valley trial enabled. |
+| Oyster shell, stock and survey (`shell`, `stock`, `survey`) | None of these eight has an oyster settlement; these are settlement-specific jobs elsewhere. |
+| Change wish and find different species (`wish`, `swap`) | All eight were observed pricing both; these are choices rather than restoration work. |
+
+`add`, `end` and `goOn` are game progression, not restoration jobs; `event` is a recorded inter-visit event, not an offered button. The sampled action totals for all eight policies are reproduced by the command below. See [prices](../app/src/lib/prices.ts), [water work](../app/src/lib/waterBudget.ts) and [settlement](../app/src/lib/settlement.ts) for the precise predicates; an exhaustive proof of reachable states would require a separate state-space search.
+
 ## Current jobs: sampled inventory
 
 At `30b0b05` plus this branch's inventory instrumentation, rules 34, base and France packs, `OFFERS=1 DEALS=24 npm run --silent audit:ways` took 23.6 seconds with other work running. It used the same 24 numbered deals for each of the eight policies at each place, Let them come, for 60 turns. A two-deal Meadow smoke test came first. All 24 results were present for every policy and place. Turning on inventory left the baseline results unchanged.
@@ -92,8 +116,25 @@ The following are distinct questions to test, **not approved goals or actions**.
 | Pennypack mouth | Plant a terrace; commission a bank design that avoids disturbing buried waste | A planted tidal bank remains intact | The project partner describes a design for a waste-containing bank [K169], not measured recovery. Contaminated soil, engineered terraces and their cost are not represented. |
 | Worn-out field | Sow native plants; establish a persistent-cover plan | Vegetation remains while soil recovers | Raytharn is a former farm, not this fictional field [K108]. Soil recovery lacks a supported setting; do not assume planting alone causes it. |
 
-These observations must be defined as measurable goals and tested against generic care before any is selected. In particular, a goal that generic care meets without site-specific work would fail task 88's purpose. Do not assign new help types to the first campaign map until the player-facing plan and the two-type limit have been checked.
+### Paper-only goal definitions
+
+These are **trial thresholds**, not ecological measurements or approved rules. Count consecutive Ends, not turns spent waiting without checking. The generic-care comparison may invite groups, hunt, pull and train a crew, but cannot take the site-specific action under test. Run the same 24 deals for each candidate and its generic-care control; a candidate that generic care meets is not a distinct job. A goal also fails if the specific action cannot reasonably achieve it. The thresholds and any missing quantities need their own model before they can be measured.
+
+| Place proxy | Candidate late goal | Specific work to compare | What is missing |
+|---|---|---|---|
+| Lower Pennypack | After turn 30, the same three bank-holding plant kinds remain through an unprotected scheduled flood. | Planting visits versus a larger designed bank intervention. | The three-kind rule already prevents flood losses, so generic care may pass. The model does not distinguish an engineered bank. |
+| Tinicum | Water reaches a reopened tidal channel for three consecutive Ends after construction. | A short managed drawdown for work versus a durable water-control replacement. | Channel exchange, construction and drawdown impacts are not modeled. Monitoring alone is not a treatment. |
+| Beaver pond | A beaver, two of its food-plant kinds and water at level two or more coexist for three consecutive Ends. | Protecting food plants versus mending a damaged dam. | Check the dealt food links and reachability. This is a game condition, not evidence that people should repair this particular dam. |
+| Meadow | One mown part and one unmown refuge retain suitable open-ground plants for three consecutive Ends. | A partial mowing visit versus a rotating plan. | The land step has no individual parts or refuge; bird response is not represented. |
+| Backyard wood | Three young tree kinds establish in a protected, lit plot and remain there for three consecutive Ends. | Repeated vine cutting versus a maintained exclosure. | Young-tree stages, a plot and vine-specific effects are not modeled. Hunting eligibility still waits for the player. |
+| Upper Pennypack | Three individually protected browsed plant kinds each increase from their count at protection and remain present for three consecutive Ends. | Fence selected seedlings versus a larger inspected exclosure. | Individual fencing exists, but inspection, exclosure failure and plant-level establishment need modeling. |
+| Pennypack mouth | A planted, designed bank stays intact through two tidal cycles after installation. | Planting under a site plan versus a designed bank project. | The game has no bank-integrity measure, construction or tidal-cycle model. |
+| Worn-out field | Native cover persists for three consecutive Ends while a soil indicator improves. | Sow natives versus a longer persistent-cover plan. | Soil and recovery are not modeled; keep the field in development. |
+
+For the first paper comparison, exclude independent deep bank excavation at the mouth because the reported design avoided ordinary regrading of a waste-containing bank. Do not offer artificial feeding or human dam repair at the pond as sourced local practice: evidence was not found. At the fictional wood, neither offer nor remove hunting until the player decides. These are proposal boundaries, not findings about legal permissions elsewhere.
+
+Do not assign new help types to the first campaign map until the player-facing plan and the two-type limit have been checked.
 
 ## Still to do
 
-First one late goal for each place, as in the [review](balance-review.md#2-six-of-nine-places-are-won-by-one-recipe-). Complete the inventory beyond states reached by one bot and check the worker and option evidence, including what should not be offered. Define and compare the new options on paper and in a script over the same 24 deals per place; report outcomes and whether any one help is best in more than two places. Keep at most two new help types on the first map. Split any eventual build into independently mergeable, replay-safe steps.
+First validate one late goal for each place, as in the [review](balance-review.md#2-six-of-nine-places-are-won-by-one-recipe-). Check the worker and option evidence, including what should not be offered. Define and compare the new options on paper and in a script over the same 24 deals per place; report outcomes and whether any one help is best in more than two places. The paper thresholds above are not that test. Keep at most two new help types on the first map. Split any eventual build into independently mergeable, replay-safe steps.
