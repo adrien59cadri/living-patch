@@ -9,7 +9,7 @@ import { buildIndexes } from '../../src/data';
 import { basePack, francePack } from '../../src/test/realData';
 import { wildGameIn } from '../../src/lib/decks';
 import { play, startGame } from '../../src/lib/game';
-import { isOver, isPlant } from '../../src/lib/ground';
+import { countOf, isOver, isPlant, mostOf } from '../../src/lib/ground';
 import { nearbyOf } from '../../src/lib/needs';
 import { RAISE_SCARCEST } from '../../src/lib/numbers';
 import { priceOf } from '../../src/lib/prices';
@@ -24,10 +24,15 @@ const deals = Number(process.env.DEALS ?? 24);
 const inventory = process.env.OFFERS === '1';
 const bankTrial = process.env.BANK_TRIAL === '1';
 const pondTrial = process.env.POND_TRIAL === '1';
+const fenceTrial = process.env.FENCE_TRIAL === '1';
 const { species, symbiosis, decks } = buildIndexes([basePack, francePack]);
 
 const usual: Way = { volunteersFrom: 0, hunt: true, cull: 'unhunted' };
-const WAYS: Record<string, { way: Way; policy?: Policy }> = pondTrial ? {
+const WAYS: Record<string, { way: Way; policy?: Policy; fences?: 'first' | 'room' }> = fenceTrial ? {
+  'generic care': { way: { ...usual, without: ['fence', 'deer_fence', 'pond', 'dam', 'corridor'] } },
+  'fence first three browsed plants': { way: { ...usual, without: ['deer_fence', 'pond', 'dam', 'corridor'] }, fences: 'first' },
+  'fence three with room to grow': { way: { ...usual, without: ['deer_fence', 'pond', 'dam', 'corridor'] }, fences: 'room' },
+} : pondTrial ? {
   'generic care, no pond work': { way: { ...usual, without: ['protect', 'mend', 'build', 'outlet', 'close', 'drain', 'dam', 'pond', 'corridor'] } },
 } : bankTrial ? {
   'generic care, no pond': { way: { ...usual, without: ['protect', 'pond', 'dam', 'open', 'ladder', 'corridor'] } },
@@ -61,8 +66,8 @@ function possibleJobs(board: Board, state: GameState): Set<Move['type']> {
   return new Set(jobs.filter(move => priceOf(board, state, move) !== null).map(move => move.type));
 }
 
-function playOut(place: string, n: number, { way, policy = 'care' }: (typeof WAYS)[string], sampleOffers: boolean) {
-  if (bankTrial && place !== 'pennypack' || pondTrial && place !== 'beaver_pond') throw new Error('Choose the place for the requested goal trial');
+function playOut(place: string, n: number, { way, policy = 'care', fences }: (typeof WAYS)[string], sampleOffers: boolean) {
+  if (bankTrial && place !== 'pennypack' || pondTrial && place !== 'beaver_pond' || fenceTrial && place !== 'upper_pennypack') throw new Error('Choose the place for the requested goal trial');
   const deck = decks.find(d => d.id === place)!;
   const board = wildGameIn(deck, species, symbiosis, `long-w${n}` + (deck.on_map ? `~${deck.on_map.start}` : ''))!;
   const random = seededRandom(`${place}/${n}`);
@@ -77,14 +82,33 @@ function playOut(place: string, n: number, { way, policy = 'care' }: (typeof WAY
   let pondRun = 0;
   let pondGoalAt: number | undefined;
   let pondLateGoalAt: number | undefined;
+  const protectedCounts = new Map<string, number>();
+  let fenceRun = 0;
+  let fenceGoalAt: number | undefined;
   const beaverFood = pondTrial ? new Set((board.needs.get('mammal_beaver') ?? [])
     .filter(need => need.kind === 'food').flatMap(need => need.providers)
     .filter(id => isPlant(board.speciesById.get(id)!))) : new Set<string>();
   if (pondTrial && !beaverFood.size) throw new Error(`No beaver food plants in ${board.seed}`);
   while (state.turn < TURNS) {
-    for (let move = choose(board, state, policy, random, way); move.type !== 'end'; move = choose(board, state, policy, random, way)) {
+    const nextMove = (): Move => {
+      if (fences) {
+        for (const id of state.patch.filter(id => board.browsed.has(id) && !state.fenced.includes(id)
+          && (protectedCounts.has(id) || protectedCounts.size < 3)
+          && (fences !== 'room' || countOf(board, state, id) < mostOf(board, state, id)))) {
+          const move: Move = { type: 'fence', id };
+          const price = priceOf(board, state, move);
+          if (price !== null) return price <= state.effort ? move : end;
+        }
+      }
+      return choose(board, state, policy, random, way);
+    };
+    for (let move = nextMove(); move.type !== 'end'; move = nextMove()) {
       if (sampleOffers) for (const job of possibleJobs(board, state)) offered.add(job);
       if (move.type !== 'add') chosen[move.type] = (chosen[move.type] ?? 0) + 1;
+      if (fenceTrial && move.type === 'fence') {
+        protectedCounts.set(move.id, countOf(board, state, move.id));
+        fenceRun = 0;
+      }
       state = play(board, state, move);
     }
     if (sampleOffers) for (const job of possibleJobs(board, state)) offered.add(job);
@@ -104,12 +128,18 @@ function playOut(place: string, n: number, { way, policy = 'care' }: (typeof WAY
       if (pondRun >= 3) pondGoalAt ??= state.turn;
       if (pondRun >= 3 && state.turn >= 33) pondLateGoalAt ??= state.turn;
     }
+    if (fenceTrial) {
+      const improved = [...protectedCounts].filter(([id, count]) => state.patch.includes(id) && state.fenced.includes(id) && countOf(board, state, id) > count).length;
+      fenceRun = state.turn > 30 && improved >= 3 ? fenceRun + 1 : 0;
+      if (fenceRun >= 3) fenceGoalAt ??= state.turn;
+    }
     if (isOver(state)) {
       chapters.push(state.turn);
       state = play(board, state, { type: 'goOn' });
     }
   }
-  return { species: state.patch.length, losses: state.lost.length, chapters, spare: spare.reduce((a, b) => a + b, 0) / spare.length, couldBuy, chosen, offered, lateFloods, bankGoalAt, pondGoalAt, pondLateGoalAt, foodKinds: beaverFood.size };
+  const fenceStatus = [...protectedCounts].map(([id, count]) => `${id}: ${count} -> ${state.patch.includes(id) ? countOf(board, state, id) : 'gone'}${state.fenced.includes(id) ? ' fenced' : ' unfenced'}`);
+  return { species: state.patch.length, losses: state.lost.length, chapters, spare: spare.reduce((a, b) => a + b, 0) / spare.length, couldBuy, chosen, offered, lateFloods, bankGoalAt, pondGoalAt, pondLateGoalAt, foodKinds: beaverFood.size, fenceGoalAt, fencedKinds: protectedCounts.size, fenceStatus };
 }
 
 const sorted = (list: number[]) => [...list].sort((a, b) => a - b);
@@ -136,6 +166,13 @@ function report(place: string) {
     lines.push('', 'Three consecutive Ends with a beaver, two food-plant kinds and water at least 2:');
     for (const { name, games } of played) {
       lines.push(`- ${name}: ${games.filter(g => g.pondGoalAt !== undefined).length}/${deals} met the candidate, ${games.filter(g => g.pondLateGoalAt !== undefined).length}/${deals} also for three Ends after turn 30; dealt food kinds ranged from ${Math.min(...games.map(g => g.foodKinds))} to ${Math.max(...games.map(g => g.foodKinds))}. Seed 1 first met it at turn ${games[0].pondGoalAt ?? 'never'}.`);
+    }
+  }
+  if (fenceTrial) {
+    lines.push('', 'Three fenced browsed plant kinds above their count at fencing for three consecutive Ends after turn 30:');
+    for (const { name, games } of played) {
+      lines.push(`- ${name}: ${games.filter(g => g.fenceGoalAt !== undefined).length}/${deals} met the candidate; ${games.filter(g => g.fencedKinds >= 3).length}/${deals} fenced three. Seed 1 first met it at turn ${games[0].fenceGoalAt ?? 'never'}.`);
+      if (process.env.FENCE_TRACE === '1') games.forEach((g, i) => lines.push(`  - Seed ${i + 1}: ${g.fenceStatus.join('; ') || 'none'}; goal ${g.fenceGoalAt ?? 'not met'}`));
     }
   }
   if (inventory) {
