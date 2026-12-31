@@ -67,11 +67,13 @@ test('both beats show their goals and only the work offered here at phone width'
     await expect(hand.getByRole('button', { name: 'End turn' })).toBeVisible();
     await expect(hand.getByRole('button', { name: /^Wait:/ })).toHaveCount(0);
     const names = beat === 1
-      ? ['At most 2 deer', '3 turns without weeds', '3 kinds of plants that hold the bank']
+      ? ['At most 2 deer', '3 turns in which no weed stays', '3 kinds of plants that hold the bank']
       : ['8 kinds of animals', '5 quiet turns'];
     await expect(goals.locator('li')).toHaveCount(names.length);
     for (const name of names) await expect(goals.getByText(name)).toBeVisible();
     for (const item of await goals.locator('li').all()) await expect(item).toContainText(/(?:\d+ of \d+|\d+ now|Done|Not yet)/);
+    await goals.getByRole('button', { name: 'What do these mean?' }).click();
+    await expect(goals).toContainText(beat === 1 ? 'New arrivals do not.' : 'A newly arriving weed does not interrupt the count.');
     await expect(goals).not.toContainText('Finish with the land looked after');
     const land = page.getByRole('region', { name: 'Look after the land' });
     await expect(land.locator('div.snap-start').first()).toContainText(/volunteer/i);

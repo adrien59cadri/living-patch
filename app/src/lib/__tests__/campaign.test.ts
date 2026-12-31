@@ -100,12 +100,34 @@ describe('the first story creek', () => {
     expect(data.decks.some(d => d.id === 'story_creek')).toBe(false);
   });
 
-  it('counts three weed-free turns, not a turn on which a weed remains', () => {
+  it('keeps the first creek deal unchanged when only weed counters change', () => {
+    for (let i = 1; i <= 48; i++) {
+      const seed = `long-story${String(i).padStart(3, '0')}~empty_bank`;
+      const old = campaignBoard(story, 'story_creek', { ...game, seed, rules: 35 }, storyData)!;
+      const current = campaignBoard(story, 'story_creek', { ...game, seed }, storyData)!;
+      expect([current.start, current.deck, current.comers, current.invaders])
+        .toEqual([old.start, old.deck, old.comers, old.invaders]);
+    }
+  });
+
+  it('counts newly arriving weeds only if they stay through the next turn', () => {
     const initial = startGame(board);
-    const clear = { ...initial, turn: 8, cover: {}, herd: 2, long: { ...initial.long!, began: 0, lastWeed: 5 } };
-    expect(goalsNow(board, clear)[1]).toMatchObject({ met: true, progress: '3 of 3' });
-    const weed = board.invaders.find(i => !i.pest)!.species.id;
-    expect(goalsNow(board, { ...clear, cover: { [weed]: 1 } })[1]).toMatchObject({ met: false, progress: '0 of 3' });
+    const invader = board.invaders.find(i => !i.pest)!;
+    const controlled: Board = { ...board, animalsCome: false, invaders: [{ ...invader, arrives: 8, every: undefined }] };
+    const ready = { ...initial, turn: 7, cover: {}, herd: 0, long: { ...initial.long!, began: 0, lastWeed: 5, strikes: 1000 } };
+    const arrived = play(controlled, ready, { type: 'end' });
+    expect(arrived.cover[invader.species.id]).toBe(1);
+    expect(goalsNow(controlled, arrived)[1]).toMatchObject({ met: true, progress: '3 of 3' });
+    const stayed = play(controlled, arrived, { type: 'end' });
+    expect(goalsNow(controlled, stayed)[1]).toMatchObject({ met: false, progress: '0 of 3' });
+
+    const previous = { ...controlled, rules: 35 };
+    const oldArrival = play(previous, ready, { type: 'end' });
+    expect(goalsNow(previous, oldArrival)[1]).toMatchObject({ met: false, progress: '0 of 3' });
+
+    const regrew = play(controlled, { ...ready, cover: { [invader.species.id]: 1 }, long: { ...ready.long, hasCrew: true } }, { type: 'end' });
+    expect(regrew.cover[invader.species.id]).toBe(1);
+    expect(goalsNow(controlled, regrew)[1]).toMatchObject({ met: true, progress: '3 of 3' });
   });
 
   it('restarts quiet turns when a weed spreads even if the crew removes it', () => {
@@ -125,6 +147,12 @@ describe('the first story creek', () => {
     const quiet = play(controlled, ready, { type: 'end' });
     expect(goalsNow(controlled, quiet)[1]).toMatchObject({ met: true, progress: '5 of 5' });
     const weed = controlled.invaders.find(i => !i.pest)!.species.id;
+    const arriving = { ...controlled, invaders: controlled.invaders.map(i => ({ ...i, arrives: 15 })) };
+    const newWeed = play(arriving, ready, { type: 'end' });
+    expect(newWeed.cover[weed]).toBe(1);
+    expect(goalsNow(arriving, newWeed)[1]).toMatchObject({ met: true, progress: '5 of 5' });
+    expect(goalsNow({ ...arriving, rules: 35 }, play({ ...arriving, rules: 35 }, ready, { type: 'end' }))[1])
+      .toMatchObject({ met: false, progress: '0 of 5' });
     const disturbed = play(controlled, { ...ready, cover: { [weed]: 1 } }, { type: 'end' });
     expect(disturbed.cover[weed]).toBeUndefined();
     expect(goalsNow(controlled, disturbed)[1]).toMatchObject({ met: false, progress: '0 of 5' });

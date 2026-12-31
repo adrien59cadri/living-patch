@@ -7,6 +7,7 @@ import { countOf, isLasting, isOver, isPlant, likesWetGround, nameOf } from './g
 import { BITE, appetiteOf, biteOf, eatenNext } from './herd';
 import { LONG_INVADER_EVERY, MIX_KINDS, MOST_COVER, PEST_BITE, REGROWS_AFTER, RUNAWAY_BITE, THRIVING_AT } from './numbers';
 import { strippedNext } from './population';
+import { STORY_WEED_ARRIVAL_RULES } from './rules';
 import { WEED_INTERVAL, holdsWeeds } from './stepBack';
 import { smothers } from './smother';
 import { MARSH } from './water';
@@ -64,6 +65,13 @@ export function diesNext(board: Board, state: GameState): string[] {
 
 /** How many plants keep an invasive one out. Where deer are eating, some of the young ones don't make it. */
 export const nativesNeeded = (herd: number, board?: Board) => (appetiteOf(herd, board) > 0 ? 2 : 1);
+
+export function weedsSpread(board: Board, before: GameState, after: GameState): boolean {
+  return board.invaders.filter(i => !i.pest).some(({ species: { id } }) =>
+    ((board.rules ?? 0) < STORY_WEED_ARRIVAL_RULES || (before.cover[id] ?? 0) > 0)
+    && ((after.cover[id] ?? 0) > (before.cover[id] ?? 0)
+      || ((before.cover[id] ?? 0) > 0 && before.cover[id] < MOST_COVER && !smothers(board, before))));
+}
 
 /** Spread and arrivals; return removals so a same-turn return is not mistaken for one that stayed. */
 export function spreadInvaders(board: Board, state: GameState, next: GameState) {

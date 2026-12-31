@@ -86,7 +86,7 @@ The following is the order in [endTurn and longTurn](../app/src/lib/game.ts). Ea
 | 5. Update deer | Accumulate births, apply the herd cap and any yearly hunt. | The opening herd already browsed. The changed herd affects future bites. |
 | 6. Resolve trouble | Apply the scheduled setback and defenses. Process dry periods, beaver water changes, meadow succession and canopy closure when relevant. From rules 31 a field already in thicket loses one open-land plant kind before its land step changes, unless planned mowing takes it below thicket that turn. | New ground conditions and plant loss can trigger another cascade. |
 | 7. Admit arrivals | Check deck neighbors first, then nearby animals in Let them come. | Arrivals can count toward goals immediately but missed this turn's breeding and feeding. |
-| 8. Record progress | Long games update losses, weathered setbacks, wishes, dam effects and chapter goals. From rules 32 story goals also track weed-free and quiet turns. Daily games check the final wish after turn 16. | A wish is checked against the resulting patch. Briefly satisfying it between moves may not count. |
+| 8. Record progress | Long games update losses, weathered setbacks, wishes, dam effects and chapter goals. From rules 32 story goals also track weed-free and quiet turns. From rules 36 new weed arrivals do not interrupt those story counts. Daily games check the final wish after turn 16. | A wish is checked against the resulting patch. Briefly satisfying it between moves may not count. |
 | 9. Prepare the next move | Back in `playMove`, rotate or refill cards, reset slower additions and keep the wish near. | A saved move includes all these consequences. |
 
 ### Slower pace

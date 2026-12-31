@@ -49,15 +49,19 @@ Three agents share this list, each under its own name. Say yours, and never writ
 
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
-| 155 | [A thicket loses its meadow life](#155-a-thicket-loses-its-meadow-life) | Script, then rules | Medium | 1 | Open |
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | Open |
 | 168 | [Balance the first campaign map](#168-balance-the-first-campaign-map) | Script, then numbers | Medium | 1 | Open |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
 | 172 | [New players start in the campaign](#172-new-players-start-in-the-campaign) | App | Small | 1 | Open |
+| 198 | [Decide how hard a flood hits plants](#198-decide-how-hard-a-flood-hits-plants) | Research, script | Medium | 1 | Open |
 | 190 | [Show the meadow and the pond on level 1](#190-show-the-meadow-and-the-pond-on-level-1) | App | Small | 1 | After 189 |
-| 191 | [Plan the meadow and the pond of level 1](#191-plan-the-meadow-and-the-pond-of-level-1) | Design | Medium | 1 | Open |
 | 192 | [Propose level map pictures to choose from](#192-propose-level-map-pictures-to-choose-from) | App | Medium | 1 | After 189 |
 | 189 | [Tell each patch as a story on the campaign map](#189-tell-each-patch-as-a-story-on-the-campaign-map) | App, Text | Small | 1 | Open |
+| 193 | [Research the fishing pond and its connections](#193-research-the-fishing-pond-and-its-connections) | Research | Medium | 1 | Open |
+| 194 | [Build the campaign meadow](#194-build-the-campaign-meadow) | Data, game | Large | 1 | Waits for the player |
+| 195 | [Build the campaign fishing pond](#195-build-the-campaign-fishing-pond) | Data, game | Large | 1 | Waits for the player |
+| 196 | [Connect the meadow and the fishing pond](#196-connect-the-meadow-and-the-fishing-pond) | Script, then game | Large | 1 | Waits for the player |
+| 197 | [Balance the expanded first level](#197-balance-the-expanded-first-level) | Script, then numbers | Medium | 1 | After 194, 195 and 196 |
 | 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | 2 | Open |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Waits for the player |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
@@ -336,22 +340,6 @@ So few species stand out, and they are the right ones. Only about a third of the
 
 **Done when** the four cases are measured, each claim about real rivers has a source that was read, and the player has one question to answer with a recommendation.
 
-## 155. A thicket loses its meadow life
-
-**Since the new direction**: also needed by the campaign: its second patch starts as a thicket.
-
-From the player: a meadow that is not mowed grows into a thicket on its own. One crowded with native meadow plants is replaced more slowly, to be checked by research. A meadow is meant to depend on grazing animals, such as bison ([task 173](tasks-done.md)). In a thicket, the thicket kills the plants that make the meadow, and as the plants go, the other species go on their own.
-
-A thicket in a meadow is dealt with by mowing, and cutting is the same thing. Pulling it out is another way, but not one that can be managed at the size of a meadow, so add no pulling of thicket.
-
-So no animal is removed by rule. Only meadow plants die, a few at a time, with a warning, and the food web does the rest. Today they all stay for 4 turns and go at once in young woods.
-
-**First a trial, no game changes**, with 24 Meadow deals. Start with one kind of plant dying each turn in a thicket, and compare two. Try the player who mows, one who mows two turns too late, and one who stops. Say which plants go next turn; mowing back stops it. Also try how many native meadow plants count as crowded, and how much more slowly the thicket then comes. It still comes. Look for a source for that; without one, it is a game choice. Say how this fits the steps of `WOOD_RULES`, which are slower.
-
-**Then build** what the trial supports, behind the next free rules number.
-
-**Done when** the trial is in `docs/simulation-audit.md`, the careful player finishes as often as before, a late mower can still save the meadow, and older games play back the same.
-
 ## 148. A scenario that grows a wood
 
 **Since the new direction**: fits the new direction: a scenario chosen before play is a Skirmish patch. Still put off.
@@ -590,6 +578,8 @@ From the player: the campaign leads, and tools may change for it ([rules](story-
 
 **Then change** as few numbers as possible: the rates of the patch first, the price of a tool second.
 
+**Player correction:** new arrivals at End must not reset the first creek's weed-free count or either creek's quiet turns. Count weeds already present that stay, and still count spreading before a crew removes them. Keep other games replayable.
+
 **Done when** on Usual the careful player finishes at least 46 of 48 deals of each patch, planting alone finishes neither, each tool of the tree matters in at least one patch, and the numbers are in `docs/simulation-audit.md`. A list says what Skirmish could take over later.
 
 ## 171. Skirmish uses what the campaign unlocked
@@ -631,11 +621,35 @@ From the player: level 1 also has a **meadow** and a **pond**, which unlock afte
 
 **Done when** browser tests at 360 px cover the four patches, and pictures are in the pull request.
 
-## 191. Plan the meadow and the pond of level 1
+## 193. Research the fishing pond and its connections
 
-In [the story campaign](story-campaign.md), plan the two patches from the [walk notes](notes/2026-12-30-walk.md#level-1-part-2-creek-ponds-and-meadow): what harmed each, what the player does, the keystone species, the corridor between them and what they unlock. The player decided each is upstream of the creek, which replaces the direction drawn in the notes. Put open choices to the player, and add the build tasks.
+For the [proposed fishing pond](story-campaign.md#planned-an-upstream-meadow-and-fishing-pond), find evidence for local pond conditions, nutrient reduction and habitat, and check whether eastern elliptio and its fish hosts occur in a suitable pond. Check the meadow–pond corridor's possible users, barrier and direction, and a fish route separately. A fish ladder needs an evidenced retained human-made barrier and species-specific passage; never put one on a beaver dam.
 
-**Done when** the plan and its tasks are on main.
+**Done when** sources and limits are recorded, candidate residents and interactions are verified or deferred, and the player has a recommendation for any unresolved story or ladder choice. Research alone changes no pack or game rule.
+
+## 194. Build the campaign meadow
+
+After task 155 and the player's story decision, make the proposed upstream meadow its own sourced story deck, beats and automatic-mowing unlock. Test a mowed part against an unmown refuge, without presenting the trial's costs or timing as measured ecology. Use task 190's locked card until this patch is playable.
+
+**Done when** the patch can be played through on a phone, the design and How to play explain its new work, and replay and parity preserve non-campaign games.
+
+## 195. Build the campaign fishing pond
+
+After task 193 and the player's story decision, build the sourced upstream fishing pond and its beats. Preserve open water and fishing access; it is not the beaver pond and must not introduce or mention beavers. Put the corridor and any separately approved ladder unlock on the technology tree without promising unverified passage.
+
+**Done when** the patch can be played through on a phone, its evidence and gaps are stated, and replay and parity preserve non-campaign games.
+
+## 196. Connect the meadow and the fishing pond
+
+After both patches and the player's connection decision, trial the proposed land corridor on paired deals before adding a rule. Compare suitable animal arrivals, losses, effort and timing, including a destination lacking habitat or food; distinguish animal movement from supplies. Keep any fish passage separate and species- and direction-specific.
+
+**Done when** the trial supports a choice, its limits are documented, and any implemented connection has tests for undo, saved starting help and older-game replay.
+
+## 197. Balance the expanded first level
+
+After both new patches and their corridor, measure all four patches and the new tools on paired deals at all three difficulties. Include order of play, locked and unlocked routes, losses, beat timing and unused effort. Set targets before changing numbers; do not touch Skirmish here.
+
+**Done when** the measured results and outliers are in the simulation audit, the chosen settings meet the agreed targets, and old saves replay unchanged.
 
 ## 192. Propose level map pictures to choose from
 
@@ -647,3 +661,14 @@ From the player: propose better ways to draw the level map, and **show them in t
 - Every drawing gives a screen reader the same words
 
 **Done when** browser tests at 360 px cover scrolling and choosing, and pictures of each are in the pull request.
+
+## 198. Decide how hard a flood hits plants
+
+From the player: on patch 1 many plants are at risk in a flood. Is it too harsh that one flood removes a whole species, or is the lesson to plant what stands floods? A creek bank can rightly hold plants such as common milkweed, which a flood removes today.
+
+**Investigate, no game changes:**
+- What happens today: which creek plants a flood removes, and how often
+- What sources say about how such plants, milkweed first, survive or return after a flood
+- Compare: as today; a flood lowers the population and a large one comes back; only poorly placed plants are lost. Say what each needs in rules and saved games, and try it in a script with 24 deals
+
+**Done when** the findings and one recommendation are in `docs/simulation-audit.md`, and the choice is put to the player.

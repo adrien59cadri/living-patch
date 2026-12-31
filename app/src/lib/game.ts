@@ -17,15 +17,15 @@ import { closeDryCreek, dryQuiet, dryWater, floodDryBank, mowDryCreek, plantDryB
 import { countOf, damBuilders, groundNote, isLasting, isMixed, isOver, isPlant, isWet, listNames, mostOf, nameOf } from './ground';
 import { DAPPLED, GIRDLED_FALLS_AFTER, OPEN, THICKET, TREES_CUT, isWoody } from './land';
 import { CULL_SIZE, biteOf, eatenNext, growHerd, isWalled } from './herd';
-import { attackedNext, diesNext, spreadInvaders } from './invaders';
-import { LAND_GOALS_RULES, PLANT_RULES, STAYING_INVADERS_RULES, STORY_CREEK_RULES, WOOD_RULES } from './rules';
-import { coverNews, smothers } from './smother';
+import { attackedNext, diesNext, spreadInvaders, weedsSpread } from './invaders';
+import { LAND_GOALS_RULES, PLANT_RULES, STAYING_INVADERS_RULES, STORY_CREEK_RULES, STORY_WEED_ARRIVAL_RULES, WOOD_RULES } from './rules';
+import { coverNews } from './smother';
 import { hurtByMowing, landTurn, setStep, setWater, treeToCut, waterNews } from './landSteps';
 import { canLive, nearbyOf, removeFrom, risksOf, unmetNeeds } from './needs';
 import { answersFor, keepWishNear, nextWish } from './nextWish';
 import {
   BEAVERS_DAM, BEAVERS_RAISE_EVERY, DAM_HOLDS, HELD_BONUS, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, MIN_CHOICES, 
-  MOST_COVER, NEW_ANIMALS, NEW_PLANTS, RAISE_SCARCEST, REGROWS_AFTER, ROW_SIZE, RUNAWAY_BITE, STARTING_ANIMALS, STARTING_EFFORT, STARTING_STAND,
+  NEW_ANIMALS, NEW_PLANTS, RAISE_SCARCEST, REGROWS_AFTER, ROW_SIZE, RUNAWAY_BITE, STARTING_ANIMALS, STARTING_EFFORT, STARTING_STAND,
   STOCK_PLANTS, WALL_TURNS,
 } from './numbers';
 import { raise } from './nursery';
@@ -545,13 +545,13 @@ function longTurn(board: Board, before: GameState, after: GameState, removedInva
   if (invaderStayed) long.lastInvader = next.turn;
   if (board.campaignId && (board.rules ?? 0) >= STORY_CREEK_RULES) {
     const weeds = board.invaders.filter(i => !i.pest);
-    if (weeds.some(i => next.cover[i.species.id] > 0)) long.lastWeed = next.turn;
+    if (weeds.some(i => next.cover[i.species.id] > 0 && ((board.rules ?? 0) < STORY_WEED_ARRIVAL_RULES
+      || (before.cover[i.species.id] > 0 && !removedInvaders.has(i.species.id))))) long.lastWeed = next.turn;
     const quiet = board.chapters?.[long.chapter! - 1]?.goals.find(g => g.kind === 'quiet');
     if (quiet && (next.lost.length > before.lost.length || before.herd > quiet.most || next.herd > quiet.most
       || before.patch.filter(id => board.needs.has(id)).length < quiet.animals
       || next.patch.filter(id => board.needs.has(id)).length < quiet.animals
-      || weeds.some(i => (next.cover[i.species.id] ?? 0) > (before.cover[i.species.id] ?? 0)
-        || ((before.cover[i.species.id] ?? 0) > 0 && before.cover[i.species.id] < MOST_COVER && !smothers(board, before))))) long.lastUnquiet = next.turn;
+      || weedsSpread(board, before, next))) long.lastUnquiet = next.turn;
   }
   if ((next.woody ?? 0) >= THICKET) long.lastThicket = next.turn;
   if (next.light !== undefined && next.light < DAPPLED) long.lastShade = next.turn;
