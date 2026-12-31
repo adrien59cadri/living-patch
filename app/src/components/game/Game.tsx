@@ -244,6 +244,7 @@ export function Game(props: Props) {
       {isFresh && special}
       {isFresh && taken && <HelpNote help={taken} nameOf={id => nameOf(board, id)} title="Your patches next door help" most={4} />}
       <ScoreBar water={water} board={board} state={state} goal={goal} total={total} best={best} gain={last?.gain ?? null} />
+      {!over && board.campaignTools && <ChapterGoals board={board} state={state} />}
       {over && mission?.isDone(state) && !watching && mission.end(state)}
       {over && state.long && !mission?.isDone(state) && !watching && <ChapterEnd board={board} state={state} justFinished={last !== null} onGoOn={() => move({ type: 'goOn' })} connected={connected.map(d => d.name)} map={mapOf?.(state)} />}
       {firsts.length > 0 && (
@@ -256,7 +257,7 @@ export function Game(props: Props) {
         web.current?.scrollIntoView();
       }} />
       <MoveControls line={line} latest={latest} undone={undone} picked={picked} pick={pick} watching={watching} settle={settle} watch={watch} from={mission?.from ?? 0} />
-      {!over && <ChapterGoals board={board} state={state} />}
+      {!over && !board.campaignTools && <ChapterGoals board={board} state={state} />}
       {opens?.(state)}
       <WishLine board={board} state={state} onRead={setReading} onSwap={over || watching ? undefined : () => move({ type: 'wish' })} />
       <Growing board={board} state={state} onRead={setReading} />
@@ -350,7 +351,7 @@ function SelectedDetails({ board, state, shown, connected, over, watching, onRea
   board: Board; state: GameState; shown: string | null; connected: Deck[]; over: boolean; watching: boolean;
   onRead: (id: string) => void; onMove: (move: Move) => void;
 }) {
-  if (!shown) return <p className="text-sm text-stone-600">Tap a species to see its links{!over && !watching && ', or to fence a plant'}.</p>;
+  if (!shown) return <p className="text-sm text-stone-600">Tap a species to see its links{!over && !watching && (!board.campaignTools || board.campaignTools.available.some(tool => tool === 'fence')) && ', or to fence a plant'}.</p>;
   return (
     <div aria-live="polite" className="rounded-lg bg-stone-100 p-3 text-sm text-stone-800">
       <p className="mb-1 flex items-baseline justify-between gap-3">
