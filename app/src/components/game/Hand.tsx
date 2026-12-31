@@ -80,14 +80,12 @@ interface Props {
   /** Left out in the guided game when it is not time for them */
   onSwap?: () => void;
   onEnd?: () => void;
-  /** Ends quiet turns in a row, until something happens. Only in a campaign so far */
-  onWait?: () => void;
   /** Shows what could still come, and keeps a card that can't be added yet in view. Not in the guided game */
   planAhead?: boolean;
 }
 
 /** The species on offer. Stays at the bottom of the screen, and scrolls sideways. */
-export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, onWait, planAhead = false }: Props) {
+export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, planAhead = false }: Props) {
   const [isAhead, setAhead] = useState(false);
   const [step, setStep] = useState<OneStep | null>(null);
   const ahead = planAhead ? couldCome(board, state) : null;
@@ -125,7 +123,6 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, onWait, planA
           >
             {state.row.length === 0 && board.animalsCome ? 'Other animals' : 'Swap all'} · {SWAP_COST}
           </button>}
-          {onWait && <button onClick={onWait} disabled={losing > 0} aria-label="Wait: end up to 5 turns, until something happens" title="Ends up to 5 turns, until something happens" className={`${ACTION_STYLE} whitespace-nowrap px-3 py-1.5 text-sm`}>Wait ⏩</button>}
           {onEnd && <button onClick={onEnd} className="whitespace-nowrap rounded-lg bg-stone-800 px-3 py-1.5 text-sm font-medium text-white hover:bg-stone-900">End turn</button>}
         </div>
       </div>
@@ -133,7 +130,7 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, onWait, planA
       {onEnd && losing > 0 && (
         <details className="text-xs text-red-800">
           <summary className="cursor-pointer py-1 font-semibold">⚠️ If you end the turn now, {losing === 1 ? '1 species goes' : `${losing} species go`}: why?</summary>
-          <p>If nothing changes, this is what the story will say. Wait stays off until nothing is about to go:</p>
+          <p>If nothing changes, this is what the story will say:</p>
           <ul aria-label="Goes next" className="max-h-28 space-y-1 overflow-y-auto pb-2">
             {losses.map(({ id, reason }) => <li key={id}><strong>{nameOf(board, id)}</strong> {reason}</li>)}
           </ul>

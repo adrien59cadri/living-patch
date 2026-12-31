@@ -186,7 +186,6 @@ Settings enables year one of "Bring the creek back" (`campaigns` in the pack, `l
 - **While you were away**: a patch stays as it was left, and what is new are `events` (`lib/events.ts`). Each is a move (`event`) made when the mission begins, so saved games and short codes replay it. It can't be undone.
 - **One decision after a mission.** Help goes to one of the two patches, and the other goes without. The screen takes what a choice does from the events of later missions (`effectsOf`), so it can't promise anything else.
 - **Upstream helps downstream**: when 4 beavers keep the dam, the next setback at the creek comes 6 turns later. At four sites in England, floods peaked lower and later after beavers had built dams ([study of 2021](https://doi.org/10.1002/hyp.14017)). Letting the pond drain is quicker, but gives the creek nothing. The 6 turns are a game rule, as are the numbers of all events.
-- **Wait** ends up to 5 turns, and stops when a species comes or goes, a weed moves in, a wish comes true, the water changes, something is in danger, or a setback is next. It is only in the campaign so far.
 - **Nobody gets stuck**: a mission can be tried again from its first turn, and left after 35 turns. What was not done waits for the next visit.
 - **IDs of missions and choices are kept in saved campaigns**, so never rename them. New events go at the end of `EVENT_IDS`, as short codes count them.
 

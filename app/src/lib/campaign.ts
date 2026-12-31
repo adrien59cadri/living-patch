@@ -3,18 +3,15 @@ import type { CampaignWork } from '../../../pack-tools/lib/vocabulary';
 import type { Campaign, CampaignStep, Deck, Species, Symbiosis } from '../types';
 import { withGoals } from './chapters';
 import { wildGameIn } from './decks';
-import { lostNext } from './game';
 import { damBuilders, isOver } from './ground';
 import { BEAVERS_DAM } from './numbers';
 import { CAMPAIGN_WORK_RULES, LONG_RULES, STORY_CREEK_RULES } from './rules';
-import { setbackOf } from './trouble';
 import type { Board, GameState, Move } from './board';
 import { newSeed } from './gameStorage';
 import type { CampaignSave, LongGame } from './gameStorage';
 import { levelOf } from './level';
 import type { Level } from './level';
 import { makeMove, stateAt, timelineOf } from './timeline';
-import type { Timeline } from './timeline';
 
 /*
  * A campaign: missions one after another, on patches that stay. Its games are ordinary ones in which animals come
@@ -115,22 +112,3 @@ export const retryStep = (step: CampaignStep, save: CampaignSave): CampaignSave 
 };
 
 export const turnsIn = (moves: readonly Move[]) => moves.filter(m => m.type === 'end').length;
-
-/** At most this many turns go by at once */
-export const MOST_WAIT = 5;
-
-/** Ends turns until something happens that the player may want to act on. Always at least one */
-export function waitFrom(board: Board, line: Timeline): Timeline {
-  let next = line;
-  for (let turns = 0; turns < MOST_WAIT; turns++) {
-    const before = stateAt(next);
-    next = makeMove(board, next, { type: 'end' }) ?? next;
-    const after = stateAt(next);
-    const isQuiet = !isOver(after) && after.patch.length === before.patch.length && after.lost.length === before.lost.length
-      && after.long!.wishes === before.long!.wishes && after.water === before.water
-      && Object.keys(after.cover).every(id => before.cover[id] > 0)
-      && lostNext(board, after).length === 0 && setbackOf(board, after).strikes - after.turn > 1;
-    if (!isQuiet) break;
-  }
-  return next;
-}

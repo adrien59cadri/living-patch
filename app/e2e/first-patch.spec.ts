@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { buildIndexes } from '../src/data';
 import { choose } from '../sim/audit/bot';
 import { campaignBoard, newCampaign } from '../src/lib/campaign';
+import { lossesNext } from '../src/lib/game';
 import { isOver } from '../src/lib/ground';
 import { seededRandom } from '../src/lib/random';
 import { LONG_RULES } from '../src/lib/rules';
@@ -26,6 +27,8 @@ test('both beats show their goals and only the work offered here at phone width'
   }
   expect(isOver(stateAt(line))).toBe(true);
   const firstBeat = line.moves;
+  const lossAt = line.states.findIndex(state => lossesNext(board, state).length > 0);
+  expect(lossAt).toBeGreaterThan(0);
   await page.route('**/*', route => {
     const request = route.request();
     return request.resourceType() === 'image' && !['localhost', '127.0.0.1'].includes(new URL(request.url()).hostname)
@@ -35,8 +38,12 @@ test('both beats show their goals and only the work offered here at phone width'
   await page.addInitScript(saved => {
     localStorage.setItem('living-patch-game-guide', '{"done":true}');
     if (!localStorage.getItem('living-patch-game-story-campaign-v2')) localStorage.setItem('living-patch-game-story-campaign-v2', JSON.stringify(saved));
-  }, { ...newCampaign(campaign), isPlaying: true, games: { story_creek: { seed, rules: LONG_RULES, campaignKnownAtStart: [], moves: [] } } });
+  }, { ...newCampaign(campaign), isPlaying: true, games: { story_creek: { seed, rules: LONG_RULES, campaignKnownAtStart: [], moves: firstBeat.slice(0, lossAt) } } });
   await page.goto('/#/play/story-map');
+  const warning = page.getByRole('region', { name: 'Choose one' }).locator('details').filter({ hasText: 'If you end the turn now' });
+  await warning.locator('summary').click();
+  await expect(warning.locator('p')).toHaveText('If nothing changes, this is what the story will say:');
+  await warning.locator('summary').click();
   for (const beat of [1, 2]) {
     if (beat === 2) {
       await page.evaluate(moves => {
@@ -50,6 +57,9 @@ test('both beats show their goals and only the work offered here at phone width'
       await page.setViewportSize({ width: 360, height: 640 });
     }
     const goals = page.getByRole('region', { name: 'Goals of this chapter' });
+    const hand = page.getByRole('region', { name: 'Choose one' });
+    await expect(hand.getByRole('button', { name: 'End turn' })).toBeVisible();
+    await expect(hand.getByRole('button', { name: /^Wait:/ })).toHaveCount(0);
     const names = beat === 1
       ? ['At most 2 deer', '3 turns without weeds', '3 kinds of plants that hold the bank']
       : ['8 kinds of animals', '5 quiet turns'];
@@ -66,4 +76,12 @@ test('both beats show their goals and only the work offered here at phone width'
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
     if (process.env.PATCH_PICTURE_DIR) await page.screenshot({ path: `${process.env.PATCH_PICTURE_DIR}/first-patch-beat-${beat}.png`, fullPage: true });
   }
+  const oldMoves = [{ type: 'end' }, { type: 'end' }, { type: 'end' }];
+  await page.evaluate(saved => {
+    localStorage.setItem('living-patch-game-story-campaign-v2', JSON.stringify(saved));
+  }, { ...newCampaign(campaign), isPlaying: true, games: { story_creek: { seed, rules: 32, campaignKnownAtStart: [], moves: oldMoves } } });
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'End turn' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Wait:/ })).toHaveCount(0);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('living-patch-game-story-campaign-v2')!).games.story_creek.moves)).toEqual(oldMoves);
 });
