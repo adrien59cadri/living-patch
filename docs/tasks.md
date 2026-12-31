@@ -56,6 +56,7 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 172 | [New players start in the campaign](#172-new-players-start-in-the-campaign) | App | Small | 1 | Open |
 | 190 | [Show the meadow and the pond on level 1](#190-show-the-meadow-and-the-pond-on-level-1) | App | Small | 1 | After 189 |
 | 191 | [Plan the meadow and the pond of level 1](#191-plan-the-meadow-and-the-pond-of-level-1) | Design | Medium | 1 | Open |
+| 192 | [Propose level map pictures to choose from](#192-propose-level-map-pictures-to-choose-from) | App | Medium | 1 | After 189 |
 | 189 | [Tell each patch as a story on the campaign map](#189-tell-each-patch-as-a-story-on-the-campaign-map) | App, Text | Small | 1 | Open |
 | 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | 2 | Open |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Waits for the player |
@@ -635,3 +636,14 @@ From the player: level 1 also has a **meadow** and a **pond**, which unlock afte
 In [the story campaign](story-campaign.md), plan the two patches from the [walk notes](notes/2026-12-30-walk.md#level-1-part-2-creek-ponds-and-meadow): what harmed each, what the player does, the keystone species, the corridor between them and what they unlock. The player decided each is upstream of the creek, which replaces the direction drawn in the notes. Put open choices to the player, and add the build tasks.
 
 **Done when** the plan and its tasks are on main.
+
+## 192. Propose level map pictures to choose from
+
+From the player: propose better ways to draw the level map, and **show them in the app, on the level page**, side by side, to scroll horizontally and choose one.
+
+- At least three clearly different drawings of the same level, each with the current patch states and, once known, the meadow and pond upstream of the creek
+- One row that scrolls sideways at 360 px, each named, with a button to use it. The choice is kept on the device and draws the level map. Today's drawing stays one of the options
+- The chooser is temporary: once the player picks, a later task removes the others
+- Every drawing gives a screen reader the same words
+
+**Done when** browser tests at 360 px cover scrolling and choosing, and pictures of each are in the pull request.
