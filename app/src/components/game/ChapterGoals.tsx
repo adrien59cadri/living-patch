@@ -13,7 +13,7 @@ export function ChapterGoals({ board, state }: { board: Board; state: GameState 
   const next = board.chapters[number];
   return (
     <section aria-label="Goals of this chapter" className="rounded-lg border border-emerald-300 bg-white px-3 py-2 text-sm text-stone-800">
-      <p className="mb-2 text-stone-700">{finishSummary(board.setting.id, board.rules ?? 0, !!board.settlement)}</p>
+      {!board.campaignTools && <p className="mb-2 text-stone-700">{finishSummary(board.setting.id, board.rules ?? 0, !!board.settlement)}</p>}
       <h2 className="font-semibold text-stone-900"><span aria-hidden="true">{chapter.icon}</span> Chapter {number}: {chapter.name}</h2>
       <p className="text-xs text-stone-600">{chapter.job}</p>
       <ul className="mt-1.5 space-y-1">
