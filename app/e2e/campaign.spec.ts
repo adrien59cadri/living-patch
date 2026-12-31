@@ -23,6 +23,17 @@ const blockExternalImages = (page: import('@playwright/test').Page) => page.rout
     ? route.fulfill({ contentType: 'image/png', body: 'unavailable' }) : route.continue();
 });
 
+test('the stream-bank guide explains roots and their limits on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await blockExternalImages(page);
+  await page.goto('/#/learn/stream-banks');
+  await expect(page.getByRole('heading', { name: 'Roots hold a stream bank' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Look for a mix' })).toBeVisible();
+  await expect(page.getByText(/not a guarantee that any bank will withstand every flood/)).toBeVisible();
+  await expect(page.getByRole('link', { name: 'USDA: soft rush and its roots' })).toHaveAttribute('href', /cs_juef\.pdf$/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+});
+
 const resumeStory = async (page: import('@playwright/test').Page) => {
   await page.getByRole('region', { name: 'Campaign levels' }).getByRole('button', { name: /Level 1:/ }).click();
   await page.getByRole('region', { name: 'Campaign map' }).getByRole('button', { name: /^Begin / }).click();
