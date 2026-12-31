@@ -613,7 +613,7 @@ From the player, about the level map and patch map:
 - Show states with **small icons** and short descriptions. **Locked is a lock icon, not words**, on patch cards and level stations. A screen reader still hears "Locked"
 - Replace the list of starting facts (deer count, how often invasives come) with a **short story** of each patch. Drafts, from the player's example:
   - The creek: "Bare banks wash away in every storm. Invasive plants crowd in, deer overrun what is left, and hardly any animal lives here."
-  - The dry creek: "The marsh was drained and the water is gone. Thicket and invasive plants cover the cracked bed, and no beaver has built here for years."
+  - The dry creek: "A creek through a drained wetland. It runs dry in summer and floods in a flash when it rains. Invasive plants and deer have taken over, and no life is left in the water. Rebuild the wetland: it will hold water and calm the floods."
 - Keep the first story free of beavers, dams and ponds
 
 **Done when** browser tests at 360 px cover locked and open patches, and pictures are in the pull request.

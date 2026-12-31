@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
@@ -12,17 +12,17 @@ describe('the story campaign map', () => {
       { ...old.steps[0], id: 'second', name: 'Second patch', place: 'second_patch' },
     ] };
     const begin = vi.fn();
-    const view = render(<StoryMap campaign={campaign} decks={[]} games={{}} level="usual" done={0} onBegin={begin} />);
+    const view = render(<StoryMap campaign={campaign} decks={[]} games={{}} done={0} onBegin={begin} />);
     fireEvent.click(screen.getByRole('button', { name: 'Begin First patch' }));
     expect(begin).toHaveBeenCalledOnce();
     expect(screen.queryByRole('button', { name: 'Begin Second patch' })).toBeNull();
     expect(screen.getByRole('button', { name: /Second patch, Locked until/ })).toBeVisible();
-    view.rerender(<StoryMap campaign={campaign} decks={[]} games={{}} level="usual" done={1} onBegin={begin} />);
-    expect(screen.getByText('· Finished')).toBeVisible();
+    view.rerender(<StoryMap campaign={campaign} decks={[]} games={{}} done={1} onBegin={begin} />);
+    expect(within(screen.getAllByRole('listitem')[0]).getByText('Finished')).toBeVisible();
     expect(screen.getByRole('button', { name: 'Begin Second patch' })).toBeVisible();
     expect(screen.getByRole('button', { name: /First patch, Finished, upstream creek/ })).toBeVisible();
-    expect(screen.getByRole('button', { name: /Second patch, Open, downstream dry creek/ })).toBeVisible();
-    view.rerender(<StoryMap campaign={campaign} decks={[]} games={{}} level="usual" done={2} onBegin={begin} />);
+    expect(screen.getByRole('button', { name: /Second patch, Open, downstream creek/ })).toBeVisible();
+    view.rerender(<StoryMap campaign={campaign} decks={[]} games={{}} done={2} onBegin={begin} />);
     expect(screen.getByRole('button', { name: /Second patch, Finished, downstream restored pond/ })).toBeVisible();
   });
 
@@ -32,7 +32,9 @@ describe('the story campaign map', () => {
     const view = render(<StoryLevels campaign={campaign} hasProgress={false} done={0} onOpen={open} onRestart={() => {}} />);
     fireEvent.click(screen.getByRole('button', { name: 'Level 1: The first stream 2 patches · Open' }));
     expect(open).toHaveBeenCalledOnce();
-    expect(screen.getByText('Locked · Not decided yet')).toBeVisible();
+    expect(screen.getByText('🔒')).toBeVisible();
+    expect(screen.getByText('Locked')).toBeInTheDocument();
+    expect(screen.getByText('Not decided yet')).toBeVisible();
     expect(screen.queryByText(campaign.next!)).toBeNull();
     view.rerender(<StoryLevels campaign={campaign} hasProgress done={0} onOpen={open} onRestart={() => {}} />);
     expect(screen.getByRole('button', { name: /Level 1: The first stream.*In progress/ })).toBeVisible();
@@ -58,27 +60,36 @@ describe('the story campaign map', () => {
   it('opens the dry creek after both beats on the first creek', () => {
     const data = buildIndexes([basePack]);
     const story = data.storyCampaigns.find(c => c.id === 'first_stream')!;
-    const view = render(<StoryMap campaign={story} decks={data.storyDecks} games={{}} level="usual" done={0} onBegin={() => {}} />);
+    const view = render(<StoryMap campaign={story} decks={data.storyDecks} games={{}} done={0} onBegin={() => {}} />);
     expect(screen.getAllByRole('listitem')).toHaveLength(2);
-    expect(screen.getByRole('button', { name: '2. The dry creek, Locked until the previous patch is finished, downstream dry creek' })).toBeVisible();
+    const lockedButton = screen.getByRole('button', { name: '2. The dry creek, Locked until the previous patch is finished, downstream creek' });
+    expect(lockedButton).toBeVisible();
+    expect(within(lockedButton).getByText('🔒')).toBeVisible();
+    expect(screen.getAllByText('Locked until the previous patch is finished')).toHaveLength(2);
+    expect(screen.getByText(data.storyDecks.find(d => d.id === 'story_creek')!.in_short!)).toBeVisible();
+    expect(screen.getByText(data.storyDecks.find(d => d.id === 'story_dry_creek')!.in_short!)).toBeVisible();
     expect(screen.getByRole('button', { name: 'Begin An empty bank' })).toBeVisible();
-    view.rerender(<StoryMap campaign={story} decks={data.storyDecks} games={{}} level="usual" done={1} onBegin={() => {}} />);
+    view.rerender(<StoryMap campaign={story} decks={data.storyDecks} games={{}} done={1} onBegin={() => {}} />);
     expect(screen.getAllByRole('listitem')).toHaveLength(2);
-    expect(screen.queryByText('· Finished')).toBeNull();
+    expect(screen.queryByText('Finished')).toBeNull();
     expect(screen.getByRole('button', { name: 'Begin Life returns' })).toBeVisible();
-    view.rerender(<StoryMap campaign={story} decks={data.storyDecks} games={{}} level="usual" done={2} onBegin={() => {}} />);
-    expect(screen.getByText('· Finished')).toBeVisible();
+    view.rerender(<StoryMap campaign={story} decks={data.storyDecks} games={{}} done={2} onBegin={() => {}} />);
+    expect(within(screen.getAllByRole('listitem')[0]).getByText('Finished')).toBeVisible();
     expect(screen.getByRole('button', { name: 'Begin The thicket' })).toBeVisible();
-    expect(screen.getByRole('button', { name: '2. The dry creek, Open, downstream dry creek' })).toBeVisible();
+    expect(screen.getByRole('button', { name: '2. The dry creek, Open, downstream creek' })).toBeVisible();
   });
 
-  it('describes the actual pressure of a new and an older saved patch', () => {
-    const { decks, campaigns } = buildIndexes([basePack]);
-    const deck = { ...decks[0], invader_every: 5, grazing: { start: 6 } };
-    const campaign = { ...campaigns[0], steps: [{ ...campaigns[0].steps[0], place: deck.id, start: undefined }] };
-    const view = render(<StoryMap campaign={campaign} decks={[deck]} games={{}} level="gentle" done={0} onBegin={() => {}} />);
-    expect(screen.getByText('Starts with 6 deer. Once the first invasive plant has come, a new one follows every 8 turns.')).toBeVisible();
-    view.rerender(<StoryMap campaign={campaign} decks={[deck]} games={{ [deck.id]: { seed: 'long-hard-a', rules: 29, moves: [] } }} level="gentle" done={0} onBegin={() => {}} />);
-    expect(screen.getByText('Starts with 6 deer. Once the first invasive plant has come, a new one follows every 3 turns.')).toBeVisible();
+  it('tells each patch as a story without adding beavers to the first creek', () => {
+    const data = buildIndexes([basePack]);
+    const campaign = data.storyCampaigns.find(c => c.id === 'first_stream')!;
+    const creek = data.storyDecks.find(d => d.id === 'story_creek')!;
+    const dryCreek = data.storyDecks.find(d => d.id === 'story_dry_creek')!;
+    const view = render(<StoryMap campaign={campaign} decks={data.storyDecks} games={{}} done={0} onBegin={() => {}} />);
+    expect(screen.getByText(creek.in_short!)).toBeVisible();
+    expect(creek.in_short).not.toMatch(/beaver|dam|pond/i);
+    expect(screen.queryByText(/Starts with \d+ deer|new one follows every \d+ turns/)).toBeNull();
+    view.rerender(<StoryMap campaign={campaign} decks={data.storyDecks} games={{}} done={2} onBegin={() => {}} />);
+    expect(screen.getByText(dryCreek.in_short!)).toBeVisible();
+    expect(dryCreek.in_short).not.toMatch(/dry creek|water is gone/i);
   });
 });
