@@ -52,6 +52,7 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | Open |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
 | 199 | [Hold the bank with a mix of deep roots](#199-hold-the-bank-with-a-mix-of-deep-roots) | Research, rules, app | Large | 1 | Open |
+| 200 | [Floods thin plants instead of removing them](#200-floods-thin-plants-instead-of-removing-them) | Script, then rules | Large | 1 | Open |
 | 193 | [Research the fishing pond and its connections](#193-research-the-fishing-pond-and-its-connections) | Research | Medium | 1 | Open |
 | 194 | [Build the campaign meadow](#194-build-the-campaign-meadow) | Data, game | Large | 1 | Waits for the player |
 | 195 | [Build the campaign fishing pond](#195-build-the-campaign-fishing-pond) | Data, game | Large | 1 | Waits for the player |
@@ -620,3 +621,14 @@ The player's choice: cards should **not** say which plants hold banks. The playe
 - Check the other places and goals that use bank plants. Older saved games play back the same, except story saves while in development. Re-run the balance of both creeks
 
 **Done when** tests at 360 px cover the goal, the guide and the water picture, the careful player still finishes at least 46 of 48 deals, and pictures are in the pull request.
+
+## 200. Floods thin plants instead of removing them
+
+The player agreed to prototype partial loss, after [the flood study](simulation-audit.md). Their concern: a percentage alone never removes a species, and a fixed amount can be brutal. They suggest a mix of both.
+
+- Try first: a flood takes **half of a plant's cover, rounded up**. So a plant just arrived is lost, and an established one survives thinner and can grow back
+- Compare it with as today, a fixed amount, and a percentage with a minimum, on 24 deals. A larger flood may take more
+- Plants that stand floods lose nothing, as today. Say on screen what a flood would take: thinned or lost
+- A new rules number; older saved games play back the same, except story saves while in development
+
+**Done when** the comparison is in `docs/simulation-audit.md`, the chosen rule is playable with tests and pictures at 360 px, and the careful player still finishes at least 46 of 48 deals.
