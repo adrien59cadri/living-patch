@@ -29,11 +29,15 @@ describe('the story campaign map', () => {
   it('lists the first map and keeps the unnamed next level locked', () => {
     const [campaign] = buildIndexes([basePack]).storyCampaigns;
     const open = vi.fn();
-    render(<StoryLevels campaign={campaign} hasProgress={false} onOpen={open} onRestart={() => {}} />);
-    fireEvent.click(screen.getByRole('button', { name: /Level 1: The first stream/ }));
+    const view = render(<StoryLevels campaign={campaign} hasProgress={false} done={0} onOpen={open} onRestart={() => {}} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Level 1: The first stream 2 patches · Open' }));
     expect(open).toHaveBeenCalledOnce();
-    expect(screen.getByLabelText('Level 2, locked')).toHaveTextContent('Not decided yet');
+    expect(screen.getByText('Locked · Not decided yet')).toBeVisible();
     expect(screen.queryByText(campaign.next!)).toBeNull();
+    view.rerender(<StoryLevels campaign={campaign} hasProgress done={0} onOpen={open} onRestart={() => {}} />);
+    expect(screen.getByRole('button', { name: /Level 1: The first stream.*In progress/ })).toBeVisible();
+    view.rerender(<StoryLevels campaign={campaign} hasProgress done={campaign.steps.length} onOpen={open} onRestart={() => {}} />);
+    expect(screen.getByRole('button', { name: /Level 1: The first stream.*Done/ })).toBeVisible();
   });
 
   it('keeps story-only decks and campaigns out of ordinary indexes', () => {
