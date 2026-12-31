@@ -235,7 +235,7 @@ test('the drawn stream shows each patch and its progress at phone width', async 
   const first = map.getByRole('button', { name: /1\. The creek/ });
   const second = map.getByRole('button', { name: /2\. Dry creek/ });
   await expect(first).toHaveAccessibleName('1. The creek, Open, upstream creek');
-  await expect(second).toHaveAccessibleName('2. Dry creek, Locked until the previous patch is finished, downstream dry creek');
+  await expect(second).toHaveAccessibleName('2. Dry creek, Locked until the previous patch is finished, downstream creek');
   await second.click();
   await expect(map.getByRole('button', { name: 'Begin First patch' })).toBeVisible();
   if (process.env.MAP_PICTURE_DIR) await page.screenshot({ path: `${process.env.MAP_PICTURE_DIR}/campaign-map-locked.png`, fullPage: true });
@@ -246,7 +246,7 @@ test('the drawn stream shows each patch and its progress at phone width', async 
   await page.reload();
   await page.getByRole('button', { name: /Level 1: The first stream/ }).click();
   await expect(first).toHaveAccessibleName('1. The creek, Finished, upstream creek');
-  await expect(second).toHaveAccessibleName('2. Dry creek, Open, downstream dry creek');
+  await expect(second).toHaveAccessibleName('2. Dry creek, Open, downstream creek');
   await page.setViewportSize({ width: 360, height: 640 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   await expect(map.getByRole('button', { name: 'Begin Second patch' })).toBeVisible();
@@ -305,7 +305,10 @@ test('story levels and scoped restarts are confirmed and stay on the campaign sa
   await page.goto('/#/play/story-map');
   const levels = page.getByRole('region', { name: 'Campaign levels' });
   await expect(levels.getByRole('button', { name: /Level 1: The first stream/ })).toBeVisible();
-  await expect(levels.getByRole('listitem').nth(1)).toContainText('Locked · Not decided yet');
+  const lockedLevel = levels.getByRole('listitem').nth(1);
+  await expect(lockedLevel.getByText('🔒')).toBeVisible();
+  await expect(lockedLevel.getByText('Locked', { exact: true })).toHaveClass('sr-only');
+  await expect(lockedLevel.getByText('Not decided yet')).toBeVisible();
   if (process.env.MAP_PICTURE_DIR) await page.screenshot({ path: `${process.env.MAP_PICTURE_DIR}/task-186-levels-360x740.png`, fullPage: true });
   await levels.getByRole('button', { name: /Level 1: The first stream/ }).click();
   const map = page.getByRole('region', { name: 'Campaign map' });
