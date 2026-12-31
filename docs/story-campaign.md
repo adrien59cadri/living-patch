@@ -78,7 +78,7 @@ Both are invented places on a small stream in eastern Pennsylvania. The second o
 
 ### Planned: an upstream meadow and fishing pond
 
-The player added a **meadow ③** and a **fishing pond ④**, both upstream of ①, from the [walk notes](notes/2026-12-30-walk.md#level-1-part-2-creek-ponds-and-meadow). These are invented places in the same eastern Pennsylvania watershed, not claims about Peace Valley Park. They stay locked until built. For now ② still completes the playable level; [task 190](tasks.md#190-show-the-meadow-and-the-pond-on-level-1) only shows the two planned places.
+The player added a **meadow ③** and a **fishing pond ④**, both upstream of ①, from the [walk notes](notes/2026-12-30-walk.md#level-1-part-2-creek-ponds-and-meadow). These are invented places in the same eastern Pennsylvania watershed, not claims about Peace Valley Park. They stay locked until built. For now ② still completes the playable level. The level page shows the planned places and offers three drawings of the same map; its choice stays on the device until a later task removes the chooser.
 
 ```
  ③ Meadow · · · wildlife corridor · · · ④ Fishing pond
