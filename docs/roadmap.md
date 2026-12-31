@@ -15,8 +15,8 @@ December 2026. What comes next, and ideas that are not tasks yet. Nothing here h
 
 The game becomes a **[story campaign](story-campaign.md)** and **Skirmish**, the single patches of today. The world map becomes an **archive**: nothing new is built for it, and it goes away in the end (the player, December 2026).
 
-1. Done: [invaders that count only if they stay](https://github.com/adrien59cadri/living-patch/pull/340) and [the end goal in words](https://github.com/adrien59cadri/living-patch/pull/342). Next [a thicket that loses its meadow life](tasks.md#155-a-thicket-loses-its-meadow-life). Both ways to play gain from them
-2. **The campaign's first map**, tasks 139, 157 to 162 and 166 to 169. Open since the player's go-ahead. Balancing it comes before balancing Skirmish
+1. Done: [invaders that count only if they stay](https://github.com/adrien59cadri/living-patch/pull/340) and [the end goal in words](https://github.com/adrien59cadri/living-patch/pull/342). Next [a thicket that loses its meadow life](tasks-done.md). Both ways to play gain from them
+2. **The campaign's first map**: the two playable creeks and the proposed [upstream meadow and fishing pond](story-campaign.md#planned-an-upstream-meadow-and-fishing-pond). Balance the creeks first, then build and measure the added places after their evidence and the player's decisions
 3. **What each old patch is good for** ([task 163](tasks-done.md)), before the second map is chosen
 4. **Skirmish**: [goals for daily patches](tasks.md#127-build-the-goals-for-daily-patches). For both, [tools in the encyclopedia](tasks-done.md)
 5. **Take the old world away** ([task 164](tasks.md#164-take-the-old-world-away)), once the campaign stands by itself
@@ -159,4 +159,4 @@ Compare sourced light, soil and moisture requirements before extending the plant
 
 Before allowing direct transplants between patches, research viable source populations and collection limits. Investigate seed banks after drainage or dam failure, including which seeds remain viable. Test whether receiving patches benefit too much from existing neighbors before expanding bidirectional help.
 
-Ideas not yet turned into tasks: [walk notes of 30 December 2026](notes/2026-12-30-walk.md).
+The [walk notes of 30 December 2026](notes/2026-12-30-walk.md) also contain ideas not yet turned into tasks.

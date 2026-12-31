@@ -76,6 +76,31 @@ Both are invented places on a small stream in eastern Pennsylvania. The second o
 
 **What the level teaches.** Patch ①: take away what does the harm, and the land recovers. Patch ②: prepare the land, and an animal finishes the work.
 
+### Planned: an upstream meadow and fishing pond
+
+The player added a **meadow ③** and a **fishing pond ④**, both upstream of ①, from the [walk notes](notes/2026-12-30-walk.md#level-1-part-2-creek-ponds-and-meadow). These are invented places in the same eastern Pennsylvania watershed, not claims about Peace Valley Park. They stay locked until built. For now ② still completes the playable level; [task 190](tasks.md#190-show-the-meadow-and-the-pond-on-level-1) only shows the two planned places.
+
+```
+ ③ Meadow · · · wildlife corridor · · · ④ Fishing pond
+       \      upstream of the creek       /
+                    ① Creek ───► ② Beaver pond
+```
+
+The dotted line is a proposed land corridor, not a water connection. The pond has a proposed outlet toward ①; whether there is an impassable human-made barrier is not established. Water flows downstream, while a fish may move either way only if its species, life stage, habitat and route permit it. The meadow's runoff may reach the creek; no permanent meadow stream is assumed. The pictures do not imply that either fictional site has been surveyed.
+
+| Place | Starting problem and player choice | Work and a visible result | Focal life and evidence gap |
+|---|---|---|---|
+| **③ Meadow** | A repeatedly mown lawn has few flowers; after mowing stops, woody plants begin to encroach. The player chooses when to open part of the ground and where to leave cover. | Replace turf with local meadow plants, control woody growth and leave a refuge; try rotational automatic mowing after the work is learned. Success is an open, flowering meadow with animals and unmown cover, not bare turf. The effort, turn delays and thresholds are trial choices. | Goldenrod (`plant_goldenrod`) is a candidate focal plant, not yet a demonstrated keystone at this invented place. The existing meadow deck includes it and many linked insects. Raytharn's mowing comparison is ongoing [K108]; Pennsylvania guidance recommends rotating cuts and avoiding nesting periods [K116]. Neither supplies a local game rate. |
+| **④ Fishing pond** | An invented, maintained fishing pond receives too many nutrients and has little vegetated margin. Keep fishing access while reducing the source of the nutrients and restoring habitat; do not drain it to win. | Protect or plant the banks and reduce runoff; retain open water and a small accessible shore. Test costs and delays rather than presenting them as measurements. The state fish commission describes persistent algae problems as generally involving nutrient inputs [K309]; this is guidance, not evidence that this invented pond is polluted. | Eastern elliptio (`invertebrate_eastern-elliptio`) is a candidate focal mussel, not yet a proven keystone or a recorded resident of this pond. Its larvae developed on American eels and other hosts in a Chesapeake-stock laboratory trial [K113]. The mussel is in the regional guide, not the existing pond deck; local pond occurrence, host and food links need checking first. |
+
+**Connection and first trial.** The corridor could let suitable land animals move between a restored meadow and the pond margin in either direction, after the player makes and maintains a vegetated crossing. Which animals use it, its barrier, cost, delay and loss of cover are not known here. A South Carolina experiment found more plant kinds in connected than isolated pine-savanna patches after 18 years ([Damschen and others](https://news.wisc.edu/?p=64037)); it is not evidence that these two Pennsylvania places are connected or that animals will use this corridor. First compare the same deals with and without the corridor, with a matching habitat and food web at the destination; record arrivals, losses, effort and the case where a route is open but the destination cannot support an arrival. Distinguish borrowed supplies from animals actually dispersing.
+
+**Unlocks and decisions.** Recommend automatic mowing from ③ and the land-corridor technique from ④, as in the notes. The notes disagree whether ④ unlocks a fish ladder *and* a corridor or one *or* the other. Recommend keeping the ladder as a separate, conditional future unlock, not an automatic benefit: first identify a retained human-made barrier and check passage by species and direction. Never place a ladder on a beaver dam ([fish-passage evidence](knowledge/fish-passage.md#choosing-an-intervention)). The player may change this recommendation.
+
+**For the player:** Is the proposed fishing-pond problem and focal mussel the right story, and should finishing ② open ③ and ④ as a choice? Is the pond's ladder an additional unlock or an alternative to the corridor? Goldenrod and the mussel are focal candidates until keystone status and local use are checked. Build nothing on an answer that changes the chosen story without that answer.
+
+**Delivery.** [Task 193](tasks.md#193-research-the-fishing-pond-and-its-connections) checks the pond and route; [194](tasks.md#194-build-the-campaign-meadow) builds the meadow after the thicket work; [195](tasks.md#195-build-the-campaign-fishing-pond) builds the fishing pond after its evidence; [196](tasks.md#196-connect-the-meadow-and-the-fishing-pond) trials their corridor; and [197](tasks.md#197-balance-the-expanded-first-level) measures the expanded level. The existing meadow and pond decks are references, not ready-made story decks. In particular, the beaver pond's dam rules do not describe the fishing pond. New campaign data and rules must preserve non-campaign saves from rules 24 onward and snapshot any starting help and learned tools for replay. No campaign mechanics are changed by this plan.
+
 ### The technology tree
 
 Drawn by the player. **This is the whole technology tree, as far as we know it today.** More is added over time. The player unlocks it step by step.
