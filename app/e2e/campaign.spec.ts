@@ -140,6 +140,7 @@ test('a story map keeps borrowed test patches and the trial separate', async ({ 
 
 test('the drawn stream shows each patch and its progress at phone width', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
+  await blockExternalImages(page);
   await page.route('**/packs/0-base.json', async route => {
     const response = await route.fetch();
     const pack = await response.json();
@@ -170,6 +171,7 @@ test('the drawn stream shows each patch and its progress at phone width', async 
   const save = { id: 'map_test', done: 1, isPlaying: false, chosen: [], from: 0, seconds: 0, games: { map_first: game } };
   await page.evaluate(value => localStorage.setItem('living-patch-game-story-campaign-v2', JSON.stringify(value)), save);
   await page.reload();
+  await page.getByRole('button', { name: /Level 1: The first stream/ }).click();
   await expect(first).toHaveAccessibleName('1. The creek, Finished, upstream creek');
   await expect(second).toHaveAccessibleName('2. Dry creek, Open, downstream dry creek');
   await page.setViewportSize({ width: 360, height: 640 });
@@ -179,6 +181,7 @@ test('the drawn stream shows each patch and its progress at phone width', async 
   await page.evaluate(value => localStorage.setItem('living-patch-game-story-campaign-v2', JSON.stringify(value)),
     { ...save, done: 2, games: { ...save.games, map_second: game } });
   await page.reload();
+  await page.getByRole('button', { name: /Level 1: The first stream/ }).click();
   await expect(second).toHaveAccessibleName('2. Dry creek, Finished, downstream restored pond');
   await expect(map.locator('svg ellipse')).toBeVisible();
   if (process.env.MAP_PICTURE_DIR) await page.screenshot({ path: `${process.env.MAP_PICTURE_DIR}/campaign-map-restored.png`, fullPage: true });
@@ -207,7 +210,9 @@ test('the first story creek opens from the map with the dry creek locked', async
 });
 
 test('story levels and scoped restarts are confirmed and stay on the campaign save', async ({ page }) => {
+  test.setTimeout(30000);
   await page.setViewportSize({ width: 360, height: 740 });
+  await blockExternalImages(page);
   await page.addInitScript(() => {
     localStorage.setItem('living-patch-game-guide', '{"done":true}');
     localStorage.setItem('living-patch-game-long-v1', '{"kept":"long"}');
@@ -216,8 +221,8 @@ test('story levels and scoped restarts are confirmed and stay on the campaign sa
     localStorage.setItem('living-patch-game-campaign-v1', '{"kept":"trial"}');
     localStorage.setItem('living-patch-records-v1', '{"kept":"achievements"}');
     localStorage.setItem('living-patch-life-list', '{"kept":"sightings"}');
-    const creek = { seed: 'long-story001~empty_bank', rules: LONG_RULES, moves: [], campaignKnownAtStart: [] };
-    const dryCreek = { seed: 'long-dry1~dry_thicket', rules: LONG_RULES, moves: [], campaignKnownAtStart: [] };
+    const creek = { seed: 'long-story001~empty_bank', rules: 34, moves: [], campaignKnownAtStart: [] };
+    const dryCreek = { seed: 'long-dry1~dry_thicket', rules: 34, moves: [], campaignKnownAtStart: [] };
     localStorage.setItem('living-patch-game-story-campaign-v2', JSON.stringify({
       id: 'first_stream', done: 5, isPlaying: false, chosen: [], from: 0, seconds: 12,
       games: { story_creek: creek, story_dry_creek: dryCreek },
@@ -257,8 +262,7 @@ test('story levels and scoped restarts are confirmed and stay on the campaign sa
   await levels.getByRole('button', { name: 'Restart campaign' }).click();
   await levels.getByRole('button', { name: 'Restart campaign' }).click();
   const afterCampaign = await page.evaluate(() => JSON.parse(localStorage.getItem('living-patch-game-story-campaign-v2')!));
-  expect(afterCampaign.done).toBe(0);
-  expect(afterCampaign.games).toEqual({});
+  expect(afterCampaign).toEqual({});
 
   await page.evaluate(() => {
     const creek = { seed: 'long-story001~empty_bank', rules: 34, moves: [], campaignKnownAtStart: [] };
@@ -274,6 +278,7 @@ test('story levels and scoped restarts are confirmed and stay on the campaign sa
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   await map.getByRole('button', { name: 'Restart level' }).click();
   await expect(map.getByRole('status')).toContainText('clears both patches and all progress');
+  if (process.env.MAP_PICTURE_DIR) await page.screenshot({ path: `${process.env.MAP_PICTURE_DIR}/task-186-restart-level-360x640.png`, fullPage: true });
   await map.getByRole('button', { name: 'Keep level' }).click();
   await expect(map.getByRole('button', { name: 'Restart level' })).toBeVisible();
   await map.getByRole('button', { name: 'Restart level' }).click();
@@ -293,6 +298,7 @@ test('story levels and scoped restarts are confirmed and stay on the campaign sa
 });
 
 test('story beats use the selected French language', async ({ page }) => {
+  await blockExternalImages(page);
   await page.addInitScript(() => {
     localStorage.setItem('living-patch-game-guide', '{"done":true}');
     localStorage.setItem('living-patch-preferences', JSON.stringify({ speciesLanguage: 'fr' }));

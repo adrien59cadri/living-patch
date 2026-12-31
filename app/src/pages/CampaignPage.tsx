@@ -66,6 +66,7 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
     const next = beginStep(campaign, save, data, preferences.level);
     if (!next) { setError(true); return; }
     setError(false);
+    if (story) setShowStoryMap(false);
     lastMove.current = null;
     keep(next);
   };
