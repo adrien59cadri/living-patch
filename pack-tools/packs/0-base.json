@@ -4246,7 +4246,10 @@
       "campaign_only": true,
       "name": "The creek",
       "near": "an invented creek in eastern Pennsylvania",
-      "in_short": "Make room on the banks for life to return.",
+      "in_short": {
+        "en": "Bare banks wash away in every storm. Invasive plants crowd in, deer overrun what is left, and hardly any animal lives here.",
+        "fr": "Les berges dénudées s'érodent à chaque tempête. Les plantes envahissantes gagnent du terrain, les cerfs dévorent ce qui reste, et presque aucun animal ne vit ici."
+      },
       "region": "northeast_pa",
       "about": "This creek and its starting conditions are invented. Its species are drawn from the existing Pennypack Creek valley deck, not a survey of this fictional place.",
       "source": "https://github.com/adrien59cadri/living-patch/blob/main/pack-tools/packs/0-base.json",
@@ -4296,7 +4299,10 @@
       "campaign_only": true,
       "name": "The dry creek",
       "near": "an invented creek in eastern Pennsylvania",
-      "in_short": "Open the overgrown banks and bring water back.",
+      "in_short": {
+        "en": "A creek through a drained wetland. It runs dry in summer and floods in a flash when it rains. Invasive plants and deer have taken over, and no life is left in the water. Rebuild the wetland: it will hold water and calm the floods.",
+        "fr": "Un ruisseau traverse une zone humide drainée. Il s'assèche en été et déborde brutalement quand il pleut. Les plantes envahissantes et les cerfs ont tout envahi, et l'eau ne contient plus aucune vie. Restaurons la zone humide : elle retiendra l'eau et atténuera les crues."
+      },
       "region": "northeast_pa",
       "about": "This creek and its starting conditions are invented. Its species come from the existing Pennypack Creek valley deck, not a survey of this fictional place.",
       "source": "https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/beaver",
@@ -4814,7 +4820,7 @@
       "id": "first_stream",
       "story": true,
       "name": "The first stream",
-      "about": "Water runs from the creek toward a dry reach downstream. Both places are invented.",
+      "about": "Water runs from the creek through a drained wetland downstream. Both places are invented.",
       "steps": [
         {
           "id": "empty_bank",
