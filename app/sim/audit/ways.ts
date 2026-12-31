@@ -9,7 +9,7 @@ import { buildIndexes } from '../../src/data';
 import { basePack, francePack } from '../../src/test/realData';
 import { wildGameIn } from '../../src/lib/decks';
 import { play, startGame } from '../../src/lib/game';
-import { isOver } from '../../src/lib/ground';
+import { isOver, isPlant } from '../../src/lib/ground';
 import { nearbyOf } from '../../src/lib/needs';
 import { RAISE_SCARCEST } from '../../src/lib/numbers';
 import { priceOf } from '../../src/lib/prices';
@@ -23,10 +23,13 @@ const TURNS = 60;
 const deals = Number(process.env.DEALS ?? 24);
 const inventory = process.env.OFFERS === '1';
 const bankTrial = process.env.BANK_TRIAL === '1';
+const pondTrial = process.env.POND_TRIAL === '1';
 const { species, symbiosis, decks } = buildIndexes([basePack, francePack]);
 
 const usual: Way = { volunteersFrom: 0, hunt: true, cull: 'unhunted' };
-const WAYS: Record<string, { way: Way; policy?: Policy }> = bankTrial ? {
+const WAYS: Record<string, { way: Way; policy?: Policy }> = pondTrial ? {
+  'generic care, no pond work': { way: { ...usual, without: ['protect', 'mend', 'build', 'outlet', 'close', 'drain', 'dam', 'pond', 'corridor'] } },
+} : bankTrial ? {
   'generic care, no pond': { way: { ...usual, without: ['protect', 'pond', 'dam', 'open', 'ladder', 'corridor'] } },
   'generic care, pond allowed': { way: { ...usual, without: ['protect', 'dam', 'open', 'ladder', 'corridor'] } },
 } : {
@@ -59,6 +62,7 @@ function possibleJobs(board: Board, state: GameState): Set<Move['type']> {
 }
 
 function playOut(place: string, n: number, { way, policy = 'care' }: (typeof WAYS)[string], sampleOffers: boolean) {
+  if (bankTrial && place !== 'pennypack' || pondTrial && place !== 'beaver_pond') throw new Error('Choose the place for the requested goal trial');
   const deck = decks.find(d => d.id === place)!;
   const board = wildGameIn(deck, species, symbiosis, `long-w${n}` + (deck.on_map ? `~${deck.on_map.start}` : ''))!;
   const random = seededRandom(`${place}/${n}`);
@@ -70,6 +74,13 @@ function playOut(place: string, n: number, { way, policy = 'care' }: (typeof WAY
   const offered = new Set<Move['type']>();
   let lateFloods = 0;
   let bankGoalAt: number | undefined;
+  let pondRun = 0;
+  let pondGoalAt: number | undefined;
+  let pondLateGoalAt: number | undefined;
+  const beaverFood = pondTrial ? new Set((board.needs.get('mammal_beaver') ?? [])
+    .filter(need => need.kind === 'food').flatMap(need => need.providers)
+    .filter(id => isPlant(board.speciesById.get(id)!))) : new Set<string>();
+  if (pondTrial && !beaverFood.size) throw new Error(`No beaver food plants in ${board.seed}`);
   while (state.turn < TURNS) {
     for (let move = choose(board, state, policy, random, way); move.type !== 'end'; move = choose(board, state, policy, random, way)) {
       if (sampleOffers) for (const job of possibleJobs(board, state)) offered.add(job);
@@ -87,12 +98,18 @@ function playOut(place: string, n: number, { way, policy = 'care' }: (typeof WAY
     if (isLateFlood) lateFloods++;
     state = play(board, state, end);
     if (isLateFlood && beforeBank.filter(id => state.patch.includes(id)).length >= 3) bankGoalAt ??= state.turn;
+    if (pondTrial) {
+      const foodHere = state.patch.filter(id => beaverFood.has(id)).length;
+      pondRun = state.patch.includes('mammal_beaver') && (state.water ?? 0) >= 2 && foodHere >= 2 ? pondRun + 1 : 0;
+      if (pondRun >= 3) pondGoalAt ??= state.turn;
+      if (pondRun >= 3 && state.turn >= 33) pondLateGoalAt ??= state.turn;
+    }
     if (isOver(state)) {
       chapters.push(state.turn);
       state = play(board, state, { type: 'goOn' });
     }
   }
-  return { species: state.patch.length, losses: state.lost.length, chapters, spare: spare.reduce((a, b) => a + b, 0) / spare.length, couldBuy, chosen, offered, lateFloods, bankGoalAt };
+  return { species: state.patch.length, losses: state.lost.length, chapters, spare: spare.reduce((a, b) => a + b, 0) / spare.length, couldBuy, chosen, offered, lateFloods, bankGoalAt, pondGoalAt, pondLateGoalAt, foodKinds: beaverFood.size };
 }
 
 const sorted = (list: number[]) => [...list].sort((a, b) => a - b);
@@ -113,6 +130,12 @@ function report(place: string) {
     lines.push('', `Unprotected scheduled floods after turn 30, and games with three of the same bank kinds surviving one:`);
     for (const { name, games } of played) {
       lines.push(`- ${name}: ${games.filter(g => g.lateFloods > 0).length}/${deals} encountered a flood; ${games.filter(g => g.bankGoalAt !== undefined).length}/${deals} met the candidate. Seed 1 first met it at turn ${games[0].bankGoalAt ?? 'never'}.`);
+    }
+  }
+  if (pondTrial) {
+    lines.push('', 'Three consecutive Ends with a beaver, two food-plant kinds and water at least 2:');
+    for (const { name, games } of played) {
+      lines.push(`- ${name}: ${games.filter(g => g.pondGoalAt !== undefined).length}/${deals} met the candidate, ${games.filter(g => g.pondLateGoalAt !== undefined).length}/${deals} also for three Ends after turn 30; dealt food kinds ranged from ${Math.min(...games.map(g => g.foodKinds))} to ${Math.max(...games.map(g => g.foodKinds))}. Seed 1 first met it at turn ${games[0].pondGoalAt ?? 'never'}.`);
     }
   }
   if (inventory) {
