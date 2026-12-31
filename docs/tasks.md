@@ -49,16 +49,14 @@ Three agents share this list, each under its own name. Say yours, and never writ
 
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
-| 155 | [A thicket loses its meadow life](#155-a-thicket-loses-its-meadow-life) | Script, then rules | Medium | 1 | Open |
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | Open |
 | 168 | [Balance the first campaign map](#168-balance-the-first-campaign-map) | Script, then numbers | Medium | 1 | Open |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
 | 172 | [New players start in the campaign](#172-new-players-start-in-the-campaign) | App | Small | 1 | Open |
 | 190 | [Show the meadow and the pond on level 1](#190-show-the-meadow-and-the-pond-on-level-1) | App | Small | 1 | After 189 |
-| 191 | [Plan the meadow and the pond of level 1](#191-plan-the-meadow-and-the-pond-of-level-1) | Design | Medium | 1 | Open |
 | 192 | [Propose level map pictures to choose from](#192-propose-level-map-pictures-to-choose-from) | App | Medium | 1 | After 189 |
 | 189 | [Tell each patch as a story on the campaign map](#189-tell-each-patch-as-a-story-on-the-campaign-map) | App, Text | Small | 1 | Open |
-| 193 | [Research the fishing pond and its connections](#193-research-the-fishing-pond-and-its-connections) | Research | Medium | 1 | After 191 |
+| 193 | [Research the fishing pond and its connections](#193-research-the-fishing-pond-and-its-connections) | Research | Medium | 1 | Open |
 | 194 | [Build the campaign meadow](#194-build-the-campaign-meadow) | Data, game | Large | 1 | Waits for the player |
 | 195 | [Build the campaign fishing pond](#195-build-the-campaign-fishing-pond) | Data, game | Large | 1 | Waits for the player |
 | 196 | [Connect the meadow and the fishing pond](#196-connect-the-meadow-and-the-fishing-pond) | Script, then game | Large | 1 | Waits for the player |
@@ -341,22 +339,6 @@ So few species stand out, and they are the right ones. Only about a third of the
 
 **Done when** the four cases are measured, each claim about real rivers has a source that was read, and the player has one question to answer with a recommendation.
 
-## 155. A thicket loses its meadow life
-
-**Since the new direction**: also needed by the campaign: its second patch starts as a thicket.
-
-From the player: a meadow that is not mowed grows into a thicket on its own. One crowded with native meadow plants is replaced more slowly, to be checked by research. A meadow is meant to depend on grazing animals, such as bison ([task 173](tasks-done.md)). In a thicket, the thicket kills the plants that make the meadow, and as the plants go, the other species go on their own.
-
-A thicket in a meadow is dealt with by mowing, and cutting is the same thing. Pulling it out is another way, but not one that can be managed at the size of a meadow, so add no pulling of thicket.
-
-So no animal is removed by rule. Only meadow plants die, a few at a time, with a warning, and the food web does the rest. Today they all stay for 4 turns and go at once in young woods.
-
-**First a trial, no game changes**, with 24 Meadow deals. Start with one kind of plant dying each turn in a thicket, and compare two. Try the player who mows, one who mows two turns too late, and one who stops. Say which plants go next turn; mowing back stops it. Also try how many native meadow plants count as crowded, and how much more slowly the thicket then comes. It still comes. Look for a source for that; without one, it is a game choice. Say how this fits the steps of `WOOD_RULES`, which are slower.
-
-**Then build** what the trial supports, behind the next free rules number.
-
-**Done when** the trial is in `docs/simulation-audit.md`, the careful player finishes as often as before, a late mower can still save the meadow, and older games play back the same.
-
 ## 148. A scenario that grows a wood
 
 **Since the new direction**: fits the new direction: a scenario chosen before play is a Skirmish patch. Still put off.
@@ -635,12 +617,6 @@ From the player: level 1 also has a **meadow** and a **pond**, which unlock afte
 - They cannot be played yet. Until they can, finishing patch 2 still completes level 1 as today
 
 **Done when** browser tests at 360 px cover the four patches, and pictures are in the pull request.
-
-## 191. Plan the meadow and the pond of level 1
-
-In [the story campaign](story-campaign.md), plan the two patches from the [walk notes](notes/2026-12-30-walk.md#level-1-part-2-creek-ponds-and-meadow): what harmed each, what the player does, the keystone species, the corridor between them and what they unlock. The player decided each is upstream of the creek, which replaces the direction drawn in the notes. Put open choices to the player, and add the build tasks.
-
-**Done when** the plan and its tasks are on main.
 
 ## 193. Research the fishing pond and its connections
 
