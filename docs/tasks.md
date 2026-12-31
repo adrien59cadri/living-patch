@@ -56,16 +56,15 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 168 | [Balance the first campaign map](#168-balance-the-first-campaign-map) | Script, then numbers | Medium | 1 | After 161 |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
 | 172 | [New players start in the campaign](#172-new-players-start-in-the-campaign) | App | Small | 1 | After 161 |
+| 186 | [List the campaign levels and allow restarts](#186-list-the-campaign-levels-and-allow-restarts) | App | Medium | 1 | After 161 |
 | 185 | [Make the first patch clear](#185-make-the-first-patch-clear) | App | Medium | 1 | Open |
 | 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | 2 | After 161 |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Waits for the player |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
 | 62 | [Smaller screens](#62-smaller-screens) | Repo | Small | 2 | Open |
 | 127 | [Build the goals for daily patches](#127-build-the-goals-for-daily-patches) | Game | Small | 2 | Open |
-| 181 | [Unexport the internal world places helper](#181-unexport-the-internal-world-places-helper) | Repo | Small | 2 | Open |
 | 142 | [Soil that recovers](#142-soil-that-recovers) | Script, then rules | Medium | 3 | Open |
-| 182 | [Validate the field soil trial](#182-validate-the-field-soil-trial) | Script, design | Medium | 3 | Open |
-| 183 | [Build soil for the worn field](#183-build-soil-for-the-worn-field) | Rules, app | Medium | 3 | After 182 |
+| 183 | [Build soil for the worn field](#183-build-soil-for-the-worn-field) | Rules, app | Medium | 3 | Stopped: the soil trial (task 182) found no setting |
 | 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 3 | After 161 |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | 3 | Later |
 | 98 | [Pollution, from the street to the sea](#98-pollution-from-the-street-to-the-sea) | Research, design | Medium | 3 | Open |
@@ -196,12 +195,6 @@ The reviewer suggests 1 first, with more places than one needs to finish. See [m
 - Move code, do not redesign. Same words, same order, same keyboard steps
 
 **Done when** no function in the file is over 120 lines, unit and browser tests pass unchanged, and pictures at 360 px before and after are the same.
-
-## 181. Unexport the internal world places helper
-
-The [unused-code follow-up](audit.md) found that `worldPlaces` is used within `gameStorage.ts` but not imported elsewhere. Remove only its unused export, keeping the helper and archive behavior.
-
-**Done when** the unused-code check and map-storage tests pass, with no change to stored games.
 
 ## 125. Smaller screens: Map
 
@@ -571,12 +564,6 @@ From the player: volunteers can rise one level in each chapter, and **each level
 
 **Done when** the trial shows a field that is harder than the Meadow and can still be finished, and the building steps are tasks.
 
-## 182. Validate the field soil trial
-
-The [soil trial](simulation-audit.md#soil-recovery-proxy-trial-task-142-december-2026) found finishable models but mixed paired changes against the field without soil. Compare field-specific capacity and weed-pressure settings, and test whether a recovery model reliably makes the field harder than the Meadow without making it unwinnable. Keep game-turn rates identified as choices, not measurements.
-
-**Done when** the paired results and limitations support a setting, or the remaining blocker is recorded.
-
 ## 183. Build soil for the worn field
 
 After task 182 selects a setting, build soil for the worn field only, behind a new rules version. Show worn out, mending and alive in the water box, and preserve earlier games. Treat a cover-crop action as a separate design decision, not a result of the proxy trial.
@@ -647,3 +634,14 @@ From the player, on a phone, playing "An empty bank":
 **Watch out**: keep World map and Skirmish screens and rules unchanged. Campaign saves may be discarded while the story is in development.
 
 **Done when** browser tests at 360 px cover the three points in both beats, with pictures in the pull request.
+
+## 186. List the campaign levels and allow restarts
+
+From the player: the campaign shows a list of levels, and each level is one map. Level 1 is [the first map](story-campaign.md#map-1-the-starting-level-two-patches), with its two patches. Later levels are not decided: show the next one as locked, with no invented name. Tapping a level opens its map.
+
+- **Restart level:** clears this map's patches and progress only
+- **Restart one creek:** clears that patch only. A later patch that depends on it locks again until it is finished
+- **Restart campaign:** clears every level of the story campaign
+- Both ask first and say what is lost. Neither touches Skirmish, the daily puzzle, the Archive, achievements or the Life List
+
+**Done when** browser tests at 360 px cover the list, a map, all three restarts and cancelling them, with pictures in the pull request.

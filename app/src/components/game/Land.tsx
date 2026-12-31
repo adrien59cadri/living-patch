@@ -638,12 +638,13 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
                   <button
                     onClick={() => onMove(action.move)}
                     disabled={!canDo(board, state, action.move)}
-                    aria-label={action.effect ? undefined : `${preview ? preview.result + '. ' + preview.numbers + '. ' : ''}${action.label} for ${price} effort. ${title}. ${text}${impact ? `. ${impact}` : ''}`}
+                    aria-label={action.effect ? undefined : `${preview ? preview.result + '. ' + preview.numbers + '. ' : ''}${action.label} for ${price} effort${price > state.effort ? `, ${price - state.effort} more needed` : ''}. ${title}. ${text}${impact ? `. ${impact}` : ''}`}
                     className={`${ACTION_STYLE} w-full py-2`}
                   >
                     {action.effect && <>{action.label} · {price} effort<span className="block text-xs font-normal">{action.effect}</span></>}
                     {preview && <>{preview.result}<span className="block text-xs font-normal">{preview.numbers}</span></>}
                     {!action.effect && <>{action.label} · {price}</>}
+                    {price > state.effort && !isOver(state) && <span className="block text-xs font-normal">Need {price - state.effort} more effort</span>}
                   </button>
                   </Fragment>
                 );

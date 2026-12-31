@@ -58,8 +58,8 @@ export function StoryMissionSummary({ board, line }: { board: Board; line: Timel
       </ol>}
     </section>
     {tools && <section aria-labelledby="mission-tree" className="space-y-2">
-      <h3 id="mission-tree" className="text-lg font-semibold">Technology tree</h3>
-      <p>Work learned here is lit up. Knowing a tool does not mean it is available in every patch.</p>
+      <h3 id="mission-tree" className="text-lg font-semibold">What you have learned to do</h3>
+      <p>Work you learned here is highlighted. Some work only opens in a later patch.</p>
       <ul className="space-y-1">
         {tools.available.map(id => {
           const action = ACTIONS[id];

@@ -437,7 +437,7 @@ export function goalsNow(board: Board, state: GameState): Progress[] {
         return count(`At least ${need} species`, state.patch.length, need, `That is ${Math.round(STILL_HERE * 100)}% of the ${long.speciesBefore ?? 0} you had when this chapter began. A few may come and go.`);
       }
       case 'open': return count(`${goal.turns} turns without a thicket`, state.turn - Math.max(long.lastThicket ?? 0, long.began ?? 0), goal.turns, `Mow, or keep ${VOLES_HOLD} voles in the grass: they eat the seedlings of trees.`);
-      case 'few_deer': return { met: state.herd <= goal.most, text: `At most ${goal.most} deer`, progress: `${state.herd} now`, help: 'Reduce the herd, or pay for a yearly hunt. Those that stay go on breeding.' };
+      case 'few_deer': return { met: state.herd <= goal.most, text: `At most ${goal.most} deer`, progress: `${state.herd} now`, help: `Reduce the herd, or pay for a yearly hunt.${board.campaignTools && state.volunteers === 0 ? ' Both need volunteers first: invite some under Look after the land.' : ''} Those that stay go on breeding.` };
       case 'grassland': return count(`${goal.count} kinds of grasses and wildflowers`, state.patch.filter(id => !board.needs.has(id) && isOpenLife(board.speciesById.get(id)!)).length, goal.count, 'Plants of open ground. Trees and shrubs do not count.');
       case 'floor': return count(`${goal.count} kinds of plants under the trees`, floorPlants(board, state.patch).length, goal.count, 'Shrubs, vines, ferns and wildflowers. Trees do not count.');
       case 'lit': return count(`${goal.turns} turns with light on the floor`, state.turn - Math.max(long.lastShade ?? 0, long.began ?? 0), goal.turns, 'Kill or cut a tree. Starts again when the woods fall back into deep shade.');
