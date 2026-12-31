@@ -255,7 +255,7 @@ test('the first story creek opens from the map with the dry creek locked', async
   if (process.env.MAP_PICTURE_DIR) await page.screenshot({ path: `${process.env.MAP_PICTURE_DIR}/campaign-map-current.png`, fullPage: true });
   await map.getByRole('button', { name: '1. The creek, Open, upstream creek' }).click();
   await expect(page.getByRole('heading', { name: 'An empty bank', exact: true })).toBeVisible();
-  await expect(page.getByText('3 turns without weeds')).toBeVisible();
+  await expect(page.getByText('3 turns in which no weed stays')).toBeVisible();
   await expect(page.getByText('3 kinds of plants that hold the bank')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   await page.reload();
@@ -382,7 +382,7 @@ test('the dry creek opens, warns about flooding and completes the first map on a
     ...newCampaign(campaign), done, from, isPlaying: true,
     games: {
       story_creek: previous,
-      story_dry_creek: { seed: replayed.code!.seed, rules: 33, campaignKnownAtStart: replayed.code!.campaignKnownAtStart, moves: line.moves.slice(0, length) },
+      story_dry_creek: { seed: replayed.code!.seed, rules: replayed.code!.rules, campaignKnownAtStart: replayed.code!.campaignKnownAtStart, moves: line.moves.slice(0, length) },
     },
   });
   await page.route('**/*', route => {
