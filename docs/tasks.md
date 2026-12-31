@@ -62,10 +62,8 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
 | 62 | [Smaller screens](#62-smaller-screens) | Repo | Small | 2 | Open |
 | 127 | [Build the goals for daily patches](#127-build-the-goals-for-daily-patches) | Game | Small | 2 | Open |
-| 181 | [Unexport the internal world places helper](#181-unexport-the-internal-world-places-helper) | Repo | Small | 2 | Open |
 | 142 | [Soil that recovers](#142-soil-that-recovers) | Script, then rules | Medium | 3 | Open |
-| 182 | [Validate the field soil trial](#182-validate-the-field-soil-trial) | Script, design | Medium | 3 | Open |
-| 183 | [Build soil for the worn field](#183-build-soil-for-the-worn-field) | Rules, app | Medium | 3 | After 182 |
+| 183 | [Build soil for the worn field](#183-build-soil-for-the-worn-field) | Rules, app | Medium | 3 | Stopped: the soil trial (task 182) found no setting |
 | 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 3 | After 161 |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | 3 | Later |
 | 98 | [Pollution, from the street to the sea](#98-pollution-from-the-street-to-the-sea) | Research, design | Medium | 3 | Open |
@@ -196,12 +194,6 @@ The reviewer suggests 1 first, with more places than one needs to finish. See [m
 - Move code, do not redesign. Same words, same order, same keyboard steps
 
 **Done when** no function in the file is over 120 lines, unit and browser tests pass unchanged, and pictures at 360 px before and after are the same.
-
-## 181. Unexport the internal world places helper
-
-The [unused-code follow-up](audit.md) found that `worldPlaces` is used within `gameStorage.ts` but not imported elsewhere. Remove only its unused export, keeping the helper and archive behavior.
-
-**Done when** the unused-code check and map-storage tests pass, with no change to stored games.
 
 ## 125. Smaller screens: Map
 
@@ -570,12 +562,6 @@ From the player: volunteers can rise one level in each chapter, and **each level
 - Then build it behind a new rules version, for the field only. Other places that people changed come later, one task each
 
 **Done when** the trial shows a field that is harder than the Meadow and can still be finished, and the building steps are tasks.
-
-## 182. Validate the field soil trial
-
-The [soil trial](simulation-audit.md#soil-recovery-proxy-trial-task-142-december-2026) found finishable models but mixed paired changes against the field without soil. Compare field-specific capacity and weed-pressure settings, and test whether a recovery model reliably makes the field harder than the Meadow without making it unwinnable. Keep game-turn rates identified as choices, not measurements.
-
-**Done when** the paired results and limitations support a setting, or the remaining blocker is recorded.
 
 ## 183. Build soil for the worn field
 
