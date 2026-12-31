@@ -133,7 +133,7 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, onWait, planA
       {onEnd && losing > 0 && (
         <details className="text-xs text-red-800">
           <summary className="cursor-pointer py-1 font-semibold">⚠️ If you end the turn now, {losing === 1 ? '1 species goes' : `${losing} species go`}: why?</summary>
-          <p>If nothing changes, this is what the story will say. Wait stays off until nothing is about to go:</p>
+          <p>If nothing changes, this is what the story will say.{onWait && ' Wait stays off until nothing is about to go:'}</p>
           <ul aria-label="Goes next" className="max-h-28 space-y-1 overflow-y-auto pb-2">
             {losses.map(({ id, reason }) => <li key={id}><strong>{nameOf(board, id)}</strong> {reason}</li>)}
           </ul>

@@ -311,7 +311,7 @@ export function Game(props: Props) {
             onAdd={id => move({ type: 'add', id })}
             onSwap={() => move({ type: 'swap' })}
             onEnd={() => move({ type: 'end' })}
-            onWait={mission && wait}
+            onWait={mission && !board.firstStoryCreek ? wait : undefined}
             planAhead
           />
         )}

@@ -33,6 +33,7 @@ test('the campaign is available from the menu without Settings', async ({ page }
 });
 
 test('a mission is played, kept over a refresh, and started over', async ({ page }) => {
+  await blockExternalImages(page);
   await page.setViewportSize({ width: 360, height: 740 });
   await page.addInitScript(items => { for (const [k, v] of items) localStorage.setItem(k, v); }, setUp(true));
   await page.goto('/#/play/story');
@@ -247,6 +248,7 @@ test('the dry creek opens, warns about flooding and completes the first map on a
   }, save(0, 2, 0));
   await page.goto('/#/play/story-map');
   await expect(page.getByRole('heading', { name: 'The thicket', exact: true })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Choose one' }).getByRole('button', { name: /^Wait:/ })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Dry creek stages' })).toContainText('0 of 3 thirds open');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   if (process.env.DRY_CREEK_PICTURE) await page.screenshot({ path: '/tmp/dry-creek-start-360x740.png', fullPage: true });
