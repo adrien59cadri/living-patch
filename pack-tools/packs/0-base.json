@@ -132,14 +132,70 @@
           "keystone_type": "host_plant",
           "keystone_description": "Anchor of the milkweed guild. Monarch cannot breed without it. Also essential for Red Milkweed Beetle (root larvae obligate), Large Milkweed Bug (seed specialist), Milkweed Tussock Moth, and 11 additional Asclepias-specialist insects. Critical fall nectar source.",
           "familiarity": "familiar",
-          "wetland_rating": "FACU"
+          "wetland_rating": "FACU",
+          "soil": {
+            "values": ["dry"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Asclepias syriaca",
+              "url": "https://plants.ces.ncsu.edu/plants/asclepias-syriaca/",
+              "quote": "can tolerate poor or dry soils"
+            }
+          },
+          "shade": {
+            "values": ["sun"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Asclepias syriaca",
+              "url": "https://plants.ces.ncsu.edu/plants/asclepias-syriaca/",
+              "quote": "It grows in average, well-drained soils in full sun"
+            }
+          }
         },
         {
-          "id": "plant_butterfly-weed"
+          "id": "plant_butterfly-weed",
+          "soil": {
+            "values": ["dry", "moist"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Asclepias tuberosa",
+              "url": "https://plants.ces.ncsu.edu/plants/asclepias-tuberosa/",
+              "quote": "dry to medium, well-drained soil in full sun"
+            }
+          },
+          "shade": {
+            "values": ["sun"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Asclepias tuberosa",
+              "url": "https://plants.ces.ncsu.edu/plants/asclepias-tuberosa/",
+              "quote": "dry to medium, well-drained soil in full sun"
+            }
+          },
+          "root_depth": {
+            "value": "deep",
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Asclepias tuberosa",
+              "url": "https://plants.ces.ncsu.edu/plants/asclepias-tuberosa/",
+              "quote": "Butterfly weed does not transplant well due to its deep taproot"
+            }
+          }
         },
         {
           "id": "plant_swamp-milkweed",
-          "wetland_rating": "OBL"
+          "wetland_rating": "OBL",
+          "soil": {
+            "values": ["moist", "wet"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Asclepias incarnata",
+              "url": "https://plants.ces.ncsu.edu/plants/asclepias-incarnata/",
+              "quote": "It is native to wet sites but adapts to drier sites in moist clay or loam soils"
+            }
+          },
+          "shade": {
+            "values": ["sun", "part_shade"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Asclepias incarnata",
+              "url": "https://plants.ces.ncsu.edu/plants/asclepias-incarnata/",
+              "quote": "Plant swamp milkweed in full sun to partial shade"
+            }
+          }
         },
         {
           "id": "plant_goldenrod",
@@ -151,7 +207,23 @@
         },
         {
           "id": "plant_eastern-columbine",
-          "wetland_rating": "FAC"
+          "wetland_rating": "FAC",
+          "soil": {
+            "values": ["moist"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Aquilegia canadensis",
+              "url": "https://plants.ces.ncsu.edu/plants/aquilegia-canadensis/",
+              "quote": "It prefers organically rich, moist soil"
+            }
+          },
+          "shade": {
+            "values": ["part_shade"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Aquilegia canadensis",
+              "url": "https://plants.ces.ncsu.edu/plants/aquilegia-canadensis/",
+              "quote": "Wild columbine prefers partial shade conditions"
+            }
+          }
         },
         {
           "id": "plant_spicebush",
@@ -584,7 +656,23 @@
             "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
             "url": "https://extension.rutgers.edu/deer-resistant-plants"
           },
-          "wetland_rating": "FAC"
+          "wetland_rating": "FAC",
+          "soil": {
+            "values": ["dry", "moist"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Penstemon digitalis",
+              "url": "https://plants.ces.ncsu.edu/plants/penstemon-digitalis/",
+              "quote": "prefers well-drained, moist to dry loamy soils"
+            }
+          },
+          "shade": {
+            "values": ["sun"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Penstemon digitalis",
+              "url": "https://plants.ces.ncsu.edu/plants/penstemon-digitalis/",
+              "quote": "Plant in full sun to light shade"
+            }
+          }
         },
         {
           "id": "plant_pin-cherry",
@@ -1552,7 +1640,23 @@
           "id": "plant_silver-maple",
           "functional_description": "A fast-growing floodplain maple. Squirrels eat its buds at the end of winter, when other food is scarce, and hollows in older trees shelter owls, raccoons and opossums.",
           "familiarity": "familiar",
-          "wetland_rating": "FACW"
+          "wetland_rating": "FACW",
+          "soil": {
+            "values": ["moist"],
+            "evidence": {
+              "title": "USDA Forest Service FEIS: Acer saccharinum, Site Characteristics",
+              "url": "https://research.fs.usda.gov/feis/species-reviews/acesah",
+              "quote": "Best growth is on moist, well-drained, fine-textured alluvial soil"
+            }
+          },
+          "root_depth": {
+            "value": "shallow",
+            "evidence": {
+              "title": "USDA Forest Service FEIS: Acer saccharinum, Botanical Description",
+              "url": "https://research.fs.usda.gov/feis/species-reviews/acesah",
+              "quote": "The root system is shallow and fibrous"
+            }
+          }
         },
         {
           "id": "plant_blackhaw",
