@@ -55,8 +55,6 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 172 | [New players start in the campaign](#172-new-players-start-in-the-campaign) | App | Small | 1 | Open |
 | 199 | [Hold the bank with a mix of deep roots](#199-hold-the-bank-with-a-mix-of-deep-roots) | Research, rules, app | Large | 1 | Open |
 | 198 | [Decide how hard a flood hits plants](#198-decide-how-hard-a-flood-hits-plants) | Research, script | Medium | 1 | Open |
-| 190 | [Show the meadow and the pond on level 1](#190-show-the-meadow-and-the-pond-on-level-1) | App | Small | 1 | Open |
-| 192 | [Propose level map pictures to choose from](#192-propose-level-map-pictures-to-choose-from) | App | Medium | 1 | Open |
 | 193 | [Research the fishing pond and its connections](#193-research-the-fishing-pond-and-its-connections) | Research | Medium | 1 | Open |
 | 194 | [Build the campaign meadow](#194-build-the-campaign-meadow) | Data, game | Large | 1 | Waits for the player |
 | 195 | [Build the campaign fishing pond](#195-build-the-campaign-fishing-pond) | Data, game | Large | 1 | Waits for the player |
@@ -597,16 +595,6 @@ From the player: the campaign is the tutorial. Once the first map can be played,
 
 **Done when** browser tests at 360 px cover a new player and a returning one, old links open as before, and How to play says it.
 
-## 190. Show the meadow and the pond on level 1
-
-From the player: level 1 also has a **meadow** and a **pond**, which unlock after patch 2, each **upstream of the creek**. The level 1 map lists them too.
-
-- Add both to the map as patches ③ and ④, with the lock icon, each drawn upstream of the creek
-- A short line of story for each, with no beaver at the pond: it is a fishing pond ([walk notes](notes/2026-12-30-walk.md#level-1-part-2-creek-ponds-and-meadow))
-- They cannot be played yet. Until they can, finishing patch 2 still completes level 1 as today
-
-**Done when** browser tests at 360 px cover the four patches, and pictures are in the pull request.
-
 ## 193. Research the fishing pond and its connections
 
 For the [proposed fishing pond](story-campaign.md#planned-an-upstream-meadow-and-fishing-pond), find evidence for local pond conditions, nutrient reduction and habitat, and check whether eastern elliptio and its fish hosts occur in a suitable pond. Check the meadow–pond corridor's possible users, barrier and direction, and a fish route separately. A fish ladder needs an evidenced retained human-made barrier and species-specific passage; never put one on a beaver dam.
@@ -636,17 +624,6 @@ After both patches and the player's connection decision, trial the proposed land
 After both new patches and their corridor, measure all four patches and the new tools on paired deals at all three difficulties. Include order of play, locked and unlocked routes, losses, beat timing and unused effort. Set targets before changing numbers; do not touch Skirmish here.
 
 **Done when** the measured results and outliers are in the simulation audit, the chosen settings meet the agreed targets, and old saves replay unchanged.
-
-## 192. Propose level map pictures to choose from
-
-From the player: propose better ways to draw the level map, and **show them in the app, on the level page**, side by side, to scroll horizontally and choose one.
-
-- At least three clearly different drawings of the same level, each with the current patch states and, once known, the meadow and pond upstream of the creek
-- One row that scrolls sideways at 360 px, each named, with a button to use it. The choice is kept on the device and draws the level map. Today's drawing stays one of the options
-- The chooser is temporary: once the player picks, a later task removes the others
-- Every drawing gives a screen reader the same words
-
-**Done when** browser tests at 360 px cover scrolling and choosing, and pictures of each are in the pull request.
 
 ## 198. Decide how hard a flood hits plants
 
