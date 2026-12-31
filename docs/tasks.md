@@ -56,6 +56,7 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 168 | [Balance the first campaign map](#168-balance-the-first-campaign-map) | Script, then numbers | Medium | 1 | After 161 |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
 | 172 | [New players start in the campaign](#172-new-players-start-in-the-campaign) | App | Small | 1 | After 161 |
+| 186 | [List the campaign levels and allow restarts](#186-list-the-campaign-levels-and-allow-restarts) | App | Medium | 1 | After 161 |
 | 185 | [Make the first patch clear](#185-make-the-first-patch-clear) | App | Medium | 1 | Open |
 | 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | 2 | After 161 |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Waits for the player |
@@ -633,3 +634,14 @@ From the player, on a phone, playing "An empty bank":
 **Watch out**: keep World map and Skirmish screens and rules unchanged. Campaign saves may be discarded while the story is in development.
 
 **Done when** browser tests at 360 px cover the three points in both beats, with pictures in the pull request.
+
+## 186. List the campaign levels and allow restarts
+
+From the player: the campaign shows a list of levels, and each level is one map. Level 1 is [the first map](story-campaign.md#map-1-the-starting-level-two-patches), with its two patches. Later levels are not decided: show the next one as locked, with no invented name. Tapping a level opens its map.
+
+- **Restart level:** clears this map's patches and progress only
+- **Restart one creek:** clears that patch only. A later patch that depends on it locks again until it is finished
+- **Restart campaign:** clears every level of the story campaign
+- Both ask first and say what is lost. Neither touches Skirmish, the daily puzzle, the Archive, achievements or the Life List
+
+**Done when** browser tests at 360 px cover the list, a map, all three restarts and cancelling them, with pictures in the pull request.
