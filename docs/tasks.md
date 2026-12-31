@@ -53,6 +53,7 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
 | 199 | [Hold the bank with a mix of deep roots](#199-hold-the-bank-with-a-mix-of-deep-roots) | Research, rules, app | Large | 1 | Open |
 | 201 | [Record soil, shade and root depth for level 1 plants](#201-record-soil-shade-and-root-depth-for-level-1-plants) | Research, data | Medium | 1 | Open |
+| 202 | [Nest boxes let the birds that need woodpecker holes come earlier](#202-nest-boxes-let-the-birds-that-need-woodpecker-holes-come-earlier) | Rules, then game | Medium | 2 | Open |
 | 200 | [Floods thin plants instead of removing them](#200-floods-thin-plants-instead-of-removing-them) | Script, then rules | Large | 1 | Open |
 | 193 | [Research the fishing pond and its connections](#193-research-the-fishing-pond-and-its-connections) | Research | Medium | 1 | Open |
 | 194 | [Build the campaign meadow](#194-build-the-campaign-meadow) | Data, game | Large | 1 | Open |
@@ -644,3 +645,25 @@ From the player: start tracking basic growing facts for plants, to enrich the ga
 - No game rule changes in this task. Task 199 may use the root depths
 
 **Done when** the fields validate, the level 1 plants are checked and the gaps are listed in the pull request.
+
+## 202. Nest boxes let the birds that need woodpecker holes come earlier
+
+From the player: a nest box should let birds that depend on a woodpecker's holes come earlier, not wait for the woodpecker.
+
+**What the game does now (checked in `prices.ts`, `needs.ts`, `ground.ts`)**
+- A box can be put up only once the bird is in the row or among the nearby animals. Before that it is not offered
+- Once boxed, the bird's home need is dropped (`unmetNeeds`), so it can come if its food is there. Its other needs still apply
+- So a box does not bring a bird earlier than its food: it only replaces the home, and only once the bird is close
+
+**Two options, for the player to choose**
+1. **Box from the deck**: a box can be put up for a bird in the pile whose only missing need is a home. The bird then comes with its food, as it would today, but before any woodpecker is here
+2. **Box in the row at once**: nearby birds that lack only a home arrive with a box for a small effort
+
+Recommendation: option 1, because it matches the request and keeps the nearby list unchanged.
+
+**Rules**
+- New games only, from a new `LONG_RULES`. Games from rules 24 on keep their rules and play back the same (`npm run parity`)
+- Update the design, How to play (box text) and the learning tree (box row)
+- Source: the nest box study and Connecticut page already in `lessons.ts`. No new numbers without a source
+
+**Done when** a test shows a woodpecker-dependent bird arriving before its woodpecker in new games, older games play back the same, and the browser tests pass.
