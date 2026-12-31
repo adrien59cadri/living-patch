@@ -27,7 +27,7 @@ The [review](balance-review.md) of the old world shows what to avoid: six of nin
 
 ### Playtest questions
 
-1. Can a new player find Today's patch in one tap and a returning player resume a world patch as quickly? Try finding the reef on the map and Step back in Settings at 360 px.
+1. Can a new player find the campaign in one tap and a returning player resume a world patch as quickly? Try finding the reef on the map and Step back in Settings at 360 px.
 2. Can a pond player predict the habitat after End, name what will leave and tell when they can repair a dam? Check the top bar with the box closed before tuning any rules.
 3. **Make one late decision worth weighing.** In the [Step back audit](https://github.com/adrien59cadri/living-patch/pull/181), care earned the achievement on 11 of 12 seeds and points on 10. Yet only 4 of 480 care turns after chapter four offered two affordable actions among planting, pulling, paying, dam work and nursery construction. That count includes turns after success. It cannot tell us whether players cared about either option.
 

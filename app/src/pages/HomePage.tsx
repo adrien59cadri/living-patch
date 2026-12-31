@@ -8,6 +8,7 @@ import { useLifeList } from '../hooks/useLifeList';
 import { chainOfDay } from '../lib/chainOfDay';
 import { getCommonName } from '../lib/labels';
 import { dailySeed } from '../lib/random';
+import { hasStoredCampaign } from '../lib/gameStorage';
 import { TODAY, WORLD, gamePath } from '../lib/playPaths';
 import { DAY_WORDS, resumeOf } from '../lib/resume';
 
@@ -43,6 +44,7 @@ export default function HomePage() {
   const [today] = useState(() => dailySeed(new Date()));
   const chain = useMemo(() => chainOfDay(species, symbiosis, HOME_REGION, today), [species, symbiosis, today]);
   const { long, day, isNew } = useMemo(() => resumeOf(decks, today), [decks, today]);
+  const storyStarted = hasStoredCampaign(true);
 
   // The species list used to be here, so its filters may be in a link or a bookmark
   if (params.size > 0) return <Navigate to={`/species?${params}`} replace />;
@@ -94,9 +96,10 @@ export default function HomePage() {
           <h2 id="play" className="text-xl font-bold text-stone-900">Play</h2>
           <p className="mb-4 mt-1 text-sm text-stone-600">Build a patch of land where every species finds what it needs.</p>
           {long ? <Link to={gamePath(long.mode, decks.find(d => d.id === long.id))} className={MAIN_BUTTON}>Go on: {long.place}, turn {long.turn}</Link>
-            : <Link to={TODAY} className={MAIN_BUTTON}>{isNew ? 'Play your first patch' : day === 'started' ? "Go on with today's patch" : "Play today's patch"}</Link>}
+            : (isNew || storyStarted) ? <Link to="/play/story-map" className={MAIN_BUTTON}>{storyStarted ? 'Go on with the campaign' : 'Play your first patch'}</Link>
+            : <Link to={TODAY} className={MAIN_BUTTON}>{day === 'started' ? "Go on with today's patch" : "Play today's patch"}</Link>}
           <ul className="mt-3 divide-y divide-stone-200">
-            {(long || isNew) && <Row to={TODAY} name="Today's patch">{DAY_WORDS[day]}</Row>}
+            {(long || isNew || storyStarted) && <Row to={TODAY} name="Today's patch">{DAY_WORDS[day]}</Row>}
             {!long && <Row to="/play/long" name="Long game">One place, for as long as you like</Row>}
             <Row to={WORLD} name="Archive">{decks.length} connected places on the old world map</Row>
             <Row to="/play/how" name="How to play">The rules, and what to do when things go wrong</Row>
