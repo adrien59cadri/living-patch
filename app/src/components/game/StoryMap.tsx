@@ -4,22 +4,67 @@ import { invasionInterval, levelOf } from '../../lib/level';
 import type { Level } from '../../lib/level';
 import { LONG_RULES, PATCH_PRESSURE_RULES } from '../../lib/rules';
 import type { LongGame } from '../../lib/gameStorage';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 
-export function StoryMap({ campaign, decks, games, level, done, onBegin }: { campaign: Campaign; decks: Deck[]; games: Record<string, LongGame>; level: Level; done: number; onBegin: () => void }) {
+export function StoryLevels({ campaign, hasProgress, onOpen, onRestart }: {
+  campaign: Campaign;
+  hasProgress: boolean;
+  onOpen: () => void;
+  onRestart: () => void;
+}) {
+  const [asking, setAsking] = useState(false);
+  const patchCount = new Set(campaign.steps.map(step => step.place)).size;
+  return <section aria-label="Campaign levels" className="space-y-3 rounded-xl border border-stone-200 bg-white p-4 text-sm text-stone-700">
+    <h1 className="text-xl font-bold text-stone-900">Campaign levels</h1>
+    <ol className="space-y-2">
+      <li className="rounded-lg border border-emerald-700 bg-emerald-50 p-3">
+        <button onClick={onOpen} className="w-full rounded-lg px-3 py-2 text-left font-semibold text-emerald-900 hover:bg-emerald-100">
+          Level 1: {campaign.name}
+          <span className="mt-1 block text-xs font-normal">{patchCount} {patchCount === 1 ? 'patch' : 'patches'} · Open</span>
+        </button>
+      </li>
+      <li className="rounded-lg border border-stone-200 bg-stone-50 p-3" aria-label="Level 2, locked">
+        <strong>🔒 Level 2</strong>
+        <p>Not decided yet</p>
+      </li>
+    </ol>
+    {hasProgress && (asking ? <div className="space-y-2 rounded-lg border border-red-300 bg-red-50 p-3">
+      <p role="status"><strong>Restart the campaign?</strong> This clears every story level, patch, and choice. Skirmish, daily games, the Archive, achievements, and your Life List stay.</p>
+      <div className="flex flex-wrap gap-2">
+        <button onClick={() => setAsking(false)} className="rounded-lg border border-stone-400 px-3 py-2 font-medium">Keep campaign</button>
+        <button onClick={() => { setAsking(false); onRestart(); }} className="rounded-lg bg-red-700 px-3 py-2 font-medium text-white hover:bg-red-800">Restart campaign</button>
+      </div>
+    </div> : <button onClick={() => setAsking(true)} className="rounded-lg border border-red-700 px-3 py-2 font-medium text-red-800 hover:bg-red-50">Restart campaign</button>)}
+  </section>;
+}
+
+export function StoryMap({ campaign, decks, games, level, done, onBegin, onBack, hasProgress, onRestartLevel, onRestartPatch }: {
+  campaign: Campaign;
+  decks: Deck[];
+  games: Record<string, LongGame>;
+  level: Level;
+  done: number;
+  onBegin: () => void;
+  onBack?: () => void;
+  hasProgress?: boolean;
+  onRestartLevel?: () => void;
+  onRestartPatch?: (place: string) => void;
+}) {
   const places = campaign.steps.filter((step, index) => campaign.steps.findIndex(s => s.place === step.place) === index);
   const list = useRef<HTMLOListElement>(null);
+  const [askingForPlace, setAskingForPlace] = useState<string | null>(null);
+  const [askingToRestartLevel, setAskingToRestartLevel] = useState(false);
   const mapPlaces = places.slice(0, 2).map(step => ({
     name: decks.find(d => d.id === step.place)?.name ?? step.name,
     active: campaign.steps[done]?.place === step.place,
     finished: campaign.steps.every((s, index) => s.place !== step.place || index < done),
     available: true,
   }));
-  if (mapPlaces.length < 2 && campaign.next) mapPlaces.push({ name: campaign.next.replace(/🔒\s*/g, ''), active: false, finished: false, available: false });
   const firstFinished = mapPlaces[0]?.finished;
   const secondFinished = mapPlaces[1]?.finished;
   return (
     <section aria-label="Campaign map" className="space-y-3 rounded-xl border border-stone-200 bg-white p-4">
+      {onBack && <button onClick={onBack} className="rounded-lg border border-stone-300 px-3 py-2 font-medium hover:bg-stone-50">← Campaign levels</button>}
       <h1 className="text-lg font-bold text-stone-900">{campaign.name}</h1>
       <p>{campaign.about}</p>
       <div className="relative overflow-hidden rounded-xl border border-emerald-800/20 bg-emerald-50">
@@ -69,11 +114,24 @@ export function StoryMap({ campaign, decks, games, level, done, onBegin }: { cam
             {finished ? <span> · Finished</span> : active
               ? <button onClick={onBegin} className="mt-2 block rounded-lg bg-emerald-700 px-3 py-2 font-medium text-white hover:bg-emerald-800">Begin {current.name}</button>
               : <span> · Locked until the previous patch is finished</span>}
+            {onRestartPatch && (game || finished) && (askingForPlace === step.place ? <div className="mt-3 space-y-2 rounded-lg border border-red-300 bg-red-50 p-3">
+                <p role="status"><strong>Restart {deck?.name ?? step.name}?</strong> This clears this patch and its progress. Other patches stay; later patches lock until this one is finished. Skirmish, daily games, the Archive, achievements, and your Life List stay.</p>
+                <div className="flex flex-wrap gap-2">
+                  <button onClick={() => setAskingForPlace(null)} className="rounded-lg border border-stone-400 px-3 py-2 font-medium">Keep this patch</button>
+                  <button onClick={() => { setAskingForPlace(null); onRestartPatch(step.place); }} className="rounded-lg bg-red-700 px-3 py-2 font-medium text-white hover:bg-red-800">Restart creek</button>
+                </div>
+              </div> : <button onClick={() => setAskingForPlace(step.place)} className="mt-2 block rounded-lg border border-red-700 px-3 py-2 font-medium text-red-800 hover:bg-red-50">Restart {deck?.name ?? step.name}</button>)}
           </li>;
         })}
-        {campaign.next && <li className="rounded-lg border border-stone-200 p-3"><strong>🔒 {campaign.next}</strong> · Coming later, not in this version yet</li>}
       </ol>
       {done >= campaign.steps.length && <p>{campaign.end}</p>}
+      {hasProgress && onRestartLevel && (askingToRestartLevel ? <div className="space-y-2 rounded-lg border border-red-300 bg-red-50 p-3">
+        <p role="status"><strong>Restart this level?</strong> This clears both patches and all progress on this map. Other levels, Skirmish, daily games, the Archive, achievements, and your Life List stay.</p>
+        <div className="flex flex-wrap gap-2">
+          <button onClick={() => setAskingToRestartLevel(false)} className="rounded-lg border border-stone-400 px-3 py-2 font-medium">Keep level</button>
+          <button onClick={() => { setAskingToRestartLevel(false); onRestartLevel(); }} className="rounded-lg bg-red-700 px-3 py-2 font-medium text-white hover:bg-red-800">Restart level</button>
+        </div>
+      </div> : <button onClick={() => setAskingToRestartLevel(true)} className="rounded-lg border border-red-700 px-3 py-2 font-medium text-red-800 hover:bg-red-50">Restart level</button>)}
     </section>
   );
 }

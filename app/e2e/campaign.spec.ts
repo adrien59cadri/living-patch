@@ -101,6 +101,7 @@ test('a story map keeps borrowed test patches and the trial separate', async ({ 
   }, { saved: trial, old: oldStory });
   await page.goto('/#/play');
   await page.getByRole('link', { name: /Story campaign/ }).click();
+  await page.getByRole('button', { name: /Level 1: Test campaign/ }).click();
   const map = page.getByRole('region', { name: 'Campaign map' });
   await expect(page.getByRole('status')).toContainText('The story campaign has changed');
   await expect(map.getByRole('button', { name: 'Begin First patch' })).toBeVisible();
@@ -155,6 +156,7 @@ test('the drawn stream shows each patch and its progress at phone width', async 
   });
   await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
   await page.goto('/#/play/story-map');
+  await page.getByRole('button', { name: /Level 1: The first stream/ }).click();
   const map = page.getByRole('region', { name: 'Campaign map' });
   const first = map.getByRole('button', { name: /1\. The creek/ });
   const second = map.getByRole('button', { name: /2\. Dry creek/ });
@@ -188,8 +190,9 @@ test('the first story creek opens from the map with the dry creek locked', async
   await blockExternalImages(page);
   await page.addInitScript(items => { for (const [k, v] of items) localStorage.setItem(k, v); }, setUp(false));
   await page.goto('/#/play/story-map');
+  await page.getByRole('button', { name: /Level 1: The first stream/ }).click();
   const map = page.getByRole('region', { name: 'Campaign map' });
-  await expect(map.locator('li')).toHaveCount(3);
+  await expect(map.locator('li')).toHaveCount(2);
   await expect(map).toContainText('The dry creek');
   await expect(map).toContainText('Locked until the previous patch is finished');
   await expect(map.getByRole('button', { name: 'Begin An empty bank' })).toBeVisible();
@@ -203,12 +206,99 @@ test('the first story creek opens from the map with the dry creek locked', async
   await expect(page.getByRole('heading', { name: 'An empty bank', exact: true })).toBeVisible();
 });
 
+test('story levels and scoped restarts are confirmed and stay on the campaign save', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.addInitScript(() => {
+    localStorage.setItem('living-patch-game-guide', '{"done":true}');
+    localStorage.setItem('living-patch-game-long-v1', '{"kept":"long"}');
+    localStorage.setItem('living-patch-game-v14', '{"kept":"daily"}');
+    localStorage.setItem('living-patch-game-world-v1', '{"kept":"archive"}');
+    localStorage.setItem('living-patch-game-campaign-v1', '{"kept":"trial"}');
+    localStorage.setItem('living-patch-records-v1', '{"kept":"achievements"}');
+    localStorage.setItem('living-patch-life-list', '{"kept":"sightings"}');
+    const creek = { seed: 'long-story001~empty_bank', rules: LONG_RULES, moves: [], campaignKnownAtStart: [] };
+    const dryCreek = { seed: 'long-dry1~dry_thicket', rules: LONG_RULES, moves: [], campaignKnownAtStart: [] };
+    localStorage.setItem('living-patch-game-story-campaign-v2', JSON.stringify({
+      id: 'first_stream', done: 5, isPlaying: false, chosen: [], from: 0, seconds: 12,
+      games: { story_creek: creek, story_dry_creek: dryCreek },
+    }));
+  });
+  await page.goto('/#/play/story-map');
+  const levels = page.getByRole('region', { name: 'Campaign levels' });
+  await expect(levels.getByRole('button', { name: /Level 1: The first stream/ })).toBeVisible();
+  await expect(levels.getByLabel('Level 2, locked')).toContainText('Not decided yet');
+  if (process.env.MAP_PICTURE_DIR) await page.screenshot({ path: `${process.env.MAP_PICTURE_DIR}/task-186-levels-360x740.png`, fullPage: true });
+  await levels.getByRole('button', { name: /Level 1: The first stream/ }).click();
+  const map = page.getByRole('region', { name: 'Campaign map' });
+  await expect(map.getByRole('button', { name: /Restart The creek/ })).toBeVisible();
+  await expect(map.getByRole('button', { name: /Restart The dry creek/ })).toBeVisible();
+  if (process.env.MAP_PICTURE_DIR) await page.screenshot({ path: `${process.env.MAP_PICTURE_DIR}/task-186-map-360x740.png`, fullPage: true });
+
+  const original = await page.evaluate(() => localStorage.getItem('living-patch-game-story-campaign-v2'));
+  await map.getByRole('button', { name: 'Restart The creek' }).click();
+  await expect(map.getByRole('status')).toContainText('Other patches stay');
+  if (process.env.MAP_PICTURE_DIR) await page.screenshot({ path: `${process.env.MAP_PICTURE_DIR}/task-186-restart-creek-360x740.png`, fullPage: true });
+  await map.getByRole('button', { name: 'Keep this patch' }).click();
+  expect(await page.evaluate(() => localStorage.getItem('living-patch-game-story-campaign-v2'))).toBe(original);
+  await map.getByRole('button', { name: 'Restart The creek' }).click();
+  await map.getByRole('button', { name: 'Restart creek' }).click();
+  const afterCreek = await page.evaluate(() => JSON.parse(localStorage.getItem('living-patch-game-story-campaign-v2')!));
+  expect(afterCreek.done).toBe(0);
+  expect(afterCreek.games.story_creek).toBeUndefined();
+  expect(afterCreek.games.story_dry_creek).toBeDefined();
+  await expect(map.getByRole('button', { name: /The dry creek, Locked until the previous patch is finished/ })).toBeVisible();
+
+  await map.getByRole('button', { name: '← Campaign levels' }).click();
+  const campaignOriginal = await page.evaluate(() => localStorage.getItem('living-patch-game-story-campaign-v2'));
+  await levels.getByRole('button', { name: 'Restart campaign' }).click();
+  await expect(levels.getByRole('status')).toContainText('every story level, patch, and choice');
+  await levels.getByRole('button', { name: 'Keep campaign' }).click();
+  expect(await page.evaluate(() => localStorage.getItem('living-patch-game-story-campaign-v2'))).toBe(campaignOriginal);
+  await levels.getByRole('button', { name: 'Restart campaign' }).click();
+  await levels.getByRole('button', { name: 'Restart campaign' }).click();
+  const afterCampaign = await page.evaluate(() => JSON.parse(localStorage.getItem('living-patch-game-story-campaign-v2')!));
+  expect(afterCampaign.done).toBe(0);
+  expect(afterCampaign.games).toEqual({});
+
+  await page.evaluate(() => {
+    const creek = { seed: 'long-story001~empty_bank', rules: 34, moves: [], campaignKnownAtStart: [] };
+    const dryCreek = { seed: 'long-dry1~dry_thicket', rules: 34, moves: [], campaignKnownAtStart: [] };
+    localStorage.setItem('living-patch-game-story-campaign-v2', JSON.stringify({
+      id: 'first_stream', done: 5, isPlaying: false, chosen: [], from: 0, seconds: 12,
+      games: { story_creek: creek, story_dry_creek: dryCreek },
+    }));
+  });
+  await page.reload();
+  await levels.getByRole('button', { name: /Level 1: The first stream/ }).click();
+  await page.setViewportSize({ width: 360, height: 640 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  await map.getByRole('button', { name: 'Restart level' }).click();
+  await expect(map.getByRole('status')).toContainText('clears both patches and all progress');
+  await map.getByRole('button', { name: 'Keep level' }).click();
+  await expect(map.getByRole('button', { name: 'Restart level' })).toBeVisible();
+  await map.getByRole('button', { name: 'Restart level' }).click();
+  await map.getByRole('button', { name: 'Restart level' }).click();
+  const afterLevel = await page.evaluate(() => JSON.parse(localStorage.getItem('living-patch-game-story-campaign-v2')!));
+  expect(afterLevel.done).toBe(0);
+  expect(afterLevel.games).toEqual({});
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  expect(await page.evaluate(() => [
+    localStorage.getItem('living-patch-game-long-v1'),
+    localStorage.getItem('living-patch-game-v14'),
+    localStorage.getItem('living-patch-game-world-v1'),
+    localStorage.getItem('living-patch-game-campaign-v1'),
+    localStorage.getItem('living-patch-records-v1'),
+    localStorage.getItem('living-patch-life-list'),
+  ])).toEqual(['{"kept":"long"}', '{"kept":"daily"}', '{"kept":"archive"}', '{"kept":"trial"}', '{"kept":"achievements"}', '{"kept":"sightings"}']);
+});
+
 test('story beats use the selected French language', async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem('living-patch-game-guide', '{"done":true}');
     localStorage.setItem('living-patch-preferences', JSON.stringify({ speciesLanguage: 'fr' }));
   });
   await page.goto('/#/play/story-map');
+  await page.getByRole('button', { name: /Level 1: The first stream/ }).click();
   await page.getByRole('button', { name: 'Begin Une berge dénudée' }).click();
   await expect(page.getByRole('heading', { name: 'Une berge dénudée', exact: true })).toBeVisible();
   await expect(page.getByText('Le ruisseau coule encore. Les cerfs broutent les jeunes pousses, et les plantes envahissantes prennent le reste.')).toBeVisible();

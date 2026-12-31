@@ -6,10 +6,10 @@ import { Crumbs } from '../components/game/Crumbs';
 import type { Shelf } from '../components/game/Game';
 import { archiveWorld } from './archiveWorld';
 import { MissionEnd } from '../components/game/MissionEnd';
-import { StoryMap } from '../components/game/StoryMap';
+import { StoryLevels, StoryMap } from '../components/game/StoryMap';
 import { useDataset } from '../hooks/useDataset';
 import { useUserPreferences } from '../hooks/useUserPreferences';
-import { beginStep, campaignBoard, eventsOf, finishStep, isStepDone, newCampaign, retryStep, stepOf, storyLevel, turnsIn, validStoryProgress } from '../lib/campaign';
+import { beginStep, campaignBoard, eventsOf, finishStep, isStepDone, newCampaign, restartStoryLevel, restartStoryPatch, retryStep, stepOf, storyLevel, turnsIn, validStoryProgress } from '../lib/campaign';
 import { eventEffect } from '../lib/events';
 import { blockedStoryCampaign, hasOlderStoryCampaign, hasStoredCampaign, readCampaign, readStoryCampaign, saveCampaign, saveStoryCampaign } from '../lib/gameStorage';
 import type { CampaignSave } from '../lib/gameStorage';
@@ -36,6 +36,7 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
   const [save, setSave] = useState<CampaignSave>(() => readSave(campaign.id) ?? newCampaign(campaign));
   const [isAsking, setAsking] = useState(false);
   const [error, setError] = useState(false);
+  const [showStoryMap, setShowStoryMap] = useState(false);
   // Counts tries of a mission, as the game begins again on the same board
   const [tries, setTries] = useState(0);
   // The player gives up on the mission, and still decides for the valley
@@ -58,6 +59,10 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
   const latest = () => readSave(campaign.id) ?? save;
 
   const begin = () => {
+    if (story && save.isPlaying) {
+      setShowStoryMap(false);
+      return;
+    }
     const next = beginStep(campaign, save, data, preferences.level);
     if (!next) { setError(true); return; }
     setError(false);
@@ -87,7 +92,7 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
     return <p role="alert" className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm">This saved campaign can’t be replayed. It has not been replaced.</p>;
   }
 
-  if (step && save.isPlaying) {
+  if (step && save.isPlaying && !(story && showStoryMap)) {
     if (!board || !timelineOf(board, game!.moves)) {
       return <div className="space-y-4"><p className="rounded-lg border border-stone-200 bg-white p-4">{story ? 'This campaign can’t be continued. Your saved game has been kept.' : 'This year was begun with an older version of the game, and can’t be continued. Sorry.'}</p>{!story && startOver}</div>;
     }
@@ -106,6 +111,7 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
       const now = latest();
       const line = timelineOf(board, now.games[step.place].moves)!;
       keep(finishStep(step, now, board, stateAt(line), choice));
+      if (story) setShowStoryMap(true);
     };
     const finishBeat = () => {
       const now = latest();
@@ -127,6 +133,7 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
     }
     return (
       <div className="space-y-4">
+        {story && <button onClick={() => setShowStoryMap(true)} className="rounded-lg border border-stone-300 px-3 py-2 text-sm font-medium hover:bg-stone-50">← Back to the level map</button>}
         <div>
           <p className="text-sm text-stone-600">{step.season}{!story && ` · mission ${save.done + 1} of ${campaign.steps.length}`} · {nameOfPlace(step.place)}</p>
           <h1 className="text-2xl font-bold text-stone-800"><span aria-hidden="true">{step.icon}</span> {step.name}</h1>
@@ -169,11 +176,19 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
     );
   }
 
-  if (story) return <div className="space-y-4 text-sm text-stone-700"><Crumbs />
-    {hasOlderStoryCampaign(campaign.id) && <p role="status">The story campaign has changed. Start again on the new map; your old campaign save has been kept separately.</p>}
-    <StoryMap campaign={campaign} decks={decks} games={save.games} level={storyLevel(campaign, save, preferences.level)} done={save.done} onBegin={begin} />
-    {error && <p role="alert">This patch could not be opened. Your saved game has been kept.</p>}
-  </div>;
+  if (story) {
+    const hasProgress = save.done > 0 || Object.keys(save.games).length > 0;
+    return <div className="space-y-4 text-sm text-stone-700"><Crumbs />
+      {hasOlderStoryCampaign(campaign.id) && <p role="status">The story campaign has changed. Start again on the new map; your old campaign save has been kept separately.</p>}
+      {showStoryMap ? <StoryMap campaign={campaign} decks={decks} games={save.games} level={storyLevel(campaign, save, preferences.level)} done={save.done}
+        onBegin={begin} onBack={() => setShowStoryMap(false)} hasProgress={hasProgress}
+        onRestartPatch={place => keep(restartStoryPatch(campaign, latest(), place))}
+        onRestartLevel={() => { const fresh = restartStoryLevel(campaign); writeSave(fresh); setSave(fresh); setShowStoryMap(false); }} />
+        : <StoryLevels campaign={campaign} hasProgress={hasProgress} onOpen={() => setShowStoryMap(true)}
+          onRestart={() => { writeSave(null); const fresh = newCampaign(campaign); setSave(fresh); }} />}
+      {error && <p role="alert">This patch could not be opened. Your saved game has been kept.</p>}
+    </div>;
+  }
 
   const news = step ? eventsOf(step, save.chosen) : [];
   const allMoves = Object.values(save.games).flatMap(g => g.moves);

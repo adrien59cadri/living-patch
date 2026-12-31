@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
-import { StoryMap } from './StoryMap';
+import { StoryLevels, StoryMap } from './StoryMap';
 
 describe('the story campaign map', () => {
   it('opens only the next patch and marks the first finished', () => {
@@ -26,6 +26,16 @@ describe('the story campaign map', () => {
     expect(screen.getByRole('button', { name: /Second patch, Finished, downstream restored pond/ })).toBeVisible();
   });
 
+  it('lists the first map and keeps the unnamed next level locked', () => {
+    const [campaign] = buildIndexes([basePack]).storyCampaigns;
+    const open = vi.fn();
+    render(<StoryLevels campaign={campaign} hasProgress={false} onOpen={open} onRestart={() => {}} />);
+    fireEvent.click(screen.getByRole('button', { name: /Level 1: The first stream/ }));
+    expect(open).toHaveBeenCalledOnce();
+    expect(screen.getByLabelText('Level 2, locked')).toHaveTextContent('Not decided yet');
+    expect(screen.queryByText(campaign.next!)).toBeNull();
+  });
+
   it('keeps story-only decks and campaigns out of ordinary indexes', () => {
     const [deck] = basePack.data.decks;
     const [campaign] = basePack.data.campaigns;
@@ -45,17 +55,16 @@ describe('the story campaign map', () => {
     const data = buildIndexes([basePack]);
     const story = data.storyCampaigns.find(c => c.id === 'first_stream')!;
     const view = render(<StoryMap campaign={story} decks={data.storyDecks} games={{}} level="usual" done={0} onBegin={() => {}} />);
-    expect(screen.getAllByRole('listitem')).toHaveLength(3);
+    expect(screen.getAllByRole('listitem')).toHaveLength(2);
     expect(screen.getByRole('button', { name: '2. The dry creek, Locked until the previous patch is finished, downstream dry creek' })).toBeVisible();
     expect(screen.getByRole('button', { name: 'Begin An empty bank' })).toBeVisible();
     view.rerender(<StoryMap campaign={story} decks={data.storyDecks} games={{}} level="usual" done={1} onBegin={() => {}} />);
-    expect(screen.getAllByRole('listitem')).toHaveLength(3);
+    expect(screen.getAllByRole('listitem')).toHaveLength(2);
     expect(screen.queryByText('· Finished')).toBeNull();
     expect(screen.getByRole('button', { name: 'Begin Life returns' })).toBeVisible();
     view.rerender(<StoryMap campaign={story} decks={data.storyDecks} games={{}} level="usual" done={2} onBegin={() => {}} />);
     expect(screen.getByText('· Finished')).toBeVisible();
     expect(screen.getByRole('button', { name: 'Begin The thicket' })).toBeVisible();
-    expect(screen.getByText(/Coming later, not in this version yet/)).toBeVisible();
     expect(screen.getByRole('button', { name: '2. The dry creek, Open, downstream dry creek' })).toBeVisible();
   });
 

@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { EVENT_IDS } from '../../../../pack-tools/lib/campaign-events';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
-import { MOST_WAIT, beginStep, campaignBoard, effectsOf, eventsOf, finishStep, isStepDone, newCampaign, retryStep, stepOf, storyLevel, turnsIn, waitFrom } from '../campaign';
+import { MOST_WAIT, beginStep, campaignBoard, effectsOf, eventsOf, finishStep, isStepDone, newCampaign, restartStoryLevel, restartStoryPatch, retryStep, stepOf, storyLevel, turnsIn, waitFrom } from '../campaign';
 import { campaignBlock } from '../campaignWork';
 import { goalsNow } from '../chapters';
 import { debugLogOf, shortCodeIn, shortLogOf } from '../debugLog';
@@ -71,6 +71,20 @@ describe('the first story creek', () => {
   const storyData = { ...data, decks: data.storyDecks };
   const game = { seed: 'long-story001~empty_bank', moves: [] as Move[], rules: LONG_RULES, campaignKnownAtStart: [] };
   const board = campaignBoard(story, 'story_creek', game, storyData)!;
+
+  it('restarts one patch while keeping the other and resetting dependent progress', () => {
+    const dryCreek = { ...game, seed: 'long-dry1~dry_thicket', moves: [{ type: 'end' } as Move] };
+    const completed: CampaignSave = {
+      ...newCampaign(story), done: story.steps.length, games: { story_creek: game, story_dry_creek: dryCreek },
+    };
+    const restarted = restartStoryPatch(story, completed, 'story_creek');
+    expect(restarted).toMatchObject({ done: 0, isPlaying: false, from: 0, games: { story_dry_creek: dryCreek } });
+    expect(restartStoryPatch(story, completed, 'unknown')).toBe(completed);
+  });
+
+  it('restarts the level with a fresh story-only save', () => {
+    expect(restartStoryLevel(story)).toEqual(newCampaign(story));
+  });
 
   it('starts on its own creek with the specified pressures, tools and exact beat goals', () => {
     const state = startGame(board);
