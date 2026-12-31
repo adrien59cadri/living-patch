@@ -4,9 +4,12 @@ import { readFileSync } from 'node:fs';
 import { buildIndexes } from '../src/data';
 import type { LoadedPack } from '../src/data';
 import { longGameIn } from '../src/lib/decks';
+import { couldCome } from '../src/lib/ahead';
 import { play, startGame } from '../src/lib/game';
-import { isOver } from '../src/lib/ground';
+import { isOver, nameOf } from '../src/lib/ground';
 import { seededRandom } from '../src/lib/random';
+import { formIcon, formLabel } from '../src/lib/labels';
+import { FORMS } from '../../pack-tools/lib/vocabulary';
 import { choose, end } from '../sim/audit/bot';
 import type { Move } from '../src/lib/board';
 
@@ -657,10 +660,48 @@ test('the way back to the game stays in view on the rules page', async ({ page }
 });
 
 test('what is still in the pile can be looked at from the cards', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
-  await page.goto('#/play/today');
+  const pack: LoadedPack = JSON.parse(readFileSync(new URL('../public/packs/0-base.json', import.meta.url), 'utf8'));
+  const { species, symbiosis, decks } = buildIndexes([pack]);
+  const seed = 'long-w1';
+  const board = longGameIn(decks.find(d => d.id === 'pennypack')!, species, symbiosis, seed)!;
+  const state = startGame(board);
+  const ahead = couldCome(board, state);
+  const withHelper = ahead.close.find(entry => entry.needs.some(need => need.some(id => state.row.includes(id))))!;
+  const helper = withHelper.needs.flat().find(id => state.row.includes(id))!;
+  expect(ahead.far.length).toBeGreaterThan(0);
+  await page.setViewportSize({ width: 360, height: 740 });
+  await blockExternalImages(page);
+  await page.addInitScript(({ seed, rules }) => {
+    localStorage.setItem('living-patch-game-guide', '{"done":true}');
+    localStorage.setItem('living-patch-game-place', '{"id":"pennypack"}');
+    localStorage.setItem('living-patch-game-long-v1', JSON.stringify({ pennypack: { game: { seed, rules, moves: [] } } }));
+  }, { seed, rules: board.rules });
+  await page.goto('#/play/long');
   await page.getByRole('button', { name: /What could come/ }).click();
-  await expect(page.getByRole('region', { name: 'What could come' })).toContainText('One step away');
+  const panel = page.getByRole('region', { name: 'What could come' });
+  const close = panel.getByRole('heading', { name: 'One step away' }).locator('+ ul');
+  const far = panel.getByRole('heading', { name: 'Further off' }).locator('+ ul');
+  await expect(close.getByRole('listitem')).toHaveCount(ahead.close.length);
+  await expect(far.getByRole('listitem')).toHaveCount(ahead.far.length);
+  const kinds = ahead.far.map(id => {
+    const form = board.speciesById.get(id)!.form;
+    return (FORMS as Record<string, { group: string }>)[form]?.group ?? form;
+  }).sort((a, b) => a.localeCompare(b));
+  await expect(far.getByRole('listitem')).toHaveText(kinds.map(kind => `${formIcon(kind)} ${formLabel(kind)}`));
+  await expect(panel).toContainText(`${ahead.ready} more could be added now`);
+  await expect(panel.locator('img, a')).toHaveCount(0);
+  await expect(far.getByRole('button')).toHaveCount(0);
+  for (const id of [...ahead.close.map(entry => entry.id), ...ahead.far]) {
+    await expect(panel).not.toContainText(nameOf(board, id));
+  }
+  const hint = close.getByRole('button').filter({ hasText: nameOf(board, helper) }).first();
+  await expect(hint).toContainText('add ');
+  await hint.click();
+  await expect(hint).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByText('Helps a waiting species').first()).toBeVisible();
+  await expect(page.getByText('Marked on your cards.')).toBeVisible();
+  await hint.click();
+  await expect(page.getByText('Helps a waiting species')).toHaveCount(0);
 });
 
 test('the menu shows campaign, skirmish and the archive, and keeps the way back', async ({ page }) => {
