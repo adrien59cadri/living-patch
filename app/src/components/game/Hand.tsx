@@ -89,7 +89,7 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, planAhead = f
   const [isAhead, setAhead] = useState(false);
   const [step, setStep] = useState<OneStep | null>(null);
   const ahead = planAhead ? couldCome(board, state) : null;
-  const waiting = ahead ? ahead.ready + ahead.close.length + ahead.far.plants + ahead.far.hunters + ahead.far.animals : 0;
+  const waiting = ahead ? ahead.ready + ahead.close.length + ahead.far.length : 0;
   // What was marked is forgotten once it can be added, or has left the pile
   const marked = isAhead ? ahead?.close.find(e => e.id === step?.id) : undefined;
   const opens = new Set(marked?.needs.flat());
@@ -141,7 +141,7 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, planAhead = f
           <button onClick={() => setAhead(!isAhead)} aria-expanded={isAhead} className="mb-1 py-1 text-xs font-medium text-emerald-700 underline">
             <span aria-hidden="true">{isAhead ? '▼' : '▲'} </span>What could come ({waiting})
           </button>
-          {isAhead && <AheadPanel board={board} ahead={ahead} row={state.row} shown={marked?.id ?? null} onShow={setStep} onRead={onRead} />}
+          {isAhead && <AheadPanel board={board} ahead={ahead} row={state.row} shown={marked?.id ?? null} onShow={setStep} />}
         </>
       )}
       {state.row.length === 0 && (
@@ -166,7 +166,7 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, planAhead = f
               data-opens={opens.has(id) || undefined}
               className={`flex w-[8.75rem] shrink-0 snap-start scroll-ml-4 flex-col rounded-lg border p-2 ${opens.has(id) ? 'border-emerald-600 ring-2 ring-inset ring-emerald-600' : 'border-stone-300'} ${playable ? 'bg-white' : 'bg-stone-100'}`}
             >
-              {opens.has(id) && <p className="mb-1 text-xs font-semibold leading-4 text-emerald-800">Opens {nameOf(board, marked!.id)}</p>}
+              {opens.has(id) && <p className="mb-1 text-xs font-semibold leading-4 text-emerald-800">Helps a waiting species</p>}
               <button onClick={() => onRead(id)} aria-haspopup="dialog" className="flex flex-col text-left">
                 <span className="flex items-center gap-2">
                   <Photo board={board} id={id} className={`h-10 w-10 rounded-md text-xl ${playable ? '' : 'grayscale'}`} />
