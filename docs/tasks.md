@@ -50,11 +50,8 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | Open |
-| 168 | [Balance the first campaign map](#168-balance-the-first-campaign-map) | Script, then numbers | Medium | 1 | Open |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
-| 172 | [New players start in the campaign](#172-new-players-start-in-the-campaign) | App | Small | 1 | Open |
 | 199 | [Hold the bank with a mix of deep roots](#199-hold-the-bank-with-a-mix-of-deep-roots) | Research, rules, app | Large | 1 | Open |
-| 198 | [Decide how hard a flood hits plants](#198-decide-how-hard-a-flood-hits-plants) | Research, script | Medium | 1 | Open |
 | 193 | [Research the fishing pond and its connections](#193-research-the-fishing-pond-and-its-connections) | Research | Medium | 1 | Open |
 | 194 | [Build the campaign meadow](#194-build-the-campaign-meadow) | Data, game | Large | 1 | Waits for the player |
 | 195 | [Build the campaign fishing pond](#195-build-the-campaign-fishing-pond) | Data, game | Large | 1 | Waits for the player |
@@ -568,18 +565,6 @@ Not before the campaign's first map is played and liked. List first what depends
 
 **Done when** the player has said yes to the list, and removing is split into small steps.
 
-## 168. Balance the first campaign map
-
-From the player: the campaign leads, and tools may change for it ([rules](story-campaign.md#balance-the-campaign-leads)). Skirmish is not touched here.
-
-**Measure** both patches with 48 deals each on all three difficulties, as Let them come: turns for each beat, losses, unused effort, and how often each tool is used. Compare a careful player, one who only plants, and one who skips each tool in turn. Look first at the opening of the creek: how many turns until volunteers, and what the deer eat meanwhile.
-
-**Then change** as few numbers as possible: the rates of the patch first, the price of a tool second.
-
-**Player correction:** new arrivals at End must not reset the first creek's weed-free count or either creek's quiet turns. Count weeds already present that stay, and still count spreading before a crew removes them. Keep other games replayable.
-
-**Done when** on Usual the careful player finishes at least 46 of 48 deals of each patch, planting alone finishes neither, each tool of the tree matters in at least one patch, and the numbers are in `docs/simulation-audit.md`. A list says what Skirmish could take over later.
-
 ## 171. Skirmish uses what the campaign unlocked
 
 From the player: technology is earned in the campaign. What it has not unlocked can't be used in Skirmish, even where Skirmish offers it.
@@ -590,12 +575,6 @@ From the player: technology is earned in the campaign. What it has not unlocked 
 - A locked tool says where to learn it
 
 **Done when** tests cover a new game with nothing, something and everything unlocked, older games play back the same (`npm run parity`), and the design and How to play say it.
-
-## 172. New players start in the campaign
-
-From the player: the campaign is the tutorial. Once the first map can be played, a new player starts there, not in the daily puzzle. Skirmish and the daily puzzle stay in the menu. The guide of today says that it is for Skirmish.
-
-**Done when** browser tests at 360 px cover a new player and a returning one, old links open as before, and How to play says it.
 
 ## 193. Research the fishing pond and its connections
 
@@ -626,17 +605,6 @@ After both patches and the player's connection decision, trial the proposed land
 After both new patches and their corridor, measure all four patches and the new tools on paired deals at all three difficulties. Include order of play, locked and unlocked routes, losses, beat timing and unused effort. Set targets before changing numbers; do not touch Skirmish here.
 
 **Done when** the measured results and outliers are in the simulation audit, the chosen settings meet the agreed targets, and old saves replay unchanged.
-
-## 198. Decide how hard a flood hits plants
-
-From the player: on patch 1 many plants are at risk in a flood. Is it too harsh that one flood removes a whole species, or is the lesson to plant what stands floods? A creek bank can rightly hold plants such as common milkweed, which a flood removes today.
-
-**Investigate, no game changes:**
-- What happens today: which creek plants a flood removes, and how often
-- What sources say about how such plants, milkweed first, survive or return after a flood
-- Compare: as today; a flood lowers the population and a large one comes back; only poorly placed plants are lost. Say what each needs in rules and saved games, and try it in a script with 24 deals
-
-**Done when** the findings and one recommendation are in `docs/simulation-audit.md`, and the choice is put to the player.
 
 ## 199. Hold the bank with a mix of deep roots
 
