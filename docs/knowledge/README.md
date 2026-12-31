@@ -16,6 +16,7 @@ Use it to check a scenario before building it. Checked December 2026.
 - [Restoration work](restoration-work.md) compares sourced volunteer and funded work, survey limits, costs and permissions.
 - [Mussel river](mussel-river.md) tests whether fish passage and clearer water could sustain a new generation of mussels in the lower Schuylkill.
 - [Fish passage](fish-passage.md) separates barriers, directions, species and evidence before proposing a connection.
+- [First-level meadow and fishing pond](../story-campaign.md#planned-an-upstream-meadow-and-fishing-pond) separates the invented places from meadow-management and pond evidence, and records the open corridor and fish-passage questions.
 - [Large-ranging animals](large-ranges.md) compares Pennsylvania range evidence and gaps before proposing whole-map species.
 - [New York Harbor and Long Island](new-york-harbor.md) asks how to tell a stocked oyster reef from one replacing its losses.
 - [Klamath salmon map](salmon-river.md) separates upstream passage, hatching and downstream survival.
