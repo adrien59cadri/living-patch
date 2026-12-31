@@ -124,7 +124,7 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, onWait, planA
           >
             {state.row.length === 0 && board.animalsCome ? 'Other animals' : 'Swap all'} · {SWAP_COST}
           </button>}
-          {onWait && <button onClick={onWait} disabled={losing > 0} title="Ends up to 5 turns, until something happens" className={`${ACTION_STYLE} whitespace-nowrap px-3 py-1.5 text-sm`}>Wait ⏩</button>}
+          {onWait && <button onClick={onWait} disabled={losing > 0} aria-label="Wait: end up to 5 turns, until something happens" title="Ends up to 5 turns, until something happens" className={`${ACTION_STYLE} whitespace-nowrap px-3 py-1.5 text-sm`}>Wait ⏩</button>}
           {onEnd && <button onClick={onEnd} className="whitespace-nowrap rounded-lg bg-stone-800 px-3 py-1.5 text-sm font-medium text-white hover:bg-stone-900">End turn</button>}
         </div>
       </div>
@@ -132,7 +132,7 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, onWait, planA
       {onEnd && losing > 0 && (
         <details className="text-xs text-red-800">
           <summary className="cursor-pointer py-1 font-semibold">⚠️ If you end the turn now, {losing === 1 ? '1 species goes' : `${losing} species go`}: why?</summary>
-          <p>If nothing changes, this is what the story will say:</p>
+          <p>If nothing changes, this is what the story will say. Wait stays off until nothing is about to go:</p>
           <ul aria-label="Goes next" className="max-h-28 space-y-1 overflow-y-auto pb-2">
             {losses.map(({ id, reason }) => <li key={id}><strong>{nameOf(board, id)}</strong> {reason}</li>)}
           </ul>
@@ -191,7 +191,7 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, onWait, planA
                   {shortReason(board, state, id)}
                 </span>
               </button>
-              {id === leaving && <p className="mt-1 text-xs leading-4 text-stone-600"><span aria-hidden="true">↻ </span>Makes way unless you add this turn</p>}
+              {id === leaving && <p className="mt-1 text-xs leading-4 text-stone-600"><span aria-hidden="true">↻ </span>Goes at the end of the turn unless you add it</p>}
               <CardLinks board={board} state={state} id={id} />
               <button onClick={() => onRead(id)} aria-haspopup="dialog" aria-label={`Read more about ${name}`} className="mt-auto pt-1 text-left text-xs font-medium text-emerald-700 underline">Read more</button>
               <button

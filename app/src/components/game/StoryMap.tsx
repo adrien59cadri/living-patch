@@ -43,7 +43,7 @@ export function StoryMap({ campaign, decks, games, level, done, onBegin }: { cam
           <path d="M145 110 l11 6 -10 6" fill="none" stroke="#356d78" strokeWidth="2" />
         </svg>
         {mapPlaces.map((place, index) => {
-          const status = place.finished ? 'Finished' : place.active ? 'Open' : place.available ? 'Locked until the previous patch is finished' : 'Not yet available';
+          const status = place.finished ? 'Finished' : place.active ? 'Open' : place.available ? 'Locked until the previous patch is finished' : 'Coming later';
           const landscape = index === 1 ? place.finished ? 'downstream restored pond' : 'downstream dry creek' : 'upstream creek';
           return <button key={index} type="button" onClick={() => place.active ? onBegin() : list.current?.scrollIntoView({ block: 'nearest' })}
             aria-label={`${index + 1}. ${place.name}, ${status}, ${landscape}`}
@@ -65,13 +65,13 @@ export function StoryMap({ campaign, decks, games, level, done, onBegin }: { cam
           const interval = invasionInterval(game ? levelOf(game.seed) : level, (game?.rules ?? LONG_RULES) >= PATCH_PRESSURE_RULES ? deck?.invader_every : undefined);
           return <li key={step.id} className="rounded-lg border border-stone-200 p-3">
             <strong><span aria-hidden="true">{step.icon}</span> {deck?.name ?? step.name}</strong>
-            {deck?.invader_every !== undefined && <p>Herd at the start: {herd}. After the first arrival, an invader is scheduled every {interval} turns.</p>}
+            {deck?.invader_every !== undefined && <p>{herd > 0 && `Starts with ${herd} deer. `}Once the first invasive plant has come, a new one follows every {interval} turns.</p>}
             {finished ? <span> · Finished</span> : active
               ? <button onClick={onBegin} className="mt-2 block rounded-lg bg-emerald-700 px-3 py-2 font-medium text-white hover:bg-emerald-800">Begin {current.name}</button>
               : <span> · Locked until the previous patch is finished</span>}
           </li>;
         })}
-        {campaign.next && <li className="rounded-lg border border-stone-200 p-3"><strong>🔒 {campaign.next}</strong> · Not yet available</li>}
+        {campaign.next && <li className="rounded-lg border border-stone-200 p-3"><strong>🔒 {campaign.next}</strong> · Coming later, not in this version yet</li>}
       </ol>
       {done >= campaign.steps.length && <p>{campaign.end}</p>}
     </section>
