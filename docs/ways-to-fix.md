@@ -41,6 +41,27 @@ After adding move counts to the audit, a two-deal Meadow smoke test passed. At `
 
 This is what the bot chose, not every job available or a recommendation for a person. Its no-groups policy still trains the weed crew: it only declines additional volunteer groups. The cards-only policy chose no jobs. These runs do not test proposed new help or establish which help is best.
 
+## Current jobs: sampled inventory
+
+At `30b0b05` plus this branch's inventory instrumentation, rules 34, base and France packs, `OFFERS=1 DEALS=24 npm run --silent audit:ways` took 23.6 seconds with other work running. It used the same 24 numbered deals for each of the eight policies at each place, Let them come, for 60 turns. A two-deal Meadow smoke test came first. All 24 results were present for every policy and place. Turning on inventory left the baseline results unchanged.
+
+The inventory counts whether the engine gave a job a price at least once in each **early-groups** run, before or after a chosen move. It does not require the player to afford it, and map jobs may still need learning in the UI. A job not observed may become available under another policy or state; this is **not** an exhaustive list of every possible button. The other seven policies' chosen actions are printed by the command. These old-world places are proxies for future campaign design, not places to retrofit.
+
+In all 24 runs at each Pennsylvania place below, the engine priced inviting volunteers, pulling, training a crew, culling, a yearly hunt, fencing an individual plant, a deer fence, a nursery, selecting what it raises, collecting seed and sharing nursery stock. It also priced changing the wish and looking for different species in every run. Nest boxes were priced in 24/24 runs at each place except the pond, where they appeared in 22/24. The early-groups bot actually chose two volunteer groups, one yearly hunt, one crew and one nursery in every run; it chose none of the other common jobs except pulling.
+
+| Place | Additional jobs priced at least once | Early-groups finishes / 24 | Other jobs the bot chose |
+|---|---|---:|---|
+| Lower Pennypack | Protect, dig pond, dam creek, open stream, fish ladder, corridor: each 24/24 | 23 | Pond 24 |
+| Tinicum | Open stream 24/24; protect 12/24 | 23 | None |
+| Beaver pond | Build or mend dam, open outlet, drain, corridor: each 24/24 | 22 | None |
+| Meadow | Protect, mow a third, annual mowing and corridor: each 24/24; mow all 16/24 | 24 | Mow a third 75; annual mowing 24 |
+| Backyard wood | Protect, girdle, fell, gap plan and corridor: each 24/24 | 23 | Fell 49; gap plan 24 |
+| Upper Pennypack | Protect, dig pond and corridor: each 24/24 | 24 | Pond 24 |
+| Pennypack mouth | Protect 24/24 | 21 | None |
+| Worn-out field, development | Protect, mow a third, mow all and annual mowing: each 24/24 | 22 | Mow a third 94; annual mowing 24 |
+
+These are counts of games in the availability column and total actions across games in the last column. For example, the pond's outlet can be closed after opening it, but the bot never opens it; a missing `close` observation is not evidence that closing is impossible. The no-groups policy still trains a crew. No result here shows whether an unused job would help a player.
+
 ## Starting points for a choice
 
 These are leads, not a finished place-by-place design. The sources describe different sites and do not establish game prices, outcomes, or permissions. Who would do work at the fictional Backyard wood: **not found**. Do not decide whether hunting is offered there until the player answers.
@@ -56,6 +77,23 @@ These are leads, not a finished place-by-place design. The sources describe diff
 | Pennypack mouth | Riverfront North and partners describe designers and contractors installing rock vanes and native planting at a waste-containing bank ([project](https://riverfrontnorth.org/trail-closures-at-pennypack-on-the-delaware/)). They say ordinary regrading was unsuitable there. | A major engineered bank treatment versus smaller planting work. Neither game cost nor post-work ecological outcome is established by the account; do not assume excavation is safe. |
 | Worn-out field | The field is fictional; its local workers and history are **not found**. The Trust describes planted grasses and later mowing at a different former farm, Raytharn ([Trust](https://pennypacktrust.org/about/land-protection/current-projects/)). | Seeding versus waiting for plants already present is a question, not a local treatment comparison; costs and outcomes are **not found**. |
 
+## Paper hypotheses for later campaign places
+
+The following are distinct questions to test, **not approved goals or actions**. The first-map campaign still has its own existing tools. Worker, cost, duration and ecological results are unknown where the cited source does not say them; higher effort and lasting benefits below are possible game choices, not estimates. Source IDs and grades are in the [knowledge index](knowledge/README.md).
+
+| Place proxy | Main work and a longer investment | Possible late observation | Evidence and missing model |
+|---|---|---|---|
+| Lower Pennypack | Volunteers plant banks; a designed floodplain project takes specialist work | Bank vegetation survives a later flood | Organized planting [K231] and work at other Pennypack tributaries are analogues, not results for this start. The present protection and bank goal do not measure a built floodplain. |
+| Tinicum | Observe water levels; replace water-control infrastructure after a drawdown | Tidal water reaches a restored channel | The refuge describes construction, lowered water and channel work [K115], not measured ecological recovery. Monitoring is not itself a repair; channels and construction delays are not modeled. |
+| Beaver pond | Protect plants used by beavers; mend a damaged dam | Beaver food persists while the water stays up | A 2022 abstract reports an active lodge and cut trees at a preserve pond; it does not document people repairing that dam. The sources do not establish this fictional pond's food supply or intervention costs. |
+| Meadow | Mow part at a time; maintain a rotating mowing plan | Open ground and an unmown refuge coexist | Staff rotate areas and monitor birds [K108]; state guidance discusses leaving cover [K116]. A single meadow-wide land step cannot yet represent distinct unmown parcels. |
+| Backyard wood | Cut vines in visits; protect a regenerating plot | Young trees establish in a plot with enough light | Organized vine cutting and forest-plot care [K231] are analogues, not evidence for the fictional wood. Its hunting offer still waits for the player; a plot-level experiment is missing. |
+| Upper Pennypack | Protect individual seedlings; install and inspect a larger exclosure | Browsed plants regenerate beyond deer reach | State foresters monitor plots and use fences [K234]; this does not establish a result or cost at the game patch. Individual fences and a whole-patch fence exist, but inspection and later removal do not. |
+| Pennypack mouth | Plant a terrace; commission a bank design that avoids disturbing buried waste | A planted tidal bank remains intact | The project partner describes a design for a waste-containing bank [K169], not measured recovery. Contaminated soil, engineered terraces and their cost are not represented. |
+| Worn-out field | Sow native plants; establish a persistent-cover plan | Vegetation remains while soil recovers | Raytharn is a former farm, not this fictional field [K108]. Soil recovery lacks a supported setting; do not assume planting alone causes it. |
+
+These observations must be defined as measurable goals and tested against generic care before any is selected. In particular, a goal that generic care meets without site-specific work would fail task 88's purpose. Do not assign new help types to the first campaign map until the player-facing plan and the two-type limit have been checked.
+
 ## Still to do
 
-First one late goal for each place, as in the [review](balance-review.md#2-six-of-nine-places-are-won-by-one-recipe-). Inventory each actual job and the places where it can be offered. Complete and check the worker and option evidence for every place, including what should not be offered. Compare the new options on paper and in a script over the same 24 deals per place; report outcomes and whether any one help is best in more than two places. Keep at most two new help types on the first map. Split any eventual build into independently mergeable, replay-safe steps.
+First one late goal for each place, as in the [review](balance-review.md#2-six-of-nine-places-are-won-by-one-recipe-). Complete the inventory beyond states reached by one bot and check the worker and option evidence, including what should not be offered. Define and compare the new options on paper and in a script over the same 24 deals per place; report outcomes and whether any one help is best in more than two places. Keep at most two new help types on the first map. Split any eventual build into independently mergeable, replay-safe steps.

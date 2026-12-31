@@ -10,12 +10,17 @@ import { basePack, francePack } from '../../src/test/realData';
 import { wildGameIn } from '../../src/lib/decks';
 import { play, startGame } from '../../src/lib/game';
 import { isOver } from '../../src/lib/ground';
+import { nearbyOf } from '../../src/lib/needs';
+import { RAISE_SCARCEST } from '../../src/lib/numbers';
+import { priceOf } from '../../src/lib/prices';
 import { movesFrom } from '../../src/lib/puzzle';
 import { seededRandom } from '../../src/lib/random';
+import type { Board, GameState, Move } from '../../src/lib/board';
 import { choose, end, type Policy, type Way } from './bot';
 
 const TURNS = 60;
 const deals = Number(process.env.DEALS ?? 24);
+const inventory = process.env.OFFERS === '1';
 const { species, symbiosis, decks } = buildIndexes([basePack, francePack]);
 
 const usual: Way = { volunteersFrom: 0, hunt: true, cull: 'unhunted' };
@@ -31,7 +36,24 @@ const WAYS: Record<string, { way: Way; policy?: Policy }> = {
   'any card, no care': { way: usual, policy: 'cards' },
 };
 
-function playOut(place: string, n: number, { way, policy = 'care' }: (typeof WAYS)[string]) {
+function possibleJobs(board: Board, state: GameState): Set<Move['type']> {
+  const species = [...new Set([...state.patch, ...state.row, ...nearbyOf(board, state)])];
+  const jobs: Move[] = [
+    ...board.invaders.map(i => ({ type: 'pull' as const, id: i.species.id })),
+    ...state.patch.flatMap(id => [{ type: 'fence' as const, id }, { type: 'seed' as const, id }]),
+    ...[RAISE_SCARCEST, ...state.patch].map(id => ({ type: 'raise' as const, id })),
+    ...species.map(id => ({ type: 'box' as const, id })),
+    ...(board.opens ?? []).flatMap(({ to: id }) => [{ type: 'open' as const, id }, { type: 'ladder' as const, id }]),
+    ...(board.roads ?? []).map(({ to: id }) => ({ type: 'corridor' as const, id })),
+    { type: 'shell' }, { type: 'stock' }, { type: 'survey' }, { type: 'wish' }, { type: 'swap' },
+    ...(['volunteer', 'crew', 'nursery', 'cull', 'wall', 'hunt', 'deer_fence', 'protect',
+      'pond', 'mend', 'build', 'outlet', 'close', 'dam', 'drain', 'mow_part', 'mow', 'mow_plan',
+      'girdle', 'fell', 'gap_plan', 'share', 'stepBack'] as const).map(type => ({ type })),
+  ];
+  return new Set(jobs.filter(move => priceOf(board, state, move) !== null).map(move => move.type));
+}
+
+function playOut(place: string, n: number, { way, policy = 'care' }: (typeof WAYS)[string], sampleOffers: boolean) {
   const deck = decks.find(d => d.id === place)!;
   const board = wildGameIn(deck, species, symbiosis, `long-w${n}` + (deck.on_map ? `~${deck.on_map.start}` : ''))!;
   const random = seededRandom(`${place}/${n}`);
@@ -40,11 +62,14 @@ function playOut(place: string, n: number, { way, policy = 'care' }: (typeof WAY
   const spare: number[] = [];
   const couldBuy: Record<string, number> = {};
   const chosen: Record<string, number> = {};
+  const offered = new Set<Move['type']>();
   while (state.turn < TURNS) {
     for (let move = choose(board, state, policy, random, way); move.type !== 'end'; move = choose(board, state, policy, random, way)) {
+      if (sampleOffers) for (const job of possibleJobs(board, state)) offered.add(job);
       if (move.type !== 'add') chosen[move.type] = (chosen[move.type] ?? 0) + 1;
       state = play(board, state, move);
     }
+    if (sampleOffers) for (const job of possibleJobs(board, state)) offered.add(job);
     if (state.turn >= TURNS - 15) {
       spare.push(state.effort);
       for (const type of new Set(movesFrom(board, state).map(m => m.type))) couldBuy[type] = (couldBuy[type] ?? 0) + 1;
@@ -55,7 +80,7 @@ function playOut(place: string, n: number, { way, policy = 'care' }: (typeof WAY
       state = play(board, state, { type: 'goOn' });
     }
   }
-  return { species: state.patch.length, losses: state.lost.length, chapters, spare: spare.reduce((a, b) => a + b, 0) / spare.length, couldBuy, chosen };
+  return { species: state.patch.length, losses: state.lost.length, chapters, spare: spare.reduce((a, b) => a + b, 0) / spare.length, couldBuy, chosen, offered };
 }
 
 const sorted = (list: number[]) => [...list].sort((a, b) => a - b);
@@ -64,13 +89,18 @@ const at = (list: number[], share: number) => sorted(list)[Math.round((list.leng
 const spread = (list: number[]) => `${at(list, 0.5)} (${at(list, 0.25)}–${at(list, 0.75)})`;
 
 function report(place: string) {
-  const played = Object.entries(WAYS).map(([name, way]) => ({ name, games: Array.from({ length: deals }, (_, n) => playOut(place, n + 1, way)) }));
+  const played = Object.entries(WAYS).map(([name, way], i) => ({ name, games: Array.from({ length: deals }, (_, n) => playOut(place, n + 1, way, inventory && i === 0)) }));
   const [first] = played;
   const lines = [`\n### ${place}\n`, '| Way | Species | Losses | Turn of chapters 1, 2, 3, 4 | Finished | Spare effort a turn, 45–60 | Against the first: more, same, fewer species |', '|---|---|---|---|---|---|---|'];
   for (const { name, games } of played) {
     const turn = (c: number) => { const list = games.flatMap(g => g.chapters[c] ?? []); return list.length * 2 > deals ? at(list, 0.5) : '–'; };
     const against = games.map((g, i) => Math.sign(g.species - first.games[i].species));
     lines.push(`| ${name} | ${spread(games.map(g => g.species))} | ${spread(games.map(g => g.losses))} | ${[0, 1, 2, 3].map(turn).join(', ')} | ${games.filter(g => g.chapters.length >= 4).length}/${deals} | ${spread(games.map(g => Math.round(g.spare)))} | ${name === first.name ? '' : [1, 0, -1].map(s => against.filter(a => a === s).length).join(', ')} |`);
+  }
+  if (inventory) {
+    const jobs: Partial<Record<Move['type'], number>> = {};
+    for (const game of first.games) for (const job of game.offered) jobs[job] = (jobs[job] ?? 0) + 1;
+    lines.push('', `Jobs with a price at least once in ${deals} early-groups games: ` + Object.entries(jobs).map(([type, count]) => `${type} ${count}`).join(', '));
   }
   lines.push('', `Jobs actually chosen in ${deals} games:`);
   for (const { name, games } of played) {
