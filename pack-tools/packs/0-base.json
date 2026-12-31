@@ -414,7 +414,23 @@
           "keystone_type": "mast_producer",
           "keystone_description": "Keystone mast-producing tree supporting diverse wildlife in fall/winter including birds, mammals, and arthropods. Provides critical food when other resources scarce. Also key host for numerous insect species including aphids, scale insects, and defoliating insects. Long lifespan and structural complexity support diverse forest community.",
           "familiarity": "familiar",
-          "wetland_rating": "FACU"
+          "wetland_rating": "FACU",
+          "soil": {
+            "values": ["moist"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Fagus grandifolia",
+              "url": "https://plants.ces.ncsu.edu/plants/fagus-grandifolia/",
+              "quote": "American beech prefers moist, well-drained, acid soil"
+            }
+          },
+          "shade": {
+            "values": ["sun"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Fagus grandifolia",
+              "url": "https://plants.ces.ncsu.edu/plants/fagus-grandifolia/",
+              "quote": "prefers sun but will tolerate shade"
+            }
+          }
         },
         {
           "id": "insect_beech-aphid",
@@ -694,7 +710,23 @@
             "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
             "url": "https://extension.rutgers.edu/deer-resistant-plants"
           },
-          "wetland_rating": "FACU"
+          "wetland_rating": "FACU",
+          "soil": {
+            "values": ["dry", "moist"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Tilia americana",
+              "url": "https://plants.ces.ncsu.edu/plants/tilia-americana/",
+              "quote": "medium moisture, well-drained soils in full sun to part shade ... adaptable to dry, rocky soils"
+            }
+          },
+          "shade": {
+            "values": ["sun", "part_shade"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Tilia americana",
+              "url": "https://plants.ces.ncsu.edu/plants/tilia-americana/",
+              "quote": "medium moisture, well-drained soils in full sun to part shade"
+            }
+          }
         },
         {
           "id": "mammal_meadow-vole",
@@ -751,7 +783,23 @@
           "id": "plant_american-holly",
           "functional_description": "Medium evergreen tree with glossy dark green leaves and waxy thorny margins. Produces bright red berries in fall that persist through winter — key winter food for robins, cedar waxwings, and other birds. Dioecious — only female trees produce berries. Long-lived (100+ years). Important understory evergreen in NE PA forests.",
           "familiarity": "familiar",
-          "wetland_rating": "FACU"
+          "wetland_rating": "FACU",
+          "soil": {
+            "values": ["moist"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Ilex opaca",
+              "url": "https://plants.ces.ncsu.edu/plants/ilex-opaca/",
+              "quote": "American holly grows in moist, neutral to acidic soils"
+            }
+          },
+          "shade": {
+            "values": ["sun", "part_shade"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Ilex opaca",
+              "url": "https://plants.ces.ncsu.edu/plants/ilex-opaca/",
+              "quote": "American holly grows in moist, neutral to acidic soils in full sun to partial shade"
+            }
+          }
         },
         {
           "id": "plant_bitternut-hickory",
@@ -1628,7 +1676,23 @@
           "id": "plant_american-sycamore",
           "functional_description": "The pale, peeling giant of the creek bank. Old trees become hollow and shelter owls, wood ducks, swifts and bats, and its seed balls feed small birds in winter.",
           "familiarity": "familiar",
-          "wetland_rating": "FACW"
+          "wetland_rating": "FACW",
+          "soil": {
+            "values": ["moist"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Platanus occidentalis",
+              "url": "https://plants.ces.ncsu.edu/plants/platanus-occidentalis/",
+              "quote": "It prefers full sun and moist soils with good drainage"
+            }
+          },
+          "shade": {
+            "values": ["sun"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Platanus occidentalis",
+              "url": "https://plants.ces.ncsu.edu/plants/platanus-occidentalis/",
+              "quote": "It prefers full sun and moist soils with good drainage"
+            }
+          }
         },
         {
           "id": "plant_black-walnut",
@@ -1803,7 +1867,23 @@
         },
         {
           "id": "plant_american-hornbeam",
-          "wetland_rating": "FAC"
+          "wetland_rating": "FAC",
+          "soil": {
+            "values": ["moist"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Carpinus caroliniana",
+              "url": "https://plants.ces.ncsu.edu/plants/carpinus-caroliniana/",
+              "quote": "found naturally in areas with moist soil, including streambanks"
+            }
+          },
+          "shade": {
+            "values": ["shade"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Carpinus caroliniana",
+              "url": "https://plants.ces.ncsu.edu/plants/carpinus-caroliniana/",
+              "quote": "American hornbeam does well in heavy shade"
+            }
+          }
         },
         {
           "id": "plant_cutleaf-coneflower",
