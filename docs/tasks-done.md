@@ -2,6 +2,8 @@
 
 Newest first, each with its pull request. Open ones are in [tasks](tasks.md). Numbers are not used again. `npm run task -- done` adds a line.
 
+- 182 Copilot Cloud ([#402](https://github.com/adrien59cadri/living-patch/pull/402))
+- 181 Copilot Cloud ([#402](https://github.com/adrien59cadri/living-patch/pull/402))
 - 184 Copilot Cloud ([#405](https://github.com/adrien59cadri/living-patch/pull/405))
 - 180 Copilot Cloud ([#395](https://github.com/adrien59cadri/living-patch/pull/395))
 - 179 Copilot Cloud ([#395](https://github.com/adrien59cadri/living-patch/pull/395))
