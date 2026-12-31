@@ -53,7 +53,7 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
 | 199 | [Hold the bank with a mix of deep roots](#199-hold-the-bank-with-a-mix-of-deep-roots) | Research, rules, app | Large | 1 | Open |
 | 201 | [Record soil, shade and root depth for level 1 plants](#201-record-soil-shade-and-root-depth-for-level-1-plants) | Research, data | Medium | 1 | Open |
-| 202 | [Nest boxes let the birds that need woodpecker holes come earlier](#202-nest-boxes-let-the-birds-that-need-woodpecker-holes-come-earlier) | Rules, then game | Medium | 2 | Open |
+| 202 | [Nest boxes let the birds that need woodpecker holes come earlier](#202-nest-boxes-let-the-birds-that-need-woodpecker-holes-come-earlier) | Rules, then game | Medium | 2 | Proposed |
 | 200 | [Floods thin plants instead of removing them](#200-floods-thin-plants-instead-of-removing-them) | Script, then rules | Large | 1 | Open |
 | 193 | [Research the fishing pond and its connections](#193-research-the-fishing-pond-and-its-connections) | Research | Medium | 1 | Open |
 | 194 | [Build the campaign meadow](#194-build-the-campaign-meadow) | Data, game | Large | 1 | Open |
@@ -655,11 +655,9 @@ From the player: a nest box should let birds that depend on a woodpecker's holes
 - Once boxed, the bird's home need is dropped (`unmetNeeds`), so it can come if its food is there. Its other needs still apply
 - So a box does not bring a bird earlier than its food: it only replaces the home, and only once the bird is close
 
-**Two options, for the player to choose**
-1. **Box from the deck**: a box can be put up for a bird in the pile whose only missing need is a home. The bird then comes with its food, as it would today, but before any woodpecker is here
-2. **Box in the row at once**: nearby birds that lack only a home arrive with a box for a small effort
-
-Recommendation: option 1, because it matches the request and keeps the nearby list unchanged.
+**Proposal (not built)**
+- A box can be put up for a bird in the pile whose only missing need is a home. The bird then comes with its food, as it would today, but before any woodpecker is here
+- Nearby birds, the first four in the pile, are unchanged
 
 **Rules**
 - New games only, from a new `LONG_RULES`. Games from rules 24 on keep their rules and play back the same (`npm run parity`)
