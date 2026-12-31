@@ -75,7 +75,7 @@ function Details({ entry, board, state, learned, moves, opens }: { entry: Entry;
 export function ChapterTree({ board, state, actions, learned = [] }: Props) {
   const moves = board && state ? SHOWN.flatMap(id => candidates(board, state, id)) : [];
   const patchActions = board && state
-    ? actionsNow(board, state, SHOWN.filter(id => fitsLand(board, state, id)), moves, learned)
+    ? actionsNow(board, state, SHOWN.filter(id => (!board.campaignTools || board.campaignTools.available.some(tool => tool === id)) && fitsLand(board, state, id)), moves, learned)
     : undefined;
   const actionEntries = actions ?? patchActions ?? SHOWN.map(id => {
     const action = ACTIONS[id];

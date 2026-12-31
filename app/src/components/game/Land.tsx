@@ -463,7 +463,7 @@ function otherPlaceTiles(board: Board, state: GameState, tiles: Tile[], isConnec
 function waterWorkTiles(board: Board, state: GameState, tiles: Tile[], builders: number) {
   const damPrice = priceOf(board, state, { type: 'dam' });
   const until = state.long?.damUntil;
-  if (board.wetLife && profiles[board.setting.id].stream && (until !== undefined || damPrice !== null || builders > 0 || state.long?.chapter === 1)) {
+  if ((!board.campaignTools || board.campaignTools.available.some(tool => tool === ('dam' as ActionId))) && board.wetLife && profiles[board.setting.id].stream && (until !== undefined || damPrice !== null || builders > 0 || state.long?.chapter === 1)) {
     const dry = state.patch.filter(id => likesDryGround(board.speciesById.get(id)!)).length;
     const lose = dry > 0 ? `${dry} plant${dry === 1 ? '' : 's'} of dry ground ${until === undefined ? 'would have' : dry === 1 ? 'has' : 'have'} less room` : 'Life of wet ground feels at home';
     tiles.push({
@@ -480,7 +480,7 @@ function waterWorkTiles(board: Board, state: GameState, tiles: Tile[], builders:
     });
   }
   const pondAvailable = priceOf(board, state, { type: 'pond' }) !== null;
-  if (pondAvailable || (state.long?.chapter === 1 && board.pondLife?.length && !profiles[board.setting.id].tide)) {
+  if ((!board.campaignTools || board.campaignTools.available.some(tool => tool === ('pond' as ActionId))) && (pondAvailable || (state.long?.chapter === 1 && board.pondLife?.length && !profiles[board.setting.id].tide))) {
     // First in the row once there is enough saved for it
     tiles[canDo(board, state, { type: 'pond' }) ? 'unshift' : 'push']({
       key: 'pond',
@@ -558,7 +558,9 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
   const found = tilesFor(board, state, isConnected, world).filter(tile => !only || only.includes(tile.key));
   // What does harm now comes first, or it could be out of sight. The order then holds for the turn: a tile that
   // moved once dealt with would drag the row sideways after it, since the row snaps to its tiles
-  const byHarm = [...found].sort((a, b) => Number(!!b.urgent) - Number(!!a.urgent)).map(tile => tile.key);
+  const byHarm = [...found].sort((a, b) => board.campaignTools && (a.key === 'volunteers' || b.key === 'volunteers')
+    ? Number(b.key === 'volunteers') - Number(a.key === 'volunteers')
+    : Number(!!b.urgent) - Number(!!a.urgent)).map(tile => tile.key);
   const [kept, setKept] = useState({ board, turn: state.turn, keys: byHarm });
   const isStale = kept.board !== board || kept.turn !== state.turn;
   // What turns up during the turn goes to the end
@@ -579,7 +581,7 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
         const impact = leaving > 0 ? `${leaving} animal${leaving === 1 ? '' : 's'} would leave with ${takes.length === 1 ? 'it' : 'them'}` : null;
         const profile = key === 'growth' || key === 'light';
         const look = `${single ? '' : (profile ? 'w-[13rem]' : 'w-[10.25rem]') + ' shrink-0 snap-start scroll-ml-4 sm:w-auto sm:flex-1'} flex flex-col rounded-lg border px-2 py-1.5 text-left text-xs leading-4 ${urgent ? 'border-red-300 bg-red-50 text-red-900' : 'border-stone-200 bg-white text-stone-700'}`;
-        const local = actionsNow(board, state, about.filter(id => !isForAll(id)), actions.map(a => a.move), learned);
+        const local = actionsNow(board, state, about.filter(id => !isForAll(id) && (!board.campaignTools || board.campaignTools.available.some(tool => tool === id))), actions.map(a => a.move), learned);
         const words = (
           <>
             <span className="flex items-start justify-between gap-1">

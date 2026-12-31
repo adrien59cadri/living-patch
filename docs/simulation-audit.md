@@ -41,7 +41,33 @@ The timed model changed finish status in 4/24 exact field pairs: three finished 
 
 For a reproducible exact field pair, use `long-w1~fallow`, rules 31, Long, care, 60 turns: without soil its chapters completed on turns 20, 45, 48 and 53; timed soil completed them on 21, 46, 49 and 54. The Meadow seed `long-w1` completed turns 23, 49 and 59, with chapter four unfinished at turn 60. Model-only room and weed updates are not encoded in replay moves, so no replay code reproduces the experimental continuation.
 
-**Follow-up tasks to scope separately, not shipped here:** choose and validate field-specific capacity and weed-pressure parameters; implement the soil state only for the worn field behind a new rules version with saved-game replay checks; and separately design/test any cover-crop action and its player-facing presentation. The trial does not justify applying soil to other human-altered places.
+**Follow-up work:** task 182 tests field-specific capacity and weed-pressure choices below. No setting was selected. Any soil implementation still needs a separate rules version and saved-game replay checks; a cover-crop action and its presentation are a separate design decision. The trial does not justify applying soil to other human-altered places.
+
+## Field soil settings trial (task 182, December 2026)
+
+**Finding:** no setting is supported yet. The less restrictive recovery proxy remains harder than Meadow by overall finishes, but paired outcomes do not show that recovery reliably causes that difference. Lower capacity settings did not consistently reduce outcomes, and changing the extra weed-cover step had no effect on the measured results. This records a blocker rather than selecting parameters.
+
+At commit `f2ffd71`, `DEALS=24 COMMIT=f2ffd71 npx tsx app/sim/audit/soil.ts` ran for 7.0 seconds on rules 32, base pack only, Long mode, the care bot and a 60-turn limit. The 24 field seeds (`long-w1~fallow`–`long-w24~fallow`) are paired exactly across settings and against the no-soil field. Meadow uses the same numbered seeds but different decks and generated starting boards. All 24 results were present for every condition.
+
+| Condition | Capacity ceilings (worn / mending / alive) | Extra weed cover per End while worn | Finished chapter 4 | Chapter 4 median (range) | Chapters / 96 | Mean losses | Mean max weed cover |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Field, no soil | — | 0 | 11/24 | 54 (52–55) | 79 | 5.9 | 3.0 |
+| Timed recovery | 4 / 8 / 12 | 1 | 13/24 | 54 (45–56) | 83 | 5.9 | 3.0 |
+| Persistent-cover, standard | 4 / 8 / 12 | 1 | 12/24 | 54 (43–56) | 81 | 5.8 | 3.0 |
+| Persistent-cover, no extra weeds | 4 / 8 / 12 | 0 | 12/24 | 54 (43–56) | 81 | 5.8 | 3.0 |
+| Persistent-cover, double weed pressure | 4 / 8 / 12 | 2 | 12/24 | 54 (43–56) | 81 | 5.8 | 3.0 |
+| Persistent-cover, lower capacity | 2 / 6 / 12 | 1 | 11/24 | 54 (46–56) | 80 | 5.2 | 3.0 |
+| Persistent-cover, moderate capacity | 3 / 7 / 12 | 1 | 14/24 | 53 (46–56) | 84 | 5.1 | 3.0 |
+| Persistent-cover, lower capacity and double pressure | 2 / 6 / 12 | 2 | 11/24 | 54 (46–56) | 80 | 5.2 | 3.0 |
+| Meadow | — | — | 15/24 | 53 (42–56) | 84 | 3.7 | 2.7 |
+
+The persistent-cover model advances from worn to mending after four native plant kinds have each stayed for four turns, then to alive after seven do. It reached alive on all 24 deals, at median turn 11. The timed model advances at turns 12 and 24 and reached alive on all 24. These thresholds, capacities and weed-pressure increments are trial choices, not sourced measurements or ecological rates. Room ceilings are also clamped to each species' ordinary field capacity.
+
+Compared with the exact no-soil field pairs, standard persistent-cover changed finish status on 3/24 deals (two finishes only with the model, one only without) and improved chapters on two pairs versus one regression. The lower-capacity model changed finish status on 2/24 (one each way), with two chapter improvements and one regression. Moderate capacity changed status on 5/24 (four model-only finishes, one baseline-only) and improved chapters on four pairs versus one regression, so it made this bot's field outcomes easier, not harder. Its 14/24 finishes and median of 53 also approach Meadow's 15/24 and 53. Compared with standard cover, the lower-capacity setting changed measured outcomes on 17/24 pairs but changed finish status on only one; moderate capacity changed outcomes on 10/24, with three chapter improvements and one regression. The combined lower-capacity/double-pressure condition matched lower capacity alone. These capacity effects were not monotonic. The largest chapter regression was one chapter at `long-w15~fallow`; the largest added loss count was +7 at `long-w9~fallow` for lower capacity and `long-w12~fallow` for timed recovery.
+
+All persistent-cover settings had 5 field-only versus Meadow finishes; Meadow-only finishes ranged from 7 to 9 (8 for standard). The field had more completed chapters on 6 paired seed numbers, while Meadow had more on 8–10. These are only numbered-seed comparisons, not identical deals. The sample, one policy and differing decks/boards do not establish a reliable difficulty ordering. In particular, the zero- and double-extra-cover settings had no changed measured outcomes against standard cover across all 24 field pairs; mean maximum weed cover was 3 in every field condition. This proxy therefore did not distinguish the tested weed-pressure choices under this bot.
+
+For reproduction, on `long-w1~fallow` with rules 32, Long, care and 60 turns, the no-soil field completed chapters on turns 20, 45, 48 and 53; standard persistent-cover completed them on 21, 46, 49 and 54. Meadow's numbered seed `long-w1` completed chapters on 23, 49 and 59, leaving chapter four unfinished. This experiment does not test player experience, a soil bar, a cover crop or real recovery time; model-only updates are not encoded in replay moves. No shipped game rules or packs changed.
 
 ## Dry creek trial (task 160, December 2026)
 
