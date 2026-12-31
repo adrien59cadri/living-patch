@@ -23,6 +23,56 @@ const blockExternalImages = (page: import('@playwright/test').Page) => page.rout
     ? route.fulfill({ contentType: 'image/png', body: 'unavailable' }) : route.continue();
 });
 
+const resumeStory = async (page: import('@playwright/test').Page) => {
+  await page.getByRole('region', { name: 'Campaign levels' }).getByRole('button', { name: /Level 1:/ }).click();
+  await page.getByRole('region', { name: 'Campaign map' }).getByRole('button', { name: /^Begin / }).click();
+};
+
+test('campaign levels form an accessible route through each state on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await blockExternalImages(page);
+  await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
+  await page.goto('/#/play');
+  await page.getByRole('link', { name: /Story campaign/ }).click();
+  const levels = page.getByRole('region', { name: 'Campaign levels' });
+  const stations = levels.getByRole('listitem');
+  const first = levels.getByRole('button', { name: /Level 1:/ });
+  await expect(stations).toHaveCount(2);
+  await expect(first).toHaveAccessibleName('Level 1: The first stream 2 patches · Open');
+  await expect(stations.nth(1)).toContainText('Level 2');
+  await expect(stations.nth(1)).toContainText('Locked');
+  await expect(stations.nth(1).getByRole('button')).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  if (process.env.MAP_PICTURE_DIR) await page.screenshot({ path: `${process.env.MAP_PICTURE_DIR}/task-188-open-360x740.png`, fullPage: true });
+
+  await first.click();
+  await expect(page.getByRole('region', { name: 'Campaign map' })).toBeVisible();
+  await page.getByRole('button', { name: 'Begin An empty bank' }).click();
+  await page.reload();
+  await expect(first).toHaveAccessibleName('Level 1: The first stream 2 patches · In progress');
+  await first.click();
+  await page.getByRole('button', { name: 'Begin An empty bank' }).click();
+  await expect(page.getByRole('heading', { name: 'An empty bank', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: '← Back to the level map' }).click();
+  await page.getByRole('button', { name: '← Campaign levels' }).click();
+  await expect(first).toContainText('In progress');
+
+  const creek = { seed: 'long-story001~empty_bank', rules: 34, moves: [], campaignKnownAtStart: [] };
+  const dryCreek = { seed: 'long-dry1~dry_thicket', rules: 34, moves: [], campaignKnownAtStart: [] };
+  await page.evaluate(save => localStorage.setItem('living-patch-game-story-campaign-v2', JSON.stringify(save)), {
+    id: 'first_stream', done: 5, isPlaying: false, chosen: [], from: 0, seconds: 12,
+    games: { story_creek: creek, story_dry_creek: dryCreek },
+  });
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.reload();
+  await expect(first).toHaveAccessibleName('Level 1: The first stream 2 patches · Done');
+  await expect(stations.nth(1)).toContainText('Locked');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  if (process.env.MAP_PICTURE_DIR) await page.screenshot({ path: `${process.env.MAP_PICTURE_DIR}/task-188-done-360x640.png`, fullPage: true });
+  await first.click();
+  await expect(page.getByRole('region', { name: 'Campaign map' })).toBeVisible();
+});
+
 test('the campaign is available from the menu without Settings', async ({ page }) => {
   await page.addInitScript(items => { for (const [k, v] of items) if (!localStorage.getItem(k)) localStorage.setItem(k, v); }, setUp(false));
   await page.goto('/#/play');
@@ -112,6 +162,7 @@ test('a story map keeps borrowed test patches and the trial separate', async ({ 
   await map.getByRole('button', { name: 'Begin First patch' }).click();
   await expect(page.getByRole('heading', { name: 'First patch' })).toBeVisible();
   await page.reload();
+  await resumeStory(page);
   await expect(page.getByRole('heading', { name: 'First patch' })).toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem('living-patch-game-campaign-v1'))).toBe(trial);
   expect(await page.evaluate(() => localStorage.getItem('living-patch-game-story-campaign-v1'))).toBe(oldStory);
@@ -208,6 +259,7 @@ test('the first story creek opens from the map with the dry creek locked', async
   await expect(page.getByText('3 kinds of plants that hold the bank')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   await page.reload();
+  await resumeStory(page);
   await expect(page.getByRole('heading', { name: 'An empty bank', exact: true })).toBeVisible();
 });
 
@@ -233,7 +285,7 @@ test('story levels and scoped restarts are confirmed and stay on the campaign sa
   await page.goto('/#/play/story-map');
   const levels = page.getByRole('region', { name: 'Campaign levels' });
   await expect(levels.getByRole('button', { name: /Level 1: The first stream/ })).toBeVisible();
-  await expect(levels.getByLabel('Level 2, locked')).toContainText('Not decided yet');
+  await expect(levels.getByRole('listitem').nth(1)).toContainText('Locked · Not decided yet');
   if (process.env.MAP_PICTURE_DIR) await page.screenshot({ path: `${process.env.MAP_PICTURE_DIR}/task-186-levels-360x740.png`, fullPage: true });
   await levels.getByRole('button', { name: /Level 1: The first stream/ }).click();
   const map = page.getByRole('region', { name: 'Campaign map' });
@@ -344,6 +396,7 @@ test('the dry creek opens, warns about flooding and completes the first map on a
     if (!localStorage.getItem('living-patch-game-story-campaign-v2')) localStorage.setItem('living-patch-game-story-campaign-v2', JSON.stringify(saved));
   }, save(0, 2, 0));
   await page.goto('/#/play/story-map');
+  await resumeStory(page);
   await expect(page.getByRole('heading', { name: 'The thicket', exact: true })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Choose one' }).getByRole('button', { name: /^Wait:/ })).toHaveCount(0);
   await expect(page.getByRole('region', { name: 'Dry creek stages' })).toContainText('0 of 3 thirds open');
@@ -357,20 +410,24 @@ test('the dry creek opens, warns about flooding and completes the first map on a
 
   await page.evaluate(saved => localStorage.setItem('living-patch-game-story-campaign-v2', JSON.stringify(saved)), save(breaks[0], 2, 0));
   await page.reload();
+  await resumeStory(page);
   await page.getByRole('button', { name: 'Continue to Young trees' }).click();
   await expect(page.getByRole('heading', { name: 'Young trees', exact: true })).toBeVisible();
   await page.evaluate(saved => localStorage.setItem('living-patch-game-story-campaign-v2', JSON.stringify(saved)), save(breaks[1], 3, breaks[0] + 1));
   await page.reload();
+  await resumeStory(page);
   await page.getByRole('button', { name: 'Continue to The builders' }).click();
   await expect(page.getByRole('heading', { name: 'The builders', exact: true })).toBeVisible();
   await page.evaluate(saved => localStorage.setItem('living-patch-game-story-campaign-v2', JSON.stringify(saved)), save(warning, 4, breaks[1] + 1));
   await page.reload();
+  await resumeStory(page);
   await expect(page.getByRole('region', { name: 'Dry creek stages' })).toContainText('may die standing, leaving nesting holes');
   await page.setViewportSize({ width: 360, height: 640 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   if (process.env.DRY_CREEK_PICTURE) await page.screenshot({ path: '/tmp/dry-creek-warning-360x640.png', fullPage: true });
   await page.evaluate(saved => localStorage.setItem('living-patch-game-story-campaign-v2', JSON.stringify(saved)), save(line.moves.length, 4, breaks[1] + 1));
   await page.reload();
+  await resumeStory(page);
   const end = page.getByRole('region', { name: 'End of the mission' });
   await expect(end.getByRole('button', { name: 'Back to the map' })).toBeVisible();
   await end.getByRole('button', { name: 'Back to the map' }).click();
@@ -495,6 +552,7 @@ test('a story mission summarizes the whole creek after its second beat', async (
     if (!localStorage.getItem('living-patch-game-story-campaign-v2')) localStorage.setItem('living-patch-game-story-campaign-v2', JSON.stringify(saved));
   }, save(firstBeat!.moves, 0, 0));
   await page.goto('/#/play/story-map');
+  await resumeStory(page);
   await expect(page.getByRole('region', { name: 'Beat complete' })).toContainText('The bank is green again.');
   await expect(page.getByRole('region', { name: 'End of the mission' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Continue to Life returns' }).click();
@@ -502,6 +560,7 @@ test('a story mission summarizes the whole creek after its second beat', async (
   await page.evaluate(saved => localStorage.setItem('living-patch-game-story-campaign-v2', JSON.stringify(saved)),
     save(line.moves, 1, firstBeat!.moves.length + 1));
   await page.reload();
+  await resumeStory(page);
   const end = page.getByRole('region', { name: 'End of the mission' });
   await expect(end.getByRole('heading', { name: /Mission complete/ })).toBeFocused();
   await expect(end.getByRole('heading', { name: 'The web you built' })).toBeVisible();

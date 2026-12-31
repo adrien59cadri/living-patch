@@ -6,26 +6,32 @@ import { LONG_RULES, PATCH_PRESSURE_RULES } from '../../lib/rules';
 import type { LongGame } from '../../lib/gameStorage';
 import { useRef, useState } from 'react';
 
-export function StoryLevels({ campaign, hasProgress, onOpen, onRestart }: {
+export function StoryLevels({ campaign, hasProgress, done, onOpen, onRestart }: {
   campaign: Campaign;
   hasProgress: boolean;
+  done: number;
   onOpen: () => void;
   onRestart: () => void;
 }) {
   const [asking, setAsking] = useState(false);
   const patchCount = new Set(campaign.steps.map(step => step.place)).size;
+  const status = done >= campaign.steps.length ? 'Done' : hasProgress ? 'In progress' : 'Open';
   return <section aria-label="Campaign levels" className="space-y-3 rounded-xl border border-stone-200 bg-white p-4 text-sm text-stone-700">
     <h1 className="text-xl font-bold text-stone-900">Campaign levels</h1>
-    <ol className="space-y-2">
-      <li className="rounded-lg border border-emerald-700 bg-emerald-50 p-3">
-        <button onClick={onOpen} className="w-full rounded-lg px-3 py-2 text-left font-semibold text-emerald-900 hover:bg-emerald-100">
-          Level 1: {campaign.name}
-          <span className="mt-1 block text-xs font-normal">{patchCount} {patchCount === 1 ? 'patch' : 'patches'} · Open</span>
+    <ol className="relative space-y-4 before:absolute before:bottom-8 before:left-3 before:top-8 before:w-1 before:bg-emerald-700">
+      <li className="relative pl-9">
+        <span aria-hidden="true" className="absolute left-1 top-6 h-5 w-5 rounded-full border-4 border-emerald-700 bg-white" />
+        <button onClick={onOpen} className="w-full rounded-lg border border-emerald-700 bg-emerald-50 p-3 text-left font-semibold text-emerald-900 hover:bg-emerald-100">
+          Level 1: {campaign.name}{' '}
+          <span className="mt-1 block text-xs font-normal">{patchCount} {patchCount === 1 ? 'patch' : 'patches'} · {status}</span>
         </button>
       </li>
-      <li className="rounded-lg border border-stone-200 bg-stone-50 p-3" aria-label="Level 2, locked">
-        <strong>🔒 Level 2</strong>
-        <p>Not decided yet</p>
+      <li className="relative pl-9">
+        <span aria-hidden="true" className="absolute left-1 top-6 h-5 w-5 rounded-full border-4 border-emerald-700 bg-stone-200" />
+        <div className="rounded-lg border border-stone-300 bg-stone-50 p-3">
+          <strong>Level 2</strong>
+          <p>Locked · Not decided yet</p>
+        </div>
       </li>
     </ol>
     {hasProgress && (asking ? <div className="space-y-2 rounded-lg border border-red-300 bg-red-50 p-3">

@@ -39,7 +39,12 @@ test('both beats show their goals and only the work offered here at phone width'
     localStorage.setItem('living-patch-game-guide', '{"done":true}');
     if (!localStorage.getItem('living-patch-game-story-campaign-v2')) localStorage.setItem('living-patch-game-story-campaign-v2', JSON.stringify(saved));
   }, { ...newCampaign(campaign), isPlaying: true, games: { story_creek: { seed, rules: LONG_RULES, campaignKnownAtStart: [], moves: firstBeat.slice(0, lossAt) } } });
+  const resume = async () => {
+    await page.getByRole('button', { name: /Level 1: The first stream/ }).click();
+    await page.getByRole('region', { name: 'Campaign map' }).getByRole('button', { name: /^Begin / }).click();
+  };
   await page.goto('/#/play/story-map');
+  await resume();
   const warning = page.getByRole('region', { name: 'Choose one' }).locator('details').filter({ hasText: 'If you end the turn now' });
   await warning.locator('summary').click();
   await expect(warning.locator('p')).toHaveText('If nothing changes, this is what the story will say:');
@@ -53,6 +58,7 @@ test('both beats show their goals and only the work offered here at phone width'
         localStorage.setItem(key, JSON.stringify(save));
       }, firstBeat);
       await page.reload();
+      await resume();
       await page.getByRole('button', { name: 'Continue to Life returns' }).click();
       await page.setViewportSize({ width: 360, height: 640 });
     }
@@ -81,6 +87,7 @@ test('both beats show their goals and only the work offered here at phone width'
     localStorage.setItem('living-patch-game-story-campaign-v2', JSON.stringify(saved));
   }, { ...newCampaign(campaign), isPlaying: true, games: { story_creek: { seed, rules: 32, campaignKnownAtStart: [], moves: oldMoves } } });
   await page.reload();
+  await resume();
   await expect(page.getByRole('button', { name: 'End turn' })).toBeVisible();
   await expect(page.getByRole('button', { name: /^Wait:/ })).toHaveCount(0);
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('living-patch-game-story-campaign-v2')!).games.story_creek.moves)).toEqual(oldMoves);
