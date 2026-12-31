@@ -1,8 +1,4 @@
 import type { Campaign, Deck } from '../../types';
-import { STARTING_HERD, MOST_DEER } from '../../lib/herd';
-import { invasionInterval, levelOf } from '../../lib/level';
-import type { Level } from '../../lib/level';
-import { LONG_RULES, PATCH_PRESSURE_RULES } from '../../lib/rules';
 import type { LongGame } from '../../lib/gameStorage';
 import { useRef, useState } from 'react';
 
@@ -16,6 +12,7 @@ export function StoryLevels({ campaign, hasProgress, done, onOpen, onRestart }: 
   const [asking, setAsking] = useState(false);
   const patchCount = new Set(campaign.steps.map(step => step.place)).size;
   const status = done >= campaign.steps.length ? 'Done' : hasProgress ? 'In progress' : 'Open';
+  const statusIcon = status === 'Done' ? '✓' : status === 'In progress' ? '◐' : '○';
   return <section aria-label="Campaign levels" className="space-y-3 rounded-xl border border-stone-200 bg-white p-4 text-sm text-stone-700">
     <h1 className="text-xl font-bold text-stone-900">Campaign levels</h1>
     <ol className="relative space-y-4 before:absolute before:bottom-8 before:left-3 before:top-8 before:w-1 before:bg-emerald-700">
@@ -23,14 +20,14 @@ export function StoryLevels({ campaign, hasProgress, done, onOpen, onRestart }: 
         <span aria-hidden="true" className="absolute left-1 top-6 h-5 w-5 rounded-full border-4 border-emerald-700 bg-white" />
         <button onClick={onOpen} className="w-full rounded-lg border border-emerald-700 bg-emerald-50 p-3 text-left font-semibold text-emerald-900 hover:bg-emerald-100">
           Level 1: {campaign.name}{' '}
-          <span className="mt-1 block text-xs font-normal">{patchCount} {patchCount === 1 ? 'patch' : 'patches'} · {status}</span>
+          <span className="mt-1 block text-xs font-normal"><span aria-hidden="true">{statusIcon}</span> {patchCount} {patchCount === 1 ? 'patch' : 'patches'} · {status}</span>
         </button>
       </li>
       <li className="relative pl-9">
         <span aria-hidden="true" className="absolute left-1 top-6 h-5 w-5 rounded-full border-4 border-emerald-700 bg-stone-200" />
         <div className="rounded-lg border border-stone-300 bg-stone-50 p-3">
-          <strong>Level 2</strong>
-          <p>Locked · Not decided yet</p>
+          <strong>Level 2 <span aria-hidden="true">🔒</span><span className="sr-only">Locked</span></strong>
+          <p>Not decided yet</p>
         </div>
       </li>
     </ol>
@@ -44,11 +41,10 @@ export function StoryLevels({ campaign, hasProgress, done, onOpen, onRestart }: 
   </section>;
 }
 
-export function StoryMap({ campaign, decks, games, level, done, onBegin, onBack, hasProgress, onRestartLevel, onRestartPatch }: {
+export function StoryMap({ campaign, decks, games, done, onBegin, onBack, hasProgress, onRestartLevel, onRestartPatch }: {
   campaign: Campaign;
   decks: Deck[];
   games: Record<string, LongGame>;
-  level: Level;
   done: number;
   onBegin: () => void;
   onBack?: () => void;
@@ -60,12 +56,15 @@ export function StoryMap({ campaign, decks, games, level, done, onBegin, onBack,
   const list = useRef<HTMLOListElement>(null);
   const [askingForPlace, setAskingForPlace] = useState<string | null>(null);
   const [askingToRestartLevel, setAskingToRestartLevel] = useState(false);
-  const mapPlaces = places.slice(0, 2).map(step => ({
-    name: decks.find(d => d.id === step.place)?.name ?? step.name,
-    active: campaign.steps[done]?.place === step.place,
-    finished: campaign.steps.every((s, index) => s.place !== step.place || index < done),
-    available: true,
-  }));
+  const mapPlaces = places.slice(0, 2).map(step => {
+    const deck = decks.find(d => d.id === step.place);
+    return {
+      name: deck?.name ?? step.name,
+      active: campaign.steps[done]?.place === step.place,
+      finished: campaign.steps.every((s, index) => s.place !== step.place || index < done),
+      available: true,
+    };
+  });
   const firstFinished = mapPlaces[0]?.finished;
   const secondFinished = mapPlaces[1]?.finished;
   return (
@@ -95,12 +94,15 @@ export function StoryMap({ campaign, decks, games, level, done, onBegin, onBack,
         </svg>
         {mapPlaces.map((place, index) => {
           const status = place.finished ? 'Finished' : place.active ? 'Open' : place.available ? 'Locked until the previous patch is finished' : 'Coming later';
-          const landscape = index === 1 ? place.finished ? 'downstream restored pond' : 'downstream dry creek' : 'upstream creek';
+          const landscape = index === 1 ? place.finished ? 'downstream restored pond' : 'downstream creek' : 'upstream creek';
+          const locked = !place.finished && !place.active;
+          const statusIcon = place.finished ? '✓' : place.active ? '○' : '🔒';
           return <button key={index} type="button" onClick={() => place.active ? onBegin() : list.current?.scrollIntoView({ block: 'nearest' })}
             aria-label={`${index + 1}. ${place.name}, ${status}, ${landscape}`}
             className={`absolute w-[43%] rounded-lg border border-stone-300 bg-white/95 px-2 py-2 text-left text-xs text-stone-800 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800 ${index === 0 ? 'left-[5%] top-[8%]' : 'right-[4%] bottom-[8%]'}`}>
             <strong className="block">{index === 0 ? '①' : '②'} {place.name}</strong>
-            <span>{status}</span>
+            <span className="block"><span aria-hidden="true">{statusIcon}</span>{locked ? <span className="sr-only"> {status}</span> : ` ${status}`}</span>
+            <span className="block">{landscape}</span>
           </button>;
         })}
       </div>
@@ -111,15 +113,15 @@ export function StoryMap({ campaign, decks, games, level, done, onBegin, onBack,
           const finished = campaign.steps.every((s, index) => s.place !== step.place || index < done);
           const deck = decks.find(d => d.id === step.place);
           const game = games[step.place];
-          const start = deck?.starts?.find(s => game ? game.seed.endsWith(`~${s.id}`) : s.id === step.start);
-          const herd = deck?.grazer ? Math.min(deck.grazing?.capacity ?? MOST_DEER, start?.herd ?? deck.grazing?.start ?? STARTING_HERD) : 0;
-          const interval = invasionInterval(game ? levelOf(game.seed) : level, (game?.rules ?? LONG_RULES) >= PATCH_PRESSURE_RULES ? deck?.invader_every : undefined);
+          const state = finished ? 'Finished' : active ? 'Open' : 'Locked until the previous patch is finished';
+          const stateIcon = finished ? '✓' : active ? '○' : '🔒';
           return <li key={step.id} className="rounded-lg border border-stone-200 p-3">
             <strong><span aria-hidden="true">{step.icon}</span> {deck?.name ?? step.name}</strong>
-            {deck?.invader_every !== undefined && <p>{herd > 0 && `Starts with ${herd} deer. `}Once the first invasive plant has come, a new one follows every {interval} turns.</p>}
-            {finished ? <span> · Finished</span> : active
+            {deck?.in_short && <p className="mt-1">{deck.in_short}</p>}
+            <p className="mt-2 text-xs"><span aria-hidden="true">{stateIcon}</span>{active ? ' Open' : finished ? ' Finished' : <span className="sr-only"> {state}</span>}</p>
+            {active
               ? <button onClick={onBegin} className="mt-2 block rounded-lg bg-emerald-700 px-3 py-2 font-medium text-white hover:bg-emerald-800">Begin {current.name}</button>
-              : <span> · Locked until the previous patch is finished</span>}
+              : null}
             {onRestartPatch && (game || finished) && (askingForPlace === step.place ? <div className="mt-3 space-y-2 rounded-lg border border-red-300 bg-red-50 p-3">
                 <p role="status"><strong>Restart {deck?.name ?? step.name}?</strong> This clears this patch and its progress. Other patches stay; later patches lock until this one is finished. Skirmish, daily games, the Archive, achievements, and your Life List stay.</p>
                 <div className="flex flex-wrap gap-2">

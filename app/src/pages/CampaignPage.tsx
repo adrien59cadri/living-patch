@@ -9,7 +9,7 @@ import { MissionEnd } from '../components/game/MissionEnd';
 import { StoryLevels, StoryMap } from '../components/game/StoryMap';
 import { useDataset } from '../hooks/useDataset';
 import { useUserPreferences } from '../hooks/useUserPreferences';
-import { beginStep, campaignBoard, eventsOf, finishStep, isStepDone, newCampaign, restartStoryLevel, restartStoryPatch, retryStep, stepOf, storyLevel, turnsIn, validStoryProgress } from '../lib/campaign';
+import { beginStep, campaignBoard, eventsOf, finishStep, isStepDone, newCampaign, restartStoryLevel, restartStoryPatch, retryStep, stepOf, turnsIn, validStoryProgress } from '../lib/campaign';
 import { eventEffect } from '../lib/events';
 import { blockedStoryCampaign, hasOlderStoryCampaign, hasStoredCampaign, readCampaign, readStoryCampaign, saveCampaign, saveStoryCampaign } from '../lib/gameStorage';
 import type { CampaignSave } from '../lib/gameStorage';
@@ -181,7 +181,7 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
     const hasProgress = save.done > 0 || Object.keys(save.games).length > 0;
     return <div className="space-y-4 text-sm text-stone-700"><Crumbs />
       {hasOlderStoryCampaign(campaign.id) && <p role="status">The story campaign has changed. Start again on the new map; your old campaign save has been kept separately.</p>}
-      {storyView === 'map' ? <StoryMap campaign={campaign} decks={decks} games={save.games} level={storyLevel(campaign, save, preferences.level)} done={save.done}
+      {storyView === 'map' ? <StoryMap campaign={campaign} decks={decks} games={save.games} done={save.done}
         onBegin={begin} onBack={() => setStoryView('levels')} hasProgress={hasProgress}
         onRestartPatch={place => keep(restartStoryPatch(campaign, latest(), place))}
         onRestartLevel={() => { const fresh = restartStoryLevel(campaign); writeSave(fresh); setSave(fresh); setStoryView('levels'); }} />
