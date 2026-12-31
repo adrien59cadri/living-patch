@@ -2,6 +2,27 @@
 
 See [how the simulation works](simulation.md) for the turn sequence. These are observations from scripted players and small controlled experiments, not player feedback. Each audit states its own rules and baseline.
 
+## First campaign map baseline (task 168, in progress)
+
+**Expectation:** each usual-difficulty deal has at least four kinds that can meet the dry creek's water-life goal. This fails: 12 of 48 deals contain only three qualifying kinds across their starting species, deck, later beats and any water or neighbor arrivals. The current goal requires four, so those deals cannot finish as dealt. For example, `long-dry1~dry_thicket` has only fragrant water lily, spatterdock and common duckweed. Check with `REAL=1 DEALS=1 DETAIL=1 npx tsx app/sim/audit/storyDryCreek.ts`.
+
+At base `8c3c956`, rules 34, base pack, Let them come, 48 paired seeds per patch and difficulty, the existing care and plant-only bots produced these results. The creek and dry creek use different deals and policies; do not compare them as identical games. The scripts replay every move. The dry-creek usual run took 5.0 seconds with other work running.
+
+| Patch | Difficulty | Care finishes | Plant-only finishes | Care beat medians (finished / 48) | Mean losses | Mean effort left at turn ends |
+|---|---|---:|---:|---|---:|---:|
+| Creek | Gentle | 48 | 0 | 14 (48), 25 (48) | 6.1 | 90.0 |
+| Creek | Usual | 48 | 0 | 15 (48), 25 (48) | 8.2 | 1040.8 |
+| Creek | Hard | 0 | 0 | 15 (48), — (0) | 34.7 | 16741.8 |
+| Dry creek | Gentle | 30 | 0 | 13 (48), 20 (46), 42 (30) | 2.7 | 2042.6 |
+| Dry creek | Usual | 31 | 0 | 14 (48), 24 (46), 46 (31) | 2.7 | 1728.5 |
+| Dry creek | Hard | 34 | 0 | 16 (48), 24 (48), 57 (34) | 2.4 | 1619.1 |
+
+These are sums of unused effort across turns, averaged over runs, not final balances. Unfinished runs stop at 120 turns on the first creek and 80 on the dry creek. In all 48 care runs per difficulty, volunteers first arrived on turn 1; on turn 0 deer browsed white oak and silver maple on the first creek, and goldenrod on the dry creek.
+
+On Usual, removing volunteer, pull, crew, cull or hunt respectively gave first-creek care finishes of 0, 0, 48, 0 and 26 out of 48. Removing volunteer, pull, crew, cull, mowing or fence gave dry-creek finishes of 0, 34, 31, 32, 0 and 0. Exclusions also block dependent tools; the dry-creek no-volunteer policy plants instead of caring. These are policy comparisons, not isolated causal estimates. In particular, the first-creek bot stops hand-pulling once it trains a crew: on Hard it finishes 0/48 with the crew and 48/48 without it. A better policy and timing comparisons are needed before concluding that any tool has no value.
+
+Reproduce the paired runs with `SAMPLES=48 LEVEL=usual npx tsx app/sim/audit/storyCreek.ts` and `REAL=1 DEALS=48 DETAIL=1 LEVEL=usual npx tsx app/sim/audit/storyDryCreek.ts`. Set `LEVEL` to `gentle` or `hard`, and `WITHOUT` to an offered tool for the corresponding exclusion. Search for water life alone finished 25/48 on Usual rather than the basic policy's 31/48. No balance change has been chosen; deal repair, a better careful policy, all acceptance thresholds and Skirmish recommendations remain to be tested.
+
 ## Dry creek campaign trial (tasks 169 and 161, December 2026)
 
 **Expectation:** the real campaign board can be finished by the care policy, while planting alone cannot. On the same 48 usual-difficulty seeds `long-dry1~dry_thicket` through `long-dry48~dry_thicket`, base pack, Let them come, rules 33 and an 80-turn limit, the expectation held:

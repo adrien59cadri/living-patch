@@ -7,13 +7,15 @@ import { campaignBoard } from '../../src/lib/campaign';
 import { shortLogOf } from '../../src/lib/debugLog';
 import { wildGameIn } from '../../src/lib/decks';
 import { dryTrees, dryWaterLife, dryWeedsSpread, floodDryBank } from '../../src/lib/dryCreek';
-import { play, startGame } from '../../src/lib/game';
+import { play, replay, startGame } from '../../src/lib/game';
 import { countOf, damBuilders, isOver, mostOf } from '../../src/lib/ground';
+import { eatenNext } from '../../src/lib/herd';
 import { setWater } from '../../src/lib/landSteps';
+import { LEVEL_IDS, levelMark } from '../../src/lib/level';
 import { BEAVERS_DAM, FENCE_COST, MOW_PART_COST, ROOM, THRIVING_AT } from '../../src/lib/numbers';
-import { canDo, costOf } from '../../src/lib/prices';
+import { canDo as gameCanDo, costOf } from '../../src/lib/prices';
 import { LONG_RULES } from '../../src/lib/rules';
-import { MARSH, POND } from '../../src/lib/water';
+import { fitAt, MARSH, MEADOW, POND } from '../../src/lib/water';
 import { closeSlots, mow, waterLifeCount } from './dryCreekModel';
 import type { Slot } from './dryCreekModel';
 
@@ -24,8 +26,14 @@ const TURNS = 80;
 const deals = Number(process.env.DEALS ?? 48);
 assert(Number.isInteger(deals) && deals > 0);
 const policy = process.env.POLICY ?? 'basic';
-assert(policy === 'basic' || policy === 'extra');
+assert(policy === 'basic' || policy === 'extra' || policy === 'search');
 const real = process.env.REAL === '1';
+const level = LEVEL_IDS.find(id => id === (process.env.LEVEL ?? 'usual'));
+assert(level, 'Unknown difficulty');
+const without = process.env.WITHOUT ?? '';
+assert(['', 'volunteer', 'pull', 'crew', 'cull', 'mow_part', 'fence'].includes(without));
+assert(real || (!without && level === 'usual'), 'Difficulty and tool exclusions require REAL=1');
+const canDo = (board: Board, state: GameState, move: Move) => move.type !== without && gameCanDo(board, state, move);
 const data = buildIndexes([basePack]);
 const { storyDecks, species, symbiosis } = data;
 const deck = storyDecks.find(d => d.id === 'story_dry_creek');
@@ -59,19 +67,30 @@ type Way = 'careful' | 'plant only';
 
 function runReal(board: Board, way: Way) {
   let state = startGame(board);
+  const care = way === 'careful' && without !== 'volunteer';
   const moves: Move[] = [];
   let opened = 0, firstTrees = 0, firstBeavers = 0, maxWater = 0, maxWaterLife = 0, maxQuiet = 0;
   let mowed = 0, planted = 0, fenced = 0;
+  let firstVolunteer: number | null = null, unusedEffort = 0;
+  const completed: number[] = [];
+  const beforeVolunteers: { turn: number; herd: number; eaten: string[] }[] = [];
+  const actions: Record<string, number> = {};
   const act = (move: Move) => {
     assert(canDo(board, state, move), JSON.stringify({ seed: board.seed, way, turn: state.turn, move }));
+    if (move.type === 'volunteer' && firstVolunteer === null) firstVolunteer = state.turn;
+    if (move.type === 'end') {
+      unusedEffort += state.effort;
+      if (firstVolunteer === null) beforeVolunteers.push({ turn: state.turn, herd: state.herd, eaten: eatenNext(board, state) });
+    }
     state = play(board, state, move);
     moves.push(move);
+    actions[move.type] = (actions[move.type] ?? 0) + 1;
   };
   while (state.turn < TURNS && !(isOver(state) && state.long?.chapter === 3)) {
-    if (isOver(state)) { act({ type: 'goOn' }); continue; }
+    if (isOver(state)) { completed.push(state.turn); act({ type: 'goOn' }); continue; }
     let swapped = false;
     for (let actions = 0; actions < 30; actions++) {
-      if (way === 'careful') {
+      if (care) {
         if (!state.volunteers) {
           if (canDo(board, state, { type: 'volunteer' })) { act({ type: 'volunteer' }); continue; }
           break;
@@ -88,22 +107,22 @@ function runReal(board: Board, way: Way) {
       }
       const open = state.dryCreek!.slots.some(slot => slot && !slot.tree);
       const canPlant = (id: string) => canDo(board, state, { type: 'add', id })
-        && (way !== 'careful' || !board.browsed.has(id) || state.fenced.includes(id)
+        && (!care || !board.browsed.has(id) || state.fenced.includes(id)
           || state.effort >= costOf(board, state, id).total + FENCE_COST);
       const tree = open && state.row.find(id => TREES.includes(id) && canPlant(id));
       if (tree) { act({ type: 'add', id: tree }); planted++; continue; }
-      if (way === 'careful' && !open && canDo(board, state, { type: 'mow_part' })) {
+      if (care && !open && canDo(board, state, { type: 'mow_part' })) {
         act({ type: 'mow_part' }); mowed++; continue;
       }
       const wetKinds = dryWaterLife(board, state);
       const needsReplacement = Object.values(state.regrowing).some(r => r.planted < 2);
       const other = state.row.find(id => !TREES.includes(id) && board.speciesById.get(id)?.form !== 'tree'
-        && (way === 'plant only' || needsReplacement
+        && (!care || needsReplacement
           || (state.water! >= MARSH && wetKinds < 4 && dryWaterLife(board, { ...state, patch: [id] }) > 0))
         && canPlant(id));
       if (other) { act({ type: 'add', id: other }); continue; }
-      if (way === 'careful' && !swapped && ((open && TREES.some(id => !state.patch.includes(id)))
-        || (policy === 'extra' && state.water! >= MARSH && wetKinds < 4)) && canDo(board, state, { type: 'swap' })) {
+      if (care && !swapped && ((open && TREES.some(id => !state.patch.includes(id)))
+        || (policy !== 'basic' && state.water! >= MARSH && wetKinds < 4)) && canDo(board, state, { type: 'swap' })) {
         act({ type: 'swap' }); swapped = true; continue;
       }
       break;
@@ -117,12 +136,15 @@ function runReal(board: Board, way: Way) {
     maxQuiet = Math.max(maxQuiet, state.dryCreek!.quiet);
   }
   const won = isOver(state) && state.long?.chapter === 3 ? state.turn : 0;
+  if (won) completed.push(state.turn);
+  assert.deepEqual(replay(board, moves), state);
   const code = won ? shortLogOf(board, state, {
     place: deck!.id, mode: 'wild', seed: board.seed, rules: board.rules, campaignId: campaign!.id,
     campaignKnownAtStart: board.campaignKnownAtStart, moves,
   }) : undefined;
   return { won, opened, firstTrees, firstBeavers, maxWater, maxWaterLife, maxQuiet, mowed, planted, fenced,
-    loss: state.lost.length, herd: state.herd, endWater: state.water, endBuilders: damBuilders(board, state), endCover: state.cover, code };
+    loss: state.lost.length, herd: state.herd, endWater: state.water, endBuilders: damBuilders(board, state), endCover: state.cover,
+    completed, firstVolunteer, beforeVolunteers, unusedEffort, actions, code };
 }
 
 function run(board: Board, way: Way) {
@@ -223,7 +245,11 @@ function run(board: Board, way: Way) {
     herd: state.herd, endWater: state.water, endBuilders: damBuilders(board, state), endCover: state.cover };
 }
 
-const boards = Array.from({ length: deals }, (_, i) => boardFor(`long-dry${i + 1}`));
+const boards = Array.from({ length: deals }, (_, i) => boardFor(`long-${levelMark(level)}dry${i + 1}`));
+const waterKindsInDeal = (board: Board) => [...new Set([
+  ...board.start, ...board.deck, ...(board.comers ?? []), ...(board.wetLife ?? []), ...(board.pondLife ?? []),
+  ...(board.chapters ?? []).flatMap(chapter => chapter.brings),
+])].filter(id => !TREES.includes(id) && fitAt(board.speciesById.get(id)!, MEADOW) === 'none').length;
 const rows = (['careful', 'plant only'] as const).map(way => {
   const games = boards.map(board => real ? runReal(board, way) : run(board, way));
   const wins = games.filter(g => g.won);
@@ -233,13 +259,16 @@ const rows = (['careful', 'plant only'] as const).map(way => {
     marsh: games.filter(g => g.maxWater >= MARSH).length, waterLife: games.filter(g => g.maxWaterLife >= 4).length,
     medianTurn: wins.length ? wins.map(g => g.won).sort((a, b) => a - b)[Math.floor(wins.length / 2)] : null,
     winningSeeds: games.flatMap((game, i) => game.won ? [boards[i].seed] : []),
+    ...(real && process.env.DETAIL === '1' && { runs: games.map((game, i) => ({ seed: boards[i].seed, ...game })) }),
     ...(real && { exampleWin: wins[0] }),
     example: games[0],
   };
 });
 const probe = boardFor('long-dry1');
 console.log(JSON.stringify({
-  deck: deck.id, rules: probe.rules, deals, turns: TURNS, policy, real, mowings: 3, closesAfter: 4, treeCapacity: mostOf(probe, { water: 0 }, TREES[0]),
+  deck: deck.id, rules: probe.rules, deals, turns: TURNS, policy, real, level, without: without || null,
+  mowings: 3, closesAfter: 4, treeCapacity: mostOf(probe, { water: 0 }, TREES[0]),
+  ...(real && { dealsWithFewerThanFourWaterKinds: boards.filter(board => waterKindsInDeal(board) < 4).map(board => board.seed) }),
   assumptions: real ? ['real campaign rules; no simulated moves'] : ['three tree cards made available at the start', 'black willow capacity is a game choice',
     'manual thirds and water in place of unfinished rules', 'a bank tree dies standing on rising to pond',
     'water life includes wet-ground plants and animals except the three bank trees'],
