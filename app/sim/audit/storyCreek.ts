@@ -10,12 +10,14 @@ import { eatenNext } from '../../src/lib/herd';
 import { dealOf, LEVEL_IDS, levelMark } from '../../src/lib/level';
 import { canDo } from '../../src/lib/prices';
 import { seededRandom } from '../../src/lib/random';
-import { LONG_RULES } from '../../src/lib/rules';
+import { LONG_RULES, playable } from '../../src/lib/rules';
 import type { Move } from '../../src/lib/board';
 import { choose, end } from './bot';
 
 const samples = Number(process.env.SAMPLES ?? 48);
 assert(Number.isInteger(samples) && samples > 0);
+const rules = Number(process.env.RULES ?? LONG_RULES);
+assert(playable(rules), 'Unknown rules');
 const level = LEVEL_IDS.find(id => id === (process.env.LEVEL ?? 'usual'));
 assert(level, 'Unknown difficulty');
 const without = process.env.WITHOUT ?? '';
@@ -30,7 +32,7 @@ const runs = [];
 const started = performance.now();
 for (let i = 1; i <= samples; i++) for (const policy of ['care', 'cards'] as const) {
   const seed = `long-${levelMark(level)}story${String(i).padStart(3, '0')}~empty_bank`;
-  const board = campaignBoard(campaign, 'story_creek', { seed, moves: [], rules: LONG_RULES }, data);
+  const board = campaignBoard(campaign, 'story_creek', { seed, moves: [], rules }, data);
   assert(board);
   const random = seededRandom(dealOf(seed));
   const moves: Move[] = [];
@@ -73,5 +75,5 @@ for (let i = 1; i <= samples; i++) for (const policy of ['care', 'cards'] as con
   runs.push({ seed, policy, completed, losses: state.lost.length, actions, herd: state.herd, firstVolunteer, beforeVolunteers, unusedEffort,
     blocked: completed.length < 2 ? goalsNow(board, state).filter(g => !g.met).map(g => `${g.text}: ${g.progress}`) : [] });
 }
-console.log(JSON.stringify({ rules: LONG_RULES, samples, turns: 120, level, careful, without: excluded ?? null,
+console.log(JSON.stringify({ rules, samples, turns: 120, level, careful, without: excluded ?? null,
   seconds: (performance.now() - started) / 1000, runs }));

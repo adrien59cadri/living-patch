@@ -6,7 +6,8 @@ import type { Board, GameState, Move } from '../../src/lib/board';
 import { campaignBoard } from '../../src/lib/campaign';
 import { shortLogOf } from '../../src/lib/debugLog';
 import { wildGameIn } from '../../src/lib/decks';
-import { dryTrees, dryWaterLife, dryWeedsSpread, floodDryBank } from '../../src/lib/dryCreek';
+import { dryTrees, dryWaterLife, floodDryBank } from '../../src/lib/dryCreek';
+import { weedsSpread } from '../../src/lib/invaders';
 import { play, replay, startGame } from '../../src/lib/game';
 import { countOf, damBuilders, isOver, mostOf } from '../../src/lib/ground';
 import { eatenNext } from '../../src/lib/herd';
@@ -234,7 +235,7 @@ function run(board: Board, way: Way) {
       }
       waterClock = 0;
     }
-    const spread = dryWeedsSpread(board, before, state);
+    const spread = weedsSpread(board, before, state);
     const wetKinds = waterLife(state);
     maxWater = Math.max(maxWater, state.water!);
     maxWaterLife = Math.max(maxWaterLife, wetKinds);

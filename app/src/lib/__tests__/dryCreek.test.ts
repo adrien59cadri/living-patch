@@ -127,7 +127,26 @@ describe('the dry story creek', () => {
     const weed = 'plant_multiflora-rose';
     const withWeed = { ...before, cover: { [weed]: 1 } };
     expect(dryQuiet(board, withWeed, { ...withWeed, cover: {} })).toBe(0);
-    expect(dryQuiet(board, before, { ...before, cover: { [weed]: 1 } })).toBe(0);
+    expect(dryQuiet(board, before, { ...before, cover: { [weed]: 1 } })).toBe(3);
+    expect(dryQuiet({ ...board, rules: 35 }, before, { ...before, cover: { [weed]: 1 } })).toBe(0);
+  });
+
+  it('keeps quiet progress when a weed arrives at the end of a dry-creek turn', () => {
+    const wetLife = [...board.speciesById.keys()].filter(id => id !== beaver && dryWaterLife(board, { ...ready(), patch: [id] }) > 0).slice(0, 4);
+    const patch = [beaver, ...wetLife];
+    const invader = board.invaders.find(i => !i.pest)!;
+    const controlled: Board = {
+      ...calmBoard, invaders: [{ ...invader, arrives: 8, every: undefined }],
+      needs: new Map([...board.needs].map(([id, needs]) => [id, patch.includes(id) ? [] : needs])),
+    };
+    const before: GameState = {
+      ...ready(), turn: 7, water: MARSH, patch, count: Object.fromEntries(patch.map(id => [id, 12])),
+      dryCreek: { slots: [null, null, null], quiet: 2 },
+    };
+    const arrived = play(controlled, before, end);
+    expect(arrived.cover[invader.species.id]).toBe(1);
+    expect(arrived.dryCreek!.quiet).toBe(3);
+    expect(play({ ...controlled, rules: 35 }, before, end).dryCreek!.quiet).toBe(0);
   });
 
   it('raises water with beavers, kills a bank tree at pond, and falls without beavers', () => {
