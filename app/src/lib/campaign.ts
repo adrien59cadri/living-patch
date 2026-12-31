@@ -23,6 +23,17 @@ interface Data { species: Species[]; symbiosis: Symbiosis[]; decks: Deck[] }
 
 export const newCampaign = (campaign: Campaign): CampaignSave => ({ id: campaign.id, done: 0, isPlaying: false, chosen: [], from: 0, games: {}, seconds: 0 });
 
+/** Restart one story patch and lock any later patches behind it again. */
+export function restartStoryPatch(campaign: Campaign, save: CampaignSave, place: string): CampaignSave {
+  const firstStep = campaign.steps.findIndex(step => step.place === place);
+  if (firstStep < 0) return save;
+  const games = Object.fromEntries(Object.entries(save.games).filter(([id]) => id !== place));
+  return { ...save, done: Math.min(save.done, firstStep), isPlaying: false, from: 0, games };
+}
+
+/** Restart the story map without touching other campaigns or game modes. */
+export const restartStoryLevel = (campaign: Campaign): CampaignSave => newCampaign(campaign);
+
 /** The mission that is next, or being played. None when the campaign is complete */
 export const stepOf = (campaign: Campaign, save: CampaignSave): CampaignStep | undefined => campaign.steps[save.done];
 
