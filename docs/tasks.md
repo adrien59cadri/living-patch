@@ -53,6 +53,7 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 168 | [Balance the first campaign map](#168-balance-the-first-campaign-map) | Script, then numbers | Medium | 1 | Open |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
 | 172 | [New players start in the campaign](#172-new-players-start-in-the-campaign) | App | Small | 1 | Open |
+| 198 | [Decide how hard a flood hits plants](#198-decide-how-hard-a-flood-hits-plants) | Research, script | Medium | 1 | Open |
 | 190 | [Show the meadow and the pond on level 1](#190-show-the-meadow-and-the-pond-on-level-1) | App | Small | 1 | After 189 |
 | 192 | [Propose level map pictures to choose from](#192-propose-level-map-pictures-to-choose-from) | App | Medium | 1 | After 189 |
 | 189 | [Tell each patch as a story on the campaign map](#189-tell-each-patch-as-a-story-on-the-campaign-map) | App, Text | Small | 1 | Open |
@@ -658,3 +659,14 @@ From the player: propose better ways to draw the level map, and **show them in t
 - Every drawing gives a screen reader the same words
 
 **Done when** browser tests at 360 px cover scrolling and choosing, and pictures of each are in the pull request.
+
+## 198. Decide how hard a flood hits plants
+
+From the player: on patch 1 many plants are at risk in a flood. Is it too harsh that one flood removes a whole species, or is the lesson to plant what stands floods? A creek bank can rightly hold plants such as common milkweed, which a flood removes today.
+
+**Investigate, no game changes:**
+- What happens today: which creek plants a flood removes, and how often
+- What sources say about how such plants, milkweed first, survive or return after a flood
+- Compare: as today; a flood lowers the population and a large one comes back; only poorly placed plants are lost. Say what each needs in rules and saved games, and try it in a script with 24 deals
+
+**Done when** the findings and one recommendation are in `docs/simulation-audit.md`, and the choice is put to the player.
