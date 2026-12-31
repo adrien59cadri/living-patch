@@ -413,6 +413,7 @@ test('a player can complete both creeks from the map on a phone', async ({ page 
     Math.random = () => parseInt('dry2', 36) / 36 ** 4;
   });
   await page.goto('/#/play/story-map');
+  await page.getByRole('button', { name: /Level 1: The first stream/ }).click();
   async function checkFirstCreekWaterHelp() {
     const help = page.getByRole('button', { name: /^Water ·/ }).locator('..')
       .getByRole('button', { name: 'Learn more: Floods and bare banks' });
