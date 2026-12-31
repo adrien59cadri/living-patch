@@ -34,6 +34,18 @@ const ready = (): GameState => ({
 });
 
 describe('the dry story creek', () => {
+  it('keeps beavers out of new first-creek deals without changing older ones or the dry creek', () => {
+    const firstSeed = 'long-story001~empty_bank';
+    const first = (rules: number) => campaignBoard(campaign, 'story_creek', { seed: firstSeed, moves: [], rules }, storyData)!;
+    expect(first(33).speciesById.has(beaver)).toBe(true);
+    for (let i = 0; i < 20; i++) {
+      const current = campaignBoard(campaign, 'story_creek', { seed: `long-first${i}~empty_bank`, moves: [], rules: LONG_RULES }, storyData)!;
+      expect(current.speciesById.has(beaver)).toBe(false);
+      expect([...current.start, ...current.deck, ...(current.comers ?? [])]).not.toContain(beaver);
+    }
+    expect(board.speciesById.has(beaver)).toBe(true);
+  });
+
   it('starts on the actual deck with rose, three deer and only the intended tools', () => {
     const state = startGame(board);
     expect([state.water, state.woody, state.herd, state.dryCreek?.slots]).toEqual([0, THICKET, 3, [null, null, null]]);

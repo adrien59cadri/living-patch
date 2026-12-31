@@ -333,6 +333,7 @@ test('a player can complete both creeks from the map on a phone', async ({ page 
       else throw new Error(`Unexpected replay move: ${move.type}`);
       const savedMoves = await page.evaluate(id => JSON.parse(localStorage.getItem('living-patch-game-story-campaign-v2')!).games[id].moves.length, place);
       expect(savedMoves, `${place} ${index}: ${move.type}`).toBe(index + 1);
+      if (place === 'story_creek') await expect(page.locator('body')).not.toContainText(/beaver/i);
     }
   }
   await page.getByRole('button', { name: 'Begin An empty bank' }).click();

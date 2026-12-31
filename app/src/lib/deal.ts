@@ -13,7 +13,7 @@ import { MOST_DEER, STARTING_HERD } from './herd';
 import { dealOf, invasionInterval, levelOf, troubleAt } from './level';
 import { DECK_SIZE, DRIVES_PEST_OUT, HEDGE_KINDS, INVADERS_ARRIVE, LIVING_BANK, LONG_DECK_SIZE, MOST_DISCOVERIES, POND_PLANTS, ROOM, SETBACK_STRIKES } from './numbers';
 import { seededRandom } from './random';
-import { DRY_CREEK_RULES, LONG_RULES, PATCH_PRESSURE_RULES, playable } from './rules';
+import { DRY_CREEK_RULES, LONG_RULES, PATCH_PRESSURE_RULES, STORY_CREEK_NO_BEAVERS_RULES, playable } from './rules';
 import { pillarsOf } from './score';
 import { SETBACKS } from './setbacks';
 import { belongsIn, settingById } from './settings';
@@ -313,6 +313,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   const begins = situation ?? rules.begins_with;
   const local = allSpecies
     .filter(s => (s.occurrences ?? []).some(o => o.region === region) || s.region === region)
+    .filter(s => !(isLong && version >= STORY_CREEK_NO_BEAVERS_RULES && rules.id === 'story_creek' && s.id === 'mammal_beaver'))
     .sort((a, b) => (a.id < b.id ? -1 : 1));
   const { byId, symbiosis, available, plants, needs, depth } = deckWeb(local, allSymbiosis, grazer, rules.settlement);
   const isFamiliar = (id: string) => byId.get(id)?.familiarity === 'familiar';
