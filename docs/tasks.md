@@ -50,22 +50,19 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
 | 155 | [A thicket loses its meadow life](#155-a-thicket-loses-its-meadow-life) | Script, then rules | Medium | 1 | Open |
-| 169 | [Build the dry creek's land](#169-build-the-dry-creeks-land) | Rules | Large | 1 | Open |
-| 161 | [Campaign patch 2: the dry creek](#161-campaign-patch-2-the-dry-creek) | Data, game | Medium | 1 | After 159 and 169 |
-| 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | After 161 |
-| 168 | [Balance the first campaign map](#168-balance-the-first-campaign-map) | Script, then numbers | Medium | 1 | After 161 |
+| 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | Open |
+| 168 | [Balance the first campaign map](#168-balance-the-first-campaign-map) | Script, then numbers | Medium | 1 | Open |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
-| 172 | [New players start in the campaign](#172-new-players-start-in-the-campaign) | App | Small | 1 | After 161 |
-| 186 | [List the campaign levels and allow restarts](#186-list-the-campaign-levels-and-allow-restarts) | App | Medium | 1 | After 161 |
-| 185 | [Make the first patch clear](#185-make-the-first-patch-clear) | App | Medium | 1 | Open |
-| 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | 2 | After 161 |
+| 172 | [New players start in the campaign](#172-new-players-start-in-the-campaign) | App | Small | 1 | Open |
+| 186 | [List the campaign levels and allow restarts](#186-list-the-campaign-levels-and-allow-restarts) | App | Medium | 1 | Open |
+| 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | 2 | Open |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Waits for the player |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
 | 62 | [Smaller screens](#62-smaller-screens) | Repo | Small | 2 | Open |
 | 127 | [Build the goals for daily patches](#127-build-the-goals-for-daily-patches) | Game | Small | 2 | Open |
 | 142 | [Soil that recovers](#142-soil-that-recovers) | Script, then rules | Medium | 3 | Open |
 | 183 | [Build soil for the worn field](#183-build-soil-for-the-worn-field) | Rules, app | Medium | 3 | Stopped: the soil trial (task 182) found no setting |
-| 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 3 | After 161 |
+| 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 3 | Open |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | 3 | Later |
 | 98 | [Pollution, from the street to the sea](#98-pollution-from-the-street-to-the-sea) | Research, design | Medium | 3 | Open |
 | 123 | [A rule for pollution](#123-a-rule-for-pollution) | Design | Small | 3 | After 98 and 122 |
@@ -570,12 +567,6 @@ After task 182 selects a setting, build soil for the worn field only, behind a n
 
 **Done when** tests cover recovery, display and saved-game replay, and the game design and How to play explain the rules.
 
-## 161. Campaign patch 2: the dry creek
-
-Its deck, three beats, the three states on screen, and the warning that the flood kills trees before it does. No yearly hunt, with the reason.
-
-**Done when** the whole starting level can be played from the first turn to its end, on a phone, and says that another map will follow.
-
 ## 162. The story of the first map
 
 Texts for the five beats, in English and French, from the drafts in the [design](story-campaign.md#how-the-story-is-told): no characters, one or two lines, only about the land. What is said about nature needs a source.
@@ -598,14 +589,6 @@ From the player: the campaign leads, and tools may change for it ([rules](story-
 
 **Done when** on Usual the careful player finishes at least 46 of 48 deals of each patch, planting alone finishes neither, each tool of the tree matters in at least one patch, and the numbers are in `docs/simulation-audit.md`. A list says what Skirmish could take over later.
 
-## 169. Build the dry creek's land
-
-Build the setting that the trial of [task 160](tasks-done.md) supports, behind a new rules number and for this patch only: mowing opens a third, an opened third without a young tree closes again, bank trees bring beavers, and four beavers raise the water step by step. Keep the steps of thicket and water that `land.ts` and `water.ts` have. If beavers lose their food, they leave and the water falls.
-
-If the trial found no setting, stop and ask in the pull request.
-
-**Done when** tests cover each change of state in both directions, a replay gives the same game, `npm run parity` passes, and the design and `docs/simulation.md` say it.
-
 ## 171. Skirmish uses what the campaign unlocked
 
 From the player: technology is earned in the campaign. What it has not unlocked can't be used in Skirmish, even where Skirmish offers it.
@@ -622,18 +605,6 @@ From the player: technology is earned in the campaign. What it has not unlocked 
 From the player: the campaign is the tutorial. Once the first map can be played, a new player starts there, not in the daily puzzle. Skirmish and the daily puzzle stay in the menu. The guide of today says that it is for Skirmish.
 
 **Done when** browser tests at 360 px cover a new player and a returning one, old links open as before, and How to play says it.
-
-## 185. Make the first patch clear
-
-From the player, on a phone, playing "An empty bank":
-
-1. **Say the goals at the top.** It shows only "Goals met: 0 of 3". Name the three goals of this beat, with progress, before anything else. The long note below ("Finish with the land looked after...") does not say them: show only what fits this beat
-2. **Volunteers first.** Inviting volunteers is the most important action: put it first, on the left
-3. **Nothing about ponds, dams or beavers on patch ①.** "Room for a pond", "Dam the creek" and beavers confuse: this patch's tools are only those in its `campaign_tools`. Hide the rest in every view and beat, and do not offer them
-
-**Watch out**: keep World map and Skirmish screens and rules unchanged. Campaign saves may be discarded while the story is in development.
-
-**Done when** browser tests at 360 px cover the three points in both beats, with pictures in the pull request.
 
 ## 186. List the campaign levels and allow restarts
 
