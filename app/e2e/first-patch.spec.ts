@@ -44,6 +44,7 @@ test('both beats show their goals and only the work offered here at phone width'
   await warning.locator('summary').click();
   await expect(warning).toContainText('If nothing changes, this is what the story will say.');
   await expect(warning).not.toContainText('Wait');
+  await warning.locator('summary').click();
   for (const beat of [1, 2]) {
     if (beat === 2) {
       await page.evaluate(moves => {
