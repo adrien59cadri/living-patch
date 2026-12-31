@@ -314,6 +314,17 @@ test('a player can complete both creeks from the map on a phone', async ({ page 
     Math.random = () => parseInt('dry2', 36) / 36 ** 4;
   });
   await page.goto('/#/play/story-map');
+  async function checkFirstCreekWaterHelp() {
+    const help = page.getByRole('button', { name: /^Water ·/ }).locator('..')
+      .getByRole('button', { name: 'Learn more: Floods and bare banks' });
+    await expect(help).toBeVisible();
+    await expect(page.getByRole('button', { name: /Learn more:.*(beaver|dam|pond)/i })).toHaveCount(0);
+    await help.click();
+    const dialog = page.getByRole('dialog', { name: 'Floods and bare banks' });
+    await expect(dialog).toContainText('water stored out of what fits');
+    await expect(dialog).not.toContainText(/beaver|dam|pond/i);
+    await dialog.getByRole('button', { name: 'Back to the game' }).click();
+  }
   async function playLine(board: typeof firstBoard, line: typeof first, place: string) {
     for (const [index, move] of line.moves.entries()) {
       if (move.type === 'end') await page.getByRole('button', { name: 'End turn' }).click();
@@ -329,7 +340,10 @@ test('a player can complete both creeks from the map on a phone', async ({ page 
       else if (move.type === 'mow_part') await page.getByRole('button', { name: /^Mow a third for/ }).click();
       else if (move.type === 'crew') await page.getByRole('button', { name: /^Train volunteers to pull weeds for/ }).click();
       else if (move.type === 'swap') await page.getByRole('button', { name: /^Swap all cards/ }).click();
-      else if (move.type === 'goOn') await page.getByRole('button', { name: /Continue to (Life returns|Young trees|The builders)/ }).click();
+      else if (move.type === 'goOn') {
+        await page.getByRole('button', { name: /Continue to (Life returns|Young trees|The builders)/ }).click();
+        if (place === 'story_creek') await checkFirstCreekWaterHelp();
+      }
       else throw new Error(`Unexpected replay move: ${move.type}`);
       const savedMoves = await page.evaluate(id => JSON.parse(localStorage.getItem('living-patch-game-story-campaign-v2')!).games[id].moves.length, place);
       expect(savedMoves, `${place} ${index}: ${move.type}`).toBe(index + 1);
@@ -337,6 +351,7 @@ test('a player can complete both creeks from the map on a phone', async ({ page 
     }
   }
   await page.getByRole('button', { name: 'Begin An empty bank' }).click();
+  await checkFirstCreekWaterHelp();
   await playLine(firstBoard, first, 'story_creek');
   await page.getByRole('region', { name: 'End of the mission' }).getByRole('button', { name: 'Back to the map' }).click();
   await page.getByRole('button', { name: 'Begin The thicket' }).click();

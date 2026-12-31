@@ -123,7 +123,9 @@ export function WaterBox({ board, state, onMove, water }: Props & { water?: Wate
         <span><span className="sr-only">Water · </span><span aria-hidden="true">{skies[flow.sky][2]} </span>{skies[flow.sky][0]} · {label}</span>
         <span className="tabular-nums">{warn && '⚠ '}{level} · {delta > 0 ? '+' : ''}{delta || 'No change'} <span aria-hidden="true">{open ? '▴' : '▾'}</span></span>
       </button>
-      <LearnMore lesson="dam" gameFirst>
+      {board.firstStoryCreek ? <LearnMore lesson="flood" gameFirst
+        gameText="Read the level as water stored out of what fits. At the end of a turn, rain and incoming water add to it; evaporation and water running out take away from it." />
+        : <LearnMore lesson="dam" gameFirst>
         <p>Read the level as water stored out of what fits. At End, rain and incoming water add to it. Evaporation and water running out take away from it.</p>
         <p>At the beaver pond, 4 or 3 means pond, 2 marsh, 1 wet meadow and 0 meadow. Species that need deeper water may leave as it falls.</p>
         <ul className="list-disc pl-5">
@@ -133,7 +135,7 @@ export function WaterBox({ board, state, onMove, water }: Props & { water?: Wate
           <li>On a creek, the level is the water its bed and banks hold. Build or renew a dam to hold more.</li>
           <li>Dig a pond for a hollow that fills from incoming water. Mulch around plants to stop evaporation on the first turn of every drought.</li>
         </ul>
-      </LearnMore>
+        </LearnMore>}
     </div>
     {open && <>
       <div className="grid grid-cols-3 border-t border-sky-100 bg-white/80 py-1 text-center">

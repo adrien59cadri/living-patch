@@ -46,6 +46,7 @@ it('opens on dry woods, names the plant before loss and lets the player collapse
   const board = result.board!;
   const move = vi.fn();
   render(<WaterBox board={board} state={state} onMove={move} />);
+  expect(screen.getByRole('button', { name: 'Learn more: Beavers and dams' })).toBeVisible();
   const warning = screen.getByText(/At risk on turn 16 · Common Duckweed/);
   expect(warning).toBeVisible();
   expect(screen.getByText(/Soil empty at the end/)).toBeVisible();

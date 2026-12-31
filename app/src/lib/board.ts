@@ -122,6 +122,7 @@ export interface Board {
   /** Knowledge this story-campaign game began with, fixed for replay. */
   campaignKnownAtStart?: CampaignWork[];
   campaignId?: string;
+  firstStoryCreek?: boolean;
   /** The story-only dry creek, from its own rules version. */
   dryCreek?: boolean;
   /** The setbacks of a long game, in turn */
