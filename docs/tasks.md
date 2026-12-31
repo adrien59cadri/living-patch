@@ -58,6 +58,11 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 191 | [Plan the meadow and the pond of level 1](#191-plan-the-meadow-and-the-pond-of-level-1) | Design | Medium | 1 | Open |
 | 192 | [Propose level map pictures to choose from](#192-propose-level-map-pictures-to-choose-from) | App | Medium | 1 | After 189 |
 | 189 | [Tell each patch as a story on the campaign map](#189-tell-each-patch-as-a-story-on-the-campaign-map) | App, Text | Small | 1 | Open |
+| 193 | [Research the fishing pond and its connections](#193-research-the-fishing-pond-and-its-connections) | Research | Medium | 1 | After 191 |
+| 194 | [Build the campaign meadow](#194-build-the-campaign-meadow) | Data, game | Large | 1 | Waits for the player |
+| 195 | [Build the campaign fishing pond](#195-build-the-campaign-fishing-pond) | Data, game | Large | 1 | Waits for the player |
+| 196 | [Connect the meadow and the fishing pond](#196-connect-the-meadow-and-the-fishing-pond) | Script, then game | Large | 1 | Waits for the player |
+| 197 | [Balance the expanded first level](#197-balance-the-expanded-first-level) | Script, then numbers | Medium | 1 | After 194, 195 and 196 |
 | 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | 2 | Open |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Waits for the player |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
@@ -636,6 +641,36 @@ From the player: level 1 also has a **meadow** and a **pond**, which unlock afte
 In [the story campaign](story-campaign.md), plan the two patches from the [walk notes](notes/2026-12-30-walk.md#level-1-part-2-creek-ponds-and-meadow): what harmed each, what the player does, the keystone species, the corridor between them and what they unlock. The player decided each is upstream of the creek, which replaces the direction drawn in the notes. Put open choices to the player, and add the build tasks.
 
 **Done when** the plan and its tasks are on main.
+
+## 193. Research the fishing pond and its connections
+
+For the [proposed fishing pond](story-campaign.md#planned-an-upstream-meadow-and-fishing-pond), find evidence for local pond conditions, nutrient reduction and habitat, and check whether eastern elliptio and its fish hosts occur in a suitable pond. Check the meadow–pond corridor's possible users, barrier and direction, and a fish route separately. A fish ladder needs an evidenced retained human-made barrier and species-specific passage; never put one on a beaver dam.
+
+**Done when** sources and limits are recorded, candidate residents and interactions are verified or deferred, and the player has a recommendation for any unresolved story or ladder choice. Research alone changes no pack or game rule.
+
+## 194. Build the campaign meadow
+
+After task 155 and the player's story decision, make the proposed upstream meadow its own sourced story deck, beats and automatic-mowing unlock. Test a mowed part against an unmown refuge, without presenting the trial's costs or timing as measured ecology. Use task 190's locked card until this patch is playable.
+
+**Done when** the patch can be played through on a phone, the design and How to play explain its new work, and replay and parity preserve non-campaign games.
+
+## 195. Build the campaign fishing pond
+
+After task 193 and the player's story decision, build the sourced upstream fishing pond and its beats. Preserve open water and fishing access; it is not the beaver pond and must not introduce or mention beavers. Put the corridor and any separately approved ladder unlock on the technology tree without promising unverified passage.
+
+**Done when** the patch can be played through on a phone, its evidence and gaps are stated, and replay and parity preserve non-campaign games.
+
+## 196. Connect the meadow and the fishing pond
+
+After both patches and the player's connection decision, trial the proposed land corridor on paired deals before adding a rule. Compare suitable animal arrivals, losses, effort and timing, including a destination lacking habitat or food; distinguish animal movement from supplies. Keep any fish passage separate and species- and direction-specific.
+
+**Done when** the trial supports a choice, its limits are documented, and any implemented connection has tests for undo, saved starting help and older-game replay.
+
+## 197. Balance the expanded first level
+
+After both new patches and their corridor, measure all four patches and the new tools on paired deals at all three difficulties. Include order of play, locked and unlocked routes, losses, beat timing and unused effort. Set targets before changing numbers; do not touch Skirmish here.
+
+**Done when** the measured results and outliers are in the simulation audit, the chosen settings meet the agreed targets, and old saves replay unchanged.
 
 ## 192. Propose level map pictures to choose from
 
