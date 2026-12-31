@@ -50,6 +50,20 @@ describe('GuideSpeciesSchema', () => {
     expect(GuideSpeciesSchema.safeParse({ ...entry, active_months: [{ from: 11, to: 2 }] }).success).toBe(true);
     expect(GuideSpeciesSchema.safeParse({ ...entry, active_months: ['Nov-Feb'] }).success).toBe(false);
   });
+
+  it('accepts sourced plant facts and rejects unknown values or missing quotes', () => {
+    const source = { title: 'Source', url: 'https://example.org', quote: 'A supporting passage' };
+    const facts = {
+      soil: { values: ['moist', 'wet'], evidence: source },
+      shade: { values: ['sun', 'part_shade'], evidence: source },
+      root_depth: { value: 'shallow', evidence: source },
+    };
+    expect(GuideSpeciesSchema.safeParse({ ...entry, ...facts }).success).toBe(true);
+    expect(GuideSpeciesSchema.safeParse({ ...entry, soil: { ...facts.soil, values: [] } }).success).toBe(false);
+    expect(GuideSpeciesSchema.safeParse({ ...entry, root_depth: { ...facts.root_depth, value: 'unknown' } }).success).toBe(false);
+    expect(GuideSpeciesSchema.safeParse({ ...entry, shade: { ...facts.shade, evidence: { ...source, quote: '' } } }).success).toBe(false);
+    expect(GuideSpeciesSchema.safeParse({ ...entry, shade: { ...facts.shade, evidence: { title: source.title, url: source.url } } }).success).toBe(false);
+  });
 });
 
 describe('InteractionSchema', () => {

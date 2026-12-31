@@ -8,6 +8,7 @@ import type { Interaction } from '../../../../pack-tools/lib/schema';
 import type { LifeListEntry, Sighting } from '../../types';
 
 function pack(id: string, region: Interaction['regions'][number], status: 'i' | undefined, habitat: 'forest' | 'meadow'): LoadedPack {
+  const evidence = { title: 'Source', url: 'https://example.org', quote: 'A supporting passage' };
   return {
     metadata: { id, createdDate: '2026-01-01T00:00:00Z', author: 'T', version: '1.0.0', schemaVersion: '3.0.0', description: 'd', status: 'published' },
     taxa: [
@@ -16,7 +17,9 @@ function pack(id: string, region: Interaction['regions'][number], status: 'i' | 
     ],
     data: {
       occurrences: [
-        { taxon_id: 'plant_vine', region, habitat: [habitat], functional_description: `In ${region}`, ...(status ? { status } : {}) },
+        { taxon_id: 'plant_vine', region, habitat: [habitat], functional_description: `In ${region}`, ...(status ? {
+          status, soil: { values: ['wet'], evidence }, shade: { values: ['sun'], evidence }, root_depth: { value: 'shallow', evidence },
+        } : {}) },
         { taxon_id: 'insect_moth', region, functional_description: 'A moth' },
       ],
       taxonomic_groups: [],
@@ -39,7 +42,13 @@ describe('one species in two regions', () => {
     const vine = data.speciesById.get('plant_vine')!;
     expect(viewInRegion(vine, 'northeast_pa')).toMatchObject({ status: 'i', habitat: ['forest'] });
     const french = viewInRegion(vine, 'france');
+    expect(viewInRegion(vine, 'northeast_pa')).toMatchObject({
+      soil: { values: ['wet'] }, shade: { values: ['sun'] }, root_depth: { value: 'shallow' },
+    });
     expect(french.status).toBeUndefined();
+    expect(french.soil).toBeUndefined();
+    expect(french.shade).toBeUndefined();
+    expect(french.root_depth).toBeUndefined();
     expect(french.functional_description).toBe('In france');
   });
 

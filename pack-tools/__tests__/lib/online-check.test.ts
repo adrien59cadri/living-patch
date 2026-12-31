@@ -1,5 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { hasFailed, hasQuote, isBlocked, isSpeciesName, iucnIn, judgeName, summarizeFindings, wordsOf } from '../../lib/online-check.js';
+import { claimsOf, hasFailed, hasQuote, isBlocked, isSpeciesName, iucnIn, judgeName, summarizeFindings, wordsOf } from '../../lib/online-check.js';
+import { loadDataset } from '../../lib/dataset.js';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+it('includes each sourced regional plant fact in quote checks', () => {
+  const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '../..');
+  const claims = claimsOf(loadDataset(root));
+  expect(claims.filter(c => c.what.startsWith('plant_buttonbush ')).map(c => c.what)).toEqual([
+    'plant_buttonbush soil', 'plant_buttonbush shade',
+  ]);
+  expect(claims.some(c => c.what === 'plant_soft-rush root_depth' && !!c.evidence.quote)).toBe(true);
+});
 
 it('does not count an inaccessible source as wrong or missing', () => {
   expect(summarizeFindings([

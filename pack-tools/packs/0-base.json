@@ -116,7 +116,15 @@
             "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
             "url": "https://extension.rutgers.edu/deer-resistant-plants"
           },
-          "wetland_rating": "OBL"
+          "wetland_rating": "OBL",
+          "root_depth": {
+            "value": "shallow",
+            "evidence": {
+              "title": "USDA NRCS Black Willow Plant Guide, page 2",
+              "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_sani.pdf",
+              "quote": "a broad, irregular crown and a superficial root system"
+            }
+          }
         },
         {
           "id": "plant_common-milkweed",
@@ -723,7 +731,23 @@
         {
           "id": "plant_box-elder",
           "familiarity": "discovery",
-          "wetland_rating": "FAC"
+          "wetland_rating": "FAC",
+          "soil": {
+            "values": ["moist"],
+            "evidence": {
+              "title": "USDA Forest Service FEIS: Acer negundo, Site Characteristics",
+              "url": "https://research.fs.usda.gov/feis/species-reviews/aceneg",
+              "quote": "Boxelder generally grows on moist sites along lakes and streams"
+            }
+          },
+          "root_depth": {
+            "value": "shallow",
+            "evidence": {
+              "title": "USDA Forest Service FEIS: Acer negundo, Botanical Description",
+              "url": "https://research.fs.usda.gov/feis/species-reviews/aceneg",
+              "quote": "boxelder's roots are shallow and spreading, except on deep soils"
+            }
+          }
         },
         {
           "id": "plant_serviceberry",
@@ -1635,11 +1659,43 @@
         },
         {
           "id": "plant_buttonbush",
-          "wetland_rating": "OBL"
+          "wetland_rating": "OBL",
+          "soil": {
+            "values": ["moist", "wet"],
+            "evidence": {
+              "title": "Penn State Extension: Common Live Stake Species for Residential Stream Repair",
+              "url": "https://extension.psu.edu/common-live-stake-species-for-residential-stream-repair",
+              "quote": "Tolerant of full sun to partial shade, and medium to wet soils"
+            }
+          },
+          "shade": {
+            "values": ["sun", "part_shade"],
+            "evidence": {
+              "title": "Penn State Extension: Common Live Stake Species for Residential Stream Repair",
+              "url": "https://extension.psu.edu/common-live-stake-species-for-residential-stream-repair",
+              "quote": "Tolerant of full sun to partial shade, and medium to wet soils"
+            }
+          }
         },
         {
           "id": "plant_american-elderberry",
-          "familiarity": "familiar"
+          "familiarity": "familiar",
+          "soil": {
+            "values": ["moist", "wet"],
+            "evidence": {
+              "title": "Penn State Extension: Common Live Stake Species for Residential Stream Repair",
+              "url": "https://extension.psu.edu/common-live-stake-species-for-residential-stream-repair",
+              "quote": "Tolerant of full sun to partial shade, and medium to wet soils"
+            }
+          },
+          "shade": {
+            "values": ["sun", "part_shade"],
+            "evidence": {
+              "title": "Penn State Extension: Common Live Stake Species for Residential Stream Repair",
+              "url": "https://extension.psu.edu/common-live-stake-species-for-residential-stream-repair",
+              "quote": "Tolerant of full sun to partial shade, and medium to wet soils"
+            }
+          }
         },
         {
           "id": "plant_american-hornbeam",
@@ -1806,7 +1862,15 @@
         {
           "id": "plant_tussock-sedge",
           "wetland_rating": "OBL",
-          "familiarity": "discovery"
+          "familiarity": "discovery",
+          "soil": {
+            "values": ["wet"],
+            "evidence": {
+              "title": "USDA Forest Service FEIS: Carex stricta, Site Characteristics",
+              "url": "https://research.fs.usda.gov/feis/species-reviews/carstr",
+              "quote": "It is found in areas where the soil is at or just above the water level"
+            }
+          }
         },
         {
           "id": "plant_great-bulrush",
@@ -1816,7 +1880,15 @@
         {
           "id": "plant_soft-rush",
           "wetland_rating": "OBL",
-          "familiarity": "discovery"
+          "familiarity": "discovery",
+          "root_depth": {
+            "value": "deep",
+            "evidence": {
+              "title": "USDA NRCS Common Rush Plant Fact Sheet, page 1",
+              "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/factsheet/pdf/fs_juef.pdf",
+              "quote": "soft rush form have deep fibrous root systems"
+            }
+          }
         },
         {
           "id": "plant_northern-blue-flag",
