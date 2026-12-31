@@ -10,6 +10,12 @@ import { seededRandom } from '../src/lib/random';
 import { choose, end } from '../sim/audit/bot';
 import type { Move } from '../src/lib/board';
 
+const blockExternalImages = (page: import('@playwright/test').Page) => page.route('**/*', route => {
+  const request = route.request();
+  return request.resourceType() === 'image' && !['localhost', '127.0.0.1'].includes(new URL(request.url()).hostname)
+    ? route.fulfill({ contentType: 'image/png', body: 'unavailable' }) : route.continue();
+});
+
 test.describe('for someone new', () => {
   test('the first game teaches the rules by playing, then opens the real one', async ({ page }) => {
     await page.goto('/#/play/today');
@@ -61,7 +67,9 @@ test.beforeEach(({ page }) => page.addInitScript(() => localStorage.setItem('liv
 
 test('a daily save that cannot replay is kept until restart is confirmed', async ({ page }) => {
   const key = 'living-patch-game-progress-v14';
+  await blockExternalImages(page);
   await page.goto('/#/play/today');
+  await expect(page.getByRole('button', { name: /^Wait:/ })).toHaveCount(0);
   await page.getByRole('button', { name: 'End turn' }).click();
   await page.reload();
   await expect(page.getByText('Turn 2 of 16')).toBeVisible();
@@ -368,8 +376,10 @@ test('a refresh keeps the game in progress, in practice too', async ({ page }) =
 });
 
 test('a page explains the goal, the ways to play and the rules', async ({ page }) => {
+  await blockExternalImages(page);
   await page.goto('/#/play/today');
   await page.getByRole('link', { name: 'How to play' }).click();
+  await expect(page.getByRole('region', { name: 'Game modes' })).toContainText('Turns advance one at a time when you choose End turn.');
   for (const title of ['The goal', 'Ways to play', 'Slower pace', 'Bring the creek back', 'A turn', 'How the land lives', 'Trouble and answers', 'Points']) {
     await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible();
   }

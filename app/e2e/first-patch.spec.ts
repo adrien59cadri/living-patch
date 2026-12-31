@@ -42,8 +42,7 @@ test('both beats show their goals and only the work offered here at phone width'
   await page.goto('/#/play/story-map');
   const warning = page.getByRole('region', { name: 'Choose one' }).locator('details').filter({ hasText: 'If you end the turn now' });
   await warning.locator('summary').click();
-  await expect(warning).toContainText('If nothing changes, this is what the story will say.');
-  await expect(warning).not.toContainText('Wait');
+  await expect(warning.locator('p')).toHaveText('If nothing changes, this is what the story will say:');
   await warning.locator('summary').click();
   for (const beat of [1, 2]) {
     if (beat === 2) {
@@ -61,7 +60,6 @@ test('both beats show their goals and only the work offered here at phone width'
     const hand = page.getByRole('region', { name: 'Choose one' });
     await expect(hand.getByRole('button', { name: 'End turn' })).toBeVisible();
     await expect(hand.getByRole('button', { name: /^Wait:/ })).toHaveCount(0);
-    await expect(hand).not.toContainText('Wait stays off');
     const names = beat === 1
       ? ['At most 2 deer', '3 turns without weeds', '3 kinds of plants that hold the bank']
       : ['8 kinds of animals', '5 quiet turns'];

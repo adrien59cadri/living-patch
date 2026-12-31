@@ -8,7 +8,6 @@ import { chainSteps, totalOf } from '../../lib/score';
 import type { Board, GameState, Goal, Move } from '../../lib/board';
 import { Link } from 'react-router-dom';
 import type { Mode } from '../../lib/gameStorage';
-import { waitFrom } from '../../lib/campaign';
 import { learnedIn } from '../../lib/tree';
 import type { LearnId } from '../../lib/tree';
 import { ALL_FIRSTS } from '../../lib/recordStore';
@@ -150,9 +149,9 @@ function useGame({ replay, initialLine, region, board, shelf, place, mode, saveL
   }, [lostNow]);
 
   /** Shows another place in the game. A step forward animates, whether it is played or watched */
-  const show = (next: Timeline, isStep = next.at === line.at + 1) => {
+  const show = (next: Timeline) => {
     setLine(next);
-    setLast(isStep ? effectOf(board, next.states[next.at - 1], next.moves[next.at - 1], stateAt(next), next.at) : { fresh: null, gain: { points: 0, label: null, key: -1 } });
+    setLast(next.at === line.at + 1 ? effectOf(board, next.states[next.at - 1], next.moves[next.at - 1], stateAt(next), next.at) : { fresh: null, gain: { points: 0, label: null, key: -1 } });
     setSelected(null);
     setPicked(null);
     setUndone(next.at < line.at && !watching);
@@ -165,14 +164,6 @@ function useGame({ replay, initialLine, region, board, shelf, place, mode, saveL
     shelf.save(movesTo(next));
     setBest(shelf.saveBest(stateAt(next)));
     setFirsts(shelf.earn?.(stateAt(next)) ?? []);
-  };
-
-  /** Several turns at once, up to the one in which something happened. Only that one is shown */
-  const wait = () => {
-    const next = waitFrom(board, line);
-    show(next, true);
-    shelf.save(movesTo(next));
-    setBest(shelf.saveBest(stateAt(next)));
   };
 
   /** Undo, redo, and playing on from a turn seen in the replay */
@@ -202,7 +193,7 @@ function useGame({ replay, initialLine, region, board, shelf, place, mode, saveL
   return {
     line, moves, records, details, short, latest, picked, pick, litMarks, earned, view, setView, web, top, over,
     water, total, shown, watching, setWatching, speed, setSpeed, last, firsts, setSelected, reading, setReading,
-    started, move, wait, settle, watch, restart, show, best, undone, state,
+    started, move, settle, watch, restart, show, best, undone, state,
   };
 }
 
@@ -233,7 +224,7 @@ export function Game(props: Props) {
   const {
     line, moves, records, details, short, latest, picked, pick, litMarks, earned, view, setView, web, top, over,
     water, total, shown, watching, setWatching, speed, setSpeed, last, firsts, setSelected, reading, setReading,
-    started, move, wait, settle, watch, restart, show, best, undone, state,
+    started, move, settle, watch, restart, show, best, undone, state,
   } = useGame(props);
   const isFresh = line.moves.length === 0;
   const taken = takenHelp(board);
@@ -311,7 +302,6 @@ export function Game(props: Props) {
             onAdd={id => move({ type: 'add', id })}
             onSwap={() => move({ type: 'swap' })}
             onEnd={() => move({ type: 'end' })}
-            onWait={mission && !board.firstStoryCreek ? wait : undefined}
             planAhead
           />
         )}
