@@ -49,7 +49,7 @@ They share the species, links, sources, pictures and rules of the simulation. Th
 | **Skirmish** | One patch for its own sake. Today's patch, Long and Practice | Built |
 | **Archive**, on the side | The world map as it is today, to look at and learn from | Built. Gets nothing new |
 
-**The campaign comes first.** (Player, December 2026.) A new player starts in the campaign, which works as the tutorial. Skirmish and the daily puzzle are there too, though the puzzle is hard without knowing how the game works ([task 172](tasks.md#172-new-players-start-in-the-campaign)).
+**The campaign comes first.** (Player, December 2026.) A new player starts in the campaign, which works as the tutorial. Skirmish and the daily puzzle are there too, though the puzzle is hard without knowing how the game works ([task 172](tasks-done.md)).
 
 **Technology is earned in the campaign.** (Player, December 2026.) What the campaign has not unlocked can't be used in Skirmish, even where Skirmish offers it ([task 171](tasks.md#171-skirmish-uses-what-the-campaign-unlocked)). Games already begun play as they did. Still open: whether this holds for the daily puzzle, and for tools that the campaign does not have yet.
 
@@ -133,7 +133,7 @@ Drawn by the player. **This is the whole technology tree, as far as we know it t
 - **The campaign is played as Let them come**, all of it. The player cares for the land and plants. Animals come by themselves when they find what they need, the beavers too
 - **Tools are balanced for the campaign first.** Any price or strength may change for it. Skirmish follows later, with the numbers that worked. Until then it stays as it is
 - Each change gets a new rules number, and games in progress keep theirs
-- Each campaign map is measured before it ships ([task 168](tasks.md#168-balance-the-first-campaign-map))
+- Each campaign map is measured before it ships ([task 168](tasks-done.md))
 
 ### Each patch has its own pressures
 
