@@ -61,7 +61,6 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
 | 62 | [Smaller screens](#62-smaller-screens) | Repo | Small | 2 | Open |
 | 127 | [Build the goals for daily patches](#127-build-the-goals-for-daily-patches) | Game | Small | 2 | Open |
-| 142 | [Soil that recovers](#142-soil-that-recovers) | Script, then rules | Medium | 3 | Open |
 | 183 | [Build soil for the worn field](#183-build-soil-for-the-worn-field) | Rules, app | Medium | 3 | Stopped: the soil trial (task 182) found no setting |
 | 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 3 | Open |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | 3 | Later |
@@ -534,17 +533,6 @@ From the player: volunteers can rise one level in each chapter, and **each level
 - Then build it behind a new rules version. Older games keep their rules
 
 **Done when** the trial names the jobs that passed, and new games use them.
-
-## 142. Soil that recovers
-
-**Goal.** Soil as a second thing to bring back, first in the [worn-out field](https://github.com/adrien59cadri/living-patch/pull/311). The player decided how it looks: one bar with three states, worn out, mending and alive, in the box with water ([plan](land-plan.md#5-bare-ground-the-worn-out-farm-field)).
-
-**First a trial, no game changes.** Poor soil means less room for each kind and more for weeds. Try two or three ways for it to mend, such as plants that stay and a cover crop. 24 deals, compared with the Meadow and with the field without soil.
-
-- Sources show that soil recovers slowly, but give no rate in turns. The turns are a rule of the game, and the text says so
-- Then build it behind a new rules version, for the field only. Other places that people changed come later, one task each
-
-**Done when** the trial shows a field that is harder than the Meadow and can still be finished, and the building steps are tasks.
 
 ## 183. Build soil for the worn field
 

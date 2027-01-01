@@ -181,6 +181,12 @@ For a reproducible exact field pair, use `long-w1~fallow`, rules 31, Long, care,
 
 **Follow-up work:** task 182 tests field-specific capacity and weed-pressure choices below. No setting was selected. Any soil implementation still needs a separate rules version and saved-game replay checks; a cover-crop action and its presentation are a separate design decision. The trial does not justify applying soil to other human-altered places.
 
+### Recheck before closing the trial
+
+On 9fe65bf, rules 37, the same one-deal smoke run followed by `DEALS=24 COMMIT=9fe65bf npx tsx app/sim/audit/soil.ts` reproduced the ordering in 12.5 seconds. Base pack, Long, care, 60 turns. All 24 pairs were present. The field with persistent cover finished 12/24, timed recovery 13/24, the unchanged field 11/24 and Meadow 15/24. Median chapter-four turns among finishes were 54, 54, 54 and 53 respectively. Seed `long-w1~fallow` with persistent cover finished on turns 21, 46, 49 and 54.
+
+Both treatments meet the trial target of at least 12 finishes and fewer than Meadow. The field already trails Meadow without treatment. The trial cannot attribute the difference to soil. Extra weed pressure of zero, one or two produced the same 12 finishes and mean peak weed cover of three with standard capacity. **Keep construction stopped.** [Task 182](tasks-done.md) tested settings without selecting one. [Task 183](tasks.md#183-build-soil-for-the-worn-field) owns the field-only version, display and replay work once there is a defensible setting. Revisit pressure with a policy that lets weeds persist before choosing. These turns describe game pacing only.
+
 ## Field soil settings trial (task 182, December 2026)
 
 **Finding:** no setting is supported yet. The less restrictive recovery proxy remains harder than Meadow by overall finishes, but paired outcomes do not show that recovery reliably causes that difference. Lower capacity settings did not consistently reduce outcomes, and changing the extra weed-cover step had no effect on the measured results. This records a blocker rather than selecting parameters.
