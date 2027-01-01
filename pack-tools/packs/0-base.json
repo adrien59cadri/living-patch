@@ -568,7 +568,23 @@
             "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
             "url": "https://extension.rutgers.edu/deer-resistant-plants"
           },
-          "wetland_rating": "FACU"
+          "wetland_rating": "FACU",
+          "soil": {
+            "values": ["moist"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Tsuga canadensis",
+              "url": "https://plants.ces.ncsu.edu/plants/tsuga-canadensis/",
+              "quote": "needs moist but well-drained, somewhat acidic soils"
+            }
+          },
+          "shade": {
+            "values": ["sun", "part_shade"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Tsuga canadensis",
+              "url": "https://plants.ces.ncsu.edu/plants/tsuga-canadensis/",
+              "quote": "soils in sun to part shade"
+            }
+          }
         },
         {
           "id": "mammal_elk",
@@ -879,7 +895,23 @@
         {
           "id": "plant_eastern-white-pine",
           "familiarity": "familiar",
-          "wetland_rating": "FACU"
+          "wetland_rating": "FACU",
+          "soil": {
+            "values": ["moist"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Pinus strobus",
+              "url": "https://plants.ces.ncsu.edu/plants/pinus-strobus/",
+              "quote": "prefers full sun; moist, well-drained"
+            }
+          },
+          "shade": {
+            "values": ["sun"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Pinus strobus",
+              "url": "https://plants.ces.ncsu.edu/plants/pinus-strobus/",
+              "quote": "prefers full sun; moist, well-drained"
+            }
+          }
         },
         {
           "id": "plant_norway-spruce",
@@ -894,7 +926,15 @@
             "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
             "url": "https://extension.rutgers.edu/deer-resistant-plants"
           },
-          "wetland_rating": "FACU"
+          "wetland_rating": "FACU",
+          "shade": {
+            "values": ["sun", "part_shade"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Cornus florida",
+              "url": "https://plants.ces.ncsu.edu/plants/cornus-florida/",
+              "quote": "receives full sun to partial shade"
+            }
+          }
         },
         {
           "id": "plant_sassafras",
@@ -909,7 +949,15 @@
             "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
             "url": "https://extension.rutgers.edu/deer-resistant-plants"
           },
-          "wetland_rating": "FACU"
+          "wetland_rating": "FACU",
+          "shade": {
+            "values": ["sun", "part_shade"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Cercis canadensis",
+              "url": "https://plants.ces.ncsu.edu/plants/cercis-canadensis/",
+              "quote": "tolerate full sun or part shade"
+            }
+          }
         },
         {
           "id": "plant_hackberry",
@@ -1599,7 +1647,23 @@
         },
         {
           "id": "plant_eastern-red-cedar",
-          "wetland_rating": "FACU"
+          "wetland_rating": "FACU",
+          "soil": {
+            "values": ["dry", "moist"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Juniperus virginiana",
+              "url": "https://plants.ces.ncsu.edu/plants/juniperus-virginiana/",
+              "quote": "dry to moist, well-drained soils in full sun"
+            }
+          },
+          "shade": {
+            "values": ["sun"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Juniperus virginiana",
+              "url": "https://plants.ces.ncsu.edu/plants/juniperus-virginiana/",
+              "quote": "dry to moist, well-drained soils in full sun"
+            }
+          }
         },
         {
           "id": "insect_fall-field-cricket",

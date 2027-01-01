@@ -181,6 +181,8 @@ From rules 35 the dry creek includes its available water-dependent species and t
 
 From rules 36 a new weed arriving at End does not interrupt the first creek's weed-free or quiet-turn counts, or the dry creek's quiet turns. For the weed-free count, only a weed present when the player ended the turn that stays through that turn resets progress; a weed removed and replaced by a new arrival does not. A weed that was present and spreads before a crew pulls it still interrupts quiet turns. Earlier games keep their original counters.
 
+From rules 37 the first creek asks for a deep-rooted rush, a bank shrub and a bank tree. Its field guide identifies the sourced examples; the opening deal makes them available. This chapter goal does not change flood protection: three bank-holding trees or shrubs still stop a flood. Earlier saves keep their original goal and deal.
+
 ## Campaign trial
 
 Settings enables year one of "Bring the creek back" (`campaigns` in the pack, `lib/campaign.ts`, `CampaignPage.tsx`).

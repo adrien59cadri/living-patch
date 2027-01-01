@@ -273,7 +273,7 @@ export default function HowToPlayPage() {
           <li>
             <strong>Setbacks</strong> are announced from the start. You can get ready for a flood, a drought or a dam break for {PROTECT_COST}, one time. In a long game it costs {LASTING_COST} and lasts for good.
             There, {MIX_KINDS} kinds of plants or more also halve what a blight takes. Against a flood you can instead plant a living
-            bank: {LIVING_BANK} kinds of streamside trees or shrubs, such as black willow or buttonbush.
+            bank: {LIVING_BANK} kinds of streamside trees or shrubs, such as black willow or buttonbush. The first story creek also asks for a mix of rush, shrub and tree as a separate goal; that mix alone does not stop a flood.
             In the Élorn valley in France, {HEDGE_KINDS} kinds of hedge trees and shrubs keep mud out of the stream and prevent evaporation on the first turn of a drought.
             <ul className="mt-1 space-y-1">
               {Object.values(SETBACKS).map(({ id, icon, name, does }) => <li key={id}>{icon} <strong>{name}</strong>: {does}.</li>)}

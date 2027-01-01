@@ -2,7 +2,9 @@ import { test, expect } from './fixtures';
 import { readFileSync } from 'node:fs';
 import { buildIndexes } from '../src/data';
 import { choose } from '../sim/audit/bot';
+import { bankMixOf } from '../src/lib/bankMix';
 import { campaignBoard, newCampaign } from '../src/lib/campaign';
+import { play, startGame } from '../src/lib/game';
 import { floodedBankTree } from '../src/lib/dryCreek';
 import { damBuilders, isOver, nameOf } from '../src/lib/ground';
 import { seededRandom } from '../src/lib/random';
@@ -10,6 +12,7 @@ import { replayGame } from '../src/lib/replayGame';
 import { LONG_RULES } from '../src/lib/rules';
 import { makeMove, stateAt, timelineOf } from '../src/lib/timeline';
 import { MARSH, POND } from '../src/lib/water';
+import type { Move } from '../src/lib/board';
 
 const setUp = (isOn: boolean) => [
   ['living-patch-game-guide', '{"done":true}'],
@@ -35,9 +38,68 @@ test('the stream-bank guide explains roots and their limits on a phone', async (
 });
 
 const resumeStory = async (page: import('@playwright/test').Page) => {
-  await page.getByRole('region', { name: 'Campaign levels' }).getByRole('button', { name: /Level 1:/ }).click();
-  await page.getByRole('region', { name: 'Campaign map' }).getByRole('button', { name: /^Begin / }).click();
+  const levels = page.getByRole('region', { name: 'Campaign levels' });
+  await expect(levels.or(page.getByRole('region', { name: 'Goals of this chapter' }))).toBeVisible();
+  if (await levels.isVisible()) {
+    await levels.getByRole('button', { name: /Level 1:/ }).click();
+    await page.getByRole('region', { name: 'Campaign map' }).getByRole('button', { name: /^Begin / }).click();
+  }
 };
+
+test('the first creek shows the missing bank mix, guide and changing roots on a phone', async ({ page }) => {
+  const data = buildIndexes([JSON.parse(readFileSync('public/packs/0-base.json', 'utf8'))]);
+  const campaign = data.storyCampaigns.find(c => c.id === 'first_stream')!;
+  const seed = 'long-story001~empty_bank';
+  const board = campaignBoard(campaign, 'story_creek', { seed, moves: [], rules: LONG_RULES },
+    { ...data, decks: data.storyDecks })!;
+  const random = seededRandom(seed);
+  let state = startGame(board);
+  const moves: Move[] = [];
+  const states: Move[][] = [[]];
+  while (state.turn < 80 && !states[3]) {
+    const move = choose(board, state, 'care', random);
+    state = play(board, state, move);
+    moves.push(move);
+    const count = Object.values(bankMixOf(state.patch)).filter(Boolean).length;
+    states[count] ??= [...moves];
+  }
+  expect(states[3]).toBeDefined();
+  await blockExternalImages(page);
+  await page.addInitScript(({ seed, rules }) => {
+    localStorage.setItem('living-patch-game-guide', '{"done":true}');
+    if (!localStorage.getItem('living-patch-game-story-campaign-v2')) localStorage.setItem('living-patch-game-story-campaign-v2', JSON.stringify({
+      id: 'first_stream', done: 0, isPlaying: true, chosen: [], from: 0, seconds: 0,
+      games: { story_creek: { seed, moves: [], rules, campaignKnownAtStart: [] } },
+    }));
+  }, { seed, rules: LONG_RULES });
+  for (const height of [640, 740]) {
+    await page.setViewportSize({ width: 360, height });
+    await page.goto('/#/play/story-map');
+    await resumeStory(page);
+    const goals = page.getByRole('region', { name: 'Goals of this chapter' });
+    await expect(goals).toContainText('Missing: deep-rooted rush, bank shrub, bank tree');
+    await page.getByRole('button', { name: /^Show water ·/ }).click();
+    await expect(page.getByText(/Bank roots: 0 of 3/)).toBeVisible();
+    await expect(page.locator('body')).not.toContainText(/beavers?/i);
+    await expect(page.getByRole('link', { name: 'Field guide: roots and the bank' })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+    if (process.env.BANK_PICTURE_DIR) await page.screenshot({ path: `${process.env.BANK_PICTURE_DIR}/bank-empty-360x${height}.png`, fullPage: true });
+  }
+  await page.evaluate(moves => {
+    const key = 'living-patch-game-story-campaign-v2';
+    const save = JSON.parse(localStorage.getItem(key)!);
+    save.games.story_creek.moves = moves;
+    localStorage.setItem(key, JSON.stringify(save));
+  }, states[3]);
+  await page.reload();
+  await resumeStory(page);
+  const water = page.getByRole('button', { name: /^Show water ·/ });
+  if (await water.isVisible()) await water.click();
+  await expect(page.getByText(/Bank roots: 3 of 3.*mix of roots/)).toBeVisible();
+  if (process.env.BANK_PICTURE_DIR) await page.screenshot({ path: `${process.env.BANK_PICTURE_DIR}/bank-mix-360x740.png`, fullPage: true });
+  await page.getByRole('link', { name: 'Field guide: roots and the bank' }).click();
+  await expect(page.getByRole('heading', { name: 'Roots hold a stream bank' })).toBeVisible();
+});
 
 test('a first-creek species card does not mention beavers', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 });
@@ -46,7 +108,7 @@ test('a first-creek species card does not mention beavers', async ({ page }) => 
     localStorage.setItem('living-patch-game-guide', '{"done":true}');
     localStorage.setItem('living-patch-game-story-campaign-v2', JSON.stringify({
       id: 'first_stream', done: 0, isPlaying: true, chosen: [], from: 0, seconds: 0,
-      games: { story_creek: { seed: 'long-first2~empty_bank', moves: [], rules, campaignKnownAtStart: [] } },
+      games: { story_creek: { seed: 'long-first1~empty_bank', moves: [], rules, campaignKnownAtStart: [] } },
     }));
   }, LONG_RULES);
   await page.goto('/#/play/story-map');

@@ -5,7 +5,7 @@ import { withGoals } from './chapters';
 import { wildGameIn } from './decks';
 import { damBuilders, isOver } from './ground';
 import { BEAVERS_DAM } from './numbers';
-import { CAMPAIGN_WORK_RULES, LONG_RULES, STORY_CREEK_RULES } from './rules';
+import { CAMPAIGN_WORK_RULES, LONG_RULES, STORY_BANK_MIX_RULES, STORY_CREEK_RULES } from './rules';
 import type { Board, GameState, Move } from './board';
 import { newSeed } from './gameStorage';
 import type { CampaignSave, LongGame } from './gameStorage';
@@ -78,7 +78,9 @@ export function campaignBoard(campaign: Campaign, place: string, game: LongGame,
     : withTools;
   return storyBoard && campaign.steps.filter(s => s.place === place).reduce((b, s) => {
     if (!campaign.story || (game.rules ?? 0) < STORY_CREEK_RULES || !s.replace_goals || !s.goals || !b.chapters) return withGoals(b, s.chapter, s.goals ?? []);
-    const goals = s.goals;
+    const goals = firstCreek && (game.rules ?? 0) >= STORY_BANK_MIX_RULES
+      ? s.goals.map(goal => goal.kind === 'bank_kinds' ? { kind: 'bank_mix' as const } : goal)
+      : s.goals;
     return { ...b, chapters: b.chapters.map((chapter, i) => i === s.chapter - 1 ? { ...chapter, name: s.name, job: s.before, goals } : chapter) };
   }, storyBoard);
 }

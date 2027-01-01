@@ -4,7 +4,8 @@ import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { beginStep, campaignBoard, effectsOf, eventsOf, finishStep, isStepDone, newCampaign, restartStoryLevel, restartStoryPatch, retryStep, stepOf, storyLevel } from '../campaign';
 import { campaignBlock } from '../campaignWork';
-import { goalsNow } from '../chapters';
+import { goalsNow, helpsGoal } from '../chapters';
+import { bankMixPlants } from '../bankMix';
 import { debugLogOf, shortCodeIn, shortLogOf } from '../debugLog';
 import { replayGame } from '../replayGame';
 import { wildGameIn } from '../decks';
@@ -106,7 +107,9 @@ describe('the first story creek', () => {
     expect(campaignBlock(board, state, 'pull')).toBe('Invite volunteers first');
     expect(campaignBlock(board, state, 'hunt')).toBe('Invite volunteers first');
     expect(campaignBlock(board, state, 'mow_part')).toBe('Mowing opens at the next patch.');
-    expect(board.chapters![0].goals).toEqual(story.steps[0].goals);
+    expect(board.chapters![0].goals).toEqual([
+      { kind: 'few_deer', most: 2 }, { kind: 'weed_free', turns: 3 }, { kind: 'bank_mix' },
+    ]);
     expect(board.chapters![1].goals).toEqual(story.steps[1].goals);
     expect(data.decks.some(d => d.id === 'story_creek')).toBe(false);
   });
@@ -115,10 +118,41 @@ describe('the first story creek', () => {
     for (let i = 1; i <= 48; i++) {
       const seed = `long-story${String(i).padStart(3, '0')}~empty_bank`;
       const old = campaignBoard(story, 'story_creek', { ...game, seed, rules: 35 }, storyData)!;
-      const current = campaignBoard(story, 'story_creek', { ...game, seed }, storyData)!;
+      const current = campaignBoard(story, 'story_creek', { ...game, seed, rules: 36 }, storyData)!;
       expect([current.start, current.deck, current.comers, current.invaders])
         .toEqual([old.start, old.deck, old.comers, old.invaders]);
     }
+  });
+
+  it('deals every bank-mix candidate in the first chapter and retains the old goal in rules 36', () => {
+    for (let i = 1; i <= 48; i++) {
+      const seed = `long-story${String(i).padStart(3, '0')}~empty_bank`;
+      const current = campaignBoard(story, 'story_creek', { ...game, seed }, storyData)!;
+      const available = [...current.start, ...current.deck];
+      for (const id of bankMixPlants) {
+        expect(available).toContain(id);
+        expect(current.pondLife).not.toContain(id);
+        expect(current.wetLife).not.toContain(id);
+      }
+      const old = campaignBoard(story, 'story_creek', { ...game, seed, rules: 36 }, storyData)!;
+      expect(old.chapters![0].goals).toEqual(story.steps[0].goals);
+    }
+  });
+
+  it('counts the mix after planting without marking candidates as goal cards', () => {
+    const rush = 'plant_soft-rush';
+    const shrub = 'plant_buttonbush';
+    const tree = 'plant_river-birch';
+    const initial = { ...startGame(board), row: [rush], effort: 100 };
+    expect(goalsNow(board, initial)[2].progress).toContain('deep-rooted rush');
+    expect(helpsGoal(board, initial, rush)).toBe(false);
+    expect(canDo(board, initial, { type: 'add', id: rush })).toBe(true);
+    const planted = play(board, initial, { type: 'add', id: rush });
+    expect(goalsNow(board, planted)[2]).toMatchObject({ met: false });
+    expect(goalsNow(board, planted)[2].progress).not.toContain('deep-rooted rush');
+    const complete = { ...planted, patch: [...planted.patch, shrub, tree] };
+    expect(goalsNow(board, complete)[2]).toMatchObject({ met: true });
+    expect(goalsNow(board, { ...complete, patch: complete.patch.filter(id => id !== rush) })[2].met).toBe(false);
   });
 
   it('counts newly arriving weeds only if they stay through the next turn', () => {
