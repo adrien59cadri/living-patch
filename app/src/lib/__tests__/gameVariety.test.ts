@@ -1,4 +1,4 @@
-import { GOALS, STARTS } from '../../../sim/audit/dailyModel';
+import { dailyProgress, scheduledDay } from '../dailyGoals';
 import { describe, expect, it } from 'vitest';
 import { play, startGame } from '../game';
 import { isOver } from '../ground';
@@ -271,42 +271,52 @@ describe('between ways of playing', () => {
   });
 });
 
-describe('candidate daily starts and goals in the audit', () => {
-  const { board } = puzzles[0];
-  const original = startGame(board);
-  const plants = [...board.speciesById.keys()].filter(id => !board.needs.has(id));
-  const animals = [...board.needs.keys()];
-  it('removes one plant and asks for both herd control and ten plant kinds', () => {
-    const start = STARTS['Too many deer'](board, original);
-    expect(start.herd).toBe(4);
-    expect(start.patch).toHaveLength(original.patch.length - 1);
-    const goal = GOALS['At most 2 deer and 10 plants'];
-    const met = { ...start, herd: 2, patch: plants.slice(0, 10) };
-    expect(goal(board, met, 0)).toBe(true);
-    expect(goal(board, { ...met, herd: 3 }, 0)).toBe(false);
-    expect(goal(board, { ...met, patch: met.patch.slice(1) }, 0)).toBe(false);
+describe('daily goals', () => {
+  const meadow = decks.find(d => d.id === 'meadow')!;
+  const puzzle = (day: string) => puzzleIn(meadow, species, symbiosis, scheduledDay(day, meadow.id))!;
+
+  it('alternates with ordinary wishes and skips bare ground in Lower Pennypack', () => {
+    const days = Array.from({ length: 12 }, (_, i) => dailySeed(new Date(2027, 0, i + 1)));
+    const kinds = (id: string) => days.map(day => scheduledDay(day, id).split('~')[1] ?? 'wish');
+    expect(kinds('meadow')).toEqual(Array(2).fill(['wish', 'deer', 'wish', 'weeds', 'wish', 'bare']).flat());
+    expect(kinds('pennypack')).toEqual(Array(3).fill(['wish', 'deer', 'wish', 'weeds']).flat());
   });
 
-  it('starts each pullable weed at two and needs eight animals after clearing', () => {
-    const start = STARTS['Overrun by weeds'](board, original);
-    const ids = board.invaders.filter(i => !i.pest).map(i => i.species.id);
-    expect(ids.length).toBeGreaterThan(0);
-    expect(start.cover).toEqual(Object.fromEntries(ids.map(id => [id, 2])));
-    const goal = GOALS['No weed left and 8 animals'];
-    const met = { ...start, patch: animals.slice(0, 8), cover: {} };
-    expect(goal(board, met, 0)).toBe(true);
-    expect(goal(board, { ...met, cover: start.cover }, 0)).toBe(false);
-    expect(goal(board, { ...met, patch: met.patch.slice(1) }, 0)).toBe(false);
+  it('starts with four deer and one plant missing, then checks both thresholds', () => {
+    const { board, goal } = puzzle('2027-01-02');
+    const state = startGame(board);
+    expect(board.wish).toBeNull();
+    expect(state.herd).toBe(4);
+    expect(state.patch).toHaveLength(3);
+    expect(goal.end.wished).toBe(true);
+    const plants = goal.end.patch.filter(id => !board.needs.has(id)).slice(0, 10);
+    const met = { ...state, patch: plants, herd: 2 };
+    expect(dailyProgress(board, met)?.met).toBe(true);
+    expect(dailyProgress(board, { ...met, herd: 3 })?.met).toBe(false);
+    expect(dailyProgress(board, { ...met, patch: plants.slice(1) })?.met).toBe(false);
   });
 
-  it('starts with one plant and needs twenty species and four loss-free turns', () => {
-    const start = STARTS['Nearly bare ground'](board, original);
-    expect(start.patch).toEqual(original.patch.slice(0, 1));
-    expect(plants).toContain(start.patch[0]);
-    const goal = GOALS['20 species, none lost for 4 turns'];
-    const met = { ...start, patch: [...plants, ...animals].slice(0, 20) };
-    expect(goal(board, met, 0)).toBe(true);
-    expect(goal(board, met, 1)).toBe(false);
-    expect(goal(board, { ...met, patch: met.patch.slice(1) }, 0)).toBe(false);
+  it('starts weeds at two and asks for eight animals and no pullable weed', () => {
+    const { board, goal } = puzzle('2027-01-04');
+    const state = startGame(board);
+    expect(Object.values(state.cover)).toEqual([2, 2]);
+    expect(goal.end.wished).toBe(true);
+    const patch = goal.end.patch.filter(id => board.needs.has(id)).slice(0, 8);
+    const met = { ...state, patch, cover: {} };
+    expect(dailyProgress(board, met)?.met).toBe(true);
+    expect(dailyProgress(board, { ...met, cover: state.cover })?.met).toBe(false);
+    expect(dailyProgress(board, { ...met, patch: patch.slice(1) })?.met).toBe(false);
+  });
+
+  it('starts bare with one plant and counts the final four turns inclusively', () => {
+    const { board, goal } = puzzle('2027-01-06');
+    const state = startGame(board);
+    expect(state.patch).toHaveLength(1);
+    expect(board.needs.has(state.patch[0])).toBe(false);
+    expect(goal.end.wished).toBe(true);
+    const met = { ...goal.end, patch: goal.end.patch.slice(0, 20), lastDailyLoss: 12 };
+    expect(dailyProgress(board, met)?.met).toBe(true);
+    expect(dailyProgress(board, { ...met, lastDailyLoss: 13 })?.met).toBe(false);
+    expect(dailyProgress(board, { ...met, patch: met.patch.slice(1) })?.met).toBe(false);
   });
 });

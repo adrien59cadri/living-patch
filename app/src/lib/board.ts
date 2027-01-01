@@ -68,6 +68,7 @@ export interface Board {
   /** Plants deer eat, and whether deer damage them badly enough to pick them first */
   browsed: Map<string, boolean>;
   /** Left out of the guided game */
+  dailyGoal?: import('./dailyGoals').DailyGoal;
   wish: Wish | null;
   /** A game without an end: invaders and setbacks keep coming, and one wish follows another */
   isLong?: boolean;
@@ -194,6 +195,7 @@ export interface GameState {
   opensAt?: number;
   /** Only at a slower pace: young plants, each with the turn at which it is grown */
   growing?: Record<string, number>;
+  lastDailyLoss?: number;
   lost: Loss[];
   /** The player has paid to stop the setback */
   isProtected: boolean;

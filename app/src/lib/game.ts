@@ -497,6 +497,7 @@ export function endTurn(board: Board, state: GameState): GameState {
   if (board.animalsCome) next = settle(board, next);
   if (board.dryCreek) next.dryCreek = { ...next.dryCreek!, quiet: dryQuiet(board, state, next) };
   next.mostDeer = Math.max(state.mostDeer, next.herd);
+  if (board.dailyGoal === 'bare' && next.lost.length > state.lost.length) next.lastDailyLoss = next.turn;
   if (state.long) return longTurn(board, state, next, removedInvaders);
   return isOver(next) ? { ...next, wished: wishOf(board, next)?.met ?? false } : next;
 }
