@@ -1,7 +1,8 @@
 /** What comes next, such as a flood or a blight, and what stands against it. */
 import type { Species } from '../types';
 import type { Board, GameState } from './board';
-import { damBuilders, damKeepers, isMixed, isPlant, isWet } from './ground';
+import { FLOOD_RULES } from './rules';
+import { countOf, damBuilders, damKeepers, isMixed, isPlant, isWet } from './ground';
 import { removeFrom, risksOf } from './needs';
 import { BEAVERS_DAM, HEDGE_KINDS, LIVING_BANK, LONG_SETBACK_EVERY } from './numbers';
 import { EMPTY_BREAK, MENDED_BREAK, WATERED_DROUGHT } from './setbacks';
@@ -109,4 +110,17 @@ export function forecastWater(board: Board, state: GameState) {
     bankDam: !!p.stream && (state.long?.damUntil ?? 0) > state.turn + 1,
     dug: state.long?.hasPond,
   });
+}
+
+export function floodRemaining(board: Board, state: GameState, id: string, atFlood = state) {
+  if ((board.rules ?? 0) < FLOOD_RULES) return 0;
+  if (state.freshPlants?.includes(id) || countOf(board, state, id) === 1) return 0;
+  const cover = countOf(board, atFlood, id);
+  return Math.floor(cover / 2);
+}
+
+export function floodWarning(board: Board, state: GameState, ids: string[]) {
+  if ((board.rules ?? 0) < FLOOD_RULES) return;
+  const thin = ids.filter(id => floodRemaining(board, state, id) > 0);
+  return { thin, lost: ids.filter(id => !thin.includes(id)) };
 }

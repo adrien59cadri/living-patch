@@ -2,6 +2,21 @@
 
 See [how the simulation works](simulation.md) for the turn sequence. These are observations from scripted players and small controlled experiments, not player feedback. Each audit states its own rules and baseline.
 
+## Flood losses (task 200)
+
+Expect fewer losses with partial damage and at least 46 careful finishes per 48 on each creek. Base 9fe65bf with rules 38, base pack, Usual, first story creek, Let them come. Run `SAMPLES=24 CAREFUL=attentive npx tsx app/sim/audit/storyCreek.ts`. For each variant change only the remaining cover in `floodRemaining`. Remove everything for the control. All alternatives lose fresh plantings and plants starting End at one. Otherwise subtract the indicated amount at impact, flooring the result at zero. Same 24 seeds, no missing pairs, unchanged opening deals, same policies with subsequent decisions free to change. Replays checked within each run.
+
+| Damage | Attentive finishes | Total losses | Sum of finish turns | Cards-only losses | Seconds |
+|---|---:|---:|---:|---:|---:|
+| All | 24 | 139 | 570 | 4251 | 2.8 |
+| Two | 24 | 121 | 574 | 4256 | 2.7 |
+| 30% rounded up, minimum two | 24 | 121 | 574 | 4256 | 2.7 |
+| Half rounded up | 24 | 121 | 574 | 4253 | 2.7 |
+
+Choose half because it scales with cover and leaves one of two. The attentive totals cannot distinguish the three alternatives. No attentive seed lost more species than under full removal. Cards alone still finished zero and lost two more in aggregate under half. Losses include repeat losses. In `long-w1~flood` on Pennypack, add goldenrod on turn one. The conditional forecast distinguishes that fresh planting from the established tulip poplar. Growth and subsequent protection can change the result before the flood.
+
+With half, the 48-deal attentive run finished 48 by turn 120 (5.3 s). Default basic care finished 48/48 (5.5 s). On the dry creek, `REAL=1 POLICY=basic npx tsx app/sim/audit/storyDryCreek.ts` finished 46/48 by turn 80, median winning turn 43. The standing-dead tree event there is separate.
+
 ## First creek bank mix (task 199)
 
 **Expectation:** a reachable rush, shrub and tree goal still allows at least 46 of 48 careful deals to finish on both creeks. On `fdcc7f0` plus the rules-37 bank-mix changes, base pack, Let them come and Usual difficulty, the 48 paired seeds per creek met that threshold. These are bot results, not player feedback.
