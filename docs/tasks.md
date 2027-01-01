@@ -53,7 +53,7 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
 | 195 | [Build the campaign fishing pond](#195-build-the-campaign-fishing-pond) | Data, game | Large | 1 | Open |
 | 196 | [Connect the meadow and the fishing pond](#196-connect-the-meadow-and-the-fishing-pond) | Script, then game | Large | 1 | Later |
-| 197 | [Balance the expanded first level](#197-balance-the-expanded-first-level) | Script, then numbers | Medium | 1 | After 194 and 195 |
+| 197 | [Balance the expanded first level](#197-balance-the-expanded-first-level) | Script, then numbers | Medium | 1 | After 195 |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Waits for the player |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
 | 62 | [Smaller screens](#62-smaller-screens) | Repo | Small | 2 | Open |
