@@ -374,7 +374,7 @@ Over 16 deals, planting at random without any care reaches 59% of the best score
 - **"4 hunters stay" fails**: planting whatever fits does as well as or better than care with weeds, so it rewards luck
 - "Passes" means that in each place at least two of the players reach the goal in a quarter of the deals or more
 
-**To build** ([task 127](tasks.md#127-build-the-goals-for-daily-patches)): the three pairs take turns with today's ordinary patches, say one day in two. The goal takes the place of the wish. The third is left out in Lower Pennypack. The score stays, as how well it was done.
+**Built** in [task 127](game-design.md#daily-goals). Goal days alternate with wishes. Lower Pennypack omits bare ground. The score and stars stay. On 8657ad4 plus the goal changes, the ordinary puzzle search met its assigned goal on 144/144 goal days tested. For each of the six released places in the loaded base and France packs, call `puzzleIn` with `scheduledDay` on every other date from January 2 through February 17, 2027. Check `goal.end.wished`. This checks reachability on those deals, not how easily a person will get there.
 
 **Limits.** These players are simple, so a person may find the goals easier. Whether they are fun is for the player to say.
 

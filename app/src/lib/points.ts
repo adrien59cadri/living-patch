@@ -117,7 +117,7 @@ export function pointLines(board: Board, before: Patch, after: Patch, why = new 
   }
 
   if (after.held && !before.held) lines.push({ points: HELD_BONUS, text: `${board.setback.name} came, and no animal had to leave` });
-  if (after.wished && !before.wished) lines.push({ points: WISH_BONUS, text: 'Your wish came true' });
+  if (after.wished && !before.wished) lines.push({ points: WISH_BONUS, text: board.dailyGoal ? 'Daily goal met' : 'Your wish came true' });
   return lines;
 }
 
@@ -363,6 +363,7 @@ export function tipFor(board: Board, state: GameState, goal: Goal): string {
         ? `Paying to stop the setback was safe, but it gave up the ${HELD_BONUS}-point bonus.`
         : `Before the setback strikes, give every animal a second source of food. If none has to leave, you earn ${HELD_BONUS}.`;
     case 'wish':
+      if (board.dailyGoal) return `Plan for the daily goal from the start. ${wishOf(board, state)?.text}. It was worth ${WISH_BONUS} points.`;
       return `Plan for the wish from the start: ${wishOf(board, state)?.text}. It was worth ${WISH_BONUS}, and this patch could grant it.`;
     case 'threatened':
       return `Watch for threatened species. They cost 1 more effort, and earn ${THREATENED_BONUS} extra.`;

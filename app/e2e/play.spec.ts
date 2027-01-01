@@ -279,6 +279,10 @@ test('several things can be done in a turn, and each says what it did', async ({
 
 test('the land can be looked after', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2027-03-01T12:00:00'));
+  // An ordinary patch already opened before the goal rotation started.
+  await page.addInitScript(() => localStorage.setItem('living-patch-game-progress-v14', JSON.stringify({
+    day: '2027-03-01', seed: '2027-03-01', moves: { '2027-03-01': [] },
+  })));
   await page.goto('/#/play/today');
   const land = page.getByRole('region', { name: 'Look after the land' });
   await expect(land.getByText('2 deer')).toBeVisible();
@@ -305,7 +309,26 @@ test('the land can be looked after', async ({ page }) => {
   await expect(page.getByText(/^Deer can't reach .* any more$/).first()).toBeVisible();
 });
 
+test('a daily goal survives a reload and fits a phone', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-01-02T12:00:00'));
+  await blockExternalImages(page);
+  await page.goto('/#/play/today');
+  const goal = page.getByText(/Daily goal · At most 2 deer/);
+  for (const height of [740, 640]) {
+    await page.setViewportSize({ width: 360, height });
+    await expect(goal).toBeVisible();
+    await goal.evaluate(el => el.scrollIntoView({ block: 'center' }));
+    await expect(goal).toBeInViewport();
+    if (process.env.GOAL_PICTURES) await page.screenshot({ path: `../docs/screenshots/task-127-goal-360x${height}.png` });
+  }
+  await page.getByRole('button', { name: 'End turn' }).click();
+  await page.reload();
+  await expect(page.getByText('Turn 2 of 16')).toBeVisible();
+  await expect(goal).toBeVisible();
+});
+
 test('the wish of the day says what to do and how it is going', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-01-01T12:00:00'));
   await page.goto('/#/play/today');
   await expect(page.getByText(/^Wish: /)).toBeVisible();
   await expect(page.getByText(/\+10 at the end/)).toBeVisible();

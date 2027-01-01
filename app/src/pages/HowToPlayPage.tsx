@@ -92,7 +92,7 @@ export default function HowToPlayPage() {
         <Mode name="Today's patch" goal={`the most points in ${TURNS} turns.`}>
           <p>
             A new puzzle each day, the same for everyone. Stars show how close you came to the best game the computer found. A wish, such as bringing
-            back one animal, is worth {WISH_BONUS} if it is true at the end. You can replay it, or practice on a random patch.
+            back one animal, is worth {WISH_BONUS} if it is true at the end. Every other day, a goal replaces the wish for the same bonus. Start with four deer and finish with at most two and at least ten plant kinds, clear spreading weeds and keep eight animal kinds, or grow from one plant to twenty species without a loss in the final four turns.
           </p>
         </Mode>
         <Mode name="Long game" goal="keep one patch alive, until it stands on its own. Then go on, or stop there.">
@@ -233,7 +233,7 @@ export default function HowToPlayPage() {
       <Part id="wishes">
         <p>
           A wish is an extra goal, shown above your patch. In a long game it brings {LONG_WISH_EFFORT} effort when it comes true, and then a new one appears. There is
-          no time limit, and nothing is lost if you ignore it. A daily patch has one, worth {WISH_BONUS} points if it is true at the end. Tap a wish to see what counts.
+          no time limit, and nothing is lost if you ignore it. A daily patch has a wish or a goal, worth {WISH_BONUS} points if it is true at the end. Tap a wish to see what counts.
         </p>
       </Part>
 
@@ -296,7 +296,7 @@ export default function HowToPlayPage() {
               ['A threatened species', THREATENED_BONUS],
               [`A thriving animal, with ${THRIVING_AT} or more`, THRIVING_BONUS],
               ['The setback strikes and no animal leaves, without paying to stop it', HELD_BONUS],
-              ['The wish of the day, at the end', WISH_BONUS],
+              ['Daily wish or goal, at the end', WISH_BONUS],
               ['Each step an invader has spread', -COVER_POINTS],
             ] as const).map(([what, points]) => (
               <tr key={what} className="border-t border-stone-200 first:border-t-0">

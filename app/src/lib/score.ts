@@ -4,6 +4,7 @@ import { countOf, isThreatened, nameOf } from './ground';
 import { COVER_POINTS, HELD_BONUS, KEYSTONE_LINKS, PILLAR_BONUS, PILLAR_LINKS, STEP_POINTS, THREATENED_BONUS, THRIVING_AT, THRIVING_BONUS, WISH_BONUS } from './numbers';
 import { isUnhunted } from './population';
 import { settlementBonus } from './settlement';
+import { dailyProgress } from './dailyGoals';
 import { wishProgress, wishText } from './wishes';
 
 export function linksOf(board: Pick<Board, 'links'>, patch: string[], id: string): Link[] {
@@ -132,6 +133,7 @@ export function scoreOf(board: Board, patch: string[], { settlement, held = fals
 
 /** The wish of this patch in words, and how it is going. */
 export function wishOf(board: Board, state: GameState): { text: string; progress: string; met: boolean } | null {
+  if (board.dailyGoal) return dailyProgress(board, state);
   const wish = state.long?.wish ?? board.wish;
   if (!wish) return null;
   const { met, text } = wishProgress(wish, {
