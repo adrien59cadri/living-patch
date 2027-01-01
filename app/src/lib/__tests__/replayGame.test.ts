@@ -32,3 +32,17 @@ it('rejects invalid and oversized move sequences before expanding them', () => {
     expect(replayGame('pennypack/long/long-abc/24/' + moves, data).error).toBeTruthy();
   }
 });
+
+it('replays goal dates separately from the original ordinary day', () => {
+  for (const suffix of ['', '~bare']) {
+    const seed = '2027-01-06' + suffix + '@meadow';
+    const code = { mode: 'day' as const, place: 'meadow', seed, moves: [{ type: 'end' as const }] };
+    const result = replayGame('Replay code: ' + JSON.stringify({ ...code, rules: 38, moves: ['end'] }), data);
+    if (!result.line) throw new Error(result.error);
+    const state = stateAt(result.line);
+    expect(result.board.dailyGoal).toBe(suffix ? 'bare' : undefined);
+    const again = replayGame(shortLogOf(result.board, state, code), data);
+    if (!again.line) throw new Error(again.error);
+    expect(stateAt(again.line)).toEqual(state);
+  }
+});

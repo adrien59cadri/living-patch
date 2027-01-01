@@ -207,12 +207,16 @@ Settings enables year one of "Bring the creek back" (`campaigns` in the pack, `l
 | Threatened species | 2 |
 | Thriving animal (7 or more) | 2 |
 | Holding off the daily setback without buying protection | 10 |
-| Fulfilling the daily wish | 10 |
+| Meeting the daily wish or goal | 10 |
 | Each step of invader cover | −2 |
 
 Plants have no food-chain points on their own. Choosing a plant for its future links is an investment. Vulnerable, Endangered and Critically Endangered are the threatened categories. A pillar counts links in this patch.
 
 - **Keystone and well connected are two things.** A keystone species changes a lot for others; that is a judgement recorded in the data, with a reason. Links are only counted. The two overlap, but [links alone are a weak guide to which species matter most](https://pmc.ncbi.nlm.nih.gov/articles/PMC5008267/). So links earn the reward, and keystones earn it sooner. For plants the overlap is strong: [about 14% of plant genera support over 90% of moths and butterflies](https://pmc.ncbi.nlm.nih.gov/articles/PMC7666120/).
+
+### Daily goals
+
+Every other day a goal replaces the wish for the same ten points at the end of turn 16. The player can still earn stars by scoring well. Four deer and a missing plant call for at most two deer and ten or more plant kinds. A patch with each pullable weed at two cover needs all those weeds cleared and eight animal kinds. Starting with one plant, reach twenty species and lose none on turns 13–16. Lower Pennypack alternates only the first two. Practice keeps ordinary wishes.
 
 The computer estimates a good result for each deal. Stars use 25%, 55% and 85% of that score, rounded with a minimum of one. This adjusts for places with fewer recorded links. The search sees the pile, so the player can earn three stars without matching the search. A wish can be tapped for its conditions. Check variety and reachability across many days when changing the daily generator.
 

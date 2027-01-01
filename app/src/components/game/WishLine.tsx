@@ -12,6 +12,12 @@ export function WishLine({ board, state, onRead, onSwap }: { board: Board; state
   const [open, setOpen] = useState(false);
   const wish = wishOf(board, state);
   const about = state.long?.wish ?? board.wish;
+  if (board.dailyGoal && wish) return (
+    <div className="rounded-lg border border-sky-300 bg-sky-50 px-3 py-2 text-sm text-sky-950">
+      <strong>Daily goal · {wish.text}</strong>
+      <p className="text-xs">{wish.progress} · {isOver(state) ? (wish.met ? 'Goal met' : 'Goal missed') : `+${WISH_BONUS} at the end`}</p>
+    </div>
+  );
   if (!wish || !about) return null;
   return (
     <div className={`rounded-lg border text-xs leading-4 ${wish.met ? 'border-emerald-300 bg-emerald-50 text-emerald-900' : 'border-amber-300 bg-amber-50 text-stone-800'}`}>

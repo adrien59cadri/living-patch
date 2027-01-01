@@ -58,7 +58,6 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Waits for the player |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
 | 62 | [Smaller screens](#62-smaller-screens) | Repo | Small | 2 | Open |
-| 127 | [Build the goals for daily patches](#127-build-the-goals-for-daily-patches) | Game | Small | 2 | Open |
 | 183 | [Build soil for the worn field](#183-build-soil-for-the-worn-field) | Rules, app | Medium | 3 | Stopped: the soil trial (task 182) found no setting |
 | 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 3 | Open |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | 3 | Later |
@@ -483,12 +482,6 @@ In `docs/sheets/france-coasts.md`, as the sheets of [Mont-Saint-Michel](sheets/f
 **Find** a real site, what brings kelp back and what fails, how fast, and whether otters are needed. Which young salmon use it. Which of our rules fit (`outbreaks`), and the smallest new kind of land.
 
 **Done when** there is one sheet with a verdict, in the file of task 66.
-
-## 127. Build the goals for daily patches
-
-Build the three starts and goals that passed in the [measurement](simulation-audit.md#daily-patches-with-a-goal-rules-24-december-2026), as it says under "To build". A day already under way stays as it was.
-
-**Done when** `gameVariety.test.ts` covers each start and goal, and [How to play](../app/src/pages/HowToPlayPage.tsx) explains it in one or two sentences.
 
 ## 133. River maps for France and the coast
 

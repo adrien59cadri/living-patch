@@ -58,7 +58,7 @@ function effectOf(board: Board, before: GameState, move: Move, after: GameState,
   const came = move.type === 'end' ? after.patch.filter(id => !before.patch.includes(id)) : [];
   const fresh = move.type === 'add' && after.patch.includes(move.id) ? move.id : came[0] ?? null;
   const step = fresh ? chainSteps(board, after.patch).get(fresh)! : 0;
-  const label = after.wished || (after.long && after.long.wishes > before.long!.wishes) ? 'Your wish came true!'
+  const label = after.wished && board.dailyGoal ? 'Daily goal met!' : after.wished || (after.long && after.long.wishes > before.long!.wishes) ? 'Your wish came true!'
     : after.held && !before.held ? 'Your patch held!'
     : came.length > 1 ? `${came.length} species came!`
     : came.length === 1 ? `${nameOf(board, came[0])} came!`

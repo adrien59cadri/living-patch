@@ -1,3 +1,4 @@
+import { scheduledDay } from './dailyGoals';
 import { playable } from './rules';
 import { nextMap } from './recordStore';
 import { LEVELS, LEVEL_IDS, levelMark, levelOf } from './level';
@@ -71,6 +72,12 @@ export const isNewPlayer = (): boolean => !read(GUIDE_KEY).done && PLAYED_BEFORE
 export const saveGuideDone = () => write(GUIDE_KEY, { done: true });
 
 export const readSeed = (day: string): string => readProgress(day).seed;
+
+export function dayForPlace(day: string, place: string): string {
+  const original = place === 'pennypack' ? day : day + '@' + place;
+  if (Object.hasOwn(readProgress(day).moves, original) || readBest(original) || hasBrokenDay(day, original)) return day;
+  return scheduledDay(day, place);
+}
 
 export function readMoves(day: string, seed: string): Move[] {
   const moves = readProgress(day).moves[seed];

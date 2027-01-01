@@ -18,7 +18,7 @@ The game becomes a **[story campaign](story-campaign.md)** and **Skirmish**, the
 1. Done: [invaders that count only if they stay](https://github.com/adrien59cadri/living-patch/pull/340) and [the end goal in words](https://github.com/adrien59cadri/living-patch/pull/342). Next [a thicket that loses its meadow life](tasks-done.md). Both ways to play gain from them
 2. **The campaign's first map**: the two playable creeks and the proposed [upstream meadow and fishing pond](story-campaign.md#planned-an-upstream-meadow-and-fishing-pond). Balance the creeks first, then build and measure the added places after their evidence and the player's decisions
 3. **What each old patch is good for** ([task 163](tasks-done.md)), before the second map is chosen
-4. **Skirmish**: [goals for daily patches](tasks.md#127-build-the-goals-for-daily-patches). For both, [tools in the encyclopedia](tasks-done.md)
+4. **Skirmish**: [goals for daily patches](game-design.md#daily-goals). For both, [tools in the encyclopedia](tasks-done.md)
 5. **Take the old world away** ([task 164](tasks.md#164-take-the-old-world-away)), once the campaign stands by itself
 
 The [review](balance-review.md) of the old world shows what to avoid: six of nine places are won by one recipe, and the order of places hardly matters. **Limited room for plants** and less saved effort are put off by the player: they could make goals impossible.
@@ -113,7 +113,7 @@ Ideas from the old world map, kept for campaign maps with several patches.
 
 ### Daily goals and starting situations
 
-Asked for by a player: more varied starting situations, and a specific goal to reach. Three starts with a goal passed the [measurement](simulation-audit.md#daily-patches-with-a-goal-rules-24-december-2026), and [task 127](tasks.md#127-build-the-goals-for-daily-patches) builds them.
+Asked for by a player: more varied starting situations, and a specific goal to reach. Three starts with a goal passed the [measurement](simulation-audit.md#daily-patches-with-a-goal-rules-24-december-2026), and [task 127](game-design.md#daily-goals) builds them.
 
 **More to try the same way**: after a flood, a mown field, a pond that dried out, or a patch that is half built and missing something. Goals such as bring the frogs back, get an owl to stay, or keep every species through a dry year.
 
