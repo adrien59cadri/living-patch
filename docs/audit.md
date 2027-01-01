@@ -2,7 +2,7 @@
 
 Reviewed against main at `d82e59c`. This is a snapshot, not permission to change rules or remove the archive. Sizes are estimates. Save risk describes the proposed work, not a claim that existing saves have already changed.
 
-**Follow-up, December 2026.** The replay protection (1), campaign knowledge (2), separate story slot (3) and pricing cycle correction (4) have shipped; see [done tasks](tasks-done.md). The Skirmish guide is labelled (5); a campaign introduction is [task 172](tasks.md#172-new-players-start-in-the-campaign). The dry-creek and summary decisions (8) remain in tasks 169 and 166. The cited stale plan status (9) has been updated. The remaining checks are [pricing boundary](tasks-done.md), [guide organization](tasks-done.md), [archive isolation](tasks-done.md) and [unused-code findings](tasks-done.md). The [archive inventory](implementation.md#archive-boundaries) is a starting point, not permission to remove it.
+**Follow-up, December 2026.** The replay protection (1), campaign knowledge (2), separate story slot (3) and pricing cycle correction (4) have shipped; see [done tasks](tasks-done.md). The Skirmish guide is labelled (5); a campaign introduction is [task 172](tasks-done.md). The dry-creek and summary decisions (8) remain in tasks 169 and 166. The cited stale plan status (9) has been updated. The remaining checks are [pricing boundary](tasks-done.md), [guide organization](tasks-done.md), [archive isolation](tasks-done.md) and [unused-code findings](tasks-done.md). The [archive inventory](implementation.md#archive-boundaries) is a starting point, not permission to remove it.
 
 **Unused-code follow-up, December 2026 (task 179).** With project dependencies installed, `npm run check:unused` reports one unused export and no unused files, types or duplicates. Its configured entry points include the service worker, simulations and `game.ts` ([configuration](../app/knip.json)); the app and tests were also searched for the symbol.
 
@@ -40,7 +40,7 @@ At 360 px in a fresh, isolated browser, Play opened the six-step guide. Skipping
 
 ### 5. The first lesson teaches a different mode from the planned story
 
-**Certain about the screens; whether it confuses players is a guess.** A new player is sent straight to Today's patch ([PlayMenuPage.tsx:32](../app/src/pages/PlayMenuPage.tsx#L32)). The guide asks them to add animals and earn points ([Guide.tsx:32](../app/src/components/game/Guide.tsx#L32)); it calls the 16-turn puzzle “the real game” ([Guide.tsx:68](../app/src/components/game/Guide.tsx#L68)). In the planned campaign animals arrive themselves ([story-campaign.md:100](story-campaign.md#balance-the-campaign-leads)). The guide is accurate for Skirmish, not a description of the future campaign.
+**At the time of this audit**, a new player was sent straight to Today's patch. The guide asks them to add animals and earn points; it describes the 16-turn puzzle rather than the campaign, where animals arrive themselves ([story-campaign.md](story-campaign.md#balance-the-campaign-leads)). The guide is for Skirmish, not the campaign. Task 172 changes the new-player entry to the campaign and keeps the guide available from Skirmish.
 
 **Do:** label this as a Skirmish introduction now and, when campaign play exists, test a separate land-first introduction without promising unfinished features. **Size:** small for wording, large for a new guide. **Save risk:** low for wording; any simulation changes require replay checks.
 
@@ -84,5 +84,5 @@ The local [check runner](../scripts/check.mjs#L13) intentionally runs only docum
 
 ## Questions for the player
 
-1. Once the story campaign is playable, should a new player start in it, or choose between it and the existing Skirmish guide?
+1. **Resolved:** the player chose the campaign as the tutorial; the Skirmish guide remains available.
 2. Which map should follow the first campaign map? The [design](story-campaign.md#still-open) leaves that choice to the player.

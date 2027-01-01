@@ -2,6 +2,129 @@
 
 See [how the simulation works](simulation.md) for the turn sequence. These are observations from scripted players and small controlled experiments, not player feedback. Each audit states its own rules and baseline.
 
+## First creek bank mix (task 199)
+
+**Expectation:** a reachable rush, shrub and tree goal still allows at least 46 of 48 careful deals to finish on both creeks. On `fdcc7f0` plus the rules-37 bank-mix changes, base pack, Let them come and Usual difficulty, the 48 paired seeds per creek met that threshold. These are bot results, not player feedback.
+
+| Creek | Policy, limit | Finished 36 → 37 | Median completed beat turns 36 → 37 | Total losses 36 → 37 | Total unused effort 36 → 37 |
+|---|---|---:|---|---:|---:|
+| First creek | Basic care, 120 turns | 48 → 48 / 48 | 12, 24 → 14, 24 | 402 → 433 | 62,839 → 56,777 |
+| First creek | Cards only, 120 turns | 0 → 0 / 48 | — | — | — |
+| Dry creek | Basic care, 80 turns | 46 → 46 / 48 | Final beat 43 → 43 | — | — |
+| Dry creek | Plant only, 80 turns | 0 → 0 / 48 | — | — | — |
+
+First-creek runs took 5.4 seconds each with other work running. The first-creek deal changes to make the five eligible plants available before its first beat; the same seed is not the same deal. Policies use the same action-selection code, but can make different decisions. The largest slower first-creek finish was `long-story022~empty_bank`: beats 13, 24 became 13, 74, and losses 3 became 21. The largest faster finish was `long-story036~empty_bank`: beats 12, 75 became 14, 25. On the dry creek the same seeds 13 and 30 failed by turn 80 in both versions. Those failures do not establish why a human player would struggle. Loss counts include repeated losses; unused effort is summed over turn ends.
+
+Reproduce the first-creek pair using `SAMPLES=48 LEVEL=usual RULES=36 npx tsx app/sim/audit/storyCreek.ts` and again with `RULES=37`. Use `REAL=1 DEALS=48 DETAIL=1 LEVEL=usual RULES=36 npx tsx app/sim/audit/storyDryCreek.ts` and again with `RULES=37` for the dry creek.
+
+## First campaign map baseline (task 168)
+
+**Expectation:** each usual-difficulty deal has at least four kinds that can meet the dry creek's water-life goal. This fails: 12 of 48 deals contain only three qualifying kinds across their starting species, deck, later beats and any water or neighbor arrivals. The current goal requires four, so those deals cannot finish as dealt. For example, `long-dry1~dry_thicket` has only fragrant water lily, spatterdock and common duckweed. Check with `REAL=1 DEALS=1 DETAIL=1 npx tsx app/sim/audit/storyDryCreek.ts`.
+
+At base `8c3c956`, rules 34, base pack, Let them come, 48 paired seeds per patch and difficulty, the existing care and plant-only bots produced these results. The creek and dry creek use different deals and policies; do not compare them as identical games. The scripts replay every move. The dry-creek usual run took 5.0 seconds with other work running.
+
+| Patch | Difficulty | Care finishes | Plant-only finishes | Care beat medians (finished / 48) | Mean losses | Mean effort left at turn ends |
+|---|---|---:|---:|---|---:|---:|
+| Creek | Gentle | 48 | 0 | 14 (48), 25 (48) | 6.1 | 90.0 |
+| Creek | Usual | 48 | 0 | 15 (48), 25 (48) | 8.2 | 1040.8 |
+| Creek | Hard | 0 | 0 | 15 (48), — (0) | 34.7 | 16741.8 |
+| Dry creek | Gentle | 30 | 0 | 13 (48), 20 (46), 42 (30) | 2.7 | 2042.6 |
+| Dry creek | Usual | 31 | 0 | 14 (48), 24 (46), 46 (31) | 2.7 | 1728.5 |
+| Dry creek | Hard | 34 | 0 | 16 (48), 24 (48), 57 (34) | 2.4 | 1619.1 |
+
+These are sums of unused effort across turns, averaged over runs, not final balances. Unfinished runs stop at 120 turns on the first creek and 80 on the dry creek. In all 48 care runs per difficulty, volunteers first arrived on turn 1; on turn 0 deer browsed white oak and silver maple on the first creek, and goldenrod on the dry creek.
+
+On Usual, removing volunteer, pull, crew, cull or hunt respectively gave first-creek care finishes of 0, 0, 48, 0 and 26 out of 48. Removing volunteer, pull, crew, cull, mowing or fence gave dry-creek finishes of 0, 34, 31, 32, 0 and 0. Exclusions also block dependent tools; the dry-creek no-volunteer policy plants instead of caring. These are policy comparisons, not isolated causal estimates. In particular, the first-creek bot stops hand-pulling once it trains a crew: on Hard it finishes 0/48 with the crew and 48/48 without it. A better policy and timing comparisons are needed before concluding that any tool has no value.
+
+Reproduce the paired runs with `SAMPLES=48 LEVEL=usual npx tsx app/sim/audit/storyCreek.ts` and `REAL=1 DEALS=48 DETAIL=1 LEVEL=usual npx tsx app/sim/audit/storyDryCreek.ts`. Set `LEVEL` to `gentle` or `hard`, and `WITHOUT` to an offered tool for the corresponding exclusion. Search for water life alone finished 25/48 on Usual rather than the basic policy's 31/48. These were the baseline findings before the deal repair below.
+
+## First campaign map deal repair (task 168)
+
+**Expectation:** selecting the available water-dependent kinds and their providers in the dry-creek deal makes at least four kinds available before the final beat, without changing old games. On the 48 usual seeds, rules 34 supplied only three kinds in 12 deals; rules 35 supplies seven in every deal. The rules-35 careful bot finishes 46/48, versus 31/48 under rules 34. This is a deal repair, not a change to tool prices, patch rates or Skirmish.
+
+The comparison uses base pack, Let them come, `63f253b` plus the rules-35 changes, and 48 pairs per difficulty. There were no missing pairs. A usual dry-creek run took 3.6 seconds with other work running. For the usual dry-creek pairs, starting patches and invasion schedules changed in 0/48, but deck order and later-beat supplies changed in 48/48; the same seed does **not** mean an identical deal. Seventeen formerly unfinished runs now finish and two formerly finished runs do not. The latter are `long-dry13~dry_thicket`, where water never rose within 80 turns, and `long-dry30~dry_thicket`, which reached four water-dependent kinds but only one quiet turn. Old games continue with their original deal and rules.
+
+Dry creek uses the original careful policy and an 80-turn limit. The table shows median beat completion turns with the number reaching each beat in parentheses. Losses and the sum of unused effort at turn ends are averages per run; a species can be lost more than once.
+
+| Difficulty | Care finishes / 48 | Plant-only finishes / 48 | Beat medians (reached / 48) | Mean losses | Mean unused effort |
+|---|---:|---:|---|---:|---:|
+| Gentle | 48 | 0 | 13 (48), 21 (48), 43 (48) | 2.1 | 712.8 |
+| Usual | 46 | 0 | 14 (48), 23 (48), 45 (46) | 2.3 | 776.2 |
+| Hard | 48 | 0 | 16 (48), 25 (48), 57 (48) | 2.2 | 1071.7 |
+
+For the first creek, an **attentive** variant also hand-pulls after training a crew, before weeds can spread. It uses the same deals and 120-turn limit as the original policy. All 48 original-policy records matched between rules 34 and 35 on each difficulty; this place's deal did not change. The attentive Usual run took 9.4 seconds with other work running.
+
+| Difficulty | Attentive finishes / 48 | Plant-only finishes / 48 | Beat medians (reached / 48) | Mean losses | Mean unused effort |
+|---|---:|---:|---|---:|---:|
+| Gentle | 48 | 0 | 14 (48), 25 (48) | 5.1 | 76.2 |
+| Usual | 48 | 0 | 15 (48), 25 (48) | 7.7 | 906.9 |
+| Hard | 48 | 0 | 15 (48), 46 (48) | 13.1 | 978.4 |
+
+Across each set of 48 attentive first-creek runs, volunteers were invited 96 times, crews trained 48 times, one-off hunts used 48 times and yearly hunts arranged 48 times. Manual pulls were 190 / 241 / 612 on Gentle / Usual / Hard. Every careful run on both patches first invited volunteers on turn 1; at turn 0 deer browsed white oak and silver maple on the first creek, and goldenrod on the dry creek.
+
+| First-creek attentive runs finishing / 48 | All tools | No volunteer | No pull | No crew | No one-off hunt | No yearly hunt |
+|---|---:|---:|---:|---:|---:|---:|
+| Gentle | 48 | 0 | 0 | 48 | 0 | 48 |
+| Usual | 48 | 0 | 0 | 48 | 0 | 25 |
+| Hard | 48 | 0 | 0 | 48 | 0 | 0 |
+
+Across the 48 dry-creek careful runs, respectively on Gentle / Usual / Hard, the bot invited volunteers 48 / 48 / 48 times, pulled 165 / 225 / 434 times, trained crews 48 / 48 / 48 times, culled 48 / 48 / 48 times, mowed 259 / 268 / 252 times and fenced 405 / 428 / 568 times. These are action counts, not counts of runs helped. Dry creek has a one-off cull but no yearly hunt.
+
+| Dry-creek careful runs finishing / 48 | All tools | No volunteer | No pull | No crew | No cull | No mow | No fence |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Gentle | 48 | 0 | 46 | 48 | 48 | 0 | 0 |
+| Usual | 46 | 0 | 48 | 46 | 48 | 0 | 0 |
+| Hard | 48 | 0 | 48 | 48 | 47 | 0 | 0 |
+
+Exclusions can also block prerequisites or change action order, so these are not isolated estimates of a tool's effect: removing the one-off hunt also prevents learning the yearly hunt, for example. The dry-creek no-volunteer bot plants rather than caring; the plant-only control cannot mow. On Usual, removing the crew leaves 46 finishes and similar manual pulling (224 versus 225 pulls), but increases recorded losses from 111 to 117 across the 48 runs.
+
+The original first-creek care policy shows a different crew tradeoff on Usual: with a crew it uses 122 manual pulls and records 394 losses across 48 runs; without one it uses 294 pulls and records 420 losses. Both finish 48/48. The bot changes its own pulling behavior after training, so this is not an isolated crew effect. On Hard that policy's failure to pull after training produces 0/48 finishes; the no-crew policy finishes 48/48.
+
+Reproduce the first creek with `SAMPLES=48 CAREFUL=attentive LEVEL=usual npx tsx app/sim/audit/storyCreek.ts`, and the dry-creek pairs with `REAL=1 DEALS=48 DETAIL=1 LEVEL=usual RULES=34 npx tsx app/sim/audit/storyDryCreek.ts` and again with `RULES=35`. Use `WITHOUT` with the tool's move name and set `LEVEL` for the other trials. Every run replays its recorded moves. For `long-dry1~dry_thicket`, rules 34 has three available kinds and the careful bot does not finish by turn 80; rules 35 has seven and finishes its three beats on turns 19, 27 and 54. Its rules-35 replay is:
+
+```text
+story_dry_creek/wild/long-dry1~dry_thicket/35/evf201e2p0a1ep0a4f206ecea3f239eleseseselsa0f235elsep1sea0a0eselsea3f232elegsesesep2la1a1seseseselsa1f177ege2te11p4a0f259a0e8sep5a0f240a0sa1a1f177a2f198a3e5//kfirst_stream+volunteer,pull,crew,cull,hunt
+```
+
+**Skirmish recommendations, not changes:** later consider whether a chapter goal should reserve enough reachable species, whether early deer pressure needs a clearer response, and whether a crew's automatic pulling should be weighed against manual work. Compare each against existing Skirmish deals and replay versions before adopting it; these campaign bots do not establish player experience or a general difficulty ranking.
+
+## Story weed-arrival correction (task 168)
+
+**Expectation:** a new weed at End no longer interrupts the story counters, while a weed that stays or spreads as applicable still does. Rules 36 implements this only for the two story goal types. Rules 35 and older keep their behavior, including the dry-creek deal from rules 35.
+
+On `7ba72625` plus the rules-36 changes, base pack, Let them come, we compared 48 paired seeds per patch and difficulty on rules 35 and 36, with no missing pairs. The first-creek attentive bot has 120 turns; the dry-creek basic bot has 80. The usual first-creek starts, decks, arrivals and invaders, and the reported start, deck, later supplies and invaders of all 144 dry-creek deals, were unchanged across versions. Policies can make different later choices. The usual first-creek run took 5.2 seconds with other work running; the runs replay their moves. Losses and unused effort are means per game; effort is summed at turn ends.
+
+| Patch, difficulty | Care finishes 35 → 36 / 48 | Plant-only finishes 36 / 48 | Median beat turns 35 → 36 | Mean losses 35 → 36 | Mean unused effort 35 → 36 |
+|---|---:|---:|---|---:|---:|
+| Creek, Gentle | 48 → 48 | 0 | 14, 25 → 13, 23 | 5.1 → 4.6 | 76.2 → 75.3 |
+| Creek, Usual | 48 → 48 | 0 | 15, 25 → 12, 23 | 7.7 → 5.6 | 906.9 → 75.4 |
+| Creek, Hard | 48 → 48 | 0 | 15, 46 → 13, 24 | 13.1 → 7.3 | 978.4 → 72.6 |
+| Dry creek, Gentle | 48 → 48 | 0 | 13, 21, 43 → 13, 21, 43 | 2.1 → 2.1 | 712.8 → 672.5 |
+| Dry creek, Usual | 46 → 46 | 0 | 14, 23, 45 → 14, 23, 43 | 2.3 → 2.3 | 776.2 → 719.5 |
+| Dry creek, Hard | 48 → 48 | 0 | 16, 25, 57 → 16, 25, 45 | 2.2 → 2.2 | 1071.7 → 511.8 |
+
+No pair changed finish status. Beat timing changed in 38, 31 and 48 first-creek pairs and 10, 20 and 43 dry-creek pairs on Gentle, Usual and Hard respectively. The largest slower finish was first-creek `long-gentle-story021~empty_bank`: beats 15, 25 became 12, 36, with losses 6 → 10. Earlier completion of a beat can change later decisions, so this is not an isolated timing effect.
+
+| First-creek finishes / 48, rules 36 | All | No volunteer | No pull | No crew | No one-off hunt | No yearly hunt |
+|---|---:|---:|---:|---:|---:|---:|
+| Gentle | 48 | 0 | 0 | 48 | 0 | 48 |
+| Usual | 48 | 0 | 0 | 48 | 0 | 48 |
+| Hard | 48 | 0 | 0 | 48 | 0 | 2 |
+
+| Dry-creek finishes / 48, rules 36 | All | No volunteer | No pull | No crew | No cull | No mow | No fence |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Gentle | 48 | 0 | 46 | 48 | 48 | 0 | 0 |
+| Usual | 46 | 0 | 48 | 46 | 48 | 0 | 0 |
+| Hard | 48 | 0 | 48 | 48 | 47 | 0 | 0 |
+
+Across each set of 48 careful runs, first-creek manual pulls were 170 / 146 / 278, with 96 volunteer invitations and 48 each of crew, one-off hunt and yearly hunt. Dry-creek pulls were 164 / 219 / 349, mowing 259 / 268 / 252 and fences 404 / 427 / 518, with 48 each of volunteer, crew and cull, on Gentle / Usual / Hard. Removing a tool also affects prerequisites and policy choices. On Usual, removing the first-creek yearly hunt leaves 48 finishes but raises total losses from 269 to 390; removing the dry-creek crew leaves 46 finishes and raises losses from 111 to 117. These are bot-policy comparisons, not player feedback or isolated effects.
+
+Reproduce with `SAMPLES=48 CAREFUL=attentive LEVEL=usual RULES=35 npx tsx app/sim/audit/storyCreek.ts` and again with `RULES=36`; use `REAL=1 DEALS=48 DETAIL=1 LEVEL=usual RULES=35 npx tsx app/sim/audit/storyDryCreek.ts` and again with `RULES=36`. Set `LEVEL` and `WITHOUT` for the other trials. For `long-dry2~dry_thicket` on Usual, the dry-creek bot finishes its beats at 13, 16, 44 on rules 35 and 13, 16, 43 on rules 36. This rules-36 short code was decoded and replayed; its final recorded turn is 44:
+
+```text
+story_dry_creek/wild/long-dry2~dry_thicket/36/evf201e2p0la1a2f259esecseselsea0f235elsesea0f177ep1la0f189a1f239egsesesa2f232ege3te2p2a3f249a4f257e12a0e3sesesa4f177a2ep4a0f227a1e4//kfirst_stream+volunteer,pull,crew,cull,hunt
+```
+
 ## Dry creek campaign trial (tasks 169 and 161, December 2026)
 
 **Expectation:** the real campaign board can be finished by the care policy, while planting alone cannot. On the same 48 usual-difficulty seeds `long-dry1~dry_thicket` through `long-dry48~dry_thicket`, base pack, Let them come, rules 33 and an 80-turn limit, the expectation held:

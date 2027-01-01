@@ -109,6 +109,11 @@ export const LIGHTS = {
 } as const;
 export type Light = keyof typeof LIGHTS;
 
+/** Broad soil moisture conditions reported for a plant in a regional guide. */
+export const SOIL_MOISTURE = ['dry', 'moist', 'wet'] as const;
+/** Relative root depth as described by a source, not a measured game threshold. */
+export const ROOT_DEPTHS = ['shallow', 'medium', 'deep'] as const;
+
 /** What is eaten of an animal, when a link is only about that */
 export const ANIMAL_PARTS = {
   eggs: { label: 'eggs' },

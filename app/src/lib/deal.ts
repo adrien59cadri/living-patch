@@ -5,6 +5,7 @@ import type { InteractionVerb } from '../../../pack-tools/lib/interactions';
 import type { Deck, Species, Symbiosis } from '../types';
 import type { Board, DeckRules, Invader, Link, Need, Neighbor, SoftNeed } from './board';
 import { chaptersOf } from './chapters';
+import { bankMixPlants } from './bankMix';
 import { PLANT_FORMS } from './designTokens';
 import { DRY_BANK_TREES } from './dryCreek';
 import { isThreatened, likesWetGround, livesInPond, livesOnlyInPond, wayOf } from './ground';
@@ -13,13 +14,13 @@ import { MOST_DEER, STARTING_HERD } from './herd';
 import { dealOf, invasionInterval, levelOf, troubleAt } from './level';
 import { DECK_SIZE, DRIVES_PEST_OUT, HEDGE_KINDS, INVADERS_ARRIVE, LIVING_BANK, LONG_DECK_SIZE, MOST_DISCOVERIES, POND_PLANTS, ROOM, SETBACK_STRIKES } from './numbers';
 import { seededRandom } from './random';
-import { DRY_CREEK_RULES, LONG_RULES, PATCH_PRESSURE_RULES, STORY_CREEK_NO_BEAVERS_RULES, playable } from './rules';
+import { DRY_CREEK_DEAL_RULES, DRY_CREEK_RULES, LONG_RULES, PATCH_PRESSURE_RULES, STORY_BANK_MIX_RULES, STORY_CREEK_NO_BEAVERS_RULES, playable } from './rules';
 import { pillarsOf } from './score';
 import { SETBACKS } from './setbacks';
 import { belongsIn, settingById } from './settings';
 import { settlementChapters } from './settlement';
 import { SLOW_DEER, isSlowSeed } from './slow';
-import { POND, atHomeAt, fitAt } from './water';
+import { MEADOW, POND, atHomeAt, fitAt } from './water';
 import { WISH_KINDS, isInGroup } from './wishes';
 import type { GroupId, Wish, WishKind } from './wishes';
 
@@ -309,6 +310,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   const random = seededRandom(dealOf(seed));
   const { region, grazer, neighbors: nextDoor = [], help, opens, roads, start: situation } = rules;
   const isDryCreek = isLong && version >= DRY_CREEK_RULES && rules.id === 'story_dry_creek' && situation?.id === 'dry_thicket';
+  const isBankMix = isLong && version >= STORY_BANK_MIX_RULES && rules.id === 'story_creek' && situation?.id === 'empty_bank';
   const lands = situation?.land ? rules.lands.filter(l => l.land === situation.land) : rules.lands;
   const begins = situation ?? rules.begins_with;
   const local = allSpecies
@@ -397,6 +399,13 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   if (isDryCreek) {
     if (!DRY_BANK_TREES.every(id => plants.has(id))) return null;
     DRY_BANK_TREES.forEach(choose);
+    if (version >= DRY_CREEK_DEAL_RULES) {
+      available.filter(s => depth.has(s.id) && fitAt(s, MEADOW) === 'none' && atHomeAt(s, POND, true)).forEach(s => choose(s.id));
+    }
+  }
+  if (isBankMix) {
+    if (!bankMixPlants.every(id => plants.has(id))) return null;
+    bankMixPlants.forEach(choose);
   }
   if (isBehindDam && isLong) {
     knownFirst([...plants].filter(id => !chosen.has(id) && atHomeAt(byId.get(id)!, POND))).slice(0, POND_PLANTS).forEach(choose);
@@ -529,7 +538,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     setting, speciesById: byId, needs, eats, hunters, start, comers, hasNeighbors: nextDoor.length > 0 && comers.length > 0, deck, pondLife, wetLife, spareBank,
     pestEaters: coming.flatMap(i => (i.pest ? [i.pest.eatenBy] : [])), skipsWater: isBehindDam || isField || isShady || isHedged || land === 'marsh',
     hasGrazer: !!grazer,
-    situation, laterPlants, version,
+    situation, laterPlants, version, earlyBank: isBankMix ? bankMixPlants : [],
     isBest: id => (isBehindDam ? atHomeAt(byId.get(id)!, POND, true) : atHome(id)),
     isRare: id => isThreatened(byId.get(id)!),
     pillarsAmong: ids => pillarsOf({ links, speciesById: byId }, ids).size,

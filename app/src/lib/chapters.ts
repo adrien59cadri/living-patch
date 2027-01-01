@@ -4,9 +4,10 @@ import type { Species, Start } from '../types';
 import { damBuilders, isThreatened, isWet, likesWetGround } from './ground';
 import { floorPlants } from './landSteps';
 import { dryTrees, dryWaterLife } from './dryCreek';
+import { bankMixOf } from './bankMix';
 import { BEAVERS_DAM, HEDGE_KINDS, KEYSTONE_LINKS, LIVING_BANK, PILLAR_LINKS, THRIVING_AT } from './numbers';
 import { isThriving, pillarsOf } from './score';
-import { LAND_GOALS_RULES, LONG_RULES, STAYING_INVADERS_RULES } from './rules';
+import { LAND_GOALS_RULES, LONG_RULES, STAYING_INVADERS_RULES, STORY_WEED_ARRIVAL_RULES } from './rules';
 import { bankOf, hedgeOf, setbackOf } from './trouble';
 import type { Board, GameState, Need } from './board';
 import { belongsIn, onlyIn, settingById } from './settings';
@@ -30,6 +31,7 @@ export type ChapterGoal =
   | { kind: 'water_life'; count: number }
   | { kind: 'bank' }
   | { kind: 'bank_kinds'; count: number }
+  | { kind: 'bank_mix' }
   /** Enough kinds of hedge trees and shrubs to join up the hedges */
   | { kind: 'hedges' }
   /** Kinds that need clean gravel in the stream */
@@ -148,6 +150,7 @@ interface Dealt {
   situation?: Start;
   /** Plants on top of the cards, for the third chapter */
   laterPlants: string[];
+  earlyBank?: readonly string[];
   version: number;
   /** Has all the room it wants on this land as it is at the start */
   isBest: (id: string) => boolean;
@@ -179,7 +182,7 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
     }
     return held;
   };
-  const water = skipsWater ? new Set<string>() : withThoseRelying(new Set(deck.filter(isWater)));
+  const water = skipsWater ? new Set<string>() : withThoseRelying(new Set(deck.filter(id => isWater(id) && !dealt.earlyBank?.includes(id))));
 
   // Nothing here hunts them, and they hunt more than insects
   const early = deck.filter(id => !water.has(id));
@@ -203,7 +206,7 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
   {
     // As many of those that do well here as of the others, and never the only food or home of an animal dealt before
     const eaters = dealtFirst.filter(id => needs.has(id));
-    const isAskedFor = (id: string) => situation?.goal === 'bank' && !!speciesById.get(id)!.holds_banks;
+    const isAskedFor = (id: string) => !!dealt.earlyBank?.includes(id) || situation?.goal === 'bank' && !!speciesById.get(id)!.holds_banks;
     const isSpare = (id: string) => !isAskedFor(id) && eaters.every(e => needs.get(e)!.every(n => !n.providers.includes(id)
       || n.providers.filter(p => p !== id && !held.has(p) && (start.includes(p) || dealtFirst.includes(p))).length > 1));
     for (const isBest of [true, false]) {
@@ -404,16 +407,29 @@ export function goalsNow(board: Board, state: GameState): Progress[] {
         return { met: beavers >= BEAVERS_DAM && wet && kinds >= 4 && quiet >= 5,
           text: 'Beavers, water life and five quiet turns',
           progress: `${Math.min(beavers, BEAVERS_DAM)} of ${BEAVERS_DAM} beavers · ${wet ? 'marsh or pond' : 'too dry'} · ${Math.min(kinds, 4)} of 4 water kinds · ${Math.min(quiet, 5)} of 5 quiet turns`,
-          help: 'Keep four beavers, at least marsh, and four other kinds that cannot live on dry meadow. Five quiet turns have no species lost or weeds spreading.' };
+          help: `Keep four beavers, at least marsh, and four other kinds that cannot live on dry meadow. Five quiet turns have no species lost or weeds spreading.${(board.rules ?? 0) >= STORY_WEED_ARRIVAL_RULES ? ' A newly arriving weed does not interrupt the count.' : ''}` };
       }
       case 'bank': return count(`${LIVING_BANK} trees or shrubs that hold the bank`, bankOf(board, state.patch).length, LIVING_BANK, 'Their roots hold the soil when it floods. Their cards say so.');
       case 'bank_kinds': return count(`${goal.count} kinds of plants that hold the bank`, bankOf(board, state.patch).length, goal.count, 'Their cards say they hold the bank.');
+      case 'bank_mix': {
+        const mix = bankMixOf(state.patch);
+        const missing = [!mix.rush && 'deep-rooted rush', !mix.shrub && 'bank shrub', !mix.tree && 'bank tree'].filter(Boolean);
+        return { met: missing.length === 0, text: 'Grow a mix to hold the bank',
+          progress: missing.length ? `Missing: ${missing.join(', ')}` : 'Rush, shrub and tree',
+          help: 'Grow a deep-rooted rush, a bank shrub and a bank tree. Read the field guide to find out which plants can help.' };
+      }
       case 'hedges': return count(`${HEDGE_KINDS} kinds of hedge trees and shrubs`, hedgeOf(board, state.patch).length, HEDGE_KINDS, 'Such as oak, hazel, hawthorn and gorse. Their cards say so. Together they stop muddy runoff.');
       case 'gravel': return count(`${goal.count} kinds that need clean gravel`, state.patch.filter(id => board.speciesById.get(id)!.clean_gravel).length, goal.count, 'Salmon, trout, brook lampreys and pearl mussels. Mud in the stream drives them out.');
       case 'top_hunters': return count(`${goal.count} hunters that nothing here hunts`, here(board.topHunters!), goal.count, 'Such as hawks, owls and foxes. Each needs prey to live on.');
       case 'clear': return count((board.rules ?? 0) >= STAYING_INVADERS_RULES ? `${goal.turns} turns in which no invader stays` : `${goal.turns} turns without an invader`, state.turn - Math.max(long.lastInvader ?? 0, long.began ?? 0), goal.turns, 'Pull invaders out as soon as they come, and plant natives in their place.');
-      case 'weed_free': return count(`${goal.turns} turns without weeds`, board.invaders.some(i => !i.pest && state.cover[i.species.id] > 0) ? 0 : state.turn - Math.max(long.lastWeed ?? 0, long.began ?? 0), goal.turns, 'Pull out invasive plants and keep them from returning.');
-      case 'quiet': return count(`${goal.turns} quiet turns`, animals.length < goal.animals || state.herd > goal.most ? 0 : state.turn - Math.max(long.lastUnquiet ?? 0, long.began ?? 0), goal.turns, `Keep at least ${goal.animals} animal kinds and at most ${goal.most} deer, without losing a species or weeds spreading.`);
+      case 'weed_free': {
+        const newArrivalRule = (board.rules ?? 0) >= STORY_WEED_ARRIVAL_RULES;
+        const have = !newArrivalRule && board.invaders.some(i => !i.pest && state.cover[i.species.id] > 0)
+          ? 0 : state.turn - Math.max(long.lastWeed ?? 0, long.began ?? 0);
+        return count(newArrivalRule ? `${goal.turns} turns in which no weed stays` : `${goal.turns} turns without weeds`, have, goal.turns,
+          newArrivalRule ? 'Only weeds already here that stay through the turn reset the count. New arrivals do not.' : 'Pull out invasive plants and keep them from returning.');
+      }
+      case 'quiet': return count(`${goal.turns} quiet turns`, animals.length < goal.animals || state.herd > goal.most ? 0 : state.turn - Math.max(long.lastUnquiet ?? 0, long.began ?? 0), goal.turns, `Keep at least ${goal.animals} animal kinds and at most ${goal.most} deer, without losing a species or weeds spreading.${(board.rules ?? 0) >= STORY_WEED_ARRIVAL_RULES ? ' A newly arriving weed does not interrupt the count.' : ''}`);
       case 'pillars': return count(`${goal.count} pillars`, pillarsOf(board, state.patch).size, goal.count, `Species with ${PILLAR_LINKS} links or more in your patch, or ${KEYSTONE_LINKS} for a keystone. They have a green 🔗.`);
       case 'storm': {
         const { setback, strikes } = setbackOf(board, state);

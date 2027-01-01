@@ -49,7 +49,7 @@ They share the species, links, sources, pictures and rules of the simulation. Th
 | **Skirmish** | One patch for its own sake. Today's patch, Long and Practice | Built |
 | **Archive**, on the side | The world map as it is today, to look at and learn from | Built. Gets nothing new |
 
-**The campaign comes first.** (Player, December 2026.) A new player starts in the campaign, which works as the tutorial. Skirmish and the daily puzzle are there too, though the puzzle is hard without knowing how the game works ([task 172](tasks.md#172-new-players-start-in-the-campaign)).
+**The campaign comes first.** (Player, December 2026.) A new player starts in the campaign, which works as the tutorial. Skirmish and the daily puzzle are there too, though the puzzle is hard without knowing how the game works ([task 172](tasks-done.md)).
 
 **Technology is earned in the campaign.** (Player, December 2026.) What the campaign has not unlocked can't be used in Skirmish, even where Skirmish offers it ([task 171](tasks.md#171-skirmish-uses-what-the-campaign-unlocked)). Games already begun play as they did. Still open: whether this holds for the daily puzzle, and for tools that the campaign does not have yet.
 
@@ -78,7 +78,7 @@ Both are invented places on a small stream in eastern Pennsylvania. The second o
 
 ### Planned: an upstream meadow and fishing pond
 
-The player added a **meadow ③** and a **fishing pond ④**, both upstream of ①, from the [walk notes](notes/2026-12-30-walk.md#level-1-part-2-creek-ponds-and-meadow). These are invented places in the same eastern Pennsylvania watershed, not claims about Peace Valley Park. They stay locked until built. For now ② still completes the playable level; [task 190](tasks.md#190-show-the-meadow-and-the-pond-on-level-1) only shows the two planned places.
+The player added a **meadow ③** and a **fishing pond ④**, both upstream of ①, from the [walk notes](notes/2026-12-30-walk.md#level-1-part-2-creek-ponds-and-meadow). These are invented places in the same eastern Pennsylvania watershed, not claims about Peace Valley Park. They stay locked until built. For now ② still completes the playable level. The level page shows the planned places and offers three drawings of the same map; its choice stays on the device until a later task removes the chooser.
 
 ```
  ③ Meadow · · · wildlife corridor · · · ④ Fishing pond
@@ -97,7 +97,7 @@ The dotted line is a proposed land corridor, not a water connection. The pond ha
 
 **Unlocks and decisions.** Recommend automatic mowing from ③ and the land-corridor technique from ④, as in the notes. The notes disagree whether ④ unlocks a fish ladder *and* a corridor or one *or* the other. Recommend keeping the ladder as a separate, conditional future unlock, not an automatic benefit: first identify a retained human-made barrier and check passage by species and direction. Never place a ladder on a beaver dam ([fish-passage evidence](knowledge/fish-passage.md#choosing-an-intervention)). The player may change this recommendation.
 
-**For the player:** Is the proposed fishing-pond problem and focal mussel the right story, and should finishing ② open ③ and ④ as a choice? Is the pond's ladder an additional unlock or an alternative to the corridor? Goldenrod and the mussel are focal candidates until keystone status and local use are checked. Build nothing on an answer that changes the chosen story without that answer.
+**Decided by the player** (December 2026). Finishing ② opens both ③ and ④, and choosing which to do first is the player's strategy. The pond matters because it gives animals around it water and food, crayfish and fish among them; doing it first can be the smarter choice, and the game does not say so. **No patch of level 1 depends on a species of another patch.** That needs ranges for animals, a later feature meant for level 3 and not designed. So the corridor gets no cross-patch effect in level 1, and the fish ladder stays open. Goldenrod and the mussel remain candidates until checked.
 
 **Delivery.** [Task 193](tasks.md#193-research-the-fishing-pond-and-its-connections) checks the pond and route; [194](tasks.md#194-build-the-campaign-meadow) builds the meadow after the thicket work; [195](tasks.md#195-build-the-campaign-fishing-pond) builds the fishing pond after its evidence; [196](tasks.md#196-connect-the-meadow-and-the-fishing-pond) trials their corridor; and [197](tasks.md#197-balance-the-expanded-first-level) measures the expanded level. The existing meadow and pond decks are references, not ready-made story decks. In particular, the beaver pond's dam rules do not describe the fishing pond. New campaign data and rules must preserve non-campaign saves from rules 24 onward and snapshot any starting help and learned tools for replay. No campaign mechanics are changed by this plan.
 
@@ -133,7 +133,7 @@ Drawn by the player. **This is the whole technology tree, as far as we know it t
 - **The campaign is played as Let them come**, all of it. The player cares for the land and plants. Animals come by themselves when they find what they need, the beavers too
 - **Tools are balanced for the campaign first.** Any price or strength may change for it. Skirmish follows later, with the numbers that worked. Until then it stays as it is
 - Each change gets a new rules number, and games in progress keep theirs
-- Each campaign map is measured before it ships ([task 168](tasks.md#168-balance-the-first-campaign-map))
+- Each campaign map is measured before it ships ([task 168](tasks-done.md))
 
 ### Each patch has its own pressures
 

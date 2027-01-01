@@ -55,7 +55,7 @@ export default function HowToPlayPage() {
       <div>
         <Crumbs />
         <h1 className="mt-1 text-2xl font-bold text-stone-800">How to play</h1>
-        <p>New here? The guided game teaches the basics by doing them, in about a minute.</p>
+        <p>New here? Start with the campaign. The guided game teaches Skirmish basics in about a minute.</p>
         <Link to="/play/today?guide=1" className={`${ACTION_STYLE} mt-2 inline-block px-3 py-1.5`}>Play the guided game</Link>
       </div>
 
@@ -87,8 +87,8 @@ export default function HowToPlayPage() {
           {' '}The <Link to="/play/world" className="font-semibold text-emerald-700 underline">Archive</Link> is the old world map, where patches help each other. It can still be played, but is no longer developed.
         </p>
         <p>In the story campaign, each patch offers its own work. Invite volunteers before weeding, a one-off hunt or mowing; pull a weed before training a crew, and hunt once before a yearly hunt. Techniques you use stay known in later new patches, but volunteers must be invited in each patch.</p>
-        <p>At the first creek, bring the herd down to two, keep weeds out for three turns and grow three kinds that hold the bank. Then keep eight animal kinds for five quiet turns, with no species lost, no weed spreading and the herd at two or fewer. A weed that spreads before a crew pulls it interrupts the run.</p>
-        <p>At the dry creek, mow one third at a time and plant a bank tree before the opening closes after four turns. Grow willow, silver maple and river birch; fences or one hunt can protect them. When all three thrive, beavers can come. Four raise the water every third turn; without them it falls. Rising water can kill a bank tree, leaving nesting holes. Finish with four beavers, marsh or pond, four kinds that need water, and five turns without a loss or weed spreading.</p>
+        <p>At the first creek, bring the herd down to two, keep weeds from staying for three turns and grow three kinds that hold the bank. Then keep eight animal kinds for five quiet turns, with no species lost, no weed spreading and the herd at two or fewer. In new games at either creek, a weed arriving at the end of a turn does not interrupt these counts; pull it before the next turn ends. A weed that spreads before a crew pulls it interrupts quiet turns. Older games keep their original rules.</p>
+        <p>At the dry creek, mow one third at a time and plant a bank tree before the opening closes after four turns. Grow willow, silver maple and river birch; fences or one hunt can protect them. When all three thrive, beavers can come. Four raise the water every third turn; without them it falls. Rising water can kill a bank tree, leaving nesting holes. Finish with four beavers, marsh or pond, four kinds that need water, and five turns without a loss or weed spreading. New games include the available water-dependent kinds, but they still need a suitable home and food. Older games keep their original deal.</p>
         <Mode name="Today's patch" goal={`the most points in ${TURNS} turns.`}>
           <p>
             A new puzzle each day, the same for everyone. Stars show how close you came to the best game the computer found. A wish, such as bringing
@@ -273,7 +273,7 @@ export default function HowToPlayPage() {
           <li>
             <strong>Setbacks</strong> are announced from the start. You can get ready for a flood, a drought or a dam break for {PROTECT_COST}, one time. In a long game it costs {LASTING_COST} and lasts for good.
             There, {MIX_KINDS} kinds of plants or more also halve what a blight takes. Against a flood you can instead plant a living
-            bank: {LIVING_BANK} kinds of streamside trees or shrubs, such as black willow or buttonbush.
+            bank: {LIVING_BANK} kinds of streamside trees or shrubs, such as black willow or buttonbush. The first story creek also asks for a mix of rush, shrub and tree as a separate goal; that mix alone does not stop a flood.
             In the Élorn valley in France, {HEDGE_KINDS} kinds of hedge trees and shrubs keep mud out of the stream and prevent evaporation on the first turn of a drought.
             <ul className="mt-1 space-y-1">
               {Object.values(SETBACKS).map(({ id, icon, name, does }) => <li key={id}>{icon} <strong>{name}</strong>: {does}.</li>)}

@@ -173,9 +173,15 @@ The [learning tree](../app/src/lib/tree.ts) controls which new jobs the player s
 
 ## Story campaign
 
-The invented first creek uses the Pennypack deck as a regional analogue. From rules 32 its first beat replaces ordinary chapter goals with at most two deer, three turns with no weeds remaining, and three bank-holding plant kinds. Its second needs eight animal kinds followed by five quiet turns: at least eight animals throughout, no species lost, no weed spreading or arriving, and the herd at two or fewer. A weed that spreads before a crew pulls it still interrupts the run. From rules 34 beavers are absent from this first creek; older games keep their original deal.
+The invented first creek uses the Pennypack deck as a regional analogue. From rules 32 its first beat replaces ordinary chapter goals with at most two deer, three turns with no weeds remaining, and three bank-holding plant kinds. Its second needs eight animal kinds followed by five quiet turns: at least eight animals throughout, no species lost, no weed spreading or arriving, and the herd at two or fewer. From rules 34 beavers are absent from this first creek; older games keep their original deal.
 
 From rules 33 the invented dry creek opens next. Mowing opens one third; an unplanted opening closes after four turns. A lost bank tree leaves an opening that can be replanted. Three thriving kinds let beavers arrive; four raise water one step every third turn, while fewer let it fall. On a rise to pond, one bank-tree kind dies standing, leaving nesting holes. Black willow has room for 12 even when dry, so the three-tree goal is reachable. The final beat needs marsh, four beavers, four kinds that need water, and five turns without loss or weed spread. The patch permits one hunt, not a yearly hunt. [Penn State](https://extension.psu.edu/multiflora-rose-control-in-pastures) describes repeated mowing as rose control; the [Pennsylvania Game Commission](https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/beaver) describes beaver food and dams. The counts, timing, tree loss and capacity are game choices, not measurements of this fictional site. Older games keep their rules.
+
+From rules 35 the dry creek includes its available water-dependent species and their food in the deal, so the four-kind goal is not impossible merely because too few kinds were dealt. They still need suitable habitat and food to arrive or remain. Earlier deals and other places are unchanged.
+
+From rules 36 a new weed arriving at End does not interrupt the first creek's weed-free or quiet-turn counts, or the dry creek's quiet turns. For the weed-free count, only a weed present when the player ended the turn that stays through that turn resets progress; a weed removed and replaced by a new arrival does not. A weed that was present and spreads before a crew pulls it still interrupts quiet turns. Earlier games keep their original counters.
+
+From rules 37 the first creek asks for a deep-rooted rush, a bank shrub and a bank tree. Its field guide identifies the sourced examples; the opening deal makes them available. This chapter goal does not change flood protection: three bank-holding trees or shrubs still stop a flood. Earlier saves keep their original goal and deal.
 
 ## Campaign trial
 

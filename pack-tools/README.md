@@ -33,6 +33,11 @@ The data behind the app, and the tools that check it.
 Each region has one guide, so everyone who has it sees the same. Regions are plain names: the app does not know
 that two of them overlap, and does not need to.
 
+Regional plant records may include `soil` (dry, moist, wet), `shade` (the existing light vocabulary), and
+`root_depth` (shallow, medium, deep). Each recorded field includes its own source and exact supporting quote.
+These are broad descriptions, not measured depth thresholds or new game rules. Omit an unsupported field: missing
+means unknown, and existing game behavior remains the default. Do not copy root-depth labels between regions.
+
 ## Words
 
 Use a word that is already in `lib/vocabulary.ts` if it fits. Add one only when three species need it, or when it

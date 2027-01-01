@@ -1,5 +1,6 @@
 import { useId, useImperativeHandle, useMemo, useRef, useState, type RefObject } from 'react';
 import { ACTIONS } from '../../lib/actions';
+import { bankMixOf } from '../../lib/bankMix';
 import type { Board, GameState, Move } from '../../lib/board';
 import { isOver } from '../../lib/ground';
 import { canDo, priceOf } from '../../lib/prices';
@@ -51,6 +52,7 @@ function Section({ board, state, flow }: Omit<Props, 'onMove'> & { flow: Flow })
   const dam = p.basin || state.long?.damUntil !== undefined;
   const shape = waterShape(board, stored);
   const isWooded = ['woods', 'shady_woods'].includes(board.setting.id);
+  const bankMix = board.chapters?.[0]?.goals.some(goal => goal.kind === 'bank_mix') ? bankMixOf(state.patch) : null;
   const clip = useId();
   return (
     <svg viewBox="0 0 320 100" aria-hidden="true" className="w-full max-w-sm mx-auto" fontSize="11" textAnchor="middle">
@@ -60,11 +62,16 @@ function Section({ board, state, flow }: Omit<Props, 'onMove'> & { flow: Flow })
       <path fill="#78a577" d="M0 47Q48 29 90 43L126 50H209Q266 25 320 44V100H0Z" />
       <path fill="#926444" d="M0 50Q52 36 98 50H220Q256 34 320 48V100H0Z" />
       <path fill="#75492f" d="M0 78Q52 66 99 79H217Q258 63 320 78V100H0Z" />
-      {[12, 73, 253, 299].map(x => <g key={x} transform={`translate(${x} 43)`}>
+      {!bankMix && [12, 73, 253, 299].map(x => <g key={x} transform={`translate(${x} 43)`}>
         {isWooded ? <path d="M0 0V-8H-8L2 -28L12 -8H4V0Z" fill="#2f6340" />
           : <path d="M0 0Q-3 -16 -9 -19Q-5 -18 0 -10L3 -23L4 -10L12 -17L5 0" fill="#417548" />}
         <path d="M2 2L0 12L6 21M0 12L-6 17" stroke="#e1b987" fill="none" />
       </g>)}
+      {bankMix && <g stroke="#e1b987" fill="none" strokeWidth="1.5">
+        {bankMix.rush && <g><path d="M75 48l-4 23m4-23 4 25m-4-25-10 18m10-18 10 18" /><path d="M75 48v-15m0 15-6-12m6 12 6-14" stroke="#417548" strokeWidth="2" /></g>}
+        {bankMix.shrub && <g><path d="M253 48l-8 22m8-22 8 22m-8-22v28" /><path d="M242 45q0-12 11-12t11 12Z" fill="#548446" stroke="#417548" /></g>}
+        {bankMix.tree && <g><path d="M297 48l-13 29m13-29 12 30m-12-30v37" /><path d="M294 48V29h6v19" stroke="#69432b" strokeWidth="5" /><circle cx="297" cy="24" r="13" fill="#346b3e" stroke="#346b3e" /></g>}
+      </g>}
       <clipPath id={clip}><path d={BEDS[shape]} /></clipPath>
       <path d={BEDS[shape]} fill="#fff7e7" />
       <g clipPath={`url(#${clip})`}>
@@ -102,6 +109,7 @@ export function WaterBox({ board, state, onMove, water }: Props & { water?: Wate
   const [flow] = flows;
   const { stored, hollow, leak, crest, target } = state.store!;
   const { basin, tide, stream } = profiles[board.setting.id];
+  const bankMix = board.chapters?.[0]?.goals.some(goal => goal.kind === 'bank_mix') ? bankMixOf(state.patch) : null;
   const [choice, setChoice] = useState<{ turn: number; open: boolean; warned: boolean }>();
   const open = choice?.turn === state.turn && (!warn || choice.warned) ? choice.open : state.turn === 0 || !!warn;
   useImperativeHandle(water?.reveal, () => () => {
@@ -143,6 +151,7 @@ export function WaterBox({ board, state, onMove, water }: Props & { water?: Wate
       </div>
       <Section board={board} state={state} flow={flow} />
       <div className="space-y-1 px-3 py-2">
+        {bankMix && <p>Bank roots: {Object.values(bankMix).filter(Boolean).length} of 3 plant groups growing. {Object.values(bankMix).every(Boolean) ? 'The bank has a mix of roots.' : 'The bank is still partly bare.'}</p>}
         <p className="font-medium">{result(flow, stored)}</p>
         {basin && <>
           <p>{leak ? 'The dam leaks. Mend it to hold more water.' : crest < profiles[board.setting.id].capacity ? 'The dam is lower but does not leak. Build it higher to hold more water.' : 'Dam is sound. You can mend it once it leaks.'} {repairNews(board, state)}</p>
