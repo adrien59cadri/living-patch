@@ -39,6 +39,27 @@ const resumeStory = async (page: import('@playwright/test').Page) => {
   await page.getByRole('region', { name: 'Campaign map' }).getByRole('button', { name: /^Begin / }).click();
 };
 
+test('a first-creek species card does not mention beavers', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await blockExternalImages(page);
+  await page.addInitScript(rules => {
+    localStorage.setItem('living-patch-game-guide', '{"done":true}');
+    localStorage.setItem('living-patch-game-story-campaign-v2', JSON.stringify({
+      id: 'first_stream', done: 0, isPlaying: true, chosen: [], from: 0, seconds: 0,
+      games: { story_creek: { seed: 'long-first2~empty_bank', moves: [], rules, campaignKnownAtStart: [] } },
+    }));
+  }, LONG_RULES);
+  await page.goto('/#/play/story-map');
+  await resumeStory(page);
+  await page.getByRole('button', { name: 'Read more about Black Willow' }).click();
+  const dialog = page.getByRole('dialog', { name: 'About Black Willow' });
+  await expect(dialog).toContainText('catkins');
+  await expect(dialog).not.toContainText(/beavers?/i);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  await page.setViewportSize({ width: 360, height: 740 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+});
+
 test('campaign levels form an accessible route through each state on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await blockExternalImages(page);

@@ -86,6 +86,17 @@ describe('the first story creek', () => {
     expect(restartStoryLevel(story)).toEqual(newCampaign(story));
   });
 
+  it('keeps first-creek species descriptions free of beavers without changing other places', () => {
+    const descriptions = [...board.speciesById.values()].map(species => species.functional_description);
+    expect(descriptions.join(' ')).not.toMatch(/beavers?/i);
+    expect(board.speciesById.get('plant_black-willow')?.functional_description).toContain('catkins');
+    const dry = campaignBoard(story, 'story_dry_creek', {
+      ...game, seed: 'long-dry1~dry_thicket',
+    }, storyData)!;
+    expect(dry.speciesById.get('plant_black-willow')?.functional_description).toMatch(/beaver/i);
+    expect(data.species.find(s => s.id === 'plant_black-willow')?.functional_description).toMatch(/beaver/i);
+  });
+
   it('starts on its own creek with the specified pressures, tools and exact beat goals', () => {
     const state = startGame(board);
     expect([board.setting.id, board.animalsCome, state.herd]).toEqual(['creek', true, 6]);
