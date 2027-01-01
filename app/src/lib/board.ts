@@ -151,6 +151,8 @@ export interface GameState {
   /** What there is to spend on new species */
   effort: number;
   patch: string[];
+  /** Planted this turn, before roots can hold against a flood. */
+  freshPlants?: string[];
   row: string[];
   deck: string[];
   /** How many of each species in the patch. See countOf */
