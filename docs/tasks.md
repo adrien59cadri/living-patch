@@ -52,7 +52,6 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | Open |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
 | 200 | [Floods thin plants instead of removing them](#200-floods-thin-plants-instead-of-removing-them) | Script, then rules | Large | 1 | Open |
-| 193 | [Research the fishing pond and its connections](#193-research-the-fishing-pond-and-its-connections) | Research | Medium | 1 | Open |
 | 194 | [Build the campaign meadow](#194-build-the-campaign-meadow) | Data, game | Large | 1 | Open |
 | 195 | [Build the campaign fishing pond](#195-build-the-campaign-fishing-pond) | Data, game | Large | 1 | Open |
 | 196 | [Connect the meadow and the fishing pond](#196-connect-the-meadow-and-the-fishing-pond) | Script, then game | Large | 1 | Later |
@@ -575,12 +574,6 @@ From the player: technology is earned in the campaign. What it has not unlocked 
 - A locked tool says where to learn it
 
 **Done when** tests cover a new game with nothing, something and everything unlocked, older games play back the same (`npm run parity`), and the design and How to play say it.
-
-## 193. Research the fishing pond and its connections
-
-For the [proposed fishing pond](story-campaign.md#planned-an-upstream-meadow-and-fishing-pond), find evidence for local pond conditions, nutrient reduction and habitat, and check whether eastern elliptio and its fish hosts occur in a suitable pond. Check the meadow–pond corridor's possible users, barrier and direction, and a fish route separately. A fish ladder needs an evidenced retained human-made barrier and species-specific passage; never put one on a beaver dam.
-
-**Done when** sources and limits are recorded, candidate residents and interactions are verified or deferred, and the player has a recommendation for any unresolved story or ladder choice. Research alone changes no pack or game rule.
 
 ## 194. Build the campaign meadow
 
