@@ -165,6 +165,19 @@ describe('rules', () => {
     expect(plants('drought')).toEqual(['cattail']);
   });
 
+  it.each([[37, 5, 0], [38, 1, 0], [38, 2, 1], [38, 5, 3]])('rules %i flood cover %i leaves %i after growth', (rules, cover, left) => {
+    const wet = new Map([...small.speciesById].map(([id, s]) => [id, { ...s, habitat: ['forest' as const] }]));
+    const board = { ...small, rules, speciesById: wet, setback: SETBACKS.flood, browsed: new Map() };
+    const before = at(board.setbackStrikes - 1, { patch: ['oak'], count: { oak: cover } });
+    const after = play(board, before, end);
+    expect(after.patch.includes('oak')).toBe(left > 0);
+    if (left) expect(after.news).toContain(`The flood thinned ${nameOf(board, 'oak')} to ${left}.`);
+    expect(before.count.oak).toBe(cover);
+    const fresh = play(board, { ...before, freshPlants: ['oak'] }, end);
+    expect(fresh.patch).not.toContain('oak');
+    expect(fresh.freshPlants).toBeUndefined();
+  });
+
   it('can stop a setback for effort, without the bonus', () => {
     const wet = new Map([...small.speciesById].map(([id, s]) => [id, { ...s, habitat: ['forest' as const] }]));
     const board = { ...small, speciesById: wet, setback: SETBACKS.flood, browsed: new Map() };
