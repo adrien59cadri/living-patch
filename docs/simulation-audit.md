@@ -538,3 +538,21 @@ Sources point to shade and ground cover, not to a number of kinds ([task 91](htt
 Chapter 4 can now be finished without the trained group: in 0 deals before, in 22 to 24 now. With everything known, all chapters end at the same turn as before, or up to 2 turns sooner. Random cards never get there.
 
 **Limits.** The number of kinds is a game number, not from a source. What was read since points to shade and ground cover, not to a number of kinds ([task 91](https://github.com/adrien59cadri/living-patch/pull/325)). A person may forget a weed that the simple player always pulls.
+
+## A mown third and an unmown refuge (task 194)
+
+Expect rotation to maintain cover more often than repeatedly cutting the same third for the same effort. [Meadow evidence](sheets/pennsylvania.md#meadow) supports trying a rotation. Neither the local comparison nor wildlife guidance supplies these costs, timings or effects.
+
+Run `npx tsx app/sim/audit/meadowRefuge.ts` (7.1 seconds after a one-deal smoke run). Base 9fe65bf, rules 37, base pack, Let them come, care without normal mowing, 48 turns. Five policies start the same 24 archive Meadow deals, long-w1 through long-w24. All pairs present. Card choices can diverge after spending. No movement or supplies from other patches.
+
+Start three equal parts at age zero. Starting at turn 6, pay four per third every two turns, or twelve every six turns for all three. Skip unaffordable cuts. After three rotating cuts the automatic policy buys a plan for twenty when affordable. Subsequent cuts are free. At the start of each End, the oldest part sets the whole board's woody step, one per four turns, capped at thicket. The normal End still runs. A refuge is aged three to seven. From End 13 require six consecutive checks with a refuge, no part aged eight, three open-ground plant kinds and four animal kinds.
+
+| Policy | Met / 24 | Thirds cut | Effort paid | Ends without refuge / 864 | Total losses |
+|---|---:|---:|---:|---:|---:|
+| Leave alone | 0 | 0 | 0 | 864 | 1344 |
+| Whole | 0 | 162 | 648 | 654 | 915 |
+| Same third | 0 | 504 | 2016 | 864 | 1117 |
+| Rotate | 24 | 504 | 2016 | 0 | 330 |
+| Rotate then automate | 24 | 504 | 1444 | 0 | 371 |
+
+On long-w1 both rotations first passed at End 18. Automation saved 32 effort but losses rose from eight to ten. All 24 bought the plan. Offer it as an option after learning rotation. Cutting everything together can never provide six consecutive refuge checks under this definition. The test measures scheduling, with a strong penalty for even one old part. It does not simulate flowering, nesting, wildlife survival by parcel or a new campaign deal. Require a separate playable trial with the actual story deck and two beat goals before unlocking the card.
