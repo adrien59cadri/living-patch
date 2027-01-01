@@ -10,7 +10,7 @@ import { OUTCOMES } from './campaign-events.js';
 import { LIVING, fillDecks, occurrenceOf } from './bundle.js';
 import { InteractionsFileSchema, PackSchema, TaxaFileSchema } from './schema.js';
 import type { Interaction, Occurrence, Pack, Taxon } from './schema.js';
-import { LAND_CHANGES, LAND_TYPES, reachableTypes } from './vocabulary.js';
+import { FORMS, LAND_CHANGES, LAND_TYPES, reachableTypes } from './vocabulary.js';
 
 export interface LoadedPackFile {
   file: string;
@@ -70,6 +70,7 @@ function isSpeciesName(latinName: string): boolean {
 const EATS = new Set<string>(['eats', 'eats_plant', 'eats_seeds', 'eats_fruit', 'sips_nectar']);
 const EATS_PLANTS = new Set<string>(['eats_plant', 'eats_seeds', 'eats_fruit']);
 const MEAT_ONLY = new Set<string>(['carnivore', 'insectivore', 'piscivore']);
+const PLANT_FORMS = new Set<string>(['plant', ...Object.entries(FORMS).filter(([, form]) => form.group === 'plant').map(([id]) => id)]);
 
 /** Cross-file rules that a schema alone cannot express. */
 export function checkDataset(taxa: Taxon[], packs: Pack[], interactions: Interaction[]): { errors: string[]; warnings: string[] } {
@@ -125,6 +126,9 @@ export function checkDataset(taxa: Taxon[], packs: Pack[], interactions: Interac
       for (const entry of guide.species) {
         const taxon = taxonById.get(entry.id);
         if (!taxon) errors.push(`${at}: unknown species ${entry.id}`);
+        if (taxon && !PLANT_FORMS.has(taxon.form) && (entry.soil || entry.shade || entry.root_depth)) {
+          errors.push(`${at}: ${entry.id} has plant growing facts but is not a plant`);
+        }
         if (known.has(entry.id)) errors.push(`${at}: ${entry.id} is listed twice`);
         const occurrence = occurrenceOf(entry, taxon, guide.region);
         if (taxon && !occurrence.functional_description) errors.push(`${at}: ${entry.id} has no functional_description, here or in taxa.json`);

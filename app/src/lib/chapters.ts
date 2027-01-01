@@ -4,6 +4,7 @@ import type { Species, Start } from '../types';
 import { damBuilders, isThreatened, isWet, likesWetGround } from './ground';
 import { floorPlants } from './landSteps';
 import { dryTrees, dryWaterLife } from './dryCreek';
+import { bankMixOf } from './bankMix';
 import { BEAVERS_DAM, HEDGE_KINDS, KEYSTONE_LINKS, LIVING_BANK, PILLAR_LINKS, THRIVING_AT } from './numbers';
 import { isThriving, pillarsOf } from './score';
 import { LAND_GOALS_RULES, LONG_RULES, STAYING_INVADERS_RULES, STORY_WEED_ARRIVAL_RULES } from './rules';
@@ -30,6 +31,7 @@ export type ChapterGoal =
   | { kind: 'water_life'; count: number }
   | { kind: 'bank' }
   | { kind: 'bank_kinds'; count: number }
+  | { kind: 'bank_mix' }
   /** Enough kinds of hedge trees and shrubs to join up the hedges */
   | { kind: 'hedges' }
   /** Kinds that need clean gravel in the stream */
@@ -148,6 +150,7 @@ interface Dealt {
   situation?: Start;
   /** Plants on top of the cards, for the third chapter */
   laterPlants: string[];
+  earlyBank?: readonly string[];
   version: number;
   /** Has all the room it wants on this land as it is at the start */
   isBest: (id: string) => boolean;
@@ -179,7 +182,7 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
     }
     return held;
   };
-  const water = skipsWater ? new Set<string>() : withThoseRelying(new Set(deck.filter(isWater)));
+  const water = skipsWater ? new Set<string>() : withThoseRelying(new Set(deck.filter(id => isWater(id) && !dealt.earlyBank?.includes(id))));
 
   // Nothing here hunts them, and they hunt more than insects
   const early = deck.filter(id => !water.has(id));
@@ -203,7 +206,7 @@ export function chaptersOf(dealt: Dealt): { chapters: Chapter[]; deck: string[];
   {
     // As many of those that do well here as of the others, and never the only food or home of an animal dealt before
     const eaters = dealtFirst.filter(id => needs.has(id));
-    const isAskedFor = (id: string) => situation?.goal === 'bank' && !!speciesById.get(id)!.holds_banks;
+    const isAskedFor = (id: string) => !!dealt.earlyBank?.includes(id) || situation?.goal === 'bank' && !!speciesById.get(id)!.holds_banks;
     const isSpare = (id: string) => !isAskedFor(id) && eaters.every(e => needs.get(e)!.every(n => !n.providers.includes(id)
       || n.providers.filter(p => p !== id && !held.has(p) && (start.includes(p) || dealtFirst.includes(p))).length > 1));
     for (const isBest of [true, false]) {
@@ -408,6 +411,13 @@ export function goalsNow(board: Board, state: GameState): Progress[] {
       }
       case 'bank': return count(`${LIVING_BANK} trees or shrubs that hold the bank`, bankOf(board, state.patch).length, LIVING_BANK, 'Their roots hold the soil when it floods. Their cards say so.');
       case 'bank_kinds': return count(`${goal.count} kinds of plants that hold the bank`, bankOf(board, state.patch).length, goal.count, 'Their cards say they hold the bank.');
+      case 'bank_mix': {
+        const mix = bankMixOf(state.patch);
+        const missing = [!mix.rush && 'deep-rooted rush', !mix.shrub && 'bank shrub', !mix.tree && 'bank tree'].filter(Boolean);
+        return { met: missing.length === 0, text: 'Grow a mix to hold the bank',
+          progress: missing.length ? `Missing: ${missing.join(', ')}` : 'Rush, shrub and tree',
+          help: 'Grow a deep-rooted rush, a bank shrub and a bank tree. Read the field guide to find out which plants can help.' };
+      }
       case 'hedges': return count(`${HEDGE_KINDS} kinds of hedge trees and shrubs`, hedgeOf(board, state.patch).length, HEDGE_KINDS, 'Such as oak, hazel, hawthorn and gorse. Their cards say so. Together they stop muddy runoff.');
       case 'gravel': return count(`${goal.count} kinds that need clean gravel`, state.patch.filter(id => board.speciesById.get(id)!.clean_gravel).length, goal.count, 'Salmon, trout, brook lampreys and pearl mussels. Mud in the stream drives them out.');
       case 'top_hunters': return count(`${goal.count} hunters that nothing here hunts`, here(board.topHunters!), goal.count, 'Such as hawks, owls and foxes. Each needs prey to live on.');

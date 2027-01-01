@@ -2,6 +2,21 @@
 
 See [how the simulation works](simulation.md) for the turn sequence. These are observations from scripted players and small controlled experiments, not player feedback. Each audit states its own rules and baseline.
 
+## First creek bank mix (task 199)
+
+**Expectation:** a reachable rush, shrub and tree goal still allows at least 46 of 48 careful deals to finish on both creeks. On `fdcc7f0` plus the rules-37 bank-mix changes, base pack, Let them come and Usual difficulty, the 48 paired seeds per creek met that threshold. These are bot results, not player feedback.
+
+| Creek | Policy, limit | Finished 36 → 37 | Median completed beat turns 36 → 37 | Total losses 36 → 37 | Total unused effort 36 → 37 |
+|---|---|---:|---|---:|---:|
+| First creek | Basic care, 120 turns | 48 → 48 / 48 | 12, 24 → 14, 24 | 402 → 433 | 62,839 → 56,777 |
+| First creek | Cards only, 120 turns | 0 → 0 / 48 | — | — | — |
+| Dry creek | Basic care, 80 turns | 46 → 46 / 48 | Final beat 43 → 43 | — | — |
+| Dry creek | Plant only, 80 turns | 0 → 0 / 48 | — | — | — |
+
+First-creek runs took 5.4 seconds each with other work running. The first-creek deal changes to make the five eligible plants available before its first beat; the same seed is not the same deal. Policies use the same action-selection code, but can make different decisions. The largest slower first-creek finish was `long-story022~empty_bank`: beats 13, 24 became 13, 74, and losses 3 became 21. The largest faster finish was `long-story036~empty_bank`: beats 12, 75 became 14, 25. On the dry creek the same seeds 13 and 30 failed by turn 80 in both versions. Those failures do not establish why a human player would struggle. Loss counts include repeated losses; unused effort is summed over turn ends.
+
+Reproduce the first-creek pair using `SAMPLES=48 LEVEL=usual RULES=36 npx tsx app/sim/audit/storyCreek.ts` and again with `RULES=37`. Use `REAL=1 DEALS=48 DETAIL=1 LEVEL=usual RULES=36 npx tsx app/sim/audit/storyDryCreek.ts` and again with `RULES=37` for the dry creek.
+
 ## First campaign map baseline (task 168)
 
 **Expectation:** each usual-difficulty deal has at least four kinds that can meet the dry creek's water-life goal. This fails: 12 of 48 deals contain only three qualifying kinds across their starting species, deck, later beats and any water or neighbor arrivals. The current goal requires four, so those deals cannot finish as dealt. For example, `long-dry1~dry_thicket` has only fragrant water lily, spatterdock and common duckweed. Check with `REAL=1 DEALS=1 DETAIL=1 npx tsx app/sim/audit/storyDryCreek.ts`.

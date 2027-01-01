@@ -116,7 +116,15 @@
             "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
             "url": "https://extension.rutgers.edu/deer-resistant-plants"
           },
-          "wetland_rating": "OBL"
+          "wetland_rating": "OBL",
+          "root_depth": {
+            "value": "shallow",
+            "evidence": {
+              "title": "USDA NRCS Black Willow Plant Guide, page 2",
+              "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_sani.pdf",
+              "quote": "a broad, irregular crown and a superficial root system"
+            }
+          }
         },
         {
           "id": "plant_common-milkweed",
@@ -124,14 +132,70 @@
           "keystone_type": "host_plant",
           "keystone_description": "Anchor of the milkweed guild. Monarch cannot breed without it. Also essential for Red Milkweed Beetle (root larvae obligate), Large Milkweed Bug (seed specialist), Milkweed Tussock Moth, and 11 additional Asclepias-specialist insects. Critical fall nectar source.",
           "familiarity": "familiar",
-          "wetland_rating": "FACU"
+          "wetland_rating": "FACU",
+          "soil": {
+            "values": ["dry"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Asclepias syriaca",
+              "url": "https://plants.ces.ncsu.edu/plants/asclepias-syriaca/",
+              "quote": "can tolerate poor or dry soils"
+            }
+          },
+          "shade": {
+            "values": ["sun"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Asclepias syriaca",
+              "url": "https://plants.ces.ncsu.edu/plants/asclepias-syriaca/",
+              "quote": "It grows in average, well-drained soils in full sun"
+            }
+          }
         },
         {
-          "id": "plant_butterfly-weed"
+          "id": "plant_butterfly-weed",
+          "soil": {
+            "values": ["dry", "moist"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Asclepias tuberosa",
+              "url": "https://plants.ces.ncsu.edu/plants/asclepias-tuberosa/",
+              "quote": "dry to medium, well-drained soil in full sun"
+            }
+          },
+          "shade": {
+            "values": ["sun"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Asclepias tuberosa",
+              "url": "https://plants.ces.ncsu.edu/plants/asclepias-tuberosa/",
+              "quote": "dry to medium, well-drained soil in full sun"
+            }
+          },
+          "root_depth": {
+            "value": "deep",
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Asclepias tuberosa",
+              "url": "https://plants.ces.ncsu.edu/plants/asclepias-tuberosa/",
+              "quote": "Butterfly weed does not transplant well due to its deep taproot"
+            }
+          }
         },
         {
           "id": "plant_swamp-milkweed",
-          "wetland_rating": "OBL"
+          "wetland_rating": "OBL",
+          "soil": {
+            "values": ["moist", "wet"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Asclepias incarnata",
+              "url": "https://plants.ces.ncsu.edu/plants/asclepias-incarnata/",
+              "quote": "It is native to wet sites but adapts to drier sites in moist clay or loam soils"
+            }
+          },
+          "shade": {
+            "values": ["sun", "part_shade"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Asclepias incarnata",
+              "url": "https://plants.ces.ncsu.edu/plants/asclepias-incarnata/",
+              "quote": "Plant swamp milkweed in full sun to partial shade"
+            }
+          }
         },
         {
           "id": "plant_goldenrod",
@@ -143,7 +207,23 @@
         },
         {
           "id": "plant_eastern-columbine",
-          "wetland_rating": "FAC"
+          "wetland_rating": "FAC",
+          "soil": {
+            "values": ["moist"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Aquilegia canadensis",
+              "url": "https://plants.ces.ncsu.edu/plants/aquilegia-canadensis/",
+              "quote": "It prefers organically rich, moist soil"
+            }
+          },
+          "shade": {
+            "values": ["part_shade"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Aquilegia canadensis",
+              "url": "https://plants.ces.ncsu.edu/plants/aquilegia-canadensis/",
+              "quote": "Wild columbine prefers partial shade conditions"
+            }
+          }
         },
         {
           "id": "plant_spicebush",
@@ -157,7 +237,15 @@
           "keystone_type": "host_plant",
           "keystone_description": "Second only to oaks in total Lepidoptera support (456 species). Cherries fuel migrant thrushes, waxwings, and many other birds. Primary host for Eastern Tiger Swallowtail in PA. Eastern Tent Caterpillar — conspicuous spring indicator — depends on it.",
           "familiarity": "familiar",
-          "wetland_rating": "FACU"
+          "wetland_rating": "FACU",
+          "shade": {
+            "values": ["sun"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Prunus serotina",
+              "url": "https://plants.ces.ncsu.edu/plants/prunus-serotina/",
+              "quote": "Black cherry requires full sun"
+            }
+          }
         },
         {
           "id": "insect_monarch-butterfly",
@@ -269,7 +357,23 @@
           "keystone_type": "foundation_species",
           "keystone_description": "Foundation species of NE PA freshwater marshes. Dense stands are obligate nesting habitat for marsh-breeding birds (Red-winged Blackbird, Marsh Wren, Common Yellowthroat). Root rhizomes are primary winter food for Muskrat. Beaver pond creation and cattail expansion are tightly linked — each amplifying the other.",
           "familiarity": "familiar",
-          "wetland_rating": "OBL"
+          "wetland_rating": "OBL",
+          "soil": {
+            "values": ["wet"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Typha latifolia",
+              "url": "https://plants.ces.ncsu.edu/plants/typha-latifolia/",
+              "quote": "Cattails tolerate perennial flooding"
+            }
+          },
+          "shade": {
+            "values": ["sun", "part_shade"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Typha latifolia",
+              "url": "https://plants.ces.ncsu.edu/plants/typha-latifolia/",
+              "quote": "They prefer full sun to partial shade."
+            }
+          }
         },
         {
           "id": "amphibian_spotted-salamander",
@@ -334,7 +438,23 @@
           "keystone_type": "mast_producer",
           "keystone_description": "Keystone mast-producing tree supporting diverse wildlife in fall/winter including birds, mammals, and arthropods. Provides critical food when other resources scarce. Also key host for numerous insect species including aphids, scale insects, and defoliating insects. Long lifespan and structural complexity support diverse forest community.",
           "familiarity": "familiar",
-          "wetland_rating": "FACU"
+          "wetland_rating": "FACU",
+          "soil": {
+            "values": ["moist"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Fagus grandifolia",
+              "url": "https://plants.ces.ncsu.edu/plants/fagus-grandifolia/",
+              "quote": "American beech prefers moist, well-drained, acid soil"
+            }
+          },
+          "shade": {
+            "values": ["sun"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Fagus grandifolia",
+              "url": "https://plants.ces.ncsu.edu/plants/fagus-grandifolia/",
+              "quote": "prefers sun but will tolerate shade"
+            }
+          }
         },
         {
           "id": "insect_beech-aphid",
@@ -448,7 +568,23 @@
             "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
             "url": "https://extension.rutgers.edu/deer-resistant-plants"
           },
-          "wetland_rating": "FACU"
+          "wetland_rating": "FACU",
+          "soil": {
+            "values": ["moist"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Tsuga canadensis",
+              "url": "https://plants.ces.ncsu.edu/plants/tsuga-canadensis/",
+              "quote": "needs moist but well-drained, somewhat acidic soils"
+            }
+          },
+          "shade": {
+            "values": ["sun", "part_shade"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Tsuga canadensis",
+              "url": "https://plants.ces.ncsu.edu/plants/tsuga-canadensis/",
+              "quote": "soils in sun to part shade"
+            }
+          }
         },
         {
           "id": "mammal_elk",
@@ -576,7 +712,23 @@
             "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
             "url": "https://extension.rutgers.edu/deer-resistant-plants"
           },
-          "wetland_rating": "FAC"
+          "wetland_rating": "FAC",
+          "soil": {
+            "values": ["dry", "moist"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Penstemon digitalis",
+              "url": "https://plants.ces.ncsu.edu/plants/penstemon-digitalis/",
+              "quote": "prefers well-drained, moist to dry loamy soils"
+            }
+          },
+          "shade": {
+            "values": ["sun"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Penstemon digitalis",
+              "url": "https://plants.ces.ncsu.edu/plants/penstemon-digitalis/",
+              "quote": "Plant in full sun to light shade"
+            }
+          }
         },
         {
           "id": "plant_pin-cherry",
@@ -598,7 +750,23 @@
             "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
             "url": "https://extension.rutgers.edu/deer-resistant-plants"
           },
-          "wetland_rating": "FACU"
+          "wetland_rating": "FACU",
+          "soil": {
+            "values": ["dry", "moist"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Tilia americana",
+              "url": "https://plants.ces.ncsu.edu/plants/tilia-americana/",
+              "quote": "medium moisture, well-drained soils in full sun to part shade ... adaptable to dry, rocky soils"
+            }
+          },
+          "shade": {
+            "values": ["sun", "part_shade"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Tilia americana",
+              "url": "https://plants.ces.ncsu.edu/plants/tilia-americana/",
+              "quote": "medium moisture, well-drained soils in full sun to part shade"
+            }
+          }
         },
         {
           "id": "mammal_meadow-vole",
@@ -655,12 +823,44 @@
           "id": "plant_american-holly",
           "functional_description": "Medium evergreen tree with glossy dark green leaves and waxy thorny margins. Produces bright red berries in fall that persist through winter — key winter food for robins, cedar waxwings, and other birds. Dioecious — only female trees produce berries. Long-lived (100+ years). Important understory evergreen in NE PA forests.",
           "familiarity": "familiar",
-          "wetland_rating": "FACU"
+          "wetland_rating": "FACU",
+          "soil": {
+            "values": ["moist"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Ilex opaca",
+              "url": "https://plants.ces.ncsu.edu/plants/ilex-opaca/",
+              "quote": "American holly grows in moist, neutral to acidic soils"
+            }
+          },
+          "shade": {
+            "values": ["sun", "part_shade"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Ilex opaca",
+              "url": "https://plants.ces.ncsu.edu/plants/ilex-opaca/",
+              "quote": "American holly grows in moist, neutral to acidic soils in full sun to partial shade"
+            }
+          }
         },
         {
           "id": "plant_bitternut-hickory",
           "functional_description": "Large deciduous tree with compound pinnate leaves and hard-shelled nuts encased in thin husks. Named for extremely bitter kernel — unpalatable to most wildlife. More abundant in NE PA than Shagbark. Produces prolific nut crops. Important timber tree; wood used for tool handles and smoking meats.",
-          "wetland_rating": "FACU"
+          "wetland_rating": "FACU",
+          "soil": {
+            "values": ["moist"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Carya cordiformis",
+              "url": "https://plants.ces.ncsu.edu/plants/carya-cordiformis/",
+              "quote": "usually found on moist, rich soils"
+            }
+          },
+          "shade": {
+            "values": ["sun"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Carya cordiformis",
+              "url": "https://plants.ces.ncsu.edu/plants/carya-cordiformis/",
+              "quote": "in relatively open areas where the tree can find sun"
+            }
+          }
         },
         {
           "id": "plant_shagbark-hickory",
@@ -674,12 +874,44 @@
         {
           "id": "plant_black-gum",
           "familiarity": "discovery",
-          "wetland_rating": "FAC"
+          "wetland_rating": "FAC",
+          "soil": {
+            "values": ["moist", "wet"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Nyssa sylvatica",
+              "url": "https://plants.ces.ncsu.edu/plants/nyssa-sylvatica/",
+              "quote": "prefers average, medium to wet soils"
+            }
+          },
+          "shade": {
+            "values": ["sun"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Nyssa sylvatica",
+              "url": "https://plants.ces.ncsu.edu/plants/nyssa-sylvatica/",
+              "quote": "medium to wet soils in full sun"
+            }
+          }
         },
         {
           "id": "plant_eastern-white-pine",
           "familiarity": "familiar",
-          "wetland_rating": "FACU"
+          "wetland_rating": "FACU",
+          "soil": {
+            "values": ["moist"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Pinus strobus",
+              "url": "https://plants.ces.ncsu.edu/plants/pinus-strobus/",
+              "quote": "prefers full sun; moist, well-drained"
+            }
+          },
+          "shade": {
+            "values": ["sun"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Pinus strobus",
+              "url": "https://plants.ces.ncsu.edu/plants/pinus-strobus/",
+              "quote": "prefers full sun; moist, well-drained"
+            }
+          }
         },
         {
           "id": "plant_norway-spruce",
@@ -694,7 +926,15 @@
             "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
             "url": "https://extension.rutgers.edu/deer-resistant-plants"
           },
-          "wetland_rating": "FACU"
+          "wetland_rating": "FACU",
+          "shade": {
+            "values": ["sun", "part_shade"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Cornus florida",
+              "url": "https://plants.ces.ncsu.edu/plants/cornus-florida/",
+              "quote": "receives full sun to partial shade"
+            }
+          }
         },
         {
           "id": "plant_sassafras",
@@ -709,7 +949,15 @@
             "title": "Landscape Plants Rated by Deer Resistance, Rutgers Cooperative Extension Bulletin E271",
             "url": "https://extension.rutgers.edu/deer-resistant-plants"
           },
-          "wetland_rating": "FACU"
+          "wetland_rating": "FACU",
+          "shade": {
+            "values": ["sun", "part_shade"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Cercis canadensis",
+              "url": "https://plants.ces.ncsu.edu/plants/cercis-canadensis/",
+              "quote": "tolerate full sun or part shade"
+            }
+          }
         },
         {
           "id": "plant_hackberry",
@@ -723,7 +971,23 @@
         {
           "id": "plant_box-elder",
           "familiarity": "discovery",
-          "wetland_rating": "FAC"
+          "wetland_rating": "FAC",
+          "soil": {
+            "values": ["moist"],
+            "evidence": {
+              "title": "USDA Forest Service FEIS: Acer negundo, Site Characteristics",
+              "url": "https://research.fs.usda.gov/feis/species-reviews/aceneg",
+              "quote": "Boxelder generally grows on moist sites along lakes and streams"
+            }
+          },
+          "root_depth": {
+            "value": "shallow",
+            "evidence": {
+              "title": "USDA Forest Service FEIS: Acer negundo, Botanical Description",
+              "url": "https://research.fs.usda.gov/feis/species-reviews/aceneg",
+              "quote": "boxelder's roots are shallow and spreading, except on deep soils"
+            }
+          }
         },
         {
           "id": "plant_serviceberry",
@@ -1141,7 +1405,23 @@
         },
         {
           "id": "plant_cardinal-flower",
-          "wetland_rating": "FACW"
+          "wetland_rating": "FACW",
+          "soil": {
+            "values": ["moist", "wet"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Lobelia cardinalis",
+              "url": "https://plants.ces.ncsu.edu/plants/lobelia-cardinalis/",
+              "quote": "grown in rich, medium to wet soil"
+            }
+          },
+          "shade": {
+            "values": ["sun", "part_shade"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Lobelia cardinalis",
+              "url": "https://plants.ces.ncsu.edu/plants/lobelia-cardinalis/",
+              "quote": "in part shade to full sun"
+            }
+          }
         },
         {
           "id": "plant_spotted-jewelweed",
@@ -1367,7 +1647,23 @@
         },
         {
           "id": "plant_eastern-red-cedar",
-          "wetland_rating": "FACU"
+          "wetland_rating": "FACU",
+          "soil": {
+            "values": ["dry", "moist"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Juniperus virginiana",
+              "url": "https://plants.ces.ncsu.edu/plants/juniperus-virginiana/",
+              "quote": "dry to moist, well-drained soils in full sun"
+            }
+          },
+          "shade": {
+            "values": ["sun"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Juniperus virginiana",
+              "url": "https://plants.ces.ncsu.edu/plants/juniperus-virginiana/",
+              "quote": "dry to moist, well-drained soils in full sun"
+            }
+          }
         },
         {
           "id": "insect_fall-field-cricket",
@@ -1516,25 +1812,97 @@
           "id": "plant_american-sycamore",
           "functional_description": "The pale, peeling giant of the creek bank. Old trees become hollow and shelter owls, wood ducks, swifts and bats, and its seed balls feed small birds in winter.",
           "familiarity": "familiar",
-          "wetland_rating": "FACW"
+          "wetland_rating": "FACW",
+          "soil": {
+            "values": ["moist"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Platanus occidentalis",
+              "url": "https://plants.ces.ncsu.edu/plants/platanus-occidentalis/",
+              "quote": "It prefers full sun and moist soils with good drainage"
+            }
+          },
+          "shade": {
+            "values": ["sun"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Platanus occidentalis",
+              "url": "https://plants.ces.ncsu.edu/plants/platanus-occidentalis/",
+              "quote": "It prefers full sun and moist soils with good drainage"
+            }
+          }
         },
         {
           "id": "plant_black-walnut",
           "functional_description": "A tall tree of rich creek-side soil. Its hard nuts fall in October and feed squirrels and other animals able to open them.",
           "familiarity": "familiar",
-          "wetland_rating": "FACU"
+          "wetland_rating": "FACU",
+          "soil": {
+            "values": ["moist"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Juglans nigra",
+              "url": "https://plants.ces.ncsu.edu/plants/juglans-nigra/",
+              "quote": "prefers moist, organically rich, well-drained soils"
+            }
+          },
+          "shade": {
+            "values": ["sun", "part_shade"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Juglans nigra",
+              "url": "https://plants.ces.ncsu.edu/plants/juglans-nigra/",
+              "quote": "prefers full sun and will tolerate partial shade"
+            }
+          },
+          "root_depth": {
+            "value": "deep",
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Juglans nigra",
+              "url": "https://plants.ces.ncsu.edu/plants/juglans-nigra/",
+              "quote": "It has a very deep taproot"
+            }
+          }
         },
         {
           "id": "plant_silver-maple",
           "functional_description": "A fast-growing floodplain maple. Squirrels eat its buds at the end of winter, when other food is scarce, and hollows in older trees shelter owls, raccoons and opossums.",
           "familiarity": "familiar",
-          "wetland_rating": "FACW"
+          "wetland_rating": "FACW",
+          "soil": {
+            "values": ["moist"],
+            "evidence": {
+              "title": "USDA Forest Service FEIS: Acer saccharinum, Site Characteristics",
+              "url": "https://research.fs.usda.gov/feis/species-reviews/acesah",
+              "quote": "Best growth is on moist, well-drained, fine-textured alluvial soil"
+            }
+          },
+          "root_depth": {
+            "value": "shallow",
+            "evidence": {
+              "title": "USDA Forest Service FEIS: Acer saccharinum, Botanical Description",
+              "url": "https://research.fs.usda.gov/feis/species-reviews/acesah",
+              "quote": "The root system is shallow and fibrous"
+            }
+          }
         },
         {
           "id": "plant_blackhaw",
           "functional_description": "A native viburnum with flat white flower clusters in spring. Its dark fruit hangs into winter and is eaten by birds, chipmunks and mice.",
           "familiarity": "discovery",
-          "wetland_rating": "FACU"
+          "wetland_rating": "FACU",
+          "soil": {
+            "values": ["moist", "dry"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Viburnum prunifolium",
+              "url": "https://plants.ces.ncsu.edu/plants/viburnum-prunifolium/",
+              "quote": "medium to dry moisture in well-drained soils"
+            }
+          },
+          "shade": {
+            "values": ["sun", "part_shade", "shade"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Viburnum prunifolium",
+              "url": "https://plants.ces.ncsu.edu/plants/viburnum-prunifolium/",
+              "quote": "prefers full sun or partial shade and medium to dry moisture in well-drained soils. It will grow in deep shade"
+            }
+          }
         },
         {
           "id": "plant_virginia-bluebells",
@@ -1635,15 +2003,63 @@
         },
         {
           "id": "plant_buttonbush",
-          "wetland_rating": "OBL"
+          "wetland_rating": "OBL",
+          "soil": {
+            "values": ["moist", "wet"],
+            "evidence": {
+              "title": "Penn State Extension: Common Live Stake Species for Residential Stream Repair",
+              "url": "https://extension.psu.edu/common-live-stake-species-for-residential-stream-repair",
+              "quote": "Tolerant of full sun to partial shade, and medium to wet soils"
+            }
+          },
+          "shade": {
+            "values": ["sun", "part_shade"],
+            "evidence": {
+              "title": "Penn State Extension: Common Live Stake Species for Residential Stream Repair",
+              "url": "https://extension.psu.edu/common-live-stake-species-for-residential-stream-repair",
+              "quote": "Tolerant of full sun to partial shade, and medium to wet soils"
+            }
+          }
         },
         {
           "id": "plant_american-elderberry",
-          "familiarity": "familiar"
+          "familiarity": "familiar",
+          "soil": {
+            "values": ["moist", "wet"],
+            "evidence": {
+              "title": "Penn State Extension: Common Live Stake Species for Residential Stream Repair",
+              "url": "https://extension.psu.edu/common-live-stake-species-for-residential-stream-repair",
+              "quote": "Tolerant of full sun to partial shade, and medium to wet soils"
+            }
+          },
+          "shade": {
+            "values": ["sun", "part_shade"],
+            "evidence": {
+              "title": "Penn State Extension: Common Live Stake Species for Residential Stream Repair",
+              "url": "https://extension.psu.edu/common-live-stake-species-for-residential-stream-repair",
+              "quote": "Tolerant of full sun to partial shade, and medium to wet soils"
+            }
+          }
         },
         {
           "id": "plant_american-hornbeam",
-          "wetland_rating": "FAC"
+          "wetland_rating": "FAC",
+          "soil": {
+            "values": ["moist"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Carpinus caroliniana",
+              "url": "https://plants.ces.ncsu.edu/plants/carpinus-caroliniana/",
+              "quote": "found naturally in areas with moist soil, including streambanks"
+            }
+          },
+          "shade": {
+            "values": ["shade"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Carpinus caroliniana",
+              "url": "https://plants.ces.ncsu.edu/plants/carpinus-caroliniana/",
+              "quote": "American hornbeam does well in heavy shade"
+            }
+          }
         },
         {
           "id": "plant_cutleaf-coneflower",
@@ -1718,17 +2134,65 @@
         },
         {
           "id": "plant_pickerelweed",
-          "wetland_rating": "OBL"
+          "wetland_rating": "OBL",
+          "soil": {
+            "values": ["wet"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Pontederia cordata",
+              "url": "https://plants.ces.ncsu.edu/plants/pontederia-cordata/",
+              "quote": "maintain water depths greater than saturation"
+            }
+          },
+          "shade": {
+            "values": ["sun", "part_shade"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Pontederia cordata",
+              "url": "https://plants.ces.ncsu.edu/plants/pontederia-cordata/",
+              "quote": "in full sun in rich loamy soils. It can tolerate part sun"
+            }
+          }
         },
         {
           "id": "plant_arrow-arum",
           "familiarity": "discovery",
-          "wetland_rating": "OBL"
+          "wetland_rating": "OBL",
+          "soil": {
+            "values": ["wet"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Peltandra virginica",
+              "url": "https://plants.ces.ncsu.edu/plants/peltandra-virginica/",
+              "quote": "requires wet, acidic, consistently boggy, soils"
+            }
+          },
+          "shade": {
+            "values": ["sun", "part_shade", "shade"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Peltandra virginica",
+              "url": "https://plants.ces.ncsu.edu/plants/peltandra-virginica/",
+              "quote": "in full sun to part shade, but will tolerates full shade"
+            }
+          }
         },
         {
           "id": "plant_lizards-tail",
           "familiarity": "discovery",
-          "wetland_rating": "OBL"
+          "wetland_rating": "OBL",
+          "soil": {
+            "values": ["moist", "wet"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Saururus cernuus",
+              "url": "https://plants.ces.ncsu.edu/plants/saururus-cernuus/",
+              "quote": "best in moist, boggy soils and muddy pond margins in shallow water"
+            }
+          },
+          "shade": {
+            "values": ["sun", "part_shade"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Saururus cernuus",
+              "url": "https://plants.ces.ncsu.edu/plants/saururus-cernuus/",
+              "quote": "prefers full sun to partial shade"
+            }
+          }
         },
         {
           "id": "plant_coontail",
@@ -1806,22 +2270,78 @@
         {
           "id": "plant_tussock-sedge",
           "wetland_rating": "OBL",
-          "familiarity": "discovery"
+          "familiarity": "discovery",
+          "soil": {
+            "values": ["wet"],
+            "evidence": {
+              "title": "USDA Forest Service FEIS: Carex stricta, Site Characteristics",
+              "url": "https://research.fs.usda.gov/feis/species-reviews/carstr",
+              "quote": "It is found in areas where the soil is at or just above the water level"
+            }
+          }
         },
         {
           "id": "plant_great-bulrush",
           "wetland_rating": "OBL",
-          "familiarity": "discovery"
+          "familiarity": "discovery",
+          "soil": {
+            "values": ["wet"],
+            "evidence": {
+              "title": "US Forest Service: Schoenoplectus tabernaemontani",
+              "url": "https://research.fs.usda.gov/feis/species-reviews/schtab",
+              "quote": "or continually saturated"
+            }
+          }
         },
         {
           "id": "plant_soft-rush",
           "wetland_rating": "OBL",
-          "familiarity": "discovery"
+          "familiarity": "discovery",
+          "soil": {
+            "values": ["moist", "wet"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Juncus effusus",
+              "url": "https://plants.ces.ncsu.edu/plants/juncus-effusus/",
+              "quote": "prefers moist or consistently wet conditions"
+            }
+          },
+          "shade": {
+            "values": ["sun", "part_shade"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Juncus effusus",
+              "url": "https://plants.ces.ncsu.edu/plants/juncus-effusus/",
+              "quote": "grows in full sun but tolerates partial shade"
+            }
+          },
+          "root_depth": {
+            "value": "deep",
+            "evidence": {
+              "title": "USDA NRCS Common Rush Plant Fact Sheet, page 1",
+              "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/factsheet/pdf/fs_juef.pdf",
+              "quote": "soft rush form have deep fibrous root systems"
+            }
+          }
         },
         {
           "id": "plant_northern-blue-flag",
           "wetland_rating": "OBL",
-          "familiarity": "discovery"
+          "familiarity": "discovery",
+          "soil": {
+            "values": ["moist"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Iris versicolor",
+              "url": "https://plants.ces.ncsu.edu/plants/iris-versicolor/",
+              "quote": "prefers to grow in rich, moist soils"
+            }
+          },
+          "shade": {
+            "values": ["sun", "part_shade"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Iris versicolor",
+              "url": "https://plants.ces.ncsu.edu/plants/iris-versicolor/",
+              "quote": "thrives in full sun while it tolerates partial shade"
+            }
+          }
         },
         {
           "id": "amphibian_pickerel-frog",

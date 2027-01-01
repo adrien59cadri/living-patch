@@ -37,7 +37,7 @@ describe('the story mission summary', () => {
   it('counts work across both beats from replayed moves', () => {
     expect(timelineOf(board, line.moves)?.states).toEqual(line.states);
     expect(Object.fromEntries(missionWork(board, line).map(({ id, amount }) => [id, amount]))).toEqual({
-      volunteer: 45, add: 38, hunt: 18, pull: 2, crew: 2, cull: 2,
+      volunteer: 47, add: 37, hunt: 19, pull: 3, crew: 1, cull: 2,
     });
     for (const id of ['volunteer', 'pull', 'crew', 'cull', 'hunt'] as const) {
       const beforeUse = line.moves.findIndex(move => move.type === id);

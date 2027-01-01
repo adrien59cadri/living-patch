@@ -77,6 +77,13 @@ describe('the catalogue', () => {
 });
 
 describe('guides', () => {
+  it('limits regional growing facts to plants, including the broad plant form', () => {
+    const root_depth = { value: 'shallow' as const, evidence: { title: 'Source', url: 'https://example.org', quote: 'shallow roots' } };
+    const plant = taxon('plant_a', 'Plantus a', { form: 'plant' });
+    expect(errorsOf([plant], [pack('p', 'france', [{ id: plant.id, root_depth }])])).toEqual([]);
+    expect(errorsOf([a], [pack('p', 'france', [{ id: a.id, root_depth }])]).join()).toContain('not a plant');
+  });
+
   it('may share a species, but there is one for each region', () => {
     expect(errorsOf([a], [pack('p1', 'france', ['bird_a']), pack('p2', 'florida', ['bird_a'])])).toEqual([]);
     expect(errorsOf([a], [pack('p1', 'france', ['bird_a']), pack('p2', 'france', ['bird_a'])])[0]).toContain('already has a guide');

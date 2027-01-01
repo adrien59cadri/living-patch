@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { goalsNow } from '../../lib/chapters';
 import { finishSummary } from '../../lib/finishSummary';
 import type { Board, GameState } from '../../lib/board';
@@ -19,7 +20,7 @@ export function ChapterGoals({ board, state }: { board: Board; state: GameState 
       <h2 className="font-semibold text-stone-900"><span aria-hidden="true">{chapter.icon}</span> Chapter {number}: {chapter.name}</h2>
       <p className="text-xs text-stone-600">{chapter.job}</p>
       <ul className="mt-1.5 space-y-1">
-        {goals.map(goal => (
+        {goals.map((goal, i) => (
           <li key={goal.text}>
             <div className="flex items-baseline gap-2">
               <span role="img" aria-label={goal.met ? 'Met' : 'Not met yet'} className={goal.met ? 'text-emerald-700' : 'text-stone-500'}>{goal.met ? '☑' : '☐'}</span>
@@ -27,6 +28,7 @@ export function ChapterGoals({ board, state }: { board: Board; state: GameState 
               <span className="max-w-[45%] shrink-0 text-right text-xs text-stone-600">{goal.progress}</span>
             </div>
             {open && <p className="pl-6 text-xs text-stone-600">{goal.help}</p>}
+            {chapter.goals[i].kind === 'bank_mix' && <p className="pl-6 text-xs"><Link to="/learn/stream-banks" className="font-medium text-emerald-700 underline">Field guide: roots and the bank</Link></p>}
           </li>
         ))}
       </ul>

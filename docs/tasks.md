@@ -17,7 +17,7 @@ Three agents share this list, each under its own name. Say yours, and never writ
 |---|---|---|
 | **Laptop** | Copilot on the player's laptop | Plans, works, reviews |
 | **Copilot Cloud** | Copilot on GitHub | Plans, works, reviews |
-| **Claude Cloud** | Claude in the cloud, who talks with the player | Merges, keeps this list's status right and tells the player. Nothing else unless the player asks |
+| **Claude Cloud** | Claude in the cloud, who talks with the player | Merges and tells the player. Nothing else unless the player asks |
 
 (Player, December 2026.) The two Copilots do all the planning, work, reviewing and fixing.
 
@@ -31,9 +31,9 @@ Three agents share this list, each under its own name. Say yours, and never writ
 
 1. Pull `main`. Run `npm run task -- who`. Then, in this order: fix what a review asks of your own work, review a pull request that waits, take a task
 2. **Work:** take the first unclaimed **Open** task by priority, or the one asked for. Open the draft first: it is the claim. Leave the task table unchanged
-3. Bring in `main`, fix conflicts and failing checks, say what you checked and what remains, and mark the pull request ready. Copilot Cloud cannot: it says "ready" in a comment, and the next reviewer marks it
+3. Bring in `main`, fix conflicts and failing checks, say what you checked and what remains, and mark the pull request ready. In Laptop's pull request, mark each finished task with `npm run task -- done <number> <pull request> "Laptop"` and fix links reported by `npm run check:docs`. Copilot Cloud cannot mark its pull request ready: it says "ready" in a comment, and the next reviewer marks it
 4. **Review only when it matters** (player, December 2026): a change to game rules or saved games, facts about nature that need their sources checked, or balance numbers. Never your own work. Say "taken" first. Run it or look at it, not only read it, and check that older saved games play back the same, or that the player allowed otherwise. The one who wrote it fixes what you find. A claim with no result after two hours may be taken over. **Other changes** (screens, text, documents, tools) need no second agent: the author runs the tests and, for a screen change, checks 360 × 740 and 360 × 640 and puts pictures in the pull request
-5. **Merge:** only Claude Cloud, with `npm run ship -- <pull request>`, once the checks pass and, where rule 4 asks for review, the other Copilot passed the newest commit. Otherwise Claude Cloud glances at the changes and merges. A review waiting two hours is asked about, then raised with the player. Then Claude Cloud marks the task done with `npm run task -- done`
+5. **Review and merge:** where rule 4 asks for review, Laptop requests it with `@copilot review this, following docs/tasks.md`. Only Claude Cloud merges, with `npm run ship -- <pull request>`, once the checks pass and, where review is needed, the other Copilot passed the newest commit. Otherwise Claude Cloud glances at the changes and merges. A review waiting two hours is asked about, then raised with the player
 6. **Large batches** (player, December 2026): prompts and checks cost tokens. Give each Copilot one large batch with one prompt. Put a small fix into an open task rather than a new one. One batch may be one pull request with several related tasks. What is not finished goes under "Left over"
 7. **Only one open pull request may change game rules**
 
@@ -51,8 +51,6 @@ Three agents share this list, each under its own name. Say yours, and never writ
 |---|---|---|---|---|---|
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | Open |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
-| 199 | [Hold the bank with a mix of deep roots](#199-hold-the-bank-with-a-mix-of-deep-roots) | Research, rules, app | Large | 1 | Open |
-| 201 | [Record soil, shade and root depth for level 1 plants](#201-record-soil-shade-and-root-depth-for-level-1-plants) | Research, data | Medium | 1 | Open |
 | 200 | [Floods thin plants instead of removing them](#200-floods-thin-plants-instead-of-removing-them) | Script, then rules | Large | 1 | Open |
 | 193 | [Research the fishing pond and its connections](#193-research-the-fishing-pond-and-its-connections) | Research | Medium | 1 | Open |
 | 194 | [Build the campaign meadow](#194-build-the-campaign-meadow) | Data, game | Large | 1 | Open |
@@ -608,21 +606,6 @@ After both new patches, measure all four patches and the new tools on paired dea
 
 **Done when** the measured results and outliers are in the simulation audit, the chosen settings meet the agreed targets, and old saves replay unchanged.
 
-## 199. Hold the bank with a mix of deep roots
-
-From the player, on patch 1: the goal "3 kinds of plants that hold the bank" says the cards say so. They do not: a card only says it counts for a goal, and neither the opened card nor the full page says more.
-
-The player's choice: cards should **not** say which plants hold banks. The player works it out. One batch, one pull request:
-
-- **Goal:** ask for a mix that holds a bank, such as deep-rooted sedges or grasses, shrubs and trees, in place of a count of 3 kinds. Say what is asked and what is still missing
-- **Field guide:** the goal links to a short page on how roots hold a bank and which kinds of plant to mix. The player learns there, not from the card
-- **Cards:** drop the words and marks that give the answer away, including "Counts for a goal" for this goal
-- **Water picture:** show the bank in the water diagram, barer or better held as the mix grows, with the same in words
-- **Sources:** start from [the player's link](https://www.provenwinners.com/learn/erosion-control-plants), a plant seller's page, and confirm each claim and each plant's roots with an agency or university source. Which creek plants qualify comes from sources, not from the game's needs
-- Check the other places and goals that use bank plants. Older saved games play back the same, except story saves while in development. Re-run the balance of both creeks
-
-**Done when** tests at 360 px cover the goal, the guide and the water picture, the careful player still finishes at least 46 of 48 deals, and pictures are in the pull request.
-
 ## 200. Floods thin plants instead of removing them
 
 The player agreed to prototype partial loss, after [the flood study](simulation-audit.md). Their concern: a percentage alone never removes a species, and a fixed amount can be brutal. They suggest a mix of both.
@@ -633,14 +616,3 @@ The player agreed to prototype partial loss, after [the flood study](simulation-
 - A new rules number; older saved games play back the same, except story saves while in development
 
 **Done when** the comparison is in `docs/simulation-audit.md`, the chosen rule is playable with tests and pictures at 360 px, and the careful player still finishes at least 46 of 48 deals.
-
-## 201. Record soil, shade and root depth for level 1 plants
-
-From the player: start tracking basic growing facts for plants, to enrich the game later.
-
-- Three optional fields: **soil** (such as wet, moist, dry), **shade** (sun, part shade, shade) and **root depth** (shallow, medium, deep), with a few fixed values in the schema and vocabulary
-- Fill them **only for plants of level 1** (both creeks, and the meadow and pond once their lists exist), for the **Pennsylvania** region, each from an agency or university source
-- A missing value is fine and takes a default. A recorded value means a source informed it: never guess one to fill a gap
-- No game rule changes in this task. Task 199 may use the root depths
-
-**Done when** the fields validate, the level 1 plants are checked and the gaps are listed in the pull request.

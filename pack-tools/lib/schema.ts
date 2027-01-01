@@ -19,7 +19,7 @@ import { z } from 'zod';
 import { EVENT_IDS } from './campaign-events.js';
 import { INTERACTION_VERB_KEYS } from './interactions.js';
 import {
-  ANIMAL_PARTS, BEHAVIORS, CAMPAIGN_WORK, DIETS, EARLY_STAGES, FORMS, FORM_GROUPS, HABITATS, KEYSTONE_TYPES, LANDS, LAND_CHANGES, LAND_TYPES, LIGHTS, PLANT_PARTS, REGIONS, ROLES, SEASONS, SETBACK_IDS, OPENERS, WAYS, WOOD_KINDS, keysOf, replacements,
+  ANIMAL_PARTS, BEHAVIORS, CAMPAIGN_WORK, DIETS, EARLY_STAGES, FORMS, FORM_GROUPS, HABITATS, KEYSTONE_TYPES, LANDS, LAND_CHANGES, LAND_TYPES, LIGHTS, PLANT_PARTS, REGIONS, ROOT_DEPTHS, ROLES, SEASONS, SETBACK_IDS, SOIL_MOISTURE, OPENERS, WAYS, WOOD_KINDS, keysOf, replacements,
   type Language,
 } from './vocabulary.js';
 
@@ -114,6 +114,8 @@ export const EvidenceSchema = z
   })
   .strict();
 
+const PlantFactEvidenceSchema = EvidenceSchema.extend({ quote: z.string().min(1) }).strict();
+
 // ── Taxon ────────────────────────────────────────────────────────────────────
 
 export const TaxonSchema = z
@@ -191,6 +193,9 @@ export const GuideSpeciesSchema = z
      * From the National Wetland Plant List for this region, as shown on USDA PLANTS. Left out when not rated.
      */
     wetland_rating: z.enum(['OBL', 'FACW', 'FAC', 'FACU', 'UPL']).optional(),
+    soil: z.object({ values: listOf(word(SOIL_MOISTURE)), evidence: PlantFactEvidenceSchema }).strict().optional(),
+    shade: z.object({ values: listOf(word(keysOf(LIGHTS))), evidence: PlantFactEvidenceSchema }).strict().optional(),
+    root_depth: z.object({ value: word(ROOT_DEPTHS), evidence: PlantFactEvidenceSchema }).strict().optional(),
   })
   .strict();
 
