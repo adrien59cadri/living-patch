@@ -370,7 +370,7 @@ test('the first story creek opens from the map with the dry creek locked', async
   await map.getByRole('button', { name: '1. The creek, Open, upstream creek' }).click();
   await expect(page.getByRole('heading', { name: 'An empty bank', exact: true })).toBeVisible();
   await expect(page.getByText('3 turns in which no weed stays')).toBeVisible();
-  await expect(page.getByText('3 kinds of plants that hold the bank')).toBeVisible();
+  await expect(page.getByText('Grow a mix to hold the bank')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   await page.reload();
   await resumeStory(page);
@@ -714,8 +714,8 @@ test('a story mission summarizes the whole creek after its second beat', async (
   await expect(end.getByRole('heading', { name: /Mission complete/ })).toBeFocused();
   await expect(end.getByRole('heading', { name: 'The web you built' })).toBeVisible();
   await expect(end.getByRole('heading', { name: 'The work that changed the most' })).toBeVisible();
-  await expect(end.getByText('45 effort added by volunteers')).toBeVisible();
-  await expect(end.getByText('38 plant cards added')).toBeVisible();
+  await expect(end.getByText('47 effort added by volunteers')).toBeVisible();
+  await expect(end.getByText('37 plant cards added')).toBeVisible();
   await expect(end.getByText('Learned here').first()).toBeVisible();
   await expect(end.getByRole('heading', { name: 'The patch before and after' })).toBeVisible();
   await expect(end.getByRole('button', { name: 'Back to the map' })).toBeVisible();

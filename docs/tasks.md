@@ -51,8 +51,6 @@ Three agents share this list, each under its own name. Say yours, and never writ
 |---|---|---|---|---|---|
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | Open |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
-| 199 | [Hold the bank with a mix of deep roots](#199-hold-the-bank-with-a-mix-of-deep-roots) | Research, rules, app | Large | 1 | Open |
-| 201 | [Record soil, shade and root depth for level 1 plants](#201-record-soil-shade-and-root-depth-for-level-1-plants) | Research, data | Medium | 1 | Open |
 | 200 | [Floods thin plants instead of removing them](#200-floods-thin-plants-instead-of-removing-them) | Script, then rules | Large | 1 | Open |
 | 193 | [Research the fishing pond and its connections](#193-research-the-fishing-pond-and-its-connections) | Research | Medium | 1 | Open |
 | 194 | [Build the campaign meadow](#194-build-the-campaign-meadow) | Data, game | Large | 1 | Open |
@@ -608,21 +606,6 @@ After both new patches, measure all four patches and the new tools on paired dea
 
 **Done when** the measured results and outliers are in the simulation audit, the chosen settings meet the agreed targets, and old saves replay unchanged.
 
-## 199. Hold the bank with a mix of deep roots
-
-From the player, on patch 1: the goal "3 kinds of plants that hold the bank" says the cards say so. They do not: a card only says it counts for a goal, and neither the opened card nor the full page says more.
-
-The player's choice: cards should **not** say which plants hold banks. The player works it out. One batch, one pull request:
-
-- **Goal:** ask for a mix that holds a bank, such as deep-rooted sedges or grasses, shrubs and trees, in place of a count of 3 kinds. Say what is asked and what is still missing
-- **Field guide:** the goal links to a short page on how roots hold a bank and which kinds of plant to mix. The player learns there, not from the card
-- **Cards:** drop the words and marks that give the answer away, including "Counts for a goal" for this goal
-- **Water picture:** show the bank in the water diagram, barer or better held as the mix grows, with the same in words
-- **Sources:** start from [the player's link](https://www.provenwinners.com/learn/erosion-control-plants), a plant seller's page, and confirm each claim and each plant's roots with an agency or university source. Which creek plants qualify comes from sources, not from the game's needs
-- Check the other places and goals that use bank plants. Older saved games play back the same, except story saves while in development. Re-run the balance of both creeks
-
-**Done when** tests at 360 px cover the goal, the guide and the water picture, the careful player still finishes at least 46 of 48 deals, and pictures are in the pull request.
-
 ## 200. Floods thin plants instead of removing them
 
 The player agreed to prototype partial loss, after [the flood study](simulation-audit.md). Their concern: a percentage alone never removes a species, and a fixed amount can be brutal. They suggest a mix of both.
@@ -633,14 +616,3 @@ The player agreed to prototype partial loss, after [the flood study](simulation-
 - A new rules number; older saved games play back the same, except story saves while in development
 
 **Done when** the comparison is in `docs/simulation-audit.md`, the chosen rule is playable with tests and pictures at 360 px, and the careful player still finishes at least 46 of 48 deals.
-
-## 201. Record soil, shade and root depth for level 1 plants
-
-From the player: start tracking basic growing facts for plants, to enrich the game later.
-
-- Three optional fields: **soil** (such as wet, moist, dry), **shade** (sun, part shade, shade) and **root depth** (shallow, medium, deep), with a few fixed values in the schema and vocabulary
-- Fill them **only for plants of level 1** (both creeks, and the meadow and pond once their lists exist), for the **Pennsylvania** region, each from an agency or university source
-- A missing value is fine and takes a default. A recorded value means a source informed it: never guess one to fill a gap
-- No game rule changes in this task. Task 199 may use the root depths
-
-**Done when** the fields validate, the level 1 plants are checked and the gaps are listed in the pull request.
