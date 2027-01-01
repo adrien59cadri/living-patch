@@ -695,7 +695,9 @@ test('a player can complete both creeks and the meadow from the map on a phone',
   if (process.env.MEADOW_MAP_PICTURES) {
     for (const height of [640, 740]) {
       await page.setViewportSize({ width: 360, height });
-      await page.screenshot({ path: '../docs/screenshots/task-194-map-360x' + height + '.png', fullPage: true });
+      const target = height === 640 ? page.getByRole('button', { name: 'Restart patch', exact: true }) : previews;
+      await target.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      await page.screenshot({ path: '../docs/screenshots/task-194-map-360x' + height + '.png' });
     }
   }
   await page.getByRole('button', { name: 'Restart patch', exact: true }).click();
