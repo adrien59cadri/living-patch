@@ -422,6 +422,8 @@ Today's bot seeks two early groups. Alternatives pay six for one group. Starting
 
 The Meadow-only alternative replaces guard training at nine with a partial cut on the same schedule and skips buying the permanent mowing plan from chapter two. Manual cuts remain available. It delivered 63 visits, 24 finishes and 100 losses. Total effort left at turn 60 fell from 3011 today and 2136 with one group to 1967. In long-w1 the mowing bot finished on turn 40 with two losses, versus turn 52 with 18 for guards. Costs and intervals are trial choices. Retest the actual campaign deck and its refuge before implementing. Any eventual level change needs a fresh version and historical replay checks.
 
+**Rules 38 recheck.** At 34130d2, reran the smoke and the same 24-deal comparison (39.7 seconds). Only Lower Pennypack changed in the recorded output. Its finishes and losses were 23 / 258 today, 22 / 226 for one, 21 / 230 for guards and 22 / 244 for boxes. The apparent advantage of guards over one group in total losses there disappears. Meadow results and the recommendation are unchanged.
+
 ## Matched deals
 
 Daily games used March 1–6, 2027 in each of six locations. Cards buys random affordable species. Random care adds maintenance to that strategy. Care keeps maintenance and ranks affordable species by (1 + links + unlocks) divided by cost. All randomness is seeded. Figures are means except counts of wishes achieved.
