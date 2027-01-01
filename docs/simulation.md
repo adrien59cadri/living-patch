@@ -39,6 +39,8 @@ flowchart TD
 
 Starting with plants, the engine repeatedly admits candidates for which each required need has a reachable provider. A closed circle of predators with no route to food cannot get started. This initial depth answers whether a species can be supported. Its eventual score uses the chains actually present.
 
+A new [daily goal](game-design.md#daily-goals) carries `~deer`, `~weeds` or `~bare` after the date and before any place suffix. Even UTC day numbers of the local calendar date select goals. The search applies the start before scoring a deal. A plain date always reproduces the old wish, including saved moves, resets and recorded scores. Long-game versions do not change.
+
 A seed selects the land, starting community, threats, wish and pile within the deck's constraints. The target pool sizes are 48 for daily and 90 for long games. A start such as a flood can constrain the land. Chapters reserve some species for later. The row normally holds five cards. Playing a card replaces it in place. Long games try to keep a plant, a useful response to trouble and the wish within reach. When no card was added, an eligible card can rotate to the back. [ahead.ts](../app/src/lib/ahead.ts) can change display order without changing the underlying row.
 
 ### Why a daily puzzle has stars
@@ -153,7 +155,7 @@ The score is recalculated from the surviving patch. It is possible to lose point
 | Connections | One per distinct linked pair. |
 | Pillars | Three per species with at least five links, or three links for a designated keystone. |
 | Threat and abundance | Two per threatened species (VU, EN or CR). Two per animal at seven or more individuals unless it is an unchecked outbreak. |
-| Daily milestones | Ten each for holding through the setback and meeting the final wish when the respective flags are set. |
+| Daily milestones | Ten each for holding through the setback and meeting the final wish or daily goal when the respective flags are set. |
 | Invasion | Subtract two per cover step across all invaders. |
 
 In the opening example the chain contributes 0 + 2 + 5 and the two pairs add 2. That is nine before bonuses or penalties. If the bird goes, five chain points and one link go with it. [points.ts](../app/src/lib/points.ts) compares consecutive states to explain the difference.

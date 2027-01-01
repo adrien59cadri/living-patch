@@ -1,3 +1,4 @@
+import { dailyProgress, scheduledDay } from '../dailyGoals';
 import { describe, expect, it } from 'vitest';
 import { play, startGame } from '../game';
 import { isOver } from '../ground';
@@ -267,5 +268,55 @@ describe('between ways of playing', () => {
     ].join('\n'));
     for (const { alone } of styles) expect(alone).toBeLessThan(0.5);
     expect(average(best)).toBeGreaterThan(1.05 * Math.max(...styles.map(s => s.mean)));
+  });
+});
+
+describe('daily goals', () => {
+  const meadow = decks.find(d => d.id === 'meadow')!;
+  const puzzle = (day: string) => puzzleIn(meadow, species, symbiosis, scheduledDay(day, meadow.id))!;
+
+  it('alternates with ordinary wishes and skips bare ground in Lower Pennypack', () => {
+    const days = Array.from({ length: 12 }, (_, i) => dailySeed(new Date(2027, 0, i + 1)));
+    const kinds = (id: string) => days.map(day => scheduledDay(day, id).split('~')[1] ?? 'wish');
+    expect(kinds('meadow')).toEqual(Array(2).fill(['wish', 'deer', 'wish', 'weeds', 'wish', 'bare']).flat());
+    expect(kinds('pennypack')).toEqual(Array(3).fill(['wish', 'deer', 'wish', 'weeds']).flat());
+  });
+
+  it('starts with four deer and one plant missing, then checks both thresholds', () => {
+    const { board, goal } = puzzle('2027-01-02');
+    const state = startGame(board);
+    expect(board.wish).toBeNull();
+    expect(state.herd).toBe(4);
+    expect(state.patch).toHaveLength(3);
+    expect(goal.end.wished).toBe(true);
+    const plants = goal.end.patch.filter(id => !board.needs.has(id)).slice(0, 10);
+    const met = { ...state, patch: plants, herd: 2 };
+    expect(dailyProgress(board, met)?.met).toBe(true);
+    expect(dailyProgress(board, { ...met, herd: 3 })?.met).toBe(false);
+    expect(dailyProgress(board, { ...met, patch: plants.slice(1) })?.met).toBe(false);
+  });
+
+  it('starts weeds at two and asks for eight animals and no pullable weed', () => {
+    const { board, goal } = puzzle('2027-01-04');
+    const state = startGame(board);
+    expect(Object.values(state.cover)).toEqual([2, 2]);
+    expect(goal.end.wished).toBe(true);
+    const patch = goal.end.patch.filter(id => board.needs.has(id)).slice(0, 8);
+    const met = { ...state, patch, cover: {} };
+    expect(dailyProgress(board, met)?.met).toBe(true);
+    expect(dailyProgress(board, { ...met, cover: state.cover })?.met).toBe(false);
+    expect(dailyProgress(board, { ...met, patch: patch.slice(1) })?.met).toBe(false);
+  });
+
+  it('starts bare with one plant and counts the final four turns inclusively', () => {
+    const { board, goal } = puzzle('2027-01-06');
+    const state = startGame(board);
+    expect(state.patch).toHaveLength(1);
+    expect(board.needs.has(state.patch[0])).toBe(false);
+    expect(goal.end.wished).toBe(true);
+    const met = { ...goal.end, patch: goal.end.patch.slice(0, 20), lastDailyLoss: 12 };
+    expect(dailyProgress(board, met)?.met).toBe(true);
+    expect(dailyProgress(board, { ...met, lastDailyLoss: 13 })?.met).toBe(false);
+    expect(dailyProgress(board, { ...met, patch: met.patch.slice(1) })?.met).toBe(false);
   });
 });

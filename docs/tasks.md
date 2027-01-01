@@ -51,14 +51,12 @@ Three agents share this list, each under its own name. Say yours, and never writ
 |---|---|---|---|---|---|
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | Open |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
-| 194 | [Build the campaign meadow](#194-build-the-campaign-meadow) | Data, game | Large | 1 | Open |
 | 195 | [Build the campaign fishing pond](#195-build-the-campaign-fishing-pond) | Data, game | Large | 1 | Open |
 | 196 | [Connect the meadow and the fishing pond](#196-connect-the-meadow-and-the-fishing-pond) | Script, then game | Large | 1 | Later |
-| 197 | [Balance the expanded first level](#197-balance-the-expanded-first-level) | Script, then numbers | Medium | 1 | After 194 and 195 |
+| 197 | [Balance the expanded first level](#197-balance-the-expanded-first-level) | Script, then numbers | Medium | 1 | After 195 |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Waits for the player |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
 | 62 | [Smaller screens](#62-smaller-screens) | Repo | Small | 2 | Open |
-| 127 | [Build the goals for daily patches](#127-build-the-goals-for-daily-patches) | Game | Small | 2 | Open |
 | 183 | [Build soil for the worn field](#183-build-soil-for-the-worn-field) | Rules, app | Medium | 3 | Stopped: the soil trial (task 182) found no setting |
 | 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 3 | Open |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | 3 | Later |
@@ -484,12 +482,6 @@ In `docs/sheets/france-coasts.md`, as the sheets of [Mont-Saint-Michel](sheets/f
 
 **Done when** there is one sheet with a verdict, in the file of task 66.
 
-## 127. Build the goals for daily patches
-
-Build the three starts and goals that passed in the [measurement](simulation-audit.md#daily-patches-with-a-goal-rules-24-december-2026), as it says under "To build". A day already under way stays as it was.
-
-**Done when** `gameVariety.test.ts` covers each start and goal, and [How to play](../app/src/pages/HowToPlayPage.tsx) explains it in one or two sentences.
-
 ## 133. River maps for France and the coast
 
 **Since the new direction**: stopped, as no new maps are drawn on the old world map.
@@ -539,12 +531,6 @@ From the player: technology is earned in the campaign. What it has not unlocked 
 - A locked tool says where to learn it
 
 **Done when** tests cover a new game with nothing, something and everything unlocked, older games play back the same (`npm run parity`), and the design and How to play say it.
-
-## 194. Build the campaign meadow
-
-Finishing patch 2 opens both this patch and the pond (194 and 195), in the order the player chooses. Make the proposed upstream meadow its own sourced story deck, beats and automatic-mowing unlock. It depends on nothing in another patch. Test a mowed part against an unmown refuge, without presenting the trial's costs or timing as measured ecology. Use task 190's locked card until this patch is playable.
-
-**Done when** the patch can be played through on a phone, the design and How to play explain its new work, and replay and parity preserve non-campaign games.
 
 ## 195. Build the campaign fishing pond
 

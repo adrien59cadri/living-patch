@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 import { HANDS_OFF, STILL_HERE } from '../lib/chapters';
 import { Link } from 'react-router-dom';
 import { BITE, CULL_SIZE, HERD_EATS, HUNT_KEEPS } from '../lib/herd';
-import { AT_RISK_ROOM, VARIED_DIET, AWAY_COST, COMES_AT, COMES_AT_AWAY, COME_AT_ONCE, COST_PER_STEP, COVER_POINTS, CULL_COST, DECK_SIZE, DRIVES_PEST_OUT, EATERS_PER_MEAL, EFFORT_PER_TURN, FENCE_COST, FOOD_EACH, HEDGE_KINDS, HELD_BONUS, HUNT_COST, KEYSTONE_LINKS, LADDER_COST, LASTING_COST, LIVING_BANK, MIX_KINDS, LONG_DECK_SIZE, LONG_INVADER_EVERY, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, BOX_COST, BEAVERS_DAM, MOST_SEEDS, MOW_COST, MOW_PART_COST, MOW_PLAN_COST, GIRDLE_COST, FELL_COST, GAP_PLAN_COST, OPEN_COST, CORRIDOR_COST, SHARE_COST, STOCK_PLANTS, SEED_COST, DAM_COST, ROOM_TOO_WET, HOLES_HOLD, CHAPTER_POND_COST, CREW_COST, DEER_FENCE_COST, NURSERY_COST, NURSERY_GROWS, NEW_WISH_COST, MIN_CHOICES, MOST_COVER, NEARBY, NEW_ANIMALS, NEW_PLANTS, PILLAR_BONUS, PILLAR_LINKS, PROTECT_COST, REGROWS_AFTER, ROOM, ROOM_AWAY, ROW_SIZE, RUNAWAY_AT, RUNAWAY_BITE, STARTING_EFFORT, STEP_POINTS, SWAP_COST, THREATENED_BONUS, THRIVING_AT, THRIVING_BONUS, TURNS, VOLUNTEER_COST, WALL_COST, WALL_TURNS, WILD_EFFORT_PER_TURN, WISH_BONUS, SMOTHERS_FROM, COVER_UNDER_TREES, COVER_IN_OPEN } from '../lib/numbers';
+import { AT_RISK_ROOM, VARIED_DIET, AWAY_COST, COMES_AT, COMES_AT_AWAY, COME_AT_ONCE, COST_PER_STEP, COVER_POINTS, CULL_COST, DECK_SIZE, DRIVES_PEST_OUT, EATERS_PER_MEAL, EFFORT_PER_TURN, FENCE_COST, FOOD_EACH, HEDGE_KINDS, HELD_BONUS, HUNT_COST, KEYSTONE_LINKS, LADDER_COST, LASTING_COST, LIVING_BANK, MIX_KINDS, LONG_DECK_SIZE, LONG_INVADER_EVERY, LONG_SETBACK_EVERY, LONG_WISH_EFFORT, BOX_COST, BEAVERS_DAM, MOST_SEEDS, MOW_COST, MOW_PART_COST, MOW_PLAN_COST, STORY_MOW_PLAN_COST, GIRDLE_COST, FELL_COST, GAP_PLAN_COST, OPEN_COST, CORRIDOR_COST, SHARE_COST, STOCK_PLANTS, SEED_COST, DAM_COST, ROOM_TOO_WET, HOLES_HOLD, CHAPTER_POND_COST, CREW_COST, DEER_FENCE_COST, NURSERY_COST, NURSERY_GROWS, NEW_WISH_COST, MIN_CHOICES, MOST_COVER, NEARBY, NEW_ANIMALS, NEW_PLANTS, PILLAR_BONUS, PILLAR_LINKS, PROTECT_COST, REGROWS_AFTER, ROOM, ROOM_AWAY, ROW_SIZE, RUNAWAY_AT, RUNAWAY_BITE, STARTING_EFFORT, STEP_POINTS, SWAP_COST, THREATENED_BONUS, THRIVING_AT, THRIVING_BONUS, TURNS, VOLUNTEER_COST, WALL_COST, WALL_TURNS, WILD_EFFORT_PER_TURN, WISH_BONUS, SMOTHERS_FROM, COVER_UNDER_TREES, COVER_IN_OPEN } from '../lib/numbers';
 import { SETBACKS } from '../lib/setbacks';
 import { MOST_COMING_WILD, MOST_STOCK, MOST_WALKING } from '../lib/patches';
 import { LESSONS } from '../lib/lessons';
@@ -60,7 +60,7 @@ export default function HowToPlayPage() {
       </div>
 
       <section aria-label="Game modes" className="space-y-2 rounded-lg border border-stone-200 bg-white p-4">
-        <p><Link to="/play/story-map" className="font-semibold text-emerald-700 underline">Campaign</Link> is a story told through the land, one place at a time. Its first two creeks are playable; another map will follow.</p>
+        <p><Link to="/play/story-map" className="font-semibold text-emerald-700 underline">Campaign</Link> is a story told through the land, one place at a time. Play two creeks and an upstream meadow.</p>
         <p><Link to="/play" className="font-semibold text-emerald-700 underline">Skirmish</Link> is played for its own sake: Today's patch, Practice and the Long game.</p>
         <p>The <Link to="/play/world" className="font-semibold text-emerald-700 underline">Archive</Link> is the old world map, where patches help each other. It can still be played, but is no longer developed.</p>
         <p>Turns advance one at a time when you choose <strong>End turn</strong>.</p>
@@ -82,17 +82,18 @@ export default function HowToPlayPage() {
 
       <Part id="modes">
         <p>
-          <Link to="/play/story-map" className="font-semibold text-emerald-700 underline">Campaign</Link> is a story told through the land, one place at a time. Its first two creeks are playable; another map will follow.{' '}
+          <Link to="/play/story-map" className="font-semibold text-emerald-700 underline">Campaign</Link> is a story told through the land, one place at a time. Play two creeks and an upstream meadow.{' '}
           <Link to="/play" className="font-semibold text-emerald-700 underline">Skirmish</Link> is played for its own sake: Today's patch, Practice and the Long game.
           {' '}The <Link to="/play/world" className="font-semibold text-emerald-700 underline">Archive</Link> is the old world map, where patches help each other. It can still be played, but is no longer developed.
         </p>
         <p>In the story campaign, each patch offers its own work. Invite volunteers before weeding, a one-off hunt or mowing; pull a weed before training a crew, and hunt once before a yearly hunt. Techniques you use stay known in later new patches, but volunteers must be invited in each patch.</p>
         <p>At the first creek, bring the herd down to two, keep weeds from staying for three turns and grow three kinds that hold the bank. Then keep eight animal kinds for five quiet turns, with no species lost, no weed spreading and the herd at two or fewer. In new games at either creek, a weed arriving at the end of a turn does not interrupt these counts; pull it before the next turn ends. A weed that spreads before a crew pulls it interrupts quiet turns. Older games keep their original rules.</p>
         <p>At the dry creek, mow one third at a time and plant a bank tree before the opening closes after four turns. Grow willow, silver maple and river birch; fences or one hunt can protect them. When all three thrive, beavers can come. Four raise the water every third turn; without them it falls. Rising water can kill a bank tree, leaving nesting holes. Finish with four beavers, marsh or pond, four kinds that need water, and five turns without a loss or weed spreading. New games include the available water-dependent kinds, but they still need a suitable home and food. Older games keep their original deal.</p>
+        <p>At the story meadow, invite volunteers and mow left, middle and right for {MOW_PART_COST} effort each. Try spacing cuts two turns apart. After one rotation you can pay {STORY_MOW_PLAN_COST} once for automatic cuts every two turns. Keep three open-ground plants including a wildflower, four animal kinds and at least one uncut refuge aged 3–7 turns for six turns running. At eight turns a third closes and the run resets. These ages and costs are game choices.</p>
         <Mode name="Today's patch" goal={`the most points in ${TURNS} turns.`}>
           <p>
             A new puzzle each day, the same for everyone. Stars show how close you came to the best game the computer found. A wish, such as bringing
-            back one animal, is worth {WISH_BONUS} if it is true at the end. You can replay it, or practice on a random patch.
+            back one animal, is worth {WISH_BONUS} if it is true at the end. Every other day, a goal replaces the wish for the same bonus. Start with four deer and finish with at most two and at least ten plant kinds, clear spreading weeds and keep eight animal kinds, or grow from one plant to twenty species without a loss in the final four turns.
           </p>
         </Mode>
         <Mode name="Long game" goal="keep one patch alive, until it stands on its own. Then go on, or stop there.">
@@ -233,7 +234,7 @@ export default function HowToPlayPage() {
       <Part id="wishes">
         <p>
           A wish is an extra goal, shown above your patch. In a long game it brings {LONG_WISH_EFFORT} effort when it comes true, and then a new one appears. There is
-          no time limit, and nothing is lost if you ignore it. A daily patch has one, worth {WISH_BONUS} points if it is true at the end. Tap a wish to see what counts.
+          no time limit, and nothing is lost if you ignore it. A daily patch has a wish or a goal, worth {WISH_BONUS} points if it is true at the end. Tap a wish to see what counts.
         </p>
       </Part>
 
@@ -296,7 +297,7 @@ export default function HowToPlayPage() {
               ['A threatened species', THREATENED_BONUS],
               [`A thriving animal, with ${THRIVING_AT} or more`, THRIVING_BONUS],
               ['The setback strikes and no animal leaves, without paying to stop it', HELD_BONUS],
-              ['The wish of the day, at the end', WISH_BONUS],
+              ['Daily wish or goal, at the end', WISH_BONUS],
               ['Each step an invader has spread', -COVER_POINTS],
             ] as const).map(([what, points]) => (
               <tr key={what} className="border-t border-stone-200 first:border-t-0">

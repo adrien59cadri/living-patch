@@ -76,7 +76,7 @@ export function nextStep(b: Board, s: GameState) {
 }
 
 export function workPreview(b: Board, s: GameState, move: Move) {
-  if (b.dryCreek) return;
+  if (b.dryCreek || b.storyMeadow) return;
   if (!['mow', 'mow_part', 'girdle', 'fell'].includes(move.type)) return;
   const price = priceOf(b, s, move);
   if (price === null || isOver(s)) return;

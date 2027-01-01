@@ -20,6 +20,7 @@ import { CULL_SIZE, biteOf, eatenNext, growHerd, isWalled } from './herd';
 import { attackedNext, diesNext, spreadInvaders, weedsSpread } from './invaders';
 import { FLOOD_RULES, LAND_GOALS_RULES, PLANT_RULES, STAYING_INVADERS_RULES, STORY_CREEK_RULES, STORY_WEED_ARRIVAL_RULES, WOOD_RULES } from './rules';
 import { coverNews } from './smother';
+import { cutThird, refugeHeld } from './storyMeadow';
 import { hurtByMowing, landTurn, setStep, setWater, treeToCut, waterNews } from './landSteps';
 import { canLive, nearbyOf, removeFrom, risksOf, unmetNeeds } from './needs';
 import { answersFor, keepWishNear, nextWish } from './nextWish';
@@ -68,6 +69,7 @@ export function startGame(board: Board): GameState {
     wallUntil: 0,
     isHunted: false,
     volunteers: 0,
+    ...(board.campaignTools && board.storyMeadow && { meadow: { ages: [0, 0, 0], cuts: 0, last: -1, streak: 0 } }),
     ...(board.campaignTools && { campaignKnown: [...(board.campaignKnownAtStart ?? [])] }),
     lost: [],
     isProtected: false,
@@ -308,7 +310,8 @@ function playMove(board: Board, state: GameState, move: Move): GameState {
       next.long = { ...state.long!, skipped, wish: nextWish(board, state, state.long!.wishes + skipped) };
       break;
     }
-    case 'mow_part': return keepWishNear(board, board.dryCreek ? mowDryCreek(next) : setStep(board, next, state.woody! - 1));
+    case 'mow_part': if (next.meadow) return cutThird(next);
+      return keepWishNear(board, board.dryCreek ? mowDryCreek(next) : setStep(board, next, state.woody! - 1));
     case 'mow': {
       const count = { ...state.count };
       for (const id of hurtByMowing(board, state)) count[id] = Math.ceil(countOf(board, state, id) / 2);
@@ -497,6 +500,7 @@ export function endTurn(board: Board, state: GameState): GameState {
   if (board.animalsCome) next = settle(board, next);
   if (board.dryCreek) next.dryCreek = { ...next.dryCreek!, quiet: dryQuiet(board, state, next) };
   next.mostDeer = Math.max(state.mostDeer, next.herd);
+  if (board.dailyGoal === 'bare' && next.lost.length > state.lost.length) next.lastDailyLoss = next.turn;
   if (state.long) return longTurn(board, state, next, removedInvaders);
   return isOver(next) ? { ...next, wished: wishOf(board, next)?.met ?? false } : next;
 }
@@ -572,6 +576,9 @@ function longTurn(board: Board, before: GameState, after: GameState, removedInva
   }
   if ((next.woody ?? 0) >= THICKET) long.lastThicket = next.turn;
   if (next.light !== undefined && next.light < DAPPLED) long.lastShade = next.turn;
+  if (next.meadow && long.chapter === 2) {
+    next.meadow = { ...next.meadow, streak: refugeHeld(board, next) ? next.meadow.streak + 1 : 0 };
+  }
   const goals = goalsNow(board, next);
   if (goals.length > 0 && goals.every(g => g.met)) {
     long.isDone = true;

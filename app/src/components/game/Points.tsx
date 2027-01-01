@@ -81,7 +81,7 @@ export function ScoreTable({ board, state, goal }: { board: Board; state: GameSt
     settlement: 'Repeated settlement without deliveries',
     thriving: 'Thriving animals',
     cover: 'Invasive species',
-    wish: isOver(state) ? 'Wish' : 'Wish, at the end',
+    wish: board.dailyGoal ? 'Daily goal' : isOver(state) ? 'Wish' : 'Wish, at the end',
     held: `${board.setback.name}: ${score.held ? 'your patch held' : state.isProtected ? 'stopped, so no bonus' : state.turn < board.setbackStrikes ? 'still to come' : 'no bonus'}`,
   };
   return (

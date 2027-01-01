@@ -1,7 +1,7 @@
 import type { Deck } from '../types';
 import type { Mode } from './gameStorage';
 import { nameOfSaved } from './mapPlaces';
-import { isNewPlayer, readBest, readEndless, readLong, readMode, readMoves, readPlace } from './gameStorage';
+import { dayForPlace, isNewPlayer, readBest, readEndless, readLong, readMode, readMoves, readPlace } from './gameStorage';
 
 export interface Resume {
   /** The long game going on in the place last played, if any. Counted from its moves, so the game need not load */
@@ -26,6 +26,7 @@ export function resumeOf(places: Pick<Deck, 'id' | 'name' | 'on_map'>[], today: 
   const last = readEndless();
   const lastPlace = last && places.find(p => p.id === last.place);
   const long = (lastPlace && longIn(last.mode, lastPlace)) ?? (mode === 'wild' ? longIn('wild') ?? longIn('long') : longIn('long') ?? longIn('wild'));
-  const seed = place.id === places[0].id ? today : `${today}@${place.id}`;
+  const day = dayForPlace(today, place.id);
+  const seed = place.id === 'pennypack' ? day : `${day}@${place.id}`;
   return { long, day: readBest(seed) > 0 ? 'done' : readMoves(today, seed).length > 0 ? 'started' : 'new', isNew: isNewPlayer() };
 }

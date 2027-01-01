@@ -259,7 +259,7 @@ export const LESSONS: Record<LessonId, Lesson> = {
       'Voles hold trees back too. In a study with fenced plots, nearly all tree seedlings were eaten where meadow voles were many. In small clearings without grass over them, they ate few.',
       'Deer also slow the trees down, but in a study at Cornell they ate the native plants with them.',
     ],
-    game: 'A few turns stand for years. Six voles for half the speed is a game rule, and so is what mowing everything at once costs. Fire also keeps meadows open, but is left out here.',
+    game: 'In the story meadow, mow every two turns. Leave cover aged 3–7 turns and avoid closure at 8. The timing and effort are game choices. Elsewhere a few turns stand for years. Six voles for half the speed is a game rule, and so is what mowing everything at once costs. Fire also keeps meadows open, but is left out here.',
     sources: [
       { title: 'Pennsylvania Game Commission: mowing and wildlife', url: 'https://www.pa.gov/agencies/pgc/habitat-management/landowner-assistance/improving-habitat-for-wildlife/mowing-and-wildlife' },
       { title: 'Ostfeld and Canham, 1993: voles and tree seedlings', url: 'https://doi.org/10.2307/1939937' },

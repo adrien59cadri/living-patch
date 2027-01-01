@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { saveBest, saveLong, saveMode, saveMoves, savePlace } from '../gameStorage';
+import { dayForPlace, saveBest, saveLong, saveMode, saveMoves, savePlace } from '../gameStorage';
 import { buildIndexes } from '../../data';
 import { basePack } from '../../test/realData';
 import { puzzleIn } from '../decks';
@@ -63,4 +63,17 @@ describe('what the home page picks up', () => {
       expect(now().day, deck.id).toBe('done');
     }
   });
+});
+
+it('keeps a plain day already started, including after undo, separate from new goal games', () => {
+  const day = '2027-01-02';
+  savePlace('meadow');
+  expect(dayForPlace(day, 'meadow')).toBe(day + '~deer');
+  saveMoves(day, day + '~deer@meadow', [{ type: 'end' }]);
+  expect(resumeOf(decks, day).day).toBe('started');
+  saveMoves(day, day, [{ type: 'end' }]);
+  expect(dayForPlace(day, 'pennypack')).toBe(day);
+  saveMoves(day, day, []);
+  expect(dayForPlace(day, 'pennypack')).toBe(day);
+  expect(dayForPlace(day, 'meadow')).toBe(day + '~deer');
 });

@@ -8,7 +8,7 @@ import { dailySeed } from '../lib/random';
 import { LONG_RULES } from '../lib/rules';
 import { totalOf } from '../lib/score';
 import type { Board, GameState } from '../lib/board';
-import { begunPlaces, newSeed, readLong, readOpen, saveOpen, readLongBest, restartLong, saveLong, saveMode, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed, builtLadders, madeCorridors, openedStreams, saveLearned, worldLevel, hasBrokenDay, hasResetDay, hasStoredLong, keepUnreplayable } from '../lib/gameStorage';
+import { dayForPlace, begunPlaces, newSeed, readLong, readOpen, saveOpen, readLongBest, restartLong, saveLong, saveMode, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed, builtLadders, madeCorridors, openedStreams, saveLearned, worldLevel, hasBrokenDay, hasResetDay, hasStoredLong, keepUnreplayable } from '../lib/gameStorage';
 import { firstsIn, saveFirsts, savePatchRecord } from '../lib/records';
 import { usePuzzle } from '../hooks/usePuzzle';
 import { longGameIn, wildGameIn } from '../lib/decks';
@@ -113,7 +113,8 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
     if (map) saveOpen(map.scope);
     if (!isClosed) saveMode(mode, place.id, isPractice);
   }, [mode, place, isPractice, map, isClosed]);
-  const puzzle = usePuzzle(place && !isLong ? place : null, species, symbiosis, seed);
+  const puzzleSeed = place && !isLong && !isPractice && place.state !== 'development' ? dayForPlace(today, place.id) : seed;
+  const puzzle = usePuzzle(place && !isLong ? place : null, species, symbiosis, puzzleSeed);
   const [longSeed, setLongSeed] = useState<string | null>(null);
   // Each endless mode keeps its own game in each place
   const shelfId = place && (mode === 'wild' ? `${place.id}/wild` : place.id);

@@ -68,6 +68,7 @@ export interface Board {
   /** Plants deer eat, and whether deer damage them badly enough to pick them first */
   browsed: Map<string, boolean>;
   /** Left out of the guided game */
+  dailyGoal?: import('./dailyGoals').DailyGoal;
   wish: Wish | null;
   /** A game without an end: invaders and setbacks keep coming, and one wish follows another */
   isLong?: boolean;
@@ -124,6 +125,7 @@ export interface Board {
   campaignId?: string;
   firstStoryCreek?: boolean;
   /** The story-only dry creek, from its own rules version. */
+  storyMeadow?: boolean;
   dryCreek?: boolean;
   /** The setbacks of a long game, in turn */
   setbacks?: Setback[];
@@ -181,6 +183,7 @@ export interface GameState {
   water?: number;
   store?: Store;
   /** The three openings in the dry creek's thicket. Null means a closed third. */
+  meadow?: { ages: number[]; cuts: number; last: number; streak: number };
   dryCreek?: { slots: ({ until: number; tree?: string } | null)[]; quiet: number };
   /** Only on an old field: how far shrubs and trees have closed in, from 0, open, to 3, young woods, or 4 with `goesOn` */
   woody?: number;
@@ -194,6 +197,7 @@ export interface GameState {
   opensAt?: number;
   /** Only at a slower pace: young plants, each with the turn at which it is grown */
   growing?: Record<string, number>;
+  lastDailyLoss?: number;
   lost: Loss[];
   /** The player has paid to stop the setback */
   isProtected: boolean;

@@ -50,7 +50,7 @@ export function headlinesOf(board: Board, before: GameState, after: GameState): 
 
   const came = after.patch.filter(id => !before.patch.includes(id)).map(name);
   const arrivals: Headline[] = came.length > 0 ? [{ icon: '🐾', tone: 'good', text: `${listed(came)} came` }] : [];
-  const wish: Headline[] = after.wished || (after.long && after.long.wishes > before.long!.wishes) ? [{ icon: '✨', tone: 'good', text: 'Your wish came true' }] : [];
+  const wish: Headline[] = after.wished || (after.long && after.long.wishes > before.long!.wishes) ? [{ icon: '✨', tone: 'good', text: board.dailyGoal ? 'Daily goal met' : 'Your wish came true' }] : [];
   const { setback, strikes } = setbackOf(board, before);
   const weathered: Headline[] = after.turn === strikes && !lost.some(l => l.reason === setback.took || l.reason.startsWith(LEFT_FIRST))
     ? [{ icon: setback.icon, tone: 'good', text: `${setback.name} came, and your patch held` }] : [];

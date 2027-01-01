@@ -1,3 +1,4 @@
+import { closure, meadowLife, thirds } from '../../lib/storyMeadow';
 import { fieldJob, SETBACKS } from '../../lib/setbacks';
 import { dryTrees, floodedBankTree } from '../../lib/dryCreek';
 import { settlementJobs } from '../../lib/settlement';
@@ -335,6 +336,21 @@ function lightAndGrowthTiles(board: Board, state: GameState, tiles: Tile[]) {
     });
     return;
   }
+  if (state.meadow) {
+    const { ages, cuts } = state.meadow;
+    const { plants, flowers, animals } = meadowLife(board, state);
+    const side = thirds[cuts % 3];
+    tiles.unshift({
+      key: 'rotation', lesson: 'meadow', about: ['mow_part', 'mow_plan'], icon: '🌾',
+      title: state.long?.hasMowing ? 'Automatic mowing' : 'Mow in rotation',
+      text: ages.map((age, i) => thirds[i] + ' ' + age + (age >= closure ? ' closed' : age >= 3 ? ' refuge' : '')).join(' · '),
+      note: `Next: ${side}. Cover at 3–7 turns. ${plants}/3 meadow plants · ${flowers ? '✓' : 'need a'} wildflower · ${animals}/4 animals`,
+      actions: (['mow_part', 'mow_plan'] as const).flatMap(type => priceOf(board, state, { type }) === null ? [] : [
+        { label: type === 'mow_part' ? 'Mow ' + side + ' third' : 'Automatic mowing', move: { type } },
+      ]),
+    });
+    return;
+  }
   if (state.woody !== undefined) {
     const { woody } = state;
     const closes = closesNext(board, state);
@@ -600,7 +616,7 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
               </LearnMore>
             </span>
             {profile && <LandProfile board={board} state={state} />}
-            <span className={lesson === 'flood' ? 'block' : 'line-clamp-2'}>{text}</span>
+            <span className={lesson === 'flood' || key === 'rotation' ? 'block' : 'line-clamp-2'}>{text}</span>
             {note && <span className="font-semibold">{note}</span>}
             {local.filter(a => (a.status === 'locked' || a.status === 'unavailable') && a.when && (board.campaignTools || (a.id !== 'hunt' && (a.id !== 'crew' || key === 'volunteers')))).map(a => (
               <span key={a.id} className="mt-1 block border-t border-stone-200 pt-1 text-stone-600">

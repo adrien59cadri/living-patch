@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { longGameIn } from '../decks';
+import { longGameIn, puzzleIn } from '../decks';
 import { play, startGame } from '../game';
 import { nameOf } from '../ground';
 import { canAdd } from '../prices';
@@ -50,4 +50,15 @@ describe('the headlines of a turn', () => {
     const fewer: GameState = { ...before, herd: 0, cover: {}, count: { ...before.count, [plant]: before.count[plant] - 1 } };
     expect(headlinesOf(board, before, fewer).map(h => h.text)).toEqual([`Fewer ${nameOf(board, plant)} than before`]);
   });
+});
+
+it.each([
+  ['2027-01-02~deer', 'Daily goal met'],
+  ['2027-01-02', 'Your wish came true'],
+])('names the correct milestone in the turn record for %s', (seed, text) => {
+  const { board, goal } = puzzleIn(decks[0], species, symbiosis, seed)!;
+  expect(goal.end.wished).toBe(true);
+  const before = { ...goal.end, turn: goal.end.turn - 1, wished: false };
+  const lines = headlinesOf(board, before, goal.end);
+  expect(lines.find(line => line.icon === '✨')?.text).toBe(text);
 });

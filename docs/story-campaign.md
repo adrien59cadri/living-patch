@@ -45,7 +45,7 @@ They share the species, links, sources, pictures and rules of the simulation. Th
 
 | The player sees | What it is | Now |
 |---|---|---|
-| **Campaign** | The story, map after map | The first two patches are playable; the next map is undecided |
+| **Campaign** | The story, map after map | The first three patches are playable; the next map is undecided |
 | **Skirmish** | One patch for its own sake. Today's patch, Long and Practice | Built |
 | **Archive**, on the side | The world map as it is today, to look at and learn from | Built. Gets nothing new |
 
@@ -65,20 +65,20 @@ The generated [box of pieces](pieces.md) lists places, species IDs and actions f
 - A pond could be won by draining it. So a patch is won as what it should become
 - The same first chapter again and again feels like work. So later patches skip what is known
 
-## Map 1: the starting level, two patches
+## Map 1: the starting level, two patches and a meadow
 
 ```
- ① Creek ───────────► ② Dry creek 🔒 ───► map complete, opens the next map (to be decided)
+ ① Creek ───────────► ② Dry creek 🔒 ───► ③ Meadow and ④ Fishing pond (planned)
  upstream              downstream
 ```
 
-Both are invented places on a small stream in eastern Pennsylvania. The second opens when the first is stable. When the second is a beaver pond, the starting level is complete and another map opens. Which one is **to be decided** by the player. Patch ② lies downstream because young beavers ["usually travel downstream to look for their own territories"](https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/beaver) [K89]: the water and the beavers come the same way.
+Both are invented places on a small stream in eastern Pennsylvania. The second opens when the first is stable. When the second is a beaver pond, the meadow opens. Another map will follow. Which one is **to be decided** by the player. Patch ② lies downstream because young beavers ["usually travel downstream to look for their own territories"](https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/beaver) [K89]: the water and the beavers come the same way.
 
 **What the level teaches.** Patch ①: take away what does the harm, and the land recovers. Patch ②: prepare the land, and an animal finishes the work.
 
 ### Planned: an upstream meadow and fishing pond
 
-The player added a **meadow ③** and a **fishing pond ④**, both upstream of ①, from the [walk notes](notes/2026-12-30-walk.md#level-1-part-2-creek-ponds-and-meadow). These are invented places in the same eastern Pennsylvania watershed, not claims about Peace Valley Park. They stay locked until built. For now ② still completes the playable level. The level page shows the planned places and offers three drawings of the same map; its choice stays on the device until a later task removes the chooser.
+The player added a **meadow ③** and a **fishing pond ④**, both upstream of ①, from the [walk notes](notes/2026-12-30-walk.md#level-1-part-2-creek-ponds-and-meadow). These are invented places in the same eastern Pennsylvania watershed, not claims about Peace Valley Park. The meadow opens after ②. The fishing pond stays locked until task 195. A save that finished both creeks can begin the meadow. The level page shows the planned places and offers three drawings of the same map; its choice stays on the device until a later task removes the chooser.
 
 ```
  ③ Meadow · · · wildlife corridor · · · ④ Fishing pond
@@ -93,13 +93,17 @@ The dotted line is a proposed land corridor, not a water connection. The pond ha
 | **③ Meadow** | A repeatedly mown lawn has few flowers; after mowing stops, woody plants begin to encroach. The player chooses when to open part of the ground and where to leave cover. | Replace turf with local meadow plants, control woody growth and leave a refuge; try rotational automatic mowing after the work is learned. Success is an open, flowering meadow with animals and unmown cover, not bare turf. The effort, turn delays and thresholds are trial choices. | Goldenrod (`plant_goldenrod`) is a candidate focal plant, not yet a demonstrated keystone at this invented place. The existing meadow deck includes it and many linked insects. Raytharn's mowing comparison is ongoing [K108]; Pennsylvania guidance recommends rotating cuts and avoiding nesting periods [K116]. Neither supplies a local game rate. |
 | **④ Fishing pond** | An invented, maintained fishing pond receives too many nutrients and has little vegetated margin. Keep fishing access while reducing the source of the nutrients and restoring habitat; do not drain it to win. | Protect or plant the banks and reduce runoff; retain open water and a small accessible shore. Test costs and delays rather than presenting them as measurements. The state fish commission describes persistent algae problems as generally involving nutrient inputs [K315]; this is guidance, not evidence that this invented pond is polluted. | Eastern elliptio (`invertebrate_eastern-elliptio`) is a candidate focal mussel, not yet a proven keystone or a recorded resident of this pond. Its larvae developed on American eels and other hosts in a Chesapeake-stock laboratory trial [K113]. The mussel is in the regional guide, not the existing pond deck; local pond occurrence, host and food links need checking first. |
 
+**Playing the meadow (194).** A fictional lawn with violet and oak shares the regional meadow roster. Invite local volunteers, then cut the left, middle and right thirds in order for 4 effort each. The player chooses when to cut. A cut resets that third to zero. At each End, uncut growth advances by one turn. The oldest third sets the field stage, with shrubs at four and thicket at eight. Once the first rotation is complete, 9 effort buys an optional volunteer plan that cuts the next third every two turns. This is a single paid job within campaign work.
+
+Hold a refuge for six consecutive Ends in the second beat. At least one third must be aged three through seven, none may reach eight, and the field needs four animal kinds and three open-ground plant kinds including a wildflower. The cover is a habitat proxy. Timing, thresholds and effort are invented for play. Neither [K108] nor [K116] measures these game values or guarantees nesting success.
+
 **Connection and first trial.** The corridor could let suitable land animals move between a restored meadow and the pond margin in either direction, after the player makes and maintains a vegetated crossing. Which animals use it, its barrier, cost, delay and loss of cover are not known here. A South Carolina experiment found more plant kinds in connected than isolated pine-savanna patches after 18 years ([Damschen and others](https://news.wisc.edu/?p=64037)); it is not evidence that these two Pennsylvania places are connected or that animals will use this corridor. First compare the same deals with and without the corridor, with a matching habitat and food web at the destination; record arrivals, losses, effort and the case where a route is open but the destination cannot support an arrival. Distinguish borrowed supplies from animals actually dispersing.
 
 **Unlocks and decisions.** Recommend automatic mowing from ③ and the land-corridor technique from ④, as in the notes. The notes disagree whether ④ unlocks a fish ladder *and* a corridor or one *or* the other. Recommend keeping the ladder as a separate, conditional future unlock, not an automatic benefit: first identify a retained human-made barrier and check passage by species and direction. Never place a ladder on a beaver dam ([fish-passage evidence](knowledge/fish-passage.md#choosing-an-intervention)). The player may change this recommendation.
 
 **Decided by the player** (December 2026). Finishing ② opens both ③ and ④, and choosing which to do first is the player's strategy. The pond matters because it gives animals around it water and food, crayfish and fish among them; doing it first can be the smarter choice, and the game does not say so. **No patch of level 1 depends on a species of another patch.** That needs ranges for animals, a later feature meant for level 3 and not designed. So the corridor gets no cross-patch effect in level 1, and the fish ladder stays open. Goldenrod and the mussel remain candidates until checked.
 
-**Delivery.** [Task 193](knowledge/fishing-pond.md) checks the pond and route; [194](tasks.md#194-build-the-campaign-meadow) builds the meadow after the thicket work; [195](tasks.md#195-build-the-campaign-fishing-pond) builds the fishing pond after its evidence; [196](tasks.md#196-connect-the-meadow-and-the-fishing-pond) trials their corridor; and [197](tasks.md#197-balance-the-expanded-first-level) measures the expanded level. The existing meadow and pond decks are references, not ready-made story decks. In particular, the beaver pond's dam rules do not describe the fishing pond. New campaign data and rules must preserve non-campaign saves from rules 24 onward and snapshot any starting help and learned tools for replay. No campaign mechanics are changed by this plan.
+**Delivery.** [Task 193](knowledge/fishing-pond.md) checks the pond and route; [194](tasks-done.md) added the meadow; [195](tasks.md#195-build-the-campaign-fishing-pond) builds the fishing pond after its evidence; [196](tasks.md#196-connect-the-meadow-and-the-fishing-pond) trials their corridor; and [197](tasks.md#197-balance-the-expanded-first-level) measures the expanded level. The existing meadow and pond decks are references, not ready-made story decks. In particular, the beaver pond's dam rules do not describe the fishing pond. New campaign data and rules must preserve non-campaign saves from rules 24 onward and snapshot any starting help and learned tools for replay. The pond and corridor remain planned.
 
 ### The technology tree
 

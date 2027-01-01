@@ -4813,6 +4813,101 @@
       }
     },
     {
+      "id": "story_meadow",
+      "state": "development",
+      "missing": "The rotation is being playtested.",
+      "campaign_only": true,
+      "name": "Meadow",
+      "near": "An invented upstream field in eastern Pennsylvania",
+      "in_short": {
+        "en": "Turn a lawn into a meadow. Leave cover when you mow.",
+        "fr": "Transformez une pelouse en prairie. Gardez un refuge à chaque fauche."
+      },
+      "region": "northeast_pa",
+      "about": "An invented upstream field with the regional meadow roster. Costs, growth and mowing intervals are game choices.",
+      "source": "https://pennypacktrust.org/about/land-protection/current-projects/",
+      "checked": "2027-01-01",
+      "life_of": "meadow",
+      "lands": [
+        {
+          "land": "old_field",
+          "begins_as": "meadow",
+          "wood": "mixed",
+          "changes": [
+            "grows_up",
+            "mown_in_part",
+            "mown"
+          ],
+          "setbacks": [
+            "blight",
+            "drought"
+          ]
+        }
+      ],
+      "grazer": "mammal_white-tailed-deer",
+      "invader_every": 9,
+      "campaign_tools": {
+        "absent": [],
+        "available": [
+          "volunteer",
+          "pull",
+          "crew",
+          "cull",
+          "hunt",
+          "mow_part",
+          "fence",
+          "mow_plan"
+        ]
+      },
+      "starts": [
+        {
+          "id": "lawn",
+          "name": "A mown lawn",
+          "icon": "🏡",
+          "about": "Grass cut every week, with a few violets and one oak. A lawn may look healthy, but constant mowing takes homes and food away from wildlife.",
+          "source": "https://www.pa.gov/agencies/pgc/habitat-management/landowner-assistance/improving-habitat-for-wildlife/mowing-and-wildlife",
+          "job": "Almost nothing lives here yet. Sow native grasses and wildflowers, and the animals follow.",
+          "goal": "grassland",
+          "species": [
+            "plant_common-violet",
+            "plant_white-oak"
+          ],
+          "land": "old_field",
+          "woody": 0
+        }
+      ],
+      "on_map": {
+        "name": "Meadow",
+        "start": "lawn"
+      },
+      "map_spot": [
+        6,
+        3
+      ],
+      "real": {
+        "fictional": true,
+        "facts": [
+          "At Raytharn Farm the Trust is comparing mowing practices across meadow parcels.",
+          "Pennsylvania recommends leaving uncut cover for wildlife."
+        ],
+        "links": [
+          {
+            "title": "Pennypack Trust field projects",
+            "url": "https://pennypacktrust.org/about/land-protection/current-projects/"
+          },
+          {
+            "title": "Pennsylvania Game Commission on mowing",
+            "url": "https://www.pa.gov/agencies/pgc/habitat-management/landowner-assistance/improving-habitat-for-wildlife/mowing-and-wildlife"
+          }
+        ]
+      },
+      "research": {
+        "step": "done",
+        "says": "Regional analogues for a fictional lawn. The rotation is a game trial.",
+        "sheet": "https://github.com/adrien59cadri/living-patch/blob/main/docs/sheets/pennsylvania.md#meadow"
+      }
+    },
+    {
       "id": "story_dry_creek",
       "state": "development",
       "missing": "The dry-creek mechanics and campaign mission are still being tested.",
@@ -5340,7 +5435,7 @@
       "id": "first_stream",
       "story": true,
       "name": "The first stream",
-      "about": "Water runs from the creek through a drained wetland downstream. Both places are invented.",
+      "about": "Water runs from the creek through a drained wetland downstream. A meadow lies upstream. These places are invented.",
       "steps": [
         {
           "id": "empty_bank",
@@ -5410,6 +5505,63 @@
           "goals": [{ "kind": "dry_pond" }],
           "before": { "en": "The bank trees are thriving. Beavers can find food here.", "fr": "Les arbres des berges prospèrent. Les castors peuvent y trouver de la nourriture." },
           "after": { "en": "The beavers are back. Their dam holds water in the creek.", "fr": "Les castors sont revenus. Leur barrage retient l'eau du ruisseau." }
+        },
+        {
+          "id": "first_cut",
+          "season": {
+            "en": "Sixth beat",
+            "fr": "Sixième temps"
+          },
+          "name": {
+            "en": "The first rotation",
+            "fr": "La première rotation"
+          },
+          "icon": "🌼",
+          "place": "story_meadow",
+          "start": "lawn",
+          "chapter": 1,
+          "replace_goals": true,
+          "goals": [
+            {
+              "kind": "rotation"
+            }
+          ],
+          "before": {
+            "en": "Weeks of mowing have left few flowers. Sow meadow plants and cut one third at a time.",
+            "fr": "La tonte a laissé peu de fleurs. Semez des plantes de prairie et fauchez un tiers à la fois."
+          },
+          "after": {
+            "en": "The volunteers have learned the rotation. They can now take over the mowing.",
+            "fr": "Les bénévoles connaissent la rotation et peuvent assurer la fauche."
+          }
+        },
+        {
+          "id": "summer_cover",
+          "season": {
+            "en": "Seventh beat",
+            "fr": "Septième temps"
+          },
+          "name": {
+            "en": "A living refuge",
+            "fr": "Un refuge vivant"
+          },
+          "icon": "🌼",
+          "place": "story_meadow",
+          "chapter": 2,
+          "replace_goals": true,
+          "goals": [
+            {
+              "kind": "refuge"
+            }
+          ],
+          "before": {
+            "en": "The volunteers have learned the rotation. They can now take over the mowing.",
+            "fr": "Les bénévoles connaissent la rotation et peuvent assurer la fauche."
+          },
+          "after": {
+            "en": "Flowers grow in the open field. Animals still have tall cover.",
+            "fr": "La prairie fleurit. Les animaux trouvent refuge dans les hautes herbes."
+          }
         }
       ],
       "next": "Another map",
