@@ -167,7 +167,7 @@ export function noteOn(board: Board, before: GameState, after: GameState, move: 
     case 'girdle': return `${TREES_CUT} of your ${nameOf(board, treeToCut(board, before)!)} are dying where they stand. In ${GIRDLED_FALLS_AFTER} turns they let the light in`;
     case 'fell': return `${TREES_CUT} of your ${nameOf(board, treeToCut(board, before)!)} are down. ${LIGHT[after.light!].name} now`;
     case 'gap_plan': return 'Whenever a gap closes over, a tree next to it comes out';
-    case 'mow_plan': return 'A third is mown each year in late summer, after the nesting season';
+    case 'mow_plan': return after.meadow ? 'Volunteers rotate to the next third every two turns' : 'A third is mown each year in late summer, after the nesting season';
     case 'mend': case 'build': case 'outlet': case 'close': return 'The water moves at the end of the turn';
     case 'shell': return 'Wild young can settle on the new shell from this turn.';
     case 'stock': return 'Three young arrived by boat. The count without deliveries restarts.';

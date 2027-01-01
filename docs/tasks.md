@@ -51,7 +51,6 @@ Three agents share this list, each under its own name. Say yours, and never writ
 |---|---|---|---|---|---|
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | Open |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
-| 194 | [Build the campaign meadow](#194-build-the-campaign-meadow) | Data, game | Large | 1 | Open |
 | 195 | [Build the campaign fishing pond](#195-build-the-campaign-fishing-pond) | Data, game | Large | 1 | Open |
 | 196 | [Connect the meadow and the fishing pond](#196-connect-the-meadow-and-the-fishing-pond) | Script, then game | Large | 1 | Later |
 | 197 | [Balance the expanded first level](#197-balance-the-expanded-first-level) | Script, then numbers | Medium | 1 | After 194 and 195 |
@@ -532,12 +531,6 @@ From the player: technology is earned in the campaign. What it has not unlocked 
 - A locked tool says where to learn it
 
 **Done when** tests cover a new game with nothing, something and everything unlocked, older games play back the same (`npm run parity`), and the design and How to play say it.
-
-## 194. Build the campaign meadow
-
-Finishing patch 2 opens both this patch and the pond (194 and 195), in the order the player chooses. Make the proposed upstream meadow its own sourced story deck, beats and automatic-mowing unlock. It depends on nothing in another patch. Test a mowed part against an unmown refuge, without presenting the trial's costs or timing as measured ecology. Use task 190's locked card until this patch is playable.
-
-**Done when** the patch can be played through on a phone, the design and How to play explain its new work, and replay and parity preserve non-campaign games.
 
 ## 195. Build the campaign fishing pond
 

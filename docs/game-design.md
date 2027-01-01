@@ -185,6 +185,8 @@ From rules 36 a new weed arriving at End does not interrupt the first creek's we
 
 From rules 37 the first creek asks for a deep-rooted rush, a bank shrub and a bank tree. Its field guide identifies the sourced examples; the opening deal makes them available. This chapter goal does not change flood protection: three bank-holding trees or shrubs still stop a flood. Earlier saves keep their original goal and deal.
 
+The [upstream story meadow](story-campaign.md#planned-an-upstream-meadow-and-fishing-pond) opens after the dry creek. It uses a separate campaign deck and existing moves, so an archive meadow keeps its own growth rules. Invite a group and cut each third in rotation (4 effort per cut). Then either continue manually or pay 9 once to rotate automatically every two turns. Six consecutive Ends must retain cover aged 3–7 turns, no third aged eight or more, three kinds of open-ground plants including a wildflower and four animal kinds. These are game thresholds.
+
 ## Campaign trial
 
 Settings enables year one of "Bring the creek back" (`campaigns` in the pack, `lib/campaign.ts`, `CampaignPage.tsx`).

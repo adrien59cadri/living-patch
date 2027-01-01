@@ -6,6 +6,7 @@ export const CAMPAIGN_NEEDS = {
   pull: ['volunteer'],
   cull: ['volunteer'],
   mow_part: ['volunteer'],
+  mow_plan: ['volunteer', 'mow_part'],
   crew: ['volunteer', 'pull'],
   hunt: ['volunteer', 'cull'],
 } as const satisfies Partial<Record<CampaignWork, readonly CampaignWork[]>>;
@@ -22,6 +23,7 @@ export function campaignBlock(board: Board, state: GameState, id: ActionId): str
   const offered = tools.available.find(tool => tool === id);
   if (!offered) return tools.absent.find(tool => tool.id === id)?.reason ?? 'Not offered in this patch';
   if (board.dryCreek && offered === 'cull' && state.culls > 0) return 'Only one hunt is permitted here';
+  if (offered === 'mow_plan' && (state.meadow?.cuts ?? 0) < 3) return 'Finish one rotation here first';
   const missing = needs[offered]?.find(need => need === 'volunteer' ? state.volunteers === 0 : !state.campaignKnown?.includes(need));
   if (missing === 'volunteer') return 'Invite volunteers first';
   if (missing === 'pull') return 'Pull a weed first';

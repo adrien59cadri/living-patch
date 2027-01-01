@@ -1,4 +1,5 @@
 /** How a field closes in, a wood opens and a pond rises or drains, and what mowing and felling do. */
+import { cutThird, thirds } from './storyMeadow';
 import type { Board, GameState } from './board';
 import { countOf, isAtHome, isLasting, isPlant, leftDry } from './ground';
 import { CLOSES_EVERY, CROWNS_CLOSE_AFTER, DAILY_CLOSES_EVERY, GAPS, GROWN, LIGHT, MEADOW_CROWD, OPEN, SHADY_WOODS, THICKET, TREES_CUT, VOLES_HOLD, WOOD_CLOSES_EVERY, YOUNG_WOODS, isFloorPlant, isOpenLife, isWoody, ladderOf } from './land';
@@ -36,6 +37,7 @@ export function setStep(board: Board, state: GameState, step: number): GameState
 const closesEvery = (board: Board) => (board.isCalm ? DAILY_CLOSES_EVERY : CLOSES_EVERY);
 /** The turn after which shrubs, trees or crowns close in a step more, or null when it stays as it is */
 export function closesNext(board: Board, state: GameState): number | null {
+  if (state.meadow) return null; // The rotation tile shows the three independent ages.
   if (state.light) return state.long?.keepsGaps ? null : state.opened! + CROWNS_CLOSE_AFTER;
   const top = state.goesOn ? SHADY_WOODS : YOUNG_WOODS;
   if (state.woody === undefined || state.woody === top || (state.long?.hasMowing && state.woody > OPEN)) return null;
@@ -55,13 +57,24 @@ const isCrowded = (board: Board, state: GameState) => (board.rules ?? 0) >= THIC
 /** The end of a turn for land that grows up */
 export function landTurn(board: Board, before: GameState, state: GameState): GameState {
   if (state.woody !== undefined) {
-    const mowingBack = before.long?.hasMowing && before.woody === THICKET && state.turn % CLOSES_EVERY === 0;
+    const mowingBack = !state.meadow && before.long?.hasMowing && before.woody === THICKET && state.turn % CLOSES_EVERY === 0;
     const plants = (board.rules ?? 0) >= THICKET_PLANT_RULES && (before.woody ?? 0) >= THICKET && !mowingBack
       ? state.patch.filter(id => {
         const species = board.speciesById.get(id)!;
         return isPlant(species) && isOpenLife(species);
       }).slice(0, 1) : [];
     const after = plants.length ? removeFrom(board, state, plants.map(id => ({ id, reason: 'could not stay as the thicket closed in and trees took over the meadow' }))) : state;
+    if (after.meadow) {
+      const mowing = after.long?.hasMowing && after.turn - after.meadow.last >= 2;
+      const ages = after.meadow.ages.map(age => age + 1);
+      let field: GameState = { ...after, meadow: { ...after.meadow, ages } };
+      if (mowing) {
+        field = cutThird(field);
+        field.news = [...field.news, 'Volunteers mowed the ' + thirds[after.meadow.cuts % 3] + ' third.'];
+      }
+      const step = Math.min(THICKET, Math.floor(Math.max(...field.meadow!.ages) / CLOSES_EVERY));
+      return field.woody === step ? field : setStep(board, field, step);
+    }
     return closeIn(board, before, after);
   }
   return state.light !== undefined ? lightTurn(board, before, state) : state;

@@ -125,6 +125,7 @@ export interface Board {
   campaignId?: string;
   firstStoryCreek?: boolean;
   /** The story-only dry creek, from its own rules version. */
+  storyMeadow?: boolean;
   dryCreek?: boolean;
   /** The setbacks of a long game, in turn */
   setbacks?: Setback[];
@@ -182,6 +183,7 @@ export interface GameState {
   water?: number;
   store?: Store;
   /** The three openings in the dry creek's thicket. Null means a closed third. */
+  meadow?: { ages: number[]; cuts: number; last: number; streak: number };
   dryCreek?: { slots: ({ until: number; tree?: string } | null)[]; quiet: number };
   /** Only on an old field: how far shrubs and trees have closed in, from 0, open, to 3, young woods, or 4 with `goesOn` */
   woody?: number;

@@ -579,3 +579,11 @@ Start three equal parts at age zero. Starting at turn 6, pay four per third ever
 On long-w1 both rotations first passed at End 18. Automation saved 32 effort but losses rose from eight to ten. All 24 bought the plan. Offer it as an option after learning rotation. Cutting everything together can never provide six consecutive refuge checks under this definition. The test measures scheduling, with a strong penalty for even one old part. It does not simulate flowering, nesting, wildlife survival by parcel or a new campaign deal. Require a separate playable trial with the actual story deck and two beat goals before unlocking the card.
 
 Under rules 38 at dbc3c55 the one-deal smoke run and 24-deal rerun (9.3 seconds) reproduced every reported value across all five policies.
+
+### Playable story meadow (194)
+
+Run `npx tsx app/sim/audit/storyMeadow.ts`. Compare the same 24 lawn deals (dry2 and w1–w23) for up to 60 turns. Both players invite volunteers, start cutting at turn six and reserve four effort for the next cut. They pull weeds and reduce deer directly. One saves for the automatic rotation after the first three cuts. Both completed 24/24, with 24 hires in the automatic arm. Replaying each move list reproduced its final state. At 9 effort both finished dry2 at turn 25. The paid plan freed the player from scheduling later cuts. Through completion the plan recorded 109 losses including repeats against 140 manually, fewer in 11 deals and more in three. This is the same price as the paid mowing trial for task 140, with a two-turn rotation adapted to the story refuge. The group learns one job locally.
+
+I also tested prices of 12, 15 and 20 on the same deals before choosing 9. All finished, with 122, 155 and 175 losses respectively. At 20 the paid run on dry2 took until turn 33. Saving for the plan delayed planting. Longer runs expose the patch to more turns of risk. These comparisons informed the price, so the 24 deals are not an independent validation sample.
+
+An exploratory manual policy that started at turn two and spent on other work without reserving the cut price finished only 7/24 by turn 60. Several priorities changed together, so that comparison cannot isolate a price effect. The earlier parcel comparison tests the refuge assumption. These game outcomes do not measure wildlife response.
