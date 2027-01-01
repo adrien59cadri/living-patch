@@ -51,7 +51,6 @@ Three agents share this list, each under its own name. Say yours, and never writ
 |---|---|---|---|---|---|
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | Open |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
-| 200 | [Floods thin plants instead of removing them](#200-floods-thin-plants-instead-of-removing-them) | Script, then rules | Large | 1 | Open |
 | 194 | [Build the campaign meadow](#194-build-the-campaign-meadow) | Data, game | Large | 1 | Open |
 | 195 | [Build the campaign fishing pond](#195-build-the-campaign-fishing-pond) | Data, game | Large | 1 | Open |
 | 196 | [Connect the meadow and the fishing pond](#196-connect-the-meadow-and-the-fishing-pond) | Script, then game | Large | 1 | Later |
@@ -598,14 +597,3 @@ After task 193, build the sourced upstream fishing pond and its beats: a source 
 After both new patches, measure all four patches and the new tools on paired deals at all three difficulties. Include both orders of play, locked and unlocked routes, losses, beat timing and unused effort. Set targets before changing numbers; do not touch Skirmish here.
 
 **Done when** the measured results and outliers are in the simulation audit, the chosen settings meet the agreed targets, and old saves replay unchanged.
-
-## 200. Floods thin plants instead of removing them
-
-The player agreed to prototype partial loss, after [the flood study](simulation-audit.md). Their concern: a percentage alone never removes a species, and a fixed amount can be brutal. They suggest a mix of both.
-
-- Try first: a flood takes **half of a plant's cover, rounded up**. So a plant just arrived is lost, and an established one survives thinner and can grow back
-- Compare it with as today, a fixed amount, and a percentage with a minimum, on 24 deals. A larger flood may take more
-- Plants that stand floods lose nothing, as today. Say on screen what a flood would take: thinned or lost
-- A new rules number; older saved games play back the same, except story saves while in development
-
-**Done when** the comparison is in `docs/simulation-audit.md`, the chosen rule is playable with tests and pictures at 360 px, and the careful player still finishes at least 46 of 48 deals.
