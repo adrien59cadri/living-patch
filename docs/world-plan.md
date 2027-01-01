@@ -182,7 +182,7 @@ What the old game did for the map stays, as today: opened streams, ladders, road
 
 From the player: places should differ in **how you fix them**, even where the land is alike. Today the same volunteers, and the same trained group, solve every place. And some places should not be finished alone.
 
-**Each place has its own help.** Ideas to start from, none sourced yet. [Task 88](tasks.md#88-each-place-is-fixed-its-own-way) works them out:
+**Each place has its own help.** Ideas to start from, none sourced yet. [Task 88](ways-to-fix.md) works them out:
 
 | Place | Its main help | Not on offer |
 |---|---|---|
