@@ -27,8 +27,27 @@ const pondTrial = process.env.POND_TRIAL === '1';
 const fenceTrial = process.env.FENCE_TRIAL === '1';
 const { species, symbiosis, decks } = buildIndexes([basePack, francePack]);
 
+// Paper project checkpoints, indexed by the End at which work must be active.
+const windows: Record<string, number[]> = {
+  pennypack: [39, 48], tinicum: [44, 45, 48], beaver_pond: [40, 48, 56],
+  meadow: [42, 54], backyard_wood: [40, 44, 48], upper_pennypack: [48, 49, 50],
+  pennypack_mouth: [45, 57], worn_field: [54, 55, 56],
+};
+// Visit interval, duration and construction delay. Keep the uniform comparison reproducible.
+const timing: Record<string, [number, number, number]> = {
+  pennypack: [3, 6, 7], pennypack_mouth: [3, 6, 7],
+  tinicum: [4, 2, 6], beaver_pond: [4, 2, 6],
+  meadow: [6, 3, 8], worn_field: [6, 3, 8],
+  backyard_wood: [2, 2, 4], upper_pennypack: [2, 2, 4],
+};
+type Help = 'none' | 'visit' | 'project';
+const projects = process.env.PROJECTS === '1';
 const usual: Way = { volunteersFrom: 0, hunt: true, cull: 'unhunted' };
-const WAYS: Record<string, { way: Way; policy?: Policy; fences?: 'first' | 'room' }> = fenceTrial ? {
+const WAYS: Record<string, { way: Way; policy?: Policy; fences?: 'first' | 'room'; help?: Help }> = projects ? {
+  control: { way: usual, help: 'none' },
+  visit: { way: usual, help: 'visit' },
+  project: { way: usual, help: 'project' },
+} : fenceTrial ? {
   'generic care': { way: { ...usual, without: ['fence', 'deer_fence', 'pond', 'dam', 'corridor'] } },
   'fence first three browsed plants': { way: { ...usual, without: ['deer_fence', 'pond', 'dam', 'corridor'] }, fences: 'first' },
   'fence three with room to grow': { way: { ...usual, without: ['deer_fence', 'pond', 'dam', 'corridor'] }, fences: 'room' },
@@ -66,7 +85,7 @@ function possibleJobs(board: Board, state: GameState): Set<Move['type']> {
   return new Set(jobs.filter(move => priceOf(board, state, move) !== null).map(move => move.type));
 }
 
-function playOut(place: string, n: number, { way, policy = 'care', fences }: (typeof WAYS)[string], sampleOffers: boolean) {
+function playOut(place: string, n: number, { way, policy = 'care', fences, help }: (typeof WAYS)[string], sampleOffers: boolean) {
   if (bankTrial && place !== 'pennypack' || pondTrial && place !== 'beaver_pond' || fenceTrial && place !== 'upper_pennypack') throw new Error('Choose the place for the requested goal trial');
   const deck = decks.find(d => d.id === place)!;
   const board = wildGameIn(deck, species, symbiosis, `long-w${n}` + (deck.on_map ? `~${deck.on_map.start}` : ''))!;
@@ -89,7 +108,26 @@ function playOut(place: string, n: number, { way, policy = 'care', fences }: (ty
     .filter(need => need.kind === 'food').flatMap(need => need.providers)
     .filter(id => isPlant(board.speciesById.get(id)!))) : new Set<string>();
   if (pondTrial && !beaverFood.size) throw new Error(`No beaver food plants in ${board.seed}`);
+  const checks = windows[place];
+  const [interval, duration, delay] = help && process.env.UNIFORM !== '1' ? timing[place] : [3, 6, 7];
+  let activeFrom = Infinity;
+  let activeUntil = 0;
+  let paid = 0;
+  let hits = 0;
   while (state.turn < TURNS) {
+    const finish = state.turn + 1;
+    if (help && finish >= 31) {
+      const visit = help === 'visit' && finish % interval === 0 && finish > activeUntil
+        && checks.some(t => finish <= t && t < finish + duration);
+      const price = visit ? 5 : help === 'project' && !paid ? 13 : 0;
+      if (price && state.effort >= price) {
+        state = { ...state, effort: state.effort - price };
+        paid += price;
+        activeFrom = finish + (visit ? 0 : delay);
+        activeUntil = activeFrom + (visit ? duration - 1 : 23);
+      }
+      if (checks.includes(finish) && activeFrom <= finish && finish <= activeUntil) hits++;
+    }
     const nextMove = (): Move => {
       if (fences) {
         for (const id of state.patch.filter(id => board.browsed.has(id) && !state.fenced.includes(id)
@@ -139,7 +177,7 @@ function playOut(place: string, n: number, { way, policy = 'care', fences }: (ty
     }
   }
   const fenceStatus = [...protectedCounts].map(([id, count]) => `${id}: ${count} -> ${state.patch.includes(id) ? countOf(board, state, id) : 'gone'}${state.fenced.includes(id) ? ' fenced' : ' unfenced'}`);
-  return { species: state.patch.length, losses: state.lost.length, chapters, spare: spare.reduce((a, b) => a + b, 0) / spare.length, couldBuy, chosen, offered, lateFloods, bankGoalAt, pondGoalAt, pondLateGoalAt, foodKinds: beaverFood.size, fenceGoalAt, fencedKinds: protectedCounts.size, fenceStatus };
+  return { paid, complete: help && hits === checks.length, species: state.patch.length, losses: state.lost.length, chapters, spare: spare.reduce((a, b) => a + b, 0) / spare.length, couldBuy, chosen, offered, lateFloods, bankGoalAt, pondGoalAt, pondLateGoalAt, foodKinds: beaverFood.size, fenceGoalAt, fencedKinds: protectedCounts.size, fenceStatus };
 }
 
 const sorted = (list: number[]) => [...list].sort((a, b) => a - b);
@@ -150,6 +188,12 @@ const spread = (list: number[]) => `${at(list, 0.5)} (${at(list, 0.25)}–${at(l
 function report(place: string) {
   const played = Object.entries(WAYS).map(([name, way], i) => ({ name, games: Array.from({ length: deals }, (_, n) => playOut(place, n + 1, way, inventory && i === 0)) }));
   const [first] = played;
+  if (projects) return played.map(({ name, games }) => {
+    const success = games.filter(g => g.complete);
+    const sum = games.reduce((n, g) => n + g.paid, 0);
+    return [place, name, success.length, sum, games.filter(g => g.chapters.length >= 4).length,
+      games[0].paid, games[0].complete, games.reduce((n, g) => n + g.losses, 0)].join(' ');
+  }).join('\n');
   const lines = [`\n### ${place}\n`, '| Way | Species | Losses | Turn of chapters 1, 2, 3, 4 | Finished | Spare effort a turn, 45–60 | Against the first: more, same, fewer species |', '|---|---|---|---|---|---|---|'];
   for (const { name, games } of played) {
     const turn = (c: number) => { const list = games.flatMap(g => g.chapters[c] ?? []); return list.length * 2 > deals ? at(list, 0.5) : '–'; };
@@ -195,7 +239,7 @@ function report(place: string) {
 const [, file, asked] = process.argv;
 if (asked) console.log(report(asked));
 else {
-  const places = decks.map(d => d.id);
+  const places = projects ? Object.keys(windows) : decks.map(d => d.id);
   const reports: string[] = [];
   let next = 0;
   await Promise.all(Array.from({ length: Math.max(1, Math.floor(availableParallelism() / 2)) }, async () => {

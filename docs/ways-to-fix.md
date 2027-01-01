@@ -1,6 +1,6 @@
 # Different ways to fix a place
 
-The first part of [task 88](tasks.md#88-each-place-is-fixed-its-own-way). This is research and a baseline, not a game rule. Proposed help needs a source, a distinct trade-off and a paired trial before it can be built.
+[Task 88](https://github.com/adrien59cadri/living-patch/pull/434). This is research and a baseline, not a game rule. Proposed help needs a source, a distinct trade-off and a paired trial before it can be built.
 
 ## What is known
 
@@ -183,6 +183,25 @@ These are sequencing proposals, not approval of any untested goal or helper. Eac
 3. **New help, separately:** prototype only options supported by the place's evidence and by the paired trials. Keep the first map to at most two new help types in total, and leave unsupported workers, permits, prices and effects explicitly unknown. Do not treat monitoring as repair.
 4. **Later places:** repeat the same acceptance checks for each new patch. Keep the fictional field in development until a credible soil model can distinguish it from the meadow.
 
-## Still to do
+## Paired paper trial and decision
 
-Find replacements for the rejected bank and pond goals and validate one late goal for each place, as in the [review](balance-review.md#2-six-of-nine-places-are-won-by-one-recipe-). Check the worker and option evidence, including what should not be offered. Define and compare the new options on paper and in a script over the same 24 deals per place; report outcomes and whether any one help is best in more than two places. The remaining paper thresholds above are not that test. Keep at most two new help types on the first map. Split any eventual build into independently mergeable, replay-safe steps.
+**Reject both menus.** A visit wins all eight comparisons even when its calendar changes. Do not build this as the campaign's two helpers. Learning to budget for a visit would solve the next place too. Instead carry forward the skill of reading the work calendar and require a different physical outcome at each site. For Lower Pennypack check establishment and replacement of failed stakes on a marked reach [K309, K310]. At the pond follow two protected food stands through a drawdown and regrowth. Neither process exists yet. Keep the other site outcomes above as design targets.
+
+On paper, spend five effort for one visit on an eligible turn or thirteen once for 24 Ends of maintained work after a delay. A visit every third turn lasting six Ends covers Tinicum's 44, 45 and 48 with two calls for ten. A project begun at 31 covers all three for thirteen. Expect visits to win there but a project to save effort at the pond. Rank by deals covering every checkpoint, then lower total effort paid across all deals. Reject any winner in more than two places. Count the underlying method across sites even where workers differ.
+
+Run `PROJECTS=1 npm run --silent audit:ways`, then repeat with `UNIFORM=1` as well. Based on 89bd222, rules 37, base and France, Let them come, 9.5 seconds each after smoke testing. Each arm starts the same 24 long-w1 through long-w24 deals per place with the early groups and hunters bot. No missing pairs. Before ordinary moves from End 31, buy the project as soon as affordable or book an affordable visit whenever it covers a checkpoint and the previous visit has expired. Both debit real effort and can change subsequent play. The control keeps today's jobs. It scores zero by construction because current jobs grant no paper work periods. This tests scheduling and opportunity cost only.
+
+Uniform uses interval 3, duration 6 and delay 7. Local uses the three numbers below. Each result gives successful visits / successful projects out of 24. The last column counts actual fourth chapters finished under control, local visits and local projects.
+
+| Place and work to maintain | Ends | Local timing | Uniform | Local | Local visit effort total | Chapters |
+|---|---|---|---|---|---|---|
+| Lower bank stakes | 39, 48 | 3,6,7 | 21 / 8 | 21 / 8 | 225 | 23,23,23 |
+| Tinicum channel | 44,45,48 | 4,2,6 | 24 / 24 | 24 / 24 | 240 | 23,23,23 |
+| Pond food stands | 40,48,56 | 4,2,6 | 24 / 22 | 24 / 22 | 360 | 22,22,21 |
+| Meadow rotation | 42,54 | 6,3,8 | 24 / 24 | 24 / 23 | 240 | 24,24,24 |
+| Wood vine clearance | 40,44,48 | 2,2,4 | 24 / 13 | 23 / 22 | 355 | 23,23,23 |
+| Upper plot protection | 48,49,50 | 2,2,4 | 24 / 22 | 24 / 24 | 240 | 24,24,24 |
+| Mouth terraces | 45,57 | 3,6,7 | 24 / 24 | 24 / 24 | 240 | 21,21,21 |
+| Field cover | 54,55,56 | 6,3,8 | 24 / 24 | 24 / 24 | 120 | 22,22,22 |
+
+Every project arm spent 312. Pond projects saved 48 but missed two schedules and one extra chapter. Field projects raised aggregate losses from 127 to 154. Lower seed 1 paid thirteen but missed full coverage of Ends 39 and 48, while two visits succeeded. The script prints place, arm, successes, effort sum, chapter finishes, seed 1 cost and success, then total losses. Dates were adjusted during exploration to avoid impossible windows. These are illustrative bot comparisons. Require independent deals and the physical models above before adopting a menu.
