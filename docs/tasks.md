@@ -55,7 +55,6 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 195 | [Build the campaign fishing pond](#195-build-the-campaign-fishing-pond) | Data, game | Large | 1 | Open |
 | 196 | [Connect the meadow and the fishing pond](#196-connect-the-meadow-and-the-fishing-pond) | Script, then game | Large | 1 | Later |
 | 197 | [Balance the expanded first level](#197-balance-the-expanded-first-level) | Script, then numbers | Medium | 1 | After 194 and 195 |
-| 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | 2 | Open |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Waits for the player |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
 | 62 | [Smaller screens](#62-smaller-screens) | Repo | Small | 2 | Open |
@@ -365,27 +364,6 @@ Since rules 26 ([#332](https://github.com/adrien59cadri/living-patch/pull/332)) 
 **Then build** what the trial supports, for new games. A species with no room next door is lost, and the game says why.
 
 **Done when** the trial is in `docs/simulation-audit.md` with a clear answer, and a test covers a move, a full neighbor and a neighbor whose land does not suit.
-
-## 88. Each place is fixed its own way
-
-**Since the new direction**: no retrofit of the old world's places. What stays is the rule for every new patch: it has a job that no other patch has. Use [ways to fix](ways-to-fix.md) for the campaign's later maps, once the first can be played.
-
-**Goal.** From the player: volunteers and the trained group are one simple answer to every place. Give each place its own ways, so that two places with a similar problem still play differently. **A plan first, no code.** Start from the [ideas](world-plan.md#9-different-ways-to-fix-a-place).
-
-**So far** ([#324](https://github.com/adrien59cadri/living-patch/pull/324)): sources or "not found" for each place, and the jobs that the simple players use, in [ways to fix](ways-to-fix.md).
-
-**Smaller first** ([review](balance-review.md#2-six-of-nine-places-are-won-by-one-recipe-)): one late goal for each place on Pennypack Creek, which no other place asks and which volunteers, a hunt and pulling weeds do not meet. New kinds of help come after that.
-
-**Do**
-- List every job of today with the places that offer it, and which jobs the simple players use in each
-- For each place on the Pennsylvania map: who really does the work at such a site, with a source, or "not found". One main help, one that costs more but lasts, and what is not on offer, with the reason
-- Give each help its own shape, not only another name and price: many hands but seldom, slow but free, strong but with harm, only in some turns
-- Keep the learning tree in mind: what a player learned in one place may help in the next, but not solve it
-- Test on paper, then with a script: 24 deals for each place, with today's jobs and with the new ones. No single help should be the best in more than two places
-
-**Watch out**: new games only. Single patches get the ways of their land. At most two new kinds of help on the first map, so that it stays the easiest.
-
-**Done when** `docs/ways-to-fix.md` has the table with sources, the test, and steps that can each be merged alone.
 
 ## 128. Build places that need a neighbor
 
