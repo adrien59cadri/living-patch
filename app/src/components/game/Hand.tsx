@@ -1,3 +1,4 @@
+import { FLOOD_RULES } from '../../lib/rules';
 import { fitWords } from '../../lib/habitatSteps';
 import { useEffect, useRef, useState } from 'react';
 import { canMoreCome } from '../../lib/arrivals';
@@ -185,7 +186,7 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, planAhead = f
                   {isThreatened(board.speciesById.get(id)!) && <span className="font-medium text-amber-800">Threatened +{THREATENED_BONUS}. </span>}
                   {!fit && groundNote(board, state, id) && <span className="font-medium text-amber-800">{state.light !== undefined ? '☀️' : state.woody === undefined ? '💧' : '🌾'} {groundNote(board, state, id)}. </span>}
                   {riskWords(board, state, id) && <span className="font-medium text-amber-800">⚠️ {riskWords(board, state, id)}. </span>}
-                  {wouldBeHit(board, state, id) && <span className="font-medium text-amber-800">{setback.icon} {setback.risk}. </span>}
+                  {wouldBeHit(board, state, id) && <span className="font-medium text-amber-800">{setback.icon} {setback.id === 'flood' && (board.rules ?? 0) >= FLOOD_RULES ? 'A flood removes fresh plantings and takes half of established cover, rounded up' : setback.risk}. </span>}
                   {board.browsed.get(id) && <span className="font-medium text-amber-800">🦌 Deer like it. </span>}
                   {shortReason(board, state, id)}
                 </span>

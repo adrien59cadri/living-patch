@@ -1,3 +1,4 @@
+import { FLOOD_RULES } from '../../lib/rules';
 import { HabitatSteps } from './HabitatSteps';
 import { stepsOf } from '../../lib/habitatSteps';
 import { groundNote, hasGround, lacksBox, countOf, nameOf } from '../../lib/ground';
@@ -80,7 +81,7 @@ export function Details({ board, state, id }: { board: Board; state: GameState; 
       {!offered && links.length >= linksToBePillar(board, id) && <p>A pillar of your patch, with {links.length} links. <LearnMore lesson="keystone" labelled /></p>}
       {isKeystone(board, id) && (offered || links.length < linksToBePillar(board, id)) && <p>Keystone species: {linksToBePillar(board, id)} links make it a pillar of your patch. <LearnMore lesson="keystone" labelled /></p>}
       {!stepsOf(state) && groundNote(board, state, id) && <p>{state.light !== undefined ? '☀️' : state.woody === undefined ? '💧' : '🌾'} {groundNote(board, state, id)}{hasGround(board, state, id) ? `, so there is room for ${ROOM_TOO_WET} at most` : ' to live here'}.</p>}
-      {wouldBeHit(board, state, id) && <p>{setback.icon} {setback.risk}.</p>}
+      {wouldBeHit(board, state, id) && <p>{setback.icon} {setback.id === 'flood' && (board.rules ?? 0) >= FLOOD_RULES ? 'A flood removes fresh plantings and takes half of established cover, rounded up' : setback.risk}.</p>}
       {riskWords(board, state, id) && <p>⚠️ {riskWords(board, state, id)}. {RISK_MEANS}</p>}
       {offered && settledBy(board, state, id).length > 0 && <p>Settles {settledBy(board, state, id).map(a => nameOf(board, a)).join(', ')}, at risk now.</p>}
       {wears.length > 0 && <p>Eats into the numbers of {wears.map(p => nameOf(board, p)).join(', ')}.</p>}

@@ -51,18 +51,14 @@ Three agents share this list, each under its own name. Say yours, and never writ
 |---|---|---|---|---|---|
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | Open |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
-| 200 | [Floods thin plants instead of removing them](#200-floods-thin-plants-instead-of-removing-them) | Script, then rules | Large | 1 | Open |
-| 193 | [Research the fishing pond and its connections](#193-research-the-fishing-pond-and-its-connections) | Research | Medium | 1 | Open |
 | 194 | [Build the campaign meadow](#194-build-the-campaign-meadow) | Data, game | Large | 1 | Open |
 | 195 | [Build the campaign fishing pond](#195-build-the-campaign-fishing-pond) | Data, game | Large | 1 | Open |
 | 196 | [Connect the meadow and the fishing pond](#196-connect-the-meadow-and-the-fishing-pond) | Script, then game | Large | 1 | Later |
 | 197 | [Balance the expanded first level](#197-balance-the-expanded-first-level) | Script, then numbers | Medium | 1 | After 194 and 195 |
-| 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | 2 | Open |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Waits for the player |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
 | 62 | [Smaller screens](#62-smaller-screens) | Repo | Small | 2 | Open |
 | 127 | [Build the goals for daily patches](#127-build-the-goals-for-daily-patches) | Game | Small | 2 | Open |
-| 142 | [Soil that recovers](#142-soil-that-recovers) | Script, then rules | Medium | 3 | Open |
 | 183 | [Build soil for the worn field](#183-build-soil-for-the-worn-field) | Rules, app | Medium | 3 | Stopped: the soil trial (task 182) found no setting |
 | 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 3 | Open |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | 3 | Later |
@@ -369,27 +365,6 @@ Since rules 26 ([#332](https://github.com/adrien59cadri/living-patch/pull/332)) 
 
 **Done when** the trial is in `docs/simulation-audit.md` with a clear answer, and a test covers a move, a full neighbor and a neighbor whose land does not suit.
 
-## 88. Each place is fixed its own way
-
-**Since the new direction**: no retrofit of the old world's places. What stays is the rule for every new patch: it has a job that no other patch has. Use [ways to fix](ways-to-fix.md) for the campaign's later maps, once the first can be played.
-
-**Goal.** From the player: volunteers and the trained group are one simple answer to every place. Give each place its own ways, so that two places with a similar problem still play differently. **A plan first, no code.** Start from the [ideas](world-plan.md#9-different-ways-to-fix-a-place).
-
-**So far** ([#324](https://github.com/adrien59cadri/living-patch/pull/324)): sources or "not found" for each place, and the jobs that the simple players use, in [ways to fix](ways-to-fix.md).
-
-**Smaller first** ([review](balance-review.md#2-six-of-nine-places-are-won-by-one-recipe-)): one late goal for each place on Pennypack Creek, which no other place asks and which volunteers, a hunt and pulling weeds do not meet. New kinds of help come after that.
-
-**Do**
-- List every job of today with the places that offer it, and which jobs the simple players use in each
-- For each place on the Pennsylvania map: who really does the work at such a site, with a source, or "not found". One main help, one that costs more but lasts, and what is not on offer, with the reason
-- Give each help its own shape, not only another name and price: many hands but seldom, slow but free, strong but with harm, only in some turns
-- Keep the learning tree in mind: what a player learned in one place may help in the next, but not solve it
-- Test on paper, then with a script: 24 deals for each place, with today's jobs and with the new ones. No single help should be the best in more than two places
-
-**Watch out**: new games only. Single patches get the ways of their land. At most two new kinds of help on the first map, so that it stays the easiest.
-
-**Done when** `docs/ways-to-fix.md` has the table with sources, the test, and steps that can each be merged alone.
-
 ## 128. Build places that need a neighbor
 
 **Since the new direction**: stopped. The campaign opens patches in order. The trial stays as a lesson.
@@ -536,17 +511,6 @@ From the player: volunteers can rise one level in each chapter, and **each level
 
 **Done when** the trial names the jobs that passed, and new games use them.
 
-## 142. Soil that recovers
-
-**Goal.** Soil as a second thing to bring back, first in the [worn-out field](https://github.com/adrien59cadri/living-patch/pull/311). The player decided how it looks: one bar with three states, worn out, mending and alive, in the box with water ([plan](land-plan.md#5-bare-ground-the-worn-out-farm-field)).
-
-**First a trial, no game changes.** Poor soil means less room for each kind and more for weeds. Try two or three ways for it to mend, such as plants that stay and a cover crop. 24 deals, compared with the Meadow and with the field without soil.
-
-- Sources show that soil recovers slowly, but give no rate in turns. The turns are a rule of the game, and the text says so
-- Then build it behind a new rules version, for the field only. Other places that people changed come later, one task each
-
-**Done when** the trial shows a field that is harder than the Meadow and can still be finished, and the building steps are tasks.
-
 ## 183. Build soil for the worn field
 
 After task 182 selects a setting, build soil for the worn field only, behind a new rules version. Show worn out, mending and alive in the water box, and preserve earlier games. Treat a cover-crop action as a separate design decision, not a result of the proxy trial.
@@ -576,12 +540,6 @@ From the player: technology is earned in the campaign. What it has not unlocked 
 
 **Done when** tests cover a new game with nothing, something and everything unlocked, older games play back the same (`npm run parity`), and the design and How to play say it.
 
-## 193. Research the fishing pond and its connections
-
-For the [proposed fishing pond](story-campaign.md#planned-an-upstream-meadow-and-fishing-pond), find evidence for local pond conditions, nutrient reduction and habitat, and check whether eastern elliptio and its fish hosts occur in a suitable pond. Check the meadow–pond corridor's possible users, barrier and direction, and a fish route separately. A fish ladder needs an evidenced retained human-made barrier and species-specific passage; never put one on a beaver dam.
-
-**Done when** sources and limits are recorded, candidate residents and interactions are verified or deferred, and the player has a recommendation for any unresolved story or ladder choice. Research alone changes no pack or game rule.
-
 ## 194. Build the campaign meadow
 
 Finishing patch 2 opens both this patch and the pond (194 and 195), in the order the player chooses. Make the proposed upstream meadow its own sourced story deck, beats and automatic-mowing unlock. It depends on nothing in another patch. Test a mowed part against an unmown refuge, without presenting the trial's costs or timing as measured ecology. Use task 190's locked card until this patch is playable.
@@ -605,14 +563,3 @@ After task 193, build the sourced upstream fishing pond and its beats: a source 
 After both new patches, measure all four patches and the new tools on paired deals at all three difficulties. Include both orders of play, locked and unlocked routes, losses, beat timing and unused effort. Set targets before changing numbers; do not touch Skirmish here.
 
 **Done when** the measured results and outliers are in the simulation audit, the chosen settings meet the agreed targets, and old saves replay unchanged.
-
-## 200. Floods thin plants instead of removing them
-
-The player agreed to prototype partial loss, after [the flood study](simulation-audit.md). Their concern: a percentage alone never removes a species, and a fixed amount can be brutal. They suggest a mix of both.
-
-- Try first: a flood takes **half of a plant's cover, rounded up**. So a plant just arrived is lost, and an established one survives thinner and can grow back
-- Compare it with as today, a fixed amount, and a percentage with a minimum, on 24 deals. A larger flood may take more
-- Plants that stand floods lose nothing, as today. Say on screen what a flood would take: thinned or lost
-- A new rules number; older saved games play back the same, except story saves while in development
-
-**Done when** the comparison is in `docs/simulation-audit.md`, the chosen rule is playable with tests and pictures at 360 px, and the careful player still finishes at least 46 of 48 deals.

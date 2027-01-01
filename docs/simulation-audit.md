@@ -2,6 +2,21 @@
 
 See [how the simulation works](simulation.md) for the turn sequence. These are observations from scripted players and small controlled experiments, not player feedback. Each audit states its own rules and baseline.
 
+## Flood losses (task 200)
+
+Expect fewer losses with partial damage and at least 46 careful finishes per 48 on each creek. Base 9fe65bf with rules 38, base pack, Usual, first story creek, Let them come. Run `SAMPLES=24 CAREFUL=attentive npx tsx app/sim/audit/storyCreek.ts`. For each variant change only the remaining cover in `floodRemaining`. Remove everything for the control. All alternatives lose fresh plantings and plants starting End at one. Otherwise subtract the indicated amount at impact, flooring the result at zero. Same 24 seeds, no missing pairs, unchanged opening deals, same policies with subsequent decisions free to change. Replays checked within each run.
+
+| Damage | Attentive finishes | Total losses | Sum of finish turns | Cards-only losses | Seconds |
+|---|---:|---:|---:|---:|---:|
+| All | 24 | 139 | 570 | 4251 | 2.8 |
+| Two | 24 | 121 | 574 | 4256 | 2.7 |
+| 30% rounded up, minimum two | 24 | 121 | 574 | 4256 | 2.7 |
+| Half rounded up | 24 | 121 | 574 | 4253 | 2.7 |
+
+Choose half because it scales with cover and leaves one of two. The attentive totals cannot distinguish the three alternatives. No attentive seed lost more species than under full removal. Cards alone still finished zero and lost two more in aggregate under half. Losses include repeat losses. In `long-w1~flood` on Pennypack, add goldenrod on turn one. The conditional forecast distinguishes that fresh planting from the established tulip poplar. Growth and subsequent protection can change the result before the flood.
+
+With half, the 48-deal attentive run finished 48 by turn 120 (5.3 s). Default basic care finished 48/48 (5.5 s). On the dry creek, `REAL=1 POLICY=basic npx tsx app/sim/audit/storyDryCreek.ts` finished 46/48 by turn 80, median winning turn 43. The standing-dead tree event there is separate.
+
 ## First creek bank mix (task 199)
 
 **Expectation:** a reachable rush, shrub and tree goal still allows at least 46 of 48 careful deals to finish on both creeks. On `fdcc7f0` plus the rules-37 bank-mix changes, base pack, Let them come and Usual difficulty, the 48 paired seeds per creek met that threshold. These are bot results, not player feedback.
@@ -165,6 +180,12 @@ The timed model changed finish status in 4/24 exact field pairs: three finished 
 For a reproducible exact field pair, use `long-w1~fallow`, rules 31, Long, care, 60 turns: without soil its chapters completed on turns 20, 45, 48 and 53; timed soil completed them on 21, 46, 49 and 54. The Meadow seed `long-w1` completed turns 23, 49 and 59, with chapter four unfinished at turn 60. Model-only room and weed updates are not encoded in replay moves, so no replay code reproduces the experimental continuation.
 
 **Follow-up work:** task 182 tests field-specific capacity and weed-pressure choices below. No setting was selected. Any soil implementation still needs a separate rules version and saved-game replay checks; a cover-crop action and its presentation are a separate design decision. The trial does not justify applying soil to other human-altered places.
+
+### Recheck before closing the trial
+
+On 9fe65bf, rules 37, the same one-deal smoke run followed by `DEALS=24 COMMIT=9fe65bf npx tsx app/sim/audit/soil.ts` reproduced the ordering in 12.5 seconds. Base pack, Long, care, 60 turns. All 24 pairs were present. The field with persistent cover finished 12/24, timed recovery 13/24, the unchanged field 11/24 and Meadow 15/24. Median chapter-four turns among finishes were 54, 54, 54 and 53 respectively. Seed `long-w1~fallow` with persistent cover finished on turns 21, 46, 49 and 54.
+
+Both treatments meet the trial target of at least 12 finishes and fewer than Meadow. The field already trails Meadow without treatment. The trial cannot attribute the difference to soil. Extra weed pressure of zero, one or two produced the same 12 finishes and mean peak weed cover of three with standard capacity. **Keep construction stopped.** [Task 182](tasks-done.md) tested settings without selecting one. [Task 183](tasks.md#183-build-soil-for-the-worn-field) owns the field-only version, display and replay work once there is a defensible setting. Revisit pressure with a policy that lets weeds persist before choosing. These turns describe game pacing only.
 
 ## Field soil settings trial (task 182, December 2026)
 
