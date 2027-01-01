@@ -18,7 +18,7 @@ Those player logs concern the pond, Meadow and Backyard wood; no comparable play
 
 Pennypack Creek joins the Delaware at the mouth; water runs downstream along the creek, while tide also affects the lower creek. See the [watershed draft](maps.md#pennypack-creek-from-the-preserve-to-the-mouth) and [mouth sheet](sheets/pennsylvania.md#pennypack-mouth). A downstream arrow says **water**, not that a particular fish, beaver or bird traveled between these selected patches. There is no measured upstream-to-downstream game effect yet. Check boundaries and an observable water consequence before making a link a rule; do not turn an old map connector into a claimed real route.
 
-Keep the invented `beaver_pond`, `meadow`, `backyard_wood` and `worn_field` out of this three-reach line until their locations and drainage are established. They can still be Skirmish places or candidates for another map. The player's [first campaign map](story-campaign.md#map-1-the-starting-level-two-patches) is a separate invented creek and dry creek; this proposal does not add a third patch to it.
+Keep the invented `beaver_pond`, `meadow`, `backyard_wood` and `worn_field` out of this three-reach line until their locations and drainage are established. They can still be Skirmish places or candidates for another map. The player's [first campaign map](story-campaign.md#map-1-the-starting-level-two-patches-and-a-meadow) is a separate invented creek and dry creek; this proposal does not add a third patch to it.
 
 ## Existing deck IDs
 

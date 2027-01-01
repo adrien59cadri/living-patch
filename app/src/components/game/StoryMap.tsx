@@ -4,10 +4,13 @@ import { useRef, useState } from 'react';
 import { StoryMapDrawing } from './StoryMapDrawing';
 import { drawings, positions, type MapDrawing } from './storyMapOptions';
 
-const planned = [
+const future = [
   { name: 'Meadow', story: 'A closely mown lawn has few flowers. Space for meadow plants and unmown cover can bring life back.', landscape: 'upstream meadow' },
   { name: 'Fishing pond', story: 'Too many nutrients reach the pond. Restore its banks while keeping open water and fishing access.', landscape: 'upstream fishing pond' },
 ];
+
+const remaining = (campaign: Campaign) => campaign.id === 'first_stream'
+  ? future.filter(place => place.name !== 'Meadow' || !campaign.steps.some(step => step.place === 'story_meadow')) : [];
 
 export function StoryLevels({ campaign, hasProgress, done, onOpen, onRestart }: {
   campaign: Campaign;
@@ -17,7 +20,7 @@ export function StoryLevels({ campaign, hasProgress, done, onOpen, onRestart }: 
   onRestart: () => void;
 }) {
   const [asking, setAsking] = useState(false);
-  const patchCount = new Set(campaign.steps.map(step => step.place)).size + (campaign.id === 'first_stream' ? planned.length : 0);
+  const patchCount = new Set(campaign.steps.map(step => step.place)).size + remaining(campaign).length;
   const status = done >= campaign.steps.length ? 'Done' : hasProgress ? 'In progress' : 'Open';
   const statusIcon = status === 'Done' ? '✓' : status === 'In progress' ? '◐' : '○';
   return <section aria-label="Campaign levels" className="space-y-3 rounded-xl border border-stone-200 bg-white p-4 text-sm text-stone-700">
@@ -27,7 +30,7 @@ export function StoryLevels({ campaign, hasProgress, done, onOpen, onRestart }: 
         <span aria-hidden="true" className="absolute left-1 top-6 h-5 w-5 rounded-full border-4 border-emerald-700 bg-white" />
         <button onClick={onOpen} className="w-full rounded-lg border border-emerald-700 bg-emerald-50 p-3 text-left font-semibold text-emerald-900 hover:bg-emerald-100">
           Level 1: {campaign.name}{' '}
-          <span className="mt-1 block text-xs font-normal"><span aria-hidden="true">{statusIcon}</span> {patchCount} {patchCount === 1 ? 'patch' : 'patches'}{campaign.id === 'first_stream' && ' (2 coming later)'} · {status}</span>
+          <span className="mt-1 block text-xs font-normal"><span aria-hidden="true">{statusIcon}</span> {patchCount} {patchCount === 1 ? 'patch' : 'patches'}{remaining(campaign).length > 0 && ` (${remaining(campaign).length} coming later)`} · {status}</span>
         </button>
       </li>
       <li className="relative pl-9">
@@ -65,7 +68,7 @@ export function StoryMap({ campaign, decks, games, done, onBegin, onBack, hasPro
   const list = useRef<HTMLOListElement>(null);
   const [askingForPlace, setAskingForPlace] = useState<string | null>(null);
   const [askingToRestartLevel, setAskingToRestartLevel] = useState(false);
-  const mapPlaces = places.slice(0, 2).map(step => {
+  const mapPlaces = places.map(step => {
     const deck = decks.find(d => d.id === step.place);
     return {
       name: deck?.name ?? step.name,
@@ -76,12 +79,13 @@ export function StoryMap({ campaign, decks, games, done, onBegin, onBack, hasPro
   });
   const firstFinished = mapPlaces[0]?.finished;
   const secondFinished = mapPlaces[1]?.finished;
-  const showPlanned = campaign.id === 'first_stream';
+  const planned = remaining(campaign);
+  const showPlanned = planned.length > 0;
   const selected = drawings.some(option => option.id === drawing) ? drawing : 'landscape';
   const labels = [
     `① ${firstFinished ? '✓' : mapPlaces[0]?.active ? '○' : '🔒'} Creek`,
     `② ${secondFinished ? '✓' : mapPlaces[1]?.active ? '○' : '🔒'} Dry creek`,
-    '③ 🔒 Meadow', '④ 🔒 Fishing pond',
+    `③ ${mapPlaces[2]?.finished ? '✓' : mapPlaces[2]?.active ? '○' : '🔒'} Meadow`, '④ 🔒 Fishing pond',
   ];
   return (
     <section aria-label="Campaign map" className="space-y-3 rounded-xl border border-stone-200 bg-white p-4">
@@ -92,23 +96,23 @@ export function StoryMap({ campaign, decks, games, done, onBegin, onBack, hasPro
         <StoryMapDrawing drawing={selected} firstFinished={!!firstFinished} secondFinished={!!secondFinished} />
         {mapPlaces.map((place, index) => {
           const status = place.finished ? 'Finished' : place.active ? 'Open' : place.available ? 'Locked until the previous patch is finished' : 'Coming later';
-          const landscape = index === 1 ? place.finished ? 'downstream restored pond' : 'downstream creek' : 'upstream creek';
+          const landscape = index === 2 ? 'upstream meadow' : index === 1 ? place.finished ? 'downstream restored pond' : 'downstream creek' : 'upstream creek';
           const locked = !place.finished && !place.active;
           const statusIcon = place.finished ? '✓' : place.active ? '○' : '🔒';
           return <button key={index} type="button" onClick={() => place.active ? onBegin() : list.current?.scrollIntoView({ block: 'nearest' })}
             aria-label={`${index + 1}. ${place.name}, ${status}, ${landscape}`}
             style={{ left: `${positions[selected][index][0]}%`, top: `${positions[selected][index][1]}%` }}
             className="absolute w-[42%] rounded-lg border border-stone-300 bg-white/95 px-2 py-2 text-left text-xs text-stone-800 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800">
-            <strong className="block">{index === 0 ? '①' : '②'} {place.name}</strong>
+            <strong className="block">{['①', '②', '③'][index]} {place.name}</strong>
             <span className="block"><span aria-hidden="true">{statusIcon}</span>{locked ? <span className="sr-only"> {status}</span> : ` ${status}`}</span>
             <span className="block">{landscape}</span>
           </button>;
         })}
         {showPlanned && planned.map((place, i) => <button key={place.name} type="button" onClick={() => list.current?.scrollIntoView({ block: 'nearest' })}
-          aria-label={`${i + 3}. ${place.name}, Coming later after patch 2, ${place.landscape}`}
-          style={{ left: `${positions[selected][i + 2][0]}%`, top: `${positions[selected][i + 2][1]}%` }}
+          aria-label={`${i + places.length + 1}. ${place.name}, Coming later after patch 2, ${place.landscape}`}
+          style={{ left: `${positions[selected][i + places.length][0]}%`, top: `${positions[selected][i + places.length][1]}%` }}
           className="absolute w-[42%] rounded-lg border border-stone-300 bg-white/95 px-2 py-2 text-left text-xs text-stone-800 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800">
-          <strong className="block">{i === 0 ? '③' : '④'} {place.name}</strong>
+          <strong className="block">{i + places.length === 2 ? '③' : '④'} {place.name}</strong>
           <span aria-hidden="true">🔒</span><span className="sr-only"> Coming later after patch 2</span>
           <span className="block">{place.landscape}</span>
         </button>)}
@@ -146,20 +150,20 @@ export function StoryMap({ campaign, decks, games, done, onBegin, onBack, hasPro
                 <p role="status"><strong>Restart {deck?.name ?? step.name}?</strong> This clears this patch and its progress. Other patches stay; later patches lock until this one is finished. Skirmish, daily games, the Archive, achievements, and your Life List stay.</p>
                 <div className="flex flex-wrap gap-2">
                   <button onClick={() => setAskingForPlace(null)} className="rounded-lg border border-stone-400 px-3 py-2 font-medium">Keep this patch</button>
-                  <button onClick={() => { setAskingForPlace(null); onRestartPatch(step.place); }} className="rounded-lg bg-red-700 px-3 py-2 font-medium text-white hover:bg-red-800">Restart creek</button>
+                  <button onClick={() => { setAskingForPlace(null); onRestartPatch(step.place); }} className="rounded-lg bg-red-700 px-3 py-2 font-medium text-white hover:bg-red-800">Restart patch</button>
                 </div>
               </div> : <button onClick={() => setAskingForPlace(step.place)} className="mt-2 block rounded-lg border border-red-700 px-3 py-2 font-medium text-red-800 hover:bg-red-50">Restart {deck?.name ?? step.name}</button>)}
           </li>;
         })}
         {showPlanned && planned.map((place, i) => <li key={place.name} className="rounded-lg border border-stone-200 p-3">
-          <strong>{i === 0 ? '③' : '④'} {place.name}</strong>
+          <strong>{i + places.length === 2 ? '③' : '④'} {place.name}</strong>
           <p className="mt-1">{place.story}</p>
           <p className="mt-2 text-xs"><span aria-hidden="true">🔒</span> Coming later, after patch 2</p>
         </li>)}
       </ol>
       {done >= campaign.steps.length && <p>{campaign.end}</p>}
       {hasProgress && onRestartLevel && (askingToRestartLevel ? <div className="space-y-2 rounded-lg border border-red-300 bg-red-50 p-3">
-        <p role="status"><strong>Restart this level?</strong> This clears both patches and all progress on this map. Other levels, Skirmish, daily games, the Archive, achievements, and your Life List stay.</p>
+        <p role="status"><strong>Restart this level?</strong> This clears all patches and all progress on this map. Other levels, Skirmish, daily games, the Archive, achievements, and your Life List stay.</p>
         <div className="flex flex-wrap gap-2">
           <button onClick={() => setAskingToRestartLevel(false)} className="rounded-lg border border-stone-400 px-3 py-2 font-medium">Keep level</button>
           <button onClick={() => { setAskingToRestartLevel(false); onRestartLevel(); }} className="rounded-lg bg-red-700 px-3 py-2 font-medium text-white hover:bg-red-800">Restart level</button>

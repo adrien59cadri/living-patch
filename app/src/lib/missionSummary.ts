@@ -5,12 +5,12 @@ import { HELPERS_DID } from './nursery';
 import { isKeystone, linksOf } from './score';
 import type { Timeline } from './timeline';
 
-type WorkId = 'add' | 'volunteer' | 'pull' | 'crew' | 'cull' | 'hunt' | 'fence' | 'mow_part';
+type WorkId = 'add' | 'volunteer' | 'pull' | 'crew' | 'cull' | 'hunt' | 'fence' | 'mow_part' | 'mow_plan';
 type Work = { id: WorkId; icon: string; name: string; amount: number; unit: string };
 
 /** Counts observable work in the replay, not an estimate of its ecological importance. */
 export function missionWork(board: Board, line: Timeline): Work[] {
-  const amounts: Record<WorkId, number> = { add: 0, volunteer: 0, pull: 0, crew: 0, cull: 0, hunt: 0, fence: 0, mow_part: 0 };
+  const amounts: Record<WorkId, number> = { add: 0, volunteer: 0, pull: 0, crew: 0, cull: 0, hunt: 0, fence: 0, mow_part: 0, mow_plan: 0 };
   const used = new Set<WorkId>();
   for (let i = 0; i < line.at; i++) {
     const move = line.moves[i];
@@ -21,9 +21,11 @@ export function missionWork(board: Board, line: Timeline): Work[] {
       case 'pull': used.add('pull'); amounts.pull++; break;
       case 'cull': used.add('cull'); amounts.cull += before.herd - after.herd; break;
       case 'fence': used.add('fence'); amounts.fence++; break;
-      case 'mow_part': used.add('mow_part'); amounts.mow_part += Math.max(0, (before.woody ?? 0) - (after.woody ?? 0)); break;
+      case 'mow_part': used.add('mow_part'); amounts.mow_part += before.meadow ? 1 : Math.max(0, (before.woody ?? 0) - (after.woody ?? 0)); break;
+      case 'mow_plan': used.add(move.type); break;
       case 'volunteer': case 'crew': case 'hunt': used.add(move.type); break;
       case 'end':
+        if (before.long?.hasMowing && after.meadow && after.meadow.cuts !== before.meadow?.cuts) amounts.mow_plan++;
         amounts.volunteer += before.volunteers;
         if (before.isHunted) amounts.hunt++;
         if (after.news.some(news => news.startsWith(HELPERS_DID.crew))) amounts.crew++;
@@ -33,7 +35,7 @@ export function missionWork(board: Board, line: Timeline): Work[] {
   const units: Record<WorkId, string> = {
     add: 'plant cards added', volunteer: 'effort added by volunteers', pull: 'weed removals',
     crew: 'weed removals by the crew', cull: 'deer removed', hunt: 'turns with the hunt',
-    fence: 'plant kinds fenced', mow_part: 'thirds opened',
+    fence: 'plant kinds fenced', mow_part: board.storyMeadow ? 'thirds mowed' : 'thirds opened', mow_plan: 'thirds mowed automatically',
   };
   return (Object.keys(amounts) as WorkId[]).filter(id => used.has(id) && amounts[id] > 0)
     .map(id => {

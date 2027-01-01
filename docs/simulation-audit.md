@@ -559,3 +559,31 @@ Sources point to shade and ground cover, not to a number of kinds ([task 91](htt
 Chapter 4 can now be finished without the trained group: in 0 deals before, in 22 to 24 now. With everything known, all chapters end at the same turn as before, or up to 2 turns sooner. Random cards never get there.
 
 **Limits.** The number of kinds is a game number, not from a source. What was read since points to shade and ground cover, not to a number of kinds ([task 91](https://github.com/adrien59cadri/living-patch/pull/325)). A person may forget a weed that the simple player always pulls.
+
+## A mown third and an unmown refuge (task 194)
+
+Expect rotation to maintain cover more often than repeatedly cutting the same third for the same effort. [Meadow evidence](sheets/pennsylvania.md#meadow) supports trying a rotation. Neither the local comparison nor wildlife guidance supplies these costs, timings or effects.
+
+Run `npx tsx app/sim/audit/meadowRefuge.ts` (7.1 seconds after a one-deal smoke run). Base 9fe65bf, rules 37, base pack, Let them come, care without normal mowing, 48 turns. Five policies start the same 24 archive Meadow deals, long-w1 through long-w24. All pairs present. Card choices can diverge after spending. No movement or supplies from other patches.
+
+Start three equal parts at age zero. Starting at turn 6, pay four per third every two turns, or twelve every six turns for all three. Skip unaffordable cuts. After three rotating cuts the automatic policy buys a plan for twenty when affordable. Subsequent cuts are free. At the start of each End, the oldest part sets the whole board's woody step, one per four turns, capped at thicket. The normal End still runs. A refuge is aged three to seven. From End 13 require six consecutive checks with a refuge, no part aged eight, three open-ground plant kinds and four animal kinds.
+
+| Policy | Met / 24 | Thirds cut | Effort paid | Ends without refuge / 864 | Total losses |
+|---|---:|---:|---:|---:|---:|
+| Leave alone | 0 | 0 | 0 | 864 | 1344 |
+| Whole | 0 | 162 | 648 | 654 | 915 |
+| Same third | 0 | 504 | 2016 | 864 | 1117 |
+| Rotate | 24 | 504 | 2016 | 0 | 330 |
+| Rotate then automate | 24 | 504 | 1444 | 0 | 371 |
+
+On long-w1 both rotations first passed at End 18. Automation saved 32 effort but losses rose from eight to ten. All 24 bought the plan. Offer it as an option after learning rotation. Cutting everything together can never provide six consecutive refuge checks under this definition. The test measures scheduling, with a strong penalty for even one old part. It does not simulate flowering, nesting, wildlife survival by parcel or a new campaign deal. Require a separate playable trial with the actual story deck and two beat goals before unlocking the card.
+
+Under rules 38 at dbc3c55 the one-deal smoke run and 24-deal rerun (9.3 seconds) reproduced every reported value across all five policies.
+
+### Playable story meadow (194)
+
+Run `npx tsx app/sim/audit/storyMeadow.ts`. Compare the same 24 lawn deals (dry2 and w1–w23) for up to 60 turns. Both players invite volunteers, start cutting at turn six and reserve four effort for the next cut. They pull weeds and reduce deer directly. One saves for the automatic rotation after the first three cuts. Both completed 24/24, with 24 hires in the automatic arm. Replaying each move list reproduced its final state. At 9 effort both finished dry2 at turn 25. The paid plan freed the player from scheduling later cuts. Through completion the plan recorded 109 losses including repeats against 140 manually, fewer in 11 deals and more in three. This is the same price as the paid mowing trial for task 140, with a two-turn rotation adapted to the story refuge. The group learns one job locally.
+
+I also tested prices of 12, 15 and 20 on the same deals before choosing 9. All finished, with 122, 155 and 175 losses respectively. At 20 the paid run on dry2 took until turn 33. Saving for the plan delayed planting. Longer runs expose the patch to more turns of risk. These comparisons informed the price, so the 24 deals are not an independent validation sample.
+
+An exploratory manual policy that started at turn two and spent on other work without reserving the cut price finished only 7/24 by turn 60. Several priorities changed together, so that comparison cannot isolate a price effect. The earlier parcel comparison tests the refuge assumption. These game outcomes do not measure wildlife response.

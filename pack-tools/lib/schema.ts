@@ -456,7 +456,7 @@ export const CampaignStepSchema = z
       z.object({ kind: z.enum(['animals', 'backup', 'thriving', 'pillars', 'top_hunters', 'water_life', 'bank_kinds']), count: z.number().int().positive() }).strict(),
       z.object({ kind: z.enum(['clear', 'calm', 'weed_free']), turns: z.number().int().positive() }).strict(),
       z.object({ kind: z.literal('quiet'), turns: z.number().int().positive(), animals: z.number().int().positive(), most: z.number().int().nonnegative() }).strict(),
-      z.object({ kind: z.enum(['dry_open', 'dry_trees', 'dry_pond']) }).strict(),
+      z.object({ kind: z.enum(['dry_open', 'dry_trees', 'dry_pond', 'rotation', 'refuge']) }).strict(),
       z.object({ kind: z.literal('few_deer'), most: z.number().int().positive() }).strict(),
       z.object({ kind: z.enum(['storm', 'bank', 'looked_after']) }).strict(),
     ])).optional(),

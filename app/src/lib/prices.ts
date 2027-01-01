@@ -12,7 +12,7 @@ import { canLive, nearbyOf } from './needs';
 import {
   AWAY_COST, BOX_COST, CHAPTER_POND_COST, CORRIDOR_COST, COST_PER_STEP, CREW_COST, CULL_COST, DAM_COST, DEER_FENCE_COST, DRAIN_COST,
   EFFORT_PER_TURN, FELL_COST, FENCE_COST, GAP_PLAN_COST, GIRDLE_COST, HUNT_COST, LADDER_COST, LASTING_COST, MEND_COST, MEND_WITHIN,
-  MOST_VOLUNTEERS, MOW_COST, MOW_PART_COST, MOW_PLAN_COST, NEW_WISH_COST, NURSERY_COST, OPEN_COST, PROTECT_COST, RAISE_SCARCEST,
+  MOST_VOLUNTEERS, MOW_COST, MOW_PART_COST, MOW_PLAN_COST, STORY_MOW_PLAN_COST, NEW_WISH_COST, NURSERY_COST, OPEN_COST, PROTECT_COST, RAISE_SCARCEST,
   SEED_COST, SHARE_COST, SWAP_COST, VOLUNTEER_COST, VOLUNTEER_COST_RISES, WALL_COST, WILD_EFFORT_PER_TURN, pullCost,
 } from './numbers';
 import { canGiveSeed, canHelp, raisable } from './nursery';
@@ -91,9 +91,9 @@ function waterPrice(board: Board, state: GameState, type: WaterWork): number | n
 /** Mowing a field, and letting light into a wood */
 function landPrice(board: Board, state: GameState, type: LandWork): number | null {
   switch (type) {
-    case 'mow_part': return state.woody && !state.long?.hasMowing ? MOW_PART_COST : null;
+    case 'mow_part': return (state.meadow ? state.meadow.last !== state.turn : state.woody) && !state.long?.hasMowing ? MOW_PART_COST : null;
     case 'mow': return state.woody && state.woody >= THICKET && !state.long?.hasMowing ? MOW_COST : null;
-    case 'mow_plan': return state.woody !== undefined && (state.long?.chapter ?? 1) > 1 && !state.long!.hasMowing ? MOW_PLAN_COST : null;
+    case 'mow_plan': return state.woody !== undefined && (state.long?.chapter ?? 1) > 1 && !state.long!.hasMowing ? (board.storyMeadow ? STORY_MOW_PLAN_COST : MOW_PLAN_COST) : null;
     case 'girdle': return canOpen(board, state) && state.opensAt === undefined ? GIRDLE_COST : null;
     case 'fell': return canOpen(board, state) ? FELL_COST : null;
     case 'gap_plan': return !!state.light && (state.long?.chapter ?? 1) > 1 && !state.long!.keepsGaps ? GAP_PLAN_COST : null;

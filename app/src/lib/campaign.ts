@@ -73,6 +73,7 @@ export function campaignBoard(campaign: Campaign, place: string, game: LongGame,
   const firstCreek = campaign.story && campaign.id === 'first_stream' && place === 'story_creek';
   const storyBoard = withTools && campaign.story
     ? { ...withTools, campaignId: campaign.id, campaignKnownAtStart: game.campaignKnownAtStart ?? [],
+      ...(place === 'story_meadow' && { storyMeadow: true }),
       ...(firstCreek && { firstStoryCreek: true, speciesById: new Map([...withTools.speciesById].map(([id, s]) =>
         [id, FIRST_CREEK_DESCRIPTIONS[id] ? { ...s, functional_description: FIRST_CREEK_DESCRIPTIONS[id] } : s])) }) }
     : withTools;
