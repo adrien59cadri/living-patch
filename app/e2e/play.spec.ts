@@ -752,3 +752,24 @@ test('skirmish and archive choices open their existing addresses on a phone', as
     await expect(page).toHaveURL(path);
   }
 });
+
+test('a flood distinguishes fresh and established plants on a phone', async ({ page }) => {
+  await blockExternalImages(page);
+  await page.addInitScript(() => {
+    localStorage.setItem('living-patch-game-guide', '{"done":true}');
+    localStorage.setItem('living-patch-game-place', '{"id":"pennypack"}');
+    localStorage.setItem('living-patch-game-long-v1', JSON.stringify({ pennypack: { game: {
+      seed: 'long-w1~flood', rules: 38, moves: [{ type: 'add', id: 'plant_goldenrod' }],
+    } } }));
+  });
+  await page.goto('#/play/long');
+  const forecast = page.getByText(/If flooded now/);
+  for (const height of [740, 640]) {
+    await page.setViewportSize({ width: 360, height });
+    await expect(forecast).toContainText(/Thinned: .*Lost: .*goldenrod/i);
+    await forecast.evaluate(el => el.scrollIntoView({ block: 'center' }));
+    await expect(forecast).toBeInViewport();
+    expect(await forecast.evaluate(el => el.scrollHeight <= el.clientHeight)).toBe(true);
+    if (process.env.FLOOD_PICTURES) await page.screenshot({ path: `../docs/screenshots/task-200-flood-360x${height}.png` });
+  }
+});

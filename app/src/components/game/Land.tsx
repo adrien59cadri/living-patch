@@ -20,7 +20,7 @@ import { MOST_SEEDS, SEED_COST, THRIVING_AT, BEAVERS_DAM, HEDGE_KINDS, DRIVES_PE
 import { canHelp, raisable, raisedNext, wantBox } from '../../lib/nursery';
 import { isUnhunted, strippedNext, hasFawnHunter } from '../../lib/population';
 import { canDo, incomeOf, priceOf } from '../../lib/prices';
-import { hedgeOf, isHeldByPlants, firstToLeave, isExposed, plantsAtRisk, bankOf, setbackOf } from '../../lib/trouble';
+import { floodWarning, hedgeOf, isHeldByPlants, firstToLeave, isExposed, plantsAtRisk, bankOf, setbackOf } from '../../lib/trouble';
 import { learnText, learnedIn, stillToLearn } from '../../lib/tree';
 import type { LearnId, WorldMove } from '../../lib/tree';
 import { WORLD_ACTIONS, actionsNow } from '../../lib/actions';
@@ -256,6 +256,11 @@ function settlementAndSetbackTiles(board: Board, state: GameState, tiles: Tile[]
   const { setback, strikes } = setbackOf(board, state);
   if (state.turn < strikes) {
     const risk = isExposed(board, state) ? plantsAtRisk(board, state.patch, setback) : [];
+    const flood = setback.id === 'flood' && floodWarning(board, state, risk);
+    const forecast = flood && [
+      flood.thin.length && `Thinned: ${names(board, flood.thin)}`,
+      flood.lost.length && `Lost: ${names(board, flood.lost)}`,
+    ].filter(Boolean).join('. ');
     // A living bank is planted, not bought, so the tile only says how far along it is
     const byHedges = setback.id === 'runoff' || (setback.id === 'drought' && board.setting.id === 'hedgerows');
     const [holders, enough, living, kinds] = byHedges ? [hedgeOf, HEDGE_KINDS, 'Hedges', 'kinds of trees and shrubs'] as const : [bankOf, LIVING_BANK, 'Living bank', 'bank trees or shrubs'] as const;
@@ -277,7 +282,7 @@ function settlementAndSetbackTiles(board: Board, state: GameState, tiles: Tile[]
       icon: setback.icon,
       title: `${setback.name} ${inTurns(state, strikes)}`,
       note: drought?.note ?? ([note, first.length > 0 && `First to leave: ${names(board, first)}`].filter(Boolean).join('. ') || undefined),
-      text: drought?.text ?? (wear ? 'The dam may start leaking or get lower.' : state.isProtected || isHeld ? 'You are ready for it' : setback.id === 'blight' && isMixed(board, state.patch) ? 'It will take only half of one plant' : risk.length > 0 ? `At risk: ${names(board, risk)}` : `It ${setback.does}`),
+      text: drought?.text ?? (wear ? 'The dam may start leaking or get lower.' : state.isProtected || isHeld ? 'You are ready for it' : setback.id === 'blight' && isMixed(board, state.patch) ? 'It will take only half of one plant' : forecast ? `If flooded now · ${forecast}` : flood ? 'A flood takes half of vulnerable plants, rounded up' : risk.length > 0 ? `At risk: ${names(board, risk)}` : `It ${setback.does}`),
       takes: risk,
       actions: job && priceOf(board, state, { type: 'protect' }) !== null ? [{ label: job.label, effect: drought?.effect ?? job.done, move: { type: 'protect' } }] : undefined,
     });
@@ -595,7 +600,7 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
               </LearnMore>
             </span>
             {profile && <LandProfile board={board} state={state} />}
-            <span className="line-clamp-2">{text}</span>
+            <span className={lesson === 'flood' ? 'block' : 'line-clamp-2'}>{text}</span>
             {note && <span className="font-semibold">{note}</span>}
             {local.filter(a => (a.status === 'locked' || a.status === 'unavailable') && a.when && (board.campaignTools || (a.id !== 'hunt' && (a.id !== 'crew' || key === 'volunteers')))).map(a => (
               <span key={a.id} className="mt-1 block border-t border-stone-200 pt-1 text-stone-600">
