@@ -349,7 +349,23 @@
           "keystone_type": "foundation_species",
           "keystone_description": "Foundation species of NE PA freshwater marshes. Dense stands are obligate nesting habitat for marsh-breeding birds (Red-winged Blackbird, Marsh Wren, Common Yellowthroat). Root rhizomes are primary winter food for Muskrat. Beaver pond creation and cattail expansion are tightly linked — each amplifying the other.",
           "familiarity": "familiar",
-          "wetland_rating": "OBL"
+          "wetland_rating": "OBL",
+          "soil": {
+            "values": ["wet"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Typha latifolia",
+              "url": "https://plants.ces.ncsu.edu/plants/typha-latifolia/",
+              "quote": "Cattails tolerate perennial flooding"
+            }
+          },
+          "shade": {
+            "values": ["sun", "part_shade"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Typha latifolia",
+              "url": "https://plants.ces.ncsu.edu/plants/typha-latifolia/",
+              "quote": "They prefer full sun to partial shade."
+            }
+          }
         },
         {
           "id": "amphibian_spotted-salamander",
@@ -1958,17 +1974,65 @@
         },
         {
           "id": "plant_pickerelweed",
-          "wetland_rating": "OBL"
+          "wetland_rating": "OBL",
+          "soil": {
+            "values": ["wet"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Pontederia cordata",
+              "url": "https://plants.ces.ncsu.edu/plants/pontederia-cordata/",
+              "quote": "maintain water depths greater than saturation"
+            }
+          },
+          "shade": {
+            "values": ["sun", "part_shade"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Pontederia cordata",
+              "url": "https://plants.ces.ncsu.edu/plants/pontederia-cordata/",
+              "quote": "in full sun in rich loamy soils. It can tolerate part sun"
+            }
+          }
         },
         {
           "id": "plant_arrow-arum",
           "familiarity": "discovery",
-          "wetland_rating": "OBL"
+          "wetland_rating": "OBL",
+          "soil": {
+            "values": ["wet"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Peltandra virginica",
+              "url": "https://plants.ces.ncsu.edu/plants/peltandra-virginica/",
+              "quote": "requires wet, acidic, consistently boggy, soils"
+            }
+          },
+          "shade": {
+            "values": ["sun", "part_shade", "shade"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Peltandra virginica",
+              "url": "https://plants.ces.ncsu.edu/plants/peltandra-virginica/",
+              "quote": "in full sun to part shade, but will tolerates full shade"
+            }
+          }
         },
         {
           "id": "plant_lizards-tail",
           "familiarity": "discovery",
-          "wetland_rating": "OBL"
+          "wetland_rating": "OBL",
+          "soil": {
+            "values": ["moist", "wet"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Saururus cernuus",
+              "url": "https://plants.ces.ncsu.edu/plants/saururus-cernuus/",
+              "quote": "best in moist, boggy soils and muddy pond margins in shallow water"
+            }
+          },
+          "shade": {
+            "values": ["sun", "part_shade"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Saururus cernuus",
+              "url": "https://plants.ces.ncsu.edu/plants/saururus-cernuus/",
+              "quote": "prefers full sun to partial shade"
+            }
+          }
         },
         {
           "id": "plant_coontail",
@@ -2059,12 +2123,36 @@
         {
           "id": "plant_great-bulrush",
           "wetland_rating": "OBL",
-          "familiarity": "discovery"
+          "familiarity": "discovery",
+          "soil": {
+            "values": ["wet"],
+            "evidence": {
+              "title": "US Forest Service: Schoenoplectus tabernaemontani",
+              "url": "https://research.fs.usda.gov/feis/species-reviews/schtab",
+              "quote": "or continually saturated"
+            }
+          }
         },
         {
           "id": "plant_soft-rush",
           "wetland_rating": "OBL",
           "familiarity": "discovery",
+          "soil": {
+            "values": ["moist", "wet"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Juncus effusus",
+              "url": "https://plants.ces.ncsu.edu/plants/juncus-effusus/",
+              "quote": "prefers moist or consistently wet conditions"
+            }
+          },
+          "shade": {
+            "values": ["sun", "part_shade"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Juncus effusus",
+              "url": "https://plants.ces.ncsu.edu/plants/juncus-effusus/",
+              "quote": "grows in full sun but tolerates partial shade"
+            }
+          },
           "root_depth": {
             "value": "deep",
             "evidence": {
@@ -2077,7 +2165,23 @@
         {
           "id": "plant_northern-blue-flag",
           "wetland_rating": "OBL",
-          "familiarity": "discovery"
+          "familiarity": "discovery",
+          "soil": {
+            "values": ["moist"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Iris versicolor",
+              "url": "https://plants.ces.ncsu.edu/plants/iris-versicolor/",
+              "quote": "prefers to grow in rich, moist soils"
+            }
+          },
+          "shade": {
+            "values": ["sun", "part_shade"],
+            "evidence": {
+              "title": "NC State Extension Plant Toolbox: Iris versicolor",
+              "url": "https://plants.ces.ncsu.edu/plants/iris-versicolor/",
+              "quote": "thrives in full sun while it tolerates partial shade"
+            }
+          }
         },
         {
           "id": "amphibian_pickerel-frog",
