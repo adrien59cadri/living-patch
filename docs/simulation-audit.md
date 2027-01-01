@@ -577,3 +577,5 @@ Start three equal parts at age zero. Starting at turn 6, pay four per third ever
 | Rotate then automate | 24 | 504 | 1444 | 0 | 371 |
 
 On long-w1 both rotations first passed at End 18. Automation saved 32 effort but losses rose from eight to ten. All 24 bought the plan. Offer it as an option after learning rotation. Cutting everything together can never provide six consecutive refuge checks under this definition. The test measures scheduling, with a strong penalty for even one old part. It does not simulate flowering, nesting, wildlife survival by parcel or a new campaign deal. Require a separate playable trial with the actual story deck and two beat goals before unlocking the card.
+
+Under rules 38 at dbc3c55 the one-deal smoke run and 24-deal rerun (9.3 seconds) reproduced every reported value across all five policies.
