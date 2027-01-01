@@ -450,7 +450,7 @@ test('story levels and scoped restarts are confirmed and stay on the campaign sa
   await map.getByRole('button', { name: 'Keep this patch' }).click();
   expect(await page.evaluate(() => localStorage.getItem('living-patch-game-story-campaign-v2'))).toBe(original);
   await map.getByRole('button', { name: 'Restart The creek' }).click();
-  await map.getByRole('button', { name: 'Restart creek' }).click();
+  await map.getByRole('button', { name: 'Restart patch' }).click();
   const afterCreek = await page.evaluate(() => JSON.parse(localStorage.getItem('living-patch-game-story-campaign-v2')!));
   expect(afterCreek.done).toBe(0);
   expect(afterCreek.games.story_creek).toBeUndefined();
@@ -678,6 +678,8 @@ test('a player can complete both creeks and the meadow from the map on a phone',
   const end = page.getByRole('region', { name: 'End of the mission' });
   await end.getByRole('button', { name: 'Back to the map' }).click();
   await expect(page.getByRole('region', { name: 'Campaign map' })).toContainText('Begin The first rotation');
+  const previews = page.getByRole('region', { name: 'Choose a map drawing' });
+  await expect(previews.getByText('③ ○ Meadow')).toHaveCount(3);
   await page.getByRole('button', { name: 'Begin The first rotation' }).click();
   const game = await page.evaluate(() => JSON.parse(localStorage.getItem('living-patch-game-story-campaign-v2')!).games.story_meadow);
   const meadow = campaignBoard(campaign, 'story_meadow', game, { ...data, decks: data.storyDecks })!;
@@ -687,6 +689,18 @@ test('a player can complete both creeks and the meadow from the map on a phone',
   await playLine(meadow, line, 'story_meadow');
   await end.getByRole('button', { name: 'Back to the map' }).click();
   await expect(page.getByRole('region', { name: 'Campaign map' })).toContainText('Another map will follow');
+  await expect(previews.getByText('③ ✓ Meadow')).toHaveCount(3);
+  await page.getByRole('button', { name: 'Restart Meadow' }).click();
+  await expect(page.getByRole('button', { name: 'Restart patch', exact: true })).toBeVisible();
+  if (process.env.MEADOW_MAP_PICTURES) {
+    for (const height of [640, 740]) {
+      await page.setViewportSize({ width: 360, height });
+      await page.screenshot({ path: '../docs/screenshots/task-194-map-360x' + height + '.png', fullPage: true });
+    }
+  }
+  await page.getByRole('button', { name: 'Restart patch', exact: true }).click();
+  await expect(previews.getByText('③ ○ Meadow')).toHaveCount(3);
+  await expect(page.getByRole('button', { name: 'Begin The first rotation' })).toBeVisible();
 });
 
 test('a story mission summarizes the whole creek after its second beat', async ({ page }) => {

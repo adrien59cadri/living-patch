@@ -85,7 +85,7 @@ export function StoryMap({ campaign, decks, games, done, onBegin, onBack, hasPro
   const labels = [
     `① ${firstFinished ? '✓' : mapPlaces[0]?.active ? '○' : '🔒'} Creek`,
     `② ${secondFinished ? '✓' : mapPlaces[1]?.active ? '○' : '🔒'} Dry creek`,
-    '③ 🔒 Meadow', '④ 🔒 Fishing pond',
+    `③ ${mapPlaces[2]?.finished ? '✓' : mapPlaces[2]?.active ? '○' : '🔒'} Meadow`, '④ 🔒 Fishing pond',
   ];
   return (
     <section aria-label="Campaign map" className="space-y-3 rounded-xl border border-stone-200 bg-white p-4">
@@ -150,7 +150,7 @@ export function StoryMap({ campaign, decks, games, done, onBegin, onBack, hasPro
                 <p role="status"><strong>Restart {deck?.name ?? step.name}?</strong> This clears this patch and its progress. Other patches stay; later patches lock until this one is finished. Skirmish, daily games, the Archive, achievements, and your Life List stay.</p>
                 <div className="flex flex-wrap gap-2">
                   <button onClick={() => setAskingForPlace(null)} className="rounded-lg border border-stone-400 px-3 py-2 font-medium">Keep this patch</button>
-                  <button onClick={() => { setAskingForPlace(null); onRestartPatch(step.place); }} className="rounded-lg bg-red-700 px-3 py-2 font-medium text-white hover:bg-red-800">Restart creek</button>
+                  <button onClick={() => { setAskingForPlace(null); onRestartPatch(step.place); }} className="rounded-lg bg-red-700 px-3 py-2 font-medium text-white hover:bg-red-800">Restart patch</button>
                 </div>
               </div> : <button onClick={() => setAskingForPlace(step.place)} className="mt-2 block rounded-lg border border-red-700 px-3 py-2 font-medium text-red-800 hover:bg-red-50">Restart {deck?.name ?? step.name}</button>)}
           </li>;
