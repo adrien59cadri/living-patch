@@ -16,4 +16,9 @@ test('the app, its packs and its lazy pages work offline after one visit', async
   await page.goto('/#/species/insect_monarch-butterfly');
   await expect(page.getByRole('heading', { name: 'Monarch Butterfly' })).toBeVisible();
   await expect(page.locator('svg circle.diagram-node').first()).toBeVisible();
+  await expect(page.getByRole('link', { name: /Inzilbeth/ })).toBeVisible();
+  await page.getByRole('region', { name: 'Learn more' }).getByRole('link', { name: 'Credits' }).click();
+  await expect(page.getByRole('heading', { name: 'Credits' })).toBeVisible();
+  await page.getByText('Shapes and contributors').first().click();
+  await expect(page.getByText(/Kamil S. Jaron/)).toBeVisible();
 });

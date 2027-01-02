@@ -159,9 +159,13 @@ export const TaxonSchema = z
   })
   .strict();
 
+/** Imported datasets only. Individual evidence links stay on the records. */
+const datasets = z.array(z.string().min(1)).optional();
+
 export const TaxaFileSchema = z
   .object({
     schemaVersion: z.literal(SCHEMA_VERSION),
+    datasets,
     taxa: z.array(TaxonSchema),
   })
   .strict();
@@ -249,7 +253,7 @@ export const InteractionSchema = z
 // ── Groups, relations, packs ─────────────────────────────────────────────────
 
 export const InteractionsFileSchema = z
-  .object({ schemaVersion: z.literal(SCHEMA_VERSION), interactions: z.array(InteractionSchema) })
+  .object({ schemaVersion: z.literal(SCHEMA_VERSION), datasets, interactions: z.array(InteractionSchema) })
   .strict();
 
 export const TaxonomicGroupSchema = z
@@ -482,6 +486,7 @@ export const PlannedPlaceSchema = z
 export const PackMetadataSchema = z
   .object({
     id: z.string().regex(PACK_ID_PATTERN, 'Pack ID must contain only lowercase letters, numbers, hyphens, and underscores'),
+    datasets,
     createdDate: z.string().datetime('createdDate must be a valid ISO 8601 datetime'),
     author: z.string().min(1),
     version: z.string().regex(SEMVER_PATTERN, 'Version must match semantic versioning (e.g., 1.0.0)'),

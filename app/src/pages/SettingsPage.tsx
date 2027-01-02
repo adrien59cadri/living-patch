@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { TRIALS } from '../lib/trials';
 import { LEVELS, LEVEL_IDS } from '../lib/level';
 import { worldLevel } from '../lib/gameStorage';
@@ -564,6 +565,7 @@ export default function SettingsPage() {
       <div>
         <h1 className="text-3xl font-bold mb-6 text-emerald-900">Settings</h1>
       </div>
+      <Link to="/credits" className="inline-block py-2 font-medium text-emerald-800 underline">Credits</Link>
       <AppVersion />
       <SpeciesView />
       <SpeciesLanguage />

@@ -1,3 +1,4 @@
+import { PhotoCredit } from '../PhotoCredit';
 import { stepsOf } from '../../lib/habitatSteps';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
@@ -60,6 +61,7 @@ export function AboutSheet({ board, state, id, over, onClose, onAdd, children }:
         <div className="min-h-0 overflow-y-auto">
           <Photo board={board} id={id} className="h-52 w-full text-6xl" />
           <div className="space-y-3 p-4">
+            <PhotoCredit image={species.image} />
             <div>
               <h2 className="text-xl font-bold text-stone-900">{name}</h2>
               {getCommonName(species.common_name) !== name && <p className="text-sm text-stone-700">Full name: {getCommonName(species.common_name)}</p>}
@@ -75,7 +77,6 @@ export function AboutSheet({ board, state, id, over, onClose, onAdd, children }:
             </div>
             {showFitFirst && description}
             <p className="text-xs text-stone-600">
-              {species.image?.author && <>Photo: {species.image.author}. </>}
               <Link to={`/species/${id}`} className="text-emerald-700 underline">Open the full page</Link>
             </p>
           </div>

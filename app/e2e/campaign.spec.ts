@@ -120,6 +120,8 @@ test('a first-creek species card does not mention beavers', async ({ page }) => 
   await resumeStory(page);
   await page.getByRole('button', { name: 'Read more about Black Willow' }).click();
   const dialog = page.getByRole('dialog', { name: 'About Black Willow' });
+  await expect(dialog.getByRole('link', { name: /Bruce Marlin/ })).toHaveAttribute('href', 'https://commons.wikimedia.org/wiki/File:Salix_nigra_Morton_180-88-3.jpg');
+  await expect(dialog.getByRole('link', { name: 'CC BY-SA 2.5' })).toHaveAttribute('href', 'https://creativecommons.org/licenses/by-sa/2.5');
   await expect(dialog).toContainText('catkins');
   await expect(dialog).not.toContainText(/beavers?/i);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);

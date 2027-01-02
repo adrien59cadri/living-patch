@@ -6,6 +6,7 @@
 import fs from 'fs';
 import path from 'path';
 import type { ZodError, ZodTypeAny, infer as ZodInfer } from 'zod';
+import { creditErrors, silhouettes } from './credits.js';
 import { OUTCOMES } from './campaign-events.js';
 import { LIVING, fillDecks, occurrenceOf } from './bundle.js';
 import { InteractionsFileSchema, PackSchema, TaxaFileSchema } from './schema.js';
@@ -48,8 +49,10 @@ function readValidated<S extends ZodTypeAny>(
 /** Load and fully check the dataset. Never throws for bad data: read `errors`. */
 export function loadDataset(packToolsDir: string): Dataset {
   const errors: string[] = [];
-  const taxa = readValidated(path.join(packToolsDir, 'taxa.json'), TaxaFileSchema, errors)?.taxa ?? [];
-  const interactions = readValidated(path.join(packToolsDir, 'interactions.json'), InteractionsFileSchema, errors)?.interactions ?? [];
+  const catalogue = readValidated(path.join(packToolsDir, 'taxa.json'), TaxaFileSchema, errors);
+  const taxa = catalogue?.taxa ?? [];
+  const links = readValidated(path.join(packToolsDir, 'interactions.json'), InteractionsFileSchema, errors);
+  const interactions = links?.interactions ?? [];
 
   const packsDir = path.join(packToolsDir, 'packs');
   const packs: LoadedPackFile[] = [];
@@ -58,6 +61,11 @@ export function loadDataset(packToolsDir: string): Dataset {
     if (pack) packs.push({ file, pack: { ...pack, decks: fillDecks(pack.decks) } });
   }
 
+  errors.push(...creditErrors([
+    ...catalogue?.datasets ?? [], ...links?.datasets ?? [],
+    ...packs.flatMap(({ pack }) => pack.metadata.datasets ?? []),
+    ...Object.values(silhouettes).map(item => item.dataset),
+  ]));
   const checks = checkDataset(taxa, packs.map(p => p.pack), interactions);
   return { taxa, interactions, packs, errors: [...errors, ...checks.errors], warnings: checks.warnings };
 }

@@ -1,3 +1,4 @@
+import { PhotoCredit } from './PhotoCredit';
 import { useState, Suspense, lazy } from 'react';
 import type { Species, Symbiosis } from '../types';
 import type { RelatedEntry } from '../lib/relationships';
@@ -62,17 +63,7 @@ export function SpeciesCard({ species, symbiotes, habitatNeighbors, related, spe
         )}
       </div>
 
-      {/* Image credit */}
-      {species.image?.author && (
-        <div className="text-xs text-stone-400 -mt-4 text-right">
-          <p>Photo: {species.image.author}</p>
-          {species.image.source_url && (
-            <p>
-              <a href={species.image.source_url} target="_blank" rel="noopener noreferrer" className="underline hover:text-stone-600">{new URL(species.image.source_url).hostname === 'commons.wikimedia.org' ? 'Wikimedia Commons' : 'Wikipedia'} ↗</a>
-            </p>
-          )}
-        </div>
-      )}
+      <PhotoCredit image={species.image} />
 
       {/* 2. Name block */}
       <div>

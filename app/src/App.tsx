@@ -1,3 +1,4 @@
+import CreditsPage from './pages/CreditsPage';
 import { HashRouter, Link, Navigate, Routes, Route } from 'react-router-dom';
 import { UpdateBanner } from './components/UpdateBanner';
 import { Suspense, lazy, useEffect } from 'react';
@@ -140,6 +141,7 @@ export default function App() {
                     <Route path="/play/how" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><HowToPlayPage /></Suspense>} />
                     <Route path="/real" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><RealLifePage /></Suspense>} />
                     <Route path="/tools" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><ToolsPage /></Suspense>} />
+                    <Route path="/credits" element={<CreditsPage />} />
                     <Route path="/learn" element={<LearnPage />} />
                     <Route path="/learn/stream-banks" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><FieldGuidePage banks /></Suspense>} />
                     <Route path="/learn/field-guide/:theme?" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><FieldGuidePage /></Suspense>} />
