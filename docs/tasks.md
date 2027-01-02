@@ -50,6 +50,7 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
 | 202 | [The campaign map shows how places connect](#202-the-campaign-map-shows-how-places-connect) | App | Medium | 1 | Open |
+| 203 | [A field guide in themed sections](#203-a-field-guide-in-themed-sections) | App, text | Large | 1 | Open |
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | Open |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
 | 196 | [Connect the meadow and the fishing pond](#196-connect-the-meadow-and-the-fishing-pond) | Script, then game | Large | 1 | Later |
@@ -551,3 +552,14 @@ From the player: technology is earned in the campaign. What it has not unlocked 
 The landscape drawing becomes the only one: remove the chooser and the other drawings.
 
 **Done when** `StoryMap` shows the above with each place locked, open and done, on a Pixel 10 screen and a laptop, its tests pass, and the pull request has a picture of both.
+
+## 203. A field guide in themed sections
+
+**Decided by the player** (January 2027): how to do things, such as holding a creek bank, is explained in a field guide, not on cards or goals. The guide has sections by theme, like the handbook in Terra Nil, with a much plainer design. Do not copy that game's art, title or text.
+
+- One field guide, reached from Learn, with a list of themes. Start with Water, Creeks and banks, Meadows, Ponds, and Deer and invasive plants. Add a theme only when it has something to say.
+- The page at `/learn/stream-banks` becomes a topic under Creeks and banks. Keep that address working.
+- Goals name what to achieve and link to the topic. Move any how-to text off goals and cards into the guide.
+- Take facts from `docs/knowledge/` and the sheets, each with its source. Say which are game rules.
+
+**Done when** each theme reads well on a Pixel 10 screen and a laptop, every goal with a how-to links to its topic, sources pass `check:online`, and the pull request has pictures.
