@@ -101,6 +101,9 @@ test('the first creek shows the missing bank mix, guide and changing roots on a 
   if (process.env.BANK_PICTURE_DIR) await page.screenshot({ path: `${process.env.BANK_PICTURE_DIR}/bank-mix-360x740.png`, fullPage: true });
   await page.getByRole('link', { name: 'Field guide: roots and the bank' }).click();
   await expect(page.getByRole('heading', { name: 'Roots hold a stream bank' })).toBeVisible();
+  await expect(page.getByText(/Game rule · Grow a deep-rooted rush/)).toBeVisible();
+  await page.getByRole('link', { name: 'Back to patch' }).click();
+  await expect(page.getByRole('region', { name: 'Goals of this chapter' })).toContainText('Rush, shrub and tree');
 });
 
 test('a first-creek species card does not mention beavers', async ({ page }) => {
@@ -352,7 +355,7 @@ test('the drawn stream shows each patch and its progress at phone width', async 
   await page.reload();
   await page.getByRole('button', { name: /Level 1: The first stream/ }).click();
   await expect(second).toHaveAccessibleName('2. Dry creek, Finished, downstream restored pond');
-  await expect(map.locator('svg ellipse')).toBeVisible();
+  await expect(map.getByRole('img', { name: /flows down to the restored pond/ })).toBeVisible();
   if (process.env.MAP_PICTURE_DIR) await page.screenshot({ path: `${process.env.MAP_PICTURE_DIR}/campaign-map-restored.png`, fullPage: true });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
 });

@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router-dom';
 import { TrialButton } from '../components/game/TrialButton';
 import { useMemo, useRef, useState } from 'react';
 import { ACTION_STYLE } from '../components/game/actionStyle';
@@ -36,7 +37,8 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
   const [save, setSave] = useState<CampaignSave>(() => readSave(campaign.id) ?? newCampaign(campaign));
   const [isAsking, setAsking] = useState(false);
   const [error, setError] = useState(false);
-  const [storyView, setStoryView] = useState<'levels' | 'map' | 'game'>('levels');
+  const resume = useLocation().state?.resumePatch && save.isPlaying;
+  const [storyView, setStoryView] = useState<'levels' | 'map' | 'game'>(resume ? 'game' : 'levels');
   // Counts tries of a mission, as the game begins again on the same board
   const [tries, setTries] = useState(0);
   // The player gives up on the mission, and still decides for the valley

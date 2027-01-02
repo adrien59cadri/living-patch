@@ -32,7 +32,7 @@ const CampaignPage = lazy(() => import('./pages/CampaignPage'));
 const StoryCampaignPage = lazy(() => import('./pages/CampaignPage').then(module => ({ default: module.StoryCampaignPage })));
 const RecordsPage = lazy(() => import('./pages/RecordsPage'));
 const MapPage = lazy(() => import('./pages/MapPage'));
-const BankGuidePage = lazy(() => import('./pages/BankGuidePage'));
+const FieldGuidePage = lazy(() => import('./pages/FieldGuidePage'));
 
 function RegionNames() {
   const { species } = useDataset();
@@ -141,7 +141,8 @@ export default function App() {
                     <Route path="/real" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><RealLifePage /></Suspense>} />
                     <Route path="/tools" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><ToolsPage /></Suspense>} />
                     <Route path="/learn" element={<LearnPage />} />
-                    <Route path="/learn/stream-banks" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><BankGuidePage /></Suspense>} />
+                    <Route path="/learn/stream-banks" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><FieldGuidePage banks /></Suspense>} />
+                    <Route path="/learn/field-guide/:theme?" element={<Suspense fallback={<p className="text-sm text-stone-500">Loading…</p>}><FieldGuidePage /></Suspense>} />
                     <Route path="/settings" element={<SettingsPage />} />
                     <Route path="/species/:id" element={<DetailPage />} />
                     <Route path="/species/:id/neighbors/:category" element={<NeighborListView />} />

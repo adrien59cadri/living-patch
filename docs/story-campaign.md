@@ -113,9 +113,10 @@ Drawn by the player. **This is the whole technology tree, as far as we know it t
 
 ```
  Plant                     from the start
- Volunteers ─┬─ Weeding ───── Automatic weeding
+ Hand weeding                from the start
+ Volunteers ─┬─ Training      also needs a previous pull
              ├─ Hunt once ─── Yearly hunt
-             └─ Mowing        opens with patch ②
+             └─ Mowing        opens with patch ②, automatic rotation in ③
  Fencing                      opens with patch ②
 ```
 
