@@ -531,9 +531,11 @@
         "part_shade"
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Quercus_rubra_%40_Tortworth_Court.jpg/960px-Quercus_rubra_%40_Tortworth_Court.jpg",
-        "author": "Velela",
-        "source_url": "https://en.wikipedia.org/wiki/Quercus_rubra"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/A_large_northern_red_oak_tree_in_Glen_Abbey%2C_Oakville%2C_Ontario.jpg/960px-A_large_northern_red_oak_tree_in_Glen_Abbey%2C_Oakville%2C_Ontario.jpg",
+        "author": "Bay & Gables",
+        "source_url": "https://commons.wikimedia.org/wiki/File:A_large_northern_red_oak_tree_in_Glen_Abbey,_Oakville,_Ontario.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "conservation_status": "LC"
     },
@@ -928,12 +930,11 @@
         }
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Monarch_Butterfly_Danaus_plexippus_Male_2664px.jpg/960px-Monarch_Butterfly_Danaus_plexippus_Male_2664px.jpg",
-        "author": "Photo by and (c)2007 Derek Ramsey (Ram-Man)",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Monarch_Butterfly_Danaus_plexippus_Male_2664px.jpg",
-        "license": "GFDL 1.2",
-        "license_url": "https://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-        "attribution": "© Derek Ramsey / derekramsey.com / GFDL 1.2"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Danaus_plexippus_001.jpg/960px-Danaus_plexippus_001.jpg",
+        "author": "Inzilbeth",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Danaus_plexippus_001.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "conservation_status": "LC"
     },
@@ -4588,9 +4589,11 @@
         "year_round"
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Poecile-atricapilla-001.jpg/960px-Poecile-atricapilla-001.jpg",
-        "author": "Mdf",
-        "source_url": "https://en.wikipedia.org/wiki/Black-capped_Chickadee"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Chickadee_-_natures_pics.jpg/960px-Chickadee_-_natures_pics.jpg",
+        "author": "Alan D. Wilson, www.naturespicsonline.com",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Chickadee_-_natures_pics.jpg",
+        "license": "CC BY-SA 2.5",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.5"
       },
       "conservation_status": "LC",
       "nest_boxes": {
@@ -4778,9 +4781,11 @@
         "part_shade"
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Ilex_opaca_USDA.jpg/960px-Ilex_opaca_USDA.jpg",
-        "author": "Wikimedia Commons",
-        "source_url": "https://en.wikipedia.org/wiki/Ilex_opaca"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/2014-12-30_11_29_18_American_Holly_along_River_Road_%28New_Jersey_Route_175%29_in_Ewing%2C_New_Jersey.JPG/960px-2014-12-30_11_29_18_American_Holly_along_River_Road_%28New_Jersey_Route_175%29_in_Ewing%2C_New_Jersey.JPG",
+        "author": "Famartin",
+        "source_url": "https://commons.wikimedia.org/wiki/File:2014-12-30_11_29_18_American_Holly_along_River_Road_(New_Jersey_Route_175)_in_Ewing,_New_Jersey.JPG",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "conservation_status": "LC"
     },
@@ -4845,9 +4850,11 @@
         "part_shade"
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Carya_cordiformis.jpg/960px-Carya_cordiformis.jpg",
-        "author": "MPF",
-        "source_url": "https://en.wikipedia.org/wiki/Carya_cordiformis"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/20130817Carya_cordiformis1.jpg/960px-20130817Carya_cordiformis1.jpg",
+        "author": "AnRo0002",
+        "source_url": "https://commons.wikimedia.org/wiki/File:20130817Carya_cordiformis1.jpg",
+        "license": "CC0",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
       },
       "conservation_status": "LC"
     },
@@ -6523,9 +6530,11 @@
         "year_round"
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Indiana_Bat_FWS.jpg",
-        "author": "U.S. Fish & Wildlife Service",
-        "source_url": "https://en.wikipedia.org/wiki/Myotis_sodalis"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Hibernating_endangered_Indiana_bats.JPG/960px-Hibernating_endangered_Indiana_bats.JPG",
+        "author": "Larisa Bishop-Boros",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Hibernating_endangered_Indiana_bats.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "conservation_status": "NT"
     },
@@ -7983,12 +7992,11 @@
         "year_round"
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Chestnuts.jpg/960px-Chestnuts.jpg",
-        "author": "Fir0002",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Chestnuts.jpg",
-        "license": "GFDL 1.2",
-        "license_url": "https://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-        "attribution": "Fir0002/Flagstaffotos"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Castanea_sativa_-_Sweet_chestnut%2C_Giresun_2016_01-4.jpg/960px-Castanea_sativa_-_Sweet_chestnut%2C_Giresun_2016_01-4.jpg",
+        "author": "Zeynel Cebeci",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Castanea_sativa_-_Sweet_chestnut,_Giresun_2016_01-4.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "conservation_status": "LC"
     },
@@ -8288,9 +8296,11 @@
         "year_round"
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Peromyscus_gossypinus.jpg",
-        "author": "This file is lacking source information.",
-        "source_url": "https://en.wikipedia.org/wiki/Peromyscus_gossypinus"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Peromyscus_gossypinus_3304269.jpg/960px-Peromyscus_gossypinus_3304269.jpg",
+        "author": "Laura Clark",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Peromyscus_gossypinus_3304269.jpg",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0"
       },
       "conservation_status": "LC"
     },
@@ -8434,9 +8444,11 @@
         "year_round"
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Southern_short-tailed_shrew.jpg",
-        "author": "work of the US government: http://cars.er.usgs.gov/pics/paynesprairie/paynes/paynes_33.html",
-        "source_url": "https://en.wikipedia.org/wiki/Blarina_carolinensis"
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Blarina_carolinensisPCSL20931B.jpg",
+        "author": "Patrick Coin (Patrick Coin)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Blarina_carolinensisPCSL20931B.jpg",
+        "license": "CC BY-SA 2.5",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.5"
       },
       "conservation_status": "LC"
     },
@@ -8523,11 +8535,6 @@
       "season": [
         "year_round"
       ],
-      "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Round-tailed_Muskrat_Neofiber_alleni.png",
-        "author": "Wikimedia Commons",
-        "source_url": "https://en.wikipedia.org/wiki/Neofiber_alleni"
-      },
       "conservation_status": "LC"
     },
     {
@@ -8556,9 +8563,11 @@
         "year_round"
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Woodland_Vole_Microtus_Pinetorum.jpg",
-        "author": "Wikimedia Commons",
-        "source_url": "https://en.wikipedia.org/wiki/Microtus_pinetorum"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Microtus_pinetorum_-_Nathan_T._Jones_-_128517976.jpeg/960px-Microtus_pinetorum_-_Nathan_T._Jones_-_128517976.jpeg",
+        "author": "Nathan T. Jones",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Microtus_pinetorum_-_Nathan_T._Jones_-_128517976.jpeg",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0"
       },
       "conservation_status": "LC"
     },
@@ -9878,9 +9887,11 @@
         "year_round"
       ],
       "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Corvus-brachyrhynchos-001.jpg/960px-Corvus-brachyrhynchos-001.jpg",
-        "author": "Wikimedia Commons",
-        "source_url": "https://en.wikipedia.org/wiki/American_crow"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/American_Crow_Atlanta.jpg/960px-American_Crow_Atlanta.jpg",
+        "author": "Akshat S. Chaturvedi",
+        "source_url": "https://commons.wikimedia.org/wiki/File:American_Crow_Atlanta.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "conservation_status": "LC"
     },
@@ -11009,9 +11020,11 @@
         "year_round"
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Kinosternon_subrubrum.jpg",
-        "author": "Hhmb",
-        "source_url": "https://en.wikipedia.org/wiki/Kinosternon_subrubrum"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Eastern_Mud_Turtle_-_Kinosternon_subrubrum%2C_Meadowood_Farm_SRMA%2C_Mason_Neck%2C_Virginia.jpg/960px-Eastern_Mud_Turtle_-_Kinosternon_subrubrum%2C_Meadowood_Farm_SRMA%2C_Mason_Neck%2C_Virginia.jpg",
+        "author": "Judy Gallagher",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Eastern_Mud_Turtle_-_Kinosternon_subrubrum,_Meadowood_Farm_SRMA,_Mason_Neck,_Virginia.jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0"
       },
       "conservation_status": "LC"
     },
@@ -11490,9 +11503,11 @@
         "year_round"
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Gastrophryne_carolinensis.jpg",
-        "author": "From http://www.pwrc.usgs.gov/armiatlas/species.cfm?recordID=173468",
-        "source_url": "https://en.wikipedia.org/wiki/Gastrophryne_carolinensis"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Eastern_Narrow-mouthed_Toad_%28Gastrophryne_carolinensis%29%2C_Chambers_Co.%2C_Texas_USA_%2815_Sept_2018%29.jpg/960px-Eastern_Narrow-mouthed_Toad_%28Gastrophryne_carolinensis%29%2C_Chambers_Co.%2C_Texas_USA_%2815_Sept_2018%29.jpg",
+        "author": "William L. Farr",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Eastern_Narrow-mouthed_Toad_(Gastrophryne_carolinensis),_Chambers_Co.,_Texas_USA_(15_Sept_2018).jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "conservation_status": "LC"
     },
@@ -11517,9 +11532,11 @@
         "year_round"
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/B_quercicus_USGS.jpg",
-        "author": "Wikimedia Commons",
-        "source_url": "https://en.wikipedia.org/wiki/Bufo_quercicus"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Oak_Toad_-_Anaxyrus_quercicus%2C_Babcock-Webb_Wildlife_Management_Area%2C_Punta_Gorda%2C_Florida.jpg/960px-Oak_Toad_-_Anaxyrus_quercicus%2C_Babcock-Webb_Wildlife_Management_Area%2C_Punta_Gorda%2C_Florida.jpg",
+        "author": "Judy Gallagher",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Oak_Toad_-_Anaxyrus_quercicus,_Babcock-Webb_Wildlife_Management_Area,_Punta_Gorda,_Florida.jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0"
       },
       "conservation_status": "LC"
     },
@@ -12348,9 +12365,11 @@
         "year_round"
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Wolf_spider_tunnel.jpg",
-        "author": "Wikimedia Commons",
-        "source_url": "https://en.wikipedia.org/wiki/Wolf_Spider"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Lycosa_pampeana.jpg/960px-Lycosa_pampeana.jpg",
+        "author": "Lauu",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Lycosa_pampeana.jpg",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0"
       }
     },
     {
@@ -12806,9 +12825,11 @@
         "year_round"
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Taxodium_distichum_NRCSMS01010.jpg",
-        "author": "Wikimedia Commons",
-        "source_url": "https://en.wikipedia.org/wiki/Taxodium_distichum"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Bald_Cypress_%28Taxodium_distichum%29_growing_on_the_Guadalupe_River%2C_Kerr_County%2C_Texas%2C_USA_%2814_April_2012%29.jpg/960px-Bald_Cypress_%28Taxodium_distichum%29_growing_on_the_Guadalupe_River%2C_Kerr_County%2C_Texas%2C_USA_%2814_April_2012%29.jpg",
+        "author": "William L. Farr",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Bald_Cypress_(Taxodium_distichum)_growing_on_the_Guadalupe_River,_Kerr_County,_Texas,_USA_(14_April_2012).jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "conservation_status": "LC"
     },
@@ -12901,9 +12922,11 @@
         "year_round"
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Quercus_nigra_USDA.jpg",
-        "author": "Wikimedia Commons",
-        "source_url": "https://en.wikipedia.org/wiki/Quercus_nigra"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Quercus_nigra_kz1.jpg/960px-Quercus_nigra_kz1.jpg",
+        "author": "Krzysztof Ziarnek, Kenraiz",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Quercus_nigra_kz1.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "conservation_status": "LC"
     },
@@ -12923,12 +12946,7 @@
       ],
       "season": [
         "year_round"
-      ],
-      "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Aristida_stricta.jpg",
-        "author": "Wikimedia Commons",
-        "source_url": "https://en.wikipedia.org/wiki/Aristida_stricta"
-      }
+      ]
     },
     {
       "id": "plant_saw-palmetto",
@@ -13050,15 +13068,7 @@
       ],
       "season": [
         "year_round"
-      ],
-      "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Coryphistes_ruricola.jpg",
-        "author": "fir0002 (flagstaffotos)",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Coryphistes_ruricola.jpg",
-        "license": "GFDL 1.2",
-        "license_url": "https://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-        "attribution": "Fir0002/Flagstaffotos"
-      }
+      ]
     },
     {
       "id": "invertebrate_cricket",
@@ -13663,12 +13673,12 @@
         "year_round"
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Earwig_on_white_background.jpg",
-        "author": "fir0002 (flagstaffotos)",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Earwig_on_white_background.jpg",
-        "license": "GFDL 1.2",
-        "license_url": "https://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-        "attribution": "Fir0002/Flagstaffotos"
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Forficula_auricularia.jpg",
+        "author": "ArtMechanic",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Forficula_auricularia.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "attribution": "I, ArtMechanic"
       }
     },
     {
@@ -15093,9 +15103,11 @@
         "part_shade"
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Vaccinium_corymbosum%2801%29.jpg",
-        "author": "Wikimedia Commons",
-        "source_url": "https://en.wikipedia.org/wiki/Vaccinium_corymbosum"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/366_Highbush_Blueberry_-_Vaccinium_corymbosum%2C_Leesylvania_State_Park%2C_Woodbridge%2C_Virginia.jpg/960px-366_Highbush_Blueberry_-_Vaccinium_corymbosum%2C_Leesylvania_State_Park%2C_Woodbridge%2C_Virginia.jpg",
+        "author": "Judy Gallagher",
+        "source_url": "https://commons.wikimedia.org/wiki/File:366_Highbush_Blueberry_-_Vaccinium_corymbosum,_Leesylvania_State_Park,_Woodbridge,_Virginia.jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0"
       }
     },
     {
@@ -17114,9 +17126,11 @@
         "year_round"
       ],
       "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Spartina_alterniflora.jpg/960px-Spartina_alterniflora.jpg",
-        "author": "Wikimedia Commons",
-        "source_url": "https://en.wikipedia.org/wiki/Sporobolus_alterniflorus"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Spartina_alterniflora%2C_Hythe_4_%2853049872816%29.jpg/960px-Spartina_alterniflora%2C_Hythe_4_%2853049872816%29.jpg",
+        "author": "Sam Thomas",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Spartina_alterniflora,_Hythe_4_(53049872816).jpg",
+        "license": "CC BY-SA 2.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
       }
     },
     {
@@ -17246,9 +17260,11 @@
         "year_round"
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Prunus_maritima.jpg",
-        "author": "Wikimedia Commons",
-        "source_url": "https://en.wikipedia.org/wiki/Prunus_maritima"
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Prunus_maritima_5zz.jpg",
+        "author": "Photo by David J. Stang",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Prunus_maritima_5zz.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "conservation_status": "DD"
     },
@@ -17714,9 +17730,11 @@
         "sun"
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Andropogon_scoparius.jpg",
-        "author": "U.S. Environmental Protection Agency",
-        "source_url": "https://en.wikipedia.org/wiki/Schizachyrium_scoparium"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Schizachyrium_scoparium_2zz.jpg/960px-Schizachyrium_scoparium_2zz.jpg",
+        "author": "Photo by David J. Stang",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Schizachyrium_scoparium_2zz.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
     {
@@ -17775,9 +17793,11 @@
         "part_shade"
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Eendekroos_dicht_bijeen.JPG/500px-Eendekroos_dicht_bijeen.JPG",
-        "author": "Barbarossa",
-        "source_url": "https://en.wikipedia.org/wiki/Lemna_minor"
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Lemna_minor_-_wetland_4.jpg",
+        "author": "Emőke Dénes",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Lemna_minor_-_wetland_4.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "conservation_status": "LC",
       "arrives": {
@@ -17811,11 +17831,11 @@
         "part_shade"
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Golden_Alexanders_Zizia_aurea_Flowers_3008px.JPG/500px-Golden_Alexanders_Zizia_aurea_Flowers_3008px.JPG",
-        "author": "Derek Ramsey (Ram-Man)",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Golden_Alexanders_Zizia_aurea_Flowers_3008px.JPG",
-        "license": "GFDL 1.2",
-        "license_url": "https://www.gnu.org/licenses/old-licenses/fdl-1.2.html"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Zizia_aurea_001.JPG/960px-Zizia_aurea_001.JPG",
+        "author": "H. Zell",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Zizia_aurea_001.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
       }
     },
     {
@@ -18576,9 +18596,11 @@
         "part_shade"
       ],
       "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Black_Walnut_nut_and_leave_detail.JPG/500px-Black_Walnut_nut_and_leave_detail.JPG",
-        "author": "Wikimedia Commons",
-        "source_url": "https://en.wikipedia.org/wiki/Juglans_nigra"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Black_Walnut_%28Juglans_nigra%29_-_Guelph%2C_Ontario_2020-07-29.jpg/960px-Black_Walnut_%28Juglans_nigra%29_-_Guelph%2C_Ontario_2020-07-29.jpg",
+        "author": "Ryan Hodnett",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Black_Walnut_(Juglans_nigra)_-_Guelph,_Ontario_2020-07-29.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "conservation_status": "LC"
     },
@@ -18734,11 +18756,11 @@
         "fall"
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Silver-spotted_Skipper_Epargyreus_clarus_Feeding_2116px.jpg/960px-Silver-spotted_Skipper_Epargyreus_clarus_Feeding_2116px.jpg",
-        "author": "Photo by and (c)2008 Derek Ramsey (Ram-Man)",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Silver-spotted_Skipper_Epargyreus_clarus_Feeding_2116px.jpg",
-        "license": "GFDL 1.2",
-        "license_url": "https://www.gnu.org/licenses/old-licenses/fdl-1.2.html"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Silver-spotted_Skipper%2C_top%2C_FWG.jpg/960px-Silver-spotted_Skipper%2C_top%2C_FWG.jpg",
+        "author": "D. Gordon E. Robertson",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Silver-spotted_Skipper,_top,_FWG.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
     {
@@ -19853,11 +19875,11 @@
         "fall"
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Question_Mark_Polygonia_interrogationis_Wings_3008px.jpg",
-        "author": "Photo by and (c)2007 Derek Ramsey (Ram-Man)",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Question_Mark_Polygonia_interrogationis_Wings_3008px.jpg",
-        "license": "GFDL 1.2",
-        "license_url": "https://www.gnu.org/licenses/old-licenses/fdl-1.2.html"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Polygonia_interrogationis_underside.jpg/960px-Polygonia_interrogationis_underside.jpg",
+        "author": "John B.",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Polygonia_interrogationis_underside.jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0"
       },
       "conservation_status": "LC"
     },
@@ -20121,9 +20143,11 @@
         "part_shade"
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Sagittaria_latifolia_%28flowers%29.jpg/960px-Sagittaria_latifolia_%28flowers%29.jpg",
-        "author": "Wikimedia Commons",
-        "source_url": "https://en.wikipedia.org/wiki/Sagittaria_latifolia"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Broadleaf_Arrowhead_%28Sagittaria_latifolia%29_-_Thunder_Bay%2C_Ontario_02.jpg/960px-Broadleaf_Arrowhead_%28Sagittaria_latifolia%29_-_Thunder_Bay%2C_Ontario_02.jpg",
+        "author": "Ryan Hodnett",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Broadleaf_Arrowhead_(Sagittaria_latifolia)_-_Thunder_Bay,_Ontario_02.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "conservation_status": "LC"
     },
@@ -20910,9 +20934,11 @@
         "fall"
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Cladophora.JPG",
-        "author": "B.navez",
-        "source_url": "https://en.wikipedia.org/wiki/Cladophora"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Cladophora_sp._-_Cagliari%2C_Italy_2024-03-31.jpg/960px-Cladophora_sp._-_Cagliari%2C_Italy_2024-03-31.jpg",
+        "author": "Ryan Hodnett",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Cladophora_sp._-_Cagliari,_Italy_2024-03-31.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "arrives": {
         "title": "Wikipedia: Algae",
@@ -20987,9 +21013,11 @@
         "fall"
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Chironomus_plumosus01.jpg",
-        "author": "Wikimedia Commons",
-        "source_url": "https://en.wikipedia.org/wiki/Chironomidae"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Chironomus_plumosus_November_2025-1.jpg/960px-Chironomus_plumosus_November_2025-1.jpg",
+        "author": "Alvesgaspar",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Chironomus_plumosus_November_2025-1.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "arrives": {
         "title": "Virginia Tech: macroinvertebrate colonization in new experimental ponds",
@@ -21846,9 +21874,11 @@
         "year_round"
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Mouse_white_background.jpg",
-        "author": "US National Institute of General Medical Sciences",
-        "source_url": "https://en.wikipedia.org/wiki/Mus_musculus"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Hausmaus_im_Stroh.JPG/960px-Hausmaus_im_Stroh.JPG",
+        "author": "3268zauber",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Hausmaus_im_Stroh.JPG",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "conservation_status": "LC"
     },
@@ -22062,9 +22092,11 @@
         "spring"
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Fraxinus_excelsior.jpg",
-        "author": "MPF",
-        "source_url": "https://en.wikipedia.org/wiki/Fraxinus_excelsior"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Fraxinus_excelsior_Jesion_wynios%C5%82y_Rezerwat_przyrody_%C5%81azy_2022-06-21_07.jpg/960px-Fraxinus_excelsior_Jesion_wynios%C5%82y_Rezerwat_przyrody_%C5%81azy_2022-06-21_07.jpg",
+        "author": "Agnieszka Kwiecień, Nova",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Fraxinus_excelsior_Jesion_wynios%C5%82y_Rezerwat_przyrody_%C5%81azy_2022-06-21_07.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "conservation_status": "NT"
     },
@@ -25843,9 +25875,11 @@
         "spring"
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Operophtera_brumata01.jpg",
-        "author": "Wikimedia Commons",
-        "source_url": "https://en.wikipedia.org/wiki/Operophtera_brumata"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Operophtera_brumata_342249294.jpg/960px-Operophtera_brumata_342249294.jpg",
+        "author": "Emanuele Santarelli",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Operophtera_brumata_342249294.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "outbreaks": {
         "title": "Phalène brumeuse (Wikipédia)",
@@ -26315,9 +26349,11 @@
         "year_round"
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Procambarus_clarkii.jpg",
-        "author": "MikeMurphy",
-        "source_url": "https://en.wikipedia.org/wiki/Procambarus_clarkii"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Delta_del_Ebro%2C_cangrejo_rojo_americano_%28Procambarus_clarkii%29.jpg/960px-Delta_del_Ebro%2C_cangrejo_rojo_americano_%28Procambarus_clarkii%29.jpg",
+        "author": "Juan Emilio Prades Bel",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Delta_del_Ebro,_cangrejo_rojo_americano_(Procambarus_clarkii).jpg",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0"
       },
       "conservation_status": "LC"
     },
@@ -26649,9 +26685,11 @@
         "estuary"
       ],
       "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Pseudopleuronectes_americanus.jpg",
-        "author": "Wikimedia Commons",
-        "source_url": "https://en.wikipedia.org/wiki/Pseudopleuronectes_americanus"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Pseudopleuronectes_americanus_%28S0892%29_%2812658628105%29.jpg/960px-Pseudopleuronectes_americanus_%28S0892%29_%2812658628105%29.jpg",
+        "author": "Smithsonian Environmental Research Center",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Pseudopleuronectes_americanus_(S0892)_(12658628105).jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0"
       }
     },
     {

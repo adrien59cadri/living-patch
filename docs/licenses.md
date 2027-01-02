@@ -62,15 +62,14 @@ For this program the player decided the first three columns in December 2026. It
 
 ## Our photos today
 
-Looked up on Commons in December 2026, by its API. All 738 are under a license that we accept, but `taxa.json` does not record it yet ([task 70](tasks.md#70-licenses-for-all-photos)).
+In January 2027, [task 70](tasks-done.md) left 737 photos in [the catalog](../pack-tools/taxa.json). Each has an author, a file page and a license. Preserve the 44 explicit credit lines.
 
 | License | Photos |
 |---|---|
-| CC BY-SA | 455 |
-| CC BY | 135 |
-| Public domain | 113 |
-| CC0 | 25 |
-| GFDL 1.2 alone | 7 |
-| Attribution | 3 |
+| CC BY-SA | 474 |
+| CC BY | 142 |
+| Public domain | 94 |
+| CC0 | 26 |
+| Attribution | 1 |
 
-46 of them have a credit line written by the author.
+The grasshopper, wiregrass and round-tailed muskrat lost their photos because we could not verify a suitable replacement with complete credits. American hazelnut, white mulberry and red mulberry already had no photo.
