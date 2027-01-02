@@ -50,7 +50,7 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
 | 206 | [Audit level difficulty and the pace of unlocks](#206-audit-level-difficulty-and-the-pace-of-unlocks) | Audit | Large | 1 | Open |
-| 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | Open |
+| 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | Waits for the player |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Open |
 | 196 | [Connect the meadow and the fishing pond](#196-connect-the-meadow-and-the-fishing-pond) | Script, then game | Large | 1 | Later |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Open |

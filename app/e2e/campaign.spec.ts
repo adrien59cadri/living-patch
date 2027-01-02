@@ -367,6 +367,8 @@ test('the first story creek opens from the map with the dry creek locked', async
   await page.goto('/#/play/story-map');
   await page.getByRole('button', { name: /Level 1: The first stream/ }).click();
   const map = page.getByRole('region', { name: 'Campaign map' });
+  await expect(map).toContainText('A meadow and a fishing pond lie above the creek.');
+  await expect(map).not.toContainText(/invented|imaginary/i);
   await expect(map.locator('li')).toHaveCount(4);
   await expect(map).toContainText('The dry creek');
   await expect(map).toContainText('Locked until the previous patch is finished');
@@ -550,6 +552,7 @@ test('the dry creek opens, warns about flooding and unlocks the meadow on a phon
   await page.goto('/#/play/story-map');
   await resumeStory(page);
   await expect(page.getByRole('heading', { name: 'The thicket', exact: true })).toBeVisible();
+  await expect(page.getByText('This creek was drained and its trees were cut. It runs dry in summer, floods in heavy rain, and little lives here.', { exact: true })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Choose one' }).getByRole('button', { name: /^Wait:/ })).toHaveCount(0);
   await expect(page.getByRole('region', { name: 'Dry creek stages' })).toContainText('0 of 3 thirds open');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
