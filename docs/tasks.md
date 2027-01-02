@@ -62,7 +62,6 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 183 | [Build soil for the worn field](#183-build-soil-for-the-worn-field) | Rules, app | Medium | 3 | Stopped: the soil trial (task 182) found no setting |
 | 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 3 | Open |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | 3 | Later |
-| 123 | [A rule for pollution](#123-a-rule-for-pollution) | Design | Small | 3 | Open |
 | 67 | [Bird facts from Cornell's guide](#67-bird-facts-from-cornells-guide) | Script, skill | Medium | 3 | Needs Cornell's terms |
 | 148 | [A scenario that grows a wood](#148-a-scenario-that-grows-a-wood) | Game | Medium | 3 | Later |
 | 149 | [The wood scenario on screen, then switch it on](#149-the-wood-scenario-on-screen-then-switch-it-on) | Game | Medium | 3 | After 148 |
@@ -396,14 +395,6 @@ As [task 94](tasks-done.md), on the same page: otter, lynx, golden eagle, black 
 Start with [Climate-ADAPT](https://climate-adapt.eea.europa.eu/en/metadata/case-studies/adaptive-restoration-of-the-former-saltworks-in-camargue-southern-france) and the [French Biodiversity Agency](https://www.ofb.gouv.fr/sites/default/files/2024-04/14_RESTAURATION_OF_THE_LAGOONS_AND_MARSHES_OF_CAMARGUE_SALTWORKS_OFB_ENG.pdf). Find what came back and how fast, what flamingos did, and what was lost when the sea came in. It is already on the map of France as an idea: add its state there.
 
 **Done when** the [sheet](maps.md#place-sheet) says whether the place asks a question that no other place asks.
-
-## 123. A rule for pollution
-
-**Since the new direction**: for one campaign map. No code.
-
-From tasks 98 and 122, propose the smallest rule that makes a real choice between stopping, catching and cleaning, on one watershed. A bin takes effort every turn, a law is slow and then lasts. No new water system: use the [water box](water-plan.md).
-
-**Done when** a page of at most 700 words names the first place, the rule, and at most four questions for the player.
 
 ## 109. One waterfront for the Delaware
 

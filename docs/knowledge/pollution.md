@@ -55,6 +55,8 @@ The [operator's global estimates](https://theoceancleanup.com/sources/) remain l
 
 ## What this could mean for the game
 
+See the [river mouth trial](../litter-rule.md) for a proposed choice between prevention, interception and cleanup.
+
 - **Three kinds of work**: stopping at the source, catching on the way and cleaning water are possible choices; their relative effects and timing still need evidence.
 - **A watershed map** may make upstream and downstream choices legible, but catch totals do not establish how much reaches each downstream place.
 - **Rain and floods** are conditions to investigate, not a universal catch or failure rate.
