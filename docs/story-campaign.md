@@ -312,14 +312,21 @@ First compare shell first, pool first and cleanup alone on the same tide, storm 
 
 Reuse the campaign picker, bank plants, surveys and effort. A four-branch unlock graph is a medium change. A shared tide clock, revisiting patches, off-screen storm damage, litter accounting, sand and visitor access are larger new work. The current campaign advances one saved patch at a time. Prototype the shared clock before balancing. Version the campaign rules and save the route, shared events and local moves so undo and replay reconstruct all affected places. Leave single-patch saves unchanged.
 
+### Decided by the player
+
+January 2027. Where the plan above says otherwise, this applies.
+
+- Level 2 is set in New York. A Scottish inlet is for a later level.
+- Oyster reefs, and things like them, calm the surge behind them, wherever they are, not only at the river mouth.
+- The coast aims to protect the beach from erosion: its reef shelters the beach beside it, and the tide pools stay part of the coast patch. Level 2 has no meadow or pond.
+- Harbor pollution is visible litter coming down the river, as The Ocean Cleanup describes. Keep it small and easy: the level introduces the idea. Harder cases come later.
+- People already walk everywhere on the beach and damage it. Fencing and a path are actions that steer where they walk and protect wildlife.
+- The pond teaches the fish ladder, which brings life to it.
+- The coast reef is a second oyster reef, and tide pools are restored on existing rock. Artificial reefs may appear in a later level.
+
 ### Decisions for the player
 
-1. Use the New York composite or research a Scottish inlet with a different reef and species list?
-2. Keep the harbor and coast open together? Should the harbor protect all three shores as proposed, or only reduce surge at the mouth?
-3. Is visible litter enough for harbor pollution in level 2, or should nutrient runoff or contaminated sediment wait for a separate mission?
-4. Is the coast reef a rocky sill or a second oyster reef? Should restoring pools use existing rock or build new pools?
-5. At the pond, teach a corridor **and** a fish ladder, or let the player choose one? Should pond-first let small fish reach the creek before meadow work?
-6. Should signs, fencing and a path be separate beach choices? Must the public always have access? Keep automatic mowing as the meadow reward?
+None open for level 2. The meadow and the pond belong to level 1, and a tie between them is [task 196](tasks.md#196-connect-the-meadow-and-the-fishing-pond).
 
 ## Later maps
 
@@ -336,4 +343,4 @@ Other places and lessons remain available for later maps.
 
 ## Still open
 
-See [coast decisions](#decisions-for-the-player). The campaign needs no last scene.
+The campaign needs no last scene.

@@ -49,10 +49,11 @@ Three agents share this list, each under its own name. Say yours, and never writ
 
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
+| 206 | [Audit level difficulty and the pace of unlocks](#206-audit-level-difficulty-and-the-pace-of-unlocks) | Audit | Large | 1 | Open |
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | Open |
-| 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
+| 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Open |
 | 196 | [Connect the meadow and the fishing pond](#196-connect-the-meadow-and-the-fishing-pond) | Script, then game | Large | 1 | Later |
-| 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Waits for the player |
+| 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Open |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
 | 62 | [Smaller screens](#62-smaller-screens) | Repo | Small | 2 | Open |
 | 183 | [Build soil for the worn field](#183-build-soil-for-the-worn-field) | Rules, app | Medium | 3 | Stopped: the soil trial (task 182) found no setting |
@@ -238,7 +239,9 @@ Compare the [five UK candidates](knowledge/uk.md) on evidence, new play and spec
 - **Seven photos under GFDL alone**, among them the monarch and the sweet chestnut. Six have a proposed replacement of the same species. For the grasshopper a sure one was not found
 - **31 photos without a complete credit**. Find a better one, or use another photo
 
-**Done when** the player has chosen, and each photo has an author, a page and an accepted license.
+**Decided by the player** (January 2027): replace them with freely licensed photos of the same species, even if less pretty. Where none is sure, leave the species without a photo and say which.
+
+**Done when** each photo has an author, a page and an accepted license.
 
 ## 69. See which species hold up the others
 
@@ -498,6 +501,12 @@ After task 182 selects a setting, build soil for the worn field only, behind a n
 
 Texts for the five beats, in English and French, from the drafts in the [design](story-campaign.md#how-the-story-is-told): no characters, one or two lines, only about the land. What is said about nature needs a source.
 
+**Decided by the player** (January 2027):
+
+- The story never calls its places invented or imaginary, including the campaign's opening line. Honest notes about what is not surveyed stay on the place pages.
+- The thicket beat opens with: "This creek was drained and its trees were cut. It runs dry in summer, floods in heavy rain, and little lives here."
+- Leave French out for now: write and check English only.
+
 **Done when** the player has read it in the game.
 
 ## 164. Take the old world away
@@ -512,7 +521,7 @@ Not before the campaign's first map is played and liked. List first what depends
 
 From the player: technology is earned in the campaign. What it has not unlocked can't be used in Skirmish, even where Skirmish offers it.
 
-**Waits for two answers:** does this hold for the daily puzzle, and what about tools that the campaign does not have yet, such as ponds or a nursery?
+**Decided by the player** (January 2027): the lock covers only tools the campaign teaches. Daily puzzles are not limited, and tools the campaign does not have yet, such as ponds or a nursery, stay open in Skirmish.
 
 - A new Skirmish game saves what was unlocked when it began, so that it plays back the same. Games begun before keep what they had
 - A locked tool says where to learn it
@@ -524,3 +533,13 @@ From the player: technology is earned in the campaign. What it has not unlocked 
 **Later** (player): a tie between patches needs ranges for animals, meant for level 3 and not designed. When it is taken up, trial the land corridor on paired deals before adding a rule. Compare suitable animal arrivals, losses, effort and timing, including a destination lacking habitat or food; distinguish animal movement from supplies. Keep any fish passage separate and species- and direction-specific.
 
 **Done when** the trial supports a choice, its limits are documented, and any implemented connection has tests for undo, saved starting help and older-game replay.
+
+## 206. Audit level difficulty and the pace of unlocks
+
+**Asked by the player** (January 2027). Find out whether the campaign offers too many choices too early, and whether it stays fun by teaching each thing first in an easy way, then reusing it in harder, more strategic ways, with something new to unlock along the way.
+
+Play through each patch of level 1 as a new player would, and check the level 2 plan. For each patch and beat, list the actions, goals, concepts and warnings shown, which are new, which can be used now, and which are reused and how they get harder. Measure choices per turn, turns to the first unlock and turns between unlocks, using scripts for counts. Say what is confusing, too harsh or dull, and where nothing new arrives for long.
+
+**Write the audit only. Change no game code, data or rules.** Put it in `docs/audit.md` or a new file beside it, with a table of the unlock order today, a proposed order, and recommendations ranked by effect and effort, as questions for the player.
+
+**Done when** the player can decide from it what to change.
