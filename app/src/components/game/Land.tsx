@@ -1,3 +1,4 @@
+import { margin } from '../../lib/fishing';
 import { closure, meadowLife, thirds } from '../../lib/storyMeadow';
 import { fieldJob, SETBACKS } from '../../lib/setbacks';
 import { dryTrees, floodedBankTree } from '../../lib/dryCreek';
@@ -552,6 +553,16 @@ function tilesFor(board: Board, state: GameState, isConnected: boolean, world: W
   lightAndGrowthTiles(board, state, tiles);
   otherPlaceTiles(board, state, tiles, isConnected, world);
   waterWorkTiles(board, state, tiles, builders);
+  if (state.fishing) {
+    const { reduced, algae, access } = state.fishing;
+    const names = { runoff_cut: 'Cut fertilizer runoff', skim: 'Skim algae', landing: 'Open fishing spot' };
+    tiles.unshift({
+      key: 'fishing', icon: '🎣', title: 'Fishing pond', lesson: 'fishing', about: ['runoff_cut', 'skim', 'landing'],
+      text: `Runoff ${reduced ? 'reduced' : 'high'} · Bank plants ${margin(board, state)}/2 · Open water ${4 - algae}/4`,
+      note: `Access ${access ? 'open' : 'closed'} · ${state.patch.filter(id => board.needs.has(id)).length}/4 animal kinds`,
+      actions: (['runoff_cut', 'skim', 'landing'] as const).flatMap(type => priceOf(board, state, { type }) === null ? [] : [{ label: names[type], move: { type } }]),
+    });
+  }
   volunteerTile(board, state, tiles);
   return tiles;
 }
@@ -616,7 +627,7 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
               </LearnMore>
             </span>
             {profile && <LandProfile board={board} state={state} />}
-            <span className={lesson === 'flood' || key === 'rotation' ? 'block' : 'line-clamp-2'}>{text}</span>
+            <span className={lesson === 'flood' || key === 'rotation' || key === 'fishing' ? 'block' : 'line-clamp-2'}>{text}</span>
             {note && <span className="font-semibold">{note}</span>}
             {local.filter(a => (a.status === 'locked' || a.status === 'unavailable') && a.when && (board.campaignTools || (a.id !== 'hunt' && (a.id !== 'crew' || key === 'volunteers')))).map(a => (
               <span key={a.id} className="mt-1 block border-t border-stone-200 pt-1 text-stone-600">

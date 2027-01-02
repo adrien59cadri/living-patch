@@ -64,6 +64,16 @@ The ten names in each linked roster are **regional story candidates**, not ten v
 - **New rule:** None proposed.
 - **Verdict:** Built; the local mowing comparison needs results before predicting effects.
 
+## Fishing pond
+
+- **Where and land:** An invented eastern Pennsylvania impoundment with a feeder stream. The inlet uses creek weather and banks. The pond stays in place.
+- **Change and work:** The [pond evidence](../knowledge/fishing-pond.md) covers recreational impairment at Lake Luxembourg [K318] and state guidance on nutrients [K315–316]. No site-specific fertilizer load, recovery time or treatment success rate is known.
+- **Choice:** Reduce inputs and restore the edge. Skim for immediate open water or wait for recovery. Keep a small fishing spot open.
+- **Links:** No required imports or verified passage. Stocking history and a survey of this pond are missing.
+- **Life:** The regional Pennypack roster supplies the food web, excluding eel and the dam builder. Pumpkinseed and Appalachian brook crayfish have existing prey and predators. The crayfish belongs to the feeder stream. These are possibilities, not local records. Eastern elliptio remains a guide entry.
+- **New rule:** A four-section surface and a separate access flag. Costs, thresholds, speeds and initial bloom are inventions.
+- **Verdict:** Playable as a story patch. No measured benefit or passage claim.
+
 ## Koontz Park meadow
 
 - **Where and land:** Koontz Park, Whitemarsh Township, is a 3.9-acre park near Philadelphia, formerly a landscaping-business site. The township acquired it in 2006 and developed it in 2008. A 2013 park account describes plantings including a meadow to reduce turf [K280, p. 1]. The meadow's own acreage and exact former lawn boundary are not given there.

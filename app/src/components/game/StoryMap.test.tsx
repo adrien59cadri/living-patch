@@ -30,7 +30,7 @@ describe('the story campaign map', () => {
     const [campaign] = buildIndexes([basePack]).storyCampaigns;
     const open = vi.fn();
     const view = render(<StoryLevels campaign={campaign} hasProgress={false} done={0} onOpen={open} onRestart={() => {}} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Level 1: The first stream 4 patches (1 coming later) · Open' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Level 1: The first stream 4 patches · Open' }));
     expect(open).toHaveBeenCalledOnce();
     expect(screen.getByText('🔒')).toBeVisible();
     expect(screen.getByText('Locked')).toBeInTheDocument();
@@ -51,7 +51,7 @@ describe('the story campaign map', () => {
     const pack = { ...basePack, data: { ...basePack.data,
       decks: [...basePack.data.decks, storyDeck], campaigns: [...basePack.data.campaigns, story] } };
     const data = buildIndexes([pack]);
-    expect(data.storyDecks.map(d => d.id)).toEqual(['story_creek', 'story_meadow', 'story_dry_creek', storyDeck.id]);
+    expect(data.storyDecks.map(d => d.id)).toEqual(['story_creek', 'story_meadow', 'story_fishing', 'story_dry_creek', storyDeck.id]);
     expect(data.decks.some(d => d.id === storyDeck.id)).toBe(false);
     expect(data.storyCampaigns.map(c => c.id)).toEqual(['first_stream', story.id]);
     expect(data.campaigns.some(c => c.id === story.id)).toBe(false);
@@ -65,7 +65,8 @@ describe('the story campaign map', () => {
     const lockedButton = screen.getByRole('button', { name: '2. The dry creek, Locked until the previous patch is finished, downstream creek' });
     expect(lockedButton).toBeVisible();
     expect(within(lockedButton).getByText('🔒')).toBeVisible();
-    expect(screen.getAllByText('Locked until the previous patch is finished')).toHaveLength(4);
+    expect(screen.getAllByText('Locked until the previous patch is finished')).toHaveLength(2);
+    expect(screen.getAllByText('Locked until the dry creek is finished')).toHaveLength(4);
     expect(screen.getByText(data.storyDecks.find(d => d.id === 'story_creek')!.in_short!)).toBeVisible();
     expect(screen.getByText(data.storyDecks.find(d => d.id === 'story_dry_creek')!.in_short!)).toBeVisible();
     expect(screen.getByRole('button', { name: 'Begin An empty bank' })).toBeVisible();
@@ -79,20 +80,20 @@ describe('the story campaign map', () => {
     expect(screen.getByRole('button', { name: '2. The dry creek, Open, downstream creek' })).toBeVisible();
   });
 
-  it('keeps the planned upstream places locked and offers the same states in each drawing', () => {
+  it('keeps upstream places locked until the creeks are done and offers the same states in each drawing', () => {
     const data = buildIndexes([basePack]);
     const campaign = data.storyCampaigns.find(c => c.id === 'first_stream')!;
     const choose = vi.fn();
     const view = render(<StoryMap campaign={campaign} decks={data.storyDecks} games={{}} done={0} onBegin={() => {}} onDrawingChange={choose} />);
-    expect(screen.getByRole('button', { name: '3. Meadow, Locked until the previous patch is finished, upstream meadow' })).toBeVisible();
-    expect(screen.getByRole('button', { name: '4. Fishing pond, Coming later after patch 2, upstream fishing pond' })).toBeVisible();
-    expect(screen.queryByRole('button', { name: /Begin (Meadow|Fishing pond)/ })).toBeNull();
+    expect(screen.getByRole('button', { name: '3. Meadow, Locked until the dry creek is finished, upstream meadow' })).toBeVisible();
+    expect(screen.getByRole('button', { name: '4. Fishing pond, Locked until the dry creek is finished, upstream fishing pond' })).toBeVisible();
+    expect(screen.queryByRole('button', { name: /Begin (The first rotation|The green water)/ })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Use Watershed' }));
     expect(choose).toHaveBeenCalledWith('watershed');
     view.rerender(<StoryMap campaign={campaign} decks={data.storyDecks} games={{}} done={campaign.steps.length} onBegin={() => {}} drawing="watershed" onDrawingChange={choose} />);
     expect(screen.getByRole('button', { name: 'Using Watershed' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByText(campaign.end)).toBeVisible();
-    expect(screen.getByRole('button', { name: '4. Fishing pond, Coming later after patch 2, upstream fishing pond' })).toBeVisible();
+    expect(screen.getByRole('button', { name: '4. Fishing pond, Finished, upstream fishing pond' })).toBeVisible();
   });
 
   it('tells each patch as a story without adding beavers to the first creek', () => {

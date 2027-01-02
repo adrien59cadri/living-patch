@@ -1,3 +1,4 @@
+import { pondCosts } from './fishing';
 import { fieldJob } from './setbacks';
 import { CAMPAIGN_NEEDS, campaignBlock } from './campaignWork';
 import { PAYMENT } from './stepBack';
@@ -58,6 +59,9 @@ export const ACTIONS: Record<ActionId, Action> = {
   ...settlementJobs,
   stepBack: { branch: 'people', icon: '🌿', name: 'Step back', does: 'Pay once per turn to leave one monitoring group.', cost: PAYMENT, from: 5 },
   volunteer: { branch: 'people', icon: '🙋', name: 'Invite volunteers', does: `Each group adds 1 effort a turn, up to ${MOST_VOLUNTEERS} groups. The next one costs more.`, cost: VOLUNTEER_COST, isDone: s => s.volunteers >= MOST_VOLUNTEERS },
+  runoff_cut: { branch: 'water', icon: '💧', name: 'Cut fertilizer runoff', does: 'Reduce nutrients at the source. A planted buffer is still needed.', cost: pondCosts.runoff_cut, needs: CAMPAIGN_NEEDS.runoff_cut, isDone: s => !!s.fishing?.reduced },
+  skim: { branch: 'water', icon: '🪣', name: 'Skim algae', does: 'Open up to two sections now. Nutrients still enter.', cost: pondCosts.skim, needs: CAMPAIGN_NEEDS.skim },
+  landing: { branch: 'banks', icon: '🎣', name: 'Open fishing spot', does: 'Keep one short stretch accessible beside the planted edge.', cost: pondCosts.landing, from: 2, needs: CAMPAIGN_NEEDS.landing, isDone: s => !!s.fishing?.access },
   crew: { branch: 'weeds', icon: '🎓', name: 'Train volunteers to pull weeds', does: 'They pull out one invasive plant a turn, for free, once it has been here for a turn. It adds no effort.', cost: CREW_COST, from: 2, needs: CAMPAIGN_NEEDS.crew, isDone: s => !!s.long?.hasCrew },
   nursery: { branch: 'plants', icon: '🪴', name: 'Set up a plant nursery', does: `Plants out ${NURSERY_GROWS} a turn of your scarcest plant, or of one you pick.`, cost: NURSERY_COST, from: 3, isDone: s => !!s.long?.hasNursery },
   cull: { branch: 'deer', icon: '🦌', name: 'Reduce the herd', does: `Takes ${CULL_SIZE} deer, once. The others go on breeding.`, cost: CULL_COST, needs: CAMPAIGN_NEEDS.cull },
@@ -123,6 +127,7 @@ const chapterOf = (state: GameState) => state.long?.chapter ?? 1;
 /** How these actions stand in this game. Those that this game never offers are left out. `buttons` are on the tile now */
 export function actionsNow(board: Board, state: GameState, ids: readonly ActionId[], buttons: readonly Move[] = [], learned: LearnId[] = []): ActionNow[] {
   return ids.flatMap(id => {
+    if (id in pondCosts && !board.fishingPond) return [];
     const absent = board.campaignTools && !board.campaignTools.available.some(tool => tool === id);
     if (absent && !board.campaignTools?.absent.some(tool => tool.id === id)) return [];
     if (id in settlementJobs && !board.settlement) return [];

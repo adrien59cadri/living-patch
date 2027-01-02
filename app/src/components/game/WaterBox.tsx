@@ -131,7 +131,7 @@ export function WaterBox({ board, state, onMove, water }: Props & { water?: Wate
         <span><span className="sr-only">Water · </span><span aria-hidden="true">{skies[flow.sky][2]} </span>{skies[flow.sky][0]} · {label}</span>
         <span className="tabular-nums">{warn && '⚠ '}{level} · {delta > 0 ? '+' : ''}{delta || 'No change'} <span aria-hidden="true">{open ? '▴' : '▾'}</span></span>
       </button>
-      {board.firstStoryCreek ? <LearnMore lesson="flood" gameFirst
+      {board.firstStoryCreek || board.fishingPond ? <LearnMore lesson="flood" gameFirst
         gameText="Read the level as water stored out of what fits. At the end of a turn, rain and incoming water add to it; evaporation and water running out take away from it." />
         : <LearnMore lesson="dam" gameFirst>
         <p>Read the level as water stored out of what fits. At End, rain and incoming water add to it. Evaporation and water running out take away from it.</p>
@@ -164,7 +164,7 @@ export function WaterBox({ board, state, onMove, water }: Props & { water?: Wate
         {stream && flow.spill >= 2 && <p>Water spills over the banks.</p>}
         <details>
           <summary className="cursor-pointer py-1 font-semibold text-sky-800">How this works</summary>
-          <p>{stores[board.setting.id]} · {stored} stored + {flow.rain} rain + {flow.left} in − {flow.air} evaporation − {flow.out} out = {flow.next.stored}.</p>
+          <p>{board.fishingPond ? 'Inlet' : stores[board.setting.id]} · {stored} stored + {flow.rain} rain + {flow.left} in − {flow.air} evaporation − {flow.out} out = {flow.next.stored}.</p>
           <p>{tide ? `High water ${stored + flow.left + flow.rain} before ebb. ` : ''}{flow.out - flow.spill - flow.leak - flow.release} {tide ? 'ebb' : 'downstream'}, {flow.spill} spill, {flow.leak} leak, {flow.release} through the outlet.</p>
           <p>Forecasts assume no further work. The second empty turn in a row can cost wet plants.</p>
         </details>

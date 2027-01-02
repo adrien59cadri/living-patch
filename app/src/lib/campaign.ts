@@ -35,19 +35,34 @@ const FIRST_CREEK_DESCRIPTIONS: Record<string, string> = {
 
 export const newCampaign = (campaign: Campaign): CampaignSave => ({ id: campaign.id, done: 0, isPlaying: false, chosen: [], from: 0, games: {}, seconds: 0 });
 
+const upstream = (id: string) => id === 'story_fishing' || id === 'story_meadow';
+
+/** Keep the four map positions fixed. Only the order of the last two missions varies. */
+export function route(campaign: Campaign, pondFirst?: boolean) {
+  if (!pondFirst || campaign.id !== 'first_stream') return campaign.steps;
+  return [...campaign.steps.filter(s => s.place !== 'story_meadow'), ...campaign.steps.filter(s => s.place === 'story_meadow')];
+}
+
+export function canChoose(campaign: Campaign, done: number, games: CampaignSave['games']) {
+  return campaign.id === 'first_stream' && done === campaign.steps.findIndex(s => upstream(s.place))
+    && !games.story_fishing && !games.story_meadow;
+}
+
 /** Restart one story patch and lock any later patches behind it again. */
 export function restartStoryPatch(campaign: Campaign, save: CampaignSave, place: string): CampaignSave {
-  const firstStep = campaign.steps.findIndex(step => step.place === place);
+  // Restarting either completed branch keeps the other branch finished.
+  const pondFirst = save.done === campaign.steps.length && upstream(place) ? place === 'story_meadow' : save.pondFirst;
+  const firstStep = route(campaign, pondFirst).findIndex(step => step.place === place);
   if (firstStep < 0) return save;
   const games = Object.fromEntries(Object.entries(save.games).filter(([id]) => id !== place));
-  return { ...save, done: Math.min(save.done, firstStep), isPlaying: false, from: 0, games };
+  return { ...save, ...(pondFirst !== undefined && { pondFirst }), done: Math.min(save.done, firstStep), isPlaying: false, from: 0, games };
 }
 
 /** Restart the story map without touching other campaigns or game modes. */
 export const restartStoryLevel = (campaign: Campaign): CampaignSave => newCampaign(campaign);
 
 /** The mission that is next, or being played. None when the campaign is complete */
-export const stepOf = (campaign: Campaign, save: CampaignSave): CampaignStep | undefined => campaign.steps[save.done];
+export const stepOf = (campaign: Campaign, save: CampaignSave): CampaignStep | undefined => route(campaign, save.pondFirst)[save.done];
 
 /** A story keeps the difficulty of its first begun patch. */
 export const storyLevel = (campaign: Campaign, save: CampaignSave, chosen: Level): Level => {
@@ -59,7 +74,7 @@ export function validStoryProgress(campaign: Campaign, save: CampaignSave): bool
   const step = stepOf(campaign, save);
   const game = step && save.games[step.place];
   return save.done <= campaign.steps.length
-    && campaign.steps.slice(0, save.done).every(completed => !!save.games[completed.place])
+    && route(campaign, save.pondFirst).slice(0, save.done).every(completed => !!save.games[completed.place])
     && (!save.isPlaying || !!game && save.from <= game.moves.length);
 }
 
@@ -73,8 +88,9 @@ export function campaignBoard(campaign: Campaign, place: string, game: LongGame,
   const firstCreek = campaign.story && campaign.id === 'first_stream' && place === 'story_creek';
   const storyBoard = withTools && campaign.story
     ? { ...withTools, campaignId: campaign.id, campaignKnownAtStart: game.campaignKnownAtStart ?? [],
+      ...(place === 'story_fishing' && { fishingPond: true, setting: { ...withTools.setting, name: 'Fishing pond', icon: '🎣' } }),
       ...(place === 'story_meadow' && { storyMeadow: true }),
-      ...(firstCreek && { firstStoryCreek: true, speciesById: new Map([...withTools.speciesById].map(([id, s]) =>
+      ...((firstCreek || place === 'story_fishing') && { firstStoryCreek: firstCreek, speciesById: new Map([...withTools.speciesById].map(([id, s]) =>
         [id, FIRST_CREEK_DESCRIPTIONS[id] ? { ...s, functional_description: FIRST_CREEK_DESCRIPTIONS[id] } : s])) }) }
     : withTools;
   return storyBoard && campaign.steps.filter(s => s.place === place).reduce((b, s) => {
@@ -96,7 +112,9 @@ export const effectsOf = (campaign: Campaign, option: string): Effect[] =>
   campaign.steps.flatMap(({ place, events = [] }) => events.filter(e => e.if === option || e.unless === option).map(e => ({ place, event: e.event, spares: e.unless === option })));
 
 /** Opens the patch of the next mission: a new one, or the one that was left, with what happened there since */
-export function beginStep(campaign: Campaign, save: CampaignSave, data: Data, level: Level = 'usual'): CampaignSave | null {
+export function beginStep(campaign: Campaign, save: CampaignSave, data: Data, level: Level = 'usual', selected?: string): CampaignSave | null {
+  if (selected && canChoose(campaign, save.done, save.games)) save = { ...save, pondFirst: selected === 'story_fishing' };
+  if (selected && stepOf(campaign, save)?.place !== selected) return null;
   if (campaign.story && !validStoryProgress(campaign, save)) return null;
   const step = stepOf(campaign, save);
   if (!step) return null;

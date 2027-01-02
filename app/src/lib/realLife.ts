@@ -10,7 +10,7 @@ export const realTopic = (id: LessonId) => `/real?topic=${id}`;
 export const TOPICS: { title: string; ids: LessonId[] }[] = [
   { title: 'How nature holds together', ids: ['foodweb', 'keystone', 'neighbors', 'patches'] },
   { title: 'What goes wrong', ids: ['deer', 'invasive', 'pest', 'runaway', 'blight', 'flood', 'drought', 'dry_year', 'dam_break', 'poor_settlement', 'runoff'] },
-  { title: 'What people do about it', ids: ['volunteers', 'boxes', 'light', 'meadow', 'pond', 'dam', 'open_stream', 'corridor'] },
+  { title: 'What people do about it', ids: ['volunteers', 'boxes', 'light', 'meadow', 'pond', 'fishing', 'dam', 'open_stream', 'corridor'] },
 ];
 
 /** The topics that a species is a part of, from the traits that the data gives it */

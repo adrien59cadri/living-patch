@@ -1,4 +1,5 @@
 /** What each move costs now, and whether it can be made. */
+import { pondCosts } from './fishing';
 import { hasMoreNearby } from './arrivals';
 import { campaignBlock, isActionId } from './campaignWork';
 import type { Board, Cost, GameState, Move } from './board';
@@ -105,6 +106,9 @@ export function priceOf(board: Board, state: GameState, move: Move): number | nu
   if (isActionId(move.type) && campaignBlock(board, state, move.type)) return null;
   if (!board.grazer && (herdAction(move.type) || (move.type === 'event' && ['hunters', 'deer_came'].includes(move.id)))) return null;
   switch (move.type) {
+    case 'runoff_cut': return state.fishing && !state.fishing.reduced ? pondCosts.runoff_cut : null;
+    case 'skim': return state.fishing?.algae ? pondCosts.skim : null;
+    case 'landing': return state.fishing && !state.fishing.access && state.long?.chapter === 2 ? pondCosts.landing : null;
     case 'shell': case 'stock': case 'survey': return settlementPrice(state.settlement, move.type);
     case 'add': return state.row.includes(move.id) && canLive(board, state, move.id)
       && (!board.dryCreek || !DRY_BANK_TREES.includes(move.id) || state.dryCreek?.slots.some(slot => slot && !slot.tree))

@@ -175,6 +175,9 @@ export function noteOn(board: Board, before: GameState, after: GameState, move: 
     case 'drain': return 'The lower outlet takes effect at the end of the turn';
     case 'dam': return isWet(before) ? `The dam holds for ${DAM_HOLDS} more turns` : `The ground gets wet. Plants of dry ground have less room, and life of wet ground feels at home`;
     case 'pond': return after.store ? 'The hollow will fill when water comes in' : `Pond life feels at home now${board.pondLife!.length > 0 ? `, and ${board.pondLife!.length} new species are among your cards` : ''}`;
+    case 'runoff_cut': return 'Less fertilizer enters the pond';
+    case 'skim': return 'Algae cleared from the surface';
+    case 'landing': return 'An open casting spot beside the plants';
     case 'crew': return 'They pull out one invasive plant a turn, once it has been here for a turn';
     case 'deer_fence': return 'Deer can\'t reach any of your plants from now on';
     case 'nursery': return `Each turn it plants out ${NURSERY_GROWS} of your scarcest plant, or of one you choose`;
@@ -247,6 +250,9 @@ export function titleOf(board: Board, move: Move, before: GameState): string {
     case 'drain': return 'Let some water out';
     case 'dam': return isWet(before) ? 'Mended the dam' : 'Dammed the creek';
     case 'pond': return 'Dug a pond';
+    case 'runoff_cut': return 'Reduced fertilizer runoff';
+    case 'skim': return 'Skimmed algae';
+    case 'landing': return 'Opened a fishing spot';
     case 'crew': return 'Trained volunteers to pull weeds';
     case 'deer_fence': return 'Fenced the whole patch';
     case 'nursery': return 'Started a plant nursery';

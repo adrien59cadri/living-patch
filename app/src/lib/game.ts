@@ -6,6 +6,7 @@
  * The numbers were tuned by simulation: someone who only adds species does much worse than someone
  * who also looks after the land.
  */
+import { pondEnd } from './fishing';
 import type { Store } from './waterBudget';
 import type { Setback } from './setbacks';
 import type { EventId } from '../../../pack-tools/lib/campaign-events';
@@ -48,6 +49,7 @@ const MOST_WOODY = 2;
 export function startGame(board: Board): GameState {
   const empty: GameState = {
     turn: 0,
+    ...(board.fishingPond && { fishing: { reduced: false, algae: 4, access: false, streak: 0 } }),
     ...(board.settlement && { settlement: initialSettlement() }),
     ...(board.isLong && !board.dryCreek && { store: initialStore(profiles[board.setting.id], board.startWater) }),
     ...(board.startWater !== undefined && { water: board.startWater }),
@@ -297,6 +299,9 @@ function playMove(board: Board, state: GameState, move: Move): GameState {
       next.isProtected = true;
       if (state.long && isLasting(board)) next.long = { ...state.long, protected: [...(state.long.protected ?? []), setbackOf(board, state).setback.id] };
       break;
+    case 'runoff_cut': next.fishing = { ...state.fishing!, reduced: true }; break;
+    case 'skim': next.fishing = { ...state.fishing!, algae: Math.max(0, state.fishing!.algae - 2) }; break;
+    case 'landing': next.fishing = { ...state.fishing!, access: true }; break;
     case 'crew': next.long = { ...state.long!, hasCrew: true }; break;
     case 'deer_fence': next.long = { ...state.long!, hasDeerFence: true }; break;
     case 'share': next.long = { ...state.long!, isShared: true }; break;
@@ -576,6 +581,7 @@ function longTurn(board: Board, before: GameState, after: GameState, removedInva
   }
   if ((next.woody ?? 0) >= THICKET) long.lastThicket = next.turn;
   if (next.light !== undefined && next.light < DAPPLED) long.lastShade = next.turn;
+  if (next.fishing) next.fishing = pondEnd(board, next);
   if (next.meadow && long.chapter === 2) {
     next.meadow = { ...next.meadow, streak: refugeHeld(board, next) ? next.meadow.streak + 1 : 0 };
   }

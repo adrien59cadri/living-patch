@@ -18,6 +18,7 @@ export const stores = {
 } satisfies Record<Board['setting']['id'], string>;
 
 export function waterName(board: Board, level: number) {
+  if (board.fishingPond) return 'Inlet';
   return profiles[board.setting.id].basin ? WATER[Math.min(level, POND)].name : stores[board.setting.id];
 }
 

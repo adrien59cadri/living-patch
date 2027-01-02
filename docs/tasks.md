@@ -49,18 +49,20 @@ Three agents share this list, each under its own name. Say yours, and never writ
 
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
+| 204 | [Pull weeds before volunteers arrive](#204-pull-weeds-before-volunteers-arrive) | Rules | Medium | 1 | Open |
+| 202 | [The campaign map shows how places connect](#202-the-campaign-map-shows-how-places-connect) | App | Medium | 1 | Open |
+| 203 | [A field guide in themed sections](#203-a-field-guide-in-themed-sections) | App, text | Large | 1 | Open |
+| 205 | [Plan level 2, the coast](#205-plan-level-2-the-coast) | Research, design | Large | 2 | Open |
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | Open |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
-| 195 | [Build the campaign fishing pond](#195-build-the-campaign-fishing-pond) | Data, game | Large | 1 | Open |
 | 196 | [Connect the meadow and the fishing pond](#196-connect-the-meadow-and-the-fishing-pond) | Script, then game | Large | 1 | Later |
-| 197 | [Balance the expanded first level](#197-balance-the-expanded-first-level) | Script, then numbers | Medium | 1 | After 195 |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Waits for the player |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
 | 62 | [Smaller screens](#62-smaller-screens) | Repo | Small | 2 | Open |
 | 183 | [Build soil for the worn field](#183-build-soil-for-the-worn-field) | Rules, app | Medium | 3 | Stopped: the soil trial (task 182) found no setting |
 | 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 3 | Open |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | 3 | Later |
-| 123 | [A rule for pollution](#123-a-rule-for-pollution) | Design | Small | 3 | After 98 and 122 |
+| 123 | [A rule for pollution](#123-a-rule-for-pollution) | Design | Small | 3 | Open |
 | 67 | [Bird facts from Cornell's guide](#67-bird-facts-from-cornells-guide) | Script, skill | Medium | 3 | Needs Cornell's terms |
 | 148 | [A scenario that grows a wood](#148-a-scenario-that-grows-a-wood) | Game | Medium | 3 | Later |
 | 149 | [The wood scenario on screen, then switch it on](#149-the-wood-scenario-on-screen-then-switch-it-on) | Game | Medium | 3 | After 148 |
@@ -521,20 +523,55 @@ From the player: technology is earned in the campaign. What it has not unlocked 
 
 **Done when** tests cover a new game with nothing, something and everything unlocked, older games play back the same (`npm run parity`), and the design and How to play say it.
 
-## 195. Build the campaign fishing pond
-
-After task 193, build the sourced upstream fishing pond and its beats: a source of water and food for animals, crayfish and fish among them, which the player is not told is the smart first choice. It depends on nothing in another patch. Preserve open water and fishing access; it is not the beaver pond and must not introduce or mention beavers. Do not promise a fish ladder or unverified passage.
-
-**Done when** the patch can be played through on a phone, its evidence and gaps are stated, and replay and parity preserve non-campaign games.
-
 ## 196. Connect the meadow and the fishing pond
 
 **Later** (player): a tie between patches needs ranges for animals, meant for level 3 and not designed. When it is taken up, trial the land corridor on paired deals before adding a rule. Compare suitable animal arrivals, losses, effort and timing, including a destination lacking habitat or food; distinguish animal movement from supplies. Keep any fish passage separate and species- and direction-specific.
 
 **Done when** the trial supports a choice, its limits are documented, and any implemented connection has tests for undo, saved starting help and older-game replay.
 
-## 197. Balance the expanded first level
+## 202. The campaign map shows how places connect
 
-After both new patches, measure all four patches and the new tools on paired deals at all three difficulties. Include both orders of play, locked and unlocked routes, losses, beat timing and unused effort. Set targets before changing numbers; do not touch Skirmish here.
+**Decided by the player** (January 2027, on a marked-up screenshot): keep the landscape drawing, and make it show how the places connect by water.
 
-**Done when** the measured results and outliers are in the simulation audit, the chosen settings meet the agreed targets, and old saves replay unchanged.
+- The creek (①) and the dry creek (②) sit **on** the course of the creek, upstream then downstream. A card may not hide the water that links them.
+- The dry creek holds a thin trickle before it is restored, not bare sand.
+- The fishing pond (④) is joined to the creek by a small affluent or ditch.
+- The meadow (③) stays off the water.
+
+The landscape drawing becomes the only one: remove the chooser and the other drawings. The trail drawing does not work and goes with them.
+
+The landscape itself shows how places connect: by water, by a walking trail or by a wildlife corridor. Draw only connections that exist, and draw each kind differently, so that a later level can add trails and corridors.
+
+**Done when** `StoryMap` shows the above with each place locked, open and done, on a Pixel 10 screen and a laptop, its tests pass, and the pull request has a picture of both.
+
+## 203. A field guide in themed sections
+
+**Decided by the player** (January 2027): how to do things, such as holding a creek bank, is explained in a field guide, not on cards or goals. The guide has sections by theme, like the handbook in Terra Nil, with a much plainer design. Do not copy that game's art, title or text.
+
+- One field guide, reached from Learn, with a list of themes. Start with Water, Creeks and banks, Meadows, Ponds, and Deer and invasive plants. Add a theme only when it has something to say.
+- The page at `/learn/stream-banks` becomes a topic under Creeks and banks. Keep that address working.
+- Goals name what to achieve and link to the topic. Move any how-to text off goals and cards into the guide.
+- Take facts from `docs/knowledge/` and the sheets, each with its source. Say which are game rules.
+
+**Done when** each theme reads well on a Pixel 10 screen and a laptop, every goal with a how-to links to its topic, sources pass `check:online`, and the pull request has pictures.
+
+## 204. Pull weeds before volunteers arrive
+
+**Reported by the player** (January 2027): the first level cannot be started fairly. Let them come gives 2 effort a turn, a patch starts with 5 and volunteers cost 6, and pulling a weed waits for volunteers. The invasive plants take the trees before the player can act.
+
+**Decided by the player:** a weed can always be pulled by hand, for effort, without volunteers. Effort is the only limit.
+
+- Remove the volunteer requirement from pulling weeds in every campaign patch. Other work keeps its requirements, and training volunteers still needs them.
+- New rules number. Campaign saves may be discarded; other saves play back the same.
+- Update [the story campaign](story-campaign.md#what-people-can-do), How to play, and the goal help that says to invite volunteers first.
+- Re-run the first level's balance trial, both upstream orders, and report the opening turns.
+
+**Done when** a new game can pull a weed on turn 1, tests cover it, the balance report is in the pull request and `npm run parity` passes.
+
+## 205. Plan level 2, the coast
+
+The player's design is in the [walk notes](notes/2026-12-30-walk.md#level-2-the-coast): a harbor with an oyster reef and polluted water, tidal pools, a beach and the river above them, with the reef protecting river and coast from flooding. Use the notes' technology-tree additions.
+
+Write a plan, build nothing: the patches and their order, each one's problem, goals, species, actions and unlocks, how they connect, which places and pollution research (task 98) already apply, what is unsourced, and what the game cannot do yet. List the open questions for the player, including those at the end of the notes.
+
+**Done when** the plan is in `docs/story-campaign.md`, facts have sources, and the player can answer its questions.

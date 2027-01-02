@@ -145,7 +145,7 @@ function runReal(board: Board, way: Way) {
     place: deck!.id, mode: 'wild', seed: board.seed, rules: board.rules, campaignId: campaign!.id,
     campaignKnownAtStart: board.campaignKnownAtStart, moves,
   }) : undefined;
-  return { won, opened, firstTrees, firstBeavers, maxWater, maxWaterLife, maxQuiet, mowed, planted, fenced,
+  return { ...(process.env.ROUTE === '1' && { moves }), won, opened, firstTrees, firstBeavers, maxWater, maxWaterLife, maxQuiet, mowed, planted, fenced,
     loss: state.lost.length, herd: state.herd, endWater: state.water, endBuilders: damBuilders(board, state), endCover: state.cover,
     completed, firstVolunteer, beforeVolunteers, unusedEffort, actions, code };
 }
