@@ -52,7 +52,6 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 207 | [Reduce the herd before volunteers arrive](#207-reduce-the-herd-before-volunteers-arrive) | Rules | Small | 1 | Open |
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | Waits for the player |
 | 196 | [Connect the meadow and the fishing pond](#196-connect-the-meadow-and-the-fishing-pond) | Script, then game | Large | 1 | Later |
-| 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | Open |
 | 183 | [Build soil for the worn field](#183-build-soil-for-the-worn-field) | Rules, app | Medium | 3 | Stopped: the soil trial (task 182) found no setting |
 | 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 3 | Open |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | 3 | Later |
@@ -251,19 +250,6 @@ So few species stand out, and they are the right ones. Only about a third of the
 **Then build** the one that the player picks, in the web and the Land view. The cards stay as they are, and the mark uses their words. Points and pillars keep their rules. If the mark counts something else than a pillar does, make the difference clear or propose one meaning for both. A change of points needs a new rules number and the player's yes.
 
 **Done when** the pictures are in the pull request with a recommendation, and the player has chosen. Building is a second pull request.
-
-## 73. A page for credits
-
-**Goal.** From the player: data and photos under an open license need a credit somewhere in the app, and under a photo when we show it. The rules are in [licenses](licenses.md).
-
-**Build**
-- One page, "Credits", linked from Settings and from Learn more. For each dataset: name, authors, what we took from it, version, license with a link, and whether we changed it
-- It reads one list, kept with the pack tools. `npm run check` fails when a dataset is used without an entry or with a license that we do not accept
-- Photos: author, license and a link to the photo's page wherever a photo is shown large: the species page and the details in a game. Small round photos on the map and in the web need none beside them, as a tap opens the details
-- Sites we only cite stay where they are, next to each link between species
-- Works without internet, at 360 px, and with a screen reader
-
-**Done when** each dataset in use is on the page, and each large photo shows its author and license or is on the list of those that need a person.
 
 ## 75. Build the Mountain brook
 

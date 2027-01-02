@@ -156,6 +156,12 @@ authors. Incomplete credits, unknown licenses and GFDL-only images are listed fo
 `fix-broken-images` remains separate: it tests existing URLs and only proposes a replacement after a confirmed
 404 or 410, whereas finding photos and checking credits are different operations.
 
+### Data and photo credits
+
+For imported data, list the dataset IDs in `datasets` at the top of `taxa.json` or `interactions.json`, or under a pack's `metadata`. Add each source once in [credits.ts](lib/credits.ts). Record its authors, version, source URL, what we took and what we changed. Check the [license rules](../docs/licenses.md) before adding a license link to the accepted list. The validator checks these declarations. It cannot detect the origin of pasted facts.
+
+The Credits page uses the same list offline. The PhyloPic entries use image IDs as versioned source links. We checked the [image API](https://api.phylopic.org/) on 2 January 2027 and used its attribution where present, otherwise the contributor. Other shapes are local drawings. The tests check every imported shape and every catalog photo. Keep evidence links on individual facts. Files used only to suggest research leads are outside the app.
+
 See [photo coverage and licensing](../docs/licenses.md#our-photos-today) for the January 2027 count.
 
 `npm run build` runs the same validation and stops if anything is wrong. The app never sees bad data. It also

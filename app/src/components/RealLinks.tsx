@@ -16,6 +16,7 @@ export function RealLinks({ species, decks }: { species: Species; decks: Deck[] 
       <h2 className="font-semibold text-stone-900">🌍 Learn more</h2>
       <ul>
         {topicsOf(species, decks).map(id => <li key={id}><Link to={realTopic(id)} className={row}>{LESSONS[id].title}</Link></li>)}
+        <li><Link to="/credits" className={row}>Credits</Link></li>
       </ul>
       {places.length > 0 && <section aria-label="In the game" className="mt-3">
         <h3 className="font-semibold">In the game</h3>

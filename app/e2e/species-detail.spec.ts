@@ -109,8 +109,8 @@ test.describe('Image credit line', () => {
   test('shows photo credit with author under the hero image', async ({ page }) => {
     await page.goto(MONARCH_URL);
     await page.waitForLoadState('networkidle');
-    // Author text is rendered as plain text in the credit line
-    await expect(page.getByText(/Photo:.*Inzilbeth/)).toBeVisible();
+    await expect(page.getByRole('link', { name: /Inzilbeth on Wikimedia Commons/ })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'CC BY-SA 4.0' })).toHaveAttribute('href', 'https://creativecommons.org/licenses/by-sa/4.0');
   });
 
   test('Wikimedia Commons link in credit line points to correct page', async ({ page }) => {
