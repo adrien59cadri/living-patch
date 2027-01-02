@@ -52,7 +52,6 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | Open |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
 | 196 | [Connect the meadow and the fishing pond](#196-connect-the-meadow-and-the-fishing-pond) | Script, then game | Large | 1 | Later |
-| 197 | [Balance the expanded first level](#197-balance-the-expanded-first-level) | Script, then numbers | Medium | 1 | Open |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Waits for the player |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
 | 62 | [Smaller screens](#62-smaller-screens) | Repo | Small | 2 | Open |
@@ -536,9 +535,3 @@ From the player: technology is earned in the campaign. What it has not unlocked 
 **Later** (player): a tie between patches needs ranges for animals, meant for level 3 and not designed. When it is taken up, trial the land corridor on paired deals before adding a rule. Compare suitable animal arrivals, losses, effort and timing, including a destination lacking habitat or food; distinguish animal movement from supplies. Keep any fish passage separate and species- and direction-specific.
 
 **Done when** the trial supports a choice, its limits are documented, and any implemented connection has tests for undo, saved starting help and older-game replay.
-
-## 197. Balance the expanded first level
-
-After both new patches, measure all four patches and the new tools on paired deals at all three difficulties. Include both orders of play, locked and unlocked routes, losses, beat timing and unused effort. Set targets before changing numbers; do not touch Skirmish here.
-
-**Done when** the measured results and outliers are in the simulation audit, the chosen settings meet the agreed targets, and old saves replay unchanged.

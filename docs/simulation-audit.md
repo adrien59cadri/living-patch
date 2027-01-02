@@ -591,3 +591,83 @@ An exploratory manual policy that started at turn two and spent on other work wi
 ### Expanded level targets (197)
 
 Before tuning, use the 48 paired indices from the creek audits at Gentle, Usual and Hard. Keep 120 and 80 turns respectively for the creeks and allow 60 each upstream. Retain the rules-37 Usual benchmark of 46/48 careful completions per patch, also aim for 46 on Gentle and at least 40 on Hard. Require at least 40 complete four-patch routes on Gentle and Usual, 32 on Hard, in either order. No early entry, no order-dependent deals or required imports. Manual rotation must work without paid mowing. A locked runoff source must prevent a lasting recovery. Record beat times, losses and unused effort even when a run fails. These are engineering targets for bots, not measured player preferences.
+
+### First level in both orders (195 and 197)
+
+Run `SAMPLES=1 npx tsx app/sim/audit/expandedLevel.ts` for a smoke test and omit the override for 48 pairs per difficulty. Base pack only, rules 38, game at d886e87, with the audit and guidance in this change. Targets were set at b126a06. The full run took 309.6 seconds while other checks were running. No missing pairs. These are bot trials, not player ratings.
+
+Use indices 1–48 for `story001`…`story048`, `dry1`…`dry48`, `w1`…`w48` and `pond1`…`pond48`. Difficulty changes pressure. Replay the attentive creek and basic dry-creek moves. Before each creek the audit rejects early attempts to open both upstream patches. After both creeks, open each route with its saved techniques, pair the seeds and verify that the starting species and deck still match the standalone games. The phone tests also play every beat in both orders through the interface.
+
+#### All nine beats
+
+Every row includes 48 independent patch trials, including patches that failed to open in the route trial. Beat turns are upper medians among runs reaching that beat, measured from patch start. Losses count repeated losses too. Unused effort is the mean sum of the effort left before each End, not the final wallet. Both means include runs stopped at the turn limit.
+
+| Difficulty | Patch and policy | Finished | Beat turns | Mean losses | Mean unused effort |
+|---|---|---:|---|---:|---:|
+| Gentle | Creek | 48 | 14 / 22 | 5.06 | 79.98 |
+| Gentle | Dry creek | 48 | 13 / 21 / 43 | 2.1 | 672.54 |
+| Gentle | Meadow, manual only | 48 | 11 / 19 | 5.71 | 77.58 |
+| Gentle | Manual plus yearly hunt | 48 | 11 / 22 | 5.21 | 101.94 |
+| Gentle | Manual plus hunt and crew | 48 | 11 / 32 | 6.08 | 243.98 |
+| Gentle | Meadow, automatic | 48 | 11 / 19 | 5.88 | 54.77 |
+| Gentle | Automatic plus yearly hunt | 48 | 11 / 22 | 5.25 | 66.81 |
+| Gentle | Automatic plus hunt and crew | 48 | 11 / 27 | 5.6 | 117.5 |
+| Gentle | Pond, including skimming | 48 | 11 / 17 | 5.15 | 73.17 |
+| Gentle | Pond, no skimming | 48 | 12 / 18 | 5.73 | 67.27 |
+| Usual | Creek | 48 | 14 / 23 | 5.33 | 73.17 |
+| Usual | Dry creek | 46 | 14 / 23 / 43 (46 reached) | 2.31 | 719.5 |
+| Usual | Meadow, manual only | 48 | 11 / 25 | 6.21 | 99.5 |
+| Usual | Manual plus yearly hunt | 48 | 11 / 23 | 5.35 | 108.67 |
+| Usual | Manual plus hunt and crew | 48 | 11 / 32 | 5.48 | 245.27 |
+| Usual | Meadow, automatic | 48 | 11 / 23 | 5 | 54.23 |
+| Usual | Automatic plus yearly hunt | 48 | 11 / 23 | 5.23 | 68.13 |
+| Usual | Automatic plus hunt and crew | 48 | 11 / 27 | 5.23 | 118.69 |
+| Usual | Pond, including skimming | 48 | 13 / 20 | 8.56 | 74.06 |
+| Usual | Pond, no skimming | 48 | 15 / 20 | 8.25 | 67.25 |
+| Hard | Creek | 48 | 16 / 26 | 9.19 | 73.85 |
+| Hard | Dry creek | 48 | 16 / 25 / 45 | 2.19 | 511.77 |
+| Hard | Meadow, manual only | 4 | 11 / 23 (4 reached) | 5.67 | 277.44 |
+| Hard | Manual plus yearly hunt | 37 | 11 / 26 (37 reached) | 5.69 | 168.48 |
+| Hard | Manual plus hunt and crew | 48 | 11 / 32 | 5.48 | 251.75 |
+| Hard | Meadow, automatic | 48 | 11 / 27 | 6.06 | 63.85 |
+| Hard | Automatic plus yearly hunt | 48 | 11 / 24 | 5.44 | 68.56 |
+| Hard | Automatic plus hunt and crew | 48 | 11 / 27 | 5.46 | 118.42 |
+| Hard | Pond, including skimming | 48 | 13 / 21 | 7.98 | 75.73 |
+| Hard | Pond, no skimming | 48 | 15 / 21 | 8.67 | 68.73 |
+
+#### Routes and locks
+
+Both routes use the same pond care with skimming. Automatic rotation uses individual culls and weed pulls. The manual route saves for the yearly hunt and trained weed crew. For each route the denominator is 48, including blocked starts. Time, losses and unused effort below are mean totals across all four patches for completed routes only. The longest completed route gives its deal index.
+
+| Difficulty | Mowing | First upstream | Finished | Turns | Losses | Unused effort | Longest (index) |
+|---|---|---|---:|---:|---:|---:|---|
+| Gentle | Automatic | Meadow | 48 | 107.62 | 20.40 | 876.33 | 137 (36) |
+| Gentle | Automatic | Pond | 48 | 107.62 | 20.40 | 876.33 | 137 (36) |
+| Gentle | Manual | Meadow | 48 | 116.12 | 20.42 | 1035.71 | 144 (36) |
+| Gentle | Manual | Pond | 48 | 116.12 | 20.42 | 1035.71 | 144 (36) |
+| Usual | Automatic | Meadow | 46 | 112.61 | 21.54 | 802.54 | 132 (39) |
+| Usual | Automatic | Pond | 46 | 112.61 | 21.54 | 802.54 | 132 (39) |
+| Usual | Manual | Meadow | 46 | 118.11 | 23.11 | 965.28 | 136 (39) |
+| Usual | Manual | Pond | 46 | 118.11 | 23.11 | 965.28 | 136 (39) |
+| Hard | Automatic | Meadow | 48 | 120.00 | 24.73 | 720.44 | 144 (11) |
+| Hard | Automatic | Pond | 48 | 120.00 | 24.73 | 720.44 | 144 (11) |
+| Hard | Manual | Meadow | 48 | 122.04 | 25.44 | 877.90 | 152 (11) |
+| Hard | Manual | Pond | 48 | 122.04 | 25.44 | 877.90 | 152 (11) |
+
+#### Pond controls
+
+Each cell gives finishes out of 48, mean losses and mean unused effort. Source-only and skim-only players invite volunteers and do the named job without planting. Buffer-only uses care without source control or skimming. The access control does everything in the no-skimming strategy except open the casting spot. These are incomplete strategies, not estimates of treatment effects. Accumulated unused effort grows quickly when a bot stops spending.
+
+| Difficulty | Source only | Planted edge only | Skim only | Access locked |
+|---|---|---|---|---|
+| Gentle | 0 / 5.94 / 5960.63 | 0 / 9.69 / 3939.54 | 0 / 5.94 / 3065.29 | 0 / 12.63 / 2353.83 |
+| Usual | 0 / 4.94 / 5948.38 | 0 / 15.04 / 3692.81 | 0 / 4.94 / 3059.67 | 0 / 18.4 / 2133.83 |
+| Hard | 0 / 4.9 / 5948.38 | 0 / 14.71 / 3410.17 | 0 / 4.9 / 3059.67 | 0 / 18.33 / 2109.69 |
+
+#### Decision and outliers
+
+Keep the prices and timings. The careful routes passed every predeclared threshold. In all 142 indices reaching the choice, reversing the order gave identical per-patch completion turns, actions used by type, losses and unused effort for each mowing policy. The pond needs no other patch's species. Crossing, dispersal and carrying water or food to other patches were outside this trial.
+
+- Usual missed on `long-dry13~dry_thicket` and `long-dry30~dry_thicket`. They reached beat two on turns 27 and 69, lost four kinds each and missed beat three by the turn-80 cutoff. Their cumulative unused effort was 3,265 and 3,443. A timeout does not establish that the deal is unwinnable. Hard taking longer on the creeks but finishing more deals shows why difficulty cannot be ranked by finishes alone.
+- Hard manual mowing with one-off care reached the first beat 48 times but finished only four. On `long-hard-w1~lawn` the bot kept rotating, culling and pulling weeds without planting a card. The yearly hunt alone improved the sample to 37 finishes. Adding crew training reached 48, with w1 finishing on turn 32 versus turn 30 with automatic rotation alone. This motivated the hint about saving effort for help. The support policies were tried after observing the failures, so this is a retest on the same deals.
+- Skimming is optional. On Usual it brought the first pond beat forward two median turns but left the finish median unchanged. In `long-pond35~bloom` it delayed completion by eight turns, the largest paired delay. The largest loss increase was five on Gentle pond47 and Hard pond7. Spending changes the following moves too. In all 144 no-access games the first beat was reachable but the pond stayed unfinished. Reducing the source alone, keeping only a buffer or skimming repeatedly did not replace the combined treatment.
