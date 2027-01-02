@@ -12,7 +12,7 @@ Use it to check a scenario before building it. Checked December 2026.
 - [Animal behavior](behaviors.md) checks all eleven uses of the four behavior flags against field evidence.
 - [Research notes](research-notes.md) say what was looked up about winter food and more, and what was set aside.
 - [Keeping cats close to home](cats.md) separates observed prey, voluntary changes and bird recovery.
-- [Pollution](pollution.md) lists ways to stop, catch and clean up trash, with graded research on effects on life and gaps in interception evidence.
+- [Pollution](pollution.md) compares graded evidence and gaps for litter interception and effects on life.
 - [Restoration work](restoration-work.md) compares sourced volunteer and funded work, survey limits, costs and permissions.
 - [Mussel river](mussel-river.md) tests whether fish passage and clearer water could sustain a new generation of mussels in the lower Schuylkill.
 - [Fish passage](fish-passage.md) separates barriers, directions, species and evidence before proposing a connection.

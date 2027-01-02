@@ -62,8 +62,7 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 183 | [Build soil for the worn field](#183-build-soil-for-the-worn-field) | Rules, app | Medium | 3 | Stopped: the soil trial (task 182) found no setting |
 | 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 3 | Open |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | 3 | Later |
-| 98 | [Pollution, from the street to the sea](#98-pollution-from-the-street-to-the-sea) | Research, design | Medium | 3 | Open |
-| 123 | [A rule for pollution](#123-a-rule-for-pollution) | Design | Small | 3 | After 98 and 122 |
+| 123 | [A rule for pollution](#123-a-rule-for-pollution) | Design | Small | 3 | Open |
 | 67 | [Bird facts from Cornell's guide](#67-bird-facts-from-cornells-guide) | Script, skill | Medium | 3 | Needs Cornell's terms |
 | 148 | [A scenario that grows a wood](#148-a-scenario-that-grows-a-wood) | Game | Medium | 3 | Later |
 | 149 | [The wood scenario on screen, then switch it on](#149-the-wood-scenario-on-screen-then-switch-it-on) | Game | Medium | 3 | After 148 |
@@ -397,18 +396,6 @@ As [task 94](tasks-done.md), on the same page: otter, lynx, golden eagle, black 
 Start with [Climate-ADAPT](https://climate-adapt.eea.europa.eu/en/metadata/case-studies/adaptive-restoration-of-the-former-saltworks-in-camargue-southern-france) and the [French Biodiversity Agency](https://www.ofb.gouv.fr/sites/default/files/2024-04/14_RESTAURATION_OF_THE_LAGOONS_AND_MARSHES_OF_CAMARGUE_SALTWORKS_OFB_ENG.pdf). Find what came back and how fast, what flamingos did, and what was lost when the sea came in. It is already on the map of France as an idea: add its state there.
 
 **Done when** the [sheet](maps.md#place-sheet) says whether the place asks a question that no other place asks.
-
-## 98. Pollution, from the street to the sea
-
-**Goal.** From the player, for a late stage of the campaign: trash and dirty water, and the many ways to fight them. Start from the [first notes](knowledge/pollution.md). **Research only.** What pollution does is [task 122](tasks-done.md), the rule [task 123](#123-a-rule-for-pollution).
-
-**Find**
-- **How to stop and catch litter**: an independent study for each tool: how much it catches, what it costs each year, and which animals it harms. So far most numbers come from the operators
-- Whether bins, fences along the bank and screens in street drains keep litter out of a river
-
-**Start at home**: the mouth of the Pennypack, where an old dump leaked trash until its bank was made firm ([K168](knowledge/sources.md)).
-
-**Done when** the notes have K numbers and grades.
 
 ## 123. A rule for pollution
 
