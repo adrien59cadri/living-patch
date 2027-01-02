@@ -64,7 +64,7 @@ export const ACTIONS: Record<ActionId, Action> = {
   landing: { branch: 'banks', icon: '🎣', name: 'Open fishing spot', does: 'Keep one short stretch accessible beside the planted edge.', cost: pondCosts.landing, from: 2, needs: CAMPAIGN_NEEDS.landing, isDone: s => !!s.fishing?.access },
   crew: { branch: 'weeds', icon: '🎓', name: 'Train volunteers to pull weeds', does: 'They pull out one invasive plant a turn, for free, once it has been here for a turn. It adds no effort.', cost: CREW_COST, from: 2, needs: CAMPAIGN_NEEDS.crew, isDone: s => !!s.long?.hasCrew },
   nursery: { branch: 'plants', icon: '🪴', name: 'Set up a plant nursery', does: `Plants out ${NURSERY_GROWS} a turn of your scarcest plant, or of one you pick.`, cost: NURSERY_COST, from: 3, isDone: s => !!s.long?.hasNursery },
-  cull: { branch: 'deer', icon: '🦌', name: 'Reduce the herd', does: `Takes ${CULL_SIZE} deer, once. The others go on breeding.`, cost: CULL_COST, needs: CAMPAIGN_NEEDS.cull },
+  cull: { branch: 'deer', icon: '🦌', name: 'Reduce the herd', does: `Takes ${CULL_SIZE} deer, once. The others go on breeding.`, cost: CULL_COST },
   fence: { branch: 'deer', icon: '🥅', name: 'Fence a plant', does: 'Deer can’t reach that plant any more.', cost: FENCE_COST, how: 'Tap a plant that deer eat' },
   wall: { branch: 'deer', icon: '🪵', name: 'Stack brush into a wall', does: `Keeps deer out for ${WALL_TURNS} turns.`, cost: WALL_COST },
   hunt: { branch: 'deer', icon: '🎯', name: 'Yearly hunt', does: `Takes deer every turn until ${HUNT_KEEPS} are left.`, cost: HUNT_COST, from: board => (board.animalsCome ? undefined : 2), needs: CAMPAIGN_NEEDS.hunt, isDone: s => s.isHunted },

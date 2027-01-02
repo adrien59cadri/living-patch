@@ -1,13 +1,12 @@
 import type { CampaignWork } from '../../../pack-tools/lib/vocabulary';
 import type { ActionId } from './actions';
 import type { Board, GameState, Move } from './board';
-import { HAND_WEEDING_RULES } from './rules';
+import { HAND_WEEDING_RULES, HERD_EFFORT_RULES } from './rules';
 
 export const CAMPAIGN_NEEDS = {
   runoff_cut: ['volunteer'],
   skim: ['volunteer'],
   landing: ['volunteer'],
-  cull: ['volunteer'],
   mow_part: ['volunteer'],
   mow_plan: ['volunteer', 'mow_part'],
   crew: ['volunteer', 'pull'],
@@ -40,6 +39,7 @@ export function campaignBlock(board: Board, state: GameState, id: ActionId): str
   if (!offered) return tools.absent.find(tool => tool.id === id)?.reason ?? 'Not offered in this patch';
   if (board.dryCreek && offered === 'cull' && state.culls > 0) return 'Only one hunt is permitted here';
   if (offered === 'mow_plan' && (state.meadow?.cuts ?? 0) < 3) return 'Finish one rotation here first';
+  if (offered === 'cull' && (board.rules ?? 0) < HERD_EFFORT_RULES && !state.volunteers) return 'Invite volunteers first';
   if (offered === 'pull' && (board.rules ?? 0) < HAND_WEEDING_RULES && !state.volunteers) return 'Invite volunteers first';
   const missing = needs[offered]?.find(need => need === 'volunteer' ? state.volunteers === 0 : !state.campaignKnown?.includes(need));
   if (missing === 'volunteer') return 'Invite volunteers first';

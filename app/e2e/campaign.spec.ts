@@ -598,6 +598,7 @@ for (const firstUpstream of ['pond', 'meadow']) test('a player can complete all 
   const firstBoard = campaignBoard(campaign, 'story_creek', { seed, moves: [], rules: LONG_RULES }, { ...data, decks: data.storyDecks })!;
   const random = seededRandom(seed);
   let first = timelineOf(firstBoard, [])!;
+  if (firstUpstream === 'pond') first = makeMove(firstBoard, first, { type: 'cull' })!;
   let firstBeat = false;
   while (stateAt(first).turn < 120) {
     for (let n = 0; n < 100; n++) {
@@ -693,6 +694,16 @@ for (const firstUpstream of ['pond', 'meadow']) test('a player can complete all 
   }
   await page.getByRole('button', { name: 'Begin An empty bank' }).click();
   await checkFirstCreekWaterHelp();
+  const reduce = page.getByRole('button', { name: /^Reduce herd for 3/ });
+  await expect(reduce).toBeEnabled();
+  if (firstUpstream === 'pond') {
+    for (const height of [740, 640]) {
+      await page.setViewportSize({ width: 360, height });
+      await reduce.evaluate(el => el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }));
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+      if (process.env.HERD_PICTURES) await page.screenshot({ path: '../docs/screenshots/task-207-herd-360x' + height + '.png' });
+    }
+  }
   await playLine(firstBoard, first, 'story_creek');
   await page.getByRole('region', { name: 'End of the mission' }).getByRole('button', { name: 'Back to the map' }).click();
   await page.getByRole('button', { name: 'Begin The thicket' }).click();

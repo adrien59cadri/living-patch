@@ -671,3 +671,18 @@ Keep the prices and timings. The careful routes passed every predeclared thresho
 - Usual missed on `long-dry13~dry_thicket` and `long-dry30~dry_thicket`. They reached beat two on turns 27 and 69, lost four kinds each and missed beat three by the turn-80 cutoff. Their cumulative unused effort was 3,265 and 3,443. A timeout does not establish that the deal is unwinnable. Hard taking longer on the creeks but finishing more deals shows why difficulty cannot be ranked by finishes alone.
 - Hard manual mowing with one-off care reached the first beat 48 times but finished only four. On `long-hard-w1~lawn` the bot kept rotating, culling and pulling weeds without planting a card. The yearly hunt alone improved the sample to 37 finishes. Adding crew training reached 48, with w1 finishing on turn 32 versus turn 30 with automatic rotation alone. This motivated the hint about saving effort for help. The support policies were tried after observing the failures, so this is a retest on the same deals.
 - Skimming is optional. On Usual it brought the first pond beat forward two median turns but left the finish median unchanged. In `long-pond35~bloom` it delayed completion by eight turns, the largest paired delay. The largest loss increase was five on Gentle pond47 and Hard pond7. Spending changes the following moves too. In all 144 no-access games the first beat was reachable but the pond stayed unfinished. Reducing the source alone, keeping only a buffer or skimming repeatedly did not replace the combined treatment.
+
+### Herd reduction on turn one (207)
+
+Rules 41, base pack, same seeds, policies and measures as [the first level in both orders](#first-level-in-both-orders-195-and-197). Run `npx tsx app/sim/audit/expandedLevel.ts`, then repeat with `CULL_START=1`. Start each with `SAMPLES=1` to check the route. The full trials took 333 and 329 seconds, with 48 paired deals per difficulty and no missing runs. The regular player saves for help when the first invitation is too expensive. The second player first spends 3 of 5 effort reducing the opening herd from six to four, then follows the same policy.
+
+| Difficulty | Opening | Creek wins | Median turns to beats 1 / 2 | Mean losses | Mean unused effort | Full routes out of 48, either order |
+|---|---|---:|---|---:|---:|---:|
+| Gentle | Save | 48 | 14 / 22 | 5.06 | 79.98 | 48 |
+| Gentle | Reduce | 48 | 14 / 25 | 7.21 | 62.58 | 48 |
+| Usual | Save | 48 | 14 / 23 | 5.33 | 73.17 | 46 |
+| Usual | Reduce | 48 | 14 / 23 | 5.71 | 62.90 | 46 |
+| Hard | Save | 48 | 16 / 26 | 9.19 | 73.85 | 48 |
+| Hard | Reduce | 48 | 15 / 25 | 8.98 | 62.98 | 48 |
+
+Early reduction gives a real choice. It delayed the median Gentle finish by three turns, tied on Usual and saved one turn on Hard. Both openings cleared the route targets with paid mowing or supported manual mowing. Dry creek deals 13 and 30 still stopped both Usual routes. All other patch summaries matched across openings, including the existing difficulty of manual mowing alone on Hard (4 of 48). No other prices or goals changed.

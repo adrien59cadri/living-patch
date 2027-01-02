@@ -28,7 +28,7 @@ Use the [simulation guide](simulation.md) to follow a turn, inspect a loss or re
 
 The first world patch sets the difficulty until the world restarts. Restarting a patch, a map or the whole world has a different scope. Keep achievements separate so a player can start over without losing their record. Settings has its own reset for achievements.
 
-For the story campaign, each patch offers its own work. Pull weeds by hand from the first turn for effort alone. Invite volunteers to hunt or mow. Training a crew needs volunteers and a previous pull. Hunt once before arranging a yearly hunt. A technique used in one patch is known in a later new patch, but volunteers must be invited locally. Each patch saves its starting knowledge for replay.
+For the story campaign, each patch offers its own work. From turn one, you can spend effort to pull weeds or reduce the herd without volunteers. The dry creek allows only one hunt. Invite volunteers to mow, train a crew after pulling a weed or arrange a yearly hunt after reducing the herd. A technique used in one patch is known in a later new patch, but volunteers must be invited locally. Each patch saves its starting knowledge for replay.
 
 **Skirmish tools (rules 40).** New Long and Practice patches copy the tools learned by doing work in the current story campaign. An unused tool points to the patch where it can be learned. Undoing or restarting campaign work affects future deals only. A tool still needs the right habitat, effort and chapter. Work outside the campaign, including digging a pond or building a nursery, keeps its usual requirements. The daily puzzle, guided game, Archive and prior saves keep their existing choices.
 
