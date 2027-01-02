@@ -4,11 +4,20 @@ import { readFileSync } from 'node:fs';
 import { buildIndexes } from '../src/data';
 import type { LoadedPack } from '../src/data';
 import { longGameIn } from '../src/lib/decks';
+import { couldCome } from '../src/lib/ahead';
 import { play, startGame } from '../src/lib/game';
-import { isOver } from '../src/lib/ground';
+import { isOver, nameOf } from '../src/lib/ground';
 import { seededRandom } from '../src/lib/random';
+import { formIcon, formLabel } from '../src/lib/labels';
+import { FORMS } from '../../pack-tools/lib/vocabulary';
 import { choose, end } from '../sim/audit/bot';
 import type { Move } from '../src/lib/board';
+
+const blockExternalImages = (page: import('@playwright/test').Page) => page.route('**/*', route => {
+  const request = route.request();
+  return request.resourceType() === 'image' && !['localhost', '127.0.0.1'].includes(new URL(request.url()).hostname)
+    ? route.fulfill({ contentType: 'image/png', body: 'unavailable' }) : route.continue();
+});
 
 test.describe('for someone new', () => {
   test('the first game teaches the rules by playing, then opens the real one', async ({ page }) => {
@@ -36,12 +45,12 @@ test.describe('for someone new', () => {
     await expect(page.getByRole('region', { name: 'Guided game' })).toContainText('A fence lasts all game');
   });
 
-  test('the menu waits until the first game is over', async ({ page }) => {
+  test('the menu offers the campaign and Skirmish to someone new', async ({ page }) => {
     await page.goto('/#/play');
-    await expect(page.getByRole('heading', { name: 'Your first patch' })).toBeVisible();
-    await page.getByRole('button', { name: 'Skip' }).click();
-    await page.getByRole('navigation', { name: 'Where you are' }).getByRole('link', { name: 'Play' }).click();
+    await expect(page.getByRole('region', { name: 'Campaign' })).toBeVisible();
     await expect(page.getByRole('region', { name: 'Skirmish' })).toBeVisible();
+    await page.getByRole('link', { name: /Today's patch/ }).click();
+    await expect(page.getByRole('region', { name: 'Guided game' })).toContainText('Skirmish: your first patch');
   });
 
   test('it can be skipped, and opened again from the rules', async ({ page }) => {
@@ -61,7 +70,9 @@ test.beforeEach(({ page }) => page.addInitScript(() => localStorage.setItem('liv
 
 test('a daily save that cannot replay is kept until restart is confirmed', async ({ page }) => {
   const key = 'living-patch-game-progress-v14';
+  await blockExternalImages(page);
   await page.goto('/#/play/today');
+  await expect(page.getByRole('button', { name: /^Wait:/ })).toHaveCount(0);
   await page.getByRole('button', { name: 'End turn' }).click();
   await page.reload();
   await expect(page.getByText('Turn 2 of 16')).toBeVisible();
@@ -145,6 +156,33 @@ for (const [mode, path, slot] of [
     await page.getByRole('button', { name: 'Keep a copy and start over' }).click();
     await expect(page.getByRole('button', { name: 'End turn' })).toBeVisible();
     expect(await page.evaluate(key => localStorage.getItem(`${key}-recovery-1`), key)).toBe(original);
+  });
+
+  test(`${mode} resumes a rules 24 game after an additional turn`, async ({ page }) => {
+    await page.route('**/*', route => {
+      const request = route.request();
+      if (request.resourceType() === 'image' && !['localhost', '127.0.0.1'].includes(new URL(request.url()).hostname)) {
+        return route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg"/>' });
+      }
+      return route.continue();
+    });
+    const key = 'living-patch-game-long-v1';
+    await page.goto('/#/');
+    const original = await page.evaluate(({ key, slot }) => {
+      localStorage.setItem('living-patch-game-world-v1', JSON.stringify({ freshStart: true }));
+      const saved = JSON.stringify({ [slot]: { game: { seed: 'long-recovery', rules: 24, moves: [{ type: 'end' }] } } });
+      localStorage.setItem(key, saved);
+      return saved;
+    }, { key, slot });
+    await page.goto(path);
+    await expect(page.getByRole('button', { name: 'Undo' })).toBeVisible();
+    expect(await page.evaluate(key => localStorage.getItem(key), key)).toBe(original);
+    await page.getByRole('button', { name: 'End turn' }).click();
+    const saved = await page.evaluate(key => localStorage.getItem(key), key);
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Undo' })).toBeVisible();
+    expect(await page.evaluate(key => localStorage.getItem(key), key)).toBe(saved);
+    expect(JSON.parse(saved!)[slot].game).toMatchObject({ rules: 24, seed: 'long-recovery', moves: [{ type: 'end' }, { type: 'end' }] });
   });
 }
 
@@ -241,6 +279,10 @@ test('several things can be done in a turn, and each says what it did', async ({
 
 test('the land can be looked after', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2027-03-01T12:00:00'));
+  // An ordinary patch already opened before the goal rotation started.
+  await page.addInitScript(() => localStorage.setItem('living-patch-game-progress-v14', JSON.stringify({
+    day: '2027-03-01', seed: '2027-03-01', moves: { '2027-03-01': [] },
+  })));
   await page.goto('/#/play/today');
   const land = page.getByRole('region', { name: 'Look after the land' });
   await expect(land.getByText('2 deer')).toBeVisible();
@@ -267,7 +309,26 @@ test('the land can be looked after', async ({ page }) => {
   await expect(page.getByText(/^Deer can't reach .* any more$/).first()).toBeVisible();
 });
 
+test('a daily goal survives a reload and fits a phone', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-01-02T12:00:00'));
+  await blockExternalImages(page);
+  await page.goto('/#/play/today');
+  const goal = page.getByText(/Daily goal · At most 2 deer/);
+  for (const height of [740, 640]) {
+    await page.setViewportSize({ width: 360, height });
+    await expect(goal).toBeVisible();
+    await goal.evaluate(el => el.scrollIntoView({ block: 'center' }));
+    await expect(goal).toBeInViewport();
+    if (process.env.GOAL_PICTURES) await page.screenshot({ path: `../docs/screenshots/task-127-goal-360x${height}.png` });
+  }
+  await page.getByRole('button', { name: 'End turn' }).click();
+  await page.reload();
+  await expect(page.getByText('Turn 2 of 16')).toBeVisible();
+  await expect(goal).toBeVisible();
+});
+
 test('the wish of the day says what to do and how it is going', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-01-01T12:00:00'));
   await page.goto('/#/play/today');
   await expect(page.getByText(/^Wish: /)).toBeVisible();
   await expect(page.getByText(/\+10 at the end/)).toBeVisible();
@@ -341,8 +402,10 @@ test('a refresh keeps the game in progress, in practice too', async ({ page }) =
 });
 
 test('a page explains the goal, the ways to play and the rules', async ({ page }) => {
+  await blockExternalImages(page);
   await page.goto('/#/play/today');
   await page.getByRole('link', { name: 'How to play' }).click();
+  await expect(page.getByRole('region', { name: 'Game modes' })).toContainText('Turns advance one at a time when you choose End turn.');
   for (const title of ['The goal', 'Ways to play', 'Slower pace', 'Bring the creek back', 'A turn', 'How the land lives', 'Trouble and answers', 'Points']) {
     await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible();
   }
@@ -350,6 +413,26 @@ test('a page explains the goal, the ways to play and the rules', async ({ page }
   await expect(page.getByRole('heading', { name: 'Points', exact: true })).toBeInViewport();
   await page.getByRole('link', { name: 'Back to your patch' }).click();
   await expect(page.getByText('Turn 1 of 16')).toBeVisible();
+});
+
+test('how to play puts the modes before optional trial details on a small screen', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto('/#/play/how');
+  const modes = page.getByRole('region', { name: 'Game modes' });
+  await expect(modes).toContainText('Play two creeks and an upstream meadow.');
+  const links = modes.getByRole('link');
+  await expect(links).toHaveText(['Campaign', 'Skirmish', 'Archive']);
+  await expect(links.nth(0)).toHaveAttribute('href', '#/play/story-map');
+  await expect(links.nth(1)).toHaveAttribute('href', '#/play');
+  await expect(links.nth(2)).toHaveAttribute('href', '#/play/world');
+  const details = page.locator('details').filter({ hasText: 'Optional: details of the campaign and the experiments' });
+  expect(await modes.evaluate((node, selector) => !!(node.compareDocumentPosition(document.querySelector(selector)!) & Node.DOCUMENT_POSITION_FOLLOWING), 'details')).toBe(true);
+  await expect(details).not.toHaveAttribute('open', '');
+  await expect(page.getByText('In the optional Valley without us trial')).toBeHidden();
+  await details.locator('summary').click();
+  await expect(page.getByText('In the optional Valley without us trial')).toBeVisible();
+  await expect(page.getByText('On the Pennsylvania map, choose Oyster reef')).toBeVisible();
+  await expect(modes.getByRole('link', { name: 'Archive' })).toBeVisible();
 });
 
 test.describe('on a phone', () => {
@@ -600,10 +683,48 @@ test('the way back to the game stays in view on the rules page', async ({ page }
 });
 
 test('what is still in the pile can be looked at from the cards', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('living-patch-game-guide', '{"done":true}'));
-  await page.goto('#/play/today');
+  const pack: LoadedPack = JSON.parse(readFileSync(new URL('../public/packs/0-base.json', import.meta.url), 'utf8'));
+  const { species, symbiosis, decks } = buildIndexes([pack]);
+  const seed = 'long-w1';
+  const board = longGameIn(decks.find(d => d.id === 'pennypack')!, species, symbiosis, seed)!;
+  const state = startGame(board);
+  const ahead = couldCome(board, state);
+  const withHelper = ahead.close.find(entry => entry.needs.some(need => need.some(id => state.row.includes(id))))!;
+  const helper = withHelper.needs.flat().find(id => state.row.includes(id))!;
+  expect(ahead.far.length).toBeGreaterThan(0);
+  await page.setViewportSize({ width: 360, height: 740 });
+  await blockExternalImages(page);
+  await page.addInitScript(({ seed, rules }) => {
+    localStorage.setItem('living-patch-game-guide', '{"done":true}');
+    localStorage.setItem('living-patch-game-place', '{"id":"pennypack"}');
+    localStorage.setItem('living-patch-game-long-v1', JSON.stringify({ pennypack: { game: { seed, rules, moves: [] } } }));
+  }, { seed, rules: board.rules });
+  await page.goto('#/play/long');
   await page.getByRole('button', { name: /What could come/ }).click();
-  await expect(page.getByRole('region', { name: 'What could come' })).toContainText('One step away');
+  const panel = page.getByRole('region', { name: 'What could come' });
+  const close = panel.getByRole('heading', { name: 'One step away' }).locator('+ ul');
+  const far = panel.getByRole('heading', { name: 'Further off' }).locator('+ ul');
+  await expect(close.getByRole('listitem')).toHaveCount(ahead.close.length);
+  await expect(far.getByRole('listitem')).toHaveCount(ahead.far.length);
+  const kinds = ahead.far.map(id => {
+    const form = board.speciesById.get(id)!.form;
+    return (FORMS as Record<string, { group: string }>)[form]?.group ?? form;
+  }).sort((a, b) => a.localeCompare(b));
+  await expect(far.getByRole('listitem')).toHaveText(kinds.map(kind => `${formIcon(kind)} ${formLabel(kind)}`));
+  await expect(panel).toContainText(`${ahead.ready} more could be added now`);
+  await expect(panel.locator('img, a')).toHaveCount(0);
+  await expect(far.getByRole('button')).toHaveCount(0);
+  for (const id of [...ahead.close.map(entry => entry.id), ...ahead.far]) {
+    await expect(panel).not.toContainText(nameOf(board, id));
+  }
+  const hint = close.getByRole('button').filter({ hasText: nameOf(board, helper) }).first();
+  await expect(hint).toContainText('add ');
+  await hint.click();
+  await expect(hint).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByText('Helps a waiting species').first()).toBeVisible();
+  await expect(page.getByText('Marked on your cards.')).toBeVisible();
+  await hint.click();
+  await expect(page.getByText('Helps a waiting species')).toHaveCount(0);
 });
 
 test('the menu shows campaign, skirmish and the archive, and keeps the way back', async ({ page }) => {
@@ -613,7 +734,7 @@ test('the menu shows campaign, skirmish and the archive, and keeps the way back'
   await page.addInitScript(() => localStorage.setItem('living-patch-preferences', '{"allPlaces":true}'));
   await page.goto('/#/play');
   await expect(page.getByRole('link', { name: /^Go on/ })).toHaveCount(0);
-  await expect(page.getByRole('region', { name: 'Campaign' })).toContainText('Coming soon');
+  await expect(page.getByRole('region', { name: 'Campaign' }).getByRole('link', { name: /^Story campaign/ })).toHaveAttribute('href', '#/play/story-map');
   const skirmish = page.getByRole('region', { name: 'Skirmish' });
   await expect(skirmish.getByRole('link', { name: /^Today's patch/ })).toHaveAttribute('href', '#/play/today');
   await expect(skirmish.getByRole('link', { name: /^Long game/ })).toHaveAttribute('href', '#/play/long');
@@ -652,5 +773,26 @@ test('skirmish and archive choices open their existing addresses on a phone', as
     await page.goto('/#/play');
     await page.getByRole('link', { name }).click();
     await expect(page).toHaveURL(path);
+  }
+});
+
+test('a flood distinguishes fresh and established plants on a phone', async ({ page }) => {
+  await blockExternalImages(page);
+  await page.addInitScript(() => {
+    localStorage.setItem('living-patch-game-guide', '{"done":true}');
+    localStorage.setItem('living-patch-game-place', '{"id":"pennypack"}');
+    localStorage.setItem('living-patch-game-long-v1', JSON.stringify({ pennypack: { game: {
+      seed: 'long-w1~flood', rules: 38, moves: [{ type: 'add', id: 'plant_goldenrod' }],
+    } } }));
+  });
+  await page.goto('#/play/long');
+  const forecast = page.getByText(/If flooded now/);
+  for (const height of [740, 640]) {
+    await page.setViewportSize({ width: 360, height });
+    await expect(forecast).toContainText(/Thinned: .*Lost: .*goldenrod/i);
+    await forecast.evaluate(el => el.scrollIntoView({ block: 'center' }));
+    await expect(forecast).toBeInViewport();
+    expect(await forecast.evaluate(el => el.scrollHeight <= el.clientHeight)).toBe(true);
+    if (process.env.FLOOD_PICTURES) await page.screenshot({ path: `../docs/screenshots/task-200-flood-360x${height}.png` });
   }
 });

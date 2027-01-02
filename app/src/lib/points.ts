@@ -117,7 +117,7 @@ export function pointLines(board: Board, before: Patch, after: Patch, why = new 
   }
 
   if (after.held && !before.held) lines.push({ points: HELD_BONUS, text: `${board.setback.name} came, and no animal had to leave` });
-  if (after.wished && !before.wished) lines.push({ points: WISH_BONUS, text: 'Your wish came true' });
+  if (after.wished && !before.wished) lines.push({ points: WISH_BONUS, text: board.dailyGoal ? 'Daily goal met' : 'Your wish came true' });
   return lines;
 }
 
@@ -167,7 +167,7 @@ export function noteOn(board: Board, before: GameState, after: GameState, move: 
     case 'girdle': return `${TREES_CUT} of your ${nameOf(board, treeToCut(board, before)!)} are dying where they stand. In ${GIRDLED_FALLS_AFTER} turns they let the light in`;
     case 'fell': return `${TREES_CUT} of your ${nameOf(board, treeToCut(board, before)!)} are down. ${LIGHT[after.light!].name} now`;
     case 'gap_plan': return 'Whenever a gap closes over, a tree next to it comes out';
-    case 'mow_plan': return 'A third is mown each year in late summer, after the nesting season';
+    case 'mow_plan': return after.meadow ? 'Volunteers rotate to the next third every two turns' : 'A third is mown each year in late summer, after the nesting season';
     case 'mend': case 'build': case 'outlet': case 'close': return 'The water moves at the end of the turn';
     case 'shell': return 'Wild young can settle on the new shell from this turn.';
     case 'stock': return 'Three young arrived by boat. The count without deliveries restarts.';
@@ -363,6 +363,7 @@ export function tipFor(board: Board, state: GameState, goal: Goal): string {
         ? `Paying to stop the setback was safe, but it gave up the ${HELD_BONUS}-point bonus.`
         : `Before the setback strikes, give every animal a second source of food. If none has to leave, you earn ${HELD_BONUS}.`;
     case 'wish':
+      if (board.dailyGoal) return `Plan for the daily goal from the start. ${wishOf(board, state)?.text}. It was worth ${WISH_BONUS} points.`;
       return `Plan for the wish from the start: ${wishOf(board, state)?.text}. It was worth ${WISH_BONUS}, and this patch could grant it.`;
     case 'threatened':
       return `Watch for threatened species. They cost 1 more effort, and earn ${THREATENED_BONUS} extra.`;

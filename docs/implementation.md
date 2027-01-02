@@ -50,7 +50,7 @@ The [audit](audit.md) calls for separating the old world map without deleting it
 
 - [App](../app/src/App.tsx) routes `/play/world` to the map and its patches to `PlayPage` in `wild` mode; `/play/map` and `/play/reef` are older entry points. [Play paths](../app/src/lib/playPaths.ts) also supply links to the map.
 - [MapPage](../app/src/pages/MapPage.tsx) reads map progress and connections. [PlayPage](../app/src/pages/PlayPage.tsx) shares daily and long-game setup with `wild`, including map openings, world difficulty, neighboring help, connections and `/wild` save slots. A saved board is reconstructed with its saved rules and help.
-- [Game](../app/src/components/game/Game.tsx) is shared with the campaign. It receives connected places and map callbacks, but also reads world connections and lessons itself and persists lessons in `wild` mode. Separate those inputs before treating the archive as a removable page; preserve the existing behavior for every mode.
+- [Game](../app/src/components/game/Game.tsx) is shared with the campaign. Pages supply its archive-world reader and, for map games, lesson persistence; the reader runs on each game render so moves and undo see current connections. Replay and the older campaign retain their existing world display, while the story campaign has no archive inputs.
 - [gameStorage](../app/src/lib/gameStorage.ts) combines retained world history with contributions from `/wild` games, and owns world resets and regional transfer alongside other saves. [Settings](../app/src/pages/SettingsPage.tsx) exposes world difficulty and map options. These paths need their own replay and storage checks before any later removal.
 
 Isolate one boundary at a time. Keep keys, place IDs, saved help, moves and rules unchanged; do not infer that shared long-game or campaign code is archive-only.
@@ -82,7 +82,9 @@ The transition to rules 24 retired older games and codes. Any older saves still 
 | Interaction added, removed or changed | Review all affected decks. Preserve previous link definitions and order for saved versions in the dealer. Add a tested versioned data path when first needed. |
 | Display or action discovery | Keep presentation separate from move legality. For example, the map tree hides buttons while `priceOf` still accepts historical moves. |
 
-Rules 31 introduce gradual meadow-plant losses and crowding. The reserved wood ladder remains above `LONG_RULES`; its longer steps must not be enabled for existing saves.
+From rules 38, an unblocked flood removes vulnerable plants added this turn or starting End with one cover. Other vulnerable plants lose half their cover at impact, rounded up, after growth and feeding. A single remaining unit at impact is lost. Flood-tolerant plants, living banks and spill thresholds work as before. Daily games and saves through rules 37 keep full removal.
+
+Rules 31 introduce gradual meadow-plant losses and crowding. Rules 32 allow exact story beat goals and track weed-free and quiet turns only on story boards. Rules 35 ensure the dry creek deals its available water-dependent species. Rules 36 stop newly arriving weeds from resetting story goal counters. Rules 37 deal the first story creek's bank mix in its opening chapter. The reserved wood ladder remains above `LONG_RULES`; its longer steps must not be enabled for existing saves.
 
 For example, if a link changes strength in version N, hide the current link for versions through N−1 and restore its earlier strength. A version bump alone cannot reconstruct old data.
 

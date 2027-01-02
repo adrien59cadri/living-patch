@@ -9,6 +9,7 @@ import { nearbyOf } from './needs';
 import { TURNS, WISH_BONUS } from './numbers';
 import { canAdd, canDo } from './prices';
 import { seededRandom } from './random';
+import { goalBoard } from './dailyGoals';
 import { totalOf, wishOf } from './score';
 
 /** Share of the best score found that earns one, two and three stars */
@@ -42,7 +43,7 @@ const MOST_ACTIONS = 5;
 export function bestGame(board: Board, from: GameState, width: number): GameState {
   type Entry = { state: GameState; worth: number };
   const best = (entries: Iterable<Entry>, count: number) => [...entries].sort((a, b) => b.worth - a.worth).slice(0, count);
-  const keyOf = (s: GameState) => [[...s.patch].sort(), s.row, s.effort, s.herd, Object.entries(s.cover), JSON.stringify(s.count), s.herdBirths, JSON.stringify(s.regrowing), s.fenced, s.wallUntil, s.isHunted, s.volunteers, s.water, s.woody, s.light, s.opensAt, s.isProtected, s.held, wishOf(board, s)?.met].join('|');
+  const keyOf = (s: GameState) => [[...s.patch].sort(), s.row, s.effort, s.herd, Object.entries(s.cover), JSON.stringify(s.count), s.herdBirths, JSON.stringify(s.regrowing), s.fenced, s.wallUntil, s.lastDailyLoss, s.isHunted, s.volunteers, s.water, s.woody, s.light, s.opensAt, s.isProtected, s.held, wishOf(board, s)?.met].join('|');
   let games = [from];
   while (!isOver(games[0])) {
     const ended = new Map<string, Entry>();
@@ -105,7 +106,10 @@ function casualScore(board: Board): number {
 export interface Found { deal: number; goal: Goal; isGood: boolean }
 type Asked = [allSpecies: Species[], allSymbiosis: Symbiosis[], rules: DeckRules, seed: string];
 
-const dealOf = ([allSpecies, allSymbiosis, rules, seed]: Asked, deal: number) => buildBoard(allSpecies, allSymbiosis, rules, deal === 0 ? seed : `${seed}/${deal}`);
+const dealOf = ([allSpecies, allSymbiosis, rules, seed]: Asked, deal: number) => {
+  const board = buildBoard(allSpecies, allSymbiosis, rules, deal === 0 ? seed : `${seed}/${deal}`);
+  return board && goalBoard(board, seed);
+};
 
 export function tryDeal(asked: Asked, deal: number): Found | null {
   const board = dealOf(asked, deal);

@@ -9,6 +9,7 @@ The data behind the app, and the tools that check it.
 - **A deck** is the species and dangers of one game, chosen from one guide.
 - A story campaign deck can name its available `campaign_tools` and explain deliberately omitted tools. Other game modes ignore this list.
 - A story campaign uses `story: true` and only decks marked `campaign_only: true`. Those decks stay out of Skirmish, the archive and ordinary place lists. Do not publish a story deck until cross-patch knowledge and its starting snapshots are implemented.
+- From rules 32 a story step may set `replace_goals: true` to use its exact goals instead of the ordinary chapter goals. `next` names a future place without making it playable.
 - **A pack** is what people download: any number of guides and decks. Packs never change each other's data.
 
 | Path | What it holds |
@@ -31,6 +32,11 @@ The data behind the app, and the tools that check it.
 
 Each region has one guide, so everyone who has it sees the same. Regions are plain names: the app does not know
 that two of them overlap, and does not need to.
+
+Regional plant records may include `soil` (dry, moist, wet), `shade` (the existing light vocabulary), and
+`root_depth` (shallow, medium, deep). Each recorded field includes its own source and exact supporting quote.
+These are broad descriptions, not measured depth thresholds or new game rules. Omit an unsupported field: missing
+means unknown, and existing game behavior remains the default. Do not copy root-depth labels between regions.
 
 ## Words
 

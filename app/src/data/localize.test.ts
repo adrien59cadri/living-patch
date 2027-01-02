@@ -67,4 +67,17 @@ describe('species texts in two languages', () => {
     expect(b.symbiosis.map(s => [s.verb, s.source, s.targets])).toEqual(a.symbiosis.map(s => [s.verb, s.source, s.targets]));
     expect(b.decks).toEqual(a.decks);
   });
+
+  it('localizes each story beat and falls back for older campaign text', () => {
+    const [en, fr] = [buildIndexes([basePack], 'en'), buildIndexes([basePack], 'fr')];
+    const english = en.storyCampaigns.find(c => c.id === 'first_stream')!;
+    const french = fr.storyCampaigns.find(c => c.id === 'first_stream')!;
+    expect(french.steps.map(s => s.id)).toEqual(english.steps.map(s => s.id));
+    for (let i = 0; i < 5; i++) {
+      expect(french.steps[i].name).not.toBe(english.steps[i].name);
+      expect(french.steps[i].before).not.toBe(english.steps[i].before);
+      expect(french.steps[i].after).not.toBe(english.steps[i].after);
+    }
+    expect(fr.campaigns[0].steps[0].before).toBe(en.campaigns[0].steps[0].before);
+  });
 });

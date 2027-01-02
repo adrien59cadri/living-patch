@@ -7,10 +7,9 @@ import { canDo, priceOf } from '../../lib/prices';
 import { chainSteps, totalOf } from '../../lib/score';
 import type { Board, GameState, Goal, Move } from '../../lib/board';
 import { Link } from 'react-router-dom';
-import { builtLadders, corridorOf, madeCorridors, openedStreams, playedPlaces, readLearned, saveLearned } from '../../lib/gameStorage';
 import type { Mode } from '../../lib/gameStorage';
-import { waitFrom } from '../../lib/campaign';
 import { learnedIn } from '../../lib/tree';
+import type { LearnId } from '../../lib/tree';
 import { ALL_FIRSTS } from '../../lib/recordStore';
 import type { FirstId } from '../../lib/recordStore';
 import type { Deck } from '../../types';
@@ -32,6 +31,7 @@ import { Valley } from './Valley';
 import { outlook } from '../../lib/waterView';
 import { WaterBox } from './WaterBox';
 import { Land } from './Land';
+import type { World } from './Land';
 import { Result } from './Result';
 import { ScoreBar } from './ScoreBar';
 import type { Gain } from './ScoreBar';
@@ -58,7 +58,7 @@ function effectOf(board: Board, before: GameState, move: Move, after: GameState,
   const came = move.type === 'end' ? after.patch.filter(id => !before.patch.includes(id)) : [];
   const fresh = move.type === 'add' && after.patch.includes(move.id) ? move.id : came[0] ?? null;
   const step = fresh ? chainSteps(board, after.patch).get(fresh)! : 0;
-  const label = after.wished || (after.long && after.long.wishes > before.long!.wishes) ? 'Your wish came true!'
+  const label = after.wished && board.dailyGoal ? 'Daily goal met!' : after.wished || (after.long && after.long.wishes > before.long!.wishes) ? 'Your wish came true!'
     : after.held && !before.held ? 'Your patch held!'
     : came.length > 1 ? `${came.length} species came!`
     : came.length === 1 ? `${nameOf(board, came[0])} came!`
@@ -68,7 +68,6 @@ function effectOf(board: Board, before: GameState, move: Move, after: GameState,
 
 /** What a campaign changes in a long game */
 interface MissionProps {
-  story?: boolean;
   /** The moves the mission began with, which can't be undone */
   from: number;
   /** The mission is over, though the game could go on */
@@ -77,16 +76,16 @@ interface MissionProps {
   end: (state: GameState) => ReactNode;
 }
 
-interface Props { replay?: Timeline; initialLine?: Timeline; region?: string; board: Board; goal: Goal | null; shelf: Shelf; place: string; mode: Mode; connected?: Deck[]; mission?: MissionProps; /** What this patch opens on the map */ opens?: (state: GameState) => ReactNode; /** Where the map is, and what this patch could give next door */ mapOf?: (state: GameState) => ComponentProps<typeof ChapterEnd>['map'] }
+interface Props { replay?: Timeline; initialLine?: Timeline; region?: string; board: Board; goal: Goal | null; shelf: Shelf; place: string; mode: Mode; connected?: Deck[]; mission?: MissionProps; world?: () => World; saveLearned?: (region: string, learned: LearnId[]) => void; /** What this patch opens on the map */ opens?: (state: GameState) => ReactNode; /** Where the map is, and what this patch could give next door */ mapOf?: (state: GameState) => ComponentProps<typeof ChapterEnd>['map'] }
 
-function useLearned(board: Board, state: GameState, watching: { from: number; playing: boolean } | null, region: string | undefined, mode: Mode, replay: Timeline | undefined) {
+function useLearned(board: Board, state: GameState, watching: { from: number; playing: boolean } | null, region: string | undefined, mode: Mode, replay: Timeline | undefined, saveLearned: Props['saveLearned']) {
   // What was learned here stays learned for the whole map. Not while watching, as that is the past
   useEffect(() => {
-    if (!replay && !watching && region && mode === 'wild') saveLearned(region, learnedIn(board, state));
-  }, [board, state, watching, region, mode, replay]);
+    if (!replay && !watching && region && mode === 'wild' && saveLearned) saveLearned(region, learnedIn(board, state));
+  }, [board, state, watching, region, mode, replay, saveLearned]);
 }
 
-function useGame({ replay, initialLine, region, board, shelf, place, mode }: Props) {
+function useGame({ replay, initialLine, region, board, shelf, place, mode, saveLearned }: Props) {
   const [line, setLine] = useState<Timeline>(() => {
     const restored = replay ?? initialLine ?? timelineOf(board, shelf.read());
     if (!restored) throw new Error('Cannot open a game whose saved moves do not replay.');
@@ -133,7 +132,7 @@ function useGame({ replay, initialLine, region, board, shelf, place, mode }: Pro
   const total = totalOf(board, state);
   const shown = selected && state.patch.includes(selected) ? selected : null;
 
-  useLearned(board, state, watching, region, mode, replay);
+  useLearned(board, state, watching, region, mode, replay, saveLearned);
 
   // Once play starts, give the space above the score to the web
   const started = last !== null;
@@ -150,9 +149,9 @@ function useGame({ replay, initialLine, region, board, shelf, place, mode }: Pro
   }, [lostNow]);
 
   /** Shows another place in the game. A step forward animates, whether it is played or watched */
-  const show = (next: Timeline, isStep = next.at === line.at + 1) => {
+  const show = (next: Timeline) => {
     setLine(next);
-    setLast(isStep ? effectOf(board, next.states[next.at - 1], next.moves[next.at - 1], stateAt(next), next.at) : { fresh: null, gain: { points: 0, label: null, key: -1 } });
+    setLast(next.at === line.at + 1 ? effectOf(board, next.states[next.at - 1], next.moves[next.at - 1], stateAt(next), next.at) : { fresh: null, gain: { points: 0, label: null, key: -1 } });
     setSelected(null);
     setPicked(null);
     setUndone(next.at < line.at && !watching);
@@ -165,14 +164,6 @@ function useGame({ replay, initialLine, region, board, shelf, place, mode }: Pro
     shelf.save(movesTo(next));
     setBest(shelf.saveBest(stateAt(next)));
     setFirsts(shelf.earn?.(stateAt(next)) ?? []);
-  };
-
-  /** Several turns at once, up to the one in which something happened. Only that one is shown */
-  const wait = () => {
-    const next = waitFrom(board, line);
-    show(next, true);
-    shelf.save(movesTo(next));
-    setBest(shelf.saveBest(stateAt(next)));
   };
 
   /** Undo, redo, and playing on from a turn seen in the replay */
@@ -202,7 +193,7 @@ function useGame({ replay, initialLine, region, board, shelf, place, mode }: Pro
   return {
     line, moves, records, details, short, latest, picked, pick, litMarks, earned, view, setView, web, top, over,
     water, total, shown, watching, setWatching, speed, setSpeed, last, firsts, setSelected, reading, setReading,
-    started, move, wait, settle, watch, restart, show, best, undone, state,
+    started, move, settle, watch, restart, show, best, undone, state,
   };
 }
 
@@ -229,11 +220,11 @@ function MoveControls({ line, latest, undone, picked, pick, watching, settle, wa
 
 /** Without a goal it is a long game, which has no stars and no end. */
 export function Game(props: Props) {
-  const { replay, region, board, goal, place, connected = [], mission, opens, mapOf } = props;
+  const { replay, board, goal, connected = [], mission, opens, mapOf, world } = props;
   const {
     line, moves, records, details, short, latest, picked, pick, litMarks, earned, view, setView, web, top, over,
     water, total, shown, watching, setWatching, speed, setSpeed, last, firsts, setSelected, reading, setReading,
-    started, move, wait, settle, watch, restart, show, best, undone, state,
+    started, move, settle, watch, restart, show, best, undone, state,
   } = useGame(props);
   const isFresh = line.moves.length === 0;
   const taken = takenHelp(board);
@@ -244,6 +235,7 @@ export function Game(props: Props) {
       {isFresh && special}
       {isFresh && taken && <HelpNote help={taken} nameOf={id => nameOf(board, id)} title="Your patches next door help" most={4} />}
       <ScoreBar water={water} board={board} state={state} goal={goal} total={total} best={best} gain={last?.gain ?? null} />
+      {!over && board.campaignTools && <ChapterGoals board={board} state={state} />}
       {over && mission?.isDone(state) && !watching && mission.end(state)}
       {over && state.long && !mission?.isDone(state) && !watching && <ChapterEnd board={board} state={state} justFinished={last !== null} onGoOn={() => move({ type: 'goOn' })} connected={connected.map(d => d.name)} map={mapOf?.(state)} />}
       {firsts.length > 0 && (
@@ -256,13 +248,13 @@ export function Game(props: Props) {
         web.current?.scrollIntoView();
       }} />
       <MoveControls line={line} latest={latest} undone={undone} picked={picked} pick={pick} watching={watching} settle={settle} watch={watch} from={mission?.from ?? 0} />
-      {!over && <ChapterGoals board={board} state={state} />}
+      {!over && !board.campaignTools && <ChapterGoals board={board} state={state} />}
       {opens?.(state)}
       <WishLine board={board} state={state} onRead={setReading} onSwap={over || watching ? undefined : () => move({ type: 'wish' })} />
       <Growing board={board} state={state} onRead={setReading} />
       <Nearby board={board} state={state} onRead={setReading} />
       <Settling board={board} state={state} before={latest && line.moves[line.at - 1]?.type === 'end' ? line.states[line.at - 1] : undefined} onRead={setReading} />
-      {!over && <fieldset disabled={!!watching} className="min-w-0"><Valley board={board} state={state} onMove={move} /><Land water={water} board={board} state={state} onMove={move} isConnected={connected.length > 0} world={mission?.story ? undefined : { opened: openedStreams(), ladders: builtLadders(), joined: connected.filter(d => madeCorridors().includes(corridorOf(place, d.id))).map(d => d.id), played: playedPlaces(), learned: region ? readLearned(region) : [] }} /></fieldset>}
+      {!over && <fieldset disabled={!!watching} className="min-w-0"><Valley board={board} state={state} onMove={move} /><Land water={water} board={board} state={state} onMove={move} isConnected={connected.length > 0} world={world?.()} /></fieldset>}
       {over && water && <WaterBox board={board} state={state} water={water} onMove={move} />}
       <div ref={web} className="scroll-mt-28">
         {view === 'web'
@@ -310,7 +302,6 @@ export function Game(props: Props) {
             onAdd={id => move({ type: 'add', id })}
             onSwap={() => move({ type: 'swap' })}
             onEnd={() => move({ type: 'end' })}
-            onWait={mission && wait}
             planAhead
           />
         )}
@@ -350,7 +341,7 @@ function SelectedDetails({ board, state, shown, connected, over, watching, onRea
   board: Board; state: GameState; shown: string | null; connected: Deck[]; over: boolean; watching: boolean;
   onRead: (id: string) => void; onMove: (move: Move) => void;
 }) {
-  if (!shown) return <p className="text-sm text-stone-600">Tap a species to see its links{!over && !watching && ', or to fence a plant'}.</p>;
+  if (!shown) return <p className="text-sm text-stone-600">Tap a species to see its links{!over && !watching && (!board.campaignTools || board.campaignTools.available.some(tool => tool === 'fence')) && ', or to fence a plant'}.</p>;
   return (
     <div aria-live="polite" className="rounded-lg bg-stone-100 p-3 text-sm text-stone-800">
       <p className="mb-1 flex items-baseline justify-between gap-3">

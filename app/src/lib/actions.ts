@@ -5,7 +5,7 @@ import { profiles } from './waterBudget';
 import { workPrices } from './pondWeather';
 import { isLasting } from './ground';
 import { CULL_SIZE, HUNT_KEEPS } from './herd';
-import { BOX_COST, CORRIDOR_COST, CREW_COST, CULL_COST, DAM_COST, DEER_FENCE_COST, FELL_COST, LADDER_COST, FENCE_COST, GAP_PLAN_COST, GIRDLE_COST, HOLES_HOLD, HUNT_COST, LASTING_COST, MOST_SEEDS, MOST_VOLUNTEERS, MOW_COST, MOW_PART_COST, MOW_PLAN_COST, NURSERY_COST, NURSERY_GROWS, OPEN_COST, PROTECT_COST, SEED_COST, SHARE_COST, THRIVING_AT, VOLUNTEER_COST, DAM_HOLDS, WALL_COST, WALL_TURNS, DRAIN_COST, CHAPTER_POND_COST, pullCost } from './numbers';
+import { BOX_COST, CORRIDOR_COST, CREW_COST, CULL_COST, DAM_COST, DEER_FENCE_COST, FELL_COST, LADDER_COST, FENCE_COST, GAP_PLAN_COST, GIRDLE_COST, HOLES_HOLD, HUNT_COST, LASTING_COST, MOST_SEEDS, MOST_VOLUNTEERS, MOW_COST, MOW_PART_COST, MOW_PLAN_COST, STORY_MOW_PLAN_COST, NURSERY_COST, NURSERY_GROWS, OPEN_COST, PROTECT_COST, SEED_COST, SHARE_COST, THRIVING_AT, VOLUNTEER_COST, DAM_HOLDS, WALL_COST, WALL_TURNS, DRAIN_COST, CHAPTER_POND_COST, pullCost } from './numbers';
 import { herdAction, priceOf } from './prices';
 import { setbackOf } from './trouble';
 import { GIRDLED_FALLS_AFTER } from './land';
@@ -83,9 +83,9 @@ export const ACTIONS: Record<ActionId, Action> = {
     cost: DAM_COST, from: 2,
   },
   drain: { branch: 'water', icon: '💧', name: 'Let some water out', does: 'Lower the outlet by one step until closed.', cost: DRAIN_COST },
-  mow_part: { branch: 'openLand', icon: '🌾', name: 'Mow a third', does: 'Move one step toward open meadow. Shrubs can grow back.', cost: MOW_PART_COST, needs: CAMPAIGN_NEEDS.mow_part },
+  mow_part: { branch: 'openLand', icon: '🌾', name: 'Mow a third', does: board => board.storyMeadow ? 'Cut the next third in rotation. Leave tall grass for wildlife.' : board.dryCreek ? 'Open one third for a bank tree. It closes after four turns if left unplanted.' : 'Move one step toward open meadow. Shrubs can grow back.', cost: MOW_PART_COST, needs: CAMPAIGN_NEEDS.mow_part },
   mow: { branch: 'openLand', icon: '🚜', name: 'Mow all of it', does: 'Opens the whole field again, but insects and what nests in the grass lose half.', cost: MOW_COST },
-  mow_plan: { branch: 'openLand', icon: '📅', name: 'A third each year', does: 'The field stays open from now on.', cost: MOW_PLAN_COST, from: 2, isDone: s => !!s.long?.hasMowing },
+  mow_plan: { branch: 'openLand', icon: '📅', name: board => board.storyMeadow ? 'Automatic mowing' : 'A third each year', does: board => board.storyMeadow ? 'Volunteers cut the next third every two turns.' : 'The field stays open from now on.', cost: board => board.storyMeadow ? STORY_MOW_PLAN_COST : MOW_PLAN_COST, from: 2, isDone: s => !!s.long?.hasMowing },
   girdle: { branch: 'openLand', icon: '🪾', name: 'Kill a tree, leave it standing', does: `Lets light in after ${GIRDLED_FALLS_AFTER} turns, and the dead wood has holes for birds.`, cost: GIRDLE_COST },
   fell: { branch: 'openLand', icon: '🪓', name: 'Cut down a tree', does: 'Lets light in at once.', cost: FELL_COST },
   gap_plan: { branch: 'openLand', icon: '🌤️', name: 'Keep the gaps open', does: 'A tree comes out whenever a gap closes.', cost: GAP_PLAN_COST, from: 2, isDone: s => !!s.long?.keepsGaps },

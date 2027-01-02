@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import { buildIndexes } from '../../data';
+import { campaignBoard } from '../../lib/campaign';
 import { basePack, francePack, coastPack } from '../../test/realData';
 import { longGameIn, wildGameIn } from '../../lib/decks';
 import { play, startGame } from '../../lib/game';
@@ -16,6 +17,21 @@ import { WaterGraph } from './WaterGraph';
 const data = buildIndexes([basePack, francePack, coastPack]);
 const { decks, species, symbiosis } = data;
 const end = { type: 'end' } as const;
+
+it('describes the first-creek bank as its plant groups grow and disappear', () => {
+  const campaign = data.storyCampaigns.find(c => c.id === 'first_stream')!;
+  const board = campaignBoard(campaign, 'story_creek', {
+    seed: 'long-story001~empty_bank', moves: [], rules: 37,
+  }, { ...data, decks: data.storyDecks })!;
+  const state = startGame(board);
+  const { rerender } = render(<WaterBox board={board} state={state} onMove={vi.fn()} />);
+  expect(screen.getByText(/Bank roots: 0 of 3.*partly bare/)).toBeVisible();
+  const planted = { ...state, patch: [...state.patch, 'plant_soft-rush', 'plant_buttonbush', 'plant_black-willow'] };
+  rerender(<WaterBox board={board} state={planted} onMove={vi.fn()} />);
+  expect(screen.getByText(/Bank roots: 3 of 3.*mix of roots/)).toBeVisible();
+  rerender(<WaterBox board={board} state={{ ...planted, patch: planted.patch.filter(id => id !== 'plant_soft-rush') }} onMove={vi.fn()} />);
+  expect(screen.getByText(/Bank roots: 2 of 3.*partly bare/)).toBeVisible();
+});
 
 it('uses the same weather, water and limit as play and graphs on every land in both modes', () => {
   for (const deal of [longGameIn, wildGameIn]) {
@@ -46,6 +62,7 @@ it('opens on dry woods, names the plant before loss and lets the player collapse
   const board = result.board!;
   const move = vi.fn();
   render(<WaterBox board={board} state={state} onMove={move} />);
+  expect(screen.getByRole('button', { name: 'Learn more: Beavers and dams' })).toBeVisible();
   const warning = screen.getByText(/At risk on turn 16 · Common Duckweed/);
   expect(warning).toBeVisible();
   expect(screen.getByText(/Soil empty at the end/)).toBeVisible();

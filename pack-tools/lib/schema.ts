@@ -19,7 +19,7 @@ import { z } from 'zod';
 import { EVENT_IDS } from './campaign-events.js';
 import { INTERACTION_VERB_KEYS } from './interactions.js';
 import {
-  ANIMAL_PARTS, BEHAVIORS, CAMPAIGN_WORK, DIETS, EARLY_STAGES, FORMS, FORM_GROUPS, HABITATS, KEYSTONE_TYPES, LANDS, LAND_CHANGES, LAND_TYPES, LIGHTS, PLANT_PARTS, REGIONS, ROLES, SEASONS, SETBACK_IDS, OPENERS, WAYS, WOOD_KINDS, keysOf, replacements,
+  ANIMAL_PARTS, BEHAVIORS, CAMPAIGN_WORK, DIETS, EARLY_STAGES, FORMS, FORM_GROUPS, HABITATS, KEYSTONE_TYPES, LANDS, LAND_CHANGES, LAND_TYPES, LIGHTS, PLANT_PARTS, REGIONS, ROOT_DEPTHS, ROLES, SEASONS, SETBACK_IDS, SOIL_MOISTURE, OPENERS, WAYS, WOOD_KINDS, keysOf, replacements,
   type Language,
 } from './vocabulary.js';
 
@@ -114,6 +114,8 @@ export const EvidenceSchema = z
   })
   .strict();
 
+const PlantFactEvidenceSchema = EvidenceSchema.extend({ quote: z.string().min(1) }).strict();
+
 // ── Taxon ────────────────────────────────────────────────────────────────────
 
 export const TaxonSchema = z
@@ -191,6 +193,9 @@ export const GuideSpeciesSchema = z
      * From the National Wetland Plant List for this region, as shown on USDA PLANTS. Left out when not rated.
      */
     wetland_rating: z.enum(['OBL', 'FACW', 'FAC', 'FACU', 'UPL']).optional(),
+    soil: z.object({ values: listOf(word(SOIL_MOISTURE)), evidence: PlantFactEvidenceSchema }).strict().optional(),
+    shade: z.object({ values: listOf(word(keysOf(LIGHTS))), evidence: PlantFactEvidenceSchema }).strict().optional(),
+    root_depth: z.object({ value: word(ROOT_DEPTHS), evidence: PlantFactEvidenceSchema }).strict().optional(),
   })
   .strict();
 
@@ -436,23 +441,27 @@ export const LineSchema = z
 export const CampaignStepSchema = z
   .object({
     id: z.string().regex(/^[a-z]+(_[a-z]+)*$/),
-    season: z.string().min(1),
-    name: z.string().min(1),
+    season: TextSchema,
+    name: TextSchema,
     icon: z.string().min(1),
     /** A deck, and on the first visit one of its starts */
     place: z.string().min(1),
     start: z.string().min(1).optional(),
     /** The chapter of the long game that it plays. On each visit the next one */
     chapter: z.number().int().positive(),
-    /** Goals besides those of the chapter, or in place of its own of the same kind. The app asks for less where fewer are dealt */
+    /** Story beats may replace the chapter's ordinary goals instead of adding to them. */
+    replace_goals: z.literal(true).optional(),
+    /** Goals besides those of the chapter, or in place of matching kinds, unless replace_goals is set. */
     goals: z.array(z.discriminatedUnion('kind', [
-      z.object({ kind: z.enum(['animals', 'backup', 'thriving', 'pillars', 'top_hunters', 'water_life']), count: z.number().int().positive() }).strict(),
-      z.object({ kind: z.enum(['clear', 'calm']), turns: z.number().int().positive() }).strict(),
+      z.object({ kind: z.enum(['animals', 'backup', 'thriving', 'pillars', 'top_hunters', 'water_life', 'bank_kinds']), count: z.number().int().positive() }).strict(),
+      z.object({ kind: z.enum(['clear', 'calm', 'weed_free']), turns: z.number().int().positive() }).strict(),
+      z.object({ kind: z.literal('quiet'), turns: z.number().int().positive(), animals: z.number().int().positive(), most: z.number().int().nonnegative() }).strict(),
+      z.object({ kind: z.enum(['dry_open', 'dry_trees', 'dry_pond', 'rotation', 'refuge']) }).strict(),
       z.object({ kind: z.literal('few_deer'), most: z.number().int().positive() }).strict(),
       z.object({ kind: z.enum(['storm', 'bank', 'looked_after']) }).strict(),
     ])).optional(),
-    before: z.string().min(1),
-    after: z.string().min(1),
+    before: TextSchema,
+    after: TextSchema,
     /** What happened there since, if (or unless) that was chosen before, or is how an earlier mission ended */
     events: z.array(z.object({ event: z.enum(EVENT_IDS), if: z.string().optional(), unless: z.string().optional(), about: z.string().min(1), source: z.string().url().optional() }).strict()).optional(),
     /** One decision for the whole valley, before the next mission */
@@ -462,7 +471,7 @@ export const CampaignStepSchema = z
 
 /** A story of missions in several places, played in order */
 export const CampaignSchema = z
-  .object({ id: z.string().regex(PACK_ID_PATTERN), story: z.literal(true).optional(), name: z.string().min(1), about: z.string().min(1), steps: z.array(CampaignStepSchema).min(1), end: z.string().min(1) })
+  .object({ id: z.string().regex(PACK_ID_PATTERN), story: z.literal(true).optional(), name: z.string().min(1), about: z.string().min(1), steps: z.array(CampaignStepSchema).min(1), next: z.string().min(1).optional(), end: z.string().min(1) })
   .strict();
 
 /** A place that is not a game yet: being made, or only an idea. `about` says what the player would do there */

@@ -1,4 +1,6 @@
+import { closure, meadowLife, thirds } from '../../lib/storyMeadow';
 import { fieldJob, SETBACKS } from '../../lib/setbacks';
+import { dryTrees, floodedBankTree } from '../../lib/dryCreek';
 import { settlementJobs } from '../../lib/settlement';
 import { LandProfile } from './HabitatSteps';
 import { workPreview } from '../../lib/habitatSteps';
@@ -9,7 +11,7 @@ import { profiles } from '../../lib/waterBudget';
 import { MEADOW, POND, WATER } from '../../lib/water';
 import { GAPS, GIRDLED_FALLS_AFTER, GROWN, LIGHT, THICKET, VOLES_HOLD } from '../../lib/land';
 import { fromWhere, comersOf, neighborOf } from '../../lib/arrivals';
-import { damBuilders, likesDryGround, nameOf, countOf, isOver, damKeepers, isLasting, isMixed, plantKinds } from '../../lib/ground';
+import { damBuilders, likesDryGround, nameOf, countOf, isOver, damKeepers, isLasting, isMixed, plantKinds, leftDry } from '../../lib/ground';
 import { biteOf, appetiteOf, eatenNext, isWalled } from '../../lib/herd';
 import { diesNext, nativesNeeded, attackedNext, eatersOf, nextArrival } from '../../lib/invaders';
 import { coverNeeded, coverNow, smothers } from '../../lib/smother';
@@ -19,7 +21,7 @@ import { MOST_SEEDS, SEED_COST, THRIVING_AT, BEAVERS_DAM, HEDGE_KINDS, DRIVES_PE
 import { canHelp, raisable, raisedNext, wantBox } from '../../lib/nursery';
 import { isUnhunted, strippedNext, hasFawnHunter } from '../../lib/population';
 import { canDo, incomeOf, priceOf } from '../../lib/prices';
-import { hedgeOf, isHeldByPlants, firstToLeave, isExposed, plantsAtRisk, bankOf, setbackOf } from '../../lib/trouble';
+import { floodWarning, hedgeOf, isHeldByPlants, firstToLeave, isExposed, plantsAtRisk, bankOf, setbackOf } from '../../lib/trouble';
 import { learnText, learnedIn, stillToLearn } from '../../lib/tree';
 import type { LearnId, WorldMove } from '../../lib/tree';
 import { WORLD_ACTIONS, actionsNow } from '../../lib/actions';
@@ -255,6 +257,11 @@ function settlementAndSetbackTiles(board: Board, state: GameState, tiles: Tile[]
   const { setback, strikes } = setbackOf(board, state);
   if (state.turn < strikes) {
     const risk = isExposed(board, state) ? plantsAtRisk(board, state.patch, setback) : [];
+    const flood = setback.id === 'flood' && floodWarning(board, state, risk);
+    const forecast = flood && [
+      flood.thin.length && `Thinned: ${names(board, flood.thin)}`,
+      flood.lost.length && `Lost: ${names(board, flood.lost)}`,
+    ].filter(Boolean).join('. ');
     // A living bank is planted, not bought, so the tile only says how far along it is
     const byHedges = setback.id === 'runoff' || (setback.id === 'drought' && board.setting.id === 'hedgerows');
     const [holders, enough, living, kinds] = byHedges ? [hedgeOf, HEDGE_KINDS, 'Hedges', 'kinds of trees and shrubs'] as const : [bankOf, LIVING_BANK, 'Living bank', 'bank trees or shrubs'] as const;
@@ -276,7 +283,7 @@ function settlementAndSetbackTiles(board: Board, state: GameState, tiles: Tile[]
       icon: setback.icon,
       title: `${setback.name} ${inTurns(state, strikes)}`,
       note: drought?.note ?? ([note, first.length > 0 && `First to leave: ${names(board, first)}`].filter(Boolean).join('. ') || undefined),
-      text: drought?.text ?? (wear ? 'The dam may start leaking or get lower.' : state.isProtected || isHeld ? 'You are ready for it' : setback.id === 'blight' && isMixed(board, state.patch) ? 'It will take only half of one plant' : risk.length > 0 ? `At risk: ${names(board, risk)}` : `It ${setback.does}`),
+      text: drought?.text ?? (wear ? 'The dam may start leaking or get lower.' : state.isProtected || isHeld ? 'You are ready for it' : setback.id === 'blight' && isMixed(board, state.patch) ? 'It will take only half of one plant' : forecast ? `If flooded now · ${forecast}` : flood ? 'A flood takes half of vulnerable plants, rounded up' : risk.length > 0 ? `At risk: ${names(board, risk)}` : `It ${setback.does}`),
       takes: risk,
       actions: job && priceOf(board, state, { type: 'protect' }) !== null ? [{ label: job.label, effect: drought?.effect ?? job.done, move: { type: 'protect' } }] : undefined,
     });
@@ -307,6 +314,7 @@ function waterStatusTile(board: Board, state: GameState, tiles: Tile[], builders
       icon: WATER[water].icon,
       title: `${WATER[water].name}${builders > 0 ? ` · ${builders} beaver${builders === 1 ? '' : 's'}` : ''}`,
       text: builders >= BEAVERS_DAM ? (water < POND ? 'Your beavers are raising the dam' : 'Your beavers keep the dam up')
+        : board.dryCreek ? 'Fewer than four beavers: water falls a step every third turn'
         : builders >= damKeepers(board) ? 'Your beaver keeps the dam up'
         : builders > 0 ? `${BEAVERS_DAM} beavers would look after the dam`
         : water === MEADOW ? 'The creek runs free, and the ground is dry' : 'An old dam, and no beavers to mend it',
@@ -315,6 +323,34 @@ function waterStatusTile(board: Board, state: GameState, tiles: Tile[], builders
 }
 
 function lightAndGrowthTiles(board: Board, state: GameState, tiles: Tile[]) {
+  if (board.dryCreek && state.dryCreek) {
+    const open = state.dryCreek.slots.filter(Boolean).length;
+    tiles.unshift({
+      key: 'dry_growth', lesson: 'meadow', about: ['mow_part'], icon: '🪾',
+      title: 'The thicket',
+      text: `${open} of 3 thirds open. Plant a bank tree before an empty opening closes.`,
+      note: state.dryCreek.slots.map((slot, i) => !slot ? `Third ${i + 1}: closed`
+        : slot.tree ? `Third ${i + 1}: ${nameOf(board, slot.tree)}`
+          : `Third ${i + 1}: closes in ${slot.until - state.turn} turns`).join(' · '),
+      actions: priceOf(board, state, { type: 'mow_part' }) !== null ? [{ label: 'Mow a third', move: { type: 'mow_part' } }] : [],
+    });
+    return;
+  }
+  if (state.meadow) {
+    const { ages, cuts } = state.meadow;
+    const { plants, flowers, animals } = meadowLife(board, state);
+    const side = thirds[cuts % 3];
+    tiles.unshift({
+      key: 'rotation', lesson: 'meadow', about: ['mow_part', 'mow_plan'], icon: '🌾',
+      title: state.long?.hasMowing ? 'Automatic mowing' : 'Mow in rotation',
+      text: ages.map((age, i) => thirds[i] + ' ' + age + (age >= closure ? ' closed' : age >= 3 ? ' refuge' : '')).join(' · '),
+      note: `Next: ${side}. Cover at 3–7 turns. ${plants}/3 meadow plants · ${flowers ? '✓' : 'need a'} wildflower · ${animals}/4 animals`,
+      actions: (['mow_part', 'mow_plan'] as const).flatMap(type => priceOf(board, state, { type }) === null ? [] : [
+        { label: type === 'mow_part' ? 'Mow ' + side + ' third' : 'Automatic mowing', move: { type } },
+      ]),
+    });
+    return;
+  }
   if (state.woody !== undefined) {
     const { woody } = state;
     const closes = closesNext(board, state);
@@ -448,7 +484,7 @@ function otherPlaceTiles(board: Board, state: GameState, tiles: Tile[], isConnec
 function waterWorkTiles(board: Board, state: GameState, tiles: Tile[], builders: number) {
   const damPrice = priceOf(board, state, { type: 'dam' });
   const until = state.long?.damUntil;
-  if (board.wetLife && profiles[board.setting.id].stream && (until !== undefined || damPrice !== null || builders > 0 || state.long?.chapter === 1)) {
+  if ((!board.campaignTools || board.campaignTools.available.some(tool => tool === ('dam' as ActionId))) && board.wetLife && profiles[board.setting.id].stream && (until !== undefined || damPrice !== null || builders > 0 || state.long?.chapter === 1)) {
     const dry = state.patch.filter(id => likesDryGround(board.speciesById.get(id)!)).length;
     const lose = dry > 0 ? `${dry} plant${dry === 1 ? '' : 's'} of dry ground ${until === undefined ? 'would have' : dry === 1 ? 'has' : 'have'} less room` : 'Life of wet ground feels at home';
     tiles.push({
@@ -465,7 +501,7 @@ function waterWorkTiles(board: Board, state: GameState, tiles: Tile[], builders:
     });
   }
   const pondAvailable = priceOf(board, state, { type: 'pond' }) !== null;
-  if (pondAvailable || (state.long?.chapter === 1 && board.pondLife?.length && !profiles[board.setting.id].tide)) {
+  if ((!board.campaignTools || board.campaignTools.available.some(tool => tool === ('pond' as ActionId))) && (pondAvailable || (state.long?.chapter === 1 && board.pondLife?.length && !profiles[board.setting.id].tide))) {
     // First in the row once there is enough saved for it
     tiles[canDo(board, state, { type: 'pond' }) ? 'unshift' : 'push']({
       key: 'pond',
@@ -543,7 +579,9 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
   const found = tilesFor(board, state, isConnected, world).filter(tile => !only || only.includes(tile.key));
   // What does harm now comes first, or it could be out of sight. The order then holds for the turn: a tile that
   // moved once dealt with would drag the row sideways after it, since the row snaps to its tiles
-  const byHarm = [...found].sort((a, b) => Number(!!b.urgent) - Number(!!a.urgent)).map(tile => tile.key);
+  const byHarm = [...found].sort((a, b) => board.campaignTools && (a.key === 'volunteers' || b.key === 'volunteers')
+    ? Number(b.key === 'volunteers') - Number(a.key === 'volunteers')
+    : Number(!!b.urgent) - Number(!!a.urgent)).map(tile => tile.key);
   const [kept, setKept] = useState({ board, turn: state.turn, keys: byHarm });
   const isStale = kept.board !== board || kept.turn !== state.turn;
   // What turns up during the turn goes to the end
@@ -564,7 +602,7 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
         const impact = leaving > 0 ? `${leaving} animal${leaving === 1 ? '' : 's'} would leave with ${takes.length === 1 ? 'it' : 'them'}` : null;
         const profile = key === 'growth' || key === 'light';
         const look = `${single ? '' : (profile ? 'w-[13rem]' : 'w-[10.25rem]') + ' shrink-0 snap-start scroll-ml-4 sm:w-auto sm:flex-1'} flex flex-col rounded-lg border px-2 py-1.5 text-left text-xs leading-4 ${urgent ? 'border-red-300 bg-red-50 text-red-900' : 'border-stone-200 bg-white text-stone-700'}`;
-        const local = actionsNow(board, state, about.filter(id => !isForAll(id)), actions.map(a => a.move), learned);
+        const local = actionsNow(board, state, about.filter(id => !isForAll(id) && (!board.campaignTools || board.campaignTools.available.some(tool => tool === id))), actions.map(a => a.move), learned);
         const words = (
           <>
             <span className="flex items-start justify-between gap-1">
@@ -578,7 +616,7 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
               </LearnMore>
             </span>
             {profile && <LandProfile board={board} state={state} />}
-            <span className="line-clamp-2">{text}</span>
+            <span className={lesson === 'flood' || key === 'rotation' ? 'block' : 'line-clamp-2'}>{text}</span>
             {note && <span className="font-semibold">{note}</span>}
             {local.filter(a => (a.status === 'locked' || a.status === 'unavailable') && a.when && (board.campaignTools || (a.id !== 'hunt' && (a.id !== 'crew' || key === 'volunteers')))).map(a => (
               <span key={a.id} className="mt-1 block border-t border-stone-200 pt-1 text-stone-600">
@@ -621,12 +659,13 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
                   <button
                     onClick={() => onMove(action.move)}
                     disabled={!canDo(board, state, action.move)}
-                    aria-label={action.effect ? undefined : `${preview ? preview.result + '. ' + preview.numbers + '. ' : ''}${action.label} for ${price} effort. ${title}. ${text}${impact ? `. ${impact}` : ''}`}
+                    aria-label={action.effect ? undefined : `${preview ? preview.result + '. ' + preview.numbers + '. ' : ''}${action.label} for ${price} effort${price > state.effort ? `, ${price - state.effort} more needed` : ''}. ${title}. ${text}${impact ? `. ${impact}` : ''}`}
                     className={`${ACTION_STYLE} w-full py-2`}
                   >
                     {action.effect && <>{action.label} · {price} effort<span className="block text-xs font-normal">{action.effect}</span></>}
                     {preview && <>{preview.result}<span className="block text-xs font-normal">{preview.numbers}</span></>}
                     {!action.effect && <>{action.label} · {price}</>}
+                    {price > state.effort && !isOver(state) && <span className="block text-xs font-normal">Need {price - state.effort} more effort</span>}
                   </button>
                   </Fragment>
                 );
@@ -640,6 +679,21 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
   };
   return (
     <section aria-label="Look after the land">
+      {board.dryCreek && state.dryCreek && !only && <section aria-label="Dry creek stages" className="mb-2 rounded-lg border border-stone-200 bg-white p-3 text-xs">
+        <h2 className="font-semibold">The dry creek's way back</h2>
+        <ol className="mt-1 space-y-1">
+          <li>1. Thicket and dry creek: {state.dryCreek.slots.filter(Boolean).length} of 3 thirds open. Mow and plant before an opening closes.</li>
+          <li>2. Creek banks with trees: {dryTrees(board, state)} of 3 thriving. Three bring beavers.</li>
+          <li>3. Beaver pond: {damBuilders(board, state)} of 4 beavers needed. Water rises one step every third turn, and falls without them.</li>
+        </ol>
+        {state.water !== undefined && state.water < POND && (() => {
+          const tree = state.water === POND - 1 ? floodedBankTree(state, POND) : undefined;
+          const leaving = damBuilders(board, state) >= BEAVERS_DAM ? leftDry(board, state, state.water + 1) : [];
+          return tree || leaving.length ? <p role="status" className="mt-1 font-semibold text-amber-800">
+            When water rises, {tree ? `${nameOf(board, tree)} may die standing, leaving nesting holes` : `${names(board, leaving)} may leave`}.
+          </p> : null;
+        })()}
+      </section>}
       {state.store && (!only || only.includes('water')) && <WaterBox key={board.seed} {...{ board, state, onMove, water }} />}
       {row(only ? tiles : tiles.filter(tile => !isElsewhere(tile.key)))}
       {!only && elsewhere.length > 0 && (

@@ -4,11 +4,12 @@ import { ACTION_STYLE } from '../components/game/actionStyle';
 import { Game } from '../components/game/Game';
 import { Crumbs } from '../components/game/Crumbs';
 import type { Shelf } from '../components/game/Game';
+import { archiveWorld } from './archiveWorld';
 import { MissionEnd } from '../components/game/MissionEnd';
-import { StoryMap } from '../components/game/StoryMap';
+import { StoryLevels, StoryMap } from '../components/game/StoryMap';
 import { useDataset } from '../hooks/useDataset';
 import { useUserPreferences } from '../hooks/useUserPreferences';
-import { beginStep, campaignBoard, eventsOf, finishStep, isStepDone, newCampaign, retryStep, stepOf, storyLevel, turnsIn, validStoryProgress } from '../lib/campaign';
+import { beginStep, campaignBoard, eventsOf, finishStep, isStepDone, newCampaign, restartStoryLevel, restartStoryPatch, retryStep, stepOf, turnsIn, validStoryProgress } from '../lib/campaign';
 import { eventEffect } from '../lib/events';
 import { blockedStoryCampaign, hasOlderStoryCampaign, hasStoredCampaign, readCampaign, readStoryCampaign, saveCampaign, saveStoryCampaign } from '../lib/gameStorage';
 import type { CampaignSave } from '../lib/gameStorage';
@@ -27,7 +28,7 @@ const count = (n: number, what: string) => `${n} ${what}${n === 1 ? '' : 's'}`;
 /** The missions of a campaign, one after another, on patches that stay */
 function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?: boolean }) {
   const { species, symbiosis, decks: normalDecks, storyDecks } = useDataset();
-  const { preferences } = useUserPreferences();
+  const { preferences, setPreferences } = useUserPreferences();
   const decks = story ? storyDecks : normalDecks;
   const readSave = story ? readStoryCampaign : readCampaign;
   const writeSave = story ? saveStoryCampaign : saveCampaign;
@@ -35,6 +36,7 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
   const [save, setSave] = useState<CampaignSave>(() => readSave(campaign.id) ?? newCampaign(campaign));
   const [isAsking, setAsking] = useState(false);
   const [error, setError] = useState(false);
+  const [storyView, setStoryView] = useState<'levels' | 'map' | 'game'>('levels');
   // Counts tries of a mission, as the game begins again on the same board
   const [tries, setTries] = useState(0);
   // The player gives up on the mission, and still decides for the valley
@@ -57,9 +59,14 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
   const latest = () => readSave(campaign.id) ?? save;
 
   const begin = () => {
+    if (story && save.isPlaying) {
+      setStoryView('game');
+      return;
+    }
     const next = beginStep(campaign, save, data, preferences.level);
     if (!next) { setError(true); return; }
     setError(false);
+    if (story) setStoryView('game');
     lastMove.current = null;
     keep(next);
   };
@@ -86,7 +93,7 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
     return <p role="alert" className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm">This saved campaign can’t be replayed. It has not been replaced.</p>;
   }
 
-  if (step && save.isPlaying) {
+  if (step && save.isPlaying && (!story || storyView === 'game')) {
     if (!board || !timelineOf(board, game!.moves)) {
       return <div className="space-y-4"><p className="rounded-lg border border-stone-200 bg-white p-4">{story ? 'This campaign can’t be continued. Your saved game has been kept.' : 'This year was begun with an older version of the game, and can’t be continued. Sorry.'}</p>{!story && startOver}</div>;
     }
@@ -105,6 +112,15 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
       const now = latest();
       const line = timelineOf(board, now.games[step.place].moves)!;
       keep(finishStep(step, now, board, stateAt(line), choice));
+      if (story) setStoryView('map');
+    };
+    const finishBeat = () => {
+      const now = latest();
+      const line = timelineOf(board, now.games[step.place].moves)!;
+      const completed = finishStep(step, now, board, stateAt(line));
+      const next = beginStep(campaign, completed, data, preferences.level);
+      if (!next) { keep(completed); setError(true); return; }
+      keep(next);
     };
     const turnsNow = () => turnsIn(latest().games[step.place].moves.slice(save.from));
     if (isLeaving) {
@@ -118,8 +134,9 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
     }
     return (
       <div className="space-y-4">
+        {story && <button onClick={() => setStoryView('map')} className="rounded-lg border border-stone-300 px-3 py-2 text-sm font-medium hover:bg-stone-50">← Back to the level map</button>}
         <div>
-          <p className="text-sm text-stone-600">{step.season} · mission {save.done + 1} of {campaign.steps.length} · {nameOfPlace(step.place)}</p>
+          <p className="text-sm text-stone-600">{step.season}{!story && ` · mission ${save.done + 1} of ${campaign.steps.length}`} · {nameOfPlace(step.place)}</p>
           <h1 className="text-2xl font-bold text-stone-800"><span aria-hidden="true">{step.icon}</span> {step.name}</h1>
         </div>
         <Game
@@ -129,11 +146,23 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
           shelf={shelf}
           place={step.place}
           mode="wild"
+          world={story ? undefined : () => archiveWorld(step.place, [])}
           mission={{
-            story,
             from: save.from,
             isDone: state => isStepDone(step, state),
-            end: state => <MissionEnd campaign={campaign} step={step} state={state} board={board} turns={turnsNow()} nameOfPlace={nameOfPlace} onNext={finish} story={story} />,
+            end: state => {
+              const next = campaign.steps[save.done + 1];
+              if (story && next?.place === step.place && !step.choice) return <section aria-label="Beat complete" className="space-y-3 rounded-xl border border-emerald-700 bg-white p-4 text-sm">
+                <p>{step.after}</p>
+                <p className="text-xs text-stone-600">Your patch stays as it is. Only the goals change.</p>
+                <button onClick={finishBeat} className={PRIMARY}>Continue to {next.name}</button>
+              </section>;
+              const moves = latest().games[step.place].moves;
+              const line = story ? timelineOf(board, moves) : undefined;
+              if (story && !line) throw new Error('The story mission moves could not be replayed.');
+              return <MissionEnd campaign={campaign} step={step} state={state} board={board}
+                turns={story ? turnsIn(moves) : turnsNow()} nameOfPlace={nameOfPlace} onNext={finish} story={story} line={line ?? undefined} />;
+            },
           }}
         />
         <details key={`help/${step.id}/${tries}`} onToggle={() => setTurnsSoFar(turnsNow())} className="text-sm text-stone-700">
@@ -148,11 +177,21 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
     );
   }
 
-  if (story) return <div className="space-y-4 text-sm text-stone-700"><Crumbs />
-    {hasOlderStoryCampaign(campaign.id) && <p role="status">The story campaign has changed. Start again on the new map; your old campaign save has been kept separately.</p>}
-    <StoryMap campaign={campaign} decks={decks} games={save.games} level={storyLevel(campaign, save, preferences.level)} done={save.done} onBegin={begin} />
-    {error && <p role="alert">This patch could not be opened. Your saved game has been kept.</p>}
-  </div>;
+  if (story) {
+    const hasProgress = save.done > 0 || Object.keys(save.games).length > 0;
+    return <div className="space-y-4 text-sm text-stone-700"><Crumbs />
+      {hasOlderStoryCampaign(campaign.id) && <p role="status">The story campaign has changed. Start again on the new map; your old campaign save has been kept separately.</p>}
+      {storyView === 'map' ? <StoryMap campaign={campaign} decks={decks} games={save.games} done={save.done}
+        onBegin={begin} onBack={() => setStoryView('levels')} hasProgress={hasProgress}
+        drawing={preferences.storyMapDrawing}
+        onDrawingChange={drawing => setPreferences({ ...preferences, storyMapDrawing: drawing })}
+        onRestartPatch={place => keep(restartStoryPatch(campaign, latest(), place))}
+        onRestartLevel={() => { const fresh = restartStoryLevel(campaign); writeSave(fresh); setSave(fresh); setStoryView('levels'); }} />
+        : <StoryLevels campaign={campaign} hasProgress={hasProgress} done={save.done} onOpen={() => setStoryView('map')}
+          onRestart={() => { writeSave(null); const fresh = newCampaign(campaign); setSave(fresh); }} />}
+      {error && <p role="alert">This patch could not be opened. Your saved game has been kept.</p>}
+    </div>;
+  }
 
   const news = step ? eventsOf(step, save.chosen) : [];
   const allMoves = Object.values(save.games).flatMap(g => g.moves);

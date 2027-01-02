@@ -74,10 +74,12 @@ function anyMove(a: Board, left: GameState, b: Board, right: GameState, random: 
   return same[Math.floor(random() * same.length)];
 }
 
-assert(!place || place === 'daily' || old.decks.some(d => d.id === place), 'The baseline has no place ' + place);
-for (const deck of old.decks) for (const method of ['longGameIn', 'wildGameIn'] as const) {
+const oldPlaces = [...old.decks, ...old.storyDecks];
+const currentPlaces = [...now.decks, ...now.storyDecks];
+assert(!place || place === 'daily' || oldPlaces.some(d => d.id === place), 'The baseline has no place ' + place);
+for (const deck of oldPlaces) for (const method of ['longGameIn', 'wildGameIn'] as const) {
   if ((place && place !== deck.id) || (mode && mode !== method)) continue;
-  const target = now.decks.find(d => d.id === deck.id)!;
+  const target = currentPlaces.find(d => d.id === deck.id)!;
   const counts = new Map<string, number>();
   for (let i = 100; i <= 900; i++) {
     // Each start of the deck in turn, then the usual one

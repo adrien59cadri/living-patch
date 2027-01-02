@@ -2,6 +2,217 @@
 
 See [how the simulation works](simulation.md) for the turn sequence. These are observations from scripted players and small controlled experiments, not player feedback. Each audit states its own rules and baseline.
 
+## Flood losses (task 200)
+
+Expect fewer losses with partial damage and at least 46 careful finishes per 48 on each creek. Base 9fe65bf with rules 38, base pack, Usual, first story creek, Let them come. Run `SAMPLES=24 CAREFUL=attentive npx tsx app/sim/audit/storyCreek.ts`. For each variant change only the remaining cover in `floodRemaining`. Remove everything for the control. All alternatives lose fresh plantings and plants starting End at one. Otherwise subtract the indicated amount at impact, flooring the result at zero. Same 24 seeds, no missing pairs, unchanged opening deals, same policies with subsequent decisions free to change. Replays checked within each run.
+
+| Damage | Attentive finishes | Total losses | Sum of finish turns | Cards-only losses | Seconds |
+|---|---:|---:|---:|---:|---:|
+| All | 24 | 139 | 570 | 4251 | 2.8 |
+| Two | 24 | 121 | 574 | 4256 | 2.7 |
+| 30% rounded up, minimum two | 24 | 121 | 574 | 4256 | 2.7 |
+| Half rounded up | 24 | 121 | 574 | 4253 | 2.7 |
+
+Choose half because it scales with cover and leaves one of two. The attentive totals cannot distinguish the three alternatives. No attentive seed lost more species than under full removal. Cards alone still finished zero and lost two more in aggregate under half. Losses include repeat losses. In `long-w1~flood` on Pennypack, add goldenrod on turn one. The conditional forecast distinguishes that fresh planting from the established tulip poplar. Growth and subsequent protection can change the result before the flood.
+
+With half, the 48-deal attentive run finished 48 by turn 120 (5.3 s). Default basic care finished 48/48 (5.5 s). On the dry creek, `REAL=1 POLICY=basic npx tsx app/sim/audit/storyDryCreek.ts` finished 46/48 by turn 80, median winning turn 43. The standing-dead tree event there is separate.
+
+## First creek bank mix (task 199)
+
+**Expectation:** a reachable rush, shrub and tree goal still allows at least 46 of 48 careful deals to finish on both creeks. On `fdcc7f0` plus the rules-37 bank-mix changes, base pack, Let them come and Usual difficulty, the 48 paired seeds per creek met that threshold. These are bot results, not player feedback.
+
+| Creek | Policy, limit | Finished 36 → 37 | Median completed beat turns 36 → 37 | Total losses 36 → 37 | Total unused effort 36 → 37 |
+|---|---|---:|---|---:|---:|
+| First creek | Basic care, 120 turns | 48 → 48 / 48 | 12, 24 → 14, 24 | 402 → 433 | 62,839 → 56,777 |
+| First creek | Cards only, 120 turns | 0 → 0 / 48 | — | — | — |
+| Dry creek | Basic care, 80 turns | 46 → 46 / 48 | Final beat 43 → 43 | — | — |
+| Dry creek | Plant only, 80 turns | 0 → 0 / 48 | — | — | — |
+
+First-creek runs took 5.4 seconds each with other work running. The first-creek deal changes to make the five eligible plants available before its first beat; the same seed is not the same deal. Policies use the same action-selection code, but can make different decisions. The largest slower first-creek finish was `long-story022~empty_bank`: beats 13, 24 became 13, 74, and losses 3 became 21. The largest faster finish was `long-story036~empty_bank`: beats 12, 75 became 14, 25. On the dry creek the same seeds 13 and 30 failed by turn 80 in both versions. Those failures do not establish why a human player would struggle. Loss counts include repeated losses; unused effort is summed over turn ends.
+
+Reproduce the first-creek pair using `SAMPLES=48 LEVEL=usual RULES=36 npx tsx app/sim/audit/storyCreek.ts` and again with `RULES=37`. Use `REAL=1 DEALS=48 DETAIL=1 LEVEL=usual RULES=36 npx tsx app/sim/audit/storyDryCreek.ts` and again with `RULES=37` for the dry creek.
+
+## First campaign map baseline (task 168)
+
+**Expectation:** each usual-difficulty deal has at least four kinds that can meet the dry creek's water-life goal. This fails: 12 of 48 deals contain only three qualifying kinds across their starting species, deck, later beats and any water or neighbor arrivals. The current goal requires four, so those deals cannot finish as dealt. For example, `long-dry1~dry_thicket` has only fragrant water lily, spatterdock and common duckweed. Check with `REAL=1 DEALS=1 DETAIL=1 npx tsx app/sim/audit/storyDryCreek.ts`.
+
+At base `8c3c956`, rules 34, base pack, Let them come, 48 paired seeds per patch and difficulty, the existing care and plant-only bots produced these results. The creek and dry creek use different deals and policies; do not compare them as identical games. The scripts replay every move. The dry-creek usual run took 5.0 seconds with other work running.
+
+| Patch | Difficulty | Care finishes | Plant-only finishes | Care beat medians (finished / 48) | Mean losses | Mean effort left at turn ends |
+|---|---|---:|---:|---|---:|---:|
+| Creek | Gentle | 48 | 0 | 14 (48), 25 (48) | 6.1 | 90.0 |
+| Creek | Usual | 48 | 0 | 15 (48), 25 (48) | 8.2 | 1040.8 |
+| Creek | Hard | 0 | 0 | 15 (48), — (0) | 34.7 | 16741.8 |
+| Dry creek | Gentle | 30 | 0 | 13 (48), 20 (46), 42 (30) | 2.7 | 2042.6 |
+| Dry creek | Usual | 31 | 0 | 14 (48), 24 (46), 46 (31) | 2.7 | 1728.5 |
+| Dry creek | Hard | 34 | 0 | 16 (48), 24 (48), 57 (34) | 2.4 | 1619.1 |
+
+These are sums of unused effort across turns, averaged over runs, not final balances. Unfinished runs stop at 120 turns on the first creek and 80 on the dry creek. In all 48 care runs per difficulty, volunteers first arrived on turn 1; on turn 0 deer browsed white oak and silver maple on the first creek, and goldenrod on the dry creek.
+
+On Usual, removing volunteer, pull, crew, cull or hunt respectively gave first-creek care finishes of 0, 0, 48, 0 and 26 out of 48. Removing volunteer, pull, crew, cull, mowing or fence gave dry-creek finishes of 0, 34, 31, 32, 0 and 0. Exclusions also block dependent tools; the dry-creek no-volunteer policy plants instead of caring. These are policy comparisons, not isolated causal estimates. In particular, the first-creek bot stops hand-pulling once it trains a crew: on Hard it finishes 0/48 with the crew and 48/48 without it. A better policy and timing comparisons are needed before concluding that any tool has no value.
+
+Reproduce the paired runs with `SAMPLES=48 LEVEL=usual npx tsx app/sim/audit/storyCreek.ts` and `REAL=1 DEALS=48 DETAIL=1 LEVEL=usual npx tsx app/sim/audit/storyDryCreek.ts`. Set `LEVEL` to `gentle` or `hard`, and `WITHOUT` to an offered tool for the corresponding exclusion. Search for water life alone finished 25/48 on Usual rather than the basic policy's 31/48. These were the baseline findings before the deal repair below.
+
+## First campaign map deal repair (task 168)
+
+**Expectation:** selecting the available water-dependent kinds and their providers in the dry-creek deal makes at least four kinds available before the final beat, without changing old games. On the 48 usual seeds, rules 34 supplied only three kinds in 12 deals; rules 35 supplies seven in every deal. The rules-35 careful bot finishes 46/48, versus 31/48 under rules 34. This is a deal repair, not a change to tool prices, patch rates or Skirmish.
+
+The comparison uses base pack, Let them come, `63f253b` plus the rules-35 changes, and 48 pairs per difficulty. There were no missing pairs. A usual dry-creek run took 3.6 seconds with other work running. For the usual dry-creek pairs, starting patches and invasion schedules changed in 0/48, but deck order and later-beat supplies changed in 48/48; the same seed does **not** mean an identical deal. Seventeen formerly unfinished runs now finish and two formerly finished runs do not. The latter are `long-dry13~dry_thicket`, where water never rose within 80 turns, and `long-dry30~dry_thicket`, which reached four water-dependent kinds but only one quiet turn. Old games continue with their original deal and rules.
+
+Dry creek uses the original careful policy and an 80-turn limit. The table shows median beat completion turns with the number reaching each beat in parentheses. Losses and the sum of unused effort at turn ends are averages per run; a species can be lost more than once.
+
+| Difficulty | Care finishes / 48 | Plant-only finishes / 48 | Beat medians (reached / 48) | Mean losses | Mean unused effort |
+|---|---:|---:|---|---:|---:|
+| Gentle | 48 | 0 | 13 (48), 21 (48), 43 (48) | 2.1 | 712.8 |
+| Usual | 46 | 0 | 14 (48), 23 (48), 45 (46) | 2.3 | 776.2 |
+| Hard | 48 | 0 | 16 (48), 25 (48), 57 (48) | 2.2 | 1071.7 |
+
+For the first creek, an **attentive** variant also hand-pulls after training a crew, before weeds can spread. It uses the same deals and 120-turn limit as the original policy. All 48 original-policy records matched between rules 34 and 35 on each difficulty; this place's deal did not change. The attentive Usual run took 9.4 seconds with other work running.
+
+| Difficulty | Attentive finishes / 48 | Plant-only finishes / 48 | Beat medians (reached / 48) | Mean losses | Mean unused effort |
+|---|---:|---:|---|---:|---:|
+| Gentle | 48 | 0 | 14 (48), 25 (48) | 5.1 | 76.2 |
+| Usual | 48 | 0 | 15 (48), 25 (48) | 7.7 | 906.9 |
+| Hard | 48 | 0 | 15 (48), 46 (48) | 13.1 | 978.4 |
+
+Across each set of 48 attentive first-creek runs, volunteers were invited 96 times, crews trained 48 times, one-off hunts used 48 times and yearly hunts arranged 48 times. Manual pulls were 190 / 241 / 612 on Gentle / Usual / Hard. Every careful run on both patches first invited volunteers on turn 1; at turn 0 deer browsed white oak and silver maple on the first creek, and goldenrod on the dry creek.
+
+| First-creek attentive runs finishing / 48 | All tools | No volunteer | No pull | No crew | No one-off hunt | No yearly hunt |
+|---|---:|---:|---:|---:|---:|---:|
+| Gentle | 48 | 0 | 0 | 48 | 0 | 48 |
+| Usual | 48 | 0 | 0 | 48 | 0 | 25 |
+| Hard | 48 | 0 | 0 | 48 | 0 | 0 |
+
+Across the 48 dry-creek careful runs, respectively on Gentle / Usual / Hard, the bot invited volunteers 48 / 48 / 48 times, pulled 165 / 225 / 434 times, trained crews 48 / 48 / 48 times, culled 48 / 48 / 48 times, mowed 259 / 268 / 252 times and fenced 405 / 428 / 568 times. These are action counts, not counts of runs helped. Dry creek has a one-off cull but no yearly hunt.
+
+| Dry-creek careful runs finishing / 48 | All tools | No volunteer | No pull | No crew | No cull | No mow | No fence |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Gentle | 48 | 0 | 46 | 48 | 48 | 0 | 0 |
+| Usual | 46 | 0 | 48 | 46 | 48 | 0 | 0 |
+| Hard | 48 | 0 | 48 | 48 | 47 | 0 | 0 |
+
+Exclusions can also block prerequisites or change action order, so these are not isolated estimates of a tool's effect: removing the one-off hunt also prevents learning the yearly hunt, for example. The dry-creek no-volunteer bot plants rather than caring; the plant-only control cannot mow. On Usual, removing the crew leaves 46 finishes and similar manual pulling (224 versus 225 pulls), but increases recorded losses from 111 to 117 across the 48 runs.
+
+The original first-creek care policy shows a different crew tradeoff on Usual: with a crew it uses 122 manual pulls and records 394 losses across 48 runs; without one it uses 294 pulls and records 420 losses. Both finish 48/48. The bot changes its own pulling behavior after training, so this is not an isolated crew effect. On Hard that policy's failure to pull after training produces 0/48 finishes; the no-crew policy finishes 48/48.
+
+Reproduce the first creek with `SAMPLES=48 CAREFUL=attentive LEVEL=usual npx tsx app/sim/audit/storyCreek.ts`, and the dry-creek pairs with `REAL=1 DEALS=48 DETAIL=1 LEVEL=usual RULES=34 npx tsx app/sim/audit/storyDryCreek.ts` and again with `RULES=35`. Use `WITHOUT` with the tool's move name and set `LEVEL` for the other trials. Every run replays its recorded moves. For `long-dry1~dry_thicket`, rules 34 has three available kinds and the careful bot does not finish by turn 80; rules 35 has seven and finishes its three beats on turns 19, 27 and 54. Its rules-35 replay is:
+
+```text
+story_dry_creek/wild/long-dry1~dry_thicket/35/evf201e2p0a1ep0a4f206ecea3f239eleseseselsa0f235elsep1sea0a0eselsea3f232elegsesesep2la1a1seseseselsa1f177ege2te11p4a0f259a0e8sep5a0f240a0sa1a1f177a2f198a3e5//kfirst_stream+volunteer,pull,crew,cull,hunt
+```
+
+**Skirmish recommendations, not changes:** later consider whether a chapter goal should reserve enough reachable species, whether early deer pressure needs a clearer response, and whether a crew's automatic pulling should be weighed against manual work. Compare each against existing Skirmish deals and replay versions before adopting it; these campaign bots do not establish player experience or a general difficulty ranking.
+
+## Story weed-arrival correction (task 168)
+
+**Expectation:** a new weed at End no longer interrupts the story counters, while a weed that stays or spreads as applicable still does. Rules 36 implements this only for the two story goal types. Rules 35 and older keep their behavior, including the dry-creek deal from rules 35.
+
+On `7ba72625` plus the rules-36 changes, base pack, Let them come, we compared 48 paired seeds per patch and difficulty on rules 35 and 36, with no missing pairs. The first-creek attentive bot has 120 turns; the dry-creek basic bot has 80. The usual first-creek starts, decks, arrivals and invaders, and the reported start, deck, later supplies and invaders of all 144 dry-creek deals, were unchanged across versions. Policies can make different later choices. The usual first-creek run took 5.2 seconds with other work running; the runs replay their moves. Losses and unused effort are means per game; effort is summed at turn ends.
+
+| Patch, difficulty | Care finishes 35 → 36 / 48 | Plant-only finishes 36 / 48 | Median beat turns 35 → 36 | Mean losses 35 → 36 | Mean unused effort 35 → 36 |
+|---|---:|---:|---|---:|---:|
+| Creek, Gentle | 48 → 48 | 0 | 14, 25 → 13, 23 | 5.1 → 4.6 | 76.2 → 75.3 |
+| Creek, Usual | 48 → 48 | 0 | 15, 25 → 12, 23 | 7.7 → 5.6 | 906.9 → 75.4 |
+| Creek, Hard | 48 → 48 | 0 | 15, 46 → 13, 24 | 13.1 → 7.3 | 978.4 → 72.6 |
+| Dry creek, Gentle | 48 → 48 | 0 | 13, 21, 43 → 13, 21, 43 | 2.1 → 2.1 | 712.8 → 672.5 |
+| Dry creek, Usual | 46 → 46 | 0 | 14, 23, 45 → 14, 23, 43 | 2.3 → 2.3 | 776.2 → 719.5 |
+| Dry creek, Hard | 48 → 48 | 0 | 16, 25, 57 → 16, 25, 45 | 2.2 → 2.2 | 1071.7 → 511.8 |
+
+No pair changed finish status. Beat timing changed in 38, 31 and 48 first-creek pairs and 10, 20 and 43 dry-creek pairs on Gentle, Usual and Hard respectively. The largest slower finish was first-creek `long-gentle-story021~empty_bank`: beats 15, 25 became 12, 36, with losses 6 → 10. Earlier completion of a beat can change later decisions, so this is not an isolated timing effect.
+
+| First-creek finishes / 48, rules 36 | All | No volunteer | No pull | No crew | No one-off hunt | No yearly hunt |
+|---|---:|---:|---:|---:|---:|---:|
+| Gentle | 48 | 0 | 0 | 48 | 0 | 48 |
+| Usual | 48 | 0 | 0 | 48 | 0 | 48 |
+| Hard | 48 | 0 | 0 | 48 | 0 | 2 |
+
+| Dry-creek finishes / 48, rules 36 | All | No volunteer | No pull | No crew | No cull | No mow | No fence |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Gentle | 48 | 0 | 46 | 48 | 48 | 0 | 0 |
+| Usual | 46 | 0 | 48 | 46 | 48 | 0 | 0 |
+| Hard | 48 | 0 | 48 | 48 | 47 | 0 | 0 |
+
+Across each set of 48 careful runs, first-creek manual pulls were 170 / 146 / 278, with 96 volunteer invitations and 48 each of crew, one-off hunt and yearly hunt. Dry-creek pulls were 164 / 219 / 349, mowing 259 / 268 / 252 and fences 404 / 427 / 518, with 48 each of volunteer, crew and cull, on Gentle / Usual / Hard. Removing a tool also affects prerequisites and policy choices. On Usual, removing the first-creek yearly hunt leaves 48 finishes but raises total losses from 269 to 390; removing the dry-creek crew leaves 46 finishes and raises losses from 111 to 117. These are bot-policy comparisons, not player feedback or isolated effects.
+
+Reproduce with `SAMPLES=48 CAREFUL=attentive LEVEL=usual RULES=35 npx tsx app/sim/audit/storyCreek.ts` and again with `RULES=36`; use `REAL=1 DEALS=48 DETAIL=1 LEVEL=usual RULES=35 npx tsx app/sim/audit/storyDryCreek.ts` and again with `RULES=36`. Set `LEVEL` and `WITHOUT` for the other trials. For `long-dry2~dry_thicket` on Usual, the dry-creek bot finishes its beats at 13, 16, 44 on rules 35 and 13, 16, 43 on rules 36. This rules-36 short code was decoded and replayed; its final recorded turn is 44:
+
+```text
+story_dry_creek/wild/long-dry2~dry_thicket/36/evf201e2p0la1a2f259esecseselsea0f235elsesea0f177ep1la0f189a1f239egsesesa2f232ege3te2p2a3f249a4f257e12a0e3sesesa4f177a2ep4a0f227a1e4//kfirst_stream+volunteer,pull,crew,cull,hunt
+```
+
+## Dry creek campaign trial (tasks 169 and 161, December 2026)
+
+**Expectation:** the real campaign board can be finished by the care policy, while planting alone cannot. On the same 48 usual-difficulty seeds `long-dry1~dry_thicket` through `long-dry48~dry_thicket`, base pack, Let them come, rules 33 and an 80-turn limit, the expectation held:
+
+| Policy | Wins | Opened three thirds | Three thriving trees | Four beavers | Marsh | Median winning turn |
+|---|---:|---:|---:|---:|---:|---:|
+| Care, basic | 31/48 | 48/48 | 46/48 | 46/48 | 45/48 | 46 |
+| Care, extra volunteers and search | 25/48 | 48/48 | 47/48 | 46/48 | 46/48 | 44 |
+| Plant only | 0/48 | 0/48 | 0/48 | 0/48 | 0/48 | — |
+
+Both controls use the same starting deals as their care policy, with no missing pairs. The plant-only bot cannot mow an opening, so its failure is partly by construction. The care bot pulls weeds, uses up to one hunt, fences, mows, plants, trains a crew and advances beats; the extra policy also invites a second volunteer and searches for water-dependent life. Four water-dependent kinds were reached in 31/48 basic, 25/48 extra and 0/48 plant-only runs. The difference between policies is not evidence that extra volunteers alone caused it: the policy also changes searching and action order. This is one scripted strategy, not player feedback. Neither policy meets task 168's 46/48 target, and the trial does not cover both patches, all difficulties or individual tools.
+
+The [script](../app/sim/audit/storyDryCreek.ts) uses the campaign deck and ordinary replayable moves with the rules-33 implementation, including actual rose targets, flooding and tree loss. It was run on the task-169 branch based on `cc0e9d6`, with the uncommitted rules-33 changes; the basic and extra runs took 3.94 and 3.41 seconds respectively, with other work running. Reproduce with `REAL=1 POLICY=basic npx tsx app/sim/audit/storyDryCreek.ts` and again with `POLICY=extra`. For a representative extra-policy run, `long-dry2~dry_thicket` opens all thirds on turn 14, reaches thriving trees on turn 27 and four beavers on turn 29, and finishes on turn 44. Its replay code is:
+
+```text
+story_dry_creek/wild/long-dry2~dry_thicket/33/evf201e2p0a1elecea0seselsesa3f235e2la3f232ep1elega0a3esevselsesesesa1f177ep2a1a1f226e3te2ge7sa0f198esesesa0a1esesa1f177ep4a1a1e5//kfirst_stream+volunteer,pull,crew,cull,hunt
+```
+
+## Soil recovery proxy trial (task 142, December 2026)
+
+**Expectation:** at least one soil model would finish chapter four on 12/24 field deals, with its chapter-four median later than the Meadow. Both tested models met this threshold. This is a bot result, not player feedback, and does not establish a real soil recovery rate.
+
+At base `bbb241c`, `DEALS=24 COMMIT=bbb241c npx tsx app/sim/audit/soil.ts` ran 24 seeds in 7.0 seconds on rules 31, base pack only, Long mode, the care bot and a 60-turn limit. The script pairs all three field conditions exactly by `long-w1~fallow`–`long-w24~fallow`. The Meadow comparator uses the same numbered seeds (`long-w1`–`long-w24`) but a different deck and generated starting boards; those cross-place comparisons are not identical deals. Every condition had 24/24 results, with no missing or duplicate seeds.
+
+| Condition | Finished chapter 4 | Chapter 4 median (range) | Chapters completed / 96 | Mean species | Mean losses | Mean effort | Soil reached alive |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Worn field, no soil effect | 11/24 | 54 (52–55) | 79 | 92.0 | 5.9 | 35.6 | — |
+| Timed soil | 13/24 | 54 (45–56) | 83 | 92.2 | 5.9 | 32.5 | 24/24 |
+| Persistent-cover soil | 12/24 | 54 (43–56) | 81 | 92.0 | 5.8 | 36.6 | 24/24 |
+| Meadow | 15/24 | 53 (42–56) | 84 | 92.6 | 3.7 | 44.5 | — |
+
+The timed model changed finish status in 4/24 exact field pairs: three finished only under the model and one only without soil. The persistent-cover model changed 3/24: two finished only under the model and one only without soil. Each model improved chapter count in more pairs than it regressed (3 versus 1 for timed; 2 versus 1 for persistent cover). Largest added loss counts were +7 at `long-w12~fallow` and +3 at `long-w9~fallow`, respectively. The largest chapter-count regression for either was one chapter at `long-w15~fallow`. These mixed differences do not show that either soil model reliably makes the field harder than its no-soil baseline.
+
+**Trial model, not game rules.** The field is the development-only `worn_field` deck on its existing `fallow` start. The no-soil condition is its ordinary current rules. Both hypothetical soil models start at “worn” with capacity ceilings of 4, 8 and 12 for worn, mending and alive states, clamped to the field's ordinary capacity. While worn, each existing weed receives one extra cover step after End, capped at the engine maximum; invader species, targets, and arrival schedule are unchanged. The timed model advances at turns 12 and 24. The persistent-cover proxy advances when four, then seven native plant kinds have each stayed in the patch for at least four turns. The persistent-cover proxy reached alive at median turn 11; the timed model did so at turn 24. Capacity values, thresholds and weed pressure are experiment choices, not sourced measurements or estimates. The source material gives no rate in game turns. No cover-crop species or action was modeled.
+
+**Interpretation and limits.** The field had fewer finishes than Meadow (11/24 versus 15/24 before soil effects; 12–13/24 under soil), and its chapter-four median was one turn later (54 versus 53). But the decks and starting boards differ, and five numbered comparisons favored field while nine favored Meadow; this does not prove a general difficulty ordering. Both soil models were finishable, but their small and mixed changes versus the no-soil field do not select a preferred recovery model. One scripted policy, one pack, one difficulty, 24 deals and 60 turns cannot establish how players experience the field. The trials also do not test a soil bar, player choices about restoration, or real ecological recovery.
+
+For a reproducible exact field pair, use `long-w1~fallow`, rules 31, Long, care, 60 turns: without soil its chapters completed on turns 20, 45, 48 and 53; timed soil completed them on 21, 46, 49 and 54. The Meadow seed `long-w1` completed turns 23, 49 and 59, with chapter four unfinished at turn 60. Model-only room and weed updates are not encoded in replay moves, so no replay code reproduces the experimental continuation.
+
+**Follow-up work:** task 182 tests field-specific capacity and weed-pressure choices below. No setting was selected. Any soil implementation still needs a separate rules version and saved-game replay checks; a cover-crop action and its presentation are a separate design decision. The trial does not justify applying soil to other human-altered places.
+
+### Recheck before closing the trial
+
+On 9fe65bf, rules 37, the same one-deal smoke run followed by `DEALS=24 COMMIT=9fe65bf npx tsx app/sim/audit/soil.ts` reproduced the ordering in 12.5 seconds. Base pack, Long, care, 60 turns. All 24 pairs were present. The field with persistent cover finished 12/24, timed recovery 13/24, the unchanged field 11/24 and Meadow 15/24. Median chapter-four turns among finishes were 54, 54, 54 and 53 respectively. Seed `long-w1~fallow` with persistent cover finished on turns 21, 46, 49 and 54.
+
+Both treatments meet the trial target of at least 12 finishes and fewer than Meadow. The field already trails Meadow without treatment. The trial cannot attribute the difference to soil. Extra weed pressure of zero, one or two produced the same 12 finishes and mean peak weed cover of three with standard capacity. **Keep construction stopped.** [Task 182](tasks-done.md) tested settings without selecting one. [Task 183](tasks.md#183-build-soil-for-the-worn-field) owns the field-only version, display and replay work once there is a defensible setting. Revisit pressure with a policy that lets weeds persist before choosing. These turns describe game pacing only.
+
+## Field soil settings trial (task 182, December 2026)
+
+**Finding:** no setting is supported yet. The less restrictive recovery proxy remains harder than Meadow by overall finishes, but paired outcomes do not show that recovery reliably causes that difference. Lower capacity settings did not consistently reduce outcomes, and changing the extra weed-cover step had no effect on the measured results. This records a blocker rather than selecting parameters.
+
+At commit `f2ffd71`, `DEALS=24 COMMIT=f2ffd71 npx tsx app/sim/audit/soil.ts` ran for 7.0 seconds on rules 32, base pack only, Long mode, the care bot and a 60-turn limit. The 24 field seeds (`long-w1~fallow`–`long-w24~fallow`) are paired exactly across settings and against the no-soil field. Meadow uses the same numbered seeds but different decks and generated starting boards. All 24 results were present for every condition.
+
+| Condition | Capacity ceilings (worn / mending / alive) | Extra weed cover per End while worn | Finished chapter 4 | Chapter 4 median (range) | Chapters / 96 | Mean losses | Mean max weed cover |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Field, no soil | — | 0 | 11/24 | 54 (52–55) | 79 | 5.9 | 3.0 |
+| Timed recovery | 4 / 8 / 12 | 1 | 13/24 | 54 (45–56) | 83 | 5.9 | 3.0 |
+| Persistent-cover, standard | 4 / 8 / 12 | 1 | 12/24 | 54 (43–56) | 81 | 5.8 | 3.0 |
+| Persistent-cover, no extra weeds | 4 / 8 / 12 | 0 | 12/24 | 54 (43–56) | 81 | 5.8 | 3.0 |
+| Persistent-cover, double weed pressure | 4 / 8 / 12 | 2 | 12/24 | 54 (43–56) | 81 | 5.8 | 3.0 |
+| Persistent-cover, lower capacity | 2 / 6 / 12 | 1 | 11/24 | 54 (46–56) | 80 | 5.2 | 3.0 |
+| Persistent-cover, moderate capacity | 3 / 7 / 12 | 1 | 14/24 | 53 (46–56) | 84 | 5.1 | 3.0 |
+| Persistent-cover, lower capacity and double pressure | 2 / 6 / 12 | 2 | 11/24 | 54 (46–56) | 80 | 5.2 | 3.0 |
+| Meadow | — | — | 15/24 | 53 (42–56) | 84 | 3.7 | 2.7 |
+
+The persistent-cover model advances from worn to mending after four native plant kinds have each stayed for four turns, then to alive after seven do. It reached alive on all 24 deals, at median turn 11. The timed model advances at turns 12 and 24 and reached alive on all 24. These thresholds, capacities and weed-pressure increments are trial choices, not sourced measurements or ecological rates. Room ceilings are also clamped to each species' ordinary field capacity.
+
+Compared with the exact no-soil field pairs, standard persistent-cover changed finish status on 3/24 deals (two finishes only with the model, one only without) and improved chapters on two pairs versus one regression. The lower-capacity model changed finish status on 2/24 (one each way), with two chapter improvements and one regression. Moderate capacity changed status on 5/24 (four model-only finishes, one baseline-only) and improved chapters on four pairs versus one regression, so it made this bot's field outcomes easier, not harder. Its 14/24 finishes and median of 53 also approach Meadow's 15/24 and 53. Compared with standard cover, the lower-capacity setting changed measured outcomes on 17/24 pairs but changed finish status on only one; moderate capacity changed outcomes on 10/24, with three chapter improvements and one regression. The combined lower-capacity/double-pressure condition matched lower capacity alone. These capacity effects were not monotonic. The largest chapter regression was one chapter at `long-w15~fallow`; the largest added loss count was +7 at `long-w9~fallow` for lower capacity and `long-w12~fallow` for timed recovery.
+
+All persistent-cover settings had 5 field-only versus Meadow finishes; Meadow-only finishes ranged from 7 to 9 (8 for standard). The field had more completed chapters on 6 paired seed numbers, while Meadow had more on 8–10. These are only numbered-seed comparisons, not identical deals. The sample, one policy and differing decks/boards do not establish a reliable difficulty ordering. In particular, the zero- and double-extra-cover settings had no changed measured outcomes against standard cover across all 24 field pairs; mean maximum weed cover was 3 in every field condition. This proxy therefore did not distinguish the tested weed-pressure choices under this bot.
+
+For reproduction, on `long-w1~fallow` with rules 32, Long, care and 60 turns, the no-soil field completed chapters on turns 20, 45, 48 and 53; standard persistent-cover completed them on 21, 46, 49 and 54. Meadow's numbered seed `long-w1` completed chapters on 23, 49 and 59, leaving chapter four unfinished. This experiment does not test player experience, a soil bar, a cover crop or real recovery time; model-only updates are not encoded in replay moves. No shipped game rules or packs changed.
+
 ## Dry creek trial (task 160, December 2026)
 
 **No setting was found.** Current rules make the planned patch impossible as specified: at dry water black willow is capped at 6, below the thriving threshold of 7, while beavers must wait for three thriving trees before raising the water. Task 169 must resolve that game-rule blocker. With the reviewer's trial-only capacity exception, some deals reach the tree and marsh milestones, but none wins. This is a scripted proxy, not a player test or a finding about real ecology.
@@ -163,7 +374,7 @@ Over 16 deals, planting at random without any care reaches 59% of the best score
 - **"4 hunters stay" fails**: planting whatever fits does as well as or better than care with weeds, so it rewards luck
 - "Passes" means that in each place at least two of the players reach the goal in a quarter of the deals or more
 
-**To build** ([task 127](tasks.md#127-build-the-goals-for-daily-patches)): the three pairs take turns with today's ordinary patches, say one day in two. The goal takes the place of the wish. The third is left out in Lower Pennypack. The score stays, as how well it was done.
+**Built** in [task 127](game-design.md#daily-goals). Goal days alternate with wishes. Lower Pennypack omits bare ground. The score and stars stay. On 8657ad4 plus the goal changes, the ordinary puzzle search met its assigned goal on 144/144 goal days tested. For each of the six released places in the loaded base and France packs, call `puzzleIn` with `scheduledDay` on every other date from January 2 through February 17, 2027. Check `goal.end.wished`. This checks reachability on those deals, not how easily a person will get there.
 
 **Limits.** These players are simple, so a person may find the goals easier. Whether they are fun is for the player to say.
 
@@ -348,3 +559,31 @@ Sources point to shade and ground cover, not to a number of kinds ([task 91](htt
 Chapter 4 can now be finished without the trained group: in 0 deals before, in 22 to 24 now. With everything known, all chapters end at the same turn as before, or up to 2 turns sooner. Random cards never get there.
 
 **Limits.** The number of kinds is a game number, not from a source. What was read since points to shade and ground cover, not to a number of kinds ([task 91](https://github.com/adrien59cadri/living-patch/pull/325)). A person may forget a weed that the simple player always pulls.
+
+## A mown third and an unmown refuge (task 194)
+
+Expect rotation to maintain cover more often than repeatedly cutting the same third for the same effort. [Meadow evidence](sheets/pennsylvania.md#meadow) supports trying a rotation. Neither the local comparison nor wildlife guidance supplies these costs, timings or effects.
+
+Run `npx tsx app/sim/audit/meadowRefuge.ts` (7.1 seconds after a one-deal smoke run). Base 9fe65bf, rules 37, base pack, Let them come, care without normal mowing, 48 turns. Five policies start the same 24 archive Meadow deals, long-w1 through long-w24. All pairs present. Card choices can diverge after spending. No movement or supplies from other patches.
+
+Start three equal parts at age zero. Starting at turn 6, pay four per third every two turns, or twelve every six turns for all three. Skip unaffordable cuts. After three rotating cuts the automatic policy buys a plan for twenty when affordable. Subsequent cuts are free. At the start of each End, the oldest part sets the whole board's woody step, one per four turns, capped at thicket. The normal End still runs. A refuge is aged three to seven. From End 13 require six consecutive checks with a refuge, no part aged eight, three open-ground plant kinds and four animal kinds.
+
+| Policy | Met / 24 | Thirds cut | Effort paid | Ends without refuge / 864 | Total losses |
+|---|---:|---:|---:|---:|---:|
+| Leave alone | 0 | 0 | 0 | 864 | 1344 |
+| Whole | 0 | 162 | 648 | 654 | 915 |
+| Same third | 0 | 504 | 2016 | 864 | 1117 |
+| Rotate | 24 | 504 | 2016 | 0 | 330 |
+| Rotate then automate | 24 | 504 | 1444 | 0 | 371 |
+
+On long-w1 both rotations first passed at End 18. Automation saved 32 effort but losses rose from eight to ten. All 24 bought the plan. Offer it as an option after learning rotation. Cutting everything together can never provide six consecutive refuge checks under this definition. The test measures scheduling, with a strong penalty for even one old part. It does not simulate flowering, nesting, wildlife survival by parcel or a new campaign deal. Require a separate playable trial with the actual story deck and two beat goals before unlocking the card.
+
+Under rules 38 at dbc3c55 the one-deal smoke run and 24-deal rerun (9.3 seconds) reproduced every reported value across all five policies.
+
+### Playable story meadow (194)
+
+Run `npx tsx app/sim/audit/storyMeadow.ts`. Compare the same 24 lawn deals (dry2 and w1–w23) for up to 60 turns. Both players invite volunteers, start cutting at turn six and reserve four effort for the next cut. They pull weeds and reduce deer directly. One saves for the automatic rotation after the first three cuts. Both completed 24/24, with 24 hires in the automatic arm. Replaying each move list reproduced its final state. At 9 effort both finished dry2 at turn 25. The paid plan freed the player from scheduling later cuts. Through completion the plan recorded 109 losses including repeats against 140 manually, fewer in 11 deals and more in three. This is the same price as the paid mowing trial for task 140, with a two-turn rotation adapted to the story refuge. The group learns one job locally.
+
+I also tested prices of 12, 15 and 20 on the same deals before choosing 9. All finished, with 122, 155 and 175 losses respectively. At 20 the paid run on dry2 took until turn 33. Saving for the plan delayed planting. Longer runs expose the patch to more turns of risk. These comparisons informed the price, so the 24 deals are not an independent validation sample.
+
+An exploratory manual policy that started at turn two and spent on other work without reserving the cut price finished only 7/24 by turn 60. Several priorities changed together, so that comparison cannot isolate a price effect. The earlier parcel comparison tests the refuge assumption. These game outcomes do not measure wildlife response.

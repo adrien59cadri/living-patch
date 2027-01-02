@@ -6,7 +6,9 @@ A patch is a list of species and a count for each. A link can make a species pos
 
 [Deal](#dealing-a-place) · [Interactions](#one-record-several-effects) · [Turn order](#one-turn-in-order) · [Population math](#how-many-can-live-here) · [Losses](#how-losses-propagate) · [Landscape](#how-the-land-changes) · [Arrivals](#how-species-travel) · [Score](#why-the-score-changes) · [Replay](#reading-a-debug-log)
 
-This describes new games under long rules 24 and the current daily puzzle. Counts, effort, timings and point values are game design choices. A turn has no fixed real-world duration. The [player guide](../app/src/pages/HowToPlayPage.tsx) explains choices, [design notes](game-design.md) explain their rationale and the [implementation guide](implementation.md#long-games-and-replay-versions) covers compatibility.
+This describes current long games and the daily puzzle; saved games retain their original rules. Counts, effort, timings and point values are game design choices. A turn has no fixed real-world duration. The [player guide](../app/src/pages/HowToPlayPage.tsx) explains choices, [design notes](game-design.md) explain their rationale and the [implementation guide](implementation.md#long-games-and-replay-versions) covers compatibility.
+
+From rules 38, an unblocked flood removes vulnerable plants added this turn or starting End with one cover. Other vulnerable plants lose half their cover at impact, rounded up, after growth and feeding. A single remaining unit at impact is lost. Flood-tolerant plants, living banks and spill thresholds work as before. Daily games and saves through rules 37 keep full removal.
 
 ## A patch in miniature
 
@@ -36,6 +38,8 @@ flowchart TD
 [buildBoard in deal.ts](../app/src/lib/deal.ts) orders candidates by ID, expands group targets to local members when needed and discards self-targets. The grazer becomes a separate herd. Invasive species with suitable suppression links become threats. The ordinary pool uses species with no regional status flag.
 
 Starting with plants, the engine repeatedly admits candidates for which each required need has a reachable provider. A closed circle of predators with no route to food cannot get started. This initial depth answers whether a species can be supported. Its eventual score uses the chains actually present.
+
+A new [daily goal](game-design.md#daily-goals) carries `~deer`, `~weeds` or `~bare` after the date and before any place suffix. Even UTC day numbers of the local calendar date select goals. The search applies the start before scoring a deal. A plain date always reproduces the old wish, including saved moves, resets and recorded scores. Long-game versions do not change.
 
 A seed selects the land, starting community, threats, wish and pile within the deck's constraints. The target pool sizes are 48 for daily and 90 for long games. A start such as a flood can constrain the land. Chapters reserve some species for later. The row normally holds five cards. Playing a card replaces it in place. Long games try to keep a plant, a useful response to trouble and the wish within reach. When no card was added, an eligible card can rotate to the back. [ahead.ts](../app/src/lib/ahead.ts) can change display order without changing the underlying row.
 
@@ -86,7 +90,7 @@ The following is the order in [endTurn and longTurn](../app/src/lib/game.ts). Ea
 | 5. Update deer | Accumulate births, apply the herd cap and any yearly hunt. | The opening herd already browsed. The changed herd affects future bites. |
 | 6. Resolve trouble | Apply the scheduled setback and defenses. Process dry periods, beaver water changes, meadow succession and canopy closure when relevant. From rules 31 a field already in thicket loses one open-land plant kind before its land step changes, unless planned mowing takes it below thicket that turn. | New ground conditions and plant loss can trigger another cascade. |
 | 7. Admit arrivals | Check deck neighbors first, then nearby animals in Let them come. | Arrivals can count toward goals immediately but missed this turn's breeding and feeding. |
-| 8. Record progress | Long games update losses, weathered setbacks, wishes, dam effects and chapter goals. Daily games check the final wish after turn 16. | A wish is checked against the resulting patch. Briefly satisfying it between moves may not count. |
+| 8. Record progress | Long games update losses, weathered setbacks, wishes, dam effects and chapter goals. From rules 32 story goals also track weed-free and quiet turns. From rules 36 new weed arrivals do not interrupt those story counts. Daily games check the final wish after turn 16. | A wish is checked against the resulting patch. Briefly satisfying it between moves may not count. |
 | 9. Prepare the next move | Back in `playMove`, rotate or refill cards, reset slower additions and keep the wish near. | A saved move includes all these consequences. |
 
 ### Slower pace
@@ -123,6 +127,9 @@ The preview `lossesNext` plays the coming turn and returns its loss records, so 
 | [Water budget](../app/src/lib/waterBudget.ts) (Long and Let them come) | `forecastWater` computes the same balance the turn uses. The store includes soil, any hollow, crest damage and the outlet target. Before breeding, empty soil limits growth. During setbacks, apply losses and habitat changes. Prepare wear and repairs for the next turn. See [game design](game-design.md#water-in-every-patch). |
 | [Water box](../app/src/lib/waterView.ts) | The forecast plays three End moves on copies to identify plant losses if you do nothing. Job previews apply one move to a copy before forecasting. The history graph uses the stored amount and usable limit at each recorded turn. |
 | [Beaver pond](../app/src/lib/water.ts) in daily games | Water ranges from meadow through wet meadow and marsh to pond. Losing a dam drops the level. Plants feed beavers, beavers raise water and the new level changes which plants can stay. Dry years interrupt recovery. |
+| [Dry creek](../app/src/lib/dryCreek.ts), story rules 33 | Three independently mown openings close after four turns without a bank tree. Loss starts a fresh four-turn opening. Three thriving bank-tree kinds allow beaver arrival; four builders raise water one step every third turn, fewer lower it. Rising to pond kills one bank-tree kind and provides nesting holes before cascading losses. The final quiet run resets on a loss or weed spread, including spread before a crew pulls it. Water-life kinds must be unable to live at the dry meadow step. Generic field succession and the water budget do not run on this patch. |
+| First story creek, rules 34 | Beaver is excluded from new deals for both beats. Existing games use their original rules and deal. |
+| Dry creek deal, rules 35 | Water-dependent species that can live at pond, and their required providers, are selected before the rest of the dry-creek deal. They remain subject to normal habitat, food and arrival rules. Older deals and other places are unchanged. |
 | Pond and wet ground | Digging a pond releases reserved aquatic species. A dam can wet the surrounding ground. Wetland ratings change room for plants. These effects are distinct from the Beaver pond's water gauge. |
 | [Meadow](../app/src/lib/land.ts) | Woody growth moves open land toward young woods. Voles slow succession. Mowing restores open ground but can reduce grass dwellers and insects. A management plan can keep part open. |
 | [Backyard wood](../app/src/lib/land.ts) | Felling opens a gap immediately. Girdling delays the opening and leaves standing wood. Crowns close over time. Light helps both the understory and weeds. |
@@ -148,7 +155,7 @@ The score is recalculated from the surviving patch. It is possible to lose point
 | Connections | One per distinct linked pair. |
 | Pillars | Three per species with at least five links, or three links for a designated keystone. |
 | Threat and abundance | Two per threatened species (VU, EN or CR). Two per animal at seven or more individuals unless it is an unchecked outbreak. |
-| Daily milestones | Ten each for holding through the setback and meeting the final wish when the respective flags are set. |
+| Daily milestones | Ten each for holding through the setback and meeting the final wish or daily goal when the respective flags are set. |
 | Invasion | Subtract two per cover step across all invaders. |
 
 In the opening example the chain contributes 0 + 2 + 5 and the two pairs add 2. That is nine before bonuses or penalties. If the bird goes, five chain points and one link go with it. [points.ts](../app/src/lib/points.ts) compares consecutive states to explain the difference.

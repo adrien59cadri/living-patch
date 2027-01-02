@@ -28,7 +28,7 @@ Use the [simulation guide](simulation.md) to follow a turn, inspect a loss or re
 
 The first world patch sets the difficulty until the world restarts. Restarting a patch, a map or the whole world has a different scope. Keep achievements separate so a player can start over without losing their record. Settings has its own reset for achievements.
 
-For the upcoming story campaign, each patch offers its own work. Invite volunteers there before pulling weeds, reducing the herd or mowing; use weeding before training a crew, and a one-off hunt before a yearly hunt. A technique used in one patch is known in a later new patch, but volunteers must be invited locally. Each patch saves its starting knowledge for replay.
+For the story campaign, each patch offers its own work. Invite volunteers there before pulling weeds, reducing the herd or mowing; use weeding before training a crew, and a one-off hunt before a yearly hunt. A technique used in one patch is known in a later new patch, but volunteers must be invited locally. Each patch saves its starting knowledge for replay.
 
 **Saved games keep their rules.** The move log uses the original seed, version and help. Rules 24 made a one-time break with earlier saves and kept the balance of 23. Never repeat that reset. Changing a deck or an interaction can change a deal as surely as changing a formula. See [replay versions](implementation.md#long-games-and-replay-versions).
 
@@ -135,6 +135,8 @@ A pest damages its hosts and needs enemies instead of hand pulling. Check the ac
 - **In continuing games predators slow the ash borer.** With one kind of bird here that eats it, it spreads every second turn, with two every third, and so on. It never goes while an ash is left, so ash keeps dying. Birds eat many borers, but [predation alone may not control them](https://pmc.ncbi.nlm.nih.gov/articles/PMC3857315/). Daily patches keep the simpler rule, to stay casual.
 **Where the facts come from**: a pest is an invasive animal with a `suppresses` link to a plant, each with a source. Spongy moth on oaks from [Penn State Extension](https://extension.psu.edu/spongy-moth-impacts-to-oak-forests-in-pennsylvania), and the adelgid from [Pennsylvania DCNR](https://www.pa.gov/agencies/dcnr/conservation/forests-and-tree/insects-and-diseases/hemlock-woolly-adelgid.html). **Spotted lanternfly is left out**: it has been seen to kill [only grapevines, tree of heaven and black walnut saplings](https://extension.psu.edu/spotted-lanternfly-frequently-asked-questions), not the maples and cherries it feeds on here. **Simplified**: birds keep spongy moth low, but [do not stop an outbreak](https://webarchive.library.unt.edu/web/20130216084233/http:/na.fs.fed.us/wv/eis/info_bulletins/info_bull3.pdf), and woodpeckers alone [may not control ash borers](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3857315/).
 
+From rules 38, an unblocked flood removes vulnerable plants added this turn or starting End with one cover. Other vulnerable plants lose half their cover at impact, rounded up, after growth and feeding. A single remaining unit at impact is lost. Flood-tolerant plants, living banks and spill thresholds work as before. Daily games and saves through rules 37 keep full removal.
+
 A daily deal schedules invasions in the turn windows 2–4 and 7–9 and a setback in 11–13. Protection can cost 3 for a daily event or 8 for lasting work. The land can also protect itself. Three suitable bank species can hold a flood. A flood in the continuing water model needs at least two steps of spill to cause flood losses. Twenty kinds of plants soften blight. In the Élorn, seven kinds of hedge plants can hold soil against runoff. Without cover, clean-gravel species can leave.
 
 - **Mixed plants**: in a grassland experiment, leaf fungi took almost three times as much of single-species plots as of plots with 24 ([Mitchell and others 2002](https://doi.org/10.1890/0012-9658(2002)083[1713:EOGPSD]2.0.CO;2), abstract). It is grassland and leaf fungi, not trees, and the game's 20 kinds and half are game numbers.
@@ -171,6 +173,20 @@ On the map, a new patch takes help from every neighbor that can give it, without
 
 The [learning tree](../app/src/lib/tree.ts) controls which new jobs the player sees. Keep eligibility for replay independent of what the current device remembers learning. Copy map carries a region. Check the destination before replacing it. Personal sightings and game achievements serve different purposes.
 
+## Story campaign
+
+The invented first creek uses the Pennypack deck as a regional analogue. From rules 32 its first beat replaces ordinary chapter goals with at most two deer, three turns with no weeds remaining, and three bank-holding plant kinds. Its second needs eight animal kinds followed by five quiet turns: at least eight animals throughout, no species lost, no weed spreading or arriving, and the herd at two or fewer. From rules 34 beavers are absent from this first creek; older games keep their original deal.
+
+From rules 33 the invented dry creek opens next. Mowing opens one third; an unplanted opening closes after four turns. A lost bank tree leaves an opening that can be replanted. Three thriving kinds let beavers arrive; four raise water one step every third turn, while fewer let it fall. On a rise to pond, one bank-tree kind dies standing, leaving nesting holes. Black willow has room for 12 even when dry, so the three-tree goal is reachable. The final beat needs marsh, four beavers, four kinds that need water, and five turns without loss or weed spread. The patch permits one hunt, not a yearly hunt. [Penn State](https://extension.psu.edu/multiflora-rose-control-in-pastures) describes repeated mowing as rose control; the [Pennsylvania Game Commission](https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/beaver) describes beaver food and dams. The counts, timing, tree loss and capacity are game choices, not measurements of this fictional site. Older games keep their rules.
+
+From rules 35 the dry creek includes its available water-dependent species and their food in the deal, so the four-kind goal is not impossible merely because too few kinds were dealt. They still need suitable habitat and food to arrive or remain. Earlier deals and other places are unchanged.
+
+From rules 36 a new weed arriving at End does not interrupt the first creek's weed-free or quiet-turn counts, or the dry creek's quiet turns. For the weed-free count, only a weed present when the player ended the turn that stays through that turn resets progress; a weed removed and replaced by a new arrival does not. A weed that was present and spreads before a crew pulls it still interrupts quiet turns. Earlier games keep their original counters.
+
+From rules 37 the first creek asks for a deep-rooted rush, a bank shrub and a bank tree. Its field guide identifies the sourced examples; the opening deal makes them available. This chapter goal does not change flood protection: three bank-holding trees or shrubs still stop a flood. Earlier saves keep their original goal and deal.
+
+The [upstream story meadow](story-campaign.md#planned-an-upstream-meadow-and-fishing-pond) opens after the dry creek. It uses a separate campaign deck and existing moves, so an archive meadow keeps its own growth rules. Invite a group and cut each third in rotation (4 effort per cut). Then either continue manually or pay 9 once to rotate automatically every two turns. Six consecutive Ends must retain cover aged 3–7 turns, no third aged eight or more, three kinds of open-ground plants including a wildflower and four animal kinds. These are game thresholds.
+
 ## Campaign trial
 
 Settings enables year one of "Bring the creek back" (`campaigns` in the pack, `lib/campaign.ts`, `CampaignPage.tsx`).
@@ -180,7 +196,6 @@ Settings enables year one of "Bring the creek back" (`campaigns` in the pack, `l
 - **While you were away**: a patch stays as it was left, and what is new are `events` (`lib/events.ts`). Each is a move (`event`) made when the mission begins, so saved games and short codes replay it. It can't be undone.
 - **One decision after a mission.** Help goes to one of the two patches, and the other goes without. The screen takes what a choice does from the events of later missions (`effectsOf`), so it can't promise anything else.
 - **Upstream helps downstream**: when 4 beavers keep the dam, the next setback at the creek comes 6 turns later. At four sites in England, floods peaked lower and later after beavers had built dams ([study of 2021](https://doi.org/10.1002/hyp.14017)). Letting the pond drain is quicker, but gives the creek nothing. The 6 turns are a game rule, as are the numbers of all events.
-- **Wait** ends up to 5 turns, and stops when a species comes or goes, a weed moves in, a wish comes true, the water changes, something is in danger, or a setback is next. It is only in the campaign so far.
 - **Nobody gets stuck**: a mission can be tried again from its first turn, and left after 35 turns. What was not done waits for the next visit.
 - **IDs of missions and choices are kept in saved campaigns**, so never rename them. New events go at the end of `EVENT_IDS`, as short codes count them.
 
@@ -194,12 +209,16 @@ Settings enables year one of "Bring the creek back" (`campaigns` in the pack, `l
 | Threatened species | 2 |
 | Thriving animal (7 or more) | 2 |
 | Holding off the daily setback without buying protection | 10 |
-| Fulfilling the daily wish | 10 |
+| Meeting the daily wish or goal | 10 |
 | Each step of invader cover | −2 |
 
 Plants have no food-chain points on their own. Choosing a plant for its future links is an investment. Vulnerable, Endangered and Critically Endangered are the threatened categories. A pillar counts links in this patch.
 
 - **Keystone and well connected are two things.** A keystone species changes a lot for others; that is a judgement recorded in the data, with a reason. Links are only counted. The two overlap, but [links alone are a weak guide to which species matter most](https://pmc.ncbi.nlm.nih.gov/articles/PMC5008267/). So links earn the reward, and keystones earn it sooner. For plants the overlap is strong: [about 14% of plant genera support over 90% of moths and butterflies](https://pmc.ncbi.nlm.nih.gov/articles/PMC7666120/).
+
+### Daily goals
+
+Every other day a goal replaces the wish for the same ten points at the end of turn 16. The player can still earn stars by scoring well. Four deer and a missing plant call for at most two deer and ten or more plant kinds. A patch with each pullable weed at two cover needs all those weeds cleared and eight animal kinds. Starting with one plant, reach twenty species and lose none on turns 13–16. Lower Pennypack alternates only the first two. Practice keeps ordinary wishes.
 
 The computer estimates a good result for each deal. Stars use 25%, 55% and 85% of that score, rounded with a minimum of one. This adjusts for places with fewer recorded links. The search sees the pile, so the player can earn three stars without matching the search. A wish can be tapped for its conditions. Check variety and reachability across many days when changing the daily generator.
 

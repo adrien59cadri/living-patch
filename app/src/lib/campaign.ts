@@ -3,18 +3,15 @@ import type { CampaignWork } from '../../../pack-tools/lib/vocabulary';
 import type { Campaign, CampaignStep, Deck, Species, Symbiosis } from '../types';
 import { withGoals } from './chapters';
 import { wildGameIn } from './decks';
-import { lostNext } from './game';
 import { damBuilders, isOver } from './ground';
 import { BEAVERS_DAM } from './numbers';
-import { CAMPAIGN_WORK_RULES, LONG_RULES } from './rules';
-import { setbackOf } from './trouble';
+import { CAMPAIGN_WORK_RULES, LONG_RULES, STORY_BANK_MIX_RULES, STORY_CREEK_RULES } from './rules';
 import type { Board, GameState, Move } from './board';
 import { newSeed } from './gameStorage';
 import type { CampaignSave, LongGame } from './gameStorage';
 import { levelOf } from './level';
 import type { Level } from './level';
 import { makeMove, stateAt, timelineOf } from './timeline';
-import type { Timeline } from './timeline';
 
 /*
  * A campaign: missions one after another, on patches that stay. Its games are ordinary ones in which animals come
@@ -24,7 +21,30 @@ import type { Timeline } from './timeline';
 
 interface Data { species: Species[]; symbiosis: Symbiosis[]; decks: Deck[] }
 
+const FIRST_CREEK_DESCRIPTIONS: Record<string, string> = {
+  'bird_great-blue-heron': 'A large heron that waits motionless in shallow water, then strikes at fish, frogs and other small animals. It nests in colonies.',
+  'bird_wood-duck': 'A colourful duck that perches on branches and nests in large tree cavities, including those excavated by pileated woodpeckers.',
+  'insect_common-whitetail': 'A dragonfly of ponds, slow streams and open fields. Adults catch small flying insects; aquatic young hunt invertebrates and small tadpoles.',
+  'mammal_mink': 'A dark-brown swimmer that hunts along streams and ponds for frogs, fish, crayfish, muskrats and other small animals.',
+  'plant_black-willow': 'A fast-growing tree of streambanks and floodplains. Its spring catkins provide nectar and pollen for early bees, and its leaves feed many caterpillars.',
+  'plant_common-cattail': 'A tall wetland plant with brown seed heads. Its dense stands offer nesting cover for marsh birds, while muskrats use its rhizomes and seed fluff.',
+  'plant_fragrant-water-lily': 'A water plant with round floating leaves and large, sweet-smelling white flowers. Turtles and muskrats eat it.',
+  'plant_river-birch': 'A birch with peeling, tan bark that grows on riverbanks and floodplains, and moves into ground that floods have opened up.',
+  'reptile_painted-turtle': 'A turtle with red-orange markings on its shell. It basks on logs and rocks, eats water plants and small animals, and nests on land.',
+};
+
 export const newCampaign = (campaign: Campaign): CampaignSave => ({ id: campaign.id, done: 0, isPlaying: false, chosen: [], from: 0, games: {}, seconds: 0 });
+
+/** Restart one story patch and lock any later patches behind it again. */
+export function restartStoryPatch(campaign: Campaign, save: CampaignSave, place: string): CampaignSave {
+  const firstStep = campaign.steps.findIndex(step => step.place === place);
+  if (firstStep < 0) return save;
+  const games = Object.fromEntries(Object.entries(save.games).filter(([id]) => id !== place));
+  return { ...save, done: Math.min(save.done, firstStep), isPlaying: false, from: 0, games };
+}
+
+/** Restart the story map without touching other campaigns or game modes. */
+export const restartStoryLevel = (campaign: Campaign): CampaignSave => newCampaign(campaign);
 
 /** The mission that is next, or being played. None when the campaign is complete */
 export const stepOf = (campaign: Campaign, save: CampaignSave): CampaignStep | undefined => campaign.steps[save.done];
@@ -50,10 +70,20 @@ export function campaignBoard(campaign: Campaign, place: string, game: LongGame,
   const withTools = board && (game.rules ?? 0) >= CAMPAIGN_WORK_RULES && deck?.campaign_tools
     ? { ...board, campaignTools: deck.campaign_tools }
     : board;
+  const firstCreek = campaign.story && campaign.id === 'first_stream' && place === 'story_creek';
   const storyBoard = withTools && campaign.story
-    ? { ...withTools, campaignId: campaign.id, campaignKnownAtStart: game.campaignKnownAtStart ?? [] }
+    ? { ...withTools, campaignId: campaign.id, campaignKnownAtStart: game.campaignKnownAtStart ?? [],
+      ...(place === 'story_meadow' && { storyMeadow: true }),
+      ...(firstCreek && { firstStoryCreek: true, speciesById: new Map([...withTools.speciesById].map(([id, s]) =>
+        [id, FIRST_CREEK_DESCRIPTIONS[id] ? { ...s, functional_description: FIRST_CREEK_DESCRIPTIONS[id] } : s])) }) }
     : withTools;
-  return storyBoard && campaign.steps.filter(s => s.place === place).reduce((b, s) => withGoals(b, s.chapter, s.goals ?? []), storyBoard);
+  return storyBoard && campaign.steps.filter(s => s.place === place).reduce((b, s) => {
+    if (!campaign.story || (game.rules ?? 0) < STORY_CREEK_RULES || !s.replace_goals || !s.goals || !b.chapters) return withGoals(b, s.chapter, s.goals ?? []);
+    const goals = firstCreek && (game.rules ?? 0) >= STORY_BANK_MIX_RULES
+      ? s.goals.map(goal => goal.kind === 'bank_kinds' ? { kind: 'bank_mix' as const } : goal)
+      : s.goals;
+    return { ...b, chapters: b.chapters.map((chapter, i) => i === s.chapter - 1 ? { ...chapter, name: s.name, job: s.before, goals } : chapter) };
+  }, storyBoard);
 }
 
 /** What happened at the place of a mission since the last visit */
@@ -110,22 +140,3 @@ export const retryStep = (step: CampaignStep, save: CampaignSave): CampaignSave 
 };
 
 export const turnsIn = (moves: readonly Move[]) => moves.filter(m => m.type === 'end').length;
-
-/** At most this many turns go by at once */
-export const MOST_WAIT = 5;
-
-/** Ends turns until something happens that the player may want to act on. Always at least one */
-export function waitFrom(board: Board, line: Timeline): Timeline {
-  let next = line;
-  for (let turns = 0; turns < MOST_WAIT; turns++) {
-    const before = stateAt(next);
-    next = makeMove(board, next, { type: 'end' }) ?? next;
-    const after = stateAt(next);
-    const isQuiet = !isOver(after) && after.patch.length === before.patch.length && after.lost.length === before.lost.length
-      && after.long!.wishes === before.long!.wishes && after.water === before.water
-      && Object.keys(after.cover).every(id => before.cover[id] > 0)
-      && lostNext(board, after).length === 0 && setbackOf(board, after).strikes - after.turn > 1;
-    if (!isQuiet) break;
-  }
-  return next;
-}

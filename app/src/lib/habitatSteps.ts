@@ -9,6 +9,7 @@ import { fitAt, WATER, type Fit } from './water';
 import type { Species } from '../types';
 
 export function stepsOf(s: GameState) {
+  if (s.dryCreek && s.water !== undefined) return { title: 'Water and banks', now: s.water, steps: WATER, fit: (sp: Species, n: number) => fitAt(sp, n, true) };
   const ladder = ladderOf(s);
   if (ladder) return ladder;
   if (s.water !== undefined) return { title: 'Water and banks', now: s.water, steps: WATER, fit: (sp: Species, n: number) => fitAt(sp, n, true) };
@@ -34,6 +35,7 @@ export function fitWords(b: Board, s: GameState, id: string) {
 const rank = { none: 0, less: 1, full: 2 };
 export function helpFor(b: Board, s: GameState, fits: Fit[], now: number) {
   if (isOver(s) || fits[now] === 'full') return;
+  if (b.dryCreek) return 'Four beavers raise the water; without them it falls.';
   const lower = fits.some((fit, i) => i < now && rank[fit] > rank[fits[now]]);
   const job = (type: Move['type'], name: string) => {
     const price = priceOf(b, s, { type } as Move);
@@ -74,6 +76,7 @@ export function nextStep(b: Board, s: GameState) {
 }
 
 export function workPreview(b: Board, s: GameState, move: Move) {
+  if (b.dryCreek || b.storyMeadow) return;
   if (!['mow', 'mow_part', 'girdle', 'fell'].includes(move.type)) return;
   const price = priceOf(b, s, move);
   if (price === null || isOver(s)) return;

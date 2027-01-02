@@ -2,6 +2,7 @@
 import { hasMoreNearby } from './arrivals';
 import { campaignBlock, isActionId } from './campaignWork';
 import type { Board, Cost, GameState, Move } from './board';
+import { DRY_BANK_TREES } from './dryCreek';
 import { isEvent } from './events';
 import { damBuilders, isAtHome, isLasting, isOver, isThreatened, lacksBox } from './ground';
 import { THICKET } from './land';
@@ -11,7 +12,7 @@ import { canLive, nearbyOf } from './needs';
 import {
   AWAY_COST, BOX_COST, CHAPTER_POND_COST, CORRIDOR_COST, COST_PER_STEP, CREW_COST, CULL_COST, DAM_COST, DEER_FENCE_COST, DRAIN_COST,
   EFFORT_PER_TURN, FELL_COST, FENCE_COST, GAP_PLAN_COST, GIRDLE_COST, HUNT_COST, LADDER_COST, LASTING_COST, MEND_COST, MEND_WITHIN,
-  MOST_VOLUNTEERS, MOW_COST, MOW_PART_COST, MOW_PLAN_COST, NEW_WISH_COST, NURSERY_COST, OPEN_COST, PROTECT_COST, RAISE_SCARCEST,
+  MOST_VOLUNTEERS, MOW_COST, MOW_PART_COST, MOW_PLAN_COST, STORY_MOW_PLAN_COST, NEW_WISH_COST, NURSERY_COST, OPEN_COST, PROTECT_COST, RAISE_SCARCEST,
   SEED_COST, SHARE_COST, SWAP_COST, VOLUNTEER_COST, VOLUNTEER_COST_RISES, WALL_COST, WILD_EFFORT_PER_TURN, pullCost,
 } from './numbers';
 import { canGiveSeed, canHelp, raisable } from './nursery';
@@ -90,9 +91,9 @@ function waterPrice(board: Board, state: GameState, type: WaterWork): number | n
 /** Mowing a field, and letting light into a wood */
 function landPrice(board: Board, state: GameState, type: LandWork): number | null {
   switch (type) {
-    case 'mow_part': return state.woody && !state.long?.hasMowing ? MOW_PART_COST : null;
+    case 'mow_part': return (state.meadow ? state.meadow.last !== state.turn : state.woody) && !state.long?.hasMowing ? MOW_PART_COST : null;
     case 'mow': return state.woody && state.woody >= THICKET && !state.long?.hasMowing ? MOW_COST : null;
-    case 'mow_plan': return state.woody !== undefined && (state.long?.chapter ?? 1) > 1 && !state.long!.hasMowing ? MOW_PLAN_COST : null;
+    case 'mow_plan': return state.woody !== undefined && (state.long?.chapter ?? 1) > 1 && !state.long!.hasMowing ? (board.storyMeadow ? STORY_MOW_PLAN_COST : MOW_PLAN_COST) : null;
     case 'girdle': return canOpen(board, state) && state.opensAt === undefined ? GIRDLE_COST : null;
     case 'fell': return canOpen(board, state) ? FELL_COST : null;
     case 'gap_plan': return !!state.light && (state.long?.chapter ?? 1) > 1 && !state.long!.keepsGaps ? GAP_PLAN_COST : null;
@@ -105,12 +106,14 @@ export function priceOf(board: Board, state: GameState, move: Move): number | nu
   if (!board.grazer && (herdAction(move.type) || (move.type === 'event' && ['hunters', 'deer_came'].includes(move.id)))) return null;
   switch (move.type) {
     case 'shell': case 'stock': case 'survey': return settlementPrice(state.settlement, move.type);
-    case 'add': return state.row.includes(move.id) && canLive(board, state, move.id) ? costOf(board, state, move.id).total : null;
+    case 'add': return state.row.includes(move.id) && canLive(board, state, move.id)
+      && (!board.dryCreek || !DRY_BANK_TREES.includes(move.id) || state.dryCreek?.slots.some(slot => slot && !slot.tree))
+      ? costOf(board, state, move.id).total : null;
     case 'pull': return state.cover[move.id] > 0 && !board.invaders.find(i => i.species.id === move.id)?.pest ? pullCost(state.cover[move.id]) : null;
     case 'fence': return state.patch.includes(move.id) && board.browsed.has(move.id) && !state.fenced.includes(move.id) ? FENCE_COST : null;
     case 'box': return lacksBox(board, state, move.id) && [...state.patch, ...state.row, ...nearbyOf(board, state)].includes(move.id) ? BOX_COST : null;
     case 'seed': case 'share': case 'open': case 'ladder': case 'corridor': return mapPrice(board, state, move.type, 'id' in move ? move.id : '');
-    case 'cull': return state.herd > 0 ? CULL_COST : null;
+    case 'cull': return state.herd > 0 && (!board.dryCreek || state.culls === 0) ? CULL_COST : null;
     case 'wall': return !isLasting(board) && state.herd > 0 && !isWalled(state) && !state.long?.hasDeerFence ? WALL_COST : null;
     // Where animals come by themselves there is half the effort, and the deer cost as much
     case 'hunt': return !state.isHunted && (state.long?.chapter !== 1 || board.animalsCome) ? HUNT_COST : null;
@@ -128,7 +131,8 @@ export function priceOf(board: Board, state: GameState, move: Move): number | nu
       return protect && !isDone && isExposed(board, state) ? (isLasting(board) ? LASTING_COST : PROTECT_COST) : null;
     }
     case 'pond': case 'build': case 'mend': case 'outlet': case 'close': case 'drain': case 'dam': return waterPrice(board, state, move.type);
-    case 'mow_part': case 'mow': case 'mow_plan': case 'girdle': case 'fell': case 'gap_plan': return landPrice(board, state, move.type);
+    case 'mow_part': return board.dryCreek ? state.dryCreek?.slots.some(slot => !slot) ? MOW_PART_COST : null : landPrice(board, state, move.type);
+    case 'mow': case 'mow_plan': case 'girdle': case 'fell': case 'gap_plan': return landPrice(board, state, move.type);
     case 'goOn': return state.long && isOver(state) ? 0 : null;
     // What happened between two visits of a campaign. Never offered as a button
     case 'event': return state.long && isEvent(move.id) ? 0 : null;

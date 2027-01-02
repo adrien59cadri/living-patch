@@ -7,10 +7,29 @@ import { longGameIn, wildGameIn } from '../../lib/decks';
 import type { Board, GameState } from '../../lib/board';
 import { play, startGame } from '../../lib/game';
 import { raisable } from '../../lib/nursery';
+import { campaignBoard } from '../../lib/campaign';
+import { LONG_RULES } from '../../lib/rules';
+import { MARSH } from '../../lib/water';
 import { Land } from './Land';
+import { AboutSheet } from './AboutSheet';
 
 const { species, symbiosis, decks } = buildIndexes([basePack]);
 const COMING = /You can arrange a yearly hunt from chapter 2/;
+
+it('shows a first-creek species description without mentioning beavers', () => {
+  HTMLDialogElement.prototype.showModal ??= function () { this.open = true; };
+  HTMLDialogElement.prototype.close ??= function () { this.open = false; };
+  const data = buildIndexes([basePack]);
+  const story = data.storyCampaigns.find(c => c.id === 'first_stream')!;
+  const board = campaignBoard(story, 'story_creek', {
+    seed: 'long-story001~empty_bank', moves: [], rules: LONG_RULES,
+  }, { ...data, decks: data.storyDecks })!;
+  render(<MemoryRouter><AboutSheet board={board} state={startGame(board)} id="plant_black-willow"
+    over={false} onClose={() => {}} onAdd={() => {}}>In the patch</AboutSheet></MemoryRouter>);
+  const dialog = screen.getByRole('dialog', { name: /About Black Willow/i });
+  expect(dialog).toHaveTextContent(/catkins/i);
+  expect(dialog).not.toHaveTextContent(/beavers?/i);
+});
 
 describe('the yearly hunt on the deer tile', () => {
   const show = (board: Board, state: GameState) => render(<Land board={board} state={state} onMove={() => {}} only={['deer']} />);
@@ -70,6 +89,17 @@ describe('the beaver tile', () => {
     show([food], [{ id: BEAVER, reason: 'left: its last food went' }]);
     expect(screen.getByText('It left: its last food went')).toBeInTheDocument();
   });
+});
+
+it('warns about the next pond rise before a small beaver population grows', () => {
+  const dryDeck = buildIndexes([basePack]).storyDecks.find(d => d.id === 'story_dry_creek')!;
+  const board = wildGameIn(dryDeck, species, symbiosis, 'long-dry1~dry_thicket')!;
+  const start = startGame(board);
+  const willow = 'plant_black-willow';
+  render(<MemoryRouter><Land board={board} state={{
+    ...start, water: MARSH, patch: [willow, 'mammal_beaver'], count: { [willow]: 8, mammal_beaver: 3 },
+  }} onMove={() => {}} /></MemoryRouter>);
+  expect(screen.getByRole('region', { name: 'Dry creek stages' })).toHaveTextContent('may die standing, leaving nesting holes');
 });
 
 describe('the tile for what comes from next door', () => {

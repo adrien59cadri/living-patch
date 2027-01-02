@@ -68,6 +68,7 @@ export interface Board {
   /** Plants deer eat, and whether deer damage them badly enough to pick them first */
   browsed: Map<string, boolean>;
   /** Left out of the guided game */
+  dailyGoal?: import('./dailyGoals').DailyGoal;
   wish: Wish | null;
   /** A game without an end: invaders and setbacks keep coming, and one wish follows another */
   isLong?: boolean;
@@ -122,9 +123,13 @@ export interface Board {
   /** Knowledge this story-campaign game began with, fixed for replay. */
   campaignKnownAtStart?: CampaignWork[];
   campaignId?: string;
+  firstStoryCreek?: boolean;
+  /** The story-only dry creek, from its own rules version. */
+  storyMeadow?: boolean;
+  dryCreek?: boolean;
   /** The setbacks of a long game, in turn */
   setbacks?: Setback[];
-  /** Room for fewer than usual of a species. Only the guided game uses it */
+  /** Board-specific room for a species. */
   room?: Record<string, number>;
 }
 
@@ -148,6 +153,8 @@ export interface GameState {
   /** What there is to spend on new species */
   effort: number;
   patch: string[];
+  /** Planted this turn, before roots can hold against a flood. */
+  freshPlants?: string[];
   row: string[];
   deck: string[];
   /** How many of each species in the patch. See countOf */
@@ -175,6 +182,9 @@ export interface GameState {
   /** Only where the game starts behind a dam: from 0, a meadow, to 3, a pond */
   water?: number;
   store?: Store;
+  /** The three openings in the dry creek's thicket. Null means a closed third. */
+  meadow?: { ages: number[]; cuts: number; last: number; streak: number };
+  dryCreek?: { slots: ({ until: number; tree?: string } | null)[]; quiet: number };
   /** Only on an old field: how far shrubs and trees have closed in, from 0, open, to 3, young woods, or 4 with `goesOn` */
   woody?: number;
   /** True where the field grows past young woods, on to shady woods */
@@ -187,6 +197,7 @@ export interface GameState {
   opensAt?: number;
   /** Only at a slower pace: young plants, each with the turn at which it is grown */
   growing?: Record<string, number>;
+  lastDailyLoss?: number;
   lost: Loss[];
   /** The player has paid to stop the setback */
   isProtected: boolean;
@@ -202,6 +213,8 @@ export interface GameState {
     chapter?: number; began?: number; isDone?: boolean;
     /** The last turn that ended with an invader here */
     lastInvader?: number;
+    /** Story goals track the last weedy or otherwise interrupted turn separately. */
+    lastWeed?: number; lastUnquiet?: number;
     /** Trained volunteers pull out invasive plants */
     hasCrew?: boolean;
     retreat?: Retreat;
@@ -282,7 +295,7 @@ export interface Score {
 
 /** What a deck decides about its games. Everything else is the same for all. */
 export type Neighbor = NonNullable<Deck['neighbors']>[number];
-export type DeckRules = Pick<Deck, 'settlement' | 'region' | 'lands' | 'grazer' | 'grazing' | 'invader_every' | 'neighbors' | 'begins_with' | 'opens' | 'roads'> & { help?: Help; start?: Start };
+export type DeckRules = Pick<Deck, 'settlement' | 'region' | 'lands' | 'grazer' | 'grazing' | 'invader_every' | 'neighbors' | 'begins_with' | 'opens' | 'roads'> & { id?: string; help?: Help; start?: Start };
 /** One of several patches that help together, and which species it gave */
 export interface Giver { place: string; name: string; gives: string[] }
 /** What the player's other patches and the opened streams give a new game. Without a patch, `place` and `name` are empty. Kept with that game, so changing the other patch later can't change it */
@@ -306,7 +319,7 @@ export interface Help {
 export type Ground = Pick<GameState, 'store' | 'long' | 'water' | 'woody' | 'goesOn' | 'light'>;
 
 /** What still keeps an animal nearby from coming, or null when it comes at the end of this turn */
-export type Lack = { kind: 'invader'; id: string } | { kind: 'need'; need: Need } | { kind: 'ground' } | { kind: 'food'; have: number; takes: number };
+export type Lack = { kind: 'invader'; id: string } | { kind: 'need'; need: Need } | { kind: 'ground' } | { kind: 'food'; have: number; takes: number } | { kind: 'bank_trees'; have: number };
 
 export interface Cost {
   total: number;

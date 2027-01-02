@@ -29,11 +29,12 @@ describe('planning ahead', () => {
     }
   });
 
-  it('names only what one more card would open, and counts the rest of the pile', () => {
+  it('separates what one more card would open from the rest of the pile', () => {
     for (const board of boards) {
       const state = startGame(board);
       const { ready, close, far } = couldCome(board, state);
-      expect(ready + close.length + far.plants + far.hunters + far.animals).toBe(state.deck.length);
+      expect(ready + close.length + far.length).toBe(state.deck.length);
+      expect(new Set([...close.map(entry => entry.id), ...far]).size).toBe(close.length + far.length);
       for (const { id, needs, pull } of close) {
         expect(canLive(board, state, id)).toBe(false);
         expect(needs.length > 0 || !!pull).toBe(true);

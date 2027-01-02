@@ -1,3 +1,4 @@
+import { scheduledDay } from './dailyGoals';
 import { playable } from './rules';
 import { nextMap } from './recordStore';
 import { LEVELS, LEVEL_IDS, levelMark, levelOf } from './level';
@@ -71,6 +72,12 @@ export const isNewPlayer = (): boolean => !read(GUIDE_KEY).done && PLAYED_BEFORE
 export const saveGuideDone = () => write(GUIDE_KEY, { done: true });
 
 export const readSeed = (day: string): string => readProgress(day).seed;
+
+export function dayForPlace(day: string, place: string): string {
+  const original = place === 'pennypack' ? day : day + '@' + place;
+  if (Object.hasOwn(readProgress(day).moves, original) || readBest(original) || hasBrokenDay(day, original)) return day;
+  return scheduledDay(day, place);
+}
 
 export function readMoves(day: string, seed: string): Move[] {
   const moves = readProgress(day).moves[seed];
@@ -263,7 +270,7 @@ export function saveLongBest(place: string, wishes: number): number {
 
 /** The shelves with a long game on them that was begun */
 export const startedLong = (): string[] => Object.entries(longGames()).flatMap(([id, entry]) => entry?.game?.moves?.length && playable(entry.game.rules) ? [id] : []);
-export const worldPlaces = () => Object.entries(longGames()).flatMap(([id, entry]) =>
+const worldPlaces = () => Object.entries(longGames()).flatMap(([id, entry]) =>
   id.endsWith('/wild') && playable(entry?.game?.rules) ? [placeOf(id)] : []);
 /** Includes games that cannot be replayed, for replacement warnings. */
 export const storedWorldPlaces = () => Object.keys(longGames()).filter(id => id.endsWith('/wild') && hasStoredLong(id)).map(placeOf);

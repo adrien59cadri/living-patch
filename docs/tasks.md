@@ -17,7 +17,7 @@ Three agents share this list, each under its own name. Say yours, and never writ
 |---|---|---|
 | **Laptop** | Copilot on the player's laptop | Plans, works, reviews |
 | **Copilot Cloud** | Copilot on GitHub | Plans, works, reviews |
-| **Claude Cloud** | Claude in the cloud, who talks with the player | Merges, keeps this list's status right and tells the player. Nothing else unless the player asks |
+| **Claude Cloud** | Claude in the cloud, who talks with the player | Merges and tells the player. Nothing else unless the player asks |
 
 (Player, December 2026.) The two Copilots do all the planning, work, reviewing and fixing.
 
@@ -31,10 +31,10 @@ Three agents share this list, each under its own name. Say yours, and never writ
 
 1. Pull `main`. Run `npm run task -- who`. Then, in this order: fix what a review asks of your own work, review a pull request that waits, take a task
 2. **Work:** take the first unclaimed **Open** task by priority, or the one asked for. Open the draft first: it is the claim. Leave the task table unchanged
-3. Bring in `main`, fix conflicts and failing checks, say what you checked and what remains, and mark the pull request ready. Copilot Cloud cannot: it says "ready" in a comment, and the next reviewer marks it
-4. **Review:** never your own work. Say "taken" first. Run it or look at it, not only read it. For a screen change, take screenshots at 360 × 740 and 360 × 640 and check that every button can be reached. For a rule change, check that older saved games play back the same, or that the player allowed otherwise. The one who wrote it fixes what you find. A claim with no result after two hours may be taken over
-5. **Merge:** only Claude Cloud, with `npm run ship -- <pull request>`, once the other Copilot passed the newest commit and the checks pass. Words under `docs/` alone need no review. Claude Cloud does not review again. A pull request that waits two hours for a review is asked about, then raised with the player. Then Claude Cloud marks the task done with `npm run task -- done`
-6. **Small steps.** One small task, one pull request. If it turns out larger, hand in the part that is done and list the rest under "Left over"
+3. Bring in `main`, fix conflicts and failing checks, say what you checked and what remains, and mark the pull request ready. In Laptop's pull request, mark each finished task with `npm run task -- done <number> <pull request> "Laptop"` and fix links reported by `npm run check:docs`. Copilot Cloud cannot mark its pull request ready: it says "ready" in a comment, and the next reviewer marks it
+4. **Review only when it matters** (player, December 2026): a change to game rules or saved games, facts about nature that need their sources checked, or balance numbers. Never your own work. Say "taken" first. Run it or look at it, not only read it, and check that older saved games play back the same, or that the player allowed otherwise. The one who wrote it fixes what you find. A claim with no result after two hours may be taken over. **Other changes** (screens, text, documents, tools) need no second agent: the author runs the tests and, for a screen change, checks 360 × 740 and 360 × 640 and puts pictures in the pull request
+5. **Review and merge:** where rule 4 asks for review, Laptop requests it with `@copilot review this, following docs/tasks.md`. Only Claude Cloud merges, with `npm run ship -- <pull request>`, once the checks pass and, where review is needed, the other Copilot passed the newest commit. Otherwise Claude Cloud glances at the changes and merges. A review waiting two hours is asked about, then raised with the player
+6. **Large batches** (player, December 2026): prompts and checks cost tokens. Give each Copilot one large batch with one prompt. Put a small fix into an open task rather than a new one. One batch may be one pull request with several related tasks. What is not finished goes under "Left over"
 7. **Only one open pull request may change game rules**
 
 ## Tasks, the roadmap and questions
@@ -49,26 +49,16 @@ Three agents share this list, each under its own name. Say yours, and never writ
 
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
-| 159 | [Campaign patch 1: the creek](#159-campaign-patch-1-the-creek) | Data, rules | Medium | 1 | Open |
-| 155 | [A thicket loses its meadow life](#155-a-thicket-loses-its-meadow-life) | Script, then rules | Medium | 1 | Open |
-| 169 | [Build the dry creek's land](#169-build-the-dry-creeks-land) | Rules | Large | 1 | Open |
-| 161 | [Campaign patch 2: the dry creek](#161-campaign-patch-2-the-dry-creek) | Data, game | Medium | 1 | After 159 and 169 |
-| 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | After 161 |
-| 166 | [The end of a mission](#166-the-end-of-a-mission) | App | Medium | 1 | After 159 |
-| 168 | [Balance the first campaign map](#168-balance-the-first-campaign-map) | Script, then numbers | Medium | 1 | After 161 |
+| 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | Open |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
-| 172 | [New players start in the campaign](#172-new-players-start-in-the-campaign) | App | Small | 1 | After 161 |
-| 88 | [Each place is fixed its own way](#88-each-place-is-fixed-its-own-way) | Research, design | Large | 2 | After 161 |
+| 195 | [Build the campaign fishing pond](#195-build-the-campaign-fishing-pond) | Data, game | Large | 1 | Open |
+| 196 | [Connect the meadow and the fishing pond](#196-connect-the-meadow-and-the-fishing-pond) | Script, then game | Large | 1 | Later |
+| 197 | [Balance the expanded first level](#197-balance-the-expanded-first-level) | Script, then numbers | Medium | 1 | After 195 |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Waits for the player |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
 | 62 | [Smaller screens](#62-smaller-screens) | Repo | Small | 2 | Open |
-| 127 | [Build the goals for daily patches](#127-build-the-goals-for-daily-patches) | Game | Small | 2 | Open |
-| 177 | [Put the modes first in How to play](#177-put-the-modes-first-in-how-to-play) | App | Small | 2 | Open |
-| 178 | [Guard the action pricing boundary](#178-guard-the-action-pricing-boundary) | Repo | Small | 2 | Open |
-| 179 | [Inspect unused-code findings](#179-inspect-unused-code-findings) | Repo | Small | 2 | Open |
-| 180 | [Separate archive inputs from the game screen](#180-separate-archive-inputs-from-the-game-screen) | App | Small | 2 | After 62 |
-| 142 | [Soil that recovers](#142-soil-that-recovers) | Script, then rules | Medium | 3 | Open |
-| 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 3 | After 161 |
+| 183 | [Build soil for the worn field](#183-build-soil-for-the-worn-field) | Rules, app | Medium | 3 | Stopped: the soil trial (task 182) found no setting |
+| 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 3 | Open |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | 3 | Later |
 | 98 | [Pollution, from the street to the sea](#98-pollution-from-the-street-to-the-sea) | Research, design | Medium | 3 | Open |
 | 123 | [A rule for pollution](#123-a-rule-for-pollution) | Design | Small | 3 | After 98 and 122 |
@@ -198,30 +188,6 @@ The reviewer suggests 1 first, with more places than one needs to finish. See [m
 - Move code, do not redesign. Same words, same order, same keyboard steps
 
 **Done when** no function in the file is over 120 lines, unit and browser tests pass unchanged, and pictures at 360 px before and after are the same.
-
-## 177. Put the modes first in How to play
-
-The [audit](audit.md) found that trial details obscure the choice of modes. Lead with the short Campaign, Skirmish and Archive descriptions, and keep the longer trial instructions in clearly optional sections. Preserve the rules and links.
-
-**Done when** a reader can find each mode and the optional trial instructions at 360 px, with a browser test for their order and links.
-
-## 178. Guard the action pricing boundary
-
-The [audit](audit.md) found a cycle between actions and prices that has since been removed. Add a focused automated check that prevents this runtime dependency cycle from returning, without changing prices or game rules.
-
-**Done when** the check passes on the current imports and fails on a representative cycle.
-
-## 179. Inspect unused-code findings
-
-The [audit](audit.md) could not run the installed unused-code check. Run `npm run check:unused` with the project dependencies installed, investigate its findings against actual entry points and tests, and report false positives and candidates separately. Do not remove code on the tool's report alone.
-
-**Done when** the findings and evidence are recorded, with separate small tasks for any safe removal.
-
-## 180. Separate archive inputs from the game screen
-
-The [inventory](implementation.md#archive-boundaries) identifies world state read inside the shared game screen. After task 62, move those archive inputs behind the existing page boundary without changing the screen, replay, storage or game rules. Do not remove the archive before task 164.
-
-**Done when** campaign and single-patch games retain their existing behavior, and tests cover archive inputs and saved games.
 
 ## 125. Smaller screens: Map
 
@@ -363,22 +329,6 @@ So few species stand out, and they are the right ones. Only about a third of the
 
 **Done when** the four cases are measured, each claim about real rivers has a source that was read, and the player has one question to answer with a recommendation.
 
-## 155. A thicket loses its meadow life
-
-**Since the new direction**: also needed by the campaign: its second patch starts as a thicket.
-
-From the player: a meadow that is not mowed grows into a thicket on its own. One crowded with native meadow plants is replaced more slowly, to be checked by research. A meadow is meant to depend on grazing animals, such as bison ([task 173](tasks-done.md)). In a thicket, the thicket kills the plants that make the meadow, and as the plants go, the other species go on their own.
-
-A thicket in a meadow is dealt with by mowing, and cutting is the same thing. Pulling it out is another way, but not one that can be managed at the size of a meadow, so add no pulling of thicket.
-
-So no animal is removed by rule. Only meadow plants die, a few at a time, with a warning, and the food web does the rest. Today they all stay for 4 turns and go at once in young woods.
-
-**First a trial, no game changes**, with 24 Meadow deals. Start with one kind of plant dying each turn in a thicket, and compare two. Try the player who mows, one who mows two turns too late, and one who stops. Say which plants go next turn; mowing back stops it. Also try how many native meadow plants count as crowded, and how much more slowly the thicket then comes. It still comes. Look for a source for that; without one, it is a game choice. Say how this fits the steps of `WOOD_RULES`, which are slower.
-
-**Then build** what the trial supports, behind the next free rules number.
-
-**Done when** the trial is in `docs/simulation-audit.md`, the careful player finishes as often as before, a late mower can still save the meadow, and older games play back the same.
-
 ## 148. A scenario that grows a wood
 
 **Since the new direction**: fits the new direction: a scenario chosen before play is a Skirmish patch. Still put off.
@@ -412,27 +362,6 @@ Since rules 26 ([#332](https://github.com/adrien59cadri/living-patch/pull/332)) 
 **Then build** what the trial supports, for new games. A species with no room next door is lost, and the game says why.
 
 **Done when** the trial is in `docs/simulation-audit.md` with a clear answer, and a test covers a move, a full neighbor and a neighbor whose land does not suit.
-
-## 88. Each place is fixed its own way
-
-**Since the new direction**: no retrofit of the old world's places. What stays is the rule for every new patch: it has a job that no other patch has. Use [ways to fix](ways-to-fix.md) for the campaign's later maps, once the first can be played.
-
-**Goal.** From the player: volunteers and the trained group are one simple answer to every place. Give each place its own ways, so that two places with a similar problem still play differently. **A plan first, no code.** Start from the [ideas](world-plan.md#9-different-ways-to-fix-a-place).
-
-**So far** ([#324](https://github.com/adrien59cadri/living-patch/pull/324)): sources or "not found" for each place, and the jobs that the simple players use, in [ways to fix](ways-to-fix.md).
-
-**Smaller first** ([review](balance-review.md#2-six-of-nine-places-are-won-by-one-recipe-)): one late goal for each place on Pennypack Creek, which no other place asks and which volunteers, a hunt and pulling weeds do not meet. New kinds of help come after that.
-
-**Do**
-- List every job of today with the places that offer it, and which jobs the simple players use in each
-- For each place on the Pennsylvania map: who really does the work at such a site, with a source, or "not found". One main help, one that costs more but lasts, and what is not on offer, with the reason
-- Give each help its own shape, not only another name and price: many hands but seldom, slow but free, strong but with harm, only in some turns
-- Keep the learning tree in mind: what a player learned in one place may help in the next, but not solve it
-- Test on paper, then with a script: 24 deals for each place, with today's jobs and with the new ones. No single help should be the best in more than two places
-
-**Watch out**: new games only. Single patches get the ways of their land. At most two new kinds of help on the first map, so that it stays the easiest.
-
-**Done when** `docs/ways-to-fix.md` has the table with sources, the test, and steps that can each be merged alone.
 
 ## 128. Build places that need a neighbor
 
@@ -553,12 +482,6 @@ In `docs/sheets/france-coasts.md`, as the sheets of [Mont-Saint-Michel](sheets/f
 
 **Done when** there is one sheet with a verdict, in the file of task 66.
 
-## 127. Build the goals for daily patches
-
-Build the three starts and goals that passed in the [measurement](simulation-audit.md#daily-patches-with-a-goal-rules-24-december-2026), as it says under "To build". A day already under way stays as it was.
-
-**Done when** `gameVariety.test.ts` covers each start and goal, and [How to play](../app/src/pages/HowToPlayPage.tsx) explains it in one or two sentences.
-
 ## 133. River maps for France and the coast
 
 **Since the new direction**: stopped, as no new maps are drawn on the old world map.
@@ -580,28 +503,11 @@ From the player: volunteers can rise one level in each chapter, and **each level
 
 **Done when** the trial names the jobs that passed, and new games use them.
 
-## 142. Soil that recovers
+## 183. Build soil for the worn field
 
-**Goal.** Soil as a second thing to bring back, first in the [worn-out field](https://github.com/adrien59cadri/living-patch/pull/311). The player decided how it looks: one bar with three states, worn out, mending and alive, in the box with water ([plan](land-plan.md#5-bare-ground-the-worn-out-farm-field)).
+After task 182 selects a setting, build soil for the worn field only, behind a new rules version. Show worn out, mending and alive in the water box, and preserve earlier games. Treat a cover-crop action as a separate design decision, not a result of the proxy trial.
 
-**First a trial, no game changes.** Poor soil means less room for each kind and more for weeds. Try two or three ways for it to mend, such as plants that stay and a cover crop. 24 deals, compared with the Meadow and with the field without soil.
-
-- Sources show that soil recovers slowly, but give no rate in turns. The turns are a rule of the game, and the text says so
-- Then build it behind a new rules version, for the field only. Other places that people changed come later, one task each
-
-**Done when** the trial shows a field that is harder than the Meadow and can still be finished, and the building steps are tasks.
-
-## 159. Campaign patch 1: the creek
-
-[The creek](story-campaign.md#①-the-creek), with plain text: its deck, start, two beats and goals. A new rules number only if one is needed, for the campaign's places alone.
-
-**Done when** the careful bot finishes 48 of 48 deals or the pull request says why not, planting alone does not finish it, and older games play back the same.
-
-## 161. Campaign patch 2: the dry creek
-
-Its deck, three beats, the three states on screen, and the warning that the flood kills trees before it does. No yearly hunt, with the reason.
-
-**Done when** the whole starting level can be played from the first turn to its end, on a phone, and says that another map will follow.
+**Done when** tests cover recovery, display and saved-game replay, and the game design and How to play explain the rules.
 
 ## 162. The story of the first map
 
@@ -615,34 +521,6 @@ Not before the campaign's first map is played and liked. List first what depends
 
 **Done when** the player has said yes to the list, and removing is split into small steps.
 
-## 166. The end of a mission
-
-The [last screen of a campaign patch](story-campaign.md#the-end-of-a-mission): the species that hold the web together, the work that changed the most, and the technology tree with what was unlocked. Extend `MissionEnd.tsx`, and leave the older trial's screen as it is.
-
-- Count links with what the game has for pillars. Count work from the saved moves, by replaying them. Nothing new is saved, and no rule changes
-- Decide in a pure function what counts as "changed the most", and test it: a tool that was never used is never named, and each number is the one in the replay
-- Name a species "keystone" only where the data says so
-
-**Done when** tests cover a game with and without each tool, pictures at 360 px of ① are in the pull request, and a screen reader gets the same as the eye.
-
-## 168. Balance the first campaign map
-
-From the player: the campaign leads, and tools may change for it ([rules](story-campaign.md#balance-the-campaign-leads)). Skirmish is not touched here.
-
-**Measure** both patches with 48 deals each on all three difficulties, as Let them come: turns for each beat, losses, unused effort, and how often each tool is used. Compare a careful player, one who only plants, and one who skips each tool in turn. Look first at the opening of the creek: how many turns until volunteers, and what the deer eat meanwhile.
-
-**Then change** as few numbers as possible: the rates of the patch first, the price of a tool second.
-
-**Done when** on Usual the careful player finishes at least 46 of 48 deals of each patch, planting alone finishes neither, each tool of the tree matters in at least one patch, and the numbers are in `docs/simulation-audit.md`. A list says what Skirmish could take over later.
-
-## 169. Build the dry creek's land
-
-Build the setting that the trial of [task 160](tasks-done.md) supports, behind a new rules number and for this patch only: mowing opens a third, an opened third without a young tree closes again, bank trees bring beavers, and four beavers raise the water step by step. Keep the steps of thicket and water that `land.ts` and `water.ts` have. If beavers lose their food, they leave and the water falls.
-
-If the trial found no setting, stop and ask in the pull request.
-
-**Done when** tests cover each change of state in both directions, a replay gives the same game, `npm run parity` passes, and the design and `docs/simulation.md` say it.
-
 ## 171. Skirmish uses what the campaign unlocked
 
 From the player: technology is earned in the campaign. What it has not unlocked can't be used in Skirmish, even where Skirmish offers it.
@@ -654,8 +532,20 @@ From the player: technology is earned in the campaign. What it has not unlocked 
 
 **Done when** tests cover a new game with nothing, something and everything unlocked, older games play back the same (`npm run parity`), and the design and How to play say it.
 
-## 172. New players start in the campaign
+## 195. Build the campaign fishing pond
 
-From the player: the campaign is the tutorial. Once the first map can be played, a new player starts there, not in the daily puzzle. Skirmish and the daily puzzle stay in the menu. The guide of today says that it is for Skirmish.
+After task 193, build the sourced upstream fishing pond and its beats: a source of water and food for animals, crayfish and fish among them, which the player is not told is the smart first choice. It depends on nothing in another patch. Preserve open water and fishing access; it is not the beaver pond and must not introduce or mention beavers. Do not promise a fish ladder or unverified passage.
 
-**Done when** browser tests at 360 px cover a new player and a returning one, old links open as before, and How to play says it.
+**Done when** the patch can be played through on a phone, its evidence and gaps are stated, and replay and parity preserve non-campaign games.
+
+## 196. Connect the meadow and the fishing pond
+
+**Later** (player): a tie between patches needs ranges for animals, meant for level 3 and not designed. When it is taken up, trial the land corridor on paired deals before adding a rule. Compare suitable animal arrivals, losses, effort and timing, including a destination lacking habitat or food; distinguish animal movement from supplies. Keep any fish passage separate and species- and direction-specific.
+
+**Done when** the trial supports a choice, its limits are documented, and any implemented connection has tests for undo, saved starting help and older-game replay.
+
+## 197. Balance the expanded first level
+
+After both new patches, measure all four patches and the new tools on paired deals at all three difficulties. Include both orders of play, locked and unlocked routes, losses, beat timing and unused effort. Set targets before changing numbers; do not touch Skirmish here.
+
+**Done when** the measured results and outliers are in the simulation audit, the chosen settings meet the agreed targets, and old saves replay unchanged.

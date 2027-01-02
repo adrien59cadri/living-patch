@@ -27,10 +27,9 @@ export default function PlayMenuPage() {
   const { preferences } = useUserPreferences();
   const [params] = useSearchParams();
   const [resume] = useState(() => resumeOf(decks, dailySeed(new Date())));
-  const { long, day, isNew } = resume;
+  const { long, day } = resume;
 
-  // The first visit goes straight to the guided patch
-  if (isNew || params.has('guide')) return <Navigate to={`${TODAY}${params.has('guide') ? '?guide=1' : ''}`} replace />;
+  if (params.has('guide')) return <Navigate to={`${TODAY}?guide=1`} replace />;
 
   const regions = [...new Set([...decks, ...planned].map(d => d.region))];
   return (

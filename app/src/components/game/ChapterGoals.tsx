@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { goalsNow } from '../../lib/chapters';
 import { finishSummary } from '../../lib/finishSummary';
 import type { Board, GameState } from '../../lib/board';
@@ -13,11 +14,13 @@ export function ChapterGoals({ board, state }: { board: Board; state: GameState 
   const next = board.chapters[number];
   return (
     <section aria-label="Goals of this chapter" className="rounded-lg border border-emerald-300 bg-white px-3 py-2 text-sm text-stone-800">
-      <p className="mb-2 text-stone-700">{finishSummary(board.setting.id, board.rules ?? 0, !!board.settlement)}</p>
+      {(!board.campaignTools || board.dryCreek) && <p className="mb-2 text-stone-700">{board.dryCreek
+        ? 'Finish with four beavers, marsh or pond, and four kinds that need water. If water falls, grow their food again.'
+        : finishSummary(board.setting.id, board.rules ?? 0, !!board.settlement)}</p>}
       <h2 className="font-semibold text-stone-900"><span aria-hidden="true">{chapter.icon}</span> Chapter {number}: {chapter.name}</h2>
       <p className="text-xs text-stone-600">{chapter.job}</p>
       <ul className="mt-1.5 space-y-1">
-        {goals.map(goal => (
+        {goals.map((goal, i) => (
           <li key={goal.text}>
             <div className="flex items-baseline gap-2">
               <span role="img" aria-label={goal.met ? 'Met' : 'Not met yet'} className={goal.met ? 'text-emerald-700' : 'text-stone-500'}>{goal.met ? '☑' : '☐'}</span>
@@ -25,6 +28,7 @@ export function ChapterGoals({ board, state }: { board: Board; state: GameState 
               <span className="max-w-[45%] shrink-0 text-right text-xs text-stone-600">{goal.progress}</span>
             </div>
             {open && <p className="pl-6 text-xs text-stone-600">{goal.help}</p>}
+            {chapter.goals[i].kind === 'bank_mix' && <p className="pl-6 text-xs"><Link to="/learn/stream-banks" className="font-medium text-emerald-700 underline">Field guide: roots and the bank</Link></p>}
           </li>
         ))}
       </ul>

@@ -1,7 +1,9 @@
+import { FLOOD_RULES } from '../../lib/rules';
 import { fitWords } from '../../lib/habitatSteps';
 import { useEffect, useRef, useState } from 'react';
 import { canMoreCome } from '../../lib/arrivals';
 import { lossesNext, movesOnNext } from '../../lib/game';
+import { DRY_BANK_TREES } from '../../lib/dryCreek';
 import { groundNote, lacksBox, damBuilders, isThreatened, nameOf } from '../../lib/ground';
 import { pestEatenBy } from '../../lib/invaders';
 import { blockerOf, canLive, missingFor, settledBy, unlockedBy } from '../../lib/needs';
@@ -79,18 +81,16 @@ interface Props {
   /** Left out in the guided game when it is not time for them */
   onSwap?: () => void;
   onEnd?: () => void;
-  /** Ends quiet turns in a row, until something happens. Only in a campaign so far */
-  onWait?: () => void;
   /** Shows what could still come, and keeps a card that can't be added yet in view. Not in the guided game */
   planAhead?: boolean;
 }
 
 /** The species on offer. Stays at the bottom of the screen, and scrolls sideways. */
-export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, onWait, planAhead = false }: Props) {
+export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, planAhead = false }: Props) {
   const [isAhead, setAhead] = useState(false);
   const [step, setStep] = useState<OneStep | null>(null);
   const ahead = planAhead ? couldCome(board, state) : null;
-  const waiting = ahead ? ahead.ready + ahead.close.length + ahead.far.plants + ahead.far.hunters + ahead.far.animals : 0;
+  const waiting = ahead ? ahead.ready + ahead.close.length + ahead.far.length : 0;
   // What was marked is forgotten once it can be added, or has left the pile
   const marked = isAhead ? ahead?.close.find(e => e.id === step?.id) : undefined;
   const opens = new Set(marked?.needs.flat());
@@ -124,7 +124,6 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, onWait, planA
           >
             {state.row.length === 0 && board.animalsCome ? 'Other animals' : 'Swap all'} · {SWAP_COST}
           </button>}
-          {onWait && <button onClick={onWait} disabled={losing > 0} title="Ends up to 5 turns, until something happens" className={`${ACTION_STYLE} whitespace-nowrap px-3 py-1.5 text-sm`}>Wait ⏩</button>}
           {onEnd && <button onClick={onEnd} className="whitespace-nowrap rounded-lg bg-stone-800 px-3 py-1.5 text-sm font-medium text-white hover:bg-stone-900">End turn</button>}
         </div>
       </div>
@@ -143,7 +142,7 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, onWait, planA
           <button onClick={() => setAhead(!isAhead)} aria-expanded={isAhead} className="mb-1 py-1 text-xs font-medium text-emerald-700 underline">
             <span aria-hidden="true">{isAhead ? '▼' : '▲'} </span>What could come ({waiting})
           </button>
-          {isAhead && <AheadPanel board={board} ahead={ahead} row={state.row} shown={marked?.id ?? null} onShow={setStep} onRead={onRead} />}
+          {isAhead && <AheadPanel board={board} ahead={ahead} row={state.row} shown={marked?.id ?? null} onShow={setStep} />}
         </>
       )}
       {state.row.length === 0 && (
@@ -158,7 +157,8 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, onWait, planA
           const playable = canAdd(board, state, id);
           const cost = costOf(board, state, id).total;
           const isFull = !playable && addsLeft(board, state) === 0 && canLive(board, state, id);
-          const tooDear = !playable && !isFull && canLive(board, state, id);
+          const needsOpening = board.dryCreek && DRY_BANK_TREES.includes(id) && !state.dryCreek?.slots.some(slot => slot && !slot.tree);
+          const tooDear = !playable && !isFull && !needsOpening && canLive(board, state, id) && cost > state.effort;
           const name = nameOf(board, id);
           const fit = groundNote(board, state, id) && fitWords(board, state, id);
           return (
@@ -167,7 +167,7 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, onWait, planA
               data-opens={opens.has(id) || undefined}
               className={`flex w-[8.75rem] shrink-0 snap-start scroll-ml-4 flex-col rounded-lg border p-2 ${opens.has(id) ? 'border-emerald-600 ring-2 ring-inset ring-emerald-600' : 'border-stone-300'} ${playable ? 'bg-white' : 'bg-stone-100'}`}
             >
-              {opens.has(id) && <p className="mb-1 text-xs font-semibold leading-4 text-emerald-800">Opens {nameOf(board, marked!.id)}</p>}
+              {opens.has(id) && <p className="mb-1 text-xs font-semibold leading-4 text-emerald-800">Helps a waiting species</p>}
               <button onClick={() => onRead(id)} aria-haspopup="dialog" className="flex flex-col text-left">
                 <span className="flex items-center gap-2">
                   <Photo board={board} id={id} className={`h-10 w-10 rounded-md text-xl ${playable ? '' : 'grayscale'}`} />
@@ -186,21 +186,21 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, onWait, planA
                   {isThreatened(board.speciesById.get(id)!) && <span className="font-medium text-amber-800">Threatened +{THREATENED_BONUS}. </span>}
                   {!fit && groundNote(board, state, id) && <span className="font-medium text-amber-800">{state.light !== undefined ? '☀️' : state.woody === undefined ? '💧' : '🌾'} {groundNote(board, state, id)}. </span>}
                   {riskWords(board, state, id) && <span className="font-medium text-amber-800">⚠️ {riskWords(board, state, id)}. </span>}
-                  {wouldBeHit(board, state, id) && <span className="font-medium text-amber-800">{setback.icon} {setback.risk}. </span>}
+                  {wouldBeHit(board, state, id) && <span className="font-medium text-amber-800">{setback.icon} {setback.id === 'flood' && (board.rules ?? 0) >= FLOOD_RULES ? 'A flood removes fresh plantings and takes half of established cover, rounded up' : setback.risk}. </span>}
                   {board.browsed.get(id) && <span className="font-medium text-amber-800">🦌 Deer like it. </span>}
                   {shortReason(board, state, id)}
                 </span>
               </button>
-              {id === leaving && <p className="mt-1 text-xs leading-4 text-stone-600"><span aria-hidden="true">↻ </span>Makes way unless you add this turn</p>}
+              {id === leaving && <p className="mt-1 text-xs leading-4 text-stone-600"><span aria-hidden="true">↻ </span>Goes at the end of the turn unless you add it</p>}
               <CardLinks board={board} state={state} id={id} />
               <button onClick={() => onRead(id)} aria-haspopup="dialog" aria-label={`Read more about ${name}`} className="mt-auto pt-1 text-left text-xs font-medium text-emerald-700 underline">Read more</button>
               <button
                 onClick={() => onAdd(id)}
                 disabled={!playable}
-                aria-label={playable ? `Add ${name} for ${cost} effort` : isFull ? `${name} can be added next turn` : tooDear ? `${name} costs ${cost} effort, you have ${state.effort}` : `${name} can't be added yet`}
+                aria-label={playable ? `Add ${name} for ${cost} effort` : needsOpening ? `Mow a third before adding ${name}` : isFull ? `${name} can be added next turn` : tooDear ? `${name} costs ${cost} effort, you have ${state.effort}` : `${name} can't be added yet`}
                 className="mt-1.5 rounded-lg bg-emerald-700 py-2 text-sm font-medium text-white hover:bg-emerald-800 disabled:bg-stone-200 disabled:text-stone-600"
               >
-                {playable ? `Add · ${cost}` : isFull ? 'Next turn' : tooDear ? `Costs ${cost}` : 'Not yet'}
+                {playable ? `Add · ${cost}` : needsOpening ? 'Mow a third first' : isFull ? 'Next turn' : tooDear ? `Costs ${cost}` : 'Not yet'}
               </button>
             </li>
           );

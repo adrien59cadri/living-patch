@@ -27,7 +27,7 @@ export const LANDS = ['woods', 'meadow', 'creek', 'marsh', 'beaver_pond', 'old_f
 export type Land = (typeof LANDS)[number];
 
 /** Work in the first story campaign's technology tree. */
-export const CAMPAIGN_WORK = ['volunteer', 'pull', 'crew', 'cull', 'hunt', 'mow_part', 'fence'] as const;
+export const CAMPAIGN_WORK = ['volunteer', 'pull', 'crew', 'cull', 'hunt', 'mow_part', 'fence', 'mow_plan'] as const;
 export type CampaignWork = (typeof CAMPAIGN_WORK)[number];
 
 /**
@@ -108,6 +108,11 @@ export const LIGHTS = {
   shade: { label: 'Deep shade' },
 } as const;
 export type Light = keyof typeof LIGHTS;
+
+/** Broad soil moisture conditions reported for a plant in a regional guide. */
+export const SOIL_MOISTURE = ['dry', 'moist', 'wet'] as const;
+/** Relative root depth as described by a source, not a measured game threshold. */
+export const ROOT_DEPTHS = ['shallow', 'medium', 'deep'] as const;
 
 /** What is eaten of an animal, when a link is only about that */
 export const ANIMAL_PARTS = {

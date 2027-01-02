@@ -1,5 +1,5 @@
 /** What a player can plan for: the order of the cards on offer, and what waits further down the pile */
-import { groundNote, nameOf } from './ground';
+import { groundNote } from './ground';
 import { blockerOf, canLive, risksOf, unmetNeeds } from './needs';
 import type { Board, GameState } from './board';
 
@@ -30,8 +30,8 @@ export interface Ahead {
   risky: number;
   /** One card away from being possible */
   close: OneStep[];
-  /** Further off, only counted, so that nothing is given away */
-  far: { plants: number; hunters: number; animals: number };
+  /** Further off, without their needs */
+  far: string[];
 }
 
 /**
@@ -41,8 +41,7 @@ export interface Ahead {
 export function couldCome(board: Board, state: GameState): Ahead {
   const pile = state.deck.filter(id => !(board.animalsCome && board.needs.has(id)));
   const obtainable = new Set([...state.row, ...pile].filter(id => canLive(board, state, id)));
-  const hunters = new Set([...board.hunters.values()].flat());
-  const ahead: Ahead = { ready: 0, risky: 0, close: [], far: { plants: 0, hunters: 0, animals: 0 } };
+  const ahead: Ahead = { ready: 0, risky: 0, close: [], far: [] };
   for (const id of pile) {
     if (canLive(board, state, id)) {
       ahead.ready += 1;
@@ -58,8 +57,7 @@ export function couldCome(board: Board, state: GameState): Ahead {
     // Ground that is wrong for it, or a pest, takes more than one card
     const isClose = groundNote(board, state, id) === null && !blocker?.pest && needs.every(n => n.length > 0) && (needs.length > 0 || !!blocker);
     if (isClose) ahead.close.push({ id, needs, ...(blocker && { pull: blocker.species.id }) });
-    else ahead.far[!board.needs.has(id) ? 'plants' : hunters.has(id) ? 'hunters' : 'animals'] += 1;
+    else ahead.far.push(id);
   }
-  ahead.close.sort((a, b) => nameOf(board, a.id).localeCompare(nameOf(board, b.id)));
   return ahead;
 }

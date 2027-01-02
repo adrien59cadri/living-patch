@@ -83,6 +83,7 @@ export const DRAIN_COST = 3;
 export const MOW_PART_COST = 4;
 export const MOW_COST = 5;
 export const MOW_PLAN_COST = 20;
+export const STORY_MOW_PLAN_COST = 9;
 /** Letting light into a wood: a tree killed standing, one cut down, and one taken out whenever a gap closes */
 export const GIRDLE_COST = 3;
 export const FELL_COST = 5;

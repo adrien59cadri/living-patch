@@ -8,7 +8,7 @@ import { dailySeed } from '../lib/random';
 import { LONG_RULES } from '../lib/rules';
 import { totalOf } from '../lib/score';
 import type { Board, GameState } from '../lib/board';
-import { begunPlaces, newSeed, readLong, readOpen, saveOpen, readLongBest, restartLong, saveLong, saveMode, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed, builtLadders, madeCorridors, openedStreams, worldLevel, hasBrokenDay, hasResetDay, hasStoredLong, keepUnreplayable } from '../lib/gameStorage';
+import { dayForPlace, begunPlaces, newSeed, readLong, readOpen, saveOpen, readLongBest, restartLong, saveLong, saveMode, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed, builtLadders, madeCorridors, openedStreams, saveLearned, worldLevel, hasBrokenDay, hasResetDay, hasStoredLong, keepUnreplayable } from '../lib/gameStorage';
 import { firstsIn, saveFirsts, savePatchRecord } from '../lib/records';
 import { usePuzzle } from '../hooks/usePuzzle';
 import { longGameIn, wildGameIn } from '../lib/decks';
@@ -32,6 +32,7 @@ import { useUserPreferences } from '../hooks/useUserPreferences';
 import { Opens } from '../components/game/Opens';
 import { Game } from '../components/game/Game';
 import type { Shelf } from '../components/game/Game';
+import { archiveWorld } from './archiveWorld';
 
 /** Where the game is set. A choice once the loaded data covers more than one place. */
 function PlacePicker({ places, place, onChange }: { places: Deck[]; place: Deck; onChange: (id: string) => void }) {
@@ -112,7 +113,8 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
     if (map) saveOpen(map.scope);
     if (!isClosed) saveMode(mode, place.id, isPractice);
   }, [mode, place, isPractice, map, isClosed]);
-  const puzzle = usePuzzle(place && !isLong ? place : null, species, symbiosis, seed);
+  const puzzleSeed = place && !isLong && !isPractice && place.state !== 'development' ? dayForPlace(today, place.id) : seed;
+  const puzzle = usePuzzle(place && !isLong ? place : null, species, symbiosis, puzzleSeed);
   const [longSeed, setLongSeed] = useState<string | null>(null);
   // Each endless mode keeps its own game in each place
   const shelfId = place && (mode === 'wild' ? `${place.id}/wild` : place.id);
@@ -243,12 +245,12 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
           <button onClick={recover} className={`${ACTION_STYLE} mt-3 px-3 py-2`}>Keep a copy and start over</button>
           {recoveryError && <p role="alert" className="mt-2">Could not complete the restart. Reload before trying again; the original is unchanged or kept in a recovery copy.</p>}
         </section>
-        : longBoard && restored.line ? <Game key={`${mode}/${longBoard.seed}/${run}`} initialLine={restored.line} board={longBoard} goal={null} region={place.region} shelf={longShelf(longBoard, shelfId, map ? state => saveOpen(map.scope, opensNow(place.id, { board: longBoard, state }, map.all)) : undefined)} place={place.id} mode={mode} connected={connected.map(c => asPlace(c.deck))} mapOf={mode === 'wild' ? state => ({
+        : longBoard && restored.line ? <Game key={`${mode}/${longBoard.seed}/${run}`} initialLine={restored.line} board={longBoard} goal={null} region={place.region} shelf={longShelf(longBoard, shelfId, map ? state => saveOpen(map.scope, opensNow(place.id, { board: longBoard, state }, map.all)) : undefined)} place={place.id} mode={mode} connected={connected.map(c => asPlace(c.deck))} world={() => archiveWorld(place.id, connected.map(c => c.deck), place.region)} saveLearned={saveLearned} mapOf={mode === 'wild' ? state => ({
           path: backToMap, name: asPlace(place, longBoard.setting.id).name,
           nextDoor: nextDoor({ deck: place, board: longBoard, state }, pathsNow(paths, openedStreams(), madeCorridors()), decks, id => begunPlaces([id]).length > 0,
             id => !map?.closed.some(d => d.id === id) || readOpen(map.scope).includes(id) || opensNow(place.id, { board: longBoard, state }, map.all).includes(id)),
         }) : undefined} opens={map && place.state !== 'development' ? state => <Opens place={place.id} closed={map.closed.map(d => asPlace(d))} kept={readOpen(map.scope)} board={longBoard} state={state} /> : undefined} />
-        : puzzle && restored.line ? <Game key={`${puzzle.board.seed}/${run}`} initialLine={restored.line} board={puzzle.board} goal={puzzle.goal} shelf={shelfOfDay(puzzle.board, today)} place={place.id} mode={mode} />
+        : puzzle && restored.line ? <Game key={`${puzzle.board.seed}/${run}`} initialLine={restored.line} board={puzzle.board} goal={puzzle.goal} shelf={shelfOfDay(puzzle.board, today)} place={place.id} mode={mode} world={() => archiveWorld(place.id, [])} />
         : puzzle === undefined ? <p role="status" className="py-8 text-center text-sm text-stone-600">Preparing {isPractice ? 'your' : "today's"} patch…</p> : (
         <p className="py-8 text-center text-sm text-stone-500">
           The game needs more species. Turn on the 0-base pack in Settings.
