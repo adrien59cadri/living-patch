@@ -8,7 +8,7 @@ import { inletLife, pondEnd } from '../fishing';
 import { priceOf } from '../prices';
 import { replayGame } from '../replayGame';
 import { LONG_RULES } from '../rules';
-import { stateAt } from '../timeline';
+import { goTo, makeMove, stateAt } from '../timeline';
 
 const data = buildIndexes([basePack]);
 const story = { ...data, decks: data.storyDecks };
@@ -57,4 +57,25 @@ describe('fishing pond', () => {
       }
     }
   });
+});
+
+it('charges only for available work and undoes each job independently', () => {
+  const line = pondPlayer(board);
+  for (const type of ['runoff_cut', 'skim', 'landing'] as const) {
+    const i = line.moves.findIndex(m => m.type === type);
+    expect(i).toBeGreaterThan(0);
+    const before = stateAt(goTo(line, i));
+    const after = stateAt(goTo(line, i + 1));
+    expect(before.effort - after.effort).toBe({ runoff_cut: 6, skim: 2, landing: 4 }[type]);
+    if (type === 'skim') {
+      expect(after.fishing!.algae).toBe(before.fishing!.algae - 2);
+      expect(after.fishing!.reduced).toBe(before.fishing!.reduced);
+    } else {
+      expect(priceOf(board, after, { type })).toBeNull();
+      expect(type === 'landing' ? before.fishing!.access : before.fishing!.reduced).toBe(false);
+    }
+    const redo = makeMove(board, goTo(line, i), { type })!;
+    expect(stateAt(redo)).toEqual(after);
+    expect(stateAt(goTo(redo, i))).toEqual(before);
+  }
 });

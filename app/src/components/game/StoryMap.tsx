@@ -64,12 +64,17 @@ export function StoryMap({ campaign, decks, games, done, pondFirst, onBegin, onB
   const [askingToRestartLevel, setAskingToRestartLevel] = useState(false);
   const steps = route(campaign, pondFirst);
   const choice = canChoose(campaign, done, games);
-  const mapPlaces = places.map(step => {
+  const mapPlaces = places.map((step, index) => {
+    const active = steps[done]?.place === step.place || (choice && step.place === 'story_fishing');
+    const finished = steps.every((s, i) => s.place !== step.place || i < done);
+    const locked = index >= 2 && steps.slice(done).some(s => s.place === 'story_dry_creek')
+      ? 'Locked until the dry creek is finished' : 'Locked until the previous patch is finished';
     const deck = decks.find(d => d.id === step.place);
     return {
       name: deck?.name ?? step.name,
-      active: steps[done]?.place === step.place || (choice && step.place === 'story_fishing'),
-      finished: steps.every((s, index) => s.place !== step.place || index < done),
+      active, finished,
+      status: finished ? 'Finished' : active ? 'Open' : locked,
+      statusIcon: finished ? '✓' : active ? '○' : '🔒',
 
     };
   });
@@ -77,11 +82,8 @@ export function StoryMap({ campaign, decks, games, done, pondFirst, onBegin, onB
   const secondFinished = mapPlaces[1]?.finished;
 
   const selected = drawings.some(option => option.id === drawing) ? drawing : 'landscape';
-  const labels = [
-    `① ${firstFinished ? '✓' : mapPlaces[0]?.active ? '○' : '🔒'} Creek`,
-    `② ${secondFinished ? '✓' : mapPlaces[1]?.active ? '○' : '🔒'} Dry creek`,
-    `③ ${mapPlaces[2]?.finished ? '✓' : mapPlaces[2]?.active ? '○' : '🔒'} Meadow`, `④ ${mapPlaces[3]?.finished ? '✓' : mapPlaces[3]?.active ? '○' : '🔒'} Fishing pond`,
-  ];
+  const labels = ['Creek', 'Dry creek', 'Meadow', 'Fishing pond'].map((name, index) =>
+    `${['①', '②', '③', '④'][index]} ${mapPlaces[index]?.statusIcon ?? '🔒'} ${name}`);
   return (
     <section aria-label="Campaign map" className="space-y-3 rounded-xl border border-stone-200 bg-white p-4">
       {onBack && <button onClick={onBack} className="rounded-lg border border-stone-300 px-3 py-2 font-medium hover:bg-stone-50">← Campaign levels</button>}
@@ -90,10 +92,9 @@ export function StoryMap({ campaign, decks, games, done, pondFirst, onBegin, onB
       <div className="relative overflow-hidden rounded-xl border border-emerald-800/20 bg-emerald-50">
         <StoryMapDrawing drawing={selected} firstFinished={!!firstFinished} secondFinished={!!secondFinished} />
         {mapPlaces.map((place, index) => {
-          const status = place.finished ? 'Finished' : place.active ? 'Open' : 'Locked until the previous patch is finished';
+          const { status, statusIcon } = place;
           const landscape = index === 3 ? 'upstream fishing pond' : index === 2 ? 'upstream meadow' : index === 1 ? place.finished ? 'downstream restored pond' : 'downstream creek' : 'upstream creek';
           const locked = !place.finished && !place.active;
-          const statusIcon = place.finished ? '✓' : place.active ? '○' : '🔒';
           return <button key={index} type="button" onClick={() => place.active ? onBegin(places[index].place) : list.current?.scrollIntoView({ block: 'nearest' })}
             aria-label={`${index + 1}. ${place.name}, ${status}, ${landscape}`}
             style={{ left: `${positions[selected][index][0]}%`, top: `${positions[selected][index][1]}%` }}
@@ -120,15 +121,13 @@ export function StoryMap({ campaign, decks, games, done, pondFirst, onBegin, onB
       <ol ref={list} className="space-y-2">
         {places.map((step, i) => {
           const current = choice ? step : steps[done];
-          const { active, finished } = mapPlaces[i];
+          const { active, finished, status, statusIcon } = mapPlaces[i];
           const deck = decks.find(d => d.id === step.place);
           const game = games[step.place];
-          const state = finished ? 'Finished' : active ? 'Open' : 'Locked until the previous patch is finished';
-          const stateIcon = finished ? '✓' : active ? '○' : '🔒';
           return <li key={step.id} className="rounded-lg border border-stone-200 p-3">
             <strong><span aria-hidden="true">{step.icon}</span> {deck?.name ?? step.name}</strong>
             {deck?.in_short && <p className="mt-1">{deck.in_short}</p>}
-            <p className="mt-2 text-xs"><span aria-hidden="true">{stateIcon}</span>{active ? ' Open' : finished ? ' Finished' : <span className="sr-only"> {state}</span>}</p>
+            <p className="mt-2 text-xs"><span aria-hidden="true">{statusIcon}</span>{active ? ' Open' : finished ? ' Finished' : <span className="sr-only"> {status}</span>}</p>
             {active
               ? <button onClick={() => onBegin(step.place)} className="mt-2 block rounded-lg bg-emerald-700 px-3 py-2 font-medium text-white hover:bg-emerald-800">Begin {current.name}</button>
               : null}

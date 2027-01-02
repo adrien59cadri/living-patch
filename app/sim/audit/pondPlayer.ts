@@ -6,7 +6,7 @@ import { dealOf } from '../../src/lib/level';
 import { makeMove, stateAt, timelineOf } from '../../src/lib/timeline';
 import { choose, end } from './bot';
 
-export type PondPolicy = 'both' | 'buffer' | 'source' | 'skim' | 'noAccess';
+export type PondPolicy = 'both' | 'buffer' | 'source' | 'skim' | 'noAccess' | 'noSkim';
 export function pondPlayer(board: Board, policy: PondPolicy = 'both') {
   const random = seededRandom(dealOf(board.seed));
   let line = timelineOf(board, [])!;

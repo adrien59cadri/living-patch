@@ -76,7 +76,7 @@ Both are invented places on a small stream in eastern Pennsylvania. The second o
 
 **What the level teaches.** Patch ①: take away what does the harm, and the land recovers. Patch ②: prepare the land, and an animal finishes the work.
 
-### Planned: an upstream meadow and fishing pond
+### An upstream meadow and fishing pond
 
 The player added a **meadow ③** and a **fishing pond ④**, both upstream of ①, from the [walk notes](notes/2026-12-30-walk.md#level-1-part-2-creek-ponds-and-meadow). These are invented places in the same eastern Pennsylvania watershed, not claims about Peace Valley Park. Both open after ②. Choose either first, finish it and then play the other. A save that finished the meadow can begin the pond. The level page shows the planned places and offers three drawings of the same map; its choice stays on the device until a later task removes the chooser.
 

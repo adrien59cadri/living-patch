@@ -395,9 +395,9 @@ test('four patches and three map drawings work on a phone and the choice survive
     await expect(chooser.getByRole('button', { name: `Using ${name}` })).toHaveAttribute('aria-pressed', 'true');
     await expect(map.getByRole('button', { name: '1. The creek, Open, upstream creek' })).toBeVisible();
     await expect(map.getByRole('button', { name: /2\. The dry creek, Locked/ })).toBeVisible();
-    await expect(map.getByRole('button', { name: '3. Meadow, Locked until the previous patch is finished, upstream meadow' })).toBeVisible();
-    await expect(map.getByRole('button', { name: '4. Fishing pond, Locked until the previous patch is finished, upstream fishing pond' })).toBeVisible();
-    await expect(map.getByRole('button', { name: /Begin (Meadow|Fishing pond)/ })).toHaveCount(0);
+    await expect(map.getByRole('button', { name: '3. Meadow, Locked until the dry creek is finished, upstream meadow' })).toBeVisible();
+    await expect(map.getByRole('button', { name: '4. Fishing pond, Locked until the dry creek is finished, upstream fishing pond' })).toBeVisible();
+    await expect(map.getByRole('button', { name: /Begin (The first rotation|The green water)/ })).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
     if (process.env.MAP_PICTURE_DIR) await page.screenshot({ path: `${process.env.MAP_PICTURE_DIR}/task-190-192-${name.toLowerCase()}-740.png`, fullPage: true });
   }

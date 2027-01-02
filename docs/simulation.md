@@ -135,6 +135,12 @@ The preview `lossesNext` plays the coming turn and returns its loss records, so 
 | [Backyard wood](../app/src/lib/land.ts) | Felling opens a gap immediately. Girdling delays the opening and leaves standing wood. Crowns close over time. Light helps both the understory and weeds. |
 | Élorn valley | Hedge-forming plants hold soil back. Runoff can drive out species that require clean gravel. Habitat engineering can therefore protect a fish without feeding it. |
 
+### Story fishing pond
+
+Only the new story deck has this surface counter. The stream gauge is the inlet. The four initially covered sections of the pond do not disappear when the inlet runs low. After volunteers arrive, reduce the fertilizer source once (6 effort, `N`) or skim up to two sections immediately (2, `A`). From beat two, preserve a casting spot once (4, `J`). Each action replays from its move and undo restores the previous state.
+
+At End, after losses and arrivals, count living bank-holding kinds. Add one algae section for an untreated source and one for fewer than two such kinds. Subtract one for clearing, then clamp to zero through four. The second beat counts consecutive Ends with both treatments, at most one covered section, access and at least four animal kinds. Any lapse resets the five-turn run. None of these numbers is a field measurement.
+
 ## How species travel
 
 **Within a patch.** In Let them come, plants are cards and four animals wait nearby. `lackOf` checks blocking invaders, ground, required providers and food abundance, in that order. An animal normally needs four food individuals at home or six away. Up to two ready animals enter together. If none comes, a blocked candidate can make way for a ready one. The deal tries to offer a plant that helps. Two individuals come, and four food individuals leave room for just those two, so young need six. [settling.ts](../app/src/lib/settling.ts) names the steps for the player (home ready, here, raising young) and changes no rule.

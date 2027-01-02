@@ -16,7 +16,7 @@ December 2026. What comes next, and ideas that are not tasks yet. Nothing here h
 The game becomes a **[story campaign](story-campaign.md)** and **Skirmish**, the single patches of today. The world map becomes an **archive**: nothing new is built for it, and it goes away in the end (the player, December 2026).
 
 1. Done: [invaders that count only if they stay](https://github.com/adrien59cadri/living-patch/pull/340) and [the end goal in words](https://github.com/adrien59cadri/living-patch/pull/342). Next [a thicket that loses its meadow life](tasks-done.md). Both ways to play gain from them
-2. **The campaign's first map**: the two playable creeks, the [upstream meadow and fishing pond](story-campaign.md#planned-an-upstream-meadow-and-fishing-pond). Balance the creeks first, then build and measure the added places after their evidence and the player's decisions
+2. **The campaign's first map**: the two playable creeks, the [upstream meadow and fishing pond](story-campaign.md#an-upstream-meadow-and-fishing-pond). Measure both orders of play at all three difficulties
 3. **What each old patch is good for** ([task 163](tasks-done.md)), before the second map is chosen
 4. **Skirmish**: [goals for daily patches](game-design.md#daily-goals). For both, [tools in the encyclopedia](tasks-done.md)
 5. **Take the old world away** ([task 164](tasks.md#164-take-the-old-world-away)), once the campaign stands by itself

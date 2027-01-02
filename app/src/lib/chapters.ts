@@ -406,7 +406,7 @@ export function goalsNow(board: Board, state: GameState): Progress[] {
       }
       case 'pond_access': return count('Keep the fishing spot and wildlife for five turns', state.fishing!.streak, 5, 'Open a fishing spot. Keep two bank plant kinds, at least three open sections and four animal kinds for five turns.');
       case 'rotation': return count('Mow each third once', state.meadow?.cuts ?? 0, 3, 'Invite volunteers. Mow one third at a time, about two turns apart. Sow grasses and wildflowers between cuts.');
-      case 'refuge': return count('Keep a living refuge for six turns', state.meadow?.streak ?? 0, 6, 'Keep three open-ground plants including a wildflower, four animal kinds and cover aged 3–7 turns. No third can reach 8. Mow every two turns or pay volunteers once.');
+      case 'refuge': return count('Keep a living refuge for six turns', state.meadow?.streak ?? 0, 6, 'Keep three open-ground plants including a wildflower, four animal kinds and cover aged 3–7 turns. No third can reach 8. Mow every two turns or pay volunteers once. If manual cuts leave little for plants, try the yearly hunt and weed crew.');
       case 'dry_open': return count('Open all three thirds', state.dryCreek?.slots.filter(Boolean).length ?? 0, 3, 'Mow each third. An opening without a young bank tree closes after four turns.');
       case 'dry_trees': return count('Three bank trees thriving', dryTrees(board, state), 3, `Grow black willow, silver maple and river birch to ${THRIVING_AT} each. Fence them against deer.`);
       case 'dry_pond': {
