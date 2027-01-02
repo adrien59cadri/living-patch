@@ -4,6 +4,7 @@ Newest first, each with its pull request. Open ones are in [tasks](tasks.md). Nu
 
 - 123 Laptop ([#464](https://github.com/adrien59cadri/living-patch/pull/464))
 - 206 Laptop ([#468](https://github.com/adrien59cadri/living-patch/pull/468))
+- 62 Laptop ([#463](https://github.com/adrien59cadri/living-patch/pull/463))
 - 205 Laptop ([#462](https://github.com/adrien59cadri/living-patch/pull/462))
 - 203 Laptop ([#462](https://github.com/adrien59cadri/living-patch/pull/462))
 - 202 Laptop ([#462](https://github.com/adrien59cadri/living-patch/pull/462))
