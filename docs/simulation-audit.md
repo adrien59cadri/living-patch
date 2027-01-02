@@ -587,3 +587,7 @@ Run `npx tsx app/sim/audit/storyMeadow.ts`. Compare the same 24 lawn deals (dry2
 I also tested prices of 12, 15 and 20 on the same deals before choosing 9. All finished, with 122, 155 and 175 losses respectively. At 20 the paid run on dry2 took until turn 33. Saving for the plan delayed planting. Longer runs expose the patch to more turns of risk. These comparisons informed the price, so the 24 deals are not an independent validation sample.
 
 An exploratory manual policy that started at turn two and spent on other work without reserving the cut price finished only 7/24 by turn 60. Several priorities changed together, so that comparison cannot isolate a price effect. The earlier parcel comparison tests the refuge assumption. These game outcomes do not measure wildlife response.
+
+### Expanded level targets (197)
+
+Before tuning, use the 48 paired indices from the creek audits at Gentle, Usual and Hard. Keep 120 and 80 turns respectively for the creeks and allow 60 each upstream. Retain the rules-37 Usual benchmark of 46/48 careful completions per patch, also aim for 46 on Gentle and at least 40 on Hard. Require at least 40 complete four-patch routes on Gentle and Usual, 32 on Hard, in either order. No early entry, no order-dependent deals or required imports. Manual rotation must work without paid mowing. A locked runoff source must prevent a lasting recovery. Record beat times, losses and unused effort even when a run fails. These are engineering targets for bots, not measured player preferences.
