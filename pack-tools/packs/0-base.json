@@ -5795,7 +5795,7 @@
       "id": "first_stream",
       "story": true,
       "name": "The first stream",
-      "about": "Water runs from the creek through a drained wetland downstream. A meadow and a fishing pond lie upstream. These places are invented.",
+      "about": "A meadow and a fishing pond lie above the creek. Downstream, the water runs through a drained wetland.",
       "steps": [
         {
           "id": "empty_bank",
@@ -5839,7 +5839,7 @@
           "chapter": 1,
           "replace_goals": true,
           "goals": [{ "kind": "dry_open" }],
-          "before": { "en": "This invented creek was drained and its trees were cut. A thicket covers the banks.", "fr": "Ce ruisseau imaginaire a été drainé et ses arbres coupés. Un fourré couvre les berges." },
+          "before": { "en": "This creek was drained and its trees were cut. It runs dry in summer, floods in heavy rain, and little lives here.", "fr": "Ce ruisseau imaginaire a été drainé et ses arbres coupés. Un fourré couvre les berges." },
           "after": { "en": "The banks have openings. Young trees need protection before the thicket closes in.", "fr": "Des ouvertures apparaissent sur les berges. Les jeunes arbres ont besoin de protection avant que le fourré ne se referme." }
         },
         {

@@ -586,6 +586,93 @@ function blightNote(board: Board, state: GameState, risk: string[]): string {
 /** Work that helps other places and not this one, so it is kept apart from the land here */
 const isElsewhere = (key: string) => key === 'seeds' || key === 'roads' || key.startsWith('stream-');
 
+function renderTileRow(board: Board, state: GameState, learned: LearnId[], onMove: (move: Move) => void, shown: Tile[]) {
+  const isForAll = (id: ActionId) => (WORLD_ACTIONS as ActionId[]).includes(id);
+  const single = shown.length === 1;
+  return (
+    // A new turn starts the row over, so what is urgent is never swiped out of sight
+    <div key={state.turn} className={single ? 'grid' : '-mx-4 flex snap-x gap-1.5 overflow-x-auto px-4 pb-1'}>
+    {shown.map(({ key, lesson, about = [], species, icon, title, text, note, takes = [], urgent, actions = [], picker }) => {
+      const leaving = dependOn(board, state, takes).length;
+      const impact = leaving > 0 ? `${leaving} animal${leaving === 1 ? '' : 's'} would leave with ${takes.length === 1 ? 'it' : 'them'}` : null;
+      const profile = key === 'growth' || key === 'light';
+      const look = `${single ? '' : (profile ? 'w-[13rem]' : 'w-[10.25rem]') + ' shrink-0 snap-start scroll-ml-4 sm:w-auto sm:flex-1'} flex flex-col rounded-lg border px-2 py-1.5 text-left text-xs leading-4 ${urgent ? 'border-red-300 bg-red-50 text-red-900' : 'border-stone-200 bg-white text-stone-700'}`;
+      const local = actionsNow(board, state, about.filter(id => !isForAll(id) && (!board.campaignTools || board.campaignTools.available.some(tool => tool === id))), actions.map(a => a.move), learned);
+      const words = (
+        <>
+          <span className="flex items-start justify-between gap-1">
+            <span className="font-semibold"><span aria-hidden="true">{icon}</span> {title}</span>
+            <LearnMore lesson={lesson} species={species} gameFirst={lesson === 'drought'}
+              gameText={lesson !== 'drought' ? undefined : state.store
+                ? `Here a drought lasts ${profiles[board.setting.id].capacity - Number(!!board.animalsCome)} dry turns. Empty soil slows growth. Two empty turns in a row can kill wet plants unless protected.`
+                : 'A drought can kill wet plants. Protection lasts for this drought only.'}>
+              <ActionList title="What you can do" actions={local} />
+              <ActionList title="Work for the whole map" actions={actionsNow(board, state, about.filter(isForAll), actions.map(a => a.move), learned)} />
+            </LearnMore>
+          </span>
+          {profile && <LandProfile board={board} state={state} />}
+          <span className={lesson === 'flood' || key === 'rotation' || key === 'fishing' ? 'block' : 'line-clamp-2'}>{text}</span>
+          {note && <span className="font-semibold">{note}</span>}
+          {local.filter(a => (a.status === 'locked' || a.status === 'unavailable') && a.when && (board.campaignTools || skirmishBlock(board, a.id) || (a.id !== 'hunt' && (a.id !== 'crew' || key === 'volunteers')))).map(a => (
+            <span key={a.id} className="mt-1 block border-t border-stone-200 pt-1 text-stone-600">
+              🔒 {a.id === 'crew' ? 'Train them to pull weeds' : a.name} · {a.cost} effort, {a.when!.toLowerCase()}
+            </span>
+          ))}
+          {impact && <span className="font-semibold text-red-800">{impact}</span>}
+        </>
+      );
+      const choice = picker && (
+        <label className="relative mt-1 block">
+          <span className="sr-only">{picker.label}</span>
+          <select
+            value={picker.value}
+            onChange={e => onMove(picker.move(e.target.value))}
+            disabled={isOver(state)}
+            className="w-full rounded-lg border border-stone-300 bg-white py-1.5 text-xs text-stone-800"
+          >
+            {picker.options.map(o => <option key={o.id} value={o.id}>{o.name}</option>)}
+          </select>
+        </label>
+      );
+      const available = board.campaignTools ? actions.filter(action => priceOf(board, state, action.move) !== null) : actions.filter(({ move }) => !isActionId(move.type) || !skirmishBlock(board, move.type));
+      if (available.length === 0) return <div key={key} className={look}>{words}{choice}</div>;
+      return (
+        <div key={key} className={look}>
+          {words}
+          {choice}
+          <div className="mt-auto flex flex-col gap-1 pt-1.5">
+            {available.map(action => {
+              const price = priceOf(board, state, action.move) ?? 0;
+              const work = profile && workPreview(board, state, action.move);
+              const preview = action.effect ? undefined : waterPreview(board, state, action.move);
+              return (
+                <Fragment key={action.label}>
+                {work && <details className="rounded bg-stone-100 p-1">
+                  <summary className="cursor-pointer font-semibold">{action.label} → {work.result}</summary>
+                  {work.detail}.
+                </details>}
+                <button
+                  onClick={() => onMove(action.move)}
+                  disabled={!canDo(board, state, action.move)}
+                  aria-label={action.effect ? undefined : `${preview ? preview.result + '. ' + preview.numbers + '. ' : ''}${action.label} for ${price} effort${price > state.effort ? `, ${price - state.effort} more needed` : ''}. ${title}. ${text}${impact ? `. ${impact}` : ''}`}
+                  className={`${ACTION_STYLE} w-full py-2`}
+                >
+                  {action.effect && <>{action.label} · {price} effort<span className="block text-xs font-normal">{action.effect}</span></>}
+                  {preview && <>{preview.result}<span className="block text-xs font-normal">{preview.numbers}</span></>}
+                  {!action.effect && <>{action.label} · {price}</>}
+                  {price > state.effort && !isOver(state) && <span className="block text-xs font-normal">Need {price - state.effort} more effort</span>}
+                </button>
+                </Fragment>
+              );
+            })}
+          </div>
+        </div>
+      );
+    })}
+    </div>
+  );
+}
+
 /** Everything that acts on the patch besides its species, each with a button to do something about it. */
 export function Land({ board, state, onMove, water, only, isConnected = false, world = NO_WORLD }: { board: Board; state: GameState; onMove: (move: Move) => void; water?: WaterLink; only?: string[]; isConnected?: boolean; world?: World }) {
   const found = tilesFor(board, state, isConnected, world).filter(tile => !only || only.includes(tile.key));
@@ -602,93 +689,8 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
   const keys = isStale ? byHarm : [...kept.keys, ...added];
   const tiles = found.sort((a, b) => keys.indexOf(a.key) - keys.indexOf(b.key));
   const learned = [...world.learned, ...learnedIn(board, state)];
-  const isForAll = (id: ActionId) => (WORLD_ACTIONS as ActionId[]).includes(id);
   const elsewhere = tiles.filter(tile => isElsewhere(tile.key));
-  const row = (shown: Tile[]) => {
-    const single = shown.length === 1;
-    return (
-      // A new turn starts the row over, so what is urgent is never swiped out of sight
-      <div key={state.turn} className={single ? 'grid' : '-mx-4 flex snap-x gap-1.5 overflow-x-auto px-4 pb-1'}>
-      {shown.map(({ key, lesson, about = [], species, icon, title, text, note, takes = [], urgent, actions = [], picker }) => {
-        const leaving = dependOn(board, state, takes).length;
-        const impact = leaving > 0 ? `${leaving} animal${leaving === 1 ? '' : 's'} would leave with ${takes.length === 1 ? 'it' : 'them'}` : null;
-        const profile = key === 'growth' || key === 'light';
-        const look = `${single ? '' : (profile ? 'w-[13rem]' : 'w-[10.25rem]') + ' shrink-0 snap-start scroll-ml-4 sm:w-auto sm:flex-1'} flex flex-col rounded-lg border px-2 py-1.5 text-left text-xs leading-4 ${urgent ? 'border-red-300 bg-red-50 text-red-900' : 'border-stone-200 bg-white text-stone-700'}`;
-        const local = actionsNow(board, state, about.filter(id => !isForAll(id) && (!board.campaignTools || board.campaignTools.available.some(tool => tool === id))), actions.map(a => a.move), learned);
-        const words = (
-          <>
-            <span className="flex items-start justify-between gap-1">
-              <span className="font-semibold"><span aria-hidden="true">{icon}</span> {title}</span>
-              <LearnMore lesson={lesson} species={species} gameFirst={lesson === 'drought'}
-                gameText={lesson !== 'drought' ? undefined : state.store
-                  ? `Here a drought lasts ${profiles[board.setting.id].capacity - Number(!!board.animalsCome)} dry turns. Empty soil slows growth. Two empty turns in a row can kill wet plants unless protected.`
-                  : 'A drought can kill wet plants. Protection lasts for this drought only.'}>
-                <ActionList title="What you can do" actions={local} />
-                <ActionList title="Work for the whole map" actions={actionsNow(board, state, about.filter(isForAll), actions.map(a => a.move), learned)} />
-              </LearnMore>
-            </span>
-            {profile && <LandProfile board={board} state={state} />}
-            <span className={lesson === 'flood' || key === 'rotation' || key === 'fishing' ? 'block' : 'line-clamp-2'}>{text}</span>
-            {note && <span className="font-semibold">{note}</span>}
-            {local.filter(a => (a.status === 'locked' || a.status === 'unavailable') && a.when && (board.campaignTools || skirmishBlock(board, a.id) || (a.id !== 'hunt' && (a.id !== 'crew' || key === 'volunteers')))).map(a => (
-              <span key={a.id} className="mt-1 block border-t border-stone-200 pt-1 text-stone-600">
-                🔒 {a.id === 'crew' ? 'Train them to pull weeds' : a.name} · {a.cost} effort, {a.when!.toLowerCase()}
-              </span>
-            ))}
-            {impact && <span className="font-semibold text-red-800">{impact}</span>}
-          </>
-        );
-        const choice = picker && (
-          <label className="relative mt-1 block">
-            <span className="sr-only">{picker.label}</span>
-            <select
-              value={picker.value}
-              onChange={e => onMove(picker.move(e.target.value))}
-              disabled={isOver(state)}
-              className="w-full rounded-lg border border-stone-300 bg-white py-1.5 text-xs text-stone-800"
-            >
-              {picker.options.map(o => <option key={o.id} value={o.id}>{o.name}</option>)}
-            </select>
-          </label>
-        );
-        const available = board.campaignTools ? actions.filter(action => priceOf(board, state, action.move) !== null) : actions.filter(({ move }) => !isActionId(move.type) || !skirmishBlock(board, move.type));
-        if (available.length === 0) return <div key={key} className={look}>{words}{choice}</div>;
-        return (
-          <div key={key} className={look}>
-            {words}
-            {choice}
-            <div className="mt-auto flex flex-col gap-1 pt-1.5">
-              {available.map(action => {
-                const price = priceOf(board, state, action.move) ?? 0;
-                const work = profile && workPreview(board, state, action.move);
-                const preview = action.effect ? undefined : waterPreview(board, state, action.move);
-                return (
-                  <Fragment key={action.label}>
-                  {work && <details className="rounded bg-stone-100 p-1">
-                    <summary className="cursor-pointer font-semibold">{action.label} → {work.result}</summary>
-                    {work.detail}.
-                  </details>}
-                  <button
-                    onClick={() => onMove(action.move)}
-                    disabled={!canDo(board, state, action.move)}
-                    aria-label={action.effect ? undefined : `${preview ? preview.result + '. ' + preview.numbers + '. ' : ''}${action.label} for ${price} effort${price > state.effort ? `, ${price - state.effort} more needed` : ''}. ${title}. ${text}${impact ? `. ${impact}` : ''}`}
-                    className={`${ACTION_STYLE} w-full py-2`}
-                  >
-                    {action.effect && <>{action.label} · {price} effort<span className="block text-xs font-normal">{action.effect}</span></>}
-                    {preview && <>{preview.result}<span className="block text-xs font-normal">{preview.numbers}</span></>}
-                    {!action.effect && <>{action.label} · {price}</>}
-                    {price > state.effort && !isOver(state) && <span className="block text-xs font-normal">Need {price - state.effort} more effort</span>}
-                  </button>
-                  </Fragment>
-                );
-              })}
-            </div>
-          </div>
-        );
-      })}
-      </div>
-    );
-  };
+
   return (
     <section aria-label="Look after the land">
       {board.dryCreek && state.dryCreek && !only && <section aria-label="Dry creek stages" className="mb-2 rounded-lg border border-stone-200 bg-white p-3 text-xs">
@@ -707,11 +709,11 @@ export function Land({ board, state, onMove, water, only, isConnected = false, w
         })()}
       </section>}
       {state.store && (!only || only.includes('water')) && <WaterBox key={board.seed} {...{ board, state, onMove, water }} />}
-      {row(only ? tiles : tiles.filter(tile => !isElsewhere(tile.key)))}
+      {renderTileRow(board, state, learned, onMove, only ? tiles : tiles.filter(tile => !isElsewhere(tile.key)))}
       {!only && elsewhere.length > 0 && (
         <details className="mt-1 text-xs text-stone-700">
           <summary className="cursor-pointer py-2 font-semibold">🗺️ Work for other places · {elsewhere.map(tile => tile.title).join(', ')}</summary>
-          {row(elsewhere)}
+          {renderTileRow(board, state, learned, onMove, elsewhere)}
         </details>
       )}
       {!only && <details className="mt-2">
