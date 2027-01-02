@@ -26,7 +26,7 @@ Campaign prerequisites apply only in the campaign. A chapter refers to a long ga
 | `wall` | Stack brush into a wall | Keeps deer out for 4 turns. | State-dependent | 4 (listed) | State-dependent |
 | `hunt` | Yearly hunt | Takes deer every turn until 2 are left. | Campaign work: `volunteer`, `cull`; Chapter depends on the board | 7 (listed) | State-dependent |
 | `deer_fence` | Deer fence | Keeps deer away from every plant, for good. | Long game: chapter 3 | 25 (listed) | State-dependent |
-| `pull` | Pull out an invasive plant | It grows back unless enough native plants take its place. The further it has spread, the more it costs. | Campaign work: `volunteer` | 2 (listed) | State-dependent |
+| `pull` | Pull out an invasive plant | It grows back unless enough native plants take its place. The further it has spread, the more it costs. | State-dependent | 2 (listed) | State-dependent |
 | `protect` | Protect the patch | The work depends on the next danger. | State-dependent | Depends on board | State-dependent |
 | `box` | Put up nest boxes | This species can grow past 6 for the rest of the game. | State-dependent | 4 (listed) | State-dependent |
 | `pond` | Dig a pond | Dig a hollow that holds up to two steps of water. Pond species can move in from now on. | Long game: chapter 2 | 25 (listed) | State-dependent |

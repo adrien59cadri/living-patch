@@ -2,7 +2,6 @@ import { createContext, useContext } from 'react';
 import type { Language } from '../../../pack-tools/lib/vocabulary';
 import type { Level } from '../lib/level';
 import type { EcologicalStatusMode } from '../types';
-import type { MapDrawing } from '../components/game/storyMapOptions';
 
 export interface UserPreferences {
   showThumbnailsInList: boolean;
@@ -19,7 +18,6 @@ export interface UserPreferences {
   allPlaces: boolean;
   /** How hard new long games are */
   level: Level;
-  storyMapDrawing?: MapDrawing;
 }
 
 export const defaultPreferences: UserPreferences = {

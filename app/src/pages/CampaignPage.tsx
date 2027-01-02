@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router-dom';
 import { TrialButton } from '../components/game/TrialButton';
 import { useMemo, useRef, useState } from 'react';
 import { ACTION_STYLE } from '../components/game/actionStyle';
@@ -28,7 +29,7 @@ const count = (n: number, what: string) => `${n} ${what}${n === 1 ? '' : 's'}`;
 /** The missions of a campaign, one after another, on patches that stay */
 function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?: boolean }) {
   const { species, symbiosis, decks: normalDecks, storyDecks } = useDataset();
-  const { preferences, setPreferences } = useUserPreferences();
+  const { preferences } = useUserPreferences();
   const decks = story ? storyDecks : normalDecks;
   const readSave = story ? readStoryCampaign : readCampaign;
   const writeSave = story ? saveStoryCampaign : saveCampaign;
@@ -36,7 +37,8 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
   const [save, setSave] = useState<CampaignSave>(() => readSave(campaign.id) ?? newCampaign(campaign));
   const [isAsking, setAsking] = useState(false);
   const [error, setError] = useState(false);
-  const [storyView, setStoryView] = useState<'levels' | 'map' | 'game'>('levels');
+  const resume = useLocation().state?.resumePatch && save.isPlaying;
+  const [storyView, setStoryView] = useState<'levels' | 'map' | 'game'>(resume ? 'game' : 'levels');
   // Counts tries of a mission, as the game begins again on the same board
   const [tries, setTries] = useState(0);
   // The player gives up on the mission, and still decides for the valley
@@ -183,8 +185,6 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
       {hasOlderStoryCampaign(campaign.id) && <p role="status">The story campaign has changed. Start again on the new map; your old campaign save has been kept separately.</p>}
       {storyView === 'map' ? <StoryMap campaign={campaign} decks={decks} games={save.games} done={save.done}
         onBegin={begin} pondFirst={save.pondFirst} onBack={() => setStoryView('levels')} hasProgress={hasProgress}
-        drawing={preferences.storyMapDrawing}
-        onDrawingChange={drawing => setPreferences({ ...preferences, storyMapDrawing: drawing })}
         onRestartPatch={place => keep(restartStoryPatch(campaign, latest(), place))}
         onRestartLevel={() => { const fresh = restartStoryLevel(campaign); writeSave(fresh); setSave(fresh); setStoryView('levels'); }} />
         : <StoryLevels campaign={campaign} hasProgress={hasProgress} done={save.done} onOpen={() => setStoryView('map')}

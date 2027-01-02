@@ -1,6 +1,7 @@
 // Only raise the current version. Every save from 24 onward keeps its original rules.
 export const OLDEST_RULES = 24;
-export const LONG_RULES = 38;
+export const LONG_RULES = 39;
+export const HAND_WEEDING_RULES = 39;
 export const FLOOD_RULES = 38;
 /** From here on, enough native plants smother weeds */
 export const SMOTHER_RULES = 25;
@@ -29,6 +30,6 @@ export const STORY_WEED_ARRIVAL_RULES = 36;
 /** From here on, the first story creek asks for a sourced mix of bank plants. */
 export const STORY_BANK_MIX_RULES = 37;
 /** From here on, a meadow left alone grows past young woods. Above LONG_RULES until task 82 is complete, so no game has it yet */
-export const WOOD_RULES = 39;
+export const WOOD_RULES = LONG_RULES + 1;
 export const playable = (rules: unknown): rules is number =>
   typeof rules === 'number' && Number.isInteger(rules) && rules >= OLDEST_RULES && rules <= LONG_RULES;

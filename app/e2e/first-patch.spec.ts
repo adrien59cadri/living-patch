@@ -73,7 +73,9 @@ test('both beats show their goals and only the work offered here at phone width'
     for (const name of names) await expect(goals.getByText(name)).toBeVisible();
     for (const item of await goals.locator('li').all()) await expect(item).toContainText(/(?:\d+ of \d+|\d+ now|Done|Not yet|Missing:)/);
     await goals.getByRole('button', { name: 'What do these mean?' }).click();
-    await expect(goals).toContainText(beat === 1 ? 'New arrivals do not.' : 'A newly arriving weed does not interrupt the count.');
+    await expect(goals.getByRole('link')).toHaveCount(names.length);
+    await expect(goals).not.toContainText('New arrivals do not.');
+    await expect(goals).toContainText('end of the same turn');
     await expect(goals).not.toContainText('Finish with the land looked after');
     const land = page.getByRole('region', { name: 'Look after the land' });
     await expect(land.locator('div.snap-start').first()).toContainText(/volunteer/i);

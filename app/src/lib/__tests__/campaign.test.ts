@@ -104,7 +104,14 @@ describe('the first story creek', () => {
     expect(state.patch.sort()).toEqual(['plant_silver-maple', 'plant_white-oak']);
     expect(Object.keys(state.cover).sort()).toEqual(['plant_japanese-knotweed', 'plant_multiflora-rose']);
     expect(board.invaders.every((i, n) => i.arrives === board.invaders[0].arrives + n * 5 && i.every === board.invaders.length * 5)).toBe(true);
-    expect(campaignBlock(board, state, 'pull')).toBe('Invite volunteers first');
+    expect(campaignBlock(board, state, 'pull')).toBeUndefined();
+    const move = { type: 'pull', id: 'plant_multiflora-rose' } as const;
+    const pulled = play(board, state, move);
+    expect([state.effort, pulled.effort, pulled.volunteers]).toEqual([5, 5 - (1 + state.cover[move.id]), 0]);
+    expect(pulled.cover[move.id] ?? 0).toBe(0);
+    expect(campaignBlock(board, pulled, 'crew')).toBe('Invite volunteers first');
+    const tired = { ...state, effort: 0 };
+    expect(play(board, tired, move)).toBe(tired);
     expect(campaignBlock(board, state, 'hunt')).toBe('Invite volunteers first');
     expect(campaignBlock(board, state, 'mow_part')).toBe('Mowing opens at the next patch.');
     expect(board.chapters![0].goals).toEqual([
