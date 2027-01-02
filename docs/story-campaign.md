@@ -319,13 +319,14 @@ January 2027. Where the plan above says otherwise, this applies.
 - Level 2 is set in New York. A Scottish inlet is for a later level.
 - Oyster reefs, and things like them, calm the surge behind them, wherever they are, not only at the river mouth.
 - The coast aims to protect the beach from erosion.
+- Harbor pollution is visible litter coming down the river, as The Ocean Cleanup describes. Keep it small and easy: the level introduces the idea. Harder cases come later.
+- People already walk everywhere on the beach and damage it. Fencing and a path are actions that steer where they walk and protect wildlife.
+- The pond teaches the fish ladder, which brings life to it.
 
 ### Decisions for the player
 
-1. Is visible litter enough for harbor pollution in level 2, or should nutrient runoff or contaminated sediment wait for a separate mission?
-2. Is the coast reef a rocky sill or a second oyster reef? Should restoring pools use existing rock or build new pools?
-3. At the pond, teach a corridor **and** a fish ladder, or let the player choose one? Should pond-first let small fish reach the creek before meadow work?
-4. Should signs, fencing and a path be separate beach choices? Must the public always have access? Keep automatic mowing as the meadow reward?
+1. Is the coast reef a rocky sill or a second oyster reef? Should restoring pools use existing rock or build new pools?
+2. Which unlock from the meadow connects it to the pond: a wildlife corridor?
 
 ## Later maps
 
