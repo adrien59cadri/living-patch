@@ -156,9 +156,7 @@ authors. Incomplete credits, unknown licenses and GFDL-only images are listed fo
 `fix-broken-images` remains separate: it tests existing URLs and only proposes a replacement after a confirmed
 404 or 410, whereas finding photos and checking credits are different operations.
 
-On the current 740 taxa, all 740 have an image, 51 have a missing or placeholder author, 21 lack `source_url`,
-and none has a recorded license. Conservation status is missing for 234 and French names for 241. These are counts
-of fields to review, not promises that Wikipedia or Commons has an answer for each.
+See [photo coverage and licensing](../docs/licenses.md#our-photos-today) for the January 2027 count.
 
 `npm run build` runs the same validation and stops if anything is wrong. The app never sees bad data. It also
 prints each pack's gzip size and warns, without failing, above 400 KB.

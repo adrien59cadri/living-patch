@@ -52,8 +52,7 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 207 | [Reduce the herd before volunteers arrive](#207-reduce-the-herd-before-volunteers-arrive) | Rules | Small | 1 | Open |
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | Waits for the player |
 | 196 | [Connect the meadow and the fishing pond](#196-connect-the-meadow-and-the-fishing-pond) | Script, then game | Large | 1 | Later |
-| 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Open |
-| 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
+| 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | Open |
 | 183 | [Build soil for the worn field](#183-build-soil-for-the-worn-field) | Rules, app | Medium | 3 | Stopped: the soil trial (task 182) found no setting |
 | 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 3 | Open |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | 3 | Later |
@@ -212,16 +211,6 @@ Compare the [five UK candidates](knowledge/uk.md) on evidence, new play and spec
 **Watch out**: `check:online` cannot open Cornell's pages to check a quote. Plan how a person confirms it.
 
 **Done when** the terms are recorded, ten birds from Pennsylvania have been tried, and the pull request compares what was found with what the packs hold.
-
-## 70. Licenses for all photos
-
-[#323](https://github.com/adrien59cadri/living-patch/pull/323) recorded author, page and license for 709 of the 740 photos. Two things are left for the player, both listed there with links and pictures:
-- **Seven photos under GFDL alone**, among them the monarch and the sweet chestnut. Six have a proposed replacement of the same species. For the grasshopper a sure one was not found
-- **31 photos without a complete credit**. Find a better one, or use another photo
-
-**Decided by the player** (January 2027): replace them with freely licensed photos of the same species, even if less pretty. Where none is sure, leave the species without a photo and say which.
-
-**Done when** each photo has an author, a page and an accepted license.
 
 ## 69. See which species hold up the others
 

@@ -110,7 +110,7 @@ test.describe('Image credit line', () => {
     await page.goto(MONARCH_URL);
     await page.waitForLoadState('networkidle');
     // Author text is rendered as plain text in the credit line
-    await expect(page.getByText(/Photo:/)).toBeVisible();
+    await expect(page.getByText(/Photo:.*Inzilbeth/)).toBeVisible();
   });
 
   test('Wikimedia Commons link in credit line points to correct page', async ({ page }) => {
@@ -118,7 +118,7 @@ test.describe('Image credit line', () => {
     await page.waitForLoadState('networkidle');
     const photoLink = page.getByRole('link', { name: /Wikimedia Commons/ });
     await expect(photoLink).toBeVisible();
-    await expect(photoLink).toHaveAttribute('href', 'https://commons.wikimedia.org/wiki/File:Monarch_Butterfly_Danaus_plexippus_Male_2664px.jpg');
+    await expect(photoLink).toHaveAttribute('href', 'https://commons.wikimedia.org/wiki/File:Danaus_plexippus_001.jpg');
   });
 
   test('Wikimedia Commons link opens in a new tab', async ({ page }) => {
