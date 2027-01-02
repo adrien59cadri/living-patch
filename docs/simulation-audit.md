@@ -402,6 +402,28 @@ So the order of the levels is right, but **a new level has to do something new**
 
 **Limits.** Simple players, who save for a group before anything else when they "hire at once". Training is still bought apart, as today.
 
+### Paid jobs, task 140
+
+**Advance partial mowing for a Meadow playtest. Reject guards and boxes as general upgrades.** Mowing keeps all 24 Meadow finishes with fewer total losses than today's bot. Against stopping at one group, it reduces losses in 17 deals but increases them in three, by up to three. This passes the trial's aggregate loss and choice tests. No player has tested it here. Keep a single campaign unlock for automatic mowing rather than adding a second training menu before the first map has been played.
+
+Expectation: scheduled protection will help where browsing is costly, but delay other work elsewhere. On base 9fe65bf, rules 37, base and France, run `npx tsx app/sim/audit/teams.ts` (39.5 s following a one-deal smoke run). Let them come, usual difficulty, care for 60 turns, matched long-w1 to long-w24 per place with map starts where present. No missing pairs. Results give chapter-four finishes out of 24 and total losses including repeated losses. These are policy comparisons. Effort changes later moves.
+
+| Place | Today | One | Guards | Guards then boxes |
+|---|---:|---:|---:|---:|
+| Lower Pennypack | 23 / 267 | 21 / 287 | 21 / 252 | 21 / 276 |
+| Tinicum | 23 / 156 | 24 / 92 | 24 / 103 | 24 / 113 |
+| Beaver pond | 22 / 385 | 23 / 304 | 22 / 336 | 21 / 354 |
+| Meadow | 24 / 159 | 24 / 206 | 23 / 483 | 23 / 612 |
+| Backyard wood | 23 / 469 | 23 / 397 | 23 / 391 | 23 / 386 |
+| Upper Pennypack | 24 / 248 | 24 / 187 | 24 / 195 | 24 / 195 |
+| Élorn | 12 / 138 | 17 / 69 | 16 / 82 | 14 / 91 |
+
+Today's bot seeks two early groups. Alternatives pay six for one group. Starting in chapter two, pay nine to fence one eligible plant every fourth turn. Chapter three offers twelve to prioritize a nest box on that visit instead. No extra income or automatic weed pulling comes with training. Ordinary crew and hunt choices remain available. Stop visits before chapter four because work resets the hands-off clock. The early prototype continued visits and finished only 3/24 Meadow guard deals.
+
+The Meadow-only alternative replaces guard training at nine with a partial cut on the same schedule and skips buying the permanent mowing plan from chapter two. Manual cuts remain available. It delivered 63 visits, 24 finishes and 100 losses. Total effort left at turn 60 fell from 3011 today and 2136 with one group to 1967. In long-w1 the mowing bot finished on turn 40 with two losses, versus turn 52 with 18 for guards. Costs and intervals are trial choices. The [playable story meadow](#playable-story-meadow-194) now offers that paid job after one rotation. It uses a two-turn interval for the refuge. In 24 matched campaign deals, both strategies finished every time. Hiring recorded 109 losses through completion against 140 with manual cuts, improving 11 deals and worsening three. These totals have a different endpoint from the 60-turn trial above. The [player decision](https://github.com/adrien59cadri/living-patch/pull/453#issuecomment-8289446339) on broader levels is pending. Any eventual level change needs a fresh version and historical replay checks.
+
+**Rules 38 recheck.** At 34130d2, reran the smoke and the same 24-deal comparison (39.7 seconds). Only Lower Pennypack changed in the recorded output. Its finishes and losses were 23 / 258 today, 22 / 226 for one, 21 / 230 for guards and 22 / 244 for boxes. The apparent advantage of guards over one group in total losses there disappears. Meadow results and the recommendation are unchanged.
+
 ## Matched deals
 
 Daily games used March 1–6, 2027 in each of six locations. Cards buys random affordable species. Random care adds maintenance to that strategy. Care keeps maintenance and ranks affordable species by (1 + links + unlocks) divided by cost. All randomness is seeded. Figures are means except counts of wishes achieved.

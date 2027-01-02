@@ -58,7 +58,7 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
 | 62 | [Smaller screens](#62-smaller-screens) | Repo | Small | 2 | Open |
 | 183 | [Build soil for the worn field](#183-build-soil-for-the-worn-field) | Rules, app | Medium | 3 | Stopped: the soil trial (task 182) found no setting |
-| 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 3 | Open |
+| 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 3 | Waits for the player |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | 3 | Later |
 | 98 | [Pollution, from the street to the sea](#98-pollution-from-the-street-to-the-sea) | Research, design | Medium | 3 | Open |
 | 123 | [A rule for pollution](#123-a-rule-for-pollution) | Design | Small | 3 | After 98 and 122 |
@@ -492,7 +492,7 @@ In `docs/sheets/france-coasts.md`, as the sheets of [Mont-Saint-Michel](sheets/f
 
 ## 140. Volunteer levels that do something new
 
-**Since the new direction**: in the campaign volunteers open other work. Look at levels again after the first map has been played, so that there are not two systems.
+**Since the new direction**: in the campaign volunteers open other work. Look at levels again after the first map has been played, so that there are not two systems. The [playtest question](https://github.com/adrien59cadri/living-patch/pull/453#issuecomment-8289446339) asks whether the paid meadow job is enough.
 
 From the player: volunteers can rise one level in each chapter, and **each level is paid**, as training is today. Level 1 is invited in chapter 1. In chapter 2 you pay to raise it to level 2, and so on.
 
