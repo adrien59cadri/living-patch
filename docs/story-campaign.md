@@ -322,11 +322,11 @@ January 2027. Where the plan above says otherwise, this applies.
 - Harbor pollution is visible litter coming down the river, as The Ocean Cleanup describes. Keep it small and easy: the level introduces the idea. Harder cases come later.
 - People already walk everywhere on the beach and damage it. Fencing and a path are actions that steer where they walk and protect wildlife.
 - The pond teaches the fish ladder, which brings life to it.
+- The coast reef is a second oyster reef, and tide pools are restored on existing rock. Artificial reefs may appear in a later level.
 
 ### Decisions for the player
 
-1. Is the coast reef a rocky sill or a second oyster reef? Should restoring pools use existing rock or build new pools?
-2. Which unlock from the meadow connects it to the pond: a wildlife corridor?
+1. Which unlock from the meadow connects it to the pond: a wildlife corridor?
 
 ## Later maps
 
