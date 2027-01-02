@@ -66,7 +66,7 @@ Three agents share this list, each under its own name. Say yours, and never writ
 | 148 | [A scenario that grows a wood](#148-a-scenario-that-grows-a-wood) | Game | Medium | 3 | Later |
 | 149 | [The wood scenario on screen, then switch it on](#149-the-wood-scenario-on-screen-then-switch-it-on) | Game | Medium | 3 | After 148 |
 | 54 | [Effort that can't be hoarded](#54-effort-that-cant-be-hoarded) | Rules | Medium | 3 | Later |
-| 164 | [Take the old world away](#164-take-the-old-world-away) | App | Medium | 3 | After 161 and 163 |
+| 164 | [Take the old world away](#164-take-the-old-world-away) | App | Medium | 3 | Waits for the player |
 | 152 | [Where the fish ladder goes](#152-where-the-fish-ladder-goes) | Design | Small | 3 | Parked |
 | 66 | [Place sheets: the salmon river](#66-place-sheets-the-salmon-river) | Research | Medium | 3 | Parked |
 | 118 | [Place sheets: one UK map](#118-place-sheets-one-uk-map) | Research | Medium | 3 | Parked |
@@ -516,6 +516,8 @@ Texts for the five beats, in English and French, from the drafts in the [design]
 **Done when** the player has read it in the game.
 
 ## 164. Take the old world away
+
+**Decided by the player** (January 2027): keep the old map until the player has confirmed the campaign navigation and there are more levels.
 
 Not before the campaign's first map is played and liked. List first what depends on the world map: saves, help between patches, streams and corridors, learning, achievements, Copy map, replays. Then propose what happens to each, above all to **games in progress**. The player decides before anything is removed.
 
