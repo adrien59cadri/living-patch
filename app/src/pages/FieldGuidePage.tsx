@@ -26,7 +26,7 @@ const topics = {
     title: 'Give young plants time to grow',
     real: 'In a five-year study in Maryland and Virginia, young oaks increased only where deer were excluded and invasive plants were removed together.',
     source: LESSONS.invasive.sources[1],
-    game: 'Pull weeds by hand from turn one. Each costs 1 plus its cover. A new arrival gets one turn before it can break a clear run. Invite volunteers for a hunt. Training a weeding crew needs local volunteers and a previous pull.',
+    game: 'In a new campaign, pull weeds by hand from turn one. Each costs 1 plus its cover. At the first creek a new arrival gets one turn before it can break a clear run. Invite volunteers for a hunt. Training a weeding crew needs local volunteers and a previous pull.',
   },
   community: {
     title: 'Give an animal a second option',

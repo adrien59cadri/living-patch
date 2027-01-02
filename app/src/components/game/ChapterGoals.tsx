@@ -26,18 +26,18 @@ export function ChapterGoals({ board, state }: { board: Board; state: GameState 
           const kind = chapter.goals[i].kind;
           const theme = themeOf(kind);
           return (
-          <li key={goal.text}>
-            <div className="flex items-baseline gap-2">
-              <span role="img" aria-label={goal.met ? 'Met' : 'Not met yet'} className={goal.met ? 'text-emerald-700' : 'text-stone-500'}>{goal.met ? '☑' : '☐'}</span>
-              <span className={`flex-1 ${goal.met ? 'text-stone-600' : 'font-medium'}`}>{goal.text}</span>
-              <span className="max-w-[45%] shrink-0 text-right text-xs text-stone-600">{goal.progress}</span>
-            </div>
-            <p className="pl-6 text-xs">
-              <Link to={topicPath(theme)} state={{ text: goal.text, help: goal.help, from: pathname + search }} className="inline-block py-1 font-medium text-emerald-700 underline">
-                Field guide: {kind === 'bank_mix' ? 'roots and the bank' : themes[theme]}
-              </Link>
-            </p>
-          </li>
+            <li key={goal.text}>
+              <div className="flex items-baseline gap-2">
+                <span role="img" aria-label={goal.met ? 'Met' : 'Not met yet'} className={goal.met ? 'text-emerald-700' : 'text-stone-500'}>{goal.met ? '☑' : '☐'}</span>
+                <span className={`flex-1 ${goal.met ? 'text-stone-600' : 'font-medium'}`}>{goal.text}</span>
+                <span className="max-w-[45%] shrink-0 text-right text-xs text-stone-600">{goal.progress}</span>
+              </div>
+              <p className="pl-6 text-xs">
+                <Link to={topicPath(theme)} state={{ text: goal.text, help: goal.help, from: pathname + search }} className="inline-block py-1 font-medium text-emerald-700 underline">
+                  Field guide: {kind === 'bank_mix' ? 'roots and the bank' : themes[theme]}
+                </Link>
+              </p>
+            </li>
           );
         })}
       </ul>

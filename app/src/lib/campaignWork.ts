@@ -1,7 +1,6 @@
 import type { CampaignWork } from '../../../pack-tools/lib/vocabulary';
 import type { ActionId } from './actions';
 import type { Board, GameState, Move } from './board';
-
 import { HAND_WEEDING_RULES } from './rules';
 
 export const CAMPAIGN_NEEDS = {

@@ -19,7 +19,7 @@ Use it to check a scenario before building it. Checked December 2026.
 - [Fishing pond evidence](fishing-pond.md) distinguishes nutrient control, a possible nesting trip and deferred fish passage.
 - [First-level meadow and fishing pond](../story-campaign.md#an-upstream-meadow-and-fishing-pond) separates the invented places from meadow-management and pond evidence, and records the open corridor and fish-passage questions.
 - [Large-ranging animals](large-ranges.md) compares Pennsylvania range evidence and gaps before proposing whole-map species.
-- [New York Harbor and Long Island](new-york-harbor.md) asks how to tell a stocked oyster reef from one replacing its losses.
+- [New York Harbor and Long Island](new-york-harbor.md) asks how to tell a stocked oyster reef from one replacing its losses. See the [level 2 coast proposal](../story-campaign.md#level-2-the-coast).
 - [Klamath salmon map](salmon-river.md) separates upstream passage, hatching and downstream survival.
 - [Five UK maps](uk.md) compares player choices and evidence for firths, rainforest, rivers, Highland woods and peatlands.
 - [Rewilding projects and nature channels](rewilding-europe.md) compares French and European field projects with selected PBS and Planet Wild stories. Use it for scenario ideas and research questions.

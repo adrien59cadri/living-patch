@@ -377,9 +377,14 @@ test('the first story creek opens from the map with the dry creek locked', async
   await expect(page.getByText('3 turns in which no weed stays')).toBeVisible();
   await expect(page.getByText('Grow a mix to hold the bank')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  const pulls = page.getByRole('button', { name: /^Pull out for/ });
+  await expect(pulls).toHaveCount(2);
+  await pulls.first().click();
+  await expect(pulls).toHaveCount(1);
   await page.reload();
   await resumeStory(page);
   await expect(page.getByRole('heading', { name: 'An empty bank', exact: true })).toBeVisible();
+  await expect(pulls).toHaveCount(1);
 });
 
 test('four patches share one landscape at phone and laptop widths', async ({ page }) => {
