@@ -1,6 +1,7 @@
 // Only raise the current version. Every save from 24 onward keeps its original rules.
 export const OLDEST_RULES = 24;
-export const LONG_RULES = 40;
+export const LONG_RULES = 41;
+export const HERD_EFFORT_RULES = 41;
 export const SKIRMISH_TOOLS_RULES = 40;
 export const HAND_WEEDING_RULES = 39;
 export const FLOOD_RULES = 38;

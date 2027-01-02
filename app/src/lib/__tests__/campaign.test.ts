@@ -121,6 +121,30 @@ describe('the first story creek', () => {
     expect(data.decks.some(d => d.id === 'story_creek')).toBe(false);
   });
 
+  it.each([
+    ['story_creek', 'long-story001~empty_bank'],
+    ['story_dry_creek', 'long-dry1~dry_thicket'],
+    ['story_meadow', 'long-w1~lawn'],
+    ['story_fishing', 'long-pond1~bloom'],
+  ])('allows an opening herd reduction without help in %s from rules 41', (place, seed) => {
+    const current = campaignBoard(story, place, { ...game, seed }, storyData)!;
+    const before = startGame(current);
+    const move = { type: 'cull' } as const;
+    expect(before.volunteers).toBe(0);
+    expect(canDo(current, before, move)).toBe(true);
+    expect(canDo(current, { ...before, effort: 2 }, move)).toBe(false);
+    expect(canDo(current, { ...before, herd: 0 }, move)).toBe(false);
+    const after = play(current, before, move);
+    expect(after.effort).toBe(before.effort - 3);
+    expect(after.herd).toBe(Math.max(0, before.herd - 2));
+    expect(after.campaignKnown).toContain('cull');
+    expect(canDo(current, { ...after, effort: 100 }, { type: 'hunt' })).toBe(false);
+    expect(canDo(current, { ...after, effort: 100, herd: 3 }, move)).toBe(place !== 'story_dry_creek');
+    const old = campaignBoard(story, place, { ...game, seed, rules: 40 }, storyData)!;
+    expect(canDo(old, startGame(old), move)).toBe(false);
+    expect(canDo(old, { ...startGame(old), volunteers: 1 }, move)).toBe(true);
+  });
+
   it('keeps the first creek deal unchanged when only weed counters change', () => {
     for (let i = 1; i <= 48; i++) {
       const seed = `long-story${String(i).padStart(3, '0')}~empty_bank`;

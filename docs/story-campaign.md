@@ -114,8 +114,9 @@ Drawn by the player. **This is the whole technology tree, as far as we know it t
 ```
  Plant                     from the start
  Hand weeding                from the start
+ Hunt once                    from the start
  Volunteers ─┬─ Training      also needs a previous pull
-             ├─ Hunt once ─── Yearly hunt
+             ├─ Yearly hunt   also needs a previous one-off hunt
              └─ Mowing        opens with patch ②, automatic rotation in ③
  Fencing                      opens with patch ②
 ```
@@ -156,7 +157,7 @@ Decided by the player: places are different, so deer and invasive plants come at
 
 The numbers are first guesses to test. Difficulty (Gentle, Usual, Hard) still works on top: it makes the patch's own rate slower or faster.
 
-**Watch out in Let them come**: it earns 2 effort a turn, not 4, plus 1 for each volunteer group. With 5 starting effort, pull weeds immediately or save toward the 6 needed to invite volunteers for hunting.
+**Watch out in Let them come**: it earns 2 effort a turn, not 4, plus 1 for each volunteer group. With 5 starting effort, you can reduce the herd for 3 and pull a weed for 2, or save toward the 6 needed to invite volunteers.
 
 ### What people can do
 
@@ -166,8 +167,8 @@ The numbers are first guesses to test. Difficulty (Gentle, Usual, Hard) still wo
 | Invite volunteers, who also add effort for planting | – | Learned here | ✅ |
 | Pull weeds by hand | Effort alone | Learned here | ✅ |
 | Automatic weeding | Volunteers and a previous pull, then training | Learned here | ✅ |
-| One-off hunt | Volunteers | Learned here | ✅ |
-| Yearly hunt | Volunteers, then a one-off hunt | Learned here | ❌ The land is only passing through |
+| One-off hunt | Effort alone from turn one | Learned here | ✅ |
+| Yearly hunt | Volunteers and a previous one-off hunt | Learned here | ❌ The land is only passing through |
 | Mow a third | Volunteers | – | Learned here. Never automatic |
 | Fence a plant | – | – | Learned here |
 | Build or mend a dam | – | ❌ | ❌ **The beavers build it** |
@@ -182,7 +183,7 @@ What was learned in ① is known in ②, but volunteers are invited again. Work 
 
 | Beat | The player | Done when | What the land tells (draft) |
 |---|---|---|---|
-| 1. An empty bank | Plants, sees it eaten, invites volunteers, hunts and weeds | Herd at 2 or fewer, no weeds for 3 turns, 3 kinds of plants that hold the bank | "The creek still runs. Almost nothing grows beside it. The deer eat what comes up, and weeds take the rest." |
+| 1. An empty bank | Reduces the herd, pulls weeds, invites volunteers and plants | Herd at 2 or fewer, no weeds for 3 turns, 3 kinds of plants that hold the bank | "The creek still runs. Almost nothing grows beside it. The deer eat what comes up, and weeds take the rest." |
 | 2. Life returns | Fills the food web, trains volunteers, sets up the yearly hunt | 8 kinds of animals, then **5 quiet turns** in a row | "The bank is green again." Then the first animals that came back, by name |
 
 **Stable** means those 5 quiet turns: nothing lost, no weed spreading, and the herd held low. The goals are modest on purpose. Finishing opens ②.

@@ -21,7 +21,7 @@ Campaign prerequisites apply only in the campaign. A chapter refers to a long ga
 | `landing` | Open fishing spot | Keep one short stretch accessible beside the planted edge. | Campaign work: `volunteer`; Long game: chapter 2 | 4 (listed) | State-dependent |
 | `crew` | Train volunteers to pull weeds | They pull out one invasive plant a turn, for free, once it has been here for a turn. It adds no effort. | Campaign work: `volunteer`, `pull`; Long game: chapter 2 | 20 (listed) | State-dependent |
 | `nursery` | Set up a plant nursery | Plants out 3 a turn of your scarcest plant, or of one you pick. | Long game: chapter 3 | 15 (listed) | State-dependent |
-| `cull` | Reduce the herd | Takes 2 deer, once. The others go on breeding. | Campaign work: `volunteer` | 3 (listed) | State-dependent |
+| `cull` | Reduce the herd | Takes 2 deer, once. The others go on breeding. | State-dependent | 3 (listed) | State-dependent |
 | `fence` | Fence a plant | Deer can’t reach that plant any more. | Tap a plant that deer eat | 1 (listed) | State-dependent |
 | `wall` | Stack brush into a wall | Keeps deer out for 4 turns. | State-dependent | 4 (listed) | State-dependent |
 | `hunt` | Yearly hunt | Takes deer every turn until 2 are left. | Campaign work: `volunteer`, `cull`; Chapter depends on the board | 7 (listed) | State-dependent |

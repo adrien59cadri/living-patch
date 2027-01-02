@@ -136,6 +136,6 @@ for (const level of LEVEL_IDS) {
     }
   }
   const summary = Object.fromEntries(Object.entries(groups).map(([k, rows]) => [k, summarize(rows)]));
-  console.log(JSON.stringify({ level, samples, rules, routes, manualRoutes, reached: pairs.length, summary, groups, pairs, manualPairs,
+  console.log(JSON.stringify({ level, samples, rules, cullStart: process.env.CULL_START === '1', routes, manualRoutes, reached: pairs.length, summary, groups, pairs, manualPairs,
     elapsed: (performance.now() - started) / 1000 }));
 }
