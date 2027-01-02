@@ -8,6 +8,8 @@ A patch is a list of species and a count for each. A link can make a species pos
 
 This describes current long games and the daily puzzle; saved games retain their original rules. Counts, effort, timings and point values are game design choices. A turn has no fixed real-world duration. The [player guide](../app/src/pages/HowToPlayPage.tsx) explains choices, [design notes](game-design.md) explain their rationale and the [implementation guide](implementation.md#long-games-and-replay-versions) covers compatibility.
 
+From rules 40, new Skirmish Long and Practice games save their learned story tools at the start. The short replay code adds an empty help slot followed by `/s` and the comma-separated tools. An empty list means no story tools learned. Older codes without a list keep their original access.
+
 From rules 39, hand weeding in campaign patches costs 1 plus weed cover, even before volunteers arrive. Crew training still requires local volunteers and a previous pull.
 
 From rules 38, an unblocked flood removes vulnerable plants added this turn or starting End with one cover. Other vulnerable plants lose half their cover at impact, rounded up, after growth and feeding. A single remaining unit at impact is lost. Flood-tolerant plants, living banks and spill thresholds work as before. Daily games and saves through rules 37 keep full removal.

@@ -1,3 +1,4 @@
+import { skirmishBlock } from '../../lib/campaignWork';
 import { takenHelp } from '../../lib/givers';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ComponentProps, ReactNode } from 'react';
@@ -104,7 +105,7 @@ function useGame({ replay, initialLine, region, board, shelf, place, mode, saveL
   const state = stateAt(line);
   const moves = useMemo(() => movesTo(line), [line]);
   const records = useMemo(() => movesOf(board, moves, board.isLong ? LONG_LOG : Infinity, line.states), [board, moves, line.states]);
-  const code = { place, mode, seed: board.seed, rules: board.rules, help: board.help, campaignId: board.campaignId, campaignKnownAtStart: board.campaignKnownAtStart, moves };
+  const code = { place, mode, seed: board.seed, rules: board.rules, help: board.help, skirmishTools: board.skirmishTools, campaignId: board.campaignId, campaignKnownAtStart: board.campaignKnownAtStart, moves };
   const details = () => debugLogOf(board, state, code);
   const short = () => shortLogOf(board, state, code);
   const latest = moves.length > 0 && !undone ? records[records.length - 1] : null;
@@ -341,7 +342,8 @@ function SelectedDetails({ board, state, shown, connected, over, watching, onRea
   board: Board; state: GameState; shown: string | null; connected: Deck[]; over: boolean; watching: boolean;
   onRead: (id: string) => void; onMove: (move: Move) => void;
 }) {
-  if (!shown) return <p className="text-sm text-stone-600">Tap a species to see its links{!over && !watching && (!board.campaignTools || board.campaignTools.available.some(tool => tool === 'fence')) && ', or to fence a plant'}.</p>;
+  const fenceLock = skirmishBlock(board, 'fence');
+  if (!shown) return <p className="text-sm text-stone-600">Tap a species to see its links{!over && !watching && !fenceLock && (!board.campaignTools || board.campaignTools.available.some(tool => tool === 'fence')) && ', or to fence a plant'}.</p>;
   return (
     <div aria-live="polite" className="rounded-lg bg-stone-100 p-3 text-sm text-stone-800">
       <p className="mb-1 flex items-baseline justify-between gap-3">
@@ -349,6 +351,7 @@ function SelectedDetails({ board, state, shown, connected, over, watching, onRea
         <button onClick={() => onRead(shown)} aria-haspopup="dialog" className="shrink-0 text-emerald-700 underline">Read more</button>
       </p>
       <Details board={board} state={state} id={shown} />
+      {fenceLock && board.browsed.has(shown) && !over && !watching && <p>🔒 Fence a plant · {fenceLock}</p>}
       {priceOf(board, state, { type: 'fence', id: shown }) !== null && !over && !watching && (
         <button
           onClick={() => onMove({ type: 'fence', id: shown })}

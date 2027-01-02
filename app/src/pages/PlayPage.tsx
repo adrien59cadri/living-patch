@@ -2,13 +2,14 @@ import { trialMark } from '../lib/pondWeather';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { REGIONS } from '../../../pack-tools/lib/vocabulary';
+import { storyTools } from '../lib/campaign';
 import { usePlaces } from '../hooks/usePlaces';
 import { isOver } from '../lib/ground';
 import { dailySeed } from '../lib/random';
 import { LONG_RULES } from '../lib/rules';
 import { totalOf } from '../lib/score';
 import type { Board, GameState } from '../lib/board';
-import { dayForPlace, begunPlaces, newSeed, readLong, readOpen, saveOpen, readLongBest, restartLong, saveLong, saveMode, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed, builtLadders, madeCorridors, openedStreams, saveLearned, worldLevel, hasBrokenDay, hasResetDay, hasStoredLong, keepUnreplayable } from '../lib/gameStorage';
+import { dayForPlace, begunPlaces, newSeed, readLong, readOpen, saveOpen, readLongBest, restartLong, saveLong, saveMode, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, readStoryCampaign, practiceTools, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed, builtLadders, madeCorridors, openedStreams, saveLearned, worldLevel, hasBrokenDay, hasResetDay, hasStoredLong, keepUnreplayable } from '../lib/gameStorage';
 import { firstsIn, saveFirsts, savePatchRecord } from '../lib/records';
 import { usePuzzle } from '../hooks/usePuzzle';
 import { longGameIn, wildGameIn } from '../lib/decks';
@@ -62,7 +63,7 @@ const shelfOfDay = (board: Board, day: string): Shelf => ({
 });
 const longShelf = (board: Board, place: string, onState?: (state: GameState) => void): Shelf => ({
   read: () => readLong(place)?.moves ?? [],
-  save: moves => saveLong(place, { seed: board.seed, moves, rules: board.rules, help: board.help }),
+  save: moves => saveLong(place, { seed: board.seed, moves, rules: board.rules, help: board.help, skirmishTools: board.skirmishTools }),
   best: () => readLongBest(place),
   saveBest: state => {
     savePatchRecord(board, state, place.replace('/wild', ''));
@@ -84,7 +85,7 @@ export default function PlayPage(props: Props) {
 }
 
 function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
-  const { species, symbiosis, decks: places, paths, speciesById } = usePlaces(mode === 'day' && !isPractice);
+  const { species, symbiosis, decks: places, paths, speciesById, storyDecks, storyCampaigns } = usePlaces(mode === 'day' && !isPractice);
   const { preferences } = useUserPreferences();
   const [today] = useState(() => dailySeed(new Date()));
   // A practice patch is kept for the day
@@ -114,7 +115,19 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
     if (!isClosed) saveMode(mode, place.id, isPractice);
   }, [mode, place, isPractice, map, isClosed]);
   const puzzleSeed = place && !isLong && !isPractice && place.state !== 'development' ? dayForPlace(today, place.id) : seed;
-  const puzzle = usePuzzle(place && !isLong ? place : null, species, symbiosis, puzzleSeed);
+  const unlocked = useMemo(() => {
+    if (mode !== 'long' && !isPractice) return [];
+    return storyCampaigns.flatMap(campaign => {
+      const save = readStoryCampaign(campaign.id);
+      return save && storyTools(campaign, save, { decks: storyDecks, species, symbiosis }) || [];
+    });
+  }, [mode, isPractice, storyCampaigns, storyDecks, species, symbiosis]);
+  const deal = usePuzzle(place && !isLong ? place : null, species, symbiosis, puzzleSeed);
+  const puzzle = useMemo(() => {
+    if (!isPractice || !deal) return deal;
+    const skirmishTools = practiceTools(today, seed, unlocked);
+    return skirmishTools ? { ...deal, board: { ...deal.board, skirmishTools } } : deal;
+  }, [deal, isPractice, today, seed, unlocked]);
   const [longSeed, setLongSeed] = useState<string | null>(null);
   // Each endless mode keeps its own game in each place
   const shelfId = place && (mode === 'wild' ? `${place.id}/wild` : place.id);
@@ -130,22 +143,22 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
     if (!saved && hasStoredLong(shelfId)) return null;
     if (!saved || (longSeed && longSeed !== saved.seed)) {
       const seed = longSeed ?? newSeed(mapStart, false, level) + trialSuffix;
-      return mode === 'wild' ? wildGameIn(place, species, symbiosis, seed, LONG_RULES, withRiver(helpNow(place, paths, decks, { species, symbiosis }) ?? undefined, place.id, paths, openedStreams(), builtLadders())) : longGameIn(place, species, symbiosis, seed);
+      return mode === 'wild' ? wildGameIn(place, species, symbiosis, seed, LONG_RULES, withRiver(helpNow(place, paths, decks, { species, symbiosis }) ?? undefined, place.id, paths, openedStreams(), builtLadders())) : longGameIn(place, species, symbiosis, seed, LONG_RULES, undefined, unlocked);
     }
     try {
       const rules = saved.rules;
-      return mode === 'wild' ? wildGameIn(place, species, symbiosis, saved.seed, rules, saved.help) : longGameIn(place, species, symbiosis, saved.seed, rules, saved.help);
+      return mode === 'wild' ? wildGameIn(place, species, symbiosis, saved.seed, rules, saved.help) : longGameIn(place, species, symbiosis, saved.seed, rules, saved.help, saved.skirmishTools);
     } catch (error) {
       console.error('Could not reconstruct the saved game:', error);
       return null;
     }
     // A change of level is for the next game, not for one on the screen
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [place, decks, shelfId, species, symbiosis, paths, mode, isLong, longSeed]);
+  }, [place, decks, shelfId, species, symbiosis, paths, mode, isLong, longSeed, unlocked]);
   const connected = useMemo(() => (place && longBoard && !longBoard.standsAlone ? connectedTo(place.id, pathsNow(paths, openedStreams(), madeCorridors()), decks) : []), [place, paths, decks, longBoard]);
   const startLong = (start?: string, isSlow?: boolean) => {
     const seed = newSeed(start ?? mapStart, isSlow, level) + trialSuffix;
-    saveLong(shelfId, { seed, moves: [], rules: LONG_RULES, ...(mode === 'wild' && { help: withRiver(helpNow(place, paths, decks, { species, symbiosis }) ?? undefined, place.id, paths, openedStreams(), builtLadders()) }) });
+    saveLong(shelfId, { seed, moves: [], rules: LONG_RULES, ...(mode === 'long' && { skirmishTools: unlocked }), ...(mode === 'wild' && { help: withRiver(helpNow(place, paths, decks, { species, symbiosis }) ?? undefined, place.id, paths, openedStreams(), builtLadders()) }) });
     setLongSeed(seed);
     return seed;
   };
@@ -188,7 +201,7 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
     }
   }, [isGuided, place, isLong, longBoard, puzzle, shelfId, today, run]);
   useEffect(() => {
-    if (isPractice && puzzle && !restored.broken) saveSeed(today, seed);
+    if (isPractice && puzzle && !restored.broken) saveSeed(today, seed, puzzle.board.skirmishTools);
   }, [isPractice, puzzle, restored.broken, seed, today]);
   const recover = () => {
     try {

@@ -122,6 +122,8 @@ export interface Board {
   campaignTools?: Deck['campaign_tools'];
   /** Knowledge this story-campaign game began with, fixed for replay. */
   campaignKnownAtStart?: CampaignWork[];
+  /** Frozen at deal time. Missing on daily, Archive and pre-unlock games. */
+  skirmishTools?: CampaignWork[];
   campaignId?: string;
   firstStoryCreek?: boolean;
   /** The story-only dry creek, from its own rules version. */

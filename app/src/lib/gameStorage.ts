@@ -20,6 +20,7 @@ interface Progress {
   /** The patch on screen */
   seed: string;
   moves: Record<string, Move[]>;
+  practiceTools?: CampaignWork[];
 }
 
 function read(key: string): Record<string, unknown> {
@@ -116,8 +117,14 @@ export function hasResetDay(day: string, seed: string): boolean {
   }
 }
 
-export function saveSeed(day: string, seed: string) {
-  write(PROGRESS_KEY, { ...readProgress(day), seed });
+export function practiceTools(day: string, seed: string, current: CampaignWork[]) {
+  const progress = readProgress(day);
+  if (seed !== progress.seed) return current;
+  return validTools(progress.practiceTools) ? progress.practiceTools : undefined;
+}
+
+export function saveSeed(day: string, seed: string, practiceTools?: CampaignWork[]) {
+  write(PROGRESS_KEY, { ...readProgress(day), seed, practiceTools });
 }
 
 export function saveMoves(day: string, seed: string, moves: Move[]) {
@@ -170,6 +177,7 @@ export interface LongGame {
   help?: Help;
   /** Knowledge saved when a story-campaign patch first began */
   campaignKnownAtStart?: CampaignWork[];
+  skirmishTools?: CampaignWork[];
 }
 /** Another deal of cards. `start` is one of the ways a game can begin in that place (`startOf`) */
 export const newSeed = (start?: string, isSlow = false, level: Level = 'usual') => `${isSlow ? SLOW_SEED : 'long-'}${levelMark(level)}${Math.random().toString(36).slice(2, 7)}${start ? `~${start}` : ''}`;
@@ -177,9 +185,13 @@ const longGames = () => read(LONG_KEY) as Record<string, { game?: LongGame; best
 const movesReadable = (moves: unknown): moves is Move[] => Array.isArray(moves) &&
   moves.every(move => move && typeof move === 'object' && typeof move.type === 'string');
 
+export const validTools = (value: unknown): value is CampaignWork[] =>
+  Array.isArray(value) && value.every(id => CAMPAIGN_WORK.some(work => work === id));
+
 export const readLong = (place: string): LongGame | null => {
   const game = longGames()[place]?.game;
-  return game && playable(game.rules) && typeof game.seed === 'string' && movesReadable(game.moves) ? game : null;
+  return game && playable(game.rules) && typeof game.seed === 'string' && movesReadable(game.moves)
+    && (game.skirmishTools === undefined || validTools(game.skirmishTools)) ? game : null;
 };
 const WORLD_KEY = 'living-patch-game-world-v1';
 /** What is kept for the whole map: streams opened, ladders and corridors made by games that are gone, and what the player has learned */

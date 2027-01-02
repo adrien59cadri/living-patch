@@ -51,7 +51,6 @@ Three agents share this list, each under its own name. Say yours, and never writ
 |---|---|---|---|---|---|
 | 206 | [Audit level difficulty and the pace of unlocks](#206-audit-level-difficulty-and-the-pace-of-unlocks) | Audit | Large | 1 | Open |
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | Open |
-| 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Open |
 | 196 | [Connect the meadow and the fishing pond](#196-connect-the-meadow-and-the-fishing-pond) | Script, then game | Large | 1 | Later |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Open |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
@@ -516,17 +515,6 @@ Texts for the five beats, in English and French, from the drafts in the [design]
 Not before the campaign's first map is played and liked. List first what depends on the world map: saves, help between patches, streams and corridors, learning, achievements, Copy map, replays. Then propose what happens to each, above all to **games in progress**. The player decides before anything is removed.
 
 **Done when** the player has said yes to the list, and removing is split into small steps.
-
-## 171. Skirmish uses what the campaign unlocked
-
-From the player: technology is earned in the campaign. What it has not unlocked can't be used in Skirmish, even where Skirmish offers it.
-
-**Decided by the player** (January 2027): the lock covers only tools the campaign teaches. Daily puzzles are not limited, and tools the campaign does not have yet, such as ponds or a nursery, stay open in Skirmish.
-
-- A new Skirmish game saves what was unlocked when it began, so that it plays back the same. Games begun before keep what they had
-- A locked tool says where to learn it
-
-**Done when** tests cover a new game with nothing, something and everything unlocked, older games play back the same (`npm run parity`), and the design and How to play say it.
 
 ## 196. Connect the meadow and the fishing pond
 

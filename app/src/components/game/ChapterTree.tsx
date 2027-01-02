@@ -1,3 +1,4 @@
+import { skirmishBlock } from '../../lib/campaignWork';
 import { ACTIONS, ACTION_BRANCHES, actionsNow } from '../../lib/actions';
 import type { ActionId, ActionNow } from '../../lib/actions';
 import type { Board, GameState, Move } from '../../lib/board';
@@ -34,7 +35,7 @@ function fitsLand(board: Board, state: GameState, id: ActionId) {
   const long = state.long && { ...state.long, chapter: Math.max(state.long.chapter ?? 1, 2) };
   return [0, 1, 2, 3].some(level => {
     const later = { ...state, long, ...(field ? { woody: level } : { light: level, opensAt: undefined }) };
-    return priceOf({ ...board, campaignTools: undefined }, later, { type: id }) !== null;
+    return priceOf({ ...board, campaignTools: undefined, skirmishTools: undefined }, later, { type: id }) !== null;
   });
 }
 
@@ -55,7 +56,8 @@ function Details({ entry, board, state, learned, moves, opens }: { entry: Entry;
     <span className="block">Paid: in each patch</span>
   </span>;
   const available = moves.some(move => move.type === entry.id && priceOf(board, state, move) !== null);
-  const campaignMissing = board.campaignTools && action.needs?.some(need => need !== 'volunteer' && !state.campaignKnown?.includes(need));
+  const lock = skirmishBlock(board, entry.id);
+  const campaignMissing = lock || (board.campaignTools && action.needs?.some(need => need !== 'volunteer' && !state.campaignKnown?.includes(need)));
   const permanent = !!action.isDone && entry.id !== 'volunteer';
   const paid = entry.id === 'pond' ? state.long?.hasPond ? 'yes' : 'not yet'
     : entry.id === 'protect' ? entry.status === 'done' ? 'for this danger' : 'for each danger'
@@ -66,7 +68,7 @@ function Details({ entry, board, state, learned, moves, opens }: { entry: Entry;
     <span className="block">Known: {missing.length || campaignMissing ? 'not yet' : 'yes'}</span>
     {missing.map(id => <span className="block" key={id}>{learnText(id)}</span>)}
     <span className="block">Accessible: {entry.status === 'done' ? 'already in place' : entry.status === 'unavailable' ? 'not here' : typeof opens === 'number' && opens > (state.long?.chapter ?? 1) ? `from chapter ${opens}` : available ? 'yes' : 'not now'}</span>
-    {board.campaignTools && entry.when && <span className="block">{entry.when}</span>}
+    {(board.campaignTools || lock) && entry.when && <span className="block">{entry.when}</span>}
     <span className="block">Paid: {paid}</span>
   </span>;
 }

@@ -2,7 +2,8 @@ import type { Campaign, Deck, Species, Symbiosis } from '../types';
 import { codeIn, shortCodeIn } from './debugLog';
 import type { GameCode } from './debugLog';
 import { longGameIn, puzzleIn, wildGameIn } from './decks';
-import { playable, OLDEST_RULES } from './rules';
+import { validTools } from './gameStorage';
+import { playable, OLDEST_RULES, SKIRMISH_TOOLS_RULES } from './rules';
 import { totalOf } from './score';
 import type { Board, Goal } from './board';
 import { stateAt, timelineOf } from './timeline';
@@ -20,13 +21,15 @@ export function replayGame(input: string, { decks, storyDecks = [], storyCampaig
     const log = /^(Short|Replay) code: /m.test(text) ? text : 'Short code: ' + text;
     let board: Board | null = null;
     let goal: Goal | null = null;
-    const deal = ({ place, mode, seed, rules = 1, help, campaignId, campaignKnownAtStart }: Omit<GameCode, 'moves'>) => {
+    const deal = ({ place, mode, seed, rules = 1, help, skirmishTools, campaignId, campaignKnownAtStart }: Omit<GameCode, 'moves'>) => {
       if (rules < OLDEST_RULES || String(seed).includes('!pond1')) {
         error = 'This code is from an older version of the game. Start a new patch.';
         return null;
       }
       if (!seed || typeof seed !== 'string' || !['day', 'long', 'wild'].includes(mode)
         || !playable(rules)) return null;
+      if (skirmishTools !== undefined && (!validTools(skirmishTools) || rules < SKIRMISH_TOOLS_RULES ||
+        (mode !== 'long' && !(mode === 'day' && seed.startsWith('practice-'))))) return null;
       if ((campaignId === undefined) !== (campaignKnownAtStart === undefined)) return null;
       if (campaignKnownAtStart !== undefined && (!Array.isArray(campaignKnownAtStart)
         || campaignKnownAtStart.some(id => !CAMPAIGN_WORK.some(work => work === id)) || mode !== 'wild' || help)) return null;
@@ -45,7 +48,7 @@ export function replayGame(input: string, { decks, storyDecks = [], storyCampaig
         const date = seed.endsWith('@' + place) ? seed.slice(0, -place.length - 1) : seed;
         const puzzle = puzzleIn(deck, species, symbiosis, date);
         goal = puzzle?.goal ?? null;
-        board = puzzle?.board ?? null;
+        board = puzzle && skirmishTools ? { ...puzzle.board, skirmishTools } : puzzle?.board ?? null;
       } else {
         if (campaignId !== undefined) {
           const campaign = storyCampaigns.find(c => c.id === campaignId && c.story && c.steps.some(step => step.place === place));
@@ -53,7 +56,7 @@ export function replayGame(input: string, { decks, storyDecks = [], storyCampaig
           board = campaignBoard(campaign, place, { seed, rules, moves: [], campaignKnownAtStart }, { species, symbiosis, decks: storyDecks });
         } else {
           board = mode === 'wild' ? wildGameIn(deck, species, symbiosis, seed, rules, help)
-            : longGameIn(deck, species, symbiosis, seed, rules, help);
+            : longGameIn(deck, species, symbiosis, seed, rules, help, skirmishTools);
         }
       }
       return board;

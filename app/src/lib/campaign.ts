@@ -111,6 +111,19 @@ export interface Effect { place: string; event: EventId; /** Without this choice
 export const effectsOf = (campaign: Campaign, option: string): Effect[] =>
   campaign.steps.flatMap(({ place, events = [] }) => events.filter(e => e.if === option || e.unless === option).map(e => ({ place, event: e.event, spares: e.unless === option })));
 
+// Replaying the saved line respects undo and patch restarts. A new game copies
+// the result, so later changes to the campaign cannot affect its replay.
+export function storyTools(campaign: Campaign, save: CampaignSave, data: Data): CampaignWork[] | null {
+  const known = new Set<CampaignWork>();
+  for (const [place, previous] of Object.entries(save.games)) {
+    const board = campaignBoard(campaign, place, previous, data);
+    const line = board && timelineOf(board, previous.moves);
+    if (!line) return null;
+    for (const work of stateAt(line).campaignKnown ?? []) known.add(work);
+  }
+  return [...known];
+}
+
 /** Opens the patch of the next mission: a new one, or the one that was left, with what happened there since */
 export function beginStep(campaign: Campaign, save: CampaignSave, data: Data, level: Level = 'usual', selected?: string): CampaignSave | null {
   if (selected && canChoose(campaign, save.done, save.games)) save = { ...save, pondFirst: selected === 'story_fishing' };
@@ -118,15 +131,8 @@ export function beginStep(campaign: Campaign, save: CampaignSave, data: Data, le
   if (campaign.story && !validStoryProgress(campaign, save)) return null;
   const step = stepOf(campaign, save);
   if (!step) return null;
-  const known = new Set<CampaignWork>();
-  if (campaign.story && !save.games[step.place]) {
-    for (const [place, previous] of Object.entries(save.games)) {
-      const board = campaignBoard(campaign, place, previous, data);
-      const line = board && timelineOf(board, previous.moves);
-      if (!line) return null;
-      for (const work of stateAt(line).campaignKnown ?? []) known.add(work);
-    }
-  }
+  const known = campaign.story && !save.games[step.place] ? storyTools(campaign, save, data) : [];
+  if (!known) return null;
   const game = save.games[step.place] ?? {
     seed: newSeed(step.start, false, campaign.story ? storyLevel(campaign, save, level) : 'usual'), moves: [], rules: LONG_RULES,
     ...(campaign.story && { campaignKnownAtStart: [...known] }),

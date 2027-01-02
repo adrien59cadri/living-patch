@@ -30,6 +30,8 @@ The first world patch sets the difficulty until the world restarts. Restarting a
 
 For the story campaign, each patch offers its own work. Pull weeds by hand from the first turn for effort alone. Invite volunteers to hunt or mow. Training a crew needs volunteers and a previous pull. Hunt once before arranging a yearly hunt. A technique used in one patch is known in a later new patch, but volunteers must be invited locally. Each patch saves its starting knowledge for replay.
 
+**Skirmish tools (rules 40).** New Long and Practice patches copy the tools learned by doing work in the current story campaign. An unused tool points to the patch where it can be learned. Undoing or restarting campaign work affects future deals only. A tool still needs the right habitat, effort and chapter. Work outside the campaign, including digging a pond or building a nursery, keeps its usual requirements. The daily puzzle, guided game, Archive and prior saves keep their existing choices.
+
 **Saved games keep their rules.** The move log uses the original seed, version and help. Rules 24 made a one-time break with earlier saves and kept the balance of 23. Never repeat that reset. Changing a deck or an interaction can change a deal as surely as changing a formula. See [replay versions](implementation.md#long-games-and-replay-versions).
 
 ## The loop

@@ -51,7 +51,7 @@ They share the species, links, sources, pictures and rules of the simulation. Th
 
 **The campaign comes first.** (Player, December 2026.) A new player starts in the campaign, which works as the tutorial. Skirmish and the daily puzzle are there too, though the puzzle is hard without knowing how the game works ([task 172](tasks-done.md)).
 
-**Technology is earned in the campaign.** (Player, December 2026.) What the campaign has not unlocked can't be used in Skirmish, even where Skirmish offers it ([task 171](tasks.md#171-skirmish-uses-what-the-campaign-unlocked)). Games already begun play as they did. Still open: whether this holds for the daily puzzle, and for tools that the campaign does not have yet.
+**Technology is earned in the campaign.** New Long and Practice games remember the story work already used when the game began. Today’s puzzle stays open to everyone. A tool the story has yet to teach, such as a nursery, keeps its usual requirements. See [Skirmish rules](game-design.md#ways-to-play).
 
 The archive goes away once we have taken from it what we need ([task 164](tasks.md#164-take-the-old-world-away)). Its patches come back with their IDs, but with new links and a story ([task 163](tasks-done.md)). Part of Pennypack Creek may become a campaign map.
 
