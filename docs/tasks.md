@@ -551,7 +551,9 @@ From the player: technology is earned in the campaign. What it has not unlocked 
 - The fishing pond (④) is joined to the creek by a small affluent or ditch.
 - The meadow (③) stays off the water.
 
-The landscape drawing becomes the only one: remove the chooser and the other drawings.
+The landscape drawing becomes the only one: remove the chooser and the other drawings. The trail drawing does not work and goes with them.
+
+The landscape itself shows how places connect: by water, by a walking trail or by a wildlife corridor. Draw only connections that exist, and draw each kind differently, so that a later level can add trails and corridors.
 
 **Done when** `StoryMap` shows the above with each place locked, open and done, on a Pixel 10 screen and a laptop, its tests pass, and the pull request has a picture of both.
 
