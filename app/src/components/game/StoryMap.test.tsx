@@ -80,18 +80,16 @@ describe('the story campaign map', () => {
     expect(screen.getByRole('button', { name: '2. The dry creek, Open, downstream creek' })).toBeVisible();
   });
 
-  it('keeps upstream places locked until the creeks are done and offers the same states in each drawing', () => {
+  it('keeps upstream places locked until the creeks are done and fills the lower channel on completion', () => {
     const data = buildIndexes([basePack]);
     const campaign = data.storyCampaigns.find(c => c.id === 'first_stream')!;
-    const choose = vi.fn();
-    const view = render(<StoryMap campaign={campaign} decks={data.storyDecks} games={{}} done={0} onBegin={() => {}} onDrawingChange={choose} />);
+    const view = render(<StoryMap campaign={campaign} decks={data.storyDecks} games={{}} done={0} onBegin={() => {}} />);
     expect(screen.getByRole('button', { name: '3. Meadow, Locked until the dry creek is finished, upstream meadow' })).toBeVisible();
     expect(screen.getByRole('button', { name: '4. Fishing pond, Locked until the dry creek is finished, upstream fishing pond' })).toBeVisible();
     expect(screen.queryByRole('button', { name: /Begin (The first rotation|The green water)/ })).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Use Watershed' }));
-    expect(choose).toHaveBeenCalledWith('watershed');
-    view.rerender(<StoryMap campaign={campaign} decks={data.storyDecks} games={{}} done={campaign.steps.length} onBegin={() => {}} drawing="watershed" onDrawingChange={choose} />);
-    expect(screen.getByRole('button', { name: 'Using Watershed' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('img', { name: /a trickle/ })).toBeVisible();
+    view.rerender(<StoryMap campaign={campaign} decks={data.storyDecks} games={{}} done={campaign.steps.length} onBegin={() => {}} />);
+    expect(screen.getByRole('img', { name: /the restored pond/ })).toBeVisible();
     expect(screen.getByText(campaign.end)).toBeVisible();
     expect(screen.getByRole('button', { name: '4. Fishing pond, Finished, upstream fishing pond' })).toBeVisible();
   });

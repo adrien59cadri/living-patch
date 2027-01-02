@@ -69,7 +69,7 @@ export const ACTIONS: Record<ActionId, Action> = {
   wall: { branch: 'deer', icon: '🪵', name: 'Stack brush into a wall', does: `Keeps deer out for ${WALL_TURNS} turns.`, cost: WALL_COST },
   hunt: { branch: 'deer', icon: '🎯', name: 'Yearly hunt', does: `Takes deer every turn until ${HUNT_KEEPS} are left.`, cost: HUNT_COST, from: board => (board.animalsCome ? undefined : 2), needs: CAMPAIGN_NEEDS.hunt, isDone: s => s.isHunted },
   deer_fence: { branch: 'deer', icon: '🚧', name: 'Deer fence', does: 'Keeps deer away from every plant, for good.', cost: DEER_FENCE_COST, from: 3, isDone: s => !!s.long?.hasDeerFence },
-  pull: { branch: 'weeds', icon: '🌿', name: 'Pull out an invasive plant', does: 'It grows back unless enough native plants take its place. The further it has spread, the more it costs.', cost: pullCost(1), needs: CAMPAIGN_NEEDS.pull },
+  pull: { branch: 'weeds', icon: '🌿', name: 'Pull out an invasive plant', does: 'It grows back unless enough native plants take its place. The further it has spread, the more it costs.', cost: pullCost(1) },
   protect: { branch: 'banks',
     icon: '🛡️', name: 'Protect the patch',
     does: 'The work depends on the next danger.',

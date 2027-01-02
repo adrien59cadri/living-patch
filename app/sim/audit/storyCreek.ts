@@ -28,6 +28,8 @@ assert(careful === 'basic' || careful === 'attentive', 'Unknown careful policy')
 const { species, symbiosis, storyDecks, storyCampaigns } = buildIndexes([basePack]);
 const campaign = storyCampaigns.find(c => c.id === 'first_stream')!;
 const data = { species, symbiosis, decks: storyDecks };
+const handStart = Number(process.env.HAND_START ?? 0);
+assert([0, 1, 2].includes(handStart));
 const runs = [];
 const started = performance.now();
 for (let i = 1; i <= samples; i++) for (const policy of ['care', 'cards'] as const) {
@@ -53,6 +55,13 @@ for (let i = 1; i <= samples; i++) for (const policy of ['care', 'cards'] as con
     actions[move.type] = (actions[move.type] ?? 0) + 1;
     state = next;
   };
+  // Compare the unchanged policy with one or both opening weeds pulled first.
+  if (policy === 'care' && excluded !== 'pull') {
+    for (const id of Object.keys(state.cover).slice(0, handStart)) {
+      const move = { type: 'pull', id } as const;
+      if (canDo(board, state, move)) step(move);
+    }
+  }
   while (state.turn < 120 && completed.length < 2) {
     for (let n = 0; n < 100; n++) {
       const weed = policy === 'care' && careful === 'attentive' && excluded !== 'pull' && state.long?.hasCrew
@@ -75,5 +84,5 @@ for (let i = 1; i <= samples; i++) for (const policy of ['care', 'cards'] as con
   runs.push({ seed, policy, ...(process.env.ROUTE === '1' && { moves }), completed, losses: state.lost.length, actions, herd: state.herd, firstVolunteer, beforeVolunteers, unusedEffort,
     blocked: completed.length < 2 ? goalsNow(board, state).filter(g => !g.met).map(g => `${g.text}: ${g.progress}`) : [] });
 }
-console.log(JSON.stringify({ rules, samples, turns: 120, level, careful, without: excluded ?? null,
+console.log(JSON.stringify({ rules, samples, turns: 120, handStart, level, careful, without: excluded ?? null,
   seconds: (performance.now() - started) / 1000, runs }));

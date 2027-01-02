@@ -113,9 +113,10 @@ Drawn by the player. **This is the whole technology tree, as far as we know it t
 
 ```
  Plant                     from the start
- Volunteers ─┬─ Weeding ───── Automatic weeding
+ Hand weeding                from the start
+ Volunteers ─┬─ Training      also needs a previous pull
              ├─ Hunt once ─── Yearly hunt
-             └─ Mowing        opens with patch ②
+             └─ Mowing        opens with patch ②, automatic rotation in ③
  Fencing                      opens with patch ②
 ```
 
@@ -155,7 +156,7 @@ Decided by the player: places are different, so deer and invasive plants come at
 
 The numbers are first guesses to test. Difficulty (Gentle, Usual, Hard) still works on top: it makes the patch's own rate slower or faster.
 
-**Watch out in Let them come**: it earns 2 effort a turn, not 4, plus 1 for each volunteer group. Weeding and hunting now wait for volunteers, who cost 6, and a patch starts with 5. So the opening of ① is tight, and is the first thing to measure.
+**Watch out in Let them come**: it earns 2 effort a turn, not 4, plus 1 for each volunteer group. With 5 starting effort, pull weeds immediately or save toward the 6 needed to invite volunteers for hunting.
 
 ### What people can do
 
@@ -163,8 +164,8 @@ The numbers are first guesses to test. Difficulty (Gentle, Usual, Hard) still wo
 |---|---|---|---|
 | Plant | – | ✅ | ✅ |
 | Invite volunteers, who also add effort for planting | – | Learned here | ✅ |
-| Pull weeds | Volunteers | Learned here | ✅ |
-| Automatic weeding | Volunteers, then training | Learned here | ✅ |
+| Pull weeds by hand | Effort alone | Learned here | ✅ |
+| Automatic weeding | Volunteers and a previous pull, then training | Learned here | ✅ |
 | One-off hunt | Volunteers | Learned here | ✅ |
 | Yearly hunt | Volunteers, then a one-off hunt | Learned here | ❌ The land is only passing through |
 | Mow a third | Volunteers | – | Learned here. Never automatic |
@@ -276,9 +277,53 @@ New rules apply to the campaign's own places only, under a new rules number. Wor
 3. **The story**: text and pictures, English and French.
 4. **Test and balance**: the careful bot on 48 deals of each patch. Everyone should finish ①, and ② should be lost by planting without mowing, fencing or hunting. Then real players: do they understand why a yearly hunt is missing?
 
+## Level 2, the coast
+
+**Plan only.** On the first turn, spend the crew’s effort laying shell at the river mouth, or open a tidal pool and secure the sand before the first storm. The [walk notes](notes/2026-12-30-walk.md#level-2-the-coast) give the harbor reef a protective role. The size and reach of that protection are open design questions.
+
+Use a fictional inlet inspired by [New York Harbor](maps.md#new-york-harbor). The lower river feeds the harbor. Its mouth opens onto a rocky shore, with a sandy beach above the pools. See the [coast sheet](sheets/coast.md) and [regional records](knowledge/new-york-harbor.md#dated-species-records-and-candidate-links). Species IDs below are candidates from that region. Records in separate bays do not establish one local community. The Soundview reef, Lower Bay beach and Gowanus street are examples to borrow from, with no assumed litter path between them.
+
+### Four patches and the first choice
+
+Open **harbor and coast** together. Finishing the harbor opens the river. Finishing the coast opens the beach. Leave the other starting patch available. A player can rush inland after one project or build both defenses first. Complete all four and face one shared storm. Allow a return to repair damage. All prices, delays, scores and thresholds below are invented for the first trial.
+
+| Patch and problem | Candidate life | Work and unlock | Goal |
+|---|---|---|---|
+| Harbor · bare bottom and polluted water | Eastern oyster `invertebrate_eastern-oyster`, blue crab `invertebrate_blue-crab` | Learn artificial reef building. Lay shell for 4 effort, seed once for 3 or wait for settlement. Spend 2 to collect one litter load now. | Record wild young on two turns and retain older oysters. Bring visible litter down to one load or less. Unlock reef maintenance and the river. |
+| Coast · exposed pools beside a broken reef | Bladder wrack `plant_bladder-wrack`, blue mussel `invertebrate_blue-mussel` | Learn to restore tidal pools. Spend 3 per pool to reconnect at the next high tide. Repair a low reef sill for 4. | Keep two pools occupied across two low tides. Unlock sand planting and the beach. |
+| River · eroding tidal bank and a drain carrying rubbish | Smooth cordgrass `plant_smooth-cordgrass` at the salty edge, striped bass `fish_striped-bass` as a visitor | Plant two bank strips for 2 each. Fit a screen for 3 and empty it for 1 per storm, or press for a source reduction that costs 5 and starts two turns later. | Keep both strips through a flood and let at most one litter load reach the harbor over two storms. Unlock prevention for the whole inlet. |
+| Beach · visitors cross bare sand | American beachgrass `plant_american-beachgrass` | Plant a strip for 2. It takes two turns to hold sand. Unlock signs, a footpath and fencing against people. Test a 2-effort sign against a 4-effort fenced path that leaves access open. | Keep two planted strips after a storm with an open route to the shore. Unlock repair of worn paths. |
+
+### What crosses a boundary
+
+- **Downstream.** Start with two litter loads in the harbor. Each storm sends one from the river. An empty screen holds one, then overflows until serviced. Source reduction skips the next incoming load each storm. Record incoming, captured and remaining loads separately. A closed river patch uses the untreated default so harbor-first can still succeed by cleaning.
+- **From the sea.** Every third turn test storm pressure 2. A living harbor reef subtracts one from the surge reaching the river and coast, including the beach. The repaired coastal sill subtracts one locally at the pools and beach. Cap protection at the incoming pressure. A planted strip withstands one point. At two, lose one strip or a pool occupant. River rain still happens behind the reef. Resolve tide, litter, damage and then goals once per turn, including at visited patches. Warn before leaving an exposed place.
+- **Across levels.** Retain automatic mowing from the meadow. Propose teaching both a meadow corridor and a fish ladder at the pond. The corridor would connect land habitat, while the ladder would let small fish pass a barrier upstream if the pond came first. Neither implies that Pennsylvania fish swim to New York. Carry learned techniques into the new level, recruit people locally and keep species and supplies local. No larval or fish transfer between coast patches until a route and species are documented.
+
+### Evidence and limits
+
+- [Soundview monitoring](knowledge/new-york-harbor.md) [K188] distinguishes stocking from wild settlement. Reuse the oyster patch’s shell, stocking, survey and age records. A [Maryland reef study](knowledge/pollution.md#what-bivalves-can-and-cannot-do) [K305] concerns nutrient cycling. Give oysters no credit for collecting trash. No local dose threshold, water safety claim or measured upstream flood reduction follows from either study.
+- [Task 98](knowledge/pollution.md) [K290–K298, K320–K327] supports tracking catches and escapes separately. The drain study weighed mostly sediment and organic matter. Bin placement changed disposal and evidence for shoreline fencing is missing. Use fencing here only to direct visitors. [Gowanus](maps.md#new-york-harbor) [K186–K187] separates runoff prevention from old sediment cleanup. Leave chemical contamination and oxygen outside the litter trial for now. The [Piermont Marsh proposal](litter-rule.md) tests the river alone before the patches share a storm clock. Its local loads and victory condition replace the shared map assumptions for that test.
+- [Tybee planting and monitoring](maps.md#2-the-coast) [K217–K219] and Virginia dune observations [K92] suggest measuring sand as well as plant survival. Site-specific sand gain, trampling and path effectiveness remain unknown. The rocky pool site, tidal exposure limits, reef type and species survival need field evidence. Check local salinity, settlement, food links, visitor disturbance and the direction and scale of surge attenuation before adding a deck. [Source register](knowledge/sources.md).
+
+### Smallest test and delivery
+
+First compare shell first, pool first and cleanup alone on the same tide, storm and recruitment sequence. Run the two starting patches, with counters for river and beach. Log turns to first living reef, litter escaping, losses per shore, effort left and time to recover. Expect earlier river protection from shell and earlier local relief from pools. Repeat with no recruitment. If either route strands the player, allow reseeding and retry. If shell always wins, shorten the sill repair delay or lower its cost before adding patches.
+
+Reuse the campaign picker, bank plants, surveys and effort. A four-branch unlock graph is a medium change. A shared tide clock, revisiting patches, off-screen storm damage, litter accounting, sand and visitor access are larger new work. The current campaign advances one saved patch at a time. Prototype the shared clock before balancing. Version the campaign rules and save the route, shared events and local moves so undo and replay reconstruct all affected places. Leave single-patch saves unchanged.
+
+### Decisions for the player
+
+1. Use the New York composite or research a Scottish inlet with a different reef and species list?
+2. Keep the harbor and coast open together? Should the harbor protect all three shores as proposed, or only reduce surge at the mouth?
+3. Is visible litter enough for harbor pollution in level 2, or should nutrient runoff or contaminated sediment wait for a separate mission?
+4. Is the coast reef a rocky sill or a second oyster reef? Should restoring pools use existing rock or build new pools?
+5. At the pond, teach a corridor **and** a fish ladder, or let the player choose one? Should pond-first let small fish reach the creek before meadow work?
+6. Should signs, fencing and a path be separate beach choices? Must the public always have access? Keep automatic mowing as the meadow reward?
+
 ## Later maps
 
-Not designed. The next map waits for the player's decision. These places and lessons are ready to borrow, in any order the story needs:
+Other places and lessons remain available for later maps.
 
 | Theme | From |
 |---|---|
@@ -291,4 +336,4 @@ Not designed. The next map waits for the player's decision. These places and les
 
 ## Still open
 
-**The next map**, to be decided by the player. The campaign needs no last scene.
+See [coast decisions](#decisions-for-the-player). The campaign needs no last scene.

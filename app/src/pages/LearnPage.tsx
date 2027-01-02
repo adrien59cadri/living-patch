@@ -26,6 +26,7 @@ export default function LearnPage() {
             Understand the ecological relationships in our region and how species interact.
           </p>
           <p className="mt-2"><Link to="/real" className="inline-block py-1 font-medium text-emerald-700 underline">🌍 In real life: the places, and what people do there</Link></p>
+          <p><Link to="/learn/field-guide" className="inline-block py-2 font-semibold text-emerald-800 underline">Field guide</Link></p>
           <p><Link to="/tools" className="inline-block py-1 font-medium text-emerald-700 underline">🧰 Tools and actions</Link></p>
         </div>
 
