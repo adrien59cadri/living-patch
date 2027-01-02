@@ -51,9 +51,9 @@ Three agents share this list, each under its own name. Say yours, and never writ
 |---|---|---|---|---|---|
 | 206 | [Audit level difficulty and the pace of unlocks](#206-audit-level-difficulty-and-the-pace-of-unlocks) | Audit | Large | 1 | Open |
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | Open |
-| 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
+| 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Open |
 | 196 | [Connect the meadow and the fishing pond](#196-connect-the-meadow-and-the-fishing-pond) | Script, then game | Large | 1 | Later |
-| 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Waits for the player |
+| 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Open |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
 | 62 | [Smaller screens](#62-smaller-screens) | Repo | Small | 2 | Open |
 | 183 | [Build soil for the worn field](#183-build-soil-for-the-worn-field) | Rules, app | Medium | 3 | Stopped: the soil trial (task 182) found no setting |
@@ -239,7 +239,9 @@ Compare the [five UK candidates](knowledge/uk.md) on evidence, new play and spec
 - **Seven photos under GFDL alone**, among them the monarch and the sweet chestnut. Six have a proposed replacement of the same species. For the grasshopper a sure one was not found
 - **31 photos without a complete credit**. Find a better one, or use another photo
 
-**Done when** the player has chosen, and each photo has an author, a page and an accepted license.
+**Decided by the player** (January 2027): replace them with freely licensed photos of the same species, even if less pretty. Where none is sure, leave the species without a photo and say which.
+
+**Done when** each photo has an author, a page and an accepted license.
 
 ## 69. See which species hold up the others
 
@@ -513,7 +515,7 @@ Not before the campaign's first map is played and liked. List first what depends
 
 From the player: technology is earned in the campaign. What it has not unlocked can't be used in Skirmish, even where Skirmish offers it.
 
-**Waits for two answers:** does this hold for the daily puzzle, and what about tools that the campaign does not have yet, such as ponds or a nursery?
+**Decided by the player** (January 2027): the lock covers only tools the campaign teaches. Daily puzzles are not limited, and tools the campaign does not have yet, such as ponds or a nursery, stay open in Skirmish.
 
 - A new Skirmish game saves what was unlocked when it began, so that it plays back the same. Games begun before keep what they had
 - A locked tool says where to learn it
