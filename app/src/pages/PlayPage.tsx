@@ -9,7 +9,7 @@ import { dailySeed } from '../lib/random';
 import { LONG_RULES } from '../lib/rules';
 import { totalOf } from '../lib/score';
 import type { Board, GameState } from '../lib/board';
-import { dayForPlace, begunPlaces, newSeed, readLong, readOpen, saveOpen, readLongBest, restartLong, saveLong, saveMode, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, readStoryCampaign, practiceTools, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed, builtLadders, madeCorridors, openedStreams, saveLearned, worldLevel, hasBrokenDay, hasResetDay, hasStoredLong, keepUnreplayable } from '../lib/gameStorage';
+import { dayForPlace, begunPlaces, newSeed, readLong, readOpen, saveOpen, readLongBest, restartLong, saveLong, saveMode, saveLongBest, isNewPlayer, readBest, readMoves, readPlace, readSeed, readStoryCampaign, wasPractice, practiceTools, saveBest, saveGuideDone, saveMoves, savePlace, saveSeed, builtLadders, madeCorridors, openedStreams, saveLearned, worldLevel, hasBrokenDay, hasResetDay, hasStoredLong, keepUnreplayable } from '../lib/gameStorage';
 import { firstsIn, saveFirsts, savePatchRecord } from '../lib/records';
 import { usePuzzle } from '../hooks/usePuzzle';
 import { longGameIn, wildGameIn } from '../lib/decks';
@@ -92,6 +92,7 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
   const [seed, setSeed] = useState(() => (!isPractice ? today : readSeed(today) === today ? newPractice() : readSeed(today)));
   const [placeId, setPlaceId] = useState(() => asked ?? readPlace());
   const decks = useMemo(() => mode === 'wild' ? places : places.filter(d => !d.life_of && !(mode === 'day' && d.settlement)), [places, mode]);
+  const [previousPractice] = useState(() => isPractice && wasPractice() ? { place: readPlace(), seed: readSeed(today) } : null);
   const known = decks.find(d => d.id === placeId);
   const place = known ?? decks[0];
   const isLong = mode !== 'day';
@@ -125,9 +126,9 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
   const deal = usePuzzle(place && !isLong ? place : null, species, symbiosis, puzzleSeed);
   const puzzle = useMemo(() => {
     if (!isPractice || !deal) return deal;
-    const skirmishTools = practiceTools(today, seed, unlocked);
+    const skirmishTools = practiceTools(today, deal.board.seed, unlocked, previousPractice?.seed === seed && previousPractice.place === place?.id);
     return skirmishTools ? { ...deal, board: { ...deal.board, skirmishTools } } : deal;
-  }, [deal, isPractice, today, seed, unlocked]);
+  }, [deal, isPractice, today, seed, unlocked, previousPractice, place]);
   const [longSeed, setLongSeed] = useState<string | null>(null);
   // Each endless mode keeps its own game in each place
   const shelfId = place && (mode === 'wild' ? `${place.id}/wild` : place.id);
@@ -201,7 +202,7 @@ function Play({ mode, isPractice = false, asked }: Props & { asked?: string }) {
     }
   }, [isGuided, place, isLong, longBoard, puzzle, shelfId, today, run]);
   useEffect(() => {
-    if (isPractice && puzzle && !restored.broken) saveSeed(today, seed, puzzle.board.skirmishTools);
+    if (isPractice && puzzle && !restored.broken) saveSeed(today, seed, puzzle.board.seed, puzzle.board.skirmishTools);
   }, [isPractice, puzzle, restored.broken, seed, today]);
   const recover = () => {
     try {

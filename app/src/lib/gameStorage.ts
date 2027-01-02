@@ -20,7 +20,9 @@ interface Progress {
   /** The patch on screen */
   seed: string;
   moves: Record<string, Move[]>;
-  practiceTools?: CampaignWork[];
+  /** Same place-qualified keys as moves. Null means an older unrestricted game. */
+  practiceByBoard?: Record<string, CampaignWork[] | null>;
+  practiceTools?: CampaignWork[]; // Earlier single snapshot
 }
 
 function read(key: string): Record<string, unknown> {
@@ -117,14 +119,23 @@ export function hasResetDay(day: string, seed: string): boolean {
   }
 }
 
-export function practiceTools(day: string, seed: string, current: CampaignWork[]) {
+export function practiceTools(day: string, boardSeed: string, current: CampaignWork[], resuming: boolean) {
   const progress = readProgress(day);
-  if (seed !== progress.seed) return current;
-  return validTools(progress.practiceTools) ? progress.practiceTools : undefined;
+  const tools = progress.practiceByBoard?.[boardSeed];
+  if (tools === null) return undefined;
+  if (validTools(tools)) return tools;
+  // Old saves have no per-board snapshot. Preserve played boards and the
+  // last open Practice board even if it has no moves yet.
+  if (Object.hasOwn(progress.moves, boardSeed) || (!progress.practiceByBoard && resuming)) {
+    return validTools(progress.practiceTools) ? progress.practiceTools : undefined;
+  }
+  return current;
 }
 
-export function saveSeed(day: string, seed: string, practiceTools?: CampaignWork[]) {
-  write(PROGRESS_KEY, { ...readProgress(day), seed, practiceTools });
+export function saveSeed(day: string, seed: string, boardSeed: string, tools?: CampaignWork[]) {
+  const progress = readProgress(day);
+  const previous = seed === progress.seed ? progress.practiceByBoard : {};
+  write(PROGRESS_KEY, { ...progress, seed, practiceByBoard: { ...previous, [boardSeed]: tools ?? null } });
 }
 
 export function saveMoves(day: string, seed: string, moves: Move[]) {
