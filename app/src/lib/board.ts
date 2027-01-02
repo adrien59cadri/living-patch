@@ -125,6 +125,7 @@ export interface Board {
   campaignId?: string;
   firstStoryCreek?: boolean;
   /** The story-only dry creek, from its own rules version. */
+  fishingPond?: boolean;
   storyMeadow?: boolean;
   dryCreek?: boolean;
   /** The setbacks of a long game, in turn */
@@ -183,6 +184,7 @@ export interface GameState {
   water?: number;
   store?: Store;
   /** The three openings in the dry creek's thicket. Null means a closed third. */
+  fishing?: { reduced: boolean; algae: number; access: boolean; streak: number };
   meadow?: { ages: number[]; cuts: number; last: number; streak: number };
   dryCreek?: { slots: ({ until: number; tree?: string } | null)[]; quiet: number };
   /** Only on an old field: how far shrubs and trees have closed in, from 0, open, to 3, young woods, or 4 with `goesOn` */
@@ -266,7 +268,7 @@ export type Move =
   // `open` names the place at the other end of a blocked stream, the others a species
   | { type: 'add' | 'pull' | 'fence' | 'box' | 'seed' | 'raise' | 'open' | 'ladder' | 'corridor' | 'event'; id: string }
   | { type: 'shell' | 'stock' | 'survey' }
-  | { type: 'stepBack' | 'swap' | 'cull' | 'wall' | 'hunt' | 'volunteer' | 'protect' | 'dam' | 'drain' | 'build' | 'mend' | 'outlet' | 'close' | 'pond' | 'crew' | 'deer_fence' | 'nursery' | 'wish' | 'goOn' | 'end' | 'mow' | 'mow_part' | 'mow_plan' | 'girdle' | 'fell' | 'gap_plan' | 'share' };
+  | { type: 'runoff_cut' | 'skim' | 'landing' | 'stepBack' | 'swap' | 'cull' | 'wall' | 'hunt' | 'volunteer' | 'protect' | 'dam' | 'drain' | 'build' | 'mend' | 'outlet' | 'close' | 'pond' | 'crew' | 'deer_fence' | 'nursery' | 'wish' | 'goOn' | 'end' | 'mow' | 'mow_part' | 'mow_plan' | 'girdle' | 'fell' | 'gap_plan' | 'share' };
 
 export interface Loss {
   id: string;

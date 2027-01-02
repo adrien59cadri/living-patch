@@ -7,6 +7,7 @@ import type { Board, DeckRules, Invader, Link, Need, Neighbor, SoftNeed } from '
 import { chaptersOf } from './chapters';
 import { bankMixPlants } from './bankMix';
 import { PLANT_FORMS } from './designTokens';
+import { inletLife } from './fishing';
 import { DRY_BANK_TREES } from './dryCreek';
 import { isThreatened, likesWetGround, livesInPond, livesOnlyInPond, wayOf } from './ground';
 import { DEEP_SHADE, OPEN, atHomeInField, growthFit, isFloorPlant, isOpenLife, isShadePlant } from './land';
@@ -310,6 +311,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
   const random = seededRandom(dealOf(seed));
   const { region, grazer, neighbors: nextDoor = [], help, opens, roads, start: situation } = rules;
   const isDryCreek = isLong && version >= DRY_CREEK_RULES && rules.id === 'story_dry_creek' && situation?.id === 'dry_thicket';
+  const fishing = rules.id === 'story_fishing';
   const isBankMix = isLong && version >= STORY_BANK_MIX_RULES && rules.id === 'story_creek' && situation?.id === 'empty_bank';
   const lands = situation?.land ? rules.lands.filter(l => l.land === situation.land) : rules.lands;
   const begins = situation ?? rules.begins_with;
@@ -403,7 +405,8 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
       available.filter(s => depth.has(s.id) && fitAt(s, MEADOW) === 'none' && atHomeAt(s, POND, true)).forEach(s => choose(s.id));
     }
   }
-  if (isBankMix) {
+  if (fishing) inletLife.filter(id => depth.has(id)).forEach(choose);
+  if (isBankMix || fishing) {
     if (!bankMixPlants.every(id => plants.has(id))) return null;
     bankMixPlants.forEach(choose);
   }
@@ -538,7 +541,7 @@ export function buildBoard(allSpecies: Species[], allSymbiosis: Symbiosis[], rul
     setting, speciesById: byId, needs, eats, hunters, start, comers, hasNeighbors: nextDoor.length > 0 && comers.length > 0, deck, pondLife, wetLife, spareBank,
     pestEaters: coming.flatMap(i => (i.pest ? [i.pest.eatenBy] : [])), skipsWater: isBehindDam || isField || isShady || isHedged || land === 'marsh',
     hasGrazer: !!grazer,
-    situation, laterPlants, version, earlyBank: isBankMix ? bankMixPlants : [],
+    situation, laterPlants, version, earlyBank: isBankMix || fishing ? bankMixPlants : [],
     isBest: id => (isBehindDam ? atHomeAt(byId.get(id)!, POND, true) : atHome(id)),
     isRare: id => isThreatened(byId.get(id)!),
     pillarsAmong: ids => pillarsOf({ links, speciesById: byId }, ids).size,

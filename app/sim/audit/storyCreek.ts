@@ -72,7 +72,7 @@ for (let i = 1; i <= samples; i++) for (const policy of ['care', 'cards'] as con
     }
   }
   assert.deepEqual(replay(board, moves), state);
-  runs.push({ seed, policy, completed, losses: state.lost.length, actions, herd: state.herd, firstVolunteer, beforeVolunteers, unusedEffort,
+  runs.push({ seed, policy, ...(process.env.ROUTE === '1' && { moves }), completed, losses: state.lost.length, actions, herd: state.herd, firstVolunteer, beforeVolunteers, unusedEffort,
     blocked: completed.length < 2 ? goalsNow(board, state).filter(g => !g.met).map(g => `${g.text}: ${g.progress}`) : [] });
 }
 console.log(JSON.stringify({ rules, samples, turns: 120, level, careful, without: excluded ?? null,

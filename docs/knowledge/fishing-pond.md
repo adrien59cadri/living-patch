@@ -1,6 +1,6 @@
 # A fishing pond upstream of the creek
 
-Keep the [invented pond](../story-campaign.md#planned-an-upstream-meadow-and-fishing-pond) fishable. Give the player a source of nutrient runoff to reduce and an eroding margin to revegetate, with a short open bank for access. Test a source-only treatment, a buffer alone and both against continued inputs. Track inflow, margin cover, retained open water and access separately. Cutting algae alone should leave the source in place. The starting condition, delay, cost and response are design choices. No local intervention rate was found.
+Keep the [invented pond](../story-campaign.md#an-upstream-meadow-and-fishing-pond) fishable. Give the player a source of nutrient runoff to reduce and an eroding margin to revegetate, with a short open bank for access. Test a source-only treatment, a buffer alone and both against continued inputs. Track inflow, margin cover, retained open water and access separately. Cutting algae alone should leave the source in place. The starting condition, delay, cost and response are design choices. No local intervention rate was found.
 
 ## Why that job fits
 

@@ -419,7 +419,7 @@ test('how to play puts the modes before optional trial details on a small screen
   await page.setViewportSize({ width: 360, height: 640 });
   await page.goto('/#/play/how');
   const modes = page.getByRole('region', { name: 'Game modes' });
-  await expect(modes).toContainText('Play two creeks and an upstream meadow.');
+  await expect(modes).toContainText('Finish both creeks, then choose the meadow or fishing pond first.');
   const links = modes.getByRole('link');
   await expect(links).toHaveText(['Campaign', 'Skirmish', 'Archive']);
   await expect(links.nth(0)).toHaveAttribute('href', '#/play/story-map');

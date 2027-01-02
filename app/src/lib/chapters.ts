@@ -1,3 +1,4 @@
+import { margin } from './fishing';
 import { coverNeeded, smothers } from './smother';
 import { VOLES_HOLD, isFloorPlant, isOpenLife } from './land';
 import type { Species, Start } from '../types';
@@ -43,6 +44,7 @@ export type ChapterGoal =
   | { kind: 'quiet'; turns: number; animals: number; most: number }
   | { kind: 'settle_water' }
   | { kind: 'kept_pond'; count: number }
+  | { kind: 'pond_edge' | 'pond_access' }
   | { kind: 'rotation' | 'refuge' }
   | { kind: 'dry_open' | 'dry_trees' | 'dry_pond' }
   | { kind: 'open'; turns: number }
@@ -398,8 +400,13 @@ export function goalsNow(board: Board, state: GameState): Progress[] {
       case 'calm': return count(`${goal.turns} turns without losing a species`, state.turn - Math.max(long.lastLoss, long.began ?? 0), goal.turns, 'Starts again each time a species is lost.');
       case 'water': return { met: !!long.hasPond || isWet(state), text: 'Water on the land', progress: long.hasPond || isWet(state) ? 'Done' : 'Not yet', help: `Dig a pond, or dam the creek. ${BEAVERS_DAM} beavers dam it by themselves.` };
       case 'water_life': return count(`${goal.count} kinds of water life`, here(board.waterLife!), goal.count, 'Fish, frogs, water plants, and whatever else lives in water or on wet ground.');
+      case 'pond_edge': {
+        const pond = state.fishing!;
+        return count('Reduce runoff, grow two bank plants and open three water sections', Number(pond.reduced) + Math.min(2, margin(board, state)) + Math.min(3, 4 - pond.algae), 6, 'Invite volunteers. Cut fertilizer runoff and add two kinds that hold banks. Algae then clear one section per turn.');
+      }
+      case 'pond_access': return count('Keep the fishing spot and wildlife for five turns', state.fishing!.streak, 5, 'Open a fishing spot. Keep two bank plant kinds, at least three open sections and four animal kinds for five turns.');
       case 'rotation': return count('Mow each third once', state.meadow?.cuts ?? 0, 3, 'Invite volunteers. Mow one third at a time, about two turns apart. Sow grasses and wildflowers between cuts.');
-      case 'refuge': return count('Keep a living refuge for six turns', state.meadow?.streak ?? 0, 6, 'Keep three open-ground plants including a wildflower, four animal kinds and cover aged 3–7 turns. No third can reach 8. Mow every two turns or pay volunteers once.');
+      case 'refuge': return count('Keep a living refuge for six turns', state.meadow?.streak ?? 0, 6, 'Keep three open-ground plants including a wildflower, four animal kinds and cover aged 3–7 turns. No third can reach 8. Mow every two turns or pay volunteers once. If manual cuts leave little for plants, try the yearly hunt and weed crew.');
       case 'dry_open': return count('Open all three thirds', state.dryCreek?.slots.filter(Boolean).length ?? 0, 3, 'Mow each third. An opening without a young bank tree closes after four turns.');
       case 'dry_trees': return count('Three bank trees thriving', dryTrees(board, state), 3, `Grow black willow, silver maple and river birch to ${THRIVING_AT} each. Fence them against deer.`);
       case 'dry_pond': {
@@ -491,7 +498,7 @@ export function helpsGoal(board: Board, state: GameState, id: string): boolean {
     switch (goal.kind) {
       case 'top_hunters': return board.topHunters!.includes(id);
       case 'water_life': return board.waterLife!.includes(id);
-      case 'bank': case 'bank_kinds': return !!species.holds_banks;
+      case 'pond_edge': case 'pond_access': case 'bank': case 'bank_kinds': return !!species.holds_banks;
       case 'hedges': return !!species.makes_hedge;
       case 'gravel': return !!species.clean_gravel;
       case 'rare': return isThreatened(species);

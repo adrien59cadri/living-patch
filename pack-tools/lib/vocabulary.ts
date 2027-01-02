@@ -27,7 +27,7 @@ export const LANDS = ['woods', 'meadow', 'creek', 'marsh', 'beaver_pond', 'old_f
 export type Land = (typeof LANDS)[number];
 
 /** Work in the first story campaign's technology tree. */
-export const CAMPAIGN_WORK = ['volunteer', 'pull', 'crew', 'cull', 'hunt', 'mow_part', 'fence', 'mow_plan'] as const;
+export const CAMPAIGN_WORK = ['volunteer', 'pull', 'crew', 'cull', 'hunt', 'mow_part', 'fence', 'mow_plan', 'runoff_cut', 'skim', 'landing'] as const;
 export type CampaignWork = (typeof CAMPAIGN_WORK)[number];
 
 /**
