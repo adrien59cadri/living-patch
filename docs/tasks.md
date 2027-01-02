@@ -49,16 +49,13 @@ Three agents share this list, each under its own name. Say yours, and never writ
 
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
-| 206 | [Audit level difficulty and the pace of unlocks](#206-audit-level-difficulty-and-the-pace-of-unlocks) | Audit | Large | 1 | Open |
-| 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | Open |
+| 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | Waits for the player |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Open |
 | 196 | [Connect the meadow and the fishing pond](#196-connect-the-meadow-and-the-fishing-pond) | Script, then game | Large | 1 | Later |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | Open |
-| 62 | [Smaller screens](#62-smaller-screens) | Repo | Small | 2 | Open |
 | 183 | [Build soil for the worn field](#183-build-soil-for-the-worn-field) | Rules, app | Medium | 3 | Stopped: the soil trial (task 182) found no setting |
 | 140 | [Volunteer levels that do something new](#140-volunteer-levels-that-do-something-new) | Script, then rules | Medium | 3 | Open |
 | 69 | [See which species hold up the others](#69-see-which-species-hold-up-the-others) | Design, then game | Medium | 3 | Later |
-| 123 | [A rule for pollution](#123-a-rule-for-pollution) | Design | Small | 3 | Open |
 | 67 | [Bird facts from Cornell's guide](#67-bird-facts-from-cornells-guide) | Script, skill | Medium | 3 | Needs Cornell's terms |
 | 148 | [A scenario that grows a wood](#148-a-scenario-that-grows-a-wood) | Game | Medium | 3 | Later |
 | 149 | [The wood scenario on screen, then switch it on](#149-the-wood-scenario-on-screen-then-switch-it-on) | Game | Medium | 3 | After 148 |
@@ -169,28 +166,11 @@ The reviewer suggests 1 first, with more places than one needs to finish. See [m
 
 **Done when** the plan shows for one map at least three moments with a real choice, and no code has changed.
 
-## 62. Smaller screens
-
-**Goal.** Four screens each do too much in one function. Changes to them collide, and mistakes hide.
-
-| File | Function | Lines |
-|---|---|---|
-| `components/game/Land.tsx` | `tilesFor` | 384 |
-| `pages/SettingsPage.tsx` | `SettingsPage` | 464 |
-| `pages/MapPage.tsx` | `MapPage` | 351 |
-| `components/game/Game.tsx` | `Game` | 257 |
-
-**Build**
-- **Here only `Land.tsx`**: a small function for each group of tiles (water, light, animals, people, other places). The others are tasks 124 to 126, with the same rules
-- Move code, do not redesign. Same words, same order, same keyboard steps
-
-**Done when** no function in the file is over 120 lines, unit and browser tests pass unchanged, and pictures at 360 px before and after are the same.
-
 ## 125. Smaller screens: Map
 
 **Since the new direction**: stopped, as the screen goes away with the old world map.
 
-Build the map, the place details and the new game of `MapPage.tsx` apart. Rules and "done when" as in [task 62](#62-smaller-screens).
+Build the map, the place details and the new game of `MapPage.tsx` apart. Rules and "done when" as in [task 62](tasks-done.md).
 
 ## 66. Place sheets: the salmon river
 
@@ -385,14 +365,6 @@ Start with [Climate-ADAPT](https://climate-adapt.eea.europa.eu/en/metadata/case-
 
 **Done when** the [sheet](maps.md#place-sheet) says whether the place asks a question that no other place asks.
 
-## 123. A rule for pollution
-
-**Since the new direction**: for one campaign map. No code.
-
-From tasks 98 and 122, propose the smallest rule that makes a real choice between stopping, catching and cleaning, on one watershed. A bin takes effort every turn, a law is slow and then lasts. No new water system: use the [water box](water-plan.md).
-
-**Done when** a page of at most 700 words names the first place, the rule, and at most four questions for the player.
-
 ## 109. One waterfront for the Delaware
 
 **Since the new direction**: stopped. It settled which places the old world's next maps would get. Open it again if the story goes there.
@@ -522,13 +494,3 @@ From the player: technology is earned in the campaign. What it has not unlocked 
 **Later** (player): a tie between patches needs ranges for animals, meant for level 3 and not designed. When it is taken up, trial the land corridor on paired deals before adding a rule. Compare suitable animal arrivals, losses, effort and timing, including a destination lacking habitat or food; distinguish animal movement from supplies. Keep any fish passage separate and species- and direction-specific.
 
 **Done when** the trial supports a choice, its limits are documented, and any implemented connection has tests for undo, saved starting help and older-game replay.
-
-## 206. Audit level difficulty and the pace of unlocks
-
-**Asked by the player** (January 2027). Find out whether the campaign offers too many choices too early, and whether it stays fun by teaching each thing first in an easy way, then reusing it in harder, more strategic ways, with something new to unlock along the way.
-
-Play through each patch of level 1 as a new player would, and check the level 2 plan. For each patch and beat, list the actions, goals, concepts and warnings shown, which are new, which can be used now, and which are reused and how they get harder. Measure choices per turn, turns to the first unlock and turns between unlocks, using scripts for counts. Say what is confusing, too harsh or dull, and where nothing new arrives for long.
-
-**Write the audit only. Change no game code, data or rules.** Put it in `docs/audit.md` or a new file beside it, with a table of the unlock order today, a proposed order, and recommendations ranked by effect and effort, as questions for the player.
-
-**Done when** the player can decide from it what to change.
