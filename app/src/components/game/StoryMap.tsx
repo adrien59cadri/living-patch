@@ -3,7 +3,6 @@ import type { Campaign, Deck } from '../../types';
 import type { LongGame } from '../../lib/gameStorage';
 import { useRef, useState } from 'react';
 import { StoryMapDrawing } from './StoryMapDrawing';
-import { drawings, positions, type MapDrawing } from './storyMapOptions';
 
 export function StoryLevels({ campaign, hasProgress, done, onOpen, onRestart }: {
   campaign: Campaign;
@@ -44,7 +43,7 @@ export function StoryLevels({ campaign, hasProgress, done, onOpen, onRestart }: 
   </section>;
 }
 
-export function StoryMap({ campaign, decks, games, done, pondFirst, onBegin, onBack, hasProgress, onRestartLevel, onRestartPatch, drawing = 'landscape', onDrawingChange }: {
+export function StoryMap({ campaign, decks, games, done, pondFirst, onBegin, onBack, hasProgress, onRestartLevel, onRestartPatch }: {
   campaign: Campaign;
   decks: Deck[];
   games: Record<string, LongGame>;
@@ -55,8 +54,6 @@ export function StoryMap({ campaign, decks, games, done, pondFirst, onBegin, onB
   hasProgress?: boolean;
   onRestartLevel?: () => void;
   onRestartPatch?: (place: string) => void;
-  drawing?: MapDrawing;
-  onDrawingChange?: (drawing: MapDrawing) => void;
 }) {
   const places = campaign.steps.filter((step, index) => campaign.steps.findIndex(s => s.place === step.place) === index);
   const list = useRef<HTMLOListElement>(null);
@@ -81,43 +78,28 @@ export function StoryMap({ campaign, decks, games, done, pondFirst, onBegin, onB
   const firstFinished = mapPlaces[0]?.finished;
   const secondFinished = mapPlaces[1]?.finished;
 
-  const selected = drawings.some(option => option.id === drawing) ? drawing : 'landscape';
-  const labels = ['Creek', 'Dry creek', 'Meadow', 'Fishing pond'].map((name, index) =>
-    `${['①', '②', '③', '④'][index]} ${mapPlaces[index]?.statusIcon ?? '🔒'} ${name}`);
+  const positions = [[3, 47], [60, 77], [3, 11], [60, 11]];
   return (
     <section aria-label="Campaign map" className="space-y-3 rounded-xl border border-stone-200 bg-white p-4">
       {onBack && <button onClick={onBack} className="rounded-lg border border-stone-300 px-3 py-2 font-medium hover:bg-stone-50">← Campaign levels</button>}
       <h1 className="text-lg font-bold text-stone-900">{campaign.name}</h1>
       <p>{campaign.about}</p>
-      <div className="relative overflow-hidden rounded-xl border border-emerald-800/20 bg-emerald-50">
-        <StoryMapDrawing drawing={selected} firstFinished={!!firstFinished} secondFinished={!!secondFinished} />
+      <div className="relative mx-auto max-w-md overflow-hidden rounded-xl border border-emerald-800/20 bg-emerald-50">
+        <StoryMapDrawing firstFinished={!!firstFinished} secondFinished={!!secondFinished} />
         {mapPlaces.map((place, index) => {
           const { status, statusIcon } = place;
           const landscape = index === 3 ? 'upstream fishing pond' : index === 2 ? 'upstream meadow' : index === 1 ? place.finished ? 'downstream restored pond' : 'downstream creek' : 'upstream creek';
           const locked = !place.finished && !place.active;
           return <button key={index} type="button" onClick={() => place.active ? onBegin(places[index].place) : list.current?.scrollIntoView({ block: 'nearest' })}
             aria-label={`${index + 1}. ${place.name}, ${status}, ${landscape}`}
-            style={{ left: `${positions[selected][index][0]}%`, top: `${positions[selected][index][1]}%` }}
-            className="absolute w-[42%] rounded-lg border border-stone-300 bg-white/95 px-2 py-2 text-left text-xs text-stone-800 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800">
+            style={{ left: `${positions[index][0]}%`, top: `${positions[index][1]}%` }}
+            className="absolute w-[37%] -translate-y-1/2 rounded-lg border border-stone-300 bg-white/95 px-2 py-2 text-left text-xs text-stone-800 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800">
             <strong className="block">{['①', '②', '③', '④'][index]} {place.name}</strong>
             <span className="block"><span aria-hidden="true">{statusIcon}</span>{locked ? <span className="sr-only"> {status}</span> : ` ${status}`}</span>
-            <span className="block">{landscape}</span>
+
           </button>;
         })}
       </div>
-      {campaign.id === 'first_stream' && onDrawingChange && <section aria-label="Choose a map drawing" className="space-y-2">
-        <h2 className="font-semibold">Choose a map drawing</h2>
-        <p className="text-xs">Scroll sideways to compare. Your choice stays on this device.</p>
-        <div className="flex snap-x gap-3 overflow-x-auto pb-2">
-          {drawings.map(option => <div key={option.id} className="w-56 shrink-0 snap-start rounded-lg border border-stone-300 p-2">
-            <StoryMapDrawing drawing={option.id} firstFinished={!!firstFinished} secondFinished={!!secondFinished} labels={labels} />
-            <button type="button" aria-pressed={selected === option.id} onClick={() => onDrawingChange(option.id)}
-              className="mt-2 w-full rounded-lg border border-emerald-700 px-3 py-2 font-medium text-emerald-900">
-              {selected === option.id ? `Using ${option.name}` : `Use ${option.name}`}
-            </button>
-          </div>)}
-        </div>
-      </section>}
       <ol ref={list} className="space-y-2">
         {places.map((step, i) => {
           const current = choice ? step : steps[done];

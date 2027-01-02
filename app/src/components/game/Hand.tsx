@@ -197,10 +197,10 @@ export function Hand({ board, state, onRead, onAdd, onSwap, onEnd, planAhead = f
               <button
                 onClick={() => onAdd(id)}
                 disabled={!playable}
-                aria-label={playable ? `Add ${name} for ${cost} effort` : needsOpening ? `Mow a third before adding ${name}` : isFull ? `${name} can be added next turn` : tooDear ? `${name} costs ${cost} effort, you have ${state.effort}` : `${name} can't be added yet`}
+                aria-label={playable ? `Add ${name} for ${cost} effort` : needsOpening ? `No opening for ${name}` : isFull ? `${name} can be added next turn` : tooDear ? `${name} costs ${cost} effort, you have ${state.effort}` : `${name} can't be added yet`}
                 className="mt-1.5 rounded-lg bg-emerald-700 py-2 text-sm font-medium text-white hover:bg-emerald-800 disabled:bg-stone-200 disabled:text-stone-600"
               >
-                {playable ? `Add · ${cost}` : needsOpening ? 'Mow a third first' : isFull ? 'Next turn' : tooDear ? `Costs ${cost}` : 'Not yet'}
+                {playable ? `Add · ${cost}` : needsOpening ? 'No opening' : isFull ? 'Next turn' : tooDear ? `Costs ${cost}` : 'Not yet'}
               </button>
             </li>
           );

@@ -28,7 +28,7 @@ Use the [simulation guide](simulation.md) to follow a turn, inspect a loss or re
 
 The first world patch sets the difficulty until the world restarts. Restarting a patch, a map or the whole world has a different scope. Keep achievements separate so a player can start over without losing their record. Settings has its own reset for achievements.
 
-For the story campaign, each patch offers its own work. Invite volunteers there before pulling weeds, reducing the herd or mowing; use weeding before training a crew, and a one-off hunt before a yearly hunt. A technique used in one patch is known in a later new patch, but volunteers must be invited locally. Each patch saves its starting knowledge for replay.
+For the story campaign, each patch offers its own work. Pull weeds by hand from the first turn for effort alone. Invite volunteers to hunt or mow. Training a crew needs volunteers and a previous pull. Hunt once before arranging a yearly hunt. A technique used in one patch is known in a later new patch, but volunteers must be invited locally. Each patch saves its starting knowledge for replay.
 
 **Saved games keep their rules.** The move log uses the original seed, version and help. Rules 24 made a one-time break with earlier saves and kept the balance of 23. Never repeat that reset. Changing a deck or an interaction can change a deal as surely as changing a formula. See [replay versions](implementation.md#long-games-and-replay-versions).
 
