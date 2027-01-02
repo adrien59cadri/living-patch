@@ -187,6 +187,8 @@ From rules 37 the first creek asks for a deep-rooted rush, a bank shrub and a ba
 
 The [upstream story meadow](story-campaign.md#planned-an-upstream-meadow-and-fishing-pond) opens after the dry creek. It uses a separate campaign deck and existing moves, so an archive meadow keeps its own growth rules. Invite a group and cut each third in rotation (4 effort per cut). Then either continue manually or pay 9 once to rotate automatically every two turns. Six consecutive Ends must retain cover aged 3–7 turns, no third aged eight or more, three kinds of open-ground plants including a wildflower and four animal kinds. These are game thresholds.
 
+After the dry creek, the meadow and [fishing pond](sheets/pennsylvania.md#fishing-pond) can be played in either order. The choice stays with the story save. The pond has a stream inlet and four surface sections. Cut fertilizer runoff and keep two kinds of bank plants so algae retreat. Skimming is temporary when inputs continue. Keep a fishing spot, three open sections and four animal kinds for five turns. The [story design](story-campaign.md#planned-an-upstream-meadow-and-fishing-pond) gives the costs and limits.
+
 ## Campaign trial
 
 Settings enables year one of "Bring the creek back" (`campaigns` in the pack, `lib/campaign.ts`, `CampaignPage.tsx`).

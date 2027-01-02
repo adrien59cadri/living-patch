@@ -60,7 +60,7 @@ export default function HowToPlayPage() {
       </div>
 
       <section aria-label="Game modes" className="space-y-2 rounded-lg border border-stone-200 bg-white p-4">
-        <p><Link to="/play/story-map" className="font-semibold text-emerald-700 underline">Campaign</Link> is a story told through the land, one place at a time. Play two creeks and an upstream meadow.</p>
+        <p><Link to="/play/story-map" className="font-semibold text-emerald-700 underline">Campaign</Link> is a story told through the land, one place at a time. Finish both creeks, then choose the meadow or fishing pond first.</p>
         <p><Link to="/play" className="font-semibold text-emerald-700 underline">Skirmish</Link> is played for its own sake: Today's patch, Practice and the Long game.</p>
         <p>The <Link to="/play/world" className="font-semibold text-emerald-700 underline">Archive</Link> is the old world map, where patches help each other. It can still be played, but is no longer developed.</p>
         <p>Turns advance one at a time when you choose <strong>End turn</strong>.</p>
@@ -82,13 +82,14 @@ export default function HowToPlayPage() {
 
       <Part id="modes">
         <p>
-          <Link to="/play/story-map" className="font-semibold text-emerald-700 underline">Campaign</Link> is a story told through the land, one place at a time. Play two creeks and an upstream meadow.{' '}
+          <Link to="/play/story-map" className="font-semibold text-emerald-700 underline">Campaign</Link> is a story told through the land, one place at a time. Finish both creeks, then choose the meadow or fishing pond first.{' '}
           <Link to="/play" className="font-semibold text-emerald-700 underline">Skirmish</Link> is played for its own sake: Today's patch, Practice and the Long game.
           {' '}The <Link to="/play/world" className="font-semibold text-emerald-700 underline">Archive</Link> is the old world map, where patches help each other. It can still be played, but is no longer developed.
         </p>
         <p>In the story campaign, each patch offers its own work. Invite volunteers before weeding, a one-off hunt or mowing; pull a weed before training a crew, and hunt once before a yearly hunt. Techniques you use stay known in later new patches, but volunteers must be invited in each patch.</p>
         <p>At the first creek, bring the herd down to two, keep weeds from staying for three turns and grow three kinds that hold the bank. Then keep eight animal kinds for five quiet turns, with no species lost, no weed spreading and the herd at two or fewer. In new games at either creek, a weed arriving at the end of a turn does not interrupt these counts; pull it before the next turn ends. A weed that spreads before a crew pulls it interrupts quiet turns. Older games keep their original rules.</p>
         <p>At the dry creek, mow one third at a time and plant a bank tree before the opening closes after four turns. Grow willow, silver maple and river birch; fences or one hunt can protect them. When all three thrive, beavers can come. Four raise the water every third turn; without them it falls. Rising water can kill a bank tree, leaving nesting holes. Finish with four beavers, marsh or pond, four kinds that need water, and five turns without a loss or weed spreading. New games include the available water-dependent kinds, but they still need a suitable home and food. Older games keep their original deal.</p>
+        <p>At the fishing pond, invite volunteers. Cut fertilizer runoff for 6 effort and grow two kinds of plants that hold the bank. Together they clear one of four sections per turn. Skimming for 2 effort opens up to two sections immediately but leaves the source. Open a fishing spot for 4 effort. Keep three sections open, the buffer and four animal kinds for five turns. The inlet gauge tracks stream water separately from surface algae. Fish and brook crayfish can join the food web when food is available.</p>
         <p>At the story meadow, invite volunteers and mow left, middle and right for {MOW_PART_COST} effort each. Try spacing cuts two turns apart. After one rotation you can pay {STORY_MOW_PLAN_COST} once for automatic cuts every two turns. Keep three open-ground plants including a wildflower, four animal kinds and at least one uncut refuge aged 3–7 turns for six turns running. At eight turns a third closes and the run resets. These ages and costs are game choices.</p>
         <Mode name="Today's patch" goal={`the most points in ${TURNS} turns.`}>
           <p>

@@ -326,6 +326,7 @@ const OLD_STORY_CAMPAIGN_KEY = 'living-patch-game-story-campaign-v1';
 const STORY_CAMPAIGN_KEY = 'living-patch-game-story-campaign-v2';
 /** A campaign being played. Its patches are apart from the long games of the map */
 export interface CampaignSave {
+  pondFirst?: boolean;
   id: string;
   /** Missions behind the player */
   done: number;
@@ -367,6 +368,7 @@ const isStoryGame = (value: unknown): boolean => isRecord(value)
   && (value.campaignKnownAtStart === undefined || (Array.isArray(value.campaignKnownAtStart)
     && value.campaignKnownAtStart.every(work => CAMPAIGN_WORK.some(id => id === work))));
 const isStorySave = (value: unknown, id: string): value is CampaignSave => isRecord(value)
+  && (value.pondFirst === undefined || typeof value.pondFirst === 'boolean')
   && value.id === id && nonnegativeInteger(value.done) && typeof value.isPlaying === 'boolean'
   && Array.isArray(value.chosen) && value.chosen.every(choice => typeof choice === 'string')
   && nonnegativeInteger(value.from) && typeof value.seconds === 'number' && Number.isFinite(value.seconds) && value.seconds >= 0

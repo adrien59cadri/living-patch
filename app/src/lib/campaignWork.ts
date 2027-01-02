@@ -3,6 +3,9 @@ import type { ActionId } from './actions';
 import type { Board, GameState, Move } from './board';
 
 export const CAMPAIGN_NEEDS = {
+  runoff_cut: ['volunteer'],
+  skim: ['volunteer'],
+  landing: ['volunteer'],
   pull: ['volunteer'],
   cull: ['volunteer'],
   mow_part: ['volunteer'],

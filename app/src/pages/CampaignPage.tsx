@@ -9,7 +9,7 @@ import { MissionEnd } from '../components/game/MissionEnd';
 import { StoryLevels, StoryMap } from '../components/game/StoryMap';
 import { useDataset } from '../hooks/useDataset';
 import { useUserPreferences } from '../hooks/useUserPreferences';
-import { beginStep, campaignBoard, eventsOf, finishStep, isStepDone, newCampaign, restartStoryLevel, restartStoryPatch, retryStep, stepOf, turnsIn, validStoryProgress } from '../lib/campaign';
+import { beginStep, campaignBoard, eventsOf, finishStep, isStepDone, newCampaign, restartStoryLevel, restartStoryPatch, retryStep, route, stepOf, turnsIn, validStoryProgress } from '../lib/campaign';
 import { eventEffect } from '../lib/events';
 import { blockedStoryCampaign, hasOlderStoryCampaign, hasStoredCampaign, readCampaign, readStoryCampaign, saveCampaign, saveStoryCampaign } from '../lib/gameStorage';
 import type { CampaignSave } from '../lib/gameStorage';
@@ -58,12 +58,12 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
   /** The save as it is now: moves are written straight to storage */
   const latest = () => readSave(campaign.id) ?? save;
 
-  const begin = () => {
+  const begin = (place?: string) => {
     if (story && save.isPlaying) {
       setStoryView('game');
       return;
     }
-    const next = beginStep(campaign, save, data, preferences.level);
+    const next = beginStep(campaign, save, data, preferences.level, place);
     if (!next) { setError(true); return; }
     setError(false);
     if (story) setStoryView('game');
@@ -151,7 +151,7 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
             from: save.from,
             isDone: state => isStepDone(step, state),
             end: state => {
-              const next = campaign.steps[save.done + 1];
+              const next = route(campaign, save.pondFirst)[save.done + 1];
               if (story && next?.place === step.place && !step.choice) return <section aria-label="Beat complete" className="space-y-3 rounded-xl border border-emerald-700 bg-white p-4 text-sm">
                 <p>{step.after}</p>
                 <p className="text-xs text-stone-600">Your patch stays as it is. Only the goals change.</p>
@@ -182,7 +182,7 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
     return <div className="space-y-4 text-sm text-stone-700"><Crumbs />
       {hasOlderStoryCampaign(campaign.id) && <p role="status">The story campaign has changed. Start again on the new map; your old campaign save has been kept separately.</p>}
       {storyView === 'map' ? <StoryMap campaign={campaign} decks={decks} games={save.games} done={save.done}
-        onBegin={begin} onBack={() => setStoryView('levels')} hasProgress={hasProgress}
+        onBegin={begin} pondFirst={save.pondFirst} onBack={() => setStoryView('levels')} hasProgress={hasProgress}
         drawing={preferences.storyMapDrawing}
         onDrawingChange={drawing => setPreferences({ ...preferences, storyMapDrawing: drawing })}
         onRestartPatch={place => keep(restartStoryPatch(campaign, latest(), place))}
@@ -226,7 +226,7 @@ function CampaignGame({ campaign, story = false }: { campaign: Campaign; story?:
               </ul>
             </div>
           )}
-          <button onClick={begin} className={PRIMARY}>{save.games[step.place] ? 'Go back there' : 'Begin'}</button>
+          <button onClick={() => begin()} className={PRIMARY}>{save.games[step.place] ? 'Go back there' : 'Begin'}</button>
         </section>
       ) : (
         <section aria-label="The year is over" className="space-y-3 rounded-xl border border-emerald-700 bg-white p-4">

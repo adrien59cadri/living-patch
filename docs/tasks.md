@@ -51,9 +51,8 @@ Three agents share this list, each under its own name. Say yours, and never writ
 |---|---|---|---|---|---|
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | Open |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
-| 195 | [Build the campaign fishing pond](#195-build-the-campaign-fishing-pond) | Data, game | Large | 1 | Open |
 | 196 | [Connect the meadow and the fishing pond](#196-connect-the-meadow-and-the-fishing-pond) | Script, then game | Large | 1 | Later |
-| 197 | [Balance the expanded first level](#197-balance-the-expanded-first-level) | Script, then numbers | Medium | 1 | After 195 |
+| 197 | [Balance the expanded first level](#197-balance-the-expanded-first-level) | Script, then numbers | Medium | 1 | Open |
 | 70 | [Licenses for all photos](#70-licenses-for-all-photos) | Data | Medium | 2 | Waits for the player |
 | 73 | [A page for credits](#73-a-page-for-credits) | App | Small | 2 | After 70 |
 | 62 | [Smaller screens](#62-smaller-screens) | Repo | Small | 2 | Open |
@@ -531,12 +530,6 @@ From the player: technology is earned in the campaign. What it has not unlocked 
 - A locked tool says where to learn it
 
 **Done when** tests cover a new game with nothing, something and everything unlocked, older games play back the same (`npm run parity`), and the design and How to play say it.
-
-## 195. Build the campaign fishing pond
-
-After task 193, build the sourced upstream fishing pond and its beats: a source of water and food for animals, crayfish and fish among them, which the player is not told is the smart first choice. It depends on nothing in another patch. Preserve open water and fishing access; it is not the beaver pond and must not introduce or mention beavers. Do not promise a fish ladder or unverified passage.
-
-**Done when** the patch can be played through on a phone, its evidence and gaps are stated, and replay and parity preserve non-campaign games.
 
 ## 196. Connect the meadow and the fishing pond
 

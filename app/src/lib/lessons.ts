@@ -2,7 +2,7 @@
  * What is real behind each part of the game, for those who want to know. Every fact has a source that was
  * checked, and every lesson says what the game makes up. Shown only when asked for.
  */
-export type LessonId = 'poor_settlement' | 'deer' | 'invasive' | 'pest' | 'runaway' | 'flood' | 'drought' | 'dam_break' | 'dry_year' | 'runoff' | 'blight' | 'volunteers' | 'neighbors' | 'patches' | 'open_stream' | 'corridor' | 'meadow' | 'light' | 'pond' | 'dam' | 'boxes' | 'keystone' | 'foodweb';
+export type LessonId = 'fishing' | 'poor_settlement' | 'deer' | 'invasive' | 'pest' | 'runaway' | 'flood' | 'drought' | 'dam_break' | 'dry_year' | 'runoff' | 'blight' | 'volunteers' | 'neighbors' | 'patches' | 'open_stream' | 'corridor' | 'meadow' | 'light' | 'pond' | 'dam' | 'boxes' | 'keystone' | 'foodweb';
 
 export interface Lesson {
   icon: string;
@@ -14,6 +14,12 @@ export interface Lesson {
 }
 
 export const LESSONS: Record<LessonId, Lesson> = {
+  fishing: {
+    icon: '🎣', title: 'Keeping the pond fishable',
+    real: ['Fertilizer runoff can feed algae. Reducing inputs and planting a buffer can help.'],
+    game: 'The four water sections, clearing speed, effort and fishing spot are invented. The brook crayfish lives in the feeder stream in this story. Local populations and stocking are unknown.',
+    sources: [{ title: 'Penn State pond management', url: 'https://extension.psu.edu/management-of-fish-ponds-in-pennsylvania' }],
+  },
   deer: {
     icon: '🦌',
     title: 'Why deer matter',
