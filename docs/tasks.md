@@ -49,6 +49,7 @@ Three agents share this list, each under its own name. Say yours, and never writ
 
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
+| 207 | [Reduce the herd before volunteers arrive](#207-reduce-the-herd-before-volunteers-arrive) | Rules | Small | 1 | Open |
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | Waits for the player |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Open |
 | 196 | [Connect the meadow and the fishing pond](#196-connect-the-meadow-and-the-fishing-pond) | Script, then game | Large | 1 | Later |
@@ -505,3 +506,13 @@ From the player: technology is earned in the campaign. What it has not unlocked 
 **Later** (player): a tie between patches needs ranges for animals, meant for level 3 and not designed. When it is taken up, trial the land corridor on paired deals before adding a rule. Compare suitable animal arrivals, losses, effort and timing, including a destination lacking habitat or food; distinguish animal movement from supplies. Keep any fish passage separate and species- and direction-specific.
 
 **Done when** the trial supports a choice, its limits are documented, and any implemented connection has tests for undo, saved starting help and older-game replay.
+
+## 207. Reduce the herd before volunteers arrive
+
+**Decided by the player** (January 2027): reducing the herd once does not need volunteers. Effort is the only limit, as for pulling weeds.
+
+- Remove the volunteer requirement from the one-off herd reduction in every campaign patch. Keep each patch's other limits, such as one hunt at the dry creek. The yearly hunt keeps its requirements.
+- New rules number. Campaign saves may be discarded; other saves play back the same.
+- Update [the story campaign](story-campaign.md#what-people-can-do), How to play and any help text, and re-run the first level's balance trial.
+
+**Done when** a new game can reduce the herd on turn 1 if it has the effort, tests cover it and `npm run parity` passes.
