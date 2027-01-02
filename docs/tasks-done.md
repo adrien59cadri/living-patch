@@ -2,6 +2,7 @@
 
 Newest first, each with its pull request. Open ones are in [tasks](tasks.md). Numbers are not used again. `npm run task -- done` adds a line.
 
+- 98 Laptop ([#374](https://github.com/adrien59cadri/living-patch/pull/374))
 - 194 Laptop ([#454](https://github.com/adrien59cadri/living-patch/pull/454))
 - 127 Laptop ([#451](https://github.com/adrien59cadri/living-patch/pull/451))
 - 142 Laptop ([#452](https://github.com/adrien59cadri/living-patch/pull/452))
