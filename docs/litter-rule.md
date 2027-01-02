@@ -1,6 +1,6 @@
 # Litter at the river mouth
 
-**Task 123 · Campaign proposal only.** Start on the tidal river above the oyster harbor in the proposed coast level. One street drain feeds one stretch of river. The harbor is its downstream edge. Spend the first 5 effort on a lasting law, or keep enough to clear the bank before the next rain?
+**Task 123 · Campaign proposal only.** Start at **Piermont Marsh** on the lower Hudson in the proposed coast level. The [New York Harbor map notes](maps.md#new-york-harbor) describe the tidal connection. For this trial, invent one street drain at the marsh edge and count litter leaving the patch toward the harbor. Actual tides run both ways. We have no evidence tracing litter from this site to an oyster reef. Spend the first 5 effort on a lasting law, or keep enough to clear the bank before the next rain?
 
 ## One count in the water box
 
@@ -29,6 +29,5 @@ Start with two loads of visible litter on the riverbank. Show the count beside t
 
 ## Questions for the player
 
-1. Start at the coast or first try this at the Pennypack mouth?
-2. Should a clean stretch suffice, or should the harbor later require its own cleanup?
-3. Should bin service renew automatically while effort lasts?
+1. Should a clean stretch suffice, or should the harbor later require its own cleanup?
+2. Should bin service renew automatically while effort lasts?
