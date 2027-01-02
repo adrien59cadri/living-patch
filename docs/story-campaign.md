@@ -155,7 +155,7 @@ Decided by the player: places are different, so deer and invasive plants come at
 
 The numbers are first guesses to test. Difficulty (Gentle, Usual, Hard) still works on top: it makes the patch's own rate slower or faster.
 
-**Watch out in Let them come**: it earns 2 effort a turn, not 4, plus 1 for each volunteer group. Weeding and hunting now wait for volunteers, who cost 6, and a patch starts with 5. So the opening of ① is tight, and is the first thing to measure.
+**Watch out in Let them come**: it earns 2 effort a turn, not 4, plus 1 for each volunteer group. With 5 starting effort, pull weeds immediately or save toward the 6 needed to invite volunteers for hunting.
 
 ### What people can do
 
@@ -163,8 +163,8 @@ The numbers are first guesses to test. Difficulty (Gentle, Usual, Hard) still wo
 |---|---|---|---|
 | Plant | – | ✅ | ✅ |
 | Invite volunteers, who also add effort for planting | – | Learned here | ✅ |
-| Pull weeds | Volunteers | Learned here | ✅ |
-| Automatic weeding | Volunteers, then training | Learned here | ✅ |
+| Pull weeds by hand | Effort alone | Learned here | ✅ |
+| Automatic weeding | Volunteers and a previous pull, then training | Learned here | ✅ |
 | One-off hunt | Volunteers | Learned here | ✅ |
 | Yearly hunt | Volunteers, then a one-off hunt | Learned here | ❌ The land is only passing through |
 | Mow a third | Volunteers | – | Learned here. Never automatic |

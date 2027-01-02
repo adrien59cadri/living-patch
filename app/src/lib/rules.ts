@@ -1,6 +1,7 @@
 // Only raise the current version. Every save from 24 onward keeps its original rules.
 export const OLDEST_RULES = 24;
-export const LONG_RULES = 38;
+export const LONG_RULES = 39;
+export const HAND_WEEDING_RULES = 39;
 export const FLOOD_RULES = 38;
 /** From here on, enough native plants smother weeds */
 export const SMOTHER_RULES = 25;

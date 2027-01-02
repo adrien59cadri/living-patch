@@ -437,7 +437,7 @@ export function goalsNow(board: Board, state: GameState): Progress[] {
         const have = !newArrivalRule && board.invaders.some(i => !i.pest && state.cover[i.species.id] > 0)
           ? 0 : state.turn - Math.max(long.lastWeed ?? 0, long.began ?? 0);
         return count(newArrivalRule ? `${goal.turns} turns in which no weed stays` : `${goal.turns} turns without weeds`, have, goal.turns,
-          newArrivalRule ? 'Only weeds already here that stay through the turn reset the count. New arrivals do not.' : 'Pull out invasive plants and keep them from returning.');
+          newArrivalRule ? 'Pull by hand for effort from turn one. Only weeds already here that stay through the turn reset the count. New arrivals do not.' : 'Pull out invasive plants and keep them from returning.');
       }
       case 'quiet': return count(`${goal.turns} quiet turns`, animals.length < goal.animals || state.herd > goal.most ? 0 : state.turn - Math.max(long.lastUnquiet ?? 0, long.began ?? 0), goal.turns, `Keep at least ${goal.animals} animal kinds and at most ${goal.most} deer, without losing a species or weeds spreading.${(board.rules ?? 0) >= STORY_WEED_ARRIVAL_RULES ? ' A newly arriving weed does not interrupt the count.' : ''}`);
       case 'pillars': return count(`${goal.count} pillars`, pillarsOf(board, state.patch).size, goal.count, `Species with ${PILLAR_LINKS} links or more in your patch, or ${KEYSTONE_LINKS} for a keystone. They have a green 🔗.`);
