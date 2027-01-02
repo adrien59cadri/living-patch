@@ -49,6 +49,7 @@ Three agents share this list, each under its own name. Say yours, and never writ
 
 | | Task | Kind | Size | Priority | Status |
 |---|---|---|---|---|---|
+| 202 | [The campaign map shows how places connect](#202-the-campaign-map-shows-how-places-connect) | App | Medium | 1 | Open |
 | 162 | [The story of the first map](#162-the-story-of-the-first-map) | Text | Small | 1 | Open |
 | 171 | [Skirmish uses what the campaign unlocked](#171-skirmish-uses-what-the-campaign-unlocked) | Rules | Medium | 1 | Waits for the player |
 | 196 | [Connect the meadow and the fishing pond](#196-connect-the-meadow-and-the-fishing-pond) | Script, then game | Large | 1 | Later |
@@ -537,3 +538,16 @@ From the player: technology is earned in the campaign. What it has not unlocked 
 **Later** (player): a tie between patches needs ranges for animals, meant for level 3 and not designed. When it is taken up, trial the land corridor on paired deals before adding a rule. Compare suitable animal arrivals, losses, effort and timing, including a destination lacking habitat or food; distinguish animal movement from supplies. Keep any fish passage separate and species- and direction-specific.
 
 **Done when** the trial supports a choice, its limits are documented, and any implemented connection has tests for undo, saved starting help and older-game replay.
+
+## 202. The campaign map shows how places connect
+
+**Decided by the player** (January 2027, on a marked-up screenshot): keep the landscape drawing, and make it show how the places connect by water.
+
+- The creek (①) and the dry creek (②) sit **on** the course of the creek, upstream then downstream. A card may not hide the water that links them.
+- The dry creek holds a thin trickle before it is restored, not bare sand.
+- The fishing pond (④) is joined to the creek by a small affluent or ditch.
+- The meadow (③) stays off the water.
+
+The landscape drawing becomes the only one: remove the chooser and the other drawings.
+
+**Done when** `StoryMap` shows the above with each place locked, open and done, on a Pixel 10 screen and a laptop, its tests pass, and the pull request has a picture of both.
