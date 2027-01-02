@@ -501,6 +501,12 @@ After task 182 selects a setting, build soil for the worn field only, behind a n
 
 Texts for the five beats, in English and French, from the drafts in the [design](story-campaign.md#how-the-story-is-told): no characters, one or two lines, only about the land. What is said about nature needs a source.
 
+**Decided by the player** (January 2027):
+
+- The story never calls its places invented or imaginary, including the campaign's opening line. Honest notes about what is not surveyed stay on the place pages.
+- The thicket beat opens with: "This creek was drained and its trees were cut. It runs dry in summer, floods in heavy rain, and little lives here."
+- Leave French out for now: write and check English only.
+
 **Done when** the player has read it in the game.
 
 ## 164. Take the old world away
