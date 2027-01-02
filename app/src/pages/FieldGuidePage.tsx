@@ -6,7 +6,7 @@ import BankGuidePage from './BankGuidePage';
 const topics = {
   water: {
     title: 'When the creek runs low',
-    real: 'Researchers at Pennypack Preserve found an active beaver lodge at a pond. Nearby cut trees and trails showed where the animals had been working.',
+    real: 'Researchers at Pennypack Preserve found an active beaver lodge at a pond. They found cut stumps uphill from the lodge. At a separate stream site, some beaver trails overlapped deer trails.',
     source: { title: 'Ankudovich and colleagues · Pennypack Preserve', url: 'https://geoapps.geosociety.org/abstracts/paper/374471' },
     game: 'At the dry creek, grow food for beavers. Four beavers can hold back water. If the level falls, check their food again. Keep the water at marsh or pond for the animals that need it.',
   },
